@@ -367,11 +367,13 @@ public partial class FeaturesPage
         Localizer[nameof(AppStrings.AppHomeIfAClientOfYoursWantsAnotherDatabase)]);
 
     /// <summary>
-    /// The libraries card's "More info": the languages the project's architecture takes, never .NET alone
-    /// (bitfabric-internal/specs/product.md, Decisions, 2026-11-29), what it already uses (the npm packages its build runs, esbuild,
-    /// TypeScript and Sass; Firebase's native Android library through Xamarin.Firebase.Messaging, a binding library), and where
-    /// each language's libraries come from: NuGet, npm, Maven through an AndroidMavenLibrary item in a binding project, and for
-    /// Objective-C and Swift a binding library or Native Library Interop, as no package manager installs them straight.
+    /// The libraries card's "More info": why the project takes each language, never .NET alone (bitfabric-internal/specs/product.md,
+    /// Decisions, 2026-11-29): the UI runs in the browser and in the apps' WebView, so HTML, CSS, JavaScript and C# .NET (through
+    /// WebAssembly in the browser) work there, and outside it the code runs natively, so Android's and Apple's own libraries work
+    /// too. Then what it already runs (its own JavaScript, app.js; Firebase's native Android library through
+    /// Xamarin.Firebase.Messaging, a binding library), and where each language's libraries come from: NuGet, npm, Maven through an
+    /// AndroidMavenLibrary item in a binding project, and for Objective-C and Swift a binding library or Native Library Interop, as
+    /// no package manager installs them straight.
     /// </summary>
     private AppHomeNote LibrariesDetails => new(
         Localizer[nameof(AppStrings.AppHomeAnyLibraryLead)],

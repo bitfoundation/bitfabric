@@ -2165,7 +2165,7 @@
     <value>یک کامپیوتر Linux با {0} گیگابایت حافظه و {1} گیگابایت فضای خالی.</value>
   </data>
     <data name="NewProjectPlanSdk" xml:space="preserve">
-    <value>bit CLI و ابزارهای رایگان Microsoft را که اپ‌تان با آن‌ها ساخته می‌شود نصب می‌کند، فقط برای کاربر شما. معماری پروژهٔ شما اجازه می‌دهد Java، Swift، Objective-C، Kotlin، JavaScript و C# .NET را داخل آن به کار ببرید.</value>
+    <value>bit CLI و ابزارهای رایگان Microsoft را که اپ‌تان با آن‌ها ساخته می‌شود نصب می‌کند، فقط برای کاربر شما. UI اپ شما در مرورگر اجرا می‌شود و در اپ‌ها داخل یک WebView، پس HTML، CSS و JavaScript آنجا کار می‌کنند و C# .NET هم: در مرورگر از راه WebAssembly و در اپ‌ها به‌صورت بومی. بیرون از مرورگر، کد اپ بومی اجرا می‌شود، پس کتابخانه‌های Java و Kotlin روی Android کار می‌کنند و کتابخانه‌های Swift و Objective-C روی iPhone، iPad و Mac.</value>
   </data>
     <data name="NewProjectPlanTools" xml:space="preserve">
     <value>Node.js، Git و VS Code را همراه Claude Code نصب می‌کند، هر کدام فقط اگر از قبل نباشد.</value>
@@ -5339,7 +5339,7 @@
     <value>آنچه پروژه علاوه بر قابلیت‌های شما با خودش دارد.</value>
   </data>
     <data name="NewProjectOptionFrameworkLead" xml:space="preserve">
-    <value>نسخه‌ای از C# .NET که پروژه روی آن ساخته می‌شود. معماری پروژه اجازه می‌دهد Java، Swift، Objective-C، Kotlin و JavaScript را هم داخل آن به کار ببرید.</value>
+    <value>نسخه‌ای از C# .NET که پروژه روی آن ساخته می‌شود. UI اپ شما در مرورگر اجرا می‌شود و در اپ‌ها داخل یک WebView، پس HTML، CSS و JavaScript آنجا کار می‌کنند و C# .NET هم: در مرورگر از راه WebAssembly و در اپ‌ها به‌صورت بومی. بیرون از مرورگر، کد اپ بومی اجرا می‌شود، پس کتابخانه‌های Java و Kotlin روی Android کار می‌کنند و کتابخانه‌های Swift و Objective-C روی iPhone، iPad و Mac.</value>
   </data>
     <data name="NewProjectOptionThemeLead" xml:space="preserve">
     <value>ظاهری که دکمه‌ها، فیلدها و منوهای اپ شما با آن شروع می‌کنند. هر کدام حالت روشن و تیره دارد.</value>
@@ -11461,7 +11461,7 @@
     <value>وقتی ابزارهای برنامه‌نویسی Microsoft از قبل نصب است</value>
   </data>
   <data name="CliInstallSdkText" xml:space="preserve">
-    <value>نسخهٔ ۱۰ یا بالاتر از SDK مربوط به C# .NET. معماری پروژهٔ شما اجازه می‌دهد Java، Swift، Objective-C، Kotlin و JavaScript را هم داخل آن به کار ببرید. bit CLI از nuget.org به‌عنوان ابزاری برای کاربر شما نصب می‌شود.</value>
+    <value>نسخهٔ ۱۰ یا بالاتر از SDK مربوط به C# .NET. bit CLI از nuget.org به‌عنوان ابزاری برای کاربر شما نصب می‌شود. UI اپ شما در مرورگر اجرا می‌شود و در اپ‌ها داخل یک WebView، پس HTML، CSS و JavaScript آنجا کار می‌کنند و C# .NET هم: در مرورگر از راه WebAssembly و در اپ‌ها به‌صورت بومی. بیرون از مرورگر، کد اپ بومی اجرا می‌شود، پس کتابخانه‌های Java و Kotlin روی Android کار می‌کنند و کتابخانه‌های Swift و Objective-C روی iPhone، iPad و Mac.</value>
   </data>
   <data name="CliInstallThen" xml:space="preserve">
     <value>بعد یک terminal تازه باز کنید: {0} همهٔ فرمان‌ها را فهرست می‌کند.</value>
@@ -12239,7 +12239,7 @@
         <value>نه فقط مال ما: AI شما هر کتابخانهٔ به‌دردبخوری را می‌آورد، در وب، روی سرور و در همهٔ اپ‌ها.</value>
     </data>
     <data name="AppHomeAnyLibraryLead" xml:space="preserve">
-        <value>معماری پروژهٔ شما اجازه می‌دهد Java، Swift، Objective-C، Kotlin، JavaScript و C# .NET را داخل آن به کار ببرید، و همین حالا هم همین کار را می‌کند: JavaScript آن با packageهای npm ساخته می‌شود و کتابخانهٔ بومی خود Firebase اعلان‌های Push آن را در Android می‌گیرد. هر کتابخانهٔ دیگری را هم می‌پذیرد:</value>
+        <value>UI اپ شما در مرورگر اجرا می‌شود و در اپ‌ها داخل یک WebView، پس HTML، CSS و JavaScript آنجا کار می‌کنند و C# .NET هم: در مرورگر از راه WebAssembly و در اپ‌ها به‌صورت بومی. بیرون از مرورگر، کد اپ بومی اجرا می‌شود، پس کتابخانه‌های Java و Kotlin روی Android کار می‌کنند و کتابخانه‌های Swift و Objective-C روی iPhone، iPad و Mac. همین حالا هم JavaScript خودش را در مرورگر و WebView اجرا می‌کند، و کتابخانهٔ بومی خود Firebase را برای اعلان‌های Push در Android. هر کتابخانهٔ دیگری را هم می‌پذیرد:</value>
     </data>
     <data name="AppHomeAnyLibraryCSharp" xml:space="preserve">
         <value>هر package، مستقیم از NuGet</value>
