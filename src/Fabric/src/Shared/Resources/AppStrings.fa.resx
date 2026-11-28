@@ -2072,7 +2072,7 @@
     <value>دوباره امتحان کنید</value>
   </data>
     <data name="NewProjectInstallerNotSigned" xml:space="preserve">
-    <value>نصب‌کنندهٔ یک‌خطی برای {0} هنوز امضا نشده، پس فعلاً دو مرحله دارد: ابزارهای رایگان برنامه‌نویسی Microsoft را از dot.net نصب کنید، بعد این دو خط را بچسبانید.</value>
+    <value>نصب‌کنندهٔ یک‌خطی برای {0} هنوز امضا نشده، پس فعلاً دو مرحله دارد: ابزارهای رایگان برنامه‌نویسی Microsoft را با دکمهٔ زیر نصب کنید، بعد این دو خط را بچسبانید.</value>
   </data>
     <data name="NewProjectGetDeveloperTools" xml:space="preserve">
     <value>دریافت ابزارهای برنامه‌نویسی</value>
@@ -2165,7 +2165,7 @@
     <value>یک کامپیوتر Linux با {0} گیگابایت حافظه و {1} گیگابایت فضای خالی.</value>
   </data>
     <data name="NewProjectPlanSdk" xml:space="preserve">
-    <value>bit CLI و ابزارهای رایگانی را که اپ‌تان با آن‌ها ساخته می‌شود (Microsoft .NET) نصب می‌کند، فقط برای کاربر شما.</value>
+    <value>bit CLI و ابزارهای رایگان Microsoft را که اپ‌تان با آن‌ها ساخته می‌شود نصب می‌کند، فقط برای کاربر شما. معماری پروژهٔ شما اجازه می‌دهد Java، Swift، Objective-C، Kotlin، JavaScript و C# .NET را داخل آن به کار ببرید.</value>
   </data>
     <data name="NewProjectPlanTools" xml:space="preserve">
     <value>Node.js، Git و VS Code را همراه Claude Code نصب می‌کند، هر کدام فقط اگر از قبل نباشد.</value>
@@ -5315,7 +5315,7 @@
     <value>داخلی</value>
   </data>
     <data name="NewProjectOptionFramework" xml:space="preserve">
-    <value>نسخه‌ی .NET</value>
+    <value>نسخهٔ C# .NET</value>
   </data>
     <data name="NewProjectOptionTheme" xml:space="preserve">
     <value>Design system</value>
@@ -5339,7 +5339,7 @@
     <value>آنچه پروژه علاوه بر قابلیت‌های شما با خودش دارد.</value>
   </data>
     <data name="NewProjectOptionFrameworkLead" xml:space="preserve">
-    <value>نسخه‌ای از .NET که پروژه روی آن ساخته می‌شود.</value>
+    <value>نسخه‌ای از C# .NET که پروژه روی آن ساخته می‌شود. معماری پروژه اجازه می‌دهد Java، Swift، Objective-C، Kotlin و JavaScript را هم داخل آن به کار ببرید.</value>
   </data>
     <data name="NewProjectOptionThemeLead" xml:space="preserve">
     <value>ظاهری که دکمه‌ها، فیلدها و منوهای اپ شما با آن شروع می‌کنند. هر کدام حالت روشن و تیره دارد.</value>
@@ -8812,7 +8812,7 @@
     <value>یک نصب‌کنندهٔ کوتاه را از bitfabric.co اجرا می‌کند؛ اسکریپتی که هر کسی می‌تواند بخواند:</value>
   </data>
     <data name="NewProjectSafeForYourUser" xml:space="preserve">
-    <value>نصب‌کننده ⁨.NET⁩ مایکروسافت را از خود مایکروسافت و bit CLI را از nuget.org، در پوشهٔ کاربر شما و بدون دسترسی مدیر سیستم نصب می‌کند.</value>
+    <value>نصب‌کننده ابزارهای رایگان برنامه‌نویسی Microsoft را از خود Microsoft و bit CLI را از nuget.org، در پوشهٔ کاربر شما و بدون دسترسی مدیر سیستم نصب می‌کند.</value>
   </data>
     <data name="NewProjectSafeSigned" xml:space="preserve">
     <value>bit CLI، source-available است. GitHub Actions آن را از مخزن عمومی bitfoundation/bitfabric می‌سازد، با Azure Artifact Signing مایکروسافت (که پیش‌تر Trusted Signing نام داشت) امضا می‌کند و برای هر build یک attestation در GitHub ثبت می‌کند.</value>
@@ -11458,10 +11458,10 @@
     <value>آن را در یک terminal بچسبانید. همان‌ها را برای کاربر شما، بدون sudo، نصب می‌کند.</value>
   </data>
   <data name="CliInstallSdk" xml:space="preserve">
-    <value>وقتی ⁦.NET SDK⁩ از قبل نصب است</value>
+    <value>وقتی ابزارهای برنامه‌نویسی Microsoft از قبل نصب است</value>
   </data>
   <data name="CliInstallSdkText" xml:space="preserve">
-    <value>نسخهٔ ۱۰ یا بالاتر. bit CLI از nuget.org به‌عنوان ابزاری برای کاربر شما نصب می‌شود.</value>
+    <value>نسخهٔ ۱۰ یا بالاتر از SDK مربوط به C# .NET. معماری پروژهٔ شما اجازه می‌دهد Java، Swift، Objective-C، Kotlin و JavaScript را هم داخل آن به کار ببرید. bit CLI از nuget.org به‌عنوان ابزاری برای کاربر شما نصب می‌شود.</value>
   </data>
   <data name="CliInstallThen" xml:space="preserve">
     <value>بعد یک terminal تازه باز کنید: {0} همهٔ فرمان‌ها را فهرست می‌کند.</value>
@@ -12239,18 +12239,18 @@
         <value>نه فقط مال ما: AI شما هر کتابخانهٔ به‌دردبخوری را می‌آورد، در وب، روی سرور و در همهٔ اپ‌ها.</value>
     </data>
     <data name="AppHomeAnyLibraryLead" xml:space="preserve">
-        <value>پروژهٔ شما همین حالا از کتابخانه‌هایی به چند زبان استفاده می‌کند، مثل SDK بومی خود Firebase برای اعلان‌های Push، و هر کتابخانهٔ دیگری را هم می‌پذیرد:</value>
+        <value>معماری پروژهٔ شما اجازه می‌دهد Java، Swift، Objective-C، Kotlin، JavaScript و C# .NET را داخل آن به کار ببرید، و همین حالا هم همین کار را می‌کند: JavaScript آن با packageهای npm ساخته می‌شود و کتابخانهٔ بومی خود Firebase اعلان‌های Push آن را در Android می‌گیرد. هر کتابخانهٔ دیگری را هم می‌پذیرد:</value>
     </data>
     <data name="AppHomeAnyLibraryCSharp" xml:space="preserve">
-        <value>هر package از NuGet</value>
+        <value>هر package، مستقیم از NuGet</value>
     </data>
     <data name="AppHomeAnyLibraryJavaScript" xml:space="preserve">
-        <value>هر package از npm</value>
+        <value>هر package، مستقیم از npm</value>
     </data>
     <data name="AppHomeAnyLibraryJavaAndKotlin" xml:space="preserve">
-        <value>کتابخانه‌های Android</value>
+        <value>کتابخانه‌های Android، مستقیم از Maven</value>
     </data>
     <data name="AppHomeAnyLibraryObjectiveC" xml:space="preserve">
-        <value>کتابخانه‌های iPhone، iPad و Mac</value>
+        <value>کتابخانه‌های iPhone، iPad و Mac، با یک binding که AI شما می‌نویسد</value>
     </data>
 </root>

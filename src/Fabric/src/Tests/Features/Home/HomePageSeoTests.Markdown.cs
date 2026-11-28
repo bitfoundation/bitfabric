@@ -16,6 +16,26 @@ public partial class HomePageSeoTests
     /// <summary>The longest /llms-full.txt may grow before someone looks at what made it grow: what the assistant reads with every question.</summary>
     private const int LlmsFullMaxLength = 400_000;
 
+    /// <summary>The languages a page names beside C# .NET whenever it names it.</summary>
+    private static readonly string[] ProjectLanguages = ["Java", "Swift", "Objective-C", "Kotlin", "JavaScript"];
+
+    /// <summary>
+    /// The site never names .NET alone: only as C# .NET, beside the other languages the project's architecture lets it use
+    /// (bitfabric-internal/specs/product.md, Decisions, 2026-11-29). ASP.NET or a bare .NET in <paramref name="text"/> fails.
+    /// </summary>
+    private static void AssertNoDotNetAlone(string text, string where)
+    {
+        Assert.DoesNotMatchRegex(@"(?<!C# )\.NET", text, $"{where} names .NET only as C# .NET.");
+
+        if (text.Contains("C# .NET", StringComparison.Ordinal) is false)
+            return;
+
+        foreach (var language in ProjectLanguages)
+        {
+            Assert.Contains(language, text, $"{where} names {language} beside C# .NET.");
+        }
+    }
+
     [TestMethod]
     public async Task EveryPage_Should_HaveACleanMarkdownCopy_AndLlmsFullAllOfThem()
     {
@@ -54,6 +74,7 @@ public partial class HomePageSeoTests
             }
 
             Assert.MatchesRegex(@"(?m)^#{1,6} \S", markdown, $"{url} keeps its page's headings.");
+            AssertNoDotNetAlone(markdown, url);
             Assert.DoesNotMatchRegex(@"\]\(/", markdown, $"{url}'s links are absolute, so an agent can follow them.");
         }
 
