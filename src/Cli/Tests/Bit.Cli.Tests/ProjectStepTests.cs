@@ -158,6 +158,22 @@ public class ProjectStepTests
     }
 
     [TestMethod]
+    public async Task GitInsideAnExistingRepository_Should_TurnOnLongPathsInThatRepository()
+    {
+        using var host = new TestHost(HostOs.Windows);
+        host.Runner.Executables["git"] = "git";
+        host.Runner.On("git", "rev-parse", 0, "C:/repos/Monorepo");
+        var project = CreateFakeProject(host, "Contoso");
+
+        var result = await new ProjectSteps(host.Services, project).GitAsync(_ => { }, CancellationToken.None);
+
+        Assert.AreEqual(StepStatus.Skipped, result.Status, result.Detail);
+        var config = host.Runner.Calls.Single(c => string.Join(' ', c.Arguments) == "config core.longpaths true");
+        Assert.AreEqual(Path.GetDirectoryName(project.Directory), config.WorkingDirectory);
+        Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.FirstOrDefault() is "init"), "No repository goes inside the existing one.");
+    }
+
+    [TestMethod]
     [DataRow(false)]
     [DataRow(true)]
     public async Task Git_Should_LeaveNoAutomaticMaintenanceRunningInTheNewRepository(bool inheritsGitConfig)

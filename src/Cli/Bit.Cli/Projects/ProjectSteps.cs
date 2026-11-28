@@ -100,8 +100,16 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
 
         var parentRepository = await Git(["rev-parse", "--show-toplevel"], cancellationToken, Path.GetDirectoryName(project.Directory));
 
+        // A project's paths go past Windows' 260 characters; the setting stays in the repository that holds them, not in the user's git configuration
         if (parentRepository.Succeeded)
+        {
+            if (cli.Environment.IsWindows)
+            {
+                await Git(["config", "core.longpaths", "true"], cancellationToken, Path.GetDirectoryName(project.Directory));
+            }
+
             return StepResult.Skipped("Skipped git", $"the project is inside {parentRepository.Output.Trim()}, an existing repository");
+        }
 
         var init = await Git(["init", "-b", "main"], cancellationToken);
 
@@ -118,7 +126,6 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         if (init.Succeeded is false)
             return StepResult.FromProcess(init, "", title, followUp);
 
-        // A project's paths go past Windows' 260 characters; the setting stays in this repository, not in the user's git configuration
         if (cli.Environment.IsWindows)
         {
             await Git(["config", "core.longpaths", "true"], cancellationToken);
