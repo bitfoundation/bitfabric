@@ -420,7 +420,7 @@ public class LicenseTests
             return new ProcessResult { ExitCode = 0 };
         });
 
-        Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--template-package", NewWorkflowTests.FakeTemplatePackage(host), "--yes", "--no-setup"), host.Output);
+        Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--template-package", NewWorkflowTests.FakeTemplatePackage(host), "--yes", "--no-setup", "--no-trust"), host.Output);
 
         var directory = Path.Combine(host.WorkingDirectory, "Contoso");
         var bitJson = JsonNode.Parse(File.ReadAllText(Path.Combine(directory, "bit.json")))!.AsObject();
@@ -466,7 +466,7 @@ public class LicenseTests
         host.Runner.On("git", "rev-parse", 128, "fatal: not a git repository");
         host.Runner.On("git", "rev-list --max-parents=0 HEAD", 0, "0123456789abcdef0123456789abcdef01234567");
 
-        Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--template-package", NewWorkflowTests.FakeTemplatePackage(host), "--yes", "--no-setup"), host.Output);
+        Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--template-package", NewWorkflowTests.FakeTemplatePackage(host), "--yes", "--no-setup", "--no-trust"), host.Output);
 
         var bitJson = JsonNode.Parse(File.ReadAllText(Path.Combine(host.WorkingDirectory, "Contoso", "bit.json")))!.AsObject();
         Assert.IsTrue(Guid.TryParse(bitJson["projectId"]?.GetValue<string>(), out _));
@@ -487,7 +487,7 @@ public class LicenseTests
         host.Runner.On("git", "rev-parse", 128, "fatal: not a git repository");
         host.Runner.On("git", "rev-list --max-parents=0 HEAD", 0, "0123456789abcdef0123456789abcdef01234567");
 
-        Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--template-package", NewWorkflowTests.FakeTemplatePackage(host), "--project-id", $"{given:D}", "--yes", "--no-setup"), host.Output);
+        Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--template-package", NewWorkflowTests.FakeTemplatePackage(host), "--project-id", $"{given:D}", "--yes", "--no-setup", "--no-trust"), host.Output);
 
         var directory = Path.Combine(host.WorkingDirectory, "Contoso");
         var bitJson = JsonNode.Parse(File.ReadAllText(Path.Combine(directory, "bit.json")))!.AsObject();
@@ -510,7 +510,7 @@ public class LicenseTests
     {
         using var host = new TestHost(HostOs.Linux);
 
-        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("new", "Contoso", "--template-package", NewWorkflowTests.FakeTemplatePackage(host), "--project-id", given, "--yes", "--no-setup"), host.Output);
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("new", "Contoso", "--template-package", NewWorkflowTests.FakeTemplatePackage(host), "--project-id", given, "--yes", "--no-setup", "--no-trust"), host.Output);
         StringAssert.Contains(host.FlatOutput, "--project-id takes a project's id: a GUID such as 3f2504e0-4f89-41d3-9a0c-0305e82c3301, and not all zeros.");
         Assert.IsFalse(host.Runner.Calls.Any(call => call.FileName is "dotnet"), "Nothing ran.");
         Assert.IsFalse(Directory.Exists(Path.Combine(host.WorkingDirectory, "Contoso")));
@@ -536,7 +536,7 @@ public class LicenseTests
         host.Runner.On("git", "rev-parse", 128, "fatal: not a git repository");
         host.Runner.On("git", "rev-list --max-parents=0 HEAD", 0, "0123456789abcdef0123456789abcdef01234567");
 
-        Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--template-package", NewWorkflowTests.FakeTemplatePackage(host), "--yes", "--no-setup"), host.Output);
+        Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--template-package", NewWorkflowTests.FakeTemplatePackage(host), "--yes", "--no-setup", "--no-trust"), host.Output);
 
         using var trial = JsonDocument.Parse(host.BitFabric.Requests.Single());
         Assert.AreEqual(ci, trial.RootElement.TryGetProperty("ci", out var named) ? named.GetString() : null);
@@ -589,7 +589,7 @@ public class LicenseTests
         GeneratesAProject(host);
         RunsGitForReal(host);
 
-        Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--template-package", NewWorkflowTests.FakeTemplatePackage(host), "--project-id", $"{theirs:D}", "--yes", "--no-setup"), host.Output);
+        Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--template-package", NewWorkflowTests.FakeTemplatePackage(host), "--project-id", $"{theirs:D}", "--yes", "--no-setup", "--no-trust"), host.Output);
 
         var directory = Path.Combine(host.WorkingDirectory, "Contoso");
         var bitJsonPath = Path.Combine(directory, "bit.json");

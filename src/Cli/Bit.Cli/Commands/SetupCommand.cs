@@ -16,12 +16,14 @@ public static class SetupCommand
         var pathArgument = new Argument<string?>("folder-or-repository") { Description = "The project's folder, or its repository's address to clone it first, e.g. https://github.com/contoso/Contoso. Default: the current folder.", Arity = ArgumentArity.ZeroOrOne };
         var ideOption = new Option<string?>("--ide") { Description = "Open the project in this IDE when done: code, vs, rider or none. Default: VS Code, when it's installed.", HelpName = "code|vs|rider|none" };
         ideOption.AcceptOnlyFromAmong(IdeLocator.VsCode, IdeLocator.VisualStudio, IdeLocator.Rider, IdeLocator.None);
+        var noTrust = new Option<bool>("--no-trust") { Description = "Don't mark the folder as trusted for VS Code and the AI coding tools." };
         var noOpen = new Option<bool>("--no-open") { Description = "Don't open an IDE." };
 
-        var command = new Command("setup", "Get an existing bit Boilerplate project ready on this machine: clone it when given its repository's address, then tools, workloads, packages, build and IDE. Also adds an app later, e.g. bit setup --platforms android.")
+        var command = new Command("setup", "Get an existing bit Boilerplate project ready on this machine: clone it when given its repository's address, then tools, workloads, packages, build, trust and IDE. Also adds an app later, e.g. bit setup --platforms android.")
         {
             pathArgument,
             ideOption,
+            noTrust,
             noOpen
         };
 
@@ -215,6 +217,12 @@ public static class SetupCommand
                         await NewWorkflow.RunProjectStepAsync(steps, context, "migration", "Adding the Initial EF Core migration", projectSteps.MigrationAsync, cancellationToken);
                     }
 
+                    // As bit new does, so a clone on a teammate's computer opens without the prompts a new project skips; CI has no one to prompt
+                    if (parseResult.GetValue(noTrust) is false && cli.Environment.IsCI is false)
+                    {
+                        await NewWorkflow.RunProjectStepAsync(steps, context, "trust", "Trusting the folder", projectSteps.TrustAsync, cancellationToken);
+                    }
+
                     if (cli.Environment.IsCI is false && (ide is IdeLocator.VsCode || IdeLocator.FindVsCode(cli.Environment, cli.Runner) is not null))
                     {
                         await NewWorkflow.RunProjectStepAsync(steps, context, "vscode-extensions", "Installing VS Code extensions", projectSteps.VsCodeExtensionsAsync, cancellationToken);
@@ -237,7 +245,7 @@ public static class SetupCommand
 
                 if (ide is not IdeLocator.None)
                 {
-                    await NewWorkflow.RunProjectStepAsync(steps, context, "open", "Opening the IDE", (progress, ct) => projectSteps.OpenIdeAsync(ide, progress, ct), cancellationToken);
+                    await NewWorkflow.RunProjectStepAsync(steps, context, "open", "Opening the IDE", (progress, ct) => projectSteps.OpenIdeAsync(ide, progress, ct, isTrusted: parseResult.GetValue(noTrust) is false), cancellationToken);
                 }
             }
             catch (OperationCanceledException) when (projectSteps.Running is not null || projectSteps.Workbench is not null || projectSteps.LandingPage is not null)

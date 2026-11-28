@@ -4,6 +4,7 @@ using Bit.Cli.Infrastructure;
 using Bit.Cli.Telemetry;
 using Bit.Cli.Templates;
 using Bit.Cli.Tools;
+using Bit.Cli.Trust;
 using Spectre.Console;
 
 namespace Bit.Cli.Projects;
@@ -872,6 +873,31 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         return new ProcessSpec { FileName = "aspire", Arguments = arguments, WorkingDirectory = project.Directory, Environment = environment, OnOutputLine = progress, Timeout = timeout };
     }
 
+    public Task<StepResult> TrustAsync(Action<string> progress, CancellationToken cancellationToken)
+    {
+        var context = new TrustContext(cli.Environment, Runner);
+        var outcomes = TrustWriters.All.Select(writer =>
+        {
+            var outcome = writer.Trust(context, project.Directory);
+            cli.Log.Write($"trust {outcome.Tool}: {outcome.Kind} {outcome.Detail}");
+            return outcome;
+        }).ToList();
+
+        var trusted = outcomes.Where(o => o.Kind is TrustResultKind.Trusted or TrustResultKind.AlreadyTrusted).Select(o => o.Tool).ToList();
+        var notes = outcomes.Where(o => o.Kind is TrustResultKind.Skipped or TrustResultKind.Failed).Select(o => $"{o.Tool}: {o.Detail}").ToList();
+
+        if (trusted.Count == 0 && notes.Count == 0)
+            return Task.FromResult(StepResult.Skipped("Skipped trust", "none of VS Code, Claude Code, Copilot CLI, Codex or Gemini CLI is installed"));
+
+        var title = trusted.Count == 0 ? "Couldn't trust the folder" : $"Trusted for {string.Join(" · ", trusted)}";
+
+        return Task.FromResult(notes.Count == 0
+            ? StepResult.Succeeded(title)
+            : StepResult.Warning(title, string.Join("; ", notes), hint: outcomes.Any(o => o.Tool is "VS Code" && o.Kind is not (TrustResultKind.Trusted or TrustResultKind.AlreadyTrusted))
+                ? "Close VS Code and run bit trust in the project folder, or answer VS Code's trust prompt."
+                : null));
+    }
+
     public async Task<StepResult> PlaywrightAsync(Action<string> progress, CancellationToken cancellationToken)
     {
         var everyBrowser = cli.Environment.IsCI;
@@ -1019,10 +1045,10 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
     }
 
     /// <summary>
-    /// Opens the project in an IDE. VS Code opens it without its Workspace Trust prompt, for that window only: bit writes no
-    /// trust into VS Code's or the AI tools' own files, which apply to the whole machine.
+    /// Opens the project in an IDE. VS Code skips its Workspace Trust prompt for the folder bit trusted itself; a folder left
+    /// untrusted, such as with bit setup --no-trust, keeps VS Code's own checks.
     /// </summary>
-    public async Task<StepResult> OpenIdeAsync(string ide, Action<string> progress, CancellationToken cancellationToken)
+    public async Task<StepResult> OpenIdeAsync(string ide, Action<string> progress, CancellationToken cancellationToken, bool isTrusted = true)
     {
         var found = IdeLocator.Find(ide, cli.Environment, Runner);
 
@@ -1034,7 +1060,9 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
             IdeLocator.VsCode => new ProcessSpec
             {
                 FileName = found.Executable,
-                Arguments = ["--disable-workspace-trust", project.Directory, Path.Combine(project.Directory, "README.md")]
+                Arguments = isTrusted
+                    ? ["--disable-workspace-trust", project.Directory, Path.Combine(project.Directory, "README.md")]
+                    : [project.Directory, Path.Combine(project.Directory, "README.md")]
             },
             IdeLocator.VisualStudio => new ProcessSpec { FileName = found.Executable, Arguments = [File.Exists(project.Solution) ? project.Solution : project.WebSolutionFilter] },
             _ => new ProcessSpec { FileName = found.Executable, Arguments = [File.Exists(project.Solution) ? project.Solution : project.Directory] }

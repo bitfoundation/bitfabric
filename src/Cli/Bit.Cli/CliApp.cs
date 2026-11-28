@@ -28,6 +28,7 @@ public static class CliApp
             CodespaceCommand.Create(services),
             DiffCommand.Create(services),
             DoctorCommand.Create(services),
+            TrustCommand.Create(services),
             CleanCommand.Create(services),
             RenameCommand.Create(services),
             RemoveCommand.Create(services),

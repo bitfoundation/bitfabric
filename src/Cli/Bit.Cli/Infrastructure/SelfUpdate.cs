@@ -22,7 +22,7 @@ public sealed partial class SelfUpdate(CliServices cli)
 
     public static readonly TimeSpan UpdatePause = TimeSpan.FromHours(1);
 
-    public static readonly IReadOnlySet<string> CommandsWithoutAProject = new HashSet<string> { "new", "remove", "decode", "update", "about", "telemetry", Tools.AdministratorSession.CommandName };
+    public static readonly IReadOnlySet<string> CommandsWithoutAProject = new HashSet<string> { "new", "remove", "decode", "trust", "update", "about", "telemetry", Tools.AdministratorSession.CommandName };
 
     public static readonly TimeSpan NewerBitPause = TimeSpan.FromDays(1);
 

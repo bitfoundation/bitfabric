@@ -168,6 +168,11 @@ public sealed partial class NewWorkflow(CliServices cli)
                     await RunProjectStepAsync(steps, context, "migration", "Adding the Initial EF Core migration", projectSteps.MigrationAsync, cancellationToken);
                 }
 
+                if (request.NoTrust is false)
+                {
+                    await RunProjectStepAsync(steps, context, "trust", "Trusting the folder", projectSteps.TrustAsync, cancellationToken);
+                }
+
                 if (ide is IdeLocator.VsCode)
                 {
                     await RunProjectStepAsync(steps, context, "vscode-extensions", "Installing VS Code extensions", projectSteps.VsCodeExtensionsAsync, cancellationToken);
@@ -205,7 +210,7 @@ public sealed partial class NewWorkflow(CliServices cli)
 
             if (ide is not IdeLocator.None)
             {
-                await RunProjectStepAsync(steps, context, "open", "Opening the IDE", (progress, ct) => projectSteps.OpenIdeAsync(ide, progress, ct), cancellationToken);
+                await RunProjectStepAsync(steps, context, "open", "Opening the IDE", (progress, ct) => projectSteps.OpenIdeAsync(ide, progress, ct, isTrusted: request.NoTrust is false), cancellationToken);
             }
 
             WriteSummary(cli, steps, context, selection, stopwatch.Elapsed, request.NoSetup);
@@ -604,6 +609,7 @@ public sealed partial class NewWorkflow(CliServices cli)
         if (request.NoRestore is false || request.NoBuild is false) stepsList.Add(RestoreAndBuild("the web app"));
         if (request.NoBuild is false && request.NoBrowsers is false) stepsList.Add(cli.Environment.IsCI ? "Playwright's browsers" : "Chromium for UI tests");
         if (request.NoMigration is false && request.NoRestore is false && selection.Database is not "Other") stepsList.Add("initial migration");
+        if (request.NoTrust is false) stepsList.Add("trust for VS Code and AI tools");
         if (ide is IdeLocator.VsCode) stepsList.Add("VS Code extensions");
         if (runMode is not ProjectRunMode.None) stepsList.Add(ProjectRun.PlanText(runMode, selection.Aspire));
         if (request.NoFormat is false) stepsList.Add("dotnet format");

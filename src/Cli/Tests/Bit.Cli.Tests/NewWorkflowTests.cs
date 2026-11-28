@@ -15,7 +15,7 @@ public class NewWorkflowTests
         var package = FakeTemplatePackage(host);
         GeneratesProjects(host);
 
-        var exitCode = await host.RunAsync("new", "Contoso", "--template-package", package, "--yes", "--no-setup", "--no-git");
+        var exitCode = await host.RunAsync("new", "Contoso", "--template-package", package, "--yes", "--no-setup", "--no-git", "--no-trust");
 
         Assert.AreEqual(0, exitCode, host.Output);
         Assert.IsTrue(File.Exists(Path.Combine(host.WorkingDirectory, "Contoso", "src", "Server", "Contoso.Server.Api", "AppCertificate.key")));
@@ -41,7 +41,7 @@ public class NewWorkflowTests
 
         using (DenyWrites(host.WorkingDirectory))
         {
-            exitCode = await host.RunAsync("new", "Contoso", "--template-package", package, "--yes", "--no-setup", "--no-git");
+            exitCode = await host.RunAsync("new", "Contoso", "--template-package", package, "--yes", "--no-setup", "--no-git", "--no-trust");
         }
 
         Assert.AreEqual(0, exitCode, host.Output);
@@ -83,7 +83,7 @@ public class NewWorkflowTests
         host.Runner.On("dotnet", "workload list", 0, "Installed Workload Id\n---\nwasm-tools   10.0.12/10.0.100   SDK 10.0.400\n");
         var project = Path.Combine(host.WorkingDirectory, "Contoso");
 
-        Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--template-package", FakeTemplatePackage(host), "--yes", "--no-setup", "--no-git"), host.Output);
+        Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--template-package", FakeTemplatePackage(host), "--yes", "--no-setup", "--no-git", "--no-trust"), host.Output);
         Assert.AreEqual(0, await host.RunAsync("setup", project, "--yes", "--no-run"), host.Output);
 
         var dotnetCalls = host.Runner.Calls.Where(c => c.FileName is "dotnet").Select(c => string.Join(' ', c.Arguments)).ToList();
@@ -108,7 +108,7 @@ public class NewWorkflowTests
         host.Runner.On("dotnet", "workload list", 0, "Installed Workload Id\n---\nwasm-tools   10.0.12/10.0.100   SDK 10.0.400\n");
         host.Runner.On("dotnet", "restore", 1, "Contoso.Web.slnf : error NU1301: Unable to load the service index for source https://nuget.contoso.local/v3/index.json.");
 
-        var exitCode = await host.RunAsync("new", "Contoso", "--template-package", package, "--yes", "--no-git");
+        var exitCode = await host.RunAsync("new", "Contoso", "--template-package", package, "--yes", "--no-git", "--no-trust");
 
         Assert.AreEqual(CliApp.ExitFailed, exitCode, host.Output);
 
@@ -130,7 +130,7 @@ public class NewWorkflowTests
         var package = FakeTemplatePackage(host);
         GeneratesProjects(host);
 
-        var exitCode = await host.RunAsync("new", "Contoso", "--template-package", package, "--yes", "--no-git", "--no-tools", "--no-run", "--platforms", "android");
+        var exitCode = await host.RunAsync("new", "Contoso", "--template-package", package, "--yes", "--no-git", "--no-trust", "--no-tools", "--no-run", "--platforms", "android");
 
         Assert.AreEqual(0, exitCode, host.Output);
         AssertInOrder(host, [
@@ -184,7 +184,7 @@ public class NewWorkflowTests
     }
 
     [TestMethod]
-    public async Task SetupWithARepositoryAddress_Should_CloneItThenSetItUpAndOpenVsCode()
+    public async Task SetupWithARepositoryAddress_Should_CloneItThenSetItUpTrustItAndOpenVsCode()
     {
         using var host = new TestHost(HostOs.Linux);
         host.AllToolsInstalled();
@@ -192,7 +192,7 @@ public class NewWorkflowTests
         ClonesProject(host, "Contoso");
         var directory = Path.Combine(host.WorkingDirectory, "Contoso");
 
-        // Claude Code is installed: its own file, which applies to the whole machine, stays as it is
+        // Claude Code is installed, so its trust store is one the folder can be written into
         var claudeConfig = Path.Combine(host.Home, ".claude.json");
         File.WriteAllText(claudeConfig, "{}");
 
@@ -203,9 +203,30 @@ public class NewWorkflowTests
         Assert.AreEqual("0", clone.Environment!["GIT_TERMINAL_PROMPT"], "Nobody could answer git's prompt for a password here, so it fails rather than waits.");
         AssertInOrder(host, ["clone", "build src/Workbench/Contoso.Workbench.csproj", "restore Contoso.Web.slnf", "build Contoso.Web.slnf", "--disable-workspace-trust"]);
         StringAssert.Contains(host.FlatOutput, "Cloned Contoso");
+        StringAssert.Matches(host.FlatOutput, new System.Text.RegularExpressions.Regex("Trusted for (VS Code · )?Claude Code"));
         StringAssert.Contains(host.FlatOutput, "Opened");
         StringAssert.Contains(host.FlatOutput, "Contoso is ready");
-        Assert.AreEqual("{}", File.ReadAllText(claudeConfig));
+
+        var projects = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(claudeConfig))!["projects"]!;
+
+        foreach (var key in Trust.ClaudeCodeTrust.ProjectKeys(Trust.TrustWriter.NormalizeFolder(directory, host.Environment), host.Environment))
+        {
+            Assert.IsTrue(projects[key]!["hasTrustDialogAccepted"]!.GetValue<bool>(), key);
+        }
+    }
+
+    [TestMethod]
+    public async Task SetupWithoutTrust_Should_LeaveVsCodesWorkspaceTrustOn()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        host.AllToolsInstalled();
+        host.Runner.Executables["git"] = "git";
+        ClonesProject(host, "Contoso");
+
+        Assert.AreEqual(0, await host.RunAsync("setup", "https://github.com/contoso/Contoso", "--yes", "--no-run", "--no-browsers", "--no-trust"), host.Output);
+
+        var open = host.Runner.Calls.Single(c => c.Arguments.Contains(Path.Combine(host.WorkingDirectory, "Contoso", "README.md")));
+        CollectionAssert.DoesNotContain(open.Arguments.ToArray(), "--disable-workspace-trust", "A folder bit didn't trust keeps VS Code's own checks.");
     }
 
     [TestMethod]
@@ -448,7 +469,7 @@ public class NewWorkflowTests
 
         Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--template-package", FakeTemplatePackage(host), "--platforms", "android", "--dry-run", "--yes"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, ".NET SDK check, container runtime for Aspire, build and open the Workbench, build and open the landing page, WebAssembly build support, restore and build the web app, Chromium for UI tests, initial migration, VS Code extensions, start it with Aspire and open the dashboard and the app, dotnet format, Android build support, restore and build the native apps, open in VS Code");
+        StringAssert.Contains(host.FlatOutput, ".NET SDK check, container runtime for Aspire, build and open the Workbench, build and open the landing page, WebAssembly build support, restore and build the web app, Chromium for UI tests, initial migration, trust for VS Code and AI tools, VS Code extensions, start it with Aspire and open the dashboard and the app, dotnet format, Android build support, restore and build the native apps, open in VS Code");
     }
 
     [TestMethod]
@@ -457,7 +478,7 @@ public class NewWorkflowTests
         using var host = new TestHost(HostOs.Linux);
         host.Runner.On("dotnet", "new install", 1, "error: Bit.Boilerplate@0.0.0 could not be installed, the package does not exist.");
 
-        var exitCode = await host.RunAsync("new", "Contoso", "--template-package", FakeTemplatePackage(host), "--yes", "--no-setup", "--no-git");
+        var exitCode = await host.RunAsync("new", "Contoso", "--template-package", FakeTemplatePackage(host), "--yes", "--no-setup", "--no-git", "--no-trust");
 
         Assert.AreEqual(CliApp.ExitFailed, exitCode, host.Output);
         StringAssert.Contains(host.Output, "Contoso wasn't created");

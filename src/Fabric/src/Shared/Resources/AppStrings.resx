@@ -11352,6 +11352,9 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="CliRefDoctor" xml:space="preserve">
     <value>Checks this computer for the tools a project needs, and installs what's missing with --fix.</value>
   </data>
+  <data name="CliRefTrust" xml:space="preserve">
+    <value>Marks a project's folder as trusted for VS Code, Claude Code, Copilot CLI, Codex and Gemini CLI.</value>
+  </data>
   <data name="CliRefClean" xml:space="preserve">
     <value>Deletes the project's build outputs and downloaded packages, so the next build starts fresh.</value>
   </data>
