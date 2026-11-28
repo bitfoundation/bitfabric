@@ -44,9 +44,8 @@ public partial class UITests : AppPageTest
         await Expect(Page.GetByRole(AriaRole.Button, new() { Name = userFullName })).ToBeVisibleAsync();
         await Expect(Page.Locator(".bit-prs.persona").First).ToContainTextAsync(userFullName);
         await Expect(Page.Locator(".bit-prs.persona").Last).ToContainTextAsync(userFullName);
-        // The "Sign in" affordance is a BitActionButton WITH an Href, so it renders as an <a> - role link, not button.
-        // Exact = true additionally stops the locator matching the neighbouring "Sign in (Popup)" button by substring.
-        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.SignIn, Exact = true })).ToBeHiddenAsync();
+        // The "Sign in" affordance opens the popup, so it is a button; Exact = true keeps it from matching other names by substring.
+        await Expect(Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.SignIn, Exact = true })).ToBeHiddenAsync();
     }
 
     [TestMethod]
@@ -61,7 +60,7 @@ public partial class UITests : AppPageTest
         await Expect(AppShellPage.NavPanelItem(Page, AppStrings.Settings)).ToBeVisibleAsync();
         await Expect(AppShellPage.NavPanelGroup(Page, AppStrings.Management)).ToBeVisibleAsync();
         await Expect(AppShellPage.CurrentTenant(Page)).ToBeVisibleAsync();
-        await Expect(AppShellPage.NavPanelLink(Page, AppStrings.SignIn)).ToHaveCountAsync(0);
+        await Expect(AppShellPage.NavPanelButton(Page, AppStrings.SignIn)).ToHaveCountAsync(0);
 
         await AppShellPage.NavPanelGroup(Page, AppStrings.Management).ClickAsync();
 

@@ -19,7 +19,7 @@ public static partial class PageUrls
     public const string Features = "/features";
 
     /// <summary>Everything about bit Fabric on one page, the home page as it was until 2026-11-18. In no menu (bitfabric-internal/specs/home-page.md).</summary>
-    [Description("Everything about bit Fabric on one page: what it adds, how it compares, every feature a project starts with, each with a short film, and what bitfabric.co costs to run.")]
+    [Description("Everything about bit Fabric on one page: what it adds, how it compares, every feature a project starts with, each with a short film, and what your project will probably cost.")]
     public const string Contents = "/contents";
 
     /// <summary>What bit Fabric costs today and what the visitor pays others (bitfabric-internal/specs/home-page.md, 2026-11-19); <c>/pricing.md</c> is the same as Markdown.</summary>

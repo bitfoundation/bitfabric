@@ -688,9 +688,6 @@
   <data name="SignIn" xml:space="preserve">
     <value>登录</value>
   </data>
-  <data name="SignInByModal" xml:space="preserve">
-    <value>登录（弹出窗口）</value>
-  </data>
   <data name="Confirm" xml:space="preserve">
     <value>确认</value>
   </data>

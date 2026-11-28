@@ -11,7 +11,7 @@ namespace Bit.Fabric.Tests.Features.Home;
 public partial class HomePageSeoTests
 {
     /// <summary>What belongs to the app's chrome or controls, and never to a page's copy.</summary>
-    private static readonly string[] MarkdownChrome = ["Sign in (Popup)", "Update ready to install", "(opens in a new tab)", "Copy the link to this section", "<div", "<span", "<button", "<svg"];
+    private static readonly string[] MarkdownChrome = ["Update ready to install", "(opens in a new tab)", "Copy the link to this section", "<div", "<span", "<button", "<svg"];
 
     /// <summary>The longest /llms-full.txt may grow before someone looks at what made it grow: what the assistant reads with every question.</summary>
     private const int LlmsFullMaxLength = 400_000;

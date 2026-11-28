@@ -16,10 +16,10 @@ public sealed record AppPricingCostLine(string Kind, string Label, string? Build
 /// <summary>
 /// What <c>/pricing</c> says (bitfabric-internal/specs/home-page.md; bitfabric-internal/specs/product.md, Business model), written once:
 /// <see cref="PricingPage"/> renders it, and <c>/pricing.md</c> writes the same as Markdown for AI agents (See
-/// <see cref="Markdown"/>), so the two can't say different things. The plans are a draft:
-/// free if you can't pay, €10 a month for up to three projects, €200 for every project of one company. They're on the page
-/// on Test, which people are shown for their feedback (See <see cref="IsShown"/>); nobody pays during the
-/// beta, bit CLI checks no license yet and there are no payments. Every line stays within the claims table
+/// <see cref="Markdown"/>), so the two can't say different things. The plans are a draft: a person's or a company's first
+/// project free, with a month's trial of monitoring; €10 a month for up to three projects; €80 for every project; open source
+/// projects and charities free. They're on the page in every environment, Production included, which launches no
+/// marketing; nobody pays during the beta, bit CLI checks no license yet and there are no payments. Every line stays within the claims table
 /// (bitfabric-internal/.agents/product-marketing.md): never "free" for the whole thing, no referral, nothing that suggests
 /// building takes months or that the visitor needs to buy a computer.
 /// </summary>
@@ -28,21 +28,33 @@ public static class AppPricing
     /// <summary>The page as Markdown, which Server.Web serves.</summary>
     public const string MarkdownUrl = "/pricing.md";
 
-    /// <summary>
-    /// Whether the site shows the plans. On Production, for now, it doesn't (bitfabric-internal/specs/home-page.md): /pricing says
-    /// "Coming soon", /pricing.md doesn't answer and llms.txt names no plan. Test, where the draft is shown to people,
-    /// and every developer's machine show them.
-    /// </summary>
-    public static bool IsShown => AppEnvironment.IsProduction() is false;
-
     // The draft plans, in euros excluding VAT (bitfabric-internal/specs/product.md, Business model). Yearly is ten months for twelve.
     public const int TeamProjects = 3;
     public const decimal TeamMonthly = 10;
     public const decimal TeamYearly = 100;
-    public const decimal CompanyMonthly = 200;
-    public const decimal CompanyYearly = 2_000;
+    public const decimal CompanyMonthly = 80;
+    public const decimal CompanyYearly = 800;
     public const int TrialDays = 30;
     public const int RefundDays = 30;
+
+    // What each plan includes of what costs money to send and keep, and what more of it costs (bitfabric-internal/specs/product.md,
+    // Business model, 2026-11-28): telemetry is priced under Application Insights' and kept 30 days unless the customer sets
+    // another period, SMS above what a message costs to send in Europe.
+    public const int TeamSms = 10;
+    public const int TeamTelemetryGb = 5;
+    public const int CompanySms = 50;
+    public const int CompanyTelemetryGb = 50;
+    public const decimal ExtraTelemetryGb = 1;
+    public const int SmsPack = 50;
+    public const decimal SmsPackPrice = 10;
+    public const int TelemetryDays = 30;
+
+    // What the telemetry of a project keeps, as its template samples it: the share of the requests that went fine and of the
+    // expected errors (AppBelemetryProcessor.SamplingRatio and AppLoggingSampler), and Belemetry's guard against error floods in
+    // each browser and app, its defaults the template keeps (BelemetryErrorOptions.DuplicateWindow and MaxPerMinute).
+    public const int TelemetryKeptPercent = 5;
+    public const int ErrorRepeatSeconds = 5;
+    public const int ErrorsPerMinute = 100;
 
     // A license for life: the first 500, about two years of the plan, once.
     public const int LifetimeSeats = 500;
@@ -65,12 +77,23 @@ public static class AppPricing
     public static AppPricingPlan[] Plans(IStringLocalizer<AppStrings> l) =>
     [
         new(l[nameof(AppStrings.PricingPlanFreeName)], l[nameof(AppStrings.PricingPlanFreeAudience)], Euros(0), null, null,
-            [l[nameof(AppStrings.PricingUpToProjects), TeamProjects], l[nameof(AppStrings.PricingPlanFreeEverything)], l[nameof(AppStrings.PricingPlanFreeRenewed)]]),
-        new(l[nameof(AppStrings.PricingPlanTeamName)], l[nameof(AppStrings.PricingUpToProjects), TeamProjects], Euros(TeamMonthly), l[nameof(AppStrings.PricingPerMonth)], l[nameof(AppStrings.PricingOrAYear), Euros(TeamYearly)],
-            [l[nameof(AppStrings.PricingPlanTeamUpgrades)], l[nameof(AppStrings.PricingPlanTeamSkills)], l[nameof(AppStrings.PricingPlanTeamWatched)]], IsHighlighted: true),
+            [l[nameof(AppStrings.PricingPlanFreeOne)], l[nameof(AppStrings.PricingPlanTeamUpgrades)], l[nameof(AppStrings.PricingPlanTeamSkills)], l[nameof(AppStrings.PricingPlanFreeTrial)]]),
+        new(l[nameof(AppStrings.PricingPlanTeamName)], l[nameof(AppStrings.PricingPlanTeamAudience), TeamProjects], Euros(TeamMonthly), l[nameof(AppStrings.PricingPerMonth)], l[nameof(AppStrings.PricingOrAYear), Euros(TeamYearly)],
+            [l[nameof(AppStrings.PricingPlanTeamEverything)], l[nameof(AppStrings.PricingPlanTeamWatched)], l[nameof(AppStrings.PricingPlanTeamMetrics)], l[nameof(AppStrings.PricingPlanTeamScans)],
+             l[nameof(AppStrings.PricingPlanAllowance), TeamSms, TeamTelemetryGb]], IsHighlighted: true),
         new(l[nameof(AppStrings.PricingPlanCompanyName)], l[nameof(AppStrings.PricingPlanCompanyAudience)], Euros(CompanyMonthly), l[nameof(AppStrings.PricingPerMonth)], l[nameof(AppStrings.PricingOrAYear), Euros(CompanyYearly)],
-            [l[nameof(AppStrings.PricingPlanCompanyNoLimit)], l[nameof(AppStrings.PricingPlanCompanyEverything)], l[nameof(AppStrings.PricingPlanCompanyOwn)]])
+            [l[nameof(AppStrings.PricingPlanCompanyNoLimit)], l[nameof(AppStrings.PricingPlanCompanyEverything)], l[nameof(AppStrings.PricingPlanAllowance), CompanySms, CompanyTelemetryGb]])
     ];
+
+    /// <summary>The line under the plans' title: a trial for every new project, what a project is, and the currency.</summary>
+    public static string PlansNote(IStringLocalizer<AppStrings> l) => l[nameof(AppStrings.PricingPlansNote), TrialDays];
+
+    /// <summary>The line under the plans: what more telemetry and SMS cost than a plan includes, and why a GB goes further here.</summary>
+    public static string PlansMore(IStringLocalizer<AppStrings> l) => l[nameof(AppStrings.PricingPlansMore), Euros(ExtraTelemetryGb), Euros(SmsPackPrice), SmsPack];
+
+    /// <summary>Under that line, closed: what the telemetry keeps and what it leaves out.</summary>
+    public static (string Question, string Answer) TelemetrySmart(IStringLocalizer<AppStrings> l) =>
+        (l[nameof(AppStrings.PricingTelemetrySmartQuestion)], l[nameof(AppStrings.PricingTelemetrySmartAnswer), TelemetryKeptPercent, ErrorRepeatSeconds, ErrorsPerMinute, TelemetryDays]);
 
     /// <summary>Who pays what, as examples a visitor finds themselves in.</summary>
     public static AppHomeTile[] Examples(IStringLocalizer<AppStrings> l) =>
@@ -78,7 +101,7 @@ public static class AppPricing
         new(BitIconName.Education, l[nameof(AppStrings.PricingExampleStudentTitle)], l[nameof(AppStrings.PricingExampleStudentText)], Euros(0)),
         new(BitIconName.People, l[nameof(AppStrings.PricingExampleFoundersTitle)], l[nameof(AppStrings.PricingExampleFoundersText)], l[nameof(AppStrings.PricingAMonth), Euros(TeamMonthly)]),
         new(BitIconName.CityNext, l[nameof(AppStrings.PricingExampleCompanyTitle)], l[nameof(AppStrings.PricingExampleCompanyText)], l[nameof(AppStrings.PricingAMonth), Euros(CompanyMonthly)]),
-        new(BitIconName.Contact, l[nameof(AppStrings.PricingExampleFreelancerTitle)], l[nameof(AppStrings.PricingExampleFreelancerText)], l[nameof(AppStrings.PricingAMonth), Euros(TeamMonthly)])
+        new(BitIconName.Heart, l[nameof(AppStrings.PricingExampleOpenTitle)], l[nameof(AppStrings.PricingExampleOpenText)], Euros(0))
     ];
 
     /// <summary>The example month, row by row: the same work on both sides, and bit Fabric's license as the one row more.</summary>
@@ -106,13 +129,17 @@ public static class AppPricing
         l[nameof(AppStrings.PricingSavingWhyContext)]
     ];
 
-    /// <summary>What a license gives: the right to keep developing.</summary>
-    public static AppHomeTile[] License(IStringLocalizer<AppStrings> l) =>
+    /// <summary>
+    /// What the money pays for, said right under the plans: the right to keep developing, and the live app watched.
+    /// <paramref name="features"/> is the link under the skills' tile to every feature, which the page opens in a new tab.
+    /// </summary>
+    public static AppHomeTile[] License(IStringLocalizer<AppStrings> l, RenderFragment? features = null) =>
     [
         new(BitIconName.Sync, l[nameof(AppStrings.PricingLicenseUpgradesTitle)], l[nameof(AppStrings.PricingLicenseUpgradesText)]),
-        new(BitIconName.Robot, l[nameof(AppStrings.PricingLicenseSkillsTitle)], l[nameof(AppStrings.PricingLicenseSkillsText)]),
+        new(BitIconName.Robot, l[nameof(AppStrings.PricingLicenseSkillsTitle)], l[nameof(AppStrings.PricingLicenseSkillsText)], More: features),
         new(BitIconName.Health, l[nameof(AppStrings.PricingLicenseWatchedTitle)], l[nameof(AppStrings.PricingLicenseWatchedText)]),
-        new(BitIconName.Unlock, l[nameof(AppStrings.PricingLicenseOpenTitle)], l[nameof(AppStrings.PricingLicenseOpenText)])
+        new(BitIconName.BarChart4, l[nameof(AppStrings.PricingLicenseMetricsTitle)], l[nameof(AppStrings.PricingLicenseMetricsText)]),
+        new(BitIconName.Shield, l[nameof(AppStrings.PricingLicenseScansTitle)], l[nameof(AppStrings.PricingLicenseScansText)])
     ];
 
     /// <summary>What stays true whatever the visitor pays.</summary>
@@ -132,14 +159,21 @@ public static class AppPricing
     public static AppHomeTile AiPlan(IStringLocalizer<AppStrings> localizer) =>
         new(BitIconName.Robot, localizer[nameof(AppStrings.PricingAiPlanTitle)], localizer[nameof(AppStrings.PricingAiPlanText)], localizer[nameof(AppStrings.PricingAiPlanValue)]);
 
+    /// <summary>Beside the AI plan: whichever AI the visitor moves to, the project and what the Workbench gives them come along.</summary>
+    public static AppHomeTile AiFreedom(IStringLocalizer<AppStrings> localizer) =>
+        new(BitIconName.Unlock, localizer[nameof(AppStrings.PricingAiFreedomTitle)], localizer[nameof(AppStrings.PricingAiFreedomText)]);
+
     /// <summary>The questions a visitor asks about the price, with answers that are in the page for search engines though closed.</summary>
     public static (string Question, string Answer)[] Questions(IStringLocalizer<AppStrings> l) =>
     [
         (l[nameof(AppStrings.PricingQuestionProject)], l[nameof(AppStrings.PricingAnswerProject)]),
+        (l[nameof(AppStrings.PricingQuestionWhichPlan)], l[nameof(AppStrings.PricingAnswerWhichPlan), TeamProjects]),
+        (l[nameof(AppStrings.PricingQuestionFirstProject)], l[nameof(AppStrings.PricingAnswerFirstProject), Euros(0)]),
         (l[nameof(AppStrings.PricingQuestionCheaper)], l[nameof(AppStrings.PricingAnswerCheaper), Euros(TeamMonthly), Euros(CompanyMonthly)]),
-        (l[nameof(AppStrings.PricingQuestionCantPay)], l[nameof(AppStrings.PricingAnswerCantPay)]),
         (l[nameof(AppStrings.PricingQuestionFreeLicense)], l[nameof(AppStrings.PricingAnswerFreeLicense), TrialDays]),
         (l[nameof(AppStrings.PricingQuestionStop)], l[nameof(AppStrings.PricingAnswerStop)]),
+        (l[nameof(AppStrings.PricingQuestionMore)], l[nameof(AppStrings.PricingAnswerMore), Euros(ExtraTelemetryGb), Euros(SmsPackPrice), SmsPack]),
+        (l[nameof(AppStrings.PricingQuestionOpenSource)], l[nameof(AppStrings.PricingAnswerOpenSource)]),
         (l[nameof(AppStrings.PricingQuestionClients)], l[nameof(AppStrings.PricingAnswerClients), Euros(TeamMonthly), Euros(CompanyMonthly)]),
         (l[nameof(AppStrings.PricingQuestionForLife)], l[nameof(AppStrings.PricingAnswerForLife), LifetimeSeats, Euros(LifetimeTeam), Euros(LifetimeCompany)]),
         (l[nameof(AppStrings.PricingQuestionRefund)], l[nameof(AppStrings.PricingAnswerRefund), RefundDays]),
@@ -152,9 +186,10 @@ public static class AppPricing
 
     /// <summary>
     /// The page as Markdown, in the order the page shows it, in the localizer's language. <paramref name="pageUrl"/> is the
-    /// page's own address and <paramref name="getStartedUrl"/> the wizard's, both whole, as an agent reads the file alone.
+    /// page's own address, <paramref name="featuresUrl"/> the features page's and <paramref name="getStartedUrl"/> the
+    /// wizard's, all whole, as an agent reads the file alone.
     /// </summary>
-    public static string Markdown(IStringLocalizer<AppStrings> localizer, string pageUrl, string getStartedUrl)
+    public static string Markdown(IStringLocalizer<AppStrings> localizer, string pageUrl, string featuresUrl, string getStartedUrl)
     {
         var md = new StringBuilder();
 
@@ -163,7 +198,7 @@ public static class AppPricing
         md.Append('[').Append(localizer[nameof(AppStrings.PricingPageTitle)]).Append("](").Append(pageUrl).AppendLine(")").AppendLine();
 
         md.Append("## ").AppendLine(localizer[nameof(AppStrings.PricingPlansTitle)]).AppendLine();
-        md.AppendLine(localizer[nameof(AppStrings.PricingPlansNote)]).AppendLine();
+        md.AppendLine(PlansNote(localizer)).AppendLine();
         foreach (var plan in Plans(localizer))
         {
             md.Append("### ").Append(plan.Name).Append(": ").Append(plan.Price);
@@ -184,6 +219,16 @@ public static class AppPricing
             }
             md.AppendLine();
         }
+        md.AppendLine(PlansMore(localizer)).AppendLine();
+        var (smartQuestion, smartAnswer) = TelemetrySmart(localizer);
+        md.Append("### ").AppendLine(smartQuestion).AppendLine();
+        md.AppendLine(smartAnswer).AppendLine();
+
+        // The skills' tile ends with the link the page shows under it
+        var skills = localizer[nameof(AppStrings.PricingLicenseSkillsTitle)].Value;
+        Section(md, localizer[nameof(AppStrings.PricingLicenseTitle)], localizer[nameof(AppStrings.PricingLicenseIntro)], License(localizer),
+            tile => tile.Title == skills ? $" [{localizer[nameof(AppStrings.PricingLicenseSkillsLink)]}]({featuresUrl})" : null);
+        md.AppendLine(localizer[nameof(AppStrings.PricingLicenseNote)]).AppendLine();
 
         Section(md, localizer[nameof(AppStrings.PricingExamplesTitle)], localizer[nameof(AppStrings.PricingExamplesIntro)], Examples(localizer));
 
@@ -204,9 +249,8 @@ public static class AppPricing
         }
         md.AppendLine().AppendLine(localizer[nameof(AppStrings.PricingSavingHonest)]).AppendLine();
 
-        Section(md, localizer[nameof(AppStrings.PricingLicenseTitle)], localizer[nameof(AppStrings.PricingLicenseIntro)], License(localizer));
         Section(md, localizer[nameof(AppStrings.PricingAlwaysTitle)], null, Always(localizer));
-        Section(md, localizer[nameof(AppStrings.PricingOthersTitle)], localizer[nameof(AppStrings.PricingOthersIntro)], [AiPlan(localizer)]);
+        Section(md, localizer[nameof(AppStrings.PricingOthersTitle)], localizer[nameof(AppStrings.PricingOthersIntro)], [AiPlan(localizer), AiFreedom(localizer)]);
 
         // The rest of the bill is this site's own, as the home page's calculator shows it with what it starts with switched on
         var bill = AppHomeCostCalculator.PaidOf(localizer);
@@ -261,7 +305,8 @@ public static class AppPricing
     /// <summary>A text whose asterisks are its own, such as a footnote's mark, rather than Markdown's emphasis.</summary>
     private static string Literal(string text) => text.Replace("*", @"\*", StringComparison.Ordinal);
 
-    private static void Section(StringBuilder md, string title, string? intro, AppHomeTile[] tiles)
+    /// <summary>A band of tiles as a list; <paramref name="more"/> gives what a tile's line ends with, such as the link under it.</summary>
+    private static void Section(StringBuilder md, string title, string? intro, AppHomeTile[] tiles, Func<AppHomeTile, string?>? more = null)
     {
         md.Append("## ").AppendLine(title).AppendLine();
         if (intro is not null)
@@ -275,7 +320,7 @@ public static class AppPricing
             {
                 md.Append(": ").Append(tile.Value);
             }
-            md.Append(". ").AppendLine(tile.Text);
+            md.Append(". ").Append(tile.Text).AppendLine(more?.Invoke(tile));
         }
         md.AppendLine();
     }

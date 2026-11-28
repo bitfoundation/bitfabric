@@ -6,30 +6,18 @@
 
 @* What bit Fabric will cost and what the visitor pays others.
    Its title is its one h1, as on the home page: the header shows no title for a page that gives it none. What it says is
-   AppPricing's, which /pricing.md writes out as Markdown too: the plans by projects, and the example month row by row. *@
+   AppPricing's, which /pricing.md writes out as Markdown too: the plans by projects, what the money pays for, and the
+   example month row by row. *@
 @{
     const string sectionHeading = "h2";
     const string cardHeading = "h3";
-}
 
-@* Production shows no plans for now, only that they are coming (See AppPricing.IsShown) *@
-@if (AppPricing.IsShown is false)
-{
-    <AppPageData PageTitle="@Localizer[nameof(AppStrings.PricingComingSoonPageTitle)]"
-                 Description="@Localizer[nameof(AppStrings.PricingComingSoonText)]" />
-
-    <div class="ah-page">
-        <section class="ah-hero">
-            <span class="ah-eyebrow">@Localizer[nameof(AppStrings.Pricing)]</span>
-            <BitText Typography="BitTypography.H2" Element="h1" Class="ah-hero-title">@Localizer[nameof(AppStrings.PricingComingSoon)]</BitText>
-            <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary" Class="ah-hero-lead">@Localizer[nameof(AppStrings.PricingComingSoonText)]</BitText>
-            <div class="ah-actions">
-                <BitButton Href="@GetStartedUrl" IconName="@BitIconName.Rocket">@Localizer[nameof(AppStrings.AppHomeGetStarted)]</BitButton>
-            </div>
-        </section>
-    </div>
-
-    return;
+    // Under the skills' tile: every feature, in a new tab so the plans stay where the visitor left them
+    RenderFragment featuresLink = @<BitLink Href="@CultureInfoManager.GetCurrentCultureUrl(PageUrls.Features)" Target="_blank" Class="pr-tile-link">
+        @Localizer[nameof(AppStrings.PricingLicenseSkillsLink)]
+        <BitIcon IconName="@BitIconName.OpenInNewWindow" Size="BitSize.Small" />
+    </BitLink>;
+    var (smartQuestion, smartAnswer) = AppPricing.TelemetrySmart(Localizer);
 }
 
 <AppPageData PageTitle="@Localizer[nameof(AppStrings.PricingPageTitle)]"
@@ -48,11 +36,11 @@
         <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary" Class="ah-hero-lead">@Localizer[nameof(AppStrings.PricingLead)]</BitText>
     </section>
 
-    @* 1. The plans: free if you can't pay, then by the number of projects *@
+    @* 1. The plans: the first project free, then by the number of projects, and what more SMS and telemetry cost *@
     <section class="ah-band" id="ah-plans" aria-labelledby="ah-plans-title">
         <header class="ah-band-head">
             <AppHomeBandTitle Anchor="plans" Element="@sectionHeading" Text="@Localizer[nameof(AppStrings.PricingPlansTitle)]" />
-            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.PricingPlansNote)]</BitText>
+            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@AppPricing.PlansNote(Localizer)</BitText>
         </header>
         <ul class="pr-plans">
             @foreach (var plan in AppPricing.Plans(Localizer))
@@ -84,9 +72,30 @@
                 </li>
             }
         </ul>
+        <div class="ah-band-note">
+            <BitIcon IconName="@BitIconName.Add" Color="BitColor.Primary" FontSize="1.125rem" Class="ah-band-note-icon" />
+            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary" Class="app-latin-digits">@AppPricing.PlansMore(Localizer)</BitText>
+        </div>
+        @* Why a GB goes further here, closed like the questions below; in the page for search engines and find-in-page *@
+        <BitAccordion Title="@smartQuestion" HeadingLevel="3" HiddenUntilFound Class="ah-faq-item pr-smart">
+            <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary" Class="app-latin-digits">@smartAnswer</BitText>
+        </BitAccordion>
     </section>
 
-    @* 2. Who pays what, as examples *@
+    @* 2. What the money pays for, right under the plans: the right to keep developing, and the live app watched *@
+    <section class="ah-band" id="ah-license" aria-labelledby="ah-license-title">
+        <header class="ah-band-head">
+            <AppHomeBandTitle Anchor="license" Element="@sectionHeading" Text="@Localizer[nameof(AppStrings.PricingLicenseTitle)]" />
+            <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.PricingLicenseIntro)]</BitText>
+        </header>
+        <AppHomeTiles Tiles="AppPricing.License(Localizer, featuresLink)" HeadingElement="@cardHeading" />
+        <div class="ah-band-note">
+            <BitIcon IconName="@BitIconName.Shield" Color="BitColor.Primary" FontSize="1.125rem" Class="ah-band-note-icon" />
+            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.PricingLicenseNote)]</BitText>
+        </div>
+    </section>
+
+    @* 3. Who pays what, as examples *@
     <section class="ah-band" id="ah-examples" aria-labelledby="ah-examples-title">
         <header class="ah-band-head">
             <AppHomeBandTitle Anchor="examples" Element="@sectionHeading" Text="@Localizer[nameof(AppStrings.PricingExamplesTitle)]" />
@@ -95,7 +104,7 @@
         <AppHomeTiles Tiles="AppPricing.Examples(Localizer)" HeadingElement="@cardHeading" />
     </section>
 
-    @* 3. Where a month's money goes: the same rows on both sides, bit Fabric's a row longer for its license *@
+    @* 4. Where a month's money goes: the same rows on both sides, bit Fabric's a row longer for its license *@
     <section class="ah-band" id="ah-saving" aria-labelledby="ah-saving-title">
         <header class="ah-band-head">
             <AppHomeBandTitle Anchor="saving" Element="@sectionHeading" Text="@Localizer[nameof(AppStrings.PricingSavingTitle)]" />
@@ -148,15 +157,6 @@
         <BitButton Variant="BitVariant.Outline" Href="@CostUrl" IconName="@BitIconName.Lightbulb" Class="ah-band-link">@Localizer[nameof(AppStrings.CostLink)]</BitButton>
     </section>
 
-    @* 4. What a license gives: the right to keep developing *@
-    <section class="ah-band" id="ah-license" aria-labelledby="ah-license-title">
-        <header class="ah-band-head">
-            <AppHomeBandTitle Anchor="license" Element="@sectionHeading" Text="@Localizer[nameof(AppStrings.PricingLicenseTitle)]" />
-            <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.PricingLicenseIntro)]</BitText>
-        </header>
-        <AppHomeTiles Tiles="AppPricing.License(Localizer)" HeadingElement="@cardHeading" />
-    </section>
-
     @* 5. What no price can change, since nothing of the visitor's is with bit Fabric *@
     <section class="ah-band" id="ah-always" aria-labelledby="ah-always-title">
         <header class="ah-band-head">
@@ -171,7 +171,7 @@
             <AppHomeBandTitle Anchor="others" Element="@sectionHeading" Text="@Localizer[nameof(AppStrings.PricingOthersTitle)]" />
             <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.PricingOthersIntro)]</BitText>
         </header>
-        <AppHomeTiles Tiles="[AppPricing.AiPlan(Localizer)]" HeadingElement="@cardHeading" />
+        <AppHomeTiles Tiles="[AppPricing.AiPlan(Localizer), AppPricing.AiFreedom(Localizer)]" HeadingElement="@cardHeading" />
         <div class="ah-band-head">
             <BitText Typography="BitTypography.H5" Element="@cardHeading">@Localizer[nameof(AppStrings.AppHomeCostTitle)]</BitText>
             <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.AppHomeCostIntro)]</BitText>

@@ -193,3 +193,17 @@
     font-size: $bit-typography-fs-lg;
     font-weight: $bit-typography-fw-semibold;
 }
+
+// Why a GB goes further here, closed under the line on what more costs, and as wide as it
+::deep .pr-smart {
+    max-width: 48rem;
+}
+
+// The way on from a tile, such as every feature from the skills' tile
+::deep .pr-tile-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    margin-top: .25rem;
+    font-weight: $bit-typography-fw-medium;
+}
