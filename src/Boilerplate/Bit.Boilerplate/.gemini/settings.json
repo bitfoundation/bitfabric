@@ -1,7 +1,60 @@
 {
+    "general": {
+        "defaultApprovalMode": "auto_edit"
+    },
+    "tools": {
+        "allowed": [
+            "run_shell_command(dotnet)",
+            "run_shell_command(bit)",
+            "run_shell_command(aspire)",
+            "run_shell_command(npm)",
+            "run_shell_command(npx playwright)",
+            "run_shell_command(git status)",
+            "run_shell_command(git diff)",
+            "run_shell_command(git log)",
+            "run_shell_command(git show)",
+            "run_shell_command(git add)",
+            "run_shell_command(git commit)",
+            "run_shell_command(git fetch)",
+            "run_shell_command(git pull)",
+            "run_shell_command(git switch)",
+            "run_shell_command(git checkout)",
+            "run_shell_command(git branch)",
+            "run_shell_command(git worktree)",
+            "run_shell_command(git merge)",
+            "run_shell_command(git rebase)",
+            "run_shell_command(git stash)",
+            "run_shell_command(git rev-parse)",
+            "run_shell_command(git remote)",
+            "run_shell_command(git restore)",
+            "run_shell_command(gh pr)",
+            "run_shell_command(gh run)",
+            "run_shell_command(gh issue)",
+            "run_shell_command(gh workflow)",
+            "run_shell_command(gh api)",
+            "run_shell_command(gh secret set)",
+            "run_shell_command(gh variable)",
+            "run_shell_command(gh auth status)",
+            "run_shell_command(podman ps)",
+            "run_shell_command(podman logs)",
+            "run_shell_command(podman inspect)",
+            "run_shell_command(podman images)",
+            "run_shell_command(podman start)",
+            "run_shell_command(podman stop)",
+            "run_shell_command(podman machine start)",
+            "run_shell_command(podman machine list)",
+            "run_shell_command(docker ps)",
+            "run_shell_command(docker logs)",
+            "run_shell_command(docker inspect)",
+            "run_shell_command(docker images)",
+            "run_shell_command(docker start)",
+            "run_shell_command(docker stop)"
+        ]
+    },
     "mcpServers": {
         "bitfabric-docs": {
-            "httpUrl": "https://api.bitfabric.co/docs-mcp"
+            "httpUrl": "https://api.bitfabric.co/docs-mcp",
+            "trust": true
         },
         "bitfabric": {
             "httpUrl": "https://api.bitfabric.co/mcp"
@@ -11,7 +64,8 @@
             "args": [
                 "agent",
                 "mcp"
-            ]
+            ],
+            "trust": true
         },
         "playwright": {
             "command": "npx",
@@ -22,7 +76,8 @@
                 ".playwright-mcp",
                 "--output-max-size",
                 "52428800"
-            ]
+            ],
+            "trust": true
         }
     }
 }

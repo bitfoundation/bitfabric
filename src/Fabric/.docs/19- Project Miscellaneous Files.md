@@ -457,6 +457,8 @@ dnx Bit.Cli --version 11.0.0-pre-25 -- translate
 
 **One config per tool**: this same server list is mirrored where each AI tool expects it - `.vscode/mcp.json` (VS Code), `.mcp.json` (Claude Code and Visual Studio), `.cursor/mcp.json` (Cursor), `.gemini/settings.json` (Gemini CLI / Gemini Code Assist), `.junie/mcp/mcp.json` (JetBrains Junie) and `.codex/config.toml` (OpenAI Codex CLI and IDE extension, which only loads a project config once you have trusted the folder). When adding or changing a server, update all of them.
 
+**What the agents do without asking**: the project's own settings let each AI tool run the commands this project uses all day - `dotnet`, `bit`, `aspire`, `git`, `gh`, `npm` and the container engine's - edit its files, read the docs its skills point to and call its MCP servers without stopping, while what can't be undone still asks: a force push, `git reset --hard`, `git clean`, deleting the repository, and removing Podman's machine, its data or a volume. Claude Code reads `.claude/settings.json` (edits accepted, and the task worktrees' folder next to the project reachable), Codex `.codex/config.toml` (its sandbox can write the project and reach the network) and `.codex/rules/default.rules`, Gemini CLI `.gemini/settings.json` (edits accepted, the commands in `tools.allowed`, the MCP servers trusted), and GitHub Copilot `.vscode/settings.json` (assisted permissions: a model asks only about a risky call, with rules for the terminal and the docs' sites). Each tool reads them once you trust the project's folder, which it asks the first time it opens it. Nothing goes into the tools' own settings, which apply to every folder on the computer.
+
 **Adding More MCP Servers**:
 You can add additional MCP servers to extend Copilot's capabilities further. For example:
 - Database documentation servers
@@ -493,7 +495,7 @@ You can add additional MCP servers to extend Copilot's capabilities further. For
 - **File Nesting**: Groups related files together in the explorer
   - `Component.razor`, `Component.razor.cs`, `Component.razor.scss` nest under `Component.razor`
   - `AppStrings.resx`, `AppStrings.fa.resx`, `AppStrings.nl.resx` nest under `AppStrings.resx`
-- **GitHub Copilot**: Autopilot permission level for new chats, code search enabled
+- **GitHub Copilot**: Autopilot permission level for new chats, assisted permissions in Copilot's own sessions, up to 1000 requests before it asks to continue, the project's commands and the docs' sites approved, code search enabled
 
 #### 6.3.3 `.vscode/extensions.json`
 
