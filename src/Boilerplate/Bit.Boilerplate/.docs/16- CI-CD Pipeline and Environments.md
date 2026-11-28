@@ -32,9 +32,8 @@ runs in: `Development`, `Test`, `Staging` or `Production`.
 `main` is the project's only long-lived branch, where finished work comes together. Every change, a feature or a
 hotfix, is made on a branch of its own off `main`, deployed to Test by hand to try it there (`gh workflow run cd-test.yml
 --ref <branch>`), and merged into `main` through a pull request, which deploys nothing. Test runs whichever branch was
-deployed to it last. When that branch
-has migrations the one deployed next doesn't, the deployment undoes them with the image that was running, the way it
-does for an older commit (`Infrastructure/Data/DeploymentMigrations.cs` in the api).
+deployed to it last. When that branch has migrations the one deployed next doesn't, the deployment undoes them with the
+image that was running, the way it does for an older commit (`Infrastructure/Data/DeploymentMigrations.cs` in the api).
 
 Production deploys a version. Once a pull request has raised `<Version>` in `src/Directory.Build.props` and run
 `bit api release`, and it is merged, push the tag of that version on `main`'s commit:
@@ -46,8 +45,8 @@ git tag v1.2.3 && git push origin v1.2.3
 `cd-production.yml` refuses any tag other than `v` and the version its commit holds, and a commit that isn't on `main`,
 and `bit pipeline` lets only `v*` tags use the Production environment. To roll back, run it by hand on an older tag
 (`gh workflow run cd-production.yml --ref v1.2.2`). The runs of one workflow queue up instead of overlapping, and one
-that has started is never cancelled halfway. Each CD runs `ci.yml`
-first, alongside the server's build, and deploys or publishes nothing until it passes.
+that has started is never cancelled halfway. Each CD runs `ci.yml` first, alongside the server's build, and deploys or
+publishes nothing until it passes.
 
 ## CI runs in CD
 
