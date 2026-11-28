@@ -10768,7 +10768,7 @@
     <value>Team</value>
   </data>
   <data name="PricingPlanTeamAudience" xml:space="preserve">
-    <value>تا {0} پروژه، تا وقتی درآمد و سرمایه‌تان کم است</value>
+    <value>تا {0} پروژه، تا وقتی درآمد ناخالص به‌علاوه‌ی سرمایه‌ی جذب‌شده در ۱۲ ماه گذشته، زیر ۱ میلیون یورو است</value>
   </data>
   <data name="PricingPlanTeamEverything" xml:space="preserve">
     <value>هر آنچه در Free هست، برای هر پروژه</value>
@@ -10795,7 +10795,7 @@
     <value>Company</value>
   </data>
   <data name="PricingPlanCompanyAudience" xml:space="preserve">
-    <value>همه پروژه‌ها، یا وقتی درآمد یا سرمایه‌تان بزرگ شده است</value>
+    <value>همه پروژه‌ها، یا وقتی درآمد ناخالص به‌علاوه‌ی سرمایه‌ی جذب‌شده در ۱۲ ماه گذشته، به ۱ میلیون یورو می‌رسد</value>
   </data>
   <data name="PricingPlanCompanyNoLimit" xml:space="preserve">
     <value>بدون محدودیت تعداد پروژه</value>
@@ -10966,7 +10966,7 @@
     <value>Team یا Company: کدام برای من است؟</value>
   </data>
   <data name="PricingAnswerWhichPlan" xml:space="preserve">
-    <value>Team، تا وقتی حداکثر {0} پروژه دارید و درآمد و سرمایه‌تان کم است. Company، وقتی پروژه بیشتری می‌خواهید یا کسب‌وکارتان بزرگ شده است. تصمیمش با خودتان است: ما هیچ‌وقت کد یا حساب‌های مالی شما را نمی‌بینیم.</value>
+    <value>Team، تا وقتی حداکثر {0} پروژه دارید و درآمد ناخالص (گردش مالی، نه سود) به‌علاوه‌ی سرمایه‌ی جذب‌شده در ۱۲ ماه گذشته، زیر ۱ میلیون یورو است؛ همه شرکت‌هایی که زیر کنترل مشترک هستند با هم حساب می‌شوند، و در سال اول، تخمین صادقانهٔ خودتان ملاک است. Company، وقتی پروژه بیشتری می‌خواهید یا این رقم به ۱ میلیون یورو می‌رسد. تصمیمش با خودتان است: ما هیچ‌وقت کد یا حساب‌های مالی شما را نمی‌بینیم.</value>
   </data>
   <data name="PricingQuestionFirstProject" xml:space="preserve">
     <value>پروژه اول رایگان چه چیزهایی دارد؟</value>

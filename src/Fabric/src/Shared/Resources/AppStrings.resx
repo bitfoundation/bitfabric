@@ -10768,7 +10768,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Team</value>
   </data>
   <data name="PricingPlanTeamAudience" xml:space="preserve">
-    <value>Up to {0} projects, while your revenue and funding are small</value>
+    <value>Up to {0} projects, while your gross revenue plus funding raised over the last 12 months is under €1 million</value>
   </data>
   <data name="PricingPlanTeamEverything" xml:space="preserve">
     <value>Everything in Free, for each project</value>
@@ -10795,7 +10795,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Company</value>
   </data>
   <data name="PricingPlanCompanyAudience" xml:space="preserve">
-    <value>Every project, or once your revenue or funding has grown</value>
+    <value>Every project, or once your gross revenue plus funding raised over the last 12 months reaches €1 million</value>
   </data>
   <data name="PricingPlanCompanyNoLimit" xml:space="preserve">
     <value>No limit on projects</value>
@@ -10966,7 +10966,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Team or Company: which is mine?</value>
   </data>
   <data name="PricingAnswerWhichPlan" xml:space="preserve">
-    <value>Team, while you have up to {0} projects and your revenue and funding are small. Company, once you want more projects or your business has grown. You decide: we never see your code or your books.</value>
+    <value>Team, while you have up to {0} projects and your gross revenue (turnover, not profit) plus the funding you raised over the last 12 months is under €1 million, counting every company under the same control; in your first year, your good-faith estimate of it. Company, once you want more projects or that figure reaches €1 million. You decide: we never see your code or your books.</value>
   </data>
   <data name="PricingQuestionFirstProject" xml:space="preserve">
     <value>What does the free first project include?</value>

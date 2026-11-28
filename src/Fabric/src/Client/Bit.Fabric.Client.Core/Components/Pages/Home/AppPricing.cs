@@ -17,7 +17,8 @@ public sealed record AppPricingCostLine(string Kind, string Label, string? Build
 /// What <c>/pricing</c> says (bitfabric-internal/specs/home-page.md; bitfabric-internal/specs/product.md, Business model), written once:
 /// <see cref="PricingPage"/> renders it, and <c>/pricing.md</c> writes the same as Markdown for AI agents (See
 /// <see cref="Markdown"/>), so the two can't say different things. The plans: a person's or a company's first project free,
-/// with a month's trial of monitoring; €10 a month for up to three projects; €80 for every project; open source projects and
+/// with a month's trial of monitoring; €10 a month for up to three projects, while gross revenue plus funding raised over the
+/// last 12 months is under €1 million, self-declared; €80 for every project, or above that line; open source projects and
 /// charities free. They apply now, and every page that names a price says it the way this one does. Every line stays within
 /// the claims table (bitfabric-internal/.agents/product-marketing.md): never "free" for the whole thing, no referral, nothing
 /// that suggests building takes months or that the visitor needs to buy a computer.
