@@ -450,8 +450,11 @@ have taken requests, so a failure from then on leaves the database ahead and und
   On the form they only set its TTL to end within a few days and, with more than one account, pick this project's under
   Account Resources. Tell them its API Tokens permission lets it mint any token on the account, so it is as strong as
   the account until they delete it. Take it with a secret question that puts it in a file (section 2), and before
-  anything else try one read with it for each permission in the link, so a missing one shows now and not halfway
-  through.
+  anything else try one read with it for each permission in the link, each on an endpoint only that permission opens:
+  the account's tunnels, Access apps, identity providers, R2 buckets and API tokens, and once the domain is on the
+  account, its settings, DNS records and cache rules. A missing one then shows now and not halfway through. No read
+  proves an Edit or Cache Purge, so when a later call is refused, stop there and ask for a new token from the same link
+  instead of working around it.
 - The setup token never goes into a GitHub secret, a file the VM reads, a commit or a log, and no token that runs is
   the setup token. Deleting it is the user's last step on the Progress task, there from the start with
   <https://dash.cloudflare.com/profile/api-tokens> and the token's name, since a token can't delete itself. Once the
