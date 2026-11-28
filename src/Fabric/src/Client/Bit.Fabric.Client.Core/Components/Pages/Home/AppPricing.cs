@@ -18,9 +18,8 @@ public sealed record AppPricingCostLine(string Kind, string Label, string? Build
 /// <see cref="PricingPage"/> renders it, and <c>/pricing.md</c> writes the same as Markdown for AI agents (See
 /// <see cref="Markdown"/>), so the two can't say different things. The plans are a draft: a person's or a company's first
 /// project free, with a month's trial of monitoring; €10 a month for up to three projects; €80 for every project; open source
-/// projects and charities free. They're on the page
-/// on Test, which people are shown for their feedback (See <see cref="IsShown"/>); nobody pays during the
-/// beta, bit CLI checks no license yet and there are no payments. Every line stays within the claims table
+/// projects and charities free. They're on the page in every environment, Production included, which launches no
+/// marketing; nobody pays during the beta, bit CLI checks no license yet and there are no payments. Every line stays within the claims table
 /// (bitfabric-internal/.agents/product-marketing.md): never "free" for the whole thing, no referral, nothing that suggests
 /// building takes months or that the visitor needs to buy a computer.
 /// </summary>
@@ -28,13 +27,6 @@ public static class AppPricing
 {
     /// <summary>The page as Markdown, which Server.Web serves.</summary>
     public const string MarkdownUrl = "/pricing.md";
-
-    /// <summary>
-    /// Whether the site shows the plans. On Production, for now, it doesn't (bitfabric-internal/specs/home-page.md): /pricing says
-    /// "Coming soon", /pricing.md doesn't answer and llms.txt names no plan. Test, where the draft is shown to people,
-    /// and every developer's machine show them.
-    /// </summary>
-    public static bool IsShown => AppEnvironment.IsProduction() is false;
 
     // The draft plans, in euros excluding VAT (bitfabric-internal/specs/product.md, Business model). Yearly is ten months for twelve.
     public const int TeamProjects = 3;

@@ -9027,15 +9027,6 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="PricingLead" xml:space="preserve">
     <value>Nobody pays during the beta. After it, your first project's license stays free, with a month of monitoring to try whenever you're ready. €10 a month covers up to 3 projects with monitoring and scans, and €80 a month every project. Your AI, your server and your domain you pay to the companies you choose.</value>
   </data>
-  <data name="PricingComingSoon" xml:space="preserve">
-    <value>Coming soon</value>
-  </data>
-  <data name="PricingComingSoonPageTitle" xml:space="preserve">
-    <value>bit Fabric's pricing: coming soon</value>
-  </data>
-  <data name="PricingComingSoonText" xml:space="preserve">
-    <value>Starting is free during the beta. What comes after it isn't decided yet, and will be published on this page before it applies.</value>
-  </data>
   <data name="PricingNoCreditsTitle" xml:space="preserve">
     <value>No AI credits</value>
   </data>
@@ -10750,7 +10741,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Yes. VS Code's model picker switches between them whenever you like, and the project's skills work the same with each.</value>
   </data>
   <data name="PricingPlansNote" xml:space="preserve">
-    <value>Nobody pays during the beta; these plans start when it ends. Every new project starts with a {0}-day trial, with no account and no card. A project is one app: its website, its apps for every platform and its server. Prices in euros, excluding VAT.</value>
+    <value>Nobody pays during the beta; these plans start when it ends. Every new project starts with a {0}-day trial of its license, with no account and no card. A project is one app: its website, its apps for every platform and its server. Prices in euros, excluding VAT.</value>
   </data>
   <data name="PricingPerMonth" xml:space="preserve">
     <value>a month</value>
@@ -10822,7 +10813,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Why is our telemetry smart?</value>
   </data>
   <data name="PricingTelemetrySmartAnswer" xml:space="preserve">
-    <value>Rather than a random share, it keeps what you need to fix a problem. Every error nobody expected, and anything that takes longer than a second, is kept in full. Of everything else, the requests that went fine and the errors your app expects or recovers from, such as a wrong password or a dropped connection, {0}% is kept, each with every step of its request. From each user's browser or app, the same error is kept once every {1} seconds and no more than {2} errors a minute, so an error repeating in a loop can't use up your plan. The numbers on your dashboard, such as requests, response times, error rates and your AI's tokens, are never sampled, so they stay exact. Telemetry is kept {3} days unless you choose another period.</value>
+    <value>Rather than a random share, it keeps what you need to fix a problem. Every error nobody expected, and every step that takes longer than a second, is always kept. Of everything else, the requests that went fine and the errors your app expects or recovers from, such as a wrong password or a dropped connection, {0}% is kept, each with every step of its request. From each user's browser or app, the same error is kept once every {1} seconds and no more than {2} errors a minute, so an error repeating in a loop can't use up your plan. The numbers on your dashboard, such as requests, response times, error rates and your AI's tokens, are never sampled, so they stay exact. Telemetry is kept {3} days unless you choose another period.</value>
   </data>
   <data name="PricingExamplesTitle" xml:space="preserve">
     <value>Who pays what</value>
@@ -10930,7 +10921,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>What you pay for</value>
   </data>
   <data name="PricingLicenseIntro" xml:space="preserve">
-    <value>Your app runs on your own server, so nobody charges you to host it. You pay for what keeps a serious product safe and moving.</value>
+    <value>Your app runs on your own server, so bit Fabric charges you nothing to host it. You pay for what keeps a serious product safe and moving.</value>
   </data>
   <data name="PricingLicenseUpgradesTitle" xml:space="preserve">
     <value>Every upgrade</value>

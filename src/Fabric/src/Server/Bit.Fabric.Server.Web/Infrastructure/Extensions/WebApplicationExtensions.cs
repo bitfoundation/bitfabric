@@ -208,8 +208,8 @@ public static partial class WebApplicationExtensions
             // https://llmstxt.org - a markdown file that tells AI agents what the site is and which of its pages to read.
             // Written by hand for bit Fabric (Seo/llms.txt) rather than made of PageUrls' descriptions, which describe the
             // template's pages, those that need an account included. Its links carry this host's own address, so the Test
-            // site's lead to the Test site. Its lines about the plans are kept only where /pricing shows them (See WithPlans).
-            var llmsTxt = WithPlans(ReadSeoFile("llms.txt"));
+            // site's lead to the Test site.
+            var llmsTxt = ReadSeoFile("llms.txt");
 
             app.MapGet("/llms.txt", [AppResponseCache(SharedMaxAge = 3600 * 24 * 7)] async (context) =>
             {
@@ -220,24 +220,21 @@ public static partial class WebApplicationExtensions
 
             // /pricing as Markdown for AI agents, which the page links from its head. AppPricing writes it from the texts and
             // the bill the page renders, so the two can't say different things; in English, the language agents read, with
-            // links that carry this host's own address. Not where the page says "Coming soon" (See AppPricing.IsShown).
-            if (AppPricing.IsShown)
+            // links that carry this host's own address.
+            app.MapGet(AppPricing.MarkdownUrl, [AppResponseCache(SharedMaxAge = 3600 * 24)] async (HttpContext context, IStringLocalizer<AppStrings> localizer) =>
             {
-                app.MapGet(AppPricing.MarkdownUrl, [AppResponseCache(SharedMaxAge = 3600 * 24)] async (HttpContext context, IStringLocalizer<AppStrings> localizer) =>
-                {
-                    CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = CultureInfoManager.DefaultCulture;
+                CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = CultureInfoManager.DefaultCulture;
 
-                    var origin = context.Request.GetBaseUrl().ToString().TrimEnd('/');
-                    var markdown = AppPricing.Markdown(localizer,
-                        pageUrl: $"{origin}{CultureInfoManager.GetCurrentCultureUrl(PageUrls.Pricing)}",
-                        featuresUrl: $"{origin}{CultureInfoManager.GetCurrentCultureUrl(PageUrls.Features)}",
-                        getStartedUrl: $"{origin}{CultureInfoManager.GetCurrentCultureUrl(PageUrls.NewProject)}");
+                var origin = context.Request.GetBaseUrl().ToString().TrimEnd('/');
+                var markdown = AppPricing.Markdown(localizer,
+                    pageUrl: $"{origin}{CultureInfoManager.GetCurrentCultureUrl(PageUrls.Pricing)}",
+                    featuresUrl: $"{origin}{CultureInfoManager.GetCurrentCultureUrl(PageUrls.Features)}",
+                    getStartedUrl: $"{origin}{CultureInfoManager.GetCurrentCultureUrl(PageUrls.NewProject)}");
 
-                    context.Response.Headers.ContentType = "text/markdown; charset=utf-8";
+                context.Response.Headers.ContentType = "text/markdown; charset=utf-8";
 
-                    await context.Response.WriteAsync(markdown, context.RequestAborted);
-                }).CacheOutput("AppResponseCachePolicy").WithTags("Sitemaps");
-            }
+                await context.Response.WriteAsync(markdown, context.RequestAborted);
+            }).CacheOutput("AppResponseCachePolicy").WithTags("Sitemaps");
 
             // /cost as Markdown for AI agents, which the page links from its head. AppCostCase writes it from the texts and
             // the figures the page renders, so the two can't say different things; in English, with links that carry this
@@ -276,7 +273,7 @@ public static partial class WebApplicationExtensions
             // Every other public page as Markdown, made from what the page pre-renders (See PageMarkdown), and all of them in one
             // file for an AI that reads the whole site at once (https://llmstxt.org); in English, with this host's own address.
             // The pages whose copy is written by hand above keep it; llms-full.txt still has every page, each made the same way.
-            string[] handWritten = AppPricing.IsShown ? [AppPricing.MarkdownUrl, AppCostCase.MarkdownUrl, AppCliGuide.MarkdownUrl] : [AppCostCase.MarkdownUrl, AppCliGuide.MarkdownUrl];
+            string[] handWritten = [AppPricing.MarkdownUrl, AppCostCase.MarkdownUrl, AppCliGuide.MarkdownUrl];
             var markdownPages = SitemapPages.All();
 
             foreach (var page in markdownPages.Where(page => handWritten.Contains(PageMarkdown.MarkdownUrl(page)) is false))
@@ -332,36 +329,6 @@ public static partial class WebApplicationExtensions
         using var reader = new StreamReader(stream);
 
         return reader.ReadToEnd().ReplaceLineEndings("\n");
-    }
-
-    /// <summary>
-    /// The file without the lines this site mustn't say: one starting with <c>{{IfPricing}}</c> stays only where /pricing shows the
-    /// plans, and one starting with <c>{{IfNoPricing}}</c> only where it says "Coming soon" (See AppPricing.IsShown); the marker goes.
-    /// </summary>
-    private static string WithPlans(string text)
-    {
-        const string ifPricing = "{{IfPricing}}";
-        const string ifNoPricing = "{{IfNoPricing}}";
-
-        var lines = new List<string>();
-
-        foreach (var line in text.Split('\n'))
-        {
-            if (line.StartsWith(ifPricing, StringComparison.Ordinal))
-            {
-                if (AppPricing.IsShown) lines.Add(line[ifPricing.Length..]);
-            }
-            else if (line.StartsWith(ifNoPricing, StringComparison.Ordinal))
-            {
-                if (AppPricing.IsShown is false) lines.Add(line[ifNoPricing.Length..]);
-            }
-            else
-            {
-                lines.Add(line);
-            }
-        }
-
-        return string.Join('\n', lines);
     }
 
     /// <summary>The file with <c>{{Origin}}</c> replaced by the address this host answers on, without its trailing slash.</summary>
