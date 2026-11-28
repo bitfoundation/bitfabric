@@ -421,6 +421,9 @@
     <data name="DuplicateEmailOrPhoneNumber" xml:space="preserve">
     <value>این ایمیل یا شماره تلفن قبلا گرفته شده است.</value>
   </data>
+  <data name="DisposableEmailNotAllowed" xml:space="preserve">
+    <value>نشانی‌های سرویس‌های ایمیل یکبارمصرف پذیرفته نمی‌شوند. لطفاً نشانی ایمیلی را به کار ببرید که نگهش می‌دارید.</value>
+  </data>
     <data name="Add" xml:space="preserve">
     <value>اضافه کردن</value>
   </data>

@@ -204,6 +204,10 @@ public partial class UserController : AppControllerBase, IUserController
     {
         var user = await userManager.FindByIdAsync(User.GetUserId().ToString());
 
+        // Before a code goes out to it; DisposableEmailValidator refuses it again when the change is saved
+        if (DisposableEmailDomains.IsDisposable(request.Email))
+            throw new BadRequestException(Localizer[nameof(AppStrings.DisposableEmailNotAllowed)]);
+
         await EnsureIdentifierIsAvailable(new() { Email = request.Email }, user!.Id, cancellationToken);
 
         // How long is still left before another token may be requested. Positive while the caller has to wait, which is

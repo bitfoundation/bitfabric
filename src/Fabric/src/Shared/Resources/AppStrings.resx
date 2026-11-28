@@ -421,6 +421,9 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="DuplicateEmailOrPhoneNumber" xml:space="preserve">
     <value>This email or phone number is already taken.</value>
   </data>
+  <data name="DisposableEmailNotAllowed" xml:space="preserve">
+    <value>Addresses from throwaway email services can't be used. Please use an email address you keep.</value>
+  </data>
     <data name="Add" xml:space="preserve">
     <value>Add</value>
   </data>
