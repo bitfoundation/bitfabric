@@ -540,7 +540,7 @@ public class ReshapedProjectTests
         Write(Path.Combine(directory, "src", "Client", "Shop.Client.Shared", "package.json"), "{}");
         var web = Write(Path.Combine(directory, "src", "Client", "Shop.Client.Operations.Web", "Shop.Client.Operations.Web.csproj"), "<Project Sdk=\"Microsoft.NET.Sdk.BlazorWebAssembly\"><PropertyGroup><WasmBuildNative>true</WasmBuildNative></PropertyGroup></Project>");
         var backend = Write(Path.Combine(directory, "src", "Backend", "Shop.Backend.csproj"), "<Project />");
-        string[] quiet = ["--yes", "--no-tools", "--no-workloads", "--no-restore", "--no-build", "--no-browsers", "--no-run", "--no-trust", "--no-open"];
+        string[] quiet = ["--yes", "--no-tools", "--no-workloads", "--no-restore", "--no-build", "--no-browsers", "--no-run", "--no-open"];
 
         Assert.IsTrue(ProjectContext.At(directory, "Shop").UsesNativeWebAssembly, "A Blazor WebAssembly project under src/Client is a web app, whatever its name.");
         Assert.AreEqual(CliApp.ExitOk, await host.RunAsync(["setup", directory, .. quiet]), host.Output);

@@ -775,7 +775,6 @@ public class ProjectBitTests
     [DataRow("new --not-an-option")]
     [DataRow("remove nothing-here --yes")]
     [DataRow("decode nothing.map nothing.txt")]
-    [DataRow("trust nothing-here")]
     [DataRow("run --help")]
     [DataRow("frobnicate --help")]
     [DataRow("--version")]
@@ -851,7 +850,7 @@ public class ProjectBitTests
     [DataRow("clean {0} --not-an-option", CliApp.ExitFailed)]
     [DataRow("setup {0} --not-an-option", CliApp.ExitFailed)]
     [DataRow("setup https://github.com/contoso/Contoso --not-an-option", CliApp.ExitFailed)]
-    [DataRow("setup {0} --yes --no-tools --no-workloads --no-restore --no-build --no-browsers --no-run --no-trust --no-open", CliApp.ExitOk)]
+    [DataRow("setup {0} --yes --no-tools --no-workloads --no-restore --no-build --no-browsers --no-run --no-open", CliApp.ExitOk)]
     public async Task ACommandGivenAnotherFolder_Should_LeaveTheProjectItRunsInOutOfIt(string command, int exitCode)
     {
         using var host = new TestHost(HostOs.Linux);

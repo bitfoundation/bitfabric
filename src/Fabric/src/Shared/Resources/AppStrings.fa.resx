@@ -11352,9 +11352,6 @@
   <data name="CliRefDoctor" xml:space="preserve">
     <value>بررسی می‌کند این کامپیوتر ابزارهایی را که پروژه لازم دارد دارد یا نه، و با ⁦--fix⁩ آنچه کم است را نصب می‌کند.</value>
   </data>
-  <data name="CliRefTrust" xml:space="preserve">
-    <value>پوشهٔ پروژه را برای VS Code، Claude Code، Copilot CLI، Codex و Gemini CLI مورد اعتماد علامت می‌زند.</value>
-  </data>
   <data name="CliRefClean" xml:space="preserve">
     <value>خروجی‌های build و packageهای دانلودشدهٔ پروژه را پاک می‌کند تا build بعدی از صفر شروع شود.</value>
   </data>
