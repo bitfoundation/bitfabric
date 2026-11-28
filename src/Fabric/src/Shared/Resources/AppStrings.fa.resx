@@ -688,9 +688,6 @@
     <data name="SignIn" xml:space="preserve">
     <value>ورود به برنامه</value>
   </data>
-    <data name="SignInByModal" xml:space="preserve">
-    <value>ورود به برنامه پاپ‌آپ</value>
-  </data>
     <data name="Confirm" xml:space="preserve">
     <value>تایید</value>
   </data>

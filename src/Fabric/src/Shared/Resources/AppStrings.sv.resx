@@ -688,9 +688,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="SignIn" xml:space="preserve">
     <value>Logga in</value>
   </data>
-  <data name="SignInByModal" xml:space="preserve">
-    <value>Logga in (Popup)</value>
-  </data>
   <data name="Confirm" xml:space="preserve">
     <value>Bekräfta</value>
   </data>

@@ -688,9 +688,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   <data name="SignIn" xml:space="preserve">
     <value>Se connecter</value>
   </data>
-  <data name="SignInByModal" xml:space="preserve">
-    <value>Se connecter (Pop-up)</value>
-  </data>
   <data name="Confirm" xml:space="preserve">
     <value>Confirmer</value>
   </data>
