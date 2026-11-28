@@ -25,7 +25,7 @@ public static class PipelineCommand
         var servicesIdOption = new Option<string?>("--apple-services-id") { Description = "Sign in with Apple's Services ID, e.g. com.contoso.shop.signin." };
         var teamIdOption = new Option<string?>("--apple-team-id") { Description = "The Apple team id, for the APNs and Sign in with Apple keys. Default: the one of the App Store signing bit creates in the same run; otherwise bit asks." };
 
-        var command = new Command("pipeline", "Fill in the secrets your GitHub Actions workflows use: bit reads them from the workflows, creates the environments they deploy to, creates the keys it can and asks for the rest. It also locks down the repository: only collaborators open pull requests, the workflows' token is read-only, Production deploys from main only and Dependabot alerts are on.")
+        var command = new Command("pipeline", "Fill in the secrets your GitHub Actions workflows use: bit reads them from the workflows, creates the environments they deploy to, creates the keys it can and asks for the rest. It also locks down the repository: only collaborators open pull requests, the workflows' token is read-only, Production deploys from v* tags only and Dependabot alerts are on.")
         {
             environmentOption,
             checkOption,

@@ -10,7 +10,8 @@ public sealed record RepositorySetting(string Name, bool On, string Done, IReadO
 
 public sealed partial class PipelineSetup
 {
-    public const string ProductionBranch = "main";
+    /// <summary>The tags Production deploys from: a version tag such as v1.2.3, which cd-production.yml checks against the version in src/Directory.Build.props.</summary>
+    public const string ProductionTag = "v*";
 
     public static readonly string[] RepositoryDefaults = ["-X", "PATCH", "-f", "pull_request_creation_policy=collaborators_only", "--silent"];
 
@@ -61,7 +62,7 @@ public sealed partial class PipelineSetup
                 [new(["api", "-X", "PUT", $"repos/{repository}/vulnerability-alerts", "--silent"])]));
         }
 
-        if (environments.FirstOrDefault(e => string.Equals(e, "Production", StringComparison.OrdinalIgnoreCase)) is { } production && await ProductionBranchRuleAsync(production, cancellationToken) is { } rule)
+        if (environments.FirstOrDefault(e => string.Equals(e, "Production", StringComparison.OrdinalIgnoreCase)) is { } production && await ProductionTagRuleAsync(production, cancellationToken) is { } rule)
         {
             settings.Add(rule);
         }
@@ -69,7 +70,7 @@ public sealed partial class PipelineSetup
         return settings;
     }
 
-    private async Task<RepositorySetting?> ProductionBranchRuleAsync(string environment, CancellationToken cancellationToken)
+    private async Task<RepositorySetting?> ProductionTagRuleAsync(string environment, CancellationToken cancellationToken)
     {
         var path = $"repos/{repository}/environments/{Uri.EscapeDataString(environment)}";
         var current = await Gh(["api", path], cancellationToken);
@@ -104,9 +105,9 @@ public sealed partial class PipelineSetup
             policies = [.. Lines(listed).Select(l => l.Split(' ', 3)).Where(p => p.Length == 3).Select(p => (p[0], p[1], p[2]))];
         }
 
-        var hasMain = policies.Any(p => p is { Type: "branch", Name: ProductionBranch });
-        var others = policies.Where(p => p is not { Type: "branch", Name: ProductionBranch }).ToList();
-        var on = custom && hasMain && others.Count == 0;
+        var hasTag = policies.Any(p => p is { Type: "tag", Name: ProductionTag });
+        var others = policies.Where(p => p is not { Type: "tag", Name: ProductionTag }).ToList();
+        var on = custom && hasTag && others.Count == 0;
 
         var body = new JsonObject { ["deployment_branch_policy"] = new JsonObject { ["protected_branches"] = false, ["custom_branch_policies"] = true } };
 
@@ -126,12 +127,12 @@ public sealed partial class PipelineSetup
         List<GhCall> changes = [new(["api", "-X", "PUT", path, "--input", "-", "--silent"], body.ToJsonString())];
         changes.AddRange(others.Select(p => new GhCall(["api", "-X", "DELETE", $"{path}/deployment-branch-policies/{p.Id}", "--silent"])));
 
-        if (hasMain is false)
+        if (hasTag is false)
         {
-            changes.Add(new(["api", "-X", "POST", $"{path}/deployment-branch-policies", "-f", $"name={ProductionBranch}", "-f", "type=branch", "--silent"]));
+            changes.Add(new(["api", "-X", "POST", $"{path}/deployment-branch-policies", "-f", $"name={ProductionTag}", "-f", "type=tag", "--silent"]));
         }
 
-        return new($"{environment} deploys from {ProductionBranch} only", on, $"{environment} deploys from {ProductionBranch} only", changes);
+        return new($"{environment} deploys from {ProductionTag} tags only", on, $"{environment} deploys from {ProductionTag} tags only", changes);
     }
 
     private void ShowSettings(IReadOnlyList<RepositorySetting> settings)

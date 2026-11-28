@@ -384,7 +384,7 @@ public class PipelineTests
     }
 
     [TestMethod]
-    public async Task Pipeline_Should_TurnOnDependabotAlertsAndLetProductionDeployFromMainOnly()
+    public async Task Pipeline_Should_TurnOnDependabotAlertsAndLetProductionDeployFromVersionTagsOnly()
     {
         using var host = Repository();
         Workflow(host, "cd.yml", "on: push\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    environment: Production\n    steps:\n      - run: echo ${{ secrets.DATABASE_PASSWORD }}\n");
@@ -402,7 +402,7 @@ public class PipelineTests
         {
             "api -X PUT repos/contoso/shop/vulnerability-alerts --silent",
             "api -X PUT repos/contoso/shop/environments/Production --input - --silent",
-            "api -X POST repos/contoso/shop/environments/Production/deployment-branch-policies -f name=main -f type=branch --silent"
+            "api -X POST repos/contoso/shop/environments/Production/deployment-branch-policies -f name=v* -f type=tag --silent"
         }, changes.Select(c => string.Join(' ', c.Arguments)).ToArray(), host.Output);
 
         var body = System.Text.Json.Nodes.JsonNode.Parse(changes[1].StandardInput!)!;
@@ -410,11 +410,11 @@ public class PipelineTests
         Assert.AreEqual(5, body["wait_timer"]!.GetValue<int>());
         Assert.IsTrue(body["prevent_self_review"]!.GetValue<bool>());
         Assert.AreEqual(42, body["reviewers"]![0]!["id"]!.GetValue<int>());
-        StringAssert.Contains(host.FlatOutput, "Production deploys from main only");
+        StringAssert.Contains(host.FlatOutput, "Production deploys from v* tags only");
     }
 
     [TestMethod]
-    public async Task Check_Should_SeeProductionsBranchRule()
+    public async Task Check_Should_SeeProductionsTagRule()
     {
         using var host = Repository();
         Workflow(host, "cd.yml", "on: push\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    environment: Production\n    steps:\n      - run: echo ${{ secrets.DATABASE_PASSWORD }}\n");
@@ -422,17 +422,17 @@ public class PipelineTests
         host.Runner.On("gh", "api repos/contoso/shop/actions/permissions/workflow --jq", 0, "read\nfalse\n");
         host.Runner.On("gh", "api repos/contoso/shop/environments/Production", 0, """{"name":"Production","deployment_branch_policy":{"protected_branches":false,"custom_branch_policies":true},"protection_rules":[]}""");
         host.Runner.On("gh", "secret list --repo contoso/shop --env Production", 0, "DATABASE_PASSWORD\n");
-        host.Runner.On("gh", "api repos/contoso/shop/environments/Production/deployment-branch-policies", 0, "7 branch main\n");
+        host.Runner.On("gh", "api repos/contoso/shop/environments/Production/deployment-branch-policies", 0, "7 tag v*\n");
 
         Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("pipeline", "--check"), host.Output);
-        StringAssert.Matches(host.FlatOutput, new System.Text.RegularExpressions.Regex("Production deploys from main only on"));
+        StringAssert.Matches(host.FlatOutput, new System.Text.RegularExpressions.Regex(@"Production deploys from v\* tags only on"));
 
-        host.Runner.On("gh", "api repos/contoso/shop/environments/Production/deployment-branch-policies", 0, "7 branch main\n8 branch develop\n");
+        host.Runner.On("gh", "api repos/contoso/shop/environments/Production/deployment-branch-policies", 0, "7 tag v*\n8 branch main\n");
         Assert.AreEqual(CliApp.ExitCheckFailed, await host.RunAsync("pipeline", "--check"), host.Output);
     }
 
     [TestMethod]
-    public async Task Pipeline_Should_LeaveMainAsProductionsOnlyBranch()
+    public async Task Pipeline_Should_LeaveVersionTagsAsProductionsOnlySource()
     {
         using var host = Repository();
         Workflow(host, "cd.yml", "on: push\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    environment: Production\n    steps:\n      - run: echo ${{ secrets.DATABASE_PASSWORD }}\n");
@@ -440,7 +440,7 @@ public class PipelineTests
         host.Runner.On("gh", "api repos/contoso/shop/actions/permissions/workflow --jq", 0, "read\nfalse\n");
         host.Runner.On("gh", "api repos/contoso/shop/environments/Production", 0, """{"name":"Production","deployment_branch_policy":{"protected_branches":false,"custom_branch_policies":true},"protection_rules":[]}""");
         host.Runner.On("gh", "secret list --repo contoso/shop --env Production", 0, "DATABASE_PASSWORD\n");
-        host.Runner.On("gh", "api repos/contoso/shop/environments/Production/deployment-branch-policies", 0, "8 branch develop\n9 tag v*\n");
+        host.Runner.On("gh", "api repos/contoso/shop/environments/Production/deployment-branch-policies", 0, "8 branch main\n9 tag release-*\n");
 
         Assert.AreEqual(0, await host.RunAsync("pipeline", "--yes"), host.Output);
 
@@ -450,12 +450,12 @@ public class PipelineTests
             "api -X PUT repos/contoso/shop/environments/Production --input - --silent",
             "api -X DELETE repos/contoso/shop/environments/Production/deployment-branch-policies/8 --silent",
             "api -X DELETE repos/contoso/shop/environments/Production/deployment-branch-policies/9 --silent",
-            "api -X POST repos/contoso/shop/environments/Production/deployment-branch-policies -f name=main -f type=branch --silent"
+            "api -X POST repos/contoso/shop/environments/Production/deployment-branch-policies -f name=v* -f type=tag --silent"
         }, changes, host.Output);
     }
 
     [TestMethod]
-    public async Task ProtectedBranchesOnly_Should_NotCountAsMainOnly()
+    public async Task ProtectedBranchesOnly_Should_NotCountAsVersionTagsOnly()
     {
         using var host = Repository();
         Workflow(host, "cd.yml", "on: push\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    environment: Production\n    steps:\n      - run: echo ${{ secrets.DATABASE_PASSWORD }}\n");
