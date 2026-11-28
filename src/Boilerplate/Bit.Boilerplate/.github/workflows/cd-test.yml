@@ -2,7 +2,7 @@ name: Boilerplate Test CD
 
 # Test deploys a tag too, one that names the commit to try: push `test-<its short id>` on it (`git tag test-$(git
 # rev-parse --short HEAD) && git push origin test-$(git rev-parse --short HEAD)`) and this deploys it. Test runs the
-# commit of the tag pushed last, and each app's About page there shows that commit. Run it by hand on an older `test-`
+# commit of the tag deployed last, and each app's About page there shows that commit. Run it by hand on an older `test-`
 # tag to go back to it (`gh workflow run cd-test.yml --ref test-1a2b3c4`).
 on:
   push:

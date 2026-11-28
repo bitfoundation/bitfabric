@@ -636,7 +636,7 @@ have taken requests, so a failure from then on leaves the database ahead and und
   launch, tell the user that its waitlist is kept in memory until it gets a home of its own, as the **landing-page**
   skill (`.github/agents/landing-page.agent.md`) describes, so every deployment empties it.
 - Once Test works, tell the user how a change gets there from now on: ai-dlc's phase 7 pushes the `test-` tag of the
-  change's commit, and Test keeps running that commit until another `test-` tag is pushed. Only such a tag starts the
+  change's commit, and Test keeps running that commit until another `test-` tag is deployed. Only such a tag starts the
   Test CD, so a push to a branch or a merge deploys nothing there.
 - Production follows, once the user wants it live: merge the settings branch into `main` and push the tag of the
   version `src/Directory.Build.props` holds on that merge's commit (`git tag v0.0.1 && git push origin v0.0.1` for a new

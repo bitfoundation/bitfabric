@@ -281,8 +281,9 @@ or list it as a follow-up.
 Drive the running web app as the **run-app** skill (`.github/agents/run-app.agent.md`) describes, set up so it cannot
 mislead you:
 
-- **Before the first change**, capture the key cells of the matrix in 7.1, every tab of the Workbench's Theme and
-  components page, and a snapshot of every `--bit-*` token, in both schemes.
+- **Before the first change**, capture in both schemes the key cells of the matrix in 7.1, a snapshot of every
+  `--bit-*` token, and every tab of the Workbench's Theme and components page and every overlay its Open overlay
+  switch opens, at phone and desktop widths and in RTL: the captures 7.1 and section 8 compare against.
 - **Disable the HTTP cache** for the session: a stale stylesheet, font or image can survive into the next round.
 - **Load each scheme natively**: set the persisted theme preference before navigating rather than toggling after load,
   which leaves stateful UI such as the theme toggle showing the old state.
