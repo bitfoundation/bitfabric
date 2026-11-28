@@ -55,4 +55,39 @@ public static class DeploymentConfigurationReader
                                      || string.IsNullOrWhiteSpace(configuration["OTEL_EXPORTER_OTLP_LOGS_ENDPOINT"]) is false
         };
     }
+
+    /// <summary>
+    /// Where Bswup's service worker reads its asset list: Client.Web's <c>ServiceWorkerAssetsManifest</c> at the root
+    /// of the front end, which is also Bswup's default.
+    /// </summary>
+    public const string ServiceWorkerAssetsUrl = "/service-worker-assets.js";
+
+    private static readonly string[] blazorModes = ["BlazorAuto", "BlazorServer", "BlazorWebAssembly", "BlazorSsr"];
+
+    /// <summary>
+    /// <see cref="MonitorSettingsDto"/>, what <c>/healthz/settings/v1</c> answers. Read from the configuration this
+    /// process runs with, so in a standalone deployment the api and Server.Web each answer for themselves.
+    /// </summary>
+    public static MonitorSettingsDto ReadMonitorSettings(IConfiguration configuration, ServerSharedSettings settings)
+    {
+        // Only a process that renders pages has the section; a standalone api doesn't (See WebAppRenderOptions).
+        var rendering = configuration.GetSection("WebAppRender");
+        var renders = rendering.Exists();
+
+        // As WebAppRenderOptions binds it: an unset mode is the enum's first, BlazorAuto.
+        var blazorMode = renders ? blazorModes.FirstOrDefault(mode => string.Equals(mode, rendering["BlazorMode"], StringComparison.OrdinalIgnoreCase)) ?? blazorModes[0] : null;
+
+        return new()
+        {
+            BlazorMode = blazorMode,
+            // Static server rendering sends every page rendered, whatever PrerenderEnabled says.
+            PrerenderEnabled = renders ? blazorMode is "BlazorSsr" || rendering.GetValue<bool>("PrerenderEnabled") : null,
+            OutputCachingEnabled = settings.ResponseCaching?.EnableOutputCaching is true,
+            CdnEdgeCachingEnabled = settings.ResponseCaching?.EnableCdnEdgeCaching is true,
+            // CloudflareOptions.Configured, read here as keys: the purge lives in Server.Api, which this project can't reference.
+            CloudflareCachePurgeConfigured = string.IsNullOrWhiteSpace(configuration["Cloudflare:ApiToken"]) is false
+                                             && configuration.GetSection("Cloudflare:ZoneIds").Get<string[]>() is { Length: > 0 },
+            ServiceWorkerAssetsUrl = renders ? ServiceWorkerAssetsUrl : null
+        };
+    }
 }

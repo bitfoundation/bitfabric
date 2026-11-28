@@ -6224,7 +6224,7 @@
     <value>इसे फिर से खोलें</value>
   </data>
   <data name="MonitoringNotABitApp" xml:space="preserve">
-    <value>{0} यह नहीं बताता कि यह bit platform के टेम्पलेट से बना ऐप है: ऐसा ऐप /.well-known/bit-app.json पर बताता है कि उसका सर्वर कहाँ है।</value>
+    <value>{0} यह नहीं बताता कि यह bit platform के टेम्पलेट से बना ऐप है: ऐसा ऐप /.well-known/bit-app/v1.json पर बताता है कि उसका सर्वर कहाँ है।</value>
   </data>
   <data name="MonitoringPartsCount" xml:space="preserve">
     <value>{0} हिस्से</value>

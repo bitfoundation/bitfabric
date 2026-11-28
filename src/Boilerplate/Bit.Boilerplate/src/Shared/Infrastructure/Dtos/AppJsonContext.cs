@@ -60,6 +60,7 @@ namespace Boilerplate.Shared.Infrastructure.Dtos;
 [JsonSerializable(typeof(AppProblemDetails))]
 [JsonSerializable(typeof(HealthReportDto))]
 [JsonSerializable(typeof(DeploymentConfigurationDto))]
+[JsonSerializable(typeof(MonitorSettingsDto))]
 [JsonSerializable(typeof(OAuthAuthorizeRequestDto))]
 [JsonSerializable(typeof(OAuthConsentDto))]
 [JsonSerializable(typeof(OAuthApprovalDto))]

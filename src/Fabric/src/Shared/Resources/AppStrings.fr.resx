@@ -6224,7 +6224,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>La rouvrir</value>
   </data>
   <data name="MonitoringNotABitApp" xml:space="preserve">
-    <value>{0} n'indique pas être une application créée avec le modèle de bit platform : une telle application indique où se trouve son serveur dans /.well-known/bit-app.json.</value>
+    <value>{0} n'indique pas être une application créée avec le modèle de bit platform : une telle application indique où se trouve son serveur dans /.well-known/bit-app/v1.json.</value>
   </data>
   <data name="MonitoringPartsCount" xml:space="preserve">
     <value>{0} parties</value>

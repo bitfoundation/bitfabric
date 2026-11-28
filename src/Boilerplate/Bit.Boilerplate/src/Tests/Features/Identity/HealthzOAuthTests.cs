@@ -128,6 +128,7 @@ public class HealthzOAuthTests
             Assert.AreEqual(OAuthScopes.Monitoring, granted.RootElement.GetProperty("scope").GetString());
 
             await AssertReadsTheHealthReport(server, client, accessToken);
+            await AssertReadsTheSettings(server, accessToken);
 
             (status, body) = await PostToken(server, new()
             {
@@ -173,6 +174,36 @@ public class HealthzOAuthTests
 
         Assert.IsNotNull(report);
         Assert.IsNotEmpty(report.Entries, "The report lists every check.");
+    }
+
+    /// <summary>
+    /// The settings lie beneath the <c>/healthz</c> resource, so the token the monitor already holds reads them too,
+    /// with no second approval (See MonitorSettingsDto).
+    /// </summary>
+    private async Task AssertReadsTheSettings(AppTestServer server, string accessToken)
+    {
+        using var httpClient = server.CreateRawHttpClient();
+
+        using (var anonymous = await httpClient.GetAsync("healthz/settings/v1", TestContext.CancellationToken))
+        {
+            Assert.AreEqual(HttpStatusCode.Unauthorized, anonymous.StatusCode);
+
+            var challenge = string.Join(' ', anonymous.Headers.WwwAuthenticate.Select(header => $"{header.Scheme} {header.Parameter}"));
+
+            Assert.Contains($"resource_metadata=\"{server.ApiAppAddress.ToString().TrimEnd('/')}/.well-known/oauth-protected-resource/healthz\"", challenge,
+                "A monitor that meets the settings first is sent to the resource whose token reads them.");
+        }
+
+        using var request = new HttpRequestMessage(HttpMethod.Get, "healthz/settings/v1");
+        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
+
+        using var response = await httpClient.SendAsync(request, TestContext.CancellationToken);
+        var body = await response.Content.ReadAsStringAsync(TestContext.CancellationToken);
+
+        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode, $"The token should read /healthz/settings/v1: {body}");
+
+        using var settings = JsonDocument.Parse(body);
+        Assert.IsTrue(settings.RootElement.TryGetProperty("outputCachingEnabled", out _), body);
     }
 
     private async Task AssertInvalidGrant(AppTestServer server, string refreshToken, string what)

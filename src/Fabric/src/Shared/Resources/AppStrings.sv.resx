@@ -6224,7 +6224,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Öppna det igen</value>
   </data>
   <data name="MonitoringNotABitApp" xml:space="preserve">
-    <value>{0} anger inte att det är en app byggd med mallen från bit platform: en sådan app talar om var dess server finns på /.well-known/bit-app.json.</value>
+    <value>{0} anger inte att det är en app byggd med mallen från bit platform: en sådan app talar om var dess server finns på /.well-known/bit-app/v1.json.</value>
   </data>
   <data name="MonitoringPartsCount" xml:space="preserve">
     <value>{0} delar</value>

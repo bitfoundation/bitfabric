@@ -6224,7 +6224,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Abrirla de nuevo</value>
   </data>
   <data name="MonitoringNotABitApp" xml:space="preserve">
-    <value>{0} no indica que sea una aplicación hecha con la plantilla de bit platform: una aplicación así indica dónde está su servidor en /.well-known/bit-app.json.</value>
+    <value>{0} no indica que sea una aplicación hecha con la plantilla de bit platform: una aplicación así indica dónde está su servidor en /.well-known/bit-app/v1.json.</value>
   </data>
   <data name="MonitoringPartsCount" xml:space="preserve">
     <value>{0} partes</value>

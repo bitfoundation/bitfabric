@@ -6224,7 +6224,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Opnieuw openen</value>
   </data>
   <data name="MonitoringNotABitApp" xml:space="preserve">
-    <value>{0} geeft niet aan dat het een app is die met de template van bit platform is gemaakt: zo'n app vertelt op /.well-known/bit-app.json waar de server staat.</value>
+    <value>{0} geeft niet aan dat het een app is die met de template van bit platform is gemaakt: zo'n app vertelt op /.well-known/bit-app/v1.json waar de server staat.</value>
   </data>
   <data name="MonitoringPartsCount" xml:space="preserve">
     <value>{0} onderdelen</value>

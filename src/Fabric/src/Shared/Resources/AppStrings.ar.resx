@@ -6224,7 +6224,7 @@
     <value>افتحها مرة أخرى</value>
   </data>
   <data name="MonitoringNotABitApp" xml:space="preserve">
-    <value>لا يذكر {0} أنه تطبيق مصنوع باستخدام قالب bit platform: فمثل هذا التطبيق يخبر بمكان خادمه في /.well-known/bit-app.json.</value>
+    <value>لا يذكر {0} أنه تطبيق مصنوع باستخدام قالب bit platform: فمثل هذا التطبيق يخبر بمكان خادمه في /.well-known/bit-app/v1.json.</value>
   </data>
   <data name="MonitoringPartsCount" xml:space="preserve">
     <value>{0} أجزاء</value>

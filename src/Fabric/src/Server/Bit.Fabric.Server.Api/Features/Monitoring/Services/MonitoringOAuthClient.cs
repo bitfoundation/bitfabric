@@ -272,7 +272,7 @@ public sealed class PendingConnection
     public string? LocalHttpNonce { get; set; }
 }
 
-/// <summary>What a template app's front end says at <c>/.well-known/bit-app.json</c> (See ProjectAddressProbe).</summary>
+/// <summary>What a template app's front end says at <c>/.well-known/bit-app/v1.json</c> (See ProjectAddressProbe).</summary>
 public sealed class BitAppDocument
 {
     /// <summary>Where the app's <c>/healthz</c> and its OAuth metadata live.</summary>

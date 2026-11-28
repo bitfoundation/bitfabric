@@ -6263,7 +6263,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Open it again</value>
   </data>
   <data name="MonitoringNotABitApp" xml:space="preserve">
-    <value>{0} doesn't say it's an app made with bit platform's template: such an app tells where its server is at /.well-known/bit-app.json.</value>
+    <value>{0} doesn't say it's an app made with bit platform's template: such an app tells where its server is at /.well-known/bit-app/v1.json.</value>
   </data>
   <data name="MonitoringPartsCount" xml:space="preserve">
     <value>{0} parts</value>

@@ -16,7 +16,7 @@ public partial class ProjectAddressProbe(IHttpClientFactory httpClientFactory, S
 
     public const string ResourceMetadataPath = "/.well-known/oauth-protected-resource/healthz";
 
-    public const string BitAppPath = "/.well-known/bit-app.json";
+    public const string BitAppPath = "/.well-known/bit-app/v1.json";
 
     /// <summary>
     /// <c>https://host[:port]</c> from what the customer typed, with no path, query or credentials; null when it isn't an

@@ -170,6 +170,69 @@ public partial class HealthCheckIntegrationTests
     }
 
     /// <summary>
+    /// <c>/healthz/settings/v1</c> tells a monitor how the deployment renders and caches, behind the same feature as the
+    /// report, and a credential only as whether it is set. The JSON names are what such a monitor codes against, so they
+    /// are pinned here as written.
+    /// </summary>
+    [TestMethod]
+    public async Task MonitorSettings_Should_SayHowTheAppRendersAndCaches_WithoutItsSecrets()
+    {
+        const string cloudflareToken = "cloudflare-token-that-must-not-leave-the-app";
+        const string cloudflareZone = "cloudflare-zone-that-must-not-leave-the-app";
+
+        await using var server = new AppTestServer();
+
+        await server.Build(configureTestConfiguration: configuration =>
+        {
+            configuration["WebAppRender:BlazorMode"] = "BlazorWebAssembly";
+            configuration["WebAppRender:PrerenderEnabled"] = "true";
+            configuration["ResponseCaching:EnableOutputCaching"] = "true";
+            configuration["ResponseCaching:EnableCdnEdgeCaching"] = "false";
+            configuration["Cloudflare:ApiToken"] = cloudflareToken;
+            configuration["Cloudflare:ZoneIds:0"] = cloudflareZone;
+        }).Start(TestContext.CancellationToken);
+
+        var settingsUrl = new Uri(server.ApiAppAddress, "healthz/settings/v1");
+
+        using (var anonymousClient = server.CreateRawHttpClient())
+        using (var anonymousResponse = await anonymousClient.GetAsync(settingsUrl, TestContext.CancellationToken))
+        {
+            Assert.AreEqual(HttpStatusCode.Unauthorized, anonymousResponse.StatusCode, "The settings must be no easier to read than the report.");
+        }
+
+        await using var adminClient = server.CreateAppClient();
+        await adminClient.AuthManager.SignIn(new()
+        {
+            Email = TestData.DefaultTestEmail,
+            Password = TestData.DefaultTestPassword
+        }, TestContext.CancellationToken);
+
+        using var response = await adminClient.HttpClient.GetAsync(settingsUrl, TestContext.CancellationToken);
+        var body = await response.Content.ReadAsStringAsync(TestContext.CancellationToken);
+
+        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode, body);
+        Assert.DoesNotContain(cloudflareToken, body);
+        Assert.DoesNotContain(cloudflareZone, body);
+
+        using var json = JsonDocument.Parse(body);
+        var settings = json.RootElement;
+
+        Assert.AreEqual("BlazorWebAssembly", settings.GetProperty("blazorMode").GetString(), body);
+        Assert.IsTrue(settings.GetProperty("prerenderEnabled").GetBoolean(), body);
+        Assert.IsTrue(settings.GetProperty("outputCachingEnabled").GetBoolean(), body);
+        Assert.IsFalse(settings.GetProperty("cdnEdgeCachingEnabled").GetBoolean(), body);
+        Assert.IsTrue(settings.GetProperty("cloudflareCachePurgeConfigured").GetBoolean(), body);
+
+        var serviceWorkerAssetsUrl = settings.GetProperty("serviceWorkerAssetsUrl").GetString();
+        Assert.AreEqual("/service-worker-assets.js", serviceWorkerAssetsUrl, body);
+
+        // The list the service worker really reads, which is why the address is worth reporting.
+        using var anonymous = server.CreateRawHttpClient();
+        var assets = await anonymous.GetStringAsync(new Uri(server.WebAppAddress, serviceWorkerAssetsUrl), TestContext.CancellationToken);
+        Assert.Contains("self.assetsManifest", assets);
+    }
+
+    /// <summary>
     /// The report says which build answered, on which instance, since when: a monitor polling it marks a deployment
     /// where <c>applicationVersion</c> (which ends with the commit in a Release build) changes, and a restart where it
     /// stays and <c>startedAt</c> moves. The JSON names are what such a monitor codes against.
@@ -284,7 +347,7 @@ public partial class HealthCheckIntegrationTests
     }
 
     /// <summary>
-    /// A monitor given only the app's address finds the app's server here (See bit-app.json in Client.Web's
+    /// A monitor given only the app's address finds the app's server here (See bit-app/v1.json in Client.Web's
     /// wwwroot/.well-known, which a statically hosted front end serves as it is).
     /// </summary>
     [TestMethod]
@@ -295,7 +358,7 @@ public partial class HealthCheckIntegrationTests
         await server.Build().Start(TestContext.CancellationToken);
 
         using var httpClient = new HttpClient();
-        var body = await httpClient.GetStringAsync(new Uri(server.WebAppAddress, ".well-known/bit-app.json"), TestContext.CancellationToken);
+        var body = await httpClient.GetStringAsync(new Uri(server.WebAppAddress, ".well-known/bit-app/v1.json"), TestContext.CancellationToken);
 
         using var json = JsonDocument.Parse(body);
         var document = json.RootElement;

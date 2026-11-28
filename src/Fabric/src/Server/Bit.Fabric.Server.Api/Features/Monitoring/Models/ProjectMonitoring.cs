@@ -71,7 +71,7 @@ public partial class ProjectMonitoring : ITenantAware
     public DateTimeOffset? IconReadAt { get; set; }
 
     /// <summary>
-    /// The app's <c>/.well-known/bit-app.json</c> says its front end is hosted statically, so timing its home page says
+    /// The app's <c>/.well-known/bit-app/v1.json</c> says its front end is hosted statically, so timing its home page says
     /// nothing about the app: the server's <c>/health</c> is timed instead.
     /// </summary>
     public bool HasStaticFrontEnd { get; set; }

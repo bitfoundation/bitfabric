@@ -46,7 +46,7 @@ public interface IMonitoringsController : IAppController
     Task<ProjectPerformanceDto> GetPerformance(ProjectPerformanceRequestDto request, CancellationToken cancellationToken);
 
     /// <summary>
-    /// Reads what the app at the address says about itself: where its server is (<c>/.well-known/bit-app.json</c>), its
+    /// Reads what the app at the address says about itself: where its server is (<c>/.well-known/bit-app/v1.json</c>), its
     /// name (its web app manifest) and whether that server serves a health report bit Fabric can read. Reads only what any
     /// visitor can.
     /// </summary>

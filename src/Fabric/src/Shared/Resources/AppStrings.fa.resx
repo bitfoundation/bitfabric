@@ -6263,7 +6263,7 @@
     <value>باز کردن دوباره</value>
   </data>
   <data name="MonitoringNotABitApp" xml:space="preserve">
-    <value>{0} نشان نمی‌دهد که اپی ساخته‌شده با template bit platform است: چنین اپی در /.well-known/bit-app.json می‌گوید سرورش کجاست.</value>
+    <value>{0} نشان نمی‌دهد که اپی ساخته‌شده با template bit platform است: چنین اپی در /.well-known/bit-app/v1.json می‌گوید سرورش کجاست.</value>
   </data>
   <data name="MonitoringPartsCount" xml:space="preserve">
     <value>{0} بخش</value>

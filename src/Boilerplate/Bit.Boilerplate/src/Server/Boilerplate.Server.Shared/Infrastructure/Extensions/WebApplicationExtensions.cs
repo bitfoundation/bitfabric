@@ -63,6 +63,13 @@ public static class WebApplicationExtensions
                    .Add(KeepChecksOutOfTraces);
             }
 
+            // How this deployment renders and caches, for the same monitor: beneath /healthz, so the token it already
+            // holds for that resource reads it too, with no second approval (See OAuthResources.CoversPath).
+            app.MapGet("/healthz/settings/v1", (IConfiguration configuration, ServerSharedSettings settings)
+                => Results.Json(DeploymentConfigurationReader.ReadMonitorSettings(configuration, settings), AppJsonContext.Default.MonitorSettingsDto))
+               .RequireAuthorization(healthzAuthorization ?? [new AuthorizeAttribute(AppFeatures.System.Operations_View)])
+               .ExcludeFromDescription();
+
             return app;
         }
 

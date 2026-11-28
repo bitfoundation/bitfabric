@@ -59,7 +59,7 @@ public partial class AddressProbeResultDto
     /// <summary>The app's address, normalized to <c>https://host</c>.</summary>
     public string? Address { get; set; }
 
-    /// <summary>Where the health report is read, <c>https://host</c>, as the app's <c>/.well-known/bit-app.json</c> names it.</summary>
+    /// <summary>Where the health report is read, <c>https://host</c>, as the app's <c>/.well-known/bit-app/v1.json</c> names it.</summary>
     public string? ServerAddress { get; set; }
 
     /// <summary>The app's pages are hosted statically, so its server's <c>/health</c> is what a visitor's wait is timed on.</summary>

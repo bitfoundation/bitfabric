@@ -287,7 +287,7 @@ that throws takes from its exception's message; only a signed-in user's own sess
 (`/.well-known/oauth-protected-resource/healthz`, anonymous like every RFC 9728 document) lists the `monitoring` scope and carries
 `bit_template_version`, the version `bit.json` records, so a monitor can tell an app made from bit-bp and its version
 before it asks for a token. A refused token request says why in `error_description`, such as a revoked approval or
-a new password, so the monitor can tell its user. Every front end also serves `/.well-known/bit-app.json`, anonymously:
+a new password, so the monitor can tell its user. Every front end also serves `/.well-known/bit-app/v1.json`, anonymously:
 `server`, where `/healthz` and that metadata live, `front_end`, `server` when Server.Web renders the pages and `static`
 for the copy in `Bit.Fabric.Client.Web/wwwroot/.well-known` that a statically hosted front end serves, and `manifest`,
 the web app manifest with the app's name and icons. A monitor given the app's address finds the rest from there. When

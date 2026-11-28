@@ -260,7 +260,7 @@ public partial class ProjectMonitoringTests
 
         // One attempt each, as a visitor makes it: the app-wide retries and circuit breaker would multiply the requests, distort
         // the timings, and let one app that doesn't answer open the breaker every customer's app shares (MonitoringHttp).
-        Assert.AreSequenceEqual(new[] { "https://customer.example/.well-known/bit-app.json" },
+        Assert.AreSequenceEqual(new[] { "https://customer.example/.well-known/bit-app/v1.json" },
                                 customerApp.Requested.Where(url => url.Contains("/.well-known/", StringComparison.Ordinal)).ToArray());
 
         await Assert.ThrowsExactlyAsync<BadRequestException>(() => projects.StartConnect(new() { Address = "customer.example" }, TestContext.CancellationToken));

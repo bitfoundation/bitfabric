@@ -6224,7 +6224,7 @@
     <value>重新打开</value>
   </data>
   <data name="MonitoringNotABitApp" xml:space="preserve">
-    <value>{0} 没有表明它是使用 bit platform 模板构建的应用：这样的应用会在 /.well-known/bit-app.json 中说明其服务器所在位置。</value>
+    <value>{0} 没有表明它是使用 bit platform 模板构建的应用：这样的应用会在 /.well-known/bit-app/v1.json 中说明其服务器所在位置。</value>
   </data>
   <data name="MonitoringPartsCount" xml:space="preserve">
     <value>{0} 个部分</value>

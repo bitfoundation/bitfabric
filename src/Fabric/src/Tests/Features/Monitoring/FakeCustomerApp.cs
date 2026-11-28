@@ -9,7 +9,7 @@ using Microsoft.AspNetCore.WebUtilities;
 namespace Bit.Fabric.Tests.Features.Monitoring;
 
 /// <summary>
-/// A customer's app made from the template, as bit Fabric meets it over the network: its <c>/.well-known/bit-app.json</c>
+/// A customer's app made from the template, as bit Fabric meets it over the network: its <c>/.well-known/bit-app/v1.json</c>
 /// and manifest, its home page, the RFC 9728 and RFC 8414 metadata, the token endpoint and <c>/healthz/v1</c>; and what the
 /// scanners read: the home page's headers and cookies, its http:// address, its pages, robots.txt and sitemap,
 /// the template's endpoints that must ask for sign-in, its certificates and its domain's registration. Its Handler sits in
@@ -286,7 +286,7 @@ public sealed class FakeCustomerApp
 
         return (request.Method.Method, url.AbsolutePath) switch
         {
-            ("GET", "/.well-known/bit-app.json") when origin == Address && ServesBitApp => Json(new Dictionary<string, object?>
+            ("GET", "/.well-known/bit-app/v1.json") when origin == Address && ServesBitApp => Json(new Dictionary<string, object?>
             {
                 ["server"] = $"{Server}/",
                 ["front_end"] = HasStaticFrontEnd ? "static" : "server",

@@ -287,7 +287,14 @@ that throws takes from its exception's message; only a signed-in user's own sess
 (`/.well-known/oauth-protected-resource/healthz`, anonymous like every RFC 9728 document) lists the `monitoring` scope and carries
 `bit_template_version`, the version `bit.json` records, so a monitor can tell an app made from bit-bp and its version
 before it asks for a token. A refused token request says why in `error_description`, such as a revoked approval or
-a new password, so the monitor can tell its user. Every front end also serves `/.well-known/bit-app.json`, anonymously:
+a new password, so the monitor can tell its user. The same token reads `/healthz/settings/v1`, which lies beneath the
+resource: how the deployment renders and caches its pages (`MonitorSettingsDto`: the Blazor mode, pre-rendering,
+output and CDN edge caching, whether Cloudflare's cache can be purged, and where the service worker's asset list is),
+never a secret, so a monitor can judge whether they fit the app. Each server process answers for itself: a standalone
+api's answer leaves the rendering values null, and Server.Web serves the address for its own, behind the feature alone
+like its `/healthz`. What a monitor reads carries its version in its address, `v1`, and a change that would break one
+comes as `v2` next to it; only the anonymous `/health`, which says one word, and the OAuth documents, whose addresses
+their standards fix, have none. Every front end also serves `/.well-known/bit-app/v1.json`, anonymously:
 `server`, where `/healthz` and that metadata live, `front_end`, `server` when Server.Web renders the pages and `static`
 for the copy in `Boilerplate.Client.Web/wwwroot/.well-known` that a statically hosted front end serves, and `manifest`,
 the web app manifest with the app's name and icons. A monitor given the app's address finds the rest from there. When
