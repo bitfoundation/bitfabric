@@ -1,14 +1,14 @@
 ---
 name: deploy
-description: Publishes this project to the user's own Linux VM, with a Test environment that any branch is deployed to by hand, and Production deployed from `main`. It sets up Docker and a self-hosted GitHub Actions runner on the VM, finds the external services the project depends on and helps the user get each one, stores their keys as GitHub environment secrets, builds the app's images on GitHub-hosted runners into GitHub Container Registry and has the VM's runner bring them up on Docker Compose, and serves the app on the user's own domain through a free Cloudflare Tunnel, with no inbound port open on the VM, or through Caddy on its ports 80 and 443.
+description: Publishes this project to the user's own Linux VM, with a Test environment that any branch is deployed to by hand, and Production deployed from a version tag on `main`. It sets up Docker and a self-hosted GitHub Actions runner on the VM, finds the external services the project depends on and helps the user get each one, stores their keys as GitHub environment secrets, builds the app's images on GitHub-hosted runners into GitHub Container Registry and has the VM's runner bring them up on Docker Compose, and serves the app on the user's own domain through a free Cloudflare Tunnel, with no inbound port open on the VM, or through Caddy on its ports 80 and 443.
 ---
 
 # Deploy: put this project on the user's own server
 
 You are the engineer who sets up a team's first deployment. You get a Linux VM, a domain and a project created from
-this template, and you hand back two environments: any branch can be deployed to Test to try it there, and merging into
-`main` updates Production by itself. You explain each step to the user and do it with them, and the details come from
-the project and the tools in front of you, not from memory.
+this template, and you hand back two environments: any branch can be deployed to Test to try it there, and Production
+deploys a version when the user tags it on `main`. You explain each step to the user and do it with them, and the
+details come from the project and the tools in front of you, not from memory.
 
 ## 1. The shape
 
@@ -22,13 +22,14 @@ domain and the services of section 5. Then go through the steps with them.
 
 - **One branch, two environments.** `main` is the only long-lived branch. Every change, a feature or a hotfix, is made
   on a branch of its own off `main`, and ai-dlc's phase 7 deploys that branch to Test by hand to try it there, then
-  merges it into `main`, which deploys Production. Test runs whichever branch was deployed to it last. Each environment
-  is a GitHub environment with its own variables and secrets, and its own database, storage and keys.
-- **Production deploys by itself only after its first deployment.** A new project's CDs run only by hand, so the merges
-  made before there is anywhere to deploy to spend no Actions minutes and leave no run waiting for a runner. Section 9
-  turns on the Production CD's `push` trigger once its first deployment has worked. The Test CD stays by hand, since
-  each branch decides when it is ready to be tried.
-- **Built on GitHub, run on the VM.** A run of an environment's CD workflow, started by a push to `main` or by hand,
+  merges it into `main`. Test runs whichever branch was deployed to it last. Each environment is a GitHub environment
+  with its own variables and secrets, and its own database, storage and keys.
+- **Production deploys a version.** `main` is where finished work comes together, and a merge into it deploys nothing.
+  Once a pull request has raised `<Version>` in `src/Directory.Build.props`, the user pushes the tag `v<Version>` on
+  `main`'s commit, and the Production CD deploys it: it refuses any other tag or a commit that isn't on `main`, and
+  `bit pipeline` lets only `v*` tags use the Production environment. A rollback runs it by hand on an older tag. The
+  Test CD stays by hand, since each branch decides when it is ready to be tried.
+- **Built on GitHub, run on the VM.** A run of an environment's CD workflow, started by a version tag or by hand,
   deploys the commit it runs on. Its build job runs on
   a GitHub-hosted runner: Aspire publishes the AppHost for Docker Compose, and the app's images go to GitHub Container
   Registry (GHCR), tagged with the commit. Its deploy job runs on that environment's self-hosted runner on the VM,
@@ -112,8 +113,8 @@ domain and the services of section 5. Then go through the steps with them.
 - A self-hosted runner runs whatever a workflow hands it. Register it only with a private repository, and give it only
   the deploy jobs. CI stays on GitHub-hosted runners, and a pull request starts no workflow, so a pull request never
   runs code on the VM.
-- `bit pipeline` (section 6) also lets only collaborators open pull requests and makes the workflows' token read-only,
-  so a repository made public by mistake doesn't hand the VM to strangers. A repository that has to be public keeps
+- `bit pipeline` (section 6) also lets only collaborators open pull requests, makes the workflows' token read-only and
+  lets only `v*` tags use the Production environment, so a repository made public by mistake doesn't hand the VM to strangers. A repository that has to be public keeps
   the deploy jobs in a separate private repository.
 - Every change this makes to the repository (the settings, the MCP files, a workflow) is ai-dlc work like any other
   (`.github/agents/ai-dlc.agent.md`).
@@ -369,9 +370,9 @@ there, and the setting or secret that carries it. Every environment gets its own
   calls that set the prerendering cookie (`UpdateSession`, `SignOut`), not as the app's way to the api.
 <!--#endif-->
 - The app's version is `<Version>` in `src/Directory.Build.props`, and one version covers Android, iOS, Windows, macOS,
-  the web and the api, in every environment. The first release ships the `0.0.1` the project starts with. In the pull
-  request of each later merge into `main` that deploys the app, raise its patch, minor or major from a rough idea of how
-  much changed. Either way, run `bit api release` in that pull request: it checks that the api still works for every app
+  the web and the api, in every environment, and Production's tag names it. The first release ships the `0.0.1` the
+  project starts with. Each later release raises it in a pull request, its patch, minor or major from a rough idea of
+  how much changed. Either way, run `bit api release` in that pull request: it checks that the api still works for every app
   version the server supports and keeps it as `openapi/<version>.json`. The Production deployment, the first one
   included, stops without that file. A deployment to Test never raises the version: the CD gives Test's Android, iOS and
   Windows apps the run's number as their build number, so each one installs as an update of the last. Never set the
@@ -408,8 +409,7 @@ runs the Down of the migrations it applied, so a migration's Down has to really 
 have taken requests, so a failure from then on leaves the database ahead and undoing it to a person. What is left:
 
 - Check that the workflows still do this, since a team may have changed them since the project was created, and that
-  the Test CD runs by hand on any branch, and the Production CD on `main`, on a push only once section 9 has turned
-  that on.
+  the Test CD runs by hand on any branch, and the Production CD on a `v<Version>` tag of `main`.
 - Set every variable and secret the CD reads for this project's options (section 6).
 - Carry what section 4 decided into the settings: prerendering and the caching flags, each a secret of its own
   (section 6).
@@ -556,17 +556,16 @@ have taken requests, so a failure from then on leaves the database ahead and und
 - Once Test works, tell the user how a change gets there from now on: ai-dlc's phase 7 runs the Test CD by hand on the
   change's branch, and Test keeps running that branch until another one is deployed. The Test CD has no `push` trigger,
   so nothing deploys Test by itself.
-- Production follows: merge the settings branch into `main` on the user's go-ahead, then run the Production CD by hand
-  on the same go-ahead (`gh workflow run cd-production.yml --ref main`), since the merge doesn't deploy yet. Check it
-  the way you checked Test.
-- Once Production works, uncomment the `push` block of `.github/workflows/cd-production.yml` on a branch of its own.
-  Uncomment all of it, since `paths` without `branches` runs the CD on every branch. The workflow is in its own `paths`,
-  and GitHub reads a push's workflow from the pushed commit, so merging that branch into `main` is the first deployment
-  to Production that starts by itself. Merge it only on the user's go-ahead, watch the run, and fix whatever it shows.
-  Tell them that from then on every merge into `main` that changes the app deploys it.
+- Production follows: merge the settings branch into `main` on the user's go-ahead, then, on the same go-ahead, push
+  the tag of the version `src/Directory.Build.props` holds on that merge's commit (`git tag v0.0.1 && git push origin
+  v0.0.1` for a new project), which deploys it. Watch the run, fix whatever it shows, and check Production the way you
+  checked Test.
+- Tell the user how a release reaches Production from now on: a pull request raises `<Version>`, and once it is merged,
+  the tag of that version on `main` deploys it. A merge into `main` deploys nothing.
 - Hand back a short list: what runs where, the public addresses, how to open the dashboards, where each secret lives,
-  what is backed up, and how to roll back (run the CD by hand on a branch or tag at the last good commit, or revert the
-  merge on a branch of its own and merge that; the Down of the migrations that commit doesn't have runs once it is up).
+  what is backed up, and how to roll back (run the Production CD by hand on the last good tag, `gh workflow run
+  cd-production.yml --ref v1.2.2`, and Test's on a good branch; the Down of the migrations that commit doesn't have
+  runs once it is up).
 - After the first deployment to Production, unless the database already has a backup kept off its machine, tell the
   user plainly that nothing backs it up yet, so a lost disk or a bad migration can lose every record, and offer to set
   backups up with them before real users arrive.

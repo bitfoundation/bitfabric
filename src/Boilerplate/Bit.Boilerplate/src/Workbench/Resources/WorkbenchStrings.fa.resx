@@ -5236,10 +5236,10 @@
         <value>حساب کردن بازپرداخت‌ها با منطقه زمانی خود فروشگاه</value>
     </data>
     <data name="SampleFixStepMerge" xml:space="preserve">
-        <value>merge کردن، که Production را به‌روز می‌کند</value>
+        <value>merge کردن و انتشار یک نسخه‌ی تازه</value>
     </data>
     <data name="SampleFixAskMerge" xml:space="preserve">
-        <value>در main ادغامش کنم؟ این کار Production را به‌روز می‌کند.</value>
+        <value>در main ادغامش کنم و نسخه‌ی تازه‌ای منتشر کنم؟ این کار Production را به‌روز می‌کند.</value>
     </data>
     <data name="SampleFixNoteDone" xml:space="preserve">
         <value>Production با این رفع اشکال اجرا می‌شود. تست نمی‌گذارد اشکال برگردد.</value>
@@ -5257,7 +5257,7 @@
         <value>الان روی Test است. یک بازپرداخت بعد از نیمه‌شب امتحان کنید.</value>
     </data>
     <data name="SampleFixFeed3" xml:space="preserve">
-        <value>merge شد. Production به‌روز است.</value>
+        <value>merge و منتشر شد. Production به‌روز است.</value>
     </data>
     <data name="HomeWhyProgressTitle" xml:space="preserve">
         <value>کارهای طولانی را دنبال کنید، با یک کلیک جواب بدهید</value>
@@ -5487,10 +5487,10 @@
         <value>اصلی</value>
     </data>
     <data name="DeployLiveFrom" xml:space="preserve">
-        <value>نسخه‌ی اصلی</value>
+        <value>نسخه‌ای از main که منتشر می‌کنید</value>
     </data>
     <data name="DeployLiveWhen" xml:space="preserve">
-        <value>هر بار که تغییری در آن پذیرفته شود</value>
+        <value>هر بار که نسخه‌ی تازه‌ای منتشر کنید</value>
     </data>
     <data name="DeployServerTitle" xml:space="preserve">
         <value>بدون وقفه: نسخه‌ی تازه کنار نسخه‌ی قبلی بالا می‌آید</value>

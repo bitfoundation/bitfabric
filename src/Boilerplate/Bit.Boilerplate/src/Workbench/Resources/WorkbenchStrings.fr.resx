@@ -5236,10 +5236,10 @@
         <value>Compter les remboursements dans le fuseau horaire du magasin</value>
     </data>
     <data name="SampleFixStepMerge" xml:space="preserve">
-        <value>Fusionner, ce qui met à jour la Production</value>
+        <value>Fusionner et publier une nouvelle version</value>
     </data>
     <data name="SampleFixAskMerge" xml:space="preserve">
-        <value>Le fusionner dans main ? Cela met à jour la Production.</value>
+        <value>Le fusionner dans main et publier une nouvelle version ? Cela met à jour la Production.</value>
     </data>
     <data name="SampleFixNoteDone" xml:space="preserve">
         <value>La Production tourne avec le correctif. Le test empêche le bug de revenir.</value>
@@ -5257,7 +5257,7 @@
         <value>C’est en Test. Essayez un remboursement après minuit.</value>
     </data>
     <data name="SampleFixFeed3" xml:space="preserve">
-        <value>Fusionné. La Production est à jour.</value>
+        <value>Fusionné et publié. La Production est à jour.</value>
     </data>
     <data name="HomeWhyProgressTitle" xml:space="preserve">
         <value>Suivez les longues tâches, répondez d’un clic</value>
@@ -5487,10 +5487,10 @@
         <value>En ligne</value>
     </data>
     <data name="DeployLiveFrom" xml:space="preserve">
-        <value>La version principale</value>
+        <value>Une version que vous publiez depuis main</value>
     </data>
     <data name="DeployLiveWhen" xml:space="preserve">
-        <value>Chaque fois qu’un changement y est accepté</value>
+        <value>Chaque fois que vous en publiez une nouvelle</value>
     </data>
     <data name="DeployServerTitle" xml:space="preserve">
         <value>Sans interruption : la nouvelle version démarre à côté de l’ancienne</value>

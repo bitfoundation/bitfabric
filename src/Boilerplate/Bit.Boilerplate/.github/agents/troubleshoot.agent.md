@@ -19,8 +19,8 @@ its short track, or its full track when it turns out bigger.
 <!--#if (multitenant == true)-->
 - Settle which tenant too, since the data the user saw belongs to it.
 <!--#endif-->
-- Read the code that environment runs, not your working tree, at the commit deployed there: for Production a commit of
-  `main`, and for Test whichever branch was deployed to it last, which may not be merged yet. That is the newest CD run
+- Read the code that environment runs, not your working tree, at the commit deployed there: for Production the commit of a
+  `v<Version>` tag, and for Test whichever branch was deployed to it last, which may not be merged yet. That is the newest CD run
   whose `Replace the apps` step succeeded, whatever the run's own result, since a check after that step can fail with
   the new version already serving: list the runs (`gh run list --workflow cd-test.yml --limit 10 --json
   databaseId,headBranch,headSha,status,conclusion,createdAt`, or `cd-production.yml`) and read their steps (`gh run view

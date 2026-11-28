@@ -5236,10 +5236,10 @@
         <value>按门店所在时区统计退款</value>
     </data>
     <data name="SampleFixStepMerge" xml:space="preserve">
-        <value>合并，从而更新生产环境</value>
+        <value>合并并发布新版本</value>
     </data>
     <data name="SampleFixAskMerge" xml:space="preserve">
-        <value>合并到 main 吗？这会更新生产环境。</value>
+        <value>合并到 main 并发布新版本吗？这会更新生产环境。</value>
     </data>
     <data name="SampleFixNoteDone" xml:space="preserve">
         <value>生产环境已运行修复版本，测试会防止此问题再次出现。</value>
@@ -5257,7 +5257,7 @@
         <value>已在测试环境上线，请试一笔午夜后的退款。</value>
     </data>
     <data name="SampleFixFeed3" xml:space="preserve">
-        <value>已合并，生产环境已更新。</value>
+        <value>已合并并发布，生产环境已更新。</value>
     </data>
     <data name="HomeWhyProgressTitle" xml:space="preserve">
         <value>跟进长任务，一键作答</value>
@@ -5487,10 +5487,10 @@
         <value>正式版</value>
     </data>
     <data name="DeployLiveFrom" xml:space="preserve">
-        <value>主版本</value>
+        <value>您从 main 发布的版本</value>
     </data>
     <data name="DeployLiveWhen" xml:space="preserve">
-        <value>每次有更改被接受时</value>
+        <value>每次您发布新版本时</value>
     </data>
     <data name="DeployServerTitle" xml:space="preserve">
         <value>不停机：新版本在旧版本旁边启动</value>

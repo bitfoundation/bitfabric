@@ -5236,10 +5236,10 @@
         <value>حساب المبالغ المستردة بتوقيت المتجر نفسه</value>
     </data>
     <data name="SampleFixStepMerge" xml:space="preserve">
-        <value>الدمج، ما يحدّث بيئة الإنتاج</value>
+        <value>الدمج ونشر نسخة جديدة</value>
     </data>
     <data name="SampleFixAskMerge" xml:space="preserve">
-        <value>هل أدمجه في main؟ هذا يحدّث بيئة الإنتاج.</value>
+        <value>هل أدمجه في main وأنشر نسخة جديدة؟ هذا يحدّث بيئة الإنتاج.</value>
     </data>
     <data name="SampleFixNoteDone" xml:space="preserve">
         <value>تعمل بيئة الإنتاج بالإصلاح. ويمنع الاختبار عودة الخطأ.</value>
@@ -5257,7 +5257,7 @@
         <value>على بيئة الاختبار الآن. جرّب استردادًا بعد منتصف الليل.</value>
     </data>
     <data name="SampleFixFeed3" xml:space="preserve">
-        <value>تم الدمج. بيئة الإنتاج محدّثة.</value>
+        <value>تم الدمج والنشر. بيئة الإنتاج محدّثة.</value>
     </data>
     <data name="HomeWhyProgressTitle" xml:space="preserve">
         <value>تابع المهام الطويلة وأجب بنقرة</value>
@@ -5487,10 +5487,10 @@
         <value>المباشرة</value>
     </data>
     <data name="DeployLiveFrom" xml:space="preserve">
-        <value>النسخة الرئيسية</value>
+        <value>نسخة تنشرها من main</value>
     </data>
     <data name="DeployLiveWhen" xml:space="preserve">
-        <value>في كل مرة يُقبل فيها تغيير</value>
+        <value>في كل مرة تنشر فيها نسخة جديدة</value>
     </data>
     <data name="DeployServerTitle" xml:space="preserve">
         <value>بلا توقف: تبدأ النسخة الجديدة بجانب القديمة</value>

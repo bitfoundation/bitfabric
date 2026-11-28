@@ -5236,10 +5236,10 @@
         <value>Count refunds in the store's own time zone</value>
     </data>
     <data name="SampleFixStepMerge" xml:space="preserve">
-        <value>Merge it, which updates Production</value>
+        <value>Merge it and publish a new version</value>
     </data>
     <data name="SampleFixAskMerge" xml:space="preserve">
-        <value>Merge it into main? That updates Production.</value>
+        <value>Merge it into main and publish a new version? That updates Production.</value>
     </data>
     <data name="SampleFixNoteDone" xml:space="preserve">
         <value>Production runs the fix. The test keeps the bug from coming back.</value>
@@ -5257,7 +5257,7 @@
         <value>On Test now. Try a refund after midnight.</value>
     </data>
     <data name="SampleFixFeed3" xml:space="preserve">
-        <value>Merged. Production is updated.</value>
+        <value>Merged and published. Production is updated.</value>
     </data>
     <data name="HomeWhyProgressTitle" xml:space="preserve">
         <value>Follow long tasks, answer in a click</value>
@@ -5487,10 +5487,10 @@
         <value>Live</value>
     </data>
     <data name="DeployLiveFrom" xml:space="preserve">
-        <value>The main version</value>
+        <value>A version you publish from main</value>
     </data>
     <data name="DeployLiveWhen" xml:space="preserve">
-        <value>Each time a change is accepted into it</value>
+        <value>Whenever you publish a new one</value>
     </data>
     <data name="DeployServerTitle" xml:space="preserve">
         <value>No downtime: the new version starts beside the old one</value>
