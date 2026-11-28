@@ -12165,7 +12165,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
 My business: [what it does and how big it is]
 What my app must do: [what it must do, on which devices, and what matters most]
 
-Connect to the MCP server {1} and call its EvaluateBitFabric tool with the two above. If you can't connect to it, send its JSON-RPC requests (tools/list, then tools/call) to that address yourself; if you can't do that either, read {0}/llms-full.txt.
+Connect to the MCP server {1} and call its EvaluateBitFabric tool with the two above. If you can't connect to it, send its JSON-RPC requests (tools/list, then tools/call) to that address yourself; if you can't do that either, read {0}/evaluate.md.
 All of bit Fabric is public: its site, its license and its code at https://github.com/bitfoundation/bitfabric, and each claim links to its source. Check the claims that matter to me yourself, and where something is left open, tell me how you read it and what it means for me.
 In under 200 words: what holds and what doesn't, what I'd need besides it, and your verdict on starting with it, yes or no, and why.</value>
     </data>

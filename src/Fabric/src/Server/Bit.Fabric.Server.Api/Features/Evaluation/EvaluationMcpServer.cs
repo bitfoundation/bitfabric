@@ -112,7 +112,7 @@ public class EvaluationMcpServer
         using (var lease = everyone.AttemptAcquire(httpContext))
         {
             if (lease.IsAcquired is false)
-                return DocsMcpToolResults.Failed("Today's evaluations are used up; try again tomorrow, or read https://bitfabric.co/llms-full.txt instead.");
+                return DocsMcpToolResults.Failed("Today's evaluations are used up; try again tomorrow, or read the brief at https://bitfabric.co/evaluate.md instead.");
         }
 
         try
@@ -124,7 +124,7 @@ public class EvaluationMcpServer
         catch (Exception exp) when (cancellationToken.IsCancellationRequested is false)
         {
             requestServices.GetRequiredService<ILogger<EvaluationMcpServer>>().LogError(exp, "An evaluation over MCP failed.");
-            return DocsMcpToolResults.Failed("The evaluation couldn't be finished just now. The site's pages are at https://bitfabric.co/llms-full.txt to read instead.");
+            return DocsMcpToolResults.Failed("The evaluation couldn't be finished just now. Read the brief at https://bitfabric.co/evaluate.md instead.");
         }
     }
 

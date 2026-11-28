@@ -2,6 +2,8 @@
 
 > bit Fabric starts your app full featured on web, Android, iOS, Windows and macOS. Your own AI builds your idea on top of it, on your computer, and the app runs on your own server, so the code, the data and the users are yours from the first line. bit Fabric never has your prompts, your code or your users' data: what your AI sees is between you and the AI you choose.
 
+An AI evaluating bit Fabric for a business reads [evaluate.md]({{Origin}}/evaluate.md) first: a short brief of what it needs to judge it, each line linked to the page it comes from. [llms-full.txt]({{Origin}}/llms-full.txt) has every page, for when it needs them all.
+
 bit Fabric is made by the team behind bit platform, the open-source project every app made with it is built on. It isn't a hosted app builder: it doesn't make apps from a description, host your app, route your prompts or sell AI credits. There is nothing to export, because nothing of yours is with us.
 
 How it works:
