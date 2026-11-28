@@ -9019,16 +9019,16 @@
     <value>چه کسی آن را می‌سازد، و چه می‌بیند</value>
   </data>
   <data name="PricingPageTitle" xml:space="preserve">
-    <value>پلن‌های bit Fabric بر اساس پروژه، و آنچه به دیگران می‌پردازید</value>
+    <value>پلن‌های bit Fabric: پروژه اول رایگان، و آنچه به دیگران می‌پردازید</value>
   </data>
   <data name="PricingPageDescription" xml:space="preserve">
-    <value>اگر توان پرداخت ندارید رایگان، ماهی ۱۰ یورو تا ۳ پروژه، و ماهی ۲۰۰ یورو برای همه پروژه‌های یک شرکت. در دوره beta کسی پولی نمی‌پردازد و bit Fabric هیچ AI credit نمی‌فروشد. آنچه به دیگران می‌پردازید هم به‌روشنی نوشته شده است.</value>
+    <value>پروژه اول رایگان، ماهی ۱۰ یورو تا ۳ پروژه با monitoring و اسکن‌ها، ماهی ۸۰ یورو برای همه پروژه‌ها. در دوره beta کسی پولی نمی‌پردازد و bit Fabric هیچ AI credit نمی‌فروشد. آنچه به دیگران می‌پردازید هم نوشته شده است.</value>
   </data>
   <data name="PricingTitle" xml:space="preserve">
-    <value>برای پروژه‌هایی که می‌سازید بپردازید. اگر توانش را ندارید، هیچ.</value>
+    <value>پروژه اولتان رایگان است. زیر نظر داشتنش از ماهی ۱۰ یورو.</value>
   </data>
   <data name="PricingLead" xml:space="preserve">
-    <value>در دوره beta کسی پولی نمی‌پردازد. پس از آن، اگر توان پرداخت نداشته باشید لایسنس رایگان است؛ در غیر این صورت ماهی ۱۰ یورو تا ۳ پروژه، یا ماهی ۲۰۰ یورو برای همه پروژه‌های شرکتتان. هزینه AI، سرور و دامنه را هم مستقیم به شرکت‌هایی که خودتان انتخاب می‌کنید می‌پردازید.</value>
+    <value>در دوره beta کسی پولی نمی‌پردازد. پس از آن، لایسنس پروژه اولتان رایگان می‌ماند و یک ماه monitoring را هم هر وقت آماده بودید امتحان می‌کنید. ماهی ۱۰ یورو تا ۳ پروژه را با monitoring و اسکن‌ها پوشش می‌دهد و ماهی ۸۰ یورو همه پروژه‌ها را. هزینه AI، سرور و دامنه را هم مستقیم به شرکت‌هایی که خودتان انتخاب می‌کنید می‌پردازید.</value>
   </data>
   <data name="PricingComingSoon" xml:space="preserve">
     <value>به‌زودی</value>
@@ -9094,7 +9094,7 @@
     <value>واقعاً رایگان است؟</value>
   </data>
   <data name="PricingAnswerFree" xml:space="preserve">
-    <value>سهم خود bit Fabric در دوره beta هزینه‌ای ندارد و پس از آن هم، اگر توان پرداخت نداشته باشید، رایگان است. اما کل کار رایگان نیست: پلن AI، سرور، دامنه و app storeها (اگر اپ را آنجا منتشر کنید) هزینه دارند و آن را به شرکت‌هایی که خودتان انتخاب می‌کنید می‌پردازید.</value>
+    <value>سهم خود bit Fabric در دوره beta هزینه‌ای ندارد و پس از آن هم لایسنس پروژه اولتان رایگان می‌ماند. اما کل کار رایگان نیست: پلن AI، سرور، دامنه و app storeها (اگر اپ را آنجا منتشر کنید) هزینه دارند و آن را به شرکت‌هایی که خودتان انتخاب می‌کنید می‌پردازید.</value>
   </data>
   <data name="PricingQuestionAccount" xml:space="preserve">
     <value>حساب کاربری لازم دارم؟</value>
@@ -9106,7 +9106,7 @@
     <value>bit Fabric از کجا درآمد دارد؟</value>
   </data>
   <data name="PricingAnswerEarn" xml:space="preserve">
-    <value>از فروش لایسنس. هرگز از داده‌های شما، promptهایتان، AI credit یا میزبانی اپ شما.</value>
+    <value>از فروش لایسنس و از زیر نظر داشتن اپ زنده شما. هرگز از داده‌های شما، promptهایتان، AI credit یا میزبانی اپ شما.</value>
   </data>
   <data name="PricingNotInTotal" xml:space="preserve">
     <value>در جمع نیست</value>
@@ -10747,7 +10747,7 @@
     <value>بله. انتخاب‌گر مدل VS Code هر وقت بخواهید بین آن‌ها جابه‌جا می‌شود و skillهای پروژه با هر کدام یکسان کار می‌کنند.</value>
   </data>
   <data name="PricingPlansNote" xml:space="preserve">
-    <value>در دوره beta کسی پولی نمی‌پردازد و این پلن‌ها پس از پایان آن شروع می‌شوند. هر پروژه یک اپ است: وب‌سایتش، اپ‌هایش برای همه پلتفرم‌ها و سرورش. قیمت‌ها به یورو و بدون VAT هستند.</value>
+    <value>در دوره beta کسی پولی نمی‌پردازد و این پلن‌ها پس از پایان آن شروع می‌شوند. هر پروژه جدید با {0} روز آزمایشی شروع می‌شود، بدون حساب کاربری و بدون کارت. هر پروژه یک اپ است: وب‌سایتش، اپ‌هایش برای همه پلتفرم‌ها و سرورش. قیمت‌ها به یورو و بدون VAT هستند.</value>
   </data>
   <data name="PricingPerMonth" xml:space="preserve">
     <value>در ماه</value>
@@ -10758,9 +10758,6 @@
   <data name="PricingOrAYear" xml:space="preserve">
     <value>یا سالی {0}، با ۲ ماه تخفیف</value>
   </data>
-  <data name="PricingUpToProjects" xml:space="preserve">
-    <value>تا {0} پروژه</value>
-  </data>
   <data name="PricingRecommended" xml:space="preserve">
     <value>پیشنهاد ما</value>
   </data>
@@ -10768,16 +10765,22 @@
     <value>رایگان</value>
   </data>
   <data name="PricingPlanFreeAudience" xml:space="preserve">
-    <value>وقتی هنوز توان پرداخت ندارید</value>
+    <value>پروژه اول شما</value>
   </data>
-  <data name="PricingPlanFreeEverything" xml:space="preserve">
-    <value>همه امکانات پلن Team</value>
+  <data name="PricingPlanFreeOne" xml:space="preserve">
+    <value>یک پروژه، برای خودتان یا شرکتتان</value>
   </data>
-  <data name="PricingPlanFreeRenewed" xml:space="preserve">
-    <value>هر سال تمدید می‌شود، تا هر وقت که لازمش داشته باشید</value>
+  <data name="PricingPlanFreeTrial" xml:space="preserve">
+    <value>یک ماه monitoring و اسکن برای امتحان، از روزی که خودتان بخواهید</value>
   </data>
   <data name="PricingPlanTeamName" xml:space="preserve">
     <value>Team</value>
+  </data>
+  <data name="PricingPlanTeamAudience" xml:space="preserve">
+    <value>تا {0} پروژه، تا وقتی درآمد و سرمایه‌تان کم است</value>
+  </data>
+  <data name="PricingPlanTeamEverything" xml:space="preserve">
+    <value>هر آنچه در Free هست، برای هر پروژه</value>
   </data>
   <data name="PricingPlanTeamUpgrades" xml:space="preserve">
     <value>همه به‌روزرسانی‌ها، که AI خودتان اعمالشان می‌کند</value>
@@ -10786,13 +10789,22 @@
     <value>skillها و کتابخانه‌هایی که برای ادامه ساخت لازم دارید</value>
   </data>
   <data name="PricingPlanTeamWatched" xml:space="preserve">
-    <value>Health check، monitoring، صفحه وضعیت (status page) و اسکن‌های امنیتی</value>
+    <value>Health check، هشدار با push، ایمیل و SMS، و صفحه وضعیت (status page)</value>
+  </data>
+  <data name="PricingPlanTeamMetrics" xml:space="preserve">
+    <value>داشبورد زنده شاخص‌های کسب‌وکارتان</value>
+  </data>
+  <data name="PricingPlanTeamScans" xml:space="preserve">
+    <value>اسکن امنیت، سرعت، SEO و دسترس‌پذیری</value>
+  </data>
+  <data name="PricingPlanAllowance" xml:space="preserve">
+    <value>ماهی {0} SMS هشدار و {1} GB telemetry</value>
   </data>
   <data name="PricingPlanCompanyName" xml:space="preserve">
     <value>Company</value>
   </data>
   <data name="PricingPlanCompanyAudience" xml:space="preserve">
-    <value>همه پروژه‌های یک شرکت</value>
+    <value>همه پروژه‌ها، یا وقتی درآمد یا سرمایه‌تان بزرگ شده است</value>
   </data>
   <data name="PricingPlanCompanyNoLimit" xml:space="preserve">
     <value>بدون محدودیت تعداد پروژه</value>
@@ -10802,6 +10814,9 @@
   </data>
   <data name="PricingPlanCompanyOwn" xml:space="preserve">
     <value>برای پروژه‌های خود همان شرکت</value>
+  </data>
+  <data name="PricingPlansMore" xml:space="preserve">
+    <value>بیشتر لازم دارید؟ هر GB telemetry اضافه ماهی {0}، و هر {2} SMS هشدار اضافه {1}. telemetry تا {3} روز نگه داشته می‌شود، پس کمتر پروژه‌ای بیشتر لازم دارد.</value>
   </data>
   <data name="PricingExamplesTitle" xml:space="preserve">
     <value>چه کسی چقدر می‌پردازد</value>
@@ -10813,25 +10828,25 @@
     <value>دانشجویی که ساختن را یاد می‌گیرد</value>
   </data>
   <data name="PricingExampleStudentText" xml:space="preserve">
-    <value>لایسنس رایگان، تا هر وقت که لازم باشد.</value>
+    <value>پروژه اولش، رایگان.</value>
   </data>
   <data name="PricingExampleFoundersTitle" xml:space="preserve">
     <value>دو هم‌بنیان‌گذار روی اولین محصولشان</value>
   </data>
   <data name="PricingExampleFoundersText" xml:space="preserve">
-    <value>یک پروژه روی پلن Team، با جا برای دو پروژه دیگر.</value>
+    <value>پروژه اولشان رایگان است. Team وقتی اپ زنده‌شان باید زیر نظر باشد، با جا برای دو پروژه دیگر.</value>
   </data>
   <data name="PricingExampleCompanyTitle" xml:space="preserve">
-    <value>شرکتی با پنج محصول</value>
+    <value>شرکتی با سرمایه و پنج محصول</value>
   </data>
   <data name="PricingExampleCompanyText" xml:space="preserve">
     <value>پلن Company، بدون محدودیت تعداد پروژه.</value>
   </data>
-  <data name="PricingExampleFreelancerTitle" xml:space="preserve">
-    <value>فریلنسری که برای یک مشتری می‌سازد</value>
+  <data name="PricingExampleOpenTitle" xml:space="preserve">
+    <value>یک پروژه متن‌باز یا یک خیریه</value>
   </data>
-  <data name="PricingExampleFreelancerText" xml:space="preserve">
-    <value>در زمان ساخت پلن Team. هنگام تحویل، مشتری لایسنس خودش را می‌گیرد.</value>
+  <data name="PricingExampleOpenText" xml:space="preserve">
+    <value>رایگان، بدون سقف پروژه.</value>
   </data>
   <data name="PricingSavingTitle" xml:space="preserve">
     <value>پول یک ماه کجا می‌رود</value>
@@ -10906,10 +10921,10 @@
     <value>یک landing page یا یک اپ کوچک و ساده می‌سازید؟ برای آن یک AI builder میزبانی‌شده ارزان‌تر است و انتخاب بهتری است.</value>
   </data>
   <data name="PricingLicenseTitle" xml:space="preserve">
-    <value>لایسنس به شما چه می‌دهد</value>
+    <value>بابت چه می‌پردازید</value>
   </data>
   <data name="PricingLicenseIntro" xml:space="preserve">
-    <value>هر آنچه برای ادامه ساختن اپتان لازم دارید.</value>
+    <value>اپ شما روی سرور خودتان اجرا می‌شود، پس کسی بابت میزبانی‌اش از شما پول نمی‌گیرد. بابت چیزهایی می‌پردازید که یک محصول جدی را امن و رو به جلو نگه می‌دارد.</value>
   </data>
   <data name="PricingLicenseUpgradesTitle" xml:space="preserve">
     <value>همه به‌روزرسانی‌ها</value>
@@ -10927,13 +10942,28 @@
     <value>نظارت بر اپ در حال اجرا</value>
   </data>
   <data name="PricingLicenseWatchedText" xml:space="preserve">
-    <value>Health check، monitoring، صفحه وضعیت (status page) و اسکن‌های امنیتی.</value>
+    <value>Health check در تمام ساعت‌ها، و هشدار با push، ایمیل و SMS همان لحظه‌ای که بخشی از کار بیفتد.</value>
+  </data>
+  <data name="PricingLicenseMetricsTitle" xml:space="preserve">
+    <value>کسب‌وکارتان در یک نگاه</value>
+  </data>
+  <data name="PricingLicenseMetricsText" xml:space="preserve">
+    <value>کارت‌های زنده مثل چت‌های همین حالا، ورودهای ناموفق، هزینه AI و عکس‌های آپلودشده امروز.</value>
+  </data>
+  <data name="PricingLicenseScansTitle" xml:space="preserve">
+    <value>اسکن، بارها و بارها</value>
+  </data>
+  <data name="PricingLicenseScansText" xml:space="preserve">
+    <value>امنیت، سرعت، SEO و دسترس‌پذیری، روی اپ زنده‌تان بررسی می‌شوند.</value>
   </data>
   <data name="PricingLicenseOpenTitle" xml:space="preserve">
-    <value>متن‌باز پس از یک سال</value>
+    <value>متن‌باز پس از دو سال</value>
   </data>
   <data name="PricingLicenseOpenText" xml:space="preserve">
-    <value>هر نسخه یک سال پس از انتشارش متن‌باز (MIT) می‌شود.</value>
+    <value>هر نسخه دو سال پس از انتشارش متن‌باز (MIT) می‌شود.</value>
+  </data>
+  <data name="PricingLicenseNote" xml:space="preserve">
+    <value>یک محصول جدی به زیر نظر داشتن سلامتش و بررسی امنیتش نیاز دارد، هر کس که انجامش بدهد؛ اینجا بخشی از پلن است. ارسال SMS و نگهداری telemetry هزینه دارد، برای همین هر پلن سهم خودش را دارد و بیشتر از آن جدا فروخته می‌شود.</value>
   </data>
   <data name="PricingQuestionProject" xml:space="preserve">
     <value>پروژه یعنی چه؟</value>
@@ -10941,23 +10971,29 @@
   <data name="PricingAnswerProject" xml:space="preserve">
     <value>یک اپ، همان‌طور که bit Fabric با یک دستور می‌سازدش: وب‌سایتش، اپ‌های Android، iOS، Windows و macOS آن و سرورش، با همه محیط‌ها و همه مشتری‌هایی که به آن‌ها سرویس می‌دهد. محصول دوم یعنی پروژه دوم.</value>
   </data>
+  <data name="PricingQuestionWhichPlan" xml:space="preserve">
+    <value>Team یا Company: کدام برای من است؟</value>
+  </data>
+  <data name="PricingAnswerWhichPlan" xml:space="preserve">
+    <value>Team، تا وقتی حداکثر {0} پروژه دارید و درآمد و سرمایه‌تان کم است. Company، وقتی پروژه بیشتری می‌خواهید یا کسب‌وکارتان بزرگ شده است. تصمیمش با خودتان است: ما هیچ‌وقت کد یا حساب‌های مالی شما را نمی‌بینیم.</value>
+  </data>
+  <data name="PricingQuestionFirstProject" xml:space="preserve">
+    <value>پروژه اول رایگان چه چیزهایی دارد؟</value>
+  </data>
+  <data name="PricingAnswerFirstProject" xml:space="preserve">
+    <value>لایسنسش، تا هر وقت که آن را می‌سازید: همه ارتقاها، skillها و کتابخانه‌ها. monitoring، هشدارها، شاخص‌های کسب‌وکار و اسکن‌ها را یک ماه امتحان می‌کنید، از روزی که روشنشان کنید، چون یک اپ تازه در ابتدا چیز زیادی برای زیر نظر داشتن ندارد. برای آن ماه یک کارت ثبت می‌کنید، با مبلغ {0}.</value>
+  </data>
   <data name="PricingQuestionCheaper" xml:space="preserve">
     <value>آیا یک AI builder میزبانی‌شده گاهی ارزان‌تر است؟</value>
   </data>
   <data name="PricingAnswerCheaper" xml:space="preserve">
     <value>بله، برای یک landing page یا یک اپ کوچک و ساده. اما برای یک محصول جدی که آینده‌اش برایتان مهم است، bit Fabric خیلی کم‌هزینه‌تر است: پلن AI و سرور را مستقیم از سازنده‌هایشان می‌گیرید، تست‌ها روی همان کامپیوتری که دارید اجرا می‌شوند، و لایسنس ماهی {0} یا {1} است.</value>
   </data>
-  <data name="PricingQuestionCantPay" xml:space="preserve">
-    <value>چه کسی تشخیص می‌دهد که من توان پرداخت ندارم؟</value>
-  </data>
-  <data name="PricingAnswerCantPay" xml:space="preserve">
-    <value>خودتان. به ما بگویید تا لایسنس رایگان مال شما باشد. ما هیچ‌وقت کد یا حساب‌های مالی شما را نمی‌بینیم.</value>
-  </data>
   <data name="PricingQuestionFreeLicense" xml:space="preserve">
     <value>اگر پولی نپردازم هم لایسنس لازم دارم؟</value>
   </data>
   <data name="PricingAnswerFreeLicense" xml:space="preserve">
-    <value>بله، یک لایسنس رایگان. هر پروژه جدید با یک لایسنس آزمایشی {0} روزه می‌آید و گرفتن لایسنس رایگان بعد از آن فقط چند کلیک است.</value>
+    <value>بله، یک لایسنس رایگان. هر پروژه جدید با {0} روز آزمایشی شروع می‌شود، بدون حساب کاربری و بدون کارت، و گرفتن لایسنس رایگان پروژه اولتان بعد از آن فقط چند کلیک است.</value>
   </data>
   <data name="PricingQuestionStop" xml:space="preserve">
     <value>اگر پرداخت را متوقف کنم، چه بر سر اپم می‌آید؟</value>
@@ -10965,11 +11001,23 @@
   <data name="PricingAnswerStop" xml:space="preserve">
     <value>بدون هیچ تغییری روی سرور شما و در app storeها به کارش ادامه می‌دهد. هر وقت خواستید دوباره رویش بسازید، لایسنس را تمدید کنید.</value>
   </data>
+  <data name="PricingQuestionMore" xml:space="preserve">
+    <value>اگر SMS یا telemetry بیشتری لازم داشته باشم؟</value>
+  </data>
+  <data name="PricingAnswerMore" xml:space="preserve">
+    <value>هر GB telemetry بیش از پلنتان ماهی {0} است، و هر {2} SMS هشدار اضافه {1}، که تا تمام شدنشان می‌مانند. telemetry تا {3} روز نگه داشته می‌شود، پس کمتر پروژه‌ای بیشتر لازم دارد.</value>
+  </data>
+  <data name="PricingQuestionOpenSource" xml:space="preserve">
+    <value>برای پروژه‌های متن‌باز و خیریه‌ها رایگان است؟</value>
+  </data>
+  <data name="PricingAnswerOpenSource" xml:space="preserve">
+    <value>بله، بدون سقف پروژه: پروژه‌ای که کدش عمومی است، یا اپ‌های خود یک خیریه.</value>
+  </data>
   <data name="PricingQuestionClients" xml:space="preserve">
     <value>برای مشتری‌ها اپ می‌سازم. چه کسی پرداخت می‌کند؟</value>
   </data>
   <data name="PricingAnswerClients" xml:space="preserve">
-    <value>در زمان ساخت با لایسنس خودتان کار می‌کنید. هنگام تحویل، مشتری با همین قواعد لایسنس خودش را می‌گیرد: اگر توان پرداخت نداشته باشد رایگان، در غیر این صورت ماهی {0} یا {1}.</value>
+    <value>در زمان ساخت با لایسنس خودتان کار می‌کنید. هنگام تحویل، مشتری با همین قواعد لایسنس خودش را می‌گیرد: پروژه اولش رایگان، در غیر این صورت ماهی {0} یا {1}.</value>
   </data>
   <data name="PricingQuestionForLife" xml:space="preserve">
     <value>لایسنس مادام‌العمر هم هست؟</value>

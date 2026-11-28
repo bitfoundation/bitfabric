@@ -9019,16 +9019,16 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Who makes it, and what it sees</value>
   </data>
   <data name="PricingPageTitle" xml:space="preserve">
-    <value>bit Fabric's plans, by project, and what you pay others</value>
+    <value>bit Fabric's plans: your first project free, and what you pay others</value>
   </data>
   <data name="PricingPageDescription" xml:space="preserve">
-    <value>Free if you can't pay, €10 a month for up to 3 projects, €200 a month for every project of one company. Nobody pays during the beta, and bit Fabric sells no AI credits. What you pay others, written out.</value>
+    <value>Your first project free, €10 a month for up to 3 projects with monitoring and scans, €80 a month for every project. Nobody pays during the beta, and bit Fabric sells no AI credits. What you pay others, written out.</value>
   </data>
   <data name="PricingTitle" xml:space="preserve">
-    <value>Pay for the projects you build. Nothing if you can't.</value>
+    <value>Your first project is free. Keep it watched from €10 a month.</value>
   </data>
   <data name="PricingLead" xml:space="preserve">
-    <value>Nobody pays during the beta. After it, the license is free if you can't pay, €10 a month for up to 3 projects, or €200 a month for every project of your company. Your AI, your server and your domain you pay to the companies you choose.</value>
+    <value>Nobody pays during the beta. After it, your first project's license stays free, with a month of monitoring to try whenever you're ready. €10 a month covers up to 3 projects with monitoring and scans, and €80 a month every project. Your AI, your server and your domain you pay to the companies you choose.</value>
   </data>
   <data name="PricingComingSoon" xml:space="preserve">
     <value>Coming soon</value>
@@ -9094,7 +9094,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Is it really free?</value>
   </data>
   <data name="PricingAnswerFree" xml:space="preserve">
-    <value>bit Fabric's own part costs nothing during the beta, and after it, it's free if you can't pay. The whole thing isn't free: your AI plan, your server, your domain and the app stores, if you publish there, cost money. You pay them to the companies you choose.</value>
+    <value>bit Fabric's own part costs nothing during the beta, and after it your first project's license stays free. The whole thing isn't free: your AI plan, your server, your domain and the app stores, if you publish there, cost money. You pay them to the companies you choose.</value>
   </data>
   <data name="PricingQuestionAccount" xml:space="preserve">
     <value>Do I need an account?</value>
@@ -9106,7 +9106,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>What does bit Fabric earn from?</value>
   </data>
   <data name="PricingAnswerEarn" xml:space="preserve">
-    <value>From licenses. Never from your data, your prompts, AI credits or hosting your app.</value>
+    <value>From licenses and from watching your live app. Never from your data, your prompts, AI credits or hosting your app.</value>
   </data>
   <data name="PricingNotInTotal" xml:space="preserve">
     <value>not in the total</value>
@@ -10747,7 +10747,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Yes. VS Code's model picker switches between them whenever you like, and the project's skills work the same with each.</value>
   </data>
   <data name="PricingPlansNote" xml:space="preserve">
-    <value>Nobody pays during the beta; these plans start when it ends. A project is one app: its website, its apps for every platform and its server. Prices in euros, excluding VAT.</value>
+    <value>Nobody pays during the beta; these plans start when it ends. Every new project starts with a {0}-day trial, with no account and no card. A project is one app: its website, its apps for every platform and its server. Prices in euros, excluding VAT.</value>
   </data>
   <data name="PricingPerMonth" xml:space="preserve">
     <value>a month</value>
@@ -10758,9 +10758,6 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="PricingOrAYear" xml:space="preserve">
     <value>Or {0} a year, 2 months off</value>
   </data>
-  <data name="PricingUpToProjects" xml:space="preserve">
-    <value>Up to {0} projects</value>
-  </data>
   <data name="PricingRecommended" xml:space="preserve">
     <value>Recommended</value>
   </data>
@@ -10768,16 +10765,22 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Free</value>
   </data>
   <data name="PricingPlanFreeAudience" xml:space="preserve">
-    <value>When you can't pay yet</value>
+    <value>Your first project</value>
   </data>
-  <data name="PricingPlanFreeEverything" xml:space="preserve">
-    <value>Everything in Team</value>
+  <data name="PricingPlanFreeOne" xml:space="preserve">
+    <value>One project, for you or your company</value>
   </data>
-  <data name="PricingPlanFreeRenewed" xml:space="preserve">
-    <value>Renewed each year, as long as you need it</value>
+  <data name="PricingPlanFreeTrial" xml:space="preserve">
+    <value>A month of monitoring and scans to try, from the day you choose</value>
   </data>
   <data name="PricingPlanTeamName" xml:space="preserve">
     <value>Team</value>
+  </data>
+  <data name="PricingPlanTeamAudience" xml:space="preserve">
+    <value>Up to {0} projects, while your revenue and funding are small</value>
+  </data>
+  <data name="PricingPlanTeamEverything" xml:space="preserve">
+    <value>Everything in Free, for each project</value>
   </data>
   <data name="PricingPlanTeamUpgrades" xml:space="preserve">
     <value>Every upgrade, applied by your AI</value>
@@ -10786,13 +10789,22 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>The skills and libraries to keep building</value>
   </data>
   <data name="PricingPlanTeamWatched" xml:space="preserve">
-    <value>Health checks, monitoring, a status page and security scans</value>
+    <value>Health checks, alerts by push, email and SMS, and a status page</value>
+  </data>
+  <data name="PricingPlanTeamMetrics" xml:space="preserve">
+    <value>A live dashboard of your business metrics</value>
+  </data>
+  <data name="PricingPlanTeamScans" xml:space="preserve">
+    <value>Security, speed, SEO and accessibility scans</value>
+  </data>
+  <data name="PricingPlanAllowance" xml:space="preserve">
+    <value>{0} SMS alerts and {1} GB of telemetry a month</value>
   </data>
   <data name="PricingPlanCompanyName" xml:space="preserve">
     <value>Company</value>
   </data>
   <data name="PricingPlanCompanyAudience" xml:space="preserve">
-    <value>Every project of one company</value>
+    <value>Every project, or once your revenue or funding has grown</value>
   </data>
   <data name="PricingPlanCompanyNoLimit" xml:space="preserve">
     <value>No limit on projects</value>
@@ -10802,6 +10814,9 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   </data>
   <data name="PricingPlanCompanyOwn" xml:space="preserve">
     <value>For the company's own projects</value>
+  </data>
+  <data name="PricingPlansMore" xml:space="preserve">
+    <value>Need more? {0} a month for each extra GB of telemetry, and {1} for {2} more SMS alerts. Telemetry is kept {3} days, so few projects need more.</value>
   </data>
   <data name="PricingExamplesTitle" xml:space="preserve">
     <value>Who pays what</value>
@@ -10813,25 +10828,25 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>A student learning to build</value>
   </data>
   <data name="PricingExampleStudentText" xml:space="preserve">
-    <value>The free license, for as long as it's needed.</value>
+    <value>Their first project, free.</value>
   </data>
   <data name="PricingExampleFoundersTitle" xml:space="preserve">
     <value>Two co-founders on their first product</value>
   </data>
   <data name="PricingExampleFoundersText" xml:space="preserve">
-    <value>One project on Team, with room for two more.</value>
+    <value>Their first project is free. Team once their live app needs watching, with room for two more.</value>
   </data>
   <data name="PricingExampleCompanyTitle" xml:space="preserve">
-    <value>A company with five products</value>
+    <value>A funded company with five products</value>
   </data>
   <data name="PricingExampleCompanyText" xml:space="preserve">
     <value>Company, with no limit on projects.</value>
   </data>
-  <data name="PricingExampleFreelancerTitle" xml:space="preserve">
-    <value>A freelancer building for a client</value>
+  <data name="PricingExampleOpenTitle" xml:space="preserve">
+    <value>An open source project or a charity</value>
   </data>
-  <data name="PricingExampleFreelancerText" xml:space="preserve">
-    <value>Team while building. The client takes its own license at handover.</value>
+  <data name="PricingExampleOpenText" xml:space="preserve">
+    <value>Free, with no limit on projects.</value>
   </data>
   <data name="PricingSavingTitle" xml:space="preserve">
     <value>Where a month's money goes</value>
@@ -10906,10 +10921,10 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Making a landing page or a small, simple app? A hosted builder costs less for that, and it's the better pick.</value>
   </data>
   <data name="PricingLicenseTitle" xml:space="preserve">
-    <value>What your license gives you</value>
+    <value>What you pay for</value>
   </data>
   <data name="PricingLicenseIntro" xml:space="preserve">
-    <value>Everything you need to keep building your app.</value>
+    <value>Your app runs on your own server, so nobody charges you to host it. You pay for what keeps a serious product safe and moving.</value>
   </data>
   <data name="PricingLicenseUpgradesTitle" xml:space="preserve">
     <value>Every upgrade</value>
@@ -10927,13 +10942,28 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Your live app watched</value>
   </data>
   <data name="PricingLicenseWatchedText" xml:space="preserve">
-    <value>Health checks, monitoring, a status page and security scans.</value>
+    <value>Health checks around the clock, and alerts by push, email and SMS the moment a part fails.</value>
+  </data>
+  <data name="PricingLicenseMetricsTitle" xml:space="preserve">
+    <value>Your business at a glance</value>
+  </data>
+  <data name="PricingLicenseMetricsText" xml:space="preserve">
+    <value>Live cards such as chats right now, failed sign-ins, your AI's cost and photos uploaded today.</value>
+  </data>
+  <data name="PricingLicenseScansTitle" xml:space="preserve">
+    <value>Scanned, again and again</value>
+  </data>
+  <data name="PricingLicenseScansText" xml:space="preserve">
+    <value>Security, speed, SEO and accessibility, checked on your live app.</value>
   </data>
   <data name="PricingLicenseOpenTitle" xml:space="preserve">
-    <value>Open source after a year</value>
+    <value>Open source after two years</value>
   </data>
   <data name="PricingLicenseOpenText" xml:space="preserve">
-    <value>Each version becomes open source (MIT) a year after its release.</value>
+    <value>Each version becomes open source (MIT) two years after its release.</value>
+  </data>
+  <data name="PricingLicenseNote" xml:space="preserve">
+    <value>A serious product needs its health watched and its security checked, whoever does it; here it's part of the plan. SMS messages and stored telemetry cost money to send and keep, so each plan includes its share and more is sold apart.</value>
   </data>
   <data name="PricingQuestionProject" xml:space="preserve">
     <value>What counts as a project?</value>
@@ -10941,23 +10971,29 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="PricingAnswerProject" xml:space="preserve">
     <value>One app, as bit Fabric makes it with one command: its website, its Android, iOS, Windows and macOS apps and its server, with every environment and every customer it serves. A second product is a second project.</value>
   </data>
+  <data name="PricingQuestionWhichPlan" xml:space="preserve">
+    <value>Team or Company: which is mine?</value>
+  </data>
+  <data name="PricingAnswerWhichPlan" xml:space="preserve">
+    <value>Team, while you have up to {0} projects and your revenue and funding are small. Company, once you want more projects or your business has grown. You decide: we never see your code or your books.</value>
+  </data>
+  <data name="PricingQuestionFirstProject" xml:space="preserve">
+    <value>What does the free first project include?</value>
+  </data>
+  <data name="PricingAnswerFirstProject" xml:space="preserve">
+    <value>Its license, for as long as you build it: every upgrade, the skills and libraries. Monitoring, alerts, the business metrics and the scans are yours to try for a month, starting the day you turn them on, since a new app has little to watch at first. You add a card for that month, charged {0}.</value>
+  </data>
   <data name="PricingQuestionCheaper" xml:space="preserve">
     <value>Is a hosted builder ever cheaper?</value>
   </data>
   <data name="PricingAnswerCheaper" xml:space="preserve">
     <value>Yes, for a landing page or a small, simple app. For a serious product, one whose future matters to you, bit Fabric costs far less: your AI plan and your server come straight from their makers, your tests run on the computer you already have, and the license is {0} or {1} a month.</value>
   </data>
-  <data name="PricingQuestionCantPay" xml:space="preserve">
-    <value>Who decides that I can't pay?</value>
-  </data>
-  <data name="PricingAnswerCantPay" xml:space="preserve">
-    <value>You do. Tell us, and the free license is yours. We never see your code or your books.</value>
-  </data>
   <data name="PricingQuestionFreeLicense" xml:space="preserve">
     <value>Do I need a license if I pay nothing?</value>
   </data>
   <data name="PricingAnswerFreeLicense" xml:space="preserve">
-    <value>Yes, a free one. Every new project comes with a {0}-day trial license, and a free license after it takes a few clicks.</value>
+    <value>Yes, a free one. Every new project starts with a {0}-day trial, with no account and no card, and your first project's free license after it takes a few clicks.</value>
   </data>
   <data name="PricingQuestionStop" xml:space="preserve">
     <value>What happens to my app if I stop paying?</value>
@@ -10965,11 +11001,23 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="PricingAnswerStop" xml:space="preserve">
     <value>It keeps running on your server and in the app stores, unchanged. Renew when you want to build on it again.</value>
   </data>
+  <data name="PricingQuestionMore" xml:space="preserve">
+    <value>What if I need more SMS or telemetry?</value>
+  </data>
+  <data name="PricingAnswerMore" xml:space="preserve">
+    <value>Each GB of telemetry beyond your plan is {0} a month, and {2} more SMS alerts are {1}, used until they run out. Telemetry is kept {3} days, so few projects need more.</value>
+  </data>
+  <data name="PricingQuestionOpenSource" xml:space="preserve">
+    <value>Is it free for open source projects and charities?</value>
+  </data>
+  <data name="PricingAnswerOpenSource" xml:space="preserve">
+    <value>Yes, with no limit on projects: a project whose code is public, or a charity's own apps.</value>
+  </data>
   <data name="PricingQuestionClients" xml:space="preserve">
     <value>I build apps for clients. Who pays?</value>
   </data>
   <data name="PricingAnswerClients" xml:space="preserve">
-    <value>You work on your own license while you build. At handover your client takes a license of its own, on the same rules: free if it can't pay, otherwise {0} or {1} a month.</value>
+    <value>You work on your own license while you build. At handover your client takes a license of its own, on the same rules: its first project free, otherwise {0} or {1} a month.</value>
   </data>
   <data name="PricingQuestionForLife" xml:space="preserve">
     <value>Is there a license for life?</value>
