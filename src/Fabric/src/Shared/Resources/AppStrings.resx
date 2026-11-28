@@ -2126,7 +2126,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>A Mac with Xcode, on your network or in the cloud, for the iPhone app.</value>
   </data>
     <data name="NewProjectNeedAgent" xml:space="preserve">
-    <value>To build with AI afterwards: an AI agent of your own, such as Claude Pro at about $20 a month.</value>
+    <value>To build with AI afterwards: an AI agent of your own, such as Claude Code or GitHub Copilot.</value>
   </data>
     <data name="NewProjectPrivacy" xml:space="preserve">
     <value>No account needed, and bitfabric.co keeps nothing: not your project's name, your choices, your code, your data or your prompts.</value>
@@ -2606,7 +2606,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>What does it cost?</value>
   </data>
     <data name="NewProjectFaqCostAnswer" xml:space="preserve">
-    <value>Creating your project costs nothing. Building and running it does: an AI agent such as Claude Pro (about $20 a month), a server once you publish (about €5 a month), and the app stores if you publish there (Apple $99 a year, Google $25 once).</value>
+    <value>Creating your project costs nothing. Building and running it does: your AI agent's plan, a server once you publish (about €5 a month), and the app stores if you publish there (Apple $99 a year, Google $25 once).</value>
   </data>
     <data name="NewProjectFaqReady" xml:space="preserve">
     <value>Is it ready for real customers?</value>
@@ -5690,7 +5690,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Full featured and private, both at once</value>
   </data>
   <data name="AppHomeCompareIntro" xml:space="preserve">
-    <value>Start from an empty project, and your AI spends tokens and days on what every app needs, with security holes along the way. Start on a hosted builder, and it's all there, but your prompts, your users and their data live with them, and your app runs on their servers. With bit Fabric you start full featured, and your AI builds on your own computer.</value>
+    <value>Start from an empty project, and your AI spends tokens on what every app needs, with security holes along the way. Start on a hosted builder, and it's all there, but your prompts, your users and their data live with them, and your app runs on their servers. With bit Fabric you start full featured, and your AI builds on your own computer.</value>
   </data>
   <data name="AppHomeCompareHostedBuilder" xml:space="preserve">
     <value>A hosted AI builder</value>
@@ -5705,7 +5705,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>A working app</value>
   </data>
   <data name="AppHomeCompareEmptyOnDayOne" xml:space="preserve">
-    <value>Nothing yet: your AI spends tokens and days building and testing what every app needs</value>
+    <value>Nothing yet: your AI spends tokens building and testing what every app needs</value>
   </data>
   <data name="AppHomeCompareFabricOnDayOne" xml:space="preserve">
     <value>A full featured app on web, Android, iOS, Windows and macOS</value>
@@ -9571,7 +9571,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Doesn't it use more tokens than an empty project?</value>
   </data>
   <data name="CompareAnswerTokens" xml:space="preserve">
-    <value>On a single task it can look that way, because your AI does more before it builds: it plans with you, writes what you decided into the project for your team and every later session, tries the screens in every state of their data, reviews the work and adds tests. Across a real product, that is exactly what saves: far less back-and-forth and rework, mistakes caught before they cost you, and security and performance thought about from day one. So the project as a whole costs less. Many people build with bit Fabric on Claude's $20 plan.</value>
+    <value>On a single task it can look that way, because your AI does more before it builds: it plans with you, writes what you decided into the project for your team and every later session, tries the screens in every state of their data, reviews the work and adds tests. Across a real product, that is exactly what saves: far less back-and-forth and rework, mistakes caught before they cost you, and security and performance thought about from day one. So the project as a whole costs less.</value>
   </data>
   <data name="CompareQuestionCheaper" xml:space="preserve">
     <value>Isn't a hosted builder cheaper?</value>
@@ -10846,7 +10846,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Where a month's money goes</value>
   </data>
   <data name="PricingSavingIntro" xml:space="preserve">
-    <value>An example month for a team of two building a real app.</value>
+    <value>An example month for one person building a real app.</value>
   </data>
   <data name="PricingSavingBuilder" xml:space="preserve">
     <value>On a hosted builder</value>
@@ -12167,7 +12167,7 @@ What my app must do: [what it must do, on which devices, and what matters most]
 
 Connect to the MCP server {1} and call its EvaluateBitFabric tool with the two above. If you can't connect to it, send its JSON-RPC requests (tools/list, then tools/call) to that address yourself; if you can't do that either, read {0}/llms-full.txt.
 Then check the claims that matter to me yourself: each links to its source, an article or the code at https://github.com/bitfoundation/bitfabric.
-Tell me in under 200 words what holds and what doesn't, what it would cost me in time, money and skills, and whether it's worth starting with: yes, no or not yet, and why.</value>
+Tell me in under 200 words what holds and what doesn't, what I'd need besides it, and whether it's worth starting with: yes, no or not yet, and why.</value>
     </data>
     <data name="AppHomeFactCheckExamples" xml:space="preserve">
         <value>Start from a common business, or fill in your own:</value>

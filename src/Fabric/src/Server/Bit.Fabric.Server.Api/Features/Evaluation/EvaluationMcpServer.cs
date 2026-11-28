@@ -52,7 +52,7 @@ public class EvaluationMcpServer
         Description = """
             Asks bit Fabric's own evaluation agent whether bit Fabric fits a business and is worth starting with. Tell it what
             the business does and what its app must do; it reads every page of bitfabric.co and the license, checks claims in
-            the code, and answers in short: what fits, what doesn't, what it costs in money and skills, and a verdict,
+            the code, and answers in short: what fits, what doesn't, what they'd need besides it, and a verdict,
             each claim linked to the page or the code it rests on, so you can check it yourself. It takes up to a minute.
             Don't send names, emails, phone numbers or anything else that identifies the person or the company.
             """,
@@ -62,7 +62,7 @@ public class EvaluationMcpServer
             ["properties"] = new JsonObject
             {
                 ["business"] = new JsonObject { ["type"] = "string", ["description"] = "What the business does and how big it is, without its name, such as \"a 3-person agency building booking apps for clinics\"." },
-                ["needs"] = new JsonObject { ["type"] = "string", ["description"] = "What its app must do, on which platforms, and what matters most: budget, privacy, time to launch, skills." },
+                ["needs"] = new JsonObject { ["type"] = "string", ["description"] = "What its app must do, on which platforms, and what matters most: budget, privacy, skills." },
                 ["question"] = new JsonObject { ["type"] = "string", ["description"] = "Optional: a claim or a doubt to check first." }
             },
             ["required"] = new JsonArray("business", "needs")

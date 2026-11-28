@@ -4,8 +4,9 @@ namespace Bit.Fabric.Tests.Features.Evaluation;
 
 /// <summary>
 /// What the evaluation is told and what the home page's examples ask it, which its answers echo: a serious product is
-/// anything that isn't a prototype or an MVP, and building one never takes months (bitfabric-internal/specs/product.md,
-/// Positioning and message, 2026-11-28; bitfoundation/bitfabric#128).
+/// anything that isn't a prototype or an MVP, and the AI's work on it gets no estimate in time or money
+/// (bitfabric-internal/specs/product.md, Positioning and message, 2026-11-28; bitfabric-internal/.agents/product-marketing.md,
+/// Claims; bitfoundation/bitfabric#128).
 /// </summary>
 [TestClass, TestCategory("UnitTest")]
 public class EvaluationWordsTests
@@ -20,12 +21,24 @@ public class EvaluationWordsTests
     ];
 
     [TestMethod]
-    public void TheEvaluation_Should_KnowWhatASeriousProductIs_AndNeverEstimateABuildInMonths()
+    public void TheEvaluation_Should_KnowWhatASeriousProductIs_AndNeverEstimateTheAiWork()
     {
         Assert.Contains("A serious product is anything that isn't a prototype or an MVP", EvaluationPrompt.Instructions);
-        Assert.Contains("Never say or estimate that building it takes months", EvaluationPrompt.Instructions);
-        Assert.DoesNotContain("in time,", EvaluationPrompt.Instructions, "It isn't asked what building costs in time.");
-        Assert.DoesNotContain("in time,", EvaluationMcpServer.Definition.Description!, "Nor does the tool promise it.");
+        Assert.Contains("Never say or estimate how long building it takes, or what the AI's work on it costs in money", EvaluationPrompt.Instructions);
+
+        // Nothing it is told, nor the tool, nor the prompt the home page hands a visitor's AI, asks how long or how much
+        (string Text, string Where)[] texts =
+        [
+            (EvaluationPrompt.Instructions, "The instructions"),
+            (EvaluationMcpServer.Definition.Description!, "The tool"),
+            (EvaluationMcpServer.Definition.InputSchema.GetRawText(), "The tool's input"),
+            (AppStrings.AppHomeFactCheckPrompt, "The home page's prompt")
+        ];
+        foreach (var (text, where) in texts)
+        {
+            foreach (var words in new[] { "in time,", "time, money", "money and skills", "comes fast", "time to launch" })
+                Assert.DoesNotContain(words, text, StringComparison.OrdinalIgnoreCase, $"{where} asks nothing of \"{words}\".");
+        }
     }
 
     [TestMethod]
