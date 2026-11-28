@@ -100,7 +100,7 @@ public partial class HomePageSeoTests
         var starts = PageMarkdown.FirstPages.Select(page => full.IndexOf($"url: {origin}/en-US{(page is "/" ? "/" : page)}\n", StringComparison.Ordinal)).ToArray();
         var others = pages.Where(page => PageMarkdown.FirstPages.Contains(page) is false && PageMarkdown.RepeatedPages.Contains(page) is false)
                           .Min(page => full.IndexOf($"url: {origin}/en-US{page}\n", StringComparison.Ordinal));
-        Assert.AreSequenceEqual(starts.Order().ToArray(), starts,"/llms-full.txt starts with the home, pricing, trust and terms pages, in that order.");
+        Assert.AreSequenceEqual(starts.Order().ToArray(), starts, "/llms-full.txt starts with the home, pricing, trust and terms pages, in that order.");
         Assert.IsLessThan(others, starts[^1], "Every other page comes after them.");
 
         Assert.IsLessThan(LlmsFullMaxLength, full.Length, $"/llms-full.txt is {full.Length} characters.");
