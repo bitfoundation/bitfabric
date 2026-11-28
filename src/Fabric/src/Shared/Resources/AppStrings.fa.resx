@@ -10996,7 +10996,7 @@
     <value>اگر پرداخت را متوقف کنم، چه بر سر اپم می‌آید؟</value>
   </data>
   <data name="PricingAnswerStop" xml:space="preserve">
-    <value>بدون هیچ تغییری روی سرور شما و در app storeها به کارش ادامه می‌دهد. هر وقت خواستید دوباره رویش بسازید، لایسنس را تمدید کنید.</value>
+    <value>بدون هیچ تغییری روی سرور شما و در app storeها به کارش ادامه می‌دهد، و کدش در repository شما می‌ماند و همچنان می‌توانید تغییرش دهید. آنچه لایسنس و پلن شما برای آن پروژه باز می‌کند، مثل به‌روزرسانی‌های template، monitoring و اسکن‌ها، تا وقتی تمدید کنید متوقف می‌ماند.</value>
   </data>
   <data name="PricingQuestionMore" xml:space="preserve">
     <value>اگر SMS یا telemetry بیشتری لازم داشته باشم؟</value>

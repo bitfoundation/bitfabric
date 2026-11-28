@@ -83,10 +83,25 @@ public partial class HomePageSeoTests
 
         var full = await client.GetStringAsync("/llms-full.txt", TestContext.CancellationToken);
 
-        foreach (var page in pages.Where(page => page != PageUrls.Contents))
+        if (Environment.GetEnvironmentVariable("PAGE_MARKDOWN_DUMP") is { Length: > 0 } dump)
+        {
+            await File.WriteAllTextAsync(Path.Combine(dump, "llms-full.txt"), full, TestContext.CancellationToken);
+        }
+
+        foreach (var page in pages.Where(page => PageMarkdown.RepeatedPages.Contains(page) is false))
         {
             Assert.Contains($"url: {origin}/en-US{(page is "/" ? "/" : page)}\n", full, $"/llms-full.txt has {page}.");
         }
+
+        // /privacy-policy is /terms again, so the whole site has it once; its own copy still answers above.
+        Assert.DoesNotContain($"url: {origin}/en-US{PageUrls.PrivacyPolicy}\n", full, "/llms-full.txt has the terms page once.");
+
+        // An AI that reads only the start of the file still reads what bit Fabric is, its price, the company and its terms.
+        var starts = PageMarkdown.FirstPages.Select(page => full.IndexOf($"url: {origin}/en-US{(page is "/" ? "/" : page)}\n", StringComparison.Ordinal)).ToArray();
+        var others = pages.Where(page => PageMarkdown.FirstPages.Contains(page) is false && PageMarkdown.RepeatedPages.Contains(page) is false)
+                          .Min(page => full.IndexOf($"url: {origin}/en-US{page}\n", StringComparison.Ordinal));
+        Assert.AreSequenceEqual(starts.Order().ToArray(), starts,"/llms-full.txt starts with the home, pricing, trust and terms pages, in that order.");
+        Assert.IsLessThan(others, starts[^1], "Every other page comes after them.");
 
         Assert.IsLessThan(LlmsFullMaxLength, full.Length, $"/llms-full.txt is {full.Length} characters.");
 
