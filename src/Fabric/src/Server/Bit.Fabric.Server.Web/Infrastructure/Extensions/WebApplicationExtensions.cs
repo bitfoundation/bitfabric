@@ -230,6 +230,7 @@ public static partial class WebApplicationExtensions
                     var origin = context.Request.GetBaseUrl().ToString().TrimEnd('/');
                     var markdown = AppPricing.Markdown(localizer,
                         pageUrl: $"{origin}{CultureInfoManager.GetCurrentCultureUrl(PageUrls.Pricing)}",
+                        featuresUrl: $"{origin}{CultureInfoManager.GetCurrentCultureUrl(PageUrls.Features)}",
                         getStartedUrl: $"{origin}{CultureInfoManager.GetCurrentCultureUrl(PageUrls.NewProject)}");
 
                     context.Response.Headers.ContentType = "text/markdown; charset=utf-8";

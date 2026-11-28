@@ -47,10 +47,18 @@ public partial class HomePageSeoTests
         // Never as if building took months, a computer had to be bought, or a referral paid anyone
         // (bitfabric-internal/specs/product.md, 2026-11-20)
         var words = WebUtility.HtmlDecode(WithoutScripts(html));
-        foreach (var claim in new[] { "for months", "over months", "laptop", "$700", "referral", "affiliate" })
+        // nor as if the visitor's project became open source in two years: bit Fabric's own code does, as LICENSE.md says,
+        // which the visitor's AI reads there (bitfabric-internal/specs/product.md, 2026-11-28)
+        foreach (var claim in new[] { "for months", "over months", "laptop", "$700", "referral", "affiliate", "(MIT)", "open source after" })
         {
             Assert.DoesNotContain(claim, words, StringComparison.OrdinalIgnoreCase, $"The page says nothing of \"{claim}\".");
         }
+
+        // Every feature opens in a new tab, so the plans stay where the visitor left them
+        var featuresLink = Regex.Match(html, "<a [^>]*pr-tile-link[^>]*>");
+        Assert.IsTrue(featuresLink.Success, "The skills' tile has a link.");
+        Assert.Contains($"href=\"/en-US{PageUrls.Features}\"", featuresLink.Value, "To every feature.");
+        Assert.Contains("target=\"_blank\"", featuresLink.Value, "In a new tab.");
 
         using var document = JsonDocument.Parse(JsonLdOf(html));
         var graph = AssertJsonLdOfAPage(document, origin, PageUrls.Pricing, "WebPage", "BreadcrumbList");
@@ -100,6 +108,7 @@ public partial class HomePageSeoTests
 
         Assert.Contains($"({origin}/en-US{PageUrls.Pricing})", markdown, "It links the page, on this host.");
         Assert.Contains($"({origin}/en-US{PageUrls.NewProject})", markdown, "It links Get started, on this host.");
+        Assert.Contains($"[{AppStrings.PricingLicenseSkillsLink}]({origin}/en-US{PageUrls.Features})", markdown, "It links every feature, on this host.");
         foreach (var word in new[] { "{{", "PLACEHOLDER", ".NET", "laptop", "referral" })
         {
             Assert.DoesNotContain(word, markdown, $"The Markdown says nothing of \"{word}\".");
@@ -311,7 +320,10 @@ public partial class HomePageSeoTests
             AppPricing.PlansNote(localizer),
             .. AppPricing.Plans(localizer).SelectMany(plan => new[] { plan.Name, plan.Audience, plan.Price }.Concat(plan.Includes)),
             AppPricing.PlansMore(localizer),
+            AppPricing.TelemetrySmart(localizer).Question,
+            AppPricing.TelemetrySmart(localizer).Answer,
             .. AppPricing.License(localizer).SelectMany(tile => new[] { tile.Title, tile.Text }),
+            AppStrings.PricingLicenseSkillsLink,
             AppStrings.PricingLicenseNote,
             .. AppPricing.Examples(localizer).SelectMany(tile => new[] { tile.Title, tile.Text, tile.Value! }),
             .. AppPricing.Saving(localizer).SelectMany(line => new[] { line.Label, line.FabricAmount, line.FabricPaidTo }),
@@ -321,6 +333,8 @@ public partial class HomePageSeoTests
             AppStrings.PricingSavingHonest,
             .. AppPricing.Always(localizer).SelectMany(tile => new[] { tile.Title, tile.Text }),
             AppStrings.PricingAiPlanText,
+            AppStrings.PricingAiFreedomTitle,
+            AppStrings.PricingAiFreedomText,
             .. AppPricing.Questions(localizer).SelectMany(question => new[] { question.Question, question.Answer })
         ];
 

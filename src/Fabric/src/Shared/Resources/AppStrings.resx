@@ -5129,10 +5129,10 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Your data</value>
     </data>
     <data name="AppHomeCostTitle" xml:space="preserve">
-    <value>What bitfabric.co costs to run</value>
+    <value>What your project will probably cost</value>
     </data>
     <data name="AppHomeCostIntro" xml:space="preserve">
-    <value>These are this site's own monthly bills. Switch off what you wouldn't use, or on what you would.</value>
+    <value>These are this site's own monthly bills, a good start for yours. Switch off what you wouldn't use, or on what you would.</value>
     </data>
     <data name="AppHomeCostPerMonth" xml:space="preserve">
     <value>a month</value>
@@ -8989,7 +8989,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>bit Fabric, all on one page</value>
   </data>
     <data name="ContentsPageDescription" xml:space="preserve">
-    <value>Everything about bit Fabric on one page: what it adds, how it compares, every feature a project starts with, each with a short film, and what bitfabric.co costs to run.</value>
+    <value>Everything about bit Fabric on one page: what it adds, how it compares, every feature a project starts with, each with a short film, and what your project will probably cost.</value>
   </data>
     <data name="FeaturesPageTitle" xml:space="preserve">
     <value>bit Fabric: What every project comes with</value>
@@ -9077,6 +9077,12 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   </data>
   <data name="PricingAiPlanText" xml:space="preserve">
     <value>The plan you already have with the AI you chose: Copilot Pro $10 a month and Claude Pro $20, as their sites listed them on 19 November 2026.</value>
+  </data>
+  <data name="PricingAiFreedomTitle" xml:space="preserve">
+    <value>Take the best AI offer, any time</value>
+  </data>
+  <data name="PricingAiFreedomText" xml:space="preserve">
+    <value>Use whichever AI company has the best offer at the time. Your whole project, its specs and decisions included, is in your own free GitHub account, so moving loses nothing. And whichever AI you use, bit Fabric gives you what Claude Design and Claude Artifacts offer: pages designed in your project's Workbench, and boards that show you a plan or a report, on your own computer and never sent to us.</value>
   </data>
   <data name="PricingQuestionsTitle" xml:space="preserve">
     <value>Questions about the price</value>
@@ -10809,11 +10815,14 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="PricingPlanCompanyEverything" xml:space="preserve">
     <value>Everything in Team</value>
   </data>
-  <data name="PricingPlanCompanyOwn" xml:space="preserve">
-    <value>For the company's own projects</value>
-  </data>
   <data name="PricingPlansMore" xml:space="preserve">
-    <value>Need more? {0} a month for each extra GB of telemetry, and {1} for {2} more SMS alerts. Telemetry is kept {3} days, so few projects need more.</value>
+    <value>Need more? {0} a month for each extra GB of telemetry, and {1} for {2} more SMS alerts. A GB's price isn't the whole story: telemetry here is smart, keeping only what matters for as long as you choose, while many tools keep everything, junk included, or a random share of it.</value>
+  </data>
+  <data name="PricingTelemetrySmartQuestion" xml:space="preserve">
+    <value>Why is our telemetry smart?</value>
+  </data>
+  <data name="PricingTelemetrySmartAnswer" xml:space="preserve">
+    <value>Rather than a random share, it keeps what you need to fix a problem. Every error nobody expected, and anything that takes longer than a second, is kept in full. Of everything else, the requests that went fine and the errors your app expects or recovers from, such as a wrong password or a dropped connection, {0}% is kept, each with every step of its request. From each user's browser or app, the same error is kept once every {1} seconds and no more than {2} errors a minute, so an error repeating in a loop can't use up your plan. The numbers on your dashboard, such as requests, response times, error rates and your AI's tokens, are never sampled, so they stay exact. Telemetry is kept {3} days unless you choose another period.</value>
   </data>
   <data name="PricingExamplesTitle" xml:space="preserve">
     <value>Who pays what</value>
@@ -10933,7 +10942,10 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>The skills and libraries</value>
   </data>
   <data name="PricingLicenseSkillsText" xml:space="preserve">
-    <value>What your AI builds with, from a complete identity solution to deployment.</value>
+    <value>The features every serious app needs, already built with their edge cases, from a complete identity solution to deployment.</value>
+  </data>
+  <data name="PricingLicenseSkillsLink" xml:space="preserve">
+    <value>See every feature</value>
   </data>
   <data name="PricingLicenseWatchedTitle" xml:space="preserve">
     <value>Your live app watched</value>
@@ -10952,12 +10964,6 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   </data>
   <data name="PricingLicenseScansText" xml:space="preserve">
     <value>Security, speed, SEO and accessibility, checked on your live app.</value>
-  </data>
-  <data name="PricingLicenseOpenTitle" xml:space="preserve">
-    <value>Open source after two years</value>
-  </data>
-  <data name="PricingLicenseOpenText" xml:space="preserve">
-    <value>Each version becomes open source (MIT) two years after its release.</value>
   </data>
   <data name="PricingLicenseNote" xml:space="preserve">
     <value>A serious product needs its health watched and its security checked, whoever does it; here it's part of the plan. SMS messages and stored telemetry cost money to send and keep, so each plan includes its share and more is sold apart.</value>
@@ -11002,7 +11008,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>What if I need more SMS or telemetry?</value>
   </data>
   <data name="PricingAnswerMore" xml:space="preserve">
-    <value>Each GB of telemetry beyond your plan is {0} a month, and {2} more SMS alerts are {1}, used until they run out. Telemetry is kept {3} days, so few projects need more.</value>
+    <value>Each GB of telemetry beyond your plan is {0} a month, and {2} more SMS alerts are {1}, used until they run out. Telemetry keeps only what matters, so few projects need more.</value>
   </data>
   <data name="PricingQuestionOpenSource" xml:space="preserve">
     <value>Is it free for open source projects and charities?</value>

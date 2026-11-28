@@ -5129,10 +5129,10 @@
     <value>داده‌های شما</value>
     </data>
     <data name="AppHomeCostTitle" xml:space="preserve">
-    <value>هزینه‌ی اجرای bitfabric.co</value>
+    <value>پروژهٔ شما احتمالاً چقدر هزینه دارد</value>
     </data>
     <data name="AppHomeCostIntro" xml:space="preserve">
-    <value>این‌ها صورت‌حساب‌های ماهانه‌ی همین سایت است. هرچه را لازم ندارید بردارید و هرچه را لازم دارید اضافه کنید.</value>
+    <value>این‌ها صورت‌حساب‌های ماهانهٔ همین سایت است، نقطهٔ شروع خوبی برای حساب شما. هرچه را لازم ندارید بردارید و هرچه را لازم دارید اضافه کنید.</value>
     </data>
     <data name="AppHomeCostPerMonth" xml:space="preserve">
     <value>در ماه</value>
@@ -8989,7 +8989,7 @@
     <value>bit Fabric، همه در یک صفحه</value>
   </data>
     <data name="ContentsPageDescription" xml:space="preserve">
-    <value>همه‌چیز دربارهٔ bit Fabric در یک صفحه: چه چیزهایی اضافه می‌کند، در مقایسه با بقیه کجا می‌ایستد، همهٔ امکاناتی که یک پروژه با آن‌ها شروع می‌شود، هر کدام با یک فیلم کوتاه، و هزینهٔ اجرای bitfabric.co.</value>
+    <value>همه‌چیز دربارهٔ bit Fabric در یک صفحه: چه چیزهایی اضافه می‌کند، در مقایسه با بقیه کجا می‌ایستد، همهٔ امکاناتی که یک پروژه با آن‌ها شروع می‌شود، هر کدام با یک فیلم کوتاه، و اینکه پروژهٔ شما احتمالاً چقدر هزینه دارد.</value>
   </data>
     <data name="FeaturesPageTitle" xml:space="preserve">
     <value>bit Fabric: هرچه هر پروژه با خودش دارد</value>
@@ -9077,6 +9077,12 @@
   </data>
   <data name="PricingAiPlanText" xml:space="preserve">
     <value>پلنی که الان با AI انتخابی‌تان دارید: Copilot Pro ماهی ۱۰ دلار و Claude Pro ماهی ۲۰ دلار، آن‌طور که سایت‌هایشان در ۱۹ نوامبر ۲۰۲۶ اعلام کرده بودند.</value>
+  </data>
+  <data name="PricingAiFreedomTitle" xml:space="preserve">
+    <value>هر وقت خواستید، سراغ بهترین پیشنهاد AI بروید</value>
+  </data>
+  <data name="PricingAiFreedomText" xml:space="preserve">
+    <value>از هر شرکت AI که آن موقع بهترین پیشنهاد را دارد استفاده کنید. کل پروژه‌تان، با Specها و تصمیم‌هایش، در حساب رایگان GitHub خودتان است، پس با عوض کردن AI چیزی از دست نمی‌دهید. و با هر AI که کار کنید، bit Fabric همان چیزی را به شما می‌دهد که Claude Design و Claude Artifacts می‌دهند: صفحه‌هایی که در Workbench پروژه‌تان طراحی می‌شوند، و Boardهایی که یک برنامه یا گزارش را نشانتان می‌دهند، روی کامپیوتر خودتان و بی‌آن‌که چیزی به ما برسد.</value>
   </data>
   <data name="PricingQuestionsTitle" xml:space="preserve">
     <value>پرسش‌هایی دربارهٔ قیمت</value>
@@ -10809,11 +10815,14 @@
   <data name="PricingPlanCompanyEverything" xml:space="preserve">
     <value>همه امکانات پلن Team</value>
   </data>
-  <data name="PricingPlanCompanyOwn" xml:space="preserve">
-    <value>برای پروژه‌های خود همان شرکت</value>
-  </data>
   <data name="PricingPlansMore" xml:space="preserve">
-    <value>بیشتر لازم دارید؟ هر GB telemetry اضافه ماهی {0}، و هر {2} SMS هشدار اضافه {1}. telemetry تا {3} روز نگه داشته می‌شود، پس کمتر پروژه‌ای بیشتر لازم دارد.</value>
+    <value>بیشتر لازم دارید؟ هر GB telemetry اضافه ماهی {0}، و هر {2} SMS هشدار اضافه {1}. قیمت هر GB همه‌چیز نیست: telemetry اینجا هوشمند است و فقط چیزهای مهم را نگه می‌دارد، تا هر مدت که خودتان بخواهید، در حالی که بسیاری از ابزارها همه‌چیز را، حتی داده‌های بی‌ارزش، نگه می‌دارند یا سهمی تصادفی از آن را.</value>
+  </data>
+  <data name="PricingTelemetrySmartQuestion" xml:space="preserve">
+    <value>چرا telemetry ما هوشمند است؟</value>
+  </data>
+  <data name="PricingTelemetrySmartAnswer" xml:space="preserve">
+    <value>به‌جای سهمی تصادفی، چیزی را نگه می‌دارد که برای رفع یک مشکل لازم دارید. هر خطایی که کسی انتظارش را نداشت، و هر کاری که بیش از یک ثانیه طول بکشد، کامل نگه داشته می‌شود. از بقیه، یعنی درخواست‌هایی که درست انجام شدند و خطاهایی که اپ انتظارشان را دارد یا از آن‌ها رد می‌شود، مثل رمز عبور اشتباه یا قطع شدن اتصال، {0} درصد نگه داشته می‌شود، هر کدام با همهٔ مراحل درخواستش. از مرورگر یا اپ هر کاربر، یک خطای تکراری هر {1} ثانیه یک بار و حداکثر {2} خطا در دقیقه ثبت می‌شود، تا خطایی که در یک حلقه تکرار می‌شود سهم پلنتان را تمام نکند. عددهای داشبوردتان، مثل تعداد درخواست‌ها، زمان پاسخ، درصد خطا و tokenهای AI، هیچ‌وقت sample نمی‌شوند و دقیق می‌مانند. telemetry تا {3} روز نگه داشته می‌شود، مگر مدت دیگری انتخاب کنید.</value>
   </data>
   <data name="PricingExamplesTitle" xml:space="preserve">
     <value>چه کسی چقدر می‌پردازد</value>
@@ -10933,7 +10942,10 @@
     <value>skillها و کتابخانه‌ها</value>
   </data>
   <data name="PricingLicenseSkillsText" xml:space="preserve">
-    <value>چیزهایی که AI شما با آن‌ها می‌سازد، از یک راهکار کامل identity تا deployment.</value>
+    <value>امکاناتی که هر اپ جدی لازم دارد، از قبل ساخته شده با همهٔ edge caseهایشان، از یک راهکار کامل identity تا deployment.</value>
+  </data>
+  <data name="PricingLicenseSkillsLink" xml:space="preserve">
+    <value>همهٔ امکانات را ببینید</value>
   </data>
   <data name="PricingLicenseWatchedTitle" xml:space="preserve">
     <value>نظارت بر اپ در حال اجرا</value>
@@ -10952,12 +10964,6 @@
   </data>
   <data name="PricingLicenseScansText" xml:space="preserve">
     <value>امنیت، سرعت، SEO و دسترس‌پذیری، روی اپ زنده‌تان بررسی می‌شوند.</value>
-  </data>
-  <data name="PricingLicenseOpenTitle" xml:space="preserve">
-    <value>متن‌باز پس از دو سال</value>
-  </data>
-  <data name="PricingLicenseOpenText" xml:space="preserve">
-    <value>هر نسخه دو سال پس از انتشارش متن‌باز (MIT) می‌شود.</value>
   </data>
   <data name="PricingLicenseNote" xml:space="preserve">
     <value>یک محصول جدی به زیر نظر داشتن سلامتش و بررسی امنیتش نیاز دارد، هر کس که انجامش بدهد؛ اینجا بخشی از پلن است. ارسال SMS و نگهداری telemetry هزینه دارد، برای همین هر پلن سهم خودش را دارد و بیشتر از آن جدا فروخته می‌شود.</value>
@@ -11002,7 +11008,7 @@
     <value>اگر SMS یا telemetry بیشتری لازم داشته باشم؟</value>
   </data>
   <data name="PricingAnswerMore" xml:space="preserve">
-    <value>هر GB telemetry بیش از پلنتان ماهی {0} است، و هر {2} SMS هشدار اضافه {1}، که تا تمام شدنشان می‌مانند. telemetry تا {3} روز نگه داشته می‌شود، پس کمتر پروژه‌ای بیشتر لازم دارد.</value>
+    <value>هر GB telemetry بیش از پلنتان ماهی {0} است، و هر {2} SMS هشدار اضافه {1}، که تا تمام شدنشان می‌مانند. telemetry فقط چیزهای مهم را نگه می‌دارد، پس کمتر پروژه‌ای بیشتر لازم دارد.</value>
   </data>
   <data name="PricingQuestionOpenSource" xml:space="preserve">
     <value>برای پروژه‌های متن‌باز و خیریه‌ها رایگان است؟</value>

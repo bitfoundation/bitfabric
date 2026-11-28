@@ -11,6 +11,13 @@
 @{
     const string sectionHeading = "h2";
     const string cardHeading = "h3";
+
+    // Under the skills' tile: every feature, in a new tab so the plans stay where the visitor left them
+    RenderFragment featuresLink = @<BitLink Href="@CultureInfoManager.GetCurrentCultureUrl(PageUrls.Features)" Target="_blank" Class="pr-tile-link">
+        @Localizer[nameof(AppStrings.PricingLicenseSkillsLink)]
+        <BitIcon IconName="@BitIconName.OpenInNewWindow" Size="BitSize.Small" />
+    </BitLink>;
+    var (smartQuestion, smartAnswer) = AppPricing.TelemetrySmart(Localizer);
 }
 
 @* Production shows no plans for now, only that they are coming (See AppPricing.IsShown) *@
@@ -89,6 +96,10 @@
             <BitIcon IconName="@BitIconName.Add" Color="BitColor.Primary" FontSize="1.125rem" Class="ah-band-note-icon" />
             <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary" Class="app-latin-digits">@AppPricing.PlansMore(Localizer)</BitText>
         </div>
+        @* Why a GB goes further here, closed like the questions below; in the page for search engines and find-in-page *@
+        <BitAccordion Title="@smartQuestion" HeadingLevel="3" HiddenUntilFound Class="ah-faq-item pr-smart">
+            <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary" Class="app-latin-digits">@smartAnswer</BitText>
+        </BitAccordion>
     </section>
 
     @* 2. What the money pays for, right under the plans: the right to keep developing, and the live app watched *@
@@ -97,7 +108,7 @@
             <AppHomeBandTitle Anchor="license" Element="@sectionHeading" Text="@Localizer[nameof(AppStrings.PricingLicenseTitle)]" />
             <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.PricingLicenseIntro)]</BitText>
         </header>
-        <AppHomeTiles Tiles="AppPricing.License(Localizer)" HeadingElement="@cardHeading" />
+        <AppHomeTiles Tiles="AppPricing.License(Localizer, featuresLink)" HeadingElement="@cardHeading" />
         <div class="ah-band-note">
             <BitIcon IconName="@BitIconName.Shield" Color="BitColor.Primary" FontSize="1.125rem" Class="ah-band-note-icon" />
             <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.PricingLicenseNote)]</BitText>
@@ -180,7 +191,7 @@
             <AppHomeBandTitle Anchor="others" Element="@sectionHeading" Text="@Localizer[nameof(AppStrings.PricingOthersTitle)]" />
             <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.PricingOthersIntro)]</BitText>
         </header>
-        <AppHomeTiles Tiles="[AppPricing.AiPlan(Localizer)]" HeadingElement="@cardHeading" />
+        <AppHomeTiles Tiles="[AppPricing.AiPlan(Localizer), AppPricing.AiFreedom(Localizer)]" HeadingElement="@cardHeading" />
         <div class="ah-band-head">
             <BitText Typography="BitTypography.H5" Element="@cardHeading">@Localizer[nameof(AppStrings.AppHomeCostTitle)]</BitText>
             <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.AppHomeCostIntro)]</BitText>
