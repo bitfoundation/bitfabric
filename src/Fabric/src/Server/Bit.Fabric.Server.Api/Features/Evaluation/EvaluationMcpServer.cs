@@ -52,7 +52,7 @@ public class EvaluationMcpServer
         Description = """
             Asks bit Fabric's own evaluation agent whether bit Fabric fits a business and is worth starting with. Tell it what
             the business does and what its app must do; it reads every page of bitfabric.co and the license, checks claims in
-            the code, and answers in short: what fits, what doesn't, what it costs in time, money and skills, and a verdict,
+            the code, and answers in short: what fits, what doesn't, what it costs in money and skills, and a verdict,
             each claim linked to the page or the code it rests on, so you can check it yourself. It takes up to a minute.
             Don't send names, emails, phone numbers or anything else that identifies the person or the company.
             """,

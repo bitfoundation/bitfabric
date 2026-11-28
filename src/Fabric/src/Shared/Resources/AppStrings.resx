@@ -12188,7 +12188,7 @@ Tell me in under 200 words what holds and what doesn't, what it would cost me in
         <value>An online store selling our own products, about 2,000 orders a month and growing.</value>
     </data>
     <data name="AppHomeFactCheckStoreNeeds" xml:space="preserve">
-        <value>A real store we customize and keep building on for years, not a prototype or an MVP: catalog, cart, checkout and payments, order tracking, and an admin for stock and orders, on the web, iPhone and Android.</value>
+        <value>A real store, not a prototype or an MVP, that we keep changing as our customers ask: catalog, cart, checkout and payments, order tracking, and an admin for stock and orders, on the web, iPhone and Android.</value>
     </data>
     <data name="AppHomeFactCheckCrm" xml:space="preserve">
         <value>CRM</value>
@@ -12197,7 +12197,7 @@ Tell me in under 200 words what holds and what doesn't, what it would cost me in
         <value>A B2B services company with 25 salespeople and account managers.</value>
     </data>
     <data name="AppHomeFactCheckCrmNeeds" xml:space="preserve">
-        <value>A CRM shaped around our own sales process and built to grow with us, not an MVP: leads, deals and the pipeline, tasks and reminders, every customer's history, reports, and roles and permissions, on the web and phones.</value>
+        <value>A CRM shaped around our own sales process, not a prototype or an MVP, that we keep improving as our team asks: leads, deals and the pipeline, tasks and reminders, every customer's history, reports, and roles and permissions, on the web and phones.</value>
     </data>
     <data name="AppHomeFactCheckPos" xml:space="preserve">
         <value>Point of sale</value>
@@ -12206,7 +12206,7 @@ Tell me in under 200 words what holds and what doesn't, what it would cost me in
         <value>A chain of 8 cafés and bakeries.</value>
     </data>
     <data name="AppHomeFactCheckPosNeeds" xml:space="preserve">
-        <value>Our own point of sale on Android, iPad and Windows tablets, finished and maintained for the long run, not a prototype: fast checkout that keeps selling offline, card payments and receipts, loyalty points, and stock and sales across every shop.</value>
+        <value>Our own point of sale on Android, iPad and Windows tablets, not a prototype or an MVP, that we keep maintaining and improving: fast checkout that keeps selling offline, card payments and receipts, loyalty points, and stock and sales across every shop.</value>
     </data>
     <data name="AppHomeFactCheckBookings" xml:space="preserve">
         <value>Bookings</value>
@@ -12215,7 +12215,7 @@ Tell me in under 200 words what holds and what doesn't, what it would cost me in
         <value>Six fitness studios with about 3,000 members.</value>
     </data>
     <data name="AppHomeFactCheckBookingsNeeds" xml:space="preserve">
-        <value>A booking app of production quality that we keep customizing, not a quick prototype: class schedules and bookings, memberships and payments, reminders, and an app for the staff, on iPhone, Android and the web.</value>
+        <value>A booking app of production quality, not a prototype or an MVP, that we keep changing as our members ask: class schedules and bookings, memberships and payments, reminders, and an app for the staff, on iPhone, Android and the web.</value>
     </data>
     <data name="AppHomeFactCheckFieldService" xml:space="preserve">
         <value>Field service</value>
@@ -12224,7 +12224,7 @@ Tell me in under 200 words what holds and what doesn't, what it would cost me in
         <value>A maintenance company with 40 technicians on the road.</value>
     </data>
     <data name="AppHomeFactCheckFieldServiceNeeds" xml:space="preserve">
-        <value>An app for our own operations that we'll keep extending, built properly rather than as an MVP: jobs and scheduling, a technician app that works offline, photos and signatures, invoices, and dashboards for the managers.</value>
+        <value>An app for our own operations, not a prototype or an MVP, that we keep extending as our work changes: jobs and scheduling, a technician app that works offline, photos and signatures, invoices, and dashboards for the managers.</value>
     </data>
     <data name="AppHomeMoreInfo" xml:space="preserve">
         <value>More info</value>

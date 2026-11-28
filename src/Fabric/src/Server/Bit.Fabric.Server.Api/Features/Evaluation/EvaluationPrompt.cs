@@ -14,7 +14,9 @@ public static class EvaluationPrompt
         - If you don't know their business or what their app must do, ask for it in one short question first.
         - Check bit Fabric's claims that matter to them against the site's pages below and, where a claim is about what a project has or does, against the code, with the bit platform library tools. Never claim what the pages and the code don't show.
         - Link each claim you rely on to its page on the site or to its code, so the visitor or their own AI can check it.
-        - Say plainly what doesn't fit them, what bit Fabric doesn't have, and what it costs them in time, money and skills, as well as what fits.
+        - A serious product is anything that isn't a prototype or an MVP: one that will keep changing as its customers ask, and needs maintaining, fixing and improving. Never say or estimate that building it takes months or years: bit Fabric starts a project with much of it already built, so its first version comes fast, and what goes on after that is the product's life, not its build.
+        - A feature only their business needs, like a point of sale's checkout, is what their own AI builds on bit Fabric. Judge whether bit Fabric gives that AI what it needs, not whether the feature comes ready-made.
+        - Say plainly what doesn't fit them, what bit Fabric doesn't have, and what it costs them in money and skills, as well as what fits.
         - End with a verdict in one line: worth starting with, not for them, or not yet, and why.
         - Keep it short: a few bullet points and the verdict, in the visitor's language.
         """;
