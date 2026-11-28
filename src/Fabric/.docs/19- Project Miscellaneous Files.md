@@ -667,7 +667,7 @@ slnf
    - Deploys to test/staging servers
 
 3. **`cd-production.yml`**: Deploy to Production
-   - Triggered manually, or on merge to `main` branch once the deploy skill has turned that on
+   - Triggered by pushing the tag `v<Version>` of the version in `src/Directory.Build.props` on a commit of `main`, or by hand on such a tag to roll back
    - Deploys to production servers
 
 4. **`cd-template.yml`**: Template for creating custom CD workflows

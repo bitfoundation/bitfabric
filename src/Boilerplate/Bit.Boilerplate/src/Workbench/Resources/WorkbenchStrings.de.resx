@@ -5236,10 +5236,10 @@
         <value>Erstattungen in der Zeitzone des Ladens zählen</value>
     </data>
     <data name="SampleFixStepMerge" xml:space="preserve">
-        <value>Mergen, wodurch die Produktion aktualisiert wird</value>
+        <value>Mergen und eine neue Version veröffentlichen</value>
     </data>
     <data name="SampleFixAskMerge" xml:space="preserve">
-        <value>In main mergen? Das aktualisiert die Produktion.</value>
+        <value>In main mergen und eine neue Version veröffentlichen? Das aktualisiert die Produktion.</value>
     </data>
     <data name="SampleFixNoteDone" xml:space="preserve">
         <value>Die Produktion läuft mit der Korrektur. Der Test verhindert, dass der Fehler zurückkommt.</value>
@@ -5257,7 +5257,7 @@
         <value>Jetzt auf Test. Probieren Sie eine Erstattung nach Mitternacht.</value>
     </data>
     <data name="SampleFixFeed3" xml:space="preserve">
-        <value>Gemergt. Die Produktion ist aktualisiert.</value>
+        <value>Gemergt und veröffentlicht. Die Produktion ist aktualisiert.</value>
     </data>
     <data name="HomeWhyProgressTitle" xml:space="preserve">
         <value>Lange Aufgaben verfolgen, mit einem Klick antworten</value>
@@ -5487,10 +5487,10 @@
         <value>Live</value>
     </data>
     <data name="DeployLiveFrom" xml:space="preserve">
-        <value>Die Hauptversion</value>
+        <value>Eine Version, die Sie aus main veröffentlichen</value>
     </data>
     <data name="DeployLiveWhen" xml:space="preserve">
-        <value>Jedes Mal, wenn eine Änderung übernommen wird</value>
+        <value>Jedes Mal, wenn Sie eine neue veröffentlichen</value>
     </data>
     <data name="DeployServerTitle" xml:space="preserve">
         <value>Ohne Ausfall: Die neue Version startet neben der alten</value>

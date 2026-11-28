@@ -205,7 +205,7 @@ public static class ApiCommand
                 ? StepResult.Succeeded($"{recordedFile} describes this api")
                 : StepResult.Failed(exists ? $"{recordedFile} describes another api" : $"{recordedFile} isn't there",
                     "so no release recorded the api this commit runs",
-                    $"{(exists ? $"Raise {api.VersionPlace} and run" : "Run")} bit api release before the change reaches the branch Production deploys from."));
+                    $"{(exists ? $"Raise {api.VersionPlace} and run" : "Run")} bit api release before you tag the release Production deploys."));
         }
 
         if (record && broken.Count == 0 && refused.Count == 0 && toolFailed is false)

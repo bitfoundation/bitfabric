@@ -5236,10 +5236,10 @@
         <value>रिफ़ंड को स्टोर के अपने टाइम ज़ोन में गिनना</value>
     </data>
     <data name="SampleFixStepMerge" xml:space="preserve">
-        <value>मर्ज करना, जिससे Production अपडेट होता है</value>
+        <value>मर्ज करना और नया वर्ज़न प्रकाशित करना</value>
     </data>
     <data name="SampleFixAskMerge" xml:space="preserve">
-        <value>इसे main में मर्ज करूँ? इससे Production अपडेट होगा।</value>
+        <value>इसे main में मर्ज करूँ और नया वर्ज़न प्रकाशित करूँ? इससे Production अपडेट होगा।</value>
     </data>
     <data name="SampleFixNoteDone" xml:space="preserve">
         <value>Production अब सुधार के साथ चल रहा है। टेस्ट इस बग को लौटने नहीं देगा।</value>
@@ -5257,7 +5257,7 @@
         <value>अब Test पर है। आधी रात के बाद एक रिफ़ंड आज़माएँ।</value>
     </data>
     <data name="SampleFixFeed3" xml:space="preserve">
-        <value>मर्ज हो गया। Production अपडेट है।</value>
+        <value>मर्ज और प्रकाशित हो गया। Production अपडेट है।</value>
     </data>
     <data name="HomeWhyProgressTitle" xml:space="preserve">
         <value>लंबे काम देखें, एक क्लिक में जवाब दें</value>
@@ -5487,10 +5487,10 @@
         <value>लाइव</value>
     </data>
     <data name="DeployLiveFrom" xml:space="preserve">
-        <value>मुख्य वर्ज़न</value>
+        <value>main से आपका प्रकाशित किया हुआ वर्ज़न</value>
     </data>
     <data name="DeployLiveWhen" xml:space="preserve">
-        <value>हर बार जब कोई बदलाव मंज़ूर होता है</value>
+        <value>हर बार जब आप नया वर्ज़न प्रकाशित करें</value>
     </data>
     <data name="DeployServerTitle" xml:space="preserve">
         <value>बिना रुकावट: नया वर्ज़न पुराने के बगल में शुरू होता है</value>

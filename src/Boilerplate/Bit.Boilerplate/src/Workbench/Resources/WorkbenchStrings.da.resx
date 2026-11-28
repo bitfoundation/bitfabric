@@ -5236,10 +5236,10 @@
         <value>Tæl refunderinger i butikkens egen tidszone</value>
     </data>
     <data name="SampleFixStepMerge" xml:space="preserve">
-        <value>Merge den, hvilket opdaterer Produktion</value>
+        <value>Merge den og udgiv en ny version</value>
     </data>
     <data name="SampleFixAskMerge" xml:space="preserve">
-        <value>Skal den merges ind i main? Det opdaterer Produktion.</value>
+        <value>Skal den merges ind i main og udgives som en ny version? Det opdaterer Produktion.</value>
     </data>
     <data name="SampleFixNoteDone" xml:space="preserve">
         <value>Produktion kører rettelsen. Testen forhindrer fejlen i at komme igen.</value>
@@ -5257,7 +5257,7 @@
         <value>På Test nu. Prøv en refundering efter midnat.</value>
     </data>
     <data name="SampleFixFeed3" xml:space="preserve">
-        <value>Merget. Produktion er opdateret.</value>
+        <value>Merget og udgivet. Produktion er opdateret.</value>
     </data>
     <data name="HomeWhyProgressTitle" xml:space="preserve">
         <value>Følg lange opgaver, svar med et klik</value>
@@ -5487,10 +5487,10 @@
         <value>Live</value>
     </data>
     <data name="DeployLiveFrom" xml:space="preserve">
-        <value>Hovedversionen</value>
+        <value>En version, du udgiver fra main</value>
     </data>
     <data name="DeployLiveWhen" xml:space="preserve">
-        <value>Hver gang en ændring bliver accepteret</value>
+        <value>Hver gang du udgiver en ny</value>
     </data>
     <data name="DeployServerTitle" xml:space="preserve">
         <value>Ingen nedetid: den nye version starter ved siden af den gamle</value>

@@ -2,7 +2,7 @@ name: Boilerplate Test CD
 
 on:
   # By hand only, on the branch to try: `gh workflow run cd-test.yml --ref <branch>`. `main` is the only long-lived branch
-  # and Production deploys from it, so Test runs whichever branch was deployed to it last, before that branch is merged.
+  # and Production deploys its version tags, so Test runs whichever branch was deployed to it last, before it is merged.
   workflow_dispatch:
 
 # `environment:` gates approval but does NOT serialize runs, so without this two pushes in quick

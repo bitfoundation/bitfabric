@@ -384,78 +384,25 @@ public class PipelineTests
     }
 
     [TestMethod]
-    public async Task Pipeline_Should_TurnOnDependabotAlertsAndLetProductionDeployFromMainOnly()
+    public async Task Pipeline_Should_TurnOnDependabotAlertsAndLeaveProductionsDeploymentRulesToTheTeam()
     {
         using var host = Repository();
         Workflow(host, "cd.yml", "on: push\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    environment: Production\n    steps:\n      - run: echo ${{ secrets.DATABASE_PASSWORD }}\n");
         host.Runner.On("gh", "api repos/contoso/shop --jq", 0, "private\ncollaborators_only\n");
         host.Runner.On("gh", "api repos/contoso/shop/actions/permissions/workflow --jq", 0, "read\nfalse\n");
         host.Runner.On("gh", "api repos/contoso/shop/vulnerability-alerts --silent", 1, "gh: Vulnerability alerts are disabled. (HTTP 404)");
-        host.Runner.On("gh", "api repos/contoso/shop/environments/Production", 0, """
-            {"name":"Production","deployment_branch_policy":null,"protection_rules":[{"type":"wait_timer","wait_timer":5},{"type":"required_reviewers","prevent_self_review":true,"reviewers":[{"type":"User","reviewer":{"id":42,"login":"contoso"}}]}]}
-            """);
+        host.Runner.On("gh", "api repos/contoso/shop/environments/Production", 0, """{"name":"Production","deployment_branch_policy":{"protected_branches":false,"custom_branch_policies":true},"protection_rules":[]}""");
+        host.Runner.On("gh", "secret list --repo contoso/shop --env Production", 0, "DATABASE_PASSWORD\n");
 
         Assert.AreEqual(0, await host.RunAsync("pipeline", "--yes"), host.Output);
 
-        var changes = host.Runner.Calls.Where(c => c.Arguments.Contains("PUT") || c.Arguments.Contains("POST") || c.Arguments.Contains("PATCH")).ToList();
-        CollectionAssert.AreEqual(new[]
-        {
-            "api -X PUT repos/contoso/shop/vulnerability-alerts --silent",
-            "api -X PUT repos/contoso/shop/environments/Production --input - --silent",
-            "api -X POST repos/contoso/shop/environments/Production/deployment-branch-policies -f name=main -f type=branch --silent"
-        }, changes.Select(c => string.Join(' ', c.Arguments)).ToArray(), host.Output);
-
-        var body = System.Text.Json.Nodes.JsonNode.Parse(changes[1].StandardInput!)!;
-        Assert.IsTrue(body["deployment_branch_policy"]!["custom_branch_policies"]!.GetValue<bool>());
-        Assert.AreEqual(5, body["wait_timer"]!.GetValue<int>());
-        Assert.IsTrue(body["prevent_self_review"]!.GetValue<bool>());
-        Assert.AreEqual(42, body["reviewers"]![0]!["id"]!.GetValue<int>());
-        StringAssert.Contains(host.FlatOutput, "Production deploys from main only");
+        var calls = host.Runner.Calls.Select(c => string.Join(' ', c.Arguments)).ToArray();
+        CollectionAssert.AreEqual(new[] { "api -X PUT repos/contoso/shop/vulnerability-alerts --silent" }, calls.Where(c => c.Contains("-X", StringComparison.Ordinal)).ToArray(), host.Output);
+        Assert.IsFalse(calls.Any(c => c.Contains("deployment-branch-policies", StringComparison.Ordinal)), "A team that publishes another way changes its workflow, and bit pipeline never puts a rule back.");
     }
 
     [TestMethod]
-    public async Task Check_Should_SeeProductionsBranchRule()
-    {
-        using var host = Repository();
-        Workflow(host, "cd.yml", "on: push\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    environment: Production\n    steps:\n      - run: echo ${{ secrets.DATABASE_PASSWORD }}\n");
-        host.Runner.On("gh", "api repos/contoso/shop --jq", 0, "private\ncollaborators_only\n");
-        host.Runner.On("gh", "api repos/contoso/shop/actions/permissions/workflow --jq", 0, "read\nfalse\n");
-        host.Runner.On("gh", "api repos/contoso/shop/environments/Production", 0, """{"name":"Production","deployment_branch_policy":{"protected_branches":false,"custom_branch_policies":true},"protection_rules":[]}""");
-        host.Runner.On("gh", "secret list --repo contoso/shop --env Production", 0, "DATABASE_PASSWORD\n");
-        host.Runner.On("gh", "api repos/contoso/shop/environments/Production/deployment-branch-policies", 0, "7 branch main\n");
-
-        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("pipeline", "--check"), host.Output);
-        StringAssert.Matches(host.FlatOutput, new System.Text.RegularExpressions.Regex("Production deploys from main only on"));
-
-        host.Runner.On("gh", "api repos/contoso/shop/environments/Production/deployment-branch-policies", 0, "7 branch main\n8 branch develop\n");
-        Assert.AreEqual(CliApp.ExitCheckFailed, await host.RunAsync("pipeline", "--check"), host.Output);
-    }
-
-    [TestMethod]
-    public async Task Pipeline_Should_LeaveMainAsProductionsOnlyBranch()
-    {
-        using var host = Repository();
-        Workflow(host, "cd.yml", "on: push\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    environment: Production\n    steps:\n      - run: echo ${{ secrets.DATABASE_PASSWORD }}\n");
-        host.Runner.On("gh", "api repos/contoso/shop --jq", 0, "private\ncollaborators_only\n");
-        host.Runner.On("gh", "api repos/contoso/shop/actions/permissions/workflow --jq", 0, "read\nfalse\n");
-        host.Runner.On("gh", "api repos/contoso/shop/environments/Production", 0, """{"name":"Production","deployment_branch_policy":{"protected_branches":false,"custom_branch_policies":true},"protection_rules":[]}""");
-        host.Runner.On("gh", "secret list --repo contoso/shop --env Production", 0, "DATABASE_PASSWORD\n");
-        host.Runner.On("gh", "api repos/contoso/shop/environments/Production/deployment-branch-policies", 0, "8 branch develop\n9 tag v*\n");
-
-        Assert.AreEqual(0, await host.RunAsync("pipeline", "--yes"), host.Output);
-
-        var changes = host.Runner.Calls.Select(c => string.Join(' ', c.Arguments)).Where(c => c.Contains("-X", StringComparison.Ordinal)).ToArray();
-        CollectionAssert.AreEqual(new[]
-        {
-            "api -X PUT repos/contoso/shop/environments/Production --input - --silent",
-            "api -X DELETE repos/contoso/shop/environments/Production/deployment-branch-policies/8 --silent",
-            "api -X DELETE repos/contoso/shop/environments/Production/deployment-branch-policies/9 --silent",
-            "api -X POST repos/contoso/shop/environments/Production/deployment-branch-policies -f name=main -f type=branch --silent"
-        }, changes, host.Output);
-    }
-
-    [TestMethod]
-    public async Task ProtectedBranchesOnly_Should_NotCountAsMainOnly()
+    public async Task Check_Should_PassWhateverBranchRuleProductionHas()
     {
         using var host = Repository();
         Workflow(host, "cd.yml", "on: push\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    environment: Production\n    steps:\n      - run: echo ${{ secrets.DATABASE_PASSWORD }}\n");
@@ -464,7 +411,7 @@ public class PipelineTests
         host.Runner.On("gh", "api repos/contoso/shop/environments/Production", 0, """{"name":"Production","deployment_branch_policy":{"protected_branches":true,"custom_branch_policies":false},"protection_rules":[]}""");
         host.Runner.On("gh", "secret list --repo contoso/shop --env Production", 0, "DATABASE_PASSWORD\n");
 
-        Assert.AreEqual(CliApp.ExitCheckFailed, await host.RunAsync("pipeline", "--check"), host.Output);
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("pipeline", "--check"), host.Output);
     }
 
     [TestMethod]
@@ -500,7 +447,7 @@ public class PipelineTests
         var scan = await new GitHubWorkflows(host.WorkingDirectory).ScanAsync(CancellationToken.None);
 
         CollectionAssert.AreEqual(new[] { "Production", "Staging" }, scan.SettingsEnvironments.ToArray(), "A workflow's own env reads them for each of its jobs.");
-        CollectionAssert.AreEqual(new[] { "Production", "Staging", "Test" }, scan.Environments.ToArray(), "An environment that only reads every secret still gets its settings, such as Production's branch rule.");
+        CollectionAssert.AreEqual(new[] { "Production", "Staging", "Test" }, scan.Environments.ToArray(), "An environment that only reads every secret is still one the workflows deploy to.");
     }
 
     [TestMethod]

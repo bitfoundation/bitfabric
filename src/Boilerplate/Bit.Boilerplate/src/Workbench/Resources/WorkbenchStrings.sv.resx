@@ -5236,10 +5236,10 @@
         <value>Räkna återbetalningar i butikens egen tidszon</value>
     </data>
     <data name="SampleFixStepMerge" xml:space="preserve">
-        <value>Slå ihop, vilket uppdaterar Produktion</value>
+        <value>Slå ihop och publicera en ny version</value>
     </data>
     <data name="SampleFixAskMerge" xml:space="preserve">
-        <value>Slå ihop med main? Det uppdaterar Produktion.</value>
+        <value>Slå ihop med main och publicera en ny version? Det uppdaterar Produktion.</value>
     </data>
     <data name="SampleFixNoteDone" xml:space="preserve">
         <value>Produktion kör fixen. Testet hindrar felet från att komma tillbaka.</value>
@@ -5257,7 +5257,7 @@
         <value>Finns i Test nu. Prova en återbetalning efter midnatt.</value>
     </data>
     <data name="SampleFixFeed3" xml:space="preserve">
-        <value>Sammanslaget. Produktion är uppdaterad.</value>
+        <value>Sammanslaget och publicerat. Produktion är uppdaterad.</value>
     </data>
     <data name="HomeWhyProgressTitle" xml:space="preserve">
         <value>Följ långa uppgifter, svara med ett klick</value>
@@ -5487,10 +5487,10 @@
         <value>Live</value>
     </data>
     <data name="DeployLiveFrom" xml:space="preserve">
-        <value>Huvudversionen</value>
+        <value>En version du publicerar från main</value>
     </data>
     <data name="DeployLiveWhen" xml:space="preserve">
-        <value>Varje gång en ändring godkänns</value>
+        <value>Varje gång du publicerar en ny</value>
     </data>
     <data name="DeployServerTitle" xml:space="preserve">
         <value>Inget avbrott: den nya versionen startar bredvid den gamla</value>

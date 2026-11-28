@@ -1,13 +1,13 @@
 name: Boilerplate Production CD
 
+# Production publishes a version, not a branch: merging into `main` deploys nothing. Once a pull request has raised
+# <Version> in src/Directory.Build.props, push the tag of that version on main's commit (`git tag v1.2.3 && git push
+# origin v1.2.3`) and this deploys it. Run it by hand on an older tag to roll back (`gh workflow run cd-production.yml
+# --ref v1.2.2`).
 on:
+  push:
+    tags: [ "v*" ]
   workflow_dispatch:
-  # The deploy skill uncomments this once the first deployment to Production has worked. Until then this runs only by hand,
-  # so a project with nowhere to deploy to yet spends no Actions minutes on it. Uncomment all of it: `paths` without
-  # `branches` would run this on every branch. This file is in its own `paths`, so the merge that turns it on deploys.
-  # push:
-  #   branches: [ "main" ]
-  #   paths: [ ".github/workflows/cd-production.yml", "src/Shared/**", "src/Server/**", "src/Client/**", "src/LandingPage/**", "src/Directory.Build.props", "src/Directory.Packages.props" ]
 
 # `environment:` gates approval but does NOT serialize runs, so without this two pushes in quick
 # succession can finish out of order and leave the OLDER commit deployed. Queue instead of cancelling:
@@ -17,8 +17,39 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check_version_tag:
+    name: check the version tag
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+
+      - name: Checkout source code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The whole history, so main is there to check that this commit is on it.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Refuse anything but the tag of this commit's version, on main
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          version="$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/Directory.Build.props | head -n 1)"
+          if [ "$REF_TYPE" != tag ] || [ "$REF_NAME" != "v$version" ]; then
+            echo "::error::Production deploys the tag v$version, the version in src/Directory.Build.props, and this run is on $REF_TYPE $REF_NAME."
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::$REF_NAME points to $GITHUB_SHA, which isn't on main. Tag a commit of main."
+            exit 1
+          fi
+
   build_and_deploy_prod:
     name: build and deploy to production
+    needs: check_version_tag
     permissions:
       contents: read
       id-token: write

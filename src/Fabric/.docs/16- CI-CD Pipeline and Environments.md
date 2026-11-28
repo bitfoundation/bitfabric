@@ -26,32 +26,32 @@ runs in: `Development`, `Test`, `Staging` or `Production`.
 | --- | --- | --- |
 | `ci.yml` | before every deployment, called by `cd-template.yml`; by hand only when truly needed | checks the formatting, builds the whole solution with the code style enforced, checks the api's compatibility and runs every test |
 | `cd-test.yml` | by hand, on any branch | deploys that branch to the Test environment |
-| `cd-production.yml` | by hand, and once its `push` trigger is on, every push to `main` that changes the app | deploys the Production environment |
+| `cd-production.yml` | the tag `v<Version>` pushed on a commit of `main`; by hand on such a tag to roll back | deploys that version to the Production environment |
 | `cd-template.yml` | called by the two above | the jobs both deployments share, with `ENV_NAME` naming the environment |
 
-`main` is the project's only long-lived branch. Every change, a feature or a hotfix, is made on a branch of its own off
-`main`, deployed to Test by hand to try it there (`gh workflow run cd-test.yml --ref <branch>`), and merged into `main`
-through a pull request, which updates Production. Test runs whichever branch was deployed to it last. When that branch
-has migrations the one deployed next doesn't, the deployment undoes them with the image that was running, the way it
-does for an older commit (`Infrastructure/Data/DeploymentMigrations.cs` in the api).
+`main` is the project's only long-lived branch, where finished work comes together. Every change, a feature or a
+hotfix, is made on a branch of its own off `main`, deployed to Test by hand to try it there (`gh workflow run cd-test.yml
+--ref <branch>`), and merged into `main` through a pull request, which deploys nothing. Test runs whichever branch was
+deployed to it last. When that branch has migrations the one deployed next doesn't, the deployment undoes them with the
+image that was running, the way it does for an older commit (`Infrastructure/Data/DeploymentMigrations.cs` in the api).
 
-A new project's Production CD runs only by hand, so the merges made before there is anywhere to deploy to spend none of
-the plan's Actions minutes, and leave no run waiting for a runner that doesn't exist yet. Its `push` block is commented
-out, and the **deploy** skill uncomments it once the first deployment to Production has worked. A project that was
-already deploying keeps its `push` block when it takes this from a newer template, or its merges stop deploying.
+Production deploys a version. Once a pull request has raised `<Version>` in `src/Directory.Build.props` and run
+`bit api release`, and it is merged, push the tag of that version on `main`'s commit:
 
-From then on, merging a pull request into `main` updates Production. Only a change under
-`src/Shared`, `src/Server`, `src/Client` or `src/LandingPage`, or to `src/Directory.Build.props`, `src/Directory.Packages.props` or that CD's own workflow file, deploys:
-one to the docs, the tests or the agent files doesn't spend the plan's Actions minutes on a deployment. The runs of one
-workflow queue up instead of overlapping, and one that has started is never cancelled halfway. Each CD runs `ci.yml`
-first, alongside the server's build, and deploys or publishes nothing until it passes.
+```bash
+git tag v1.2.3 && git push origin v1.2.3
+```
+
+`cd-production.yml` refuses any tag other than `v` and the version its commit holds, and a commit that isn't on `main`.
+To roll back, run it by hand on an older tag (`gh workflow run cd-production.yml --ref v1.2.2`). The runs of one
+workflow queue up instead of overlapping, and one that has started is never cancelled halfway. Each CD runs `ci.yml` first, alongside the server's build, and deploys or
+publishes nothing until it passes.
 
 ## CI runs in CD
 
-Actions minutes are limited, so CI never runs on its own, only on GitHub as part of each CD: a pull request starts no
-workflow, and a push starts one only through the Production CD, when it reaches `main` and changes the app. Before
-opening a pull request, and after each round of changes, run the formatting check CI runs, from the project's root, and
-the tests that cover the change:
+Actions minutes are limited, so CI never runs on its own, only on GitHub as part of each CD: a pull request or a merge
+starts no workflow, and only a version tag starts one by itself. Before opening a pull request, and after each round of
+changes, run the formatting check CI runs, from the project's root, and the tests that cover the change:
 
 ```bash
 dotnet format whitespace --folder . --verify-no-changes

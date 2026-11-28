@@ -5236,10 +5236,10 @@
         <value>Contar los reembolsos en la zona horaria de la tienda</value>
     </data>
     <data name="SampleFixStepMerge" xml:space="preserve">
-        <value>Fusionarlo, lo que actualiza Producción</value>
+        <value>Fusionarlo y publicar una nueva versión</value>
     </data>
     <data name="SampleFixAskMerge" xml:space="preserve">
-        <value>¿Lo fusiono en main? Eso actualiza Producción.</value>
+        <value>¿Lo fusiono en main y publico una nueva versión? Eso actualiza Producción.</value>
     </data>
     <data name="SampleFixNoteDone" xml:space="preserve">
         <value>Producción ya tiene el arreglo. La prueba impide que el error vuelva.</value>
@@ -5257,7 +5257,7 @@
         <value>Ya está en Test. Prueba un reembolso después de medianoche.</value>
     </data>
     <data name="SampleFixFeed3" xml:space="preserve">
-        <value>Fusionado. Producción está actualizada.</value>
+        <value>Fusionado y publicado. Producción está actualizada.</value>
     </data>
     <data name="HomeWhyProgressTitle" xml:space="preserve">
         <value>Sigue las tareas largas y responde con un clic</value>
@@ -5487,10 +5487,10 @@
         <value>En vivo</value>
     </data>
     <data name="DeployLiveFrom" xml:space="preserve">
-        <value>La versión principal</value>
+        <value>Una versión que publicas desde main</value>
     </data>
     <data name="DeployLiveWhen" xml:space="preserve">
-        <value>Cada vez que se acepta un cambio</value>
+        <value>Cada vez que publicas una nueva</value>
     </data>
     <data name="DeployServerTitle" xml:space="preserve">
         <value>Sin cortes: la nueva versión arranca junto a la anterior</value>

@@ -5236,10 +5236,10 @@
         <value>Terugbetalingen tellen in de tijdzone van de winkel</value>
     </data>
     <data name="SampleFixStepMerge" xml:space="preserve">
-        <value>Samenvoegen, waarmee Productie wordt bijgewerkt</value>
+        <value>Samenvoegen en een nieuwe versie publiceren</value>
     </data>
     <data name="SampleFixAskMerge" xml:space="preserve">
-        <value>Samenvoegen in main? Dat werkt Productie bij.</value>
+        <value>Samenvoegen in main en een nieuwe versie publiceren? Dat werkt Productie bij.</value>
     </data>
     <data name="SampleFixNoteDone" xml:space="preserve">
         <value>Productie draait met de oplossing. De test zorgt dat de bug niet terugkomt.</value>
@@ -5257,7 +5257,7 @@
         <value>Staat nu op Test. Probeer een terugbetaling na middernacht.</value>
     </data>
     <data name="SampleFixFeed3" xml:space="preserve">
-        <value>Samengevoegd. Productie is bijgewerkt.</value>
+        <value>Samengevoegd en gepubliceerd. Productie is bijgewerkt.</value>
     </data>
     <data name="HomeWhyProgressTitle" xml:space="preserve">
         <value>Volg lange taken, antwoord met één klik</value>
@@ -5487,10 +5487,10 @@
         <value>Live</value>
     </data>
     <data name="DeployLiveFrom" xml:space="preserve">
-        <value>De hoofdversie</value>
+        <value>Een versie die je vanuit main publiceert</value>
     </data>
     <data name="DeployLiveWhen" xml:space="preserve">
-        <value>Elke keer dat een wijziging wordt aangenomen</value>
+        <value>Elke keer dat je een nieuwe publiceert</value>
     </data>
     <data name="DeployServerTitle" xml:space="preserve">
         <value>Geen onderbreking: de nieuwe versie start naast de oude</value>
