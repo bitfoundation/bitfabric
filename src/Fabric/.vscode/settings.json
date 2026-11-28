@@ -22,6 +22,7 @@
         "aspire": true,
         "npm": true,
         "npx playwright": true,
+        "timeout": true,
         "git status": true,
         "git diff": true,
         "git log": true,

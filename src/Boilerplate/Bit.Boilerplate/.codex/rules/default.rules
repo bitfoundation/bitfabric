@@ -8,6 +8,7 @@ prefix_rule(pattern = ["npm"], decision = "allow")
 prefix_rule(pattern = ["npx", "playwright"], decision = "allow")
 prefix_rule(pattern = ["podman"], decision = "allow")
 prefix_rule(pattern = ["docker"], decision = "allow")
+prefix_rule(pattern = ["timeout"], decision = "allow")
 
 prefix_rule(pattern = ["git", "push", ["--force", "-f"]], decision = "prompt")
 prefix_rule(pattern = ["git", "reset", "--hard"], decision = "prompt")

@@ -9,6 +9,7 @@
             "run_shell_command(aspire)",
             "run_shell_command(npm)",
             "run_shell_command(npx playwright)",
+            "run_shell_command(timeout)",
             "run_shell_command(git status)",
             "run_shell_command(git diff)",
             "run_shell_command(git log)",
