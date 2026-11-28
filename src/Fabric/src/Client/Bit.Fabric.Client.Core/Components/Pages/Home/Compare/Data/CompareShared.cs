@@ -83,7 +83,7 @@ public static class CompareShared
     /// <summary>Whether bit Fabric is free: its plans, from <see cref="AppPricing"/>'s numbers, as /pricing and llms.txt say them.</summary>
     public static CompareQuestion Free(IStringLocalizer<AppStrings> l)
         => new(l[nameof(AppStrings.CompareQuestionFree)],
-               l[nameof(AppStrings.CompareAnswerFree), AppPricing.TrialDays, AppPricing.Euros(AppPricing.TeamMonthly), AppPricing.TeamProjects, AppPricing.Euros(AppPricing.CompanyMonthly)], []);
+               l[nameof(AppStrings.CompareAnswerFree), AppPricing.TrialDays, AppPricing.Euros(AppPricing.ProMonthly), AppPricing.ProProjects, AppPricing.Euros(AppPricing.ScaleMonthly)], []);
 
     public static CompareQuestion Hosting(IStringLocalizer<AppStrings> l)
         => new(l[nameof(AppStrings.CompareQuestionHosting)], l[nameof(AppStrings.CompareAnswerHosting)], []);

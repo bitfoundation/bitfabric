@@ -10752,56 +10752,56 @@
   <data name="PricingRecommended" xml:space="preserve">
     <value>پیشنهاد ما</value>
   </data>
-  <data name="PricingPlanFreeName" xml:space="preserve">
-    <value>رایگان</value>
+  <data name="PricingPlanCoreName" xml:space="preserve">
+    <value>Core</value>
   </data>
-  <data name="PricingPlanFreeAudience" xml:space="preserve">
+  <data name="PricingPlanCoreAudience" xml:space="preserve">
     <value>پروژه اول شما</value>
   </data>
-  <data name="PricingPlanFreeOne" xml:space="preserve">
+  <data name="PricingPlanCoreOne" xml:space="preserve">
     <value>یک پروژه، برای خودتان یا شرکتتان</value>
   </data>
-  <data name="PricingPlanFreeTrial" xml:space="preserve">
+  <data name="PricingPlanCoreTrial" xml:space="preserve">
     <value>یک ماه monitoring و اسکن برای امتحان، از روزی که خودتان بخواهید</value>
   </data>
-  <data name="PricingPlanTeamName" xml:space="preserve">
-    <value>Team</value>
+  <data name="PricingPlanProName" xml:space="preserve">
+    <value>Pro</value>
   </data>
-  <data name="PricingPlanTeamAudience" xml:space="preserve">
+  <data name="PricingPlanProAudience" xml:space="preserve">
     <value>تا {0} پروژه، تا وقتی درآمد ناخالص به‌علاوه‌ی سرمایه‌ی جذب‌شده در ۱۲ ماه گذشته، زیر ۱ میلیون یورو است</value>
   </data>
-  <data name="PricingPlanTeamEverything" xml:space="preserve">
-    <value>هر آنچه در Free هست، برای هر پروژه</value>
+  <data name="PricingPlanProEverything" xml:space="preserve">
+    <value>هر آنچه در Core هست، برای هر پروژه</value>
   </data>
-  <data name="PricingPlanTeamUpgrades" xml:space="preserve">
+  <data name="PricingPlanCoreUpgrades" xml:space="preserve">
     <value>همه به‌روزرسانی‌ها، که AI خودتان اعمالشان می‌کند</value>
   </data>
-  <data name="PricingPlanTeamSkills" xml:space="preserve">
+  <data name="PricingPlanCoreSkills" xml:space="preserve">
     <value>skillها و کتابخانه‌هایی که برای ادامه ساخت لازم دارید</value>
   </data>
-  <data name="PricingPlanTeamWatched" xml:space="preserve">
+  <data name="PricingPlanProWatched" xml:space="preserve">
     <value>Health check، هشدار با push، ایمیل و SMS، و صفحه وضعیت (status page)</value>
   </data>
-  <data name="PricingPlanTeamMetrics" xml:space="preserve">
+  <data name="PricingPlanProMetrics" xml:space="preserve">
     <value>داشبورد زنده شاخص‌های کسب‌وکارتان</value>
   </data>
-  <data name="PricingPlanTeamScans" xml:space="preserve">
+  <data name="PricingPlanProScans" xml:space="preserve">
     <value>اسکن امنیت، سرعت، SEO و دسترس‌پذیری</value>
   </data>
   <data name="PricingPlanAllowance" xml:space="preserve">
     <value>ماهی {0} SMS هشدار و {1} GB telemetry</value>
   </data>
-  <data name="PricingPlanCompanyName" xml:space="preserve">
-    <value>Company</value>
+  <data name="PricingPlanScaleName" xml:space="preserve">
+    <value>Scale</value>
   </data>
-  <data name="PricingPlanCompanyAudience" xml:space="preserve">
+  <data name="PricingPlanScaleAudience" xml:space="preserve">
     <value>همه پروژه‌ها، یا وقتی درآمد ناخالص به‌علاوه‌ی سرمایه‌ی جذب‌شده در ۱۲ ماه گذشته، به ۱ میلیون یورو می‌رسد</value>
   </data>
-  <data name="PricingPlanCompanyNoLimit" xml:space="preserve">
+  <data name="PricingPlanScaleNoLimit" xml:space="preserve">
     <value>بدون محدودیت تعداد پروژه</value>
   </data>
-  <data name="PricingPlanCompanyEverything" xml:space="preserve">
-    <value>همه امکانات پلن Team</value>
+  <data name="PricingPlanScaleEverything" xml:space="preserve">
+    <value>همه امکانات پلن Pro</value>
   </data>
   <data name="PricingPlansMore" xml:space="preserve">
     <value>بیشتر لازم دارید؟ هر GB telemetry اضافه ماهی {0}، و هر {2} SMS هشدار اضافه {1}. قیمت هر GB همه‌چیز نیست: telemetry اینجا هوشمند است و فقط چیزهای مهم را نگه می‌دارد، تا هر مدت که خودتان بخواهید، در حالی که بسیاری از ابزارها همه‌چیز را، حتی داده‌های بی‌ارزش، نگه می‌دارند یا سهمی تصادفی از آن را.</value>
@@ -10828,13 +10828,13 @@
     <value>دو هم‌بنیان‌گذار روی اولین محصولشان</value>
   </data>
   <data name="PricingExampleFoundersText" xml:space="preserve">
-    <value>پروژه اولشان رایگان است. Team وقتی اپ زنده‌شان باید زیر نظر باشد، با جا برای دو پروژه دیگر.</value>
+    <value>پروژه اولشان رایگان است. Pro وقتی اپ زنده‌شان باید زیر نظر باشد، با جا برای دو پروژه دیگر.</value>
   </data>
   <data name="PricingExampleCompanyTitle" xml:space="preserve">
     <value>شرکتی با سرمایه و پنج محصول</value>
   </data>
   <data name="PricingExampleCompanyText" xml:space="preserve">
-    <value>پلن Company، بدون محدودیت تعداد پروژه.</value>
+    <value>پلن Scale، بدون محدودیت تعداد پروژه.</value>
   </data>
   <data name="PricingExampleOpenTitle" xml:space="preserve">
     <value>یک پروژه متن‌باز یا یک خیریه</value>
@@ -10963,10 +10963,10 @@
     <value>یک اپ، همان‌طور که bit Fabric با یک دستور می‌سازدش: وب‌سایتش، اپ‌های Android، iOS، Windows و macOS آن و سرورش، با همه محیط‌ها و همه مشتری‌هایی که به آن‌ها سرویس می‌دهد. محصول دوم یعنی پروژه دوم.</value>
   </data>
   <data name="PricingQuestionWhichPlan" xml:space="preserve">
-    <value>Team یا Company: کدام برای من است؟</value>
+    <value>Pro یا Scale: کدام برای من است؟</value>
   </data>
   <data name="PricingAnswerWhichPlan" xml:space="preserve">
-    <value>Team، تا وقتی حداکثر {0} پروژه دارید و درآمد ناخالص (گردش مالی، نه سود) به‌علاوه‌ی سرمایه‌ی جذب‌شده در ۱۲ ماه گذشته، زیر ۱ میلیون یورو است؛ همه شرکت‌هایی که زیر کنترل مشترک هستند با هم حساب می‌شوند، و در سال اول، تخمین صادقانهٔ خودتان ملاک است. Company، وقتی پروژه بیشتری می‌خواهید یا این رقم به ۱ میلیون یورو می‌رسد. تصمیمش با خودتان است: ما هیچ‌وقت کد یا حساب‌های مالی شما را نمی‌بینیم.</value>
+    <value>Pro، تا وقتی حداکثر {0} پروژه دارید و درآمد ناخالص (گردش مالی، نه سود) به‌علاوه‌ی سرمایه‌ی جذب‌شده در ۱۲ ماه گذشته، زیر ۱ میلیون یورو است؛ همه شرکت‌هایی که زیر کنترل مشترک هستند با هم حساب می‌شوند، و در سال اول، تخمین صادقانهٔ خودتان ملاک است. Scale، وقتی پروژه بیشتری می‌خواهید یا این رقم به ۱ میلیون یورو می‌رسد. تصمیمش با خودتان است: ما هیچ‌وقت کد یا حساب‌های مالی شما را نمی‌بینیم.</value>
   </data>
   <data name="PricingQuestionFirstProject" xml:space="preserve">
     <value>پروژه اول رایگان چه چیزهایی دارد؟</value>
