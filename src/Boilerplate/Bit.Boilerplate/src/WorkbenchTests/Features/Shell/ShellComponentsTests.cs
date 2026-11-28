@@ -28,7 +28,7 @@ public class ShellComponentsTests
     }
 
     [TestMethod]
-    [DataRow("bortable", "pos-dashboard")]
+    [DataRow("sortable", "pos-dashboard")]
     [DataRow("MAP", "buildings")]
     [DataRow("BitFullCalendar", "shifts")]
     [DataRow("Theme and", "theme")]

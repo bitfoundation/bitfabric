@@ -54,7 +54,7 @@
     }
 }
 
-// Bortable renders the grid and its items, so these rules reach them through ::deep.
+// BitSortable renders the grid and its items, so these rules reach them through ::deep.
 ::deep {
     .dashboard-grid {
         gap: 1rem;

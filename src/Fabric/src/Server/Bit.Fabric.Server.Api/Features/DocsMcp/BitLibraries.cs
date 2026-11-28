@@ -30,7 +30,6 @@ public static class BitLibraries
         new("Borm", "a schema-driven form"),
         new("Bcrdt", "real-time collaboration"),
         new("Bonboarding", "a product tour"),
-        new("Bortable", "a sortable list"),
         new("Blex", "state management"),
         new("Bsqlite", "an EF Core database in the browser"),
         new("Belemetry", "telemetry"),
