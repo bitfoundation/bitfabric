@@ -9022,13 +9022,13 @@
     <value>پلن‌های bit Fabric: پروژه اول رایگان، و آنچه به دیگران می‌پردازید</value>
   </data>
   <data name="PricingPageDescription" xml:space="preserve">
-    <value>پروژه اول رایگان، ماهی ۱۰ یورو تا ۳ پروژه با monitoring و اسکن‌ها، ماهی ۸۰ یورو برای همه پروژه‌ها. در دوره beta کسی پولی نمی‌پردازد و bit Fabric هیچ AI credit نمی‌فروشد. آنچه به دیگران می‌پردازید هم نوشته شده است.</value>
+    <value>پروژه اول رایگان، ماهی ۱۰ یورو تا ۳ پروژه با monitoring و اسکن‌ها، ماهی ۸۰ یورو برای همه پروژه‌ها. هر پروژه جدید با یک دوره آزمایشی شروع می‌شود و bit Fabric هیچ AI credit نمی‌فروشد. آنچه به دیگران می‌پردازید هم نوشته شده است.</value>
   </data>
   <data name="PricingTitle" xml:space="preserve">
     <value>پروژه اولتان رایگان است. زیر نظر داشتنش از ماهی ۱۰ یورو.</value>
   </data>
   <data name="PricingLead" xml:space="preserve">
-    <value>در دوره beta کسی پولی نمی‌پردازد. پس از آن، لایسنس پروژه اولتان رایگان می‌ماند و یک ماه monitoring را هم هر وقت آماده بودید امتحان می‌کنید. ماهی ۱۰ یورو تا ۳ پروژه را با monitoring و اسکن‌ها پوشش می‌دهد و ماهی ۸۰ یورو همه پروژه‌ها را. هزینه AI، سرور و دامنه را هم مستقیم به شرکت‌هایی که خودتان انتخاب می‌کنید می‌پردازید.</value>
+    <value>لایسنس پروژه اولتان رایگان است و یک ماه monitoring را هم هر وقت آماده بودید امتحان می‌کنید. ماهی ۱۰ یورو تا ۳ پروژه را با monitoring و اسکن‌ها پوشش می‌دهد و ماهی ۸۰ یورو همه پروژه‌ها را. هزینه AI، سرور و دامنه را هم مستقیم به شرکت‌هایی که خودتان انتخاب می‌کنید می‌پردازید.</value>
   </data>
   <data name="PricingNoCreditsTitle" xml:space="preserve">
     <value>بدون AI Credit</value>
@@ -9081,17 +9081,11 @@
   <data name="PricingQuestionsTitle" xml:space="preserve">
     <value>پرسش‌هایی دربارهٔ قیمت</value>
   </data>
-  <data name="PricingQuestionBetaEnds" xml:space="preserve">
-    <value>وقتی beta تمام شود چه می‌شود؟</value>
-  </data>
-  <data name="PricingAnswerBetaEnds" xml:space="preserve">
-    <value>این پلن‌ها شروع می‌شوند و پیش از اعمال، در همین صفحه اعلام می‌شوند. در هر حال، اپی که ساخته‌اید مال شما می‌ماند و به کارش ادامه می‌دهد.</value>
-  </data>
   <data name="PricingQuestionFree" xml:space="preserve">
     <value>واقعاً رایگان است؟</value>
   </data>
   <data name="PricingAnswerFree" xml:space="preserve">
-    <value>سهم خود bit Fabric در دوره beta هزینه‌ای ندارد و پس از آن هم لایسنس پروژه اولتان رایگان می‌ماند. اما کل کار رایگان نیست: پلن AI، سرور، دامنه و app storeها (اگر اپ را آنجا منتشر کنید) هزینه دارند و آن را به شرکت‌هایی که خودتان انتخاب می‌کنید می‌پردازید.</value>
+    <value>لایسنس پروژه اولتان رایگان است و یک ماه monitoring و اسکن‌هایش هم همین‌طور. اما کل کار رایگان نیست: پلن AI، سرور، دامنه و app storeها (اگر اپ را آنجا منتشر کنید) هزینه دارند و آن را به شرکت‌هایی که خودتان انتخاب می‌کنید می‌پردازید.</value>
   </data>
   <data name="PricingQuestionAccount" xml:space="preserve">
     <value>حساب کاربری لازم دارم؟</value>
@@ -9424,7 +9418,7 @@
     <value>هزینهٔ bit Fabric</value>
   </data>
   <data name="CompareCostText" xml:space="preserve">
-    <value>شروع با bit Fabric در دورهٔ beta رایگان است. اجرای اپ شما یک سرور Linux از حدود ماهی €4 و یک دامنه هزینه دارد، و پلن AI که همین حالا دارید هم رویش می‌آید، از ماهی $10. از ما هیچ Credit در کار نیست.</value>
+    <value>لایسنس پروژه اولتان رایگان است؛ ماهی €10 تا سه پروژه را با monitoring و اسکن‌ها پوشش می‌دهد، و ماهی €80 همه پروژه‌ها را. اجرای اپ شما یک سرور Linux از حدود ماهی €4 و یک دامنه هزینه دارد، و پلن AI که همین حالا دارید هم رویش می‌آید، از ماهی $10. از ما هیچ Credit در کار نیست.</value>
   </data>
   <data name="CompareCostLink" xml:space="preserve">
     <value>همهٔ هزینه‌ها، به‌تفصیل</value>
@@ -9493,7 +9487,7 @@
     <value>وب، Android، iOS، Windows و macOS، از یک codebase</value>
   </data>
   <data name="CompareOursCost" xml:space="preserve">
-    <value>شروع در دورهٔ beta رایگان است. سرور شما از حدود ماهی €4، و پلن AI شما از ماهی $10؛ بدون Credit از ما</value>
+    <value>پروژه اولتان رایگان؛ ماهی €10 تا سه پروژه، و ماهی €80 برای همه پروژه‌ها. سرور شما از حدود ماهی €4، و پلن AI شما از ماهی $10؛ بدون Credit از ما</value>
   </data>
   <data name="CompareOursAi" xml:space="preserve">
     <value>به انتخاب خودتان: Copilot، Codex، Claude، Gemini، Antigravity یا Cursor، یا مدلی روی کامپیوتر خودتان. خود bit Fabric هرگز promptهای شما را نمی‌بیند</value>
@@ -9508,7 +9502,7 @@
     <value>چیزی برای جابه‌جا کردن نیست: همه چیز از همان اول در حساب‌های خودتان است. اگر bit Fabric متوقف شود، اپ شما بدون تغییر به کار ادامه می‌دهد</value>
   </data>
   <data name="CompareOursTerms" xml:space="preserve">
-    <value>شروع در دورهٔ beta رایگان است. آنچه بعد از آن می‌آید هنوز تصمیمش گرفته نشده، و پیش از آنکه اعمال شود در صفحهٔ قیمت‌ها می‌آید</value>
+    <value>برای هر پروژه یک لایسنس، و لایسنس پروژه اولتان رایگان. مشتری‌ای که پروژه‌ای را به او تحویل می‌دهید، با همین قواعد لایسنس خودش را می‌گیرد</value>
   </data>
   <data name="CompareOursUpdates" xml:space="preserve">
     <value>هر نسخهٔ تازه، با 500+ بهبود در ماه، به دست AI شما به پروژه می‌آید و تغییرهایی که داده‌اید می‌ماند</value>
@@ -9549,11 +9543,11 @@
   <data name="CompareAnswerWhichAi" xml:space="preserve">
     <value>همان agentی که الان استفاده می‌کنید: Copilot، Codex، Claude، Gemini، Antigravity یا Cursor، یا مدلی روی کامپیوتر خودتان که همه چیز را همان‌جا نگه می‌دارد. پروژه دستورالعمل‌ها و skillهای خودش را دارد، پس هر کدام را انتخاب کنید همان‌طور کار می‌کند. از 18 ژوئن 2026، ابزار Gemini CLI دیگر به حساب‌های شخصی Google سرویس نمی‌دهد، و Google آن‌ها را به Antigravity می‌فرستد.</value>
   </data>
-  <data name="CompareQuestionAfterBeta" xml:space="preserve">
-    <value>وقتی beta تمام شود چه می‌شود؟</value>
+  <data name="CompareQuestionFree" xml:space="preserve">
+    <value>آیا bit Fabric رایگان است؟</value>
   </data>
-  <data name="CompareAnswerAfterBeta" xml:space="preserve">
-    <value>هنوز تصمیمش گرفته نشده است. هر چه باشد، پیش از آنکه اعمال شود در صفحهٔ قیمت‌ها منتشر می‌شود. در هر حال، اپی که ساخته‌اید مال خودتان می‌ماند و به کار ادامه می‌دهد.</value>
+  <data name="CompareAnswerFree" xml:space="preserve">
+    <value>لایسنس پروژه اولتان رایگان است، و هر پروژه جدید با {0} روز آزمایشی شروع می‌شود، بدون حساب کاربری و بدون کارت. ماهی {1} تا {2} پروژه را با monitoring و اسکن‌ها پوشش می‌دهد، و ماهی {3} همه پروژه‌ها را. پلن AI، سرور و دامنه را هم به شرکت‌هایی که خودتان انتخاب می‌کنید می‌پردازید. هر چقدر هم بپردازید، اپی که ساخته‌اید مال خودتان می‌ماند و به کار ادامه می‌دهد.</value>
   </data>
   <data name="CompareQuestionHosting" xml:space="preserve">
     <value>آیا bit Fabric اپ من را میزبانی می‌کند؟</value>
@@ -10174,7 +10168,7 @@
     <value>هزینه‌اش</value>
   </data>
   <data name="ForCostFabricText" xml:space="preserve">
-    <value>شروع در دورهٔ beta رایگان است و bit Fabric هیچ Credit برای AI نمی‌فروشد.</value>
+    <value>پروژه اولتان رایگان است، ماهی €10 تا سه پروژه را پوشش می‌دهد و ماهی €80 همه پروژه‌ها را، و bit Fabric هیچ Credit برای AI نمی‌فروشد.</value>
   </data>
   <data name="ForCostServerTitle" xml:space="preserve">
     <value>سرور شما</value>
@@ -10744,7 +10738,7 @@
     <value>بله. انتخاب‌گر مدل VS Code هر وقت بخواهید بین آن‌ها جابه‌جا می‌شود و skillهای پروژه با هر کدام یکسان کار می‌کنند.</value>
   </data>
   <data name="PricingPlansNote" xml:space="preserve">
-    <value>در دوره beta کسی پولی نمی‌پردازد و این پلن‌ها پس از پایان آن شروع می‌شوند. هر پروژه جدید با {0} روز آزمایشی لایسنسش شروع می‌شود، بدون حساب کاربری و بدون کارت. هر پروژه یک اپ است: وب‌سایتش، اپ‌هایش برای همه پلتفرم‌ها و سرورش. قیمت‌ها به یورو و بدون VAT هستند.</value>
+    <value>هر پروژه جدید با {0} روز آزمایشی لایسنسش شروع می‌شود، بدون حساب کاربری و بدون کارت. هر پروژه یک اپ است: وب‌سایتش، اپ‌هایش برای همه پلتفرم‌ها و سرورش. قیمت‌ها به یورو و بدون VAT هستند.</value>
   </data>
   <data name="PricingPerMonth" xml:space="preserve">
     <value>در ماه</value>
@@ -11170,7 +11164,7 @@
     <value>بابت چه چیزهایی پول می‌دهم؟</value>
   </data>
   <data name="CostAnswerPay" xml:space="preserve">
-    <value>پلن AI شما، مستقیم از سازنده‌اش؛ یک سرور، مستقیم از یک میزبان، از حدود ماهی €4؛ و یک دامنه. شروع کار با bit Fabric در دورهٔ beta رایگان است. صفحهٔ قیمت‌ها همهٔ هزینه‌ها را نوشته است.</value>
+    <value>پلن AI شما، مستقیم از سازنده‌اش؛ یک سرور، مستقیم از یک میزبان، از حدود ماهی €4؛ و یک دامنه. لایسنس bit Fabric برای پروژه اولتان رایگان است، و برای پروژه‌های بیشتر ماهی €10 یا €80. صفحهٔ قیمت‌ها همهٔ هزینه‌ها را نوشته است.</value>
   </data>
   <data name="CostSourcesIntro" xml:space="preserve">
     <value>صفحه‌های خودِ Anthropic، هر کدام خوانده‌شده در {0}. شماره‌های این صفحه به این‌جا می‌رسند.</value>

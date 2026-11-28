@@ -33,7 +33,7 @@ public partial class HomePageSeoTests
         var llms = await response.Content.ReadAsStringAsync(TestContext.CancellationToken);
 
         Assert.StartsWith("# bit Fabric\n", llms, "It names the product the way the product names itself.");
-        foreach (var word in new[] { "Bit.Fabric", "{{", "PLACEHOLDER", ".NET", "C#", "Blazor", "run a command", "laptop", "referral" })
+        foreach (var word in new[] { "Bit.Fabric", "{{", "PLACEHOLDER", ".NET", "C#", "Blazor", "run a command", "laptop", "referral", "beta", "nobody pays" })
         {
             Assert.DoesNotContain(word, llms, $"llms.txt says nothing of \"{word}\".");
         }

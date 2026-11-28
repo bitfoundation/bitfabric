@@ -16,19 +16,18 @@ public sealed record AppPricingCostLine(string Kind, string Label, string? Build
 /// <summary>
 /// What <c>/pricing</c> says (bitfabric-internal/specs/home-page.md; bitfabric-internal/specs/product.md, Business model), written once:
 /// <see cref="PricingPage"/> renders it, and <c>/pricing.md</c> writes the same as Markdown for AI agents (See
-/// <see cref="Markdown"/>), so the two can't say different things. The plans are a draft: a person's or a company's first
-/// project free, with a month's trial of monitoring; €10 a month for up to three projects; €80 for every project; open source
-/// projects and charities free. They're on the page in every environment, Production included, which launches no
-/// marketing; nobody pays during the beta, bit CLI checks no license yet and there are no payments. Every line stays within the claims table
-/// (bitfabric-internal/.agents/product-marketing.md): never "free" for the whole thing, no referral, nothing that suggests
-/// building takes months or that the visitor needs to buy a computer.
+/// <see cref="Markdown"/>), so the two can't say different things. The plans: a person's or a company's first project free,
+/// with a month's trial of monitoring; €10 a month for up to three projects; €80 for every project; open source projects and
+/// charities free. They apply now, and every page that names a price says it the way this one does. Every line stays within
+/// the claims table (bitfabric-internal/.agents/product-marketing.md): never "free" for the whole thing, no referral, nothing
+/// that suggests building takes months or that the visitor needs to buy a computer.
 /// </summary>
 public static class AppPricing
 {
     /// <summary>The page as Markdown, which Server.Web serves.</summary>
     public const string MarkdownUrl = "/pricing.md";
 
-    // The draft plans, in euros excluding VAT (bitfabric-internal/specs/product.md, Business model). Yearly is ten months for twelve.
+    // The plans, in euros excluding VAT (bitfabric-internal/specs/product.md, Business model). Yearly is ten months for twelve.
     public const int TeamProjects = 3;
     public const decimal TeamMonthly = 10;
     public const decimal TeamYearly = 100;
@@ -178,7 +177,6 @@ public static class AppPricing
         (l[nameof(AppStrings.PricingQuestionForLife)], l[nameof(AppStrings.PricingAnswerForLife), LifetimeSeats, Euros(LifetimeTeam), Euros(LifetimeCompany)]),
         (l[nameof(AppStrings.PricingQuestionRefund)], l[nameof(AppStrings.PricingAnswerRefund), RefundDays]),
         (l[nameof(AppStrings.PricingQuestionInvoice)], l[nameof(AppStrings.PricingAnswerInvoice)]),
-        (l[nameof(AppStrings.PricingQuestionBetaEnds)], l[nameof(AppStrings.PricingAnswerBetaEnds)]),
         (l[nameof(AppStrings.PricingQuestionFree)], l[nameof(AppStrings.PricingAnswerFree)]),
         (l[nameof(AppStrings.PricingQuestionAccount)], l[nameof(AppStrings.PricingAnswerAccount)]),
         (l[nameof(AppStrings.PricingQuestionEarn)], l[nameof(AppStrings.PricingAnswerEarn)])

@@ -75,7 +75,7 @@ public static class HubComparison
             new(l[nameof(AppStrings.CompareQuestionWhichOne)], l[nameof(AppStrings.CompareAnswerWhichOne)], []),
             ReplaceAgent(l),
             WhichAi(l),
-            AfterBeta(l)
+            Free(l)
         ],
         CostSources = CompareShared.CostSources
     };

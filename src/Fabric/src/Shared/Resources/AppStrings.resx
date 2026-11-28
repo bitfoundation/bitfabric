@@ -9022,13 +9022,13 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>bit Fabric's plans: your first project free, and what you pay others</value>
   </data>
   <data name="PricingPageDescription" xml:space="preserve">
-    <value>Your first project free, €10 a month for up to 3 projects with monitoring and scans, €80 a month for every project. Nobody pays during the beta, and bit Fabric sells no AI credits. What you pay others, written out.</value>
+    <value>Your first project free, €10 a month for up to 3 projects with monitoring and scans, €80 a month for every project. Every new project starts with a trial, and bit Fabric sells no AI credits. What you pay others, written out.</value>
   </data>
   <data name="PricingTitle" xml:space="preserve">
     <value>Your first project is free. Keep it watched from €10 a month.</value>
   </data>
   <data name="PricingLead" xml:space="preserve">
-    <value>Nobody pays during the beta. After it, your first project's license stays free, with a month of monitoring to try whenever you're ready. €10 a month covers up to 3 projects with monitoring and scans, and €80 a month every project. Your AI, your server and your domain you pay to the companies you choose.</value>
+    <value>Your first project's license is free, with a month of monitoring to try whenever you're ready. €10 a month covers up to 3 projects with monitoring and scans, and €80 a month every project. Your AI, your server and your domain you pay to the companies you choose.</value>
   </data>
   <data name="PricingNoCreditsTitle" xml:space="preserve">
     <value>No AI credits</value>
@@ -9081,17 +9081,11 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="PricingQuestionsTitle" xml:space="preserve">
     <value>Questions about the price</value>
   </data>
-  <data name="PricingQuestionBetaEnds" xml:space="preserve">
-    <value>What happens when the beta ends?</value>
-  </data>
-  <data name="PricingAnswerBetaEnds" xml:space="preserve">
-    <value>These plans start, and they'll be on this page before they apply. Either way, the app you built stays yours and keeps working.</value>
-  </data>
   <data name="PricingQuestionFree" xml:space="preserve">
     <value>Is it really free?</value>
   </data>
   <data name="PricingAnswerFree" xml:space="preserve">
-    <value>bit Fabric's own part costs nothing during the beta, and after it your first project's license stays free. The whole thing isn't free: your AI plan, your server, your domain and the app stores, if you publish there, cost money. You pay them to the companies you choose.</value>
+    <value>Your first project's license is free, and so is a month of its monitoring and scans. The whole thing isn't: your AI plan, your server, your domain and the app stores, if you publish there, cost money. You pay them to the companies you choose.</value>
   </data>
   <data name="PricingQuestionAccount" xml:space="preserve">
     <value>Do I need an account?</value>
@@ -9424,7 +9418,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>What bit Fabric costs</value>
   </data>
   <data name="CompareCostText" xml:space="preserve">
-    <value>Starting with bit Fabric is free during the beta. Running your app costs a Linux server from about €4 a month and a domain, with the AI plan you already have on top, from $10 a month. There are no credits from us.</value>
+    <value>Your first project's license is free; €10 a month covers up to 3 projects with monitoring and scans, and €80 a month every project. Running your app costs a Linux server from about €4 a month and a domain, with the AI plan you already have on top, from $10 a month. There are no credits from us.</value>
   </data>
   <data name="CompareCostLink" xml:space="preserve">
     <value>Everything it costs, written out</value>
@@ -9493,7 +9487,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Web, Android, iOS, Windows and macOS, from one codebase</value>
   </data>
   <data name="CompareOursCost" xml:space="preserve">
-    <value>Starting is free during the beta. Your server from about €4 a month, and your AI plan from $10 a month; no credits from us</value>
+    <value>Your first project free; €10 a month for up to 3 projects, €80 for every project. Your server from about €4 a month, and your AI plan from $10 a month; no credits from us</value>
   </data>
   <data name="CompareOursAi" xml:space="preserve">
     <value>Your choice: Copilot, Codex, Claude, Gemini, Antigravity or Cursor, or a model on your own computer. bit Fabric never sees your prompts</value>
@@ -9508,7 +9502,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Nothing to move: it's all in your accounts from the start. If bit Fabric stops, your app keeps running unchanged</value>
   </data>
   <data name="CompareOursTerms" xml:space="preserve">
-    <value>Starting is free during the beta. What comes after it isn't decided yet, and will be on the pricing page before it applies</value>
+    <value>A license for each project, your first one free. A client you hand a project to takes a license of its own, on the same rules</value>
   </data>
   <data name="CompareOursUpdates" xml:space="preserve">
     <value>Your AI brings in each new version, 500+ improvements a month, and keeps the changes you made</value>
@@ -9549,11 +9543,11 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="CompareAnswerWhichAi" xml:space="preserve">
     <value>The agent you already use: Copilot, Codex, Claude, Gemini, Antigravity or Cursor, or a model on your own computer, which keeps everything there. The project carries its own instructions and skills, so it works the same whichever you pick. Since 18 June 2026, Gemini CLI no longer serves personal Google accounts, and Google points them to Antigravity.</value>
   </data>
-  <data name="CompareQuestionAfterBeta" xml:space="preserve">
-    <value>What happens when the beta ends?</value>
+  <data name="CompareQuestionFree" xml:space="preserve">
+    <value>Is bit Fabric free?</value>
   </data>
-  <data name="CompareAnswerAfterBeta" xml:space="preserve">
-    <value>That isn't decided yet. Whatever it becomes will be published on the pricing page before it applies. Either way, the app you built stays yours and keeps working.</value>
+  <data name="CompareAnswerFree" xml:space="preserve">
+    <value>Your first project's license is free, and every new project starts with a {0}-day trial, with no account and no card. {1} a month covers up to {2} projects with monitoring and scans, and {3} a month every project. Your AI plan, your server and your domain you pay to the companies you choose. Whatever you pay, the app you built stays yours and keeps working.</value>
   </data>
   <data name="CompareQuestionHosting" xml:space="preserve">
     <value>Does bit Fabric host my app?</value>
@@ -10174,7 +10168,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>What it costs</value>
   </data>
   <data name="ForCostFabricText" xml:space="preserve">
-    <value>Starting is free during the beta, and bit Fabric sells no AI credits.</value>
+    <value>Your first project is free, €10 a month covers up to 3 projects and €80 every project, and bit Fabric sells no AI credits.</value>
   </data>
   <data name="ForCostServerTitle" xml:space="preserve">
     <value>Your server</value>
@@ -10744,7 +10738,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Yes. VS Code's model picker switches between them whenever you like, and the project's skills work the same with each.</value>
   </data>
   <data name="PricingPlansNote" xml:space="preserve">
-    <value>Nobody pays during the beta; these plans start when it ends. Every new project starts with a {0}-day trial of its license, with no account and no card. A project is one app: its website, its apps for every platform and its server. Prices in euros, excluding VAT.</value>
+    <value>Every new project starts with a {0}-day trial of its license, with no account and no card. A project is one app: its website, its apps for every platform and its server. Prices in euros, excluding VAT.</value>
   </data>
   <data name="PricingPerMonth" xml:space="preserve">
     <value>a month</value>
@@ -11170,7 +11164,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>What do I pay for?</value>
   </data>
   <data name="CostAnswerPay" xml:space="preserve">
-    <value>Your AI plan, straight from its maker, a server straight from a host, from about €4 a month, and a domain. Starting with bit Fabric is free during the beta. The pricing page lists every cost.</value>
+    <value>Your AI plan, straight from its maker, a server straight from a host, from about €4 a month, and a domain. bit Fabric's license is free for your first project, and €10 or €80 a month for more. The pricing page lists every cost.</value>
   </data>
   <data name="CostSourcesIntro" xml:space="preserve">
     <value>Anthropic's own pages, each read on {0}. The numbers on this page lead here.</value>

@@ -23,7 +23,7 @@ public static partial class PageUrls
     public const string Contents = "/contents";
 
     /// <summary>What bit Fabric costs today and what the visitor pays others (bitfabric-internal/specs/home-page.md, 2026-11-19); <c>/pricing.md</c> is the same as Markdown.</summary>
-    [Description("What bit Fabric costs: nothing while it is in beta, no account needed to start and no AI credits; what stays true whatever it ever charges; and what you pay others for your AI, your server and your domain, written out.")]
+    [Description("What bit Fabric costs: your first project free, €10 a month for up to 3 projects and €80 for every project, no account needed to start and no AI credits; what stays true whatever you pay; and what you pay others for your AI, your server and your domain, written out.")]
     public const string Pricing = "/pricing";
 
     /// <summary>Who makes bit Fabric and what it sees and never sees of a project (bitfabric-internal/specs/home-page.md, 2026-11-19).</summary>

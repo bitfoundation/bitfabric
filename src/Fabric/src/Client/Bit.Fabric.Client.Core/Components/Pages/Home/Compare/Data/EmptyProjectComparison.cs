@@ -55,7 +55,7 @@ public static class EmptyProjectComparison
                 new(l[nameof(AppStrings.CompareQuestionChangeAnything)], l[nameof(AppStrings.CompareAnswerChangeAnything)], []),
                 new(l[nameof(AppStrings.CompareQuestionTokens)], l[nameof(AppStrings.CompareAnswerTokens)], ["AG-1"]),
                 WhichAi(l),
-                AfterBeta(l)
+                Free(l)
             ],
             CostSources = CompareShared.CostSources
         };
