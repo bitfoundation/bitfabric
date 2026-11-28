@@ -41,6 +41,25 @@ public class EvaluationWordsTests
         }
     }
 
+    /// <summary>
+    /// The evaluation and the prompt a visitor hands their own AI both say the visitor decides on the answer, ask how the AI
+    /// reads whatever the site or the license leaves open, and want a verdict of yes or no (bitfabric-internal/specs/home-page.md,
+    /// "The AI evaluation", 2026-11-29).
+    /// </summary>
+    [TestMethod]
+    public void TheEvaluation_Should_BeWhatTheVisitorDecidesOn_WithAYesOrNo()
+    {
+        Assert.Contains("your answer is what they decide on", EvaluationPrompt.Instructions);
+        Assert.Contains("say how you read it and what that means for this business", EvaluationPrompt.Instructions);
+        Assert.Contains("yes or no, and why", EvaluationPrompt.Instructions);
+        Assert.DoesNotContain("not yet", EvaluationPrompt.Instructions, StringComparison.OrdinalIgnoreCase);
+
+        Assert.Contains("your judgment is what I'll decide on", AppStrings.AppHomeFactCheckPrompt);
+        Assert.Contains("tell me how you read it and what it means for me", AppStrings.AppHomeFactCheckPrompt);
+        Assert.Contains("yes or no, and why", AppStrings.AppHomeFactCheckPrompt);
+        Assert.DoesNotContain("not yet", AppStrings.AppHomeFactCheckPrompt, StringComparison.OrdinalIgnoreCase);
+    }
+
     [TestMethod]
     [DataRow("en-US", new[] { "prototype or an MVP" }, new[] { "years", "long run", "months" })]
     [DataRow("fa-IR", new[] { "Prototype یا MVP" }, new[] { "سال‌ها", "ماه‌ها" })]
