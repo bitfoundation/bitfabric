@@ -430,4 +430,39 @@ public class ProgressSamplesUITests : ProgressPageTest
         await Expect(email).ToHaveCountAsync(0);
         await Expect(Page.Locator(".feed .from-you").First).ToContainTextAsync($"{suggestion}, for a week");
     }
+
+    [TestMethod, EverySurface]
+    public async Task AQuestion_Should_MarkTheOptionTheAgentRecommendsAndShowItsHintsInGray(WorkbenchSurface surface)
+    {
+        await OpenProgress($"progress/{WorkbenchSampleTasks.FeatureId}");
+
+        var orders = Ask("orders");
+
+        await Expect(orders.Locator(".ask-recommended")).ToHaveCountAsync(1);
+        await Expect(orders.GetByRole(AriaRole.Checkbox, new() { Name = $"{WorkbenchStrings.SampleFeatureAskOrdersOption1} {WorkbenchStrings.ProgressRecommended}", Exact = true })).ToHaveCountAsync(1);
+        await Expect(orders.GetByRole(AriaRole.Checkbox, new() { Name = WorkbenchStrings.SampleFeatureAskOrdersOption2, Exact = true })).ToHaveCountAsync(1);
+
+        await OpenProgress($"progress/{WorkbenchSampleTasks.DeployId}");
+
+        var email = Ask("email");
+
+        await Expect(email.Locator(".ask-recommended")).ToHaveCountAsync(1);
+        await Expect(email.GetByRole(AriaRole.Radio, new() { Name = $"{WorkbenchStrings.SampleDeployAskEmailOption1} {WorkbenchStrings.ProgressRecommended}", Exact = true })).ToHaveCountAsync(1);
+        await Expect(email.GetByRole(AriaRole.Radio, new() { Name = WorkbenchStrings.SampleDeployAskEmailOption3, Exact = true })).ToHaveCountAsync(1);
+
+        // The placeholder, or the suggestion shown in its place, is the theme's tertiary gray, apart from typed text.
+        var colors = await email.GetByRole(AriaRole.Textbox).EvaluateAsync<string[]>("""
+            field => {
+                const probe = document.createElement('span');
+                probe.style.color = 'var(--bit-clr-fg-ter)';
+                field.closest('.ask').appendChild(probe);
+                const gray = getComputedStyle(probe).color;
+                probe.remove();
+                return [getComputedStyle(field, '::placeholder').color, gray, getComputedStyle(field).color];
+            }
+            """);
+
+        Assert.AreEqual(colors[1], colors[0], "The hint is gray.");
+        Assert.AreNotEqual(colors[2], colors[0], "The hint doesn't look typed.");
+    }
 }

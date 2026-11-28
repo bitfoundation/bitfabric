@@ -82,6 +82,9 @@ public sealed record WorkbenchProgressAsk(string Id,
 
     /// <summary>The answer the agent expects, in its words, shown faded in the field until the user takes it with Tab.</summary>
     public string? Suggestion { get; init; }
+
+    /// <summary>The option of a choice the agent recommends, which the card marks as such.</summary>
+    public string? Recommended { get; init; }
 }
 
 /// <summary>

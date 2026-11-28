@@ -4248,6 +4248,9 @@
     <data name="ProgressUseSuggestion" xml:space="preserve">
         <value>Use the suggestion</value>
     </data>
+    <data name="ProgressRecommended" xml:space="preserve">
+        <value>Recommended</value>
+    </data>
     <data name="ProgressAnswerFailed" xml:space="preserve">
         <value>That question was answered or taken back meanwhile.</value>
     </data>

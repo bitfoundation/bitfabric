@@ -11,6 +11,7 @@ name: cd-demo-todo
 env:
   # Lets the About page show the run, the commit and the attestations of the build, only in a public repository whose links anyone can open.
   ShowBuildProvenance: ${{ github.event.repository.visibility == 'public' }}
+  ShowBuildAttestations: ${{ github.event.repository.visibility == 'public' }}
   # The product version names the same commit as the About page and the attestation: bit new commits the demo to a git
   # repository of its own inside this checkout, whose commit the SDK would take otherwise.
   SourceRevisionId: ${{ github.sha }}

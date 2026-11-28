@@ -4947,6 +4947,9 @@
     <data name="ProgressUseSuggestion" xml:space="preserve">
         <value>Brug forslaget</value>
     </data>
+    <data name="ProgressRecommended" xml:space="preserve">
+        <value>Anbefalet</value>
+    </data>
     <data name="ProgressAnswerFailed" xml:space="preserve">
         <value>Spørgsmålet er blevet besvaret eller trukket tilbage i mellemtiden.</value>
     </data>

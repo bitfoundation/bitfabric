@@ -25,15 +25,24 @@ runs in: `Development`, `Test`, `Staging` or `Production`.
 | Workflow | Runs on | Does |
 | --- | --- | --- |
 | `ci.yml` | before every deployment, called by `cd-template.yml`; by hand only when truly needed | checks the formatting, builds the whole solution with the code style enforced, checks the api's compatibility and runs every test |
-| `cd-test.yml` | by hand, on any branch | deploys that branch to the Test environment |
+| `cd-test.yml` | the tag `test-<short commit id>` pushed on the commit to try; by hand on such a tag to go back to it | deploys that commit to the Test environment |
 | `cd-production.yml` | the tag `v<Version>` pushed on a commit of `main`; by hand on such a tag to roll back | deploys that version to the Production environment |
 | `cd-template.yml` | called by the two above | the jobs both deployments share, with `ENV_NAME` naming the environment |
 
 `main` is the project's only long-lived branch, where finished work comes together. Every change, a feature or a
-hotfix, is made on a branch of its own off `main`, deployed to Test by hand to try it there (`gh workflow run cd-test.yml
---ref <branch>`), and merged into `main` through a pull request, which deploys nothing. Test runs whichever branch was
-deployed to it last. When that branch has migrations the one deployed next doesn't, the deployment undoes them with the
-image that was running, the way it does for an older commit (`Infrastructure/Data/DeploymentMigrations.cs` in the api).
+hotfix, is made on a branch of its own off `main`, deployed to Test to try it there, and merged into `main` through a
+pull request, which deploys nothing. Test deploys a tag too, one that names the commit it deploys, pushed by hand:
+
+```bash
+git tag test-$(git rev-parse --short HEAD) && git push origin test-$(git rev-parse --short HEAD)
+```
+
+`cd-test.yml` refuses any other tag and a branch, so each version on Test shows the commit it came from: in its tag, in
+its run, and on the About page of each app it builds, which links to the run and the commit on Test even in a private
+repository. Test runs the commit of the tag deployed to it last. To go back, run it by hand on an older tag (`gh
+workflow run cd-test.yml --ref test-1a2b3c4`). When the commit Test ran has migrations the one deployed next doesn't,
+the deployment undoes them with the image that was running, the way it does for an older commit
+(`Infrastructure/Data/DeploymentMigrations.cs` in the api).
 
 Production deploys a version. Once a pull request has raised `<Version>` in `src/Directory.Build.props` and run
 `bit api release`, and it is merged, push the tag of that version on `main`'s commit:
@@ -50,7 +59,7 @@ publishes nothing until it passes.
 ## CI runs in CD
 
 A private repository's Actions minutes are limited, so CI never runs on its own, only on GitHub as part of each CD: a
-pull request or a merge starts no workflow, and only a version tag starts one by itself.
+pull request or a merge starts no workflow, and only a `test-` or a version tag starts one by itself.
 Before opening a pull request, and after each round of changes, run the formatting check CI runs, from the project's
 root, and the tests that cover the change:
 
@@ -64,7 +73,7 @@ A change to the Workbench or the landing page runs that filter in `src/Workbench
 `src/LandingPage/Boilerplate.LandingPage.Tests` instead, where their tests are.
 <!--#endif-->
 
-The whole suite then runs in the CI of the next deployment, the Test CD of the branch included, which deploys nothing
+The whole suite then runs in the CI of the next deployment, the Test CD of the branch's commit included, which deploys nothing
 until it passes. To run CI on GitHub without deploying, only when it is truly needed: `gh workflow run ci.yml --ref <branch>`.
 
 In a public repository, every build also gets a signed attestation of the commit and the run that made it, which
