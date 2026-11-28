@@ -3,7 +3,7 @@ name: Boilerplate Production CD
 # Production publishes a version, not a branch: merging into `main` deploys nothing. Once a pull request has raised
 # <Version> in src/Directory.Build.props, push the tag of that version on main's commit (`git tag v1.2.3 && git push
 # origin v1.2.3`) and this deploys it. Run it by hand on an older tag to roll back (`gh workflow run cd-production.yml
-# --ref v1.2.2`). bit pipeline lets only `v*` tags use the Production environment.
+# --ref v1.2.2`).
 on:
   push:
     tags: [ "v*" ]

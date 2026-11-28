@@ -1,5 +1,4 @@
-﻿using System.Text.Json.Nodes;
-using Bit.Cli.Infrastructure;
+﻿using Bit.Cli.Infrastructure;
 using Spectre.Console;
 
 namespace Bit.Cli.Pipelines;
@@ -10,15 +9,12 @@ public sealed record RepositorySetting(string Name, bool On, string Done, IReadO
 
 public sealed partial class PipelineSetup
 {
-    /// <summary>The tags Production deploys from: a version tag such as v1.2.3, which cd-production.yml checks against the version in src/Directory.Build.props.</summary>
-    public const string ProductionTag = "v*";
-
     public static readonly string[] RepositoryDefaults = ["-X", "PATCH", "-f", "pull_request_creation_policy=collaborators_only", "--silent"];
 
     private bool isPublic;
     private bool settingsUnread;
 
-    private async Task<IReadOnlyList<RepositorySetting>> ReadSettingsAsync(IReadOnlyList<string> environments, CancellationToken cancellationToken)
+    private async Task<IReadOnlyList<RepositorySetting>> ReadSettingsAsync(CancellationToken cancellationToken)
     {
         var settings = new List<RepositorySetting>();
         var details = await Gh(["api", $"repos/{repository}", "--jq", ".visibility, .pull_request_creation_policy"], cancellationToken);
@@ -62,77 +58,7 @@ public sealed partial class PipelineSetup
                 [new(["api", "-X", "PUT", $"repos/{repository}/vulnerability-alerts", "--silent"])]));
         }
 
-        if (environments.FirstOrDefault(e => string.Equals(e, "Production", StringComparison.OrdinalIgnoreCase)) is { } production && await ProductionTagRuleAsync(production, cancellationToken) is { } rule)
-        {
-            settings.Add(rule);
-        }
-
         return settings;
-    }
-
-    private async Task<RepositorySetting?> ProductionTagRuleAsync(string environment, CancellationToken cancellationToken)
-    {
-        var path = $"repos/{repository}/environments/{Uri.EscapeDataString(environment)}";
-        var current = await Gh(["api", path], cancellationToken);
-        JsonObject? existing = null;
-
-        if (current.Succeeded)
-        {
-            try
-            {
-                existing = JsonNode.Parse(current.Output) as JsonObject;
-            }
-            catch (System.Text.Json.JsonException)
-            {
-            }
-
-            if (existing is null)
-                return null;
-        }
-        else if (current.Output.Contains("HTTP 404", StringComparison.Ordinal) is false)
-            return null;
-
-        var custom = existing?["deployment_branch_policy"] is JsonObject branchPolicy && branchPolicy["custom_branch_policies"]?.GetValue<bool>() is true;
-        var policies = new List<(string Id, string Type, string Name)>();
-
-        if (custom)
-        {
-            var listed = await Gh(["api", $"{path}/deployment-branch-policies", "--paginate", "--jq", ".branch_policies[] | \"\\(.id) \\(.type) \\(.name)\""], cancellationToken);
-
-            if (listed.Succeeded is false)
-                return null;
-
-            policies = [.. Lines(listed).Select(l => l.Split(' ', 3)).Where(p => p.Length == 3).Select(p => (p[0], p[1], p[2]))];
-        }
-
-        var hasTag = policies.Any(p => p is { Type: "tag", Name: ProductionTag });
-        var others = policies.Where(p => p is not { Type: "tag", Name: ProductionTag }).ToList();
-        var on = custom && hasTag && others.Count == 0;
-
-        var body = new JsonObject { ["deployment_branch_policy"] = new JsonObject { ["protected_branches"] = false, ["custom_branch_policies"] = true } };
-
-        foreach (var rule in existing?["protection_rules"] as JsonArray ?? [])
-        {
-            if (rule?["type"]?.GetValue<string>() is "wait_timer" && rule["wait_timer"] is { } waitTimer)
-            {
-                body["wait_timer"] = waitTimer.DeepClone();
-            }
-            else if (rule?["type"]?.GetValue<string>() is "required_reviewers" && rule["reviewers"] is JsonArray reviewers)
-            {
-                body["prevent_self_review"] = rule["prevent_self_review"]?.DeepClone();
-                body["reviewers"] = new JsonArray([.. reviewers.Select(r => new JsonObject { ["type"] = r?["type"]?.DeepClone(), ["id"] = r?["reviewer"]?["id"]?.DeepClone() })]);
-            }
-        }
-
-        List<GhCall> changes = [new(["api", "-X", "PUT", path, "--input", "-", "--silent"], body.ToJsonString())];
-        changes.AddRange(others.Select(p => new GhCall(["api", "-X", "DELETE", $"{path}/deployment-branch-policies/{p.Id}", "--silent"])));
-
-        if (hasTag is false)
-        {
-            changes.Add(new(["api", "-X", "POST", $"{path}/deployment-branch-policies", "-f", $"name={ProductionTag}", "-f", "type=tag", "--silent"]));
-        }
-
-        return new($"{environment} deploys from {ProductionTag} tags only", on, $"{environment} deploys from {ProductionTag} tags only", changes);
     }
 
     private void ShowSettings(IReadOnlyList<RepositorySetting> settings)

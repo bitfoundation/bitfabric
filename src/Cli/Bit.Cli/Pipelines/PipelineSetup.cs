@@ -130,7 +130,7 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
             cli.Console.Warn($"No workflow deploys to the environment {unknown}. The workflows deploy to {(scan.Environments.Count == 0 ? "no environment" : string.Join(", ", scan.Environments))}.");
         }
 
-        var settings = await ReadSettingsAsync([.. scan.Environments.Where(e => options.Environments.Count == 0 || options.Environments.Contains(e, StringComparer.Ordinal))], cancellationToken);
+        var settings = await ReadSettingsAsync(cancellationToken);
         var settingsOff = settings.Where(s => s.On is false).ToList();
         ShowSettings(settings);
         WarnIfPublicWithSelfHostedRunner();

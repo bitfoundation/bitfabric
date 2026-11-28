@@ -42,10 +42,9 @@ Production deploys a version. Once a pull request has raised `<Version>` in `src
 git tag v1.2.3 && git push origin v1.2.3
 ```
 
-`cd-production.yml` refuses any tag other than `v` and the version its commit holds, and a commit that isn't on `main`,
-and `bit pipeline` lets only `v*` tags use the Production environment. To roll back, run it by hand on an older tag
-(`gh workflow run cd-production.yml --ref v1.2.2`). The runs of one workflow queue up instead of overlapping, and one
-that has started is never cancelled halfway. Each CD runs `ci.yml` first, alongside the server's build, and deploys or
+`cd-production.yml` refuses any tag other than `v` and the version its commit holds, and a commit that isn't on `main`.
+To roll back, run it by hand on an older tag (`gh workflow run cd-production.yml --ref v1.2.2`). The runs of one
+workflow queue up instead of overlapping, and one that has started is never cancelled halfway. Each CD runs `ci.yml` first, alongside the server's build, and deploys or
 publishes nothing until it passes.
 
 ## CI runs in CD

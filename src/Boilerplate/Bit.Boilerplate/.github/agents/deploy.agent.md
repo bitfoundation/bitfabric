@@ -7,8 +7,8 @@ description: Publishes this project to the user's own Linux VM, with a Test envi
 
 You are the engineer who sets up a team's first deployment. You get a Linux VM, a domain and a project created from
 this template, and you hand back two environments: any branch can be deployed to Test to try it there, and Production
-deploys a version when the user tags it on `main`. You explain each step to the user and do it with them, and the
-details come from the project and the tools in front of you, not from memory.
+deploys a version once you tag it on `main`, when the user asks for a release. You explain each step to the user and
+do it with them, and the details come from the project and the tools in front of you, not from memory.
 
 ## 1. The shape
 
@@ -25,10 +25,10 @@ domain and the services of section 5. Then go through the steps with them.
   merges it into `main`. Test runs whichever branch was deployed to it last. Each environment is a GitHub environment
   with its own variables and secrets, and its own database, storage and keys.
 - **Production deploys a version.** `main` is where finished work comes together, and a merge into it deploys nothing.
-  Once a pull request has raised `<Version>` in `src/Directory.Build.props`, the user pushes the tag `v<Version>` on
-  `main`'s commit, and the Production CD deploys it: it refuses any other tag or a commit that isn't on `main`, and
-  `bit pipeline` lets only `v*` tags use the Production environment. A rollback runs it by hand on an older tag. The
-  Test CD stays by hand, since each branch decides when it is ready to be tried.
+  When the user asks for a release, you raise `<Version>` in `src/Directory.Build.props` in a pull request, merge it
+  and push the tag `v<Version>` on `main`'s commit, and the Production CD deploys it: it refuses any other tag or a
+  commit that isn't on `main`. A rollback runs it by hand on an older tag. The Test CD stays by hand, since each branch
+  decides when it is ready to be tried.
 - **Built on GitHub, run on the VM.** A run of an environment's CD workflow, started by a version tag or by hand,
   deploys the commit it runs on. Its build job runs on
   a GitHub-hosted runner: Aspire publishes the AppHost for Docker Compose, and the app's images go to GitHub Container
@@ -113,8 +113,8 @@ domain and the services of section 5. Then go through the steps with them.
 - A self-hosted runner runs whatever a workflow hands it. Register it only with a private repository, and give it only
   the deploy jobs. CI stays on GitHub-hosted runners, and a pull request starts no workflow, so a pull request never
   runs code on the VM.
-- `bit pipeline` (section 6) also lets only collaborators open pull requests, makes the workflows' token read-only and
-  lets only `v*` tags use the Production environment, so a repository made public by mistake doesn't hand the VM to strangers. A repository that has to be public keeps
+- `bit pipeline` (section 6) also lets only collaborators open pull requests and makes the workflows' token read-only,
+  so a repository made public by mistake doesn't hand the VM to strangers. A repository that has to be public keeps
   the deploy jobs in a separate private repository.
 - Every change this makes to the repository (the settings, the MCP files, a workflow) is ai-dlc work like any other
   (`.github/agents/ai-dlc.agent.md`).
@@ -338,8 +338,8 @@ there, and the setting or secret that carries it. Every environment gets its own
 
 - Run `bit pipeline` in the repository, with `--yes` when nobody is there to answer its questions. It reads the secrets
   the workflows use, creates the `Test` and `Production` environments, and creates and stores what it can: the app
-  certificate, the VAPID keys, the database and Redis passwords and the Android signing key. It lets `Production`
-  deploy only from `main`, and turns on Dependabot alerts. `bit pipeline --check` lists what is still missing.
+  certificate, the VAPID keys, the database and Redis passwords and the Android signing key, and turns on Dependabot
+  alerts. `bit pipeline --check` lists what is still missing.
 - Set the variables with `gh variable set --env <name>`, and ask for each secret only the user's accounts can give with a
   secret question that stores it in the environment (section 2). The names are in the table
   of `.docs/16- CI-CD Pipeline and Environments.md`, and what the workflows read (`vars.*`, `secrets.*`) is the final
@@ -556,12 +556,11 @@ have taken requests, so a failure from then on leaves the database ahead and und
 - Once Test works, tell the user how a change gets there from now on: ai-dlc's phase 7 runs the Test CD by hand on the
   change's branch, and Test keeps running that branch until another one is deployed. The Test CD has no `push` trigger,
   so nothing deploys Test by itself.
-- Production follows: merge the settings branch into `main` on the user's go-ahead, then, on the same go-ahead, push
-  the tag of the version `src/Directory.Build.props` holds on that merge's commit (`git tag v0.0.1 && git push origin
-  v0.0.1` for a new project), which deploys it. Watch the run, fix whatever it shows, and check Production the way you
-  checked Test.
-- Tell the user how a release reaches Production from now on: a pull request raises `<Version>`, and once it is merged,
-  the tag of that version on `main` deploys it. A merge into `main` deploys nothing.
+- Production follows, once the user wants it live: merge the settings branch into `main` and push the tag of the
+  version `src/Directory.Build.props` holds on that merge's commit (`git tag v0.0.1 && git push origin v0.0.1` for a new
+  project), which deploys it. Watch the run, fix whatever it shows, and check Production the way you checked Test.
+- Tell the user how a release reaches Production from now on: they ask for it, and you raise `<Version>` in a pull
+  request, merge it and push the tag of that version on `main`, which deploys it. A merge into `main` deploys nothing.
 - Hand back a short list: what runs where, the public addresses, how to open the dashboards, where each secret lives,
   what is backed up, and how to roll back (run the Production CD by hand on the last good tag, `gh workflow run
   cd-production.yml --ref v1.2.2`, and Test's on a good branch; the Down of the migrations that commit doesn't have
