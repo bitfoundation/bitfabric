@@ -4475,7 +4475,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Een code per sms, e-mail of uit een authenticator-app. De sms-code wordt automatisch ingevuld.</value>
   </data>
     <data name="AppHomeAFastWebsiteSearchEnginesLove" xml:space="preserve">
-    <value>Een snelle website waar zoekmachines dol op zijn</value>
+    <value>Een snelle website waar zoekmachines en AI-assistenten zoals ChatGPT dol op zijn</value>
   </data>
     <data name="AppHomeALinkOpensInTheAppWhenItIsInstalled" xml:space="preserve">
     <value>Een link opent de app als deze is geïnstalleerd en de browser als dat niet het geval is.</value>
@@ -4493,7 +4493,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Een statuspagina</value>
   </data>
     <data name="AppHomeAIDLC" xml:space="preserve">
-    <value>AI-DLC</value>
+    <value>AI als je ontwikkelaar</value>
   </data>
     <data name="AppHomeAccessibilityScanner" xml:space="preserve">
     <value>Toegankelijkheidsscanner</value>
@@ -4871,7 +4871,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Dat is alleen om ze uit te proberen tijdens het bouwen: je krijgt de release-build van elke app, ongeacht welke computer je gebruikt, omdat de pipeline van je project ze maakt.</value>
   </data>
     <data name="AppHomeTheAIWorksLikeATeamOfExperienced2" xml:space="preserve">
-    <value>De AI werkt als een team van ervaren ontwikkelaars, met geautomatiseerde UI-tests achter elke wijziging.</value>
+    <value>Zodat je zonder technische kennis werk van hoge kwaliteit krijgt: de AI werkt als een team ervaren ontwikkelaars, met geautomatiseerde UI-tests achter elke wijziging.</value>
   </data>
     <data name="AppHomeTheWorkbenchShowsYourPagesOnSample" xml:space="preserve">
     <value>De Workbench toont je pagina's met voorbeeldgegevens voordat ze worden gebouwd.</value>
@@ -5189,10 +5189,10 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Beveiligde toegang tot je dashboards</value>
     </data>
     <data name="AppHomeAiDlcTitle" xml:space="preserve">
-    <value>Hoe je AI een functie bouwt</value>
+    <value>AI als je ontwikkelaar</value>
   </data>
     <data name="AppHomeAiDlcIntro" xml:space="preserve">
-    <value>Zoals een team van ervaren ontwikkelaars dat zou doen: het vraagt voordat het bouwt, haalt eerst je feedback op het ontwerp op en test en controleert daarna zijn eigen werk.</value>
+    <value>Zodat wie niet technisch is werk van hoge kwaliteit krijgt. Je AI bouwt elke functie zoals een team ervaren ontwikkelaars dat zou doen: het vraagt voordat het bouwt, haalt eerst je feedback op het ontwerp op en test en controleert daarna zijn eigen werk.</value>
   </data>
     <data name="AppHomeAiDlcPicture" xml:space="preserve">
     <value>Hoe je AI stap voor stap een functie bouwt</value>
@@ -7493,7 +7493,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Controleer het zelf: {0} toont de build, de handtekening en de attestation, met de regel die hem via de GitHub CLI verifieert:</value>
   </data>
     <data name="AppHomeHeroLead" xml:space="preserve">
-    <value>Je AI bouwt je app op je eigen computer, vanaf het begin compleet op web, Android, iOS, Windows en macOS. De repository, de database en de server zijn vanaf de eerste regel van jou, dus er valt niets te exporteren en niets te verliezen als wij stoppen.</value>
+    <value>Je AI bouwt je app op je eigen computer, vanaf het begin compleet op web, Android, iOS, Windows en macOS. De code, de database en de server zijn vanaf dag één van jou, dus er valt niets te exporteren en niets te verliezen als wij stoppen.</value>
   </data>
     <data name="AppHomeSeeDayOne" xml:space="preserve">
     <value>Zie hoe compleet dag één is</value>
@@ -7502,7 +7502,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Een echte app, gemaakt vanaf hetzelfde startpunt als de jouwe: zo compleet kan je project op dag één zijn</value>
   </data>
     <data name="AppHomeStartingIsFree" xml:space="preserve">
-    <value>Beginnen is gratis · Geen account nodig · Beantwoord een paar vragen en plak één regel</value>
+    <value>Beginnen is gratis · Geen aanmelding nodig · Kies wat je app nodig heeft en begin met bouwen</value>
   </data>
     <data name="AppHomeNumbersLabel" xml:space="preserve">
     <value>bit platform op GitHub</value>
@@ -7511,10 +7511,10 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Niets te exporteren, want niets van jou staat bij ons</value>
   </data>
     <data name="AppHomeOwnIntro" xml:space="preserve">
-    <value>Code exporteren kan tegenwoordig bijna overal. Wat achterblijft zijn de backend, de secrets, de hosting en je gebruikers. Hier beginnen ze allemaal in je eigen accounts.</value>
+    <value>Code exporteren kan tegenwoordig bijna overal. Wat achterblijft zijn de server, de data, de hosting en je gebruikers. Hier beginnen ze allemaal in je eigen accounts.</value>
   </data>
     <data name="AppHomeOwnCodeText" xml:space="preserve">
-    <value>In een repository in je eigen account.</value>
+    <value>In een GitHub-repository in je eigen account.</value>
   </data>
     <data name="AppHomeOwnUsersText" xml:space="preserve">
     <value>In je database, op je server.</value>
@@ -7523,13 +7523,13 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Sleutels en certificaten</value>
   </data>
     <data name="AppHomeOwnKeysText" xml:space="preserve">
-    <value>Gemaakt op je computer en bewaard in de secrets van je repository.</value>
+    <value>Gemaakt op je computer en bewaard in de secrets van je GitHub-repository.</value>
   </data>
     <data name="AppHomeOwnAI" xml:space="preserve">
     <value>Je AI</value>
   </data>
     <data name="AppHomeOwnAIText" xml:space="preserve">
-    <value>De agent en het abonnement die je al gebruikt, zonder credits van ons.</value>
+    <value>De agent en het abonnement die je al gebruikt, zonder onvoorspelbare credits van ons.</value>
   </data>
     <data name="AppHomeOwnLine" xml:space="preserve">
     <value>Er is geen Exporteren-knop, want aan onze kant valt niets te exporteren.</value>

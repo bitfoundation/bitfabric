@@ -4475,7 +4475,7 @@
     <value>رمز عبر SMS أو البريد الإلكتروني أو تطبيق مصادقة. يُملأ رمز SMS تلقائيًا.</value>
   </data>
     <data name="AppHomeAFastWebsiteSearchEnginesLove" xml:space="preserve">
-    <value>موقع ويب سريع تحبه محركات البحث</value>
+    <value>موقع ويب سريع تحبه محركات البحث ومساعدو الذكاء الاصطناعي مثل ChatGPT</value>
   </data>
     <data name="AppHomeALinkOpensInTheAppWhenItIsInstalled" xml:space="preserve">
     <value>يفتح الرابط داخل التطبيق عند تثبيته، وفي المتصفح عند عدم تثبيته.</value>
@@ -4493,7 +4493,7 @@
     <value>صفحة حالة</value>
   </data>
     <data name="AppHomeAIDLC" xml:space="preserve">
-    <value>AI-DLC</value>
+    <value>الذكاء الاصطناعي مطوّرك</value>
   </data>
     <data name="AppHomeAccessibilityScanner" xml:space="preserve">
     <value>أداة فحص إمكانية الوصول</value>
@@ -4871,7 +4871,7 @@
     <value>هذا مخصص فقط لتجربتها أثناء البناء: ستحصل على نسخة الإصدار من كل تطبيق، أيًا كان جهاز الكمبيوتر الذي تستخدمه، إذ ينشئها مسار مشروعك.</value>
   </data>
     <data name="AppHomeTheAIWorksLikeATeamOfExperienced2" xml:space="preserve">
-    <value>يعمل الذكاء الاصطناعي كفريق من المطورين ذوي الخبرة، مع اختبارات آلية لواجهة المستخدم وراء كل تغيير.</value>
+    <value>مصمَّم لتحصل على عمل عالي الجودة دون أن تكون تقنيًا: يعمل الذكاء الاصطناعي كفريق من المطورين ذوي الخبرة، مع اختبارات واجهة آلية خلف كل تغيير.</value>
   </data>
     <data name="AppHomeTheWorkbenchShowsYourPagesOnSample" xml:space="preserve">
     <value>يعرض Workbench صفحاتك باستخدام بيانات نموذجية قبل بنائها.</value>
@@ -5189,10 +5189,10 @@
     <value>وصول آمن إلى لوحات المعلومات</value>
     </data>
     <data name="AppHomeAiDlcTitle" xml:space="preserve">
-    <value>كيف يبني الذكاء الاصطناعي الخاص بك ميزة</value>
+    <value>الذكاء الاصطناعي مطوّرك</value>
   </data>
     <data name="AppHomeAiDlcIntro" xml:space="preserve">
-    <value>كما يفعل فريق من المطورين ذوي الخبرة: يسأل قبل أن يبني، ويأخذ ملاحظاتك على التصميم أولًا، ثم يختبر عمله ويراجعه بنفسه.</value>
+    <value>مصمَّم ليحصل من ليس تقنيًا على عمل عالي الجودة. يبني الذكاء الاصطناعي الخاص بك كل ميزة كما يفعل فريق من المطورين ذوي الخبرة: يسأل قبل أن يبني، ويأخذ رأيك في التصميم أولًا، ثم يختبر عمله ويراجعه.</value>
   </data>
     <data name="AppHomeAiDlcPicture" xml:space="preserve">
     <value>كيف يبني الذكاء الاصطناعي الخاص بك ميزة خطوة بخطوة</value>
@@ -7493,7 +7493,7 @@
     <value>تحقّق بنفسك: يعرض {0} البناء وتوقيعه وإثباته، مع السطر الذي يتحقق منه عبر GitHub CLI:</value>
   </data>
     <data name="AppHomeHeroLead" xml:space="preserve">
-    <value>يبني الذكاء الاصطناعي الخاص بك تطبيقك على حاسوبك، ويبدأ متكاملًا على الويب وAndroid وiOS وWindows وmacOS. المستودع وقاعدة البيانات والخادم ملكك من السطر الأول، فلا شيء تحتاج إلى تصديره ولا شيء تخسره إن توقفنا.</value>
+    <value>يبني الذكاء الاصطناعي الخاص بك تطبيقك على حاسوبك، ويبدأ متكاملًا على الويب وAndroid وiOS وWindows وmacOS. الشفرة وقاعدة البيانات والخادم ملكك من البداية، فلا شيء تحتاج إلى تصديره ولا شيء تخسره إن توقفنا.</value>
   </data>
     <data name="AppHomeSeeDayOne" xml:space="preserve">
     <value>شاهد مدى اكتمال اليوم الأول</value>
@@ -7502,7 +7502,7 @@
     <value>تطبيق حقيقي بُني من نقطة البداية نفسها التي يبدأ منها مشروعك: إلى هذا الحد يمكن أن يكون مشروعك مكتملًا منذ اليوم الأول</value>
   </data>
     <data name="AppHomeStartingIsFree" xml:space="preserve">
-    <value>البدء مجاني · لا حاجة إلى حساب · أجب عن بضعة أسئلة، ثم الصق سطرًا واحدًا</value>
+    <value>البدء مجاني · لا حاجة إلى التسجيل · اختر ما يحتاجه تطبيقك، ثم ابدأ البناء</value>
   </data>
     <data name="AppHomeNumbersLabel" xml:space="preserve">
     <value>bit platform على GitHub</value>
@@ -7511,10 +7511,10 @@
     <value>لا شيء لتصديره، لأن لا شيء يخصّك موجود لدينا</value>
   </data>
     <data name="AppHomeOwnIntro" xml:space="preserve">
-    <value>أصبح تصدير الشفرة سهلًا في كل مكان تقريبًا. ما يبقى خلفك هو الواجهة الخلفية والأسرار والاستضافة ومستخدموك. هنا، يبدأ كل ذلك في حساباتك أنت.</value>
+    <value>أصبح تصدير الشفرة سهلًا في كل مكان تقريبًا. ما يبقى خلفك هو الخادم والبيانات والاستضافة ومستخدموك. هنا، يبدأ كل ذلك في حساباتك أنت.</value>
   </data>
     <data name="AppHomeOwnCodeText" xml:space="preserve">
-    <value>في مستودع داخل حسابك أنت.</value>
+    <value>في مستودع GitHub داخل حسابك أنت.</value>
   </data>
     <data name="AppHomeOwnUsersText" xml:space="preserve">
     <value>في قاعدة بياناتك، على خادمك.</value>
@@ -7523,13 +7523,13 @@
     <value>المفاتيح والشهادات</value>
   </data>
     <data name="AppHomeOwnKeysText" xml:space="preserve">
-    <value>تُنشأ على حاسوبك وتُحفظ في أسرار مستودعك.</value>
+    <value>تُنشأ على حاسوبك وتُحفظ في أسرار مستودع GitHub الخاص بك.</value>
   </data>
     <data name="AppHomeOwnAI" xml:space="preserve">
     <value>ذكاؤك الاصطناعي</value>
   </data>
     <data name="AppHomeOwnAIText" xml:space="preserve">
-    <value>الوكيل والخطة اللذان تستخدمهما بالفعل، دون أي رصيد منّا.</value>
+    <value>الوكيل والخطة اللذان تستخدمهما بالفعل، دون أي رصيد غير متوقع منّا.</value>
   </data>
     <data name="AppHomeOwnLine" xml:space="preserve">
     <value>لا يوجد زر تصدير، لأنه لا شيء لدينا لتصديره.</value>

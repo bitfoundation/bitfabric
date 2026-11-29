@@ -4475,7 +4475,7 @@
     <value>SMS, ईमेल या ऑथेंटिकेटर ऐप से एक कोड। SMS कोड अपने-आप भर जाता है।</value>
   </data>
     <data name="AppHomeAFastWebsiteSearchEnginesLove" xml:space="preserve">
-    <value>एक तेज़ वेबसाइट जिसे सर्च इंजन पसंद करते हैं</value>
+    <value>एक तेज़ वेबसाइट जिसे सर्च इंजन और ChatGPT जैसे AI असिस्टेंट पसंद करते हैं</value>
   </data>
     <data name="AppHomeALinkOpensInTheAppWhenItIsInstalled" xml:space="preserve">
     <value>ऐप इंस्टॉल होने पर लिंक उसे ऐप में खोलता है और इंस्टॉल न होने पर ब्राउज़र में।</value>
@@ -4493,7 +4493,7 @@
     <value>एक स्टेटस पेज</value>
   </data>
     <data name="AppHomeAIDLC" xml:space="preserve">
-    <value>AI-DLC</value>
+    <value>AI आपके डेवलपर के रूप में</value>
   </data>
     <data name="AppHomeAccessibilityScanner" xml:space="preserve">
     <value>एक्सेसिबिलिटी स्कैनर</value>
@@ -4871,7 +4871,7 @@
     <value>यह केवल उन्हें बनाते समय आज़माने के लिए है: आप जिस भी कंप्यूटर का उपयोग करें, हर ऐप का रिलीज़ बिल्ड आपको मिलता है, क्योंकि आपके प्रोजेक्ट की पाइपलाइन उन्हें बनाती है।</value>
   </data>
     <data name="AppHomeTheAIWorksLikeATeamOfExperienced2" xml:space="preserve">
-    <value>AI अनुभवी डेवलपरों की टीम की तरह काम करता है और हर बदलाव के पीछे स्वचालित UI टेस्ट होते हैं।</value>
+    <value>ताकि तकनीकी न होते हुए भी आपको उच्च गुणवत्ता का काम मिले: AI अनुभवी डेवलपर्स की टीम की तरह काम करता है, हर बदलाव के पीछे स्वचालित UI टेस्ट के साथ।</value>
   </data>
     <data name="AppHomeTheWorkbenchShowsYourPagesOnSample" xml:space="preserve">
     <value>Workbench आपके पेजों को बनाए जाने से पहले सैंपल डेटा पर दिखाता है।</value>
@@ -5189,10 +5189,10 @@
     <value>आपके डैशबोर्ड तक सुरक्षित पहुँच</value>
     </data>
     <data name="AppHomeAiDlcTitle" xml:space="preserve">
-    <value>आपका AI कोई फ़ीचर कैसे बनाता है</value>
+    <value>AI आपके डेवलपर के रूप में</value>
   </data>
     <data name="AppHomeAiDlcIntro" xml:space="preserve">
-    <value>जैसे अनुभवी डेवलपरों की टीम करती है: बनाने से पहले यह सवाल पूछता है, पहले डिज़ाइन पर आपका फ़ीडबैक लेता है, फिर अपने काम को टेस्ट और रिव्यू करता है।</value>
+    <value>ताकि जो तकनीकी नहीं है उसे भी उच्च गुणवत्ता का काम मिले। आपका AI हर फ़ीचर वैसे ही बनाता है जैसे अनुभवी डेवलपर्स की टीम बनाती: बनाने से पहले पूछता है, पहले डिज़ाइन पर आपकी राय लेता है, फिर अपने काम को टेस्ट और रिव्यू करता है।</value>
   </data>
     <data name="AppHomeAiDlcPicture" xml:space="preserve">
     <value>आपका AI कोई फ़ीचर कदम-दर-कदम कैसे बनाता है</value>
@@ -7493,7 +7493,7 @@
     <value>ख़ुद जाँचें: {0} बिल्ड, उसका सिग्नेचर और attestation दिखाता है, साथ में वह लाइन जो GitHub CLI से उसकी पुष्टि करती है:</value>
   </data>
     <data name="AppHomeHeroLead" xml:space="preserve">
-    <value>आपका AI आपका ऐप आपके अपने कंप्यूटर पर बनाता है, शुरू से ही वेब, Android, iOS, Windows और macOS पर पूरी सुविधाओं के साथ। रिपॉज़िटरी, डेटाबेस और सर्वर पहली पंक्ति से आपके हैं, इसलिए न कुछ एक्सपोर्ट करना है और न हमारे रुकने पर कुछ खोना है।</value>
+    <value>आपका AI आपका ऐप आपके अपने कंप्यूटर पर बनाता है, शुरू से ही वेब, Android, iOS, Windows और macOS पर पूरी सुविधाओं के साथ। कोड, डेटाबेस और सर्वर पहले दिन से आपके हैं, इसलिए न कुछ एक्सपोर्ट करना है और न हमारे रुकने पर कुछ खोना है।</value>
   </data>
     <data name="AppHomeSeeDayOne" xml:space="preserve">
     <value>देखें पहला दिन कितना पूरा है</value>
@@ -7502,7 +7502,7 @@
     <value>एक लाइव ऐप, जो उसी शुरुआती बिंदु से बना है जहाँ से आपका प्रोजेक्ट शुरू होता है: पहले दिन आपका प्रोजेक्ट इतना पूरा हो सकता है</value>
   </data>
     <data name="AppHomeStartingIsFree" xml:space="preserve">
-    <value>शुरुआत मुफ़्त है · किसी खाते की ज़रूरत नहीं · कुछ सवालों के जवाब दें, फिर एक पंक्ति पेस्ट करें</value>
+    <value>शुरुआत मुफ़्त है · साइन-अप की ज़रूरत नहीं · चुनें कि आपके ऐप को क्या चाहिए, फिर बनाना शुरू करें</value>
   </data>
     <data name="AppHomeNumbersLabel" xml:space="preserve">
     <value>GitHub पर bit platform</value>
@@ -7511,10 +7511,10 @@
     <value>एक्सपोर्ट करने को कुछ नहीं, क्योंकि आपका कुछ भी हमारे पास नहीं है</value>
   </data>
     <data name="AppHomeOwnIntro" xml:space="preserve">
-    <value>आज लगभग हर जगह कोड एक्सपोर्ट करना आसान है। पीछे जो छूट जाता है वह है बैकएंड, सीक्रेट्स, होस्टिंग और आपके उपयोगकर्ता। यहाँ ये सब शुरू से ही आपके अपने खातों में होते हैं।</value>
+    <value>आज लगभग हर जगह कोड एक्सपोर्ट करना आसान है। पीछे जो छूट जाता है वह है सर्वर, डेटा, होस्टिंग और आपके उपयोगकर्ता। यहाँ ये सब शुरू से ही आपके अपने खातों में होते हैं।</value>
   </data>
     <data name="AppHomeOwnCodeText" xml:space="preserve">
-    <value>आपके अपने खाते की एक रिपॉज़िटरी में।</value>
+    <value>आपके अपने खाते की एक GitHub रिपॉज़िटरी में।</value>
   </data>
     <data name="AppHomeOwnUsersText" xml:space="preserve">
     <value>आपके डेटाबेस में, आपके सर्वर पर।</value>
@@ -7523,13 +7523,13 @@
     <value>कुंजियाँ और प्रमाणपत्र</value>
   </data>
     <data name="AppHomeOwnKeysText" xml:space="preserve">
-    <value>आपके कंप्यूटर पर बनाई जाती हैं और आपकी रिपॉज़िटरी के सीक्रेट्स में रखी जाती हैं।</value>
+    <value>आपके कंप्यूटर पर बनाई जाती हैं और आपकी GitHub रिपॉज़िटरी के सीक्रेट्स में रखी जाती हैं।</value>
   </data>
     <data name="AppHomeOwnAI" xml:space="preserve">
     <value>आपका AI</value>
   </data>
     <data name="AppHomeOwnAIText" xml:space="preserve">
-    <value>वही एजेंट और प्लान जो आप पहले से इस्तेमाल करते हैं, हमारी ओर से कोई क्रेडिट नहीं।</value>
+    <value>वही एजेंट और प्लान जो आप पहले से इस्तेमाल करते हैं, हमारी ओर से कोई अनिश्चित क्रेडिट नहीं।</value>
   </data>
     <data name="AppHomeOwnLine" xml:space="preserve">
     <value>कोई Export बटन नहीं है, क्योंकि हमारी तरफ़ एक्सपोर्ट करने को कुछ है ही नहीं।</value>

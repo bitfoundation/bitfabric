@@ -4475,7 +4475,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Un código por SMS, correo electrónico o una aplicación de autenticación. El código SMS se rellena automáticamente.</value>
   </data>
     <data name="AppHomeAFastWebsiteSearchEnginesLove" xml:space="preserve">
-    <value>Un sitio web rápido que encanta a los motores de búsqueda</value>
+    <value>Un sitio web rápido que encanta a los motores de búsqueda y a asistentes de IA como ChatGPT</value>
   </data>
     <data name="AppHomeALinkOpensInTheAppWhenItIsInstalled" xml:space="preserve">
     <value>Un enlace abre la aplicación cuando está instalada y el navegador cuando no lo está.</value>
@@ -4493,7 +4493,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Una página de estado</value>
   </data>
     <data name="AppHomeAIDLC" xml:space="preserve">
-    <value>AI-DLC</value>
+    <value>La IA como tu desarrollador</value>
   </data>
     <data name="AppHomeAccessibilityScanner" xml:space="preserve">
     <value>Escáner de accesibilidad</value>
@@ -4871,7 +4871,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Eso solo sirve para probarlas mientras desarrollas: obtienes la compilación de cada aplicación para su lanzamiento, independientemente del ordenador que uses, porque la canalización de tu proyecto se encarga de crearlas.</value>
   </data>
     <data name="AppHomeTheAIWorksLikeATeamOfExperienced2" xml:space="preserve">
-    <value>La IA trabaja como un equipo de desarrolladores experimentados, con pruebas automatizadas de la interfaz detrás de cada cambio.</value>
+    <value>Pensado para que obtengas un trabajo de calidad sin ser técnico: la IA trabaja como un equipo de desarrolladores con experiencia, con pruebas de UI automatizadas detrás de cada cambio.</value>
   </data>
     <data name="AppHomeTheWorkbenchShowsYourPagesOnSample" xml:space="preserve">
     <value>Workbench muestra tus páginas con datos de ejemplo antes de que se construyan.</value>
@@ -5189,10 +5189,10 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Acceso seguro a tus paneles</value>
     </data>
     <data name="AppHomeAiDlcTitle" xml:space="preserve">
-    <value>Cómo tu IA crea una función</value>
+    <value>La IA como tu desarrollador</value>
   </data>
     <data name="AppHomeAiDlcIntro" xml:space="preserve">
-    <value>Como lo haría un equipo de desarrolladores experimentados: pregunta antes de construir, primero recoge tus comentarios sobre el diseño y después prueba y revisa su propio trabajo.</value>
+    <value>Pensado para que quien no es técnico obtenga un trabajo de calidad. Tu IA construye cada función como lo haría un equipo de desarrolladores con experiencia: pregunta antes de construir, recoge primero tu opinión sobre el diseño y luego prueba y revisa su propio trabajo.</value>
   </data>
     <data name="AppHomeAiDlcPicture" xml:space="preserve">
     <value>Cómo tu IA crea una función, paso a paso</value>
@@ -7493,7 +7493,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Compruébalo tú mismo: {0} muestra la compilación, su firma y su atestación, con la línea que la verifica mediante la CLI de GitHub:</value>
   </data>
     <data name="AppHomeHeroLead" xml:space="preserve">
-    <value>Tu IA construye tu app en tu ordenador, completa desde el primer día en web, Android, iOS, Windows y macOS. El repositorio, la base de datos y el servidor son tuyos desde la primera línea, así que no hay nada que exportar ni nada que perder si dejamos de existir.</value>
+    <value>Tu IA construye tu app en tu ordenador, completa desde el primer día en web, Android, iOS, Windows y macOS. El código, la base de datos y el servidor son tuyos desde el principio, así que no hay nada que exportar ni nada que perder si dejamos de existir.</value>
   </data>
     <data name="AppHomeSeeDayOne" xml:space="preserve">
     <value>Mira lo completo que es el primer día</value>
@@ -7502,7 +7502,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Una app real hecha desde el mismo punto de partida que la tuya: así de completo puede ser tu proyecto el primer día</value>
   </data>
     <data name="AppHomeStartingIsFree" xml:space="preserve">
-    <value>Empezar es gratis · Sin cuenta · Responde a unas preguntas y pega una línea</value>
+    <value>Empezar es gratis · Sin registro · Elige lo que necesita tu app y empieza a construir</value>
   </data>
     <data name="AppHomeNumbersLabel" xml:space="preserve">
     <value>bit platform en GitHub</value>
@@ -7511,10 +7511,10 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Nada que exportar, porque nada tuyo está con nosotros</value>
   </data>
     <data name="AppHomeOwnIntro" xml:space="preserve">
-    <value>Exportar el código es fácil casi en todas partes. Lo que se queda atrás es el backend, los secretos, el hosting y tus usuarios. Aquí, todo eso empieza en tus propias cuentas.</value>
+    <value>Exportar el código es fácil casi en todas partes. Lo que se queda atrás es el servidor, los datos, el hosting y tus usuarios. Aquí, todo eso empieza en tus propias cuentas.</value>
   </data>
     <data name="AppHomeOwnCodeText" xml:space="preserve">
-    <value>En un repositorio de tu propia cuenta.</value>
+    <value>En un repositorio de GitHub de tu propia cuenta.</value>
   </data>
     <data name="AppHomeOwnUsersText" xml:space="preserve">
     <value>En tu base de datos, en tu servidor.</value>
@@ -7523,13 +7523,13 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Claves y certificados</value>
   </data>
     <data name="AppHomeOwnKeysText" xml:space="preserve">
-    <value>Creadas en tu ordenador y guardadas en los secretos de tu repositorio.</value>
+    <value>Creadas en tu ordenador y guardadas en los secretos de tu repositorio de GitHub.</value>
   </data>
     <data name="AppHomeOwnAI" xml:space="preserve">
     <value>Tu IA</value>
   </data>
     <data name="AppHomeOwnAIText" xml:space="preserve">
-    <value>El agente y el plan que ya usas, sin créditos nuestros.</value>
+    <value>El agente y el plan que ya usas, sin créditos impredecibles nuestros.</value>
   </data>
     <data name="AppHomeOwnLine" xml:space="preserve">
     <value>No hay botón de Exportar, porque de nuestro lado no hay nada que exportar.</value>

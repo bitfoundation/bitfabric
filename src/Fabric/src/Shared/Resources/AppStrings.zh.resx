@@ -4475,7 +4475,7 @@
     <value>通过短信、电子邮件或身份验证器应用发送验证码。短信验证码会自动填入。</value>
   </data>
     <data name="AppHomeAFastWebsiteSearchEnginesLove" xml:space="preserve">
-    <value>搜索引擎喜爱的快速网站</value>
+    <value>搜索引擎和 ChatGPT 等 AI 助手都喜爱的快速网站</value>
   </data>
     <data name="AppHomeALinkOpensInTheAppWhenItIsInstalled" xml:space="preserve">
     <value>应用已安装时，链接会在应用中打开；未安装时，则会在浏览器中打开。</value>
@@ -4493,7 +4493,7 @@
     <value>状态页面</value>
   </data>
     <data name="AppHomeAIDLC" xml:space="preserve">
-    <value>AI-DLC</value>
+    <value>AI 就是你的开发者</value>
   </data>
     <data name="AppHomeAccessibilityScanner" xml:space="preserve">
     <value>无障碍扫描器</value>
@@ -4871,7 +4871,7 @@
     <value>这些功能仅供您在构建过程中试用：无论使用哪台电脑，您都能获得每个应用的发布构建版本，因为项目的流水线会完成构建</value>
   </data>
     <data name="AppHomeTheAIWorksLikeATeamOfExperienced2" xml:space="preserve">
-    <value>AI 像一支经验丰富的开发团队一样工作，每次更改背后都有自动化 UI 测试</value>
+    <value>让不懂技术的你也能得到高质量的成果：AI 像一支经验丰富的开发团队一样工作，每次改动背后都有自动化 UI 测试。</value>
   </data>
     <data name="AppHomeTheWorkbenchShowsYourPagesOnSample" xml:space="preserve">
     <value>Workbench 会在页面构建完成前，使用示例数据展示您的页面</value>
@@ -5189,10 +5189,10 @@
     <value>安全访问控制台</value>
     </data>
     <data name="AppHomeAiDlcTitle" xml:space="preserve">
-    <value>你的 AI 如何构建一项功能</value>
+    <value>AI 就是你的开发者</value>
   </data>
     <data name="AppHomeAiDlcIntro" xml:space="preserve">
-    <value>就像一支经验丰富的开发团队那样：先提问再动手，先听取你对设计的反馈，然后测试并审查自己的工作。</value>
+    <value>让不懂技术的人也能得到高质量的成果。你的 AI 会像一支经验丰富的开发团队那样构建每个功能：动手前先提问，先听取你对设计的反馈，再测试并审查自己的工作。</value>
   </data>
     <data name="AppHomeAiDlcPicture" xml:space="preserve">
     <value>你的 AI 如何一步步构建一项功能</value>
@@ -7493,7 +7493,7 @@
     <value>自己检查：{0} 会显示构建、其签名和证明，以及通过 GitHub CLI 验证它的那一行：</value>
   </data>
     <data name="AppHomeHeroLead" xml:space="preserve">
-    <value>你的 AI 在你自己的电脑上构建你的应用，从第一天起就功能完整，覆盖 Web、Android、iOS、Windows 和 macOS。代码仓库、数据库和服务器从第一行起就属于你，所以没有什么需要导出，即使我们停止运营你也不会失去任何东西。</value>
+    <value>你的 AI 在你自己的电脑上构建你的应用，从第一天起就功能完整，覆盖 Web、Android、iOS、Windows 和 macOS。代码、数据库和服务器从一开始就属于你，所以没有什么需要导出，即使我们停止运营你也不会失去任何东西。</value>
   </data>
     <data name="AppHomeSeeDayOne" xml:space="preserve">
     <value>看看第一天有多完整</value>
@@ -7502,7 +7502,7 @@
     <value>一个与你的项目从同一起点构建的在线应用：你的项目在第一天就能完整到这种程度</value>
   </data>
     <data name="AppHomeStartingIsFree" xml:space="preserve">
-    <value>免费开始 · 无需账号 · 回答几个问题，再粘贴一行命令</value>
+    <value>免费开始 · 无需注册 · 选择你的应用需要什么，然后开始构建</value>
   </data>
     <data name="AppHomeNumbersLabel" xml:space="preserve">
     <value>GitHub 上的 bit platform</value>
@@ -7511,10 +7511,10 @@
     <value>无需导出，因为你的任何东西都不在我们这里</value>
   </data>
     <data name="AppHomeOwnIntro" xml:space="preserve">
-    <value>如今几乎在哪里导出代码都很容易。被留下的是后端、密钥、托管和你的用户。在这里，它们从一开始就在你自己的账户里。</value>
+    <value>如今几乎在哪里导出代码都很容易。被留下的是服务器、数据、托管和你的用户。在这里，它们从一开始就在你自己的账户里。</value>
   </data>
     <data name="AppHomeOwnCodeText" xml:space="preserve">
-    <value>在你自己账户下的代码仓库里。</value>
+    <value>在你自己账户下的 GitHub 代码仓库里。</value>
   </data>
     <data name="AppHomeOwnUsersText" xml:space="preserve">
     <value>在你的数据库里，在你的服务器上。</value>
@@ -7523,13 +7523,13 @@
     <value>密钥和证书</value>
   </data>
     <data name="AppHomeOwnKeysText" xml:space="preserve">
-    <value>在你的电脑上生成，保存在你代码仓库的机密（secrets）中。</value>
+    <value>在你的电脑上生成，保存在你 GitHub 代码仓库的机密（secrets）中。</value>
   </data>
     <data name="AppHomeOwnAI" xml:space="preserve">
     <value>你的 AI</value>
   </data>
     <data name="AppHomeOwnAIText" xml:space="preserve">
-    <value>就用你已在使用的智能体和订阅方案，我们不卖任何点数。</value>
+    <value>就用你已在使用的智能体和订阅方案，我们不卖任何难以预估的点数。</value>
   </data>
     <data name="AppHomeOwnLine" xml:space="preserve">
     <value>没有“导出”按钮，因为我们这边根本没有什么可导出的。</value>

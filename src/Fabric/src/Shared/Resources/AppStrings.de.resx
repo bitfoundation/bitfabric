@@ -4475,7 +4475,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Ein Code per SMS, E-Mail oder Authentifizierungs-App. Der SMS-Code wird automatisch ausgefüllt.</value>
   </data>
     <data name="AppHomeAFastWebsiteSearchEnginesLove" xml:space="preserve">
-    <value>Eine schnelle Website, die Suchmaschinen lieben</value>
+    <value>Eine schnelle Website, die Suchmaschinen und KI-Assistenten wie ChatGPT lieben</value>
   </data>
     <data name="AppHomeALinkOpensInTheAppWhenItIsInstalled" xml:space="preserve">
     <value>Ein Link öffnet die App, wenn sie installiert ist, und andernfalls den Browser.</value>
@@ -4493,7 +4493,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Eine Statusseite</value>
   </data>
     <data name="AppHomeAIDLC" xml:space="preserve">
-    <value>AI-DLC</value>
+    <value>KI als Ihr Entwickler</value>
   </data>
     <data name="AppHomeAccessibilityScanner" xml:space="preserve">
     <value>Barrierefreiheitsscanner</value>
@@ -4871,7 +4871,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Das ist nur zum Ausprobieren während der Entwicklung: Du erhältst den Release-Build jeder App auf jedem Computer, den du verwendest, da die Pipeline deines Projekts diese Builds erstellt.</value>
   </data>
     <data name="AppHomeTheAIWorksLikeATeamOfExperienced2" xml:space="preserve">
-    <value>Die KI arbeitet wie ein Team erfahrener Entwickler, mit automatisierten UI-Tests hinter jeder Änderung.</value>
+    <value>Damit Sie ohne technisches Wissen hochwertige Ergebnisse bekommen: Die KI arbeitet wie ein Team erfahrener Entwickler, mit automatisierten UI-Tests hinter jeder Änderung.</value>
   </data>
     <data name="AppHomeTheWorkbenchShowsYourPagesOnSample" xml:space="preserve">
     <value>Die Workbench zeigt deine Seiten mit Beispieldaten, bevor sie erstellt werden.</value>
@@ -5189,10 +5189,10 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Sicherer Zugriff auf Ihre Dashboards</value>
     </data>
     <data name="AppHomeAiDlcTitle" xml:space="preserve">
-    <value>Wie Ihre KI ein Feature baut</value>
+    <value>KI als Ihr Entwickler</value>
   </data>
     <data name="AppHomeAiDlcIntro" xml:space="preserve">
-    <value>So wie ein Team erfahrener Entwickler: Die KI fragt, bevor sie baut, holt zuerst Ihr Feedback zum Design ein und testet und prüft dann ihre eigene Arbeit.</value>
+    <value>Damit auch, wer nicht technisch ist, hochwertige Ergebnisse bekommt. Ihre KI baut jede Funktion so, wie es ein Team erfahrener Entwickler täte: Sie fragt, bevor sie baut, holt zuerst Ihr Feedback zum Design ein und testet und prüft dann ihre eigene Arbeit.</value>
   </data>
     <data name="AppHomeAiDlcPicture" xml:space="preserve">
     <value>Wie Ihre KI ein Feature baut, Schritt für Schritt</value>
@@ -7493,7 +7493,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Prüf es selbst: {0} zeigt den Build, seine Signatur und seine Attestation, mit der Zeile, die ihn über die GitHub CLI prüft:</value>
   </data>
     <data name="AppHomeHeroLead" xml:space="preserve">
-    <value>Ihre KI baut Ihre App auf Ihrem Computer, von Anfang an voll ausgestattet für Web, Android, iOS, Windows und macOS. Repository, Datenbank und Server gehören Ihnen ab der ersten Zeile – es gibt nichts zu exportieren und nichts zu verlieren, falls es uns nicht mehr gibt.</value>
+    <value>Ihre KI baut Ihre App auf Ihrem Computer, von Anfang an voll ausgestattet für Web, Android, iOS, Windows und macOS. Code, Datenbank und Server gehören Ihnen vom ersten Tag an – es gibt nichts zu exportieren und nichts zu verlieren, falls es uns nicht mehr gibt.</value>
   </data>
     <data name="AppHomeSeeDayOne" xml:space="preserve">
     <value>Sehen Sie, wie komplett Tag eins ist</value>
@@ -7502,7 +7502,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Eine echte App, gebaut vom selben Ausgangspunkt wie Ihre: So komplett kann Ihr Projekt am ersten Tag sein</value>
   </data>
     <data name="AppHomeStartingIsFree" xml:space="preserve">
-    <value>Der Start ist kostenlos · Kein Konto nötig · Ein paar Fragen beantworten, dann eine Zeile einfügen</value>
+    <value>Der Start ist kostenlos · Keine Registrierung nötig · Wählen Sie, was Ihre App braucht, und legen Sie los</value>
   </data>
     <data name="AppHomeNumbersLabel" xml:space="preserve">
     <value>bit platform auf GitHub</value>
@@ -7511,10 +7511,10 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Nichts zu exportieren, denn nichts von Ihnen liegt bei uns</value>
   </data>
     <data name="AppHomeOwnIntro" xml:space="preserve">
-    <value>Code zu exportieren ist heute fast überall einfach. Zurück bleiben das Backend, die Secrets, das Hosting und Ihre Benutzer. Hier liegen sie alle von Anfang an in Ihren eigenen Konten.</value>
+    <value>Code zu exportieren ist heute fast überall einfach. Zurück bleiben der Server, die Daten, das Hosting und Ihre Benutzer. Hier liegen sie alle von Anfang an in Ihren eigenen Konten.</value>
   </data>
     <data name="AppHomeOwnCodeText" xml:space="preserve">
-    <value>In einem Repository in Ihrem eigenen Konto.</value>
+    <value>In einem GitHub-Repository in Ihrem eigenen Konto.</value>
   </data>
     <data name="AppHomeOwnUsersText" xml:space="preserve">
     <value>In Ihrer Datenbank, auf Ihrem Server.</value>
@@ -7523,13 +7523,13 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Schlüssel und Zertifikate</value>
   </data>
     <data name="AppHomeOwnKeysText" xml:space="preserve">
-    <value>Auf Ihrem Computer erzeugt und in den Secrets Ihres Repositorys aufbewahrt.</value>
+    <value>Auf Ihrem Computer erzeugt und in den Secrets Ihres GitHub-Repositorys aufbewahrt.</value>
   </data>
     <data name="AppHomeOwnAI" xml:space="preserve">
     <value>Ihre KI</value>
   </data>
     <data name="AppHomeOwnAIText" xml:space="preserve">
-    <value>Der Agent und der Tarif, die Sie schon nutzen, ohne Credits von uns.</value>
+    <value>Der Agent und der Tarif, die Sie schon nutzen, ohne unberechenbare Credits von uns.</value>
   </data>
     <data name="AppHomeOwnLine" xml:space="preserve">
     <value>Es gibt keinen Export-Button, weil es bei uns nichts zu exportieren gibt.</value>

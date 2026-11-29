@@ -4493,7 +4493,7 @@
     <value>کد با پیامک، ایمیل یا اپ Authenticator. کد پیامکی خودش پر می‌شود.</value>
   </data>
     <data name="AppHomeAFastWebsiteSearchEnginesLove" xml:space="preserve">
-    <value>یک وب‌سایت سریع که موتورهای جستجو دوستش دارند</value>
+    <value>یک وب‌سایت سریع که موتورهای جستجو و AIهایی مثل ChatGPT دوستش دارند</value>
   </data>
     <data name="AppHomeALinkOpensInTheAppWhenItIsInstalled" xml:space="preserve">
     <value>لینک، وقتی اپ نصب است در اپ باز می‌شود، و وقتی نیست در مرورگر.</value>
@@ -4511,7 +4511,7 @@
     <value>صفحهٔ وضعیت</value>
   </data>
     <data name="AppHomeAIDLC" xml:space="preserve">
-    <value>AI-DLC</value>
+    <value>AI به‌عنوان توسعه‌دهندهٔ شما</value>
   </data>
     <data name="AppHomeAccessibilityScanner" xml:space="preserve">
     <value>اسکنر دسترس‌پذیری</value>
@@ -4907,7 +4907,7 @@
     <value>این فقط برای امتحان موقع ساختن است: build نسخهٔ انتشار همهٔ اپ‌ها را، با هر کامپیوتری که داشته باشید، pipeline پروژه‌تان برایتان می‌سازد.</value>
   </data>
     <data name="AppHomeTheAIWorksLikeATeamOfExperienced2" xml:space="preserve">
-    <value>AI مثل تیمی از توسعه‌دهندگان باتجربه کار می‌کند، با UI testهای خودکار پشت هر تغییر.</value>
+    <value>ساخته شده تا بدون دانش فنی هم خروجی باکیفیت بگیرید: AI مثل تیمی از توسعه‌دهندگان باتجربه کار می‌کند، با UI testهای خودکار پشت هر تغییر.</value>
   </data>
     <data name="AppHomeTheWorkbenchShowsYourPagesOnSample" xml:space="preserve">
     <value>Workbench صفحه‌هایتان را پیش از ساخته شدن، روی دادهٔ نمونه نشان می‌دهد.</value>
@@ -5225,10 +5225,10 @@
     <value>دسترسی امن به Dashboardهای شما</value>
     </data>
     <data name="AppHomeAiDlcTitle" xml:space="preserve">
-    <value>AI شما چطور یک قابلیت را می‌سازد</value>
+    <value>AI به‌عنوان توسعه‌دهندهٔ شما</value>
   </data>
     <data name="AppHomeAiDlcIntro" xml:space="preserve">
-    <value>همان‌طور که تیمی از توسعه‌دهندگان باتجربه کار می‌کند: پیش از ساختن سؤال می‌پرسد، اول نظر شما را درباره‌ی طراحی می‌گیرد، بعد کار خودش را تست و review می‌کند.</value>
+    <value>ساخته شده تا کسی که فنی نیست هم خروجی باکیفیت بگیرد. AI شما هر قابلیت را همان‌طور می‌سازد که تیمی از توسعه‌دهندگان باتجربه می‌سازد: پیش از ساختن سؤال می‌پرسد، اول نظر شما را درباره‌ی طراحی می‌گیرد، بعد کار خودش را تست و review می‌کند.</value>
   </data>
     <data name="AppHomeAiDlcPicture" xml:space="preserve">
     <value>AI شما چطور قدم‌به‌قدم یک قابلیت را می‌سازد</value>
@@ -8830,7 +8830,7 @@
     <value>خودتان بررسی کنید: {0} build، امضا و attestation آن را نشان می‌دهد، همراه خطی که با GitHub CLI درستی‌اش را می‌سنجد:</value>
   </data>
     <data name="AppHomeHeroLead" xml:space="preserve">
-    <value>AI شما اپ‌تان را روی کامپیوتر خودتان می‌سازد و از همان اول با همهٔ امکانات روی وب، Android، iOS، Windows و macOS شروع می‌کند. repository، پایگاه داده و سرور از همان خط اول مال شماست؛ پس چیزی برای خروجی گرفتن نیست و اگر ما نباشیم چیزی از دست نمی‌دهید.</value>
+    <value>AI شما اپ‌تان را روی کامپیوتر خودتان می‌سازد و از همان اول با همهٔ امکانات روی وب، Android، iOS، Windows و macOS شروع می‌کند. کد، پایگاه داده و سرور از روز اول مال شماست؛ پس چیزی برای خروجی گرفتن نیست و اگر ما نباشیم چیزی از دست نمی‌دهید.</value>
   </data>
     <data name="AppHomeSeeDayOne" xml:space="preserve">
     <value>ببینید روز اول چقدر کامل است</value>
@@ -8839,7 +8839,7 @@
     <value>یک اپ واقعی که از همان نقطهٔ شروعِ پروژهٔ شما ساخته شده: پروژهٔ شما از روز اول تا این حد می‌تواند کامل باشد</value>
   </data>
     <data name="AppHomeStartingIsFree" xml:space="preserve">
-    <value>شروع رایگان است · حساب کاربری لازم نیست · به چند سؤال جواب دهید، بعد یک خط را بچسبانید</value>
+    <value>شروع رایگان است · ثبت‌نام لازم نیست · انتخاب کنید اپ‌تان چه لازم دارد، بعد ساختن را شروع کنید</value>
   </data>
     <data name="AppHomeNumbersLabel" xml:space="preserve">
     <value>bit platform در GitHub</value>
@@ -8848,10 +8848,10 @@
     <value>چیزی برای خروجی گرفتن نیست، چون چیزی از شما پیش ما نیست</value>
   </data>
     <data name="AppHomeOwnIntro" xml:space="preserve">
-    <value>امروز تقریباً همه‌جا خروجی گرفتن از کد آسان است. آنچه جا می‌ماند backend، secretها، میزبانی و کاربران شماست. این‌جا همهٔ این‌ها از همان اول در حساب‌های خودتان است.</value>
+    <value>امروز تقریباً همه‌جا خروجی گرفتن از کد آسان است. آنچه جا می‌ماند سرور، داده‌ها، میزبانی و کاربران شماست. این‌جا همهٔ این‌ها از همان اول در حساب‌های خودتان است.</value>
   </data>
     <data name="AppHomeOwnCodeText" xml:space="preserve">
-    <value>در یک repository در حساب خودتان.</value>
+    <value>در یک GitHub repository در حساب خودتان.</value>
   </data>
     <data name="AppHomeOwnUsersText" xml:space="preserve">
     <value>در پایگاه دادهٔ شما، روی سرور شما.</value>
@@ -8860,13 +8860,13 @@
     <value>کلیدها و گواهی‌ها</value>
   </data>
     <data name="AppHomeOwnKeysText" xml:space="preserve">
-    <value>روی کامپیوتر خودتان ساخته و در secretهای repository خودتان نگه داشته می‌شوند.</value>
+    <value>روی کامپیوتر خودتان ساخته و در secretهای GitHub repository خودتان نگه داشته می‌شوند.</value>
   </data>
     <data name="AppHomeOwnAI" xml:space="preserve">
     <value>AI شما</value>
   </data>
     <data name="AppHomeOwnAIText" xml:space="preserve">
-    <value>همان agent و پلنی که الان استفاده می‌کنید، بدون Credit از ما.</value>
+    <value>همان agent و پلنی که الان استفاده می‌کنید، بدون Creditهای غیرقابل‌پیش‌بینی از ما.</value>
   </data>
     <data name="AppHomeOwnLine" xml:space="preserve">
     <value>دکمهٔ Export وجود ندارد، چون سمت ما چیزی برای خروجی گرفتن نیست.</value>

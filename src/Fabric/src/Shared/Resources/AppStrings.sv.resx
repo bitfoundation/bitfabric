@@ -4475,7 +4475,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>En kod via SMS, e-post eller en autentiseringsapp. SMS-koden fylls i automatiskt.</value>
   </data>
     <data name="AppHomeAFastWebsiteSearchEnginesLove" xml:space="preserve">
-    <value>En snabb webbplats som sökmotorerna älskar</value>
+    <value>En snabb webbplats som sökmotorer och AI-assistenter som ChatGPT älskar</value>
   </data>
     <data name="AppHomeALinkOpensInTheAppWhenItIsInstalled" xml:space="preserve">
     <value>En länk öppnar appen när den är installerad och webbläsaren när den inte är det.</value>
@@ -4493,7 +4493,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>En statussida</value>
   </data>
     <data name="AppHomeAIDLC" xml:space="preserve">
-    <value>AI-DLC</value>
+    <value>AI som din utvecklare</value>
   </data>
     <data name="AppHomeAccessibilityScanner" xml:space="preserve">
     <value>Tillgänglighetsskanner</value>
@@ -4871,7 +4871,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Det gäller bara när du provar dem medan du bygger: du får varje apps releasebygge oavsett vilken dator du använder, eftersom projektets pipeline skapar dem.</value>
   </data>
     <data name="AppHomeTheAIWorksLikeATeamOfExperienced2" xml:space="preserve">
-    <value>AI:n fungerar som ett team av erfarna utvecklare, med automatiserade UI-tester bakom varje ändring.</value>
+    <value>Så att du får arbete av hög kvalitet utan att vara teknisk: AI:n arbetar som ett team av erfarna utvecklare, med automatiska UI-tester bakom varje ändring.</value>
   </data>
     <data name="AppHomeTheWorkbenchShowsYourPagesOnSample" xml:space="preserve">
     <value>Workbench visar dina sidor med exempeldata innan de byggs.</value>
@@ -5189,10 +5189,10 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Säker åtkomst till dina instrumentpaneler</value>
     </data>
     <data name="AppHomeAiDlcTitle" xml:space="preserve">
-    <value>Så bygger din AI en funktion</value>
+    <value>AI som din utvecklare</value>
   </data>
     <data name="AppHomeAiDlcIntro" xml:space="preserve">
-    <value>Så som ett team av erfarna utvecklare skulle göra: den frågar innan den bygger, tar först in din feedback på designen och testar och granskar sedan sitt eget arbete.</value>
+    <value>Så att den som inte är teknisk får arbete av hög kvalitet. Din AI bygger varje funktion som ett team av erfarna utvecklare skulle göra: den frågar innan den bygger, tar in din feedback på designen först och testar och granskar sedan sitt eget arbete.</value>
   </data>
     <data name="AppHomeAiDlcPicture" xml:space="preserve">
     <value>Så bygger din AI en funktion, steg för steg</value>
@@ -7493,7 +7493,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Kontrollera själv: {0} visar bygget, dess signatur och dess attestering, med raden som verifierar det via GitHub CLI:</value>
   </data>
     <data name="AppHomeHeroLead" xml:space="preserve">
-    <value>Din AI bygger din app på din dator, komplett från början på webben, Android, iOS, Windows och macOS. Repositoryt, databasen och servern är dina från första raden, så det finns inget att exportera och inget att förlora om vi slutar.</value>
+    <value>Din AI bygger din app på din dator, komplett från början på webben, Android, iOS, Windows och macOS. Koden, databasen och servern är dina från första dagen, så det finns inget att exportera och inget att förlora om vi slutar.</value>
   </data>
     <data name="AppHomeSeeDayOne" xml:space="preserve">
     <value>Se hur komplett dag ett är</value>
@@ -7502,7 +7502,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>En riktig app byggd från samma startpunkt som din: så komplett kan ditt projekt vara dag ett</value>
   </data>
     <data name="AppHomeStartingIsFree" xml:space="preserve">
-    <value>Att börja är gratis · Inget konto behövs · Besvara några frågor och klistra in en rad</value>
+    <value>Att börja är gratis · Ingen registrering krävs · Välj vad din app behöver och börja bygga</value>
   </data>
     <data name="AppHomeNumbersLabel" xml:space="preserve">
     <value>bit platform på GitHub</value>
@@ -7511,10 +7511,10 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Inget att exportera, eftersom inget av ditt finns hos oss</value>
   </data>
     <data name="AppHomeOwnIntro" xml:space="preserve">
-    <value>Att exportera koden är enkelt nästan överallt nu. Det som blir kvar är backend, hemligheterna, hostingen och dina användare. Här börjar allt det i dina egna konton.</value>
+    <value>Att exportera koden är enkelt nästan överallt nu. Det som blir kvar är servern, datan, hostingen och dina användare. Här börjar allt det i dina egna konton.</value>
   </data>
     <data name="AppHomeOwnCodeText" xml:space="preserve">
-    <value>I ett repository i ditt eget konto.</value>
+    <value>I ett GitHub-repository i ditt eget konto.</value>
   </data>
     <data name="AppHomeOwnUsersText" xml:space="preserve">
     <value>I din databas, på din server.</value>
@@ -7523,13 +7523,13 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Nycklar och certifikat</value>
   </data>
     <data name="AppHomeOwnKeysText" xml:space="preserve">
-    <value>Skapade på din dator och sparade i ditt repositorys hemligheter.</value>
+    <value>Skapade på din dator och sparade i ditt GitHub-repositorys hemligheter.</value>
   </data>
     <data name="AppHomeOwnAI" xml:space="preserve">
     <value>Din AI</value>
   </data>
     <data name="AppHomeOwnAIText" xml:space="preserve">
-    <value>Agenten och abonnemanget du redan använder, utan krediter från oss.</value>
+    <value>Agenten och abonnemanget du redan använder, utan oförutsägbara krediter från oss.</value>
   </data>
     <data name="AppHomeOwnLine" xml:space="preserve">
     <value>Det finns ingen Exportera-knapp, eftersom det inte finns något hos oss att exportera.</value>
