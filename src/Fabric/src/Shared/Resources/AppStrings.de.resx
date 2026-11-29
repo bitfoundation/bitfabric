@@ -2575,9 +2575,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <data name="NewProjectFaqAccount" xml:space="preserve">
     <value>Benötige ich ein Konto?</value>
   </data>
-    <data name="NewProjectFaqAccountAnswer" xml:space="preserve">
-    <value>Nein. Du erstellst später nur dann eines, wenn du möchtest, dass wir deine laufende App überwachen und dich benachrichtigen, wenn etwas kaputtgeht.</value>
-  </data>
     <data name="NewProjectFaqCost" xml:space="preserve">
     <value>Was kostet das?</value>
   </data>

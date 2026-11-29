@@ -2575,9 +2575,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <data name="NewProjectFaqAccount" xml:space="preserve">
     <value>Heb ik een account nodig?</value>
   </data>
-    <data name="NewProjectFaqAccountAnswer" xml:space="preserve">
-    <value>Nee. Je maakt later alleen een account als je wilt dat wij je live app in de gaten houden en je laten weten wanneer er iets stukgaat.</value>
-  </data>
     <data name="NewProjectFaqCost" xml:space="preserve">
     <value>Wat kost het?</value>
   </data>

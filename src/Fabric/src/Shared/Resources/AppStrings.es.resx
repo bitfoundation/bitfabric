@@ -2575,9 +2575,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <data name="NewProjectFaqAccount" xml:space="preserve">
     <value>¿Necesito una cuenta?</value>
   </data>
-    <data name="NewProjectFaqAccountAnswer" xml:space="preserve">
-    <value>No. Solo crearás una más adelante si quieres que vigilemos tu aplicación en producción y te avisemos cuando algo se rompa.</value>
-  </data>
     <data name="NewProjectFaqCost" xml:space="preserve">
     <value>¿Cuánto cuesta?</value>
   </data>

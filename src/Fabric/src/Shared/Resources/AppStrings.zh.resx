@@ -2575,9 +2575,6 @@
     <data name="NewProjectFaqAccount" xml:space="preserve">
     <value>需要账户吗？</value>
   </data>
-    <data name="NewProjectFaqAccountAnswer" xml:space="preserve">
-    <value>不需要。只有当您希望我们监测正在运行的应用并在出现故障时通知您，之后才需要创建账户。</value>
-  </data>
     <data name="NewProjectFaqCost" xml:space="preserve">
     <value>费用是多少？</value>
   </data>

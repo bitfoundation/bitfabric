@@ -2575,9 +2575,6 @@
     <data name="NewProjectFaqAccount" xml:space="preserve">
     <value>क्या मुझे किसी खाते की ज़रूरत है?</value>
   </data>
-    <data name="NewProjectFaqAccountAnswer" xml:space="preserve">
-    <value>नहीं। बाद में केवल तभी खाता बनाएँ जब आप चाहते हों कि हम आपके लाइव ऐप पर नज़र रखें और कुछ खराब होने पर आपको बताएँ।</value>
-  </data>
     <data name="NewProjectFaqCost" xml:space="preserve">
     <value>इसकी लागत क्या है?</value>
   </data>

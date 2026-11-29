@@ -2575,9 +2575,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <data name="NewProjectFaqAccount" xml:space="preserve">
     <value>Behöver jag ett konto?</value>
   </data>
-    <data name="NewProjectFaqAccountAnswer" xml:space="preserve">
-    <value>Nej. Du skapar ett senare endast om du vill att vi ska bevaka den publicerade appen och berätta när något går sönder.</value>
-  </data>
     <data name="NewProjectFaqCost" xml:space="preserve">
     <value>Vad kostar det?</value>
   </data>

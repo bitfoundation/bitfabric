@@ -2575,9 +2575,6 @@
     <data name="NewProjectFaqAccount" xml:space="preserve">
     <value>هل أحتاج إلى حساب؟</value>
   </data>
-    <data name="NewProjectFaqAccountAnswer" xml:space="preserve">
-    <value>لا. تنشئ حسابًا لاحقًا فقط إذا أردت منا مراقبة تطبيقك المباشر وإخبارك عند حدوث عطل.</value>
-  </data>
     <data name="NewProjectFaqCost" xml:space="preserve">
     <value>ما التكلفة؟</value>
   </data>

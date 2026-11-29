@@ -2600,7 +2600,7 @@
     <value>حساب کاربری لازم دارم؟</value>
   </data>
     <data name="NewProjectFaqAccountAnswer" xml:space="preserve">
-    <value>نه. فقط اگر بخواهید ما مراقب اپ منتشرشده‌تان باشیم و وقتی چیزی خراب شد خبرتان کنیم، بعداً یکی می‌سازید.</value>
+    <value>برای شروع نه. وقتی License پروژه‌تان را بگیرید، از جمله License رایگان پروژهٔ اول، یا بخواهید ما مراقب اپ منتشرشده‌تان باشیم و وقتی چیزی خراب شد خبرتان کنیم، یکی می‌سازید.</value>
   </data>
     <data name="NewProjectFaqCost" xml:space="preserve">
     <value>چقدر خرج دارد؟</value>
@@ -9877,7 +9877,7 @@
     <value>چیزی از اپ شما متوقف نمی‌شود؛ فقط ساختن منتظر پلن AI شما می‌ماند</value>
   </data>
   <data name="CompareEmptyStopPayingOurs" xml:space="preserve">
-    <value>همین‌طور: چیزی از اپ شما متوقف نمی‌شود، و فقط ساختن منتظر پلن AI شما می‌ماند</value>
+    <value>اپ شما به کارش ادامه می‌دهد، همان‌طور که از یک پروژهٔ خالی. Monitoring متوقف می‌شود و feature یا fix تازه تا تمدید منتظر می‌ماند؛ ساختن هم در هر دو حالت منتظر پلن AI شماست.</value>
   </data>
   <data name="CompareEmptyPlatforms" xml:space="preserve">
     <value>هر پلتفرم اپ دیگری است که AI شما باید بسازد و تست کند</value>

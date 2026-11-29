@@ -2600,7 +2600,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Do I need an account?</value>
   </data>
     <data name="NewProjectFaqAccountAnswer" xml:space="preserve">
-    <value>No. You make one later only if you want us to watch your live app and tell you when something breaks.</value>
+    <value>Not to start. You make one when you take your project's license, the free one for your first project included, or want us to watch your live app and tell you when something breaks.</value>
   </data>
     <data name="NewProjectFaqCost" xml:space="preserve">
     <value>What does it cost?</value>
@@ -9877,7 +9877,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Nothing of your app pauses; only the building waits for your AI plan</value>
   </data>
   <data name="CompareEmptyStopPayingOurs" xml:space="preserve">
-    <value>The same: nothing of your app pauses, and only the building waits for your AI plan</value>
+    <value>Your app keeps running, as it would from an empty project. Monitoring stops, and a new feature or fix waits until you renew; building waits for your AI plan either way.</value>
   </data>
   <data name="CompareEmptyPlatforms" xml:space="preserve">
     <value>Each platform is another app for your AI to build and test</value>

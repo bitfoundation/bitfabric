@@ -2575,9 +2575,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <data name="NewProjectFaqAccount" xml:space="preserve">
     <value>Dois-je créer un compte ?</value>
   </data>
-    <data name="NewProjectFaqAccountAnswer" xml:space="preserve">
-    <value>Non. Vous n'en créez un plus tard que si vous voulez que nous surveillions votre application en ligne et vous prévenions en cas de problème.</value>
-  </data>
     <data name="NewProjectFaqCost" xml:space="preserve">
     <value>Combien cela coûte-t-il ?</value>
   </data>
