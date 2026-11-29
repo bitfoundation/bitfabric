@@ -19,7 +19,14 @@
                             ValueChanged="(string? value) => Pick(value)"
                             AriaLabelledBy="@HeadingId"
                             Disabled="CanAnswer is false"
-                            Class="ask-options" />
+                            Class="ask-options">
+                <ItemSuffixTemplate Context="item">
+                    @if (IsRecommended(item.Value))
+                    {
+                        <BitTag Text="@RecommendedText" Size="BitSize.Small" Color="BitColor.Success" Variant="BitVariant.Outline" Class="ask-recommended" />
+                    }
+                </ItemSuffixTemplate>
+            </BitChoiceGroup>
             break;
 
         case WorkbenchProgressAskKind.Choices:
@@ -27,10 +34,17 @@
                 @foreach (var option in Ask.Options)
                 {
                     <BitCheckbox @key="option"
-                                 Label="@option"
                                  Value="picked.Contains(option)"
                                  ValueChanged="(bool on) => Toggle(option, on)"
-                                 Disabled="CanAnswer is false" />
+                                 Disabled="CanAnswer is false">
+                        <LabelTemplate>
+                            @option
+                            @if (IsRecommended(option))
+                            {
+                                <BitTag Text="@RecommendedText" Size="BitSize.Small" Color="BitColor.Success" Variant="BitVariant.Outline" Class="ask-recommended" />
+                            }
+                        </LabelTemplate>
+                    </BitCheckbox>
                 }
             </div>
             break;

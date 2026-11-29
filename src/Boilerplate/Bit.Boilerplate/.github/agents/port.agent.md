@@ -224,12 +224,13 @@ time - heavy canvas or SVG work, a third-party widget - next to the template's o
 
 ### 4.3 Native SDKs
 
-When what a native SDK does is simple enough to write once in C# or JavaScript for every platform, or a C# or
-JavaScript package does the same, rewrite it or take that package. The ported app may then run where the source never
-did, and a source that ran only on Android coming out on every platform is fine. An SDK that only its native code can
-replace - a card terminal, a receipt printer, a scanner - stays: Java, Kotlin, Swift and Objective-C libraries can be
-used from the MAUI app, through a binding library for a `.jar`, `.aar` or framework, or through Native Library
-Interop - a thin wrapper written in Android Studio or Xcode around the part of the SDK the app needs.
+Replace a native SDK with what works on every platform, in this order: a bit platform library (AGENTS.md section 3),
+such as bit BbScanner where the source scans barcodes or QR codes; then a C# or .NET package, or a JavaScript one that
+runs in the WebView; or write what it does once in C# or JavaScript when that is simple. The ported app may then run
+where the source never did, and a source that ran only on Android coming out on every platform is fine. Only an SDK
+none of these can replace - a card terminal, a receipt printer - stays native: Java, Kotlin, Swift and Objective-C
+libraries can be used from the MAUI app, through a binding library for a `.jar`, `.aar` or framework, or through
+Native Library Interop - a thin wrapper written in Android Studio or Xcode around the part of the SDK the app needs.
 
 ### 4.4 The landing page
 

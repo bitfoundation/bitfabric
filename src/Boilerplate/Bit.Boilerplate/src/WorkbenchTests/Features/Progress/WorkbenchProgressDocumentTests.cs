@@ -99,6 +99,8 @@ public class WorkbenchProgressDocumentTests
     [DataRow("{\"asks\":[{\"id\":\"k\",\"question\":\"Key?\",\"secret\":{\"to\":\"github\",\"name\":\"KEY\",\"environment\":\"--repo=someone/else\"}}]}", "isn't a GitHub environment's name")]
     [DataRow("{\"asks\":[{\"id\":\"../k\",\"question\":\"Key?\",\"secret\":{\"to\":\"file\"}}]}", "letters, digits, - and _")]
     [DataRow("{\"asks\":[{\"id\":\"k\",\"question\":\"Key?\",\"secret\":{\"to\":\"file\"},\"suggestion\":\"sk-123\"}]}", "takes no suggestion")]
+    [DataRow("{\"asks\":[{\"id\":\"q\",\"question\":\"Pick\",\"kind\":\"choice\",\"options\":[\"Europe\",\"US\"],\"recommended\":\"Asia\"}]}", "none of its options")]
+    [DataRow("{\"asks\":[{\"id\":\"q\",\"question\":\"Your name?\",\"kind\":\"text\",\"recommended\":\"Sara\"}]}", "Only a choice question")]
     [DataRow("{\"status\":\"finished\"}", "none of working")]
     [DataRow("{\"log\":\"CI is red\",\"logKind\":\"panic\"}", "none of info")]
     public void AnUpdateThatDoesNotFit_Should_BeRefusedWithAReason(string json, string reason)
@@ -185,6 +187,25 @@ public class WorkbenchProgressDocumentTests
         Edit(() => WorkbenchProgressDocument.Apply(Progress, "t", "Claude Code", Update(asks: [new("one", null, null, null, null, null, Suggestion: "")])));
 
         Assert.IsNull(Task().Asks[0].Suggestion, "An empty one takes it away.");
+    }
+
+    [TestMethod]
+    public void ARecommendedOption_Should_ReadBackAndStayOneOfTheOptions()
+    {
+        Create(Update("Task", asks: [new("one", "Region?", null, "choices", ["Europe", "US"], null, Recommended: "Europe")]));
+
+        Assert.AreEqual("Europe", Task().Asks[0].Recommended);
+
+        Edit(() => WorkbenchProgressDocument.Apply(Progress, "t", "Claude Code", Update(asks: [new("one", "Which regions?", null, null, null, null)])));
+
+        Assert.AreEqual("Europe", Task().Asks[0].Recommended, "An update that doesn't name it keeps it.");
+
+        Assert.Contains("none of its options", WorkbenchProgressDocument.Check(Update(asks: [new("one", null, null, null, ["US", "Asia"], null)]), Task())!,
+            "New options that leave it out need a new one, or an empty one.");
+
+        Edit(() => WorkbenchProgressDocument.Apply(Progress, "t", "Claude Code", Update(asks: [new("one", null, null, null, ["US", "Asia"], null, Recommended: "")])));
+
+        Assert.IsNull(Task().Asks[0].Recommended, "An empty one takes it away.");
     }
 
     [TestMethod]

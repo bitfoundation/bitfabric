@@ -8,6 +8,14 @@
     border-radius: $bit-shape-radius-surface;
     border: 1px solid $bit-color-border-tertiary;
     background-color: $bit-color-background-primary;
+    // A placeholder, or the suggestion shown in its place, reads as gray hint text, apart from what the user typed.
+    --bit-TextField-placeholder-color: #{$bit-color-foreground-tertiary};
+}
+
+// The mark beside the option the agent recommends.
+.ask ::deep .ask-recommended {
+    vertical-align: middle;
+    margin-inline-start: 0.5rem;
 }
 
 .ask-head {

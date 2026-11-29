@@ -35,6 +35,7 @@ Check the change against every rule in `AGENTS.md` section 5, `[mirror]` counter
 
 ### Blazor Components
 - [ ] Every parameter set on a Bit.BlazorUI component exists on it (an unknown name compiles and lands on the element as a plain HTML attribute, so a renamed parameter silently does nothing)
+- [ ] Every icon is a `BitIconName` constant (`IconName="@BitIconName.Add"`), never a string (`IconName="Add"`): a constant that doesn't exist fails the build, where a wrong string only shows an empty box on the page
 
 ### Right to Left and Localization
 - [ ] Spacing, alignment and positions use start and end (`margin-inline-start`, `text-align: start`, `inset-inline-end`), not left and right, so the page mirrors in a right-to-left culture, and an icon that points a way, such as an arrow, a chevron or back, turns with it

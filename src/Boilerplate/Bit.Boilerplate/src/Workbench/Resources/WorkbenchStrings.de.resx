@@ -4947,6 +4947,9 @@
     <data name="ProgressUseSuggestion" xml:space="preserve">
         <value>Vorschlag übernehmen</value>
     </data>
+    <data name="ProgressRecommended" xml:space="preserve">
+        <value>Empfohlen</value>
+    </data>
     <data name="ProgressAnswerFailed" xml:space="preserve">
         <value>Diese Frage wurde inzwischen beantwortet oder zurückgezogen.</value>
     </data>

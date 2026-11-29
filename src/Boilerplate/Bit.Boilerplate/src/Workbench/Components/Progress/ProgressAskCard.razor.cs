@@ -5,7 +5,8 @@ namespace Boilerplate.Workbench.Components.Progress;
 /// <summary>
 /// A question an agent asks on its task, answered here: in words, by picking one or several of its options, or with a yes or
 /// no. Every kind takes a few words too, typed or dictated, which the agent gets with the answer, and a choice can be answered
-/// in them alone. The answer the agent suggests shows faded in the empty field, and Tab or its button takes it. A secret is
+/// in them alone. The option the agent recommends is marked as such. The answer the agent suggests shows faded in the empty
+/// field, and Tab or its button takes it. A secret is
 /// pasted in a hidden field and goes only where the question says, which the card tells; the agent learns only that it is there.
 /// </summary>
 public partial class ProgressAskCard
@@ -56,6 +57,11 @@ public partial class ProgressAskCard
     };
 
     private bool CanStore => isSending is false && string.IsNullOrWhiteSpace(secret) is false;
+
+    private string RecommendedText => Localizer[nameof(WorkbenchStrings.ProgressRecommended)];
+
+    /// <summary>Whether the option is the one the agent recommends, which the card marks next to it.</summary>
+    private bool IsRecommended(string? option) => option is not null && option == Ask.Recommended;
 
     /// <summary>Whether the agent suggests an answer, which then gets a field of two lines so it reads whole on a phone.</summary>
     private bool HasSuggestion => string.IsNullOrWhiteSpace(Ask.Suggestion) is false;

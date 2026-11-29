@@ -665,7 +665,7 @@ slnf
    - Ensures code quality
 
 2. **`cd-test.yml`**: Deploy to Test environment
-   - Triggered manually, on whichever branch is to be tried there before it is merged into `main`
+   - Triggered by pushing the tag `test-<short commit id>` on the commit to try there before it is merged into `main`, or by hand on such a tag to go back to it
    - Deploys to test/staging servers
 
 3. **`cd-production.yml`**: Deploy to Production

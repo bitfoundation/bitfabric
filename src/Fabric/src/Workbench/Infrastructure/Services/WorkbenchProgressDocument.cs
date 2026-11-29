@@ -109,7 +109,8 @@ public static partial class WorkbenchProgressDocument
             Secret = ReadString(ask, "secretTo") is { } to && TryParse<WorkbenchProgressSecretTo>(to, out var target)
                 ? new(target, ReadString(ask, "secretName"), ReadString(ask, "secretEnvironment"), ReadString(ask, "secretProject"))
                 : null,
-            Suggestion = ReadString(ask, "suggestion")
+            Suggestion = ReadString(ask, "suggestion"),
+            Recommended = ReadString(ask, "recommended")
         };
     }
 
@@ -205,6 +206,15 @@ public static partial class WorkbenchProgressDocument
 
             if (kind is WorkbenchProgressAskKind.Secret && string.IsNullOrWhiteSpace(ask.Suggestion) is false)
                 return $"The secret question \"{ask.Id}\" takes no suggestion.";
+
+            // The option recommended, sent now or kept from before, has to stay one of the question's options.
+            var recommended = ask.Recommended is null ? asked?.Recommended : Blank(Trim(ask.Recommended, MaxTitleLength));
+
+            if (recommended is not null && kind is not (WorkbenchProgressAskKind.Choice or WorkbenchProgressAskKind.Choices))
+                return $"Only a choice question has a recommended option, and \"{ask.Id}\" is a {kind.ToString().ToLowerInvariant()} question.";
+
+            if (recommended is not null && options.Contains(recommended) is false)
+                return $"The recommended option of the question \"{ask.Id}\" is none of its options.";
         }
 
         // The steps the task holds once the update is applied: those it keeps, and those the update adds.
@@ -573,7 +583,7 @@ public static partial class WorkbenchProgressDocument
         foreach (var ask in task.Asks)
         {
             var item = NewMap(("id", ask.Id), ("question", ask.Question), ("detail", ask.Detail), ("kind", ask.Kind.ToString()), ("placeholder", ask.Placeholder), ("at", Format(ask.At)), ("withdrawn", ask.IsWithdrawn),
-                              ("secretTo", ask.Secret?.To.ToString()), ("secretName", ask.Secret?.Name), ("secretEnvironment", ask.Secret?.Environment), ("secretProject", ask.Secret?.Project), ("suggestion", ask.Suggestion));
+                              ("secretTo", ask.Secret?.To.ToString()), ("secretName", ask.Secret?.Name), ("secretEnvironment", ask.Secret?.Environment), ("secretProject", ask.Secret?.Project), ("suggestion", ask.Suggestion), ("recommended", ask.Recommended));
             var options = new BcrdtArray();
 
             asks.Push(item);
@@ -708,6 +718,7 @@ public static partial class WorkbenchProgressDocument
         if (update.Detail is not null) ask.Set("detail", Blank(Trim(update.Detail, MaxTextLength)));
         if (update.Placeholder is not null) ask.Set("placeholder", Blank(Trim(update.Placeholder, MaxTitleLength)));
         if (update.Suggestion is not null) ask.Set("suggestion", Blank(Trim(update.Suggestion, MaxTextLength)));
+        if (update.Recommended is not null) ask.Set("recommended", Blank(Trim(update.Recommended, MaxTitleLength)));
         if (update.Kind is { } kind && TryParse<WorkbenchProgressAskKind>(kind, out var parsedKind)) ask.Set("kind", parsedKind.ToString());
 
         if (update.Secret is { } secret && ParseSecretTo(secret.To) is { } target)
