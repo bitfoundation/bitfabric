@@ -167,7 +167,7 @@
     <section class="ah-band" id="ah-cost" aria-labelledby="ah-cost-title">
         <header class="ah-band-head">
             <AppHomeBandTitle Anchor="cost" Element="@sectionHeading" Text="@Localizer[nameof(AppStrings.CompareCostTitle)]" />
-            <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.CompareCostText)]@refs(subject.CostSources)</BitText>
+            <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.CompareCostText), AppPricing.Server]@refs(subject.CostSources)</BitText>
         </header>
         @* With the way to why a real app's bill comes out lower, which the cost questions below answer in short *@
         <div class="ah-band-links">

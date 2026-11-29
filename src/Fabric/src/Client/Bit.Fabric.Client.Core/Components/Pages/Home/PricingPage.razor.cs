@@ -2,15 +2,12 @@ namespace Bit.Fabric.Client.Core.Components.Pages.Home;
 
 /// <summary>
 /// bitfabric.co/pricing: the plans, what the money pays for, examples of who
-/// pays what, an example month on a hosted builder and with bit Fabric, what stays true whatever the
+/// pays what, why a serious product costs less here, what stays true whatever the
 /// visitor pays, what they pay others and the questions they ask, then the way to start. Its words are
 /// <see cref="AppPricing"/>'s, which /pricing.md writes out too.
 /// </summary>
 public partial class PricingPage
 {
-    /// <summary>The example month's rows, for both cards.</summary>
-    private AppPricingCostLine[] Saving => AppPricing.Saving(Localizer);
-
     private static string GetStartedUrl => CultureInfoManager.GetCurrentCultureUrl(PageUrls.NewProject);
 
     /// <summary>Why a real app costs less, in the page's language.</summary>

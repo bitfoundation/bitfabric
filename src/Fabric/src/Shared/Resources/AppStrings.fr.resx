@@ -2120,7 +2120,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Pour développer ensuite avec l’IA : votre propre agent IA, comme Claude Code ou GitHub Copilot.</value>
   </data>
     <data name="NewProjectPrivacy" xml:space="preserve">
-    <value>Aucun compte nécessaire, et bitfabric.co ne conserve rien : ni le nom de votre projet, ni vos choix, ni votre code, vos données ou vos prompts.</value>
+    <value>Aucun compte nécessaire. bit Fabric voit le nom de votre projet et les choix que vous faites ici, afin de pouvoir vous aider en cas de problème, et jamais son code, ses données, ses utilisateurs ni ses prompts.</value>
   </data>
     <data name="NewProjectMailSubject" xml:space="preserve">
     <value>Créer {0} avec bit Fabric</value>
@@ -2249,10 +2249,10 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Le nom fait partie de votre code, où seules les lettres anglaises et les chiffres fonctionnent partout. Le nom visible dans l'application, les boutiques et l'onglet du navigateur peut être dans n'importe quelle langue.</value>
   </data>
     <data name="NewProjectFaqKeepName" xml:space="preserve">
-    <value>Conservez-vous le nom ?</value>
+    <value>Voyez-vous le nom ?</value>
   </data>
     <data name="NewProjectFaqKeepNameAnswer" xml:space="preserve">
-    <value>Non. bitfabric.co ne conserve rien de votre projet : ni son nom, ni vos choix, ni votre code, vos données ou vos prompts.</value>
+    <value>Oui. bit Fabric voit le nom de votre projet et les choix que vous faites ici, afin de pouvoir vous aider en cas de problème. Jamais son code, ses données, ses utilisateurs ni ses prompts.</value>
   </data>
     <data name="NewProjectHelpGoalTitle" xml:space="preserve">
     <value>Un vrai produit ou un simple essai ?</value>
@@ -2597,7 +2597,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Combien cela coûte-t-il ?</value>
   </data>
     <data name="NewProjectFaqCostAnswer" xml:space="preserve">
-    <value>Créer votre projet ne coûte rien. Le construire et l'exécuter a un coût : l'abonnement de votre agent IA, un serveur une fois la publication effectuée (environ 5 € par mois) et les boutiques d'applications si vous y publiez votre application (Apple : 99 $ par an, Google : 25 $ une seule fois).</value>
+    <value>Créer votre projet ne coûte rien. Le construire et l'exécuter a un coût : l'abonnement de votre agent IA, un serveur une fois la publication effectuée (environ {0} par mois) et les boutiques d'applications si vous y publiez votre application (Apple : 99 $ par an, Google : 25 $ une seule fois).</value>
   </data>
     <data name="NewProjectFaqReady" xml:space="preserve">
     <value>Est-il prêt pour de vrais clients ?</value>
@@ -2609,19 +2609,19 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Que voyez-vous de mon projet ?</value>
   </data>
     <data name="NewProjectFaqWhatWeSeeAnswer" xml:space="preserve">
-    <value>Son nom et les choix que vous faites ici, afin que nous puissions vous aider en cas de problème. Jamais votre code, vos données ou vos prompts.</value>
+    <value>Son nom et les choix que vous faites ici, afin que nous puissions vous aider en cas de problème. Jamais son code, ses données, ses utilisateurs ni ses prompts.</value>
   </data>
     <data name="NewProjectFaqDisappears" xml:space="preserve">
     <value>Que se passe-t-il si bit Fabric disparaît ?</value>
   </data>
     <data name="NewProjectFaqDisappearsAnswer" xml:space="preserve">
-    <value>Votre application continue de fonctionner. Son code se trouve dans votre dépôt et ses données sur votre serveur ; rien ne s'exécute sur les nôtres.</value>
+    <value>Votre application continue de fonctionner. Son code se trouve dans votre dépôt et ses données sur votre serveur ; rien ne s'exécute sur les nôtres. Et si, pendant 90 jours d'affilée, nous n'émettons aucune licence et n'avons pas confié l'octroi des licences de bit Fabric à une autre entreprise, chaque projet peut continuer d'être développé sans licence, et sa clé de licence ne le limite plus.</value>
   </data>
     <data name="NewProjectFaqComputer" xml:space="preserve">
     <value>De quel ordinateur ai-je besoin ?</value>
   </data>
     <data name="NewProjectFaqComputerAnswer" xml:space="preserve">
-    <value>D'un ordinateur sous Windows 10 ou 11, d'un Mac ou de Linux, avec au moins 8 Go de mémoire (16 Go pour Android) et environ 20 Go d'espace libre.</value>
+    <value>D'un ordinateur sous Windows 10 ou 11, d'un Mac ou de Linux, avec au moins 8 Go de mémoire (16 Go pour Android) et {0} Go d'espace libre, davantage pour chaque application native que vous installez.</value>
   </data>
     <data name="NewProjectFaqOnPhone" xml:space="preserve">
     <value>Puis-je faire cela sur mon téléphone ?</value>
@@ -5630,7 +5630,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Lancez votre application avec bit Fabric</value>
   </data>
     <data name="NewProjectPageDescription" xml:space="preserve">
-    <value>Choisissez ce dont votre application a besoin et copiez une ligne : un projet complet arrive sur votre ordinateur, prêt pour que votre IA construise dessus. bit Fabric ne conserve rien de vos choix.</value>
+    <value>Choisissez ce dont votre application a besoin et copiez une ligne : un projet complet arrive sur votre ordinateur, prêt pour que votre IA construise dessus. bit Fabric ne voit jamais son code, ses données, ses utilisateurs ni ses prompts.</value>
   </data>
     <data name="AppSharePreviewImageAlt" xml:space="preserve">
     <value>bit Fabric : Créez avec l'IA. Possédez tout. La confidentialité d'abord, complet, entièrement à vous, coûts optimisés et multiplateforme : Android, iOS, Windows, macOS et web.</value>
@@ -7412,7 +7412,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Installez votre projet avec bit Fabric</value>
   </data>
     <data name="SetupProjectPageDescription" xml:space="preserve">
-    <value>Le projet d’un membre de votre équipe, ou le vôtre sur un autre ordinateur : collez l’adresse de son dépôt et copiez une ligne qui le clone et le prépare. bit Fabric ne conserve rien de ce que vous saisissez.</value>
+    <value>Le projet d’un membre de votre équipe, ou le vôtre sur un autre ordinateur : collez l’adresse de son dépôt et copiez une ligne qui le clone et le prépare. bit Fabric ne voit jamais l’adresse que vous saisissez.</value>
   </data>
     <data name="SetupProjectLede" xml:space="preserve">
     <value>Pour un membre de votre équipe, pour votre autre ordinateur ou pour une application laissée pour plus tard : une ligne prépare ici votre projet, ses outils et ses applications, comme sur l’ordinateur qui l’a créé.</value>
@@ -7451,7 +7451,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Collez l’adresse de votre dépôt ci-dessus, et la ligne pour cet ordinateur s’affiche ici.</value>
   </data>
     <data name="SetupProjectPrivacy" xml:space="preserve">
-    <value>Aucun compte nécessaire, et bitfabric.co ne conserve rien : ni l’adresse de votre dépôt, ni vos choix, ni votre code.</value>
+    <value>Aucun compte nécessaire. L'adresse de votre dépôt ne va que dans la ligne que vous copiez, et bit Fabric ne voit jamais le code de votre projet, ses données, ses utilisateurs ni ses prompts.</value>
   </data>
     <data name="SetupProjectPlanClone" xml:space="preserve">
     <value>Installe Git s’il manque, puis copie {0} sur cet ordinateur, dans un dossier à part. Pour un dépôt privé sur GitHub, votre navigateur s’ouvre une fois pour vous permettre de vous connecter.</value>
@@ -7565,7 +7565,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Voir tout ce avec quoi un projet démarre</value>
   </data>
     <data name="AppHomeCostMinimum" xml:space="preserve">
-    <value>C'est ce site avec toutes les options activées. Votre minimum, c'est le serveur à €4 et un domaine, plus votre abonnement IA, sans crédits de notre part.</value>
+    <value>C'est ce site avec toutes les options activées. Votre minimum, c'est le serveur, environ {0} par mois, et un domaine, plus votre abonnement IA, sans crédits de notre part.</value>
   </data>
     <data name="AppHomeIfWeStopTitle" xml:space="preserve">
     <value>Si bit Fabric s'arrête, votre app ne s'en aperçoit pas</value>
@@ -7640,7 +7640,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Dois-je être développeur ?</value>
   </data>
     <data name="AppHomeAnswerDeveloper" xml:space="preserve">
-    <value>Non. Il suffit de savoir coller une ligne. Votre IA pose ses questions, planifie, construit, lance les tests et relit son travail avant de dire que c'est fini, et les tests attrapent la plupart de ses erreurs avant qu'elles ne vous atteignent.</value>
+    <value>Non. bit Fabric vous offre la simplicité d'un créateur d'applications par IA, sur votre propre ordinateur : votre propre agent IA construit votre application et l'entretient, et vous n'écrivez jamais son code. Il vous faut un agent de code IA qui travaille dans votre projet, comme Claude Code, Codex ou GitHub Copilot, pas une fenêtre de discussion. Il pose ses questions, planifie, vous montre le design, construit, exécute les tests et vérifie son travail avant de dire qu'il a terminé. Une fois votre application en ligne, bit Fabric peut la surveiller, et les skills de votre IA trouvent et corrigent ce qui ne va pas.</value>
   </data>
     <data name="AppHomeQuestionBuiltOn" xml:space="preserve">
     <value>Sur quoi est-il construit ?</value>

@@ -35,15 +35,15 @@ public partial class HomePageUITests : AppPageTest
 
         // The running cost follows what's on the bill
         var total = Page.Locator(".ahc-total-number");
-        await Expect(total).ToHaveTextAsync("€11");
+        await Expect(total).ToHaveTextAsync("€12");
         await Page.GetByRole(AriaRole.Switch, new() { Name = "OpenAI" }).ClickAsync();
-        await Expect(total).ToHaveTextAsync("€8");
+        await Expect(total).ToHaveTextAsync("€9");
 
         // The server can't come off the bill
         var linuxVm = Page.GetByRole(AriaRole.Switch, new() { Name = "Linux VM" });
         await linuxVm.ClickAsync();
         await Expect(linuxVm).ToBeCheckedAsync();
-        await Expect(total).ToHaveTextAsync("€8");
+        await Expect(total).ToHaveTextAsync("€9");
 
         // A band's title copies the address that leads to it
         await Context.GrantPermissionsAsync(["clipboard-read", "clipboard-write"]);

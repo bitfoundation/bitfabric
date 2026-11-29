@@ -58,7 +58,7 @@ public partial class HomePageSeoTests
             AppStrings.CostLead, AppStrings.CostModelsIntro, AppStrings.CostModelsWhy, AppStrings.CostProjectIntro,
             AppStrings.CostBuiltTitle, AppStrings.AppHomeDayOneIdentity, AppStrings.CostRoundsTitle, AppStrings.CostRoundsLine,
             AppStrings.CostCachedTitle, AppStrings.CostCachedIntro, AppStrings.CostCachedLine,
-            AppStrings.CostSwitchIntro, AppStrings.CostLessText, AppStrings.CompareAnswerTokens, AppStrings.CompareAnswerCheaper,
+            AppStrings.CostSwitchIntro, AppStrings.CostLessText, AppStrings.CompareAnswerTokens, string.Format(AppStrings.CompareAnswerCheaper, AppPricing.Server),
             AppCostCase.TaskLine(localizer), AppCostCase.Earlier(localizer)
         ]))
         {

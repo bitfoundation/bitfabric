@@ -2120,7 +2120,7 @@
     <value>للبناء باستخدام الذكاء الاصطناعي لاحقًا: وكيل ذكاء اصطناعي خاص بك، مثل Claude Code أو GitHub Copilot.</value>
   </data>
     <data name="NewProjectPrivacy" xml:space="preserve">
-    <value>لا حاجة إلى حساب، ولا يحتفظ bitfabric.co بأي شيء: لا باسم مشروعك ولا باختياراتك ولا بكودك أو بياناتك أو مطالباتك.</value>
+    <value>لا حاجة إلى حساب. يرى bit Fabric اسم مشروعك والخيارات التي تحددها هنا، حتى نتمكن من المساعدة إذا حدث خطأ ما، ولا يرى أبدًا شفرته أو بياناته أو مستخدميه أو مطالباته.</value>
   </data>
     <data name="NewProjectMailSubject" xml:space="preserve">
     <value>أنشئ {0} باستخدام bit Fabric</value>
@@ -2249,10 +2249,10 @@
     <value>يصبح الاسم جزءًا من كودك، حيث تعمل الأحرف الإنجليزية والأرقام فقط في كل مكان. أما الاسم الذي يراه الناس في التطبيق والمتاجر وعلامة تبويب المتصفح، فيمكن أن يكون بأي لغة.</value>
   </data>
     <data name="NewProjectFaqKeepName" xml:space="preserve">
-    <value>هل تحتفظون بالاسم؟</value>
+    <value>هل ترون الاسم؟</value>
   </data>
     <data name="NewProjectFaqKeepNameAnswer" xml:space="preserve">
-    <value>لا. لا يحتفظ bitfabric.co بأي شيء عن مشروعك: لا باسمه ولا باختياراتك ولا بكودك أو بياناتك أو مطالباتك.</value>
+    <value>نعم. يرى bit Fabric اسم مشروعك والخيارات التي تحددها هنا، حتى نتمكن من المساعدة إذا حدث خطأ ما. ولا يرى أبدًا شفرته أو بياناته أو مستخدميه أو مطالباته.</value>
   </data>
     <data name="NewProjectHelpGoalTitle" xml:space="preserve">
     <value>منتج حقيقي أم تجربة سريعة؟</value>
@@ -2597,7 +2597,7 @@
     <value>ما التكلفة؟</value>
   </data>
     <data name="NewProjectFaqCostAnswer" xml:space="preserve">
-    <value>إنشاء مشروعك لا يكلف شيئًا. أما بناؤه وتشغيله فيكلفان: خطة وكيل الذكاء الاصطناعي لديك، وخادمًا بعد النشر (نحو 5 يورو شهريًا)، ومتاجر التطبيقات إذا نشرت فيها (Apple بسعر 99 دولارًا سنويًا، وGoogle بسعر 25 دولارًا لمرة واحدة).</value>
+    <value>إنشاء مشروعك لا يكلف شيئًا. أما بناؤه وتشغيله فيكلفان: خطة وكيل الذكاء الاصطناعي لديك، وخادمًا بعد النشر (نحو {0} شهريًا)، ومتاجر التطبيقات إذا نشرت فيها (Apple بسعر 99 دولارًا سنويًا، وGoogle بسعر 25 دولارًا لمرة واحدة).</value>
   </data>
     <data name="NewProjectFaqReady" xml:space="preserve">
     <value>هل هو جاهز للعملاء الحقيقيين؟</value>
@@ -2609,19 +2609,19 @@
     <value>ماذا ترى من مشروعي؟</value>
   </data>
     <data name="NewProjectFaqWhatWeSeeAnswer" xml:space="preserve">
-    <value>اسمه والخيارات التي تحددها هنا، حتى نتمكن من مساعدتك إذا حدث خطأ ما. لا نرى شفرتك أو بياناتك أو مطالباتك البرمجية مطلقًا.</value>
+    <value>اسمه والخيارات التي تحددها هنا، حتى نتمكن من مساعدتك إذا حدث خطأ ما. لا نرى أبدًا شفرته أو بياناته أو مستخدميه أو مطالباته.</value>
   </data>
     <data name="NewProjectFaqDisappears" xml:space="preserve">
     <value>ماذا لو اختفت bit Fabric؟</value>
   </data>
     <data name="NewProjectFaqDisappearsAnswer" xml:space="preserve">
-    <value>سيستمر تطبيقك في العمل. شفرته موجودة في مستودعك وبياناته على خادمك؛ ولا شيء منه يعمل على خوادمنا.</value>
+    <value>سيستمر تطبيقك في العمل. شفرته موجودة في مستودعك وبياناته على خادمك؛ ولا شيء منه يعمل على خوادمنا. وإذا لم نُصدر أي ترخيص لمدة 90 يومًا متتالية ولم ننقل ترخيص bit Fabric إلى شركة أخرى، يمكن مواصلة تطوير كل مشروع دون ترخيص، ولا يعود مفتاح الترخيص يقيّده.</value>
   </data>
     <data name="NewProjectFaqComputer" xml:space="preserve">
     <value>ما الحاسوب الذي أحتاج إليه؟</value>
   </data>
     <data name="NewProjectFaqComputerAnswer" xml:space="preserve">
-    <value>نظام Windows 10 أو 11، أو جهاز Mac، أو Linux، مع ذاكرة لا تقل عن 8 جيجابايت (16 جيجابايت لنظام Android) ونحو 20 جيجابايت من المساحة الخالية.</value>
+    <value>نظام Windows 10 أو 11، أو جهاز Mac، أو Linux، مع ذاكرة لا تقل عن 8 جيجابايت (16 جيجابايت لنظام Android) و{0} جيجابايت من المساحة الخالية، وأكثر لكل تطبيق أصلي تُعدّه.</value>
   </data>
     <data name="NewProjectFaqOnPhone" xml:space="preserve">
     <value>هل يمكنني فعل ذلك على هاتفي؟</value>
@@ -5630,7 +5630,7 @@
     <value>ابدأ تطبيقك مع bit Fabric</value>
   </data>
     <data name="NewProjectPageDescription" xml:space="preserve">
-    <value>اختر ما يحتاجه تطبيقك وانسخ سطرًا واحدًا: يصل مشروع بكامل ميزاته إلى حاسوبك، جاهزًا ليبني عليه الذكاء الاصطناعي الخاص بك. لا يحتفظ bit Fabric بأي شيء تختاره.</value>
+    <value>اختر ما يحتاجه تطبيقك وانسخ سطرًا واحدًا: يصل مشروع بكامل ميزاته إلى حاسوبك، جاهزًا ليبني عليه الذكاء الاصطناعي الخاص بك. لا يرى bit Fabric أبدًا شفرته أو بياناته أو مستخدميه أو مطالباته.</value>
   </data>
     <data name="AppSharePreviewImageAlt" xml:space="preserve">
     <value>bit Fabric: أنشئ باستخدام الذكاء الاصطناعي. وامتلك كل شيء. الخصوصية أولًا، كامل الميزات، ملكك بالكامل، محسَّن التكلفة ومتعدد المنصات: Android وiOS وWindows وmacOS والويب.</value>
@@ -7412,7 +7412,7 @@
     <value>جهّز مشروعك مع bit Fabric</value>
   </data>
     <data name="SetupProjectPageDescription" xml:space="preserve">
-    <value>مشروع زميلك، أو مشروعك على حاسوب آخر: الصق عنوان مستودعه وانسخ سطرًا واحدًا ينقله إلى هنا ويجهّزه. لا يحتفظ bit Fabric بأي شيء تكتبه.</value>
+    <value>مشروع زميلك، أو مشروعك على حاسوب آخر: الصق عنوان مستودعه وانسخ سطرًا واحدًا ينقله إلى هنا ويجهّزه. لا يرى bit Fabric أبدًا العنوان الذي تكتبه.</value>
   </data>
     <data name="SetupProjectLede" xml:space="preserve">
     <value>لزميلك، أو لحاسوبك الآخر، أو لتطبيق تركته لوقت لاحق: سطر واحد يجهّز مشروعك وأدواته وتطبيقاته هنا، كما كانت على الحاسوب الذي أنشأه.</value>
@@ -7451,7 +7451,7 @@
     <value>الصق عنوان مستودعك في الأعلى، وسيظهر هنا السطر الخاص بهذا الحاسوب.</value>
   </data>
     <data name="SetupProjectPrivacy" xml:space="preserve">
-    <value>لا حاجة إلى حساب، ولا يحتفظ bitfabric.co بأي شيء: لا بعنوان مستودعك ولا باختياراتك ولا بكودك.</value>
+    <value>لا حاجة إلى حساب. لا يذهب عنوان مستودعك إلا إلى السطر الذي تنسخه، ولا يرى bit Fabric أبدًا شفرة مشروعك أو بياناته أو مستخدميه أو مطالباته.</value>
   </data>
     <data name="SetupProjectPlanClone" xml:space="preserve">
     <value>يثبّت Git إن لم يكن موجودًا، وينسخ {0} إلى مجلد خاص به على هذا الحاسوب. للمستودع الخاص على GitHub، سيفتح المتصفح مرة واحدة لتسجيل الدخول.</value>
@@ -7565,7 +7565,7 @@
     <value>اطّلع على كل ما يبدأ به المشروع</value>
   </data>
     <data name="AppHomeCostMinimum" xml:space="preserve">
-    <value>هذا هو هذا الموقع مع تشغيل كل البنود الاختيارية. الحد الأدنى لديك هو خادم بسعر 4 يورو ونطاق، وتضاف خطة الذكاء الاصطناعي الخاصة بك، دون أي رصيد منّا.</value>
+    <value>هذا هو هذا الموقع مع تشغيل كل البنود الاختيارية. الحد الأدنى لديك هو خادم، بنحو {0} شهريًا، ونطاق، وتضاف خطة الذكاء الاصطناعي الخاصة بك، دون أي رصيد منّا.</value>
   </data>
     <data name="AppHomeIfWeStopTitle" xml:space="preserve">
     <value>إن توقّف bit Fabric، فلن يلاحظ تطبيقك ذلك</value>
@@ -7640,7 +7640,7 @@
     <value>هل يجب أن أكون مطوّرًا؟</value>
   </data>
     <data name="AppHomeAnswerDeveloper" xml:space="preserve">
-    <value>لا. يكفي أن تستطيع لصق سطر واحد. يسأل ذكاؤك الاصطناعي ويخطّط ويبني ويشغّل الاختبارات ويراجع عمله قبل أن يقول إنه انتهى، والاختبارات تكشف معظم أخطائه قبل أن تصل إليك.</value>
+    <value>لا. يمنحك bit Fabric بساطة أدوات بناء التطبيقات بالذكاء الاصطناعي على حاسوبك أنت: وكيل الذكاء الاصطناعي الخاص بك يبني تطبيقك ويصونه، ولا تكتب شفرته بنفسك أبدًا. ما تحتاجه هو وكيل برمجة بالذكاء الاصطناعي يعمل داخل مشروعك، مثل Claude Code أو Codex أو GitHub Copilot، لا نافذة محادثة. يسأل عمّا يحتاج إلى معرفته، ويخطّط، ويعرض عليك التصميم، ويبني، ويشغّل الاختبارات، ويراجع عمله قبل أن يقول إنه انتهى. وبعد إطلاق تطبيقك، يمكن لـ bit Fabric مراقبته، وتجد مهارات ذكائك الاصطناعي ما يتعطل وتصلحه.</value>
   </data>
     <data name="AppHomeQuestionBuiltOn" xml:space="preserve">
     <value>على أي أساس بُني؟</value>

@@ -17,6 +17,12 @@ public partial class NewProjectHelp
                                       IReadOnlyList<(string Text, string Url)> Demos,
                                       IReadOnlyList<(string Question, string Answer)> Faq);
 
+    /// <summary>
+    /// The free space the project takes with no native app set up, the same the summary shows until the visitor picks one, so
+    /// the page names one number for it (bitfabric-internal/specs/getting-started.md).
+    /// </summary>
+    private int WebOnlyDiskGb => (Answers with { PickedDevices = [] }).DiskGb;
+
     private void Close(bool isOpen)
     {
         if (isOpen is false)
@@ -171,11 +177,11 @@ public partial class NewProjectHelp
             [
                 (Localizer[nameof(AppStrings.NewProjectFaqCode)], Localizer[nameof(AppStrings.NewProjectFaqCodeAnswer)]),
                 (Localizer[nameof(AppStrings.NewProjectFaqAccount)], Localizer[nameof(AppStrings.NewProjectFaqAccountAnswer)]),
-                (Localizer[nameof(AppStrings.NewProjectFaqCost)], Localizer[nameof(AppStrings.NewProjectFaqCostAnswer)]),
+                (Localizer[nameof(AppStrings.NewProjectFaqCost)], Localizer[nameof(AppStrings.NewProjectFaqCostAnswer), Home.AppPricing.Server]),
                 (Localizer[nameof(AppStrings.NewProjectFaqReady)], Localizer[nameof(AppStrings.NewProjectFaqReadyAnswer)]),
                 (Localizer[nameof(AppStrings.NewProjectFaqWhatWeSee)], Localizer[nameof(AppStrings.NewProjectFaqWhatWeSeeAnswer)]),
                 (Localizer[nameof(AppStrings.NewProjectFaqDisappears)], Localizer[nameof(AppStrings.NewProjectFaqDisappearsAnswer)]),
-                (Localizer[nameof(AppStrings.NewProjectFaqComputer)], Localizer[nameof(AppStrings.NewProjectFaqComputerAnswer)]),
+                (Localizer[nameof(AppStrings.NewProjectFaqComputer)], Localizer[nameof(AppStrings.NewProjectFaqComputerAnswer), WebOnlyDiskGb]),
                 (Localizer[nameof(AppStrings.NewProjectFaqOnPhone)], Localizer[nameof(AppStrings.NewProjectFaqOnPhoneAnswer)])
             ]),
 

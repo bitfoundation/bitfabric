@@ -31,9 +31,9 @@ public partial class TrustPage
     ];
 
     /// <summary>
-    /// The Trust and privacy of bitfabric-internal/specs/product.md, row by row: what bit Fabric never sees, what the wizard
-    /// never keeps, then what it sees, and only when the visitor allows it. <c>HomePageSeoTests</c>
-    /// reads these rows against the spec's lists.
+    /// The Trust and privacy of bitfabric-internal/specs/product.md, row by row: what bit Fabric never sees, then what it sees
+    /// and why: a project's name and the wizard's choices, to help if something goes wrong, and the rest only when the visitor
+    /// allows it. <c>HomePageSeoTests</c> reads these rows against the spec's lists.
     /// </summary>
     private (string Topic, string Text, bool Never)[] Sees =>
     [
@@ -42,7 +42,7 @@ public partial class TrustPage
         (Localizer[nameof(AppStrings.TrustNeverData)], Localizer[nameof(AppStrings.TrustNever)], true),
         (Localizer[nameof(AppStrings.TrustNeverKeys)], Localizer[nameof(AppStrings.TrustNever)], true),
         (Localizer[nameof(AppStrings.TrustNeverLogs)], Localizer[nameof(AppStrings.TrustNeverLogsText)], true),
-        (Localizer[nameof(AppStrings.TrustWizard)], Localizer[nameof(AppStrings.TrustWizardText)], true),
+        (Localizer[nameof(AppStrings.TrustWizard)], Localizer[nameof(AppStrings.TrustWizardText)], false),
         (Localizer[nameof(AppStrings.TrustSeesAccount)], Localizer[nameof(AppStrings.TrustSeesAccountText)], false),
         (Localizer[nameof(AppStrings.TrustSeesHealth)], Localizer[nameof(AppStrings.TrustSeesHealthText)], false),
         (Localizer[nameof(AppStrings.TrustSeesScans)], Localizer[nameof(AppStrings.TrustSeesScansText)], false),

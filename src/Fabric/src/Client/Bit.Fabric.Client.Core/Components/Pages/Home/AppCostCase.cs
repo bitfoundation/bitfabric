@@ -144,8 +144,8 @@ public static class AppCostCase
     public static AppCostQuestion[] Questions(IStringLocalizer<AppStrings> l) =>
     [
         new(l[nameof(AppStrings.CompareQuestionTokens)], l[nameof(AppStrings.CompareAnswerTokens)], []),
-        new(l[nameof(AppStrings.CompareQuestionCheaper)], l[nameof(AppStrings.CompareAnswerCheaper)], []),
-        new(l[nameof(AppStrings.CostQuestionPay)], l[nameof(AppStrings.CostAnswerPay)], []),
+        new(l[nameof(AppStrings.CompareQuestionCheaper)], l[nameof(AppStrings.CompareAnswerCheaper), AppPricing.Server], []),
+        new(l[nameof(AppStrings.CostQuestionPay)], l[nameof(AppStrings.CostAnswerPay), AppPricing.Server], []),
         new(l[nameof(AppStrings.CostQuestionModel)], l[nameof(AppStrings.CostAnswerModel)], ["ANT-2"])
     ];
 

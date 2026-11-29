@@ -6,8 +6,8 @@
 
 @* What bit Fabric will cost and what the visitor pays others.
    Its title is its one h1, as on the home page: the header shows no title for a page that gives it none. What it says is
-   AppPricing's, which /pricing.md writes out as Markdown too: the plans by projects, what the money pays for, and the
-   example month row by row. *@
+   AppPricing's, which /pricing.md writes out as Markdown too: the plans by projects, what the money pays for, and why a
+   serious product costs less here. *@
 @{
     const string sectionHeading = "h2";
     const string cardHeading = "h3";
@@ -104,45 +104,12 @@
         <AppHomeTiles Tiles="AppPricing.Examples(Localizer)" HeadingElement="@cardHeading" />
     </section>
 
-    @* 4. Where a month's money goes: the same rows on both sides, bit Fabric's a row longer for its license *@
+    @* 4. Why a serious product costs less here, from how bit Fabric works: no example month whose amounts we'd have to guess *@
     <section class="ah-band" id="ah-saving" aria-labelledby="ah-saving-title">
         <header class="ah-band-head">
             <AppHomeBandTitle Anchor="saving" Element="@sectionHeading" Text="@Localizer[nameof(AppStrings.PricingSavingTitle)]" />
             <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.PricingSavingIntro)]</BitText>
         </header>
-        <div class="pr-bills">
-            <div class="pr-bill">
-                <BitText Typography="BitTypography.H6" Element="@cardHeading">@Localizer[nameof(AppStrings.PricingSavingBuilder)]</BitText>
-                <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.PricingSavingBuilderSub)]</BitText>
-                <ul class="pr-lines">
-                    @foreach (var line in Saving.Where(l => l.BuilderNote is not null))
-                    {
-                        <li @key="line.Kind" class="pr-line">
-                            <span class="pr-dot is-@line.Kind" aria-hidden="true"></span>
-                            <span class="pr-who"><span class="pr-what">@line.Label</span><span class="pr-to">@line.BuilderNote</span></span>
-                            <bdi class="pr-line-amount app-latin-digits @(line.BuilderAmount is null ? "is-included" : null)">@(line.BuilderAmount ?? Localizer[nameof(AppStrings.PricingSavingInItsPrice)].Value)</bdi>
-                        </li>
-                    }
-                </ul>
-                <div class="pr-total"><span>@Localizer[nameof(AppStrings.PricingSavingMonth)]</span><bdi class="app-latin-digits">@AppPricing.Euros(AppPricing.ExampleBuilderTotal)</bdi></div>
-            </div>
-            <div class="pr-bill is-ours">
-                <BitText Typography="BitTypography.H6" Element="@cardHeading">@Localizer[nameof(AppStrings.PricingSavingFabric)]</BitText>
-                <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.PricingSavingFabricSub)]</BitText>
-                <ul class="pr-lines">
-                    @foreach (var line in Saving)
-                    {
-                        <li @key="line.Kind" class="pr-line @(line.BuilderNote is null ? "is-extra" : null)">
-                            <span class="pr-dot is-@line.Kind" aria-hidden="true"></span>
-                            <span class="pr-who"><span class="pr-what">@line.Label</span><span class="pr-to">@line.FabricPaidTo</span></span>
-                            <bdi class="pr-line-amount app-latin-digits">@line.FabricAmount</bdi>
-                        </li>
-                    }
-                </ul>
-                <div class="pr-total"><span>@Localizer[nameof(AppStrings.PricingSavingMonth)]</span><bdi class="app-latin-digits">@AppPricing.Euros(AppPricing.ExampleFabricTotal)</bdi></div>
-                <BitTag Color="BitColor.Success" Variant="BitVariant.Fill" Text="@Localizer[nameof(AppStrings.PricingSavingKept), AppPricing.Euros(AppPricing.ExampleKept)]" Class="pr-kept app-latin-digits" />
-            </div>
-        </div>
         <ul class="pr-why">
             @foreach (var why in AppPricing.SavingWhy(Localizer))
             {
@@ -179,7 +146,7 @@
         <AppHomeCostCalculator HeadingElement="h4" />
         <div class="ah-band-note">
             <BitIcon IconName="@BitIconName.Savings" Color="BitColor.Primary" FontSize="1.125rem" Class="ah-band-note-icon" />
-            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.AppHomeCostMinimum)]</BitText>
+            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.AppHomeCostMinimum), AppPricing.Server]</BitText>
         </div>
     </section>
 

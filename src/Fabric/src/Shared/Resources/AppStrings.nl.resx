@@ -2120,7 +2120,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Om later met AI te bouwen: een eigen AI-agent, zoals Claude Code of GitHub Copilot.</value>
   </data>
     <data name="NewProjectPrivacy" xml:space="preserve">
-    <value>Geen account nodig, en bitfabric.co bewaart niets: niet de naam van je project, je keuzes, je code, gegevens of prompts.</value>
+    <value>Geen account nodig. bit Fabric ziet de naam van je project en de keuzes die je hier maakt, zodat we kunnen helpen als er iets misgaat, en nooit de code, de gegevens, de gebruikers of de prompts.</value>
   </data>
     <data name="NewProjectMailSubject" xml:space="preserve">
     <value>Maak {0} met bit Fabric</value>
@@ -2249,10 +2249,10 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>De naam wordt onderdeel van je code, waarin Engelse letters en cijfers overal werken. De naam die mensen in de app, de stores en het browsertabblad zien, mag in elke taal zijn.</value>
   </data>
     <data name="NewProjectFaqKeepName" xml:space="preserve">
-    <value>Bewaren jullie de naam?</value>
+    <value>Zien jullie de naam?</value>
   </data>
     <data name="NewProjectFaqKeepNameAnswer" xml:space="preserve">
-    <value>Nee. bitfabric.co bewaart niets van je project: niet de naam, je keuzes, je code, gegevens of prompts.</value>
+    <value>Ja. bit Fabric ziet de naam van je project en de keuzes die je hier maakt, zodat we kunnen helpen als er iets misgaat. Nooit de code, de gegevens, de gebruikers of de prompts.</value>
   </data>
     <data name="NewProjectHelpGoalTitle" xml:space="preserve">
     <value>Een echt product of een snelle proef?</value>
@@ -2597,7 +2597,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Wat kost het?</value>
   </data>
     <data name="NewProjectFaqCostAnswer" xml:space="preserve">
-    <value>Je project maken kost niets. Het bouwen en uitvoeren ervan wel: het abonnement van je AI-agent, een server zodra je publiceert (ongeveer €5 per maand) en de appstores als je daar publiceert (Apple $99 per jaar, Google $25 eenmalig).</value>
+    <value>Je project maken kost niets. Het bouwen en uitvoeren ervan wel: het abonnement van je AI-agent, een server zodra je publiceert (ongeveer {0} per maand) en de appstores als je daar publiceert (Apple $99 per jaar, Google $25 eenmalig).</value>
   </data>
     <data name="NewProjectFaqReady" xml:space="preserve">
     <value>Is het klaar voor echte klanten?</value>
@@ -2609,19 +2609,19 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Wat zie je van mijn project?</value>
   </data>
     <data name="NewProjectFaqWhatWeSeeAnswer" xml:space="preserve">
-    <value>De naam en de keuzes die je hier maakt, zodat we kunnen helpen als er iets misgaat. Nooit je code, je gegevens of je prompts.</value>
+    <value>De naam en de keuzes die je hier maakt, zodat we kunnen helpen als er iets misgaat. Nooit de code, de gegevens, de gebruikers of de prompts.</value>
   </data>
     <data name="NewProjectFaqDisappears" xml:space="preserve">
     <value>Wat als bit Fabric verdwijnt?</value>
   </data>
     <data name="NewProjectFaqDisappearsAnswer" xml:space="preserve">
-    <value>Je app blijft werken. De code staat in je repository en de gegevens op je server; niets ervan draait op die van ons.</value>
+    <value>Je app blijft werken. De code staat in je repository en de gegevens op je server; niets ervan draait op die van ons. En als wij 90 dagen achter elkaar geen licenties uitgeven en de licentieverlening van bit Fabric niet aan een ander bedrijf hebben overgedragen, mag elk project zonder licentie verder worden ontwikkeld, en beperkt de licentiesleutel het niet meer.</value>
   </data>
     <data name="NewProjectFaqComputer" xml:space="preserve">
     <value>Welke computer heb ik nodig?</value>
   </data>
     <data name="NewProjectFaqComputerAnswer" xml:space="preserve">
-    <value>Windows 10 of 11, een Mac of Linux, met minstens 8 GB geheugen (16 GB voor Android) en ongeveer 20 GB vrije ruimte.</value>
+    <value>Windows 10 of 11, een Mac of Linux, met minstens 8 GB geheugen (16 GB voor Android) en {0} GB vrije ruimte, meer voor elke native app die je instelt.</value>
   </data>
     <data name="NewProjectFaqOnPhone" xml:space="preserve">
     <value>Kan ik dit op mijn telefoon doen?</value>
@@ -5630,7 +5630,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Start je app met bit Fabric</value>
   </data>
     <data name="NewProjectPageDescription" xml:space="preserve">
-    <value>Kies wat je app nodig heeft en kopieer één regel: een project met alle functies staat op je computer, klaar om met je AI op verder te bouwen. bit Fabric bewaart niets van wat je kiest.</value>
+    <value>Kies wat je app nodig heeft en kopieer één regel: een project met alle functies staat op je computer, klaar om met je AI op verder te bouwen. bit Fabric ziet nooit de code, de gegevens, de gebruikers of de prompts.</value>
   </data>
     <data name="AppSharePreviewImageAlt" xml:space="preserve">
     <value>bit Fabric: Bouw met AI. Bezit alles. Privacy voorop, volledig uitgerust, helemaal van jou, kostengeoptimaliseerd en cross-platform: Android, iOS, Windows, macOS en web.</value>
@@ -7412,7 +7412,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Zet je project op met bit Fabric</value>
   </data>
     <data name="SetupProjectPageDescription" xml:space="preserve">
-    <value>Het project van een teamgenoot, of je eigen project op een andere computer: plak het adres van de repository en kopieer één regel die het kloont en klaarzet. bit Fabric bewaart niets van wat je typt.</value>
+    <value>Het project van een teamgenoot, of je eigen project op een andere computer: plak het adres van de repository en kopieer één regel die het kloont en klaarzet. bit Fabric ziet nooit het adres dat je typt.</value>
   </data>
     <data name="SetupProjectLede" xml:space="preserve">
     <value>Voor een teamgenoot, voor je andere computer of voor een app die je voor later had bewaard: één regel zet je project, de tools en de apps hier klaar, zoals ze waren op de computer waarop het is gemaakt.</value>
@@ -7451,7 +7451,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Plak hierboven het adres van je repository, dan verschijnt hier de regel voor deze computer.</value>
   </data>
     <data name="SetupProjectPrivacy" xml:space="preserve">
-    <value>Geen account nodig, en bitfabric.co bewaart niets: niet het adres van je repository, je keuzes of je code.</value>
+    <value>Geen account nodig. Het adres van je repository komt alleen in de regel die je kopieert, en bit Fabric ziet nooit de code van je project, de gegevens, de gebruikers of de prompts.</value>
   </data>
     <data name="SetupProjectPlanClone" xml:space="preserve">
     <value>Installeert Git als het ontbreekt en kopieert {0} naar een eigen map op deze computer. Voor een privérepository op GitHub wordt je browser één keer geopend zodat je kunt inloggen.</value>
@@ -7565,7 +7565,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Bekijk alles waarmee een project begint</value>
   </data>
     <data name="AppHomeCostMinimum" xml:space="preserve">
-    <value>Dat is deze site met alle optionele posten aan. Jouw minimum is de server van €4 en een domein, en je AI-abonnement komt erbij, zonder credits van ons.</value>
+    <value>Dat is deze site met alle optionele posten aan. Jouw minimum is de server, ongeveer {0} per maand, en een domein, en je AI-abonnement komt erbij, zonder credits van ons.</value>
   </data>
     <data name="AppHomeIfWeStopTitle" xml:space="preserve">
     <value>Als bit Fabric stopt, merkt je app er niets van</value>
@@ -7640,7 +7640,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Moet ik ontwikkelaar zijn?</value>
   </data>
     <data name="AppHomeAnswerDeveloper" xml:space="preserve">
-    <value>Nee. Je moet één regel kunnen plakken. Je AI vraagt, plant, bouwt, draait de tests en controleert zijn werk voordat hij zegt dat het klaar is, en de tests vangen de meeste van zijn fouten op voordat ze bij jou komen.</value>
+    <value>Nee. bit Fabric geeft je het gemak van een AI-appbouwer, op je eigen computer: je eigen AI-agent bouwt je app en onderhoudt hem, en jij schrijft nooit zelf code. Wat je nodig hebt is een AI-codeeragent die in je project werkt, zoals Claude Code, Codex of GitHub Copilot, geen chatvenster. Hij vraagt wat hij moet weten, plant, laat je het ontwerp zien, bouwt, draait de tests en controleert zijn werk voordat hij zegt dat het klaar is. Zodra je app live is, kan bit Fabric hem in de gaten houden, en de skills van je AI vinden en verhelpen wat misgaat.</value>
   </data>
     <data name="AppHomeQuestionBuiltOn" xml:space="preserve">
     <value>Waarop is het gebouwd?</value>

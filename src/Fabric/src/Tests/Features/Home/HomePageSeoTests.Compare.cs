@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text.Json;
+using Bit.Fabric.Client.Core.Components.Pages.Home;
 using Bit.Fabric.Client.Core.Components.Pages.Home.Compare;
 using Bit.Fabric.Client.Core.Components.Pages.Home.Compare.Data;
 using Microsoft.Extensions.Localization;
@@ -74,7 +75,7 @@ public partial class HomePageSeoTests
             {
                 Assert.Contains(gap.Title, text, $"{page} says that bit Fabric is built this way: \"{gap.Title}\".");
             }
-            Assert.Contains(AppStrings.CompareCostText, text, $"{page} says what bit Fabric costs.");
+            Assert.Contains(string.Format(AppStrings.CompareCostText, AppPricing.Server), text, $"{page} says what bit Fabric costs.");
             Assert.Contains($"href=\"/en-US{PageUrls.Pricing}\"", html, $"{page} leads to /pricing rather than restating it.");
             Assert.IsGreaterThanOrEqualTo(3, subject.Questions.Length, $"{page} has three to five questions.");
             Assert.IsLessThanOrEqualTo(5, subject.Questions.Length, $"{page} has three to five questions.");

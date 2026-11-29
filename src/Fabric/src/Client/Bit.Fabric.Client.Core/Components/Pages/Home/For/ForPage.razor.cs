@@ -86,7 +86,7 @@ public partial class ForPage
     [
         new(page.CardIcon, page.Name, page.Cost.Text, page.Cost.Value, page.Cost.Sources.Length > 0 ? refs(page.Cost.Sources) : null),
         new(BitIconName.Savings, "bit Fabric", Localizer[nameof(AppStrings.ForCostFabricText)]),
-        new(BitIconName.Server, Localizer[nameof(AppStrings.ForCostServerTitle)], Localizer[nameof(AppStrings.ForCostServerText)], Localizer[nameof(AppStrings.ForCostServerValue)])
+        new(BitIconName.Server, Localizer[nameof(AppStrings.ForCostServerTitle)], Localizer[nameof(AppStrings.ForCostServerText)], Localizer[nameof(AppStrings.ForCostServerValue), AppPricing.Server])
     ];
 
     private void Build()

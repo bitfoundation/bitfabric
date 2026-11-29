@@ -2120,7 +2120,7 @@
     <value>之后使用 AI 构建所需：您自己的 AI 代理，例如 Claude Code 或 GitHub Copilot。</value>
   </data>
     <data name="NewProjectPrivacy" xml:space="preserve">
-    <value>无需账户，bitfabric.co 不会保存任何内容：不保存您项目的名称、您的选择，也不保存您的代码、数据或提示。</value>
+    <value>无需账号。bit Fabric 能看到你的项目名称和你在这里做出的选择，以便在出现问题时提供帮助；绝不会看到它的代码、数据、用户或提示词。</value>
   </data>
     <data name="NewProjectMailSubject" xml:space="preserve">
     <value>使用 bit Fabric 创建 {0}</value>
@@ -2249,10 +2249,10 @@
     <value>名称会成为代码的一部分，而英文字母和数字可以在任何地方正常工作。用户在应用、应用商店和浏览器标签页中看到的名称可以使用任何语言。</value>
   </data>
     <data name="NewProjectFaqKeepName" xml:space="preserve">
-    <value>你们会保留名称吗？</value>
+    <value>你们能看到名称吗？</value>
   </data>
     <data name="NewProjectFaqKeepNameAnswer" xml:space="preserve">
-    <value>不会。bitfabric.co 不会保存您项目的任何内容：不保存名称和您的选择，也不保存您的代码、数据或提示。</value>
+    <value>能。bit Fabric 能看到你的项目名称以及你在这里做出的选择，以便在出现问题时提供帮助。绝不会看到它的代码、数据、用户或提示词。</value>
   </data>
     <data name="NewProjectHelpGoalTitle" xml:space="preserve">
     <value>正式产品，还是快速试用？</value>
@@ -2597,7 +2597,7 @@
     <value>费用是多少？</value>
   </data>
     <data name="NewProjectFaqCostAnswer" xml:space="preserve">
-    <value>创建项目完全免费。但构建和运行项目需要费用：您的 AI 代理的订阅、发布后每月约 5 欧元的服务器，以及发布到应用商店时的费用（Apple 每年 99 美元，Google 一次性 25 美元）。</value>
+    <value>创建项目完全免费。但构建和运行项目需要费用：您的 AI 代理的订阅、发布后每月约 {0} 的服务器，以及发布到应用商店时的费用（Apple 每年 99 美元，Google 一次性 25 美元）。</value>
   </data>
     <data name="NewProjectFaqReady" xml:space="preserve">
     <value>可以用于真实客户吗？</value>
@@ -2609,19 +2609,19 @@
     <value>你能看到我的项目中的哪些内容？</value>
   </data>
     <data name="NewProjectFaqWhatWeSeeAnswer" xml:space="preserve">
-    <value>它的名称以及你在这里做出的选择，这样如果出现问题，我们就能提供帮助。绝不会看到你的代码、数据或提示词。</value>
+    <value>它的名称以及你在这里做出的选择，这样如果出现问题，我们就能提供帮助。绝不会看到它的代码、数据、用户或提示词。</value>
   </data>
     <data name="NewProjectFaqDisappears" xml:space="preserve">
     <value>如果 bit Fabric 消失了怎么办？</value>
   </data>
     <data name="NewProjectFaqDisappearsAnswer" xml:space="preserve">
-    <value>你的应用仍会继续运行。代码在你的代码仓库中，数据在你的服务器上；没有任何内容在我们的服务器上运行。</value>
+    <value>你的应用仍会继续运行。代码在你的代码仓库中，数据在你的服务器上；没有任何内容在我们的服务器上运行。如果我们连续 90 天不签发许可证，且未将 bit Fabric 的许可业务转交给另一家公司，那么每个项目都可以在没有许可证的情况下继续开发，其许可证密钥也不再对它构成限制。</value>
   </data>
     <data name="NewProjectFaqComputer" xml:space="preserve">
     <value>我需要哪种电脑？</value>
   </data>
     <data name="NewProjectFaqComputerAnswer" xml:space="preserve">
-    <value>Windows 10 或 11、Mac 或 Linux，至少需要 8 GB 内存（Android 需要 16 GB），并且大约有 20 GB 可用空间。</value>
+    <value>Windows 10 或 11、Mac 或 Linux，至少需要 8 GB 内存（Android 需要 16 GB），并且有 {0} GB 可用空间，每设置一个原生应用还需要更多。</value>
   </data>
     <data name="NewProjectFaqOnPhone" xml:space="preserve">
     <value>我可以在手机上完成吗？</value>
@@ -5630,7 +5630,7 @@
     <value>用 bit Fabric 开始你的应用</value>
   </data>
     <data name="NewProjectPageDescription" xml:space="preserve">
-    <value>选择你的应用需要什么，复制一行命令：一个功能齐全的项目就会出现在你的电脑上，供你的 AI 继续构建。bit Fabric 不会保存你的任何选择。</value>
+    <value>选择你的应用需要什么，复制一行命令：一个功能齐全的项目就会出现在你的电脑上，供你的 AI 继续构建。bit Fabric 绝不会看到它的代码、数据、用户或提示词。</value>
   </data>
     <data name="AppSharePreviewImageAlt" xml:space="preserve">
     <value>bit Fabric：用 AI 构建。完全拥有一切。隐私优先、功能齐全、完全归你所有、成本优化、跨平台：Android、iOS、Windows、macOS 和 Web。</value>
@@ -7412,7 +7412,7 @@
     <value>用 bit Fabric 设置您的项目</value>
   </data>
     <data name="SetupProjectPageDescription" xml:space="preserve">
-    <value>同事的项目，或您在另一台电脑上的项目：粘贴其仓库地址，复制一行命令，即可克隆并准备好它。bit Fabric 不会保存您输入的任何内容。</value>
+    <value>同事的项目，或您在另一台电脑上的项目：粘贴其仓库地址，复制一行命令，即可克隆并准备好它。bit Fabric 绝不会看到您输入的地址。</value>
   </data>
     <data name="SetupProjectLede" xml:space="preserve">
     <value>无论是为同事、为您的另一台电脑，还是为您之前留待以后的应用：一行命令就能在这里准备好您的项目及其工具和应用，就像在创建它的那台电脑上一样。</value>
@@ -7451,7 +7451,7 @@
     <value>在上方粘贴您的仓库地址，这台电脑对应的那一行就会显示在这里。</value>
   </data>
     <data name="SetupProjectPrivacy" xml:space="preserve">
-    <value>无需账户，bitfabric.co 不会保存任何内容：不保存您的仓库地址、您的选择，也不保存您的代码。</value>
+    <value>无需账号。你的代码仓库地址只会出现在你复制的那一行命令里，bit Fabric 绝不会看到你项目的代码、数据、用户或提示词。</value>
   </data>
     <data name="SetupProjectPlanClone" xml:space="preserve">
     <value>如果缺少 Git，会先安装它，然后把 {0} 复制到这台电脑上的单独文件夹中。对于 GitHub 上的私有仓库，浏览器会打开一次，以便您登录。</value>
@@ -7565,7 +7565,7 @@
     <value>查看每个项目自带的全部功能</value>
   </data>
     <data name="AppHomeCostMinimum" xml:space="preserve">
-    <value>这是本站打开所有可选项后的账单。你自己的最低开销是 €4 的服务器加一个域名，再加上你的 AI 订阅，我们不卖任何点数。</value>
+    <value>这是本站打开所有可选项后的账单。你自己的最低开销是每月约 {0} 的服务器加一个域名，再加上你的 AI 订阅，我们不卖任何点数。</value>
   </data>
     <data name="AppHomeIfWeStopTitle" xml:space="preserve">
     <value>就算 bit Fabric 停止运营，你的应用也毫无察觉</value>
@@ -7640,7 +7640,7 @@
     <value>我需要是开发者吗？</value>
   </data>
     <data name="AppHomeAnswerDeveloper" xml:space="preserve">
-    <value>不需要。你只要会粘贴一行命令。你的 AI 会提问、计划、构建、运行测试并审查自己的工作，之后才说完成；测试会在大部分错误到达你之前把它们拦下。</value>
+    <value>不需要。bit Fabric 让你在自己的电脑上享有 AI 应用构建器般的简单：你自己的 AI 代理来构建并维护你的应用，你永远不必亲自写代码。你需要的是一个在你的项目中工作的 AI 编程代理，例如 Claude Code、Codex 或 GitHub Copilot，而不是一个聊天窗口。它会先问清需要了解的内容，制定计划，给你看设计，然后构建、运行测试，并在说完成之前审查自己的工作。应用上线后，bit Fabric 可以监控它，你的 AI 的 skills 会找出并修复出现的问题。</value>
   </data>
     <data name="AppHomeQuestionBuiltOn" xml:space="preserve">
     <value>它基于什么构建？</value>
