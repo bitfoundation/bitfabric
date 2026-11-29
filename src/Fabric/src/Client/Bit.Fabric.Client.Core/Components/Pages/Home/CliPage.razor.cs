@@ -6,7 +6,7 @@ namespace Bit.Fabric.Client.Core.Components.Pages.Home;
 /// <summary>
 /// bitfabric.co/cli: bit CLI, the tool every bit Fabric project is made and kept with, and that bitplatform.dev's bit CLI page
 /// leads to. What it does for the visitor comes first, in plain words, then that their AI runs it for them, every command,
-/// how to install it and how to check the build. Its words are <see cref="AppCliGuide"/>'s, which /cli.md writes out too.
+/// how to install it and how to check the build. Its words are <see cref="AppCliGuide"/>'s, which /cli.txt writes out too.
 /// </summary>
 public partial class CliPage
 {

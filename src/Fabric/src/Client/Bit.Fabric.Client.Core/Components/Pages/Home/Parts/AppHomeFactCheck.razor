@@ -43,6 +43,10 @@
                     @(isCopied ? Localizer[nameof(AppStrings.Copied)] : Localizer[nameof(AppStrings.Copy)])
                 </BitButton>
             </div>
+            @* What the AI reads, as a page the visitor reads too: a plain page the server renders, so a full load, not the router *@
+            <BitLink Href="@CultureInfoManager.GetCurrentCultureUrl(PageUrls.LlmsFull)" IconName="@BitIconName.ReadingMode" Class="afc-reads">
+                @Localizer[nameof(AppStrings.AppHomeFactCheckWhatAiReads)]
+            </BitLink>
         </div>
 
         <div class="afc-step afc-step-side">

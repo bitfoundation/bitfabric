@@ -4,9 +4,10 @@ namespace Bit.Fabric.Client.Core.Components.Pages.Home.Parts;
 
 /// <summary>
 /// The home page's fact-check band (bitfabric-internal/specs/home-page.md, "The AI evaluation"): a prompt the visitor copies
-/// into their own AI, which connects to bit Fabric's evaluation agent at the api's /evaluate-mcp, or reads the site's
-/// llms-full.txt when it can't; and a button that opens bit Fabric's own assistant on the same evaluation. A common kind of
-/// business, picked as an example, fills in both, always as a real project to customize and keep building on.
+/// into their own AI, which reads the whole site in llms-full.txt, or the same as a web page at /llms-full when it can't read
+/// the file, and which the visitor can read there too; and a button that opens bit Fabric's own assistant on the same
+/// evaluation. A common kind of business, picked as an example, fills in both, always as a real project to customize and
+/// keep building on.
 /// </summary>
 public partial class AppHomeFactCheck
 {
@@ -35,9 +36,8 @@ public partial class AppHomeFactCheck
         get
         {
             var site = new Uri(NavigationManager.BaseUri).GetLeftPart(UriPartial.Authority);
-            var mcp = new Uri(AbsoluteServerAddress, "evaluate-mcp");
 
-            string prompt = Localizer[nameof(AppStrings.AppHomeFactCheckPrompt), site, mcp];
+            string prompt = Localizer[nameof(AppStrings.AppHomeFactCheckPrompt), site];
 
             if (example is null)
                 return prompt;

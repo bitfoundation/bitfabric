@@ -1,0 +1,99 @@
+@import '../../../Styles/abstracts/_media-queries.scss';
+@import '../../../Styles/abstracts/_bit-css-variables.scss';
+
+// A plain page without the app's header, like a project's status page: a bar, then the site's pages one after another
+.lf-site {
+    min-height: 100vh;
+    color: $bit-color-foreground-primary;
+    background-color: $bit-color-background-secondary;
+}
+
+.lf-bar {
+    gap: 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem max(1rem, calc((100% - 56rem) / 2));
+    background-color: $bit-color-background-primary;
+    border-bottom: 1px solid $bit-color-border-secondary;
+}
+
+::deep .lf-brand {
+    gap: 0.5rem;
+    display: flex;
+    font-weight: 700;
+    align-items: center;
+    text-decoration: none;
+    color: $bit-color-foreground-primary;
+}
+
+.lf-main {
+    gap: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem max(1rem, calc((100% - 56rem) / 2)) 4rem;
+
+    @include lt-sm {
+        padding-top: 1.25rem;
+    }
+}
+
+.lf-intro {
+    gap: 0.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.lf-none {
+    padding: 1rem;
+    border-radius: $bit-shape-radius-surface;
+    background-color: $bit-color-background-primary;
+}
+
+.lf-toc,
+.lf-page {
+    padding: 1.25rem;
+    border-radius: $bit-shape-radius-surface;
+    background-color: $bit-color-background-primary;
+    border: 1px solid $bit-color-border-tertiary;
+
+    @include lt-sm {
+        padding: 1rem 0.875rem;
+    }
+}
+
+.lf-toc ol {
+    margin: 0.75rem 0 0;
+    columns: 2 18rem;
+    column-gap: 2rem;
+    padding-inline-start: 1.5rem;
+
+    li {
+        break-inside: avoid;
+        padding-block: 0.125rem;
+    }
+}
+
+.lf-page {
+    min-width: 0;
+    scroll-margin-top: 1rem;
+}
+
+.lf-page-head {
+    gap: 0.25rem;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid $bit-color-border-tertiary;
+}
+
+::deep .lf-url {
+    font-size: 0.8125rem;
+    overflow-wrap: anywhere;
+}
+
+::deep .lf-markdown {
+    overflow-wrap: anywhere;
+}

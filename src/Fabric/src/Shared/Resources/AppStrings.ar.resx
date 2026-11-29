@@ -7600,9 +7600,6 @@
     <data name="AppHomeQuestionDeveloper" xml:space="preserve">
     <value>هل يجب أن أكون مطوّرًا؟</value>
   </data>
-    <data name="AppHomeAnswerDeveloper" xml:space="preserve">
-    <value>لا. يمنحك bit Fabric بساطة أدوات بناء التطبيقات بالذكاء الاصطناعي على حاسوبك أنت: وكيل الذكاء الاصطناعي الخاص بك يبني تطبيقك ويصونه، ولا تكتب شفرته بنفسك أبدًا. ما تحتاجه هو وكيل برمجة بالذكاء الاصطناعي يعمل داخل مشروعك، مثل Claude Code أو Codex أو GitHub Copilot، لا نافذة محادثة. يسأل عمّا يحتاج إلى معرفته، ويخطّط، ويعرض عليك التصميم، ويبني، ويشغّل الاختبارات، ويراجع عمله قبل أن يقول إنه انتهى. وبعد إطلاق تطبيقك، يمكن لـ bit Fabric مراقبته، وتجد مهارات ذكائك الاصطناعي ما يتعطل وتصلحه.</value>
-  </data>
     <data name="AppHomeQuestionBuiltOn" xml:space="preserve">
     <value>على أي أساس بُني؟</value>
   </data>

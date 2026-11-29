@@ -135,6 +135,7 @@ public static partial class Program
         services.AddMemoryCache();
         services.AddHttpClient(PageMarkdown.HttpClientName, client => client.DefaultRequestHeaders.UserAgent.ParseAdd("bitFabric-PageMarkdown/1.0"));
         services.AddSingleton<PageMarkdown>();
+        services.AddScoped<ISiteText, ServerSiteText>();
         services.AddScoped<IPrerenderStateService, WebServerPrerenderStateService>();
         services.AddScoped<ClientExceptionHandlerBase, WebServerExceptionHandler>();
         services.AddScoped<SharedExceptionHandler>(sp => sp.GetRequiredService<ClientExceptionHandlerBase>());

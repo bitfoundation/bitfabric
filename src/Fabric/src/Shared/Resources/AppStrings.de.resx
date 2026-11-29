@@ -7600,9 +7600,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <data name="AppHomeQuestionDeveloper" xml:space="preserve">
     <value>Muss ich Entwickler sein?</value>
   </data>
-    <data name="AppHomeAnswerDeveloper" xml:space="preserve">
-    <value>Nein. bit Fabric bietet Ihnen die Einfachheit eines KI-App-Builders auf Ihrem eigenen Computer: Ihr eigener KI-Agent baut Ihre App und pflegt sie, und Sie schreiben nie selbst Code. Sie brauchen einen KI-Coding-Agenten, der in Ihrem Projekt arbeitet, etwa Claude Code, Codex oder GitHub Copilot, kein Chatfenster. Er fragt, was er wissen muss, plant, zeigt Ihnen das Design, baut, führt die Tests aus und prüft seine Arbeit, bevor er sagt, dass er fertig ist. Sobald Ihre App live ist, kann bit Fabric sie überwachen, und die Skills Ihrer KI finden und beheben, was schiefgeht.</value>
-  </data>
     <data name="AppHomeQuestionBuiltOn" xml:space="preserve">
     <value>Worauf basiert es?</value>
   </data>

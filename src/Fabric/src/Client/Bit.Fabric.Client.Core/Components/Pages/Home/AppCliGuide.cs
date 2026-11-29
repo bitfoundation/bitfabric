@@ -23,7 +23,7 @@ public sealed record AppCliTurn(string Ask, string Command, string Reply);
 public sealed record AppCliQuestion(string Question, string Answer);
 
 /// <summary>
-/// What <c>/cli</c> says, written once: <see cref="CliPage"/> renders it, and <c>/cli.md</c> writes the same as Markdown for AI
+/// What <c>/cli</c> says, written once: <see cref="CliPage"/> renders it, and <c>/cli.txt</c> writes the same as Markdown for AI
 /// agents (See <see cref="Markdown"/>), so the two can't say different things. bit CLI is the tool every bit Fabric project is
 /// made and kept with, and the visitor's AI agent usually runs it for them. Every command and what it does is from bit CLI's
 /// own source and guide (src/Cli in this repository): the page never names a command or an option it doesn't have.
@@ -31,7 +31,7 @@ public sealed record AppCliQuestion(string Question, string Answer);
 public static class AppCliGuide
 {
     /// <summary>The page as Markdown, which Server.Web serves.</summary>
-    public const string MarkdownUrl = "/cli.md";
+    public const string MarkdownUrl = "/cli.txt";
 
     /// <summary>The package on nuget.org.</summary>
     public const string PackageUrl = "https://www.nuget.org/packages/Bit.Cli";

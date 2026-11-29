@@ -7600,9 +7600,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <data name="AppHomeQuestionDeveloper" xml:space="preserve">
     <value>Måste jag vara utvecklare?</value>
   </data>
-    <data name="AppHomeAnswerDeveloper" xml:space="preserve">
-    <value>Nej. bit Fabric ger dig enkelheten hos en AI-appbyggare, på din egen dator: din egen AI-agent bygger din app och underhåller den, och du skriver aldrig dess kod. Det du behöver är en AI-kodagent som arbetar i ditt projekt, som Claude Code, Codex eller GitHub Copilot, inte ett chattfönster. Den frågar vad den behöver veta, planerar, visar dig designen, bygger, kör testerna och granskar sitt arbete innan den säger att den är klar. När din app är live kan bit Fabric övervaka den, och din AI:s skills hittar och åtgärdar det som går fel.</value>
-  </data>
     <data name="AppHomeQuestionBuiltOn" xml:space="preserve">
     <value>Vad är det byggt på?</value>
   </data>

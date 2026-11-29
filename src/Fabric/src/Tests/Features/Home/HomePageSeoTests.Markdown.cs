@@ -50,7 +50,7 @@ public partial class HomePageSeoTests
         var pages = SitemapPages.All();
         Assert.IsGreaterThan(20, pages.Length, "The sitemap's pages are the ones with a copy.");
 
-        // /pricing.md, /cost.md and /cli.md are written by hand, and their own tests read them.
+        // /pricing.txt, /cost.txt and /cli.txt are written by hand, and their own tests read them.
         string[] handWritten = [AppPricing.MarkdownUrl, AppCostCase.MarkdownUrl, AppCliGuide.MarkdownUrl];
 
         foreach (var page in pages.Where(page => handWritten.Contains(PageMarkdown.MarkdownUrl(page)) is false))
@@ -61,7 +61,7 @@ public partial class HomePageSeoTests
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode, $"{url} answers.");
             var type = response.Content.Headers.ContentType;
             Assert.IsNotNull(type);
-            Assert.AreEqual("text/markdown", type.MediaType, $"{url} is Markdown.");
+            Assert.AreEqual("text/plain", type.MediaType, $"{url} is plain text, which every browser shows and every AI reads.");
 
             var markdown = await response.Content.ReadAsStringAsync(TestContext.CancellationToken);
 
@@ -92,7 +92,7 @@ public partial class HomePageSeoTests
         // A switch's visible line on what it does stays, and the technical choices are there while they are closed.
         foreach (var line in new[] { AppStrings.NewProjectCustomersTitle, AppStrings.NewProjectErrorsTitle, AppStrings.NewProjectDevicesTitle, AppStrings.NewProjectHelpErrorsTitle, AppStrings.NewProjectHelpDevicesAdvice, AppStrings.NewProjectAssistantText, AppStrings.NewProjectPushText, AppStrings.NewProjectOfflineTitle, AppStrings.NewProjectGitHubTitle })
         {
-            Assert.Contains(line, wizard, $"/new.md has \"{line}\".");
+            Assert.Contains(line, wizard, $"/new.txt has \"{line}\".");
         }
 
         var company = await client.GetStringAsync(PageMarkdown.MarkdownUrl(PageUrls.Trust), TestContext.CancellationToken);
@@ -138,18 +138,50 @@ public partial class HomePageSeoTests
         Assert.IsLessThan(LlmsFullMaxBytes, bytes, $"/llms-full.txt is {bytes} bytes.");
 
         // The band most pages end with is there once, where it first appears, its heading with it.
-        Assert.Contains($"{server.ApiAppAddress.ToString().TrimEnd('/')}/evaluate-mcp", full[..2000], "/llms-full.txt names bit Fabric's own agent at its head.");
+        Assert.DoesNotContain("evaluate-mcp", full, "/llms-full.txt sends an AI to no agent of ours: the pages are the answer.");
         Assert.HasCount(1, Regex.Matches(full, Regex.Escape(AppStrings.AppHomeFinalText)), "/llms-full.txt gives a part several pages share once.");
         Assert.HasCount(1, Regex.Matches(full, $"# {Regex.Escape(AppStrings.AppHomeFinalTitle)}\n"), "Its heading goes with it.");
 
         var llms = await client.GetStringAsync("/llms.txt", TestContext.CancellationToken);
         Assert.Contains($"{origin}/llms-full.txt", llms, "llms.txt leads to the whole site in one file.");
 
-        // A question the pages don't settle goes to the agent behind /evaluate-mcp, at the api's own address, and an AI weighs
-        // bit Fabric beside the other two ways to build an app (bitfabric-internal/specs/home-page.md, 2026-11-29, evening)
-        Assert.Contains($"{server.ApiAppAddress.ToString().TrimEnd('/')}/evaluate-mcp", llms, "llms.txt leads to bit Fabric's own agent.");
-        Assert.Contains("AskBitFabric", llms);
+        // An AI weighs bit Fabric beside the other two ways to build an app, from the pages alone
+        // (bitfabric-internal/specs/home-page.md, 2026-11-29, evening)
         Assert.Contains("a hosted AI builder or a project its own AI starts from scratch", llms);
+        Assert.DoesNotContain("MCP server", llms, "llms.txt sends an AI to no agent of ours.");
+        Assert.DoesNotContain(".md)", llms, "Every copy it links is plain text.");
         Assert.DoesNotContain("{{", llms, "Every address in llms.txt is filled in.");
+    }
+
+    /// <summary>
+    /// /llms-full is /llms-full.txt as a page (bitfabric-internal/specs/home-page.md, "The AI evaluation", 2026-11-29): every
+    /// page the file holds, each under its title and address, for the visitor to read and for an AI that reads web pages but
+    /// not a text file; out of search, since each of those pages is indexed at its own address. The home page's fact-check
+    /// band leads to it.
+    /// </summary>
+    [TestMethod]
+    public async Task LlmsFull_Should_BeAPageToo_OutOfSearch()
+    {
+        await using var server = await StartPrerenderingServer();
+        using var client = new HttpClient { BaseAddress = server.WebAppAddress };
+
+        var full = await client.GetStringAsync("/llms-full.txt", TestContext.CancellationToken);
+        var parts = LlmsFullPage.Parts(full);
+        Assert.HasCount(Regex.Matches(full, @"(?m)^url: ").Count, parts, "Each page of the file is a part of the page.");
+        Assert.IsTrue(parts.All(part => part.Title.Length > 0 && part.Markdown.Length > 0 && part.Markdown.StartsWith("---", StringComparison.Ordinal) is false), "Each part has its title and its own text, without the rule before the next.");
+
+        using var response = await client.GetAsync($"/en-US{PageUrls.LlmsFull}", TestContext.CancellationToken);
+        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        Assert.Contains("noindex", string.Join(",", response.Headers.GetValues("X-Robots-Tag")), "Search engines index each page at its own address, not here.");
+        var html = await response.Content.ReadAsStringAsync(TestContext.CancellationToken);
+
+        Assert.Contains($">{AppStrings.LlmsFullPageTitle}</h1>", html);
+        Assert.Contains($"id=\"page-{parts.Length}\"", html, "Every page of the file is on the page.");
+        Assert.Contains("Keycloak", html, "The features' words are there.");
+        Assert.Contains("href=\"/llms-full.txt\"", html, "It leads to the file itself.");
+
+        var home = await client.GetStringAsync("/en-US/", TestContext.CancellationToken);
+        Assert.Contains($"/en-US{PageUrls.LlmsFull}\"", home, "The fact-check band leads to it.");
+        Assert.Contains($"{server.WebAppAddress.GetLeftPart(UriPartial.Authority)}{PageUrls.LlmsFull}.", home, "The prompt hands it to an AI that can't read the file.");
     }
 }

@@ -6,7 +6,7 @@ using Bit.Fabric.Client.Core.Components.Pages.Home.Parts;
 namespace Bit.Fabric.Server.Web.Infrastructure.Services;
 
 /// <summary>
-/// <c>/evaluate.md</c>: the short brief an AI evaluating bit Fabric for a business reads first (bitfabric-internal/specs/home-page.md,
+/// <c>/evaluate.txt</c>: the short brief an AI evaluating bit Fabric for a business reads first (bitfabric-internal/specs/home-page.md,
 /// 2026-11-29), where <c>/llms-full.txt</c>, every page in full, is too long for many readers. It holds what such an AI needs
 /// to judge bit Fabric - what it is and who it is for, the plans and the trial, what the customer pays others, the license,
 /// who owns what, what bit Fabric sees and the architecture - in the pages' own words and numbers (<see cref="AppPricing"/>,
@@ -15,12 +15,12 @@ namespace Bit.Fabric.Server.Web.Infrastructure.Services;
 /// </summary>
 public static class EvaluationBrief
 {
-    public const string MarkdownUrl = "/evaluate.md";
+    public const string MarkdownUrl = "/evaluate.txt";
 
     /// <summary>The license every project made with bit Fabric is under, in bit Fabric's public repository.</summary>
     public const string LicenseUrl = "https://github.com/bitfoundation/bitfabric/blob/main/LICENSE.md";
 
-    public static string Markdown(IStringLocalizer<AppStrings> l, Uri origin, Uri api)
+    public static string Markdown(IStringLocalizer<AppStrings> l, Uri origin)
     {
         var site = origin.ToString().TrimEnd('/');
         var md = new StringBuilder();
@@ -41,9 +41,6 @@ public static class EvaluationBrief
           .Append("a hosted AI builder or a project its own AI starts from scratch: what it is, what it costs, the license, who owns what ")
           .Append("and what never reaches bit Fabric. Each line links to the Markdown copy of the page it comes from. ")
           .Append("Every page in full: [llms-full.txt](").Append(site).AppendLine("/llms-full.txt).");
-        md.AppendLine(">");
-        md.Append("> A question these lines don't settle goes to bit Fabric's own agent: the MCP server at ").Append(api.ToString().TrimEnd('/'))
-          .AppendLine("/evaluate-mcp, with no sign-in, whose AskBitFabric tool answers one question and EvaluateBitFabric weighs a business's app. Without an MCP client, send it JSON-RPC requests (tools/list, then tools/call).");
 
         Section("What it is");
         Line($"{l[nameof(AppStrings.HomePageTitle)]} {l[nameof(AppStrings.DescriptionMetaTagValue)]}", PageUrls.Home);

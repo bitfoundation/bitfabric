@@ -8,7 +8,7 @@ using Microsoft.Extensions.Localization;
 namespace Bit.Fabric.Tests.Features.Home;
 
 /// <summary>
-/// /pricing, /pricing.md, /trust and /about as a crawler and an AI agent read them (bitfabric-internal/specs/home-page.md,
+/// /pricing, /pricing.txt, /trust and /about as a crawler and an AI agent read them (bitfabric-internal/specs/home-page.md,
 /// "The pricing and trust pages" and "The About page", 2026-11-19): each page answers with its own title and description,
 /// one h1, its bands in order, its facts in the HTML and JSON-LD with nothing made up; the Markdown says what the page says;
 /// and the trust page's table is bitfabric-internal/specs/product.md's lists.
@@ -31,7 +31,7 @@ public partial class HomePageSeoTests
 
         Assert.AreEqual(AppStrings.PricingPageTitle, Match(head, "<title>([^<]*)</title>"));
         Assert.AreEqual(AppStrings.PricingPageDescription, Meta(head, "name", "description"));
-        Assert.Contains($"<link rel=\"alternate\" type=\"text/markdown\" href=\"{origin}{AppPricing.MarkdownUrl}\"", head, "The page leads agents to its Markdown copy.");
+        Assert.Contains($"<link rel=\"alternate\" type=\"text/plain\" href=\"{origin}{AppPricing.MarkdownUrl}\"", head, "The page leads agents to its Markdown copy.");
         AssertOneH1(html, AppStrings.PricingTitle);
         AssertBandsInOrder(html, "plans", "license", "examples", "saving", "always", "others", "questions");
 
@@ -71,7 +71,7 @@ public partial class HomePageSeoTests
     }
 
     /// <summary>
-    /// /pricing.md is the page as Markdown for AI agents (llmstxt.org), written by the code that renders the page from the same
+    /// /pricing.txt is the page as Markdown for AI agents (llmstxt.org), written by the code that renders the page from the same
     /// texts and the same bill, so the two agree: every fact of the page is in it, and every line of the calculator with its price.
     /// </summary>
     [TestMethod]
@@ -84,7 +84,7 @@ public partial class HomePageSeoTests
         using var response = await client.GetAsync(AppPricing.MarkdownUrl, TestContext.CancellationToken);
         Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         Assert.IsNotNull(response.Content.Headers.ContentType);
-        Assert.AreEqual("text/markdown", response.Content.Headers.ContentType.MediaType);
+        Assert.AreEqual("text/plain", response.Content.Headers.ContentType.MediaType);
         var markdown = await response.Content.ReadAsStringAsync(TestContext.CancellationToken);
 
         CultureInfo.CurrentUICulture = CultureInfo.CurrentCulture = new("en-US");
@@ -312,7 +312,7 @@ public partial class HomePageSeoTests
         Assert.IsTrue(Contains(html, "Hangfire"), "Each with its name.");
     }
 
-    /// <summary>What /pricing says, which /pricing.md has to say too: today, what stays true, the AI plan and the questions with their answers.</summary>
+    /// <summary>What /pricing says, which /pricing.txt has to say too: today, what stays true, the AI plan and the questions with their answers.</summary>
     private static IEnumerable<string> PricingFacts(IStringLocalizer<AppStrings> localizer) =>
         [
             AppStrings.PricingLead,

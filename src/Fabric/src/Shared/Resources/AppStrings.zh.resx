@@ -7600,9 +7600,6 @@
     <data name="AppHomeQuestionDeveloper" xml:space="preserve">
     <value>我需要是开发者吗？</value>
   </data>
-    <data name="AppHomeAnswerDeveloper" xml:space="preserve">
-    <value>不需要。bit Fabric 让你在自己的电脑上享有 AI 应用构建器般的简单：你自己的 AI 代理来构建并维护你的应用，你永远不必亲自写代码。你需要的是一个在你的项目中工作的 AI 编程代理，例如 Claude Code、Codex 或 GitHub Copilot，而不是一个聊天窗口。它会先问清需要了解的内容，制定计划，给你看设计，然后构建、运行测试，并在说完成之前审查自己的工作。应用上线后，bit Fabric 可以监控它，你的 AI 的 skills 会找出并修复出现的问题。</value>
-  </data>
     <data name="AppHomeQuestionBuiltOn" xml:space="preserve">
     <value>它基于什么构建？</value>
   </data>

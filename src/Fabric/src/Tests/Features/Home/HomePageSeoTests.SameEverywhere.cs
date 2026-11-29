@@ -46,7 +46,7 @@ public partial class HomePageSeoTests
         var llms = await client.GetStringAsync("/llms.txt", TestContext.CancellationToken);
         var brief = await client.GetStringAsync(EvaluationBrief.MarkdownUrl, TestContext.CancellationToken);
 
-        foreach (var (text, where) in new[] { (newProject, "/new"), (llms, "llms.txt"), (brief, "/evaluate.md") })
+        foreach (var (text, where) in new[] { (newProject, "/new"), (llms, "llms.txt"), (brief, "/evaluate.txt") })
         {
             Assert.DoesNotContain("keeps nothing", text, StringComparison.OrdinalIgnoreCase, $"{where} says nothing of keeping nothing.");
         }
@@ -129,7 +129,7 @@ public partial class HomePageSeoTests
 
     /// <summary>
     /// The example month that put a hosted builder's €270 against bit Fabric's €114.40, whose saving rested on what we guessed
-    /// the visitor's AI costs, is gone from /pricing, /pricing.md, llms.txt and /evaluate.md.
+    /// the visitor's AI costs, is gone from /pricing, /pricing.txt, llms.txt and /evaluate.txt.
     /// </summary>
     [TestMethod]
     public async Task TheExampleMonth_Should_BeGoneEverywhere()
@@ -140,9 +140,9 @@ public partial class HomePageSeoTests
         foreach (var (text, where) in new[]
         {
             (WebUtility.HtmlDecode(WithoutScripts(await GetPage(server, Googlebot, $"/en-US{PageUrls.Pricing}"))), "/pricing"),
-            (await client.GetStringAsync(AppPricing.MarkdownUrl, TestContext.CancellationToken), "/pricing.md"),
+            (await client.GetStringAsync(AppPricing.MarkdownUrl, TestContext.CancellationToken), "/pricing.txt"),
             (await client.GetStringAsync("/llms.txt", TestContext.CancellationToken), "llms.txt"),
-            (await client.GetStringAsync(EvaluationBrief.MarkdownUrl, TestContext.CancellationToken), "/evaluate.md")
+            (await client.GetStringAsync(EvaluationBrief.MarkdownUrl, TestContext.CancellationToken), "/evaluate.txt")
         })
         {
             foreach (var figure in new[] { "€270", "€114.40", "€155.60", "€4.40", "example month", "You keep €" })

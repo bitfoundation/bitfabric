@@ -17,7 +17,7 @@ public sealed record AppCostQuestion(string Question, string Answer, string[] So
 
 /// <summary>
 /// What <c>/cost</c> says (bitfabric-internal/specs/home-page.md, "The cost page"), written once: <see cref="CostPage"/> renders it, and
-/// <c>/cost.md</c> writes the same as Markdown for AI agents (See <see cref="Markdown"/>), so the two can't say different
+/// <c>/cost.txt</c> writes the same as Markdown for AI agents (See <see cref="Markdown"/>), so the two can't say different
 /// things. The case, as one argument in three steps: a token's price means little
 /// on its own, what counts is the tokens a task takes, which Anthropic's Opus and Sonnet illustrate in its own figures; more
 /// important still are the tokens a whole project takes, where bit Fabric has already built and tested much of it and its
@@ -29,7 +29,7 @@ public sealed record AppCostQuestion(string Question, string Answer, string[] So
 public static class AppCostCase
 {
     /// <summary>The page as Markdown, which Server.Web serves.</summary>
-    public const string MarkdownUrl = "/cost.md";
+    public const string MarkdownUrl = "/cost.txt";
 
     /// <summary>The day every source was read (CostReadDate in each language), and the page's JSON-LD dateModified.</summary>
     public static readonly DateOnly ReadOn = new(2026, 11, 27);

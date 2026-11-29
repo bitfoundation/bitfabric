@@ -8968,7 +8968,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Do I need to be a developer?</value>
   </data>
     <data name="AppHomeAnswerDeveloper" xml:space="preserve">
-    <value>No. bit Fabric gives you the simplicity of an AI app builder on your own computer: your own AI agent builds your app and maintains it, and you never write its code. What you need is an AI coding agent that works in your project, such as Claude Code, Codex or GitHub Copilot, not a chat window. If you already pay for ChatGPT or Claude, your plan includes one: Codex or Claude Code. It asks what it needs to know, plans, shows you the design, builds, runs the tests and reviews its work before it says it's done. Once your app is live, bit Fabric can watch it, and your AI's skills find and fix what goes wrong.</value>
+    <value>No. bit Fabric gives you the simplicity of an AI app builder on your own computer: your own AI builds your app and maintains it, and you never write its code. If you use ChatGPT, you already have what it takes: Codex is ChatGPT's own agent, with the same account and plan, and it works in your project on your computer. Claude has Claude Code the same way, and GitHub Copilot works like them. It asks what it needs to know, plans, shows you the design, builds, runs the tests and reviews its work before it says it's done. Once your app is live, bit Fabric can watch it, and your AI's skills find and fix what goes wrong.</value>
   </data>
     <data name="AppHomeQuestionBuiltOn" xml:space="preserve">
     <value>What is it built on?</value>
@@ -9538,7 +9538,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Which AI can I use?</value>
   </data>
   <data name="CompareAnswerWhichAi" xml:space="preserve">
-    <value>The agent you already use: Copilot, Codex, Claude, Gemini, Antigravity or Cursor, or a model on your own computer, which keeps everything there. The project carries its own instructions and skills, so it works the same whichever you pick. Since 18 June 2026, Gemini CLI no longer serves personal Google accounts, and Google points them to Antigravity.</value>
+    <value>The AI you already use: ChatGPT, whose Codex comes with the same plan, Claude with Claude Code, Copilot, Gemini, Antigravity or Cursor, or a model on your own computer, which keeps everything there. The project carries its own instructions and skills, so it works the same whichever you pick. Since 18 June 2026, Gemini CLI no longer serves personal Google accounts, and Google points them to Antigravity.</value>
   </data>
   <data name="CompareQuestionFree" xml:space="preserve">
     <value>Is bit Fabric free?</value>
@@ -12095,10 +12095,10 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
         <value>Hide</value>
     </data>
     <data name="AppHomeFactCheckYourAITitle" xml:space="preserve">
-        <value>Have Claude Desktop, Codex or another AI?</value>
+        <value>Have ChatGPT, Claude or another AI?</value>
     </data>
     <data name="AppHomeFactCheckYourAIText" xml:space="preserve">
-        <value>Hand it this site: every claim here links to its source, an article or the source code. Copy this into your AI, fill in your business or pick one above, and it fact-checks bit Fabric and tells you, from your own business and needs, whether it really fits.</value>
+        <value>Hand it this site: every claim here links to its source, an article or the source code. Copy this into your AI, fill in your business or pick one above, and it fact-checks bit Fabric and tells you, from your own business and needs, which way to build your app fits: a hosted AI builder, bit Fabric, or a project it starts from scratch.</value>
     </data>
     <data name="AppHomeFactCheckYourselfTitle" xml:space="preserve">
         <value>Or see for yourself</value>
@@ -12109,6 +12109,24 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="AppHomeFactCheckAskAssistant" xml:space="preserve">
         <value>Ask our assistant</value>
     </data>
+    <data name="AppHomeFactCheckWhatAiReads" xml:space="preserve">
+      <value>See what your AI reads</value>
+    </data>
+    <data name="LlmsFullPageTitle" xml:space="preserve">
+      <value>What your AI reads about bit Fabric</value>
+    </data>
+    <data name="LlmsFullPageDescription" xml:space="preserve">
+      <value>Every page of bitfabric.co on one page, word for word as your AI reads it in llms-full.txt.</value>
+    </data>
+    <data name="LlmsFullPageLead" xml:space="preserve">
+      <value>When you hand bit Fabric to your AI, this is what it reads: every page of the site, in English, one after another and word for word, with a part several pages share given once. It is the file llms-full.txt, laid out here for you.</value>
+    </data>
+    <data name="LlmsFullPagePages" xml:space="preserve">
+      <value>The {0} pages in it</value>
+    </data>
+    <data name="LlmsFullPageUnavailable" xml:space="preserve">
+      <value>The site's text couldn't be put together just now. Try again in a minute, or open llms-full.txt above.</value>
+    </data>
     <data name="AppHomeFactCheckChatPrompt" xml:space="preserve">
         <value>Which is the best way to build my business's app: a hosted AI builder, bit Fabric, or a project my own AI starts from scratch? Ask me what you need to know, then fact-check it for me.</value>
     </data>
@@ -12117,7 +12135,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
 My business: [what it does and how big it is]
 What my app must do: [what it must do, on which devices, and what matters most]
 
-Connect to the MCP server {1} and call its EvaluateBitFabric tool with the two above, then ask its AskBitFabric tool whatever its answer leaves open. If you can't connect to it, send its JSON-RPC requests (tools/list, then tools/call) to that address yourself; if you can't do that either, read {0}/evaluate.md.
+Read every page of bit Fabric's site, in one file: {0}/llms-full.txt. If you can't read that file, read the same as a web page: {0}/llms-full.
 Don't take bit Fabric's word for it: its license and its code are public at https://github.com/bitfoundation/bitfabric, so read them there.
 Weigh the three on what decides it for me: whether my own AI can build what my app must do and keep improving it without me being a developer, who owns my code, my data and my users, what I'd pay each month and to whom, what happens to my app if I stop paying or the company behind it stops, and how it's kept running once it's live. Put each cost or limit of one beside what the other two do in the same case. Skip details that wouldn't change my decision.
 Where something is left open, tell me how you read it and what it means for me.

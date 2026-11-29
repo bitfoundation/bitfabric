@@ -7600,9 +7600,6 @@
     <data name="AppHomeQuestionDeveloper" xml:space="preserve">
     <value>क्या मुझे डेवलपर होना ज़रूरी है?</value>
   </data>
-    <data name="AppHomeAnswerDeveloper" xml:space="preserve">
-    <value>नहीं। bit Fabric आपको आपके अपने कंप्यूटर पर AI ऐप बिल्डर जैसी सरलता देता है: आपका अपना AI एजेंट आपका ऐप बनाता है और उसका रखरखाव करता है, और आपको कभी उसका कोड नहीं लिखना पड़ता। आपको बस एक AI कोडिंग एजेंट चाहिए जो आपके प्रोजेक्ट में काम करे, जैसे Claude Code, Codex या GitHub Copilot, कोई चैट विंडो नहीं। वह पूछता है कि उसे क्या जानना है, योजना बनाता है, आपको डिज़ाइन दिखाता है, बनाता है, टेस्ट चलाता है और काम पूरा बताने से पहले अपने काम की समीक्षा करता है। आपका ऐप लाइव होने के बाद bit Fabric उस पर नज़र रख सकता है, और आपके AI की skills गड़बड़ी ढूँढकर ठीक करती हैं।</value>
-  </data>
     <data name="AppHomeQuestionBuiltOn" xml:space="preserve">
     <value>यह किस पर बना है?</value>
   </data>

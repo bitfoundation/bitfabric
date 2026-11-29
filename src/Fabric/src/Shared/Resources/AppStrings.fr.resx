@@ -7600,9 +7600,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <data name="AppHomeQuestionDeveloper" xml:space="preserve">
     <value>Dois-je être développeur ?</value>
   </data>
-    <data name="AppHomeAnswerDeveloper" xml:space="preserve">
-    <value>Non. bit Fabric vous offre la simplicité d'un créateur d'applications par IA, sur votre propre ordinateur : votre propre agent IA construit votre application et l'entretient, et vous n'écrivez jamais son code. Il vous faut un agent de code IA qui travaille dans votre projet, comme Claude Code, Codex ou GitHub Copilot, pas une fenêtre de discussion. Il pose ses questions, planifie, vous montre le design, construit, exécute les tests et vérifie son travail avant de dire qu'il a terminé. Une fois votre application en ligne, bit Fabric peut la surveiller, et les skills de votre IA trouvent et corrigent ce qui ne va pas.</value>
-  </data>
     <data name="AppHomeQuestionBuiltOn" xml:space="preserve">
     <value>Sur quoi est-il construit ?</value>
   </data>

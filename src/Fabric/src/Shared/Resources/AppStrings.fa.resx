@@ -8968,7 +8968,7 @@
     <value>آیا باید برنامه‌نویس باشم؟</value>
   </data>
     <data name="AppHomeAnswerDeveloper" xml:space="preserve">
-    <value>نه. bit Fabric سادگی یک AI app builder را روی کامپیوتر خودتان به شما می‌دهد: AI Agent خودتان اپ‌تان را می‌سازد و نگه‌داری‌اش می‌کند، و شما هیچ‌وقت کدش را نمی‌نویسید. آنچه لازم دارید یک AI coding agent است که داخل پروژه‌تان کار می‌کند، مثل Claude Code، Codex یا GitHub Copilot، نه یک پنجرهٔ چت. اگر همین حالا برای ChatGPT یا Claude پول می‌دهید، پلنتان یکی از این‌ها را دارد: Codex یا Claude Code. می‌پرسد چه چیزهایی را باید بداند، برنامه می‌ریزد، طراحی را نشانتان می‌دهد، می‌سازد، تست‌ها را اجرا می‌کند و کارش را review می‌کند پیش از آنکه بگوید تمام شد. وقتی اپ‌تان live شد، bit Fabric می‌تواند مراقبش باشد، و skillهای AI شما مشکلاتش را پیدا و رفع می‌کنند.</value>
+    <value>نه. bit Fabric سادگی یک AI app builder را روی کامپیوتر خودتان به شما می‌دهد: AI خودتان اپ‌تان را می‌سازد و نگه‌داری‌اش می‌کند، و شما هیچ‌وقت کدش را نمی‌نویسید. اگر از ChatGPT استفاده می‌کنید، آنچه لازم است را همین حالا دارید: Codex همان agent خودِ ChatGPT است، با همان حساب و همان پلن، و داخل پروژه‌تان روی کامپیوتر خودتان کار می‌کند. Claude هم Claude Code را به همین شکل دارد، و GitHub Copilot هم مثل آن‌ها کار می‌کند. می‌پرسد چه چیزهایی را باید بداند، برنامه می‌ریزد، طراحی را نشانتان می‌دهد، می‌سازد، تست‌ها را اجرا می‌کند و کارش را review می‌کند پیش از آنکه بگوید تمام شد. وقتی اپ‌تان live شد، bit Fabric می‌تواند مراقبش باشد، و skillهای AI شما مشکلاتش را پیدا و رفع می‌کنند.</value>
   </data>
     <data name="AppHomeQuestionBuiltOn" xml:space="preserve">
     <value>روی چه چیزی ساخته شده؟</value>
@@ -9538,7 +9538,7 @@
     <value>از کدام AI می‌توانم استفاده کنم؟</value>
   </data>
   <data name="CompareAnswerWhichAi" xml:space="preserve">
-    <value>همان agentی که الان استفاده می‌کنید: Copilot، Codex، Claude، Gemini، Antigravity یا Cursor، یا مدلی روی کامپیوتر خودتان که همه چیز را همان‌جا نگه می‌دارد. پروژه دستورالعمل‌ها و skillهای خودش را دارد، پس هر کدام را انتخاب کنید همان‌طور کار می‌کند. از 18 ژوئن 2026، ابزار Gemini CLI دیگر به حساب‌های شخصی Google سرویس نمی‌دهد، و Google آن‌ها را به Antigravity می‌فرستد.</value>
+    <value>همان AI که الان استفاده می‌کنید: ChatGPT که Codex با همان پلن همراهش است، Claude با Claude Code، Copilot، Gemini، Antigravity یا Cursor، یا مدلی روی کامپیوتر خودتان که همه چیز را همان‌جا نگه می‌دارد. پروژه دستورالعمل‌ها و skillهای خودش را دارد، پس هر کدام را انتخاب کنید همان‌طور کار می‌کند. از 18 ژوئن 2026، ابزار Gemini CLI دیگر به حساب‌های شخصی Google سرویس نمی‌دهد، و Google آن‌ها را به Antigravity می‌فرستد.</value>
   </data>
   <data name="CompareQuestionFree" xml:space="preserve">
     <value>آیا bit Fabric رایگان است؟</value>
@@ -12095,10 +12095,10 @@
         <value>بستن</value>
     </data>
     <data name="AppHomeFactCheckYourAITitle" xml:space="preserve">
-        <value>Claude Desktop، Codex یا AI دیگری دارید؟</value>
+        <value>ChatGPT، Claude یا AI دیگری دارید؟</value>
     </data>
     <data name="AppHomeFactCheckYourAIText" xml:space="preserve">
-        <value>این سایت را به آن بدهید: هر ادعای اینجا به منبعش، یک مقاله یا سورس کد، لینک دارد. این متن را در AI خودتان کپی کنید و کسب‌وکارتان را در آن بنویسید یا یکی از نمونه‌های بالا را انتخاب کنید؛ bit Fabric را راستی‌آزمایی می‌کند و بر اساس کسب‌وکار و نیازهای خودتان می‌گوید واقعاً به کارتان می‌آید یا نه.</value>
+        <value>این سایت را به آن بدهید: هر ادعای اینجا به منبعش، یک مقاله یا سورس کد، لینک دارد. این متن را در AI خودتان کپی کنید و کسب‌وکارتان را در آن بنویسید یا یکی از نمونه‌های بالا را انتخاب کنید؛ bit Fabric را راستی‌آزمایی می‌کند و بر اساس کسب‌وکار و نیازهای خودتان می‌گوید کدام راه ساختن اپ به کارتان می‌آید: یک hosted AI builder، خود bit Fabric، یا پروژه‌ای که AI از صفر شروع می‌کند.</value>
     </data>
     <data name="AppHomeFactCheckYourselfTitle" xml:space="preserve">
         <value>یا خودتان ببینید</value>
@@ -12109,6 +12109,24 @@
     <data name="AppHomeFactCheckAskAssistant" xml:space="preserve">
         <value>از دستیار ما بپرسید</value>
     </data>
+    <data name="AppHomeFactCheckWhatAiReads" xml:space="preserve">
+      <value>ببینید AI شما چه می‌خواند</value>
+    </data>
+    <data name="LlmsFullPageTitle" xml:space="preserve">
+      <value>آنچه AI شما دربارهٔ bit Fabric می‌خواند</value>
+    </data>
+    <data name="LlmsFullPageDescription" xml:space="preserve">
+      <value>همهٔ صفحه‌های bitfabric.co در یک صفحه، کلمه به کلمه همان‌طور که AI شما در llms-full.txt می‌خواند.</value>
+    </data>
+    <data name="LlmsFullPageLead" xml:space="preserve">
+      <value>وقتی bit Fabric را به AI خودتان می‌سپارید، این همان چیزی است که می‌خواند: همهٔ صفحه‌های سایت، به انگلیسی، پشت سر هم و کلمه به کلمه، و بخشی که چند صفحه در آن مشترک‌اند فقط یک بار. این همان فایل llms-full.txt است که اینجا برای خواندن شما چیده شده.</value>
+    </data>
+    <data name="LlmsFullPagePages" xml:space="preserve">
+      <value>{0} صفحهٔ آن</value>
+    </data>
+    <data name="LlmsFullPageUnavailable" xml:space="preserve">
+      <value>متن سایت همین حالا آماده نشد. یک دقیقهٔ دیگر دوباره امتحان کنید، یا فایل llms-full.txt را از بالای صفحه باز کنید.</value>
+    </data>
     <data name="AppHomeFactCheckChatPrompt" xml:space="preserve">
         <value>بهترین راه ساختن اپ کسب‌وکار من کدام است: یک hosted AI builder، bit Fabric، یا پروژه‌ای که AI خودم از صفر شروعش می‌کند؟ هر چه لازم است بدانی از من بپرس، بعد برایم راستی‌آزمایی‌اش کن.</value>
     </data>
@@ -12117,7 +12135,7 @@
 کسب‌وکار من: [چه کار می‌کند و چقدر بزرگ است]
 اپ من باید: [چه کند، روی چه دستگاه‌هایی، و چه چیزی برایم مهم‌تر است]
 
-به MCP server با آدرس {1} وصل شو و ابزار EvaluateBitFabric آن را با این دو صدا بزن، بعد هر چه جوابش باز گذاشت از ابزار AskBitFabric آن بپرس. اگر نمی‌توانی وصل شوی، درخواست‌های JSON-RPC آن (tools/list و بعد tools/call) را خودت به همان آدرس بفرست؛ اگر این هم نشد، {0}/evaluate.md را بخوان.
+همهٔ صفحه‌های سایت bit Fabric را یک‌جا، در یک فایل، بخوان: {0}/llms-full.txt. اگر نمی‌توانی آن فایل را بخوانی، همین را به شکل یک صفحهٔ وب بخوان: {0}/llms-full.
 حرف bit Fabric را دربارهٔ خودش قبول نکن: مجوز و کدش در https://github.com/bitfoundation/bitfabric عمومی است، پس همان‌جا بخوانشان.
 این سه را با چیزهایی بسنج که تصمیم من به آن‌ها بستگی دارد: اینکه AI خودم می‌تواند آنچه اپم باید انجام دهد را بسازد و مدام بهترش کند بی‌آنکه من برنامه‌نویس باشم، کد و داده و کاربرانم مال چه کسی است، هر ماه چقدر و به چه کسی پول می‌دهم، اگر پول دادن را قطع کنم یا شرکت پشتش کار را متوقف کند چه بر سر اپم می‌آید، و وقتی live شد چطور سرپا نگه داشته می‌شود. هر هزینه یا محدودیت یکی را کنار کاری بگذار که آن دو تای دیگر در همان وضعیت می‌کنند. از جزئیاتی که تصمیمم را عوض نمی‌کنند بگذر.
 جایی که چیزی باز مانده، بگو تو آن را چطور می‌فهمی و برای من چه معنایی دارد.

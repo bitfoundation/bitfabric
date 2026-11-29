@@ -231,7 +231,7 @@ public static partial class WebApplicationExtensions
                     featuresUrl: $"{origin}{CultureInfoManager.GetCurrentCultureUrl(PageUrls.Features)}",
                     getStartedUrl: $"{origin}{CultureInfoManager.GetCurrentCultureUrl(PageUrls.NewProject)}");
 
-                context.Response.Headers.ContentType = "text/markdown; charset=utf-8";
+                context.Response.Headers.ContentType = "text/plain; charset=utf-8";
 
                 await context.Response.WriteAsync(markdown, context.RequestAborted);
             }).CacheOutput("AppResponseCachePolicy").WithTags("Sitemaps");
@@ -249,7 +249,7 @@ public static partial class WebApplicationExtensions
                     pricingUrl: $"{origin}{CultureInfoManager.GetCurrentCultureUrl(PageUrls.Pricing)}",
                     getStartedUrl: $"{origin}{CultureInfoManager.GetCurrentCultureUrl(PageUrls.NewProject)}");
 
-                context.Response.Headers.ContentType = "text/markdown; charset=utf-8";
+                context.Response.Headers.ContentType = "text/plain; charset=utf-8";
 
                 await context.Response.WriteAsync(markdown, context.RequestAborted);
             }).CacheOutput("AppResponseCachePolicy").WithTags("Sitemaps");
@@ -265,7 +265,7 @@ public static partial class WebApplicationExtensions
                     pageUrl: $"{origin}{CultureInfoManager.GetCurrentCultureUrl(PageUrls.Cli)}",
                     getStartedUrl: $"{origin}{CultureInfoManager.GetCurrentCultureUrl(PageUrls.NewProject)}");
 
-                context.Response.Headers.ContentType = "text/markdown; charset=utf-8";
+                context.Response.Headers.ContentType = "text/plain; charset=utf-8";
 
                 await context.Response.WriteAsync(markdown, context.RequestAborted);
             }).CacheOutput("AppResponseCachePolicy").WithTags("Sitemaps");
@@ -275,16 +275,14 @@ public static partial class WebApplicationExtensions
             {
                 CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = CultureInfoManager.DefaultCulture;
 
-                context.Response.Headers.ContentType = "text/markdown; charset=utf-8";
+                context.Response.Headers.ContentType = "text/plain; charset=utf-8";
 
-                var origin = context.Request.GetBaseUrl();
-                var api = new Uri(origin, context.RequestServices.GetRequiredService<IConfiguration>().GetServerAddress());
-
-                await context.Response.WriteAsync(EvaluationBrief.Markdown(localizer, origin, api), context.RequestAborted);
+                await context.Response.WriteAsync(EvaluationBrief.Markdown(localizer, context.Request.GetBaseUrl()), context.RequestAborted);
             }).CacheOutput("AppResponseCachePolicy").WithTags("Sitemaps");
 
             // Every other public page as Markdown, made from what the page pre-renders (See PageMarkdown), and all of them in one
             // file for an AI that reads the whole site at once (https://llmstxt.org); in English, with this host's own address.
+            // Each is plain text, which every browser shows and every AI's web fetch reads, where text/markdown may be downloaded.
             // The pages whose copy is written by hand above keep it; llms-full.txt still has every page, each made the same way.
             string[] handWritten = [AppPricing.MarkdownUrl, AppCostCase.MarkdownUrl, AppCliGuide.MarkdownUrl];
             var markdownPages = SitemapPages.All();
@@ -299,7 +297,7 @@ public static partial class WebApplicationExtensions
                         return;
                     }
 
-                    context.Response.Headers.ContentType = "text/markdown; charset=utf-8";
+                    context.Response.Headers.ContentType = "text/plain; charset=utf-8";
 
                     await context.Response.WriteAsync(markdown, context.RequestAborted);
                 }).CacheOutput("AppResponseCachePolicy").WithTags("Sitemaps");
@@ -307,10 +305,8 @@ public static partial class WebApplicationExtensions
 
             app.MapGet("/llms-full.txt", [AppResponseCache(SharedMaxAge = 3600 * 24)] async (HttpContext context, PageMarkdown pageMarkdown) =>
             {
-                var api = new Uri(context.Request.GetBaseUrl(), context.RequestServices.GetRequiredService<IConfiguration>().GetServerAddress());
-
                 // A page that can't be read fails the whole file rather than leaving it out: a 503 isn't cached, a partial site would be.
-                if (await pageMarkdown.All(markdownPages, context.Request.GetBaseUrl(), context.RequestAborted, api) is not { } full)
+                if (await pageMarkdown.All(markdownPages, context.Request.GetBaseUrl(), context.RequestAborted) is not { } full)
                 {
                     context.Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
                     return;
@@ -347,17 +343,7 @@ public static partial class WebApplicationExtensions
     }
 
     /// <summary>The file with <c>{{Origin}}</c> replaced by the address this host answers on, without its trailing slash.</summary>
-    /// <summary>
-    /// A text with this host's own address for {{Origin}}, and for {{Api}} the api's, where /evaluate-mcp is: api.bitfabric.co
-    /// beside bitfabric.co, or this host where the two are one.
-    /// </summary>
     private static string WithOrigin(string text, HttpContext context)
-    {
-        var origin = context.Request.GetBaseUrl();
-        var api = new Uri(origin, context.RequestServices.GetRequiredService<IConfiguration>().GetServerAddress());
-
-        return text.Replace("{{Origin}}", origin.ToString().TrimEnd('/'), StringComparison.Ordinal)
-                   .Replace("{{Api}}", api.ToString().TrimEnd('/'), StringComparison.Ordinal);
-    }
+        => text.Replace("{{Origin}}", context.Request.GetBaseUrl().ToString().TrimEnd('/'), StringComparison.Ordinal);
 
 }
