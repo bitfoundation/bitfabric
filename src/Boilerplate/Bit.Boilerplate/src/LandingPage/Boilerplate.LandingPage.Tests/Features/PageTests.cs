@@ -355,7 +355,12 @@ public class PageTests
     [TestMethod]
     public async Task TheOtlpEndpoint_Should_ReachTheWebAssemblyRuntime()
     {
-        await using var landing = await new LandingTestServer().Start(before: builder => builder.Configuration["Belemetry:OtlpEndpoint"] = "https://landing.example.invalid");
+        await using var landing = await new LandingTestServer().Start(before: builder =>
+        {
+            builder.Configuration["Belemetry:OtlpEndpoint"] = "https://landing.example.invalid";
+            // Development runs on Blazor Server, where no WebAssembly runtime starts (See RenderModeTests).
+            builder.Configuration["WebAppRender:BlazorMode"] = "BlazorWebAssembly";
+        });
 
         using var playwright = await Microsoft.Playwright.Playwright.CreateAsync();
         await using var chromium = await playwright.Chromium.LaunchAsync();

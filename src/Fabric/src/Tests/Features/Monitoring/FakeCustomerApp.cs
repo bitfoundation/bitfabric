@@ -224,8 +224,8 @@ public sealed class FakeCustomerApp
 
     public HealthReportDto Report { get; } = new()
     {
-        // The not configured check keeps the report itself Degraded, as the template's does.
-        Status = HealthCheckStatus.Degraded,
+        // The not configured check is Healthy, so it leaves the report itself Healthy, as the template's does.
+        Status = HealthCheckStatus.Healthy,
         ApplicationVersion = "1.0.0+aaaa111",
         InstanceName = "web-1",
         StartedAt = DateTimeOffset.UtcNow.AddDays(-1),
@@ -236,8 +236,9 @@ public sealed class FakeCustomerApp
             ["smtp"] = new() { Status = HealthCheckStatus.Healthy, FailureStatus = HealthCheckStatus.Degraded, Timeout = TimeSpan.FromSeconds(5), Duration = TimeSpan.FromMilliseconds(850), CacheDuration = TimeSpan.FromMinutes(5), Tags = ["category:Messaging"], Category = "Messaging", Title = "Email", IconName = "Mail", Provider = "SMTP", Host = "smtp.example.com" },
             // The app's own check, described the way the template tells its users to describe one.
             ["paymentGateway"] = new() { Status = HealthCheckStatus.Healthy, FailureStatus = HealthCheckStatus.Degraded, Duration = TimeSpan.FromMilliseconds(120), Tags = ["category:Integrations"], Category = "Integrations", Title = "Payment gateway", IconName = "Money", About = "Authorizes and voids a one cent payment." },
-            // A dependency whose code the app ships without its settings: Degraded, but a setup finding rather than an outage.
-            ["googleSignIn"] = new() { Status = HealthCheckStatus.Degraded, FailureStatus = HealthCheckStatus.Degraded, Description = "Authentication:Google is not configured. Configure it, or remove the code that uses it.", Tags = ["category:Identity", "notConfigured"], Category = "Identity", Title = "Sign in with Google", IconName = "Signin", IsNotConfigured = true }
+            // A dependency whose code the app ships without its settings: a setup finding rather than an outage, and Healthy, as
+            // the template reports an optional one (bitfabric-internal/specs/monitoring.md, Decisions, 2026-11-29).
+            ["googleSignIn"] = new() { Status = HealthCheckStatus.Healthy, FailureStatus = HealthCheckStatus.Degraded, Description = "Authentication:Google is not configured. Configure it, or remove the code that uses it.", Tags = ["category:Identity", "notConfigured"], Category = "Identity", Title = "Sign in with Google", IconName = "Signin", IsNotConfigured = true }
         }
     };
 

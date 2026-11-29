@@ -35,6 +35,31 @@ public class WorkbenchPageTest : PageTest
         await Context.RouteAsync(url => new Uri(url).IsLoopback is false, route => route.AbortAsync());
     }
 
+    /// <summary>
+    /// Keeps a screenshot of the page a test failed on, its views included, in TestResults/Screenshots, which CI uploads with the
+    /// trx report: an assertion that waited out its timeout says only what it didn't find, not what the page showed instead.
+    /// </summary>
+    [TestCleanup]
+    public async Task KeepAScreenshotOfAFailure()
+    {
+        if (TestContext.CurrentTestOutcome is not UnitTestOutcome.Failed)
+            return;
+
+        // The display name, which tells the surfaces of one test apart, without what a file name can't hold.
+        char[] notAllowed = ['(', ')', '"', '<', '>', '|', '*', '?', ',', '\r', '\n', .. Path.GetInvalidFileNameChars()];
+        var name = new string((TestContext.TestDisplayName ?? TestContext.TestName!).Select(ch => notAllowed.Contains(ch) ? '_' : ch).ToArray());
+        var path = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "TestResults", "Screenshots", $"{TestContext.FullyQualifiedTestClassName}.{name}.png"));
+
+        try
+        {
+            await Page.ScreenshotAsync(new() { Path = path, FullPage = true });
+        }
+        catch (PlaywrightException)
+        {
+            // A page that is gone has nothing to show, and the test has failed already for its own reason.
+        }
+    }
+
     public override BrowserNewContextOptions ContextOptions()
     {
         var options = base.ContextOptions();

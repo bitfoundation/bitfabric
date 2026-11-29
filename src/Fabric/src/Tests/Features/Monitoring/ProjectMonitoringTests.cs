@@ -38,8 +38,7 @@ public partial class ProjectMonitoringTests
         var project = await Connect(projects, customerApp, "customer.example");
 
         Assert.AreEqual("Customer app", project.Name);
-        // The report is Degraded only for a check that misses its settings, which is no outage
-        // (bitfabric-internal/specs/monitoring.md, Not configured).
+        // A check that misses its settings is no outage (bitfabric-internal/specs/monitoring.md, Not configured).
         Assert.AreEqual(ProjectHealth.Operational, project.Health);
         Assert.AreEqual(ProjectConnectionStatus.Connected, project.ConnectionStatus);
 

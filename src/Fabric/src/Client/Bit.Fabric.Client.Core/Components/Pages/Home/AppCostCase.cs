@@ -67,8 +67,7 @@ public static class AppCostCase
     [
         new("ANT-2", "Anthropic documentation: Optimizing for cost and intelligence", "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence"),
         new("ANT-3", "Anthropic documentation: Pricing", "https://platform.claude.com/docs/en/about-claude/pricing"),
-        new("ANT-1", "Anthropic: Introducing Claude Opus 4.5", "https://www.anthropic.com/news/claude-opus-4-5", l[nameof(AppStrings.CostOpus45Date)]),
-        new("AG-1", "Claude pricing", "https://claude.com/pricing")
+        new("ANT-1", "Anthropic: Introducing Claude Opus 4.5", "https://www.anthropic.com/news/claude-opus-4-5", l[nameof(AppStrings.CostOpus45Date)])
     ];
 
     /// <summary>A source's number on the page.</summary>
@@ -144,7 +143,7 @@ public static class AppCostCase
     /// </summary>
     public static AppCostQuestion[] Questions(IStringLocalizer<AppStrings> l) =>
     [
-        new(l[nameof(AppStrings.CompareQuestionTokens)], l[nameof(AppStrings.CompareAnswerTokens)], ["AG-1"]),
+        new(l[nameof(AppStrings.CompareQuestionTokens)], l[nameof(AppStrings.CompareAnswerTokens)], []),
         new(l[nameof(AppStrings.CompareQuestionCheaper)], l[nameof(AppStrings.CompareAnswerCheaper)], []),
         new(l[nameof(AppStrings.CostQuestionPay)], l[nameof(AppStrings.CostAnswerPay)], []),
         new(l[nameof(AppStrings.CostQuestionModel)], l[nameof(AppStrings.CostAnswerModel)], ["ANT-2"])

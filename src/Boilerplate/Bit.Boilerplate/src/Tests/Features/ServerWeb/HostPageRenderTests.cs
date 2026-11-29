@@ -318,6 +318,28 @@ public partial class HostPageRenderTests
         Assert.DoesNotContain("\"type\":\"webassembly\"", html);
     }
 
+    /// <summary>
+    /// Development runs the app on Blazor Server, so an edit shows without a WebAssembly build: the shipped
+    /// appsettings.Development.json says so, with nothing set by the test (See DevelopmentRenderModeTests for the
+    /// launch profile and the app host above it).
+    /// </summary>
+    [TestMethod]
+    public async Task InDevelopment_TheApp_Should_RunOnBlazorServer()
+    {
+        await using var server = new AppTestServer();
+        await server.Build(configureTestServices: services => services.FakeExternalStatistics())
+            .Start(TestContext.CancellationToken);
+
+        Assert.AreEqual(BlazorWebAppMode.BlazorServer, server.WebApp.Services.GetRequiredService<ServerWebSettings>().WebAppRender.BlazorMode);
+
+        using var visitorHttpClient = new HttpClient { BaseAddress = server.WebAppAddress };
+
+        var html = await visitorHttpClient.GetStringAsync("/", TestContext.CancellationToken);
+
+        Assert.Contains("<!--Blazor:{\"type\":\"server\"", html, "Development runs the app on WebAssembly.");
+        Assert.DoesNotContain("\"type\":\"webassembly\"", html);
+    }
+
     private static HttpRequest RequestWith(string userAgent)
     {
         var httpContext = new DefaultHttpContext();

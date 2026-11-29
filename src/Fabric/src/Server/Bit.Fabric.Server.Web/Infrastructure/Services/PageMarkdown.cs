@@ -88,9 +88,23 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
     }
 
     /// <summary>
-    /// Every public page's copy, one after another, for <c>/llms-full.txt</c> and the assistant: the home page first, then the
-    /// sitemap's order, each under its address. Null when a page can't be read, so an incomplete site is never served or cached.
-    /// One request makes them at a time; the others wait and find them in the cache.
+    /// The pages <c>/llms-full.txt</c> starts with: the home page, which says what bit Fabric is, then the ones a customer's
+    /// AI weighs it by - the price, the company and its data, and the terms - so an AI that reads only the start of a long
+    /// file still reads them.
+    /// </summary>
+    public static readonly string[] FirstPages = [PageUrls.Home, PageUrls.Pricing, PageUrls.Trust, PageUrls.Terms];
+
+    /// <summary>
+    /// Pages whose copy only <c>/llms-full.txt</c> leaves out, each of them another page again: /contents is the home page as
+    /// it was, every band of it again, and /privacy-policy is /terms under another address. Their own copies keep them.
+    /// </summary>
+    public static readonly string[] RepeatedPages = [PageUrls.Contents, PageUrls.PrivacyPolicy];
+
+    /// <summary>
+    /// Every public page's copy, one after another, for <c>/llms-full.txt</c> and the assistant: <see cref="FirstPages"/>
+    /// first, then the sitemap's order, each under its address, without <see cref="RepeatedPages"/>. Null when a page can't
+    /// be read, so an incomplete site is never served or cached. One request makes them at a time; the others wait and find
+    /// them in the cache.
     /// </summary>
     public async Task<string?> All(IEnumerable<string> pages, Uri origin, CancellationToken cancellationToken)
     {
@@ -102,8 +116,8 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
             text.Append("# bit Fabric: every page of bitfabric.co\n\n");
             text.Append("> Each public page of the site as Markdown, in English, one after another under its address. The site's index is llms.txt.\n");
 
-            // /contents is the home page as it was, every band of it again: its own copy has it, the whole site leaves it out.
-            foreach (var page in pages.Where(page => page != PageUrls.Contents).OrderBy(page => page is "/" ? 0 : 1))
+            foreach (var page in pages.Where(page => RepeatedPages.Contains(page) is false)
+                                      .OrderBy(page => Array.IndexOf(FirstPages, page) is var first and >= 0 ? first : FirstPages.Length))
             {
                 if (await Of(page, origin, cancellationToken) is not { Length: > 0 } markdown)
                     return null;

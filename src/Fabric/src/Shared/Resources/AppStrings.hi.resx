@@ -2117,7 +2117,7 @@
     <value>iPhone ऐप के लिए Xcode वाला एक Mac, आपके नेटवर्क पर या क्लाउड में।</value>
   </data>
     <data name="NewProjectNeedAgent" xml:space="preserve">
-    <value>बाद में AI के साथ बनाने के लिए: अपना AI एजेंट, जैसे लगभग $20 प्रति माह वाला Claude Pro।</value>
+    <value>बाद में AI के साथ बनाने के लिए: अपना AI एजेंट, जैसे Claude Code या GitHub Copilot।</value>
   </data>
     <data name="NewProjectPrivacy" xml:space="preserve">
     <value>किसी खाते की ज़रूरत नहीं है, और bitfabric.co कुछ भी नहीं रखता: न आपके प्रोजेक्ट का नाम, न आपके विकल्प, न आपका कोड, डेटा या प्रॉम्प्ट।</value>
@@ -2597,7 +2597,7 @@
     <value>इसकी लागत क्या है?</value>
   </data>
     <data name="NewProjectFaqCostAnswer" xml:space="preserve">
-    <value>आपका प्रोजेक्ट बनाना मुफ़्त है। उसे बनाना और चलाना मुफ़्त नहीं है: Claude Pro जैसा AI एजेंट (लगभग $20 प्रति माह), प्रकाशित करने के बाद सर्वर (लगभग €5 प्रति माह) और वहाँ प्रकाशित करने पर ऐप स्टोर शुल्क (Apple $99 प्रति वर्ष, Google एक बार $25)।</value>
+    <value>आपका प्रोजेक्ट बनाना मुफ़्त है। उसे बनाना और चलाना मुफ़्त नहीं है: आपके AI एजेंट का प्लान, प्रकाशित करने के बाद सर्वर (लगभग €5 प्रति माह) और वहाँ प्रकाशित करने पर ऐप स्टोर शुल्क (Apple $99 प्रति वर्ष, Google एक बार $25)।</value>
   </data>
     <data name="NewProjectFaqReady" xml:space="preserve">
     <value>क्या यह वास्तविक ग्राहकों के लिए तैयार है?</value>
@@ -2861,7 +2861,7 @@
     <value>इसे अपने पास रखें</value>
   </data>
     <data name="NewProjectFilmYoursText" xml:space="preserve">
-    <value>कोड आपका है और वह सर्वर भी आपका है जिस पर यह चलेगा। कोई लॉक-इन नहीं।</value>
+    <value>कोई वेंडर लॉक-इन नहीं: अपना ऐप अपनी पसंद के किसी भी सर्वर पर होस्ट करें, और आपके अपने प्रोजेक्ट की skills उसे वहाँ सुरक्षित रूप से डिप्लॉय करती हैं।</value>
   </data>
     <data name="NewProjectFilmPrompt" xml:space="preserve">
     <value>मेरे लिए चेकआउट पेज बनाएँ</value>
@@ -5663,7 +5663,7 @@
     <value>एक चलता हुआ ऐप</value>
   </data>
   <data name="AppHomeCompareEmptyOnDayOne" xml:space="preserve">
-    <value>अभी कुछ नहीं: आपका AI हर ऐप की ज़रूरत की चीज़ें बनाने और परखने में टोकन और दिन खर्च करता है</value>
+    <value>अभी कुछ नहीं: आपका AI हर ऐप की ज़रूरत की चीज़ें बनाने और परखने में टोकन खर्च करता है</value>
   </data>
   <data name="AppHomeCompareFabricOnDayOne" xml:space="preserve">
     <value>वेब, Android, iOS, Windows और macOS पर पूरी सुविधाओं वाला ऐप</value>
@@ -7535,7 +7535,7 @@
     <value>कोई Export बटन नहीं है, क्योंकि हमारी तरफ़ एक्सपोर्ट करने को कुछ है ही नहीं।</value>
   </data>
     <data name="AppHomeDayOneTitle" xml:space="preserve">
-    <value>पहले दिन से पूरी सुविधाओं वाला, और इसकी हर पंक्ति आपकी</value>
+    <value>पहले दिन से पूरी सुविधाओं वाला। इसे कहीं भी होस्ट करें</value>
   </data>
     <data name="AppHomeDayOneIntro" xml:space="preserve">
     <value>आप खाली प्रोजेक्ट से शुरू नहीं करते। हर ऐप को जिसकी ज़रूरत होती है, वह आपके पहले प्रॉम्प्ट से पहले बना और टेस्ट किया हुआ है, आपकी रिपॉज़िटरी में, जहाँ आपका AI सब कुछ पढ़ और बदल सकता है।</value>

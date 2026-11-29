@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Bit.Fabric.Server.Api.Infrastructure.Data.Migrations;
 
 /// <inheritdoc />
-public partial class _20261129092756_AddMonitoringSettings : Migration
+public partial class _20261129100958_AddMonitoringSettings : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)

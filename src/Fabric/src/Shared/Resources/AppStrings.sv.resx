@@ -2117,7 +2117,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>En Mac med Xcode, i ditt nätverk eller i molnet, för iPhone-appen.</value>
   </data>
     <data name="NewProjectNeedAgent" xml:space="preserve">
-    <value>För att bygga med AI senare: en egen AI-agent, till exempel Claude Pro för cirka 20 dollar i månaden.</value>
+    <value>För att bygga med AI senare: en egen AI-agent, till exempel Claude Code eller GitHub Copilot.</value>
   </data>
     <data name="NewProjectPrivacy" xml:space="preserve">
     <value>Inget konto behövs, och bitfabric.co sparar ingenting: varken projektets namn, dina val, din kod, dina data eller dina prompter.</value>
@@ -2597,7 +2597,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Vad kostar det?</value>
   </data>
     <data name="NewProjectFaqCostAnswer" xml:space="preserve">
-    <value>Att skapa projektet kostar ingenting. Att bygga och köra det gör det: en AI-agent som Claude Pro (cirka 20 dollar i månaden), en server när du publicerar (cirka 5 euro i månaden) och appbutikerna om du publicerar där (Apple 99 dollar per år, Google 25 dollar en gång).</value>
+    <value>Att skapa projektet kostar ingenting. Att bygga och köra det gör det: din AI-agents plan, en server när du publicerar (cirka 5 euro i månaden) och appbutikerna om du publicerar där (Apple 99 dollar per år, Google 25 dollar en gång).</value>
   </data>
     <data name="NewProjectFaqReady" xml:space="preserve">
     <value>Är den redo för riktiga kunder?</value>
@@ -2861,7 +2861,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Din att behålla</value>
   </data>
     <data name="NewProjectFilmYoursText" xml:space="preserve">
-    <value>Koden är din, och det är även servern den körs på. Ingen inlåsning.</value>
+    <value>Ingen inlåsning: hosta din app på vilken server du vill, och ditt eget projekts skills driftsätter den där på ett säkert sätt.</value>
   </data>
     <data name="NewProjectFilmPrompt" xml:space="preserve">
     <value>Bygg kassasidan åt mig</value>
@@ -5663,7 +5663,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>En fungerande app</value>
   </data>
   <data name="AppHomeCompareEmptyOnDayOne" xml:space="preserve">
-    <value>Ingenting än: din AI lägger tokens och dagar på att bygga och testa det varje app behöver</value>
+    <value>Ingenting än: din AI lägger tokens på att bygga och testa det varje app behöver</value>
   </data>
   <data name="AppHomeCompareFabricOnDayOne" xml:space="preserve">
     <value>En fullt utrustad app för webben, Android, iOS, Windows och macOS</value>
@@ -7535,7 +7535,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Det finns ingen Exportera-knapp, eftersom det inte finns något hos oss att exportera.</value>
   </data>
     <data name="AppHomeDayOneTitle" xml:space="preserve">
-    <value>Komplett från dag ett, och varje rad är din</value>
+    <value>Komplett från dag ett. Hosta den var som helst</value>
   </data>
     <data name="AppHomeDayOneIntro" xml:space="preserve">
     <value>Du börjar inte med ett tomt projekt. Det varje app behöver är byggt och testat före din första prompt, i ditt repository, där din AI kan läsa och ändra allt.</value>

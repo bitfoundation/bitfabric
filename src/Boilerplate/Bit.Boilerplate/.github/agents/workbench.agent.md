@@ -289,8 +289,9 @@ as its host here. The rest of this section is for a page of the Workbench's own.
 - Ask on the page rather than in the chat whenever the answer is a choice or a few words: `asks`, each with `id`,
   `question`, `kind` (`text`, `choice`, `choices`, `confirm` or `secret`), `options` for a choice and an optional `detail`,
   `placeholder` and `suggestion`: the answer you expect, in the words you would want back, which the field shows faded
-  and the user takes with Tab, as it is or changed (never on a secret question). A choice may come back with no option
-  picked and only the user's words, when none of its options fits. The page plays a sound and counts it in the tab's
+  and the user takes with Tab, as it is or changed (never on a secret question). On a choice, `recommended` names the
+  option you recommend, which the page marks as Recommended, so put no "(recommended)" in its text. A choice may come
+  back with no option picked and only the user's words, when none of its options fits. The page plays a sound and counts it in the tab's
   title, so the user notices it from another window. The user may answer in the chat instead: take the answer from
   wherever it comes first, and `withdraw` the question on the page then, as you do with one that no longer matters.
 - Then wait for the user with `GET /api/progress/<id>/wait?cursor=<cursor>&agent=<your name>`, in the background where

@@ -2117,7 +2117,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Ein Mac mit Xcode, in deinem Netzwerk oder in der Cloud, für die iPhone-App.</value>
   </data>
     <data name="NewProjectNeedAgent" xml:space="preserve">
-    <value>Um anschließend mit KI zu entwickeln: einen eigenen KI-Agenten, zum Beispiel Claude Pro für etwa 20 $ pro Monat.</value>
+    <value>Um anschließend mit KI zu entwickeln: einen eigenen KI-Agenten, zum Beispiel Claude Code oder GitHub Copilot.</value>
   </data>
     <data name="NewProjectPrivacy" xml:space="preserve">
     <value>Kein Konto erforderlich, und bitfabric.co speichert nichts: weder den Namen deines Projekts noch deine Auswahl, deinen Code, deine Daten oder deine Eingaben.</value>
@@ -2597,7 +2597,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Was kostet das?</value>
   </data>
     <data name="NewProjectFaqCostAnswer" xml:space="preserve">
-    <value>Das Erstellen deines Projekts ist kostenlos. Entwicklung und Betrieb kosten jedoch etwas: ein KI-Agent wie Claude Pro (etwa 20 $ pro Monat), ein Server nach der Veröffentlichung (etwa 5 € pro Monat) und die App-Stores, wenn du dort veröffentlichst (Apple 99 $ pro Jahr, Google einmalig 25 $).</value>
+    <value>Das Erstellen deines Projekts ist kostenlos. Entwicklung und Betrieb kosten jedoch etwas: der Plan deines KI-Agenten, ein Server nach der Veröffentlichung (etwa 5 € pro Monat) und die App-Stores, wenn du dort veröffentlichst (Apple 99 $ pro Jahr, Google einmalig 25 $).</value>
   </data>
     <data name="NewProjectFaqReady" xml:space="preserve">
     <value>Ist es für echte Kunden bereit?</value>
@@ -2861,7 +2861,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Bleibt in Ihrem Besitz</value>
   </data>
     <data name="NewProjectFilmYoursText" xml:space="preserve">
-    <value>Der Code gehört Ihnen, ebenso wie der Server, auf dem er ausgeführt wird. Keine Abhängigkeit von einem Anbieter.</value>
+    <value>Keine Abhängigkeit von einem Anbieter: Hosten Sie Ihre App auf einem Server Ihrer Wahl, und die Skills Ihres eigenen Projekts stellen sie dort sicher bereit.</value>
   </data>
     <data name="NewProjectFilmPrompt" xml:space="preserve">
     <value>Erstelle mir die Kassenseite</value>
@@ -5663,7 +5663,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Eine funktionierende App</value>
   </data>
   <data name="AppHomeCompareEmptyOnDayOne" xml:space="preserve">
-    <value>Noch nichts: Ihre KI verbraucht Tokens und Tage, um zu bauen und zu testen, was jede App braucht</value>
+    <value>Noch nichts: Ihre KI verbraucht Tokens, um zu bauen und zu testen, was jede App braucht</value>
   </data>
   <data name="AppHomeCompareFabricOnDayOne" xml:space="preserve">
     <value>Eine voll ausgestattete App für Web, Android, iOS, Windows und macOS</value>
@@ -7535,7 +7535,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Es gibt keinen Export-Button, weil es bei uns nichts zu exportieren gibt.</value>
   </data>
     <data name="AppHomeDayOneTitle" xml:space="preserve">
-    <value>Voll ausgestattet ab dem ersten Tag, und jede Zeile gehört Ihnen</value>
+    <value>Voll ausgestattet ab dem ersten Tag. Hosten Sie es, wo Sie wollen</value>
   </data>
     <data name="AppHomeDayOneIntro" xml:space="preserve">
     <value>Sie starten nicht mit einem leeren Projekt. Was jede App braucht, ist vor Ihrem ersten Prompt gebaut und getestet, in Ihrem Repository, wo Ihre KI alles lesen und ändern kann.</value>

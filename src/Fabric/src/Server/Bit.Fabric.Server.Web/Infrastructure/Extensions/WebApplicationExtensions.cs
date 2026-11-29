@@ -270,6 +270,16 @@ public static partial class WebApplicationExtensions
                 await context.Response.WriteAsync(markdown, context.RequestAborted);
             }).CacheOutput("AppResponseCachePolicy").WithTags("Sitemaps");
 
+            // The short brief an AI evaluating bit Fabric reads first, which llms.txt points to (See EvaluationBrief).
+            app.MapGet(EvaluationBrief.MarkdownUrl, [AppResponseCache(SharedMaxAge = 3600 * 24)] async (HttpContext context, IStringLocalizer<AppStrings> localizer) =>
+            {
+                CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = CultureInfoManager.DefaultCulture;
+
+                context.Response.Headers.ContentType = "text/markdown; charset=utf-8";
+
+                await context.Response.WriteAsync(EvaluationBrief.Markdown(localizer, context.Request.GetBaseUrl()), context.RequestAborted);
+            }).CacheOutput("AppResponseCachePolicy").WithTags("Sitemaps");
+
             // Every other public page as Markdown, made from what the page pre-renders (See PageMarkdown), and all of them in one
             // file for an AI that reads the whole site at once (https://llmstxt.org); in English, with this host's own address.
             // The pages whose copy is written by hand above keep it; llms-full.txt still has every page, each made the same way.

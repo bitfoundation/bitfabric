@@ -2117,7 +2117,7 @@
     <value>一台装有 Xcode 的 Mac（在您的网络中或云端），用于 iPhone 应用。</value>
   </data>
     <data name="NewProjectNeedAgent" xml:space="preserve">
-    <value>之后使用 AI 构建所需：您自己的 AI 代理，例如每月约 20 美元的 Claude Pro。</value>
+    <value>之后使用 AI 构建所需：您自己的 AI 代理，例如 Claude Code 或 GitHub Copilot。</value>
   </data>
     <data name="NewProjectPrivacy" xml:space="preserve">
     <value>无需账户，bitfabric.co 不会保存任何内容：不保存您项目的名称、您的选择，也不保存您的代码、数据或提示。</value>
@@ -2597,7 +2597,7 @@
     <value>费用是多少？</value>
   </data>
     <data name="NewProjectFaqCostAnswer" xml:space="preserve">
-    <value>创建项目完全免费。但构建和运行项目需要费用：例如每月约 20 美元的 Claude Pro 等 AI 代理、发布后每月约 5 欧元的服务器，以及发布到应用商店时的费用（Apple 每年 99 美元，Google 一次性 25 美元）。</value>
+    <value>创建项目完全免费。但构建和运行项目需要费用：您的 AI 代理的订阅、发布后每月约 5 欧元的服务器，以及发布到应用商店时的费用（Apple 每年 99 美元，Google 一次性 25 美元）。</value>
   </data>
     <data name="NewProjectFaqReady" xml:space="preserve">
     <value>可以用于真实客户吗？</value>
@@ -2861,7 +2861,7 @@
     <value>归你所有</value>
   </data>
     <data name="NewProjectFilmYoursText" xml:space="preserve">
-    <value>代码归你所有，运行代码的服务器也归你所有。不会被锁定。</value>
+    <value>没有供应商锁定：把你的应用托管在你选择的任何服务器上，你项目自带的 skills 会安全地把它部署过去。</value>
   </data>
     <data name="NewProjectFilmPrompt" xml:space="preserve">
     <value>为我构建结账页面</value>
@@ -5663,7 +5663,7 @@
     <value>一个能用的应用</value>
   </data>
   <data name="AppHomeCompareEmptyOnDayOne" xml:space="preserve">
-    <value>什么都还没有：你的 AI 要花 token 和好几天来构建和测试每个应用都需要的东西</value>
+    <value>什么都还没有：你的 AI 要花 token 来构建和测试每个应用都需要的东西</value>
   </data>
   <data name="AppHomeCompareFabricOnDayOne" xml:space="preserve">
     <value>一个功能齐全的应用，覆盖 Web、Android、iOS、Windows 和 macOS</value>
@@ -7535,7 +7535,7 @@
     <value>没有“导出”按钮，因为我们这边根本没有什么可导出的。</value>
   </data>
     <data name="AppHomeDayOneTitle" xml:space="preserve">
-    <value>第一天就功能齐全，每一行代码都属于你</value>
+    <value>第一天就功能齐全。托管在任何地方</value>
   </data>
     <data name="AppHomeDayOneIntro" xml:space="preserve">
     <value>你不是从空项目开始。每个应用需要的东西在你的第一个提示词之前就已构建并测试好，就在你的代码仓库里，你的 AI 可以阅读并修改其中的一切。</value>

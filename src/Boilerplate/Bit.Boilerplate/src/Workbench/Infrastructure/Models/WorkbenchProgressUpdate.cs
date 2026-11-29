@@ -32,9 +32,10 @@ public sealed record WorkbenchProgressLinkUpdate(string Label, string? Url, bool
 
 /// <summary>
 /// A question to ask or change while it is unanswered; <c>withdraw</c> takes back one that no longer matters, and
-/// <c>suggestion</c> is the answer the agent expects, which the user takes with Tab.
+/// <c>suggestion</c> is the answer the agent expects, which the user takes with Tab, and <c>recommended</c> the option of a
+/// choice the agent recommends.
 /// </summary>
-public sealed record WorkbenchProgressAskUpdate(string Id, string? Question, string? Detail, string? Kind, string[]? Options, string? Placeholder, bool Withdraw = false, WorkbenchProgressSecretUpdate? Secret = null, string? Suggestion = null);
+public sealed record WorkbenchProgressAskUpdate(string Id, string? Question, string? Detail, string? Kind, string[]? Options, string? Placeholder, bool Withdraw = false, WorkbenchProgressSecretUpdate? Secret = null, string? Suggestion = null, string? Recommended = null);
 
 /// <summary>
 /// Where a secret question's answer goes: <c>to</c> is <c>github</c>, with the secret's <c>name</c> and its <c>environment</c>

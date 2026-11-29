@@ -9,8 +9,11 @@ on:
 
 env:
   DOTNET_SYSTEM_CONSOLE_ALLOW_ANSI_COLOR_REDIRECTION: true
-  # Lets the About page show the run, the commit and the attestations of the build, only in a public repository whose links anyone can open.
-  ShowBuildProvenance: ${{ github.event.repository.visibility == 'public' }}
+  # Lets the About page show the run and the commit of the build: in a public repository, whose links anyone can open,
+  # and on Test, whose users are the team, so each version there shows the commit it came from.
+  ShowBuildProvenance: ${{ github.event.repository.visibility == 'public' || inputs.ENV_NAME == 'Test' }}
+  # And the attestations, which only a public repository's builds make (the attest steps below).
+  ShowBuildAttestations: ${{ github.event.repository.visibility == 'public' }}
 
 permissions:
   contents: read

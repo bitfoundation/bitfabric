@@ -24,24 +24,26 @@ public static class IHealthChecksBuilderExtensions
         }
 
         /// <summary>
-        /// Stands in for a check whose dependency has no configuration, and reports Degraded (See AddServerApiHealthChecks).
-        /// It takes the real check's <paramref name="category"/>, so it is grouped where that check would be, and the
-        /// <see cref="HealthCheckTags.NotConfigured"/> tag, so /bitfabric/v1/health says it is only missing its settings.
+        /// Stands in for a check whose dependency has no configuration (See AddServerApiHealthChecks). It takes the real
+        /// check's <paramref name="category"/>, so it is grouped where that check would be, and the
+        /// <see cref="HealthCheckTags.NotConfigured"/> tag, so /bitfabric/v1/health says it is only missing its settings. It reports
+        /// Healthy, as the app works without the dependency, so /health stays Healthy, or, with <paramref name="degraded"/>,
+        /// Degraded, for a dependency whose missing settings must not go unnoticed.
         /// </summary>
-        public IHealthChecksBuilder AddNotConfiguredCheck(string name, string category, string settings)
+        public IHealthChecksBuilder AddNotConfiguredCheck(string name, string category, string settings, bool degraded = false)
         {
             return builder.Add(new HealthCheckRegistration(name,
-                _ => new NotConfiguredHealthCheck(settings),
+                _ => new NotConfiguredHealthCheck(settings, degraded ? HealthStatus.Degraded : HealthStatus.Healthy),
                 failureStatus: HealthStatus.Degraded,
                 tags: [category, HealthCheckTags.NotConfigured]));
         }
     }
 
-    private sealed class NotConfiguredHealthCheck(string settings) : IHealthCheck
+    private sealed class NotConfiguredHealthCheck(string settings, HealthStatus status) : IHealthCheck
     {
         public Task<HealthCheckResult> CheckHealthAsync(HealthCheckContext context, CancellationToken cancellationToken = default)
         {
-            return Task.FromResult(new HealthCheckResult(context.Registration.FailureStatus,
+            return Task.FromResult(new HealthCheckResult(status,
                 $"{settings} is not configured. Configure it, or remove the code that uses it."));
         }
     }

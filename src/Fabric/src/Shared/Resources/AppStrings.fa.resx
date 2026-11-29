@@ -2081,7 +2081,7 @@
     <value>دوباره امتحان کنید</value>
   </data>
     <data name="NewProjectInstallerNotSigned" xml:space="preserve">
-    <value>نصب‌کنندهٔ یک‌خطی برای {0} هنوز امضا نشده، پس فعلاً دو مرحله دارد: ابزارهای رایگان برنامه‌نویسی Microsoft را از dot.net نصب کنید، بعد این دو خط را بچسبانید.</value>
+    <value>نصب‌کنندهٔ یک‌خطی برای {0} هنوز امضا نشده، پس فعلاً دو مرحله دارد: ابزارهای رایگان برنامه‌نویسی Microsoft را با دکمهٔ زیر نصب کنید، بعد این دو خط را بچسبانید.</value>
   </data>
     <data name="NewProjectGetDeveloperTools" xml:space="preserve">
     <value>دریافت ابزارهای برنامه‌نویسی</value>
@@ -2135,7 +2135,7 @@
     <value>یک Mac با Xcode، در شبکه‌تان یا در فضای ابری، برای اپ iPhone.</value>
   </data>
     <data name="NewProjectNeedAgent" xml:space="preserve">
-    <value>برای ساختن با هوش مصنوعی در ادامه: یک Agent هوش مصنوعی برای خودتان، مثل Claude Pro با حدود ۲۰ دلار در ماه.</value>
+    <value>برای ساختن با هوش مصنوعی در ادامه: یک Agent هوش مصنوعی برای خودتان، مثل Claude Code یا GitHub Copilot.</value>
   </data>
     <data name="NewProjectPrivacy" xml:space="preserve">
     <value>حساب کاربری لازم نیست و bitfabric.co هیچ چیزی نگه نمی‌دارد: نه نام پروژه‌تان، نه انتخاب‌هایتان، نه کد، داده یا پرامپت‌های شما.</value>
@@ -2174,7 +2174,7 @@
     <value>یک کامپیوتر Linux با {0} گیگابایت حافظه و {1} گیگابایت فضای خالی.</value>
   </data>
     <data name="NewProjectPlanSdk" xml:space="preserve">
-    <value>bit CLI و ابزارهای رایگانی را که اپ‌تان با آن‌ها ساخته می‌شود (Microsoft .NET) نصب می‌کند، فقط برای کاربر شما.</value>
+    <value>bit CLI و ابزارهای رایگان Microsoft را که اپ‌تان با آن‌ها ساخته می‌شود نصب می‌کند، فقط برای کاربر شما. UI اپ شما در مرورگر اجرا می‌شود و در اپ‌ها داخل یک WebView، پس HTML، CSS و JavaScript آنجا کار می‌کنند و C# .NET هم: در مرورگر از راه WebAssembly و در اپ‌ها به‌صورت بومی. بیرون از مرورگر، کد اپ بومی اجرا می‌شود، پس کتابخانه‌های Java و Kotlin روی Android کار می‌کنند و کتابخانه‌های Swift و Objective-C روی iPhone، iPad و Mac.</value>
   </data>
     <data name="NewProjectPlanTools" xml:space="preserve">
     <value>Node.js، Git و VS Code را همراه Claude Code نصب می‌کند، هر کدام فقط اگر از قبل نباشد.</value>
@@ -2615,7 +2615,7 @@
     <value>چقدر خرج دارد؟</value>
   </data>
     <data name="NewProjectFaqCostAnswer" xml:space="preserve">
-    <value>ایجاد پروژه‌تان هزینه‌ای ندارد. توسعه و اجرایش هزینه دارد: یک Agent هوش مصنوعی مثل Claude Pro (حدود ۲۰ دلار در ماه)، یک سرور وقتی منتشر می‌کنید (حدود ۵ یورو در ماه)، و استورها اگر آن‌جا منتشر کنید (Apple سالی ۹۹ دلار، Google یک بار ۲۵ دلار).</value>
+    <value>ایجاد پروژه‌تان هزینه‌ای ندارد. توسعه و اجرایش هزینه دارد: پلن Agent هوش مصنوعی‌تان، یک سرور وقتی منتشر می‌کنید (حدود ۵ یورو در ماه)، و استورها اگر آن‌جا منتشر کنید (Apple سالی ۹۹ دلار، Google یک بار ۲۵ دلار).</value>
   </data>
     <data name="NewProjectFaqReady" xml:space="preserve">
     <value>برای مشتری‌های واقعی آماده است؟</value>
@@ -2879,7 +2879,7 @@
     <value>برای همیشه مال شما</value>
   </data>
     <data name="NewProjectFilmYoursText" xml:space="preserve">
-    <value>کد مال شماست، سروری هم که رویش اجرا می‌شود. به هیچ سکویی وابسته نمی‌مانید.</value>
+    <value>بدون vendor lock-in: اپ‌تان را روی هر سروری که خودتان انتخاب کنید میزبانی کنید، و skillهای خود پروژه‌تان آن را با امنیت همان‌جا deploy می‌کنند.</value>
   </data>
     <data name="NewProjectFilmPrompt" xml:space="preserve">
     <value>صفحهٔ تکمیل خرید را برایم بساز</value>
@@ -5324,7 +5324,7 @@
     <value>داخلی</value>
   </data>
     <data name="NewProjectOptionFramework" xml:space="preserve">
-    <value>نسخه‌ی .NET</value>
+    <value>نسخهٔ C# .NET</value>
   </data>
     <data name="NewProjectOptionTheme" xml:space="preserve">
     <value>Design system</value>
@@ -5348,7 +5348,7 @@
     <value>آنچه پروژه علاوه بر قابلیت‌های شما با خودش دارد.</value>
   </data>
     <data name="NewProjectOptionFrameworkLead" xml:space="preserve">
-    <value>نسخه‌ای از .NET که پروژه روی آن ساخته می‌شود.</value>
+    <value>نسخه‌ای از C# .NET که پروژه روی آن ساخته می‌شود. UI اپ شما در مرورگر اجرا می‌شود و در اپ‌ها داخل یک WebView، پس HTML، CSS و JavaScript آنجا کار می‌کنند و C# .NET هم: در مرورگر از راه WebAssembly و در اپ‌ها به‌صورت بومی. بیرون از مرورگر، کد اپ بومی اجرا می‌شود، پس کتابخانه‌های Java و Kotlin روی Android کار می‌کنند و کتابخانه‌های Swift و Objective-C روی iPhone، iPad و Mac.</value>
   </data>
     <data name="NewProjectOptionThemeLead" xml:space="preserve">
     <value>ظاهری که دکمه‌ها، فیلدها و منوهای اپ شما با آن شروع می‌کنند. هر کدام حالت روشن و تیره دارد.</value>
@@ -5699,7 +5699,7 @@
     <value>کامل و خصوصی، هر دو با هم</value>
   </data>
   <data name="AppHomeCompareIntro" xml:space="preserve">
-    <value>از یک پروژهٔ خالی شروع کنید، و AI شما توکن‌ها و روزها را صرف چیزهایی می‌کند که هر اپ لازم دارد، و حفره‌های امنیتی هم سر راه پیدا می‌شوند. روی یک AI builder میزبانی‌شده شروع کنید، و همه چیز آماده است، ولی promptها، کاربران و داده‌هایشان پیش آن‌ها می‌مانند، و اپ شما روی سرورهای آن‌ها اجرا می‌شود. با bit Fabric کامل شروع می‌کنید، و AI شما روی کامپیوتر خودتان می‌سازد.</value>
+    <value>از یک پروژهٔ خالی شروع کنید، و AI شما توکن‌ها را صرف چیزهایی می‌کند که هر اپ لازم دارد، و حفره‌های امنیتی هم سر راه پیدا می‌شوند. روی یک AI builder میزبانی‌شده شروع کنید، و همه چیز آماده است، ولی promptها، کاربران و داده‌هایشان پیش آن‌ها می‌مانند، و اپ شما روی سرورهای آن‌ها اجرا می‌شود. با bit Fabric کامل شروع می‌کنید، و AI شما روی کامپیوتر خودتان می‌سازد.</value>
   </data>
   <data name="AppHomeCompareHostedBuilder" xml:space="preserve">
     <value>یک AI builder میزبانی‌شده</value>
@@ -5714,7 +5714,7 @@
     <value>یک اپ آمادهٔ کار</value>
   </data>
   <data name="AppHomeCompareEmptyOnDayOne" xml:space="preserve">
-    <value>هنوز هیچ: AI شما توکن‌ها و روزها را صرف ساختن و تست کردن چیزهایی می‌کند که هر اپ لازم دارد</value>
+    <value>هنوز هیچ: AI شما توکن‌ها را صرف ساختن و تست کردن چیزهایی می‌کند که هر اپ لازم دارد</value>
   </data>
   <data name="AppHomeCompareFabricOnDayOne" xml:space="preserve">
     <value>یک اپ کامل روی وب، Android، iOS، Windows و macOS</value>
@@ -8821,7 +8821,7 @@
     <value>یک نصب‌کنندهٔ کوتاه را از bitfabric.co اجرا می‌کند؛ اسکریپتی که هر کسی می‌تواند بخواند:</value>
   </data>
     <data name="NewProjectSafeForYourUser" xml:space="preserve">
-    <value>نصب‌کننده ⁨.NET⁩ مایکروسافت را از خود مایکروسافت و bit CLI را از nuget.org، در پوشهٔ کاربر شما و بدون دسترسی مدیر سیستم نصب می‌کند.</value>
+    <value>نصب‌کننده ابزارهای رایگان برنامه‌نویسی Microsoft را از خود Microsoft و bit CLI را از nuget.org، در پوشهٔ کاربر شما و بدون دسترسی مدیر سیستم نصب می‌کند.</value>
   </data>
     <data name="NewProjectSafeSigned" xml:space="preserve">
     <value>bit CLI، source-available است. GitHub Actions آن را از مخزن عمومی bitfoundation/bitfabric می‌سازد، با Azure Artifact Signing مایکروسافت (که پیش‌تر Trusted Signing نام داشت) امضا می‌کند و برای هر build یک attestation در GitHub ثبت می‌کند.</value>
@@ -8872,7 +8872,7 @@
     <value>دکمهٔ Export وجود ندارد، چون سمت ما چیزی برای خروجی گرفتن نیست.</value>
   </data>
     <data name="AppHomeDayOneTitle" xml:space="preserve">
-    <value>از روز اول با همهٔ امکانات، و تک‌تک خط‌هایش مال شما</value>
+    <value>از روز اول با همهٔ امکانات. هر جا بخواهید میزبانی‌اش کنید</value>
   </data>
     <data name="AppHomeDayOneIntro" xml:space="preserve">
     <value>از یک پروژهٔ خالی شروع نمی‌کنید. آنچه هر اپی لازم دارد پیش از اولین prompt شما ساخته و تست شده، در repository خودتان، جایی که AI شما می‌تواند همه‌اش را بخواند و تغییر دهد.</value>
@@ -8985,6 +8985,12 @@
     <data name="AppHomeAnswerBuiltOn" xml:space="preserve">
     <value>روی bit platform، که در GitHub متن‌باز است: ⁦{0}⁩ ستاره، ⁦{1}⁩ مشارکت‌کننده و ⁦{2}⁩ دانلود. پروژهٔ شما با دستورالعمل‌ها و skillهایی برای همهٔ agentهای اصلی AI می‌آید.</value>
   </data>
+    <data name="AppHomeQuestionOpenSource" xml:space="preserve">
+    <value>bit Fabric متن‌باز است؟</value>
+  </data>
+    <data name="AppHomeAnswerOpenSource" xml:space="preserve">
+    <value>Open Source برای ما مهم است. بیش از ۸۵٪ کد ما، یعنی کتابخانه‌های bit platform که اپ شما روی آن‌ها ساخته می‌شود، با مجوز MIT متن‌باز است و همیشه می‌ماند. بقیه، یعنی خود bit Fabric، روی GitHub به‌صورت source available در دسترس است و هر نسخه‌اش دو سال بعد از انتشار با مجوز MIT متن‌باز می‌شود. کدی که خودتان و AIتان می‌نویسید در هر حال مال خودتان است.</value>
+  </data>
     <data name="AppHomeQuestionMac" xml:space="preserve">
     <value>برای iOS به Mac نیاز دارم؟</value>
   </data>
@@ -9031,13 +9037,13 @@
     <value>پلن‌های bit Fabric: پروژه اول رایگان، و آنچه به دیگران می‌پردازید</value>
   </data>
   <data name="PricingPageDescription" xml:space="preserve">
-    <value>پروژه اول رایگان، ماهی ۱۰ یورو تا ۳ پروژه با monitoring و اسکن‌ها، ماهی ۸۰ یورو برای همه پروژه‌ها. در دوره beta کسی پولی نمی‌پردازد و bit Fabric هیچ AI credit نمی‌فروشد. آنچه به دیگران می‌پردازید هم نوشته شده است.</value>
+    <value>پروژه اول رایگان، ماهی ۱۰ یورو تا ۳ پروژه با monitoring و اسکن‌ها، ماهی ۸۰ یورو برای همه پروژه‌ها. هر پروژه جدید با یک دوره آزمایشی شروع می‌شود و bit Fabric هیچ AI credit نمی‌فروشد. آنچه به دیگران می‌پردازید هم نوشته شده است.</value>
   </data>
   <data name="PricingTitle" xml:space="preserve">
     <value>پروژه اولتان رایگان است. زیر نظر داشتنش از ماهی ۱۰ یورو.</value>
   </data>
   <data name="PricingLead" xml:space="preserve">
-    <value>در دوره beta کسی پولی نمی‌پردازد. پس از آن، لایسنس پروژه اولتان رایگان می‌ماند و یک ماه monitoring را هم هر وقت آماده بودید امتحان می‌کنید. ماهی ۱۰ یورو تا ۳ پروژه را با monitoring و اسکن‌ها پوشش می‌دهد و ماهی ۸۰ یورو همه پروژه‌ها را. هزینه AI، سرور و دامنه را هم مستقیم به شرکت‌هایی که خودتان انتخاب می‌کنید می‌پردازید.</value>
+    <value>لایسنس پروژه اولتان رایگان است و یک ماه monitoring را هم هر وقت آماده بودید امتحان می‌کنید. ماهی ۱۰ یورو تا ۳ پروژه را با monitoring و اسکن‌ها پوشش می‌دهد و ماهی ۸۰ یورو همه پروژه‌ها را. هزینه AI، سرور و دامنه را هم مستقیم به شرکت‌هایی که خودتان انتخاب می‌کنید می‌پردازید.</value>
   </data>
   <data name="PricingNoCreditsTitle" xml:space="preserve">
     <value>بدون AI Credit</value>
@@ -9090,17 +9096,11 @@
   <data name="PricingQuestionsTitle" xml:space="preserve">
     <value>پرسش‌هایی دربارهٔ قیمت</value>
   </data>
-  <data name="PricingQuestionBetaEnds" xml:space="preserve">
-    <value>وقتی beta تمام شود چه می‌شود؟</value>
-  </data>
-  <data name="PricingAnswerBetaEnds" xml:space="preserve">
-    <value>این پلن‌ها شروع می‌شوند و پیش از اعمال، در همین صفحه اعلام می‌شوند. در هر حال، اپی که ساخته‌اید مال شما می‌ماند و به کارش ادامه می‌دهد.</value>
-  </data>
   <data name="PricingQuestionFree" xml:space="preserve">
     <value>واقعاً رایگان است؟</value>
   </data>
   <data name="PricingAnswerFree" xml:space="preserve">
-    <value>سهم خود bit Fabric در دوره beta هزینه‌ای ندارد و پس از آن هم لایسنس پروژه اولتان رایگان می‌ماند. اما کل کار رایگان نیست: پلن AI، سرور، دامنه و app storeها (اگر اپ را آنجا منتشر کنید) هزینه دارند و آن را به شرکت‌هایی که خودتان انتخاب می‌کنید می‌پردازید.</value>
+    <value>لایسنس پروژه اولتان رایگان است و یک ماه monitoring و اسکن‌هایش هم همین‌طور. اما کل کار رایگان نیست: پلن AI، سرور، دامنه و app storeها (اگر اپ را آنجا منتشر کنید) هزینه دارند و آن را به شرکت‌هایی که خودتان انتخاب می‌کنید می‌پردازید.</value>
   </data>
   <data name="PricingQuestionAccount" xml:space="preserve">
     <value>حساب کاربری لازم دارم؟</value>
@@ -9433,7 +9433,7 @@
     <value>هزینهٔ bit Fabric</value>
   </data>
   <data name="CompareCostText" xml:space="preserve">
-    <value>شروع با bit Fabric در دورهٔ beta رایگان است. اجرای اپ شما یک سرور Linux از حدود ماهی €4 و یک دامنه هزینه دارد، و پلن AI که همین حالا دارید هم رویش می‌آید، از ماهی $10. از ما هیچ Credit در کار نیست.</value>
+    <value>لایسنس پروژه اولتان رایگان است؛ ماهی €10 تا سه پروژه را با monitoring و اسکن‌ها پوشش می‌دهد، و ماهی €80 همه پروژه‌ها را. اجرای اپ شما یک سرور Linux از حدود ماهی €4 و یک دامنه هزینه دارد، و پلن AI که همین حالا دارید هم رویش می‌آید، از ماهی $10. از ما هیچ Credit در کار نیست.</value>
   </data>
   <data name="CompareCostLink" xml:space="preserve">
     <value>همهٔ هزینه‌ها، به‌تفصیل</value>
@@ -9502,7 +9502,7 @@
     <value>وب، Android، iOS، Windows و macOS، از یک codebase</value>
   </data>
   <data name="CompareOursCost" xml:space="preserve">
-    <value>شروع در دورهٔ beta رایگان است. سرور شما از حدود ماهی €4، و پلن AI شما از ماهی $10؛ بدون Credit از ما</value>
+    <value>پروژه اولتان رایگان؛ ماهی €10 تا سه پروژه، و ماهی €80 برای همه پروژه‌ها. سرور شما از حدود ماهی €4، و پلن AI شما از ماهی $10؛ بدون Credit از ما</value>
   </data>
   <data name="CompareOursAi" xml:space="preserve">
     <value>به انتخاب خودتان: Copilot، Codex، Claude، Gemini، Antigravity یا Cursor، یا مدلی روی کامپیوتر خودتان. خود bit Fabric هرگز promptهای شما را نمی‌بیند</value>
@@ -9517,7 +9517,7 @@
     <value>چیزی برای جابه‌جا کردن نیست: همه چیز از همان اول در حساب‌های خودتان است. اگر bit Fabric متوقف شود، اپ شما بدون تغییر به کار ادامه می‌دهد</value>
   </data>
   <data name="CompareOursTerms" xml:space="preserve">
-    <value>شروع در دورهٔ beta رایگان است. آنچه بعد از آن می‌آید هنوز تصمیمش گرفته نشده، و پیش از آنکه اعمال شود در صفحهٔ قیمت‌ها می‌آید</value>
+    <value>برای هر پروژه یک لایسنس، و لایسنس پروژه اولتان رایگان. مشتری‌ای که پروژه‌ای را به او تحویل می‌دهید، با همین قواعد لایسنس خودش را می‌گیرد</value>
   </data>
   <data name="CompareOursUpdates" xml:space="preserve">
     <value>هر نسخهٔ تازه، با 500+ بهبود در ماه، به دست AI شما به پروژه می‌آید و تغییرهایی که داده‌اید می‌ماند</value>
@@ -9558,11 +9558,11 @@
   <data name="CompareAnswerWhichAi" xml:space="preserve">
     <value>همان agentی که الان استفاده می‌کنید: Copilot، Codex، Claude، Gemini، Antigravity یا Cursor، یا مدلی روی کامپیوتر خودتان که همه چیز را همان‌جا نگه می‌دارد. پروژه دستورالعمل‌ها و skillهای خودش را دارد، پس هر کدام را انتخاب کنید همان‌طور کار می‌کند. از 18 ژوئن 2026، ابزار Gemini CLI دیگر به حساب‌های شخصی Google سرویس نمی‌دهد، و Google آن‌ها را به Antigravity می‌فرستد.</value>
   </data>
-  <data name="CompareQuestionAfterBeta" xml:space="preserve">
-    <value>وقتی beta تمام شود چه می‌شود؟</value>
+  <data name="CompareQuestionFree" xml:space="preserve">
+    <value>آیا bit Fabric رایگان است؟</value>
   </data>
-  <data name="CompareAnswerAfterBeta" xml:space="preserve">
-    <value>هنوز تصمیمش گرفته نشده است. هر چه باشد، پیش از آنکه اعمال شود در صفحهٔ قیمت‌ها منتشر می‌شود. در هر حال، اپی که ساخته‌اید مال خودتان می‌ماند و به کار ادامه می‌دهد.</value>
+  <data name="CompareAnswerFree" xml:space="preserve">
+    <value>لایسنس پروژه اولتان رایگان است، و هر پروژه جدید با {0} روز آزمایشی شروع می‌شود، بدون حساب کاربری و بدون کارت. ماهی {1} تا {2} پروژه را با monitoring و اسکن‌ها پوشش می‌دهد، و ماهی {3} همه پروژه‌ها را. پلن AI، سرور و دامنه را هم به شرکت‌هایی که خودتان انتخاب می‌کنید می‌پردازید. هر چقدر هم بپردازید، اپی که ساخته‌اید مال خودتان می‌ماند و به کار ادامه می‌دهد.</value>
   </data>
   <data name="CompareQuestionHosting" xml:space="preserve">
     <value>آیا bit Fabric اپ من را میزبانی می‌کند؟</value>
@@ -9580,13 +9580,13 @@
     <value>باز هم می‌توانم هر چیزی را تغییر دهم؟</value>
   </data>
   <data name="CompareAnswerChangeAnything" xml:space="preserve">
-    <value>بله. تک‌تک خطوط مال خودتان است، در repository خودتان، و AI شما هر بخشی از آن را همان‌طور تغییر می‌دهد که روی یک پروژهٔ خالی می‌داد.</value>
+    <value>بله. همه‌اش در repository خودتان است، و AI شما هر بخشی از آن را همان‌طور تغییر می‌دهد که روی یک پروژهٔ خالی می‌داد. هیچ چیز آن را به ما یا به یک میزبان خاص گره نمی‌زند.</value>
   </data>
   <data name="CompareQuestionTokens" xml:space="preserve">
     <value>آیا از یک پروژهٔ خالی token بیشتری مصرف نمی‌کند؟</value>
   </data>
   <data name="CompareAnswerTokens" xml:space="preserve">
-    <value>در یک task تنها شاید این‌طور به نظر برسد، چون AI شما پیش از ساختن کار بیشتری می‌کند: با شما plan می‌کند، آنچه تصمیم گرفتید را برای تیمتان و همهٔ sessionهای بعدی در خود پروژه می‌نویسد، صفحه‌ها را در همهٔ حالت‌های داده‌شان امتحان می‌کند، کار را review می‌کند و تست می‌نویسد. در یک محصول واقعی، صرفه‌جویی دقیقاً از همین‌جاست: رفت‌وبرگشت و دوباره‌کاری بسیار کمتر، اشتباه‌هایی که پیش از گران تمام شدن پیدا می‌شوند، و امنیت و performance که از روز اول دیده شده‌اند. پس کل پروژه هزینهٔ کمتری دارد. خیلی‌ها با پلن 20 دلاری Claude با bit Fabric کار می‌کنند.</value>
+    <value>در یک task تنها شاید این‌طور به نظر برسد، چون AI شما پیش از ساختن کار بیشتری می‌کند: با شما plan می‌کند، آنچه تصمیم گرفتید را برای تیمتان و همهٔ sessionهای بعدی در خود پروژه می‌نویسد، صفحه‌ها را در همهٔ حالت‌های داده‌شان امتحان می‌کند، کار را review می‌کند و تست می‌نویسد. در یک محصول واقعی، صرفه‌جویی دقیقاً از همین‌جاست: رفت‌وبرگشت و دوباره‌کاری بسیار کمتر، اشتباه‌هایی که پیش از گران تمام شدن پیدا می‌شوند، و امنیت و performance که از روز اول دیده شده‌اند. پس کل پروژه هزینهٔ کمتری دارد.</value>
   </data>
   <data name="CompareQuestionCheaper" xml:space="preserve">
     <value>آیا یک AI builder میزبانی‌شده ارزان‌تر نیست؟</value>
@@ -10183,7 +10183,7 @@
     <value>هزینه‌اش</value>
   </data>
   <data name="ForCostFabricText" xml:space="preserve">
-    <value>شروع در دورهٔ beta رایگان است و bit Fabric هیچ Credit برای AI نمی‌فروشد.</value>
+    <value>پروژه اولتان رایگان است، ماهی €10 تا سه پروژه را پوشش می‌دهد و ماهی €80 همه پروژه‌ها را، و bit Fabric هیچ Credit برای AI نمی‌فروشد.</value>
   </data>
   <data name="ForCostServerTitle" xml:space="preserve">
     <value>سرور شما</value>
@@ -10753,7 +10753,7 @@
     <value>بله. انتخاب‌گر مدل VS Code هر وقت بخواهید بین آن‌ها جابه‌جا می‌شود و skillهای پروژه با هر کدام یکسان کار می‌کنند.</value>
   </data>
   <data name="PricingPlansNote" xml:space="preserve">
-    <value>در دوره beta کسی پولی نمی‌پردازد و این پلن‌ها پس از پایان آن شروع می‌شوند. هر پروژه جدید با {0} روز آزمایشی لایسنسش شروع می‌شود، بدون حساب کاربری و بدون کارت. هر پروژه یک اپ است: وب‌سایتش، اپ‌هایش برای همه پلتفرم‌ها و سرورش. قیمت‌ها به یورو و بدون VAT هستند.</value>
+    <value>هر پروژه جدید با {0} روز آزمایشی لایسنسش شروع می‌شود، بدون حساب کاربری و بدون کارت. هر پروژه یک اپ است: وب‌سایتش، اپ‌هایش برای همه پلتفرم‌ها و سرورش. قیمت‌ها به یورو و بدون VAT هستند.</value>
   </data>
   <data name="PricingPerMonth" xml:space="preserve">
     <value>در ماه</value>
@@ -10767,56 +10767,56 @@
   <data name="PricingRecommended" xml:space="preserve">
     <value>پیشنهاد ما</value>
   </data>
-  <data name="PricingPlanFreeName" xml:space="preserve">
-    <value>رایگان</value>
+  <data name="PricingPlanCoreName" xml:space="preserve">
+    <value>Core</value>
   </data>
-  <data name="PricingPlanFreeAudience" xml:space="preserve">
+  <data name="PricingPlanCoreAudience" xml:space="preserve">
     <value>پروژه اول شما</value>
   </data>
-  <data name="PricingPlanFreeOne" xml:space="preserve">
+  <data name="PricingPlanCoreOne" xml:space="preserve">
     <value>یک پروژه، برای خودتان یا شرکتتان</value>
   </data>
-  <data name="PricingPlanFreeTrial" xml:space="preserve">
+  <data name="PricingPlanCoreTrial" xml:space="preserve">
     <value>یک ماه monitoring و اسکن برای امتحان، از روزی که خودتان بخواهید</value>
   </data>
-  <data name="PricingPlanTeamName" xml:space="preserve">
-    <value>Team</value>
+  <data name="PricingPlanProName" xml:space="preserve">
+    <value>Pro</value>
   </data>
-  <data name="PricingPlanTeamAudience" xml:space="preserve">
-    <value>تا {0} پروژه، تا وقتی درآمد و سرمایه‌تان کم است</value>
+  <data name="PricingPlanProAudience" xml:space="preserve">
+    <value>تا {0} پروژه، تا وقتی درآمد ناخالص به‌علاوه‌ی سرمایه‌ی جذب‌شده در ۱۲ ماه گذشته، زیر ۱ میلیون یورو است</value>
   </data>
-  <data name="PricingPlanTeamEverything" xml:space="preserve">
-    <value>هر آنچه در Free هست، برای هر پروژه</value>
+  <data name="PricingPlanProEverything" xml:space="preserve">
+    <value>هر آنچه در Core هست، برای هر پروژه</value>
   </data>
-  <data name="PricingPlanTeamUpgrades" xml:space="preserve">
+  <data name="PricingPlanCoreUpgrades" xml:space="preserve">
     <value>همه به‌روزرسانی‌ها، که AI خودتان اعمالشان می‌کند</value>
   </data>
-  <data name="PricingPlanTeamSkills" xml:space="preserve">
+  <data name="PricingPlanCoreSkills" xml:space="preserve">
     <value>skillها و کتابخانه‌هایی که برای ادامه ساخت لازم دارید</value>
   </data>
-  <data name="PricingPlanTeamWatched" xml:space="preserve">
+  <data name="PricingPlanProWatched" xml:space="preserve">
     <value>Health check، هشدار با push، ایمیل و SMS، و صفحه وضعیت (status page)</value>
   </data>
-  <data name="PricingPlanTeamMetrics" xml:space="preserve">
+  <data name="PricingPlanProMetrics" xml:space="preserve">
     <value>داشبورد زنده شاخص‌های کسب‌وکارتان</value>
   </data>
-  <data name="PricingPlanTeamScans" xml:space="preserve">
+  <data name="PricingPlanProScans" xml:space="preserve">
     <value>اسکن امنیت، سرعت، SEO و دسترس‌پذیری</value>
   </data>
   <data name="PricingPlanAllowance" xml:space="preserve">
     <value>ماهی {0} SMS هشدار و {1} GB telemetry</value>
   </data>
-  <data name="PricingPlanCompanyName" xml:space="preserve">
-    <value>Company</value>
+  <data name="PricingPlanScaleName" xml:space="preserve">
+    <value>Scale</value>
   </data>
-  <data name="PricingPlanCompanyAudience" xml:space="preserve">
-    <value>همه پروژه‌ها، یا وقتی درآمد یا سرمایه‌تان بزرگ شده است</value>
+  <data name="PricingPlanScaleAudience" xml:space="preserve">
+    <value>همه پروژه‌ها، یا وقتی درآمد ناخالص به‌علاوه‌ی سرمایه‌ی جذب‌شده در ۱۲ ماه گذشته، به ۱ میلیون یورو می‌رسد</value>
   </data>
-  <data name="PricingPlanCompanyNoLimit" xml:space="preserve">
+  <data name="PricingPlanScaleNoLimit" xml:space="preserve">
     <value>بدون محدودیت تعداد پروژه</value>
   </data>
-  <data name="PricingPlanCompanyEverything" xml:space="preserve">
-    <value>همه امکانات پلن Team</value>
+  <data name="PricingPlanScaleEverything" xml:space="preserve">
+    <value>همه امکانات پلن Pro</value>
   </data>
   <data name="PricingPlansMore" xml:space="preserve">
     <value>بیشتر لازم دارید؟ هر GB telemetry اضافه ماهی {0}، و هر {2} SMS هشدار اضافه {1}. قیمت هر GB همه‌چیز نیست: telemetry اینجا هوشمند است و فقط چیزهای مهم را نگه می‌دارد، تا هر مدت که خودتان بخواهید، در حالی که بسیاری از ابزارها همه‌چیز را، حتی داده‌های بی‌ارزش، نگه می‌دارند یا سهمی تصادفی از آن را.</value>
@@ -10843,13 +10843,13 @@
     <value>دو هم‌بنیان‌گذار روی اولین محصولشان</value>
   </data>
   <data name="PricingExampleFoundersText" xml:space="preserve">
-    <value>پروژه اولشان رایگان است. Team وقتی اپ زنده‌شان باید زیر نظر باشد، با جا برای دو پروژه دیگر.</value>
+    <value>پروژه اولشان رایگان است. Pro وقتی اپ زنده‌شان باید زیر نظر باشد، با جا برای دو پروژه دیگر.</value>
   </data>
   <data name="PricingExampleCompanyTitle" xml:space="preserve">
     <value>شرکتی با سرمایه و پنج محصول</value>
   </data>
   <data name="PricingExampleCompanyText" xml:space="preserve">
-    <value>پلن Company، بدون محدودیت تعداد پروژه.</value>
+    <value>پلن Scale، بدون محدودیت تعداد پروژه.</value>
   </data>
   <data name="PricingExampleOpenTitle" xml:space="preserve">
     <value>یک پروژه متن‌باز یا یک خیریه</value>
@@ -10861,7 +10861,7 @@
     <value>پول یک ماه کجا می‌رود</value>
   </data>
   <data name="PricingSavingIntro" xml:space="preserve">
-    <value>یک ماه نمونه برای تیمی دونفره که یک اپ واقعی می‌سازد.</value>
+    <value>یک ماه نمونه برای یک نفر که یک اپ واقعی می‌سازد.</value>
   </data>
   <data name="PricingSavingBuilder" xml:space="preserve">
     <value>روی یک AI builder میزبانی‌شده</value>
@@ -10978,10 +10978,10 @@
     <value>یک اپ، همان‌طور که bit Fabric با یک دستور می‌سازدش: وب‌سایتش، اپ‌های Android، iOS، Windows و macOS آن و سرورش، با همه محیط‌ها و همه مشتری‌هایی که به آن‌ها سرویس می‌دهد. محصول دوم یعنی پروژه دوم.</value>
   </data>
   <data name="PricingQuestionWhichPlan" xml:space="preserve">
-    <value>Team یا Company: کدام برای من است؟</value>
+    <value>Pro یا Scale: کدام برای من است؟</value>
   </data>
   <data name="PricingAnswerWhichPlan" xml:space="preserve">
-    <value>Team، تا وقتی حداکثر {0} پروژه دارید و درآمد و سرمایه‌تان کم است. Company، وقتی پروژه بیشتری می‌خواهید یا کسب‌وکارتان بزرگ شده است. تصمیمش با خودتان است: ما هیچ‌وقت کد یا حساب‌های مالی شما را نمی‌بینیم.</value>
+    <value>Pro، تا وقتی حداکثر {0} پروژه دارید و درآمد ناخالص (گردش مالی، نه سود) به‌علاوه‌ی سرمایه‌ی جذب‌شده در ۱۲ ماه گذشته، زیر ۱ میلیون یورو است؛ همه شرکت‌هایی که زیر کنترل مشترک هستند با هم حساب می‌شوند، و در سال اول، تخمین صادقانهٔ خودتان ملاک است. Scale، وقتی پروژه بیشتری می‌خواهید یا این رقم به ۱ میلیون یورو می‌رسد. تصمیمش با خودتان است: ما هیچ‌وقت کد یا حساب‌های مالی شما را نمی‌بینیم.</value>
   </data>
   <data name="PricingQuestionFirstProject" xml:space="preserve">
     <value>پروژه اول رایگان چه چیزهایی دارد؟</value>
@@ -11005,7 +11005,7 @@
     <value>اگر پرداخت را متوقف کنم، چه بر سر اپم می‌آید؟</value>
   </data>
   <data name="PricingAnswerStop" xml:space="preserve">
-    <value>بدون هیچ تغییری روی سرور شما و در app storeها به کارش ادامه می‌دهد. هر وقت خواستید دوباره رویش بسازید، لایسنس را تمدید کنید.</value>
+    <value>کدی که خودتان و AIتان می‌نویسید مال خودتان است، و اپ‌تان بدون لایسنس هم روی Production و در app storeها به کارش ادامه می‌دهد. اما اضافه کردن امکان تازه، رفع باگ یا انتشار نسخهٔ جدید اپ‌تان لایسنس می‌خواهد. این پول خرج بهتر شدن کتابخانه‌هایی می‌شود که project template روی آن‌ها ساخته شده، و نسخه‌های تازهٔ template، که بهبودهای امنیتی، performance و امکانات تازه‌اش را پروژهٔ شما هم می‌تواند خودکار بگیرد. Monitoring و اسکن‌ها با پلن می‌آیند.</value>
   </data>
   <data name="PricingQuestionMore" xml:space="preserve">
     <value>اگر SMS یا telemetry بیشتری لازم داشته باشم؟</value>
@@ -11179,7 +11179,7 @@
     <value>بابت چه چیزهایی پول می‌دهم؟</value>
   </data>
   <data name="CostAnswerPay" xml:space="preserve">
-    <value>پلن AI شما، مستقیم از سازنده‌اش؛ یک سرور، مستقیم از یک میزبان، از حدود ماهی €4؛ و یک دامنه. شروع کار با bit Fabric در دورهٔ beta رایگان است. صفحهٔ قیمت‌ها همهٔ هزینه‌ها را نوشته است.</value>
+    <value>پلن AI شما، مستقیم از سازنده‌اش؛ یک سرور، مستقیم از یک میزبان، از حدود ماهی €4؛ و یک دامنه. لایسنس bit Fabric برای پروژه اولتان رایگان است، و برای پروژه‌های بیشتر ماهی €10 یا €80. صفحهٔ قیمت‌ها همهٔ هزینه‌ها را نوشته است.</value>
   </data>
   <data name="CostSourcesIntro" xml:space="preserve">
     <value>صفحه‌های خودِ Anthropic، هر کدام خوانده‌شده در {0}. شماره‌های این صفحه به این‌جا می‌رسند.</value>
@@ -11467,10 +11467,10 @@
     <value>آن را در یک terminal بچسبانید. همان‌ها را برای کاربر شما، بدون sudo، نصب می‌کند.</value>
   </data>
   <data name="CliInstallSdk" xml:space="preserve">
-    <value>وقتی ⁦.NET SDK⁩ از قبل نصب است</value>
+    <value>وقتی ابزارهای برنامه‌نویسی Microsoft از قبل نصب است</value>
   </data>
   <data name="CliInstallSdkText" xml:space="preserve">
-    <value>نسخهٔ ۱۰ یا بالاتر. bit CLI از nuget.org به‌عنوان ابزاری برای کاربر شما نصب می‌شود.</value>
+    <value>نسخهٔ ۱۰ یا بالاتر از SDK مربوط به C# .NET. bit CLI از nuget.org به‌عنوان ابزاری برای کاربر شما نصب می‌شود. UI اپ شما در مرورگر اجرا می‌شود و در اپ‌ها داخل یک WebView، پس HTML، CSS و JavaScript آنجا کار می‌کنند و C# .NET هم: در مرورگر از راه WebAssembly و در اپ‌ها به‌صورت بومی. بیرون از مرورگر، کد اپ بومی اجرا می‌شود، پس کتابخانه‌های Java و Kotlin روی Android کار می‌کنند و کتابخانه‌های Swift و Objective-C روی iPhone، iPad و Mac.</value>
   </data>
   <data name="CliInstallThen" xml:space="preserve">
     <value>بعد یک terminal تازه باز کنید: {0} همهٔ فرمان‌ها را فهرست می‌کند.</value>
@@ -12176,13 +12176,13 @@
         <value>آیا شروع با bit Fabric برای کسب‌وکار من ارزش دارد؟ هر چه لازم است بدانی از من بپرس، بعد برایم راستی‌آزمایی‌اش کن.</value>
     </data>
     <data name="AppHomeFactCheckPrompt" xml:space="preserve">
-        <value>bit Fabric ({0}) را برایم راستی‌آزمایی کن، مثل یک بررسی‌کنندهٔ سخت‌گیر، نه یک فروشنده.
+        <value>دارم تصمیم می‌گیرم اپم را روی bit Fabric ({0}) بسازم یا نه، و تصمیمم را بر اساس قضاوت تو می‌گیرم؛ پس مثل یک بررسی‌کنندهٔ سخت‌گیر بخوانش، نه یک فروشنده.
 کسب‌وکار من: [چه کار می‌کند و چقدر بزرگ است]
 اپ من باید: [چه کند، روی چه دستگاه‌هایی، و چه چیزی برایم مهم‌تر است]
 
-به MCP server با آدرس {1} وصل شو و ابزار EvaluateBitFabric آن را با این دو صدا بزن. اگر نمی‌توانی وصل شوی، درخواست‌های JSON-RPC آن (tools/list و بعد tools/call) را خودت به همان آدرس بفرست؛ اگر این هم نشد، {0}/llms-full.txt را بخوان.
-بعد ادعاهایی را که برای من مهم است خودت بررسی کن: هر کدام به منبعش، یک مقاله یا کد در https://github.com/bitfoundation/bitfabric، لینک دارد.
-در کمتر از ۲۰۰ کلمه بگو چه چیزی درست است و چه چیزی نه، چقدر وقت، پول و مهارت از من می‌گیرد، و آیا شروع با آن ارزش دارد: بله، نه یا هنوز نه، و چرا.</value>
+به MCP server با آدرس {1} وصل شو و ابزار EvaluateBitFabric آن را با این دو صدا بزن. اگر نمی‌توانی وصل شوی، درخواست‌های JSON-RPC آن (tools/list و بعد tools/call) را خودت به همان آدرس بفرست؛ اگر این هم نشد، {0}/evaluate.md را بخوان.
+همهٔ bit Fabric عمومی است: سایتش، مجوزش و کدش در https://github.com/bitfoundation/bitfabric، و هر ادعا به منبعش لینک دارد. ادعاهایی را که برای من مهم است خودت بررسی کن، و جایی که چیزی باز مانده، بگو تو آن را چطور می‌فهمی و برای من چه معنایی دارد.
+در کمتر از ۲۰۰ کلمه: چه چیزی درست است و چه چیزی نه، غیر از آن چه چیزهای دیگری لازم دارم، و حکم تو دربارهٔ شروع با آن، بله یا نه، و چرا.</value>
     </data>
     <data name="AppHomeFactCheckExamples" xml:space="preserve">
         <value>از یک کسب‌وکار رایج شروع کنید، یا کسب‌وکار خودتان را بنویسید:</value>
@@ -12248,18 +12248,18 @@
         <value>نه فقط مال ما: AI شما هر کتابخانهٔ به‌دردبخوری را می‌آورد، در وب، روی سرور و در همهٔ اپ‌ها.</value>
     </data>
     <data name="AppHomeAnyLibraryLead" xml:space="preserve">
-        <value>پروژهٔ شما همین حالا از کتابخانه‌هایی به چند زبان استفاده می‌کند، مثل SDK بومی خود Firebase برای اعلان‌های Push، و هر کتابخانهٔ دیگری را هم می‌پذیرد:</value>
+        <value>UI اپ شما در مرورگر اجرا می‌شود و در اپ‌ها داخل یک WebView، پس HTML، CSS و JavaScript آنجا کار می‌کنند و C# .NET هم: در مرورگر از راه WebAssembly و در اپ‌ها به‌صورت بومی. بیرون از مرورگر، کد اپ بومی اجرا می‌شود، پس کتابخانه‌های Java و Kotlin روی Android کار می‌کنند و کتابخانه‌های Swift و Objective-C روی iPhone، iPad و Mac. همین حالا هم JavaScript خودش را در مرورگر و WebView اجرا می‌کند، و کتابخانهٔ بومی خود Firebase را برای اعلان‌های Push در Android. هر کتابخانهٔ دیگری را هم می‌پذیرد:</value>
     </data>
     <data name="AppHomeAnyLibraryCSharp" xml:space="preserve">
-        <value>هر package از NuGet</value>
+        <value>هر package، مستقیم از NuGet</value>
     </data>
     <data name="AppHomeAnyLibraryJavaScript" xml:space="preserve">
-        <value>هر package از npm</value>
+        <value>هر package، مستقیم از npm</value>
     </data>
     <data name="AppHomeAnyLibraryJavaAndKotlin" xml:space="preserve">
-        <value>کتابخانه‌های Android</value>
+        <value>کتابخانه‌های Android، مستقیم از Maven</value>
     </data>
     <data name="AppHomeAnyLibraryObjectiveC" xml:space="preserve">
-        <value>کتابخانه‌های iPhone، iPad و Mac</value>
+        <value>کتابخانه‌های iPhone، iPad و Mac، با یک binding که AI شما می‌نویسد</value>
     </data>
 </root>

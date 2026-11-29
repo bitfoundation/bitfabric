@@ -2117,7 +2117,7 @@
     <value>جهاز Mac عليه Xcode، على شبكتك أو في السحابة، لتطبيق iPhone.</value>
   </data>
     <data name="NewProjectNeedAgent" xml:space="preserve">
-    <value>للبناء باستخدام الذكاء الاصطناعي لاحقًا: وكيل ذكاء اصطناعي خاص بك، مثل Claude Pro بنحو 20 دولارًا شهريًا.</value>
+    <value>للبناء باستخدام الذكاء الاصطناعي لاحقًا: وكيل ذكاء اصطناعي خاص بك، مثل Claude Code أو GitHub Copilot.</value>
   </data>
     <data name="NewProjectPrivacy" xml:space="preserve">
     <value>لا حاجة إلى حساب، ولا يحتفظ bitfabric.co بأي شيء: لا باسم مشروعك ولا باختياراتك ولا بكودك أو بياناتك أو مطالباتك.</value>
@@ -2597,7 +2597,7 @@
     <value>ما التكلفة؟</value>
   </data>
     <data name="NewProjectFaqCostAnswer" xml:space="preserve">
-    <value>إنشاء مشروعك لا يكلف شيئًا. أما بناؤه وتشغيله فيكلفان: وكيل ذكاء اصطناعي مثل Claude Pro (نحو 20 دولارًا شهريًا)، وخادمًا بعد النشر (نحو 5 يورو شهريًا)، ومتاجر التطبيقات إذا نشرت فيها (Apple بسعر 99 دولارًا سنويًا، وGoogle بسعر 25 دولارًا لمرة واحدة).</value>
+    <value>إنشاء مشروعك لا يكلف شيئًا. أما بناؤه وتشغيله فيكلفان: خطة وكيل الذكاء الاصطناعي لديك، وخادمًا بعد النشر (نحو 5 يورو شهريًا)، ومتاجر التطبيقات إذا نشرت فيها (Apple بسعر 99 دولارًا سنويًا، وGoogle بسعر 25 دولارًا لمرة واحدة).</value>
   </data>
     <data name="NewProjectFaqReady" xml:space="preserve">
     <value>هل هو جاهز للعملاء الحقيقيين؟</value>
@@ -2861,7 +2861,7 @@
     <value>ملكك لتحتفظ به</value>
   </data>
     <data name="NewProjectFilmYoursText" xml:space="preserve">
-    <value>الشفرة ملكك، وكذلك الخادم الذي ستعمل عليه. لا احتجاز لك لدى مزود واحد.</value>
+    <value>لا احتجاز لدى أي مزود: استضف تطبيقك على أي خادم تختاره، وتنشره مهارات مشروعك نفسه هناك بأمان.</value>
   </data>
     <data name="NewProjectFilmPrompt" xml:space="preserve">
     <value>أنشئ لي صفحة إتمام الشراء</value>
@@ -5663,7 +5663,7 @@
     <value>تطبيق يعمل</value>
   </data>
   <data name="AppHomeCompareEmptyOnDayOne" xml:space="preserve">
-    <value>لا شيء بعد: ينفق الذكاء الاصطناعي لديك الرموز والأيام في بناء واختبار ما يحتاجه كل تطبيق</value>
+    <value>لا شيء بعد: ينفق الذكاء الاصطناعي لديك الرموز في بناء واختبار ما يحتاجه كل تطبيق</value>
   </data>
   <data name="AppHomeCompareFabricOnDayOne" xml:space="preserve">
     <value>تطبيق كامل الميزات على الويب وAndroid وiOS وWindows وmacOS</value>
@@ -7535,7 +7535,7 @@
     <value>لا يوجد زر تصدير، لأنه لا شيء لدينا لتصديره.</value>
   </data>
     <data name="AppHomeDayOneTitle" xml:space="preserve">
-    <value>متكامل من اليوم الأول، وكل سطر فيه ملكك</value>
+    <value>متكامل من اليوم الأول. استضفه أينما شئت</value>
   </data>
     <data name="AppHomeDayOneIntro" xml:space="preserve">
     <value>لا تبدأ من مشروع فارغ. ما يحتاجه كل تطبيق مبنيّ ومُختبَر قبل أول طلب منك، في مستودعك، حيث يستطيع ذكاؤك الاصطناعي قراءته كله وتغييره.</value>

@@ -1,3 +1,5 @@
+using Bit.Fabric.Server.Web.Infrastructure.Services;
+
 namespace Bit.Fabric.Tests.Features.Home;
 
 /// <summary>
@@ -25,7 +27,7 @@ public partial class HomePageUITests
 
         var prompt = band.Locator(".afc-prompt-text");
         await Expect(prompt).ToContainTextAsync($"{server.ApiAppAddress}evaluate-mcp");
-        await Expect(prompt).ToContainTextAsync($"{server.WebAppAddress.ToString().TrimEnd('/')}/llms-full.txt");
+        await Expect(prompt).ToContainTextAsync($"{server.WebAppAddress.ToString().TrimEnd('/')}{EvaluationBrief.MarkdownUrl}");
 
         // A common business fills in the prompt's blanks, and picking it again gives them back
         var pos = band.GetByRole(AriaRole.Button, new() { Name = AppStrings.AppHomeFactCheckPos });

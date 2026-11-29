@@ -10,8 +10,7 @@ namespace Bit.Fabric.Client.Core.Components.Pages.Home.Compare.Data;
 /// read on 19 November 2026. The AI plans that changed in 2026 (Copilot's billing, Gemini CLI) are left out of the table: they
 /// change under bit Fabric's customers too, so they set nothing apart. The tokens question's answer is bit Fabric's own case:
 /// a task looks like more tokens, but across a real product the plan, the spec, the Workbench's data states, the review
-/// and the tests cut the back-and-forth, so the project costs less. That many people build on Claude's $20 plan rests on
-/// no source; the plan's price is AG-1.
+/// and the tests cut the back-and-forth, so the project costs less. It names no time or money for the AI's work.
 /// </summary>
 public static class EmptyProjectComparison
 {
@@ -53,9 +52,9 @@ public static class EmptyProjectComparison
             [
                 ReplaceAgent(l),
                 new(l[nameof(AppStrings.CompareQuestionChangeAnything)], l[nameof(AppStrings.CompareAnswerChangeAnything)], []),
-                new(l[nameof(AppStrings.CompareQuestionTokens)], l[nameof(AppStrings.CompareAnswerTokens)], ["AG-1"]),
+                new(l[nameof(AppStrings.CompareQuestionTokens)], l[nameof(AppStrings.CompareAnswerTokens)], []),
                 WhichAi(l),
-                AfterBeta(l)
+                Free(l)
             ],
             CostSources = CompareShared.CostSources
         };
