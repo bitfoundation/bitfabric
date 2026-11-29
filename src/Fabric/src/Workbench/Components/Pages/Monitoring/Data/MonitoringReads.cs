@@ -14,9 +14,14 @@ public static partial class MonitoringReads
     public static TimeZoneInfo ZoneOf(string? id)
         => id is not null && TimeZoneInfo.TryFindSystemTimeZoneById(id, out var zone) ? zone : TimeZoneInfo.Utc;
 
+    /// <summary>
+    /// As the server has it: one that needs reconnecting is still checked through its public /health, so it has a health
+    /// (bitfabric-internal/specs/monitoring.md, Monitoring keeps watching when the approval breaks); nothing checks a
+    /// disconnected one, and the first checks are still coming in.
+    /// </summary>
     public static ProjectHealth HealthOf(SampleProject project)
     {
-        if (project.ConnectionStatus is not ProjectConnectionStatus.Connected || project.CheckedAt is null)
+        if (project.ConnectionStatus is not (ProjectConnectionStatus.Connected or ProjectConnectionStatus.ReconnectNeeded) || project.CheckedAt is null)
             return ProjectHealth.NoData;
 
         if (OpenIncidents(project).Any(incident => incident.Impact is ProjectHealth.Down))

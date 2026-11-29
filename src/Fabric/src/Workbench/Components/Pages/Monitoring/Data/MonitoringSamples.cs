@@ -5,12 +5,13 @@ using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 namespace Bit.Fabric.Workbench.Components.Pages.Monitoring.Data;
 
 /// <summary>
-/// The sample world of the monitoring pages: a team's apps, each with the report entries a bit app really has, 90 days of
-/// history, incidents, scans, an SLA, a status page and alerts. Everything is placed relative to the current minute and
-/// drawn from a stable hash, so every run tells the same story: an online shop that is down with nobody on it yet, a notes
-/// app whose email fails while someone is on it, an invoicing SaaS in maintenance, a team's tasks app that needs
-/// reconnecting, a deliveries app just connected, your own app healthy, a writing app with a cache in the way and parts
-/// not configured, and an inventory app someone disconnected. An agency watches six more.
+/// The sample world of the monitoring pages: a team's apps, each with the report entries a bit app really has, 90 days
+/// of history, incidents, scans, an SLA, a status page and alerts. Everything is placed relative to the current minute
+/// and drawn from a stable hash, so every run tells the same story: an online shop that is down with nobody on it yet,
+/// its Test needing reconnecting and its Staging disconnected, a notes app whose email fails while someone is on it, an
+/// invoicing SaaS in maintenance, a team's tasks app that needs reconnecting, a deliveries app just connected, your own
+/// app healthy, a writing app with a cache in the way and parts not configured, and an inventory app someone
+/// disconnected. An agency watches six more.
 /// </summary>
 public static partial class MonitoringSamples
 {
@@ -41,6 +42,7 @@ public static partial class MonitoringSamples
     public static List<SampleProject> Create(DateTimeOffset now) =>
     [
         Brightcart(now),
+        .. BrightcartEnvironments(now),
         Fieldnote(now),
         Ledgerline(now),
         Crewboard(now),

@@ -89,16 +89,6 @@ public partial class ProjectPage
     private string EnvironmentHref(MonitoringDto environment)
         => string.IsNullOrEmpty(Tab) ? PageUrls.ProjectEnvironment(environment.ProjectId, environment.Id) : $"{PageUrls.ProjectEnvironment(environment.ProjectId, environment.Id)}?tab={Uri.EscapeDataString(Tab)}";
 
-    /// <summary>One that needs reconnecting is still checked through its public /health, so its health still shows.</summary>
-    private static string ToneOf(MonitoringDto environment) => (environment.ConnectionStatus, environment.Health) switch
-    {
-        (ProjectConnectionStatus.Disconnected, _) => "tone-nodata",
-        (_, ProjectHealth.Down) => "tone-down",
-        (_, ProjectHealth.Degraded) => "tone-degraded",
-        (_, ProjectHealth.Operational) => "tone-ok",
-        _ => "tone-nodata"
-    };
-
     private static string BackIcon => CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? BitIconName.Forward : BitIconName.Back;
 
     protected override async Task OnParamsSetAsync()
