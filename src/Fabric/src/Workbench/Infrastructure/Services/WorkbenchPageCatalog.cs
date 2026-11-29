@@ -308,7 +308,7 @@ public static class WorkbenchPageCatalog
         },
         new("project-ops",
             "A project",
-            "The app's project page: health, history, incidents, performance, scans, SLA, locations, status page, alerts and settings",
+            "The app's project page: health, history, incidents, performance, scans, SLA, locations, status page, alerts, deployments and settings",
             BitIconName.ServerProcesses,
             typeof(ProjectOpsHost),
             nameof(WorkbenchStrings.CategoryBitFabric),
@@ -340,6 +340,7 @@ public static class WorkbenchPageCatalog
                     new("locations", "Locations"),
                     new("status", "Status page"),
                     new("alerts", "Alerts"),
+                    new("deployments", "Deployments"),
                     new("settings", "Settings")
                 ]),
                 // What a tab shows once one of its buttons is pressed; each opens its own tab.
@@ -348,6 +349,7 @@ public static class WorkbenchPageCatalog
                     new("none", "Nothing yet"),
                     new("test-alert", "Alerts: a test alert sent"),
                     new("credits", "SLA: changing the credits"),
+                    new("deployment-settings", "Deployments: the newest one's settings"),
                     new("disconnect", "Settings: disconnecting"),
                     new("remove", "Settings: removing it")
                 ])

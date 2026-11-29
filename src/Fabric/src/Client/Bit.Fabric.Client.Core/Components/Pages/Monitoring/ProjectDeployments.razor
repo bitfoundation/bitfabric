@@ -1,0 +1,174 @@
+@inherits AppComponentBase
+
+<div class="deployments">
+    @if (deployments is null)
+    {
+        <BitShimmer Height="8rem" Radius="0.75rem" Label="@Localizer[nameof(AppStrings.MonitoringLoadingTheDeployments)]" />
+    }
+    else if (deployments.Count is 0 && IsCutOff)
+    {
+        <BitEmptyState IconName="@BitIconName.PlugDisconnected" HeadingLevel="3" Class="empty"
+                       Title="@Localizer[nameof(AppStrings.MonitoringDeploymentsNeedConnection)]"
+                       Description="@Localizer[nameof(AppStrings.MonitoringDeploymentsNeedConnectionHelp)]">
+            <BitButton IconName="@BitIconName.Settings" OnClick="WrapHandled(OpenSettings)">@Localizer[nameof(AppStrings.MonitoringGoToSettings)]</BitButton>
+        </BitEmptyState>
+    }
+    else if (deployments.Count is 0)
+    {
+        <BitEmptyState IconName="@BitIconName.Deploy" HeadingLevel="3" Class="empty"
+                       Title="@Localizer[nameof(AppStrings.MonitoringNoDeploymentYet)]"
+                       Description="@Localizer[nameof(AppStrings.MonitoringNoDeploymentYetHelp)]" />
+    }
+    else
+    {
+        @if (IsCutOff)
+        {
+            <BitMessage Color="BitColor.Warning" Variant="BitVariant.Outline" AutoMultiline Class="paused">
+                <ChildContent>@Localizer[nameof(AppStrings.MonitoringDeploymentsPaused)]</ChildContent>
+                <Actions>
+                    <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" IconName="@BitIconName.Settings" NoWrap OnClick="WrapHandled(OpenSettings)">@Localizer[nameof(AppStrings.MonitoringGoToSettings)]</BitButton>
+                </Actions>
+            </BitMessage>
+        }
+
+        <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringDeploymentsIntro)]</BitText>
+
+        <ol class="deployment-list">
+            @foreach (var (deployment, index) in deployments.Select((deployment, index) => (deployment, index)))
+            {
+                var isOpen = expanded.Contains(deployment.Id);
+                var (version, commit) = BuildOf(deployment.ApplicationVersion);
+                var template = TemplateOf(deployment);
+                var titleId = $"deployment-{deployment.Id:N}";
+                var isNewest = index is 0;
+
+                <li @key="deployment.Id" class="@($"deployment {(isNewest ? "is-newest" : null)}")">
+                    <span class="marker" aria-hidden="true"><BitIcon IconName="@BitIconName.Deploy" Variant="@(isNewest ? BitVariant.Fill : BitVariant.Outline)" Circular /></span>
+
+                    <article class="card" aria-labelledby="@titleId">
+                        <header class="card-head">
+                            <div class="when">
+                                <BitText Typography="BitTypography.Subtitle1" Element="h3" Id="@titleId">@Ago(deployment.At)</BitText>
+                                <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Element="span">
+                                    <time datetime="@deployment.At.ToString("O", CultureInfo.InvariantCulture)">@LocalTime(deployment.At)</time>
+                                </BitText>
+                            </div>
+                            <div class="tags">
+                                @if (IsRunning(deployment, index))
+                                {
+                                    <BitTag Size="BitSize.Small" Variant="BitVariant.Fill" Color="BitColor.Success" IconName="@BitIconName.Play" Text="@Localizer[nameof(AppStrings.MonitoringRunningNow)]" />
+                                }
+                                @if (UpgradedTheTemplate(deployment))
+                                {
+                                    <BitTag Size="BitSize.Small" Variant="BitVariant.Fill" Color="BitColor.Primary" IconName="@BitIconName.ProductRelease" Text="@Localizer[nameof(AppStrings.MonitoringTemplateUpgraded)]" />
+                                }
+                                <BitTag Size="BitSize.Small"
+                                        Variant="@(deployment.Changes.Length > 0 ? BitVariant.Outline : BitVariant.Text)"
+                                        Color="@(deployment.Changes.Length > 0 ? BitColor.Primary : BitColor.SecondaryForeground)"
+                                        Text="@SummaryOf(deployment)" />
+                            </div>
+                        </header>
+
+                        <dl class="builds">
+                            <div class="build">
+                                <dt>@Localizer[nameof(AppStrings.MonitoringAppVersion)]</dt>
+                                <dd>
+                                    <bdi class="code app-latin-digits">@(version ?? "—")</bdi>
+                                    @if (commit is not null)
+                                    {
+                                        <BitTag Size="BitSize.Small" Variant="BitVariant.Text" Color="BitColor.SecondaryForeground" IconName="@BitIconName.BranchCommit" Text="@commit" Title="@Localizer[nameof(AppStrings.MonitoringCommit)]" Class="commit ltr app-latin-digits" />
+                                    }
+                                </dd>
+                            </div>
+                            <div class="build">
+                                <dt>@Localizer[nameof(AppStrings.MonitoringTemplate)]</dt>
+                                <dd><bdi class="code app-latin-digits">@(template is null ? "—" : $"bit platform {template}")</bdi></dd>
+                            </div>
+                        </dl>
+
+                        @if (deployment.Settings.Length is 0)
+                        {
+                            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary" Class="note">@Localizer[nameof(AppStrings.MonitoringSettingsNotReadHelp)]</BitText>
+                        }
+                        else if (deployment.HasSettingsBefore is false)
+                        {
+                            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary" Class="note">@Localizer[nameof(AppStrings.MonitoringFirstSettingsReadHelp)]</BitText>
+                        }
+                        else if (deployment.Changes.Length is 0)
+                        {
+                            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary" Class="note">@Localizer[nameof(AppStrings.MonitoringNoSettingChangedHelp)]</BitText>
+                        }
+                        else
+                        {
+                            <section class="changes" aria-label="@Localizer[nameof(AppStrings.MonitoringWhatChanged)]">
+                                <BitText Typography="BitTypography.Overline" Foreground="BitColorKind.Secondary" Element="h4">@Localizer[nameof(AppStrings.MonitoringWhatChanged)]</BitText>
+                                <ul>
+                                    @foreach (var change in deployment.Changes)
+                                    {
+                                        var group = ProjectSettingsJson.GroupOf(change.Path);
+
+                                        <li @key="change.Path" class="@($"change {(ProjectSettingWords.IsKey(change.Path) ? "is-key" : null)}")">
+                                            <span class="change-icon" aria-hidden="true"><BitIcon IconName="@ProjectSettingWords.GroupIcon(group)" Size="BitSize.Small" /></span>
+                                            <span class="change-text">
+                                                <BitText Typography="BitTypography.Body2" Element="span" Class="change-title">@Sentence(change)</BitText>
+                                                <BitText Typography="BitTypography.Caption2" Foreground="BitColorKind.Secondary" Element="span">@ProjectSettingWords.GroupTitle(Localizer, group)</BitText>
+                                            </span>
+                                            <span class="change-values">
+                                                <span class="before"><ProjectSettingValue Path="@change.Path" Json="@change.Before" /></span>
+                                                <BitIcon IconName="@ToIcon" Size="BitSize.Small" Color="BitColor.SecondaryForeground" />
+                                                <span class="after"><ProjectSettingValue Path="@change.Path" Json="@change.After" /></span>
+                                            </span>
+                                        </li>
+                                    }
+                                </ul>
+                            </section>
+                        }
+
+                        @if (deployment.Settings.Length > 0)
+                        {
+                            <div class="card-actions">
+                                <BitButton Size="BitSize.Small" Variant="BitVariant.Text" IconName="@(isOpen ? BitIconName.ChevronUp : BitIconName.ChevronDown)"
+                                           aria-expanded="@(isOpen ? "true" : "false")" OnClick="WrapHandled(() => Toggle(deployment.Id))">
+                                    @(isOpen ? Localizer[nameof(AppStrings.MonitoringHideItsSettings)] : Localizer[nameof(AppStrings.MonitoringShowItsSettings)])
+                                </BitButton>
+                            </div>
+                        }
+
+                        @if (isOpen)
+                        {
+                            <div class="groups">
+                                @foreach (var group in GroupsOf(deployment))
+                                {
+                                    var groupId = $"{titleId}-{group.Key}";
+
+                                    <section @key="group.Key" class="group" aria-labelledby="@groupId">
+                                        <div class="group-head">
+                                            <span class="group-icon" aria-hidden="true"><BitIcon IconName="@ProjectSettingWords.GroupIcon(group.Key)" Size="BitSize.Small" /></span>
+                                            <BitText Typography="BitTypography.Subtitle2" Element="h4" Id="@groupId">@ProjectSettingWords.GroupTitle(Localizer, group.Key)</BitText>
+                                        </div>
+                                        <dl>
+                                            @foreach (var (value, isChanged) in group)
+                                            {
+                                                <div @key="value.Path" class="@($"setting {(isChanged ? "is-changed" : null)}")" title="@(isChanged ? Localizer[nameof(AppStrings.MonitoringChangedInThisDeployment)].Value : null)">
+                                                    <dt>@Label(value.Path)</dt>
+                                                    <dd><ProjectSettingValue Path="@value.Path" Json="@value.Value" /></dd>
+                                                </div>
+                                            }
+                                        </dl>
+                                    </section>
+                                }
+                            </div>
+                        }
+                    </article>
+                </li>
+            }
+        </ol>
+
+        @if (hasOlder)
+        {
+            <div class="older">
+                <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.History" Loading="isLoadingOlder" OnClick="WrapHandled(LoadOlder)">@Localizer[nameof(AppStrings.MonitoringShowOlderDeployments)]</BitButton>
+            </div>
+        }
+    }
+</div>

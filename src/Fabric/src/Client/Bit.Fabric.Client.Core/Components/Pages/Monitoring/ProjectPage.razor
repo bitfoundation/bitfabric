@@ -210,6 +210,12 @@
                     <ProjectAlerts MonitoringId="project.Id" />
                 }
             </BitPivotItem>
+            <BitPivotItem Key="@DeploymentsTab" HeaderText="@Localizer[nameof(AppStrings.MonitoringDeployments)]" IconName="@BitIconName.Deploy">
+                @if (SelectedTab == DeploymentsTab)
+                {
+                    <ProjectDeployments Project="project" RunningVersion="@details.ApplicationVersion" OnOpenTab="WrapHandled<string>(OpenTab)" />
+                }
+            </BitPivotItem>
             <BitPivotItem Key="@SettingsTab" HeaderText="@Localizer[nameof(AppStrings.Settings)]" IconName="@BitIconName.Settings">
                 @if (SelectedTab == SettingsTab)
                 {

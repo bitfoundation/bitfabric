@@ -112,13 +112,15 @@ public partial class ProjectProber
 
         await dbContext.ProjectProbes.AddAsync(probe, cancellationToken);
 
-        var deployed = false;
+        ProjectStart? deployment = null;
 
         if (probe.Outcome is ProjectProbeOutcome.Read)
         {
             await MovePeriods(project, probe, cancellationToken);
-            deployed = await RecordStart(project, probe, cancellationToken);
+            deployment = await RecordStart(project, probe, cancellationToken);
         }
+
+        var deployed = deployment is not null;
 
         if (deployed)
         {
@@ -171,7 +173,7 @@ public partial class ProjectProber
         if (probe.Outcome is ProjectProbeOutcome.Read
             && (deployed || project.SettingsReadAt is null || project.SettingsReadAt <= probe.At - SettingsInterval))
         {
-            await RefreshSettings(project, cancellationToken);
+            await RefreshSettings(project, deployment, cancellationToken);
         }
 
         return probe;
@@ -181,8 +183,12 @@ public partial class ProjectProber
     /// What the app's <c>/bitfabric/v1/settings</c> says (See BitFabricSettingsDto), read with the token the round just
     /// read the report with: on the first round, after each deployment and once a day. A round that can't read them is still
     /// a round, so a failure here is only logged, and the settings read before are kept.
+    /// <para>
+    /// After a deployment the round saw, the deployment keeps them too, with those bit Fabric held before it, which tell
+    /// what it changed (bitfabric-internal/specs/monitoring.md, A project's Deployments tab).
+    /// </para>
     /// </summary>
-    private async Task RefreshSettings(ProjectMonitoring project, CancellationToken cancellationToken)
+    private async Task RefreshSettings(ProjectMonitoring project, ProjectStart? deployment, CancellationToken cancellationToken)
     {
         var connection = project.Connection!;
 
@@ -207,6 +213,12 @@ public partial class ProjectProber
             {
                 logger.LogInformation("The settings of project {MonitoringId} answered HTTP {StatusCode} without a settings document.", project.Id, (int)response.StatusCode);
                 return;
+            }
+
+            if (deployment is not null)
+            {
+                deployment.SettingsBefore = project.Settings;
+                deployment.Settings = body;
             }
 
             project.Settings = body;
@@ -723,11 +735,11 @@ public partial class ProjectProber
     /// changed, a restart when it didn't. A new instance on a new build is a deployment too; on the same build it's only
     /// the app scaling out.
     /// </summary>
-    /// <returns>Whether it was a deployment, recorded for the first time.</returns>
-    private async Task<bool> RecordStart(ProjectMonitoring project, ProjectProbe probe, CancellationToken cancellationToken)
+    /// <returns>The deployment, when it was one recorded for the first time; null for a restart or nothing new.</returns>
+    private async Task<ProjectStart?> RecordStart(ProjectMonitoring project, ProjectProbe probe, CancellationToken cancellationToken)
     {
         if (probe.StartedAt is not { } startedAt || probe.ApplicationVersion is null)
-            return false; // A round that read no report.
+            return null; // A round that read no report.
 
         var previous = await dbContext.ProjectProbes.IgnoreQueryFilters()
             .Where(p => p.MonitoringId == project.Id && p.StartedAt != null && p.ApplicationVersion != null)
@@ -737,7 +749,7 @@ public partial class ProjectProber
             .ToListAsync(cancellationToken);
 
         if (previous.Count is 0)
-            return false; // The first round knows nothing of what came before it.
+            return null; // The first round knows nothing of what came before it.
 
         var sameInstance = previous.FirstOrDefault(p => p.InstanceName == probe.InstanceName);
         bool isDeploy;
@@ -745,14 +757,14 @@ public partial class ProjectProber
         if (sameInstance is null)
         {
             if (previous[0].ApplicationVersion == probe.ApplicationVersion)
-                return false;
+                return null;
 
             isDeploy = true;
         }
         else
         {
             if (startedAt <= sameInstance.StartedAt!.Value.AddSeconds(1))
-                return false;
+                return null;
 
             isDeploy = sameInstance.ApplicationVersion != probe.ApplicationVersion;
         }
@@ -760,18 +772,7 @@ public partial class ProjectProber
         if (isDeploy && await dbContext.ProjectStarts.IgnoreQueryFilters().AnyAsync(start => start.MonitoringId == project.Id
                 && start.IsDeploy && start.ApplicationVersion == probe.ApplicationVersion
                 && start.At >= startedAt - sameDeploymentWindow, cancellationToken))
-            return false;
-
-        await dbContext.ProjectStarts.AddAsync(new()
-        {
-            Id = Guid.CreateSequentialGuid(),
-            MonitoringId = project.Id,
-            TenantId = project.TenantId,
-            At = startedAt,
-            ApplicationVersion = probe.ApplicationVersion,
-            InstanceName = probe.InstanceName,
-            IsDeploy = isDeploy
-        }, cancellationToken);
+            return null;
 
         // A deployment can be an upgrade of the template, so the version its metadata names is read again.
         // A failed read keeps the one known.
@@ -780,7 +781,21 @@ public partial class ProjectProber
             project.TemplateVersion = templateVersion;
         }
 
-        return isDeploy;
+        ProjectStart start = new()
+        {
+            Id = Guid.CreateSequentialGuid(),
+            MonitoringId = project.Id,
+            TenantId = project.TenantId,
+            At = startedAt,
+            ApplicationVersion = probe.ApplicationVersion,
+            InstanceName = probe.InstanceName,
+            IsDeploy = isDeploy,
+            TemplateVersion = isDeploy ? project.TemplateVersion : null
+        };
+
+        await dbContext.ProjectStarts.AddAsync(start, cancellationToken);
+
+        return isDeploy ? start : null;
     }
 
     /// <summary>

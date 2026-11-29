@@ -53,6 +53,7 @@ namespace Bit.Fabric.Shared.Infrastructure.Dtos;
 [JsonSerializable(typeof(ProjectMapDto))]
 [JsonSerializable(typeof(ProjectPerformanceRequestDto))]
 [JsonSerializable(typeof(ProjectPerformanceDto))]
+[JsonSerializable(typeof(ProjectDeploymentsDto))]
 [JsonSerializable(typeof(ProjectHistoryRequestDto))]
 [JsonSerializable(typeof(ProjectHistoryDto))]
 [JsonSerializable(typeof(ProjectIncidentDto))]
