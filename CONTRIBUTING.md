@@ -18,14 +18,14 @@ Each part has a `global.json` above it that names its .NET SDK.
 
 ```sh
 # bit Fabric (Aspire runs the server, the web app and their services)
-cd src/Fabric && bit setup && aspire start
+(cd src/Fabric && bit setup && aspire start)
 
 # bit CLI and its tests
-dotnet build src/Cli/Bit.Cli.slnx && dotnet test --project src/Cli/Tests/Bit.Cli.Tests
+dotnet build src/Cli/Bit.Cli.slnx && (cd src/Cli/Tests/Bit.Cli.Tests && dotnet test)
 
 # bit Boilerplate: pack the template, then make a project from this checkout
 dotnet pack src/Boilerplate/Bit.Boilerplate.ProjectTemplate.csproj -c Release -o packages
 bit new MyApp --template-package src/Boilerplate/Bit.Boilerplate
 ```
 
-The workflows in `.github/workflows` build and test each part on every pull request.
+The workflows in `.github/workflows` build and test each part on every pull request that changes it.
