@@ -7588,9 +7588,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <data name="AppHomeHowBuildText" xml:space="preserve">
     <value>Sie fragt, was sie wissen muss, plant, zeigt Ihnen das Design auf jedem Gerät in der Workbench, dann baut, testet und prüft sie ihre Arbeit, bevor sie sagt, dass sie fertig ist.</value>
   </data>
-    <data name="AppHomeHowDeploy" xml:space="preserve">
-    <value>Auf Ihren eigenen Server ausrollen</value>
-  </data>
     <data name="AppHomeHowSigned" xml:space="preserve">
     <value>Das Werkzeug, das die Zeile installiert, ist Open Source, wird von GitHub Actions gebaut, signiert und attestiert – Sie können prüfen, dass Sie genau das ausführen, was veröffentlicht wurde.</value>
   </data>

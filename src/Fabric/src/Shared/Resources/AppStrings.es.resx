@@ -7588,9 +7588,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <data name="AppHomeHowBuildText" xml:space="preserve">
     <value>Pregunta lo que necesita saber, planifica, te muestra el diseño en cada dispositivo en el Workbench y luego construye, prueba y revisa su trabajo antes de decir que ha terminado.</value>
   </data>
-    <data name="AppHomeHowDeploy" xml:space="preserve">
-    <value>Despliega en tu propio servidor</value>
-  </data>
     <data name="AppHomeHowSigned" xml:space="preserve">
     <value>La herramienta que instala la línea es de código abierto, la compila GitHub Actions y está firmada y atestiguada, así que puedes comprobar que lo que ejecutas es lo que se publicó.</value>
   </data>

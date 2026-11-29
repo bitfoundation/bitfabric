@@ -7588,9 +7588,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <data name="AppHomeHowBuildText" xml:space="preserve">
     <value>Elle demande ce qu'elle doit savoir, planifie, vous montre le design sur chaque appareil dans le Workbench, puis construit, teste et relit son travail avant de dire que c'est fini.</value>
   </data>
-    <data name="AppHomeHowDeploy" xml:space="preserve">
-    <value>Déployez sur votre propre serveur</value>
-  </data>
     <data name="AppHomeHowSigned" xml:space="preserve">
     <value>L'outil que la ligne installe est open source, construit par GitHub Actions, signé et attesté : vous pouvez vérifier que ce que vous exécutez est bien ce qui a été publié.</value>
   </data>

@@ -8950,10 +8950,10 @@
     <value>آنچه باید بداند را می‌پرسد، برنامه می‌ریزد، طراحی را روی همهٔ دستگاه‌ها در Workbench نشانتان می‌دهد، بعد می‌سازد، تست می‌کند و کارش را review می‌کند، پیش از آنکه بگوید تمام شد.</value>
   </data>
     <data name="AppHomeHowDeploy" xml:space="preserve">
-    <value>روی سرور خودتان deploy کنید</value>
+    <value>هر جا که بخواهید منتشر کنید</value>
   </data>
     <data name="AppHomeHowDeployText" xml:space="preserve">
-    <value>هر سرور Linux. بعد bit Fabric آن را زیر نظر می‌گیرد و بنا به طراحی هرگز به داده‌ها یا کاربرانش نمی‌رسد.</value>
+    <value>Azure، AWS یا هر Hosting که خودتان انتخاب کنید. بعد bit Fabric آن را زیر نظر می‌گیرد و بنا به طراحی هرگز به داده‌ها یا کاربرانش نمی‌رسد.</value>
   </data>
     <data name="AppHomeHowSigned" xml:space="preserve">
     <value>ابزاری که این خط نصب می‌کند source-available است، با GitHub Actions ساخته، امضا و attest شده، پس می‌توانید بررسی کنید آنچه اجرا می‌کنید همانی است که منتشر شده.</value>
@@ -9208,10 +9208,10 @@
     <value>هر بخش از همان اول در حساب‌ها و روی ماشین‌های خودتان است، پس چیزی سمت ما منتظر خروجی گرفتن نیست.</value>
   </data>
   <data name="TrustWhereServer" xml:space="preserve">
-    <value>سرور شما</value>
+    <value>جایی که اپ شما اجرا می‌شود</value>
   </data>
   <data name="TrustWhereServerText" xml:space="preserve">
-    <value>هر سرور Linux به انتخاب خودتان. فقط Docker، اپ شما و یک runner که خودتان ثبت می‌کنید رویش می‌رود، و هیچ dashboard از ما رویش نیست.</value>
+    <value>Azure، AWS یا هر Hosting که خودتان انتخاب کنید: cloudی که اپتان را برایتان اجرا می‌کند، یا یک سرور Linux از خودتان که فقط Docker، اپ شما و یک runner که خودتان ثبت می‌کنید رویش می‌رود، بی هیچ dashboard از ما.</value>
   </data>
   <data name="TrustWhereCloudflare" xml:space="preserve">
     <value>به‌طور پیش‌فرض اپ شما از راه یک Cloudflare Tunnel رایگان آنلاین می‌شود که اتصال رمزنگاری‌شده را در لبهٔ Cloudflare باز می‌کند، پس Cloudflare ترافیک اپ شما را هنگام عبور می‌بیند. bit Fabric باز هم هیچ‌کدام از آن را نمی‌بیند.</value>

@@ -7588,9 +7588,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <data name="AppHomeHowBuildText" xml:space="preserve">
     <value>Den frågar det den behöver veta, planerar, visar designen på varje enhet i Workbench och bygger, testar och granskar sedan sitt arbete innan den säger att den är klar.</value>
   </data>
-    <data name="AppHomeHowDeploy" xml:space="preserve">
-    <value>Driftsätt på din egen server</value>
-  </data>
     <data name="AppHomeHowSigned" xml:space="preserve">
     <value>Verktyget som raden installerar är öppen källkod, byggt av GitHub Actions, signerat och attesterat, så du kan kontrollera att det du kör är det som publicerades.</value>
   </data>

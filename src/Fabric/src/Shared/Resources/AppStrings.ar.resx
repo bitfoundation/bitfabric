@@ -7588,9 +7588,6 @@
     <data name="AppHomeHowBuildText" xml:space="preserve">
     <value>يسأل عمّا يحتاج إلى معرفته، ويخطّط، ويعرض عليك التصميم على كل جهاز في Workbench، ثم يبني ويختبر ويراجع عمله قبل أن يقول إنه انتهى.</value>
   </data>
-    <data name="AppHomeHowDeploy" xml:space="preserve">
-    <value>انشر على خادمك أنت</value>
-  </data>
     <data name="AppHomeHowSigned" xml:space="preserve">
     <value>الأداة التي يثبّتها هذا السطر مفتوحة المصدر، تبنيها GitHub Actions، وهي موقّعة ومُصدَّقة، فتستطيع التحقق من أن ما تشغّله هو ما نُشر.</value>
   </data>

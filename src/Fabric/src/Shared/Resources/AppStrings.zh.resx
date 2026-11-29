@@ -7588,9 +7588,6 @@
     <data name="AppHomeHowBuildText" xml:space="preserve">
     <value>它会先问清需要了解的事，做好计划，在 Workbench 中把每种设备上的设计给你看，然后构建、测试并审查自己的工作，之后才说完成。</value>
   </data>
-    <data name="AppHomeHowDeploy" xml:space="preserve">
-    <value>部署到你自己的服务器</value>
-  </data>
     <data name="AppHomeHowSigned" xml:space="preserve">
     <value>这一行安装的工具是开源的，由 GitHub Actions 构建，经过签名和证明（attestation），你可以核实自己运行的正是已发布的版本。</value>
   </data>

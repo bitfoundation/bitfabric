@@ -7588,9 +7588,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <data name="AppHomeHowBuildText" xml:space="preserve">
     <value>Hij vraagt wat hij moet weten, plant, laat je het ontwerp op elk apparaat zien in de Workbench, en bouwt, test en controleert dan zijn werk voordat hij zegt dat het klaar is.</value>
   </data>
-    <data name="AppHomeHowDeploy" xml:space="preserve">
-    <value>Uitrollen op je eigen server</value>
-  </data>
     <data name="AppHomeHowSigned" xml:space="preserve">
     <value>De tool die de regel installeert is open source, gebouwd door GitHub Actions, ondertekend en geattesteerd, dus je kunt controleren dat je draait wat er gepubliceerd is.</value>
   </data>

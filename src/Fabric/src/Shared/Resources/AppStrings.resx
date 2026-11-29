@@ -8950,10 +8950,10 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>It asks what it needs to know, plans, shows you the design on every device in the Workbench, then builds, tests and reviews its work before it says it's done.</value>
   </data>
     <data name="AppHomeHowDeploy" xml:space="preserve">
-    <value>Deploy to your own server</value>
+    <value>Go live where you choose</value>
   </data>
     <data name="AppHomeHowDeployText" xml:space="preserve">
-    <value>Any Linux server. bit Fabric then keeps an eye on it, and by design never reaches its data or its users.</value>
+    <value>Azure, AWS or whichever host you choose. bit Fabric then keeps an eye on it, and by design never reaches its data or its users.</value>
   </data>
     <data name="AppHomeHowSigned" xml:space="preserve">
     <value>The tool the line installs is source-available, built by GitHub Actions, signed and attested, so you can check that what you run is what was published.</value>
@@ -9208,10 +9208,10 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Every piece starts out in your own accounts and on your own machines, so nothing waits on our side to be exported.</value>
   </data>
   <data name="TrustWhereServer" xml:space="preserve">
-    <value>Your server</value>
+    <value>Where your app runs</value>
   </data>
   <data name="TrustWhereServerText" xml:space="preserve">
-    <value>Any Linux server you choose. Only Docker, your app and a runner you register go on it, with no dashboard of ours.</value>
+    <value>Azure, AWS or whichever host you choose: a cloud that runs your app for you, or a Linux server of your own, where only Docker, your app and a runner you register go, with no dashboard of ours.</value>
   </data>
   <data name="TrustWhereCloudflare" xml:space="preserve">
     <value>By default your app goes online through a free Cloudflare Tunnel, which ends the encrypted connection at Cloudflare's edge, so Cloudflare sees your app's traffic as it passes. bit Fabric still sees none of it.</value>

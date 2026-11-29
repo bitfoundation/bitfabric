@@ -7588,9 +7588,6 @@
     <data name="AppHomeHowBuildText" xml:space="preserve">
     <value>यह पूछता है कि उसे क्या जानना है, योजना बनाता है, Workbench में हर डिवाइस पर डिज़ाइन दिखाता है, फिर बनाता है, टेस्ट करता है और अपने काम की समीक्षा करता है, उसके बाद ही कहता है कि काम पूरा हुआ।</value>
   </data>
-    <data name="AppHomeHowDeploy" xml:space="preserve">
-    <value>अपने ख़ुद के सर्वर पर डिप्लॉय करें</value>
-  </data>
     <data name="AppHomeHowSigned" xml:space="preserve">
     <value>यह पंक्ति जो टूल इंस्टॉल करती है वह ओपन सोर्स है, GitHub Actions से बना, साइन और अटेस्ट किया हुआ, ताकि आप जाँच सकें कि आप वही चला रहे हैं जो प्रकाशित हुआ था।</value>
   </data>
