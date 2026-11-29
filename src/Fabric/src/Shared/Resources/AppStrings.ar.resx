@@ -7541,7 +7541,7 @@
     <value>لا يوجد زر تصدير، لأنه لا شيء لدينا لتصديره.</value>
   </data>
     <data name="AppHomeDayOneTitle" xml:space="preserve">
-    <value>متكامل من اليوم الأول، وملكك لتستضيفه أينما شئت</value>
+    <value>متكامل من اليوم الأول. استضفه أينما شئت</value>
   </data>
     <data name="AppHomeDayOneIntro" xml:space="preserve">
     <value>لا تبدأ من مشروع فارغ. ما يحتاجه كل تطبيق مبنيّ ومُختبَر قبل أول طلب منك، في مستودعك، حيث يستطيع ذكاؤك الاصطناعي قراءته كله وتغييره.</value>

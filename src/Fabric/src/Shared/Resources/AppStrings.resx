@@ -8863,7 +8863,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>There's no Export button, because there's nothing on our side to export.</value>
   </data>
     <data name="AppHomeDayOneTitle" xml:space="preserve">
-    <value>Full featured on day one, and yours to host anywhere</value>
+    <value>Full featured on day one. Host it anywhere</value>
   </data>
     <data name="AppHomeDayOneIntro" xml:space="preserve">
     <value>You don't start from an empty project. What every app needs is built and tested before your first prompt, in your repository, where your AI can read and change all of it.</value>

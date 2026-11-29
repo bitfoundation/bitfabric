@@ -7541,7 +7541,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Es gibt keinen Export-Button, weil es bei uns nichts zu exportieren gibt.</value>
   </data>
     <data name="AppHomeDayOneTitle" xml:space="preserve">
-    <value>Voll ausgestattet ab dem ersten Tag, und Sie hosten es, wo Sie wollen</value>
+    <value>Voll ausgestattet ab dem ersten Tag. Hosten Sie es, wo Sie wollen</value>
   </data>
     <data name="AppHomeDayOneIntro" xml:space="preserve">
     <value>Sie starten nicht mit einem leeren Projekt. Was jede App braucht, ist vor Ihrem ersten Prompt gebaut und getestet, in Ihrem Repository, wo Ihre KI alles lesen und ändern kann.</value>

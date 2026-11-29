@@ -8863,7 +8863,7 @@
     <value>دکمهٔ Export وجود ندارد، چون سمت ما چیزی برای خروجی گرفتن نیست.</value>
   </data>
     <data name="AppHomeDayOneTitle" xml:space="preserve">
-    <value>از روز اول با همهٔ امکانات، و مال شما، روی هر سروری که بخواهید</value>
+    <value>از روز اول با همهٔ امکانات. هر جا بخواهید میزبانی‌اش کنید</value>
   </data>
     <data name="AppHomeDayOneIntro" xml:space="preserve">
     <value>از یک پروژهٔ خالی شروع نمی‌کنید. آنچه هر اپی لازم دارد پیش از اولین prompt شما ساخته و تست شده، در repository خودتان، جایی که AI شما می‌تواند همه‌اش را بخواند و تغییر دهد.</value>
