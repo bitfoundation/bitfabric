@@ -309,8 +309,8 @@ public partial class HealthCheckIntegrationTests
     }
 
     /// <summary>
-    /// A missing configuration reports Degraded like a slow dependency, so /healthz says which of the two an entry is (See
-    /// HealthReportEntryDto.IsNotConfigured): a monitor doesn't have to read the description.
+    /// A missing configuration that must not go unnoticed reports Degraded like a slow dependency, so /healthz says which of
+    /// the two an entry is (See HealthReportEntryDto.IsNotConfigured): a monitor doesn't have to read the description.
     /// </summary>
     [TestMethod]
     public async Task DetailedReport_Should_TellAMissingConfiguration_FromADegradedDependency()
@@ -318,7 +318,7 @@ public partial class HealthCheckIntegrationTests
         await using var server = new AppTestServer();
 
         await server.Build(configureTestApiAppServices: services => services.AddHealthChecks()
-                .AddNotConfiguredCheck("paymentGateway", HealthCheckCategories.Integrations, "PaymentGateway")
+                .AddNotConfiguredCheck("paymentGateway", HealthCheckCategories.Integrations, "PaymentGateway", degraded: true)
                 .AddCheck("maps", () => HealthCheckResult.Degraded("Answered in 4 seconds."), tags: [HealthCheckCategories.Integrations]))
             .Start(TestContext.CancellationToken);
 
@@ -348,6 +348,59 @@ public partial class HealthCheckIntegrationTests
         Assert.AreEqual(HealthCheckStatus.Degraded, report.Entries["maps"].Status);
         Assert.IsFalse(report.Entries["maps"].IsNotConfigured, "A slow dependency is configured.");
         Assert.IsFalse(report.Entries["binStorage"].IsNotConfigured);
+    }
+
+    /// <summary>
+    /// A dependency without its settings is marked as not configured in /healthz, and reports Healthy, so the public /health,
+    /// which is all a monitor reads while it can't read /healthz, stays Healthy for an app that only leaves an optional one
+    /// unconfigured. One whose missing settings must not go unnoticed, such as SMS, keeps /health Degraded. /health runs
+    /// only the stand-in here, so its answer is the stand-in's alone.
+    /// </summary>
+    [TestMethod]
+    [DataRow(false, HealthCheckStatus.Healthy, DisplayName = "An optional dependency, such as a sign-in provider")]
+    [DataRow(true, HealthCheckStatus.Degraded, DisplayName = "One whose missing settings must not go unnoticed, such as SMS")]
+    public async Task AMissingConfiguration_Should_BeMarked_AndKeepHealthHealthy_UnlessItMustBeNoticed(bool degraded, HealthCheckStatus expected)
+    {
+        await using var server = new AppTestServer();
+
+        await server.Build(configureTestApiAppServices: services =>
+        {
+            services.AddHealthChecks().AddNotConfiguredCheck("signIn", HealthCheckCategories.Identity, "Authentication:Provider", degraded);
+            services.PostConfigure<HealthCheckServiceOptions>(options =>
+            {
+                foreach (var registration in options.Registrations.Where(registration => registration.Name is not "signIn").ToArray())
+                {
+                    options.Registrations.Remove(registration);
+                }
+            });
+        }).Start(TestContext.CancellationToken);
+
+        using (var anonymousClient = server.CreateRawHttpClient())
+        using (var health = await anonymousClient.GetAsync(new Uri(server.ApiAppAddress, "health"), TestContext.CancellationToken))
+        {
+            Assert.AreEqual(HttpStatusCode.OK, health.StatusCode, "A missing configuration never takes the instance out of rotation.");
+            Assert.AreEqual($"{expected}", (await health.Content.ReadAsStringAsync(TestContext.CancellationToken)).Trim());
+        }
+
+        await using var adminClient = server.CreateAppClient();
+        await adminClient.AuthManager.SignIn(new()
+        {
+            Email = TestData.DefaultTestEmail,
+            Password = TestData.DefaultTestPassword
+        }, TestContext.CancellationToken);
+
+        using var response = await GetReport(adminClient.HttpClient, new Uri(server.ApiAppAddress, "healthz"));
+        var report = await response.Content.ReadFromJsonAsync(
+            adminClient.Services.GetRequiredService<JsonSerializerOptions>().GetTypeInfo<HealthReportDto>(), TestContext.CancellationToken);
+
+        Assert.IsNotNull(report);
+        Assert.AreEqual(expected, report.Status);
+
+        var signIn = report.Entries["signIn"];
+        Assert.AreEqual(expected, signIn.Status);
+        Assert.IsTrue(signIn.IsNotConfigured, "Healthy or not, /healthz says it only misses its settings.");
+        Assert.Contains("Authentication:Provider is not configured", signIn.Description!);
+        Assert.AreEqual("Identity", signIn.Category);
     }
 
     /// <summary>
@@ -677,11 +730,14 @@ public partial class HealthCheckIntegrationTests
 
     //#endif
     /// <summary>
-    /// Outside development, an unconfigured dependency reports Degraded and names its settings. Only the services are
-    /// built, which leaves <c>AppEnvironment</c>, shared by the parallel tests, untouched.
+    /// Outside development, an unconfigured dependency names its settings and /healthz marks it as not configured. It reports
+    /// Healthy, so an app that leaves an optional one unconfigured still answers Healthy on /health, the only thing a monitor
+    /// that can't read /healthz sees. SMS, Cloudflare, Sentry and Application Insights report Degraded: important flows rely
+    /// on SMS, and a quick test of the app doesn't show the other three aren't working. Only the services are built, which
+    /// leaves <c>AppEnvironment</c>, shared by the parallel tests, untouched.
     /// </summary>
     [TestMethod]
-    public async Task UnconfiguredDependencies_Should_ReportDegraded_OutsideDevelopment()
+    public async Task UnconfiguredDependencies_Should_ReportHealthy_ExceptTheOnesToNotice_OutsideDevelopment()
     {
         //#if (api == "Standalone")
         //#if (IsInsideProjectTemplate)
@@ -732,6 +788,20 @@ public partial class HealthCheckIntegrationTests
             //#endif
         ];
 
+        string[] degradedWhenNotConfigured =
+        [
+            "sms",
+            //#if (cloudflare == true)
+            "cloudflare",
+            //#endif
+            //#if (sentry == true)
+            "sentry",
+            //#endif
+            //#if (appInsights == true)
+            "appInsights",
+            //#endif
+        ];
+
         // Blank, whatever the machine's environment variables hold.
         foreach (var key in new[]
         {
@@ -770,7 +840,7 @@ public partial class HealthCheckIntegrationTests
 
             var result = await registration.Factory(serviceProvider).CheckHealthAsync(new HealthCheckContext { Registration = registration }, TestContext.CancellationToken);
 
-            Assert.AreEqual(HealthStatus.Degraded, result.Status, $"'{name}': {result.Description}");
+            Assert.AreEqual(degradedWhenNotConfigured.Contains(name) ? HealthStatus.Degraded : HealthStatus.Healthy, result.Status, $"'{name}': {result.Description}");
             Assert.Contains("is not configured", result.Description!, $"'{name}' must say what is missing.");
             Assert.Contains(HealthCheckTags.NotConfigured, registration.Tags, $"/healthz must report '{name}' as not configured, not as failing.");
 
@@ -793,11 +863,13 @@ public partial class HealthCheckIntegrationTests
     }
 
     /// <summary>
-    /// <c>bitFabric</c> is Healthy only while bit Fabric's own client holds a grant, so a host that merely starts with its
-    /// name doesn't count. It runs directly, as the test server runs in development, where it isn't registered.
+    /// <c>bitFabric</c> says it is connected only while bit Fabric's own client holds a grant, so a host that merely starts
+    /// with its name doesn't count. It is Healthy either way: a broken connection is exactly when bit Fabric reads the public
+    /// /health, and it knows on its own that it isn't connected. It runs directly, as the test server runs in development,
+    /// where it isn't registered.
     /// </summary>
     [TestMethod]
-    public async Task BitFabricHealthCheck_Should_NeedAGrantOfBitFabricItself()
+    public async Task BitFabricHealthCheck_Should_SayConnectedOnlyForAGrantOfBitFabricItself_AndStayHealthy()
     {
         await using var server = new AppTestServer();
         await server.Build().Start(TestContext.CancellationToken);
@@ -829,7 +901,9 @@ public partial class HealthCheckIntegrationTests
         try
         {
             var lookAlike = await CheckBitFabric(server);
-            Assert.AreEqual(HealthStatus.Degraded, lookAlike.Status, lookAlike.Description);
+            Assert.AreEqual(HealthStatus.Healthy, lookAlike.Status, lookAlike.Description);
+            Assert.IsFalse((bool)lookAlike.Data[BitFabricHealthCheck.Connected], lookAlike.Description);
+            Assert.Contains("isn't connected", lookAlike.Description!);
 
             await using (var scope = server.ApiApp.Services.CreateAsyncScope())
             {
@@ -840,6 +914,7 @@ public partial class HealthCheckIntegrationTests
 
             var connected = await CheckBitFabric(server);
             Assert.AreEqual(HealthStatus.Healthy, connected.Status, connected.Description);
+            Assert.IsTrue((bool)connected.Data[BitFabricHealthCheck.Connected], connected.Description);
         }
         finally
         {
