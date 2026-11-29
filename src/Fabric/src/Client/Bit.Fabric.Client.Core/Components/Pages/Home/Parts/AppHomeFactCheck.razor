@@ -38,15 +38,12 @@
                 @Localizer[nameof(AppStrings.AppHomeFactCheckYourAIText)]
             </BitText>
             <div class="afc-prompt">
-                <pre class="afc-prompt-text" dir="auto">@Prompt</pre>
+                @* The prompt's own llms-full.txt address opens, in a new tab, the page that shows what the visitor's AI reads there *@
+                <pre class="afc-prompt-text" dir="auto">@if (FileAt(Prompt) is (var before, var file, var after)){<text>@before</text><BitLink Href="@CultureInfoManager.GetCurrentCultureUrl(PageUrls.LlmsFull)" Target="_blank" Underlined Class="afc-file">@file</BitLink><text>@after</text>}else{<text>@Prompt</text>}</pre>
                 <BitButton Size="BitSize.Small" IconName="@(isCopied ? BitIconName.CheckMark : BitIconName.Copy)" OnClick="WrapHandled(Copy)" Class="afc-copy">
                     @(isCopied ? Localizer[nameof(AppStrings.Copied)] : Localizer[nameof(AppStrings.Copy)])
                 </BitButton>
             </div>
-            @* What the AI reads, as a page the visitor reads too: a plain page the server renders, so a full load, not the router *@
-            <BitLink Href="@CultureInfoManager.GetCurrentCultureUrl(PageUrls.LlmsFull)" IconName="@BitIconName.ReadingMode" Class="afc-reads">
-                @Localizer[nameof(AppStrings.AppHomeFactCheckWhatAiReads)]
-            </BitLink>
         </div>
 
         <div class="afc-step afc-step-side">

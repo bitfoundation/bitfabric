@@ -114,8 +114,12 @@
     color: $bit-color-foreground-primary;
 }
 
+// The prompt's llms-full.txt address: a link in the prompt's own type, nothing more
+::deep .afc-file {
+    font: inherit;
+}
+
 ::deep .afc-copy,
-::deep .afc-chat,
-::deep .afc-reads {
+::deep .afc-chat {
     align-self: flex-start;
 }

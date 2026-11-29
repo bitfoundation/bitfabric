@@ -9874,10 +9874,10 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Wherever you and your AI put them; all of it is yours</value>
   </data>
   <data name="CompareEmptyStopPaying" xml:space="preserve">
-    <value>Nothing of your app pauses; only the building waits for your AI plan</value>
+    <value>Nothing of your app pauses; only the building waits for your AI plan, or goes on with a model on your own computer</value>
   </data>
   <data name="CompareEmptyStopPayingOurs" xml:space="preserve">
-    <value>Your app keeps running, as it would from an empty project. Monitoring stops, and a new feature or fix waits until you renew; building waits for your AI plan either way.</value>
+    <value>Your app keeps running, as it would from an empty project. Monitoring stops, and a new feature or fix waits until you renew; building waits for your AI plan either way, or goes on with a model on your own computer.</value>
   </data>
   <data name="CompareEmptyPlatforms" xml:space="preserve">
     <value>Each platform is another app for your AI to build and test</value>
@@ -12108,9 +12108,6 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     </data>
     <data name="AppHomeFactCheckAskAssistant" xml:space="preserve">
         <value>Ask our assistant</value>
-    </data>
-    <data name="AppHomeFactCheckWhatAiReads" xml:space="preserve">
-      <value>See what your AI reads</value>
     </data>
     <data name="LlmsFullPageTitle" xml:space="preserve">
       <value>What your AI reads about bit Fabric</value>

@@ -181,7 +181,7 @@ public partial class HomePageSeoTests
         Assert.Contains("href=\"/llms-full.txt\"", html, "It leads to the file itself.");
 
         var home = await client.GetStringAsync("/en-US/", TestContext.CancellationToken);
-        Assert.Contains($"/en-US{PageUrls.LlmsFull}\"", home, "The fact-check band leads to it.");
+        Assert.Contains($"/en-US{PageUrls.LlmsFull}\"", home, "The prompt's llms-full.txt address leads to it.");
         Assert.Contains($"{server.WebAppAddress.GetLeftPart(UriPartial.Authority)}{PageUrls.LlmsFull}.", home, "The prompt hands it to an AI that can't read the file.");
     }
 }

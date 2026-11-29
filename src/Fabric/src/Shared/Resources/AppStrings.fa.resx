@@ -9874,10 +9874,10 @@
     <value>هر جا که شما و AI‌تان بگذاریدشان؛ همه‌اش مال خودتان است</value>
   </data>
   <data name="CompareEmptyStopPaying" xml:space="preserve">
-    <value>چیزی از اپ شما متوقف نمی‌شود؛ فقط ساختن منتظر پلن AI شما می‌ماند</value>
+    <value>چیزی از اپ شما متوقف نمی‌شود؛ فقط ساختن منتظر پلن AI شما می‌ماند، یا با مدلی روی کامپیوتر خودتان ادامه پیدا می‌کند</value>
   </data>
   <data name="CompareEmptyStopPayingOurs" xml:space="preserve">
-    <value>اپ شما به کارش ادامه می‌دهد، همان‌طور که از یک پروژهٔ خالی. Monitoring متوقف می‌شود و feature یا fix تازه تا تمدید منتظر می‌ماند؛ ساختن هم در هر دو حالت منتظر پلن AI شماست.</value>
+    <value>اپ شما به کارش ادامه می‌دهد، همان‌طور که از یک پروژهٔ خالی. Monitoring متوقف می‌شود و feature یا fix تازه تا تمدید منتظر می‌ماند؛ ساختن هم در هر دو حالت منتظر پلن AI شماست، یا با مدلی روی کامپیوتر خودتان ادامه پیدا می‌کند.</value>
   </data>
   <data name="CompareEmptyPlatforms" xml:space="preserve">
     <value>هر پلتفرم اپ دیگری است که AI شما باید بسازد و تست کند</value>
@@ -12108,9 +12108,6 @@
     </data>
     <data name="AppHomeFactCheckAskAssistant" xml:space="preserve">
         <value>از دستیار ما بپرسید</value>
-    </data>
-    <data name="AppHomeFactCheckWhatAiReads" xml:space="preserve">
-      <value>ببینید AI شما چه می‌خواند</value>
     </data>
     <data name="LlmsFullPageTitle" xml:space="preserve">
       <value>آنچه AI شما دربارهٔ bit Fabric می‌خواند</value>

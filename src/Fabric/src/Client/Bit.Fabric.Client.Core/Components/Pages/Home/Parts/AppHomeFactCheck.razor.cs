@@ -5,7 +5,7 @@ namespace Bit.Fabric.Client.Core.Components.Pages.Home.Parts;
 /// <summary>
 /// The home page's fact-check band (bitfabric-internal/specs/home-page.md, "The AI evaluation"): a prompt the visitor copies
 /// into their own AI, which reads the whole site in llms-full.txt, or the same as a web page at /llms-full when it can't read
-/// the file, and which the visitor can read there too; and a button that opens bit Fabric's own assistant on the same
+/// the file, whose address in the prompt opens that page for a curious visitor, in a new tab; and a button that opens bit Fabric's own assistant on the same
 /// evaluation. A common kind of business, picked as an example, fills in both, always as a real project to customize and
 /// keep building on.
 /// </summary>
@@ -46,6 +46,15 @@ public partial class AppHomeFactCheck
             var blank = 0;
             return Blank().Replace(prompt, match => blank++ switch { 0 => example.Business, 1 => example.Needs, _ => match.Value });
         }
+    }
+
+    /// <summary>The prompt around its llms-full.txt address, which the band shows as a link; null when the prompt has none.</summary>
+    private (string Before, string File, string After)? FileAt(string prompt)
+    {
+        var file = $"{new Uri(NavigationManager.BaseUri).GetLeftPart(UriPartial.Authority)}/llms-full.txt";
+        var at = prompt.IndexOf(file, StringComparison.Ordinal);
+
+        return at < 0 ? null : (prompt[..at], file, prompt[(at + file.Length)..]);
     }
 
     private void Toggle() => isOpen = isOpen is false;
