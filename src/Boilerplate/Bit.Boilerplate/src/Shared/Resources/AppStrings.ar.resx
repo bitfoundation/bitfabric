@@ -558,10 +558,10 @@
     <value>الرئيسية</value>
   </data>
   <data name="HomePanelTitle" xml:space="preserve">
-    <value>بناء جميع تطبيقاتك</value>
+    <value>تطبيقك يبدأ متكاملًا</value>
   </data>
   <data name="HomePanelSubtitle" xml:space="preserve">
-    <value>باستخدام ما تعرفه وتحبه بالفعل</value>
+    <value>وهو ملكك من اليوم الأول</value>
   </data>
   <data name="LearnMore" xml:space="preserve">
     <value>تعرف على المزيد</value>
@@ -584,11 +584,14 @@
     <data name="WorksWithYourAIAgentMessage" xml:space="preserve">
     <value>يقرأ Claude Code وGitHub Copilot وCodex وCursor وغيرها تعليمات المشروع ومهاراته الخاصة.</value>
   </data>
-    <data name="BitCliMessage" xml:space="preserve">
-    <value>ينشئ المشروع، ويُعدّه على أي حاسوب، ويصنع مفاتيحه ويبقيه محدّثًا، من سطر الأوامر.</value>
-  </data>
+    <data name="YoursFromTheStart" xml:space="preserve">
+      <value>ملكك من البداية</value>
+    </data>
+    <data name="YoursFromTheStartMessage" xml:space="preserve">
+      <value>الشفرة وقاعدة البيانات والخادم ملكك من البداية، فلا شيء تحتاج إلى تصديره.</value>
+    </data>
   <data name="DescriptionMetaTagValue" xml:space="preserve">
-    <value>تم بناء الـ Boilerplate باستخدام ASP.NET Core، Identity، Web API، EF Core و Blazor</value>
+    <value>Boilerplate، على الويب وأندرويد وiOS وويندوز وmacOS، وكل شيء فيه يعمل بالفعل.</value>
   </data>
   <data name="NewPassword" xml:space="preserve">
     <value>كلمة المرور الجديدة</value>

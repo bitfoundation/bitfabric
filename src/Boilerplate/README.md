@@ -1,12 +1,14 @@
 
 # bit Boilerplate
 
-Source-available, full-stack, cross-platform, cloud-ready, and battle-tested project template for those who love C# & Blazor ❤️
+The project template every bit Fabric project starts from. Your AI builds your app on it, on your computer, full featured
+on web, Android, iOS, Windows and macOS, and the code, the database and the server are yours. Start at
+[bitfabric.co](https://bitfabric.co).
 
 ## Features
 
 ###  Modern Web Apps
-- **Public facing Web Apps** Pre-render enabled, Ultra-fast, SEO-Friendly Websites using Blazor WebAssembly! [Demo](https://bitplatform.dev)
+- **Public facing Web Apps** Pre-render enabled, Ultra-fast, SEO-Friendly Websites using Blazor WebAssembly! [Demo](https://sales.bitfabric.co)
 - **AdminPanels** Realtime Dashboard, DataGrid etc. [Demo](https://adminpanel.bitfabric.co)
 - **Offline-capable PWA** with client-side database and sync feature. [Demo](https://todo-offline.bitfabric.co/offline-todo)
 - **Blazor WebAssembly standalone** For Azure Static Pages, GitHub Pages, Cloudflare Pages etc. [Demo](https://adminpanel-standalone.bitfabric.co)
@@ -14,7 +16,7 @@ Source-available, full-stack, cross-platform, cloud-ready, and battle-tested pro
 ### Cross-Platform Native Apps
 Generate production-ready **Android**, **iOS**, **Windows**, and **macOS** applications from a single codebase using .NET MAUI Blazor Hybrid.
 
-[Demos on Google Play, Apple Store & Windows EXE](https://bitplatform.dev/demos#adminpanel)
+[Demos on Google Play, Apple Store & Windows EXE](https://bitfabric.co/features)
 
 ### Client-Side Offline Database
 Full **Entity Framework Core + SQLite** support on the client side with data synchronization across Web, Android, iOS, Windows, and macOS platforms.
@@ -56,7 +58,7 @@ Comprehensive **Data and Response caching**:
 All features can be **selectively chosen during project creation** to match your specific requirements!
 
 ## Demos
-Try it out on [Google Play, App Store, Web, and Windows](https://bitplatform.dev/demos).
+Try it out on [Google Play, App Store, Web, and Windows](https://bitfabric.co/features).
 
 ## Getting Started
 Create a project that's ready to run, on Windows, macOS or Linux, with the [bit CLI](https://www.nuget.org/packages/Bit.Cli):

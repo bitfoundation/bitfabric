@@ -2156,7 +2156,7 @@
     <value>{0} GB मेमोरी और {1} GB खाली जगह वाला Linux कंप्यूटर।</value>
   </data>
     <data name="NewProjectPlanSdk" xml:space="preserve">
-    <value>bit CLI और आपके ऐप को बनाने के लिए ज़रूरी मुफ़्त डेवलपर टूल (Microsoft का .NET) केवल आपके उपयोगकर्ता के लिए इंस्टॉल करता है।</value>
+    <value>bit CLI और Microsoft के मुफ़्त डेवलपर टूल, जिनसे आपका ऐप बनता है, केवल आपके उपयोगकर्ता के लिए इंस्टॉल करता है।</value>
   </data>
     <data name="NewProjectPlanTools" xml:space="preserve">
     <value>Node.js, Git और Claude Code के साथ VS Code इंस्टॉल करता है, और हर टूल केवल तभी इंस्टॉल करता है जब वह पहले से मौजूद न हो।</value>
@@ -2988,9 +2988,6 @@
   </data>
     <data name="AppHomeSeeItForYourself" xml:space="preserve">
     <value>खुद देखें</value>
-  </data>
-    <data name="AppHomeSeeItOnGitHub" xml:space="preserve">
-    <value>GitHub पर देखें</value>
   </data>
     <data name="AppHomeSeeTheLandingPages" xml:space="preserve">
     <value>लैंडिंग पेज देखें</value>

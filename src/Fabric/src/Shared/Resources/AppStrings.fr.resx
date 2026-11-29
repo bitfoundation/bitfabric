@@ -2156,7 +2156,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Un ordinateur Linux avec {0} Go de mémoire et {1} Go d’espace libre.</value>
   </data>
     <data name="NewProjectPlanSdk" xml:space="preserve">
-    <value>Installe bit CLI et les outils de développement gratuits avec lesquels votre application est conçue (.NET de Microsoft), uniquement pour votre compte utilisateur.</value>
+    <value>Installe bit CLI et les outils de développement gratuits de Microsoft avec lesquels votre application est conçue, uniquement pour votre compte utilisateur.</value>
   </data>
     <data name="NewProjectPlanTools" xml:space="preserve">
     <value>Installe Node.js, Git et VS Code avec Claude Code, uniquement si ces outils sont absents.</value>
@@ -2988,9 +2988,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   </data>
     <data name="AppHomeSeeItForYourself" xml:space="preserve">
     <value>Voyez par vous-même</value>
-  </data>
-    <data name="AppHomeSeeItOnGitHub" xml:space="preserve">
-    <value>Voir sur GitHub</value>
   </data>
     <data name="AppHomeSeeTheLandingPages" xml:space="preserve">
     <value>Voir les pages d'accueil</value>

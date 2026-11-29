@@ -2156,7 +2156,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Ein Linux-Computer mit {0} GB Arbeitsspeicher und {1} GB freiem Speicherplatz.</value>
   </data>
     <data name="NewProjectPlanSdk" xml:space="preserve">
-    <value>Installiert die bit-CLI und die kostenlosen Entwicklertools, mit denen deine App erstellt wird (Microsoft .NET), nur für deinen Benutzer.</value>
+    <value>Installiert die bit-CLI und die kostenlosen Entwicklertools von Microsoft, mit denen deine App erstellt wird, nur für deinen Benutzer.</value>
   </data>
     <data name="NewProjectPlanTools" xml:space="preserve">
     <value>Installiert Node.js, Git und VS Code mit Claude Code – jeweils nur, wenn es noch fehlt.</value>
@@ -2988,9 +2988,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   </data>
     <data name="AppHomeSeeItForYourself" xml:space="preserve">
     <value>Überzeugen Sie sich selbst</value>
-  </data>
-    <data name="AppHomeSeeItOnGitHub" xml:space="preserve">
-    <value>Auf GitHub ansehen</value>
   </data>
     <data name="AppHomeSeeTheLandingPages" xml:space="preserve">
     <value>Landingpages ansehen</value>

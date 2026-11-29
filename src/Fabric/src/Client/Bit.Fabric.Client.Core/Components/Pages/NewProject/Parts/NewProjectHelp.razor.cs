@@ -50,7 +50,7 @@ public partial class NewProjectHelp
             Localizer[nameof(AppStrings.NewProjectHelpGoalLead)],
             Localizer[nameof(AppStrings.NewProjectHelpGoalAdvice)],
             Localizer[nameof(AppStrings.NewProjectHelpGoalLater)],
-            [(Localizer[nameof(AppStrings.NewProjectDemoSamplePages)], "https://todo.bitplatform.dev/todo")],
+            [(Localizer[nameof(AppStrings.NewProjectDemoSamplePages)], "https://todo.bitfabric.co/todo")],
             [
                 (Localizer[nameof(AppStrings.NewProjectFaqTryToReal)], Localizer[nameof(AppStrings.NewProjectFaqTryToRealAnswer)]),
                 (Localizer[nameof(AppStrings.NewProjectFaqRealInstallsMore)], Localizer[nameof(AppStrings.NewProjectFaqRealInstallsMoreAnswer)]),
@@ -62,7 +62,7 @@ public partial class NewProjectHelp
             Localizer[nameof(AppStrings.NewProjectHelpStartLead)],
             Localizer[nameof(AppStrings.NewProjectHelpStartAdvice)],
             Localizer[nameof(AppStrings.NewProjectHelpStartLater)],
-            [(Localizer[nameof(AppStrings.NewProjectDemoAdminPanel)], "https://adminpanel.bitplatform.dev"), (Localizer[nameof(AppStrings.NewProjectDemoStore)], "https://sales.bitplatform.dev")],
+            [(Localizer[nameof(AppStrings.NewProjectDemoAdminPanel)], "https://adminpanel.bitfabric.co"), (Localizer[nameof(AppStrings.NewProjectDemoStore)], "https://sales.bitfabric.co")],
             [
                 (Localizer[nameof(AppStrings.NewProjectFaqAdminPanel)], Localizer[nameof(AppStrings.NewProjectFaqAdminPanelAnswer)]),
                 (Localizer[nameof(AppStrings.NewProjectFaqStore)], Localizer[nameof(AppStrings.NewProjectStartStoreText)]),
@@ -75,7 +75,7 @@ public partial class NewProjectHelp
             Localizer[nameof(AppStrings.NewProjectHelpCustomersLead)],
             Localizer[nameof(AppStrings.NewProjectHelpCustomersAdvice)],
             Localizer[nameof(AppStrings.NewProjectHelpCustomersLater)],
-            [(Localizer[nameof(AppStrings.NewProjectDemoTenants)], "https://adminpanel.bitplatform.dev")],
+            [(Localizer[nameof(AppStrings.NewProjectDemoTenants)], "https://adminpanel.bitfabric.co")],
             [
                 (Localizer[nameof(AppStrings.NewProjectFaqTryDemo)], Localizer[nameof(AppStrings.NewProjectFaqTryDemoAnswer)]),
                 (Localizer[nameof(AppStrings.NewProjectFaqDataApart)], Localizer[nameof(AppStrings.NewProjectFaqDataApartAnswer)]),
@@ -148,7 +148,7 @@ public partial class NewProjectHelp
             Localizer[nameof(AppStrings.NewProjectHelpOfflineLead)],
             Localizer[nameof(AppStrings.NewProjectHelpOfflineAdvice)],
             Localizer[nameof(AppStrings.NewProjectHelpOfflineLater)],
-            [(Localizer[nameof(AppStrings.NewProjectDemoOffline)], "https://todo-offline.bitplatform.cc")],
+            [(Localizer[nameof(AppStrings.NewProjectDemoOffline)], "https://todo-offline.bitfabric.co")],
             [
                 (Localizer[nameof(AppStrings.NewProjectFaqOfflineSync)], Localizer[nameof(AppStrings.NewProjectFaqOfflineSyncAnswer)]),
                 (Localizer[nameof(AppStrings.NewProjectFaqOfflineSize)], Localizer[nameof(AppStrings.NewProjectFaqOfflineSizeAnswer)]),

@@ -128,6 +128,10 @@ else
                     <BitAccordion Title="@showcase.Title" IconName="@BitIconName.Puzzle" HeadingLevel="@showcaseHeading" HiddenUntilFound Class="ah-showcase">
                         <div class="ah-showcase-body">
                             <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@showcase.Intro</BitText>
+                            @if (showcase.Adding is not null)
+                            {
+                                <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@showcase.Adding</BitText>
+                            }
                             <div class="ah-grid">
                                 @foreach (var feature in showcase.Features)
                                 {
@@ -318,7 +322,6 @@ else
                 </div>
             }
         </dl>
-        <BitLink Href="@AppHomeNumbers.GitHubUrl" Target="_blank" Class="ah-band-link">@Localizer[nameof(AppStrings.AppHomeSeeItOnGitHub)]</BitLink>
     </section>
 
     <section class="ah-band" aria-labelledby="ah-customers-title">

@@ -2156,7 +2156,7 @@
     <value>كمبيوتر Linux بذاكرة {0} غيغابايت ومساحة خالية قدرها {1} غيغابايت.</value>
   </data>
     <data name="NewProjectPlanSdk" xml:space="preserve">
-    <value>يثبّت bit CLI وأدوات التطوير المجانية التي يُبنى بها تطبيقك (‏.NET من Microsoft)، لمستخدمك وحده.</value>
+    <value>يثبّت bit CLI وأدوات التطوير المجانية من Microsoft التي يُبنى بها تطبيقك، لمستخدمك وحده.</value>
   </data>
     <data name="NewProjectPlanTools" xml:space="preserve">
     <value>يثبّت Node.js وGit وVS Code مع Claude Code، كلًّا منها فقط إذا لم يكن مثبتًا.</value>
@@ -2988,9 +2988,6 @@
   </data>
     <data name="AppHomeSeeItForYourself" xml:space="preserve">
     <value>شاهد بنفسك</value>
-  </data>
-    <data name="AppHomeSeeItOnGitHub" xml:space="preserve">
-    <value>شاهده على GitHub</value>
   </data>
     <data name="AppHomeSeeTheLandingPages" xml:space="preserve">
     <value>شاهد صفحات الهبوط</value>

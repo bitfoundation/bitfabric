@@ -558,10 +558,10 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Inicio</value>
   </data>
   <data name="HomePanelTitle" xml:space="preserve">
-    <value>Construye todas tus apps</value>
+    <value>Tu app empieza completa</value>
   </data>
   <data name="HomePanelSubtitle" xml:space="preserve">
-    <value>usando lo que ya conoces y amas</value>
+    <value>y es tuya desde el primer día</value>
   </data>
   <data name="LearnMore" xml:space="preserve">
     <value>Saber más</value>
@@ -584,11 +584,14 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <data name="WorksWithYourAIAgentMessage" xml:space="preserve">
     <value>Claude Code, GitHub Copilot, Codex, Cursor y otros leen las instrucciones y skills propias del proyecto.</value>
   </data>
-    <data name="BitCliMessage" xml:space="preserve">
-    <value>Crea el proyecto, lo prepara en cualquier equipo, genera sus claves y lo mantiene al día, desde la línea de comandos.</value>
-  </data>
+    <data name="YoursFromTheStart" xml:space="preserve">
+      <value>Tuyo desde el principio</value>
+    </data>
+    <data name="YoursFromTheStartMessage" xml:space="preserve">
+      <value>El código, la base de datos y el servidor son tuyos desde el principio, así que no hay nada que exportar.</value>
+    </data>
   <data name="DescriptionMetaTagValue" xml:space="preserve">
-    <value>El Boilerplate está construido con ASP.NET Core, Identity, Web API, EF Core y Blazor.</value>
+    <value>Boilerplate, en web, Android, iOS, Windows y macOS, con todo funcionando ya.</value>
   </data>
   <data name="NewPassword" xml:space="preserve">
     <value>Nueva contraseña</value>

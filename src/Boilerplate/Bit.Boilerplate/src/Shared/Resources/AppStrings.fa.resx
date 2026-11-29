@@ -555,16 +555,16 @@
     <value>هر چیزی که می‌بینید همین حالا کار می‌کند؛ روی وب، اندروید، iOS، ویندوز و مک. آن را از آنِ خود کنید و منتشر کنید.</value>
   </data>
     <data name="DescriptionMetaTagValue" xml:space="preserve">
-    <value>پروژه Boilerplate با ASP.NET Core, Identity, Web API, EF Core و Blazor ساخته شده</value>
+    <value>Boilerplate، روی وب، Android، iOS، Windows و macOS، که همه‌چیزش از همین حالا کار می‌کند.</value>
   </data>
     <data name="HomePageTitle" xml:space="preserve">
     <value>خانه</value>
   </data>
     <data name="HomePanelTitle" xml:space="preserve">
-    <value>تمام اپهای خود را بسازید</value>
+    <value>اپ شما با همهٔ امکانات شروع می‌شود</value>
   </data>
     <data name="HomePanelSubtitle" xml:space="preserve">
-    <value>با استفاده چیزی که میدانید و دوستش دارید</value>
+    <value>و از روز اول مال خودتان است</value>
   </data>
     <data name="LearnMore" xml:space="preserve">
     <value>بیشتر بدانید</value>
@@ -587,9 +587,12 @@
     <data name="WorksWithYourAIAgentMessage" xml:space="preserve">
     <value>Claude Code، GitHub Copilot، Codex، Cursor و دیگران دستورالعمل‌ها و Skillهای خود پروژه را می‌خوانند.</value>
   </data>
-    <data name="BitCliMessage" xml:space="preserve">
-    <value>پروژه را می‌سازد، روی هر کامپیوتری راه‌اندازی می‌کند، کلیدهایش را می‌سازد و به‌روز نگهش می‌دارد، از خط فرمان.</value>
-  </data>
+    <data name="YoursFromTheStart" xml:space="preserve">
+      <value>از همان اول مال شما</value>
+    </data>
+    <data name="YoursFromTheStartMessage" xml:space="preserve">
+      <value>کد، پایگاه داده و سرور از همان اول مال شماست؛ پس چیزی برای خروجی گرفتن نیست.</value>
+    </data>
     <data name="NewPassword" xml:space="preserve">
     <value>رمز عبور جدید</value>
   </data>

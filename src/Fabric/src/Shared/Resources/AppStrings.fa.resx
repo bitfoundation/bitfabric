@@ -2177,7 +2177,7 @@
     <value>یک کامپیوتر Linux با {0} گیگابایت حافظه و {1} گیگابایت فضای خالی.</value>
   </data>
     <data name="NewProjectPlanSdk" xml:space="preserve">
-    <value>bit CLI و ابزارهای رایگان Microsoft را که اپ‌تان با آن‌ها ساخته می‌شود نصب می‌کند، فقط برای کاربر شما. UI اپ شما در مرورگر اجرا می‌شود و در اپ‌ها داخل یک WebView، پس HTML، CSS و JavaScript آنجا کار می‌کنند و C# .NET هم: در مرورگر از راه WebAssembly و در اپ‌ها به‌صورت بومی. بیرون از مرورگر، کد اپ بومی اجرا می‌شود، پس کتابخانه‌های Java و Kotlin روی Android کار می‌کنند و کتابخانه‌های Swift و Objective-C روی iPhone، iPad و Mac.</value>
+    <value>bit CLI و ابزارهای رایگان Microsoft را که اپ‌تان با آن‌ها ساخته می‌شود نصب می‌کند، فقط برای کاربر شما.</value>
   </data>
     <data name="NewProjectPlanTools" xml:space="preserve">
     <value>Node.js، Git و VS Code را همراه Claude Code نصب می‌کند، هر کدام فقط اگر از قبل نباشد.</value>
@@ -3009,9 +3009,6 @@
   </data>
     <data name="AppHomeSeeItForYourself" xml:space="preserve">
     <value>خودتان ببینید</value>
-  </data>
-    <data name="AppHomeSeeItOnGitHub" xml:space="preserve">
-    <value>در GitHub ببینید</value>
   </data>
     <data name="AppHomeSeeTheLandingPages" xml:space="preserve">
     <value>Landing pageها را ببینید</value>
@@ -5697,6 +5694,9 @@
   </data>
   <data name="AppHomeShowcaseIntro" xml:space="preserve">
     <value>این‌ها یکی از دلایلی هستند که AI شما توکن کمتری مصرف می‌کند و هزینه‌تان پایین می‌آید: به‌جای نوشتن یک کامپوننت، کامپوننتی آماده و آزموده را به کار می‌برد.</value>
+  </data>
+  <data name="AppHomeShowcaseYourAIAddsThem" xml:space="preserve">
+    <value>هر کدام را باز کنید و امتحانش کنید. AI شما خودش آن‌ها را به پروژه‌تان اضافه می‌کند، و هر کدام از Theme پروژه‌تان پیروی می‌کند، پس درست مثل بقیهٔ اپ‌تان دیده می‌شود.</value>
   </data>
   <data name="AppHomeCompareTitle" xml:space="preserve">
     <value>کامل و خصوصی، هر دو با هم</value>

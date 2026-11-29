@@ -2156,7 +2156,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Un ordenador Linux con {0} GB de memoria y {1} GB de espacio libre.</value>
   </data>
     <data name="NewProjectPlanSdk" xml:space="preserve">
-    <value>Instala bit CLI y las herramientas de desarrollo gratuitas con las que se crea tu aplicación (.NET de Microsoft), solo para tu usuario.</value>
+    <value>Instala bit CLI y las herramientas de desarrollo gratuitas de Microsoft con las que se crea tu aplicación, solo para tu usuario.</value>
   </data>
     <data name="NewProjectPlanTools" xml:space="preserve">
     <value>Instala Node.js, Git y VS Code con Claude Code, cada uno únicamente si no está instalado.</value>
@@ -2988,9 +2988,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   </data>
     <data name="AppHomeSeeItForYourself" xml:space="preserve">
     <value>Compruébalo tú mismo</value>
-  </data>
-    <data name="AppHomeSeeItOnGitHub" xml:space="preserve">
-    <value>Ver en GitHub</value>
   </data>
     <data name="AppHomeSeeTheLandingPages" xml:space="preserve">
     <value>Ver las páginas de inicio</value>

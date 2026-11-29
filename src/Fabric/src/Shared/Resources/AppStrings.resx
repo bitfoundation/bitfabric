@@ -2177,7 +2177,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>A Linux computer with {0} GB of memory and {1} GB of free space.</value>
   </data>
     <data name="NewProjectPlanSdk" xml:space="preserve">
-    <value>Installs bit CLI and Microsoft's free developer tools your app is built with, for your user only. Your app's UI runs in the browser and, in its apps, in a WebView, so HTML, CSS and JavaScript work there, and so does C# .NET: through WebAssembly in the browser and natively in the apps. Outside the browser its code runs natively, so Java and Kotlin libraries work on Android, and Swift and Objective-C libraries on iPhone, iPad and Mac.</value>
+    <value>Installs bit CLI and Microsoft's free developer tools your app is built with, for your user only.</value>
   </data>
     <data name="NewProjectPlanTools" xml:space="preserve">
     <value>Installs Node.js, Git and VS Code with Claude Code, each only if it's missing.</value>
@@ -3009,9 +3009,6 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   </data>
     <data name="AppHomeSeeItForYourself" xml:space="preserve">
     <value>See it for yourself</value>
-  </data>
-    <data name="AppHomeSeeItOnGitHub" xml:space="preserve">
-    <value>See it on GitHub</value>
   </data>
     <data name="AppHomeSeeTheLandingPages" xml:space="preserve">
     <value>See the landing pages</value>
@@ -5697,6 +5694,9 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   </data>
   <data name="AppHomeShowcaseIntro" xml:space="preserve">
     <value>They are one of the reasons your AI uses fewer tokens and you pay less: it puts in a ready, tested component instead of writing one.</value>
+  </data>
+  <data name="AppHomeShowcaseYourAIAddsThem" xml:space="preserve">
+    <value>Open any of them to try it. Your AI adds them to your project for you, and each one follows your project's theme, so it looks like the rest of your app.</value>
   </data>
   <data name="AppHomeCompareTitle" xml:space="preserve">
     <value>Full featured and private, both at once</value>
