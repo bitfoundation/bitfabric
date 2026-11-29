@@ -2867,7 +2867,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Van jou om te houden</value>
   </data>
     <data name="NewProjectFilmYoursText" xml:space="preserve">
-    <value>De code is van jou, net als de server waarop die draait. Geen lock-in.</value>
+    <value>Geen vendor lock-in: host je app op elke server die je kiest, en de skills van je eigen project zetten hem daar veilig neer.</value>
   </data>
     <data name="NewProjectFilmPrompt" xml:space="preserve">
     <value>Bouw de afrekenpagina voor me</value>
@@ -7541,7 +7541,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Er is geen Exporteren-knop, want aan onze kant valt niets te exporteren.</value>
   </data>
     <data name="AppHomeDayOneTitle" xml:space="preserve">
-    <value>Compleet vanaf dag één, en elke regel is van jou</value>
+    <value>Compleet vanaf dag één. Host het overal</value>
   </data>
     <data name="AppHomeDayOneIntro" xml:space="preserve">
     <value>Je begint niet met een leeg project. Wat elke app nodig heeft, is gebouwd en getest vóór je eerste prompt, in je repository, waar je AI alles kan lezen en aanpassen.</value>

@@ -367,14 +367,18 @@ public partial class FeaturesPage
         Localizer[nameof(AppStrings.AppHomeIfAClientOfYoursWantsAnotherDatabase)]);
 
     /// <summary>
-    /// The libraries card's "More info": what the project already uses in several languages (Firebase's native Android SDK through
-    /// Xamarin.Firebase.Messaging, a binding library; NuGet and npm packages), and a library in each language the app can take:
-    /// a binding library for Java, Kotlin and Objective-C, Native Library Interop for Swift; the card doesn't name the how.
+    /// The libraries card's "More info": why the project takes each language, never .NET alone (bitfabric-internal/specs/product.md,
+    /// Decisions, 2026-11-29): the UI runs in the browser and in the apps' WebView, so HTML, CSS, JavaScript and C# .NET (through
+    /// WebAssembly in the browser) work there, and outside it the code runs natively, so Android's and Apple's own libraries work
+    /// too. Then what it already runs (its own JavaScript, app.js; Firebase's native Android library through
+    /// Xamarin.Firebase.Messaging, a binding library), and where each language's libraries come from: NuGet, npm, Maven through an
+    /// AndroidMavenLibrary item in a binding project, and for Objective-C and Swift a binding library or Native Library Interop, as
+    /// no package manager installs them straight.
     /// </summary>
     private AppHomeNote LibrariesDetails => new(
         Localizer[nameof(AppStrings.AppHomeAnyLibraryLead)],
         [
-            ("C#", Localizer[nameof(AppStrings.AppHomeAnyLibraryCSharp)]),
+            ("C# .NET", Localizer[nameof(AppStrings.AppHomeAnyLibraryCSharp)]),
             ("JavaScript", Localizer[nameof(AppStrings.AppHomeAnyLibraryJavaScript)]),
             ("Java, Kotlin", Localizer[nameof(AppStrings.AppHomeAnyLibraryJavaAndKotlin)]),
             ("Objective-C, Swift", Localizer[nameof(AppStrings.AppHomeAnyLibraryObjectiveC)])

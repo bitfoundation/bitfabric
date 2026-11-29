@@ -14,10 +14,11 @@ namespace Bit.Fabric.Tests.Features.Home;
 public partial class HomePageSeoTests
 {
     /// <summary>
-    /// What the page must never say (bitfabric-internal/.agents/product-marketing.md, Claims): the technology underneath, a
-    /// command line in the persona's face, a computer to buy, or that building takes months.
+    /// What the page must never say (bitfabric-internal/.agents/product-marketing.md, Claims): the technology underneath but
+    /// C# .NET beside the project's other languages (See AssertNoDotNetAlone), a command line in the persona's face, a computer
+    /// to buy, or that building takes months.
     /// </summary>
-    private static readonly string[] CliNeverSays = ["C#", "Blazor", "run a command", "laptop", "for months", "over months"];
+    private static readonly string[] CliNeverSays = ["Blazor", "run a command", "laptop", "for months", "over months"];
 
     [TestMethod]
     public async Task TheCliPage_Should_SayWhatBitCliDoesForYou_ThenEveryCommand_AndHowToInstallIt()
@@ -46,6 +47,7 @@ public partial class HomePageSeoTests
         {
             Assert.DoesNotContain(word, text, StringComparison.OrdinalIgnoreCase, $"The page says nothing of \"{word}\".");
         }
+        AssertNoDotNetAlone(text, "/cli");
 
         // Every command in the list is one of bit CLI's, and every command bit --help lists is in it
         var commands = BitCliCommands();
@@ -94,6 +96,7 @@ public partial class HomePageSeoTests
         {
             Assert.DoesNotContain(word, persian, StringComparison.OrdinalIgnoreCase, $"The Persian page says nothing of \"{word}\".");
         }
+        AssertNoDotNetAlone(persian, "/fa-IR/cli");
 
         // The ways to it: the home page's How it works and the trust page's Check it yourself
         foreach (var page in new[] { PageUrls.Home, PageUrls.Trust })
@@ -145,6 +148,7 @@ public partial class HomePageSeoTests
         {
             Assert.DoesNotContain(word, markdown, StringComparison.OrdinalIgnoreCase, $"The Markdown says nothing of \"{word}\".");
         }
+        AssertNoDotNetAlone(markdown, "/cli.md");
     }
 
     /// <summary>What /cli says, which /cli.md has to say too: what each command does for you, why your AI runs it, every command, the lines to paste, the checks and the questions.</summary>

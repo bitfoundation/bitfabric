@@ -2867,7 +2867,7 @@
     <value>ملكك لتحتفظ به</value>
   </data>
     <data name="NewProjectFilmYoursText" xml:space="preserve">
-    <value>الشفرة ملكك، وكذلك الخادم الذي ستعمل عليه. لا احتجاز لك لدى مزود واحد.</value>
+    <value>لا احتجاز لدى أي مزود: استضف تطبيقك على أي خادم تختاره، وتنشره مهارات مشروعك نفسه هناك بأمان.</value>
   </data>
     <data name="NewProjectFilmPrompt" xml:space="preserve">
     <value>أنشئ لي صفحة إتمام الشراء</value>
@@ -7541,7 +7541,7 @@
     <value>لا يوجد زر تصدير، لأنه لا شيء لدينا لتصديره.</value>
   </data>
     <data name="AppHomeDayOneTitle" xml:space="preserve">
-    <value>متكامل من اليوم الأول، وكل سطر فيه ملكك</value>
+    <value>متكامل من اليوم الأول. استضفه أينما شئت</value>
   </data>
     <data name="AppHomeDayOneIntro" xml:space="preserve">
     <value>لا تبدأ من مشروع فارغ. ما يحتاجه كل تطبيق مبنيّ ومُختبَر قبل أول طلب منك، في مستودعك، حيث يستطيع ذكاؤك الاصطناعي قراءته كله وتغييره.</value>

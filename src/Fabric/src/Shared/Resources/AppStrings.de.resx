@@ -2867,7 +2867,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Bleibt in Ihrem Besitz</value>
   </data>
     <data name="NewProjectFilmYoursText" xml:space="preserve">
-    <value>Der Code gehört Ihnen, ebenso wie der Server, auf dem er ausgeführt wird. Keine Abhängigkeit von einem Anbieter.</value>
+    <value>Keine Abhängigkeit von einem Anbieter: Hosten Sie Ihre App auf einem Server Ihrer Wahl, und die Skills Ihres eigenen Projekts stellen sie dort sicher bereit.</value>
   </data>
     <data name="NewProjectFilmPrompt" xml:space="preserve">
     <value>Erstelle mir die Kassenseite</value>
@@ -7541,7 +7541,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Es gibt keinen Export-Button, weil es bei uns nichts zu exportieren gibt.</value>
   </data>
     <data name="AppHomeDayOneTitle" xml:space="preserve">
-    <value>Voll ausgestattet ab dem ersten Tag, und jede Zeile gehört Ihnen</value>
+    <value>Voll ausgestattet ab dem ersten Tag. Hosten Sie es, wo Sie wollen</value>
   </data>
     <data name="AppHomeDayOneIntro" xml:space="preserve">
     <value>Sie starten nicht mit einem leeren Projekt. Was jede App braucht, ist vor Ihrem ersten Prompt gebaut und getestet, in Ihrem Repository, wo Ihre KI alles lesen und ändern kann.</value>

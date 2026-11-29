@@ -2072,7 +2072,7 @@
     <value>دوباره امتحان کنید</value>
   </data>
     <data name="NewProjectInstallerNotSigned" xml:space="preserve">
-    <value>نصب‌کنندهٔ یک‌خطی برای {0} هنوز امضا نشده، پس فعلاً دو مرحله دارد: ابزارهای رایگان برنامه‌نویسی Microsoft را از dot.net نصب کنید، بعد این دو خط را بچسبانید.</value>
+    <value>نصب‌کنندهٔ یک‌خطی برای {0} هنوز امضا نشده، پس فعلاً دو مرحله دارد: ابزارهای رایگان برنامه‌نویسی Microsoft را با دکمهٔ زیر نصب کنید، بعد این دو خط را بچسبانید.</value>
   </data>
     <data name="NewProjectGetDeveloperTools" xml:space="preserve">
     <value>دریافت ابزارهای برنامه‌نویسی</value>
@@ -2165,7 +2165,7 @@
     <value>یک کامپیوتر Linux با {0} گیگابایت حافظه و {1} گیگابایت فضای خالی.</value>
   </data>
     <data name="NewProjectPlanSdk" xml:space="preserve">
-    <value>bit CLI و ابزارهای رایگانی را که اپ‌تان با آن‌ها ساخته می‌شود (Microsoft .NET) نصب می‌کند، فقط برای کاربر شما.</value>
+    <value>bit CLI و ابزارهای رایگان Microsoft را که اپ‌تان با آن‌ها ساخته می‌شود نصب می‌کند، فقط برای کاربر شما. UI اپ شما در مرورگر اجرا می‌شود و در اپ‌ها داخل یک WebView، پس HTML، CSS و JavaScript آنجا کار می‌کنند و C# .NET هم: در مرورگر از راه WebAssembly و در اپ‌ها به‌صورت بومی. بیرون از مرورگر، کد اپ بومی اجرا می‌شود، پس کتابخانه‌های Java و Kotlin روی Android کار می‌کنند و کتابخانه‌های Swift و Objective-C روی iPhone، iPad و Mac.</value>
   </data>
     <data name="NewProjectPlanTools" xml:space="preserve">
     <value>Node.js، Git و VS Code را همراه Claude Code نصب می‌کند، هر کدام فقط اگر از قبل نباشد.</value>
@@ -2870,7 +2870,7 @@
     <value>برای همیشه مال شما</value>
   </data>
     <data name="NewProjectFilmYoursText" xml:space="preserve">
-    <value>کد مال شماست، سروری هم که رویش اجرا می‌شود. به هیچ سکویی وابسته نمی‌مانید.</value>
+    <value>بدون vendor lock-in: اپ‌تان را روی هر سروری که خودتان انتخاب کنید میزبانی کنید، و skillهای خود پروژه‌تان آن را با امنیت همان‌جا deploy می‌کنند.</value>
   </data>
     <data name="NewProjectFilmPrompt" xml:space="preserve">
     <value>صفحهٔ تکمیل خرید را برایم بساز</value>
@@ -5315,7 +5315,7 @@
     <value>داخلی</value>
   </data>
     <data name="NewProjectOptionFramework" xml:space="preserve">
-    <value>نسخه‌ی .NET</value>
+    <value>نسخهٔ C# .NET</value>
   </data>
     <data name="NewProjectOptionTheme" xml:space="preserve">
     <value>Design system</value>
@@ -5339,7 +5339,7 @@
     <value>آنچه پروژه علاوه بر قابلیت‌های شما با خودش دارد.</value>
   </data>
     <data name="NewProjectOptionFrameworkLead" xml:space="preserve">
-    <value>نسخه‌ای از .NET که پروژه روی آن ساخته می‌شود.</value>
+    <value>نسخه‌ای از C# .NET که پروژه روی آن ساخته می‌شود. UI اپ شما در مرورگر اجرا می‌شود و در اپ‌ها داخل یک WebView، پس HTML، CSS و JavaScript آنجا کار می‌کنند و C# .NET هم: در مرورگر از راه WebAssembly و در اپ‌ها به‌صورت بومی. بیرون از مرورگر، کد اپ بومی اجرا می‌شود، پس کتابخانه‌های Java و Kotlin روی Android کار می‌کنند و کتابخانه‌های Swift و Objective-C روی iPhone، iPad و Mac.</value>
   </data>
     <data name="NewProjectOptionThemeLead" xml:space="preserve">
     <value>ظاهری که دکمه‌ها، فیلدها و منوهای اپ شما با آن شروع می‌کنند. هر کدام حالت روشن و تیره دارد.</value>
@@ -8812,7 +8812,7 @@
     <value>یک نصب‌کنندهٔ کوتاه را از bitfabric.co اجرا می‌کند؛ اسکریپتی که هر کسی می‌تواند بخواند:</value>
   </data>
     <data name="NewProjectSafeForYourUser" xml:space="preserve">
-    <value>نصب‌کننده ⁨.NET⁩ مایکروسافت را از خود مایکروسافت و bit CLI را از nuget.org، در پوشهٔ کاربر شما و بدون دسترسی مدیر سیستم نصب می‌کند.</value>
+    <value>نصب‌کننده ابزارهای رایگان برنامه‌نویسی Microsoft را از خود Microsoft و bit CLI را از nuget.org، در پوشهٔ کاربر شما و بدون دسترسی مدیر سیستم نصب می‌کند.</value>
   </data>
     <data name="NewProjectSafeSigned" xml:space="preserve">
     <value>bit CLI، source-available است. GitHub Actions آن را از مخزن عمومی bitfoundation/bitfabric می‌سازد، با Azure Artifact Signing مایکروسافت (که پیش‌تر Trusted Signing نام داشت) امضا می‌کند و برای هر build یک attestation در GitHub ثبت می‌کند.</value>
@@ -8863,7 +8863,7 @@
     <value>دکمهٔ Export وجود ندارد، چون سمت ما چیزی برای خروجی گرفتن نیست.</value>
   </data>
     <data name="AppHomeDayOneTitle" xml:space="preserve">
-    <value>از روز اول با همهٔ امکانات، و تک‌تک خط‌هایش مال شما</value>
+    <value>از روز اول با همهٔ امکانات. هر جا بخواهید میزبانی‌اش کنید</value>
   </data>
     <data name="AppHomeDayOneIntro" xml:space="preserve">
     <value>از یک پروژهٔ خالی شروع نمی‌کنید. آنچه هر اپی لازم دارد پیش از اولین prompt شما ساخته و تست شده، در repository خودتان، جایی که AI شما می‌تواند همه‌اش را بخواند و تغییر دهد.</value>
@@ -8975,6 +8975,12 @@
   </data>
     <data name="AppHomeAnswerBuiltOn" xml:space="preserve">
     <value>روی bit platform، که در GitHub متن‌باز است: ⁦{0}⁩ ستاره، ⁦{1}⁩ مشارکت‌کننده و ⁦{2}⁩ دانلود. پروژهٔ شما با دستورالعمل‌ها و skillهایی برای همهٔ agentهای اصلی AI می‌آید.</value>
+  </data>
+    <data name="AppHomeQuestionOpenSource" xml:space="preserve">
+    <value>bit Fabric متن‌باز است؟</value>
+  </data>
+    <data name="AppHomeAnswerOpenSource" xml:space="preserve">
+    <value>Open Source برای ما مهم است. بیش از ۸۵٪ کد ما، یعنی کتابخانه‌های bit platform که اپ شما روی آن‌ها ساخته می‌شود، با مجوز MIT متن‌باز است و همیشه می‌ماند. بقیه، یعنی خود bit Fabric، روی GitHub به‌صورت source available در دسترس است و هر نسخه‌اش دو سال بعد از انتشار با مجوز MIT متن‌باز می‌شود. کدی که خودتان و AIتان می‌نویسید در هر حال مال خودتان است.</value>
   </data>
     <data name="AppHomeQuestionMac" xml:space="preserve">
     <value>برای iOS به Mac نیاز دارم؟</value>
@@ -9565,7 +9571,7 @@
     <value>باز هم می‌توانم هر چیزی را تغییر دهم؟</value>
   </data>
   <data name="CompareAnswerChangeAnything" xml:space="preserve">
-    <value>بله. تک‌تک خطوط مال خودتان است، در repository خودتان، و AI شما هر بخشی از آن را همان‌طور تغییر می‌دهد که روی یک پروژهٔ خالی می‌داد.</value>
+    <value>بله. همه‌اش در repository خودتان است، و AI شما هر بخشی از آن را همان‌طور تغییر می‌دهد که روی یک پروژهٔ خالی می‌داد. هیچ چیز آن را به ما یا به یک میزبان خاص گره نمی‌زند.</value>
   </data>
   <data name="CompareQuestionTokens" xml:space="preserve">
     <value>آیا از یک پروژهٔ خالی token بیشتری مصرف نمی‌کند؟</value>
@@ -10990,7 +10996,7 @@
     <value>اگر پرداخت را متوقف کنم، چه بر سر اپم می‌آید؟</value>
   </data>
   <data name="PricingAnswerStop" xml:space="preserve">
-    <value>بدون هیچ تغییری روی سرور شما و در app storeها به کارش ادامه می‌دهد. هر وقت خواستید دوباره رویش بسازید، لایسنس را تمدید کنید.</value>
+    <value>کدی که خودتان و AIتان می‌نویسید مال خودتان است، و اپ‌تان بدون لایسنس هم روی Production و در app storeها به کارش ادامه می‌دهد. اما اضافه کردن امکان تازه، رفع باگ یا انتشار نسخهٔ جدید اپ‌تان لایسنس می‌خواهد. این پول خرج بهتر شدن کتابخانه‌هایی می‌شود که project template روی آن‌ها ساخته شده، و نسخه‌های تازهٔ template، که بهبودهای امنیتی، performance و امکانات تازه‌اش را پروژهٔ شما هم می‌تواند خودکار بگیرد. Monitoring و اسکن‌ها با پلن می‌آیند.</value>
   </data>
   <data name="PricingQuestionMore" xml:space="preserve">
     <value>اگر SMS یا telemetry بیشتری لازم داشته باشم؟</value>
@@ -11452,10 +11458,10 @@
     <value>آن را در یک terminal بچسبانید. همان‌ها را برای کاربر شما، بدون sudo، نصب می‌کند.</value>
   </data>
   <data name="CliInstallSdk" xml:space="preserve">
-    <value>وقتی ⁦.NET SDK⁩ از قبل نصب است</value>
+    <value>وقتی ابزارهای برنامه‌نویسی Microsoft از قبل نصب است</value>
   </data>
   <data name="CliInstallSdkText" xml:space="preserve">
-    <value>نسخهٔ ۱۰ یا بالاتر. bit CLI از nuget.org به‌عنوان ابزاری برای کاربر شما نصب می‌شود.</value>
+    <value>نسخهٔ ۱۰ یا بالاتر از SDK مربوط به C# .NET. bit CLI از nuget.org به‌عنوان ابزاری برای کاربر شما نصب می‌شود. UI اپ شما در مرورگر اجرا می‌شود و در اپ‌ها داخل یک WebView، پس HTML، CSS و JavaScript آنجا کار می‌کنند و C# .NET هم: در مرورگر از راه WebAssembly و در اپ‌ها به‌صورت بومی. بیرون از مرورگر، کد اپ بومی اجرا می‌شود، پس کتابخانه‌های Java و Kotlin روی Android کار می‌کنند و کتابخانه‌های Swift و Objective-C روی iPhone، iPad و Mac.</value>
   </data>
   <data name="CliInstallThen" xml:space="preserve">
     <value>بعد یک terminal تازه باز کنید: {0} همهٔ فرمان‌ها را فهرست می‌کند.</value>
@@ -12233,18 +12239,18 @@
         <value>نه فقط مال ما: AI شما هر کتابخانهٔ به‌دردبخوری را می‌آورد، در وب، روی سرور و در همهٔ اپ‌ها.</value>
     </data>
     <data name="AppHomeAnyLibraryLead" xml:space="preserve">
-        <value>پروژهٔ شما همین حالا از کتابخانه‌هایی به چند زبان استفاده می‌کند، مثل SDK بومی خود Firebase برای اعلان‌های Push، و هر کتابخانهٔ دیگری را هم می‌پذیرد:</value>
+        <value>UI اپ شما در مرورگر اجرا می‌شود و در اپ‌ها داخل یک WebView، پس HTML، CSS و JavaScript آنجا کار می‌کنند و C# .NET هم: در مرورگر از راه WebAssembly و در اپ‌ها به‌صورت بومی. بیرون از مرورگر، کد اپ بومی اجرا می‌شود، پس کتابخانه‌های Java و Kotlin روی Android کار می‌کنند و کتابخانه‌های Swift و Objective-C روی iPhone، iPad و Mac. همین حالا هم JavaScript خودش را در مرورگر و WebView اجرا می‌کند، و کتابخانهٔ بومی خود Firebase را برای اعلان‌های Push در Android. هر کتابخانهٔ دیگری را هم می‌پذیرد:</value>
     </data>
     <data name="AppHomeAnyLibraryCSharp" xml:space="preserve">
-        <value>هر package از NuGet</value>
+        <value>هر package، مستقیم از NuGet</value>
     </data>
     <data name="AppHomeAnyLibraryJavaScript" xml:space="preserve">
-        <value>هر package از npm</value>
+        <value>هر package، مستقیم از npm</value>
     </data>
     <data name="AppHomeAnyLibraryJavaAndKotlin" xml:space="preserve">
-        <value>کتابخانه‌های Android</value>
+        <value>کتابخانه‌های Android، مستقیم از Maven</value>
     </data>
     <data name="AppHomeAnyLibraryObjectiveC" xml:space="preserve">
-        <value>کتابخانه‌های iPhone، iPad و Mac</value>
+        <value>کتابخانه‌های iPhone، iPad و Mac، با یک binding که AI شما می‌نویسد</value>
     </data>
 </root>

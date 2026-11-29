@@ -2867,7 +2867,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Tuyo para siempre</value>
   </data>
     <data name="NewProjectFilmYoursText" xml:space="preserve">
-    <value>El código es tuyo, y también lo es el servidor en el que se ejecutará. Sin dependencia de un proveedor.</value>
+    <value>Sin dependencia de un proveedor: aloja tu app en el servidor que elijas, y las skills de tu propio proyecto la despliegan allí de forma segura.</value>
   </data>
     <data name="NewProjectFilmPrompt" xml:space="preserve">
     <value>Créame la página de pago</value>
@@ -7541,7 +7541,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>No hay botón de Exportar, porque de nuestro lado no hay nada que exportar.</value>
   </data>
     <data name="AppHomeDayOneTitle" xml:space="preserve">
-    <value>Completo desde el primer día, y cada línea es tuya</value>
+    <value>Completo desde el primer día. Alójalo donde quieras</value>
   </data>
     <data name="AppHomeDayOneIntro" xml:space="preserve">
     <value>No empiezas con un proyecto vacío. Lo que toda app necesita está construido y probado antes de tu primera indicación, en tu repositorio, donde tu IA puede leerlo y cambiarlo todo.</value>

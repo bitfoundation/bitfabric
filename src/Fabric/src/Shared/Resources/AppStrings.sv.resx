@@ -2867,7 +2867,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Din att behålla</value>
   </data>
     <data name="NewProjectFilmYoursText" xml:space="preserve">
-    <value>Koden är din, och det är även servern den körs på. Ingen inlåsning.</value>
+    <value>Ingen inlåsning: hosta din app på vilken server du vill, och ditt eget projekts skills driftsätter den där på ett säkert sätt.</value>
   </data>
     <data name="NewProjectFilmPrompt" xml:space="preserve">
     <value>Bygg kassasidan åt mig</value>
@@ -7541,7 +7541,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Det finns ingen Exportera-knapp, eftersom det inte finns något hos oss att exportera.</value>
   </data>
     <data name="AppHomeDayOneTitle" xml:space="preserve">
-    <value>Komplett från dag ett, och varje rad är din</value>
+    <value>Komplett från dag ett. Hosta den var som helst</value>
   </data>
     <data name="AppHomeDayOneIntro" xml:space="preserve">
     <value>Du börjar inte med ett tomt projekt. Det varje app behöver är byggt och testat före din första prompt, i ditt repository, där din AI kan läsa och ändra allt.</value>
