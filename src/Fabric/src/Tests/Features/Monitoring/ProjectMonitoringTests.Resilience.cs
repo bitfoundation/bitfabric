@@ -3,6 +3,7 @@ using Bit.Fabric.Server.Api.Features.Monitoring.Services;
 using Bit.Fabric.Shared.Features.Diagnostic;
 using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
+using Bunit;
 
 namespace Bit.Fabric.Tests.Features.Monitoring;
 
@@ -221,6 +222,57 @@ public partial class ProjectMonitoringTests
 
         await ProbeAt(server, project.Id, start.AddMinutes(61));
         Assert.AreEqual(ProjectConnectionStatus.Connected, (await CardOf(projects)).ConnectionStatus, "An outage says nothing of the approval.");
+    }
+
+    /// <summary>
+    /// bit Fabric's Test watching its own Production, 2026-11-29: its approval could no longer be read, and since the home page
+    /// and public /health still said Healthy, the environment's pill under the project's name showed the same plain green dot
+    /// as a connected one. Here the app takes its approval back while it keeps working, then the team disconnects it, and the
+    /// project's page, rendered against the server as the team's member sees it, says so on the pill each time.
+    /// </summary>
+    [TestMethod]
+    public async Task AnEnvironmentWhoseApprovalBroke_Should_SayOnItsPillThatItNeedsReconnecting_ThoughItsHealthSaysItWorks()
+    {
+        var customerApp = new FakeCustomerApp();
+        await using var server = await StartServer(customerApp);
+        await using var client = await SignInWithATeamOfTheirOwn(server);
+        var monitorings = client.GetController<IMonitoringsController>();
+        var project = await Connect(monitorings, customerApp, "customer.example");
+        var start = DateTimeOffset.UtcNow.AddMinutes(1);
+
+        await ProbeAt(server, project.Id, start);
+
+        // The page signs in as the team's member: the app's own clients of the api read the tokens its storage keeps.
+        await using var ctx = server.CreateBunitContext();
+        var storage = ctx.Services.GetRequiredService<IStorageService>();
+        foreach (var key in new[] { "access_token", "refresh_token" })
+        {
+            await storage.SetItem(key, await client.Services.GetRequiredService<IStorageService>().GetItem(key));
+        }
+
+        var cut = ctx.Render<Bit.Fabric.Client.Core.Components.Pages.Monitoring.ProjectPage>(parameters => parameters.Add(p => p.ProjectId, project.ProjectId));
+
+        cut.WaitForAssertion(() => Assert.AreEqual("tone-ok", ProjectEnvironmentsTests.ToneOf(cut.Find("nav.environments .environment"))));
+        Assert.IsNull(ProjectEnvironmentsTests.ConnectionOf(cut.Find("nav.environments .environment")), "Connected: nothing to say of it.");
+
+        // The app takes its approval back, as when its data is reset: its home page and public /health still say Healthy.
+        customerApp.Revoke();
+        await ProbeAt(server, project.Id, start.AddMinutes(1));
+
+        var card = await CardOf(monitorings);
+        Assert.AreEqual(ProjectConnectionStatus.ReconnectNeeded, card.ConnectionStatus);
+        Assert.AreEqual(ProjectHealth.Operational, card.Health, "A broken approval doesn't make it Degraded.");
+
+        cut.FindAll(".head-actions button").Single(button => button.TextContent.Contains("Refresh")).Click();
+        cut.WaitForAssertion(() => Assert.AreEqual("Needs reconnecting", ProjectEnvironmentsTests.ConnectionOf(cut.Find("nav.environments .environment")),
+            "Unlike a connected one, its pill says it needs reconnecting."));
+        Assert.AreEqual("tone-ok", ProjectEnvironmentsTests.ToneOf(cut.Find("nav.environments .environment")), "Its health still shows.");
+
+        await monitorings.Disconnect(project.Id, TestContext.CancellationToken);
+
+        cut.FindAll(".head-actions button").Single(button => button.TextContent.Contains("Refresh")).Click();
+        cut.WaitForAssertion(() => Assert.AreEqual("Disconnected", ProjectEnvironmentsTests.ConnectionOf(cut.Find("nav.environments .environment"))));
+        Assert.AreEqual("tone-nodata", ProjectEnvironmentsTests.ToneOf(cut.Find("nav.environments .environment")), "Nothing checks it anymore.");
     }
 
     [TestMethod]

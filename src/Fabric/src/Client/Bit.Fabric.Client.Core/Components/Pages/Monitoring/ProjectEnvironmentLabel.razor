@@ -1,0 +1,13 @@
+@inherits AppComponentBase
+
+@* An environment as a pill shows it, under the project's name, in the "Switch project" menu and on the project's card alike:
+   its health as a dot, its name, and a plug when bit Fabric can't read its report, since its health alone looks the same
+   either way (bitfabric-internal/specs/monitoring.md, Each environment's pill says when it needs reconnecting). *@
+<span class="environment-label">
+    <span class="@($"environment-dot {HealthTone}")" aria-hidden="true"></span>
+    <span class="environment-name">@Environment.Environment</span>
+    @if (ConnectionText is { } connection)
+    {
+        <BitIcon IconName="@BitIconName.PlugDisconnected" Size="BitSize.Small" Title="@connection" Color="@ConnectionColor" Style="@ConnectionStyle" Class="connection-mark" />
+    }
+</span>

@@ -324,6 +324,7 @@ public static class WorkbenchPageCatalog
                     new("brightcart", "Down, nobody on it yet"),
                     new("ledgerline", "In maintenance"),
                     new("crewboard", "Needs reconnecting"),
+                    new("brightcart-test", "Its Test needs reconnecting, its health still read"),
                     new("parcelpoint", "Just connected"),
                     new("inkpad", "Cache warning, parts not configured"),
                     new("stockroom", "Disconnected")
