@@ -12086,7 +12086,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
         <value>Fact-check us in under a minute</value>
     </data>
     <data name="AppHomeFactCheckLead" xml:space="preserve">
-        <value>Don't take our word for it. Let the AI you already use and trust every day give you a first verdict: it checks our claims against the articles they cite and the source code, and tells you whether bit Fabric fits your business.</value>
+        <value>Don't take our word for it. Let the AI you already use and trust every day give you a first verdict: it checks our claims against the source code, and tells you which way to build your app fits your business: a hosted AI builder, bit Fabric, or a project it starts from scratch.</value>
     </data>
     <data name="AppHomeFactCheckShowHow" xml:space="preserve">
         <value>Show me how</value>
@@ -12127,7 +12127,7 @@ In under 250 words: what holds and what doesn't for each of the three, and your 
         <value>Start from a common business, or fill in your own:</value>
     </data>
     <data name="AppHomeFactCheckExampleChatPrompt" xml:space="preserve">
-        <value>Is bit Fabric worth starting with for my business? My business: {0} What my app must do: {1} Fact-check it for me.</value>
+        <value>Which is the best way to build my business's app: a hosted AI builder, bit Fabric, or a project my own AI starts from scratch? My business: {0} What my app must do: {1} Fact-check it for me.</value>
     </data>
     <data name="AppHomeFactCheckStore" xml:space="preserve">
         <value>Online store</value>

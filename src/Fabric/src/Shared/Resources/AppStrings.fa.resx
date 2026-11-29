@@ -12086,7 +12086,7 @@
         <value>ادعاهای ما را در کمتر از یک دقیقه بسنجید</value>
     </data>
     <data name="AppHomeFactCheckLead" xml:space="preserve">
-        <value>حرف ما را باور نکنید. بگذارید AI ای که هر روز از آن استفاده می‌کنید و به آن اعتماد دارید، یک قضاوت اولیه بکند: ادعاهای ما را با مقاله‌هایی که به آن‌ها استناد می‌کنند و سورس کد می‌سنجد و می‌گوید bit Fabric به کار کسب‌وکار شما می‌آید یا نه.</value>
+        <value>حرف ما را باور نکنید. بگذارید AI ای که هر روز از آن استفاده می‌کنید و به آن اعتماد دارید، یک قضاوت اولیه بکند: ادعاهای ما را با سورس کد می‌سنجد و می‌گوید کدام راه ساختن اپ به کار کسب‌وکار شما می‌آید: یک hosted AI builder، bit Fabric، یا پروژه‌ای که خودش از صفر شروع می‌کند.</value>
     </data>
     <data name="AppHomeFactCheckShowHow" xml:space="preserve">
         <value>نشانم بده چطور</value>
@@ -12127,7 +12127,7 @@
         <value>از یک کسب‌وکار رایج شروع کنید، یا کسب‌وکار خودتان را بنویسید:</value>
     </data>
     <data name="AppHomeFactCheckExampleChatPrompt" xml:space="preserve">
-        <value>آیا شروع با bit Fabric برای کسب‌وکار من ارزش دارد؟ کسب‌وکار من: {0} اپ من باید: {1} برایم راستی‌آزمایی‌اش کن.</value>
+        <value>بهترین راه ساختن اپ کسب‌وکار من کدام است: یک hosted AI builder، bit Fabric، یا پروژه‌ای که AI خودم از صفر شروعش می‌کند؟ کسب‌وکار من: {0} اپ من باید: {1} برایم راستی‌آزمایی‌اش کن.</value>
     </data>
     <data name="AppHomeFactCheckStore" xml:space="preserve">
         <value>فروشگاه آنلاین</value>
