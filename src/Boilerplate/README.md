@@ -60,14 +60,4 @@ All features can be **selectively chosen during project creation** to match your
 ## Demos
 Try it out on [Google Play, App Store, Web, and Windows](https://bitfabric.co/features).
 
-## Getting Started
-Create a project that's ready to run, on Windows, macOS or Linux, with the [bit CLI](https://www.nuget.org/packages/Bit.Cli):
-
-```bash
-dotnet tool install --global Bit.Cli --version 11.0.0-pre-25
-bit new MyApp
-```
-
-Pick the options on the [create project page](https://bitfabric.co/new), which builds the command. `bit new` installs what the project needs and leaves it built, with git, its first migration and your IDE open.
-
 Learn more at [bitfabric.co](https://bitfabric.co), and in the 30-part documentation in every project's `.docs` folder.
