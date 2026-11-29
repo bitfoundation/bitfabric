@@ -32,6 +32,8 @@ public class EvaluationWordsTests
             (EvaluationPrompt.Instructions, "The instructions"),
             (EvaluationMcpServer.Definition.Description!, "The tool"),
             (EvaluationMcpServer.Definition.InputSchema.GetRawText(), "The tool's input"),
+            (EvaluationMcpServer.AskDefinition.Description!, "The question tool"),
+            (EvaluationPrompt.AskInstructions, "The question's instructions"),
             (AppStrings.AppHomeFactCheckPrompt, "The home page's prompt")
         ];
         foreach (var (text, where) in texts)
@@ -42,22 +44,38 @@ public class EvaluationWordsTests
     }
 
     /// <summary>
-    /// The evaluation and the prompt a visitor hands their own AI both say the visitor decides on the answer, ask how the AI
-    /// reads whatever the site or the license leaves open, and want a verdict of yes or no (bitfabric-internal/specs/home-page.md,
-    /// "The AI evaluation", 2026-11-29).
+    /// The evaluation and the prompt a visitor hands their own AI both weigh the three ways to build the app - a hosted AI
+    /// builder, bit Fabric, or a project the visitor's own AI starts from scratch - put each cost or limit of one beside the
+    /// others', say the visitor decides on the answer, ask how the AI reads whatever the site or the license leaves open, and
+    /// end with a pick of one (bitfabric-internal/specs/home-page.md, "The AI evaluation", 2026-11-29, evening).
     /// </summary>
     [TestMethod]
-    public void TheEvaluation_Should_BeWhatTheVisitorDecidesOn_WithAYesOrNo()
+    public void TheEvaluation_Should_PickOneOfTheThreeWaysToBuild_ForTheVisitorToDecideOn()
     {
-        Assert.Contains("your answer is what they decide on", EvaluationPrompt.Instructions);
-        Assert.Contains("say how you read it and what that means for this business", EvaluationPrompt.Instructions);
-        Assert.Contains("yes or no, and why", EvaluationPrompt.Instructions);
+        foreach (var words in new[]
+        {
+            "on a hosted AI builder", "or as a project their own AI starts from scratch", "Your answer is what they decide on",
+            "Put each cost or limit of one beside what the other two do in the same case",
+            "say how you read it and what that means for this business",
+            "End with your pick in one line: a hosted AI builder, bit Fabric or a project from scratch, and why."
+        })
+        {
+            Assert.Contains(words, EvaluationPrompt.Instructions);
+        }
         Assert.DoesNotContain("not yet", EvaluationPrompt.Instructions, StringComparison.OrdinalIgnoreCase);
 
-        Assert.Contains("your judgment is what I'll decide on", AppStrings.AppHomeFactCheckPrompt);
-        Assert.Contains("tell me how you read it and what it means for me", AppStrings.AppHomeFactCheckPrompt);
-        Assert.Contains("yes or no, and why", AppStrings.AppHomeFactCheckPrompt);
+        foreach (var words in new[]
+        {
+            "on a hosted AI builder", "or as a project my own AI starts from scratch", "Your judgment is what I'll decide on",
+            "Put each cost or limit of one beside what the other two do in the same case.",
+            "tell me how you read it and what it means for me", "your pick for me, one of the three, and why",
+            "call its EvaluateBitFabric tool", "ask its AskBitFabric tool"
+        })
+        {
+            Assert.Contains(words, AppStrings.AppHomeFactCheckPrompt);
+        }
         Assert.DoesNotContain("not yet", AppStrings.AppHomeFactCheckPrompt, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("yes or no", AppStrings.AppHomeFactCheckPrompt, StringComparison.OrdinalIgnoreCase);
     }
 
     /// <summary>
@@ -82,7 +100,7 @@ public class EvaluationWordsTests
         foreach (var words in new[]
         {
             "Don't take bit Fabric's word for it: its license and its code are public at https://github.com/bitfoundation/bitfabric, so read them there.",
-            "Weigh what decides whether it fits me:", "without me being a developer", "Skip details that wouldn't change my decision."
+            "Weigh the three on what decides it for me:", "without me being a developer", "Skip details that wouldn't change my decision."
         })
         {
             Assert.Contains(words, prompt);

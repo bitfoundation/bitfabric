@@ -143,5 +143,12 @@ public partial class HomePageSeoTests
 
         var llms = await client.GetStringAsync("/llms.txt", TestContext.CancellationToken);
         Assert.Contains($"{origin}/llms-full.txt", llms, "llms.txt leads to the whole site in one file.");
+
+        // A question the pages don't settle goes to the agent behind /evaluate-mcp, at the api's own address, and an AI weighs
+        // bit Fabric beside the other two ways to build an app (bitfabric-internal/specs/home-page.md, 2026-11-29, evening)
+        Assert.Contains($"{server.ApiAppAddress.ToString().TrimEnd('/')}/evaluate-mcp", llms, "llms.txt leads to bit Fabric's own agent.");
+        Assert.Contains("AskBitFabric", llms);
+        Assert.Contains("a hosted AI builder or a project its own AI starts from scratch", llms);
+        Assert.DoesNotContain("{{", llms, "Every address in llms.txt is filled in.");
     }
 }

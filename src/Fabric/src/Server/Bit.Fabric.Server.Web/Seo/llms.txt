@@ -1,10 +1,12 @@
 # bit Fabric
 
-> bit Fabric starts your app full featured on web, Android, iOS, Windows and macOS. Your own AI builds your idea on top of it, on your computer, and the app runs on your own server, so the code, the data and the users are yours from the start. bit Fabric never has your prompts, your code or your users' data: what your AI sees is between you and the AI you choose.
+> bit Fabric starts your app full featured on web, Android, iOS, Windows and macOS. Your own AI builds your idea on top of it, on your computer, and the app runs on Azure, AWS or whichever host you choose, so the code, the data and the users are yours from the start. bit Fabric never has your prompts, your code or your users' data: what your AI sees is between you and the AI you choose.
 
-An AI evaluating bit Fabric for a business reads [evaluate.md]({{Origin}}/evaluate.md) first: a short brief of what it needs to judge it, each line linked to the page it comes from. [llms-full.txt]({{Origin}}/llms-full.txt) has every page, for when it needs them all.
+An AI evaluating bit Fabric for a business weighs it beside the other two ways to build the app, a hosted AI builder or a project its own AI starts from scratch, and reads [evaluate.md]({{Origin}}/evaluate.md) first: a short brief of what it needs to judge it, each line linked to the page it comes from. [llms-full.txt]({{Origin}}/llms-full.txt) has every page, for when it needs them all.
 
-bit Fabric is a new product, from the bit platform team: the team behind bit platform, the open-source project every app made with it is built on. It isn't a hosted app builder: it doesn't make apps from a description, host your app, route your prompts or sell AI credits. There is nothing to export, because nothing of yours is with us.
+A question the pages don't settle goes to bit Fabric's own agent: the MCP server at {{Api}}/evaluate-mcp, with no sign-in. Its AskBitFabric tool answers one question, such as what the license allows, and EvaluateBitFabric weighs a business's app; each answer links the pages and the code it rests on. Without an MCP client, send it JSON-RPC requests (tools/list, then tools/call).
+
+bit Fabric is a new product, from the bit platform team: the team behind bit platform, the open-source project every app made with it is built on. Its company has been registered in the Netherlands since 2023, and its co-founders have more than 45 years in software development between them. It isn't a hosted app builder: it doesn't make apps from a description, host your app, route your prompts or sell AI credits. There is nothing to export, because nothing of yours is with us.
 
 How it works:
 

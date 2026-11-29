@@ -9,10 +9,11 @@ using ModelContextProtocol.Protocol;
 namespace Bit.Fabric.Server.Api.Features.Evaluation;
 
 /// <summary>
-/// /evaluate-mcp (bitfabric-internal/specs/home-page.md, "The AI evaluation"): one tool, open to any AI with no sign-in for
-/// now, that hands the visitor's business and needs to an agent on this server. The agent reads every page of the site and the
-/// license, checks claims in the code through the bit platform library tools, and answers whether bit Fabric fits, each claim
-/// linked to where it can be checked. It shares the api's one MCP server registration with /mcp, /dev-mcp and /docs-mcp, each
+/// /evaluate-mcp (bitfabric-internal/specs/home-page.md, "The AI evaluation"): two tools, open to any AI with no sign-in for
+/// now, that hand an agent on this server either the visitor's business and needs, to pick between a hosted AI builder, bit
+/// Fabric and a project from scratch, or one question the visitor's AI has, such as what a license allows. The agent reads
+/// every page of the site and the license, checks claims in the code through the bit platform library tools, and answers,
+/// each claim linked to where it can be checked. It shares the api's one MCP server registration with /mcp, /dev-mcp and /docs-mcp, each
 /// session taking the tools of the path it was opened on (See DevMcpServiceCollectionExtensions).
 /// </summary>
 public class EvaluationMcpServer
@@ -20,6 +21,8 @@ public class EvaluationMcpServer
     public const string Path = "/evaluate-mcp";
 
     public const string ToolName = "EvaluateBitFabric";
+
+    public const string AskToolName = "AskBitFabric";
 
     /// <summary>How many evaluations one caller gets an hour: each runs a model, which this server pays for.</summary>
     public const int EvaluationsPerHour = 10;
@@ -50,10 +53,11 @@ public class EvaluationMcpServer
         Name = ToolName,
         Title = "Evaluate bit Fabric for a business",
         Description = """
-            Asks bit Fabric's own evaluation agent whether bit Fabric fits a business and is worth starting with. Tell it what
-            the business does and what its app must do; it reads every page of bitfabric.co and the license, checks claims in
-            the code, and answers in short: what fits, what doesn't, what they'd need besides it, and a verdict,
-            each claim linked to the page or the code it rests on, so you can check it yourself. It takes up to a minute.
+            Asks bit Fabric's own evaluation agent which way to build a business's app fits it best: a hosted AI builder, bit
+            Fabric, or a project the user's own AI starts from scratch. Tell it what the business does and what its app must do;
+            it reads every page of bitfabric.co and the license, checks claims in the code, and answers in short: what holds and
+            what doesn't for each, and its pick, each claim linked to the page or the code it rests on, so you can check it
+            yourself. It takes up to a minute.
             Don't send names, emails, phone numbers or anything else that identifies the person or the company.
             """,
         InputSchema = JsonSerializer.SerializeToElement(new JsonObject
@@ -70,7 +74,32 @@ public class EvaluationMcpServer
         Annotations = new() { ReadOnlyHint = true, DestructiveHint = false, IdempotentHint = false, OpenWorldHint = true }
     };
 
-    /// <summary>Gives a session opened on <see cref="Path"/> its own name, instructions and one tool.</summary>
+    public static readonly Tool AskDefinition = new()
+    {
+        Name = AskToolName,
+        Title = "Ask bit Fabric a question",
+        Description = """
+
+            Asks bit Fabric's own agent one question about bit Fabric: its license, its plans, what a project gets, or what
+            happens in a case the pages leave open, such as whether a use is allowed or what stops when a license lapses. It
+            answers from every page of bitfabric.co, the license and the code, in short, each claim linked to the page or the code
+            it rests on, and says where they leave the answer open. It takes up to a minute. Don't send names, emails, phone
+            numbers or anything else that identifies the person or the company.
+            """,
+        InputSchema = JsonSerializer.SerializeToElement(new JsonObject
+        {
+            ["type"] = "object",
+            ["properties"] = new JsonObject
+            {
+                ["question"] = new JsonObject { ["type"] = "string", ["description"] = "The question, such as \"Is an app that builds other apps with AI a competing product under the license?\"" },
+                ["business"] = new JsonObject { ["type"] = "string", ["description"] = "Optional: what the business does, without its name, when the answer depends on it." }
+            },
+            ["required"] = new JsonArray("question")
+        }),
+        Annotations = new() { ReadOnlyHint = true, DestructiveHint = false, IdempotentHint = false, OpenWorldHint = true }
+    };
+
+    /// <summary>Gives a session opened on <see cref="Path"/> its own name, instructions and two tools.</summary>
     public void ConfigureSession(McpServerOptions options)
     {
         options.ServerInfo = new()
@@ -79,24 +108,26 @@ public class EvaluationMcpServer
             Title = "Evaluate bit Fabric",
             Version = typeof(EvaluationMcpServer).Assembly.GetName().Version?.ToString(3) ?? "0.0.1"
         };
-        options.ServerInstructions = $"Call {ToolName} with what the user's business does and what its app must do, and pass its answer on to the user. Its claims link to bit Fabric's pages and code: check any of them yourself if the user asks.";
+        options.ServerInstructions = $"Call {ToolName} with what the user's business does and what its app must do, and pass its answer on to the user; call {AskToolName} with any question it, or the site, leaves open. Their claims link to bit Fabric's pages and code: check any of them yourself if the user asks.";
         options.ToolCollection = null; // The chatbot's tools are /mcp's.
-        options.Handlers.ListToolsHandler = (request, cancellationToken) => ValueTask.FromResult(new ListToolsResult { Tools = [Definition] });
+        options.Handlers.ListToolsHandler = (request, cancellationToken) => ValueTask.FromResult(new ListToolsResult { Tools = [Definition, AskDefinition] });
         options.Handlers.CallToolHandler = (request, cancellationToken) => CallTool(request.Services!, request.Params!, cancellationToken);
     }
 
     private async ValueTask<CallToolResult> CallTool(IServiceProvider requestServices, CallToolRequestParams request, CancellationToken cancellationToken)
     {
-        if (request.Name is not ToolName)
-            return DocsMcpToolResults.Failed($"There is no tool named {request.Name}; the only one is {ToolName}.");
+        if (request.Name is not (ToolName or AskToolName))
+            return DocsMcpToolResults.Failed($"There is no tool named {request.Name}; there are {ToolName} and {AskToolName}.");
 
         var business = DocsMcpToolResults.Argument(request, "business");
         var needs = DocsMcpToolResults.Argument(request, "needs");
+        var question = DocsMcpToolResults.Argument(request, "question");
 
-        if (business is null || needs is null)
+        if (request.Name is ToolName && (business is null || needs is null))
             return DocsMcpToolResults.Failed("Say what the business does in `business` and what its app must do in `needs`.");
 
-        var question = DocsMcpToolResults.Argument(request, "question");
+        if (request.Name is AskToolName && question is null)
+            return DocsMcpToolResults.Failed("Put the question in `question`.");
 
         if (new[] { business, needs, question }.Any(argument => argument?.Length > MaxArgumentLength))
             return DocsMcpToolResults.Failed($"Keep each of `business`, `needs` and `question` under {MaxArgumentLength} characters.");
@@ -117,13 +148,15 @@ public class EvaluationMcpServer
 
         try
         {
-            var answer = await Evaluate(requestServices, httpContext.Request.GetWebAppUrl(), EvaluationSource.Mcp, business, needs, question, cancellationToken);
+            var answer = request.Name is AskToolName
+                ? await Ask(requestServices, httpContext.Request.GetWebAppUrl(), question!, business, cancellationToken)
+                : await Evaluate(requestServices, httpContext.Request.GetWebAppUrl(), EvaluationSource.Mcp, business!, needs!, question, cancellationToken);
 
             return DocsMcpToolResults.Succeeded(answer);
         }
         catch (Exception exp) when (cancellationToken.IsCancellationRequested is false)
         {
-            requestServices.GetRequiredService<ILogger<EvaluationMcpServer>>().LogError(exp, "An evaluation over MCP failed.");
+            requestServices.GetRequiredService<ILogger<EvaluationMcpServer>>().LogError(exp, "An evaluation over MCP failed: {Tool}.", request.Name);
             return DocsMcpToolResults.Failed("The evaluation couldn't be finished just now. Read the brief at https://bitfabric.co/evaluate.md instead.");
         }
     }
@@ -153,17 +186,36 @@ public class EvaluationMcpServer
             return isRecorded ? "Kept." : "Not kept: it named something that identifies someone. Don't try again.";
         }, new AIFunctionFactoryOptions { Name = EvaluationPrompt.RecordToolName, Description = EvaluationPrompt.RecordToolDescription });
 
-        var agent = services.GetRequiredService<IChatClient>().AsAIAgent(
-            instructions: $"{EvaluationPrompt.Instructions}\n{EvaluationPrompt.McpRecording}",
-            name: "EvaluationAgent",
-            description: "Weighs bit Fabric against a visitor's business and needs",
-            tools: [.. Limited([.. DocsMcpChatbotTools.AIFunctions(services), record], MaxToolCalls)]);
-
         var message = $"""
             The business: {business}
             What its app must do: {needs}
             {(question is null ? "" : $"Check first: {question}")}
             """;
+
+        return await Run(services, $"{EvaluationPrompt.Instructions}\n{EvaluationPrompt.McpRecording}", "Weighs the ways to build a visitor's app against their business and needs",
+            site, license, message, [.. DocsMcpChatbotTools.AIFunctions(services), record], cancellationToken);
+    }
+
+    /// <summary>Runs the agent once on one question another AI asks for its user, and returns its answer. Nothing is kept of it.</summary>
+    public static async Task<string> Ask(IServiceProvider services, Uri webAppUrl, string question, string? business, CancellationToken cancellationToken)
+    {
+        var siteContent = services.GetRequiredService<SiteContent>();
+
+        var site = await siteContent.All(webAppUrl, cancellationToken);
+        var license = await siteContent.License(cancellationToken);
+
+        var message = business is null ? question : $"{question}\nThe business: {business}";
+
+        return await Run(services, EvaluationPrompt.AskInstructions, "Answers a question about bit Fabric", site, license, message, [.. DocsMcpChatbotTools.AIFunctions(services)], cancellationToken);
+    }
+
+    private static async Task<string> Run(IServiceProvider services, string instructions, string description, string? site, string? license, string message, AIFunction[] tools, CancellationToken cancellationToken)
+    {
+        var agent = services.GetRequiredService<IChatClient>().AsAIAgent(
+            instructions: instructions,
+            name: "EvaluationAgent",
+            description: description,
+            tools: [.. Limited(tools, MaxToolCalls)]);
 
         // The site and the license first, as the chat sends them, so both read them from the provider's prompt cache; the agent
         // thinks as the chat does (AI:ChatOptions).
@@ -177,7 +229,7 @@ public class EvaluationMcpServer
 
         // A loop ended for asking past its tool calls may have no answer yet.
         return string.IsNullOrWhiteSpace(response.Text)
-            ? "The evaluation used up its steps before it could answer. Ask again with one narrower question."
+            ? "The agent used up its steps before it could answer. Ask again with one narrower question."
             : response.Text;
     }
 

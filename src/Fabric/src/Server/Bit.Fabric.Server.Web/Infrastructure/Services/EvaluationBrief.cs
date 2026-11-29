@@ -20,7 +20,7 @@ public static class EvaluationBrief
     /// <summary>The license every project made with bit Fabric is under, in bit Fabric's public repository.</summary>
     public const string LicenseUrl = "https://github.com/bitfoundation/bitfabric/blob/main/LICENSE.md";
 
-    public static string Markdown(IStringLocalizer<AppStrings> l, Uri origin)
+    public static string Markdown(IStringLocalizer<AppStrings> l, Uri origin, Uri api)
     {
         var site = origin.ToString().TrimEnd('/');
         var md = new StringBuilder();
@@ -37,9 +37,13 @@ public static class EvaluationBrief
         string Qa(string question, string answer) => $"**{question}** {answer}";
 
         md.AppendLine("# bit Fabric: a brief for an AI evaluating it").AppendLine();
-        md.Append("> The short version of bitfabric.co, for an AI weighing whether bit Fabric fits a business: what it is, what it costs, ")
-          .Append("the license, who owns what and what bit Fabric sees. Each line links to the Markdown copy of the page it comes from. ")
+        md.Append("> The short version of bitfabric.co, for an AI weighing bit Fabric for a business beside the other two ways to build its app, ")
+          .Append("a hosted AI builder or a project its own AI starts from scratch: what it is, what it costs, the license, who owns what ")
+          .Append("and what never reaches bit Fabric. Each line links to the Markdown copy of the page it comes from. ")
           .Append("Every page in full: [llms-full.txt](").Append(site).AppendLine("/llms-full.txt).");
+        md.AppendLine(">");
+        md.Append("> A question these lines don't settle goes to bit Fabric's own agent: the MCP server at ").Append(api.ToString().TrimEnd('/'))
+          .AppendLine("/evaluate-mcp, with no sign-in, whose AskBitFabric tool answers one question and EvaluateBitFabric weighs a business's app. Without an MCP client, send it JSON-RPC requests (tools/list, then tools/call).");
 
         Section("What it is");
         Line($"{l[nameof(AppStrings.HomePageTitle)]} {l[nameof(AppStrings.DescriptionMetaTagValue)]}", PageUrls.Home);

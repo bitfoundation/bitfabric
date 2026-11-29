@@ -31,8 +31,7 @@ public partial class EvaluationTests
         Assert.AreEqual("bitfabric-evaluation", mcp.ServerInfo!.Name);
 
         var tools = await mcp.ListToolsAsync(cancellationToken: TestContext.CancellationToken);
-        Assert.HasCount(1, tools, "One tool, and nothing of the assistant's or the documentation's.");
-        Assert.AreEqual(EvaluationMcpServer.ToolName, tools[0].Name);
+        Assert.AreSequenceEqual(new[] { EvaluationMcpServer.ToolName, EvaluationMcpServer.AskToolName }, tools.Select(tool => tool.Name).ToArray(), "Its two tools, and nothing of the assistant's or the documentation's.");
         var annotations = tools[0].ProtocolTool.Annotations;
         Assert.IsNotNull(annotations);
         Assert.IsTrue(annotations.ReadOnlyHint, "It changes nothing the caller owns.");
@@ -66,6 +65,39 @@ public partial class EvaluationTests
         var isRefused = refused.IsError ?? false;
         Assert.IsTrue(isRefused, "A caller gets its evaluations an hour, and no more: each runs a model this server pays for.");
         Assert.AreEqual(EvaluationMcpServer.EvaluationsPerHour, model.Evaluations);
+    }
+
+    /// <summary>
+    /// AskBitFabric answers one question another AI asks for its user, from the same site and license, with the instructions
+    /// for a question rather than an evaluation's, and without the tool that keeps an evaluation's summary
+    /// (bitfabric-internal/specs/home-page.md, "The AI evaluation", 2026-11-29, evening).
+    /// </summary>
+    [TestMethod]
+    public async Task AQuestion_Should_BeAnsweredFromTheSiteAndTheLicense()
+    {
+        var model = new FakeEvaluator();
+        await using var server = await StartServer(model);
+        await using var mcp = await Connect(server);
+
+        var tools = await mcp.ListToolsAsync(cancellationToken: TestContext.CancellationToken);
+        var ask = tools.Single(tool => tool.Name == EvaluationMcpServer.AskToolName);
+        Assert.IsNotNull(ask.ProtocolTool.Annotations);
+        Assert.IsTrue(ask.ProtocolTool.Annotations.ReadOnlyHint, "It changes nothing the caller owns.");
+
+        var result = await mcp.CallToolAsync(EvaluationMcpServer.AskToolName, new Dictionary<string, object?> { ["question"] = "Is an app that builds other apps with AI a competing product?" }, cancellationToken: TestContext.CancellationToken);
+        var text = string.Join("\n", result.Content.OfType<ModelContextProtocol.Protocol.TextContentBlock>().Select(block => block.Text));
+        Assert.AreNotEqual(true, result.IsError, text);
+
+        Assert.Contains(FakeEvaluator.Verdict, text, "The agent's answer is the tool's.");
+        Assert.Contains("Answering a question about bit Fabric", model.Instructions, "It is told to answer a question, not to evaluate.");
+        Assert.DoesNotContain(EvaluationPrompt.RecordToolName, model.Instructions, "A question keeps no summary.");
+        Assert.Contains("Keycloak", model.Instructions, "It reads every page of the site.");
+        Assert.Contains(FakeLicense, model.Instructions, "It reads the license.");
+        Assert.Contains("competing product", model.LastUserMessage);
+
+        var empty = await mcp.CallToolAsync(EvaluationMcpServer.AskToolName, new Dictionary<string, object?>(), cancellationToken: TestContext.CancellationToken);
+        Assert.IsTrue(empty.IsError ?? false, "A call without a question reaches no model.");
+        Assert.AreEqual(1, model.Evaluations);
     }
 
     /// <summary>A model that never stops asking for tools still gets only a few rounds past the evaluation's tool calls.</summary>

@@ -104,6 +104,13 @@ public partial class HomePageSeoTests
                     Assert.Contains(ForShared.Call(call, ForShared.FirstSkill), text, $"{page} shows the first skill's call.");
                 }
 
+                // The deploy skill says how it reaches any cloud or host, closed but in the page (bitfabric-internal/specs/home-page.md,
+                // Decisions, 2026-11-29, evening)
+                Assert.Contains(AppStrings.ForSkillDeployHow, text, $"{page} says how the project reaches any cloud or host.");
+                var how = new AngleSharp.Html.Parser.HtmlParser().ParseDocument(html).GetElementById("ah-how-deploy-content");
+                Assert.IsNotNull(how, $"{page} has the deploy skill's How?");
+                Assert.AreEqual("until-found", how.GetAttribute("hidden"), $"{page} keeps it closed until it is opened or found.");
+
                 // How to start: the two shared steps, then the agent's own, the last asking for the first feature
                 var steps = Regex.Matches(html, "<li\\b[^>]*\\bfor-step\\b").Count;
                 Assert.AreEqual(2 + subject.Steps.Length, steps, $"{page}'s steps");

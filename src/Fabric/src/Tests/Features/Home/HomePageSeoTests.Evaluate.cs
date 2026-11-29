@@ -48,6 +48,10 @@ public partial class HomePageSeoTests
             Assert.Contains(fact, brief, $"/evaluate.md says \"{fact}\".");
         }
 
+        // A question the brief doesn't settle goes to the agent behind /evaluate-mcp, at the api's own address
+        Assert.Contains($"{server.ApiAppAddress.ToString().TrimEnd('/')}/evaluate-mcp", brief, "/evaluate.md leads to bit Fabric's own agent.");
+        Assert.Contains("AskBitFabric", brief);
+
         // Every line leads to the page it comes from, and every such page answers
         var lines = brief.Split('\n').Where(line => line.StartsWith("- ", StringComparison.Ordinal)).ToArray();
         Assert.IsGreaterThan(20, lines.Length, "It has the facts an evaluation needs.");

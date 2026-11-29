@@ -277,7 +277,10 @@ public static partial class WebApplicationExtensions
 
                 context.Response.Headers.ContentType = "text/markdown; charset=utf-8";
 
-                await context.Response.WriteAsync(EvaluationBrief.Markdown(localizer, context.Request.GetBaseUrl()), context.RequestAborted);
+                var origin = context.Request.GetBaseUrl();
+                var api = new Uri(origin, context.RequestServices.GetRequiredService<IConfiguration>().GetServerAddress());
+
+                await context.Response.WriteAsync(EvaluationBrief.Markdown(localizer, origin, api), context.RequestAborted);
             }).CacheOutput("AppResponseCachePolicy").WithTags("Sitemaps");
 
             // Every other public page as Markdown, made from what the page pre-renders (See PageMarkdown), and all of them in one
@@ -342,7 +345,17 @@ public static partial class WebApplicationExtensions
     }
 
     /// <summary>The file with <c>{{Origin}}</c> replaced by the address this host answers on, without its trailing slash.</summary>
+    /// <summary>
+    /// A text with this host's own address for {{Origin}}, and for {{Api}} the api's, where /evaluate-mcp is: api.bitfabric.co
+    /// beside bitfabric.co, or this host where the two are one.
+    /// </summary>
     private static string WithOrigin(string text, HttpContext context)
-        => text.Replace("{{Origin}}", context.Request.GetBaseUrl().ToString().TrimEnd('/'), StringComparison.Ordinal);
+    {
+        var origin = context.Request.GetBaseUrl();
+        var api = new Uri(origin, context.RequestServices.GetRequiredService<IConfiguration>().GetServerAddress());
+
+        return text.Replace("{{Origin}}", origin.ToString().TrimEnd('/'), StringComparison.Ordinal)
+                   .Replace("{{Api}}", api.ToString().TrimEnd('/'), StringComparison.Ordinal);
+    }
 
 }
