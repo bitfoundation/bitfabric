@@ -72,6 +72,10 @@ infrastructure is `.docs/17- Automated Testing (Unitigration Tests).md`; this is
   `--filter "FullyQualifiedName~<ClassName>"` one class. Cap the run the way `AGENTS.md` section 6 says.
 - A failure's message and stack trace are in the output and in the trx report under `src/Tests/TestResults`, and a UI
   test that failed on a retry leaves a video of it there.
+<!--#if (advancedTests == true)-->
+- A Workbench browser test that failed leaves a screenshot of its page, views included, under
+  `src/WorkbenchTests/TestResults/Screenshots`.
+<!--#endif-->
 - A test that fails only now and then has a cause too: find what it races with rather than adding a delay.
 - CI runs the whole suite on GitHub, in each CD before it deploys. Before a pull request, run the tests that cover the
   change here.
