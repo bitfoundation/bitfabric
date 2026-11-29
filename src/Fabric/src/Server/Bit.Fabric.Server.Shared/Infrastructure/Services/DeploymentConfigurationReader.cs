@@ -162,7 +162,8 @@ public static class DeploymentConfigurationReader
 
     public static DateTimeOffset ProcessStartedAt { get; } = ReadProcessStartedAt();
 
-    private static string[] SupportedCultures => CultureInfoManager.InvariantGlobalization
+    /// <summary>The cultures the app is offered in; empty when it runs culture-invariant.</summary>
+    public static string[] SupportedCultures => CultureInfoManager.InvariantGlobalization
         ? []
         : [.. CultureInfoManager.SupportedCultures.Select(culture => culture.Culture.Name)];
 
@@ -172,7 +173,7 @@ public static class DeploymentConfigurationReader
     /// The Blazor mode as WebAppRenderOptions binds it, where an unset mode is the enum's first, BlazorAuto. Null in a
     /// process that renders no pages: only one that does has the section (See WebAppRenderOptions).
     /// </summary>
-    private static string? ReadBlazorMode(IConfiguration configuration)
+    public static string? ReadBlazorMode(IConfiguration configuration)
     {
         var rendering = configuration.GetSection("WebAppRender");
 
@@ -182,14 +183,14 @@ public static class DeploymentConfigurationReader
     }
 
     /// <summary>Static server rendering sends every page rendered, whatever PrerenderEnabled says. Null where nothing renders.</summary>
-    private static bool? ReadPrerenderEnabled(IConfiguration configuration)
+    public static bool? ReadPrerenderEnabled(IConfiguration configuration)
     {
         var rendering = configuration.GetSection("WebAppRender");
 
         return rendering.Exists() ? ReadBlazorMode(configuration) is "BlazorSsr" || rendering.GetValue<bool>("PrerenderEnabled") : null;
     }
 
-    private static bool IsOtlpExporterConfigured(IConfiguration configuration)
+    public static bool IsOtlpExporterConfigured(IConfiguration configuration)
         => string.IsNullOrWhiteSpace(configuration["OTEL_EXPORTER_OTLP_ENDPOINT"]) is false
            || string.IsNullOrWhiteSpace(configuration["OTEL_EXPORTER_OTLP_LOGS_ENDPOINT"]) is false;
 
