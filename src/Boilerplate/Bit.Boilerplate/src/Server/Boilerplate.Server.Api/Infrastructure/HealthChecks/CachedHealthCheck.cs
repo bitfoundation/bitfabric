@@ -38,7 +38,7 @@ public class CachedHealthCheck(IHealthCheck healthCheck, CachedHealthCheck.Resul
         var checkedAt = timeProvider.GetUtcNow();
 
         // Tells how old a reused result is and how long its run took, as the report's own duration would be the cache
-        // lookup's. /healthz reports them as the entry's fields (See HealthCheckResultData).
+        // lookup's. /bitfabric/v1/health reports them as the entry's fields (See HealthCheckResultData).
         result = new HealthCheckResult(result.Status, result.Description, result.Exception, new Dictionary<string, object>(result.Data)
         {
             [HealthCheckResultData.VerifiedAt] = checkedAt,

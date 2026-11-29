@@ -1627,11 +1627,20 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="OAuthScopeDevMcpShortDescription" xml:space="preserve">
     <value>Read diagnostic information about this deployment.</value>
   </data>
-    <data name="OAuthScopeMonitoringDescription" xml:space="preserve">
-    <value>Monitor this deployment: read its detailed health report, without the error details of what is failing.</value>
+    <data name="OAuthScopeBitFabricTitle" xml:space="preserve">
+    <value>bit Fabric</value>
   </data>
-    <data name="OAuthScopeMonitoringShortDescription" xml:space="preserve">
-    <value>Monitor this app.</value>
+    <data name="OAuthScopeBitFabricDescription" xml:space="preserve">
+    <value>Access that turns on bit Fabric's features for your project.</value>
+  </data>
+    <data name="OAuthScopeBitFabricShortDescription" xml:space="preserve">
+    <value>Turn on bit Fabric's features for this app.</value>
+  </data>
+    <data name="OAuthScopeBitFabricHealthReport" xml:space="preserve">
+    <value>Read this deployment's detailed health report, without the error details of what is failing.</value>
+  </data>
+    <data name="OAuthScopeBitFabricSettings" xml:space="preserve">
+    <value>Read which of this deployment's features and settings are on and off, never a secret.</value>
   </data>
     <data name="OAuthClients" xml:space="preserve">
     <value>Applications</value>
@@ -7737,10 +7746,10 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Your app's detailed health report is open to everyone</value>
   </data>
   <data name="ScanFindingHealthzOpenWhy" xml:space="preserve">
-    <value>/healthz lists every service your app depends on with its errors, which can carry host names and database queries.</value>
+    <value>/bitfabric/v1/health lists every service your app depends on with its errors, which can carry host names and database queries.</value>
   </data>
   <data name="ScanFindingHealthzOpenFix" xml:space="preserve">
-    <value>Keep /healthz behind its authorization, as the template maps it: MapAppHealthChecks with AppFeatures.System.Operations_View. Leave only /health and /alive anonymous.</value>
+    <value>Keep /bitfabric/v1/health behind its authorization, as the template maps it: MapBitFabricEndpoints with AppFeatures.System.Operations_View. Leave only /health and /alive anonymous.</value>
   </data>
   <data name="ScanFindingHangfireOpen" xml:space="preserve">
     <value>The background jobs dashboard (/hangfire) is open to everyone</value>

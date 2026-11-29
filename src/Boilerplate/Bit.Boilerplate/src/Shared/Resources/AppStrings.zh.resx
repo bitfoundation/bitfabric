@@ -2014,11 +2014,20 @@
     <data name="OAuthScopeDevMcpShortDescription" xml:space="preserve">
     <value>读取此部署的诊断信息。</value>
   </data>
-    <data name="OAuthScopeMonitoringDescription" xml:space="preserve">
-    <value>监控此部署：读取其详细健康报告，不含故障项的错误详情。</value>
+    <data name="OAuthScopeBitFabricTitle" xml:space="preserve">
+    <value>bit Fabric</value>
   </data>
-    <data name="OAuthScopeMonitoringShortDescription" xml:space="preserve">
-    <value>监控此应用。</value>
+    <data name="OAuthScopeBitFabricDescription" xml:space="preserve">
+    <value>为你的项目开启 bit Fabric 功能的访问权限。</value>
+  </data>
+    <data name="OAuthScopeBitFabricShortDescription" xml:space="preserve">
+    <value>为此应用开启 bit Fabric 功能。</value>
+  </data>
+    <data name="OAuthScopeBitFabricHealthReport" xml:space="preserve">
+    <value>读取此部署的详细健康报告，不含故障项的错误详情。</value>
+  </data>
+    <data name="OAuthScopeBitFabricSettings" xml:space="preserve">
+    <value>读取此部署的哪些功能和设置已开启或关闭，绝不包含机密。</value>
   </data>
     <data name="OAuthSessionsTitle" xml:space="preserve">
     <value>已授权的应用</value>

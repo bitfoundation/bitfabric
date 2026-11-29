@@ -265,7 +265,7 @@ The project includes **health check endpoints** to monitor application health.
 
 1. **`/health`** - readiness. Runs every registered check, and returns 503 only when one of them reports Unhealthy.
 2. **`/alive`** - liveness. Runs only the checks tagged `"live"`, which today is the disk-space check alone.
-3. **`/healthz`** - the detailed report, which [bit Fabric](https://bitfabric.co)'s monitoring reads. It keeps the HealthChecks UI
+3. **`/bitfabric/v1/health`** - the detailed report, which [bit Fabric](https://bitfabric.co)'s monitoring reads. It keeps the HealthChecks UI
    format and adds each check's failure status, timeout, category, whether it only misses its settings (`isNotConfigured`)
    and full exception, plus the time of the report. It also says
    which build answered and since when: `applicationVersion` (the informational version, which ends with the commit
@@ -277,20 +277,36 @@ The project includes **health check endpoints** to monitor application health.
    check reports Unhealthy, so a monitor can go by the status code, and the report is in the body either way.
 
 `/health` and `/alive` are mapped in **every** environment and are **anonymous**, and they answer with one word.
-`/healthz`, which names every dependency and carries each failure's exception (possibly a connection string), is
-mapped everywhere too, but behind its feature and never cached. It is also an **OAuth resource** (`OAuthResources`), so
-an external monitor can read it with a token of its own instead of a user's session, minted through the same consent
-page as `/dev-mcp`. Granting one takes more than reading the report does: the feature **and** a session that signed in
-with two factor (`GrantPolicies` on the resource's row), because that token reads the report unattended. A token gets
+What bit Fabric reads lives under one prefix, `/bitfabric` (`BitFabricPaths`), each address with its version: the
+report at `/bitfabric/v1/health` and the settings at `/bitfabric/v1/settings` (below), and whatever bit Fabric reads
+later goes under the same prefix. The report names every dependency and carries each failure's exception (possibly a
+connection string), so it is mapped everywhere but behind its feature and never cached. `/bitfabric` is an **OAuth
+resource** (`OAuthResources`, RFC 8707), so bit Fabric reads it with a token of its own instead of a user's session,
+minted through the same consent page as `/dev-mcp`. Granting one takes more than reading the report does: the feature
+**and** a session that signed in with two factor (`GrantPolicies` on the resource's row), because that token reads the
+report unattended. A token gets
 the report without the exceptions, which can carry a server name or a connection string, nor the description a check
 that throws takes from its exception's message; only a signed-in user's own session reads them. The resource's metadata document
-(`/.well-known/oauth-protected-resource/healthz`, anonymous like every RFC 9728 document) lists the `monitoring` scope and carries
-`bit_template_version`, the version `bit.json` records, so a monitor can tell an app made from bit-bp and its version
+(`/.well-known/oauth-protected-resource/bitfabric`, anonymous like every RFC 9728 document) lists the `bitfabric` scope and carries
+`bit_template_version`, the version `bit.json` records, so bit Fabric can tell an app made from bit-bp and its version
 before it asks for a token. A refused token request says why in `error_description`, such as a revoked approval or
-a new password, so the monitor can tell its user. Every front end also serves `/.well-known/bit-app/v1.json`, anonymously:
-`server`, where `/healthz` and that metadata live, `front_end`, `server` when Server.Web renders the pages and `static`
+a new password, so bit Fabric can tell its user. The same token reads `/bitfabric/v1/settings`: what is on and off in the deployment
+(`BitFabricSettingsDto`), never a secret, a credential only as whether it is set. It says the template version and the
+options the project was created with, as `bit.json` records them and the build reads them (`BitJson` in Server.Shared's
+csproj); the app's version, its commit, when the instance started and the .NET it runs on; the Blazor mode,
+pre-rendering, output and CDN edge caching, whether Cloudflare's cache can be purged and where the service worker's
+asset list is; the Strict-Transport-Security and Content-Security-Policy headers, the rate limit policies, whether two
+factor is required, passkeys and whether sign-up is open; the languages and the default one; the app's store ids
+(`AppStores` in `appsettings.json`) and the minimum app versions a forced update requires; and telemetry sampling and how
+much the Aspire dashboard keeps. `DeploymentConfigurationReader` builds it, and the values `GetDeploymentConfiguration`
+reports too come from the same code there. Each server process answers for itself: a standalone api's answer leaves the
+rendering values null, and Server.Web serves the address for its own, behind the feature alone. Every address under
+`/bitfabric` carries its version, and a change that would break one comes as `v2` next to it; only the anonymous
+`/health`, which says one word, and the OAuth documents, whose addresses their standards fix, have none. In the API
+reference they are under the `bit Fabric` tag. Every front end also serves `/.well-known/bit-app/v1.json`, anonymously:
+`server`, where `/bitfabric` and that metadata live, `front_end`, `server` when Server.Web renders the pages and `static`
 for the copy in `Bit.Fabric.Client.Web/wwwroot/.well-known` that a statically hosted front end serves, and `manifest`,
-the web app manifest with the app's name and icons. A monitor given the app's address finds the rest from there. When
+the web app manifest with the app's name and icons. bit Fabric, given the app's address, finds the rest from there. When
 you change a static front end's `ServerAddress`, change `server` in that file too, as you do the preconnect link in
 `index.html`. Adding health check endpoints to a non-development
 deployment has security implications (see <https://aka.ms/dotnet/aspire/healthchecks>): decide deliberately whether to
@@ -299,11 +315,13 @@ work behind it. `/health` and `/alive` responses are output-cached for 10 second
 failing (non-200) response.
 
 The app has no page of its own that shows this report. For a deployed app, register it at
-[bitfabric.co](https://bitfabric.co): bit Fabric's monitoring connects through OAuth with the `monitoring` scope, which a
-user holding `Operations_View` grants from a session that signed in with two factor, and reads `/healthz` from then on.
-The scope is what a monitor reads, named for that job rather than one endpoint: today it is this report, without the
-failures' error texts.
-To read the report yourself, open `/healthz` on the server signed in with `Operations_View`, or ask the environment's
+[bitfabric.co](https://bitfabric.co): bit Fabric connects through OAuth with the `bitfabric` scope, which a user
+holding `Operations_View` grants from a session that signed in with two factor, and reads `/bitfabric/v1/health` and
+`/bitfabric/v1/settings` from then on. The consent page shows the scope as "bit Fabric", access that turns on bit
+Fabric's features for the project, with what it covers today listed under it: the report, without the failures' error
+texts, and the settings. Named for bit Fabric rather than one of its jobs, it stays one approval: whatever bit Fabric
+reads later comes under it.
+To read the report yourself, open `/bitfabric/v1/health` on the server signed in with `Operations_View`, or ask the environment's
 dev-mcp for `GetHealth`; the app's logs say what happened around a failure.
 
 The app tells its own users when its status page reports a problem, on the web and in the Android, iOS and Windows apps
@@ -335,7 +353,7 @@ forwarded headers, the telemetry exporters or a force-update floor are switched 
 deliberately absent from it, and no credential is ever in it - each one is a boolean saying whether it is set, which
 `DeploymentConfigurationTests` asserts against the deployment's own connection strings.
 
-With a standalone API, `Server.Web` serves its own `/healthz` (`binStorage`, `serverApi`) and `/deployment-configuration`,
+With a standalone API, `Server.Web` serves its own `/bitfabric/v1/health` (`binStorage`, `serverApi`), `/bitfabric/v1/settings` and `/deployment-configuration`,
 behind the same feature, as it is a process of its own.
 
 ### Registered Checks
@@ -354,7 +372,7 @@ It also adds checks for remote dependencies. Each one has a timeout and reports 
 provider outage does not take an otherwise healthy instance out of the load balancer:
 - **`fileStorage`**: the blob storage.
 - **`website:<address>`**: one check for each of your other sites, listed in `HealthChecks:Websites`, such as the landing
-  page, a blog on WordPress or the docs, so a monitor reading `/healthz` watches them along with the app, with an entry
+  page, a blog on WordPress or the docs, so bit Fabric reading `/bitfabric/v1/health` watches them along with the app, with an entry
   for each. Each one gets a GET that has to end, after its redirects, in a success status: behind a CDN
   such as Cloudflare a TCP connection succeeds whatever state the site is in. It gets 10 seconds, so a site that hangs
   can't hold `/health` past a monitor's timeout. A check that failed says what went wrong in its description: its status
@@ -428,7 +446,7 @@ In development, `sms`,
 `cloudflare`,
 `entraId`, `appleSignIn`, `googleSignIn`, `gitHubSignIn`, `twitterSignIn`, `facebookSignIn`, `webPush`, `firebase`, `apns`,
 and the AI checks are registered only when their settings are present. In any other environment they are always
-registered, and one without settings reports Degraded with "... is not configured", and `/healthz` marks its entry
+registered, and one without settings reports Degraded with "... is not configured", and `/bitfabric/v1/health` marks its entry
 `isNotConfigured`, so a monitor shows it as a setup gap rather than as a failing dependency. A
 deployment that ships the code for a dependency but leaves it unconfigured is most likely a mistake. If your project
 doesn't use one of them, remove its code, check included.
@@ -446,7 +464,7 @@ the sign-in checks, `reCaptcha` and the AI checks are registered with
 `AddCachedCheck`, which reuses a healthy result for 5 minutes (1 minute for `azureSignalR`, `otlp` and `aspireDashboard`, 30 seconds for `websites`, 30 minutes for
 `emailDelivery`, whose DNS lookups also keep each answer for its TTL). Probes that arrive together share one run. A
 failing result is never reused, so each probe checks again and a recovery shows up right away. This keeps load balancer
-probes from turning into paid calls or repeated sign-ins. `/healthz` reports a reused result with its own run's
+probes from turning into paid calls or repeated sign-ins. `/bitfabric/v1/health` reports a reused result with its own run's
 `duration` rather than the cache lookup's, when that run was (`verifiedAt`) and how long a result is reused
 (`cacheDuration`).
 
@@ -458,7 +476,7 @@ standalone API, `Server.Web` has only `redis-cache` and also checks the API's `/
 Anything you add that a request path genuinely depends on should report Unhealthy; anything external should not.
 
 Every check carries one of `HealthCheckCategories` (`Platform`, `Messaging`, `Identity`, `AI`, `Integrations`, `Websites`) as a tag,
-which `/healthz` reports as the entry's `category`, so a monitor can group a check it doesn't know by name. Tag yours
+which `/bitfabric/v1/health` reports as the entry's `category`, so a monitor can group a check it doesn't know by name. Tag yours
 too, e.g. `tags: [HealthCheckCategories.Integrations]` for a payment gateway, a map or a CRM; a category of your own,
 `category:<Name>`, works as well. Each entry also carries the check's `title`, `iconName` (a `BitIconName`) and `about`,
 what a pass proves, from `HealthCheckDescriptions`, so a monitor shows it the way the app names it. Describe yours next
@@ -471,8 +489,8 @@ behind "Email": `provider` (a short name, such as `Twilio` or `OpenAI`), `host` 
 check, `model`. The template's checks name theirs where they are registered, from the app's settings; name yours with
 `.TalksTo("paymentGateway", "Stripe", "api.stripe.com")`. These are names only: never put a key, a connection string, a
 user name or a query string in them, and pass a host read from a setting through `HealthCheckDependency.HostOf`, which
-keeps only the host name. The stand-in of a check whose settings are missing names nothing. Like the rest of `/healthz`,
-they are read only by a signed-in user with the Operations feature, or by an app that user approved with the `monitoring`
+keeps only the host name. The stand-in of a check whose settings are missing names nothing. Like the rest of `/bitfabric/v1/health`,
+they are read only by a signed-in user with the Operations feature, or by an app that user approved with the `bitfabric`
 scope.
 
 ---

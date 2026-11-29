@@ -89,7 +89,7 @@ public partial class OAuthController : AppControllerBase, IOAuthController
 
         // The resource endpoint's own policies, against the consenting session: a grant carries only what that session
         // has - its amr, for one - so failing them here would otherwise mean a token the resource silently 403s. Plus
-        // what the resource asks of a grant alone: /healthz takes two factor here, but not from the page.
+        // what the resource asks of a grant alone: /bitfabric takes two factor here, but not from the page.
         foreach (var policy in OAuthResources.GrantPoliciesFor(validated.Resource))
         {
             if ((await authorizationService.AuthorizeAsync(User, policy)).Succeeded)

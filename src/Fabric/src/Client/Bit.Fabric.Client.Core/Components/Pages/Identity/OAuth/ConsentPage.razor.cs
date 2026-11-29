@@ -180,11 +180,28 @@ public partial class ConsentPage
         _ => Localizer[nameof(AppStrings.OAuthErrorInvalidRequest)]
     };
 
+    /// <summary>The name a scope is shown under, for one that covers more than one thing; null for the rest.</summary>
+    private string? ScopeTitle(string scope) => scope switch
+    {
+        OAuthScopes.BitFabric => Localizer[nameof(AppStrings.OAuthScopeBitFabricTitle)],
+        _ => null
+    };
+
     private string ScopeDescription(string scope) => scope switch
     {
         OAuthScopes.DevMcp => Localizer[nameof(AppStrings.OAuthScopeDevMcpDescription)],
-        OAuthScopes.Monitoring => Localizer[nameof(AppStrings.OAuthScopeMonitoringDescription)],
+        OAuthScopes.BitFabric => Localizer[nameof(AppStrings.OAuthScopeBitFabricDescription)],
         OAuthScopes.Chat => Localizer[nameof(AppStrings.OAuthScopeChatDescription)],
         _ => scope
+    };
+
+    /// <summary>
+    /// What a scope covers today, listed under its description. The <c>bitfabric</c> scope grows as bit Fabric reads more
+    /// under the same approval, so the list says what an approval given now lets it read.
+    /// </summary>
+    private string[] ScopeCoverage(string scope) => scope switch
+    {
+        OAuthScopes.BitFabric => [Localizer[nameof(AppStrings.OAuthScopeBitFabricHealthReport)], Localizer[nameof(AppStrings.OAuthScopeBitFabricSettings)]],
+        _ => []
     };
 }

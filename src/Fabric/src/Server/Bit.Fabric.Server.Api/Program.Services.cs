@@ -867,7 +867,7 @@ public static partial class Program
         ServerApiSettings appSettings = new();
         configuration.Bind(appSettings);
 
-        // Every check carries one of HealthCheckCategories as a tag, which /healthz reports as the entry's category: a
+        // Every check carries one of HealthCheckCategories as a tag, which /bitfabric/v1/health reports as the entry's category: a
         // monitor groups a check it doesn't know by it. Give a check of your own one too.
         var healthChecksBuilder = builder.AddDefaultHealthChecks()
             .AddDbContextCheck<AppDbContext>(tags: [HealthCheckCategories.Platform])

@@ -10,7 +10,8 @@ namespace Bit.Fabric.Tests.Features.Monitoring;
 
 /// <summary>
 /// A customer's app made from the template, as bit Fabric meets it over the network: its <c>/.well-known/bit-app/v1.json</c>
-/// and manifest, its home page, the RFC 9728 and RFC 8414 metadata, the token endpoint and <c>/healthz/v1</c>; and what the
+/// and manifest, its home page, the RFC 9728 and RFC 8414 metadata, the token endpoint, <c>/bitfabric/v1/health</c> and
+/// <c>/bitfabric/v1/settings</c>; and what the
 /// scanners read: the home page's headers and cookies, its http:// address, its pages, robots.txt and sitemap,
 /// the template's endpoints that must ask for sign-in, its certificates and its domain's registration. Its Handler sits in
 /// the monitoring http client's pipeline and answers every request itself, so a test drives each case a real app can be in
@@ -65,11 +66,22 @@ public sealed class FakeCustomerApp
     /// </summary>
     public HttpStatusCode? RefreshFailsWith { get; set; }
 
-    /// <summary>Its server serves the detailed report at <c>/healthz/v1</c>; false answers 404, as when its code was removed.</summary>
+    /// <summary>Its server serves the detailed report at <c>/bitfabric/v1/health</c>; false answers 404, as when its code was removed.</summary>
     public bool ServesHealthz { get; set; } = true;
 
-    /// <summary>What <c>/healthz/v1</c> answers instead of the report, with a page that isn't JSON, as broken code behind it does.</summary>
+    /// <summary>What <c>/bitfabric/v1/health</c> answers instead of the report, with a page that isn't JSON, as broken code behind it does.</summary>
     public HttpStatusCode? HealthzFailsWith { get; set; }
+
+    /// <summary>What its <c>/bitfabric/v1/settings</c> answers, to its token.</summary>
+    public BitFabricSettingsDto Settings { get; set; } = new()
+    {
+        Template = new() { Version = "11.0.0", Options = new() { ["multitenant"] = "True", ["database"] = "PostgreSQL" } },
+        Rendering = new() { BlazorMode = "BlazorWebAssembly", PrerenderEnabled = true },
+        Security = new() { RateLimitPolicies = ["identity"], PasskeysEnabled = true, SignUpOpen = true }
+    };
+
+    /// <summary>How many times its settings were read.</summary>
+    public int SettingsReadCount { get; private set; }
 
     /// <summary>What the public <c>/health</c> answers instead, as a proxy in front of a server that is down does.</summary>
     public HttpStatusCode? HealthFailsWith { get; set; }
@@ -297,11 +309,11 @@ public sealed class FakeCustomerApp
             {
                 Content = new ByteArrayContent(file.Bytes) { Headers = { ContentType = new(file.ContentType) } }
             },
-            ("GET", "/.well-known/oauth-protected-resource/healthz") when origin == Server && ServesMetadata => Json(new Dictionary<string, object?>
+            ("GET", "/.well-known/oauth-protected-resource/bitfabric") when origin == Server && ServesMetadata => Json(new Dictionary<string, object?>
             {
-                ["resource"] = $"{Server}/healthz",
+                ["resource"] = $"{Server}/bitfabric",
                 ["authorization_servers"] = new[] { Server },
-                ["scopes_supported"] = new[] { "monitoring" },
+                ["scopes_supported"] = new[] { "bitfabric" },
                 ["bit_template_version"] = TemplateVersion
             }),
             ("GET", "/.well-known/oauth-authorization-server") when origin == Server => Json(new Dictionary<string, object?>
@@ -312,11 +324,14 @@ public sealed class FakeCustomerApp
                 ["code_challenge_methods_supported"] = new[] { "S256" }
             }),
             ("POST", "/oauth/token") when origin == Server => await Token(request, cancellationToken),
-            ("GET", "/healthz/v1") when origin == Server && ServesHealthz is false => new HttpResponseMessage(HttpStatusCode.NotFound),
-            ("GET", "/healthz/v1") when origin == Server && HealthzFailsWith is { } healthzStatus => ErrorPage(healthzStatus),
+            ("GET", BitFabricPaths.HealthV1) when origin == Server && ServesHealthz is false => new HttpResponseMessage(HttpStatusCode.NotFound),
+            ("GET", BitFabricPaths.HealthV1) when origin == Server && HealthzFailsWith is { } healthzStatus => ErrorPage(healthzStatus),
             ("GET", "/health") when origin == Server && HealthFailsWith is { } healthStatus => ErrorPage(healthStatus),
-            ("GET", "/healthz/v1") when origin == Server => request.Headers.Authorization?.Parameter is { } token && token == AccessToken
+            ("GET", BitFabricPaths.HealthV1) when origin == Server => request.Headers.Authorization?.Parameter is { } token && token == AccessToken
                 ? HealthReport()
+                : new HttpResponseMessage(HttpStatusCode.Unauthorized),
+            ("GET", BitFabricPaths.SettingsV1) when origin == Server => request.Headers.Authorization?.Parameter is { } settingsToken && settingsToken == AccessToken
+                ? SettingsDocument()
                 : new HttpResponseMessage(HttpStatusCode.Unauthorized),
             // The public /health, as the template answers it: the overall status alone, 503 when Unhealthy.
             ("GET", "/health") when origin == Server => new HttpResponseMessage(Report.Status is HealthCheckStatus.Unhealthy ? HttpStatusCode.ServiceUnavailable : HttpStatusCode.OK)
@@ -344,7 +359,7 @@ public sealed class FakeCustomerApp
         {
             // PKCE: the verifier must hash to the challenge the approval was asked with (RFC 7636 §4.6).
             var challenge = Base64UrlTextEncoder.Encode(SHA256.HashData(Encoding.ASCII.GetBytes(form["code_verifier"].ToString())));
-            if (challenge != Challenge || form["resource"] != $"{Server}/healthz")
+            if (challenge != Challenge || form["resource"] != $"{Server}/bitfabric")
                 return TokenError("invalid_grant");
         }
         else if (RefreshFailsWith is { } status)
@@ -368,7 +383,7 @@ public sealed class FakeCustomerApp
             ["refresh_token"] = $"refresh-{Guid.NewGuid():N}",
             ["token_type"] = "Bearer",
             ["expires_in"] = 300,
-            ["scope"] = form.TryGetValue("scope", out var scope) && scope.Count > 0 ? scope.ToString() : "monitoring"
+            ["scope"] = form.TryGetValue("scope", out var scope) && scope.Count > 0 ? scope.ToString() : "bitfabric"
         });
     }
 
@@ -416,10 +431,17 @@ public sealed class FakeCustomerApp
         return response;
     }
 
+    private HttpResponseMessage SettingsDocument()
+    {
+        SettingsReadCount++;
+
+        return new(HttpStatusCode.OK) { Content = JsonContent.Create(Settings, AppJsonContext.Default.BitFabricSettingsDto) };
+    }
+
     /// <summary>One of the template's endpoints, answering as it does when its authorization is gone.</summary>
     private HttpResponseMessage OpenEndpoint(string path) => path switch
     {
-        "/healthz" => new(HttpStatusCode.OK) { Content = JsonContent.Create(Report, AppJsonContext.Default.HealthReportDto) },
+        BitFabricPaths.HealthV1 => new(HttpStatusCode.OK) { Content = JsonContent.Create(Report, AppJsonContext.Default.HealthReportDto) },
         "/hangfire" => Text("<html><head><title>Overview - Hangfire Dashboard</title></head><body>Hangfire Dashboard</body></html>", "text/html"),
         "/dev-mcp" => new(HttpStatusCode.NotAcceptable),
         "/scalar" => Text("<html><head><title>Scalar API Reference</title></head><body><script src=\"scalar.js\"></script></body></html>", "text/html"),

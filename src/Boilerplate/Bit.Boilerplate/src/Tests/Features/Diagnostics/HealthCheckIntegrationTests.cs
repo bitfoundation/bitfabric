@@ -4,6 +4,7 @@ using System.Diagnostics;
 using Boilerplate.Server.Api;
 using Boilerplate.Server.Api.Infrastructure.HealthChecks;
 using Boilerplate.Server.Api.Features.Identity.OAuth.Models;
+using Boilerplate.Server.Shared.Infrastructure.Services;
 using Boilerplate.Server.Shared.Infrastructure.HealthChecks;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Builder;
@@ -62,7 +63,7 @@ public partial class HealthCheckIntegrationTests
     }
 
     /// <summary>
-    /// <c>/healthz</c> needs <see cref="AppFeatures.System.Operations_View"/>, is never cached, and answers 503 when a
+    /// <c>/bitfabric/v1/health</c> needs <see cref="AppFeatures.System.Operations_View"/>, is never cached, and answers 503 when a
     /// check is Unhealthy, with the report in the body all the same.
     /// </summary>
     [TestMethod]
@@ -75,10 +76,10 @@ public partial class HealthCheckIntegrationTests
             configureTestApiAppServices: services => services.AddHealthChecks().AddCheck("failing", () => HealthCheckResult.Unhealthy("Down on purpose", new InvalidOperationException("The test broke it"))))
             .Start(TestContext.CancellationToken);
 
-        var healthzUrl = new Uri(server.ApiAppAddress, "healthz");
+        var healthUrl = new Uri(server.ApiAppAddress, BitFabricPaths.HealthV1.TrimStart('/'));
 
         using (var anonymousClient = server.CreateRawHttpClient())
-        using (var anonymousResponse = await anonymousClient.GetAsync(healthzUrl, TestContext.CancellationToken))
+        using (var anonymousResponse = await anonymousClient.GetAsync(healthUrl, TestContext.CancellationToken))
         {
             Assert.AreEqual(HttpStatusCode.Unauthorized, anonymousResponse.StatusCode, "An anonymous caller must not read the report.");
         }
@@ -88,7 +89,7 @@ public partial class HealthCheckIntegrationTests
             await TestAccountUtils.CreateAndSignIn(userClient, TestContext.CancellationToken);
 
             await Assert.ThrowsExactlyAsync<ForbiddenException>(
-                () => userClient.HttpClient.GetAsync(healthzUrl, TestContext.CancellationToken),
+                () => userClient.HttpClient.GetAsync(healthUrl, TestContext.CancellationToken),
                 "A signed-in user without the feature must not read the report.");
         }
 
@@ -99,7 +100,7 @@ public partial class HealthCheckIntegrationTests
             Password = TestData.DefaultTestPassword
         }, TestContext.CancellationToken);
 
-        using var response = await GetReport(adminClient.HttpClient, healthzUrl);
+        using var response = await GetReport(adminClient.HttpClient, healthUrl);
 
         Assert.AreEqual(HttpStatusCode.ServiceUnavailable, response.StatusCode, "An Unhealthy report answers 503, the way /health does.");
         Assert.IsNotNull(response.Headers.CacheControl);
@@ -136,46 +137,12 @@ public partial class HealthCheckIntegrationTests
     }
 
     /// <summary>
-    /// <c>/healthz/v1</c> is the same report under the api version the controllers carry, behind the same feature.
+    /// <c>/bitfabric/v1/settings</c> tells bit Fabric what is on and off in the deployment, behind the same feature as the
+    /// report, and a credential only as whether it is set. The JSON names are what bit Fabric codes against, so they are
+    /// pinned here as written; where <c>GetDeploymentConfiguration</c> reports the same thing, the two agree.
     /// </summary>
     [TestMethod]
-    public async Task DetailedReport_Should_AnswerUnderTheApiVersionToo()
-    {
-        await using var server = new AppTestServer();
-
-        await server.Build().Start(TestContext.CancellationToken);
-
-        var healthzUrl = new Uri(server.ApiAppAddress, "healthz/v1");
-
-        using (var anonymousClient = server.CreateRawHttpClient())
-        using (var anonymousResponse = await anonymousClient.GetAsync(healthzUrl, TestContext.CancellationToken))
-        {
-            Assert.AreEqual(HttpStatusCode.Unauthorized, anonymousResponse.StatusCode, "The versioned path must not be a way around the feature.");
-        }
-
-        await using var adminClient = server.CreateAppClient();
-        await adminClient.AuthManager.SignIn(new()
-        {
-            Email = TestData.DefaultTestEmail,
-            Password = TestData.DefaultTestPassword
-        }, TestContext.CancellationToken);
-
-        using var response = await GetReport(adminClient.HttpClient, healthzUrl);
-
-        var report = await response.Content.ReadFromJsonAsync(
-            adminClient.Services.GetRequiredService<JsonSerializerOptions>().GetTypeInfo<HealthReportDto>(), TestContext.CancellationToken);
-
-        Assert.IsNotNull(report);
-        Assert.Contains("live", report.Entries["binStorage"].Tags);
-    }
-
-    /// <summary>
-    /// <c>/healthz/settings/v1</c> tells a monitor how the deployment renders and caches, behind the same feature as the
-    /// report, and a credential only as whether it is set. The JSON names are what such a monitor codes against, so they
-    /// are pinned here as written.
-    /// </summary>
-    [TestMethod]
-    public async Task MonitorSettings_Should_SayHowTheAppRendersAndCaches_WithoutItsSecrets()
+    public async Task BitFabricSettings_Should_SayWhatIsOnAndOff_WithoutItsSecrets()
     {
         const string cloudflareToken = "cloudflare-token-that-must-not-leave-the-app";
         const string cloudflareZone = "cloudflare-zone-that-must-not-leave-the-app";
@@ -190,9 +157,12 @@ public partial class HealthCheckIntegrationTests
             configuration["ResponseCaching:EnableCdnEdgeCaching"] = "false";
             configuration["Cloudflare:ApiToken"] = cloudflareToken;
             configuration["Cloudflare:ZoneIds:0"] = cloudflareZone;
+            configuration["AppStores:AppStoreId"] = "6450611349";
+            configuration["AppStores:GooglePlayId"] = "com.example.app";
+            configuration["SupportedAppVersions:MinimumSupportedAndroidAppVersion"] = "2.1.0";
         }).Start(TestContext.CancellationToken);
 
-        var settingsUrl = new Uri(server.ApiAppAddress, "healthz/settings/v1");
+        var settingsUrl = new Uri(server.ApiAppAddress, BitFabricPaths.SettingsV1.TrimStart('/'));
 
         using (var anonymousClient = server.CreateRawHttpClient())
         using (var anonymousResponse = await anonymousClient.GetAsync(settingsUrl, TestContext.CancellationToken))
@@ -217,13 +187,57 @@ public partial class HealthCheckIntegrationTests
         using var json = JsonDocument.Parse(body);
         var settings = json.RootElement;
 
-        Assert.AreEqual("BlazorWebAssembly", settings.GetProperty("blazorMode").GetString(), body);
-        Assert.IsTrue(settings.GetProperty("prerenderEnabled").GetBoolean(), body);
-        Assert.IsTrue(settings.GetProperty("outputCachingEnabled").GetBoolean(), body);
-        Assert.IsFalse(settings.GetProperty("cdnEdgeCachingEnabled").GetBoolean(), body);
-        Assert.IsTrue(settings.GetProperty("cloudflareCachePurgeConfigured").GetBoolean(), body);
+        var template = settings.GetProperty("template");
+        Assert.AreEqual(DeploymentConfigurationReader.TemplateVersion, template.GetProperty("version").GetString(), body);
+        Assert.IsNotNull(DeploymentConfigurationReader.TemplateVersion, "The build reads the version from bit.json.");
+        Assert.AreEqual(JsonValueKind.Object, template.GetProperty("options").ValueKind, body);
 
-        var serviceWorkerAssetsUrl = settings.GetProperty("serviceWorkerAssetsUrl").GetString();
+        var deployment = settings.GetProperty("deployment");
+        Assert.AreEqual(Environment.Version.ToString(), deployment.GetProperty("dotnetVersion").GetString(), body);
+        Assert.IsTrue(deployment.TryGetProperty("commit", out _), body);
+        Assert.IsTrue(deployment.TryGetProperty("startedAt", out _), body);
+
+        var rendering = settings.GetProperty("rendering");
+        Assert.AreEqual("BlazorWebAssembly", rendering.GetProperty("blazorMode").GetString(), body);
+        Assert.IsTrue(rendering.GetProperty("prerenderEnabled").GetBoolean(), body);
+
+        var caching = settings.GetProperty("caching");
+        Assert.IsTrue(caching.GetProperty("outputCachingEnabled").GetBoolean(), body);
+        Assert.IsFalse(caching.GetProperty("cdnEdgeCachingEnabled").GetBoolean(), body);
+        Assert.IsTrue(caching.GetProperty("cloudflareCachePurgeConfigured").GetBoolean(), body);
+
+        var security = settings.GetProperty("security");
+        Assert.AreEqual(AppSecurityHeaders.StrictTransportSecurity, security.GetProperty("strictTransportSecurity").GetString(), body);
+        Assert.Contains("object-src 'none'", security.GetProperty("contentSecurityPolicy").GetString()!, body);
+        Assert.Contains("identity", security.GetProperty("rateLimitPolicies").EnumerateArray().Select(policy => policy.GetString()).ToArray(),
+            "The sign-in endpoints are rate limited.");
+        Assert.IsFalse(security.GetProperty("twoFactorRequired").GetBoolean(), "A user may sign in without two factor.");
+        Assert.IsTrue(security.GetProperty("passkeysEnabled").GetBoolean(), body);
+        Assert.IsTrue(security.GetProperty("signUpOpen").GetBoolean(), body);
+
+        var languages = settings.GetProperty("languages");
+        Assert.AreSequenceEqual(CultureInfoManager.InvariantGlobalization ? [] : CultureInfoManager.SupportedCultures.Select(culture => culture.Culture.Name).ToArray(),
+            languages.GetProperty("supported").EnumerateArray().Select(culture => culture.GetString()!).ToArray(), body);
+
+        var apps = settings.GetProperty("apps");
+        Assert.AreEqual("6450611349", apps.GetProperty("appStoreId").GetString(), body);
+        Assert.AreEqual("com.example.app", apps.GetProperty("googlePlayId").GetString(), body);
+        Assert.AreEqual(JsonValueKind.Null, apps.GetProperty("microsoftStoreId").ValueKind, body);
+        Assert.AreEqual("2.1.0", apps.GetProperty("minimumAndroidVersion").GetString(), body);
+
+        var telemetry = settings.GetProperty("telemetry");
+        Assert.IsTrue(telemetry.GetProperty("samplingRatio").GetDouble() is > 0 and <= 1, body);
+
+        // The settings GetDeploymentConfiguration reports too, read the same way.
+        var deploymentConfiguration = await adminClient.GetController<IDiagnosticController>().GetDeploymentConfiguration(TestContext.CancellationToken);
+        Assert.AreEqual(deploymentConfiguration.ApplicationVersion, deployment.GetProperty("applicationVersion").GetString(), body);
+        Assert.AreEqual(deploymentConfiguration.BlazorMode, rendering.GetProperty("blazorMode").GetString(), body);
+        Assert.AreEqual(deploymentConfiguration.PrerenderEnabled, rendering.GetProperty("prerenderEnabled").GetBoolean(), body);
+        Assert.AreEqual(deploymentConfiguration.OutputCachingEnabled, caching.GetProperty("outputCachingEnabled").GetBoolean(), body);
+        Assert.AreEqual(deploymentConfiguration.MinimumSupportedAndroidAppVersion, apps.GetProperty("minimumAndroidVersion").GetString(), body);
+        Assert.AreSequenceEqual(deploymentConfiguration.SupportedCultures, languages.GetProperty("supported").EnumerateArray().Select(culture => culture.GetString()!).ToArray(), body);
+
+        var serviceWorkerAssetsUrl = rendering.GetProperty("serviceWorkerAssetsUrl").GetString();
         Assert.AreEqual("/service-worker-assets.js", serviceWorkerAssetsUrl, body);
 
         // The list the service worker really reads, which is why the address is worth reporting.
@@ -251,7 +265,7 @@ public partial class HealthCheckIntegrationTests
             Password = TestData.DefaultTestPassword
         }, TestContext.CancellationToken);
 
-        using var response = await GetReport(adminClient.HttpClient, new Uri(server.ApiAppAddress, "healthz"));
+        using var response = await GetReport(adminClient.HttpClient, new Uri(server.ApiAppAddress, BitFabricPaths.HealthV1.TrimStart('/')));
 
         var body = await response.Content.ReadAsStringAsync(TestContext.CancellationToken);
 
@@ -303,7 +317,7 @@ public partial class HealthCheckIntegrationTests
             Password = TestData.DefaultTestPassword
         }, TestContext.CancellationToken);
 
-        using var response = await GetReport(adminClient.HttpClient, new Uri(server.ApiAppAddress, "healthz"));
+        using var response = await GetReport(adminClient.HttpClient, new Uri(server.ApiAppAddress, BitFabricPaths.HealthV1.TrimStart('/')));
 
         var body = await response.Content.ReadAsStringAsync(TestContext.CancellationToken);
 
@@ -367,12 +381,12 @@ public partial class HealthCheckIntegrationTests
         Assert.IsTrue(Uri.TryCreate(document.GetProperty("server").GetString(), UriKind.Absolute, out var serverAddress), body);
         Assert.AreEqual("/manifest.json", document.GetProperty("manifest").GetString(), body);
 
-        using var metadata = await httpClient.GetAsync(new Uri(serverAddress, ".well-known/oauth-protected-resource/healthz"), TestContext.CancellationToken);
-        Assert.AreEqual(HttpStatusCode.OK, metadata.StatusCode, $"The server it names must be the one whose /healthz a monitor reads: {serverAddress}");
+        using var metadata = await httpClient.GetAsync(new Uri(serverAddress, ".well-known/oauth-protected-resource/bitfabric"), TestContext.CancellationToken);
+        Assert.AreEqual(HttpStatusCode.OK, metadata.StatusCode, $"The server it names must be the one whose /bitfabric bit Fabric reads: {serverAddress}");
     }
 
     /// <summary>
-    /// A missing configuration reports Degraded like a slow dependency, so /healthz says which of the two an entry is (See
+    /// A missing configuration reports Degraded like a slow dependency, so /bitfabric/v1/health says which of the two an entry is (See
     /// HealthReportEntryDto.IsNotConfigured): a monitor doesn't have to read the description.
     /// </summary>
     [TestMethod]
@@ -392,7 +406,7 @@ public partial class HealthCheckIntegrationTests
             Password = TestData.DefaultTestPassword
         }, TestContext.CancellationToken);
 
-        using var response = await GetReport(adminClient.HttpClient, new Uri(server.ApiAppAddress, "healthz"));
+        using var response = await GetReport(adminClient.HttpClient, new Uri(server.ApiAppAddress, BitFabricPaths.HealthV1.TrimStart('/')));
 
         var body = await response.Content.ReadAsStringAsync(TestContext.CancellationToken);
 
@@ -436,7 +450,7 @@ public partial class HealthCheckIntegrationTests
             Password = TestData.DefaultTestPassword
         }, TestContext.CancellationToken);
 
-        using var response = await GetReport(adminClient.HttpClient, new Uri(server.ApiAppAddress, "healthz"));
+        using var response = await GetReport(adminClient.HttpClient, new Uri(server.ApiAppAddress, BitFabricPaths.HealthV1.TrimStart('/')));
 
         var body = await response.Content.ReadAsStringAsync(TestContext.CancellationToken);
 
@@ -555,7 +569,7 @@ public partial class HealthCheckIntegrationTests
     /// </summary>
     /// <summary>
     /// The project's other sites in <c>HealthChecks:Websites</c>, given as one value the way a single environment or GitHub
-    /// variable carries them and as a list, each get a check of their own, so /healthz reports an entry for each, and
+    /// variable carries them and as a list, each get a check of their own, so /bitfabric/v1/health reports an entry for each, and
     /// a site listed twice gets one. Each request carries a new <c>v</c> by default, which <c>/up</c> requires. Each one that
     /// failed says what went wrong. The checks run directly, as the detailed report needs an operator.
     /// </summary>
@@ -835,7 +849,7 @@ public partial class HealthCheckIntegrationTests
 
             Assert.AreEqual(HealthStatus.Degraded, result.Status, $"'{name}': {result.Description}");
             Assert.Contains("is not configured", result.Description!, $"'{name}' must say what is missing.");
-            Assert.Contains(HealthCheckTags.NotConfigured, registration.Tags, $"/healthz must report '{name}' as not configured, not as failing.");
+            Assert.Contains(HealthCheckTags.NotConfigured, registration.Tags, $"/bitfabric/v1/health must report '{name}' as not configured, not as failing.");
 
             // A stand-in is grouped where the real check would be.
             AssertCategory(registration);

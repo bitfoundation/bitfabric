@@ -6,7 +6,7 @@ namespace Boilerplate.Tests.E2E.Features.HealthChecks;
 
 /// <summary>
 /// MapAppHealthChecks (Server.Shared) on every deployment: /health runs every check, /alive only the "live" ones, and
-/// both answer with the bare status - the names and details stay behind /healthz and the Dev MCP's GetHealth, which
+/// both answer with the bare status - the names and details stay behind /bitfabric/v1/health and the Dev MCP's GetHealth, which
 /// are both global-admin only.
 /// </summary>
 [TestClass, TestCategory(TestCategories.Api), Retry(2)]
@@ -54,9 +54,9 @@ public partial class HealthCheckTests
     [DataRow(DeployedApps.TodoApi, DisplayName = "TodoApi")]
     public async Task DetailedEndpoint_Should_NotBeServedAnonymously(string host)
     {
-        using var response = await Send(host, "healthz");
+        using var response = await Send(host, "bitfabric/v1/health");
 
-        Assert.AreNotEqual(HttpStatusCode.OK, response.StatusCode, $"{host}healthz is served to an anonymous caller.");
+        Assert.AreNotEqual(HttpStatusCode.OK, response.StatusCode, $"{host}bitfabric/v1/health is served to an anonymous caller.");
     }
 
     /// <summary>
@@ -116,19 +116,19 @@ public partial class HealthCheckTests
 
             foreach (var host in hosts)
             {
-                using HttpRequestMessage request = new(HttpMethod.Get, new Uri(new Uri(host), "healthz"));
+                using HttpRequestMessage request = new(HttpMethod.Get, new Uri(new Uri(host), "bitfabric/v1/health"));
                 request.Options.Set(new HttpRequestOptionsKey<HttpStatusCode[]>(RequestOptionNames.AllowedStatusCodes), [HttpStatusCode.ServiceUnavailable]);
 
                 using var response = await apiClient.HttpClient.SendAsync(request, TestContext.CancellationToken);
                 var report = await response.Content.ReadFromJsonAsync<HealthReportDto>(JsonSerializerOptions.Web, TestContext.CancellationToken);
 
-                Assert.IsNotNull(report, $"{host}healthz returned no report.");
-                Assert.Contains("binStorage", report.Entries.Keys, $"{host}healthz answered {(int)response.StatusCode} without the checks a report has.");
+                Assert.IsNotNull(report, $"{host}bitfabric/v1/health returned no report.");
+                Assert.Contains("binStorage", report.Entries.Keys, $"{host}bitfabric/v1/health answered {(int)response.StatusCode} without the checks a report has.");
 
                 failures.AddRange(report.Entries
                     .Where(entry => entry.Value.Status is not HealthCheckStatus.Healthy
                         && (entry.Value.Status is not HealthCheckStatus.Degraded || entry.Value.IsNotConfigured is false))
-                    .Select(entry => $"{host}healthz '{entry.Key}' is {entry.Value.Status}: {entry.Value.Description}"));
+                    .Select(entry => $"{host}bitfabric/v1/health '{entry.Key}' is {entry.Value.Status}: {entry.Value.Description}"));
             }
 
             Assert.IsEmpty(failures, string.Join(Environment.NewLine, failures));

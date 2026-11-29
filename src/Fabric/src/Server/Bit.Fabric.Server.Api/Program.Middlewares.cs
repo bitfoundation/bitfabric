@@ -2,6 +2,7 @@
 using Bit.Fabric.Server.Api.Features.Attachments;
 using Bit.Fabric.Server.Api.Features.DocsMcp;
 using Bit.Fabric.Server.Api.Features.Identity;
+using Bit.Fabric.Server.Api.Features.Diagnostic;
 using Bit.Fabric.Server.Api.Features.Identity.OAuth;
 using Bit.Fabric.Server.Api.Features.Identity.OAuth.Services;
 using Bit.Fabric.Server.Api.Features.Monitoring;
@@ -60,7 +61,9 @@ public static partial class Program
 
         app.UseAntiforgery();
 
-        app.MapAppHealthChecks(OAuthEndpoints.AuthorizationFor(OAuthResources.HealthzPath));
+        app.MapAppHealthChecks();
+
+        app.MapBitFabricEndpoints(OAuthEndpoints.AuthorizationFor(OAuthResources.BitFabricPath), ApiBitFabricSettings.Add);
 
         // Production doesn't publish the api's description (bitfabric-internal/specs/build-and-ship.md).
         if (app.Environment.IsProduction() is false)
@@ -232,7 +235,9 @@ public static partial class Program
                 jwks_uri = new Uri(baseUrl, ".well-known/jwks"),
                 id_token_signing_alg_values_supported = new[] { SecurityAlgorithms.RsaSha256 },
             };
-        });
+        })
+        .WithTags(OAuthEndpoints.Tag)
+        .WithSummary("OpenID Connect discovery: the issuer and where its signing keys are");
 
         app.MapGet("/.well-known/jwks", () =>
         {
@@ -240,7 +245,9 @@ public static partial class Program
             {
                 keys = jwks
             };
-        });
+        })
+        .WithTags(OAuthEndpoints.Tag)
+        .WithSummary("The public keys that validate the tokens this server signs");
 
         return app;
     }

@@ -105,9 +105,22 @@
                     <BitText Typography="BitTypography.Subtitle2">@Localizer[nameof(AppStrings.OAuthConsentItWillBeAbleTo)]</BitText>
                     @foreach (var scope in consent.Scopes)
                     {
-                        <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.5rem">
+                        <BitStack Horizontal VerticalAlign="BitAlignment.Start" Gap="0.5rem">
                             <BitIcon IconName="@BitIconName.CheckMark" Color="BitColor.Success" />
-                            <BitText Typography="BitTypography.Body2">@ScopeDescription(scope)</BitText>
+                            <BitStack Gap="0.25rem">
+                                @if (ScopeTitle(scope) is { } title)
+                                {
+                                    <BitText Typography="BitTypography.Subtitle2">@title</BitText>
+                                }
+                                <BitText Typography="BitTypography.Body2">@ScopeDescription(scope)</BitText>
+                                @foreach (var covered in ScopeCoverage(scope))
+                                {
+                                    <BitStack Horizontal VerticalAlign="BitAlignment.Start" Gap="0.5rem">
+                                        <BitIcon IconName="@BitIconName.CircleFill" Size="BitSize.Small" Color="BitColor.SecondaryForeground" />
+                                        <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@covered</BitText>
+                                    </BitStack>
+                                }
+                            </BitStack>
                         </BitStack>
                     }
                 </BitStack>

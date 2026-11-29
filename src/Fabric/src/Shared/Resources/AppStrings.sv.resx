@@ -1624,12 +1624,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <data name="OAuthScopeDevMcpShortDescription" xml:space="preserve">
     <value>Läsa diagnostikinformation om den här driftsättningen.</value>
   </data>
-    <data name="OAuthScopeMonitoringDescription" xml:space="preserve">
-    <value>Övervaka den här driftsättningen: läsa dess detaljerade hälsorapport, utan feldetaljerna för det som inte fungerar.</value>
-  </data>
-    <data name="OAuthScopeMonitoringShortDescription" xml:space="preserve">
-    <value>Övervaka den här appen.</value>
-  </data>
     <data name="OAuthClients" xml:space="preserve">
     <value>Applikationer</value>
   </data>

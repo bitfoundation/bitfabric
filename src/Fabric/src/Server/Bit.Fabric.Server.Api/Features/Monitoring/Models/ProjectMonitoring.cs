@@ -7,7 +7,7 @@ namespace Bit.Fabric.Server.Api.Features.Monitoring.Models;
 
 /// <summary>
 /// One environment of a project that bit Fabric watches, such as its Production or its Test deployment, by reading its
-/// app's <c>/healthz</c> report with a token the app's own admin approved (bitfabric-internal/specs/monitoring.md). It
+/// app's <c>/bitfabric/v1/health</c> report with a token the app's own admin approved (bitfabric-internal/specs/monitoring.md). It
 /// belongs to its project's team, and every table of its history is keyed by it.
 /// </summary>
 public partial class ProjectMonitoring : ITenantAware
@@ -39,7 +39,7 @@ public partial class ProjectMonitoring : ITenantAware
     [Required, MaxLength(300)]
     public string? Address { get; set; }
 
-    /// <summary>Where <c>/healthz</c> is read, <c>https://host</c>: the address itself or its standalone api's.</summary>
+    /// <summary>Where <c>/bitfabric</c> is read, <c>https://host</c>: the address itself or its standalone api's.</summary>
     [Required, MaxLength(300)]
     public string? ServerAddress { get; set; }
 
@@ -102,6 +102,16 @@ public partial class ProjectMonitoring : ITenantAware
     public DateTimeOffset? LastCheckedAt { get; set; }
 
     public ProjectConnection? Connection { get; set; }
+
+    /// <summary>
+    /// What the app's <c>/bitfabric/v1/settings</c> said last, as it said it (See BitFabricSettingsDto): read on the first
+    /// round, after each deployment and once a day. Kept whole, so a field a newer template adds is kept too. Null until
+    /// it was read.
+    /// </summary>
+    public string? Settings { get; set; }
+
+    /// <summary>When <see cref="Settings"/> was read.</summary>
+    public DateTimeOffset? SettingsReadAt { get; set; }
 
     public long Version { get; set; }
 }

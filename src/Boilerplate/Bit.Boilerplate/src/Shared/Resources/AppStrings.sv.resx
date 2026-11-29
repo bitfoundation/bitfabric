@@ -2014,11 +2014,20 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <data name="OAuthScopeDevMcpShortDescription" xml:space="preserve">
     <value>Läsa diagnostikinformation om den här driftsättningen.</value>
   </data>
-    <data name="OAuthScopeMonitoringDescription" xml:space="preserve">
-    <value>Övervaka den här driftsättningen: läsa dess detaljerade hälsorapport, utan feldetaljerna för det som inte fungerar.</value>
+    <data name="OAuthScopeBitFabricTitle" xml:space="preserve">
+    <value>bit Fabric</value>
   </data>
-    <data name="OAuthScopeMonitoringShortDescription" xml:space="preserve">
-    <value>Övervaka den här appen.</value>
+    <data name="OAuthScopeBitFabricDescription" xml:space="preserve">
+    <value>Åtkomst som slår på bit Fabrics funktioner för ditt projekt.</value>
+  </data>
+    <data name="OAuthScopeBitFabricShortDescription" xml:space="preserve">
+    <value>Slå på bit Fabrics funktioner för den här appen.</value>
+  </data>
+    <data name="OAuthScopeBitFabricHealthReport" xml:space="preserve">
+    <value>Läsa den här driftsättningens detaljerade hälsorapport, utan feldetaljerna för det som inte fungerar.</value>
+  </data>
+    <data name="OAuthScopeBitFabricSettings" xml:space="preserve">
+    <value>Läsa vilka av den här driftsättningens funktioner och inställningar som är på och av, aldrig en hemlighet.</value>
   </data>
     <data name="OAuthSessionsTitle" xml:space="preserve">
     <value>Auktoriserade applikationer</value>

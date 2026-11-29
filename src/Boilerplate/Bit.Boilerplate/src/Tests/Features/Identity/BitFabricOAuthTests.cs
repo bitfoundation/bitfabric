@@ -10,17 +10,17 @@ using Boilerplate.Shared.Features.Identity.OAuth.Dtos;
 namespace Boilerplate.Tests.Features.Identity;
 
 /// <summary>
-/// The way a monitor such as bit Fabric reads this app's health, end to end: it discovers <c>/healthz</c>'s protected
-/// resource metadata, gets the <c>monitoring</c> scope through the authorization code flow with PKCE, reads
-/// <c>/healthz/v1</c> with the token and renews it with the refresh token. A change that breaks any step stops every
-/// monitor connected to the app at once, while the app itself keeps working, so nothing else would show it.
+/// The way bit Fabric reads this app, end to end: it discovers <c>/bitfabric</c>'s protected resource metadata, gets the
+/// <c>bitfabric</c> scope through the authorization code flow with PKCE, reads <c>/bitfabric/v1/health</c> and
+/// <c>/bitfabric/v1/settings</c> with the token and renews it with the refresh token. A change that breaks any step stops
+/// every bit Fabric connection to the app at once, while the app itself keeps working, so nothing else would show it.
 /// </summary>
 [TestClass, TestCategory("IntegrationTest")]
-public class HealthzOAuthTests
+public class BitFabricOAuthTests
 {
     public TestContext TestContext { get; set; } = default!;
 
-    private const string TestClientId = "test-monitor";
+    private const string TestClientId = "test-bit-fabric";
     private const string TestRedirectUri = "http://127.0.0.1:33418/callback";
 
     [TestMethod]
@@ -31,28 +31,28 @@ public class HealthzOAuthTests
         {
             // A real monitor's client id is the https url of its metadata document, which a loopback server can't fetch.
             configuration["OAuth:Clients:0:ClientId"] = TestClientId;
-            configuration["OAuth:Clients:0:ClientName"] = "Test monitor";
+            configuration["OAuth:Clients:0:ClientName"] = "Test bit Fabric";
             configuration["OAuth:Clients:0:RedirectUris:0"] = TestRedirectUri;
         }).Start(TestContext.CancellationToken);
 
         var issuer = server.ApiAppAddress.ToString().TrimEnd('/');
         using var httpClient = server.CreateRawHttpClient(new HttpClientHandler { AllowAutoRedirect = false });
 
-        using (var anonymous = await httpClient.GetAsync("healthz/v1", TestContext.CancellationToken))
+        using (var anonymous = await httpClient.GetAsync(BitFabricPaths.HealthV1.TrimStart('/'), TestContext.CancellationToken))
         {
             Assert.AreEqual(HttpStatusCode.Unauthorized, anonymous.StatusCode);
 
             var challenge = string.Join(' ', anonymous.Headers.WwwAuthenticate.Select(header => $"{header.Scheme} {header.Parameter}"));
 
-            Assert.Contains($"resource_metadata=\"{issuer}/.well-known/oauth-protected-resource/healthz\"", challenge);
-            Assert.Contains($"scope=\"{OAuthScopes.Monitoring}\"", challenge);
+            Assert.Contains($"resource_metadata=\"{issuer}/.well-known/oauth-protected-resource/bitfabric\"", challenge);
+            Assert.Contains($"scope=\"{OAuthScopes.BitFabric}\"", challenge);
         }
 
-        using (var metadata = JsonDocument.Parse(await httpClient.GetStringAsync(".well-known/oauth-protected-resource/healthz", TestContext.CancellationToken)))
+        using (var metadata = JsonDocument.Parse(await httpClient.GetStringAsync(".well-known/oauth-protected-resource/bitfabric", TestContext.CancellationToken)))
         {
-            Assert.AreEqual($"{issuer}/healthz", metadata.RootElement.GetProperty("resource").GetString());
+            Assert.AreEqual($"{issuer}/bitfabric", metadata.RootElement.GetProperty("resource").GetString());
             Assert.AreSequenceEqual([issuer], metadata.RootElement.GetProperty("authorization_servers").EnumerateArray().Select(item => item.GetString()).ToArray());
-            Assert.AreSequenceEqual([OAuthScopes.Monitoring], metadata.RootElement.GetProperty("scopes_supported").EnumerateArray().Select(item => item.GetString()).ToArray());
+            Assert.AreSequenceEqual([OAuthScopes.BitFabric], metadata.RootElement.GetProperty("scopes_supported").EnumerateArray().Select(item => item.GetString()).ToArray());
             Assert.AreEqual(BitJsonVersion(), metadata.RootElement.GetProperty("bit_template_version").GetString(),
                 "The version the build read from bit.json, so a monitor can tell an app made from bit-bp and its age.");
         }
@@ -72,11 +72,11 @@ public class HealthzOAuthTests
             ClientId = TestClientId,
             RedirectUri = TestRedirectUri,
             ResponseType = "code",
-            Scope = OAuthScopes.Monitoring,
+            Scope = OAuthScopes.BitFabric,
             State = "test-state",
             CodeChallenge = WebEncoders.Base64UrlEncode(SHA256.HashData(Encoding.ASCII.GetBytes(verifier))),
             CodeChallengeMethod = "S256",
-            Resource = $"{issuer}/healthz"
+            Resource = $"{issuer}/bitfabric"
         };
 
         using (var authorize = await httpClient.GetAsync(QueryHelpers.AddQueryString("oauth/authorize", new Dictionary<string, string?>
@@ -103,7 +103,7 @@ public class HealthzOAuthTests
             var oauthController = client.GetController<IOAuthController>();
 
             var consent = await oauthController.Review(request, TestContext.CancellationToken);
-            Assert.AreSequenceEqual([OAuthScopes.Monitoring], consent.Scopes);
+            Assert.AreSequenceEqual([OAuthScopes.BitFabric], consent.Scopes);
 
             var approval = await oauthController.Approve(request, TestContext.CancellationToken);
             var redirectQuery = QueryHelpers.ParseQuery(new Uri(approval.RedirectUrl).Query);
@@ -125,7 +125,7 @@ public class HealthzOAuthTests
             using var granted = JsonDocument.Parse(body);
             var accessToken = granted.RootElement.GetProperty("access_token").GetString()!;
             var refreshToken = granted.RootElement.GetProperty("refresh_token").GetString()!;
-            Assert.AreEqual(OAuthScopes.Monitoring, granted.RootElement.GetProperty("scope").GetString());
+            Assert.AreEqual(OAuthScopes.BitFabric, granted.RootElement.GetProperty("scope").GetString());
 
             await AssertReadsTheHealthReport(server, client, accessToken);
             await AssertReadsTheSettings(server, accessToken);
@@ -160,14 +160,14 @@ public class HealthzOAuthTests
     private async Task AssertReadsTheHealthReport(AppTestServer server, AppClient client, string accessToken)
     {
         using var httpClient = server.CreateRawHttpClient();
-        using var request = new HttpRequestMessage(HttpMethod.Get, "healthz/v1");
+        using var request = new HttpRequestMessage(HttpMethod.Get, BitFabricPaths.HealthV1.TrimStart('/'));
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
 
         using var response = await httpClient.SendAsync(request, TestContext.CancellationToken);
 
         // Unhealthy is a report too: a check that needs an outside service may fail on a developer's machine.
         Assert.IsTrue(response.StatusCode is HttpStatusCode.OK or HttpStatusCode.ServiceUnavailable,
-            $"The token should read /healthz/v1, but it answered {(int)response.StatusCode}.");
+            $"The token should read {BitFabricPaths.HealthV1}, but it answered {(int)response.StatusCode}.");
 
         var report = await response.Content.ReadFromJsonAsync(
             client.Services.GetRequiredService<JsonSerializerOptions>().GetTypeInfo<HealthReportDto>(), TestContext.CancellationToken);
@@ -177,33 +177,34 @@ public class HealthzOAuthTests
     }
 
     /// <summary>
-    /// The settings lie beneath the <c>/healthz</c> resource, so the token the monitor already holds reads them too,
-    /// with no second approval (See MonitorSettingsDto).
+    /// The settings lie beneath the <c>/bitfabric</c> resource, so the token bit Fabric already holds reads them too,
+    /// with no second approval (See BitFabricSettingsDto).
     /// </summary>
     private async Task AssertReadsTheSettings(AppTestServer server, string accessToken)
     {
         using var httpClient = server.CreateRawHttpClient();
 
-        using (var anonymous = await httpClient.GetAsync("healthz/settings/v1", TestContext.CancellationToken))
+        using (var anonymous = await httpClient.GetAsync(BitFabricPaths.SettingsV1.TrimStart('/'), TestContext.CancellationToken))
         {
             Assert.AreEqual(HttpStatusCode.Unauthorized, anonymous.StatusCode);
 
             var challenge = string.Join(' ', anonymous.Headers.WwwAuthenticate.Select(header => $"{header.Scheme} {header.Parameter}"));
 
-            Assert.Contains($"resource_metadata=\"{server.ApiAppAddress.ToString().TrimEnd('/')}/.well-known/oauth-protected-resource/healthz\"", challenge,
-                "A monitor that meets the settings first is sent to the resource whose token reads them.");
+            Assert.Contains($"resource_metadata=\"{server.ApiAppAddress.ToString().TrimEnd('/')}/.well-known/oauth-protected-resource/bitfabric\"", challenge,
+                "A reader that meets the settings first is sent to the resource whose token reads them.");
         }
 
-        using var request = new HttpRequestMessage(HttpMethod.Get, "healthz/settings/v1");
+        using var request = new HttpRequestMessage(HttpMethod.Get, BitFabricPaths.SettingsV1.TrimStart('/'));
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
 
         using var response = await httpClient.SendAsync(request, TestContext.CancellationToken);
         var body = await response.Content.ReadAsStringAsync(TestContext.CancellationToken);
 
-        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode, $"The token should read /healthz/settings/v1: {body}");
+        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode, $"The token should read {BitFabricPaths.SettingsV1}: {body}");
 
         using var settings = JsonDocument.Parse(body);
-        Assert.IsTrue(settings.RootElement.TryGetProperty("outputCachingEnabled", out _), body);
+        Assert.IsTrue(settings.RootElement.GetProperty("caching").TryGetProperty("outputCachingEnabled", out _), body);
+        Assert.AreEqual(BitJsonVersion(), settings.RootElement.GetProperty("template").GetProperty("version").GetString(), body);
     }
 
     private async Task AssertInvalidGrant(AppTestServer server, string refreshToken, string what)
@@ -229,14 +230,14 @@ public class HealthzOAuthTests
     }
 
     /// <summary>
-    /// Granting <c>monitoring</c> takes <c>Operations_View</c> and a session that signed in with two factor. The seeded
+    /// Granting <c>bitfabric</c> takes <c>Operations_View</c> and a session that signed in with two factor. The seeded
     /// account has no two factor and other tests sign in with its password alone, so this makes an account of its own,
     /// global admin, with two factor on, and signs in with its password and a recovery code.
     /// </summary>
     private async Task<Guid> SignInWithTwoFactorAsGlobalAdmin(AppTestServer server, AppClient client)
     {
         const string password = "P@ssw0rdP@ssw0rd";
-        var email = $"{Guid.NewGuid():N}@healthz.test";
+        var email = $"{Guid.NewGuid():N}@bitfabric.test";
         string recoveryCode;
         Guid userId;
 

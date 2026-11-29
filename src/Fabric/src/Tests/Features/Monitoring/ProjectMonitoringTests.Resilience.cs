@@ -99,7 +99,7 @@ public partial class ProjectMonitoringTests
         var project = await Connect(projects, customerApp, "customer.example");
         var start = DateTimeOffset.UtcNow.AddMinutes(1);
 
-        // A developer removed the code behind /healthz, or a deployment is on its way.
+        // A developer removed the code behind /bitfabric/v1/health, or a deployment is on its way.
         customerApp.ServesHealthz = false;
 
         await ProbeAt(server, project.Id, start);
@@ -124,7 +124,7 @@ public partial class ProjectMonitoringTests
         var project = await Connect(projects, customerApp, "customer.example");
         var start = DateTimeOffset.UtcNow.AddMinutes(1);
 
-        // A developer broke the code behind /healthz: it answers 500, while the app and its /health are fine.
+        // A developer broke the code behind /bitfabric/v1/health: it answers 500, while the app and its /health are fine.
         customerApp.HealthzFailsWith = HttpStatusCode.InternalServerError;
 
         await ProbeAt(server, project.Id, start);
@@ -141,7 +141,7 @@ public partial class ProjectMonitoringTests
         Assert.AreEqual(ProjectConnectionProblems.Describe(ProjectConnectionProblems.Of(ProjectConnectionProblems.ReportFailing, "HTTP 500"), CultureInfo.GetCultureInfo("en")), card.ConnectionProblem);
 
         var prompt = await projects.GetTroubleshootPrompt(project.Id, TestContext.CancellationToken);
-        Assert.Contains("`/healthz/v1` has failed", prompt.Prompt!, "The guidance for a broken report.");
+        Assert.Contains("`/bitfabric/v1/health` has failed", prompt.Prompt!, "The guidance for a broken report.");
 
         // Fixed: the next try of the token reads the report and connects it again.
         customerApp.HealthzFailsWith = null;
@@ -201,7 +201,7 @@ public partial class ProjectMonitoringTests
         var connection = await projects.GetTroubleshootPrompt(project.Id, TestContext.CancellationToken);
         Assert.AreEqual(TroubleshootPromptKind.Connection, connection.Kind);
         Assert.Contains("new password", connection.Prompt!, "The app's own reason.");
-        Assert.Contains("https://customer.example/.well-known/oauth-protected-resource/healthz", connection.Prompt!);
+        Assert.Contains("https://customer.example/.well-known/oauth-protected-resource/bitfabric", connection.Prompt!);
         Assert.Contains("https://customer.example/oauth/token", connection.Prompt!);
         Assert.Contains("Reconnect", connection.Prompt!);
         Assert.DoesNotContain(issuedToken, connection.Prompt!, "Never a token.");

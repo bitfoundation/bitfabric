@@ -170,7 +170,7 @@ public partial class DiagnosticController : AppControllerBase, IDiagnosticContro
         var identity = AppSettings.Identity;
 
         // Shared reader, so a standalone Server.Web answers the same shape for itself (See MapDeploymentConfiguration).
-        var configuration = DeploymentConfigurationReader.ReadShared(Configuration, AppSettings, HostEnvironment, typeof(Program).Assembly);
+        var configuration = DeploymentConfigurationReader.ReadShared(Configuration, AppSettings, HostEnvironment);
 
         configuration.RequireConfirmedAccount = identity.SignIn.RequireConfirmedAccount;
         configuration.MaxPrivilegedSessionsCount = identity.MaxPrivilegedSessionsCount;

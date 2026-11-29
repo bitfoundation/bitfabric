@@ -1,5 +1,6 @@
 using Bit.Fabric.Server.Api.Features.Monitoring;
 using Bit.Fabric.Server.Api.Features.Monitoring.Services.Scanners;
+using Bit.Fabric.Shared.Features.Diagnostic;
 using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 using ModelContextProtocol.Client;
@@ -24,7 +25,7 @@ public partial class ProjectMonitoringTests
         customerApp.HomeHeaders["Server"] = "nginx/1.25.3";
         customerApp.HomeHeaders["X-Powered-By"] = "ASP.NET";
         customerApp.HomeCookies.Add("sessionid=abc; path=/");
-        customerApp.OpenPaths.UnionWith(["/healthz", "/hangfire", "/dev-mcp", "/scalar", "/openapi/v1.json", "/odata/$metadata"]);
+        customerApp.OpenPaths.UnionWith([BitFabricPaths.HealthV1, "/hangfire", "/dev-mcp", "/scalar", "/openapi/v1.json", "/odata/$metadata"]);
         // A policy in a meta tag that still lets inline scripts and eval run, and can't say frame-ancestors.
         customerApp.HomeHtml = """
             <html><head><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'unsafe-eval'"><meta name="robots" content="noindex"></head>

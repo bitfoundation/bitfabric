@@ -1,6 +1,6 @@
 # The bitplatform Network
 
-bit Fabric's own server in Germany reads each project's `/healthz` every minute with the token the customer approved. The bitplatform Network adds the other places a project is checked from: every minute, from each location the customer picks, it times what a visitor there waits for, anonymously, so no project's token ever leaves bit Fabric's server (`bitfabric-internal/specs/monitoring.md`, "Germany, plus the locations the customer picks"). The pages never say Durable Object, Worker or location hint: to a customer it is "the bitplatform Network".
+bit Fabric's own server in Germany reads each project's `/bitfabric/v1/health` every minute with the token the customer approved. The bitplatform Network adds the other places a project is checked from: every minute, from each location the customer picks, it times what a visitor there waits for, anonymously, so no project's token ever leaves bit Fabric's server (`bitfabric-internal/specs/monitoring.md`, "Germany, plus the locations the customer picks"). The pages never say Durable Object, Worker or location hint: to a customer it is "the bitplatform Network".
 
 This folder is a Cloudflare Worker on the Workers free plan. It is not part of the .NET solution and is deployed on its own, by `.github/workflows/cd-network.yml`.
 

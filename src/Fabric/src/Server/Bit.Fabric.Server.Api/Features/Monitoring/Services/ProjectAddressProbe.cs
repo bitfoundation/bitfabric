@@ -1,4 +1,5 @@
 using System.Net;
+using Bit.Fabric.Shared.Features.Diagnostic;
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 
 namespace Bit.Fabric.Server.Api.Features.Monitoring.Services;
@@ -7,14 +8,15 @@ namespace Bit.Fabric.Server.Api.Features.Monitoring.Services;
 /// Finds where a customer's app serves its health report from what the app tells anyone
 /// (bitfabric-internal/specs/monitoring.md, The app says where its server is): every front end of a template app names
 /// its server and front end at <see cref="BitAppPath"/>, the web app manifest it points to names the app, and the
-/// server's RFC 9728 metadata names its <c>/healthz</c> resource. Nothing is guessed: an address without the document is
+/// server's RFC 9728 metadata names its <c>/bitfabric</c> resource. Nothing is guessed: an address without the document is
 /// not a bit app.
 /// </summary>
 public partial class ProjectAddressProbe(IHttpClientFactory httpClientFactory, ServerApiSettings settings, ILogger<ProjectAddressProbe> logger)
 {
-    public const string HealthzPath = "/healthz";
+    /// <summary>The OAuth resource (RFC 8707) every address bit Fabric reads lies under (See BitFabricPaths).</summary>
+    public const string ResourcePath = BitFabricPaths.Prefix;
 
-    public const string ResourceMetadataPath = "/.well-known/oauth-protected-resource/healthz";
+    public const string ResourceMetadataPath = $"/.well-known/oauth-protected-resource{ResourcePath}";
 
     public const string BitAppPath = "/.well-known/bit-app/v1.json";
 
@@ -94,13 +96,13 @@ public partial class ProjectAddressProbe(IHttpClientFactory httpClientFactory, S
         return manifest is null ? (null, null) : (manifest, manifestUrl);
     }
 
-    /// <summary>The metadata of the server's <c>/healthz</c>, when it names an authorization server and that resource.</summary>
+    /// <summary>The metadata of the server's <c>/bitfabric</c>, when it names an authorization server and that resource.</summary>
     public async Task<ProtectedResourceMetadata?> ReadResourceMetadata(string server, CancellationToken cancellationToken)
     {
         var (_, metadata) = await Read(server, ResourceMetadataPath, MonitoringJsonContext.Default.ProtectedResourceMetadata, cancellationToken);
 
         return metadata?.AuthorizationServers is { Length: > 0 }
-               && metadata.Resource?.TrimEnd('/').EndsWith(HealthzPath, StringComparison.OrdinalIgnoreCase) is true
+               && metadata.Resource?.TrimEnd('/').EndsWith(ResourcePath, StringComparison.OrdinalIgnoreCase) is true
             ? metadata
             : null;
     }

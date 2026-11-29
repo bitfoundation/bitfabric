@@ -136,6 +136,9 @@ public static partial class Program
             // A standalone api keeps the feature alone: OAuth lives there, and so does the resource table.
             app.MapAppHealthChecks();
 
+            // A standalone api keeps the feature alone: OAuth lives there, and so does the resource table.
+            app.MapBitFabricEndpoints();
+
             // Server.Web's own settings, which the standalone api's answer cannot speak for.
             app.MapDeploymentConfiguration();
 

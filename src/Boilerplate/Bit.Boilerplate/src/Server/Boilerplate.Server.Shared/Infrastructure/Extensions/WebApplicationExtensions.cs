@@ -25,11 +25,7 @@ public static class WebApplicationExtensions
 {
     extension(WebApplication app)
     {
-        /// <param name="healthzAuthorization">
-        /// What <c>/healthz</c> requires where this app issues OAuth tokens for it (see <c>OAuthResources</c>, which
-        /// this project cannot reference). Defaults to the feature alone.
-        /// </param>
-        public WebApplication MapAppHealthChecks(IAuthorizeData[]? healthzAuthorization = null)
+        public WebApplication MapAppHealthChecks()
         {
             var healthChecks = app.MapGroup("");
 
@@ -49,26 +45,54 @@ public static class WebApplicationExtensions
                 Predicate = static res => res.Tags.Contains("live")
             });
 
-            // The detailed report: behind its feature and never cached, as it carries each failure's exception.
-            HealthCheckOptions healthzOptions = new()
-            {
-                Predicate = _ => true,
-                ResponseWriter = WriteHealthReport
-            };
+            return app;
+        }
 
-            foreach (var path in new[] { "/healthz", "/healthz/v1" })
-            {
-                app.MapHealthChecks(path, healthzOptions)
-                   .RequireAuthorization(healthzAuthorization ?? [new AuthorizeAttribute(AppFeatures.System.Operations_View)])
-                   .Add(KeepChecksOutOfTraces);
-            }
+        /// <summary>
+        /// What bit Fabric reads (See <see cref="BitFabricPaths"/>): the detailed health report and the settings, behind
+        /// the same authorization. A signed-in user's own session with the feature reads them too.
+        /// </summary>
+        /// <param name="authorization">
+        /// What <c>/bitfabric</c> requires where this app issues OAuth tokens for it (see <c>OAuthResources</c>, which
+        /// this project cannot reference). Defaults to the feature alone.
+        /// </param>
+        /// <param name="addSettings">What only the caller's project knows of the settings, such as the api's sign-in.</param>
+        public WebApplication MapBitFabricEndpoints(IAuthorizeData[]? authorization = null, Action<HttpContext, BitFabricSettingsDto>? addSettings = null)
+        {
+            var bitFabric = app.MapGroup(BitFabricPaths.Prefix)
+                               .RequireAuthorization(authorization ?? [new AuthorizeAttribute(AppFeatures.System.Operations_View)])
+                               .WithTags(BitFabricPaths.Tag);
 
-            // How this deployment renders and caches, for the same monitor: beneath /healthz, so the token it already
-            // holds for that resource reads it too, with no second approval (See OAuthResources.CoversPath).
-            app.MapGet("/healthz/settings/v1", (IConfiguration configuration, ServerSharedSettings settings)
-                => Results.Json(DeploymentConfigurationReader.ReadMonitorSettings(configuration, settings), AppJsonContext.Default.MonitorSettingsDto))
-               .RequireAuthorization(healthzAuthorization ?? [new AuthorizeAttribute(AppFeatures.System.Operations_View)])
-               .ExcludeFromDescription();
+            // The detailed report: never cached, as a session's answer carries each failure's exception. Unhealthy answers
+            // 503 with the report in the body, as MapHealthChecks does.
+            bitFabric.MapGet(BitFabricPaths.HealthV1[BitFabricPaths.Prefix.Length..], async (HttpContext context, HealthCheckService healthChecks) =>
+            {
+                var report = await healthChecks.CheckHealthAsync(context.RequestAborted);
+
+                context.Response.Headers.CacheControl = "no-store, no-cache";
+                context.Response.Headers.Pragma = "no-cache";
+                context.Response.Headers.Expires = "Thu, 01 Jan 1970 00:00:00 GMT";
+
+                return TypedResults.Json(BuildHealthReport(context, report), AppJsonContext.Default.HealthReportDto,
+                    statusCode: report.Status is HealthStatus.Unhealthy ? StatusCodes.Status503ServiceUnavailable : StatusCodes.Status200OK);
+            })
+            .WithSummary("The detailed health report")
+            .WithDescription("Every health check's status, timing and what it talks to. A token never gets the failures' exceptions, which stay with a signed-in user's own session. Unhealthy answers 503 with the report all the same.")
+            .Produces<HealthReportDto>(StatusCodes.Status200OK)
+            .Produces<HealthReportDto>(StatusCodes.Status503ServiceUnavailable)
+            .Add(KeepChecksOutOfTraces);
+
+            bitFabric.MapGet(BitFabricPaths.SettingsV1[BitFabricPaths.Prefix.Length..], async (HttpContext context) =>
+            {
+                var settings = await DeploymentConfigurationReader.ReadBitFabricSettings(context);
+
+                addSettings?.Invoke(context, settings);
+
+                return TypedResults.Json(settings, AppJsonContext.Default.BitFabricSettingsDto);
+            })
+            .WithSummary("What is on and off in this deployment")
+            .WithDescription("The template version and options, the build, rendering and caching, security, languages, the native apps and telemetry. Never a secret: a credential is only whether it is set.")
+            .Produces<BitFabricSettingsDto>(StatusCodes.Status200OK);
 
             return app;
         }
@@ -80,7 +104,7 @@ public static class WebApplicationExtensions
         public WebApplication MapDeploymentConfiguration()
         {
             app.MapGet("/deployment-configuration", (IConfiguration configuration, ServerSharedSettings settings, IHostEnvironment environment)
-                => Results.Json(DeploymentConfigurationReader.ReadShared(configuration, settings, environment, Assembly.GetEntryAssembly()!),
+                => Results.Json(DeploymentConfigurationReader.ReadShared(configuration, settings, environment),
                                 AppJsonContext.Default.DeploymentConfigurationDto))
             .RequireAuthorization(AppFeatures.System.Operations_View)
             .ExcludeFromDescription();
@@ -185,16 +209,8 @@ public static class WebApplicationExtensions
             // including ordinary model-validation 400s, because InvalidModelStateResponseFactory throws.
             // OnStarting callbacks survive Clear(), so the baseline applies to error responses too.
 
-            // Content-Security-Policy (CSP) - Mini Version
-            // 'object-src none': Blocks legacy plugins like Flash.
-            // 'frame-ancestors self': Modern replacement for X-Frame-Options.
-            // 'form-action self': Restricts forms to only submit to your own domain (prevents form hijacking).
-            var csp = "object-src 'none'; frame-ancestors 'self'; form-action 'self'; worker-src 'self'; base-uri 'self';";
-            if (app.Environment.IsDevelopment() is false)
-            {
-                // In production, add 'upgrade-insecure-requests' to automatically upgrade any HTTP requests to HTTPS.
-                csp += " upgrade-insecure-requests;";
-            }
+            // Content-Security-Policy (CSP) - Mini Version (See AppSecurityHeaders.ContentSecurityPolicyOf)
+            var csp = AppSecurityHeaders.ContentSecurityPolicyOf(app.Environment);
 
             app.Use(async (context, next) =>
             {
@@ -209,7 +225,7 @@ public static class WebApplicationExtensions
                     // or your web server, rather than hardcoding the preload directive here.
                     if (context.Request.IsHttps && HstsExcludedHosts.Contains(context.Request.Host.Host) is false)
                     {
-                        headers.StrictTransportSecurity = "max-age=2592000"; // 30 days, the framework default.
+                        headers.StrictTransportSecurity = AppSecurityHeaders.StrictTransportSecurity;
                     }
 
                     // 2. X-Content-Type-Options
@@ -272,21 +288,13 @@ public static class WebApplicationExtensions
     /// <summary>The entry assembly's, which a Release build ends with its commit (See HealthReportDto.ApplicationVersion).</summary>
     private static readonly string? ApplicationInformationalVersion = Assembly.GetEntryAssembly()?.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion;
 
-    private static readonly DateTimeOffset ProcessStartedAt = ReadProcessStartedAt();
-
     /// <summary>The project's id in its <c>bit.json</c>, which the build reads (See BitProjectId in this project's csproj).</summary>
     private static readonly Guid? BitProjectId = Guid.TryParse(typeof(WebApplicationExtensions).Assembly
         .GetCustomAttributes<AssemblyMetadataAttribute>()
         .FirstOrDefault(attribute => attribute.Key is "BitProjectId")?.Value, out var id) && id != Guid.Empty ? id : null;
 
-    private static DateTimeOffset ReadProcessStartedAt()
-    {
-        using var process = Process.GetCurrentProcess();
-
-        return process.StartTime.ToUniversalTime();
-    }
-
-    private static Task WriteHealthReport(HttpContext context, HealthReport report)
+    /// <summary>The body of <c>/bitfabric/v1/health</c> (See HealthReportDto).</summary>
+    private static HealthReportDto BuildHealthReport(HttpContext context, HealthReport report)
     {
         var registrations = context.RequestServices.GetRequiredService<IOptions<HealthCheckServiceOptions>>().Value.Registrations.ToDictionary(r => r.Name);
         var descriptions = context.RequestServices.GetRequiredService<IOptions<HealthCheckDescriptions>>().Value;
@@ -303,7 +311,7 @@ public static class WebApplicationExtensions
             CheckedAt = context.RequestServices.GetRequiredService<TimeProvider>().GetUtcNow(),
             ApplicationVersion = ApplicationInformationalVersion,
             InstanceName = System.Environment.MachineName,
-            StartedAt = ProcessStartedAt,
+            StartedAt = DeploymentConfigurationReader.ProcessStartedAt,
             ProjectId = BitProjectId,
             Entries = report.Entries.ToDictionary(entry => entry.Key, entry =>
             {
@@ -352,7 +360,7 @@ public static class WebApplicationExtensions
             })
         };
 
-        return context.Response.WriteAsJsonAsync(body, AppJsonContext.Default.HealthReportDto, cancellationToken: context.RequestAborted);
+        return body;
     }
 
     private static void KeepChecksOutOfTraces(EndpointBuilder endpoint)

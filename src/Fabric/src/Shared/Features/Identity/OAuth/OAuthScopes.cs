@@ -13,12 +13,13 @@ public static class OAuthScopes
     public const string DevMcp = "dev-mcp";
 
     /// <summary>
-    /// What a monitor reads of a running deployment, named for the job rather than the endpoint so that reading more
-    /// later takes no second approval. Today it is the detailed health report at <c>/healthz</c>: every check's status,
-    /// but never the failures' exceptions, which can carry a server name or a connection string and stay with a
-    /// signed-in user's own session.
+    /// What bit Fabric (https://bitfabric.co) reads of a running deployment, at the addresses under <c>/bitfabric</c>
+    /// (See BitFabricPaths). Named for bit Fabric rather than for one of its jobs, so that everything it reads later comes
+    /// under the same approval. Today it is the detailed health report, every check's status but never the failures'
+    /// exceptions, which can carry a server name or a connection string and stay with a signed-in user's own session; and
+    /// the settings that say what is on and off, never a secret.
     /// </summary>
-    public const string Monitoring = "monitoring";
+    public const string BitFabric = "bitfabric";
 
     /// <summary>
     /// The chatbot's own tools at <c>/mcp</c>. Only the server-side ones are exposed there, so this scope cannot reach
@@ -32,7 +33,7 @@ public static class OAuthScopes
         // all held - which an empty set vacuously is. Consent is then the only thing standing in front of it.
         [Chat] = [],
         [DevMcp] = [AppFeatures.System.DevMcp],
-        [Monitoring] = [AppFeatures.System.Operations_View]
+        [BitFabric] = [AppFeatures.System.Operations_View]
     }.ToFrozenDictionary(StringComparer.Ordinal);
 
     /// <summary>Published as <c>scopes_supported</c> in the authorization server metadata.</summary>

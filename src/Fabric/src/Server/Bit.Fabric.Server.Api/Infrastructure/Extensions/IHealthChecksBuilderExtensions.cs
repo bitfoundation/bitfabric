@@ -26,7 +26,7 @@ public static class IHealthChecksBuilderExtensions
         /// <summary>
         /// Stands in for a check whose dependency has no configuration, and reports Degraded (See AddServerApiHealthChecks).
         /// It takes the real check's <paramref name="category"/>, so it is grouped where that check would be, and the
-        /// <see cref="HealthCheckTags.NotConfigured"/> tag, so /healthz says it is only missing its settings.
+        /// <see cref="HealthCheckTags.NotConfigured"/> tag, so /bitfabric/v1/health says it is only missing its settings.
         /// </summary>
         public IHealthChecksBuilder AddNotConfiguredCheck(string name, string category, string settings)
         {

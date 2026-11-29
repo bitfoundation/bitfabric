@@ -2014,11 +2014,20 @@
     <data name="OAuthScopeDevMcpShortDescription" xml:space="preserve">
     <value>قراءة معلومات تشخيصية عن هذا النشر.</value>
   </data>
-    <data name="OAuthScopeMonitoringDescription" xml:space="preserve">
-    <value>مراقبة هذا النشر: قراءة تقرير الحالة التفصيلي الخاص به، دون تفاصيل أخطاء ما هو معطّل.</value>
+    <data name="OAuthScopeBitFabricTitle" xml:space="preserve">
+    <value>bit Fabric</value>
   </data>
-    <data name="OAuthScopeMonitoringShortDescription" xml:space="preserve">
-    <value>مراقبة هذا التطبيق.</value>
+    <data name="OAuthScopeBitFabricDescription" xml:space="preserve">
+    <value>وصول يفعّل ميزات bit Fabric لمشروعك.</value>
+  </data>
+    <data name="OAuthScopeBitFabricShortDescription" xml:space="preserve">
+    <value>تفعيل ميزات bit Fabric لهذا التطبيق.</value>
+  </data>
+    <data name="OAuthScopeBitFabricHealthReport" xml:space="preserve">
+    <value>قراءة تقرير الحالة التفصيلي لهذا النشر، دون تفاصيل أخطاء ما هو معطّل.</value>
+  </data>
+    <data name="OAuthScopeBitFabricSettings" xml:space="preserve">
+    <value>قراءة ما هو مفعّل وما هو معطّل من ميزات هذا النشر وإعداداته، دون أي سر.</value>
   </data>
     <data name="OAuthSessionsTitle" xml:space="preserve">
     <value>التطبيقات المصرّح لها</value>
