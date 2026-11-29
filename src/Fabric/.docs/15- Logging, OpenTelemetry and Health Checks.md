@@ -320,7 +320,9 @@ holding `Operations_View` grants from a session that signed in with two factor, 
 `/bitfabric/v1/settings` from then on. The consent page shows the scope as "bit Fabric", access that turns on bit
 Fabric's features for the project, with what it covers today listed under it: the report, without the failures' error
 texts, and the settings. Named for bit Fabric rather than one of its jobs, it stays one approval: whatever bit Fabric
-reads later comes under it.
+reads later comes under it. bit Fabric is listed under `OAuth:Clients` in the server's `appsettings.json`, with its one
+redirect uri, so the consent page shows it as vouched for rather than as an application that described itself; remove
+it there if you don't use bit Fabric.
 To read the report yourself, open `/bitfabric/v1/health` on the server signed in with `Operations_View`, or ask the environment's
 dev-mcp for `GetHealth`; the app's logs say what happened around a failure.
 

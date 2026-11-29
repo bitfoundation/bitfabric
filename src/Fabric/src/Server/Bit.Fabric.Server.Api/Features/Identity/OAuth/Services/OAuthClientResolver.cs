@@ -6,7 +6,8 @@ namespace Bit.Fabric.Server.Api.Features.Identity.OAuth.Services;
 /// <summary>
 /// Turns a <c>client_id</c> into something we know enough about to show a user and to redirect to. Since MCP
 /// 2026-07-28 that id may be an https url pointing at a metadata document the client hosts itself, so fetching it and
-/// checking that it names itself <i>is</i> the registration; the operator's configuration is the only fallback.
+/// checking that it names itself <i>is</i> the registration. A client the operator configured comes first, an https id
+/// included: it is the only kind consent presents as vouched for, with the redirect uris configured for it.
 /// </summary>
 public partial class OAuthClientResolver(IFusionCache cache,
     IHttpClientFactory httpClientFactory,
@@ -36,8 +37,11 @@ public partial class OAuthClientResolver(IFusionCache cache,
         if (string.IsNullOrWhiteSpace(clientId) || clientId.Length > MaxClientIdLength)
             return null;
 
+        if (ResolveConfigured(clientId) is { } configured)
+            return configured;
+
         if (IsMetadataDocumentUrl(clientId, out var metadataUri) is false)
-            return ResolveConfigured(clientId);
+            return null;
 
         return await cache.GetOrSetAsync<OAuthClient?>($"oauth-client:{clientId}",
             async (context, token) =>

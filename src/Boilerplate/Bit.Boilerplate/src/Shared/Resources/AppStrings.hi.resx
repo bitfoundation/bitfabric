@@ -2086,6 +2086,9 @@
     <data name="OAuthErrorTwoFactorRequired" xml:space="preserve">
     <value>इस एप्लिकेशन के लिए दो-कारक प्रमाणीकरण ज़रूरी है। इसे अपने खाते की सेटिंग्स में चालू करें, दोबारा साइन इन करें, फिर एप्लिकेशन से नए सिरे से शुरू करें।</value>
   </data>
+    <data name="OAuthErrorAccountChanged" xml:space="preserve">
+    <value>यह अनुरोध दिखाए जाने के बाद आपने खाता बदल दिया। इसे अधिकृत करने से पहले इसे फिर से देखें।</value>
+  </data>
   <!--#if (multitenant == true) -->
     <data name="OAuthConsentWorkspace" xml:space="preserve">
     <value>कार्यक्षेत्र</value>

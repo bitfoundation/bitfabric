@@ -2086,6 +2086,9 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <data name="OAuthErrorTwoFactorRequired" xml:space="preserve">
     <value>Deze applicatie vereist tweefactorauthenticatie. Zet die aan in uw accountinstellingen, meld u opnieuw aan en begin daarna opnieuw vanuit de applicatie.</value>
   </data>
+    <data name="OAuthErrorAccountChanged" xml:space="preserve">
+    <value>U bent van account gewisseld nadat dit verzoek werd getoond. Bekijk het opnieuw voordat u het autoriseert.</value>
+  </data>
   <!--#if (multitenant == true) -->
     <data name="OAuthConsentWorkspace" xml:space="preserve">
     <value>Werkruimte</value>

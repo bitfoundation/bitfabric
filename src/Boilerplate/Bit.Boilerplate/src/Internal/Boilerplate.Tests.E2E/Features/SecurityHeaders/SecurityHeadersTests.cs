@@ -29,6 +29,7 @@ public partial class SecurityHeadersTests
     [TestMethod]
     [DataRow(DeployedApps.AdminPanel, "en-US/", true, DisplayName = "AdminPanel page (Server.Web, App.razor)")]
     [DataRow(DeployedApps.Todo, "en-US/", true, DisplayName = "Todo page (Server.Web, App.razor)")]
+    [DataRow(DeployedApps.AdminPanel, "en-US/oauth-consent", true, DisplayName = "AdminPanel OAuth consent page, which must not be framed (Server.Web, App.razor)")]
     [DataRow(DeployedApps.Sales, "", false, DisplayName = "Sales culture redirect (302)")]
     [DataRow(DeployedApps.Sales, "sitemap.xml", false, DisplayName = "Sales sitemap.xml")]
     [DataRow(DeployedApps.Sales, "openapi/v1.json", false, DisplayName = "Sales OpenAPI document (integrated API)")]

@@ -2086,6 +2086,9 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <data name="OAuthErrorTwoFactorRequired" xml:space="preserve">
     <value>Den här applikationen kräver tvåfaktorsautentisering. Slå på den i dina kontoinställningar, logga in igen och börja sedan om från applikationen.</value>
   </data>
+    <data name="OAuthErrorAccountChanged" xml:space="preserve">
+    <value>Du bytte konto efter att den här begäran visades. Granska den igen innan du auktoriserar den.</value>
+  </data>
   <!--#if (multitenant == true) -->
     <data name="OAuthConsentWorkspace" xml:space="preserve">
     <value>Arbetsyta</value>

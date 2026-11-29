@@ -2086,6 +2086,9 @@
     <data name="OAuthErrorTwoFactorRequired" xml:space="preserve">
     <value>این برنامه به ورود دو مرحله‌ای نیاز دارد. آن را در تنظیمات حسابتان روشن کنید، دوباره وارد شوید، و بعد از خود برنامه از نو شروع کنید.</value>
   </data>
+    <data name="OAuthErrorAccountChanged" xml:space="preserve">
+    <value>پس از نمایش این درخواست، حساب کاربری را عوض کردید. پیش از اجازه دادن، دوباره آن را بررسی کنید.</value>
+  </data>
   <!--#if (multitenant == true) -->
     <data name="OAuthConsentWorkspace" xml:space="preserve">
     <value>فضای کاری</value>

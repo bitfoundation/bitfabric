@@ -42,4 +42,11 @@ public partial class OAuthAuthorizeRequestDto
     /// tenant asked for" and quietly grant the session's tenant instead of <c>invalid_request</c>.
     /// </summary>
     public string? TenantId { get; set; }
+
+    /// <summary>
+    /// Not a wire parameter: the account Review answered for (See OAuthConsentDto.UserId), which the consent page sends
+    /// back with its approval. Approve refuses it when the session is another account's by then, switched in another tab
+    /// for example, so an approval never goes to an account the page didn't show.
+    /// </summary>
+    public Guid? UserId { get; set; }
 }

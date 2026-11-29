@@ -2086,6 +2086,9 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <data name="OAuthErrorTwoFactorRequired" xml:space="preserve">
     <value>Esta aplicación requiere autenticación en dos pasos. Actívela en la configuración de su cuenta, inicie sesión de nuevo y vuelva a empezar desde la aplicación.</value>
   </data>
+    <data name="OAuthErrorAccountChanged" xml:space="preserve">
+    <value>Cambió de cuenta después de que se mostrara esta solicitud. Revísela de nuevo antes de autorizarla.</value>
+  </data>
   <!--#if (multitenant == true) -->
     <data name="OAuthConsentWorkspace" xml:space="preserve">
     <value>Espacio de trabajo</value>

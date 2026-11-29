@@ -2086,6 +2086,9 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
     <data name="OAuthErrorTwoFactorRequired" xml:space="preserve">
     <value>Denne applikation kræver totrinsbekræftelse. Slå det til i dine kontoindstillinger, log ind igen, og start forfra fra applikationen.</value>
   </data>
+    <data name="OAuthErrorAccountChanged" xml:space="preserve">
+    <value>Du skiftede konto, efter at denne anmodning blev vist. Gennemgå den igen, før du godkender den.</value>
+  </data>
   <!--#if (multitenant == true) -->
     <data name="OAuthConsentWorkspace" xml:space="preserve">
     <value>Arbejdsområde</value>

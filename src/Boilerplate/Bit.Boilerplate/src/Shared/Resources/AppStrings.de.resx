@@ -2086,6 +2086,9 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <data name="OAuthErrorTwoFactorRequired" xml:space="preserve">
     <value>Diese Anwendung erfordert Zwei-Faktor-Authentifizierung. Aktivieren Sie sie in Ihren Kontoeinstellungen, melden Sie sich erneut an und starten Sie dann von der Anwendung aus neu.</value>
   </data>
+    <data name="OAuthErrorAccountChanged" xml:space="preserve">
+    <value>Sie haben das Konto gewechselt, nachdem diese Anfrage angezeigt wurde. Prüfen Sie sie erneut, bevor Sie sie autorisieren.</value>
+  </data>
   <!--#if (multitenant == true) -->
     <data name="OAuthConsentWorkspace" xml:space="preserve">
     <value>Arbeitsbereich</value>

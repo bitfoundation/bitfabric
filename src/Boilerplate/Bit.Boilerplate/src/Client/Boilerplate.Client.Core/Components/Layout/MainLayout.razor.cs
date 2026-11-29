@@ -39,6 +39,8 @@ public partial class MainLayout : IAsyncDisposable
 
     private BitDir? currentDir;
     private bool? isIdentityPage;
+    /// <summary>Null until the authentication state is first read.</summary>
+    private bool? isSignedIn;
     private UserDto? currentUser;
     //#if (multitenant == true)
     private TenantDto? currentTenant;
@@ -196,6 +198,18 @@ public partial class MainLayout : IAsyncDisposable
     {
         var authUser = (await task).User;
 
+        if (isSignedIn != authUser.IsAuthenticated())
+        {
+            isSignedIn = authUser.IsAuthenticated();
+
+            // The OAuth consent page's layout follows it. Only once a page was routed to: before that, SetRouteData would
+            // take every page for one that was not found.
+            if (currentRouteData is not null)
+            {
+                SetRouteData();
+            }
+        }
+
         await SetNavPanelItems(authUser);
 
         using var currentCts = getCurrentUserCts;
@@ -295,6 +309,14 @@ public partial class MainLayout : IAsyncDisposable
 
         if (type.Namespace?.Contains("Client.Core.Components.Pages.Identity") is true)
         {
+            // The OAuth consent page is answered signed in, in the app's own layout, whose account menu switches the tenant
+            // or the account the answer is for; signed out, it is on its way to the sign-in page, in that page's layout.
+            if (type == typeof(Pages.Identity.OAuth.ConsentPage) && isSignedIn is not false)
+            {
+                isIdentityPage = isSignedIn is null ? null : false;
+                return;
+            }
+
             isIdentityPage = true;
             pubSubService.Publish(ClientAppMessages.CLOSE_NAV_PANEL);
             return;
