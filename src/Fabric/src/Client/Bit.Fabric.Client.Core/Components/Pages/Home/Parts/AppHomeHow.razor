@@ -1,0 +1,12 @@
+@inherits AppComponentBase
+@* An info toggle under a tile's line that opens how it is done. Closed, its text stays in the page as hidden="until-found":
+   search engines, find-in-page and the page's Markdown copy read it. *@
+
+<div class="ahh">
+    <BitToggleButton Id="@ToggleId" Variant="BitVariant.Text" Size="BitSize.Small" Text="@Localizer[nameof(AppStrings.AppHomeHow)]"
+                     IconName="@BitIconName.Info" AriaMode="BitToggleButtonAriaMode.Expanded" AriaControls="@($"{Id}-content")"
+                     @bind-Checked:get="isOpen" @bind-Checked:set="WrapHandled<bool>(Toggle)" />
+    <BitCollapse Id="@Id" @bind-Expanded:get="isOpen" @bind-Expanded:set="WrapHandled<bool>(Toggle)" HiddenUntilFound NoPadding LabelledBy="@ToggleId">
+        <BitText Typography="BitTypography.Body2" Class="ahh-text">@Text</BitText>
+    </BitCollapse>
+</div>

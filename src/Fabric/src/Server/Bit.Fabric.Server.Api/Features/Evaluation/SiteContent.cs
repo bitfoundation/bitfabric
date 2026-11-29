@@ -1,8 +1,8 @@
 namespace Bit.Fabric.Server.Api.Features.Evaluation;
 
 /// <summary>
-/// What the assistant and the evaluation agent read of bit Fabric: every public page as Markdown, from the web app's own
-/// <c>/llms-full.txt</c> and <c>/{page}.md</c> (See Server.Web's PageMarkdown), and the license, from bitfoundation/bitfabric's
+/// What the assistant reads of bit Fabric: every public page as Markdown, from the web app's own
+/// <c>/llms-full.txt</c> and <c>/{page}.txt</c> (See Server.Web's PageMarkdown), and the license, from bitfoundation/bitfabric's
 /// LICENSE.md. Each is kept an hour; one that can't be read is asked for again a minute later, and the assistant answers
 /// without it meanwhile.
 /// </summary>
@@ -25,7 +25,7 @@ public partial class SiteContent(IHttpClientFactory httpClientFactory, IFusionCa
         if (PagePath().IsMatch(page) is false)
             return Task.FromResult<string?>(null);
 
-        return Read(new Uri(Site(webAppUrl), page is "/" ? "/index.md" : $"{page}.md"), cancellationToken);
+        return Read(new Uri(Site(webAppUrl), page is "/" ? "/index.txt" : $"{page}.txt"), cancellationToken);
     }
 
     /// <summary>

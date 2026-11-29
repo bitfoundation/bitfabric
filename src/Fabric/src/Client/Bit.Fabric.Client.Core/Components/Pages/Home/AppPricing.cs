@@ -8,7 +8,7 @@ public sealed record AppPricingPlan(string Name, string Audience, string Price, 
 
 /// <summary>
 /// What <c>/pricing</c> says (bitfabric-internal/specs/home-page.md; bitfabric-internal/specs/product.md, Business model), written once:
-/// <see cref="PricingPage"/> renders it, and <c>/pricing.md</c> writes the same as Markdown for AI agents (See
+/// <see cref="PricingPage"/> renders it, and <c>/pricing.txt</c> writes the same as Markdown for AI agents (See
 /// <see cref="Markdown"/>), so the two can't say different things. The plans: a person's or a company's first project free,
 /// with a month's trial of monitoring; €10 a month for up to three projects, while gross revenue plus funding raised over the
 /// last 12 months is under €1 million, self-declared; €80 for every project, or above that line; open source projects and
@@ -19,7 +19,7 @@ public sealed record AppPricingPlan(string Name, string Audience, string Price, 
 public static class AppPricing
 {
     /// <summary>The page as Markdown, which Server.Web serves.</summary>
-    public const string MarkdownUrl = "/pricing.md";
+    public const string MarkdownUrl = "/pricing.txt";
 
     // The plans, in euros excluding VAT (bitfabric-internal/specs/product.md, Business model). Yearly is ten months for twelve.
     public const int ProProjects = 3;

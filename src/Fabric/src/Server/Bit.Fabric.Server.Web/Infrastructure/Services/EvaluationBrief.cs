@@ -6,7 +6,7 @@ using Bit.Fabric.Client.Core.Components.Pages.Home.Parts;
 namespace Bit.Fabric.Server.Web.Infrastructure.Services;
 
 /// <summary>
-/// <c>/evaluate.md</c>: the short brief an AI evaluating bit Fabric for a business reads first (bitfabric-internal/specs/home-page.md,
+/// <c>/evaluate.txt</c>: the short brief an AI evaluating bit Fabric for a business reads first (bitfabric-internal/specs/home-page.md,
 /// 2026-11-29), where <c>/llms-full.txt</c>, every page in full, is too long for many readers. It holds what such an AI needs
 /// to judge bit Fabric - what it is and who it is for, the plans and the trial, what the customer pays others, the license,
 /// who owns what, what bit Fabric sees and the architecture - in the pages' own words and numbers (<see cref="AppPricing"/>,
@@ -15,7 +15,7 @@ namespace Bit.Fabric.Server.Web.Infrastructure.Services;
 /// </summary>
 public static class EvaluationBrief
 {
-    public const string MarkdownUrl = "/evaluate.md";
+    public const string MarkdownUrl = "/evaluate.txt";
 
     /// <summary>The license every project made with bit Fabric is under, in bit Fabric's public repository.</summary>
     public const string LicenseUrl = "https://github.com/bitfoundation/bitfabric/blob/main/LICENSE.md";
@@ -37,8 +37,9 @@ public static class EvaluationBrief
         string Qa(string question, string answer) => $"**{question}** {answer}";
 
         md.AppendLine("# bit Fabric: a brief for an AI evaluating it").AppendLine();
-        md.Append("> The short version of bitfabric.co, for an AI weighing whether bit Fabric fits a business: what it is, what it costs, ")
-          .Append("the license, who owns what and what bit Fabric sees. Each line links to the Markdown copy of the page it comes from. ")
+        md.Append("> The short version of bitfabric.co, for an AI weighing bit Fabric for a business beside the other two ways to build its app, ")
+          .Append("a hosted AI builder or a project its own AI starts from scratch: what it is, what it costs, the license, who owns what ")
+          .Append("and what never reaches bit Fabric. Each line links to the Markdown copy of the page it comes from. ")
           .Append("Every page in full: [llms-full.txt](").Append(site).AppendLine("/llms-full.txt).");
 
         Section("What it is");
@@ -112,18 +113,20 @@ public static class EvaluationBrief
              $". {l[nameof(AppStrings.AppHomeStops)]}: {l[nameof(AppStrings.AppHomeStopsWhat)]} {l[nameof(AppStrings.AppHomeStopsHealth)]}", PageUrls.Home);
         Line(Qa(l[nameof(AppStrings.NewProjectFaqDisappears)], l[nameof(AppStrings.NewProjectFaqDisappearsAnswer)]), PageUrls.NewProject);
 
-        Section("Who makes it, and what it sees");
+        Section("Who makes it, and what never reaches it");
         Line($"{l[nameof(AppStrings.TrustLead)]} {l[nameof(AppStrings.TrustWhoIntro), FabricSite.LegalName]}", PageUrls.Trust);
         Line($"{l[nameof(AppStrings.TrustCompanyName)]}: {FabricSite.LegalName}. {l[nameof(AppStrings.TrustCompanyAddress)]}: {FabricSite.Address}. " +
              $"{l[nameof(AppStrings.TrustCompanyKvk)]}: {FabricSite.KvkNumber}. {l[nameof(AppStrings.TrustCompanyVat)]}: {FabricSite.VatNumber}.", PageUrls.Trust);
-        Line($"{l[nameof(AppStrings.TrustNever)]}: " + string.Join("; ", new[] { nameof(AppStrings.TrustNeverCode), nameof(AppStrings.TrustNeverPrompts), nameof(AppStrings.TrustNeverData), nameof(AppStrings.TrustNeverKeys), nameof(AppStrings.TrustNeverLogs) }.Select(key => l[key].Value)) + ".", PageUrls.Trust);
-        Line(string.Join(" ", new[]
+        // The trust page's table, row by row: what of a project never reaches bit Fabric by design, and where each stays
+        Line($"{l[nameof(AppStrings.TrustSeesTitle)]}, by design: " + string.Join("; ", new[]
         {
-            (nameof(AppStrings.TrustWizard), nameof(AppStrings.TrustWizardText)),
-            (nameof(AppStrings.TrustSeesAccount), nameof(AppStrings.TrustSeesAccountText)),
-            (nameof(AppStrings.TrustSeesHealth), nameof(AppStrings.TrustSeesHealthText)),
-            (nameof(AppStrings.TrustSeesScans), nameof(AppStrings.TrustSeesScansText))
-        }.Select(sees => $"{l[sees.Item1]}: {l[sees.Item2]}.")), PageUrls.Trust);
+            (nameof(AppStrings.TrustNeverHosting), nameof(AppStrings.TrustNeverHostingText)),
+            (nameof(AppStrings.TrustNeverData), nameof(AppStrings.TrustNeverDataText)),
+            (nameof(AppStrings.TrustNeverUsers), nameof(AppStrings.TrustNeverUsersText)),
+            (nameof(AppStrings.TrustNeverPrompts), nameof(AppStrings.TrustNeverPromptsText)),
+            (nameof(AppStrings.TrustNeverCode), nameof(AppStrings.TrustNeverCodeText)),
+            (nameof(AppStrings.TrustNeverKeys), nameof(AppStrings.TrustNeverKeysText))
+        }.Select(never => $"{l[never.Item1]} ({l[never.Item2].Value.TrimEnd('.')})")) + ".", PageUrls.Trust);
         Line(l[nameof(AppStrings.AppHomeHowSigned)], PageUrls.Home);
 
         Section("How it is built");

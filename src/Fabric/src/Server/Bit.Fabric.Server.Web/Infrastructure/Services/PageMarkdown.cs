@@ -19,8 +19,11 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
 {
     public const string HttpClientName = nameof(PageMarkdown);
 
-    /// <summary>The address a page's copy is served at: <c>/features.md</c>, and <c>/index.md</c> for the home page.</summary>
-    public static string MarkdownUrl(string page) => page is "/" ? "/index.md" : $"{page}.md";
+    /// <summary>
+    /// The address a page's copy is served at, as plain text every browser shows and every AI's web fetch reads:
+    /// <c>/features.txt</c>, and <c>/index.txt</c> for the home page.
+    /// </summary>
+    public static string MarkdownUrl(string page) => page is "/" ? "/index.txt" : $"{page}.txt";
 
     /// <summary>
     /// What drops out of a page before it is written as Markdown: the controls, the pictures without words, what is marked to
@@ -109,9 +112,9 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
 
     /// <summary>
     /// Every public page's copy, one after another, for <c>/llms-full.txt</c> and the assistant: <see cref="FirstPages"/>
-    /// first, then the sitemap's order, then <see cref="LastPages"/>, each under its address, without <see cref="RepeatedPages"/>. Null when a page can't
-    /// be read, so an incomplete site is never served or cached. One request makes them at a time; the others wait and find
-    /// them in the cache.
+    /// first, then the sitemap's order, then <see cref="LastPages"/>, each under its address, without <see cref="RepeatedPages"/>
+    /// and with each part several pages share once (<see cref="WithoutRepeats"/>). Null when a page can't be read, so an
+    /// incomplete site is never served or cached. One request makes them at a time; the others wait and find them in the cache.
     /// </summary>
     public async Task<string?> All(IEnumerable<string> pages, Uri origin, CancellationToken cancellationToken)
     {
@@ -121,7 +124,9 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
         {
             var text = new StringBuilder();
             text.Append("# bit Fabric: every page of bitfabric.co\n\n");
-            text.Append("> Each public page of the site as Markdown, in English, one after another under its address. The site's index is llms.txt.\n");
+            text.Append("> Each public page of the site as Markdown, in English, one after another under its address. A part several pages share is given once, where it first appears. The site's index is llms.txt.\n");
+
+            var seen = new HashSet<string>(StringComparer.Ordinal);
 
             foreach (var page in pages.Where(page => RepeatedPages.Contains(page) is false)
                                       .OrderBy(Rank))
@@ -130,7 +135,7 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
                     return null;
 
                 text.Append("\n\n---\n\n");
-                text.Append(markdown);
+                text.Append(WithoutRepeats(markdown, seen));
             }
 
             return text.ToString();
@@ -139,6 +144,46 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
         {
             allPages.Release();
         }
+    }
+
+    /// <summary>The shortest block <see cref="WithoutRepeats"/> drops when it repeats: below it, a word or a link that only reads in its place.</summary>
+    public const int MinRepeatLength = 25;
+
+    /// <summary>
+    /// A page's Markdown without the blocks a page before it already had, so a part several pages share - the call to start,
+    /// what every agent can do, the plans - is read once, where it first appears, and the whole site stays small enough for an
+    /// AI's web fetch to read in one go. A heading goes with the block under it, so a question never loses its answer, nor an
+    /// answer its question. The page's title and address, its first block, always stay, and so does a short block.
+    /// </summary>
+    private static string WithoutRepeats(string markdown, HashSet<string> seen)
+    {
+        var blocks = markdown.Split("\n\n");
+        var kept = new List<string> { blocks[0] };
+
+        for (var i = 1; i < blocks.Length; i++)
+        {
+            var unit = blocks[i];
+            while (IsHeading(blocks[i]) && i + 1 < blocks.Length)
+            {
+                unit += "\n\n" + blocks[++i];
+            }
+
+            var key = unit.Trim();
+            if (key.Length < MinRepeatLength || seen.Add(key))
+            {
+                kept.Add(unit);
+            }
+        }
+
+        return string.Join("\n\n", kept);
+    }
+
+    private static bool IsHeading(string block)
+    {
+        var line = block.Trim();
+        return line.StartsWith('#')
+            || line.StartsWith("- #", StringComparison.Ordinal)
+            || (line.StartsWith("**", StringComparison.Ordinal) && line.EndsWith("**", StringComparison.Ordinal) && line.Contains('\n') is false);
     }
 
     /// <summary>Where a page goes in <c>/llms-full.txt</c>: <see cref="FirstPages"/> in their order, every other page in the sitemap's, then <see cref="LastPages"/>.</summary>

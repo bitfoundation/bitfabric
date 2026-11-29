@@ -4,7 +4,7 @@ namespace Bit.Fabric.Client.Core.Components.Pages.Home;
 /// bitfabric.co/pricing: the plans, what the money pays for, examples of who
 /// pays what, why a serious product costs less here, what stays true whatever the
 /// visitor pays, what they pay others and the questions they ask, then the way to start. Its words are
-/// <see cref="AppPricing"/>'s, which /pricing.md writes out too.
+/// <see cref="AppPricing"/>'s, which /pricing.txt writes out too.
 /// </summary>
 public partial class PricingPage
 {

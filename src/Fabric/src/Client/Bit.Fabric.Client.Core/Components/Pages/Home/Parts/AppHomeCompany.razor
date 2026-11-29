@@ -34,5 +34,17 @@
             }
         </ul>
         <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.AppHomeBitFabricIsBuiltOnBitPlatformOpenOn)]</BitText>
+        @* The co-founders by their public profiles only, without names or photos *@
+        <BitText Typography="BitTypography.Subtitle2" Element="p" Id="ahco-founders-title" Class="ahco-founders-title">@Localizer[nameof(AppStrings.TrustCoFounders)]</BitText>
+        <ol class="ahco-founders" aria-labelledby="ahco-founders-title">
+            @foreach (var (founder, index) in FabricSite.CoFounders.Select((founder, index) => (founder, index + 1)))
+            {
+                <li @key="founder.GitHub">
+                    <BitLink Href="@founder.GitHub" AriaLabel="@Localizer[nameof(AppStrings.TrustCoFounderOn), index, "GitHub"]">GitHub</BitLink>
+                    <span aria-hidden="true">·</span>
+                    <BitLink Href="@founder.LinkedIn" AriaLabel="@Localizer[nameof(AppStrings.TrustCoFounderOn), index, "LinkedIn"]">LinkedIn</BitLink>
+                </li>
+            }
+        </ol>
     </div>
 </div>

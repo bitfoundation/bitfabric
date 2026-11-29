@@ -27,16 +27,13 @@ public partial class EvaluationOutcome
 public enum EvaluationSource
 {
     /// <summary>The chat panel, opened from the home page's fact-check band.</summary>
-    Chat,
-
-    /// <summary>The visitor's own AI, through /evaluate-mcp.</summary>
-    Mcp
+    Chat
 }
 
 /// <summary>Whether the evaluation convinced the visitor that bit Fabric is worth starting with.</summary>
 public enum EvaluationConvinced
 {
-    /// <summary>Not said, which is every evaluation through the visitor's own AI.</summary>
+    /// <summary>The visitor didn't say.</summary>
     Unknown,
     Yes,
     No

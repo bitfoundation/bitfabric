@@ -68,3 +68,23 @@
         letter-spacing: -.02em;
     }
 }
+
+// The co-founders as numbered lines of links, under a line set apart from the numbers above
+.ahco-founders-title {
+    margin: 0;
+    padding-top: 1rem;
+    border-top: 1px solid $bit-color-border-secondary;
+}
+
+.ahco-founders {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    margin: 0;
+    padding-inline-start: 1.25rem;
+    color: $bit-color-foreground-secondary;
+
+    li > span {
+        margin-inline: .375rem;
+    }
+}

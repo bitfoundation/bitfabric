@@ -2141,7 +2141,7 @@
     <value>برای ساختن با هوش مصنوعی در ادامه: یک Agent هوش مصنوعی برای خودتان، مثل Claude Code یا GitHub Copilot.</value>
   </data>
     <data name="NewProjectPrivacy" xml:space="preserve">
-    <value>حساب کاربری لازم نیست. bit Fabric نام پروژه‌تان و انتخاب‌هایی را که این‌جا می‌کنید می‌بیند، تا اگر مشکلی پیش آمد بتوانیم کمک کنیم، و هرگز کد، داده، کاربران یا پرامپت‌های آن را نمی‌بیند.</value>
+    <value>حساب کاربری لازم نیست. بنا به طراحی، کد، داده، کاربران و promptهای پروژه‌تان هرگز به bit Fabric نمی‌رسند.</value>
   </data>
     <data name="NewProjectMailSubject" xml:space="preserve">
     <value>ساختن {0} با bit Fabric</value>
@@ -2268,12 +2268,6 @@
   </data>
     <data name="NewProjectFaqEnglishLettersAnswer" xml:space="preserve">
     <value>این نام بخشی از کدتان می‌شود و در کد فقط حروف و عددهای انگلیسی همه‌جا درست کار می‌کنند. نامی که مردم در اپ، استورها و زبانهٔ مرورگر می‌بینند می‌تواند به هر زبانی باشد.</value>
-  </data>
-    <data name="NewProjectFaqKeepName" xml:space="preserve">
-    <value>نام را می‌بینید؟</value>
-  </data>
-    <data name="NewProjectFaqKeepNameAnswer" xml:space="preserve">
-    <value>بله. bit Fabric نام پروژه‌تان و انتخاب‌هایی را که این‌جا می‌کنید می‌بیند، تا اگر مشکلی پیش آمد بتوانیم کمک کنیم. هرگز کد، داده، کاربران یا پرامپت‌های آن را نمی‌بیند.</value>
   </data>
     <data name="NewProjectHelpGoalTitle" xml:space="preserve">
     <value>محصول واقعی یا امتحان سریع؟</value>
@@ -2433,12 +2427,6 @@
   </data>
     <data name="NewProjectFaqErrorsAccountAnswer" xml:space="preserve">
     <value>بله، به نام خودتان: حساب Sentry در sentry.io، یا یک حساب Azure برای Application Insights. پروژه‌تان برایش آماده است و هوش مصنوعی‌تان قدم‌به‌قدم کمکتان می‌کند کلیدش را بچسبانید.</value>
-  </data>
-    <data name="NewProjectFaqErrorsSeen" xml:space="preserve">
-    <value>bit Fabric خطاهای من را می‌بیند؟</value>
-  </data>
-    <data name="NewProjectFaqErrorsSeenAnswer" xml:space="preserve">
-    <value>نه. روی سرور خودتان می‌مانند یا به حساب خودتان در Sentry یا Microsoft می‌روند. bit Fabric فقط سلامت اپ‌تان را می‌بیند: اینکه خودش و هر کدام از اجزایش کار می‌کنند یا نه.</value>
   </data>
     <data name="NewProjectFaqErrorsLater" xml:space="preserve">
     <value>بعداً می‌توانم عوضش کنم؟</value>
@@ -2612,7 +2600,7 @@
     <value>حساب کاربری لازم دارم؟</value>
   </data>
     <data name="NewProjectFaqAccountAnswer" xml:space="preserve">
-    <value>نه. فقط اگر بخواهید ما مراقب اپ منتشرشده‌تان باشیم و وقتی چیزی خراب شد خبرتان کنیم، بعداً یکی می‌سازید.</value>
+    <value>برای شروع نه. وقتی License پروژه‌تان را بگیرید، از جمله License رایگان پروژهٔ اول، یا بخواهید ما مراقب اپ منتشرشده‌تان باشیم و وقتی چیزی خراب شد خبرتان کنیم، یکی می‌سازید.</value>
   </data>
     <data name="NewProjectFaqCost" xml:space="preserve">
     <value>چقدر خرج دارد؟</value>
@@ -2626,12 +2614,12 @@
     <data name="NewProjectFaqReadyAnswer" xml:space="preserve">
     <value>بله. ورود با Passkey و تأیید دومرحله‌ای، نقش‌ها و دسترسی‌ها، جدا ماندن داده‌های هر شرکت در سمت سرور، و تست‌ها و بررسی‌های خودکار از همان دقیقهٔ اول آماده‌اند.</value>
   </data>
-    <data name="NewProjectFaqWhatWeSee" xml:space="preserve">
-    <value>شما چه چیزی از پروژه‌ام را می‌بینید؟</value>
-  </data>
-    <data name="NewProjectFaqWhatWeSeeAnswer" xml:space="preserve">
-    <value>نامش و انتخاب‌هایی که این‌جا می‌کنید، تا اگر مشکلی پیش آمد بتوانیم کمک کنیم. هرگز کد، داده، کاربران یا پرامپت‌های آن را نمی‌بینیم.</value>
-  </data>
+    <data name="NewProjectFaqNeverReaches" xml:space="preserve">
+      <value>چه چیزی از پروژه‌ام هرگز به bit Fabric نمی‌رسد؟</value>
+    </data>
+    <data name="NewProjectFaqNeverReachesAnswer" xml:space="preserve">
+      <value>بنا به طراحی، کد، داده، کاربران و promptهایش: روی رایانهٔ شما، روی سرور شما و پیش AIای که انتخاب می‌کنید می‌مانند.</value>
+    </data>
     <data name="NewProjectFaqDisappears" xml:space="preserve">
     <value>اگر bit Fabric تعطیل شود چه؟</value>
   </data>
@@ -3862,9 +3850,9 @@
     <data name="AppHomeOneTapAndTheCodeIsInNothingToCopy" xml:space="preserve">
     <value>یک لمس، و کد وارد شد. چیزی برای کپی کردن نیست.</value>
   </data>
-    <data name="AppHomeOnlyItsHealthNeverYourData" xml:space="preserve">
-    <value>فقط سلامتش، هرگز داده‌هایتان</value>
-  </data>
+    <data name="AppHomeNeverYourDataOrYourUsers" xml:space="preserve">
+      <value>هرگز داده‌ها یا کاربرانتان</value>
+    </data>
     <data name="AppHomeOnlyThisApp" xml:space="preserve">
     <value>فقط همین اپ</value>
   </data>
@@ -5006,7 +4994,7 @@
     <value>خود bit Fabric هم با bit Fabric ساخته شده. الان روی وب‌سایتش هستید، و روی Android، iOS، Windows و macOS هم هست.</value>
   </data>
     <data name="AppHomeBitFabricKeepsAnEyeOnYourLiveAppAnd" xml:space="preserve">
-    <value>bit Fabric حواسش به اپ live شما هست و پیش از کاربرانتان به شما خبر می‌دهد. فقط سلامتش و آنچه هر بازدیدکننده‌ای می‌بیند را می‌خواند، هرگز داده‌هایتان را.</value>
+    <value>bit Fabric حواسش به اپ live شما هست و پیش از کاربرانتان به شما خبر می‌دهد. بنا به طراحی، هرگز به داده‌ها یا کاربرانتان نمی‌رسد.</value>
   </data>
     <data name="AppHomeBitFabricNeverSeesYourCodeDataOr" xml:space="preserve">
     <value>bit Fabric هرگز کد، داده یا promptهای شما را نمی‌بیند.</value>
@@ -5915,7 +5903,7 @@
     <value>اولین اپ‌تان را اضافه کنید</value>
   </data>
   <data name="MonitoringAddYourFirstAppHelp" xml:space="preserve">
-    <value>آدرسش را وارد کنید و bit Fabric را در صفحهٔ ورود خود اپ‌تان تأیید کنید. bit Fabric فقط health report آن را می‌خواند.</value>
+    <value>آدرسش را وارد کنید و bit Fabric را در صفحهٔ ورود خود اپ‌تان تأیید کنید. بنا به طراحی، داده‌ها و کاربران اپ شما هرگز به bit Fabric نمی‌رسند.</value>
   </data>
   <data name="MonitoringAllProjectsFine" xml:space="preserve">
     <value>همهٔ {0} پروژه سالم‌اند.</value>
@@ -6008,7 +5996,7 @@
     <value>ادامه برای تأیید در اپ شما</value>
   </data>
   <data name="MonitoringApprovalHelp" xml:space="preserve">
-    <value>اپ شما از شما می‌خواهد با تأیید دومرحله‌ای وارد شوید و خواندن سلامتش را تأیید کنید. bit Fabric هیچ چیز دیگری نمی‌خواند.</value>
+    <value>اپ شما از شما می‌خواهد با تأیید دومرحله‌ای وارد شوید و خواندن سلامتش را تأیید کنید. بنا به طراحی، داده‌ها و کاربرانش هرگز به bit Fabric نمی‌رسند.</value>
   </data>
   <data name="MonitoringNoAppAnswered" xml:space="preserve">
     <value>هیچ اپ bit Fabric آنجا جواب نداد</value>
@@ -8962,10 +8950,10 @@
     <value>آنچه باید بداند را می‌پرسد، برنامه می‌ریزد، طراحی را روی همهٔ دستگاه‌ها در Workbench نشانتان می‌دهد، بعد می‌سازد، تست می‌کند و کارش را review می‌کند، پیش از آنکه بگوید تمام شد.</value>
   </data>
     <data name="AppHomeHowDeploy" xml:space="preserve">
-    <value>روی سرور خودتان deploy کنید</value>
+    <value>هر جا که بخواهید منتشر کنید</value>
   </data>
     <data name="AppHomeHowDeployText" xml:space="preserve">
-    <value>هر سرور Linux. بعد bit Fabric سلامتش و آنچه هر بازدیدکننده‌ای می‌تواند ببیند را زیر نظر می‌گیرد، نه داده‌هایش را.</value>
+    <value>Azure، AWS یا هر Hosting که خودتان انتخاب کنید. بعد bit Fabric آن را زیر نظر می‌گیرد و بنا به طراحی هرگز به داده‌ها یا کاربرانش نمی‌رسد.</value>
   </data>
     <data name="AppHomeHowSigned" xml:space="preserve">
     <value>ابزاری که این خط نصب می‌کند source-available است، با GitHub Actions ساخته، امضا و attest شده، پس می‌توانید بررسی کنید آنچه اجرا می‌کنید همانی است که منتشر شده.</value>
@@ -8980,7 +8968,7 @@
     <value>آیا باید برنامه‌نویس باشم؟</value>
   </data>
     <data name="AppHomeAnswerDeveloper" xml:space="preserve">
-    <value>نه. bit Fabric سادگی یک AI app builder را روی کامپیوتر خودتان به شما می‌دهد: AI Agent خودتان اپ‌تان را می‌سازد و نگه‌داری‌اش می‌کند، و شما هیچ‌وقت کدش را نمی‌نویسید. آنچه لازم دارید یک AI coding agent است که داخل پروژه‌تان کار می‌کند، مثل Claude Code، Codex یا GitHub Copilot، نه یک پنجرهٔ چت. می‌پرسد چه چیزهایی را باید بداند، برنامه می‌ریزد، طراحی را نشانتان می‌دهد، می‌سازد، تست‌ها را اجرا می‌کند و کارش را review می‌کند پیش از آنکه بگوید تمام شد. وقتی اپ‌تان live شد، bit Fabric می‌تواند مراقبش باشد، و skillهای AI شما مشکلاتش را پیدا و رفع می‌کنند.</value>
+    <value>نه. bit Fabric سادگی یک AI app builder را روی کامپیوتر خودتان به شما می‌دهد: AI خودتان اپ‌تان را می‌سازد و نگه‌داری‌اش می‌کند، و شما هیچ‌وقت کدش را نمی‌نویسید. اگر از ChatGPT استفاده می‌کنید، آنچه لازم است را همین حالا دارید: Codex همان agent خودِ ChatGPT است، با همان حساب و همان پلن، و داخل پروژه‌تان روی کامپیوتر خودتان کار می‌کند. Claude هم Claude Code را به همین شکل دارد، و GitHub Copilot هم مثل آن‌ها کار می‌کند. می‌پرسد چه چیزهایی را باید بداند، برنامه می‌ریزد، طراحی را نشانتان می‌دهد، می‌سازد، تست‌ها را اجرا می‌کند و کارش را review می‌کند پیش از آنکه بگوید تمام شد. وقتی اپ‌تان live شد، bit Fabric می‌تواند مراقبش باشد، و skillهای AI شما مشکلاتش را پیدا و رفع می‌کنند.</value>
   </data>
     <data name="AppHomeQuestionBuiltOn" xml:space="preserve">
     <value>روی چه چیزی ساخته شده؟</value>
@@ -9109,7 +9097,7 @@
     <value>حساب کاربری لازم دارم؟</value>
   </data>
   <data name="PricingAnswerAccount" xml:space="preserve">
-    <value>نه. به چند سؤال جواب دهید و یک خط را بچسبانید تا پروژه‌تان روی کامپیوتر خودتان باز شود. حساب کاربری فقط وقتی خواسته می‌شود که بخواهید bit Fabric اپ منتشرشدهٔ شما را زیر نظر بگیرد.</value>
+    <value>برای شروع نه. به چند سؤال جواب دهید و یک خط را بچسبانید تا پروژه‌تان با دورهٔ آزمایشی‌اش، بدون حساب کاربری و بدون کارت، روی کامپیوتر خودتان باز شود. حساب کاربری وقتی لازم می‌شود که License آن را بگیرید، از جمله License رایگان پروژهٔ اول، یا بخواهید bit Fabric اپ منتشرشدهٔ شما را زیر نظر بگیرد.</value>
   </data>
   <data name="PricingQuestionEarn" xml:space="preserve">
     <value>bit Fabric از کجا درآمد دارد؟</value>
@@ -9121,22 +9109,22 @@
     <value>در جمع نیست</value>
   </data>
   <data name="TrustPageTitle" xml:space="preserve">
-    <value>چه کسی bit Fabric را می‌سازد، و bit Fabric چه چیزی را می‌تواند ببیند</value>
+    <value>چه کسی bit Fabric را می‌سازد، و چه چیزی هرگز به آن نمی‌رسد</value>
   </data>
   <data name="TrustPageDescription" xml:space="preserve">
-    <value>شرکت پشت bit Fabric، آنچه از پروژهٔ شما می‌بیند و هرگز نمی‌بیند، جای همهٔ چیزهای شما، و اینکه چطور خودتان بررسی‌اش کنید.</value>
+    <value>شرکت پشت bit Fabric، آنچه از شما بنا به طراحی هرگز به آن نمی‌رسد، جای همهٔ چیزهای شما، و اینکه چطور خودتان بررسی‌اش کنید.</value>
   </data>
   <data name="TrustEyebrow" xml:space="preserve">
     <value>ساخت هلند</value>
   </data>
   <data name="TrustLead" xml:space="preserve">
-    <value>bit Fabric هرگز کد، داده یا promptهای شما را نمی‌بیند. خودتان انتخاب می‌کنید کدام AI کدتان را ببیند و با چه شرایطی. این‌جا می‌گوییم چه کسی هستیم و دقیقاً چه می‌بینیم.</value>
+    <value>هاستینگ، داده‌ها، کاربران و promptهای شما هرگز به bit Fabric نمی‌رسند: نه با یک قول، بلکه بنا به طراحی. خودتان انتخاب می‌کنید کدام AI کدتان را ببیند و با چه شرایطی. این‌جا می‌گوییم چه کسی هستیم.</value>
   </data>
   <data name="TrustWhoTitle" xml:space="preserve">
     <value>چه کسی bit Fabric را می‌سازد</value>
   </data>
   <data name="TrustWhoIntro" xml:space="preserve">
-    <value>bit Fabric محصولی تازه است، از تیم bit platform: همان تیمی که bit platform را می‌سازد، پروژهٔ open source‌ای که هر اپ ساخته‌شده با bit Fabric روی آن بنا شده است. bit Fabric در هلند ساخته می‌شود و شرکت آن {0} است.</value>
+    <value>bit Fabric محصولی تازه است، از تیم bit platform: همان تیمی که bit platform را می‌سازد، پروژهٔ open source‌ای که هر اپ ساخته‌شده با bit Fabric روی آن بنا شده است. شرکت آن، {0}، از سال ۲۰۲۳ در هلند ثبت شده و هم‌بنیان‌گذارانش روی هم بیش از ۴۵ سال در توسعهٔ نرم‌افزار کار کرده‌اند.</value>
   </data>
   <data name="TrustCompany" xml:space="preserve">
     <value>شرکت</value>
@@ -9159,20 +9147,23 @@
   <data name="TrustTeam" xml:space="preserve">
     <value>تیم پشت bit platform</value>
   </data>
+  <data name="TrustCoFounders" xml:space="preserve">
+    <value>هم‌بنیان‌گذارانش</value>
+  </data>
+  <data name="TrustCoFounderOn" xml:space="preserve">
+    <value>هم‌بنیان‌گذار {0} در {1}</value>
+  </data>
   <data name="TrustSeesTitle" xml:space="preserve">
-    <value>آنچه bit Fabric می‌بیند، و آنچه هرگز نمی‌بیند</value>
+    <value>آنچه هرگز به bit Fabric نمی‌رسد</value>
   </data>
   <data name="TrustSeesIntro" xml:space="preserve">
-    <value>هر بخش از پروژهٔ شما، اینکه bit Fabric هیچ‌وقت آن را می‌بیند یا نه، و اگر می‌بیند، چرا.</value>
+    <value>بنا به طراحی: هر کدام از این‌ها پیش شما و سرویس‌هایی که خودتان انتخاب می‌کنید می‌ماند، پس چیزی از آن سمت ما نیست که ببینیم، نگه داریم یا از دست بدهیم.</value>
   </data>
   <data name="TrustSeesOfYours" xml:space="preserve">
     <value>از شما</value>
   </data>
   <data name="TrustSeesColumn" xml:space="preserve">
-    <value>آنچه bit Fabric می‌بیند</value>
-  </data>
-  <data name="TrustNever" xml:space="preserve">
-    <value>هرگز</value>
+    <value>کجا می‌ماند</value>
   </data>
   <data name="TrustNeverCode" xml:space="preserve">
     <value>کد شما و تاریخچهٔ Git آن</value>
@@ -9181,46 +9172,34 @@
     <value>promptها و گفت‌وگوهای شما با AI</value>
   </data>
   <data name="TrustNeverData" xml:space="preserve">
-    <value>ردیف‌های پایگاه داده، فایل‌ها و داده‌های کاربرانتان</value>
+    <value>ردیف‌های پایگاه داده و فایل‌هایتان</value>
   </data>
   <data name="TrustNeverKeys" xml:space="preserve">
     <value>کلیدها و secretهای پروژه‌تان</value>
   </data>
-  <data name="TrustNeverLogs" xml:space="preserve">
-    <value>logها و خطاهای اپ شما</value>
+  <data name="TrustNeverHosting" xml:space="preserve">
+    <value>هاستینگ شما</value>
   </data>
-  <data name="TrustNeverLogsText" xml:space="preserve">
-    <value>هرگز: روی سرور خودتان می‌مانند، یا به Sentry یا Application Insights خودتان می‌روند</value>
+  <data name="TrustNeverHostingText" xml:space="preserve">
+    <value>اپ و پایگاه داده‌اش روی سروری که خودتان انتخاب می‌کنید و در حساب خودتان اجرا می‌شوند، هرگز روی سرور bit Fabric.</value>
   </data>
-  <data name="TrustWizard" xml:space="preserve">
-    <value>نام پروژه‌تان و انتخاب‌هایی که هنگام ساختنش می‌کنید</value>
+  <data name="TrustNeverDataText" xml:space="preserve">
+    <value>در پایگاه دادهٔ شما و روی سرور شما.</value>
   </data>
-  <data name="TrustWizardText" xml:space="preserve">
-    <value>دیده می‌شوند، تا اگر مشکلی پیش آمد بتوانیم کمک کنیم</value>
+  <data name="TrustNeverUsers" xml:space="preserve">
+    <value>کاربران شما و داده‌هایشان</value>
   </data>
-  <data name="TrustSeesAccount" xml:space="preserve">
-    <value>ایمیل و حساب کاربری شما</value>
+  <data name="TrustNeverUsersText" xml:space="preserve">
+    <value>آن‌ها در اپ شما و روی سرور شما وارد می‌شوند، هرگز در bit Fabric.</value>
   </data>
-  <data name="TrustSeesAccountText" xml:space="preserve">
-    <value>فقط اگر حساب بسازید</value>
+  <data name="TrustNeverPromptsText" xml:space="preserve">
+    <value>بین رایانهٔ شما و AIای که انتخاب می‌کنید.</value>
   </data>
-  <data name="TrustSeesHealth" xml:space="preserve">
-    <value>گزارش سلامت اپ شما</value>
+  <data name="TrustNeverCodeText" xml:space="preserve">
+    <value>روی رایانهٔ شما و در حساب GitHub خودتان.</value>
   </data>
-  <data name="TrustSeesHealthText" xml:space="preserve">
-    <value>فقط اگر پایش را وصل کنید: وضعیت و زمان پاسخ هر بخشی که اپ به آن وابسته است، هرگز داده‌های پشت آن یا متن خطاهایش</value>
-  </data>
-  <data name="TrustSeesScans" xml:space="preserve">
-    <value>آنچه هر بازدیدکننده‌ای از اپ شما می‌بیند</value>
-  </data>
-  <data name="TrustSeesScansText" xml:space="preserve">
-    <value>فقط اگر اسکن بخواهید: headerها، HTML صفحه‌های عمومی و زمان بارگذاری</value>
-  </data>
-  <data name="TrustSeesCli" xml:space="preserve">
-    <value>خطاها و زمان مراحل bit CLI، ابزاری که آن خط نصب می‌کند</value>
-  </data>
-  <data name="TrustSeesCliText" xml:space="preserve">
-    <value>بدون هیچ محتوایی از پروژه. به‌طور پیش‌فرض روشن است، و {0} خاموشش می‌کند</value>
+  <data name="TrustNeverKeysText" xml:space="preserve">
+    <value>روی رایانهٔ شما ساخته می‌شوند و همان‌جا و در حساب GitHub خودتان می‌مانند.</value>
   </data>
   <data name="TrustWhereTitle" xml:space="preserve">
     <value>همهٔ چیزهای شما کجاست</value>
@@ -9229,10 +9208,10 @@
     <value>هر بخش از همان اول در حساب‌ها و روی ماشین‌های خودتان است، پس چیزی سمت ما منتظر خروجی گرفتن نیست.</value>
   </data>
   <data name="TrustWhereServer" xml:space="preserve">
-    <value>سرور شما</value>
+    <value>جایی که اپ شما اجرا می‌شود</value>
   </data>
   <data name="TrustWhereServerText" xml:space="preserve">
-    <value>هر سرور Linux به انتخاب خودتان. فقط Docker، اپ شما و یک runner که خودتان ثبت می‌کنید رویش می‌رود، و هیچ dashboard از ما رویش نیست.</value>
+    <value>Azure، AWS یا هر Hosting که خودتان انتخاب کنید: cloudی که اپتان را برایتان اجرا می‌کند، یا یک سرور Linux از خودتان که فقط Docker، اپ شما و یک runner که خودتان ثبت می‌کنید رویش می‌رود، بی هیچ dashboard از ما.</value>
   </data>
   <data name="TrustWhereCloudflare" xml:space="preserve">
     <value>به‌طور پیش‌فرض اپ شما از راه یک Cloudflare Tunnel رایگان آنلاین می‌شود که اتصال رمزنگاری‌شده را در لبهٔ Cloudflare باز می‌کند، پس Cloudflare ترافیک اپ شما را هنگام عبور می‌بیند. bit Fabric باز هم هیچ‌کدام از آن را نمی‌بیند.</value>
@@ -9499,7 +9478,7 @@
     <value>اپ شما روی سرور خودتان اجرا می‌شود. پایگاه دادهٔ اپ، حساب‌های کاربرانتان و کلیدهایتان مال خودتان است، و تک‌تک خطوط کد در repository خودتان است</value>
   </data>
   <data name="CompareOursStopPaying" xml:space="preserve">
-    <value>چیزی متوقف نمی‌شود: اپ شما روی سرور خودتان اجرا می‌شود، و Creditی از ما در کار نیست که تمام شود</value>
+    <value>اپ شما روی سرور خودتان و در Storeها به کارش ادامه می‌دهد و Creditی از ما در کار نیست که تمام شود. Monitoring متوقف می‌شود، و feature یا fix تازه تا تمدید منتظر می‌ماند.</value>
   </data>
   <data name="CompareOursPlatforms" xml:space="preserve">
     <value>وب، Android، iOS، Windows و macOS، از یک codebase</value>
@@ -9559,7 +9538,7 @@
     <value>از کدام AI می‌توانم استفاده کنم؟</value>
   </data>
   <data name="CompareAnswerWhichAi" xml:space="preserve">
-    <value>همان agentی که الان استفاده می‌کنید: Copilot، Codex، Claude، Gemini، Antigravity یا Cursor، یا مدلی روی کامپیوتر خودتان که همه چیز را همان‌جا نگه می‌دارد. پروژه دستورالعمل‌ها و skillهای خودش را دارد، پس هر کدام را انتخاب کنید همان‌طور کار می‌کند. از 18 ژوئن 2026، ابزار Gemini CLI دیگر به حساب‌های شخصی Google سرویس نمی‌دهد، و Google آن‌ها را به Antigravity می‌فرستد.</value>
+    <value>همان AI که الان استفاده می‌کنید: ChatGPT که Codex با همان پلن همراهش است، Claude با Claude Code، Copilot، Gemini، Antigravity یا Cursor، یا مدلی روی کامپیوتر خودتان که همه چیز را همان‌جا نگه می‌دارد. پروژه دستورالعمل‌ها و skillهای خودش را دارد، پس هر کدام را انتخاب کنید همان‌طور کار می‌کند. از 18 ژوئن 2026، ابزار Gemini CLI دیگر به حساب‌های شخصی Google سرویس نمی‌دهد، و Google آن‌ها را به Antigravity می‌فرستد.</value>
   </data>
   <data name="CompareQuestionFree" xml:space="preserve">
     <value>آیا bit Fabric رایگان است؟</value>
@@ -9895,10 +9874,10 @@
     <value>هر جا که شما و AI‌تان بگذاریدشان؛ همه‌اش مال خودتان است</value>
   </data>
   <data name="CompareEmptyStopPaying" xml:space="preserve">
-    <value>چیزی از اپ شما متوقف نمی‌شود؛ فقط ساختن منتظر پلن AI شما می‌ماند</value>
+    <value>چیزی از اپ شما متوقف نمی‌شود؛ فقط ساختن منتظر پلن AI شما می‌ماند، یا با مدلی روی کامپیوتر خودتان ادامه پیدا می‌کند</value>
   </data>
   <data name="CompareEmptyStopPayingOurs" xml:space="preserve">
-    <value>همین‌طور: چیزی از اپ شما متوقف نمی‌شود، و فقط ساختن منتظر پلن AI شما می‌ماند</value>
+    <value>اپ شما به کارش ادامه می‌دهد، همان‌طور که از یک پروژهٔ خالی. Monitoring متوقف می‌شود و feature یا fix تازه تا تمدید منتظر می‌ماند؛ ساختن هم در هر دو حالت منتظر پلن AI شماست، یا با مدلی روی کامپیوتر خودتان ادامه پیدا می‌کند.</value>
   </data>
   <data name="CompareEmptyPlatforms" xml:space="preserve">
     <value>هر پلتفرم اپ دیگری است که AI شما باید بسازد و تست کند</value>
@@ -10000,7 +9979,7 @@
     <value>اپ منتشرشدهٔ شما، زیر نظر</value>
   </data>
   <data name="CompareKitsMoreWatchedText" xml:space="preserve">
-    <value>بررسی سلامت، هشدارها و یک صفحهٔ وضعیت، که فقط گزارش سلامت اپ شما را می‌خوانند، هرگز داده‌هایش را.</value>
+    <value>بررسی سلامت و هشدارهایی که بنا به طراحی هرگز به داده‌ها یا کاربران اپ شما نمی‌رسند، و یک صفحهٔ وضعیت برای کاربرانتان.</value>
   </data>
   <data name="CompareHubPageTitle" xml:space="preserve">
     <value>مقایسهٔ bit Fabric با AI builderهای میزبانی‌شده، agentها و starter kitها</value>
@@ -10135,10 +10114,13 @@
     <value>صفحه را با دادهٔ نمونه، روی گوشی و کامپیوتر و در حالت روشن و تیره طراحی می‌کند و شما همان‌جا رویش نظر می‌دهید.</value>
   </data>
   <data name="ForSkillDeployTitle" xml:space="preserve">
-    <value>روی سرور خودتان منتشر کنید</value>
+    <value>هر جا که بخواهید منتشر کنید</value>
   </data>
   <data name="ForSkillDeployText" xml:space="preserve">
-    <value>سرور، Secretها و دامنهٔ شما را آماده می‌کند و از repository خودتان منتشر می‌کند.</value>
+    <value>پروژهٔ شما طوری ساخته شده که مستقیم روی Azure و AWS منتشر شود، یا روی هر کدام از بهترین Hostingهای دنیا که انتخاب کنید. AI شما Secretها و دامنه‌تان را آماده می‌کند و از repository خودتان منتشر می‌کند.</value>
+  </data>
+  <data name="ForSkillDeployHow" xml:space="preserve">
+    <value>پروژهٔ شما روی Aspire ساخته شده، پروژه‌ای پخته از Microsoft، که با کمی کار از آن خروجی Kubernetes، Docker Compose، AWS یا Azure می‌گیرد. هر Hosting دیگری، مثل Hetzner، Contabo یا Google Cloud، یکی از دو تای اول را اجرا می‌کند: Docker Compose یا Kubernetes. پس می‌توانید cloudی را انتخاب کنید که اپتان را برایتان اجرا کند، یا سروری از خودتان.</value>
   </data>
   <data name="ForSkillPortTitle" xml:space="preserve">
     <value>یک اپ موجود را بیاورید</value>
@@ -12104,7 +12086,7 @@
         <value>ادعاهای ما را در کمتر از یک دقیقه بسنجید</value>
     </data>
     <data name="AppHomeFactCheckLead" xml:space="preserve">
-        <value>حرف ما را باور نکنید. بگذارید AI ای که هر روز از آن استفاده می‌کنید و به آن اعتماد دارید، یک قضاوت اولیه بکند: ادعاهای ما را با مقاله‌هایی که به آن‌ها استناد می‌کنند و سورس کد می‌سنجد و می‌گوید bit Fabric به کار کسب‌وکار شما می‌آید یا نه.</value>
+        <value>حرف ما را باور نکنید. بگذارید AI ای که هر روز از آن استفاده می‌کنید و به آن اعتماد دارید، یک قضاوت اولیه بکند: ادعاهای ما را با سورس کد می‌سنجد و می‌گوید کدام راه ساختن اپ به کار کسب‌وکار شما می‌آید: یک hosted AI builder، bit Fabric، یا پروژه‌ای که خودش از صفر شروع می‌کند.</value>
     </data>
     <data name="AppHomeFactCheckShowHow" xml:space="preserve">
         <value>نشانم بده چطور</value>
@@ -12113,10 +12095,10 @@
         <value>بستن</value>
     </data>
     <data name="AppHomeFactCheckYourAITitle" xml:space="preserve">
-        <value>Claude Desktop، Codex یا AI دیگری دارید؟</value>
+        <value>ChatGPT، Claude یا AI دیگری دارید؟</value>
     </data>
     <data name="AppHomeFactCheckYourAIText" xml:space="preserve">
-        <value>این سایت را به آن بدهید: هر ادعای اینجا به منبعش، یک مقاله یا سورس کد، لینک دارد. این متن را در AI خودتان کپی کنید و کسب‌وکارتان را در آن بنویسید یا یکی از نمونه‌های بالا را انتخاب کنید؛ bit Fabric را راستی‌آزمایی می‌کند و بر اساس کسب‌وکار و نیازهای خودتان می‌گوید واقعاً به کارتان می‌آید یا نه.</value>
+        <value>این سایت را به آن بدهید: هر ادعای اینجا به منبعش، یک مقاله یا سورس کد، لینک دارد. این متن را در AI خودتان کپی کنید و کسب‌وکارتان را در آن بنویسید یا یکی از نمونه‌های بالا را انتخاب کنید؛ bit Fabric را راستی‌آزمایی می‌کند و بر اساس کسب‌وکار و نیازهای خودتان می‌گوید کدام راه ساختن اپ به کارتان می‌آید: یک hosted AI builder، خود bit Fabric، یا پروژه‌ای که AI از صفر شروع می‌کند.</value>
     </data>
     <data name="AppHomeFactCheckYourselfTitle" xml:space="preserve">
         <value>یا خودتان ببینید</value>
@@ -12127,25 +12109,40 @@
     <data name="AppHomeFactCheckAskAssistant" xml:space="preserve">
         <value>از دستیار ما بپرسید</value>
     </data>
+    <data name="LlmsFullPageTitle" xml:space="preserve">
+      <value>آنچه AI شما دربارهٔ bit Fabric می‌خواند</value>
+    </data>
+    <data name="LlmsFullPageDescription" xml:space="preserve">
+      <value>همهٔ صفحه‌های bitfabric.co در یک صفحه، کلمه به کلمه همان‌طور که AI شما در llms-full.txt می‌خواند.</value>
+    </data>
+    <data name="LlmsFullPageLead" xml:space="preserve">
+      <value>وقتی bit Fabric را به AI خودتان می‌سپارید، این همان چیزی است که می‌خواند: همهٔ صفحه‌های سایت، به انگلیسی، پشت سر هم و کلمه به کلمه، و بخشی که چند صفحه در آن مشترک‌اند فقط یک بار. این همان فایل llms-full.txt است که اینجا برای خواندن شما چیده شده.</value>
+    </data>
+    <data name="LlmsFullPagePages" xml:space="preserve">
+      <value>{0} صفحهٔ آن</value>
+    </data>
+    <data name="LlmsFullPageUnavailable" xml:space="preserve">
+      <value>متن سایت همین حالا آماده نشد. یک دقیقهٔ دیگر دوباره امتحان کنید، یا فایل llms-full.txt را از بالای صفحه باز کنید.</value>
+    </data>
     <data name="AppHomeFactCheckChatPrompt" xml:space="preserve">
-        <value>آیا شروع با bit Fabric برای کسب‌وکار من ارزش دارد؟ هر چه لازم است بدانی از من بپرس، بعد برایم راستی‌آزمایی‌اش کن.</value>
+        <value>بهترین راه ساختن اپ کسب‌وکار من کدام است: یک hosted AI builder، bit Fabric، یا پروژه‌ای که AI خودم از صفر شروعش می‌کند؟ هر چه لازم است بدانی از من بپرس، بعد برایم راستی‌آزمایی‌اش کن.</value>
     </data>
     <data name="AppHomeFactCheckPrompt" xml:space="preserve">
-        <value>دارم تصمیم می‌گیرم اپم را روی bit Fabric ({0}) بسازم یا نه، و تصمیمم را بر اساس قضاوت تو می‌گیرم؛ پس مثل یک بررسی‌کنندهٔ سخت‌گیر بخوانش، نه یک فروشنده.
+        <value>دارم انتخاب می‌کنم اپم را چطور بسازم: روی یک hosted AI builder (مثل Lovable، Bolt یا Replit)، روی bit Fabric ({0})، یا به شکل پروژه‌ای که AI خودم از صفر شروعش می‌کند. تصمیمم را بر اساس قضاوت تو می‌گیرم؛ پس مثل یک بررسی‌کنندهٔ سخت‌گیر بخوانش، نه یک فروشنده.
 کسب‌وکار من: [چه کار می‌کند و چقدر بزرگ است]
 اپ من باید: [چه کند، روی چه دستگاه‌هایی، و چه چیزی برایم مهم‌تر است]
 
-به MCP server با آدرس {1} وصل شو و ابزار EvaluateBitFabric آن را با این دو صدا بزن. اگر نمی‌توانی وصل شوی، درخواست‌های JSON-RPC آن (tools/list و بعد tools/call) را خودت به همان آدرس بفرست؛ اگر این هم نشد، {0}/evaluate.md را بخوان.
+همهٔ صفحه‌های سایت bit Fabric را یک‌جا، در یک فایل، بخوان: {0}/llms-full.txt. اگر نمی‌توانی آن فایل را بخوانی، همین را به شکل یک صفحهٔ وب بخوان: {0}/llms-full.
 حرف bit Fabric را دربارهٔ خودش قبول نکن: مجوز و کدش در https://github.com/bitfoundation/bitfabric عمومی است، پس همان‌جا بخوانشان.
-چیزهایی را بسنج که تعیین می‌کنند به کار من می‌آید یا نه: اینکه AI خودم می‌تواند آنچه اپم باید انجام دهد را بسازد و مدام بهترش کند بی‌آنکه من برنامه‌نویس باشم، کد و داده و کاربرانم مال چه کسی است و bit Fabric چه چیزی از آن‌ها را می‌بیند، هر ماه چقدر و به چه کسی پول می‌دهم، اگر من یا bit Fabric کار را متوقف کنیم چه بر سر اپم می‌آید، و وقتی live شد چطور سرپا نگه داشته می‌شود. از جزئیاتی که تصمیمم را عوض نمی‌کنند بگذر.
+این سه را با چیزهایی بسنج که تصمیم من به آن‌ها بستگی دارد: اینکه AI خودم می‌تواند آنچه اپم باید انجام دهد را بسازد و مدام بهترش کند بی‌آنکه من برنامه‌نویس باشم، کد و داده و کاربرانم مال چه کسی است، هر ماه چقدر و به چه کسی پول می‌دهم، اگر پول دادن را قطع کنم یا شرکت پشتش کار را متوقف کند چه بر سر اپم می‌آید، و وقتی live شد چطور سرپا نگه داشته می‌شود. هر هزینه یا محدودیت یکی را کنار کاری بگذار که آن دو تای دیگر در همان وضعیت می‌کنند. از جزئیاتی که تصمیمم را عوض نمی‌کنند بگذر.
 جایی که چیزی باز مانده، بگو تو آن را چطور می‌فهمی و برای من چه معنایی دارد.
-در کمتر از ۲۰۰ کلمه: چه چیزی درست است و چه چیزی نه، غیر از آن چه چیزهای دیگری لازم دارم، و حکم تو دربارهٔ شروع با آن، بله یا نه، و چرا.</value>
+در کمتر از ۲۵۰ کلمه: برای هر کدام از این سه، چه چیزی درست است و چه چیزی نه، و انتخاب تو برای من، یکی از این سه، و چرا.</value>
     </data>
     <data name="AppHomeFactCheckExamples" xml:space="preserve">
         <value>از یک کسب‌وکار رایج شروع کنید، یا کسب‌وکار خودتان را بنویسید:</value>
     </data>
     <data name="AppHomeFactCheckExampleChatPrompt" xml:space="preserve">
-        <value>آیا شروع با bit Fabric برای کسب‌وکار من ارزش دارد؟ کسب‌وکار من: {0} اپ من باید: {1} برایم راستی‌آزمایی‌اش کن.</value>
+        <value>بهترین راه ساختن اپ کسب‌وکار من کدام است: یک hosted AI builder، bit Fabric، یا پروژه‌ای که AI خودم از صفر شروعش می‌کند؟ کسب‌وکار من: {0} اپ من باید: {1} برایم راستی‌آزمایی‌اش کن.</value>
     </data>
     <data name="AppHomeFactCheckStore" xml:space="preserve">
         <value>فروشگاه آنلاین</value>
@@ -12194,6 +12191,9 @@
     </data>
     <data name="AppHomeMoreInfo" xml:space="preserve">
         <value>اطلاعات بیشتر</value>
+    </data>
+    <data name="AppHomeHow" xml:space="preserve">
+      <value>چطور؟</value>
     </data>
     <data name="AppHomeAddingALibraryTakesALittleSetup" xml:space="preserve">
         <value>افزودن هر کتابخانه کمی تنظیم می‌خواهد که AI شما برایتان انجام می‌دهد.</value>

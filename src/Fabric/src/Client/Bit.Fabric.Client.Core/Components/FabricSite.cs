@@ -35,4 +35,18 @@ public static class FabricSite
 
     /// <summary>The team's organization on GitHub, where bit platform lives.</summary>
     public const string GitHubOrganizationUrl = "https://github.com/bitfoundation";
+
+    /// <summary>The year the company was registered, which /trust says and the JSON-LD gives as its foundingDate.</summary>
+    public const string FoundingYear = "2023";
+
+    /// <summary>
+    /// The co-founders' public profiles, in the founders' order: links only, without names or photos (the founders' call,
+    /// 2026-11-29), so a visitor's AI can check who is behind the company.
+    /// </summary>
+    public static readonly (string GitHub, string LinkedIn)[] CoFounders =
+    [
+        ("https://github.com/yasmoradi", "https://www.linkedin.com/in/yasmoradi/"),
+        ("https://github.com/msynk", "https://www.linkedin.com/in/msynk"),
+        ("https://github.com/Cyrus-Sushiant", "https://www.linkedin.com/in/maminsafaei/")
+    ];
 }

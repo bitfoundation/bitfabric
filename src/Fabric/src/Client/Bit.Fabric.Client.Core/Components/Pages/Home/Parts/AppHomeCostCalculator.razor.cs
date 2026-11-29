@@ -20,7 +20,7 @@ public partial class AppHomeCostCalculator
     private (string Title, string? Text)[] Free => FreeOf(Localizer);
 
     /// <summary>
-    /// The bill, item by item, which /pricing.md writes out as text from here rather than from a copy.
+    /// The bill, item by item, which /pricing.txt writes out as text from here rather than from a copy.
     /// The items on to begin with add up to what this site pays each month.
     /// </summary>
     public static AppHomeBillItem[] PaidOf(IStringLocalizer<AppStrings> localizer) =>

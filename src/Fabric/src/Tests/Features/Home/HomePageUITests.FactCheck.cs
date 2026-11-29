@@ -1,5 +1,3 @@
-using Bit.Fabric.Server.Web.Infrastructure.Services;
-
 namespace Bit.Fabric.Tests.Features.Home;
 
 /// <summary>
@@ -26,8 +24,13 @@ public partial class HomePageUITests
         await band.GetByRole(AriaRole.Button, new() { Name = AppStrings.AppHomeFactCheckShowHow }).ClickAsync();
 
         var prompt = band.Locator(".afc-prompt-text");
-        await Expect(prompt).ToContainTextAsync($"{server.ApiAppAddress}evaluate-mcp");
-        await Expect(prompt).ToContainTextAsync($"{server.WebAppAddress.ToString().TrimEnd('/')}{EvaluationBrief.MarkdownUrl}");
+        await Expect(prompt).ToContainTextAsync($"{server.WebAppAddress.ToString().TrimEnd('/')}/llms-full.txt");
+        await Expect(prompt).ToContainTextAsync($"{server.WebAppAddress.ToString().TrimEnd('/')}{PageUrls.LlmsFull}.");
+
+        // The prompt's llms-full.txt address opens the page that shows what the visitor's AI reads, in a new tab
+        var file = prompt.GetByRole(AriaRole.Link, new() { Name = $"{server.WebAppAddress.ToString().TrimEnd('/')}/llms-full.txt" });
+        await Expect(file).ToHaveAttributeAsync("target", "_blank");
+        await Expect(file).ToHaveAttributeAsync("href", new Regex($"{Regex.Escape(PageUrls.LlmsFull)}$"));
 
         // A common business fills in the prompt's blanks, and picking it again gives them back
         var pos = band.GetByRole(AriaRole.Button, new() { Name = AppStrings.AppHomeFactCheckPos });
@@ -43,7 +46,7 @@ public partial class HomePageUITests
         await Context.GrantPermissionsAsync(["clipboard-read", "clipboard-write"]);
         await band.GetByRole(AriaRole.Button, new() { Name = AppStrings.Copy }).ClickAsync();
         await Expect(band.GetByRole(AriaRole.Button, new() { Name = AppStrings.Copied })).ToBeVisibleAsync();
-        Assert.Contains("EvaluateBitFabric", await Page.EvaluateAsync<string>("() => navigator.clipboard.readText()"));
+        Assert.Contains("/llms-full.txt", await Page.EvaluateAsync<string>("() => navigator.clipboard.readText()"));
 
         // The assistant opens with the visitor's first message: an evaluation of bit Fabric for their business
         await band.GetByRole(AriaRole.Button, new() { Name = AppStrings.AppHomeFactCheckAskAssistant }).ClickAsync();

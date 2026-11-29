@@ -47,6 +47,18 @@
     // A path, a command or a skill's call, kept left to right in a right-to-left page
     RenderFragment<string> chip = text => @<bdi dir="ltr"><code class="for-code">@text</code></bdi>;
 
+    // Under a skill's line: how this agent calls it, and for the deploy skill how it reaches any cloud or host
+    RenderFragment<(string Skill, string Icon, string Title, string Text, string? How)> skillMore = skill => @<text>
+        @if (subject.SkillCall is { } call)
+        {
+            @chip(ForShared.Call(call, skill.Skill))
+        }
+        @if (skill.How is { } how)
+        {
+            <AppHomeHow Id="@($"ah-how-{skill.Skill}")" Text="@how" />
+        }
+    </text>;
+
     RenderFragment<AgentPage> cardLink = target => @<BitLink Href="@UrlOf(target.Url)" Class="for-card-link">
         @Localizer[nameof(AppStrings.ForSeePage)]
         <BitIcon IconName="@BitIconName.Forward" Class="for-forward-icon" />
@@ -224,7 +236,7 @@
                 <AppHomeBandTitle Anchor="skills" Element="@sectionHeading" Text="@Localizer[nameof(AppStrings.ForSkillsTitle)]" />
                 <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@subject.SkillLine.Text@refs(subject.SkillLine.Sources)</BitText>
             </header>
-            <AppHomeTiles Tiles="@([.. ForShared.Skills(Localizer).Select(skill => new AppHomeTile(skill.Icon, skill.Title, skill.Text, More: subject.SkillCall is { } call ? chip(ForShared.Call(call, skill.Skill)) : null))])"
+            <AppHomeTiles Tiles="@([.. ForShared.Skills(Localizer).Select(skill => new AppHomeTile(skill.Icon, skill.Title, skill.Text, More: subject.SkillCall is not null || skill.How is not null ? skillMore(skill) : null))])"
                           HeadingElement="@cardHeading" MinWidth="19rem" />
         </section>
 

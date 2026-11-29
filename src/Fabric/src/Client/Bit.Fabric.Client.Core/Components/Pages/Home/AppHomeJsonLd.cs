@@ -42,6 +42,7 @@ public static class AppHomeJsonLd
             ["addressCountry"] = FabricSite.CountryCode
         },
         ["vatID"] = FabricSite.VatNumber,
+        ["foundingDate"] = FabricSite.FoundingYear,
         // The KvK number as a plain identifier: the ISO 6523 code for the KvK register couldn't be verified
         ["identifier"] = new JsonObject
         {

@@ -50,13 +50,13 @@ public partial class HomePageSeoTests
         {
             var path = new Uri(link).AbsolutePath;
 
-            // A page's Markdown copy, such as /pricing.md, is one address for every language
-            if (path.EndsWith(".md", StringComparison.Ordinal))
+            // A page's Markdown copy, such as /pricing.txt, is one address for every language
+            if (path.EndsWith(".txt", StringComparison.Ordinal))
             {
                 using var markdown = await client.GetAsync(link, TestContext.CancellationToken);
                 Assert.AreEqual(HttpStatusCode.OK, markdown.StatusCode, $"{link} answers.");
                 Assert.IsNotNull(markdown.Content.Headers.ContentType, $"{link} has a type.");
-                Assert.AreEqual("text/markdown", markdown.Content.Headers.ContentType.MediaType, $"{link} is Markdown.");
+                Assert.AreEqual("text/plain", markdown.Content.Headers.ContentType.MediaType, $"{link} is plain text.");
                 continue;
             }
 

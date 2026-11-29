@@ -6,7 +6,7 @@ using Microsoft.Extensions.Localization;
 namespace Bit.Fabric.Tests.Features.Home;
 
 /// <summary>
-/// /cost and /cost.md as a crawler and an AI agent read them (bitfabric-internal/specs/home-page.md, "The cost page",
+/// /cost and /cost.txt as a crawler and an AI agent read them (bitfabric-internal/specs/home-page.md, "The cost page",
 /// 2026-11-21): the case in its bands, every figure about Anthropic's models with the number of its source, each source with
 /// its address and the day it was read, nothing the page must never say, the Markdown saying what the page says, and the
 /// ways to it from the pricing page, the home page and every comparison page.
@@ -38,7 +38,7 @@ public partial class HomePageSeoTests
 
         Assert.AreEqual(AppStrings.CostPageTitle, Match(head, "<title>([^<]*)</title>"));
         Assert.AreEqual(AppStrings.CostPageDescription, Meta(head, "name", "description"));
-        Assert.Contains($"<link rel=\"alternate\" type=\"text/markdown\" href=\"{origin}{AppCostCase.MarkdownUrl}\"", head, "The page leads agents to its Markdown copy.");
+        Assert.Contains($"<link rel=\"alternate\" type=\"text/plain\" href=\"{origin}{AppCostCase.MarkdownUrl}\"", head, "The page leads agents to its Markdown copy.");
         AssertOneH1(html, AppStrings.CostTitle);
         // One argument in four steps: tokens per task, tokens per project, the best AI deal without losing context, so the project costs less; then the questions
         // and the sources
@@ -135,7 +135,7 @@ public partial class HomePageSeoTests
     }
 
     /// <summary>
-    /// /cost.md is the page as Markdown for AI agents, written by the code that renders the page from the same texts and the same
+    /// /cost.txt is the page as Markdown for AI agents, written by the code that renders the page from the same texts and the same
     /// figures, so the two agree: every figure is in both, each source is listed with its address, and the links are this host's.
     /// </summary>
     [TestMethod]
@@ -148,7 +148,7 @@ public partial class HomePageSeoTests
         using var response = await client.GetAsync(AppCostCase.MarkdownUrl, TestContext.CancellationToken);
         Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         Assert.IsNotNull(response.Content.Headers.ContentType);
-        Assert.AreEqual("text/markdown", response.Content.Headers.ContentType.MediaType);
+        Assert.AreEqual("text/plain", response.Content.Headers.ContentType.MediaType);
         var markdown = await response.Content.ReadAsStringAsync(TestContext.CancellationToken);
 
         CultureInfo.CurrentUICulture = CultureInfo.CurrentCulture = new("en-US");

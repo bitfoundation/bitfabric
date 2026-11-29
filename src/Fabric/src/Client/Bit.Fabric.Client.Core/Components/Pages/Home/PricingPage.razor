@@ -6,7 +6,7 @@
 
 @* What bit Fabric will cost and what the visitor pays others.
    Its title is its one h1, as on the home page: the header shows no title for a page that gives it none. What it says is
-   AppPricing's, which /pricing.md writes out as Markdown too: the plans by projects, what the money pays for, and why a
+   AppPricing's, which /pricing.txt writes out as Markdown too: the plans by projects, what the money pays for, and why a
    serious product costs less here. *@
 @{
     const string sectionHeading = "h2";
@@ -24,7 +24,7 @@
              Description="@Localizer[nameof(AppStrings.PricingPageDescription)]">
     <Head>
         @* The same page as Markdown, for AI agents (llmstxt.org) *@
-        <link rel="alternate" type="text/markdown" href="@MarkdownUrl" />
+        <link rel="alternate" type="text/plain" href="@MarkdownUrl" />
         <script type="application/ld+json">@((MarkupString)BuildJsonLd())</script>
     </Head>
 </AppPageData>

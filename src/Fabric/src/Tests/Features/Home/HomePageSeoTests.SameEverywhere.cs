@@ -9,33 +9,35 @@ namespace Bit.Fabric.Tests.Features.Home;
 
 /// <summary>
 /// What a customer's AI found the site saying two ways when it weighed bit Fabric (bitfabric-internal/specs/product.md,
-/// Decisions, 2026-11-29), said one way everywhere: what bit Fabric sees of a new project, the server's price, the free disk
+/// Decisions, 2026-11-29), said one way everywhere: what of a project never reaches bit Fabric, the server's price, the free disk
 /// space, no example month resting on guessed AI costs, what a project is, and what happens if bit Fabric stops issuing
 /// licenses, on the site and in LICENSE.md.
 /// </summary>
 public partial class HomePageSeoTests
 {
     /// <summary>
-    /// bit Fabric sees a project's name and the choices made for it, to help if something goes wrong, and never its code, its
-    /// data, its users or its prompts. No text says it keeps nothing of a project, its name included, in any language's
-    /// English or Persian, and the two answers on /new say it the same way.
+    /// What the site says of a project's privacy is what never reaches bit Fabric by design: its code, its data, its users and
+    /// its prompts, in English and Persian alike. No text says what bit Fabric sees of a new project, such as its name, or that
+    /// an app's logs and errors never reach it, or that it reads only an app's health, now that telemetry is part of the plans.
     /// </summary>
     [TestMethod]
-    public async Task TheSite_Should_SayWhatBitFabricSeesOfAProject_TheSameWayEverywhere()
+    public async Task TheSite_Should_SayWhatNeverReachesBitFabric_TheSameWayEverywhere()
     {
         foreach (var culture in new[] { "en-US", "fa-IR" })
         {
             var info = new CultureInfo(culture);
             string Text(string key) => AppStrings.ResourceManager.GetString(key, info)!;
 
-            var never = culture is "en-US" ? "Never its code, its data, its users or its prompts." : "هرگز کد، داده، کاربران یا پرامپت‌های آن را";
-            Assert.Contains(never, Text(nameof(AppStrings.NewProjectFaqKeepNameAnswer)), $"Do you see the name? ({culture})");
-            Assert.Contains(never, Text(nameof(AppStrings.NewProjectFaqWhatWeSeeAnswer)), $"What do you see of my project? ({culture})");
+            var never = culture is "en-US" ? "code, its data, its users and its prompts never reach bit Fabric" : "کد، داده، کاربران و promptهای پروژه‌تان هرگز به bit Fabric نمی‌رسند";
+            Assert.Contains(never, Text(nameof(AppStrings.NewProjectPrivacy)), $"The line under the command ({culture})");
+            var answer = culture is "en-US" ? "its code, its data, its users and its prompts" : "کد، داده، کاربران و promptهایش";
+            Assert.Contains(answer, Text(nameof(AppStrings.NewProjectFaqNeverReachesAnswer)), $"What of my project never reaches bit Fabric? ({culture})");
         }
 
         foreach (var (key, value) in EnglishTexts())
         {
             Assert.DoesNotMatchRegex(@"(?i)keeps nothing\b.*\bname|\bnot (its|your project's) name\b|never kept", value, $"{key} says nothing of keeping nothing of a project.");
+            Assert.DoesNotMatchRegex(@"(?i)sees? (the|your) project's name|\blogs\b[^.]*\bnever\b|\bnever\b[^.]*\blogs\b|reads only its health|reads nothing else|only (sees|reads) your app's health", value, $"{key} says nothing of what reaches bit Fabric, nor that logs never do.");
         }
 
         await using var server = await StartPrerenderingServer();
@@ -44,14 +46,13 @@ public partial class HomePageSeoTests
         var llms = await client.GetStringAsync("/llms.txt", TestContext.CancellationToken);
         var brief = await client.GetStringAsync(EvaluationBrief.MarkdownUrl, TestContext.CancellationToken);
 
-        foreach (var (text, where) in new[] { (newProject, "/new"), (llms, "llms.txt"), (brief, "/evaluate.md") })
+        foreach (var (text, where) in new[] { (newProject, "/new"), (llms, "llms.txt"), (brief, "/evaluate.txt") })
         {
             Assert.DoesNotContain("keeps nothing", text, StringComparison.OrdinalIgnoreCase, $"{where} says nothing of keeping nothing.");
         }
-        Assert.Contains(AppStrings.NewProjectFaqKeepNameAnswer, newProject);
-        Assert.Contains(AppStrings.NewProjectFaqWhatWeSeeAnswer, newProject);
-        Assert.Contains("bit Fabric sees the project's name and the choices you make there", llms);
-        Assert.Contains($"{AppStrings.TrustWizard}: {AppStrings.TrustWizardText}", brief, "The brief says what bit Fabric sees of a new project, as /trust does.");
+        Assert.Contains(AppStrings.NewProjectFaqNeverReachesAnswer, newProject);
+        Assert.Contains("by design its code, its data, its users and its prompts never reach bit Fabric", llms);
+        Assert.Contains($"{AppStrings.TrustNeverUsers} ({AppStrings.TrustNeverUsersText.TrimEnd('.')})", brief, "The brief says what never reaches bit Fabric, as /trust does.");
     }
 
     /// <summary>
@@ -128,7 +129,7 @@ public partial class HomePageSeoTests
 
     /// <summary>
     /// The example month that put a hosted builder's €270 against bit Fabric's €114.40, whose saving rested on what we guessed
-    /// the visitor's AI costs, is gone from /pricing, /pricing.md, llms.txt and /evaluate.md.
+    /// the visitor's AI costs, is gone from /pricing, /pricing.txt, llms.txt and /evaluate.txt.
     /// </summary>
     [TestMethod]
     public async Task TheExampleMonth_Should_BeGoneEverywhere()
@@ -139,9 +140,9 @@ public partial class HomePageSeoTests
         foreach (var (text, where) in new[]
         {
             (WebUtility.HtmlDecode(WithoutScripts(await GetPage(server, Googlebot, $"/en-US{PageUrls.Pricing}"))), "/pricing"),
-            (await client.GetStringAsync(AppPricing.MarkdownUrl, TestContext.CancellationToken), "/pricing.md"),
+            (await client.GetStringAsync(AppPricing.MarkdownUrl, TestContext.CancellationToken), "/pricing.txt"),
             (await client.GetStringAsync("/llms.txt", TestContext.CancellationToken), "llms.txt"),
-            (await client.GetStringAsync(EvaluationBrief.MarkdownUrl, TestContext.CancellationToken), "/evaluate.md")
+            (await client.GetStringAsync(EvaluationBrief.MarkdownUrl, TestContext.CancellationToken), "/evaluate.txt")
         })
         {
             foreach (var figure in new[] { "€270", "€114.40", "€155.60", "€4.40", "example month", "You keep €" })

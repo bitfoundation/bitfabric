@@ -2119,9 +2119,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <data name="NewProjectNeedAgent" xml:space="preserve">
     <value>Pour développer ensuite avec l’IA : votre propre agent IA, comme Claude Code ou GitHub Copilot.</value>
   </data>
-    <data name="NewProjectPrivacy" xml:space="preserve">
-    <value>Aucun compte nécessaire. bit Fabric voit le nom de votre projet et les choix que vous faites ici, afin de pouvoir vous aider en cas de problème, et jamais son code, ses données, ses utilisateurs ni ses prompts.</value>
-  </data>
     <data name="NewProjectMailSubject" xml:space="preserve">
     <value>Créer {0} avec bit Fabric</value>
   </data>
@@ -2247,12 +2244,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   </data>
     <data name="NewProjectFaqEnglishLettersAnswer" xml:space="preserve">
     <value>Le nom fait partie de votre code, où seules les lettres anglaises et les chiffres fonctionnent partout. Le nom visible dans l'application, les boutiques et l'onglet du navigateur peut être dans n'importe quelle langue.</value>
-  </data>
-    <data name="NewProjectFaqKeepName" xml:space="preserve">
-    <value>Voyez-vous le nom ?</value>
-  </data>
-    <data name="NewProjectFaqKeepNameAnswer" xml:space="preserve">
-    <value>Oui. bit Fabric voit le nom de votre projet et les choix que vous faites ici, afin de pouvoir vous aider en cas de problème. Jamais son code, ses données, ses utilisateurs ni ses prompts.</value>
   </data>
     <data name="NewProjectHelpGoalTitle" xml:space="preserve">
     <value>Un vrai produit ou un simple essai ?</value>
@@ -2412,12 +2403,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   </data>
     <data name="NewProjectFaqErrorsAccountAnswer" xml:space="preserve">
     <value>Oui, à votre nom : un compte Sentry sur sentry.io, ou un compte Azure pour Application Insights. Votre projet est prêt à l’utiliser et votre IA vous guide pour coller sa clé.</value>
-  </data>
-    <data name="NewProjectFaqErrorsSeen" xml:space="preserve">
-    <value>bit Fabric voit-il mes erreurs ?</value>
-  </data>
-    <data name="NewProjectFaqErrorsSeenAnswer" xml:space="preserve">
-    <value>Non. Elles restent sur votre serveur ou sont envoyées à votre propre compte Sentry ou Microsoft. bit Fabric voit seulement l’état de santé de votre application : si elle fonctionne, ainsi que chacune de ses parties.</value>
   </data>
     <data name="NewProjectFaqErrorsLater" xml:space="preserve">
     <value>Puis-je changer ce choix plus tard ?</value>
@@ -2590,9 +2575,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <data name="NewProjectFaqAccount" xml:space="preserve">
     <value>Dois-je créer un compte ?</value>
   </data>
-    <data name="NewProjectFaqAccountAnswer" xml:space="preserve">
-    <value>Non. Vous n'en créez un plus tard que si vous voulez que nous surveillions votre application en ligne et vous prévenions en cas de problème.</value>
-  </data>
     <data name="NewProjectFaqCost" xml:space="preserve">
     <value>Combien cela coûte-t-il ?</value>
   </data>
@@ -2604,12 +2586,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   </data>
     <data name="NewProjectFaqReadyAnswer" xml:space="preserve">
     <value>Oui. La connexion avec des clés d'accès et une vérification en deux étapes, les rôles et les autorisations, la séparation des données de chaque entreprise sur le serveur, ainsi que les tests et vérifications automatiques sont présents dès la première minute.</value>
-  </data>
-    <data name="NewProjectFaqWhatWeSee" xml:space="preserve">
-    <value>Que voyez-vous de mon projet ?</value>
-  </data>
-    <data name="NewProjectFaqWhatWeSeeAnswer" xml:space="preserve">
-    <value>Son nom et les choix que vous faites ici, afin que nous puissions vous aider en cas de problème. Jamais son code, ses données, ses utilisateurs ni ses prompts.</value>
   </data>
     <data name="NewProjectFaqDisappears" xml:space="preserve">
     <value>Que se passe-t-il si bit Fabric disparaît ?</value>
@@ -3841,9 +3817,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <data name="AppHomeOneTapAndTheCodeIsInNothingToCopy" xml:space="preserve">
     <value>Un appui, et le code est saisi. Rien à copier.</value>
   </data>
-    <data name="AppHomeOnlyItsHealthNeverYourData" xml:space="preserve">
-    <value>Uniquement son état de santé, jamais vos données</value>
-  </data>
     <data name="AppHomeOnlyThisApp" xml:space="preserve">
     <value>Uniquement cette application</value>
   </data>
@@ -4966,9 +4939,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <data name="AppHomeBitFabricItselfIsBuiltWithBitFabric" xml:space="preserve">
     <value>bit Fabric est lui-même créé avec bit Fabric. Vous êtes sur son site, et il est également disponible sur Android, iOS, Windows et macOS.</value>
   </data>
-    <data name="AppHomeBitFabricKeepsAnEyeOnYourLiveAppAnd" xml:space="preserve">
-    <value>bit Fabric surveille votre app en production et vous prévient avant vos utilisateurs. Il ne lit que son état de santé et ce que voit n’importe quel visiteur, jamais vos données.</value>
-  </data>
     <data name="AppHomeBitFabricNeverSeesYourCodeDataOr" xml:space="preserve">
     <value>bit Fabric ne voit jamais votre code, vos données ni vos prompts.</value>
   </data>
@@ -5857,9 +5827,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   <data name="MonitoringAddYourFirstApp" xml:space="preserve">
     <value>Ajoutez votre première application</value>
   </data>
-  <data name="MonitoringAddYourFirstAppHelp" xml:space="preserve">
-    <value>Saisissez son adresse et approuvez bit Fabric sur la propre page de connexion de votre application. bit Fabric ne lit que son rapport de santé.</value>
-  </data>
   <data name="MonitoringAllProjectsFine" xml:space="preserve">
     <value>Les {0} projets vont bien.</value>
   </data>
@@ -5949,9 +5916,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   </data>
   <data name="MonitoringContinueToApproval" xml:space="preserve">
     <value>Continuer vers l'approbation de votre application</value>
-  </data>
-  <data name="MonitoringApprovalHelp" xml:space="preserve">
-    <value>Votre application vous demande de vous connecter avec la vérification en deux étapes et d'approuver la lecture de son état de santé. bit Fabric ne lit rien d'autre.</value>
   </data>
   <data name="MonitoringNoAppAnswered" xml:space="preserve">
     <value>Aucune application bit Fabric n'a répondu à cette adresse</value>
@@ -7618,12 +7582,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <data name="AppHomeHowBuildText" xml:space="preserve">
     <value>Elle demande ce qu'elle doit savoir, planifie, vous montre le design sur chaque appareil dans le Workbench, puis construit, teste et relit son travail avant de dire que c'est fini.</value>
   </data>
-    <data name="AppHomeHowDeploy" xml:space="preserve">
-    <value>Déployez sur votre propre serveur</value>
-  </data>
-    <data name="AppHomeHowDeployText" xml:space="preserve">
-    <value>N'importe quel serveur Linux. bit Fabric surveille ensuite sa santé et ce que tout visiteur peut voir, jamais ses données.</value>
-  </data>
     <data name="AppHomeHowSigned" xml:space="preserve">
     <value>L'outil que la ligne installe est open source, construit par GitHub Actions, signé et attesté : vous pouvez vérifier que ce que vous exécutez est bien ce qui a été publié.</value>
   </data>
@@ -7635,9 +7593,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   </data>
     <data name="AppHomeQuestionDeveloper" xml:space="preserve">
     <value>Dois-je être développeur ?</value>
-  </data>
-    <data name="AppHomeAnswerDeveloper" xml:space="preserve">
-    <value>Non. bit Fabric vous offre la simplicité d'un créateur d'applications par IA, sur votre propre ordinateur : votre propre agent IA construit votre application et l'entretient, et vous n'écrivez jamais son code. Il vous faut un agent de code IA qui travaille dans votre projet, comme Claude Code, Codex ou GitHub Copilot, pas une fenêtre de discussion. Il pose ses questions, planifie, vous montre le design, construit, exécute les tests et vérifie son travail avant de dire qu'il a terminé. Une fois votre application en ligne, bit Fabric peut la surveiller, et les skills de votre IA trouvent et corrigent ce qui ne va pas.</value>
   </data>
     <data name="AppHomeQuestionBuiltOn" xml:space="preserve">
     <value>Sur quoi est-il construit ?</value>

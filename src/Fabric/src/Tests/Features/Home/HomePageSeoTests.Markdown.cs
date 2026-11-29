@@ -13,8 +13,11 @@ public partial class HomePageSeoTests
     /// <summary>What belongs to the app's chrome or controls, and never to a page's copy.</summary>
     private static readonly string[] MarkdownChrome = ["Update ready to install", "(opens in a new tab)", "Copy the link to this section", "<div", "<span", "<button", "<svg"];
 
-    /// <summary>The longest /llms-full.txt may grow before someone looks at what made it grow: what the assistant reads with every question.</summary>
-    private const int LlmsFullMaxLength = 400_000;
+    /// <summary>
+    /// The most /llms-full.txt may weigh in UTF-8: an AI's web fetch refuses a file over 256 KB, and the cold read of
+    /// 2026-11-29 found every first read of the site's 264 KB refused, so it stays under that with room to grow.
+    /// </summary>
+    private const int LlmsFullMaxBytes = 240 * 1024;
 
     /// <summary>The languages a page names beside C# .NET whenever it names it.</summary>
     private static readonly string[] ProjectLanguages = ["Java", "Swift", "Objective-C", "Kotlin", "JavaScript"];
@@ -47,7 +50,7 @@ public partial class HomePageSeoTests
         var pages = SitemapPages.All();
         Assert.IsGreaterThan(20, pages.Length, "The sitemap's pages are the ones with a copy.");
 
-        // /pricing.md, /cost.md and /cli.md are written by hand, and their own tests read them.
+        // /pricing.txt, /cost.txt and /cli.txt are written by hand, and their own tests read them.
         string[] handWritten = [AppPricing.MarkdownUrl, AppCostCase.MarkdownUrl, AppCliGuide.MarkdownUrl];
 
         foreach (var page in pages.Where(page => handWritten.Contains(PageMarkdown.MarkdownUrl(page)) is false))
@@ -58,7 +61,7 @@ public partial class HomePageSeoTests
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode, $"{url} answers.");
             var type = response.Content.Headers.ContentType;
             Assert.IsNotNull(type);
-            Assert.AreEqual("text/markdown", type.MediaType, $"{url} is Markdown.");
+            Assert.AreEqual("text/plain", type.MediaType, $"{url} is plain text, which every browser shows and every AI reads.");
 
             var markdown = await response.Content.ReadAsStringAsync(TestContext.CancellationToken);
 
@@ -89,7 +92,7 @@ public partial class HomePageSeoTests
         // A switch's visible line on what it does stays, and the technical choices are there while they are closed.
         foreach (var line in new[] { AppStrings.NewProjectCustomersTitle, AppStrings.NewProjectErrorsTitle, AppStrings.NewProjectDevicesTitle, AppStrings.NewProjectHelpErrorsTitle, AppStrings.NewProjectHelpDevicesAdvice, AppStrings.NewProjectAssistantText, AppStrings.NewProjectPushText, AppStrings.NewProjectOfflineTitle, AppStrings.NewProjectGitHubTitle })
         {
-            Assert.Contains(line, wizard, $"/new.md has \"{line}\".");
+            Assert.Contains(line, wizard, $"/new.txt has \"{line}\".");
         }
 
         var company = await client.GetStringAsync(PageMarkdown.MarkdownUrl(PageUrls.Trust), TestContext.CancellationToken);
@@ -131,9 +134,54 @@ public partial class HomePageSeoTests
         Assert.AreSequenceEqual(ends.Order().ToArray(), ends, "/llms-full.txt ends with the new project, setup and bit CLI pages, in that order.");
         Assert.IsGreaterThan(middle, ends[0], "They come after every other page.");
 
-        Assert.IsLessThan(LlmsFullMaxLength, full.Length, $"/llms-full.txt is {full.Length} characters.");
+        var bytes = System.Text.Encoding.UTF8.GetByteCount(full);
+        Assert.IsLessThan(LlmsFullMaxBytes, bytes, $"/llms-full.txt is {bytes} bytes.");
+
+        // The band most pages end with is there once, where it first appears, its heading with it.
+        Assert.DoesNotContain("evaluate-mcp", full, "/llms-full.txt sends an AI to no agent of ours: the pages are the answer.");
+        Assert.HasCount(1, Regex.Matches(full, Regex.Escape(AppStrings.AppHomeFinalText)), "/llms-full.txt gives a part several pages share once.");
+        Assert.HasCount(1, Regex.Matches(full, $"# {Regex.Escape(AppStrings.AppHomeFinalTitle)}\n"), "Its heading goes with it.");
 
         var llms = await client.GetStringAsync("/llms.txt", TestContext.CancellationToken);
         Assert.Contains($"{origin}/llms-full.txt", llms, "llms.txt leads to the whole site in one file.");
+
+        // An AI weighs bit Fabric beside the other two ways to build an app, from the pages alone
+        // (bitfabric-internal/specs/home-page.md, 2026-11-29, evening)
+        Assert.Contains("a hosted AI builder or a project its own AI starts from scratch", llms);
+        Assert.DoesNotContain("MCP server", llms, "llms.txt sends an AI to no agent of ours.");
+        Assert.DoesNotContain(".md)", llms, "Every copy it links is plain text.");
+        Assert.DoesNotContain("{{", llms, "Every address in llms.txt is filled in.");
+    }
+
+    /// <summary>
+    /// /llms-full is /llms-full.txt as a page (bitfabric-internal/specs/home-page.md, "The AI evaluation", 2026-11-29): every
+    /// page the file holds, each under its title and address, for the visitor to read and for an AI that reads web pages but
+    /// not a text file; out of search, since each of those pages is indexed at its own address. The home page's fact-check
+    /// band leads to it.
+    /// </summary>
+    [TestMethod]
+    public async Task LlmsFull_Should_BeAPageToo_OutOfSearch()
+    {
+        await using var server = await StartPrerenderingServer();
+        using var client = new HttpClient { BaseAddress = server.WebAppAddress };
+
+        var full = await client.GetStringAsync("/llms-full.txt", TestContext.CancellationToken);
+        var parts = LlmsFullPage.Parts(full);
+        Assert.HasCount(Regex.Matches(full, @"(?m)^url: ").Count, parts, "Each page of the file is a part of the page.");
+        Assert.IsTrue(parts.All(part => part.Title.Length > 0 && part.Markdown.Length > 0 && part.Markdown.StartsWith("---", StringComparison.Ordinal) is false), "Each part has its title and its own text, without the rule before the next.");
+
+        using var response = await client.GetAsync($"/en-US{PageUrls.LlmsFull}", TestContext.CancellationToken);
+        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        Assert.Contains("noindex", string.Join(",", response.Headers.GetValues("X-Robots-Tag")), "Search engines index each page at its own address, not here.");
+        var html = await response.Content.ReadAsStringAsync(TestContext.CancellationToken);
+
+        Assert.Contains($">{AppStrings.LlmsFullPageTitle}</h1>", html);
+        Assert.Contains($"id=\"page-{parts.Length}\"", html, "Every page of the file is on the page.");
+        Assert.Contains("Keycloak", html, "The features' words are there.");
+        Assert.Contains("href=\"/llms-full.txt\"", html, "It leads to the file itself.");
+
+        var home = await client.GetStringAsync("/en-US/", TestContext.CancellationToken);
+        Assert.Contains($"/en-US{PageUrls.LlmsFull}\"", home, "The prompt's llms-full.txt address leads to it.");
+        Assert.Contains($"{server.WebAppAddress.GetLeftPart(UriPartial.Authority)}{PageUrls.LlmsFull}.", home, "The prompt hands it to an AI that can't read the file.");
     }
 }
