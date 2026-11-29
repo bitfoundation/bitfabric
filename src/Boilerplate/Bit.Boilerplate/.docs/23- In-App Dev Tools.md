@@ -71,7 +71,7 @@ The same report as the `/diagnostic` page:
 | `AppHub.GetDiagnosticReport` | the same page, over the websocket it already holds | anonymous (`signalR`) |
 | `GetDiagnosticReport` on `/dev-mcp` | a developer's AI agent | global admin + 2FA |
 
-The two are meant to read almost identically, so the page shows one at a time: the **Ask over SignalR** button re-asks over the socket and replaces what is on screen, and the `Via:` line at the top of each says which path answered. [`ClientIpForwardingTests`](/src/Internal/Boilerplate.Tests.E2E/Features/Diagnostics/ClientIpForwardingTests.cs) checks the resolved client IP on every path against the machine's real public address.
+The two are meant to read almost identically, so the page shows one at a time: the **Ask over SignalR** button re-asks over the socket and replaces what is on screen, and the `Via:` line at the top of each says which path answered.
 
 > **Credentials are not in the output.** `Authorization` is reported as its scheme alone and `Cookie` as its cookie names, so a wrong or missing credential is still diagnosable while no token or session value reaches an issue tracker or an AI agent's transcript. Every other header is reported as it arrived.
 

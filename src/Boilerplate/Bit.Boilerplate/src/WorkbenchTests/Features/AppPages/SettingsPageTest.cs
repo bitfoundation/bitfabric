@@ -52,12 +52,24 @@ public abstract class SettingsPageTest : AppViewPageTest
     /// <summary>A field's validation message: the format with the field's name in it.</summary>
     protected static string Message(string format, params string[] arguments) => string.Format(CultureInfo.InvariantCulture, format, arguments);
 
-    /// <summary>Enters a code into a BitOtpInput digit by digit, each in its own box, as a finger wouldn't outrun the server the way a fast keyboard does.</summary>
+    /// <summary>
+    /// Enters a code into a BitOtpInput the way a person does: from its first box, one digit at a time into the box that has
+    /// the focus. The component moves the focus from the server, as it shows and after each digit, so a box filled before
+    /// the focus has come to it can have a focus call that arrives late put the next digit into the box before it, which
+    /// leaves the code a digit short.
+    /// </summary>
     protected async Task TypeCode(ILocator group, string code = "123456")
     {
+        var boxes = group.GetByRole(AriaRole.Textbox);
+
+        await Press(boxes.First);
+
         foreach (var (digit, index) in code.Select((digit, index) => (digit, index)))
         {
-            await group.GetByRole(AriaRole.Textbox).Nth(index).FillAsync(digit.ToString());
+            var box = boxes.Nth(index);
+
+            await Expect(box).ToBeFocusedAsync();
+            await box.FillAsync(digit.ToString());
         }
     }
 }

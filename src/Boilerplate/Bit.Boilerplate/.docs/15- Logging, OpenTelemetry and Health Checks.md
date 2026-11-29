@@ -332,8 +332,7 @@ subscription, and `SendTestEmail` and `SendTestSms`, which need `Operations_View
 and phone number, if the account has them. `IDiagnosticController.GetDeploymentConfiguration` - also `Operations_View` -
 returns the settings no check reports: a check proves a dependency answers, not that output caching, prerendering,
 forwarded headers, the telemetry exporters or a force-update floor are switched on. Whatever a check already covers is
-deliberately absent from it, and no credential is ever in it - each one is a boolean saying whether it is set, which
-`DeploymentConfigurationTests` asserts against the deployment's own connection strings.
+deliberately absent from it, and no credential is ever in it - each one is a boolean saying whether it is set.
 
 With a standalone API, `Server.Web` serves its own `/healthz` (`binStorage`, `serverApi`) and `/deployment-configuration`,
 behind the same feature, as it is a process of its own.
