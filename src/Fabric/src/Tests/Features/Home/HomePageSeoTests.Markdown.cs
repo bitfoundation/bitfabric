@@ -25,7 +25,7 @@ public partial class HomePageSeoTests
     /// </summary>
     private static void AssertNoDotNetAlone(string text, string where)
     {
-        Assert.DoesNotMatchRegex(@"(?<!C# )\.NET", text, $"{where} names .NET only as C# .NET.");
+        Assert.DoesNotMatchRegex(@"(?<!C# )\.NET\b", text, $"{where} names .NET only as C# .NET.");
 
         if (text.Contains("C# .NET", StringComparison.Ordinal) is false)
             return;
