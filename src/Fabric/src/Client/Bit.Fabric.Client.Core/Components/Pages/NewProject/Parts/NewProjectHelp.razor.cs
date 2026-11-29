@@ -41,8 +41,7 @@ public partial class NewProjectHelp
             [],
             [
                 (Localizer[nameof(AppStrings.NewProjectFaqRename)], Localizer[nameof(AppStrings.NewProjectFaqRenameAnswer)]),
-                (Localizer[nameof(AppStrings.NewProjectFaqEnglishLetters)], Localizer[nameof(AppStrings.NewProjectFaqEnglishLettersAnswer)]),
-                (Localizer[nameof(AppStrings.NewProjectFaqKeepName)], Localizer[nameof(AppStrings.NewProjectFaqKeepNameAnswer)])
+                (Localizer[nameof(AppStrings.NewProjectFaqEnglishLetters)], Localizer[nameof(AppStrings.NewProjectFaqEnglishLettersAnswer)])
             ]),
 
         NewProjectHelpTopics.Goal => new(
@@ -103,7 +102,6 @@ public partial class NewProjectHelp
             [
                 (Localizer[nameof(AppStrings.NewProjectFaqErrorsCost)], Localizer[nameof(AppStrings.NewProjectFaqErrorsCostAnswer)]),
                 (Localizer[nameof(AppStrings.NewProjectFaqErrorsAccount)], Localizer[nameof(AppStrings.NewProjectFaqErrorsAccountAnswer)]),
-                (Localizer[nameof(AppStrings.NewProjectFaqErrorsSeen)], Localizer[nameof(AppStrings.NewProjectFaqErrorsSeenAnswer)]),
                 (Localizer[nameof(AppStrings.NewProjectFaqErrorsLater)], Localizer[nameof(AppStrings.NewProjectFaqErrorsLaterAnswer)])
             ]),
 
@@ -179,7 +177,7 @@ public partial class NewProjectHelp
                 (Localizer[nameof(AppStrings.NewProjectFaqAccount)], Localizer[nameof(AppStrings.NewProjectFaqAccountAnswer)]),
                 (Localizer[nameof(AppStrings.NewProjectFaqCost)], Localizer[nameof(AppStrings.NewProjectFaqCostAnswer), Home.AppPricing.Server]),
                 (Localizer[nameof(AppStrings.NewProjectFaqReady)], Localizer[nameof(AppStrings.NewProjectFaqReadyAnswer)]),
-                (Localizer[nameof(AppStrings.NewProjectFaqWhatWeSee)], Localizer[nameof(AppStrings.NewProjectFaqWhatWeSeeAnswer)]),
+                (Localizer[nameof(AppStrings.NewProjectFaqNeverReaches)], Localizer[nameof(AppStrings.NewProjectFaqNeverReachesAnswer)]),
                 (Localizer[nameof(AppStrings.NewProjectFaqDisappears)], Localizer[nameof(AppStrings.NewProjectFaqDisappearsAnswer)]),
                 (Localizer[nameof(AppStrings.NewProjectFaqComputer)], Localizer[nameof(AppStrings.NewProjectFaqComputerAnswer), WebOnlyDiskGb]),
                 (Localizer[nameof(AppStrings.NewProjectFaqOnPhone)], Localizer[nameof(AppStrings.NewProjectFaqOnPhoneAnswer)])

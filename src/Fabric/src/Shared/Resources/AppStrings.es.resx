@@ -2119,9 +2119,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <data name="NewProjectNeedAgent" xml:space="preserve">
     <value>Para crear con IA después: tu propio agente de IA, como Claude Code o GitHub Copilot.</value>
   </data>
-    <data name="NewProjectPrivacy" xml:space="preserve">
-    <value>No necesitas cuenta. bit Fabric ve el nombre de tu proyecto y las opciones que eliges aquí, para que podamos ayudarte si algo sale mal, y nunca su código, sus datos, sus usuarios ni sus prompts.</value>
-  </data>
     <data name="NewProjectMailSubject" xml:space="preserve">
     <value>Crea {0} con bit Fabric</value>
   </data>
@@ -2247,12 +2244,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   </data>
     <data name="NewProjectFaqEnglishLettersAnswer" xml:space="preserve">
     <value>El nombre pasa a formar parte de tu código, donde las letras inglesas y los números funcionan en todas partes. El nombre que la gente ve en la aplicación, las tiendas y la pestaña del navegador puede estar en cualquier idioma.</value>
-  </data>
-    <data name="NewProjectFaqKeepName" xml:space="preserve">
-    <value>¿Veis el nombre?</value>
-  </data>
-    <data name="NewProjectFaqKeepNameAnswer" xml:space="preserve">
-    <value>Sí. bit Fabric ve el nombre de tu proyecto y las opciones que eliges aquí, para que podamos ayudarte si algo sale mal. Nunca su código, sus datos, sus usuarios ni sus prompts.</value>
   </data>
     <data name="NewProjectHelpGoalTitle" xml:space="preserve">
     <value>¿Un producto real o una prueba rápida?</value>
@@ -2412,12 +2403,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   </data>
     <data name="NewProjectFaqErrorsAccountAnswer" xml:space="preserve">
     <value>Sí, a tu propio nombre: la de Sentry en sentry.io o una cuenta de Azure para Application Insights. Tu proyecto está preparado para ello y tu IA te guiará para pegar la clave.</value>
-  </data>
-    <data name="NewProjectFaqErrorsSeen" xml:space="preserve">
-    <value>¿Puede bit Fabric ver mis errores?</value>
-  </data>
-    <data name="NewProjectFaqErrorsSeenAnswer" xml:space="preserve">
-    <value>No. Permanecen en tu servidor o se envían a tu propia cuenta de Sentry o Microsoft. bit Fabric solo ve el estado de tu aplicación: si está activa y si cada una de sus partes funciona.</value>
   </data>
     <data name="NewProjectFaqErrorsLater" xml:space="preserve">
     <value>¿Puedo cambiarlo más adelante?</value>
@@ -2604,12 +2589,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   </data>
     <data name="NewProjectFaqReadyAnswer" xml:space="preserve">
     <value>Sí. El inicio de sesión con claves de acceso y verificación en dos pasos, los roles y permisos, la separación de los datos de cada empresa en el servidor y las pruebas y comprobaciones automáticas están disponibles desde el primer minuto.</value>
-  </data>
-    <data name="NewProjectFaqWhatWeSee" xml:space="preserve">
-    <value>¿Qué ves de mi proyecto?</value>
-  </data>
-    <data name="NewProjectFaqWhatWeSeeAnswer" xml:space="preserve">
-    <value>Su nombre y las decisiones que tomas aquí, para que podamos ayudarte si algo sale mal. Nunca su código, sus datos, sus usuarios ni sus prompts.</value>
   </data>
     <data name="NewProjectFaqDisappears" xml:space="preserve">
     <value>¿Qué pasa si bit Fabric desaparece?</value>
@@ -3841,9 +3820,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <data name="AppHomeOneTapAndTheCodeIsInNothingToCopy" xml:space="preserve">
     <value>Un toque y el código queda introducido. No hay nada que copiar.</value>
   </data>
-    <data name="AppHomeOnlyItsHealthNeverYourData" xml:space="preserve">
-    <value>Solo su estado, nunca tus datos</value>
-  </data>
     <data name="AppHomeOnlyThisApp" xml:space="preserve">
     <value>Solo esta aplicación</value>
   </data>
@@ -4965,9 +4941,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   </data>
     <data name="AppHomeBitFabricItselfIsBuiltWithBitFabric" xml:space="preserve">
     <value>bit Fabric está construido con bit Fabric. Ahora estás en su sitio web, y también está disponible en Android, iOS, Windows y macOS.</value>
-  </data>
-    <data name="AppHomeBitFabricKeepsAnEyeOnYourLiveAppAnd" xml:space="preserve">
-    <value>bit Fabric supervisa tu aplicación activa y te avisa antes que tus usuarios. Solo lee su estado y lo que ve cualquier visitante; nunca tus datos.</value>
   </data>
     <data name="AppHomeBitFabricNeverSeesYourCodeDataOr" xml:space="preserve">
     <value>bit Fabric nunca ve tu código, tus datos ni tus indicaciones.</value>
@@ -7620,9 +7593,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   </data>
     <data name="AppHomeHowDeploy" xml:space="preserve">
     <value>Despliega en tu propio servidor</value>
-  </data>
-    <data name="AppHomeHowDeployText" xml:space="preserve">
-    <value>Cualquier servidor Linux. Después bit Fabric vigila su salud y lo que cualquier visitante puede ver, nunca sus datos.</value>
   </data>
     <data name="AppHomeHowSigned" xml:space="preserve">
     <value>La herramienta que instala la línea es de código abierto, la compila GitHub Actions y está firmada y atestiguada, así que puedes comprobar que lo que ejecutas es lo que se publicó.</value>

@@ -2119,9 +2119,6 @@
     <data name="NewProjectNeedAgent" xml:space="preserve">
     <value>之后使用 AI 构建所需：您自己的 AI 代理，例如 Claude Code 或 GitHub Copilot。</value>
   </data>
-    <data name="NewProjectPrivacy" xml:space="preserve">
-    <value>无需账号。bit Fabric 能看到你的项目名称和你在这里做出的选择，以便在出现问题时提供帮助；绝不会看到它的代码、数据、用户或提示词。</value>
-  </data>
     <data name="NewProjectMailSubject" xml:space="preserve">
     <value>使用 bit Fabric 创建 {0}</value>
   </data>
@@ -2247,12 +2244,6 @@
   </data>
     <data name="NewProjectFaqEnglishLettersAnswer" xml:space="preserve">
     <value>名称会成为代码的一部分，而英文字母和数字可以在任何地方正常工作。用户在应用、应用商店和浏览器标签页中看到的名称可以使用任何语言。</value>
-  </data>
-    <data name="NewProjectFaqKeepName" xml:space="preserve">
-    <value>你们能看到名称吗？</value>
-  </data>
-    <data name="NewProjectFaqKeepNameAnswer" xml:space="preserve">
-    <value>能。bit Fabric 能看到你的项目名称以及你在这里做出的选择，以便在出现问题时提供帮助。绝不会看到它的代码、数据、用户或提示词。</value>
   </data>
     <data name="NewProjectHelpGoalTitle" xml:space="preserve">
     <value>正式产品，还是快速试用？</value>
@@ -2412,12 +2403,6 @@
   </data>
     <data name="NewProjectFaqErrorsAccountAnswer" xml:space="preserve">
     <value>需要使用您自己的姓名注册：Sentry 在 sentry.io，Application Insights 则需要 Azure 账户。项目已为此做好准备，您的 AI 会指导您粘贴密钥。</value>
-  </data>
-    <data name="NewProjectFaqErrorsSeen" xml:space="preserve">
-    <value>bit Fabric 能看到我的错误吗？</value>
-  </data>
-    <data name="NewProjectFaqErrorsSeenAnswer" xml:space="preserve">
-    <value>不能。错误会留在您的服务器上，或发送到您自己的 Sentry 或 Microsoft 账户。bit Fabric 只能看到应用的运行状况：应用及其各个部分是否正常运行。</value>
   </data>
     <data name="NewProjectFaqErrorsLater" xml:space="preserve">
     <value>之后可以更改吗？</value>
@@ -2604,12 +2589,6 @@
   </data>
     <data name="NewProjectFaqReadyAnswer" xml:space="preserve">
     <value>可以。从第一分钟起就具备使用通行密钥和两步验证的登录、角色和权限、在服务器上隔离每家公司的数据，以及自动测试和检查。</value>
-  </data>
-    <data name="NewProjectFaqWhatWeSee" xml:space="preserve">
-    <value>你能看到我的项目中的哪些内容？</value>
-  </data>
-    <data name="NewProjectFaqWhatWeSeeAnswer" xml:space="preserve">
-    <value>它的名称以及你在这里做出的选择，这样如果出现问题，我们就能提供帮助。绝不会看到它的代码、数据、用户或提示词。</value>
   </data>
     <data name="NewProjectFaqDisappears" xml:space="preserve">
     <value>如果 bit Fabric 消失了怎么办？</value>
@@ -3841,9 +3820,6 @@
     <data name="AppHomeOneTapAndTheCodeIsInNothingToCopy" xml:space="preserve">
     <value>轻点一下，代码就会自动输入。无需复制。</value>
   </data>
-    <data name="AppHomeOnlyItsHealthNeverYourData" xml:space="preserve">
-    <value>只检查其运行状况，绝不读取你的数据</value>
-  </data>
     <data name="AppHomeOnlyThisApp" xml:space="preserve">
     <value>仅此应用</value>
   </data>
@@ -4965,9 +4941,6 @@
   </data>
     <data name="AppHomeBitFabricItselfIsBuiltWithBitFabric" xml:space="preserve">
     <value>bit Fabric 本身就是用 bit Fabric 构建的。您现在正在使用它的网站，它也同时支持 Android、iOS、Windows 和 macOS</value>
-  </data>
-    <data name="AppHomeBitFabricKeepsAnEyeOnYourLiveAppAnd" xml:space="preserve">
-    <value>bit Fabric 会持续关注您的在线应用，并在用户发现问题之前通知您。它只读取应用的运行状况和任何访客可见的内容，绝不会读取您的数据</value>
   </data>
     <data name="AppHomeBitFabricNeverSeesYourCodeDataOr" xml:space="preserve">
     <value>bit Fabric 永远看不到您的代码、数据或提示词</value>
@@ -7620,9 +7593,6 @@
   </data>
     <data name="AppHomeHowDeploy" xml:space="preserve">
     <value>部署到你自己的服务器</value>
-  </data>
-    <data name="AppHomeHowDeployText" xml:space="preserve">
-    <value>任意 Linux 服务器。之后 bit Fabric 只监控它的健康状况和任何访客都能看到的内容，从不碰它的数据。</value>
   </data>
     <data name="AppHomeHowSigned" xml:space="preserve">
     <value>这一行安装的工具是开源的，由 GitHub Actions 构建，经过签名和证明（attestation），你可以核实自己运行的正是已发布的版本。</value>

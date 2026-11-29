@@ -2119,9 +2119,6 @@
     <data name="NewProjectNeedAgent" xml:space="preserve">
     <value>للبناء باستخدام الذكاء الاصطناعي لاحقًا: وكيل ذكاء اصطناعي خاص بك، مثل Claude Code أو GitHub Copilot.</value>
   </data>
-    <data name="NewProjectPrivacy" xml:space="preserve">
-    <value>لا حاجة إلى حساب. يرى bit Fabric اسم مشروعك والخيارات التي تحددها هنا، حتى نتمكن من المساعدة إذا حدث خطأ ما، ولا يرى أبدًا شفرته أو بياناته أو مستخدميه أو مطالباته.</value>
-  </data>
     <data name="NewProjectMailSubject" xml:space="preserve">
     <value>أنشئ {0} باستخدام bit Fabric</value>
   </data>
@@ -2247,12 +2244,6 @@
   </data>
     <data name="NewProjectFaqEnglishLettersAnswer" xml:space="preserve">
     <value>يصبح الاسم جزءًا من كودك، حيث تعمل الأحرف الإنجليزية والأرقام فقط في كل مكان. أما الاسم الذي يراه الناس في التطبيق والمتاجر وعلامة تبويب المتصفح، فيمكن أن يكون بأي لغة.</value>
-  </data>
-    <data name="NewProjectFaqKeepName" xml:space="preserve">
-    <value>هل ترون الاسم؟</value>
-  </data>
-    <data name="NewProjectFaqKeepNameAnswer" xml:space="preserve">
-    <value>نعم. يرى bit Fabric اسم مشروعك والخيارات التي تحددها هنا، حتى نتمكن من المساعدة إذا حدث خطأ ما. ولا يرى أبدًا شفرته أو بياناته أو مستخدميه أو مطالباته.</value>
   </data>
     <data name="NewProjectHelpGoalTitle" xml:space="preserve">
     <value>منتج حقيقي أم تجربة سريعة؟</value>
@@ -2412,12 +2403,6 @@
   </data>
     <data name="NewProjectFaqErrorsAccountAnswer" xml:space="preserve">
     <value>نعم، باسمك أنت: حساب Sentry على sentry.io، أو حساب Azure لـ Application Insights. مشروعك جاهز لذلك، وسيرشدك الذكاء الاصطناعي إلى لصق مفتاحه.</value>
-  </data>
-    <data name="NewProjectFaqErrorsSeen" xml:space="preserve">
-    <value>هل يرى bit Fabric أخطائي؟</value>
-  </data>
-    <data name="NewProjectFaqErrorsSeenAnswer" xml:space="preserve">
-    <value>لا. تبقى على خادمك أو تذهب إلى حسابك الخاص لدى Sentry أو Microsoft. لا يرى bit Fabric إلا حالة تطبيقك: ما إذا كان يعمل وكل جزء من أجزائه يعمل.</value>
   </data>
     <data name="NewProjectFaqErrorsLater" xml:space="preserve">
     <value>هل يمكنني تغييره لاحقًا؟</value>
@@ -2604,12 +2589,6 @@
   </data>
     <data name="NewProjectFaqReadyAnswer" xml:space="preserve">
     <value>نعم. يتوفر تسجيل الدخول باستخدام مفاتيح المرور والتحقق بخطوتين، والأدوار والأذونات، وفصل بيانات كل شركة على الخادم، والاختبارات والفحوصات التلقائية منذ الدقيقة الأولى.</value>
-  </data>
-    <data name="NewProjectFaqWhatWeSee" xml:space="preserve">
-    <value>ماذا ترى من مشروعي؟</value>
-  </data>
-    <data name="NewProjectFaqWhatWeSeeAnswer" xml:space="preserve">
-    <value>اسمه والخيارات التي تحددها هنا، حتى نتمكن من مساعدتك إذا حدث خطأ ما. لا نرى أبدًا شفرته أو بياناته أو مستخدميه أو مطالباته.</value>
   </data>
     <data name="NewProjectFaqDisappears" xml:space="preserve">
     <value>ماذا لو اختفت bit Fabric؟</value>
@@ -3841,9 +3820,6 @@
     <data name="AppHomeOneTapAndTheCodeIsInNothingToCopy" xml:space="preserve">
     <value>بنقرة واحدة، يتم إدخال الرمز. لا حاجة لنسخه.</value>
   </data>
-    <data name="AppHomeOnlyItsHealthNeverYourData" xml:space="preserve">
-    <value>حالته فقط، وليس بياناتك مطلقًا</value>
-  </data>
     <data name="AppHomeOnlyThisApp" xml:space="preserve">
     <value>هذا التطبيق فقط</value>
   </data>
@@ -4965,9 +4941,6 @@
   </data>
     <data name="AppHomeBitFabricItselfIsBuiltWithBitFabric" xml:space="preserve">
     <value>تم بناء bit Fabric نفسه باستخدام bit Fabric. أنت الآن على موقعه الإلكتروني، وهو متاح أيضًا على Android وiOS وWindows وmacOS.</value>
-  </data>
-    <data name="AppHomeBitFabricKeepsAnEyeOnYourLiveAppAnd" xml:space="preserve">
-    <value>يراقب bit Fabric تطبيقك المباشر ويخبرك بالمشكلة قبل أن يخبرك بها المستخدمون. ولا يقرأ إلا حالته وما يراه أي زائر، ولا يقرأ بياناتك أبدًا.</value>
   </data>
     <data name="AppHomeBitFabricNeverSeesYourCodeDataOr" xml:space="preserve">
     <value>لا يرى bit Fabric شفرتك أو بياناتك أو مطالباتك.</value>
@@ -7620,9 +7593,6 @@
   </data>
     <data name="AppHomeHowDeploy" xml:space="preserve">
     <value>انشر على خادمك أنت</value>
-  </data>
-    <data name="AppHomeHowDeployText" xml:space="preserve">
-    <value>أي خادم Linux. ثم يراقب bit Fabric صحته وما يمكن لأي زائر رؤيته، دون بياناته أبدًا.</value>
   </data>
     <data name="AppHomeHowSigned" xml:space="preserve">
     <value>الأداة التي يثبّتها هذا السطر مفتوحة المصدر، تبنيها GitHub Actions، وهي موقّعة ومُصدَّقة، فتستطيع التحقق من أن ما تشغّله هو ما نُشر.</value>

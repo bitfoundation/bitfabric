@@ -2119,9 +2119,6 @@
     <data name="NewProjectNeedAgent" xml:space="preserve">
     <value>बाद में AI के साथ बनाने के लिए: अपना AI एजेंट, जैसे Claude Code या GitHub Copilot।</value>
   </data>
-    <data name="NewProjectPrivacy" xml:space="preserve">
-    <value>किसी खाते की ज़रूरत नहीं। bit Fabric आपके प्रोजेक्ट का नाम और यहाँ चुने गए आपके विकल्प देखता है, ताकि कुछ गलत होने पर हम मदद कर सकें, और उसका कोड, डेटा, यूज़र या प्रॉम्प्ट कभी नहीं।</value>
-  </data>
     <data name="NewProjectMailSubject" xml:space="preserve">
     <value>bit Fabric के साथ {0} बनाएँ</value>
   </data>
@@ -2247,12 +2244,6 @@
   </data>
     <data name="NewProjectFaqEnglishLettersAnswer" xml:space="preserve">
     <value>नाम आपके कोड का हिस्सा बनता है, जहाँ अंग्रेज़ी के अक्षर और अंक हर जगह काम करते हैं। ऐप, स्टोर और ब्राउज़र टैब में लोगों को दिखने वाला नाम किसी भी भाषा में हो सकता है।</value>
-  </data>
-    <data name="NewProjectFaqKeepName" xml:space="preserve">
-    <value>क्या आप नाम देखते हैं?</value>
-  </data>
-    <data name="NewProjectFaqKeepNameAnswer" xml:space="preserve">
-    <value>हाँ। bit Fabric आपके प्रोजेक्ट का नाम और यहाँ चुने गए आपके विकल्प देखता है, ताकि कुछ गलत होने पर हम मदद कर सकें। उसका कोड, डेटा, यूज़र या प्रॉम्प्ट कभी नहीं।</value>
   </data>
     <data name="NewProjectHelpGoalTitle" xml:space="preserve">
     <value>असली उत्पाद या त्वरित कोशिश?</value>
@@ -2412,12 +2403,6 @@
   </data>
     <data name="NewProjectFaqErrorsAccountAnswer" xml:space="preserve">
     <value>हाँ, अपने नाम से: Sentry के लिए sentry.io पर या Application Insights के लिए Azure खाता। आपका प्रोजेक्ट इसके लिए तैयार है और आपकी कुंजी चिपकाने की प्रक्रिया में आपका AI मार्गदर्शन करेगा।</value>
-  </data>
-    <data name="NewProjectFaqErrorsSeen" xml:space="preserve">
-    <value>क्या bit Fabric मेरी त्रुटियाँ देखता है?</value>
-  </data>
-    <data name="NewProjectFaqErrorsSeenAnswer" xml:space="preserve">
-    <value>नहीं। वे आपके सर्वर पर रहती हैं या आपके अपने Sentry अथवा Microsoft खाते में जाती हैं। bit Fabric केवल आपके ऐप की स्थिति देखता है: क्या ऐप और उसके हर हिस्से चल रहे हैं।</value>
   </data>
     <data name="NewProjectFaqErrorsLater" xml:space="preserve">
     <value>क्या मैं इसे बाद में बदल सकता हूँ?</value>
@@ -2604,12 +2589,6 @@
   </data>
     <data name="NewProjectFaqReadyAnswer" xml:space="preserve">
     <value>हाँ। passkeys और दो-चरणीय सत्यापन के साथ साइन-इन, भूमिकाएँ और अनुमतियाँ, सर्वर पर हर कंपनी का डेटा अलग रखना तथा स्वचालित परीक्षण और जाँच पहले मिनट से मौजूद हैं।</value>
-  </data>
-    <data name="NewProjectFaqWhatWeSee" xml:space="preserve">
-    <value>आप मेरे प्रोजेक्ट में से क्या देखते हैं?</value>
-  </data>
-    <data name="NewProjectFaqWhatWeSeeAnswer" xml:space="preserve">
-    <value>इसका नाम और आपके द्वारा यहाँ चुने गए विकल्प, ताकि कुछ गलत होने पर हम मदद कर सकें। इसका कोड, डेटा, यूज़र या प्रॉम्प्ट कभी नहीं।</value>
   </data>
     <data name="NewProjectFaqDisappears" xml:space="preserve">
     <value>अगर bit Fabric गायब हो जाए तो क्या होगा?</value>
@@ -3841,9 +3820,6 @@
     <data name="AppHomeOneTapAndTheCodeIsInNothingToCopy" xml:space="preserve">
     <value>एक टैप करें और कोड दर्ज हो जाएगा। कॉपी करने की ज़रूरत नहीं।</value>
   </data>
-    <data name="AppHomeOnlyItsHealthNeverYourData" xml:space="preserve">
-    <value>केवल इसका स्वास्थ्य, आपका डेटा कभी नहीं</value>
-  </data>
     <data name="AppHomeOnlyThisApp" xml:space="preserve">
     <value>केवल यह ऐप</value>
   </data>
@@ -4965,9 +4941,6 @@
   </data>
     <data name="AppHomeBitFabricItselfIsBuiltWithBitFabric" xml:space="preserve">
     <value>bit Fabric खुद bit Fabric से बना है। आप अभी इसकी वेबसाइट पर हैं, और यह Android, iOS, Windows और macOS पर भी उपलब्ध है।</value>
-  </data>
-    <data name="AppHomeBitFabricKeepsAnEyeOnYourLiveAppAnd" xml:space="preserve">
-    <value>bit Fabric आपके लाइव ऐप पर नज़र रखता है और आपके उपयोगकर्ताओं से पहले आपको बता देता है। यह केवल उसकी स्थिति और वह चीज़ें पढ़ता है जो कोई भी विज़िटर देख सकता है, आपका डेटा कभी नहीं।</value>
   </data>
     <data name="AppHomeBitFabricNeverSeesYourCodeDataOr" xml:space="preserve">
     <value>bit Fabric आपके कोड, डेटा या प्रॉम्प्ट को कभी नहीं देखता।</value>
@@ -7620,9 +7593,6 @@
   </data>
     <data name="AppHomeHowDeploy" xml:space="preserve">
     <value>अपने ख़ुद के सर्वर पर डिप्लॉय करें</value>
-  </data>
-    <data name="AppHomeHowDeployText" xml:space="preserve">
-    <value>कोई भी Linux सर्वर। फिर bit Fabric उसकी सेहत और जो कुछ कोई भी विज़िटर देख सकता है उस पर नज़र रखता है, उसके डेटा पर कभी नहीं।</value>
   </data>
     <data name="AppHomeHowSigned" xml:space="preserve">
     <value>यह पंक्ति जो टूल इंस्टॉल करती है वह ओपन सोर्स है, GitHub Actions से बना, साइन और अटेस्ट किया हुआ, ताकि आप जाँच सकें कि आप वही चला रहे हैं जो प्रकाशित हुआ था।</value>

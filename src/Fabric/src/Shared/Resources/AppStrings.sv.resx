@@ -2119,9 +2119,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <data name="NewProjectNeedAgent" xml:space="preserve">
     <value>För att bygga med AI senare: en egen AI-agent, till exempel Claude Code eller GitHub Copilot.</value>
   </data>
-    <data name="NewProjectPrivacy" xml:space="preserve">
-    <value>Inget konto behövs. bit Fabric ser ditt projekts namn och de val du gör här, så att vi kan hjälpa till om något går fel, och aldrig dess kod, data, användare eller prompter.</value>
-  </data>
     <data name="NewProjectMailSubject" xml:space="preserve">
     <value>Skapa {0} med bit Fabric</value>
   </data>
@@ -2247,12 +2244,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   </data>
     <data name="NewProjectFaqEnglishLettersAnswer" xml:space="preserve">
     <value>Namnet blir en del av koden, där endast engelska bokstäver och siffror fungerar överallt. Namnet som människor ser i appen, butikerna och webbläsarfliken kan vara på vilket språk som helst.</value>
-  </data>
-    <data name="NewProjectFaqKeepName" xml:space="preserve">
-    <value>Ser ni namnet?</value>
-  </data>
-    <data name="NewProjectFaqKeepNameAnswer" xml:space="preserve">
-    <value>Ja. bit Fabric ser ditt projekts namn och de val du gör här, så att vi kan hjälpa till om något går fel. Aldrig dess kod, data, användare eller prompter.</value>
   </data>
     <data name="NewProjectHelpGoalTitle" xml:space="preserve">
     <value>En riktig produkt eller ett snabbt test?</value>
@@ -2412,12 +2403,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   </data>
     <data name="NewProjectFaqErrorsAccountAnswer" xml:space="preserve">
     <value>Ja, i ditt eget namn: Sentry finns på sentry.io, eller så behöver du ett Azure-konto för Application Insights. Projektet är förberett för detta och din AI guidar dig genom att klistra in nyckeln.</value>
-  </data>
-    <data name="NewProjectFaqErrorsSeen" xml:space="preserve">
-    <value>Kan bit Fabric se mina fel?</value>
-  </data>
-    <data name="NewProjectFaqErrorsSeenAnswer" xml:space="preserve">
-    <value>Nej. De stannar på din server eller skickas till ditt eget konto hos Sentry eller Microsoft. bit Fabric ser bara appens status: om den och var och en av dess delar är igång.</value>
   </data>
     <data name="NewProjectFaqErrorsLater" xml:space="preserve">
     <value>Kan jag ändra det senare?</value>
@@ -2604,12 +2589,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   </data>
     <data name="NewProjectFaqReadyAnswer" xml:space="preserve">
     <value>Ja. Inloggning med passkeys och tvåstegsverifiering, roller och behörigheter, åtskilda företagsdata på servern samt automatiska tester och kontroller finns från första minuten.</value>
-  </data>
-    <data name="NewProjectFaqWhatWeSee" xml:space="preserve">
-    <value>Vad ser ni av mitt projekt?</value>
-  </data>
-    <data name="NewProjectFaqWhatWeSeeAnswer" xml:space="preserve">
-    <value>Dess namn och de val du gör här, så att vi kan hjälpa till om något går fel. Aldrig dess kod, data, användare eller prompter.</value>
   </data>
     <data name="NewProjectFaqDisappears" xml:space="preserve">
     <value>Vad händer om bit Fabric försvinner?</value>
@@ -3841,9 +3820,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <data name="AppHomeOneTapAndTheCodeIsInNothingToCopy" xml:space="preserve">
     <value>Ett tryck, så är koden på plats. Inget att kopiera.</value>
   </data>
-    <data name="AppHomeOnlyItsHealthNeverYourData" xml:space="preserve">
-    <value>Endast dess status, aldrig dina data</value>
-  </data>
     <data name="AppHomeOnlyThisApp" xml:space="preserve">
     <value>Endast den här appen</value>
   </data>
@@ -4965,9 +4941,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   </data>
     <data name="AppHomeBitFabricItselfIsBuiltWithBitFabric" xml:space="preserve">
     <value>bit Fabric är byggt med bit Fabric. Du är på dess webbplats nu, och det finns även för Android, iOS, Windows och macOS.</value>
-  </data>
-    <data name="AppHomeBitFabricKeepsAnEyeOnYourLiveAppAnd" xml:space="preserve">
-    <value>bit Fabric håller ett öga på din aktiva app och berättar för dig innan dina användare gör det. Den läser bara appens hälsa och det som en besökare kan se, aldrig dina data.</value>
   </data>
     <data name="AppHomeBitFabricNeverSeesYourCodeDataOr" xml:space="preserve">
     <value>bit Fabric ser aldrig din kod, dina data eller dina instruktioner.</value>
@@ -7620,9 +7593,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   </data>
     <data name="AppHomeHowDeploy" xml:space="preserve">
     <value>Driftsätt på din egen server</value>
-  </data>
-    <data name="AppHomeHowDeployText" xml:space="preserve">
-    <value>Vilken Linux-server som helst. bit Fabric övervakar sedan dess hälsa och det varje besökare kan se, aldrig dess data.</value>
   </data>
     <data name="AppHomeHowSigned" xml:space="preserve">
     <value>Verktyget som raden installerar är öppen källkod, byggt av GitHub Actions, signerat och attesterat, så du kan kontrollera att det du kör är det som publicerades.</value>

@@ -112,18 +112,20 @@ public static class EvaluationBrief
              $". {l[nameof(AppStrings.AppHomeStops)]}: {l[nameof(AppStrings.AppHomeStopsWhat)]} {l[nameof(AppStrings.AppHomeStopsHealth)]}", PageUrls.Home);
         Line(Qa(l[nameof(AppStrings.NewProjectFaqDisappears)], l[nameof(AppStrings.NewProjectFaqDisappearsAnswer)]), PageUrls.NewProject);
 
-        Section("Who makes it, and what it sees");
+        Section("Who makes it, and what never reaches it");
         Line($"{l[nameof(AppStrings.TrustLead)]} {l[nameof(AppStrings.TrustWhoIntro), FabricSite.LegalName]}", PageUrls.Trust);
         Line($"{l[nameof(AppStrings.TrustCompanyName)]}: {FabricSite.LegalName}. {l[nameof(AppStrings.TrustCompanyAddress)]}: {FabricSite.Address}. " +
              $"{l[nameof(AppStrings.TrustCompanyKvk)]}: {FabricSite.KvkNumber}. {l[nameof(AppStrings.TrustCompanyVat)]}: {FabricSite.VatNumber}.", PageUrls.Trust);
-        Line($"{l[nameof(AppStrings.TrustNever)]}: " + string.Join("; ", new[] { nameof(AppStrings.TrustNeverCode), nameof(AppStrings.TrustNeverPrompts), nameof(AppStrings.TrustNeverData), nameof(AppStrings.TrustNeverKeys), nameof(AppStrings.TrustNeverLogs) }.Select(key => l[key].Value)) + ".", PageUrls.Trust);
-        Line(string.Join(" ", new[]
+        // The trust page's table, row by row: what of a project never reaches bit Fabric by design, and where each stays
+        Line($"{l[nameof(AppStrings.TrustSeesTitle)]}, by design: " + string.Join("; ", new[]
         {
-            (nameof(AppStrings.TrustWizard), nameof(AppStrings.TrustWizardText)),
-            (nameof(AppStrings.TrustSeesAccount), nameof(AppStrings.TrustSeesAccountText)),
-            (nameof(AppStrings.TrustSeesHealth), nameof(AppStrings.TrustSeesHealthText)),
-            (nameof(AppStrings.TrustSeesScans), nameof(AppStrings.TrustSeesScansText))
-        }.Select(sees => $"{l[sees.Item1]}: {l[sees.Item2]}.")), PageUrls.Trust);
+            (nameof(AppStrings.TrustNeverHosting), nameof(AppStrings.TrustNeverHostingText)),
+            (nameof(AppStrings.TrustNeverData), nameof(AppStrings.TrustNeverDataText)),
+            (nameof(AppStrings.TrustNeverUsers), nameof(AppStrings.TrustNeverUsersText)),
+            (nameof(AppStrings.TrustNeverPrompts), nameof(AppStrings.TrustNeverPromptsText)),
+            (nameof(AppStrings.TrustNeverCode), nameof(AppStrings.TrustNeverCodeText)),
+            (nameof(AppStrings.TrustNeverKeys), nameof(AppStrings.TrustNeverKeysText))
+        }.Select(never => $"{l[never.Item1]} ({l[never.Item2].Value.TrimEnd('.')})")) + ".", PageUrls.Trust);
         Line(l[nameof(AppStrings.AppHomeHowSigned)], PageUrls.Home);
 
         Section("How it is built");

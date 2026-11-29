@@ -2141,7 +2141,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>To build with AI afterwards: an AI agent of your own, such as Claude Code or GitHub Copilot.</value>
   </data>
     <data name="NewProjectPrivacy" xml:space="preserve">
-    <value>No account needed. bit Fabric sees your project's name and the choices you make here, so we can help if something goes wrong, and never its code, its data, its users or its prompts.</value>
+    <value>No account needed. By design, your project's code, its data, its users and its prompts never reach bit Fabric.</value>
   </data>
     <data name="NewProjectMailSubject" xml:space="preserve">
     <value>Create {0} with bit Fabric</value>
@@ -2268,12 +2268,6 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   </data>
     <data name="NewProjectFaqEnglishLettersAnswer" xml:space="preserve">
     <value>The name becomes part of your code, where only English letters and numbers work everywhere. The name people see in the app, the stores and the browser tab can be in any language.</value>
-  </data>
-    <data name="NewProjectFaqKeepName" xml:space="preserve">
-    <value>Do you see the name?</value>
-  </data>
-    <data name="NewProjectFaqKeepNameAnswer" xml:space="preserve">
-    <value>Yes. bit Fabric sees your project's name and the choices you make here, so we can help if something goes wrong. Never its code, its data, its users or its prompts.</value>
   </data>
     <data name="NewProjectHelpGoalTitle" xml:space="preserve">
     <value>A real product, or a quick try?</value>
@@ -2433,12 +2427,6 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   </data>
     <data name="NewProjectFaqErrorsAccountAnswer" xml:space="preserve">
     <value>Yes, in your own name: Sentry's at sentry.io, or an Azure account for Application Insights. Your project is ready for it, and your AI walks you through pasting its key.</value>
-  </data>
-    <data name="NewProjectFaqErrorsSeen" xml:space="preserve">
-    <value>Does bit Fabric see my errors?</value>
-  </data>
-    <data name="NewProjectFaqErrorsSeenAnswer" xml:space="preserve">
-    <value>No. They stay on your server or go to your own account at Sentry or Microsoft. bit Fabric only sees your app's health: whether it and each of its parts are up.</value>
   </data>
     <data name="NewProjectFaqErrorsLater" xml:space="preserve">
     <value>Can I change it later?</value>
@@ -2626,12 +2614,12 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="NewProjectFaqReadyAnswer" xml:space="preserve">
     <value>Yes. Sign-in with passkeys and two-step verification, roles and permissions, each company's data kept apart on the server, and automatic tests and checks are there from the first minute.</value>
   </data>
-    <data name="NewProjectFaqWhatWeSee" xml:space="preserve">
-    <value>What do you see of my project?</value>
-  </data>
-    <data name="NewProjectFaqWhatWeSeeAnswer" xml:space="preserve">
-    <value>Its name and the choices you make here, so we can help if something goes wrong. Never its code, its data, its users or its prompts.</value>
-  </data>
+    <data name="NewProjectFaqNeverReaches" xml:space="preserve">
+      <value>What of my project never reaches bit Fabric?</value>
+    </data>
+    <data name="NewProjectFaqNeverReachesAnswer" xml:space="preserve">
+      <value>By design, its code, its data, its users and its prompts: they stay on your computer, on your server and with the AI you pick.</value>
+    </data>
     <data name="NewProjectFaqDisappears" xml:space="preserve">
     <value>What if bit Fabric disappears?</value>
   </data>
@@ -3862,9 +3850,9 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="AppHomeOneTapAndTheCodeIsInNothingToCopy" xml:space="preserve">
     <value>One tap, and the code is in. Nothing to copy.</value>
   </data>
-    <data name="AppHomeOnlyItsHealthNeverYourData" xml:space="preserve">
-    <value>Only its health, never your data</value>
-  </data>
+    <data name="AppHomeNeverYourDataOrYourUsers" xml:space="preserve">
+      <value>Never your data or your users</value>
+    </data>
     <data name="AppHomeOnlyThisApp" xml:space="preserve">
     <value>Only this app</value>
   </data>
@@ -5006,7 +4994,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>bit Fabric itself is built with bit Fabric. You're on its website now, and it's on Android, iOS, Windows and macOS too.</value>
   </data>
     <data name="AppHomeBitFabricKeepsAnEyeOnYourLiveAppAnd" xml:space="preserve">
-    <value>bit Fabric keeps an eye on your live app and tells you before your users do. It reads only its health and what any visitor sees, never your data.</value>
+    <value>bit Fabric keeps an eye on your live app and tells you before your users do. By design, it never reaches your data or your users.</value>
   </data>
     <data name="AppHomeBitFabricNeverSeesYourCodeDataOr" xml:space="preserve">
     <value>bit Fabric never sees your code, data or prompts.</value>
@@ -8965,7 +8953,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Deploy to your own server</value>
   </data>
     <data name="AppHomeHowDeployText" xml:space="preserve">
-    <value>Any Linux server. bit Fabric then watches its health and what any visitor can see, never its data.</value>
+    <value>Any Linux server. bit Fabric then keeps an eye on it, and by design never reaches its data or its users.</value>
   </data>
     <data name="AppHomeHowSigned" xml:space="preserve">
     <value>The tool the line installs is source-available, built by GitHub Actions, signed and attested, so you can check that what you run is what was published.</value>
@@ -9109,7 +9097,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Do I need an account?</value>
   </data>
   <data name="PricingAnswerAccount" xml:space="preserve">
-    <value>No. Answer a few questions and paste one line, and your project opens on your computer. An account is asked for only when you want bit Fabric to watch your live app.</value>
+    <value>Not to start. Answer a few questions and paste one line, and your project opens on your computer on its trial, with no account and no card. An account comes once you take its license, the free one for your first project included, or want bit Fabric to watch your live app.</value>
   </data>
   <data name="PricingQuestionEarn" xml:space="preserve">
     <value>What does bit Fabric earn from?</value>
@@ -9121,22 +9109,22 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>not in the total</value>
   </data>
   <data name="TrustPageTitle" xml:space="preserve">
-    <value>Who makes bit Fabric, and what it can see</value>
+    <value>Who makes bit Fabric, and what never reaches it</value>
   </data>
   <data name="TrustPageDescription" xml:space="preserve">
-    <value>The company behind bit Fabric, what it sees and never sees of your project, where everything of yours lives, and how to check it yourself.</value>
+    <value>The company behind bit Fabric, what of yours never reaches it by design, where everything of yours lives, and how to check it yourself.</value>
   </data>
   <data name="TrustEyebrow" xml:space="preserve">
     <value>Made in the Netherlands</value>
   </data>
   <data name="TrustLead" xml:space="preserve">
-    <value>bit Fabric never sees your code, data or prompts. You choose which AI sees your code, and on what terms. Here is who we are, and exactly what we see.</value>
+    <value>Your hosting, your data, your users and your prompts never reach bit Fabric: not by promise, by design. You choose which AI sees your code, and on what terms. Here is who we are.</value>
   </data>
   <data name="TrustWhoTitle" xml:space="preserve">
     <value>Who makes bit Fabric</value>
   </data>
   <data name="TrustWhoIntro" xml:space="preserve">
-    <value>bit Fabric is a new product, from the bit platform team: the team behind bit platform, the open-source project every app made with it is built on. It is made in the Netherlands, and its company is {0}.</value>
+    <value>bit Fabric is a new product, from the bit platform team: the team behind bit platform, the open-source project every app made with it is built on. Its company, {0}, has been registered in the Netherlands since 2023, and its co-founders have more than 45 years in software development between them.</value>
   </data>
   <data name="TrustCompany" xml:space="preserve">
     <value>The company</value>
@@ -9159,20 +9147,23 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="TrustTeam" xml:space="preserve">
     <value>The team behind bit platform</value>
   </data>
+  <data name="TrustCoFounders" xml:space="preserve">
+    <value>Its co-founders</value>
+  </data>
+  <data name="TrustCoFounderOn" xml:space="preserve">
+    <value>Co-founder {0} on {1}</value>
+  </data>
   <data name="TrustSeesTitle" xml:space="preserve">
-    <value>What bit Fabric sees, and what it never sees</value>
+    <value>What never reaches bit Fabric</value>
   </data>
   <data name="TrustSeesIntro" xml:space="preserve">
-    <value>Every part of your project, whether bit Fabric ever sees it, and if it does, why.</value>
+    <value>By design: each of these stays with you and the services you pick, so there is nothing of it on our side to see, keep or lose.</value>
   </data>
   <data name="TrustSeesOfYours" xml:space="preserve">
     <value>Of yours</value>
   </data>
   <data name="TrustSeesColumn" xml:space="preserve">
-    <value>What bit Fabric sees</value>
-  </data>
-  <data name="TrustNever" xml:space="preserve">
-    <value>Never</value>
+    <value>Where it stays</value>
   </data>
   <data name="TrustNeverCode" xml:space="preserve">
     <value>Your code and its Git history</value>
@@ -9181,46 +9172,34 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Your prompts and your conversations with your AI</value>
   </data>
   <data name="TrustNeverData" xml:space="preserve">
-    <value>Your database's rows, your files and your users' data</value>
+    <value>Your database's rows and your files</value>
   </data>
   <data name="TrustNeverKeys" xml:space="preserve">
     <value>Your project's keys and secrets</value>
   </data>
-  <data name="TrustNeverLogs" xml:space="preserve">
-    <value>Your app's logs and errors</value>
+  <data name="TrustNeverHosting" xml:space="preserve">
+    <value>Your hosting</value>
   </data>
-  <data name="TrustNeverLogsText" xml:space="preserve">
-    <value>Never: they stay on your own server, or go to your own Sentry or Application Insights</value>
+  <data name="TrustNeverHostingText" xml:space="preserve">
+    <value>Your app and its database run on a server you choose, in your own account, never on bit Fabric's.</value>
   </data>
-  <data name="TrustWizard" xml:space="preserve">
-    <value>Your project's name and the choices you make when you create it</value>
+  <data name="TrustNeverDataText" xml:space="preserve">
+    <value>In your database and on your server.</value>
   </data>
-  <data name="TrustWizardText" xml:space="preserve">
-    <value>Seen, so we can help if something goes wrong</value>
+  <data name="TrustNeverUsers" xml:space="preserve">
+    <value>Your users and their data</value>
   </data>
-  <data name="TrustSeesAccount" xml:space="preserve">
-    <value>Your email and account</value>
+  <data name="TrustNeverUsersText" xml:space="preserve">
+    <value>They sign in to your app, on your server, never to bit Fabric.</value>
   </data>
-  <data name="TrustSeesAccountText" xml:space="preserve">
-    <value>Only if you create one</value>
+  <data name="TrustNeverPromptsText" xml:space="preserve">
+    <value>Between your computer and the AI you pick.</value>
   </data>
-  <data name="TrustSeesHealth" xml:space="preserve">
-    <value>Your app's health report</value>
+  <data name="TrustNeverCodeText" xml:space="preserve">
+    <value>On your computer and in your own GitHub account.</value>
   </data>
-  <data name="TrustSeesHealthText" xml:space="preserve">
-    <value>Only if you connect monitoring: the status and response time of each part it depends on, never the data behind it or its error texts</value>
-  </data>
-  <data name="TrustSeesScans" xml:space="preserve">
-    <value>What any visitor of your app sees</value>
-  </data>
-  <data name="TrustSeesScansText" xml:space="preserve">
-    <value>Only if you ask for scans: headers, the HTML of public pages and load times</value>
-  </data>
-  <data name="TrustSeesCli" xml:space="preserve">
-    <value>Errors and step timings of bit CLI, the tool the line installs</value>
-  </data>
-  <data name="TrustSeesCliText" xml:space="preserve">
-    <value>Without any project content. On by default, and {0} switches it off</value>
+  <data name="TrustNeverKeysText" xml:space="preserve">
+    <value>Made on your computer, and kept there and in your own GitHub account.</value>
   </data>
   <data name="TrustWhereTitle" xml:space="preserve">
     <value>Where everything of yours lives</value>
@@ -9499,7 +9478,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Your app runs on your own server. Your app's database, your users' accounts and your keys are yours, and every line is in your own repository</value>
   </data>
   <data name="CompareOursStopPaying" xml:space="preserve">
-    <value>Nothing pauses: your app runs on your server, and there are no credits from us to run out of</value>
+    <value>Your app keeps running on your server and in the stores, with no credits from us to run out of. Monitoring stops, and a new feature or fix waits until you renew.</value>
   </data>
   <data name="CompareOursPlatforms" xml:space="preserve">
     <value>Web, Android, iOS, Windows and macOS, from one codebase</value>
@@ -10000,7 +9979,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Your live app, watched</value>
   </data>
   <data name="CompareKitsMoreWatchedText" xml:space="preserve">
-    <value>Health checks, alerts and a status page, reading only your app's health report, never its data.</value>
+    <value>Health checks, alerts and a status page that by design never reach your app's data or its users.</value>
   </data>
   <data name="CompareHubPageTitle" xml:space="preserve">
     <value>bit Fabric compared with hosted AI builders, agents and starter kits</value>

@@ -2119,9 +2119,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <data name="NewProjectNeedAgent" xml:space="preserve">
     <value>Om later met AI te bouwen: een eigen AI-agent, zoals Claude Code of GitHub Copilot.</value>
   </data>
-    <data name="NewProjectPrivacy" xml:space="preserve">
-    <value>Geen account nodig. bit Fabric ziet de naam van je project en de keuzes die je hier maakt, zodat we kunnen helpen als er iets misgaat, en nooit de code, de gegevens, de gebruikers of de prompts.</value>
-  </data>
     <data name="NewProjectMailSubject" xml:space="preserve">
     <value>Maak {0} met bit Fabric</value>
   </data>
@@ -2247,12 +2244,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
     <data name="NewProjectFaqEnglishLettersAnswer" xml:space="preserve">
     <value>De naam wordt onderdeel van je code, waarin Engelse letters en cijfers overal werken. De naam die mensen in de app, de stores en het browsertabblad zien, mag in elke taal zijn.</value>
-  </data>
-    <data name="NewProjectFaqKeepName" xml:space="preserve">
-    <value>Zien jullie de naam?</value>
-  </data>
-    <data name="NewProjectFaqKeepNameAnswer" xml:space="preserve">
-    <value>Ja. bit Fabric ziet de naam van je project en de keuzes die je hier maakt, zodat we kunnen helpen als er iets misgaat. Nooit de code, de gegevens, de gebruikers of de prompts.</value>
   </data>
     <data name="NewProjectHelpGoalTitle" xml:space="preserve">
     <value>Een echt product of een snelle proef?</value>
@@ -2412,12 +2403,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
     <data name="NewProjectFaqErrorsAccountAnswer" xml:space="preserve">
     <value>Ja, op je eigen naam: Sentry via sentry.io, of een Azure-account voor Application Insights. Je project is erop voorbereid en je AI begeleidt je bij het plakken van de sleutel.</value>
-  </data>
-    <data name="NewProjectFaqErrorsSeen" xml:space="preserve">
-    <value>Kan bit Fabric mijn fouten zien?</value>
-  </data>
-    <data name="NewProjectFaqErrorsSeenAnswer" xml:space="preserve">
-    <value>Nee. Ze blijven op je server of gaan naar je eigen account bij Sentry of Microsoft. bit Fabric ziet alleen de status van je app: of de app en elk onderdeel ervan actief zijn.</value>
   </data>
     <data name="NewProjectFaqErrorsLater" xml:space="preserve">
     <value>Kan ik dit later wijzigen?</value>
@@ -2604,12 +2589,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
     <data name="NewProjectFaqReadyAnswer" xml:space="preserve">
     <value>Ja. Aanmelden met passkeys en tweestapsverificatie, rollen en machtigingen, gescheiden gegevens per bedrijf op de server en automatische tests en controles zijn vanaf de eerste minuut aanwezig.</value>
-  </data>
-    <data name="NewProjectFaqWhatWeSee" xml:space="preserve">
-    <value>Wat zie je van mijn project?</value>
-  </data>
-    <data name="NewProjectFaqWhatWeSeeAnswer" xml:space="preserve">
-    <value>De naam en de keuzes die je hier maakt, zodat we kunnen helpen als er iets misgaat. Nooit de code, de gegevens, de gebruikers of de prompts.</value>
   </data>
     <data name="NewProjectFaqDisappears" xml:space="preserve">
     <value>Wat als bit Fabric verdwijnt?</value>
@@ -3841,9 +3820,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <data name="AppHomeOneTapAndTheCodeIsInNothingToCopy" xml:space="preserve">
     <value>Eén tik en de code is ingevoerd. Niets om te kopiëren.</value>
   </data>
-    <data name="AppHomeOnlyItsHealthNeverYourData" xml:space="preserve">
-    <value>Alleen de status ervan, nooit je gegevens</value>
-  </data>
     <data name="AppHomeOnlyThisApp" xml:space="preserve">
     <value>Alleen deze app</value>
   </data>
@@ -4965,9 +4941,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
     <data name="AppHomeBitFabricItselfIsBuiltWithBitFabric" xml:space="preserve">
     <value>bit Fabric zelf is gebouwd met bit Fabric. Je bevindt je nu op de website ervan, en het werkt ook op Android, iOS, Windows en macOS.</value>
-  </data>
-    <data name="AppHomeBitFabricKeepsAnEyeOnYourLiveAppAnd" xml:space="preserve">
-    <value>bit Fabric houdt je live-app in de gaten en vertelt het je voordat je gebruikers dat doen. Het leest alleen de status ervan en wat bezoekers kunnen zien, nooit je gegevens.</value>
   </data>
     <data name="AppHomeBitFabricNeverSeesYourCodeDataOr" xml:space="preserve">
     <value>bit Fabric ziet nooit je code, gegevens of prompts.</value>
@@ -7620,9 +7593,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
     <data name="AppHomeHowDeploy" xml:space="preserve">
     <value>Uitrollen op je eigen server</value>
-  </data>
-    <data name="AppHomeHowDeployText" xml:space="preserve">
-    <value>Elke Linux-server. bit Fabric houdt daarna de gezondheid in de gaten en wat elke bezoeker kan zien, nooit de gegevens.</value>
   </data>
     <data name="AppHomeHowSigned" xml:space="preserve">
     <value>De tool die de regel installeert is open source, gebouwd door GitHub Actions, ondertekend en geattesteerd, dus je kunt controleren dat je draait wat er gepubliceerd is.</value>

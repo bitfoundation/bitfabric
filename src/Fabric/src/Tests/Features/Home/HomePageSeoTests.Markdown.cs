@@ -13,8 +13,11 @@ public partial class HomePageSeoTests
     /// <summary>What belongs to the app's chrome or controls, and never to a page's copy.</summary>
     private static readonly string[] MarkdownChrome = ["Update ready to install", "(opens in a new tab)", "Copy the link to this section", "<div", "<span", "<button", "<svg"];
 
-    /// <summary>The longest /llms-full.txt may grow before someone looks at what made it grow: what the assistant reads with every question.</summary>
-    private const int LlmsFullMaxLength = 400_000;
+    /// <summary>
+    /// The most /llms-full.txt may weigh in UTF-8: an AI's web fetch refuses a file over 256 KB, and the cold read of
+    /// 2026-11-29 found every first read of the site's 264 KB refused, so it stays under that with room to grow.
+    /// </summary>
+    private const int LlmsFullMaxBytes = 240 * 1024;
 
     /// <summary>The languages a page names beside C# .NET whenever it names it.</summary>
     private static readonly string[] ProjectLanguages = ["Java", "Swift", "Objective-C", "Kotlin", "JavaScript"];
@@ -131,7 +134,12 @@ public partial class HomePageSeoTests
         Assert.AreSequenceEqual(ends.Order().ToArray(), ends, "/llms-full.txt ends with the new project, setup and bit CLI pages, in that order.");
         Assert.IsGreaterThan(middle, ends[0], "They come after every other page.");
 
-        Assert.IsLessThan(LlmsFullMaxLength, full.Length, $"/llms-full.txt is {full.Length} characters.");
+        var bytes = System.Text.Encoding.UTF8.GetByteCount(full);
+        Assert.IsLessThan(LlmsFullMaxBytes, bytes, $"/llms-full.txt is {bytes} bytes.");
+
+        // The band most pages end with is there once, where it first appears, its heading with it.
+        Assert.HasCount(1, Regex.Matches(full, Regex.Escape(AppStrings.AppHomeFinalText)), "/llms-full.txt gives a part several pages share once.");
+        Assert.HasCount(1, Regex.Matches(full, $"# {Regex.Escape(AppStrings.AppHomeFinalTitle)}\n"), "Its heading goes with it.");
 
         var llms = await client.GetStringAsync("/llms.txt", TestContext.CancellationToken);
         Assert.Contains($"{origin}/llms-full.txt", llms, "llms.txt leads to the whole site in one file.");
