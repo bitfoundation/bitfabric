@@ -75,6 +75,7 @@ bit Fabric fits your business.
 
 Building your app with bit Fabric is never a competing use, and the code you and your AI write is yours: the lines at
 the top of the [license](LICENSE.md) say how it applies to your app. bit Fabric's own code is source-available under the Fair Core License 1.0, MIT Future License (FCL-1.0-MIT): you may use, change
-and share it for any purpose except a competing product, and each version becomes MIT two years after it is released.
+and share it for any purpose except a competing product or service, without getting around its license key, and each
+version becomes MIT two years after it is released.
 
 <sub>Building bit Fabric from this source, or helping with it? See [CONTRIBUTING.md](CONTRIBUTING.md).</sub>
