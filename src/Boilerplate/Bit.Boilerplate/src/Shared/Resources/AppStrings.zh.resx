@@ -2086,6 +2086,9 @@
     <data name="OAuthErrorTwoFactorRequired" xml:space="preserve">
     <value>该应用需要双重验证。请在您的账户设置中启用它，重新登录，然后从该应用重新开始。</value>
   </data>
+    <data name="OAuthErrorAccountChanged" xml:space="preserve">
+    <value>显示此请求后，您切换了账户。请在授权前重新查看。</value>
+  </data>
   <!--#if (multitenant == true) -->
     <data name="OAuthConsentWorkspace" xml:space="preserve">
     <value>工作区</value>

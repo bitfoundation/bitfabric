@@ -1690,6 +1690,9 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="OAuthErrorTwoFactorRequired" xml:space="preserve">
     <value>This application requires two-factor authentication. Turn it on in your account settings, sign in again, then start over from the application.</value>
   </data>
+    <data name="OAuthErrorAccountChanged" xml:space="preserve">
+    <value>You switched accounts after this request was shown. Review it again before authorizing it.</value>
+  </data>
     <data name="OAuthConsentWorkspace" xml:space="preserve">
     <value>Workspace</value>
   </data>

@@ -2086,6 +2086,9 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <data name="OAuthErrorTwoFactorRequired" xml:space="preserve">
     <value>Cette application exige l'authentification à deux facteurs. Activez-la dans les paramètres de votre compte, reconnectez-vous, puis recommencez depuis l'application.</value>
   </data>
+    <data name="OAuthErrorAccountChanged" xml:space="preserve">
+    <value>Vous avez changé de compte après l'affichage de cette demande. Vérifiez-la de nouveau avant de l'autoriser.</value>
+  </data>
   <!--#if (multitenant == true) -->
     <data name="OAuthConsentWorkspace" xml:space="preserve">
     <value>Espace de travail</value>

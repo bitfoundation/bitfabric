@@ -2,7 +2,7 @@
 using Boilerplate.Shared.Features.Identity.OAuth;
 using Boilerplate.Shared.Features.Identity.OAuth.Dtos;
 
-namespace Boilerplate.Client.Core.Components.Pages.Identity.OAuth;
+namespace Boilerplate.Client.Core.Components.Pages.OAuth;
 
 /// <summary>
 /// Everything shown here is described by the server, never read from the query string: a client name taken from the url
@@ -53,45 +53,19 @@ public partial class ConsentPage
 
     private bool isLoading = true;
     private bool isSubmitting;
-    private bool redirectToSignIn;
     private bool twoFactorRequired;
     private string? error;
     private string? leftFor;
     private OAuthConsentDto? consent;
 
-    protected override async Task OnAfterFirstRenderAsync()
-    {
-        await base.OnAfterFirstRenderAsync();
+    /// <summary>
+    /// The session the latest Review was asked for. The page sits in the app's layout, whose account menu switches the
+    /// tenant or the account while it is open, so whatever the session becomes is reviewed again before it can answer.
+    /// </summary>
+    private ClaimsPrincipal? reviewedSession;
 
-        if (error is not null)
-            return;
-
-        if (redirectToSignIn)
-        {
-            // Relative, query string and all: the sign-in page only honours an app-relative return url.
-            var returnUrl = NavigationManager.GetRelativePath();
-            NavigationManager.NavigateTo($"{PageUrls.SignIn}?return-url={Uri.EscapeDataString(returnUrl)}", replace: true);
-            return;
-        }
-
-        try
-        {
-            consent = await oauthController.Review(BuildRequest(), CurrentCancellationToken);
-        }
-        catch (BadRequestException exception) when (exception.Key == nameof(AppStrings.OAuthErrorTwoFactorRequired))
-        {
-            twoFactorRequired = true;
-        }
-        catch (KnownException exception)
-        {
-            error = exception.Message;
-        }
-        finally
-        {
-            isLoading = false;
-            StateHasChanged();
-        }
-    }
+    /// <summary>Bumped by every Review, so an answer that arrives after a newer Review started is dropped.</summary>
+    private int reviewVersion;
 
     protected override async Task OnInitAsync()
     {
@@ -101,10 +75,117 @@ public partial class ConsentPage
         {
             error = DescribeError(ErrorQueryString);
             isLoading = false;
+        }
+    }
+
+    protected override async Task OnAfterFirstRenderAsync()
+    {
+        await base.OnAfterFirstRenderAsync();
+
+        if (error is not null)
+            return;
+
+        AuthManager.AuthenticationStateChanged += AuthManager_AuthenticationStateChanged;
+
+        await Review();
+    }
+
+    /// <summary>
+    /// A tenant switch, another account, a sign out: the consent shown is for a session that no longer is, so it is asked
+    /// again. A token refresh changes nothing that is compared (See ClaimsPrincipal.IsTheSame), so it asks nothing.
+    /// </summary>
+    private async void AuthManager_AuthenticationStateChanged(Task<AuthenticationState> task)
+    {
+        try
+        {
+            var session = (await task).User;
+
+            await InvokeAsync(async () =>
+            {
+                if (leftFor is not null || session.IsTheSame(reviewedSession))
+                    return;
+
+                await Review();
+            });
+        }
+        catch (Exception exp)
+        {
+            ExceptionHandler.Handle(exp);
+        }
+    }
+
+    /// <summary>
+    /// Asks the server what an approval would grant the session as it is now, hiding the buttons until it answers. Signed
+    /// out, the page goes to the sign-in page, which brings the user back here.
+    /// </summary>
+    private async Task Review()
+    {
+        var version = ++reviewVersion;
+        // Throws once the page is gone, so a page that was left never sends the browser anywhere.
+        var cancellationToken = CurrentCancellationToken;
+
+        var session = (await AuthManager.GetAuthenticationStateAsync()).User;
+
+        if (version != reviewVersion || cancellationToken.IsCancellationRequested)
+            return;
+
+        if (session.IsAuthenticated() is false)
+        {
+            // Relative, query string and all: the sign-in page only honours an app-relative return url.
+            var returnUrl = NavigationManager.GetRelativePath();
+            NavigationManager.NavigateTo($"{PageUrls.SignIn}?return-url={Uri.EscapeDataString(returnUrl)}", replace: true);
             return;
         }
 
-        redirectToSignIn = (await AuthenticationStateTask).User.IsAuthenticated() is false;
+        reviewedSession = session;
+        // Before BuildRequest: Review is asked with the request's own tenant_id, never with what an earlier consent named.
+        consent = null;
+        error = null;
+        twoFactorRequired = false;
+        isLoading = true;
+        StateHasChanged();
+
+        try
+        {
+            var reviewed = await oauthController.Review(BuildRequest(), cancellationToken);
+
+            if (version == reviewVersion)
+            {
+                consent = reviewed;
+            }
+        }
+        catch (BadRequestException exception) when (exception.Key == nameof(AppStrings.OAuthErrorTwoFactorRequired))
+        {
+            if (version == reviewVersion)
+            {
+                twoFactorRequired = true;
+            }
+        }
+        catch (KnownException exception)
+        {
+            if (version == reviewVersion)
+            {
+                error = exception.Message;
+            }
+        }
+        finally
+        {
+            if (version == reviewVersion)
+            {
+                isLoading = false;
+                StateHasChanged();
+            }
+        }
+    }
+
+    protected override async ValueTask DisposeAsync(bool disposing)
+    {
+        if (disposing)
+        {
+            AuthManager.AuthenticationStateChanged -= AuthManager_AuthenticationStateChanged;
+        }
+
+        await base.DisposeAsync(disposing);
     }
 
     /// <summary>
@@ -121,15 +202,29 @@ public partial class ConsentPage
     // Either answer is a server call whose reply is where the browser goes next; only the call differs.
     private async Task Submit(Func<OAuthAuthorizeRequestDto, CancellationToken, Task<OAuthApprovalDto>> answer)
     {
-        if (isSubmitting) return;
+        if (isSubmitting || consent is null) return;
 
         isSubmitting = true;
 
         try
         {
+            // The event saying the session changed can still be on its way, from another tab for example: the request is
+            // reviewed again for the session as it is, rather than answered for the one the page shows.
+            if ((await AuthManager.GetAuthenticationStateAsync()).User.IsTheSame(reviewedSession) is false)
+            {
+                await Review();
+                return;
+            }
+
             var result = await answer(BuildRequest(), CurrentCancellationToken);
 
             await LeaveFor(result.RedirectUrl);
+        }
+        catch (BadRequestException exception) when (exception.Key == nameof(AppStrings.OAuthErrorAccountChanged))
+        {
+            // Another account took this browser's session between the check above and the call: shown again for it.
+            await Review();
+            throw;
         }
         finally
         {
@@ -165,8 +260,9 @@ public partial class ConsentPage
         CodeChallengeMethod = CodeChallengeMethod,
         Resource = Resource,
         //#if (multitenant == true)
-        TenantId = TenantIdToAnswerWith(TenantId, consent)
+        TenantId = TenantIdToAnswerWith(TenantId, consent),
         //#endif
+        UserId = consent?.UserId
     };
 
     //#if (multitenant == true)

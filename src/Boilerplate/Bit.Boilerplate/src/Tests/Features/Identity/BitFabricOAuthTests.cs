@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.WebUtilities;
 using Boilerplate.Shared.Features.Diagnostic;
 using Boilerplate.Shared.Features.Identity.OAuth;
 using Boilerplate.Shared.Features.Identity.OAuth.Dtos;
+using Boilerplate.Server.Api.Features.Identity.OAuth.Services;
 
 namespace Boilerplate.Tests.Features.Identity;
 
@@ -155,6 +156,93 @@ public class BitFabricOAuthTests
         {
             await RevokeGlobalAdmin(server, userId);
         }
+    }
+
+    /// <summary>
+    /// bit Fabric is listed under <c>OAuth:Clients</c> in appsettings.json, so its approval page no longer says nobody here
+    /// vouched for it. Its client id is still the https address of its metadata document, which the configuration
+    /// answers without fetching it, and it is held to the one redirect uri configured for it and to PKCE like any client.
+    /// </summary>
+    [TestMethod]
+    public async Task BitFabricsOwnClient_Should_BeVouchedFor_AndHeldToItsConfiguredRedirectUri()
+    {
+        const string clientId = "https://api.bitfabric.co/api/v1/MonitoringClient/Metadata";
+        const string redirectUri = "https://api.bitfabric.co/api/v1/MonitoringClient/Callback";
+
+        await using var server = new AppTestServer();
+        await server.Build(configureTestServices: services =>
+        {
+            // Configured, it is never fetched; a fetch fails here, which would leave the client unidentified.
+            services.AddHttpClient(OAuthClientResolver.HttpClientName).ConfigurePrimaryHttpMessageHandler(() => new NoFetchHandler());
+        }).Start(TestContext.CancellationToken);
+
+        var issuer = server.ApiAppAddress.ToString().TrimEnd('/');
+        var verifier = WebEncoders.Base64UrlEncode(RandomNumberGenerator.GetBytes(32));
+        var request = new OAuthAuthorizeRequestDto
+        {
+            ClientId = clientId,
+            RedirectUri = redirectUri,
+            ResponseType = "code",
+            Scope = OAuthScopes.BitFabric,
+            State = "test-state",
+            CodeChallenge = WebEncoders.Base64UrlEncode(SHA256.HashData(Encoding.ASCII.GetBytes(verifier))),
+            CodeChallengeMethod = "S256",
+            Resource = $"{issuer}/bitfabric"
+        };
+
+        await using var client = server.CreateAppClient();
+        var userId = await SignInWithTwoFactorAsGlobalAdmin(server, client);
+
+        try
+        {
+            var oauthController = client.GetController<IOAuthController>();
+
+            var consent = await oauthController.Review(request, TestContext.CancellationToken);
+
+            Assert.IsTrue(consent.IsPreRegistered, "The consent page says a self-described application was vouched for by nobody here.");
+            Assert.AreEqual("bit Fabric", consent.ClientName);
+            Assert.AreEqual("api.bitfabric.co", consent.ClientOrigin);
+
+            request.RedirectUri = "https://attacker.example/api/v1/MonitoringClient/Callback";
+
+            await Assert.ThrowsExactlyAsync<BadRequestException>(() => oauthController.Approve(request, TestContext.CancellationToken),
+                "A redirect uri other than the configured one would take the code elsewhere.");
+
+            using (var httpClient = server.CreateRawHttpClient(new HttpClientHandler { AllowAutoRedirect = false }))
+            using (var authorize = await httpClient.GetAsync(QueryHelpers.AddQueryString("oauth/authorize", new Dictionary<string, string?>
+            {
+                ["client_id"] = request.ClientId,
+                ["redirect_uri"] = request.RedirectUri,
+                ["response_type"] = request.ResponseType,
+                ["scope"] = request.Scope,
+                ["state"] = request.State,
+                ["code_challenge"] = request.CodeChallenge,
+                ["code_challenge_method"] = request.CodeChallengeMethod,
+                ["resource"] = request.Resource
+            }), TestContext.CancellationToken))
+            {
+                var location = authorize.Headers.Location?.ToString() ?? "";
+
+                Assert.DoesNotContain("attacker.example", location, "The error goes to the consent page, never to an unregistered redirect uri.");
+                Assert.Contains($"{PageUrls.OAuthConsent}?error=invalid_redirect_uri", location);
+            }
+
+            request.RedirectUri = redirectUri;
+            request.CodeChallengeMethod = "plain";
+
+            await Assert.ThrowsExactlyAsync<BadRequestException>(() => oauthController.Approve(request, TestContext.CancellationToken),
+                "A configured client still takes PKCE with S256.");
+        }
+        finally
+        {
+            await RevokeGlobalAdmin(server, userId);
+        }
+    }
+
+    private sealed class NoFetchHandler : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+            => throw new InvalidOperationException($"A configured client's metadata document was fetched from {request.RequestUri}.");
     }
 
     private async Task AssertReadsTheHealthReport(AppTestServer server, AppClient client, string accessToken)

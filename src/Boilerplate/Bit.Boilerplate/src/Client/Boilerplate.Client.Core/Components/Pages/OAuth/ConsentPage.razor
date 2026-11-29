@@ -4,7 +4,9 @@
 @inherits AppPageBase
 
 @* Not [Authorize], which lands on NotAuthorizedPage: an OAuth client arrives signed out, so this page goes to /sign-in
-   with itself as the return url - which buys every existing way of signing in with no OAuth-specific code. *@
+   with itself as the return url - which buys every existing way of signing in with no OAuth-specific code. Outside the
+   Identity pages, it is shown in the app's own layout, whose account menu switches the tenant or the account before
+   answering. *@
 
 <AppPageData Title="@Localizer[nameof(AppStrings.OAuthConsentPageTitle)]" />
 
@@ -12,9 +14,9 @@
     <BitStack HorizontalAlign="BitAlignment.Center">
         <BitStack HorizontalAlign="BitAlignment.Center" FillContent Padding="1rem" Class="consent-card">
 
-            @if (isLoading || redirectToSignIn)
+            @if (isLoading)
             {
-                @* redirectToSignIn keeps the spinner up through the prerendered frame, so nothing flashes empty. *@
+                @* Also up while the page leaves for the sign-in page, so nothing flashes empty. *@
                 <BitProgress Indeterminate Label="@Localizer[nameof(AppStrings.OAuthConsentChecking)]" />
             }
             else if (error is not null)
@@ -91,6 +93,11 @@
                     <BitStack Horizontal HorizontalAlign="BitAlignment.SpaceBetween" VerticalAlign="BitAlignment.Center">
                         <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.OAuthConsentSendsYouBackTo)]</BitText>
                         <BitText Typography="BitTypography.Subtitle2">@consent.RedirectUri</BitText>
+                    </BitStack>
+
+                    <BitStack Horizontal HorizontalAlign="BitAlignment.SpaceBetween" VerticalAlign="BitAlignment.Center">
+                        <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.AccountTitle)]</BitText>
+                        <BitText Typography="BitTypography.Subtitle2">@consent.UserName</BitText>
                     </BitStack>
 
                     @*#if (multitenant == true)*@
