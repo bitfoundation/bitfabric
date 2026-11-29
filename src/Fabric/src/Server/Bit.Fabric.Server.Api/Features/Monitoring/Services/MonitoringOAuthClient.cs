@@ -10,7 +10,7 @@ namespace Bit.Fabric.Server.Api.Features.Monitoring.Services;
 /// <summary>
 /// bit Fabric as an OAuth client of its customers' apps (bitfabric-internal/specs/monitoring.md, Connecting a project).
 /// Its client id is the https address of its own client metadata document (CIMD), which every app made from the template
-/// accepts without registration, and it asks for the <c>monitoring</c> scope on the <c>/healthz</c> resource with PKCE,
+/// accepts without registration, and it asks for the <c>bitfabric</c> scope on the <c>/bitfabric</c> resource with PKCE,
 /// nothing else. A token never reads the failures' error texts: they stay in the app.
 /// </summary>
 public partial class MonitoringOAuthClient(IHttpClientFactory httpClientFactory,
@@ -28,8 +28,11 @@ public partial class MonitoringOAuthClient(IHttpClientFactory httpClientFactory,
     /// <summary>Where this server serves its client metadata document (See MonitoringClientController).</summary>
     public const string MetadataPath = "/api/v1/MonitoringClient/Metadata";
 
-    /// <summary>The scope a monitor is granted on an app made from the template (See OAuthScopes.Monitoring).</summary>
-    public const string MonitoringScope = "monitoring";
+    /// <summary>
+    /// The scope bit Fabric is granted on an app made from the template (See OAuthScopes.BitFabric): one approval for
+    /// everything it reads under <c>/bitfabric</c>.
+    /// </summary>
+    public const string BitFabricScope = "bitfabric";
 
     private IDataProtector Protector => field ??= dataProtectionProvider.CreateProtector("Bit.Fabric.Monitoring.Tokens");
 
@@ -272,10 +275,10 @@ public sealed class PendingConnection
     public string? LocalHttpNonce { get; set; }
 }
 
-/// <summary>What a template app's front end says at <c>/.well-known/bit-app.json</c> (See ProjectAddressProbe).</summary>
+/// <summary>What a template app's front end says at <c>/.well-known/bit-app/v1.json</c> (See ProjectAddressProbe).</summary>
 public sealed class BitAppDocument
 {
-    /// <summary>Where the app's <c>/healthz</c> and its OAuth metadata live.</summary>
+    /// <summary>Where the app's <c>/bitfabric/v1/health</c> and its OAuth metadata live.</summary>
     [JsonPropertyName("server")] public string? Server { get; set; }
 
     /// <summary><c>server</c> when Server.Web renders the pages, <c>static</c> for a statically hosted front end.</summary>

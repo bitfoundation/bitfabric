@@ -28,7 +28,7 @@ public record HealthCheckDependency(string Provider, string? Host = null, string
 }
 
 /// <summary>
-/// What /healthz reports each check talks to (See HealthReportEntryDto.Provider), by registration name, so a monitor shows
+/// What /bitfabric/v1/health reports each check talks to (See HealthReportEntryDto.Provider), by registration name, so a monitor shows
 /// what lies behind a part, such as the email provider behind "Email". The template's checks name theirs where they are
 /// registered; name yours next to its registration, e.g.
 /// <c>.TalksTo("paymentGateway", "Stripe", "api.stripe.com")</c>. A check named nowhere, and the stand-in of one whose

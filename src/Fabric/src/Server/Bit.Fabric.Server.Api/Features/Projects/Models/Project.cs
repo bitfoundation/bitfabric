@@ -22,7 +22,7 @@ public partial class Project : ITenantAware
 
     /// <summary>
     /// The id <c>bit new</c> wrote into the project's <c>bit.json</c>, which its licenses name and its app reports in
-    /// <c>/healthz</c>; null until one of them names it. One project per id in a team; another team may have its own.
+    /// <c>/bitfabric/v1/health</c>; null until one of them names it. One project per id in a team; another team may have its own.
     /// </summary>
     public Guid? BitProjectId { get; set; }
 

@@ -1627,11 +1627,20 @@
     <data name="OAuthScopeDevMcpShortDescription" xml:space="preserve">
     <value>خواندن اطلاعات تشخیصی این استقرار.</value>
   </data>
-    <data name="OAuthScopeMonitoringDescription" xml:space="preserve">
-    <value>پایش این استقرار: خواندن گزارش تفصیلی سلامت آن، بدون جزئیات خطای چیزهایی که از کار افتاده‌اند.</value>
+    <data name="OAuthScopeBitFabricTitle" xml:space="preserve">
+    <value>bit Fabric</value>
   </data>
-    <data name="OAuthScopeMonitoringShortDescription" xml:space="preserve">
-    <value>پایش این اپ.</value>
+    <data name="OAuthScopeBitFabricDescription" xml:space="preserve">
+    <value>دسترسی‌ای که امکانات bit Fabric را برای پروژه‌ی شما روشن می‌کند.</value>
+  </data>
+    <data name="OAuthScopeBitFabricShortDescription" xml:space="preserve">
+    <value>روشن کردن امکانات bit Fabric برای این اپ.</value>
+  </data>
+    <data name="OAuthScopeBitFabricHealthReport" xml:space="preserve">
+    <value>خواندن گزارش تفصیلی سلامت این استقرار، بدون جزئیات خطای چیزهایی که از کار افتاده‌اند.</value>
+  </data>
+    <data name="OAuthScopeBitFabricSettings" xml:space="preserve">
+    <value>خواندن این‌که کدام امکانات و تنظیمات این استقرار روشن و کدام خاموش‌اند، بدون هیچ مقدار محرمانه‌ای.</value>
   </data>
     <data name="OAuthClients" xml:space="preserve">
     <value>برنامه‌ها</value>
@@ -6263,7 +6272,7 @@
     <value>باز کردن دوباره</value>
   </data>
   <data name="MonitoringNotABitApp" xml:space="preserve">
-    <value>{0} نشان نمی‌دهد که اپی ساخته‌شده با template bit platform است: چنین اپی در /.well-known/bit-app.json می‌گوید سرورش کجاست.</value>
+    <value>{0} نشان نمی‌دهد که اپی ساخته‌شده با template bit platform است: چنین اپی در /.well-known/bit-app/v1.json می‌گوید سرورش کجاست.</value>
   </data>
   <data name="MonitoringPartsCount" xml:space="preserve">
     <value>{0} بخش</value>
@@ -7737,10 +7746,10 @@
     <value>گزارش کامل سلامت اپ شما برای همه باز است</value>
   </data>
   <data name="ScanFindingHealthzOpenWhy" xml:space="preserve">
-    <value>‏/healthz همهٔ سرویس‌هایی را که اپ شما به آن‌ها وابسته است همراه خطاهایشان فهرست می‌کند، که ممکن است نام سرورها و کوئری‌های پایگاه داده را داشته باشند.</value>
+    <value>‏/bitfabric/v1/health همهٔ سرویس‌هایی را که اپ شما به آن‌ها وابسته است همراه خطاهایشان فهرست می‌کند، که ممکن است نام سرورها و کوئری‌های پایگاه داده را داشته باشند.</value>
   </data>
   <data name="ScanFindingHealthzOpenFix" xml:space="preserve">
-    <value>‏/healthz را پشت مجوزش نگه دارید، همان‌طور که template آن را map می‌کند: MapAppHealthChecks با AppFeatures.System.Operations_View. فقط /health و /alive را بدون ورود باز بگذارید.</value>
+    <value>‏/bitfabric/v1/health را پشت مجوزش نگه دارید، همان‌طور که template آن را map می‌کند: MapBitFabricEndpoints با AppFeatures.System.Operations_View. فقط /health و /alive را بدون ورود باز بگذارید.</value>
   </data>
   <data name="ScanFindingHangfireOpen" xml:space="preserve">
     <value>داشبورد کارهای پس‌زمینه (‎/hangfire) برای همه باز است</value>

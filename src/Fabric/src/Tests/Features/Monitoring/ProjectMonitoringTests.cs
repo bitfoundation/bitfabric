@@ -174,6 +174,49 @@ public partial class ProjectMonitoringTests
         Assert.IsLessThan(1, Math.Abs((details.LastDeployedAt.Value - deployedAt).TotalSeconds));
     }
 
+    /// <summary>
+    /// The app's settings are read with the same token as its report, on the first round and after each deployment, and
+    /// kept whole with the project, whatever bit Fabric shows of them.
+    /// </summary>
+    [TestMethod]
+    public async Task TheAppsSettings_Should_BeReadOnTheFirstRound_AndAfterEachDeployment()
+    {
+        var customerApp = new FakeCustomerApp();
+        await using var server = await StartServer(customerApp);
+        await using var client = await SignInWithATeamOfTheirOwn(server);
+        var projects = client.GetController<IMonitoringsController>();
+        var project = await Connect(projects, customerApp, "customer.example");
+
+        Assert.AreEqual(1, customerApp.SettingsReadCount, "The first round reads them.");
+        Assert.Contains($"{customerApp.Server}{BitFabricPaths.SettingsV1}", customerApp.Requested);
+        var stored = await StoredSettings(server, project.Id);
+        Assert.AreEqual("PostgreSQL", stored.Settings!.Template.Options["database"]);
+        Assert.IsNotNull(stored.SettingsReadAt);
+
+        await Probe(server, project.Id);
+        Assert.AreEqual(1, customerApp.SettingsReadCount, "A round without a deployment doesn't read them again within the day.");
+
+        customerApp.Report.ApplicationVersion = "1.0.1+bbbb222";
+        customerApp.Report.StartedAt = DateTimeOffset.UtcNow.AddMinutes(-2);
+        customerApp.Settings.Template.Version = "11.0.1";
+        customerApp.Settings.Rendering.PrerenderEnabled = false;
+        await Probe(server, project.Id);
+
+        Assert.AreEqual(2, customerApp.SettingsReadCount, "A deployment can change them, so they are read again.");
+        stored = await StoredSettings(server, project.Id);
+        Assert.AreEqual("11.0.1", stored.Settings!.Template.Version);
+        Assert.IsFalse(stored.Settings.Rendering.PrerenderEnabled);
+    }
+
+    private async Task<(BitFabricSettingsDto? Settings, DateTimeOffset? SettingsReadAt)> StoredSettings(AppTestServer server, Guid monitoringId)
+    {
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        var monitoring = await scope.ServiceProvider.GetRequiredService<AppDbContext>().Monitorings.IgnoreQueryFilters()
+            .SingleAsync(monitoring => monitoring.Id == monitoringId, TestContext.CancellationToken);
+
+        return (monitoring.Settings is null ? null : JsonSerializer.Deserialize(monitoring.Settings, AppJsonContext.Default.BitFabricSettingsDto), monitoring.SettingsReadAt);
+    }
+
     [TestMethod]
     public async Task ARevokedApproval_Should_AskForReconnecting()
     {
@@ -212,7 +255,7 @@ public partial class ProjectMonitoringTests
         Assert.AreEqual(AddressProbeOutcome.Found, found.Outcome);
         Assert.AreEqual("https://backend.example.net", found.ServerAddress);
         // Nothing is guessed: no home page is read for its links, and no api.<host> is tried.
-        Assert.DoesNotContain("https://api.customer.example/.well-known/oauth-protected-resource/healthz", customerApp.Requested);
+        Assert.DoesNotContain("https://api.customer.example/.well-known/oauth-protected-resource/bitfabric", customerApp.Requested);
 
         var project = await Connect(projects, customerApp, "customer.example");
         Assert.AreEqual("https://backend.example.net", project.ServerAddress);
@@ -259,7 +302,7 @@ public partial class ProjectMonitoringTests
 
         // One attempt each, as a visitor makes it: the app-wide retries and circuit breaker would multiply the requests, distort
         // the timings, and let one app that doesn't answer open the breaker every customer's app shares (MonitoringHttp).
-        Assert.AreSequenceEqual(new[] { "https://customer.example/.well-known/bit-app.json" },
+        Assert.AreSequenceEqual(new[] { "https://customer.example/.well-known/bit-app/v1.json" },
                                 customerApp.Requested.Where(url => url.Contains("/.well-known/", StringComparison.Ordinal)).ToArray());
 
         await Assert.ThrowsExactlyAsync<BadRequestException>(() => projects.StartConnect(new() { Address = "customer.example" }, TestContext.CancellationToken));
@@ -552,9 +595,9 @@ public partial class ProjectMonitoringTests
         var start = await projects.StartConnect(new() { Address = address, ProjectId = projectId, Environment = environment }, TestContext.CancellationToken);
         var authorize = QueryHelpers.ParseQuery(new Uri(start.AuthorizeUrl!).Query);
 
-        Assert.AreEqual("monitoring", authorize["scope"].ToString());
+        Assert.AreEqual("bitfabric", authorize["scope"].ToString());
         Assert.AreEqual("S256", authorize["code_challenge_method"].ToString());
-        Assert.AreEqual($"{customerApp.Server}/healthz", authorize["resource"].ToString());
+        Assert.AreEqual($"{customerApp.Server}/bitfabric", authorize["resource"].ToString());
         Assert.EndsWith(MonitoringOAuthClient.CallbackPath, authorize["redirect_uri"].ToString());
 
         // The customer approves in their app, which sends the browser back with a code.

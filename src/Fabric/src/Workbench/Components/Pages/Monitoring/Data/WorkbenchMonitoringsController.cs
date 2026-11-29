@@ -63,7 +63,7 @@ public sealed class WorkbenchMonitoringsController(WorkbenchScenarioState scenar
         var server = (project.ServerAddress ?? project.Address).TrimEnd('/');
 
         return Task.FromResult(ProjectTroubleshootPrompt.For(new(project.Name, project.Environment, project.Address, project.ServerAddress, project.TemplateVersion,
-                                                                 project.ConnectionStatus, project.ConnectionProblem, server, $"{server}/oauth/token", $"{server}/healthz",
+                                                                 project.ConnectionStatus, project.ConnectionProblem, server, $"{server}/oauth/token", $"{server}/bitfabric",
                                                                  project.ConnectionStatus is ProjectConnectionStatus.ReconnectNeeded ? World.Now.AddMinutes(-75) : null), details));
     }
 

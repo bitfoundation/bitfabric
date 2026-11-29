@@ -3,6 +3,7 @@
 using Hangfire.Storage;
 using Scalar.AspNetCore;
 using Microsoft.IdentityModel.Tokens;
+using Boilerplate.Server.Api.Features.Diagnostic;
 using Boilerplate.Server.Api.Features.Identity.OAuth;
 using Boilerplate.Server.Api.Features.Identity.OAuth.Services;
 using Boilerplate.Server.Api.Features.Identity;
@@ -63,7 +64,9 @@ public static partial class Program
 
         app.UseAntiforgery();
 
-        app.MapAppHealthChecks(OAuthEndpoints.AuthorizationFor(OAuthResources.HealthzPath));
+        app.MapAppHealthChecks();
+
+        app.MapBitFabricEndpoints(OAuthEndpoints.AuthorizationFor(OAuthResources.BitFabricPath), ApiBitFabricSettings.Add);
 
         app.MapOpenApi().CacheOutput("AppResponseCachePolicy");
         app.MapScalarApiReference().CacheOutput("AppResponseCachePolicy");
@@ -205,7 +208,9 @@ public static partial class Program
                 jwks_uri = new Uri(baseUrl, ".well-known/jwks"),
                 id_token_signing_alg_values_supported = new[] { SecurityAlgorithms.RsaSha256 },
             };
-        });
+        })
+        .WithTags(OAuthEndpoints.Tag)
+        .WithSummary("OpenID Connect discovery: the issuer and where its signing keys are");
 
         app.MapGet("/.well-known/jwks", () =>
         {
@@ -213,7 +218,9 @@ public static partial class Program
             {
                 keys = jwks
             };
-        });
+        })
+        .WithTags(OAuthEndpoints.Tag)
+        .WithSummary("The public keys that validate the tokens this server signs");
 
         return app;
     }

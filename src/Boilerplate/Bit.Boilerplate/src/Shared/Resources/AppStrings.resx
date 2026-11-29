@@ -2014,11 +2014,20 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="OAuthScopeDevMcpShortDescription" xml:space="preserve">
     <value>Read diagnostic information about this deployment.</value>
   </data>
-    <data name="OAuthScopeMonitoringDescription" xml:space="preserve">
-    <value>Monitor this deployment: read its detailed health report, without the error details of what is failing.</value>
+    <data name="OAuthScopeBitFabricTitle" xml:space="preserve">
+    <value>bit Fabric</value>
   </data>
-    <data name="OAuthScopeMonitoringShortDescription" xml:space="preserve">
-    <value>Monitor this app.</value>
+    <data name="OAuthScopeBitFabricDescription" xml:space="preserve">
+    <value>Access that turns on bit Fabric's features for your project.</value>
+  </data>
+    <data name="OAuthScopeBitFabricShortDescription" xml:space="preserve">
+    <value>Turn on bit Fabric's features for this app.</value>
+  </data>
+    <data name="OAuthScopeBitFabricHealthReport" xml:space="preserve">
+    <value>Read this deployment's detailed health report, without the error details of what is failing.</value>
+  </data>
+    <data name="OAuthScopeBitFabricSettings" xml:space="preserve">
+    <value>Read which of this deployment's features and settings are on and off, never a secret.</value>
   </data>
     <data name="OAuthSessionsTitle" xml:space="preserve">
     <value>Authorized applications</value>

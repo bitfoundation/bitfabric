@@ -1624,12 +1624,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <data name="OAuthScopeDevMcpShortDescription" xml:space="preserve">
     <value>Diagnoseinformationen dieser Bereitstellung lesen.</value>
   </data>
-    <data name="OAuthScopeMonitoringDescription" xml:space="preserve">
-    <value>Diese Bereitstellung überwachen: ihren ausführlichen Zustandsbericht lesen, ohne die Fehlerdetails von allem, was gerade ausfällt.</value>
-  </data>
-    <data name="OAuthScopeMonitoringShortDescription" xml:space="preserve">
-    <value>Diese App überwachen.</value>
-  </data>
     <data name="OAuthClients" xml:space="preserve">
     <value>Anwendungen</value>
   </data>
@@ -6224,7 +6218,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Erneut öffnen</value>
   </data>
   <data name="MonitoringNotABitApp" xml:space="preserve">
-    <value>{0} gibt nicht an, eine mit der Vorlage von bit platform erstellte App zu sein: Eine solche App nennt unter /.well-known/bit-app.json, wo ihr Server ist.</value>
+    <value>{0} gibt nicht an, eine mit der Vorlage von bit platform erstellte App zu sein: Eine solche App nennt unter /.well-known/bit-app/v1.json, wo ihr Server ist.</value>
   </data>
   <data name="MonitoringPartsCount" xml:space="preserve">
     <value>{0} Teile</value>

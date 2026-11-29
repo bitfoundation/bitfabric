@@ -1624,12 +1624,6 @@
     <data name="OAuthScopeDevMcpShortDescription" xml:space="preserve">
     <value>读取此部署的诊断信息。</value>
   </data>
-    <data name="OAuthScopeMonitoringDescription" xml:space="preserve">
-    <value>监控此部署：读取其详细健康报告，不含故障项的错误详情。</value>
-  </data>
-    <data name="OAuthScopeMonitoringShortDescription" xml:space="preserve">
-    <value>监控此应用。</value>
-  </data>
     <data name="OAuthClients" xml:space="preserve">
     <value>应用</value>
   </data>
@@ -6224,7 +6218,7 @@
     <value>重新打开</value>
   </data>
   <data name="MonitoringNotABitApp" xml:space="preserve">
-    <value>{0} 没有表明它是使用 bit platform 模板构建的应用：这样的应用会在 /.well-known/bit-app.json 中说明其服务器所在位置。</value>
+    <value>{0} 没有表明它是使用 bit platform 模板构建的应用：这样的应用会在 /.well-known/bit-app/v1.json 中说明其服务器所在位置。</value>
   </data>
   <data name="MonitoringPartsCount" xml:space="preserve">
     <value>{0} 个部分</value>

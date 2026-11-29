@@ -126,7 +126,7 @@ No browser signs in on a server built without one, so `AppTestServer` keeps `Aut
 
 **Which host?** The app's own services - `AuthManager`, `IStorageService` - come from an `AppClient`'s `Services`, what runs in Server.Web itself - pages, pre-rendering - from `WebApp.Services`, and what runs in Server.Api - `AppDbContext`, Hangfire, the captured e-mails - from `ApiApp.Services`.
 
-The api stands alone, so `ApiApp` is a host of its own next to `WebApp`, on its own address. An `AppClient`'s HttpClient calls `WebAppAddress`, and `WebApp` forwards `/api` and `/hangfire` to `ApiApp` through YARP; everything else Server.Api serves, such as `/healthz`, is only on `ApiAppAddress`.
+The api stands alone, so `ApiApp` is a host of its own next to `WebApp`, on its own address. An `AppClient`'s HttpClient calls `WebAppAddress`, and `WebApp` forwards `/api` and `/hangfire` to `ApiApp` through YARP; everything else Server.Api serves, such as `/bitfabric/v1/health`, is only on `ApiAppAddress`.
 
 A method that holds more than one DI scope names each one after its host - `scopeWebApp`, `scopeApiApp`. An `AppClient` is `client`, or named after its user's role when a test has several, such as `adminClient`.
 

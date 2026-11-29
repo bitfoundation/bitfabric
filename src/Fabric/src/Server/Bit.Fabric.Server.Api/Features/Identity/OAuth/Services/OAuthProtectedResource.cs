@@ -1,5 +1,5 @@
-using System.Reflection;
 using Bit.Fabric.Shared.Features.Identity.OAuth;
+using Bit.Fabric.Server.Shared.Infrastructure.Services;
 
 namespace Bit.Fabric.Server.Api.Features.Identity.OAuth.Services;
 
@@ -30,9 +30,7 @@ public static class OAuthProtectedResource
     /// The bit platform template version this project was made from or last upgraded to, the one <c>bit.json</c>
     /// records (See BitTemplateVersion in Bit.Fabric.Server.Api.csproj). Null when the build found no bit.json.
     /// </summary>
-    public static string? BitTemplateVersion { get; } = typeof(OAuthProtectedResource).Assembly
-        .GetCustomAttributes<AssemblyMetadataAttribute>()
-        .FirstOrDefault(attribute => attribute.Key is "BitTemplateVersion")?.Value is { Length: > 0 } version ? version : null;
+    public static string? BitTemplateVersion => DeploymentConfigurationReader.TemplateVersion;
 
     /// <summary>
     /// The document itself. The issuer is passed in so every caller derives it the one way, <c>GetIssuer()</c> - a

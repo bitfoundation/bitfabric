@@ -29,13 +29,23 @@
     </ItemGroup>
 
 <!--/-:msbuild-conditional:noEmit -->
-    <!-- The project's id in bit.json, which /healthz reports (See HealthReportDto.ProjectId). -->
-    <PropertyGroup Condition="'$(BitProjectId)' == '' AND Exists('$(MSBuildThisFileDirectory)../../../bit.json')">
-        <BitProjectId>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)../../../bit.json')), '"projectId"\s*:\s*"([^"]+)"').Groups[1].Value)</BitProjectId>
+    <!--
+    What the project's bit.json records, read at build time: its id, which /bitfabric/v1/health reports (See HealthReportDto.ProjectId),
+    and the template version and options it was made with, which /bitfabric/v1/settings reports and the OAuth protected resource
+    metadata carries as bit_template_version (See DeploymentConfigurationReader).
+    -->
+    <PropertyGroup Condition="Exists('$(MSBuildThisFileDirectory)../../../bit.json')">
+        <BitJson>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)../../../bit.json'))</BitJson>
+        <BitProjectId Condition="'$(BitProjectId)' == ''">$([System.Text.RegularExpressions.Regex]::Match($(BitJson), '"projectId"\s*:\s*"([^"]+)"').Groups[1].Value)</BitProjectId>
+        <BitTemplateVersion Condition="'$(BitTemplateVersion)' == ''">$([System.Text.RegularExpressions.Regex]::Match($(BitJson), '"version"\s*:\s*"([^"]+)"').Groups[1].Value)</BitTemplateVersion>
+        <!-- The options object on one line: a flat object of strings, as bit new writes it. -->
+        <BitTemplateOptions Condition="'$(BitTemplateOptions)' == ''">$([System.Text.RegularExpressions.Regex]::Replace($([System.Text.RegularExpressions.Regex]::Match($(BitJson), '"options"\s*:\s*(\{[^}]*\})').Groups[1].Value), '\s+', ' '))</BitTemplateOptions>
     </PropertyGroup>
 
-    <ItemGroup Condition="'$(BitProjectId)' != ''">
-        <AssemblyMetadata Include="BitProjectId" Value="$(BitProjectId)" />
+    <ItemGroup>
+        <AssemblyMetadata Condition="'$(BitProjectId)' != ''" Include="BitProjectId" Value="$(BitProjectId)" />
+        <AssemblyMetadata Condition="'$(BitTemplateVersion)' != ''" Include="BitTemplateVersion" Value="$(BitTemplateVersion)" />
+        <AssemblyMetadata Condition="'$(BitTemplateOptions)' != ''" Include="BitTemplateOptions" Value="$(BitTemplateOptions)" />
     </ItemGroup>
 <!--/+:msbuild-conditional:noEmit -->
 

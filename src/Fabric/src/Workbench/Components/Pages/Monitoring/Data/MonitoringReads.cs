@@ -227,7 +227,7 @@ public static partial class MonitoringReads
         TimeZoneId = project.TimeZoneId,
         ApprovedBy = project.ConnectionStatus is ProjectConnectionStatus.Disconnected ? null : project.ApprovedBy,
         ApprovedOn = project.ConnectionStatus is ProjectConnectionStatus.Disconnected ? null : project.ApprovedOn,
-        Reads = $"{project.ServerAddress ?? project.Address}/healthz",
+        Reads = $"{project.ServerAddress ?? project.Address}/bitfabric/v1/health",
         Version = project.Version
     };
 }

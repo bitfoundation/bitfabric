@@ -37,6 +37,7 @@ namespace Bit.Fabric.Shared.Infrastructure.Dtos;
 [JsonSerializable(typeof(AppProblemDetails))]
 [JsonSerializable(typeof(HealthReportDto))]
 [JsonSerializable(typeof(DeploymentConfigurationDto))]
+[JsonSerializable(typeof(BitFabricSettingsDto))]
 [JsonSerializable(typeof(OAuthAuthorizeRequestDto))]
 [JsonSerializable(typeof(OAuthConsentDto))]
 [JsonSerializable(typeof(OAuthApprovalDto))]

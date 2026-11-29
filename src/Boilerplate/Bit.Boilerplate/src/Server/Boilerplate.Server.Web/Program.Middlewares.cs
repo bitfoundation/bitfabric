@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Components.Endpoints;
 using Hangfire;
 using Scalar.AspNetCore;
 using Boilerplate.Server.Api;
+using Boilerplate.Server.Api.Features.Diagnostic;
 using Boilerplate.Server.Api.Features.Identity.OAuth;
 using Boilerplate.Server.Api.Features.Identity.OAuth.Services;
 using Boilerplate.Server.Api.Infrastructure.RequestPipeline;
@@ -110,7 +111,7 @@ public static partial class Program
             // would serve the copy in Client.Web's wwwroot/.well-known that a statically hosted front end answers with.
             app.Use(async (context, next) =>
             {
-                if (context.Request.Path.Equals("/.well-known/bit-app.json", StringComparison.OrdinalIgnoreCase) is false)
+                if (context.Request.Path.Equals("/.well-known/bit-app/v1.json", StringComparison.OrdinalIgnoreCase) is false)
                 {
                     await next.Invoke();
                     return;
@@ -183,14 +184,16 @@ public static partial class Program
 
             app.UseAntiforgery();
 
+            app.MapAppHealthChecks();
+
             // A standalone api keeps the feature alone: OAuth lives there, and so does the resource table.
             //#if (api == "Integrated")
-            app.MapAppHealthChecks(OAuthEndpoints.AuthorizationFor(OAuthResources.HealthzPath));
+            app.MapBitFabricEndpoints(OAuthEndpoints.AuthorizationFor(OAuthResources.BitFabricPath), ApiBitFabricSettings.Add);
             //#else
             //#if (IsInsideProjectTemplate == true)
             /*
             //#endif
-            app.MapAppHealthChecks();
+            app.MapBitFabricEndpoints();
             //#if (IsInsideProjectTemplate == true)
             */
             //#endif

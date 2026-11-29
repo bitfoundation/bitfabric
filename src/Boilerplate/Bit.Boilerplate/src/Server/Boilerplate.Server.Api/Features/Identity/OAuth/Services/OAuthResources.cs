@@ -1,4 +1,5 @@
 //+:cnd:noEmit
+using Boilerplate.Shared.Features.Diagnostic;
 using Boilerplate.Shared.Features.Identity.OAuth;
 
 namespace Boilerplate.Server.Api.Features.Identity.OAuth.Services;
@@ -11,8 +12,11 @@ public static class OAuthResources
 {
     public const string DevMcpPath = "/dev-mcp";
 
-    /// <summary>The detailed health report. Not <c>/health</c> or <c>/alive</c>, which stay anonymous and say one word.</summary>
-    public const string HealthzPath = "/healthz";
+    /// <summary>
+    /// What bit Fabric reads: the detailed health report and the settings, each under a version of its own (See
+    /// <see cref="BitFabricPaths"/>). Not <c>/health</c> or <c>/alive</c>, which stay anonymous and say one word.
+    /// </summary>
+    public const string BitFabricPath = BitFabricPaths.Prefix;
 
     //#if (signalR == true)
     /// <summary>
@@ -41,9 +45,9 @@ public static class OAuthResources
         new(McpPath, [OAuthScopes.Chat], [], []),
         //#endif
         new(DevMcpPath, [OAuthScopes.DevMcp], [AppFeatures.System.DevMcp, AuthPolicies.TFA_ENABLED], []),
-        // The feature alone at the endpoint, where a signed-in user's own session reads it; minting a token that reads
-        // it unattended takes two factor. A token never gets the failures' error texts (See WriteHealthReport).
-        new(HealthzPath, [OAuthScopes.Monitoring], [AppFeatures.System.Operations_View], [AuthPolicies.TFA_ENABLED])
+        // The feature alone at the endpoints, where a signed-in user's own session reads them; minting a token that reads
+        // them unattended takes two factor. A token never gets the failures' error texts (See BuildHealthReport).
+        new(BitFabricPath, [OAuthScopes.BitFabric], [AppFeatures.System.Operations_View], [AuthPolicies.TFA_ENABLED])
     ];
 
     /// <summary>

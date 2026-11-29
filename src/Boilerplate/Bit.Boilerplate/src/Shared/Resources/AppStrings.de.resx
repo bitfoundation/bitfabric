@@ -2014,11 +2014,20 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <data name="OAuthScopeDevMcpShortDescription" xml:space="preserve">
     <value>Diagnoseinformationen dieser Bereitstellung lesen.</value>
   </data>
-    <data name="OAuthScopeMonitoringDescription" xml:space="preserve">
-    <value>Diese Bereitstellung überwachen: ihren ausführlichen Zustandsbericht lesen, ohne die Fehlerdetails von allem, was gerade ausfällt.</value>
+    <data name="OAuthScopeBitFabricTitle" xml:space="preserve">
+    <value>bit Fabric</value>
   </data>
-    <data name="OAuthScopeMonitoringShortDescription" xml:space="preserve">
-    <value>Diese App überwachen.</value>
+    <data name="OAuthScopeBitFabricDescription" xml:space="preserve">
+    <value>Zugriff, der die Funktionen von bit Fabric für Ihr Projekt einschaltet.</value>
+  </data>
+    <data name="OAuthScopeBitFabricShortDescription" xml:space="preserve">
+    <value>Die Funktionen von bit Fabric für diese App einschalten.</value>
+  </data>
+    <data name="OAuthScopeBitFabricHealthReport" xml:space="preserve">
+    <value>Den ausführlichen Zustandsbericht dieser Bereitstellung lesen, ohne die Fehlerdetails von allem, was gerade ausfällt.</value>
+  </data>
+    <data name="OAuthScopeBitFabricSettings" xml:space="preserve">
+    <value>Lesen, welche Funktionen und Einstellungen dieser Bereitstellung ein- und ausgeschaltet sind, niemals ein Geheimnis.</value>
   </data>
     <data name="OAuthSessionsTitle" xml:space="preserve">
     <value>Autorisierte Anwendungen</value>

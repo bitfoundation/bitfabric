@@ -47,7 +47,7 @@ public partial class ProjectProbe : ITenantAware
     /// </summary>
     public int? VisitorMs { get; set; }
 
-    /// <summary>How long reading <c>/healthz</c> took, in milliseconds.</summary>
+    /// <summary>How long reading <c>/bitfabric/v1/health</c> took, in milliseconds.</summary>
     public int? ReportMs { get; set; }
 
     /// <summary>The home page came from a cache that ignored its unique query string.</summary>

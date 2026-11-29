@@ -1035,7 +1035,7 @@ public static partial class Program
         ServerApiSettings appSettings = new();
         configuration.Bind(appSettings);
 
-        // Every check carries one of HealthCheckCategories as a tag, which /healthz reports as the entry's category: a
+        // Every check carries one of HealthCheckCategories as a tag, which /bitfabric/v1/health reports as the entry's category: a
         // monitor groups a check it doesn't know by it. Give a check of your own one too.
         var healthChecksBuilder = builder.AddDefaultHealthChecks()
             .AddDbContextCheck<AppDbContext>(tags: [HealthCheckCategories.Platform])
@@ -1108,7 +1108,7 @@ public static partial class Program
             }
         }
 
-        // Outside development, a dependency without its settings gets a stand-in that /healthz marks as not configured. It reports
+        // Outside development, a dependency without its settings gets a stand-in that /bitfabric/v1/health marks as not configured. It reports
         // Healthy, or Degraded with degradedWhenNotConfigured. A project that doesn't use a dependency should remove its code.
         var reportNotConfigured = builder.Environment.IsDevelopment() is false;
         // addCheck gets the tags to register the check with, so it carries the same category as its stand-in.

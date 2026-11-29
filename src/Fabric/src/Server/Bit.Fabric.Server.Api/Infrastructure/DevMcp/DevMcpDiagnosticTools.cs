@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Runtime.InteropServices;
 using Bit.Fabric.Server.Api.Features.Attachments;
+using Bit.Fabric.Server.Shared.Infrastructure.Services;
 using Bit.Fabric.Server.Api.Features.Diagnostic;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 
@@ -41,7 +42,8 @@ public partial class DevMcpDiagnosticTools
             {
                 MachineName = Environment.MachineName,
                 environment.EnvironmentName,
-                ApplicationVersion = typeof(Program).Assembly.GetName().Version?.ToString(3),
+                // Read where /bitfabric/v1/settings and GetDeploymentConfiguration read it, so the three agree.
+                DeploymentConfigurationReader.ApplicationVersion,
                 Runtime = RuntimeInformation.FrameworkDescription,
                 OperatingSystem = $"{RuntimeInformation.OSDescription} ({RuntimeInformation.ProcessArchitecture})",
                 Environment.ProcessorCount,
@@ -58,9 +60,7 @@ public partial class DevMcpDiagnosticTools
                 // Trusted on top of the list above, so an empty list is not the whole answer.
                 TrustedOriginsRegex = settings.TrustedOriginsRegex().ToString(),
                 ForwardedHeaders = ReadForwardedHeaders(),
-                SupportedCultures = CultureInfoManager.InvariantGlobalization
-                    ? []
-                    : CultureInfoManager.SupportedCultures.Select(c => c.Culture.Name).ToArray()
+                DeploymentConfigurationReader.SupportedCultures
             },
             Caching = new
             {
@@ -179,8 +179,7 @@ public partial class DevMcpDiagnosticTools
             Firebase = string.IsNullOrWhiteSpace(settings.AdsPushFirebase?.PrivateKey) is false,
             Apns = string.IsNullOrWhiteSpace(settings.AdsPushAPNS?.P8PrivateKey) is false,
             WebPushVapid = string.IsNullOrWhiteSpace(settings.AdsPushVapid?.PrivateKey) is false,
-            OtlpExporter = string.IsNullOrWhiteSpace(configuration["OTEL_EXPORTER_OTLP_ENDPOINT"]) is false
-                           || string.IsNullOrWhiteSpace(configuration["OTEL_EXPORTER_OTLP_LOGS_ENDPOINT"]) is false,
+            OtlpExporter = DeploymentConfigurationReader.IsOtlpExporterConfigured(configuration),
             AspireDashboard = settings.AspireDashboard?.Url is not null,
             Sentry = string.IsNullOrWhiteSpace(configuration["Sentry:Dsn"]) is false,
             Smtp = string.IsNullOrWhiteSpace(configuration.GetConnectionString("smtp")) is false,

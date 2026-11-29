@@ -35,7 +35,7 @@ public partial class ExceptionDelegatingHandler(PubSubService pubSubService,
 
                 serverCommunicationSuccess = true;
 
-                // The caller reads these responses itself, e.g. /healthz's report that comes with a 503.
+                // The caller reads these responses itself, e.g. /bitfabric/v1/health's report that comes with a 503.
                 if (request.Options.TryGetValue(new HttpRequestOptionsKey<HttpStatusCode[]>(RequestOptionNames.AllowedStatusCodes), out var allowedStatusCodes)
                     && allowedStatusCodes.Contains(response.StatusCode))
                 {
