@@ -8968,7 +8968,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Do I need to be a developer?</value>
   </data>
     <data name="AppHomeAnswerDeveloper" xml:space="preserve">
-    <value>No. bit Fabric gives you the simplicity of an AI app builder on your own computer: your own AI agent builds your app and maintains it, and you never write its code. What you need is an AI coding agent that works in your project, such as Claude Code, Codex or GitHub Copilot, not a chat window. It asks what it needs to know, plans, shows you the design, builds, runs the tests and reviews its work before it says it's done. Once your app is live, bit Fabric can watch it, and your AI's skills find and fix what goes wrong.</value>
+    <value>No. bit Fabric gives you the simplicity of an AI app builder on your own computer: your own AI agent builds your app and maintains it, and you never write its code. What you need is an AI coding agent that works in your project, such as Claude Code, Codex or GitHub Copilot, not a chat window. If you already pay for ChatGPT or Claude, your plan includes one: Codex or Claude Code. It asks what it needs to know, plans, shows you the design, builds, runs the tests and reviews its work before it says it's done. Once your app is live, bit Fabric can watch it, and your AI's skills find and fix what goes wrong.</value>
   </data>
     <data name="AppHomeQuestionBuiltOn" xml:space="preserve">
     <value>What is it built on?</value>
