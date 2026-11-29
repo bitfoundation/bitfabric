@@ -8976,6 +8976,12 @@
     <data name="AppHomeAnswerBuiltOn" xml:space="preserve">
     <value>روی bit platform، که در GitHub متن‌باز است: ⁦{0}⁩ ستاره، ⁦{1}⁩ مشارکت‌کننده و ⁦{2}⁩ دانلود. پروژهٔ شما با دستورالعمل‌ها و skillهایی برای همهٔ agentهای اصلی AI می‌آید.</value>
   </data>
+    <data name="AppHomeQuestionOpenSource" xml:space="preserve">
+    <value>bit Fabric متن‌باز است؟</value>
+  </data>
+    <data name="AppHomeAnswerOpenSource" xml:space="preserve">
+    <value>Open Source برای ما مهم است. بیش از ۸۵٪ کد ما، یعنی کتابخانه‌های bit platform که اپ شما روی آن‌ها ساخته می‌شود، با مجوز MIT متن‌باز است و همیشه می‌ماند. بقیه، یعنی bit Fabric، bit Boilerplate و bit CLI، روی GitHub به‌صورت source available در دسترس است و هر نسخه‌اش دو سال بعد از انتشار با مجوز MIT متن‌باز می‌شود. کد خود اپ شما در هر حال مال خودتان است.</value>
+  </data>
     <data name="AppHomeQuestionMac" xml:space="preserve">
     <value>برای iOS به Mac نیاز دارم؟</value>
   </data>

@@ -145,6 +145,10 @@ public partial class HomePage
          Localizer[nameof(AppStrings.AppHomeAnswerDeveloper)]),
         (Localizer[nameof(AppStrings.AppHomeQuestionBuiltOn)],
          Localizer[nameof(AppStrings.AppHomeAnswerBuiltOn), AppHomeNumbers.GitHubStars, AppHomeNumbers.Contributors, AppHomeNumbers.Downloads]),
+        // The only place the site says that bit Fabric's own code becomes MIT, and quietly: about our code, never the visitor's,
+        // and never in an evaluation's prompt (bitfabric-internal/specs/product.md, Decisions, 2026-11-29)
+        (Localizer[nameof(AppStrings.AppHomeQuestionOpenSource)],
+         Localizer[nameof(AppStrings.AppHomeAnswerOpenSource)]),
         (Localizer[nameof(AppStrings.AppHomeQuestionMac)],
          Localizer[nameof(AppStrings.AppHomeAnswerMac)])
     ];

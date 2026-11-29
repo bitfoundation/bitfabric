@@ -8976,6 +8976,12 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="AppHomeAnswerBuiltOn" xml:space="preserve">
     <value>On bit platform, open source on GitHub: {0} stars, {1} contributors and {2} downloads. Your project comes with instructions and skills for every major AI agent.</value>
   </data>
+    <data name="AppHomeQuestionOpenSource" xml:space="preserve">
+    <value>Is bit Fabric open source?</value>
+  </data>
+    <data name="AppHomeAnswerOpenSource" xml:space="preserve">
+    <value>We care about open source. Over 85% of our code, the bit platform libraries your app is built on, is open source under the MIT license, and always will be. The rest, bit Fabric, bit Boilerplate and bit CLI, is source available on GitHub, and each version of it becomes open source under the MIT license two years after its release. Your own app's code is yours either way.</value>
+  </data>
     <data name="AppHomeQuestionMac" xml:space="preserve">
     <value>Do I need a Mac for iOS?</value>
   </data>
