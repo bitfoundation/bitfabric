@@ -8980,7 +8980,7 @@
     <value>bit Fabric متن‌باز است؟</value>
   </data>
     <data name="AppHomeAnswerOpenSource" xml:space="preserve">
-    <value>Open Source برای ما مهم است. بیش از ۸۵٪ کد ما، یعنی کتابخانه‌های bit platform که اپ شما روی آن‌ها ساخته می‌شود، با مجوز MIT متن‌باز است و همیشه می‌ماند. بقیه، یعنی bit Fabric، bit Boilerplate و bit CLI، روی GitHub به‌صورت source available در دسترس است و هر نسخه‌اش دو سال بعد از انتشار با مجوز MIT متن‌باز می‌شود. کد خود اپ شما در هر حال مال خودتان است.</value>
+    <value>Open Source برای ما مهم است. بیش از ۸۵٪ کد ما، یعنی کتابخانه‌های bit platform که اپ شما روی آن‌ها ساخته می‌شود، با مجوز MIT متن‌باز است و همیشه می‌ماند. بقیه، یعنی خود bit Fabric، روی GitHub به‌صورت source available در دسترس است و هر نسخه‌اش دو سال بعد از انتشار با مجوز MIT متن‌باز می‌شود.</value>
   </data>
     <data name="AppHomeQuestionMac" xml:space="preserve">
     <value>برای iOS به Mac نیاز دارم؟</value>
@@ -11002,7 +11002,7 @@
     <value>اگر پرداخت را متوقف کنم، چه بر سر اپم می‌آید؟</value>
   </data>
   <data name="PricingAnswerStop" xml:space="preserve">
-    <value>بدون هیچ تغییری روی سرور شما و در app storeها به کارش ادامه می‌دهد، و کدش در repository شما می‌ماند و همچنان می‌توانید تغییرش دهید. آنچه لایسنس و پلن شما برای آن پروژه باز می‌کند، مثل به‌روزرسانی‌های template، monitoring و اسکن‌ها، تا وقتی تمدید کنید متوقف می‌ماند.</value>
+    <value>بدون هیچ تغییری روی سرور شما و در app storeها به کارش ادامه می‌دهد و چیزی پایین نمی‌آید. اما توسعهٔ بیشترش، یعنی هر رفع باگ یا امکان تازه، دوباره لایسنس آن را می‌خواهد، و به‌روزرسانی‌های template، monitoring و اسکن‌ها هم همین‌طور.</value>
   </data>
   <data name="PricingQuestionMore" xml:space="preserve">
     <value>اگر SMS یا telemetry بیشتری لازم داشته باشم؟</value>

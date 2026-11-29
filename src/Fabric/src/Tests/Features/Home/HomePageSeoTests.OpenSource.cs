@@ -20,7 +20,7 @@ public partial class HomePageSeoTests
         Assert.Contains(AppStrings.AppHomeQuestionOpenSource, english, "The home page asks it.");
         Assert.Contains(AppStrings.AppHomeAnswerOpenSource, english, "The home page answers it.");
         Assert.Contains("the MIT license", AppStrings.AppHomeAnswerOpenSource, "It names the MIT license, never a bare MIT.");
-        Assert.Contains("Your own app's code is yours", AppStrings.AppHomeAnswerOpenSource, "It says it is about our code, not the visitor's.");
+        Assert.DoesNotContain("bit CLI", AppStrings.AppHomeAnswerOpenSource, "It never ties the license to one tool a visitor could drop.");
 
         var persian = WebUtility.HtmlDecode(await GetPage(server, Googlebot, "/fa-IR/"));
         var fa = new CultureInfo("fa-IR");

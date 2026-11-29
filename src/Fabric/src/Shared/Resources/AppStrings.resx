@@ -8980,7 +8980,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Is bit Fabric open source?</value>
   </data>
     <data name="AppHomeAnswerOpenSource" xml:space="preserve">
-    <value>We care about open source. Over 85% of our code, the bit platform libraries your app is built on, is open source under the MIT license, and always will be. The rest, bit Fabric, bit Boilerplate and bit CLI, is source available on GitHub, and each version of it becomes open source under the MIT license two years after its release. Your own app's code is yours either way.</value>
+    <value>We care about open source. Over 85% of our code, the bit platform libraries your app is built on, is open source under the MIT license, and always will be. The rest, bit Fabric itself, is source available on GitHub, and each version of it becomes open source under the MIT license two years after its release.</value>
   </data>
     <data name="AppHomeQuestionMac" xml:space="preserve">
     <value>Do I need a Mac for iOS?</value>
@@ -11002,7 +11002,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>What happens to my app if I stop paying?</value>
   </data>
   <data name="PricingAnswerStop" xml:space="preserve">
-    <value>It keeps running on your server and in the app stores, unchanged, and its code stays in your repository, yours to keep changing. What your license and plan unlock for that project, such as template updates, monitoring and scans, stops until you renew.</value>
+    <value>It keeps running on your server and in the app stores, unchanged, with nothing to take down. Developing it further, a bug fix or a new feature, needs its license again, and so do template updates, monitoring and scans.</value>
   </data>
   <data name="PricingQuestionMore" xml:space="preserve">
     <value>What if I need more SMS or telemetry?</value>

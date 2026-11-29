@@ -22,13 +22,13 @@ key protects and add to what you may do; they never take anything away.
    has every open source project and every charity's own project. Any other
    project's license comes with a plan, as bitfabric.co/pricing describes.
 
-3. A license unlocks what we provide for developing your project, such as
-   template updates. Monitoring, health checks and scans of your app come with
-   a plan. Your app needs neither a license nor a plan to run, in production or
-   anywhere else, and neither do hosting it, marketing it, selling it or the
-   content its users add. When a license or a plan ends, what it unlocks stops
-   for that project. Your app keeps running, and its code stays in your
-   repository.
+3. A project needs its license while it is being developed: for a bug fix, a
+   new feature or a template update. Monitoring, health checks and scans of
+   your app come with a plan. Your app needs neither a license nor a plan to
+   run, in production or anywhere else, and neither do hosting it, marketing
+   it, selling it or the content its users add. When a license or a plan ends,
+   developing that project and what the plan covers stop until it is renewed.
+   Your app keeps running, and its code stays in your repository.
 
 4. The code you and your AI write is yours. The code that comes with bit
    Fabric, including what you get when you update to the latest project
