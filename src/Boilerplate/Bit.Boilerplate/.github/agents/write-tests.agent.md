@@ -65,6 +65,8 @@ infrastructure is `.docs/17- Automated Testing (Unitigration Tests).md`; this is
 <!--#endif-->
 - A comment above a test says why it exists when its name can't: the defect it guards against, or why this kind of
   test rather than another.
+- A new test isn't described in `.docs`. `.docs/17` introduces one example of each kind - a unit test, an integration
+  test, and a UI test with Playwright and with bUnit - and every other test explains itself by its name and that comment.
 
 ## 4. Run them and read a failure
 
