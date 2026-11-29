@@ -2156,7 +2156,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>En Linux-dator med {0} GB minne och {1} GB ledigt utrymme.</value>
   </data>
     <data name="NewProjectPlanSdk" xml:space="preserve">
-    <value>Installerar bit CLI och de kostnadsfria utvecklarverktygen som appen byggs med (Microsoft .NET), endast för din användare.</value>
+    <value>Installerar bit CLI och Microsofts kostnadsfria utvecklarverktyg som appen byggs med, endast för din användare.</value>
   </data>
     <data name="NewProjectPlanTools" xml:space="preserve">
     <value>Installerar Node.js, Git och VS Code med Claude Code, var och en endast om den saknas.</value>
@@ -2988,9 +2988,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   </data>
     <data name="AppHomeSeeItForYourself" xml:space="preserve">
     <value>Se själv</value>
-  </data>
-    <data name="AppHomeSeeItOnGitHub" xml:space="preserve">
-    <value>Se på GitHub</value>
   </data>
     <data name="AppHomeSeeTheLandingPages" xml:space="preserve">
     <value>Se landningssidorna</value>

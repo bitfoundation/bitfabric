@@ -4,7 +4,7 @@
 
 An AI evaluating bit Fabric for a business reads [evaluate.md]({{Origin}}/evaluate.md) first: a short brief of what it needs to judge it, each line linked to the page it comes from. [llms-full.txt]({{Origin}}/llms-full.txt) has every page, for when it needs them all.
 
-bit Fabric is a new product, from the bit platform team: the team behind [bit platform](https://github.com/bitfoundation/bitplatform), the open-source project every app made with it is built on. It isn't a hosted app builder: it doesn't make apps from a description, host your app, route your prompts or sell AI credits. There is nothing to export, because nothing of yours is with us.
+bit Fabric is a new product, from the bit platform team: the team behind bit platform, the open-source project every app made with it is built on. It isn't a hosted app builder: it doesn't make apps from a description, host your app, route your prompts or sell AI credits. There is nothing to export, because nothing of yours is with us.
 
 How it works:
 
@@ -44,5 +44,4 @@ Every page below, as Markdown in one file: [llms-full.txt]({{Origin}}/llms-full.
 ## Optional
 
 - [Everything on one page]({{Origin}}/en-US/contents): the home page as it was until 18 November 2026, every band of it.
-- [A live admin panel](https://adminpanel.bitplatform.dev/): an app made from the same starting point, to see how complete day one can be.
-- [bit platform on GitHub](https://github.com/bitfoundation/bitplatform): the open-source project every app made with bit Fabric is built on.
+- [A live admin panel](https://adminpanel.bitfabric.co/): an app made from the same starting point, to see how complete day one can be.

@@ -558,10 +558,10 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
     <value>Forside</value>
   </data>
   <data name="HomePanelTitle" xml:space="preserve">
-    <value>Byg alle dine apps</value>
+    <value>Din app starter fuldt udstyret</value>
   </data>
   <data name="HomePanelSubtitle" xml:space="preserve">
-    <value>med det, du allerede kender og elsker</value>
+    <value>og den er din fra første dag</value>
   </data>
   <data name="LearnMore" xml:space="preserve">
     <value>Læs mere</value>
@@ -584,11 +584,14 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
     <data name="WorksWithYourAIAgentMessage" xml:space="preserve">
     <value>Claude Code, GitHub Copilot, Codex, Cursor og andre læser projektets egne instruktioner og skills.</value>
   </data>
-    <data name="BitCliMessage" xml:space="preserve">
-    <value>Opretter projektet, sætter det op på en hvilken som helst computer, laver dets nøgler og holder det opdateret, fra kommandolinjen.</value>
-  </data>
+    <data name="YoursFromTheStart" xml:space="preserve">
+      <value>Dit fra starten</value>
+    </data>
+    <data name="YoursFromTheStartMessage" xml:space="preserve">
+      <value>Koden, databasen og serveren er dine fra starten, så der er intet at eksportere.</value>
+    </data>
   <data name="DescriptionMetaTagValue" xml:space="preserve">
-    <value>Boilerplate er bygget med ASP.NET Core, Identity, Web API, EF Core og Blazor.</value>
+    <value>Boilerplate, på web, Android, iOS, Windows og macOS, hvor alt allerede virker.</value>
   </data>
   <data name="NewPassword" xml:space="preserve">
     <value>Ny adgangskode</value>

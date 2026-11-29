@@ -2156,7 +2156,7 @@
     <value>一台具有 {0} GB 内存和 {1} GB 可用空间的 Linux 电脑。</value>
   </data>
     <data name="NewProjectPlanSdk" xml:space="preserve">
-    <value>安装 bit CLI 和构建应用所需的免费开发者工具（Microsoft 的 .NET），仅供您的用户使用。</value>
+    <value>安装 bit CLI 和构建应用所需的 Microsoft 免费开发者工具，仅供您的用户使用。</value>
   </data>
     <data name="NewProjectPlanTools" xml:space="preserve">
     <value>安装 Node.js、Git 和带有 Claude Code 的 VS Code，仅在缺少时安装。</value>
@@ -2988,9 +2988,6 @@
   </data>
     <data name="AppHomeSeeItForYourself" xml:space="preserve">
     <value>亲自体验</value>
-  </data>
-    <data name="AppHomeSeeItOnGitHub" xml:space="preserve">
-    <value>在 GitHub 上查看</value>
   </data>
     <data name="AppHomeSeeTheLandingPages" xml:space="preserve">
     <value>查看落地页</value>

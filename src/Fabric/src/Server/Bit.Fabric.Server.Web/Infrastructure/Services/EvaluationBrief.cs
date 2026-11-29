@@ -113,8 +113,7 @@ public static class EvaluationBrief
         Line(Qa(l[nameof(AppStrings.NewProjectFaqDisappears)], l[nameof(AppStrings.NewProjectFaqDisappearsAnswer)]), PageUrls.NewProject);
 
         Section("Who makes it, and what it sees");
-        // The repository's address as text: every link of the brief is a page of this site, or the license
-        Line($"{l[nameof(AppStrings.TrustLead)]} {l[nameof(AppStrings.TrustWhoIntro), FabricSite.LegalName]} {l[nameof(AppStrings.AppHomeNumbersLabel)]}: {AppHomeNumbers.GitHubUrl}.", PageUrls.Trust);
+        Line($"{l[nameof(AppStrings.TrustLead)]} {l[nameof(AppStrings.TrustWhoIntro), FabricSite.LegalName]}", PageUrls.Trust);
         Line($"{l[nameof(AppStrings.TrustCompanyName)]}: {FabricSite.LegalName}. {l[nameof(AppStrings.TrustCompanyAddress)]}: {FabricSite.Address}. " +
              $"{l[nameof(AppStrings.TrustCompanyKvk)]}: {FabricSite.KvkNumber}. {l[nameof(AppStrings.TrustCompanyVat)]}: {FabricSite.VatNumber}.", PageUrls.Trust);
         Line($"{l[nameof(AppStrings.TrustNever)]}: " + string.Join("; ", new[] { nameof(AppStrings.TrustNeverCode), nameof(AppStrings.TrustNeverPrompts), nameof(AppStrings.TrustNeverData), nameof(AppStrings.TrustNeverKeys), nameof(AppStrings.TrustNeverLogs) }.Select(key => l[key].Value)) + ".", PageUrls.Trust);

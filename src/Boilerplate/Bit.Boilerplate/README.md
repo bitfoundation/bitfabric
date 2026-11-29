@@ -37,6 +37,7 @@ To help you get started, we have comprehensive documentation available. You can 
 
 [bitfabric.co](https://bitfabric.co)
 
-If you have any questions or need further assistance, feel free to [reach out](https://github.com/bitfoundation/bitfabric/issues/new/choose). Happy coding!
+If you have any questions, ask your AI agent: it reads this project's instructions and skills. You can also ask the
+assistant at [bitfabric.co](https://bitfabric.co), by chat or by voice.
 
 The **bit platform** team.

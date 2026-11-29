@@ -144,7 +144,7 @@ public partial class HomePageSeoTests
             Assert.Contains(fact, text, $"The page says \"{fact}\".");
         }
         var who = html[html.IndexOf("id=\"ah-who\"", StringComparison.Ordinal)..html.IndexOf("id=\"ah-what-we-see\"", StringComparison.Ordinal)];
-        Assert.Contains($"href=\"{AppHomeNumbers.GitHubUrl}\"", who[..who.IndexOf("</header>", StringComparison.Ordinal)], "Right under it, the way to the bit platform team's repository.");
+        Assert.DoesNotContain($"href=\"{AppHomeNumbers.GitHubUrl}\"", html, "bit platform is named, and its repository isn't linked: it is a library's, not bit Fabric's.");
         Assert.Contains($"href=\"mailto:{FabricSite.Email}\"", html, "A security problem is reported to the site's contact.");
         Assert.Contains($"href=\"{origin}/.well-known/security.txt\"", html, "The page links security.txt, which names the same contact.");
         Assert.Contains($"href=\"/en-US{PageUrls.Terms}\"", html, "The page leads to the privacy notice and terms.");

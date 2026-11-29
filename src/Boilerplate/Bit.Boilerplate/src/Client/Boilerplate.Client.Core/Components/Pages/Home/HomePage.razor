@@ -81,7 +81,7 @@
                 <BitStack>
                     <BitText Typography="BitTypography.H5">Statistics</BitText>
                     <BitPivot Style="width:100%" Styles="@(new() { Body = "overflow:auto" })" OnChange="HandleOnPivotChange">
-                        <BitPivotItem HeaderText="Nuget">
+                        <BitPivotItem HeaderText="Downloads">
                             @if (isLoadingNuget)
                             {
                                 <BitStack HorizontalAlign="BitAlignment.Center">
@@ -92,10 +92,6 @@
                             {
                                 var data = nugetStats.Data[0];
                                 <BitStack>
-                                    <BitStack Horizontal>
-                                        <BitText>Package id:</BitText>
-                                        <BitText><b>@data.Id</b></BitText>
-                                    </BitStack>
                                     <BitStack Horizontal>
                                         <BitText>Version:</BitText>
                                         <BitText><b>@data.Version</b></BitText>
@@ -108,7 +104,7 @@
                             }
                             else
                             {
-                                <BitText Typography="BitTypography.H4">Nuget stats could not be loaded.</BitText>
+                                <BitText Typography="BitTypography.H4">Download stats could not be loaded.</BitText>
                             }
                         </BitPivotItem>
                         <BitPivotItem HeaderText="GitHub" @ref="gitHubPivotItem">
@@ -155,7 +151,7 @@
         <br />
         @*#endif*@
 
-        @* What made this app: bit Fabric and bit CLI, in every module. *@
+        @* What made this app: bit Fabric, and what it means for whoever builds with it, in every module. *@
         <BitCard FullWidth Style="padding:4rem">
             <BitStack HorizontalAlign="BitAlignment.Center">
                 <BitText Typography="BitTypography.H5">bit Fabric</BitText>
@@ -201,11 +197,11 @@
 
             <BitCard Style="padding:3rem" FullWidth>
                 <BitStack HorizontalAlign="BitAlignment.Center">
-                    <BitText Typography="BitTypography.H5">bit CLI</BitText>
+                    <BitText Typography="BitTypography.H5">@Localizer[nameof(AppStrings.YoursFromTheStart)]</BitText>
                     <BitText Typography="BitTypography.Body1" Align="BitTextAlign.Center">
-                        @Localizer[nameof(AppStrings.BitCliMessage)]
+                        @Localizer[nameof(AppStrings.YoursFromTheStartMessage)]
                     </BitText>
-                    <BitLink Href="https://bitfabric.co/cli" Target="_blank" NoUnderline>
+                    <BitLink Href="https://bitfabric.co" Target="_blank" NoUnderline>
                         <BitStack Horizontal VerticalAlign="BitAlignment.Baseline" Gap="0.5rem">
                             @Localizer[nameof(AppStrings.LearnMore)]
                             <BitIcon Size="BitSize.Small" IconName="@(CurrentDir is BitDir.Rtl ? BitIconName.ChromeBack : BitIconName.ChromeBackMirrored)" />

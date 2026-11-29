@@ -558,10 +558,10 @@
     <value>首页</value>
   </data>
   <data name="HomePanelTitle" xml:space="preserve">
-    <value>构建您的所有应用</value>
+    <value>您的应用从一开始就功能完整</value>
   </data>
   <data name="HomePanelSubtitle" xml:space="preserve">
-    <value>使用您已经熟悉并喜爱的技术</value>
+    <value>并且从第一天起就属于您</value>
   </data>
   <data name="LearnMore" xml:space="preserve">
     <value>了解更多</value>
@@ -584,11 +584,14 @@
     <data name="WorksWithYourAIAgentMessage" xml:space="preserve">
     <value>Claude Code、GitHub Copilot、Codex、Cursor 等会读取项目自身的说明和技能。</value>
   </data>
-    <data name="BitCliMessage" xml:space="preserve">
-    <value>通过命令行创建项目、在任意电脑上完成设置、生成密钥并保持更新。</value>
-  </data>
+    <data name="YoursFromTheStart" xml:space="preserve">
+      <value>从一开始就属于您</value>
+    </data>
+    <data name="YoursFromTheStartMessage" xml:space="preserve">
+      <value>代码、数据库和服务器从一开始就属于您，所以没有什么需要导出。</value>
+    </data>
   <data name="DescriptionMetaTagValue" xml:space="preserve">
-    <value>Boilerplate 使用 ASP.NET Core、Identity、Web API、EF Core 和 Blazor 构建。</value>
+    <value>Boilerplate，覆盖网页、Android、iOS、Windows 和 macOS，一切都已可用。</value>
   </data>
   <data name="NewPassword" xml:space="preserve">
     <value>新密码</value>

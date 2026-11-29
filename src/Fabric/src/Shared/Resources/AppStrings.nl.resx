@@ -2156,7 +2156,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Een Linux-computer met {0} GB geheugen en {1} GB vrije ruimte.</value>
   </data>
     <data name="NewProjectPlanSdk" xml:space="preserve">
-    <value>Installeert bit CLI en de gratis ontwikkeltools waarmee je app wordt gebouwd (Microsoft .NET), alleen voor jouw gebruiker.</value>
+    <value>Installeert bit CLI en de gratis ontwikkeltools van Microsoft waarmee je app wordt gebouwd, alleen voor jouw gebruiker.</value>
   </data>
     <data name="NewProjectPlanTools" xml:space="preserve">
     <value>Installeert Node.js, Git en VS Code met Claude Code, elk alleen als het nog ontbreekt.</value>
@@ -2988,9 +2988,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
     <data name="AppHomeSeeItForYourself" xml:space="preserve">
     <value>Bekijk het zelf</value>
-  </data>
-    <data name="AppHomeSeeItOnGitHub" xml:space="preserve">
-    <value>Bekijk het op GitHub</value>
   </data>
     <data name="AppHomeSeeTheLandingPages" xml:space="preserve">
     <value>Bekijk de landingspagina's</value>

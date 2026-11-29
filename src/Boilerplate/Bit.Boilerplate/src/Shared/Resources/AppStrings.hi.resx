@@ -558,10 +558,10 @@
     <value>होम</value>
   </data>
   <data name="HomePanelTitle" xml:space="preserve">
-    <value>अपने सभी ऐप्स बनाएँ</value>
+    <value>आपका ऐप पूरी सुविधाओं के साथ शुरू होता है</value>
   </data>
   <data name="HomePanelSubtitle" xml:space="preserve">
-    <value>उस चीज़ का उपयोग करके जो आप पहले से जानते और पसंद करते हैं</value>
+    <value>और यह पहले दिन से आपका है</value>
   </data>
   <data name="LearnMore" xml:space="preserve">
     <value>और जानें</value>
@@ -584,11 +584,14 @@
     <data name="WorksWithYourAIAgentMessage" xml:space="preserve">
     <value>Claude Code, GitHub Copilot, Codex, Cursor और अन्य, प्रोजेक्ट के अपने निर्देश और स्किल्स पढ़ते हैं।</value>
   </data>
-    <data name="BitCliMessage" xml:space="preserve">
-    <value>कमांड लाइन से प्रोजेक्ट बनाता है, उसे किसी भी कंप्यूटर पर सेट करता है, उसकी कुंजियाँ बनाता है और उसे अप-टू-डेट रखता है।</value>
-  </data>
+    <data name="YoursFromTheStart" xml:space="preserve">
+      <value>शुरू से आपका</value>
+    </data>
+    <data name="YoursFromTheStartMessage" xml:space="preserve">
+      <value>कोड, डेटाबेस और सर्वर शुरू से आपके हैं, इसलिए कुछ भी एक्सपोर्ट करने की ज़रूरत नहीं।</value>
+    </data>
   <data name="DescriptionMetaTagValue" xml:space="preserve">
-    <value>बॉयलरप्लेट ASP.NET Core, Identity, Web API, EF Core और Blazor के साथ बनाया गया है।</value>
+    <value>Boilerplate, वेब, Android, iOS, Windows और macOS पर, जिसमें सब कुछ पहले से काम करता है।</value>
   </data>
   <data name="NewPassword" xml:space="preserve">
     <value>नया पासवर्ड</value>

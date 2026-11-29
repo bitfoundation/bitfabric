@@ -95,6 +95,13 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
     public static readonly string[] FirstPages = [PageUrls.Home, PageUrls.Pricing, PageUrls.Trust, PageUrls.Terms];
 
     /// <summary>
+    /// The pages <c>/llms-full.txt</c> ends with: the ones for starting a project once the visitor has decided - its questions,
+    /// setting it up on another computer and bit CLI - whose commands and options would otherwise come before what bit Fabric
+    /// is for, and make an AI reading it take bit Fabric for a developer's tool.
+    /// </summary>
+    public static readonly string[] LastPages = [PageUrls.NewProject, PageUrls.SetupProject, PageUrls.Cli];
+
+    /// <summary>
     /// Pages whose copy only <c>/llms-full.txt</c> leaves out, each of them another page again: /contents is the home page as
     /// it was, every band of it again, and /privacy-policy is /terms under another address. Their own copies keep them.
     /// </summary>
@@ -102,7 +109,7 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
 
     /// <summary>
     /// Every public page's copy, one after another, for <c>/llms-full.txt</c> and the assistant: <see cref="FirstPages"/>
-    /// first, then the sitemap's order, each under its address, without <see cref="RepeatedPages"/>. Null when a page can't
+    /// first, then the sitemap's order, then <see cref="LastPages"/>, each under its address, without <see cref="RepeatedPages"/>. Null when a page can't
     /// be read, so an incomplete site is never served or cached. One request makes them at a time; the others wait and find
     /// them in the cache.
     /// </summary>
@@ -117,7 +124,7 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
             text.Append("> Each public page of the site as Markdown, in English, one after another under its address. The site's index is llms.txt.\n");
 
             foreach (var page in pages.Where(page => RepeatedPages.Contains(page) is false)
-                                      .OrderBy(page => Array.IndexOf(FirstPages, page) is var first and >= 0 ? first : FirstPages.Length))
+                                      .OrderBy(Rank))
             {
                 if (await Of(page, origin, cancellationToken) is not { Length: > 0 } markdown)
                     return null;
@@ -133,6 +140,11 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
             allPages.Release();
         }
     }
+
+    /// <summary>Where a page goes in <c>/llms-full.txt</c>: <see cref="FirstPages"/> in their order, every other page in the sitemap's, then <see cref="LastPages"/>.</summary>
+    private static int Rank(string page) => Array.IndexOf(FirstPages, page) is var first and >= 0 ? first
+        : Array.IndexOf(LastPages, page) is var last and >= 0 ? FirstPages.Length + 1 + last
+        : FirstPages.Length;
 
     /// <summary>A pre-rendered page's own content as Markdown, under a front matter with its title, description and address.</summary>
     public static string ToMarkdown(string html, Uri pageUrl)
