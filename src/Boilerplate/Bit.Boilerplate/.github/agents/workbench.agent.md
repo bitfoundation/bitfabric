@@ -31,6 +31,10 @@ architecture or a report, is a board, in the Workbench's Boards section: the **b
   apart from every other build of it and of the projects it uses, like the editor's whole-solution build or the
   Workbench's tests, which it would otherwise hold locked (`MSB3027`), so they build while it runs; it costs one build of
   its own on the first start.
+- **It runs on its own, with `dotnet watch` in `src/Workbench`, never from Aspire.** When the user wants a public link to
+  it, make one yourself with a TryCloudflare quick tunnel (`cloudflared tunnel --url http://localhost:<port>`, installing
+  `cloudflared` first if it is missing) and hand them its `https://….trycloudflare.com` address, as section 6 says,
+  never through an app host's tunnel.
 - It shows the code of the working tree it runs from, and the user follows every chat's task on it while chats add pages,
   so no chat stops, moves or restarts it for its own pages. A chat whose pages are in another worktree shows them on a
   Workbench of its own, run from that worktree on another port with an artifacts path of its own
