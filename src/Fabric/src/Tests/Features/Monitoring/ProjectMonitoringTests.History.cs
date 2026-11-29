@@ -24,6 +24,7 @@ public partial class ProjectMonitoringTests
     {
         var customerApp = new FakeCustomerApp();
         var googleSignIn = customerApp.Report.Entries["googleSignIn"];
+        googleSignIn.Status = HealthCheckStatus.Degraded;
         googleSignIn.IsNotConfigured = false;
         googleSignIn.Tags = ["category:Identity"];
 

@@ -125,7 +125,10 @@ public static partial class MonitoringSamples
         }
     }
 
-    /// <summary>An entry that only misses its settings: a setup finding, reported Degraded outside development.</summary>
+    /// <summary>
+    /// An entry that only misses its settings: a setup finding, which the template reports Healthy outside development, or
+    /// Degraded for SMS, Cloudflare, Sentry and Application Insights (bitfabric-internal/specs/monitoring.md, Decisions, 2026-11-29).
+    /// </summary>
     private static void AddNotConfigured(SampleProject project, string key)
     {
         var part = MonitoringParts.Find(key);
@@ -138,7 +141,7 @@ public static partial class MonitoringSamples
             About = part.About,
             Category = part.Category,
             Tags = [$"{HealthCheckCategories.TagPrefix}{part.Category}"],
-            Status = HealthCheckStatus.Degraded,
+            Status = key is "sms" or "cloudflare" or "sentry" or "appInsights" ? HealthCheckStatus.Degraded : HealthCheckStatus.Healthy,
             Description = $"Not configured. Set {MonitoringParts.Settings.GetValueOrDefault(key, key)} in the app's settings.",
             IsNotConfigured = true
         });

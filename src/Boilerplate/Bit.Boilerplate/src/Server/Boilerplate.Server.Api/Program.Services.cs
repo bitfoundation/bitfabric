@@ -1108,17 +1108,11 @@ public static partial class Program
             }
         }
 
-        // Remove it if a service other than bit Fabric watches the app from outside.
-        if (builder.Environment.IsDevelopment() is false)
-        {
-            healthChecksBuilder.AddCheck<BitFabricHealthCheck>("bitFabric", failureStatus: HealthStatus.Degraded, tags: [HealthCheckCategories.Integrations], timeout: TimeSpan.FromSeconds(5));
-        }
-
-        // Outside development, a missing configuration is most likely a deployment mistake, so it reports Degraded.
-        // A project that doesn't use a dependency should remove its code.
+        // Outside development, a dependency without its settings gets a stand-in that /healthz marks as not configured. It reports
+        // Healthy, or Degraded with degradedWhenNotConfigured. A project that doesn't use a dependency should remove its code.
         var reportNotConfigured = builder.Environment.IsDevelopment() is false;
         // addCheck gets the tags to register the check with, so it carries the same category as its stand-in.
-        void AddCheckIfConfigured(string name, string category, bool configured, string settings, Action<string[]> addCheck)
+        void AddCheckIfConfigured(string name, string category, bool configured, string settings, Action<string[]> addCheck, bool degradedWhenNotConfigured = false)
         {
             if (configured)
             {
@@ -1126,35 +1120,36 @@ public static partial class Program
             }
             else if (reportNotConfigured)
             {
-                healthChecksBuilder.AddNotConfiguredCheck(name, category, settings);
+                healthChecksBuilder.AddNotConfiguredCheck(name, category, settings, degraded: degradedWhenNotConfigured);
             }
         }
 
         // For checks whose request costs money, a token or a sign in: once per cache period rather than per probe.
-        void AddCachedCheckIfConfigured(string name, string category, bool configured, string settings, Func<IServiceProvider, IHealthCheck> factory, TimeSpan cacheDuration, TimeSpan timeout)
-            => AddCheckIfConfigured(name, category, configured, settings, _ => healthChecksBuilder.AddCachedCheck(name, category, factory, cacheDuration, timeout));
+        void AddCachedCheckIfConfigured(string name, string category, bool configured, string settings, Func<IServiceProvider, IHealthCheck> factory, TimeSpan cacheDuration, TimeSpan timeout,
+            bool degradedWhenNotConfigured = false)
+            => AddCheckIfConfigured(name, category, configured, settings, _ => healthChecksBuilder.AddCachedCheck(name, category, factory, cacheDuration, timeout), degradedWhenNotConfigured);
 
         // Half a minute, as file storage above: one call to the SMS provider for every monitor reading in it.
         AddCachedCheckIfConfigured("sms", HealthCheckCategories.Messaging, appSettings.Sms?.Configured is true, "Sms",
-            sp => ActivatorUtilities.CreateInstance<TwilioHealthCheck>(sp), cacheDuration: TimeSpan.FromSeconds(30), timeout: TimeSpan.FromSeconds(5));
+            sp => ActivatorUtilities.CreateInstance<TwilioHealthCheck>(sp), cacheDuration: TimeSpan.FromSeconds(30), timeout: TimeSpan.FromSeconds(5), degradedWhenNotConfigured: true);
         healthChecksBuilder.TalksTo("sms", "Twilio", "api.twilio.com");
 
         //#if (cloudflare == true)
         AddCachedCheckIfConfigured("cloudflare", HealthCheckCategories.Platform, appSettings.Cloudflare?.Configured is true, "Cloudflare",
-            sp => ActivatorUtilities.CreateInstance<CloudflareHealthCheck>(sp), cacheDuration: TimeSpan.FromMinutes(5), timeout: TimeSpan.FromSeconds(10));
+            sp => ActivatorUtilities.CreateInstance<CloudflareHealthCheck>(sp), cacheDuration: TimeSpan.FromMinutes(5), timeout: TimeSpan.FromSeconds(10), degradedWhenNotConfigured: true);
         healthChecksBuilder.TalksTo("cloudflare", "Cloudflare", "api.cloudflare.com");
         //#endif
 
         //#if (sentry == true)
         AddCachedCheckIfConfigured("sentry", HealthCheckCategories.Integrations, string.IsNullOrWhiteSpace(configuration["Sentry:Dsn"]) is false, "Sentry:Dsn",
-            sp => ActivatorUtilities.CreateInstance<SentryHealthCheck>(sp), cacheDuration: TimeSpan.FromMinutes(5), timeout: TimeSpan.FromSeconds(10));
+            sp => ActivatorUtilities.CreateInstance<SentryHealthCheck>(sp), cacheDuration: TimeSpan.FromMinutes(5), timeout: TimeSpan.FromSeconds(10), degradedWhenNotConfigured: true);
         // The DSN's host only: its user name is the project's key.
         healthChecksBuilder.TalksTo("sentry", "Sentry", HealthCheckDependency.HostOf(configuration["Sentry:Dsn"]));
         //#endif
 
         //#if (appInsights == true)
         AddCachedCheckIfConfigured("appInsights", HealthCheckCategories.Integrations, string.IsNullOrWhiteSpace(configuration["ApplicationInsights:ConnectionString"]) is false, "ApplicationInsights:ConnectionString",
-            sp => ActivatorUtilities.CreateInstance<AppInsightsHealthCheck>(sp), cacheDuration: TimeSpan.FromMinutes(5), timeout: TimeSpan.FromSeconds(10));
+            sp => ActivatorUtilities.CreateInstance<AppInsightsHealthCheck>(sp), cacheDuration: TimeSpan.FromMinutes(5), timeout: TimeSpan.FromSeconds(10), degradedWhenNotConfigured: true);
         // The ingestion endpoint's host only: the connection string's instrumentation key stays out.
         healthChecksBuilder.TalksTo("appInsights", "Azure Application Insights",
             configuration["ApplicationInsights:ConnectionString"] is { Length: > 0 } appInsights ? HealthCheckDependency.HostOf(GetConnectionStringValue(appInsights, "IngestionEndpoint", "")) : null);

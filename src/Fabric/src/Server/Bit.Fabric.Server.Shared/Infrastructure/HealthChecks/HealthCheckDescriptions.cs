@@ -24,7 +24,6 @@ public class HealthCheckDescriptions : Dictionary<string, HealthCheckDescription
         this["fileStorage"] = new("File storage", "Photo2", "The storage container of the uploaded files.");
         this["cloudflare"] = new("Cloudflare", "Globe", "The zones whose edge cache the app purges.");
         this["serverApi"] = new("Server API", "PlugConnected", "Server.Web reaches the API it prerenders with and forwards to.");
-        this["bitFabric"] = new("bit Fabric", "View", "bit Fabric is connected, so these checks are read from outside the server.");
         this["otlp"] = new("OTLP telemetry", "LineChart", "The OTLP endpoint takes an empty export with the configured protocol and headers.");
         this["aspireDashboard"] = new("Aspire dashboard", "ViewDashboard", "The dashboard's telemetry API accepts AspireDashboard:ApiKey.");
 

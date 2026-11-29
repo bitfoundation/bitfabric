@@ -362,8 +362,6 @@ provider outage does not take an otherwise healthy instance out of the load bala
   site that is down; set `HealthChecks:BypassWebsitesCache` to false to request the addresses as they are. List them in `appsettings.json`, or as one value separated by commas or spaces, which a single
   environment variable carries (`HealthChecks__Websites`), and so does one GitHub variable of the deployment. With none
   listed there's no entry, as the check is optional.
-- **`bitFabric`**: outside development, whether [bit Fabric](https://bitfabric.co) holds an OAuth grant on the app, since
-  checks nobody reads from outside go down with the server. Remove it if another service watches the app from outside.
 - **`otlp`**: sends an empty log export, which carries no telemetry, where Belemetry sends the app's logs:
   `OTEL_EXPORTER_OTLP_LOGS_ENDPOINT` or `OTEL_EXPORTER_OTLP_ENDPOINT` with `OTEL_EXPORTER_OTLP_PROTOCOL` and
   `OTEL_EXPORTER_OTLP_HEADERS`, or `Belemetry:OtlpEndpoint` when only that is set. A wrong API key header (401, or a
@@ -447,10 +445,21 @@ In development, `sms`, `keycloakIdentity`,
 `appInsights`,
 <!--#endif-->
 and the AI checks are registered only when their settings are present. In any other environment they are always
-registered, and one without settings reports Degraded with "... is not configured", and `/healthz` marks its entry
-`isNotConfigured`, so a monitor shows it as a setup gap rather than as a failing dependency. A
-deployment that ships the code for a dependency but leaves it unconfigured is most likely a mistake. If your project
-doesn't use one of them, remove its code, check included.
+registered, and one without settings says "... is not configured", and `/healthz` marks its entry `isNotConfigured`, so
+a monitor shows it as a setup gap rather than as a failing dependency. It reports Healthy, as the app works without it,
+so `/health` stays Healthy, except `sms`,
+<!--#if (cloudflare == true)-->
+`cloudflare`,
+<!--#endif-->
+<!--#if (sentry == true)-->
+`sentry`,
+<!--#endif-->
+<!--#if (appInsights == true)-->
+`appInsights`,
+<!--#endif-->
+which report Degraded: important flows rely on SMS, and a quick test of the app doesn't show the others aren't working,
+so a deployment that forgot their settings gets noticed. If your project doesn't use one of them, remove its code, check
+included.
 <!--#if (signalR == true)-->
 
 `azureSignalR` is registered only when `Azure:SignalR:ConnectionString` is set, in every environment: without it, the

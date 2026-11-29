@@ -1,5 +1,6 @@
 using Bit.Fabric.Server.Api.Features.Monitoring.Models;
 using Bit.Fabric.Server.Api.Features.Monitoring.Services;
+using Bit.Fabric.Shared.Features.Diagnostic;
 using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 
@@ -87,6 +88,53 @@ public partial class ProjectMonitoringTests
 
         Assert.IsNotNull((await incidents.GetIncidents(project.Id, TestContext.CancellationToken)).Single().EndedAt, "Healthy twice in a row closes it.");
         Assert.AreEqual(ProjectHealth.Operational, (await CardOf(projects)).Health);
+    }
+
+    /// <summary>
+    /// The demos' false incident (bitfabric-internal/specs/monitoring.md, Decisions, 2026-11-28 and 2026-11-29): a part failed,
+    /// then the report couldn't be read, and the incident stayed open for over a day, as the public /health that stood in
+    /// answered Degraded for parts that only missed their settings. The template now reports an optional one Healthy, so
+    /// /health is Healthy once the part recovers and the incident closes. One whose missing settings must not go unnoticed,
+    /// such as SMS, still keeps /health Degraded, and the incident open until it is configured.
+    /// </summary>
+    [TestMethod]
+    public async Task APartsIncident_Should_CloseWhileItNeedsReconnecting_OnceHealthIsHealthy_ThoughAnOptionalPartMissesItsSettings()
+    {
+        var customerApp = new FakeCustomerApp();
+        await using var server = await StartServer(customerApp);
+        await using var client = await SignInWithATeamOfTheirOwn(server);
+        var projects = client.GetController<IMonitoringsController>();
+        var incidents = client.GetController<IProjectIncidentsController>();
+        var project = await Connect(projects, customerApp, "customer.example");
+        var start = DateTimeOffset.UtcNow.AddMinutes(1);
+
+        customerApp.Fail("paymentGateway", "The gateway answered 502.");
+        await ProbeAt(server, project.Id, start);
+        await ProbeAt(server, project.Id, start.AddMinutes(1));
+        Assert.IsNull((await incidents.GetIncidents(project.Id, TestContext.CancellationToken)).Single().EndedAt);
+
+        customerApp.Revoke();
+        await ProbeAt(server, project.Id, start.AddMinutes(2));
+        Assert.AreEqual(ProjectConnectionStatus.ReconnectNeeded, (await CardOf(projects)).ConnectionStatus);
+
+        // The gateway is back, while SMS, which must not go unnoticed, misses its settings: /health stays Degraded.
+        customerApp.Recover("paymentGateway");
+        customerApp.Report.Entries["sms"] = new() { Status = HealthCheckStatus.Degraded, FailureStatus = HealthCheckStatus.Degraded, Description = "Sms is not configured. Configure it, or remove the code that uses it.", Tags = ["category:Messaging", "notConfigured"], Category = "Messaging", Title = "SMS", IconName = "CellPhone", IsNotConfigured = true };
+        customerApp.Report.Status = HealthCheckStatus.Degraded;
+        await ProbeAt(server, project.Id, start.AddMinutes(3));
+        await ProbeAt(server, project.Id, start.AddMinutes(4));
+        Assert.IsNull((await incidents.GetIncidents(project.Id, TestContext.CancellationToken)).Single().EndedAt, "Degraded /health can't tell whether the part still fails.");
+
+        // SMS is configured. Google sign-in still misses its settings, which leaves /health Healthy.
+        customerApp.Report.Entries.Remove("sms");
+        customerApp.Report.Status = customerApp.Report.Entries.Values.Min(entry => entry.Status);
+        Assert.AreEqual(HealthCheckStatus.Healthy, customerApp.Report.Status);
+        Assert.IsTrue(customerApp.Report.Entries["googleSignIn"].IsNotConfigured);
+        await ProbeAt(server, project.Id, start.AddMinutes(5));
+        await ProbeAt(server, project.Id, start.AddMinutes(6));
+
+        Assert.IsNotNull((await incidents.GetIncidents(project.Id, TestContext.CancellationToken)).Single().EndedAt, "Healthy twice in a row closes it.");
+        Assert.AreEqual(ProjectConnectionStatus.ReconnectNeeded, (await CardOf(projects)).ConnectionStatus);
     }
 
     [TestMethod]

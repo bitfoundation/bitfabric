@@ -606,7 +606,8 @@ have taken requests, so a failure from then on leaves the database ahead and und
 - Then ask that environment's dev-mcp for its health (`GetHealth`), after the sign-in the troubleshoot skill
   describes. It runs every health check the server has and returns each one that isn't Healthy with its reason, which
   the deploy job's own check doesn't see, since a Degraded check still answers 200. Outside Development, every service
-  whose settings are missing reports that they are not configured. Go through them with the user: configure each one
+  whose settings are missing reports that they are not configured and carries the `notConfigured` tag, Healthy or, for
+  SMS, Cloudflare, Sentry and Application Insights, Degraded. Go through them with the user: configure each one
   (section 5), or, for a service they don't want, remove the code that uses it.
 <!--#if (signalR == true)-->
 - A deployment isn't finished because `/alive` and `/health` answer. Sign in on the public address and try what depends
