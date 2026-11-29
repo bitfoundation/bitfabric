@@ -2870,7 +2870,7 @@
     <value>برای همیشه مال شما</value>
   </data>
     <data name="NewProjectFilmYoursText" xml:space="preserve">
-    <value>کد مال شماست، سروری هم که رویش اجرا می‌شود. به هیچ سکویی وابسته نمی‌مانید.</value>
+    <value>بدون vendor lock-in: اپ‌تان را روی هر سروری که خودتان انتخاب کنید میزبانی کنید، و skillهای خود پروژه‌تان آن را با امنیت همان‌جا deploy می‌کنند.</value>
   </data>
     <data name="NewProjectFilmPrompt" xml:space="preserve">
     <value>صفحهٔ تکمیل خرید را برایم بساز</value>
@@ -8863,7 +8863,7 @@
     <value>دکمهٔ Export وجود ندارد، چون سمت ما چیزی برای خروجی گرفتن نیست.</value>
   </data>
     <data name="AppHomeDayOneTitle" xml:space="preserve">
-    <value>از روز اول با همهٔ امکانات، و تک‌تک خط‌هایش مال شما</value>
+    <value>از روز اول با همهٔ امکانات، و مال شما، روی هر سروری که بخواهید</value>
   </data>
     <data name="AppHomeDayOneIntro" xml:space="preserve">
     <value>از یک پروژهٔ خالی شروع نمی‌کنید. آنچه هر اپی لازم دارد پیش از اولین prompt شما ساخته و تست شده، در repository خودتان، جایی که AI شما می‌تواند همه‌اش را بخواند و تغییر دهد.</value>
@@ -9577,7 +9577,7 @@
     <value>باز هم می‌توانم هر چیزی را تغییر دهم؟</value>
   </data>
   <data name="CompareAnswerChangeAnything" xml:space="preserve">
-    <value>بله. تک‌تک خطوط مال خودتان است، در repository خودتان، و AI شما هر بخشی از آن را همان‌طور تغییر می‌دهد که روی یک پروژهٔ خالی می‌داد.</value>
+    <value>بله. همه‌اش در repository خودتان است، و AI شما هر بخشی از آن را همان‌طور تغییر می‌دهد که روی یک پروژهٔ خالی می‌داد. هیچ چیز آن را به ما یا به یک میزبان خاص گره نمی‌زند.</value>
   </data>
   <data name="CompareQuestionTokens" xml:space="preserve">
     <value>آیا از یک پروژهٔ خالی token بیشتری مصرف نمی‌کند؟</value>

@@ -2867,7 +2867,7 @@
     <value>归你所有</value>
   </data>
     <data name="NewProjectFilmYoursText" xml:space="preserve">
-    <value>代码归你所有，运行代码的服务器也归你所有。不会被锁定。</value>
+    <value>没有供应商锁定：把你的应用托管在你选择的任何服务器上，你项目自带的 skills 会安全地把它部署过去。</value>
   </data>
     <data name="NewProjectFilmPrompt" xml:space="preserve">
     <value>为我构建结账页面</value>
@@ -7541,7 +7541,7 @@
     <value>没有“导出”按钮，因为我们这边根本没有什么可导出的。</value>
   </data>
     <data name="AppHomeDayOneTitle" xml:space="preserve">
-    <value>第一天就功能齐全，每一行代码都属于你</value>
+    <value>第一天就功能齐全，归你所有，可托管在任何地方</value>
   </data>
     <data name="AppHomeDayOneIntro" xml:space="preserve">
     <value>你不是从空项目开始。每个应用需要的东西在你的第一个提示词之前就已构建并测试好，就在你的代码仓库里，你的 AI 可以阅读并修改其中的一切。</value>

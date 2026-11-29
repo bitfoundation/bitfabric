@@ -2867,7 +2867,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>À vous de la garder</value>
   </data>
     <data name="NewProjectFilmYoursText" xml:space="preserve">
-    <value>Le code vous appartient, tout comme le serveur sur lequel il fonctionnera. Aucune dépendance.</value>
+    <value>Aucune dépendance à un fournisseur : hébergez votre app sur le serveur de votre choix, et les skills de votre propre projet l'y déploient en toute sécurité.</value>
   </data>
     <data name="NewProjectFilmPrompt" xml:space="preserve">
     <value>Crée-moi la page de paiement</value>
@@ -7541,7 +7541,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Il n'y a pas de bouton Exporter, car il n'y a rien à exporter de notre côté.</value>
   </data>
     <data name="AppHomeDayOneTitle" xml:space="preserve">
-    <value>Complet dès le premier jour, et chaque ligne vous appartient</value>
+    <value>Complet dès le premier jour, et à vous de l'héberger où vous voulez</value>
   </data>
     <data name="AppHomeDayOneIntro" xml:space="preserve">
     <value>Vous ne partez pas d'un projet vide. Ce dont chaque app a besoin est construit et testé avant votre premier prompt, dans votre dépôt, où votre IA peut tout lire et tout modifier.</value>

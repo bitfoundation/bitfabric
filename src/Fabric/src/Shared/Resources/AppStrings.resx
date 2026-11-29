@@ -2870,7 +2870,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Yours to keep</value>
   </data>
     <data name="NewProjectFilmYoursText" xml:space="preserve">
-    <value>The code is yours, and so is the server it will run on. No lock-in.</value>
+    <value>No vendor lock-in: host your app on any server you choose, and your project's own skills deploy it there safely.</value>
   </data>
     <data name="NewProjectFilmPrompt" xml:space="preserve">
     <value>Build me the checkout page</value>
@@ -8863,7 +8863,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>There's no Export button, because there's nothing on our side to export.</value>
   </data>
     <data name="AppHomeDayOneTitle" xml:space="preserve">
-    <value>Full featured on day one, and every line of it is yours</value>
+    <value>Full featured on day one, and yours to host anywhere</value>
   </data>
     <data name="AppHomeDayOneIntro" xml:space="preserve">
     <value>You don't start from an empty project. What every app needs is built and tested before your first prompt, in your repository, where your AI can read and change all of it.</value>
@@ -9577,7 +9577,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Can I still change anything?</value>
   </data>
   <data name="CompareAnswerChangeAnything" xml:space="preserve">
-    <value>Yes. Every line is yours, in your own repository, and your AI changes any part of it the way it would on an empty project.</value>
+    <value>Yes. It's all in your own repository, and your AI changes any part of it the way it would on an empty project. Nothing ties it to us or to one host.</value>
   </data>
   <data name="CompareQuestionTokens" xml:space="preserve">
     <value>Doesn't it use more tokens than an empty project?</value>

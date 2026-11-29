@@ -2867,7 +2867,7 @@
     <value>इसे अपने पास रखें</value>
   </data>
     <data name="NewProjectFilmYoursText" xml:space="preserve">
-    <value>कोड आपका है और वह सर्वर भी आपका है जिस पर यह चलेगा। कोई लॉक-इन नहीं।</value>
+    <value>कोई वेंडर लॉक-इन नहीं: अपना ऐप अपनी पसंद के किसी भी सर्वर पर होस्ट करें, और आपके अपने प्रोजेक्ट की skills उसे वहाँ सुरक्षित रूप से डिप्लॉय करती हैं।</value>
   </data>
     <data name="NewProjectFilmPrompt" xml:space="preserve">
     <value>मेरे लिए चेकआउट पेज बनाएँ</value>
@@ -7541,7 +7541,7 @@
     <value>कोई Export बटन नहीं है, क्योंकि हमारी तरफ़ एक्सपोर्ट करने को कुछ है ही नहीं।</value>
   </data>
     <data name="AppHomeDayOneTitle" xml:space="preserve">
-    <value>पहले दिन से पूरी सुविधाओं वाला, और इसकी हर पंक्ति आपकी</value>
+    <value>पहले दिन से पूरी सुविधाओं वाला, और आपका, जहाँ चाहें होस्ट करें</value>
   </data>
     <data name="AppHomeDayOneIntro" xml:space="preserve">
     <value>आप खाली प्रोजेक्ट से शुरू नहीं करते। हर ऐप को जिसकी ज़रूरत होती है, वह आपके पहले प्रॉम्प्ट से पहले बना और टेस्ट किया हुआ है, आपकी रिपॉज़िटरी में, जहाँ आपका AI सब कुछ पढ़ और बदल सकता है।</value>
