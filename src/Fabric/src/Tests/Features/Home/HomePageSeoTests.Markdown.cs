@@ -125,11 +125,9 @@ public partial class HomePageSeoTests
         Assert.IsLessThan(others, starts[^1], "Every other page comes after them.");
 
         // The pages for starting a project come last, so their commands don't come before what bit Fabric is for.
-        var ends = PageMarkdown.LastPages.Select(page => full.IndexOf($"url: {origin}/en-US{page}
-", StringComparison.Ordinal)).ToArray();
+        var ends = PageMarkdown.LastPages.Select(page => full.IndexOf($"url: {origin}/en-US{page}\n", StringComparison.Ordinal)).ToArray();
         var middle = pages.Where(page => PageMarkdown.FirstPages.Contains(page) is false && PageMarkdown.LastPages.Contains(page) is false && PageMarkdown.RepeatedPages.Contains(page) is false)
-                          .Max(page => full.IndexOf($"url: {origin}/en-US{page}
-", StringComparison.Ordinal));
+                          .Max(page => full.IndexOf($"url: {origin}/en-US{page}\n", StringComparison.Ordinal));
         Assert.AreSequenceEqual(ends.Order().ToArray(), ends, "/llms-full.txt ends with the new project, setup and bit CLI pages, in that order.");
         Assert.IsGreaterThan(middle, ends[0], "They come after every other page.");
 
