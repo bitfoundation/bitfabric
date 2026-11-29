@@ -16,34 +16,34 @@ public sealed record AppPricingCostLine(string Kind, string Label, string? Build
 /// <summary>
 /// What <c>/pricing</c> says (bitfabric-internal/specs/home-page.md; bitfabric-internal/specs/product.md, Business model), written once:
 /// <see cref="PricingPage"/> renders it, and <c>/pricing.md</c> writes the same as Markdown for AI agents (See
-/// <see cref="Markdown"/>), so the two can't say different things. The plans are a draft: a person's or a company's first
-/// project free, with a month's trial of monitoring; €10 a month for up to three projects; €80 for every project; open source
-/// projects and charities free. They're on the page in every environment, Production included, which launches no
-/// marketing; nobody pays during the beta, bit CLI checks no license yet and there are no payments. Every line stays within the claims table
-/// (bitfabric-internal/.agents/product-marketing.md): never "free" for the whole thing, no referral, nothing that suggests
-/// building takes months or that the visitor needs to buy a computer.
+/// <see cref="Markdown"/>), so the two can't say different things. The plans: a person's or a company's first project free,
+/// with a month's trial of monitoring; €10 a month for up to three projects, while gross revenue plus funding raised over the
+/// last 12 months is under €1 million, self-declared; €80 for every project, or above that line; open source projects and
+/// charities free. They apply now, and every page that names a price says it the way this one does. Every line stays within
+/// the claims table (bitfabric-internal/.agents/product-marketing.md): never "free" for the whole thing, no referral, nothing
+/// that suggests building takes months or that the visitor needs to buy a computer.
 /// </summary>
 public static class AppPricing
 {
     /// <summary>The page as Markdown, which Server.Web serves.</summary>
     public const string MarkdownUrl = "/pricing.md";
 
-    // The draft plans, in euros excluding VAT (bitfabric-internal/specs/product.md, Business model). Yearly is ten months for twelve.
-    public const int TeamProjects = 3;
-    public const decimal TeamMonthly = 10;
-    public const decimal TeamYearly = 100;
-    public const decimal CompanyMonthly = 80;
-    public const decimal CompanyYearly = 800;
+    // The plans, in euros excluding VAT (bitfabric-internal/specs/product.md, Business model). Yearly is ten months for twelve.
+    public const int ProProjects = 3;
+    public const decimal ProMonthly = 10;
+    public const decimal ProYearly = 100;
+    public const decimal ScaleMonthly = 80;
+    public const decimal ScaleYearly = 800;
     public const int TrialDays = 30;
     public const int RefundDays = 30;
 
     // What each plan includes of what costs money to send and keep, and what more of it costs (bitfabric-internal/specs/product.md,
     // Business model, 2026-11-28): telemetry is priced under Application Insights' and kept 30 days unless the customer sets
     // another period, SMS above what a message costs to send in Europe.
-    public const int TeamSms = 10;
-    public const int TeamTelemetryGb = 5;
-    public const int CompanySms = 50;
-    public const int CompanyTelemetryGb = 50;
+    public const int ProSms = 10;
+    public const int ProTelemetryGb = 5;
+    public const int ScaleSms = 50;
+    public const int ScaleTelemetryGb = 50;
     public const decimal ExtraTelemetryGb = 1;
     public const int SmsPack = 50;
     public const decimal SmsPackPrice = 10;
@@ -58,12 +58,12 @@ public static class AppPricing
 
     // A license for life: the first 500, about two years of the plan, once.
     public const int LifetimeSeats = 500;
-    public const decimal LifetimeTeam = TeamMonthly * 24;
-    public const decimal LifetimeCompany = CompanyMonthly * 24;
+    public const decimal LifetimePro = ProMonthly * 24;
+    public const decimal LifetimeScale = ScaleMonthly * 24;
 
-    // An example month for a team of two building a real app: the builder's amounts are an example, its share included (an
-    // example of 20%, which no builder publishes), and its builds and tests are inside its price. The AI plan is Claude Max's
-    // $100 a month with Claude Code (claude.com/pricing, read 2026-11-20); the server is Contabo's Cloud VPS 4, 4 cores and
+    // An example month for one person building a real app, on one AI plan: the builder's amounts are an example, its share
+    // included (an example of 20%, which no builder publishes), and its builds and tests are inside its price. The AI plan is
+    // Claude Max's $100 a month with Claude Code (claude.com/pricing, read 2026-11-20); the server is Contabo's Cloud VPS 4, 4 cores and
     // 8 GB, €4.40 a month with VAT on a 24-month term (contabo.com/en/vps, read 2026-11-20), named plainly with no referral
     // link.
     public const decimal ExampleBuilderAi = 240;
@@ -76,13 +76,13 @@ public static class AppPricing
 
     public static AppPricingPlan[] Plans(IStringLocalizer<AppStrings> l) =>
     [
-        new(l[nameof(AppStrings.PricingPlanFreeName)], l[nameof(AppStrings.PricingPlanFreeAudience)], Euros(0), null, null,
-            [l[nameof(AppStrings.PricingPlanFreeOne)], l[nameof(AppStrings.PricingPlanTeamUpgrades)], l[nameof(AppStrings.PricingPlanTeamSkills)], l[nameof(AppStrings.PricingPlanFreeTrial)]]),
-        new(l[nameof(AppStrings.PricingPlanTeamName)], l[nameof(AppStrings.PricingPlanTeamAudience), TeamProjects], Euros(TeamMonthly), l[nameof(AppStrings.PricingPerMonth)], l[nameof(AppStrings.PricingOrAYear), Euros(TeamYearly)],
-            [l[nameof(AppStrings.PricingPlanTeamEverything)], l[nameof(AppStrings.PricingPlanTeamWatched)], l[nameof(AppStrings.PricingPlanTeamMetrics)], l[nameof(AppStrings.PricingPlanTeamScans)],
-             l[nameof(AppStrings.PricingPlanAllowance), TeamSms, TeamTelemetryGb]], IsHighlighted: true),
-        new(l[nameof(AppStrings.PricingPlanCompanyName)], l[nameof(AppStrings.PricingPlanCompanyAudience)], Euros(CompanyMonthly), l[nameof(AppStrings.PricingPerMonth)], l[nameof(AppStrings.PricingOrAYear), Euros(CompanyYearly)],
-            [l[nameof(AppStrings.PricingPlanCompanyNoLimit)], l[nameof(AppStrings.PricingPlanCompanyEverything)], l[nameof(AppStrings.PricingPlanAllowance), CompanySms, CompanyTelemetryGb]])
+        new(l[nameof(AppStrings.PricingPlanCoreName)], l[nameof(AppStrings.PricingPlanCoreAudience)], Euros(0), null, null,
+            [l[nameof(AppStrings.PricingPlanCoreOne)], l[nameof(AppStrings.PricingPlanCoreUpgrades)], l[nameof(AppStrings.PricingPlanCoreSkills)], l[nameof(AppStrings.PricingPlanCoreTrial)]]),
+        new(l[nameof(AppStrings.PricingPlanProName)], l[nameof(AppStrings.PricingPlanProAudience), ProProjects], Euros(ProMonthly), l[nameof(AppStrings.PricingPerMonth)], l[nameof(AppStrings.PricingOrAYear), Euros(ProYearly)],
+            [l[nameof(AppStrings.PricingPlanProEverything)], l[nameof(AppStrings.PricingPlanProWatched)], l[nameof(AppStrings.PricingPlanProMetrics)], l[nameof(AppStrings.PricingPlanProScans)],
+             l[nameof(AppStrings.PricingPlanAllowance), ProSms, ProTelemetryGb]], IsHighlighted: true),
+        new(l[nameof(AppStrings.PricingPlanScaleName)], l[nameof(AppStrings.PricingPlanScaleAudience)], Euros(ScaleMonthly), l[nameof(AppStrings.PricingPerMonth)], l[nameof(AppStrings.PricingOrAYear), Euros(ScaleYearly)],
+            [l[nameof(AppStrings.PricingPlanScaleNoLimit)], l[nameof(AppStrings.PricingPlanScaleEverything)], l[nameof(AppStrings.PricingPlanAllowance), ScaleSms, ScaleTelemetryGb]])
     ];
 
     /// <summary>The line under the plans' title: a trial for every new project, what a project is, and the currency.</summary>
@@ -99,8 +99,8 @@ public static class AppPricing
     public static AppHomeTile[] Examples(IStringLocalizer<AppStrings> l) =>
     [
         new(BitIconName.Education, l[nameof(AppStrings.PricingExampleStudentTitle)], l[nameof(AppStrings.PricingExampleStudentText)], Euros(0)),
-        new(BitIconName.People, l[nameof(AppStrings.PricingExampleFoundersTitle)], l[nameof(AppStrings.PricingExampleFoundersText)], l[nameof(AppStrings.PricingAMonth), Euros(TeamMonthly)]),
-        new(BitIconName.CityNext, l[nameof(AppStrings.PricingExampleCompanyTitle)], l[nameof(AppStrings.PricingExampleCompanyText)], l[nameof(AppStrings.PricingAMonth), Euros(CompanyMonthly)]),
+        new(BitIconName.People, l[nameof(AppStrings.PricingExampleFoundersTitle)], l[nameof(AppStrings.PricingExampleFoundersText)], l[nameof(AppStrings.PricingAMonth), Euros(ProMonthly)]),
+        new(BitIconName.CityNext, l[nameof(AppStrings.PricingExampleCompanyTitle)], l[nameof(AppStrings.PricingExampleCompanyText)], l[nameof(AppStrings.PricingAMonth), Euros(ScaleMonthly)]),
         new(BitIconName.Heart, l[nameof(AppStrings.PricingExampleOpenTitle)], l[nameof(AppStrings.PricingExampleOpenText)], Euros(0))
     ];
 
@@ -110,12 +110,12 @@ public static class AppPricing
         new("ai", l[nameof(AppStrings.PricingSavingAi)], Euros(ExampleBuilderAi), l[nameof(AppStrings.PricingSavingShareIncluded)], Euros(ExampleOwnAi), l[nameof(AppStrings.PricingSavingAiMakers)]),
         new("hosting", l[nameof(AppStrings.PricingSavingHosting)], Euros(ExampleBuilderHosting), l[nameof(AppStrings.PricingSavingShareIncluded)], Euros(ExampleOwnServer), l[nameof(AppStrings.PricingSavingHost)]),
         new("build", l[nameof(AppStrings.PricingSavingBuild)], null, l[nameof(AppStrings.PricingSavingOnBuilder)], Euros(0), l[nameof(AppStrings.PricingSavingOwnComputer)]),
-        new("license", l[nameof(AppStrings.PricingSavingLicense)], null, null, Euros(TeamMonthly), "bit Fabric")
+        new("license", l[nameof(AppStrings.PricingSavingLicense)], null, null, Euros(ProMonthly), "bit Fabric")
     ];
 
     public static decimal ExampleBuilderTotal => ExampleBuilderAi + ExampleBuilderHosting;
 
-    public static decimal ExampleFabricTotal => ExampleOwnAi + ExampleOwnServer + TeamMonthly;
+    public static decimal ExampleFabricTotal => ExampleOwnAi + ExampleOwnServer + ProMonthly;
 
     public static decimal ExampleKept => ExampleBuilderTotal - ExampleFabricTotal;
 
@@ -167,18 +167,17 @@ public static class AppPricing
     public static (string Question, string Answer)[] Questions(IStringLocalizer<AppStrings> l) =>
     [
         (l[nameof(AppStrings.PricingQuestionProject)], l[nameof(AppStrings.PricingAnswerProject)]),
-        (l[nameof(AppStrings.PricingQuestionWhichPlan)], l[nameof(AppStrings.PricingAnswerWhichPlan), TeamProjects]),
+        (l[nameof(AppStrings.PricingQuestionWhichPlan)], l[nameof(AppStrings.PricingAnswerWhichPlan), ProProjects]),
         (l[nameof(AppStrings.PricingQuestionFirstProject)], l[nameof(AppStrings.PricingAnswerFirstProject), Euros(0)]),
-        (l[nameof(AppStrings.PricingQuestionCheaper)], l[nameof(AppStrings.PricingAnswerCheaper), Euros(TeamMonthly), Euros(CompanyMonthly)]),
+        (l[nameof(AppStrings.PricingQuestionCheaper)], l[nameof(AppStrings.PricingAnswerCheaper), Euros(ProMonthly), Euros(ScaleMonthly)]),
         (l[nameof(AppStrings.PricingQuestionFreeLicense)], l[nameof(AppStrings.PricingAnswerFreeLicense), TrialDays]),
         (l[nameof(AppStrings.PricingQuestionStop)], l[nameof(AppStrings.PricingAnswerStop)]),
         (l[nameof(AppStrings.PricingQuestionMore)], l[nameof(AppStrings.PricingAnswerMore), Euros(ExtraTelemetryGb), Euros(SmsPackPrice), SmsPack]),
         (l[nameof(AppStrings.PricingQuestionOpenSource)], l[nameof(AppStrings.PricingAnswerOpenSource)]),
-        (l[nameof(AppStrings.PricingQuestionClients)], l[nameof(AppStrings.PricingAnswerClients), Euros(TeamMonthly), Euros(CompanyMonthly)]),
-        (l[nameof(AppStrings.PricingQuestionForLife)], l[nameof(AppStrings.PricingAnswerForLife), LifetimeSeats, Euros(LifetimeTeam), Euros(LifetimeCompany)]),
+        (l[nameof(AppStrings.PricingQuestionClients)], l[nameof(AppStrings.PricingAnswerClients), Euros(ProMonthly), Euros(ScaleMonthly)]),
+        (l[nameof(AppStrings.PricingQuestionForLife)], l[nameof(AppStrings.PricingAnswerForLife), LifetimeSeats, Euros(LifetimePro), Euros(LifetimeScale)]),
         (l[nameof(AppStrings.PricingQuestionRefund)], l[nameof(AppStrings.PricingAnswerRefund), RefundDays]),
         (l[nameof(AppStrings.PricingQuestionInvoice)], l[nameof(AppStrings.PricingAnswerInvoice)]),
-        (l[nameof(AppStrings.PricingQuestionBetaEnds)], l[nameof(AppStrings.PricingAnswerBetaEnds)]),
         (l[nameof(AppStrings.PricingQuestionFree)], l[nameof(AppStrings.PricingAnswerFree)]),
         (l[nameof(AppStrings.PricingQuestionAccount)], l[nameof(AppStrings.PricingAnswerAccount)]),
         (l[nameof(AppStrings.PricingQuestionEarn)], l[nameof(AppStrings.PricingAnswerEarn)])

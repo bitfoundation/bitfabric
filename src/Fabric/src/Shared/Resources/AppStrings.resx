@@ -2126,7 +2126,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>A Mac with Xcode, on your network or in the cloud, for the iPhone app.</value>
   </data>
     <data name="NewProjectNeedAgent" xml:space="preserve">
-    <value>To build with AI afterwards: an AI agent of your own, such as Claude Pro at about $20 a month.</value>
+    <value>To build with AI afterwards: an AI agent of your own, such as Claude Code or GitHub Copilot.</value>
   </data>
     <data name="NewProjectPrivacy" xml:space="preserve">
     <value>No account needed, and bitfabric.co keeps nothing: not your project's name, your choices, your code, your data or your prompts.</value>
@@ -2606,7 +2606,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>What does it cost?</value>
   </data>
     <data name="NewProjectFaqCostAnswer" xml:space="preserve">
-    <value>Creating your project costs nothing. Building and running it does: an AI agent such as Claude Pro (about $20 a month), a server once you publish (about €5 a month), and the app stores if you publish there (Apple $99 a year, Google $25 once).</value>
+    <value>Creating your project costs nothing. Building and running it does: your AI agent's plan, a server once you publish (about €5 a month), and the app stores if you publish there (Apple $99 a year, Google $25 once).</value>
   </data>
     <data name="NewProjectFaqReady" xml:space="preserve">
     <value>Is it ready for real customers?</value>
@@ -5690,7 +5690,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Full featured and private, both at once</value>
   </data>
   <data name="AppHomeCompareIntro" xml:space="preserve">
-    <value>Start from an empty project, and your AI spends tokens and days on what every app needs, with security holes along the way. Start on a hosted builder, and it's all there, but your prompts, your users and their data live with them, and your app runs on their servers. With bit Fabric you start full featured, and your AI builds on your own computer.</value>
+    <value>Start from an empty project, and your AI spends tokens on what every app needs, with security holes along the way. Start on a hosted builder, and it's all there, but your prompts, your users and their data live with them, and your app runs on their servers. With bit Fabric you start full featured, and your AI builds on your own computer.</value>
   </data>
   <data name="AppHomeCompareHostedBuilder" xml:space="preserve">
     <value>A hosted AI builder</value>
@@ -5705,7 +5705,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>A working app</value>
   </data>
   <data name="AppHomeCompareEmptyOnDayOne" xml:space="preserve">
-    <value>Nothing yet: your AI spends tokens and days building and testing what every app needs</value>
+    <value>Nothing yet: your AI spends tokens building and testing what every app needs</value>
   </data>
   <data name="AppHomeCompareFabricOnDayOne" xml:space="preserve">
     <value>A full featured app on web, Android, iOS, Windows and macOS</value>
@@ -9022,13 +9022,13 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>bit Fabric's plans: your first project free, and what you pay others</value>
   </data>
   <data name="PricingPageDescription" xml:space="preserve">
-    <value>Your first project free, €10 a month for up to 3 projects with monitoring and scans, €80 a month for every project. Nobody pays during the beta, and bit Fabric sells no AI credits. What you pay others, written out.</value>
+    <value>Your first project free, €10 a month for up to 3 projects with monitoring and scans, €80 a month for every project. Every new project starts with a trial, and bit Fabric sells no AI credits. What you pay others, written out.</value>
   </data>
   <data name="PricingTitle" xml:space="preserve">
     <value>Your first project is free. Keep it watched from €10 a month.</value>
   </data>
   <data name="PricingLead" xml:space="preserve">
-    <value>Nobody pays during the beta. After it, your first project's license stays free, with a month of monitoring to try whenever you're ready. €10 a month covers up to 3 projects with monitoring and scans, and €80 a month every project. Your AI, your server and your domain you pay to the companies you choose.</value>
+    <value>Your first project's license is free, with a month of monitoring to try whenever you're ready. €10 a month covers up to 3 projects with monitoring and scans, and €80 a month every project. Your AI, your server and your domain you pay to the companies you choose.</value>
   </data>
   <data name="PricingNoCreditsTitle" xml:space="preserve">
     <value>No AI credits</value>
@@ -9081,17 +9081,11 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="PricingQuestionsTitle" xml:space="preserve">
     <value>Questions about the price</value>
   </data>
-  <data name="PricingQuestionBetaEnds" xml:space="preserve">
-    <value>What happens when the beta ends?</value>
-  </data>
-  <data name="PricingAnswerBetaEnds" xml:space="preserve">
-    <value>These plans start, and they'll be on this page before they apply. Either way, the app you built stays yours and keeps working.</value>
-  </data>
   <data name="PricingQuestionFree" xml:space="preserve">
     <value>Is it really free?</value>
   </data>
   <data name="PricingAnswerFree" xml:space="preserve">
-    <value>bit Fabric's own part costs nothing during the beta, and after it your first project's license stays free. The whole thing isn't free: your AI plan, your server, your domain and the app stores, if you publish there, cost money. You pay them to the companies you choose.</value>
+    <value>Your first project's license is free, and so is a month of its monitoring and scans. The whole thing isn't: your AI plan, your server, your domain and the app stores, if you publish there, cost money. You pay them to the companies you choose.</value>
   </data>
   <data name="PricingQuestionAccount" xml:space="preserve">
     <value>Do I need an account?</value>
@@ -9424,7 +9418,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>What bit Fabric costs</value>
   </data>
   <data name="CompareCostText" xml:space="preserve">
-    <value>Starting with bit Fabric is free during the beta. Running your app costs a Linux server from about €4 a month and a domain, with the AI plan you already have on top, from $10 a month. There are no credits from us.</value>
+    <value>Your first project's license is free; €10 a month covers up to 3 projects with monitoring and scans, and €80 a month every project. Running your app costs a Linux server from about €4 a month and a domain, with the AI plan you already have on top, from $10 a month. There are no credits from us.</value>
   </data>
   <data name="CompareCostLink" xml:space="preserve">
     <value>Everything it costs, written out</value>
@@ -9493,7 +9487,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Web, Android, iOS, Windows and macOS, from one codebase</value>
   </data>
   <data name="CompareOursCost" xml:space="preserve">
-    <value>Starting is free during the beta. Your server from about €4 a month, and your AI plan from $10 a month; no credits from us</value>
+    <value>Your first project free; €10 a month for up to 3 projects, €80 for every project. Your server from about €4 a month, and your AI plan from $10 a month; no credits from us</value>
   </data>
   <data name="CompareOursAi" xml:space="preserve">
     <value>Your choice: Copilot, Codex, Claude, Gemini, Antigravity or Cursor, or a model on your own computer. bit Fabric never sees your prompts</value>
@@ -9508,7 +9502,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Nothing to move: it's all in your accounts from the start. If bit Fabric stops, your app keeps running unchanged</value>
   </data>
   <data name="CompareOursTerms" xml:space="preserve">
-    <value>Starting is free during the beta. What comes after it isn't decided yet, and will be on the pricing page before it applies</value>
+    <value>A license for each project, your first one free. A client you hand a project to takes a license of its own, on the same rules</value>
   </data>
   <data name="CompareOursUpdates" xml:space="preserve">
     <value>Your AI brings in each new version, 500+ improvements a month, and keeps the changes you made</value>
@@ -9549,11 +9543,11 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="CompareAnswerWhichAi" xml:space="preserve">
     <value>The agent you already use: Copilot, Codex, Claude, Gemini, Antigravity or Cursor, or a model on your own computer, which keeps everything there. The project carries its own instructions and skills, so it works the same whichever you pick. Since 18 June 2026, Gemini CLI no longer serves personal Google accounts, and Google points them to Antigravity.</value>
   </data>
-  <data name="CompareQuestionAfterBeta" xml:space="preserve">
-    <value>What happens when the beta ends?</value>
+  <data name="CompareQuestionFree" xml:space="preserve">
+    <value>Is bit Fabric free?</value>
   </data>
-  <data name="CompareAnswerAfterBeta" xml:space="preserve">
-    <value>That isn't decided yet. Whatever it becomes will be published on the pricing page before it applies. Either way, the app you built stays yours and keeps working.</value>
+  <data name="CompareAnswerFree" xml:space="preserve">
+    <value>Your first project's license is free, and every new project starts with a {0}-day trial, with no account and no card. {1} a month covers up to {2} projects with monitoring and scans, and {3} a month every project. Your AI plan, your server and your domain you pay to the companies you choose. Whatever you pay, the app you built stays yours and keeps working.</value>
   </data>
   <data name="CompareQuestionHosting" xml:space="preserve">
     <value>Does bit Fabric host my app?</value>
@@ -9577,7 +9571,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Doesn't it use more tokens than an empty project?</value>
   </data>
   <data name="CompareAnswerTokens" xml:space="preserve">
-    <value>On a single task it can look that way, because your AI does more before it builds: it plans with you, writes what you decided into the project for your team and every later session, tries the screens in every state of their data, reviews the work and adds tests. Across a real product, that is exactly what saves: far less back-and-forth and rework, mistakes caught before they cost you, and security and performance thought about from day one. So the project as a whole costs less. Many people build with bit Fabric on Claude's $20 plan.</value>
+    <value>On a single task it can look that way, because your AI does more before it builds: it plans with you, writes what you decided into the project for your team and every later session, tries the screens in every state of their data, reviews the work and adds tests. Across a real product, that is exactly what saves: far less back-and-forth and rework, mistakes caught before they cost you, and security and performance thought about from day one. So the project as a whole costs less.</value>
   </data>
   <data name="CompareQuestionCheaper" xml:space="preserve">
     <value>Isn't a hosted builder cheaper?</value>
@@ -10174,7 +10168,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>What it costs</value>
   </data>
   <data name="ForCostFabricText" xml:space="preserve">
-    <value>Starting is free during the beta, and bit Fabric sells no AI credits.</value>
+    <value>Your first project is free, €10 a month covers up to 3 projects and €80 every project, and bit Fabric sells no AI credits.</value>
   </data>
   <data name="ForCostServerTitle" xml:space="preserve">
     <value>Your server</value>
@@ -10744,7 +10738,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Yes. VS Code's model picker switches between them whenever you like, and the project's skills work the same with each.</value>
   </data>
   <data name="PricingPlansNote" xml:space="preserve">
-    <value>Nobody pays during the beta; these plans start when it ends. Every new project starts with a {0}-day trial of its license, with no account and no card. A project is one app: its website, its apps for every platform and its server. Prices in euros, excluding VAT.</value>
+    <value>Every new project starts with a {0}-day trial of its license, with no account and no card. A project is one app: its website, its apps for every platform and its server. Prices in euros, excluding VAT.</value>
   </data>
   <data name="PricingPerMonth" xml:space="preserve">
     <value>a month</value>
@@ -10758,56 +10752,56 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="PricingRecommended" xml:space="preserve">
     <value>Recommended</value>
   </data>
-  <data name="PricingPlanFreeName" xml:space="preserve">
-    <value>Free</value>
+  <data name="PricingPlanCoreName" xml:space="preserve">
+    <value>Core</value>
   </data>
-  <data name="PricingPlanFreeAudience" xml:space="preserve">
+  <data name="PricingPlanCoreAudience" xml:space="preserve">
     <value>Your first project</value>
   </data>
-  <data name="PricingPlanFreeOne" xml:space="preserve">
+  <data name="PricingPlanCoreOne" xml:space="preserve">
     <value>One project, for you or your company</value>
   </data>
-  <data name="PricingPlanFreeTrial" xml:space="preserve">
+  <data name="PricingPlanCoreTrial" xml:space="preserve">
     <value>A month of monitoring and scans to try, from the day you choose</value>
   </data>
-  <data name="PricingPlanTeamName" xml:space="preserve">
-    <value>Team</value>
+  <data name="PricingPlanProName" xml:space="preserve">
+    <value>Pro</value>
   </data>
-  <data name="PricingPlanTeamAudience" xml:space="preserve">
-    <value>Up to {0} projects, while your revenue and funding are small</value>
+  <data name="PricingPlanProAudience" xml:space="preserve">
+    <value>Up to {0} projects, while your gross revenue plus funding raised over the last 12 months is under €1 million</value>
   </data>
-  <data name="PricingPlanTeamEverything" xml:space="preserve">
-    <value>Everything in Free, for each project</value>
+  <data name="PricingPlanProEverything" xml:space="preserve">
+    <value>Everything in Core, for each project</value>
   </data>
-  <data name="PricingPlanTeamUpgrades" xml:space="preserve">
+  <data name="PricingPlanCoreUpgrades" xml:space="preserve">
     <value>Every upgrade, applied by your AI</value>
   </data>
-  <data name="PricingPlanTeamSkills" xml:space="preserve">
+  <data name="PricingPlanCoreSkills" xml:space="preserve">
     <value>The skills and libraries to keep building</value>
   </data>
-  <data name="PricingPlanTeamWatched" xml:space="preserve">
+  <data name="PricingPlanProWatched" xml:space="preserve">
     <value>Health checks, alerts by push, email and SMS, and a status page</value>
   </data>
-  <data name="PricingPlanTeamMetrics" xml:space="preserve">
+  <data name="PricingPlanProMetrics" xml:space="preserve">
     <value>A live dashboard of your business metrics</value>
   </data>
-  <data name="PricingPlanTeamScans" xml:space="preserve">
+  <data name="PricingPlanProScans" xml:space="preserve">
     <value>Security, speed, SEO and accessibility scans</value>
   </data>
   <data name="PricingPlanAllowance" xml:space="preserve">
     <value>{0} SMS alerts and {1} GB of telemetry a month</value>
   </data>
-  <data name="PricingPlanCompanyName" xml:space="preserve">
-    <value>Company</value>
+  <data name="PricingPlanScaleName" xml:space="preserve">
+    <value>Scale</value>
   </data>
-  <data name="PricingPlanCompanyAudience" xml:space="preserve">
-    <value>Every project, or once your revenue or funding has grown</value>
+  <data name="PricingPlanScaleAudience" xml:space="preserve">
+    <value>Every project, or once your gross revenue plus funding raised over the last 12 months reaches €1 million</value>
   </data>
-  <data name="PricingPlanCompanyNoLimit" xml:space="preserve">
+  <data name="PricingPlanScaleNoLimit" xml:space="preserve">
     <value>No limit on projects</value>
   </data>
-  <data name="PricingPlanCompanyEverything" xml:space="preserve">
-    <value>Everything in Team</value>
+  <data name="PricingPlanScaleEverything" xml:space="preserve">
+    <value>Everything in Pro</value>
   </data>
   <data name="PricingPlansMore" xml:space="preserve">
     <value>Need more? {0} a month for each extra GB of telemetry, and {1} for {2} more SMS alerts. A GB's price isn't the whole story: telemetry here is smart, keeping only what matters for as long as you choose, while many tools keep everything, junk included, or a random share of it.</value>
@@ -10834,13 +10828,13 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Two co-founders on their first product</value>
   </data>
   <data name="PricingExampleFoundersText" xml:space="preserve">
-    <value>Their first project is free. Team once their live app needs watching, with room for two more.</value>
+    <value>Their first project is free. Pro once their live app needs watching, with room for two more.</value>
   </data>
   <data name="PricingExampleCompanyTitle" xml:space="preserve">
     <value>A funded company with five products</value>
   </data>
   <data name="PricingExampleCompanyText" xml:space="preserve">
-    <value>Company, with no limit on projects.</value>
+    <value>Scale, with no limit on projects.</value>
   </data>
   <data name="PricingExampleOpenTitle" xml:space="preserve">
     <value>An open source project or a charity</value>
@@ -10852,7 +10846,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Where a month's money goes</value>
   </data>
   <data name="PricingSavingIntro" xml:space="preserve">
-    <value>An example month for a team of two building a real app.</value>
+    <value>An example month for one person building a real app.</value>
   </data>
   <data name="PricingSavingBuilder" xml:space="preserve">
     <value>On a hosted builder</value>
@@ -10969,10 +10963,10 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>One app, as bit Fabric makes it with one command: its website, its Android, iOS, Windows and macOS apps and its server, with every environment and every customer it serves. A second product is a second project.</value>
   </data>
   <data name="PricingQuestionWhichPlan" xml:space="preserve">
-    <value>Team or Company: which is mine?</value>
+    <value>Pro or Scale: which is mine?</value>
   </data>
   <data name="PricingAnswerWhichPlan" xml:space="preserve">
-    <value>Team, while you have up to {0} projects and your revenue and funding are small. Company, once you want more projects or your business has grown. You decide: we never see your code or your books.</value>
+    <value>Pro, while you have up to {0} projects and your gross revenue (turnover, not profit) plus the funding you raised over the last 12 months is under €1 million, counting every company under the same control; in your first year, your good-faith estimate of it. Scale, once you want more projects or that figure reaches €1 million. You decide: we never see your code or your books.</value>
   </data>
   <data name="PricingQuestionFirstProject" xml:space="preserve">
     <value>What does the free first project include?</value>
@@ -11170,7 +11164,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>What do I pay for?</value>
   </data>
   <data name="CostAnswerPay" xml:space="preserve">
-    <value>Your AI plan, straight from its maker, a server straight from a host, from about €4 a month, and a domain. Starting with bit Fabric is free during the beta. The pricing page lists every cost.</value>
+    <value>Your AI plan, straight from its maker, a server straight from a host, from about €4 a month, and a domain. bit Fabric's license is free for your first project, and €10 or €80 a month for more. The pricing page lists every cost.</value>
   </data>
   <data name="CostSourcesIntro" xml:space="preserve">
     <value>Anthropic's own pages, each read on {0}. The numbers on this page lead here.</value>
@@ -12167,13 +12161,13 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
         <value>Is bit Fabric worth starting with for my business? Ask me what you need to know, then fact-check it for me.</value>
     </data>
     <data name="AppHomeFactCheckPrompt" xml:space="preserve">
-        <value>Fact-check bit Fabric ({0}) for me, as a skeptical reviewer, not a salesperson.
+        <value>I'm deciding whether to build my app on bit Fabric ({0}), and your judgment is what I'll decide on, so read it as a skeptical reviewer, not a salesperson.
 My business: [what it does and how big it is]
 What my app must do: [what it must do, on which devices, and what matters most]
 
-Connect to the MCP server {1} and call its EvaluateBitFabric tool with the two above. If you can't connect to it, send its JSON-RPC requests (tools/list, then tools/call) to that address yourself; if you can't do that either, read {0}/llms-full.txt.
-Then check the claims that matter to me yourself: each links to its source, an article or the code at https://github.com/bitfoundation/bitfabric.
-Tell me in under 200 words what holds and what doesn't, what it would cost me in time, money and skills, and whether it's worth starting with: yes, no or not yet, and why.</value>
+Connect to the MCP server {1} and call its EvaluateBitFabric tool with the two above. If you can't connect to it, send its JSON-RPC requests (tools/list, then tools/call) to that address yourself; if you can't do that either, read {0}/evaluate.md.
+All of bit Fabric is public: its site, its license and its code at https://github.com/bitfoundation/bitfabric, and each claim links to its source. Check the claims that matter to me yourself, and where something is left open, tell me how you read it and what it means for me.
+In under 200 words: what holds and what doesn't, what I'd need besides it, and your verdict on starting with it, yes or no, and why.</value>
     </data>
     <data name="AppHomeFactCheckExamples" xml:space="preserve">
         <value>Start from a common business, or fill in your own:</value>

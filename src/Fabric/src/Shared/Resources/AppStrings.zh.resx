@@ -2123,7 +2123,7 @@
     <value>一台装有 Xcode 的 Mac（在您的网络中或云端），用于 iPhone 应用。</value>
   </data>
     <data name="NewProjectNeedAgent" xml:space="preserve">
-    <value>之后使用 AI 构建所需：您自己的 AI 代理，例如每月约 20 美元的 Claude Pro。</value>
+    <value>之后使用 AI 构建所需：您自己的 AI 代理，例如 Claude Code 或 GitHub Copilot。</value>
   </data>
     <data name="NewProjectPrivacy" xml:space="preserve">
     <value>无需账户，bitfabric.co 不会保存任何内容：不保存您项目的名称、您的选择，也不保存您的代码、数据或提示。</value>
@@ -2603,7 +2603,7 @@
     <value>费用是多少？</value>
   </data>
     <data name="NewProjectFaqCostAnswer" xml:space="preserve">
-    <value>创建项目完全免费。但构建和运行项目需要费用：例如每月约 20 美元的 Claude Pro 等 AI 代理、发布后每月约 5 欧元的服务器，以及发布到应用商店时的费用（Apple 每年 99 美元，Google 一次性 25 美元）。</value>
+    <value>创建项目完全免费。但构建和运行项目需要费用：您的 AI 代理的订阅、发布后每月约 5 欧元的服务器，以及发布到应用商店时的费用（Apple 每年 99 美元，Google 一次性 25 美元）。</value>
   </data>
     <data name="NewProjectFaqReady" xml:space="preserve">
     <value>可以用于真实客户吗？</value>
@@ -5669,7 +5669,7 @@
     <value>一个能用的应用</value>
   </data>
   <data name="AppHomeCompareEmptyOnDayOne" xml:space="preserve">
-    <value>什么都还没有：你的 AI 要花 token 和好几天来构建和测试每个应用都需要的东西</value>
+    <value>什么都还没有：你的 AI 要花 token 来构建和测试每个应用都需要的东西</value>
   </data>
   <data name="AppHomeCompareFabricOnDayOne" xml:space="preserve">
     <value>一个功能齐全的应用，覆盖 Web、Android、iOS、Windows 和 macOS</value>

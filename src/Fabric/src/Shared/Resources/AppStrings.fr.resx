@@ -2123,7 +2123,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Un Mac avec Xcode, sur votre réseau ou dans le cloud, pour l'application iPhone.</value>
   </data>
     <data name="NewProjectNeedAgent" xml:space="preserve">
-    <value>Pour développer ensuite avec l’IA : votre propre agent IA, comme Claude Pro à environ 20 $ par mois.</value>
+    <value>Pour développer ensuite avec l’IA : votre propre agent IA, comme Claude Code ou GitHub Copilot.</value>
   </data>
     <data name="NewProjectPrivacy" xml:space="preserve">
     <value>Aucun compte nécessaire, et bitfabric.co ne conserve rien : ni le nom de votre projet, ni vos choix, ni votre code, vos données ou vos prompts.</value>
@@ -2603,7 +2603,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Combien cela coûte-t-il ?</value>
   </data>
     <data name="NewProjectFaqCostAnswer" xml:space="preserve">
-    <value>Créer votre projet ne coûte rien. Le construire et l'exécuter a un coût : un agent IA comme Claude Pro (environ 20 $ par mois), un serveur une fois la publication effectuée (environ 5 € par mois) et les boutiques d'applications si vous y publiez votre application (Apple : 99 $ par an, Google : 25 $ une seule fois).</value>
+    <value>Créer votre projet ne coûte rien. Le construire et l'exécuter a un coût : l'abonnement de votre agent IA, un serveur une fois la publication effectuée (environ 5 € par mois) et les boutiques d'applications si vous y publiez votre application (Apple : 99 $ par an, Google : 25 $ une seule fois).</value>
   </data>
     <data name="NewProjectFaqReady" xml:space="preserve">
     <value>Est-il prêt pour de vrais clients ?</value>
@@ -5669,7 +5669,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Une app qui fonctionne</value>
   </data>
   <data name="AppHomeCompareEmptyOnDayOne" xml:space="preserve">
-    <value>Rien encore : votre IA dépense des tokens et des jours à construire et tester ce dont chaque app a besoin</value>
+    <value>Rien encore : votre IA dépense des tokens à construire et tester ce dont chaque app a besoin</value>
   </data>
   <data name="AppHomeCompareFabricOnDayOne" xml:space="preserve">
     <value>Une app complète sur le web, Android, iOS, Windows et macOS</value>

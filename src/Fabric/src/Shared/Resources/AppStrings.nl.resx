@@ -2123,7 +2123,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Een Mac met Xcode, in je netwerk of in de cloud, voor de iPhone-app.</value>
   </data>
     <data name="NewProjectNeedAgent" xml:space="preserve">
-    <value>Om later met AI te bouwen: een eigen AI-agent, zoals Claude Pro voor ongeveer $20 per maand.</value>
+    <value>Om later met AI te bouwen: een eigen AI-agent, zoals Claude Code of GitHub Copilot.</value>
   </data>
     <data name="NewProjectPrivacy" xml:space="preserve">
     <value>Geen account nodig, en bitfabric.co bewaart niets: niet de naam van je project, je keuzes, je code, gegevens of prompts.</value>
@@ -2603,7 +2603,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Wat kost het?</value>
   </data>
     <data name="NewProjectFaqCostAnswer" xml:space="preserve">
-    <value>Je project maken kost niets. Het bouwen en uitvoeren ervan wel: een AI-agent zoals Claude Pro (ongeveer $20 per maand), een server zodra je publiceert (ongeveer €5 per maand) en de appstores als je daar publiceert (Apple $99 per jaar, Google $25 eenmalig).</value>
+    <value>Je project maken kost niets. Het bouwen en uitvoeren ervan wel: het abonnement van je AI-agent, een server zodra je publiceert (ongeveer €5 per maand) en de appstores als je daar publiceert (Apple $99 per jaar, Google $25 eenmalig).</value>
   </data>
     <data name="NewProjectFaqReady" xml:space="preserve">
     <value>Is het klaar voor echte klanten?</value>
@@ -5669,7 +5669,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Een werkende app</value>
   </data>
   <data name="AppHomeCompareEmptyOnDayOne" xml:space="preserve">
-    <value>Nog niets: je AI besteedt tokens en dagen aan het bouwen en testen van wat elke app nodig heeft</value>
+    <value>Nog niets: je AI besteedt tokens aan het bouwen en testen van wat elke app nodig heeft</value>
   </data>
   <data name="AppHomeCompareFabricOnDayOne" xml:space="preserve">
     <value>Een volledig uitgeruste app op web, Android, iOS, Windows en macOS</value>

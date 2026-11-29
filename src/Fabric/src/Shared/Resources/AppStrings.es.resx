@@ -2123,7 +2123,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Un Mac con Xcode, en tu red o en la nube, para la aplicación de iPhone.</value>
   </data>
     <data name="NewProjectNeedAgent" xml:space="preserve">
-    <value>Para crear con IA después: tu propio agente de IA, como Claude Pro, por unos 20 $ al mes.</value>
+    <value>Para crear con IA después: tu propio agente de IA, como Claude Code o GitHub Copilot.</value>
   </data>
     <data name="NewProjectPrivacy" xml:space="preserve">
     <value>No necesitas una cuenta, y bitfabric.co no guarda nada: ni el nombre de tu proyecto, ni tus opciones, ni tu código, tus datos o tus instrucciones.</value>
@@ -2603,7 +2603,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>¿Cuánto cuesta?</value>
   </data>
     <data name="NewProjectFaqCostAnswer" xml:space="preserve">
-    <value>Crear tu proyecto no cuesta nada. Crear y ejecutarlo sí: un agente de IA como Claude Pro (unos 20 $ al mes), un servidor cuando publiques (unos 5 € al mes) y las tiendas de aplicaciones si publicas allí (Apple, 99 $ al año; Google, 25 $ una sola vez).</value>
+    <value>Crear tu proyecto no cuesta nada. Crear y ejecutarlo sí: el plan de tu agente de IA, un servidor cuando publiques (unos 5 € al mes) y las tiendas de aplicaciones si publicas allí (Apple, 99 $ al año; Google, 25 $ una sola vez).</value>
   </data>
     <data name="NewProjectFaqReady" xml:space="preserve">
     <value>¿Está listo para clientes reales?</value>
@@ -5669,7 +5669,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Una app que funciona</value>
   </data>
   <data name="AppHomeCompareEmptyOnDayOne" xml:space="preserve">
-    <value>Nada aún: tu IA gasta tokens y días construyendo y probando lo que toda app necesita</value>
+    <value>Nada aún: tu IA gasta tokens construyendo y probando lo que toda app necesita</value>
   </data>
   <data name="AppHomeCompareFabricOnDayOne" xml:space="preserve">
     <value>Una app con todas las funciones en web, Android, iOS, Windows y macOS</value>

@@ -134,8 +134,8 @@ public partial class HomePage
     ];
 
     /// <summary>
-    /// What a visitor who doubts it asks first (bitfabric-internal/.agents/product-marketing.md, Objections). The license
-    /// after the beta isn't among them: the page says nothing more about it until it is decided.
+    /// What a visitor who doubts it asks first (bitfabric-internal/.agents/product-marketing.md, Objections). The price isn't
+    /// among them: /pricing answers it, and the page leads there.
     /// </summary>
     private (string Question, string Answer)[] Questions =>
     [

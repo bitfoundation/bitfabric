@@ -57,7 +57,7 @@ public static class StarterKitsComparison
                 new(l[nameof(AppStrings.CompareQuestionIsKit)], l[nameof(AppStrings.CompareAnswerIsKit)], []),
                 new(l[nameof(AppStrings.CompareQuestionNewVersions)], l[nameof(AppStrings.CompareAnswerNewVersions)], []),
                 WhichAi(l),
-                AfterBeta(l)
+                Free(l)
             ],
             CostSources = CompareShared.CostSources
         };
