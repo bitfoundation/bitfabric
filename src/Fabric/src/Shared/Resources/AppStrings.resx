@@ -5903,7 +5903,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Add your first app</value>
   </data>
   <data name="MonitoringAddYourFirstAppHelp" xml:space="preserve">
-    <value>Type its address and approve bit Fabric in your app's own sign-in page. bit Fabric reads only its health report.</value>
+    <value>Type its address and approve bit Fabric in your app's own sign-in page. By design, your app's data and its users never reach bit Fabric.</value>
   </data>
   <data name="MonitoringAllProjectsFine" xml:space="preserve">
     <value>All {0} projects are fine.</value>
@@ -5996,7 +5996,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Continue to your app's approval</value>
   </data>
   <data name="MonitoringApprovalHelp" xml:space="preserve">
-    <value>Your app asks you to sign in with two-step verification and approve reading its health. bit Fabric reads nothing else.</value>
+    <value>Your app asks you to sign in with two-step verification and approve reading its health. By design, its data and its users never reach bit Fabric.</value>
   </data>
   <data name="MonitoringNoAppAnswered" xml:space="preserve">
     <value>No bit Fabric app answered there</value>
@@ -9979,7 +9979,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Your live app, watched</value>
   </data>
   <data name="CompareKitsMoreWatchedText" xml:space="preserve">
-    <value>Health checks, alerts and a status page that by design never reach your app's data or its users.</value>
+    <value>Health checks and alerts that by design never reach your app's data or its users, and a status page for them.</value>
   </data>
   <data name="CompareHubPageTitle" xml:space="preserve">
     <value>bit Fabric compared with hosted AI builders, agents and starter kits</value>

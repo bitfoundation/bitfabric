@@ -5827,9 +5827,6 @@
   <data name="MonitoringAddYourFirstApp" xml:space="preserve">
     <value>添加您的第一个应用</value>
   </data>
-  <data name="MonitoringAddYourFirstAppHelp" xml:space="preserve">
-    <value>输入其地址，并在您应用自己的登录页面中批准 bit Fabric。bit Fabric 只读取其健康报告。</value>
-  </data>
   <data name="MonitoringAllProjectsFine" xml:space="preserve">
     <value>全部 {0} 个项目都正常。</value>
   </data>
@@ -5919,9 +5916,6 @@
   </data>
   <data name="MonitoringContinueToApproval" xml:space="preserve">
     <value>前往您应用中的批准页面</value>
-  </data>
-  <data name="MonitoringApprovalHelp" xml:space="preserve">
-    <value>您的应用会要求您通过两步验证登录，并批准读取其健康状况。bit Fabric 不会读取任何其他内容。</value>
   </data>
   <data name="MonitoringNoAppAnswered" xml:space="preserve">
     <value>该地址没有 bit Fabric 应用响应</value>

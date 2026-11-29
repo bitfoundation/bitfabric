@@ -5827,9 +5827,6 @@
   <data name="MonitoringAddYourFirstApp" xml:space="preserve">
     <value>अपना पहला ऐप जोड़ें</value>
   </data>
-  <data name="MonitoringAddYourFirstAppHelp" xml:space="preserve">
-    <value>इसका पता लिखें और अपने ऐप के अपने साइन-इन पेज पर bit Fabric को स्वीकृत करें। bit Fabric केवल इसकी हेल्थ रिपोर्ट पढ़ता है।</value>
-  </data>
   <data name="MonitoringAllProjectsFine" xml:space="preserve">
     <value>सभी {0} प्रोजेक्ट ठीक हैं।</value>
   </data>
@@ -5919,9 +5916,6 @@
   </data>
   <data name="MonitoringContinueToApproval" xml:space="preserve">
     <value>अपने ऐप में स्वीकृति के लिए आगे बढ़ें</value>
-  </data>
-  <data name="MonitoringApprovalHelp" xml:space="preserve">
-    <value>आपका ऐप आपसे दो-चरणीय सत्यापन के साथ साइन इन करने और उसकी हेल्थ पढ़ने को स्वीकृत करने के लिए कहता है। bit Fabric और कुछ नहीं पढ़ता।</value>
   </data>
   <data name="MonitoringNoAppAnswered" xml:space="preserve">
     <value>वहाँ किसी bit Fabric ऐप ने जवाब नहीं दिया</value>

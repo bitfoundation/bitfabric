@@ -5903,7 +5903,7 @@
     <value>اولین اپ‌تان را اضافه کنید</value>
   </data>
   <data name="MonitoringAddYourFirstAppHelp" xml:space="preserve">
-    <value>آدرسش را وارد کنید و bit Fabric را در صفحهٔ ورود خود اپ‌تان تأیید کنید. bit Fabric فقط health report آن را می‌خواند.</value>
+    <value>آدرسش را وارد کنید و bit Fabric را در صفحهٔ ورود خود اپ‌تان تأیید کنید. بنا به طراحی، داده‌ها و کاربران اپ شما هرگز به bit Fabric نمی‌رسند.</value>
   </data>
   <data name="MonitoringAllProjectsFine" xml:space="preserve">
     <value>همهٔ {0} پروژه سالم‌اند.</value>
@@ -5996,7 +5996,7 @@
     <value>ادامه برای تأیید در اپ شما</value>
   </data>
   <data name="MonitoringApprovalHelp" xml:space="preserve">
-    <value>اپ شما از شما می‌خواهد با تأیید دومرحله‌ای وارد شوید و خواندن سلامتش را تأیید کنید. bit Fabric هیچ چیز دیگری نمی‌خواند.</value>
+    <value>اپ شما از شما می‌خواهد با تأیید دومرحله‌ای وارد شوید و خواندن سلامتش را تأیید کنید. بنا به طراحی، داده‌ها و کاربرانش هرگز به bit Fabric نمی‌رسند.</value>
   </data>
   <data name="MonitoringNoAppAnswered" xml:space="preserve">
     <value>هیچ اپ bit Fabric آنجا جواب نداد</value>
@@ -9979,7 +9979,7 @@
     <value>اپ منتشرشدهٔ شما، زیر نظر</value>
   </data>
   <data name="CompareKitsMoreWatchedText" xml:space="preserve">
-    <value>بررسی سلامت، هشدارها و یک صفحهٔ وضعیت، که بنا به طراحی هرگز به داده‌ها یا کاربران اپ شما نمی‌رسند.</value>
+    <value>بررسی سلامت و هشدارهایی که بنا به طراحی هرگز به داده‌ها یا کاربران اپ شما نمی‌رسند، و یک صفحهٔ وضعیت برای کاربرانتان.</value>
   </data>
   <data name="CompareHubPageTitle" xml:space="preserve">
     <value>مقایسهٔ bit Fabric با AI builderهای میزبانی‌شده، agentها و starter kitها</value>

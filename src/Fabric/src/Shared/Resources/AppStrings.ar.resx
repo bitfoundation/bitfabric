@@ -5827,9 +5827,6 @@
   <data name="MonitoringAddYourFirstApp" xml:space="preserve">
     <value>أضف تطبيقك الأول</value>
   </data>
-  <data name="MonitoringAddYourFirstAppHelp" xml:space="preserve">
-    <value>اكتب عنوانه ووافق على bit Fabric في صفحة تسجيل الدخول الخاصة بتطبيقك. لا يقرأ bit Fabric سوى تقرير حالته.</value>
-  </data>
   <data name="MonitoringAllProjectsFine" xml:space="preserve">
     <value>جميع المشاريع ({0}) بخير.</value>
   </data>
@@ -5919,9 +5916,6 @@
   </data>
   <data name="MonitoringContinueToApproval" xml:space="preserve">
     <value>المتابعة إلى الموافقة في تطبيقك</value>
-  </data>
-  <data name="MonitoringApprovalHelp" xml:space="preserve">
-    <value>يطلب منك تطبيقك تسجيل الدخول باستخدام التحقق بخطوتين والموافقة على قراءة حالته. لا يقرأ bit Fabric أي شيء آخر.</value>
   </data>
   <data name="MonitoringNoAppAnswered" xml:space="preserve">
     <value>لم يستجب أي تطبيق bit Fabric هناك</value>

@@ -37,7 +37,7 @@ public partial class HomePageSeoTests
         foreach (var (key, value) in EnglishTexts())
         {
             Assert.DoesNotMatchRegex(@"(?i)keeps nothing\b.*\bname|\bnot (its|your project's) name\b|never kept", value, $"{key} says nothing of keeping nothing of a project.");
-            Assert.DoesNotMatchRegex(@"(?i)sees? (the|your) project's name|\blogs\b[^.]*\bnever\b|\bnever\b[^.]*\blogs\b|reads only its health and|only (sees|reads) your app's health", value, $"{key} says nothing of what reaches bit Fabric, nor that logs never do.");
+            Assert.DoesNotMatchRegex(@"(?i)sees? (the|your) project's name|\blogs\b[^.]*\bnever\b|\bnever\b[^.]*\blogs\b|reads only its health|reads nothing else|only (sees|reads) your app's health", value, $"{key} says nothing of what reaches bit Fabric, nor that logs never do.");
         }
 
         await using var server = await StartPrerenderingServer();

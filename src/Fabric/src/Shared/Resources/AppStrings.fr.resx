@@ -5827,9 +5827,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   <data name="MonitoringAddYourFirstApp" xml:space="preserve">
     <value>Ajoutez votre première application</value>
   </data>
-  <data name="MonitoringAddYourFirstAppHelp" xml:space="preserve">
-    <value>Saisissez son adresse et approuvez bit Fabric sur la propre page de connexion de votre application. bit Fabric ne lit que son rapport de santé.</value>
-  </data>
   <data name="MonitoringAllProjectsFine" xml:space="preserve">
     <value>Les {0} projets vont bien.</value>
   </data>
@@ -5919,9 +5916,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   </data>
   <data name="MonitoringContinueToApproval" xml:space="preserve">
     <value>Continuer vers l'approbation de votre application</value>
-  </data>
-  <data name="MonitoringApprovalHelp" xml:space="preserve">
-    <value>Votre application vous demande de vous connecter avec la vérification en deux étapes et d'approuver la lecture de son état de santé. bit Fabric ne lit rien d'autre.</value>
   </data>
   <data name="MonitoringNoAppAnswered" xml:space="preserve">
     <value>Aucune application bit Fabric n'a répondu à cette adresse</value>

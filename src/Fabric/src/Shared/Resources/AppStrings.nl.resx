@@ -5827,9 +5827,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="MonitoringAddYourFirstApp" xml:space="preserve">
     <value>Voeg je eerste app toe</value>
   </data>
-  <data name="MonitoringAddYourFirstAppHelp" xml:space="preserve">
-    <value>Typ het adres en keur bit Fabric goed op de eigen aanmeldpagina van je app. bit Fabric leest alleen het statusrapport.</value>
-  </data>
   <data name="MonitoringAllProjectsFine" xml:space="preserve">
     <value>Alle {0} projecten zijn in orde.</value>
   </data>
@@ -5919,9 +5916,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
   <data name="MonitoringContinueToApproval" xml:space="preserve">
     <value>Verder naar de goedkeuring in je app</value>
-  </data>
-  <data name="MonitoringApprovalHelp" xml:space="preserve">
-    <value>Je app vraagt je om in te loggen met tweestapsverificatie en het lezen van de status goed te keuren. bit Fabric leest verder niets.</value>
   </data>
   <data name="MonitoringNoAppAnswered" xml:space="preserve">
     <value>Daar antwoordde geen bit Fabric-app</value>

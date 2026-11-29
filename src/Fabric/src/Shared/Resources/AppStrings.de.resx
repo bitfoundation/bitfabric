@@ -5827,9 +5827,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="MonitoringAddYourFirstApp" xml:space="preserve">
     <value>Füge deine erste App hinzu</value>
   </data>
-  <data name="MonitoringAddYourFirstAppHelp" xml:space="preserve">
-    <value>Gib die Adresse ein und gib bit Fabric auf der eigenen Anmeldeseite deiner App frei. bit Fabric liest nur ihren Zustandsbericht.</value>
-  </data>
   <data name="MonitoringAllProjectsFine" xml:space="preserve">
     <value>Alle {0} Projekte sind in Ordnung.</value>
   </data>
@@ -5919,9 +5916,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   </data>
   <data name="MonitoringContinueToApproval" xml:space="preserve">
     <value>Weiter zur Freigabe in deiner App</value>
-  </data>
-  <data name="MonitoringApprovalHelp" xml:space="preserve">
-    <value>Deine App bittet dich, dich mit Zwei-Faktor-Authentifizierung anzumelden und das Lesen ihres Zustands freizugeben. bit Fabric liest nichts anderes.</value>
   </data>
   <data name="MonitoringNoAppAnswered" xml:space="preserve">
     <value>Dort hat keine App von bit Fabric geantwortet</value>

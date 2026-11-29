@@ -5827,9 +5827,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="MonitoringAddYourFirstApp" xml:space="preserve">
     <value>Lägg till din första app</value>
   </data>
-  <data name="MonitoringAddYourFirstAppHelp" xml:space="preserve">
-    <value>Skriv in adressen och godkänn bit Fabric på din apps egen inloggningssida. bit Fabric läser bara dess hälsorapport.</value>
-  </data>
   <data name="MonitoringAllProjectsFine" xml:space="preserve">
     <value>Alla {0} projekt fungerar bra.</value>
   </data>
@@ -5919,9 +5916,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   </data>
   <data name="MonitoringContinueToApproval" xml:space="preserve">
     <value>Fortsätt till godkännandet i din app</value>
-  </data>
-  <data name="MonitoringApprovalHelp" xml:space="preserve">
-    <value>Din app ber dig logga in med tvåstegsverifiering och godkänna att dess hälsa läses. bit Fabric läser inget annat.</value>
   </data>
   <data name="MonitoringNoAppAnswered" xml:space="preserve">
     <value>Ingen bit Fabric-app svarade där</value>
