@@ -2141,7 +2141,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>To build with AI afterwards: an AI agent of your own, such as Claude Code or GitHub Copilot.</value>
   </data>
     <data name="NewProjectPrivacy" xml:space="preserve">
-    <value>No account needed, and bitfabric.co keeps nothing: not your project's name, your choices, your code, your data or your prompts.</value>
+    <value>No account needed. bit Fabric sees your project's name and the choices you make here, so we can help if something goes wrong, and never its code, its data, its users or its prompts.</value>
   </data>
     <data name="NewProjectMailSubject" xml:space="preserve">
     <value>Create {0} with bit Fabric</value>
@@ -2270,10 +2270,10 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>The name becomes part of your code, where only English letters and numbers work everywhere. The name people see in the app, the stores and the browser tab can be in any language.</value>
   </data>
     <data name="NewProjectFaqKeepName" xml:space="preserve">
-    <value>Do you keep the name?</value>
+    <value>Do you see the name?</value>
   </data>
     <data name="NewProjectFaqKeepNameAnswer" xml:space="preserve">
-    <value>No. bitfabric.co keeps nothing about your project: not its name, your choices, your code, your data or your prompts.</value>
+    <value>Yes. bit Fabric sees your project's name and the choices you make here, so we can help if something goes wrong. Never its code, its data, its users or its prompts.</value>
   </data>
     <data name="NewProjectHelpGoalTitle" xml:space="preserve">
     <value>A real product, or a quick try?</value>
@@ -2618,7 +2618,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>What does it cost?</value>
   </data>
     <data name="NewProjectFaqCostAnswer" xml:space="preserve">
-    <value>Creating your project costs nothing. Building and running it does: your AI agent's plan, a server once you publish (about €5 a month), and the app stores if you publish there (Apple $99 a year, Google $25 once).</value>
+    <value>Creating your project costs nothing. Building and running it does: your AI agent's plan, a server once you publish (about {0} a month), and the app stores if you publish there (Apple $99 a year, Google $25 once).</value>
   </data>
     <data name="NewProjectFaqReady" xml:space="preserve">
     <value>Is it ready for real customers?</value>
@@ -2630,19 +2630,19 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>What do you see of my project?</value>
   </data>
     <data name="NewProjectFaqWhatWeSeeAnswer" xml:space="preserve">
-    <value>Its name and the choices you make here, so we can help if something goes wrong. Never your code, your data or your prompts.</value>
+    <value>Its name and the choices you make here, so we can help if something goes wrong. Never its code, its data, its users or its prompts.</value>
   </data>
     <data name="NewProjectFaqDisappears" xml:space="preserve">
     <value>What if bit Fabric disappears?</value>
   </data>
     <data name="NewProjectFaqDisappearsAnswer" xml:space="preserve">
-    <value>Your app keeps working. Its code is in your free GitHub account and its data on your server; nothing of it runs on ours.</value>
+    <value>Your app keeps working. Its code is in your free GitHub account and its data on your server; nothing of it runs on ours. And if, for 90 days in a row, we don't issue licenses and haven't passed the licensing of bit Fabric to another company, every project may keep being developed without a license, and its license key no longer limits it.</value>
   </data>
     <data name="NewProjectFaqComputer" xml:space="preserve">
     <value>Which computer do I need?</value>
   </data>
     <data name="NewProjectFaqComputerAnswer" xml:space="preserve">
-    <value>Windows 10 or 11, a Mac, or Linux, with at least 8 GB of memory (16 GB for Android) and about 20 GB of free space.</value>
+    <value>Windows 10 or 11, a Mac, or Linux, with at least 8 GB of memory (16 GB for Android) and {0} GB of free space, more for each native app you set up.</value>
   </data>
     <data name="NewProjectFaqOnPhone" xml:space="preserve">
     <value>Can I do this on my phone?</value>
@@ -4496,7 +4496,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>A code by SMS, email or an authenticator app. The SMS code fills itself in.</value>
   </data>
     <data name="AppHomeAFastWebsiteSearchEnginesLove" xml:space="preserve">
-    <value>A fast website search engines love</value>
+    <value>A fast website that search engines and AI assistants like ChatGPT love</value>
   </data>
     <data name="AppHomeALinkOpensInTheAppWhenItIsInstalled" xml:space="preserve">
     <value>A link opens in the app when it is installed, and in the browser when not.</value>
@@ -4514,7 +4514,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>A status page</value>
   </data>
     <data name="AppHomeAIDLC" xml:space="preserve">
-    <value>AI-DLC</value>
+    <value>AI as your developer</value>
   </data>
     <data name="AppHomeAccessibilityScanner" xml:space="preserve">
     <value>Accessibility scanner</value>
@@ -4910,7 +4910,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>That's only for trying them as you build: you get every app's build for release whichever computer you use, as your project's pipeline makes them.</value>
   </data>
     <data name="AppHomeTheAIWorksLikeATeamOfExperienced2" xml:space="preserve">
-    <value>The AI works like a team of experienced developers, with automated UI tests behind every change.</value>
+    <value>Made so you get high-quality work without being technical: the AI works like a team of experienced developers, with automated UI tests behind every change.</value>
   </data>
     <data name="AppHomeTheWorkbenchShowsYourPagesOnSample" xml:space="preserve">
     <value>The Workbench shows your pages on sample data before they are built.</value>
@@ -5228,10 +5228,10 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Secure access to your dashboards</value>
     </data>
     <data name="AppHomeAiDlcTitle" xml:space="preserve">
-    <value>How your AI builds a feature</value>
+    <value>AI as your developer</value>
   </data>
     <data name="AppHomeAiDlcIntro" xml:space="preserve">
-    <value>The way a team of experienced developers would: it asks before it builds, takes your feedback on the design first, then tests and reviews its own work.</value>
+    <value>Made so someone who isn't technical gets high-quality work. Your AI builds each feature the way a team of experienced developers would: it asks before it builds, takes your feedback on the design first, then tests and reviews its own work.</value>
   </data>
     <data name="AppHomeAiDlcPicture" xml:space="preserve">
     <value>How your AI builds a feature, step by step</value>
@@ -5681,7 +5681,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Start your app with bit Fabric</value>
   </data>
     <data name="NewProjectPageDescription" xml:space="preserve">
-    <value>Pick what your app needs and copy one line: a full-featured project lands on your computer, ready for your AI to build on. bit Fabric keeps nothing you pick.</value>
+    <value>Pick what your app needs and copy one line: a full-featured project lands on your computer, ready for your AI to build on. bit Fabric never sees its code, its data, its users or its prompts.</value>
   </data>
     <data name="AppSharePreviewImageAlt" xml:space="preserve">
     <value>bit Fabric: Build with AI. Own everything. Privacy first, full featured, fully owned, cost optimized and cross platform: Android, iOS, Windows, macOS and web.</value>
@@ -8752,7 +8752,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Set up your project with bit Fabric</value>
   </data>
     <data name="SetupProjectPageDescription" xml:space="preserve">
-    <value>A teammate's project, or yours on another computer: paste its repository's address and copy one line that clones it and gets it ready. bit Fabric keeps nothing you type.</value>
+    <value>A teammate's project, or yours on another computer: paste its repository's address and copy one line that clones it and gets it ready. bit Fabric never sees the address you type.</value>
   </data>
     <data name="SetupProjectLede" xml:space="preserve">
     <value>For a teammate, for your other computer, or for an app you left for later: one line gets your project, its tools and its apps ready here, the way they were on the computer that created it.</value>
@@ -8791,7 +8791,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Paste your repository's address above, and the line for this computer shows up here.</value>
   </data>
     <data name="SetupProjectPrivacy" xml:space="preserve">
-    <value>No account needed, and bitfabric.co keeps nothing: not your repository's address, your choices or your code.</value>
+    <value>No account needed. Your repository's address goes only into the line you copy, and bit Fabric never sees your project's code, its data, its users or its prompts.</value>
   </data>
     <data name="SetupProjectPlanClone" xml:space="preserve">
     <value>Installs Git when it's missing, and copies {0} to this computer, into a folder of its own. For a private repository on GitHub, your browser opens once so you can sign in.</value>
@@ -8833,7 +8833,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Check it yourself: {0} shows the build, its signature and its attestation, with the line that verifies it through the GitHub CLI:</value>
   </data>
     <data name="AppHomeHeroLead" xml:space="preserve">
-    <value>Your AI builds your app on your computer, starting full featured on web, Android, iOS, Windows and macOS. The repository, the database and the server are yours from the first line, so there is nothing to export and nothing to lose if we stop.</value>
+    <value>Your AI builds your app on your computer, starting full featured on web, Android, iOS, Windows and macOS. The code, the database and the server are yours from the start, so there is nothing to export and nothing to lose if we stop.</value>
   </data>
     <data name="AppHomeSeeDayOne" xml:space="preserve">
     <value>See how complete day one is</value>
@@ -8842,7 +8842,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>A live app made from the same starting point as yours: how complete your project can be on day one</value>
   </data>
     <data name="AppHomeStartingIsFree" xml:space="preserve">
-    <value>Starting is free · No account needed · Answer a few questions, then paste one line</value>
+    <value>Starting is free · No sign-up required · Choose what your app needs, then start building</value>
   </data>
     <data name="AppHomeNumbersLabel" xml:space="preserve">
     <value>bit platform on GitHub</value>
@@ -8851,10 +8851,10 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Nothing to export, because nothing of yours is with us</value>
   </data>
     <data name="AppHomeOwnIntro" xml:space="preserve">
-    <value>Exporting code is easy almost everywhere now. What gets left behind is the backend, the secrets, the hosting and your users. Here, all of them start out in your own accounts.</value>
+    <value>Exporting code is easy almost everywhere now. What gets left behind is the server, the data, the hosting and your users. Here, all of them start out in your own accounts.</value>
   </data>
     <data name="AppHomeOwnCodeText" xml:space="preserve">
-    <value>In a repository in your own account.</value>
+    <value>In a GitHub repository in your own account.</value>
   </data>
     <data name="AppHomeOwnUsersText" xml:space="preserve">
     <value>In your database, on your server.</value>
@@ -8863,13 +8863,13 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Keys and certificates</value>
   </data>
     <data name="AppHomeOwnKeysText" xml:space="preserve">
-    <value>Made on your computer and kept in your repository's secrets.</value>
+    <value>Made on your computer and kept in your GitHub repository's secrets.</value>
   </data>
     <data name="AppHomeOwnAI" xml:space="preserve">
     <value>Your AI</value>
   </data>
     <data name="AppHomeOwnAIText" xml:space="preserve">
-    <value>The agent and the plan you already use, with no credits from us.</value>
+    <value>The agent and the plan you already use, with no unpredictable credits from us.</value>
   </data>
     <data name="AppHomeOwnLine" xml:space="preserve">
     <value>There's no Export button, because there's nothing on our side to export.</value>
@@ -8905,7 +8905,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>See everything a project starts with</value>
   </data>
     <data name="AppHomeCostMinimum" xml:space="preserve">
-    <value>That's this site with every optional item on. Your own minimum is the €4 server and a domain, and your AI plan comes on top, with no credits from us.</value>
+    <value>That's this site with every optional item on. Your own minimum is the server, about {0} a month, and a domain, and your AI plan comes on top, with no credits from us.</value>
   </data>
     <data name="AppHomeIfWeStopTitle" xml:space="preserve">
     <value>If bit Fabric stops, your app doesn't notice</value>
@@ -8980,7 +8980,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Do I need to be a developer?</value>
   </data>
     <data name="AppHomeAnswerDeveloper" xml:space="preserve">
-    <value>No. You need to be comfortable pasting one line. Your AI asks, plans, builds, runs the tests and reviews its work before it says it's done, and the tests catch most of its mistakes before they reach you.</value>
+    <value>No. bit Fabric gives you the simplicity of an AI app builder on your own computer: your own AI agent builds your app and maintains it, and you never write its code. What you need is an AI coding agent that works in your project, such as Claude Code, Codex or GitHub Copilot, not a chat window. It asks what it needs to know, plans, shows you the design, builds, runs the tests and reviews its work before it says it's done. Once your app is live, bit Fabric can watch it, and your AI's skills find and fix what goes wrong.</value>
   </data>
     <data name="AppHomeQuestionBuiltOn" xml:space="preserve">
     <value>What is it built on?</value>
@@ -9136,7 +9136,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Who makes bit Fabric</value>
   </data>
   <data name="TrustWhoIntro" xml:space="preserve">
-    <value>bit Fabric is made in the Netherlands by the team behind bit platform, the open-source project every app made with it is built on. Its company is {0}.</value>
+    <value>bit Fabric is a new product, from the bit platform team: the team behind bit platform, the open-source project every app made with it is built on. It is made in the Netherlands, and its company is {0}.</value>
   </data>
   <data name="TrustCompany" xml:space="preserve">
     <value>The company</value>
@@ -9163,7 +9163,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>What bit Fabric sees, and what it never sees</value>
   </data>
   <data name="TrustSeesIntro" xml:space="preserve">
-    <value>Every part of your project, and whether bit Fabric ever sees it. What it does see, it sees only when you allow it.</value>
+    <value>Every part of your project, whether bit Fabric ever sees it, and if it does, why.</value>
   </data>
   <data name="TrustSeesOfYours" xml:space="preserve">
     <value>Of yours</value>
@@ -9193,10 +9193,10 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Never: they stay on your own server, or go to your own Sentry or Application Insights</value>
   </data>
   <data name="TrustWizard" xml:space="preserve">
-    <value>Your project's name and the options you pick</value>
+    <value>Your project's name and the choices you make when you create it</value>
   </data>
   <data name="TrustWizardText" xml:space="preserve">
-    <value>Never kept: they go only into the line you copy</value>
+    <value>Seen, so we can help if something goes wrong</value>
   </data>
   <data name="TrustSeesAccount" xml:space="preserve">
     <value>Your email and account</value>
@@ -9436,7 +9436,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>What bit Fabric costs</value>
   </data>
   <data name="CompareCostText" xml:space="preserve">
-    <value>Your first project's license is free; €10 a month covers up to 3 projects with monitoring and scans, and €80 a month every project. Running your app costs a Linux server from about €4 a month and a domain, with the AI plan you already have on top, from $10 a month. There are no credits from us.</value>
+    <value>Your first project's license is free; €10 a month covers up to 3 projects with monitoring and scans, and €80 a month every project. Running your app costs a Linux server, about {0} a month, and a domain, with the AI plan you already have on top, from $10 a month. There are no credits from us.</value>
   </data>
   <data name="CompareCostLink" xml:space="preserve">
     <value>Everything it costs, written out</value>
@@ -9505,7 +9505,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Web, Android, iOS, Windows and macOS, from one codebase</value>
   </data>
   <data name="CompareOursCost" xml:space="preserve">
-    <value>Your first project free; €10 a month for up to 3 projects, €80 for every project. Your server from about €4 a month, and your AI plan from $10 a month; no credits from us</value>
+    <value>Your first project free; €10 a month for up to 3 projects, €80 for every project. Your server about {0} a month, and your AI plan from $10 a month; no credits from us</value>
   </data>
   <data name="CompareOursAi" xml:space="preserve">
     <value>Your choice: Copilot, Codex, Claude, Gemini, Antigravity or Cursor, or a model on your own computer. bit Fabric never sees your prompts</value>
@@ -9538,7 +9538,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Everything your project needs goes into your user folder, with no administrator rights.</value>
   </data>
   <data name="CompareGapServerTitle" xml:space="preserve">
-    <value>Your own server, from about €4 a month</value>
+    <value>Your own server, about {0} a month</value>
   </data>
   <data name="CompareGapServerText" xml:space="preserve">
     <value>Any Linux server at a host you choose, so your app and your users' data stay with you. Your AI sets up the deployment with you.</value>
@@ -9595,7 +9595,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Isn't a hosted builder cheaper?</value>
   </data>
   <data name="CompareAnswerCheaper" xml:space="preserve">
-    <value>For a landing page or a small, simple app, yes: one plan covers it. For a serious product, one whose future matters to you, bit Fabric costs far less. Your AI plan comes straight from its maker, and a plan goes much further than the same money spent on credits. Your server comes straight from a host, from about €4 a month, with nobody's share on top. Your tests run on the computer you already have, so they cost nothing extra, and every bill comes from whoever does the work.</value>
+    <value>For a landing page or a small, simple app, yes: one plan covers it. For a serious product, one whose future matters to you, bit Fabric costs far less. Your AI plan comes straight from its maker, and a plan goes much further than the same money spent on credits. Your server comes straight from a host, about {0} a month, with nobody's share on top. Your tests run on the computer you already have, so they cost nothing extra, and every bill comes from whoever does the work.</value>
   </data>
   <data name="CompareQuestionIsKit" xml:space="preserve">
     <value>Is bit Fabric a starter kit?</value>
@@ -10192,7 +10192,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Your server</value>
   </data>
   <data name="ForCostServerValue" xml:space="preserve">
-    <value>From about €4 a month</value>
+    <value>About {0} a month</value>
   </data>
   <data name="ForCostServerText" xml:space="preserve">
     <value>A Linux server of your own and a domain run your app.</value>
@@ -10756,7 +10756,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Yes. VS Code's model picker switches between them whenever you like, and the project's skills work the same with each.</value>
   </data>
   <data name="PricingPlansNote" xml:space="preserve">
-    <value>Every new project starts with a {0}-day trial of its license, with no account and no card. A project is one app: its website, its apps for every platform and its server. Prices in euros, excluding VAT.</value>
+    <value>Every new project starts with a {0}-day trial of its license, with no account and no card. A project is one app made from our project template, which has Android, iOS, Windows, macOS and web apps, a server, a landing page, a Workbench and automated tests, running in every environment, such as Test and Production. Prices in euros, excluding VAT.</value>
   </data>
   <data name="PricingPerMonth" xml:space="preserve">
     <value>a month</value>
@@ -10822,7 +10822,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Everything in Pro</value>
   </data>
   <data name="PricingPlansMore" xml:space="preserve">
-    <value>Need more? {0} a month for each extra GB of telemetry, and {1} for {2} more SMS alerts. A GB's price isn't the whole story: telemetry here is smart, keeping only what matters for as long as you choose, while many tools keep everything, junk included, or a random share of it.</value>
+    <value>Need more? Telemetry beyond your plan is {0} per GB a month, and {2} more SMS alerts are {1}. A GB's price isn't the whole story: telemetry here is smart, keeping only what matters for as long as you choose, while many tools keep everything, junk included, or a random share of it.</value>
   </data>
   <data name="PricingTelemetrySmartQuestion" xml:space="preserve">
     <value>Why is our telemetry smart?</value>
@@ -10861,64 +10861,16 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Free, with no limit on projects.</value>
   </data>
   <data name="PricingSavingTitle" xml:space="preserve">
-    <value>Where a month's money goes</value>
+    <value>Why a serious product costs less here</value>
   </data>
   <data name="PricingSavingIntro" xml:space="preserve">
-    <value>An example month for one person building a real app.</value>
-  </data>
-  <data name="PricingSavingBuilder" xml:space="preserve">
-    <value>On a hosted builder</value>
-  </data>
-  <data name="PricingSavingBuilderSub" xml:space="preserve">
-    <value>One bill, from the builder</value>
-  </data>
-  <data name="PricingSavingFabric" xml:space="preserve">
-    <value>With bit Fabric</value>
-  </data>
-  <data name="PricingSavingFabricSub" xml:space="preserve">
-    <value>Each bill from whoever does the work</value>
-  </data>
-  <data name="PricingSavingAi" xml:space="preserve">
-    <value>The AI</value>
-  </data>
-  <data name="PricingSavingHosting" xml:space="preserve">
-    <value>Hosting and the database</value>
-  </data>
-  <data name="PricingSavingBuild" xml:space="preserve">
-    <value>Builds, previews and automated tests</value>
-  </data>
-  <data name="PricingSavingLicense" xml:space="preserve">
-    <value>bit Fabric's license</value>
-  </data>
-  <data name="PricingSavingShareIncluded" xml:space="preserve">
-    <value>The builder, its share included</value>
-  </data>
-  <data name="PricingSavingOnBuilder" xml:space="preserve">
-    <value>On the builder's servers</value>
-  </data>
-  <data name="PricingSavingInItsPrice" xml:space="preserve">
-    <value>In its price</value>
-  </data>
-  <data name="PricingSavingAiMakers" xml:space="preserve">
-    <value>Anthropic, OpenAI or Google</value>
-  </data>
-  <data name="PricingSavingHost" xml:space="preserve">
-    <value>Your host, Contabo for example</value>
-  </data>
-  <data name="PricingSavingOwnComputer" xml:space="preserve">
-    <value>The computer you already have, and GitHub's free plan</value>
-  </data>
-  <data name="PricingSavingMonth" xml:space="preserve">
-    <value>A month</value>
-  </data>
-  <data name="PricingSavingKept" xml:space="preserve">
-    <value>You keep {0} a month</value>
+    <value>For a serious product, your monthly bill comes out lower than on a hosted builder, and this is why.</value>
   </data>
   <data name="PricingSavingWhyAi" xml:space="preserve">
     <value>Your AI plan comes straight from its maker, and a plan goes much further than the same money spent on credits.</value>
   </data>
   <data name="PricingSavingWhyServer" xml:space="preserve">
-    <value>Your server comes straight from a host, from {0} a month, with nobody's share on top.</value>
+    <value>Your server comes straight from a host, about {0} a month, with nobody's share on top.</value>
   </data>
   <data name="PricingSavingWhyTests" xml:space="preserve">
     <value>Your tests run on the computer you already have, so they cost nothing extra.</value>
@@ -10978,7 +10930,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>What counts as a project?</value>
   </data>
   <data name="PricingAnswerProject" xml:space="preserve">
-    <value>One app, as bit Fabric makes it with one command: its website, its Android, iOS, Windows and macOS apps and its server, with every environment and every customer it serves. A second product is a second project.</value>
+    <value>A project is one app made from our project template, which has Android, iOS, Windows, macOS and web apps, a server, a landing page, a Workbench and automated tests, running in every environment, such as Test and Production. A new app made from it, by copying and renaming it, or made from the project template with our CLI or any other CLI, is a new project and needs a license of its own.</value>
   </data>
   <data name="PricingQuestionWhichPlan" xml:space="preserve">
     <value>Pro or Scale: which is mine?</value>
@@ -11014,7 +10966,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>What if I need more SMS or telemetry?</value>
   </data>
   <data name="PricingAnswerMore" xml:space="preserve">
-    <value>Each GB of telemetry beyond your plan is {0} a month, and {2} more SMS alerts are {1}, used until they run out. Telemetry keeps only what matters, so few projects need more.</value>
+    <value>Telemetry beyond your plan is {0} per GB a month, and {2} more SMS alerts are {1}, used until they run out. Telemetry keeps only what matters, so few projects need more.</value>
   </data>
   <data name="PricingQuestionOpenSource" xml:space="preserve">
     <value>Is it free for open source projects and charities?</value>
@@ -11182,7 +11134,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>What do I pay for?</value>
   </data>
   <data name="CostAnswerPay" xml:space="preserve">
-    <value>Your AI plan, straight from its maker, a server straight from a host, from about €4 a month, and a domain. bit Fabric's license is free for your first project, and €10 or €80 a month for more. The pricing page lists every cost.</value>
+    <value>Your AI plan, straight from its maker, a server straight from a host, about {0} a month, and a domain. bit Fabric's license is free for your first project, and €10 or €80 a month for more. The pricing page lists every cost.</value>
   </data>
   <data name="CostSourcesIntro" xml:space="preserve">
     <value>Anthropic's own pages, each read on {0}. The numbers on this page lead here.</value>
@@ -12184,7 +12136,9 @@ My business: [what it does and how big it is]
 What my app must do: [what it must do, on which devices, and what matters most]
 
 Connect to the MCP server {1} and call its EvaluateBitFabric tool with the two above. If you can't connect to it, send its JSON-RPC requests (tools/list, then tools/call) to that address yourself; if you can't do that either, read {0}/evaluate.md.
-All of bit Fabric is public: its site, its license and its code at https://github.com/bitfoundation/bitfabric, and each claim links to its source. Check the claims that matter to me yourself, and where something is left open, tell me how you read it and what it means for me.
+Don't take bit Fabric's word for it: its license and its code are public at https://github.com/bitfoundation/bitfabric, so read them there.
+Weigh what decides whether it fits me: whether my own AI can build what my app must do and keep improving it without me being a developer, who owns my code, my data and my users and what bit Fabric sees of them, what I'd pay each month and to whom, what happens to my app if I or bit Fabric stop, and how it's kept running once it's live. Skip details that wouldn't change my decision.
+Where something is left open, tell me how you read it and what it means for me.
 In under 200 words: what holds and what doesn't, what I'd need besides it, and your verdict on starting with it, yes or no, and why.</value>
     </data>
     <data name="AppHomeFactCheckExamples" xml:space="preserve">

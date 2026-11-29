@@ -20,7 +20,7 @@ public partial class HomePageSeoTests
     private static readonly string[] MadeUp = ["PLACEHOLDER", "aggregateRating", "review", "offers", "price", "iso6523Code"];
 
     [TestMethod]
-    public async Task ThePricingPage_Should_ShowThePlans_AnExampleMonth_AndWhatYouPayOthers()
+    public async Task ThePricingPage_Should_ShowThePlans_WhyItCostsLess_AndWhatYouPayOthers()
     {
         await using var server = await StartPrerenderingServer();
         CultureInfo.CurrentUICulture = CultureInfo.CurrentCulture = new("en-US");
@@ -92,7 +92,7 @@ public partial class HomePageSeoTests
         var localizer = server.WebApp.Services.GetRequiredService<IStringLocalizer<AppStrings>>();
 
         Assert.StartsWith($"# {AppStrings.PricingTitle}\n", markdown, "It opens with the page's h1.");
-        foreach (var text in PricingFacts(localizer).Append(AppStrings.AppHomeCostMinimum))
+        foreach (var text in PricingFacts(localizer).Append(string.Format(AppStrings.AppHomeCostMinimum, AppPricing.Server)))
         {
             Assert.Contains(text, markdown, $"The Markdown says \"{text}\".");
             Assert.Contains(text, html, $"The page says \"{text}\" too.");
@@ -136,11 +136,15 @@ public partial class HomePageSeoTests
             FabricSite.LegalName, FabricSite.Address, FabricSite.KvkNumber, FabricSite.VatNumber, FabricSite.Email,
             AppHomeNumbers.GitHubStars, AppHomeNumbers.Contributors, AppHomeNumbers.Downloads, AppHomeNumbers.ImprovementsAMonth,
             AppStrings.TrustWhereCloudflare, AppStrings.AppHomeIfWeStopTitle, AppStrings.AppHomeStopsHealth,
-            AppStrings.NewProjectSafeSigned, "gh attestation verify <bit.dll> --repo bitfoundation/bitfabric"
+            AppStrings.NewProjectSafeSigned, "gh attestation verify <bit.dll> --repo bitfoundation/bitfabric",
+            // A new product from the bit platform team, said plainly (bitfabric-internal/specs/product.md, Decisions, 2026-11-29)
+            "bit Fabric is a new product, from the bit platform team", string.Format(AppStrings.TrustWhoIntro, FabricSite.LegalName)
         })
         {
             Assert.Contains(fact, text, $"The page says \"{fact}\".");
         }
+        var who = html[html.IndexOf("id=\"ah-who\"", StringComparison.Ordinal)..html.IndexOf("id=\"ah-what-we-see\"", StringComparison.Ordinal)];
+        Assert.Contains($"href=\"{AppHomeNumbers.GitHubUrl}\"", who[..who.IndexOf("</header>", StringComparison.Ordinal)], "Right under it, the way to the bit platform team's repository.");
         Assert.Contains($"href=\"mailto:{FabricSite.Email}\"", html, "A security problem is reported to the site's contact.");
         Assert.Contains($"href=\"{origin}/.well-known/security.txt\"", html, "The page links security.txt, which names the same contact.");
         Assert.Contains($"href=\"/en-US{PageUrls.Terms}\"", html, "The page leads to the privacy notice and terms.");
@@ -162,15 +166,17 @@ public partial class HomePageSeoTests
     }
 
     /// <summary>
-    /// The trust page's table, row by row: what bit Fabric never sees, what the wizard keeps (nothing), and what it sees
-    /// only with permission. The lists below are bitfabric-internal/specs/product.md's Trust and privacy as written there;
-    /// change them together. Each row has the words of its line.
+    /// The trust page's table, row by row: what bit Fabric never sees, then what it sees: a project's name and the wizard's
+    /// choices, to help if something goes wrong (bitfabric-internal/specs/product.md, Decisions, 2026-11-29), and the rest only
+    /// with permission. The lists below are bitfabric-internal/specs/product.md's Trust and privacy as written there; change
+    /// them together. Each row has the words of its line.
     /// </summary>
     [TestMethod]
     public async Task TheTrustPagesTable_Should_ListWhatBitFabricSeesAndNeverSees()
     {
         (string Spec, string[] Words)[] sees =
         [
+            ("A project's name and the choices made in the wizard, to help if something goes wrong.", ["name", "choices", "Seen", "help if something goes wrong"]),
             ("The email and account, if they create one.", ["email", "account", "Only if you create one"]),
             ("If they connect monitoring, the health endpoint's answer: the status and response time of each dependency, not the data behind it. Never its error texts: they stay in the app.",
                 ["health", "Only if you connect monitoring", "status and response time", "never the data behind it or its error texts"]),
@@ -184,8 +190,7 @@ public partial class HomePageSeoTests
             ("prompts and conversations with the AI", ["prompts", "conversations"]),
             ("database rows, files and end users' data", ["database", "files", "users' data"]),
             ("the project's keys and secrets", ["keys and secrets"]),
-            ("the app's logs and errors", ["logs and errors", "Sentry or Application Insights"]),
-            ("**What the wizard keeps: nothing**", ["name and the options", "Never kept"])
+            ("the app's logs and errors", ["logs and errors", "Sentry or Application Insights"])
         ];
 
         await using var server = await StartPrerenderingServer();
@@ -197,8 +202,8 @@ public partial class HomePageSeoTests
 
         var neverRows = RowsOf("tr-never");
         var onlyRows = RowsOf("tr-only");
-        Assert.HasCount(never.Length, neverRows, "A row for each thing bit Fabric never sees or keeps.");
-        Assert.HasCount(sees.Length, onlyRows, "A row for each thing bit Fabric sees, and only with permission.");
+        Assert.HasCount(never.Length, neverRows, "A row for each thing bit Fabric never sees.");
+        Assert.HasCount(sees.Length, onlyRows, "A row for each thing bit Fabric sees, and why.");
 
         foreach (var ((line, words), row) in never.Zip(neverRows).Concat(sees.Zip(onlyRows)))
         {
@@ -326,9 +331,7 @@ public partial class HomePageSeoTests
             AppStrings.PricingLicenseSkillsLink,
             AppStrings.PricingLicenseNote,
             .. AppPricing.Examples(localizer).SelectMany(tile => new[] { tile.Title, tile.Text, tile.Value! }),
-            .. AppPricing.Saving(localizer).SelectMany(line => new[] { line.Label, line.FabricAmount, line.FabricPaidTo }),
-            AppPricing.Euros(AppPricing.ExampleBuilderTotal),
-            AppPricing.Euros(AppPricing.ExampleFabricTotal),
+            AppStrings.PricingSavingIntro,
             .. AppPricing.SavingWhy(localizer),
             AppStrings.PricingSavingHonest,
             .. AppPricing.Always(localizer).SelectMany(tile => new[] { tile.Title, tile.Text }),

@@ -34,11 +34,13 @@
         <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary" Class="ah-hero-lead">@Localizer[nameof(AppStrings.TrustLead)]</BitText>
     </section>
 
-    @* 1. The company, as FabricSite holds it, and the team behind bit platform with the home page's numbers *@
+    @* 1. A new product from the bit platform team, said plainly with the way to that team's repository, then the company, as
+       FabricSite holds it, and the team with the home page's numbers *@
     <section class="ah-band" id="ah-who" aria-labelledby="ah-who-title">
         <header class="ah-band-head">
             <AppHomeBandTitle Anchor="who" Element="@sectionHeading" Text="@Localizer[nameof(AppStrings.TrustWhoTitle)]" />
             <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.TrustWhoIntro), FabricSite.LegalName]</BitText>
+            <BitLink Href="@AppHomeNumbers.GitHubUrl" Target="_blank" IconName="@BitIconName.OpenInNewWindow">@Localizer[nameof(AppStrings.AppHomeNumbersLabel)]</BitLink>
         </header>
         <AppHomeCompany HeadingElement="@cardHeading" />
     </section>

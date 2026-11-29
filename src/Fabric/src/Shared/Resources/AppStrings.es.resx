@@ -2120,7 +2120,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Para crear con IA después: tu propio agente de IA, como Claude Code o GitHub Copilot.</value>
   </data>
     <data name="NewProjectPrivacy" xml:space="preserve">
-    <value>No necesitas una cuenta, y bitfabric.co no guarda nada: ni el nombre de tu proyecto, ni tus opciones, ni tu código, tus datos o tus instrucciones.</value>
+    <value>No necesitas cuenta. bit Fabric ve el nombre de tu proyecto y las opciones que eliges aquí, para que podamos ayudarte si algo sale mal, y nunca su código, sus datos, sus usuarios ni sus prompts.</value>
   </data>
     <data name="NewProjectMailSubject" xml:space="preserve">
     <value>Crea {0} con bit Fabric</value>
@@ -2249,10 +2249,10 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>El nombre pasa a formar parte de tu código, donde las letras inglesas y los números funcionan en todas partes. El nombre que la gente ve en la aplicación, las tiendas y la pestaña del navegador puede estar en cualquier idioma.</value>
   </data>
     <data name="NewProjectFaqKeepName" xml:space="preserve">
-    <value>¿Guardáis el nombre?</value>
+    <value>¿Veis el nombre?</value>
   </data>
     <data name="NewProjectFaqKeepNameAnswer" xml:space="preserve">
-    <value>No. bitfabric.co no guarda nada de tu proyecto: ni su nombre, ni tus opciones, ni tu código, tus datos o tus instrucciones.</value>
+    <value>Sí. bit Fabric ve el nombre de tu proyecto y las opciones que eliges aquí, para que podamos ayudarte si algo sale mal. Nunca su código, sus datos, sus usuarios ni sus prompts.</value>
   </data>
     <data name="NewProjectHelpGoalTitle" xml:space="preserve">
     <value>¿Un producto real o una prueba rápida?</value>
@@ -2597,7 +2597,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>¿Cuánto cuesta?</value>
   </data>
     <data name="NewProjectFaqCostAnswer" xml:space="preserve">
-    <value>Crear tu proyecto no cuesta nada. Crear y ejecutarlo sí: el plan de tu agente de IA, un servidor cuando publiques (unos 5 € al mes) y las tiendas de aplicaciones si publicas allí (Apple, 99 $ al año; Google, 25 $ una sola vez).</value>
+    <value>Crear tu proyecto no cuesta nada. Crear y ejecutarlo sí: el plan de tu agente de IA, un servidor cuando publiques (unos {0} al mes) y las tiendas de aplicaciones si publicas allí (Apple, 99 $ al año; Google, 25 $ una sola vez).</value>
   </data>
     <data name="NewProjectFaqReady" xml:space="preserve">
     <value>¿Está listo para clientes reales?</value>
@@ -2609,19 +2609,19 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>¿Qué ves de mi proyecto?</value>
   </data>
     <data name="NewProjectFaqWhatWeSeeAnswer" xml:space="preserve">
-    <value>Su nombre y las decisiones que tomas aquí, para que podamos ayudarte si algo sale mal. Nunca tu código, tus datos ni tus indicaciones.</value>
+    <value>Su nombre y las decisiones que tomas aquí, para que podamos ayudarte si algo sale mal. Nunca su código, sus datos, sus usuarios ni sus prompts.</value>
   </data>
     <data name="NewProjectFaqDisappears" xml:space="preserve">
     <value>¿Qué pasa si bit Fabric desaparece?</value>
   </data>
     <data name="NewProjectFaqDisappearsAnswer" xml:space="preserve">
-    <value>Tu aplicación sigue funcionando. Su código está en tu repositorio y sus datos, en tu servidor; nada de ella se ejecuta en los nuestros.</value>
+    <value>Tu aplicación sigue funcionando. Su código está en tu repositorio y sus datos, en tu servidor; nada de ella se ejecuta en los nuestros. Y si durante 90 días seguidos no emitimos licencias ni hemos pasado la concesión de licencias de bit Fabric a otra empresa, cualquier proyecto puede seguir desarrollándose sin licencia, y su clave de licencia deja de limitarlo.</value>
   </data>
     <data name="NewProjectFaqComputer" xml:space="preserve">
     <value>¿Qué ordenador necesito?</value>
   </data>
     <data name="NewProjectFaqComputerAnswer" xml:space="preserve">
-    <value>Windows 10 u 11, un Mac o Linux, con al menos 8 GB de memoria (16 GB para Android) y unos 20 GB de espacio libre.</value>
+    <value>Windows 10 u 11, un Mac o Linux, con al menos 8 GB de memoria (16 GB para Android) y {0} GB de espacio libre, más por cada aplicación nativa que prepares.</value>
   </data>
     <data name="NewProjectFaqOnPhone" xml:space="preserve">
     <value>¿Puedo hacer esto desde mi teléfono?</value>
@@ -4475,7 +4475,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Un código por SMS, correo electrónico o una aplicación de autenticación. El código SMS se rellena automáticamente.</value>
   </data>
     <data name="AppHomeAFastWebsiteSearchEnginesLove" xml:space="preserve">
-    <value>Un sitio web rápido que encanta a los motores de búsqueda</value>
+    <value>Un sitio web rápido que encanta a los motores de búsqueda y a asistentes de IA como ChatGPT</value>
   </data>
     <data name="AppHomeALinkOpensInTheAppWhenItIsInstalled" xml:space="preserve">
     <value>Un enlace abre la aplicación cuando está instalada y el navegador cuando no lo está.</value>
@@ -4493,7 +4493,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Una página de estado</value>
   </data>
     <data name="AppHomeAIDLC" xml:space="preserve">
-    <value>AI-DLC</value>
+    <value>La IA como tu desarrollador</value>
   </data>
     <data name="AppHomeAccessibilityScanner" xml:space="preserve">
     <value>Escáner de accesibilidad</value>
@@ -4871,7 +4871,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Eso solo sirve para probarlas mientras desarrollas: obtienes la compilación de cada aplicación para su lanzamiento, independientemente del ordenador que uses, porque la canalización de tu proyecto se encarga de crearlas.</value>
   </data>
     <data name="AppHomeTheAIWorksLikeATeamOfExperienced2" xml:space="preserve">
-    <value>La IA trabaja como un equipo de desarrolladores experimentados, con pruebas automatizadas de la interfaz detrás de cada cambio.</value>
+    <value>Pensado para que obtengas un trabajo de calidad sin ser técnico: la IA trabaja como un equipo de desarrolladores con experiencia, con pruebas de UI automatizadas detrás de cada cambio.</value>
   </data>
     <data name="AppHomeTheWorkbenchShowsYourPagesOnSample" xml:space="preserve">
     <value>Workbench muestra tus páginas con datos de ejemplo antes de que se construyan.</value>
@@ -5189,10 +5189,10 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Acceso seguro a tus paneles</value>
     </data>
     <data name="AppHomeAiDlcTitle" xml:space="preserve">
-    <value>Cómo tu IA crea una función</value>
+    <value>La IA como tu desarrollador</value>
   </data>
     <data name="AppHomeAiDlcIntro" xml:space="preserve">
-    <value>Como lo haría un equipo de desarrolladores experimentados: pregunta antes de construir, primero recoge tus comentarios sobre el diseño y después prueba y revisa su propio trabajo.</value>
+    <value>Pensado para que quien no es técnico obtenga un trabajo de calidad. Tu IA construye cada función como lo haría un equipo de desarrolladores con experiencia: pregunta antes de construir, recoge primero tu opinión sobre el diseño y luego prueba y revisa su propio trabajo.</value>
   </data>
     <data name="AppHomeAiDlcPicture" xml:space="preserve">
     <value>Cómo tu IA crea una función, paso a paso</value>
@@ -5630,7 +5630,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Empieza tu aplicación con bit Fabric</value>
   </data>
     <data name="NewProjectPageDescription" xml:space="preserve">
-    <value>Elige lo que necesita tu aplicación y copia una línea: un proyecto con todas las funciones llega a tu ordenador, listo para que tu IA construya sobre él. bit Fabric no guarda nada de lo que eliges.</value>
+    <value>Elige lo que necesita tu aplicación y copia una línea: un proyecto con todas las funciones llega a tu ordenador, listo para que tu IA construya sobre él. bit Fabric nunca ve su código, sus datos, sus usuarios ni sus prompts.</value>
   </data>
     <data name="AppSharePreviewImageAlt" xml:space="preserve">
     <value>bit Fabric: Construye con IA. Sé dueño de todo. Privacidad ante todo, con todas las funciones, totalmente tuyo, costes optimizados y multiplataforma: Android, iOS, Windows, macOS y web.</value>
@@ -7412,7 +7412,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Prepara tu proyecto con bit Fabric</value>
   </data>
     <data name="SetupProjectPageDescription" xml:space="preserve">
-    <value>El proyecto de alguien de tu equipo, o el tuyo en otro ordenador: pega la dirección de su repositorio y copia una línea que lo clona y lo deja listo. bit Fabric no guarda nada de lo que escribes.</value>
+    <value>El proyecto de alguien de tu equipo, o el tuyo en otro ordenador: pega la dirección de su repositorio y copia una línea que lo clona y lo deja listo. bit Fabric nunca ve la dirección que escribes.</value>
   </data>
     <data name="SetupProjectLede" xml:space="preserve">
     <value>Para alguien de tu equipo, para tu otro ordenador o para una aplicación que dejaste para más tarde: una línea deja aquí listos tu proyecto, sus herramientas y sus aplicaciones, tal como estaban en el ordenador que lo creó.</value>
@@ -7451,7 +7451,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Pega arriba la dirección de tu repositorio y aquí aparecerá la línea para este ordenador.</value>
   </data>
     <data name="SetupProjectPrivacy" xml:space="preserve">
-    <value>No necesitas una cuenta, y bitfabric.co no guarda nada: ni la dirección de tu repositorio, ni tus opciones, ni tu código.</value>
+    <value>No necesitas cuenta. La dirección de tu repositorio va solo en la línea que copias, y bit Fabric nunca ve el código de tu proyecto, sus datos, sus usuarios ni sus prompts.</value>
   </data>
     <data name="SetupProjectPlanClone" xml:space="preserve">
     <value>Instala Git si falta y copia {0} a este ordenador, en una carpeta propia. Para un repositorio privado en GitHub, el navegador se abre una vez para que puedas iniciar sesión.</value>
@@ -7493,7 +7493,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Compruébalo tú mismo: {0} muestra la compilación, su firma y su atestación, con la línea que la verifica mediante la CLI de GitHub:</value>
   </data>
     <data name="AppHomeHeroLead" xml:space="preserve">
-    <value>Tu IA construye tu app en tu ordenador, completa desde el primer día en web, Android, iOS, Windows y macOS. El repositorio, la base de datos y el servidor son tuyos desde la primera línea, así que no hay nada que exportar ni nada que perder si dejamos de existir.</value>
+    <value>Tu IA construye tu app en tu ordenador, completa desde el primer día en web, Android, iOS, Windows y macOS. El código, la base de datos y el servidor son tuyos desde el principio, así que no hay nada que exportar ni nada que perder si dejamos de existir.</value>
   </data>
     <data name="AppHomeSeeDayOne" xml:space="preserve">
     <value>Mira lo completo que es el primer día</value>
@@ -7502,7 +7502,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Una app real hecha desde el mismo punto de partida que la tuya: así de completo puede ser tu proyecto el primer día</value>
   </data>
     <data name="AppHomeStartingIsFree" xml:space="preserve">
-    <value>Empezar es gratis · Sin cuenta · Responde a unas preguntas y pega una línea</value>
+    <value>Empezar es gratis · Sin registro · Elige lo que necesita tu app y empieza a construir</value>
   </data>
     <data name="AppHomeNumbersLabel" xml:space="preserve">
     <value>bit platform en GitHub</value>
@@ -7511,10 +7511,10 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Nada que exportar, porque nada tuyo está con nosotros</value>
   </data>
     <data name="AppHomeOwnIntro" xml:space="preserve">
-    <value>Exportar el código es fácil casi en todas partes. Lo que se queda atrás es el backend, los secretos, el hosting y tus usuarios. Aquí, todo eso empieza en tus propias cuentas.</value>
+    <value>Exportar el código es fácil casi en todas partes. Lo que se queda atrás es el servidor, los datos, el hosting y tus usuarios. Aquí, todo eso empieza en tus propias cuentas.</value>
   </data>
     <data name="AppHomeOwnCodeText" xml:space="preserve">
-    <value>En un repositorio de tu propia cuenta.</value>
+    <value>En un repositorio de GitHub de tu propia cuenta.</value>
   </data>
     <data name="AppHomeOwnUsersText" xml:space="preserve">
     <value>En tu base de datos, en tu servidor.</value>
@@ -7523,13 +7523,13 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Claves y certificados</value>
   </data>
     <data name="AppHomeOwnKeysText" xml:space="preserve">
-    <value>Creadas en tu ordenador y guardadas en los secretos de tu repositorio.</value>
+    <value>Creadas en tu ordenador y guardadas en los secretos de tu repositorio de GitHub.</value>
   </data>
     <data name="AppHomeOwnAI" xml:space="preserve">
     <value>Tu IA</value>
   </data>
     <data name="AppHomeOwnAIText" xml:space="preserve">
-    <value>El agente y el plan que ya usas, sin créditos nuestros.</value>
+    <value>El agente y el plan que ya usas, sin créditos impredecibles nuestros.</value>
   </data>
     <data name="AppHomeOwnLine" xml:space="preserve">
     <value>No hay botón de Exportar, porque de nuestro lado no hay nada que exportar.</value>
@@ -7565,7 +7565,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Mira todo con lo que empieza un proyecto</value>
   </data>
     <data name="AppHomeCostMinimum" xml:space="preserve">
-    <value>Eso es este sitio con todos los elementos opcionales activados. Tu mínimo es el servidor de €4 y un dominio, y tu plan de IA va aparte, sin créditos nuestros.</value>
+    <value>Eso es este sitio con todos los elementos opcionales activados. Tu mínimo es el servidor, unos {0} al mes, y un dominio, y tu plan de IA va aparte, sin créditos nuestros.</value>
   </data>
     <data name="AppHomeIfWeStopTitle" xml:space="preserve">
     <value>Si bit Fabric desaparece, tu app ni se entera</value>
@@ -7640,7 +7640,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>¿Necesito ser desarrollador?</value>
   </data>
     <data name="AppHomeAnswerDeveloper" xml:space="preserve">
-    <value>No. Basta con que sepas pegar una línea. Tu IA pregunta, planifica, construye, ejecuta las pruebas y revisa su trabajo antes de decir que ha terminado, y las pruebas detectan la mayoría de sus errores antes de que te lleguen.</value>
+    <value>No. bit Fabric te da la sencillez de un creador de aplicaciones con IA en tu propio ordenador: tu propio agente de IA construye tu aplicación y la mantiene, y tú nunca escribes su código. Lo que necesitas es un agente de programación con IA que trabaje en tu proyecto, como Claude Code, Codex o GitHub Copilot, no una ventana de chat. Pregunta lo que necesita saber, planifica, te muestra el diseño, construye, ejecuta las pruebas y revisa su trabajo antes de decir que ha terminado. Cuando tu aplicación está en marcha, bit Fabric puede vigilarla, y las skills de tu IA encuentran y corrigen lo que falla.</value>
   </data>
     <data name="AppHomeQuestionBuiltOn" xml:space="preserve">
     <value>¿Sobre qué está construido?</value>

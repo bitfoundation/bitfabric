@@ -50,7 +50,7 @@ public static class CompareShared
         CompareTopic.Where => F(l[nameof(AppStrings.CompareOursWhere)]),
         CompareTopic.StopPaying => F(l[nameof(AppStrings.CompareOursStopPaying)]),
         CompareTopic.Platforms => F(l[nameof(AppStrings.CompareOursPlatforms)]),
-        CompareTopic.Cost => F(l[nameof(AppStrings.CompareOursCost)], "AG-5"),
+        CompareTopic.Cost => F(l[nameof(AppStrings.CompareOursCost), AppPricing.Server], "AG-5"),
         CompareTopic.Ai => F(l[nameof(AppStrings.CompareOursAi)]),
         CompareTopic.GoingLive => F(l[nameof(AppStrings.CompareOursGoingLive)]),
         CompareTopic.Security => F(l[nameof(AppStrings.CompareOursSecurity)]),
@@ -68,7 +68,7 @@ public static class CompareShared
     [
         new(BitIconName.BrowserTab, l[nameof(AppStrings.CompareGapPreviewTitle)], l[nameof(AppStrings.CompareGapPreviewText)]),
         new(BitIconName.Download, l[nameof(AppStrings.CompareGapInstallTitle)], l[nameof(AppStrings.CompareGapInstallText)]),
-        new(BitIconName.Server, l[nameof(AppStrings.CompareGapServerTitle)], l[nameof(AppStrings.CompareGapServerText)])
+        new(BitIconName.Server, l[nameof(AppStrings.CompareGapServerTitle), AppPricing.Server], l[nameof(AppStrings.CompareGapServerText)])
     ];
 
     public static AppHomeTile StackGap(IStringLocalizer<AppStrings> l)
@@ -97,7 +97,7 @@ public static class CompareShared
     /// cost band's (AG-5 is the AI plan's, already on the page).
     /// </summary>
     public static CompareQuestion Cheaper(IStringLocalizer<AppStrings> l)
-        => new(l[nameof(AppStrings.CompareQuestionCheaper)], l[nameof(AppStrings.CompareAnswerCheaper)], []);
+        => new(l[nameof(AppStrings.CompareQuestionCheaper)], l[nameof(AppStrings.CompareAnswerCheaper), AppPricing.Server], []);
 
     /// <summary>The questions of a page about a hosted builder: moving from it, which costs less, hosting, which AI and whether bit Fabric is free.</summary>
     public static CompareQuestion[] HostedQuestions(IStringLocalizer<AppStrings> l, string moveQuestion, string moveAnswer) =>

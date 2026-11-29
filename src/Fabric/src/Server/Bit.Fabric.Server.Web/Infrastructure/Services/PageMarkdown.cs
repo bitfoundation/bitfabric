@@ -227,6 +227,16 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
                 span.Before(document.CreateTextNode(" "));
         }
 
+        // So do a price, a name or a small label right before other words, like the cost calculator's "€5" before its server's
+        // spec, or an item's name before "Optional": without the space they ran together as "€52GB RAM".
+        foreach (var inline in content.QuerySelectorAll("bdi, strong, small").ToArray())
+        {
+            if (inline.NextElementSibling is { LocalName: "span" or "bdi" or "strong" or "small" } next && inline.NextSibling == next
+                && inline.TextContent is { Length: > 0 } words && char.IsWhiteSpace(words[^1]) is false
+                && next.TextContent is { Length: > 0 } after && char.IsWhiteSpace(after[0]) is false)
+                inline.After(document.CreateTextNode(" "));
+        }
+
         var markdown = converter.Convert(content.InnerHtml);
 
         var front = new StringBuilder("---\n");

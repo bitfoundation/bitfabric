@@ -2120,7 +2120,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>För att bygga med AI senare: en egen AI-agent, till exempel Claude Code eller GitHub Copilot.</value>
   </data>
     <data name="NewProjectPrivacy" xml:space="preserve">
-    <value>Inget konto behövs, och bitfabric.co sparar ingenting: varken projektets namn, dina val, din kod, dina data eller dina prompter.</value>
+    <value>Inget konto behövs. bit Fabric ser ditt projekts namn och de val du gör här, så att vi kan hjälpa till om något går fel, och aldrig dess kod, data, användare eller prompter.</value>
   </data>
     <data name="NewProjectMailSubject" xml:space="preserve">
     <value>Skapa {0} med bit Fabric</value>
@@ -2249,10 +2249,10 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Namnet blir en del av koden, där endast engelska bokstäver och siffror fungerar överallt. Namnet som människor ser i appen, butikerna och webbläsarfliken kan vara på vilket språk som helst.</value>
   </data>
     <data name="NewProjectFaqKeepName" xml:space="preserve">
-    <value>Sparar ni namnet?</value>
+    <value>Ser ni namnet?</value>
   </data>
     <data name="NewProjectFaqKeepNameAnswer" xml:space="preserve">
-    <value>Nej. bitfabric.co sparar ingenting om ditt projekt: varken namnet, dina val, din kod, dina data eller dina prompter.</value>
+    <value>Ja. bit Fabric ser ditt projekts namn och de val du gör här, så att vi kan hjälpa till om något går fel. Aldrig dess kod, data, användare eller prompter.</value>
   </data>
     <data name="NewProjectHelpGoalTitle" xml:space="preserve">
     <value>En riktig produkt eller ett snabbt test?</value>
@@ -2597,7 +2597,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Vad kostar det?</value>
   </data>
     <data name="NewProjectFaqCostAnswer" xml:space="preserve">
-    <value>Att skapa projektet kostar ingenting. Att bygga och köra det gör det: din AI-agents plan, en server när du publicerar (cirka 5 euro i månaden) och appbutikerna om du publicerar där (Apple 99 dollar per år, Google 25 dollar en gång).</value>
+    <value>Att skapa projektet kostar ingenting. Att bygga och köra det gör det: din AI-agents plan, en server när du publicerar (cirka {0} i månaden) och appbutikerna om du publicerar där (Apple 99 dollar per år, Google 25 dollar en gång).</value>
   </data>
     <data name="NewProjectFaqReady" xml:space="preserve">
     <value>Är den redo för riktiga kunder?</value>
@@ -2609,19 +2609,19 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Vad ser ni av mitt projekt?</value>
   </data>
     <data name="NewProjectFaqWhatWeSeeAnswer" xml:space="preserve">
-    <value>Dess namn och de val du gör här, så att vi kan hjälpa till om något går fel. Aldrig din kod, dina data eller dina prompter.</value>
+    <value>Dess namn och de val du gör här, så att vi kan hjälpa till om något går fel. Aldrig dess kod, data, användare eller prompter.</value>
   </data>
     <data name="NewProjectFaqDisappears" xml:space="preserve">
     <value>Vad händer om bit Fabric försvinner?</value>
   </data>
     <data name="NewProjectFaqDisappearsAnswer" xml:space="preserve">
-    <value>Din app fortsätter att fungera. Koden finns i ditt kodförråd och dina data på din server; inget av detta körs på våra servrar.</value>
+    <value>Din app fortsätter att fungera. Koden finns i ditt kodförråd och dina data på din server; inget av detta körs på våra servrar. Och om vi under 90 dagar i rad inte utfärdar några licenser och inte har lämnat över licensieringen av bit Fabric till ett annat företag, får varje projekt fortsätta att utvecklas utan licens, och dess licensnyckel begränsar det inte längre.</value>
   </data>
     <data name="NewProjectFaqComputer" xml:space="preserve">
     <value>Vilken dator behöver jag?</value>
   </data>
     <data name="NewProjectFaqComputerAnswer" xml:space="preserve">
-    <value>Windows 10 eller 11, en Mac eller Linux, med minst 8 GB minne (16 GB för Android) och cirka 20 GB ledigt utrymme.</value>
+    <value>Windows 10 eller 11, en Mac eller Linux, med minst 8 GB minne (16 GB för Android) och {0} GB ledigt utrymme, mer för varje inbyggd app du sätter upp.</value>
   </data>
     <data name="NewProjectFaqOnPhone" xml:space="preserve">
     <value>Kan jag göra det här på min telefon?</value>
@@ -4475,7 +4475,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>En kod via SMS, e-post eller en autentiseringsapp. SMS-koden fylls i automatiskt.</value>
   </data>
     <data name="AppHomeAFastWebsiteSearchEnginesLove" xml:space="preserve">
-    <value>En snabb webbplats som sökmotorerna älskar</value>
+    <value>En snabb webbplats som sökmotorer och AI-assistenter som ChatGPT älskar</value>
   </data>
     <data name="AppHomeALinkOpensInTheAppWhenItIsInstalled" xml:space="preserve">
     <value>En länk öppnar appen när den är installerad och webbläsaren när den inte är det.</value>
@@ -4493,7 +4493,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>En statussida</value>
   </data>
     <data name="AppHomeAIDLC" xml:space="preserve">
-    <value>AI-DLC</value>
+    <value>AI som din utvecklare</value>
   </data>
     <data name="AppHomeAccessibilityScanner" xml:space="preserve">
     <value>Tillgänglighetsskanner</value>
@@ -4871,7 +4871,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Det gäller bara när du provar dem medan du bygger: du får varje apps releasebygge oavsett vilken dator du använder, eftersom projektets pipeline skapar dem.</value>
   </data>
     <data name="AppHomeTheAIWorksLikeATeamOfExperienced2" xml:space="preserve">
-    <value>AI:n fungerar som ett team av erfarna utvecklare, med automatiserade UI-tester bakom varje ändring.</value>
+    <value>Så att du får arbete av hög kvalitet utan att vara teknisk: AI:n arbetar som ett team av erfarna utvecklare, med automatiska UI-tester bakom varje ändring.</value>
   </data>
     <data name="AppHomeTheWorkbenchShowsYourPagesOnSample" xml:space="preserve">
     <value>Workbench visar dina sidor med exempeldata innan de byggs.</value>
@@ -5189,10 +5189,10 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Säker åtkomst till dina instrumentpaneler</value>
     </data>
     <data name="AppHomeAiDlcTitle" xml:space="preserve">
-    <value>Så bygger din AI en funktion</value>
+    <value>AI som din utvecklare</value>
   </data>
     <data name="AppHomeAiDlcIntro" xml:space="preserve">
-    <value>Så som ett team av erfarna utvecklare skulle göra: den frågar innan den bygger, tar först in din feedback på designen och testar och granskar sedan sitt eget arbete.</value>
+    <value>Så att den som inte är teknisk får arbete av hög kvalitet. Din AI bygger varje funktion som ett team av erfarna utvecklare skulle göra: den frågar innan den bygger, tar in din feedback på designen först och testar och granskar sedan sitt eget arbete.</value>
   </data>
     <data name="AppHomeAiDlcPicture" xml:space="preserve">
     <value>Så bygger din AI en funktion, steg för steg</value>
@@ -5630,7 +5630,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Starta din app med bit Fabric</value>
   </data>
     <data name="NewProjectPageDescription" xml:space="preserve">
-    <value>Välj vad din app behöver och kopiera en rad: ett projekt med full funktionalitet hamnar på din dator, redo för din AI att bygga vidare på. bit Fabric sparar inget av det du väljer.</value>
+    <value>Välj vad din app behöver och kopiera en rad: ett projekt med full funktionalitet hamnar på din dator, redo för din AI att bygga vidare på. bit Fabric ser aldrig dess kod, data, användare eller prompter.</value>
   </data>
     <data name="AppSharePreviewImageAlt" xml:space="preserve">
     <value>bit Fabric: Bygg med AI. Äg allt. Integritet först, fullt utrustad, helt din, kostnadsoptimerad och plattformsoberoende: Android, iOS, Windows, macOS och webben.</value>
@@ -7412,7 +7412,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Sätt upp ditt projekt med bit Fabric</value>
   </data>
     <data name="SetupProjectPageDescription" xml:space="preserve">
-    <value>En kollegas projekt, eller ditt eget på en annan dator: klistra in adressen till dess arkiv och kopiera en rad som klonar det och gör det klart. bit Fabric sparar inget du skriver.</value>
+    <value>En kollegas projekt, eller ditt eget på en annan dator: klistra in adressen till dess arkiv och kopiera en rad som klonar det och gör det klart. bit Fabric ser aldrig adressen du skriver.</value>
   </data>
     <data name="SetupProjectLede" xml:space="preserve">
     <value>För en kollega, för din andra dator eller för en app du sparade till senare: en rad gör ditt projekt, dess verktyg och dess appar klara här, precis som på datorn där det skapades.</value>
@@ -7451,7 +7451,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Klistra in adressen till ditt arkiv ovan, så visas raden för den här datorn här.</value>
   </data>
     <data name="SetupProjectPrivacy" xml:space="preserve">
-    <value>Inget konto behövs, och bitfabric.co sparar ingenting: varken adressen till ditt arkiv, dina val eller din kod.</value>
+    <value>Inget konto behövs. Ditt kodförråds adress hamnar bara i raden du kopierar, och bit Fabric ser aldrig ditt projekts kod, data, användare eller prompter.</value>
   </data>
     <data name="SetupProjectPlanClone" xml:space="preserve">
     <value>Installerar Git om det saknas och kopierar {0} till en egen mapp på den här datorn. För ett privat arkiv på GitHub öppnas webbläsaren en gång så att du kan logga in.</value>
@@ -7493,7 +7493,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Kontrollera själv: {0} visar bygget, dess signatur och dess attestering, med raden som verifierar det via GitHub CLI:</value>
   </data>
     <data name="AppHomeHeroLead" xml:space="preserve">
-    <value>Din AI bygger din app på din dator, komplett från början på webben, Android, iOS, Windows och macOS. Repositoryt, databasen och servern är dina från första raden, så det finns inget att exportera och inget att förlora om vi slutar.</value>
+    <value>Din AI bygger din app på din dator, komplett från början på webben, Android, iOS, Windows och macOS. Koden, databasen och servern är dina från första dagen, så det finns inget att exportera och inget att förlora om vi slutar.</value>
   </data>
     <data name="AppHomeSeeDayOne" xml:space="preserve">
     <value>Se hur komplett dag ett är</value>
@@ -7502,7 +7502,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>En riktig app byggd från samma startpunkt som din: så komplett kan ditt projekt vara dag ett</value>
   </data>
     <data name="AppHomeStartingIsFree" xml:space="preserve">
-    <value>Att börja är gratis · Inget konto behövs · Besvara några frågor och klistra in en rad</value>
+    <value>Att börja är gratis · Ingen registrering krävs · Välj vad din app behöver och börja bygga</value>
   </data>
     <data name="AppHomeNumbersLabel" xml:space="preserve">
     <value>bit platform på GitHub</value>
@@ -7511,10 +7511,10 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Inget att exportera, eftersom inget av ditt finns hos oss</value>
   </data>
     <data name="AppHomeOwnIntro" xml:space="preserve">
-    <value>Att exportera koden är enkelt nästan överallt nu. Det som blir kvar är backend, hemligheterna, hostingen och dina användare. Här börjar allt det i dina egna konton.</value>
+    <value>Att exportera koden är enkelt nästan överallt nu. Det som blir kvar är servern, datan, hostingen och dina användare. Här börjar allt det i dina egna konton.</value>
   </data>
     <data name="AppHomeOwnCodeText" xml:space="preserve">
-    <value>I ett repository i ditt eget konto.</value>
+    <value>I ett GitHub-repository i ditt eget konto.</value>
   </data>
     <data name="AppHomeOwnUsersText" xml:space="preserve">
     <value>I din databas, på din server.</value>
@@ -7523,13 +7523,13 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Nycklar och certifikat</value>
   </data>
     <data name="AppHomeOwnKeysText" xml:space="preserve">
-    <value>Skapade på din dator och sparade i ditt repositorys hemligheter.</value>
+    <value>Skapade på din dator och sparade i ditt GitHub-repositorys hemligheter.</value>
   </data>
     <data name="AppHomeOwnAI" xml:space="preserve">
     <value>Din AI</value>
   </data>
     <data name="AppHomeOwnAIText" xml:space="preserve">
-    <value>Agenten och abonnemanget du redan använder, utan krediter från oss.</value>
+    <value>Agenten och abonnemanget du redan använder, utan oförutsägbara krediter från oss.</value>
   </data>
     <data name="AppHomeOwnLine" xml:space="preserve">
     <value>Det finns ingen Exportera-knapp, eftersom det inte finns något hos oss att exportera.</value>
@@ -7565,7 +7565,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Se allt ett projekt börjar med</value>
   </data>
     <data name="AppHomeCostMinimum" xml:space="preserve">
-    <value>Det är den här webbplatsen med alla tillval påslagna. Ditt eget minimum är servern för €4 och en domän, och ditt AI-abonnemang tillkommer, utan krediter från oss.</value>
+    <value>Det är den här webbplatsen med alla tillval påslagna. Ditt eget minimum är servern, cirka {0} i månaden, och en domän, och ditt AI-abonnemang tillkommer, utan krediter från oss.</value>
   </data>
     <data name="AppHomeIfWeStopTitle" xml:space="preserve">
     <value>Om bit Fabric slutar märker din app ingenting</value>
@@ -7640,7 +7640,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Måste jag vara utvecklare?</value>
   </data>
     <data name="AppHomeAnswerDeveloper" xml:space="preserve">
-    <value>Nej. Du behöver kunna klistra in en rad. Din AI frågar, planerar, bygger, kör testerna och granskar sitt arbete innan den säger att den är klar, och testerna fångar de flesta av dess misstag innan de når dig.</value>
+    <value>Nej. bit Fabric ger dig enkelheten hos en AI-appbyggare, på din egen dator: din egen AI-agent bygger din app och underhåller den, och du skriver aldrig dess kod. Det du behöver är en AI-kodagent som arbetar i ditt projekt, som Claude Code, Codex eller GitHub Copilot, inte ett chattfönster. Den frågar vad den behöver veta, planerar, visar dig designen, bygger, kör testerna och granskar sitt arbete innan den säger att den är klar. När din app är live kan bit Fabric övervaka den, och din AI:s skills hittar och åtgärdar det som går fel.</value>
   </data>
     <data name="AppHomeQuestionBuiltOn" xml:space="preserve">
     <value>Vad är det byggt på?</value>

@@ -7,13 +7,6 @@ namespace Bit.Fabric.Client.Core.Components.Pages.Home;
 public sealed record AppPricingPlan(string Name, string Audience, string Price, string? Period, string? Note, string[] Includes, bool IsHighlighted = false);
 
 /// <summary>
-/// A row of "Where a month's money goes": the same work on a hosted builder and with bit Fabric. A null <see cref="BuilderNote"/>
-/// means the builder's side has no such row (the license); a null <see cref="BuilderAmount"/> with a note means the work is inside
-/// the builder's price with no amount of its own.
-/// </summary>
-public sealed record AppPricingCostLine(string Kind, string Label, string? BuilderAmount, string? BuilderNote, string FabricAmount, string FabricPaidTo);
-
-/// <summary>
 /// What <c>/pricing</c> says (bitfabric-internal/specs/home-page.md; bitfabric-internal/specs/product.md, Business model), written once:
 /// <see cref="PricingPage"/> renders it, and <c>/pricing.md</c> writes the same as Markdown for AI agents (See
 /// <see cref="Markdown"/>), so the two can't say different things. The plans: a person's or a company's first project free,
@@ -61,15 +54,15 @@ public static class AppPricing
     public const decimal LifetimePro = ProMonthly * 24;
     public const decimal LifetimeScale = ScaleMonthly * 24;
 
-    // An example month for one person building a real app, on one AI plan: the builder's amounts are an example, its share
-    // included (an example of 20%, which no builder publishes), and its builds and tests are inside its price. The AI plan is
-    // Claude Max's $100 a month with Claude Code (claude.com/pricing, read 2026-11-20); the server is Contabo's Cloud VPS 4, 4 cores and
-    // 8 GB, €4.40 a month with VAT on a 24-month term (contabo.com/en/vps, read 2026-11-20), named plainly with no referral
-    // link.
-    public const decimal ExampleBuilderAi = 240;
-    public const decimal ExampleBuilderHosting = 30;
-    public const decimal ExampleOwnAi = 100;
-    public const decimal ExampleOwnServer = 4.40m;
+    /// <summary>
+    /// What a Linux server for one app costs a month at a host the customer picks, about: every page that names the server's
+    /// price says this one, as "about €5 a month" (bitfabric-internal/specs/product.md, Decisions, 2026-11-29), and so does
+    /// the server on this site's own bill (See AppHomeCostCalculator.PaidOf).
+    /// </summary>
+    public const int ServerMonthly = 5;
+
+    /// <summary>The server's price, the way the pages write it.</summary>
+    public static string Server => Euros(ServerMonthly);
 
     /// <summary>An amount the way the page writes it in every language: €10, €2,000, €4.40.</summary>
     public static string Euros(decimal euros) => "€" + euros.ToString(euros == decimal.Truncate(euros) ? "N0" : "N2", CultureInfo.InvariantCulture);
@@ -104,26 +97,14 @@ public static class AppPricing
         new(BitIconName.Heart, l[nameof(AppStrings.PricingExampleOpenTitle)], l[nameof(AppStrings.PricingExampleOpenText)], Euros(0))
     ];
 
-    /// <summary>The example month, row by row: the same work on both sides, and bit Fabric's license as the one row more.</summary>
-    public static AppPricingCostLine[] Saving(IStringLocalizer<AppStrings> l) =>
-    [
-        new("ai", l[nameof(AppStrings.PricingSavingAi)], Euros(ExampleBuilderAi), l[nameof(AppStrings.PricingSavingShareIncluded)], Euros(ExampleOwnAi), l[nameof(AppStrings.PricingSavingAiMakers)]),
-        new("hosting", l[nameof(AppStrings.PricingSavingHosting)], Euros(ExampleBuilderHosting), l[nameof(AppStrings.PricingSavingShareIncluded)], Euros(ExampleOwnServer), l[nameof(AppStrings.PricingSavingHost)]),
-        new("build", l[nameof(AppStrings.PricingSavingBuild)], null, l[nameof(AppStrings.PricingSavingOnBuilder)], Euros(0), l[nameof(AppStrings.PricingSavingOwnComputer)]),
-        new("license", l[nameof(AppStrings.PricingSavingLicense)], null, null, Euros(ProMonthly), "bit Fabric")
-    ];
-
-    public static decimal ExampleBuilderTotal => ExampleBuilderAi + ExampleBuilderHosting;
-
-    public static decimal ExampleFabricTotal => ExampleOwnAi + ExampleOwnServer + ProMonthly;
-
-    public static decimal ExampleKept => ExampleBuilderTotal - ExampleFabricTotal;
-
-    /// <summary>Why the same work costs less, said under the example month.</summary>
+    /// <summary>
+    /// Why a serious product costs less with bit Fabric, from how it works: no example month with made-up amounts, whose
+    /// saving would rest on what we guessed the visitor's AI costs (bitfabric-internal/specs/product.md, Decisions, 2026-11-29).
+    /// </summary>
     public static string[] SavingWhy(IStringLocalizer<AppStrings> l) =>
     [
         l[nameof(AppStrings.PricingSavingWhyAi)],
-        l[nameof(AppStrings.PricingSavingWhyServer), Euros(ExampleOwnServer)],
+        l[nameof(AppStrings.PricingSavingWhyServer), Server],
         l[nameof(AppStrings.PricingSavingWhyTests)],
         l[nameof(AppStrings.PricingSavingWhyBills)],
         l[nameof(AppStrings.PricingSavingWhyContext)]
@@ -233,15 +214,6 @@ public static class AppPricing
 
         md.Append("## ").AppendLine(localizer[nameof(AppStrings.PricingSavingTitle)]).AppendLine();
         md.AppendLine(localizer[nameof(AppStrings.PricingSavingIntro)]).AppendLine();
-        md.Append("| | ").Append(localizer[nameof(AppStrings.PricingSavingBuilder)]).Append(" | ").Append(localizer[nameof(AppStrings.PricingSavingFabric)]).AppendLine(" |");
-        md.AppendLine("| --- | --- | --- |");
-        foreach (var line in Saving(localizer))
-        {
-            var builder = line.BuilderNote is null ? "–" : $"{line.BuilderAmount ?? localizer[nameof(AppStrings.PricingSavingInItsPrice)].Value} ({line.BuilderNote})";
-            md.Append("| ").Append(line.Label).Append(" | ").Append(builder).Append(" | ").Append(line.FabricAmount).Append(" (").Append(line.FabricPaidTo).AppendLine(") |");
-        }
-        md.Append("| **").Append(localizer[nameof(AppStrings.PricingSavingMonth)]).Append("** | **").Append(Euros(ExampleBuilderTotal)).Append("** | **").Append(Euros(ExampleFabricTotal)).AppendLine("** |").AppendLine();
-        md.AppendLine(localizer[nameof(AppStrings.PricingSavingKept), Euros(ExampleKept)]).AppendLine();
         foreach (var why in SavingWhy(localizer))
         {
             md.Append("- ").AppendLine(why);
@@ -285,7 +257,7 @@ public static class AppPricing
             md.Append("- **").Append(title).Append("**");
             md.AppendLine(text is null ? string.Empty : $": {text}");
         }
-        md.AppendLine().AppendLine(localizer[nameof(AppStrings.AppHomeCostMinimum)]).AppendLine();
+        md.AppendLine().AppendLine(localizer[nameof(AppStrings.AppHomeCostMinimum), Server]).AppendLine();
 
         md.Append("## ").AppendLine(localizer[nameof(AppStrings.PricingQuestionsTitle)]).AppendLine();
         foreach (var (question, answer) in Questions(localizer))

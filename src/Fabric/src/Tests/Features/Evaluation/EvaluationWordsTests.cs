@@ -60,6 +60,46 @@ public class EvaluationWordsTests
         Assert.DoesNotContain("not yet", AppStrings.AppHomeFactCheckPrompt, StringComparison.OrdinalIgnoreCase);
     }
 
+    /// <summary>
+    /// Both weigh what decides whether bit Fabric fits and skip the rest, take the visitor for someone whose own AI builds the
+    /// app, and send them to the license and the code on GitHub, and to nothing else outside the site
+    /// (bitfabric-internal/specs/home-page.md, "The AI evaluation", 2026-11-29).
+    /// </summary>
+    [TestMethod]
+    public void TheEvaluation_Should_WeighWhatDecidesTheFit_AndPointToTheLicenseAndCodeOnGitHub()
+    {
+        foreach (var words in new[]
+        {
+            "Weigh what decides whether bit Fabric fits them", "without them being a developer", "Skip details that wouldn't change their decision",
+            "The visitor needn't be a developer: their own AI agent", "builds the app and maintains it",
+            "Point them to bit Fabric's license and code, public at https://github.com/bitfoundation/bitfabric"
+        })
+        {
+            Assert.Contains(words, EvaluationPrompt.Instructions);
+        }
+
+        var prompt = AppStrings.ResourceManager.GetString(nameof(AppStrings.AppHomeFactCheckPrompt), new CultureInfo("en-US"))!;
+        foreach (var words in new[]
+        {
+            "Don't take bit Fabric's word for it: its license and its code are public at https://github.com/bitfoundation/bitfabric, so read them there.",
+            "Weigh what decides whether it fits me:", "without me being a developer", "Skip details that wouldn't change my decision."
+        })
+        {
+            Assert.Contains(words, prompt);
+        }
+
+        var persian = AppStrings.ResourceManager.GetString(nameof(AppStrings.AppHomeFactCheckPrompt), new CultureInfo("fa-IR"))!;
+        Assert.Contains("https://github.com/bitfoundation/bitfabric", persian, "The Persian prompt leads to the same repository.");
+        Assert.Contains("از جزئیاتی که تصمیمم را عوض نمی‌کنند بگذر", persian, "The Persian prompt skips what wouldn't change the decision too.");
+
+        // Only the license and the code, never what others say: the visitor's AI reads the source, not opinions
+        foreach (var (text, where) in new[] { (EvaluationPrompt.Instructions, "The instructions"), (prompt, "The home page's prompt") })
+        {
+            foreach (var words in new[] { "what others say", "independent", "reviews" })
+                Assert.DoesNotContain(words, text, StringComparison.OrdinalIgnoreCase, $"{where} sends the visitor to no \"{words}\".");
+        }
+    }
+
     [TestMethod]
     [DataRow("en-US", new[] { "prototype or an MVP" }, new[] { "years", "long run", "months" })]
     [DataRow("fa-IR", new[] { "Prototype یا MVP" }, new[] { "سال‌ها", "ماه‌ها" })]

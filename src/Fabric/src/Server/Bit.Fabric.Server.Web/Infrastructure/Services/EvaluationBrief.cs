@@ -87,7 +87,7 @@ public static class EvaluationBrief
             Line($"**{item.Title}**{optional}: €{item.Euros} {perMonth}.{spec} {item.Text.Replace("*", @"\*", StringComparison.Ordinal)}", PageUrls.Pricing);
         }
         Line(l[nameof(AppStrings.AppHomeCostFootnote)].Value.Replace("*", @"\*", StringComparison.Ordinal), PageUrls.Pricing);
-        Line(l[nameof(AppStrings.AppHomeCostMinimum)], PageUrls.Pricing);
+        Line(l[nameof(AppStrings.AppHomeCostMinimum), AppPricing.Server], PageUrls.Pricing);
         Line(Qa(l[nameof(AppStrings.AppHomeQuestionMac)], l[nameof(AppStrings.AppHomeAnswerMac)]), PageUrls.Home);
 
         Section("The license");
@@ -110,14 +110,17 @@ public static class EvaluationBrief
         Line($"{l[nameof(AppStrings.AppHomeIfWeStopTitle)]}. {l[nameof(AppStrings.AppHomeKeepsRunning)]}: " +
              string.Join("; ", new[] { nameof(AppStrings.AppHomeKeepsRunningApp), nameof(AppStrings.AppHomeKeepsRunningCode), nameof(AppStrings.AppHomeKeepsRunningPipeline), nameof(AppStrings.AppHomeKeepsRunningAI) }.Select(key => l[key].Value)) +
              $". {l[nameof(AppStrings.AppHomeStops)]}: {l[nameof(AppStrings.AppHomeStopsWhat)]} {l[nameof(AppStrings.AppHomeStopsHealth)]}", PageUrls.Home);
+        Line(Qa(l[nameof(AppStrings.NewProjectFaqDisappears)], l[nameof(AppStrings.NewProjectFaqDisappearsAnswer)]), PageUrls.NewProject);
 
         Section("Who makes it, and what it sees");
-        Line($"{l[nameof(AppStrings.TrustLead)]} {l[nameof(AppStrings.TrustWhoIntro), FabricSite.LegalName]}", PageUrls.Trust);
+        // The repository's address as text: every link of the brief is a page of this site, or the license
+        Line($"{l[nameof(AppStrings.TrustLead)]} {l[nameof(AppStrings.TrustWhoIntro), FabricSite.LegalName]} {l[nameof(AppStrings.AppHomeNumbersLabel)]}: {AppHomeNumbers.GitHubUrl}.", PageUrls.Trust);
         Line($"{l[nameof(AppStrings.TrustCompanyName)]}: {FabricSite.LegalName}. {l[nameof(AppStrings.TrustCompanyAddress)]}: {FabricSite.Address}. " +
              $"{l[nameof(AppStrings.TrustCompanyKvk)]}: {FabricSite.KvkNumber}. {l[nameof(AppStrings.TrustCompanyVat)]}: {FabricSite.VatNumber}.", PageUrls.Trust);
         Line($"{l[nameof(AppStrings.TrustNever)]}: " + string.Join("; ", new[] { nameof(AppStrings.TrustNeverCode), nameof(AppStrings.TrustNeverPrompts), nameof(AppStrings.TrustNeverData), nameof(AppStrings.TrustNeverKeys), nameof(AppStrings.TrustNeverLogs) }.Select(key => l[key].Value)) + ".", PageUrls.Trust);
         Line(string.Join(" ", new[]
         {
+            (nameof(AppStrings.TrustWizard), nameof(AppStrings.TrustWizardText)),
             (nameof(AppStrings.TrustSeesAccount), nameof(AppStrings.TrustSeesAccountText)),
             (nameof(AppStrings.TrustSeesHealth), nameof(AppStrings.TrustSeesHealthText)),
             (nameof(AppStrings.TrustSeesScans), nameof(AppStrings.TrustSeesScansText))

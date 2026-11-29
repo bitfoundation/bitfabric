@@ -26,9 +26,9 @@ public partial class HomePageUITests
 
         // The home page's calculator, as it is
         var total = Page.Locator(".ahc-total-number");
-        await Expect(total).ToHaveTextAsync("€11");
+        await Expect(total).ToHaveTextAsync("€12");
         await Page.GetByRole(AriaRole.Switch, new() { Name = "OpenAI" }).ClickAsync();
-        await Expect(total).ToHaveTextAsync("€8");
+        await Expect(total).ToHaveTextAsync("€9");
 
         // A question opens on its answer, and so does why the telemetry is smart, under the plans
         await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.PricingQuestionFree }).ClickAsync();

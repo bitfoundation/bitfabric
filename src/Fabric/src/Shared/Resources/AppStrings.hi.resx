@@ -2120,7 +2120,7 @@
     <value>बाद में AI के साथ बनाने के लिए: अपना AI एजेंट, जैसे Claude Code या GitHub Copilot।</value>
   </data>
     <data name="NewProjectPrivacy" xml:space="preserve">
-    <value>किसी खाते की ज़रूरत नहीं है, और bitfabric.co कुछ भी नहीं रखता: न आपके प्रोजेक्ट का नाम, न आपके विकल्प, न आपका कोड, डेटा या प्रॉम्प्ट।</value>
+    <value>किसी खाते की ज़रूरत नहीं। bit Fabric आपके प्रोजेक्ट का नाम और यहाँ चुने गए आपके विकल्प देखता है, ताकि कुछ गलत होने पर हम मदद कर सकें, और उसका कोड, डेटा, यूज़र या प्रॉम्प्ट कभी नहीं।</value>
   </data>
     <data name="NewProjectMailSubject" xml:space="preserve">
     <value>bit Fabric के साथ {0} बनाएँ</value>
@@ -2249,10 +2249,10 @@
     <value>नाम आपके कोड का हिस्सा बनता है, जहाँ अंग्रेज़ी के अक्षर और अंक हर जगह काम करते हैं। ऐप, स्टोर और ब्राउज़र टैब में लोगों को दिखने वाला नाम किसी भी भाषा में हो सकता है।</value>
   </data>
     <data name="NewProjectFaqKeepName" xml:space="preserve">
-    <value>क्या आप नाम सुरक्षित रखते हैं?</value>
+    <value>क्या आप नाम देखते हैं?</value>
   </data>
     <data name="NewProjectFaqKeepNameAnswer" xml:space="preserve">
-    <value>नहीं। bitfabric.co आपके प्रोजेक्ट की कोई चीज़ नहीं रखता: न उसका नाम, न आपके विकल्प, न आपका कोड, डेटा या प्रॉम्प्ट।</value>
+    <value>हाँ। bit Fabric आपके प्रोजेक्ट का नाम और यहाँ चुने गए आपके विकल्प देखता है, ताकि कुछ गलत होने पर हम मदद कर सकें। उसका कोड, डेटा, यूज़र या प्रॉम्प्ट कभी नहीं।</value>
   </data>
     <data name="NewProjectHelpGoalTitle" xml:space="preserve">
     <value>असली उत्पाद या त्वरित कोशिश?</value>
@@ -2597,7 +2597,7 @@
     <value>इसकी लागत क्या है?</value>
   </data>
     <data name="NewProjectFaqCostAnswer" xml:space="preserve">
-    <value>आपका प्रोजेक्ट बनाना मुफ़्त है। उसे बनाना और चलाना मुफ़्त नहीं है: आपके AI एजेंट का प्लान, प्रकाशित करने के बाद सर्वर (लगभग €5 प्रति माह) और वहाँ प्रकाशित करने पर ऐप स्टोर शुल्क (Apple $99 प्रति वर्ष, Google एक बार $25)।</value>
+    <value>आपका प्रोजेक्ट बनाना मुफ़्त है। उसे बनाना और चलाना मुफ़्त नहीं है: आपके AI एजेंट का प्लान, प्रकाशित करने के बाद सर्वर (लगभग {0} प्रति माह) और वहाँ प्रकाशित करने पर ऐप स्टोर शुल्क (Apple $99 प्रति वर्ष, Google एक बार $25)।</value>
   </data>
     <data name="NewProjectFaqReady" xml:space="preserve">
     <value>क्या यह वास्तविक ग्राहकों के लिए तैयार है?</value>
@@ -2609,19 +2609,19 @@
     <value>आप मेरे प्रोजेक्ट में से क्या देखते हैं?</value>
   </data>
     <data name="NewProjectFaqWhatWeSeeAnswer" xml:space="preserve">
-    <value>इसका नाम और आपके द्वारा यहाँ चुने गए विकल्प, ताकि कुछ गलत होने पर हम मदद कर सकें। आपका कोड, आपका डेटा या आपके प्रॉम्प्ट कभी नहीं।</value>
+    <value>इसका नाम और आपके द्वारा यहाँ चुने गए विकल्प, ताकि कुछ गलत होने पर हम मदद कर सकें। इसका कोड, डेटा, यूज़र या प्रॉम्प्ट कभी नहीं।</value>
   </data>
     <data name="NewProjectFaqDisappears" xml:space="preserve">
     <value>अगर bit Fabric गायब हो जाए तो क्या होगा?</value>
   </data>
     <data name="NewProjectFaqDisappearsAnswer" xml:space="preserve">
-    <value>आपका ऐप काम करता रहेगा। इसका कोड आपके रिपॉज़िटरी में और इसका डेटा आपके सर्वर पर है; इसका कुछ भी हमारे सर्वर पर नहीं चलता।</value>
+    <value>आपका ऐप काम करता रहेगा। इसका कोड आपके रिपॉज़िटरी में और इसका डेटा आपके सर्वर पर है; इसका कुछ भी हमारे सर्वर पर नहीं चलता। और अगर लगातार 90 दिन तक हम कोई लाइसेंस जारी न करें और bit Fabric की लाइसेंसिंग किसी दूसरी कंपनी को न सौंपी हो, तो हर प्रोजेक्ट बिना लाइसेंस के आगे विकसित किया जा सकता है, और उसकी लाइसेंस कुंजी उसे सीमित नहीं करती।</value>
   </data>
     <data name="NewProjectFaqComputer" xml:space="preserve">
     <value>मुझे किस कंप्यूटर की ज़रूरत है?</value>
   </data>
     <data name="NewProjectFaqComputerAnswer" xml:space="preserve">
-    <value>Windows 10 या 11, Mac या Linux, जिसमें कम से कम 8 GB मेमोरी हो (Android के लिए 16 GB) और लगभग 20 GB खाली जगह हो।</value>
+    <value>Windows 10 या 11, Mac या Linux, जिसमें कम से कम 8 GB मेमोरी हो (Android के लिए 16 GB) और {0} GB खाली जगह हो, आप जो भी नेटिव ऐप सेट अप करें उसके लिए और ज़्यादा।</value>
   </data>
     <data name="NewProjectFaqOnPhone" xml:space="preserve">
     <value>क्या मैं यह अपने फ़ोन पर कर सकता हूँ?</value>
@@ -4475,7 +4475,7 @@
     <value>SMS, ईमेल या ऑथेंटिकेटर ऐप से एक कोड। SMS कोड अपने-आप भर जाता है।</value>
   </data>
     <data name="AppHomeAFastWebsiteSearchEnginesLove" xml:space="preserve">
-    <value>एक तेज़ वेबसाइट जिसे सर्च इंजन पसंद करते हैं</value>
+    <value>एक तेज़ वेबसाइट जिसे सर्च इंजन और ChatGPT जैसे AI असिस्टेंट पसंद करते हैं</value>
   </data>
     <data name="AppHomeALinkOpensInTheAppWhenItIsInstalled" xml:space="preserve">
     <value>ऐप इंस्टॉल होने पर लिंक उसे ऐप में खोलता है और इंस्टॉल न होने पर ब्राउज़र में।</value>
@@ -4493,7 +4493,7 @@
     <value>एक स्टेटस पेज</value>
   </data>
     <data name="AppHomeAIDLC" xml:space="preserve">
-    <value>AI-DLC</value>
+    <value>AI आपके डेवलपर के रूप में</value>
   </data>
     <data name="AppHomeAccessibilityScanner" xml:space="preserve">
     <value>एक्सेसिबिलिटी स्कैनर</value>
@@ -4871,7 +4871,7 @@
     <value>यह केवल उन्हें बनाते समय आज़माने के लिए है: आप जिस भी कंप्यूटर का उपयोग करें, हर ऐप का रिलीज़ बिल्ड आपको मिलता है, क्योंकि आपके प्रोजेक्ट की पाइपलाइन उन्हें बनाती है।</value>
   </data>
     <data name="AppHomeTheAIWorksLikeATeamOfExperienced2" xml:space="preserve">
-    <value>AI अनुभवी डेवलपरों की टीम की तरह काम करता है और हर बदलाव के पीछे स्वचालित UI टेस्ट होते हैं।</value>
+    <value>ताकि तकनीकी न होते हुए भी आपको उच्च गुणवत्ता का काम मिले: AI अनुभवी डेवलपर्स की टीम की तरह काम करता है, हर बदलाव के पीछे स्वचालित UI टेस्ट के साथ।</value>
   </data>
     <data name="AppHomeTheWorkbenchShowsYourPagesOnSample" xml:space="preserve">
     <value>Workbench आपके पेजों को बनाए जाने से पहले सैंपल डेटा पर दिखाता है।</value>
@@ -5189,10 +5189,10 @@
     <value>आपके डैशबोर्ड तक सुरक्षित पहुँच</value>
     </data>
     <data name="AppHomeAiDlcTitle" xml:space="preserve">
-    <value>आपका AI कोई फ़ीचर कैसे बनाता है</value>
+    <value>AI आपके डेवलपर के रूप में</value>
   </data>
     <data name="AppHomeAiDlcIntro" xml:space="preserve">
-    <value>जैसे अनुभवी डेवलपरों की टीम करती है: बनाने से पहले यह सवाल पूछता है, पहले डिज़ाइन पर आपका फ़ीडबैक लेता है, फिर अपने काम को टेस्ट और रिव्यू करता है।</value>
+    <value>ताकि जो तकनीकी नहीं है उसे भी उच्च गुणवत्ता का काम मिले। आपका AI हर फ़ीचर वैसे ही बनाता है जैसे अनुभवी डेवलपर्स की टीम बनाती: बनाने से पहले पूछता है, पहले डिज़ाइन पर आपकी राय लेता है, फिर अपने काम को टेस्ट और रिव्यू करता है।</value>
   </data>
     <data name="AppHomeAiDlcPicture" xml:space="preserve">
     <value>आपका AI कोई फ़ीचर कदम-दर-कदम कैसे बनाता है</value>
@@ -5630,7 +5630,7 @@
     <value>bit Fabric के साथ अपना ऐप शुरू करें</value>
   </data>
     <data name="NewProjectPageDescription" xml:space="preserve">
-    <value>चुनें कि आपके ऐप को क्या चाहिए और एक लाइन कॉपी करें: पूरी सुविधाओं वाला प्रोजेक्ट आपके कंप्यूटर पर आ जाता है, आपके AI के लिए तैयार। bit Fabric आपका कोई भी चुनाव अपने पास नहीं रखता।</value>
+    <value>चुनें कि आपके ऐप को क्या चाहिए और एक लाइन कॉपी करें: पूरी सुविधाओं वाला प्रोजेक्ट आपके कंप्यूटर पर आ जाता है, आपके AI के लिए तैयार। bit Fabric उसका कोड, डेटा, यूज़र या प्रॉम्प्ट कभी नहीं देखता।</value>
   </data>
     <data name="AppSharePreviewImageAlt" xml:space="preserve">
     <value>bit Fabric: AI के साथ बनाएँ। हर चीज़ का स्वामित्व आपका हो। प्राइवेसी फ़र्स्ट, पूरी सुविधाओं वाला, पूरी तरह आपका, लागत में किफ़ायती और क्रॉस-प्लैटफ़ॉर्म: Android, iOS, Windows, macOS और वेब।</value>
@@ -7412,7 +7412,7 @@
     <value>bit Fabric के साथ अपना प्रोजेक्ट सेट अप करें</value>
   </data>
     <data name="SetupProjectPageDescription" xml:space="preserve">
-    <value>किसी टीम-साथी का प्रोजेक्ट, या किसी दूसरे कंप्यूटर पर आपका अपना: उसकी रिपॉज़िटरी का पता पेस्ट करें और एक लाइन कॉपी करें जो उसे क्लोन करके तैयार कर देती है। आप जो भी लिखते हैं, bit Fabric उसमें से कुछ नहीं रखता।</value>
+    <value>किसी टीम-साथी का प्रोजेक्ट, या किसी दूसरे कंप्यूटर पर आपका अपना: उसकी रिपॉज़िटरी का पता पेस्ट करें और एक लाइन कॉपी करें जो उसे क्लोन करके तैयार कर देती है। आप जो पता लिखते हैं, bit Fabric उसे कभी नहीं देखता।</value>
   </data>
     <data name="SetupProjectLede" xml:space="preserve">
     <value>किसी टीम-साथी के लिए, आपके दूसरे कंप्यूटर के लिए, या उस ऐप के लिए जिसे आपने बाद के लिए छोड़ा था: एक लाइन आपके प्रोजेक्ट, उसके टूल और उसके ऐप यहीं तैयार कर देती है, ठीक वैसे ही जैसे वे उस कंप्यूटर पर थे जिसने उसे बनाया।</value>
@@ -7451,7 +7451,7 @@
     <value>ऊपर अपनी रिपॉज़िटरी का पता पेस्ट करें, और इस कंप्यूटर के लिए लाइन यहाँ दिखेगी।</value>
   </data>
     <data name="SetupProjectPrivacy" xml:space="preserve">
-    <value>किसी खाते की ज़रूरत नहीं है, और bitfabric.co कुछ भी नहीं रखता: न आपकी रिपॉज़िटरी का पता, न आपके विकल्प, न आपका कोड।</value>
+    <value>किसी खाते की ज़रूरत नहीं। आपकी रिपॉज़िटरी का पता सिर्फ़ उस लाइन में जाता है जिसे आप कॉपी करते हैं, और bit Fabric आपके प्रोजेक्ट का कोड, डेटा, यूज़र या प्रॉम्प्ट कभी नहीं देखता।</value>
   </data>
     <data name="SetupProjectPlanClone" xml:space="preserve">
     <value>Git न हो तो उसे इंस्टॉल करता है, और {0} को इस कंप्यूटर पर उसके अपने फ़ोल्डर में कॉपी करता है। GitHub पर निजी रिपॉज़िटरी के लिए आपका ब्राउज़र एक बार खुलेगा, ताकि आप साइन इन कर सकें।</value>
@@ -7493,7 +7493,7 @@
     <value>ख़ुद जाँचें: {0} बिल्ड, उसका सिग्नेचर और attestation दिखाता है, साथ में वह लाइन जो GitHub CLI से उसकी पुष्टि करती है:</value>
   </data>
     <data name="AppHomeHeroLead" xml:space="preserve">
-    <value>आपका AI आपका ऐप आपके अपने कंप्यूटर पर बनाता है, शुरू से ही वेब, Android, iOS, Windows और macOS पर पूरी सुविधाओं के साथ। रिपॉज़िटरी, डेटाबेस और सर्वर पहली पंक्ति से आपके हैं, इसलिए न कुछ एक्सपोर्ट करना है और न हमारे रुकने पर कुछ खोना है।</value>
+    <value>आपका AI आपका ऐप आपके अपने कंप्यूटर पर बनाता है, शुरू से ही वेब, Android, iOS, Windows और macOS पर पूरी सुविधाओं के साथ। कोड, डेटाबेस और सर्वर पहले दिन से आपके हैं, इसलिए न कुछ एक्सपोर्ट करना है और न हमारे रुकने पर कुछ खोना है।</value>
   </data>
     <data name="AppHomeSeeDayOne" xml:space="preserve">
     <value>देखें पहला दिन कितना पूरा है</value>
@@ -7502,7 +7502,7 @@
     <value>एक लाइव ऐप, जो उसी शुरुआती बिंदु से बना है जहाँ से आपका प्रोजेक्ट शुरू होता है: पहले दिन आपका प्रोजेक्ट इतना पूरा हो सकता है</value>
   </data>
     <data name="AppHomeStartingIsFree" xml:space="preserve">
-    <value>शुरुआत मुफ़्त है · किसी खाते की ज़रूरत नहीं · कुछ सवालों के जवाब दें, फिर एक पंक्ति पेस्ट करें</value>
+    <value>शुरुआत मुफ़्त है · साइन-अप की ज़रूरत नहीं · चुनें कि आपके ऐप को क्या चाहिए, फिर बनाना शुरू करें</value>
   </data>
     <data name="AppHomeNumbersLabel" xml:space="preserve">
     <value>GitHub पर bit platform</value>
@@ -7511,10 +7511,10 @@
     <value>एक्सपोर्ट करने को कुछ नहीं, क्योंकि आपका कुछ भी हमारे पास नहीं है</value>
   </data>
     <data name="AppHomeOwnIntro" xml:space="preserve">
-    <value>आज लगभग हर जगह कोड एक्सपोर्ट करना आसान है। पीछे जो छूट जाता है वह है बैकएंड, सीक्रेट्स, होस्टिंग और आपके उपयोगकर्ता। यहाँ ये सब शुरू से ही आपके अपने खातों में होते हैं।</value>
+    <value>आज लगभग हर जगह कोड एक्सपोर्ट करना आसान है। पीछे जो छूट जाता है वह है सर्वर, डेटा, होस्टिंग और आपके उपयोगकर्ता। यहाँ ये सब शुरू से ही आपके अपने खातों में होते हैं।</value>
   </data>
     <data name="AppHomeOwnCodeText" xml:space="preserve">
-    <value>आपके अपने खाते की एक रिपॉज़िटरी में।</value>
+    <value>आपके अपने खाते की एक GitHub रिपॉज़िटरी में।</value>
   </data>
     <data name="AppHomeOwnUsersText" xml:space="preserve">
     <value>आपके डेटाबेस में, आपके सर्वर पर।</value>
@@ -7523,13 +7523,13 @@
     <value>कुंजियाँ और प्रमाणपत्र</value>
   </data>
     <data name="AppHomeOwnKeysText" xml:space="preserve">
-    <value>आपके कंप्यूटर पर बनाई जाती हैं और आपकी रिपॉज़िटरी के सीक्रेट्स में रखी जाती हैं।</value>
+    <value>आपके कंप्यूटर पर बनाई जाती हैं और आपकी GitHub रिपॉज़िटरी के सीक्रेट्स में रखी जाती हैं।</value>
   </data>
     <data name="AppHomeOwnAI" xml:space="preserve">
     <value>आपका AI</value>
   </data>
     <data name="AppHomeOwnAIText" xml:space="preserve">
-    <value>वही एजेंट और प्लान जो आप पहले से इस्तेमाल करते हैं, हमारी ओर से कोई क्रेडिट नहीं।</value>
+    <value>वही एजेंट और प्लान जो आप पहले से इस्तेमाल करते हैं, हमारी ओर से कोई अनिश्चित क्रेडिट नहीं।</value>
   </data>
     <data name="AppHomeOwnLine" xml:space="preserve">
     <value>कोई Export बटन नहीं है, क्योंकि हमारी तरफ़ एक्सपोर्ट करने को कुछ है ही नहीं।</value>
@@ -7565,7 +7565,7 @@
     <value>देखें कि हर प्रोजेक्ट किन सब चीज़ों के साथ शुरू होता है</value>
   </data>
     <data name="AppHomeCostMinimum" xml:space="preserve">
-    <value>यह सभी वैकल्पिक चीज़ें चालू रखकर इसी साइट का खर्च है। आपका अपना न्यूनतम खर्च €4 का सर्वर और एक डोमेन है, और उसके ऊपर आपका AI प्लान, हमारी ओर से कोई क्रेडिट नहीं।</value>
+    <value>यह सभी वैकल्पिक चीज़ें चालू रखकर इसी साइट का खर्च है। आपका अपना न्यूनतम खर्च लगभग {0} प्रति माह का सर्वर और एक डोमेन है, और उसके ऊपर आपका AI प्लान, हमारी ओर से कोई क्रेडिट नहीं।</value>
   </data>
     <data name="AppHomeIfWeStopTitle" xml:space="preserve">
     <value>अगर bit Fabric बंद हो जाए, तो आपके ऐप को पता भी नहीं चलेगा</value>
@@ -7640,7 +7640,7 @@
     <value>क्या मुझे डेवलपर होना ज़रूरी है?</value>
   </data>
     <data name="AppHomeAnswerDeveloper" xml:space="preserve">
-    <value>नहीं। आपको बस एक पंक्ति पेस्ट करना आना चाहिए। आपका AI पूछता है, योजना बनाता है, बनाता है, टेस्ट चलाता है और काम पूरा कहने से पहले अपने काम की समीक्षा करता है, और टेस्ट उसकी ज़्यादातर गलतियाँ आप तक पहुँचने से पहले पकड़ लेते हैं।</value>
+    <value>नहीं। bit Fabric आपको आपके अपने कंप्यूटर पर AI ऐप बिल्डर जैसी सरलता देता है: आपका अपना AI एजेंट आपका ऐप बनाता है और उसका रखरखाव करता है, और आपको कभी उसका कोड नहीं लिखना पड़ता। आपको बस एक AI कोडिंग एजेंट चाहिए जो आपके प्रोजेक्ट में काम करे, जैसे Claude Code, Codex या GitHub Copilot, कोई चैट विंडो नहीं। वह पूछता है कि उसे क्या जानना है, योजना बनाता है, आपको डिज़ाइन दिखाता है, बनाता है, टेस्ट चलाता है और काम पूरा बताने से पहले अपने काम की समीक्षा करता है। आपका ऐप लाइव होने के बाद bit Fabric उस पर नज़र रख सकता है, और आपके AI की skills गड़बड़ी ढूँढकर ठीक करती हैं।</value>
   </data>
     <data name="AppHomeQuestionBuiltOn" xml:space="preserve">
     <value>यह किस पर बना है?</value>
