@@ -80,6 +80,10 @@ public partial class ProjectStartConfiguration : IEntityTypeConfiguration<Projec
     {
         builder.HasIndex(start => new { start.MonitoringId, start.At });
 
+        // A deployment's settings as the app sent them, like the latest ones on the monitoring.
+        builder.Property(start => start.Settings).HasColumnType("jsonb");
+        builder.Property(start => start.SettingsBefore).HasColumnType("jsonb");
+
         builder.HasOne(start => start.Monitoring)
                .WithMany()
                .HasForeignKey(start => start.MonitoringId)

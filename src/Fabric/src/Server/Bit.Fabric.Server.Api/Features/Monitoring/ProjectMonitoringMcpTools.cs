@@ -327,6 +327,49 @@ public partial class ProjectMonitoringMcpTools(AppDbContext dbContext,
             [.. history.Maintenance.Select(window => new Maintenance(window.Id, window.Title, window.StartsAt, window.EndsAt, window.RepeatsWeekly))]));
     }
 
+    [McpServerTool(Name = nameof(GetDeployments), Title = "List a project's deployments and what each changed", ReadOnly = true, OpenWorld = false)]
+    [Description("Lists the deployments of a project's environment that bit Fabric saw, newest first, as its Deployments tab does: when each went out, the app's version with its commit, the bit platform template version and whether it upgraded the template, and every setting of the app it changed, with its value before and after it. The settings are what the app reports to bit Fabric right after each deployment: how it renders (its Blazor mode and pre-rendering), caching (output caching, a CDN's edge cache, purging Cloudflare's), security (the HSTS and Content-Security-Policy headers, rate limits, two factor for everyone, passkeys, open sign-up), its languages, its store ids and the minimum app versions it requires, telemetry, the .NET version and the options the project was created with; never a secret. A deployment bit Fabric saw before it read settings, or whose settings it couldn't read, has none. It also gives the settings as the app reported them last. Call it for questions such as \"what did my last deployment change?\", \"when did we upgrade the template?\" or \"is output caching on?\".")]
+    public async Task<JsonElement> GetDeployments(
+        [Description(ProjectParameter)] string project,
+        [Description("How many of the newest deployments, 1 to 50. 10 when left out.")] int count = 10,
+        CancellationToken cancellationToken = default)
+    {
+        if (await Refusal() is { } refusal)
+            return Result(refusal);
+
+        var (found, problem) = await FindProject(project, cancellationToken);
+        if (found is null)
+            return Result(problem!);
+
+        var page = await monitoringsService.GetDeployments(found.Id, 0, Math.Clamp(count, 1, 50), cancellationToken);
+
+        return Result(new DeploymentList(new(found.Id, found.Name),
+            found.ConnectionStatus is ProjectConnectionStatus.ReconnectNeeded or ProjectConnectionStatus.Disconnected ? NotSeeingDeployments : null,
+            found.SettingsReadAt,
+            JsonOf(found.Settings),
+            [.. page.Deployments.Select(deployment => new Deployment(deployment.At,
+                deployment.ApplicationVersion,
+                deployment.TemplateVersion,
+                deployment.PreviousTemplateVersion is { } previous && deployment.TemplateVersion is { } current && previous != current ? previous : null,
+                deployment.Settings.Length > 0,
+                deployment.Settings.Length > 0 && deployment.HasSettingsBefore
+                    ? [.. deployment.Changes.Select(change => new SettingChange(change.Path, JsonOf(change.Before), JsonOf(change.After)))]
+                    : null))],
+            page.HasOlder));
+    }
+
+    private const string NotSeeingDeployments = "bit Fabric can't read the app right now, so it sees no new deployment until a team member reconnects it on the environment's Settings tab.";
+
+    /// <summary>A value the app sent as JSON, written into the answer as the value it is rather than as a string; null for none.</summary>
+    private static JsonElement? JsonOf(string? json)
+    {
+        if (string.IsNullOrWhiteSpace(json))
+            return null;
+
+        using var document = JsonDocument.Parse(json);
+        return document.RootElement.Clone();
+    }
+
     [McpServerTool(Name = nameof(GetSlaReport), Title = "Show a project's SLA report", ReadOnly = true, OpenWorld = false)]
     [Description("Shows a month's SLA report, as the SLA tab does: the app's availability against the target the owner set, the downtime the target allows that month and how much of it is still affordable, how partial outages are weighed, the credit tier of the owner's contract the month falls into, each part of the app with its own availability, what was left out of the count (maintenance, time bit Fabric couldn't read the app, time before it watched it) and the last 12 months' figures. A month runs from midnight of its first day in the project's time zone; this month, so far, when none is given.")]
     public async Task<JsonElement> GetSlaReport(

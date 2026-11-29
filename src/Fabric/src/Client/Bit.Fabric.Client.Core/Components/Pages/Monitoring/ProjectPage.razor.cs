@@ -9,7 +9,7 @@ namespace Bit.Fabric.Client.Core.Components.Pages.Monitoring;
 /// A project's page (bitfabric-internal/specs/monitoring.md, A project's operations page), built only from what its
 /// health report returns: its Overview (See ProjectOverview), History, Incidents, Performance (See ProjectPerformance),
 /// Scans (See ProjectScans), SLA (See ProjectSla), the Locations it is checked from (See ProjectNetwork), its Status page
-/// (See ProjectStatusPage), Alerts and Settings.
+/// (See ProjectStatusPage), Alerts, its Deployments (See ProjectDeployments) and Settings.
 /// </summary>
 public partial class ProjectPage
 {
@@ -47,9 +47,10 @@ public partial class ProjectPage
     private const string LocationsTab = "locations";
     private const string AlertsTab = "alerts";
     private const string StatusTab = "status";
+    private const string DeploymentsTab = "deployments";
     private const string SettingsTab = "settings";
 
-    private static readonly string[] tabs = [OverviewTab, MapTab, HistoryTab, IncidentsTab, PerformanceTab, ScansTab, SlaTab, LocationsTab, StatusTab, AlertsTab, SettingsTab];
+    private static readonly string[] tabs = [OverviewTab, MapTab, HistoryTab, IncidentsTab, PerformanceTab, ScansTab, SlaTab, LocationsTab, StatusTab, AlertsTab, DeploymentsTab, SettingsTab];
 
     private string SelectedTab => tabs.Contains(Tab) ? Tab! : OverviewTab;
 

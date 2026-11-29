@@ -71,6 +71,13 @@ public sealed class WorkbenchMonitoringsController(WorkbenchScenarioState scenar
         => Load<ProjectMapDto>("map", () => MonitoringReads.Map(World.Get(id), World.Now),
             () => throw new ResourceNotFoundException(AppStrings.ResourceNotFoundException), cancellationToken);
 
+    /// <summary>A page of the sample project's deployments, as the server pages them (MonitoringsService.DeploymentsPageSize).</summary>
+    public Task<ProjectDeploymentsDto> GetDeployments(Guid id, int? skip, CancellationToken cancellationToken)
+        => Load("deployments", () => MonitoringReads.Deployments(World.Get(id), skip ?? 0, DeploymentsPageSize), () => new ProjectDeploymentsDto(), cancellationToken);
+
+    /// <summary>The server's page of deployments (MonitoringsService.DeploymentsPageSize).</summary>
+    private const int DeploymentsPageSize = 20;
+
     public Task<ProjectPerformanceDto> GetPerformance(ProjectPerformanceRequestDto request, CancellationToken cancellationToken)
         => Load("performance", () => MonitoringReads.Performance(World.Get(request.MonitoringId), request, World.Now), () => new ProjectPerformanceDto { StepMinutes = request.StepMinutes }, cancellationToken);
 

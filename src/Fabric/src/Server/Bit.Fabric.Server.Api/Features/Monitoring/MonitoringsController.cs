@@ -54,6 +54,11 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
     public Task<ProjectMapDto> GetMap(Guid id, CancellationToken cancellationToken)
         => monitoringsService.GetMap(id, cancellationToken);
 
+    /// <summary>Read the same way by the AI tools (See MonitoringsService.GetDeployments).</summary>
+    [HttpGet("{id}")]
+    public Task<ProjectDeploymentsDto> GetDeployments(Guid id, int? skip, CancellationToken cancellationToken)
+        => monitoringsService.GetDeployments(id, skip ?? 0, MonitoringsService.DeploymentsPageSize, cancellationToken);
+
     /// <summary>The widths a bar may have, in minutes: a round, then the rollup and its multiples.</summary>
     private static readonly int[] performanceSteps = [1, ProjectRollup.BucketMinutes, 60, 360, 1440];
 

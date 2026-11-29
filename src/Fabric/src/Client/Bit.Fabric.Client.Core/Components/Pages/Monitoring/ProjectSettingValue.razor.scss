@@ -1,0 +1,28 @@
+@import '_monitoring.scss';
+
+.unset {
+    font-style: italic;
+    color: $bit-color-foreground-secondary;
+}
+
+.items {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+// A version, an id or a header reads as the app wrote it: left to right in every language, and wrapped anywhere.
+.code {
+    direction: ltr;
+    unicode-bidi: isolate;
+    overflow-wrap: anywhere;
+}
+
+.text {
+    font-weight: $bit-typography-fw-medium;
+}
+
+::deep .ltr {
+    direction: ltr;
+    unicode-bidi: isolate;
+}

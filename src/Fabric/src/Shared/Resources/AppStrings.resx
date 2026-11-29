@@ -12262,4 +12262,232 @@ In under 200 words: what holds and what doesn't, what I'd need besides it, and y
     <data name="AppHomeAnyLibraryObjectiveC" xml:space="preserve">
         <value>iPhone, iPad and Mac libraries, through a binding your AI writes</value>
     </data>
+    <data name="MonitoringDeployments" xml:space="preserve">
+        <value>Deployments</value>
+    </data>
+    <data name="MonitoringLoadingTheDeployments" xml:space="preserve">
+        <value>Loading the deployments</value>
+    </data>
+    <data name="MonitoringDeploymentsIntro" xml:space="preserve">
+        <value>Every deployment bit Fabric saw, newest first, with what it changed in your app&apos;s settings.</value>
+    </data>
+    <data name="MonitoringNoDeploymentYet" xml:space="preserve">
+        <value>No deployment yet</value>
+    </data>
+    <data name="MonitoringNoDeploymentYetHelp" xml:space="preserve">
+        <value>When a new version of your app goes out, it shows here: when it went out, its version, and what it changed in your app&apos;s settings.</value>
+    </data>
+    <data name="MonitoringDeploymentsNeedConnection" xml:space="preserve">
+        <value>bit Fabric can&apos;t see your deployments right now</value>
+    </data>
+    <data name="MonitoringDeploymentsNeedConnectionHelp" xml:space="preserve">
+        <value>It reads each deployment, and your app&apos;s settings after it, with the approval your app gave it. Reconnect it on the Settings tab, and your next deployment shows here.</value>
+    </data>
+    <data name="MonitoringDeploymentsPaused" xml:space="preserve">
+        <value>bit Fabric can&apos;t read your app right now, so a new deployment won&apos;t show here until it&apos;s reconnected on the Settings tab.</value>
+    </data>
+    <data name="MonitoringGoToSettings" xml:space="preserve">
+        <value>Go to Settings</value>
+    </data>
+    <data name="MonitoringRunningNow" xml:space="preserve">
+        <value>Running now</value>
+    </data>
+    <data name="MonitoringTemplateUpgraded" xml:space="preserve">
+        <value>Template upgraded</value>
+    </data>
+    <data name="MonitoringOneSettingChanged" xml:space="preserve">
+        <value>1 setting changed</value>
+    </data>
+    <data name="MonitoringSettingsChanged" xml:space="preserve">
+        <value>{0} settings changed</value>
+    </data>
+    <data name="MonitoringNoSettingChanged" xml:space="preserve">
+        <value>No setting changed</value>
+    </data>
+    <data name="MonitoringNoSettingChangedHelp" xml:space="preserve">
+        <value>Your app&apos;s settings are the same as before it.</value>
+    </data>
+    <data name="MonitoringSettingsNotRead" xml:space="preserve">
+        <value>Settings not read</value>
+    </data>
+    <data name="MonitoringSettingsNotReadHelp" xml:space="preserve">
+        <value>bit Fabric has no settings of your app from right after this deployment: it saw it before it read an app&apos;s settings, or couldn&apos;t read them then.</value>
+    </data>
+    <data name="MonitoringFirstSettingsRead" xml:space="preserve">
+        <value>First settings read</value>
+    </data>
+    <data name="MonitoringFirstSettingsReadHelp" xml:space="preserve">
+        <value>These are the first settings bit Fabric read from your app, so there was nothing before them to compare them with.</value>
+    </data>
+    <data name="MonitoringWhatChanged" xml:space="preserve">
+        <value>What changed</value>
+    </data>
+    <data name="MonitoringShowItsSettings" xml:space="preserve">
+        <value>Show all its settings</value>
+    </data>
+    <data name="MonitoringHideItsSettings" xml:space="preserve">
+        <value>Hide its settings</value>
+    </data>
+    <data name="MonitoringShowOlderDeployments" xml:space="preserve">
+        <value>Show older deployments</value>
+    </data>
+    <data name="MonitoringSettingTurnedOn" xml:space="preserve">
+        <value>{0} turned on</value>
+    </data>
+    <data name="MonitoringSettingTurnedOff" xml:space="preserve">
+        <value>{0} turned off</value>
+    </data>
+    <data name="MonitoringSettingOn" xml:space="preserve">
+        <value>On</value>
+    </data>
+    <data name="MonitoringSettingOff" xml:space="preserve">
+        <value>Off</value>
+    </data>
+    <data name="MonitoringSettingNotSet" xml:space="preserve">
+        <value>Not set</value>
+    </data>
+    <data name="MonitoringSettingNone" xml:space="preserve">
+        <value>None</value>
+    </data>
+    <data name="MonitoringChangedInThisDeployment" xml:space="preserve">
+        <value>Changed in this deployment</value>
+    </data>
+    <data name="MonitoringADayAgo" xml:space="preserve">
+        <value>a day ago</value>
+    </data>
+    <data name="MonitoringDaysAgo" xml:space="preserve">
+        <value>{0} days ago</value>
+    </data>
+    <data name="MonitoringAppVersion" xml:space="preserve">
+        <value>App version</value>
+    </data>
+    <data name="MonitoringCommit" xml:space="preserve">
+        <value>Commit</value>
+    </data>
+    <data name="MonitoringTemplate" xml:space="preserve">
+        <value>Template</value>
+    </data>
+    <data name="MonitoringSettingOption" xml:space="preserve">
+        <value>{0} option</value>
+    </data>
+    <data name="MonitoringSettingsGroupTemplate" xml:space="preserve">
+        <value>Template</value>
+    </data>
+    <data name="MonitoringSettingsGroupDeployment" xml:space="preserve">
+        <value>Deployment</value>
+    </data>
+    <data name="MonitoringSettingsGroupRendering" xml:space="preserve">
+        <value>Rendering</value>
+    </data>
+    <data name="MonitoringSettingsGroupCaching" xml:space="preserve">
+        <value>Caching</value>
+    </data>
+    <data name="MonitoringSettingsGroupSecurity" xml:space="preserve">
+        <value>Security</value>
+    </data>
+    <data name="MonitoringSettingsGroupLanguages" xml:space="preserve">
+        <value>Languages</value>
+    </data>
+    <data name="MonitoringSettingsGroupApps" xml:space="preserve">
+        <value>Apps and stores</value>
+    </data>
+    <data name="MonitoringSettingsGroupTelemetry" xml:space="preserve">
+        <value>Telemetry</value>
+    </data>
+    <data name="MonitoringSettingsGroupOther" xml:space="preserve">
+        <value>Other</value>
+    </data>
+    <data name="MonitoringSettingTemplateVersion" xml:space="preserve">
+        <value>Template version</value>
+    </data>
+    <data name="MonitoringSettingStartedAt" xml:space="preserve">
+        <value>Started</value>
+    </data>
+    <data name="MonitoringSettingDotnetVersion" xml:space="preserve">
+        <value>.NET version</value>
+    </data>
+    <data name="MonitoringSettingBlazorMode" xml:space="preserve">
+        <value>Blazor mode</value>
+    </data>
+    <data name="MonitoringSettingPrerender" xml:space="preserve">
+        <value>Pre-rendering</value>
+    </data>
+    <data name="MonitoringSettingServiceWorkerAssets" xml:space="preserve">
+        <value>Service worker&apos;s file list</value>
+    </data>
+    <data name="MonitoringSettingOutputCaching" xml:space="preserve">
+        <value>Output caching</value>
+    </data>
+    <data name="MonitoringSettingCdnEdgeCaching" xml:space="preserve">
+        <value>CDN edge caching</value>
+    </data>
+    <data name="MonitoringSettingCloudflarePurge" xml:space="preserve">
+        <value>Purging Cloudflare&apos;s cache</value>
+    </data>
+    <data name="MonitoringSettingHsts" xml:space="preserve">
+        <value>Strict-Transport-Security (HSTS)</value>
+    </data>
+    <data name="MonitoringSettingCsp" xml:space="preserve">
+        <value>Content-Security-Policy</value>
+    </data>
+    <data name="MonitoringSettingRateLimits" xml:space="preserve">
+        <value>Rate limit policies</value>
+    </data>
+    <data name="MonitoringSettingTwoFactorRequired" xml:space="preserve">
+        <value>Two-factor sign-in for everyone</value>
+    </data>
+    <data name="MonitoringSettingPasskeys" xml:space="preserve">
+        <value>Passkeys</value>
+    </data>
+    <data name="MonitoringSettingSignUpOpen" xml:space="preserve">
+        <value>Anyone can sign up</value>
+    </data>
+    <data name="MonitoringSettingLanguagesSupported" xml:space="preserve">
+        <value>Languages offered</value>
+    </data>
+    <data name="MonitoringSettingLanguagesDefault" xml:space="preserve">
+        <value>Default language</value>
+    </data>
+    <data name="MonitoringSettingAppStoreId" xml:space="preserve">
+        <value>App Store id</value>
+    </data>
+    <data name="MonitoringSettingGooglePlayId" xml:space="preserve">
+        <value>Google Play id</value>
+    </data>
+    <data name="MonitoringSettingMicrosoftStoreId" xml:space="preserve">
+        <value>Microsoft Store id</value>
+    </data>
+    <data name="MonitoringSettingMinimumAndroid" xml:space="preserve">
+        <value>Minimum Android version</value>
+    </data>
+    <data name="MonitoringSettingMinimumIos" xml:space="preserve">
+        <value>Minimum iOS version</value>
+    </data>
+    <data name="MonitoringSettingMinimumMacOS" xml:space="preserve">
+        <value>Minimum macOS version</value>
+    </data>
+    <data name="MonitoringSettingMinimumWindows" xml:space="preserve">
+        <value>Minimum Windows version</value>
+    </data>
+    <data name="MonitoringSettingMinimumWeb" xml:space="preserve">
+        <value>Minimum web version</value>
+    </data>
+    <data name="MonitoringSettingSampling" xml:space="preserve">
+        <value>Sampling</value>
+    </data>
+    <data name="MonitoringSettingDashboardLogs" xml:space="preserve">
+        <value>Logs the dashboard keeps</value>
+    </data>
+    <data name="MonitoringSettingDashboardTraces" xml:space="preserve">
+        <value>Traces the dashboard keeps</value>
+    </data>
+    <data name="MonitoringSettingOtlp" xml:space="preserve">
+        <value>OTLP exporter</value>
+    </data>
+    <data name="MonitoringSettingAzureMonitor" xml:space="preserve">
+        <value>Azure Monitor</value>
+    </data>
+    <data name="MonitoringSettingSentry" xml:space="preserve">
+        <value>Sentry</value>
+    </data>
 </root>

@@ -452,6 +452,8 @@ public static partial class MonitoringSamples
             ? null
             : (int)Math.Round(project.BaseMs * (0.85 + 0.3 * MonitoringNoise.Of($"{project.Key}:home", 0)));
 
+        AddDeployments(project);
+
         return project;
     }
 }

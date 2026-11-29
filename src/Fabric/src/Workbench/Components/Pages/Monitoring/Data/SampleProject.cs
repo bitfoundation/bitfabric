@@ -72,6 +72,9 @@ public sealed class SampleProject
 
     public List<ProjectStartDto> Starts { get; } = [];
 
+    /// <summary>Each deployment of <see cref="Starts"/>, oldest first, with the settings bit Fabric read right after it.</summary>
+    public List<SampleDeployment> Deployments { get; } = [];
+
     public List<ProjectMaintenanceWindowDto> Maintenance { get; } = [];
 
     /// <summary>A part the report gained or lost: when it first and last had it; a part missing here was always there.</summary>
@@ -165,6 +168,12 @@ public sealed class SampleUpdate
     /// <summary>Null for bit Fabric's own.</summary>
     public string? Author { get; init; }
 }
+
+/// <summary>
+/// A deployment as the server keeps it (See ProjectStart): the app's settings right after it and those bit Fabric held
+/// before it, as JSON, null where it has none.
+/// </summary>
+public sealed record SampleDeployment(Guid Id, DateTimeOffset At, string? ApplicationVersion, string? TemplateVersion, string? Settings, string? SettingsBefore);
 
 /// <summary>A member of the sample team, who alerts can reach.</summary>
 public sealed record SampleMember(Guid UserId, string Name, string? Email, string? PhoneNumber);

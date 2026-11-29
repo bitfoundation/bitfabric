@@ -12262,4 +12262,232 @@
     <data name="AppHomeAnyLibraryObjectiveC" xml:space="preserve">
         <value>کتابخانه‌های iPhone، iPad و Mac، با یک binding که AI شما می‌نویسد</value>
     </data>
+    <data name="MonitoringDeployments" xml:space="preserve">
+        <value>Deployها</value>
+    </data>
+    <data name="MonitoringLoadingTheDeployments" xml:space="preserve">
+        <value>در حال بارگذاری Deployها</value>
+    </data>
+    <data name="MonitoringDeploymentsIntro" xml:space="preserve">
+        <value>هر Deploy که bit Fabric دیده است، تازه‌ترین در بالا، با آنچه در تنظیمات اپ شما تغییر داد.</value>
+    </data>
+    <data name="MonitoringNoDeploymentYet" xml:space="preserve">
+        <value>هنوز Deployی دیده نشده</value>
+    </data>
+    <data name="MonitoringNoDeploymentYetHelp" xml:space="preserve">
+        <value>وقتی نسخهٔ تازه‌ای از اپ شما منتشر شود، اینجا نشان داده می‌شود: کی منتشر شد، نسخه‌اش و آنچه در تنظیمات اپ شما تغییر داد.</value>
+    </data>
+    <data name="MonitoringDeploymentsNeedConnection" xml:space="preserve">
+        <value>bit Fabric الان Deployهای شما را نمی‌بیند</value>
+    </data>
+    <data name="MonitoringDeploymentsNeedConnectionHelp" xml:space="preserve">
+        <value>bit Fabric هر Deploy و تنظیمات اپ پس از آن را با مجوزی می‌خواند که اپ شما به آن داده است. در زبانهٔ تنظیمات دوباره وصلش کنید تا Deploy بعدی شما اینجا نشان داده شود.</value>
+    </data>
+    <data name="MonitoringDeploymentsPaused" xml:space="preserve">
+        <value>bit Fabric الان نمی‌تواند اپ شما را بخواند، پس تا وقتی در زبانهٔ تنظیمات دوباره وصل نشود، Deploy تازه‌ای اینجا نشان داده نمی‌شود.</value>
+    </data>
+    <data name="MonitoringGoToSettings" xml:space="preserve">
+        <value>رفتن به تنظیمات</value>
+    </data>
+    <data name="MonitoringRunningNow" xml:space="preserve">
+        <value>در حال اجرا</value>
+    </data>
+    <data name="MonitoringTemplateUpgraded" xml:space="preserve">
+        <value>Template به‌روز شد</value>
+    </data>
+    <data name="MonitoringOneSettingChanged" xml:space="preserve">
+        <value>۱ تنظیم تغییر کرد</value>
+    </data>
+    <data name="MonitoringSettingsChanged" xml:space="preserve">
+        <value>{0} تنظیم تغییر کرد</value>
+    </data>
+    <data name="MonitoringNoSettingChanged" xml:space="preserve">
+        <value>هیچ تنظیمی تغییر نکرد</value>
+    </data>
+    <data name="MonitoringNoSettingChangedHelp" xml:space="preserve">
+        <value>تنظیمات اپ شما همان است که پیش از آن بود.</value>
+    </data>
+    <data name="MonitoringSettingsNotRead" xml:space="preserve">
+        <value>تنظیمات خوانده نشد</value>
+    </data>
+    <data name="MonitoringSettingsNotReadHelp" xml:space="preserve">
+        <value>bit Fabric تنظیمات اپ شما را از درست پس از این Deploy ندارد: یا آن را پیش از آنکه تنظیمات اپ‌ها را بخواند دیده، یا آن موقع نتوانسته آن‌ها را بخواند.</value>
+    </data>
+    <data name="MonitoringFirstSettingsRead" xml:space="preserve">
+        <value>نخستین خواندن تنظیمات</value>
+    </data>
+    <data name="MonitoringFirstSettingsReadHelp" xml:space="preserve">
+        <value>این‌ها نخستین تنظیماتی است که bit Fabric از اپ شما خواند، پس چیزی پیش از آن نبود که با آن مقایسه شود.</value>
+    </data>
+    <data name="MonitoringWhatChanged" xml:space="preserve">
+        <value>چه چیزی تغییر کرد</value>
+    </data>
+    <data name="MonitoringShowItsSettings" xml:space="preserve">
+        <value>نمایش همهٔ تنظیماتش</value>
+    </data>
+    <data name="MonitoringHideItsSettings" xml:space="preserve">
+        <value>پنهان کردن تنظیماتش</value>
+    </data>
+    <data name="MonitoringShowOlderDeployments" xml:space="preserve">
+        <value>نمایش Deployهای قدیمی‌تر</value>
+    </data>
+    <data name="MonitoringSettingTurnedOn" xml:space="preserve">
+        <value>{0} روشن شد</value>
+    </data>
+    <data name="MonitoringSettingTurnedOff" xml:space="preserve">
+        <value>{0} خاموش شد</value>
+    </data>
+    <data name="MonitoringSettingOn" xml:space="preserve">
+        <value>روشن</value>
+    </data>
+    <data name="MonitoringSettingOff" xml:space="preserve">
+        <value>خاموش</value>
+    </data>
+    <data name="MonitoringSettingNotSet" xml:space="preserve">
+        <value>تنظیم نشده</value>
+    </data>
+    <data name="MonitoringSettingNone" xml:space="preserve">
+        <value>هیچ</value>
+    </data>
+    <data name="MonitoringChangedInThisDeployment" xml:space="preserve">
+        <value>در این Deploy تغییر کرد</value>
+    </data>
+    <data name="MonitoringADayAgo" xml:space="preserve">
+        <value>یک روز پیش</value>
+    </data>
+    <data name="MonitoringDaysAgo" xml:space="preserve">
+        <value>{0} روز پیش</value>
+    </data>
+    <data name="MonitoringAppVersion" xml:space="preserve">
+        <value>نسخهٔ اپ</value>
+    </data>
+    <data name="MonitoringCommit" xml:space="preserve">
+        <value>Commit</value>
+    </data>
+    <data name="MonitoringTemplate" xml:space="preserve">
+        <value>Template</value>
+    </data>
+    <data name="MonitoringSettingOption" xml:space="preserve">
+        <value>گزینهٔ {0}</value>
+    </data>
+    <data name="MonitoringSettingsGroupTemplate" xml:space="preserve">
+        <value>Template</value>
+    </data>
+    <data name="MonitoringSettingsGroupDeployment" xml:space="preserve">
+        <value>Deploy</value>
+    </data>
+    <data name="MonitoringSettingsGroupRendering" xml:space="preserve">
+        <value>رندر</value>
+    </data>
+    <data name="MonitoringSettingsGroupCaching" xml:space="preserve">
+        <value>Cache</value>
+    </data>
+    <data name="MonitoringSettingsGroupSecurity" xml:space="preserve">
+        <value>امنیت</value>
+    </data>
+    <data name="MonitoringSettingsGroupLanguages" xml:space="preserve">
+        <value>زبان‌ها</value>
+    </data>
+    <data name="MonitoringSettingsGroupApps" xml:space="preserve">
+        <value>اپ‌ها و Storeها</value>
+    </data>
+    <data name="MonitoringSettingsGroupTelemetry" xml:space="preserve">
+        <value>Telemetry</value>
+    </data>
+    <data name="MonitoringSettingsGroupOther" xml:space="preserve">
+        <value>سایر</value>
+    </data>
+    <data name="MonitoringSettingTemplateVersion" xml:space="preserve">
+        <value>نسخهٔ Template</value>
+    </data>
+    <data name="MonitoringSettingStartedAt" xml:space="preserve">
+        <value>شروع به کار</value>
+    </data>
+    <data name="MonitoringSettingDotnetVersion" xml:space="preserve">
+        <value>نسخهٔ &#x200E;.NET</value>
+    </data>
+    <data name="MonitoringSettingBlazorMode" xml:space="preserve">
+        <value>حالت Blazor</value>
+    </data>
+    <data name="MonitoringSettingPrerender" xml:space="preserve">
+        <value>Pre-rendering</value>
+    </data>
+    <data name="MonitoringSettingServiceWorkerAssets" xml:space="preserve">
+        <value>فهرست فایل‌های Service worker</value>
+    </data>
+    <data name="MonitoringSettingOutputCaching" xml:space="preserve">
+        <value>Output caching</value>
+    </data>
+    <data name="MonitoringSettingCdnEdgeCaching" xml:space="preserve">
+        <value>Cache در لبهٔ CDN</value>
+    </data>
+    <data name="MonitoringSettingCloudflarePurge" xml:space="preserve">
+        <value>پاک کردن Cache در Cloudflare</value>
+    </data>
+    <data name="MonitoringSettingHsts" xml:space="preserve">
+        <value>Strict-Transport-Security (HSTS)</value>
+    </data>
+    <data name="MonitoringSettingCsp" xml:space="preserve">
+        <value>Content-Security-Policy</value>
+    </data>
+    <data name="MonitoringSettingRateLimits" xml:space="preserve">
+        <value>سیاست‌های Rate limit</value>
+    </data>
+    <data name="MonitoringSettingTwoFactorRequired" xml:space="preserve">
+        <value>ورود دومرحله‌ای برای همه</value>
+    </data>
+    <data name="MonitoringSettingPasskeys" xml:space="preserve">
+        <value>Passkeyها</value>
+    </data>
+    <data name="MonitoringSettingSignUpOpen" xml:space="preserve">
+        <value>هر کسی می‌تواند ثبت‌نام کند</value>
+    </data>
+    <data name="MonitoringSettingLanguagesSupported" xml:space="preserve">
+        <value>زبان‌های اپ</value>
+    </data>
+    <data name="MonitoringSettingLanguagesDefault" xml:space="preserve">
+        <value>زبان پیش‌فرض</value>
+    </data>
+    <data name="MonitoringSettingAppStoreId" xml:space="preserve">
+        <value>شناسهٔ App Store</value>
+    </data>
+    <data name="MonitoringSettingGooglePlayId" xml:space="preserve">
+        <value>شناسهٔ Google Play</value>
+    </data>
+    <data name="MonitoringSettingMicrosoftStoreId" xml:space="preserve">
+        <value>شناسهٔ Microsoft Store</value>
+    </data>
+    <data name="MonitoringSettingMinimumAndroid" xml:space="preserve">
+        <value>کمترین نسخهٔ Android</value>
+    </data>
+    <data name="MonitoringSettingMinimumIos" xml:space="preserve">
+        <value>کمترین نسخهٔ iOS</value>
+    </data>
+    <data name="MonitoringSettingMinimumMacOS" xml:space="preserve">
+        <value>کمترین نسخهٔ macOS</value>
+    </data>
+    <data name="MonitoringSettingMinimumWindows" xml:space="preserve">
+        <value>کمترین نسخهٔ Windows</value>
+    </data>
+    <data name="MonitoringSettingMinimumWeb" xml:space="preserve">
+        <value>کمترین نسخهٔ وب</value>
+    </data>
+    <data name="MonitoringSettingSampling" xml:space="preserve">
+        <value>Sampling</value>
+    </data>
+    <data name="MonitoringSettingDashboardLogs" xml:space="preserve">
+        <value>تعداد Logهایی که Dashboard نگه می‌دارد</value>
+    </data>
+    <data name="MonitoringSettingDashboardTraces" xml:space="preserve">
+        <value>تعداد Traceهایی که Dashboard نگه می‌دارد</value>
+    </data>
+    <data name="MonitoringSettingOtlp" xml:space="preserve">
+        <value>OTLP exporter</value>
+    </data>
+    <data name="MonitoringSettingAzureMonitor" xml:space="preserve">
+        <value>Azure Monitor</value>
+    </data>
+    <data name="MonitoringSettingSentry" xml:space="preserve">
+        <value>Sentry</value>
+    </data>
 </root>

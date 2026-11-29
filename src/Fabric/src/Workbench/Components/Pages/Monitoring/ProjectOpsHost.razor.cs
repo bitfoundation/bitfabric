@@ -25,6 +25,7 @@ public partial class ProjectOpsHost
     {
         ["test-alert"] = ("alerts", ".alerts .actions button:last-of-type"),
         ["credits"] = ("sla", "section[aria-labelledby='credits-title'] button"),
+        ["deployment-settings"] = ("deployments", ".deployments .card-actions button"),
         ["disconnect"] = ("settings", "section[aria-labelledby='connection-title'] .actions button"),
         ["remove"] = ("settings", "section[aria-labelledby='remove-title'] .actions button")
     };
@@ -32,7 +33,7 @@ public partial class ProjectOpsHost
     private bool isPressed;
 
     /// <summary>The project page's tabs, as its address names them (See ProjectPage), Overview first.</summary>
-    public static readonly string[] Tabs = ["overview", "map", "history", "incidents", "performance", "scans", "sla", "locations", "status", "alerts", "settings"];
+    public static readonly string[] Tabs = ["overview", "map", "history", "incidents", "performance", "scans", "sla", "locations", "status", "alerts", "deployments", "settings"];
 
     /// <summary>The picked project, or Your app; a project the view added on the add page counts too, while the view lasts.</summary>
     private SampleProject? Opened => World.Find(Scenario.GetSwitch(ProjectSwitch) ?? DefaultProject) ?? World.Find(DefaultProject);
