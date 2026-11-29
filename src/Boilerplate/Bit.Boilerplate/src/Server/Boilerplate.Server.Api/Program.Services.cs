@@ -1108,12 +1108,6 @@ public static partial class Program
             }
         }
 
-        // Remove it if a service other than bit Fabric watches the app from outside.
-        if (builder.Environment.IsDevelopment() is false)
-        {
-            healthChecksBuilder.AddCheck<BitFabricHealthCheck>("bitFabric", failureStatus: HealthStatus.Degraded, tags: [HealthCheckCategories.Integrations], timeout: TimeSpan.FromSeconds(5));
-        }
-
         // Outside development, a dependency without its settings gets a stand-in that /healthz marks as not configured. It reports
         // Healthy, or Degraded with degradedWhenNotConfigured. A project that doesn't use a dependency should remove its code.
         var reportNotConfigured = builder.Environment.IsDevelopment() is false;

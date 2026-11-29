@@ -363,10 +363,6 @@ provider outage does not take an otherwise healthy instance out of the load bala
   site that is down; set `HealthChecks:BypassWebsitesCache` to false to request the addresses as they are. List them in `appsettings.json`, or as one value separated by commas or spaces, which a single
   environment variable carries (`HealthChecks__Websites`), and so does one GitHub variable of the deployment. With none
   listed there's no entry, as the check is optional.
-- **`bitFabric`**: outside development, whether [bit Fabric](https://bitfabric.co) holds an OAuth grant on the app, since
-  checks nobody reads from outside go down with the server. It says so in its description and its `Connected` data, and
-  reports Healthy either way: bit Fabric reads the public `/health` exactly while it isn't connected, and knows that on
-  its own. Remove it if another service watches the app from outside.
 - **`otlp`**: sends an empty log export, which carries no telemetry, where Belemetry sends the app's logs:
   `OTEL_EXPORTER_OTLP_LOGS_ENDPOINT` or `OTEL_EXPORTER_OTLP_ENDPOINT` with `OTEL_EXPORTER_OTLP_PROTOCOL` and
   `OTEL_EXPORTER_OTLP_HEADERS`, or `Belemetry:OtlpEndpoint` when only that is set. A wrong API key header (401, or a

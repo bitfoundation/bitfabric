@@ -477,7 +477,6 @@ public partial class HealthCheckIntegrationTests
         ["hangfire"] = HealthCheckCategories.Platform,
         ["appCertificate"] = HealthCheckCategories.Platform,
         ["fileStorage"] = HealthCheckCategories.Platform,
-        ["bitFabric"] = HealthCheckCategories.Integrations,
         //#if (sentry == true)
         ["sentry"] = HealthCheckCategories.Integrations,
         //#endif
@@ -848,89 +847,12 @@ public partial class HealthCheckIntegrationTests
             AssertCategory(registration);
         }
 
-        var bitFabric = registrations.SingleOrDefault(r => r.Name is "bitFabric");
-        Assert.IsNotNull(bitFabric, "Outside development, bitFabric says whether anything reads these checks from outside the server.");
-        Assert.AreEqual(HealthStatus.Degraded, bitFabric.FailureStatus, "bit Fabric not being connected must not take the instance out of rotation.");
-        Assert.AreNotEqual(Timeout.InfiniteTimeSpan, bitFabric.Timeout);
-        AssertCategory(bitFabric);
-
         Assert.DoesNotContain(r => r.Name is "otlp", registrations, "A deployment can send its telemetry only to Application Insights or Sentry, so a missing OTLP endpoint is no setup gap.");
         Assert.DoesNotContain(r => r.Name is "aspireDashboard", registrations, "Only a Docker Compose deployment has an Aspire dashboard next to it.");
         //#if (signalR == true)
 
         Assert.DoesNotContain(r => r.Name is "azureSignalR", registrations, "Without Azure SignalR the app serves SignalR itself, so a missing connection string is no setup gap.");
         //#endif
-    }
-
-    /// <summary>
-    /// <c>bitFabric</c> says it is connected only while bit Fabric's own client holds a grant, so a host that merely starts
-    /// with its name doesn't count. It is Healthy either way: a broken connection is exactly when bit Fabric reads the public
-    /// /health, and it knows on its own that it isn't connected. It runs directly, as the test server runs in development,
-    /// where it isn't registered.
-    /// </summary>
-    [TestMethod]
-    public async Task BitFabricHealthCheck_Should_SayConnectedOnlyForAGrantOfBitFabricItself_AndStayHealthy()
-    {
-        await using var server = new AppTestServer();
-        await server.Build().Start(TestContext.CancellationToken);
-
-        await using var client = server.CreateAppClient();
-        var (_, userId) = await TestAccountUtils.CreateAndSignIn(client, TestContext.CancellationToken);
-
-        var sessionId = Guid.CreateSequentialGuid();
-
-        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
-        {
-            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-            await dbContext.UserSessions.AddAsync(new UserSession
-            {
-                Id = sessionId,
-                UserId = userId,
-                StartedOn = DateTimeOffset.UtcNow.ToUnixTimeSeconds(),
-                OAuthGrant = new OAuthGrant
-                {
-                    ClientId = "https://api.bitfabric.co.example.test/client.json",
-                    Scope = "dev-mcp",
-                    Resource = "https://example.test/dev-mcp",
-                    RefreshTokenId = Guid.CreateVersion7()
-                }
-            }, TestContext.CancellationToken);
-            await dbContext.SaveChangesAsync(TestContext.CancellationToken);
-        }
-
-        try
-        {
-            var lookAlike = await CheckBitFabric(server);
-            Assert.AreEqual(HealthStatus.Healthy, lookAlike.Status, lookAlike.Description);
-            Assert.IsFalse((bool)lookAlike.Data[BitFabricHealthCheck.Connected], lookAlike.Description);
-            Assert.Contains("isn't connected", lookAlike.Description!);
-
-            await using (var scope = server.ApiApp.Services.CreateAsyncScope())
-            {
-                await scope.ServiceProvider.GetRequiredService<AppDbContext>().OAuthGrants
-                    .Where(grant => grant.UserSessionId == sessionId)
-                    .ExecuteUpdateAsync(setters => setters.SetProperty(grant => grant.ClientId, "https://api.bitfabric.co/oauth/client.json"), TestContext.CancellationToken);
-            }
-
-            var connected = await CheckBitFabric(server);
-            Assert.AreEqual(HealthStatus.Healthy, connected.Status, connected.Description);
-            Assert.IsTrue((bool)connected.Data[BitFabricHealthCheck.Connected], connected.Description);
-        }
-        finally
-        {
-            await using var scope = server.ApiApp.Services.CreateAsyncScope();
-            await scope.ServiceProvider.GetRequiredService<AppDbContext>().UserSessions
-                .Where(session => session.Id == sessionId)
-                .ExecuteDeleteAsync(TestContext.CancellationToken);
-        }
-    }
-
-    private async Task<HealthCheckResult> CheckBitFabric(AppTestServer server)
-    {
-        await using var scope = server.ApiApp.Services.CreateAsyncScope();
-        var check = ActivatorUtilities.CreateInstance<BitFabricHealthCheck>(scope.ServiceProvider);
-
-        return await check.CheckHealthAsync(new HealthCheckContext { Registration = new("bitFabric", check, HealthStatus.Degraded, null) }, TestContext.CancellationToken);
     }
 
     /// <summary>

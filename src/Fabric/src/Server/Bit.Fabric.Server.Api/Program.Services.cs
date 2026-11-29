@@ -934,9 +934,6 @@ public static partial class Program
             }
         }
 
-        // The template's bitFabric check, which says whether bit Fabric watches the app, isn't registered here: this is bit Fabric,
-        // and an outside monitor watches it, since it can't report its own outage.
-
         // Outside development, a dependency without its settings gets a stand-in that /healthz marks as not configured. It reports
         // Healthy, or Degraded with degradedWhenNotConfigured. A project that doesn't use a dependency should remove its code.
         var reportNotConfigured = builder.Environment.IsDevelopment() is false;
