@@ -1108,17 +1108,14 @@ public static partial class Program
             }
         }
 
-        // Remove it if a service other than bit Fabric watches the app from outside. It reports Healthy either way, and says
-        // whether bit Fabric is connected (See BitFabricHealthCheck).
+        // Remove it if a service other than bit Fabric watches the app from outside.
         if (builder.Environment.IsDevelopment() is false)
         {
             healthChecksBuilder.AddCheck<BitFabricHealthCheck>("bitFabric", failureStatus: HealthStatus.Degraded, tags: [HealthCheckCategories.Integrations], timeout: TimeSpan.FromSeconds(5));
         }
 
-        // Outside development, a dependency whose settings are missing gets a stand-in that /healthz marks as not configured,
-        // and which reports Healthy: the app works without it, and a project that doesn't use the dependency removes its code.
-        // With degradedWhenNotConfigured, it reports Degraded instead, for a dependency whose missing settings must not go
-        // unnoticed: one a quick test of the app doesn't show isn't working, or one that important flows rely on.
+        // Outside development, a dependency without its settings gets a stand-in that /healthz marks as not configured. It reports
+        // Healthy, or Degraded with degradedWhenNotConfigured. A project that doesn't use a dependency should remove its code.
         var reportNotConfigured = builder.Environment.IsDevelopment() is false;
         // addCheck gets the tags to register the check with, so it carries the same category as its stand-in.
         void AddCheckIfConfigured(string name, string category, bool configured, string settings, Action<string[]> addCheck, bool degradedWhenNotConfigured = false)
@@ -1139,22 +1136,17 @@ public static partial class Program
             => AddCheckIfConfigured(name, category, configured, settings, _ => healthChecksBuilder.AddCachedCheck(name, category, factory, cacheDuration, timeout), degradedWhenNotConfigured);
 
         // Half a minute, as file storage above: one call to the SMS provider for every monitor reading in it.
-        // Sign-in codes and other important messages go out by SMS, so its missing settings report Degraded.
         AddCachedCheckIfConfigured("sms", HealthCheckCategories.Messaging, appSettings.Sms?.Configured is true, "Sms",
             sp => ActivatorUtilities.CreateInstance<TwilioHealthCheck>(sp), cacheDuration: TimeSpan.FromSeconds(30), timeout: TimeSpan.FromSeconds(5), degradedWhenNotConfigured: true);
         healthChecksBuilder.TalksTo("sms", "Twilio", "api.twilio.com");
 
         //#if (cloudflare == true)
-        // A quick test of the app doesn't show it isn't working, and finding that out later is expensive, so its missing
-        // settings report Degraded.
         AddCachedCheckIfConfigured("cloudflare", HealthCheckCategories.Platform, appSettings.Cloudflare?.Configured is true, "Cloudflare",
             sp => ActivatorUtilities.CreateInstance<CloudflareHealthCheck>(sp), cacheDuration: TimeSpan.FromMinutes(5), timeout: TimeSpan.FromSeconds(10), degradedWhenNotConfigured: true);
         healthChecksBuilder.TalksTo("cloudflare", "Cloudflare", "api.cloudflare.com");
         //#endif
 
         //#if (sentry == true)
-        // A quick test of the app doesn't show it isn't working, and finding that out later is expensive, so its missing
-        // settings report Degraded.
         AddCachedCheckIfConfigured("sentry", HealthCheckCategories.Integrations, string.IsNullOrWhiteSpace(configuration["Sentry:Dsn"]) is false, "Sentry:Dsn",
             sp => ActivatorUtilities.CreateInstance<SentryHealthCheck>(sp), cacheDuration: TimeSpan.FromMinutes(5), timeout: TimeSpan.FromSeconds(10), degradedWhenNotConfigured: true);
         // The DSN's host only: its user name is the project's key.
@@ -1162,8 +1154,6 @@ public static partial class Program
         //#endif
 
         //#if (appInsights == true)
-        // A quick test of the app doesn't show it isn't working, and finding that out later is expensive, so its missing
-        // settings report Degraded.
         AddCachedCheckIfConfigured("appInsights", HealthCheckCategories.Integrations, string.IsNullOrWhiteSpace(configuration["ApplicationInsights:ConnectionString"]) is false, "ApplicationInsights:ConnectionString",
             sp => ActivatorUtilities.CreateInstance<AppInsightsHealthCheck>(sp), cacheDuration: TimeSpan.FromMinutes(5), timeout: TimeSpan.FromSeconds(10), degradedWhenNotConfigured: true);
         // The ingestion endpoint's host only: the connection string's instrumentation key stays out.

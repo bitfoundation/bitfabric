@@ -3,10 +3,9 @@ using Microsoft.Extensions.Diagnostics.HealthChecks;
 namespace Boilerplate.Server.Api.Infrastructure.HealthChecks;
 
 /// <summary>
-/// Checks nobody reads from outside go down with the server, so this says whether bit Fabric, which reads them, is connected:
-/// in its description and in its <see cref="Connected"/> data, which /healthz reports. It is Healthy either way, so the app's
-/// public /health doesn't drop for it: a broken connection is exactly when bit Fabric reads that /health, and bit Fabric
-/// knows on its own that it isn't connected.
+/// Checks nobody reads from outside go down with the server, so this says whether bit Fabric, which reads them, is connected,
+/// in its description and in its <see cref="Connected"/> data, which /healthz reports. The app's owner sees that it isn't,
+/// and it still reports Healthy.
 /// </summary>
 public partial class BitFabricHealthCheck : IHealthCheck
 {

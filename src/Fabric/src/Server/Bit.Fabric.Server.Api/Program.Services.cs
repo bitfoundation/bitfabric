@@ -937,10 +937,8 @@ public static partial class Program
         // The template's bitFabric check, which says whether bit Fabric watches the app, isn't registered here: this is bit Fabric,
         // and an outside monitor watches it, since it can't report its own outage.
 
-        // Outside development, a dependency whose settings are missing gets a stand-in that /healthz marks as not configured,
-        // and which reports Healthy: the app works without it, and a project that doesn't use the dependency removes its code.
-        // With degradedWhenNotConfigured, it reports Degraded instead, for a dependency whose missing settings must not go
-        // unnoticed: one a quick test of the app doesn't show isn't working, or one that important flows rely on.
+        // Outside development, a dependency without its settings gets a stand-in that /healthz marks as not configured. It reports
+        // Healthy, or Degraded with degradedWhenNotConfigured. A project that doesn't use a dependency should remove its code.
         var reportNotConfigured = builder.Environment.IsDevelopment() is false;
         // addCheck gets the tags to register the check with, so it carries the same category as its stand-in.
         void AddCheckIfConfigured(string name, string category, bool configured, string settings, Action<string[]> addCheck, bool degradedWhenNotConfigured = false)
@@ -961,15 +959,13 @@ public static partial class Program
             => AddCheckIfConfigured(name, category, configured, settings, _ => healthChecksBuilder.AddCachedCheck(name, category, factory, cacheDuration, timeout), degradedWhenNotConfigured);
 
         // Half a minute, as file storage above: one call to the SMS provider for every monitor reading in it.
-        // Sign-in codes and other important messages go out by SMS, so its missing settings report Degraded.
         AddCachedCheckIfConfigured("sms", HealthCheckCategories.Messaging, appSettings.Sms?.Configured is true, "Sms",
             sp => ActivatorUtilities.CreateInstance<TwilioHealthCheck>(sp), cacheDuration: TimeSpan.FromSeconds(30), timeout: TimeSpan.FromSeconds(5), degradedWhenNotConfigured: true);
         healthChecksBuilder.TalksTo("sms", "Twilio", "api.twilio.com");
 
         var backupsConnectionString = configuration.GetConnectionString("backups");
 
-        // Only Production is backed up, so elsewhere the entry is left out rather than reported as not configured. There, its
-        // missing settings report Degraded, as Cloudflare's do: nothing shows that backups aren't made until one is needed.
+        // Only Production is backed up, so elsewhere the entry is left out rather than reported as not configured.
         if (string.IsNullOrWhiteSpace(backupsConnectionString) is false || AppEnvironment.IsProduction())
         {
             AddCachedCheckIfConfigured("backup", HealthCheckCategories.Platform, string.IsNullOrWhiteSpace(backupsConnectionString) is false, "ConnectionStrings:backups",
@@ -980,8 +976,6 @@ public static partial class Program
             healthChecksBuilder.Describe("backup", "Backups", "CloudUpload", "The backup job copied the database and the files within the last seven hours.");
         }
 
-        // A quick test of the app doesn't show it isn't working, and finding that out later is expensive, so its missing
-        // settings report Degraded.
         AddCachedCheckIfConfigured("cloudflare", HealthCheckCategories.Platform, appSettings.Cloudflare?.Configured is true, "Cloudflare",
             sp => ActivatorUtilities.CreateInstance<CloudflareHealthCheck>(sp), cacheDuration: TimeSpan.FromMinutes(5), timeout: TimeSpan.FromSeconds(10), degradedWhenNotConfigured: true);
         healthChecksBuilder.TalksTo("cloudflare", "Cloudflare", "api.cloudflare.com");
