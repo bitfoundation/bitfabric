@@ -138,6 +138,7 @@ public partial class HomePageSeoTests
         Assert.IsLessThan(LlmsFullMaxBytes, bytes, $"/llms-full.txt is {bytes} bytes.");
 
         // The band most pages end with is there once, where it first appears, its heading with it.
+        Assert.Contains($"{server.ApiAppAddress.ToString().TrimEnd('/')}/evaluate-mcp", full[..2000], "/llms-full.txt names bit Fabric's own agent at its head.");
         Assert.HasCount(1, Regex.Matches(full, Regex.Escape(AppStrings.AppHomeFinalText)), "/llms-full.txt gives a part several pages share once.");
         Assert.HasCount(1, Regex.Matches(full, $"# {Regex.Escape(AppStrings.AppHomeFinalTitle)}\n"), "Its heading goes with it.");
 

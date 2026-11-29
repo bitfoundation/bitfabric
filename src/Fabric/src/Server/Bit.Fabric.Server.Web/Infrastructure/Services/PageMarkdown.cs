@@ -113,7 +113,7 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
     /// and with each part several pages share once (<see cref="WithoutRepeats"/>). Null when a page can't be read, so an
     /// incomplete site is never served or cached. One request makes them at a time; the others wait and find them in the cache.
     /// </summary>
-    public async Task<string?> All(IEnumerable<string> pages, Uri origin, CancellationToken cancellationToken)
+    public async Task<string?> All(IEnumerable<string> pages, Uri origin, CancellationToken cancellationToken, Uri? api = null)
     {
         await allPages.WaitAsync(cancellationToken);
 
@@ -122,6 +122,13 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
             var text = new StringBuilder();
             text.Append("# bit Fabric: every page of bitfabric.co\n\n");
             text.Append("> Each public page of the site as Markdown, in English, one after another under its address. A part several pages share is given once, where it first appears. The site's index is llms.txt.\n");
+
+            // Where a question the pages don't settle goes: bit Fabric's own agent, at the api's address (See EvaluationMcpServer)
+            if (api is not null)
+            {
+                text.Append("> A question these pages don't settle goes to bit Fabric's own agent: the MCP server at ").Append(api.ToString().TrimEnd('/'))
+                    .Append("/evaluate-mcp, with no sign-in, whose AskBitFabric tool answers one question and EvaluateBitFabric weighs a business's app.\n");
+            }
 
             var seen = new HashSet<string>(StringComparer.Ordinal);
 

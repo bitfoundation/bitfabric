@@ -307,8 +307,10 @@ public static partial class WebApplicationExtensions
 
             app.MapGet("/llms-full.txt", [AppResponseCache(SharedMaxAge = 3600 * 24)] async (HttpContext context, PageMarkdown pageMarkdown) =>
             {
+                var api = new Uri(context.Request.GetBaseUrl(), context.RequestServices.GetRequiredService<IConfiguration>().GetServerAddress());
+
                 // A page that can't be read fails the whole file rather than leaving it out: a 503 isn't cached, a partial site would be.
-                if (await pageMarkdown.All(markdownPages, context.Request.GetBaseUrl(), context.RequestAborted) is not { } full)
+                if (await pageMarkdown.All(markdownPages, context.Request.GetBaseUrl(), context.RequestAborted, api) is not { } full)
                 {
                     context.Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
                     return;

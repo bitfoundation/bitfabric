@@ -16,7 +16,7 @@ namespace Bit.Fabric.Server.Api.Features.Evaluation;
 /// each claim linked to where it can be checked. It shares the api's one MCP server registration with /mcp, /dev-mcp and /docs-mcp, each
 /// session taking the tools of the path it was opened on (See DevMcpServiceCollectionExtensions).
 /// </summary>
-public class EvaluationMcpServer
+public class EvaluationMcpServer(IConfiguration configuration)
 {
     public const string Path = "/evaluate-mcp";
 
@@ -24,11 +24,16 @@ public class EvaluationMcpServer
 
     public const string AskToolName = "AskBitFabric";
 
-    /// <summary>How many evaluations one caller gets an hour: each runs a model, which this server pays for.</summary>
+    /// <summary>
+    /// How many calls of either tool one caller gets an hour: each runs a model, which this server pays for. EvaluationMcp:CallsPerHour
+    /// raises it on a machine whose own readers all call from one address, as a cold read of a local run does.
+    /// </summary>
     public const int EvaluationsPerHour = 10;
 
-    /// <summary>How many evaluations every caller gets together a day: the ceiling of what this server pays for them.</summary>
+    /// <summary>How many calls every caller gets together a day: the ceiling of what this server pays for them (EvaluationMcp:CallsPerDay).</summary>
     public const int EvaluationsPerDay = 300;
+
+    private readonly int callsPerHour = configuration.GetValue("EvaluationMcp:CallsPerHour", EvaluationsPerHour);
 
     /// <summary>The longest each argument may be: a business and its needs take a few lines.</summary>
     public const int MaxArgumentLength = 1000;
@@ -40,13 +45,13 @@ public class EvaluationMcpServer
     private const int MaxOutputTokens = 8000;
     public const int MaxToolCalls = 6;
 
-    private readonly PartitionedRateLimiter<HttpContext> everyone = PartitionedRateLimiter.Create<HttpContext, string>(_ =>
-        RateLimitPartition.GetFixedWindowLimiter("everyone", _ => new FixedWindowRateLimiterOptions { PermitLimit = EvaluationsPerDay, Window = TimeSpan.FromDays(1) }));
+    private readonly PartitionedRateLimiter<HttpContext> everyone = Limiter(_ => "everyone", configuration.GetValue("EvaluationMcp:CallsPerDay", EvaluationsPerDay), TimeSpan.FromDays(1));
 
-    private readonly PartitionedRateLimiter<HttpContext> limiter = PartitionedRateLimiter.Create<HttpContext, string>(context =>
-        RateLimitPartition.GetFixedWindowLimiter(
-            partitionKey: Caller(context),
-            factory: _ => new FixedWindowRateLimiterOptions { PermitLimit = EvaluationsPerHour, Window = TimeSpan.FromHours(1) }));
+    private readonly PartitionedRateLimiter<HttpContext> limiter = Limiter(Caller, configuration.GetValue("EvaluationMcp:CallsPerHour", EvaluationsPerHour), TimeSpan.FromHours(1));
+
+    private static PartitionedRateLimiter<HttpContext> Limiter(Func<HttpContext, string> partition, int permits, TimeSpan window)
+        => PartitionedRateLimiter.Create<HttpContext, string>(context =>
+            RateLimitPartition.GetFixedWindowLimiter(partition(context), _ => new FixedWindowRateLimiterOptions { PermitLimit = permits, Window = window }));
 
     public static readonly Tool Definition = new()
     {
@@ -137,7 +142,7 @@ public class EvaluationMcpServer
         using (var lease = limiter.AttemptAcquire(httpContext))
         {
             if (lease.IsAcquired is false)
-                return DocsMcpToolResults.Failed($"This caller has had its {EvaluationsPerHour} evaluations this hour; try again later.");
+                return DocsMcpToolResults.Failed($"This caller has had its {callsPerHour} calls this hour; try again later.");
         }
 
         using (var lease = everyone.AttemptAcquire(httpContext))
