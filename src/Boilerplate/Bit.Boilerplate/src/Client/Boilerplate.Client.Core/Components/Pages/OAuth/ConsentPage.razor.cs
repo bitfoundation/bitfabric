@@ -2,7 +2,7 @@
 using Boilerplate.Shared.Features.Identity.OAuth;
 using Boilerplate.Shared.Features.Identity.OAuth.Dtos;
 
-namespace Boilerplate.Client.Core.Components.Pages.Identity.OAuth;
+namespace Boilerplate.Client.Core.Components.Pages.OAuth;
 
 /// <summary>
 /// Everything shown here is described by the server, never read from the query string: a client name taken from the url

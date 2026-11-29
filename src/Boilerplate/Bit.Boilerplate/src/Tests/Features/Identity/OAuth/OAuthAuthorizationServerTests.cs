@@ -11,7 +11,7 @@ using Boilerplate.Shared.Features.Identity.OAuth.Dtos;
 //#if (multitenant == true)
 using Boilerplate.Shared.Features.Tenants;
 using Boilerplate.Server.Api.Features.Tenants;
-using Boilerplate.Client.Core.Components.Pages.Identity.OAuth;
+using Boilerplate.Client.Core.Components.Pages.OAuth;
 //#endif
 //#if (advancedTests == true)
 using Boilerplate.Tests.Features.DevMcp;

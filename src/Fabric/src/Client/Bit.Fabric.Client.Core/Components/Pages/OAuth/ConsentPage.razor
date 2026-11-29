@@ -1,12 +1,11 @@
-@*+:cnd:noEmit*@
 @attribute [Route(PageUrls.OAuthConsent)]
 @attribute [Route("{culture?}" + PageUrls.OAuthConsent)]
 @inherits AppPageBase
 
 @* Not [Authorize], which lands on NotAuthorizedPage: an OAuth client arrives signed out, so this page goes to /sign-in
-   with itself as the return url - which buys every existing way of signing in with no OAuth-specific code. Signed in, it
-   is shown in the app's own layout, whose account menu switches the tenant or the account before answering (See
-   MainLayout.SetRouteData). *@
+   with itself as the return url - which buys every existing way of signing in with no OAuth-specific code. Outside the
+   Identity pages, it is shown in the app's own layout, whose account menu switches the tenant or the account before
+   answering. *@
 
 <AppPageData Title="@Localizer[nameof(AppStrings.OAuthConsentPageTitle)]" />
 
@@ -100,7 +99,6 @@
                         <BitText Typography="BitTypography.Subtitle2">@consent.UserName</BitText>
                     </BitStack>
 
-                    @*#if (multitenant == true)*@
                     @if (string.IsNullOrEmpty(consent.TenantName) is false)
                     {
                         <BitStack Horizontal HorizontalAlign="BitAlignment.SpaceBetween" VerticalAlign="BitAlignment.Center">
@@ -108,7 +106,6 @@
                             <BitText Typography="BitTypography.Subtitle2">@consent.TenantName</BitText>
                         </BitStack>
                     }
-                    @*#endif*@
                 </BitStack>
 
                 <BitStack FillContent Gap="0.25rem">
