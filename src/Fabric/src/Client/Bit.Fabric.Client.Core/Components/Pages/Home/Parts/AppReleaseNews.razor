@@ -44,7 +44,14 @@
         <div class="rn-panel">
             <p class="rn-lead">@Localizer[nameof(AppStrings.NewProjectReleaseLead)]</p>
             @highlights
-            <BitButton Class="rn-start" OnClick="WrapHandled(Close)">@Localizer[nameof(AppStrings.NewProjectReleaseStart)]</BitButton>
+            @if (StartUrl is null)
+            {
+                <BitButton Class="rn-start" OnClick="WrapHandled(Close)">@Localizer[nameof(AppStrings.NewProjectReleaseStart)]</BitButton>
+            }
+            else
+            {
+                <BitButton Class="rn-start" Href="@StartUrl">@Localizer[nameof(AppStrings.NewProjectReleaseStart)]</BitButton>
+            }
         </div>
     }
 </BitPanel>

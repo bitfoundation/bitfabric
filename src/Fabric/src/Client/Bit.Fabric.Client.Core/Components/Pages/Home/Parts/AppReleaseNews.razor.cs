@@ -13,6 +13,12 @@ public partial class AppReleaseNews
 
     private sealed record Group(string Title, Highlight[] Highlights);
 
+    /// <summary>
+    /// Where "Start my project" leads: the new project page, from a page other than it. Without one, as on that page, it only
+    /// closes the panel, so the wizard keeps where the visitor is.
+    /// </summary>
+    [Parameter] public string? StartUrl { get; set; }
+
     private bool isOpen;
 
     private void Open() => isOpen = true;

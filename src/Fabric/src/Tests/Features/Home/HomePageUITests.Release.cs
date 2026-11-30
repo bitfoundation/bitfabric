@@ -28,4 +28,27 @@ public partial class HomePageUITests
         await panel.GetByRole(AriaRole.Button, new() { Name = AppStrings.NewProjectReleaseStart }).ClickAsync();
         await Expect(panel).ToBeHiddenAsync();
     }
+
+    /// <summary>
+    /// The home page says it too, with the same pill above its title, and there "Start my project" leads to the new project
+    /// page, where it only closes the panel.
+    /// </summary>
+    [TestMethod]
+    public async Task TheHomePage_Should_SayBitFabric11IsOut_AndLeadToANewProject()
+    {
+        await using var server = new AppTestServer(Context);
+        await server.Build().Start(TestContext.CancellationToken);
+
+        await Page.GotoAsync(server.WebAppAddress.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.WaitForBlazorInteractive();
+        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.TourSkip }).ClickAsync();
+
+        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.NewProjectReleaseTitle }).ClickAsync();
+
+        var panel = Page.GetByRole(AriaRole.Dialog, new() { Name = AppStrings.NewProjectReleaseTitle });
+        await Expect(panel).ToContainTextAsync(AppStrings.NewProjectReleaseWorkbench);
+
+        await panel.GetByRole(AriaRole.Link, new() { Name = AppStrings.NewProjectReleaseStart }).ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.NewProject}$"));
+    }
 }

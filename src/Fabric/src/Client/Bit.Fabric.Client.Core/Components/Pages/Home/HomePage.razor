@@ -19,7 +19,7 @@
 <div class="ah-page">
     <section class="ah-hero" @ref="hero">
         @* bit Fabric 11's news, the small pill above the title (bitfabric-internal/specs/home-page.md, 2026-11-30) *@
-        <AppReleaseNews />
+        <AppReleaseNews StartUrl="@GetStartedUrl" />
         <span class="ah-eyebrow">bit Fabric</span>
         <BitText Typography="BitTypography.H2" Element="h1" Class="ah-hero-title">
             @foreach (var sentence in HeroTitleSentences)

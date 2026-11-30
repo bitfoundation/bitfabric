@@ -1943,7 +1943,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
       <value>Always up, and you hear it first</value>
     </data>
     <data name="NewProjectReleaseUpText" xml:space="preserve">
-      <value>bit Fabric checks every part of your live app every minute, from around the world, and tells you first, by push, email, SMS, Slack, Teams or Discord. Your customers get a status page on your own domain, and your app tells them itself.</value>
+      <value>bit Fabric checks every part of your live app every minute, times its home page from the places your visitors are, and tells you first, by push, email, SMS, Slack, Teams or Discord. Your customers get a status page on your own domain, and your app tells them itself.</value>
     </data>
     <data name="NewProjectReleaseWebsite" xml:space="preserve">
       <value>A website for your app</value>

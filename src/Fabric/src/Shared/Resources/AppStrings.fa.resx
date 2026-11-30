@@ -1943,7 +1943,7 @@
       <value>همیشه بالا، و شما اول باخبر می‌شوید</value>
     </data>
     <data name="NewProjectReleaseUpText" xml:space="preserve">
-      <value>bit Fabric هر دقیقه همهٔ بخش‌های اپ live شما را از نقاط مختلف دنیا بررسی می‌کند و اول به خود شما خبر می‌دهد، با push، ایمیل، SMS، Slack، Teams یا Discord. مشتری‌هایتان یک status page روی دامنهٔ خودتان دارند، و اپ‌تان خودش به آن‌ها خبر می‌دهد.</value>
+      <value>bit Fabric هر دقیقه همهٔ بخش‌های اپ live شما را بررسی می‌کند، سرعت home page آن را از جاهایی که بازدیدکننده‌هایتان هستند می‌سنجد، و اول به خود شما خبر می‌دهد، با push، ایمیل، SMS، Slack، Teams یا Discord. مشتری‌هایتان یک status page روی دامنهٔ خودتان دارند، و اپ‌تان خودش به آن‌ها خبر می‌دهد.</value>
     </data>
     <data name="NewProjectReleaseWebsite" xml:space="preserve">
       <value>یک وب‌سایت برای اپ‌تان</value>
