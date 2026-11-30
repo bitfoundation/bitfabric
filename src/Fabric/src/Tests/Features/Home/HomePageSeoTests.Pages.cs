@@ -152,7 +152,11 @@ public partial class HomePageSeoTests
             Assert.Contains($"href=\"{linkedIn}\"", who, "And their LinkedIn profile.");
         }
         Assert.DoesNotContain("<img", who, "The co-founders are linked without photos.");
-        Assert.DoesNotContain($"href=\"{AppHomeNumbers.GitHubUrl}\"", html, "bit platform is named, and its repository isn't linked: it is a library's, not bit Fabric's.");
+        // bit platform is named, and only its stars link its repository, the one they count, so a reader looking for them
+        // doesn't land on bit Fabric's own (bitfabric-internal/specs/home-page.md, 2026-11-30).
+        var stars = $"href=\"{AppHomeNumbers.GitHubUrl}\"";
+        Assert.Contains(stars, who, "The stars link the repository they count.");
+        Assert.HasCount(2, html.Split(stars), "Nothing else on the page links bit platform's repository.");
         Assert.Contains($"href=\"mailto:{FabricSite.Email}\"", html, "A security problem is reported to the site's contact.");
         Assert.Contains($"href=\"{origin}/.well-known/security.txt\"", html, "The page links security.txt, which names the same contact.");
         Assert.Contains($"href=\"/en-US{PageUrls.Terms}\"", html, "The page leads to the privacy notice and terms.");

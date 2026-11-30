@@ -104,6 +104,10 @@ public partial class HomePageSeoTests
         var home = await client.GetStringAsync(PageMarkdown.MarkdownUrl(PageUrls.Home), TestContext.CancellationToken);
         Assert.Contains("(off)", home, "The cost calculator's optional items say they are off, so a reader doesn't add them to the bill.");
         Assert.Contains($"**{AppStrings.AppHomeQuestionAISeesCode}**", home, "A question of the FAQ is kept above its answer, though it is the title of a button.");
+        // The stars keep the address of the repository they count, so an AI that checks them finds bit platform's, not bit Fabric's.
+        Assert.Contains($"[**{AppHomeNumbers.GitHubStars}** {AppStrings.AppHomeGitHubStars}]({AppHomeNumbers.GitHubUrl})", home, "The home page's stars link bit platform's repository.");
+        Assert.Contains($"[{AppHomeNumbers.GitHubStars}]({AppHomeNumbers.GitHubUrl})", features, "So do /features'.");
+        Assert.Contains($"[**{AppHomeNumbers.GitHubStars}** {AppStrings.AppHomeGitHubStars}]({AppHomeNumbers.GitHubUrl})", company, "And /trust's.");
 
         var full = await client.GetStringAsync("/llms-full.txt", TestContext.CancellationToken);
 
