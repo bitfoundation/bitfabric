@@ -52,79 +52,206 @@
     color: $bit-color-primary;
 }
 
-// The side panel it opens
-.rn-panel {
-    display: grid;
-    gap: 20px;
+// The dialog sits in no box of its own, so the classes passed to it are in this component's scope
+.rn-host {
+    display: contents;
 }
 
-.rn-lead {
-    margin: 0;
-    color: $bit-color-foreground-secondary;
-    line-height: 1.6;
+::deep .rn-close {
+    flex-shrink: 0;
+    margin-inline-start: auto;
 }
 
-.rn-groups {
-    display: grid;
-    gap: 20px;
+// The stories, one highlight at a time with a bar per page across the top: a centered card on a large screen, the whole
+// screen on a phone
+::deep .rn-modal {
+    --bit-Modal-overlay-backdrop-filter: blur(6px);
+
+    @include lt-sm {
+        --bit-Modal-radius: 0;
+    }
 }
 
-.rn-group {
-    display: grid;
-    gap: 10px;
+::deep .rn-modal-content {
+    width: 420px;
+    display: flex;
+    overflow: hidden;
+    flex-direction: column;
+    height: min(700px, 92dvh);
+
+    @include lt-sm {
+        width: 100vw;
+        height: 100dvh;
+        max-width: none;
+        max-height: none;
+    }
 }
 
-::deep .rn-group-title {
-    margin: 0;
-    color: $bit-color-foreground-secondary;
-}
-
-.rn-list {
-    display: grid;
-    gap: 12px;
-    margin: 0;
+::deep .rn-modal-body {
+    flex: 1;
     padding: 0;
-    list-style: none;
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
 }
 
-.rn-item {
+.st {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+    padding: 16px 20px calc(20px + env(safe-area-inset-bottom));
+    background: radial-gradient(120% 60% at 50% 0%, $bit-color-primary-tint, transparent 70%), $bit-color-background-primary;
+}
+
+.st-top {
     display: grid;
-    grid-template-columns: 36px minmax(0, 1fr);
-    align-items: start;
     gap: 12px;
 }
 
-.rn-icon {
-    display: grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
+.st-bars {
+    display: flex;
+    gap: 4px;
+}
+
+.st-bar {
+    flex: 1;
+    height: 3px;
     border-radius: $bit-shape-radius-full;
-    background: $bit-color-primary-tint;
-    color: $bit-color-primary;
+    background: $bit-color-border-secondary;
+    transition: background-color $bit-motion-duration $bit-motion-easing;
+
+    &.done,
+    &.now {
+        background: $bit-color-foreground-primary;
+    }
 }
 
-::deep .rn-glyph {
-    font-size: $bit-typography-fs-md;
-}
-
-.rn-copy {
-    display: grid;
-    gap: 2px;
+.st-head {
+    display: flex;
+    gap: 8px;
     min-width: 0;
+    align-items: center;
 }
 
-.rn-item-title {
-    font-weight: $bit-typography-fw-semibold;
-}
-
-.rn-item-text {
-    margin: 0;
-    color: $bit-color-foreground-secondary;
+.st-badge {
+    white-space: nowrap;
+    font-weight: $bit-typography-fw-bold;
     font-size: $bit-typography-fs-sm;
-    line-height: 1.6;
 }
 
-::deep .rn-start {
-    justify-self: start;
+.st-group {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: $bit-typography-fs-sm;
+    color: $bit-color-foreground-secondary;
+}
+
+::deep .st-carousel {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+}
+
+.st-slide {
+    height: 100%;
+    display: flex;
+    gap: 14px;
+    padding: 8px 4px;
+    text-align: center;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.st-art {
+    width: 168px;
+    height: 168px;
+    display: grid;
+    flex-shrink: 0;
+    position: relative;
+    place-items: center;
+    margin-bottom: 12px;
+}
+
+.st-ring {
+    inset: 0;
+    position: absolute;
+    border-radius: $bit-shape-radius-full;
+    border: 1px solid $bit-color-border-secondary;
+
+    &.two {
+        inset: 22px;
+        border-style: dashed;
+    }
+}
+
+.st-disc {
+    width: 92px;
+    height: 92px;
+    display: grid;
+    position: relative;
+    place-items: center;
+    border-radius: $bit-shape-radius-full;
+    --bit-Icon-size: 40px;
+    --bit-Icon-color: #{$bit-color-primary-text};
+    background: $bit-color-primary;
+    box-shadow: $bit-box-shadow-lg;
+}
+
+::deep .st-title {
+    margin: 0;
+    max-width: 22ch;
+    line-height: 1.25;
+    text-wrap: balance;
+    font-size: $bit-typography-fs-2xl;
+    font-weight: $bit-typography-fw-bold;
+}
+
+.st-text {
+    margin: 0;
+    max-width: 34ch;
+    line-height: 1.7;
+    text-wrap: pretty;
+    color: $bit-color-foreground-secondary;
+}
+
+.st-eleven {
+    line-height: 0.9;
+    font-size: 168px;
+    letter-spacing: -0.06em;
+    font-weight: $bit-typography-fw-bold;
+    color: transparent;
+    background: linear-gradient(160deg, $bit-color-foreground-primary 30%, $bit-color-primary);
+    background-clip: text;
+}
+
+.st-nav {
+    display: grid;
+    gap: 12px;
+    padding-top: 12px;
+    align-items: center;
+    grid-template-columns: 1fr auto 1fr;
+
+    ::deep .st-back {
+        justify-self: start;
+    }
+
+    ::deep .st-next,
+    ::deep .rn-start {
+        justify-self: end;
+    }
+}
+
+.st-count {
+    font-size: $bit-typography-fs-xs;
+    font-variant-numeric: tabular-nums;
+    color: $bit-color-foreground-tertiary;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .st-bar {
+        transition: none;
+    }
 }
