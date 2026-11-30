@@ -144,6 +144,12 @@ public partial class HomePage
          Localizer[nameof(AppStrings.AppHomeAnswerAISeesCode)]),
         (Localizer[nameof(AppStrings.AppHomeQuestionDeveloper)],
          Localizer[nameof(AppStrings.AppHomeAnswerDeveloper)]),
+        // Who sets the project up and fixes it on the visitor's computer, and who keeps the live app running, each beside what a
+        // hosted builder does in the same case (bitfabric-internal/specs/home-page.md, 2026-11-30)
+        (Localizer[nameof(AppStrings.AppHomeQuestionSetup)],
+         Localizer[nameof(AppStrings.AppHomeAnswerSetup)]),
+        (Localizer[nameof(AppStrings.AppHomeQuestionRunning)],
+         Localizer[nameof(AppStrings.AppHomeAnswerRunning)]),
         (Localizer[nameof(AppStrings.AppHomeQuestionBuiltOn)],
          Localizer[nameof(AppStrings.AppHomeAnswerBuiltOn), AppHomeNumbers.GitHubStars, AppHomeNumbers.Contributors, AppHomeNumbers.Downloads]),
         // The only place the site says that bit Fabric's own code becomes MIT, and quietly: about our code, never the visitor's,

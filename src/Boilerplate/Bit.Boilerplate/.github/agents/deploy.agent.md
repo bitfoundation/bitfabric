@@ -44,6 +44,11 @@ domain and the services of section 5. Then go through the steps with them.
 - If the user wants to deploy to Azure, AWS or Kubernetes instead, that is supported too, through .NET Aspire. The steps
   here are for the VM: for those, follow Aspire's own deployment guide for that target on aspire.dev, which the Aspire MCP
   server's docs tools read (such as `aspire deploy` to Azure Container Apps, or Helm charts for Kubernetes).
+<!--#if (database == "PostgreSQL" || database == "SqlServer" || database == "MySql")-->
+  On Azure or AWS, the database goes on the cloud's own managed database, such as Azure Database for PostgreSQL, Azure
+  SQL or Amazon RDS, which the cloud backs up and keeps updated, rather than in a container: the app host change the
+  Database item of section 5 describes, where the database becomes a connection string.
+<!--#endif-->
 <!--#if (cloudflare == true)-->
 - **Nothing reaches the VM from outside.** The runner pulls its jobs from GitHub and cloudflared dials out to
   Cloudflare, so every inbound port on the VM stays closed. Visitors reach the app on the user's domain through a

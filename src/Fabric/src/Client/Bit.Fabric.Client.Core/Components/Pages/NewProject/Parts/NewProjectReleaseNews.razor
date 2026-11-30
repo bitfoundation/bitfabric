@@ -1,0 +1,60 @@
+@inherits AppComponentBase
+
+@{
+    var title = Localizer[nameof(AppStrings.NewProjectReleaseTitle)].Value;
+
+    RenderFragment highlights = @<div class="np-release-groups">
+        @foreach (var group in Groups)
+        {
+            <section class="np-release-group">
+                <BitText Typography="BitTypography.Subtitle2" Element="h3" Class="np-release-group-title">@group.Title</BitText>
+                <ul class="np-release-list">
+                    @foreach (var highlight in group.Highlights)
+                    {
+                        <li class="np-release-item">
+                            <span class="np-release-icon" aria-hidden="true"><BitIcon IconName="@highlight.Icon" Class="np-release-glyph" /></span>
+                            <div class="np-release-copy">
+                                <b class="np-release-item-title">@highlight.Title</b>
+                                <p class="np-release-item-text">@highlight.Text</p>
+                            </div>
+                        </li>
+                    }
+                </ul>
+            </section>
+        }
+    </div>;
+}
+
+@* A wrapper of its own, so the styles of the classes passed to the button reach it *@
+<div class="np-release-wrap">
+    <BitButton Variant="BitVariant.Outline" Size="BitSize.Small" Class="np-release" OnClick="WrapHandled(Open)">
+        <span class="np-release-new">@Localizer[nameof(AppStrings.NewProjectReleaseNew)]</span>
+        <span class="np-release-label">@title</span>
+        <BitIcon IconName="@ArrowIcon" Class="np-release-arrow" />
+    </BitButton>
+</div>
+
+<BitPanel @bind-IsOpen="isOpen"
+          Placement="BitPlacement.End" Size="480"
+          ModeFull ShowCloseButton
+          CloseButtonTitle="@Localizer[nameof(AppStrings.Close)]"
+          HeaderText="@title">
+    @if (isOpen)
+    {
+        <div class="np-release-panel">
+            <p class="np-release-lead">@Localizer[nameof(AppStrings.NewProjectReleaseLead)]</p>
+            @highlights
+            <BitButton Class="np-release-start" OnClick="WrapHandled(Close)">@Localizer[nameof(AppStrings.NewProjectReleaseStart)]</BitButton>
+        </div>
+    }
+</BitPanel>
+
+@if (RendererInfo.IsInteractive is false)
+{
+    @* Pre-rendered for crawlers and the page's Markdown copy, as the wizard's other steps are: the pill is a button, which the copy leaves out. *@
+    <section hidden aria-label="@title">
+        <h2>@title</h2>
+        <p>@Localizer[nameof(AppStrings.NewProjectReleaseLead)]</p>
+        @highlights
+    </section>
+}

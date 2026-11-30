@@ -94,6 +94,9 @@ public partial class HomePageSeoTests
         {
             Assert.Contains(line, wizard, $"/new.txt has \"{line}\".");
         }
+        // The release's highlights are in the copy too, though the pill that opens them is a button (2026-11-30)
+        Assert.Contains($"## {AppStrings.NewProjectReleaseTitle}", wizard, "/new.txt says bit Fabric 11 has been released.");
+        Assert.Contains(AppStrings.NewProjectReleaseUpText, wizard, "And its highlights.");
 
         var company = await client.GetStringAsync(PageMarkdown.MarkdownUrl(PageUrls.Trust), TestContext.CancellationToken);
         Assert.Contains("- **Name**: BitPlatform", company, "A list of facts reads as term and value.");

@@ -6,11 +6,13 @@
              PageTitle="@Localizer[nameof(AppStrings.NewProjectPageTitle)]"
              Description="@Localizer[nameof(AppStrings.NewProjectPageDescription)]" />
 
-@* The parts read the answers from the page's state; the app's shell already shows the brand, so the page's bar keeps only its help *@
+@* The parts read the answers from the page's state; the app's shell already shows the brand, so the page's bar keeps only the
+   news of the release and the help *@
 <CascadingValue Value="state" IsFixed="true">
 <div class="np-page">
     <header class="np-bar">
-        <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Unknown"
+        <NewProjectReleaseNews />
+        <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Unknown" Class="np-bar-help"
                    OnClick="() => OpenHelp(NewProjectHelpTopics.General)">@Localizer[nameof(AppStrings.NewProjectQuestions)]</BitButton>
     </header>
 

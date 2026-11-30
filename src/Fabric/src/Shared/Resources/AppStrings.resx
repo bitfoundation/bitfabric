@@ -1879,6 +1879,99 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="NewProjectQuestions" xml:space="preserve">
     <value>Questions?</value>
   </data>
+    <data name="NewProjectReleaseNew" xml:space="preserve">
+      <value>New</value>
+    </data>
+    <data name="NewProjectReleaseTitle" xml:space="preserve">
+      <value>bit Fabric 11 has been released</value>
+    </data>
+    <data name="NewProjectReleaseLead" xml:space="preserve">
+      <value>What's new for you in this release, in short.</value>
+    </data>
+    <data name="NewProjectReleaseGroupBuild" xml:space="preserve">
+      <value>Starting and building</value>
+    </data>
+    <data name="NewProjectReleaseGroupLive" xml:space="preserve">
+      <value>Going live and staying healthy</value>
+    </data>
+    <data name="NewProjectReleaseGroupApp" xml:space="preserve">
+      <value>In your app</value>
+    </data>
+    <data name="NewProjectReleaseWorkbench" xml:space="preserve">
+      <value>See every page before it's built</value>
+    </data>
+    <data name="NewProjectReleaseWorkbenchText" xml:space="preserve">
+      <value>Your project's Workbench shows every page of your app on phones, tablets and desktops, with sample data, in every theme and language. Comment on the screen and your AI picks it up.</value>
+    </data>
+    <data name="NewProjectReleaseProgress" xml:space="preserve">
+      <value>Your AI keeps you posted</value>
+    </data>
+    <data name="NewProjectReleaseProgressText" xml:space="preserve">
+      <value>Follow its long tasks on the Progress page and answer its questions with a click or by voice. When an answer is easier to see than to read, it shows you a board.</value>
+    </data>
+    <data name="NewProjectReleaseBring" xml:space="preserve">
+      <value>Bring what you already have</value>
+    </data>
+    <data name="NewProjectReleaseBringText" xml:space="preserve">
+      <value>Your AI can port your existing app, and take its look from a live website or a Figma design.</value>
+    </data>
+    <data name="NewProjectReleaseSetup" xml:space="preserve">
+      <value>The setup is done for you</value>
+    </data>
+    <data name="NewProjectReleaseSetupText" xml:space="preserve">
+      <value>The keys and certificates for push notifications, Android and Apple, with no Mac needed, and your GitHub settings are made for you. On another computer, one line sets your project up again.</value>
+    </data>
+    <data name="NewProjectReleaseLive" xml:space="preserve">
+      <value>Go live at low cost</value>
+    </data>
+    <data name="NewProjectReleaseLiveText" xml:space="preserve">
+      <value>Give your AI access to a low-cost Linux server and it delivers your app there, secure, with zero downtime, or to Azure, AWS or another host.</value>
+    </data>
+    <data name="NewProjectReleaseProduction" xml:space="preserve">
+      <value>Production changes only when you say so</value>
+    </data>
+    <data name="NewProjectReleaseProductionText" xml:space="preserve">
+      <value>Merging a change publishes nothing. When you ask for a release, your AI publishes exactly that version, tested first, and going back to an earlier one is one command.</value>
+    </data>
+    <data name="NewProjectReleaseScans" xml:space="preserve">
+      <value>Checked after every deployment</value>
+    </data>
+    <data name="NewProjectReleaseScansText" xml:space="preserve">
+      <value>Turn it on, and bit Fabric checks your app's security, speed, SEO and accessibility after each deployment, with a fix your AI applies for each finding.</value>
+    </data>
+    <data name="NewProjectReleaseUp" xml:space="preserve">
+      <value>Always up, and you hear it first</value>
+    </data>
+    <data name="NewProjectReleaseUpText" xml:space="preserve">
+      <value>bit Fabric checks every part of your live app every minute, from around the world, and tells you first, by push, email, SMS, Slack, Teams or Discord. Your customers get a status page on your own domain, and your app tells them itself.</value>
+    </data>
+    <data name="NewProjectReleaseWebsite" xml:space="preserve">
+      <value>A website for your app</value>
+    </data>
+    <data name="NewProjectReleaseWebsiteText" xml:space="preserve">
+      <value>A landing page with nine samples, one per kind of business, a waitlist before launch and store badges after it. It scores 100 out of 100 for accessibility, SEO and performance.</value>
+    </data>
+    <data name="NewProjectReleaseChat" xml:space="preserve">
+      <value>An AI chat with everything you'd expect</value>
+    </data>
+    <data name="NewProjectReleaseChatText" xml:space="preserve">
+      <value>Your app's AI chat streams its answers, asks before it acts, takes dictation and reads its replies aloud.</value>
+    </data>
+    <data name="NewProjectReleaseBetter" xml:space="preserve">
+      <value>It keeps getting better</value>
+    </data>
+    <data name="NewProjectReleaseBetterText" xml:space="preserve">
+      <value>New releases come into your project with one skill, with their security, speed and feature improvements, and your AI always reads the docs of what your app runs.</value>
+    </data>
+    <data name="NewProjectReleaseSafe" xml:space="preserve">
+      <value>Faster and safer</value>
+    </data>
+    <data name="NewProjectReleaseSafeText" xml:space="preserve">
+      <value>Apps start faster, uploaded images are handled more safely, and sessions, sign-out and the UI components went through security reviews, with everything they found fixed.</value>
+    </data>
+    <data name="NewProjectReleaseStart" xml:space="preserve">
+      <value>Start my project</value>
+    </data>
     <data name="NewProjectSetUpTitle" xml:space="preserve">
     <value>Set up your product</value>
   </data>
@@ -8970,6 +9063,18 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="AppHomeAnswerDeveloper" xml:space="preserve">
     <value>No. bit Fabric gives you the simplicity of an AI app builder on your own computer: your own AI builds your app and maintains it, and you never write its code. If you use ChatGPT, you already have what it takes: Codex is ChatGPT's own agent, with the same account and plan, and it works in your project on your computer. Claude has Claude Code the same way, and GitHub Copilot works like them. It asks what it needs to know, plans, shows you the design, builds, runs the tests and reviews its work before it says it's done. Once your app is live, bit Fabric can watch it, and your AI's skills find and fix what goes wrong.</value>
   </data>
+    <data name="AppHomeQuestionSetup" xml:space="preserve">
+      <value>What if something doesn't work on my computer?</value>
+    </data>
+    <data name="AppHomeAnswerSetup" xml:space="preserve">
+      <value>Your AI fixes it, as it does the rest. You don't learn to set up or debug a project: the line you paste installs the tools your project needs, for your user, and your project comes with skills your AI follows to run it, test it and find what's wrong. You say what you see, in your own words. A project like this used to need a developer; bit Fabric hands that work to your AI.</value>
+    </data>
+    <data name="AppHomeQuestionRunning" xml:space="preserve">
+      <value>Who keeps my app running, and fixes it when something breaks?</value>
+    </data>
+    <data name="AppHomeAnswerRunning" xml:space="preserve">
+      <value>Your AI fixes your app, as it built it, and on a hosted builder it's the same: a bug in your app is fixed by an AI you prompt, with your credits. What a hosted builder runs for you is the servers, and Azure, AWS and the other big clouds run them just as well: choose Azure, and your AI puts your database on Azure's own managed database, which Azure backs up and keeps updated. On a Linux server of your own, your AI plans its backups with you. And with a plan, bit Fabric checks your app every minute and tells you first when something breaks, with a fix your AI applies.</value>
+    </data>
     <data name="AppHomeQuestionBuiltOn" xml:space="preserve">
     <value>What is it built on?</value>
   </data>
@@ -10942,7 +11047,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>What happens to my app if I stop paying?</value>
   </data>
   <data name="PricingAnswerStop" xml:space="preserve">
-    <value>The code you and your AI write is yours, and your app keeps running in production and in the app stores without a license. Adding a feature, fixing a bug or releasing a new version of your app needs one. That money goes into the libraries your project template is built on and into new versions of the template, whose security, performance and feature improvements your project can take in automatically. Monitoring and scans come with a plan.</value>
+    <value>The code you and your AI write is yours, and your app keeps running in production and in the app stores without a license. Adding a feature, fixing a bug or releasing a new version of your app needs one. That money goes into the libraries your project template is built on and into new versions of the template, whose security, performance and feature improvements your project can take in automatically. Monitoring and scans come with a plan. Compare a hosted builder: on Lovable, when your credits run out, building stops and your app's database, sign-in and storage pause, and you can't reach or export its data until they run again (Lovable's documentation, read on 19 November 2026). A project your AI starts from scratch needs no license, and starts with none of this.</value>
   </data>
   <data name="PricingQuestionMore" xml:space="preserve">
     <value>What if I need more SMS or telemetry?</value>
