@@ -704,7 +704,7 @@ public class PosDashboardUITests : ShowcaseUITest
 
         await StartCustomizing();
 
-        await View().Locator("[data-bortable-item]").First.FocusAsync();
+        await View().Locator("[data-bit-srt-item]").First.FocusAsync();
 
         await Page.Keyboard.PressAsync("Space");
         await Page.Keyboard.PressAsync("ArrowRight");

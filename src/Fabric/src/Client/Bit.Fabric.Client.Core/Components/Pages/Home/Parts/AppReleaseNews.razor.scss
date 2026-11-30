@@ -1,0 +1,290 @@
+@import '../../../../Styles/abstracts/_media-queries.scss';
+@import '../../../../Styles/abstracts/_bit-css-variables.scss';
+
+// The "New" chip the pill starts with
+.rn-new {
+    margin-inline-end: 8px;
+    padding: 3px 10px;
+    border-radius: $bit-shape-radius-full;
+    background: $bit-color-primary;
+    color: $bit-color-primary-text;
+    font-size: $bit-typography-fs-2xs;
+    font-weight: $bit-typography-fw-semibold;
+    white-space: nowrap;
+}
+
+::deep .rn-arrow {
+    margin-inline-start: 6px;
+    font-size: $bit-typography-fs-xs;
+}
+
+// The pill: a soft tint with the chip, rising a little under the pointer
+.rn-pill-wrap {
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+}
+
+::deep .rn-pill {
+    --bit-Button-radius: #{$bit-shape-radius-full};
+    --bit-Button-min-height: 34px;
+    --bit-Button-text-transform: none;
+    --bit-Button-outline-color: #{$bit-color-foreground-primary};
+    --bit-Button-outline-background: #{$bit-color-primary-tint};
+    --bit-Button-outline-border-color: #{$bit-color-primary};
+    --bit-Button-outline-hover-color: #{$bit-color-foreground-primary};
+    --bit-Button-outline-hover-background: #{$bit-color-primary-tint};
+    --bit-Button-outline-active-color: #{$bit-color-foreground-primary};
+    --bit-Button-outline-active-background: #{$bit-color-primary-tint};
+    --bit-Button-hover-lift: 1px;
+    --bit-Button-hover-shadow: #{$bit-box-shadow-card};
+    max-width: 100%;
+    padding-block: 4px;
+    padding-inline: 4px 14px;
+}
+
+.rn-pill-label {
+    font-weight: $bit-typography-fw-semibold;
+    text-align: start;
+}
+
+::deep .rn-pill .rn-arrow {
+    color: $bit-color-primary;
+}
+
+// The dialog sits in no box of its own, so the classes passed to it are in this component's scope
+.rn-host {
+    display: contents;
+}
+
+::deep .rn-close {
+    flex-shrink: 0;
+    margin-inline-start: auto;
+}
+
+// The stories, one highlight at a time with a bar per page across the top: a centered card on a large screen, the whole
+// screen on a phone
+::deep .rn-modal {
+    --bit-Modal-overlay-backdrop-filter: blur(6px);
+
+    @include lt-sm {
+        --bit-Modal-radius: 0;
+    }
+}
+
+::deep .rn-modal-content {
+    width: 420px;
+    display: flex;
+    overflow: hidden;
+    flex-direction: column;
+    height: min(700px, 92dvh);
+
+    @include lt-sm {
+        width: 100vw;
+        height: 100dvh;
+        max-width: none;
+        max-height: none;
+    }
+}
+
+::deep .rn-modal-body {
+    flex: 1;
+    padding: 0;
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+}
+
+.st {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+    padding: 16px 20px calc(20px + env(safe-area-inset-bottom));
+    background: radial-gradient(120% 60% at 50% 0%, $bit-color-primary-tint, transparent 70%), $bit-color-background-primary;
+}
+
+.st-top {
+    display: grid;
+    gap: 12px;
+}
+
+.st-bars {
+    display: flex;
+    gap: 4px;
+}
+
+.st-bar {
+    flex: 1;
+    height: 3px;
+    border-radius: $bit-shape-radius-full;
+    background: $bit-color-border-secondary;
+    transition: background-color $bit-motion-duration $bit-motion-easing;
+
+    &.done,
+    &.now {
+        background: $bit-color-foreground-primary;
+    }
+}
+
+.st-head {
+    display: flex;
+    gap: 8px;
+    min-width: 0;
+    align-items: center;
+}
+
+.st-badge {
+    white-space: nowrap;
+    font-weight: $bit-typography-fw-bold;
+    font-size: $bit-typography-fs-sm;
+}
+
+.st-group {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: $bit-typography-fs-sm;
+    color: $bit-color-foreground-secondary;
+}
+
+::deep .st-carousel {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+}
+
+// A slide scrolls when a short screen, such as a phone on its side, can't hold it, so its words stay reachable
+.st-slide {
+    height: 100%;
+    display: flex;
+    gap: 14px;
+    overflow-y: auto;
+    padding: 8px 4px;
+    text-align: center;
+    align-items: center;
+    flex-direction: column;
+    justify-content: safe center;
+}
+
+.st-art {
+    width: 168px;
+    height: 168px;
+    display: grid;
+    flex-shrink: 0;
+    position: relative;
+    place-items: center;
+    margin-bottom: 12px;
+}
+
+.st-ring {
+    inset: 0;
+    position: absolute;
+    border-radius: $bit-shape-radius-full;
+    border: 1px solid $bit-color-border-secondary;
+
+    &.two {
+        inset: 22px;
+        border-style: dashed;
+    }
+}
+
+.st-disc {
+    width: 92px;
+    height: 92px;
+    display: grid;
+    position: relative;
+    place-items: center;
+    border-radius: $bit-shape-radius-full;
+    --bit-Icon-size: 40px;
+    --bit-Icon-color: #{$bit-color-primary-text};
+    background: $bit-color-primary;
+    box-shadow: $bit-box-shadow-lg;
+}
+
+::deep .st-title {
+    margin: 0;
+    max-width: 22ch;
+    line-height: 1.25;
+    text-wrap: balance;
+    font-size: $bit-typography-fs-2xl;
+    font-weight: $bit-typography-fw-bold;
+}
+
+.st-text {
+    margin: 0;
+    max-width: 34ch;
+    line-height: 1.7;
+    text-wrap: pretty;
+    color: $bit-color-foreground-secondary;
+}
+
+.st-eleven {
+    line-height: 0.9;
+    font-size: 168px;
+    letter-spacing: -0.06em;
+    font-weight: $bit-typography-fw-bold;
+    color: transparent;
+    background: linear-gradient(160deg, $bit-color-foreground-primary 30%, $bit-color-primary);
+    background-clip: text;
+}
+
+.st-nav {
+    display: grid;
+    gap: 12px;
+    padding-top: 12px;
+    align-items: center;
+    grid-template-columns: 1fr auto 1fr;
+
+    ::deep .st-back {
+        justify-self: start;
+    }
+
+    ::deep .st-next,
+    ::deep .rn-start {
+        justify-self: end;
+    }
+}
+
+.st-count {
+    font-size: $bit-typography-fs-xs;
+    font-variant-numeric: tabular-nums;
+    color: $bit-color-foreground-tertiary;
+}
+
+// On a short screen the artwork and the big 11 shrink, leaving the height to the words
+@media (max-height: 560px) {
+    .st {
+        padding-top: 10px;
+    }
+
+    .st-art {
+        width: 88px;
+        height: 88px;
+        margin-bottom: 0;
+    }
+
+    .st-ring.two {
+        inset: 12px;
+    }
+
+    .st-disc {
+        width: 56px;
+        height: 56px;
+        --bit-Icon-size: 26px;
+    }
+
+    .st-eleven {
+        font-size: 96px;
+    }
+
+    ::deep .st-title {
+        font-size: $bit-typography-fs-xl;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .st-bar {
+        transition: none;
+    }
+}

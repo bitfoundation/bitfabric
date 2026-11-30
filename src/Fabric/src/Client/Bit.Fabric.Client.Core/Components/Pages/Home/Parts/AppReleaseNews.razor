@@ -1,0 +1,107 @@
+@inherits AppComponentBase
+
+@{
+    var title = Localizer[nameof(AppStrings.NewProjectReleaseTitle)].Value;
+    var closeTitle = Localizer[nameof(AppStrings.Close)].Value;
+}
+
+@* In an element of its own, so the styles of the class passed to the button reach it *@
+<div class="rn-pill-wrap">
+    <BitButton Variant="BitVariant.Outline" Size="BitSize.Small" Class="rn-pill" OnClick="WrapHandled(Open)">
+        <span class="rn-new">@Localizer[nameof(AppStrings.NewProjectReleaseNew)]</span>
+        <span class="rn-pill-label">@title</span>
+        <BitIcon IconName="@ArrowIcon" Class="rn-arrow" />
+    </BitButton>
+</div>
+
+@* display: contents, so the styles of the classes passed to the dialog reach it without a box of its own *@
+<div class="rn-host">
+    @* One highlight at a time, as stories: a centered card on a large screen, the whole screen on a phone *@
+    <BitModal @bind-IsOpen="isOpen" ModeFull NoBorder AriaLabel="@title"
+              Classes="@(new() { Root = "rn-modal", Content = "rn-modal-content", Body = "rn-modal-body" })">
+        @if (isOpen)
+        {
+            <div class="st">
+                <div class="st-top">
+                    <div class="st-bars" aria-hidden="true">
+                        @for (var i = 1; i <= Stories.Length; i++)
+                        {
+                            <span class="st-bar @(i < storyPage ? "done" : i == storyPage ? "now" : null)"></span>
+                        }
+                    </div>
+                    <div class="st-head">
+                        <span class="st-badge">bit Fabric 11</span>
+                        <span class="st-group">@Stories[storyPage - 1].Group</span>
+                        <BitButton Variant="BitVariant.Text" Color="BitColor.SecondaryForeground" IconName="@BitIconName.Cancel"
+                                   Class="rn-close" Title="@closeTitle" AriaLabel="@closeTitle" OnClick="WrapHandled(Close)" />
+                    </div>
+                </div>
+
+                <BitCarousel @ref="carousel" @bind-SelectedPage="storyPage" HideDots HideNextPrev Class="st-carousel">
+                    <BitCarouselItem>
+                        <div class="st-slide st-intro">
+                            <span class="st-eleven" aria-hidden="true">11</span>
+                            <BitText Element="h2" Class="st-title">@title</BitText>
+                            <p class="st-text">@Localizer[nameof(AppStrings.NewProjectReleaseLead)]</p>
+                        </div>
+                    </BitCarouselItem>
+                    @foreach (var story in Stories.Skip(1))
+                    {
+                        <BitCarouselItem>
+                            <div class="st-slide">
+                                <div class="st-art" aria-hidden="true">
+                                    <span class="st-ring"></span>
+                                    <span class="st-ring two"></span>
+                                    <span class="st-disc"><BitIcon IconName="@story.Highlight!.Icon" /></span>
+                                </div>
+                                <BitText Element="h3" Class="st-title">@story.Highlight.Title</BitText>
+                                <p class="st-text">@story.Highlight.Text</p>
+                            </div>
+                        </BitCarouselItem>
+                    }
+                </BitCarousel>
+
+                <div class="st-nav">
+                    <BitButton Variant="BitVariant.Outline" Class="st-back" Disabled="storyPage == 1" OnClick="WrapHandled(StoryBack)">@Localizer[nameof(AppStrings.Back)]</BitButton>
+                    <span class="st-count">@storyPage / @Stories.Length</span>
+                    @if (storyPage < Stories.Length)
+                    {
+                        <BitButton Class="st-next" data-autofocus OnClick="WrapHandled(StoryNext)">@Localizer[nameof(AppStrings.NewProjectNext)]</BitButton>
+                    }
+                    else if (StartUrl is null)
+                    {
+                        <BitButton Class="rn-start" OnClick="WrapHandled(Close)">@Localizer[nameof(AppStrings.NewProjectReleaseStart)]</BitButton>
+                    }
+                    else
+                    {
+                        <BitButton Class="rn-start" Href="@StartUrl">@Localizer[nameof(AppStrings.NewProjectReleaseStart)]</BitButton>
+                    }
+                </div>
+            </div>
+        }
+    </BitModal>
+</div>
+
+@if (RendererInfo.IsInteractive is false)
+{
+    @* Pre-rendered for crawlers and the page's Markdown copy, as /new does its wizard's other steps: the pill is a button, which the copy leaves out. *@
+    <section hidden aria-label="@title">
+        <h2>@title</h2>
+        <p>@Localizer[nameof(AppStrings.NewProjectReleaseLead)]</p>
+        @foreach (var group in Groups)
+        {
+            <section>
+                <h3>@group.Title</h3>
+                <ul>
+                    @foreach (var highlight in group.Highlights)
+                    {
+                        <li>
+                            <b>@highlight.Title</b>
+                            <p>@highlight.Text</p>
+                        </li>
+                    }
+                </ul>
+            </section>
+        }
+    </section>
+}

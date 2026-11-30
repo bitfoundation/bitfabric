@@ -85,7 +85,7 @@ public static class WorkbenchPageCatalog
             BitIconName.BarChartVerticalFill,
             typeof(PosDashboardPage),
             nameof(WorkbenchStrings.CategoryDashboards),
-            ["bit Bortable", "BitChart", "BitShimmer", "bit Bmotion"],
+            ["BitSortable", "BitChart", "BitShimmer", "bit Bmotion"],
             nameof(WorkbenchStrings.PosDashboardCaption)),
         new("buildings",
             nameof(WorkbenchStrings.BuildingsTitle),

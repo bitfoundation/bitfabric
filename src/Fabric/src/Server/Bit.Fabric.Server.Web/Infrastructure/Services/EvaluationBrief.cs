@@ -59,6 +59,8 @@ public static class EvaluationBrief
         Line(Qa(l[nameof(AppStrings.CompareQuestionWhichOne)], l[nameof(AppStrings.CompareAnswerWhichOne)]), PageUrls.Compare);
         Line(Qa(l[nameof(AppStrings.PricingQuestionCheaper)], l[nameof(AppStrings.PricingAnswerCheaper), AppPricing.Euros(AppPricing.ProMonthly), AppPricing.Euros(AppPricing.ScaleMonthly)]), PageUrls.Pricing);
         Line(Qa(l[nameof(AppStrings.AppHomeQuestionDeveloper)], l[nameof(AppStrings.AppHomeAnswerDeveloper)]), PageUrls.Home);
+        Line(Qa(l[nameof(AppStrings.AppHomeQuestionSetup)], l[nameof(AppStrings.AppHomeAnswerSetup)]), PageUrls.Home);
+        Line(Qa(l[nameof(AppStrings.AppHomeQuestionRunning)], l[nameof(AppStrings.AppHomeAnswerRunning)]), PageUrls.Home);
 
         Section("The plans");
         Line(l[nameof(AppStrings.PricingLead)], PageUrls.Pricing);

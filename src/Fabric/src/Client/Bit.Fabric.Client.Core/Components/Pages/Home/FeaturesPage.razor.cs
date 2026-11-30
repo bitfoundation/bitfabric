@@ -286,7 +286,7 @@ public partial class FeaturesPage
             new("push", BitIconName.Ringer, Localizer[nameof(AppStrings.NewProjectPush)], Localizer[nameof(AppStrings.AppHomeFreeOfChargeOnTheWebAndroidIOSAnd)]),
             new("links", BitIconName.Link, Localizer[nameof(AppStrings.AppHomeUniversalLinksAndAppLinks)], Localizer[nameof(AppStrings.AppHomeALinkOpensInTheAppWhenItIsInstalled)]),
             new("ads", BitIconName.Money, Localizer[nameof(AppStrings.AppHomeRewardedAds)], Localizer[nameof(AppStrings.AppHomeLetUsersEarnSomethingByWatchingAnAd)]),
-            new("payments", BitIconName.ShoppingCart, Localizer[nameof(AppStrings.AppHomePayments)], Localizer[nameof(AppStrings.AppHomeTakePaymentsInTheApp)])
+            new("payments", BitIconName.PaymentCard, Localizer[nameof(AppStrings.AppHomePayments)], Localizer[nameof(AppStrings.AppHomeDayOnePaymentsText)])
         ]),
         new("admin", Localizer[nameof(AppStrings.AppHomeAnAdminPanelThatKeepsUp)], Localizer[nameof(AppStrings.AppHomeForThePeopleWhoRunTheBusinessEvery)],
         [

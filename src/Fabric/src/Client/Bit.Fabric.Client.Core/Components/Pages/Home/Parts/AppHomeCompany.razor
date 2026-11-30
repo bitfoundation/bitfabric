@@ -27,10 +27,17 @@
     <div class="ahco-card">
         <BitText Typography="BitTypography.H6" Element="@HeadingElement">@Localizer[nameof(AppStrings.TrustTeam)]</BitText>
         <ul class="ahco-numbers" aria-label="@Localizer[nameof(AppStrings.AppHomeNumbersLabel)]">
-            @foreach (var (number, label) in AppHomeNumbers.Of(Localizer))
+            @foreach (var (number, label, url) in AppHomeNumbers.Of(Localizer))
             {
-                @* Isolated left to right, or a right-to-left page shows 120+ as +120 *@
-                <li @key="label"><strong><bdi dir="ltr">@number</bdi></strong> @label</li>
+                @* Isolated left to right, or a right-to-left page shows 120+ as +120. The stars link to the repository they count. *@
+                <li @key="label">@if (url is null)
+                    {
+                        <text><strong><bdi dir="ltr">@number</bdi></strong> @label</text>
+                    }
+                    else
+                    {
+                        <BitLink Href="@url" Target="_blank"><strong><bdi dir="ltr">@number</bdi></strong> @label</BitLink>
+                    }</li>
             }
         </ul>
         <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.AppHomeBitFabricIsBuiltOnBitPlatformOpenOn)]</BitText>

@@ -4,9 +4,6 @@ using Bit.Bsqlite;
 //#endif
 using Bit.BevTools;
 using Bit.Belemetry;
-//#if (module == "Admin")
-using Bit.Bortable;
-//#endif
 using Boilerplate.Client.Core;
 using Boilerplate.Client.Core.Components.Layout.Diagnostic;
 using Microsoft.Extensions.Options;
@@ -53,9 +50,6 @@ public static partial class IClientCoreServiceCollectionExtensions
             services.AddScoped<SignInModalService>();
             services.AddScoped<AccountSwitchService>();
             services.AddScoped<ImageEditorService>();
-            //#if (module == "Admin")
-            services.AddBitBortableServices();
-            //#endif
             services.AddScoped<IAuthTokenProvider, ClientSideAuthTokenProvider>();
             services.AddScoped<IExternalNavigationService, DefaultExternalNavigationService>();
             services.AddScoped<FileSaveService>();

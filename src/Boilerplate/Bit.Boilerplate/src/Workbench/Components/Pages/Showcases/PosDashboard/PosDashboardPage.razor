@@ -49,22 +49,22 @@
         @* The grid waits for the saved layout; each item draws its widget's component from the catalog. *@
         @if (isLayoutLoaded)
         {
-            <Bortable @ref="bortable"
-                      Items="visibleWidgets"
-                      ItemsChanged="OnReordered"
-                      TItem="PosWidgetLayout"
-                      Class="dashboard-grid"
-                      Direction="BortableDirection.Horizontal"
-                      Handle=".widget-handle"
-                      Disabled="IsEditing is false"
-                      Animation="220"
-                      ItemClassSelector="GetItemClass"
-                      AriaLabel="@Localizer[nameof(WorkbenchStrings.PosDashboardTitle)]"
-                      ItemLabel="GetItemLabel">
+            <BitSortable @ref="sortable"
+                         Items="visibleWidgets"
+                         ItemsChanged="OnReordered"
+                         TItem="PosWidgetLayout"
+                         Class="dashboard-grid"
+                         Direction="BitSortableDirection.Horizontal"
+                         Handle=".widget-handle"
+                         Disabled="IsEditing is false"
+                         Animation="220"
+                         ItemClass="GetItemClass"
+                         AriaLabel="@Localizer[nameof(WorkbenchStrings.PosDashboardTitle)]"
+                         ItemLabel="GetItemLabel">
                 <ItemTemplate Context="widget">
                     <DynamicComponent Type="PosWidgetCatalog.Find(widget.Key)!.ComponentType" Parameters="GetParameters(widget)" />
                 </ItemTemplate>
-            </Bortable>
+            </BitSortable>
         }
         else
         {

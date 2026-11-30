@@ -22,11 +22,13 @@ li:not(.is-current) ::deep .np-stepper-step:hover .np-stepper-number {
     color: $bit-color-foreground-primary;
 }
 
-// Only the help button: the app's shell above it shows the brand and keeps the screen's safe areas
+// The release's news and the help button: the app's shell above them shows the brand and keeps the screen's safe areas
 .np-bar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: space-between;
+    row-gap: 8px;
     gap: 12px;
     max-width: 1180px;
     margin: 0 auto;
@@ -35,6 +37,11 @@ li:not(.is-current) ::deep .np-stepper-step:hover .np-stepper-number {
     @include lt-sm {
         padding: 12px 16px;
     }
+}
+
+// The help stays at the bar's end, also when a phone puts it under the release's news
+::deep .np-bar-help {
+    margin-inline-start: auto;
 }
 
 // Shared by the questions of every design option.

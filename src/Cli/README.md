@@ -3,14 +3,14 @@
 Create [bit Fabric](https://bitfabric.co) projects that are ready to run on Windows, macOS and Linux, translate `.resx` files with an LLM, decode stack traces minified by Bit.Minifier, and write the profiles that compile Blazor WebAssembly apps ahead of time.
 
 ```bash
-dotnet tool install --global Bit.Cli --version 11.0.0-pre-25
+dotnet tool install --global Bit.Cli --version 11.0.0-pre-26
 bit new MyApp
 ```
 
 Or run it without installing anything:
 
 ```bash
-dnx Bit.Cli --version 11.0.0-pre-25 -- new MyApp
+dnx Bit.Cli --version 11.0.0-pre-26 -- new MyApp
 ```
 
 It needs a .NET 10 SDK or later. `dnx` asks once before it downloads the package.
@@ -207,7 +207,7 @@ It needs the GitHub CLI, signed in with admin rights on the repository. For anot
 `bit new` and `bit setup` prepare CI machines too, so a pipeline needs no steps of its own for Node.js, workloads, Playwright or the development certificate. The pipelines bit Boilerplate ships install bit once per job and run it before they publish:
 
 ```bash
-dotnet tool install --global Bit.Cli --version 11.0.0-pre-25
+dotnet tool install --global Bit.Cli --version 11.0.0-pre-26
 bit setup --platforms android --no-browsers --yes
 ```
 
@@ -364,7 +364,7 @@ In a pipeline:
 
 ```yaml
 - name: Install the bit CLI
-  run: dotnet tool install --global Bit.Cli --version 11.0.0-pre-25
+  run: dotnet tool install --global Bit.Cli --version 11.0.0-pre-26
 
 - name: Translate .resx files
   env:
@@ -547,6 +547,8 @@ It never sends project names, paths, user or machine names, file contents, `.res
 
 With `bit telemetry all`, or a yes to the question the first `bit new` asks, it also sends the template options, platforms, tools and IDE you pick, and translation volumes.
 
+A new project's trial request to bit Fabric carries the project's name, which its license names. While telemetry isn't off, unless you said no to that question, it also carries the template options, the choices and yes/no options but never an address you typed, and bit Fabric keeps them with the trial, with the country the request came from, so they show which parts of bit Boilerplate projects use, and where.
+
 | To | Do |
 |---|---|
 | see the setting and why | `bit telemetry` |
@@ -554,7 +556,7 @@ With `bit telemetry all`, or a yes to the question the first `bit new` asks, it 
 | turn it off in CI or a container | `BIT_CLI_TELEMETRY=off`, or `DO_NOT_TRACK=1`, or `DOTNET_CLI_TELEMETRY_OPTOUT=1` |
 | see exactly what would be sent | `BIT_CLI_TELEMETRY=log` prints every item to stderr and sends nothing |
 
-The data goes to Azure Monitor (Application Insights). A build without a telemetry endpoint, like a local one, sends nothing.
+The data goes to Azure Monitor (Application Insights). A build without a telemetry endpoint, like a local one, sends nothing there; a new project's trial request still carries its template options to bit Fabric, as above.
 
 ## Where this build comes from
 
@@ -584,5 +586,5 @@ When a step fails, bit says right under it what it was doing: the exact command 
 
 | Before | Now |
 |---|---|
-| `dnx Bit.ResxTranslator` | `dnx Bit.Cli --version 11.0.0-pre-25 -- translate`, or `bit translate` |
-| `dnx Bit.Minifier.Cli --decode map trace` | `dnx Bit.Cli --version 11.0.0-pre-25 -- decode map trace`, or `bit decode map trace` |
+| `dnx Bit.ResxTranslator` | `dnx Bit.Cli --version 11.0.0-pre-26 -- translate`, or `bit translate` |
+| `dnx Bit.Minifier.Cli --decode map trace` | `dnx Bit.Cli --version 11.0.0-pre-26 -- decode map trace`, or `bit decode map trace` |

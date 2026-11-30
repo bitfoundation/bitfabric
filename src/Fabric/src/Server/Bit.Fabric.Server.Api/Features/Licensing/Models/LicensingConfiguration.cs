@@ -6,6 +6,7 @@ public partial class ProjectTrialConfiguration : IEntityTypeConfiguration<Projec
     {
         // The id comes from the project's bit.json.
         builder.Property(trial => trial.Id).ValueGeneratedNever();
+        builder.Property(trial => trial.Options).HasColumnType("jsonb");
     }
 }
 
