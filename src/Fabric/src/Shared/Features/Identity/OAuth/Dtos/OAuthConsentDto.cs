@@ -27,6 +27,15 @@ public partial class OAuthConsentDto
     public string[] DeniedScopes { get; set; } = [];
 
     /// <summary>
+    /// The account the grant will be for. The consent page sends it back with its approval, which Approve refuses once
+    /// the session is another account's, so the user grants the account they saw.
+    /// </summary>
+    public Guid UserId { get; set; }
+
+    /// <summary>The account's e-mail, phone number or user name, which tell two accounts apart where a full name may not.</summary>
+    public string? UserName { get; set; }
+
+    /// <summary>
     /// The tenant the grant will carry, which <see cref="TenantName"/> names. The consent page sends it back with its
     /// approval, <see cref="Guid.Empty"/> for none, so the user grants the tenant they saw even if the session has
     /// switched to another one since, in another tab for example.

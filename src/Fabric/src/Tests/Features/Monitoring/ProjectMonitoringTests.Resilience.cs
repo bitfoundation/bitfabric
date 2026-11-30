@@ -1,7 +1,9 @@
 using Bit.Fabric.Server.Api.Features.Monitoring.Models;
 using Bit.Fabric.Server.Api.Features.Monitoring.Services;
+using Bit.Fabric.Shared.Features.Diagnostic;
 using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
+using Bunit;
 
 namespace Bit.Fabric.Tests.Features.Monitoring;
 
@@ -89,6 +91,53 @@ public partial class ProjectMonitoringTests
         Assert.AreEqual(ProjectHealth.Operational, (await CardOf(projects)).Health);
     }
 
+    /// <summary>
+    /// The demos' false incident (bitfabric-internal/specs/monitoring.md, Decisions, 2026-11-28 and 2026-11-29): a part failed,
+    /// then the report couldn't be read, and the incident stayed open for over a day, as the public /health that stood in
+    /// answered Degraded for parts that only missed their settings. The template now reports an optional one Healthy, so
+    /// /health is Healthy once the part recovers and the incident closes. One whose missing settings must not go unnoticed,
+    /// such as SMS, still keeps /health Degraded, and the incident open until it is configured.
+    /// </summary>
+    [TestMethod]
+    public async Task APartsIncident_Should_CloseWhileItNeedsReconnecting_OnceHealthIsHealthy_ThoughAnOptionalPartMissesItsSettings()
+    {
+        var customerApp = new FakeCustomerApp();
+        await using var server = await StartServer(customerApp);
+        await using var client = await SignInWithATeamOfTheirOwn(server);
+        var projects = client.GetController<IMonitoringsController>();
+        var incidents = client.GetController<IProjectIncidentsController>();
+        var project = await Connect(projects, customerApp, "customer.example");
+        var start = DateTimeOffset.UtcNow.AddMinutes(1);
+
+        customerApp.Fail("paymentGateway", "The gateway answered 502.");
+        await ProbeAt(server, project.Id, start);
+        await ProbeAt(server, project.Id, start.AddMinutes(1));
+        Assert.IsNull((await incidents.GetIncidents(project.Id, TestContext.CancellationToken)).Single().EndedAt);
+
+        customerApp.Revoke();
+        await ProbeAt(server, project.Id, start.AddMinutes(2));
+        Assert.AreEqual(ProjectConnectionStatus.ReconnectNeeded, (await CardOf(projects)).ConnectionStatus);
+
+        // The gateway is back, while SMS, which must not go unnoticed, misses its settings: /health stays Degraded.
+        customerApp.Recover("paymentGateway");
+        customerApp.Report.Entries["sms"] = new() { Status = HealthCheckStatus.Degraded, FailureStatus = HealthCheckStatus.Degraded, Description = "Sms is not configured. Configure it, or remove the code that uses it.", Tags = ["category:Messaging", "notConfigured"], Category = "Messaging", Title = "SMS", IconName = "CellPhone", IsNotConfigured = true };
+        customerApp.Report.Status = HealthCheckStatus.Degraded;
+        await ProbeAt(server, project.Id, start.AddMinutes(3));
+        await ProbeAt(server, project.Id, start.AddMinutes(4));
+        Assert.IsNull((await incidents.GetIncidents(project.Id, TestContext.CancellationToken)).Single().EndedAt, "Degraded /health can't tell whether the part still fails.");
+
+        // SMS is configured. Google sign-in still misses its settings, which leaves /health Healthy.
+        customerApp.Report.Entries.Remove("sms");
+        customerApp.Report.Status = customerApp.Report.Entries.Values.Min(entry => entry.Status);
+        Assert.AreEqual(HealthCheckStatus.Healthy, customerApp.Report.Status);
+        Assert.IsTrue(customerApp.Report.Entries["googleSignIn"].IsNotConfigured);
+        await ProbeAt(server, project.Id, start.AddMinutes(5));
+        await ProbeAt(server, project.Id, start.AddMinutes(6));
+
+        Assert.IsNotNull((await incidents.GetIncidents(project.Id, TestContext.CancellationToken)).Single().EndedAt, "Healthy twice in a row closes it.");
+        Assert.AreEqual(ProjectConnectionStatus.ReconnectNeeded, (await CardOf(projects)).ConnectionStatus);
+    }
+
     [TestMethod]
     public async Task AReportThatIsGone_Should_NeedReconnectingAfterAnHour_AndSaySo()
     {
@@ -99,7 +148,7 @@ public partial class ProjectMonitoringTests
         var project = await Connect(projects, customerApp, "customer.example");
         var start = DateTimeOffset.UtcNow.AddMinutes(1);
 
-        // A developer removed the code behind /healthz, or a deployment is on its way.
+        // A developer removed the code behind /bitfabric/v1/health, or a deployment is on its way.
         customerApp.ServesHealthz = false;
 
         await ProbeAt(server, project.Id, start);
@@ -124,7 +173,7 @@ public partial class ProjectMonitoringTests
         var project = await Connect(projects, customerApp, "customer.example");
         var start = DateTimeOffset.UtcNow.AddMinutes(1);
 
-        // A developer broke the code behind /healthz: it answers 500, while the app and its /health are fine.
+        // A developer broke the code behind /bitfabric/v1/health: it answers 500, while the app and its /health are fine.
         customerApp.HealthzFailsWith = HttpStatusCode.InternalServerError;
 
         await ProbeAt(server, project.Id, start);
@@ -141,7 +190,7 @@ public partial class ProjectMonitoringTests
         Assert.AreEqual(ProjectConnectionProblems.Describe(ProjectConnectionProblems.Of(ProjectConnectionProblems.ReportFailing, "HTTP 500"), CultureInfo.GetCultureInfo("en")), card.ConnectionProblem);
 
         var prompt = await projects.GetTroubleshootPrompt(project.Id, TestContext.CancellationToken);
-        Assert.Contains("`/healthz/v1` has failed", prompt.Prompt!, "The guidance for a broken report.");
+        Assert.Contains("`/bitfabric/v1/health` has failed", prompt.Prompt!, "The guidance for a broken report.");
 
         // Fixed: the next try of the token reads the report and connects it again.
         customerApp.HealthzFailsWith = null;
@@ -175,6 +224,57 @@ public partial class ProjectMonitoringTests
         Assert.AreEqual(ProjectConnectionStatus.Connected, (await CardOf(projects)).ConnectionStatus, "An outage says nothing of the approval.");
     }
 
+    /// <summary>
+    /// bit Fabric's Test watching its own Production, 2026-11-29: its approval could no longer be read, and since the home page
+    /// and public /health still said Healthy, the environment's pill under the project's name showed the same plain green dot
+    /// as a connected one. Here the app takes its approval back while it keeps working, then the team disconnects it, and the
+    /// project's page, rendered against the server as the team's member sees it, says so on the pill each time.
+    /// </summary>
+    [TestMethod]
+    public async Task AnEnvironmentWhoseApprovalBroke_Should_SayOnItsPillThatItNeedsReconnecting_ThoughItsHealthSaysItWorks()
+    {
+        var customerApp = new FakeCustomerApp();
+        await using var server = await StartServer(customerApp);
+        await using var client = await SignInWithATeamOfTheirOwn(server);
+        var monitorings = client.GetController<IMonitoringsController>();
+        var project = await Connect(monitorings, customerApp, "customer.example");
+        var start = DateTimeOffset.UtcNow.AddMinutes(1);
+
+        await ProbeAt(server, project.Id, start);
+
+        // The page signs in as the team's member: the app's own clients of the api read the tokens its storage keeps.
+        await using var ctx = server.CreateBunitContext();
+        var storage = ctx.Services.GetRequiredService<IStorageService>();
+        foreach (var key in new[] { "access_token", "refresh_token" })
+        {
+            await storage.SetItem(key, await client.Services.GetRequiredService<IStorageService>().GetItem(key));
+        }
+
+        var cut = ctx.Render<Bit.Fabric.Client.Core.Components.Pages.Monitoring.ProjectPage>(parameters => parameters.Add(p => p.ProjectId, project.ProjectId));
+
+        cut.WaitForAssertion(() => Assert.AreEqual("tone-ok", ProjectEnvironmentsTests.ToneOf(cut.Find("nav.environments .environment"))));
+        Assert.IsNull(ProjectEnvironmentsTests.ConnectionOf(cut.Find("nav.environments .environment")), "Connected: nothing to say of it.");
+
+        // The app takes its approval back, as when its data is reset: its home page and public /health still say Healthy.
+        customerApp.Revoke();
+        await ProbeAt(server, project.Id, start.AddMinutes(1));
+
+        var card = await CardOf(monitorings);
+        Assert.AreEqual(ProjectConnectionStatus.ReconnectNeeded, card.ConnectionStatus);
+        Assert.AreEqual(ProjectHealth.Operational, card.Health, "A broken approval doesn't make it Degraded.");
+
+        cut.FindAll(".head-actions button").Single(button => button.TextContent.Contains("Refresh")).Click();
+        cut.WaitForAssertion(() => Assert.AreEqual("Needs reconnecting", ProjectEnvironmentsTests.ConnectionOf(cut.Find("nav.environments .environment")),
+            "Unlike a connected one, its pill says it needs reconnecting."));
+        Assert.AreEqual("tone-ok", ProjectEnvironmentsTests.ToneOf(cut.Find("nav.environments .environment")), "Its health still shows.");
+
+        await monitorings.Disconnect(project.Id, TestContext.CancellationToken);
+
+        cut.FindAll(".head-actions button").Single(button => button.TextContent.Contains("Refresh")).Click();
+        cut.WaitForAssertion(() => Assert.AreEqual("Disconnected", ProjectEnvironmentsTests.ConnectionOf(cut.Find("nav.environments .environment"))));
+        Assert.AreEqual("tone-nodata", ProjectEnvironmentsTests.ToneOf(cut.Find("nav.environments .environment")), "Nothing checks it anymore.");
+    }
+
     [TestMethod]
     public async Task TheTroubleshootPrompt_Should_FitTheEnvironment_InEnglish()
     {
@@ -201,7 +301,7 @@ public partial class ProjectMonitoringTests
         var connection = await projects.GetTroubleshootPrompt(project.Id, TestContext.CancellationToken);
         Assert.AreEqual(TroubleshootPromptKind.Connection, connection.Kind);
         Assert.Contains("new password", connection.Prompt!, "The app's own reason.");
-        Assert.Contains("https://customer.example/.well-known/oauth-protected-resource/healthz", connection.Prompt!);
+        Assert.Contains("https://customer.example/.well-known/oauth-protected-resource/bitfabric", connection.Prompt!);
         Assert.Contains("https://customer.example/oauth/token", connection.Prompt!);
         Assert.Contains("Reconnect", connection.Prompt!);
         Assert.DoesNotContain(issuedToken, connection.Prompt!, "Never a token.");

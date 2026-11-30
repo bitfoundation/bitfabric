@@ -23,9 +23,10 @@ public sealed record AppHomeSection(string Id, string Title, string Intro, AppHo
 
 /// <summary>
 /// More cards behind an accordion, right after the band's card <paramref name="After"/>: the components the visitor's AI puts in
-/// place instead of writing them (2026-11-11). A line comes before the cards, whose info buttons open their live demos.
+/// place instead of writing them (2026-11-11). A line comes before the cards, whose info buttons open their live demos, and
+/// <paramref name="Adding"/> after it says the visitor's AI adds them, in their own project's theme.
 /// </summary>
-public sealed record AppHomeShowcase(string After, string Title, string Intro, AppHomeFeature[] Features);
+public sealed record AppHomeShowcase(string After, string Title, string Intro, AppHomeFeature[] Features, string? Adding = null);
 
 /// <summary>How one of the compared fares on a row: well, partly or badly.</summary>
 public enum AppHomeMark { Good, Partly, Bad }

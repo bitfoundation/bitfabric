@@ -24,6 +24,7 @@ public partial class OAuthController : AppControllerBase, IOAuthController
         var (validated, grantedScopes, deniedScopes) = await ValidateForUser(request, cancellationToken);
 
         var client = validated.Client!;
+        var userId = User.GetUserId();
 
         //#if (multitenant == true)
         var tenantId = await ResolveTenantId(request.TenantId, cancellationToken);
@@ -38,6 +39,11 @@ public partial class OAuthController : AppControllerBase, IOAuthController
             Resource = validated.Resource,
             Scopes = grantedScopes,
             DeniedScopes = deniedScopes,
+            UserId = userId,
+            // User.DisplayUserName, which EF can't translate.
+            UserName = await DbContext.Users.Where(user => user.Id == userId)
+                                            .Select(user => user.Email ?? user.PhoneNumber ?? user.UserName)
+                                            .FirstOrDefaultAsync(cancellationToken),
             //#if (multitenant == true)
             TenantId = tenantId,
             // Resolved, not read: TenantNameOf queries by id alone, so the request's own value would let anyone learn a
@@ -50,6 +56,11 @@ public partial class OAuthController : AppControllerBase, IOAuthController
     [HttpPost]
     public async Task<OAuthApprovalDto> Approve(OAuthAuthorizeRequestDto request, CancellationToken cancellationToken)
     {
+        // The account the consent page showed: the browser's session can be another account's by the time Authorize is
+        // pressed, signed in or switched to in another tab, and an approval never goes to an account the page didn't show.
+        if (request.UserId is Guid shownUserId && shownUserId != User.GetUserId())
+            throw new BadRequestException(Localizer[nameof(AppStrings.OAuthErrorAccountChanged)]);
+
         var (validated, grantedScopes, _) = await ValidateForUser(request, cancellationToken);
 
         Guid? tenantId = null;
@@ -96,7 +107,7 @@ public partial class OAuthController : AppControllerBase, IOAuthController
 
         // The resource endpoint's own policies, against the consenting session: a grant carries only what that session
         // has - its amr, for one - so failing them here would otherwise mean a token the resource silently 403s. Plus
-        // what the resource asks of a grant alone: /healthz takes two factor here, but not from the page.
+        // what the resource asks of a grant alone: /bitfabric takes two factor here, but not from the page.
         foreach (var policy in OAuthResources.GrantPoliciesFor(validated.Resource))
         {
             if ((await authorizationService.AuthorizeAsync(User, policy)).Succeeded)

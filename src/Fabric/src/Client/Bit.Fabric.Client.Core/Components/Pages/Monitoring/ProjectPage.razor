@@ -81,15 +81,14 @@
             </div>
         </header>
 
-        @* Each environment of the project, with its health: Production, Test, Staging or one the team named. *@
+        @* Each environment of the project, with its health and whether bit Fabric is connected to it: Production, Test, Staging or one the team named. *@
         <nav class="environments" aria-label="@Localizer[nameof(AppStrings.MonitoringEnvironments)]">
             @foreach (var environment in parent.Monitorings)
             {
                 var isSelected = environment.Id == project?.Id;
                 <BitButton @key="environment.Id" Size="BitSize.Small" Variant="@(isSelected ? BitVariant.Fill : BitVariant.Outline)"
                            Href="@EnvironmentHref(environment)" aria-current="@(isSelected ? "page" : null)" Class="environment">
-                    <span class="@($"environment-dot {ToneOf(environment)}")" aria-hidden="true"></span>
-                    <span>@environment.Environment</span>
+                    <ProjectEnvironmentLabel Environment="environment" OnFill="isSelected" />
                 </BitButton>
             }
             <BitButton Size="BitSize.Small" Variant="BitVariant.Text" IconName="@BitIconName.Add" Href="@($"{PageUrls.AddProject}?project={parent.Id}")">@Localizer[nameof(AppStrings.MonitoringAddAnEnvironment)]</BitButton>
@@ -208,6 +207,12 @@
                 @if (SelectedTab == AlertsTab)
                 {
                     <ProjectAlerts MonitoringId="project.Id" />
+                }
+            </BitPivotItem>
+            <BitPivotItem Key="@DeploymentsTab" HeaderText="@Localizer[nameof(AppStrings.MonitoringDeployments)]" IconName="@BitIconName.Deploy">
+                @if (SelectedTab == DeploymentsTab)
+                {
+                    <ProjectDeployments Project="project" RunningVersion="@details.ApplicationVersion" OnOpenTab="WrapHandled<string>(OpenTab)" />
                 }
             </BitPivotItem>
             <BitPivotItem Key="@SettingsTab" HeaderText="@Localizer[nameof(AppStrings.Settings)]" IconName="@BitIconName.Settings">

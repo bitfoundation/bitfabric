@@ -558,10 +558,10 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Hem</value>
   </data>
   <data name="HomePanelTitle" xml:space="preserve">
-    <value>Bygg alla dina appar</value>
+    <value>Din app börjar komplett</value>
   </data>
   <data name="HomePanelSubtitle" xml:space="preserve">
-    <value>med det du redan kan och älskar</value>
+    <value>och den är din från första dagen</value>
   </data>
   <data name="LearnMore" xml:space="preserve">
     <value>Läs mer</value>
@@ -584,11 +584,14 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <data name="WorksWithYourAIAgentMessage" xml:space="preserve">
     <value>Claude Code, GitHub Copilot, Codex, Cursor och andra läser projektets egna instruktioner och skills.</value>
   </data>
-    <data name="BitCliMessage" xml:space="preserve">
-    <value>Skapar projektet, sätter upp det på vilken dator som helst, skapar dess nycklar och håller det uppdaterat, från kommandoraden.</value>
-  </data>
+    <data name="YoursFromTheStart" xml:space="preserve">
+      <value>Ditt från början</value>
+    </data>
+    <data name="YoursFromTheStartMessage" xml:space="preserve">
+      <value>Koden, databasen och servern är dina från början, så det finns inget att exportera.</value>
+    </data>
   <data name="DescriptionMetaTagValue" xml:space="preserve">
-    <value>Boilerplate är byggt med ASP.NET Core, Identity, Web API, EF Core och Blazor.</value>
+    <value>Boilerplate, på webben, Android, iOS, Windows och macOS, där allt redan fungerar.</value>
   </data>
   <data name="NewPassword" xml:space="preserve">
     <value>Nytt lösenord</value>
@@ -2014,11 +2017,20 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <data name="OAuthScopeDevMcpShortDescription" xml:space="preserve">
     <value>Läsa diagnostikinformation om den här driftsättningen.</value>
   </data>
-    <data name="OAuthScopeMonitoringDescription" xml:space="preserve">
-    <value>Övervaka den här driftsättningen: läsa dess detaljerade hälsorapport, utan feldetaljerna för det som inte fungerar.</value>
+    <data name="OAuthScopeBitFabricTitle" xml:space="preserve">
+    <value>bit Fabric</value>
   </data>
-    <data name="OAuthScopeMonitoringShortDescription" xml:space="preserve">
-    <value>Övervaka den här appen.</value>
+    <data name="OAuthScopeBitFabricDescription" xml:space="preserve">
+    <value>Åtkomst som slår på bit Fabrics funktioner för ditt projekt.</value>
+  </data>
+    <data name="OAuthScopeBitFabricShortDescription" xml:space="preserve">
+    <value>Slå på bit Fabrics funktioner för den här appen.</value>
+  </data>
+    <data name="OAuthScopeBitFabricHealthReport" xml:space="preserve">
+    <value>Läsa den här driftsättningens detaljerade hälsorapport, utan feldetaljerna för det som inte fungerar.</value>
+  </data>
+    <data name="OAuthScopeBitFabricSettings" xml:space="preserve">
+    <value>Läsa vilka av den här driftsättningens funktioner och inställningar som är på och av, aldrig en hemlighet.</value>
   </data>
     <data name="OAuthSessionsTitle" xml:space="preserve">
     <value>Auktoriserade applikationer</value>
@@ -2076,6 +2088,9 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   </data>
     <data name="OAuthErrorTwoFactorRequired" xml:space="preserve">
     <value>Den här applikationen kräver tvåfaktorsautentisering. Slå på den i dina kontoinställningar, logga in igen och börja sedan om från applikationen.</value>
+  </data>
+    <data name="OAuthErrorAccountChanged" xml:space="preserve">
+    <value>Du bytte konto efter att den här begäran visades. Granska den igen innan du auktoriserar den.</value>
   </data>
   <!--#if (multitenant == true) -->
     <data name="OAuthConsentWorkspace" xml:space="preserve">

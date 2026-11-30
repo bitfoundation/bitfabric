@@ -94,16 +94,45 @@ public partial class AppShellUITests : AppPageTest
         await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Hangfire" }).First).ToBeVisibleAsync();
     }
 
+    /// <summary>
+    /// The nav panel's and the account menu's one sign in opens the popup over the page the visitor is on. The sign in page
+    /// stays, for the links and redirects that lead there.
+    /// </summary>
+    [TestMethod]
+    public async Task SignIn_Should_OpenThePopup_AndKeepTheVisitorOnThePage()
+    {
+        await using var server = new AppTestServer(Context);
+        await server.Build().Start(TestContext.CancellationToken);
+
+        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.About).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.WaitForBlazorInteractive();
+
+        await AppShellPage.NavPanelButton(Page, AppStrings.SignIn).ClickAsync();
+
+        await Expect(AppShellPage.SignInPopup(Page)).ToBeVisibleAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.About}$"));
+        await Expect(Page).ToHaveTitleAsync(AppStrings.AboutBitFabricPageTitle);
+
+        await AppShellPage.SignInPopup(Page).GetByRole(AriaRole.Button, new() { Name = AppStrings.Close, Exact = true }).ClickAsync();
+        await Expect(AppShellPage.SignInPopup(Page)).ToHaveCountAsync(0);
+
+        await AppShellPage.OpenAccountMenu(Page, AppStrings.AccountMenuTitle);
+        await Expect(AppShellPage.AccountMenu(Page).GetByRole(AriaRole.Link, new() { Name = AppStrings.SignIn, Exact = true })).ToHaveCountAsync(0);
+        await AppShellPage.AccountMenu(Page).GetByRole(AriaRole.Button, new() { Name = AppStrings.SignIn, Exact = true }).ClickAsync();
+
+        await Expect(AppShellPage.SignInPopup(Page)).ToBeVisibleAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.About}$"));
+    }
+
     [TestMethod]
     public async Task TheSignInPage_Should_ReplaceTheAppsLayout_UntilTheUserGoesBackHome()
     {
         await using var server = new AppTestServer(Context);
         await server.Build().Start(TestContext.CancellationToken);
 
-        await Page.GotoAsync(server.WebAppAddress.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        // The menus open the popup; the page is where links and redirects lead
+        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.SignIn).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
-
-        await AppShellPage.NavPanelLink(Page, AppStrings.SignIn).ClickAsync();
 
         await Expect(Page).ToHaveTitleAsync(AppStrings.SignInPageTitle);
         await Expect(AppShellPage.NavPanel(Page)).ToHaveCountAsync(0);

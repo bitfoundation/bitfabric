@@ -58,7 +58,8 @@ public partial class HomePage
             ["name"] = "bit Fabric",
             ["url"] = CanonicalUrl,
             ["description"] = description,
-            ["applicationCategory"] = "DeveloperApplication",
+            // What a visitor builds with it is their business's app, so it isn't filed among developer tools
+            ["applicationCategory"] = "BusinessApplication",
             // Where bit Fabric itself runs while the visitor's AI builds; the apps it makes run on five platforms
             ["operatingSystem"] = "Windows, macOS, Linux",
             ["featureList"] = new JsonArray([.. DayOne.Select(feature => (JsonNode?)JsonValue.Create(feature.Title))]),
@@ -134,8 +135,8 @@ public partial class HomePage
     ];
 
     /// <summary>
-    /// What a visitor who doubts it asks first (bitfabric-internal/.agents/product-marketing.md, Objections). The license
-    /// after the beta isn't among them: the page says nothing more about it until it is decided.
+    /// What a visitor who doubts it asks first (bitfabric-internal/.agents/product-marketing.md, Objections). The price isn't
+    /// among them: /pricing answers it, and the page leads there.
     /// </summary>
     private (string Question, string Answer)[] Questions =>
     [
@@ -145,6 +146,10 @@ public partial class HomePage
          Localizer[nameof(AppStrings.AppHomeAnswerDeveloper)]),
         (Localizer[nameof(AppStrings.AppHomeQuestionBuiltOn)],
          Localizer[nameof(AppStrings.AppHomeAnswerBuiltOn), AppHomeNumbers.GitHubStars, AppHomeNumbers.Contributors, AppHomeNumbers.Downloads]),
+        // The only place the site says that bit Fabric's own code becomes MIT, and quietly: about our code, never the visitor's,
+        // and never in an evaluation's prompt (bitfabric-internal/specs/product.md, Decisions, 2026-11-29)
+        (Localizer[nameof(AppStrings.AppHomeQuestionOpenSource)],
+         Localizer[nameof(AppStrings.AppHomeAnswerOpenSource)]),
         (Localizer[nameof(AppStrings.AppHomeQuestionMac)],
          Localizer[nameof(AppStrings.AppHomeAnswerMac)])
     ];

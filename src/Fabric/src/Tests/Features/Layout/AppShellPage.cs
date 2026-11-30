@@ -14,14 +14,20 @@ public static class AppShellPage
 
     /// <summary>
     /// A page in the nav panel's menu. Its navigation landmark only: the panel's logo above it links home as well, and
-    /// the sign in links are in its footer (See <see cref="NavPanelLink"/>).
+    /// the sign in and sign up are in its footer (See <see cref="NavPanelButton"/> and <see cref="NavPanelLink"/>).
     /// </summary>
     public static ILocator NavPanelItem(IPage page, string text) => NavPanel(page).GetByRole(AriaRole.Navigation).GetByRole(AriaRole.Link, new() { Name = text, Exact = true });
 
     public static ILocator NavPanelGroup(IPage page, string text) => NavPanel(page).GetByRole(AriaRole.Navigation).GetByRole(AriaRole.Button, new() { Name = text, Exact = true });
 
-    /// <summary>A link anywhere in the nav panel whose name no other link there has, such as the footer's sign in.</summary>
+    /// <summary>A link anywhere in the nav panel whose name no other link there has, such as the footer's sign up.</summary>
     public static ILocator NavPanelLink(IPage page, string text) => NavPanel(page).GetByRole(AriaRole.Link, new() { Name = text, Exact = true });
+
+    /// <summary>A button anywhere in the nav panel whose name no other button there has, such as the footer's sign in, which opens a popup.</summary>
+    public static ILocator NavPanelButton(IPage page, string text) => NavPanel(page).GetByRole(AriaRole.Button, new() { Name = text, Exact = true });
+
+    /// <summary>The sign in popup, which keeps the visitor on the page they are on.</summary>
+    public static ILocator SignInPopup(IPage page) => page.Locator(".header-stack");
 
     /// <summary>The tenant the user is signed into, shown at the bottom of the nav panel.</summary>
     public static ILocator CurrentTenant(IPage page) => NavPanel(page).Locator(".current-tenant");
@@ -69,7 +75,9 @@ public static class AppShellPage
         await Assertions.Expect(NavPanelItem(page, AppStrings.Trust)).ToBeVisibleAsync();
         await Assertions.Expect(NavPanelItem(page, AppStrings.Terms)).ToBeVisibleAsync();
         await Assertions.Expect(NavPanelItem(page, AppStrings.About)).ToBeVisibleAsync();
-        await Assertions.Expect(NavPanelLink(page, AppStrings.SignIn)).ToBeVisibleAsync();
+        // One sign in, the popup: no link to the sign in page beside it
+        await Assertions.Expect(NavPanelButton(page, AppStrings.SignIn)).ToBeVisibleAsync();
+        await Assertions.Expect(NavPanelLink(page, AppStrings.SignIn)).ToHaveCountAsync(0);
         await Assertions.Expect(NavPanelLink(page, AppStrings.SignUp)).ToBeVisibleAsync();
 
         await Assertions.Expect(NavPanelItem(page, AppStrings.Settings)).ToHaveCountAsync(0);

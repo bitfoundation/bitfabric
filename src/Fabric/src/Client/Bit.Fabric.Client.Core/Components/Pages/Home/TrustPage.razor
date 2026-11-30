@@ -34,7 +34,8 @@
         <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary" Class="ah-hero-lead">@Localizer[nameof(AppStrings.TrustLead)]</BitText>
     </section>
 
-    @* 1. The company, as FabricSite holds it, and the team behind bit platform with the home page's numbers *@
+    @* 1. A new product from the bit platform team, said plainly, then the company, as
+       FabricSite holds it, and the team with the home page's numbers *@
     <section class="ah-band" id="ah-who" aria-labelledby="ah-who-title">
         <header class="ah-band-head">
             <AppHomeBandTitle Anchor="who" Element="@sectionHeading" Text="@Localizer[nameof(AppStrings.TrustWhoTitle)]" />
@@ -43,16 +44,16 @@
         <AppHomeCompany HeadingElement="@cardHeading" />
     </section>
 
-    @* 2. The Trust and privacy of bitfabric-internal/specs/product.md, row by row, as a table a crawler and a screen reader read with its column *@
-    <section class="ah-band" id="ah-what-we-see" aria-labelledby="ah-what-we-see-title">
+    @* 2. What never reaches bit Fabric, the Trust and privacy of bitfabric-internal/specs/product.md row by row, as a table a crawler and a screen reader read with its column *@
+    <section class="ah-band" id="ah-never-reaches" aria-labelledby="ah-never-reaches-title">
         <header class="ah-band-head">
-            <AppHomeBandTitle Anchor="what-we-see" Element="@sectionHeading" Text="@Localizer[nameof(AppStrings.TrustSeesTitle)]" />
+            <AppHomeBandTitle Anchor="never-reaches" Element="@sectionHeading" Text="@Localizer[nameof(AppStrings.TrustSeesTitle)]" />
             <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.TrustSeesIntro)]</BitText>
         </header>
         @{
             var column = Localizer[nameof(AppStrings.TrustSeesColumn)].Value;
         }
-        <table class="ah-compare tr-sees" aria-labelledby="ah-what-we-see-title" role="table">
+        <table class="ah-compare tr-sees" aria-labelledby="ah-never-reaches-title" role="table">
             <thead role="rowgroup">
                 <tr role="row">
                     <th scope="col" role="columnheader">@Localizer[nameof(AppStrings.TrustSeesOfYours)]</th>
@@ -60,14 +61,14 @@
                 </tr>
             </thead>
             <tbody role="rowgroup">
-                @foreach (var row in Sees)
+                @foreach (var row in NeverReaches)
                 {
-                    <tr @key="row.Topic" role="row" class="@(row.Never ? "tr-never" : "tr-only")">
+                    <tr @key="row.Topic" role="row" class="tr-never">
                         <th scope="row" role="rowheader">@row.Topic</th>
                         @* The label shows only on a phone, where the column headers are gone *@
                         <td role="cell" data-label="@column" class="is-ours">
                             <div class="ah-compare-cell">
-                                <BitIcon IconName="@(row.Never ? BitIconName.CheckMark : BitIconName.View)" Color="@(row.Never ? BitColor.Success : null)" Class="ah-compare-mark" />
+                                <BitIcon IconName="@BitIconName.CheckMark" Color="BitColor.Success" Class="ah-compare-mark" />
                                 <span>@row.Text</span>
                             </div>
                         </td>

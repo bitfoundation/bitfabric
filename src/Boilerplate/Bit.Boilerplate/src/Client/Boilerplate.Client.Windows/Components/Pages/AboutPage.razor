@@ -8,19 +8,16 @@
 <CascadingValue Value=BitDir.Ltr>
     <section>
         <BitStack Gap="1.5rem">
+            @* For Razor pages that depend exclusively on native Windows features, consider the Client.Windows project
+               instead of Client.Core. This gives you direct access to native features without dependency injection or
+               publish-subscribe messaging. *@
             <AppInfoCard AppName="@appName"
                          AppVersion="@appVersion"
                          Platform="@platform"
                          Environment="@AppEnvironment.Current"
                          ProcessId="@processId"
                          WebView="@webView"
-                         Signer="@signer">
-                <Note>
-                    For Razor pages that depend exclusively on native Windows features, consider the <b>Client.Windows</b>
-                    project instead of <b>Client.Core</b>. This gives you direct access to native features without
-                    dependency injection or publish-subscribe messaging.
-                </Note>
-            </AppInfoCard>
+                         Signer="@signer" />
 
             <BitCard FullSize>
                 <Acknowledgements />

@@ -11,7 +11,7 @@ using Boilerplate.Shared.Features.Identity.OAuth.Dtos;
 //#if (multitenant == true)
 using Boilerplate.Shared.Features.Tenants;
 using Boilerplate.Server.Api.Features.Tenants;
-using Boilerplate.Client.Core.Components.Pages.Identity.OAuth;
+using Boilerplate.Client.Core.Components.Pages.OAuth;
 //#endif
 //#if (advancedTests == true)
 using Boilerplate.Tests.Features.DevMcp;
@@ -331,12 +331,12 @@ public class OAuthAuthorizationServerTests
     }
 
     /// <summary>
-    /// An exception can carry a server name or a connection string, so a <c>monitoring</c> token reads the report without
+    /// An exception can carry a server name or a connection string, so a <c>bitfabric</c> token reads the report without
     /// them, nor the description a check that throws gets from its exception's message. Only the app's own session gets
     /// them (See HealthCheckIntegrationTests.DetailedReport_Should_NeedTheFeature_AndDescribeEveryCheck).
     /// </summary>
     [TestMethod]
-    public async Task AHealthzToken_Should_NeverReadTheErrorTexts()
+    public async Task ABitFabricToken_Should_NeverReadTheErrorTexts()
     {
         await using var server = new AppTestServer();
         await server.Build(
@@ -350,11 +350,11 @@ public class OAuthAuthorizationServerTests
         var (_, grant) = await DevMcpTestUtils.SignInAsGlobalAdmin(client, TestContext.CancellationToken);
         await using var _ = grant;
 
-        var report = await ReadHealthzWithAToken(server, client, OAuthScopes.Monitoring);
+        var report = await ReadHealthWithAToken(server, client, OAuthScopes.BitFabric);
 
         var failing = report.Entries["failing"];
 
-        Assert.AreEqual("Down on purpose", failing.Description, "The report itself is what the monitoring scope is for.");
+        Assert.AreEqual("Down on purpose", failing.Description, "The report itself is what the bitfabric scope is for.");
         Assert.IsNull(failing.Exception, "A token must never read the failures' exceptions.");
 
         var throwing = report.Entries["throwing"];
@@ -364,19 +364,19 @@ public class OAuthAuthorizationServerTests
         Assert.IsNull(throwing.Description, "A check that throws is described by its exception's message, which is the error text again.");
     }
 
-    private async Task<HealthReportDto> ReadHealthzWithAToken(AppTestServer server, AppClient client, string scope)
+    private async Task<HealthReportDto> ReadHealthWithAToken(AppTestServer server, AppClient client, string scope)
     {
         var (verifier, challenge) = GeneratePkcePair();
 
         var approval = await client.GetController<IOAuthController>()
-                                   .Approve(BuildRequest(server, challenge, scope, resourcePath: "/healthz"), TestContext.CancellationToken);
+                                   .Approve(BuildRequest(server, challenge, scope, resourcePath: "/bitfabric"), TestContext.CancellationToken);
 
         var token = await ExchangeCode(server, QueryValueOf(approval.RedirectUrl, "code")!, verifier);
 
         Assert.AreEqual(scope, token.GetProperty("scope").GetString(), "The consented scopes, all of them granted.");
 
         using var httpClient = server.CreateRawHttpClient();
-        using var request = new HttpRequestMessage(HttpMethod.Get, new Uri(server.ApiAppAddress, "healthz"));
+        using var request = new HttpRequestMessage(HttpMethod.Get, new Uri(server.ApiAppAddress, BitFabricPaths.HealthV1.TrimStart('/')));
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token.GetProperty("access_token").GetString());
 
         using var response = await httpClient.SendAsync(request, TestContext.CancellationToken);
@@ -548,7 +548,7 @@ public class OAuthAuthorizationServerTests
         var (verifier, challenge) = GeneratePkcePair();
 
         var approval = await client.GetController<IOAuthController>()
-                                   .Approve(BuildRequest(server, challenge, OAuthScopes.Monitoring, resourcePath: "/healthz"), TestContext.CancellationToken);
+                                   .Approve(BuildRequest(server, challenge, OAuthScopes.BitFabric, resourcePath: "/bitfabric"), TestContext.CancellationToken);
 
         var granted = await ExchangeCode(server, QueryValueOf(approval.RedirectUrl, "code")!, verifier);
         var applicationSessionId = SessionIdOf(granted.GetProperty("access_token").GetString()!);
@@ -588,7 +588,7 @@ public class OAuthAuthorizationServerTests
         var (verifier, challenge) = GeneratePkcePair();
 
         var approval = await client.GetController<IOAuthController>()
-                                   .Approve(BuildRequest(server, challenge, OAuthScopes.Monitoring, resourcePath: "/healthz"), TestContext.CancellationToken);
+                                   .Approve(BuildRequest(server, challenge, OAuthScopes.BitFabric, resourcePath: "/bitfabric"), TestContext.CancellationToken);
 
         await ExchangeCode(server, QueryValueOf(approval.RedirectUrl, "code")!, verifier);
 
@@ -940,7 +940,121 @@ public class OAuthAuthorizationServerTests
             await DevMcpTestUtils.ProbeInitialize(server, "mcp", accessToken, TestContext.CancellationToken),
             "/mcp would otherwise accept it: the token authenticates and /mcp asks for nothing more.");
     }
+
+    /// <summary>
+    /// The consent page sits in the app's layout, whose account menu switches to another account signed in on the
+    /// device, and another tab can do the same while the page is open. The page sends back the account Review named
+    /// (<see cref="OAuthConsentDto.UserId"/>), and an approval for an account the session no longer is gets refused
+    /// rather than issued to whoever the session is now. Reviewed again, the request is the new account's to approve.
+    /// </summary>
+    [TestMethod]
+    public async Task AnApproval_Should_BeRefused_OnceTheSessionIsAnotherAccountThanTheConsentPageShowed()
+    {
+        await using var server = new AppTestServer();
+        await server.Build(configureTestConfiguration: ConfigureTestClient)
+                    .Start(TestContext.CancellationToken);
+
+        await using var client = server.CreateAppClient();
+        var (shownEmail, shownUserId) = await TestAccountUtils.CreateAndSignIn(client, TestContext.CancellationToken);
+
+        var (verifier, challenge) = GeneratePkcePair();
+        var request = BuildRequest(server, challenge, OAuthScopes.Chat, "/mcp");
+        var oauthController = client.GetController<IOAuthController>();
+
+        var shown = await oauthController.Review(request, TestContext.CancellationToken);
+
+        Assert.AreEqual(shownUserId, shown.UserId);
+        Assert.AreEqual(shownEmail, shown.UserName, "The page names the account an approval is for.");
+
+        // Another account signs in on the device, the way the account menu's "add another account" does.
+        var (otherEmail, otherUserId) = await TestAccountUtils.CreateAndAddAccount(client, TestContext.CancellationToken);
+
+        request.UserId = shown.UserId;
+
+        var refusal = await Assert.ThrowsExactlyAsync<BadRequestException>(
+            () => oauthController.Approve(request, TestContext.CancellationToken),
+            "The page showed one account and the session is another's: an approval now would grant the account nobody saw.");
+
+        // The consent page reads this key to review the request again for the account the session is now (See ConsentPage).
+        Assert.AreEqual(nameof(AppStrings.OAuthErrorAccountChanged), refusal.Key);
+
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+            Assert.AreEqual(0, await dbContext.OAuthAuthorizationCodes.CountAsync(code => code.UserId == shownUserId || code.UserId == otherUserId, TestContext.CancellationToken),
+                "Reviewing and a refused approval issue nothing, so a request left unanswered leaves nothing behind.");
+        }
+
+        request.UserId = null;
+        var reviewedAgain = await oauthController.Review(request, TestContext.CancellationToken);
+
+        Assert.AreEqual(otherUserId, reviewedAgain.UserId);
+        Assert.AreEqual(otherEmail, reviewedAgain.UserName);
+
+        request.UserId = reviewedAgain.UserId;
+        var approval = await oauthController.Approve(request, TestContext.CancellationToken);
+        var granted = await ExchangeCode(server, QueryValueOf(approval.RedirectUrl, "code")!, verifier);
+
+        Assert.AreEqual(otherUserId, IAuthTokenProvider.ParseAccessToken(granted.GetProperty("access_token").GetString(), validateExpiry: false).GetUserId(),
+            "Reviewed again, the approval is for the account the session is in now, which the page then names.");
+    }
     //#endif
+
+    /// <summary>
+    /// The consent page's answers are the user's own calls, so another site can't make them for the user: with no token
+    /// the api answers 401, and the access token cookie alone (which a cross-site form post would carry, were it not
+    /// SameSite=Strict) gets a form body refused before anything is approved (See AutoCsrfProtectionFilter). A JSON one
+    /// from another site needs a CORS preflight the api refuses.
+    /// </summary>
+    [TestMethod]
+    public async Task ApproveAndDeny_Should_RefuseACallerWithoutTheUsersOwnToken()
+    {
+        await using var server = new AppTestServer();
+        await server.Build(configureTestConfiguration: ConfigureTestClient)
+                    .Start(TestContext.CancellationToken);
+
+        await using var client = server.CreateAppClient();
+        var (_, userId) = await TestAccountUtils.CreateAndSignIn(client, TestContext.CancellationToken);
+        var accessToken = await client.Services.GetRequiredService<IStorageService>().GetItem("access_token");
+
+        var (_, challenge) = GeneratePkcePair();
+        var request = BuildRequest(server, challenge);
+
+        using var httpClient = server.CreateRawHttpClient(new HttpClientHandler { UseCookies = false, AllowAutoRedirect = false });
+
+        foreach (var answer in (string[])[nameof(IOAuthController.Approve), nameof(IOAuthController.Deny)])
+        {
+            using (var anonymous = await httpClient.PostAsJsonAsync($"api/v1/OAuth/{answer}", request, TestContext.CancellationToken))
+            {
+                Assert.AreEqual(HttpStatusCode.Unauthorized, anonymous.StatusCode, $"{answer} answered a caller with no token.");
+            }
+
+            using var formPost = new HttpRequestMessage(HttpMethod.Post, $"api/v1/OAuth/{answer}")
+            {
+                Content = new FormUrlEncodedContent(new Dictionary<string, string>
+                {
+                    ["ClientId"] = request.ClientId!,
+                    ["RedirectUri"] = request.RedirectUri!,
+                    ["ResponseType"] = request.ResponseType!,
+                    ["Scope"] = request.Scope!,
+                    ["CodeChallenge"] = request.CodeChallenge!,
+                    ["CodeChallengeMethod"] = request.CodeChallengeMethod!,
+                    ["Resource"] = request.Resource!
+                })
+            };
+            formPost.Headers.Add("Cookie", $"access_token={accessToken}");
+
+            using var cookieOnly = await httpClient.SendAsync(formPost, TestContext.CancellationToken);
+
+            Assert.IsFalse(cookieOnly.IsSuccessStatusCode, $"{answer} answered a form post that only the cookie authenticated: {cookieOnly.StatusCode}.");
+        }
+
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+        Assert.AreEqual(0, await dbContext.OAuthAuthorizationCodes.CountAsync(code => code.UserId == userId, TestContext.CancellationToken));
+    }
 
     /// <summary>
     /// The authorize request normalises the resource, and the token request must apply the same rule - or one spelling

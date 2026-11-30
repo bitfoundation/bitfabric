@@ -4,7 +4,7 @@ using Bit.Fabric.Client.Core.Components.Pages.NewProject.Data;
 namespace Bit.Fabric.Client.Core.Components.Pages.Home;
 
 /// <summary>
-/// bitfabric.co/trust: who makes bit Fabric, what it sees and never sees of a project, where
+/// bitfabric.co/trust: who makes bit Fabric, what of a project never reaches it by design, where
 /// everything of the visitor's lives, what happens if it stops, how to check it all, how to report a security problem, and
 /// where bitfabric.co's own privacy notice is. Built from the Workbench's "Trust first" design, with only what is settled:
 /// no data processing agreement, no list of services beyond the privacy notice, no certification, and no "no tracking",
@@ -31,23 +31,18 @@ public partial class TrustPage
     ];
 
     /// <summary>
-    /// The Trust and privacy of bitfabric-internal/specs/product.md, row by row: what bit Fabric never sees, what the wizard
-    /// never keeps, then what it sees, and only when the visitor allows it. <c>HomePageSeoTests</c>
-    /// reads these rows against the spec's lists.
+    /// The Trust and privacy of bitfabric-internal/specs/product.md, row by row: what of a project never reaches bit Fabric
+    /// by design, and where each stays. Only that: what bitfabric.co itself holds is in its privacy notice, which the page
+    /// links last. <c>HomePageSeoTests</c> reads these rows against the spec's list.
     /// </summary>
-    private (string Topic, string Text, bool Never)[] Sees =>
+    private (string Topic, string Text)[] NeverReaches =>
     [
-        (Localizer[nameof(AppStrings.TrustNeverCode)], Localizer[nameof(AppStrings.TrustNever)], true),
-        (Localizer[nameof(AppStrings.TrustNeverPrompts)], Localizer[nameof(AppStrings.TrustNever)], true),
-        (Localizer[nameof(AppStrings.TrustNeverData)], Localizer[nameof(AppStrings.TrustNever)], true),
-        (Localizer[nameof(AppStrings.TrustNeverKeys)], Localizer[nameof(AppStrings.TrustNever)], true),
-        (Localizer[nameof(AppStrings.TrustNeverLogs)], Localizer[nameof(AppStrings.TrustNeverLogsText)], true),
-        (Localizer[nameof(AppStrings.TrustWizard)], Localizer[nameof(AppStrings.TrustWizardText)], true),
-        (Localizer[nameof(AppStrings.TrustSeesAccount)], Localizer[nameof(AppStrings.TrustSeesAccountText)], false),
-        (Localizer[nameof(AppStrings.TrustSeesHealth)], Localizer[nameof(AppStrings.TrustSeesHealthText)], false),
-        (Localizer[nameof(AppStrings.TrustSeesScans)], Localizer[nameof(AppStrings.TrustSeesScansText)], false),
-        // The command stays as it is typed, isolated so a right-to-left sentence keeps it whole
-        (Localizer[nameof(AppStrings.TrustSeesCli)], Localizer[nameof(AppStrings.TrustSeesCliText), "⁨bit telemetry off⁩"], false)
+        (Localizer[nameof(AppStrings.TrustNeverHosting)], Localizer[nameof(AppStrings.TrustNeverHostingText)]),
+        (Localizer[nameof(AppStrings.TrustNeverData)], Localizer[nameof(AppStrings.TrustNeverDataText)]),
+        (Localizer[nameof(AppStrings.TrustNeverUsers)], Localizer[nameof(AppStrings.TrustNeverUsersText)]),
+        (Localizer[nameof(AppStrings.TrustNeverPrompts)], Localizer[nameof(AppStrings.TrustNeverPromptsText)]),
+        (Localizer[nameof(AppStrings.TrustNeverCode)], Localizer[nameof(AppStrings.TrustNeverCodeText)]),
+        (Localizer[nameof(AppStrings.TrustNeverKeys)], Localizer[nameof(AppStrings.TrustNeverKeysText)])
     ];
 
     /// <summary>Where each piece lives: the home page's four tiles, with their own texts, and the server they run on.</summary>

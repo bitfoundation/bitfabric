@@ -45,8 +45,8 @@ public static class NewProjectOptionTexts
 
     public static string ChoiceText(IStringLocalizer localizer, string name, string value) => (name, value) switch
     {
-        ("framework", "net10.0") => ".NET 10",
-        ("framework", _) => ".NET 11",
+        ("framework", "net10.0") => "C# .NET 10",
+        ("framework", _) => "C# .NET 11",
         ("theme", "Fluent2") => "Fluent 2",
         ("api", "Integrated") => localizer[nameof(AppStrings.NewProjectOptionApiIntegrated)],
         ("api", _) => localizer[nameof(AppStrings.NewProjectOptionApiStandalone)],

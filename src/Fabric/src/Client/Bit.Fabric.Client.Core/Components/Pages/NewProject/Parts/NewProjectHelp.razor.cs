@@ -17,6 +17,12 @@ public partial class NewProjectHelp
                                       IReadOnlyList<(string Text, string Url)> Demos,
                                       IReadOnlyList<(string Question, string Answer)> Faq);
 
+    /// <summary>
+    /// The free space the project takes with no native app set up, the same the summary shows until the visitor picks one, so
+    /// the page names one number for it (bitfabric-internal/specs/getting-started.md).
+    /// </summary>
+    private int WebOnlyDiskGb => (Answers with { PickedDevices = [] }).DiskGb;
+
     private void Close(bool isOpen)
     {
         if (isOpen is false)
@@ -35,8 +41,7 @@ public partial class NewProjectHelp
             [],
             [
                 (Localizer[nameof(AppStrings.NewProjectFaqRename)], Localizer[nameof(AppStrings.NewProjectFaqRenameAnswer)]),
-                (Localizer[nameof(AppStrings.NewProjectFaqEnglishLetters)], Localizer[nameof(AppStrings.NewProjectFaqEnglishLettersAnswer)]),
-                (Localizer[nameof(AppStrings.NewProjectFaqKeepName)], Localizer[nameof(AppStrings.NewProjectFaqKeepNameAnswer)])
+                (Localizer[nameof(AppStrings.NewProjectFaqEnglishLetters)], Localizer[nameof(AppStrings.NewProjectFaqEnglishLettersAnswer)])
             ]),
 
         NewProjectHelpTopics.Goal => new(
@@ -44,7 +49,7 @@ public partial class NewProjectHelp
             Localizer[nameof(AppStrings.NewProjectHelpGoalLead)],
             Localizer[nameof(AppStrings.NewProjectHelpGoalAdvice)],
             Localizer[nameof(AppStrings.NewProjectHelpGoalLater)],
-            [(Localizer[nameof(AppStrings.NewProjectDemoSamplePages)], "https://todo.bitplatform.dev/todo")],
+            [(Localizer[nameof(AppStrings.NewProjectDemoSamplePages)], "https://todo.bitfabric.co/todo")],
             [
                 (Localizer[nameof(AppStrings.NewProjectFaqTryToReal)], Localizer[nameof(AppStrings.NewProjectFaqTryToRealAnswer)]),
                 (Localizer[nameof(AppStrings.NewProjectFaqRealInstallsMore)], Localizer[nameof(AppStrings.NewProjectFaqRealInstallsMoreAnswer)]),
@@ -56,7 +61,7 @@ public partial class NewProjectHelp
             Localizer[nameof(AppStrings.NewProjectHelpStartLead)],
             Localizer[nameof(AppStrings.NewProjectHelpStartAdvice)],
             Localizer[nameof(AppStrings.NewProjectHelpStartLater)],
-            [(Localizer[nameof(AppStrings.NewProjectDemoAdminPanel)], "https://adminpanel.bitplatform.dev"), (Localizer[nameof(AppStrings.NewProjectDemoStore)], "https://sales.bitplatform.dev")],
+            [(Localizer[nameof(AppStrings.NewProjectDemoAdminPanel)], "https://adminpanel.bitfabric.co"), (Localizer[nameof(AppStrings.NewProjectDemoStore)], "https://sales.bitfabric.co")],
             [
                 (Localizer[nameof(AppStrings.NewProjectFaqAdminPanel)], Localizer[nameof(AppStrings.NewProjectFaqAdminPanelAnswer)]),
                 (Localizer[nameof(AppStrings.NewProjectFaqStore)], Localizer[nameof(AppStrings.NewProjectStartStoreText)]),
@@ -69,7 +74,7 @@ public partial class NewProjectHelp
             Localizer[nameof(AppStrings.NewProjectHelpCustomersLead)],
             Localizer[nameof(AppStrings.NewProjectHelpCustomersAdvice)],
             Localizer[nameof(AppStrings.NewProjectHelpCustomersLater)],
-            [(Localizer[nameof(AppStrings.NewProjectDemoTenants)], "https://adminpanel.bitplatform.dev")],
+            [(Localizer[nameof(AppStrings.NewProjectDemoTenants)], "https://adminpanel.bitfabric.co")],
             [
                 (Localizer[nameof(AppStrings.NewProjectFaqTryDemo)], Localizer[nameof(AppStrings.NewProjectFaqTryDemoAnswer)]),
                 (Localizer[nameof(AppStrings.NewProjectFaqDataApart)], Localizer[nameof(AppStrings.NewProjectFaqDataApartAnswer)]),
@@ -97,7 +102,6 @@ public partial class NewProjectHelp
             [
                 (Localizer[nameof(AppStrings.NewProjectFaqErrorsCost)], Localizer[nameof(AppStrings.NewProjectFaqErrorsCostAnswer)]),
                 (Localizer[nameof(AppStrings.NewProjectFaqErrorsAccount)], Localizer[nameof(AppStrings.NewProjectFaqErrorsAccountAnswer)]),
-                (Localizer[nameof(AppStrings.NewProjectFaqErrorsSeen)], Localizer[nameof(AppStrings.NewProjectFaqErrorsSeenAnswer)]),
                 (Localizer[nameof(AppStrings.NewProjectFaqErrorsLater)], Localizer[nameof(AppStrings.NewProjectFaqErrorsLaterAnswer)])
             ]),
 
@@ -142,7 +146,7 @@ public partial class NewProjectHelp
             Localizer[nameof(AppStrings.NewProjectHelpOfflineLead)],
             Localizer[nameof(AppStrings.NewProjectHelpOfflineAdvice)],
             Localizer[nameof(AppStrings.NewProjectHelpOfflineLater)],
-            [(Localizer[nameof(AppStrings.NewProjectDemoOffline)], "https://todo-offline.bitplatform.cc")],
+            [(Localizer[nameof(AppStrings.NewProjectDemoOffline)], "https://todo-offline.bitfabric.co")],
             [
                 (Localizer[nameof(AppStrings.NewProjectFaqOfflineSync)], Localizer[nameof(AppStrings.NewProjectFaqOfflineSyncAnswer)]),
                 (Localizer[nameof(AppStrings.NewProjectFaqOfflineSize)], Localizer[nameof(AppStrings.NewProjectFaqOfflineSizeAnswer)]),
@@ -171,11 +175,11 @@ public partial class NewProjectHelp
             [
                 (Localizer[nameof(AppStrings.NewProjectFaqCode)], Localizer[nameof(AppStrings.NewProjectFaqCodeAnswer)]),
                 (Localizer[nameof(AppStrings.NewProjectFaqAccount)], Localizer[nameof(AppStrings.NewProjectFaqAccountAnswer)]),
-                (Localizer[nameof(AppStrings.NewProjectFaqCost)], Localizer[nameof(AppStrings.NewProjectFaqCostAnswer)]),
+                (Localizer[nameof(AppStrings.NewProjectFaqCost)], Localizer[nameof(AppStrings.NewProjectFaqCostAnswer), Home.AppPricing.Server]),
                 (Localizer[nameof(AppStrings.NewProjectFaqReady)], Localizer[nameof(AppStrings.NewProjectFaqReadyAnswer)]),
-                (Localizer[nameof(AppStrings.NewProjectFaqWhatWeSee)], Localizer[nameof(AppStrings.NewProjectFaqWhatWeSeeAnswer)]),
+                (Localizer[nameof(AppStrings.NewProjectFaqNeverReaches)], Localizer[nameof(AppStrings.NewProjectFaqNeverReachesAnswer)]),
                 (Localizer[nameof(AppStrings.NewProjectFaqDisappears)], Localizer[nameof(AppStrings.NewProjectFaqDisappearsAnswer)]),
-                (Localizer[nameof(AppStrings.NewProjectFaqComputer)], Localizer[nameof(AppStrings.NewProjectFaqComputerAnswer)]),
+                (Localizer[nameof(AppStrings.NewProjectFaqComputer)], Localizer[nameof(AppStrings.NewProjectFaqComputerAnswer), WebOnlyDiskGb]),
                 (Localizer[nameof(AppStrings.NewProjectFaqOnPhone)], Localizer[nameof(AppStrings.NewProjectFaqOnPhoneAnswer)])
             ]),
 

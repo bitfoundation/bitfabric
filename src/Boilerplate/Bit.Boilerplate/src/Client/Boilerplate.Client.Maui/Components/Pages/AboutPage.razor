@@ -8,19 +8,16 @@
 <CascadingValue Value=BitDir.Ltr>
     <section>
         <BitStack Gap="1.5rem">
+            @* For Razor pages that depend exclusively on native MAUI features for Android, iOS, macOS, and Windows,
+               consider the Client.Maui project instead of Client.Core. This gives you direct access to native features
+               without dependency injection or publish-subscribe messaging. *@
             <AppInfoCard AppName="@appName"
                          AppVersion="@appVersion"
                          Platform="@platform"
                          Environment="@AppEnvironment.Current"
                          ProcessId="@processId"
                          Oem="@oem"
-                         WebView="@(AppPlatform.IsIos is false && AppPlatform.IsMacOS is false ? webView : null)">
-                <Note>
-                    For Razor pages that depend exclusively on native MAUI features for Android, iOS, macOS, and Windows,
-                    consider the <b>Client.Maui</b> project instead of <b>Client.Core</b>. This gives you direct access to
-                    native features without dependency injection or publish-subscribe messaging.
-                </Note>
-            </AppInfoCard>
+                         WebView="@(AppPlatform.IsIos is false && AppPlatform.IsMacOS is false ? webView : null)" />
 
             <BitCard FullSize>
                 <Acknowledgements />

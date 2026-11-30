@@ -98,15 +98,18 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         if (Runner.FindExecutable("git") is null)
             return StepResult.Failed(title, "git isn't installed", followUp, resultCode: "tool.git.missing");
 
-        if (cli.Environment.IsWindows && (await Git(["config", "--global", "--get", "core.longpaths"], cancellationToken)).Output.Trim() is not "true")
-        {
-            await Git(["config", "--global", "core.longpaths", "true"], cancellationToken);
-        }
-
         var parentRepository = await Git(["rev-parse", "--show-toplevel"], cancellationToken, Path.GetDirectoryName(project.Directory));
 
+        // A project's paths go past Windows' 260 characters; the setting stays in the repository that holds them, not in the user's git configuration
         if (parentRepository.Succeeded)
+        {
+            if (cli.Environment.IsWindows)
+            {
+                await Git(["config", "core.longpaths", "true"], cancellationToken, Path.GetDirectoryName(project.Directory));
+            }
+
             return StepResult.Skipped("Skipped git", $"the project is inside {parentRepository.Output.Trim()}, an existing repository");
+        }
 
         var init = await Git(["init", "-b", "main"], cancellationToken);
 
@@ -122,6 +125,11 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
 
         if (init.Succeeded is false)
             return StepResult.FromProcess(init, "", title, followUp);
+
+        if (cli.Environment.IsWindows)
+        {
+            await Git(["config", "core.longpaths", "true"], cancellationToken);
+        }
 
         await Git(["add", "-A"], cancellationToken);
         var commit = await Git(["commit", "-q", "-m", $"Create {project.Name} with bit new"], cancellationToken);
@@ -1265,12 +1273,6 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
 
         System.IO.Directory.CreateDirectory(parent);
 
-        // A project's paths go past Windows' 260 characters, as GitAsync allows for a new one
-        if (cli.Environment.IsWindows && (await Git(["config", "--global", "--get", "core.longpaths"], cancellationToken, parent)).Output.Trim() is not "true")
-        {
-            await Git(["config", "--global", "core.longpaths", "true"], cancellationToken, parent);
-        }
-
         if (repository.SignsInWithGitHubCli is false)
         {
             var cloned = await CloneAsync(repository, cli.HasTerminal, progress, cancellationToken);
@@ -1321,7 +1323,8 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         return Runner.RunAsync(new ProcessSpec
         {
             FileName = "git",
-            Arguments = ["clone", repository.Url, project.Directory],
+            // A project's paths go past Windows' 260 characters, as GitAsync allows for a new one, in the clone's own configuration
+            Arguments = cli.Environment.IsWindows ? ["clone", "--config", "core.longpaths=true", repository.Url, project.Directory] : ["clone", repository.Url, project.Directory],
             WorkingDirectory = Path.GetDirectoryName(project.Directory),
             Environment = environment,
             Interactive = prompts,

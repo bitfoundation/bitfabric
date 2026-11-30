@@ -24,7 +24,7 @@ public partial class ProjectConnection : ITenantAware
     [Required, MaxLength(500)]
     public string? TokenEndpoint { get; set; }
 
-    /// <summary>The RFC 8707 resource the tokens are for: the server's <c>/healthz</c>.</summary>
+    /// <summary>The RFC 8707 resource the tokens are for: the server's <c>/bitfabric</c>, under which it reads the report and the settings.</summary>
     [Required, MaxLength(500)]
     public string? Resource { get; set; }
 
@@ -44,7 +44,7 @@ public partial class ProjectConnection : ITenantAware
 
     /// <summary>
     /// Since when the report couldn't be read for a reason that may pass: a server error, no answer or a 404 from the token
-    /// endpoint or <c>/healthz</c>. After an hour of it the environment needs reconnecting; a report read clears it
+    /// endpoint or <c>/bitfabric/v1/health</c>. After an hour of it the environment needs reconnecting; a report read clears it
     /// (bitfabric-internal/specs/monitoring.md, Monitoring keeps watching when the approval breaks).
     /// </summary>
     public DateTimeOffset? ReportFailingSince { get; set; }

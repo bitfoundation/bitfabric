@@ -8,7 +8,7 @@ using Microsoft.Extensions.Localization;
 namespace Bit.Fabric.Tests.Features.Home;
 
 /// <summary>
-/// /pricing, /pricing.md, /trust and /about as a crawler and an AI agent read them (bitfabric-internal/specs/home-page.md,
+/// /pricing, /pricing.txt, /trust and /about as a crawler and an AI agent read them (bitfabric-internal/specs/home-page.md,
 /// "The pricing and trust pages" and "The About page", 2026-11-19): each page answers with its own title and description,
 /// one h1, its bands in order, its facts in the HTML and JSON-LD with nothing made up; the Markdown says what the page says;
 /// and the trust page's table is bitfabric-internal/specs/product.md's lists.
@@ -20,7 +20,7 @@ public partial class HomePageSeoTests
     private static readonly string[] MadeUp = ["PLACEHOLDER", "aggregateRating", "review", "offers", "price", "iso6523Code"];
 
     [TestMethod]
-    public async Task ThePricingPage_Should_ShowThePlans_AnExampleMonth_AndWhatYouPayOthers()
+    public async Task ThePricingPage_Should_ShowThePlans_WhyItCostsLess_AndWhatYouPayOthers()
     {
         await using var server = await StartPrerenderingServer();
         CultureInfo.CurrentUICulture = CultureInfo.CurrentCulture = new("en-US");
@@ -31,9 +31,9 @@ public partial class HomePageSeoTests
 
         Assert.AreEqual(AppStrings.PricingPageTitle, Match(head, "<title>([^<]*)</title>"));
         Assert.AreEqual(AppStrings.PricingPageDescription, Meta(head, "name", "description"));
-        Assert.Contains($"<link rel=\"alternate\" type=\"text/markdown\" href=\"{origin}{AppPricing.MarkdownUrl}\"", head, "The page leads agents to its Markdown copy.");
+        Assert.Contains($"<link rel=\"alternate\" type=\"text/plain\" href=\"{origin}{AppPricing.MarkdownUrl}\"", head, "The page leads agents to its Markdown copy.");
         AssertOneH1(html, AppStrings.PricingTitle);
-        AssertBandsInOrder(html, "plans", "examples", "saving", "license", "always", "others", "questions");
+        AssertBandsInOrder(html, "plans", "license", "examples", "saving", "always", "others", "questions");
 
         var localizer = server.WebApp.Services.GetRequiredService<IStringLocalizer<AppStrings>>();
         foreach (var text in PricingFacts(localizer))
@@ -47,10 +47,18 @@ public partial class HomePageSeoTests
         // Never as if building took months, a computer had to be bought, or a referral paid anyone
         // (bitfabric-internal/specs/product.md, 2026-11-20)
         var words = WebUtility.HtmlDecode(WithoutScripts(html));
-        foreach (var claim in new[] { "for months", "over months", "laptop", "$700", "referral", "affiliate" })
+        // nor as if the visitor's project became open source in two years: bit Fabric's own code does, as LICENSE.md says,
+        // which the visitor's AI reads there (bitfabric-internal/specs/product.md, 2026-11-28)
+        foreach (var claim in new[] { "for months", "over months", "laptop", "$700", "referral", "affiliate", "(MIT)", "open source after" })
         {
             Assert.DoesNotContain(claim, words, StringComparison.OrdinalIgnoreCase, $"The page says nothing of \"{claim}\".");
         }
+
+        // Every feature opens in a new tab, so the plans stay where the visitor left them
+        var featuresLink = Regex.Match(html, "<a [^>]*pr-tile-link[^>]*>");
+        Assert.IsTrue(featuresLink.Success, "The skills' tile has a link.");
+        Assert.Contains($"href=\"/en-US{PageUrls.Features}\"", featuresLink.Value, "To every feature.");
+        Assert.Contains("target=\"_blank\"", featuresLink.Value, "In a new tab.");
 
         using var document = JsonDocument.Parse(JsonLdOf(html));
         var graph = AssertJsonLdOfAPage(document, origin, PageUrls.Pricing, "WebPage", "BreadcrumbList");
@@ -63,7 +71,7 @@ public partial class HomePageSeoTests
     }
 
     /// <summary>
-    /// /pricing.md is the page as Markdown for AI agents (llmstxt.org), written by the code that renders the page from the same
+    /// /pricing.txt is the page as Markdown for AI agents (llmstxt.org), written by the code that renders the page from the same
     /// texts and the same bill, so the two agree: every fact of the page is in it, and every line of the calculator with its price.
     /// </summary>
     [TestMethod]
@@ -76,7 +84,7 @@ public partial class HomePageSeoTests
         using var response = await client.GetAsync(AppPricing.MarkdownUrl, TestContext.CancellationToken);
         Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         Assert.IsNotNull(response.Content.Headers.ContentType);
-        Assert.AreEqual("text/markdown", response.Content.Headers.ContentType.MediaType);
+        Assert.AreEqual("text/plain", response.Content.Headers.ContentType.MediaType);
         var markdown = await response.Content.ReadAsStringAsync(TestContext.CancellationToken);
 
         CultureInfo.CurrentUICulture = CultureInfo.CurrentCulture = new("en-US");
@@ -84,7 +92,7 @@ public partial class HomePageSeoTests
         var localizer = server.WebApp.Services.GetRequiredService<IStringLocalizer<AppStrings>>();
 
         Assert.StartsWith($"# {AppStrings.PricingTitle}\n", markdown, "It opens with the page's h1.");
-        foreach (var text in PricingFacts(localizer).Append(AppStrings.AppHomeCostMinimum))
+        foreach (var text in PricingFacts(localizer).Append(string.Format(AppStrings.AppHomeCostMinimum, AppPricing.Server)))
         {
             Assert.Contains(text, markdown, $"The Markdown says \"{text}\".");
             Assert.Contains(text, html, $"The page says \"{text}\" too.");
@@ -100,6 +108,7 @@ public partial class HomePageSeoTests
 
         Assert.Contains($"({origin}/en-US{PageUrls.Pricing})", markdown, "It links the page, on this host.");
         Assert.Contains($"({origin}/en-US{PageUrls.NewProject})", markdown, "It links Get started, on this host.");
+        Assert.Contains($"[{AppStrings.PricingLicenseSkillsLink}]({origin}/en-US{PageUrls.Features})", markdown, "It links every feature, on this host.");
         foreach (var word in new[] { "{{", "PLACEHOLDER", ".NET", "laptop", "referral" })
         {
             Assert.DoesNotContain(word, markdown, $"The Markdown says nothing of \"{word}\".");
@@ -119,7 +128,7 @@ public partial class HomePageSeoTests
         Assert.AreEqual(AppStrings.TrustPageTitle, Match(head, "<title>([^<]*)</title>"));
         Assert.AreEqual(AppStrings.TrustPageDescription, Meta(head, "name", "description"));
         AssertOneH1(html, AppStrings.TrustPageTitle);
-        AssertBandsInOrder(html, "who", "what-we-see", "where", "if-we-stop", "check", "security", "privacy");
+        AssertBandsInOrder(html, "who", "never-reaches", "where", "if-we-stop", "check", "security", "privacy");
 
         var text = WebUtility.HtmlDecode(WithoutScripts(html));
         foreach (var fact in new[]
@@ -127,11 +136,23 @@ public partial class HomePageSeoTests
             FabricSite.LegalName, FabricSite.Address, FabricSite.KvkNumber, FabricSite.VatNumber, FabricSite.Email,
             AppHomeNumbers.GitHubStars, AppHomeNumbers.Contributors, AppHomeNumbers.Downloads, AppHomeNumbers.ImprovementsAMonth,
             AppStrings.TrustWhereCloudflare, AppStrings.AppHomeIfWeStopTitle, AppStrings.AppHomeStopsHealth,
-            AppStrings.NewProjectSafeSigned, "gh attestation verify <bit.dll> --repo bitfoundation/bitfabric"
+            AppStrings.NewProjectSafeSigned, "gh attestation verify <bit.dll> --repo bitfoundation/bitfabric",
+            // A new product from the bit platform team, said plainly (bitfabric-internal/specs/product.md, Decisions, 2026-11-29)
+            "bit Fabric is a new product, from the bit platform team", string.Format(AppStrings.TrustWhoIntro, FabricSite.LegalName),
+            // Since when the company is registered, and the co-founders' years in software development (the founders, 2026-11-29)
+            "registered in the Netherlands since 2023", "more than 45 years in software development"
         })
         {
             Assert.Contains(fact, text, $"The page says \"{fact}\".");
         }
+        var who = html[html.IndexOf("id=\"ah-who\"", StringComparison.Ordinal)..html.IndexOf("id=\"ah-never-reaches\"", StringComparison.Ordinal)];
+        foreach (var (gitHub, linkedIn) in FabricSite.CoFounders)
+        {
+            Assert.Contains($"href=\"{gitHub}\"", who, "Each co-founder's GitHub profile is linked.");
+            Assert.Contains($"href=\"{linkedIn}\"", who, "And their LinkedIn profile.");
+        }
+        Assert.DoesNotContain("<img", who, "The co-founders are linked without photos.");
+        Assert.DoesNotContain($"href=\"{AppHomeNumbers.GitHubUrl}\"", html, "bit platform is named, and its repository isn't linked: it is a library's, not bit Fabric's.");
         Assert.Contains($"href=\"mailto:{FabricSite.Email}\"", html, "A security problem is reported to the site's contact.");
         Assert.Contains($"href=\"{origin}/.well-known/security.txt\"", html, "The page links security.txt, which names the same contact.");
         Assert.Contains($"href=\"/en-US{PageUrls.Terms}\"", html, "The page leads to the privacy notice and terms.");
@@ -148,60 +169,47 @@ public partial class HomePageSeoTests
         Assert.AreEqual($"{origin}/#organization", organization.GetProperty("@id").GetString(), "The same company the home page describes.");
         Assert.AreEqual(FabricSite.LegalName, organization.GetProperty("legalName").GetString());
         Assert.AreEqual(FabricSite.VatNumber, organization.GetProperty("vatID").GetString());
+        Assert.AreEqual(FabricSite.FoundingYear, organization.GetProperty("foundingDate").GetString(), "The year the page says the company was registered.");
         Assert.AreEqual(FabricSite.KvkNumber, organization.GetProperty("identifier").GetProperty("value").GetString());
         Assert.AreEqual($"{origin}/#organization", graph[1].GetProperty("about").GetProperty("@id").GetString(), "The page is about the company.");
     }
 
     /// <summary>
-    /// The trust page's table, row by row: what bit Fabric never sees, what the wizard keeps (nothing), and what it sees
-    /// only with permission. The lists below are bitfabric-internal/specs/product.md's Trust and privacy as written there;
-    /// change them together. Each row has the words of its line.
+    /// The trust page's table, row by row: what of a project never reaches bit Fabric by design, and where each stays, and
+    /// nothing of what does (bitfabric-internal/specs/product.md, Trust and privacy, 2026-11-29). The list below is the
+    /// spec's, as written there; change them together. Each row has the words of its line.
     /// </summary>
     [TestMethod]
-    public async Task TheTrustPagesTable_Should_ListWhatBitFabricSeesAndNeverSees()
+    public async Task TheTrustPagesTable_Should_ListWhatNeverReachesBitFabric()
     {
-        (string Spec, string[] Words)[] sees =
-        [
-            ("The email and account, if they create one.", ["email", "account", "Only if you create one"]),
-            ("If they connect monitoring, the health endpoint's answer: the status and response time of each dependency, not the data behind it. Never its error texts: they stay in the app.",
-                ["health", "Only if you connect monitoring", "status and response time", "never the data behind it or its error texts"]),
-            ("If they ask for scans, what any public visitor sees: headers, the HTML of public pages, load times.", ["visitor", "Only if you ask for scans", "headers", "HTML of public pages", "load times"]),
-            ("bit CLI's own errors and step timings, without project content, on by default and switched off with `bit telemetry off`.",
-                ["bit CLI", "Errors and step timings", "Without any project content", "On by default", "bit telemetry off"])
-        ];
         (string Spec, string[] Words)[] never =
         [
+            ("their hosting: the app and its database run on a server they choose, in their own account", ["hosting", "server you choose", "your own account"]),
+            ("their data: database rows and files", ["database", "files"]),
+            ("their users and their data: they sign in to the app on the customer's server", ["users", "sign in to your app"]),
+            ("their prompts and conversations with their AI", ["prompts", "conversations", "the AI you pick"]),
             ("the source code and its Git history", ["code", "Git history"]),
-            ("prompts and conversations with the AI", ["prompts", "conversations"]),
-            ("database rows, files and end users' data", ["database", "files", "users' data"]),
-            ("the project's keys and secrets", ["keys and secrets"]),
-            ("the app's logs and errors", ["logs and errors", "Sentry or Application Insights"]),
-            ("**What the wizard keeps: nothing**", ["name and the options", "Never kept"])
+            ("the project's keys and secrets", ["keys and secrets"])
         ];
 
         await using var server = await StartPrerenderingServer();
         CultureInfo.CurrentUICulture = CultureInfo.CurrentCulture = new("en-US");
         var html = WebUtility.HtmlDecode(await GetPage(server, Googlebot, $"/en-US{PageUrls.Trust}"));
 
-        string[] RowsOf(string kind) => [.. Regex.Matches(html, $"<tr[^>]*class=\"{kind}\"[^>]*>(?<row>.*?)</tr>", RegexOptions.Singleline)
+        string[] rows = [.. Regex.Matches(html, "<tr[^>]*class=\"tr-never\"[^>]*>(?<row>.*?)</tr>", RegexOptions.Singleline)
             .Select(match => Regex.Replace(match.Groups["row"].Value, "<[^>]+>", " "))];
+        Assert.HasCount(never.Length, rows, "A row for each thing that never reaches bit Fabric, and nothing else.");
 
-        var neverRows = RowsOf("tr-never");
-        var onlyRows = RowsOf("tr-only");
-        Assert.HasCount(never.Length, neverRows, "A row for each thing bit Fabric never sees or keeps.");
-        Assert.HasCount(sees.Length, onlyRows, "A row for each thing bit Fabric sees, and only with permission.");
-
-        foreach (var ((line, words), row) in never.Zip(neverRows).Concat(sees.Zip(onlyRows)))
+        foreach (var ((line, words), row) in never.Zip(rows))
         {
             foreach (var word in words)
             {
                 Assert.Contains(word, row, StringComparison.OrdinalIgnoreCase, $"The row for \"{line}\" says \"{word}\".");
             }
         }
-        foreach (var row in neverRows)
-        {
-            Assert.Contains(AppStrings.TrustNever, row, $"\"{row.Trim()}\" says never.");
-        }
+
+        var table = html[html.IndexOf("id=\"ah-never-reaches\"", StringComparison.Ordinal)..html.IndexOf("id=\"ah-where\"", StringComparison.Ordinal)];
+        Assert.DoesNotMatchRegex(@"(?i)\blogs?\b|\bhealth\b|project's name", table, "The table names nothing of what does reach bit Fabric.");
     }
 
     /// <summary>
@@ -304,21 +312,26 @@ public partial class HomePageSeoTests
         Assert.IsTrue(Contains(html, "Hangfire"), "Each with its name.");
     }
 
-    /// <summary>What /pricing says, which /pricing.md has to say too: today, what stays true, the AI plan and the questions with their answers.</summary>
+    /// <summary>What /pricing says, which /pricing.txt has to say too: today, what stays true, the AI plan and the questions with their answers.</summary>
     private static IEnumerable<string> PricingFacts(IStringLocalizer<AppStrings> localizer) =>
         [
             AppStrings.PricingLead,
-            AppStrings.PricingPlansNote,
+            AppPricing.PlansNote(localizer),
             .. AppPricing.Plans(localizer).SelectMany(plan => new[] { plan.Name, plan.Audience, plan.Price }.Concat(plan.Includes)),
+            AppPricing.PlansMore(localizer),
+            AppPricing.TelemetrySmart(localizer).Question,
+            AppPricing.TelemetrySmart(localizer).Answer,
+            .. AppPricing.License(localizer).SelectMany(tile => new[] { tile.Title, tile.Text }),
+            AppStrings.PricingLicenseSkillsLink,
+            AppStrings.PricingLicenseNote,
             .. AppPricing.Examples(localizer).SelectMany(tile => new[] { tile.Title, tile.Text, tile.Value! }),
-            .. AppPricing.Saving(localizer).SelectMany(line => new[] { line.Label, line.FabricAmount, line.FabricPaidTo }),
-            AppPricing.Euros(AppPricing.ExampleBuilderTotal),
-            AppPricing.Euros(AppPricing.ExampleFabricTotal),
+            AppStrings.PricingSavingIntro,
             .. AppPricing.SavingWhy(localizer),
             AppStrings.PricingSavingHonest,
-            .. AppPricing.License(localizer).SelectMany(tile => new[] { tile.Title, tile.Text }),
             .. AppPricing.Always(localizer).SelectMany(tile => new[] { tile.Title, tile.Text }),
             AppStrings.PricingAiPlanText,
+            AppStrings.PricingAiFreedomTitle,
+            AppStrings.PricingAiFreedomText,
             .. AppPricing.Questions(localizer).SelectMany(question => new[] { question.Question, question.Answer })
         ];
 

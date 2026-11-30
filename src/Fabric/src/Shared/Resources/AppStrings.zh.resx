@@ -688,9 +688,6 @@
   <data name="SignIn" xml:space="preserve">
     <value>登录</value>
   </data>
-  <data name="SignInByModal" xml:space="preserve">
-    <value>登录（弹出窗口）</value>
-  </data>
   <data name="Confirm" xml:space="preserve">
     <value>确认</value>
   </data>
@@ -1627,12 +1624,6 @@
     <data name="OAuthScopeDevMcpShortDescription" xml:space="preserve">
     <value>读取此部署的诊断信息。</value>
   </data>
-    <data name="OAuthScopeMonitoringDescription" xml:space="preserve">
-    <value>监控此部署：读取其详细健康报告，不含故障项的错误详情。</value>
-  </data>
-    <data name="OAuthScopeMonitoringShortDescription" xml:space="preserve">
-    <value>监控此应用。</value>
-  </data>
     <data name="OAuthClients" xml:space="preserve">
     <value>应用</value>
   </data>
@@ -2126,10 +2117,7 @@
     <value>一台装有 Xcode 的 Mac（在您的网络中或云端），用于 iPhone 应用。</value>
   </data>
     <data name="NewProjectNeedAgent" xml:space="preserve">
-    <value>之后使用 AI 构建所需：您自己的 AI 代理，例如每月约 20 美元的 Claude Pro。</value>
-  </data>
-    <data name="NewProjectPrivacy" xml:space="preserve">
-    <value>无需账户，bitfabric.co 不会保存任何内容：不保存您项目的名称、您的选择，也不保存您的代码、数据或提示。</value>
+    <value>之后使用 AI 构建所需：您自己的 AI 代理，例如 Claude Code 或 GitHub Copilot。</value>
   </data>
     <data name="NewProjectMailSubject" xml:space="preserve">
     <value>使用 bit Fabric 创建 {0}</value>
@@ -2165,7 +2153,7 @@
     <value>一台具有 {0} GB 内存和 {1} GB 可用空间的 Linux 电脑。</value>
   </data>
     <data name="NewProjectPlanSdk" xml:space="preserve">
-    <value>安装 bit CLI 和构建应用所需的免费开发者工具（Microsoft 的 .NET），仅供您的用户使用。</value>
+    <value>安装 bit CLI 和构建应用所需的 Microsoft 免费开发者工具，仅供您的用户使用。</value>
   </data>
     <data name="NewProjectPlanTools" xml:space="preserve">
     <value>安装 Node.js、Git 和带有 Claude Code 的 VS Code，仅在缺少时安装。</value>
@@ -2256,12 +2244,6 @@
   </data>
     <data name="NewProjectFaqEnglishLettersAnswer" xml:space="preserve">
     <value>名称会成为代码的一部分，而英文字母和数字可以在任何地方正常工作。用户在应用、应用商店和浏览器标签页中看到的名称可以使用任何语言。</value>
-  </data>
-    <data name="NewProjectFaqKeepName" xml:space="preserve">
-    <value>你们会保留名称吗？</value>
-  </data>
-    <data name="NewProjectFaqKeepNameAnswer" xml:space="preserve">
-    <value>不会。bitfabric.co 不会保存您项目的任何内容：不保存名称和您的选择，也不保存您的代码、数据或提示。</value>
   </data>
     <data name="NewProjectHelpGoalTitle" xml:space="preserve">
     <value>正式产品，还是快速试用？</value>
@@ -2421,12 +2403,6 @@
   </data>
     <data name="NewProjectFaqErrorsAccountAnswer" xml:space="preserve">
     <value>需要使用您自己的姓名注册：Sentry 在 sentry.io，Application Insights 则需要 Azure 账户。项目已为此做好准备，您的 AI 会指导您粘贴密钥。</value>
-  </data>
-    <data name="NewProjectFaqErrorsSeen" xml:space="preserve">
-    <value>bit Fabric 能看到我的错误吗？</value>
-  </data>
-    <data name="NewProjectFaqErrorsSeenAnswer" xml:space="preserve">
-    <value>不能。错误会留在您的服务器上，或发送到您自己的 Sentry 或 Microsoft 账户。bit Fabric 只能看到应用的运行状况：应用及其各个部分是否正常运行。</value>
   </data>
     <data name="NewProjectFaqErrorsLater" xml:space="preserve">
     <value>之后可以更改吗？</value>
@@ -2599,14 +2575,11 @@
     <data name="NewProjectFaqAccount" xml:space="preserve">
     <value>需要账户吗？</value>
   </data>
-    <data name="NewProjectFaqAccountAnswer" xml:space="preserve">
-    <value>不需要。只有当您希望我们监测正在运行的应用并在出现故障时通知您，之后才需要创建账户。</value>
-  </data>
     <data name="NewProjectFaqCost" xml:space="preserve">
     <value>费用是多少？</value>
   </data>
     <data name="NewProjectFaqCostAnswer" xml:space="preserve">
-    <value>创建项目完全免费。但构建和运行项目需要费用：例如每月约 20 美元的 Claude Pro 等 AI 代理、发布后每月约 5 欧元的服务器，以及发布到应用商店时的费用（Apple 每年 99 美元，Google 一次性 25 美元）。</value>
+    <value>创建项目完全免费。但构建和运行项目需要费用：您的 AI 代理的订阅、发布后每月约 {0} 的服务器，以及发布到应用商店时的费用（Apple 每年 99 美元，Google 一次性 25 美元）。</value>
   </data>
     <data name="NewProjectFaqReady" xml:space="preserve">
     <value>可以用于真实客户吗？</value>
@@ -2614,23 +2587,17 @@
     <data name="NewProjectFaqReadyAnswer" xml:space="preserve">
     <value>可以。从第一分钟起就具备使用通行密钥和两步验证的登录、角色和权限、在服务器上隔离每家公司的数据，以及自动测试和检查。</value>
   </data>
-    <data name="NewProjectFaqWhatWeSee" xml:space="preserve">
-    <value>你能看到我的项目中的哪些内容？</value>
-  </data>
-    <data name="NewProjectFaqWhatWeSeeAnswer" xml:space="preserve">
-    <value>它的名称以及你在这里做出的选择，这样如果出现问题，我们就能提供帮助。绝不会看到你的代码、数据或提示词。</value>
-  </data>
     <data name="NewProjectFaqDisappears" xml:space="preserve">
     <value>如果 bit Fabric 消失了怎么办？</value>
   </data>
     <data name="NewProjectFaqDisappearsAnswer" xml:space="preserve">
-    <value>你的应用仍会继续运行。代码在你的代码仓库中，数据在你的服务器上；没有任何内容在我们的服务器上运行。</value>
+    <value>你的应用仍会继续运行。代码在你的代码仓库中，数据在你的服务器上；没有任何内容在我们的服务器上运行。如果我们连续 90 天不签发许可证，且未将 bit Fabric 的许可业务转交给另一家公司，那么每个项目都可以在没有许可证的情况下继续开发，其许可证密钥也不再对它构成限制。</value>
   </data>
     <data name="NewProjectFaqComputer" xml:space="preserve">
     <value>我需要哪种电脑？</value>
   </data>
     <data name="NewProjectFaqComputerAnswer" xml:space="preserve">
-    <value>Windows 10 或 11、Mac 或 Linux，至少需要 8 GB 内存（Android 需要 16 GB），并且大约有 20 GB 可用空间。</value>
+    <value>Windows 10 或 11、Mac 或 Linux，至少需要 8 GB 内存（Android 需要 16 GB），并且有 {0} GB 可用空间，每设置一个原生应用还需要更多。</value>
   </data>
     <data name="NewProjectFaqOnPhone" xml:space="preserve">
     <value>我可以在手机上完成吗？</value>
@@ -2870,7 +2837,7 @@
     <value>归你所有</value>
   </data>
     <data name="NewProjectFilmYoursText" xml:space="preserve">
-    <value>代码归你所有，运行代码的服务器也归你所有。不会被锁定。</value>
+    <value>没有供应商锁定：把你的应用托管在你选择的任何服务器上，你项目自带的 skills 会安全地把它部署过去。</value>
   </data>
     <data name="NewProjectFilmPrompt" xml:space="preserve">
     <value>为我构建结账页面</value>
@@ -2997,9 +2964,6 @@
   </data>
     <data name="AppHomeSeeItForYourself" xml:space="preserve">
     <value>亲自体验</value>
-  </data>
-    <data name="AppHomeSeeItOnGitHub" xml:space="preserve">
-    <value>在 GitHub 上查看</value>
   </data>
     <data name="AppHomeSeeTheLandingPages" xml:space="preserve">
     <value>查看落地页</value>
@@ -3853,9 +3817,6 @@
     <data name="AppHomeOneTapAndTheCodeIsInNothingToCopy" xml:space="preserve">
     <value>轻点一下，代码就会自动输入。无需复制。</value>
   </data>
-    <data name="AppHomeOnlyItsHealthNeverYourData" xml:space="preserve">
-    <value>只检查其运行状况，绝不读取你的数据</value>
-  </data>
     <data name="AppHomeOnlyThisApp" xml:space="preserve">
     <value>仅此应用</value>
   </data>
@@ -4484,7 +4445,7 @@
     <value>通过短信、电子邮件或身份验证器应用发送验证码。短信验证码会自动填入。</value>
   </data>
     <data name="AppHomeAFastWebsiteSearchEnginesLove" xml:space="preserve">
-    <value>搜索引擎喜爱的快速网站</value>
+    <value>搜索引擎和 ChatGPT 等 AI 助手都喜爱的快速网站</value>
   </data>
     <data name="AppHomeALinkOpensInTheAppWhenItIsInstalled" xml:space="preserve">
     <value>应用已安装时，链接会在应用中打开；未安装时，则会在浏览器中打开。</value>
@@ -4502,7 +4463,7 @@
     <value>状态页面</value>
   </data>
     <data name="AppHomeAIDLC" xml:space="preserve">
-    <value>AI-DLC</value>
+    <value>AI 就是你的开发者</value>
   </data>
     <data name="AppHomeAccessibilityScanner" xml:space="preserve">
     <value>无障碍扫描器</value>
@@ -4880,7 +4841,7 @@
     <value>这些功能仅供您在构建过程中试用：无论使用哪台电脑，您都能获得每个应用的发布构建版本，因为项目的流水线会完成构建</value>
   </data>
     <data name="AppHomeTheAIWorksLikeATeamOfExperienced2" xml:space="preserve">
-    <value>AI 像一支经验丰富的开发团队一样工作，每次更改背后都有自动化 UI 测试</value>
+    <value>让不懂技术的你也能得到高质量的成果：AI 像一支经验丰富的开发团队一样工作，每次改动背后都有自动化 UI 测试。</value>
   </data>
     <data name="AppHomeTheWorkbenchShowsYourPagesOnSample" xml:space="preserve">
     <value>Workbench 会在页面构建完成前，使用示例数据展示您的页面</value>
@@ -4977,9 +4938,6 @@
   </data>
     <data name="AppHomeBitFabricItselfIsBuiltWithBitFabric" xml:space="preserve">
     <value>bit Fabric 本身就是用 bit Fabric 构建的。您现在正在使用它的网站，它也同时支持 Android、iOS、Windows 和 macOS</value>
-  </data>
-    <data name="AppHomeBitFabricKeepsAnEyeOnYourLiveAppAnd" xml:space="preserve">
-    <value>bit Fabric 会持续关注您的在线应用，并在用户发现问题之前通知您。它只读取应用的运行状况和任何访客可见的内容，绝不会读取您的数据</value>
   </data>
     <data name="AppHomeBitFabricNeverSeesYourCodeDataOr" xml:space="preserve">
     <value>bit Fabric 永远看不到您的代码、数据或提示词</value>
@@ -5198,10 +5156,10 @@
     <value>安全访问控制台</value>
     </data>
     <data name="AppHomeAiDlcTitle" xml:space="preserve">
-    <value>你的 AI 如何构建一项功能</value>
+    <value>AI 就是你的开发者</value>
   </data>
     <data name="AppHomeAiDlcIntro" xml:space="preserve">
-    <value>就像一支经验丰富的开发团队那样：先提问再动手，先听取你对设计的反馈，然后测试并审查自己的工作。</value>
+    <value>让不懂技术的人也能得到高质量的成果。你的 AI 会像一支经验丰富的开发团队那样构建每个功能：动手前先提问，先听取你对设计的反馈，再测试并审查自己的工作。</value>
   </data>
     <data name="AppHomeAiDlcPicture" xml:space="preserve">
     <value>你的 AI 如何一步步构建一项功能</value>
@@ -5639,7 +5597,7 @@
     <value>用 bit Fabric 开始你的应用</value>
   </data>
     <data name="NewProjectPageDescription" xml:space="preserve">
-    <value>选择你的应用需要什么，复制一行命令：一个功能齐全的项目就会出现在你的电脑上，供你的 AI 继续构建。bit Fabric 不会保存你的任何选择。</value>
+    <value>选择你的应用需要什么，复制一行命令：一个功能齐全的项目就会出现在你的电脑上，供你的 AI 继续构建。bit Fabric 绝不会看到它的代码、数据、用户或提示词。</value>
   </data>
     <data name="AppSharePreviewImageAlt" xml:space="preserve">
     <value>bit Fabric：用 AI 构建。完全拥有一切。隐私优先、功能齐全、完全归你所有、成本优化、跨平台：Android、iOS、Windows、macOS 和 Web。</value>
@@ -5672,7 +5630,7 @@
     <value>一个能用的应用</value>
   </data>
   <data name="AppHomeCompareEmptyOnDayOne" xml:space="preserve">
-    <value>什么都还没有：你的 AI 要花 token 和好几天来构建和测试每个应用都需要的东西</value>
+    <value>什么都还没有：你的 AI 要花 token 来构建和测试每个应用都需要的东西</value>
   </data>
   <data name="AppHomeCompareFabricOnDayOne" xml:space="preserve">
     <value>一个功能齐全的应用，覆盖 Web、Android、iOS、Windows 和 macOS</value>
@@ -5869,9 +5827,6 @@
   <data name="MonitoringAddYourFirstApp" xml:space="preserve">
     <value>添加您的第一个应用</value>
   </data>
-  <data name="MonitoringAddYourFirstAppHelp" xml:space="preserve">
-    <value>输入其地址，并在您应用自己的登录页面中批准 bit Fabric。bit Fabric 只读取其健康报告。</value>
-  </data>
   <data name="MonitoringAllProjectsFine" xml:space="preserve">
     <value>全部 {0} 个项目都正常。</value>
   </data>
@@ -5961,9 +5916,6 @@
   </data>
   <data name="MonitoringContinueToApproval" xml:space="preserve">
     <value>前往您应用中的批准页面</value>
-  </data>
-  <data name="MonitoringApprovalHelp" xml:space="preserve">
-    <value>您的应用会要求您通过两步验证登录，并批准读取其健康状况。bit Fabric 不会读取任何其他内容。</value>
   </data>
   <data name="MonitoringNoAppAnswered" xml:space="preserve">
     <value>该地址没有 bit Fabric 应用响应</value>
@@ -6227,7 +6179,7 @@
     <value>重新打开</value>
   </data>
   <data name="MonitoringNotABitApp" xml:space="preserve">
-    <value>{0} 没有表明它是使用 bit platform 模板构建的应用：这样的应用会在 /.well-known/bit-app.json 中说明其服务器所在位置。</value>
+    <value>{0} 没有表明它是使用 bit platform 模板构建的应用：这样的应用会在 /.well-known/bit-app/v1.json 中说明其服务器所在位置。</value>
   </data>
   <data name="MonitoringPartsCount" xml:space="preserve">
     <value>{0} 个部分</value>
@@ -7421,7 +7373,7 @@
     <value>用 bit Fabric 设置您的项目</value>
   </data>
     <data name="SetupProjectPageDescription" xml:space="preserve">
-    <value>同事的项目，或您在另一台电脑上的项目：粘贴其仓库地址，复制一行命令，即可克隆并准备好它。bit Fabric 不会保存您输入的任何内容。</value>
+    <value>同事的项目，或您在另一台电脑上的项目：粘贴其仓库地址，复制一行命令，即可克隆并准备好它。bit Fabric 绝不会看到您输入的地址。</value>
   </data>
     <data name="SetupProjectLede" xml:space="preserve">
     <value>无论是为同事、为您的另一台电脑，还是为您之前留待以后的应用：一行命令就能在这里准备好您的项目及其工具和应用，就像在创建它的那台电脑上一样。</value>
@@ -7460,7 +7412,7 @@
     <value>在上方粘贴您的仓库地址，这台电脑对应的那一行就会显示在这里。</value>
   </data>
     <data name="SetupProjectPrivacy" xml:space="preserve">
-    <value>无需账户，bitfabric.co 不会保存任何内容：不保存您的仓库地址、您的选择，也不保存您的代码。</value>
+    <value>无需账号。你的代码仓库地址只会出现在你复制的那一行命令里，bit Fabric 绝不会看到你项目的代码、数据、用户或提示词。</value>
   </data>
     <data name="SetupProjectPlanClone" xml:space="preserve">
     <value>如果缺少 Git，会先安装它，然后把 {0} 复制到这台电脑上的单独文件夹中。对于 GitHub 上的私有仓库，浏览器会打开一次，以便您登录。</value>
@@ -7502,7 +7454,7 @@
     <value>自己检查：{0} 会显示构建、其签名和证明，以及通过 GitHub CLI 验证它的那一行：</value>
   </data>
     <data name="AppHomeHeroLead" xml:space="preserve">
-    <value>你的 AI 在你自己的电脑上构建你的应用，从第一天起就功能完整，覆盖 Web、Android、iOS、Windows 和 macOS。代码仓库、数据库和服务器从第一行起就属于你，所以没有什么需要导出，即使我们停止运营你也不会失去任何东西。</value>
+    <value>你的 AI 在你自己的电脑上构建你的应用，从第一天起就功能完整，覆盖 Web、Android、iOS、Windows 和 macOS。代码、数据库和服务器从一开始就属于你，所以没有什么需要导出，即使我们停止运营你也不会失去任何东西。</value>
   </data>
     <data name="AppHomeSeeDayOne" xml:space="preserve">
     <value>看看第一天有多完整</value>
@@ -7511,7 +7463,7 @@
     <value>一个与你的项目从同一起点构建的在线应用：你的项目在第一天就能完整到这种程度</value>
   </data>
     <data name="AppHomeStartingIsFree" xml:space="preserve">
-    <value>免费开始 · 无需账号 · 回答几个问题，再粘贴一行命令</value>
+    <value>免费开始 · 无需注册 · 选择你的应用需要什么，然后开始构建</value>
   </data>
     <data name="AppHomeNumbersLabel" xml:space="preserve">
     <value>GitHub 上的 bit platform</value>
@@ -7520,10 +7472,10 @@
     <value>无需导出，因为你的任何东西都不在我们这里</value>
   </data>
     <data name="AppHomeOwnIntro" xml:space="preserve">
-    <value>如今几乎在哪里导出代码都很容易。被留下的是后端、密钥、托管和你的用户。在这里，它们从一开始就在你自己的账户里。</value>
+    <value>如今几乎在哪里导出代码都很容易。被留下的是服务器、数据、托管和你的用户。在这里，它们从一开始就在你自己的账户里。</value>
   </data>
     <data name="AppHomeOwnCodeText" xml:space="preserve">
-    <value>在你自己账户下的代码仓库里。</value>
+    <value>在你自己账户下的 GitHub 代码仓库里。</value>
   </data>
     <data name="AppHomeOwnUsersText" xml:space="preserve">
     <value>在你的数据库里，在你的服务器上。</value>
@@ -7532,19 +7484,19 @@
     <value>密钥和证书</value>
   </data>
     <data name="AppHomeOwnKeysText" xml:space="preserve">
-    <value>在你的电脑上生成，保存在你代码仓库的机密（secrets）中。</value>
+    <value>在你的电脑上生成，保存在你 GitHub 代码仓库的机密（secrets）中。</value>
   </data>
     <data name="AppHomeOwnAI" xml:space="preserve">
     <value>你的 AI</value>
   </data>
     <data name="AppHomeOwnAIText" xml:space="preserve">
-    <value>就用你已在使用的智能体和订阅方案，我们不卖任何点数。</value>
+    <value>就用你已在使用的智能体和订阅方案，我们不卖任何难以预估的点数。</value>
   </data>
     <data name="AppHomeOwnLine" xml:space="preserve">
     <value>没有“导出”按钮，因为我们这边根本没有什么可导出的。</value>
   </data>
     <data name="AppHomeDayOneTitle" xml:space="preserve">
-    <value>第一天就功能齐全，每一行代码都属于你</value>
+    <value>第一天就功能齐全。托管在任何地方</value>
   </data>
     <data name="AppHomeDayOneIntro" xml:space="preserve">
     <value>你不是从空项目开始。每个应用需要的东西在你的第一个提示词之前就已构建并测试好，就在你的代码仓库里，你的 AI 可以阅读并修改其中的一切。</value>
@@ -7574,7 +7526,7 @@
     <value>查看每个项目自带的全部功能</value>
   </data>
     <data name="AppHomeCostMinimum" xml:space="preserve">
-    <value>这是本站打开所有可选项后的账单。你自己的最低开销是 €4 的服务器加一个域名，再加上你的 AI 订阅，我们不卖任何点数。</value>
+    <value>这是本站打开所有可选项后的账单。你自己的最低开销是每月约 {0} 的服务器加一个域名，再加上你的 AI 订阅，我们不卖任何点数。</value>
   </data>
     <data name="AppHomeIfWeStopTitle" xml:space="preserve">
     <value>就算 bit Fabric 停止运营，你的应用也毫无察觉</value>
@@ -7630,12 +7582,6 @@
     <data name="AppHomeHowBuildText" xml:space="preserve">
     <value>它会先问清需要了解的事，做好计划，在 Workbench 中把每种设备上的设计给你看，然后构建、测试并审查自己的工作，之后才说完成。</value>
   </data>
-    <data name="AppHomeHowDeploy" xml:space="preserve">
-    <value>部署到你自己的服务器</value>
-  </data>
-    <data name="AppHomeHowDeployText" xml:space="preserve">
-    <value>任意 Linux 服务器。之后 bit Fabric 只监控它的健康状况和任何访客都能看到的内容，从不碰它的数据。</value>
-  </data>
     <data name="AppHomeHowSigned" xml:space="preserve">
     <value>这一行安装的工具是开源的，由 GitHub Actions 构建，经过签名和证明（attestation），你可以核实自己运行的正是已发布的版本。</value>
   </data>
@@ -7647,9 +7593,6 @@
   </data>
     <data name="AppHomeQuestionDeveloper" xml:space="preserve">
     <value>我需要是开发者吗？</value>
-  </data>
-    <data name="AppHomeAnswerDeveloper" xml:space="preserve">
-    <value>不需要。你只要会粘贴一行命令。你的 AI 会提问、计划、构建、运行测试并审查自己的工作，之后才说完成；测试会在大部分错误到达你之前把它们拦下。</value>
   </data>
     <data name="AppHomeQuestionBuiltOn" xml:space="preserve">
     <value>它基于什么构建？</value>

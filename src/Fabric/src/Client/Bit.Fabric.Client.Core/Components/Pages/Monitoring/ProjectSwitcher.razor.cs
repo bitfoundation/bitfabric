@@ -1,4 +1,3 @@
-using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Projects;
 using Bit.Fabric.Shared.Features.Projects.Dtos;
 
@@ -35,9 +34,4 @@ public partial class ProjectSwitcher
 
     private string HrefOf(ProjectDto project)
         => string.IsNullOrEmpty(Tab) ? $"{PageUrls.Projects}/{project.Id}" : $"{PageUrls.Projects}/{project.Id}?tab={Uri.EscapeDataString(Tab)}";
-
-    /// <summary>"Production, Test", in the language's own way of listing; nothing yet for a project with none.</summary>
-    private string EnvironmentsOf(ProjectDto project) => project.Monitorings.Count is 0
-        ? Localizer[nameof(AppStrings.MonitoringNoEnvironmentYet)]
-        : MonitoringWords.Parts(Localizer, [.. project.Monitorings.Select(environment => environment.Environment ?? "")]);
 }

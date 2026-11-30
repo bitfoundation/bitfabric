@@ -7,7 +7,7 @@ public static class HealthCheckDescriptionsExtensions
     extension(IHealthChecksBuilder builder)
     {
         /// <summary>
-        /// The title, icon (a <c>BitIconName</c>) and about /healthz reports for the check registered as
+        /// The title, icon (a <c>BitIconName</c>) and about /bitfabric/v1/health reports for the check registered as
         /// <paramref name="name"/> (See <see cref="HealthCheckDescriptions"/>).
         /// </summary>
         public IHealthChecksBuilder Describe(string name, string title, string? iconName = null, string? about = null)
@@ -18,7 +18,7 @@ public static class HealthCheckDescriptionsExtensions
         }
 
         /// <summary>
-        /// The outside service /healthz reports the check registered as <paramref name="name"/> talks to (See
+        /// The outside service /bitfabric/v1/health reports the check registered as <paramref name="name"/> talks to (See
         /// <see cref="HealthCheckDependencies"/>): a short name, its host and, for an AI check, its model. Names only,
         /// never a key or a connection string; give <paramref name="host"/> through <see cref="HealthCheckDependency.HostOf(string?)"/>
         /// when it comes from a setting. Nothing is registered when <paramref name="provider"/> is empty.

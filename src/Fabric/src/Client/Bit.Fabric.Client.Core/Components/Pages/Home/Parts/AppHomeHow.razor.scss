@@ -1,0 +1,19 @@
+@import '../../../../Styles/abstracts/_bit-css-variables.scss';
+
+// The toggle sits on the tile's text line, its open part under it, in the primary color whether it is open or not
+.ahh {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-inline-start: -.5rem;
+    --bit-ToggleButton-checked-color: #{$bit-color-primary};
+    --bit-ToggleButton-checked-background: transparent;
+    --bit-ToggleButton-checked-hover-color: #{$bit-color-primary-hover};
+    --bit-ToggleButton-checked-hover-background: transparent;
+    --bit-ToggleButton-checked-active-background: transparent;
+}
+
+::deep .ahh-text {
+    padding-top: .25rem;
+    padding-inline-start: .5rem;
+}

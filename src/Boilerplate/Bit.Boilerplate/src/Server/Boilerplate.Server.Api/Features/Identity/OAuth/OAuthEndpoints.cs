@@ -13,27 +13,44 @@ namespace Boilerplate.Server.Api.Features.Identity.OAuth;
 /// </summary>
 public static class OAuthEndpoints
 {
+    /// <summary>
+    /// What the API reference groups these under, with the documents another backend validates this server's tokens
+    /// with (See MapOpenIdConfiguration) and OAuthController's consent api.
+    /// </summary>
+    public const string Tag = "OAuth";
+
     public static WebApplication MapOAuthEndpoints(this WebApplication app)
     {
         // Rate limited like the other two: an unknown client id is a url this server goes and fetches.
         app.MapGet("/oauth/authorize", Authorize)
            .AllowAnonymous()
            .RequireRateLimiting(RateLimitOptionsExtensions.IDENTITY)
+           .WithTags(Tag)
            .ExcludeFromDescription();
 
         app.MapPost("/oauth/token", Token)
            .AllowAnonymous()
            .DisableAntiforgery()
            .RequireRateLimiting(RateLimitOptionsExtensions.IDENTITY)
+           .WithTags(Tag)
            .ExcludeFromDescription();
 
-        app.MapGet("/.well-known/oauth-authorization-server", AuthorizationServerMetadata).AllowAnonymous();
+        app.MapGet("/.well-known/oauth-authorization-server", AuthorizationServerMetadata)
+           .AllowAnonymous()
+           .WithTags(Tag)
+           .WithSummary("OAuth authorization server metadata (RFC 8414)");
 
         // RFC 9728 puts the well-known segment before the resource's path; the bare form is served because some clients
         // ask for it first.
-        app.MapGet($"{OAuthProtectedResource.WellKnownPath}/{{**resourcePath}}", ProtectedResourceMetadata).AllowAnonymous();
+        app.MapGet($"{OAuthProtectedResource.WellKnownPath}/{{**resourcePath}}", ProtectedResourceMetadata)
+           .AllowAnonymous()
+           .WithTags(Tag)
+           .WithSummary("OAuth protected resource metadata (RFC 9728) of the resource at resourcePath");
         app.MapGet(OAuthProtectedResource.WellKnownPath, (HttpRequest request)
-            => ProtectedResourceMetadata(request, OAuthResources.DevMcpPath.TrimStart('/'))).AllowAnonymous();
+            => ProtectedResourceMetadata(request, OAuthResources.DevMcpPath.TrimStart('/')))
+           .AllowAnonymous()
+           .WithTags(Tag)
+           .WithSummary("OAuth protected resource metadata (RFC 9728) of /dev-mcp, for the clients that ask here first");
 
         return app;
     }

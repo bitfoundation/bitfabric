@@ -54,7 +54,8 @@ public static class WorkbenchSampleTasks
                 },
                 new("email", Text(nameof(WorkbenchStrings.SampleDeployAskEmail)), Text(nameof(WorkbenchStrings.SampleDeployAskEmailDetail)), WorkbenchProgressAskKind.Choice, emailOptions, null, now - TimeSpan.FromMinutes(3), null, false)
                 {
-                    Suggestion = Text(nameof(WorkbenchStrings.SampleDeployAskEmailSuggestion))
+                    Suggestion = Text(nameof(WorkbenchStrings.SampleDeployAskEmailSuggestion)),
+                    Recommended = emailOptions[0]
                 },
                 new("ssh", Text(nameof(WorkbenchStrings.SampleDeployAskSsh)), Text(nameof(WorkbenchStrings.SampleDeployAskSshDetail)), WorkbenchProgressAskKind.Confirm, [], null, now - TimeSpan.FromMinutes(2), null, false)
             ],
@@ -91,6 +92,9 @@ public static class WorkbenchSampleTasks
             [
                 new("worth", Text(nameof(WorkbenchStrings.SampleFeatureAskWorth)), Text(nameof(WorkbenchStrings.SampleFeatureAskWorthDetail)), WorkbenchProgressAskKind.Text, [], Text(nameof(WorkbenchStrings.SampleFeatureAskWorthPlaceholder)), now - TimeSpan.FromMinutes(6), null, false),
                 new("orders", Text(nameof(WorkbenchStrings.SampleFeatureAskOrders)), null, WorkbenchProgressAskKind.Choices, orderOptions, null, now - TimeSpan.FromMinutes(6), null, false)
+                {
+                    Recommended = orderOptions[0]
+                }
             ],
             [
                 Update(nameof(WorkbenchStrings.SampleFeatureFeed1), TimeSpan.FromHours(3)),

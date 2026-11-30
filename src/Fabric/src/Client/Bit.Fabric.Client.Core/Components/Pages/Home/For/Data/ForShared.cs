@@ -60,17 +60,19 @@ public static class ForShared
     ];
 
     /// <summary>
-    /// The skills every page shows, by their names in the project, each with its icon, title and line. What each does is bit
-    /// Fabric's own, so it rests on no source; how it is called is the agent's (See <see cref="AgentPage.SkillCall"/>).
+    /// The skills every page shows, by their names in the project, each with its icon, title and line, and for the deploy skill
+    /// how it reaches any cloud or host, behind a "How?" (bitfabric-internal/specs/home-page.md, Decisions, 2026-11-29), so a
+    /// visitor doesn't take it for a server they must run. What each does is bit Fabric's own, so it rests on no source; how it
+    /// is called is the agent's (See <see cref="AgentPage.SkillCall"/>).
     /// </summary>
-    public static (string Skill, string Icon, string Title, string Text)[] Skills(IStringLocalizer<AppStrings> l) =>
+    public static (string Skill, string Icon, string Title, string Text, string? How)[] Skills(IStringLocalizer<AppStrings> l) =>
     [
-        (FirstSkill, BitIconName.People, l[nameof(AppStrings.ForSkillAiDlcTitle)], l[nameof(AppStrings.ForSkillAiDlcText)]),
-        ("workbench", BitIconName.Design, l[nameof(AppStrings.ForSkillWorkbenchTitle)], l[nameof(AppStrings.ForSkillWorkbenchText)]),
-        ("deploy", BitIconName.Deploy, l[nameof(AppStrings.ForSkillDeployTitle)], l[nameof(AppStrings.ForSkillDeployText)]),
-        ("port", BitIconName.Download, l[nameof(AppStrings.ForSkillPortTitle)], l[nameof(AppStrings.ForSkillPortText)]),
-        ("troubleshoot", BitIconName.Bug, l[nameof(AppStrings.ForSkillTroubleshootTitle)], l[nameof(AppStrings.ForSkillTroubleshootText)]),
-        ("rebrand", BitIconName.Color, l[nameof(AppStrings.ForSkillRebrandTitle)], l[nameof(AppStrings.ForSkillRebrandText)])
+        (FirstSkill, BitIconName.People, l[nameof(AppStrings.ForSkillAiDlcTitle)], l[nameof(AppStrings.ForSkillAiDlcText)], null),
+        ("workbench", BitIconName.Design, l[nameof(AppStrings.ForSkillWorkbenchTitle)], l[nameof(AppStrings.ForSkillWorkbenchText)], null),
+        ("deploy", BitIconName.Deploy, l[nameof(AppStrings.ForSkillDeployTitle)], l[nameof(AppStrings.ForSkillDeployText)], l[nameof(AppStrings.ForSkillDeployHow)]),
+        ("port", BitIconName.Download, l[nameof(AppStrings.ForSkillPortTitle)], l[nameof(AppStrings.ForSkillPortText)], null),
+        ("troubleshoot", BitIconName.Bug, l[nameof(AppStrings.ForSkillTroubleshootTitle)], l[nameof(AppStrings.ForSkillTroubleshootText)], null),
+        ("rebrand", BitIconName.Color, l[nameof(AppStrings.ForSkillRebrandTitle)], l[nameof(AppStrings.ForSkillRebrandText)], null)
     ];
 
     /// <summary>Whether the visitor can move to another agent later: yes, the files sit side by side.</summary>

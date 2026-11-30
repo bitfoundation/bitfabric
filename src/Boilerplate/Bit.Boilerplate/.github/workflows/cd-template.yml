@@ -9,8 +9,11 @@ on:
 
 env:
   DOTNET_SYSTEM_CONSOLE_ALLOW_ANSI_COLOR_REDIRECTION: true
-  # Lets the About page show the run, the commit and the attestations of the build, only in a public repository whose links anyone can open.
-  ShowBuildProvenance: ${{ github.event.repository.visibility == 'public' }}
+  # Lets the About page show the run and the commit of the build: in a public repository, whose links anyone can open,
+  # and on Test, whose users are the team, so each version there shows the commit it came from.
+  ShowBuildProvenance: ${{ github.event.repository.visibility == 'public' || inputs.ENV_NAME == 'Test' }}
+  # And the attestations, which only a public repository's builds make (the attest steps below).
+  ShowBuildAttestations: ${{ github.event.repository.visibility == 'public' }}
 
 permissions:
   contents: read
@@ -58,7 +61,7 @@ jobs:
 
       # bit setup and the other steps that can take long have a time limit of their own, as in ci.yml.
       - name: Prepare this machine with bit setup
-        uses: bitfoundation/bitfabric/.github/actions/bit-bp/bit-setup@v-11.0.0-pre-25
+        uses: bitfoundation/bitfabric/.github/actions/bit-bp/bit-setup@v-11.0.0-pre-26
         timeout-minutes: 20
         with:
           arguments: --no-build
@@ -556,7 +559,7 @@ jobs:
             status="$(timeout 40 docker exec "$container" bash -c "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /health HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3 && head -n 1 <&3" || true)"
             read -r _ code _ <<< "$status"
             if [[ "$code" != 200 ]]; then
-              echo "::warning::/health of the new $name answered ${code:-nothing}. The swap goes on. /healthz, signed in with Operations_View, or GetHealth on dev-mcp for the api, says which check fails."
+              echo "::warning::/health of the new $name answered ${code:-nothing}. The swap goes on. /bitfabric/v1/health, signed in with Operations_View, or GetHealth on dev-mcp for the api, says which check fails."
             fi
           done
 
@@ -652,7 +655,7 @@ jobs:
           for address in "$SERVER_ADDRESS" "$LANDING_PAGE_ADDRESS" ${SERVER_API_ADDRESS:+"$SERVER_API_ADDRESS"}; do
             status="$(curl --silent --output /dev/null --write-out '%{http_code}' --max-time 30 "${address%/}/health" || true)"
             if [[ "$status" != 200 ]]; then
-              echo "::warning::${address%/}/health answered $status. /healthz, signed in with Operations_View, or GetHealth on dev-mcp for the api, says which check fails."
+              echo "::warning::${address%/}/health answered $status. /bitfabric/v1/health, signed in with Operations_View, or GetHealth on dev-mcp for the api, says which check fails."
             fi
           done
           status="$(curl --silent --output /dev/null --write-out '%{http_code}' --max-time 30 --request POST --header 'Content-Type: application/x-protobuf' --data-binary '' "${LANDING_PAGE_ADDRESS%/}/v1/logs" || true)"
@@ -704,7 +707,7 @@ jobs:
 
       # A time limit of its own, as in ci.yml.
       - name: Prepare this machine with bit setup
-        uses: bitfoundation/bitfabric/.github/actions/bit-bp/bit-setup@v-11.0.0-pre-25
+        uses: bitfoundation/bitfabric/.github/actions/bit-bp/bit-setup@v-11.0.0-pre-26
         timeout-minutes: 20
         with:
           arguments: --platforms windows --no-build
@@ -730,7 +733,7 @@ jobs:
       # Logs in to Azure with the job's OIDC token and points vpk at the Artifact Signing account, so vpk pack signs the app.
       - name: Sign the app with Artifact Signing
         if: vars.CODE_SIGNING_ACCOUNT != ''
-        uses: bitfoundation/bitfabric/.github/actions/bit-bp/artifact-signing@v-11.0.0-pre-25
+        uses: bitfoundation/bitfabric/.github/actions/bit-bp/artifact-signing@v-11.0.0-pre-26
         timeout-minutes: 10
         with:
           endpoint: ${{ vars.CODE_SIGNING_ENDPOINT }}
@@ -802,7 +805,7 @@ jobs:
 
       # A time limit of its own, as in ci.yml.
       - name: Prepare this machine with bit setup
-        uses: bitfoundation/bitfabric/.github/actions/bit-bp/bit-setup@v-11.0.0-pre-25
+        uses: bitfoundation/bitfabric/.github/actions/bit-bp/bit-setup@v-11.0.0-pre-26
         timeout-minutes: 20
         with:
           arguments: --platforms android --no-build
@@ -904,7 +907,7 @@ jobs:
 
       # A time limit of its own, as in ci.yml.
       - name: Prepare this machine with bit setup
-        uses: bitfoundation/bitfabric/.github/actions/bit-bp/bit-setup@v-11.0.0-pre-25
+        uses: bitfoundation/bitfabric/.github/actions/bit-bp/bit-setup@v-11.0.0-pre-26
         timeout-minutes: 20
         with:
           arguments: --platforms ios --no-build

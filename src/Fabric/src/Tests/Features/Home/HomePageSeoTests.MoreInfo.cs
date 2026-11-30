@@ -58,12 +58,12 @@ public partial class HomePageSeoTests
 
         // The page's Markdown copy, and with it /llms-full.txt, carries it as a list of facts; the toggle, a button, isn't there
         using var client = new HttpClient { BaseAddress = server.WebAppAddress };
-        var markdown = await client.GetStringAsync($"{PageUrls.Features}.md", TestContext.CancellationToken);
+        var markdown = await client.GetStringAsync($"{PageUrls.Features}.txt", TestContext.CancellationToken);
         foreach (var (card, lines) in MoreInfos)
         {
             foreach (var line in lines)
             {
-                Assert.Contains(line, markdown, $"/features.md has the {card} card's \"{line}\".");
+                Assert.Contains(line, markdown, $"/features.txt has the {card} card's \"{line}\".");
             }
         }
         Assert.Contains($"- **JavaScript**: {AppStrings.AppHomeAnyLibraryJavaScript}", markdown, "A fact reads as its term and its line.");

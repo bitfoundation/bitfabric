@@ -558,10 +558,10 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Home</value>
   </data>
   <data name="HomePanelTitle" xml:space="preserve">
-    <value>Bouw al uw apps</value>
+    <value>Uw app begint compleet</value>
   </data>
   <data name="HomePanelSubtitle" xml:space="preserve">
-    <value>met wat u al kent en leuk vindt</value>
+    <value>en is vanaf dag één van u</value>
   </data>
   <data name="LearnMore" xml:space="preserve">
     <value>Meer informatie</value>
@@ -584,11 +584,14 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <data name="WorksWithYourAIAgentMessage" xml:space="preserve">
     <value>Claude Code, GitHub Copilot, Codex, Cursor en andere lezen de eigen instructies en skills van het project.</value>
   </data>
-    <data name="BitCliMessage" xml:space="preserve">
-    <value>Maakt het project, richt het in op elke computer, maakt de sleutels en houdt het up-to-date, vanaf de opdrachtregel.</value>
-  </data>
+    <data name="YoursFromTheStart" xml:space="preserve">
+      <value>Van begin af aan van u</value>
+    </data>
+    <data name="YoursFromTheStartMessage" xml:space="preserve">
+      <value>De code, de database en de server zijn van begin af aan van u, dus er valt niets te exporteren.</value>
+    </data>
   <data name="DescriptionMetaTagValue" xml:space="preserve">
-    <value>De Boilerplate is gebouwd met ASP.NET Core, Identity, Web API, EF Core en Blazor.</value>
+    <value>Boilerplate, op web, Android, iOS, Windows en macOS, waarin alles al werkt.</value>
   </data>
   <data name="NewPassword" xml:space="preserve">
     <value>Nieuw wachtwoord</value>
@@ -2014,11 +2017,20 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <data name="OAuthScopeDevMcpShortDescription" xml:space="preserve">
     <value>Diagnostische informatie over deze deployment lezen.</value>
   </data>
-    <data name="OAuthScopeMonitoringDescription" xml:space="preserve">
-    <value>Deze deployment monitoren: het gedetailleerde statusrapport ervan lezen, zonder de foutdetails van wat faalt.</value>
+    <data name="OAuthScopeBitFabricTitle" xml:space="preserve">
+    <value>bit Fabric</value>
   </data>
-    <data name="OAuthScopeMonitoringShortDescription" xml:space="preserve">
-    <value>Deze app monitoren.</value>
+    <data name="OAuthScopeBitFabricDescription" xml:space="preserve">
+    <value>Toegang die de functies van bit Fabric voor uw project aanzet.</value>
+  </data>
+    <data name="OAuthScopeBitFabricShortDescription" xml:space="preserve">
+    <value>De functies van bit Fabric voor deze app aanzetten.</value>
+  </data>
+    <data name="OAuthScopeBitFabricHealthReport" xml:space="preserve">
+    <value>Het gedetailleerde statusrapport van deze deployment lezen, zonder de foutdetails van wat faalt.</value>
+  </data>
+    <data name="OAuthScopeBitFabricSettings" xml:space="preserve">
+    <value>Lezen welke functies en instellingen van deze deployment aan en uit staan, nooit een geheim.</value>
   </data>
     <data name="OAuthSessionsTitle" xml:space="preserve">
     <value>Geautoriseerde applicaties</value>
@@ -2076,6 +2088,9 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
     <data name="OAuthErrorTwoFactorRequired" xml:space="preserve">
     <value>Deze applicatie vereist tweefactorauthenticatie. Zet die aan in uw accountinstellingen, meld u opnieuw aan en begin daarna opnieuw vanuit de applicatie.</value>
+  </data>
+    <data name="OAuthErrorAccountChanged" xml:space="preserve">
+    <value>U bent van account gewisseld nadat dit verzoek werd getoond. Bekijk het opnieuw voordat u het autoriseert.</value>
   </data>
   <!--#if (multitenant == true) -->
     <data name="OAuthConsentWorkspace" xml:space="preserve">

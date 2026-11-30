@@ -17,7 +17,7 @@ public sealed record AppCostQuestion(string Question, string Answer, string[] So
 
 /// <summary>
 /// What <c>/cost</c> says (bitfabric-internal/specs/home-page.md, "The cost page"), written once: <see cref="CostPage"/> renders it, and
-/// <c>/cost.md</c> writes the same as Markdown for AI agents (See <see cref="Markdown"/>), so the two can't say different
+/// <c>/cost.txt</c> writes the same as Markdown for AI agents (See <see cref="Markdown"/>), so the two can't say different
 /// things. The case, as one argument in three steps: a token's price means little
 /// on its own, what counts is the tokens a task takes, which Anthropic's Opus and Sonnet illustrate in its own figures; more
 /// important still are the tokens a whole project takes, where bit Fabric has already built and tested much of it and its
@@ -29,7 +29,7 @@ public sealed record AppCostQuestion(string Question, string Answer, string[] So
 public static class AppCostCase
 {
     /// <summary>The page as Markdown, which Server.Web serves.</summary>
-    public const string MarkdownUrl = "/cost.md";
+    public const string MarkdownUrl = "/cost.txt";
 
     /// <summary>The day every source was read (CostReadDate in each language), and the page's JSON-LD dateModified.</summary>
     public static readonly DateOnly ReadOn = new(2026, 11, 27);
@@ -67,8 +67,7 @@ public static class AppCostCase
     [
         new("ANT-2", "Anthropic documentation: Optimizing for cost and intelligence", "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence"),
         new("ANT-3", "Anthropic documentation: Pricing", "https://platform.claude.com/docs/en/about-claude/pricing"),
-        new("ANT-1", "Anthropic: Introducing Claude Opus 4.5", "https://www.anthropic.com/news/claude-opus-4-5", l[nameof(AppStrings.CostOpus45Date)]),
-        new("AG-1", "Claude pricing", "https://claude.com/pricing")
+        new("ANT-1", "Anthropic: Introducing Claude Opus 4.5", "https://www.anthropic.com/news/claude-opus-4-5", l[nameof(AppStrings.CostOpus45Date)])
     ];
 
     /// <summary>A source's number on the page.</summary>
@@ -144,9 +143,9 @@ public static class AppCostCase
     /// </summary>
     public static AppCostQuestion[] Questions(IStringLocalizer<AppStrings> l) =>
     [
-        new(l[nameof(AppStrings.CompareQuestionTokens)], l[nameof(AppStrings.CompareAnswerTokens)], ["AG-1"]),
-        new(l[nameof(AppStrings.CompareQuestionCheaper)], l[nameof(AppStrings.CompareAnswerCheaper)], []),
-        new(l[nameof(AppStrings.CostQuestionPay)], l[nameof(AppStrings.CostAnswerPay)], []),
+        new(l[nameof(AppStrings.CompareQuestionTokens)], l[nameof(AppStrings.CompareAnswerTokens)], []),
+        new(l[nameof(AppStrings.CompareQuestionCheaper)], l[nameof(AppStrings.CompareAnswerCheaper), AppPricing.Server], []),
+        new(l[nameof(AppStrings.CostQuestionPay)], l[nameof(AppStrings.CostAnswerPay), AppPricing.Server], []),
         new(l[nameof(AppStrings.CostQuestionModel)], l[nameof(AppStrings.CostAnswerModel)], ["ANT-2"])
     ];
 

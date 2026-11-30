@@ -6,7 +6,7 @@
 
 @* bit CLI, the tool every project is made and kept with: what it does for the visitor first, in plain words, then how their
    AI runs it for them, every command, how to install it and how to check the build. Its words are AppCliGuide's, which
-   /cli.md writes out as Markdown too. Its title is its one h1, as on the home page: the header shows no title for a page that
+   /cli.txt writes out as Markdown too. Its title is its one h1, as on the home page: the header shows no title for a page that
    gives it none. Commands and lines to paste read left to right whole, in a right-to-left page too. *@
 @{
     const string sectionHeading = "h2";
@@ -62,7 +62,7 @@
              Description="@Localizer[nameof(AppStrings.CliPageDescription)]">
     <Head>
         @* The same page as Markdown, for AI agents (llmstxt.org) *@
-        <link rel="alternate" type="text/markdown" href="@MarkdownUrl" />
+        <link rel="alternate" type="text/plain" href="@MarkdownUrl" />
         <script type="application/ld+json">@((MarkupString)BuildJsonLd())</script>
     </Head>
 </AppPageData>

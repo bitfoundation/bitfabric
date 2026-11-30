@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Runtime.InteropServices;
 using Boilerplate.Server.Api.Features.Diagnostic;
 using Boilerplate.Server.Api.Features.Attachments;
+using Boilerplate.Server.Shared.Infrastructure.Services;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 
 namespace Boilerplate.Server.Api.Infrastructure.DevMcp;
@@ -42,7 +43,8 @@ public partial class DevMcpDiagnosticTools
             {
                 MachineName = Environment.MachineName,
                 environment.EnvironmentName,
-                ApplicationVersion = typeof(Program).Assembly.GetName().Version?.ToString(3),
+                // Read where /bitfabric/v1/settings and GetDeploymentConfiguration read it, so the three agree.
+                DeploymentConfigurationReader.ApplicationVersion,
                 Runtime = RuntimeInformation.FrameworkDescription,
                 OperatingSystem = $"{RuntimeInformation.OSDescription} ({RuntimeInformation.ProcessArchitecture})",
                 Environment.ProcessorCount,
@@ -59,9 +61,7 @@ public partial class DevMcpDiagnosticTools
                 // Trusted on top of the list above, so an empty list is not the whole answer.
                 TrustedOriginsRegex = settings.TrustedOriginsRegex().ToString(),
                 ForwardedHeaders = ReadForwardedHeaders(),
-                SupportedCultures = CultureInfoManager.InvariantGlobalization
-                    ? []
-                    : CultureInfoManager.SupportedCultures.Select(c => c.Culture.Name).ToArray()
+                DeploymentConfigurationReader.SupportedCultures
             },
             //#if (api == "Integrated")
             Rendering = ReadRendering(),
@@ -140,9 +140,8 @@ public partial class DevMcpDiagnosticTools
     //#if (api == "Integrated")
     private object ReadRendering()
     {
-        var section = configuration.GetSection("WebAppRender");
-        var blazorMode = section["BlazorMode"];
-        var prerenderEnabled = section.GetValue<bool>("PrerenderEnabled");
+        var blazorMode = DeploymentConfigurationReader.ReadBlazorMode(configuration);
+        var prerenderEnabled = DeploymentConfigurationReader.ReadPrerenderEnabled(configuration) is true;
         return new
         {
             BlazorMode = blazorMode,
@@ -229,10 +228,9 @@ public partial class DevMcpDiagnosticTools
             //#if (appInsights == true)
             // What is actually wired is Belemetry's Azure Monitor exporter, off the same connection string the
             // clients' Belemetry uses (See ConfigureAppTelemetry).
-            AzureMonitorExporter = string.IsNullOrWhiteSpace(configuration["ApplicationInsights:ConnectionString"]) is false,
+            AzureMonitorExporter = DeploymentConfigurationReader.IsAzureMonitorConfigured(configuration),
             //#endif
-            OtlpExporter = string.IsNullOrWhiteSpace(configuration["OTEL_EXPORTER_OTLP_ENDPOINT"]) is false
-                           || string.IsNullOrWhiteSpace(configuration["OTEL_EXPORTER_OTLP_LOGS_ENDPOINT"]) is false,
+            OtlpExporter = DeploymentConfigurationReader.IsOtlpExporterConfigured(configuration),
             AspireDashboard = settings.AspireDashboard?.Url is not null,
             Sentry = string.IsNullOrWhiteSpace(configuration["Sentry:Dsn"]) is false,
             Smtp = string.IsNullOrWhiteSpace(configuration.GetConnectionString("smtp")) is false,

@@ -362,7 +362,7 @@ self.serverHandledUrls = [
 **Server-handled URLs** bypass the service worker and let the server handle these endpoints:
 - API endpoints (`/api/`, `/odata/`)
 - Administrative interfaces (`/hangfire`, `/healthchecks-ui`)
-- Health check endpoints (`/healthz`, `/health`, `/alive`)
+- Health check endpoints (`/health`, `/alive`) and what bit Fabric reads (`/bitfabric/*`)
 - Authentication callbacks (`/signin-*`)
 - Static server resources (sitemap, well-known files)
 

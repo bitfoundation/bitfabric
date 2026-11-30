@@ -11,26 +11,39 @@ Copyright 2026 BitPlatform, the company behind bit Fabric (https://bitfabric.co)
 ## How These Terms Apply to bit Fabric
 
 We add these lines to the Terms and Conditions below. They say what the license
-key protects and add to what you may do; they never take anything away.
+key protects and what a license is for, and they add to what you may do.
 
 1. Building an app with bit Fabric, for yourself or for a client, such as an
    online shop, a CRM, a reporting dashboard or a booking system, is never a
    Competing Use.
 
-2. Every project has a license. A new project starts with a trial one, and for
-   many a license is free.
+2. A project is one app made from our project template, which has Android,
+   iOS, Windows, macOS and web apps, a server, a landing page, a Workbench and
+   automated tests, running in every environment, such as Test and
+   Production. A new app made from it, by copying and renaming it, or made
+   from the project template with our CLI or any other CLI, is a new project
+   and needs a license of its own. Every project has a license. A new project
+   starts with a trial one. After it, each person's or company's first project
+   has a free license, and so has every open source project and every
+   charity's own project. Any other project's license comes with a plan, as
+   bitfabric.co/pricing describes.
 
-3. A license unlocks what we provide for developing your project, such as
-   template updates, scans and health checks. Your app needs none to run, in
-   production or anywhere else, and neither do hosting it, marketing it,
-   selling it or the content its users add. When a license ends, those stop
-   for that project. Your app keeps running, and its code stays in your
-   repository.
+3. Your app needs neither a license nor a plan to run, in production or
+   anywhere else, and neither do hosting it, marketing it, selling it or the
+   content its users add. Adding a feature, fixing a bug or releasing a new
+   version of your app needs your project's license. Monitoring, health checks
+   and scans of your app come with a plan. When a license or a plan ends, your
+   app keeps running and your code stays in your repository.
 
 4. The code you and your AI write is yours. The code that comes with bit
    Fabric, including what you get when you update to the latest project
    template, stays under these terms until it becomes MIT, two years after we
    make each version available (Grant of Future License, below).
+
+5. If, for 90 days in a row, we don't issue licenses and haven't passed the
+   licensing of bit Fabric to another company, every project may keep being
+   developed without a license, and its license key functionality no longer
+   limits it.
 
 ## Terms and Conditions
 

@@ -217,7 +217,7 @@ public partial class FeaturesPage
         new("platforms", Localizer[nameof(AppStrings.AppHomeEveryPlatformFromOneProject)], Localizer[nameof(AppStrings.AppHomeOneCodebaseBecomesYourAppsYour)],
         [
             new("apps", BitIconName.CellPhone, Localizer[nameof(AppStrings.AppHomeAndroidIOSWindowsAndMacOS)], Localizer[nameof(AppStrings.AppHomeRealAppsWithUnlimitedAccessToNative)], Explained: false),
-            new("website", BitIconName.Globe, Localizer[nameof(AppStrings.AppHomeAFastWebsiteSearchEnginesLove)], Localizer[nameof(AppStrings.AppHomePagesThatOpenFastAndAreReadyFor)], More: "https://sales.bitplatform.dev/"),
+            new("website", BitIconName.Globe, Localizer[nameof(AppStrings.AppHomeAFastWebsiteSearchEnginesLove)], Localizer[nameof(AppStrings.AppHomePagesThatOpenFastAndAreReadyFor)], More: "https://sales.bitfabric.co/"),
             new("admin-panel", BitIconName.BarChartVerticalFill, Localizer[nameof(AppStrings.AppHomeAnAdminPanel)], Localizer[nameof(AppStrings.AppHomeTheBackOfficeForYouAndYourTeamInThe)], More: AppHomeNumbers.AdminPanelDemoUrl),
             new("tenants", BitIconName.Org, Localizer[nameof(AppStrings.AppHomeManyCompaniesOneApp)], Localizer[nameof(AppStrings.AppHomeMultiTenantAndSaaSReady)]),
             new("gdpr", BitIconName.ShieldSolid, Localizer[nameof(AppStrings.AppHomeGDPRFriendly)], Localizer[nameof(AppStrings.AppHomeUsersChooseWhatTheyAllowDownload)]),
@@ -325,7 +325,9 @@ public partial class FeaturesPage
             new("charts", BitIconName.PieDouble, Localizer[nameof(AppStrings.AppHomeCharts)], Localizer[nameof(AppStrings.AppHomeChartsText)], Url: "https://blazorui.bitplatform.dev/components/chart#pie-pie"),
             new("file-upload", BitIconName.CloudUpload, Localizer[nameof(AppStrings.AppHomeFileUpload)], Localizer[nameof(AppStrings.AppHomeFileUploadText)], Url: "https://blazorui.bitplatform.dev/components/fileupload#example16"),
             new("resource-timeline", BitIconName.TimelineMatrixView, Localizer[nameof(AppStrings.AppHomeResourceTimeline)], Localizer[nameof(AppStrings.AppHomeAndManyOtherComponents)], Url: "https://blazorui.bitplatform.dev/components/resourcetimeline#example10")
-        ])),
+        ],
+        // A visitor opening a component's demo learns that their AI puts it in, in their own app's look (the founder, 2026-11-29)
+        Localizer[nameof(AppStrings.AppHomeShowcaseYourAIAddsThem)])),
         new("fast", Localizer[nameof(AppStrings.AppHomeFastAndWatchedOver)], Localizer[nameof(AppStrings.AppHomeLowerCostsFasterPagesAndErrorsYou)],
         [
             new("caching", BitIconName.SpeedHigh, Localizer[nameof(AppStrings.AppHomeCaching)], Localizer[nameof(AppStrings.AppHomePagesFilesAndDataServedFromCloseTo)]),
@@ -367,14 +369,18 @@ public partial class FeaturesPage
         Localizer[nameof(AppStrings.AppHomeIfAClientOfYoursWantsAnotherDatabase)]);
 
     /// <summary>
-    /// The libraries card's "More info": what the project already uses in several languages (Firebase's native Android SDK through
-    /// Xamarin.Firebase.Messaging, a binding library; NuGet and npm packages), and a library in each language the app can take:
-    /// a binding library for Java, Kotlin and Objective-C, Native Library Interop for Swift; the card doesn't name the how.
+    /// The libraries card's "More info": why the project takes each language, never .NET alone (bitfabric-internal/specs/product.md,
+    /// Decisions, 2026-11-29): the UI runs in the browser and in the apps' WebView, so HTML, CSS, JavaScript and C# .NET (through
+    /// WebAssembly in the browser) work there, and outside it the code runs natively, so Android's and Apple's own libraries work
+    /// too. Then what it already runs (its own JavaScript, app.js; Firebase's native Android library through
+    /// Xamarin.Firebase.Messaging, a binding library), and where each language's libraries come from: NuGet, npm, Maven through an
+    /// AndroidMavenLibrary item in a binding project, and for Objective-C and Swift a binding library or Native Library Interop, as
+    /// no package manager installs them straight.
     /// </summary>
     private AppHomeNote LibrariesDetails => new(
         Localizer[nameof(AppStrings.AppHomeAnyLibraryLead)],
         [
-            ("C#", Localizer[nameof(AppStrings.AppHomeAnyLibraryCSharp)]),
+            ("C# .NET", Localizer[nameof(AppStrings.AppHomeAnyLibraryCSharp)]),
             ("JavaScript", Localizer[nameof(AppStrings.AppHomeAnyLibraryJavaScript)]),
             ("Java, Kotlin", Localizer[nameof(AppStrings.AppHomeAnyLibraryJavaAndKotlin)]),
             ("Objective-C, Swift", Localizer[nameof(AppStrings.AppHomeAnyLibraryObjectiveC)])
@@ -416,9 +422,9 @@ public partial class FeaturesPage
             [(Localizer[nameof(AppStrings.AppHomeWeb)], AppHomeNumbers.AdminPanelDemoUrl),
              ("Android", "https://play.google.com/store/apps/details?id=com.bitplatform.AdminPanel.Template"),
              ("iOS", "https://apps.apple.com/app/bit-adminpanel/id6450611349"),
-             ("Windows", "https://windows-admin.bitplatform.dev/AdminPanel.Client.Windows-win-Setup.exe"),
+             ("Windows", "https://windows-adminpanel.bitfabric.co/AdminPanel.Client.Windows-win-Setup.exe"),
              ("macOS", "https://apps.apple.com/app/bit-adminpanel/id6450611349")]),
         new(Localizer[nameof(AppStrings.AppHomeSalesDemo)], Localizer[nameof(AppStrings.AppHomeAShopBuiltOnTheSameTemplateProduct)],
-            [(Localizer[nameof(AppStrings.AppHomeWeb)], "https://sales.bitplatform.dev/")])
+            [(Localizer[nameof(AppStrings.AppHomeWeb)], "https://sales.bitfabric.co/")])
     ];
 }

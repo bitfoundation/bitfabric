@@ -63,13 +63,20 @@ public sealed class WorkbenchMonitoringsController(WorkbenchScenarioState scenar
         var server = (project.ServerAddress ?? project.Address).TrimEnd('/');
 
         return Task.FromResult(ProjectTroubleshootPrompt.For(new(project.Name, project.Environment, project.Address, project.ServerAddress, project.TemplateVersion,
-                                                                 project.ConnectionStatus, project.ConnectionProblem, server, $"{server}/oauth/token", $"{server}/healthz",
+                                                                 project.ConnectionStatus, project.ConnectionProblem, server, $"{server}/oauth/token", $"{server}/bitfabric",
                                                                  project.ConnectionStatus is ProjectConnectionStatus.ReconnectNeeded ? World.Now.AddMinutes(-75) : null), details));
     }
 
     public Task<ProjectMapDto> GetMap(Guid id, CancellationToken cancellationToken)
         => Load<ProjectMapDto>("map", () => MonitoringReads.Map(World.Get(id), World.Now),
             () => throw new ResourceNotFoundException(AppStrings.ResourceNotFoundException), cancellationToken);
+
+    /// <summary>A page of the sample project's deployments, as the server pages them (MonitoringsService.DeploymentsPageSize).</summary>
+    public Task<ProjectDeploymentsDto> GetDeployments(Guid id, int? skip, CancellationToken cancellationToken)
+        => Load("deployments", () => MonitoringReads.Deployments(World.Get(id), skip ?? 0, DeploymentsPageSize), () => new ProjectDeploymentsDto(), cancellationToken);
+
+    /// <summary>The server's page of deployments (MonitoringsService.DeploymentsPageSize).</summary>
+    private const int DeploymentsPageSize = 20;
 
     public Task<ProjectPerformanceDto> GetPerformance(ProjectPerformanceRequestDto request, CancellationToken cancellationToken)
         => Load("performance", () => MonitoringReads.Performance(World.Get(request.MonitoringId), request, World.Now), () => new ProjectPerformanceDto { StepMinutes = request.StepMinutes }, cancellationToken);

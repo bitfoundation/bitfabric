@@ -19,6 +19,9 @@ public partial class ProjectMonitoringConfiguration : IEntityTypeConfiguration<P
                .WithOne(connection => connection.Monitoring)
                .HasForeignKey<ProjectConnection>(connection => connection.MonitoringId)
                .OnDelete(DeleteBehavior.Cascade);
+
+        // The app's settings as it sent them, so a field bit Fabric doesn't know yet is kept too.
+        builder.Property(project => project.Settings).HasColumnType("jsonb");
     }
 }
 
@@ -76,6 +79,10 @@ public partial class ProjectStartConfiguration : IEntityTypeConfiguration<Projec
     public void Configure(EntityTypeBuilder<ProjectStart> builder)
     {
         builder.HasIndex(start => new { start.MonitoringId, start.At });
+
+        // A deployment's settings as the app sent them, like the latest ones on the monitoring.
+        builder.Property(start => start.Settings).HasColumnType("jsonb");
+        builder.Property(start => start.SettingsBefore).HasColumnType("jsonb");
 
         builder.HasOne(start => start.Monitoring)
                .WithMany()

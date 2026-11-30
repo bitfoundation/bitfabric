@@ -30,7 +30,7 @@ public static class ProjectConnectionProblems
     public const string ApprovalWithdrawn = nameof(ApprovalWithdrawn);
 
     /// <summary>
-    /// For an hour, the app's token endpoint or its <c>/healthz</c> answered 404: it no longer serves bit Fabric's report,
+    /// For an hour, the app's token endpoint or its <c>/bitfabric/v1/health</c> answered 404: it no longer serves bit Fabric's report,
     /// which a reconnect won't bring back until its code does.
     /// </summary>
     public const string ReportGone = nameof(ReportGone);
@@ -39,7 +39,7 @@ public static class ProjectConnectionProblems
     public const string ServerError = nameof(ServerError);
 
     /// <summary>
-    /// For an hour, <c>/healthz/v1</c> failed (a server error, no answer, or something that isn't a report) while the public
+    /// For an hour, <c>/bitfabric/v1/health</c> failed (a server error, no answer, or something that isn't a report) while the public
     /// <c>/health</c> said the app is up: its report is broken, not the app. The detail is the last failure seen.
     /// </summary>
     public const string ReportFailing = nameof(ReportFailing);

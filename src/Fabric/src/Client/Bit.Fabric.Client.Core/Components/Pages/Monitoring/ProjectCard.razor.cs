@@ -19,16 +19,6 @@ public partial class ProjectCard
     /// <summary>The project it is an environment of, whose name, license and other environments the card shows.</summary>
     [Parameter] public Bit.Fabric.Shared.Features.Projects.Dtos.ProjectDto? Parent { get; set; }
 
-    /// <summary>One that needs reconnecting is still checked through its public /health, so its health still shows.</summary>
-    private static string EnvironmentTone(MonitoringDto environment) => (environment.ConnectionStatus, environment.Health) switch
-    {
-        (ProjectConnectionStatus.Disconnected, _) => "tone-nodata",
-        (_, ProjectHealth.Down) => "tone-down",
-        (_, ProjectHealth.Degraded) => "tone-degraded",
-        (_, ProjectHealth.Operational) => "tone-ok",
-        _ => "tone-nodata"
-    };
-
     [AutoInject] private IProjectScansController scansController = default!;
 
     /// <summary>A project connected before the scanners came has none until someone runs them.</summary>

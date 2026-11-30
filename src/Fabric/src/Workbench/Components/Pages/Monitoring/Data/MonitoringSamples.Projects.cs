@@ -57,6 +57,38 @@ public static partial class MonitoringSamples
         return Finish(project, now);
     }
 
+    /// <summary>
+    /// Brightcart's other environments: its Test, whose data was reset this morning and took bit Fabric's approval with it
+    /// while its home page and public /health still say it works, and its Staging, which the team disconnected.
+    /// </summary>
+    private static IEnumerable<SampleProject> BrightcartEnvironments(DateTimeOffset now)
+    {
+        var test = NewProject(now, "brightcart-test", "Brightcart", "test.brightcart.shop", "America/New_York", 60, templateVersion: "10.7.0", baseMs: 260);
+        test.ProjectId = MonitoringNoise.IdOf("project:brightcart");
+        test.Environment = "Test";
+        AddParts(test, now, [.. usualParts, "paymentGateway"]);
+        Route(test, 0, 0, ProjectAlertChannel.Email, Member("Daniel"));
+        test.ConnectionStatus = ProjectConnectionStatus.ReconnectNeeded;
+        test.ConnectionProblem = ProjectConnectionProblems.Of(ProjectConnectionProblems.ApprovalWithdrawn);
+        Deploy(test, DaysAgo(now, 2, 13, 20), 2);
+        test.ApplicationVersion = test.Starts[^1].ApplicationVersion;
+        AddBlips(test, now, 2, "paymentGateway");
+        AddReadings(test, now);
+
+        yield return Finish(test, now);
+
+        var staging = NewProject(now, "brightcart-staging", "Brightcart", "staging.brightcart.shop", "America/New_York", 120, templateVersion: "10.7.0", baseMs: 250);
+        staging.ProjectId = test.ProjectId;
+        staging.Environment = "Staging";
+        AddParts(staging, now, "binStorage", "AppDbContext", "hangfire", "appCertificate", "smtp", "emailDelivery", "paymentGateway");
+        staging.ConnectionStatus = ProjectConnectionStatus.Disconnected;
+        staging.CheckedAt = now.AddDays(-9).AddHours(-4);
+        Deploy(staging, DaysAgo(now, 12, 10, 0), 3);
+        staging.ApplicationVersion = staging.Starts[^1].ApplicationVersion;
+
+        yield return Finish(staging, now);
+    }
+
     /// <summary>A notes app whose email stopped working; Daniel is on it and has posted what he found.</summary>
     private static SampleProject Fieldnote(DateTimeOffset now)
     {
@@ -451,6 +483,8 @@ public static partial class MonitoringSamples
         project.HomePageMs ??= project.Checks.Any(check => check.Status is HealthCheckStatus.Unhealthy && MonitoringParts.Critical.Contains(check.Key))
             ? null
             : (int)Math.Round(project.BaseMs * (0.85 + 0.3 * MonitoringNoise.Of($"{project.Key}:home", 0)));
+
+        AddDeployments(project);
 
         return project;
     }

@@ -558,10 +558,10 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Inicio</value>
   </data>
   <data name="HomePanelTitle" xml:space="preserve">
-    <value>Construye todas tus apps</value>
+    <value>Tu app empieza completa</value>
   </data>
   <data name="HomePanelSubtitle" xml:space="preserve">
-    <value>usando lo que ya conoces y amas</value>
+    <value>y es tuya desde el primer día</value>
   </data>
   <data name="LearnMore" xml:space="preserve">
     <value>Saber más</value>
@@ -584,11 +584,14 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <data name="WorksWithYourAIAgentMessage" xml:space="preserve">
     <value>Claude Code, GitHub Copilot, Codex, Cursor y otros leen las instrucciones y skills propias del proyecto.</value>
   </data>
-    <data name="BitCliMessage" xml:space="preserve">
-    <value>Crea el proyecto, lo prepara en cualquier equipo, genera sus claves y lo mantiene al día, desde la línea de comandos.</value>
-  </data>
+    <data name="YoursFromTheStart" xml:space="preserve">
+      <value>Tuyo desde el principio</value>
+    </data>
+    <data name="YoursFromTheStartMessage" xml:space="preserve">
+      <value>El código, la base de datos y el servidor son tuyos desde el principio, así que no hay nada que exportar.</value>
+    </data>
   <data name="DescriptionMetaTagValue" xml:space="preserve">
-    <value>El Boilerplate está construido con ASP.NET Core, Identity, Web API, EF Core y Blazor.</value>
+    <value>Boilerplate, en web, Android, iOS, Windows y macOS, con todo funcionando ya.</value>
   </data>
   <data name="NewPassword" xml:space="preserve">
     <value>Nueva contraseña</value>
@@ -2014,11 +2017,20 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <data name="OAuthScopeDevMcpShortDescription" xml:space="preserve">
     <value>Leer información de diagnóstico de este despliegue.</value>
   </data>
-    <data name="OAuthScopeMonitoringDescription" xml:space="preserve">
-    <value>Supervisar este despliegue: leer su informe detallado de estado, sin los detalles de error de lo que esté fallando.</value>
+    <data name="OAuthScopeBitFabricTitle" xml:space="preserve">
+    <value>bit Fabric</value>
   </data>
-    <data name="OAuthScopeMonitoringShortDescription" xml:space="preserve">
-    <value>Supervisar esta app.</value>
+    <data name="OAuthScopeBitFabricDescription" xml:space="preserve">
+    <value>Acceso que activa las funciones de bit Fabric para tu proyecto.</value>
+  </data>
+    <data name="OAuthScopeBitFabricShortDescription" xml:space="preserve">
+    <value>Activar las funciones de bit Fabric para esta app.</value>
+  </data>
+    <data name="OAuthScopeBitFabricHealthReport" xml:space="preserve">
+    <value>Leer el informe detallado de estado de este despliegue, sin los detalles de error de lo que esté fallando.</value>
+  </data>
+    <data name="OAuthScopeBitFabricSettings" xml:space="preserve">
+    <value>Leer qué funciones y ajustes de este despliegue están activados y desactivados, nunca un secreto.</value>
   </data>
     <data name="OAuthSessionsTitle" xml:space="preserve">
     <value>Aplicaciones autorizadas</value>
@@ -2076,6 +2088,9 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   </data>
     <data name="OAuthErrorTwoFactorRequired" xml:space="preserve">
     <value>Esta aplicación requiere autenticación en dos pasos. Actívela en la configuración de su cuenta, inicie sesión de nuevo y vuelva a empezar desde la aplicación.</value>
+  </data>
+    <data name="OAuthErrorAccountChanged" xml:space="preserve">
+    <value>Cambió de cuenta después de que se mostrara esta solicitud. Revísela de nuevo antes de autorizarla.</value>
   </data>
   <!--#if (multitenant == true) -->
     <data name="OAuthConsentWorkspace" xml:space="preserve">

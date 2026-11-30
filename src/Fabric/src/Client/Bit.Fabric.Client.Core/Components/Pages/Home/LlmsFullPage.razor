@@ -1,0 +1,63 @@
+@attribute [Route(PageUrls.LlmsFull)]
+@attribute [Route("{culture:nonfile?}" + PageUrls.LlmsFull)]
+@attribute [AllowAnonymous]
+@attribute [ExcludeFromInteractiveRouting]
+@attribute [AppResponseCache(SharedMaxAge = 3600 * 24, MaxAge = 60 * 5)]
+@inherits AppPageBase
+
+@* /llms-full.txt as a page: what the visitor's AI reads of the site, word for word, for the visitor to read too. A plain
+   page the server renders, like a project's status page, so its few hundred kilobytes of text cost no app download. *@
+
+<AppPageData Title="@Localizer[nameof(AppStrings.LlmsFullPageTitle)]"
+             PageTitle="@Localizer[nameof(AppStrings.LlmsFullPageTitle)]"
+             Description="@Localizer[nameof(AppStrings.LlmsFullPageDescription)]" />
+
+<div class="lf-site">
+    <header class="lf-bar">
+        <BitLink Href="@CultureInfoManager.GetCurrentCultureUrl(PageUrls.Home)" Class="lf-brand">
+            <BitImage Src="_content/Bit.Fabric.Client.Core/images/bit-logo.svg" Alt="" Width="1.75rem" Height="1.75rem" />
+            <span>bit Fabric</span>
+        </BitLink>
+        <BitLink Href="/llms-full.txt" IconName="@BitIconName.TextDocument"><bdi dir="ltr">llms-full.txt</bdi></BitLink>
+    </header>
+
+    <main class="lf-main">
+        <div class="lf-intro">
+            <BitText Typography="BitTypography.H4" Element="h1">@Localizer[nameof(AppStrings.LlmsFullPageTitle)]</BitText>
+            <BitText Typography="BitTypography.Body1" Element="p" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.LlmsFullPageLead)]</BitText>
+        </div>
+
+        @if (parts.Length is 0)
+        {
+            <BitText Typography="BitTypography.Body1" Element="p" Class="lf-none">@Localizer[nameof(AppStrings.LlmsFullPageUnavailable)]</BitText>
+        }
+        else
+        {
+            <nav class="lf-toc" aria-labelledby="lf-toc-title">
+                <BitText Typography="BitTypography.Subtitle1" Element="h2" Id="lf-toc-title">@Localizer[nameof(AppStrings.LlmsFullPagePages), parts.Length]</BitText>
+                <ol lang="en" dir="ltr">
+                    @foreach (var part in parts)
+                    {
+                        <li @key="part.Id"><BitLink Href="@($"{Here}#{part.Id}")">@part.Title</BitLink></li>
+                    }
+                </ol>
+            </nav>
+
+            @foreach (var part in parts)
+            {
+                <section @key="part.Id" id="@part.Id" class="lf-page" lang="en" dir="ltr" aria-labelledby="@($"{part.Id}-title")">
+                    <header class="lf-page-head">
+                        <BitText Typography="BitTypography.H5" Element="h2" Id="@($"{part.Id}-title")">@part.Title</BitText>
+                        @if (string.IsNullOrEmpty(part.Description) is false)
+                        {
+                            <BitText Typography="BitTypography.Body2" Element="p" Foreground="BitColorKind.Secondary">@part.Description</BitText>
+                        }
+                        <BitLink Href="@part.Url" Class="lf-url">@part.Url</BitLink>
+                    </header>
+                    <BitMarkdownViewer Markdown="@part.Markdown" Pipeline="BitMarkdownPipelines.GitHub" HeadingLevelOffset="2"
+                                       HeadingIdPrefix="@($"{part.Id}-")" Class="lf-markdown" />
+                </section>
+            }
+        }
+    </main>
+</div>

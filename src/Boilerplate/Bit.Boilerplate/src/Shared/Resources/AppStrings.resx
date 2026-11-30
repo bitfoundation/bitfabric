@@ -558,10 +558,10 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Home</value>
   </data>
     <data name="HomePanelTitle" xml:space="preserve">
-    <value>Build all of your apps</value>
+    <value>Your app starts full featured</value>
   </data>
     <data name="HomePanelSubtitle" xml:space="preserve">
-    <value>using what you already know and love</value>
+    <value>and it's yours from day one</value>
   </data>
     <data name="LearnMore" xml:space="preserve">
     <value>Learn more</value>
@@ -584,11 +584,14 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="WorksWithYourAIAgentMessage" xml:space="preserve">
     <value>Claude Code, GitHub Copilot, Codex, Cursor and others read the project's own instructions and skills.</value>
   </data>
-    <data name="BitCliMessage" xml:space="preserve">
-    <value>Creates the project, sets it up on any computer, makes its keys and keeps it up to date, from the command line.</value>
-  </data>
+    <data name="YoursFromTheStart" xml:space="preserve">
+      <value>Yours from the start</value>
+    </data>
+    <data name="YoursFromTheStartMessage" xml:space="preserve">
+      <value>The code, the database and the server are yours from the start, so there is nothing to export.</value>
+    </data>
     <data name="DescriptionMetaTagValue" xml:space="preserve">
-    <value>The Boilerplate is built with ASP.NET Core, Identity, Web API, EF Core and Blazor.</value>
+    <value>Boilerplate, on web, Android, iOS, Windows and macOS, with everything already working.</value>
   </data>
     <data name="NewPassword" xml:space="preserve">
     <value>New Password</value>
@@ -2014,11 +2017,20 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="OAuthScopeDevMcpShortDescription" xml:space="preserve">
     <value>Read diagnostic information about this deployment.</value>
   </data>
-    <data name="OAuthScopeMonitoringDescription" xml:space="preserve">
-    <value>Monitor this deployment: read its detailed health report, without the error details of what is failing.</value>
+    <data name="OAuthScopeBitFabricTitle" xml:space="preserve">
+    <value>bit Fabric</value>
   </data>
-    <data name="OAuthScopeMonitoringShortDescription" xml:space="preserve">
-    <value>Monitor this app.</value>
+    <data name="OAuthScopeBitFabricDescription" xml:space="preserve">
+    <value>Access that turns on bit Fabric's features for your project.</value>
+  </data>
+    <data name="OAuthScopeBitFabricShortDescription" xml:space="preserve">
+    <value>Turn on bit Fabric's features for this app.</value>
+  </data>
+    <data name="OAuthScopeBitFabricHealthReport" xml:space="preserve">
+    <value>Read this deployment's detailed health report, without the error details of what is failing.</value>
+  </data>
+    <data name="OAuthScopeBitFabricSettings" xml:space="preserve">
+    <value>Read which of this deployment's features and settings are on and off, never a secret.</value>
   </data>
     <data name="OAuthSessionsTitle" xml:space="preserve">
     <value>Authorized applications</value>
@@ -2076,6 +2088,9 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   </data>
     <data name="OAuthErrorTwoFactorRequired" xml:space="preserve">
     <value>This application requires two-factor authentication. Turn it on in your account settings, sign in again, then start over from the application.</value>
+  </data>
+    <data name="OAuthErrorAccountChanged" xml:space="preserve">
+    <value>You switched accounts after this request was shown. Review it again before authorizing it.</value>
   </data>
   <!--#if (multitenant == true) -->
     <data name="OAuthConsentWorkspace" xml:space="preserve">

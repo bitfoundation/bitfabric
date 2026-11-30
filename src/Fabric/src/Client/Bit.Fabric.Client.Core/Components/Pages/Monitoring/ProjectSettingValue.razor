@@ -1,0 +1,29 @@
+@inherits AppComponentBase
+
+@* One value of an app's settings, for an owner: a switch as On or Off, a list as chips, a time in the reader's zone, and anything else as the app wrote it. *@
+@switch (Shape)
+{
+    case ValueShape.On:
+        <BitTag Size="BitSize.Small" Variant="BitVariant.Fill" Color="BitColor.Success" IconName="@BitIconName.CheckMark" Text="@Localizer[nameof(AppStrings.MonitoringSettingOn)]" Class="setting-value" />
+        break;
+    case ValueShape.Off:
+        <BitTag Size="BitSize.Small" Variant="BitVariant.Outline" Color="BitColor.SecondaryForeground" Text="@Localizer[nameof(AppStrings.MonitoringSettingOff)]" Class="setting-value" />
+        break;
+    case ValueShape.NotSet:
+        <span class="setting-value unset">@Localizer[nameof(AppStrings.MonitoringSettingNotSet)]</span>
+        break;
+    case ValueShape.List when items.Length is 0:
+        <span class="setting-value unset">@Localizer[nameof(AppStrings.MonitoringSettingNone)]</span>
+        break;
+    case ValueShape.List:
+        <span class="setting-value items">
+            @foreach (var item in items)
+            {
+                <BitTag Size="BitSize.Small" Variant="BitVariant.Fill" Color="BitColor.TertiaryBackground" Text="@item" Class="ltr app-latin-digits" />
+            }
+        </span>
+        break;
+    default:
+        <bdi class="@($"setting-value text {(isCode ? "code app-latin-digits" : null)}")">@text</bdi>
+        break;
+}

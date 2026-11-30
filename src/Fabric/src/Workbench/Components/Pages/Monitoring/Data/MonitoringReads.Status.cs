@@ -39,7 +39,8 @@ public static partial class MonitoringReads
         var culture = page.Languages.FirstOrDefault(candidate => language is not null && (candidate == language || candidate.Split('-')[0] == language.Split('-')[0])) ?? main;
         var counted = project.Incidents.Where(incident => incident.Kind is ProjectIncidentKind.Incident && incident.DuringMaintenance is false).ToArray();
         var open = counted.Where(incident => incident.EndedAt is null).OrderByDescending(incident => incident.StartedAt).ToArray();
-        var health = HealthOf(project);
+        // Stale as the server has it (See StatusPageService): not checked for 10 minutes, or nothing checks it.
+        var health = project.CheckedAt is { } checkedAt && now - checkedAt <= TimeSpan.FromMinutes(10) ? HealthOf(project) : ProjectHealth.NoData;
 
         PublicIncidentDto Public(SampleIncident incident) => new()
         {

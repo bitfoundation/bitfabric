@@ -5,12 +5,13 @@ using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 namespace Bit.Fabric.Workbench.Components.Pages.Monitoring.Data;
 
 /// <summary>
-/// The sample world of the monitoring pages: a team's apps, each with the report entries a bit app really has, 90 days of
-/// history, incidents, scans, an SLA, a status page and alerts. Everything is placed relative to the current minute and
-/// drawn from a stable hash, so every run tells the same story: an online shop that is down with nobody on it yet, a notes
-/// app whose email fails while someone is on it, an invoicing SaaS in maintenance, a team's tasks app that needs
-/// reconnecting, a deliveries app just connected, your own app healthy, a writing app with a cache in the way and parts
-/// not configured, and an inventory app someone disconnected. An agency watches six more.
+/// The sample world of the monitoring pages: a team's apps, each with the report entries a bit app really has, 90 days
+/// of history, incidents, scans, an SLA, a status page and alerts. Everything is placed relative to the current minute
+/// and drawn from a stable hash, so every run tells the same story: an online shop that is down with nobody on it yet,
+/// its Test needing reconnecting and its Staging disconnected, a notes app whose email fails while someone is on it, an
+/// invoicing SaaS in maintenance, a team's tasks app that needs reconnecting, a deliveries app just connected, your own
+/// app healthy, a writing app with a cache in the way and parts not configured, and an inventory app someone
+/// disconnected. An agency watches six more.
 /// </summary>
 public static partial class MonitoringSamples
 {
@@ -41,6 +42,7 @@ public static partial class MonitoringSamples
     public static List<SampleProject> Create(DateTimeOffset now) =>
     [
         Brightcart(now),
+        .. BrightcartEnvironments(now),
         Fieldnote(now),
         Ledgerline(now),
         Crewboard(now),
@@ -125,7 +127,10 @@ public static partial class MonitoringSamples
         }
     }
 
-    /// <summary>An entry that only misses its settings: a setup finding, reported Degraded outside development.</summary>
+    /// <summary>
+    /// An entry that only misses its settings: a setup finding, which the template reports Healthy outside development, or
+    /// Degraded for SMS, Cloudflare, Sentry and Application Insights (bitfabric-internal/specs/monitoring.md, Decisions, 2026-11-29).
+    /// </summary>
     private static void AddNotConfigured(SampleProject project, string key)
     {
         var part = MonitoringParts.Find(key);
@@ -138,7 +143,7 @@ public static partial class MonitoringSamples
             About = part.About,
             Category = part.Category,
             Tags = [$"{HealthCheckCategories.TagPrefix}{part.Category}"],
-            Status = HealthCheckStatus.Degraded,
+            Status = key is "sms" or "cloudflare" or "sentry" or "appInsights" ? HealthCheckStatus.Degraded : HealthCheckStatus.Healthy,
             Description = $"Not configured. Set {MonitoringParts.Settings.GetValueOrDefault(key, key)} in the app's settings.",
             IsNotConfigured = true
         });

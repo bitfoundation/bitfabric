@@ -44,10 +44,15 @@
     flex-direction: column;
 }
 
+// The prompt is what the visitor takes away, so its card gets most of the width and the other way to check sits beside it.
 .afc-how {
     gap: 1rem;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+    grid-template-columns: minmax(0, 1fr);
+
+    @include gt-sm {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
 
     &[hidden] {
         display: none;
@@ -81,6 +86,11 @@
     }
 }
 
+// The way to check without an AI keeps its own height beside the taller prompt.
+.afc-step-side {
+    align-self: start;
+}
+
 .afc-prompt {
     gap: 0.5rem;
     display: flex;
@@ -89,8 +99,10 @@
 
 .afc-prompt-text {
     margin: 0;
-    overflow: auto;
-    max-height: 16rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+    max-height: 28rem;
+    overflow-wrap: anywhere;
     padding: 0.875rem;
     font-size: $bit-typography-fs-sm;
     line-height: $bit-typography-line-height;
@@ -100,6 +112,11 @@
     border: 1px solid $bit-color-border-tertiary;
     background-color: $bit-color-background-primary;
     color: $bit-color-foreground-primary;
+}
+
+// The prompt's llms-full.txt address: a link in the prompt's own type, nothing more
+::deep .afc-file {
+    font: inherit;
 }
 
 ::deep .afc-copy,

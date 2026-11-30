@@ -19,19 +19,13 @@
                         <BitStack Class="footer-stack">
                             <AuthorizeView>
                                 <NotAuthorized>
+                                    @* One sign-in, in a popup that keeps the visitor on the page; /sign-in stays for links and redirects *@
                                     <BitActionButton IconOnly="isNavPanelToggled"
                                                      IconName="@BitIconName.Signin"
-                                                     Title="@Localizer[nameof(AppStrings.SignIn)]"
-                                                     AriaLabel="@Localizer[nameof(AppStrings.SignIn)]"
-                                                     Href="@($"{CultureInfoManager.GetCurrentCultureUrl(PageUrls.SignIn)}?return-url={Uri.EscapeDataString(NavigationManager.GetRelativePath())}")">
-                                        @Localizer[nameof(AppStrings.SignIn)]
-                                    </BitActionButton>
-                                    <BitActionButton IconOnly="isNavPanelToggled"
-                                                     IconName="@BitIconName.UserWindow"
                                                      OnClick="WrapHandled(ModalSignIn)"
-                                                     Title="@Localizer[nameof(AppStrings.SignInByModal)]"
-                                                     AriaLabel="@Localizer[nameof(AppStrings.SignInByModal)]">
-                                        @Localizer[nameof(AppStrings.SignInByModal)]
+                                                     Title="@Localizer[nameof(AppStrings.SignIn)]"
+                                                     AriaLabel="@Localizer[nameof(AppStrings.SignIn)]">
+                                        @Localizer[nameof(AppStrings.SignIn)]
                                     </BitActionButton>
                                     <BitActionButton IconOnly="isNavPanelToggled"
                                                      IconName="@BitIconName.AddFriend"

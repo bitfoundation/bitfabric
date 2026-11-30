@@ -74,7 +74,7 @@ public static partial class Program
             // would serve the copy in Client.Web's wwwroot/.well-known that a statically hosted front end answers with.
             app.Use(async (context, next) =>
             {
-                if (context.Request.Path.Equals("/.well-known/bit-app.json", StringComparison.OrdinalIgnoreCase) is false)
+                if (context.Request.Path.Equals("/.well-known/bit-app/v1.json", StringComparison.OrdinalIgnoreCase) is false)
                 {
                     await next.Invoke();
                     return;
@@ -135,6 +135,9 @@ public static partial class Program
 
             // A standalone api keeps the feature alone: OAuth lives there, and so does the resource table.
             app.MapAppHealthChecks();
+
+            // A standalone api keeps the feature alone: OAuth lives there, and so does the resource table.
+            app.MapBitFabricEndpoints();
 
             // Server.Web's own settings, which the standalone api's answer cannot speak for.
             app.MapDeploymentConfiguration();

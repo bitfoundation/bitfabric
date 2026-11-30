@@ -108,8 +108,10 @@ public abstract partial class MonitoringHost : WorkbenchComponentBase
             return Go("project-connect", [], []);
         }
 
+        // A project's page, /projects/{project}, or one of its environments', /projects/{project}/{environment}.
         if (path.StartsWith($"{PageUrls.Projects}/", StringComparison.OrdinalIgnoreCase)
-            && Guid.TryParse(path[(PageUrls.Projects.Length + 1)..], out var id)
+            && path[(PageUrls.Projects.Length + 1)..].Split('/') is { Length: 1 or 2 } ids
+            && Guid.TryParse(ids[^1], out var id)
             && World.Projects.FirstOrDefault(project => project.Id == id) is { } opened)
         {
             var tab = query.GetValueOrDefault("tab");

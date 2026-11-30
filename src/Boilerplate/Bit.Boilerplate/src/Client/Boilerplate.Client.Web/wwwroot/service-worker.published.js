@@ -2,7 +2,7 @@
 // [mirror] push notification and notificationclick handlers - keep in sync with:
 // - src/Client/Boilerplate.Client.Web/wwwroot/service-worker.js
 
-// bit version: 11.0.0-pre-25
+// bit version: 11.0.0-pre-26
 // https://github.com/bitfoundation/bitplatform/tree/develop/src/Bswup
 
 //#if (notification == true)
@@ -97,7 +97,7 @@ self.serverHandledUrls = [
     /\/core\//,
     /\/hangfire/,
     /\/healthchecks-ui/,
-    /\/healthz/,
+    /\/bitfabric\//,
     /\/health/,
     /\/alive/,
     /\/swagger/,

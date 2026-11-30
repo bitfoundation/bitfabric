@@ -682,7 +682,7 @@ public sealed class AppHomeFilms(IStringLocalizer<AppStrings> localizer)
         [
             new(localizer[nameof(AppStrings.AppHomeBitFabricChecksEveryPartOfYourApp)],
                 [new FilmTitle("yourapp.com"), new FilmStep(Locations), .. HealthOf(emailDown: false),
-                 new FilmNote(localizer[nameof(AppStrings.AppHomeOnlyItsHealthNeverYourData)], Neutral) { At = 1.4 }], Browser) { Url = "bitfabric.co/yourapp", Person = Emma },
+                 new FilmNote(localizer[nameof(AppStrings.AppHomeNeverYourDataOrYourUsers)], Neutral) { At = 1.4 }], Browser) { Url = "bitfabric.co/yourapp", Person = Emma },
             new(localizer[nameof(AppStrings.AppHomeSeesTheMomentOneOfThemStopsAnswering)],
                 [new FilmTitle("yourapp.com"), new FilmStep(Locations), .. HealthOf(emailDown: true)], Browser) { Url = "bitfabric.co/yourapp", Person = Emma },
             new(localizer[nameof(AppStrings.AppHomeAndTellsYouWhatBrokeForYourUsersAnd)],

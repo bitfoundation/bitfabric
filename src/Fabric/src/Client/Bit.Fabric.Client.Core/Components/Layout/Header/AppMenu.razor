@@ -53,15 +53,11 @@
                                             Presence="@(IsOnline is null ? BitPersonaPresence.None : IsOnline is true ? BitPersonaPresence.Online : BitPersonaPresence.Offline)" />
                             </Authorized>
                             <NotAuthorized>
+                                @* One sign-in, in a popup that keeps the visitor on the page; /sign-in stays for links and redirects *@
                                 <BitActionButton FullWidth
                                                  IconName="@BitIconName.Signin"
-                                                 Href="@($"{CultureInfoManager.GetCurrentCultureUrl(PageUrls.SignIn)}?return-url={Uri.EscapeDataString(NavigationManager.GetRelativePath())}")">
-                                    @Localizer[nameof(AppStrings.SignIn)]
-                                </BitActionButton>
-                                <BitActionButton FullWidth
-                                                 IconName="@BitIconName.UserWindow"
                                                  OnClick="WrapHandled(ModalSignIn)">
-                                    @Localizer[nameof(AppStrings.SignInByModal)]
+                                    @Localizer[nameof(AppStrings.SignIn)]
                                 </BitActionButton>
                                 <BitActionButton FullWidth
                                                  IconName="@BitIconName.AddFriend"

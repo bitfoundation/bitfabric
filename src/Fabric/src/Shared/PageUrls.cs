@@ -19,22 +19,22 @@ public static partial class PageUrls
     public const string Features = "/features";
 
     /// <summary>Everything about bit Fabric on one page, the home page as it was until 2026-11-18. In no menu (bitfabric-internal/specs/home-page.md).</summary>
-    [Description("Everything about bit Fabric on one page: what it adds, how it compares, every feature a project starts with, each with a short film, and what bitfabric.co costs to run.")]
+    [Description("Everything about bit Fabric on one page: what it adds, how it compares, every feature a project starts with, each with a short film, and what your project will probably cost.")]
     public const string Contents = "/contents";
 
-    /// <summary>What bit Fabric costs today and what the visitor pays others (bitfabric-internal/specs/home-page.md, 2026-11-19); <c>/pricing.md</c> is the same as Markdown.</summary>
-    [Description("What bit Fabric costs: nothing while it is in beta, no account needed to start and no AI credits; what stays true whatever it ever charges; and what you pay others for your AI, your server and your domain, written out.")]
+    /// <summary>What bit Fabric costs today and what the visitor pays others (bitfabric-internal/specs/home-page.md, 2026-11-19); <c>/pricing.txt</c> is the same as Markdown.</summary>
+    [Description("What bit Fabric costs: your first project free, €10 a month for up to 3 projects and €80 for every project, no account needed to start and no AI credits; what stays true whatever you pay; and what you pay others for your AI, your server and your domain, written out.")]
     public const string Pricing = "/pricing";
 
     /// <summary>Who makes bit Fabric and what it sees and never sees of a project (bitfabric-internal/specs/home-page.md, 2026-11-19).</summary>
-    [Description("Who makes bit Fabric, what it sees and never sees of your project, where everything of yours lives, what happens if bit Fabric stops, how to check it yourself and how to report a security problem.")]
+    [Description("Who makes bit Fabric, what of your project never reaches it by design (your hosting, your data, your users and your prompts), what happens if bit Fabric stops, how to check it yourself and how to report a security problem.")]
     public const string Trust = "/trust";
 
     /// <summary>
     /// Why a real app costs less with bit Fabric (bitfabric-internal/specs/home-page.md, "The cost page", 2026-11-21): judge
     /// the cost of the project, not the price of a token, in three steps (tokens per task, tokens per project, so the project
     /// costs less);
-    /// <c>/cost.md</c> is the same as Markdown.
+    /// <c>/cost.txt</c> is the same as Markdown.
     /// </summary>
     [Description("Why a real app costs less with bit Fabric: judge the cost of your project, not the price of a token. The tokens a task takes count, as Anthropic's own figures on its models show, and the tokens a whole project takes count more still, where bit Fabric has already built and tested much of it and cuts the rounds of rework.")]
     public const string Cost = "/cost";
@@ -42,7 +42,7 @@ public static partial class PageUrls
     /// <summary>
     /// bit CLI, the tool every project is made and kept with: what each command does for the visitor, how their AI agent runs
     /// them, how to install it and how to check the build they run. bitplatform.dev's own bit CLI page leads here.
-    /// <c>/cli.md</c> is the same as Markdown.
+    /// <c>/cli.txt</c> is the same as Markdown.
     /// </summary>
     [Description("bit CLI, the tool every bit Fabric project is made and kept with: what each command does for you, how your AI agent runs them for you, every command in one line, how to install it, and how to check the build you run.")]
     public const string Cli = "/cli";
@@ -122,6 +122,14 @@ public static partial class PageUrls
 
     [NoIndex]
     public const string NotFound = "/not-found";
+
+    /// <summary>
+    /// /llms-full.txt as a page (bitfabric-internal/specs/home-page.md, "The AI evaluation", 2026-11-29): every page as the
+    /// visitor's AI reads it, laid out for the visitor, and for an AI that reads web pages but not a text file. Out of
+    /// search, since each page it holds is indexed at its own address.
+    /// </summary>
+    [NoIndex]
+    public const string LlmsFull = "/llms-full";
 
     [Description("Legal terms, conditions and end-user license agreement.")]
     public const string Terms = "/terms";

@@ -1,7 +1,7 @@
 namespace Bit.Fabric.Shared.Features.Diagnostic;
 
 /// <summary>
-/// What kind of dependency a health check watches, so a monitor reading /healthz can group a check whose name it
+/// What kind of dependency a health check watches, so a monitor reading /bitfabric/v1/health can group a check whose name it
 /// doesn't know and draw a fitting icon for it (See <see cref="HealthReportEntryDto.Category"/>).
 /// The category travels as one of the registration's tags, as ASP.NET Core's HealthCheckRegistration has no other
 /// metadata: every check the template registers carries exactly one, and a check of your own takes one the same way,

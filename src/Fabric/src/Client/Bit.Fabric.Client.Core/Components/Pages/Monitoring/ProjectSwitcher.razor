@@ -39,7 +39,17 @@
                                 </span>
                                 <span class="switcher-text">
                                     <span class="switcher-project">@project.Name</span>
-                                    <span class="switcher-environments">@EnvironmentsOf(project)</span>
+                                    @* Each environment as its pill shows it on the project's page: its health, and whether bit Fabric is connected to it. *@
+                                    <span class="switcher-environments">
+                                        @if (project.Monitorings.Count is 0)
+                                        {
+                                            @Localizer[nameof(AppStrings.MonitoringNoEnvironmentYet)]
+                                        }
+                                        @foreach (var environment in project.Monitorings)
+                                        {
+                                            <span @key="environment.Id" class="switcher-environment"><ProjectEnvironmentLabel Environment="environment" /></span>
+                                        }
+                                    </span>
                                 </span>
                             </BitButton>
                         </li>

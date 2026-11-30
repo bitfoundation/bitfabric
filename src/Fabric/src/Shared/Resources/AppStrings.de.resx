@@ -688,9 +688,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="SignIn" xml:space="preserve">
     <value>Anmelden</value>
   </data>
-  <data name="SignInByModal" xml:space="preserve">
-    <value>Anmelden (Popup)</value>
-  </data>
   <data name="Confirm" xml:space="preserve">
     <value>Bestätigen</value>
   </data>
@@ -1627,12 +1624,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <data name="OAuthScopeDevMcpShortDescription" xml:space="preserve">
     <value>Diagnoseinformationen dieser Bereitstellung lesen.</value>
   </data>
-    <data name="OAuthScopeMonitoringDescription" xml:space="preserve">
-    <value>Diese Bereitstellung überwachen: ihren ausführlichen Zustandsbericht lesen, ohne die Fehlerdetails von allem, was gerade ausfällt.</value>
-  </data>
-    <data name="OAuthScopeMonitoringShortDescription" xml:space="preserve">
-    <value>Diese App überwachen.</value>
-  </data>
     <data name="OAuthClients" xml:space="preserve">
     <value>Anwendungen</value>
   </data>
@@ -2126,10 +2117,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Ein Mac mit Xcode, in deinem Netzwerk oder in der Cloud, für die iPhone-App.</value>
   </data>
     <data name="NewProjectNeedAgent" xml:space="preserve">
-    <value>Um anschließend mit KI zu entwickeln: einen eigenen KI-Agenten, zum Beispiel Claude Pro für etwa 20 $ pro Monat.</value>
-  </data>
-    <data name="NewProjectPrivacy" xml:space="preserve">
-    <value>Kein Konto erforderlich, und bitfabric.co speichert nichts: weder den Namen deines Projekts noch deine Auswahl, deinen Code, deine Daten oder deine Eingaben.</value>
+    <value>Um anschließend mit KI zu entwickeln: einen eigenen KI-Agenten, zum Beispiel Claude Code oder GitHub Copilot.</value>
   </data>
     <data name="NewProjectMailSubject" xml:space="preserve">
     <value>{0} mit bit Fabric erstellen</value>
@@ -2165,7 +2153,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Ein Linux-Computer mit {0} GB Arbeitsspeicher und {1} GB freiem Speicherplatz.</value>
   </data>
     <data name="NewProjectPlanSdk" xml:space="preserve">
-    <value>Installiert die bit-CLI und die kostenlosen Entwicklertools, mit denen deine App erstellt wird (Microsoft .NET), nur für deinen Benutzer.</value>
+    <value>Installiert die bit-CLI und die kostenlosen Entwicklertools von Microsoft, mit denen deine App erstellt wird, nur für deinen Benutzer.</value>
   </data>
     <data name="NewProjectPlanTools" xml:space="preserve">
     <value>Installiert Node.js, Git und VS Code mit Claude Code – jeweils nur, wenn es noch fehlt.</value>
@@ -2256,12 +2244,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   </data>
     <data name="NewProjectFaqEnglishLettersAnswer" xml:space="preserve">
     <value>Der Name wird Teil deines Codes, wo englische Buchstaben und Zahlen überall funktionieren. Der in der App, den Stores und dem Browser-Tab angezeigte Name kann in jeder Sprache sein.</value>
-  </data>
-    <data name="NewProjectFaqKeepName" xml:space="preserve">
-    <value>Speichert ihr den Namen?</value>
-  </data>
-    <data name="NewProjectFaqKeepNameAnswer" xml:space="preserve">
-    <value>Nein. bitfabric.co speichert nichts über dein Projekt: weder seinen Namen noch deine Auswahl, deinen Code, deine Daten oder deine Eingaben.</value>
   </data>
     <data name="NewProjectHelpGoalTitle" xml:space="preserve">
     <value>Echtes Produkt oder schneller Test?</value>
@@ -2421,12 +2403,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   </data>
     <data name="NewProjectFaqErrorsAccountAnswer" xml:space="preserve">
     <value>Ja, auf deinen eigenen Namen: Sentry unter sentry.io oder ein Azure-Konto für Application Insights. Dein Projekt ist dafür vorbereitet, und deine KI führt dich durch das Einfügen des Schlüssels.</value>
-  </data>
-    <data name="NewProjectFaqErrorsSeen" xml:space="preserve">
-    <value>Kann bit Fabric meine Fehler sehen?</value>
-  </data>
-    <data name="NewProjectFaqErrorsSeenAnswer" xml:space="preserve">
-    <value>Nein. Sie bleiben auf deinem Server oder gehen an dein eigenes Konto bei Sentry oder Microsoft. bit Fabric sieht nur den Zustand deiner App: ob sie und ihre einzelnen Bestandteile verfügbar sind.</value>
   </data>
     <data name="NewProjectFaqErrorsLater" xml:space="preserve">
     <value>Kann ich das später ändern?</value>
@@ -2599,14 +2575,11 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <data name="NewProjectFaqAccount" xml:space="preserve">
     <value>Benötige ich ein Konto?</value>
   </data>
-    <data name="NewProjectFaqAccountAnswer" xml:space="preserve">
-    <value>Nein. Du erstellst später nur dann eines, wenn du möchtest, dass wir deine laufende App überwachen und dich benachrichtigen, wenn etwas kaputtgeht.</value>
-  </data>
     <data name="NewProjectFaqCost" xml:space="preserve">
     <value>Was kostet das?</value>
   </data>
     <data name="NewProjectFaqCostAnswer" xml:space="preserve">
-    <value>Das Erstellen deines Projekts ist kostenlos. Entwicklung und Betrieb kosten jedoch etwas: ein KI-Agent wie Claude Pro (etwa 20 $ pro Monat), ein Server nach der Veröffentlichung (etwa 5 € pro Monat) und die App-Stores, wenn du dort veröffentlichst (Apple 99 $ pro Jahr, Google einmalig 25 $).</value>
+    <value>Das Erstellen deines Projekts ist kostenlos. Entwicklung und Betrieb kosten jedoch etwas: der Plan deines KI-Agenten, ein Server nach der Veröffentlichung (etwa {0} pro Monat) und die App-Stores, wenn du dort veröffentlichst (Apple 99 $ pro Jahr, Google einmalig 25 $).</value>
   </data>
     <data name="NewProjectFaqReady" xml:space="preserve">
     <value>Ist es für echte Kunden bereit?</value>
@@ -2614,23 +2587,17 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <data name="NewProjectFaqReadyAnswer" xml:space="preserve">
     <value>Ja. Anmeldung mit Passkeys und Zwei-Faktor-Authentifizierung, Rollen und Berechtigungen, die Trennung der Daten jedes Unternehmens auf dem Server sowie automatische Tests und Prüfungen sind von der ersten Minute an vorhanden.</value>
   </data>
-    <data name="NewProjectFaqWhatWeSee" xml:space="preserve">
-    <value>Was sehen Sie von meinem Projekt?</value>
-  </data>
-    <data name="NewProjectFaqWhatWeSeeAnswer" xml:space="preserve">
-    <value>Seinen Namen und die Entscheidungen, die Sie hier treffen, damit wir helfen können, wenn etwas schiefgeht. Niemals Ihren Code, Ihre Daten oder Ihre Prompts.</value>
-  </data>
     <data name="NewProjectFaqDisappears" xml:space="preserve">
     <value>Was passiert, wenn bit Fabric verschwindet?</value>
   </data>
     <data name="NewProjectFaqDisappearsAnswer" xml:space="preserve">
-    <value>Ihre App funktioniert weiter. Ihr Code liegt in Ihrem Repository und Ihre Daten auf Ihrem Server; nichts davon läuft auf unseren Servern.</value>
+    <value>Ihre App funktioniert weiter. Ihr Code liegt in Ihrem Repository und Ihre Daten auf Ihrem Server; nichts davon läuft auf unseren Servern. Und wenn wir 90 Tage am Stück keine Lizenzen ausstellen und die Lizenzierung von bit Fabric nicht an ein anderes Unternehmen übergeben haben, darf jedes Projekt ohne Lizenz weiterentwickelt werden, und sein Lizenzschlüssel schränkt es nicht mehr ein.</value>
   </data>
     <data name="NewProjectFaqComputer" xml:space="preserve">
     <value>Welchen Computer brauche ich?</value>
   </data>
     <data name="NewProjectFaqComputerAnswer" xml:space="preserve">
-    <value>Windows 10 oder 11, einen Mac oder Linux, mit mindestens 8 GB Arbeitsspeicher (16 GB für Android) und etwa 20 GB freiem Speicher.</value>
+    <value>Windows 10 oder 11, einen Mac oder Linux, mit mindestens 8 GB Arbeitsspeicher (16 GB für Android) und {0} GB freiem Speicher, mehr für jede native App, die Sie einrichten.</value>
   </data>
     <data name="NewProjectFaqOnPhone" xml:space="preserve">
     <value>Kann ich das auf meinem Smartphone machen?</value>
@@ -2870,7 +2837,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Bleibt in Ihrem Besitz</value>
   </data>
     <data name="NewProjectFilmYoursText" xml:space="preserve">
-    <value>Der Code gehört Ihnen, ebenso wie der Server, auf dem er ausgeführt wird. Keine Abhängigkeit von einem Anbieter.</value>
+    <value>Keine Abhängigkeit von einem Anbieter: Hosten Sie Ihre App auf einem Server Ihrer Wahl, und die Skills Ihres eigenen Projekts stellen sie dort sicher bereit.</value>
   </data>
     <data name="NewProjectFilmPrompt" xml:space="preserve">
     <value>Erstelle mir die Kassenseite</value>
@@ -2997,9 +2964,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   </data>
     <data name="AppHomeSeeItForYourself" xml:space="preserve">
     <value>Überzeugen Sie sich selbst</value>
-  </data>
-    <data name="AppHomeSeeItOnGitHub" xml:space="preserve">
-    <value>Auf GitHub ansehen</value>
   </data>
     <data name="AppHomeSeeTheLandingPages" xml:space="preserve">
     <value>Landingpages ansehen</value>
@@ -3853,9 +3817,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <data name="AppHomeOneTapAndTheCodeIsInNothingToCopy" xml:space="preserve">
     <value>Ein Tippen, und der Code ist eingegeben. Nichts muss kopiert werden.</value>
   </data>
-    <data name="AppHomeOnlyItsHealthNeverYourData" xml:space="preserve">
-    <value>Nur der Zustand, niemals deine Daten</value>
-  </data>
     <data name="AppHomeOnlyThisApp" xml:space="preserve">
     <value>Nur diese App</value>
   </data>
@@ -4484,7 +4445,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Ein Code per SMS, E-Mail oder Authentifizierungs-App. Der SMS-Code wird automatisch ausgefüllt.</value>
   </data>
     <data name="AppHomeAFastWebsiteSearchEnginesLove" xml:space="preserve">
-    <value>Eine schnelle Website, die Suchmaschinen lieben</value>
+    <value>Eine schnelle Website, die Suchmaschinen und KI-Assistenten wie ChatGPT lieben</value>
   </data>
     <data name="AppHomeALinkOpensInTheAppWhenItIsInstalled" xml:space="preserve">
     <value>Ein Link öffnet die App, wenn sie installiert ist, und andernfalls den Browser.</value>
@@ -4502,7 +4463,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Eine Statusseite</value>
   </data>
     <data name="AppHomeAIDLC" xml:space="preserve">
-    <value>AI-DLC</value>
+    <value>KI als Ihr Entwickler</value>
   </data>
     <data name="AppHomeAccessibilityScanner" xml:space="preserve">
     <value>Barrierefreiheitsscanner</value>
@@ -4880,7 +4841,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Das ist nur zum Ausprobieren während der Entwicklung: Du erhältst den Release-Build jeder App auf jedem Computer, den du verwendest, da die Pipeline deines Projekts diese Builds erstellt.</value>
   </data>
     <data name="AppHomeTheAIWorksLikeATeamOfExperienced2" xml:space="preserve">
-    <value>Die KI arbeitet wie ein Team erfahrener Entwickler, mit automatisierten UI-Tests hinter jeder Änderung.</value>
+    <value>Damit Sie ohne technisches Wissen hochwertige Ergebnisse bekommen: Die KI arbeitet wie ein Team erfahrener Entwickler, mit automatisierten UI-Tests hinter jeder Änderung.</value>
   </data>
     <data name="AppHomeTheWorkbenchShowsYourPagesOnSample" xml:space="preserve">
     <value>Die Workbench zeigt deine Seiten mit Beispieldaten, bevor sie erstellt werden.</value>
@@ -4977,9 +4938,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   </data>
     <data name="AppHomeBitFabricItselfIsBuiltWithBitFabric" xml:space="preserve">
     <value>bit Fabric selbst wurde mit bit Fabric entwickelt. Du bist gerade auf der Website, und bit Fabric ist auch für Android, iOS, Windows und macOS verfügbar.</value>
-  </data>
-    <data name="AppHomeBitFabricKeepsAnEyeOnYourLiveAppAnd" xml:space="preserve">
-    <value>bit Fabric überwacht deine Live-App und informiert dich, bevor es deine Benutzer tun. Es liest nur ihren Zustand und das, was jeder Besucher sieht – niemals deine Daten.</value>
   </data>
     <data name="AppHomeBitFabricNeverSeesYourCodeDataOr" xml:space="preserve">
     <value>bit Fabric sieht niemals deinen Code, deine Daten oder deine Prompts.</value>
@@ -5198,10 +5156,10 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Sicherer Zugriff auf Ihre Dashboards</value>
     </data>
     <data name="AppHomeAiDlcTitle" xml:space="preserve">
-    <value>Wie Ihre KI ein Feature baut</value>
+    <value>KI als Ihr Entwickler</value>
   </data>
     <data name="AppHomeAiDlcIntro" xml:space="preserve">
-    <value>So wie ein Team erfahrener Entwickler: Die KI fragt, bevor sie baut, holt zuerst Ihr Feedback zum Design ein und testet und prüft dann ihre eigene Arbeit.</value>
+    <value>Damit auch, wer nicht technisch ist, hochwertige Ergebnisse bekommt. Ihre KI baut jede Funktion so, wie es ein Team erfahrener Entwickler täte: Sie fragt, bevor sie baut, holt zuerst Ihr Feedback zum Design ein und testet und prüft dann ihre eigene Arbeit.</value>
   </data>
     <data name="AppHomeAiDlcPicture" xml:space="preserve">
     <value>Wie Ihre KI ein Feature baut, Schritt für Schritt</value>
@@ -5639,7 +5597,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Starten Sie Ihre App mit bit Fabric</value>
   </data>
     <data name="NewProjectPageDescription" xml:space="preserve">
-    <value>Wählen Sie, was Ihre App braucht, und kopieren Sie eine Zeile: Ein Projekt mit vollem Funktionsumfang landet auf Ihrem Computer, bereit für Ihre KI. bit Fabric speichert nichts von Ihrer Auswahl.</value>
+    <value>Wählen Sie, was Ihre App braucht, und kopieren Sie eine Zeile: Ein Projekt mit vollem Funktionsumfang landet auf Ihrem Computer, bereit für Ihre KI. bit Fabric sieht niemals seinen Code, seine Daten, seine Nutzer oder seine Prompts.</value>
   </data>
     <data name="AppSharePreviewImageAlt" xml:space="preserve">
     <value>bit Fabric: Mit KI entwickeln. Alles besitzen. Datenschutz zuerst, voll ausgestattet, ganz in Ihrem Besitz, kostenoptimiert und plattformübergreifend: Android, iOS, Windows, macOS und Web.</value>
@@ -5672,7 +5630,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Eine funktionierende App</value>
   </data>
   <data name="AppHomeCompareEmptyOnDayOne" xml:space="preserve">
-    <value>Noch nichts: Ihre KI verbraucht Tokens und Tage, um zu bauen und zu testen, was jede App braucht</value>
+    <value>Noch nichts: Ihre KI verbraucht Tokens, um zu bauen und zu testen, was jede App braucht</value>
   </data>
   <data name="AppHomeCompareFabricOnDayOne" xml:space="preserve">
     <value>Eine voll ausgestattete App für Web, Android, iOS, Windows und macOS</value>
@@ -5869,9 +5827,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="MonitoringAddYourFirstApp" xml:space="preserve">
     <value>Füge deine erste App hinzu</value>
   </data>
-  <data name="MonitoringAddYourFirstAppHelp" xml:space="preserve">
-    <value>Gib die Adresse ein und gib bit Fabric auf der eigenen Anmeldeseite deiner App frei. bit Fabric liest nur ihren Zustandsbericht.</value>
-  </data>
   <data name="MonitoringAllProjectsFine" xml:space="preserve">
     <value>Alle {0} Projekte sind in Ordnung.</value>
   </data>
@@ -5961,9 +5916,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   </data>
   <data name="MonitoringContinueToApproval" xml:space="preserve">
     <value>Weiter zur Freigabe in deiner App</value>
-  </data>
-  <data name="MonitoringApprovalHelp" xml:space="preserve">
-    <value>Deine App bittet dich, dich mit Zwei-Faktor-Authentifizierung anzumelden und das Lesen ihres Zustands freizugeben. bit Fabric liest nichts anderes.</value>
   </data>
   <data name="MonitoringNoAppAnswered" xml:space="preserve">
     <value>Dort hat keine App von bit Fabric geantwortet</value>
@@ -6227,7 +6179,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Erneut öffnen</value>
   </data>
   <data name="MonitoringNotABitApp" xml:space="preserve">
-    <value>{0} gibt nicht an, eine mit der Vorlage von bit platform erstellte App zu sein: Eine solche App nennt unter /.well-known/bit-app.json, wo ihr Server ist.</value>
+    <value>{0} gibt nicht an, eine mit der Vorlage von bit platform erstellte App zu sein: Eine solche App nennt unter /.well-known/bit-app/v1.json, wo ihr Server ist.</value>
   </data>
   <data name="MonitoringPartsCount" xml:space="preserve">
     <value>{0} Teile</value>
@@ -7421,7 +7373,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Richte dein Projekt mit bit Fabric ein</value>
   </data>
     <data name="SetupProjectPageDescription" xml:space="preserve">
-    <value>Das Projekt deines Teams oder dein eigenes auf einem anderen Computer: Füge die Adresse seines Repositorys ein und kopiere eine Zeile, die es klont und startklar macht. bit Fabric speichert nichts, was du eingibst.</value>
+    <value>Das Projekt deines Teams oder dein eigenes auf einem anderen Computer: Füge die Adresse seines Repositorys ein und kopiere eine Zeile, die es klont und startklar macht. bit Fabric sieht niemals die Adresse, die du eingibst.</value>
   </data>
     <data name="SetupProjectLede" xml:space="preserve">
     <value>Für dein Team, für deinen anderen Computer oder für eine App, die du auf später verschoben hast: Eine Zeile macht dein Projekt, seine Tools und seine Apps hier startklar, so wie auf dem Computer, auf dem es erstellt wurde.</value>
@@ -7460,7 +7412,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Füge oben die Adresse deines Repositorys ein, dann erscheint hier die Zeile für diesen Computer.</value>
   </data>
     <data name="SetupProjectPrivacy" xml:space="preserve">
-    <value>Kein Konto erforderlich, und bitfabric.co speichert nichts: weder die Adresse deines Repositorys noch deine Auswahl oder deinen Code.</value>
+    <value>Kein Konto erforderlich. Die Adresse deines Repositorys landet nur in der Zeile, die du kopierst, und bit Fabric sieht niemals den Code deines Projekts, seine Daten, seine Nutzer oder seine Prompts.</value>
   </data>
     <data name="SetupProjectPlanClone" xml:space="preserve">
     <value>Installiert Git, falls es fehlt, und kopiert {0} in einen eigenen Ordner auf diesem Computer. Bei einem privaten Repository auf GitHub öffnet sich dein Browser einmal, damit du dich anmelden kannst.</value>
@@ -7502,7 +7454,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Prüf es selbst: {0} zeigt den Build, seine Signatur und seine Attestation, mit der Zeile, die ihn über die GitHub CLI prüft:</value>
   </data>
     <data name="AppHomeHeroLead" xml:space="preserve">
-    <value>Ihre KI baut Ihre App auf Ihrem Computer, von Anfang an voll ausgestattet für Web, Android, iOS, Windows und macOS. Repository, Datenbank und Server gehören Ihnen ab der ersten Zeile – es gibt nichts zu exportieren und nichts zu verlieren, falls es uns nicht mehr gibt.</value>
+    <value>Ihre KI baut Ihre App auf Ihrem Computer, von Anfang an voll ausgestattet für Web, Android, iOS, Windows und macOS. Code, Datenbank und Server gehören Ihnen vom ersten Tag an – es gibt nichts zu exportieren und nichts zu verlieren, falls es uns nicht mehr gibt.</value>
   </data>
     <data name="AppHomeSeeDayOne" xml:space="preserve">
     <value>Sehen Sie, wie komplett Tag eins ist</value>
@@ -7511,7 +7463,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Eine echte App, gebaut vom selben Ausgangspunkt wie Ihre: So komplett kann Ihr Projekt am ersten Tag sein</value>
   </data>
     <data name="AppHomeStartingIsFree" xml:space="preserve">
-    <value>Der Start ist kostenlos · Kein Konto nötig · Ein paar Fragen beantworten, dann eine Zeile einfügen</value>
+    <value>Der Start ist kostenlos · Keine Registrierung nötig · Wählen Sie, was Ihre App braucht, und legen Sie los</value>
   </data>
     <data name="AppHomeNumbersLabel" xml:space="preserve">
     <value>bit platform auf GitHub</value>
@@ -7520,10 +7472,10 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Nichts zu exportieren, denn nichts von Ihnen liegt bei uns</value>
   </data>
     <data name="AppHomeOwnIntro" xml:space="preserve">
-    <value>Code zu exportieren ist heute fast überall einfach. Zurück bleiben das Backend, die Secrets, das Hosting und Ihre Benutzer. Hier liegen sie alle von Anfang an in Ihren eigenen Konten.</value>
+    <value>Code zu exportieren ist heute fast überall einfach. Zurück bleiben der Server, die Daten, das Hosting und Ihre Benutzer. Hier liegen sie alle von Anfang an in Ihren eigenen Konten.</value>
   </data>
     <data name="AppHomeOwnCodeText" xml:space="preserve">
-    <value>In einem Repository in Ihrem eigenen Konto.</value>
+    <value>In einem GitHub-Repository in Ihrem eigenen Konto.</value>
   </data>
     <data name="AppHomeOwnUsersText" xml:space="preserve">
     <value>In Ihrer Datenbank, auf Ihrem Server.</value>
@@ -7532,19 +7484,19 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Schlüssel und Zertifikate</value>
   </data>
     <data name="AppHomeOwnKeysText" xml:space="preserve">
-    <value>Auf Ihrem Computer erzeugt und in den Secrets Ihres Repositorys aufbewahrt.</value>
+    <value>Auf Ihrem Computer erzeugt und in den Secrets Ihres GitHub-Repositorys aufbewahrt.</value>
   </data>
     <data name="AppHomeOwnAI" xml:space="preserve">
     <value>Ihre KI</value>
   </data>
     <data name="AppHomeOwnAIText" xml:space="preserve">
-    <value>Der Agent und der Tarif, die Sie schon nutzen, ohne Credits von uns.</value>
+    <value>Der Agent und der Tarif, die Sie schon nutzen, ohne unberechenbare Credits von uns.</value>
   </data>
     <data name="AppHomeOwnLine" xml:space="preserve">
     <value>Es gibt keinen Export-Button, weil es bei uns nichts zu exportieren gibt.</value>
   </data>
     <data name="AppHomeDayOneTitle" xml:space="preserve">
-    <value>Voll ausgestattet ab dem ersten Tag, und jede Zeile gehört Ihnen</value>
+    <value>Voll ausgestattet ab dem ersten Tag. Hosten Sie es, wo Sie wollen</value>
   </data>
     <data name="AppHomeDayOneIntro" xml:space="preserve">
     <value>Sie starten nicht mit einem leeren Projekt. Was jede App braucht, ist vor Ihrem ersten Prompt gebaut und getestet, in Ihrem Repository, wo Ihre KI alles lesen und ändern kann.</value>
@@ -7574,7 +7526,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Alles sehen, womit ein Projekt startet</value>
   </data>
     <data name="AppHomeCostMinimum" xml:space="preserve">
-    <value>Das ist diese Website mit allen optionalen Posten. Ihr eigenes Minimum sind der Server für €4 und eine Domain, dazu kommt Ihr KI-Tarif – ohne Credits von uns.</value>
+    <value>Das ist diese Website mit allen optionalen Posten. Ihr eigenes Minimum sind der Server für etwa {0} im Monat und eine Domain, dazu kommt Ihr KI-Tarif – ohne Credits von uns.</value>
   </data>
     <data name="AppHomeIfWeStopTitle" xml:space="preserve">
     <value>Wenn bit Fabric aufhört, merkt Ihre App nichts davon</value>
@@ -7630,12 +7582,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <data name="AppHomeHowBuildText" xml:space="preserve">
     <value>Sie fragt, was sie wissen muss, plant, zeigt Ihnen das Design auf jedem Gerät in der Workbench, dann baut, testet und prüft sie ihre Arbeit, bevor sie sagt, dass sie fertig ist.</value>
   </data>
-    <data name="AppHomeHowDeploy" xml:space="preserve">
-    <value>Auf Ihren eigenen Server ausrollen</value>
-  </data>
-    <data name="AppHomeHowDeployText" xml:space="preserve">
-    <value>Jeder Linux-Server. bit Fabric überwacht dann seinen Zustand und was jeder Besucher sehen kann, nie seine Daten.</value>
-  </data>
     <data name="AppHomeHowSigned" xml:space="preserve">
     <value>Das Werkzeug, das die Zeile installiert, ist Open Source, wird von GitHub Actions gebaut, signiert und attestiert – Sie können prüfen, dass Sie genau das ausführen, was veröffentlicht wurde.</value>
   </data>
@@ -7647,9 +7593,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   </data>
     <data name="AppHomeQuestionDeveloper" xml:space="preserve">
     <value>Muss ich Entwickler sein?</value>
-  </data>
-    <data name="AppHomeAnswerDeveloper" xml:space="preserve">
-    <value>Nein. Sie sollten eine Zeile einfügen können. Ihre KI fragt, plant, baut, führt die Tests aus und prüft ihre Arbeit, bevor sie sagt, dass sie fertig ist, und die Tests fangen die meisten ihrer Fehler ab, bevor sie Sie erreichen.</value>
   </data>
     <data name="AppHomeQuestionBuiltOn" xml:space="preserve">
     <value>Worauf basiert es?</value>

@@ -688,9 +688,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   <data name="SignIn" xml:space="preserve">
     <value>Se connecter</value>
   </data>
-  <data name="SignInByModal" xml:space="preserve">
-    <value>Se connecter (Pop-up)</value>
-  </data>
   <data name="Confirm" xml:space="preserve">
     <value>Confirmer</value>
   </data>
@@ -1627,12 +1624,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <data name="OAuthScopeDevMcpShortDescription" xml:space="preserve">
     <value>Lire les informations de diagnostic de ce déploiement.</value>
   </data>
-    <data name="OAuthScopeMonitoringDescription" xml:space="preserve">
-    <value>Surveiller ce déploiement : lire son rapport de santé détaillé, sans les détails d'erreur de ce qui est en échec.</value>
-  </data>
-    <data name="OAuthScopeMonitoringShortDescription" xml:space="preserve">
-    <value>Surveiller cette application.</value>
-  </data>
     <data name="OAuthClients" xml:space="preserve">
     <value>Applications</value>
   </data>
@@ -2126,10 +2117,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Un Mac avec Xcode, sur votre réseau ou dans le cloud, pour l'application iPhone.</value>
   </data>
     <data name="NewProjectNeedAgent" xml:space="preserve">
-    <value>Pour développer ensuite avec l’IA : votre propre agent IA, comme Claude Pro à environ 20 $ par mois.</value>
-  </data>
-    <data name="NewProjectPrivacy" xml:space="preserve">
-    <value>Aucun compte nécessaire, et bitfabric.co ne conserve rien : ni le nom de votre projet, ni vos choix, ni votre code, vos données ou vos prompts.</value>
+    <value>Pour développer ensuite avec l’IA : votre propre agent IA, comme Claude Code ou GitHub Copilot.</value>
   </data>
     <data name="NewProjectMailSubject" xml:space="preserve">
     <value>Créer {0} avec bit Fabric</value>
@@ -2165,7 +2153,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Un ordinateur Linux avec {0} Go de mémoire et {1} Go d’espace libre.</value>
   </data>
     <data name="NewProjectPlanSdk" xml:space="preserve">
-    <value>Installe bit CLI et les outils de développement gratuits avec lesquels votre application est conçue (.NET de Microsoft), uniquement pour votre compte utilisateur.</value>
+    <value>Installe bit CLI et les outils de développement gratuits de Microsoft avec lesquels votre application est conçue, uniquement pour votre compte utilisateur.</value>
   </data>
     <data name="NewProjectPlanTools" xml:space="preserve">
     <value>Installe Node.js, Git et VS Code avec Claude Code, uniquement si ces outils sont absents.</value>
@@ -2256,12 +2244,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   </data>
     <data name="NewProjectFaqEnglishLettersAnswer" xml:space="preserve">
     <value>Le nom fait partie de votre code, où seules les lettres anglaises et les chiffres fonctionnent partout. Le nom visible dans l'application, les boutiques et l'onglet du navigateur peut être dans n'importe quelle langue.</value>
-  </data>
-    <data name="NewProjectFaqKeepName" xml:space="preserve">
-    <value>Conservez-vous le nom ?</value>
-  </data>
-    <data name="NewProjectFaqKeepNameAnswer" xml:space="preserve">
-    <value>Non. bitfabric.co ne conserve rien de votre projet : ni son nom, ni vos choix, ni votre code, vos données ou vos prompts.</value>
   </data>
     <data name="NewProjectHelpGoalTitle" xml:space="preserve">
     <value>Un vrai produit ou un simple essai ?</value>
@@ -2421,12 +2403,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   </data>
     <data name="NewProjectFaqErrorsAccountAnswer" xml:space="preserve">
     <value>Oui, à votre nom : un compte Sentry sur sentry.io, ou un compte Azure pour Application Insights. Votre projet est prêt à l’utiliser et votre IA vous guide pour coller sa clé.</value>
-  </data>
-    <data name="NewProjectFaqErrorsSeen" xml:space="preserve">
-    <value>bit Fabric voit-il mes erreurs ?</value>
-  </data>
-    <data name="NewProjectFaqErrorsSeenAnswer" xml:space="preserve">
-    <value>Non. Elles restent sur votre serveur ou sont envoyées à votre propre compte Sentry ou Microsoft. bit Fabric voit seulement l’état de santé de votre application : si elle fonctionne, ainsi que chacune de ses parties.</value>
   </data>
     <data name="NewProjectFaqErrorsLater" xml:space="preserve">
     <value>Puis-je changer ce choix plus tard ?</value>
@@ -2599,14 +2575,11 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <data name="NewProjectFaqAccount" xml:space="preserve">
     <value>Dois-je créer un compte ?</value>
   </data>
-    <data name="NewProjectFaqAccountAnswer" xml:space="preserve">
-    <value>Non. Vous n'en créez un plus tard que si vous voulez que nous surveillions votre application en ligne et vous prévenions en cas de problème.</value>
-  </data>
     <data name="NewProjectFaqCost" xml:space="preserve">
     <value>Combien cela coûte-t-il ?</value>
   </data>
     <data name="NewProjectFaqCostAnswer" xml:space="preserve">
-    <value>Créer votre projet ne coûte rien. Le construire et l'exécuter a un coût : un agent IA comme Claude Pro (environ 20 $ par mois), un serveur une fois la publication effectuée (environ 5 € par mois) et les boutiques d'applications si vous y publiez votre application (Apple : 99 $ par an, Google : 25 $ une seule fois).</value>
+    <value>Créer votre projet ne coûte rien. Le construire et l'exécuter a un coût : l'abonnement de votre agent IA, un serveur une fois la publication effectuée (environ {0} par mois) et les boutiques d'applications si vous y publiez votre application (Apple : 99 $ par an, Google : 25 $ une seule fois).</value>
   </data>
     <data name="NewProjectFaqReady" xml:space="preserve">
     <value>Est-il prêt pour de vrais clients ?</value>
@@ -2614,23 +2587,17 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <data name="NewProjectFaqReadyAnswer" xml:space="preserve">
     <value>Oui. La connexion avec des clés d'accès et une vérification en deux étapes, les rôles et les autorisations, la séparation des données de chaque entreprise sur le serveur, ainsi que les tests et vérifications automatiques sont présents dès la première minute.</value>
   </data>
-    <data name="NewProjectFaqWhatWeSee" xml:space="preserve">
-    <value>Que voyez-vous de mon projet ?</value>
-  </data>
-    <data name="NewProjectFaqWhatWeSeeAnswer" xml:space="preserve">
-    <value>Son nom et les choix que vous faites ici, afin que nous puissions vous aider en cas de problème. Jamais votre code, vos données ou vos prompts.</value>
-  </data>
     <data name="NewProjectFaqDisappears" xml:space="preserve">
     <value>Que se passe-t-il si bit Fabric disparaît ?</value>
   </data>
     <data name="NewProjectFaqDisappearsAnswer" xml:space="preserve">
-    <value>Votre application continue de fonctionner. Son code se trouve dans votre dépôt et ses données sur votre serveur ; rien ne s'exécute sur les nôtres.</value>
+    <value>Votre application continue de fonctionner. Son code se trouve dans votre dépôt et ses données sur votre serveur ; rien ne s'exécute sur les nôtres. Et si, pendant 90 jours d'affilée, nous n'émettons aucune licence et n'avons pas confié l'octroi des licences de bit Fabric à une autre entreprise, chaque projet peut continuer d'être développé sans licence, et sa clé de licence ne le limite plus.</value>
   </data>
     <data name="NewProjectFaqComputer" xml:space="preserve">
     <value>De quel ordinateur ai-je besoin ?</value>
   </data>
     <data name="NewProjectFaqComputerAnswer" xml:space="preserve">
-    <value>D'un ordinateur sous Windows 10 ou 11, d'un Mac ou de Linux, avec au moins 8 Go de mémoire (16 Go pour Android) et environ 20 Go d'espace libre.</value>
+    <value>D'un ordinateur sous Windows 10 ou 11, d'un Mac ou de Linux, avec au moins 8 Go de mémoire (16 Go pour Android) et {0} Go d'espace libre, davantage pour chaque application native que vous installez.</value>
   </data>
     <data name="NewProjectFaqOnPhone" xml:space="preserve">
     <value>Puis-je faire cela sur mon téléphone ?</value>
@@ -2870,7 +2837,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>À vous de la garder</value>
   </data>
     <data name="NewProjectFilmYoursText" xml:space="preserve">
-    <value>Le code vous appartient, tout comme le serveur sur lequel il fonctionnera. Aucune dépendance.</value>
+    <value>Aucune dépendance à un fournisseur : hébergez votre app sur le serveur de votre choix, et les skills de votre propre projet l'y déploient en toute sécurité.</value>
   </data>
     <data name="NewProjectFilmPrompt" xml:space="preserve">
     <value>Crée-moi la page de paiement</value>
@@ -2997,9 +2964,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   </data>
     <data name="AppHomeSeeItForYourself" xml:space="preserve">
     <value>Voyez par vous-même</value>
-  </data>
-    <data name="AppHomeSeeItOnGitHub" xml:space="preserve">
-    <value>Voir sur GitHub</value>
   </data>
     <data name="AppHomeSeeTheLandingPages" xml:space="preserve">
     <value>Voir les pages d'accueil</value>
@@ -3853,9 +3817,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <data name="AppHomeOneTapAndTheCodeIsInNothingToCopy" xml:space="preserve">
     <value>Un appui, et le code est saisi. Rien à copier.</value>
   </data>
-    <data name="AppHomeOnlyItsHealthNeverYourData" xml:space="preserve">
-    <value>Uniquement son état de santé, jamais vos données</value>
-  </data>
     <data name="AppHomeOnlyThisApp" xml:space="preserve">
     <value>Uniquement cette application</value>
   </data>
@@ -4484,7 +4445,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Un code par SMS, e-mail ou application d’authentification. Le code SMS se saisit automatiquement.</value>
   </data>
     <data name="AppHomeAFastWebsiteSearchEnginesLove" xml:space="preserve">
-    <value>Un site web rapide que les moteurs de recherche adorent</value>
+    <value>Un site web rapide que les moteurs de recherche et les assistants IA comme ChatGPT adorent</value>
   </data>
     <data name="AppHomeALinkOpensInTheAppWhenItIsInstalled" xml:space="preserve">
     <value>Un lien s’ouvre dans l’application lorsqu’elle est installée, et dans le navigateur sinon.</value>
@@ -4502,7 +4463,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Une page d’état</value>
   </data>
     <data name="AppHomeAIDLC" xml:space="preserve">
-    <value>AI-DLC</value>
+    <value>L'IA, votre développeur</value>
   </data>
     <data name="AppHomeAccessibilityScanner" xml:space="preserve">
     <value>Analyseur d’accessibilité</value>
@@ -4880,7 +4841,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Cela sert uniquement à les essayer pendant la création : vous obtenez la version prête à publier de chaque app, quel que soit l’ordinateur utilisé, car le pipeline de votre projet les génère.</value>
   </data>
     <data name="AppHomeTheAIWorksLikeATeamOfExperienced2" xml:space="preserve">
-    <value>L’IA travaille comme une équipe de développeurs expérimentés, avec des tests automatisés de l’interface derrière chaque modification.</value>
+    <value>Conçu pour obtenir un travail de qualité sans être technique : l'IA travaille comme une équipe de développeurs expérimentés, avec des tests d'interface automatisés derrière chaque changement.</value>
   </data>
     <data name="AppHomeTheWorkbenchShowsYourPagesOnSample" xml:space="preserve">
     <value>Workbench affiche vos pages avec des données d’exemple avant leur création.</value>
@@ -4977,9 +4938,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   </data>
     <data name="AppHomeBitFabricItselfIsBuiltWithBitFabric" xml:space="preserve">
     <value>bit Fabric est lui-même créé avec bit Fabric. Vous êtes sur son site, et il est également disponible sur Android, iOS, Windows et macOS.</value>
-  </data>
-    <data name="AppHomeBitFabricKeepsAnEyeOnYourLiveAppAnd" xml:space="preserve">
-    <value>bit Fabric surveille votre app en production et vous prévient avant vos utilisateurs. Il ne lit que son état de santé et ce que voit n’importe quel visiteur, jamais vos données.</value>
   </data>
     <data name="AppHomeBitFabricNeverSeesYourCodeDataOr" xml:space="preserve">
     <value>bit Fabric ne voit jamais votre code, vos données ni vos prompts.</value>
@@ -5198,10 +5156,10 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Accès sécurisé à vos tableaux de bord</value>
     </data>
     <data name="AppHomeAiDlcTitle" xml:space="preserve">
-    <value>Comment votre IA construit une fonctionnalité</value>
+    <value>L'IA, votre développeur</value>
   </data>
     <data name="AppHomeAiDlcIntro" xml:space="preserve">
-    <value>Comme le ferait une équipe de développeurs expérimentés : elle pose ses questions avant de construire, recueille d’abord vos retours sur le design, puis teste et relit son propre travail.</value>
+    <value>Conçu pour que quelqu'un qui n'est pas technique obtienne un travail de qualité. Votre IA construit chaque fonctionnalité comme le ferait une équipe de développeurs expérimentés : elle pose des questions avant de construire, recueille d'abord votre avis sur le design, puis teste et relit son propre travail.</value>
   </data>
     <data name="AppHomeAiDlcPicture" xml:space="preserve">
     <value>Comment votre IA construit une fonctionnalité, étape par étape</value>
@@ -5639,7 +5597,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Lancez votre application avec bit Fabric</value>
   </data>
     <data name="NewProjectPageDescription" xml:space="preserve">
-    <value>Choisissez ce dont votre application a besoin et copiez une ligne : un projet complet arrive sur votre ordinateur, prêt pour que votre IA construise dessus. bit Fabric ne conserve rien de vos choix.</value>
+    <value>Choisissez ce dont votre application a besoin et copiez une ligne : un projet complet arrive sur votre ordinateur, prêt pour que votre IA construise dessus. bit Fabric ne voit jamais son code, ses données, ses utilisateurs ni ses prompts.</value>
   </data>
     <data name="AppSharePreviewImageAlt" xml:space="preserve">
     <value>bit Fabric : Créez avec l'IA. Possédez tout. La confidentialité d'abord, complet, entièrement à vous, coûts optimisés et multiplateforme : Android, iOS, Windows, macOS et web.</value>
@@ -5672,7 +5630,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Une app qui fonctionne</value>
   </data>
   <data name="AppHomeCompareEmptyOnDayOne" xml:space="preserve">
-    <value>Rien encore : votre IA dépense des tokens et des jours à construire et tester ce dont chaque app a besoin</value>
+    <value>Rien encore : votre IA dépense des tokens à construire et tester ce dont chaque app a besoin</value>
   </data>
   <data name="AppHomeCompareFabricOnDayOne" xml:space="preserve">
     <value>Une app complète sur le web, Android, iOS, Windows et macOS</value>
@@ -5869,9 +5827,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   <data name="MonitoringAddYourFirstApp" xml:space="preserve">
     <value>Ajoutez votre première application</value>
   </data>
-  <data name="MonitoringAddYourFirstAppHelp" xml:space="preserve">
-    <value>Saisissez son adresse et approuvez bit Fabric sur la propre page de connexion de votre application. bit Fabric ne lit que son rapport de santé.</value>
-  </data>
   <data name="MonitoringAllProjectsFine" xml:space="preserve">
     <value>Les {0} projets vont bien.</value>
   </data>
@@ -5961,9 +5916,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   </data>
   <data name="MonitoringContinueToApproval" xml:space="preserve">
     <value>Continuer vers l'approbation de votre application</value>
-  </data>
-  <data name="MonitoringApprovalHelp" xml:space="preserve">
-    <value>Votre application vous demande de vous connecter avec la vérification en deux étapes et d'approuver la lecture de son état de santé. bit Fabric ne lit rien d'autre.</value>
   </data>
   <data name="MonitoringNoAppAnswered" xml:space="preserve">
     <value>Aucune application bit Fabric n'a répondu à cette adresse</value>
@@ -6227,7 +6179,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>La rouvrir</value>
   </data>
   <data name="MonitoringNotABitApp" xml:space="preserve">
-    <value>{0} n'indique pas être une application créée avec le modèle de bit platform : une telle application indique où se trouve son serveur dans /.well-known/bit-app.json.</value>
+    <value>{0} n'indique pas être une application créée avec le modèle de bit platform : une telle application indique où se trouve son serveur dans /.well-known/bit-app/v1.json.</value>
   </data>
   <data name="MonitoringPartsCount" xml:space="preserve">
     <value>{0} parties</value>
@@ -7421,7 +7373,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Installez votre projet avec bit Fabric</value>
   </data>
     <data name="SetupProjectPageDescription" xml:space="preserve">
-    <value>Le projet d’un membre de votre équipe, ou le vôtre sur un autre ordinateur : collez l’adresse de son dépôt et copiez une ligne qui le clone et le prépare. bit Fabric ne conserve rien de ce que vous saisissez.</value>
+    <value>Le projet d’un membre de votre équipe, ou le vôtre sur un autre ordinateur : collez l’adresse de son dépôt et copiez une ligne qui le clone et le prépare. bit Fabric ne voit jamais l’adresse que vous saisissez.</value>
   </data>
     <data name="SetupProjectLede" xml:space="preserve">
     <value>Pour un membre de votre équipe, pour votre autre ordinateur ou pour une application laissée pour plus tard : une ligne prépare ici votre projet, ses outils et ses applications, comme sur l’ordinateur qui l’a créé.</value>
@@ -7460,7 +7412,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Collez l’adresse de votre dépôt ci-dessus, et la ligne pour cet ordinateur s’affiche ici.</value>
   </data>
     <data name="SetupProjectPrivacy" xml:space="preserve">
-    <value>Aucun compte nécessaire, et bitfabric.co ne conserve rien : ni l’adresse de votre dépôt, ni vos choix, ni votre code.</value>
+    <value>Aucun compte nécessaire. L'adresse de votre dépôt ne va que dans la ligne que vous copiez, et bit Fabric ne voit jamais le code de votre projet, ses données, ses utilisateurs ni ses prompts.</value>
   </data>
     <data name="SetupProjectPlanClone" xml:space="preserve">
     <value>Installe Git s’il manque, puis copie {0} sur cet ordinateur, dans un dossier à part. Pour un dépôt privé sur GitHub, votre navigateur s’ouvre une fois pour vous permettre de vous connecter.</value>
@@ -7502,7 +7454,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Vérifiez par vous-même : {0} affiche le build, sa signature et son attestation, avec la ligne qui le vérifie via la CLI GitHub :</value>
   </data>
     <data name="AppHomeHeroLead" xml:space="preserve">
-    <value>Votre IA construit votre app sur votre ordinateur, complète dès le départ sur le web, Android, iOS, Windows et macOS. Le dépôt, la base de données et le serveur vous appartiennent dès la première ligne : rien à exporter, et rien à perdre si nous disparaissons.</value>
+    <value>Votre IA construit votre app sur votre ordinateur, complète dès le départ sur le web, Android, iOS, Windows et macOS. Le code, la base de données et le serveur vous appartiennent dès le premier jour : rien à exporter, et rien à perdre si nous disparaissons.</value>
   </data>
     <data name="AppHomeSeeDayOne" xml:space="preserve">
     <value>Voyez à quel point le premier jour est complet</value>
@@ -7511,7 +7463,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Une vraie application partie du même point de départ que la vôtre : voici à quel point votre projet peut être complet dès le premier jour</value>
   </data>
     <data name="AppHomeStartingIsFree" xml:space="preserve">
-    <value>Démarrer est gratuit · Aucun compte nécessaire · Quelques questions, puis une ligne à coller</value>
+    <value>Démarrer est gratuit · Aucune inscription requise · Choisissez ce dont votre app a besoin, puis commencez à construire</value>
   </data>
     <data name="AppHomeNumbersLabel" xml:space="preserve">
     <value>bit platform sur GitHub</value>
@@ -7520,10 +7472,10 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Rien à exporter, car rien de ce qui est à vous n'est chez nous</value>
   </data>
     <data name="AppHomeOwnIntro" xml:space="preserve">
-    <value>Exporter le code est facile presque partout aujourd'hui. Ce qui reste derrière, c'est le backend, les secrets, l'hébergement et vos utilisateurs. Ici, tout cela démarre dans vos propres comptes.</value>
+    <value>Exporter le code est facile presque partout aujourd'hui. Ce qui reste derrière, c'est le serveur, les données, l'hébergement et vos utilisateurs. Ici, tout cela démarre dans vos propres comptes.</value>
   </data>
     <data name="AppHomeOwnCodeText" xml:space="preserve">
-    <value>Dans un dépôt de votre propre compte.</value>
+    <value>Dans un dépôt GitHub de votre propre compte.</value>
   </data>
     <data name="AppHomeOwnUsersText" xml:space="preserve">
     <value>Dans votre base de données, sur votre serveur.</value>
@@ -7532,19 +7484,19 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Clés et certificats</value>
   </data>
     <data name="AppHomeOwnKeysText" xml:space="preserve">
-    <value>Créés sur votre ordinateur et conservés dans les secrets de votre dépôt.</value>
+    <value>Créés sur votre ordinateur et conservés dans les secrets de votre dépôt GitHub.</value>
   </data>
     <data name="AppHomeOwnAI" xml:space="preserve">
     <value>Votre IA</value>
   </data>
     <data name="AppHomeOwnAIText" xml:space="preserve">
-    <value>L'agent et l'abonnement que vous utilisez déjà, sans crédits de notre part.</value>
+    <value>L'agent et l'abonnement que vous utilisez déjà, sans crédits imprévisibles de notre part.</value>
   </data>
     <data name="AppHomeOwnLine" xml:space="preserve">
     <value>Il n'y a pas de bouton Exporter, car il n'y a rien à exporter de notre côté.</value>
   </data>
     <data name="AppHomeDayOneTitle" xml:space="preserve">
-    <value>Complet dès le premier jour, et chaque ligne vous appartient</value>
+    <value>Complet dès le premier jour. Hébergez-le où vous voulez</value>
   </data>
     <data name="AppHomeDayOneIntro" xml:space="preserve">
     <value>Vous ne partez pas d'un projet vide. Ce dont chaque app a besoin est construit et testé avant votre premier prompt, dans votre dépôt, où votre IA peut tout lire et tout modifier.</value>
@@ -7574,7 +7526,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Voir tout ce avec quoi un projet démarre</value>
   </data>
     <data name="AppHomeCostMinimum" xml:space="preserve">
-    <value>C'est ce site avec toutes les options activées. Votre minimum, c'est le serveur à €4 et un domaine, plus votre abonnement IA, sans crédits de notre part.</value>
+    <value>C'est ce site avec toutes les options activées. Votre minimum, c'est le serveur, environ {0} par mois, et un domaine, plus votre abonnement IA, sans crédits de notre part.</value>
   </data>
     <data name="AppHomeIfWeStopTitle" xml:space="preserve">
     <value>Si bit Fabric s'arrête, votre app ne s'en aperçoit pas</value>
@@ -7630,12 +7582,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <data name="AppHomeHowBuildText" xml:space="preserve">
     <value>Elle demande ce qu'elle doit savoir, planifie, vous montre le design sur chaque appareil dans le Workbench, puis construit, teste et relit son travail avant de dire que c'est fini.</value>
   </data>
-    <data name="AppHomeHowDeploy" xml:space="preserve">
-    <value>Déployez sur votre propre serveur</value>
-  </data>
-    <data name="AppHomeHowDeployText" xml:space="preserve">
-    <value>N'importe quel serveur Linux. bit Fabric surveille ensuite sa santé et ce que tout visiteur peut voir, jamais ses données.</value>
-  </data>
     <data name="AppHomeHowSigned" xml:space="preserve">
     <value>L'outil que la ligne installe est open source, construit par GitHub Actions, signé et attesté : vous pouvez vérifier que ce que vous exécutez est bien ce qui a été publié.</value>
   </data>
@@ -7647,9 +7593,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   </data>
     <data name="AppHomeQuestionDeveloper" xml:space="preserve">
     <value>Dois-je être développeur ?</value>
-  </data>
-    <data name="AppHomeAnswerDeveloper" xml:space="preserve">
-    <value>Non. Il suffit de savoir coller une ligne. Votre IA pose ses questions, planifie, construit, lance les tests et relit son travail avant de dire que c'est fini, et les tests attrapent la plupart de ses erreurs avant qu'elles ne vous atteignent.</value>
   </data>
     <data name="AppHomeQuestionBuiltOn" xml:space="preserve">
     <value>Sur quoi est-il construit ?</value>

@@ -1,3 +1,4 @@
+using Bit.Fabric.Shared.Features.Diagnostic;
 using Bit.Fabric.Shared.Features.Identity.OAuth;
 
 namespace Bit.Fabric.Server.Api.Features.Identity.OAuth.Services;
@@ -10,8 +11,11 @@ public static class OAuthResources
 {
     public const string DevMcpPath = "/dev-mcp";
 
-    /// <summary>The detailed health report. Not <c>/health</c> or <c>/alive</c>, which stay anonymous and say one word.</summary>
-    public const string HealthzPath = "/healthz";
+    /// <summary>
+    /// What bit Fabric reads: the detailed health report and the settings, each under a version of its own (See
+    /// <see cref="BitFabricPaths"/>). Not <c>/health</c> or <c>/alive</c>, which stay anonymous and say one word.
+    /// </summary>
+    public const string BitFabricPath = BitFabricPaths.Prefix;
 
     /// <summary>
     /// The chatbot's tools. Only the server-side ones are exposed there; the rest drive the user's live browser over
@@ -36,9 +40,9 @@ public static class OAuthResources
         // The chatbot asks nothing of the caller but a signed-in user, which every policy set implies.
         new(McpPath, [OAuthScopes.Chat], [], []),
         new(DevMcpPath, [OAuthScopes.DevMcp], [AppFeatures.System.DevMcp, AuthPolicies.TFA_ENABLED], []),
-        // The feature alone at the endpoint, where a signed-in user's own session reads it; minting a token that reads
-        // it unattended takes two factor. A token never gets the failures' error texts (See WriteHealthReport).
-        new(HealthzPath, [OAuthScopes.Monitoring], [AppFeatures.System.Operations_View], [AuthPolicies.TFA_ENABLED])
+        // The feature alone at the endpoints, where a signed-in user's own session reads them; minting a token that reads
+        // them unattended takes two factor. A token never gets the failures' error texts (See BuildHealthReport).
+        new(BitFabricPath, [OAuthScopes.BitFabric], [AppFeatures.System.Operations_View], [AuthPolicies.TFA_ENABLED])
     ];
 
     /// <summary>

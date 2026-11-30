@@ -68,12 +68,20 @@
     font-weight: $bit-typography-fw-semibold;
 }
 
+// Its environments, each with its health and its connection (See ProjectEnvironmentLabel)
 .switcher-environments {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.125rem 0.75rem;
+    min-width: 0;
     color: $bit-color-foreground-secondary;
     font-size: $bit-typography-fs-xs;
+}
+
+.switcher-environment {
+    display: inline-flex;
+    min-width: 0;
 }
 
 ::deep .switcher-none {

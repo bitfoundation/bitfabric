@@ -6,7 +6,7 @@ namespace Bit.Fabric.Client.Core.Components.Pages.Home;
 /// bitfabric.co/cost: why a real app costs less with bit Fabric. Count what a
 /// finished feature costs, not a prompt; what every project starts with is already built; the AI settles the plan and shows
 /// the design before it builds; quality saves; and a stronger model costs twice as much per token but not per task, in
-/// Anthropic's own figures, each leading to its source. Its words are <see cref="AppCostCase"/>'s, which /cost.md writes out too.
+/// Anthropic's own figures, each leading to its source. Its words are <see cref="AppCostCase"/>'s, which /cost.txt writes out too.
 /// </summary>
 public partial class CostPage
 {

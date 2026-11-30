@@ -5,7 +5,7 @@
 @using Bit.Fabric.Client.Core.Components.Pages.Home.Parts
 
 @* Why a real app costs less with bit Fabric: judge the cost of the project, not the price of a token, in three steps, each
-   a band. Its words are AppCostCase's, which /cost.md writes out as Markdown too.
+   a band. Its words are AppCostCase's, which /cost.txt writes out as Markdown too.
    Its title is its one h1, as on the home page: the header shows no title for a page that gives it none. *@
 @{
     const string sectionHeading = "h2";
@@ -49,7 +49,7 @@
              Description="@Localizer[nameof(AppStrings.CostPageDescription)]">
     <Head>
         @* The same page as Markdown, for AI agents (llmstxt.org) *@
-        <link rel="alternate" type="text/markdown" href="@MarkdownUrl" />
+        <link rel="alternate" type="text/plain" href="@MarkdownUrl" />
         <script type="application/ld+json">@((MarkupString)BuildJsonLd())</script>
     </Head>
 </AppPageData>

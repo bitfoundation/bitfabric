@@ -15,6 +15,9 @@ public partial class ServerSharedSettings : SharedSettings
 
     public ResponseCachingOptions? ResponseCaching { get; set; } = default!;
 
+    /// <summary>The app's ids in the stores, which bit Fabric reads (See BitFabricAppsSettingsDto). None of them is a secret.</summary>
+    public AppStoresOptions? AppStores { get; set; }
+
     public bool IsTrustedOrigin(Uri origin)
     {
         // scheme://host[:port] with no path or trailing slash, which is what an origin actually is.
@@ -98,4 +101,16 @@ public class ResponseCachingOptions
     /// Enables CDN's edge servers caching
     /// </summary>
     public bool EnableCdnEdgeCaching { get; set; }
+}
+
+public class AppStoresOptions
+{
+    /// <summary>The number in the app's App Store address, <c>apps.apple.com/app/id...</c>.</summary>
+    public string? AppStoreId { get; set; }
+
+    /// <summary>The app's package name on Google Play, the <c>APP_ID</c> its Android build is published with.</summary>
+    public string? GooglePlayId { get; set; }
+
+    /// <summary>The app's product id on the Microsoft Store.</summary>
+    public string? MicrosoftStoreId { get; set; }
 }

@@ -79,14 +79,14 @@ public partial class ForPage
     };
 
     /// <summary>
-    /// The cost band's tiles: the agent's or the model's own plan, with the page its price is read from; bit Fabric's, which
-    /// starts free during the beta and sells no AI credits; and the server the app runs on.
+    /// The cost band's tiles: the agent's or the model's own plan, with the page its price is read from; bit Fabric's, its
+    /// plans as /pricing says them, with no AI credits; and the server the app runs on.
     /// </summary>
     private AppHomeTile[] CostTiles(AgentPage page, RenderFragment<string[]> refs) =>
     [
         new(page.CardIcon, page.Name, page.Cost.Text, page.Cost.Value, page.Cost.Sources.Length > 0 ? refs(page.Cost.Sources) : null),
         new(BitIconName.Savings, "bit Fabric", Localizer[nameof(AppStrings.ForCostFabricText)]),
-        new(BitIconName.Server, Localizer[nameof(AppStrings.ForCostServerTitle)], Localizer[nameof(AppStrings.ForCostServerText)], Localizer[nameof(AppStrings.ForCostServerValue)])
+        new(BitIconName.Server, Localizer[nameof(AppStrings.ForCostServerTitle)], Localizer[nameof(AppStrings.ForCostServerText)], Localizer[nameof(AppStrings.ForCostServerValue), AppPricing.Server])
     ];
 
     private void Build()

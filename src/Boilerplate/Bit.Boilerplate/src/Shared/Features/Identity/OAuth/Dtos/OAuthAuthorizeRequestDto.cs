@@ -45,4 +45,11 @@ public partial class OAuthAuthorizeRequestDto
     /// </summary>
     public string? TenantId { get; set; }
     //#endif
+
+    /// <summary>
+    /// Not a wire parameter: the account Review answered for (See OAuthConsentDto.UserId), which the consent page sends
+    /// back with its approval. Approve refuses it when the session is another account's by then, switched in another tab
+    /// for example, so an approval never goes to an account the page didn't show.
+    /// </summary>
+    public Guid? UserId { get; set; }
 }

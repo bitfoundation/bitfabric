@@ -4947,6 +4947,9 @@
     <data name="ProgressUseSuggestion" xml:space="preserve">
         <value>Suggestie gebruiken</value>
     </data>
+    <data name="ProgressRecommended" xml:space="preserve">
+        <value>Aanbevolen</value>
+    </data>
     <data name="ProgressAnswerFailed" xml:space="preserve">
         <value>Die vraag is intussen beantwoord of ingetrokken.</value>
     </data>

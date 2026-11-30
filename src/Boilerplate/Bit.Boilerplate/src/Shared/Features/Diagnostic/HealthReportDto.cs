@@ -1,7 +1,7 @@
 namespace Boilerplate.Shared.Features.Diagnostic;
 
 /// <summary>
-/// The body of /healthz (See MapAppHealthChecks). It keeps the HealthChecks UI format's names and adds what a
+/// The body of /bitfabric/v1/health (See MapBitFabricEndpoints). It keeps the HealthChecks UI format's names and adds what a
 /// monitor needs on top: when the report was made, and each check's failure status and timeout. And which
 /// build answered, on which instance, since when: a monitor that polls this marks a deployment where
 /// <see cref="ApplicationVersion"/> changes, and a restart where it stays and <see cref="StartedAt"/> moves.
@@ -108,8 +108,9 @@ public class HealthReportEntryDto
     public string? Model { get; set; }
 
     /// <summary>
-    /// The check stands in for a dependency whose settings are missing (See AddNotConfiguredCheck). It reports Degraded
-    /// like a slow dependency does, but asks for another fix: configure the dependency, or remove the code that uses it.
+    /// The check stands in for a dependency whose settings are missing (See AddNotConfiguredCheck), which asks for another
+    /// fix than a failing dependency: configure it, or remove the code that uses it. It reports Healthy, as the app works
+    /// without it, or Degraded, like a slow dependency does, for one whose missing settings must not go unnoticed.
     /// Set from the registration's <see cref="HealthCheckTags.NotConfigured"/> tag.
     /// </summary>
     public bool IsNotConfigured { get; set; }

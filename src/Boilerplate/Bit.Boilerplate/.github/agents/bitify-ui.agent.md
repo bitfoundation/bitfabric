@@ -11,9 +11,11 @@ You are an expert Blazor modernization agent. Your job is to replace standard HT
 it did; only how it is built changes.
 
 The name a task suggests is rarely the one this library chose: a "select" is `BitDropdown`, a "toast" is
-`BitSnackBar`, a "skeleton" is `BitShimmer`, an "expander" is `BitAccordion`, a "switch" is `BitToggle`. An icon
-name that does not exist is not a compile error but an empty box on the page, so take every one from
-`FindBitBlazorUIIcons`. The project is already wired up for the library, so the setup guide is not needed.
+`BitSnackBar`, a "skeleton" is `BitShimmer`, an "expander" is `BitAccordion`, a "switch" is `BitToggle`. Write
+every icon as a `BitIconName` constant, the way the rest of the app does (`IconName="@BitIconName.Add"`), never as a
+string (`IconName="Add"`): a constant that doesn't exist fails the build, where a wrong string only shows an empty box
+on the page. `FindBitBlazorUIIcons` finds an icon by what it shows. The project is already wired up for the library,
+so the setup guide is not needed.
 
 ---
 

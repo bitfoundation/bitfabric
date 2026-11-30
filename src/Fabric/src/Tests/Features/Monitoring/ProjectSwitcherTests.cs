@@ -49,7 +49,7 @@ public class ProjectSwitcherTests
         Assert.Contains("Switch project", cut.Markup);
         var current = cut.FindAll(".switcher-item").Single(item => item.GetAttribute("aria-current") == "page");
         Assert.Contains("Orbit", current.TextContent, "The current one is checked.");
-        Assert.Contains("Production and Test", current.TextContent);
+        Assert.AreEqual("Production|Test", string.Join("|", current.QuerySelectorAll(".switcher-environment").Select(environment => environment.TextContent.Trim())), "Each of its environments.");
         Assert.Contains("No environment yet", cut.FindAll(".switcher-item").Single(item => item.TextContent.Contains("Invoices")).TextContent);
 
         // A search by name, or by an environment's address.

@@ -41,12 +41,20 @@ public interface IMonitoringsController : IAppController
     [HttpGet("{id}")]
     Task<ProjectMapDto> GetMap(Guid id, CancellationToken cancellationToken);
 
+    /// <summary>
+    /// The deployments bit Fabric saw of the environment, newest first, a page at a time past the <paramref name="skip"/>
+    /// newest: when each went out, its build and template, the app's settings right after it and what it changed in them
+    /// (bitfabric-internal/specs/monitoring.md, A project's Deployments tab).
+    /// </summary>
+    [HttpGet("{id}/{?skip}")]
+    Task<ProjectDeploymentsDto> GetDeployments(Guid id, int? skip, CancellationToken cancellationToken);
+
     /// <summary>How long each part took over a span of time: every round when zoomed in, the 15 minute rollups beyond.</summary>
     [HttpPost]
     Task<ProjectPerformanceDto> GetPerformance(ProjectPerformanceRequestDto request, CancellationToken cancellationToken);
 
     /// <summary>
-    /// Reads what the app at the address says about itself: where its server is (<c>/.well-known/bit-app.json</c>), its
+    /// Reads what the app at the address says about itself: where its server is (<c>/.well-known/bit-app/v1.json</c>), its
     /// name (its web app manifest) and whether that server serves a health report bit Fabric can read. Reads only what any
     /// visitor can.
     /// </summary>

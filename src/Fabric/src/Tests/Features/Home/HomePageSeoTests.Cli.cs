@@ -6,7 +6,7 @@ using Microsoft.Extensions.Localization;
 namespace Bit.Fabric.Tests.Features.Home;
 
 /// <summary>
-/// /cli and /cli.md as a crawler and an AI agent read them: bit CLI, the tool every project is made and kept with, which
+/// /cli and /cli.txt as a crawler and an AI agent read them: bit CLI, the tool every project is made and kept with, which
 /// bitplatform.dev's own bit CLI page leads to. What it does for the visitor comes first, then that their AI runs it, every
 /// command, how to install it and how to check the build; the Markdown says what the page says; and the page names only
 /// commands bit CLI has, read from its own source in this repository.
@@ -14,10 +14,11 @@ namespace Bit.Fabric.Tests.Features.Home;
 public partial class HomePageSeoTests
 {
     /// <summary>
-    /// What the page must never say (bitfabric-internal/.agents/product-marketing.md, Claims): the technology underneath, a
-    /// command line in the persona's face, a computer to buy, or that building takes months.
+    /// What the page must never say (bitfabric-internal/.agents/product-marketing.md, Claims): the technology underneath but
+    /// C# .NET beside the project's other languages (See AssertNoDotNetAlone), a command line in the persona's face, a computer
+    /// to buy, or that building takes months.
     /// </summary>
-    private static readonly string[] CliNeverSays = ["C#", "Blazor", "run a command", "laptop", "for months", "over months"];
+    private static readonly string[] CliNeverSays = ["Blazor", "run a command", "laptop", "for months", "over months"];
 
     [TestMethod]
     public async Task TheCliPage_Should_SayWhatBitCliDoesForYou_ThenEveryCommand_AndHowToInstallIt()
@@ -32,7 +33,7 @@ public partial class HomePageSeoTests
 
         Assert.AreEqual(AppStrings.CliPageTitle, Match(head, "<title>([^<]*)</title>"));
         Assert.AreEqual(AppStrings.CliPageDescription, Meta(head, "name", "description"));
-        Assert.Contains($"<link rel=\"alternate\" type=\"text/markdown\" href=\"{origin}{AppCliGuide.MarkdownUrl}\"", head, "The page leads agents to its Markdown copy.");
+        Assert.Contains($"<link rel=\"alternate\" type=\"text/plain\" href=\"{origin}{AppCliGuide.MarkdownUrl}\"", head, "The page leads agents to its Markdown copy.");
         AssertOneH1(html, AppStrings.CliTitle);
         // What it does for you first, then that your AI runs it, then the reference a developer looks for
         AssertBandsInOrder(html, "what", "your-ai", "commands", "install", "check", "questions");
@@ -46,6 +47,7 @@ public partial class HomePageSeoTests
         {
             Assert.DoesNotContain(word, text, StringComparison.OrdinalIgnoreCase, $"The page says nothing of \"{word}\".");
         }
+        AssertNoDotNetAlone(text, "/cli");
 
         // Every command in the list is one of bit CLI's, and every command bit --help lists is in it
         var commands = BitCliCommands();
@@ -94,6 +96,7 @@ public partial class HomePageSeoTests
         {
             Assert.DoesNotContain(word, persian, StringComparison.OrdinalIgnoreCase, $"The Persian page says nothing of \"{word}\".");
         }
+        AssertNoDotNetAlone(persian, "/fa-IR/cli");
 
         // The ways to it: the home page's How it works and the trust page's Check it yourself
         foreach (var page in new[] { PageUrls.Home, PageUrls.Trust })
@@ -104,7 +107,7 @@ public partial class HomePageSeoTests
     }
 
     /// <summary>
-    /// /cli.md is the page as Markdown for AI agents, written by the code that renders the page from the same texts, so the two
+    /// /cli.txt is the page as Markdown for AI agents, written by the code that renders the page from the same texts, so the two
     /// agree: every command, every line to paste and every link, with this host's addresses.
     /// </summary>
     [TestMethod]
@@ -117,7 +120,7 @@ public partial class HomePageSeoTests
         using var response = await client.GetAsync(AppCliGuide.MarkdownUrl, TestContext.CancellationToken);
         Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         Assert.IsNotNull(response.Content.Headers.ContentType);
-        Assert.AreEqual("text/markdown", response.Content.Headers.ContentType.MediaType);
+        Assert.AreEqual("text/plain", response.Content.Headers.ContentType.MediaType);
         var markdown = await response.Content.ReadAsStringAsync(TestContext.CancellationToken);
 
         CultureInfo.CurrentUICulture = CultureInfo.CurrentCulture = new("en-US");
@@ -145,9 +148,10 @@ public partial class HomePageSeoTests
         {
             Assert.DoesNotContain(word, markdown, StringComparison.OrdinalIgnoreCase, $"The Markdown says nothing of \"{word}\".");
         }
+        AssertNoDotNetAlone(markdown, "/cli.txt");
     }
 
-    /// <summary>What /cli says, which /cli.md has to say too: what each command does for you, why your AI runs it, every command, the lines to paste, the checks and the questions.</summary>
+    /// <summary>What /cli says, which /cli.txt has to say too: what each command does for you, why your AI runs it, every command, the lines to paste, the checks and the questions.</summary>
     private static IEnumerable<string> CliFacts(IStringLocalizer<AppStrings> localizer) =>
         [
             AppStrings.CliLead,

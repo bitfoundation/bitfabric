@@ -232,6 +232,25 @@ public partial class ProjectMonitoringMcpTools
     public sealed record Maintenance(Guid Id, string? Title, DateTimeOffset StartsAt, DateTimeOffset EndsAt, bool RepeatsWeekly);
 
     /// <summary>
+    /// <c>Note</c>: Why no new deployment shows right now, when bit Fabric can't read the app.<br/>
+    /// <c>SettingsNow</c>: The app's settings as it reported them last, at <c>SettingsReadAt</c>: right after its last deployment, or in the daily read since.<br/>
+    /// <c>HasOlder</c>: Older deployments are left out; ask for more.
+    /// </summary>
+    public sealed record DeploymentList(ProjectRef Project, string? Note, DateTimeOffset? SettingsReadAt, JsonElement? SettingsNow, Deployment[] Deployments, bool HasOlder);
+
+    /// <summary>
+    /// <c>At</c>: When the first instance running it started.<br/>
+    /// <c>Version</c>: The app's version, with its commit after a '+'.<br/>
+    /// <c>TemplateUpgradedFrom</c>: The template version of the deployment before it, when this one changed it.<br/>
+    /// <c>SettingsRead</c>: Whether bit Fabric read the app's settings right after it.<br/>
+    /// <c>Changes</c>: Every setting it changed, against the settings bit Fabric held before it, by its path in the app's settings; empty when it changed none, left out when there was nothing to compare.
+    /// </summary>
+    public sealed record Deployment(DateTimeOffset At, string? Version, string? TemplateVersion, string? TemplateUpgradedFrom, bool SettingsRead, SettingChange[]? Changes);
+
+    /// <summary><c>Before</c>, <c>After</c>: The value as the app reports it; left out when its settings didn't have it.</summary>
+    public sealed record SettingChange(string? Setting, JsonElement? Before, JsonElement? After);
+
+    /// <summary>
     /// <c>StartsAtInProjectTime</c>: The month's first midnight in the project's time zone, which a month follows.<br/>
     /// <c>AllowedDowntimeMinutes</c>: The weighted minutes of outage the target allows in the whole month.<br/>
     /// <c>DowntimeLeftMinutes</c>: What is left of them: the downtime still affordable this month.<br/>

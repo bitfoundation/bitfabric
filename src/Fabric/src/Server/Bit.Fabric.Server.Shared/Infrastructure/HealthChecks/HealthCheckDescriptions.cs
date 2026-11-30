@@ -5,7 +5,7 @@ namespace Bit.Fabric.Server.Shared.Infrastructure.HealthChecks;
 public record HealthCheckDescription(string Title, string? IconName = null, string? About = null);
 
 /// <summary>
-/// What /healthz reports as each check's title, icon and about (See HealthReportEntryDto.Title), by registration name,
+/// What /bitfabric/v1/health reports as each check's title, icon and about (See HealthReportEntryDto.Title), by registration name,
 /// so a monitor shows a check the way the app names it. The template's own checks are described
 /// here; describe one of your own next to its registration, e.g.
 /// <c>.AddCheck&lt;PaymentGatewayHealthCheck&gt;("paymentGateway", tags: [HealthCheckCategories.Integrations]).Describe("paymentGateway", "Payment gateway", "Money", "Authorizes and voids a one cent payment.")</c>.
@@ -24,7 +24,6 @@ public class HealthCheckDescriptions : Dictionary<string, HealthCheckDescription
         this["fileStorage"] = new("File storage", "Photo2", "The storage container of the uploaded files.");
         this["cloudflare"] = new("Cloudflare", "Globe", "The zones whose edge cache the app purges.");
         this["serverApi"] = new("Server API", "PlugConnected", "Server.Web reaches the API it prerenders with and forwards to.");
-        this["bitFabric"] = new("bit Fabric", "View", "bit Fabric is connected, so these checks are read from outside the server.");
         this["otlp"] = new("OTLP telemetry", "LineChart", "The OTLP endpoint takes an empty export with the configured protocol and headers.");
         this["aspireDashboard"] = new("Aspire dashboard", "ViewDashboard", "The dashboard's telemetry API accepts AspireDashboard:ApiKey.");
 

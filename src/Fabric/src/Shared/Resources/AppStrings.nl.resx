@@ -688,9 +688,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="SignIn" xml:space="preserve">
     <value>Aanmelden</value>
   </data>
-  <data name="SignInByModal" xml:space="preserve">
-    <value>Aanmelden (Popup)</value>
-  </data>
   <data name="Confirm" xml:space="preserve">
     <value>Bevestigen</value>
   </data>
@@ -1627,12 +1624,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <data name="OAuthScopeDevMcpShortDescription" xml:space="preserve">
     <value>Diagnostische informatie over deze deployment lezen.</value>
   </data>
-    <data name="OAuthScopeMonitoringDescription" xml:space="preserve">
-    <value>Deze deployment monitoren: het gedetailleerde statusrapport ervan lezen, zonder de foutdetails van wat faalt.</value>
-  </data>
-    <data name="OAuthScopeMonitoringShortDescription" xml:space="preserve">
-    <value>Deze app monitoren.</value>
-  </data>
     <data name="OAuthClients" xml:space="preserve">
     <value>Applicaties</value>
   </data>
@@ -2126,10 +2117,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Een Mac met Xcode, in je netwerk of in de cloud, voor de iPhone-app.</value>
   </data>
     <data name="NewProjectNeedAgent" xml:space="preserve">
-    <value>Om later met AI te bouwen: een eigen AI-agent, zoals Claude Pro voor ongeveer $20 per maand.</value>
-  </data>
-    <data name="NewProjectPrivacy" xml:space="preserve">
-    <value>Geen account nodig, en bitfabric.co bewaart niets: niet de naam van je project, je keuzes, je code, gegevens of prompts.</value>
+    <value>Om later met AI te bouwen: een eigen AI-agent, zoals Claude Code of GitHub Copilot.</value>
   </data>
     <data name="NewProjectMailSubject" xml:space="preserve">
     <value>Maak {0} met bit Fabric</value>
@@ -2165,7 +2153,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Een Linux-computer met {0} GB geheugen en {1} GB vrije ruimte.</value>
   </data>
     <data name="NewProjectPlanSdk" xml:space="preserve">
-    <value>Installeert bit CLI en de gratis ontwikkeltools waarmee je app wordt gebouwd (Microsoft .NET), alleen voor jouw gebruiker.</value>
+    <value>Installeert bit CLI en de gratis ontwikkeltools van Microsoft waarmee je app wordt gebouwd, alleen voor jouw gebruiker.</value>
   </data>
     <data name="NewProjectPlanTools" xml:space="preserve">
     <value>Installeert Node.js, Git en VS Code met Claude Code, elk alleen als het nog ontbreekt.</value>
@@ -2256,12 +2244,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
     <data name="NewProjectFaqEnglishLettersAnswer" xml:space="preserve">
     <value>De naam wordt onderdeel van je code, waarin Engelse letters en cijfers overal werken. De naam die mensen in de app, de stores en het browsertabblad zien, mag in elke taal zijn.</value>
-  </data>
-    <data name="NewProjectFaqKeepName" xml:space="preserve">
-    <value>Bewaren jullie de naam?</value>
-  </data>
-    <data name="NewProjectFaqKeepNameAnswer" xml:space="preserve">
-    <value>Nee. bitfabric.co bewaart niets van je project: niet de naam, je keuzes, je code, gegevens of prompts.</value>
   </data>
     <data name="NewProjectHelpGoalTitle" xml:space="preserve">
     <value>Een echt product of een snelle proef?</value>
@@ -2421,12 +2403,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
     <data name="NewProjectFaqErrorsAccountAnswer" xml:space="preserve">
     <value>Ja, op je eigen naam: Sentry via sentry.io, of een Azure-account voor Application Insights. Je project is erop voorbereid en je AI begeleidt je bij het plakken van de sleutel.</value>
-  </data>
-    <data name="NewProjectFaqErrorsSeen" xml:space="preserve">
-    <value>Kan bit Fabric mijn fouten zien?</value>
-  </data>
-    <data name="NewProjectFaqErrorsSeenAnswer" xml:space="preserve">
-    <value>Nee. Ze blijven op je server of gaan naar je eigen account bij Sentry of Microsoft. bit Fabric ziet alleen de status van je app: of de app en elk onderdeel ervan actief zijn.</value>
   </data>
     <data name="NewProjectFaqErrorsLater" xml:space="preserve">
     <value>Kan ik dit later wijzigen?</value>
@@ -2599,14 +2575,11 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <data name="NewProjectFaqAccount" xml:space="preserve">
     <value>Heb ik een account nodig?</value>
   </data>
-    <data name="NewProjectFaqAccountAnswer" xml:space="preserve">
-    <value>Nee. Je maakt later alleen een account als je wilt dat wij je live app in de gaten houden en je laten weten wanneer er iets stukgaat.</value>
-  </data>
     <data name="NewProjectFaqCost" xml:space="preserve">
     <value>Wat kost het?</value>
   </data>
     <data name="NewProjectFaqCostAnswer" xml:space="preserve">
-    <value>Je project maken kost niets. Het bouwen en uitvoeren ervan wel: een AI-agent zoals Claude Pro (ongeveer $20 per maand), een server zodra je publiceert (ongeveer €5 per maand) en de appstores als je daar publiceert (Apple $99 per jaar, Google $25 eenmalig).</value>
+    <value>Je project maken kost niets. Het bouwen en uitvoeren ervan wel: het abonnement van je AI-agent, een server zodra je publiceert (ongeveer {0} per maand) en de appstores als je daar publiceert (Apple $99 per jaar, Google $25 eenmalig).</value>
   </data>
     <data name="NewProjectFaqReady" xml:space="preserve">
     <value>Is het klaar voor echte klanten?</value>
@@ -2614,23 +2587,17 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <data name="NewProjectFaqReadyAnswer" xml:space="preserve">
     <value>Ja. Aanmelden met passkeys en tweestapsverificatie, rollen en machtigingen, gescheiden gegevens per bedrijf op de server en automatische tests en controles zijn vanaf de eerste minuut aanwezig.</value>
   </data>
-    <data name="NewProjectFaqWhatWeSee" xml:space="preserve">
-    <value>Wat zie je van mijn project?</value>
-  </data>
-    <data name="NewProjectFaqWhatWeSeeAnswer" xml:space="preserve">
-    <value>De naam en de keuzes die je hier maakt, zodat we kunnen helpen als er iets misgaat. Nooit je code, je gegevens of je prompts.</value>
-  </data>
     <data name="NewProjectFaqDisappears" xml:space="preserve">
     <value>Wat als bit Fabric verdwijnt?</value>
   </data>
     <data name="NewProjectFaqDisappearsAnswer" xml:space="preserve">
-    <value>Je app blijft werken. De code staat in je repository en de gegevens op je server; niets ervan draait op die van ons.</value>
+    <value>Je app blijft werken. De code staat in je repository en de gegevens op je server; niets ervan draait op die van ons. En als wij 90 dagen achter elkaar geen licenties uitgeven en de licentieverlening van bit Fabric niet aan een ander bedrijf hebben overgedragen, mag elk project zonder licentie verder worden ontwikkeld, en beperkt de licentiesleutel het niet meer.</value>
   </data>
     <data name="NewProjectFaqComputer" xml:space="preserve">
     <value>Welke computer heb ik nodig?</value>
   </data>
     <data name="NewProjectFaqComputerAnswer" xml:space="preserve">
-    <value>Windows 10 of 11, een Mac of Linux, met minstens 8 GB geheugen (16 GB voor Android) en ongeveer 20 GB vrije ruimte.</value>
+    <value>Windows 10 of 11, een Mac of Linux, met minstens 8 GB geheugen (16 GB voor Android) en {0} GB vrije ruimte, meer voor elke native app die je instelt.</value>
   </data>
     <data name="NewProjectFaqOnPhone" xml:space="preserve">
     <value>Kan ik dit op mijn telefoon doen?</value>
@@ -2870,7 +2837,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Van jou om te houden</value>
   </data>
     <data name="NewProjectFilmYoursText" xml:space="preserve">
-    <value>De code is van jou, net als de server waarop die draait. Geen lock-in.</value>
+    <value>Geen vendor lock-in: host je app op elke server die je kiest, en de skills van je eigen project zetten hem daar veilig neer.</value>
   </data>
     <data name="NewProjectFilmPrompt" xml:space="preserve">
     <value>Bouw de afrekenpagina voor me</value>
@@ -2997,9 +2964,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
     <data name="AppHomeSeeItForYourself" xml:space="preserve">
     <value>Bekijk het zelf</value>
-  </data>
-    <data name="AppHomeSeeItOnGitHub" xml:space="preserve">
-    <value>Bekijk het op GitHub</value>
   </data>
     <data name="AppHomeSeeTheLandingPages" xml:space="preserve">
     <value>Bekijk de landingspagina's</value>
@@ -3853,9 +3817,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <data name="AppHomeOneTapAndTheCodeIsInNothingToCopy" xml:space="preserve">
     <value>Eén tik en de code is ingevoerd. Niets om te kopiëren.</value>
   </data>
-    <data name="AppHomeOnlyItsHealthNeverYourData" xml:space="preserve">
-    <value>Alleen de status ervan, nooit je gegevens</value>
-  </data>
     <data name="AppHomeOnlyThisApp" xml:space="preserve">
     <value>Alleen deze app</value>
   </data>
@@ -4484,7 +4445,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Een code per sms, e-mail of uit een authenticator-app. De sms-code wordt automatisch ingevuld.</value>
   </data>
     <data name="AppHomeAFastWebsiteSearchEnginesLove" xml:space="preserve">
-    <value>Een snelle website waar zoekmachines dol op zijn</value>
+    <value>Een snelle website waar zoekmachines en AI-assistenten zoals ChatGPT dol op zijn</value>
   </data>
     <data name="AppHomeALinkOpensInTheAppWhenItIsInstalled" xml:space="preserve">
     <value>Een link opent de app als deze is geïnstalleerd en de browser als dat niet het geval is.</value>
@@ -4502,7 +4463,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Een statuspagina</value>
   </data>
     <data name="AppHomeAIDLC" xml:space="preserve">
-    <value>AI-DLC</value>
+    <value>AI als je ontwikkelaar</value>
   </data>
     <data name="AppHomeAccessibilityScanner" xml:space="preserve">
     <value>Toegankelijkheidsscanner</value>
@@ -4880,7 +4841,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Dat is alleen om ze uit te proberen tijdens het bouwen: je krijgt de release-build van elke app, ongeacht welke computer je gebruikt, omdat de pipeline van je project ze maakt.</value>
   </data>
     <data name="AppHomeTheAIWorksLikeATeamOfExperienced2" xml:space="preserve">
-    <value>De AI werkt als een team van ervaren ontwikkelaars, met geautomatiseerde UI-tests achter elke wijziging.</value>
+    <value>Zodat je zonder technische kennis werk van hoge kwaliteit krijgt: de AI werkt als een team ervaren ontwikkelaars, met geautomatiseerde UI-tests achter elke wijziging.</value>
   </data>
     <data name="AppHomeTheWorkbenchShowsYourPagesOnSample" xml:space="preserve">
     <value>De Workbench toont je pagina's met voorbeeldgegevens voordat ze worden gebouwd.</value>
@@ -4977,9 +4938,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
     <data name="AppHomeBitFabricItselfIsBuiltWithBitFabric" xml:space="preserve">
     <value>bit Fabric zelf is gebouwd met bit Fabric. Je bevindt je nu op de website ervan, en het werkt ook op Android, iOS, Windows en macOS.</value>
-  </data>
-    <data name="AppHomeBitFabricKeepsAnEyeOnYourLiveAppAnd" xml:space="preserve">
-    <value>bit Fabric houdt je live-app in de gaten en vertelt het je voordat je gebruikers dat doen. Het leest alleen de status ervan en wat bezoekers kunnen zien, nooit je gegevens.</value>
   </data>
     <data name="AppHomeBitFabricNeverSeesYourCodeDataOr" xml:space="preserve">
     <value>bit Fabric ziet nooit je code, gegevens of prompts.</value>
@@ -5198,10 +5156,10 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Beveiligde toegang tot je dashboards</value>
     </data>
     <data name="AppHomeAiDlcTitle" xml:space="preserve">
-    <value>Hoe je AI een functie bouwt</value>
+    <value>AI als je ontwikkelaar</value>
   </data>
     <data name="AppHomeAiDlcIntro" xml:space="preserve">
-    <value>Zoals een team van ervaren ontwikkelaars dat zou doen: het vraagt voordat het bouwt, haalt eerst je feedback op het ontwerp op en test en controleert daarna zijn eigen werk.</value>
+    <value>Zodat wie niet technisch is werk van hoge kwaliteit krijgt. Je AI bouwt elke functie zoals een team ervaren ontwikkelaars dat zou doen: het vraagt voordat het bouwt, haalt eerst je feedback op het ontwerp op en test en controleert daarna zijn eigen werk.</value>
   </data>
     <data name="AppHomeAiDlcPicture" xml:space="preserve">
     <value>Hoe je AI stap voor stap een functie bouwt</value>
@@ -5639,7 +5597,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Start je app met bit Fabric</value>
   </data>
     <data name="NewProjectPageDescription" xml:space="preserve">
-    <value>Kies wat je app nodig heeft en kopieer één regel: een project met alle functies staat op je computer, klaar om met je AI op verder te bouwen. bit Fabric bewaart niets van wat je kiest.</value>
+    <value>Kies wat je app nodig heeft en kopieer één regel: een project met alle functies staat op je computer, klaar om met je AI op verder te bouwen. bit Fabric ziet nooit de code, de gegevens, de gebruikers of de prompts.</value>
   </data>
     <data name="AppSharePreviewImageAlt" xml:space="preserve">
     <value>bit Fabric: Bouw met AI. Bezit alles. Privacy voorop, volledig uitgerust, helemaal van jou, kostengeoptimaliseerd en cross-platform: Android, iOS, Windows, macOS en web.</value>
@@ -5672,7 +5630,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Een werkende app</value>
   </data>
   <data name="AppHomeCompareEmptyOnDayOne" xml:space="preserve">
-    <value>Nog niets: je AI besteedt tokens en dagen aan het bouwen en testen van wat elke app nodig heeft</value>
+    <value>Nog niets: je AI besteedt tokens aan het bouwen en testen van wat elke app nodig heeft</value>
   </data>
   <data name="AppHomeCompareFabricOnDayOne" xml:space="preserve">
     <value>Een volledig uitgeruste app op web, Android, iOS, Windows en macOS</value>
@@ -5869,9 +5827,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="MonitoringAddYourFirstApp" xml:space="preserve">
     <value>Voeg je eerste app toe</value>
   </data>
-  <data name="MonitoringAddYourFirstAppHelp" xml:space="preserve">
-    <value>Typ het adres en keur bit Fabric goed op de eigen aanmeldpagina van je app. bit Fabric leest alleen het statusrapport.</value>
-  </data>
   <data name="MonitoringAllProjectsFine" xml:space="preserve">
     <value>Alle {0} projecten zijn in orde.</value>
   </data>
@@ -5961,9 +5916,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
   <data name="MonitoringContinueToApproval" xml:space="preserve">
     <value>Verder naar de goedkeuring in je app</value>
-  </data>
-  <data name="MonitoringApprovalHelp" xml:space="preserve">
-    <value>Je app vraagt je om in te loggen met tweestapsverificatie en het lezen van de status goed te keuren. bit Fabric leest verder niets.</value>
   </data>
   <data name="MonitoringNoAppAnswered" xml:space="preserve">
     <value>Daar antwoordde geen bit Fabric-app</value>
@@ -6227,7 +6179,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Opnieuw openen</value>
   </data>
   <data name="MonitoringNotABitApp" xml:space="preserve">
-    <value>{0} geeft niet aan dat het een app is die met de template van bit platform is gemaakt: zo'n app vertelt op /.well-known/bit-app.json waar de server staat.</value>
+    <value>{0} geeft niet aan dat het een app is die met de template van bit platform is gemaakt: zo'n app vertelt op /.well-known/bit-app/v1.json waar de server staat.</value>
   </data>
   <data name="MonitoringPartsCount" xml:space="preserve">
     <value>{0} onderdelen</value>
@@ -7421,7 +7373,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Zet je project op met bit Fabric</value>
   </data>
     <data name="SetupProjectPageDescription" xml:space="preserve">
-    <value>Het project van een teamgenoot, of je eigen project op een andere computer: plak het adres van de repository en kopieer één regel die het kloont en klaarzet. bit Fabric bewaart niets van wat je typt.</value>
+    <value>Het project van een teamgenoot, of je eigen project op een andere computer: plak het adres van de repository en kopieer één regel die het kloont en klaarzet. bit Fabric ziet nooit het adres dat je typt.</value>
   </data>
     <data name="SetupProjectLede" xml:space="preserve">
     <value>Voor een teamgenoot, voor je andere computer of voor een app die je voor later had bewaard: één regel zet je project, de tools en de apps hier klaar, zoals ze waren op de computer waarop het is gemaakt.</value>
@@ -7460,7 +7412,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Plak hierboven het adres van je repository, dan verschijnt hier de regel voor deze computer.</value>
   </data>
     <data name="SetupProjectPrivacy" xml:space="preserve">
-    <value>Geen account nodig, en bitfabric.co bewaart niets: niet het adres van je repository, je keuzes of je code.</value>
+    <value>Geen account nodig. Het adres van je repository komt alleen in de regel die je kopieert, en bit Fabric ziet nooit de code van je project, de gegevens, de gebruikers of de prompts.</value>
   </data>
     <data name="SetupProjectPlanClone" xml:space="preserve">
     <value>Installeert Git als het ontbreekt en kopieert {0} naar een eigen map op deze computer. Voor een privérepository op GitHub wordt je browser één keer geopend zodat je kunt inloggen.</value>
@@ -7502,7 +7454,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Controleer het zelf: {0} toont de build, de handtekening en de attestation, met de regel die hem via de GitHub CLI verifieert:</value>
   </data>
     <data name="AppHomeHeroLead" xml:space="preserve">
-    <value>Je AI bouwt je app op je eigen computer, vanaf het begin compleet op web, Android, iOS, Windows en macOS. De repository, de database en de server zijn vanaf de eerste regel van jou, dus er valt niets te exporteren en niets te verliezen als wij stoppen.</value>
+    <value>Je AI bouwt je app op je eigen computer, vanaf het begin compleet op web, Android, iOS, Windows en macOS. De code, de database en de server zijn vanaf dag één van jou, dus er valt niets te exporteren en niets te verliezen als wij stoppen.</value>
   </data>
     <data name="AppHomeSeeDayOne" xml:space="preserve">
     <value>Zie hoe compleet dag één is</value>
@@ -7511,7 +7463,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Een echte app, gemaakt vanaf hetzelfde startpunt als de jouwe: zo compleet kan je project op dag één zijn</value>
   </data>
     <data name="AppHomeStartingIsFree" xml:space="preserve">
-    <value>Beginnen is gratis · Geen account nodig · Beantwoord een paar vragen en plak één regel</value>
+    <value>Beginnen is gratis · Geen aanmelding nodig · Kies wat je app nodig heeft en begin met bouwen</value>
   </data>
     <data name="AppHomeNumbersLabel" xml:space="preserve">
     <value>bit platform op GitHub</value>
@@ -7520,10 +7472,10 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Niets te exporteren, want niets van jou staat bij ons</value>
   </data>
     <data name="AppHomeOwnIntro" xml:space="preserve">
-    <value>Code exporteren kan tegenwoordig bijna overal. Wat achterblijft zijn de backend, de secrets, de hosting en je gebruikers. Hier beginnen ze allemaal in je eigen accounts.</value>
+    <value>Code exporteren kan tegenwoordig bijna overal. Wat achterblijft zijn de server, de data, de hosting en je gebruikers. Hier beginnen ze allemaal in je eigen accounts.</value>
   </data>
     <data name="AppHomeOwnCodeText" xml:space="preserve">
-    <value>In een repository in je eigen account.</value>
+    <value>In een GitHub-repository in je eigen account.</value>
   </data>
     <data name="AppHomeOwnUsersText" xml:space="preserve">
     <value>In je database, op je server.</value>
@@ -7532,19 +7484,19 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Sleutels en certificaten</value>
   </data>
     <data name="AppHomeOwnKeysText" xml:space="preserve">
-    <value>Gemaakt op je computer en bewaard in de secrets van je repository.</value>
+    <value>Gemaakt op je computer en bewaard in de secrets van je GitHub-repository.</value>
   </data>
     <data name="AppHomeOwnAI" xml:space="preserve">
     <value>Je AI</value>
   </data>
     <data name="AppHomeOwnAIText" xml:space="preserve">
-    <value>De agent en het abonnement die je al gebruikt, zonder credits van ons.</value>
+    <value>De agent en het abonnement die je al gebruikt, zonder onvoorspelbare credits van ons.</value>
   </data>
     <data name="AppHomeOwnLine" xml:space="preserve">
     <value>Er is geen Exporteren-knop, want aan onze kant valt niets te exporteren.</value>
   </data>
     <data name="AppHomeDayOneTitle" xml:space="preserve">
-    <value>Compleet vanaf dag één, en elke regel is van jou</value>
+    <value>Compleet vanaf dag één. Host het overal</value>
   </data>
     <data name="AppHomeDayOneIntro" xml:space="preserve">
     <value>Je begint niet met een leeg project. Wat elke app nodig heeft, is gebouwd en getest vóór je eerste prompt, in je repository, waar je AI alles kan lezen en aanpassen.</value>
@@ -7574,7 +7526,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Bekijk alles waarmee een project begint</value>
   </data>
     <data name="AppHomeCostMinimum" xml:space="preserve">
-    <value>Dat is deze site met alle optionele posten aan. Jouw minimum is de server van €4 en een domein, en je AI-abonnement komt erbij, zonder credits van ons.</value>
+    <value>Dat is deze site met alle optionele posten aan. Jouw minimum is de server, ongeveer {0} per maand, en een domein, en je AI-abonnement komt erbij, zonder credits van ons.</value>
   </data>
     <data name="AppHomeIfWeStopTitle" xml:space="preserve">
     <value>Als bit Fabric stopt, merkt je app er niets van</value>
@@ -7630,12 +7582,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <data name="AppHomeHowBuildText" xml:space="preserve">
     <value>Hij vraagt wat hij moet weten, plant, laat je het ontwerp op elk apparaat zien in de Workbench, en bouwt, test en controleert dan zijn werk voordat hij zegt dat het klaar is.</value>
   </data>
-    <data name="AppHomeHowDeploy" xml:space="preserve">
-    <value>Uitrollen op je eigen server</value>
-  </data>
-    <data name="AppHomeHowDeployText" xml:space="preserve">
-    <value>Elke Linux-server. bit Fabric houdt daarna de gezondheid in de gaten en wat elke bezoeker kan zien, nooit de gegevens.</value>
-  </data>
     <data name="AppHomeHowSigned" xml:space="preserve">
     <value>De tool die de regel installeert is open source, gebouwd door GitHub Actions, ondertekend en geattesteerd, dus je kunt controleren dat je draait wat er gepubliceerd is.</value>
   </data>
@@ -7647,9 +7593,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
     <data name="AppHomeQuestionDeveloper" xml:space="preserve">
     <value>Moet ik ontwikkelaar zijn?</value>
-  </data>
-    <data name="AppHomeAnswerDeveloper" xml:space="preserve">
-    <value>Nee. Je moet één regel kunnen plakken. Je AI vraagt, plant, bouwt, draait de tests en controleert zijn werk voordat hij zegt dat het klaar is, en de tests vangen de meeste van zijn fouten op voordat ze bij jou komen.</value>
   </data>
     <data name="AppHomeQuestionBuiltOn" xml:space="preserve">
     <value>Waarop is het gebouwd?</value>

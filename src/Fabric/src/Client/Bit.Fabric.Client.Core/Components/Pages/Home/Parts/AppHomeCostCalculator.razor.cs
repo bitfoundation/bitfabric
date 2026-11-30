@@ -4,8 +4,8 @@ namespace Bit.Fabric.Client.Core.Components.Pages.Home.Parts;
 
 /// <summary>
 /// What bitfabric.co itself pays to run in Production, each month. The prices are written here and updated by hand: the
-/// server, the messages, OpenAI and the storage as of 2026-11-09. Used as it is by the app and by its
-/// design in the Workbench.
+/// messages, OpenAI and the storage as of 2026-11-09, and the server as every page names it (AppPricing.ServerMonthly).
+/// Used as it is by the app and by its design in the Workbench.
 /// </summary>
 public partial class AppHomeCostCalculator
 {
@@ -20,12 +20,12 @@ public partial class AppHomeCostCalculator
     private (string Title, string? Text)[] Free => FreeOf(Localizer);
 
     /// <summary>
-    /// The bill, item by item, which /pricing.md writes out as text from here rather than from a copy.
+    /// The bill, item by item, which /pricing.txt writes out as text from here rather than from a copy.
     /// The items on to begin with add up to what this site pays each month.
     /// </summary>
     public static AppHomeBillItem[] PaidOf(IStringLocalizer<AppStrings> localizer) =>
     [
-        new("server", "Linux VM", localizer[nameof(AppStrings.AppHomeCostServerText)], 4, 100) { IsRequired = true, Spec = localizer[nameof(AppStrings.AppHomeCostServerSpec)] },
+        new("server", "Linux VM", localizer[nameof(AppStrings.AppHomeCostServerText)], AppPricing.ServerMonthly, 100) { IsRequired = true, Spec = localizer[nameof(AppStrings.AppHomeCostServerSpec)] },
         new("messages", localizer[nameof(AppStrings.AppHomeCostMessages)], localizer[nameof(AppStrings.AppHomeCostMessagesText)], 1, 45) { IsOptional = true },
         new("ai", "OpenAI", localizer[nameof(AppStrings.AppHomeCostAiText)], 3, 80) { IsOptional = true },
         new("storage", localizer[nameof(AppStrings.AppHomeCostStorage)], localizer[nameof(AppStrings.AppHomeCostStorageText)], 1, 35) { IsOptional = true },

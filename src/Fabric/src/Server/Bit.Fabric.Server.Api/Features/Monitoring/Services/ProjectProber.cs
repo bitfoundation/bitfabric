@@ -13,7 +13,7 @@ namespace Bit.Fabric.Server.Api.Features.Monitoring.Services;
 /// <summary>
 /// One round of checking a project from this server (bitfabric-internal/specs/monitoring.md, Checks): times what a visitor
 /// waits for, reads the health report with the project's token, and records what changed: each check's period, a
-/// deployment or restart, and the project's state. It runs in background jobs, so every query ignores the tenant filter
+/// deployment or restart, and the project's state. With the same token it reads the app's settings now and then. It runs in background jobs, so every query ignores the tenant filter
 /// and names its rows' tenant.
 /// </summary>
 public partial class ProjectProber
@@ -29,6 +29,12 @@ public partial class ProjectProber
 
     /// <summary>While an environment needs reconnecting, how often its round tries the token again.</summary>
     public static readonly TimeSpan TokenRetryInterval = TimeSpan.FromMinutes(15);
+
+    /// <summary>How often the app's settings are read again when no deployment came in between.</summary>
+    public static readonly TimeSpan SettingsInterval = TimeSpan.FromDays(1);
+
+    /// <summary>The longest settings document kept; anything longer isn't what the template sends.</summary>
+    private const int MaxSettingsLength = 64 * 1024;
 
     [AutoInject] private AppDbContext dbContext = default!;
     [AutoInject] private IHttpClientFactory httpClientFactory = default!;
@@ -106,13 +112,15 @@ public partial class ProjectProber
 
         await dbContext.ProjectProbes.AddAsync(probe, cancellationToken);
 
-        var deployed = false;
+        ProjectStart? deployment = null;
 
         if (probe.Outcome is ProjectProbeOutcome.Read)
         {
             await MovePeriods(project, probe, cancellationToken);
-            deployed = await RecordStart(project, probe, cancellationToken);
+            deployment = await RecordStart(project, probe, cancellationToken);
         }
+
+        var deployed = deployment is not null;
 
         if (deployed)
         {
@@ -162,8 +170,71 @@ public partial class ProjectProber
             await RefreshIcon(project, cancellationToken);
         }
 
+        if (probe.Outcome is ProjectProbeOutcome.Read
+            && (deployed || project.SettingsReadAt is null || project.SettingsReadAt <= probe.At - SettingsInterval))
+        {
+            await RefreshSettings(project, deployment, cancellationToken);
+        }
+
         return probe;
     }
+
+    /// <summary>
+    /// What the app's <c>/bitfabric/v1/settings</c> says (See BitFabricSettingsDto), read with the token the round just
+    /// read the report with: on the first round, after each deployment and once a day. A round that can't read them is still
+    /// a round, so a failure here is only logged, and the settings read before are kept.
+    /// <para>
+    /// After a deployment the round saw, the deployment keeps them too, with those bit Fabric held before it, which tell
+    /// what it changed (bitfabric-internal/specs/monitoring.md, A project's Deployments tab).
+    /// </para>
+    /// </summary>
+    private async Task RefreshSettings(ProjectMonitoring project, ProjectStart? deployment, CancellationToken cancellationToken)
+    {
+        var connection = project.Connection!;
+
+        try
+        {
+            var token = await oauthClient.GetAccessToken(connection, connection.ClientId!, forceRefresh: false, cancellationToken);
+            if (token.AccessToken is not { } accessToken)
+                return;
+
+            var http = httpClientFactory.CreateClient(MonitoringHttp.ClientName);
+            using var request = new HttpRequestMessage(HttpMethod.Get, $"{connection.Resource!.TrimEnd('/')}{SettingsPath}");
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
+            (request.Version, request.VersionPolicy) = (http.DefaultRequestVersion, http.DefaultVersionPolicy);
+
+            using var response = await http.SendAsync(request, cancellationToken);
+            var body = response.StatusCode is HttpStatusCode.OK && response.Content.Headers.ContentType?.MediaType is "application/json"
+                ? await response.Content.ReadAsStringAsync(cancellationToken)
+                : null;
+
+            // Only a settings document is kept: JSON that reads as one, of a size the template's is.
+            if (body is null || body.Length > MaxSettingsLength || JsonSerializer.Deserialize(body, AppJsonContext.Default.BitFabricSettingsDto) is null)
+            {
+                logger.LogInformation("The settings of project {MonitoringId} answered HTTP {StatusCode} without a settings document.", project.Id, (int)response.StatusCode);
+                return;
+            }
+
+            if (deployment is not null)
+            {
+                deployment.SettingsBefore = project.Settings;
+                deployment.Settings = body;
+            }
+
+            project.Settings = body;
+            project.SettingsReadAt = timeProvider.GetUtcNow();
+            await dbContext.SaveChangesAsync(cancellationToken);
+        }
+        catch (Exception exp) when (cancellationToken.IsCancellationRequested is false)
+        {
+            logger.LogWarning(exp, "Reading the settings of project {MonitoringId} failed.", project.Id);
+        }
+    }
+
+    /// <summary>Where the report and the settings are, beneath the resource the token was issued for (See BitFabricPaths).</summary>
+    private static readonly string HealthPath = BitFabricPaths.HealthV1[BitFabricPaths.Prefix.Length..];
+
+    private static readonly string SettingsPath = BitFabricPaths.SettingsV1[BitFabricPaths.Prefix.Length..];
 
     /// <summary>
     /// The app's own icon, on the first round, after each deployment and once a day (See ProjectIcons). A round that
@@ -499,7 +570,7 @@ public partial class ProjectProber
             {
                 var http = httpClientFactory.CreateClient(MonitoringHttp.ClientName);
                 // The resource the token was issued for, so the request always matches its audience.
-                using var request = new HttpRequestMessage(HttpMethod.Get, $"{connection.Resource!.TrimEnd('/')}/v1");
+                using var request = new HttpRequestMessage(HttpMethod.Get, $"{connection.Resource!.TrimEnd('/')}{HealthPath}");
                 request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
                 // A request built by hand starts at HTTP/1.1; this one goes as the home page's does.
                 (request.Version, request.VersionPolicy) = (http.DefaultRequestVersion, http.DefaultVersionPolicy);
@@ -515,7 +586,7 @@ public partial class ProjectProber
                 }
 
                 if (response.StatusCode is HttpStatusCode.Forbidden)
-                    // The token is good, the feature behind /healthz is gone from whoever approved it.
+                    // The token is good, the feature behind /bitfabric/v1/health is gone from whoever approved it.
                     return new(ProjectConnectionProblems.Of(ProjectConnectionProblems.ApproverLostAccess), IsTemporary: false);
 
                 if (response.StatusCode is HttpStatusCode.Unauthorized)
@@ -574,7 +645,7 @@ public partial class ProjectProber
 
     /// <summary>
     /// A result the app measured longer ago than this, by its own clock, was seen by an earlier round already. A round a
-    /// minute, so a run is counted once even when another caller of <c>/healthz</c> started it between two rounds.
+    /// minute, so a run is counted once even when another caller of <c>/bitfabric/v1/health</c> started it between two rounds.
     /// </summary>
     private static readonly TimeSpan roundInterval = TimeSpan.FromMinutes(1);
 
@@ -664,11 +735,11 @@ public partial class ProjectProber
     /// changed, a restart when it didn't. A new instance on a new build is a deployment too; on the same build it's only
     /// the app scaling out.
     /// </summary>
-    /// <returns>Whether it was a deployment, recorded for the first time.</returns>
-    private async Task<bool> RecordStart(ProjectMonitoring project, ProjectProbe probe, CancellationToken cancellationToken)
+    /// <returns>The deployment, when it was one recorded for the first time; null for a restart or nothing new.</returns>
+    private async Task<ProjectStart?> RecordStart(ProjectMonitoring project, ProjectProbe probe, CancellationToken cancellationToken)
     {
         if (probe.StartedAt is not { } startedAt || probe.ApplicationVersion is null)
-            return false; // A round that read no report.
+            return null; // A round that read no report.
 
         var previous = await dbContext.ProjectProbes.IgnoreQueryFilters()
             .Where(p => p.MonitoringId == project.Id && p.StartedAt != null && p.ApplicationVersion != null)
@@ -678,7 +749,7 @@ public partial class ProjectProber
             .ToListAsync(cancellationToken);
 
         if (previous.Count is 0)
-            return false; // The first round knows nothing of what came before it.
+            return null; // The first round knows nothing of what came before it.
 
         var sameInstance = previous.FirstOrDefault(p => p.InstanceName == probe.InstanceName);
         bool isDeploy;
@@ -686,14 +757,14 @@ public partial class ProjectProber
         if (sameInstance is null)
         {
             if (previous[0].ApplicationVersion == probe.ApplicationVersion)
-                return false;
+                return null;
 
             isDeploy = true;
         }
         else
         {
             if (startedAt <= sameInstance.StartedAt!.Value.AddSeconds(1))
-                return false;
+                return null;
 
             isDeploy = sameInstance.ApplicationVersion != probe.ApplicationVersion;
         }
@@ -701,18 +772,7 @@ public partial class ProjectProber
         if (isDeploy && await dbContext.ProjectStarts.IgnoreQueryFilters().AnyAsync(start => start.MonitoringId == project.Id
                 && start.IsDeploy && start.ApplicationVersion == probe.ApplicationVersion
                 && start.At >= startedAt - sameDeploymentWindow, cancellationToken))
-            return false;
-
-        await dbContext.ProjectStarts.AddAsync(new()
-        {
-            Id = Guid.CreateSequentialGuid(),
-            MonitoringId = project.Id,
-            TenantId = project.TenantId,
-            At = startedAt,
-            ApplicationVersion = probe.ApplicationVersion,
-            InstanceName = probe.InstanceName,
-            IsDeploy = isDeploy
-        }, cancellationToken);
+            return null;
 
         // A deployment can be an upgrade of the template, so the version its metadata names is read again.
         // A failed read keeps the one known.
@@ -721,7 +781,21 @@ public partial class ProjectProber
             project.TemplateVersion = templateVersion;
         }
 
-        return isDeploy;
+        ProjectStart start = new()
+        {
+            Id = Guid.CreateSequentialGuid(),
+            MonitoringId = project.Id,
+            TenantId = project.TenantId,
+            At = startedAt,
+            ApplicationVersion = probe.ApplicationVersion,
+            InstanceName = probe.InstanceName,
+            IsDeploy = isDeploy,
+            TemplateVersion = isDeploy ? project.TemplateVersion : null
+        };
+
+        await dbContext.ProjectStarts.AddAsync(start, cancellationToken);
+
+        return isDeploy ? start : null;
     }
 
     /// <summary>

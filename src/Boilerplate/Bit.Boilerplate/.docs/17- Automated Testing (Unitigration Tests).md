@@ -28,7 +28,6 @@ The test project is located at [`src/Tests/Boilerplate.Tests.csproj`](/src/Tests
 - **[`IntegrationTests.cs`](/src/Tests/Features/Identity/IntegrationTests.cs)**: Example of API/backend testing
 - **[`UITests.cs`](/src/Tests/Features/Identity/UITests.cs)**: Example of UI testing with Playwright
 - **[`BunitUITests.cs`](/src/Tests/Features/Identity/BunitUITests.cs)**: Example of UI testing with bUnit, which renders a page in memory without a browser
-- **[`HealthzOAuthTests.cs`](/src/Tests/Features/Identity/HealthzOAuthTests.cs)**: The way a monitor such as bit Fabric reads `/healthz` - discovery, OAuth with PKCE, the report and the token's renewal - end to end, so a change that breaks it fails `dotnet test`
 - **[`CultureCookieParsingTests.cs`](/src/Tests/Features/Culture/CultureCookieParsingTests.cs)**: Example of a plain unit test, with no server and no database
 - **[`TestData.cs`](/src/Tests/Features/Identity/TestData.cs)**: Shared test data constants
 - **[`.runsettings`](/src/Tests/.runsettings)**: Test configuration (Playwright debug settings, environment variable overrides)
@@ -128,7 +127,7 @@ No browser signs in on a server built without one, so `AppTestServer` keeps `Aut
 **Which host?** The app's own services - `AuthManager`, `IStorageService` - come from an `AppClient`'s `Services`, what runs in Server.Web itself - pages, pre-rendering - from `WebApp.Services`, and what runs in Server.Api - `AppDbContext`, Hangfire, the captured e-mails - from `ApiApp.Services`.
 
 <!--#if (api == "Standalone")-->
-The api stands alone, so `ApiApp` is a host of its own next to `WebApp`, on its own address. An `AppClient`'s HttpClient calls `WebAppAddress`, and `WebApp` forwards `/api` and `/hangfire` to `ApiApp` through YARP; everything else Server.Api serves, such as `/healthz`, is only on `ApiAppAddress`.
+The api stands alone, so `ApiApp` is a host of its own next to `WebApp`, on its own address. An `AppClient`'s HttpClient calls `WebAppAddress`, and `WebApp` forwards `/api` and `/hangfire` to `ApiApp` through YARP; everything else Server.Api serves, such as `/bitfabric/v1/health`, is only on `ApiAppAddress`.
 <!--#endif-->
 <!--#if (api == "Integrated")-->
 The api is integrated into Server.Web, so `ApiApp` is `WebApp` itself, `ApiAppAddress` is `WebAppAddress`, and all three service lambdas run on that one host, in the order they are declared.

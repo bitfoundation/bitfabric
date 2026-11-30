@@ -57,7 +57,7 @@
                 <li><strong><bdi dir="ltr">@number</bdi></strong> @label</li>
             }
         </ul>
-        <BitLink Href="@AppHomeNumbers.GitHubUrl" Target="_blank">@Localizer[nameof(AppStrings.AppHomeBitFabricIsBuiltOnBitPlatformOpenOn)]</BitLink>
+        <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.AppHomeBitFabricIsBuiltOnBitPlatformOpenOn)]</BitText>
     </div>
 
     @* Doubts checked by the visitor's own AI, or by the assistant, before the claims below (bitfabric-internal/specs/home-page.md, "The AI evaluation") *@
@@ -119,7 +119,7 @@
         <div class="ah-band-note">
             <BitIcon IconName="@BitIconName.Savings" Color="BitColor.Primary" FontSize="1.125rem" Class="ah-band-note-icon" />
             <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">
-                @Localizer[nameof(AppStrings.AppHomeCostMinimum)]
+                @Localizer[nameof(AppStrings.AppHomeCostMinimum), AppPricing.Server]
             </BitText>
         </div>
         @* Why a real app's whole bill comes out lower *@

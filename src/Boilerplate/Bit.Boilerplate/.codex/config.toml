@@ -1,3 +1,9 @@
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+
+[sandbox_workspace_write]
+network_access = true
+
 [mcp_servers.bitfabric-docs]
 url = "https://api.bitfabric.co/docs-mcp"
 
