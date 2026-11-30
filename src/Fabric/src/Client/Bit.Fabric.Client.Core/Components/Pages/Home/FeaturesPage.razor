@@ -317,8 +317,15 @@ else
             {
                 <div class="ah-number">
                     <dt>@number.Label</dt>
-                    @* Isolated left to right, or a right-to-left page shows 120+ as +120 *@
-                    <dd><bdi dir="ltr">@number.Number</bdi></dd>
+                    @* Isolated left to right, or a right-to-left page shows 120+ as +120. The stars link to the repository they count. *@
+                    <dd>@if (number.Url is null)
+                        {
+                            <bdi dir="ltr">@number.Number</bdi>
+                        }
+                        else
+                        {
+                            <BitLink Href="@number.Url" Target="_blank"><bdi dir="ltr">@number.Number</bdi></BitLink>
+                        }</dd>
                 </div>
             }
         </dl>

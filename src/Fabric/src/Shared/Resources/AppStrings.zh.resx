@@ -3079,9 +3079,6 @@
     <data name="AppHomeAndTheAppReadsItAtOnce" xml:space="preserve">
     <value>……应用会立即读取它。</value>
   </data>
-    <data name="AppHomeAndTheMoneyIsYours" xml:space="preserve">
-    <value>……钱归你所有。</value>
-  </data>
     <data name="AppHomeAndTheNextScanShowsIt" xml:space="preserve">
     <value>……下一次扫描就会显示它。</value>
   </data>
@@ -4186,9 +4183,6 @@
     <data name="AppHomeUsersCanEarnSomethingByWatchingAnAd" xml:space="preserve">
     <value>用户可以通过观看广告获得奖励……</value>
   </data>
-    <data name="AppHomeUsersPayInsideTheApp" xml:space="preserve">
-    <value>用户在应用内付款……</value>
-  </data>
     <data name="AppHomeUsersSignInWithAnAccountTheyAlready" xml:space="preserve">
     <value>用户使用已有账户登录……</value>
   </data>
@@ -4824,9 +4818,6 @@
   </data>
     <data name="AppHomeSwitchBetweenAccountsWithoutSigning" xml:space="preserve">
     <value>无需退出登录即可切换账户</value>
-  </data>
-    <data name="AppHomeTakePaymentsInTheApp" xml:space="preserve">
-    <value>在应用中收款</value>
   </data>
     <data name="AppHomeTelemetry" xml:space="preserve">
     <value>遥测</value>

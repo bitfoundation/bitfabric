@@ -79,6 +79,13 @@ public sealed class TemplateSelection(TemplateManifest manifest)
         }
     }
 
+    /// <summary>
+    /// Every option the project is made with, picked or left at its default, by its name: the choices and the yes/no options,
+    /// never a free-text one such as an address, which could name the person behind it.
+    /// </summary>
+    public IReadOnlyDictionary<string, string> Choices() =>
+        Manifest.Parameters.Where(p => p.Type is not TemplateParameterType.String).ToDictionary(p => p.Name, p => this[p.Name], StringComparer.OrdinalIgnoreCase);
+
     public IReadOnlyList<string> ToTemplateArguments()
     {
         var arguments = new List<string>();

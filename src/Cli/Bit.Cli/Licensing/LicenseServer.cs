@@ -15,15 +15,22 @@ public sealed class LicenseServer(LicenseOptions options, CliLog log)
     /// <summary>
     /// A new project's trial, which <c>bit new</c> asks for right after the project's first commit. <paramref name="ci"/>
     /// names the CI it runs in (See CliEnvironment.CiName), and is left out elsewhere: bit Fabric only keeps the trials made
-    /// in CI out of its figures. The trial, and what it allows, is the same either way.
+    /// in CI out of its figures. <paramref name="options"/> are the template options the project was made with, sent only for
+    /// someone who shares what they pick (See ProjectSteps.TrialLicenseAsync), so bit Fabric learns which parts of bit
+    /// Boilerplate projects use. The trial, and what it allows, is the same either way.
     /// </summary>
-    public Task<string?> TrialAsync(Guid project, string name, string commit, string? ci, CancellationToken cancellationToken)
+    public Task<string?> TrialAsync(Guid project, string name, string commit, string? ci, IReadOnlyDictionary<string, string>? options, CancellationToken cancellationToken)
     {
         var request = new JsonObject { ["project"] = project.ToString("D"), ["name"] = name, ["commit"] = commit };
 
         if (ci is not null)
         {
             request["ci"] = ci;
+        }
+
+        if (options is { Count: > 0 })
+        {
+            request["options"] = new JsonObject(options.Select(option => KeyValuePair.Create(option.Key, (JsonNode?)option.Value)));
         }
 
         var body = request.ToJsonString();

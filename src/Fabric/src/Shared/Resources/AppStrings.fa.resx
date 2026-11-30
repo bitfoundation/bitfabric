@@ -1879,6 +1879,99 @@
     <data name="NewProjectQuestions" xml:space="preserve">
     <value>سؤالی دارید؟</value>
   </data>
+    <data name="NewProjectReleaseNew" xml:space="preserve">
+      <value>تازه</value>
+    </data>
+    <data name="NewProjectReleaseTitle" xml:space="preserve">
+      <value>bit Fabric 11 منتشر شد</value>
+    </data>
+    <data name="NewProjectReleaseLead" xml:space="preserve">
+      <value>آنچه این نسخه برای شما تازه دارد، به‌طور خلاصه.</value>
+    </data>
+    <data name="NewProjectReleaseGroupBuild" xml:space="preserve">
+      <value>شروع و ساختن</value>
+    </data>
+    <data name="NewProjectReleaseGroupLive" xml:space="preserve">
+      <value>انتشار و سالم ماندن</value>
+    </data>
+    <data name="NewProjectReleaseGroupApp" xml:space="preserve">
+      <value>در اپ شما</value>
+    </data>
+    <data name="NewProjectReleaseWorkbench" xml:space="preserve">
+      <value>هر صفحه را پیش از ساخته شدن ببینید</value>
+    </data>
+    <data name="NewProjectReleaseWorkbenchText" xml:space="preserve">
+      <value>Workbench پروژهٔ شما هر صفحهٔ اپ را روی گوشی، تبلت و دسکتاپ نشان می‌دهد، با دادهٔ نمونه، در هر theme و هر زبان. روی صفحه comment بگذارید تا AI شما آن را بردارد.</value>
+    </data>
+    <data name="NewProjectReleaseProgress" xml:space="preserve">
+      <value>AI شما در جریانتان نگه می‌دارد</value>
+    </data>
+    <data name="NewProjectReleaseProgressText" xml:space="preserve">
+      <value>کارهای بلندش را در صفحهٔ Progress دنبال کنید و به سؤال‌هایش با یک کلیک یا با صدای خودتان جواب دهید. وقتی جوابی دیدنی‌تر از خواندنی است، آن را روی یک board نشانتان می‌دهد.</value>
+    </data>
+    <data name="NewProjectReleaseBring" xml:space="preserve">
+      <value>آنچه دارید را بیاورید</value>
+    </data>
+    <data name="NewProjectReleaseBringText" xml:space="preserve">
+      <value>AI شما می‌تواند اپ فعلی‌تان را منتقل کند، و ظاهرش را از یک وب‌سایت زنده یا یک طرح Figma بگیرد.</value>
+    </data>
+    <data name="NewProjectReleaseSetup" xml:space="preserve">
+      <value>راه‌اندازی برایتان انجام می‌شود</value>
+    </data>
+    <data name="NewProjectReleaseSetupText" xml:space="preserve">
+      <value>کلیدها و certificateهای push notification، Android و Apple، بدون نیاز به Mac، و تنظیمات GitHub شما برایتان ساخته می‌شوند. روی کامپیوتری دیگر، یک خط پروژه‌تان را دوباره راه می‌اندازد.</value>
+    </data>
+    <data name="NewProjectReleaseLive" xml:space="preserve">
+      <value>با هزینهٔ کم live شوید</value>
+    </data>
+    <data name="NewProjectReleaseLiveText" xml:space="preserve">
+      <value>به AI خود دسترسی به یک Linux server ارزان بدهید تا اپ‌تان را امن و بدون downtime روی آن تحویل دهد، یا روی Azure، AWS یا هر host دیگری.</value>
+    </data>
+    <data name="NewProjectReleaseProduction" xml:space="preserve">
+      <value>Production فقط وقتی شما بگویید عوض می‌شود</value>
+    </data>
+    <data name="NewProjectReleaseProductionText" xml:space="preserve">
+      <value>merge کردن یک تغییر چیزی را منتشر نمی‌کند. وقتی release بخواهید، AI شما دقیقاً همان نسخه را، تست‌شده، منتشر می‌کند، و برگشتن به نسخهٔ قبلی یک فرمان است.</value>
+    </data>
+    <data name="NewProjectReleaseScans" xml:space="preserve">
+      <value>بررسی بعد از هر deployment</value>
+    </data>
+    <data name="NewProjectReleaseScansText" xml:space="preserve">
+      <value>روشنش کنید تا bit Fabric بعد از هر deployment امنیت، سرعت، SEO و accessibility اپ‌تان را بررسی کند، با راه‌حلی برای هر یافته که AI شما اعمالش می‌کند.</value>
+    </data>
+    <data name="NewProjectReleaseUp" xml:space="preserve">
+      <value>همیشه بالا، و شما اول باخبر می‌شوید</value>
+    </data>
+    <data name="NewProjectReleaseUpText" xml:space="preserve">
+      <value>bit Fabric هر دقیقه همهٔ بخش‌های اپ live شما را بررسی می‌کند، سرعت home page آن را از جاهایی که بازدیدکننده‌هایتان هستند می‌سنجد، و اول به خود شما خبر می‌دهد، با push، ایمیل، SMS، Slack، Teams یا Discord. مشتری‌هایتان یک status page روی دامنهٔ خودتان دارند، و اپ‌تان خودش به آن‌ها خبر می‌دهد.</value>
+    </data>
+    <data name="NewProjectReleaseWebsite" xml:space="preserve">
+      <value>یک وب‌سایت برای اپ‌تان</value>
+    </data>
+    <data name="NewProjectReleaseWebsiteText" xml:space="preserve">
+      <value>یک landing page با 9 نمونه، یکی برای هر نوع کسب‌وکار، با waitlist پیش از launch و نشان storeها بعد از آن. در accessibility، SEO و performance نمرهٔ 100 از 100 می‌گیرد.</value>
+    </data>
+    <data name="NewProjectReleaseChat" xml:space="preserve">
+      <value>یک AI chat با همهٔ آنچه انتظار دارید</value>
+    </data>
+    <data name="NewProjectReleaseChatText" xml:space="preserve">
+      <value>AI chat اپ شما جوابش را لحظه‌به‌لحظه نشان می‌دهد، پیش از هر کاری اجازه می‌گیرد، دیکته می‌گیرد و جوابش را بلند می‌خواند.</value>
+    </data>
+    <data name="NewProjectReleaseBetter" xml:space="preserve">
+      <value>مدام بهتر می‌شود</value>
+    </data>
+    <data name="NewProjectReleaseBetterText" xml:space="preserve">
+      <value>نسخه‌های تازه با یک skill وارد پروژه‌تان می‌شوند، با بهبودهای امنیت، سرعت و امکاناتشان، و AI شما همیشه docs همان چیزی را می‌خواند که اپ‌تان اجرا می‌کند.</value>
+    </data>
+    <data name="NewProjectReleaseSafe" xml:space="preserve">
+      <value>سریع‌تر و امن‌تر</value>
+    </data>
+    <data name="NewProjectReleaseSafeText" xml:space="preserve">
+      <value>اپ‌ها سریع‌تر بالا می‌آیند، تصویرهای upload‌شده امن‌تر پردازش می‌شوند، و sessionها، sign-out و componentهای UI از security review گذشتند و هرچه پیدا شد رفع شد.</value>
+    </data>
+    <data name="NewProjectReleaseStart" xml:space="preserve">
+      <value>پروژه‌ام را شروع کنم</value>
+    </data>
     <data name="NewProjectSetUpTitle" xml:space="preserve">
     <value>محصولتان را راه بیندازید</value>
   </data>
@@ -3112,9 +3205,6 @@
     <data name="AppHomeAndTheAppReadsItAtOnce" xml:space="preserve">
     <value>...و اپ فوراً آن را می‌خواند.</value>
   </data>
-    <data name="AppHomeAndTheMoneyIsYours" xml:space="preserve">
-    <value>...و پولش مال شماست.</value>
-  </data>
     <data name="AppHomeAndTheNextScanShowsIt" xml:space="preserve">
     <value>...و اسکن بعدی آن را نشان می‌دهد.</value>
   </data>
@@ -4222,9 +4312,6 @@
     <data name="AppHomeUsersCanEarnSomethingByWatchingAnAd" xml:space="preserve">
     <value>کاربران می‌توانند با دیدن یک تبلیغ چیزی به دست بیاورند...</value>
   </data>
-    <data name="AppHomeUsersPayInsideTheApp" xml:space="preserve">
-    <value>کاربران داخل اپ پرداخت می‌کنند...</value>
-  </data>
     <data name="AppHomeUsersSignInWithAnAccountTheyAlready" xml:space="preserve">
     <value>کاربران با حسابی که از قبل دارند وارد می‌شوند...</value>
   </data>
@@ -4777,6 +4864,36 @@
     <data name="AppHomePayments" xml:space="preserve">
     <value>پرداخت</value>
   </data>
+    <data name="AppHomeDayOnePayments" xml:space="preserve">
+      <value>پرداخت با Stripe، Google Play و App Store</value>
+    </data>
+    <data name="AppHomeDayOnePaymentsText" xml:space="preserve">
+      <value>مشتری‌هایتان با کارت و از طریق Stripe پرداخت می‌کنند، روی وب‌سایت و در اپ‌هایتان. اشتراک و دیگر کالاهای دیجیتال در اپ Android و iPhone از طریق Google Play و App Store پرداخت می‌شوند. پول به حساب‌های خودتان می‌رود.</value>
+    </data>
+    <data name="AppHomePaymentsOnTheWeb" xml:space="preserve">
+      <value>مشتری‌ها هزینهٔ سفارش را با کارت و از طریق Stripe می‌پردازند، روی وب و در اپ‌ها...</value>
+    </data>
+    <data name="AppHomePaymentsOnIPhone" xml:space="preserve">
+      <value>...اشتراک در اپ iPhone از طریق App Store...</value>
+    </data>
+    <data name="AppHomePaymentsOnAndroid" xml:space="preserve">
+      <value>...و در اپ Android از طریق Google Play.</value>
+    </data>
+    <data name="AppHomePaymentsInTheAdminPanel" xml:space="preserve">
+      <value>همهٔ پرداخت‌ها در یک فهرست در پنل مدیریت‌تان است، و پول به حساب‌های خودتان می‌رود.</value>
+    </data>
+    <data name="AppHomeProPlan" xml:space="preserve">
+      <value>پلن Pro</value>
+    </data>
+    <data name="AppHomeProPlanText" xml:space="preserve">
+      <value>سفارش و گزارش بی‌محدودیت.</value>
+    </data>
+    <data name="AppHomeStorePlan" xml:space="preserve">
+      <value>{0}: پلن Pro، ماهی {1}</value>
+    </data>
+    <data name="AppHomeSubscribe" xml:space="preserve">
+      <value>اشتراک بگیرید</value>
+    </data>
     <data name="AppHomePerformanceScanner" xml:space="preserve">
     <value>اسکنر Performance</value>
   </data>
@@ -4878,9 +4995,6 @@
   </data>
     <data name="AppHomeSwitchBetweenAccountsWithoutSigning" xml:space="preserve">
     <value>بدون خروج، بین حساب‌ها جابه‌جا شوید.</value>
-  </data>
-    <data name="AppHomeTakePaymentsInTheApp" xml:space="preserve">
-    <value>داخل اپ پرداخت بگیرید.</value>
   </data>
     <data name="AppHomeTelemetry" xml:space="preserve">
     <value>Telemetry</value>
@@ -8970,6 +9084,18 @@
     <data name="AppHomeAnswerDeveloper" xml:space="preserve">
     <value>نه. bit Fabric سادگی یک AI app builder را روی کامپیوتر خودتان به شما می‌دهد: AI خودتان اپ‌تان را می‌سازد و نگه‌داری‌اش می‌کند، و شما هیچ‌وقت کدش را نمی‌نویسید. اگر از ChatGPT استفاده می‌کنید، آنچه لازم است را همین حالا دارید: Codex همان agent خودِ ChatGPT است، با همان حساب و همان پلن، و داخل پروژه‌تان روی کامپیوتر خودتان کار می‌کند. Claude هم Claude Code را به همین شکل دارد، و GitHub Copilot هم مثل آن‌ها کار می‌کند. می‌پرسد چه چیزهایی را باید بداند، برنامه می‌ریزد، طراحی را نشانتان می‌دهد، می‌سازد، تست‌ها را اجرا می‌کند و کارش را review می‌کند پیش از آنکه بگوید تمام شد. وقتی اپ‌تان live شد، bit Fabric می‌تواند مراقبش باشد، و skillهای AI شما مشکلاتش را پیدا و رفع می‌کنند.</value>
   </data>
+    <data name="AppHomeQuestionSetup" xml:space="preserve">
+      <value>اگر چیزی روی کامپیوترم کار نکرد چه؟</value>
+    </data>
+    <data name="AppHomeAnswerSetup" xml:space="preserve">
+      <value>AI شما درستش می‌کند، همان‌طور که بقیهٔ کارها را. لازم نیست راه‌اندازی یا اشکال‌یابی پروژه را یاد بگیرید: خطی که paste می‌کنید ابزارهایی را که پروژه‌تان لازم دارد برای user شما نصب می‌کند، و پروژه‌تان skillهایی دارد که AI شما با آن‌ها اجرایش می‌کند، تستش می‌کند و ایرادش را پیدا می‌کند. شما فقط آنچه را می‌بینید با زبان خودتان می‌گویید. پروژه‌ای مثل این قبلاً برنامه‌نویس لازم داشت؛ bit Fabric این کار را به AI شما می‌سپارد.</value>
+    </data>
+    <data name="AppHomeQuestionRunning" xml:space="preserve">
+      <value>چه کسی اپ من را سرپا نگه می‌دارد و وقتی چیزی خراب شد درستش می‌کند؟</value>
+    </data>
+    <data name="AppHomeAnswerRunning" xml:space="preserve">
+      <value>AI شما اپ‌تان را درست می‌کند، همان‌طور که ساختش، و روی hosted builder هم همین است: باگ اپ شما را AIای که به آن prompt می‌دهید درست می‌کند، با credit شما. آنچه hosted builder برایتان می‌گرداند serverهاست، و Azure، AWS و دیگر cloudهای بزرگ هم همان‌قدر خوب می‌گردانندشان: Azure را انتخاب کنید تا AI شما database را روی managed database خود Azure بگذارد، که Azure از آن backup می‌گیرد و به‌روزش نگه می‌دارد. روی Linux serverِ خودتان، AI شما backupهایش را با شما برنامه‌ریزی می‌کند. و با یک پلن، bit Fabric هر دقیقه اپ‌تان را بررسی می‌کند و وقتی چیزی خراب شد اول به شما خبر می‌دهد، همراه با راه‌حلی که AI شما اعمالش می‌کند.</value>
+    </data>
     <data name="AppHomeQuestionBuiltOn" xml:space="preserve">
     <value>روی چه چیزی ساخته شده؟</value>
   </data>
@@ -10942,7 +11068,7 @@
     <value>اگر پرداخت را متوقف کنم، چه بر سر اپم می‌آید؟</value>
   </data>
   <data name="PricingAnswerStop" xml:space="preserve">
-    <value>کدی که خودتان و AIتان می‌نویسید مال خودتان است، و اپ‌تان بدون لایسنس هم روی Production و در app storeها به کارش ادامه می‌دهد. اما اضافه کردن امکان تازه، رفع باگ یا انتشار نسخهٔ جدید اپ‌تان لایسنس می‌خواهد. این پول خرج بهتر شدن کتابخانه‌هایی می‌شود که project template روی آن‌ها ساخته شده، و نسخه‌های تازهٔ template، که بهبودهای امنیتی، performance و امکانات تازه‌اش را پروژهٔ شما هم می‌تواند خودکار بگیرد. Monitoring و اسکن‌ها با پلن می‌آیند.</value>
+    <value>کدی که خودتان و AIتان می‌نویسید مال خودتان است، و اپ‌تان بدون لایسنس هم روی Production و در app storeها به کارش ادامه می‌دهد. اما اضافه کردن امکان تازه، رفع باگ یا انتشار نسخهٔ جدید اپ‌تان لایسنس می‌خواهد. این پول خرج بهتر شدن کتابخانه‌هایی می‌شود که project template روی آن‌ها ساخته شده، و نسخه‌های تازهٔ template، که بهبودهای امنیتی، performance و امکانات تازه‌اش را پروژهٔ شما هم می‌تواند خودکار بگیرد. Monitoring و اسکن‌ها با پلن می‌آیند. در مقابل، دو hosted builder، به گفتهٔ مستندات خودشان که 30 نوامبر 2026 خوانده شد: روی Lovable صفحه‌هایتان باز می‌مانند، ولی وقتی credit ماهانهٔ backend در پلن رایگان تمام شود، database، sign-in و storage اپ‌تان pause می‌شوند، و تا دوباره راه نیفتند نه به داده‌اش دسترسی دارید و نه می‌توانید export‌اش کنید. روی Base44 اپ‌تان live می‌ماند، ولی دامنهٔ خودتان دیگر کار نمی‌کند، کدش را خودتان نمی‌توانید تغییر دهید، database آن حداکثر 200 MB جا دارد، و backend functionها، ایمیل‌ها، uploadها و AI callهایش در ماه 100 credit مشترک دارند و وقتی تمام شود برای کاربران‌تان خطا می‌دهند. یعنی در عمل، اپی که واقعاً استفاده می‌شود بعد از قطع پرداخت روی هیچ‌کدام کار نمی‌کند: کمتر اپ واقعی‌ای در 200 MB داده یا در credit ماهانهٔ یک پلن رایگان جا می‌شود. پروژه‌ای که AI شما از صفر شروع می‌کند لایسنس نمی‌خواهد، ولی هیچ‌کدام از این‌ها را هم از اول ندارد.</value>
   </data>
   <data name="PricingQuestionMore" xml:space="preserve">
     <value>اگر SMS یا telemetry بیشتری لازم داشته باشم؟</value>
@@ -12125,12 +12251,12 @@
       <value>متن سایت همین حالا آماده نشد. یک دقیقهٔ دیگر دوباره امتحان کنید، یا فایل llms-full.txt را از بالای صفحه باز کنید.</value>
     </data>
     <data name="AppHomeFactCheckChatPrompt" xml:space="preserve">
-        <value>بهترین راه ساختن اپ کسب‌وکار من کدام است: یک hosted AI builder، bit Fabric، یا پروژه‌ای که AI خودم از صفر شروعش می‌کند؟ هر چه لازم است بدانی از من بپرس، بعد برایم راستی‌آزمایی‌اش کن.</value>
+        <value>بهترین راه ساختن اپ کسب‌وکار من کدام است، اپی واقعی که مدام بهترش می‌کنم و نه فقط یک Prototype یا MVP: یک hosted AI builder، bit Fabric، یا پروژه‌ای که AI خودم از صفر شروعش می‌کند؟ هر چه لازم است بدانی از من بپرس، بعد برایم راستی‌آزمایی‌اش کن.</value>
     </data>
     <data name="AppHomeFactCheckPrompt" xml:space="preserve">
         <value>دارم انتخاب می‌کنم اپم را چطور بسازم: روی یک hosted AI builder (مثل Lovable، Bolt یا Replit)، روی bit Fabric ({0})، یا به شکل پروژه‌ای که AI خودم از صفر شروعش می‌کند. تصمیمم را بر اساس قضاوت تو می‌گیرم؛ پس مثل یک بررسی‌کنندهٔ سخت‌گیر بخوانش، نه یک فروشنده.
 کسب‌وکار من: [چه کار می‌کند و چقدر بزرگ است]
-اپ من باید: [چه کند، روی چه دستگاه‌هایی، و چه چیزی برایم مهم‌تر است]
+اپ من باید: [چه کند، روی چه دستگاه‌هایی، و چه چیزی برایم مهم‌تر است: اپی واقعی که مدام بهترش می‌کنم، نه فقط یک Prototype یا MVP]
 
 همهٔ صفحه‌های سایت bit Fabric را یک‌جا، در یک فایل، بخوان: {0}/llms-full.txt. اگر نمی‌توانی آن فایل را بخوانی، همین را به شکل یک صفحهٔ وب بخوان: {0}/llms-full.
 حرف bit Fabric را دربارهٔ خودش قبول نکن: مجوز و کدش در https://github.com/bitfoundation/bitfabric عمومی است، پس همان‌جا بخوانشان.

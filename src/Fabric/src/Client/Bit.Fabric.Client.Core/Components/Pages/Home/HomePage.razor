@@ -18,6 +18,8 @@
 
 <div class="ah-page">
     <section class="ah-hero" @ref="hero">
+        @* bit Fabric 11's news, the small pill above the title (bitfabric-internal/specs/home-page.md, 2026-11-30) *@
+        <AppReleaseNews StartUrl="@GetStartedUrl" />
         <span class="ah-eyebrow">bit Fabric</span>
         <BitText Typography="BitTypography.H2" Element="h1" Class="ah-hero-title">
             @foreach (var sentence in HeroTitleSentences)
@@ -51,10 +53,17 @@
     @* The numbers right under the hero, where a visitor who doubts it looks first *@
     <div class="ah-proof">
         <ul class="ah-proof-list" aria-label="@Localizer[nameof(AppStrings.AppHomeNumbersLabel)]">
-            @foreach (var (number, label) in AppHomeNumbers.Of(Localizer))
+            @foreach (var (number, label, url) in AppHomeNumbers.Of(Localizer))
             {
-                @* Isolated left to right, or a right-to-left page shows 120+ as +120 *@
-                <li><strong><bdi dir="ltr">@number</bdi></strong> @label</li>
+                @* Isolated left to right, or a right-to-left page shows 120+ as +120. The stars link to the repository they count. *@
+                <li>@if (url is null)
+                    {
+                        <text><strong><bdi dir="ltr">@number</bdi></strong> @label</text>
+                    }
+                    else
+                    {
+                        <BitLink Href="@url" Target="_blank" Class="ah-proof-link"><strong><bdi dir="ltr">@number</bdi></strong> @label</BitLink>
+                    }</li>
             }
         </ul>
         <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.AppHomeBitFabricIsBuiltOnBitPlatformOpenOn)]</BitText>
@@ -75,7 +84,7 @@
         <BitText Typography="BitTypography.H5" Element="p" Class="ah-band-line">@Localizer[nameof(AppStrings.AppHomeOwnLine)]</BitText>
     </section>
 
-    @* 2. What every project starts with, nine cards with their films or notes; the rest is on /features *@
+    @* 2. What every project starts with, ten cards with their films or notes; the rest is on /features *@
     <section class="ah-band" id="ah-day-one" aria-labelledby="ah-day-one-title">
         <header class="ah-band-head">
             <AppHomeBandTitle Anchor="day-one" Element="@sectionHeading" Text="@Localizer[nameof(AppStrings.AppHomeDayOneTitle)]" />
