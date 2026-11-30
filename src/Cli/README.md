@@ -554,7 +554,7 @@ With `bit telemetry all`, or a yes to the question the first `bit new` asks, it 
 | turn it off in CI or a container | `BIT_CLI_TELEMETRY=off`, or `DO_NOT_TRACK=1`, or `DOTNET_CLI_TELEMETRY_OPTOUT=1` |
 | see exactly what would be sent | `BIT_CLI_TELEMETRY=log` prints every item to stderr and sends nothing |
 
-The data goes to Azure Monitor (Application Insights). A build without a telemetry endpoint, like a local one, sends nothing.
+The data goes to Azure Monitor (Application Insights). A build without a telemetry endpoint, like a local one, sends nothing there; the template options of a new project's trial request still go to bit Fabric when you share what you pick.
 
 ## Where this build comes from
 
