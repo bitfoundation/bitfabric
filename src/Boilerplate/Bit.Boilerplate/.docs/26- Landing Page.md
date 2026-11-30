@@ -18,8 +18,7 @@ rest.
 ## Run it
 
 - `bit new` and `bit setup` build it and open it in the browser right after the Workbench.
-- Run `dotnet watch` in `src/LandingPage/Boilerplate.LandingPage.Server`, or start the `landingpage` resource from the
-  Aspire dashboard, where it waits for a start rather than starting with the app.
+- Run `dotnet watch` in `src/LandingPage/Boilerplate.LandingPage.Server`, on its own and never from Aspire.
 - It needs no database and no keys: without an AI key the chat streams a sample answer, and without an SMTP server
   the waitlist emails are written to the log (under Aspire they land in Mailpit).
 

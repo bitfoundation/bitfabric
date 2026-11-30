@@ -113,11 +113,7 @@ Before implementing any changes, you **MUST** complete the following:
 <!--#elif (aspire == true)-->
 -   **Report the running app**: Once `aspire start` reports `serverweb` healthy, check that its URLs respond, then give the user a short list with one line on what each is for: the local `serverweb` URL, the Aspire dashboard login URL, and the `smtp` (Mailpit) inbox URL where the app's outgoing emails land.
 <!--#endif-->
-<!--#if (aspire == true)-->
--   **Run the landing page**: Start the `landingpage` resource from the Aspire dashboard, where it waits for a start, or run `dotnet watch` in src/LandingPage/Boilerplate.LandingPage.Server.
-<!--#else-->
--   **Run the landing page**: Run `dotnet watch` in src/LandingPage/Boilerplate.LandingPage.Server.
-<!--#endif-->
+-   **Run the landing page**: Run `dotnet watch` in src/LandingPage/Boilerplate.LandingPage.Server, on its own and never from Aspire.
 -   **Assume hot reload is working**: `.cs`, `.razor`, `.scss` and `.ts` changes are picked up automatically by the running app, so after an edit do NOT rebuild the project and do NOT reload/refresh the web app. Only rebuild or refresh if you can't see what you were expecting after your change.
 <!--#if (advancedTests == true)-->
 -   **Run tests**: Run `dotnet test` in the src/Tests directory, in src/WorkbenchTests for the Workbench, and in src/LandingPage/Boilerplate.LandingPage.Tests for the landing page.
