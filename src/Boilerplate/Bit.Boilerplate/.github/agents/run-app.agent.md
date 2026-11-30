@@ -11,6 +11,17 @@ commands themselves are in `AGENTS.md` section 4.
 
 ## 1. Start it, or use the one that runs
 
+- The landing page (`src/LandingPage`) is a site of its own that the app's run doesn't start; section 3 of the
+  **landing-page** skill (`.github/agents/landing-page.agent.md`) says how to run it.
+- So is the Workbench (`src/Workbench`). To run or open it, follow section 1 of the **workbench** skill
+  (`.github/agents/workbench.agent.md`) even when nothing else in that skill applies: it has to run in dev mode, with you
+  connected to its review and listening to the comments the user leaves on it.
+- When the user asks for the Workbench, the landing page or a part of one of them, run that site alone, with
+  `dotnet watch` in its folder, never from Aspire, and don't start the app for it; for a public link, make one yourself
+  with a TryCloudflare quick tunnel and hand it to them.
+
+For the app itself:
+
 <!--#if (aspire == true)-->
 - If the app is already running (`aspire ps`), use it: hot reload picks up `.cs`, `.razor`, `.scss` and `.ts` edits.
   Otherwise run `aspire start`, then wait for it with `aspire wait serverweb` under a time limit, instead of sleeping.
@@ -21,14 +32,6 @@ commands themselves are in `AGENTS.md` section 4.
   instead of sleeping.
 <!--#endif-->
 - Ready means a page answers, not that a process started: load the home page once before the first step.
-- The landing page (`src/LandingPage`) is a site of its own that the app's run doesn't start; section 3 of the
-  **landing-page** skill (`.github/agents/landing-page.agent.md`) says how to run it.
-- So is the Workbench (`src/Workbench`). To run or open it, follow section 1 of the **workbench** skill
-  (`.github/agents/workbench.agent.md`) even when nothing else in that skill applies: it has to run in dev mode, with you
-  connected to its review and listening to the comments the user leaves on it.
-- When the user asks for a part of the Workbench or of the landing page, it's the same: run that site on its own with
-  `dotnet watch` in its folder, never from Aspire, and for a public link make one yourself with a TryCloudflare quick
-  tunnel and hand it to them.
 
 ## 2. Edit while it runs
 
