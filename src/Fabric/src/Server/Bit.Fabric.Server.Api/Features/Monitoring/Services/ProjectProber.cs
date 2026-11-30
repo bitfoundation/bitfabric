@@ -138,6 +138,17 @@ public partial class ProjectProber
 
         await dbContext.SaveChangesAsync(cancellationToken);
 
+        // Counted as soon as they're saved: a later step that fails leaves them saved, and the next round makes neither again.
+        if (change is not null)
+        {
+            GrowthMetrics.IncidentChanged(change.Kind, change.Incident);
+        }
+
+        if (connectionLost)
+        {
+            GrowthMetrics.Disconnected(project.ConnectionProblem, project.Environment);
+        }
+
         // The project the app says it is, once its report names one (bitfabric-internal/specs/monitoring.md, The approval
         // links an app to a project).
         if (probe.Outcome is ProjectProbeOutcome.Read && project.ReportedProjectId is { } reportedProjectId)
@@ -150,8 +161,6 @@ public partial class ProjectProber
         // After the round is saved, so an alert never names an incident that isn't.
         if (change is not null)
         {
-            GrowthMetrics.IncidentChanged(change.Kind, change.Incident);
-
             await alerter.Notify(project, change.Incident, change.Kind, cancellationToken);
 
             // The status page's followers hear when it begins and when it's over, in their language.
@@ -160,8 +169,6 @@ public partial class ProjectProber
 
         if (connectionLost)
         {
-            GrowthMetrics.Disconnected(project.ConnectionProblem, project.Environment);
-
             await alerter.NotifyConnectionLost(project, cancellationToken);
         }
 

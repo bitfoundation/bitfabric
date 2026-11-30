@@ -418,13 +418,14 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
     public async Task<MonitoringDto> Disconnect(Guid id, CancellationToken cancellationToken)
     {
         // Without the Version check the other updates make, as SetLocations: the probe job writes the row every minute.
-        // Nothing reads the app from here on, so whatever it was is no data now.
-        var updated = await DbContext.Monitorings.Where(project => project.Id == id)
-                                              .ExecuteUpdateAsync(setters => setters.SetProperty(project => project.ConnectionStatus, ProjectConnectionStatus.Disconnected)
-                                                                                    .SetProperty(project => project.ConnectionProblem, (string?)null)
-                                                                                    .SetProperty(project => project.Health, ProjectHealth.NoData), cancellationToken);
+        // Nothing reads the app from here on, so whatever it was is no data now. Only one still connected changes, so a request
+        // the client retries after its first try went through is counted once.
+        var disconnected = await DbContext.Monitorings.Where(project => project.Id == id && project.ConnectionStatus != ProjectConnectionStatus.Disconnected)
+                                                   .ExecuteUpdateAsync(setters => setters.SetProperty(project => project.ConnectionStatus, ProjectConnectionStatus.Disconnected)
+                                                                                         .SetProperty(project => project.ConnectionProblem, (string?)null)
+                                                                                         .SetProperty(project => project.Health, ProjectHealth.NoData), cancellationToken);
 
-        if (updated is 0)
+        if (disconnected is 0 && await DbContext.Monitorings.AnyAsync(project => project.Id == id, cancellationToken) is false)
             throw new ResourceNotFoundException(Localizer[nameof(AppStrings.ResourceNotFoundException)]);
 
         // The approval's tokens go: bit Fabric keeps no key to an app it no longer watches. The app has no way to be told
@@ -439,7 +440,10 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
 
         var monitoring = await DbContext.Monitorings.AsNoTracking().FirstAsync(project => project.Id == id, cancellationToken);
 
-        GrowthMetrics.Disconnected(problem: null, monitoring.Environment);
+        if (disconnected is not 0)
+        {
+            GrowthMetrics.Disconnected(problem: null, monitoring.Environment);
+        }
 
         return monitoring.Map();
     }

@@ -14,7 +14,7 @@ public class GrowthMetricsTests
 {
     public Microsoft.VisualStudio.TestTools.UnitTesting.TestContext TestContext { get; set; } = default!;
 
-    [TestMethod, TestCategory("IntegrationTest")]
+    [TestMethod, TestCategory("IntegrationTest"), DoNotParallelize]
     public async Task SigningUpAndIn_Should_BeCounted_WithNothingOfThePerson()
     {
         using var recorder = new MetricRecorder("account.sign_ups", "account.sign_ins");
@@ -26,10 +26,13 @@ public class GrowthMetricsTests
         await using var client = server.CreateAppClient();
         await client.AuthManager.SignIn(new() { Email = email, Password = TestUsers.Password }, TestContext.CancellationToken);
 
-        Assert.IsTrue(recorder.Has("account.sign_ups", ("account.sign_up.via", GrowthMetrics.ViaForm)), "The sign up page's account.");
-        Assert.IsTrue(recorder.Has("account.sign_ins", ("account.sign_in.method", "password"), ("account.sign_in.two_factor", false)), "The sign-in with the password.");
+        Assert.AreEqual(1, recorder.Count("account.sign_ups"), "The one account made.");
+        Assert.AreEqual(1, recorder.Count("account.sign_ups", ("account.sign_up.via", GrowthMetrics.ViaForm)), "The sign up page's account.");
+        Assert.AreEqual(2, recorder.Count("account.sign_ins"), "Confirming the email signs in, then the password does.");
+        Assert.AreEqual(1, recorder.Count("account.sign_ins", ("account.sign_in.method", "email"), ("account.sign_in.two_factor", false)), "The sign-in that confirming the email makes.");
+        Assert.AreEqual(1, recorder.Count("account.sign_ins", ("account.sign_in.method", "password"), ("account.sign_in.two_factor", false)), "The sign-in with the password.");
 
-        // Every sign-up and sign-in of every test running meanwhile: none carries an address, a name or an id.
+        // None carries an address, a name or an id.
         var localPart = email.Split('@')[0];
         foreach (var tag in recorder.AllTags)
         {
@@ -39,7 +42,7 @@ public class GrowthMetricsTests
     }
 
     /// <summary>A visitor's copy of the line is counted in the browser, by the command and the computer only.</summary>
-    [TestMethod, TestCategory("UITest"), Retry(2)]
+    [TestMethod, TestCategory("UITest"), Retry(2), DoNotParallelize]
     public async Task CopyingTheLine_Should_BeCounted_WithoutTheProjectsName()
     {
         using var recorder = new MetricRecorder("site.lines_copied");
@@ -58,7 +61,8 @@ public class GrowthMetricsTests
 
         cut.WaitForElement(".np-line-copy").Click();
 
-        cut.WaitForAssertion(() => Assert.IsTrue(recorder.Has("site.lines_copied", ("site.line.command", "new"), ("site.line.computer", "linux"))));
+        cut.WaitForAssertion(() => Assert.AreEqual(1, recorder.Count("site.lines_copied", ("site.line.command", "new"), ("site.line.computer", "linux"))));
+        Assert.AreEqual(1, recorder.Count("site.lines_copied"), "The one copy.");
         foreach (var tag in recorder.AllTags)
         {
             Assert.DoesNotContain("Bluebird", tag);

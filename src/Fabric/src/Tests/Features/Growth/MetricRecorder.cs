@@ -4,9 +4,9 @@ using System.Diagnostics.Metrics;
 namespace Bit.Fabric.Tests.Features.Growth;
 
 /// <summary>
-/// The measurements of the app's own meter, recorded while a test runs. The server runs in the tests' process, and the tests
-/// run in parallel, so it holds other tests' measurements too: assert what has to be there, or what may never be, never a
-/// total.
+/// The measurements of the app's own meter, recorded while a test runs. The meter is one for the whole process, which every
+/// test's server runs in, so a test that records is [DoNotParallelize]: MSTest runs those after the others, one at a time,
+/// and what the recorder holds is that test's own.
 /// </summary>
 public sealed class MetricRecorder : IDisposable
 {
@@ -30,9 +30,9 @@ public sealed class MetricRecorder : IDisposable
     /// <summary>The tags of each measurement of <paramref name="instrument"/>.</summary>
     public IReadOnlyList<Dictionary<string, object?>> Of(string instrument) => [.. measurements.Where(m => m.Instrument == instrument).Select(m => m.Tags)];
 
-    /// <summary>Whether <paramref name="instrument"/> was measured with all of <paramref name="tags"/>.</summary>
-    public bool Has(string instrument, params (string Name, object? Value)[] tags)
-        => Of(instrument).Any(measurement => tags.All(tag => measurement.TryGetValue(tag.Name, out var value) && Equals(value, tag.Value)));
+    /// <summary>How many times <paramref name="instrument"/> was measured with all of <paramref name="tags"/>.</summary>
+    public int Count(string instrument, params (string Name, object? Value)[] tags)
+        => Of(instrument).Count(measurement => tags.All(tag => measurement.TryGetValue(tag.Name, out var value) && Equals(value, tag.Value)));
 
     /// <summary>Every tag of every measurement, as text.</summary>
     public IEnumerable<string> AllTags => measurements.SelectMany(m => m.Tags.Select(tag => $"{m.Instrument} {tag.Key}={tag.Value}"));
