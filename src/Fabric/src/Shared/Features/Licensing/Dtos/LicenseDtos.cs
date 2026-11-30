@@ -28,6 +28,13 @@ public partial class TrialLicenseRequestDto
     /// </summary>
     [MaxLength(40, ErrorMessage = nameof(AppStrings.MaxLengthAttribute_ValidationError))]
     public string? Ci { get; set; }
+
+    /// <summary>
+    /// The bit Boilerplate options the project was made with, by name (<c>database</c>: <c>PostgreSQL</c>, <c>aspire</c>:
+    /// <c>true</c>, ...), sent only by someone who shares what they pick with bit CLI; null otherwise. Kept to learn which
+    /// parts of the template projects use: the trial is the same with them or without them.
+    /// </summary>
+    public Dictionary<string, string>? Options { get; set; }
 }
 
 /// <summary>What the license page sends for a project's free license, from the link bit CLI printed.</summary>

@@ -3,6 +3,10 @@ namespace Bit.Fabric.Client.Core.Components.Pages.Home;
 /// <summary>What the home page, <c>/features</c> and <c>/contents</c> show: the numbers that earn trust, and where they and the live demo are.</summary>
 public static class AppHomeNumbers
 {
+    /// <summary>
+    /// bit platform's repository, whose stars the numbers count: the stars link to it, on the page and in its text copy, so a
+    /// reader, or the AI it asks, that looks for them finds them there rather than in bit Fabric's own repository.
+    /// </summary>
     public const string GitHubUrl = "https://github.com/bitfoundation/bitplatform";
 
     /// <summary>The bit platform team's admin panel demo on the web, built on the same template.</summary>
@@ -23,11 +27,12 @@ public static class AppHomeNumbers
     public const string Downloads = "10M+";
     public const string ImprovementsAMonth = "500+";
 
-    public static (string Number, string Label)[] Of(IStringLocalizer<AppStrings> localizer) =>
+    /// <summary>The numbers with their labels, and where the one that can be checked is checked: the stars, on GitHub.</summary>
+    public static (string Number, string Label, string? Url)[] Of(IStringLocalizer<AppStrings> localizer) =>
     [
-        (GitHubStars, localizer[nameof(AppStrings.AppHomeGitHubStars)]),
-        (Contributors, localizer[nameof(AppStrings.AppHomeContributors)]),
-        (Downloads, localizer[nameof(AppStrings.AppHomeDownloads)]),
-        (ImprovementsAMonth, localizer[nameof(AppStrings.AppHomeImprovementsAMonth)])
+        (GitHubStars, localizer[nameof(AppStrings.AppHomeGitHubStars)], GitHubUrl),
+        (Contributors, localizer[nameof(AppStrings.AppHomeContributors)], null),
+        (Downloads, localizer[nameof(AppStrings.AppHomeDownloads)], null),
+        (ImprovementsAMonth, localizer[nameof(AppStrings.AppHomeImprovementsAMonth)], null)
     ];
 }

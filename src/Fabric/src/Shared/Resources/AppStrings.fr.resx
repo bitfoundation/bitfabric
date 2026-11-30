@@ -3079,9 +3079,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <data name="AppHomeAndTheAppReadsItAtOnce" xml:space="preserve">
     <value>...et l’application le lit aussitôt.</value>
   </data>
-    <data name="AppHomeAndTheMoneyIsYours" xml:space="preserve">
-    <value>...et l’argent est à vous.</value>
-  </data>
     <data name="AppHomeAndTheNextScanShowsIt" xml:space="preserve">
     <value>...et le prochain scan l’affiche.</value>
   </data>
@@ -4186,9 +4183,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <data name="AppHomeUsersCanEarnSomethingByWatchingAnAd" xml:space="preserve">
     <value>Les utilisateurs peuvent gagner quelque chose en regardant une publicité...</value>
   </data>
-    <data name="AppHomeUsersPayInsideTheApp" xml:space="preserve">
-    <value>Les utilisateurs paient dans l’application...</value>
-  </data>
     <data name="AppHomeUsersSignInWithAnAccountTheyAlready" xml:space="preserve">
     <value>Les utilisateurs se connectent avec un compte qu’ils ont déjà...</value>
   </data>
@@ -4824,9 +4818,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   </data>
     <data name="AppHomeSwitchBetweenAccountsWithoutSigning" xml:space="preserve">
     <value>Passez d’un compte à l’autre sans vous déconnecter.</value>
-  </data>
-    <data name="AppHomeTakePaymentsInTheApp" xml:space="preserve">
-    <value>Acceptez les paiements dans l’application.</value>
   </data>
     <data name="AppHomeTelemetry" xml:space="preserve">
     <value>Télémétrie</value>

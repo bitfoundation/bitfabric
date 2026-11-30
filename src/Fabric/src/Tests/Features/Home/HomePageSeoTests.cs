@@ -90,7 +90,7 @@ public partial class HomePageSeoTests
         AssertHasStatusNoticeNote(html);
         // The numbers in the answers are AppHomeNumbers', the ones under the hero, not a copy in each language
         var builtOn = string.Format(AppStrings.AppHomeAnswerBuiltOn, AppHomeNumbers.GitHubStars, AppHomeNumbers.Contributors, AppHomeNumbers.Downloads);
-        foreach (var answer in new[] { AppStrings.AppHomeAnswerAISeesCode, AppStrings.AppHomeAnswerDeveloper, builtOn, AppStrings.AppHomeAnswerMac })
+        foreach (var answer in new[] { AppStrings.AppHomeAnswerAISeesCode, AppStrings.AppHomeAnswerDeveloper, AppStrings.AppHomeAnswerSetup, AppStrings.AppHomeAnswerRunning, builtOn, AppStrings.AppHomeAnswerMac })
         {
             Assert.IsTrue(Contains(html, answer), $"The answer \"{answer}\" is in the page, though its question is closed.");
         }
