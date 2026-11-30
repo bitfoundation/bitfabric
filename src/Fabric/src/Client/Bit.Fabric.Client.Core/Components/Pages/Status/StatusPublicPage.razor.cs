@@ -37,6 +37,8 @@ public partial class StatusPublicPage
             return;
         }
 
+        SiteMetrics.StatusPageViewed();
+
         var zone = TimeZoneService.CurrentTimeZone;
 
         rows = [.. status.Components.Select(component =>

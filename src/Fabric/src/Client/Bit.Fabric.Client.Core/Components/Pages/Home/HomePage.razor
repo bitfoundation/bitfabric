@@ -31,8 +31,8 @@
         <div class="ah-actions" @ref="heroActions">
             @* A real app is a smaller step than an install for someone who doubts it. It's offered as how complete a project can
                be on day one, not as the team's best demo, which it isn't *@
-            <BitButton Href="@GetStartedUrl" IconName="@BitIconName.Rocket">@Localizer[nameof(AppStrings.AppHomeGetStarted)]</BitButton>
-            <BitButton Variant="BitVariant.Outline" Href="@AppHomeNumbers.AdminPanelDemoUrl" Target="_blank" IconName="@BitIconName.OpenInNewWindow"
+            <BitButton Href="@GetStartedUrl" IconName="@BitIconName.Rocket" OnClick="@(WrapHandled(() => Cta("get_started", "hero")))">@Localizer[nameof(AppStrings.AppHomeGetStarted)]</BitButton>
+            <BitButton Variant="BitVariant.Outline" Href="@AppHomeNumbers.AdminPanelDemoUrl" Target="_blank" IconName="@BitIconName.OpenInNewWindow" OnClick="@(WrapHandled(() => Cta("see_it_running", "hero")))"
                        Title="@Localizer[nameof(AppStrings.AppHomeSeeDayOneTitle)]">
                 @Localizer[nameof(AppStrings.AppHomeSeeDayOne)]
             </BitButton>
@@ -95,7 +95,7 @@
                 </AppHomeFeatureCard>
             }
         </div>
-        <BitButton Variant="BitVariant.Outline" Href="@FeaturesUrl" Class="ah-band-link">@Localizer[nameof(AppStrings.AppHomeSeeEverythingAProjectStartsWith)]</BitButton>
+        <BitButton Variant="BitVariant.Outline" Href="@FeaturesUrl" Class="ah-band-link" OnClick="@(WrapHandled(() => Cta("features", "band")))">@Localizer[nameof(AppStrings.AppHomeSeeEverythingAProjectStartsWith)]</BitButton>
     </section>
 
     @* 3. The two edges and bit Fabric between them *@
@@ -106,7 +106,7 @@
         </header>
         <AppHomeComparison />
         @* The same, one by one and with every fact's source *@
-        <BitButton Variant="BitVariant.Outline" Href="@CompareUrl" IconName="@BitIconName.Table" Class="ah-band-link">@Localizer[nameof(AppStrings.AppHomeSeeCompare)]</BitButton>
+        <BitButton Variant="BitVariant.Outline" Href="@CompareUrl" IconName="@BitIconName.Table" Class="ah-band-link" OnClick="@(WrapHandled(() => Cta("compare", "band")))">@Localizer[nameof(AppStrings.AppHomeSeeCompare)]</BitButton>
     </section>
 
     @* 4. A cost to predict: this site's own bill, then what a visitor's minimum is and what comes on top *@
@@ -123,7 +123,7 @@
             </BitText>
         </div>
         @* Why a real app's whole bill comes out lower *@
-        <BitButton Variant="BitVariant.Outline" Href="@CostUrl" IconName="@BitIconName.Lightbulb" Class="ah-band-link">@Localizer[nameof(AppStrings.CostLink)]</BitButton>
+        <BitButton Variant="BitVariant.Outline" Href="@CostUrl" IconName="@BitIconName.Lightbulb" Class="ah-band-link" OnClick="@(WrapHandled(() => Cta("cost", "band")))">@Localizer[nameof(AppStrings.CostLink)]</BitButton>
     </section>
 
     @* 5. What keeps running and what stops, if bit Fabric does: the question a visitor who has seen platforms close asks first *@
@@ -163,8 +163,8 @@
         </div>
         @* How the third step goes in each agent, and the tool the line installs *@
         <div class="ah-band-links">
-            <BitButton Variant="BitVariant.Outline" Href="@ForUrl" IconName="@BitIconName.Robot">@Localizer[nameof(AppStrings.ForSeeEveryAgent)]</BitButton>
-            <BitButton Variant="BitVariant.Outline" Href="@CliUrl" IconName="@BitIconName.CommandPrompt">@Localizer[nameof(AppStrings.AppHomeSeeCli)]</BitButton>
+            <BitButton Variant="BitVariant.Outline" Href="@ForUrl" IconName="@BitIconName.Robot" OnClick="@(WrapHandled(() => Cta("agents", "band")))">@Localizer[nameof(AppStrings.ForSeeEveryAgent)]</BitButton>
+            <BitButton Variant="BitVariant.Outline" Href="@CliUrl" IconName="@BitIconName.CommandPrompt" OnClick="@(WrapHandled(() => Cta("cli", "band")))">@Localizer[nameof(AppStrings.AppHomeSeeCli)]</BitButton>
         </div>
     </section>
 
@@ -183,22 +183,22 @@
         </div>
         @* The two questions the four above leave, each with a page of its own *@
         <div class="ah-band-links">
-            <BitButton Variant="BitVariant.Outline" Href="@PricingUrl" IconName="@BitIconName.Savings">@Localizer[nameof(AppStrings.AppHomeSeePricing)]</BitButton>
-            <BitButton Variant="BitVariant.Outline" Href="@TrustUrl" IconName="@BitIconName.Shield">@Localizer[nameof(AppStrings.AppHomeSeeTrust)]</BitButton>
+            <BitButton Variant="BitVariant.Outline" Href="@PricingUrl" IconName="@BitIconName.Savings" OnClick="@(WrapHandled(() => Cta("pricing", "band")))">@Localizer[nameof(AppStrings.AppHomeSeePricing)]</BitButton>
+            <BitButton Variant="BitVariant.Outline" Href="@TrustUrl" IconName="@BitIconName.Shield" OnClick="@(WrapHandled(() => Cta("trust", "band")))">@Localizer[nameof(AppStrings.AppHomeSeeTrust)]</BitButton>
         </div>
     </section>
 
     <section class="ah-final" @ref="finalBand">
         <BitText Typography="BitTypography.H3" Element="@sectionHeading">@Localizer[nameof(AppStrings.AppHomeFinalTitle)]</BitText>
         <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.AppHomeFinalText)]</BitText>
-        <BitButton Href="@GetStartedUrl" IconName="@BitIconName.Rocket">@Localizer[nameof(AppStrings.AppHomeGetStarted)]</BitButton>
+        <BitButton Href="@GetStartedUrl" IconName="@BitIconName.Rocket" OnClick="@(WrapHandled(() => Cta("get_started", "end")))">@Localizer[nameof(AppStrings.AppHomeGetStarted)]</BitButton>
     </section>
 </div>
 
 @* "Get started" at hand down the page, as a tab on the screen's edge *@
 <div class="ah-dock @(IsCtaShown ? "is-shown" : null)" inert="@(IsCtaShown is false)">
     <div class="ah-dock-inner">
-        <BitButton Href="@GetStartedUrl" IconName="@BitIconName.Rocket" Class="ah-dock-button">@Localizer[nameof(AppStrings.AppHomeGetStarted)]</BitButton>
+        <BitButton Href="@GetStartedUrl" IconName="@BitIconName.Rocket" Class="ah-dock-button" OnClick="@(WrapHandled(() => Cta("get_started", "dock")))">@Localizer[nameof(AppStrings.AppHomeGetStarted)]</BitButton>
     </div>
 </div>
 

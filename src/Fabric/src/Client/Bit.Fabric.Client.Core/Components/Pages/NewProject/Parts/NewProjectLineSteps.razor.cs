@@ -64,6 +64,8 @@ public partial class NewProjectLineSteps
     {
         await clipboard.WriteText(text);
         copiedText = text;
+
+        SiteMetrics.LineCopied(Arguments, Answers.Computer.ToString(), isInstaller: text == InstallLine);
     }
 
     /// <summary>The line's words, each kept on one piece, so a line wraps between words and never inside an option like --database.</summary>

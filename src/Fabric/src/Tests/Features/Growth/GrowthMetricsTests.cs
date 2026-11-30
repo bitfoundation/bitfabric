@@ -1,0 +1,97 @@
+using Bit.Fabric.Client.Core.Components.Pages.NewProject;
+using Bit.Fabric.Client.Core.Components.Pages.NewProject.Parts;
+using Bit.Fabric.Server.Api.Features.Growth;
+using Bunit;
+
+namespace Bit.Fabric.Tests.Features.Growth;
+
+/// <summary>
+/// The business numbers the server and the pages report as metrics (bitfabric-internal/specs/growth.md, Business metrics):
+/// counted where they happen, and with tags of a fixed set of values only, never anything of a person or a project.
+/// </summary>
+[TestClass]
+public class GrowthMetricsTests
+{
+    public Microsoft.VisualStudio.TestTools.UnitTesting.TestContext TestContext { get; set; } = default!;
+
+    [TestMethod, TestCategory("IntegrationTest")]
+    public async Task SigningUpAndIn_Should_BeCounted_WithNothingOfThePerson()
+    {
+        using var recorder = new MetricRecorder("account.sign_ups", "account.sign_ins");
+
+        await using var server = new AppTestServer();
+        await server.Build().Start(TestContext.CancellationToken);
+
+        var email = await TestUsers.SignUp(server, TestContext.CancellationToken);
+        await using var client = server.CreateAppClient();
+        await client.AuthManager.SignIn(new() { Email = email, Password = TestUsers.Password }, TestContext.CancellationToken);
+
+        Assert.IsTrue(recorder.Has("account.sign_ups", ("account.sign_up.via", GrowthMetrics.ViaForm)), "The sign up page's account.");
+        Assert.IsTrue(recorder.Has("account.sign_ins", ("account.sign_in.method", "password"), ("account.sign_in.two_factor", false)), "The sign-in with the password.");
+
+        // Every sign-up and sign-in of every test running meanwhile: none carries an address, a name or an id.
+        var localPart = email.Split('@')[0];
+        foreach (var tag in recorder.AllTags)
+        {
+            Assert.DoesNotContain("@", tag);
+            Assert.DoesNotContain(localPart, tag);
+        }
+    }
+
+    /// <summary>A visitor's copy of the line is counted in the browser, by the command and the computer only.</summary>
+    [TestMethod, TestCategory("UITest"), Retry(2)]
+    public async Task CopyingTheLine_Should_BeCounted_WithoutTheProjectsName()
+    {
+        using var recorder = new MetricRecorder("site.lines_copied");
+
+        await using var server = new AppTestServer();
+        await server.Build().Start(TestContext.CancellationToken);
+        await using var ctx = server.CreateBunitContext();
+
+        var state = new NewProjectState();
+        state.Restore(key => key is "name" ? "Bluebird" : null);
+        state.PickComputer(Client.Core.Components.Pages.NewProject.Data.NewProjectComputer.Linux);
+
+        var cut = ctx.Render<CascadingValue<NewProjectState>>(parameters => parameters
+            .Add(p => p.Value, state)
+            .AddChildContent<NewProjectLineSteps>(line => line.Add(p => p.Arguments, "new Bluebird --yes").Add(p => p.Name, "Bluebird")));
+
+        cut.WaitForElement(".np-line-copy").Click();
+
+        cut.WaitForAssertion(() => Assert.IsTrue(recorder.Has("site.lines_copied", ("site.line.command", "new"), ("site.line.computer", "linux"))));
+        foreach (var tag in recorder.AllTags)
+        {
+            Assert.DoesNotContain("Bluebird", tag);
+        }
+    }
+
+    [TestMethod, TestCategory("UnitTest")]
+    [DataRow(null, "production")]
+    [DataRow("Production", "production")]
+    [DataRow(" test ", "test")]
+    [DataRow("Staging", "staging")]
+    [DataRow("Acme EU-West", "other")]
+    public void AnEnvironment_Should_BeOneOfFourValues_NotTheTeamsOwnName(string? environment, string expected)
+    {
+        Assert.AreEqual(expected, GrowthMetrics.EnvironmentOf(environment));
+    }
+
+    [TestMethod, TestCategory("UnitTest")]
+    [DataRow("DomainAndCertificate", "domain_and_certificate")]
+    [DataRow("WebAuthn", "web_authn")]
+    [DataRow("Sms", "sms")]
+    [DataRow("ApprovalWithdrawn", "approval_withdrawn")]
+    public void AValue_Should_BeWrittenTheWayOpenTelemetryWritesValues(string value, string expected)
+    {
+        Assert.AreEqual(expected, GrowthMetrics.SnakeCase(value));
+    }
+
+    [TestMethod, TestCategory("UnitTest")]
+    [DataRow("new Bluebird --yes", "new")]
+    [DataRow("setup https://github.com/acme/Bluebird --yes", "setup")]
+    [DataRow("Bluebird", "other")]
+    public void ALinesCommand_Should_BeKept_WithoutItsProject(string arguments, string expected)
+    {
+        Assert.AreEqual(expected, SiteMetrics.CommandOf(arguments));
+    }
+}

@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Net;
 using System.Net.Http.Headers;
+using Bit.Fabric.Server.Api.Features.Growth;
 using Bit.Fabric.Server.Api.Features.Monitoring.Models;
 using Bit.Fabric.Shared.Features.Diagnostic;
 using Bit.Fabric.Shared.Features.Monitoring;
@@ -149,6 +150,8 @@ public partial class ProjectProber
         // After the round is saved, so an alert never names an incident that isn't.
         if (change is not null)
         {
+            GrowthMetrics.IncidentChanged(change.Kind, change.Incident);
+
             await alerter.Notify(project, change.Incident, change.Kind, cancellationToken);
 
             // The status page's followers hear when it begins and when it's over, in their language.
@@ -157,6 +160,8 @@ public partial class ProjectProber
 
         if (connectionLost)
         {
+            GrowthMetrics.Disconnected(project.ConnectionProblem, project.Environment);
+
             await alerter.NotifyConnectionLost(project, cancellationToken);
         }
 

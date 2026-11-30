@@ -5118,4 +5118,169 @@
     <data name="TelemetryDeleteAlertMessage" xml:space="preserve">
         <value>AI شما هر وقت بخواهید می‌تواند دوباره تعریفش کند.</value>
     </data>
+    <data name="TelemetryGroupVisitors" xml:space="preserve">
+        <value>از بازدید تا مشتری</value>
+    </data>
+    <data name="TelemetryGroupMonitoringUse" xml:space="preserve">
+        <value>استفاده از monitoring</value>
+    </data>
+    <data name="TelemetryGroupCli" xml:space="preserve">
+        <value>bit CLI</value>
+    </data>
+    <data name="TelemetryNew" xml:space="preserve">
+        <value>جدید</value>
+    </data>
+    <data name="TelemetryNewTip" xml:space="preserve">
+        <value>کارتی که metric های تازه‌ی اپ ممکنش کردند.</value>
+    </data>
+    <data name="TelemetryCardSignUpWays" xml:space="preserve">
+        <value>حساب‌های تازه به تفکیک راه</value>
+    </data>
+    <data name="TelemetryCardSignUpWaysLine" xml:space="preserve">
+        <value>هر حساب تازه چطور ساخته شد.</value>
+    </data>
+    <data name="TelemetryCardSignInMethods" xml:space="preserve">
+        <value>ورودها به تفکیک روش</value>
+    </data>
+    <data name="TelemetryCardSignInMethodsLine" xml:space="preserve">
+        <value>کاربران در قدم اول با چه روشی وارد شدند.</value>
+    </data>
+    <data name="TelemetryCardCallsToAction" xml:space="preserve">
+        <value>دکمه‌های دعوت به اقدام</value>
+    </data>
+    <data name="TelemetryCardCallsToActionLine" xml:space="preserve">
+        <value>کلیک روی دکمه‌های صفحه‌ی اول.</value>
+    </data>
+    <data name="TelemetryCardNewProject" xml:space="preserve">
+        <value>صفحه‌ی پروژه‌ی تازه</value>
+    </data>
+    <data name="TelemetryCardNewProjectLine" xml:space="preserve">
+        <value>بازدیدهایی که به هر مرحله رسیدند، و خط‌هایی که کپی شد.</value>
+    </data>
+    <data name="TelemetryCardEvaluations" xml:space="preserve">
+        <value>ارزیابی‌های AI</value>
+    </data>
+    <data name="TelemetryCardEvaluationsLine" xml:space="preserve">
+        <value>ارزیابی AI بازدیدکنندگان از bit Fabric، به تفکیک این‌که قانعشان کرد یا نه.</value>
+    </data>
+    <data name="TelemetryCardMcpTools" xml:space="preserve">
+        <value>فراخوانی ابزارهای MCP</value>
+    </data>
+    <data name="TelemetryCardMcpToolsLine" xml:space="preserve">
+        <value>ابزارهایی که AI agent ها بیشتر از همه صدا زدند.</value>
+    </data>
+    <data name="TelemetryCardStatusViews" xml:space="preserve">
+        <value>بازدید status page</value>
+    </data>
+    <data name="TelemetryCardStatusViewsLine" xml:space="preserve">
+        <value>status page های عمومی که باز شدند.</value>
+    </data>
+    <data name="TelemetryCardAppsConnected" xml:space="preserve">
+        <value>اپ‌های وصل‌شده</value>
+    </data>
+    <data name="TelemetryCardAppsConnectedLine" xml:space="preserve">
+        <value>تأییدهای کامل‌شده: پروژه‌های تازه، environment های تازه و اتصال دوباره.</value>
+    </data>
+    <data name="TelemetryCardConnectionsLost" xml:space="preserve">
+        <value>اتصال‌های قطع‌شده</value>
+    </data>
+    <data name="TelemetryCardConnectionsLostLine" xml:space="preserve">
+        <value>environment هایی که bit Fabric دیگر نمی‌خواند، به تفکیک دلیل.</value>
+    </data>
+    <data name="TelemetryCardScansRun" xml:space="preserve">
+        <value>اسکن‌های اجراشده</value>
+    </data>
+    <data name="TelemetryCardScansRunLine" xml:space="preserve">
+        <value>اسکن‌های امنیت، SEO، دامنه و performance که تمام شدند.</value>
+    </data>
+    <data name="TelemetryCardIncidents" xml:space="preserve">
+        <value>incident های بازشده</value>
+    </data>
+    <data name="TelemetryCardIncidentsLine" xml:space="preserve">
+        <value>incident هایی که بیرون از maintenance باز شدند.</value>
+    </data>
+    <data name="TelemetryCardCliCommands" xml:space="preserve">
+        <value>دستورهای اجراشده</value>
+    </data>
+    <data name="TelemetryCardCliCommandsLine" xml:space="preserve">
+        <value>اجرای هر دستور بیرون از CI، و سهمی که موفق شد.</value>
+    </data>
+    <data name="TelemetryCardCliNew" xml:space="preserve">
+        <value>bit new موفق</value>
+    </data>
+    <data name="TelemetryCardCliNewLine" xml:space="preserve">
+        <value>سهم اجراهای bit new بیرون از CI که پروژه را ساختند.</value>
+    </data>
+    <data name="TelemetryCardCliFailing" xml:space="preserve">
+        <value>جاهایی که اجرا شکست می‌خورد</value>
+    </data>
+    <data name="TelemetryCardCliFailingLine" xml:space="preserve">
+        <value>مرحله‌هایی که بیشتر از همه شکست خوردند.</value>
+    </data>
+    <data name="TelemetryWayCode" xml:space="preserve">
+        <value>کد هنگام ورود</value>
+    </data>
+    <data name="TelemetryWayForm" xml:space="preserve">
+        <value>فرم ثبت‌نام</value>
+    </data>
+    <data name="TelemetryWayInvitation" xml:space="preserve">
+        <value>دعوت‌نامه</value>
+    </data>
+    <data name="TelemetryMethodEmail" xml:space="preserve">
+        <value>کد ایمیل</value>
+    </data>
+    <data name="TelemetryMethodExternal" xml:space="preserve">
+        <value>Google یا GitHub</value>
+    </data>
+    <data name="TelemetryMethodPasskey" xml:space="preserve">
+        <value>Passkey</value>
+    </data>
+    <data name="TelemetryMethodPassword" xml:space="preserve">
+        <value>رمز عبور</value>
+    </data>
+    <data name="TelemetryCtaGetStarted" xml:space="preserve">
+        <value>شروع کنید</value>
+    </data>
+    <data name="TelemetryCtaSeeItRunning" xml:space="preserve">
+        <value>ببینید چطور کار می‌کند</value>
+    </data>
+    <data name="TelemetryCtaPricing" xml:space="preserve">
+        <value>قیمت‌ها</value>
+    </data>
+    <data name="TelemetryCtaCompare" xml:space="preserve">
+        <value>مقایسه</value>
+    </data>
+    <data name="TelemetryStepProduct" xml:space="preserve">
+        <value>محصول</value>
+    </data>
+    <data name="TelemetryStepWhatItDoes" xml:space="preserve">
+        <value>چه می‌کند</value>
+    </data>
+    <data name="TelemetryStepDevices" xml:space="preserve">
+        <value>دستگاه‌ها</value>
+    </data>
+    <data name="TelemetryStepGetIt" xml:space="preserve">
+        <value>دریافت</value>
+    </data>
+    <data name="TelemetryStepLineCopied" xml:space="preserve">
+        <value>خط کپی شد</value>
+    </data>
+    <data name="TelemetryConvinced" xml:space="preserve">
+        <value>قانع شد</value>
+    </data>
+    <data name="TelemetryNotConvinced" xml:space="preserve">
+        <value>قانع نشد</value>
+    </data>
+    <data name="TelemetryDidNotSay" xml:space="preserve">
+        <value>چیزی نگفت</value>
+    </data>
+    <data name="TelemetryLostWithdrawn" xml:space="preserve">
+        <value>تأیید پس گرفته شد</value>
+    </data>
+    <data name="TelemetryLostByTeam" xml:space="preserve">
+        <value>تیم قطعش کرد</value>
+    </data>
+    <data name="TelemetryLostReportGone" xml:space="preserve">
+        <value>گزارش دیگر نیست</value>
+    </data>
 </root>

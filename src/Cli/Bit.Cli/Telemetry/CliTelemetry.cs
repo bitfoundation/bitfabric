@@ -1,8 +1,10 @@
 ﻿using System.Diagnostics;
+using System.Diagnostics.Metrics;
 using System.Text;
 using Azure.Monitor.OpenTelemetry.Exporter;
 using Bit.Cli.Infrastructure;
 using OpenTelemetry;
+using OpenTelemetry.Metrics;
 using OpenTelemetry.Resources;
 using OpenTelemetry.Trace;
 
@@ -14,7 +16,22 @@ public sealed class CliTelemetry : IDisposable
 
     public static readonly ActivitySource Source = new(SourceName, BuildInfo.Version);
 
+    /// <summary>
+    /// The runs as numbers, which add up where traces don't: how often each command and each of its steps runs, how it ends
+    /// and how long it takes. Their tags are fields the root span carries at the errors level, so they follow its rules (See
+    /// the README's Telemetry): never the install id, a usage field or anything of the project.
+    /// </summary>
+    public static readonly Meter Meter = new(SourceName, BuildInfo.Version);
+
+    private static readonly Histogram<double> commandDuration = Meter.CreateHistogram<double>("bit.cli.command.duration", "s", "Runs of each command, by how they ended.", tags: null,
+        advice: new() { HistogramBucketBoundaries = [0.5, 1, 2.5, 5, 10, 30, 60, 120, 300, 600, 1_200, 1_800, 3_600] });
+
+    private static readonly Histogram<double> stepDuration = Meter.CreateHistogram<double>("bit.cli.step.duration", "s", "Steps of the commands, by how they ended.", tags: null,
+        advice: new() { HistogramBucketBoundaries = [0.1, 0.5, 1, 2.5, 5, 10, 30, 60, 120, 300, 600, 1_200] });
+
     private readonly OpenTelemetrySdk? sdk;
+    private readonly Stopwatch stopwatch = Stopwatch.StartNew();
+    private TagList commandTags;
     private bool completed;
 
     private CliTelemetry(TelemetryDecision decision, OpenTelemetrySdk? sdk)
@@ -31,9 +48,12 @@ public sealed class CliTelemetry : IDisposable
 
     public static CliTelemetry Disabled(TelemetryDecision decision) => new(decision, null);
 
-    public static CliTelemetry Start(TelemetryDecision decision, CliEnvironment environment, CliSettings settings, string command, bool longRunning, TextWriter logWriter, Action<TracerProviderBuilder>? configure = null)
+    /// <param name="configure">A test's own exporter of the spans, in place of Azure Monitor or the log.</param>
+    /// <param name="configureMetrics">A test's own exporter of the metrics. With <paramref name="configure"/> alone, no metric leaves.</param>
+    public static CliTelemetry Start(TelemetryDecision decision, CliEnvironment environment, CliSettings settings, string command, bool longRunning, TextWriter logWriter,
+        Action<TracerProviderBuilder>? configure = null, Action<MeterProviderBuilder>? configureMetrics = null)
     {
-        if (decision.IsActive is false && configure is null)
+        if (decision.IsActive is false && configure is null && configureMetrics is null)
             return Disabled(decision);
 
         PrepareProcess(environment, longRunning);
@@ -65,6 +85,31 @@ public sealed class CliTelemetry : IDisposable
                         options.EnablePerformanceCounters = false;
                     });
                 }
+            })
+            .WithMetrics(metrics =>
+            {
+                metrics.AddMeter(SourceName);
+
+                if (configure is not null || configureMetrics is not null)
+                {
+                    configureMetrics?.Invoke(metrics);
+                }
+                else if (decision.LogOnly)
+                {
+                    // Collected once, when the run ends: a run is one export.
+                    metrics.AddReader(new BaseExportingMetricReader(new JsonLinesMetricExporter(logWriter)));
+                }
+                else
+                {
+                    metrics.AddAzureMonitorMetricExporter(options =>
+                    {
+                        options.ConnectionString = BuildInfo.TelemetryConnectionString;
+                        options.StorageDirectory = Path.Combine(environment.BitDirectory, "telemetry");
+                        options.EnableLiveMetrics = false;
+                        options.EnableStandardMetrics = false;
+                        options.EnablePerformanceCounters = false;
+                    });
+                }
             }));
 
         var telemetry = new CliTelemetry(decision, sdk);
@@ -87,6 +132,15 @@ public sealed class CliTelemetry : IDisposable
             .SetTag(TelemetryFields.Interactive, environment.IsInputRedirected is false && environment.IsOutputRedirected is false && environment.IsCI is false)
             .SetTag(TelemetryFields.Terminal, environment.Terminal)
             .SetTag(TelemetryFields.CodingAgent, environment.CodingAgent ?? "none");
+
+        telemetry.commandTags = new TagList
+        {
+            { TelemetryFields.Command, command },
+            { TelemetryFields.FirstRun, settings.IsFirstRun },
+            { TelemetryFields.OsType, environment.Os.ToString().ToLowerInvariant() },
+            { TelemetryFields.Ci, environment.CiName ?? "none" },
+            { TelemetryFields.CodingAgent, environment.CodingAgent ?? "none" }
+        };
 
         return telemetry;
     }
@@ -123,7 +177,15 @@ public sealed class CliTelemetry : IDisposable
             activity.SetStatus(ActivityStatusCode.Error);
         }
 
+        var step = activity.GetTagItem(TelemetryFields.Step) as string ?? activity.DisplayName;
+
         activity.Dispose();
+
+        stepDuration.Record(activity.Duration.TotalSeconds, new TagList
+        {
+            { TelemetryFields.Step, step },
+            { TelemetryFields.StepOutcome, status.ToString().ToLowerInvariant() }
+        });
     }
 
     public void RecordException(Activity? activity, Exception exception)
@@ -154,6 +216,16 @@ public sealed class CliTelemetry : IDisposable
 
         if (Root is not null)
         {
+            var tags = commandTags;
+            tags.Add(TelemetryFields.CommandOutcome, OutcomeOf(exitCode));
+
+            if (Root.GetTagItem(TelemetryFields.UsageError) is string usageError)
+            {
+                tags.Add(TelemetryFields.UsageError, usageError);
+            }
+
+            commandDuration.Record(stopwatch.Elapsed.TotalSeconds, tags);
+
             Root.SetTag(TelemetryFields.ExitCode, exitCode);
 
             if (exitCode != 0)
@@ -174,6 +246,16 @@ public sealed class CliTelemetry : IDisposable
     }
 
     public void Dispose() => Complete(0);
+
+    /// <summary>How a run ended, by its exit code (See the README's Exit codes).</summary>
+    public static string OutcomeOf(int exitCode) => exitCode switch
+    {
+        CliApp.ExitOk => "succeeded",
+        CliApp.ExitUsage => "wrong_usage",
+        CliApp.ExitCheckFailed => "check_failed",
+        130 => "canceled",
+        _ => "failed"
+    };
 
     public static string StackWithoutMessages(Exception exception)
     {

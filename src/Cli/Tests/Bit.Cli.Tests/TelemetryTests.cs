@@ -2,6 +2,7 @@
 using Bit.Cli.Infrastructure;
 using Bit.Cli.Telemetry;
 using Bit.Cli.Tests.Infrastructure;
+using OpenTelemetry.Metrics;
 using OpenTelemetry.Trace;
 
 namespace Bit.Cli.Tests;
@@ -69,6 +70,91 @@ public class TelemetryTests
 
         StringAssert.Contains(writer.ToString(), "\"name\":\"bit translate\"");
         StringAssert.Contains(writer.ToString(), "bit.command");
+        StringAssert.Contains(writer.ToString(), "\"metric\":\"bit.cli.command.duration\"");
+    }
+
+    [TestMethod]
+    [DataRow(0, "succeeded")]
+    [DataRow(1, "failed")]
+    [DataRow(2, "wrong_usage")]
+    [DataRow(3, "check_failed")]
+    [DataRow(130, "canceled")]
+    public void ACommand_Should_BeCountedByHowItEnded(int exitCode, string outcome)
+    {
+        using var host = new TestHost();
+        var (metrics, telemetry) = StartWithMetrics(host, TelemetryLevel.Errors, $"metrics-{exitCode}");
+        telemetry.Complete(exitCode);
+
+        var point = PointsOf(metrics, "bit.cli.command.duration").Single(p => Equals(p.Tags[TelemetryFields.Command], $"metrics-{exitCode}"));
+
+        Assert.AreEqual(outcome, point.Tags[TelemetryFields.CommandOutcome]);
+        Assert.AreEqual(1L, point.Count);
+        Assert.AreEqual("none", point.Tags[TelemetryFields.CodingAgent]);
+        Assert.IsTrue(point.Tags.ContainsKey(TelemetryFields.Ci));
+        Assert.IsTrue(point.Tags.ContainsKey(TelemetryFields.OsType));
+    }
+
+    [TestMethod]
+    public void ARefusedCommand_Should_SayWhichCheckRefusedIt()
+    {
+        using var host = new TestHost();
+        var (metrics, telemetry) = StartWithMetrics(host, TelemetryLevel.Errors, "metrics-refused");
+        telemetry.SetTag(TelemetryFields.UsageError, "no-license");
+        telemetry.Complete(CliApp.ExitUsage);
+
+        var point = PointsOf(metrics, "bit.cli.command.duration").Single(p => Equals(p.Tags[TelemetryFields.Command], "metrics-refused"));
+
+        Assert.AreEqual("wrong_usage", point.Tags[TelemetryFields.CommandOutcome]);
+        Assert.AreEqual("no-license", point.Tags[TelemetryFields.UsageError]);
+    }
+
+    [TestMethod]
+    public void AStep_Should_BeCountedByHowItEnded()
+    {
+        using var host = new TestHost();
+        var (metrics, telemetry) = StartWithMetrics(host, TelemetryLevel.Errors, "metrics-step");
+
+        CliTelemetry.CompleteStep(telemetry.StartStep("metrics-restore"), StepStatus.Failed, ["NU1301"], "restore.failed");
+        CliTelemetry.CompleteStep(telemetry.StartStep("metrics-build"), StepStatus.Succeeded);
+        telemetry.Complete(1);
+
+        var steps = PointsOf(metrics, "bit.cli.step.duration");
+
+        Assert.AreEqual("failed", steps.Single(p => Equals(p.Tags[TelemetryFields.Step], "metrics-restore")).Tags[TelemetryFields.StepOutcome]);
+        Assert.AreEqual("succeeded", steps.Single(p => Equals(p.Tags[TelemetryFields.Step], "metrics-build")).Tags[TelemetryFields.StepOutcome]);
+    }
+
+    /// <summary>
+    /// The metrics follow the spans' rules: at every level they carry only fields the errors level already sends, never a usage
+    /// field, the install id or the session, whatever the run set on its root span.
+    /// </summary>
+    [TestMethod]
+    [DataRow(TelemetryLevel.Errors)]
+    [DataRow(TelemetryLevel.All)]
+    public void Metrics_Should_CarryOnlyTheErrorLevelsFields(TelemetryLevel level)
+    {
+        const string canary = "Canary7f3a1c";
+        using var host = new TestHost();
+        var (metrics, telemetry) = StartWithMetrics(host, level, "metrics-fields");
+
+        telemetry.SetTag(TelemetryFields.Platforms, "web,android");
+        telemetry.SetTag(TelemetryFields.TemplatePrefix + "database", "PostgreSQL");
+        telemetry.SetTag("bit.project.name", canary);
+        CliTelemetry.CompleteStep(telemetry.StartStep("metrics-create"), StepStatus.Succeeded);
+        telemetry.Complete(0);
+
+        var points = PointsOf(metrics, "bit.cli.command.duration").Concat(PointsOf(metrics, "bit.cli.step.duration")).ToList();
+
+        Assert.IsTrue(points.Count > 0);
+
+        foreach (var (name, value) in points.SelectMany(p => p.Tags))
+        {
+            Assert.IsTrue(TelemetryFields.IsAllowed(name), name);
+            Assert.IsFalse(TelemetryFields.IsUsage(name), name);
+            Assert.AreNotEqual(TelemetryFields.UserId, name);
+            Assert.AreNotEqual(TelemetryFields.SessionId, name);
+            Assert.IsFalse(value?.ToString()?.Contains(canary, StringComparison.Ordinal) is true, $"{name}={value}");
+        }
     }
 
     [TestMethod]
@@ -243,6 +329,38 @@ public class TelemetryTests
         {
             Environment.SetEnvironmentVariable("APPLICATIONINSIGHTS_STATSBEAT_DISABLED", original);
         }
+    }
+
+    private static (List<MetricSnapshot> Metrics, CliTelemetry Telemetry) StartWithMetrics(TestHost host, TelemetryLevel level, string command)
+    {
+        var metrics = new List<MetricSnapshot>();
+        var decision = new TelemetryDecision(level, false, "test", true);
+        var telemetry = CliTelemetry.Start(decision, host.Environment, host.Services.Settings, command, longRunning: false, TextWriter.Null,
+            tracing => { }, builder => builder.AddInMemoryExporter(metrics));
+        return (metrics, telemetry);
+    }
+
+    /// <summary>Each point of one instrument, with its tags and, for a histogram, how many runs it counts.</summary>
+    private static List<(Dictionary<string, object?> Tags, long Count)> PointsOf(List<MetricSnapshot> metrics, string name)
+    {
+        var points = new List<(Dictionary<string, object?>, long)>();
+
+        foreach (var metric in metrics.Where(m => m.Name == name))
+        {
+            foreach (var point in metric.MetricPoints)
+            {
+                var tags = new Dictionary<string, object?>();
+
+                foreach (var tag in point.Tags)
+                {
+                    tags[tag.Key] = tag.Value;
+                }
+
+                points.Add((tags, point.GetHistogramCount()));
+            }
+        }
+
+        return points;
     }
 
     private static (List<Activity> Activities, CliTelemetry Telemetry) StartWithMemoryExporter(TestHost host, TelemetryLevel level)

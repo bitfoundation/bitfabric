@@ -1,4 +1,5 @@
 using System.Security.Cryptography;
+using Bit.Fabric.Server.Api.Features.Growth;
 using Bit.Fabric.Server.Api.Features.Monitoring.Models;
 using Bit.Fabric.Server.Api.Features.Monitoring.Services;
 using Bit.Fabric.Shared.Features.Diagnostic;
@@ -263,6 +264,8 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
             ["resource"] = resource.Resource
         };
 
+        GrowthMetrics.Connect(approved: false, isReconnect: existing is not null, joinsProject: request.ProjectId is not null, existing?.Environment ?? environment);
+
         return new() { AuthorizeUrl = QueryHelpers.AddQueryString(authorizationServer.AuthorizationEndpoint!, authorize) };
     }
 
@@ -308,6 +311,7 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
         var now = TimeProvider.GetUtcNow();
 
         var project = await DbContext.Monitorings.Include(p => p.Connection).FirstOrDefaultAsync(p => p.Address == pending.Address, cancellationToken);
+        var isReconnect = project is not null;
 
         if (project is null)
         {
@@ -379,6 +383,8 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
 
         await DbContext.SaveChangesAsync(cancellationToken);
 
+        GrowthMetrics.Connect(approved: true, isReconnect, joinsProject: pending.ProjectId is not null, project.Environment);
+
         // The first round right away, so the customer sees their app's parts as soon as they're back.
         await prober.Probe(project.Id, cancellationToken);
 
@@ -431,7 +437,11 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
         await DbContext.ProjectIncidents.Where(incident => incident.MonitoringId == id && incident.EndedAt == null)
                                         .ExecuteUpdateAsync(setters => setters.SetProperty(incident => incident.NextEscalationAt, (DateTimeOffset?)null), cancellationToken);
 
-        return (await DbContext.Monitorings.AsNoTracking().FirstAsync(project => project.Id == id, cancellationToken)).Map();
+        var monitoring = await DbContext.Monitorings.AsNoTracking().FirstAsync(project => project.Id == id, cancellationToken);
+
+        GrowthMetrics.Disconnected(problem: null, monitoring.Environment);
+
+        return monitoring.Map();
     }
 
     /// <inheritdoc cref="IMonitoringsController.ExportHistoryUri"/>

@@ -545,6 +545,13 @@ bit sends error reports to the bit platform team so failed runs get fixed: wheth
 
 It never sends project names, paths, user or machine names, file contents, `.resx` text, prompts, API keys, environment variable values, feed URLs, git remotes, exception messages or the output of the tools it runs.
 
+Each run is also counted in two metrics, which carry only fields of those error reports and follow the same setting:
+
+- `bit.cli.command.duration`: how long a command took, with the command, how it ended (`succeeded`, `failed`, `wrong_usage`, `check_failed` or `canceled`), the check that refused it, like `no-license`, the OS, whether it was the machine's first run, and the CI or coding agent it ran for.
+- `bit.cli.step.duration`: how long each step took, with the step, like `restore`, and how it ended (`succeeded`, `warning`, `skipped` or `failed`).
+
+Neither carries the random ID, so they count runs, not machines.
+
 With `bit telemetry all`, or a yes to the question the first `bit new` asks, it also sends the template options, platforms, tools and IDE you pick, and translation volumes.
 
 | To | Do |

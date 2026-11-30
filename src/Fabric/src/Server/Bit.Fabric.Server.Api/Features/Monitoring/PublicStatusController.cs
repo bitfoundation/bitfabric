@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text;
 using System.Xml.Linq;
+using Bit.Fabric.Server.Api.Features.Growth;
 using Bit.Fabric.Server.Api.Features.Monitoring.Models;
 using Bit.Fabric.Server.Api.Features.Monitoring.Services;
 using Bit.Fabric.Server.Api.Features.PushNotification;
@@ -93,6 +94,11 @@ public partial class PublicStatusController : AppControllerBase, IPublicStatusCo
         }
 
         await DbContext.SaveChangesAsync(cancellationToken);
+
+        if (follower is null)
+        {
+            GrowthMetrics.StatusPageFollowed();
+        }
     }
 
     [HttpPost]

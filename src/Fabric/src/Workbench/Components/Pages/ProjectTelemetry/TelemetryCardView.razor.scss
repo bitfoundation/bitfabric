@@ -4,6 +4,7 @@
 .card {
     --level: #{$bit-color-foreground-tertiary};
     gap: 0.5rem;
+    position: relative;
     height: 100%;
     display: flex;
     min-height: 9.5rem;
@@ -42,6 +43,14 @@
         border-style: dashed;
         border-color: $bit-color-border-secondary;
     }
+}
+
+// A new card's chip sits on its top edge, at the end, clear of the title and the menu below it.
+.card ::deep .new-chip {
+    top: -0.625rem;
+    position: absolute;
+    inset-inline-end: 0.875rem;
+    box-shadow: $bit-box-shadow-card;
 }
 
 .card-head {
