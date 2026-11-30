@@ -1888,6 +1888,9 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="NewProjectReleaseLead" xml:space="preserve">
       <value>What's new for you in this release, in short.</value>
     </data>
+    <data name="NewProjectReleaseSeeWhatsNew" xml:space="preserve">
+      <value>See what's new</value>
+    </data>
     <data name="NewProjectReleaseGroupBuild" xml:space="preserve">
       <value>Starting and building</value>
     </data>
@@ -11047,7 +11050,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>What happens to my app if I stop paying?</value>
   </data>
   <data name="PricingAnswerStop" xml:space="preserve">
-    <value>The code you and your AI write is yours, and your app keeps running in production and in the app stores without a license. Adding a feature, fixing a bug or releasing a new version of your app needs one. That money goes into the libraries your project template is built on and into new versions of the template, whose security, performance and feature improvements your project can take in automatically. Monitoring and scans come with a plan. Compare a hosted builder: on Lovable, when your credits run out, building stops and your app's database, sign-in and storage pause, and you can't reach or export its data until they run again (Lovable's documentation, read on 19 November 2026). A project your AI starts from scratch needs no license, and starts with none of this.</value>
+    <value>The code you and your AI write is yours, and your app keeps running in production and in the app stores without a license. Adding a feature, fixing a bug or releasing a new version of your app needs one. That money goes into the libraries your project template is built on and into new versions of the template, whose security, performance and feature improvements your project can take in automatically. Monitoring and scans come with a plan. Compare two hosted builders, from their own documentation, read on 30 November 2026. On Lovable, your pages keep serving, but once the free plan's monthly backend credits run out, your app's database, sign-in and storage pause, and you can't reach or export its data until they run again. On Base44, your app stays live, but your custom domain stops working, you can't change its code yourself, and its backend functions, emails, uploads and AI calls share 100 credits a month and fail for your users once those run out. A project your AI starts from scratch needs no license, and starts with none of this.</value>
   </data>
   <data name="PricingQuestionMore" xml:space="preserve">
     <value>What if I need more SMS or telemetry?</value>

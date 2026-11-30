@@ -1,6 +1,7 @@
 @attribute [Route(PageUrls.NewProject)]
 @attribute [Route("{culture:nonfile?}" + PageUrls.NewProject)]
 @inherits AppPageBase
+@using Bit.Fabric.Client.Core.Components.Pages.Home.Parts
 
 <AppPageData Title="@Localizer[nameof(AppStrings.NewProjectSetUpTitle)]"
              PageTitle="@Localizer[nameof(AppStrings.NewProjectPageTitle)]"
@@ -11,7 +12,7 @@
 <CascadingValue Value="state" IsFixed="true">
 <div class="np-page">
     <header class="np-bar">
-        <NewProjectReleaseNews />
+        <AppReleaseNews Look="AppReleaseNewsLook.Pill" />
         <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Unknown" Class="np-bar-help"
                    OnClick="() => OpenHelp(NewProjectHelpTopics.General)">@Localizer[nameof(AppStrings.NewProjectQuestions)]</BitButton>
     </header>

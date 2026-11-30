@@ -1,0 +1,226 @@
+@import '../../../../Styles/abstracts/_media-queries.scss';
+@import '../../../../Styles/abstracts/_bit-css-variables.scss';
+
+// The "New" chip the pill and the card start with
+.rn-new {
+    margin-inline-end: 8px;
+    padding: 3px 10px;
+    border-radius: $bit-shape-radius-full;
+    background: $bit-color-primary;
+    color: $bit-color-primary-text;
+    font-size: $bit-typography-fs-2xs;
+    font-weight: $bit-typography-fw-semibold;
+    white-space: nowrap;
+}
+
+::deep .rn-arrow {
+    margin-inline-start: 6px;
+    font-size: $bit-typography-fs-xs;
+}
+
+// 1. The pill: a soft tint with the chip, rising a little under the pointer
+.rn-pill-wrap {
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+}
+
+::deep .rn-pill {
+    --bit-Button-radius: #{$bit-shape-radius-full};
+    --bit-Button-min-height: 34px;
+    --bit-Button-text-transform: none;
+    --bit-Button-outline-color: #{$bit-color-foreground-primary};
+    --bit-Button-outline-background: #{$bit-color-primary-tint};
+    --bit-Button-outline-border-color: #{$bit-color-primary};
+    --bit-Button-outline-hover-color: #{$bit-color-foreground-primary};
+    --bit-Button-outline-hover-background: #{$bit-color-primary-tint};
+    --bit-Button-outline-active-color: #{$bit-color-foreground-primary};
+    --bit-Button-outline-active-background: #{$bit-color-primary-tint};
+    --bit-Button-hover-lift: 1px;
+    --bit-Button-hover-shadow: #{$bit-box-shadow-card};
+    max-width: 100%;
+    padding-block: 4px;
+    padding-inline: 4px 14px;
+}
+
+.rn-pill-label {
+    font-weight: $bit-typography-fw-semibold;
+    text-align: start;
+}
+
+::deep .rn-pill .rn-arrow {
+    color: $bit-color-primary;
+}
+
+// 2. The bar: a strip in the primary color across the top of the page
+.rn-bar {
+    display: flex;
+}
+
+::deep .rn-bar-button {
+    --bit-Button-radius: #{$bit-shape-radius-surface};
+    --bit-Button-min-height: 44px;
+    --bit-Button-text-transform: none;
+    --bit-Button-hover-lift: 1px;
+    --bit-Button-hover-shadow: #{$bit-box-shadow-card};
+    justify-content: center;
+    flex-wrap: wrap;
+    row-gap: 2px;
+}
+
+// The bar's icons take the button's own color, which the library's icon class would otherwise set to the text's
+::deep .rn-bar-icon,
+::deep .rn-bar-button .rn-arrow {
+    color: inherit;
+}
+
+::deep .rn-bar-icon {
+    margin-inline-end: 10px;
+}
+
+.rn-bar-title {
+    font-weight: $bit-typography-fw-semibold;
+    white-space: nowrap;
+}
+
+.rn-bar-more {
+    display: inline-flex;
+    align-items: center;
+    margin-inline-start: 16px;
+    padding-inline-start: 16px;
+    border-inline-start: 1px solid currentColor;
+    opacity: .85;
+
+    // A phone keeps the title and the arrow on one line
+    @include lt-sm {
+        margin-inline-start: 4px;
+        padding-inline-start: 0;
+        border-inline-start: 0;
+    }
+}
+
+.rn-bar-more-text {
+    @include lt-sm {
+        display: none;
+    }
+}
+
+// 3. The card: in the screen's bottom corner on the content's side, away from the navigation panel, above the assistant's
+// button and a phone's navigation bar
+.rn-card {
+    position: fixed;
+    inset-inline-end: 24px;
+    bottom: calc(96px + #{$bit-env-inset-bottom});
+    z-index: 10;
+    display: grid;
+    gap: 8px;
+    width: min(320px, calc(100vw - 32px));
+    padding: 14px 16px 16px;
+    border: 1px solid $bit-color-border-secondary;
+    border-radius: $bit-shape-radius-surface;
+    background: $bit-color-background-primary;
+    box-shadow: $bit-box-shadow-callout;
+
+    @include lt-md {
+        inset-inline-end: 16px;
+        bottom: calc(148px + #{$bit-env-inset-bottom});
+    }
+}
+
+.rn-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.rn-card-title {
+    font-size: $bit-typography-fs-lg;
+    font-weight: $bit-typography-fw-semibold;
+}
+
+.rn-card-lead {
+    margin: 0;
+    color: $bit-color-foreground-secondary;
+    font-size: $bit-typography-fs-sm;
+}
+
+::deep .rn-card-open {
+    justify-self: start;
+}
+
+// The side panel the three open
+.rn-panel {
+    display: grid;
+    gap: 20px;
+}
+
+.rn-lead {
+    margin: 0;
+    color: $bit-color-foreground-secondary;
+    line-height: 1.6;
+}
+
+.rn-groups {
+    display: grid;
+    gap: 20px;
+}
+
+.rn-group {
+    display: grid;
+    gap: 10px;
+}
+
+::deep .rn-group-title {
+    margin: 0;
+    color: $bit-color-foreground-secondary;
+}
+
+.rn-list {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rn-item {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+}
+
+.rn-icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: $bit-shape-radius-full;
+    background: $bit-color-primary-tint;
+    color: $bit-color-primary;
+}
+
+::deep .rn-glyph {
+    font-size: $bit-typography-fs-md;
+}
+
+.rn-copy {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+}
+
+.rn-item-title {
+    font-weight: $bit-typography-fw-semibold;
+}
+
+.rn-item-text {
+    margin: 0;
+    color: $bit-color-foreground-secondary;
+    font-size: $bit-typography-fs-sm;
+    line-height: 1.6;
+}
+
+::deep .rn-start {
+    justify-self: start;
+}
