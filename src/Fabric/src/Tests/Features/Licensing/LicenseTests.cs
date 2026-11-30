@@ -10,6 +10,7 @@ using Bit.Fabric.Server.Api.Features.Projects.Models;
 using Bit.Fabric.Shared.Features.Licensing;
 using Bit.Fabric.Shared.Features.Licensing.Dtos;
 using Bit.Fabric.Shared.Features.Tenants;
+using Bit.Fabric.Tests.Features.Growth;
 using Microsoft.AspNetCore.Identity;
 
 namespace Bit.Fabric.Tests.Features.Licensing;
@@ -259,6 +260,69 @@ public class LicenseTests
         Assert.AreEqual(project, listed.BitProjectId);
         Assert.AreEqual(LicenseState.InForce, listed.State);
         Assert.AreEqual(issued.License, listed.License);
+    }
+
+    /// <summary>
+    /// Trials and Licenses as business numbers (bitfabric-internal/specs/growth.md, Business metrics): each counted once, when
+    /// it is saved, by whether it came from CI, the country the Trial keeps and what the License changed, never with the
+    /// project's id, name or commit, its template options or the team's name.
+    /// </summary>
+    [TestMethod, DoNotParallelize]
+    public async Task TrialsAndLicenses_Should_BeCountedOnce_WithNothingOfTheProject()
+    {
+        using var recorder = new MetricRecorder("licensing.trials", "licensing.licenses");
+
+        await using var server = await StartServer();
+        using var http = server.CreateRawHttpClient();
+        var shared = Guid.NewGuid();
+        var fromCi = Guid.NewGuid();
+        var withoutTrial = Guid.NewGuid();
+        var commit = NewCommit();
+
+        // Someone who shares what they pick, from the Netherlands as Cloudflare saw it.
+        using var request = new HttpRequestMessage(HttpMethod.Post, "api/v1/License/Trial")
+        {
+            Content = JsonContent.Create(new TrialLicenseRequestDto { Project = shared, Name = "Contoso", Commit = commit, Options = new() { ["database"] = "PostgreSQL" } },
+                                         AppJsonContext.Default.TrialLicenseRequestDto)
+        };
+        request.Headers.Add("cf-ipcountry", "NL");
+        using var response = await http.SendAsync(request, TestContext.CancellationToken);
+        Assert.IsTrue(response.IsSuccessStatusCode, await response.Content.ReadAsStringAsync(TestContext.CancellationToken));
+
+        await using var cli = server.CreateAppClient();
+        var trials = cli.GetController<ILicenseController>();
+        await trials.Trial(new() { Project = fromCi, Name = "Contoso", Commit = NewCommit(), Ci = "github-actions" }, TestContext.CancellationToken);
+        await trials.Trial(new() { Project = shared, Name = "Contoso", Commit = commit }, TestContext.CancellationToken);
+
+        Assert.AreEqual(2, recorder.Count("licensing.trials"), "Asked again, the same Trial is given back and not counted again.");
+        Assert.AreEqual(1, recorder.Count("licensing.trials", ("licensing.trial.ci", false), ("licensing.trial.country", "NL")));
+        Assert.AreEqual(1, recorder.Count("licensing.trials", ("licensing.trial.ci", true), ("licensing.trial.country", "unknown")), "No options shared, no country kept.");
+
+        var email = await TestUsers.SignUp(server, TestContext.CancellationToken);
+        await using var client = await SignIn(server, email);
+        var licenses = client.GetController<ILicenseController>();
+        var team = await CreateTeam(client, "Contoso Labs");
+
+        await licenses.Issue(new() { Project = shared, Name = "Contoso", Commit = commit, TeamId = team }, TestContext.CancellationToken);
+        await licenses.Issue(new() { Project = shared, Name = "Contoso", Commit = NewCommit(), TeamId = team }, TestContext.CancellationToken);
+        await licenses.Issue(new() { Project = withoutTrial, Name = "Contoso", Commit = NewCommit(), TeamId = team }, TestContext.CancellationToken);
+        await licenses.Issue(new() { Project = fromCi, Name = "Contoso", Commit = NewCommit(), TeamId = team }, TestContext.CancellationToken);
+
+        Assert.AreEqual(4, recorder.Count("licensing.licenses"));
+        Assert.AreEqual(1, recorder.Count("licensing.licenses", ("licensing.license.plan", "free"), ("licensing.license.kind", "new_project"), ("licensing.license.trial", "running")), "Its Trial still runs.");
+        Assert.AreEqual(1, recorder.Count("licensing.licenses", ("licensing.license.kind", "again"), ("licensing.license.trial", "running")), "The same project in a new repository.");
+        Assert.AreEqual(1, recorder.Count("licensing.licenses", ("licensing.license.kind", "new_project"), ("licensing.license.trial", "none")));
+        Assert.AreEqual(1, recorder.Count("licensing.licenses", ("licensing.license.kind", "new_project"), ("licensing.license.trial", "automated")), "A Trial asked for from CI.");
+
+        foreach (var tag in recorder.AllTags)
+        {
+            Assert.DoesNotContain(shared.ToString("D"), tag);
+            Assert.DoesNotContain(shared.ToString("N"), tag);
+            Assert.DoesNotContain(commit, tag);
+            Assert.DoesNotContain("Contoso", tag);
+            Assert.DoesNotContain("PostgreSQL", tag);
+            Assert.DoesNotContain("@", tag);
+        }
     }
 
     [TestMethod]

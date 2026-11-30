@@ -5157,6 +5157,18 @@
     <data name="TelemetryCardNewProjectLine" xml:space="preserve">
         <value>Visits that reached each step, and the lines copied.</value>
     </data>
+    <data name="TelemetryCardTrials" xml:space="preserve">
+        <value>Trials started</value>
+    </data>
+    <data name="TelemetryCardTrialsLine" xml:space="preserve">
+        <value>Projects bit new asked a Trial for, without the runs from CI.</value>
+    </data>
+    <data name="TelemetryCardLicenses" xml:space="preserve">
+        <value>Licenses issued</value>
+    </data>
+    <data name="TelemetryCardLicensesLine" xml:space="preserve">
+        <value>Licenses teams got, by whether the project had a Trial first.</value>
+    </data>
     <data name="TelemetryCardEvaluations" xml:space="preserve">
         <value>AI evaluations</value>
     </data>
@@ -5264,6 +5276,15 @@
     </data>
     <data name="TelemetryStepLineCopied" xml:space="preserve">
         <value>Line copied</value>
+    </data>
+    <data name="TelemetryLicenseAfterTrial" xml:space="preserve">
+        <value>After a Trial</value>
+    </data>
+    <data name="TelemetryLicenseWithoutTrial" xml:space="preserve">
+        <value>Without a Trial</value>
+    </data>
+    <data name="TelemetryLicenseAgain" xml:space="preserve">
+        <value>Renewed or moved</value>
     </data>
     <data name="TelemetryConvinced" xml:space="preserve">
         <value>Convinced</value>

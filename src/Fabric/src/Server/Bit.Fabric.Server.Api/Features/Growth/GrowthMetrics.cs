@@ -1,6 +1,7 @@
 using System.Diagnostics.Metrics;
 using System.Text.RegularExpressions;
 using Bit.Fabric.Server.Api.Features.Evaluation.Models;
+using Bit.Fabric.Server.Api.Features.Licensing.Models;
 using Bit.Fabric.Server.Api.Features.Monitoring.Models;
 using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
@@ -9,8 +10,8 @@ namespace Bit.Fabric.Server.Api.Features.Growth;
 
 /// <summary>
 /// The server's business numbers, as OpenTelemetry metrics on the app's own meter (bitfabric-internal/specs/growth.md,
-/// Business metrics): accounts made and signed in, apps connected and lost, scans, incidents, status pages followed and
-/// the AI evaluations of bit Fabric. Each is a count with a few tags of a fixed set of values, never an id, a name, an
+/// Business metrics): accounts made and signed in, projects' Trials and Licenses, apps connected and lost, scans, incidents,
+/// status pages followed and the AI evaluations of bit Fabric. Each is a count with a few tags of a fixed set of values, never an id, a name, an
 /// address or anything else that leads to a person or a project, so the figures need no analytics script and no consent.
 /// The browser's side is Client.Core's SiteMetrics.
 /// </summary>
@@ -28,6 +29,10 @@ public static partial class GrowthMetrics
     private static readonly Counter<long> signUps = Meter.Current.CreateCounter<long>("account.sign_ups", "{account}", "Accounts made, by how.");
 
     private static readonly Counter<long> signIns = Meter.Current.CreateCounter<long>("account.sign_ins", "{sign_in}", "Sign-ins that succeeded, by the method of their first step.");
+
+    private static readonly Counter<long> trials = Meter.Current.CreateCounter<long>("licensing.trials", "{trial}", "Projects' Trials, each counted the first time its project asks.");
+
+    private static readonly Counter<long> licenses = Meter.Current.CreateCounter<long>("licensing.licenses", "{license}", "Licenses teams got for their projects.");
 
     private static readonly Counter<long> connects = Meter.Current.CreateCounter<long>("monitoring.connects", "{connect}", "Approvals of bit Fabric's access to an app: started, and approved.");
 
@@ -59,6 +64,30 @@ public static partial class GrowthMetrics
     /// <param name="method">The first step's method the session keeps: Password, Email, Sms, Push, External or WebAuthn.</param>
     public static void SignedIn(string? method, bool twoFactor)
         => signIns.Add(1, new TagList { { "account.sign_in.method", SnakeCase(method ?? "unknown") }, { "account.sign_in.two_factor", twoFactor } });
+
+    /// <summary>
+    /// A Trial bit CLI asked for, once it is saved. Its template options stay out: they are as many names and values as a
+    /// request sends, and together they would tell one project from another.
+    /// </summary>
+    public static void TrialStarted(ProjectTrial trial)
+        => trials.Add(1, new TagList
+        {
+            // A Trial asked for from CI is left out of the figures (bitfabric-internal/specs/growth.md, Only real projects count).
+            { "licensing.trial.ci", trial.Ci is not null },
+            // The two-letter code the Trial keeps, only when bit CLI shared the options it was made with.
+            { "licensing.trial.country", trial.Country ?? "unknown" }
+        });
+
+    /// <param name="newProject">The License made the team's project, which the team didn't have.</param>
+    /// <param name="licensedBefore">The team's project already had a License: it is renewed, or moved to a new repository.</param>
+    /// <param name="trial">The Trial of the project's codebase, if it had one.</param>
+    public static void LicenseIssued(IssuedLicense license, bool newProject, bool licensedBefore, ProjectTrial? trial)
+        => licenses.Add(1, new TagList
+        {
+            { "licensing.license.plan", license.Plan ?? "unknown" },
+            { "licensing.license.kind", newProject ? "new_project" : licensedBefore ? "again" : "first" },
+            { "licensing.license.trial", trial is null ? "none" : trial.Ci is not null ? "automated" : trial.ExpiresOn > license.IssuedOn ? "running" : "ended" }
+        });
 
     /// <param name="approved">False when bit Fabric sends the person to their app to approve, true once the app has approved.</param>
     /// <param name="isReconnect">The environment was connected before.</param>

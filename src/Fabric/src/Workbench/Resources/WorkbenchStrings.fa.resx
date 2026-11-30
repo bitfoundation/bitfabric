@@ -5157,6 +5157,18 @@
     <data name="TelemetryCardNewProjectLine" xml:space="preserve">
         <value>بازدیدهایی که به هر مرحله رسیدند، و خط‌هایی که کپی شد.</value>
     </data>
+    <data name="TelemetryCardTrials" xml:space="preserve">
+        <value>Trial های تازه</value>
+    </data>
+    <data name="TelemetryCardTrialsLine" xml:space="preserve">
+        <value>پروژه‌هایی که bit new برایشان Trial گرفت، بدون اجراهای CI.</value>
+    </data>
+    <data name="TelemetryCardLicenses" xml:space="preserve">
+        <value>License های صادرشده</value>
+    </data>
+    <data name="TelemetryCardLicensesLine" xml:space="preserve">
+        <value>License هایی که Team ها گرفتند، به تفکیک این‌که پروژه پیش از آن Trial داشت یا نه.</value>
+    </data>
     <data name="TelemetryCardEvaluations" xml:space="preserve">
         <value>ارزیابی‌های AI</value>
     </data>
@@ -5264,6 +5276,15 @@
     </data>
     <data name="TelemetryStepLineCopied" xml:space="preserve">
         <value>خط کپی شد</value>
+    </data>
+    <data name="TelemetryLicenseAfterTrial" xml:space="preserve">
+        <value>پس از Trial</value>
+    </data>
+    <data name="TelemetryLicenseWithoutTrial" xml:space="preserve">
+        <value>بدون Trial</value>
+    </data>
+    <data name="TelemetryLicenseAgain" xml:space="preserve">
+        <value>تمدید یا جابه‌جا شد</value>
     </data>
     <data name="TelemetryConvinced" xml:space="preserve">
         <value>قانع شد</value>
