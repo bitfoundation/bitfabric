@@ -6,10 +6,7 @@
 @attribute [Authorize(Policy = AuthPolicies.TENANT_SELECTED)]
 @*#endif*@
 @attribute [Authorize(Policy = AppFeatures.AdminPanel.Dashboard_View)]
-@using Bit.Bortable
 @inherits AppPageBase
-
-<link rel="stylesheet" href="_content/Bit.Bortable/bit-bortable.css" />
 
 <AppPageData Title="@Localizer[nameof(AppStrings.Dashboard)]"
              SubTitle="@Localizer[nameof(AppStrings.DashboardSubtitle)]"
@@ -25,14 +22,14 @@
                              OffIconName="@BitIconName.Edit" />
         </BitStack>
 
-        <Bortable TItem="DashboardWidget"
-                  @bind-Items="widgets"
-                  @bind-Items:after="SaveWidgets"
-                  Disabled="isEditing is false"
-                  Direction="BortableDirection.Horizontal"
-                  AriaLabel="@Localizer[nameof(AppStrings.Dashboard)]"
-                  Class="@(isEditing ? "widgets editing" : "widgets")"
-                  ItemClassSelector="@(w => w.Hidden ? $"span-{w.Span} hidden-widget" : $"span-{w.Span}")">
+        <BitSortable TItem="DashboardWidget"
+                     @bind-Items="widgets"
+                     @bind-Items:after="SaveWidgets"
+                     Disabled="isEditing is false"
+                     Direction="BitSortableDirection.Horizontal"
+                     AriaLabel="@Localizer[nameof(AppStrings.Dashboard)]"
+                     Class="@(isEditing ? "widgets editing" : "widgets")"
+                     ItemClass="@(w => w.Hidden ? $"span-{w.Span} hidden-widget" : $"span-{w.Span}")">
             <ItemTemplate Context="widget">
                 @if (isEditing)
                 {
@@ -65,6 +62,6 @@
                     }
                 }
             </ItemTemplate>
-        </Bortable>
+        </BitSortable>
     </BitStack>
 </section>

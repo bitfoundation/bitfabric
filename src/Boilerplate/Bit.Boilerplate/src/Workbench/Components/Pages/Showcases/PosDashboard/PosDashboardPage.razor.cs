@@ -1,5 +1,3 @@
-using Bit.Bortable;
-
 namespace Boilerplate.Workbench.Components.Pages.Showcases.PosDashboard;
 
 /// <summary>
@@ -16,7 +14,7 @@ public partial class PosDashboardPage
         (30, nameof(WorkbenchStrings.Pos30Days))
     ];
 
-    private Bortable<PosWidgetLayout>? bortable;
+    private BitSortable<PosWidgetLayout>? sortable;
     // Working copies of the stored layout: the grid's widgets in order, and those the gallery can add back.
     private IList<PosWidgetLayout> visibleWidgets = [];
     private List<PosWidgetLayout> hiddenWidgets = [];
@@ -84,16 +82,16 @@ public partial class PosDashboardPage
 
     private void SetRange(string? key) => SetFilter(Filter with { Days = int.Parse(key!, CultureInfo.InvariantCulture) });
 
-    /// <summary>Moves a widget one place earlier or later, the widget menu's way to reorder; a move Bortable makes saves through OnReordered.</summary>
+    /// <summary>Moves a widget one place earlier or later, the widget menu's way to reorder; a move BitSortable makes saves through OnReordered.</summary>
     public async Task Move(PosWidgetLayout widget, int delta)
     {
         var index = visibleWidgets.IndexOf(widget);
         var target = Math.Clamp(index + delta, 0, visibleWidgets.Count - 1);
 
-        if (bortable is null || index < 0 || target == index)
+        if (sortable is null || index < 0 || target == index)
             return;
 
-        await bortable.MoveAsync(widget, target);
+        await sortable.MoveAsync(widget, target);
     }
 
     public void Resize(PosWidgetLayout widget, PosWidgetSize size)
@@ -207,7 +205,7 @@ public partial class PosDashboardPage
     /// <summary>The grid item's class, which sets how many columns it spans.</summary>
     private static string GetItemClass(PosWidgetLayout widget) => $"widget-{widget.Size.ToString().ToLowerInvariant()}";
 
-    /// <summary>The widget's name, which Bortable announces while it is moved.</summary>
+    /// <summary>The widget's name, which BitSortable announces while it is moved.</summary>
     private string GetItemLabel(PosWidgetLayout widget) => Localizer[PosWidgetCatalog.Find(widget.Key)!.TitleKey];
 
     /// <summary>The parameters a widget's DynamicComponent gets, reused until another layout object takes the widget's place.</summary>

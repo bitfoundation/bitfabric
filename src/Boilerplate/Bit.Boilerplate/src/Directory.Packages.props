@@ -23,7 +23,6 @@
         <PackageVersion Include="Bit.CodeAnalyzers" Version="11.0.0-pre-26" />
         <PackageVersion Include="Bit.SourceGenerators" Version="11.0.0-pre-26" />
         <PackageVersion Include="Bit.Bmotion" Version="11.0.0-pre-26" />
-        <PackageVersion Include="Bit.Bortable" Version="11.0.0-pre-26" />
         <PackageVersion Include="Bit.Blex" Version="11.0.0-pre-26" />
         <PackageVersion Include="Bit.Bcrdt" Version="11.0.0-pre-26" />
         <PackageVersion Include="Bit.Bcrdt.Server" Version="11.0.0-pre-26" />
