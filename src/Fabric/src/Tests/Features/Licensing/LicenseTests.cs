@@ -1,4 +1,5 @@
 using System.Buffers.Text;
+using System.Net.Http.Json;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -105,6 +106,39 @@ public class LicenseTests
         Assert.AreEqual("trial", flood.GetProperty("plan").GetString(), "Too many options still get the trial.");
         Assert.IsNull((await TrialOf(server, tooMany)).Options);
         Assert.IsNull((await TrialOf(server, none)).Options, "Without sharing, nothing is kept.");
+    }
+
+    /// <summary>
+    /// The country Cloudflare saw a trial's request come from is kept with its options, which bit CLI sends while its
+    /// telemetry is on, and never without them; Cloudflare's XX for an unknown country isn't one.
+    /// </summary>
+    [TestMethod]
+    [DataRow("NL", true, "NL")]
+    [DataRow("NL", false, null)]
+    [DataRow("XX", true, null)]
+    [DataRow("T1", true, null)]
+    public async Task ATrialsCountry_Should_BeKeptOnlyWithItsOptions(string header, bool withOptions, string? kept)
+    {
+        await using var server = await StartServer();
+        using var http = server.CreateRawHttpClient();
+        var project = Guid.NewGuid();
+
+        using var request = new HttpRequestMessage(HttpMethod.Post, "api/v1/License/Trial")
+        {
+            Content = JsonContent.Create(new TrialLicenseRequestDto
+            {
+                Project = project,
+                Name = "Contoso",
+                Commit = NewCommit(),
+                Options = withOptions ? new() { ["database"] = "PostgreSQL" } : null
+            }, AppJsonContext.Default.TrialLicenseRequestDto)
+        };
+        request.Headers.Add("cf-ipcountry", header);
+
+        using var response = await http.SendAsync(request, TestContext.CancellationToken);
+        Assert.IsTrue(response.IsSuccessStatusCode, await response.Content.ReadAsStringAsync(TestContext.CancellationToken));
+
+        Assert.AreEqual(kept, (await TrialOf(server, project)).Country);
     }
 
     /// <summary>

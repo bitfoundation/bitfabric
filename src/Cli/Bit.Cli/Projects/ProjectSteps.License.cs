@@ -22,9 +22,11 @@ public sealed partial class ProjectSteps
         if ((roots.Succeeded ? roots.OutputLines.Select(line => line.Trim()).LastOrDefault(ProjectLicense.IsCommit) : null) is not { } commit)
             return StepResult.Skipped(title, "the project has no git commit yet");
 
-        // The options the project was made with go along only for someone who shares what they pick: a yes to the question
-        // bit new asks, or bit telemetry all. A run that only logs what it would send sends them nowhere.
-        var sharing = TelemetryDecision.Resolve(cli.Environment, cli.Settings, BuildInfo.TelemetryConnectionString) is { Level: TelemetryLevel.All, LogOnly: false };
+        // The options the project was made with go along while telemetry is on, as it is by default, unless the user said no
+        // when bit new asked whether to share what they pick. Off, or a run that only logs what it would send, sends none.
+        var telemetry = TelemetryDecision.Resolve(cli.Environment, cli.Settings, BuildInfo.TelemetryConnectionString);
+        var declined = telemetry.IsDefault && cli.Settings.UsageQuestionAsked;
+        var sharing = telemetry is { Level: not TelemetryLevel.Off, LogOnly: false } && declined is false;
         var options = sharing ? project.Template?.Choices() : null;
 
         var document = await new LicenseServer(cli.License, cli.Log).TrialAsync(id, bitJson.Name, commit, cli.Environment.CiName, options, cancellationToken);

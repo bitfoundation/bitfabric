@@ -545,7 +545,9 @@ bit sends error reports to the bit platform team so failed runs get fixed: wheth
 
 It never sends project names, paths, user or machine names, file contents, `.resx` text, prompts, API keys, environment variable values, feed URLs, git remotes, exception messages or the output of the tools it runs.
 
-With `bit telemetry all`, or a yes to the question the first `bit new` asks, it also sends the template options, platforms, tools and IDE you pick, and translation volumes. `bit new` then also sends the template options, the choices and yes/no options but never an address you typed, with the new project's trial request to bit Fabric, which keeps them with that trial, so they show which parts of bit Boilerplate projects use.
+With `bit telemetry all`, or a yes to the question the first `bit new` asks, it also sends the template options, platforms, tools and IDE you pick, and translation volumes.
+
+A new project's trial request to bit Fabric carries the project's name, which its license names. While telemetry isn't off, unless you said no to that question, it also carries the template options, the choices and yes/no options but never an address you typed, and bit Fabric keeps them with the trial, with the country the request came from, so they show which parts of bit Boilerplate projects use, and where.
 
 | To | Do |
 |---|---|
@@ -554,7 +556,7 @@ With `bit telemetry all`, or a yes to the question the first `bit new` asks, it 
 | turn it off in CI or a container | `BIT_CLI_TELEMETRY=off`, or `DO_NOT_TRACK=1`, or `DOTNET_CLI_TELEMETRY_OPTOUT=1` |
 | see exactly what would be sent | `BIT_CLI_TELEMETRY=log` prints every item to stderr and sends nothing |
 
-The data goes to Azure Monitor (Application Insights). A build without a telemetry endpoint, like a local one, sends nothing there; the template options of a new project's trial request still go to bit Fabric when you share what you pick.
+The data goes to Azure Monitor (Application Insights). A build without a telemetry endpoint, like a local one, sends nothing there; a new project's trial request still carries its template options to bit Fabric, as above.
 
 ## Where this build comes from
 

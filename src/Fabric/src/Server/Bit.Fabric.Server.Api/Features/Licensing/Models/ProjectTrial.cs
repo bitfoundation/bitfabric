@@ -38,5 +38,9 @@ public partial class ProjectTrial
     /// </summary>
     public string? Options { get; set; }
 
+    /// <summary>The two-letter code of the country the trial was asked from, as Cloudflare saw it, kept only with <see cref="Options"/>.</summary>
+    [MaxLength(2)]
+    public string? Country { get; set; }
+
     public long Version { get; set; }
 }

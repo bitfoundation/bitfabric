@@ -38,6 +38,8 @@ public partial class LicenseController : AppControllerBase, ILicenseController
         var now = LicenseSigner.ToSeconds(TimeProvider.GetUtcNow());
         var expires = now.AddDays(AppSettings.Licensing.TrialDays);
 
+        var options = OptionsOf(request.Options);
+
         var trial = new ProjectTrial
         {
             Id = request.Project,
@@ -48,7 +50,9 @@ public partial class LicenseController : AppControllerBase, ILicenseController
             Document = signer.Sign(request.Project, name, commit, LicenseSigner.TrialPlan, holder: "", now, expires),
             // Kept only to count CI's trials apart: the trial above is the same with it or without it.
             Ci = string.IsNullOrWhiteSpace(request.Ci) ? null : request.Ci.Trim(),
-            Options = OptionsOf(request.Options)
+            Options = options,
+            // Only with the options, which bit CLI sends while its telemetry is on: the country Cloudflare saw the request come from.
+            Country = options is null ? null : CountryOf(Request.Headers["cf-ipcountry"])
         };
 
         await DbContext.ProjectTrials.AddAsync(trial, cancellationToken);
@@ -267,6 +271,10 @@ public partial class LicenseController : AppControllerBase, ILicenseController
 
         return JsonSerializer.Serialize(options, AppJsonContext.Default.DictionaryStringString);
     }
+
+    /// <summary>A country's two-letter code as Cloudflare gives it, without its XX for unknown and T1 for Tor.</summary>
+    private static string? CountryOf(string? header) =>
+        header is { Length: 2 } code && code.All(char.IsAsciiLetterUpper) && code is not "XX" ? code : null;
 
     private static string Hash(string code) => Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(code)));
 
