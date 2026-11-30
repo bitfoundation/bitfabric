@@ -108,9 +108,10 @@ public partial class HomePage
     ];
 
     /// <summary>
-    /// What every project starts with, as nine cards, each playing the film its id names (See AppHomeFilms), but the status
+    /// What every project starts with, as ten cards, each playing the film its id names (See AppHomeFilms), but the status
     /// notice's, which has a note. The website's is the one the onboarding plays. Every other feature, with its own card and
-    /// film, is on /features.
+    /// film, is on /features. Payments name Stripe, Google Play and the App Store with nothing beside them, as /features
+    /// shows them (bitfabric-internal/specs/home-page.md, 2026-11-30).
     /// </summary>
     private AppHomeFeature[] DayOne =>
     [
@@ -118,6 +119,7 @@ public partial class HomePage
         new("two-step", BitIconName.Fingerprint, Localizer[nameof(AppStrings.AppHomeDayOneIdentity)], Localizer[nameof(AppStrings.AppHomeDayOneIdentityText)]),
         new("tenants", BitIconName.Org, Localizer[nameof(AppStrings.AppHomeManyCompaniesOneApp)], Localizer[nameof(AppStrings.AppHomeDayOneTenantsText)]),
         new("admin-panel", BitIconName.BarChartVerticalFill, Localizer[nameof(AppStrings.NewProjectSummaryLiveDashboard)], Localizer[nameof(AppStrings.AppHomeTheBackOfficeForYouAndYourTeamInThe)]),
+        new("payments", BitIconName.PaymentCard, Localizer[nameof(AppStrings.AppHomeDayOnePayments)], Localizer[nameof(AppStrings.AppHomeDayOnePaymentsText)]),
         new("focused", BitIconName.Chat, Localizer[nameof(AppStrings.AppHomeDayOneAssistant)], Localizer[nameof(AppStrings.AppHomeDayOneAssistantText)]),
         new("rtl", BitIconName.LocaleLanguage, Localizer[nameof(AppStrings.AppHomeDayOneLanguages)], Localizer[nameof(AppStrings.AppHomeDayOneLanguagesText)]),
         new("offline", BitIconName.CloudDownload, Localizer[nameof(AppStrings.AppHomeWorksOffline)], Localizer[nameof(AppStrings.AppHomeItKeepsWorkingWithoutAConnectionAnd)]),
@@ -144,6 +146,12 @@ public partial class HomePage
          Localizer[nameof(AppStrings.AppHomeAnswerAISeesCode)]),
         (Localizer[nameof(AppStrings.AppHomeQuestionDeveloper)],
          Localizer[nameof(AppStrings.AppHomeAnswerDeveloper)]),
+        // Who sets the project up and fixes it on the visitor's computer, and who keeps the live app running, each beside what a
+        // hosted builder does in the same case (bitfabric-internal/specs/home-page.md, 2026-11-30)
+        (Localizer[nameof(AppStrings.AppHomeQuestionSetup)],
+         Localizer[nameof(AppStrings.AppHomeAnswerSetup)]),
+        (Localizer[nameof(AppStrings.AppHomeQuestionRunning)],
+         Localizer[nameof(AppStrings.AppHomeAnswerRunning)]),
         (Localizer[nameof(AppStrings.AppHomeQuestionBuiltOn)],
          Localizer[nameof(AppStrings.AppHomeAnswerBuiltOn), AppHomeNumbers.GitHubStars, AppHomeNumbers.Contributors, AppHomeNumbers.Downloads]),
         // The only place the site says that bit Fabric's own code becomes MIT, and quietly: about our code, never the visitor's,

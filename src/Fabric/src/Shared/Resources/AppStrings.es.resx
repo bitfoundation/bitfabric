@@ -3079,9 +3079,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <data name="AppHomeAndTheAppReadsItAtOnce" xml:space="preserve">
     <value>...y la aplicación lo lee al instante.</value>
   </data>
-    <data name="AppHomeAndTheMoneyIsYours" xml:space="preserve">
-    <value>...y el dinero es tuyo.</value>
-  </data>
     <data name="AppHomeAndTheNextScanShowsIt" xml:space="preserve">
     <value>...y el siguiente escaneo lo muestra.</value>
   </data>
@@ -4186,9 +4183,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <data name="AppHomeUsersCanEarnSomethingByWatchingAnAd" xml:space="preserve">
     <value>Los usuarios pueden ganar algo viendo un anuncio...</value>
   </data>
-    <data name="AppHomeUsersPayInsideTheApp" xml:space="preserve">
-    <value>Los usuarios pagan dentro de la aplicación...</value>
-  </data>
     <data name="AppHomeUsersSignInWithAnAccountTheyAlready" xml:space="preserve">
     <value>Los usuarios inician sesión con una cuenta que ya tienen...</value>
   </data>
@@ -4824,9 +4818,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   </data>
     <data name="AppHomeSwitchBetweenAccountsWithoutSigning" xml:space="preserve">
     <value>Cambia de una cuenta a otra sin cerrar sesión.</value>
-  </data>
-    <data name="AppHomeTakePaymentsInTheApp" xml:space="preserve">
-    <value>Acepta pagos en la aplicación.</value>
   </data>
     <data name="AppHomeTelemetry" xml:space="preserve">
     <value>Telemetría</value>

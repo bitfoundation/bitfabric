@@ -44,6 +44,8 @@ domain and the services of section 5. Then go through the steps with them.
 - If the user wants to deploy to Azure, AWS or Kubernetes instead, that is supported too, through .NET Aspire. The steps
   here are for the VM: for those, follow Aspire's own deployment guide for that target on aspire.dev, which the Aspire MCP
   server's docs tools read (such as `aspire deploy` to Azure Container Apps, or Helm charts for Kubernetes).
+  There, use the cloud's managed services rather than containers, through Aspire's hosting packages for them, such as
+  `Aspire.Hosting.Azure.PostgreSQL`.
 <!--#if (cloudflare == true)-->
 - **Nothing reaches the VM from outside.** The runner pulls its jobs from GitHub and cloudflared dials out to
   Cloudflare, so every inbound port on the VM stays closed. Visitors reach the app on the user's domain through a

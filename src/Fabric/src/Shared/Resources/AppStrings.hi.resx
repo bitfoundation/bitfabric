@@ -3079,9 +3079,6 @@
     <data name="AppHomeAndTheAppReadsItAtOnce" xml:space="preserve">
     <value>...और ऐप उसे तुरंत पढ़ लेता है।</value>
   </data>
-    <data name="AppHomeAndTheMoneyIsYours" xml:space="preserve">
-    <value>...और पैसा आपका होता है।</value>
-  </data>
     <data name="AppHomeAndTheNextScanShowsIt" xml:space="preserve">
     <value>...और अगला स्कैन उसे दिखा देता है।</value>
   </data>
@@ -4186,9 +4183,6 @@
     <data name="AppHomeUsersCanEarnSomethingByWatchingAnAd" xml:space="preserve">
     <value>उपयोगकर्ता विज्ञापन देखकर कुछ कमा सकते हैं...</value>
   </data>
-    <data name="AppHomeUsersPayInsideTheApp" xml:space="preserve">
-    <value>उपयोगकर्ता ऐप के अंदर भुगतान करते हैं...</value>
-  </data>
     <data name="AppHomeUsersSignInWithAnAccountTheyAlready" xml:space="preserve">
     <value>उपयोगकर्ता अपने मौजूदा खाते से साइन इन करते हैं...</value>
   </data>
@@ -4824,9 +4818,6 @@
   </data>
     <data name="AppHomeSwitchBetweenAccountsWithoutSigning" xml:space="preserve">
     <value>साइन आउट किए बिना खातों के बीच स्विच करें।</value>
-  </data>
-    <data name="AppHomeTakePaymentsInTheApp" xml:space="preserve">
-    <value>ऐप में भुगतान स्वीकार करें।</value>
   </data>
     <data name="AppHomeTelemetry" xml:space="preserve">
     <value>टेलीमेट्री</value>

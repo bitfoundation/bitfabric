@@ -4,7 +4,7 @@
 
 <div class="dn">
     <ul class="dn-list" aria-label="@AppLocalizer[nameof(AppStrings.AppHomeNumbersLabel)]">
-        @foreach (var (number, label) in AppHomeNumbers.Of(AppLocalizer))
+        @foreach (var (number, label, _) in AppHomeNumbers.Of(AppLocalizer))
         {
             @* Isolated left to right, or a right-to-left page shows 120+ as +120 *@
             <li><strong><bdi dir="ltr">@number</bdi></strong> @label</li>

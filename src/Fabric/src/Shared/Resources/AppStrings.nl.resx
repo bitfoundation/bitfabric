@@ -3079,9 +3079,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <data name="AppHomeAndTheAppReadsItAtOnce" xml:space="preserve">
     <value>...en de app leest het meteen.</value>
   </data>
-    <data name="AppHomeAndTheMoneyIsYours" xml:space="preserve">
-    <value>...en het geld is van jou.</value>
-  </data>
     <data name="AppHomeAndTheNextScanShowsIt" xml:space="preserve">
     <value>...en de volgende scan laat het zien.</value>
   </data>
@@ -4186,9 +4183,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <data name="AppHomeUsersCanEarnSomethingByWatchingAnAd" xml:space="preserve">
     <value>Gebruikers kunnen iets verdienen door een advertentie te bekijken...</value>
   </data>
-    <data name="AppHomeUsersPayInsideTheApp" xml:space="preserve">
-    <value>Gebruikers betalen in de app...</value>
-  </data>
     <data name="AppHomeUsersSignInWithAnAccountTheyAlready" xml:space="preserve">
     <value>Gebruikers loggen in met een account dat ze al hebben...</value>
   </data>
@@ -4824,9 +4818,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
     <data name="AppHomeSwitchBetweenAccountsWithoutSigning" xml:space="preserve">
     <value>Wissel tussen accounts zonder je af te melden.</value>
-  </data>
-    <data name="AppHomeTakePaymentsInTheApp" xml:space="preserve">
-    <value>Ontvang betalingen in de app.</value>
   </data>
     <data name="AppHomeTelemetry" xml:space="preserve">
     <value>Telemetrie</value>

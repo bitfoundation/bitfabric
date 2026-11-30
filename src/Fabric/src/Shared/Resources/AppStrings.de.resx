@@ -3079,9 +3079,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <data name="AppHomeAndTheAppReadsItAtOnce" xml:space="preserve">
     <value>… und die App liest es sofort …</value>
   </data>
-    <data name="AppHomeAndTheMoneyIsYours" xml:space="preserve">
-    <value>… und das Geld gehört Ihnen …</value>
-  </data>
     <data name="AppHomeAndTheNextScanShowsIt" xml:space="preserve">
     <value>… und der nächste Scan zeigt es …</value>
   </data>
@@ -4186,9 +4183,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <data name="AppHomeUsersCanEarnSomethingByWatchingAnAd" xml:space="preserve">
     <value>Benutzer können durch das Ansehen einer Anzeige etwas verdienen ...</value>
   </data>
-    <data name="AppHomeUsersPayInsideTheApp" xml:space="preserve">
-    <value>Benutzer zahlen innerhalb der App ...</value>
-  </data>
     <data name="AppHomeUsersSignInWithAnAccountTheyAlready" xml:space="preserve">
     <value>Benutzer melden sich mit einem bereits vorhandenen Konto an ...</value>
   </data>
@@ -4824,9 +4818,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   </data>
     <data name="AppHomeSwitchBetweenAccountsWithoutSigning" xml:space="preserve">
     <value>Zwischen Konten wechseln, ohne sich abzumelden.</value>
-  </data>
-    <data name="AppHomeTakePaymentsInTheApp" xml:space="preserve">
-    <value>Zahlungen in der App annehmen.</value>
   </data>
     <data name="AppHomeTelemetry" xml:space="preserve">
     <value>Telemetrie</value>

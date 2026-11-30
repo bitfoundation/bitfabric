@@ -496,11 +496,24 @@ public sealed class AppHomeFilms(IStringLocalizer<AppStrings> localizer)
             new(localizer[nameof(AppStrings.AppHomeTheyWatchItToTheEnd)], [new FilmPicture(Video, localizer[nameof(AppStrings.AppHomeAd015)])]),
             new(localizer[nameof(AppStrings.AppHomeAndGetTheirReward)], [new FilmDone(localizer[nameof(AppStrings.AppHome50Coins)])])
         ],
+        // Each platform pays the way its store asks: a card through Stripe on the web, the App Store in the iPhone app and
+        // Google Play in the Android one, all in one list in the admin panel
         "payments" =>
         [
-            new(localizer[nameof(AppStrings.AppHomeUsersPayInsideTheApp)],
-                [new FilmTitle(localizer[nameof(AppStrings.NewProjectFilmCheckout)]), .. Cart, new FilmRow(BitIconName.Money, localizer[nameof(AppStrings.AppHomeCardEndingIn), "4242"]), new FilmButton(localizer[nameof(AppStrings.AppHomePay), "$48"], Tap: 1.4)]),
-            new(localizer[nameof(AppStrings.AppHomeAndTheMoneyIsYours)], [new FilmDone(localizer[nameof(AppStrings.AppHomePaid)], Sub: "$48")])
+            new(localizer[nameof(AppStrings.AppHomePaymentsOnTheWeb)],
+                [new FilmTitle(localizer[nameof(AppStrings.NewProjectFilmCheckout)]), .. Cart, new FilmRow(BitIconName.PaymentCard, localizer[nameof(AppStrings.AppHomeCardEndingIn), "4242"], "Stripe"),
+                 new FilmButton(localizer[nameof(AppStrings.AppHomePay), "$48"], Tap: 1.4), new FilmNote(localizer[nameof(AppStrings.AppHomePaid)]) { At = 2 }], Browser) { Url = "yourapp.com/checkout", Person = Sara },
+            new(localizer[nameof(AppStrings.AppHomePaymentsOnIPhone)],
+                [new FilmTitle(localizer[nameof(AppStrings.AppHomeProPlan)]), new FilmText(localizer[nameof(AppStrings.AppHomeProPlanText)]),
+                 new FilmSheet(localizer[nameof(AppStrings.AppHomeStorePlan), "App Store", "$9.99"], localizer[nameof(AppStrings.AppHomeSubscribe)], Tap: 1.8) { At = .6 }]) { Label = "iPhone", Person = Lucas },
+            new(localizer[nameof(AppStrings.AppHomePaymentsOnAndroid)],
+                [new FilmTitle(localizer[nameof(AppStrings.AppHomeProPlan)]), new FilmText(localizer[nameof(AppStrings.AppHomeProPlanText)]),
+                 new FilmSheet(localizer[nameof(AppStrings.AppHomeStorePlan), "Google Play", "$9.99"], localizer[nameof(AppStrings.AppHomeSubscribe)], Tap: 1.8) { At = .6 }]) { Label = "Android", Person = Emma },
+            new(localizer[nameof(AppStrings.AppHomePaymentsInTheAdminPanel)],
+                [new FilmTitle(localizer[nameof(AppStrings.AppHomePayments)]),
+                 new FilmRow(BitIconName.Contact, "Sara", "Stripe", "$48") { Person = Sara },
+                 new FilmRow(BitIconName.Contact, "Lucas", "App Store", "$9.99") { Person = Lucas },
+                 new FilmRow(BitIconName.Contact, "Emma", "Google Play", "$9.99", Mark: New) { Person = Emma, At = .6 }], Browser) { Url = "yourapp.com/admin/payments" }
         ],
 
         // The admin panel

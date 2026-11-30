@@ -94,6 +94,9 @@ public partial class HomePageSeoTests
         {
             Assert.Contains(line, wizard, $"/new.txt has \"{line}\".");
         }
+        // The release's highlights are in the copy too, though the pill that opens them is a button (2026-11-30)
+        Assert.Contains($"## {AppStrings.NewProjectReleaseTitle}", wizard, "/new.txt says bit Fabric 11 has been released.");
+        Assert.Contains(AppStrings.NewProjectReleaseUpText, wizard, "And its highlights.");
 
         var company = await client.GetStringAsync(PageMarkdown.MarkdownUrl(PageUrls.Trust), TestContext.CancellationToken);
         Assert.Contains("- **Name**: BitPlatform", company, "A list of facts reads as term and value.");
@@ -104,6 +107,10 @@ public partial class HomePageSeoTests
         var home = await client.GetStringAsync(PageMarkdown.MarkdownUrl(PageUrls.Home), TestContext.CancellationToken);
         Assert.Contains("(off)", home, "The cost calculator's optional items say they are off, so a reader doesn't add them to the bill.");
         Assert.Contains($"**{AppStrings.AppHomeQuestionAISeesCode}**", home, "A question of the FAQ is kept above its answer, though it is the title of a button.");
+        // The stars keep the address of the repository they count, so an AI that checks them finds bit platform's, not bit Fabric's.
+        Assert.Contains($"[**{AppHomeNumbers.GitHubStars}** {AppStrings.AppHomeGitHubStars}]({AppHomeNumbers.GitHubUrl})", home, "The home page's stars link bit platform's repository.");
+        Assert.Contains($"[{AppHomeNumbers.GitHubStars}]({AppHomeNumbers.GitHubUrl})", features, "So do /features'.");
+        Assert.Contains($"[**{AppHomeNumbers.GitHubStars}** {AppStrings.AppHomeGitHubStars}]({AppHomeNumbers.GitHubUrl})", company, "And /trust's.");
 
         var full = await client.GetStringAsync("/llms-full.txt", TestContext.CancellationToken);
 

@@ -559,9 +559,9 @@ public sealed partial class NewWorkflow(CliServices cli)
 
     private void TagTelemetry(TemplateSelection selection, IReadOnlySet<Platform> platforms, IReadOnlyList<ToolCheck> tools, string ide, NewRequest request)
     {
-        foreach (var parameter in selection.Manifest.Parameters.Where(p => p.Type is not TemplateParameterType.String))
+        foreach (var (name, value) in selection.Choices())
         {
-            cli.Telemetry.SetTag(TelemetryFields.TemplatePrefix + parameter.Name, selection[parameter.Name]);
+            cli.Telemetry.SetTag(TelemetryFields.TemplatePrefix + name, value);
         }
 
         cli.Telemetry.SetTag(TelemetryFields.Platforms, string.Join(',', platforms.Order().Select(Platforms.Name)));
