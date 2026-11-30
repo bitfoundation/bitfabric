@@ -364,7 +364,7 @@ public static class WorkbenchPageCatalog
             BitIconName.Diagnostic,
             typeof(Components.Pages.ProjectTelemetry.ProjectTelemetryPage),
             nameof(WorkbenchStrings.CategoryBitFabric),
-            ["Bortable", "BitPopConfirm", "BitCopyButton", "BitMenuButton", "BitToggle", "BitEmptyState"],
+            ["BitSortable", "BitPopConfirm", "BitCopyButton", "BitMenuButton", "BitToggle", "BitEmptyState"],
             "Ask your AI for a card or an alert")
         {
             Variants =

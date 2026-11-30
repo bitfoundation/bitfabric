@@ -6,7 +6,7 @@ namespace Bit.Fabric.Workbench.Components.Pages.ProjectTelemetry;
 /// A project's telemetry dashboard in bit Fabric, designed here on sample data before the app builds it: what needs a
 /// look first, the cards the customer's AI added, then the ready cards every project gets, and the alerts their AI set
 /// up. A card or an alert is added by asking one's own AI agent, through bit Fabric's MCP, and deleted here. Each person
-/// arranges the cards for themselves, moving them by dragging (bit Bortable), sizing and hiding them, and their layout is
+/// arranges the cards for themselves, moving them by dragging (BlazorUI's BitSortable), sizing and hiding them, and their layout is
 /// kept. Two directions: by area, in groups that fold away, or one board filtered by area.
 /// </summary>
 public partial class ProjectTelemetryPage

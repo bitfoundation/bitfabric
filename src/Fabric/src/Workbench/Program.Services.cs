@@ -1,5 +1,4 @@
 using Bit.Belemetry;
-using Bit.Bortable;
 using Bit.Fabric.Shared.Features.Identity;
 using Microsoft.AspNetCore.Components.Authorization;
 
@@ -56,7 +55,6 @@ public static partial class Program
                 };
             });
 
-            services.AddBitBortableServices();
             services.AddBitBmotionServices(options =>
             {
                 options.ReducedMotion = BmotionReducedMotionMode.User;
