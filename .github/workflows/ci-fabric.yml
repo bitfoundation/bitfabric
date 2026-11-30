@@ -54,7 +54,7 @@ jobs:
       run: dotnet format whitespace --folder . --verify-no-changes
 
     # bit setup installs what the project needs and the runner lacks (Node.js, the workloads, the Android SDK, Playwright's
-    # browsers), then builds it. The version is the bit CLI that came with bit Fabric's template version. This step and
+    # browsers), then builds it. The version is bit CLI's release version, which every version bump moves. This step and
     # the other long ones have a time limit of their own, well past their usual time (about 5 minutes for this one), so a
     # step that gets stuck fails under its own name instead of running to the job's limit.
     - name: Set up and build with bit setup
@@ -63,7 +63,7 @@ jobs:
       run: |
         $PSNativeCommandUseErrorActionPreference = $true
         $tools = Join-Path $env:RUNNER_TEMP 'bit-cli'
-        dotnet tool install Bit.Cli --version 11.0.0-pre-25 --tool-path $tools
+        dotnet tool install Bit.Cli --version 11.0.0-pre-26 --tool-path $tools
         Add-Content $env:GITHUB_PATH $tools
         & (Join-Path $tools 'bit') setup --yes --platforms android -p:EnforceCodeStyleInBuild=true
 

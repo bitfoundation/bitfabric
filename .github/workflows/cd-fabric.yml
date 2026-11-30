@@ -99,7 +99,7 @@ jobs:
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           $tools = Join-Path $env:RUNNER_TEMP 'bit-cli'
-          dotnet tool install Bit.Cli --version 11.0.0-pre-25 --tool-path $tools
+          dotnet tool install Bit.Cli --version 11.0.0-pre-26 --tool-path $tools
           Add-Content $env:GITHUB_PATH $tools
           & (Join-Path $tools ($IsWindows ? 'bit.exe' : 'bit')) setup --yes --platforms android -p:EnforceCodeStyleInBuild=true
 
@@ -176,7 +176,7 @@ jobs:
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           $tools = Join-Path $env:RUNNER_TEMP 'bit-cli'
-          dotnet tool install Bit.Cli --version 11.0.0-pre-25 --tool-path $tools
+          dotnet tool install Bit.Cli --version 11.0.0-pre-26 --tool-path $tools
           Add-Content $env:GITHUB_PATH $tools
           & (Join-Path $tools ($IsWindows ? 'bit.exe' : 'bit')) setup --yes --no-build
 
@@ -297,7 +297,7 @@ jobs:
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           $tools = Join-Path $env:RUNNER_TEMP 'bit-cli'
-          dotnet tool install Bit.Cli --version 11.0.0-pre-25 --tool-path $tools
+          dotnet tool install Bit.Cli --version 11.0.0-pre-26 --tool-path $tools
           Add-Content $env:GITHUB_PATH $tools
           & (Join-Path $tools ($IsWindows ? 'bit.exe' : 'bit')) setup --yes --platforms windows --no-build
 
@@ -416,7 +416,7 @@ jobs:
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           $tools = Join-Path $env:RUNNER_TEMP 'bit-cli'
-          dotnet tool install Bit.Cli --version 11.0.0-pre-25 --tool-path $tools
+          dotnet tool install Bit.Cli --version 11.0.0-pre-26 --tool-path $tools
           Add-Content $env:GITHUB_PATH $tools
           & (Join-Path $tools ($IsWindows ? 'bit.exe' : 'bit')) setup --yes --platforms android --no-build
 
@@ -524,7 +524,7 @@ jobs:
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           $tools = Join-Path $env:RUNNER_TEMP 'bit-cli'
-          dotnet tool install Bit.Cli --version 11.0.0-pre-25 --tool-path $tools
+          dotnet tool install Bit.Cli --version 11.0.0-pre-26 --tool-path $tools
           Add-Content $env:GITHUB_PATH $tools
           & (Join-Path $tools ($IsWindows ? 'bit.exe' : 'bit')) setup --yes --platforms ios --no-build
 
