@@ -80,10 +80,13 @@ Paths below are relative to `src/LandingPage/Boilerplate.LandingPage.Client/` un
 
 ## 3. Run it
 
-- Run `dotnet watch` in `src/LandingPage/Boilerplate.LandingPage.Server`, or start the `landingpage` resource from
-  the Aspire dashboard, where it waits for a start. `bit setup` starts it right after the Workbench.
-- Without an AI key the chat streams a sample answer, and without an SMTP server the emails are written to the log;
-  under Aspire they land in Mailpit.
+- Run it on its own, with `dotnet watch` in `src/LandingPage/Boilerplate.LandingPage.Server`, never from Aspire.
+  `bit setup` starts it right after the Workbench.
+- When the user wants a public link to it, make one yourself with a TryCloudflare quick tunnel
+  (`cloudflared tunnel --url http://localhost:<port>`, installing `cloudflared` first if it is missing), open it
+  yourself, and hand them its `https://….trycloudflare.com` address. Tell them it works only while their computer, the
+  site and the tunnel keep running, and that every new tunnel gets a new address.
+- Without an AI key the chat streams a sample answer, and without an SMTP server the emails are written to the log.
 - Check pages the way the **run-app** skill (`.github/agents/run-app.agent.md`) uses a browser: each changed page in
   every language the site has, light and dark, at phone and desktop widths, and its prerendered HTML (the page's source
   before scripts run) for its text, title, description, canonical link and structured data.
