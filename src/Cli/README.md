@@ -545,7 +545,7 @@ bit sends error reports to the bit platform team so failed runs get fixed: wheth
 
 It never sends project names, paths, user or machine names, file contents, `.resx` text, prompts, API keys, environment variable values, feed URLs, git remotes, exception messages or the output of the tools it runs.
 
-With `bit telemetry all`, or a yes to the question the first `bit new` asks, it also sends the template options, platforms, tools and IDE you pick, and translation volumes.
+With `bit telemetry all`, or a yes to the question the first `bit new` asks, it also sends the template options, platforms, tools and IDE you pick, and translation volumes. `bit new` then also sends the template options, the choices and yes/no options but never an address you typed, with the new project's trial request to bit Fabric, which keeps them with that trial, so they show which parts of bit Boilerplate projects use.
 
 | To | Do |
 |---|---|

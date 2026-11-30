@@ -11670,6 +11670,16 @@
               "string"
             ],
             "description": "The CI bit CLI asks from, by the name it gives it (`github-actions`, `other`, ...); null outside CI. bit\r\nFabric keeps it only to count such trials apart: the trial is the same, as long, and allows the same."
+          },
+          "options": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "The bit Boilerplate options the project was made with, by name (`database`: `PostgreSQL`, `aspire`:\r\n`true`, ...), sent only by someone who shares what they pick with bit CLI; null otherwise. Kept to learn which\r\nparts of the template projects use: the trial is the same with them or without them."
           }
         },
         "description": "What `bit new` sends for a new project's trial, right after the project's first commit."

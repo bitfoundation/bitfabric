@@ -1,7 +1,7 @@
 @import '../../../../Styles/abstracts/_media-queries.scss';
 @import '../../../../Styles/abstracts/_bit-css-variables.scss';
 
-// The "New" chip the pill and the card start with
+// The "New" chip the pill starts with
 .rn-new {
     margin-inline-end: 8px;
     padding: 3px 10px;
@@ -18,7 +18,7 @@
     font-size: $bit-typography-fs-xs;
 }
 
-// 1. The pill: a soft tint with the chip, rising a little under the pointer
+// The pill: a soft tint with the chip, rising a little under the pointer
 .rn-pill-wrap {
     display: flex;
     justify-content: center;
@@ -52,103 +52,7 @@
     color: $bit-color-primary;
 }
 
-// 2. The bar: a strip in the primary color across the top of the page
-.rn-bar {
-    display: flex;
-}
-
-::deep .rn-bar-button {
-    --bit-Button-radius: #{$bit-shape-radius-surface};
-    --bit-Button-min-height: 44px;
-    --bit-Button-text-transform: none;
-    --bit-Button-hover-lift: 1px;
-    --bit-Button-hover-shadow: #{$bit-box-shadow-card};
-    justify-content: center;
-    flex-wrap: wrap;
-    row-gap: 2px;
-}
-
-// The bar's icons take the button's own color, which the library's icon class would otherwise set to the text's
-::deep .rn-bar-icon,
-::deep .rn-bar-button .rn-arrow {
-    color: inherit;
-}
-
-::deep .rn-bar-icon {
-    margin-inline-end: 10px;
-}
-
-.rn-bar-title {
-    font-weight: $bit-typography-fw-semibold;
-    white-space: nowrap;
-}
-
-.rn-bar-more {
-    display: inline-flex;
-    align-items: center;
-    margin-inline-start: 16px;
-    padding-inline-start: 16px;
-    border-inline-start: 1px solid currentColor;
-    opacity: .85;
-
-    // A phone keeps the title and the arrow on one line
-    @include lt-sm {
-        margin-inline-start: 4px;
-        padding-inline-start: 0;
-        border-inline-start: 0;
-    }
-}
-
-.rn-bar-more-text {
-    @include lt-sm {
-        display: none;
-    }
-}
-
-// 3. The card: in the screen's bottom corner on the content's side, away from the navigation panel, above the assistant's
-// button and a phone's navigation bar
-.rn-card {
-    position: fixed;
-    inset-inline-end: 24px;
-    bottom: calc(96px + #{$bit-env-inset-bottom});
-    z-index: 10;
-    display: grid;
-    gap: 8px;
-    width: min(320px, calc(100vw - 32px));
-    padding: 14px 16px 16px;
-    border: 1px solid $bit-color-border-secondary;
-    border-radius: $bit-shape-radius-surface;
-    background: $bit-color-background-primary;
-    box-shadow: $bit-box-shadow-callout;
-
-    @include lt-md {
-        inset-inline-end: 16px;
-        bottom: calc(148px + #{$bit-env-inset-bottom});
-    }
-}
-
-.rn-card-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.rn-card-title {
-    font-size: $bit-typography-fs-lg;
-    font-weight: $bit-typography-fw-semibold;
-}
-
-.rn-card-lead {
-    margin: 0;
-    color: $bit-color-foreground-secondary;
-    font-size: $bit-typography-fs-sm;
-}
-
-::deep .rn-card-open {
-    justify-self: start;
-}
-
-// The side panel the three open
+// The side panel it opens
 .rn-panel {
     display: grid;
     gap: 20px;

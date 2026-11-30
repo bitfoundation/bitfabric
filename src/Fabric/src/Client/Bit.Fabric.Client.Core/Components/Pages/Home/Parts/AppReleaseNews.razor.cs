@@ -1,20 +1,7 @@
 namespace Bit.Fabric.Client.Core.Components.Pages.Home.Parts;
 
-/// <summary>How <see cref="AppReleaseNews"/> shows itself before it is opened.</summary>
-public enum AppReleaseNewsLook
-{
-    /// <summary>A pill with a "New" chip, in a bar or above a title.</summary>
-    Pill,
-
-    /// <summary>A strip across the top of the page.</summary>
-    Bar,
-
-    /// <summary>A card in the screen's bottom corner, which the visitor can close.</summary>
-    Card
-}
-
 /// <summary>
-/// Says bit Fabric 11 has been released, with only its title until a click opens a side panel with the release's
+/// Says bit Fabric 11 has been released, as a small pill with only its title until a click opens a side panel with the release's
 /// highlights a visitor who isn't a developer understands and gains from, picked from bit Fabric's and bit platform's
 /// release notes of 11.0.0 and said in plain words (bitfabric-internal/specs/getting-started.md and home-page.md). The
 /// license isn't among them: the pricing page says it. The prerendered page carries the title and the highlights in a hidden
@@ -26,21 +13,11 @@ public partial class AppReleaseNews
 
     private sealed record Group(string Title, Highlight[] Highlights);
 
-    /// <summary>How it shows itself before it is opened.</summary>
-    [Parameter] public AppReleaseNewsLook Look { get; set; }
-
-    /// <summary>Whether this one writes the highlights into the prerendered page: one per page, so the copy has them once.</summary>
-    [Parameter] public bool Prerenders { get; set; } = true;
-
     private bool isOpen;
-
-    private bool isDismissed;
 
     private void Open() => isOpen = true;
 
     private void Close() => isOpen = false;
-
-    private void Dismiss() => isDismissed = true;
 
     private Group[] Groups =>
     [

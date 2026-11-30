@@ -3079,9 +3079,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <data name="AppHomeAndTheAppReadsItAtOnce" xml:space="preserve">
     <value>...och appen läser det direkt.</value>
   </data>
-    <data name="AppHomeAndTheMoneyIsYours" xml:space="preserve">
-    <value>...och pengarna är dina.</value>
-  </data>
     <data name="AppHomeAndTheNextScanShowsIt" xml:space="preserve">
     <value>...och nästa skanning visar det.</value>
   </data>
@@ -4186,9 +4183,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <data name="AppHomeUsersCanEarnSomethingByWatchingAnAd" xml:space="preserve">
     <value>Användare kan få något genom att titta på en annons...</value>
   </data>
-    <data name="AppHomeUsersPayInsideTheApp" xml:space="preserve">
-    <value>Användare betalar i appen...</value>
-  </data>
     <data name="AppHomeUsersSignInWithAnAccountTheyAlready" xml:space="preserve">
     <value>Användare loggar in med ett konto de redan har...</value>
   </data>
@@ -4824,9 +4818,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   </data>
     <data name="AppHomeSwitchBetweenAccountsWithoutSigning" xml:space="preserve">
     <value>Växla mellan konton utan att logga ut.</value>
-  </data>
-    <data name="AppHomeTakePaymentsInTheApp" xml:space="preserve">
-    <value>Ta betalt i appen.</value>
   </data>
     <data name="AppHomeTelemetry" xml:space="preserve">
     <value>Telemetri</value>

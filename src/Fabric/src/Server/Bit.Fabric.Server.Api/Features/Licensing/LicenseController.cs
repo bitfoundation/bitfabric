@@ -47,7 +47,8 @@ public partial class LicenseController : AppControllerBase, ILicenseController
             ExpiresOn = expires,
             Document = signer.Sign(request.Project, name, commit, LicenseSigner.TrialPlan, holder: "", now, expires),
             // Kept only to count CI's trials apart: the trial above is the same with it or without it.
-            Ci = string.IsNullOrWhiteSpace(request.Ci) ? null : request.Ci.Trim()
+            Ci = string.IsNullOrWhiteSpace(request.Ci) ? null : request.Ci.Trim(),
+            Options = OptionsOf(request.Options)
         };
 
         await DbContext.ProjectTrials.AddAsync(trial, cancellationToken);
@@ -252,6 +253,19 @@ public partial class LicenseController : AppControllerBase, ILicenseController
             throw new BadRequestException(Localizer[nameof(AppStrings.LicenseFirstCommitMissing)]);
 
         return (name!.Trim(), commit);
+    }
+
+    /// <summary>
+    /// The template options a trial request sent, as the JSON the trial keeps, or null for none. They are names and values bit
+    /// CLI sends, so a request with more, or longer, than any template has is kept without them rather than refused: the
+    /// trial doesn't depend on them.
+    /// </summary>
+    private static string? OptionsOf(Dictionary<string, string>? options)
+    {
+        if (options is not { Count: > 0 and <= 100 } || options.Any(option => option.Key.Length is 0 or > 64 || option.Value is null || option.Value.Length > 100))
+            return null;
+
+        return JsonSerializer.Serialize(options, AppJsonContext.Default.DictionaryStringString);
     }
 
     private static string Hash(string code) => Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(code)));

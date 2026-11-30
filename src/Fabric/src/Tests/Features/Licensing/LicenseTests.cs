@@ -80,6 +80,34 @@ public class LicenseTests
     }
 
     /// <summary>
+    /// The template options someone who shares what they pick sends are kept with the trial, as JSON the database can query;
+    /// more of them than any template has are left out rather than refused, and the trial is the same either way.
+    /// </summary>
+    [TestMethod]
+    public async Task ATrialsTemplateOptions_Should_BeKeptAsJson_AndNeverStopTheTrial()
+    {
+        await using var server = await StartServer();
+        await using var client = server.CreateAppClient();
+        var licenses = client.GetController<ILicenseController>();
+        var shared = Guid.NewGuid();
+        var tooMany = Guid.NewGuid();
+        var none = Guid.NewGuid();
+
+        await licenses.Trial(new() { Project = shared, Name = "Contoso", Commit = NewCommit(), Options = new() { ["database"] = "PostgreSQL", ["aspire"] = "true" } }, TestContext.CancellationToken);
+        var flood = Verify(server, (await licenses.Trial(new() { Project = tooMany, Name = "Contoso", Commit = NewCommit(), Options = Enumerable.Range(0, 101).ToDictionary(i => $"option{i}", i => "true") }, TestContext.CancellationToken)).License);
+        await licenses.Trial(new() { Project = none, Name = "Contoso", Commit = NewCommit() }, TestContext.CancellationToken);
+
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        var postgres = await dbContext.Database.SqlQuery<string>($"""SELECT "Options" ->> 'database' AS "Value" FROM "ProjectTrials" WHERE "Id" = {shared}""").SingleAsync(TestContext.CancellationToken);
+
+        Assert.AreEqual("PostgreSQL", postgres, "Kept as JSON the database reads by option.");
+        Assert.AreEqual("trial", flood.GetProperty("plan").GetString(), "Too many options still get the trial.");
+        Assert.IsNull((await TrialOf(server, tooMany)).Options);
+        Assert.IsNull((await TrialOf(server, none)).Options, "Without sharing, nothing is kept.");
+    }
+
+    /// <summary>
     /// Someone else's id, as <c>bit new --project-id</c> could give it, gets that id's trial back, signed for its owner's
     /// first commit, which bit CLI refuses in any other repository.
     /// </summary>

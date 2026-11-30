@@ -25,45 +25,14 @@
     </div>;
 }
 
-@* Each look sits in an element of its own, so the styles of the classes passed to its buttons reach them *@
-@switch (Look)
-{
-    case AppReleaseNewsLook.Bar:
-        <div class="rn-bar">
-            <BitButton Class="rn-bar-button" FullWidth OnClick="WrapHandled(Open)">
-                <BitIcon IconName="@BitIconName.Megaphone" Class="rn-bar-icon" />
-                <span class="rn-bar-title">@title</span>
-                <span class="rn-bar-more"><span class="rn-bar-more-text">@Localizer[nameof(AppStrings.NewProjectReleaseSeeWhatsNew)]</span><BitIcon IconName="@ArrowIcon" Class="rn-arrow" /></span>
-            </BitButton>
-        </div>
-        break;
-
-    case AppReleaseNewsLook.Card:
-        @if (isDismissed is false)
-        {
-            <aside class="rn-card" aria-label="@title">
-                <div class="rn-card-head">
-                    <span class="rn-new">@Localizer[nameof(AppStrings.NewProjectReleaseNew)]</span>
-                    <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Cancel" Class="rn-card-close"
-                               Title="@Localizer[nameof(AppStrings.Close)]" AriaLabel="@Localizer[nameof(AppStrings.Close)]" OnClick="WrapHandled(Dismiss)" />
-                </div>
-                <b class="rn-card-title">@title</b>
-                <p class="rn-card-lead">@Localizer[nameof(AppStrings.NewProjectReleaseLead)]</p>
-                <BitButton Size="BitSize.Small" Class="rn-card-open" OnClick="WrapHandled(Open)">@Localizer[nameof(AppStrings.NewProjectReleaseSeeWhatsNew)]</BitButton>
-            </aside>
-        }
-        break;
-
-    default:
-        <div class="rn-pill-wrap">
-            <BitButton Variant="BitVariant.Outline" Size="BitSize.Small" Class="rn-pill" OnClick="WrapHandled(Open)">
-                <span class="rn-new">@Localizer[nameof(AppStrings.NewProjectReleaseNew)]</span>
-                <span class="rn-pill-label">@title</span>
-                <BitIcon IconName="@ArrowIcon" Class="rn-arrow" />
-            </BitButton>
-        </div>
-        break;
-}
+@* In an element of its own, so the styles of the class passed to the button reach it *@
+<div class="rn-pill-wrap">
+    <BitButton Variant="BitVariant.Outline" Size="BitSize.Small" Class="rn-pill" OnClick="WrapHandled(Open)">
+        <span class="rn-new">@Localizer[nameof(AppStrings.NewProjectReleaseNew)]</span>
+        <span class="rn-pill-label">@title</span>
+        <BitIcon IconName="@ArrowIcon" Class="rn-arrow" />
+    </BitButton>
+</div>
 
 <BitPanel @bind-IsOpen="isOpen"
           Placement="BitPlacement.End" Size="480"
@@ -80,9 +49,9 @@
     }
 </BitPanel>
 
-@if (Prerenders && RendererInfo.IsInteractive is false)
+@if (RendererInfo.IsInteractive is false)
 {
-    @* Pre-rendered for crawlers and the page's Markdown copy, as /new does its wizard's other steps: the look is a button, which the copy leaves out. *@
+    @* Pre-rendered for crawlers and the page's Markdown copy, as /new does its wizard's other steps: the pill is a button, which the copy leaves out. *@
     <section hidden aria-label="@title">
         <h2>@title</h2>
         <p>@Localizer[nameof(AppStrings.NewProjectReleaseLead)]</p>

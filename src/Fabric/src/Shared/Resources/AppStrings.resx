@@ -1888,9 +1888,6 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="NewProjectReleaseLead" xml:space="preserve">
       <value>What's new for you in this release, in short.</value>
     </data>
-    <data name="NewProjectReleaseSeeWhatsNew" xml:space="preserve">
-      <value>See what's new</value>
-    </data>
     <data name="NewProjectReleaseGroupBuild" xml:space="preserve">
       <value>Starting and building</value>
     </data>
@@ -3208,9 +3205,6 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="AppHomeAndTheAppReadsItAtOnce" xml:space="preserve">
     <value>...and the app reads it at once.</value>
   </data>
-    <data name="AppHomeAndTheMoneyIsYours" xml:space="preserve">
-    <value>...and the money is yours.</value>
-  </data>
     <data name="AppHomeAndTheNextScanShowsIt" xml:space="preserve">
     <value>...and the next scan shows it.</value>
   </data>
@@ -4318,9 +4312,6 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="AppHomeUsersCanEarnSomethingByWatchingAnAd" xml:space="preserve">
     <value>Users can earn something by watching an ad...</value>
   </data>
-    <data name="AppHomeUsersPayInsideTheApp" xml:space="preserve">
-    <value>Users pay inside the app...</value>
-  </data>
     <data name="AppHomeUsersSignInWithAnAccountTheyAlready" xml:space="preserve">
     <value>Users sign in with an account they already have...</value>
   </data>
@@ -4873,6 +4864,36 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="AppHomePayments" xml:space="preserve">
     <value>Payments</value>
   </data>
+    <data name="AppHomeDayOnePayments" xml:space="preserve">
+      <value>Payments with Stripe, Google Play and the App Store</value>
+    </data>
+    <data name="AppHomeDayOnePaymentsText" xml:space="preserve">
+      <value>Your customers pay by card on your website, and through Google Play and the App Store in your Android and iPhone apps, into your own accounts.</value>
+    </data>
+    <data name="AppHomePaymentsOnTheWeb" xml:space="preserve">
+      <value>On the web, customers pay by card through Stripe...</value>
+    </data>
+    <data name="AppHomePaymentsOnIPhone" xml:space="preserve">
+      <value>...in the iPhone app, through the App Store...</value>
+    </data>
+    <data name="AppHomePaymentsOnAndroid" xml:space="preserve">
+      <value>...and in the Android app, through Google Play.</value>
+    </data>
+    <data name="AppHomePaymentsInTheAdminPanel" xml:space="preserve">
+      <value>Every payment is in one list in your admin panel, and the money goes to your own accounts.</value>
+    </data>
+    <data name="AppHomeProPlan" xml:space="preserve">
+      <value>Pro plan</value>
+    </data>
+    <data name="AppHomeProPlanText" xml:space="preserve">
+      <value>Unlimited orders and reports.</value>
+    </data>
+    <data name="AppHomeStorePlan" xml:space="preserve">
+      <value>{0}: Pro plan, {1} a month</value>
+    </data>
+    <data name="AppHomeSubscribe" xml:space="preserve">
+      <value>Subscribe</value>
+    </data>
     <data name="AppHomePerformanceScanner" xml:space="preserve">
     <value>Performance scanner</value>
   </data>
@@ -4974,9 +4995,6 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   </data>
     <data name="AppHomeSwitchBetweenAccountsWithoutSigning" xml:space="preserve">
     <value>Switch between accounts without signing out.</value>
-  </data>
-    <data name="AppHomeTakePaymentsInTheApp" xml:space="preserve">
-    <value>Take payments in the app.</value>
   </data>
     <data name="AppHomeTelemetry" xml:space="preserve">
     <value>Telemetry</value>
@@ -11050,7 +11068,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>What happens to my app if I stop paying?</value>
   </data>
   <data name="PricingAnswerStop" xml:space="preserve">
-    <value>The code you and your AI write is yours, and your app keeps running in production and in the app stores without a license. Adding a feature, fixing a bug or releasing a new version of your app needs one. That money goes into the libraries your project template is built on and into new versions of the template, whose security, performance and feature improvements your project can take in automatically. Monitoring and scans come with a plan. Compare two hosted builders, from their own documentation, read on 30 November 2026. On Lovable, your pages keep serving, but once the free plan's monthly backend credits run out, your app's database, sign-in and storage pause, and you can't reach or export its data until they run again. On Base44, your app stays live, but your custom domain stops working, you can't change its code yourself, and its backend functions, emails, uploads and AI calls share 100 credits a month and fail for your users once those run out. A project your AI starts from scratch needs no license, and starts with none of this.</value>
+    <value>The code you and your AI write is yours, and your app keeps running in production and in the app stores without a license. Adding a feature, fixing a bug or releasing a new version of your app needs one. That money goes into the libraries your project template is built on and into new versions of the template, whose security, performance and feature improvements your project can take in automatically. Monitoring and scans come with a plan. Compare two hosted builders, from their own documentation, read on 30 November 2026. On Lovable, your pages keep serving, but once the free plan's monthly backend credits run out, your app's database, sign-in and storage pause, and you can't reach or export its data until they run again. On Base44, your app stays live, but your custom domain stops working, you can't change its code yourself, its database holds at most 200 MB, and its backend functions, emails, uploads and AI calls share 100 credits a month and fail for your users once those run out. So in practice, an app people really use stops working on either one once you stop paying: few real apps fit in 200 MB of data or in a free plan's monthly credits. A project your AI starts from scratch needs no license, and starts with none of this.</value>
   </data>
   <data name="PricingQuestionMore" xml:space="preserve">
     <value>What if I need more SMS or telemetry?</value>

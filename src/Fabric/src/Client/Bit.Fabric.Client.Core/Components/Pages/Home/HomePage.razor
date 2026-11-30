@@ -17,12 +17,9 @@
 </AppPageData>
 
 <div class="ah-page">
-    @* bit Fabric 11's news in three looks, side by side until the founder picks one (bitfabric-internal/specs/home-page.md,
-       2026-11-30): a strip across the top, a pill above the title and a card in the corner. Only the pill writes the
-       highlights into the prerendered page, so its copy has them once. *@
-    <AppReleaseNews Look="AppReleaseNewsLook.Bar" Prerenders="false" />
     <section class="ah-hero" @ref="hero">
-        <AppReleaseNews Look="AppReleaseNewsLook.Pill" />
+        @* bit Fabric 11's news, the small pill above the title (bitfabric-internal/specs/home-page.md, 2026-11-30) *@
+        <AppReleaseNews />
         <span class="ah-eyebrow">bit Fabric</span>
         <BitText Typography="BitTypography.H2" Element="h1" Class="ah-hero-title">
             @foreach (var sentence in HeroTitleSentences)
@@ -74,7 +71,6 @@
 
     @* Doubts checked by the visitor's own AI, or by the assistant, before the claims below (bitfabric-internal/specs/home-page.md, "The AI evaluation") *@
     <AppHomeFactCheck />
-    <AppReleaseNews Look="AppReleaseNewsLook.Card" Prerenders="false" />
 
     @* 1. Where each piece lives, so owning it all is something to check rather than a claim *@
     <section class="ah-band" id="ah-own" aria-labelledby="ah-own-title">
@@ -88,7 +84,7 @@
         <BitText Typography="BitTypography.H5" Element="p" Class="ah-band-line">@Localizer[nameof(AppStrings.AppHomeOwnLine)]</BitText>
     </section>
 
-    @* 2. What every project starts with, nine cards with their films or notes; the rest is on /features *@
+    @* 2. What every project starts with, ten cards with their films or notes; the rest is on /features *@
     <section class="ah-band" id="ah-day-one" aria-labelledby="ah-day-one-title">
         <header class="ah-band-head">
             <AppHomeBandTitle Anchor="day-one" Element="@sectionHeading" Text="@Localizer[nameof(AppStrings.AppHomeDayOneTitle)]" />

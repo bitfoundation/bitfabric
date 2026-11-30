@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261129171448_SupportPromptNeverReaches";
+    public override string LastMigrationId => "20261130141644_AddTrialOptions";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -875,6 +875,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasMaxLength(100)
                     .HasColumnType("character varying(100)");
+
+                b.Property<string>("Options")
+                    .HasColumnType("jsonb");
 
                 b.Property<uint>("Version")
                     .IsConcurrencyToken()

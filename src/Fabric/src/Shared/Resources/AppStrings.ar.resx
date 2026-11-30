@@ -3079,9 +3079,6 @@
     <data name="AppHomeAndTheAppReadsItAtOnce" xml:space="preserve">
     <value>...ويقرأها التطبيق فورًا.</value>
   </data>
-    <data name="AppHomeAndTheMoneyIsYours" xml:space="preserve">
-    <value>...والمال لك.</value>
-  </data>
     <data name="AppHomeAndTheNextScanShowsIt" xml:space="preserve">
     <value>...ويظهر ذلك في الفحص التالي.</value>
   </data>
@@ -4186,9 +4183,6 @@
     <data name="AppHomeUsersCanEarnSomethingByWatchingAnAd" xml:space="preserve">
     <value>يمكن للمستخدمين كسب شيء ما بمشاهدة إعلان...</value>
   </data>
-    <data name="AppHomeUsersPayInsideTheApp" xml:space="preserve">
-    <value>يدفع المستخدمون داخل التطبيق...</value>
-  </data>
     <data name="AppHomeUsersSignInWithAnAccountTheyAlready" xml:space="preserve">
     <value>يسجّل المستخدمون الدخول باستخدام حساب لديهم بالفعل...</value>
   </data>
@@ -4824,9 +4818,6 @@
   </data>
     <data name="AppHomeSwitchBetweenAccountsWithoutSigning" xml:space="preserve">
     <value>بدّل بين الحسابات دون تسجيل الخروج.</value>
-  </data>
-    <data name="AppHomeTakePaymentsInTheApp" xml:space="preserve">
-    <value>اقبل المدفوعات داخل التطبيق.</value>
   </data>
     <data name="AppHomeTelemetry" xml:space="preserve">
     <value>القياس عن بُعد</value>

@@ -1888,9 +1888,6 @@
     <data name="NewProjectReleaseLead" xml:space="preserve">
       <value>آنچه این نسخه برای شما تازه دارد، به‌طور خلاصه.</value>
     </data>
-    <data name="NewProjectReleaseSeeWhatsNew" xml:space="preserve">
-      <value>تازه‌ها را ببینید</value>
-    </data>
     <data name="NewProjectReleaseGroupBuild" xml:space="preserve">
       <value>شروع و ساختن</value>
     </data>
@@ -3208,9 +3205,6 @@
     <data name="AppHomeAndTheAppReadsItAtOnce" xml:space="preserve">
     <value>...و اپ فوراً آن را می‌خواند.</value>
   </data>
-    <data name="AppHomeAndTheMoneyIsYours" xml:space="preserve">
-    <value>...و پولش مال شماست.</value>
-  </data>
     <data name="AppHomeAndTheNextScanShowsIt" xml:space="preserve">
     <value>...و اسکن بعدی آن را نشان می‌دهد.</value>
   </data>
@@ -4318,9 +4312,6 @@
     <data name="AppHomeUsersCanEarnSomethingByWatchingAnAd" xml:space="preserve">
     <value>کاربران می‌توانند با دیدن یک تبلیغ چیزی به دست بیاورند...</value>
   </data>
-    <data name="AppHomeUsersPayInsideTheApp" xml:space="preserve">
-    <value>کاربران داخل اپ پرداخت می‌کنند...</value>
-  </data>
     <data name="AppHomeUsersSignInWithAnAccountTheyAlready" xml:space="preserve">
     <value>کاربران با حسابی که از قبل دارند وارد می‌شوند...</value>
   </data>
@@ -4873,6 +4864,36 @@
     <data name="AppHomePayments" xml:space="preserve">
     <value>پرداخت</value>
   </data>
+    <data name="AppHomeDayOnePayments" xml:space="preserve">
+      <value>پرداخت با Stripe، Google Play و App Store</value>
+    </data>
+    <data name="AppHomeDayOnePaymentsText" xml:space="preserve">
+      <value>مشتری‌هایتان روی وب‌سایت‌تان با کارت پرداخت می‌کنند، و در اپ Android و iPhone از طریق Google Play و App Store، مستقیم به حساب‌های خودتان.</value>
+    </data>
+    <data name="AppHomePaymentsOnTheWeb" xml:space="preserve">
+      <value>روی وب، مشتری‌ها با کارت و از طریق Stripe پرداخت می‌کنند...</value>
+    </data>
+    <data name="AppHomePaymentsOnIPhone" xml:space="preserve">
+      <value>...در اپ iPhone، از طریق App Store...</value>
+    </data>
+    <data name="AppHomePaymentsOnAndroid" xml:space="preserve">
+      <value>...و در اپ Android، از طریق Google Play.</value>
+    </data>
+    <data name="AppHomePaymentsInTheAdminPanel" xml:space="preserve">
+      <value>همهٔ پرداخت‌ها در یک فهرست در پنل مدیریت‌تان است، و پول به حساب‌های خودتان می‌رود.</value>
+    </data>
+    <data name="AppHomeProPlan" xml:space="preserve">
+      <value>پلن Pro</value>
+    </data>
+    <data name="AppHomeProPlanText" xml:space="preserve">
+      <value>سفارش و گزارش بی‌محدودیت.</value>
+    </data>
+    <data name="AppHomeStorePlan" xml:space="preserve">
+      <value>{0}: پلن Pro، ماهی {1}</value>
+    </data>
+    <data name="AppHomeSubscribe" xml:space="preserve">
+      <value>اشتراک بگیرید</value>
+    </data>
     <data name="AppHomePerformanceScanner" xml:space="preserve">
     <value>اسکنر Performance</value>
   </data>
@@ -4974,9 +4995,6 @@
   </data>
     <data name="AppHomeSwitchBetweenAccountsWithoutSigning" xml:space="preserve">
     <value>بدون خروج، بین حساب‌ها جابه‌جا شوید.</value>
-  </data>
-    <data name="AppHomeTakePaymentsInTheApp" xml:space="preserve">
-    <value>داخل اپ پرداخت بگیرید.</value>
   </data>
     <data name="AppHomeTelemetry" xml:space="preserve">
     <value>Telemetry</value>
@@ -11050,7 +11068,7 @@
     <value>اگر پرداخت را متوقف کنم، چه بر سر اپم می‌آید؟</value>
   </data>
   <data name="PricingAnswerStop" xml:space="preserve">
-    <value>کدی که خودتان و AIتان می‌نویسید مال خودتان است، و اپ‌تان بدون لایسنس هم روی Production و در app storeها به کارش ادامه می‌دهد. اما اضافه کردن امکان تازه، رفع باگ یا انتشار نسخهٔ جدید اپ‌تان لایسنس می‌خواهد. این پول خرج بهتر شدن کتابخانه‌هایی می‌شود که project template روی آن‌ها ساخته شده، و نسخه‌های تازهٔ template، که بهبودهای امنیتی، performance و امکانات تازه‌اش را پروژهٔ شما هم می‌تواند خودکار بگیرد. Monitoring و اسکن‌ها با پلن می‌آیند. در مقابل، دو hosted builder، به گفتهٔ مستندات خودشان که 30 نوامبر 2026 خوانده شد: روی Lovable صفحه‌هایتان باز می‌مانند، ولی وقتی credit ماهانهٔ backend در پلن رایگان تمام شود، database، sign-in و storage اپ‌تان pause می‌شوند، و تا دوباره راه نیفتند نه به داده‌اش دسترسی دارید و نه می‌توانید export‌اش کنید. روی Base44 اپ‌تان live می‌ماند، ولی دامنهٔ خودتان دیگر کار نمی‌کند، کدش را خودتان نمی‌توانید تغییر دهید، و backend functionها، ایمیل‌ها، uploadها و AI callهایش در ماه 100 credit مشترک دارند و وقتی تمام شود برای کاربران‌تان خطا می‌دهند. پروژه‌ای که AI شما از صفر شروع می‌کند لایسنس نمی‌خواهد، ولی هیچ‌کدام از این‌ها را هم از اول ندارد.</value>
+    <value>کدی که خودتان و AIتان می‌نویسید مال خودتان است، و اپ‌تان بدون لایسنس هم روی Production و در app storeها به کارش ادامه می‌دهد. اما اضافه کردن امکان تازه، رفع باگ یا انتشار نسخهٔ جدید اپ‌تان لایسنس می‌خواهد. این پول خرج بهتر شدن کتابخانه‌هایی می‌شود که project template روی آن‌ها ساخته شده، و نسخه‌های تازهٔ template، که بهبودهای امنیتی، performance و امکانات تازه‌اش را پروژهٔ شما هم می‌تواند خودکار بگیرد. Monitoring و اسکن‌ها با پلن می‌آیند. در مقابل، دو hosted builder، به گفتهٔ مستندات خودشان که 30 نوامبر 2026 خوانده شد: روی Lovable صفحه‌هایتان باز می‌مانند، ولی وقتی credit ماهانهٔ backend در پلن رایگان تمام شود، database، sign-in و storage اپ‌تان pause می‌شوند، و تا دوباره راه نیفتند نه به داده‌اش دسترسی دارید و نه می‌توانید export‌اش کنید. روی Base44 اپ‌تان live می‌ماند، ولی دامنهٔ خودتان دیگر کار نمی‌کند، کدش را خودتان نمی‌توانید تغییر دهید، database آن حداکثر 200 MB جا دارد، و backend functionها، ایمیل‌ها، uploadها و AI callهایش در ماه 100 credit مشترک دارند و وقتی تمام شود برای کاربران‌تان خطا می‌دهند. یعنی در عمل، اپی که واقعاً استفاده می‌شود بعد از قطع پرداخت روی هیچ‌کدام کار نمی‌کند: کمتر اپ واقعی‌ای در 200 MB داده یا در credit ماهانهٔ یک پلن رایگان جا می‌شود. پروژه‌ای که AI شما از صفر شروع می‌کند لایسنس نمی‌خواهد، ولی هیچ‌کدام از این‌ها را هم از اول ندارد.</value>
   </data>
   <data name="PricingQuestionMore" xml:space="preserve">
     <value>اگر SMS یا telemetry بیشتری لازم داشته باشم؟</value>

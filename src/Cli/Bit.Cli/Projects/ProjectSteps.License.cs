@@ -1,5 +1,6 @@
 using Bit.Cli.Infrastructure;
 using Bit.Cli.Licensing;
+using Bit.Cli.Telemetry;
 
 namespace Bit.Cli.Projects;
 
@@ -21,7 +22,12 @@ public sealed partial class ProjectSteps
         if ((roots.Succeeded ? roots.OutputLines.Select(line => line.Trim()).LastOrDefault(ProjectLicense.IsCommit) : null) is not { } commit)
             return StepResult.Skipped(title, "the project has no git commit yet");
 
-        var document = await new LicenseServer(cli.License, cli.Log).TrialAsync(id, bitJson.Name, commit, cli.Environment.CiName, cancellationToken);
+        // The options the project was made with go along only for someone who shares what they pick: a yes to the question
+        // bit new asks, or bit telemetry all. A run that only logs what it would send sends them nowhere.
+        var sharing = TelemetryDecision.Resolve(cli.Environment, cli.Settings, BuildInfo.TelemetryConnectionString) is { Level: TelemetryLevel.All, LogOnly: false };
+        var options = sharing ? project.Template?.Choices() : null;
+
+        var document = await new LicenseServer(cli.License, cli.Log).TrialAsync(id, bitJson.Name, commit, cli.Environment.CiName, options, cancellationToken);
 
         if (document is null)
             return StepResult.Skipped(title, "bit Fabric didn't answer; run bit license later");

@@ -548,6 +548,41 @@ public class LicenseTests
         StringAssert.Contains(host.FlatOutput, "Got a trial license");
     }
 
+    /// <summary>
+    /// The template options a project was made with go along with its trial only for someone who shares what they pick, and
+    /// never a free-text one: an address could name the person behind it. The trial is the same either way.
+    /// </summary>
+    [TestMethod]
+    [DataRow(null, false)]
+    [DataRow("errors", false)]
+    [DataRow("log", false)]
+    [DataRow("all", true)]
+    public async Task BitNewsTrialRequest_Should_CarryTheTemplateOptions_OnlyWhenUsageIsShared(string? telemetry, bool carries)
+    {
+        using var host = new TestHost(HostOs.Linux, variables: telemetry is null ? null : new Dictionary<string, string> { ["BIT_CLI_TELEMETRY"] = telemetry });
+        host.BitFabric.Online = true;
+        host.Services.License.PublicKeys = [host.BitFabric.PublicKey];
+
+        GeneratesAProject(host);
+        host.Runner.Executables["git"] = "git";
+        host.Runner.On("git", "rev-parse", 128, "fatal: not a git repository");
+        host.Runner.On("git", "rev-list --max-parents=0 HEAD", 0, "0123456789abcdef0123456789abcdef01234567");
+
+        Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--template-package", NewWorkflowTests.FakeTemplatePackage(host), "--database", "PostgreSQL", "--yes", "--no-setup", "--no-trust"), host.Output);
+
+        using var trial = JsonDocument.Parse(host.BitFabric.Requests.Single());
+        Assert.AreEqual(carries, trial.RootElement.TryGetProperty("options", out var options), trial.RootElement.ToString());
+
+        if (carries)
+        {
+            Assert.AreEqual("PostgreSQL", options.GetProperty("database").GetString(), "A picked option is sent as picked.");
+            Assert.IsTrue(options.TryGetProperty("aspire", out _), "An option left at its default is sent too.");
+            Assert.IsFalse(options.TryGetProperty("apiServerUrl", out _), "A free-text option isn't.");
+        }
+
+        StringAssert.Contains(host.FlatOutput, "Got a trial license");
+    }
+
     /// <summary>The check doesn't look at whether it runs in CI: a trial that has ended stops a command there too.</summary>
     [TestMethod]
     [DataRow(null, null)]
