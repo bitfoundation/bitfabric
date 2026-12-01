@@ -92,6 +92,7 @@ namespace Bit.Fabric.Shared.Infrastructure.Dtos;
 [JsonSerializable(typeof(NetworkResultsResponseDto))]
 
 [JsonSerializable(typeof(GrowthDataDto))]
+[JsonSerializable(typeof(GrowthProjectsDto))]
 
 [JsonSerializable(typeof(TrialLicenseRequestDto))]
 [JsonSerializable(typeof(IssueLicenseRequestDto))]

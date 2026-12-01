@@ -12208,6 +12208,53 @@
   <data name="GrowthPeopleInTeamsNote" xml:space="preserve">
     <value>اعضای Team هایی که License دارند</value>
   </data>
+  <data name="GrowthOverviewTab" xml:space="preserve">
+    <value>نمای کلی</value>
+    <comment>The growth page's tab of figures; the Projects tab lists the projects made in the period.</comment>
+  </data>
+  <data name="GrowthProjectsLoading" xml:space="preserve">
+    <value>پروژه‌ها بارگذاری می‌شوند…</value>
+  </data>
+  <data name="GrowthProjectsLoaded" xml:space="preserve">
+    <value>{0} پروژهٔ دیگر، تا اینجا {1}.</value>
+    <comment>Read to screen readers after each page of projects: {0} the page's, {1} every one loaded.</comment>
+  </data>
+  <data name="GrowthProjectsNone" xml:space="preserve">
+    <value>در این بازه پروژه‌ای ساخته نشد.</value>
+  </data>
+  <data name="GrowthProjectsEnd" xml:space="preserve">
+    <value>همهٔ پروژه‌های این بازه همین‌هاست.</value>
+  </data>
+  <data name="GrowthProjectsError" xml:space="preserve">
+    <value>پروژه‌ها بارگذاری نشدند.</value>
+  </data>
+  <data name="GrowthProjectMadeOn" xml:space="preserve">
+    <value>ساخته‌شده در {0}، ساعت {1}</value>
+    <comment>{0} is the day and {1} the time bit Fabric first heard of the project.</comment>
+  </data>
+  <data name="GrowthProjectTrialEnds" xml:space="preserve">
+    <value>پایان Trial</value>
+  </data>
+  <data name="GrowthProjectTrialEnded" xml:space="preserve">
+    <value>Trial تمام شد</value>
+  </data>
+  <data name="GrowthProjectLicensedOn" xml:space="preserve">
+    <value>تاریخ License</value>
+  </data>
+  <data name="GrowthProjectTeam" xml:space="preserve">
+    <value>Team</value>
+  </data>
+  <data name="GrowthProjectCountry" xml:space="preserve">
+    <value>کشور</value>
+  </data>
+  <data name="GrowthProjectOptions" xml:space="preserve">
+    <value>گزینه‌هایی که با آن ساخته شد</value>
+    <comment>The bit Boilerplate options bit new was given.</comment>
+  </data>
+  <data name="GrowthProjectNoOptions" xml:space="preserve">
+    <value>گزینه‌هایش فرستاده نشد.</value>
+    <comment>bit CLI sends a project's options only while its telemetry is on.</comment>
+  </data>
     <data name="AppHomeFactCheckTitle" xml:space="preserve">
         <value>ادعاهای ما را در کمتر از یک دقیقه بسنجید</value>
     </data>
