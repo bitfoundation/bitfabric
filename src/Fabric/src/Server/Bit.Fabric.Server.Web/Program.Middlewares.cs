@@ -135,7 +135,6 @@ public static partial class Program
 
             app.UseAntiforgery();
 
-            // A standalone api keeps the feature alone: OAuth lives there, and so does the resource table.
             app.MapAppHealthChecks();
 
             // A standalone api keeps the feature alone: OAuth lives there, and so does the resource table.
