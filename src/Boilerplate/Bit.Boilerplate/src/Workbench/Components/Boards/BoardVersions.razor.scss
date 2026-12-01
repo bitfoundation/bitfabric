@@ -10,8 +10,8 @@
     --bit-Button-min-height: 0;
     --bit-Button-gap: 0.375rem;
     --bit-Button-icon-size: 0.875rem;
-    --bit-Button-font-size: 0.8125rem;
-    --bit-Button-font-weight: 600;
+    --bit-Button-font-size: #{$bit-typography-fs-sm};
+    --bit-Button-font-weight: #{$bit-typography-fw-semibold};
     --bit-Button-text-transform: none;
     --bit-Button-letter-spacing: normal;
     --bit-Button-padding: 0.3125rem 0.75rem;
@@ -30,8 +30,8 @@
 
 ::deep .versions-title {
     display: block;
-    font-weight: 700;
-    font-size: 1rem;
+    font-weight: $bit-typography-fw-bold;
+    font-size: $bit-typography-fs-md;
     padding: 1rem 1.25rem 0.75rem;
 }
 
@@ -47,7 +47,7 @@
     --bit-Timeline-item-spacing: 0.625rem;
     --bit-Timeline-dot-border-color: var(--tone);
     --bit-Timeline-fill-dot-background: var(--tone);
-    --bit-Timeline-font-size: 0.875rem;
+    --bit-Timeline-font-size: #{$bit-typography-fs-sm};
 }
 
 ::deep .version-head {
@@ -58,13 +58,13 @@
 }
 
 ::deep .version-name {
-    font-weight: 700;
+    font-weight: $bit-typography-fw-bold;
     color: $bit-color-foreground-primary;
 }
 
 ::deep .version-date {
     cursor: default;
-    font-size: 0.8125rem;
+    font-size: $bit-typography-fs-sm;
     color: $bit-color-foreground-secondary;
     border-radius: $bit-shape-radius-control;
     text-decoration: underline dotted;

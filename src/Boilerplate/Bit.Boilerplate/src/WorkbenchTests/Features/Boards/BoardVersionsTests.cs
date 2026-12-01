@@ -56,7 +56,10 @@ public class BoardVersionsTests
 
         cut.WaitForAssertion(() => Assert.AreEqual(WorkbenchStrings.ResourceManager.GetString(nameof(WorkbenchStrings.BoardVersions), persian), cut.Find(".versions-title").TextContent.Trim()));
         Assert.AreSequenceEqual(new[] { "نسخهٔ 2", "نسخهٔ 1" }, cut.FindAll(".version-name").Select(name => name.TextContent.Trim()).ToArray());
-        Assert.AreSequenceEqual(new[] { "1 دسامبر 2026", "25 نوامبر 2026" }, cut.FindAll(".version-date").Select(date => date.TextContent.Trim()).ToArray(), "Its dates are Gregorian, as the boards' own are.");
+        // Until the browser names the viewer's time zone, the dates are this machine's, which can be a day either side.
+        var gregorian = WorkbenchTimes.Gregorian(persian);
+        Assert.AreEqual("1 دسامبر 2026", new DateTime(2026, 12, 1).ToString("d MMMM yyyy", gregorian), "Its dates are Gregorian, as the boards' own are.");
+        Assert.AreSequenceEqual(board.Versions.OrderByDescending(version => version.Number).Select(version => TimeZoneInfo.ConvertTime(version.At, TimeZoneInfo.Local).ToString("d MMMM yyyy", gregorian)).ToArray(), cut.FindAll(".version-date").Select(date => date.TextContent.Trim()).ToArray());
         Assert.AreEqual("2026-12-01T12:30:00.0000000+01:00", cut.Find(".version-date").GetAttribute("datetime"));
         Assert.AreEqual("0", cut.Find(".version-date").GetAttribute("tabindex"), "Its time shows on keyboard focus too.");
 

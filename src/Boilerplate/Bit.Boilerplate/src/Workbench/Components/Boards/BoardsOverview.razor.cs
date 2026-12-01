@@ -20,9 +20,9 @@ public partial class BoardsOverview
         await base.OnAfterRenderAsync(firstRender);
     }
 
-    /// <summary>The day a board last changed, in the viewer's time zone.</summary>
-    private string DateOf(DateTimeOffset at) => TimeZoneInfo.ConvertTime(at, viewerTimeZone).ToString("d MMM yyyy", CultureInfo.CurrentUICulture);
+    /// <summary>The day a board last changed, in the viewer's time zone, on the Gregorian calendar the boards' dates are written in.</summary>
+    private string DateOf(DateTimeOffset at) => TimeZoneInfo.ConvertTime(at, viewerTimeZone).ToString("d MMM yyyy", WorkbenchTimes.Gregorian(CultureInfo.CurrentUICulture));
 
     /// <summary>The time a board last changed, in the viewer's time zone.</summary>
-    private string TimeOf(DateTimeOffset at) => TimeZoneInfo.ConvertTime(at, viewerTimeZone).ToString("t", CultureInfo.CurrentUICulture);
+    private string TimeOf(DateTimeOffset at) => TimeZoneInfo.ConvertTime(at, viewerTimeZone).ToString("t", WorkbenchTimes.Gregorian(CultureInfo.CurrentUICulture));
 }

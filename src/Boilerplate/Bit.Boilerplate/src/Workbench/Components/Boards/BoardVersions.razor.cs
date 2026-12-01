@@ -54,21 +54,7 @@ public partial class BoardVersions
     private string TimeOf(WorkbenchBoardVersion version) => TimeZoneInfo.ConvertTime(version.At, viewerTimeZone).ToString("t", GregorianCulture);
 
     /// <summary>The board's language on the Gregorian calendar, which Persian, for one, doesn't default to.</summary>
-    private CultureInfo GregorianCulture
-    {
-        get
-        {
-            var culture = Culture;
-
-            if (culture.Calendar is GregorianCalendar)
-                return culture;
-
-            culture = (CultureInfo)culture.Clone();
-            culture.DateTimeFormat.Calendar = culture.OptionalCalendars.OfType<GregorianCalendar>().FirstOrDefault() ?? new GregorianCalendar();
-
-            return culture;
-        }
-    }
+    private CultureInfo GregorianCulture => WorkbenchTimes.Gregorian(Culture);
 
     /// <summary>A text of the Workbench's in the board's language, or the text itself when it is no key of the Workbench's.</summary>
     private string Text(string key, params object[] arguments)

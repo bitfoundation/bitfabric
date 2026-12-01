@@ -24,6 +24,19 @@ public static class WorkbenchTimes
         return at.ToLocalTime().ToString("g", CultureInfo.CurrentUICulture);
     }
 
+    /// <summary>The culture on the Gregorian calendar, which Persian, for one, doesn't default to: the boards' dates are
+    /// written on it.</summary>
+    public static CultureInfo Gregorian(CultureInfo culture)
+    {
+        if (culture.Calendar is GregorianCalendar)
+            return culture;
+
+        culture = (CultureInfo)culture.Clone();
+        culture.DateTimeFormat.Calendar = culture.OptionalCalendars.OfType<GregorianCalendar>().FirstOrDefault() ?? new GregorianCalendar();
+
+        return culture;
+    }
+
     /// <summary>
     /// The time zone of whoever views the page, as their browser reports it; none while the page is prerendered, or when
     /// the browser names a zone this machine doesn't know.
