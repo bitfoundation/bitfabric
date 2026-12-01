@@ -17,7 +17,7 @@ public partial class SetupProjectAnswersTests
     {
         var answers = new SetupProjectAnswers { Repository = " https://github.com/acme/Bluebird/ ", Computer = NewProjectComputer.Windows, Devices = [NewProjectDevice.Android] };
 
-        Assert.AreEqual("powershell -c \"irm https://bitfabric.co/install.ps1 | iex; bit setup https://github.com/acme/Bluebird --platforms android --yes\"", answers.InstallLine);
+        Assert.AreEqual("powershell -c \"irm https://bitfabric.co/install.ps1 -TimeoutSec 30 | iex; bit setup https://github.com/acme/Bluebird --platforms android --yes\"", answers.InstallLine);
         Assert.AreEqual("Bluebird", answers.RepositoryName);
     }
 
@@ -28,7 +28,7 @@ public partial class SetupProjectAnswersTests
     {
         var answers = new SetupProjectAnswers { Repository = "git@github.com:acme/Bluebird.git", Computer = computer };
 
-        Assert.AreEqual("curl -fsSL https://bitfabric.co/install.sh | bash -s -- setup git@github.com:acme/Bluebird.git --yes", answers.InstallLine);
+        Assert.AreEqual("curl -fsSL --max-time 30 https://bitfabric.co/install.sh | bash -s -- setup git@github.com:acme/Bluebird.git --yes", answers.InstallLine);
         Assert.AreEqual("Bluebird", answers.RepositoryName);
     }
 
@@ -38,7 +38,7 @@ public partial class SetupProjectAnswersTests
         var answers = new SetupProjectAnswers { Repository = "https://github.com/acme/Bluebird", IsOnThisComputer = true, Computer = NewProjectComputer.Linux, Devices = [NewProjectDevice.Android, NewProjectDevice.Ios] };
 
         Assert.IsTrue(answers.HasLine);
-        Assert.AreEqual("curl -fsSL https://bitfabric.co/install.sh | bash -s -- setup --platforms android,ios --yes", answers.InstallLine);
+        Assert.AreEqual("curl -fsSL --max-time 30 https://bitfabric.co/install.sh | bash -s -- setup --platforms android,ios --yes", answers.InstallLine);
         Assert.AreEqual("https://bitfabric.co/setup?here=1&devices=android,ios", answers.ShareLink);
     }
 

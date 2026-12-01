@@ -37,17 +37,18 @@ public class SelfUpdateTests
     }
 
     [TestMethod]
-    public async Task TheNewestVersion_Should_ComeFromEveryNuGetSourceAndMatchTheChannel()
+    public async Task TheNewestVersion_Should_ComeFromEveryNuGetSourceAPrereleaseIncluded()
     {
         using var host = new TestHost(HostOs.Linux);
         Lists(host, "1.6.2", "1.6.3", "1.7.0", "1.8.0-pre-01");
         host.Runner.On("dotnet", "package search", 0, Search(("nuget.org", new[] { "1.6.2", "1.7.0", "1.8.0-pre-01" }), ("mirror", new[] { "1.6.3" })));
 
-        Assert.AreEqual("1.7.0", await Official(host).LatestVersionAsync(CancellationToken.None));
-        CollectionAssert.AreEqual(new[] { "package", "search", "Bit.Cli", "--exact-match", "--format", "json" }, host.Runner.Calls.Single().Arguments.ToArray());
+        Assert.AreEqual("1.8.0-pre-01", await Official(host).LatestVersionAsync(CancellationToken.None), "A stable bit takes a prerelease bit Fabric lists, too.");
+        CollectionAssert.AreEqual(new[] { "package", "search", "Bit.Cli", "--exact-match", "--format", "json", "--prerelease" }, host.Runner.Calls.Single().Arguments.ToArray());
 
-        Assert.AreEqual("1.8.0-pre-01", await Official(host, "1.7.0-pre-01").LatestVersionAsync(CancellationToken.None));
-        CollectionAssert.Contains(host.Runner.Calls.Last().Arguments.ToList(), "--prerelease");
+        Lists(host, "1.6.2", "1.6.3", "1.7.0");
+
+        Assert.AreEqual("1.7.0", await Official(host, "1.7.0-pre-01").LatestVersionAsync(CancellationToken.None), "A prerelease bit takes the release bit Fabric lists.");
     }
 
     [TestMethod]
@@ -197,9 +198,42 @@ public class SelfUpdateTests
         // 1.7.1 and 1.8.0-pre-02 are on NuGet, but bit Fabric left them out; it lists 1.9.0, which NuGet doesn't have yet.
         Lists(host, "1.6.2", "1.7.0", "1.8.0-pre-01", "1.9.0");
 
-        Assert.AreEqual("1.7.0", await Official(host).LatestVersionAsync(CancellationToken.None));
+        Assert.AreEqual("1.8.0-pre-01", await Official(host).LatestVersionAsync(CancellationToken.None), "1.7.1, 1.8.0-pre-02 and 1.9.0-pre-01 are on NuGet, but bit Fabric doesn't list them, and NuGet doesn't have 1.9.0 yet.");
         Assert.AreEqual("1.8.0-pre-01", await Official(host, "1.7.0-pre-01").LatestVersionAsync(CancellationToken.None));
-        Assert.AreEqual("1.8.0-pre-01", await Official(host, "1.8.0-pre-01").LatestVersionAsync(CancellationToken.None), "1.8.0-pre-02 and 1.9.0-pre-01 are on NuGet, but bit Fabric doesn't list them.");
+        Assert.AreEqual("1.8.0-pre-01", await Official(host, "1.8.0-pre-01").LatestVersionAsync(CancellationToken.None));
+    }
+
+    [TestMethod]
+    public async Task BitUpdateCheck_Should_PrintTheNewestVersionAndChangeNothing()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        host.Services.SelfUpdate = Official(host);
+        // NuGet doesn't have 1.9.0 yet, though bit Fabric lists it, and it has 1.8.0-pre-02, which bit Fabric left out.
+        Lists(host, "1.6.2", "1.7.0", "1.8.0-pre-01", "1.9.0");
+        host.Runner.On("dotnet", "package search", 0, Search(("nuget.org", new[] { "1.6.2", "1.7.0", "1.8.0-pre-01", "1.8.0-pre-02" })));
+
+        Assert.AreEqual(0, await host.RunAsync("update", "--check"), host.Output);
+
+        Assert.AreEqual("1.8.0-pre-01", host.Output.Trim());
+        Assert.IsEmpty(host.Runner.Detached);
+
+        using var source = new TestHost(HostOs.Linux);
+        source.Services.SelfUpdate = new SelfUpdate(source.Services) { CurrentVersion = "1.6.2", IsOfficialBuild = false, InstallMethod = "local" };
+        Lists(source, "1.7.0");
+        source.Runner.On("dotnet", "package search", 0, Search(("nuget.org", new[] { "1.7.0" })));
+
+        Assert.AreEqual(0, await source.RunAsync("update", "--check"), source.Output);
+
+        Assert.AreEqual("1.7.0", source.Output.Trim(), "A build from source can still say which version is the newest.");
+
+        using var offline = new TestHost(HostOs.Linux);
+        offline.Services.SelfUpdate = Official(offline);
+        offline.Runner.On("dotnet", "package search", 0, Search(("nuget.org", new[] { "1.7.0" })));
+
+        Assert.AreEqual(CliApp.ExitFailed, await offline.RunAsync("update", "--check"), offline.Output);
+
+        StringAssert.Contains(offline.FlatOutput, "Couldn't reach bit Fabric, which says which version is the newest.");
+        Assert.IsFalse(offline.Output.Contains("1.7.0", StringComparison.Ordinal), "Never NuGet's newest alone.");
     }
 
     [TestMethod]

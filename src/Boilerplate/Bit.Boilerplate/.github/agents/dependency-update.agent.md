@@ -16,10 +16,10 @@ Work on a branch of its own, the way the **ai-dlc** skill (`.github/agents/ai-dl
    its commit SHA (`gh api repos/<owner>/<repo>/git/ref/tags/<tag>`). Read each release's notes for what breaks.
    - A stable pin goes to the newest stable release, whether that is a patch, a minor or a major.
    - A pin on a prerelease goes to the newest prerelease until a stable newer than it is out, then to that stable.
-   - The `Bit.*` packages go to the newest version bit Fabric's release notes list, a prerelease included, all of them
-     to the same one: `bit outdated` reads that list, and so does the `bitfabric-public` MCP server's
-     `GetBitFabricReleases` tool. Never take a newer `Bit.*` version from NuGet alone: bit Fabric leaves a version that
-     has a problem out of its list. When that version is newer than the one `bit.json` records, say that the
+   - The `Bit.*` packages go to the newest version bit Fabric's release notes list that NuGet already has, a prerelease
+     included, all of them to the same one, the version `bit update --check` prints: `bit outdated` reads the same list.
+     Never take a newer `Bit.*` version from NuGet alone: bit Fabric leaves a version that has a problem out of its
+     list. When that version is newer than the one `bit.json` records, say that the
      **template-diff** skill brings the rest of that release, the template's own changes and `bit.json`, and offer it.
 4. Run `npm install` where a `package.json` changed, then `bit check --all-tests`.
 5. A version that breaks the build or a test, and can't be fixed here, stays: add its row to
