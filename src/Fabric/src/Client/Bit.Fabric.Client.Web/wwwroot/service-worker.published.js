@@ -100,10 +100,20 @@ self.serverHandledUrls = [
     /\/signin-/,
     /\/oauth\//,
     /\/.well-known/,
-    /\/sitemap.xml/,
-    /\/sitemap_index.xml/,
-    /\/llms.txt/,
-    /\/web-interop-app.html/
+    /\/sitemap\.xml/,
+    /\/sitemap_index\.xml/,
+    // Text only the server writes: robots.txt, llms.txt, llms-full.txt, evaluate.txt and each page's copy for AI readers
+    // (/index.txt, /pricing.txt, ...). Without this a returning visitor opening one got the app instead.
+    /\.txt(\?|$)/,
+    /\/install\.(ps1|sh)(\?|$)/,
+    /\/deployment-configuration(\?|$)/,
+    /\/web-interop-app\.html/
+];
+
+// Pages only the server renders ([ExcludeFromInteractiveRouting]): opening one goes to the server, not to the cached app.
+self.serverRenderedUrls = [
+    /\/status\/[^/?#]+(\?|$)/,
+    /\/llms-full(\?|$)/
 ];
 
 // self.mode = 'FullOffline'; // Traditional PWA app that **first** downloads all assets and **then** runs the app.
