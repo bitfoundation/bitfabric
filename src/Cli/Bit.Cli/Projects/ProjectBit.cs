@@ -14,6 +14,12 @@ public sealed record ProjectBit(string FilePath, string? MinVersion, string? Max
 
     public string? TooOldFor { get; init; }
 
+    /// <summary>
+    /// The one bit that runs the project's commands, which bit update --lock writes into bit.json as
+    /// <c>"cli": { "version": "..." }</c>: nothing moves it until bit update --unlock takes it out.
+    /// </summary>
+    public string? Locked { get; init; }
+
     public bool Fits(string version) => NeedsNewerThan(version) is false && NeedsOlderThan(version) is false;
 
     public bool NeedsNewerThan(string version) => MinVersion is not null && SelfUpdate.CompareVersions(version, MinVersion) < 0;
@@ -21,6 +27,26 @@ public sealed record ProjectBit(string FilePath, string? MinVersion, string? Max
     public bool NeedsOlderThan(string version) => (MaxVersion is not null && SelfUpdate.CompareVersions(version, MaxVersion) > 0) || IsTooOldFor(version);
 
     public bool IsTooOldFor(string version) => TooOldFor is not null && SelfUpdate.CompareVersions(version, TooOldFor) >= 0;
+
+    /// <summary>The nearest bit.json at or above a folder; null when there is none.</summary>
+    public static string? FindFile(string directory)
+    {
+        try
+        {
+            for (var folder = new DirectoryInfo(directory); folder is not null; folder = folder.Parent)
+            {
+                var file = Path.Combine(folder.FullName, FileName);
+
+                if (File.Exists(file))
+                    return file;
+            }
+        }
+        catch (Exception exp) when (exp is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException or System.Security.SecurityException)
+        {
+        }
+
+        return null;
+    }
 
     public static ProjectBit? Find(string directory, IReadOnlyList<OldestProject>? oldestProjects = null)
     {
@@ -57,10 +83,12 @@ public sealed record ProjectBit(string FilePath, string? MinVersion, string? Max
             .Order(Comparer<string>.Create(SelfUpdate.CompareVersions))
             .FirstOrDefault();
 
-        if (min is null && max is null && tooOldFor is null)
+        var locked = Version(record.CliVersion);
+
+        if (min is null && max is null && tooOldFor is null && locked is null)
             return null;
 
-        return new ProjectBit(file, min, max) { TemplateVersion = version, TooOldFor = tooOldFor };
+        return new ProjectBit(file, min, max) { TemplateVersion = version, TooOldFor = tooOldFor, Locked = locked };
     }
 
     private static string? Version(string? value) => value?.Trim() is { } version && SelfUpdate.IsValidVersion(version) ? version : null;

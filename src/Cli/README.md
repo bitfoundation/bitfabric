@@ -394,24 +394,29 @@ It exits with code 3 when a check fails and lists what to fix, or says the chang
 ```bash
 bit outdated
 bit outdated --check
+bit outdated --newest
 ```
 
-Lists the versions the project pins that have a newer one out, with the file and line of each pin, and changes nothing: NuGet packages and MSBuild SDKs (`Directory.Packages.props`, project files, `global.json`'s `msbuild-sdks`, `dotnet-tools.json`), npm packages (`package.json`), GitHub Actions (`uses:` in the workflows, read from the version comment of a pin by commit) and the .NET SDK in `global.json`, which is compared within its own .NET version, since moving to the next one is the template's upgrade (`bit diff`). A stable pin is compared with stable versions, whatever their major. A pin on a prerelease is compared with prereleases until a stable newer than it is out, and then with stable versions; `--prerelease` compares every pin with prereleases. bit platform's own packages (`Bit.*`) are compared with the versions bit Fabric's release notes list, prereleases included, rather than with every version on nuget.org, and are left unchecked, with a warning, when bit Fabric can't be reached. An action pinned to a major version, like `@v5`, already takes that version's newer releases. It asks nuget.org, bit Fabric, the npm registry, GitHub and Microsoft's release index, with the GitHub CLI's sign-in when there is one. `--check` exits with code 3 when a pin that isn't held is outdated.
+Lists the versions the project pins that have a newer one out, with the file and line of each pin, and changes nothing: NuGet packages and MSBuild SDKs (`Directory.Packages.props`, project files, `global.json`'s `msbuild-sdks`, `dotnet-tools.json`), npm packages (`package.json`), GitHub Actions (`uses:` in the workflows, read from the version comment of a pin by commit) and the .NET SDK in `global.json`, which is compared within its own .NET version, since moving to the next one is the template's upgrade (`bit diff`). A stable pin is compared with stable versions, whatever their major. A pin on a prerelease is compared with prereleases until a stable newer than it is out, and then with stable versions; `--prerelease` compares every pin with prereleases. bit platform's own packages (`Bit.*`) are compared with the versions bit Fabric's release notes list, prereleases included, rather than with every version on nuget.org, and are left unchecked, with a warning, when bit Fabric can't be reached. An action pinned to a major version, like `@v5`, already takes that version's newer releases. A NuGet package whose newer major supports only newer .NET versions than the project's, by the groups of its nuspec, as EF Core 11 does .NET 11 alone, is passed over for the newest one that supports it. It asks nuget.org, bit Fabric, the npm registry, GitHub and Microsoft's release index, with the GitHub CLI's sign-in when there is one. `--check` exits with code 3 when a pin that isn't held is outdated.
 
-A version held back on purpose is a row of `.github/dependency-holds.md`, the one next to the workflows bit outdated reads, and bit outdated lists it as held, with its reason, instead of as outdated:
+**In a project bit Boilerplate made**, the NuGet packages it brought, direct and transitive, move no higher than the versions that bit Boilerplate version restores on the project's .NET version: its package caps, which bit Fabric keeps (`api.bitfabric.co/api/v1/ReleaseNotes/GetPackageCaps/<version>`) and writes when the version is published, by restoring projects made with its `bit new` with every option that brings a package. bit Fabric and the demos run those versions before a release is announced, so a broken one, such as a MAUI patch, never reaches a project through bit outdated, and newer ones come with the next bit Boilerplate, through `bit diff`. That includes bit platform's own packages that bit Boilerplate brought, which move with it. A version above a cap that the project pins already stays: bit outdated never offers a lower one. The packages the project added itself move as above, and `Bit.*` ones to the newest bit Fabric lists. Without an answer from bit Fabric, or for a version it keeps no caps for, nothing tells the two apart, so bit outdated checks no NuGet package and says why. `--newest` moves bit Boilerplate's packages to their newest too, as bit platform's own repositories do, since bit Fabric and the demos are the first to run a newer one. bit outdated reads the project's version and .NET version from its `bit.json`.
+
+**A vulnerable version** never stays. When NuGet's audit data (the vulnerability data nuget.org publishes for `dotnet restore`) names the version a pin would end on, bit outdated offers the nearest version above it that it doesn't, past the caps and any skip, and marks it as a security fix with the advisory.
+
+**A version that failed** is a row of `.github/dependency-holds.md`, the one next to the workflows bit outdated reads. bit outdated passes over that version, lists the pin as held with the reason, and `--check` doesn't fail on it. Only that version is skipped: a newer one is offered again, and once every pin it covers is past it, bit outdated says the row can go:
 
 ```markdown
-| Package | Held at | In | Why |
+| Package | Skip | In | Why |
 |---|---|---|---|
-| Aspire.* | 13 | | Aspire 17 can't start the web app (microsoft/aspire#20709). |
-| System.CommandLine | 2.0 | src/Cli | 2.0.x ships with .NET 10, 3.x with .NET 11. |
+| Aspire.* | 17.0.0 | | Aspire 17.0.0 can't start the web app (microsoft/aspire#20709). |
+| Microsoft.Extensions.* | 11.0.1 | net10.0 | A .NET 10 project fails with CS0757. |
 ```
 
 - **Package**: a package, an action or `dotnet-sdk`; `*` matches any part of the name.
-- **Held at**: the version the pin stays on, or a major or major.minor whose newer releases it still takes, which bit outdated then offers. A pin on another version, like a .NET 11 pin of a package held at 10, isn't held.
-- **In**: the folder the hold applies to, from the folder that holds `.github`; empty for all of it.
+- **Skip**: the one version that failed.
+- **In**: a folder, from the folder that holds `.github`, or a .NET version such as `net10.0`, which takes the pins of that version's group in `Directory.Packages.props` (`Condition="'$(framework)' == 'net10.0'"`), as bit Boilerplate's own has, or every pin of a project made for it; empty for all of it.
 
-bit Boilerplate ships the holds it needs, and its `dependency-update` skill adds a row when it holds a version back and deletes it once the reason is gone.
+bit Boilerplate ships the rows it needs, and its `dependency-update` skill adds one when a version fails and deletes it once the pin is past it.
 
 ## bit translate
 
@@ -573,7 +578,7 @@ bit finds a project's parts where bit Boilerplate puts them. A project that rena
 
 - `--template-version <version>` hands the run to the bit of that version, which knows that template best, and leaves the installed bit as it is.
 - It never happens in CI, with `--template-package`, under `dnx`, which runs the version you ask it for, or in a build from source, so CI and local builds always run the code they were built from.
-- `--no-update`, or `BIT_CLI_NO_UPDATE=1`, keeps the bit you have.
+- `--no-update`, or `BIT_CLI_NO_UPDATE=1`, keeps the bit you have, and `BIT_CLI_VERSION=<version>` creates it with that bit, as `--template-version` does.
 - `bit update` updates the installed bit on request. `bit update --check` only prints the newest version, changing nothing: bit Boilerplate and the `Bit.*` packages ship under the same version, so it is the newest release a project can move to, the one its skills read.
 - In a project's folder every command keeps bit up to date as well, as the next section describes.
 
@@ -595,6 +600,23 @@ In a project's folder, or any folder under it, bit runs the project's commands w
 When another bit is the one to run the command, bit takes it from `~/.bitplatform/cli` when it is already there, otherwise from this machine's NuGet sources, one version bit Fabric's release notes list (as above; a version older than the list's first, which it doesn't speak for, comes from NuGet alone). Without an answer from bit Fabric, only a bit already in `~/.bitplatform/cli` runs it, and the same command carries on with it in the same terminal, with the same exit code. When that one is newer than yours, the installed global tool also updates to it once the run ends, so the next command runs directly. When it is older, yours stays installed, and only that project's commands run with the older one.
 
 When the project is on an older bit Boilerplate than the newest bit, bit says so with every command, and `bit diff` shows what changed.
+
+### Locking a bit
+
+A team can hold a project on one bit, so nothing moves it:
+
+```bash
+bit update --lock 11.3.0
+bit update --lock
+bit update --unlock
+BIT_CLI_VERSION=11.3.0 bit run
+```
+
+- `bit update --lock <version>` writes it into the nearest `bit.json`, as `"cli": { "version": "11.3.0" }`; without a version, it locks the bit that runs it. Commit `bit.json`, so the whole team and CI run it too. `bit update --unlock` takes it out.
+- In that project every command runs with that bit, from `~/.bitplatform/cli` or NuGet as above, in CI and under `BIT_CLI_NO_UPDATE` too. No newer bit is looked for, and the installed one isn't updated by it. When it can't be downloaded, the command stops rather than run with another bit.
+- `BIT_CLI_VERSION=<version>` runs one command with that bit, in any folder, before a project's lock: `$env:BIT_CLI_VERSION = '11.3.0'` in PowerShell.
+- A version the project's bit Boilerplate doesn't work with, one older than it or past its `maxVersion`, is refused, both when it is locked and when a command would run with it, with what the project needs.
+- `bit diff` runs with the locked bit too: unlock, or lock a newer one, to move the project to a newer bit Boilerplate.
 
 - `bit diff` always runs with the newest bit of all, and looks for it every time. It upgrades the project to the version of the bit that runs it, so an older one would stop at its own version.
 - Every command does this except `bit new`, which always takes the newest bit, and `bit remove`, `bit worktree`, `bit decode`, `bit trust`, `bit share`, `bit update`, `bit about` and `bit telemetry`, which don't read the project. `bit --version` and `--help` are the installed bit's own.

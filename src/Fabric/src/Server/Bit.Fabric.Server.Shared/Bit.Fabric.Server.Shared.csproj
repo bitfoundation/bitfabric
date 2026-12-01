@@ -31,6 +31,8 @@
     <ItemGroup>
         <!-- bit Fabric's release notes, one file the release-notes skill writes each release's highlights into (See ReleaseNotesCatalog). -->
         <EmbeddedResource Include="Features\ReleaseNotes\release-notes.json" LogicalName="ReleaseNotes/release-notes.json" />
+        <!-- Per bit Boilerplate version, the highest version of each package its projects restore, which package-caps.yml writes (See PackageCapsCatalog). -->
+        <EmbeddedResource Include="Features\ReleaseNotes\package-caps\*.json" LogicalName="ReleaseNotes/package-caps/%(Filename)%(Extension)" />
     </ItemGroup>
 
     <!--

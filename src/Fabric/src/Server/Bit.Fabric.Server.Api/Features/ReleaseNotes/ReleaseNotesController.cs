@@ -31,4 +31,10 @@ public partial class ReleaseNotesController : AppControllerBase, IReleaseNotesCo
     [AppResponseCache(SharedMaxAge = 3600 * 24, MaxAge = 60 * 5, UserAgnostic = true)]
     public Task<ReleaseNotesDto> GetLatest(string? language, CancellationToken cancellationToken)
         => Task.FromResult(ReleaseNotesCatalog.ToNotesDto(ReleaseNotesCatalog.Latest, language));
+
+    [HttpGet("{version}")]
+    [AppResponseCache(SharedMaxAge = 3600 * 24, MaxAge = 60 * 5, UserAgnostic = true)]
+    public Task<PackageCapsDto> GetPackageCaps(string version, CancellationToken cancellationToken)
+        => Task.FromResult(PackageCapsCatalog.Find(version)
+            ?? throw new ResourceNotFoundException().WithData("Reason", "No package caps for this version."));
 }

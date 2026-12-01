@@ -12,6 +12,9 @@ public sealed partial class SelfUpdate(CliServices cli)
 
     public const string OptOutVariable = "BIT_CLI_NO_UPDATE";
 
+    /// <summary>The bit to run this command with, whatever the project's lock or a newer one says, such as BIT_CLI_VERSION=11.3.0.</summary>
+    public const string VersionVariable = "BIT_CLI_VERSION";
+
     public const string ProjectMarker = "used-by-a-project";
 
     public const string UpdateMarker = "update-scheduled";
@@ -120,6 +123,13 @@ public sealed partial class SelfUpdate(CliServices cli)
             return null;
 
         var project = ProjectBit.Find(directory, OldestProjects);
+
+        if (cli.Environment.GetVariable(VersionVariable)?.Trim() is { Length: > 0 } asked)
+            return await RunLockedAsync(asked, $"{VersionVariable} names it", project, arguments, cancellationToken);
+
+        if (project?.Locked is { } locked)
+            return checkedProjects.Add(project.FilePath) ? await RunLockedAsync(locked, $"{ProjectBit.FileName} locks this project to it", project, arguments, cancellationToken) : null;
+
         var newestOfAll = command is not null && CommandsOfTheNewestBit.Contains(command);
 
         if (newestOfAll)
@@ -197,6 +207,130 @@ public sealed partial class SelfUpdate(CliServices cli)
         }
 
         return result.ExitCode;
+    }
+
+    /// <summary>
+    /// Runs the command with the one bit a lock names, this one or a copy, and moves nothing: no newer bit is looked for, and the
+    /// installed one isn't updated. A bit the project's bit Boilerplate doesn't work with is refused, and one that can't be got
+    /// stops the command rather than run it with another.
+    /// </summary>
+    private async Task<int?> RunLockedAsync(string version, string why, ProjectBit? project, IReadOnlyList<string> arguments, CancellationToken cancellationToken)
+    {
+        if (IsValidVersion(version) is false)
+        {
+            cli.Console.Fail($"{version} isn't a bit version, and {why}.");
+            return CliApp.ExitUsage;
+        }
+
+        if (project is not null && project.Fits(version) is false)
+        {
+            cli.Console.Fail($"bit {version} doesn't work with this project, which {Needs(project, version)}, and {why}. Run bit update --lock with a version that does, or bit update --unlock.");
+            return CliApp.ExitUsage;
+        }
+
+        if (CompareVersions(version, CurrentVersion) == 0)
+            return null;
+
+        var executable = await GetCopyAsync(version, CopiesDirectory, cancellationToken);
+
+        if (executable is null)
+        {
+            cli.Console.Fail($"Couldn't get bit {version}, and {why}, so no other bit runs this.");
+            return CliApp.ExitFailed;
+        }
+
+        cancellationToken.ThrowIfCancellationRequested();
+        Touch(Path.Combine(CopiesDirectory, version, ProjectMarker));
+
+        var result = await cli.Runner.RunAsync(new ProcessSpec
+        {
+            FileName = executable,
+            Arguments = arguments,
+            WorkingDirectory = cli.Environment.CurrentDirectory,
+            Environment = new Dictionary<string, string?> { [HandedOffVariable] = CurrentVersion },
+            Interactive = true,
+            TakesOver = true
+        }, CancellationToken.None);
+
+        if (result.NotFound)
+        {
+            cli.Console.Fail($"Couldn't start bit {version}, and {why}.");
+            return CliApp.ExitFailed;
+        }
+
+        return result.ExitCode;
+    }
+
+    private static string Needs(ProjectBit project, string version) => project.NeedsNewerThan(version) ? $"needs bit {project.MinVersion} or newer"
+        : project.IsTooOldFor(version) ? $"is on bit Boilerplate {project.TemplateVersion}, too old for bit {project.TooOldFor} and newer"
+        : $"works with bit up to {project.MaxVersion}";
+
+    /// <summary>
+    /// bit update --lock and --unlock: writes the one bit that runs the project's commands into its bit.json, or takes it out.
+    /// <paramref name="version"/> defaults to this bit.
+    /// </summary>
+    public int Lock(string directory, string? version, bool unlock)
+    {
+        if (ProjectBit.FindFile(directory) is not { } file)
+        {
+            cli.Console.Fail($"No {ProjectBit.FileName} at or above {directory}: run it in the project's folder.");
+            return CliApp.ExitUsage;
+        }
+
+        version = (version ?? CurrentVersion.Split('+')[0]).Trim();
+
+        if (unlock is false && IsValidVersion(version) is false)
+        {
+            cli.Console.Fail($"{version} isn't a bit version.");
+            return CliApp.ExitUsage;
+        }
+
+        var project = ProjectBit.Find(directory, OldestProjects) is { } found ? found with { Locked = null } : null;
+
+        if (unlock is false && project is not null && project.Fits(version) is false)
+        {
+            cli.Console.Fail($"bit {version} doesn't work with this project, which {Needs(project, version)}.");
+            return CliApp.ExitUsage;
+        }
+
+        System.Text.Json.Nodes.JsonObject root;
+
+        try
+        {
+            root = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(file), documentOptions: new() { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true }) as System.Text.Json.Nodes.JsonObject
+                ?? throw new JsonException();
+        }
+        catch (JsonException)
+        {
+            cli.Console.Fail($"Couldn't read {file}.");
+            return CliApp.ExitFailed;
+        }
+
+        if (root["cli"] is not System.Text.Json.Nodes.JsonObject section)
+        {
+            root["cli"] = section = [];
+        }
+
+        if (unlock)
+        {
+            section.Remove("version");
+
+            if (section.Count is 0)
+            {
+                root.Remove("cli");
+            }
+        }
+        else
+        {
+            section["version"] = version;
+        }
+
+        AtomicFile.WriteAllText(file, root.ToJsonString(new JsonSerializerOptions { WriteIndented = true, IndentSize = 4, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }) + Environment.NewLine);
+
+        cli.Console.Text(unlock
+            ? "bit runs this project's commands with the newest bit that works with it again."
+            : $"bit {version} runs this project's commands from now on, and nothing moves it: bit update --unlock lets it move again. Commit {ProjectBit.FileName} so the team runs it too.");
+        return CliApp.ExitOk;
     }
 
     private async Task<string?> FindOtherBitAsync(ProjectBit project, bool fits, bool tooOld, string needs, bool newestOfAll, CancellationToken cancellationToken)

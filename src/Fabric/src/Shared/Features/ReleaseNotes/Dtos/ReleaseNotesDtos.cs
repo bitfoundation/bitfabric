@@ -58,6 +58,21 @@ public partial class ReleaseHighlightGroupDto
     public List<ReleaseHighlightDto> Highlights { get; set; } = [];
 }
 
+/// <summary>
+/// The NuGet packages a bit Boilerplate version brings into a project, direct and transitive, each at the highest version the
+/// projects made with that version restore, per .NET version (net10.0, net11.0). bit outdated moves the packages a project
+/// got from bit Boilerplate no higher than these: the versions bit Fabric and the demos ran, so a newer one comes with the
+/// next bit Boilerplate, through template-diff (bitfabric-internal/specs/home-page.md, "The release notes").
+/// </summary>
+public partial class PackageCapsDto
+{
+    /// <summary>The bit Boilerplate version, as bit.json records it.</summary>
+    public string Version { get; set; } = default!;
+
+    /// <summary>By .NET version, each package's name and the highest version it may move to.</summary>
+    public Dictionary<string, Dictionary<string, string>> Frameworks { get; set; } = [];
+}
+
 /// <summary>One thing a version brings, said in a title and a line.</summary>
 public partial class ReleaseHighlightDto
 {

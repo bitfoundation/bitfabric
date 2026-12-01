@@ -23,4 +23,11 @@ public interface IReleaseNotesController : IAppController
     /// <summary>The notes of the newest stable version, as GitHub calls its newest stable release Latest.</summary>
     [HttpGet("{?language}")]
     Task<ReleaseNotesDto> GetLatest(string? language, CancellationToken cancellationToken);
+
+    /// <summary>
+    /// The highest version of each NuGet package a bit Boilerplate version brings, per .NET version, which bit outdated moves a
+    /// project's packages from bit Boilerplate no higher than. A version without them answers 404.
+    /// </summary>
+    [HttpGet("{version}")]
+    Task<PackageCapsDto> GetPackageCaps(string version, CancellationToken cancellationToken);
 }
