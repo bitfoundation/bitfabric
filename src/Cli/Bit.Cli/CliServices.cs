@@ -38,6 +38,9 @@ public sealed class CliServices : IDisposable
 
     public Licensing.LicenseOptions License { get; } = new();
 
+    /// <summary>What answers the requests bit outdated sends to the registries; null sends them for real. The tests set it.</summary>
+    public HttpMessageHandler? Http { get; set; }
+
     public IReadOnlyList<string> Arguments { get; set; } = [];
 
     public Tools.AdministratorSession? Administrator { get; set; }
