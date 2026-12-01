@@ -6,7 +6,7 @@ namespace Bit.Cli.Licensing;
 
 /// <summary>
 /// What <c>bit new</c> gives a project before its first commit: an id of its own in bit.json, or the one <c>--project-id</c>
-/// gives, which its license names, and the same id on the docs MCP server's address in each AI tool's MCP settings, as
+/// gives, which its license names, and the same id on the public MCP server's address in each AI tool's MCP settings, as
 /// <c>project=&lt;id&gt;</c>.
 /// </summary>
 public static partial class NewProjectIdentity
@@ -32,7 +32,7 @@ public static partial class NewProjectIdentity
     }
 
     /// <summary>
-    /// Sets <c>project=&lt;id&gt;</c> on every docs MCP address (<c>.../docs-mcp</c>, whatever its host and other query
+    /// Sets <c>project=&lt;id&gt;</c> on every public MCP address (<c>.../public-mcp</c>, whatever its host and other query
     /// values) in the settings files at the project's root and in its dot folders, where AI tools keep theirs.
     /// </summary>
     public static void NameInDocsMcp(string projectDirectory, Guid projectId)
@@ -68,6 +68,6 @@ public static partial class NewProjectIdentity
             .Where(file => settingsExtensions.Contains(Path.GetExtension(file), StringComparer.OrdinalIgnoreCase) && new FileInfo(file).Length < 1024 * 1024);
     }
 
-    [GeneratedRegex(@"https?://[^\s""'<>?#]+/docs-mcp/?(\?[^\s""'<>#]*)?")]
+    [GeneratedRegex(@"https?://[^\s""'<>?#]+/public-mcp/?(\?[^\s""'<>#]*)?")]
     private static partial Regex DocsMcpAddress();
 }

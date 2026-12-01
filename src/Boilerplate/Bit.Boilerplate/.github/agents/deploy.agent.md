@@ -588,7 +588,8 @@ have taken requests, so a failure from then on leaves the database ahead and und
   placeholder.
 - Put each environment's dev-mcp address, `https://<its server>/dev-mcp`, into the `dev-mcp-test` and
   `dev-mcp-production` entries of every MCP file (`.mcp.json`, `.vscode/mcp.json`, `.cursor/mcp.json`,
-  `.junie/mcp/mcp.json`, `.codex/config.toml`), so the troubleshoot skill reads the environment a problem was seen in.
+  `.junie/mcp/mcp.json`, `.codex/config.toml`, `.gemini/settings.json`), so the troubleshoot skill reads the environment
+  a problem was seen in.
 
 ## 9. First deployment and hand-back
 

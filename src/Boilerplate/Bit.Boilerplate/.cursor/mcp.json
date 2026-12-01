@@ -1,7 +1,7 @@
 {
     "mcpServers": {
-        "bitfabric-docs": {
-            "url": "https://api.bitfabric.co/docs-mcp"
+        "bitfabric-public": {
+            "url": "https://api.bitfabric.co/public-mcp"
         },
         "dev-mcp-test": {
             "url": "https://use-your-test-api-server-url-here.com/dev-mcp"

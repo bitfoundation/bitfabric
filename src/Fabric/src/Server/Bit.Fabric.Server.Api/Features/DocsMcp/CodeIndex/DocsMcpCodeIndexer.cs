@@ -2,7 +2,7 @@ namespace Bit.Fabric.Server.Api.Features.DocsMcp.CodeIndex;
 
 /// <summary>
 /// Keeps an index of the newest bit platform code: the newest tag of bitfoundation/bitplatform, a prerelease included, which
-/// every source code tool call of /docs-mcp reads. A newer tag replaces it once it is indexed, and the sources and index of
+/// every source code tool call of /public-mcp reads. A newer tag replaces it once it is indexed, and the sources and index of
 /// the one it replaces are deleted. Runs in the background: startup never waits for it, a tag that can't be prepared leaves
 /// the one served before answering and is tried again later, and without
 /// <see cref="DocsMcpCodeIndexOptions.DataDirectoryPath"/> it does nothing at all.
@@ -29,7 +29,7 @@ public class DocsMcpCodeIndexer(ServerApiSettings settings,
     {
         if (string.IsNullOrWhiteSpace(Options.DataDirectoryPath))
         {
-            logger.LogInformation("No data directory is configured for the source code index of /docs-mcp, so its source code tools say they are not available.");
+            logger.LogInformation("No data directory is configured for the source code index of /public-mcp, so its source code tools say they are not available.");
             return;
         }
 
@@ -60,7 +60,7 @@ public class DocsMcpCodeIndexer(ServerApiSettings settings,
         }
         catch (Exception exp) when (cancellationToken.IsCancellationRequested is false)
         {
-            logger.LogError(exp, "Preparing the source code index of /docs-mcp failed, retrying in {RetryInterval}.", retryInterval);
+            logger.LogError(exp, "Preparing the source code index of /public-mcp failed, retrying in {RetryInterval}.", retryInterval);
             return false;
         }
     }
@@ -94,7 +94,7 @@ public class DocsMcpCodeIndexer(ServerApiSettings settings,
 
             versions.Serve(new(newest, sourcesPath, project));
 
-            logger.LogInformation("The source code tools of /docs-mcp read {VersionName} now, in place of {ReplacedVersionName}.", newest.Name, replaced?.Name ?? "nothing");
+            logger.LogInformation("The source code tools of /public-mcp read {VersionName} now, in place of {ReplacedVersionName}.", newest.Name, replaced?.Name ?? "nothing");
         }
 
         RemoveSourcesOtherThan(versions.Served!);
@@ -121,7 +121,7 @@ public class DocsMcpCodeIndexer(ServerApiSettings settings,
             {
                 sources.Remove(directory);
 
-                logger.LogInformation("The sources of {Tag}, which the source code tools of /docs-mcp no longer read, are deleted.", Path.GetFileName(directory));
+                logger.LogInformation("The sources of {Tag}, which the source code tools of /public-mcp no longer read, are deleted.", Path.GetFileName(directory));
             }
             catch (Exception exp) when (exp is IOException or UnauthorizedAccessException)
             {
@@ -144,7 +144,7 @@ public class DocsMcpCodeIndexer(ServerApiSettings settings,
         {
             if (await codebaseMemory.DeleteProject(project, cancellationToken))
             {
-                logger.LogInformation("The index of {Project}, which the source code tools of /docs-mcp no longer read, is deleted.", project);
+                logger.LogInformation("The index of {Project}, which the source code tools of /public-mcp no longer read, is deleted.", project);
             }
         }
     }

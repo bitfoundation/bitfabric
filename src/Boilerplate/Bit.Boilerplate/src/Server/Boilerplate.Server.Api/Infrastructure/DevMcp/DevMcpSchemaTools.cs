@@ -9,7 +9,7 @@ public partial class DevMcpSchemaTools
 {
     [AutoInject] private AppDbContext db = default!;
 
-    [McpServerTool(Name = nameof(GetDatabaseSchema))]
+    [McpServerTool(Name = nameof(GetDatabaseSchema), Title = "Describe the database model", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     [Description("Describes the EF Core model this process is running, not information_schema. Includes entity CLR names, table and schema, properties (CLR and column types, nullability, keys), indexes, foreign keys, navigations and query filters. The queryFilters listed for an entity are what QueryEntity and AggregateEntity bypass, since they read with IgnoreQueryFilters - they tell you which column (TenantId, usually) the rows would otherwise have been narrowed by. hangfireStorage marks the entities backing Hangfire's own tables: they are queryable, but GetHangfireStats and ListHangfireJobs read them through Hangfire's monitoring API and stay correct on isolated storage. Optional entityName limits the result to one CLR type.")]
     // Synchronous because it reads the EF model rather than information_schema, so it opens no connection at all.
     public string GetDatabaseSchema(
@@ -31,7 +31,7 @@ public partial class DevMcpSchemaTools
         });
     }
 
-    [McpServerTool(Name = nameof(GetAppliedMigrations))]
+    [McpServerTool(Name = nameof(GetAppliedMigrations), Title = "List the applied migrations", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     [Description("Lists EF Core migrations applied to this database, with the latest one first. Pending migrations (in the assembly but not applied) are listed separately. This is what 'did that migration actually run in production' is answered with.")]
     public async Task<string> GetAppliedMigrations(CancellationToken cancellationToken)
     {
