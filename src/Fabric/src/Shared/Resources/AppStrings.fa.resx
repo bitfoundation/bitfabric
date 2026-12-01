@@ -11961,6 +11961,9 @@
   <data name="LicenseProjectIdMissing" xml:space="preserve">
     <value>شناسه‌ی پروژه نیست. برای لینک تازه، فرمان bit را دوباره در پوشه‌ی پروژه اجرا کنید.</value>
   </data>
+  <data name="LicenseProjectNameInvalid" xml:space="preserve">
+    <value>نام پروژه در این لینک نامی نیست که bit به پروژه بدهد: فقط حرف، رقم، زیرخط و نقطه. برای لینک تازه، bit license را در پوشه‌ی پروژه اجرا کنید.</value>
+  </data>
   <data name="LicenseFirstCommitMissing" xml:space="preserve">
     <value>اولین commit پروژه نیست. پروژه را در گیت commit کنید، سپس فرمان bit را دوباره در پوشه‌اش اجرا کنید.</value>
   </data>

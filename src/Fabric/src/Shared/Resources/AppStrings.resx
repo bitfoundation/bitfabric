@@ -11961,6 +11961,9 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="LicenseProjectIdMissing" xml:space="preserve">
     <value>The project's id is missing. Run the bit command in the project's folder again for a new link.</value>
   </data>
+  <data name="LicenseProjectNameInvalid" xml:space="preserve">
+    <value>The project name in this link isn't one bit gives a project: only letters, digits, underscores and dots. Run bit license in the project's folder for a new link.</value>
+  </data>
   <data name="LicenseFirstCommitMissing" xml:space="preserve">
     <value>The project's first commit is missing. Commit the project to git, then run the bit command in its folder again.</value>
   </data>
