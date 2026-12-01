@@ -1,0 +1,109 @@
+using System.Collections.Concurrent;
+using Bit.Fabric.Server.Api.Infrastructure.Services;
+using Bit.Fabric.Shared.Features.Chatbot;
+
+namespace Bit.Fabric.Tests.Features.Chatbot;
+
+/// <summary>
+/// A person's request for a human, made in the AI chat when it couldn't help (See HumanFollowUpCard): it reaches the team
+/// by email, with what the person or the model wrote encoded, and a signed-in user's own details rather than any the
+/// request names.
+/// </summary>
+[TestClass, TestCategory("IntegrationTest")]
+public class HumanFollowUpTests
+{
+    public TestContext TestContext { get; set; } = default!;
+
+    [TestMethod]
+    public async Task AnAnonymousRequest_Should_ReachTheTeam_WithItsTextEncoded()
+    {
+        var emails = new HeldEmails();
+        await using var server = await StartServer(emails);
+        await using var client = server.CreateAppClient();
+
+        await client.GetController<IChatbotController>().RequestHumanFollowUp(new()
+        {
+            ConversationSummary = "The export <script>alert(1)</script> fails.",
+            Email = "jane@contoso.test"
+        }, TestContext.CancellationToken);
+
+        var email = emails.Single();
+        Assert.AreEqual("info@bitplatform.dev", email.To);
+        Assert.Contains("jane@contoso.test", email.Body);
+        Assert.Contains("The export &lt;script&gt;alert(1)&lt;/script&gt; fails.", email.Body);
+        Assert.DoesNotContain("<script>", email.Body, "Nothing the person or the model wrote renders.");
+    }
+
+    [TestMethod]
+    public async Task AnAnonymousRequest_Should_NameAWayToReachThePerson()
+    {
+        var emails = new HeldEmails();
+        await using var server = await StartServer(emails);
+        await using var client = server.CreateAppClient();
+
+        await Assert.ThrowsExactlyAsync<BadRequestException>(() => client.GetController<IChatbotController>().RequestHumanFollowUp(new()
+        {
+            ConversationSummary = "The export fails."
+        }, TestContext.CancellationToken));
+
+        Assert.IsEmpty(emails);
+    }
+
+    [TestMethod]
+    public async Task ASignedInUsersRequest_Should_CarryTheirOwnEmail_NotTheOneItNames()
+    {
+        var emails = new HeldEmails();
+        await using var server = await StartServer(emails);
+        var account = await TestUsers.SignUp(server, TestContext.CancellationToken);
+        await using var client = server.CreateAppClient();
+        await client.AuthManager.SignIn(new() { Email = account, Password = TestUsers.Password }, TestContext.CancellationToken);
+
+        await client.GetController<IChatbotController>().RequestHumanFollowUp(new()
+        {
+            ConversationSummary = "The export fails.",
+            Email = "someone-else@contoso.test"
+        }, TestContext.CancellationToken);
+
+        var email = emails.Single();
+        Assert.Contains(account, email.Body);
+        Assert.DoesNotContain("someone-else@contoso.test", email.Body);
+    }
+
+    private async Task<AppTestServer> StartServer(HeldEmails emails)
+    {
+        var server = new AppTestServer();
+
+        await server.Build(configureTestApiAppServices: services =>
+        {
+            // The emails are read here rather than sent; every other job goes on to Hangfire.
+            var jobClient = services.Last(descriptor => descriptor.ServiceType == typeof(Hangfire.IBackgroundJobClient));
+            services.Replace(ServiceDescriptor.Singleton<Hangfire.IBackgroundJobClient>(serviceProvider => new EmailsHeldBack((Hangfire.IBackgroundJobClient)(jobClient.ImplementationInstance
+                ?? jobClient.ImplementationFactory?.Invoke(serviceProvider)
+                ?? ActivatorUtilities.CreateInstance(serviceProvider, jobClient.ImplementationType!)), emails)));
+        }).Start(TestContext.CancellationToken);
+
+        return server;
+    }
+
+    public sealed record HeldEmail(string To, string Subject, string Body);
+
+    public sealed class HeldEmails : ConcurrentQueue<HeldEmail>;
+
+    private sealed class EmailsHeldBack(Hangfire.IBackgroundJobClient inner, HeldEmails emails) : Hangfire.IBackgroundJobClient
+    {
+        public string Create(Hangfire.Common.Job job, Hangfire.States.IState state)
+        {
+            // SendEmailJob(toEmailAddress, toName, subject, body, ...); the sign-up's confirmation email among them.
+            if (job.Type == typeof(EmailServiceJobsRunner) && (string)job.Args[2]! is "A human follow-up from the AI chat")
+            {
+                emails.Enqueue(new((string)job.Args[0]!, (string)job.Args[2]!, (string)job.Args[3]!));
+                return $"held-{Guid.NewGuid():N}";
+            }
+
+            return inner.Create(job, state);
+        }
+
+        public bool ChangeState(string jobId, Hangfire.States.IState state, string expectedState)
+            => jobId.StartsWith("held-", StringComparison.Ordinal) || inner.ChangeState(jobId, state, expectedState);
+    }
+}
