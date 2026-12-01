@@ -5369,6 +5369,9 @@
     <data name="DeployBoardSummary" xml:space="preserve">
         <value>आपके बदलावों से आपके यूज़र्स तक, इसी प्रोजेक्ट के लिए बनाया गया।</value>
     </data>
+    <data name="DeployBoardVersion1" xml:space="preserve">
+        <value>पहला संस्करण: आपके बदलावों से आपके यूज़र्स तक, इसी प्रोजेक्ट के लिए बनाया गया।</value>
+    </data>
     <data name="PaymentsBoardTitle" xml:space="preserve">
         <value>भुगतान लेना</value>
     </data>
@@ -5603,6 +5606,12 @@
     <data name="BoardKindReport" xml:space="preserve">
         <value>रिपोर्ट</value>
     </data>
+    <data name="BoardVersion" xml:space="preserve">
+        <value>संस्करण {0}</value>
+    </data>
+    <data name="BoardVersions" xml:space="preserve">
+        <value>क्या बदला</value>
+    </data>
     <data name="ProgressPlan" xml:space="preserve">
         <value>योजना</value>
     </data>
@@ -5737,6 +5746,9 @@
     </data>
     <data name="AddBuildingBoardSummary" xml:space="preserve">
         <value>सूची से फ़ॉर्म और मैप तक: इमारतों वाला पेज, कदम-दर-कदम।</value>
+    </data>
+    <data name="AddBuildingBoardVersion1" xml:space="preserve">
+        <value>पहला संस्करण: सूची से फ़ॉर्म और मैप तक, कदम-दर-कदम।</value>
     </data>
     <data name="AddBuildingBoardLead" xml:space="preserve">
         <value>कोई प्रसिद्ध इमारत कैसे जोड़ता है, सीधे पेज पर ही समझाया गया।</value>

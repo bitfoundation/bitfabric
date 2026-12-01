@@ -5369,6 +5369,9 @@
     <data name="DeployBoardSummary" xml:space="preserve">
         <value>Från dina ändringar till dina användare, ritat för det här projektet.</value>
     </data>
+    <data name="DeployBoardVersion1" xml:space="preserve">
+        <value>Första versionen: från dina ändringar till dina användare, ritat för det här projektet.</value>
+    </data>
     <data name="PaymentsBoardTitle" xml:space="preserve">
         <value>Ta emot betalningar</value>
     </data>
@@ -5603,6 +5606,12 @@
     <data name="BoardKindReport" xml:space="preserve">
         <value>Rapporter</value>
     </data>
+    <data name="BoardVersion" xml:space="preserve">
+        <value>Version {0}</value>
+    </data>
+    <data name="BoardVersions" xml:space="preserve">
+        <value>Vad som har ändrats</value>
+    </data>
     <data name="ProgressPlan" xml:space="preserve">
         <value>Plan</value>
     </data>
@@ -5737,6 +5746,9 @@
     </data>
     <data name="AddBuildingBoardSummary" xml:space="preserve">
         <value>Från listan till formuläret och kartan: byggnadssidan, steg för steg.</value>
+    </data>
+    <data name="AddBuildingBoardVersion1" xml:space="preserve">
+        <value>Första versionen: från listan till formuläret och kartan, steg för steg.</value>
     </data>
     <data name="AddBuildingBoardLead" xml:space="preserve">
         <value>Hur någon lägger till en känd byggnad, berättat på själva sidan.</value>

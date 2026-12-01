@@ -1,0 +1,50 @@
+@inherits WorkbenchComponentBase
+
+@* The board's current version as a chip under its title, which opens what changed in each version, newest first; a panel
+   from the side on a phone. *@
+<span class="board-versions">
+    <BitCallout ResponsiveMode="BitResponsiveMode.Panel"
+                Placement="BitPlacement.Bottom"
+                Alignment="BitPlacement.Start"
+                Gap="8"
+                CollisionPadding="16"
+                Width="min(26rem, calc(100vw - 2rem))"
+                MaxHeight="min(32rem, 70vh)"
+                AriaLabelledBy="@TitleId"
+                Classes="@(new() { Root = "versions-callout" })">
+        <Anchor>
+            <BitButton Variant="BitVariant.Text"
+                       Size="BitSize.Small"
+                       IconName="@BitIconName.History"
+                       Class="version-chip">
+                @Text(nameof(WorkbenchStrings.BoardVersion), Current.Number)
+            </BitButton>
+        </Anchor>
+        <Header>
+            <span id="@TitleId" class="versions-title">@Text(nameof(WorkbenchStrings.BoardVersions))</span>
+        </Header>
+        <Content>
+            <div class="versions-body">
+                <BitTimeline TItem="BitTimelineOption"
+                             LinePlacement="BitPlacement.Start"
+                             DotAlignment="BitPlacement.Start"
+                             TruncateLine="BitTimelineTruncateLine.Both"
+                             Class="versions-timeline">
+                    @foreach (var version in Versions)
+                    {
+                        <BitTimelineOption @key="version.Number"
+                                           Variant="@(version == Current ? BitVariant.Fill : BitVariant.Outline)"
+                                           SecondaryText="@Text(version.NoteKey)">
+                            <PrimaryContent>
+                                <span class="version-head">
+                                    <span class="version-name">@Text(nameof(WorkbenchStrings.BoardVersion), version.Number)</span>
+                                    <span class="version-date">@DateOf(version)</span>
+                                </span>
+                            </PrimaryContent>
+                        </BitTimelineOption>
+                    }
+                </BitTimeline>
+            </div>
+        </Content>
+    </BitCallout>
+</span>

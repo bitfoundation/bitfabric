@@ -3,14 +3,20 @@ using System.Globalization;
 namespace Boilerplate.Workbench.Components.Boards;
 
 /// <summary>
-/// The frame of a board (WorkbenchBoardCatalog): its hero, with an icon, a title and one line under it, a date and a note as
-/// small chips, then its blocks (BoardBlock), a Submit bar on a board that asks its reader to pick, and its sources, folded away. A board an agent writes is in one language, the one
+/// The frame of a board (WorkbenchBoardCatalog): its hero, with an icon, a title and one line under it, its version, a date
+/// and a note as small chips, then its blocks (BoardBlock), a Submit bar on a board that asks its reader to pick, and its sources, folded away. A board an agent writes is in one language, the one
 /// it was asked in, and reads in it whatever language the Workbench is in; one whose words are in the Workbench's
 /// translations reads in the Workbench's. See the boards skill (.github/agents/boards.agent.md).
 /// </summary>
 public partial class BoardFrame
 {
     private BitDir? dir;
+
+    /// <summary>
+    /// The board as the catalog has it, which the Boards section hands the board it opens: its current version shows under
+    /// the title (BoardVersions), and its Submit bar keeps the picks in its file (BoardSubmit).
+    /// </summary>
+    [CascadingParameter] private WorkbenchBoard? Board { get; set; }
 
     [Parameter, EditorRequired] public string Title { get; set; } = default!;
 

@@ -150,6 +150,15 @@
     color: $bit-color-foreground-tertiary;
 }
 
+.card-version {
+    font-weight: 600;
+    margin-inline-start: auto;
+    padding: 0.125rem 0.5rem;
+    border-radius: $bit-shape-radius-full;
+    color: $bit-color-foreground-secondary;
+    background-color: color-mix(in srgb, var(--tone) 11%, transparent);
+}
+
 .empty {
     gap: 0.75rem;
     display: flex;

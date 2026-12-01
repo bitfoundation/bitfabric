@@ -5369,6 +5369,9 @@
     <data name="DeployBoardSummary" xml:space="preserve">
         <value>De tus cambios a tus usuarios, dibujado para este proyecto.</value>
     </data>
+    <data name="DeployBoardVersion1" xml:space="preserve">
+        <value>Primera versión: de tus cambios a tus usuarios, dibujado para este proyecto.</value>
+    </data>
     <data name="PaymentsBoardTitle" xml:space="preserve">
         <value>Cobrar pagos</value>
     </data>
@@ -5603,6 +5606,12 @@
     <data name="BoardKindReport" xml:space="preserve">
         <value>Informes</value>
     </data>
+    <data name="BoardVersion" xml:space="preserve">
+        <value>Versión {0}</value>
+    </data>
+    <data name="BoardVersions" xml:space="preserve">
+        <value>Qué cambió</value>
+    </data>
     <data name="ProgressPlan" xml:space="preserve">
         <value>Plan</value>
     </data>
@@ -5737,6 +5746,9 @@
     </data>
     <data name="AddBuildingBoardSummary" xml:space="preserve">
         <value>De la lista al formulario y al mapa: la página de edificios, paso a paso.</value>
+    </data>
+    <data name="AddBuildingBoardVersion1" xml:space="preserve">
+        <value>Primera versión: de la lista al formulario y al mapa, paso a paso.</value>
     </data>
     <data name="AddBuildingBoardLead" xml:space="preserve">
         <value>Cómo alguien agrega un edificio emblemático, contado sobre la propia página.</value>

@@ -5369,6 +5369,9 @@
     <data name="DeployBoardSummary" xml:space="preserve">
         <value>From your changes to your users, drawn for this project.</value>
     </data>
+    <data name="DeployBoardVersion1" xml:space="preserve">
+        <value>First version: from your changes to your users, drawn for this project.</value>
+    </data>
     <data name="PaymentsBoardTitle" xml:space="preserve">
         <value>Taking payments</value>
     </data>
@@ -5603,6 +5606,12 @@
     <data name="BoardKindReport" xml:space="preserve">
         <value>Reports</value>
     </data>
+    <data name="BoardVersion" xml:space="preserve">
+        <value>Version {0}</value>
+    </data>
+    <data name="BoardVersions" xml:space="preserve">
+        <value>What changed</value>
+    </data>
     <data name="ProgressPlan" xml:space="preserve">
         <value>Plan</value>
     </data>
@@ -5737,6 +5746,9 @@
     </data>
     <data name="AddBuildingBoardSummary" xml:space="preserve">
         <value>From the list to the form and the map: the buildings page, step by step.</value>
+    </data>
+    <data name="AddBuildingBoardVersion1" xml:space="preserve">
+        <value>First version: from the list to the form and the map, step by step.</value>
     </data>
     <data name="AddBuildingBoardLead" xml:space="preserve">
         <value>How someone adds a landmark building, told on the page itself.</value>
