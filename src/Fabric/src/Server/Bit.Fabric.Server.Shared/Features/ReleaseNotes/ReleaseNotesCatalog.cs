@@ -6,14 +6,14 @@ namespace Bit.Fabric.Server.Shared.Features.ReleaseNotes;
 
 /// <summary>
 /// bit Fabric's release notes, the one source of the release notes api, the site's stories and pages, the sitemap and the
-/// GetBitPlatformReleases MCP tool (bitfabric-internal/specs/home-page.md, "The release notes"). A version is one of the
+/// GetBitFabricReleases MCP tool (bitfabric-internal/specs/home-page.md, "The release notes"). A version is one of the
 /// version line bit Boilerplate, bit CLI and every bit library share, as bit.json records it. Its highlights, in English and Persian,
 /// are in release-notes.json next to this file, which the release-notes skill writes each release's Key Highlights into:
 /// said for a visitor who isn't a developer, with a BitIconName each, and without the license, which /pricing says.
 /// </summary>
 public static partial class ReleaseNotesCatalog
 {
-    /// <summary>Where a version's page is, in the links GetBitPlatformReleases gives an agent, whichever host answers it.</summary>
+    /// <summary>Where a version's page is, in the links GetBitFabricReleases gives an agent, whichever host answers it.</summary>
     public const string SiteUrl = "https://bitfabric.co";
 
     /// <summary>Every version with notes, newest first, whatever the file's order: a stable version comes after every prerelease of it.</summary>

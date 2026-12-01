@@ -12,7 +12,7 @@ namespace Bit.Fabric.Server.Api.Features.DocsMcp;
 /// </summary>
 public partial class DocsMcpReleasesTool
 {
-    public const string ToolName = "GetBitPlatformReleases";
+    public const string ToolName = "GetBitFabricReleases";
 
     private const string ToolTitle = "Check for a newer bit platform version";
 

@@ -33,7 +33,7 @@ public partial class DocsMcpTests
 
         var tools = (await mcp.ListToolsAsync(cancellationToken: TestContext.CancellationToken)).ToDictionary(tool => tool.Name);
 
-        string[] listed = ["SendBitPlatformFeedback", "GetBitPlatformReleases", "SearchBitBlazorUI", "SearchButil", "FindBitPlatformSymbols", "SearchBitPlatformCode",
+        string[] listed = ["SendBitPlatformFeedback", "GetBitFabricReleases", "SearchBitBlazorUI", "SearchButil", "FindBitPlatformSymbols", "SearchBitPlatformCode",
                            "GetBitPlatformSymbolSource", "microsoft_docs_search", "AskGitHubRepository"];
         Assert.IsEmpty(listed.Except(tools.Keys), $"Listed: {string.Join(", ", tools.Keys)}");
         Assert.DoesNotContain("SearchBmage", tools.Keys, "Every other library's tools are listed on request.");
@@ -65,7 +65,7 @@ public partial class DocsMcpTests
         Assert.AreEqual("Microsoft Learn on Blazor.", await Call(mcp, "microsoft_docs_search", new() { ["query"] = "Blazor" }));
         Assert.AreEqual("riok/mapperly answers How?.", await Call(mcp, "AskGitHubRepository", new() { ["repoName"] = "riok/mapperly", ["question"] = "How?" }));
 
-        var releases = await Call(mcp, "GetBitPlatformReleases", new() { ["version"] = "10.6.0" });
+        var releases = await Call(mcp, "GetBitFabricReleases", new() { ["version"] = "10.6.0" });
         Assert.StartsWith($"10.6.0 is behind: {ReleaseNotesCatalog.All.Length} newer versions, the newest being {ReleaseNotesCatalog.Newest.Version}", releases);
         Assert.Contains(ReleaseNotesCatalog.Newest.Highlights.First().Title.En, releases);
 
@@ -97,42 +97,42 @@ public partial class DocsMcpTests
         await using var server = await StartServer(platform);
         await using var mcp = await Connect(server);
 
-        var tool = (await mcp.ListToolsAsync(cancellationToken: TestContext.CancellationToken)).Single(tool => tool.Name is "GetBitPlatformReleases").ProtocolTool;
+        var tool = (await mcp.ListToolsAsync(cancellationToken: TestContext.CancellationToken)).Single(tool => tool.Name is "GetBitFabricReleases").ProtocolTool;
         Assert.IsTrue(tool.Annotations!.ReadOnlyHint);
         Assert.IsFalse(tool.Annotations.OpenWorldHint, "It answers from bit Fabric's own release notes, not from GitHub.");
 
         var newest = ReleaseNotesCatalog.Newest;
         var oldest = ReleaseNotesCatalog.All[^1];
 
-        var behind = await Call(mcp, "GetBitPlatformReleases", new() { ["version"] = "11.0.0-pre-22" });
+        var behind = await Call(mcp, "GetBitFabricReleases", new() { ["version"] = "11.0.0-pre-22" });
         Assert.StartsWith($"11.0.0-pre-22 is behind: {ReleaseNotesCatalog.All.Length} newer versions, the newest being {newest.Version}", behind);
         Assert.Contains("# 11.0.0, released 2026-12-01: https://bitfabric.co/en-US/releases/11.0.0\nFull release notes: https://github.com/bitfoundation/bitfabric/releases/tag/v-11.0.0\n\n### Starting and building\n\n- **See every page before it's built**: ", behind);
         Assert.Contains("# 11.0.0-pre-26 (a prerelease), released 2026-11-30: https://bitfabric.co/en-US/releases/11.0.0-pre-26", behind, "Prereleases count.");
         Assert.IsLessThan(behind.IndexOf("# 11.0.0-pre-26", StringComparison.Ordinal), behind.IndexOf("# 11.0.0,", StringComparison.Ordinal), "Newest first.");
 
         // Only the versions newer than the project's, which may be passed as its tag
-        var onPrerelease = await Call(mcp, "GetBitPlatformReleases", new() { ["version"] = $"v-{oldest.Version.ToUpperInvariant()}" });
+        var onPrerelease = await Call(mcp, "GetBitFabricReleases", new() { ["version"] = $"v-{oldest.Version.ToUpperInvariant()}" });
         Assert.StartsWith($"v-{oldest.Version.ToUpperInvariant()} is behind: {ReleaseNotesCatalog.All.Length - 1} newer version", onPrerelease);
         Assert.DoesNotContain($"# {oldest.Version} (a prerelease)", onPrerelease);
 
         // On the newest version: up to date, with what that version brought
-        var upToDate = await Call(mcp, "GetBitPlatformReleases", new() { ["version"] = newest.Version });
+        var upToDate = await Call(mcp, "GetBitFabricReleases", new() { ["version"] = newest.Version });
         Assert.StartsWith($"{newest.Version} is up to date: the newest version is {newest.Version}", upToDate);
         Assert.Contains(newest.Highlights.First().Title.En, upToDate);
-        Assert.AreEqual($"12.0.0-pre-01 is up to date: the newest version is {newest.Version}, released {newest.ReleasedOn.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}.", await Call(mcp, "GetBitPlatformReleases", new() { ["version"] = "12.0.0-pre-01" }));
+        Assert.AreEqual($"12.0.0-pre-01 is up to date: the newest version is {newest.Version}, released {newest.ReleasedOn.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}.", await Call(mcp, "GetBitFabricReleases", new() { ["version"] = "12.0.0-pre-01" }));
 
         // Without a version: the list, then the newest one's highlights
-        var list = await Call(mcp, "GetBitPlatformReleases");
+        var list = await Call(mcp, "GetBitFabricReleases");
         Assert.StartsWith($"The versions with release notes, newest first:\n- {newest.Version}, released {newest.ReleasedOn.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}: https://bitfabric.co/en-US/releases/{newest.Version}\n", list);
         Assert.Contains("- 11.0.0-pre-26 (a prerelease), released 2026-11-30: https://bitfabric.co/en-US/releases/11.0.0-pre-26\n", list);
         Assert.Contains($"# {newest.Version}, released", list);
 
         // In Persian
-        var persian = await Call(mcp, "GetBitPlatformReleases", new() { ["version"] = "11.0.0-pre-26", ["language"] = "fa" });
+        var persian = await Call(mcp, "GetBitFabricReleases", new() { ["version"] = "11.0.0-pre-26", ["language"] = "fa" });
         Assert.Contains("https://bitfabric.co/fa-IR/releases/11.0.0", persian);
         Assert.Contains("### شروع و ساختن", persian);
 
-        var refused = await mcp.CallToolAsync("GetBitPlatformReleases", new Dictionary<string, object?> { ["version"] = "11.0" }, cancellationToken: TestContext.CancellationToken);
+        var refused = await mcp.CallToolAsync("GetBitFabricReleases", new Dictionary<string, object?> { ["version"] = "11.0" }, cancellationToken: TestContext.CancellationToken);
         Assert.IsTrue(refused.IsError);
         Assert.StartsWith("11.0 is not a bit platform version", Text(refused));
     }

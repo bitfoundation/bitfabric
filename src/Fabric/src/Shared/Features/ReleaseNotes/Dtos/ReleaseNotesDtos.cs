@@ -2,7 +2,7 @@ namespace Bit.Fabric.Shared.Features.ReleaseNotes.Dtos;
 
 // bit Fabric's release notes (bitfabric-internal/specs/home-page.md, "The release notes"): each version's highlights in plain
 // words, for a visitor who isn't a developer, in English and Persian. The server keeps them (See ReleaseNotesCatalog); the
-// site's stories and pages, and the GetBitPlatformReleases MCP tool, read them from there.
+// site's stories and pages, and the GetBitFabricReleases MCP tool, read them from there.
 
 /// <summary>A version of bit Fabric that has release notes.</summary>
 public partial class ReleaseVersionDto
