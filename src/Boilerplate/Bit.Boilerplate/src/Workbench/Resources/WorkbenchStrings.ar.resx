@@ -5369,11 +5369,20 @@
     <data name="DeployBoardSummary" xml:space="preserve">
         <value>من تغييراتك إلى مستخدميك، مرسومة لهذا المشروع.</value>
     </data>
+    <data name="DeployBoardVersion1" xml:space="preserve">
+        <value>الإصدار الأول: من تغييراتك إلى مستخدميك، مرسومة لهذا المشروع.</value>
+    </data>
     <data name="PaymentsBoardTitle" xml:space="preserve">
         <value>استلام المدفوعات</value>
     </data>
     <data name="PaymentsBoardSummary" xml:space="preserve">
         <value>من يأخذ كم من كل عملية بيع، على الويب وفي المتاجر.</value>
+    </data>
+    <data name="PaymentsBoardVersion1" xml:space="preserve">
+        <value>الإصدار الأول: من يأخذ كم من كل عملية بيع، على الويب وفي المتاجر، مع حاسبة.</value>
+    </data>
+    <data name="PaymentsBoardVersion2" xml:space="preserve">
+        <value>أُضيفت علامة اختيار على كل مزوّد وزر إرسال، لأنك طلبت أن تختار المزوّدين الذين سيُعدّون.</value>
     </data>
     <data name="HomeBoardsTitle" xml:space="preserve">
         <value>لوحات بدل جدران من النص</value>
@@ -5603,6 +5612,12 @@
     <data name="BoardKindReport" xml:space="preserve">
         <value>تقارير</value>
     </data>
+    <data name="BoardVersion" xml:space="preserve">
+        <value>الإصدار {0}</value>
+    </data>
+    <data name="BoardVersions" xml:space="preserve">
+        <value>ما الذي تغيّر</value>
+    </data>
     <data name="ProgressPlan" xml:space="preserve">
         <value>الخطة</value>
     </data>
@@ -5737,6 +5752,9 @@
     </data>
     <data name="AddBuildingBoardSummary" xml:space="preserve">
         <value>من القائمة إلى النموذج والخريطة: صفحة المباني خطوة بخطوة.</value>
+    </data>
+    <data name="AddBuildingBoardVersion1" xml:space="preserve">
+        <value>الإصدار الأول: من القائمة إلى النموذج والخريطة، خطوة بخطوة.</value>
     </data>
     <data name="AddBuildingBoardLead" xml:space="preserve">
         <value>كيف يضيف أحدهم مبنى بارزًا، مشروحًا على الصفحة نفسها.</value>

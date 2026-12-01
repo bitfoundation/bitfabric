@@ -5369,11 +5369,20 @@
     <data name="DeployBoardSummary" xml:space="preserve">
         <value>از تغییرات شما تا کاربرانتان، کشیده‌شده برای همین پروژه.</value>
     </data>
+    <data name="DeployBoardVersion1" xml:space="preserve">
+        <value>نسخهٔ اول: از تغییرات شما تا کاربرانتان، کشیده‌شده برای همین پروژه.</value>
+    </data>
     <data name="PaymentsBoardTitle" xml:space="preserve">
         <value>دریافت پرداخت</value>
     </data>
     <data name="PaymentsBoardSummary" xml:space="preserve">
         <value>از هر فروش، روی وب و در فروشگاه‌ها، چه کسی چقدر برمی‌دارد.</value>
+    </data>
+    <data name="PaymentsBoardVersion1" xml:space="preserve">
+        <value>نسخهٔ اول: از هر فروش، روی وب و در فروشگاه‌ها، چه کسی چقدر برمی‌دارد، با یک ماشین‌حساب.</value>
+    </data>
+    <data name="PaymentsBoardVersion2" xml:space="preserve">
+        <value>یک Checkbox روی هر سرویس پرداخت و دکمهٔ «ثبت» اضافه شد، چون خواستید انتخاب کنید کدام‌ها راه‌اندازی شوند.</value>
     </data>
     <data name="HomeBoardsTitle" xml:space="preserve">
         <value>تابلو، به‌جای دیوار متن</value>
@@ -5603,6 +5612,12 @@
     <data name="BoardKindReport" xml:space="preserve">
         <value>گزارش‌ها</value>
     </data>
+    <data name="BoardVersion" xml:space="preserve">
+        <value>نسخهٔ {0}</value>
+    </data>
+    <data name="BoardVersions" xml:space="preserve">
+        <value>تغییرها</value>
+    </data>
     <data name="ProgressPlan" xml:space="preserve">
         <value>برنامه</value>
     </data>
@@ -5737,6 +5752,9 @@
     </data>
     <data name="AddBuildingBoardSummary" xml:space="preserve">
         <value>از فهرست تا فرم و نقشه: صفحهٔ ساختمان‌ها، قدم به قدم.</value>
+    </data>
+    <data name="AddBuildingBoardVersion1" xml:space="preserve">
+        <value>نسخهٔ اول: از فهرست تا فرم و نقشه، قدم به قدم.</value>
     </data>
     <data name="AddBuildingBoardLead" xml:space="preserve">
         <value>کسی چطور یک ساختمان شاخص اضافه می‌کند، روی خود صفحه.</value>
