@@ -1,0 +1,29 @@
+@* [mirror] the reconnect card - keep in sync with: *@
+@* - src/Client/Boilerplate.Client.Core/Components/Layout/AppReconnectIndicator.razor *@
+@inherits LandingComponentBase
+
+@* The state of a Blazor Server circuit that dropped, in a card at the page's bottom-start corner rather than Blazor's own
+   reconnect modal, which would cover the page: a visitor only reading it keeps scrolling and selecting it. Blazor finds it by
+   its id and sets the state on it as a class; landing.js answers its components-reconnect-state-changed events with the
+   attempt number and the buttons. App.razor renders it statically, so it is there before the circuit starts. *@
+<div id="components-reconnect-modal" class="lp-reconnect" role="status" aria-live="polite" data-nosnippet data-permanent>
+    <span class="lp-reconnect-busy" aria-hidden="true">
+        <BitProgress Circular Indeterminate Size="BitSize.Small" />
+    </span>
+    <span class="lp-reconnect-down" aria-hidden="true">
+        <BitIcon IconName="@BitIconName.PlugDisconnected" Color="BitColor.Error" />
+    </span>
+
+    <span class="lp-reconnect-texts">
+        <strong class="when-reconnecting">@Localizer[nameof(LandingStrings.ReconnectConnectionLost)]</strong>
+        <span class="when-reconnecting lp-reconnect-detail" data-reconnect-attempt="@Localizer[nameof(LandingStrings.ReconnectReconnectingAttempt)]">@Localizer[nameof(LandingStrings.ReconnectReconnecting)]</span>
+        <strong class="when-failed">@Localizer[nameof(LandingStrings.ReconnectFailed)]</strong>
+        <strong class="when-rejected">@Localizer[nameof(LandingStrings.ReconnectRejected)]</strong>
+        <strong class="when-paused">@Localizer[nameof(LandingStrings.ReconnectPaused)]</strong>
+        <strong class="when-resume-failed">@Localizer[nameof(LandingStrings.ReconnectResumeFailed)]</strong>
+    </span>
+
+    <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" Class="when-failed" data-reconnect-action="retry">@Localizer[nameof(LandingStrings.ReconnectTryAgain)]</BitButton>
+    <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" Class="when-rejected" data-reconnect-action="reload">@Localizer[nameof(LandingStrings.ReconnectReload)]</BitButton>
+    <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" Class="when-paused-or-resume-failed" data-reconnect-action="resume">@Localizer[nameof(LandingStrings.ReconnectResume)]</BitButton>
+</div>

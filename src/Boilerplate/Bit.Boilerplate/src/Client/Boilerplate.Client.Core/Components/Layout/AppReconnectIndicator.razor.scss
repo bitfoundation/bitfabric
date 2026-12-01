@@ -1,3 +1,4 @@
+@import '../../Styles/abstracts/_media-queries.scss';
 @import '../../Styles/abstracts/_bit-css-variables.scss';
 
 // A card at the bottom-start corner, over nothing else: the page under it keeps scrolling and its text stays
@@ -46,6 +47,14 @@
 
     @media (prefers-reduced-motion: reduce) {
         animation: none;
+    }
+}
+
+// On a phone the app's bottom bar (NavBar, 3.5rem high, and ChromeShell's in the Workbench) runs along the bottom: the
+// card sits just above it, never over it.
+:root:has(.app-bottom-bar) .app-reconnect {
+    @include lt-md {
+        bottom: calc(3.5rem + 0.5rem + #{$bit-env-inset-bottom});
     }
 }
 
