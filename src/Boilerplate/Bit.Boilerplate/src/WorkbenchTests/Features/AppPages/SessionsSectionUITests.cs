@@ -54,7 +54,7 @@ public class SessionsSectionUITests : SettingsPageTest
         await OpenSection(AppStrings.SessionsTitle, LimitedUser);
 
         await Expect(Applications).ToHaveCountAsync(1);
-        await Expect(Applications).ToContainTextAsync(AuthorizedApplication);
+        await Expect(Applications.GetByText(AuthorizedApplication, new() { Exact = true })).ToBeVisibleAsync();
         await Expect(Applications).ToContainTextAsync(AppStrings.OAuthScopeBitFabricShortDescription);
         await Expect(Sessions.GetByText(AppStrings.OAuthSessionsHint, new() { Exact = true })).ToBeVisibleAsync();
 
