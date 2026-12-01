@@ -386,6 +386,63 @@ public static class WorkbenchPageCatalog
                 ])
             ]
         },
+        // bit's VS Code extension (bitfabric-internal/specs/vscode-extension.md, 2026-12-01), its sidebar view designed on sample
+        // data before the extension is written: a webview, so no app shell around it. Look at it at the side bar's width
+        // (device=custom&size=300x900) and wider.
+        new(Components.Pages.VsCodeExtension.VsCodeExtensionPage.Key,
+            "VS Code extension",
+            "bit's view in VS Code's sidebar: the official AI extensions, prompts to copy for the template's skills, the app's addresses, the agents' tasks, the boards and pages of every Workbench running from this repository's worktrees, the telemetry consent and the stars",
+            BitIconName.Code,
+            typeof(Components.Pages.VsCodeExtension.VsCodeExtensionPage),
+            nameof(WorkbenchStrings.CategoryBitFabric),
+            ["BitAccordion", "BitSearchBox", "BitCopyButton", "BitToggle", "BitPivot", "BitTag"],
+            "Your AI, your Workbench, one sidebar")
+        {
+            HasAppShell = false,
+            Variants =
+            [
+                new(Components.Pages.VsCodeExtension.VsCodeExtensionPage.PanesKey, "1. One column of panes, as VS Code's own views"),
+                new(Components.Pages.VsCodeExtension.VsCodeExtensionPage.TabsKey, "2. Three tabs: Start, Workbench, Settings")
+            ],
+            Switches =
+            [
+                new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.WorkbenchesSwitch, "Workbenches",
+                [
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.WorkbenchesSeveral, "Three: main and two worktrees"),
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.WorkbenchesOne, "One, the shared one"),
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.WorkbenchesNone, "None running")
+                ]),
+                new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.CardsSwitch, "Cards",
+                [
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.CardsShown, "All shown"),
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.CardsSome, "Some hidden"),
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.CardsAll, "AI tools and prompts hidden")
+                ]),
+                new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.ConsentSwitch, "Telemetry",
+                [
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.ConsentOn, "On, the default"),
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.ConsentOff, "Off"),
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.ConsentForced, "Off by DO_NOT_TRACK")
+                ]),
+                new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.StarSwitch, "Stars",
+                [
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.StarNotYet, "Not starred yet"),
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.StarStarred, "Starred already"),
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.StarNoGitHub, "Not signed in to GitHub"),
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.StarHidden, "Card hidden")
+                ]),
+                new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.UpdateSwitch, "bit release",
+                [
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.UpdateAvailable, "A newer one is out"),
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.UpdateCurrent, "Up to date")
+                ]),
+                new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.AppSwitch, "App",
+                [
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.AppRunning, "Running"),
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.AppStopped, "Stopped")
+                ])
+            ]
+        },
         new("status-page",
             "Status page",
             "The app's public status page on the customer's own domain: no sign-in, the visitor's language, a link to the app and following without an account",

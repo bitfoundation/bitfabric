@@ -1,0 +1,44 @@
+@inherits ExtensionPart
+
+@* The official AI coding extensions, installed ones first, each with the address its own desktop app opens this folder with, when its vendor documents one. *@
+<section class="card" aria-labelledby="ai-tools-title">
+    <div class="card-head">
+        <span class="card-icon" aria-hidden="true"><BitIcon IconName="@BitIconName.Robot" /></span>
+        <h2 id="ai-tools-title" class="card-title">@T("Pick your AI", "AI خودتان را انتخاب کنید")</h2>
+        <BitButton IconOnly Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Cancel" Class="card-close"
+                   Title="@T("Hide for good", "برای همیشه پنهان کن")" AriaLabel="@T("Hide for good", "برای همیشه پنهان کن")"
+                   OnClick="() => Store.Dismiss(ExtensionSamples.AiToolsCard)" />
+    </div>
+    <p class="card-lead">
+        @T("These are the official extensions. Install whichever you want, or open this same folder in their own desktop app.",
+           "این‌ها extension های رسمی هستند. هر کدام را که می‌خواهید نصب کنید، یا همین پوشه را در اپ دسکتاپ خودشان باز کنید.")
+    </p>
+    <ul class="tools">
+        @foreach (var tool in Ordered)
+        {
+            <li class="tool">
+                <span class="tool-mark" style="--data-color:@tool.BrandColor" aria-hidden="true">@tool.Monogram</span>
+                <span class="tool-text">
+                    <span class="tool-name">@tool.Name</span>
+                    <span class="tool-vendor">@(tool.Note is { } note ? $"{tool.Vendor}, {T(note)}" : tool.Vendor)</span>
+                </span>
+                @if (tool.IsInstalled)
+                {
+                    <BitTag Text="@T("Installed", "نصب شده")" IconName="@BitIconName.CheckMark" Size="BitSize.Small" Variant="BitVariant.Text" Color="BitColor.Success" />
+                }
+                else
+                {
+                    <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" Href="@MarketplaceUrl(tool)" Target="_blank"
+                               AriaLabel="@T($"Install {tool.Name}", $"نصب {tool.Name}")">@T("Install", "نصب")</BitButton>
+                }
+                @if (tool.Desktop is { } desktop)
+                {
+                    <BitLink Href="@ExtensionSamples.DesktopUrl(desktop)" Class="tool-desktop">
+                        <BitIcon IconName="@BitIconName.OpenInNewWindow" Size="BitSize.Small" />
+                        @T($"Open in {desktop.AppName} Desktop", $"باز کردن در {desktop.AppName} Desktop")
+                    </BitLink>
+                }
+            </li>
+        }
+    </ul>
+</section>

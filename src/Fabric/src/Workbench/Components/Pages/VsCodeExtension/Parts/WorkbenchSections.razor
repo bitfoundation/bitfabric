@@ -1,0 +1,48 @@
+@inherits ExtensionPart
+
+@* What runs from this repository and its worktrees: the app, the agents' tasks, the boards and the Workbenches' pages. *@
+<div class="sections">
+    <ExtensionPane Store="Store" Key="app" Title="@T("Your app", "اپ شما")">
+        @if (IsFailed)
+        {
+            <ReadFailure Store="Store" OnRetry="OnRetry" Message="@T("Couldn't read the running app.", "اپ در حال اجرا خوانده نشد.")" />
+        }
+        else
+        {
+            <AppLinks Store="Store" Links="@(Workspace?.App ?? [])" />
+        }
+    </ExtensionPane>
+
+    <ExtensionPane Store="Store" Key="tasks" Title="@T("Progress", "پیشرفت")" Count="@WaitingCount" CountLabel="@T("Questions waiting for you", "سؤال‌هایی که منتظر شما هستند")">
+        @if (IsFailed)
+        {
+            <ReadFailure Store="Store" OnRetry="OnRetry" />
+        }
+        else if (Workspace is { } workspace)
+        {
+            <TasksList Store="Store" Tasks="workspace.Tasks" Workbenches="workspace.Workbenches" />
+        }
+    </ExtensionPane>
+
+    <ExtensionPane Store="Store" Key="boards" Title="@T("Boards", "تابلوها")" Count="@CountOf(Workspace?.Boards.Length)" CountLabel="@T("Boards", "تابلوها")">
+        @if (IsFailed)
+        {
+            <ReadFailure Store="Store" OnRetry="OnRetry" />
+        }
+        else if (Workspace is { } workspace)
+        {
+            <BoardsList Store="Store" Boards="workspace.Boards" Workbenches="workspace.Workbenches" />
+        }
+    </ExtensionPane>
+
+    <ExtensionPane Store="Store" Key="workbenches" Title="@T("Workbench pages", "صفحه‌های Workbench")" Count="@CountOf(Workspace?.Workbenches.Length)" CountLabel="@T("Running Workbenches", "Workbench های در حال اجرا")">
+        @if (IsFailed)
+        {
+            <ReadFailure Store="Store" OnRetry="OnRetry" />
+        }
+        else if (Workspace is { } workspace)
+        {
+            <WorkbenchList Store="Store" Workbenches="workspace.Workbenches" />
+        }
+    </ExtensionPane>
+</div>

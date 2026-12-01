@@ -1,0 +1,11 @@
+@inherits ExtensionPart
+
+@* The way forward from an empty pane: a line on why it is empty and the prompt that fills it, to copy. *@
+<div class="empty">
+    <span class="empty-text">@Message</span>
+    <div class="line">
+        <q class="line-text app-latin-digits" dir="auto">@Prompt</q>
+        <BitCopyButton Value="@Prompt" Variant="BitVariant.Text" Size="BitSize.Small" CopiedText="@T("Copied", "کپی شد")" />
+    </div>
+</div>
+

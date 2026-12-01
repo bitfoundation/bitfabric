@@ -1,0 +1,42 @@
+@import '../../../../../Client/Bit.Fabric.Client.Core/Styles/abstracts/_bit-css-variables.scss';
+
+// A VS Code view pane: a thin rule above it, a 22px header with its title in small capitals, the chevron first.
+::deep .pane {
+    --bit-Accordion-radius: 0;
+    --bit-Accordion-background: transparent;
+    --bit-Accordion-hover-background: transparent;
+    --bit-Accordion-header-padding: 0.25rem 0.5rem;
+    --bit-Accordion-content-padding: 0.25rem 0.75rem 0.75rem;
+    --bit-Accordion-title-font-size: #{$bit-typography-fs-2xs};
+    --bit-Accordion-title-font-weight: #{$bit-typography-fw-bold};
+    --bit-Accordion-icon-size: 1rem;
+    border-top: $bit-shape-border-width solid $bit-color-border-tertiary;
+}
+
+::deep .pane-header {
+    min-height: 1.75rem;
+}
+
+::deep .pane-title {
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+::deep .pane-actions {
+    gap: 0.25rem;
+    display: flex;
+    align-items: center;
+    padding-inline-end: 0.5rem;
+}
+
+.pane-count {
+    min-width: 1.125rem;
+    font-weight: $bit-typography-fw-semibold;
+    padding: 0 0.375rem;
+    line-height: 1.125rem;
+    text-align: center;
+    font-size: $bit-typography-fs-2xs;
+    color: $bit-color-primary-text;
+    border-radius: $bit-shape-radius-full;
+    background-color: $bit-color-primary;
+}

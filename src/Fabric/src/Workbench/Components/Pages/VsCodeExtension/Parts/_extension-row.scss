@@ -1,0 +1,53 @@
+@import '../../../../../Client/Bit.Fabric.Client.Core/Styles/abstracts/_bit-css-variables.scss';
+
+// A row of a pane, like an item of a VS Code tree: an icon, a label with a line under it, and what sits at its end.
+@mixin extension-row {
+    ::deep .link {
+        --bit-Link-color: #{$bit-color-foreground-primary};
+        --bit-Link-hover-color: #{$bit-color-foreground-primary};
+        --bit-Link-active-color: #{$bit-color-foreground-primary};
+        gap: 0.5rem;
+        display: flex;
+        min-width: 0;
+        align-items: center;
+        text-decoration: none;
+        padding: 0.3125rem 0.5rem;
+        border-radius: $bit-shape-radius-sm;
+
+        &:hover {
+            background-color: $bit-color-background-secondary-hover;
+        }
+
+        &:focus-visible {
+            outline: $bit-shape-focus-ring-width solid $bit-color-primary-focus;
+            outline-offset: -2px;
+        }
+    }
+
+    ::deep .link-icon {
+        --bit-Icon-color: #{$bit-color-foreground-secondary};
+        flex-shrink: 0;
+    }
+
+    .link-text {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .link-label {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        font-size: $bit-typography-fs-sm;
+    }
+
+    .link-purpose {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        font-size: $bit-typography-fs-2xs;
+        color: $bit-color-foreground-secondary;
+    }
+}

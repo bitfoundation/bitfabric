@@ -1,0 +1,24 @@
+@import '../../../../../Client/Bit.Fabric.Client.Core/Styles/abstracts/_bit-css-variables.scss';
+@import 'extension-card';
+
+@include extension-card($bit-color-info);
+
+.highlights {
+    gap: 0.25rem;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    padding-inline-start: 1.125rem;
+    font-size: $bit-typography-fs-xs;
+}
+
+.update-foot {
+    gap: 0.5rem 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+::deep .notes {
+    font-size: $bit-typography-fs-xs;
+}

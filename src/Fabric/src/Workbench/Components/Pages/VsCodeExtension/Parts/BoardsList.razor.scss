@@ -1,0 +1,64 @@
+@import '../../../../../Client/Bit.Fabric.Client.Core/Styles/abstracts/_bit-css-variables.scss';
+@import 'extension-row';
+@import 'extension-group';
+
+@include extension-row;
+@include extension-group;
+
+.list {
+    gap: 0.375rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+::deep .link {
+    align-items: flex-start;
+}
+
+::deep .link-icon {
+    margin-top: 0.125rem;
+}
+
+// A board's title and what it shows wrap rather than end in an ellipsis at the side bar's width.
+.link-label,
+.link-purpose {
+    white-space: normal;
+}
+
+// Its version, what changed in it, when, and on which Workbench, on one line that wraps.
+.meta {
+    gap: 0.125rem 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 0.125rem;
+    align-items: center;
+    font-size: $bit-typography-fs-2xs;
+    color: $bit-color-foreground-secondary;
+}
+
+.version {
+    padding: 0 0.3125rem;
+    color: $bit-color-primary-dark;
+    border-radius: $bit-shape-radius-sm;
+    font-weight: $bit-typography-fw-semibold;
+    background-color: $bit-color-primary-tint;
+}
+
+.where {
+    padding: 0 0.3125rem;
+    border-radius: $bit-shape-radius-sm;
+    font-family: $bit-typography-font-family-mono;
+    border: $bit-shape-border-width solid $bit-color-border-tertiary;
+}
+
+.quiet {
+    margin: 0;
+    font-size: $bit-typography-fs-xs;
+    color: $bit-color-foreground-secondary;
+}

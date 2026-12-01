@@ -1,0 +1,23 @@
+@inherits ExtensionPart
+
+@* Where a new user starts: a newer bit, the AI to pick, what to ask it, and the stars. Each card hides for good with its X. *@
+<div class="sections">
+    @if (Release is { } release && Hidden.Contains(ExtensionSamples.UpdateCard(release.Version)) is false)
+    {
+        <UpdateNotice Store="Store" Release="release" CurrentVersion="@Project.TemplateVersion" />
+    }
+
+    @if (Hidden.Contains(ExtensionSamples.AiToolsCard) is false)
+    {
+        <AiToolsCard Store="Store" Tools="Project.Tools" />
+    }
+
+    <ExtensionPane Store="Store" Key="prompts" Title="@T("Ask your AI", "از AI خود بخواهید")" Count="@PromptCount" CountLabel="@T("Prompts", "prompt ها")">
+        <PromptCards Store="Store" Prompts="Project.Prompts" Hidden="Hidden" />
+    </ExtensionPane>
+
+    @if (ShowStar && Hidden.Contains(ExtensionSamples.StarCard) is false)
+    {
+        <StarCard Store="Store" WasStarred="@WasStarred" HasGitHub="@HasGitHub" />
+    }
+</div>

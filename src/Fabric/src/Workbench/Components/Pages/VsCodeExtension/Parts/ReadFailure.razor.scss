@@ -1,0 +1,19 @@
+@import '../../../../../Client/Bit.Fabric.Client.Core/Styles/abstracts/_bit-css-variables.scss';
+
+.failure {
+    gap: 0.375rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: $bit-typography-fs-xs;
+    color: $bit-color-foreground-secondary;
+}
+
+::deep .failure-icon {
+    --bit-Icon-color: #{$bit-color-warning};
+}
+
+.failure-text {
+    flex: 1;
+    min-width: 8rem;
+}

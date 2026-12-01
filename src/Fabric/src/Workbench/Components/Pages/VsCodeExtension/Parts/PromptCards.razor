@@ -1,0 +1,51 @@
+@inherits ExtensionPart
+
+@* What to ask the AI for, one card per prompt, filtered by what it is for: its words set off as a quote, the skill that answers it, a Copy button of its own and an X that hides it for good. *@
+<div class="prompts">
+    <p class="lead">@T("Copy one into your AI's chat. Each is answered by one of this project's skills.", "یکی را در چت AI خودتان کپی کنید. هر کدام را یکی از skill های همین پروژه جواب می‌دهد.")</p>
+
+    <div class="groups" role="group" aria-label="@T("Show prompts for", "نمایش prompt ها برای")">
+        @foreach (var (group, label) in Groups)
+        {
+            <BitTag Text="@label" Size="BitSize.Small" Variant="@(IsSelected(group) ? BitVariant.Fill : BitVariant.Outline)" HideSelectedIcon
+                    Selected="@IsSelected(group)" OnClick="() => Store.SetPromptGroup(group)" />
+        }
+    </div>
+
+    @if (Visible.Count == 0)
+    {
+        <p class="none">
+            @(Shown.Count == 0
+                ? T("You hid every prompt. Settings brings them back.", "همه‌ی prompt ها را پنهان کرده‌اید. از Settings برشان گردانید.")
+                : T("You hid every prompt of this kind.", "همه‌ی prompt های این دسته را پنهان کرده‌اید."))
+        </p>
+    }
+    else
+    {
+        <ul class="list">
+            @foreach (var prompt in Visible)
+            {
+                <li class="prompt @prompt.Group.ToString().ToLowerInvariant()">
+                    <div class="prompt-head">
+                        <span class="prompt-icon" aria-hidden="true"><BitIcon IconName="@prompt.IconName" /></span>
+                        <h3 class="prompt-title">@T(prompt.Title)</h3>
+                        <BitButton IconOnly Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Cancel" Class="prompt-close"
+                                   Title="@T("Hide for good", "برای همیشه پنهان کن")" AriaLabel="@HideLabel(prompt)"
+                                   OnClick="() => Store.Dismiss(ExtensionSamples.PromptCard(prompt.Key))" />
+                    </div>
+                    <blockquote class="prompt-text app-latin-digits" dir="auto">
+                        <span class="prompt-quote" aria-hidden="true"><BitIcon IconName="@BitIconName.RightDoubleQuote" /></span>
+                        @T(prompt.Text)
+                    </blockquote>
+                    <div class="prompt-foot">
+                        <span class="prompt-skill" title="@T("The skill that answers it", "skill ای که جوابش را می‌دهد")">
+                            <BitIcon IconName="@BitIconName.Code" Size="BitSize.Small" />
+                            <span dir="ltr">@prompt.Skill</span>
+                        </span>
+                        <BitCopyButton Value="@T(prompt.Text)" Text="@T("Copy", "کپی")" CopiedText="@T("Copied", "کپی شد")" Size="BitSize.Small" Variant="BitVariant.Outline" />
+                    </div>
+                </li>
+            }
+        </ul>
+    }
+</div>

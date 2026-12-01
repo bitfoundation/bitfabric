@@ -1,0 +1,127 @@
+@import '../../../../../Client/Bit.Fabric.Client.Core/Styles/abstracts/_bit-css-variables.scss';
+
+// The webview fills the sidebar: VS Code's side bar is a shade off the editor, and its text is small.
+.sidebar {
+    min-height: 100dvh;
+    box-sizing: border-box;
+    padding-bottom: 1.5rem;
+    font-size: $bit-typography-fs-sm;
+    color: $bit-color-foreground-primary;
+    background-color: $bit-color-background-secondary;
+}
+
+.view-body {
+    gap: 0.75rem;
+    display: flex;
+    padding-top: 0.25rem;
+    flex-direction: column;
+}
+
+// VS Code's own title of the view: its name in capitals and its actions, 35px high.
+.view-title {
+    gap: 0.5rem;
+    display: flex;
+    min-height: 2.1875rem;
+    align-items: center;
+    padding: 0 0.5rem 0 1.25rem;
+    justify-content: space-between;
+}
+
+.view-name {
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-size: $bit-typography-fs-2xs;
+    color: $bit-color-foreground-secondary;
+}
+
+.view-actions {
+    display: flex;
+}
+
+.project {
+    gap: 0.625rem;
+    display: flex;
+    padding: 0 0.75rem;
+    align-items: center;
+}
+
+.mark {
+    width: 2rem;
+    height: 2rem;
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    color: $bit-color-primary-text;
+    font-size: $bit-typography-fs-md;
+    border-radius: $bit-shape-radius-md;
+    background-color: $bit-color-primary;
+    font-weight: $bit-typography-fw-bold;
+}
+
+.project-text {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-name {
+    margin: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: $bit-typography-fs-md;
+    font-weight: $bit-typography-fw-semibold;
+}
+
+.project-facts {
+    gap: 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    font-size: $bit-typography-fs-2xs;
+    color: $bit-color-foreground-secondary;
+}
+
+.branch {
+    --bit-Icon-color: #{$bit-color-foreground-secondary};
+    gap: 0.25rem;
+    display: inline-flex;
+    align-items: center;
+}
+
+::deep .tabs {
+    --bit-Pivot-gap: 0;
+}
+
+.tab-settings {
+    padding: 0.75rem;
+}
+
+.panes {
+    margin-top: 0.25rem;
+}
+
+.star {
+    display: flex;
+    flex-direction: column;
+}
+
+// The placeholders rest on the cards' color, as the side bar's own is the shimmer's default.
+.skeleton {
+    --bit-Shimmer-background: #{$bit-color-background-primary};
+    --bit-Shimmer-color: #{$bit-color-background-tertiary};
+    gap: 0.75rem;
+    display: flex;
+    padding: 0 0.75rem;
+    flex-direction: column;
+}
+
+.state {
+    padding: 1.5rem 0.75rem;
+}
+
+.state-actions {
+    gap: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}

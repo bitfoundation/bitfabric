@@ -1,0 +1,88 @@
+@import '../../../../../Client/Bit.Fabric.Client.Core/Styles/abstracts/_bit-css-variables.scss';
+@import 'extension-row';
+@import 'extension-group';
+
+@include extension-row;
+@include extension-group;
+
+.list {
+    gap: 0.375rem;
+    display: flex;
+    flex-direction: column;
+}
+
+::deep .group-description {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: $bit-typography-fs-2xs;
+}
+
+.shared {
+    padding: 0 0.375rem;
+    font-size: $bit-typography-fs-2xs;
+    color: $bit-color-primary-dark;
+    border-radius: $bit-shape-radius-full;
+    background-color: $bit-color-primary-tint;
+    font-weight: $bit-typography-fw-semibold;
+}
+
+.facts {
+    gap: 0.25rem 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0.25rem 0.375rem 0;
+    font-size: $bit-typography-fs-2xs;
+    color: $bit-color-foreground-secondary;
+    font-family: $bit-typography-font-family-mono;
+}
+
+.fact {
+    --bit-Icon-color: #{$bit-color-foreground-secondary};
+    gap: 0.25rem;
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+}
+
+.actions {
+    gap: 0.375rem;
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0.5rem 0.375rem;
+}
+
+.links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+// A page's review status, as the Workbench's review keeps it.
+.status {
+    flex-shrink: 0;
+    padding: 0 0.375rem;
+    font-size: $bit-typography-fs-2xs;
+    border-radius: $bit-shape-radius-full;
+    color: $bit-color-foreground-secondary;
+    border: $bit-shape-border-width solid $bit-color-border-tertiary;
+
+    // The text stays the foreground's, which reads in both themes; the status's color is its fill.
+    &.inreview {
+        border-color: transparent;
+        color: $bit-color-foreground-primary;
+        background-color: color-mix(in srgb, #{$bit-color-warning} 24%, transparent);
+    }
+
+    &.approved {
+        border-color: transparent;
+        color: $bit-color-foreground-primary;
+        background-color: color-mix(in srgb, #{$bit-color-success} 24%, transparent);
+    }
+}
+
+.quiet {
+    margin: 0;
+    font-size: $bit-typography-fs-xs;
+    color: $bit-color-foreground-secondary;
+}
