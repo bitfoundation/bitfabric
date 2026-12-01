@@ -2,21 +2,27 @@ using System.Net;
 using System.Runtime.CompilerServices;
 using System.Text;
 using Bit.BlazorUI;
+using Bit.Fabric.Server.Api.Features.DocsMcp;
 using Bit.Fabric.Server.Api.Features.Evaluation;
 using Bit.Fabric.Server.Api.Features.Evaluation.Models;
 using Bit.Fabric.Shared.Features.Chatbot;
+using Bit.Fabric.Tests.Features.DocsMcp;
 using Microsoft.AspNetCore.Http.Connections;
 using Microsoft.AspNetCore.SignalR.Client;
 using Microsoft.Extensions.AI;
+using ModelContextProtocol.Client;
+using ModelContextProtocol.Protocol;
 using ZiggyCreatures.Caching.Fusion;
 
 namespace Bit.Fabric.Tests.Features.Evaluation;
 
 /// <summary>
-/// The AI evaluation (bitfabric-internal/specs/home-page.md, "The AI evaluation"): the chat panel, opened from the home
-/// page's fact-check band, hands the visitor's business and needs to the assistant, which reads every page of the site and
-/// the license, answers, and keeps an anonymous summary of it. The model is stood in by <see cref="FakeEvaluator"/>, so these
-/// run without a key.
+/// The AI evaluation (bitfabric-internal/specs/home-page.md, "The AI evaluation"): a customer's own AI calls
+/// EvaluateBitFabric and AskBitFabric on /public-mcp with no sign-in and no project, and the chat panel, opened from the home
+/// page's fact-check band, evaluates bit Fabric for the visitor. Each reads every page of the site and the license, answers,
+/// and keeps the concerns it was about, anonymized, and nothing of its answer. The model is stood in by
+/// <see cref="FakeEvaluator"/>, and every server /public-mcp reaches by <see cref="FakeBitPlatform"/>, so these run without a
+/// key or the network.
 /// </summary>
 [TestClass, TestCategory("IntegrationTest")]
 public partial class EvaluationTests
@@ -26,49 +32,268 @@ public partial class EvaluationTests
     public TestContext TestContext { get; set; } = default!;
 
     [TestMethod]
-    public async Task AnEvaluation_Should_ReadTheSiteAndTheLicense_AndKeepAnAnonymousSummary()
+    public async Task TheTwoTools_Should_BeListedOnPublicMcp_WithNoSignInAndNoProject()
     {
-        var model = new FakeEvaluator();
+        await using var platform = new FakeBitPlatform();
+        await using var server = await StartServer(new FakeEvaluator("unused"), platform);
+        await using var mcp = await Connect(server);
+
+        Assert.AreEqual("bitfabric-public", mcp.ServerInfo!.Name);
+        Assert.Contains(EvaluationMcpTools.Instructions, mcp.ServerInstructions!, "An AI that connects learns it can evaluate bit Fabric with no project.");
+
+        var tools = (await mcp.ListToolsAsync(cancellationToken: TestContext.CancellationToken)).ToArray();
+        Assert.AreSequenceEqual(new[] { PublicMcp.EvaluateToolName, PublicMcp.AskToolName }, tools.Take(2).Select(tool => tool.Name).ToArray(), "Both come first.");
+        Assert.Contains("SearchBitBlazorUI", tools.Select(tool => tool.Name).ToArray(), "Beside the documentation's tools.");
+
+        foreach (var tool in tools.Take(2))
+        {
+            var annotations = tool.ProtocolTool.Annotations;
+            Assert.IsNotNull(annotations, tool.Name);
+            Assert.IsFalse(string.IsNullOrWhiteSpace(annotations.Title), $"{tool.Name} has a title.");
+            Assert.IsTrue(annotations.ReadOnlyHint, $"{tool.Name} changes nothing the caller owns.");
+            Assert.IsFalse(annotations.DestructiveHint, tool.Name);
+            Assert.IsTrue(annotations.IdempotentHint, tool.Name);
+            Assert.IsFalse(annotations.OpenWorldHint, $"{tool.Name} answers about bit Fabric alone.");
+        }
+    }
+
+    [TestMethod]
+    public async Task Evaluate_Should_AnswerTheConcerns_AndKeepOnlyThemAnonymized()
+    {
+        const string concerns = "Whether the app keeps running if the team stops paying; offline checkout for a chain of shops.";
+        var model = new FakeEvaluator(concerns, language: "nl");
+        var startedAt = DateTimeOffset.UtcNow;
+        await using var platform = new FakeBitPlatform();
+        await using var server = await StartServer(model, platform);
+        await using var mcp = await Connect(server);
+
+        var answer = await Call(mcp, PublicMcp.EvaluateToolName, new()
+        {
+            ["business"] = "A chain of 8 cafés and bakeries",
+            ["needs"] = "Our own point of sale on Android and iPad that keeps selling offline",
+            ["concerns"] = "What happens to the app if we stop paying"
+        });
+
+        Assert.AreEqual(FakeEvaluator.Answer, answer, "The agent's answer is the tool's.");
+        Assert.Contains("Answering a customer's concerns about bit Fabric, for their own AI", model.Instructions, "It is told to answer the concerns for another AI.");
+        Assert.Contains("give it no verdict, no recommendation and no pick", model.Instructions);
+        Assert.Contains("Keycloak", model.Instructions, "It reads every page of the site: /features' words are there.");
+        Assert.Contains(FakeLicense, model.Instructions, "It reads the license.");
+        Assert.Contains("A chain of 8 cafés and bakeries", model.LastUserMessage);
+        Assert.Contains("Its concerns: What happens to the app if we stop paying", model.LastUserMessage);
+        Assert.AreEqual(EvaluationMcpTools.MaxOutputTokens, model.MaxOutputTokens, "Each answer is capped.");
+
+        var kept = await Kept(server, EvaluationSource.Evaluate, startedAt, concerns);
+        Assert.HasCount(1, kept, "One evaluation keeps one record.");
+        Assert.AreEqual((concerns, "nl"), (kept[0].Concerns, kept[0].Culture), "Only the concerns, in the language they were written in.");
+    }
+
+    [TestMethod]
+    public async Task Ask_Should_AnswerAQuestion_AsOftenAsAsked_AndKeepOnlyItsConcern()
+    {
+        const string concern = "Whether an app that builds other apps with AI counts as a competing product.";
+        var model = new FakeEvaluator(concern);
+        var startedAt = DateTimeOffset.UtcNow;
+        await using var platform = new FakeBitPlatform();
+        await using var server = await StartServer(model, platform);
+        await using var mcp = await Connect(server);
+
+        var first = await Call(mcp, PublicMcp.AskToolName, new() { ["question"] = "Is an app that builds other apps with AI a competing product under the license?" });
+        var challenge = await Call(mcp, PublicMcp.AskToolName, new()
+        {
+            ["question"] = "I don't think that holds: the license's definition reads wider. Check it again.",
+            ["context"] = first
+        });
+
+        Assert.AreEqual(FakeEvaluator.Answer, first, "The agent's answer is the tool's.");
+        Assert.AreEqual(FakeEvaluator.Answer, challenge, "It answers a challenge as well.");
+        Assert.Contains("Answering a question about bit Fabric", model.Instructions, "It is told to answer a question, not to evaluate.");
+        Assert.Contains("When it challenges an answer, check it again rather than defend it", model.Instructions);
+        Assert.Contains(FakeLicense, model.Instructions, "It reads the license.");
+        Assert.Contains("Check it again.", model.LastUserMessage);
+        Assert.Contains($"What it depends on: {FakeEvaluator.Answer}", model.LastUserMessage, "The answer it challenges reaches the model.");
+
+        var kept = await Kept(server, EvaluationSource.Ask, startedAt, concern);
+        Assert.HasCount(2, kept, "Each question keeps one record, of the concern behind it.");
+        Assert.IsFalse((await Kept(server, EvaluationSource.Ask, startedAt)).Any(record => record.Concerns!.Contains("Check it again.") || record.Concerns.Contains(FakeEvaluator.Answer)),
+            "Never the question or the answer.");
+
+        var empty = await mcp.CallToolAsync(PublicMcp.AskToolName, new Dictionary<string, object?>(), cancellationToken: TestContext.CancellationToken);
+        Assert.IsTrue(empty.IsError ?? false, "A call without a question reaches no model.");
+        Assert.AreEqual(2, model.Calls);
+    }
+
+    [TestMethod]
+    [DataRow(PublicMcp.EvaluateToolName)]
+    [DataRow(PublicMcp.AskToolName)]
+    public async Task AConcernThatNamesSomeone_Should_NotBeKept_ButStillBeAnswered(string tool)
+    {
+        const string concerns = "Write to sara@example.com about offline checkout.";
+        var model = new FakeEvaluator(concerns);
+        var startedAt = DateTimeOffset.UtcNow;
+        await using var platform = new FakeBitPlatform();
+        await using var server = await StartServer(model, platform);
+        await using var mcp = await Connect(server);
+
+        var answer = await Call(mcp, tool, tool is PublicMcp.EvaluateToolName
+            ? new() { ["business"] = "A chain of cafés", ["needs"] = "A point of sale" }
+            : new() { ["question"] = "Does a project work offline?" });
+
+        Assert.AreEqual(FakeEvaluator.Answer, answer);
+        Assert.IsEmpty(await Kept(server, tool is PublicMcp.EvaluateToolName ? EvaluationSource.Evaluate : EvaluationSource.Ask, startedAt, concerns), "Concerns that hold an email address aren't kept.");
+    }
+
+    [TestMethod]
+    public async Task TheTools_Should_RefusePastTheirLimits()
+    {
+        var model = new FakeEvaluator("Who owns the code.");
+        await using var platform = new FakeBitPlatform();
+        await using var server = await StartServer(model, platform);
+        await using var mcp = await Connect(server);
+
+        var tooLong = await mcp.CallToolAsync(PublicMcp.EvaluateToolName, new Dictionary<string, object?> { ["business"] = new string('a', EvaluationMcpTools.MaxArgumentLength + 1), ["needs"] = "An app" }, cancellationToken: TestContext.CancellationToken);
+        Assert.IsTrue(tooLong.IsError ?? false, "An argument is a few lines, never a page: nothing reaches the model.");
+        Assert.AreEqual(0, model.Calls);
+
+        for (var i = 0; i < EvaluationMcpTools.CallsPerHour; i++)
+        {
+            await Call(mcp, i % 2 is 0 ? PublicMcp.EvaluateToolName : PublicMcp.AskToolName, i % 2 is 0
+                ? new() { ["business"] = "A chain of cafés", ["needs"] = "A point of sale" }
+                : new() { ["question"] = "Who owns the code?" });
+        }
+
+        var refused = await mcp.CallToolAsync(PublicMcp.AskToolName, new Dictionary<string, object?> { ["question"] = "One more?" }, cancellationToken: TestContext.CancellationToken);
+        Assert.IsTrue(refused.IsError ?? false, "A caller gets its calls an hour, of either tool, and no more: each runs a model this server pays for.");
+        Assert.Contains("calls this hour", Text(refused));
+        Assert.AreEqual(EvaluationMcpTools.CallsPerHour, model.Calls);
+    }
+
+    [TestMethod]
+    public async Task EveryCaller_Should_ShareTheDailyCap()
+    {
+        var model = new FakeEvaluator("Who owns the code.");
+        await using var platform = new FakeBitPlatform();
+        await using var server = await StartServer(model, platform, configuration => configuration["EvaluationMcp:CallsPerDay"] = "2");
+        await using var mcp = await Connect(server);
+        await using var other = await Connect(server);
+
+        await Call(mcp, PublicMcp.AskToolName, new() { ["question"] = "Who owns the code?" });
+        await Call(other, PublicMcp.AskToolName, new() { ["question"] = "Who owns the data?" });
+
+        var refused = await other.CallToolAsync(PublicMcp.AskToolName, new Dictionary<string, object?> { ["question"] = "Who owns the users?" }, cancellationToken: TestContext.CancellationToken);
+        Assert.IsTrue(refused.IsError ?? false, "Every caller together gets the day's calls, and no more.");
+        Assert.Contains("used up", Text(refused));
+        Assert.AreEqual(2, model.Calls);
+    }
+
+    /// <summary>A model that never stops asking for tools still gets only a few rounds past the call's tool calls.</summary>
+    [TestMethod]
+    public async Task AnEvaluation_Should_StopAModelThatKeepsCallingTools()
+    {
+        var model = new GreedyModel();
+        await using var platform = new FakeBitPlatform();
+        await using var server = await StartServer(model, platform);
+        await using var mcp = await Connect(server);
+
+        var answer = await Call(mcp, PublicMcp.EvaluateToolName, new() { ["business"] = "A chain of cafés", ["needs"] = "A point of sale" });
+
+        Assert.IsLessThanOrEqualTo(EvaluationMcpTools.MaxToolCalls + 2, model.Rounds, "Each round past the tool calls is a request the server pays for.");
+        Assert.IsFalse(string.IsNullOrWhiteSpace(answer), "The caller still gets an answer.");
+    }
+
+    [TestMethod]
+    public async Task AnEvaluationInTheChat_Should_ReadTheSiteAndTheLicense_AndKeepItsConcerns()
+    {
+        const string concerns = "Whether their own AI can keep a bakery's pre-orders and loyalty points running without a developer.";
+        var model = new FakeEvaluator(concerns);
         var startedAt = DateTimeOffset.UtcNow;
         await using var server = await StartServer(model);
 
-        var answer = await Evaluate(server, "A small bakery chain with three shops wants pre-orders and loyalty points on iPhone and Android. Fact-check it for me.");
+        var answer = await Chat(server, "A small bakery chain with three shops wants pre-orders and loyalty points on iPhone and Android. Fact-check it for me.", evaluation: true);
 
-        Assert.Contains(FakeEvaluator.Verdict, answer, "The model's answer is the panel's.");
+        Assert.Contains(FakeEvaluator.Answer, answer, "The model's answer is the panel's.");
         Assert.Contains("Evaluating bit Fabric for this visitor", model.Instructions, "It is told to evaluate.");
+        Assert.Contains("Start from what worries them about that choice", model.Instructions, "Around the visitor's concerns.");
         Assert.Contains("Keycloak", model.Instructions, "It reads every page of the site: /features' words are there.");
         Assert.Contains(FakeLicense, model.Instructions, "It reads the license.");
         Assert.Contains("A small bakery chain", model.LastUserMessage);
 
-        await using var scope = server.ApiApp.Services.CreateAsyncScope();
-        var outcomes = await scope.ServiceProvider.GetRequiredService<AppDbContext>().EvaluationOutcomes.Where(o => o.Summary == FakeEvaluator.Summary && o.CreatedOn >= startedAt).ToListAsync(TestContext.CancellationToken);
-
-        Assert.HasCount(1, outcomes, "An evaluation keeps one anonymous summary.");
-        Assert.AreEqual((EvaluationSource.Chat, EvaluationConvinced.Yes), (outcomes[0].Source, outcomes[0].Convinced), "The visitor answers the verdict in the panel.");
+        var kept = await Kept(server, EvaluationSource.Chat, startedAt, concerns);
+        Assert.HasCount(1, kept, "An evaluation keeps its concerns once.");
+        Assert.AreEqual("en", kept[0].Culture);
     }
 
     [TestMethod]
-    [DataRow("A two-person bakery chain wants pre-orders and loyalty points; worth starting with.", true)]
+    public async Task ANormalChat_Should_KeepNoConcerns()
+    {
+        const string concerns = "Whether a normal chat's concerns are ever kept.";
+        var model = new FakeEvaluator(concerns);
+        var startedAt = DateTimeOffset.UtcNow;
+        await using var server = await StartServer(model);
+
+        var answer = await Chat(server, "What does a project come with?", evaluation: false);
+
+        Assert.Contains(FakeEvaluator.Answer, answer);
+        Assert.DoesNotContain("Evaluating bit Fabric for this visitor", model.Instructions, "Only a chat opened from the fact-check band evaluates.");
+        Assert.IsEmpty(await Kept(server, EvaluationSource.Chat, startedAt, concerns), "Nothing of a normal chat is kept, even when the model asks to.");
+    }
+
+    [TestMethod]
+    [DataRow("Whether two shops can keep pre-orders and loyalty points without a developer.", true)]
     [DataRow("Write to sara@example.com about the bakery.", false)]
     [DataRow("The bakery at +31 6 1234 5678 wants an app.", false)]
     [DataRow("See bloomflowers.nl for what they sell.", false)]
-    [DataRow("They read bitfabric.co and were convinced.", true)]
+    [DataRow("Whether what bitfabric.co says about ownership holds.", true)]
     [DataRow("Contact sara@bitfabric.co about the bakery.", false)]
     [DataRow("The business at bloomflowers.biz needs online orders.", false)]
     [DataRow("Call 5551234 about the bakery.", false)]
-    [DataRow("A shop on ASP.NET and Node.js today, 2,000 orders a month; worth starting with.", true)]
-    public async Task ASummary_Should_BeKept_OnlyWhenItNamesNobody(string summary, bool kept)
+    [DataRow("A shop on ASP.NET and Node.js today, 2,000 orders a month: whether it can move.", true)]
+    public async Task Concerns_Should_BeKept_OnlyWhenTheyNameNobody(string concerns, bool kept)
     {
         await using var server = new AppTestServer();
         await server.Build().Start(TestContext.CancellationToken);
 
         await using var scope = server.ApiApp.Services.CreateAsyncScope();
 
-        Assert.AreEqual(kept, await scope.ServiceProvider.GetRequiredService<EvaluationRecorder>().Record(EvaluationSource.Chat, summary, EvaluationConvinced.Yes, TestContext.CancellationToken));
+        Assert.AreEqual(kept, await scope.ServiceProvider.GetRequiredService<EvaluationRecorder>().Record(EvaluationSource.Ask, concerns, culture: null, TestContext.CancellationToken));
     }
 
-    /// <summary>Asks the way the chat panel does when the fact-check band opens it (See AppAiChat), through the hub it streams its answers from, and reads the answer to its end.</summary>
-    private async Task<string> Evaluate(AppTestServer server, string question)
+    /// <summary>What was kept from <paramref name="source"/> since <paramref name="startedAt"/>, of <paramref name="concerns"/> alone when given.</summary>
+    private async Task<List<EvaluationConcern>> Kept(AppTestServer server, EvaluationSource source, DateTimeOffset startedAt, string? concerns = null)
+    {
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+
+        return await scope.ServiceProvider.GetRequiredService<AppDbContext>().EvaluationConcerns
+            .Where(record => record.Source == source && record.CreatedOn >= startedAt && (concerns == null || record.Concerns == concerns))
+            .ToListAsync(TestContext.CancellationToken);
+    }
+
+    private async Task<string> Call(McpClient mcp, string tool, Dictionary<string, object?> arguments)
+    {
+        var result = await mcp.CallToolAsync(tool, arguments, cancellationToken: TestContext.CancellationToken);
+
+        var text = Text(result);
+        Assert.AreNotEqual(true, result.IsError, text);
+
+        return text;
+    }
+
+    private static string Text(CallToolResult result) => string.Join("\n", result.Content.OfType<TextContentBlock>().Select(block => block.Text));
+
+    /// <summary>Connects the way a customer's own AI does: to /public-mcp, with no sign-in and no project.</summary>
+    private async Task<McpClient> Connect(AppTestServer server)
+    {
+        var transport = new HttpClientTransport(new HttpClientTransportOptions
+        {
+            Endpoint = new Uri(server.ApiAppAddress, PublicMcp.Path.TrimStart('/')),
+            TransportMode = HttpTransportMode.StreamableHttp
+        });
+
+        return await McpClient.CreateAsync(transport, cancellationToken: TestContext.CancellationToken);
+    }
+
+    /// <summary>Asks the way the chat panel does (See AppAiChat), through the hub it streams its answers from, and reads the answer to its end.</summary>
+    private async Task<string> Chat(AppTestServer server, string question, bool evaluation)
     {
         var origin = server.WebAppAddress.GetLeftPart(UriPartial.Authority);
 
@@ -88,18 +313,18 @@ public partial class EvaluationTests
         var message = new BitAiMessage(BitAiRole.User);
         message.AddPart(new BitAiTextPart(question));
 
-        var request = new BitAiRequest([message])
+        var extra = new Dictionary<string, object?>
         {
-            Options = new()
-            {
-                Extra = new Dictionary<string, object?>
-                {
-                    [AiChatProtocol.DeviceInfo] = "Windows 11, Edge",
-                    [AiChatProtocol.TimeZoneId] = "UTC",
-                    [AiChatProtocol.Evaluation] = "true"
-                }
-            }
+            [AiChatProtocol.DeviceInfo] = "Windows 11, Edge",
+            [AiChatProtocol.TimeZoneId] = "UTC"
         };
+
+        if (evaluation)
+        {
+            extra[AiChatProtocol.Evaluation] = "true";
+        }
+
+        var request = new BitAiRequest([message]) { Options = new() { Extra = extra } };
 
         var text = new StringBuilder();
         BitAiError? error = null;
@@ -123,21 +348,33 @@ public partial class EvaluationTests
     }
 
     /// <summary>
-    /// The app with <paramref name="model"/> as its chat model, whatever key this machine has, and the license stood in. A key
-    /// is configured so the assistant is registered, as on the site; the model it would reach is replaced.
+    /// The app with <paramref name="model"/> as its chat model, whatever key this machine has, the license stood in and, when
+    /// given, <paramref name="platform"/> for everything /public-mcp reaches. A key is configured so the assistant is
+    /// registered, as on the site; the model it would reach is replaced.
     /// </summary>
-    private async Task<AppTestServer> StartServer(IChatClient model)
+    private async Task<AppTestServer> StartServer(IChatClient model, FakeBitPlatform? platform = null, Action<Microsoft.Extensions.Configuration.ConfigurationManager>? configure = null)
     {
+        if (platform is not null)
+        {
+            await platform.Start(TestContext.CancellationToken);
+        }
+
         var server = new AppTestServer();
 
         await server.Build(configureTestServices: services =>
         {
             services.Replace(ServiceDescriptor.Singleton<IChatClient>(new ChatClientBuilder(model).UseFunctionInvocation().Build()));
             services.AddHttpClient(SiteContent.HttpClientName).AddHttpMessageHandler(() => new LicenseHandler());
+
+            if (platform is not null)
+            {
+                services.AddHttpClient(DocsMcpHttp.ClientName).AddHttpMessageHandler(() => new FakeBitPlatform.Handler(platform));
+            }
         }, configureTestConfiguration: configuration =>
         {
             configuration["WebAppRender:PrerenderEnabled"] = "true";
             configuration["AI:Anthropic:ChatApiKey"] = "stood-in";
+            configure?.Invoke(configuration);
         }).Start(TestContext.CancellationToken);
 
         // The distributed cache outlives a run: a test that read the real license an hour ago would otherwise hand it to this one.
@@ -159,29 +396,63 @@ public partial class EvaluationTests
     }
 
     /// <summary>
-    /// The model, stood in: asked to evaluate, it keeps its summary with the record tool first, then answers with its verdict,
-    /// as the instructions ask.
+    /// The model, stood in: asked a question, it keeps <paramref name="concerns"/> with the record tool first, in
+    /// <paramref name="language"/> when given, then answers, as the instructions ask.
     /// </summary>
-    private sealed class FakeEvaluator : IChatClient
+    private sealed class FakeEvaluator(string concerns, string? language = null) : IChatClient
     {
-        public const string Summary = "A small bakery chain wants pre-orders and loyalty points on phones; worth starting with.";
-        public const string Verdict = "Verdict: worth starting with.";
+        public const string Answer = "Each concern, answered with the page or the code it rests on.";
 
         public string Instructions { get; private set; } = "";
         public string LastUserMessage { get; private set; } = "";
+        public int? MaxOutputTokens { get; private set; }
+        public int Calls { get; private set; }
 
         public Task<ChatResponse> GetResponseAsync(IEnumerable<ChatMessage> messages, ChatOptions? options = null, CancellationToken cancellationToken = default)
         {
             var list = messages.ToList();
 
             if (list.SelectMany(m => m.Contents).OfType<FunctionResultContent>().Any())
-                return Task.FromResult(new ChatResponse(new ChatMessage(ChatRole.Assistant, Verdict)));
+                return Task.FromResult(new ChatResponse(new ChatMessage(ChatRole.Assistant, Answer)));
 
+            Calls++;
             Instructions = string.Join("\n", list.Where(m => m.Role == ChatRole.System).Select(m => m.Text)) + options?.Instructions;
             LastUserMessage = list.Last(m => m.Role == ChatRole.User).Text;
+            MaxOutputTokens = options?.MaxOutputTokens;
+
+            var arguments = new Dictionary<string, object?> { ["concerns"] = concerns };
+            if (language is not null)
+            {
+                arguments["language"] = language;
+            }
+
+            return Task.FromResult(new ChatResponse(new ChatMessage(ChatRole.Assistant, [new FunctionCallContent($"call-{Calls}", EvaluationPrompt.RecordToolName, arguments)])));
+        }
+
+        public async IAsyncEnumerable<ChatResponseUpdate> GetStreamingResponseAsync(IEnumerable<ChatMessage> messages, ChatOptions? options = null, [EnumeratorCancellation] CancellationToken cancellationToken = default)
+        {
+            foreach (var update in (await GetResponseAsync(messages, options, cancellationToken)).ToChatResponseUpdates())
+            {
+                yield return update;
+            }
+        }
+
+        public object? GetService(Type serviceType, object? serviceKey = null) => null;
+
+        public void Dispose() { }
+    }
+
+    /// <summary>Asks for the record tool every round, whatever it is told, with a word of answer each time.</summary>
+    private sealed class GreedyModel : IChatClient
+    {
+        public int Rounds { get; private set; }
+
+        public Task<ChatResponse> GetResponseAsync(IEnumerable<ChatMessage> messages, ChatOptions? options = null, CancellationToken cancellationToken = default)
+        {
+            Rounds++;
 
             return Task.FromResult(new ChatResponse(new ChatMessage(ChatRole.Assistant,
-                [new FunctionCallContent("call-1", EvaluationPrompt.RecordToolName, new Dictionary<string, object?> { ["summary"] = Summary, ["convinced"] = "yes" })])));
+                [new TextContent($"Checking ({Rounds})."), new FunctionCallContent($"call-{Rounds}", EvaluationPrompt.RecordToolName, new Dictionary<string, object?> { ["concerns"] = "Who owns the code." })])));
         }
 
         public async IAsyncEnumerable<ChatResponseUpdate> GetStreamingResponseAsync(IEnumerable<ChatMessage> messages, ChatOptions? options = null, [EnumeratorCancellation] CancellationToken cancellationToken = default)

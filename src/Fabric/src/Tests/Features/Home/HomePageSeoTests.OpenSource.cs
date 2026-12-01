@@ -36,7 +36,7 @@ public partial class HomePageSeoTests
         Assert.Contains($"**{AppStrings.AppHomeQuestionOpenSource}**", markdown, "An AI reading the home page finds it.");
 
         // Quietly: what an evaluation is told and the home page's prompt say nothing of MIT
-        foreach (var (prompt, name) in new[] { (EvaluationPrompt.Instructions, "The evaluation's instructions"), (EvaluationPrompt.ChatRecording, "The chat's recording line") })
+        foreach (var (prompt, name) in new[] { (EvaluationPrompt.ChatInstructions, "The chat's evaluation"), (EvaluationPrompt.EvaluateInstructions, "EvaluateBitFabric's instructions"), (EvaluationPrompt.AskInstructions, "AskBitFabric's instructions") })
         {
             Assert.DoesNotContain("MIT", prompt, $"{name} say nothing of MIT.");
         }
