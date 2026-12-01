@@ -491,7 +491,7 @@ jobs:
       with:
         project-id: ${{ env.DEMO_PROJECT_ID }}
         license: ${{ secrets.DEMO_TODO_LICENSE }}
-        arguments: TodoSample --framework net10.0 --database PostgreSQL --sample --sentry --apiServerUrl ${{ env.SERVER_API_ADDRESS }} --webAppUrl ${{ env.SERVER_WEB_ADDRESS }} --filesStorage S3 --captcha reCaptcha --signalR --ads --multitenant false --template-package "$BIT_TEMPLATE_PACKAGE" --yes --platforms windows --no-build --no-format --no-migration --no-trust
+        arguments: TodoSample --framework net10.0 --database PostgreSQL --sample --sentry --appInsights --apiServerUrl ${{ env.SERVER_API_ADDRESS }} --webAppUrl ${{ env.SERVER_WEB_ADDRESS }} --filesStorage S3 --captcha reCaptcha --signalR --ads --multitenant false --template-package "$BIT_TEMPLATE_PACKAGE" --yes --platforms windows --no-build --no-format --no-migration --no-trust
   
     - name: Translate .resx files
       run: |
@@ -505,6 +505,7 @@ jobs:
       env:
         StatusPageSummaryUrl: ${{ env.STATUS_PAGE_SUMMARY_URL }}
         Sentry.Dsn: ${{ secrets.TODO_SENTRY_DSN }}
+        ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
         WebAppUrl: ${{ env.SERVER_WEB_ADDRESS }}
         ServerAddress: ${{ env.SERVER_API_ADDRESS }}
         WindowsUpdate.FilesUrl: https://windows-todo.bitfabric.co
@@ -595,7 +596,7 @@ jobs:
       with:
         project-id: ${{ env.DEMO_PROJECT_ID }}
         license: ${{ secrets.DEMO_TODO_LICENSE }}
-        arguments: TodoSample --framework net10.0 --database PostgreSQL --sample --sentry --apiServerUrl ${{ env.SERVER_API_ADDRESS }} --webAppUrl ${{ env.SERVER_WEB_ADDRESS }} --filesStorage S3 --notification --captcha reCaptcha --signalR --ads --multitenant false --template-package "$BIT_TEMPLATE_PACKAGE" --yes --platforms android --no-build --no-format --no-migration --no-trust
+        arguments: TodoSample --framework net10.0 --database PostgreSQL --sample --sentry --appInsights --apiServerUrl ${{ env.SERVER_API_ADDRESS }} --webAppUrl ${{ env.SERVER_WEB_ADDRESS }} --filesStorage S3 --notification --captcha reCaptcha --signalR --ads --multitenant false --template-package "$BIT_TEMPLATE_PACKAGE" --yes --platforms android --no-build --no-format --no-migration --no-trust
   
     - name: Extract Android signing key from env
       uses: timheuer/base64-to-file@dfa5a5dd38803cb4f5c3a081eeb28e8362d43e9c # v2.0.0
@@ -623,6 +624,7 @@ jobs:
       env:
         StatusPageSummaryUrl: ${{ env.STATUS_PAGE_SUMMARY_URL }}
         Sentry.Dsn: ${{ secrets.TODO_SENTRY_DSN }}
+        ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
         WebAppUrl: ${{ env.SERVER_WEB_ADDRESS }}
         ServerAddress: ${{ env.SERVER_API_ADDRESS }}
         GoogleRecaptchaSiteKey: ${{ secrets.GOOGLE_RECAPTCHA_SITE_KEY }}
@@ -719,7 +721,7 @@ jobs:
       with:
         project-id: ${{ env.DEMO_PROJECT_ID }}
         license: ${{ secrets.DEMO_TODO_LICENSE }}
-        arguments: TodoSample --framework net10.0 --database PostgreSQL --sample --sentry --apiServerUrl ${{ env.SERVER_API_ADDRESS }} --webAppUrl ${{ env.SERVER_WEB_ADDRESS }} --filesStorage S3 --notification --captcha reCaptcha --signalR --ads --multitenant false --template-package "$BIT_TEMPLATE_PACKAGE" --yes --platforms ios --no-build --no-format --no-migration --no-trust
+        arguments: TodoSample --framework net10.0 --database PostgreSQL --sample --sentry --appInsights --apiServerUrl ${{ env.SERVER_API_ADDRESS }} --webAppUrl ${{ env.SERVER_WEB_ADDRESS }} --filesStorage S3 --notification --captcha reCaptcha --signalR --ads --multitenant false --template-package "$BIT_TEMPLATE_PACKAGE" --yes --platforms ios --no-build --no-format --no-migration --no-trust
       
     - name: Translate .resx files
       run: |
@@ -733,6 +735,7 @@ jobs:
       env:
         StatusPageSummaryUrl: ${{ env.STATUS_PAGE_SUMMARY_URL }}
         Sentry.Dsn: ${{ secrets.TODO_SENTRY_DSN }}
+        ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
         WebAppUrl: ${{ env.SERVER_WEB_ADDRESS }}
         ServerAddress: ${{ env.SERVER_API_ADDRESS }}
         GoogleRecaptchaSiteKey: ${{ secrets.GOOGLE_RECAPTCHA_SITE_KEY }}

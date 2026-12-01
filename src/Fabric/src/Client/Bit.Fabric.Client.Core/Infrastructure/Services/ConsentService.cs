@@ -31,6 +31,8 @@ public partial class ConsentService
     /// </summary>
     public static readonly ConsentCategory[] AskableCategories =
     [
+        // Not Analytics, which the template's appInsights option asks about: bit Fabric sends Application Insights only
+        // what TelemetryWithoutAnalytics grants without asking, so its pages show no consent banner.
     ];
 
     /// <summary>Nothing is granted until it is asked for and answered: consent cannot be a default.</summary>
