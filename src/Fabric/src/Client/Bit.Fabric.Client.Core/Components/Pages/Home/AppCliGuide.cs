@@ -57,9 +57,9 @@ public static class AppCliGuide
     public const string TelemetryOffLine = "bit telemetry off";
 
     /// <summary>The installer the one line runs, without a project to create: it installs the SDK and bit CLI for the user.</summary>
-    public static string WindowsInstallLine => $"powershell -c \"irm {NewProjectAnswers.InstallerHost}/install.ps1 | iex\"";
+    public static string WindowsInstallLine => $"powershell -c \"irm {NewProjectAnswers.InstallerHost}/install.ps1 -TimeoutSec {NewProjectAnswers.InstallerTimeoutSeconds} | iex\"";
 
-    public static string UnixInstallLine => $"curl -fsSL {NewProjectAnswers.InstallerHost}/install.sh | bash";
+    public static string UnixInstallLine => $"curl -fsSL --max-time {NewProjectAnswers.InstallerTimeoutSeconds} {NewProjectAnswers.InstallerHost}/install.sh | bash";
 
     /// <summary>The hero's conversation: the visitor asks in their own words, and their AI runs bit CLI.</summary>
     public static AppCliTurn[] Conversation(IStringLocalizer<AppStrings> l) =>

@@ -2,7 +2,7 @@
 # bit Fabric's installer for macOS and Linux, served at https://bitfabric.co/install.sh.
 #
 # The line on bitfabric.co runs it with your answers, which it hands over to bit:
-#     curl -fsSL https://bitfabric.co/install.sh | bash -s -- new MyProduct ...
+#     curl -fsSL --max-time 30 https://bitfabric.co/install.sh | bash -s -- new MyProduct ...
 #
 # What it does, for your user only and without sudo:
 #   1. Installs Microsoft's .NET SDK {{SdkChannel}}, the free developer tools your app is built with, unless it is there already.

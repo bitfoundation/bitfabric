@@ -176,19 +176,19 @@ public class ProjectBitTests
         var copies = Official(host).CopiesDirectory;
         WriteBitJson(host.Root, "1.7.0", null);
         Offers(host, "1.6.2", "1.7.0", "1.8.0", "1.9.0-pre-01");
-        var copy = InstallsCopy(host, "1.8.0", executable);
+        var copy = InstallsCopy(host, "1.9.0-pre-01", executable);
         RunsCopy(host, 7);
 
         Assert.AreEqual(7, await host.RunAsync("migration", "add", "AddRating", "--offline"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "This project needs bit 1.7.0 or newer, so bit 1.8.0 runs this, and your installed bit updates to it when the run ends.");
+        StringAssert.Contains(host.FlatOutput, "This project needs bit 1.7.0 or newer, so bit 1.9.0-pre-01 runs this, and your installed bit updates to it when the run ends.");
 
         var search = host.Runner.Calls[0];
         CollectionAssert.AreEqual(new[] { "package", "search", "Bit.Cli", "--exact-match", "--format", "json", "--prerelease" }, search.Arguments.ToArray());
         Assert.AreEqual(copies, search.WorkingDirectory, "The project's global.json and NuGet.config have no say in which bit runs.");
 
         var install = host.Runner.Calls[1];
-        CollectionAssert.AreEqual(new[] { "tool", "install", "Bit.Cli", "--version", "1.8.0", "--tool-path", copy }, install.Arguments.ToArray());
+        CollectionAssert.AreEqual(new[] { "tool", "install", "Bit.Cli", "--version", "1.9.0-pre-01", "--tool-path", copy }, install.Arguments.ToArray());
         Assert.AreEqual(copies, install.WorkingDirectory);
 
         var handOff = host.Runner.Calls[2];
@@ -203,7 +203,7 @@ public class ProjectBitTests
         var update = host.Runner.Detached.Single();
         Assert.AreEqual(updater, update.FileName);
         Assert.AreEqual(copies, update.WorkingDirectory);
-        StringAssert.Contains(update.Arguments[^1], "tool update --global Bit.Cli --version 1.8.0");
+        StringAssert.Contains(update.Arguments[^1], "tool update --global Bit.Cli --version 1.9.0-pre-01");
         Assert.IsTrue(File.Exists(Path.Combine(copy, SelfUpdate.ProjectMarker)));
         Assert.IsTrue(File.Exists(Path.Combine(copy, executable)), "A copy that answers stays, whatever the command's exit code.");
     }
@@ -225,8 +225,8 @@ public class ProjectBitTests
     }
 
     [TestMethod]
-    [DataRow("1.4.0", "1.5.0", "1.4.9")]
-    [DataRow("1.5.1", "1.6.0", "1.5.3")]
+    [DataRow("1.4.0", "1.5.0", "1.5.0-pre-01")]
+    [DataRow("1.5.1", "1.6.0", "1.6.0-pre-01")]
     public async Task ABitTooNewForTheTemplateAProjectIsOn_Should_HandTheCommandToTheNewestThatStillWorksWithIt(string template, string tooOldFor, string target)
     {
         using var host = new TestHost(HostOs.Linux);
@@ -467,7 +467,7 @@ public class ProjectBitTests
         Assert.IsFalse(host.Output.Contains("runs this", StringComparison.Ordinal), host.Output);
 
         var search = host.Runner.Calls.Single();
-        CollectionAssert.AreEqual(new[] { "package", "search", "Bit.Cli", "--exact-match", "--format", "json" }, search.Arguments.ToArray(), "A stable bit looks among the stable ones.");
+        CollectionAssert.AreEqual(new[] { "package", "search", "Bit.Cli", "--exact-match", "--format", "json", "--prerelease" }, search.Arguments.ToArray(), "A stable bit looks among the prereleases too.");
         Assert.AreEqual(copies, search.WorkingDirectory);
 
         Official(host);
@@ -487,7 +487,7 @@ public class ProjectBitTests
     }
 
     [TestMethod]
-    [DataRow("1.6.2", "1.6.0", null, "1.7.0")]
+    [DataRow("1.6.2", "1.6.0", null, "1.8.0-pre-01")]
     [DataRow("1.4.2", "1.4.0", null, "1.4.9")]
     [DataRow("1.6.2", "1.6.0", "1.6.5", "1.6.4")]
     [DataRow("1.7.0-pre-01", "1.6.0", null, "1.8.0-pre-01")]
@@ -515,13 +515,13 @@ public class ProjectBitTests
         using var host = new TestHost(HostOs.Linux);
         Official(host);
         WriteBitJson(host.WorkingDirectory, "1.6.0", null);
-        WriteCopy(host, "1.6.9-pre-01", "bit");
-        var copy = WriteCopy(host, "1.6.5", "bit");
+        WriteCopy(host, "1.6.5", "bit");
+        var copy = WriteCopy(host, "1.6.9-pre-01", "bit");
         RunsCopy(host, 0);
 
         Assert.AreEqual(0, await host.RunAsync("clean"), host.Output);
 
-        Assert.AreEqual(Path.Combine(copy, "bit"), host.Runner.Calls[^1].FileName, "A stable bit doesn't move to a prerelease.");
+        Assert.AreEqual(Path.Combine(copy, "bit"), host.Runner.Calls[^1].FileName, "A stable bit moves to a prerelease too.");
         Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments is ["tool", "install", ..]));
     }
 
@@ -581,7 +581,7 @@ public class ProjectBitTests
     }
 
     [TestMethod]
-    public async Task AStableBit_Should_TakeAPrereleaseOnlyWhileNothingElseFits()
+    public async Task AStableBit_Should_MoveToAPrereleaseBitFabricLists()
     {
         using var host = new TestHost(HostOs.Linux);
         WriteBitJson(host.WorkingDirectory, "1.7.0-pre-02", "1.8.0");
@@ -591,11 +591,12 @@ public class ProjectBitTests
 
         Assert.AreEqual(0, await host.RunAsync("clean"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "This project needs bit 1.7.0-pre-02 or newer, so bit 1.7.0-pre-03 runs this.");
+        StringAssert.Contains(host.FlatOutput, "This project needs bit 1.7.0-pre-02 or newer, so bit 1.7.0-pre-03 runs this, and your installed bit updates to it when the run ends.");
         Assert.IsTrue(host.Runner.Calls.Any(c => c.FileName == Path.Combine(prerelease, "bit")));
-        Assert.IsEmpty(host.Runner.Detached, "A stable bit isn't replaced by a prerelease because of one project.");
+        StringAssert.Contains(host.Runner.Detached.Single().Arguments[^1], "tool update --global Bit.Cli --version 1.7.0-pre-03", "bit Fabric lists the prereleases a project may move to, so a stable bit takes one too.");
 
-        Offers(host, "1.6.2", "1.7.0-pre-03", "1.7.0", "1.8.0-pre-01");
+        // 1.9.0-pre-01 is newer, but the project works with bit up to 1.8.0.
+        Offers(host, "1.6.2", "1.7.0-pre-03", "1.7.0", "1.9.0-pre-01");
         var stable = InstallsCopy(host, "1.7.0", "bit");
         Official(host);
         Assert.AreEqual(0, await host.RunAsync("clean"), host.Output);
@@ -610,8 +611,8 @@ public class ProjectBitTests
 
         Assert.AreEqual(0, await host.RunAsync("clean"), host.Output);
 
-        Assert.AreEqual(Path.Combine(stable, "bit"), host.Runner.Calls[^1].FileName, "Once a stable bit that fits is out, it takes over.");
-        StringAssert.Contains(host.Runner.Detached.Single().Arguments[^1], "tool update --global Bit.Cli --version 1.7.0");
+        Assert.AreEqual(Path.Combine(stable, "bit"), host.Runner.Calls[^1].FileName, "Once a newer bit that fits is out, it takes over.");
+        StringAssert.Contains(host.Runner.Detached[^1].Arguments[^1], "tool update --global Bit.Cli --version 1.7.0");
     }
 
     [TestMethod]

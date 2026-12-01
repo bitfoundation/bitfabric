@@ -1,7 +1,7 @@
 # bit Fabric's installer for Windows, served at https://bitfabric.co/install.ps1.
 #
 # The line on bitfabric.co runs it, then bit new with your answers, in PowerShell or Command Prompt alike:
-#     powershell -c "irm https://bitfabric.co/install.ps1 | iex; bit new MyProduct ..."
+#     powershell -c "irm https://bitfabric.co/install.ps1 -TimeoutSec 30 | iex; bit new MyProduct ..."
 #
 # What it does, for your Windows user only and without administrator rights:
 #   1. Installs Microsoft's .NET SDK {{SdkChannel}}, the free developer tools your app is built with, unless it is there already.
