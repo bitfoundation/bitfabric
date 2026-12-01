@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Bit.Fabric.Server.Api.Infrastructure.Data.Migrations;
 
 [DbContext(typeof(AppDbContext))]
-[Migration("20261201111500_Initial")]
-partial class _20261201111500_Initial
+[Migration("20261201133423_Initial")]
+partial class _20261201133423_Initial
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -90,15 +90,17 @@ partial class _20261201111500_Initial
                     });
             });
 
-        modelBuilder.Entity("Bit.Fabric.Server.Api.Features.Evaluation.Models.EvaluationOutcome", b =>
+        modelBuilder.Entity("Bit.Fabric.Server.Api.Features.Evaluation.Models.EvaluationConcern", b =>
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("uuid")
                     .HasDefaultValueSql("uuidv7()");
 
-                b.Property<int>("Convinced")
-                    .HasColumnType("integer");
+                b.Property<string>("Concerns")
+                    .IsRequired()
+                    .HasMaxLength(1000)
+                    .HasColumnType("character varying(1000)");
 
                 b.Property<DateTimeOffset>("CreatedOn")
                     .HasColumnType("timestamp with time zone");
@@ -110,16 +112,11 @@ partial class _20261201111500_Initial
                 b.Property<int>("Source")
                     .HasColumnType("integer");
 
-                b.Property<string>("Summary")
-                    .IsRequired()
-                    .HasMaxLength(1000)
-                    .HasColumnType("character varying(1000)");
-
                 b.HasKey("Id");
 
                 b.HasIndex("Source", "CreatedOn");
 
-                b.ToTable("EvaluationOutcomes");
+                b.ToTable("EvaluationConcerns");
             });
 
         modelBuilder.Entity("Bit.Fabric.Server.Api.Features.Identity.Models.Role", b =>
