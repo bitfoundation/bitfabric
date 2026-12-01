@@ -33,6 +33,12 @@ public static class OAuthProtectedResource
     public static string? BitTemplateVersion => DeploymentConfigurationReader.TemplateVersion;
 
     /// <summary>
+    /// The environment this deployment runs as, such as Production or Test (See AppEnvironment), so a monitor adding the
+    /// app joins it to its project under the environment it is rather than guessing.
+    /// </summary>
+    public static string BitEnvironment => AppEnvironment.Current;
+
+    /// <summary>
     /// The document itself. The issuer is passed in so every caller derives it the one way, <c>GetIssuer()</c> - a
     /// client that discovers one issuer here and another there aborts on the mismatch (RFC 9207).
     /// </summary>
@@ -48,7 +54,8 @@ public static class OAuthProtectedResource
             resource_documentation = $"{issuer}/scalar",
             // RFC 9728 §2 allows parameters of its own. Anonymous like the rest of the document, so a monitor seeing
             // this app for the first time can tell it is made from bit-bp, and how old, before asking for a token.
-            bit_template_version = BitTemplateVersion
+            bit_template_version = BitTemplateVersion,
+            bit_environment = BitEnvironment
         };
     }
 }

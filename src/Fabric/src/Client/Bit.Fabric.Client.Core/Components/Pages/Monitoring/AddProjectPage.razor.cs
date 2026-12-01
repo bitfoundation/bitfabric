@@ -50,7 +50,10 @@ public partial class AddProjectPage
     /// <summary>The project the environment joins, by its name; null for a new project.</summary>
     private Bit.Fabric.Shared.Features.Projects.Dtos.ProjectDto? joining;
 
-    /// <summary>Production, unless the project has it: then Test, then Staging (bitfabric-internal/specs/monitoring.md).</summary>
+    /// <summary>
+    /// The one the app says it is, once found; before that, and for an app that doesn't say, Production, unless the project
+    /// has it: then Test, then Staging (bitfabric-internal/specs/monitoring.md).
+    /// </summary>
     private string environment = "Production";
 
     private static readonly string[] environmentChoices = ["Production", "Test", "Staging"];
@@ -120,6 +123,12 @@ public partial class AddProjectPage
             if (probe.IsAlreadyAdded)
             {
                 environment = probe.WatchedEnvironment ?? "Production";
+            }
+            // Otherwise the one the app says it is, unless the project it joins already has that one.
+            else if (probe.Environment is { } reported
+                     && joining?.Monitorings.Any(taken => string.Equals(taken.Environment, reported, StringComparison.OrdinalIgnoreCase)) is not true)
+            {
+                environment = reported;
             }
         }
         finally

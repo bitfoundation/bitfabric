@@ -82,6 +82,39 @@ public partial class ProjectMonitoringTests
     }
 
     /// <summary>
+    /// The regression of bitfoundation/bitfabric#247: an app's Test, added from the page for a new project, came in as
+    /// Production, then joined the team's project of the id its app reports, which already had a Production, under its
+    /// host's name. Its server says which environment it is, the page starts from that, and it joins its project as Test.
+    /// </summary>
+    [TestMethod]
+    public async Task AnAppsTest_AddedAsANewProject_Should_JoinItsProjectAsTest()
+    {
+        var bitProjectId = Guid.NewGuid();
+        var customerApp = new FakeCustomerApp { Environment = "Production" };
+        customerApp.Report.ProjectId = bitProjectId;
+        await using var server = await StartServer(customerApp);
+        await using var client = await SignInWithATeamOfTheirOwn(server);
+        var monitorings = client.GetController<IMonitoringsController>();
+        var projects = client.GetController<IProjectsController>();
+
+        var production = await Connect(monitorings, customerApp, "customer.example");
+
+        customerApp.Address = customerApp.Server = "https://test.customer.example";
+        customerApp.Environment = "Test";
+
+        var found = await monitorings.ProbeAddress(new() { Address = "test.customer.example" }, TestContext.CancellationToken);
+        Assert.AreEqual("Test", found.Environment, "Its server says which environment it is, and the page starts from that.");
+
+        // Neither a project nor an environment from the page: what the app says decides.
+        var test = await Connect(monitorings, customerApp, "test.customer.example");
+
+        Assert.AreEqual(production.ProjectId, test.ProjectId, "It joined the project of the id its app reports.");
+        var project = await projects.GetProject(production.ProjectId, null, TestContext.CancellationToken);
+        Assert.AreSequenceEqual(new[] { "Production", "Test" }, project.Monitorings.Select(environment => environment.Environment).ToArray(),
+            "As its app says it is, not as its host.");
+    }
+
+    /// <summary>
     /// The regression of the data model review of 2026-11-26: someone who left the team kept getting its alerts. Leaving takes
     /// every route that reaches them; a route left behind from before reaches no one.
     /// </summary>

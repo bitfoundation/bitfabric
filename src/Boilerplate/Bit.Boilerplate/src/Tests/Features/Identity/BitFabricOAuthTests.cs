@@ -56,6 +56,8 @@ public class BitFabricOAuthTests
             Assert.AreSequenceEqual([OAuthScopes.BitFabric], metadata.RootElement.GetProperty("scopes_supported").EnumerateArray().Select(item => item.GetString()).ToArray());
             Assert.AreEqual(BitJsonVersion(), metadata.RootElement.GetProperty("bit_template_version").GetString(),
                 "The version the build read from bit.json, so a monitor can tell an app made from bit-bp and its age.");
+            Assert.AreEqual(AppEnvironment.Current, metadata.RootElement.GetProperty("bit_environment").GetString(),
+                "The environment the deployment runs as, so a monitor adds it to its project under that name.");
         }
 
         using (var authorizationServer = JsonDocument.Parse(await httpClient.GetStringAsync(".well-known/oauth-authorization-server", TestContext.CancellationToken)))
