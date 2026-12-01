@@ -37,6 +37,35 @@ public class DbTests
     }
 
     [TestMethod]
+    public async Task Reset_Should_FindADataVolumeWhoseNameGoesOnAfterData()
+    {
+        // bit Fabric's AppHost keeps each PostgreSQL major's data apart: bit.fabric.server.apphost-<hash>-postgresserver-data-pg19,
+        // beside the previous major's -data, which this AppHost's reset deletes too.
+        using var host = new TestHost(HostOs.Linux);
+        var project = CreateProject(host, """builder.AddPostgres("postgresserver").WithDbGate().WithV18PlusDataVolume();""");
+        var hash = ProjectDatabase.HashOf(AppHost(project));
+        var pg19 = $"contoso.server.apphost-{hash}-postgresserver-data-pg19";
+        var pg18 = $"contoso.server.apphost-{hash}-postgresserver-data";
+        host.Runner.On("aspire", "ps", 0, "[]");
+        host.Runner.On("docker", "version", 0, "28.5.1");
+        host.Runner.On("docker", "volume ls", 0, string.Join('\n',
+            pg19,
+            pg18,
+            "contoso.server.apphost-0123456789-postgresserver-data-pg19",
+            $"contoso.server.apphost-{hash}-postgresserver-replica-data",
+            $"contoso.server.apphost-{hash}-postgresserver-datastore",
+            $"contoso.server.apphost-{hash}-dbgate-data") + "\n");
+        host.Runner.On("docker", $"ps -a --filter volume={pg19}", 0, $"postgresserver-{hash[..8]}\n");
+
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("db", "reset", "--project", project, "--yes"), host.Output);
+
+        var removed = host.Runner.Calls.Where(c => c.FileName is "docker" && c.Arguments is ["volume", "rm", ..]).Select(c => c.Arguments[^1]).ToList();
+        CollectionAssert.AreEquivalent(new[] { pg19, pg18 }, removed, "Another worktree's volume, another resource's and DbGate's stay.");
+        Assert.IsTrue(host.Runner.Calls.Any(c => c.FileName is "docker" && string.Join(' ', c.Arguments) == $"rm --force postgresserver-{hash[..8]}"));
+        StringAssert.Contains(host.FlatOutput, "The database is reset");
+    }
+
+    [TestMethod]
     public async Task Reset_Should_StopTheRunningAppAndDeleteTheSqliteFile()
     {
         var temp = Directory.CreateTempSubdirectory("bit-cli-db-").FullName;
