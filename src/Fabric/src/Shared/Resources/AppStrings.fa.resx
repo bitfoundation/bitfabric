@@ -11400,6 +11400,18 @@
   <data name="CliRefShare" xml:space="preserve">
     <value>به نشانی‌ای روی همین کامپیوتر یک link می‌دهد که روی گوشی شما یا کامپیوتر هم‌تیمی‌تان باز می‌شود، برای همه یا فقط برای email‌هایی که انتخاب می‌کنید، تا وقتی آن را ببندید.</value>
   </data>
+  <data name="CliRefWorktree" xml:space="preserve">
+    <value>به هر کار یک پوشه و یک branch جدا می‌دهد، از روی main به‌روز، آن‌ها را با تغییرات و pull requestهایشان فهرست می‌کند، و یکی را برای همیشه پاک می‌کند، حتی وقتی اپی هنوز از آن اجرا می‌شود.</value>
+  </data>
+  <data name="CliRefCheck" xml:space="preserve">
+    <value>یک تغییر را پیش از pull request آن بررسی می‌کند: formatting، این‌که api هنوز با نسخه‌های اپ که کاربرانتان دارند کار می‌کند، و testهایی که آن تغییر را پوشش می‌دهند.</value>
+  </data>
+  <data name="CliRefDb" xml:space="preserve">
+    <value>database توسعه را از نو می‌سازد، تا اجرای بعدی اپ آن را دوباره بسازد و داده‌های اولیه را بریزد، یا آن را در DbGate باز می‌کند.</value>
+  </data>
+  <data name="CliRefOutdated" xml:space="preserve">
+    <value>نسخه‌هایی را که پروژه‌تان ثابت کرده و نسخهٔ تازه‌تری دارند فهرست می‌کند، packageها، GitHub Actions و SDK برای C# .NET، هر کدام با فایل و خطش، و آن‌هایی را که عمداً نگه داشته شده‌اند با دلیلشان.</value>
+  </data>
   <data name="CliRefCodespace" xml:space="preserve">
     <value>پروژه را روی GitHub Codespaces اجرا می‌کند، در codespace همان branch که دوباره به کارش می‌گیرد و فقط وقتی نباشد آن را می‌سازد، و نشانی‌های اپ روی همین کامپیوتر کار می‌کنند.</value>
   </data>

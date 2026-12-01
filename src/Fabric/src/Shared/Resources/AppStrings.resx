@@ -11400,6 +11400,18 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="CliRefShare" xml:space="preserve">
     <value>Gives an address on this computer a link that opens on your phone or a teammate's computer, open to everyone or only to the email addresses you pick, until you stop it.</value>
   </data>
+  <data name="CliRefWorktree" xml:space="preserve">
+    <value>Gives each task a folder and a branch of its own, off an up-to-date main, lists them with their changes and pull requests, and removes one for good, even while an app still runs from it.</value>
+  </data>
+  <data name="CliRefCheck" xml:space="preserve">
+    <value>Checks a change before its pull request: the formatting, whether the api still works with the app versions your users run, and the tests that cover the change.</value>
+  </data>
+  <data name="CliRefDb" xml:space="preserve">
+    <value>Resets the development database, so the app's next start creates and seeds it again, or opens it in DbGate.</value>
+  </data>
+  <data name="CliRefOutdated" xml:space="preserve">
+    <value>Lists the versions your project pins that have a newer one out, packages, GitHub Actions and the SDK for C# .NET, each with its file and line, and the ones held back on purpose with why.</value>
+  </data>
   <data name="CliRefCodespace" xml:space="preserve">
     <value>Runs the project on GitHub Codespaces, in its branch's codespace, which it reuses and creates only when there's none, with the app's addresses working on this computer.</value>
   </data>

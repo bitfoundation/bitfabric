@@ -29,7 +29,7 @@ its short track, or its full track when it turns out bigger.
   (`docker compose ps` in the deploy folder on the VM), settle that and any other doubt, and dev-mcp's
   `GetDeploymentInfo` gives the version. Two commits among the apps' tags mean that run failed to stop the old
   containers, and both versions serve: say so to the user, and look into both until a deployment replaces them. Check
-  out each commit in a worktree of its own (`git worktree add`), so nothing uncommitted on the current branch is
+  out each commit in a worktree of its own (`bit worktree add <name> --from <commit>`), so nothing uncommitted on the current branch is
   touched, and a change that isn't deployed yet can't pass for the cause.
 - Use that environment's dev-mcp server, `dev-mcp-test` or `dev-mcp-production` in the MCP files, where the deploy
   skill put their addresses. Its title and instructions name the environment it reads: check that they say the one the
