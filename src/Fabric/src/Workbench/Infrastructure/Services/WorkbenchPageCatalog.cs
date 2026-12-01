@@ -233,11 +233,11 @@ public static class WorkbenchPageCatalog
         // counted the way the server counts (Components/Pages/Growth/Data).
         new("growth",
             "Growth",
-            "The app's growth page for global admins: projects made each day, Trials that became Licenses and how fast, licensed projects in production and the teams behind them. Totals only, on made-up sample numbers",
+            "The app's growth page for global admins: projects made each day, Trials that became Licenses and how fast, licensed projects in production and the teams behind them, and a Projects tab of the projects made in the period, on made-up sample data",
             BitIconName.AreaChart,
             typeof(Bit.Fabric.Workbench.Components.Pages.Growth.GrowthHost),
             nameof(WorkbenchStrings.CategoryBitFabric),
-            ["BitChart", "BitButtonGroup", "BitShimmer", "BitEmptyState"],
+            ["BitChart", "BitButtonGroup", "BitShimmer", "BitEmptyState", "BitPivot", "BitInfiniteScrolling", "BitTag"],
             "Projects and licenses, over time")
         {
             Switches =

@@ -5,12 +5,18 @@ namespace Bit.Fabric.Client.Core.Components.Pages.Management.Growth;
 
 /// <summary>
 /// The growth page (bitfabric-internal/specs/growth.md): how many projects are made, how many of their Trials become a
-/// License and how fast, licensed projects in production, and the teams behind them, every team's together, as totals
-/// only, for global admins. It reads every day's counts once (<see cref="IGrowthController.GetData"/>) and builds the
-/// figures of the period picked from them (<see cref="GrowthReport.Compute"/>), so another period needs no request.
+/// License and how fast, licensed projects in production, and the teams behind them, every team's together, as totals on
+/// its Overview tab, and the projects made in the period on its Projects tab (<see cref="GrowthProjectsTab"/>), for global
+/// admins. The period picked at the top applies to both. It reads every day's counts once
+/// (<see cref="IGrowthController.GetData"/>) and builds the figures of the period picked from them
+/// (<see cref="GrowthReport.Compute"/>), so another period needs no request for them.
 /// </summary>
 public partial class GrowthPage
 {
+    private const string OverviewTab = "overview";
+
+    private const string ProjectsTab = "projects";
+
     private static readonly string ProjectsColor = BitCss.Var.Color.Primary.Main;
 
     private static readonly string LicensedColor = BitCss.Var.Color.Success.Main;
@@ -30,6 +36,9 @@ public partial class GrowthPage
 
     /// <summary>The period picked at the top; the last 30 days at first.</summary>
     private GrowthPeriod period = GrowthPeriod.Month;
+
+    /// <summary>The tab picked under the period: the figures at first.</summary>
+    private string? tab = OverviewTab;
 
     private GrowthDataDto? data;
     private GrowthReport? report;

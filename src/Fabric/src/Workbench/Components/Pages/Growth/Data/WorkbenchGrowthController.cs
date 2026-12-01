@@ -14,4 +14,10 @@ public sealed class WorkbenchGrowthController(WorkbenchScenarioState scenarioSta
                 () => GrowthSampleData.Count(GrowthSamples.Build(ScenarioState.Scenario.GetSwitch(GrowthSamples.HistorySwitch))),
                 () => new GrowthDataDto { Today = GrowthSamples.Today },
                 cancellationToken);
+
+    public Task<GrowthProjectsDto> GetProjects(GrowthPeriod period, string? timeZone, int? skip, CancellationToken cancellationToken)
+        => Load("projects",
+                () => GrowthSampleProjects.Page(GrowthSamples.Build(ScenarioState.Scenario.GetSwitch(GrowthSamples.HistorySwitch)), period, skip ?? 0),
+                () => new GrowthProjectsDto(),
+                cancellationToken);
 }
