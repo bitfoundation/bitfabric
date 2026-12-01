@@ -88,8 +88,9 @@
         <PackageVersion Include="Humanizer" Version="3.0.10" />
         <PackageVersion Include="QRCoder" Version="1.9.0" />
         <!-- The SLA report's PDF, drawn on the server so no client downloads them (bitfabric-internal/specs/monitoring.md, SLA reports). -->
-        <!-- Not 4.156.0 or newer: from 4.156.0 to 4.158.0, writing the SLA report's PDF ends the process on Windows with
-             0xC0000409 (AMonthsReport_Should_CountItsIncidentsPartsAndMaintenance_AndBeExported), which 4.155.x passes. -->
+        <!-- Not 4.158.0: writing the SLA report's PDF ends the process on Windows with 0xC0000409
+             (AMonthsReport_Should_CountItsIncidentsPartsAndMaintenance_AndBeExported), which 4.155.3 passes (checked again on
+             2026-12-01; 4.156.0 and 4.157.0 failed the same way). The next version is tried again. -->
         <PackageVersion Include="SkiaSharp" Version="4.155.3" />
         <PackageVersion Include="SkiaSharp.HarfBuzz" Version="4.155.3" />
         <PackageVersion Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.155.3" />
