@@ -22,7 +22,8 @@ public class SessionsSectionUITests : SettingsPageTest
     /// <summary>The demo user, who has the server's limit of privileged sessions; the admins have none.</summary>
     private const string LimitedUser = "?user=2";
 
-    private const string UptimeMonitor = "Uptime monitor";
+    /// <summary>The application the sample account authorized (SettingsSampleAccount).</summary>
+    private const string AuthorizedApplication = "bit Fabric";
 
     [TestMethod, EverySurface]
     public async Task TheSection_Should_ShowTheCurrentSessionAndTheOthersWithTheirLimit(WorkbenchSurface surface)
@@ -53,11 +54,11 @@ public class SessionsSectionUITests : SettingsPageTest
         await OpenSection(AppStrings.SessionsTitle, LimitedUser);
 
         await Expect(Applications).ToHaveCountAsync(1);
-        await Expect(Applications).ToContainTextAsync(UptimeMonitor);
+        await Expect(Applications).ToContainTextAsync(AuthorizedApplication);
         await Expect(Applications).ToContainTextAsync(AppStrings.OAuthScopeBitFabricShortDescription);
         await Expect(Sessions.GetByText(AppStrings.OAuthSessionsHint, new() { Exact = true })).ToBeVisibleAsync();
 
-        await Expect(OtherSessions.Filter(new() { HasText = UptimeMonitor })).ToHaveCountAsync(0);
+        await Expect(OtherSessions.Filter(new() { HasText = AuthorizedApplication })).ToHaveCountAsync(0);
         await Expect(Applications.GetByRole(AriaRole.Button, new() { Name = AppStrings.RevokeSessionTitle, Exact = true })).ToHaveCountAsync(0);
         await Expect(Sessions.GetByText(LimitMessage(2))).ToBeVisibleAsync();
     }
@@ -118,7 +119,7 @@ public class SessionsSectionUITests : SettingsPageTest
 
         await Press(RevokeAccess);
 
-        await Expect(RevokeAccessDialog.GetByText(Message(AppStrings.OAuthSessionRevokeConfirmMessage, UptimeMonitor))).ToBeVisibleAsync();
+        await Expect(RevokeAccessDialog.GetByText(Message(AppStrings.OAuthSessionRevokeConfirmMessage, AuthorizedApplication))).ToBeVisibleAsync();
 
         await Press(RevokeAccessDialog.GetByRole(AriaRole.Button, new() { Name = AppStrings.Cancel, Exact = true }));
 
