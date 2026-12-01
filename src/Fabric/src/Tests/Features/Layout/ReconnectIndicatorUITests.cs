@@ -15,25 +15,16 @@ public class ReconnectIndicatorUITests : AppPageTest
     /// <summary>How far from the corner the indicator may start, its margin and rounding included.</summary>
     private const float cornerMargin = 48;
 
+    /// <summary>"Reconnecting, attempt N...", with any attempt number.</summary>
+    private static readonly Regex reconnectingAttempt = new(Regex.Escape(AppStrings.ReconnectReconnectingAttempt).Replace(@"\{0}", @"\d+"));
+
     [TestMethod]
     public async Task ADroppedCircuit_Should_ShowItsReconnectStateInACorner_AndLeaveThePageScrollable()
     {
         await using var server = new AppTestServer(Context);
         await server.Build().Start(TestContext.CancellationToken);
 
-        // Every socket of the circuit goes through the test, so it can drop one. While the connection stays dropped, a
-        // reconnect attempt reaches no server: its negotiation is refused, and a socket it opens is never answered.
-        var sockets = new ConcurrentQueue<IWebSocketRoute>();
-        var isDropped = false;
-        await Page.RouteWebSocketAsync(new Regex("/_blazor"), socket =>
-        {
-            if (Volatile.Read(ref isDropped))
-                return;
-
-            sockets.Enqueue(socket);
-            socket.ConnectToServer();
-        });
-        await Page.RouteAsync(new Regex("/_blazor"), route => Volatile.Read(ref isDropped) ? route.AbortAsync() : route.ContinueAsync());
+        var connection = await CircuitConnection.Route(Page);
 
         // A page of text, read rather than used, like the reader this is for.
         await Page.SetViewportSizeAsync(viewportWidth, viewportHeight);
@@ -45,17 +36,13 @@ public class ReconnectIndicatorUITests : AppPageTest
 
         var indicator = Page.Locator("#components-reconnect-modal");
 
-        Volatile.Write(ref isDropped, true);
-        foreach (var socket in sockets)
-        {
-            await socket.CloseAsync();
-        }
+        await connection.Drop();
 
         await Expect(indicator).ToBeVisibleAsync();
         await Expect(indicator).ToHaveAttributeAsync("role", "status");
         await Expect(indicator.GetByText(AppStrings.ReconnectConnectionLost, new() { Exact = true })).ToBeVisibleAsync();
         // The attempt number follows Blazor's attempts, and only the state it is in shows.
-        await Expect(indicator).ToContainTextAsync(new Regex(Regex.Escape(AppStrings.ReconnectReconnectingAttempt).Replace(@"\{0}", @"\d+")), new() { UseInnerText = true });
+        await Expect(indicator).ToContainTextAsync(reconnectingAttempt, new() { UseInnerText = true });
         await Expect(indicator.GetByText(AppStrings.ReconnectFailed, new() { Exact = true })).ToBeHiddenAsync();
 
         var box = await indicator.BoundingBoxAsync() ?? throw new AssertFailedException("The indicator has no box.");
@@ -74,8 +61,36 @@ public class ReconnectIndicatorUITests : AppPageTest
         await Page.WaitForFunctionAsync($"before => ({scrolledUnderTheProbe})() > before", scrolledBefore);
 
         // Once the server can be reached again, the circuit reconnects and the indicator goes away.
-        Volatile.Write(ref isDropped, false);
+        connection.Restore();
         await Expect(indicator).ToBeHiddenAsync();
+    }
+
+    /// <summary>
+    /// A static page, one with [ExcludeFromInteractiveRouting] such as /llms-full, has no indicator. An enhanced navigation
+    /// from it to an interactive page brings one into the same document, which follows Blazor's attempts as well.
+    /// </summary>
+    [TestMethod]
+    public async Task AnIndicatorAnEnhancedNavigationBringsIn_Should_FollowTheAttempts()
+    {
+        await using var server = new AppTestServer(Context);
+        await server.Build().Start(TestContext.CancellationToken);
+
+        var connection = await CircuitConnection.Route(Page);
+        var indicator = Page.Locator("#components-reconnect-modal");
+
+        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.LlmsFull).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Expect(indicator).ToHaveCountAsync(0);
+        await Page.EvaluateAsync("() => window.sameDocument = true");
+
+        await Page.Locator("header").GetByRole(AriaRole.Link, new() { Name = "bit Fabric", Exact = true }).ClickAsync();
+        await connection.Connected.WaitAsync(TimeSpan.FromMinutes(1), TestContext.CancellationToken);
+        await Page.WaitForBlazorInteractive();
+        Assert.IsTrue(await Page.EvaluateAsync<bool>("() => window.sameDocument === true"), "The home page came by an enhanced navigation, into the same document.");
+        await Expect(indicator).ToHaveCountAsync(1);
+
+        await connection.Drop();
+
+        await Expect(indicator).ToContainTextAsync(reconnectingAttempt, new() { UseInnerText = true });
     }
 
     /// <summary>
@@ -91,4 +106,48 @@ public class ReconnectIndicatorUITests : AppPageTest
             return scrolled;
         }
         """;
+
+    /// <summary>
+    /// Every socket of the page's circuit, through the test, so it can drop the connection. While the connection stays
+    /// dropped, a reconnect attempt reaches no server: its negotiation is refused, and a socket it opens is never answered.
+    /// </summary>
+    private sealed class CircuitConnection
+    {
+        private readonly ConcurrentQueue<IWebSocketRoute> sockets = new();
+        private readonly TaskCompletionSource connected = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        private bool isDropped;
+
+        /// <summary>Done once the page's circuit has opened its socket.</summary>
+        public Task Connected => connected.Task;
+
+        public static async Task<CircuitConnection> Route(IPage page)
+        {
+            var connection = new CircuitConnection();
+
+            await page.RouteWebSocketAsync(new Regex("/_blazor"), socket =>
+            {
+                if (Volatile.Read(ref connection.isDropped))
+                    return;
+
+                connection.sockets.Enqueue(socket);
+                socket.ConnectToServer();
+                connection.connected.TrySetResult();
+            });
+            await page.RouteAsync(new Regex("/_blazor"), route => Volatile.Read(ref connection.isDropped) ? route.AbortAsync() : route.ContinueAsync());
+
+            return connection;
+        }
+
+        public async Task Drop()
+        {
+            Volatile.Write(ref isDropped, true);
+
+            foreach (var socket in sockets)
+            {
+                await socket.CloseAsync();
+            }
+        }
+
+        public void Restore() => Volatile.Write(ref isDropped, false);
+    }
 }
