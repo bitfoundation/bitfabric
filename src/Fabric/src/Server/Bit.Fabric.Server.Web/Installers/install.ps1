@@ -16,7 +16,7 @@
     $ProgressPreference = 'SilentlyContinue'
 
     $sdkChannel = '{{SdkChannel}}'
-    $bitCliVersion = '{{BitCliVersion}}'
+    $bitCliVersions = '{{BitCliVersions}}' -split ' ' | Where-Object { $_ }
     $dotnetRoot = Join-Path $env:LOCALAPPDATA 'Microsoft\dotnet'
     $toolsPath = Join-Path $env:USERPROFILE '.dotnet\tools'
 
@@ -74,28 +74,30 @@
 
         Add-ToPath $toolsPath
 
-        # The newest bit CLI on nuget.org, a preview as well as a release, unless the server pins one: dotnet doesn't take both
-        $toolArgs = @('--global', 'bit.cli')
-        if ($bitCliVersion) { $toolArgs += @('--version', $bitCliVersion) } else { $toolArgs += '--prerelease' }
+        # The newest bit CLI bit Fabric's release notes list, a preview as well as a release, unless the server pins one. One
+        # that nuget.org doesn't have yet, such as a release whose notes came first, is passed over for the next.
+        function Invoke-BitCliTool([string] $verb) {
+            foreach ($version in $bitCliVersions) {
+                # PowerShell 5.1 turns a redirected error line into an exception under Stop, so Continue holds for this call alone
+                & { $ErrorActionPreference = 'Continue'; & dotnet tool $verb --global bit.cli --version $version *> $null }
+                if ($LASTEXITCODE -eq 0) { return $true }
+            }
+            return $false
+        }
 
         $isInstalled = [bool](& dotnet tool list --global 2>$null | Where-Object { $_ -match '^bit\.cli\s' })
 
         if ($isInstalled) {
             Say 'Updating bit CLI...'
-            # Its output goes nowhere, errors included, as in install.sh: a failure here only means the one installed stays. Windows
-            # PowerShell 5.1 turns a redirected error line into an exception under Stop, so Continue holds for this call alone
-            & { $ErrorActionPreference = 'Continue'; & dotnet tool update @toolArgs *> $null }
-
-            # A newer bit CLI than this one, such as one built locally, stays: dotnet tool update doesn't go back a version
-            if ($LASTEXITCODE -ne 0) {
+            # Its output goes nowhere, errors included, as in install.sh: a failure here only means the one installed stays. A newer
+            # bit CLI than these, such as one built locally, stays: dotnet tool update doesn't go back a version
+            if (-not (Invoke-BitCliTool 'update')) {
                 Say 'Keeping the bit CLI already on this computer.'
             }
         }
         else {
             Say 'Installing bit CLI...'
-            & dotnet tool install @toolArgs | Out-Null
-
-            if ($LASTEXITCODE -ne 0) {
+            if (-not (Invoke-BitCliTool 'install')) {
                 throw "bit CLI couldn't be installed (dotnet tool exited with $LASTEXITCODE)."
             }
         }

@@ -18,7 +18,7 @@ main() {
     set -euo pipefail
 
     local sdk_channel='{{SdkChannel}}'
-    local bit_cli_version='{{BitCliVersion}}'
+    local bit_cli_versions='{{BitCliVersions}}'
     local dotnet_root="$HOME/.dotnet"
     local tools_path="$HOME/.dotnet/tools"
 
@@ -82,21 +82,25 @@ main() {
     export PATH="$tools_path:$PATH"
     remember_path
 
-    # The newest bit CLI on nuget.org, a preview as well as a release, unless the server pins one: dotnet doesn't take both
-    local tool_args=(--global bit.cli)
-    if [ -n "$bit_cli_version" ]; then
-        tool_args+=(--version "$bit_cli_version")
-    else
-        tool_args+=(--prerelease)
-    fi
+    # The newest bit CLI bit Fabric's release notes list, a preview as well as a release, unless the server pins one. One
+    # that nuget.org doesn't have yet, such as a release whose notes came first, is passed over for the next.
+    local versions
+    read -r -a versions <<< "$bit_cli_versions"
+    local done_with=''
 
     if dotnet tool list --global 2>/dev/null | grep -qi '^bit\.cli '; then
         say "Updating bit CLI..."
-        # A newer bit CLI than this one, such as one built locally, stays: dotnet tool update doesn't go back a version
-        dotnet tool update "${tool_args[@]}" >/dev/null 2>&1 || say "Keeping the bit CLI already on this computer."
+        # A newer bit CLI than these, such as one built locally, stays: dotnet tool update doesn't go back a version
+        for version in ${versions[@]+"${versions[@]}"}; do
+            if dotnet tool update --global bit.cli --version "$version" >/dev/null 2>&1; then done_with="$version"; break; fi
+        done
+        [ -n "$done_with" ] || say "Keeping the bit CLI already on this computer."
     else
         say "Installing bit CLI..."
-        dotnet tool install "${tool_args[@]}" >/dev/null || fail "bit CLI couldn't be installed."
+        for version in ${versions[@]+"${versions[@]}"}; do
+            if dotnet tool install --global bit.cli --version "$version" >/dev/null 2>&1; then done_with="$version"; break; fi
+        done
+        [ -n "$done_with" ] || fail "bit CLI couldn't be installed."
     fi
 
     if [ "$#" -eq 0 ]; then
