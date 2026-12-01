@@ -58,32 +58,32 @@
             {
                 <BitPivot SelectedKey="@Store.Tab" SelectedKeyChanged="Store.SetTab" Size="BitSize.Small" FullWidth Classes="@(new() { Root = "tabs" })">
                     <BitPivotItem Key="start" HeaderText="@T("Start", "شروع")" IconName="@BitIconName.Lightbulb">
-                        <StartSections Store="Store" Project="Project" Release="Project.Release" Hidden="Hidden" ShowStar WasStarred="@WasStarred" HasGitHub="@HasGitHub" />
+                        <StartSections Store="Store" Project="Project" Release="Project.Release" Hidden="Hidden" ShowStar />
                     </BitPivotItem>
                     <BitPivotItem Key="workbench" HeaderText="Workbench" IconName="@BitIconName.ViewDashboard">
                         <WorkbenchSections Store="Store" Workspace="Workspace" IsFailed="IsWorkspaceFailed" OnRetry="OnRetry" />
                     </BitPivotItem>
                     <BitPivotItem Key="settings" HeaderText="@T("Settings", "تنظیمات")" IconName="@BitIconName.Settings">
                         <div class="tab-settings">
-                            <SettingsPanel Store="Store" Consent="@Consent" Hidden="Hidden" />
+                            <SettingsPanel Store="Store" Hidden="Hidden" />
                         </div>
                     </BitPivotItem>
                 </BitPivot>
             }
             else
             {
-                <StartSections Store="Store" Project="Project" Release="Project.Release" Hidden="Hidden" WasStarred="@WasStarred" HasGitHub="@HasGitHub" />
+                <StartSections Store="Store" Project="Project" Release="Project.Release" Hidden="Hidden" />
                 <div class="panes">
                     <WorkbenchSections Store="Store" Workspace="Workspace" IsFailed="IsWorkspaceFailed" OnRetry="OnRetry" />
                 </div>
                 @if (Hidden.Contains(ExtensionSamples.StarCard) is false)
                 {
                     <div class="star">
-                        <StarCard Store="Store" WasStarred="@WasStarred" HasGitHub="@HasGitHub" />
+                        <StarCard Store="Store" />
                     </div>
                 }
                 <ExtensionPane Store="Store" Key="settings" Title="@T("Settings", "تنظیمات")">
-                    <SettingsPanel Store="Store" Consent="@Consent" Hidden="Hidden" />
+                    <SettingsPanel Store="Store" Hidden="Hidden" />
                 </ExtensionPane>
             }
         }

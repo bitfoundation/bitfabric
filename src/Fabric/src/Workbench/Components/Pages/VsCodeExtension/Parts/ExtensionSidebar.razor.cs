@@ -28,19 +28,7 @@ public partial class ExtensionSidebar
         Subscribe(Store);
     }
 
-    private string Consent => Scenario.GetSwitch(ExtensionSamples.ConsentSwitch) ?? ExtensionSamples.ConsentOn;
-
-    private bool WasStarred => Scenario.GetSwitch(ExtensionSamples.StarSwitch) is ExtensionSamples.StarStarred;
-
-    private bool HasGitHub => Scenario.GetSwitch(ExtensionSamples.StarSwitch) is not ExtensionSamples.StarNoGitHub;
-
-    /// <summary>The cards hidden in this view: the ones the Cards and Stars switches start hidden, and the user's.</summary>
-    private HashSet<string> Hidden => Store.Hidden([.. Scenario.GetSwitch(ExtensionSamples.CardsSwitch) switch
-    {
-        ExtensionSamples.CardsSome => ExtensionSamples.SomeHidden,
-        ExtensionSamples.CardsAll => [ExtensionSamples.AiToolsCard, .. (Project?.Prompts ?? []).Select(prompt => ExtensionSamples.PromptCard(prompt.Key))],
-        _ => []
-    }, .. Scenario.GetSwitch(ExtensionSamples.StarSwitch) is ExtensionSamples.StarHidden ? [ExtensionSamples.StarCard] : Array.Empty<string>()]);
+    private HashSet<string> Hidden => HiddenCards(Project);
 
     /// <summary>The view's own Settings action opens the settings: their tab, or their pane, unfolded.</summary>
     private void OpenSettings()

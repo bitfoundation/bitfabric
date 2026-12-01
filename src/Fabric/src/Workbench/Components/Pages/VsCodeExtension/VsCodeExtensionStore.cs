@@ -4,8 +4,8 @@ namespace Bit.Fabric.Workbench.Components.Pages.VsCodeExtension;
 
 /// <summary>
 /// What the user changes on bit's VS Code sidebar: the cards they hid with their X, and the ones they brought back; the
-/// telemetry consent they set; the stars they gave; the prompts' group, the two searches, the panes they folded and the
-/// tab they are on. The extension keeps the cards, the consent and the stars outside the project folder (bitfabric-internal
+/// telemetry consent they set; the stars they gave; the prompts' group, the two searches, the panes they folded, the tab
+/// they are on and whether every AI extension shows. The extension keeps the cards, the consent and the stars outside the project folder (bitfabric-internal
 /// specs/vscode-extension.md); here they are saved per view, so a reload and a screenshot keep them. It lives in a BlexScope
 /// of the page (VsCodeExtensionPage), so it needs no registration at startup.
 /// </summary>
@@ -22,6 +22,7 @@ public partial class VsCodeExtensionStore
     [BlexState] private List<string> _closedPanes = [];
     [BlexState] private List<string> _openGroups = [];
     [BlexState] private string _tab = "start";
+    [BlexState] private bool _isToolsOpen;
 
     /// <summary>Hides a card for good, in this project.</summary>
     [BlexAction]
@@ -58,6 +59,9 @@ public partial class VsCodeExtensionStore
     private void OnSetGroupOpen(string key, bool isOpen) => OpenGroups = [.. OpenGroups.Where(k => k != key && k != $"!{key}"), isOpen ? key : $"!{key}"];
 
     [BlexAction] private void OnSetTab(string tab) => Tab = tab;
+
+    /// <summary>Shows every AI extension, or only the first three again.</summary>
+    [BlexAction] private void OnToggleTools() => IsToolsOpen = IsToolsOpen is false;
 
     /// <summary>Whether a group is open: what the user chose, or open by default for the first one.</summary>
     public bool IsGroupOpen(string key, bool byDefault) => OpenGroups.Contains(key) || (byDefault && OpenGroups.Contains($"!{key}") is false);

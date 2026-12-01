@@ -1,15 +1,18 @@
 @inherits ExtensionPart
 
-@* A newer bit Boilerplate than bit.json's, from bit Fabric's docs MCP server: what it brings, its notes and the prompt that upgrades the project. Its X hides this version only. *@
+@* What's new in bit, from bit Fabric's docs MCP server: a newer bit Boilerplate than bit.json's, with the prompt that upgrades the project and an X that hides this version only; or, on the bit tab, the project's own version. *@
 <section class="card" aria-labelledby="update-title">
     <div class="card-head">
         <span class="card-icon" aria-hidden="true"><BitIcon IconName="@BitIconName.ProductRelease" /></span>
-        <h2 id="update-title" class="card-title app-latin-digits">@T($"bit {Release.Version} is out", $"bit {Release.Version} منتشر شد")</h2>
-        <BitButton IconOnly Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Cancel" Class="card-close"
-                   Title="@T("Hide this version", "این نسخه را پنهان کن")" AriaLabel="@T("Hide this version", "این نسخه را پنهان کن")"
-                   OnClick="() => Store.Dismiss(ExtensionSamples.UpdateCard(Release.Version))" />
+        <h2 id="update-title" class="card-title app-latin-digits">@Title</h2>
+        @if (IsNewer)
+        {
+            <BitButton IconOnly Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Cancel" Class="card-close"
+                       Title="@T("Hide this version", "این نسخه را پنهان کن")" AriaLabel="@T("Hide this version", "این نسخه را پنهان کن")"
+                       OnClick="() => Store.Dismiss(ExtensionSamples.UpdateCard(Release.Version))" />
+        }
     </div>
-    <p class="card-lead app-latin-digits">@T($"This project is on {CurrentVersion}. What's new:", $"این پروژه روی {CurrentVersion} است. چه چیزهایی تازه است:")</p>
+    <p class="card-lead app-latin-digits">@Lead</p>
     <ul class="highlights">
         @foreach (var highlight in Release.Highlights)
         {
@@ -17,7 +20,10 @@
         }
     </ul>
     <div class="update-foot">
-        <BitCopyButton Value="@UpgradePrompt" Text="@T("Copy the upgrade prompt", "کپی prompt به‌روزرسانی")" CopiedText="@T("Copied", "کپی شد")" Size="BitSize.Small" />
+        @if (IsNewer)
+        {
+            <BitCopyButton Value="@UpgradePrompt" Text="@T("Copy the upgrade prompt", "کپی prompt به‌روزرسانی")" CopiedText="@T("Copied", "کپی شد")" Size="BitSize.Small" />
+        }
         <BitLink Href="@Release.NotesUrl" Target="_blank" Class="notes">@T("Release notes", "یادداشت‌های انتشار")</BitLink>
     </div>
 </section>

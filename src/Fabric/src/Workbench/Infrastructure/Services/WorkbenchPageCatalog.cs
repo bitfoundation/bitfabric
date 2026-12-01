@@ -390,7 +390,7 @@ public static class WorkbenchPageCatalog
         // data before the extension is written: a webview, so no app shell around it. Look at it at the side bar's width
         // (device=custom&size=300x900) and wider.
         new(Components.Pages.VsCodeExtension.VsCodeExtensionPage.Key,
-            "VS Code extension",
+            "VS Code extension: the sidebar",
             "bit's view in VS Code's sidebar: the official AI extensions, prompts to copy for the template's skills, the app's addresses, the agents' tasks, the boards and pages of every Workbench running from this repository's worktrees, the telemetry consent and the stars",
             BitIconName.Code,
             typeof(Components.Pages.VsCodeExtension.VsCodeExtensionPage),
@@ -436,10 +436,64 @@ public static class WorkbenchPageCatalog
                     new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.UpdateAvailable, "A newer one is out"),
                     new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.UpdateCurrent, "Up to date")
                 ]),
-                new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.AppSwitch, "App",
+                new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.AppSwitch, "Apps",
                 [
-                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.AppRunning, "Running"),
-                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.AppStopped, "Stopped")
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.AppSeveral, "Two, in two worktrees"),
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.AppOne, "One"),
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.AppStopped, "None running")
+                ])
+            ]
+        },
+        // The same extension's tab in VS Code's editor area, where README.md opens: a webview panel beside the code, the
+        // sidebar's wide counterpart (bitfabric-internal/specs/vscode-extension.md, 2026-12-01). Look at it at a laptop's
+        // editor width (device=custom&size=1090x900).
+        new(Components.Pages.VsCodeExtension.VsCodeHomePage.Key,
+            "VS Code extension: the bit tab",
+            "bit's tab in VS Code's editor area, beside the code: what's new in bit, the prompts to copy, the boards, the running apps, the agents' tasks, the Workbenches' pages and the settings",
+            BitIconName.Code,
+            typeof(Components.Pages.VsCodeExtension.VsCodeHomePage),
+            nameof(WorkbenchStrings.CategoryBitFabric),
+            ["BitCopyButton", "BitAccordion", "BitSearchBox", "BitToggle", "BitButton"],
+            "Everything bit does for you, in one tab")
+        {
+            HasAppShell = false,
+            Switches =
+            [
+                new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.WorkbenchesSwitch, "Workbenches",
+                [
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.WorkbenchesSeveral, "Three: main and two worktrees"),
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.WorkbenchesOne, "One, the shared one"),
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.WorkbenchesNone, "None running")
+                ]),
+                new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.AppSwitch, "Apps",
+                [
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.AppSeveral, "Two, in two worktrees"),
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.AppOne, "One"),
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.AppStopped, "None running")
+                ]),
+                new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.UpdateSwitch, "bit release",
+                [
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.UpdateAvailable, "A newer one is out"),
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.UpdateCurrent, "Up to date")
+                ]),
+                new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.CardsSwitch, "Prompts",
+                [
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.CardsShown, "All shown"),
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.CardsSome, "Some hidden"),
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.CardsAll, "All hidden")
+                ]),
+                new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.ConsentSwitch, "Telemetry",
+                [
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.ConsentOn, "On, the default"),
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.ConsentOff, "Off"),
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.ConsentForced, "Off by DO_NOT_TRACK")
+                ]),
+                new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.StarSwitch, "Stars",
+                [
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.StarNotYet, "Not starred yet"),
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.StarStarred, "Starred already"),
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.StarNoGitHub, "Not signed in to GitHub"),
+                    new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.StarHidden, "Hidden")
                 ])
             ]
         },

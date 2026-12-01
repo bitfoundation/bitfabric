@@ -1,0 +1,53 @@
+@import '../../../../../Client/Bit.Fabric.Client.Core/Styles/abstracts/_bit-css-variables.scss';
+
+.section {
+    gap: 0.75rem;
+    display: flex;
+    min-width: 0;
+    padding: 1rem 1.125rem 1.125rem;
+    flex-direction: column;
+    border-radius: $bit-shape-radius-lg;
+    background-color: $bit-color-background-primary;
+    border: $bit-shape-border-width solid $bit-color-border-tertiary;
+}
+
+.section-head {
+    gap: 0.625rem;
+    display: flex;
+    align-items: center;
+}
+
+.section-icon {
+    --bit-Icon-size: 1rem;
+    --bit-Icon-color: #{$bit-color-primary};
+    width: 2rem;
+    height: 2rem;
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: $bit-shape-radius-md;
+    background-color: color-mix(in srgb, #{$bit-color-primary} 12%, transparent);
+}
+
+.section-title {
+    flex: 1;
+    margin: 0;
+    font-size: $bit-typography-fs-md;
+    font-weight: $bit-typography-fw-semibold;
+}
+
+.section-count {
+    min-width: 1.25rem;
+    padding: 0 0.4375rem;
+    line-height: 1.25rem;
+    text-align: center;
+    font-size: $bit-typography-fs-xs;
+    color: $bit-color-foreground-secondary;
+    border-radius: $bit-shape-radius-full;
+    background-color: $bit-color-background-secondary;
+    font-weight: $bit-typography-fw-semibold;
+}
+
+.section-body {
+    min-width: 0;
+}

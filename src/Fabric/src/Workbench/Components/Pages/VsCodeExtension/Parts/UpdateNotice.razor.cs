@@ -12,6 +12,15 @@ public partial class UpdateNotice
 
     [Parameter, EditorRequired] public string CurrentVersion { get; set; } = default!;
 
+    /// <summary>A newer release than the project's; false for the project's own, which the bit tab shows when none is out.</summary>
+    [Parameter] public bool IsNewer { get; set; } = true;
+
+    private string Title => IsNewer ? T($"bit {Release.Version} is out", $"bit {Release.Version} منتشر شد")
+                                    : T($"What's new in bit {Release.Version}", $"تازه‌های bit {Release.Version}");
+
+    private string Lead => IsNewer ? T($"This project is on {CurrentVersion}. What's new:", $"این پروژه روی {CurrentVersion} است. چه چیزهایی تازه است:")
+                                   : T("This project is on the newest bit. What it brought:", "این پروژه روی جدیدترین bit است. چه چیزهایی آورد:");
+
     private string UpgradePrompt => T($"Upgrade this project to bit Boilerplate {Release.Version}, keeping our own changes.",
                                       $"این پروژه را به bit Boilerplate {Release.Version} ببر و تغییرات خودمان را نگه دار.");
 }

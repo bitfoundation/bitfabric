@@ -15,7 +15,7 @@ else
 {
     var groups = Groups;
 
-    <div class="list">
+    <div class="@(Wide ? "list wide" : "list")">
         <BitSearchBox Value="@Store.BoardSearch" ValueChanged="SetSearch" Immediate DebounceTime="200"
                       Size="BitSize.Small" Placeholder="@T("Search boards", "جستجوی تابلوها")" />
 
@@ -30,7 +30,7 @@ else
             var key = $"boards-{kind}";
             var isFirst = i == 0;
 
-            <BitAccordion @key="key" Title="@KindTitle(kind)" Expanded="@(IsSearching || Store.IsGroupOpen(key, isFirst))" ExpandedChanged="open => Store.SetGroupOpen(key, open)"
+            <BitAccordion @key="key" Title="@KindTitle(kind)" Expanded="@(IsSearching || Store.IsGroupOpen(key, isFirst || Wide))" ExpandedChanged="open => Store.SetGroupOpen(key, open)"
                           ExpanderIconPlacement="BitPlacement.Start" NoBorder HeadingLevel="3" ExpanderIconName="@ExpanderIcon" ExpandedExpanderIconName="@BitIconName.ChevronDown"
                           Classes="@(new() { Root = "group", Header = "group-header", Title = "group-title", Content = "group-content", Actions = "group-actions" })">
                 <Actions>

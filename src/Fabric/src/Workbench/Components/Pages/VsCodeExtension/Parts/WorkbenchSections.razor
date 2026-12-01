@@ -1,15 +1,15 @@
 @inherits ExtensionPart
 
-@* What runs from this repository and its worktrees: the app, the agents' tasks, the boards and the Workbenches' pages. *@
+@* What runs from this repository and its worktrees: its apps, the agents' tasks, the boards and the Workbenches' pages. *@
 <div class="sections">
-    <ExtensionPane Store="Store" Key="app" Title="@T("Your app", "اپ شما")">
+    <ExtensionPane Store="Store" Key="apps" Title="@T("Running apps", "اپ‌های در حال اجرا")" Count="@CountOf(Workspace?.Apps.Length)" CountLabel="@T("Running apps", "اپ‌های در حال اجرا")">
         @if (IsFailed)
         {
-            <ReadFailure Store="Store" OnRetry="OnRetry" Message="@T("Couldn't read the running app.", "اپ در حال اجرا خوانده نشد.")" />
+            <ReadFailure Store="Store" OnRetry="OnRetry" Message="@T("Couldn't read the running apps.", "اپ‌های در حال اجرا خوانده نشدند.")" />
         }
         else
         {
-            <AppLinks Store="Store" Links="@(Workspace?.App ?? [])" />
+            <RunningApps Store="Store" Apps="@(Workspace?.Apps ?? [])" />
         }
     </ExtensionPane>
 

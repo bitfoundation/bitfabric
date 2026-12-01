@@ -67,3 +67,8 @@
     justify-self: start;
     font-size: $bit-typography-fs-xs;
 }
+
+::deep .tools-more {
+    align-self: flex-start;
+    margin-inline-start: -0.5rem;
+}

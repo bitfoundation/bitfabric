@@ -1,0 +1,16 @@
+@inherits ExtensionPart
+
+@* A section of the bit tab: a card with its icon, title and count, and what it holds. *@
+<section class="section" aria-labelledby="@HeadingId">
+    <header class="section-head">
+        <span class="section-icon" aria-hidden="true"><BitIcon IconName="@IconName" /></span>
+        <h2 id="@HeadingId" class="section-title">@Title</h2>
+        @if (Count is { } count)
+        {
+            <span class="section-count">@N(count)</span>
+        }
+    </header>
+    <div class="section-body">
+        @ChildContent
+    </div>
+</section>

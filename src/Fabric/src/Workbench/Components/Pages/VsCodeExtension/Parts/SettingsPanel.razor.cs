@@ -10,9 +10,6 @@ namespace Bit.Fabric.Workbench.Components.Pages.VsCodeExtension.Parts;
 /// </summary>
 public partial class SettingsPanel
 {
-    /// <summary>"on", "off" or "forced" (off by a variable on this computer), from the scenario's switch.</summary>
-    [Parameter, EditorRequired] public string Consent { get; set; } = default!;
-
     /// <summary>The cards hidden in this view, the switch's and the user's.</summary>
     [Parameter, EditorRequired] public IReadOnlySet<string> Hidden { get; set; } = default!;
 

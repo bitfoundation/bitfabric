@@ -58,17 +58,20 @@ public enum ExtensionTaskState
     Done
 }
 
-/// <summary>The running app's addresses, from its Aspire AppHost.</summary>
-public sealed record ExtensionAppLink(string Key, ExtensionText Label, ExtensionText Purpose, string Url, string IconName);
+/// <summary>
+/// An app running from one of the repository's working trees, from its Aspire AppHost: the folder and branch it runs from,
+/// the app on this computer, its public link for phones and teammates, the Aspire dashboard and the inbox of its emails.
+/// </summary>
+public sealed record ExtensionRunningApp(string Key, string Folder, string Branch, string WebUrl, string TunnelUrl, string DashboardUrl, string MailUrl);
 
-/// <summary>A newer bit Boilerplate release than the project's bit.json, with its highlights.</summary>
+/// <summary>A bit Boilerplate release with its highlights: a newer one than the project's bit.json, or the project's own.</summary>
 public sealed record ExtensionRelease(string Version, ExtensionText[] Highlights, string NotesUrl);
 
 /// <summary>Everything the sidebar shows for the folder open in VS Code.</summary>
 public sealed record ExtensionProject(string Name, string TemplateVersion, string Folder, string Branch, AiTool[] Tools, ExtensionPrompt[] Prompts, ExtensionRelease? Release);
 
 /// <summary>What the running Workbenches of the repository and its worktrees have: their pages, boards and tasks.</summary>
-public sealed record ExtensionWorkspace(ExtensionWorkbench[] Workbenches, ExtensionBoard[] Boards, ExtensionTask[] Tasks, ExtensionAppLink[] App);
+public sealed record ExtensionWorkspace(ExtensionWorkbench[] Workbenches, ExtensionBoard[] Boards, ExtensionTask[] Tasks, ExtensionRunningApp[] Apps);
 
 /// <summary>
 /// The sample world of the VS Code extension's design: the project "YourApp" in its main clone, with two worktrees of
@@ -103,7 +106,8 @@ public static class ExtensionSamples
     public const string UpdateCurrent = "current";
 
     public const string AppSwitch = "app";
-    public const string AppRunning = "running";
+    public const string AppSeveral = "several";
+    public const string AppOne = "one";
     public const string AppStopped = "stopped";
 
     public const string AiToolsCard = "ai-tools";
@@ -120,7 +124,7 @@ public static class ExtensionSamples
 
     public static ExtensionProject Project(bool withRelease) => new("YourApp", "11.0.0", Folder, "main", Tools, Prompts, withRelease ? Release : null);
 
-    public static ExtensionWorkspace Workspace(string workbenches, bool appRunning)
+    public static ExtensionWorkspace Workspace(string workbenches, string apps)
     {
         ExtensionWorkbench[] running = workbenches switch
         {
@@ -134,7 +138,12 @@ public static class ExtensionSamples
         return new(running,
                    [.. Boards.Where(board => keys.Contains(board.WorkbenchKey))],
                    [.. Tasks.Where(task => keys.Contains(task.WorkbenchKey))],
-                   appRunning ? App : []);
+                   apps switch
+                   {
+                       AppStopped => [],
+                       AppOne => [Apps[0]],
+                       _ => Apps
+                   });
     }
 
     public static string DesktopUrl(AiDesktopLink link) => string.Format(CultureInfo.InvariantCulture, link.UrlFormat, Uri.EscapeDataString(Folder));
@@ -173,7 +182,7 @@ public static class ExtensionSamples
         new("port", PromptGroup.Build, "port", BitIconName.Switch,
             new("Bring an old app over", "آوردن یک اپ قدیمی"),
             new("Port my old shop in ./legacy into this project, with the same features.",
-                "فروشگاه قدیمی‌ام در ‎./legacy را با همان امکانات به این پروژه port کن.")),
+                "فروشگاه قدیمی‌ام را که در پوشه‌ی legacy است، با همان امکانات به این پروژه port کن.")),
         new("entity", PromptGroup.Build, "scaffold-entity", BitIconName.Database,
             new("A new kind of data", "یک نوع داده‌ی تازه"),
             new("Add products with a name, a price and stock, with their list and edit pages.",
@@ -207,6 +216,14 @@ public static class ExtensionSamples
             new("Write tests for the bookings page, like a real user would use it, and run them.",
                 "برای صفحه‌ی رزرو تست بنویس، همان‌طور که یک کاربر واقعی از آن استفاده می‌کند، و اجرایشان کن."))
     ];
+
+    /// <summary>The release the project is on, whose highlights the bit tab shows when no newer one is out.</summary>
+    public static readonly ExtensionRelease Current = new("11.0.0",
+    [
+        new("Boards in the Workbench, to see options side by side", "تابلوها در Workbench، برای دیدن گزینه‌ها کنار هم"),
+        new("Your AI runs the Android app on your phone", "AI شما اپ Android را روی موبایلتان اجرا می‌کند"),
+        new("Every worktree gets a Workbench of its own", "هر worktree یک Workbench مخصوص خودش دارد")
+    ], "https://github.com/bitfoundation/bitfabric/releases");
 
     private static readonly ExtensionRelease Release = new("11.0.1",
     [
@@ -263,14 +280,12 @@ public static class ExtensionSamples
     [
         new("t-bookings", "main", new("Bookings page", "صفحه‌ی رزرو"), ExtensionTaskState.Waiting, 3, 7, 1),
         new("t-checkout", "main", new("Fix checkout", "درست کردن پرداخت"), ExtensionTaskState.Working, 4, 6, 0),
-        new("t-deploy", "main", new("Deploy to Test", "deploy روی Test"), ExtensionTaskState.Done, 5, 5, 0)
+        new("t-deploy", "main", new("Deploy to Test", "انتشار روی Test"), ExtensionTaskState.Done, 5, 5, 0)
     ];
 
-    private static readonly ExtensionAppLink[] App =
+    private static readonly ExtensionRunningApp[] Apps =
     [
-        new("web", new("Your app", "اپ شما"), new("On this computer", "روی همین کامپیوتر"), "http://localhost:5030", BitIconName.Globe),
-        new("tunnel", new("Public link", "لینک عمومی"), new("For phones and teammates", "برای موبایل و هم‌تیمی‌ها"), "https://calm-river-42.trycloudflare.com", BitIconName.Share),
-        new("dashboard", new("Aspire dashboard", "داشبورد Aspire"), new("Logs, traces and health", "لاگ‌ها، trace ها و سلامت"), "https://localhost:17030", BitIconName.Diagnostic),
-        new("mail", new("Emails", "ایمیل‌ها"), new("Where the app's emails land", "جایی که ایمیل‌های اپ می‌رسند"), "http://localhost:8025", BitIconName.Mail)
+        new("main", "your-app", "main", "http://localhost:5030", "https://calm-river-42.trycloudflare.com", "https://localhost:17030", "http://localhost:8025"),
+        new("bookings", "bookings", "alex/42/bookings", "http://localhost:5031", "https://quiet-forest-17.trycloudflare.com", "https://localhost:17031", "http://localhost:8026")
     ];
 }

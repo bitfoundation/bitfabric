@@ -1,0 +1,169 @@
+@import '../../../../../Client/Bit.Fabric.Client.Core/Styles/abstracts/_bit-css-variables.scss';
+
+// The page fills an editor tab, on the editor's own background.
+.tab {
+    min-height: 100dvh;
+    box-sizing: border-box;
+    font-size: $bit-typography-fs-sm;
+    color: $bit-color-foreground-primary;
+    background-color: $bit-color-background-secondary;
+}
+
+// VS Code's own tab strip above the page, bit's tab open beside the code's.
+.editor-tabs {
+    display: flex;
+    overflow: hidden;
+    min-height: 2.1875rem;
+    background-color: $bit-color-background-tertiary;
+    border-bottom: $bit-shape-border-width solid $bit-color-border-tertiary;
+}
+
+.editor-tab {
+    --bit-Icon-color: #{$bit-color-foreground-secondary};
+    gap: 0.5rem;
+    display: flex;
+    padding: 0 0.875rem;
+    align-items: center;
+    white-space: nowrap;
+    font-size: $bit-typography-fs-xs;
+    color: $bit-color-foreground-secondary;
+    border-inline-end: $bit-shape-border-width solid $bit-color-border-tertiary;
+
+    &.active {
+        color: $bit-color-foreground-primary;
+        background-color: $bit-color-background-secondary;
+        box-shadow: inset 0 2px 0 $bit-color-primary;
+    }
+}
+
+.tab-mark {
+    width: 1rem;
+    height: 1rem;
+    display: grid;
+    place-items: center;
+    color: $bit-color-primary-text;
+    font-size: $bit-typography-fs-2xs;
+    border-radius: $bit-shape-radius-xs;
+    background-color: $bit-color-primary;
+    font-weight: $bit-typography-fw-bold;
+}
+
+.home {
+    gap: 1rem;
+    display: flex;
+    margin: 0 auto;
+    max-width: 78rem;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 1.75rem clamp(1rem, 3vw, 2.5rem) 3rem;
+}
+
+// The project: bit's mark, its name and where it is, the Workbench and the star.
+.hero {
+    gap: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding-bottom: 0.25rem;
+}
+
+.mark {
+    width: 3.5rem;
+    height: 3.5rem;
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    color: $bit-color-primary-text;
+    font-size: $bit-typography-fs-2xl;
+    border-radius: $bit-shape-radius-lg;
+    background-color: $bit-color-primary;
+    font-weight: $bit-typography-fw-bold;
+    box-shadow: $bit-box-shadow-card;
+}
+
+.hero-text {
+    gap: 0.25rem;
+    flex: 1;
+    min-width: 14rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-title {
+    margin: 0;
+    line-height: 1.2;
+    font-size: $bit-typography-fs-2xl;
+    font-weight: $bit-typography-fw-bold;
+}
+
+.hero-facts {
+    gap: 0.25rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    font-size: $bit-typography-fs-xs;
+    color: $bit-color-foreground-secondary;
+}
+
+.fact {
+    --bit-Icon-color: #{$bit-color-foreground-secondary};
+    gap: 0.25rem;
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+
+    &.folder {
+        font-family: $bit-typography-font-family-mono;
+    }
+}
+
+.hero-actions {
+    gap: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+// The prompts and the boards take the room; what runs and the settings sit beside them.
+.columns {
+    gap: 1rem;
+    display: grid;
+    align-items: start;
+    grid-template-columns: minmax(0, 1.75fr) minmax(18rem, 1fr);
+
+    @media (max-width: 56rem) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.main-column,
+.side-column {
+    gap: 1rem;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.skeleton {
+    --bit-Shimmer-background: #{$bit-color-background-primary};
+    --bit-Shimmer-color: #{$bit-color-background-tertiary};
+    gap: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.skeleton-columns {
+    gap: 1rem;
+    display: grid;
+    grid-template-columns: 1.75fr 1fr;
+}
+
+.state {
+    padding: 4rem 1rem;
+}
+
+.state-actions {
+    gap: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}

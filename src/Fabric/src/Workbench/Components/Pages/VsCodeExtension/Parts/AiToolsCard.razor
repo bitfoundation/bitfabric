@@ -14,7 +14,7 @@
            "این‌ها extension های رسمی هستند. هر کدام را که می‌خواهید نصب کنید، یا همین پوشه را در اپ دسکتاپ خودشان باز کنید.")
     </p>
     <ul class="tools">
-        @foreach (var tool in Ordered)
+        @foreach (var tool in Shown)
         {
             <li class="tool">
                 <span class="tool-mark" style="--data-color:@tool.BrandColor" aria-hidden="true">@tool.Monogram</span>
@@ -41,4 +41,9 @@
             </li>
         }
     </ul>
+    @if (MoreCount > 0)
+    {
+        <BitButton Variant="BitVariant.Text" Size="BitSize.Small" Class="tools-more" IconName="@(Store.IsToolsOpen ? BitIconName.ChevronUp : BitIconName.ChevronDown)"
+                   aria-expanded="@(Store.IsToolsOpen ? "true" : "false")" OnClick="Store.ToggleTools">@ToggleText</BitButton>
+    }
 </section>

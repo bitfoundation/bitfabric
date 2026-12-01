@@ -13,6 +13,9 @@ public partial class BoardsList
 
     [Parameter, EditorRequired] public ExtensionWorkbench[] Workbenches { get; set; } = [];
 
+    /// <summary>On the bit tab: each group's boards side by side as cards.</summary>
+    [Parameter] public bool Wide { get; set; }
+
     private bool IsSearching => string.IsNullOrWhiteSpace(Store.BoardSearch) is false;
 
     private List<(WorkbenchBoardKind Kind, List<ExtensionBoard> Boards)> Groups =>

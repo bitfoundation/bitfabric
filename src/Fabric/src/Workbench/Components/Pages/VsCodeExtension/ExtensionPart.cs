@@ -28,6 +28,23 @@ public abstract partial class ExtensionPart : WorkbenchComponentBase
     /// <summary>The chevron of a folded pane or group, pointing the way the text reads, as VS Code's tree does; open, it points down.</summary>
     protected string ExpanderIcon => Scenario.IsRtl ? BitIconName.ChevronLeft : BitIconName.ChevronRight;
 
+    /// <summary>"on", "off" or "forced", from the view's Telemetry switch.</summary>
+    protected string Consent => Scenario.GetSwitch(ExtensionSamples.ConsentSwitch) ?? ExtensionSamples.ConsentOn;
+
+    /// <summary>Starred already before this view, as GET /user/starred/{owner}/{repo} would tell.</summary>
+    protected bool WasStarred => Scenario.GetSwitch(ExtensionSamples.StarSwitch) is ExtensionSamples.StarStarred;
+
+    /// <summary>Whether the GitHub CLI is signed in to github.com, as bit CLI's setup leaves it.</summary>
+    protected bool HasGitHub => Scenario.GetSwitch(ExtensionSamples.StarSwitch) is not ExtensionSamples.StarNoGitHub;
+
+    /// <summary>The cards hidden in this view: the ones the Cards and Stars switches start hidden, and the user's.</summary>
+    protected HashSet<string> HiddenCards(ExtensionProject? project) => Store.Hidden([.. Scenario.GetSwitch(ExtensionSamples.CardsSwitch) switch
+    {
+        ExtensionSamples.CardsSome => ExtensionSamples.SomeHidden,
+        ExtensionSamples.CardsAll => [ExtensionSamples.AiToolsCard, .. (project?.Prompts ?? []).Select(prompt => ExtensionSamples.PromptCard(prompt.Key))],
+        _ => []
+    }, .. Scenario.GetSwitch(ExtensionSamples.StarSwitch) is ExtensionSamples.StarHidden ? [ExtensionSamples.StarCard] : Array.Empty<string>()]);
+
     protected string Ago(int days) => days switch
     {
         0 => T("today", "امروز"),

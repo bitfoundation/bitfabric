@@ -14,9 +14,6 @@ public partial class StartSections
     /// <summary>Whether the star card shows here; the one-column layout puts it further down, above the settings.</summary>
     [Parameter] public bool ShowStar { get; set; }
 
-    [Parameter] public bool WasStarred { get; set; }
-
-    [Parameter] public bool HasGitHub { get; set; }
 
     /// <summary>How many prompts show, beside the pane's title; nothing when the user hid them all.</summary>
     private int? PromptCount => Project.Prompts.Count(prompt => Hidden.Contains(ExtensionSamples.PromptCard(prompt.Key)) is false) is > 0 and var count ? count : null;

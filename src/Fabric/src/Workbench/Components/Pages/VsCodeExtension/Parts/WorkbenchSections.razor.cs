@@ -2,7 +2,7 @@ using Bit.Fabric.Workbench.Components.Pages.VsCodeExtension.Data;
 
 namespace Bit.Fabric.Workbench.Components.Pages.VsCodeExtension.Parts;
 
-/// <summary>The panes of what runs from the repository: the app, the agents' tasks, the boards and the Workbenches' pages.</summary>
+/// <summary>The panes of what runs from the repository: its running apps, the agents' tasks, the boards and the Workbenches' pages.</summary>
 public partial class WorkbenchSections
 {
     /// <summary>What the running Workbenches have; null while it can't be read.</summary>

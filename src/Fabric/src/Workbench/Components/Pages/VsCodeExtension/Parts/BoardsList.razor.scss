@@ -62,3 +62,20 @@
     font-size: $bit-typography-fs-xs;
     color: $bit-color-foreground-secondary;
 }
+
+// On the bit tab, a group's boards are cards side by side.
+.wide .links {
+    gap: 0.5rem;
+    display: grid;
+    padding-top: 0.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+}
+
+.wide ::deep .link {
+    height: 100%;
+    box-sizing: border-box;
+    padding: 0.625rem 0.75rem;
+    border-radius: $bit-shape-radius-md;
+    background-color: $bit-color-background-primary;
+    border: $bit-shape-border-width solid $bit-color-border-tertiary;
+}
