@@ -126,7 +126,7 @@ public sealed class CliTelemetry
 
                 if (endpoints.OtlpEndpoint is { } endpoint)
                 {
-                    // Not gzipped: the Aspire dashboard answers a gzipped OTLP/HTTP request with 500.
+                    // Not gzipped: the Aspire dashboard answers a gzipped OTLP/HTTP request with 500 (microsoft/aspire#22824).
                     options.AddOtlpExporter(otlp =>
                     {
                         otlp.Endpoint = endpoint;

@@ -36,7 +36,7 @@ public sealed class RunSampler(double ratio) : IBelemetryProcessor
 
     /// <summary>
     /// A metric goes only with a point that changed since the last export: the end of a run flushes twice, and Belemetry
-    /// would otherwise post the second time a request with no point in it.
+    /// would otherwise post the second time a request with no point in it (bitfoundation/bitplatform#15571).
     /// </summary>
     public bool OnMetric(BelemetryMetric metric) => Muted is false && metric.Points.Exists(p => p.HasDeltaUpdate);
 }
