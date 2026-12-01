@@ -115,7 +115,7 @@ public partial class EvaluationTests
 
         var kept = await Kept(server, EvaluationSource.Ask, startedAt, concern);
         Assert.HasCount(2, kept, "Each question keeps one record, of the concern behind it.");
-        Assert.IsFalse((await Kept(server, EvaluationSource.Ask, startedAt)).Any(record => record.Concerns!.Contains("Check it again.") || record.Concerns.Contains(FakeEvaluator.Answer)),
+        Assert.DoesNotContain(record => record.Concerns!.Contains("Check it again.") || record.Concerns.Contains(FakeEvaluator.Answer), await Kept(server, EvaluationSource.Ask, startedAt),
             "Never the question or the answer.");
 
         var empty = await mcp.CallToolAsync(PublicMcp.AskToolName, new Dictionary<string, object?>(), cancellationToken: TestContext.CancellationToken);
