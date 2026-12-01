@@ -1,4 +1,5 @@
 using System.Security.Cryptography;
+using Bit.Fabric.Server.Api.Features.Growth;
 using Bit.Fabric.Server.Api.Features.Monitoring.Models;
 using Bit.Fabric.Server.Api.Features.Monitoring.Services;
 using Bit.Fabric.Shared.Features.Diagnostic;
@@ -263,6 +264,8 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
             ["resource"] = resource.Resource
         };
 
+        GrowthMetrics.Connect(approved: false, isReconnect: existing is not null, joinsProject: request.ProjectId is not null, existing?.Environment ?? environment);
+
         return new() { AuthorizeUrl = QueryHelpers.AddQueryString(authorizationServer.AuthorizationEndpoint!, authorize) };
     }
 
@@ -308,6 +311,7 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
         var now = TimeProvider.GetUtcNow();
 
         var project = await DbContext.Monitorings.Include(p => p.Connection).FirstOrDefaultAsync(p => p.Address == pending.Address, cancellationToken);
+        var isReconnect = project is not null;
 
         if (project is null)
         {
@@ -379,6 +383,8 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
 
         await DbContext.SaveChangesAsync(cancellationToken);
 
+        GrowthMetrics.Connect(approved: true, isReconnect, joinsProject: pending.ProjectId is not null, project.Environment);
+
         // The first round right away, so the customer sees their app's parts as soon as they're back.
         await prober.Probe(project.Id, cancellationToken);
 
@@ -412,14 +418,24 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
     public async Task<MonitoringDto> Disconnect(Guid id, CancellationToken cancellationToken)
     {
         // Without the Version check the other updates make, as SetLocations: the probe job writes the row every minute.
-        // Nothing reads the app from here on, so whatever it was is no data now.
-        var updated = await DbContext.Monitorings.Where(project => project.Id == id)
-                                              .ExecuteUpdateAsync(setters => setters.SetProperty(project => project.ConnectionStatus, ProjectConnectionStatus.Disconnected)
-                                                                                    .SetProperty(project => project.ConnectionProblem, (string?)null)
-                                                                                    .SetProperty(project => project.Health, ProjectHealth.NoData), cancellationToken);
+        // Nothing reads the app from here on, so whatever it was is no data now. Only one still connected changes, so a request
+        // the client retries after its first try went through is counted once.
+        var disconnected = await DbContext.Monitorings.Where(project => project.Id == id && project.ConnectionStatus != ProjectConnectionStatus.Disconnected)
+                                                   .ExecuteUpdateAsync(setters => setters.SetProperty(project => project.ConnectionStatus, ProjectConnectionStatus.Disconnected)
+                                                                                         .SetProperty(project => project.ConnectionProblem, (string?)null)
+                                                                                         .SetProperty(project => project.Health, ProjectHealth.NoData), cancellationToken);
 
-        if (updated is 0)
+        if (disconnected is 0 && await DbContext.Monitorings.AnyAsync(project => project.Id == id, cancellationToken) is false)
             throw new ResourceNotFoundException(Localizer[nameof(AppStrings.ResourceNotFoundException)]);
+
+        // Counted as soon as the row changed, so a cleanup below that fails, and a retry that then changes nothing, still
+        // leave the disconnection counted once. The cleanup doesn't change this row.
+        var monitoring = await DbContext.Monitorings.AsNoTracking().FirstAsync(project => project.Id == id, cancellationToken);
+
+        if (disconnected is not 0)
+        {
+            GrowthMetrics.Disconnected(problem: null, monitoring.Environment);
+        }
 
         // The approval's tokens go: bit Fabric keeps no key to an app it no longer watches. The app has no way to be told
         // (the template has no RFC 7009 revocation endpoint), so its session of bit Fabric ends when it expires, or at once
@@ -431,7 +447,7 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
         await DbContext.ProjectIncidents.Where(incident => incident.MonitoringId == id && incident.EndedAt == null)
                                         .ExecuteUpdateAsync(setters => setters.SetProperty(incident => incident.NextEscalationAt, (DateTimeOffset?)null), cancellationToken);
 
-        return (await DbContext.Monitorings.AsNoTracking().FirstAsync(project => project.Id == id, cancellationToken)).Map();
+        return monitoring.Map();
     }
 
     /// <inheritdoc cref="IMonitoringsController.ExportHistoryUri"/>

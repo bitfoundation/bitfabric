@@ -2,6 +2,12 @@
 
 <article class="card level-@Card.Level.ToString().ToLowerInvariant() size-@Size @(IsEditing ? "editing" : null) @(Card.IsMadeByAi ? "mine" : null)"
          id="@($"card-{Card.Key}")" aria-label="@Localizer[Card.TitleKey]">
+    @if (Card.IsNew)
+    {
+        @* In the card's corner, over its edge: a card the app's latest metrics made possible. *@
+        <BitTag Text="@Localizer[nameof(WorkbenchStrings.TelemetryNew)]" Title="@Localizer[nameof(WorkbenchStrings.TelemetryNewTip)]"
+                Color="BitColor.Primary" Variant="BitVariant.Fill" Size="BitSize.Small" Shape="BitShape.Pill" Class="new-chip" />
+    }
     <header class="card-head">
         @if (IsEditing)
         {

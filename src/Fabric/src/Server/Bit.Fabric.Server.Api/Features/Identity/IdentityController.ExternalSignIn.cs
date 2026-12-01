@@ -1,3 +1,4 @@
+using Bit.Fabric.Server.Api.Features.Growth;
 
 namespace Bit.Fabric.Server.Api.Features.Identity;
 
@@ -114,6 +115,11 @@ public partial class IdentityController
 
                     throw new ResourceValidationException(addLoginResult.Errors.Select(e => new LocalizedString(e.Code, e.Description)).ToArray()).WithData("UserId", user.Id);
                 }
+            }
+
+            if (isNewUser)
+            {
+                GrowthMetrics.AccountCreated(GrowthMetrics.ViaExternal, info.LoginProvider);
             }
 
             if (isNewUser is false && wasConfirmed is false)

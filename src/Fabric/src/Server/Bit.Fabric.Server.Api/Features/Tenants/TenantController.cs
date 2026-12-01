@@ -1,3 +1,4 @@
+using Bit.Fabric.Server.Api.Features.Growth;
 using Bit.Fabric.Server.Shared;
 using Bit.Fabric.Shared.Features.Chatbot;
 using Bit.Fabric.Shared.Features.Tenants;
@@ -141,8 +142,14 @@ public partial class TenantController : AppControllerBase, ITenantController
         var tenant = await DbContext.Tenants.FindAsync([tenantId], cancellationToken)
             ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.TenantCouldNotBeFound)]);
 
-        var user = await userManager.FindUser(new() { Email = request.Email, PhoneNumber = request.PhoneNumber })
-            ?? await userManager.CreateUserWithDemoRole(new IdentityRequestDto { Email = request.Email, PhoneNumber = request.PhoneNumber }); // Creates the user with a random password. The user can reset it later.
+        var user = await userManager.FindUser(new() { Email = request.Email, PhoneNumber = request.PhoneNumber });
+
+        if (user is null)
+        {
+            // Creates the user with a random password. The user can reset it later.
+            user = await userManager.CreateUserWithDemoRole(new IdentityRequestDto { Email = request.Email, PhoneNumber = request.PhoneNumber });
+            GrowthMetrics.AccountCreated(GrowthMetrics.ViaInvitation);
+        }
 
         if (await DbContext.TenantMemberships.AnyAsync(tm => tm.TenantId == tenantId && tm.UserId == user.Id, cancellationToken))
             throw new BadRequestException(Localizer[nameof(AppStrings.UserIsAlreadyInTenantErrorMessage)]);

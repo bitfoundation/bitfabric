@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using System.Text.RegularExpressions;
+using Bit.Fabric.Server.Api.Features.Growth;
 using Bit.Fabric.Server.Api.Features.Licensing.Models;
 using Bit.Fabric.Server.Api.Features.Projects;
 using Bit.Fabric.Server.Api.Features.Projects.Models;
@@ -74,6 +75,8 @@ public partial class LicenseController : AppControllerBase, ILicenseController
             return new() { License = raced.Document };
         }
 
+        GrowthMetrics.TrialStarted(trial);
+
         return new() { License = trial.Document };
     }
 
@@ -97,6 +100,12 @@ public partial class LicenseController : AppControllerBase, ILicenseController
         var project = await DbContext.Projects.IgnoreQueryFilters()
             .Include(project => project.Members.Where(member => member.UserId == userId))
             .FirstOrDefaultAsync(project => project.TenantId == team.Id && project.BitProjectId == request.Project, cancellationToken);
+
+        // What the business numbers tell of this License (See GrowthMetrics.LicenseIssued): the team's project before it, and
+        // the codebase's Trial.
+        var newProject = project is null;
+        var licensedBefore = project is { } known && await DbContext.IssuedLicenses.IgnoreQueryFilters().AnyAsync(license => license.ProjectId == known.Id, cancellationToken);
+        var trial = await DbContext.ProjectTrials.AsNoTracking().FirstOrDefaultAsync(row => row.Id == request.Project, cancellationToken);
 
         if (project is null)
         {
@@ -140,6 +149,8 @@ public partial class LicenseController : AppControllerBase, ILicenseController
         await DbContext.IssuedLicenses.AddAsync(license, cancellationToken);
 
         await DbContext.SaveChangesAsync(cancellationToken);
+
+        GrowthMetrics.LicenseIssued(license, newProject, licensedBefore, trial);
 
         return new()
         {
