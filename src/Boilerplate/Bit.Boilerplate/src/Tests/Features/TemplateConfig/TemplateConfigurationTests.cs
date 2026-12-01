@@ -641,6 +641,9 @@ public class TemplateConfigurationTests
         {
             var tokens = template.RootElement.GetProperty("symbols")
                 .EnumerateObject()
+                // Only the port generators: SeedPassword's random number is meant to replace its digits in the docs'
+                // prose too, where they tell the developer the seeded accounts' password.
+                .Where(symbol => symbol.Value.TryGetProperty("generator", out var generator) && generator.GetString() is "port")
                 .Select(symbol => symbol.Value.TryGetProperty("replaces", out var replaces) ? replaces.GetString() : null)
                 .Where(replaces => replaces is not null && replaces.All(char.IsAsciiDigit))
                 .Select(replaces => replaces!)
@@ -854,10 +857,11 @@ public class TemplateConfigurationTests
     }
 
     /// <summary>
-    /// <c>helpUrl</c> is not part of the project. <c>apiServerUrl</c> and <c>webAppUrl</c> are free text that their
-    /// <c>replaces</c> already write throughout the project.
+    /// <c>helpUrl</c> is not part of the project. <c>apiServerUrl</c>, <c>webAppUrl</c> and <c>landingPageUrl</c> are free
+    /// text that their <c>replaces</c> already write throughout the project (<c>landingPageUrl</c>'s through
+    /// <c>normalizedLandingPageUrl</c>).
     /// </summary>
-    private static readonly string[] parametersNotWorthRecording = ["helpUrl", "apiServerUrl", "webAppUrl"];
+    private static readonly string[] parametersNotWorthRecording = ["helpUrl", "apiServerUrl", "webAppUrl", "landingPageUrl"];
 
     /// <summary>
     /// The first conditional directive on a line, in any host syntax, with its keyword captured. Deliberately
