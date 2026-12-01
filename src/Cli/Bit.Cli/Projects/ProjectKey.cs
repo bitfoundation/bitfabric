@@ -91,13 +91,47 @@ public sealed record ProjectKey(string? ProjectId, string? Git, string Name)
     }
 
     /// <summary>
-    /// A path as a key: absolute, <c>/</c> between its parts, no trailing <c>/</c>, links left as they are, and lower-case on
-    /// Windows, whose paths ignore case, so <c>D:\Repo\.git</c> and <c>d:/repo/.git</c> are one key.
+    /// A path as a key: absolute, <c>/</c> between its parts, no trailing <c>/</c>, and lower-case on Windows, whose paths
+    /// ignore case, so <c>D:\Repo\.git</c> and <c>d:/repo/.git</c> are one key. Elsewhere its links are followed, as git
+    /// follows them in the path it writes into a worktree's <c>.git</c> file: on macOS, <c>/var</c> is a link to
+    /// <c>/private/var</c>, so a clone and its worktrees would otherwise get two keys.
     /// </summary>
     public static string Normalize(string path)
     {
-        var full = Path.TrimEndingDirectorySeparator(Path.GetFullPath(path)).Replace('\\', '/');
+        var full = Path.TrimEndingDirectorySeparator(Path.GetFullPath(path));
+
+        if (OperatingSystem.IsWindows() is false)
+        {
+            full = WithLinksFollowed(full);
+        }
+
+        full = full.Replace('\\', '/');
 
         return OperatingSystem.IsWindows() ? full.ToLowerInvariant() : full;
+    }
+
+    /// <summary>The path with each of its folders that is a link replaced by where the link leads, as far as they exist.</summary>
+    private static string WithLinksFollowed(string full)
+    {
+        var root = Path.GetPathRoot(full)!;
+        var current = root;
+
+        foreach (var part in full[root.Length..].Split(Path.DirectorySeparatorChar, StringSplitOptions.RemoveEmptyEntries))
+        {
+            current = Path.Combine(current, part);
+
+            try
+            {
+                if (new DirectoryInfo(current) is { Exists: true, LinkTarget: not null } link && link.ResolveLinkTarget(returnFinalTarget: true) is { } target)
+                {
+                    current = Path.TrimEndingDirectorySeparator(target.FullName);
+                }
+            }
+            catch (Exception exp) when (exp is IOException or UnauthorizedAccessException)
+            {
+            }
+        }
+
+        return current;
     }
 }
