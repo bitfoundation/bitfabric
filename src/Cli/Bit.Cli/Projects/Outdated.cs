@@ -1,3 +1,4 @@
+using System.Net;
 using System.Net.Http.Headers;
 using System.Text.Json;
 using System.Text.RegularExpressions;
@@ -13,43 +14,78 @@ public enum PinKind
     Sdk
 }
 
-/// <summary>A version the project pins: what, where (a file and its line) and the version it names.</summary>
-public sealed record Pin(PinKind Kind, string Name, string Current, string File, int Line);
+/// <summary>
+/// A version the project pins: what, where (a file and its line) and the version it names. <see cref="Framework"/> is the .NET
+/// version of the <c>Directory.Packages.props</c> group it is in, as in bit Boilerplate's own, whose groups say
+/// <c>Condition="'$(framework)' == 'net10.0'"</c>; null for a pin every .NET version shares.
+/// </summary>
+public sealed record Pin(PinKind Kind, string Name, string Current, string File, int Line)
+{
+    public string? Framework { get; init; }
+}
 
 /// <summary>
-/// A pin with a newer version out, and the places that pin it. When a hold covers it, <paramref name="Newest"/> is the newest
-/// the hold allows and <paramref name="HeldBack"/> the newer one it holds back.
+/// A pin with a newer version out, and the places that pin it. When a hold skips the newest, <paramref name="Newest"/> is the
+/// newest it doesn't skip and <paramref name="HeldBack"/> the skipped one. <see cref="Cap"/> is the package cap of bit
+/// Boilerplate it moved no higher than, and <see cref="Advisory"/> the advisory that moved it past that cap or a hold.
 /// </summary>
 public sealed record OutdatedPin(PinKind Kind, string Name, string Current, string Newest, IReadOnlyList<Pin> Places, Hold? Hold = null, string? HeldBack = null)
 {
     public bool IsOutdated => VersionOrder.Compare(Newest, Current) > 0;
+
+    public string? Cap { get; init; }
+
+    public string? Advisory { get; init; }
 }
 
 /// <summary>
-/// A version held back on purpose, as a row of <c>.github/dependency-holds.md</c>: the package (<c>*</c> matches any part of
-/// its name), the version it stays on (a whole version, or a major or major.minor whose newer releases it still takes), the
-/// folder it applies to (empty: everywhere) and why. A pin outside that version, like a .NET 11 pin of a package held at 10,
-/// isn't held.
+/// A version the dependency update skips on purpose, as a row of <c>.github/dependency-holds.md</c>: the package (<c>*</c>
+/// matches any part of its name), the one version that failed, where it applies (a folder from the one that holds .github, a
+/// .NET version such as <c>net10.0</c>, or empty for everywhere) and why. Only that version is skipped: a newer one is tried
+/// again, and once the pin is past it, the row is obsolete. A vulnerable version is never kept by one.
 /// </summary>
-public sealed record Hold(string Package, string HeldAt, string? In, string Why, string File, int Line)
+public sealed record Hold(string Package, string Skip, string? In, string Why, string File, int Line)
 {
-    public bool Covers(Pin pin, string root) =>
+    /// <summary>Whether it applies to a pin. <paramref name="framework"/> is the project's .NET version, for a pin every one shares.</summary>
+    public bool Covers(Pin pin, string root, string? framework) =>
         Regex.IsMatch(pin.Name, $"^{Regex.Escape(Package).Replace(@"\*", ".*", StringComparison.Ordinal)}$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
-        && VersionOrder.Within(pin.Current, HeldAt)
-        && (In is not { Length: > 0 } folder || ProjectProcesses.IsUnder(pin.File, Path.GetFullPath(Path.Combine(root, folder))));
+        && In switch
+        {
+            null or "" => true,
+            var dotnet when Outdated.IsFramework(dotnet) => string.Equals(pin.Framework ?? framework, dotnet, StringComparison.OrdinalIgnoreCase),
+            var folder => ProjectProcesses.IsUnder(pin.File, Path.GetFullPath(Path.Combine(root, folder)))
+        };
 }
+
+/// <summary>The bit Boilerplate version a project was made with, and its .NET version, as its bit.json records them.</summary>
+public sealed record ProjectTemplate(string Version, string Framework);
 
 /// <summary>
 /// bit outdated: reads the versions a project pins, in its own files, and asks each one's registry for the newest: NuGet
 /// packages and MSBuild SDKs from nuget.org, npm packages from the npm registry, GitHub Actions from GitHub's releases and the
 /// .NET SDK from Microsoft's release index. A stable pin moves to the newest stable, whatever its major; a pin on a
-/// prerelease moves to the newest prerelease until a newer stable is out, then to that stable. bit platform's own packages
-/// (<c>Bit.*</c>) move to the newest version bit Fabric lists, a prerelease included (See <see cref="ReleaseCatalog"/>).
+/// prerelease moves to the newest prerelease until a newer stable is out, then to that stable, and a version that doesn't
+/// support the project's .NET version is passed over. bit platform's own packages (<c>Bit.*</c>) move to the newest version bit
+/// Fabric lists, a prerelease included (See <see cref="ReleaseCatalog"/>). In a project bit Boilerplate made, the packages it
+/// brought move no higher than its version's package caps (See <see cref="PackageCaps"/>), so a newer one comes with the next
+/// bit Boilerplate; a vulnerable version moves to the nearest one that isn't, even past them (See <see cref="NuGetAudit"/>).
 /// </summary>
 public sealed partial class Outdated(CliServices cli, string folder)
 {
     /// <summary>Whether the last <see cref="FindAsync"/> left bit platform's packages unchecked, as bit Fabric couldn't be reached.</summary>
     public bool MissedBitPlatform { get; private set; }
+
+    /// <summary>The bit Boilerplate version and .NET version the last <see cref="FindAsync"/> took the package caps of; null for none.</summary>
+    public ProjectTemplate? Template { get; private set; }
+
+    /// <summary>What bit Fabric answered for <see cref="Template"/>'s package caps. Without them, no NuGet package was checked.</summary>
+    public PackageCapsAnswer? CapsAnswer { get; private set; }
+
+    /// <summary>The holds the last <see cref="FindAsync"/> found every pin past, whose rows can go.</summary>
+    public IReadOnlyList<Hold> ObsoleteHolds { get; private set; } = [];
+
+    /// <summary>How many newer versions bit outdated reads a package's .NET versions of before it leaves the pin where it is.</summary>
+    private const int FrameworkLookups = 5;
 
     /// <summary>Where a repository keeps the versions it holds back on purpose, next to its workflows.</summary>
     public const string HoldsFile = "dependency-holds.md";
@@ -99,7 +135,10 @@ public sealed partial class Outdated(CliServices cli, string folder)
         return pins;
     }
 
-    /// <summary>The holds of <c>.github/dependency-holds.md</c>, the one next to the workflows bit outdated reads: the rows of its table.</summary>
+    /// <summary>
+    /// The holds of <c>.github/dependency-holds.md</c>, the one next to the workflows bit outdated reads: the rows of its table,
+    /// <c>| Package | Skip | In | Why |</c>.
+    /// </summary>
     public IReadOnlyList<Hold> ReadHolds()
     {
         var holds = new List<Hold>();
@@ -123,20 +162,79 @@ public sealed partial class Outdated(CliServices cli, string folder)
         return holds;
     }
 
+    /// <summary>Whether a value names a .NET version a project targets, such as net10.0.</summary>
+    public static bool IsFramework(string value) => FrameworkRegex().IsMatch(value);
+
+    /// <summary>
+    /// The bit Boilerplate version and .NET version the nearest bit.json records, at or above the project's folder; null for a
+    /// folder bit Boilerplate didn't make, and for the template's own source, whose options are still its placeholders.
+    /// </summary>
+    public ProjectTemplate? ReadTemplate()
+    {
+        try
+        {
+            for (var current = new DirectoryInfo(folder); current is not null; current = current.Parent)
+            {
+                var file = Path.Combine(current.FullName, ProjectBit.FileName);
+
+                if (File.Exists(file) is false)
+                    continue;
+
+                if (TemplateDiff.ReadBitJson(File.ReadAllText(file)) is not { Version: { } version } record
+                    || SelfUpdate.IsValidVersion(version.Trim()) is false
+                    || record.Options.GetValueOrDefault("framework") is not { } framework
+                    || IsFramework(framework) is false
+                    || record.Options.Values.Any(v => v.StartsWith("bit-option-", StringComparison.Ordinal)))
+                    return null;
+
+                return new ProjectTemplate(version.Trim(), framework);
+            }
+        }
+        catch (Exception exp) when (exp is IOException or UnauthorizedAccessException or ArgumentException)
+        {
+        }
+
+        return null;
+    }
+
     /// <summary>The folder a hold's In column is relative to: the one that holds the .github folder.</summary>
     public static string HoldsRoot(Hold hold) => Path.GetDirectoryName(Path.GetDirectoryName(hold.File)!)!;
 
-    public async Task<IReadOnlyList<OutdatedPin>> FindAsync(IReadOnlyList<Pin> pins, bool includePrerelease, Action<string> progress, CancellationToken cancellationToken, IReadOnlyList<Hold>? holds = null)
+    /// <param name="pins">The pins <see cref="ReadPins"/> found.</param>
+    /// <param name="includePrerelease">Compare stable pins with prereleases too.</param>
+    /// <param name="progress">Told how far it got.</param>
+    /// <param name="cancellationToken">Ends the lookups.</param>
+    /// <param name="holds">The holds <see cref="ReadHolds"/> found.</param>
+    /// <param name="newest">
+    /// Move the packages bit Boilerplate brought to their newest too, past its package caps, as bit platform's own repositories
+    /// do, since bit Fabric and the demos are the first to run a newer one.
+    /// </param>
+    public async Task<IReadOnlyList<OutdatedPin>> FindAsync(IReadOnlyList<Pin> pins, bool includePrerelease, Action<string> progress, CancellationToken cancellationToken, IReadOnlyList<Hold>? holds = null, bool newest = false)
     {
-        using var http = new HttpClient(cli.Http ?? new SocketsHttpHandler(), disposeHandler: cli.Http is null) { Timeout = TimeSpan.FromSeconds(30) };
+        using var handler = cli.Http is null ? new SocketsHttpHandler { AutomaticDecompression = DecompressionMethods.All } : null;
+        using var http = new HttpClient(cli.Http ?? handler!, disposeHandler: false) { Timeout = TimeSpan.FromSeconds(30) };
         http.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("bit-cli", BuildInfo.Version));
 
+        holds ??= [];
+        var nuget = pins.Any(p => p.Kind is PinKind.NuGet);
+        Template = newest || nuget is false ? null : ReadTemplate();
+        CapsAnswer = null;
+        IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>>? caps = null;
+
+        if (Template is not null)
+        {
+            (CapsAnswer, caps) = await PackageCaps.GetAsync(cli, Template.Version, cancellationToken);
+        }
+
+        // Without the caps, nothing tells the packages bit Boilerplate brought from the project's own, so no NuGet pin moves.
+        var checksNuGet = Template is null || CapsAnswer is PackageCapsAnswer.Found;
         var gitHubToken = await GitHubTokenAsync(cancellationToken);
         using var gate = new SemaphoreSlim(Parallel);
-        var groups = pins.GroupBy(p => (p.Kind, p.Name, p.Current)).ToList();
+        var groups = pins.Where(p => checksNuGet || p.Kind is not PinKind.NuGet).GroupBy(p => (p.Kind, p.Name, p.Current, p.Framework)).ToList();
         var bitPlatform = groups.Any(g => IsBitPlatform(g.Key.Kind, g.Key.Name));
         var listed = bitPlatform ? await ReleaseCatalog.VersionsAsync(cli, cancellationToken) : null;
-        MissedBitPlatform = bitPlatform && listed is null;
+        var audit = groups.Any(g => g.Key.Kind is PinKind.NuGet) ? await NuGetAudit.LoadAsync(http, cancellationToken) : null;
+        MissedBitPlatform = false;
         var done = 0;
 
         var results = await Task.WhenAll(groups.Select(async group =>
@@ -145,25 +243,51 @@ public sealed partial class Outdated(CliServices cli, string folder)
 
             try
             {
-                var ours = IsBitPlatform(group.Key.Kind, group.Key.Name);
+                var (kind, name, current, groupFramework) = group.Key;
+                var framework = groupFramework ?? Template?.Framework;
+                var cap = kind is PinKind.NuGet && caps is not null && framework is not null && caps.TryGetValue(framework, out var capsOfFramework) && capsOfFramework.TryGetValue(name, out var capped) ? capped : null;
+                var ours = cap is null && IsBitPlatform(kind, name);
 
                 if (ours && listed is null)
+                {
+                    MissedBitPlatform = true;
                     return null;
+                }
 
-                var versions = await VersionsAsync(http, group.Key.Kind, group.Key.Name, group.Key.Current, gitHubToken, cancellationToken);
-                var candidates = Candidates(versions, group.Key.Current, includePrerelease, ours ? listed : null);
-                var newest = candidates.Max(VersionOrder.Comparer);
-                var hold = holds?.FirstOrDefault(h => group.Any(pin => h.Covers(pin, HoldsRoot(h))));
+                var versions = await VersionsAsync(http, kind, name, current, gitHubToken, cancellationToken);
+                var candidates = cap is not null
+                    ? [.. versions.Where(v => VersionOrder.Compare(v, cap) <= 0 && (VersionOrder.IsPrerelease(v) is false || VersionOrder.IsPrerelease(cap) || includePrerelease))]
+                    : Candidates(versions, current, includePrerelease, ours ? listed : null);
+                var skips = holds.Where(h => group.Any(pin => h.Covers(pin, HoldsRoot(h), Template?.Framework))).ToList();
+                var newestOfAll = candidates.Max(VersionOrder.Comparer);
+                var target = candidates.Where(v => skips.Any(h => VersionOrder.Compare(h.Skip, v) == 0) is false).Max(VersionOrder.Comparer);
                 progress($"Checked {Interlocked.Increment(ref done)} of {groups.Count}");
 
-                if (newest is null || VersionOrder.Comparer.Compare(newest, group.Key.Current) <= 0 || VersionOrder.Covers(group.Key.Current, newest))
+                // A package of the project's own may leave a .NET version behind in a new major, as EF Core 11 does .NET 10.
+                if (cap is null && ours is false && kind is PinKind.NuGet && framework is not null && target is not null && Major(target) != Major(current))
+                {
+                    target = await SupportedAsync(http, name, current, framework, candidates.Where(v => VersionOrder.Compare(v, target) <= 0 && skips.Any(h => VersionOrder.Compare(h.Skip, v) == 0) is false), cancellationToken);
+                }
+
+                target = target is null || VersionOrder.Compare(target, current) < 0 ? current : target;
+                var advisory = kind is PinKind.NuGet ? audit?.AdvisoryFor(name, target) : null;
+
+                // A vulnerable version never stays: the nearest one that isn't, past the cap and any hold.
+                if (advisory is not null && versions.Where(v => VersionOrder.Compare(v, target) > 0 && audit!.AdvisoryFor(name, v) is null && (VersionOrder.IsPrerelease(v) is false || VersionOrder.IsPrerelease(target))).Min(VersionOrder.Comparer) is { } safe)
+                {
+                    target = safe;
+                }
+                else
+                {
+                    advisory = null;
+                }
+
+                var held = advisory is null && newestOfAll is not null && VersionOrder.Compare(newestOfAll, target) > 0 ? skips.FirstOrDefault(h => VersionOrder.Compare(h.Skip, newestOfAll) == 0) : null;
+
+                if ((VersionOrder.Compare(target, current) <= 0 || VersionOrder.Covers(current, target)) && held is null)
                     return null;
 
-                if (hold is null)
-                    return new OutdatedPin(group.Key.Kind, group.Key.Name, group.Key.Current, newest, [.. group]);
-
-                var allowed = candidates.Where(v => VersionOrder.Within(v, hold.HeldAt)).Append(group.Key.Current).Max(VersionOrder.Comparer)!;
-                return new OutdatedPin(group.Key.Kind, group.Key.Name, group.Key.Current, allowed, [.. group], hold, VersionOrder.Compare(newest, allowed) > 0 ? newest : null);
+                return new OutdatedPin(kind, name, current, target, [.. group], held, held is null ? null : newestOfAll) { Cap = cap, Advisory = advisory };
             }
             catch (Exception exp) when (exp is HttpRequestException or TaskCanceledException or JsonException)
             {
@@ -175,6 +299,12 @@ public sealed partial class Outdated(CliServices cli, string folder)
                 gate.Release();
             }
         }));
+
+        ObsoleteHolds = [.. holds.Where(h =>
+        {
+            var covered = pins.Where(p => h.Covers(p, HoldsRoot(h), Template?.Framework)).ToList();
+            return covered.Count > 0 && covered.All(p => VersionOrder.Compare(p.Current, h.Skip) > 0);
+        })];
 
         return [.. results.OfType<OutdatedPin>().OrderBy(o => o.Kind).ThenBy(o => o.Name, StringComparer.OrdinalIgnoreCase)];
     }
@@ -200,6 +330,67 @@ public sealed partial class Outdated(CliServices cli, string folder)
             return versions;
 
         return stables;
+    }
+
+    private static long Major(string version) => VersionOrder.TryParse(version, out var parsed) ? parsed.Core[0] : -1;
+
+    /// <summary>
+    /// The newest of <paramref name="candidates"/> whose package supports <paramref name="framework"/>, by the .NET versions its
+    /// nuspec groups its dependencies by; one it can't tell about counts as supported. Null when it read
+    /// <see cref="FrameworkLookups"/> of them and none did.
+    /// </summary>
+    private static async Task<string?> SupportedAsync(HttpClient http, string name, string current, string framework, IEnumerable<string> candidates, CancellationToken cancellationToken)
+    {
+        foreach (var version in candidates.Where(v => VersionOrder.Compare(v, current) > 0).OrderDescending(VersionOrder.Comparer).Take(FrameworkLookups))
+        {
+            if (Major(version) == Major(current))
+                return version;
+
+            var id = name.ToLowerInvariant();
+            var lower = version.ToLowerInvariant();
+            using var response = await http.GetAsync($"https://api.nuget.org/v3-flatcontainer/{id}/{lower}/{id}.nuspec", cancellationToken);
+
+            if (response.IsSuccessStatusCode is false || Supports(await response.Content.ReadAsStringAsync(cancellationToken), framework) is not false)
+                return version;
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// Whether a package's nuspec supports a .NET version: false only when it groups its dependencies by .NET versions alone,
+    /// every one newer than <paramref name="framework"/>, as EF Core 11, which is for .NET 11 only; null when it can't tell.
+    /// </summary>
+    public static bool? Supports(string nuspec, string framework)
+    {
+        if (FrameworkVersion(framework) is not { } wanted)
+            return null;
+
+        var groups = TargetFrameworkRegex().Matches(nuspec).Select(m => m.Groups["tfm"].Value).ToList();
+        var dotnets = new List<Version>();
+
+        foreach (var group in groups)
+        {
+            if (group.Contains("standard", StringComparison.OrdinalIgnoreCase))
+                return true;
+
+            if (FrameworkVersion(group) is { } version)
+            {
+                dotnets.Add(version);
+            }
+        }
+
+        if (dotnets.Count is 0)
+            return null;
+
+        return dotnets.Any(v => v <= wanted);
+    }
+
+    /// <summary>The .NET version of a target framework: 10.0 for net10.0, net10.0-android or .NETCoreApp10.0; null for any other.</summary>
+    private static Version? FrameworkVersion(string tfm)
+    {
+        var match = DotnetRegex().Match(tfm);
+        return match.Success && Version.TryParse(match.Groups["version"].Value, out var version) && version.Major >= 5 ? version : null;
     }
 
     private async Task<IReadOnlyList<string>> VersionsAsync(HttpClient http, PinKind kind, string name, string current, string? gitHubToken, CancellationToken cancellationToken)
@@ -309,15 +500,28 @@ public sealed partial class Outdated(CliServices cli, string folder)
 
     private static IEnumerable<Pin> MsBuildPins(string file, string[] lines)
     {
+        string? framework = null;
+
         for (var i = 0; i < lines.Length; i++)
         {
+            // bit Boilerplate's Directory.Packages.props keeps a group per .NET version: Condition="'$(framework)' == 'net10.0'".
+            if (ItemGroupRegex().Match(lines[i]) is { Success: true } group)
+            {
+                framework = group.Groups["condition"].Success && ConditionFrameworkRegex().Match(group.Groups["condition"].Value) is { Success: true } condition ? condition.Groups["framework"].Value : null;
+            }
+
             foreach (Match match in PackageRegex().Matches(lines[i]))
             {
                 var name = match.Groups["include"].Success ? match.Groups["include"].Value : match.Groups["include2"].Value;
                 var version = match.Groups["version"].Success ? match.Groups["version"].Value : match.Groups["version2"].Value;
 
                 if (IsVersion(version))
-                    yield return new Pin(PinKind.NuGet, name, version, file, i + 1);
+                    yield return new Pin(PinKind.NuGet, name, version, file, i + 1) { Framework = framework };
+            }
+
+            if (lines[i].Contains("</ItemGroup>", StringComparison.Ordinal))
+            {
+                framework = null;
             }
 
             if (SdkAttributeRegex().Match(lines[i]) is { Success: true } sdk && IsVersion(sdk.Groups["version"].Value))
@@ -459,6 +663,21 @@ public sealed partial class Outdated(CliServices cli, string folder)
     [GeneratedRegex(@"<Package(?:Reference|Version|Download|GlobalReference)\b(?=[^>]*\bInclude\s*=)(?:[^>]*\bInclude\s*=\s*""(?<include>[^""]+)""[^>]*\bVersion\s*=\s*""(?<version>[^""]+)""|[^>]*\bVersion\s*=\s*""(?<version2>[^""]+)""[^>]*\bInclude\s*=\s*""(?<include2>[^""]+)"")", RegexOptions.CultureInvariant)]
     private static partial Regex PackageRegex();
 
+    [GeneratedRegex(@"<ItemGroup\b(?:[^>]*\bCondition\s*=\s*""(?<condition>[^""]*)"")?", RegexOptions.CultureInvariant)]
+    private static partial Regex ItemGroupRegex();
+
+    [GeneratedRegex(@"'\$\(framework\)'\s*==\s*'(?<framework>net\d+\.\d+)'", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase)]
+    private static partial Regex ConditionFrameworkRegex();
+
+    [GeneratedRegex(@"^net\d+\.\d+$", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase)]
+    private static partial Regex FrameworkRegex();
+
+    [GeneratedRegex(@"targetFramework\s*=\s*""(?<tfm>[^""]+)""", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase)]
+    private static partial Regex TargetFrameworkRegex();
+
+    [GeneratedRegex(@"^(?:net|\.NETCoreApp)(?<version>\d+\.\d+)(?:-.*)?$", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase)]
+    private static partial Regex DotnetRegex();
+
     [GeneratedRegex(@"(?:<Project\b[^>]*\bSdk|<Sdk\b[^>]*\bName)\s*=\s*""(?<name>[A-Za-z][\w.]*)(?:/|""\s+Version\s*=\s*"")(?<version>[\w.\-]+)""", RegexOptions.CultureInvariant)]
     private static partial Regex SdkAttributeRegex();
 
@@ -490,14 +709,6 @@ public static partial class VersionOrder
     public static bool Covers(string pin, string newer) =>
         TryParse(pin, out var a) && TryParse(newer, out var b) && a.Prerelease.Length == 0 && b.Prerelease.Length == 0
         && a.Core.Length < 3 && a.Core.Length < b.Core.Length && a.Core.SequenceEqual(b.Core.Take(a.Core.Length));
-
-    /// <summary>
-    /// Whether a version is one a hold keeps: the held version itself, or for a hold of a major or major.minor alone, any
-    /// version of it, so a hold at 13 still takes 13.6.5.
-    /// </summary>
-    public static bool Within(string version, string held) =>
-        TryParse(version, out var a) && TryParse(held, out var b)
-        && (b.Core.Length >= 3 || b.Prerelease.Length > 0 ? Compare(version, held) == 0 : a.Core.Take(b.Core.Length).SequenceEqual(b.Core));
 
     public static bool IsPrerelease(string version) => TryParse(version, out var parsed) && parsed.Prerelease.Length > 0;
 

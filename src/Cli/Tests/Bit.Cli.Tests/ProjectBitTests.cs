@@ -1001,6 +1001,109 @@ public class ProjectBitTests
         Assert.AreEqual(Path.Combine(copy, "bit"), host.Runner.Calls[^1].FileName);
     }
 
+    [TestMethod]
+    public async Task ALockedProject_Should_RunEveryCommandWithItsBitAndNeverMoveIt()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        Official(host);
+        WriteLockedBitJson(host.WorkingDirectory, "1.6.0", "1.6.4");
+        Offers(host, "1.6.2", "1.6.4", "1.7.0");
+        var copy = InstallsCopy(host, "1.6.4", "bit");
+        RunsCopy(host, 0);
+
+        Assert.AreEqual(0, await host.RunAsync("clean"), host.Output);
+
+        Assert.AreEqual(Path.Combine(copy, "bit"), host.Runner.Calls[^1].FileName, "The locked bit, not 1.7.0, the newest.");
+        Assert.IsEmpty(host.Runner.Detached, "The installed bit isn't updated to it.");
+        Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments is ["package", "search", ..]), "No newer bit is looked for.");
+        Assert.IsFalse(host.Output.Contains("is out", StringComparison.Ordinal), host.Output);
+    }
+
+    [TestMethod]
+    public async Task ABitLockedToItself_Should_RunTheCommandWithoutLookingForANewerOne()
+    {
+        using var host = new TestHost(HostOs.Linux, new Dictionary<string, string> { ["GITHUB_ACTIONS"] = "true" });
+        Official(host, "1.6.4");
+        WriteLockedBitJson(host.WorkingDirectory, "1.6.0", "1.6.4");
+        Offers(host, "1.6.4", "1.7.0");
+
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("run"), host.Output);
+
+        Assert.IsEmpty(host.Runner.Calls, "It runs the command itself.");
+    }
+
+    [TestMethod]
+    public async Task BitCliVersion_Should_RunThisCommandWithThatBit_EvenInCI()
+    {
+        using var host = new TestHost(HostOs.Linux, new Dictionary<string, string> { [SelfUpdate.VersionVariable] = "1.6.3", ["GITHUB_ACTIONS"] = "true" });
+        Official(host);
+        WriteLockedBitJson(host.WorkingDirectory, "1.6.0", "1.6.4");
+        var copy = InstallsCopy(host, "1.6.3", "bit");
+        RunsCopy(host, 0);
+
+        Assert.AreEqual(0, await host.RunAsync("clean"), host.Output);
+
+        Assert.AreEqual(Path.Combine(copy, "bit"), host.Runner.Calls[^1].FileName, "BIT_CLI_VERSION comes before the project's lock.");
+        Assert.IsEmpty(host.Runner.Detached);
+    }
+
+    [TestMethod]
+    public async Task ALockedBitThatCantBeGot_Should_StopTheCommand()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        Official(host);
+        WriteLockedBitJson(host.WorkingDirectory, "1.6.0", "1.6.4");
+        host.Runner.On("dotnet", "tool install Bit.Cli --version 1.6.4 ", 1);
+
+        Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("clean"), host.Output);
+
+        StringAssert.Contains(host.FlatOutput, "Couldn't get bit 1.6.4, and bit.json locks this project to it, so no other bit runs this.");
+    }
+
+    [TestMethod]
+    public async Task ALockToABitTheProjectDoesntWorkWith_Should_BeRefused()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        Official(host);
+        WriteLockedBitJson(host.WorkingDirectory, "1.6.0", "1.5.0");
+
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("clean"), host.Output);
+
+        StringAssert.Contains(host.FlatOutput, "bit 1.5.0 doesn't work with this project, which needs bit 1.6.0 or newer, and bit.json locks this project to it.");
+        Assert.IsEmpty(host.Runner.Calls);
+    }
+
+    [TestMethod]
+    public async Task BitUpdateLock_Should_WriteTheLockIntoBitJson_AndUnlockShouldTakeItOut()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        Official(host);
+        WriteBitJson(host.WorkingDirectory, "1.6.0", "1.6.9");
+        var file = Path.Combine(host.WorkingDirectory, "bit.json");
+
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("update", "--lock", "1.5.0"), host.Output);
+        StringAssert.Contains(host.FlatOutput, "bit 1.5.0 doesn't work with this project, which needs bit 1.6.0 or newer.");
+        Assert.IsNull(ProjectBit.Find(host.WorkingDirectory, [])!.Locked);
+
+        Assert.AreEqual(0, await host.RunAsync("update", "--lock", "1.6.4"), host.Output);
+        Assert.AreEqual("1.6.4", ProjectBit.Find(host.WorkingDirectory, [])!.Locked);
+        Assert.AreEqual("1.6.9", ProjectBit.Find(host.WorkingDirectory, [])!.MaxVersion, "The rest of bit.json stays.");
+        StringAssert.Contains(File.ReadAllText(file), "\"name\": \"Contoso\"");
+
+        Assert.AreEqual(0, await host.RunAsync("update", "--lock"), host.Output);
+        Assert.AreEqual("1.6.2", ProjectBit.Find(host.WorkingDirectory, [])!.Locked, "Without a version, this bit.");
+
+        Assert.AreEqual(0, await host.RunAsync("update", "--unlock"), host.Output);
+        Assert.IsNull(ProjectBit.Find(host.WorkingDirectory, [])!.Locked);
+        StringAssert.Contains(File.ReadAllText(file), "\"maxVersion\": \"1.6.9\"");
+    }
+
+    private static void WriteLockedBitJson(string directory, string version, string locked)
+    {
+        Directory.CreateDirectory(directory);
+        File.WriteAllText(Path.Combine(directory, "bit.json"), $$"""{ "template": "bit-bp", "version": "{{version}}", "cli": { "version": "{{locked}}" }, "name": "Contoso" }""");
+    }
+
     private static SelfUpdate Official(TestHost host, string version = "1.6.2", string install = "tool", IReadOnlyList<OldestProject>? oldestProjects = null)
     {
         return host.Services.SelfUpdate = new SelfUpdate(host.Services) { CurrentVersion = version, IsOfficialBuild = true, InstallMethod = install, OldestProjects = oldestProjects ?? [] };

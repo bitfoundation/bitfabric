@@ -12,11 +12,13 @@ public static class OutdatedCommand
     {
         var prereleaseOption = new Option<bool>("--prerelease") { Description = "Compare stable pins with prereleases too. A pin on a prerelease takes prereleases until a newer stable is out, and the Bit.* packages take the newest version bit Fabric lists, a prerelease included." };
         var checkOption = new Option<bool>("--check") { Description = "Exit with code 3 when a pin that isn't held is outdated, for CI." };
+        var newestOption = new Option<bool>("--newest") { Description = "Move the packages bit Boilerplate brought to their newest too, past the versions its release ran with, as bit platform's own repositories do." };
 
-        var command = new Command("outdated", "List the versions the project pins that have a newer one out: NuGet packages and MSBuild SDKs, npm packages, GitHub Actions and the .NET SDK, read from the project's own files, with the file and line of each pin. A stable pin compares with stables, whatever their major, and the Bit.* packages with the versions bit Fabric lists. A version held back in .github/dependency-holds.md shows as held, with why. It changes nothing.")
+        var command = new Command("outdated", "List the versions the project pins that have a newer one out: NuGet packages and MSBuild SDKs, npm packages, GitHub Actions and the .NET SDK, read from the project's own files, with the file and line of each pin. A stable pin compares with stables, whatever their major, and the Bit.* packages with the versions bit Fabric lists. In a project bit Boilerplate made, the packages it brought move no higher than the versions its release ran with, which bit Fabric keeps; newer ones come with bit diff. A vulnerable version always moves to the nearest one that isn't. A version .github/dependency-holds.md skips shows as held, with why. It changes nothing.")
         {
             prereleaseOption,
-            checkOption
+            checkOption,
+            newestOption
         };
 
         var projectOptions = new ProjectOptions().SearchedAbove();
@@ -44,8 +46,17 @@ public static class OutdatedCommand
                 return CliApp.ExitOk;
             }
 
-            var found = await cli.Console.RunWithStatusAsync("Asking the registries for the newest versions", progress => outdated.FindAsync(pins, parseResult.GetValue(prereleaseOption), progress, cancellationToken, holds));
+            var found = await cli.Console.RunWithStatusAsync("Asking the registries for the newest versions", progress => outdated.FindAsync(pins, parseResult.GetValue(prereleaseOption), progress, cancellationToken, holds, parseResult.GetValue(newestOption)));
             var behind = found.Where(p => p.IsOutdated).ToList();
+
+            if (outdated.Template is { } template && outdated.CapsAnswer is PackageCapsAnswer.Unreachable)
+            {
+                cli.Console.Warn($"Couldn't reach bit Fabric, which says how far the packages bit Boilerplate {template.Version} brought may move, so no NuGet package was checked.");
+            }
+            else if (outdated.Template is { } missing && outdated.CapsAnswer is PackageCapsAnswer.Missing)
+            {
+                cli.Console.Warn($"bit Fabric keeps no package versions for bit Boilerplate {missing.Version}, so no NuGet package was checked. bit diff shows a newer bit Boilerplate, which has them.");
+            }
 
             if (outdated.MissedBitPlatform)
             {
@@ -59,7 +70,8 @@ public static class OutdatedCommand
 
                 foreach (var pin in behind)
                 {
-                    table.AddRow(Kind(pin.Kind), Markup.Escape(pin.Name), Markup.Escape(pin.Current), $"[green]{Markup.Escape(pin.Newest)}[/]", Where(directory, pin));
+                    var newest = pin.Advisory is not null ? $"[green]{Markup.Escape(pin.Newest)}[/] [red]security fix[/]" : $"[green]{Markup.Escape(pin.Newest)}[/]";
+                    table.AddRow(Kind(pin.Kind), Markup.Escape(pin.Name), Markup.Escape(pin.Current), newest, Where(directory, pin));
                 }
 
                 cli.Console.Out.Write(table);
@@ -70,17 +82,32 @@ public static class OutdatedCommand
                 cli.Console.Out.MarkupLine("  [green bold]Everything is on its newest version[/]");
             }
 
+            if (found.Any(p => p.Cap is not null) && outdated.Template is { } capped)
+            {
+                cli.Console.Out.MarkupLine($"[grey]The packages bit Boilerplate {Markup.Escape(capped.Version)} brought move no higher than the versions it ran with on {Markup.Escape(capped.Framework)}; bit diff brings newer ones with the next bit Boilerplate.[/]");
+            }
+
+            foreach (var pin in behind.Where(p => p.Advisory is not null))
+            {
+                cli.Console.Out.MarkupLine($"[grey]{Markup.Escape(pin.Name)} {Markup.Escape(pin.Current)} is vulnerable, so it moves to {Markup.Escape(pin.Newest)}, the nearest that isn't: {Markup.Escape(pin.Advisory!)}[/]");
+            }
+
             if (held.Count > 0)
             {
-                var table = new Table().Border(TableBorder.Simple).Title("[bold]Held back[/]").AddColumns("Name", "Pinned", "Held at", "Newest", "Why");
+                var table = new Table().Border(TableBorder.Simple).Title("[bold]Held back[/]").AddColumns("Name", "Pinned", "Skip", "Newest", "Why");
 
                 foreach (var pin in held)
                 {
-                    table.AddRow(Markup.Escape(pin.Name), Markup.Escape(pin.Current), Markup.Escape(pin.Hold!.HeldAt), Markup.Escape(pin.HeldBack!), Markup.Escape(pin.Hold.Why));
+                    table.AddRow(Markup.Escape(pin.Name), Markup.Escape(pin.Current), Markup.Escape(pin.Hold!.Skip), Markup.Escape(pin.HeldBack!), Markup.Escape(pin.Hold.Why));
                 }
 
                 cli.Console.Out.Write(table);
-                cli.Console.Out.MarkupLine($"[grey]From {Markup.Escape(Path.GetRelativePath(directory, held[0].Hold!.File).Replace('\\', '/'))}. Delete a hold's row once its reason is gone.[/]");
+                cli.Console.Out.MarkupLine($"[grey]From {Markup.Escape(Path.GetRelativePath(directory, held[0].Hold!.File).Replace('\\', '/'))}. Only that version is skipped: a newer one is tried again.[/]");
+            }
+
+            foreach (var hold in outdated.ObsoleteHolds)
+            {
+                cli.Console.Out.MarkupLine($"[grey]{Markup.Escape(hold.Package)} is past {Markup.Escape(hold.Skip)}, so its row can go: {Markup.Escape(Path.GetRelativePath(directory, hold.File).Replace('\\', '/'))}:{hold.Line}[/]");
             }
 
             return parseResult.GetValue(checkOption) && behind.Count > 0 ? CliApp.ExitCheckFailed : CliApp.ExitOk;

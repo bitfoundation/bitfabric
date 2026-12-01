@@ -30,6 +30,9 @@ public sealed class FakeBitFabric : HttpMessageHandler
     /// <summary>The versions its release notes list, as the release notes api gives them.</summary>
     public IReadOnlyList<string> Versions { get; set; } = [];
 
+    /// <summary>The package caps it gives, by bit Boilerplate version, as the json its api answers with; any other version answers 404.</summary>
+    public ConcurrentDictionary<string, string> Caps { get; } = new();
+
     private int versionRequests;
 
     /// <summary>How many times bit asked for <see cref="Versions"/>.</summary>
@@ -107,6 +110,13 @@ public sealed class FakeBitFabric : HttpMessageHandler
             {
                 Content = new StringContent(JsonSerializer.Serialize(Versions.Select(version => new { version, releasedOn = "2026-12-01", isPrerelease = version.Contains('-', StringComparison.Ordinal) })), Encoding.UTF8, "application/json")
             };
+        }
+
+        if (request.Method == HttpMethod.Get && path.StartsWith("/api/v1/ReleaseNotes/GetPackageCaps/", StringComparison.Ordinal))
+        {
+            return Caps.TryGetValue(Uri.UnescapeDataString(path["/api/v1/ReleaseNotes/GetPackageCaps/".Length..]), out var caps)
+                ? new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(caps, Encoding.UTF8, "application/json") }
+                : new HttpResponseMessage(HttpStatusCode.NotFound);
         }
 
         if (request.Method == HttpMethod.Get && path is "/api/v1/License/Claim")

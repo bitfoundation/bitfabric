@@ -57,49 +57,146 @@ public class OutdatedTests
     }
 
     [TestMethod]
-    public async Task Outdated_Should_ShowAHeldPinAsHeldWithWhyAndLeaveItOutOfCheck()
+    public async Task Outdated_Should_SkipOnlyTheVersionAHoldNames_AndTryTheNextOneAgain()
     {
         using var host = new TestHost();
-        var project = CreateProject(host);
+        var project = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "Contoso")).FullName;
+        Write(Path.Combine(project, "Contoso.slnx"), "<Solution />");
+        Write(Path.Combine(project, "src", "Directory.Packages.props"), """
+            <Project>
+              <ItemGroup>
+                <PackageVersion Include="Aspire.Hosting" Version="13.6.0" />
+                <PackageVersion Include="Polly" Version="8.6.2" />
+              </ItemGroup>
+              <ItemGroup Condition=" '$(framework)' == 'net11.0' OR '$(framework)' == '' ">
+                <PackageVersion Include="Microsoft.Extensions.Http" Version="11.0.2" />
+              </ItemGroup>
+              <ItemGroup Condition=" '$(framework)' == 'net10.0' ">
+                <PackageVersion Include="Microsoft.Extensions.Http" Version="10.0.5" />
+              </ItemGroup>
+            </Project>
+            """);
         Write(Path.Combine(project, ".github", "dependency-holds.md"), """
             # Held versions
 
-            | Package | Held at | In | Why |
+            | Package | Skip | In | Why |
             |---|---|---|---|
-            | `Bit.BlazorUI` | 11.0.0-pre-3 | | Waits for the next prerelease of the template. |
-            | Aspire.* | 13 | | Aspire 17 can't start the web app. |
-            | typescript | 5 | src/Client | The build's esbuild pins TypeScript 5. |
-            | Humanizer | 2 | src/Elsewhere | Not this project's. |
-            | actions/* | v5 | | Runners still on the old image. |
-            | dotnet-sdk | 10.0.100 | | The workload set isn't out. |
+            | Aspire.* | 17.0.0 | | Aspire 17.0.0 can't start the web app. |
+            | `Microsoft.Extensions.*` | 11.0.3 | net10.0 | A .NET 10 project fails with CS0757 on 11.0.3. |
+            | Polly | 8.6.1 | src | Broke the retries. |
             """);
+        var registries = new Dictionary<string, string>
+        {
+            ["https://api.nuget.org/v3-flatcontainer/aspire.hosting/index.json"] = """{"versions":["13.6.0","13.6.5","17.0.0"]}""",
+            ["https://api.nuget.org/v3-flatcontainer/polly/index.json"] = """{"versions":["8.6.1","8.6.2"]}""",
+            ["https://api.nuget.org/v3-flatcontainer/microsoft.extensions.http/index.json"] = """{"versions":["10.0.5","11.0.2","11.0.3"]}"""
+        };
+        host.Services.Http = new Registries(registries);
+
+        Assert.AreEqual(CliApp.ExitCheckFailed, await host.RunAsync("outdated", "--project", project, "--check"), host.Output);
+
+        var output = host.FlatOutput;
+        StringAssert.Contains(output, "Aspire.Hosting 13.6.0 13.6.5", "Only 17.0.0 is skipped, so the newest before it.");
+        StringAssert.Contains(output, "Held back");
+        StringAssert.Contains(output, "Aspire.Hosting 13.6.0 17.0.0 17.0.0 Aspire 17.0.0 can't start the web app.");
+        StringAssert.Contains(output, "Microsoft.Extensions.Http 10.0.5 11.0.2", "The .NET 10 group skips 11.0.3.");
+        StringAssert.Contains(output, "Microsoft.Extensions.Http 11.0.2 11.0.3", "The .NET 11 group takes it.");
+        StringAssert.Contains(output, "Polly is past 8.6.1, so its row can go: .github/dependency-holds.md:7");
+
+        registries["https://api.nuget.org/v3-flatcontainer/aspire.hosting/index.json"] = """{"versions":["13.6.0","13.6.5","17.0.0","17.0.1"]}""";
+
+        Assert.AreEqual(CliApp.ExitCheckFailed, await host.RunAsync("outdated", "--project", project, "--check"), host.Output);
+
+        StringAssert.Contains(host.FlatOutput, "Aspire.Hosting 13.6.0 17.0.1", "A version newer than the skipped one is tried again.");
+    }
+
+    [TestMethod]
+    public async Task Outdated_Should_MoveThePackagesBitBoilerplateBroughtNoHigherThanItsCaps_AndAVulnerableOnePastThem()
+    {
+        using var host = new TestHost();
+        var project = CreateTemplateProject(host, "11.3.0", "net10.0");
         host.BitFabric.Online = true;
-        host.BitFabric.Versions = ["11.0.0-pre-26"];
+        host.BitFabric.Versions = ["11.4.0", "11.3.0"];
+        host.BitFabric.Caps["11.3.0"] = """
+            {
+              "version": "11.3.0",
+              "frameworks": {
+                "net10.0": { "Microsoft.Maui.Controls": "10.0.90", "Bit.BlazorUI": "11.3.0", "System.Text.Json": "10.0.1", "Microsoft.EntityFrameworkCore.Sqlite": "10.0.17" },
+                "net11.0": { "Microsoft.Maui.Controls": "11.0.20", "Bit.BlazorUI": "11.3.0", "System.Text.Json": "11.0.1", "Microsoft.EntityFrameworkCore.Sqlite": "11.0.2" }
+              }
+            }
+            """;
         host.Services.Http = new Registries(new Dictionary<string, string>
         {
-            ["https://api.nuget.org/v3-flatcontainer/bit.blazorui/index.json"] = """{"versions":["11.0.0-pre-3","11.0.0-pre-26"]}""",
+            ["https://api.nuget.org/v3-flatcontainer/microsoft.maui.controls/index.json"] = """{"versions":["10.0.80","10.0.90","10.0.100","11.0.20"]}""",
+            ["https://api.nuget.org/v3-flatcontainer/microsoft.entityframeworkcore.sqlite/index.json"] = """{"versions":["10.0.12","10.0.17","11.0.2"]}""",
+            ["https://api.nuget.org/v3-flatcontainer/bit.blazorui/index.json"] = """{"versions":["11.3.0","11.4.0"]}""",
+            ["https://api.nuget.org/v3-flatcontainer/system.text.json/index.json"] = """{"versions":["10.0.1","10.0.2","10.0.3","11.0.1"]}""",
             ["https://api.nuget.org/v3-flatcontainer/humanizer/index.json"] = """{"versions":["2.14.1","3.0.1"]}""",
-            ["https://api.nuget.org/v3-flatcontainer/aspire.apphost.sdk/index.json"] = """{"versions":["13.6.0","13.6.5","17.0.0"]}""",
-            ["https://registry.npmjs.org/typescript"] = """{"versions":{"5.9.3":{},"6.0.2":{}}}""",
-            ["https://api.github.com/repos/actions/checkout/releases?per_page=100"] = """[{"tag_name":"v5.0.0","draft":false},{"tag_name":"v6.0.1","draft":false}]""",
-            ["https://builds.dotnet.microsoft.com/dotnet/release-metadata/releases-index.json"] = """{"releases-index":[{"channel-version":"10.0","latest-sdk":"10.0.203"}]}"""
+            ["https://api.nuget.org/v3-flatcontainer/acme.data/index.json"] = """{"versions":["10.0.2","10.0.4","11.0.0"]}""",
+            ["https://api.nuget.org/v3-flatcontainer/acme.data/11.0.0/acme.data.nuspec"] = """<package><metadata><dependencies><group targetFramework="net11.0" /></dependencies></metadata></package>""",
+            [NuGetAudit.IndexUrl] = """[{"@name":"base","@id":"https://api.nuget.org/v3-vulnerabilities/base.json"}]""",
+            ["https://api.nuget.org/v3-vulnerabilities/base.json"] = """{"system.text.json":[{"url":"https://github.com/advisories/GHSA-test","severity":2,"versions":"[10.0.0, 10.0.3)"}]}"""
         });
 
         Assert.AreEqual(CliApp.ExitCheckFailed, await host.RunAsync("outdated", "--project", project, "--check"), host.Output);
 
         var output = host.FlatOutput;
-        StringAssert.Contains(output, "Aspire.AppHost.Sdk 13.6.0 13.6.5", "A hold at a major still takes that major's newer releases.");
-        StringAssert.Contains(output, "Humanizer 2.14.1 3.0.1", "A hold on another folder doesn't hold this one.");
-        StringAssert.Contains(output, "Held back");
-        StringAssert.Contains(output, "Bit.BlazorUI 11.0.0-pre-3 11.0.0-pre-3 11.0.0-pre-26 Waits for the next prerelease of the template.");
-        StringAssert.Contains(output, "Aspire.AppHost.Sdk 13.6.0 13 17.0.0 Aspire 17 can't start the web app.");
-        StringAssert.Contains(output, "typescript 5.9.3 5 6.0.2");
-        StringAssert.Contains(output, "actions/checkout v5.0.0 v5 v6.0.1");
-        StringAssert.Contains(output, "dotnet-sdk 10.0.100 10.0.100 10.0.203");
+        StringAssert.Contains(output, "Microsoft.Maui.Controls 10.0.80 10.0.90", "No higher than what bit Boilerplate 11.3.0 ran with on .NET 10, not NuGet's 10.0.100.");
+        StringAssert.Contains(output, "Microsoft.EntityFrameworkCore.Sqlite 10.0.12 10.0.17");
+        StringAssert.Contains(output, "System.Text.Json 10.0.1 10.0.3 security fix", "10.0.1 and 10.0.2 are vulnerable, so the nearest that isn't, past the cap.");
+        StringAssert.Contains(output, "https://github.com/advisories/GHSA-test");
+        StringAssert.Contains(output, "Humanizer 2.14.1 3.0.1", "A package the project added itself moves to the newest stable, whatever its major.");
+        StringAssert.Contains(output, "Acme.Data 10.0.2 10.0.4", "11.0.0 is for .NET 11 only, so a .NET 10 project passes over it.");
+        StringAssert.Contains(output, "The packages bit Boilerplate 11.3.0 brought move no higher than the versions it ran with on net10.0");
+        Assert.IsFalse(output.Contains("Bit.BlazorUI 11.3.0", StringComparison.Ordinal), "bit platform's packages bit Boilerplate brought move with bit Boilerplate itself.");
 
-        File.WriteAllText(Path.Combine(project, ".github", "dependency-holds.md"), File.ReadAllText(Path.Combine(project, ".github", "dependency-holds.md")).Replace("src/Elsewhere", "", StringComparison.Ordinal).Replace("| 13 |", "| 13.6.0 |", StringComparison.Ordinal));
+        Assert.AreEqual(CliApp.ExitCheckFailed, await host.RunAsync("outdated", "--project", project, "--check", "--newest"), host.Output);
+
+        output = host.FlatOutput;
+        StringAssert.Contains(output, "Microsoft.Maui.Controls 10.0.80 11.0.20", "--newest moves them past the caps, as bit platform's own repositories do.");
+        StringAssert.Contains(output, "Bit.BlazorUI 11.3.0 11.4.0");
+
+        host.BitFabric.Caps.Clear();
+        var before = host.FlatOutput.Length;
 
         Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("outdated", "--project", project, "--check"), host.Output);
+
+        output = host.FlatOutput[before..];
+        StringAssert.Contains(output, "bit Fabric keeps no package versions for bit Boilerplate 11.3.0, so no NuGet package was checked.");
+        Assert.IsFalse(output.Contains("Humanizer 2.14.1", StringComparison.Ordinal), "Nothing tells the project's own packages from bit Boilerplate's without them.");
+
+        host.BitFabric.Online = false;
+
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("outdated", "--project", project, "--check"), host.Output);
+
+        StringAssert.Contains(host.FlatOutput, "Couldn't reach bit Fabric, which says how far the packages bit Boilerplate 11.3.0 brought may move, so no NuGet package was checked.");
+    }
+
+    [TestMethod]
+    public void NuGetAudit_Should_ReadNuGetsVersionRanges()
+    {
+        Assert.IsTrue(NuGetAudit.InRange("(, 5.8.4)", "5.8.3"));
+        Assert.IsFalse(NuGetAudit.InRange("(, 5.8.4)", "5.8.4"));
+        Assert.IsTrue(NuGetAudit.InRange("[1.0.0, 1.2.3)", "1.0.0"));
+        Assert.IsFalse(NuGetAudit.InRange("(1.0.0, 1.2.3]", "1.0.0"));
+        Assert.IsTrue(NuGetAudit.InRange("(1.0.0, 1.2.3]", "1.2.3"));
+        Assert.IsTrue(NuGetAudit.InRange("[2.0.0]", "2.0.0"));
+        Assert.IsFalse(NuGetAudit.InRange("[2.0.0]", "2.0.1"));
+        Assert.IsTrue(NuGetAudit.InRange("3.0.0", "3.1.0"), "A bare version is a minimum.");
+        Assert.IsFalse(NuGetAudit.InRange("[10.0.0, 10.0.3)", "10.0.3"));
+    }
+
+    [TestMethod]
+    public void Supports_Should_ReadTheDotNetVersionsANuspecGroupsBy()
+    {
+        Assert.IsFalse(Outdated.Supports("""<group targetFramework="net11.0" />""", "net10.0"));
+        Assert.IsTrue(Outdated.Supports("""<group targetFramework="net8.0" /><group targetFramework="net11.0" />""", "net10.0"));
+        Assert.IsTrue(Outdated.Supports("""<group targetFramework=".NETStandard2.0" /><group targetFramework="net11.0" />""", "net10.0"));
+        Assert.IsTrue(Outdated.Supports("""<group targetFramework=".NETCoreApp10.0" />""", "net10.0"));
+        Assert.IsFalse(Outdated.Supports("""<group targetFramework="net11.0-android36.0" />""", "net10.0"));
+        Assert.IsNull(Outdated.Supports("""<dependencies />""", "net10.0"), "A package without groups can't be told about.");
+        Assert.IsNull(Outdated.Supports("""<group targetFramework=".NETFramework4.7.2" />""", "net10.0"));
     }
 
     [TestMethod]
@@ -151,11 +248,6 @@ public class OutdatedTests
         Assert.IsTrue(VersionOrder.Covers("v5", "v5.2.1"));
         Assert.IsFalse(VersionOrder.Covers("v5", "v6.0.0"));
         Assert.IsFalse(VersionOrder.Covers("5.0.0", "5.0.1"));
-        Assert.IsTrue(VersionOrder.Within("13.6.5", "13"));
-        Assert.IsFalse(VersionOrder.Within("17.0.0", "13"));
-        Assert.IsTrue(VersionOrder.Within("10.1.2", "10.1"));
-        Assert.IsFalse(VersionOrder.Within("10.2.0", "10.1"));
-        Assert.IsFalse(VersionOrder.Within("125.1.2", "125.1.1"));
     }
 
     private static string CreateProject(TestHost host)
@@ -207,6 +299,27 @@ public class OutdatedTests
                 steps:
                   - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v5.0.0
                   - uses: ./.github/actions/local
+            """);
+        return project;
+    }
+
+    /// <summary>A project bit Boilerplate made: its bit.json says which version and .NET version, and it pins a few packages.</summary>
+    private static string CreateTemplateProject(TestHost host, string version, string framework)
+    {
+        var project = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "Shop")).FullName;
+        Write(Path.Combine(project, "Shop.slnx"), "<Solution />");
+        Write(Path.Combine(project, "bit.json"), $$"""{ "template": "bit-bp", "version": "{{version}}", "name": "Shop", "options": { "framework": "{{framework}}", "database": "Sqlite" } }""");
+        Write(Path.Combine(project, "src", "Directory.Packages.props"), """
+            <Project>
+              <ItemGroup>
+                <PackageVersion Include="Microsoft.Maui.Controls" Version="10.0.80" />
+                <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.12" />
+                <PackageVersion Include="Bit.BlazorUI" Version="11.3.0" />
+                <PackageVersion Include="System.Text.Json" Version="10.0.1" />
+                <PackageVersion Include="Humanizer" Version="2.14.1" />
+                <PackageVersion Include="Acme.Data" Version="10.0.2" />
+              </ItemGroup>
+            </Project>
             """);
         return project;
     }

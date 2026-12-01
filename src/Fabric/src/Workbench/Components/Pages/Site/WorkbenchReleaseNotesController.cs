@@ -22,6 +22,10 @@ public sealed class WorkbenchReleaseNotesController(WorkbenchScenarioState scena
     public Task<ReleaseNotesDto> GetLatest(string? language, CancellationToken cancellationToken)
         => Load("latest", () => Sample(language), () => Sample(language), cancellationToken);
 
+    /// <summary>No page the Workbench shows reads the package caps, which only bit outdated asks for.</summary>
+    public Task<PackageCapsDto> GetPackageCaps(string version, CancellationToken cancellationToken)
+        => throw new ResourceNotFoundException();
+
     private static ReleaseNotesDto Sample(string? language)
     {
         var fa = language?.StartsWith("fa", StringComparison.OrdinalIgnoreCase) is true;
