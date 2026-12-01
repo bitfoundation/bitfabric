@@ -53,7 +53,6 @@ public class DocsMcpServer(DocsMcpProxy proxy, DocsMcpVersions versions, DocsMcp
         {
             DocsMcpFeedbackTool.ToolName => await feedbackTool.Call(request, connection, requestServices, cancellationToken),
             DocsMcpReleasesTool.ToolName => await releasesTool.Call(request, cancellationToken),
-            DocsMcpReleaseNotesTool.ToolName => DocsMcpReleaseNotesTool.Call(request),
             _ => await proxy.CallTool(request.Name, request.Arguments, versions.Served, cancellationToken)
         };
     }

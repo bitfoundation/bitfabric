@@ -88,7 +88,7 @@ public class DocsMcpProxy(IHttpClientFactory httpClientFactory,
     private static readonly TimeSpan callTimeout = TimeSpan.FromMinutes(2);
 
     /// <summary>The tools this server answers itself, ahead of every upstream's in the list.</summary>
-    private static readonly Tool[] ownTools = [DocsMcpFeedbackTool.Definition, DocsMcpReleasesTool.Definition, DocsMcpReleaseNotesTool.Definition];
+    private static readonly Tool[] ownTools = [DocsMcpFeedbackTool.Definition, DocsMcpReleasesTool.Definition];
 
     /// <summary>
     /// In the order their tools are listed. The source code index's tools take a project argument naming the index to

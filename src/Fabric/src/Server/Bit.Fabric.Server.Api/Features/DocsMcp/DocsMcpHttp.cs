@@ -19,7 +19,6 @@ public static class DocsMcpHttp
         services.AddSingleton<DocsMcpVersions>();
         services.AddSingleton<DocsMcpFeedbackTool>();
         services.AddSingleton<DocsMcpReleasesTool>();
-        services.AddSingleton<BitPlatformReleases>();
         services.AddSingleton<BitPlatformTags>();
         services.AddSingleton<BitPlatformSources>();
         services.AddSingleton<CodebaseMemoryCli>();
