@@ -6040,6 +6040,12 @@
   <data name="MonitoringAlreadyWatched" xml:space="preserve">
     <value>تیم شما از قبل آن را پایش می‌کند؛ تأیید دوباره، آن را دوباره وصل می‌کند.</value>
   </data>
+  <data name="MonitoringJoinsItsProject" xml:space="preserve">
+    <value>اگر از قبل یکی از پروژه‌های تیم شماست، با تأیید شما به همان پروژه می‌پیوندد.</value>
+  </data>
+  <data name="MonitoringNamedAfterItsAddress" xml:space="preserve">
+    <value>{0} از قبل محیطی به همین نام داشت، پس این یکی به نام نشانی‌اش نامیده شد. می‌توانید نامش را در تنظیماتش عوض کنید.</value>
+  </data>
   <data name="MonitoringProjectName" xml:space="preserve">
     <value>نام پروژه</value>
   </data>

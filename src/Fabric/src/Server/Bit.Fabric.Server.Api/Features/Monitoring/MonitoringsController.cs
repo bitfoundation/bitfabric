@@ -200,7 +200,8 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
         if (request.ProjectId is { } projectId && await DbContext.Projects.AnyAsync(project => project.Id == projectId, cancellationToken) is false)
             throw new ResourceNotFoundException(Localizer[nameof(AppStrings.ResourceNotFoundException)]);
 
-        var environment = string.IsNullOrWhiteSpace(request.Environment) ? ProjectMonitoring.Production : request.Environment.Trim();
+        // The one the page shows, which starts from the one the app says it is (bitfoundation/bitfabric#247).
+        var environment = string.IsNullOrWhiteSpace(request.Environment) ? found.Environment ?? ProjectMonitoring.Production : request.Environment.Trim();
 
         if (existing is null && request.ProjectId is { } joining
             && await DbContext.Monitorings.AnyAsync(monitoring => monitoring.ProjectId == joining && monitoring.Environment!.ToLower() == environment.ToLower(), cancellationToken))
