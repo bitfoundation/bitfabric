@@ -126,7 +126,7 @@ public class ReleaseNotesTests
         foreach (var (version, caps) in PackageCapsCatalog.All)
         {
             Assert.IsNotNull(ReleaseNotesCatalog.Find(version), $"{version}'s package caps go with its release notes.");
-            CollectionAssert.AreEquivalent(new[] { "net10.0", "net11.0" }, caps.Frameworks.Keys.ToArray(), $"{version} has the caps of both .NET versions a project can be made for.");
+            Assert.AreSequenceEqual(new[] { "net10.0", "net11.0" }, caps.Frameworks.Keys.Order(StringComparer.Ordinal).ToArray(), $"{version} has the caps of both .NET versions a project can be made for.");
 
             foreach (var (framework, packages) in caps.Frameworks)
             {
@@ -146,7 +146,7 @@ public class ReleaseNotesTests
 
         var given = await releaseNotes.GetPackageCaps(newest, TestContext.CancellationToken);
         Assert.AreEqual(newest, given.Version);
-        CollectionAssert.AreEquivalent(expected.Frameworks["net10.0"].ToArray(), given.Frameworks["net10.0"].ToArray());
+        Assert.AreSequenceEqual(expected.Frameworks["net10.0"].OrderBy(p => p.Key, StringComparer.Ordinal).ToArray(), given.Frameworks["net10.0"].OrderBy(p => p.Key, StringComparer.Ordinal).ToArray());
 
         await Assert.ThrowsExactlyAsync<ResourceNotFoundException>(() => releaseNotes.GetPackageCaps("10.7.0", TestContext.CancellationToken), "A version without package caps answers 404.");
     }
