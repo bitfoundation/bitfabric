@@ -6,9 +6,9 @@ namespace Microsoft.AspNetCore.Builder;
 /// <summary>
 /// The one-line installers the project wizard gives (bitfabric-internal/specs/getting-started.md): /install.ps1 for
 /// Windows, run as
-/// <c>powershell -c "irm https://bitfabric.co/install.ps1 | iex; bit new ..."</c> from PowerShell or Command Prompt, and
+/// <c>powershell -c "irm https://bitfabric.co/install.ps1 -TimeoutSec 30 | iex; bit new ..."</c> from PowerShell or Command Prompt, and
 /// /install.sh for macOS and Linux, run as
-/// <c>curl -fsSL https://bitfabric.co/install.sh | bash -s -- new ...</c>. Each installs Microsoft's .NET SDK and bit CLI for
+/// <c>curl -fsSL --max-time 30 https://bitfabric.co/install.sh | bash -s -- new ...</c>. Each installs Microsoft's .NET SDK and bit CLI for
 /// the visitor's user, and bit new then does the rest. They are plain text, so the wizard's "Read the installer before you
 /// run it" opens them in the browser as they are.
 /// </summary>

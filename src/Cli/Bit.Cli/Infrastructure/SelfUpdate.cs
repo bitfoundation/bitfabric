@@ -137,7 +137,7 @@ public sealed partial class SelfUpdate(CliServices cli)
             : $"works with bit up to {project.MaxVersion}";
 
         var target = await FindOtherBitAsync(project, fits, tooOld, needs, newestOfAll, cancellationToken);
-        var updateInstalled = target is not null && CompareVersions(target, CurrentVersion) > 0 && (IsPrerelease(CurrentVersion) || IsPrerelease(target) is false) && IsRecent(Path.Combine(CopiesDirectory, target, UpdateMarker), UpdatePause) is false;
+        var updateInstalled = target is not null && CompareVersions(target, CurrentVersion) > 0 && IsRecent(Path.Combine(CopiesDirectory, target, UpdateMarker), UpdatePause) is false;
 
         if (target is not null)
         {
@@ -243,14 +243,8 @@ public sealed partial class SelfUpdate(CliServices cli)
     private async Task<string?> FindFittingAsync(ProjectBit project, bool tooOld, bool now, CancellationToken cancellationToken)
     {
         var comparer = Comparer<string>.Create(CompareVersions);
-        var stableOnly = IsPrerelease(CurrentVersion) is false;
 
-        string? Newest(IEnumerable<string> versions)
-        {
-            var fitting = versions.Where(project.Fits).OrderDescending(comparer).ToList();
-
-            return (stableOnly ? fitting.FirstOrDefault(v => IsPrerelease(v) is false) : null) ?? fitting.FirstOrDefault();
-        }
+        string? Newest(IEnumerable<string> versions) => versions.Where(project.Fits).OrderDescending(comparer).FirstOrDefault();
 
         var copies = Copies();
         var copy = Newest(copies);
@@ -258,7 +252,7 @@ public sealed partial class SelfUpdate(CliServices cli)
         if (now is false && LookedLately(project, copy is not null))
             return copy;
 
-        var (catalog, found) = await cli.Console.RunWithStatusAsync(tooOld ? "Looking for a newer bit" : "Looking for an older bit", _ => LookUpAsync(prerelease: true, CopiesDirectory, cancellationToken));
+        var (catalog, found) = await cli.Console.RunWithStatusAsync(tooOld ? "Looking for a newer bit" : "Looking for an older bit", _ => LookUpAsync(CopiesDirectory, cancellationToken));
         // Without bit Fabric's list, only a copy this machine already has: nothing new comes from NuGet.
         var target = Newest(catalog is null ? copies : found.Concat(copies).Where(v => ReleaseCatalog.Allows(catalog, v)));
 
@@ -270,10 +264,10 @@ public sealed partial class SelfUpdate(CliServices cli)
     private async Task<string?> FindNewerAsync(ProjectBit project, bool now, CancellationToken cancellationToken)
     {
         var comparer = Comparer<string>.Create(CompareVersions);
-        var prerelease = IsPrerelease(CurrentVersion);
 
+        // A prerelease too, for a stable bit as well: bit Fabric lists only the prereleases a project may move to.
         string? Newest(IEnumerable<string> versions) => versions
-            .Where(v => project.Fits(v) && CompareVersions(v, CurrentVersion) > 0 && (prerelease || IsPrerelease(v) is false))
+            .Where(v => project.Fits(v) && CompareVersions(v, CurrentVersion) > 0)
             .OrderDescending(comparer)
             .FirstOrDefault();
 
@@ -282,7 +276,7 @@ public sealed partial class SelfUpdate(CliServices cli)
         if (now is false && LookedLately(project, hasOne: true))
             return Newest(copies);
 
-        var (catalog, found) = await cli.Console.RunWithStatusAsync("Looking for a newer bit", _ => LookUpAsync(prerelease, CopiesDirectory, cancellationToken));
+        var (catalog, found) = await cli.Console.RunWithStatusAsync("Looking for a newer bit", _ => LookUpAsync(CopiesDirectory, cancellationToken));
 
         if (catalog is null)
         {
@@ -327,8 +321,18 @@ public sealed partial class SelfUpdate(CliServices cli)
         return result.TimedOut is false && result.Succeeded is false;
     }
 
-    public async Task<int> UpdateAsync(CancellationToken cancellationToken)
+    public async Task<int> UpdateAsync(CancellationToken cancellationToken) => await UpdateAsync(check: false, cancellationToken);
+
+    /// <param name="check">
+    /// Only print the newest version, which bit Boilerplate and the <c>Bit.*</c> packages share, changing nothing: what the
+    /// skills read to know the newest release a project can move to.
+    /// </param>
+    /// <param name="cancellationToken">Ends the lookup.</param>
+    public async Task<int> UpdateAsync(bool check, CancellationToken cancellationToken)
     {
+        if (check)
+            return await CheckAsync(cancellationToken);
+
         if (IsOfficialBuild is false)
         {
             cli.Console.Text("This bit was built from source, so it updates when you build it again.");
@@ -374,41 +378,61 @@ public sealed partial class SelfUpdate(CliServices cli)
         return CliApp.ExitOk;
     }
 
+    private async Task<int> CheckAsync(CancellationToken cancellationToken)
+    {
+        var (reached, latest) = await LatestAsync(cancellationToken);
+
+        if (reached is false)
+        {
+            cli.Console.Warn("Couldn't reach bit Fabric, which says which version is the newest. Try again later.");
+            return CliApp.ExitFailed;
+        }
+
+        if (latest is null)
+        {
+            cli.Console.Warn($"Couldn't look up {BuildInfo.PackageId} on this machine's NuGet sources.");
+            return CliApp.ExitFailed;
+        }
+
+        cli.Console.Text(latest);
+        return CliApp.ExitOk;
+    }
+
     /// <summary>
     /// The newest bit this one may move to: the newest bit Fabric lists (<see cref="ReleaseCatalog"/>) that this machine's
-    /// NuGet sources have, a prerelease only for a prerelease bit. Null when bit Fabric can't be reached, so nothing moves.
+    /// NuGet sources have, a prerelease as well as a release, whatever this bit is on. bit Boilerplate and the <c>Bit.*</c>
+    /// packages ship under the same version, so it is theirs too. Null when bit Fabric can't be reached, so nothing moves.
     /// </summary>
     public async Task<string?> LatestVersionAsync(CancellationToken cancellationToken) => (await LatestAsync(cancellationToken)).Latest;
 
     private async Task<(bool Reached, string? Latest)> LatestAsync(CancellationToken cancellationToken)
     {
-        var prerelease = IsPrerelease(CurrentVersion);
-        var (catalog, found) = await LookUpAsync(prerelease, cli.Environment.CurrentDirectory, cancellationToken);
+        var (catalog, found) = await LookUpAsync(cli.Environment.CurrentDirectory, cancellationToken);
 
         if (catalog is null)
             return (false, null);
 
         return (true, found
-            .Where(v => (prerelease || IsPrerelease(v) is false) && ReleaseCatalog.Allows(catalog, v))
+            .Where(v => ReleaseCatalog.Allows(catalog, v))
             .OrderDescending(Comparer<string>.Create(CompareVersions))
             .FirstOrDefault());
     }
 
     /// <summary>bit Fabric's list and what NuGet has, asked side by side.</summary>
-    private async Task<(IReadOnlyList<string>? Listed, IReadOnlyList<string> Found)> LookUpAsync(bool prerelease, string workingDirectory, CancellationToken cancellationToken)
+    private async Task<(IReadOnlyList<string>? Listed, IReadOnlyList<string> Found)> LookUpAsync(string workingDirectory, CancellationToken cancellationToken)
     {
         var listing = ReleaseCatalog.VersionsAsync(cli, cancellationToken);
-        var finding = FindVersionsAsync(prerelease, workingDirectory, cancellationToken);
+        var finding = FindVersionsAsync(workingDirectory, cancellationToken);
 
         return (await listing, await finding);
     }
 
-    private async Task<IReadOnlyList<string>> FindVersionsAsync(bool prerelease, string workingDirectory, CancellationToken cancellationToken)
+    private async Task<IReadOnlyList<string>> FindVersionsAsync(string workingDirectory, CancellationToken cancellationToken)
     {
         var result = await cli.Runner.RunAsync(new ProcessSpec
         {
             FileName = "dotnet",
-            Arguments = ["package", "search", BuildInfo.PackageId, "--exact-match", "--format", "json", .. prerelease ? new[] { "--prerelease" } : []],
+            Arguments = ["package", "search", BuildInfo.PackageId, "--exact-match", "--format", "json", "--prerelease"],
             WorkingDirectory = workingDirectory,
             Timeout = TimeSpan.FromSeconds(20)
         }, cancellationToken);
