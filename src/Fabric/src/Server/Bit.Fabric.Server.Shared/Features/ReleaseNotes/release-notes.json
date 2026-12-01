@@ -1,0 +1,265 @@
+[
+    {
+        "version": "11.0.0",
+        "releasedOn": "2026-12-01",
+        "stories": {
+            "title": { "en": "bit Fabric 11 has been released", "fa": "bit Fabric 11 منتشر شد" },
+            "lead": { "en": "What's new for you in this release, in short.", "fa": "آنچه این نسخه برای شما تازه دارد، به‌طور خلاصه." },
+            "cta": { "text": { "en": "Start my project", "fa": "پروژه‌ام را شروع کنم" }, "url": "/new" }
+        },
+        "groups": [
+            {
+                "title": { "en": "Starting and building", "fa": "شروع و ساختن" },
+                "highlights": [
+                    {
+                        "icon": "Devices3",
+                        "title": { "en": "See every page before it's built", "fa": "هر صفحه را پیش از ساخته شدن ببینید" },
+                        "text": {
+                            "en": "Your project's Workbench shows every page of your app on phones, tablets and desktops, with sample data, in every theme and language. Comment on the screen and your AI picks it up.",
+                            "fa": "Workbench پروژهٔ شما هر صفحهٔ اپ را روی گوشی، تبلت و دسکتاپ نشان می‌دهد، با دادهٔ نمونه، در هر theme و هر زبان. روی صفحه comment بگذارید تا AI شما آن را بردارد."
+                        }
+                    },
+                    {
+                        "icon": "TaskList",
+                        "title": { "en": "Your AI keeps you posted", "fa": "AI شما در جریانتان نگه می‌دارد" },
+                        "text": {
+                            "en": "Follow its long tasks on the Progress page and answer its questions with a click or by voice. When an answer is easier to see than to read, it shows you a board. Each board shows what changed since you last looked.",
+                            "fa": "کارهای بلندش را در صفحهٔ Progress دنبال کنید و به سؤال‌هایش با یک کلیک یا با صدای خودتان جواب دهید. وقتی جوابی دیدنی‌تر از خواندنی است، آن را روی یک board نشانتان می‌دهد. هر board نشان می‌دهد از آخرین باری که دیدید چه چیزی عوض شده."
+                        }
+                    },
+                    {
+                        "icon": "Robot",
+                        "title": { "en": "Your AI works without stopping to ask", "fa": "AI شما بی‌وقفه کار می‌کند" },
+                        "text": {
+                            "en": "In a new project, Claude Code, Codex, Gemini CLI and GitHub Copilot build, test, run and edit it on their own, and ask you first before anything that can't be undone, such as deleting a repository. These permissions reach your project's folder alone.",
+                            "fa": "در یک پروژهٔ تازه، Claude Code، Codex، Gemini CLI و GitHub Copilot خودشان آن را build، تست، اجرا و ویرایش می‌کنند، و پیش از هر کاری که برگشت ندارد، مثل پاک کردن یک repository، اول از شما می‌پرسند. این دسترسی‌ها فقط به پوشهٔ پروژهٔ شما می‌رسد."
+                        }
+                    },
+                    {
+                        "icon": "CheckListCheck",
+                        "title": { "en": "Your AI checks its work", "fa": "AI شما کارش را بررسی می‌کند" },
+                        "text": {
+                            "en": "Before it hands you a change, your AI runs the checks every deployment runs, with only the tests that change touches, so a problem shows up on your computer before it reaches a deployment.",
+                            "fa": "پیش از آنکه تغییری را به شما تحویل دهد، AI شما همان بررسی‌هایی را اجرا می‌کند که هر deployment اجرا می‌کند، فقط با تست‌هایی که به آن تغییر مربوط‌اند، تا هر مشکلی پیش از رسیدن به deployment روی کامپیوتر خودتان پیدا شود."
+                        }
+                    },
+                    {
+                        "icon": "Import",
+                        "title": { "en": "Bring what you already have", "fa": "آنچه دارید را بیاورید" },
+                        "text": {
+                            "en": "Your AI can port your existing app, and take its look from a live website or a Figma design.",
+                            "fa": "AI شما می‌تواند اپ فعلی‌تان را منتقل کند، و ظاهرش را از یک وب‌سایت زنده یا یک طرح Figma بگیرد."
+                        }
+                    },
+                    {
+                        "icon": "Permissions",
+                        "title": { "en": "The setup is done for you", "fa": "راه‌اندازی برایتان انجام می‌شود" },
+                        "text": {
+                            "en": "The keys and certificates for push notifications, Android and Apple, with no Mac needed, and your GitHub settings are made for you. On another computer, one line sets your project up again.",
+                            "fa": "کلیدها و certificateهای push notification، Android و Apple، بدون نیاز به Mac، و تنظیمات GitHub شما برایتان ساخته می‌شوند. روی کامپیوتری دیگر، یک خط پروژه‌تان را دوباره راه می‌اندازد."
+                        }
+                    },
+                    {
+                        "icon": "CellPhone",
+                        "title": { "en": "Open it on your phone", "fa": "روی گوشی‌تان بازش کنید" },
+                        "text": {
+                            "en": "Your AI gives what runs on your computer a link that opens on your phone or a teammate's computer, and can let in only the email addresses you pick.",
+                            "fa": "AI شما به آنچه روی کامپیوترتان اجرا می‌شود لینکی می‌دهد که روی گوشی شما یا کامپیوتر هم‌تیمی‌تان باز می‌شود، و می‌تواند فقط نشانی‌های ایمیلی را که انتخاب می‌کنید راه دهد."
+                        }
+                    }
+                ]
+            },
+            {
+                "title": { "en": "Going live and staying healthy", "fa": "انتشار و سالم ماندن" },
+                "highlights": [
+                    {
+                        "icon": "CloudUpload",
+                        "title": { "en": "Go live at low cost", "fa": "با هزینهٔ کم live شوید" },
+                        "text": {
+                            "en": "Give your AI access to a low-cost Linux server and it delivers your app there, secure, with zero downtime, or to Azure, AWS or another host.",
+                            "fa": "به AI خود دسترسی به یک Linux server ارزان بدهید تا اپ‌تان را امن و بدون downtime روی آن تحویل دهد، یا روی Azure، AWS یا هر host دیگری."
+                        }
+                    },
+                    {
+                        "icon": "Hide3",
+                        "title": { "en": "Your app, your server", "fa": "اپ شما، server شما" },
+                        "text": {
+                            "en": "Your app runs on your own server, and bit Fabric never sees your code, your data or your prompts, so it never has to promise it won't read them.",
+                            "fa": "اپ شما روی server خودتان اجرا می‌شود، و bit Fabric هرگز کد، داده یا promptهای شما را نمی‌بیند، پس هیچ‌وقت لازم نیست قول بدهد که آن‌ها را نمی‌خواند."
+                        }
+                    },
+                    {
+                        "icon": "Tag",
+                        "title": { "en": "Production changes only when you say so", "fa": "Production فقط وقتی شما بگویید عوض می‌شود" },
+                        "text": {
+                            "en": "Merging a change publishes nothing. When you ask for a release, your AI publishes exactly that version, tested first, and going back to an earlier one is one command.",
+                            "fa": "merge کردن یک تغییر چیزی را منتشر نمی‌کند. وقتی release بخواهید، AI شما دقیقاً همان نسخه را، تست‌شده، منتشر می‌کند، و برگشتن به نسخهٔ قبلی یک فرمان است."
+                        }
+                    },
+                    {
+                        "icon": "ShieldSolid",
+                        "title": { "en": "Checked after every deployment", "fa": "بررسی بعد از هر deployment" },
+                        "text": {
+                            "en": "Turn it on, and bit Fabric checks your app's security, speed, SEO and accessibility after each deployment, with a fix your AI applies for each finding. Your project's page lists each deployment and what it changed in your app's settings.",
+                            "fa": "روشنش کنید تا bit Fabric بعد از هر deployment امنیت، سرعت، SEO و accessibility اپ‌تان را بررسی کند، با راه‌حلی برای هر یافته که AI شما اعمالش می‌کند. صفحهٔ پروژهٔ شما هر deployment را فهرست می‌کند، با آنچه در تنظیمات اپ‌تان عوض کرد."
+                        }
+                    },
+                    {
+                        "icon": "Health",
+                        "title": { "en": "Always up, and you hear it first", "fa": "همیشه بالا، و شما اول باخبر می‌شوید" },
+                        "text": {
+                            "en": "bit Fabric checks every part of your live app every minute, times its home page from the places your visitors are, and tells you first, by push, email, SMS, Slack, Teams or Discord. Your customers get a status page on your own domain, and your app tells them itself.",
+                            "fa": "bit Fabric هر دقیقه همهٔ بخش‌های اپ live شما را بررسی می‌کند، سرعت home page آن را از جاهایی که بازدیدکننده‌هایتان هستند می‌سنجد، و اول به خود شما خبر می‌دهد، با push، ایمیل، SMS، Slack، Teams یا Discord. مشتری‌هایتان یک status page روی دامنهٔ خودتان دارند، و اپ‌تان خودش به آن‌ها خبر می‌دهد."
+                        }
+                    },
+                    {
+                        "icon": "Chat",
+                        "title": { "en": "Ask your AI about your live app", "fa": "دربارهٔ اپ live خود از AI بپرسید" },
+                        "text": {
+                            "en": "Every new project connects its AI to bit Fabric, so it reads your app's uptime, incidents, deployments and scan results without you opening a dashboard, and without asking you each time. Before anything that changes something, such as running the scans, it asks you first.",
+                            "fa": "هر پروژهٔ تازه AI خود را به bit Fabric وصل می‌کند، تا uptime، incidentها، deploymentها و نتیجهٔ scanهای اپ شما را بخواند، بی‌آنکه شما dashboardی باز کنید و بی‌آنکه هر بار از شما اجازه بگیرد. پیش از هر کاری که چیزی را تغییر می‌دهد، مثل اجرای scanها، اول از شما می‌پرسد."
+                        }
+                    }
+                ]
+            },
+            {
+                "title": { "en": "In your app", "fa": "در اپ شما" },
+                "highlights": [
+                    {
+                        "icon": "Globe",
+                        "title": { "en": "A website for your app", "fa": "یک وب‌سایت برای اپ‌تان" },
+                        "text": {
+                            "en": "A landing page with nine samples, one per kind of business, a waitlist before launch and store badges after it. It scores 100 out of 100 for accessibility, SEO and performance.",
+                            "fa": "یک landing page با ۹ نمونه، یکی برای هر نوع کسب‌وکار، با waitlist پیش از launch و نشان storeها بعد از آن. در accessibility، SEO و performance نمرهٔ ۱۰۰ از ۱۰۰ می‌گیرد."
+                        }
+                    },
+                    {
+                        "icon": "ChatBot",
+                        "title": { "en": "An AI chat with everything you'd expect", "fa": "یک AI chat با همهٔ آنچه انتظار دارید" },
+                        "text": {
+                            "en": "Your app's AI chat streams its answers, asks before it acts, takes dictation and reads its replies aloud.",
+                            "fa": "AI chat اپ شما جوابش را لحظه‌به‌لحظه نشان می‌دهد، پیش از هر کاری اجازه می‌گیرد، دیکته می‌گیرد و جوابش را بلند می‌خواند."
+                        }
+                    },
+                    {
+                        "icon": "Lock",
+                        "title": { "en": "Faster and safer", "fa": "سریع‌تر و امن‌تر" },
+                        "text": {
+                            "en": "Apps start faster, uploaded images are handled more safely, and sessions, sign-out and the UI components went through security reviews, with everything they found fixed.",
+                            "fa": "اپ‌ها سریع‌تر بالا می‌آیند، تصویرهای upload‌شده امن‌تر پردازش می‌شوند، و sessionها، sign-out و componentهای UI از security review گذشتند و هرچه پیدا شد رفع شد."
+                        }
+                    },
+                    {
+                        "icon": "Bug",
+                        "title": { "en": "Every error caught, at a low cost", "fa": "هر خطا ثبت می‌شود، با هزینهٔ کم" },
+                        "text": {
+                            "en": "Your app reports every unexpected error and every slow request, from the server and from every app, and only a small share of the rest, so watching it costs little without missing what matters.",
+                            "fa": "اپ شما هر خطای غیرمنتظره و هر request آهسته را گزارش می‌دهد، از server و از همهٔ اپ‌ها، و از بقیه فقط سهم کوچکی را، تا زیر نظر داشتنش هزینهٔ کمی داشته باشد بی‌آنکه چیز مهمی از دست برود."
+                        }
+                    },
+                    {
+                        "icon": "Sync",
+                        "title": { "en": "It keeps getting better", "fa": "مدام بهتر می‌شود" },
+                        "text": {
+                            "en": "New releases come into your project with one skill, with their security, speed and feature improvements, and your AI always reads the docs of what your app runs. When a new one is out, your AI tells you what it brings, in your language.",
+                            "fa": "نسخه‌های تازه با یک skill وارد پروژه‌تان می‌شوند، با بهبودهای امنیت، سرعت و امکاناتشان، و AI شما همیشه docs همان چیزی را می‌خواند که اپ‌تان اجرا می‌کند. وقتی نسخهٔ تازه‌ای منتشر می‌شود، AI شما می‌گوید چه چیزی با خود دارد، به زبان خودتان."
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "version": "11.0.0-pre-26",
+        "releasedOn": "2026-11-30",
+        "groups": [
+            {
+                "title": { "en": "Starting and building", "fa": "شروع و ساختن" },
+                "highlights": [
+                    {
+                        "icon": "Robot",
+                        "title": { "en": "Your AI works without stopping to ask", "fa": "AI شما بی‌وقفه کار می‌کند" },
+                        "text": {
+                            "en": "In a new project, Claude Code, Codex, Gemini CLI and GitHub Copilot build, test, run and edit it on their own, and ask you first before anything that can't be undone, such as deleting a repository. These permissions reach your project's folder alone.",
+                            "fa": "در یک پروژهٔ تازه، Claude Code، Codex، Gemini CLI و GitHub Copilot خودشان آن را build، تست، اجرا و ویرایش می‌کنند، و پیش از هر کاری که برگشت ندارد، مثل پاک کردن یک repository، اول از شما می‌پرسند. این دسترسی‌ها فقط به پوشهٔ پروژهٔ شما می‌رسد."
+                        }
+                    },
+                    {
+                        "icon": "TaskList",
+                        "title": { "en": "Your AI's plan, in full screen", "fa": "برنامهٔ AI شما، تمام‌صفحه" },
+                        "text": {
+                            "en": "On the Workbench's Progress page, your AI's plan reads in full screen, and when it asks you something, the answer it recommends is marked.",
+                            "fa": "در صفحهٔ Progress در Workbench، برنامهٔ AI شما تمام‌صفحه خوانده می‌شود، و وقتی چیزی از شما می‌پرسد، جوابی که پیشنهاد می‌کند علامت خورده است."
+                        }
+                    },
+                    {
+                        "icon": "ViewDashboard",
+                        "title": { "en": "Boards that show a flow and take your picks", "fa": "boardهایی که یک flow را نشان می‌دهند و انتخاب شما را می‌گیرند" },
+                        "text": {
+                            "en": "A board can walk you through a flow screen by screen, on your app's own pages, and when it asks you to pick, such as which payment providers to set up, one click sends your picks to your AI.",
+                            "fa": "یک board می‌تواند یک flow را صفحه‌به‌صفحه روی صفحه‌های خود اپ‌تان نشان دهد، و وقتی از شما می‌خواهد انتخاب کنید، مثلاً اینکه کدام درگاه‌های پرداخت راه بیفتند، با یک کلیک انتخاب‌هایتان به AI شما می‌رسد."
+                        }
+                    }
+                ]
+            },
+            {
+                "title": { "en": "Going live and staying healthy", "fa": "انتشار و سالم ماندن" },
+                "highlights": [
+                    {
+                        "icon": "Chat",
+                        "title": { "en": "Ask your AI about your live app", "fa": "دربارهٔ اپ live خود از AI بپرسید" },
+                        "text": {
+                            "en": "Every new project connects its AI to bit Fabric, so it reads your app's uptime, incidents, deployments and scan results, and runs the scans, without you opening a dashboard.",
+                            "fa": "هر پروژهٔ تازه AI خود را به bit Fabric وصل می‌کند، تا uptime، incidentها، deploymentها و نتیجهٔ scanهای اپ شما را بخواند و scanها را اجرا کند، بی‌آنکه شما dashboardی باز کنید."
+                        }
+                    },
+                    {
+                        "icon": "History",
+                        "title": { "en": "Every deployment and what it changed", "fa": "هر deployment و آنچه عوض کرد" },
+                        "text": {
+                            "en": "Your project's page lists each deployment and what it changed in your app's settings, such as caching or a language turned on.",
+                            "fa": "صفحهٔ پروژهٔ شما هر deployment را فهرست می‌کند، با آنچه در تنظیمات اپ‌تان عوض کرد، مثل caching یا زبانی که روشن شد."
+                        }
+                    },
+                    {
+                        "icon": "Tag",
+                        "title": { "en": "Production changes only when you say so", "fa": "Production فقط وقتی شما بگویید عوض می‌شود" },
+                        "text": {
+                            "en": "Merging a change publishes nothing. When you ask for a release, your AI publishes exactly that version, and going back to an earlier one is one command. Test works the same way, and your app's About page shows which build it runs.",
+                            "fa": "merge کردن یک تغییر چیزی را منتشر نمی‌کند. وقتی release بخواهید، AI شما دقیقاً همان نسخه را منتشر می‌کند، و برگشتن به نسخهٔ قبلی یک فرمان است. Test هم همین‌طور کار می‌کند، و صفحهٔ About اپ‌تان نشان می‌دهد کدام build را اجرا می‌کند."
+                        }
+                    },
+                    {
+                        "icon": "CloudUpload",
+                        "title": { "en": "Going live takes less setting up", "fa": "live شدن با کار کمتر" },
+                        "text": {
+                            "en": "Your AI starts a deployment from the services your app uses, each with a provider to get it from, and sets up your server's own monitoring along the way, on a low-cost server or on Azure or AWS with their managed services.",
+                            "fa": "AI شما deployment را از سرویس‌هایی که اپ‌تان استفاده می‌کند شروع می‌کند، هر کدام با providerی برای گرفتنش، و در همین مسیر monitoring خود server را هم راه می‌اندازد، روی یک server ارزان یا روی Azure یا AWS با managed serviceهایشان."
+                        }
+                    }
+                ]
+            },
+            {
+                "title": { "en": "In your app", "fa": "در اپ شما" },
+                "highlights": [
+                    {
+                        "icon": "PlugConnected",
+                        "title": { "en": "Connect your app to bit Fabric with one approval", "fa": "اپ‌تان را با یک تأیید به bit Fabric وصل کنید" },
+                        "text": {
+                            "en": "With one approval, given on a page in your app's own look, bit Fabric reads your app's detailed health report, which names what each part talks to, such as the email host or the AI model, and never a key.",
+                            "fa": "با یک تأیید، در صفحه‌ای با ظاهر خود اپ‌تان، bit Fabric گزارش سلامت دقیق اپ شما را می‌خواند، که می‌گوید هر بخش با چه چیزی کار می‌کند، مثل email host یا مدل AI، و هرگز کلیدی را نمی‌گوید."
+                        }
+                    },
+                    {
+                        "icon": "Chart",
+                        "title": { "en": "See more of your live app", "fa": "اپ live خود را بیشتر ببینید" },
+                        "text": {
+                            "en": "Your app's metrics now include request times, live connections and sign-ins, and admins open the background jobs dashboard right inside the app.",
+                            "fa": "metricهای اپ شما حالا زمان requestها، اتصال‌های زنده و sign-inها را هم دارند، و adminها dashboard کارهای پس‌زمینه را درست داخل خود اپ باز می‌کنند."
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+]

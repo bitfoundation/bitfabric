@@ -1,0 +1,40 @@
+@import '_app-home-page.scss';
+
+// When a version came out, with its prerelease tag beside it
+.rl-when {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+}
+
+// Every version, one a row: its name, its day and its tag, wrapping on a phone
+.rl-versions {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    max-width: 48rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rl-version {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid $bit-color-border-secondary;
+    border-radius: $bit-shape-radius-surface;
+    background: $bit-color-background-primary;
+}
+
+::deep .rl-version-link {
+    font-weight: $bit-typography-fw-semibold;
+
+    &[aria-current="page"] {
+        color: $bit-color-foreground-primary;
+    }
+}

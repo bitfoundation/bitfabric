@@ -133,7 +133,7 @@ public static partial class Program
 
         // The pages as Markdown read them from this host itself, with no proxy, cookie or retry of the app's own clients.
         services.AddMemoryCache();
-        services.AddHttpClient(PageMarkdown.HttpClientName, client => client.DefaultRequestHeaders.UserAgent.ParseAdd("bitFabric-PageMarkdown/1.0"));
+        services.AddHttpClient(PageMarkdown.HttpClientName, client => client.DefaultRequestHeaders.UserAgent.ParseAdd(PageMarkdown.UserAgent));
         services.AddSingleton<PageMarkdown>();
         services.AddScoped<ISiteText, ServerSiteText>();
         services.AddScoped<IPrerenderStateService, WebServerPrerenderStateService>();

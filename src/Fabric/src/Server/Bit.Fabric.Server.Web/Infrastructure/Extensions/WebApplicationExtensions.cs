@@ -2,8 +2,10 @@ using System.Reflection;
 using System.Runtime.Loader;
 using System.Text.RegularExpressions;
 using Bit.Fabric.Client.Core.Components.Pages.Home;
+using Bit.Fabric.Server.Shared.Features.ReleaseNotes;
 using Bit.Fabric.Server.Web.Infrastructure.Services;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Components.Endpoints;
 using Microsoft.AspNetCore.Http.Extensions;
 using Microsoft.AspNetCore.StaticFiles;
 using Microsoft.Net.Http.Headers;
@@ -145,6 +147,31 @@ public static partial class WebApplicationExtensions
             return app;
         }
 
+        /// <summary>
+        /// Sends an address under /releases that names a version without release notes to the not-found page, which answers
+        /// 404, as an address no page has is: <c>ReleasesPage</c> takes any version from its address, and only
+        /// <see cref="ReleaseNotesCatalog"/> knows which have notes.
+        /// </summary>
+        public WebApplication UseUnknownReleaseRedirection()
+        {
+            app.Use(async (context, next) =>
+            {
+                if ((HttpMethods.IsGet(context.Request.Method) || HttpMethods.IsHead(context.Request.Method))
+                    && context.GetEndpoint()?.Metadata.OfType<ComponentTypeMetadata>().Any(metadata => metadata.Type == typeof(ReleasesPage)) is true
+                    && context.GetRouteValue(nameof(ReleasesPage.Version)) is string version
+                    && ReleaseNotesCatalog.Find(version) is null)
+                {
+                    context.Response.GetTypedHeaders().CacheControl = new() { NoStore = true, Private = true };
+                    context.Response.Redirect($"{PageUrls.NotFound}{QueryString.Create("url", context.Request.GetEncodedPathAndQuery())}");
+                    return;
+                }
+
+                await next(context);
+            });
+
+            return app;
+        }
+
         public WebApplication UseSiteMap()
         {
             const string siteMapHeader = @"<?xml version=""1.0"" encoding=""UTF-8""?>
@@ -208,8 +235,10 @@ public static partial class WebApplicationExtensions
             // https://llmstxt.org - a markdown file that tells AI agents what the site is and which of its pages to read.
             // Written by hand for bit Fabric (Seo/llms.txt) rather than made of PageUrls' descriptions, which describe the
             // template's pages, those that need an account included. Its links carry this host's own address, so the Test
-            // site's lead to the Test site.
-            var llmsTxt = ReadSeoFile("llms.txt");
+            // site's lead to the Test site. Its {{Releases}} is a link to each version's release notes, newest first.
+            var llmsTxt = ReadSeoFile("llms.txt").Replace("{{Releases}}",
+                string.Join(", ", ReleaseNotesCatalog.All.Select(notes => $"[{notes.Version}]({{{{Origin}}}}/en-US{PageUrls.Release(notes.Version)})")),
+                StringComparison.Ordinal);
 
             app.MapGet("/llms.txt", [AppResponseCache(SharedMaxAge = 3600 * 24 * 7)] async (context) =>
             {

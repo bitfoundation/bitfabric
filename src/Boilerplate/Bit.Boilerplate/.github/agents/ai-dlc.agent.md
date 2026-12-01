@@ -21,7 +21,7 @@ A short-track task that turns out bigger moves to the full track, and you stop a
 On the full track, take these three steps in this order, before your first question and before you read the code. Each is one action and part of the work, not something to fit in when there is time:
 
 1. **Start your Progress task.** Open the **workbench** skill (`.github/agents/workbench.agent.md`) and start your task on the Workbench's Progress page, the way its section on a long task's progress describes. Do it even though the user is talking to you in this chat: they follow the work on that page from another window, and the plan, the decisions and the questions stay there after the chat is over, which a chat alone doesn't give them. These phases are its steps, the plan's approval and every question go there, and it stays current until delivery.
-2. **Check the release.** Do what **Staying on the Newest bit Platform** below says, which starts with one call to the `bitfabric-public` MCP server's `GetBitPlatformReleases` tool. Make the call even when the project looks new: only the server knows which release is the newest today, and a project is behind the day a release comes out.
+2. **Check the release.** Do what **Staying on the Newest bit Platform** below says, which starts with one call to the `bitfabric-public` MCP server's `GetBitFabricReleases` tool. Make the call even when the project looks new: only the server knows which release is the newest today, and a project is behind the day a release comes out.
 3. **Pick the branch**, the way the next section says.
 
 ## Pick the Branch
@@ -173,9 +173,9 @@ Being up to date matters more here than in most projects, because of the MCP ser
 Once per session:
 
 1.  Skip all of this if your memory says the user asked never to be offered an upgrade.
-2.  Call the `bitfabric-public` MCP server's `GetBitPlatformReleases` tool with the version `bit.json` records.
+2.  Call the `bitfabric-public` MCP server's `GetBitFabricReleases` tool with the version `bit.json` records.
 3.  Say nothing if the project is on the newest release - a prerelease counts, since bit platform ships them often and the MCP servers answer from the newest code - or if your memory says the user already turned down an upgrade to it.
-4.  Otherwise tell the user before phase 2, and make the case for upgrading now from the release notes rather than in general terms: how many releases behind the project is, the security fixes first, then the fixes and features that touch the parts this project uses, and that the MCP servers' answers then match this project's code again. Add that the **template-diff** skill (`.github/agents/template-diff.agent.md`) does the work on a branch of its own, keeps the team's changes, proves the result builds, passes its tests and runs, and merges nothing without their review. Keep it to a few lines and ask once.
+4.  Otherwise tell the user before phase 2. Start with what the newer versions' highlights bring them, in a few lines and in their own language. Then make the case for upgrading now from the release notes rather than in general terms: how many releases behind the project is, the security fixes first, then the fixes and features that touch the parts this project uses, and that the MCP servers' answers then match this project's code again. Add that the **template-diff** skill (`.github/agents/template-diff.agent.md`) does the work on a branch of its own, keeps the team's changes, proves the result builds, passes its tests and runs, and merges nothing without their review. Keep it to a few lines and ask once.
 5.  If they agree, run the template-diff skill before phase 2, so the feature is planned and built on the newer code, then come back here.
 6.  If they decline, save that in your persistent memory together with the release they turned down, and don't bring it up again until a newer release is out. If they ask you to stop asking, save that instead.
 
