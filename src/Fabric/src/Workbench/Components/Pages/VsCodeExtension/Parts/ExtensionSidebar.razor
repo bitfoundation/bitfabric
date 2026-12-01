@@ -1,0 +1,91 @@
+@inherits ExtensionPart
+
+<div class="sidebar">
+    @* What VS Code draws itself above the view: the view's name in capitals, and its own actions. *@
+    <header class="view-title">
+        <span class="view-name">bit</span>
+        <span class="view-actions">
+            <BitButton IconOnly Variant="BitVariant.Text" Class="x-quiet" IconName="@BitIconName.Refresh" Title="@T("Refresh", "تازه کردن")" AriaLabel="@T("Refresh", "تازه کردن")" OnClick="OnRetry" />
+            <BitButton IconOnly Variant="BitVariant.Text" Class="x-quiet" IconName="@BitIconName.Settings" Title="@T("Settings", "تنظیمات")" AriaLabel="@T("Settings", "تنظیمات")" OnClick="OpenSettings" />
+        </span>
+    </header>
+
+    <main class="view-body">
+        @if (IsLoading)
+        {
+            <div class="skeleton" aria-busy="true" aria-label="@T("Loading", "در حال بارگذاری")">
+                <BitShimmer Width="60%" Height="1.25rem" />
+                <BitShimmer Width="100%" Height="7rem" />
+                <BitShimmer Width="100%" Height="5rem" />
+                <BitShimmer Width="100%" Height="5rem" />
+            </div>
+        }
+        else if (IsFailed)
+        {
+            <div class="state" role="alert">
+                <BitEmptyState IconName="@BitIconName.Warning" HeadingLevel="1" Title="@T("Couldn't read this project", "این پروژه خوانده نشد")"
+                               Description="@T("bit.json couldn't be read. Check that it is valid JSON, then try again.", "bit.json خوانده نشد. ببینید JSON معتبری است و دوباره امتحان کنید.")">
+                    <BitButton Color="BitColor.Info" Class="x-primary" IconName="@BitIconName.Refresh" OnClick="OnRetry">@T("Try again", "دوباره")</BitButton>
+                </BitEmptyState>
+            </div>
+        }
+        else if (Project is null)
+        {
+            <div class="state">
+                <BitEmptyState IconName="@BitIconName.FabricFolder" HeadingLevel="1" Title="@T("Open a bit project", "یک پروژه‌ی bit را باز کنید")"
+                               Description="@T("This view fills in when the folder open in VS Code is a project made with bit Boilerplate.", "این بخش وقتی پر می‌شود که پوشه‌ی باز در VS Code پروژه‌ای ساخته‌شده با bit Boilerplate باشد.")">
+                    <div class="state-actions">
+                        <BitButton Color="BitColor.Info" Class="x-primary" Href="https://bitfabric.co/new" Target="_blank" IconName="@BitIconName.Add">@T("Make a new project", "ساختن پروژه‌ی تازه")</BitButton>
+                        <BitButton Variant="BitVariant.Text" Class="x-text" Href="https://bitfabric.co/setup" Target="_blank">@T("Set up an existing one", "راه انداختن پروژه‌ای که هست")</BitButton>
+                    </div>
+                </BitEmptyState>
+            </div>
+        }
+        else
+        {
+            <header class="project">
+                <span class="mark" aria-hidden="true">b</span>
+                <span class="project-text">
+                    <h1 class="project-name">@Project.Name</h1>
+                    <span class="project-facts">
+                        <span class="app-latin-digits" dir="ltr">bit @Project.TemplateVersion</span>
+                        <span class="branch"><BitIcon IconName="@BitIconName.BranchFork2" Size="BitSize.Small" /><span dir="ltr">@Project.Branch</span></span>
+                    </span>
+                </span>
+            </header>
+
+            @if (IsTabs)
+            {
+                <BitPivot SelectedKey="@Store.Tab" SelectedKeyChanged="Store.SetTab" Size="BitSize.Small" FullWidth Classes="@(new() { Root = "tabs" })">
+                    <BitPivotItem Key="start" HeaderText="@T("Start", "شروع")" IconName="@BitIconName.Lightbulb">
+                        <StartSections Store="Store" Project="Project" Release="Project.Release" Hidden="Hidden" ShowStar />
+                    </BitPivotItem>
+                    <BitPivotItem Key="workbench" HeaderText="Workbench" IconName="@BitIconName.ViewDashboard">
+                        <WorkbenchSections Store="Store" Workspace="Workspace" IsFailed="IsWorkspaceFailed" OnRetry="OnRetry" />
+                    </BitPivotItem>
+                    <BitPivotItem Key="settings" HeaderText="@T("Settings", "تنظیمات")" IconName="@BitIconName.Settings">
+                        <div class="tab-settings">
+                            <SettingsPanel Store="Store" Hidden="Hidden" />
+                        </div>
+                    </BitPivotItem>
+                </BitPivot>
+            }
+            else
+            {
+                <StartSections Store="Store" Project="Project" Release="Project.Release" Hidden="Hidden" />
+                <div class="panes">
+                    <WorkbenchSections Store="Store" Workspace="Workspace" IsFailed="IsWorkspaceFailed" OnRetry="OnRetry" />
+                </div>
+                @if (Hidden.Contains(ExtensionSamples.StarCard) is false)
+                {
+                    <div class="star">
+                        <StarCard Store="Store" />
+                    </div>
+                }
+                <ExtensionPane Store="Store" Key="settings" Title="@T("Settings", "تنظیمات")">
+                    <SettingsPanel Store="Store" Hidden="Hidden" />
+                </ExtensionPane>
+            }
+        }
+    </main>
+</div>

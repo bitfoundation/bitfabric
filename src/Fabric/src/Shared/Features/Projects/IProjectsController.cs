@@ -3,9 +3,9 @@ using Bit.Fabric.Shared.Features.Projects.Dtos;
 namespace Bit.Fabric.Shared.Features.Projects;
 
 /// <summary>
-/// The current team's projects (bitfabric-internal/specs/monitoring.md, Projects, environments and their people): each
-/// with its environments, its license and its people. A project's environments are read and changed through
-/// IMonitoringsController. Every action needs a selected team, never the fallback tenant.
+/// The current team's projects (bitfabric-internal/specs/monitoring.md, Projects and environments): each with its
+/// environments and its license. A project's environments are read and changed through IMonitoringsController. Every
+/// action needs a selected team, never the fallback tenant.
 /// </summary>
 [Route("api/v1/[controller]/[action]/"), AuthorizedApi]
 public interface IProjectsController : IAppController
@@ -24,15 +24,4 @@ public interface IProjectsController : IAppController
     /// <summary>Renames the project, and with it what its environments are called in alerts, status pages and emails.</summary>
     [HttpPost]
     Task<ProjectDto> Rename(RenameProjectRequestDto request, CancellationToken cancellationToken);
-
-    /// <summary>The team's people, members of the project first.</summary>
-    [HttpGet("{id}")]
-    Task<List<ProjectMemberDto>> GetMembers(Guid id, CancellationToken cancellationToken);
-
-    [HttpPost]
-    Task<List<ProjectMemberDto>> AddMember(ProjectMemberRequestDto request, CancellationToken cancellationToken);
-
-    /// <summary>Takes someone off the project, and with them their alert routes on its environments.</summary>
-    [HttpPost]
-    Task<List<ProjectMemberDto>> RemoveMember(ProjectMemberRequestDto request, CancellationToken cancellationToken);
 }

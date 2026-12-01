@@ -1,0 +1,101 @@
+@import '../../../../Styles/abstracts/_bit-css-variables.scss';
+
+// The cards side by side as the width allows, one column on a phone.
+::deep .projects {
+    gap: 0.75rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr));
+}
+
+// Loading, the end of the list, nothing in the period and a failed load each take the whole row.
+::deep .projects-status {
+    grid-column: 1 / -1;
+}
+
+::deep .projects-retry {
+    grid-column: 1 / -1;
+    justify-self: center;
+}
+
+.project {
+    gap: 0.5rem;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.125rem;
+    border-radius: $bit-shape-radius-surface;
+    border: 1px solid $bit-color-border-secondary;
+    background-color: $bit-color-background-primary;
+}
+
+.project-head {
+    gap: 0.5rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+::deep .project-name {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+::deep .project-status {
+    flex-shrink: 0;
+}
+
+.facts {
+    gap: 0.5rem 1rem;
+    margin: 0.25rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(7.5rem, 100%), 1fr));
+
+    div {
+        gap: 0.125rem;
+        min-width: 0;
+        display: grid;
+    }
+
+    dt {
+        color: $bit-color-foreground-secondary;
+        font-size: $bit-typography-fs-xs;
+    }
+
+    dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+        color: $bit-color-foreground-primary;
+    }
+}
+
+.choices {
+    gap: 0.375rem;
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    padding-top: 0.625rem;
+    border-top: 1px solid $bit-color-border-secondary;
+}
+
+.country {
+    gap: 0.375rem;
+    display: flex;
+    align-items: center;
+}
+
+.choice {
+    line-height: 1.4;
+    padding: 0.0625rem 0.5rem;
+    font-size: $bit-typography-fs-xs;
+    border-radius: $bit-shape-radius-control;
+    color: $bit-color-foreground-secondary;
+    background-color: $bit-color-background-secondary;
+}
+
+::deep .no-choices {
+    margin-top: auto;
+    padding-top: 0.625rem;
+    border-top: 1px solid $bit-color-border-secondary;
+}

@@ -110,6 +110,14 @@ public sealed partial class ProjectMigrations(CliServices cli, ProjectContext pr
         return StepAsync(target.StartupDirectory, arguments, [], "Built the migrations bundle", "Couldn't build the migrations bundle", $"for {runtime}", progress, cancellationToken);
     }
 
+    /// <summary>Drops the server's database where its development settings point, for a project the AppHost doesn't run (bit db reset).</summary>
+    public Task<StepResult> DropAsync(Action<string> progress, CancellationToken cancellationToken)
+    {
+        var target = Target(offline: false);
+        string[] arguments = ["database", "drop", "--force", .. Arguments(target)];
+        return StepAsync(target.StartupDirectory, arguments, [], "Dropped the database", "Couldn't drop the database", Where(offline: false), progress, cancellationToken);
+    }
+
     public string BundlePath(string runtime) => Path.GetRelativePath(project.Directory, Path.Combine(Target(offline: false).StartupDirectory, BundleFile(runtime)));
 
     private static string BundleFile(string runtime) => runtime.StartsWith("win", StringComparison.OrdinalIgnoreCase) ? "efbundle.exe" : "efbundle";

@@ -179,6 +179,9 @@ public partial class DevMcpDiagnosticTools
             Firebase = string.IsNullOrWhiteSpace(settings.AdsPushFirebase?.PrivateKey) is false,
             Apns = string.IsNullOrWhiteSpace(settings.AdsPushAPNS?.P8PrivateKey) is false,
             WebPushVapid = string.IsNullOrWhiteSpace(settings.AdsPushVapid?.PrivateKey) is false,
+            // What is actually wired is Belemetry's Azure Monitor exporter, off the same connection string the
+            // clients' Belemetry uses (See ConfigureAppTelemetry).
+            AzureMonitorExporter = DeploymentConfigurationReader.IsAzureMonitorConfigured(configuration),
             OtlpExporter = DeploymentConfigurationReader.IsOtlpExporterConfigured(configuration),
             AspireDashboard = settings.AspireDashboard?.Url is not null,
             Sentry = string.IsNullOrWhiteSpace(configuration["Sentry:Dsn"]) is false,

@@ -5759,4 +5759,34 @@
     <data name="AddBuildingBoardLead" xml:space="preserve">
         <value>Wie jemand ein markantes Gebäude hinzufügt, erklärt auf der Seite selbst.</value>
     </data>
+    <data name="ReconnectConnectionLost" xml:space="preserve">
+        <value>Verbindung unterbrochen</value>
+    </data>
+    <data name="ReconnectReconnecting" xml:space="preserve">
+        <value>Verbindung wird wiederhergestellt...</value>
+    </data>
+    <data name="ReconnectReconnectingAttempt" xml:space="preserve">
+        <value>Verbindung wird wiederhergestellt, Versuch {0}...</value>
+    </data>
+    <data name="ReconnectFailed" xml:space="preserve">
+        <value>Server nicht erreichbar</value>
+    </data>
+    <data name="ReconnectRejected" xml:space="preserve">
+        <value>Der Server hat die Sitzung dieser Seite beendet</value>
+    </data>
+    <data name="ReconnectPaused" xml:space="preserve">
+        <value>Die Verbindung ist pausiert</value>
+    </data>
+    <data name="ReconnectResumeFailed" xml:space="preserve">
+        <value>Die Verbindung konnte nicht fortgesetzt werden</value>
+    </data>
+    <data name="ReconnectTryAgain" xml:space="preserve">
+        <value>Erneut versuchen</value>
+    </data>
+    <data name="ReconnectReload" xml:space="preserve">
+        <value>Neu laden</value>
+    </data>
+    <data name="ReconnectResume" xml:space="preserve">
+        <value>Fortsetzen</value>
+    </data>
 </root>

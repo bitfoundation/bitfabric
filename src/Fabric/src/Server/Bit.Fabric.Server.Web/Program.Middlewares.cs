@@ -127,6 +127,8 @@ public static partial class Program
 
             app.UseNoIndexHeader();
 
+            app.UseUnknownReleaseRedirection();
+
             app.UseStatusPageHostNames();
 
             app.UseOutputCache();

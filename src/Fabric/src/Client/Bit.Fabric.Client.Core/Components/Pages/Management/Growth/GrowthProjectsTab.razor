@@ -1,0 +1,83 @@
+@* The growth page's Projects tab: the projects made in the period, newest first, as cards that load a page at a time
+   as the list's end comes into view. *@
+@inherits AppComponentBase
+
+@* The cards' grid and their status rows are the scroller's own elements, styled through this wrapper. *@
+<div class="growth-projects">
+    <BitInfiniteScrolling TItem="GrowthProjectDto"
+                          ItemsProvider="LoadProjects"
+                          ResetKey="@Period"
+                          Preload
+                          ScrollerSelector="@ScrollerSelector"
+                          RootMargin="600px"
+                          PageSize="@GrowthProjectsDto.PageSize"
+                          ItemKey="project => project.Id"
+                          AriaLabel="@Localizer[nameof(AppStrings.GrowthProjects)]"
+                          LoadingMessage="@Localizer[nameof(AppStrings.GrowthProjectsLoading)]"
+                          LoadedMessage="@Localizer[nameof(AppStrings.GrowthProjectsLoaded)]"
+                          EmptyText="@Localizer[nameof(AppStrings.GrowthProjectsNone)]"
+                          EndMessage="@Localizer[nameof(AppStrings.GrowthProjectsEnd)]"
+                          ErrorMessage="@Localizer[nameof(AppStrings.GrowthProjectsError)]"
+                          RetryText="@Localizer[nameof(AppStrings.GrowthRetry)]"
+                          Classes="@(new() { Root = "projects", Loading = "projects-status", Empty = "projects-status", End = "projects-status", Error = "projects-status", LastElement = "projects-status", Button = "projects-retry" })">
+        <ItemTemplate Context="project">
+            <article class="project" aria-labelledby="@($"project-{project.Id:N}")">
+                <div class="project-head">
+                    <BitText Typography="BitTypography.Subtitle1" Element="h3" Id="@($"project-{project.Id:N}")" Class="project-name" title="@project.Name">
+                        <bdi>@project.Name</bdi>
+                    </BitText>
+                    @{ var look = Look(project); }
+                    <BitTag Size="BitSize.Small" Variant="BitVariant.Outline" Color="@look.Color" IconName="@look.Icon" Text="@look.Text" Class="project-status" />
+                </div>
+                <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">
+                    @Localizer[nameof(AppStrings.GrowthProjectMadeOn), Day(project.MadeOn), Time(project.MadeOn)]
+                </BitText>
+
+                <dl class="facts">
+                    @if (project.TrialEndsOn is { } trialEndsOn)
+                    {
+                        <div>
+                            <dt>@TrialLabel(trialEndsOn)</dt>
+                            <dd>@Day(trialEndsOn)</dd>
+                        </div>
+                    }
+                    @if (project.LicensedOn is { } licensedOn)
+                    {
+                        <div>
+                            <dt>@Localizer[nameof(AppStrings.GrowthProjectLicensedOn)]</dt>
+                            <dd>@Day(licensedOn)</dd>
+                        </div>
+                    }
+                    @if (project.Teams.Length > 0)
+                    {
+                        <div>
+                            <dt>@Localizer[project.Teams.Length is 1 ? nameof(AppStrings.GrowthProjectTeam) : nameof(AppStrings.GrowthTeamsSection)]</dt>
+                            <dd><bdi>@string.Join(", ", project.Teams)</bdi></dd>
+                        </div>
+                    }
+                    @if (project.Country is { } country)
+                    {
+                        <div>
+                            <dt>@Localizer[nameof(AppStrings.GrowthProjectCountry)]</dt>
+                            <dd class="country"><BitFlag Iso2="@country" Bordered Rounded /><bdi>@CountryName(country)</bdi></dd>
+                        </div>
+                    }
+                </dl>
+
+                @if (Choices(project) is { Length: > 0 } choices)
+                {
+                    <div class="choices" role="list" aria-label="@Localizer[nameof(AppStrings.GrowthProjectOptions)]">
+                        @foreach (var choice in choices)
+                        {
+                            <span role="listitem" class="choice" title="@choice.Title"><bdi>@choice.Text</bdi></span>
+                        }
+                    </div>
+                }
+                else if (project.TrialEndsOn is not null)
+                {
+                    <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Tertiary" Class="no-choices">@Localizer[nameof(AppStrings.GrowthProjectNoOptions)]</BitText>
+                }
+            </article>
+        </ItemTemplate>
+    </BitInfiniteScrolling>
+</div>

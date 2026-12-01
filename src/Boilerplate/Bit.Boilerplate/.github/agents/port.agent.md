@@ -265,7 +265,7 @@ section 4 says.
   make store screenshots from it. The copies of template pages the port removed go. With several apps, each app's pages
   wear that app's look.
 - **Lanes**: a port is long. If your tool runs subagents, split the work into lanes - the server, and the UI of each
-  app - each in a git worktree of its own. A UI lane that needs an API it doesn't have writes the request into a file
+  app - each in a worktree of its own (`bit worktree add`). A UI lane that needs an API it doesn't have writes the request into a file
   under `specs/changes/` for the server lane instead of building it. Agents you start don't start agents of their own.
 - **When the user won't be there**: when the user says they will only review at the end, their brief stands in for
   ai-dlc's approvals. Record every decision you would have asked about in the plan, marked *decided without review*,

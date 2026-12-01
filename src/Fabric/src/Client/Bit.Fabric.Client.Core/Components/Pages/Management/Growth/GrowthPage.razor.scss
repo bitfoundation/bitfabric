@@ -40,6 +40,13 @@
     padding-block: 4rem;
 }
 
+// The figures, in the Overview tab, keep the page's rhythm.
+.growth-overview {
+    gap: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
 .card {
     gap: 0.25rem;
     min-width: 0;
