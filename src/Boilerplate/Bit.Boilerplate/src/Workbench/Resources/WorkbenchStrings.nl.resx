@@ -5378,6 +5378,12 @@
     <data name="PaymentsBoardSummary" xml:space="preserve">
         <value>Wie wat houdt van een verkoop, op het web en in de stores.</value>
     </data>
+    <data name="PaymentsBoardVersion1" xml:space="preserve">
+        <value>Eerste versie: wie wat houdt van een verkoop, op het web en in de stores, met een rekenmachine.</value>
+    </data>
+    <data name="PaymentsBoardVersion2" xml:space="preserve">
+        <value>Een vinkje bij elke aanbieder en een knop Versturen toegevoegd, omdat je wilde kiezen welke aanbieders worden ingesteld.</value>
+    </data>
     <data name="HomeBoardsTitle" xml:space="preserve">
         <value>Borden, geen muren van tekst</value>
     </data>

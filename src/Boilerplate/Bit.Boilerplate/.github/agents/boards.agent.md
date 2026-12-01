@@ -65,8 +65,8 @@ building, told on the buildings page itself with a `BoardFlow`.
   `Comparison`, `Plan` or `Report`), which the list groups the boards by, and its `Versions`. Hot reload brings it in. While
   you work, the title and the summary can be plain text where the `nameof(WorkbenchStrings.…)` keys go; the Workbench
   shows them as written.
-- Every change to a board, its first included, adds a version to its `Versions`: the next number, the day, and what
-  changed in one line in the board's language.
+- Every change to a board, its first included, adds a version to its `Versions`: the next number, when it was made with
+  its UTC offset (`"2026-12-01T08:22:27+01:00"`), and what changed in one line in the board's language.
 - Write it in the user's language, as plain text in the board, and give `BoardFrame` that language: it then reads in it,
   right to left for one that is, whatever language the Workbench is in. A board the project keeps for good, like the
   deploy example, can take its words from `WorkbenchStrings` instead and leave the language unset, so it reads in the
@@ -123,9 +123,9 @@ building, told on the buildings page itself with a `BoardFlow`.
 
 ## 6. Keep it or let it go
 
-- When the user wants to keep it in the repository, move its catalog entry's title and summary into
-  `WorkbenchStrings.resx` in every language the Workbench has, which its tests check, its version notes too when it reads
-  in the Workbench's language, and commit it with the work it explains.
+- When the user wants to keep it in the repository, move its catalog entry's title, summary and version notes into
+  `WorkbenchStrings.resx` in every language the Workbench has, which its tests check, and commit it with the work it
+  explains.
 - Otherwise delete its folder and its catalog entry once the user is done with it, and its file in the `Boards` folder.
 - What the user decides from it is a product decision: write it into the feature's spec (`AGENTS.md` section 6).
 

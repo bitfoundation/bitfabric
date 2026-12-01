@@ -5378,6 +5378,12 @@
     <data name="PaymentsBoardSummary" xml:space="preserve">
         <value>از هر فروش، روی وب و در فروشگاه‌ها، چه کسی چقدر برمی‌دارد.</value>
     </data>
+    <data name="PaymentsBoardVersion1" xml:space="preserve">
+        <value>نسخهٔ اول: از هر فروش، روی وب و در فروشگاه‌ها، چه کسی چقدر برمی‌دارد، با یک ماشین‌حساب.</value>
+    </data>
+    <data name="PaymentsBoardVersion2" xml:space="preserve">
+        <value>یک Checkbox روی هر سرویس پرداخت و دکمهٔ «ثبت» اضافه شد، چون خواستید انتخاب کنید کدام‌ها راه‌اندازی شوند.</value>
+    </data>
     <data name="HomeBoardsTitle" xml:space="preserve">
         <value>تابلو، به‌جای دیوار متن</value>
     </data>

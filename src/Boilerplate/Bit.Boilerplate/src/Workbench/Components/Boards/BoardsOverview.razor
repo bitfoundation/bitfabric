@@ -29,24 +29,37 @@
             <div class="cards">
                 @foreach (var board in boards)
                 {
-                    <a class="board-card tone-@board.Tone" href="@WorkbenchUrls.Board(board.Id)">
-                        <span class="card-art" aria-hidden="true">
-                            <span class="art-ring one"></span>
-                            <span class="art-ring two"></span>
-                            <span class="art-icon"><BitIcon IconName="@board.IconName" /></span>
-                        </span>
-                        <span class="card-body">
-                            <span class="card-title" dir="auto">@Localizer[board.TitleKey]</span>
-                            <span class="card-summary" dir="auto">@Localizer[board.SummaryKey]</span>
-                            <span class="card-date">
-                                <BitIcon IconName="@BitIconName.Calendar" Size="BitSize.Small" /> @board.LastChanged.ToString("d MMM yyyy", CultureInfo.CurrentUICulture)
-                                @if (board.Version is { } version)
-                                {
-                                    <span class="card-version">@Localizer[nameof(WorkbenchStrings.BoardVersion), version.Number]</span>
-                                }
+                    @* The link covers the whole card, and the date sits over it, so its time shows on hover and on focus. *@
+                    <div class="card tone-@board.Tone">
+                        <a class="board-card" href="@WorkbenchUrls.Board(board.Id)">
+                            <span class="card-art" aria-hidden="true">
+                                <span class="art-ring one"></span>
+                                <span class="art-ring two"></span>
+                                <span class="art-icon"><BitIcon IconName="@board.IconName" /></span>
                             </span>
+                            <span class="card-body">
+                                <span class="card-title" dir="auto">@Localizer[board.TitleKey]</span>
+                                <span class="card-summary" dir="auto">@Localizer[board.SummaryKey]</span>
+                            </span>
+                        </a>
+                        <span class="card-date">
+                            <BitIcon IconName="@BitIconName.Calendar" Size="BitSize.Small" />
+                            @if (board.LastChanged is { } changed)
+                            {
+                                <BitTooltip Text="@TimeOf(changed)" Placement="BitPlacement.Top">
+                                    <time class="card-time" tabindex="0" datetime="@changed.ToString("O", CultureInfo.InvariantCulture)">@DateOf(changed)</time>
+                                </BitTooltip>
+                            }
+                            else
+                            {
+                                <span>@board.Updated.ToString("d MMM yyyy", CultureInfo.CurrentUICulture)</span>
+                            }
+                            @if (board.Version is { } version)
+                            {
+                                <span class="card-version">@Localizer[nameof(WorkbenchStrings.BoardVersion), version.Number]</span>
+                            }
                         </span>
-                    </a>
+                    </div>
                 }
             </div>
         </BoardBlock>

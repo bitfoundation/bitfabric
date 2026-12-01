@@ -5378,6 +5378,12 @@
     <data name="PaymentsBoardSummary" xml:space="preserve">
         <value>Wer was von einem Verkauf behält, im Web und in den Stores.</value>
     </data>
+    <data name="PaymentsBoardVersion1" xml:space="preserve">
+        <value>Erste Version: wer was von einem Verkauf behält, im Web und in den Stores, mit einem Rechner.</value>
+    </data>
+    <data name="PaymentsBoardVersion2" xml:space="preserve">
+        <value>Ein Häkchen an jedem Anbieter und eine Absenden-Schaltfläche hinzugefügt, weil Sie auswählen wollten, welche Anbieter eingerichtet werden.</value>
+    </data>
     <data name="HomeBoardsTitle" xml:space="preserve">
         <value>Boards statt Textwände</value>
     </data>

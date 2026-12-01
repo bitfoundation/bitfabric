@@ -5378,6 +5378,12 @@
     <data name="PaymentsBoardSummary" xml:space="preserve">
         <value>Who keeps what from a sale, on the web and in the stores.</value>
     </data>
+    <data name="PaymentsBoardVersion1" xml:space="preserve">
+        <value>First version: who keeps what from a sale, on the web and in the stores, with a calculator.</value>
+    </data>
+    <data name="PaymentsBoardVersion2" xml:space="preserve">
+        <value>Added a check on each provider and a Submit button, because you asked to pick which providers to set up.</value>
+    </data>
     <data name="HomeBoardsTitle" xml:space="preserve">
         <value>Boards, not walls of text</value>
     </data>

@@ -5378,6 +5378,12 @@
     <data name="PaymentsBoardSummary" xml:space="preserve">
         <value>每笔销售中谁拿走多少，网页上与应用商店里。</value>
     </data>
+    <data name="PaymentsBoardVersion1" xml:space="preserve">
+        <value>第一版：每笔销售中谁拿走多少，网页上与应用商店里，附计算器。</value>
+    </data>
+    <data name="PaymentsBoardVersion2" xml:space="preserve">
+        <value>为每个服务商加了勾选框和一个提交按钮，因为您想选出要设置哪些服务商。</value>
+    </data>
     <data name="HomeBoardsTitle" xml:space="preserve">
         <value>用展板，而不是大段文字</value>
     </data>

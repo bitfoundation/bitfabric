@@ -35,8 +35,9 @@
     padding: 1rem 1.25rem 0.75rem;
 }
 
+// Room at the foot for the last date's tooltip, which opens under it.
 ::deep .versions-body {
-    padding: 0.75rem 1.25rem 1.25rem;
+    padding: 0.75rem 1.25rem 1.75rem;
 }
 
 // The board's tone marks the current version; the older ones are hollow dots on the same line.
@@ -62,6 +63,10 @@
 }
 
 ::deep .version-date {
+    cursor: default;
     font-size: 0.8125rem;
     color: $bit-color-foreground-secondary;
+    border-radius: $bit-shape-radius-control;
+    text-decoration: underline dotted;
+    text-underline-offset: 0.2em;
 }

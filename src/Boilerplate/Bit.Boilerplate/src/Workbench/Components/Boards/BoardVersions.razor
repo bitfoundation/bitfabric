@@ -29,6 +29,7 @@
                              LinePlacement="BitPlacement.Start"
                              DotAlignment="BitPlacement.Start"
                              TruncateLine="BitTimelineTruncateLine.Both"
+                             Styles="@(new() { PrimaryContent = "overflow: visible" })"
                              Class="versions-timeline">
                     @foreach (var version in Versions)
                     {
@@ -38,7 +39,9 @@
                             <PrimaryContent>
                                 <span class="version-head">
                                     <span class="version-name">@Text(nameof(WorkbenchStrings.BoardVersion), version.Number)</span>
-                                    <span class="version-date">@DateOf(version)</span>
+                                    <BitTooltip Text="@TimeOf(version)" Placement="BitPlacement.Bottom">
+                                        <time class="version-date" tabindex="0" datetime="@version.At.ToString("O", CultureInfo.InvariantCulture)">@DateOf(version)</time>
+                                    </BitTooltip>
                                 </span>
                             </PrimaryContent>
                         </BitTimelineOption>

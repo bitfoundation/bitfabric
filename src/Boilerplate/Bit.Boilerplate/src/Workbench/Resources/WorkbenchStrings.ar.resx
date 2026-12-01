@@ -5378,6 +5378,12 @@
     <data name="PaymentsBoardSummary" xml:space="preserve">
         <value>من يأخذ كم من كل عملية بيع، على الويب وفي المتاجر.</value>
     </data>
+    <data name="PaymentsBoardVersion1" xml:space="preserve">
+        <value>الإصدار الأول: من يأخذ كم من كل عملية بيع، على الويب وفي المتاجر، مع حاسبة.</value>
+    </data>
+    <data name="PaymentsBoardVersion2" xml:space="preserve">
+        <value>أُضيفت علامة اختيار على كل مزوّد وزر إرسال، لأنك طلبت أن تختار المزوّدين الذين سيُعدّون.</value>
+    </data>
     <data name="HomeBoardsTitle" xml:space="preserve">
         <value>لوحات بدل جدران من النص</value>
     </data>

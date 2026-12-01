@@ -11,25 +11,35 @@ namespace Bit.Fabric.Workbench.Infrastructure.Services;
 public sealed record WorkbenchBoard(string Id, string TitleKey, string SummaryKey, string IconName, Type ComponentType, DateOnly Updated, string Tone = "primary", WorkbenchBoardKind Kind = WorkbenchBoardKind.HowItWorks)
 {
     /// <summary>
-    /// Its versions, in any order: every change to the board adds one, numbered one up from the last, with the day and a
-    /// short note on what changed. The board shows its current version, which opens these notes, newest first (BoardVersions),
-    /// and its card on /boards shows the version too.
+    /// Its versions, in any order: every change to the board adds one, numbered one up from the last, with when it was made
+    /// and a short note on what changed. The board shows its current version, which opens these notes, newest first
+    /// (BoardVersions), and its card on /boards shows the version too.
     /// </summary>
     public IReadOnlyList<WorkbenchBoardVersion> Versions { get; init; } = [];
 
     /// <summary>The current version, the one with the highest number; none for a board that declares no versions.</summary>
     public WorkbenchBoardVersion? Version => Versions.MaxBy(version => version.Number);
 
-    /// <summary>The day it last changed, which orders the list: its current version's, or the day it was made.</summary>
-    public DateOnly LastChanged => Version is { Date: var date } && date > Updated ? date : Updated;
+    /// <summary>When it last changed, its current version's moment; none for a board that declares no versions.</summary>
+    public DateTimeOffset? LastChanged => Version?.At;
+
+    /// <summary>What orders the list, newest first: when it last changed, or the day it was made.</summary>
+    public DateTimeOffset Newest => LastChanged ?? new DateTimeOffset(Updated, TimeOnly.MinValue, TimeSpan.Zero);
 }
 
 /// <summary>
-/// One version of a board (<see cref="WorkbenchBoard.Versions"/>): its number, from 1 up, the day it came out, and what
-/// changed in one line, written in the board's own language. <paramref name="NoteKey"/> is a key of WorkbenchStrings for a
-/// board whose words are the Workbench's, and plain text for one written in a language of its own.
+/// One version of a board (<see cref="WorkbenchBoard.Versions"/>): its number, from 1 up, the moment it was made with its UTC
+/// offset, and what changed in one line, written in the board's own language. <paramref name="NoteKey"/> is a key of
+/// WorkbenchStrings, or plain text while a board is being written.
 /// </summary>
-public sealed record WorkbenchBoardVersion(int Number, DateOnly Date, string NoteKey);
+public sealed record WorkbenchBoardVersion(int Number, DateTimeOffset At, string NoteKey)
+{
+    /// <summary>A version made at <paramref name="at"/>, written with its UTC offset, as "2026-12-01T08:22:27+01:00".</summary>
+    public WorkbenchBoardVersion(int number, string at, string noteKey)
+        : this(number, DateTimeOffset.ParseExact(at, "yyyy-MM-ddTHH:mm:sszzz", CultureInfo.InvariantCulture), noteKey)
+    {
+    }
+}
 
 /// <summary>What a board shows, which the boards are grouped by, in this order.</summary>
 public enum WorkbenchBoardKind
@@ -56,7 +66,7 @@ public static class WorkbenchBoardCatalog
 {
     private static IReadOnlyList<WorkbenchBoard>? boards;
 
-    public static IReadOnlyList<WorkbenchBoard> Boards => boards ??= [.. Build().OrderByDescending(board => board.LastChanged)];
+    public static IReadOnlyList<WorkbenchBoard> Boards => boards ??= [.. Build().OrderByDescending(board => board.Newest)];
 
     /// <summary>The boards by kind, each kind's newest first, leaving out the kinds no board has.</summary>
     public static IEnumerable<(WorkbenchBoardKind Kind, List<WorkbenchBoard> Boards)> Groups =>
@@ -81,14 +91,14 @@ public static class WorkbenchBoardCatalog
         WorkbenchBoardText.Clear();
     }
 
-    // One example comes with the Workbench, to show what a board can be; the agents' own boards go next to it. Boards of the
-    // same day keep the order they are listed in.
+    // One example comes with the Workbench, to show what a board can be; the agents' own boards go next to it. Boards that
+    // changed at the same moment keep the order they are listed in.
     private static IEnumerable<WorkbenchBoard> Build() =>
     [
         new("get-started", nameof(WorkbenchStrings.GetStartedBoardTitle), nameof(WorkbenchStrings.GetStartedBoardSummary), BitIconName.Flow,
             typeof(Components.Pages.Boards.GetStarted.GetStartedBoard), new(2026, 11, 27), "primary", WorkbenchBoardKind.HowItWorks)
         {
-            Versions = [new(1, new(2026, 11, 27), nameof(WorkbenchStrings.GetStartedBoardVersion1))]
+            Versions = [new(1, "2026-11-27T20:46:54+01:00", nameof(WorkbenchStrings.GetStartedBoardVersion1))]
         }
     ];
 }

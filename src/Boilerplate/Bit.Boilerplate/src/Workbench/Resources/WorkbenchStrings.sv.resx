@@ -5378,6 +5378,12 @@
     <data name="PaymentsBoardSummary" xml:space="preserve">
         <value>Vem som behåller vad av en försäljning, på webben och i butikerna.</value>
     </data>
+    <data name="PaymentsBoardVersion1" xml:space="preserve">
+        <value>Första versionen: vem som behåller vad av en försäljning, på webben och i butikerna, med en kalkylator.</value>
+    </data>
+    <data name="PaymentsBoardVersion2" xml:space="preserve">
+        <value>Lade till en bock vid varje leverantör och en Skicka-knapp, eftersom du ville välja vilka leverantörer som ska konfigureras.</value>
+    </data>
     <data name="HomeBoardsTitle" xml:space="preserve">
         <value>Tavlor, inte textväggar</value>
     </data>

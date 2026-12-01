@@ -5378,6 +5378,12 @@
     <data name="PaymentsBoardSummary" xml:space="preserve">
         <value>Hvem der beholder hvad af et salg, på nettet og i butikkerne.</value>
     </data>
+    <data name="PaymentsBoardVersion1" xml:space="preserve">
+        <value>Første version: hvem der beholder hvad af et salg, på nettet og i butikkerne, med en lommeregner.</value>
+    </data>
+    <data name="PaymentsBoardVersion2" xml:space="preserve">
+        <value>Tilføjede et flueben ved hver udbyder og en Send-knap, fordi du bad om at vælge, hvilke udbydere der skal sættes op.</value>
+    </data>
     <data name="HomeBoardsTitle" xml:space="preserve">
         <value>Tavler, ikke tekstvægge</value>
     </data>

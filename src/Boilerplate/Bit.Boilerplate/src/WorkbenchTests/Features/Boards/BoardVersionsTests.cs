@@ -5,8 +5,9 @@ namespace Boilerplate.WorkbenchTests.Features.Boards;
 
 /// <summary>
 /// A board's versions, rendered in memory: every board in the catalog declares them, the board shows its current one,
-/// which opens what changed in each, newest first, in the board's own language and on the Gregorian calendar, and each card
-/// on the section's own board shows its version.
+/// which opens what changed in each, newest first, in the board's own language and on the Gregorian calendar, each date
+/// with a tooltip that says its time in the viewer's time zone, and each card on the section's own board shows its version
+/// and when it last changed.
 /// </summary>
 [TestClass, TestCategory("UITest")]
 public class BoardVersionsTests
@@ -42,7 +43,7 @@ public class BoardVersionsTests
         var board = WorkbenchBoardCatalog.Find("payments")! with
         {
             Id = $"test-{Guid.NewGuid():N}",
-            Versions = [new(1, new(2026, 11, 25), "نسخهٔ نخست"), new(2, new(2026, 12, 1), "ماشین‌حساب تازه")]
+            Versions = [new(1, "2026-11-25T10:00:00+01:00", "نسخهٔ نخست"), new(2, "2026-12-01T12:30:00+01:00", "ماشین‌حساب تازه")]
         };
 
         var cut = Render(ctx, board, "fa");
@@ -56,6 +57,12 @@ public class BoardVersionsTests
         cut.WaitForAssertion(() => Assert.AreEqual(WorkbenchStrings.ResourceManager.GetString(nameof(WorkbenchStrings.BoardVersions), persian), cut.Find(".versions-title").TextContent.Trim()));
         Assert.AreSequenceEqual(new[] { "نسخهٔ 2", "نسخهٔ 1" }, cut.FindAll(".version-name").Select(name => name.TextContent.Trim()).ToArray());
         Assert.AreSequenceEqual(new[] { "1 دسامبر 2026", "25 نوامبر 2026" }, cut.FindAll(".version-date").Select(date => date.TextContent.Trim()).ToArray(), "Its dates are Gregorian, as the boards' own are.");
+        Assert.AreEqual("2026-12-01T12:30:00.0000000+01:00", cut.Find(".version-date").GetAttribute("datetime"));
+        Assert.AreEqual("0", cut.Find(".version-date").GetAttribute("tabindex"), "Its time shows on keyboard focus too.");
+
+        // Until the browser names the viewer's time zone, the time is this machine's.
+        var time = TimeZoneInfo.ConvertTime(board.Version!.At, TimeZoneInfo.Local).ToString("t", persian);
+        Assert.Contains(time, cut.Find(".versions-timeline").TextContent, "The tooltip says the time.");
 
         var markup = cut.Markup;
         Assert.IsLessThan(markup.IndexOf("نسخهٔ نخست", StringComparison.Ordinal), markup.IndexOf("ماشین‌حساب تازه", StringComparison.Ordinal), "The newest note comes first.");
@@ -80,9 +87,12 @@ public class BoardVersionsTests
 
         foreach (var board in WorkbenchBoardCatalog.Boards)
         {
-            var card = cut.Find($"a.board-card[href='{WorkbenchUrls.Board(board.Id)}']");
+            var card = cut.Find($"a.board-card[href='{WorkbenchUrls.Board(board.Id)}']").ParentElement!;
+            var changed = TimeZoneInfo.ConvertTime(board.LastChanged!.Value, TimeZoneInfo.Local);
 
             Assert.AreEqual(string.Format(CultureInfo.CurrentUICulture, WorkbenchStrings.BoardVersion, board.Version!.Number), card.QuerySelector(".card-version")!.TextContent.Trim());
+            Assert.AreEqual(changed.ToString("d MMM yyyy", CultureInfo.CurrentUICulture), card.QuerySelector(".card-time")!.TextContent.Trim());
+            Assert.Contains(changed.ToString("t", CultureInfo.CurrentUICulture), card.QuerySelector(".card-date")!.TextContent, "The tooltip says the time.");
         }
     }
 }
