@@ -16,8 +16,28 @@ public enum PinKind
 /// <summary>A version the project pins: what, where (a file and its line) and the version it names.</summary>
 public sealed record Pin(PinKind Kind, string Name, string Current, string File, int Line);
 
-/// <summary>A pin with a newer version out, and the places that pin it.</summary>
-public sealed record OutdatedPin(PinKind Kind, string Name, string Current, string Newest, IReadOnlyList<Pin> Places);
+/// <summary>
+/// A pin with a newer version out, and the places that pin it. When a hold covers it, <paramref name="Newest"/> is the newest
+/// the hold allows and <paramref name="HeldBack"/> the newer one it holds back.
+/// </summary>
+public sealed record OutdatedPin(PinKind Kind, string Name, string Current, string Newest, IReadOnlyList<Pin> Places, Hold? Hold = null, string? HeldBack = null)
+{
+    public bool IsOutdated => VersionOrder.Compare(Newest, Current) > 0;
+}
+
+/// <summary>
+/// A version held back on purpose, as a row of <c>.github/dependency-holds.md</c>: the package (<c>*</c> matches any part of
+/// its name), the version it stays on (a whole version, or a major or major.minor whose newer releases it still takes), the
+/// folder it applies to (empty: everywhere) and why. A pin outside that version, like a .NET 11 pin of a package held at 10,
+/// isn't held.
+/// </summary>
+public sealed record Hold(string Package, string HeldAt, string? In, string Why, string File, int Line)
+{
+    public bool Covers(Pin pin, string root) =>
+        Regex.IsMatch(pin.Name, $"^{Regex.Escape(Package).Replace(@"\*", ".*", StringComparison.Ordinal)}$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)
+        && VersionOrder.Within(pin.Current, HeldAt)
+        && (In is not { Length: > 0 } folder || ProjectProcesses.IsUnder(pin.File, Path.GetFullPath(Path.Combine(root, folder))));
+}
 
 /// <summary>
 /// bit outdated: reads the versions a project pins, in its own files, and asks each one's registry for the newest: NuGet
@@ -26,6 +46,12 @@ public sealed record OutdatedPin(PinKind Kind, string Name, string Current, stri
 /// </summary>
 public sealed partial class Outdated(CliServices cli, string folder)
 {
+    /// <summary>Where a repository keeps the versions it holds back on purpose, next to its workflows.</summary>
+    public const string HoldsFile = "dependency-holds.md";
+
+    /// <summary>The name the .NET SDK goes by in bit outdated and in a hold.</summary>
+    public const string SdkName = "dotnet-sdk";
+
     private const int Parallel = 12;
 
     private static readonly string[] skippedFolders = ["bin", "obj", "node_modules", ".git", ".vs", "artifacts"];
@@ -68,7 +94,34 @@ public sealed partial class Outdated(CliServices cli, string folder)
         return pins;
     }
 
-    public async Task<IReadOnlyList<OutdatedPin>> FindAsync(IReadOnlyList<Pin> pins, bool includePrerelease, Action<string> progress, CancellationToken cancellationToken)
+    /// <summary>The holds of <c>.github/dependency-holds.md</c>, the one next to the workflows bit outdated reads: the rows of its table.</summary>
+    public IReadOnlyList<Hold> ReadHolds()
+    {
+        var holds = new List<Hold>();
+
+        foreach (var github in GitHubFolders(includeAbove: true))
+        {
+            var file = Path.Combine(github, HoldsFile);
+            var lines = ReadLines(file);
+
+            for (var i = 0; i < lines.Length; i++)
+            {
+                var cells = lines[i].Trim().Trim('|').Split('|').Select(c => c.Trim().Trim('`').Trim()).ToArray();
+
+                if (lines[i].TrimStart().StartsWith('|') is false || cells.Length < 4 || cells[0] is "" or "Package" || cells[0].StartsWith("---", StringComparison.Ordinal) || VersionOrder.TryParse(cells[1], out _) is false)
+                    continue;
+
+                holds.Add(new Hold(cells[0], cells[1], cells[2] is "" or "-" ? null : cells[2], string.Join(" | ", cells[3..]), file, i + 1));
+            }
+        }
+
+        return holds;
+    }
+
+    /// <summary>The folder a hold's In column is relative to: the one that holds the .github folder.</summary>
+    public static string HoldsRoot(Hold hold) => Path.GetDirectoryName(Path.GetDirectoryName(hold.File)!)!;
+
+    public async Task<IReadOnlyList<OutdatedPin>> FindAsync(IReadOnlyList<Pin> pins, bool includePrerelease, Action<string> progress, CancellationToken cancellationToken, IReadOnlyList<Hold>? holds = null)
     {
         using var http = new HttpClient(cli.Http ?? new SocketsHttpHandler(), disposeHandler: cli.Http is null) { Timeout = TimeSpan.FromSeconds(30) };
         http.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("bit-cli", BuildInfo.Version));
@@ -84,14 +137,21 @@ public sealed partial class Outdated(CliServices cli, string folder)
 
             try
             {
-                var versions = await VersionsAsync(http, group.Key.Kind, group.Key.Name, gitHubToken, cancellationToken);
+                var versions = await VersionsAsync(http, group.Key.Kind, group.Key.Name, group.Key.Current, gitHubToken, cancellationToken);
                 var prerelease = includePrerelease || VersionOrder.IsPrerelease(group.Key.Current);
-                var newest = versions.Where(v => prerelease || VersionOrder.IsPrerelease(v) is false).Max(VersionOrder.Comparer);
+                var candidates = versions.Where(v => prerelease || VersionOrder.IsPrerelease(v) is false).ToList();
+                var newest = candidates.Max(VersionOrder.Comparer);
+                var hold = holds?.FirstOrDefault(h => group.Any(pin => h.Covers(pin, HoldsRoot(h))));
                 progress($"Checked {Interlocked.Increment(ref done)} of {groups.Count}");
 
-                return newest is not null && VersionOrder.Comparer.Compare(newest, group.Key.Current) > 0 && VersionOrder.Covers(group.Key.Current, newest) is false
-                    ? new OutdatedPin(group.Key.Kind, group.Key.Name, group.Key.Current, newest, [.. group])
-                    : null;
+                if (newest is null || VersionOrder.Comparer.Compare(newest, group.Key.Current) <= 0 || VersionOrder.Covers(group.Key.Current, newest))
+                    return null;
+
+                if (hold is null)
+                    return new OutdatedPin(group.Key.Kind, group.Key.Name, group.Key.Current, newest, [.. group]);
+
+                var allowed = candidates.Where(v => VersionOrder.Within(v, hold.HeldAt)).Append(group.Key.Current).Max(VersionOrder.Comparer)!;
+                return new OutdatedPin(group.Key.Kind, group.Key.Name, group.Key.Current, allowed, [.. group], hold, VersionOrder.Compare(newest, allowed) > 0 ? newest : null);
             }
             catch (Exception exp) when (exp is HttpRequestException or TaskCanceledException or JsonException)
             {
@@ -107,7 +167,7 @@ public sealed partial class Outdated(CliServices cli, string folder)
         return [.. results.OfType<OutdatedPin>().OrderBy(o => o.Kind).ThenBy(o => o.Name, StringComparer.OrdinalIgnoreCase)];
     }
 
-    private async Task<IReadOnlyList<string>> VersionsAsync(HttpClient http, PinKind kind, string name, string? gitHubToken, CancellationToken cancellationToken)
+    private async Task<IReadOnlyList<string>> VersionsAsync(HttpClient http, PinKind kind, string name, string current, string? gitHubToken, CancellationToken cancellationToken)
     {
         switch (kind)
         {
@@ -135,7 +195,7 @@ public sealed partial class Outdated(CliServices cli, string folder)
                 {
                     using var index = await GetJsonAsync(http, "https://builds.dotnet.microsoft.com/dotnet/release-metadata/releases-index.json", null, cancellationToken);
                     // Its own channel only: moving to the next .NET is the template's upgrade, which bit diff shows
-                    var channel = string.Join('.', name.Split('.').Take(2));
+                    var channel = string.Join('.', current.Split('.').Take(2));
                     return index?.RootElement.TryGetProperty("releases-index", out var releases) is true
                         ? [.. releases.EnumerateArray()
                         .Where(r => r.TryGetProperty("channel-version", out var version) && version.GetString() == channel)
@@ -279,7 +339,7 @@ public sealed partial class Outdated(CliServices cli, string folder)
             }
             else if (pair.Groups["name"].Value == "version" && IsVersion(pair.Groups["value"].Value))
             {
-                yield return new Pin(PinKind.Sdk, pair.Groups["value"].Value, pair.Groups["value"].Value, file, i + 1);
+                yield return new Pin(PinKind.Sdk, SdkName, pair.Groups["value"].Value, file, i + 1);
             }
         }
     }
@@ -395,6 +455,14 @@ public static partial class VersionOrder
     public static bool Covers(string pin, string newer) =>
         TryParse(pin, out var a) && TryParse(newer, out var b) && a.Prerelease.Length == 0 && b.Prerelease.Length == 0
         && a.Core.Length < 3 && a.Core.Length < b.Core.Length && a.Core.SequenceEqual(b.Core.Take(a.Core.Length));
+
+    /// <summary>
+    /// Whether a version is one a hold keeps: the held version itself, or for a hold of a major or major.minor alone, any
+    /// version of it, so a hold at 13 still takes 13.6.5.
+    /// </summary>
+    public static bool Within(string version, string held) =>
+        TryParse(version, out var a) && TryParse(held, out var b)
+        && (b.Core.Length >= 3 || b.Prerelease.Length > 0 ? Compare(version, held) == 0 : a.Core.Take(b.Core.Length).SequenceEqual(b.Core));
 
     public static bool IsPrerelease(string version) => TryParse(version, out var parsed) && parsed.Prerelease.Length > 0;
 

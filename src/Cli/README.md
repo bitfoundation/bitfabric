@@ -378,7 +378,22 @@ bit outdated
 bit outdated --check
 ```
 
-Lists the versions the project pins that have a newer one out, with the file and line of each pin, and changes nothing: NuGet packages and MSBuild SDKs (`Directory.Packages.props`, project files, `global.json`'s `msbuild-sdks`, `dotnet-tools.json`), npm packages (`package.json`), GitHub Actions (`uses:` in the workflows, read from the version comment of a pin by commit) and the .NET SDK in `global.json`, which is compared within its own .NET version, since moving to the next one is the template's upgrade (`bit diff`). A pin on a prerelease is compared with prereleases too; `--prerelease` compares every pin with them. An action pinned to a major version, like `@v5`, already takes that version's newer releases. It asks nuget.org, the npm registry, GitHub and Microsoft's release index, with the GitHub CLI's sign-in when there is one. `--check` exits with code 3 when anything is outdated.
+Lists the versions the project pins that have a newer one out, with the file and line of each pin, and changes nothing: NuGet packages and MSBuild SDKs (`Directory.Packages.props`, project files, `global.json`'s `msbuild-sdks`, `dotnet-tools.json`), npm packages (`package.json`), GitHub Actions (`uses:` in the workflows, read from the version comment of a pin by commit) and the .NET SDK in `global.json`, which is compared within its own .NET version, since moving to the next one is the template's upgrade (`bit diff`). A pin on a prerelease is compared with prereleases too; `--prerelease` compares every pin with them. An action pinned to a major version, like `@v5`, already takes that version's newer releases. It asks nuget.org, the npm registry, GitHub and Microsoft's release index, with the GitHub CLI's sign-in when there is one. `--check` exits with code 3 when a pin that isn't held is outdated.
+
+A version held back on purpose is a row of `.github/dependency-holds.md`, the one next to the workflows bit outdated reads, and bit outdated lists it as held, with its reason, instead of as outdated:
+
+```markdown
+| Package | Held at | In | Why |
+|---|---|---|---|
+| Aspire.* | 13 | | Aspire 17 can't start the web app (microsoft/aspire#20709). |
+| System.CommandLine | 2.0 | src/Cli | 2.0.x ships with .NET 10, 3.x with .NET 11. |
+```
+
+- **Package**: a package, an action or `dotnet-sdk`; `*` matches any part of the name.
+- **Held at**: the version the pin stays on, or a major or major.minor whose newer releases it still takes, which bit outdated then offers. A pin on another version, like a .NET 11 pin of a package held at 10, isn't held.
+- **In**: the folder the hold applies to, from the folder that holds `.github`; empty for all of it.
+
+bit Boilerplate ships the holds it needs, and its `dependency-update` skill adds a row when it holds a version back and deletes it once the reason is gone.
 
 ## bit translate
 

@@ -1,0 +1,9 @@
+description = "Update the project's dependencies to their newest versions, keeping the ones held back on purpose."
+
+prompt = """
+Follow these instructions exactly:
+
+@{.github/agents/dependency-update.agent.md}
+
+What to update, and notes: {{args}}
+"""

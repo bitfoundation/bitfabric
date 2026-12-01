@@ -11,9 +11,9 @@ public static class OutdatedCommand
     public static Command Create(Func<CliServices> services)
     {
         var prereleaseOption = new Option<bool>("--prerelease") { Description = "Compare stable pins with prereleases too. A pin on a prerelease always is." };
-        var checkOption = new Option<bool>("--check") { Description = "Exit with code 3 when a pin is outdated, for CI." };
+        var checkOption = new Option<bool>("--check") { Description = "Exit with code 3 when a pin that isn't held is outdated, for CI." };
 
-        var command = new Command("outdated", "List the versions the project pins that have a newer one out: NuGet packages and MSBuild SDKs, npm packages, GitHub Actions and the .NET SDK, read from the project's own files, with the file and line of each pin. It changes nothing.")
+        var command = new Command("outdated", "List the versions the project pins that have a newer one out: NuGet packages and MSBuild SDKs, npm packages, GitHub Actions and the .NET SDK, read from the project's own files, with the file and line of each pin. A version held back in .github/dependency-holds.md shows as held, with why. It changes nothing.")
         {
             prereleaseOption,
             checkOption
@@ -34,6 +34,7 @@ public static class OutdatedCommand
             directory ??= folder;
             var outdated = new Outdated(cli, directory);
             var pins = outdated.ReadPins();
+            var holds = outdated.ReadHolds();
 
             cli.Console.Out.MarkupLine($"Checking {pins.Select(p => (p.Kind, p.Name)).Distinct().Count()} pins [grey]in {Markup.Escape(directory)}[/]");
 
@@ -43,32 +44,51 @@ public static class OutdatedCommand
                 return CliApp.ExitOk;
             }
 
-            var found = await cli.Console.RunWithStatusAsync("Asking the registries for the newest versions", progress => outdated.FindAsync(pins, parseResult.GetValue(prereleaseOption), progress, cancellationToken));
+            var found = await cli.Console.RunWithStatusAsync("Asking the registries for the newest versions", progress => outdated.FindAsync(pins, parseResult.GetValue(prereleaseOption), progress, cancellationToken, holds));
+            var behind = found.Where(p => p.IsOutdated).ToList();
+            var held = found.Where(p => p.HeldBack is not null).ToList();
 
-            if (found.Count == 0)
+            if (behind.Count > 0)
             {
-                cli.Console.Out.MarkupLine($"  [green bold]Everything is on its newest version[/]");
-                return CliApp.ExitOk;
+                var table = new Table().Border(TableBorder.Simple).AddColumns("Kind", "Name", "Pinned", "Newest", "Where");
+
+                foreach (var pin in behind)
+                {
+                    table.AddRow(Kind(pin.Kind), Markup.Escape(pin.Name), Markup.Escape(pin.Current), $"[green]{Markup.Escape(pin.Newest)}[/]", Where(directory, pin));
+                }
+
+                cli.Console.Out.Write(table);
+                cli.Console.Out.MarkupLine($"[grey]{behind.Count} of them {(behind.Count == 1 ? "has" : "have")} a newer version. bit diff shows a newer bit Boilerplate.[/]");
+            }
+            else
+            {
+                cli.Console.Out.MarkupLine("  [green bold]Everything is on its newest version[/]");
             }
 
-            var table = new Table().Border(TableBorder.Simple).AddColumns("Kind", "Name", "Pinned", "Newest", "Where");
-
-            foreach (var pin in found)
+            if (held.Count > 0)
             {
-                var first = pin.Places[0];
-                var where = $"{Path.GetRelativePath(directory, first.File).Replace('\\', '/')}:{first.Line}";
-                var more = pin.Places.Count > 1 ? $" [grey]and {pin.Places.Count - 1} more[/]" : "";
+                var table = new Table().Border(TableBorder.Simple).Title("[bold]Held back[/]").AddColumns("Name", "Pinned", "Held at", "Newest", "Why");
 
-                table.AddRow(Kind(pin.Kind), Markup.Escape(pin.Name), Markup.Escape(pin.Current), $"[green]{Markup.Escape(pin.Newest)}[/]", Markup.Escape(where) + more);
+                foreach (var pin in held)
+                {
+                    table.AddRow(Markup.Escape(pin.Name), Markup.Escape(pin.Current), Markup.Escape(pin.Hold!.HeldAt), Markup.Escape(pin.HeldBack!), Markup.Escape(pin.Hold.Why));
+                }
+
+                cli.Console.Out.Write(table);
+                cli.Console.Out.MarkupLine($"[grey]From {Markup.Escape(Path.GetRelativePath(directory, held[0].Hold!.File).Replace('\\', '/'))}. Delete a hold's row once its reason is gone.[/]");
             }
 
-            cli.Console.Out.Write(table);
-            cli.Console.Out.MarkupLine($"[grey]{found.Count} of them have a newer version. A pin held back on purpose says why next to it; bit diff shows a newer bit Boilerplate.[/]");
-
-            return parseResult.GetValue(checkOption) ? CliApp.ExitCheckFailed : CliApp.ExitOk;
+            return parseResult.GetValue(checkOption) && behind.Count > 0 ? CliApp.ExitCheckFailed : CliApp.ExitOk;
         });
 
         return command;
+    }
+
+    private static string Where(string directory, OutdatedPin pin)
+    {
+        var first = pin.Places[0];
+        var where = Markup.Escape($"{Path.GetRelativePath(directory, first.File).Replace('\\', '/')}:{first.Line}");
+        return pin.Places.Count > 1 ? $"{where} [grey]and {pin.Places.Count - 1} more[/]" : where;
     }
 
     private static string Kind(PinKind kind) => kind switch
