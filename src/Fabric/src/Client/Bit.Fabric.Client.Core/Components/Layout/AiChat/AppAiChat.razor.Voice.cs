@@ -81,9 +81,26 @@ public partial class AppAiChat
         isVoiceCallConnecting = true;
         StateHasChanged();
 
+        // Hanging up cancels it, dialing included, so the server hangs up the call it was creating. Made before the microphone
+        // is asked for, as the browser may ask the user first and wait for as long as they take.
+        var callCts = voiceCallCts = CancellationTokenSource.CreateLinkedTokenSource(CurrentCancellationToken);
+
+        // Hanging up, clearing the chat included, while one of the awaits below was pending let go of what the call had so far,
+        // not of what that await brought, which the fields hold now: the microphone, live, or the call's connection. This lets
+        // go of that too and stops dialing.
+        async Task<bool> HungUp()
+        {
+            if (callCts.IsCancellationRequested is false) return false;
+
+            await EndVoiceCall();
+            return true;
+        }
+
         try
         {
             var microphone = voiceCallMicrophone = await mediaDevices.GetUserMedia(audio: true, video: false);
+
+            if (await HungUp()) return;
 
             if (microphone is null)
             {
@@ -92,17 +109,19 @@ public partial class AppAiChat
                 return;
             }
 
-            // Hanging up cancels it, dialing included, so the server hangs up the call it was creating.
-            var callCts = voiceCallCts = CancellationTokenSource.CreateLinkedTokenSource(CurrentCancellationToken);
-
             PeerConnectionHandle? connection = null;
             connection = voiceCallConnection = await webRtc.CreatePeerConnection(
                 onConnectionState: state => _ = InvokeAsync(() => HandleVoiceCallState(connection, state)))
                 ?? throw new InvalidOperationException("The browser could not create the call's connection.");
 
+            if (await HungUp()) return;
+
             // Tracks and channel before the offer, which describes them.
             await connection.AddTracksFrom(microphone);
             voiceCallEvents = await connection.CreateDataChannel("oai-events");
+
+            if (await HungUp()) return;
+
             // The provider hanging up closes the channel at once; the connection only reports it much later, if ever.
             voiceCallEvents!.Listen(onMessage: message => _ = InvokeAsync(() => HandleVoiceCallEvent(message)),
                                     onClose: () => _ = InvokeAsync(() => VoiceCallEnded(connection)));
@@ -115,6 +134,8 @@ public partial class AppAiChat
                 throw new InvalidOperationException($"The browser could not describe the call: {offer?.Error ?? "Unknown error"}");
 
             await connection.SetLocalDescription(offer);
+
+            if (await HungUp()) return;
 
             var answer = await chatbotController.StartVoiceCall(new()
             {
@@ -129,6 +150,8 @@ public partial class AppAiChat
             if (ReferenceEquals(voiceCallConnection, connection) is false) return;
 
             await connection.SetRemoteDescription(new RtcSessionDescription("answer", answer!.Sdp, null));
+
+            if (await HungUp()) return;
 
             isInVoiceCall = true;
 
