@@ -1,16 +1,14 @@
 ﻿using System.Diagnostics;
 using System.Diagnostics.Metrics;
 using System.Text;
-using Azure.Monitor.OpenTelemetry.Exporter;
+using Bit.Belemetry;
 using Bit.Cli.Infrastructure;
-using OpenTelemetry;
-using OpenTelemetry.Metrics;
-using OpenTelemetry.Resources;
-using OpenTelemetry.Trace;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 
 namespace Bit.Cli.Telemetry;
 
-public sealed class CliTelemetry : IDisposable
+public sealed class CliTelemetry
 {
     public const string SourceName = "Bit.Cli";
 
@@ -29,15 +27,33 @@ public sealed class CliTelemetry : IDisposable
     private static readonly Histogram<double> stepDuration = Meter.CreateHistogram<double>("bit.cli.step.duration", "s", "Steps of the commands, by how they ended.", tags: null,
         advice: new() { HistogramBucketBoundaries = [0.1, 0.5, 1, 2.5, 5, 10, 30, 60, 120, 300, 600, 1_200] });
 
-    private readonly OpenTelemetrySdk? sdk;
+    /// <summary>
+    /// The share of the runs that went fine whose trace is kept; every run that failed is kept whole (See
+    /// <see cref="RunSampler"/>). A <c>1 / N</c> ratio, so Application Insights counts each kept run as exactly N.
+    /// </summary>
+    public const double SamplingRatio = 0.1;
+
+    /// <summary>How long the end of a run waits for its telemetry to leave, at most (See <see cref="CompleteAsync"/>).</summary>
+    public static readonly TimeSpan FlushCap = TimeSpan.FromSeconds(1);
+
+    /// <summary>The same, for a long-running command, a run in CI and a run that failed, whose report matters most.</summary>
+    public static readonly TimeSpan LongFlushCap = TimeSpan.FromSeconds(2);
+
+    private readonly ServiceProvider? services;
+    private readonly RunSampler? sampler;
+    private readonly bool longFlush;
+    private readonly List<Activity> endedSteps = [];
     private readonly Stopwatch stopwatch = Stopwatch.StartNew();
     private TagList commandTags;
+    private bool stepFailed;
     private bool completed;
 
-    private CliTelemetry(TelemetryDecision decision, OpenTelemetrySdk? sdk)
+    private CliTelemetry(TelemetryDecision decision, ServiceProvider? services, RunSampler? sampler, bool longFlush)
     {
         Decision = decision;
-        this.sdk = sdk;
+        this.services = services;
+        this.sampler = sampler;
+        this.longFlush = longFlush;
     }
 
     public TelemetryDecision Decision { get; }
@@ -46,73 +62,91 @@ public sealed class CliTelemetry : IDisposable
 
     public string? ErrorId => Root?.TraceId.ToHexString();
 
-    public static CliTelemetry Disabled(TelemetryDecision decision) => new(decision, null);
+    public static CliTelemetry Disabled(TelemetryDecision decision) => new(decision, null, null, false);
 
-    /// <param name="configure">A test's own exporter of the spans, in place of Azure Monitor or the log.</param>
-    /// <param name="configureMetrics">A test's own exporter of the metrics. With <paramref name="configure"/> alone, no metric leaves.</param>
+    /// <param name="configure">
+    /// A test's own exporters, such as Belemetry's in-memory one, in place of Application Insights, bit Fabric's OTLP
+    /// endpoint or the log. With it, the run is recorded whatever <paramref name="decision"/> says.
+    /// </param>
+    /// <param name="endpoints">Where the run goes: this build's endpoints, unless a test gives its own.</param>
     public static CliTelemetry Start(TelemetryDecision decision, CliEnvironment environment, CliSettings settings, string command, bool longRunning, TextWriter logWriter,
-        Action<TracerProviderBuilder>? configure = null, Action<MeterProviderBuilder>? configureMetrics = null)
+        Action<BelemetryOptions>? configure = null, TelemetryEndpoints? endpoints = null)
     {
-        if (decision.IsActive is false && configure is null && configureMetrics is null)
+        endpoints ??= TelemetryEndpoints.OfThisBuild;
+
+        if (decision.IsActive is false && configure is null)
             return Disabled(decision);
 
-        PrepareProcess(environment, longRunning);
+        // The log shows every item, sampled or not.
+        var sampler = new RunSampler(decision.LogOnly ? 1 : SamplingRatio);
 
-        var sdk = OpenTelemetrySdk.Create(builder => builder
-            .ConfigureResource(resource => resource.Clear().AddService("bit", serviceVersion: BuildInfo.Version, serviceInstanceId: "cli"))
-            .WithTracing(tracing =>
+        var collection = new ServiceCollection().AddBitBelemetryServices(options =>
+        {
+            options.Host = BelemetryHostKind.Hybrid;
+            // The OTEL_* and APPLICATIONINSIGHTS_* variables a developer has set are their own app's, never bit's.
+            options.UseEnvironmentVariables = false;
+            options.ServiceName = "bit";
+            options.ServiceVersion = BuildInfo.Version;
+            // One resource for every run, so bit Fabric's Aspire dashboard lists bit once rather than once per run.
+            options.ServiceInstanceId = "cli";
+
+            // TelemetryDecision is the consent: whatever it lets through is granted, and nothing is kept on disk.
+            options.Features = BelemetryFeatures.Errors | BelemetryFeatures.Traces | BelemetryFeatures.Metrics | BelemetryFeatures.UserTracking;
+            options.Consent.Default = options.Features;
+            options.Consent.Persist = false;
+            options.Persistence.Enabled = false;
+
+            // RecordException reports a crash without its message; the process-wide event would report it with it.
+            options.Errors.CaptureUnhandledExceptions = false;
+
+            options.Traces.Sources.Clear();
+            options.Traces.Sources.Add(SourceName);
+            options.Metrics.Meters.Clear();
+            options.Metrics.Meters.Add(SourceName);
+            // Each run reports its own counts, which the backend adds up: the runs share one resource and overlap.
+            options.Metrics.Temporality = BelemetryMetricTemporality.Delta;
+
+            options.AddProcessor(new AllowListProcessor(decision.Level));
+            options.AddProcessor(sampler);
+
+            if (configure is not null)
             {
-                tracing.AddSource(SourceName).AddProcessor(new AllowListProcessor(decision.Level));
+                configure(options);
+            }
+            else if (decision.LogOnly)
+            {
+                options.AddExporter(new JsonLinesExporter(logWriter));
+            }
+            else
+            {
+                if (endpoints.ConnectionString is { } connectionString)
+                {
+                    options.AddAzureMonitorExporter(connectionString, azure => azure.Compression = BelemetryCompression.Gzip);
+                }
 
-                if (configure is not null)
+                if (endpoints.OtlpEndpoint is { } endpoint)
                 {
-                    configure(tracing);
-                }
-                else if (decision.LogOnly)
-                {
-                    tracing.SetSampler(new AlwaysOnSampler()).AddProcessor(new SimpleActivityExportProcessor(new JsonLinesExporter(logWriter)));
-                }
-                else
-                {
-                    tracing.AddAzureMonitorTraceExporter(options =>
+                    // Not gzipped: the Aspire dashboard answers a gzipped OTLP/HTTP request with 500.
+                    options.AddOtlpExporter(otlp =>
                     {
-                        options.ConnectionString = BuildInfo.TelemetryConnectionString;
-                        options.StorageDirectory = Path.Combine(environment.BitDirectory, "telemetry");
-                        options.TracesPerSecond = null;
-                        options.SamplingRatio = 1F;
-                        options.EnableLiveMetrics = false;
-                        options.EnableStandardMetrics = false;
-                        options.EnablePerformanceCounters = false;
+                        otlp.Endpoint = endpoint;
+                        otlp.Protocol = BelemetryOtlpProtocol.HttpProtobuf;
                     });
                 }
-            })
-            .WithMetrics(metrics =>
-            {
-                metrics.AddMeter(SourceName);
+            }
+        });
 
-                if (configure is not null || configureMetrics is not null)
-                {
-                    configureMetrics?.Invoke(metrics);
-                }
-                else if (decision.LogOnly)
-                {
-                    // Collected once, when the run ends: a run is one export.
-                    metrics.AddReader(new BaseExportingMetricReader(new JsonLinesMetricExporter(logWriter)));
-                }
-                else
-                {
-                    metrics.AddAzureMonitorMetricExporter(options =>
-                    {
-                        options.ConnectionString = BuildInfo.TelemetryConnectionString;
-                        options.StorageDirectory = Path.Combine(environment.BitDirectory, "telemetry");
-                        options.EnableLiveMetrics = false;
-                        options.EnableStandardMetrics = false;
-                        options.EnablePerformanceCounters = false;
-                    });
-                }
-            }));
+        if (endpoints.Handler is { } handler)
+        {
+            collection.AddSingleton(new BelemetryHttpMessageHandlerProvider(handler));
+        }
 
-        var telemetry = new CliTelemetry(decision, sdk);
+        var services = collection.BuildServiceProvider();
+
+        // Belemetry starts listening once its logger provider is made, which a host does as it starts.
+        _ = services.GetServices<ILoggerProvider>().ToList();
+
+        var telemetry = new CliTelemetry(decision, services, sampler, longRunning || environment.IsCI);
         var installId = settings.InstallId;
 
         telemetry.Root = Source.StartActivity($"bit {command}", ActivityKind.Server);
@@ -155,7 +189,12 @@ public sealed class CliTelemetry : IDisposable
         return Source.StartActivity(step, ActivityKind.Internal)?.SetTag(TelemetryFields.Step, step);
     }
 
-    public static void CompleteStep(Activity? activity, StepStatus status, IReadOnlyList<string>? codes = null, string? resultCode = null)
+    /// <summary>
+    /// Ends <paramref name="activity"/> and counts it. Its span is held until the run ends, when <see cref="RunSampler"/>
+    /// knows whether the run failed and so whether its trace is kept: the span keeps the end time it has now, and the
+    /// next step starts beside it rather than under it.
+    /// </summary>
+    public void CompleteStep(Activity? activity, StepStatus status, IReadOnlyList<string>? codes = null, string? resultCode = null)
     {
         if (activity is null)
             return;
@@ -175,17 +214,38 @@ public sealed class CliTelemetry : IDisposable
         if (status is StepStatus.Failed)
         {
             activity.SetStatus(ActivityStatusCode.Error);
+            stepFailed = true;
         }
 
         var step = activity.GetTagItem(TelemetryFields.Step) as string ?? activity.DisplayName;
 
-        activity.Dispose();
+        // A tick at least: Activity.Stop sets the end time again when the duration is zero.
+        activity.SetEndTime(new DateTime(Math.Max(DateTime.UtcNow.Ticks, activity.StartTimeUtc.Ticks + 1), DateTimeKind.Utc));
+
+        if (Activity.Current == activity)
+        {
+            Activity.Current = activity.Parent;
+        }
+
+        lock (endedSteps)
+        {
+            endedSteps.Add(activity);
+        }
 
         stepDuration.Record(activity.Duration.TotalSeconds, new TagList
         {
             { TelemetryFields.Step, step },
             { TelemetryFields.StepOutcome, status.ToString().ToLowerInvariant() }
         });
+    }
+
+    /// <summary>
+    /// Sends nothing of this run, its metrics included: for <c>bit telemetry off</c>, whose own run would otherwise be the
+    /// last one reported.
+    /// </summary>
+    public void Mute()
+    {
+        sampler?.Muted = true;
     }
 
     public void RecordException(Activity? activity, Exception exception)
@@ -207,12 +267,18 @@ public sealed class CliTelemetry : IDisposable
         });
     }
 
-    public void Complete(int exitCode)
+    /// <summary>
+    /// Ends the run: decides whether its trace is kept (See <see cref="RunSampler"/>), ends its spans, and waits for what
+    /// it reports to leave, for <see cref="FlushCap"/> at most, or <see cref="LongFlushCap"/> for a long-running command,
+    /// a run in CI and a run that failed. What hasn't left by then is dropped: nothing is kept on disk for later.
+    /// </summary>
+    public async Task CompleteAsync(int exitCode)
     {
         if (completed)
             return;
 
         completed = true;
+        var failed = exitCode != 0 || stepFailed;
 
         if (Root is not null)
         {
@@ -233,19 +299,53 @@ public sealed class CliTelemetry : IDisposable
                 Root.SetStatus(ActivityStatusCode.Error);
             }
 
+            sampler?.Failed = failed || Root.Status is ActivityStatusCode.Error;
+
+            lock (endedSteps)
+            {
+                foreach (var step in endedSteps)
+                {
+                    step.Stop();
+                }
+
+                endedSteps.Clear();
+            }
+
             Root.Dispose();
+        }
+
+        if (services is null)
+            return;
+
+        var cap = longFlush || failed ? LongFlushCap : FlushCap;
+
+        // A little past the cap: once flushed, Belemetry's own end has nothing left to send.
+        await Task.WhenAny(ShutdownAsync(services, cap), Task.Delay(cap + TimeSpan.FromMilliseconds(200)));
+    }
+
+    private static async Task ShutdownAsync(ServiceProvider services, TimeSpan cap)
+    {
+        try
+        {
+            using (var timeout = new CancellationTokenSource(cap))
+            {
+                await using var scope = services.CreateAsyncScope();
+                await scope.ServiceProvider.GetRequiredService<IBelemetry>().FlushAsync(timeout.Token);
+            }
+        }
+        catch (Exception)
+        {
         }
 
         try
         {
-            sdk?.Dispose();
+            // Flushes again, with nothing left to send, and stops listening.
+            await services.DisposeAsync();
         }
         catch (Exception)
         {
         }
     }
-
-    public void Dispose() => Complete(0);
 
     /// <summary>How a run ended, by its exit code (See the README's Exit codes).</summary>
     public static string OutcomeOf(int exitCode) => exitCode switch
@@ -302,22 +402,5 @@ public sealed class CliTelemetry : IDisposable
             return "dnx";
 
         return "local";
-    }
-
-    private static void PrepareProcess(CliEnvironment environment, bool longRunning)
-    {
-        AppContext.SetData("Azure.Monitor.OpenTelemetry.Exporter.ShutdownDrainBudgetMilliseconds", longRunning || environment.IsCI ? 2000 : 0);
-
-        if (environment.IsCI)
-        {
-            AppContext.SetSwitch("Azure.Monitor.OpenTelemetry.Exporter.DisablePersistOnShutdown", true);
-        }
-
-        Environment.SetEnvironmentVariable("APPLICATIONINSIGHTS_STATSBEAT_DISABLED", "true");
-
-        foreach (var variable in CliEnvironment.InProcessOnlyVariables.Where(v => v is not "APPLICATIONINSIGHTS_STATSBEAT_DISABLED"))
-        {
-            Environment.SetEnvironmentVariable(variable, null);
-        }
     }
 }

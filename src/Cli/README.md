@@ -537,7 +537,7 @@ When the project is on an older bit Boilerplate than the newest bit, bit says so
 - **bit itself**, when a newer version is out or a project needs another one: a copy for the run in `~/.bitplatform/cli`, then, when that copy is newer, `dotnet tool update --global Bit.Cli` once the run ends.
 - **Secrets, environments and pull request and Actions settings** of your GitHub repository, only with `bit pipeline`, after you confirm or with `--yes`.
 - **oasdiff**, for `bit api`, in `~/.bitplatform/tools`.
-- **Its own folder**, `~/.bitplatform`: `settings.json`, the template cache, logs, telemetry not sent yet, the repositories `bit diff` creates, and in `keys` the keys `bit pipeline` and `bit keys android` create, which only your user can read on macOS and Linux.
+- **Its own folder**, `~/.bitplatform`: `settings.json`, `projects.json` with the settings you made for one project, the template cache, logs, the repositories `bit diff` creates, and in `keys` the keys `bit pipeline` and `bit keys android` create, which only your user can read on macOS and Linux.
 
 ## Telemetry
 
@@ -556,14 +556,38 @@ With `bit telemetry all`, or a yes to the question the first `bit new` asks, it 
 
 A new project's trial request to bit Fabric carries the project's name, which its license names. While telemetry isn't off, unless you said no to that question, it also carries the template options, the choices and yes/no options but never an address you typed, and bit Fabric keeps them with the trial, with the country the request came from, so they show which parts of bit Boilerplate projects use, and where.
 
+Every run that fails, or has a step fail, is sent whole. Of the runs that go fine, one in ten is sent, the same one to both endpoints below, and counts for ten; the two metrics count every run.
+
 | To | Do |
 |---|---|
 | see the setting and why | `bit telemetry` |
 | change it | `bit telemetry off`, `bit telemetry errors` or `bit telemetry all` |
+| change it for one project only | `bit telemetry off --project` in the project, or `--project <folder>` |
+| drop a setting and follow the one above it | `bit telemetry default`, or `bit telemetry default --project` |
 | turn it off in CI or a container | `BIT_CLI_TELEMETRY=off`, or `DO_NOT_TRACK=1`, or `DOTNET_CLI_TELEMETRY_OPTOUT=1` |
 | see exactly what would be sent | `BIT_CLI_TELEMETRY=log` prints every item to stderr and sends nothing |
 
-The data goes to Azure Monitor (Application Insights). A build without a telemetry endpoint, like a local one, sends nothing there; a new project's trial request still carries its template options to bit Fabric, as above.
+When more than one is set, this order decides: `DO_NOT_TRACK` or `DOTNET_CLI_TELEMETRY_OPTOUT`, then `BIT_CLI_TELEMETRY`, then the project's own setting, then yours, then the default, error reports. A run that turns telemetry off sends nothing, not even itself.
+
+The data goes to Azure Monitor (Application Insights) and to bit Fabric's own OpenTelemetry endpoint (`https://bitfabric.co/v1/traces` and `/v1/metrics`), both the bit platform team's. A run waits a second at most for it to leave, two for a long command, a run in CI or one that failed, and nothing is kept on disk to send later. bit reads none of the `OTEL_*` or `APPLICATIONINSIGHTS_*` variables you set for your own app. A build without a telemetry endpoint, like a local one, sends nothing there; a new project's trial request still carries its template options to bit Fabric, as above.
+
+### A project's own setting
+
+`bit telemetry --project` keeps it in `~/.bitplatform/projects.json`, not in the project, so every clone and worktree of the project shares it and nothing is committed. bit's VS Code extension writes the same file:
+
+```json
+{
+  "projects": {
+    "project:4b0f5c9e-2f7a-4c1e-9a6d-1f2e3d4c5b6a": { "telemetry": "off", "name": "Shop" },
+    "git:/home/me/src/shop/.git": { "telemetry": "errors", "name": "shop" }
+  }
+}
+```
+
+- A project is found from the folder a command works in: the nearest `bit.json` at or above it, and the nearest `.git`.
+- Its key is `project:` and the `projectId` of that `bit.json`, lower-case with hyphens. A project without one goes by `git:` and its clone's git common directory: what `git rev-parse --path-format=absolute --git-common-dir` prints, with `/` between its parts, no `/` at the end, links left as they are, and lower-case on Windows.
+- bit looks the project up by its id first, then by its git directory. Setting it writes under the id when there is one and takes it off the git key.
+- `telemetry` is `off`, `errors` or `all`; `name` only helps you read the file. bit keeps every other entry and field as it finds them.
 
 ## Where this build comes from
 

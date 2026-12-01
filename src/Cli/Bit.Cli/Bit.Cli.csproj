@@ -38,8 +38,7 @@
         <PackageReference Include="Tomlyn" Version="2.11.1" />
         <PackageReference Include="YamlDotNet" Version="18.1.0" />
         <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.15" />
-        <PackageReference Include="Azure.Monitor.OpenTelemetry.Exporter" Version="1.10.0" />
-        <PackageReference Include="OpenTelemetry" Version="1.21.0" />
+        <PackageReference Include="Bit.Belemetry" Version="11.0.0-pre-26" />
     </ItemGroup>
 
     <ItemGroup>
@@ -54,6 +53,7 @@
         <AssemblyMetadata Include="BitCliVersion" Value="$(PackageVersion)" />
         <AssemblyMetadata Include="BitCliBuildRunUrl" Value="$(BitCliBuildRunUrl)" />
         <AssemblyMetadata Include="BitCliTelemetryConnectionString" Value="$(BitCliTelemetryConnectionString)" />
+        <AssemblyMetadata Include="BitCliTelemetryOtlpEndpoint" Value="$(BitCliTelemetryOtlpEndpoint)" />
     </ItemGroup>
 
     <Target Name="EmbedTemplateTypeNames" BeforeTargets="AssignTargetPaths">
