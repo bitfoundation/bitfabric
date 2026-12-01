@@ -134,17 +134,19 @@ public class WorktreeTests
     [TestMethod]
     public void Parse_Should_ReadGitsPorcelainList()
     {
-        var worktrees = Worktrees.Parse("""
-            worktree D:/Sources/Contoso
+        // git prints the folders the way the machine writes them, so a root this machine has.
+        var root = OperatingSystem.IsWindows() ? "D:/" : "/";
+        var worktrees = Worktrees.Parse($"""
+            worktree {root}Sources/Contoso
             HEAD 1111111111111111111111111111111111111111
             branch refs/heads/main
 
-            worktree D:/Sources/Contoso.Worktrees/cart
+            worktree {root}Sources/Contoso.Worktrees/cart
             HEAD 2222222222222222222222222222222222222222
             branch refs/heads/jane/42/cart
             locked on a removable drive
 
-            worktree D:/Sources/Contoso.Worktrees/gone
+            worktree {root}Sources/Contoso.Worktrees/gone
             HEAD 3333333333333333333333333333333333333333
             detached
             prunable gitdir file points to non-existent location
@@ -156,8 +158,8 @@ public class WorktreeTests
         Assert.IsTrue(worktrees[1].IsLocked);
         Assert.IsNull(worktrees[2].Branch);
         Assert.IsTrue(worktrees[2].FolderIsGone);
-        Assert.AreSame(worktrees[1], Worktrees.Find(worktrees, "jane/42/cart", "D:/"));
-        Assert.AreSame(worktrees[1], Worktrees.Find(worktrees, "cart", "D:/"));
+        Assert.AreSame(worktrees[1], Worktrees.Find(worktrees, "jane/42/cart", root));
+        Assert.AreSame(worktrees[1], Worktrees.Find(worktrees, "cart", root));
     }
 
     private static async Task<string> CreateRepositoryAsync(TestHost host)
