@@ -11841,27 +11841,6 @@
   <data name="MonitoringNoEnvironmentYet" xml:space="preserve">
     <value>هنوز محیطی ندارد</value>
   </data>
-  <data name="MonitoringItsPeople" xml:space="preserve">
-    <value>افراد آن</value>
-  </data>
-  <data name="MonitoringItsPeopleHelp" xml:space="preserve">
-    <value>کسانی که روی این پروژه کار می‌کنند. همه‌ی Team همچنان آن را می‌بینند؛ برداشتن کسی، هشدارهای این‌جا را برای او قطع می‌کند.</value>
-  </data>
-  <data name="MonitoringLoadingItsPeople" xml:space="preserve">
-    <value>در حال بارگذاری افراد آن</value>
-  </data>
-  <data name="MonitoringGetsItsAlerts" xml:space="preserve">
-    <value>هشدارهایش را می‌گیرد</value>
-  </data>
-  <data name="MonitoringWorksOnIt" xml:space="preserve">
-    <value>روی آن کار می‌کند</value>
-  </data>
-  <data name="MonitoringInTheTeam" xml:space="preserve">
-    <value>عضو Team</value>
-  </data>
-  <data name="MonitoringTakeOff" xml:space="preserve">
-    <value>برداشتن</value>
-  </data>
   <data name="MonitoringEnvironments" xml:space="preserve">
     <value>محیط‌ها</value>
   </data>
@@ -11918,9 +11897,6 @@
   </data>
   <data name="MonitoringEnvironmentTaken" xml:space="preserve">
     <value>این پروژه از قبل محیطی به نام {0} دارد.</value>
-  </data>
-  <data name="ProjectsOnlyTeamMembers" xml:space="preserve">
-    <value>فقط کسی که به Team پیوسته است می‌تواند روی پروژه‌های آن کار کند.</value>
   </data>
   <data name="GrowthTitle" xml:space="preserve">
     <value>رشد</value>

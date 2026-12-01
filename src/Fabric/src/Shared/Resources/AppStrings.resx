@@ -11841,27 +11841,6 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="MonitoringNoEnvironmentYet" xml:space="preserve">
     <value>No environment yet</value>
   </data>
-  <data name="MonitoringItsPeople" xml:space="preserve">
-    <value>Its people</value>
-  </data>
-  <data name="MonitoringItsPeopleHelp" xml:space="preserve">
-    <value>Who works on this project. The whole team still sees it; taking someone off ends their alerts here.</value>
-  </data>
-  <data name="MonitoringLoadingItsPeople" xml:space="preserve">
-    <value>Loading its people</value>
-  </data>
-  <data name="MonitoringGetsItsAlerts" xml:space="preserve">
-    <value>Gets its alerts</value>
-  </data>
-  <data name="MonitoringWorksOnIt" xml:space="preserve">
-    <value>Works on it</value>
-  </data>
-  <data name="MonitoringInTheTeam" xml:space="preserve">
-    <value>In the team</value>
-  </data>
-  <data name="MonitoringTakeOff" xml:space="preserve">
-    <value>Take off</value>
-  </data>
   <data name="MonitoringEnvironments" xml:space="preserve">
     <value>Environments</value>
   </data>
@@ -11918,9 +11897,6 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   </data>
   <data name="MonitoringEnvironmentTaken" xml:space="preserve">
     <value>This project already has an environment named {0}.</value>
-  </data>
-  <data name="ProjectsOnlyTeamMembers" xml:space="preserve">
-    <value>Only someone who has joined the team can work on its projects.</value>
   </data>
   <data name="GrowthTitle" xml:space="preserve">
     <value>Growth</value>

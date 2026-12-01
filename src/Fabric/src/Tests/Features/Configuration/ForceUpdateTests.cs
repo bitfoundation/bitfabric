@@ -23,21 +23,21 @@ public partial class ForceUpdateTests
     }
 
     /// <summary>
-    /// 0.0.23 (Teams, Licenses and Projects) reshaped the projects' and monitoring's api that every client up to 0.0.22
-    /// calls, so those are asked to update instead of finding it broken, as the clients up to 0.0.12 were when template
-    /// 11.0.0-pre-21 renamed the profile image's endpoints and the fields of the user and the tenant.
+    /// 1.0.8 took away the api for a project's own members, which every client up to 1.0.7 calls on a project's Settings
+    /// tab, so those are asked to update instead of finding it broken, as the clients up to 0.0.22 were when Teams, Licenses
+    /// and Projects reshaped the projects' and monitoring's api.
     /// </summary>
     [TestMethod]
     [DataRow("Web")]
     [DataRow("Windows")]
-    public async Task AClientFromBeforeTheProjectsAndMonitoringChange_Should_BeAskedToUpdate(string platform)
+    public async Task AClientFromBeforeProjectsLostTheirMemberList_Should_BeAskedToUpdate(string platform)
     {
         await using var server = new AppTestServer();
 
         await server.Build().Start(TestContext.CancellationToken);
 
-        Assert.AreEqual(HttpStatusCode.BadRequest, await CallAs(server, "0.0.22", platform));
-        Assert.AreEqual(HttpStatusCode.OK, await CallAs(server, "0.0.23", platform));
+        Assert.AreEqual(HttpStatusCode.BadRequest, await CallAs(server, "1.0.7", platform));
+        Assert.AreEqual(HttpStatusCode.OK, await CallAs(server, "1.0.8", platform));
     }
 
     [TestMethod]
