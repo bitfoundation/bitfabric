@@ -2,7 +2,7 @@ namespace Bit.Fabric.Server.Api.Features.Licensing;
 
 /// <summary>
 /// Whether a project bit CLI made has a trial or a license in force, for what serves projects by their id, such as the
-/// docs MCP server's <c>project</c> query value.
+/// public MCP server's <c>project</c> query value.
 /// </summary>
 public interface IProjectLicenseStatus
 {

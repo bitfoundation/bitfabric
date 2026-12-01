@@ -4611,6 +4611,12 @@
     <data name="BoardKindReport" xml:space="preserve">
         <value>گزارش‌ها</value>
     </data>
+    <data name="BoardVersion" xml:space="preserve">
+        <value>نسخهٔ {0}</value>
+    </data>
+    <data name="BoardVersions" xml:space="preserve">
+        <value>تغییرها</value>
+    </data>
     <data name="ProgressPlan" xml:space="preserve">
         <value>برنامه</value>
     </data>
@@ -4664,6 +4670,9 @@
     </data>
     <data name="GetStartedBoardButton" xml:space="preserve">
         <value>شروع کنید</value>
+    </data>
+    <data name="GetStartedBoardVersion1" xml:space="preserve">
+        <value>نسخهٔ اول: از صفحهٔ اصلی تا یک پروژهٔ تازه، روی دو صفحه‌اش.</value>
     </data>
     <data name="TelemetryTitle" xml:space="preserve">
         <value>تله‌متری</value>

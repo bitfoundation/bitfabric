@@ -26,6 +26,7 @@ public static class CliApp
             SetupCommand.Create(services),
             RunCommand.Create(services),
             CodespaceCommand.Create(services),
+            ShareCommand.Create(services),
             DiffCommand.Create(services),
             DoctorCommand.Create(services),
             TrustCommand.Create(services),

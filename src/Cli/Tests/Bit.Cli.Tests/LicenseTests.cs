@@ -443,9 +443,9 @@ public class LicenseTests
         Assert.IsTrue(host.Runner.Calls.Any(call => call.FileName is "git" && string.Join(' ', call.Arguments).StartsWith("commit -q -m Add the project's trial license", StringComparison.Ordinal)), "The trial is committed.");
         StringAssert.Contains(host.FlatOutput, "Got a trial license");
 
-        StringAssert.Contains(File.ReadAllText(Path.Combine(directory, ".mcp.json")), $"https://api.bitfabric.co/docs-mcp?project={id:D}\"");
-        StringAssert.Contains(File.ReadAllText(Path.Combine(directory, ".mcp.json")), "https://test.example.com/dev-mcp\"", "Only the docs MCP server's address names the project.");
-        StringAssert.Contains(File.ReadAllText(Path.Combine(directory, ".codex", "config.toml")), $"https://api.bitfabric.co/docs-mcp?project={id:D}\"");
+        StringAssert.Contains(File.ReadAllText(Path.Combine(directory, ".mcp.json")), $"https://api.bitfabric.co/public-mcp?project={id:D}\"");
+        StringAssert.Contains(File.ReadAllText(Path.Combine(directory, ".mcp.json")), "https://test.example.com/dev-mcp\"", "Only the public MCP server's address names the project.");
+        StringAssert.Contains(File.ReadAllText(Path.Combine(directory, ".codex", "config.toml")), $"https://api.bitfabric.co/public-mcp?project={id:D}\"");
     }
 
     [TestMethod]
@@ -493,8 +493,8 @@ public class LicenseTests
         var bitJson = JsonNode.Parse(File.ReadAllText(Path.Combine(directory, "bit.json")))!.AsObject();
 
         Assert.AreEqual($"{given:D}", bitJson["projectId"]!.GetValue<string>());
-        StringAssert.Contains(File.ReadAllText(Path.Combine(directory, ".mcp.json")), $"https://api.bitfabric.co/docs-mcp?project={given:D}\"");
-        StringAssert.Contains(File.ReadAllText(Path.Combine(directory, ".codex", "config.toml")), $"https://api.bitfabric.co/docs-mcp?project={given:D}\"");
+        StringAssert.Contains(File.ReadAllText(Path.Combine(directory, ".mcp.json")), $"https://api.bitfabric.co/public-mcp?project={given:D}\"");
+        StringAssert.Contains(File.ReadAllText(Path.Combine(directory, ".codex", "config.toml")), $"https://api.bitfabric.co/public-mcp?project={given:D}\"");
         StringAssert.Contains(host.FlatOutput, $"Id {given:D}, from --project-id");
 
         using var trial = JsonDocument.Parse(host.BitFabric.Requests.Single());
@@ -676,10 +676,10 @@ public class LicenseTests
     }
 
     [TestMethod]
-    [DataRow("https://api.bitfabric.co/docs-mcp", "https://api.bitfabric.co/docs-mcp?project={0}")]
-    [DataRow("https://api.bitfabric.co/docs-mcp?project=x", "https://api.bitfabric.co/docs-mcp?project={0}")]
-    [DataRow("https://api.bitfabric.co/docs-mcp?project=x&libraries=all", "https://api.bitfabric.co/docs-mcp?libraries=all&project={0}")]
-    [DataRow("https://localhost:5031/docs-mcp/", "https://localhost:5031/docs-mcp/?project={0}")]
+    [DataRow("https://api.bitfabric.co/public-mcp", "https://api.bitfabric.co/public-mcp?project={0}")]
+    [DataRow("https://api.bitfabric.co/public-mcp?project=x", "https://api.bitfabric.co/public-mcp?project={0}")]
+    [DataRow("https://api.bitfabric.co/public-mcp?project=x&libraries=all", "https://api.bitfabric.co/public-mcp?libraries=all&project={0}")]
+    [DataRow("https://localhost:5031/public-mcp/", "https://localhost:5031/public-mcp/?project={0}")]
     public void TheDocsMcpAddress_Should_NameTheProjectOnce(string address, string expected)
     {
         var id = Guid.NewGuid();
@@ -689,7 +689,7 @@ public class LicenseTests
 
     /// <summary>
     /// bit new's <c>dotnet new</c>, as the fake runner answers it: the project, with the template's bit.json and its id, which
-    /// bit new replaces, and the docs MCP server's address in two AI tools' settings.
+    /// bit new replaces, and the public MCP server's address in two AI tools' settings.
     /// </summary>
     private static void GeneratesAProject(TestHost host)
     {
@@ -710,8 +710,8 @@ public class LicenseTests
                     }
                 }
                 """);
-            File.WriteAllText(Path.Combine(directory, ".mcp.json"), """{ "mcpServers": { "bitplatform": { "type": "http", "url": "https://api.bitfabric.co/docs-mcp" }, "dev-mcp-test": { "type": "http", "url": "https://test.example.com/dev-mcp" } } }""");
-            File.WriteAllText(Path.Combine(Directory.CreateDirectory(Path.Combine(directory, ".codex")).FullName, "config.toml"), "[mcp_servers.bitplatform]\nurl = \"https://api.bitfabric.co/docs-mcp?project=old\"\n");
+            File.WriteAllText(Path.Combine(directory, ".mcp.json"), """{ "mcpServers": { "bitplatform": { "type": "http", "url": "https://api.bitfabric.co/public-mcp" }, "dev-mcp-test": { "type": "http", "url": "https://test.example.com/dev-mcp" } } }""");
+            File.WriteAllText(Path.Combine(Directory.CreateDirectory(Path.Combine(directory, ".codex")).FullName, "config.toml"), "[mcp_servers.bitplatform]\nurl = \"https://api.bitfabric.co/public-mcp?project=old\"\n");
 
             return new ProcessResult { ExitCode = 0 };
         });

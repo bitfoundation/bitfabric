@@ -6,7 +6,7 @@ namespace Bit.Fabric.Server.Api.Features.DocsMcp;
 
 /// <summary>
 /// The bit platform libraries' documentation for the in-app assistant: the tools of every library's documentation server
-/// that /docs-mcp proxies, called on the same <see cref="DocsMcpProxy"/> in this process. Two functions stand for all of
+/// that /public-mcp proxies, called on the same <see cref="DocsMcpProxy"/> in this process. Two functions stand for all of
 /// them rather than one each: the libraries' servers have a hundred or so tools between them, whose descriptions would
 /// otherwise go with every question the assistant is asked, while a question about a library needs one library's.
 /// </summary>
@@ -47,7 +47,7 @@ public static class DocsMcpChatbotTools
             [Description("The arguments, as the tool's input schema describes them")] JsonElement? arguments,
             CancellationToken cancellationToken) =>
         {
-            // The libraries' tools only: the feedback tool reaches people, and the rest of /docs-mcp is for coding agents.
+            // The libraries' tools only: the feedback tool reaches people, and the rest of /public-mcp is for coding agents.
             if (await proxy.LibraryOf(toolName, cancellationToken) is null)
                 return $"{toolName} is not a tool GetBitLibraryTools lists. Call GetBitLibraryTools for the library first.";
 

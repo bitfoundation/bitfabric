@@ -16,7 +16,9 @@ public sealed class AgentIdeas
         new("Run", "#A3E635",
         [
             new YouSay("Run the web app"),
-            new AgentWorks("starting the web app", "the app is running", 2.4),
+            new AgentWorks("starting the web app", "the app is running at localhost:5030", 2.4),
+            new AgentSays("Want a link that opens on your phone too?"),
+            new YouSay("Yes"),
             new AgentSays("Open calm-river-42.trycloudflare.com on any device you like"),
             new YouSay("Now run the Android app on my mobile"),
             new AgentWorks("building it for Android and installing it on your phone", "it's open on your phone", 2.6),
@@ -72,6 +74,16 @@ public sealed class AgentIdeas
             new AgentWorks("testing it like a real user, on the web and on phones", "tests pass on the web and on phones", 2.2),
             new AgentWorks("reviewing its own work against the project's rules", "reviewed against the project's rules", 1.6),
             new AgentSays("Ready to try on your Test site", Done: true),
+        ]),
+        new("Board", "#FB7185",
+        [
+            new YouSay("Which payment provider should my shop use? Show me on a board"),
+            new AgentWorks("reading each provider's prices and terms on its own site", "read 4 providers' prices and terms, each dated", 2.4),
+            new AgentWorks("building the board in the Workbench", "cards side by side, and a calculator for your sales", 2.2),
+            new AgentSays("It's open in your browser. Which ones shall I set up?"),
+            new YouSay("Stripe, and PayPal for the rest"),
+            new AgentWorks("setting up Stripe and PayPal in test mode", "Stripe and PayPal work in test mode", 2.2),
+            new AgentSays("The board stays in your Workbench to come back to", Done: true),
         ]),
         new("Fix", "#F59E0B",
         [

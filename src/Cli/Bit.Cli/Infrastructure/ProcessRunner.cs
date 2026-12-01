@@ -25,6 +25,9 @@ public sealed record ProcessSpec
 
     public string? StandardInput { get; init; }
 
+    /// <summary>Ends the process when bit ends, even when bit is stopped by its process id, such as a public link that mustn't outlive bit share.</summary>
+    public bool EndsWithBit { get; init; }
+
     public string CommandLine => string.Join(' ', new[] { FileName }.Concat(Arguments).Select(Quote));
 
     public string Attempt
@@ -192,6 +195,11 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
         catch (Win32Exception)
         {
             return NotFound(spec, stopwatch);
+        }
+
+        if (spec.EndsWithBit && OperatingSystem.IsWindows() && WindowsJob.Add(process) is false)
+        {
+            log.Write("  couldn't tie it to bit's own lifetime");
         }
 
         using var signals = spec.TakesOver ? new SignalsLeftTo(process) : null;
