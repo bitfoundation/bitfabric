@@ -34,7 +34,11 @@ main() {
         command -v dotnet >/dev/null 2>&1 && dotnet --list-sdks 2>/dev/null | grep -q "^${sdk_channel//./\\.}\."
     }
 
-    # The lines that put .NET and bit CLI on the PATH of every terminal opened later, added once to each profile
+    # The lines that put .NET and bit CLI on the PATH of every terminal opened later, added once to each profile. DOTNET_ROOT,
+    # where bit CLI and the other .NET tools look for .NET, names the .NET that has the SDK: the one this script installed in
+    # ~/.dotnet, or one already on this computer, such as the macOS installer's /usr/local/share/dotnet, a Linux package's
+    # /usr/lib/dotnet or Homebrew's. Pointed at ~/.dotnet while that holds only tools/, every .NET tool would fail in the
+    # terminals opened later.
     remember_path() {
         local profile marker='# bit Fabric: .NET and bit CLI for this user'
         local profiles=("$HOME/.profile")
@@ -53,7 +57,12 @@ main() {
                 continue
             fi
 
-            printf '\n%s\nexport DOTNET_ROOT="$HOME/.dotnet"\nexport PATH="$HOME/.dotnet:$HOME/.dotnet/tools:$PATH"\n' "$marker" >> "$profile"
+            if [ "$DOTNET_ROOT" = "$dotnet_root" ]; then
+                printf '\n%s\nexport DOTNET_ROOT="$HOME/.dotnet"\nexport PATH="$HOME/.dotnet:$HOME/.dotnet/tools:$PATH"\n' "$marker" >> "$profile"
+            else
+                # That .NET is on the PATH already, so only the tools are added to it.
+                printf '\n%s\nexport DOTNET_ROOT="%s"\nexport PATH="$HOME/.dotnet/tools:$PATH"\n' "$marker" "$DOTNET_ROOT" >> "$profile"
+            fi
         done
     }
 
@@ -77,6 +86,18 @@ main() {
 
         export DOTNET_ROOT="$dotnet_root"
         export PATH="$dotnet_root:$PATH"
+    fi
+
+    # The folder of the .NET whose SDK has_sdk found: "10.0.100 [/usr/local/share/dotnet/sdk]" gives /usr/local/share/dotnet.
+    local sdk_folder
+    sdk_folder="$(dotnet --list-sdks 2>/dev/null | sed -n "s/^${sdk_channel//./\\.}\.[^[]*\[\(.*\)\]\$/\1/p" | head -n 1)" || true
+    # Compared as the folders they are, a home reached through a link included; a folder that isn't there as its name.
+    physical() { (cd "$1" 2>/dev/null && pwd -P) || printf '%s' "$1"; }
+
+    if [ -n "$sdk_folder" ] && [ "$(physical "${sdk_folder%/sdk}")" != "$(physical "$dotnet_root")" ]; then
+        export DOTNET_ROOT="${sdk_folder%/sdk}"
+    else
+        export DOTNET_ROOT="$dotnet_root"
     fi
 
     export PATH="$tools_path:$PATH"
