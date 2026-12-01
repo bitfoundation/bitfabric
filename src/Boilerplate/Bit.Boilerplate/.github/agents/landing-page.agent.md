@@ -82,10 +82,9 @@ Paths below are relative to `src/LandingPage/Boilerplate.LandingPage.Client/` un
 
 - Run it on its own, with `dotnet watch` in `src/LandingPage/Boilerplate.LandingPage.Server`, never from Aspire.
   `bit setup` starts it right after the Workbench.
-- When the user wants a public link to it, make one yourself with a TryCloudflare quick tunnel
-  (`cloudflared tunnel --url http://localhost:<port>`, installing `cloudflared` first if it is missing), open it
-  yourself, and hand them its `https://….trycloudflare.com` address. Tell them it works only while their computer, the
-  site and the tunnel keep running, and that every new tunnel gets a new address.
+- Whenever you hand the user its address, offer a link that opens on their phone or another computer too. When they
+  want it, run `bit share <port>`, open the link yourself and hand it to them. It works only while their computer, the
+  site and `bit share` keep running, and every new `bit share` gets a new link.
 - Without an AI key the chat streams a sample answer, and without an SMTP server the emails are written to the log.
 - Check pages the way the **run-app** skill (`.github/agents/run-app.agent.md`) uses a browser: each changed page in
   every language the site has, light and dark, at phone and desktop widths, and its prerendered HTML (the page's source

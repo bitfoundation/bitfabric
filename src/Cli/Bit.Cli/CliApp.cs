@@ -26,6 +26,7 @@ public static class CliApp
             SetupCommand.Create(services),
             RunCommand.Create(services),
             CodespaceCommand.Create(services),
+            ShareCommand.Create(services),
             DiffCommand.Create(services),
             DoctorCommand.Create(services),
             TrustCommand.Create(services),
@@ -142,7 +143,9 @@ public static class CliApp
         log.Write($"bit {BuildInfo.Version} ({BuildInfo.Commit ?? "local build"}) on {environment.Os} {environment.Architecture}: {string.Join(' ', args.Select(ProcessSpec.Quote))}");
 
         var isMeta = parseResult.Errors.Count > 0 || command == root || commandName is Tools.AdministratorSession.CommandName || AsksAboutBit(parseResult, args);
-        var decision = TelemetryDecision.Resolve(environment, services.Settings, BuildInfo.TelemetryConnectionString);
+        // A project's own setting applies to every command that works in it, or on it.
+        var folder = isMeta ? null : ProjectFolder(root, parseResult, services, args) ?? environment.CurrentDirectory;
+        var decision = TelemetryDecision.Resolve(environment, services.Settings, BuildInfo.CanSendTelemetry, folder);
 
         if (isMeta is false && commandName is not "telemetry" && TelemetryNotice.ShouldShow(decision, services.Settings))
         {
@@ -193,7 +196,7 @@ public static class CliApp
         }
         finally
         {
-            services.Telemetry.Complete(exitCode);
+            await services.Telemetry.CompleteAsync(exitCode);
         }
     }
 

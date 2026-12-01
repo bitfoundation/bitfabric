@@ -31,7 +31,7 @@ public partial class DevMcpQueryTools
         ResolveTypesBySimpleName = false
     };
 
-    [McpServerTool(Name = nameof(QueryEntity))]
+    [McpServerTool(Name = nameof(QueryEntity), Title = "Query an entity's rows", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     [Description("Read-only Dynamic LINQ over the EF Core model, not SQL. Name an entity (CLR type, e.g. User, Product), a required projection (column names of that entity; selecting everything is refused), an optional filter expression, optional orderBy, skip and take. Global query filters are IGNORED, tenant filters included: the caller is a global admin who has no tenant selected - and signing in through an external provider leaves no way to switch into one - so a filtered read would quietly answer for a single tenant, or for none. Rows therefore span every tenant; project TenantId when that matters. Password hashes, security stamps, tokens, WebAuthn credentials, data-protection keys and other credential-shaped properties are rejected as a projection, filter operand or ordering key. take is capped at 100. Command timeout is 15 seconds. Results larger than 256KB are refused. Hangfire's own tables are queryable here, but GetHangfireStats and ListHangfireJobs read them through Hangfire's monitoring API and are correct on isolated storage too.")]
     public async Task<string> QueryEntity(
         [Required, Description("CLR type name, e.g. User or Product")] string entity,
@@ -102,7 +102,7 @@ public partial class DevMcpQueryTools
         }
     }
 
-    [McpServerTool(Name = nameof(AggregateEntity))]
+    [McpServerTool(Name = nameof(AggregateEntity), Title = "Count and sum an entity's rows", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     [Description("Read-only counts, sums, averages and the smallest and largest values of an entity's rows, which QueryEntity cannot give without paging through them. Name an entity (CLR type, e.g. User, Product), optional columns to group by, optional aggregates and an optional filter. matchingRows is how many rows the filter matched, so a group's count over it is that group's share. Each row of the result has the group's columns, its Count and one value per aggregate, named like SumOfAmount or CountDistinctOfUserId; a column that is null is left out of its row. Enums come back as numbers. Groups are ordered by Count, largest first, and at most 100 are returned; truncated is true when there were more. Global query filters are IGNORED, tenant filters included, as in QueryEntity, so the numbers span every tenant; add a TenantId term to narrow them to one. Credential-shaped properties are rejected as a group, an aggregate's column or a filter operand. Command timeout is 15 seconds.")]
     public async Task<string> AggregateEntity(
         [Required, Description("CLR type name, e.g. User or Product")] string entity,

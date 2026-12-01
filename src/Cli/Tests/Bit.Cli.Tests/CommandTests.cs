@@ -14,7 +14,7 @@ public class CommandTests
         var root = CliApp.BuildRootCommand(() => throw new InvalidOperationException());
 
         CollectionAssert.AreEquivalent(
-            new[] { "new", "setup", "run", "codespace", "diff", "doctor", "trust", "clean", "rename", "remove", "worktree", "migration", "api", "check", "db", "outdated", "translate", "decode", "keys", "pipeline", "aot-profile", "telemetry", "update", "license", "about", "admin-helper" },
+            new[] { "new", "setup", "run", "codespace", "share", "diff", "doctor", "trust", "clean", "rename", "remove", "worktree", "migration", "api", "check", "db", "outdated", "translate", "decode", "keys", "pipeline", "aot-profile", "telemetry", "update", "license", "about", "admin-helper" },
             root.Subcommands.Select(c => c.Name).ToArray());
     }
 

@@ -169,7 +169,7 @@ Wiring a further app takes more than its projects, and these are the parts that 
   references, health check and external endpoints as `serverweb`.
 <!--#endif-->
 <!--#if (aspire == true && cloudflare == true)-->
-- It gets a Cloudflare tunnel of its own next to `cloudflare-tunnel-web`, so phones and teammates can reach it.
+- Published, it gets a route of its own on the Cloudflare Tunnel, next to `serverweb`'s (`AddCloudflareTunnels`).
 <!--#endif-->
 - The solution files, `AGENTS.md` section 2, CI and CD list, build, test and deploy it next to the first app.
 

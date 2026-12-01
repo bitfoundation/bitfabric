@@ -434,9 +434,9 @@ dnx Bit.Cli --version 11.0.0-pre-26 -- translate
 ```json
 {
     "servers": {
-        "bitfabric-docs": {
+        "bitfabric-public": {
             "type": "http",
-            "url": "https://api.bitfabric.co/docs-mcp"
+            "url": "https://api.bitfabric.co/public-mcp"
         }
     }
 }
@@ -446,18 +446,18 @@ dnx Bit.Cli --version 11.0.0-pre-26 -- translate
 - **Model Context Protocol**: A standardized way to connect AI assistants (like GitHub Copilot) to external data sources and tools
 
 **Configured Servers**:
-- **bitplatform**: The bit platform documentation server. It exposes the bit BlazorUI tools (`SearchBitBlazorUI`, `GetBitBlazorUIComponent`, `GetBitBlazorUIComponentExamples`, ...), the Butil tools, the `AskGitHubRepository` tool for the third-party libraries this project builds on, the `GetBitPlatformReleases` tool that says whether a version is the newest bit platform version, prereleases included and returns the release notes of every newer one, the tools that read the source code of the bitfoundation/bitplatform repository itself rather than this project (`FindBitPlatformSymbols`, `GetBitPlatformSymbolSource`, ...), and the Microsoft Docs tools - all answering from the shipped assemblies, documentation and source rather than from the model's memory. Every other bit library has an MCP server of its own, which `AGENTS.md` lists and the agent connects to by itself when it needs one
+- **bitfabric-public**: bit Fabric's public MCP server, which needs no sign-in. It exposes the bit BlazorUI tools (`SearchBitBlazorUI`, `GetBitBlazorUIComponent`, `GetBitBlazorUIComponentExamples`, ...), the Butil tools, the `AskGitHubRepository` tool for the third-party libraries this project builds on, the `GetBitPlatformReleases` tool that says whether a version is the newest bit platform version, prereleases included and returns the release notes of every newer one, the tools that read the source code of the bitfoundation/bitplatform repository itself rather than this project (`FindBitPlatformSymbols`, `GetBitPlatformSymbolSource`, ...), and the Microsoft Docs tools - all answering from the shipped assemblies, documentation and source rather than from the model's memory. Every other bit library has an MCP server of its own, which `AGENTS.md` lists and the agent connects to by itself when it needs one
 - **aspire**: The .NET Aspire CLI's own MCP server, for inspecting the running application's resources, logs and traces
 - **playwright**: Browser automation, so the agent can drive and verify the running app
 
 **Example Usage**:
 - Ask: *"How do I use BitDataGrid with server-side paging?"*
-- Copilot uses the `bitfabric-docs` MCP server to fetch the component's real API reference and examples
+- Copilot uses the `bitfabric-public` MCP server to fetch the component's real API reference and examples
 - You get accurate answers based on the actual source code and documentation
 
 **One config per tool**: this same server list is mirrored where each AI tool expects it - `.vscode/mcp.json` (VS Code), `.mcp.json` (Claude Code and Visual Studio), `.cursor/mcp.json` (Cursor), `.gemini/settings.json` (Gemini CLI / Gemini Code Assist), `.junie/mcp/mcp.json` (JetBrains Junie) and `.codex/config.toml` (OpenAI Codex CLI and IDE extension, which only loads a project config once you have trusted the folder). When adding or changing a server, update all of them.
 
-**What the agents do without asking**: the project's own settings let each AI tool run the commands this project uses all day - `dotnet`, `bit`, `aspire`, `git`, `gh`, `npm` and the container engine's - edit its files, read the docs its skills point to and call its MCP servers without stopping, while what can't be undone still asks: a force push, `git reset --hard`, `git clean`, deleting the repository, and removing Podman's machine, its data or a volume. Claude Code reads `.claude/settings.json` (edits accepted, and the task worktrees' folder next to the project reachable), Codex `.codex/config.toml` (its sandbox can write the project and reach the network) and `.codex/rules/default.rules`, Gemini CLI `.gemini/settings.json` (edits accepted, the commands in `tools.allowed`, the MCP servers trusted), and GitHub Copilot `.vscode/settings.json` (assisted permissions: a model asks only about a risky call, with rules for the terminal and the docs' sites). A tool reads them only in a folder it trusts, and `bit new` and `bit setup` trust the project's folder for each of them (`bit trust` does it for a clone). Nothing goes into a tool's settings for every folder on the computer.
+**What the agents do without asking**: the project's own settings let each AI tool run the commands this project uses all day - `dotnet`, `bit`, `aspire`, `git`, `gh`, `npm` and the container engine's - edit its files, read the docs its skills point to and call its MCP servers' tools without stopping, while what changes something for other people or can't be undone still asks: a tool of the `bitfabric` server that changes a project for its whole team (acknowledging an incident, posting an incident update, running scans, scheduling maintenance, changing when scans run), a force push, `git reset --hard`, `git clean`, deleting the repository, and removing Podman's machine, its data or a volume. Every tool of `bitfabric-public`, `bitfabric` and dev-mcp says whether it only reads with the MCP spec's tool annotations, and the settings follow them. Claude Code reads `.claude/settings.json` (edits accepted, the task worktrees' folder next to the project reachable, and the MCP tools that only read allowed by name), Codex `.codex/config.toml` (its sandbox can write the project and reach the network, and the project's MCP servers in `writes` mode, which asks only before a tool not marked read-only) and `.codex/rules/default.rules`, Gemini CLI `.gemini/settings.json` (edits accepted, the commands and `bitfabric`'s read-only tools in `tools.allowed`, and the `bitfabric-public`, `dev-mcp-test`, `dev-mcp-production`, `aspire` and `playwright` servers trusted), and GitHub Copilot `.vscode/settings.json` (assisted permissions: a model asks only about a risky call, with rules for the terminal and the docs' sites, and instructions naming the MCP tools that change something). A tool reads them only in a folder it trusts, and `bit new` and `bit setup` trust the project's folder for each of them (`bit trust` does it for a clone). Nothing goes into a tool's settings for every folder on the computer.
 
 **Adding More MCP Servers**:
 You can add additional MCP servers to extend Copilot's capabilities further. For example:
