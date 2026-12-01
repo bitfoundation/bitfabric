@@ -22,7 +22,12 @@ public partial class PromptCards
         (nameof(PromptGroup.Fix), T("Fix", "رفع مشکل"))
     ];
 
+    /// <summary>On the bit tab: the prompts as cards side by side.</summary>
+    [Parameter] public bool Wide { get; set; }
+
     private bool IsSelected(string group) => Store.PromptGroup == group;
+
+    private string CopyLabel(ExtensionPrompt prompt) => T($"Copy “{prompt.Title.En}”", $"کپی «{prompt.Title.Fa}»");
 
     private string HideLabel(ExtensionPrompt prompt) => T($"Hide “{prompt.Title.En}” for good", $"پنهان کردن «{prompt.Title.Fa}» برای همیشه");
 

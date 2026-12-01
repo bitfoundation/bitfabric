@@ -11,8 +11,8 @@ else
     var shown = Shown;
 
     <div class="list">
-        <BitSearchBox Value="@Store.WorkbenchSearch" ValueChanged="SetSearch" Immediate DebounceTime="200"
-                      Size="BitSize.Small" Placeholder="@T("Search Workbenches and pages", "جستجوی Workbench ها و صفحه‌ها")" />
+        <BitSearchBox Value="@Store.WorkbenchSearch" ValueChanged="SetSearch" Immediate DebounceTime="200" Class="x-search"
+                      Placeholder="@T("Search Workbenches and pages", "جستجوی Workbench ها و صفحه‌ها")" />
 
         @if (shown.Count == 0)
         {
@@ -27,7 +27,7 @@ else
 
             <BitAccordion @key="key" Expanded="@(IsSearching || Store.IsGroupOpen(key, isFirst))" ExpandedChanged="open => Store.SetGroupOpen(key, open)"
                           ExpanderIconPlacement="BitPlacement.Start" NoBorder HeadingLevel="3" ExpanderIconName="@ExpanderIcon" ExpandedExpanderIconName="@BitIconName.ChevronDown" Title="@workbench.Folder" Description="@TaskOf(workbench)"
-                          Classes="@(new() { Root = "group", Header = "group-header", Title = "group-title", Description = "group-description app-latin-digits", Content = "group-content", Actions = "group-actions" })">
+                          Classes="@(new() { Root = "group", Header = "group-header", HeaderContent = "group-head-content", ExpanderIconWrapper = "group-chevron", Title = "group-title", Description = "group-description app-latin-digits", Content = "group-content", Actions = "group-actions" })">
                 <Actions>
                     @if (workbench.IsShared)
                     {
@@ -40,9 +40,9 @@ else
                         <span class="fact" dir="ltr">localhost:@(workbench.Port)</span>
                     </div>
                     <div class="actions">
-                        <BitButton Size="BitSize.Small" IconName="@BitIconName.Page" Href="@($"{workbench.Url}/pages")" Target="_blank">@T("Pages", "صفحه‌ها")</BitButton>
-                        <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" Href="@($"{workbench.Url}/boards")" Target="_blank">@T("Boards", "تابلوها")</BitButton>
-                        <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" Href="@($"{workbench.Url}/progress")" Target="_blank">@T("Progress", "پیشرفت")</BitButton>
+                        <BitButton Variant="BitVariant.Text" Class="x-text" Href="@($"{workbench.Url}/pages")" Target="_blank">@T("Pages", "صفحه‌ها")</BitButton>
+                        <BitButton Variant="BitVariant.Text" Class="x-text" Href="@($"{workbench.Url}/boards")" Target="_blank">@T("Boards", "تابلوها")</BitButton>
+                        <BitButton Variant="BitVariant.Text" Class="x-text" Href="@($"{workbench.Url}/progress")" Target="_blank">@T("Progress", "پیشرفت")</BitButton>
                     </div>
                     <ul class="links">
                         @foreach (var page in workbench.Pages)
@@ -51,7 +51,7 @@ else
                                 <BitLink Class="link" Href="@($"{workbench.Url}/pages/{page.Key}")" Target="_blank" NoUnderline>
                                     <BitIcon IconName="@BitIconName.Page" Size="BitSize.Small" Class="link-icon" />
                                     <span class="link-text"><span class="link-label">@T(page.Title)</span></span>
-                                    <span class="@($"status {page.Status.ToString().ToLowerInvariant()}")">@StatusOf(page.Status)</span>
+                                    <span class="@($"status {page.Status.ToString().ToLowerInvariant()}")"><span class="dot" aria-hidden="true"></span>@StatusOf(page.Status)</span>
                                 </BitLink>
                             </li>
                         }

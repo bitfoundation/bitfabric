@@ -1,12 +1,15 @@
-@import '../../../../../Client/Bit.Fabric.Client.Core/Styles/abstracts/_bit-css-variables.scss';
+@import 'extension-look';
+
+@include text-actions;
 
 .failure {
     gap: 0.375rem;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    font-size: $bit-typography-fs-xs;
-    color: $bit-color-foreground-secondary;
+    line-height: 1.5;
+    font-size: $x-fs-body;
+    color: $x-muted;
 }
 
 ::deep .failure-icon {

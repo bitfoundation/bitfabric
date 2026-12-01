@@ -1,42 +1,51 @@
-@import '../../../../../Client/Bit.Fabric.Client.Core/Styles/abstracts/_bit-css-variables.scss';
+@import 'extension-look';
 
-// A VS Code view pane: a thin rule above it, a 22px header with its title in small capitals, the chevron first.
+// A VS Code view pane: a hairline above it, a 22px header with its title in small capitals, the chevron first, its count
+// at the end, and what it holds below with the side bar's gutter.
 ::deep .pane {
     --bit-Accordion-radius: 0;
     --bit-Accordion-background: transparent;
     --bit-Accordion-hover-background: transparent;
-    --bit-Accordion-header-padding: 0.25rem 0.5rem;
-    --bit-Accordion-content-padding: 0.25rem 0.75rem 0.75rem;
-    --bit-Accordion-title-font-size: #{$bit-typography-fs-2xs};
+    --bit-Accordion-header-hover-background: transparent;
+    --bit-Accordion-header-active-background: transparent;
+    --bit-Accordion-header-padding: 0 0.25rem;
+    --bit-Accordion-content-padding: 0.125rem #{$x-gutter} 0.75rem;
+    --bit-Accordion-title-font-size: #{$x-fs-meta};
     --bit-Accordion-title-font-weight: #{$bit-typography-fw-bold};
     --bit-Accordion-icon-size: 1rem;
+    --bit-Accordion-expander-color: #{$bit-color-foreground-primary};
+    --bit-Accordion-focus-color: #{$x-accent};
     border-top: $bit-shape-border-width solid $bit-color-border-tertiary;
 }
 
 ::deep .pane-header {
-    min-height: 1.75rem;
+    min-height: 1.375rem;
 }
 
 ::deep .pane-title {
-    letter-spacing: 0.04em;
+    letter-spacing: 0.02em;
     text-transform: uppercase;
+    font-size: $x-fs-meta;
+    font-weight: $bit-typography-fw-bold;
 }
 
 ::deep .pane-actions {
     gap: 0.25rem;
     display: flex;
     align-items: center;
-    padding-inline-end: 0.5rem;
+    padding-inline-end: 0.75rem;
 }
 
+// VS Code's count badge: small, round, neutral.
 .pane-count {
     min-width: 1.125rem;
-    font-weight: $bit-typography-fw-semibold;
-    padding: 0 0.375rem;
+    padding: 0 0.3125rem;
     line-height: 1.125rem;
     text-align: center;
-    font-size: $bit-typography-fs-2xs;
-    color: $bit-color-primary-text;
+    font-size: $x-fs-meta;
+    box-sizing: border-box;
     border-radius: $bit-shape-radius-full;
-    background-color: $bit-color-primary;
+    color: $bit-color-foreground-primary;
+    background-color: $x-press;
+    font-weight: $bit-typography-fw-semibold;
 }

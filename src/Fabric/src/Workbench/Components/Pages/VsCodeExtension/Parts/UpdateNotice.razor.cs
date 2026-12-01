@@ -12,6 +12,9 @@ public partial class UpdateNotice
 
     [Parameter, EditorRequired] public string CurrentVersion { get; set; } = default!;
 
+    /// <summary>On the bit tab: a card of its own, with room around it.</summary>
+    [Parameter] public bool Wide { get; set; }
+
     /// <summary>A newer release than the project's; false for the project's own, which the bit tab shows when none is out.</summary>
     [Parameter] public bool IsNewer { get; set; } = true;
 

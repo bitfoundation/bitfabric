@@ -387,8 +387,8 @@ public static class WorkbenchPageCatalog
             ]
         },
         // bit's VS Code extension (bitfabric-internal/specs/vscode-extension.md, 2026-12-01), its sidebar view designed on sample
-        // data before the extension is written: a webview, so no app shell around it. Look at it at the side bar's width
-        // (device=custom&size=300x900) and wider.
+        // data before the extension is written: a webview, so no app shell around it. It opens at the side bar's width, with
+        // no phone around it.
         new(Components.Pages.VsCodeExtension.VsCodeExtensionPage.Key,
             "VS Code extension: the sidebar",
             "bit's view in VS Code's sidebar: the official AI extensions, prompts to copy for the template's skills, the app's addresses, the agents' tasks, the boards and pages of every Workbench running from this repository's worktrees, the telemetry consent and the stars",
@@ -399,6 +399,8 @@ public static class WorkbenchPageCatalog
             "Your AI, your Workbench, one sidebar")
         {
             HasAppShell = false,
+            HasDeviceStatusBar = false,
+            DefaultViews = "device=custom&size=300x900&frame=false",
             Variants =
             [
                 new(Components.Pages.VsCodeExtension.VsCodeExtensionPage.PanesKey, "1. One column of panes, as VS Code's own views"),
@@ -445,8 +447,8 @@ public static class WorkbenchPageCatalog
             ]
         },
         // The same extension's tab in VS Code's editor area, where README.md opens: a webview panel beside the code, the
-        // sidebar's wide counterpart (bitfabric-internal/specs/vscode-extension.md, 2026-12-01). Look at it at a laptop's
-        // editor width (device=custom&size=1090x900).
+        // sidebar's wide counterpart (bitfabric-internal/specs/vscode-extension.md, 2026-12-01). It opens at a laptop's
+        // editor width, with no phone around it.
         new(Components.Pages.VsCodeExtension.VsCodeHomePage.Key,
             "VS Code extension: the bit tab",
             "bit's tab in VS Code's editor area, beside the code: what's new in bit, the prompts to copy, the boards, the running apps, the agents' tasks, the Workbenches' pages and the settings",
@@ -457,6 +459,8 @@ public static class WorkbenchPageCatalog
             "Everything bit does for you, in one tab")
         {
             HasAppShell = false,
+            HasDeviceStatusBar = false,
+            DefaultViews = "device=custom&size=1100x820&frame=false",
             Switches =
             [
                 new(Components.Pages.VsCodeExtension.Data.ExtensionSamples.WorkbenchesSwitch, "Workbenches",

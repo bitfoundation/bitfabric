@@ -12,6 +12,9 @@ public partial class HomeSection
     /// <summary>How many items the section holds, beside its title; nothing when null.</summary>
     [Parameter] public int? Count { get; set; }
 
+    /// <summary>In the main column: on the page itself, as what it holds are cards of their own.</summary>
+    [Parameter] public bool Plain { get; set; }
+
     [Parameter] public RenderFragment? ChildContent { get; set; }
 
     private string HeadingId => $"home-{Key}";

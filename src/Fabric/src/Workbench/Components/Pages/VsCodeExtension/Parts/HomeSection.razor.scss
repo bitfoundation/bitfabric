@@ -1,51 +1,47 @@
-@import '../../../../../Client/Bit.Fabric.Client.Core/Styles/abstracts/_bit-css-variables.scss';
+@import 'extension-look';
 
+// A section beside the main column: a card on a quiet surface, no outline.
 .section {
     gap: 0.75rem;
     display: flex;
     min-width: 0;
-    padding: 1rem 1.125rem 1.125rem;
+    padding: 1rem 1.25rem 1.125rem;
     flex-direction: column;
-    border-radius: $bit-shape-radius-lg;
-    background-color: $bit-color-background-primary;
-    border: $bit-shape-border-width solid $bit-color-border-tertiary;
+    border-radius: $bit-shape-radius-md;
+    background-color: $bit-color-background-secondary;
+
+    // In the main column its title sits level with the titles of the cards beside it.
+    &.plain {
+        gap: 1rem;
+        padding: 1rem 0 0;
+        border-radius: 0;
+        background-color: transparent;
+    }
 }
 
 .section-head {
-    gap: 0.625rem;
+    gap: 0.5rem;
     display: flex;
+    min-height: 1.5rem;
     align-items: center;
 }
 
-.section-icon {
-    --bit-Icon-size: 1rem;
-    --bit-Icon-color: #{$bit-color-primary};
-    width: 2rem;
-    height: 2rem;
-    display: grid;
+::deep .section-icon {
+    --bit-Icon-color: #{$x-muted};
     flex-shrink: 0;
-    place-items: center;
-    border-radius: $bit-shape-radius-md;
-    background-color: color-mix(in srgb, #{$bit-color-primary} 12%, transparent);
 }
 
 .section-title {
     flex: 1;
     margin: 0;
-    font-size: $bit-typography-fs-md;
+    line-height: 1.4;
+    font-size: $x-fs-body;
     font-weight: $bit-typography-fw-semibold;
 }
 
 .section-count {
-    min-width: 1.25rem;
-    padding: 0 0.4375rem;
-    line-height: 1.25rem;
-    text-align: center;
-    font-size: $bit-typography-fs-xs;
-    color: $bit-color-foreground-secondary;
-    border-radius: $bit-shape-radius-full;
-    background-color: $bit-color-background-secondary;
-    font-weight: $bit-typography-fw-semibold;
+    font-size: $x-fs-meta;
+    color: $x-muted;
 }
 
 .section-body {

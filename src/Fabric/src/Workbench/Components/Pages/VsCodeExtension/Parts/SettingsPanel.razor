@@ -3,9 +3,15 @@
 @* This project's settings, kept outside its folder so every worktree of it has the same: the telemetry consent bit CLI reads, and the cards hidden here. *@
 <div class="settings">
     <div class="setting">
-        <BitToggle Label="@T("Help improve bit", "به بهتر شدن bit کمک کنید")" Value="@IsConsentOn" ValueChanged="SetConsent" Disabled="@IsForced"
-                   OnText="@T("On", "روشن")" OffText="@T("Off", "خاموش")" Inline FullWidth Size="BitSize.Small"
-                   Description="@T("bit CLI sends what broke and how long its steps took, for this project in every worktree and clone. Never names, paths, your code or prompts.", "bit CLI برای این پروژه، در همه‌ی worktree ها و clone هایش، می‌فرستد چه چیزی خراب شد و قدم‌هایش چقدر طول کشید. هیچ‌وقت نام‌ها، مسیرها، کد یا prompt های شما را نمی‌فرستد.")" />
+        <div class="setting-head">
+            <span id="consent-label" class="label">@T("Help improve bit", "به بهتر شدن bit کمک کنید")</span>
+            <BitToggle Value="@IsConsentOn" ValueChanged="SetConsent" Disabled="@IsForced" Size="BitSize.Small" Inline
+                       OnText="@T("On", "روشن")" OffText="@T("Off", "خاموش")"
+                       AriaLabelledby="consent-label" AriaDescribedby="consent-hint" />
+        </div>
+        <p id="consent-hint" class="hint">
+            @T("bit CLI sends what broke and how long its steps took, for this project in every worktree and clone. Never names, paths, your code or prompts.", "bit CLI برای این پروژه، در همه‌ی worktree ها و clone هایش، می‌فرستد چه چیزی خراب شد و قدم‌هایش چقدر طول کشید. هیچ‌وقت نام‌ها، مسیرها، کد یا prompt های شما را نمی‌فرستد.")
+        </p>
         @if (IsForced)
         {
             <span class="why">
@@ -17,18 +23,21 @@
             @T("The same setting as", "همان تنظیم")
             <code dir="ltr">@($"bit telemetry {(IsConsentOn ? "errors" : "off")} --project")</code>
         </span>
-        <BitLink Href="https://github.com/bitfoundation/bitfabric/tree/main/src/Cli#telemetry" Target="_blank" Class="what">@T("What's sent, exactly", "دقیقاً چه چیزی فرستاده می‌شود")</BitLink>
+        <BitLink Href="https://github.com/bitfoundation/bitfabric/tree/main/src/Cli#telemetry" Target="_blank" Class="what" NoUnderline>@T("What's sent, exactly", "دقیقاً چه چیزی فرستاده می‌شود")</BitLink>
     </div>
 
     <div class="setting">
         <span class="label">@T("Hidden cards", "کارت‌های پنهان")</span>
-        <span class="hint">
+        <p class="hint">
             @(HiddenCount == 0
                 ? T("You haven't hidden any.", "هیچ کارتی را پنهان نکرده‌اید.")
                 : HiddenCount == 1 ? T("One card is hidden in this project.", "یک کارت در این پروژه پنهان است.") : T($"{HiddenCount} cards are hidden in this project.", $"{N(HiddenCount)} کارت در این پروژه پنهان است."))
-        </span>
-        <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" IconName="@BitIconName.View" Disabled="@(HiddenCount == 0)" OnClick="() => Store.Restore([.. Hidden])">
-            @T("Bring them back", "برگرداندنشان")
-        </BitButton>
+        </p>
+        @if (HiddenCount > 0)
+        {
+            <BitButton Variant="BitVariant.Text" Class="x-text bring-back" IconName="@BitIconName.View" OnClick="() => Store.Restore([.. Hidden])">
+                @T("Bring them back", "برگرداندنشان")
+            </BitButton>
+        }
     </div>
 </div>

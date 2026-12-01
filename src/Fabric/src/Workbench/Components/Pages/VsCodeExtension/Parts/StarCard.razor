@@ -3,9 +3,9 @@
 @* One star for "bit" on GitHub, as the user and only when they press the button; behind it, bitplatform and bitfabric are both starred. *@
 <section class="card" aria-labelledby="star-title">
     <div class="card-head">
-        <span class="card-icon" aria-hidden="true"><BitIcon IconName="@BitIconName.FavoriteStarFill" /></span>
+        <span class="card-icon" aria-hidden="true"><BitIcon IconName="@BitIconName.FavoriteStar" /></span>
         <h2 id="star-title" class="card-title">@T("Like bit? Star it on GitHub", "bit را دوست دارید؟ در GitHub به آن ستاره بدهید")</h2>
-        <BitButton IconOnly Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Cancel" Class="card-close"
+        <BitButton IconOnly Variant="BitVariant.Text" IconName="@BitIconName.Cancel" Class="x-quiet"
                    Title="@T("Hide for good", "برای همیشه پنهان کن")" AriaLabel="@T("Hide for good", "برای همیشه پنهان کن")"
                    OnClick="() => Store.Dismiss(ExtensionSamples.StarCard)" />
     </div>
@@ -15,15 +15,15 @@
     <div class="star-foot" aria-live="polite">
         @if (IsStarred)
         {
-            <BitTag Text="@T("Starred, thank you!", "ستاره داده شد، ممنون!")" IconName="@BitIconName.CheckMark" Color="BitColor.Success" Variant="BitVariant.Text" Size="BitSize.Small" />
+            <span class="starred"><BitIcon IconName="@BitIconName.CheckMark" Size="BitSize.Small" />@T("Starred, thank you!", "ستاره داده شد، ممنون!")</span>
         }
         else if (HasGitHub)
         {
-            <BitButton Size="BitSize.Small" IconName="@BitIconName.FavoriteStar" Loading="isStarring" OnClick="Star">@T("Star on GitHub", "ستاره در GitHub")</BitButton>
+            <BitButton Variant="BitVariant.Text" Class="x-text" IconName="@BitIconName.FavoriteStar" Loading="isStarring" OnClick="Star">@T("Star on GitHub", "ستاره در GitHub")</BitButton>
         }
         else
         {
-            <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" IconName="@BitIconName.FavoriteStar" Loading="isStarring" OnClick="Star">@T("Sign in to GitHub and star", "ورود به GitHub و ستاره دادن")</BitButton>
+            <BitButton Variant="BitVariant.Text" Class="x-text" IconName="@BitIconName.FavoriteStar" Loading="isStarring" OnClick="Star">@T("Sign in to GitHub and star", "ورود به GitHub و ستاره دادن")</BitButton>
             <span class="star-note">@T("VS Code asks you to let bit give the star as you.", "VS Code از شما اجازه می‌خواهد که bit به نام شما ستاره بدهد.")</span>
         }
     </div>

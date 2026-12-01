@@ -16,8 +16,8 @@ else
     var groups = Groups;
 
     <div class="@(Wide ? "list wide" : "list")">
-        <BitSearchBox Value="@Store.BoardSearch" ValueChanged="SetSearch" Immediate DebounceTime="200"
-                      Size="BitSize.Small" Placeholder="@T("Search boards", "جستجوی تابلوها")" />
+        <BitSearchBox Value="@Store.BoardSearch" ValueChanged="SetSearch" Immediate DebounceTime="200" Class="x-search"
+                      Placeholder="@T("Search boards", "جستجوی تابلوها")" />
 
         @if (groups.Count == 0)
         {
@@ -32,7 +32,7 @@ else
 
             <BitAccordion @key="key" Title="@KindTitle(kind)" Expanded="@(IsSearching || Store.IsGroupOpen(key, isFirst || Wide))" ExpandedChanged="open => Store.SetGroupOpen(key, open)"
                           ExpanderIconPlacement="BitPlacement.Start" NoBorder HeadingLevel="3" ExpanderIconName="@ExpanderIcon" ExpandedExpanderIconName="@BitIconName.ChevronDown"
-                          Classes="@(new() { Root = "group", Header = "group-header", Title = "group-title", Content = "group-content", Actions = "group-actions" })">
+                          Classes="@(new() { Root = "group", Header = "group-header", HeaderContent = "group-head-content", ExpanderIconWrapper = "group-chevron", Title = "group-title", Content = "group-content", Actions = "group-actions" })">
                 <Actions>
                     <span class="group-count">@N(boards.Count)</span>
                 </Actions>

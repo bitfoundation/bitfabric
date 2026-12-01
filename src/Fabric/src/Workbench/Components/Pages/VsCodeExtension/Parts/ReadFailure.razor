@@ -4,5 +4,5 @@
 <div class="failure" role="alert">
     <BitIcon IconName="@BitIconName.Warning" Size="BitSize.Small" Class="failure-icon" />
     <span class="failure-text">@(Message ?? T("Couldn't read the running Workbenches.", "Workbench های در حال اجرا خوانده نشدند."))</span>
-    <BitButton Size="BitSize.Small" Variant="BitVariant.Text" IconName="@BitIconName.Refresh" OnClick="OnRetry">@T("Try again", "دوباره")</BitButton>
+    <BitButton Variant="BitVariant.Text" Class="x-text" IconName="@BitIconName.Refresh" OnClick="OnRetry">@T("Try again", "دوباره")</BitButton>
 </div>

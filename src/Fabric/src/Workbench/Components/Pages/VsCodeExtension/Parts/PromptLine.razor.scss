@@ -1,31 +1,32 @@
-@import '../../../../../Client/Bit.Fabric.Client.Core/Styles/abstracts/_bit-css-variables.scss';
+@import 'extension-look';
+
+@include quiet-buttons;
 
 .empty {
     gap: 0.5rem;
     display: flex;
-    padding: 0.25rem 0;
     flex-direction: column;
 }
 
 .empty-text {
-    line-height: 1.45;
-    font-size: $bit-typography-fs-xs;
-    color: $bit-color-foreground-secondary;
+    line-height: 1.5;
+    font-size: $x-fs-body;
+    color: $x-muted;
 }
 
+// The prompt to copy, on a quiet surface rather than in an outline.
 .line {
     gap: 0.25rem;
     display: flex;
     align-items: center;
-    padding: 0.25rem 0.25rem 0.25rem 0.625rem;
-    border-radius: $bit-shape-radius-sm;
-    background-color: $bit-color-background-primary;
-    border: $bit-shape-border-width solid $bit-color-border-tertiary;
+    border-radius: $x-radius;
+    padding: 0.25rem 0.25rem 0.25rem 0.5rem;
+    background-color: $x-hover;
 }
 
 .line-text {
     flex: 1;
     min-width: 0;
-    quotes: none;
-    font-size: $bit-typography-fs-xs;
+    line-height: 1.5;
+    font-size: $x-fs-body;
 }

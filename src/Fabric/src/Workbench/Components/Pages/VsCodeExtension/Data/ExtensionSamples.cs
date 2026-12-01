@@ -5,10 +5,14 @@ public sealed record ExtensionText(string En, string Fa);
 
 /// <summary>
 /// One official AI coding extension: its Marketplace id, the vendor, whether it is installed in this VS Code, and the
-/// address its own desktop app opens a folder with, when the vendor documents one. The facts and where they were read are
-/// in bitfabric-internal's specs/vscode-extension.md.
+/// address its own desktop app opens a folder with, when the vendor documents one. Its icon is the one its Marketplace
+/// listing shows, kept in wwwroot/images/vscode-extension. The facts and where they were read are in bitfabric-internal's
+/// specs/vscode-extension.md.
 /// </summary>
-public sealed record AiTool(string Key, string Name, string Vendor, string ExtensionId, string Monogram, string BrandColor, bool IsInstalled, ExtensionText? Note = null, AiDesktopLink? Desktop = null);
+public sealed record AiTool(string Key, string Name, string Vendor, string ExtensionId, bool IsInstalled, ExtensionText? Note = null, AiDesktopLink? Desktop = null)
+{
+    public string IconUrl => $"images/vscode-extension/{Key}.png";
+}
 
 /// <summary>A desktop app's own address that opens this folder in it, like codex://new?path=….</summary>
 public sealed record AiDesktopLink(string AppName, string UrlFormat);
@@ -148,21 +152,18 @@ public static class ExtensionSamples
 
     public static string DesktopUrl(AiDesktopLink link) => string.Format(CultureInfo.InvariantCulture, link.UrlFormat, Uri.EscapeDataString(Folder));
 
-    /// <summary>
-    /// The official extensions, installed ones first on the sidebar. Their brand colors only stand in for each vendor's own
-    /// Marketplace icon, which the extension shows.
-    /// </summary>
+    /// <summary>The official extensions, installed ones first on the sidebar, each with its Marketplace icon.</summary>
     private static readonly AiTool[] Tools =
     [
-        new("claude", "Claude Code", "Anthropic", "anthropic.claude-code", "C", "#d97757", IsInstalled: true),
-        new("copilot", "GitHub Copilot", "GitHub", "GitHub.copilot-chat", "G", "#8957e5", IsInstalled: true),
-        new("codex", "Codex", "OpenAI", "openai.chatgpt", "O", "#10a37f", IsInstalled: false,
+        new("claude", "Claude Code", "Anthropic", "anthropic.claude-code", IsInstalled: true),
+        new("copilot", "GitHub Copilot", "GitHub", "GitHub.copilot-chat", IsInstalled: true),
+        new("codex", "Codex", "OpenAI", "openai.chatgpt", IsInstalled: false,
             Desktop: new("ChatGPT", "codex://new?path={0}")),
-        new("gemini", "Gemini Code Assist", "Google", "Google.geminicodeassist", "G", "#4285f4", IsInstalled: false),
-        new("kiro", "Kiro", "AWS", "kiro.kiro-for-vscode", "K", "#7b61ff", IsInstalled: false,
+        new("gemini", "Gemini Code Assist", "Google", "Google.geminicodeassist", IsInstalled: false),
+        new("kiro", "Kiro", "AWS", "kiro.kiro-for-vscode", IsInstalled: false,
             Note: new("after Amazon Q", "جانشین Amazon Q")),
-        new("cline", "Cline", "Cline", "saoudrizwan.claude-dev", "C", "#5a5a5a", IsInstalled: false),
-        new("mistral", "Mistral Vibe", "Mistral AI", "mistralai.mistral-vibe-code", "M", "#fa520f", IsInstalled: false)
+        new("cline", "Cline", "Cline", "saoudrizwan.claude-dev", IsInstalled: false),
+        new("mistral", "Mistral Vibe", "Mistral AI", "mistralai.mistral-vibe-code", IsInstalled: false)
     ];
 
     private static readonly ExtensionPrompt[] Prompts =

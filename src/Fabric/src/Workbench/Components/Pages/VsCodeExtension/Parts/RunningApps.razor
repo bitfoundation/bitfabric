@@ -12,11 +12,11 @@ else
         @foreach (var app in Apps)
         {
             <li class="app">
-                <BitLink Class="app-open" Href="@app.WebUrl" Target="_blank" NoUnderline Title="@T("Open the app", "باز کردن اپ")">
+                <BitLink Class="app-open" Href="@app.WebUrl" Target="_blank" NoUnderline Title="@OpenTitle(app)">
                     <BitIcon IconName="@BitIconName.Globe" Size="BitSize.Small" Class="app-icon" />
                     <span class="app-text">
                         <span class="app-name" dir="ltr">@app.Folder</span>
-                        <span class="app-facts app-latin-digits" dir="ltr">@app.Branch&ensp;@Host(app.WebUrl)</span>
+                        <span class="app-facts app-latin-digits" dir="ltr">@app.Branch</span>
                     </span>
                 </BitLink>
                 <span class="app-tools">

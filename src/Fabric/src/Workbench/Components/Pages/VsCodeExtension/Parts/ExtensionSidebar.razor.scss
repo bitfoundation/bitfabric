@@ -1,60 +1,66 @@
-@import '../../../../../Client/Bit.Fabric.Client.Core/Styles/abstracts/_bit-css-variables.scss';
+@import 'extension-look';
 
-// The webview fills the sidebar: VS Code's side bar is a shade off the editor, and its text is small.
+@include quiet-buttons;
+@include text-actions;
+@include primary-action;
+
+// The webview fills VS Code's side bar, on its color, in its 13px text.
 .sidebar {
     min-height: 100dvh;
     box-sizing: border-box;
     padding-bottom: 1.5rem;
-    font-size: $bit-typography-fs-sm;
+    font-size: $x-fs-body;
     color: $bit-color-foreground-primary;
     background-color: $bit-color-background-secondary;
 }
 
-.view-body {
-    gap: 0.75rem;
-    display: flex;
-    padding-top: 0.25rem;
-    flex-direction: column;
-}
-
-// VS Code's own title of the view: its name in capitals and its actions, 35px high.
+// VS Code's own title of the view: its name in small capitals and its actions, 35px high.
 .view-title {
     gap: 0.5rem;
     display: flex;
     min-height: 2.1875rem;
     align-items: center;
-    padding: 0 0.5rem 0 1.25rem;
+    padding-block: 0;
+    padding-inline: 1.25rem 0.5rem;
     justify-content: space-between;
 }
 
 .view-name {
-    letter-spacing: 0.04em;
+    letter-spacing: 0.02em;
     text-transform: uppercase;
-    font-size: $bit-typography-fs-2xs;
-    color: $bit-color-foreground-secondary;
+    font-size: $x-fs-meta;
+    color: $x-muted;
 }
 
 .view-actions {
+    gap: 0.125rem;
     display: flex;
 }
 
+.view-body {
+    gap: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+// The project: bit's mark, its name, its bit and its branch.
 .project {
     gap: 0.625rem;
     display: flex;
-    padding: 0 0.75rem;
     align-items: center;
+    padding: 0.25rem $x-gutter 0;
 }
 
 .mark {
-    width: 2rem;
-    height: 2rem;
+    width: 1.75rem;
+    height: 1.75rem;
     display: grid;
     flex-shrink: 0;
     place-items: center;
-    color: $bit-color-primary-text;
-    font-size: $bit-typography-fs-md;
-    border-radius: $bit-shape-radius-md;
-    background-color: $bit-color-primary;
+    color: $bit-color-info-text;
+    font-size: $x-fs-body;
+    border-radius: $x-radius;
+    background-color: $x-accent;
     font-weight: $bit-typography-fw-bold;
 }
 
@@ -67,9 +73,10 @@
 .project-name {
     margin: 0;
     overflow: hidden;
+    line-height: 1.4;
     white-space: nowrap;
     text-overflow: ellipsis;
-    font-size: $bit-typography-fs-md;
+    font-size: $x-fs-body;
     font-weight: $bit-typography-fw-semibold;
 }
 
@@ -77,12 +84,13 @@
     gap: 0.75rem;
     display: flex;
     flex-wrap: wrap;
-    font-size: $bit-typography-fs-2xs;
-    color: $bit-color-foreground-secondary;
+    line-height: 1.4;
+    font-size: $x-fs-meta;
+    color: $x-muted;
 }
 
 .branch {
-    --bit-Icon-color: #{$bit-color-foreground-secondary};
+    --bit-Icon-color: #{$x-muted};
     gap: 0.25rem;
     display: inline-flex;
     align-items: center;
@@ -93,7 +101,7 @@
 }
 
 .tab-settings {
-    padding: 0.75rem;
+    padding: 0.75rem $x-gutter;
 }
 
 .panes {
@@ -102,21 +110,22 @@
 
 .star {
     display: flex;
+    padding-bottom: 1rem;
     flex-direction: column;
 }
 
-// The placeholders rest on the cards' color, as the side bar's own is the shimmer's default.
+// The placeholders rest on a quiet fill, as the side bar's own color is the shimmer's default.
 .skeleton {
-    --bit-Shimmer-background: #{$bit-color-background-primary};
-    --bit-Shimmer-color: #{$bit-color-background-tertiary};
+    --bit-Shimmer-background: #{$x-hover};
+    --bit-Shimmer-color: #{$x-press};
     gap: 0.75rem;
     display: flex;
-    padding: 0 0.75rem;
+    padding: 0 $x-gutter;
     flex-direction: column;
 }
 
 .state {
-    padding: 1.5rem 0.75rem;
+    padding: 1.5rem $x-gutter;
 }
 
 .state-actions {

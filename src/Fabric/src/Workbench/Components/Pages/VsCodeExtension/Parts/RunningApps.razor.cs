@@ -18,5 +18,6 @@ public partial class RunningApps
         (app.MailUrl, BitIconName.Mail, T("Emails", "ایمیل‌ها"))
     ];
 
-    private static string Host(string url) => new Uri(url).Authority;
+    /// <summary>Where the row opens the app, which its tooltip says, as the row itself has room only for the branch.</summary>
+    private string OpenTitle(ExtensionRunningApp app) => T($"Open the app at {new Uri(app.WebUrl).Authority}", $"باز کردن اپ در {new Uri(app.WebUrl).Authority}");
 }

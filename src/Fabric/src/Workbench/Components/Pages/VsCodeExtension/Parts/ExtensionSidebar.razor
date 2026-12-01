@@ -5,8 +5,8 @@
     <header class="view-title">
         <span class="view-name">bit</span>
         <span class="view-actions">
-            <BitButton IconOnly Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Refresh" Title="@T("Refresh", "تازه کردن")" AriaLabel="@T("Refresh", "تازه کردن")" OnClick="OnRetry" />
-            <BitButton IconOnly Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Settings" Title="@T("Settings", "تنظیمات")" AriaLabel="@T("Settings", "تنظیمات")" OnClick="OpenSettings" />
+            <BitButton IconOnly Variant="BitVariant.Text" Class="x-quiet" IconName="@BitIconName.Refresh" Title="@T("Refresh", "تازه کردن")" AriaLabel="@T("Refresh", "تازه کردن")" OnClick="OnRetry" />
+            <BitButton IconOnly Variant="BitVariant.Text" Class="x-quiet" IconName="@BitIconName.Settings" Title="@T("Settings", "تنظیمات")" AriaLabel="@T("Settings", "تنظیمات")" OnClick="OpenSettings" />
         </span>
     </header>
 
@@ -25,7 +25,7 @@
             <div class="state" role="alert">
                 <BitEmptyState IconName="@BitIconName.Warning" HeadingLevel="1" Title="@T("Couldn't read this project", "این پروژه خوانده نشد")"
                                Description="@T("bit.json couldn't be read. Check that it is valid JSON, then try again.", "bit.json خوانده نشد. ببینید JSON معتبری است و دوباره امتحان کنید.")">
-                    <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" IconName="@BitIconName.Refresh" OnClick="OnRetry">@T("Try again", "دوباره")</BitButton>
+                    <BitButton Color="BitColor.Info" Class="x-primary" IconName="@BitIconName.Refresh" OnClick="OnRetry">@T("Try again", "دوباره")</BitButton>
                 </BitEmptyState>
             </div>
         }
@@ -35,8 +35,8 @@
                 <BitEmptyState IconName="@BitIconName.FabricFolder" HeadingLevel="1" Title="@T("Open a bit project", "یک پروژه‌ی bit را باز کنید")"
                                Description="@T("This view fills in when the folder open in VS Code is a project made with bit Boilerplate.", "این بخش وقتی پر می‌شود که پوشه‌ی باز در VS Code پروژه‌ای ساخته‌شده با bit Boilerplate باشد.")">
                     <div class="state-actions">
-                        <BitButton Size="BitSize.Small" Href="https://bitfabric.co/new" Target="_blank" IconName="@BitIconName.Add">@T("Make a new project", "ساختن پروژه‌ی تازه")</BitButton>
-                        <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" Href="https://bitfabric.co/setup" Target="_blank">@T("Set up an existing one", "راه انداختن پروژه‌ای که هست")</BitButton>
+                        <BitButton Color="BitColor.Info" Class="x-primary" Href="https://bitfabric.co/new" Target="_blank" IconName="@BitIconName.Add">@T("Make a new project", "ساختن پروژه‌ی تازه")</BitButton>
+                        <BitButton Variant="BitVariant.Text" Class="x-text" Href="https://bitfabric.co/setup" Target="_blank">@T("Set up an existing one", "راه انداختن پروژه‌ای که هست")</BitButton>
                     </div>
                 </BitEmptyState>
             </div>

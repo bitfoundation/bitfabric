@@ -1,43 +1,33 @@
-@import '../../../../../Client/Bit.Fabric.Client.Core/Styles/abstracts/_bit-css-variables.scss';
 @import 'extension-card';
 
 @include extension-card;
 
 .tools {
-    margin: 0;
+    margin: 0.25rem (-0.5rem) 0;
     padding: 0;
     display: flex;
     list-style: none;
     flex-direction: column;
 }
 
-// One extension: its vendor's mark, its name and vendor, then Install or Installed; its desktop link on a line of its own.
+// One extension: its Marketplace icon, its name and vendor, then Install or Installed.
 .tool {
-    gap: 0.125rem 0.625rem;
-    display: grid;
-    padding: 0.375rem 0;
+    @include hover-row;
+    gap: 0.625rem;
+    display: flex;
     align-items: center;
-    grid-template-columns: auto 1fr auto;
-
-    & + & {
-        border-top: $bit-shape-border-width solid $bit-color-border-tertiary;
-    }
+    padding: 0.375rem 0.5rem;
 }
 
-.tool-mark {
+// Every icon the same size and shape, as VS Code's extension list shows them.
+::deep .tool-icon {
     width: 1.75rem;
     height: 1.75rem;
-    display: grid;
-    place-items: center;
-    color: $bit-color-neutrals-white;
-    font-size: $bit-typography-fs-sm;
-    border-radius: $bit-shape-radius-sm;
-    background-color: var(--data-color);
-    font-weight: $bit-typography-fw-bold;
+    flex-shrink: 0;
 }
 
 .tool-text {
-    gap: 0.0625rem;
+    flex: 1;
     min-width: 0;
     display: flex;
     flex-direction: column;
@@ -45,30 +35,42 @@
 
 .tool-name {
     overflow: hidden;
+    line-height: 1.4;
     white-space: nowrap;
     text-overflow: ellipsis;
-    font-size: $bit-typography-fs-sm;
-    font-weight: $bit-typography-fw-medium;
+    font-size: $x-fs-body;
+    font-weight: $bit-typography-fw-semibold;
 }
 
 .tool-vendor {
     overflow: hidden;
+    line-height: 1.4;
     white-space: nowrap;
     text-overflow: ellipsis;
-    font-size: $bit-typography-fs-2xs;
-    color: $bit-color-foreground-secondary;
+    font-size: $x-fs-meta;
+    color: $x-muted;
 }
 
 ::deep .tool-desktop {
+    --bit-Link-color: #{$x-accent-text};
+    --bit-Link-hover-color: #{$x-accent-text};
+    align-self: flex-start;
+    line-height: 1.4;
+    font-size: $x-fs-meta;
+}
+
+.installed {
+    --bit-Icon-color: #{$x-muted};
     gap: 0.25rem;
-    display: inline-flex;
+    display: flex;
+    flex-shrink: 0;
     align-items: center;
-    grid-column: 2 / -1;
-    justify-self: start;
-    font-size: $bit-typography-fs-xs;
+    white-space: nowrap;
+    font-size: $x-fs-meta;
+    color: $x-muted;
 }
 
 ::deep .tools-more {
     align-self: flex-start;
-    margin-inline-start: -0.5rem;
+    margin-inline-start: -0.375rem;
 }
