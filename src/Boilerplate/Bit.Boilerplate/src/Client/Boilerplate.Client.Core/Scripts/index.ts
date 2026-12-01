@@ -3,7 +3,6 @@
 import './bswup';
 import './theme';
 import './events';
-import './reconnect';
 import { App } from './App';
 import { WebInteropApp } from './WebInteropApp';
 //#if (ads == true)

@@ -56,7 +56,7 @@ window.landing = {
 };
 
 // [mirror] the reconnect card's script - keep in sync with:
-// - src/Client/Boilerplate.Client.Core/Scripts/reconnect.ts
+// - src/Workbench/Scripts/reconnect.ts
 // What CSS can't do for LandingReconnect.razor, the reconnect state of a Blazor Server circuit: Blazor sets the state's
 // class on it, and this answers the components-reconnect-state-changed events Blazor raises there with the attempt number
 // in the page's own digits, the buttons, and another try once the tab is in sight again. It listens on the document, so a

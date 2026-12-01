@@ -1,8 +1,8 @@
 import { highlight, isSweepingNow, parseColor, reveal, runChecks } from './checks';
 import { anchorInView, connectFrames, inspectAgain, prepareFrame, setComponentNames, setMode, showPins } from './frames';
 import { forceStates } from './states';
-// The reconnect state's buttons and attempt number, shared with Server.Web's app.js (See AppReconnectIndicator.razor).
-import '../../Client/Boilerplate.Client.Core/Scripts/reconnect';
+// The reconnect state's buttons and attempt number (See Components/Layout/ReconnectIndicator.razor).
+import './reconnect';
 
 /** The window, typed loosely to reach Blazor and the workbench interop object. */
 const host = window as any;

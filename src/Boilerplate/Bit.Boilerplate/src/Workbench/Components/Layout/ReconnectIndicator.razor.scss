@@ -1,9 +1,9 @@
-@import '../../Styles/abstracts/_media-queries.scss';
-@import '../../Styles/abstracts/_bit-css-variables.scss';
+@import '../../../Client/Boilerplate.Client.Core/Styles/abstracts/_media-queries.scss';
+@import '../../../Client/Boilerplate.Client.Core/Styles/abstracts/_bit-css-variables.scss';
 
 // A card at the bottom-start corner, over nothing else: the page under it keeps scrolling and its text stays
 // selectable while the circuit is down. Blazor sets one of the components-reconnect-* classes while it is.
-.app-reconnect {
+.wb-reconnect {
     position: fixed;
     z-index: $bit-zindex-snackbar;
     bottom: calc(1rem + #{$bit-env-inset-bottom});
@@ -14,12 +14,11 @@
     box-sizing: border-box;
     max-width: min(26rem, calc(100vw - 2rem - #{$bit-env-inset-left} - #{$bit-env-inset-right}));
     padding: 0.625rem 0.75rem;
-    color: $bit-color-foreground-primary;
     background-color: $bit-color-background-primary;
     border: 1px solid $bit-color-border-tertiary;
     border-radius: $bit-shape-radius-popup;
     box-shadow: $bit-box-shadow-callout;
-    animation: app-reconnect-in $bit-motion-duration-long $bit-motion-easing-decelerate;
+    animation: wb-reconnect-in $bit-motion-duration-long $bit-motion-easing-decelerate;
 
     &.components-reconnect-show,
     &.components-reconnect-failed,
@@ -50,9 +49,9 @@
     }
 }
 
-// On a phone the app's bottom bar (NavBar, 3.5rem high, and ChromeShell's in the Workbench) runs along the bottom: the
+// On a phone the app's bottom bar, which ChromeShell shows in a preview and is 3.5rem high, runs along the bottom: the
 // card sits just above it, never over it.
-:root:has(.app-bottom-bar) .app-reconnect {
+:root:has(.app-bottom-bar) .wb-reconnect {
     @include lt-md {
         bottom: calc(3.5rem + 0.5rem + #{$bit-env-inset-bottom});
     }
@@ -73,7 +72,7 @@
     min-width: 0;
 }
 
-@keyframes app-reconnect-in {
+@keyframes wb-reconnect-in {
     from {
         opacity: 0;
         transform: translateY(0.5rem);

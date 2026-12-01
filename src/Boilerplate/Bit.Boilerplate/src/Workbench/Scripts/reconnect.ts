@@ -1,10 +1,9 @@
 // [mirror] the reconnect card's script - keep in sync with:
 // - src/LandingPage/Boilerplate.LandingPage.Client/wwwroot/scripts/landing.js
-// What CSS can't do for AppReconnectIndicator.razor, the reconnect state of a Blazor Server circuit: Blazor sets the
-// state's class on it, and this answers the components-reconnect-state-changed events Blazor raises there with the
-// attempt number in the page's own digits, the buttons, and another try once the tab is in sight again.
-// Server.Web loads it with app.js and the Workbench with workbench.js. It listens on the document rather than on the
-// indicator, which a static page doesn't have and an enhanced navigation from it to an interactive page brings in.
+// What CSS can't do for Components/Layout/ReconnectIndicator.razor, the reconnect state of the Workbench's Blazor Server
+// circuit: Blazor sets the state's class on it, and this answers the components-reconnect-state-changed events Blazor
+// raises there with the attempt number in the page's own digits, the buttons, and another try once the tab is in sight
+// again. Scripts/index.ts bundles it into workbench.js. It listens on the document, as landing.js does.
 // https://learn.microsoft.com/aspnet/core/blazor/fundamentals/signalr#reflect-the-server-side-connection-state-in-the-ui
 
 type ReconnectState = 'show' | 'hide' | 'retrying' | 'failed' | 'rejected' | 'paused' | 'resume-failed';
@@ -27,7 +26,7 @@ const blazor = () => (window as any).Blazor;
 function indicatorOf(target: EventTarget | null) {
     const indicator = target instanceof Element ? target.closest<HTMLElement>('#components-reconnect-modal') : null;
 
-    return indicator?.classList.contains('app-reconnect') ? indicator : null;
+    return indicator?.classList.contains('wb-reconnect') ? indicator : null;
 }
 
 function showAttempt(indicator: HTMLElement, currentAttempt?: number) {
