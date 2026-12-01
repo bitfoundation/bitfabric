@@ -81,15 +81,50 @@ public static partial class Cloudflared
     }
 
     /// <summary>
-    /// A quick tunnel to the origin. An https origin on this machine is reached without checking its certificate, which is
-    /// a development certificate cloudflared doesn't trust on Windows, and the connection never leaves the machine.
+    /// A quick tunnel to the origin, open to anyone with its link, or only to the email addresses (or <c>*@domain</c>s) in
+    /// <paramref name="allowedMail"/>, which Cloudflare asks for and checks with a code, with no account of the user's.
     /// </summary>
-    public static ProcessSpec QuickTunnel(CliEnvironment environment, Uri origin) => new()
+    public static ProcessSpec QuickTunnel(CliEnvironment environment, Uri origin, IReadOnlyList<string>? allowedMail = null) => new()
     {
         FileName = ExecutablePath(environment),
         EndsWithBit = true,
-        Arguments = ["tunnel", "--config", ConfigPath(environment), "--no-autoupdate", "--url", origin.GetLeftPart(UriPartial.Authority), .. (origin.Scheme == Uri.UriSchemeHttps && origin.IsLoopback ? new[] { "--no-tls-verify" } : [])]
+        Arguments = ["tunnel", .. Common(environment, origin), .. (allowedMail ?? []).SelectMany(mail => new[] { "--allowed-mail", mail })]
     };
+
+    /// <summary>
+    /// A tunnel of the user's own, named after the hostname, on their Cloudflare domain: cloudflared creates it the first
+    /// time, adds the hostname's DNS record and runs it, with the account key <c>tunnel login</c> saved.
+    /// </summary>
+    public static ProcessSpec NamedTunnel(CliEnvironment environment, Uri origin, string hostname) => new()
+    {
+        FileName = ExecutablePath(environment),
+        EndsWithBit = true,
+        Arguments = ["tunnel", .. Common(environment, origin), "--origincert", AccountKeyPath(environment), "--name", TunnelName(hostname), "--hostname", hostname]
+    };
+
+    /// <summary>cloudflared's own sign-in: it opens Cloudflare in the browser, where the user picks a domain, and saves the account key.</summary>
+    public static ProcessSpec Login(CliEnvironment environment) => new()
+    {
+        FileName = ExecutablePath(environment),
+        EndsWithBit = true,
+        Arguments = ["tunnel", "login"],
+        Timeout = TimeSpan.FromMinutes(15)
+    };
+
+    /// <summary>Where <c>tunnel login</c> saves the account key, which only cloudflared reads.</summary>
+    public static string AccountKeyPath(CliEnvironment environment) => environment.GetVariable("TUNNEL_ORIGIN_CERT") is { Length: > 0 } path
+        ? path
+        : Path.Combine(environment.HomeDirectory, ".cloudflared", "cert.pem");
+
+    public static string TunnelName(string hostname) => "bit-share-" + hostname.Replace('.', '-');
+
+    // An https origin on this machine is reached without checking its certificate, which is a development certificate
+    // cloudflared doesn't trust on Windows, and the connection never leaves the machine
+    private static string[] Common(CliEnvironment environment, Uri origin) =>
+        ["--config", ConfigPath(environment), "--no-autoupdate", "--url", origin.GetLeftPart(UriPartial.Authority), .. (origin.Scheme == Uri.UriSchemeHttps && origin.IsLoopback ? new[] { "--no-tls-verify" } : [])];
+
+    /// <summary>Whether the line says the hostname's DNS record couldn't be added, most likely as the name has a record of its own.</summary>
+    public static bool IsRouteRefused(string line) => line.Contains("failed to provision routing", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>The link a line of cloudflared's output announces. Its words are joined by hyphens, which tells it from api.trycloudflare.com in an error.</summary>
     public static string? LinkIn(string line) => LinkRegex().Match(line) is { Success: true } match ? match.Value : null;

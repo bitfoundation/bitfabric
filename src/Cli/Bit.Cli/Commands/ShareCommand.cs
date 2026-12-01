@@ -2,6 +2,7 @@
 using System.Globalization;
 using System.Net.Sockets;
 using System.Runtime.InteropServices;
+using System.Text.RegularExpressions;
 using Bit.Cli.Infrastructure;
 using Bit.Cli.Tools;
 using Spectre.Console;
@@ -11,9 +12,9 @@ namespace Bit.Cli.Commands;
 /// <summary>
 /// bit share: a public https link to an address on this device, such as the app, the Workbench or the landing page, for a
 /// phone, a tablet or a teammate. The name and the help say what it does rather than what carries it, which today is a
-/// cloudflared quick tunnel (TryCloudflare).
+/// cloudflared quick tunnel (TryCloudflare), or a tunnel of the user's own on their Cloudflare domain for a fixed name.
 /// </summary>
-public static class ShareCommand
+public static partial class ShareCommand
 {
     private static readonly TimeSpan LinkWait = TimeSpan.FromMinutes(1);
 
@@ -21,20 +22,41 @@ public static class ShareCommand
     {
         var addressArgument = new Argument<string>("port-or-address") { Description = "A port on this device, such as 5000 or 5000/boards, or an address on it, such as https://localhost:5001/boards. A path is kept in the link." };
 
+        var hostnameOption = new Option<string?>("--hostname") { Description = "A name on your own domain in Cloudflare, such as dev.example.com, for a link that stays the same, which Sign in with Apple needs. It needs a Cloudflare account: the first time, Cloudflare's sign-in opens in the browser, where you pick the domain, and the key it gives stays with cloudflared in ~/.cloudflared. The name mustn't have a DNS record of its own yet.", HelpName = "name" };
+
+        var allowedMailOption = new Option<string[]>("--allowed-mail") { Description = "Open the link only to these email addresses, or to every address of a domain written as *@example.com, each after a code Cloudflare emails them. Repeat it, or separate them with commas. It needs no account, and doesn't go with --hostname: a link on your own domain is limited with Cloudflare Access, in your Cloudflare account.", HelpName = "email" };
+
         var command = new Command("share", "Give a port or address on this device a public https link that opens on any other device, such as a phone or a teammate's computer, and keep it open until Ctrl+C. Anyone who has the link can open it.")
         {
-            addressArgument
+            addressArgument,
+            hostnameOption,
+            allowedMailOption
         };
 
-        command.SetAction((parseResult, cancellationToken) => RunAsync(services(), parseResult.GetValue(addressArgument)!, cancellationToken));
+        command.SetAction((parseResult, cancellationToken) => RunAsync(services(), new ShareRequest(parseResult.GetValue(addressArgument)!, parseResult.GetValue(hostnameOption), parseResult.GetValue(allowedMailOption)), cancellationToken));
 
         return command;
     }
 
-    internal static async Task<int> RunAsync(CliServices cli, string address, CancellationToken cancellationToken)
+    internal sealed record ShareRequest(string Address, string? Hostname = null, IReadOnlyList<string>? AllowedMail = null);
+
+    internal static async Task<int> RunAsync(CliServices cli, ShareRequest request, CancellationToken cancellationToken)
     {
-        if (Target(address) is not { } target)
-            return cli.UsageError("address-invalid", $"'{address}' is neither a port nor an http or https address. Pass the port the app listens on, such as 5000, or its address, such as https://localhost:5001.");
+        if (Target(request.Address) is not { } target)
+            return cli.UsageError("address-invalid", $"'{request.Address}' is neither a port nor an http or https address. Pass the port the app listens on, such as 5000, or its address, such as https://localhost:5001.");
+
+        var hostname = request.Hostname?.Trim().TrimEnd('.').ToLowerInvariant();
+
+        if (hostname is not null && HostnameRegex().IsMatch(hostname) is false)
+            return cli.UsageError("hostname-invalid", $"'{request.Hostname}' isn't a name on a domain, such as dev.example.com.");
+
+        var allowedMail = (request.AllowedMail ?? []).SelectMany(m => m.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)).ToList();
+
+        if (allowedMail.FirstOrDefault(m => AllowedMailRegex().IsMatch(m) is false) is { } wrong)
+            return cli.UsageError("allowed-mail-invalid", $"'{wrong}' is neither an email address nor a domain's addresses written as *@example.com.");
+
+        if (hostname is not null && allowedMail.Count > 0)
+            return cli.UsageError("allowed-mail-with-hostname", "--allowed-mail limits a link whose name bit share makes up. A link on your own domain is limited with Cloudflare Access, in your Cloudflare account, which bit share doesn't set up: leave out --hostname, or add an Access application for the name in Cloudflare.");
 
         var steps = new StepRunner(cli);
 
@@ -54,15 +76,32 @@ public static class ShareCommand
                 return CliApp.ExitFailed;
         }
 
+        if (hostname is not null && File.Exists(Cloudflared.AccountKeyPath(cli.Environment)) is false)
+        {
+            var signedIn = await steps.RunAsync("share-sign-in", "Signing in to Cloudflare in your browser", async (_, token) =>
+            {
+                cli.Console.Dim($"    Pick the domain {hostname} is on. cloudflared keeps the key Cloudflare gives it in {Cloudflared.AccountKeyPath(cli.Environment)}.");
+                var login = await cli.Runner.RunAsync(Cloudflared.Login(cli.Environment) with { OnOutputLine = line => ShowLoginLine(cli, line) }, token);
+
+                return File.Exists(Cloudflared.AccountKeyPath(cli.Environment))
+                    ? StepResult.Succeeded("Signed in to Cloudflare")
+                    : StepResult.Failed("Didn't sign in to Cloudflare", login.TimedOut ? "no sign-in in 15 minutes" : $"cloudflared exited with {login.ExitCode}", hint: "Run bit share again and finish the sign-in in the browser it opens.");
+            }, cancellationToken, needsTerminal: true);
+
+            if (signedIn.Status is StepStatus.Failed)
+                return CliApp.ExitFailed;
+        }
+
         if (await AnswersAsync(target, cancellationToken) is false)
         {
             cli.Console.StepWarning($"Nothing answers at {Authority(target)} yet, so the link shows an error page until something does.");
         }
 
-        var tunnel = Cloudflared.QuickTunnel(cli.Environment, target);
+        var tunnel = hostname is null ? Cloudflared.QuickTunnel(cli.Environment, target, allowedMail) : Cloudflared.NamedTunnel(cli.Environment, target, hostname);
         var announced = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var refused = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var gate = new object();
-        string? link = null;
+        var link = hostname is null ? null : $"https://{hostname}";
         string? lastError = null;
         var connected = false;
 
@@ -73,6 +112,11 @@ public static class ShareCommand
                 link ??= Cloudflared.LinkIn(line);
                 connected |= Cloudflared.IsConnected(line);
                 lastError = Cloudflared.ErrorIn(line) ?? lastError;
+
+                if (Cloudflared.IsRouteRefused(line))
+                {
+                    refused.TrySetResult();
+                }
 
                 if (link is not null && connected)
                 {
@@ -97,7 +141,7 @@ public static class ShareCommand
             var ready = await steps.RunAsync("share-link", $"Getting a link to {Authority(target)}", async (_, token) =>
             {
                 using var waited = CancellationTokenSource.CreateLinkedTokenSource(token);
-                var first = await Task.WhenAny(announced.Task, running, Task.Delay(LinkWait, waited.Token));
+                var first = await Task.WhenAny(announced.Task, refused.Task, running, Task.Delay(LinkWait, waited.Token));
                 await waited.CancelAsync();
                 token.ThrowIfCancellationRequested();
 
@@ -109,6 +153,9 @@ public static class ShareCommand
 
                 lock (gate)
                 {
+                    if (first == refused.Task)
+                        return StepResult.Failed($"Couldn't point {hostname} at the link", "its DNS record wasn't added", hint: $"It has to be a name on the domain you picked at Cloudflare's sign-in, without a DNS record of its own: pick another name, or delete that record in Cloudflare. cloudflared said: {lastError}") with { Attempt = tunnel.Attempt };
+
                     var why = first == running ? $"cloudflared exited with {running.Result.ExitCode}" : $"none came in {LinkWait.TotalSeconds:0} seconds";
                     var said = lastError is null ? "" : $"cloudflared said: {lastError}. ";
                     return StepResult.Failed("Couldn't get a link", why, hint: $"{said}Check that this device is online, then run bit share again.") with { Attempt = tunnel.Attempt };
@@ -124,7 +171,22 @@ public static class ShareCommand
             // The link is written as it is, never wrapped, so it can be copied, and read by an agent, in one piece
             cli.Console.Out.WriteLine();
             cli.Console.UnwrappedLine($"  Link  {shared}");
-            cli.Console.Out.MarkupLine($"  [grey]It opens {Markup.Escape(local)} on any device, for anyone who has it, while this runs. Ctrl+C stops it, and the next bit share gets another link.[/]");
+            cli.Console.Out.WriteLine();
+
+            if (TerminalQrCode.CanDraw(cli))
+            {
+                foreach (var line in TerminalQrCode.Markup(shared))
+                {
+                    cli.Console.Out.MarkupLine("  " + line);
+                }
+
+                cli.Console.Out.MarkupLine("  [grey]Point a phone's camera at it to open the link there.[/]");
+                cli.Console.Out.WriteLine();
+            }
+
+            var who = allowedMail.Count > 0 ? $"for {string.Join(", ", allowedMail)}, each after a code Cloudflare emails them," : "for anyone who has it,";
+            var next = hostname is null ? "the next bit share gets another link" : $"bit share with --hostname {hostname} brings the same link back";
+            cli.Console.Out.MarkupLine($"  [grey]It opens {Markup.Escape(local)} on any device, {Markup.Escape(who)} while this runs. Ctrl+C stops it, and {Markup.Escape(next)}.[/]");
             cli.Console.Out.WriteLine();
             cli.Console.Title.Settle($"Sharing {local}");
 
@@ -173,6 +235,15 @@ public static class ShareCommand
         return Uri.TryCreate(text, UriKind.Absolute, out var uri) && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps) && uri.Host.Length > 0 ? uri : null;
     }
 
+    // cloudflared's sign-in prints the address to open, for a browser it couldn't open itself, and where it saved the key
+    private static void ShowLoginLine(CliServices cli, string line)
+    {
+        if (string.IsNullOrWhiteSpace(line) is false)
+        {
+            cli.Console.UnwrappedLine("    " + line.Trim());
+        }
+    }
+
     private static string Authority(Uri target) => target.GetLeftPart(UriPartial.Authority);
 
     private static string PathOf(Uri target) => target.PathAndQuery is "/" && target.Fragment.Length == 0 ? "" : target.PathAndQuery + target.Fragment;
@@ -207,4 +278,10 @@ public static class ShareCommand
         {
         }
     }
+
+    [GeneratedRegex(@"^(?=.{4,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]([a-z0-9-]{0,61}[a-z0-9])?$")]
+    private static partial Regex HostnameRegex();
+
+    [GeneratedRegex(@"^(\*|[^@\s,*]+)@[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?(\.[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?)+$")]
+    private static partial Regex AllowedMailRegex();
 }

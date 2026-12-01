@@ -161,9 +161,13 @@ Gives an address on this machine a public https link that opens on any other dev
 ```bash
 bit share 5000
 bit share https://localhost:5001/boards
+bit share 5000 --allowed-mail alice@example.com
+bit share 5030 --hostname dev.example.com
 ```
 
-- It takes a port, which stands for `http://localhost:<port>`, or an address, and keeps a path in the link. It prints the link once it opens, and keeps it open until you press Ctrl+C or close the terminal. The next `bit share` gets another link.
+- It takes a port, which stands for `http://localhost:<port>`, or an address, and keeps a path in the link. It prints the link once it opens, with a QR code of it in a terminal for a phone's camera, and keeps it open until you press Ctrl+C or close the terminal. The next `bit share` gets another link.
+- `--allowed-mail` opens the link only to those email addresses, or to a whole domain's as `*@example.com`, each after a code Cloudflare emails them. Repeat it, or separate them with commas. It needs no account.
+- `--hostname` puts the link on a name of your own domain in Cloudflare, which stays the same from one run to the next, as Sign in with Apple needs. It needs a Cloudflare account: the first time, cloudflared's own sign-in opens Cloudflare in your browser, where you pick the domain, and cloudflared keeps the key it gets in `~/.cloudflared`. bit then runs a tunnel of yours named `bit-share-<name>`, which cloudflared creates with the name's DNS record the first time and reuses after. A name that already has a DNS record is refused rather than replaced. It doesn't go with `--allowed-mail`: a link on your own domain is limited with Cloudflare Access, in your Cloudflare account.
 - Anyone who has the link can open it while it's open, so give it only to the people it's for. It works while this machine is on and something answers at the address.
 - Today the link is a Cloudflare quick tunnel ([TryCloudflare](https://try.cloudflare.com)), which needs no account and is meant for trying things out, under Cloudflare's terms and with no uptime guarantee. bit downloads its own `cloudflared` the first time, checked against the SHA-256 of its release, and runs it with settings of its own rather than the ones in `~/.cloudflared`. It ends with bit, even when bit is stopped by its process id.
 - An https address on this machine is reached without checking its certificate: a development certificate, which `cloudflared` can't check on Windows, and the connection never leaves the machine.

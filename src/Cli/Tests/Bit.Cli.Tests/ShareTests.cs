@@ -37,7 +37,7 @@ public class ShareTests
         });
 
         using var ctrlC = CancellationTokenSource.CreateLinkedTokenSource(TestContext.CancellationToken);
-        var share = ShareCommand.RunAsync(host.Services, "5000/boards/payments", ctrlC.Token);
+        var share = ShareCommand.RunAsync(host.Services, new ShareCommand.ShareRequest("5000/boards/payments"), ctrlC.Token);
 
         await UntilAsync(() => host.Out.Output.Contains(Link, StringComparison.Ordinal));
         Assert.IsFalse(share.IsCompleted, "bit share keeps the link open until it's stopped.");
@@ -48,6 +48,7 @@ public class ShareTests
         Assert.IsTrue(stopped, "Ctrl+C stops cloudflared too.");
         StringAssert.Contains(host.Out.Output, $"  Link  {Link}/boards/payments{Environment.NewLine}");
         StringAssert.Contains(host.FlatOutput, "It opens http://localhost:5000/boards/payments on any device, for anyone who has it, while this runs.");
+        Assert.IsFalse(host.Output.Contains('▀'), "Output that isn't a terminal gets no QR code.");
 
         var tunnel = host.Runner.Calls.Single();
         Assert.AreEqual(Cloudflared.ExecutablePath(host.Environment), tunnel.FileName);
@@ -154,16 +155,157 @@ public class ShareTests
         Assert.IsNull(Cloudflared.LinkIn("2026-12-01T07:32:00Z INF Requesting new quick Tunnel on trycloudflare.com..."));
     }
 
-    // The help says what bit share does, not what carries the link today, which may change
+    // The help says what bit share does, not what carries the link today, which may change. Only the options that need
+    // the user's own Cloudflare account name it
     [TestMethod]
     public void TheShareCommand_Should_NotNameWhatCarriesTheLink()
     {
         var root = CliApp.BuildRootCommand(() => throw new InvalidOperationException());
         var share = root.Subcommands.Single(c => c.Name is "share");
 
-        foreach (var text in new[] { share.Description }.Concat(share.Arguments.Select(a => a.Description)).Concat(share.Options.Select(o => o.Description)))
+        foreach (var text in new[] { share.Description }.Concat(share.Arguments.Select(a => a.Description)))
         {
             Assert.IsFalse(text?.Contains("cloudflare", StringComparison.OrdinalIgnoreCase) is true || text?.Contains("tunnel", StringComparison.OrdinalIgnoreCase) is true, text);
+        }
+    }
+
+    [TestMethod]
+    public async Task AHostname_Should_GetTheUsersOwnTunnelUnderThatName()
+    {
+        using var host = new TestHost();
+        GiveCloudflared(host);
+        GiveAccountKey(host);
+        host.Runner.OnAsync("cloudflared", "tunnel --config", async (spec, token) =>
+        {
+            spec.OnOutputLine?.Invoke("2026-12-01T09:00:00Z INF Created tunnel bit-share-dev-example-com with id 6ff42ae2-765d-4adf-8112-31c55c1551ef");
+            spec.OnOutputLine?.Invoke("2026-12-01T09:00:01Z INF Added CNAME dev.example.com which will route to this tunnel");
+            spec.OnOutputLine?.Invoke("2026-12-01T09:00:02Z INF Registered tunnel connection connIndex=0 location=ams15 protocol=quic");
+            await Task.Delay(Timeout.Infinite, token);
+            return new ProcessResult { ExitCode = 0 };
+        });
+
+        using var ctrlC = CancellationTokenSource.CreateLinkedTokenSource(TestContext.CancellationToken);
+        var share = ShareCommand.RunAsync(host.Services, new ShareCommand.ShareRequest("5030", Hostname: "Dev.Example.com"), ctrlC.Token);
+
+        await UntilAsync(() => host.Out.Output.Contains("Link  https://dev.example.com", StringComparison.Ordinal));
+        await ctrlC.CancelAsync();
+
+        Assert.AreEqual(CliApp.ExitOk, await share, host.Output);
+        CollectionAssert.AreEqual(new[] { "tunnel", "--config", Cloudflared.ConfigPath(host.Environment), "--no-autoupdate", "--url", "http://localhost:5030", "--origincert", Cloudflared.AccountKeyPath(host.Environment), "--name", "bit-share-dev-example-com", "--hostname", "dev.example.com" }, host.Runner.Calls.Single().Arguments.ToArray());
+        StringAssert.Contains(host.FlatOutput, "bit share with --hostname dev.example.com brings the same link back");
+    }
+
+    [TestMethod]
+    public async Task AHostname_Should_SignInThroughCloudflaredsOwnBrowserLoginTheFirstTime()
+    {
+        using var host = new TestHost();
+        GiveCloudflared(host);
+        host.Runner.On("cloudflared", "tunnel login", spec =>
+        {
+            spec.OnOutputLine?.Invoke("Please open the following URL and log in with your Cloudflare account:");
+            spec.OnOutputLine?.Invoke("https://dash.cloudflare.com/argotunnel?aud=&callback=https%3A%2F%2Flogin.cloudflareaccess.org%2Fabc");
+            GiveAccountKey(host);
+            return new ProcessResult { ExitCode = 0 };
+        });
+        host.Runner.On("cloudflared", "tunnel --config", 1);
+
+        await host.RunAsync("share", "5030", "--hostname", "dev.example.com");
+
+        CollectionAssert.AreEqual(new[] { "tunnel login", "tunnel --config" }, host.Runner.Calls.Select(c => string.Join(' ', c.Arguments.Take(2))).ToArray());
+        StringAssert.Contains(host.FlatOutput, "Signed in to Cloudflare");
+        StringAssert.Contains(host.Output, "https://dash.cloudflare.com/argotunnel?aud=");
+    }
+
+    [TestMethod]
+    public async Task AHostnameWithARecordOfItsOwn_Should_BeRefusedWithWhy()
+    {
+        using var host = new TestHost();
+        GiveCloudflared(host);
+        GiveAccountKey(host);
+        host.Runner.OnAsync("cloudflared", "tunnel --config", async (spec, token) =>
+        {
+            spec.OnOutputLine?.Invoke("2026-12-01T09:00:01Z ERR failed to provision routing, please create it manually via Cloudflare dashboard or UI; most likely you already have a conflicting record there. error=\"Failed to add route: code: 1003, reason: An A, AAAA, or CNAME record with that host already exists.\"");
+            await Task.Delay(Timeout.Infinite, token);
+            return new ProcessResult { ExitCode = 0 };
+        });
+
+        Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("share", "5030", "--hostname", "www.example.com"), host.Output);
+
+        StringAssert.Contains(host.FlatOutput, "Couldn't point www.example.com at the link");
+        StringAssert.Contains(host.FlatOutput, "An A, AAAA, or CNAME record with that host already exists");
+    }
+
+    [TestMethod]
+    public async Task AllowedMail_Should_OpenTheLinkOnlyToThoseAddresses()
+    {
+        using var host = new TestHost();
+        GiveCloudflared(host);
+        host.Runner.On("cloudflared", "tunnel --config", spec =>
+        {
+            Announce(spec);
+            return new ProcessResult { ExitCode = 1 };
+        });
+
+        await host.RunAsync("share", "5000", "--allowed-mail", "alice@example.com,*@contoso.com", "--allowed-mail", "bob@example.org");
+
+        var arguments = host.Runner.Calls.Single().Arguments.ToArray();
+        CollectionAssert.IsSubsetOf(new[] { "alice@example.com", "*@contoso.com", "bob@example.org" }, arguments);
+        Assert.AreEqual(3, arguments.Count(a => a is "--allowed-mail"));
+        StringAssert.Contains(host.FlatOutput, "for alice@example.com, *@contoso.com, bob@example.org, each after a code Cloudflare emails them,");
+    }
+
+    [TestMethod]
+    [DataRow("--allowed-mail", "alice", "is neither an email address nor a domain's addresses")]
+    [DataRow("--allowed-mail", "*@", "is neither an email address nor a domain's addresses")]
+    [DataRow("--hostname", "localhost", "isn't a name on a domain")]
+    [DataRow("--hostname", "https://dev.example.com", "isn't a name on a domain")]
+    public async Task Share_Should_RefuseAWrongHostnameOrAllowedMail(string option, string value, string message)
+    {
+        using var host = new TestHost();
+
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("share", "5000", option, value), host.Output);
+
+        StringAssert.Contains(host.FlatOutput, message);
+        Assert.IsEmpty(host.Runner.Calls);
+    }
+
+    // A quick tunnel checks the addresses with no account of the user's; a link on their own domain would need Cloudflare
+    // Access in their account, which bit share doesn't set up, so the two together are refused rather than left open
+    [TestMethod]
+    public async Task AllowedMailWithAHostname_Should_BeRefused()
+    {
+        using var host = new TestHost();
+
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("share", "5000", "--hostname", "dev.example.com", "--allowed-mail", "alice@example.com"), host.Output);
+
+        StringAssert.Contains(host.FlatOutput, "Cloudflare Access, in your Cloudflare account");
+        Assert.IsEmpty(host.Runner.Calls);
+    }
+
+    [TestMethod]
+    public void TheQrCode_Should_DrawEveryModuleBlackOnWhiteTwoRowsToACharacter()
+    {
+        var modules = TerminalQrCode.Modules(Link + "/boards/payments");
+        var lines = TerminalQrCode.Markup(Link + "/boards/payments");
+        var size = modules.GetLength(0);
+
+        Assert.HasCount((size + 1) / 2, lines);
+
+        for (var row = 0; row < lines.Count; row++)
+        {
+            var cells = System.Text.RegularExpressions.Regex.Matches(lines[row], @"\[(black|white) on (black|white)\]▀\[/\]");
+            Assert.HasCount(size, cells, $"row {row}");
+
+            for (var x = 0; x < size; x++)
+            {
+                Assert.AreEqual(modules[2 * row, x], cells[x].Groups[1].Value is "black", $"top of {row}, {x}");
+                Assert.AreEqual(2 * row + 1 < size && modules[2 * row + 1, x], cells[x].Groups[2].Value is "black", $"bottom of {row}, {x}");
+            }
+        }
+
+        for (var i = 0; i < size; i++)
+        {
+            Assert.IsFalse(modules[0, i] || modules[i, 0] || modules[size - 1, i] || modules[i, size - 1], "The quiet zone around the code is light.");
         }
     }
 
@@ -192,6 +334,12 @@ public class ShareTests
                 Assert.IsNotNull(Cloudflared.ReleaseFile(environment), $"{os} {architecture}");
             }
         }
+    }
+
+    private static void GiveAccountKey(TestHost host)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(Cloudflared.AccountKeyPath(host.Environment))!);
+        File.WriteAllText(Cloudflared.AccountKeyPath(host.Environment), "");
     }
 
     private static void GiveCloudflared(TestHost host)
