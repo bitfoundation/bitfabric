@@ -161,8 +161,8 @@
                         "icon": "Sync",
                         "title": { "en": "It keeps getting better", "fa": "مدام بهتر می‌شود" },
                         "text": {
-                            "en": "New releases come into your project with one skill, with their security, speed and feature improvements, and your AI always reads the docs of what your app runs. When a new one is out, your AI tells you what it brings, in your language.",
-                            "fa": "نسخه‌های تازه با یک skill وارد پروژه‌تان می‌شوند، با بهبودهای امنیت، سرعت و امکاناتشان، و AI شما همیشه docs همان چیزی را می‌خواند که اپ‌تان اجرا می‌کند. وقتی نسخهٔ تازه‌ای منتشر می‌شود، AI شما می‌گوید چه چیزی با خود دارد، به زبان خودتان."
+                            "en": "New releases come into your project with one skill, with their security, speed and feature improvements, and your AI always reads the docs of what your app runs. When a new one is out, your AI tells you what it brings, in your language. An upgrade brings the package versions that release was tested with, a package with a known vulnerability always moves to a version without it, and you can keep a project on the release you pick.",
+                            "fa": "نسخه‌های تازه با یک skill وارد پروژه‌تان می‌شوند، با بهبودهای امنیت، سرعت و امکاناتشان، و AI شما همیشه docs همان چیزی را می‌خواند که اپ‌تان اجرا می‌کند. وقتی نسخهٔ تازه‌ای منتشر می‌شود، AI شما می‌گوید چه چیزی با خود دارد، به زبان خودتان. هر ارتقا packageها را به همان نسخه‌هایی می‌برد که آن release با آن‌ها تست شده، packageی که آسیب‌پذیری شناخته‌شده دارد همیشه به نسخه‌ای بی آن آسیب‌پذیری می‌رود، و می‌توانید پروژه را روی releaseی که انتخاب می‌کنید نگه دارید."
                         }
                     }
                 ]
