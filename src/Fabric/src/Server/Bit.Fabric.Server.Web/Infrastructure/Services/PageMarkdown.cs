@@ -163,7 +163,10 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
     /// A page's Markdown without the blocks a page before it already had, so a part several pages share - the call to start,
     /// what every agent can do, the plans - is read once, where it first appears, and the whole site stays small enough for an
     /// AI's web fetch to read in one go. A heading goes with the block under it, so a question never loses its answer, nor an
-    /// answer its question. The page's title and address, its first block, always stay, and so does a short block.
+    /// answer its question. A list is one block, kept or left out whole: an item's last line and the next item's heading have
+    /// no empty line between them, so a list cut at its empty lines lost an item's words and the next item's heading where they
+    /// repeated, and an agent page's cost read the server's price under bit Fabric's name (bitfoundation/bitfabric#262). The
+    /// page's title and address, its first block, always stay, and so does a short block.
     /// </summary>
     private static string WithoutRepeats(string markdown, HashSet<string> seen)
     {
@@ -173,7 +176,7 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
         for (var i = 1; i < blocks.Length; i++)
         {
             var unit = blocks[i];
-            while (IsHeading(blocks[i]) && i + 1 < blocks.Length)
+            while (i + 1 < blocks.Length && (IsHeading(blocks[i]) || GoesOnWithList(blocks[i], blocks[i + 1])))
             {
                 unit += "\n\n" + blocks[++i];
             }
@@ -195,6 +198,15 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
             || line.StartsWith("- #", StringComparison.Ordinal)
             || (line.StartsWith("**", StringComparison.Ordinal) && line.EndsWith("**", StringComparison.Ordinal) && line.Contains('\n') is false);
     }
+
+    /// <summary>
+    /// Whether <paramref name="next"/> goes on with a list <paramref name="block"/> ends in: an item's own line, indented under
+    /// it, or the list's next item.
+    /// </summary>
+    private static bool GoesOnWithList(string block, string next) => IsListLine(block[(block.LastIndexOf('\n') + 1)..]) && IsListLine(next);
+
+    /// <summary>A list's item, as ReverseMarkdown writes it (- or 1.), or a line indented under one.</summary>
+    private static bool IsListLine(string line) => line.StartsWith("- ", StringComparison.Ordinal) || line.StartsWith(' ') || ListNumber().IsMatch(line);
 
     /// <summary>Where a page goes in <c>/llms-full.txt</c>: <see cref="FirstPages"/> in their order, every other page in the sitemap's, then <see cref="LastPages"/>.</summary>
     private static int Rank(string page) => Array.IndexOf(FirstPages, page) is var first and >= 0 ? first
@@ -346,6 +358,9 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
 
     [GeneratedRegex(@"\n{3,}")]
     private static partial Regex ManyEmptyLines();
+
+    [GeneratedRegex(@"^\d+\. ")]
+    private static partial Regex ListNumber();
 
     [GeneratedRegex(@"://(\+|\*|0\.0\.0\.0|\[::\])")]
     private static partial Regex WildcardHost();
