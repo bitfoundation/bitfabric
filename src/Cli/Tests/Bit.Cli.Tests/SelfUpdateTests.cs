@@ -40,6 +40,7 @@ public class SelfUpdateTests
     public async Task TheNewestVersion_Should_ComeFromEveryNuGetSourceAndMatchTheChannel()
     {
         using var host = new TestHost(HostOs.Linux);
+        Lists(host, "1.6.2", "1.6.3", "1.7.0", "1.8.0-pre-01");
         host.Runner.On("dotnet", "package search", 0, Search(("nuget.org", new[] { "1.6.2", "1.7.0", "1.8.0-pre-01" }), ("mirror", new[] { "1.6.3" })));
 
         Assert.AreEqual("1.7.0", await Official(host).LatestVersionAsync(CancellationToken.None));
@@ -57,6 +58,7 @@ public class SelfUpdateTests
         using var host = new TestHost(os);
         host.AllToolsInstalled();
         host.Services.SelfUpdate = Official(host);
+        Lists(host, "1.6.2", "1.7.0");
         host.Runner.On("dotnet", "package search", 0, Search(("nuget.org", new[] { "1.6.2", "1.7.0" })));
         var copy = Path.Combine(host.Environment.BitDirectory, "cli", "1.7.0");
         host.Runner.On("dotnet", "tool install", _ =>
@@ -110,6 +112,7 @@ public class SelfUpdateTests
         using var host = new TestHost(HostOs.Linux, prompter: prompter);
         host.AllToolsInstalled();
         host.Services.SelfUpdate = Official(host);
+        Lists(host, "1.7.0");
         host.Runner.On("dotnet", "package search", 0, Search(("nuget.org", new[] { "1.7.0" })));
         host.Runner.On("dotnet", "tool install", 1, "error NU1101: Unable to find package Bit.Cli.");
 
@@ -127,6 +130,7 @@ public class SelfUpdateTests
         using var host = new TestHost(HostOs.Linux);
         host.AllToolsInstalled();
         host.Services.SelfUpdate = Official(host);
+        Lists(host, "1.7.0");
         host.Runner.On("dotnet", "package search", 0, Search(("nuget.org", new[] { "1.7.0" })));
 
         Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--dry-run", "--yes"), host.Output);
@@ -153,6 +157,7 @@ public class SelfUpdateTests
     {
         using var host = new TestHost(HostOs.Linux);
         host.Services.SelfUpdate = Official(host);
+        Lists(host, "1.7.0");
         host.Runner.On("dotnet", "package search", 0, Search(("nuget.org", new[] { "1.7.0" })));
 
         Assert.AreEqual(0, await host.RunAsync("update"), host.Output);
@@ -175,6 +180,7 @@ public class SelfUpdateTests
     {
         using var host = new TestHost(HostOs.Linux);
         host.Services.SelfUpdate = new SelfUpdate(host.Services) { CurrentVersion = "1.6.2", IsOfficialBuild = true, InstallMethod = "tool-path", BaseDirectory = "/home/me/bin/.store/bit.cli/1.6.2/bit.cli/1.6.2/tools/net10.0/any/" };
+        Lists(host, "1.7.0");
         host.Runner.On("dotnet", "package search", 0, Search(("nuget.org", new[] { "1.7.0" })));
 
         Assert.AreEqual(0, await host.RunAsync("update"), host.Output);
@@ -183,11 +189,53 @@ public class SelfUpdateTests
         Assert.IsEmpty(host.Runner.Detached);
     }
 
+    [TestMethod]
+    public async Task TheNewestVersion_Should_BeTheNewestBitFabricListsThatNuGetHas()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        host.Runner.On("dotnet", "package search", 0, Search(("nuget.org", new[] { "1.6.2", "1.7.0", "1.7.1", "1.8.0-pre-01", "1.8.0-pre-02", "1.9.0-pre-01" })));
+        // 1.7.1 and 1.8.0-pre-02 are on NuGet, but bit Fabric left them out; it lists 1.9.0, which NuGet doesn't have yet.
+        Lists(host, "1.6.2", "1.7.0", "1.8.0-pre-01", "1.9.0");
+
+        Assert.AreEqual("1.7.0", await Official(host).LatestVersionAsync(CancellationToken.None));
+        Assert.AreEqual("1.8.0-pre-01", await Official(host, "1.7.0-pre-01").LatestVersionAsync(CancellationToken.None));
+        Assert.AreEqual("1.8.0-pre-01", await Official(host, "1.8.0-pre-01").LatestVersionAsync(CancellationToken.None), "1.8.0-pre-02 and 1.9.0-pre-01 are on NuGet, but bit Fabric doesn't list them.");
+    }
+
+    [TestMethod]
+    public async Task ABitFabricThatCantBeReached_Should_LeaveBitWhereItIs()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        host.AllToolsInstalled();
+        host.Services.SelfUpdate = Official(host);
+        host.Runner.On("dotnet", "package search", 0, Search(("nuget.org", new[] { "1.7.0" })));
+
+        Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("update"), host.Output);
+
+        StringAssert.Contains(host.FlatOutput, "Couldn't reach bit Fabric, which says which bit is the newest, so bit 1.6.2 stays.");
+        Assert.IsEmpty(host.Runner.Detached);
+
+        host.Services.SelfUpdate = Official(host);
+
+        Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--dry-run", "--yes"), host.Output);
+
+        Assert.IsFalse(host.Output.Contains("1.7.0", StringComparison.Ordinal), "No newer bit from NuGet alone.");
+        Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments is ["tool", "install", ..]), host.Output);
+        Assert.IsEmpty(host.Runner.Detached);
+    }
+
+    private static void Lists(TestHost host, params string[] versions)
+    {
+        host.BitFabric.Online = true;
+        host.BitFabric.Versions = versions;
+    }
+
     private static async Task AssertStaysAsync(Func<TestHost, SelfUpdate> update, Dictionary<string, string>? variables = null, params string[] extra)
     {
         using var host = new TestHost(HostOs.Linux, variables);
         host.AllToolsInstalled();
         host.Services.SelfUpdate = update(host);
+        Lists(host, "99.0.0");
         host.Runner.On("dotnet", "package search", 0, Search(("nuget.org", new[] { "99.0.0" })));
 
         Assert.AreEqual(0, await host.RunAsync(["new", "Contoso", "--dry-run", "--yes", .. extra]), host.Output);

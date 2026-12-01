@@ -42,10 +42,15 @@ public sealed record Hold(string Package, string HeldAt, string? In, string Why,
 /// <summary>
 /// bit outdated: reads the versions a project pins, in its own files, and asks each one's registry for the newest: NuGet
 /// packages and MSBuild SDKs from nuget.org, npm packages from the npm registry, GitHub Actions from GitHub's releases and the
-/// .NET SDK from Microsoft's release index. A pin on a prerelease compares with prereleases too.
+/// .NET SDK from Microsoft's release index. A stable pin moves to the newest stable, whatever its major; a pin on a
+/// prerelease moves to the newest prerelease until a newer stable is out, then to that stable. bit platform's own packages
+/// (<c>Bit.*</c>) move to the newest version bit Fabric lists, a prerelease included (See <see cref="ReleaseCatalog"/>).
 /// </summary>
 public sealed partial class Outdated(CliServices cli, string folder)
 {
+    /// <summary>Whether the last <see cref="FindAsync"/> left bit platform's packages unchecked, as bit Fabric couldn't be reached.</summary>
+    public bool MissedBitPlatform { get; private set; }
+
     /// <summary>Where a repository keeps the versions it holds back on purpose, next to its workflows.</summary>
     public const string HoldsFile = "dependency-holds.md";
 
@@ -129,6 +134,9 @@ public sealed partial class Outdated(CliServices cli, string folder)
         var gitHubToken = await GitHubTokenAsync(cancellationToken);
         using var gate = new SemaphoreSlim(Parallel);
         var groups = pins.GroupBy(p => (p.Kind, p.Name, p.Current)).ToList();
+        var bitPlatform = groups.Any(g => IsBitPlatform(g.Key.Kind, g.Key.Name));
+        var listed = bitPlatform ? await ReleaseCatalog.VersionsAsync(cli, cancellationToken) : null;
+        MissedBitPlatform = bitPlatform && listed is null;
         var done = 0;
 
         var results = await Task.WhenAll(groups.Select(async group =>
@@ -137,9 +145,13 @@ public sealed partial class Outdated(CliServices cli, string folder)
 
             try
             {
+                var ours = IsBitPlatform(group.Key.Kind, group.Key.Name);
+
+                if (ours && listed is null)
+                    return null;
+
                 var versions = await VersionsAsync(http, group.Key.Kind, group.Key.Name, group.Key.Current, gitHubToken, cancellationToken);
-                var prerelease = includePrerelease || VersionOrder.IsPrerelease(group.Key.Current);
-                var candidates = versions.Where(v => prerelease || VersionOrder.IsPrerelease(v) is false).ToList();
+                var candidates = Candidates(versions, group.Key.Current, includePrerelease, ours ? listed : null);
                 var newest = candidates.Max(VersionOrder.Comparer);
                 var hold = holds?.FirstOrDefault(h => group.Any(pin => h.Covers(pin, HoldsRoot(h))));
                 progress($"Checked {Interlocked.Increment(ref done)} of {groups.Count}");
@@ -165,6 +177,29 @@ public sealed partial class Outdated(CliServices cli, string folder)
         }));
 
         return [.. results.OfType<OutdatedPin>().OrderBy(o => o.Kind).ThenBy(o => o.Name, StringComparer.OrdinalIgnoreCase)];
+    }
+
+    private static bool IsBitPlatform(PinKind kind, string name) => kind is PinKind.NuGet && ReleaseCatalog.IsBitPlatformPackage(name);
+
+    /// <summary>
+    /// The versions a pin may move to. bit platform's: the ones bit Fabric lists, prereleases included. Any other: a stable
+    /// pin takes stables (prereleases too with <paramref name="includePrerelease"/>), and a pin on a prerelease takes the
+    /// prereleases until a stable newer than it is out, then the stables.
+    /// </summary>
+    public static IReadOnlyList<string> Candidates(IReadOnlyList<string> versions, string current, bool includePrerelease, IReadOnlyList<string>? listed)
+    {
+        if (listed is not null)
+            return [.. versions.Where(v => ReleaseCatalog.Allows(listed, v))];
+
+        var stables = versions.Where(v => VersionOrder.IsPrerelease(v) is false).ToList();
+
+        if (includePrerelease)
+            return versions;
+
+        if (VersionOrder.IsPrerelease(current) && stables.Any(v => VersionOrder.Compare(v, current) > 0) is false)
+            return versions;
+
+        return stables;
     }
 
     private async Task<IReadOnlyList<string>> VersionsAsync(HttpClient http, PinKind kind, string name, string current, string? gitHubToken, CancellationToken cancellationToken)
