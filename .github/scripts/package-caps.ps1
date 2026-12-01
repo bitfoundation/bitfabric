@@ -3,7 +3,7 @@
 # transitive, per .NET version, which bit outdated moves the packages a project got from bit Boilerplate no higher than.
 # package-caps.yml runs it: -Make on each runner, for one .NET version, makes projects with the bit on the PATH and restores
 # them; -Merge puts the runners' results together and checks that every package the template's Directory.Packages.props names
-# is in them, so an option no project turned on can't leave its packages out.
+# for a project is in them, so an option no project turned on can't leave its packages out.
 [CmdletBinding()]
 param(
     [Parameter(Mandatory, ParameterSetName = 'Make')][switch]$Make,
@@ -13,7 +13,7 @@ param(
     [Parameter(Mandatory, ParameterSetName = 'Merge')][switch]$Merge,
     [Parameter(Mandatory, ParameterSetName = 'Merge')][string]$Partials,
     [Parameter(Mandatory, ParameterSetName = 'Merge')][string]$Version,
-    [Parameter(Mandatory, ParameterSetName = 'Merge')][string]$TemplatePackages,
+    [Parameter(Mandatory, ParameterSetName = 'Merge')][string]$Template,
     [Parameter(Mandatory)][string]$Output
 )
 
@@ -57,14 +57,14 @@ function Write-Json($Value, [string]$Path) {
 
 if ($Make) {
     # Together they bring every package bit Boilerplate can: each database, both cloud file storages, both modules, both
-    # api hostings, and every on/off option on.
+    # api hostings, Redis and the file system's locks that take its place, and every other on/off option on.
     $sets = @(
-        @('--database', 'SqlServer', '--filesStorage', 'AzureBlobStorage', '--api', 'Standalone', '--module', 'Admin'),
-        @('--database', 'PostgreSQL', '--filesStorage', 'S3', '--api', 'Integrated', '--module', 'Sales'),
-        @('--database', 'Sqlite', '--filesStorage', 'S3', '--api', 'Standalone', '--module', 'Admin'),
-        @('--database', 'MySql', '--filesStorage', 'AzureBlobStorage', '--api', 'Integrated', '--module', 'Sales')
+        @('--database', 'SqlServer', '--filesStorage', 'AzureBlobStorage', '--api', 'Standalone', '--module', 'Admin', '--redis'),
+        @('--database', 'PostgreSQL', '--filesStorage', 'S3', '--api', 'Integrated', '--module', 'Sales', '--redis'),
+        @('--database', 'Sqlite', '--filesStorage', 'S3', '--api', 'Standalone', '--module', 'Admin', '--redis', 'false'),
+        @('--database', 'MySql', '--filesStorage', 'AzureBlobStorage', '--api', 'Integrated', '--module', 'Sales', '--redis')
     )
-    $on = @('--captcha', 'reCaptcha', '--multitenant', '--aspire', '--redis', '--notification', '--sample', '--sentry', '--appInsights', '--signalR', '--offlineDb', '--cloudflare', '--ads', '--brouter', '--advancedTests')
+    $on = @('--captcha', 'reCaptcha', '--multitenant', '--aspire', '--notification', '--sample', '--sentry', '--appInsights', '--signalR', '--offlineDb', '--cloudflare', '--ads', '--brouter', '--advancedTests')
 
     New-Item -ItemType Directory -Force $Folder | Out-Null
 
@@ -122,9 +122,22 @@ foreach ($expected in 'net10.0', 'net11.0') {
     if (-not $frameworks.ContainsKey($expected)) { throw "No restored project for $expected." }
 }
 
-# Every package the template pins must be in what its projects restored: one missing comes with an option none of them
-# turned on, which -Make's sets have to take in.
-$named = [regex]::Matches((Get-Content -LiteralPath $TemplatePackages -Raw), '<PackageVersion\s+Include="([^"]+)"') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique
+# Every package the template pins for a project must be in what its projects restored: one missing comes with an option none of
+# them turned on, which -Make's sets have to take in. A pin only src/Internal references, the template's own end-to-end
+# tests, which no project gets, doesn't count.
+$referenced = @{}
+
+foreach ($file in Get-ChildItem -LiteralPath $Template -Recurse -Include *.csproj, *.props, *.targets | Where-Object { $_.Name -ne 'Directory.Packages.props' -and $_.FullName.Replace('\', '/') -notmatch '/src/Internal/' }) {
+    foreach ($match in [regex]::Matches((Get-Content -LiteralPath $file.FullName -Raw), '<(?:PackageReference|GlobalPackageReference)\b[^>]*\bInclude="([^"]+)"')) {
+        $referenced[$match.Groups[1].Value] = $true
+    }
+}
+
+$props = Get-ChildItem -LiteralPath $Template -Recurse -Filter Directory.Packages.props | Where-Object { $_.FullName.Replace('\', '/') -match '/src/Directory\.Packages\.props$' } | Select-Object -First 1
+
+if (-not $props) { throw "No src/Directory.Packages.props under $Template." }
+
+$named = [regex]::Matches((Get-Content -LiteralPath $props.FullName -Raw), '<PackageVersion\s+(?:Condition="[^"]*"\s+)?Include="([^"]+)"') | ForEach-Object { $_.Groups[1].Value } | Where-Object { $referenced.ContainsKey($_) } | Sort-Object -Unique
 $missing = @($named | Where-Object { $id = $_; -not ($frameworks.Values | Where-Object { $_.ContainsKey($id) }) })
 
 if ($missing.Count -gt 0) {

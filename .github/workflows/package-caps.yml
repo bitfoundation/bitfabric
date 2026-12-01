@@ -151,10 +151,9 @@ jobs:
         $lower = $env:VERSION.ToLowerInvariant()
         Invoke-WebRequest "https://api.nuget.org/v3-flatcontainer/bit.boilerplate/$lower/bit.boilerplate.$lower.nupkg" -OutFile $package
         Expand-Archive $package -DestinationPath (Join-Path $env:RUNNER_TEMP 'template')
-        $props = Join-Path $env:RUNNER_TEMP 'template/content/Bit.Boilerplate/src/Directory.Packages.props'
         $file = "src/Fabric/src/Server/Bit.Fabric.Server.Shared/Features/ReleaseNotes/package-caps/$env:VERSION.json"
 
-        ./.github/scripts/package-caps.ps1 -Merge -Partials (Join-Path $env:RUNNER_TEMP 'partials') -Version $env:VERSION -TemplatePackages $props -Output $file
+        ./.github/scripts/package-caps.ps1 -Merge -Partials (Join-Path $env:RUNNER_TEMP 'partials') -Version $env:VERSION -Template (Join-Path $env:RUNNER_TEMP 'template/content') -Output $file
         "file=$file" >> $env:GITHUB_OUTPUT
 
     - name: Upload the package caps
