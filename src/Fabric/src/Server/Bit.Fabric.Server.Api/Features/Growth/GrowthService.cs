@@ -5,7 +5,8 @@ namespace Bit.Fabric.Server.Api.Features.Growth;
 
 /// <summary>
 /// The growth page's counts (bitfabric-internal/specs/growth.md), every team's together, each one a <c>GROUP BY</c> in the
-/// database by the day of the viewer's time zone: no row of a project, a team or an account leaves it. A project is a
+/// database by the day of the viewer's time zone: no row of a project, a team or an account leaves <see cref="GetData"/>;
+/// the Projects tab lists the projects behind them through <see cref="GetProjects"/>. A project is a
 /// codebase, known by the id in its bit.json, whichever teams hold it. A Trial bit CLI asked for from CI (its <c>Ci</c>
 /// set) counts in no Trial figure, and makes a project only once that codebase holds a License, as a demo of bit
 /// Boilerplate does. A day is <c>TimeZoneInfo.ConvertTimeBySystemTimeZoneId</c>'s, which PostgreSQL runs as <c>AT TIME

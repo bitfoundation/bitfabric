@@ -33,7 +33,17 @@ public sealed class CliSettings
     public string? Telemetry
     {
         get => GetString("telemetry");
-        set => root["telemetry"] = value;
+        set
+        {
+            if (value is null)
+            {
+                root.Remove("telemetry");
+            }
+            else
+            {
+                root["telemetry"] = value;
+            }
+        }
     }
 
     public int TelemetryNoticeVersion

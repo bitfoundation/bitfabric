@@ -126,7 +126,7 @@ bit run android
 bit run ios
 ```
 
-- Without a platform, it starts the project the way `bit new` does at its end: `aspire start` with Aspire, or a build and `dotnet run` of the servers without it. It opens the app in your browser, and the Aspire dashboard with Aspire, and keeps it running until you close the terminal or press Ctrl+C.
+- Without a platform, it starts the project the way `bit new` does at its end: `aspire start` with Aspire, or a build and `dotnet run` of the servers without it. It opens the app in your browser, and the Aspire dashboard with Aspire, and keeps it running until you close the terminal or press Ctrl+C. For a link to the app that opens on your phone or another computer, run [bit share](#bit-share) in another terminal.
 - `android` uses a connected device or a running emulator. Without one, it gets the Android emulator ready in the Android SDK the build uses: it installs the emulator when it's missing, and when there's no virtual device yet, a Google APIs system image for this machine's CPU (x86_64 or arm64-v8a) at the Android version the app targets, and a virtual device, `bit_android_<version>`, with 8 GB of storage for debug installs. On Windows, when the SDK's folder needs administrator rights for that, Windows asks once. It starts the device, waits up to 10 minutes for it to boot, and turns off its autofill and stylus handwriting, because Google's "Save password?" and the keyboard's stylus sheets cover the app and take Back presses. Then it builds, installs and starts the app with `dotnet build -t:Run`.
 - `ios` runs the app in the iOS simulator and `macos` on the Mac, both on macOS only. `windows` builds and starts Client.Windows, on Windows only.
 - When this machine can't build that app yet, it says so and leaves the installing to `bit setup --platforms <platform>`.
@@ -153,6 +153,24 @@ bit codespace delete
 - In the codespace, on a new one, it waits for the dev container's `bit setup` to finish, brings the branch up to date when that's a fast-forward, and runs `bit run` in your terminal. It forwards the ports of the app, of a standalone api and of the Aspire dashboard to the same ports on your machine, so the `localhost` addresses `bit run` shows, and the app's own `ServerAddress`, work as they do locally, and opens the app in your browser once it answers (`--no-open` doesn't). Ctrl+C stops it.
 - The codespace keeps running until it's idle for its timeout, 30 minutes unless you changed it in your GitHub settings, and GitHub deletes a stopped one after its retention period. `bit codespace stop` stops it at once, and `bit codespace delete` deletes it, after asking, and saying when it has changes that aren't committed or pushed. `bit codespace code` opens it in VS Code, or with `--web` in VS Code for the Web, creating it first when there's none.
 - bit runs the project through the codespace's SSH server, which bit Boilerplate's dev container has (`ghcr.io/devcontainers/features/sshd`). Codespaces reads the dev container from `.devcontainer` at the repository's root, where `bit new` puts the project.
+
+## bit share
+
+Gives an address on this machine a public https link that opens on any other device, such as your phone or a teammate's computer:
+
+```bash
+bit share 5000
+bit share https://localhost:5001/boards
+bit share 5000 --allowed-mail alice@example.com
+bit share 5030 --hostname dev.example.com
+```
+
+- It takes a port, which stands for `http://localhost:<port>`, or an address, and keeps a path in the link. It prints the link once it opens, with a QR code of it in a terminal for a phone's camera, and keeps it open until you press Ctrl+C or close the terminal. The next `bit share` gets another link.
+- `--allowed-mail` opens the link only to those email addresses, or to a whole domain's as `*@example.com`, each after a code Cloudflare emails them. Repeat it, or separate them with commas. It needs no account.
+- `--hostname` puts the link on a name of your own domain in Cloudflare, which stays the same from one run to the next, as Sign in with Apple needs. It needs a Cloudflare account: the first time, cloudflared's own sign-in opens Cloudflare in your browser, where you pick the domain, and cloudflared keeps the key it gets in `~/.cloudflared`. bit then runs a tunnel of yours named `bit-share-<name>`, which cloudflared creates with the name's DNS record the first time and reuses after. A name that already has a DNS record is refused rather than replaced. It doesn't go with `--allowed-mail`: a link on your own domain is limited with Cloudflare Access, in your Cloudflare account.
+- Anyone who has the link can open it while it's open, so give it only to the people it's for. It works while this machine is on and something answers at the address.
+- Today the link is a Cloudflare quick tunnel ([TryCloudflare](https://try.cloudflare.com)), which needs no account and is meant for trying things out, under Cloudflare's terms and with no uptime guarantee. bit downloads its own `cloudflared` the first time, checked against the SHA-256 of its release, and runs it with settings of its own rather than the ones in `~/.cloudflared`. It ends with bit, even when bit is stopped by its process id.
+- An https address on this machine is reached without checking its certificate: a development certificate, which `cloudflared` can't check on Windows, and the connection never leaves the machine.
 
 ## bit diff
 
@@ -293,6 +311,21 @@ Deletes a folder for good, any folder: a project, a repository `bit diff` create
 - It never deletes a drive's root, your home folder, a folder of your account like Documents or AppData, a system folder like Program Files, bit's own folder or the .NET it runs on, or a folder that holds one of them. Run in a git worktree, it doesn't delete the folder that holds that worktree's repository either.
 - A project's Aspire containers and volumes stay in Docker. Remove them in Docker when you no longer need their data.
 
+## bit worktree
+
+```bash
+bit worktree add jane/42/cart-discounts
+bit worktree list
+bit worktree remove cart-discounts --yes --delete-branch
+```
+
+Gives each task a git worktree of its own, so several tasks, chats or AI agents work side by side without switching a branch under one another, a running app or the Workbench:
+
+- `add <branch>` fetches origin and creates the worktree in `<repository>.Worktrees/<the branch's last part>`, next to the repository's main working tree, so `bit worktree add jane/42/cart-discounts` in `Contoso` makes `Contoso.Worktrees/cart-discounts`. A new branch starts off origin's default branch (`--from` picks another) and tracks nothing, so its first push decides where it goes; a branch this repository or origin already has is checked out instead. `--path` puts the worktree elsewhere.
+- It copies the local files git ignores that the app and the AI tools read from the main working tree into the new one: `.env` files, `*.local.json` (like `.claude/settings.local.json`) and the Firebase config files. Build output isn't copied.
+- `list` shows every worktree with its branch, its changes that aren't committed, its commits that aren't pushed, and its branch's pull request on GitHub when the GitHub CLI is signed in.
+- `remove <worktree>` takes its folder, the folder's name or its branch, and deletes it the way `bit remove` does: it says what would be lost, stops the apps and builds that run from the worktree or keep its files in use, like a running Workbench, deletes the folder, and takes it off the repository's worktrees. A worktree whose folder is already gone just leaves the list. The branch stays, unless `--delete-branch` deletes it too. It never removes the repository's main working tree.
+
 ## bit migration
 
 ```bash
@@ -311,6 +344,18 @@ Runs EF Core's `dotnet ef` for the project, in any folder of it, with the `dotne
 - `add` then runs `dotnet format` on the new migration's files alone, so it follows the project's code style.
 - When `dotnet ef` fails, bit shows its errors and the command to run it again. A project created with `--database Other` has no database provider until you add one, and bit says so.
 
+## bit db
+
+```bash
+bit db reset
+bit db open
+```
+
+Works on the project's development database, in any folder of the project. bit finds it in the AppHost's code, not by the template's names:
+
+- `reset` deletes the database, after asking or with `--yes`, so the app's next start creates it, applies the migrations and seeds it. With Aspire, it stops the app when it runs, then deletes the database server's container and the data volume Aspire made for this AppHost, `<apphost>-<hash>-<resource>-data`, where the hash comes from the AppHost's path, so another clone's or worktree's database stays. For SQLite it deletes the database's file in the temp folder. The AppHost's other volumes, like Keycloak's and Redis', stay. Without Aspire, EF Core's tools drop the database the server's development settings name.
+- `open` starts DbGate next to the running app, with the database and Redis already connected, and opens it in your browser (`--no-open` only prints its address). Start the app first with `bit run`. Without Aspire, it prints the connection string to open in any database tool.
+
 ## bit api
 
 ```bash
@@ -326,6 +371,47 @@ Keeps a bit Boilerplate project's api working for the app versions its users sti
 - `release` and `check --release` fail when a `SupportedAppVersions` minimum is above `<Version>`, since the server would make the apps it ships update at once.
 - `check --release` also requires `openapi/<version>.json` to describe the api, as on a commit Production deploys. Only summaries and descriptions may differ, so a reworded comment needs no new version. bit Boilerplate's CI runs `bit api check` on every pull request, and its Production CD runs `bit api check --release`.
 - The comparison is [oasdiff](https://github.com/oasdiff/oasdiff)'s (Apache-2.0). bit downloads one pinned release to `~/.bitplatform/tools` and runs it only when the archive's SHA-256 matches the one bit records. On top of oasdiff's rules, removing a response property breaks: ASP.NET Core marks few properties as required, and an app that reads one gets a default value instead.
+
+## bit check
+
+```bash
+bit check
+bit check --fix
+bit check --filter "TestCategory=UITest"
+bit check --all-tests
+```
+
+Checks a change before its pull request, in any folder of the project, as the project's CI would:
+
+1. The formatting, with `dotnet format whitespace --verify-no-changes`. `--fix` formats the code instead.
+2. The api, with [bit api check](#bit-api), when the project has Server.Api. `--no-api` skips it.
+3. The tests that cover the change. bit compares the branch with where it left origin's default branch (`--base` picks another), takes the changes that aren't committed too, and runs, in each test project, the test classes that changed or that name a type or a component a changed file declares, like `ProductControllerTests` for a change to `ProductController.cs`. `--filter` runs other tests instead, `--all-tests` all of them, and `--no-tests` none. End-to-end test projects, which run against a deployed app, are left out.
+
+It exits with code 3 when a check fails and lists what to fix, or says the change is ready for a pull request.
+
+## bit outdated
+
+```bash
+bit outdated
+bit outdated --check
+```
+
+Lists the versions the project pins that have a newer one out, with the file and line of each pin, and changes nothing: NuGet packages and MSBuild SDKs (`Directory.Packages.props`, project files, `global.json`'s `msbuild-sdks`, `dotnet-tools.json`), npm packages (`package.json`), GitHub Actions (`uses:` in the workflows, read from the version comment of a pin by commit) and the .NET SDK in `global.json`, which is compared within its own .NET version, since moving to the next one is the template's upgrade (`bit diff`). A pin on a prerelease is compared with prereleases too; `--prerelease` compares every pin with them. An action pinned to a major version, like `@v5`, already takes that version's newer releases. It asks nuget.org, the npm registry, GitHub and Microsoft's release index, with the GitHub CLI's sign-in when there is one. `--check` exits with code 3 when a pin that isn't held is outdated.
+
+A version held back on purpose is a row of `.github/dependency-holds.md`, the one next to the workflows bit outdated reads, and bit outdated lists it as held, with its reason, instead of as outdated:
+
+```markdown
+| Package | Held at | In | Why |
+|---|---|---|---|
+| Aspire.* | 13 | | Aspire 17 can't start the web app (microsoft/aspire#20709). |
+| System.CommandLine | 2.0 | src/Cli | 2.0.x ships with .NET 10, 3.x with .NET 11. |
+```
+
+- **Package**: a package, an action or `dotnet-sdk`; `*` matches any part of the name.
+- **Held at**: the version the pin stays on, or a major or major.minor whose newer releases it still takes, which bit outdated then offers. A pin on another version, like a .NET 11 pin of a package held at 10, isn't held.
+- **In**: the folder the hold applies to, from the folder that holds `.github`; empty for all of it.
+
+bit Boilerplate ships the holds it needs, and its `dependency-update` skill adds a row when it holds a version back and deletes it once the reason is gone.
 
 ## bit translate
 
@@ -454,7 +540,7 @@ bit license bfl1.ey...  # saves a license in bit.json, once bit has checked that
 - A license says when it is 30 days from its end, with the link to renew it, and once it has ended bit keeps working for 14 more days, saying so with each command.
 - A license that was changed, belongs to another project, names a first commit that isn't in this repository's history (a `bit.json` copied into another project), or is dated in the future counts as none, and the commands stop with the link that gets this project its own. `git replace` and the old grafts file don't count when bit looks for the commit.
 - In a shallow clone without the first commit, such as most CI checkouts, bit says once per command that `git fetch --unshallow` lets it check, and goes on.
-- A command that stops for the license exits with 1. Commands that don't work on a project never check: `bit new`, `bit update`, `bit license`, `bit about`, `bit telemetry`, `bit trust`, `bit decode`, `bit remove`, `--help` and `--version`. A project on bit Boilerplate 11.0.0-pre-24 or later is checked with or without a `projectId`: without one, its commands stop and say that `bit license` gives it its id and the link. A project on an older bit Boilerplate, which never had an id, bit Boilerplate's own source folder (the one with `.template.config/template.json`) and a folder without a `bit.json` have nothing to check.
+- A command that stops for the license exits with 1. Commands that don't work on a project never check: `bit new`, `bit update`, `bit license`, `bit about`, `bit telemetry`, `bit trust`, `bit decode`, `bit remove`, `bit worktree`, `--help` and `--version`. A project on bit Boilerplate 11.0.0-pre-24 or later is checked with or without a `projectId`: without one, its commands stop and say that `bit license` gives it its id and the link. A project on an older bit Boilerplate, which never had an id, bit Boilerplate's own source folder (the one with `.template.config/template.json`) and a folder without a `bit.json` have nothing to check.
 
 ## The parts of a project
 
@@ -462,10 +548,10 @@ bit finds a project's parts where bit Boilerplate puts them. A project that rena
 
 | Part | Where bit looks | Option | On |
 |---|---|---|---|
-| The project | The current folder. `migration`, `api`, `keys certificate`, `keys android` and `pipeline` take the nearest folder with a `*.Web.slnf` or `*.slnx`, it or one above it | `--project <folder>` | `run`, `doctor`, `migration`, `api`, `keys certificate`, `keys android`, `keys apple`, `pipeline`, `diff`. `setup`, `clean` and `rename` take the folder as an argument |
-| Server.Api | `src/Server/<name>.Server.Api` | `--server-api <csproj>` | `setup`, `run`, `migration`, `api`, `keys certificate`, `pipeline` |
+| The project | The current folder. `migration`, `db`, `api`, `check`, `outdated`, `keys certificate`, `keys android` and `pipeline` take the nearest folder with a `*.Web.slnf` or `*.slnx`, it or one above it | `--project <folder>` | `run`, `doctor`, `migration`, `db`, `api`, `check`, `outdated`, `keys certificate`, `keys android`, `keys apple`, `pipeline`, `diff`. `setup`, `clean` and `rename` take the folder as an argument |
+| Server.Api | `src/Server/<name>.Server.Api` | `--server-api <csproj>` | `setup`, `run`, `migration`, `db`, `api`, `check`, `keys certificate`, `pipeline` |
 | Server.Web | `src/Server/<name>.Server.Web` | `--server-web <csproj>`, repeatable | `setup`, `run`, `migration` |
-| The Aspire AppHost | `src/Server/<name>.Server.AppHost` | `--apphost <csproj>` | `setup`, `run`, `doctor` |
+| The Aspire AppHost | `src/Server/<name>.Server.AppHost` | `--apphost <csproj>` | `setup`, `run`, `doctor`, `db` |
 | Client.Core | `src/Client/<name>.Client.Core` | `--client-core <folder>` | `setup`, `doctor`, `migration` |
 | The web apps | Every Blazor WebAssembly project under `src/Client` | `--web <csproj>`, repeatable | `setup`, `doctor` |
 | Client.Maui | `src/Client/<name>.Client.Maui` | `--maui <csproj>` | `setup`, `run`, `rename`, `keys android`, `keys apple`, `pipeline` |
@@ -511,7 +597,7 @@ When another bit is the one to run the command, bit takes it from `~/.bitplatfor
 When the project is on an older bit Boilerplate than the newest bit, bit says so with every command, and `bit diff` shows what changed.
 
 - `bit diff` always runs with the newest bit of all, and looks for it every time. It upgrades the project to the version of the bit that runs it, so an older one would stop at its own version.
-- Every command does this except `bit new`, which always takes the newest bit, and `bit remove`, `bit decode`, `bit trust`, `bit update`, `bit about` and `bit telemetry`, which don't read the project. `bit --version` and `--help` are the installed bit's own.
+- Every command does this except `bit new`, which always takes the newest bit, and `bit remove`, `bit worktree`, `bit decode`, `bit trust`, `bit share`, `bit update`, `bit about` and `bit telemetry`, which don't read the project. `bit --version` and `--help` are the installed bit's own.
 - It happens before bit reads the command, so a command or an option that only the other bit knows still reaches it, exactly as it was typed.
 - `bit setup`, `bit clean`, `bit rename` and a command with `--project` go by the folder they're given, not the one they run in. `bit setup` with a repository's address checks right after cloning it.
 - bit looks the other bit up, and downloads it, from its own folder, so the project's `global.json` and `NuGet.config` have no say in it: it works before the project's .NET SDK is installed.
@@ -536,8 +622,10 @@ When the project is on an older bit Boilerplate than the newest bit, bit says so
 - **Trust entries**, only for the folder `bit new` created or the one you pass to `bit trust`: `projects` in `~/.claude.json`, `trustedFolders` in `~/.copilot/config.json`, `[projects]` in `~/.codex/config.toml`, `~/.gemini/trustedFolders.json`, and VS Code's trust store in `~/.vscode-shared/sharedStorage/state.vscdb` (only while VS Code isn't running). Each file keeps everything else in it. To undo, delete the entry, or use each tool's own trust settings.
 - **bit itself**, when a newer version is out or a project needs another one: a copy for the run in `~/.bitplatform/cli`, then, when that copy is newer, `dotnet tool update --global Bit.Cli` once the run ends.
 - **Secrets, environments and pull request and Actions settings** of your GitHub repository, only with `bit pipeline`, after you confirm or with `--yes`.
-- **oasdiff**, for `bit api`, in `~/.bitplatform/tools`.
-- **Its own folder**, `~/.bitplatform`: `settings.json`, the template cache, logs, telemetry not sent yet, the repositories `bit diff` creates, and in `keys` the keys `bit pipeline` and `bit keys android` create, which only your user can read on macOS and Linux.
+- **oasdiff**, for `bit api`, and **cloudflared**, for `bit share`, in `~/.bitplatform/tools`.
+- **The project's development database**, only with `bit db reset`, after you confirm or with `--yes`: its container and data volume, or its SQLite file.
+- **Worktrees**, with `bit worktree`: `add` creates a folder next to the repository and a branch in it, and `remove` deletes one.
+- **Its own folder**, `~/.bitplatform`: `settings.json`, `projects.json` with the settings you made for one project, the template cache, logs, the repositories `bit diff` creates, and in `keys` the keys `bit pipeline` and `bit keys android` create, which only your user can read on macOS and Linux.
 
 ## Telemetry
 
@@ -556,14 +644,38 @@ With `bit telemetry all`, or a yes to the question the first `bit new` asks, it 
 
 A new project's trial request to bit Fabric carries the project's name, which its license names. While telemetry isn't off, unless you said no to that question, it also carries the template options, the choices and yes/no options but never an address you typed, and bit Fabric keeps them with the trial, with the country the request came from, so they show which parts of bit Boilerplate projects use, and where.
 
+Every run that fails, or has a step fail, is sent whole. Of the runs that go fine, one in ten is sent, the same one to both endpoints below, and counts for ten; the two metrics count every run.
+
 | To | Do |
 |---|---|
 | see the setting and why | `bit telemetry` |
 | change it | `bit telemetry off`, `bit telemetry errors` or `bit telemetry all` |
+| change it for one project only | `bit telemetry off --project` in the project, or `--project <folder>` |
+| drop a setting and follow the one above it | `bit telemetry default`, or `bit telemetry default --project` |
 | turn it off in CI or a container | `BIT_CLI_TELEMETRY=off`, or `DO_NOT_TRACK=1`, or `DOTNET_CLI_TELEMETRY_OPTOUT=1` |
 | see exactly what would be sent | `BIT_CLI_TELEMETRY=log` prints every item to stderr and sends nothing |
 
-The data goes to Azure Monitor (Application Insights). A build without a telemetry endpoint, like a local one, sends nothing there; a new project's trial request still carries its template options to bit Fabric, as above.
+When more than one is set, this order decides: `DO_NOT_TRACK` or `DOTNET_CLI_TELEMETRY_OPTOUT`, then `BIT_CLI_TELEMETRY`, then the project's own setting, then yours, then the default, error reports. A run that turns telemetry off sends nothing, not even itself.
+
+The data goes to Azure Monitor (Application Insights) and to bit Fabric's own OpenTelemetry endpoint (`https://bitfabric.co/v1/traces` and `/v1/metrics`), both the bit platform team's. A run waits a second at most for it to leave, two for a long command, a run in CI or one that failed, and nothing is kept on disk to send later. bit reads none of the `OTEL_*` or `APPLICATIONINSIGHTS_*` variables you set for your own app. A build without a telemetry endpoint, like a local one, sends nothing there; a new project's trial request still carries its template options to bit Fabric, as above.
+
+### A project's own setting
+
+`bit telemetry --project` keeps it in `~/.bitplatform/projects.json`, not in the project, so every clone and worktree of the project shares it and nothing is committed. bit's VS Code extension writes the same file:
+
+```json
+{
+  "projects": {
+    "project:4b0f5c9e-2f7a-4c1e-9a6d-1f2e3d4c5b6a": { "telemetry": "off", "name": "Shop" },
+    "git:/home/me/src/shop/.git": { "telemetry": "errors", "name": "shop" }
+  }
+}
+```
+
+- A project is found from the folder a command works in: the nearest `bit.json` at or above it, and the nearest `.git`.
+- Its key is `project:` and the `projectId` of that `bit.json`, lower-case with hyphens. A project without one goes by `git:` and its clone's git common directory: what `git rev-parse --path-format=absolute --git-common-dir` prints, with `/` between its parts, no `/` at the end, links left as they are, and lower-case on Windows.
+- bit looks the project up by its id first, then by its git directory. Setting it writes under the id when there is one and takes it off the git key.
+- `telemetry` is `off`, `errors` or `all`; `name` only helps you read the file. bit keeps every other entry and field as it finds them.
 
 ## Where this build comes from
 
@@ -586,7 +698,7 @@ When a step fails, bit says right under it what it was doing: the exact command 
 | 0 | Done |
 | 1 | A step failed |
 | 2 | Wrong usage, or a value is missing |
-| 3 | A check failed: `bit translate --check`, `bit doctor`, `bit pipeline --check`, `bit api` |
+| 3 | A check failed: `bit check`, `bit translate --check`, `bit doctor`, `bit pipeline --check`, `bit api`, `bit outdated --check` |
 | 130 | Canceled |
 
 ## Coming from the old tools

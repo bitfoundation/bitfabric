@@ -111,10 +111,10 @@ public partial class HealthReportTests
 
     /// <summary>
     /// Outside development, each of bit Fabric's own dependencies without its settings names them and is marked as not
-    /// configured. Only SMS and Cloudflare report Degraded, as backups do where only Production has them: important flows
-    /// rely on SMS, and nothing shows the other two aren't working until it costs (bitfabric-internal/specs/monitoring.md,
-    /// Decisions, 2026-11-29). Only the services are built, which leaves <c>AppEnvironment</c>, shared by the parallel tests,
-    /// untouched.
+    /// configured. Only SMS, Cloudflare and Application Insights report Degraded, as backups do where only Production has
+    /// them: important flows rely on SMS, and nothing shows the others aren't working until it costs
+    /// (bitfabric-internal/specs/monitoring.md, Decisions, 2026-11-29). Only the services are built, which leaves
+    /// <c>AppEnvironment</c>, shared by the parallel tests, untouched.
     /// </summary>
     [TestMethod]
     public async Task UnconfiguredDependencies_Should_ReportHealthy_ExceptTheOnesToNotice_OutsideDevelopment()
@@ -135,7 +135,7 @@ public partial class HealthReportTests
             "Authentication:GitHub:ClientId", "Authentication:Twitter:ConsumerKey", "Authentication:Facebook:AppId", "Authentication:Apple:ClientId",
             "AdsPushVapid:PrivateKey", "AdsPushFirebase:PrivateKey", "AdsPushAPNS:P8PrivateKey", "AI:Anthropic:ChatApiKey", "AI:OpenAI:ChatApiKey",
             "AI:OpenAI:EmbeddingApiKey", "AI:HuggingFace:EmbeddingEndpoint", "AI:OpenAI:SpeechToTextApiKey", "AI:OpenAI:TextToSpeechApiKey",
-            "AI:OpenAI:RealtimeApiKey", "ConnectionStrings:backups"
+            "AI:OpenAI:RealtimeApiKey", "ConnectionStrings:backups", "ApplicationInsights:ConnectionString"
         })
         {
             builder.Configuration[key] = "";
@@ -147,7 +147,7 @@ public partial class HealthReportTests
         await using var serviceProvider = builder.Services.BuildServiceProvider();
         var registrations = serviceProvider.GetRequiredService<IOptions<HealthCheckServiceOptions>>().Value.Registrations;
 
-        string[] degradedWhenNotConfigured = ["sms", "cloudflare"];
+        string[] degradedWhenNotConfigured = ["sms", "cloudflare", "appInsights"];
         string[] healthyWhenNotConfigured =
         [
             "googleSignIn", "gitHubSignIn", "twitterSignIn", "facebookSignIn", "entraId", "appleSignIn", "webPush", "firebase", "apns",

@@ -238,8 +238,9 @@ public static class IDistributedApplicationBuilderExtensions
 
         //#if (cloudflare == true)
         /// <summary>
-        /// Exposes the server projects through a Cloudflare Tunnel (cloudflared dials out, so the origin needs no
-        /// public ip). Opt-in: does nothing unless the <c>cloudflare-tunnel-*</c> parameters are set (see appsettings.Development.json).
+        /// Exposes the published server projects through a Cloudflare Tunnel (cloudflared dials out, so the origin needs no
+        /// public ip). The running app gets none, so it never has a public link the user doesn't know of: <c>bit share</c>
+        /// gives it one when they ask.
         /// </summary>
         public void AddCloudflareTunnels(
             IResourceBuilder<ProjectResource> serverWebProject,
@@ -249,47 +250,19 @@ public static class IDistributedApplicationBuilderExtensions
             //#endif
             )
         {
-            if (builder.ExecutionContext.IsPublishMode)
-            {
-                // Published: one cloudflared container in the Docker Compose project, started with the connector token of
-                // a tunnel created once in Cloudflare (the `cloudflare-tunnel-tunnel-token` parameter). There, the tunnel's
-                // public hostnames route to http://serverweb:8080 (and http://serverapi:8080), so the server opens no
-                // inbound port. The hostnames below are only recorded: a connector makes no Cloudflare API call.
-                var tunnel = builder.AddCloudflareTunnelConnector("cloudflare-tunnel")
-                    .PublishAsDockerComposeService((_, service) => service.Restart = "unless-stopped");
-                serverWebProject.WithCloudflareTunnel(tunnel, hostname: "use-your-web-app-url-here.com", endpointName: "http", routeName: "serverweb-route");
-                landingPageProject.WithCloudflareTunnel(tunnel, hostname: "use-your-landing-page-url-here.com", endpointName: "http", routeName: "landingpage-route");
-                //#if (api == "Standalone")
-                serverApiProject.WithCloudflareTunnel(tunnel, hostname: "use-your-api-server-url-here.com", endpointName: "http", routeName: "serverapi-route");
-                //#endif
+            if (builder.ExecutionContext.IsPublishMode is false)
                 return;
-            }
 
-            var serverWebDomain = builder.Configuration["Parameters:cloudflare-tunnel-web-domain"];
-            if (string.IsNullOrWhiteSpace(serverWebDomain) is false)
-            {
-                var tunnel = builder.AddCloudflareTunnel("cloudflare-tunnel-web");
-                serverWebProject.WithCloudflareTunnel(tunnel, hostname: serverWebDomain);
-            }
-            else
-            {
-                builder.AddCloudflareQuickTunnel("cloudflare-tunnel-web")
-                    .WithReference(serverWebProject);
-            }
-
+            // One cloudflared container in the Docker Compose project, started with the connector token of a tunnel created
+            // once in Cloudflare (the `cloudflare-tunnel-tunnel-token` parameter). There, the tunnel's public hostnames route
+            // to http://serverweb:8080 (and http://serverapi:8080), so the server opens no inbound port. The hostnames below
+            // are only recorded: a connector makes no Cloudflare API call.
+            var tunnel = builder.AddCloudflareTunnelConnector("cloudflare-tunnel")
+                .PublishAsDockerComposeService((_, service) => service.Restart = "unless-stopped");
+            serverWebProject.WithCloudflareTunnel(tunnel, hostname: "use-your-web-app-url-here.com", endpointName: "http", routeName: "serverweb-route");
+            landingPageProject.WithCloudflareTunnel(tunnel, hostname: "use-your-landing-page-url-here.com", endpointName: "http", routeName: "landingpage-route");
             //#if (api == "Standalone")
-            // Standalone's API is a separate server, so expose it on its own hostname when one is configured.
-            var serverApiDomain = builder.Configuration["Parameters:cloudflare-tunnel-api-domain"];
-            if (string.IsNullOrWhiteSpace(serverApiDomain) is false)
-            {
-                var tunnel = builder.AddCloudflareTunnel("cloudflare-tunnel-api");
-                serverApiProject.WithCloudflareTunnel(tunnel, hostname: serverApiDomain);
-            }
-            else
-            {
-                builder.AddCloudflareQuickTunnel("cloudflare-tunnel-api")
-                    .WithReference(serverApiProject);
-            }
+            serverApiProject.WithCloudflareTunnel(tunnel, hostname: "use-your-api-server-url-here.com", endpointName: "http", routeName: "serverapi-route");
             //#endif
         }
         //#endif

@@ -29,7 +29,6 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
     [AutoInject] private IFusionCache cache = default!;
     [AutoInject] private MonitoringsService monitoringsService = default!;
     [AutoInject] private ProjectHistoryExport historyExport = default!;
-    [AutoInject] private Projects.ProjectsService projectsService = default!;
     [AutoInject] private ProjectTroubleshootPrompts troubleshootPrompts = default!;
 
     /// <summary>Read the same way by the AI tools (See MonitoringsService).</summary>
@@ -344,9 +343,6 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
                 Locations = [.. NetworkLocations.Defaults]
             };
             await DbContext.Monitorings.AddAsync(project, cancellationToken);
-
-            // Whoever adds it works on the project.
-            await projectsService.EnsureMember(parent.Id, pending.TenantId, pending.UserId, cancellationToken);
 
             // Whoever adds it hears about it first: a push at once, an email 10 minutes later if nobody is on it yet.
             // The Alerts tab changes them.

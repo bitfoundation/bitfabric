@@ -15,7 +15,7 @@ public partial class HomePageSeoTests
 {
     /// <summary>The site's public pages, which the sitemap lists under every culture and llms.txt may name.</summary>
     private static readonly string[] PublicPages =
-        [PageUrls.Home, PageUrls.Features, PageUrls.Pricing, PageUrls.Trust, PageUrls.Cost, PageUrls.Cli, PageUrls.Contents, PageUrls.NewProject, PageUrls.SetupProject, PageUrls.Terms, PageUrls.PrivacyPolicy, PageUrls.About, .. ComparePages, .. ForPages];
+        [PageUrls.Home, PageUrls.Features, PageUrls.Pricing, PageUrls.Trust, PageUrls.Cost, PageUrls.Cli, PageUrls.Contents, PageUrls.NewProject, PageUrls.SetupProject, PageUrls.Terms, PageUrls.PrivacyPolicy, PageUrls.About, .. ComparePages, .. ForPages, .. ReleasePages];
 
     /// <summary>Pages that only exist to sign in, or that need an account to show anything.</summary>
     private static readonly string[] AccountPages = [PageUrls.SignIn, PageUrls.SignUp, PageUrls.Projects, PageUrls.Settings];
@@ -251,7 +251,7 @@ public partial class HomePageSeoTests
 
         foreach (var culture in new[] { "en-US", "fa-IR" })
         {
-            foreach (var page in new[] { PageUrls.Home, PageUrls.Features, PageUrls.Pricing, PageUrls.Trust, PageUrls.Cli, PageUrls.About, PageUrls.Contents, PageUrls.NewProject, PageUrls.SetupProject, PageUrls.Terms }.Concat(ComparePages))
+            foreach (var page in new[] { PageUrls.Home, PageUrls.Features, PageUrls.Pricing, PageUrls.Trust, PageUrls.Cli, PageUrls.About, PageUrls.Contents, PageUrls.NewProject, PageUrls.SetupProject, PageUrls.Terms }.Concat(ComparePages).Concat(ReleasePages))
             {
                 var path = page is "/" ? $"/{culture}/" : $"/{culture}{page}";
                 var html = await GetPage(server, Googlebot, path);

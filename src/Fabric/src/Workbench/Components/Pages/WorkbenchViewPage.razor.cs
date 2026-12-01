@@ -146,7 +146,7 @@ public partial class WorkbenchViewPage
         // An address the shell didn't write itself, like Back or a link to another page: its views win.
         if (isRestored && NavigationManager.Uri != lastAppliedUri)
         {
-            store.OpenUrl(new Uri(NavigationManager.Uri).Query);
+            store.OpenUrl(ViewsQuery());
         }
 
         Apply();
@@ -176,7 +176,7 @@ public partial class WorkbenchViewPage
         if (IsDisposed)
             return;
 
-        store.OpenUrl(new Uri(NavigationManager.Uri).Query);
+        store.OpenUrl(ViewsQuery());
         isRestored = true;
 
         await RunStartStep(() => JSRuntime.InvokeVoidAsync("workbench.setComponentNames", WorkbenchComponentNames.RootClasses, Localizer[nameof(WorkbenchStrings.NotFromTheme)].Value).AsTask());
@@ -564,6 +564,14 @@ public partial class WorkbenchViewPage
                 }
             }
         });
+    }
+
+    /// <summary>The views the address names, or, for a bare address, the page's own (WorkbenchPageInfo.DefaultViews).</summary>
+    private string ViewsQuery()
+    {
+        var query = new Uri(NavigationManager.Uri).Query;
+
+        return query.TrimStart('?').Length == 0 && pageInfo?.DefaultViews is { } views ? $"?{views}" : query;
     }
 
     /// <summary>A view whose page changed its own scenario, like a theme picked in the app's menu.</summary>

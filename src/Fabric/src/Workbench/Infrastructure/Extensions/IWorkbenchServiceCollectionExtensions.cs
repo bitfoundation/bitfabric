@@ -41,6 +41,10 @@ public static class IWorkbenchServiceCollectionExtensions
 
             // The app's growth page, on the sample worlds of Components/Pages/Growth/Data.
             services.AddScoped<Bit.Fabric.Shared.Features.Growth.IGrowthController, Components.Pages.Growth.Data.WorkbenchGrowthController>();
+
+            // bitfabric.co's release notes, which the home page's and the new project page's stories read: a sample version.
+            services.AddScoped<Bit.Fabric.Shared.Features.ReleaseNotes.IReleaseNotesController, Components.Pages.Site.WorkbenchReleaseNotesController>();
+
             services.AddScoped<WorkbenchPushNotificationService>();
             services.AddScoped<IPushNotificationService>(sp => sp.GetRequiredService<WorkbenchPushNotificationService>());
             services.AddScoped<IExternalNavigationService, WorkbenchApprovalNavigation>();

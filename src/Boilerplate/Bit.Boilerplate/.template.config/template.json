@@ -1013,6 +1013,8 @@
                         "src/Tests/Features/Diagnostics/SentryHealthCheckTests.cs",
                         "src/Tests/Features/Diagnostics/TelemetryHealthChecksTests.cs",
                         "src/Tests/Features/Diagnostics/AppInsightsHealthCheckTests.cs",
+                        "src/Tests/Features/Diagnostics/ApplicationInsightsTests.cs",
+                        "src/Tests/Features/Diagnostics/TelemetrySamplingTests.cs",
                         "src/Tests/Features/Diagnostics/DiagnosticTestMessagesTests.cs",
                         "src/Tests/Features/Identity/ExternalSignInHealthChecksTests.cs",
                         "src/Tests/Features/Identity/GoogleRecaptchaHealthCheckTests.cs",
@@ -1195,7 +1197,8 @@
                     "condition": "(appInsights != true)",
                     "exclude": [
                         "src/Server/Boilerplate.Server.Api/Infrastructure/HealthChecks/AppInsightsHealthCheck.cs",
-                        "src/Tests/Features/Diagnostics/AppInsightsHealthCheckTests.cs"
+                        "src/Tests/Features/Diagnostics/AppInsightsHealthCheckTests.cs",
+                        "src/Tests/Features/Diagnostics/ApplicationInsightsTests.cs"
                     ]
                 },
                 {

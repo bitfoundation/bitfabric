@@ -71,6 +71,7 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
         ["OPENAI_APIKEY"] = "an OpenAI compatible API key for bit translate; without it a missing translation fails the deploy",
         ["CLOUDFLARE_ZONE"] = "the zone id on your domain's Cloudflare overview page",
         ["CLOUDFLARE_TOKEN"] = "a Cloudflare API token that can purge the zone's cache",
+        ["APPLICATION_INSIGHTS_CONNECTION_STRING"] = "the connection string on your Application Insights resource's Overview page in the Azure portal",
         [AppleIssuerId] = "the issuer id on App Store Connect's Users and Access > Integrations page",
         [AppleKeyId] = "the id of an App Store Connect team API key with the Admin role",
         [ApplePrivateKey] = "that API key's .p8 file"

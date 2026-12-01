@@ -1882,95 +1882,32 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="NewProjectReleaseNew" xml:space="preserve">
       <value>New</value>
     </data>
-    <data name="NewProjectReleaseTitle" xml:space="preserve">
-      <value>bit Fabric 11 has been released</value>
+    <data name="NewProjectReleasePage" xml:space="preserve">
+      <value>See them all on one page</value>
     </data>
-    <data name="NewProjectReleaseLead" xml:space="preserve">
-      <value>What's new for you in this release, in short.</value>
+    <data name="ReleasesEyebrow" xml:space="preserve">
+      <value>Release notes</value>
     </data>
-    <data name="NewProjectReleaseGroupBuild" xml:space="preserve">
-      <value>Starting and building</value>
+    <data name="ReleasesPageTitle" xml:space="preserve">
+      <value>What's new in bit Fabric</value>
     </data>
-    <data name="NewProjectReleaseGroupLive" xml:space="preserve">
-      <value>Going live and staying healthy</value>
+    <data name="ReleasesPageDescription" xml:space="preserve">
+      <value>Every version of bit Fabric, newest first, each with what it brings you in plain words.</value>
     </data>
-    <data name="NewProjectReleaseGroupApp" xml:space="preserve">
-      <value>In your app</value>
+    <data name="ReleasesVersionTitle" xml:space="preserve">
+      <value>What's new in bit Fabric {0}</value>
     </data>
-    <data name="NewProjectReleaseWorkbench" xml:space="preserve">
-      <value>See every page before it's built</value>
+    <data name="ReleasesVersionDescription" xml:space="preserve">
+      <value>What's new for you in bit Fabric {0}, released on {1}, in plain words.</value>
     </data>
-    <data name="NewProjectReleaseWorkbenchText" xml:space="preserve">
-      <value>Your project's Workbench shows every page of your app on phones, tablets and desktops, with sample data, in every theme and language. Comment on the screen and your AI picks it up.</value>
+    <data name="ReleasesReleasedOn" xml:space="preserve">
+      <value>Released on {0}</value>
     </data>
-    <data name="NewProjectReleaseProgress" xml:space="preserve">
-      <value>Your AI keeps you posted</value>
+    <data name="ReleasesPrerelease" xml:space="preserve">
+      <value>Prerelease</value>
     </data>
-    <data name="NewProjectReleaseProgressText" xml:space="preserve">
-      <value>Follow its long tasks on the Progress page and answer its questions with a click or by voice. When an answer is easier to see than to read, it shows you a board.</value>
-    </data>
-    <data name="NewProjectReleaseBring" xml:space="preserve">
-      <value>Bring what you already have</value>
-    </data>
-    <data name="NewProjectReleaseBringText" xml:space="preserve">
-      <value>Your AI can port your existing app, and take its look from a live website or a Figma design.</value>
-    </data>
-    <data name="NewProjectReleaseSetup" xml:space="preserve">
-      <value>The setup is done for you</value>
-    </data>
-    <data name="NewProjectReleaseSetupText" xml:space="preserve">
-      <value>The keys and certificates for push notifications, Android and Apple, with no Mac needed, and your GitHub settings are made for you. On another computer, one line sets your project up again.</value>
-    </data>
-    <data name="NewProjectReleaseLive" xml:space="preserve">
-      <value>Go live at low cost</value>
-    </data>
-    <data name="NewProjectReleaseLiveText" xml:space="preserve">
-      <value>Give your AI access to a low-cost Linux server and it delivers your app there, secure, with zero downtime, or to Azure, AWS or another host.</value>
-    </data>
-    <data name="NewProjectReleaseProduction" xml:space="preserve">
-      <value>Production changes only when you say so</value>
-    </data>
-    <data name="NewProjectReleaseProductionText" xml:space="preserve">
-      <value>Merging a change publishes nothing. When you ask for a release, your AI publishes exactly that version, tested first, and going back to an earlier one is one command.</value>
-    </data>
-    <data name="NewProjectReleaseScans" xml:space="preserve">
-      <value>Checked after every deployment</value>
-    </data>
-    <data name="NewProjectReleaseScansText" xml:space="preserve">
-      <value>Turn it on, and bit Fabric checks your app's security, speed, SEO and accessibility after each deployment, with a fix your AI applies for each finding.</value>
-    </data>
-    <data name="NewProjectReleaseUp" xml:space="preserve">
-      <value>Always up, and you hear it first</value>
-    </data>
-    <data name="NewProjectReleaseUpText" xml:space="preserve">
-      <value>bit Fabric checks every part of your live app every minute, times its home page from the places your visitors are, and tells you first, by push, email, SMS, Slack, Teams or Discord. Your customers get a status page on your own domain, and your app tells them itself.</value>
-    </data>
-    <data name="NewProjectReleaseWebsite" xml:space="preserve">
-      <value>A website for your app</value>
-    </data>
-    <data name="NewProjectReleaseWebsiteText" xml:space="preserve">
-      <value>A landing page with nine samples, one per kind of business, a waitlist before launch and store badges after it. It scores 100 out of 100 for accessibility, SEO and performance.</value>
-    </data>
-    <data name="NewProjectReleaseChat" xml:space="preserve">
-      <value>An AI chat with everything you'd expect</value>
-    </data>
-    <data name="NewProjectReleaseChatText" xml:space="preserve">
-      <value>Your app's AI chat streams its answers, asks before it acts, takes dictation and reads its replies aloud.</value>
-    </data>
-    <data name="NewProjectReleaseBetter" xml:space="preserve">
-      <value>It keeps getting better</value>
-    </data>
-    <data name="NewProjectReleaseBetterText" xml:space="preserve">
-      <value>New releases come into your project with one skill, with their security, speed and feature improvements, and your AI always reads the docs of what your app runs.</value>
-    </data>
-    <data name="NewProjectReleaseSafe" xml:space="preserve">
-      <value>Faster and safer</value>
-    </data>
-    <data name="NewProjectReleaseSafeText" xml:space="preserve">
-      <value>Apps start faster, uploaded images are handled more safely, and sessions, sign-out and the UI components went through security reviews, with everything they found fixed.</value>
-    </data>
-    <data name="NewProjectReleaseStart" xml:space="preserve">
-      <value>Start my project</value>
+    <data name="ReleasesEveryVersion" xml:space="preserve">
+      <value>Every version</value>
     </data>
     <data name="NewProjectSetUpTitle" xml:space="preserve">
     <value>Set up your product</value>
@@ -11460,6 +11397,21 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="CliRefRun" xml:space="preserve">
     <value>Builds and starts the project: the website and its server, or the Android, iOS, macOS or Windows app.</value>
   </data>
+  <data name="CliRefShare" xml:space="preserve">
+    <value>Gives an address on this computer a link that opens on your phone or a teammate's computer, open to everyone or only to the email addresses you pick, until you stop it.</value>
+  </data>
+  <data name="CliRefWorktree" xml:space="preserve">
+    <value>Gives each task a folder and a branch of its own, off an up-to-date main, lists them with their changes and pull requests, and removes one for good, even while an app still runs from it.</value>
+  </data>
+  <data name="CliRefCheck" xml:space="preserve">
+    <value>Checks a change before its pull request: the formatting, whether the api still works with the app versions your users run, and the tests that cover the change.</value>
+  </data>
+  <data name="CliRefDb" xml:space="preserve">
+    <value>Resets the development database, so the app's next start creates and seeds it again, or opens it in DbGate.</value>
+  </data>
+  <data name="CliRefOutdated" xml:space="preserve">
+    <value>Lists the versions your project pins that have a newer one out, packages, GitHub Actions and the SDK for C# .NET, each with its file and line, and the ones held back on purpose with why.</value>
+  </data>
   <data name="CliRefCodespace" xml:space="preserve">
     <value>Runs the project on GitHub Codespaces, in its branch's codespace, which it reuses and creates only when there's none, with the app's addresses working on this computer.</value>
   </data>
@@ -11889,27 +11841,6 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="MonitoringNoEnvironmentYet" xml:space="preserve">
     <value>No environment yet</value>
   </data>
-  <data name="MonitoringItsPeople" xml:space="preserve">
-    <value>Its people</value>
-  </data>
-  <data name="MonitoringItsPeopleHelp" xml:space="preserve">
-    <value>Who works on this project. The whole team still sees it; taking someone off ends their alerts here.</value>
-  </data>
-  <data name="MonitoringLoadingItsPeople" xml:space="preserve">
-    <value>Loading its people</value>
-  </data>
-  <data name="MonitoringGetsItsAlerts" xml:space="preserve">
-    <value>Gets its alerts</value>
-  </data>
-  <data name="MonitoringWorksOnIt" xml:space="preserve">
-    <value>Works on it</value>
-  </data>
-  <data name="MonitoringInTheTeam" xml:space="preserve">
-    <value>In the team</value>
-  </data>
-  <data name="MonitoringTakeOff" xml:space="preserve">
-    <value>Take off</value>
-  </data>
   <data name="MonitoringEnvironments" xml:space="preserve">
     <value>Environments</value>
   </data>
@@ -11966,9 +11897,6 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   </data>
   <data name="MonitoringEnvironmentTaken" xml:space="preserve">
     <value>This project already has an environment named {0}.</value>
-  </data>
-  <data name="ProjectsOnlyTeamMembers" xml:space="preserve">
-    <value>Only someone who has joined the team can work on its projects.</value>
   </data>
   <data name="GrowthTitle" xml:space="preserve">
     <value>Growth</value>
@@ -12208,6 +12136,53 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="GrowthPeopleInTeamsNote" xml:space="preserve">
     <value>Members of teams that hold a License</value>
   </data>
+  <data name="GrowthOverviewTab" xml:space="preserve">
+    <value>Overview</value>
+    <comment>The growth page's tab of figures; the Projects tab lists the projects made in the period.</comment>
+  </data>
+  <data name="GrowthProjectsLoading" xml:space="preserve">
+    <value>Loading projects…</value>
+  </data>
+  <data name="GrowthProjectsLoaded" xml:space="preserve">
+    <value>{0} more projects, {1} so far.</value>
+    <comment>Read to screen readers after each page of projects: {0} the page's, {1} every one loaded.</comment>
+  </data>
+  <data name="GrowthProjectsNone" xml:space="preserve">
+    <value>No project was made in this period.</value>
+  </data>
+  <data name="GrowthProjectsEnd" xml:space="preserve">
+    <value>That's every project of this period.</value>
+  </data>
+  <data name="GrowthProjectsError" xml:space="preserve">
+    <value>The projects couldn't be loaded.</value>
+  </data>
+  <data name="GrowthProjectMadeOn" xml:space="preserve">
+    <value>Made {0}, {1}</value>
+    <comment>{0} is the day and {1} the time bit Fabric first heard of the project.</comment>
+  </data>
+  <data name="GrowthProjectTrialEnds" xml:space="preserve">
+    <value>Trial ends</value>
+  </data>
+  <data name="GrowthProjectTrialEnded" xml:space="preserve">
+    <value>Trial ended</value>
+  </data>
+  <data name="GrowthProjectLicensedOn" xml:space="preserve">
+    <value>Licensed on</value>
+  </data>
+  <data name="GrowthProjectTeam" xml:space="preserve">
+    <value>Team</value>
+  </data>
+  <data name="GrowthProjectCountry" xml:space="preserve">
+    <value>Country</value>
+  </data>
+  <data name="GrowthProjectOptions" xml:space="preserve">
+    <value>Options it was made with</value>
+    <comment>The bit Boilerplate options bit new was given.</comment>
+  </data>
+  <data name="GrowthProjectNoOptions" xml:space="preserve">
+    <value>Its options weren't shared.</value>
+    <comment>bit CLI sends a project's options only while its telemetry is on.</comment>
+  </data>
     <data name="AppHomeFactCheckTitle" xml:space="preserve">
         <value>Fact-check us in under a minute</value>
     </data>
@@ -12258,7 +12233,8 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
 My business: [what it does and how big it is]
 What my app must do: [what it must do, on which devices, and what matters most: a real app I'll keep improving, not just a prototype or an MVP]
 
-Read every page of bit Fabric's site, in one file: {0}/llms-full.txt. If you can't read that file, read the same as a web page: {0}/llms-full.
+First, connect to bit Fabric's MCP server at {1}, with no sign-in, and call its EvaluateBitFabric tool with my business, what my app must do and the concerns you'd have in my place. It answers each concern from bit Fabric's site, license and code, with links, and leaves the decision to you. Then go back and forth with it through its AskBitFabric tool, as often as you need: question its answers and challenge them.
+Only if you can't connect to it or call it, read every page of bit Fabric's site, in one file: {0}/llms-full.txt. If you can't read that file, read the same as a web page: {0}/llms-full.
 Don't take bit Fabric's word for it: its license and its code are public at https://github.com/bitfoundation/bitfabric, so read them there.
 Weigh the three on what decides it for me: whether my own AI can build what my app must do and keep improving it without me being a developer, who owns my code, my data and my users, what I'd pay each month and to whom, what happens to my app if I stop paying or the company behind it stops, and how it's kept running once it's live. Put each cost or limit of one beside what the other two do in the same case. Skip details that wouldn't change my decision.
 Where something is left open, tell me how you read it and what it means for me.
@@ -12572,5 +12548,32 @@ In under 250 words: what holds and what doesn't for each of the three, and your 
     </data>
     <data name="MonitoringSettingSentry" xml:space="preserve">
         <value>Sentry</value>
+    </data>
+    <data name="ReconnectConnectionLost" xml:space="preserve">
+        <value>Connection lost</value>
+    </data>
+    <data name="ReconnectReconnecting" xml:space="preserve">
+        <value>Reconnecting...</value>
+    </data>
+    <data name="ReconnectReconnectingAttempt" xml:space="preserve">
+        <value>Reconnecting, attempt {0}...</value>
+    </data>
+    <data name="ReconnectFailed" xml:space="preserve">
+        <value>Can't reach the server</value>
+    </data>
+    <data name="ReconnectRejected" xml:space="preserve">
+        <value>The server ended this page's session</value>
+    </data>
+    <data name="ReconnectPaused" xml:space="preserve">
+        <value>The connection is paused</value>
+    </data>
+    <data name="ReconnectResumeFailed" xml:space="preserve">
+        <value>The connection couldn't resume</value>
+    </data>
+    <data name="ReconnectReload" xml:space="preserve">
+        <value>Reload</value>
+    </data>
+    <data name="ReconnectResume" xml:space="preserve">
+        <value>Resume</value>
     </data>
 </root>
