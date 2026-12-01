@@ -4,9 +4,9 @@ namespace Bit.Fabric.Server.Api.Features.DocsMcp;
 
 /// <summary>
 /// The bit platform's documentation MCP server, at /docs-mcp (https://api.bitfabric.co/docs-mcp): every bit library's
-/// tools, the source code index of bitfoundation/bitplatform, the releases, release notes and feedback tools, and Microsoft
-/// Learn's and DeepWiki's, behind one address and no sign-in. It shares the api's one MCP server registration with /mcp and
-/// /dev-mcp, each session taking the tools and instructions of the path it was opened on (See DevMcpServiceCollectionExtensions).
+/// tools, the source code index of bitfoundation/bitplatform, the releases and feedback tools, and Microsoft Learn's and
+/// DeepWiki's, behind one address and no sign-in. It shares the api's one MCP server registration with /mcp and /dev-mcp,
+/// each session taking the tools and instructions of the path it was opened on (See DevMcpServiceCollectionExtensions).
 /// </summary>
 public class DocsMcpServer(DocsMcpProxy proxy, DocsMcpVersions versions, DocsMcpFeedbackTool feedbackTool, DocsMcpReleasesTool releasesTool)
 {
