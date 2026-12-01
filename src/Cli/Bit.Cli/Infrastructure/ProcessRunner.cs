@@ -289,18 +289,6 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
 
     private void PrepareStart(ProcessStartInfo startInfo, ProcessSpec spec)
     {
-        foreach (var variable in CliEnvironment.InProcessOnlyVariables)
-        {
-            if (environment.Variables.TryGetValue(variable, out var original))
-            {
-                startInfo.Environment[variable] = original;
-            }
-            else
-            {
-                startInfo.Environment.Remove(variable);
-            }
-        }
-
         if (spec.Environment is not null)
         {
             foreach (var (key, value) in spec.Environment)
