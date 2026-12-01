@@ -10,10 +10,10 @@ namespace Bit.Fabric.Server.Api.Infrastructure.SignalR;
 public partial class AppChatbot
 {
     /// <summary>
-    /// Returns the current date and time based on the user's timezone.
+    /// Returns the current date and time based on the user's timezone. No [McpServerTool]: it is only an example of a tool,
+    /// kept for the in-app assistant, and an MCP client knows the date by itself.
     /// </summary>
     [Description("Returns the current date and time based on the user's timezone.")]
-    [McpServerTool(Name = nameof(GetCurrentDateTime), Title = "Get the current date and time", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     private string GetCurrentDateTime([Required, Description("User's timezone id")] string timeZoneId)
     {
         try

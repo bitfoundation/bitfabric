@@ -17,7 +17,8 @@ namespace Boilerplate.Server.Api.Infrastructure.SignalR;
 public partial class AppChatbot
 {
     /// <summary>
-    /// Returns the current date and time based on the user's timezone.
+    /// Returns the current date and time based on the user's timezone. Only an example of how to add a tool: one method
+    /// serves the in-app assistant and, with [McpServerTool], external MCP clients on /mcp too.
     /// </summary>
     [Description("Returns the current date and time based on the user's timezone.")]
     [McpServerTool(Name = nameof(GetCurrentDateTime), Title = "Get the current date and time", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]

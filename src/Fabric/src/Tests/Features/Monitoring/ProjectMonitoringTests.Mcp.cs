@@ -408,7 +408,7 @@ public partial class ProjectMonitoringTests
 
         await using (var mcp = await ConnectToMcp(server, await AccessTokenOf(client)))
         {
-            foreach (var tool in (await mcp.ListToolsAsync(cancellationToken: TestContext.CancellationToken)).Where(tool => tool.Name is not ("GetCurrentDateTime" or "GetAppPages")))
+            foreach (var tool in (await mcp.ListToolsAsync(cancellationToken: TestContext.CancellationToken)).Where(tool => tool.Name is not "GetAppPages"))
             {
                 Assert.Contains(function => function.Name == tool.Name, functions, $"The assistant has {tool.Name} too.");
             }

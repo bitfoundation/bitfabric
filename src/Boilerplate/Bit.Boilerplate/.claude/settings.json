@@ -16,7 +16,6 @@
             "mcp__dev-mcp-production",
             "mcp__bitfabric__GetAppPages",
             "mcp__bitfabric__GetApplicationMap",
-            "mcp__bitfabric__GetCurrentDateTime",
             "mcp__bitfabric__GetDeployments",
             "mcp__bitfabric__GetHistory",
             "mcp__bitfabric__GetIncidents",

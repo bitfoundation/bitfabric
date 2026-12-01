@@ -52,7 +52,6 @@
             "run_shell_command(docker stop)",
             "mcp_bitfabric_GetAppPages",
             "mcp_bitfabric_GetApplicationMap",
-            "mcp_bitfabric_GetCurrentDateTime",
             "mcp_bitfabric_GetDeployments",
             "mcp_bitfabric_GetHistory",
             "mcp_bitfabric_GetIncidents",
