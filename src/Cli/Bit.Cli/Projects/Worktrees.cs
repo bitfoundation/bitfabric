@@ -75,13 +75,14 @@ public sealed class Worktrees(CliServices cli, string mainFolder)
     /// <summary>
     /// The worktree a name means: its folder, the folder's name or its branch. Folders are compared as
     /// <see cref="ProjectKey.Normalize"/> writes them, links followed: git lists them at the path the links lead to, so
-    /// on macOS a folder under <c>/var</c> is listed under <c>/private/var</c>.
+    /// on macOS a folder under <c>/var</c> is listed under <c>/private/var</c>. Case is ignored, as macOS's and Windows'
+    /// volumes ignore it.
     /// </summary>
     public static Worktree? Find(IReadOnlyList<Worktree> worktrees, string name, string currentDirectory)
     {
         var path = ProjectKey.Normalize(Path.GetFullPath(name, currentDirectory));
 
-        return worktrees.FirstOrDefault(w => string.Equals(ProjectKey.Normalize(w.Folder), path, StringComparison.Ordinal))
+        return worktrees.FirstOrDefault(w => string.Equals(ProjectKey.Normalize(w.Folder), path, StringComparison.OrdinalIgnoreCase))
             ?? worktrees.FirstOrDefault(w => string.Equals(w.Branch, name, StringComparison.Ordinal))
             ?? worktrees.FirstOrDefault(w => string.Equals(w.Name, name, StringComparison.OrdinalIgnoreCase));
     }
