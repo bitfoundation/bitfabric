@@ -3,8 +3,8 @@ using Bit.Fabric.Server.Api.Features.Licensing;
 namespace Bit.Fabric.Server.Api.Features.DocsMcp;
 
 /// <summary>
-/// Decides whether /docs-mcp answers the project an agent connected for: the <c>project</c> query of its address,
-/// <c>https://api.bitfabric.co/docs-mcp?project=&lt;projectId&gt;</c>. Asked on every tool call and when a session starts,
+/// Decides whether /public-mcp answers the project an agent connected for: the <c>project</c> query of its address,
+/// <c>https://api.bitfabric.co/public-mcp?project=&lt;projectId&gt;</c>. Asked on every tool call and when a session starts,
 /// from the request's own scope, so an implementation may read the database: <see cref="DocsMcpLicenseAccess"/> asks the
 /// project's license.
 /// </summary>

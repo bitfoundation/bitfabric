@@ -6,7 +6,7 @@ using ModelContextProtocol.Protocol;
 namespace Bit.Fabric.Server.Api.Features.DocsMcp;
 
 /// <summary>
-/// The one tool of /docs-mcp that writes rather than reads: it emails what an agent reports to the team that maintains the
+/// The one tool of /public-mcp that writes rather than reads: it emails what an agent reports to the team that maintains the
 /// bit platform, at <see cref="DocsMcpOptions.FeedbackEmailAddress"/>. A singleton, for the limit it keeps per caller.
 /// </summary>
 public class DocsMcpFeedbackTool(ServerApiSettings settings, ILogger<DocsMcpFeedbackTool> logger) : IDisposable
@@ -31,10 +31,12 @@ public class DocsMcpFeedbackTool(ServerApiSettings settings, ILogger<DocsMcpFeed
             Window = TimeSpan.FromMinutes(5)
         }));
 
+    private const string ToolTitle = "Send feedback to the bit platform team";
+
     public static readonly Tool Definition = new()
     {
         Name = ToolName,
-        Title = "Send feedback to the bit platform team",
+        Title = ToolTitle,
         Description = $"""
             Sends a defect report, or any other feedback, about the bit platform straight to the team that maintains
             it: the {BitLibraries.Names(BitLibraries.All)} libraries, the bit Boilerplate project template, and
@@ -64,6 +66,7 @@ public class DocsMcpFeedbackTool(ServerApiSettings settings, ILogger<DocsMcpFeed
         }),
         Annotations = new()
         {
+            Title = ToolTitle,
             // Every other tool on this endpoint only reads. This one reaches people, so a client is right to ask before it
             // runs, and right to not retry it on its own.
             ReadOnlyHint = false,

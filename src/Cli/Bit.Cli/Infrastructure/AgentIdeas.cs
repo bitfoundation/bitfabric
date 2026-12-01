@@ -73,6 +73,16 @@ public sealed class AgentIdeas
             new AgentWorks("reviewing its own work against the project's rules", "reviewed against the project's rules", 1.6),
             new AgentSays("Ready to try on your Test site", Done: true),
         ]),
+        new("Board", "#FB7185",
+        [
+            new YouSay("Which payment provider should my shop use? Show me on a board"),
+            new AgentWorks("reading each provider's prices and terms on its own site", "read 4 providers' prices and terms, each dated", 2.4),
+            new AgentWorks("building the board in the Workbench", "cards side by side, and a calculator for your sales", 2.2),
+            new AgentSays("It's open in your browser. Which ones shall I set up?"),
+            new YouSay("Stripe, and PayPal for the rest"),
+            new AgentWorks("setting up Stripe and PayPal in test mode", "Stripe and PayPal work in test mode", 2.2),
+            new AgentSays("The board stays in your Workbench to come back to", Done: true),
+        ]),
         new("Fix", "#F59E0B",
         [
             new YouSay("Checkout fails since this morning. Find out why and fix it"),
