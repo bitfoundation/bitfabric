@@ -54,6 +54,11 @@
     }
 }
 
+// The start is the right edge in a right-to-left page, so the card clears that edge's safe area.
+.lp-reconnect:dir(rtl) {
+    inset-inline-start: max(16px, env(safe-area-inset-right, 0px));
+}
+
 .lp-reconnect-busy, .lp-reconnect-down {
     display: flex;
     flex-shrink: 0;
