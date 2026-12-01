@@ -189,6 +189,8 @@ What the app logs can be read **inside the app**, on any device and in every env
 
 Every project sends its telemetry through [bit Belemetry](https://github.com/bitfoundation/bitplatform/tree/develop/src/Utilities/Belemetry): logs, traces and metrics over OTLP (the Aspire dashboard, Datadog, New Relic etc.) and to Azure Application Insights, and errors to Sentry as Issues. [`ConfigureAppTelemetry`](../src/Shared/Infrastructure/Extensions/BelemetryOptionsExtensions.cs) adds each exporter whose setting is there: `OTEL_EXPORTER_OTLP_ENDPOINT`, `ApplicationInsights:ConnectionString` or `Sentry:Dsn`.
 
+The CD builds every app with the `APPLICATION_INSIGHTS_CONNECTION_STRING` secret as `ApplicationInsights:ConnectionString`, the server and the clients alike, since the clients read no setting at run time. Application Insights tells apps apart by their cloud role, which is the environment and the service name (`[Production]/serverapi`, `[Test]/Bit.Fabric.Client.Web`), so Test and Production can share a resource; OTLP backends get the environment as `deployment.environment.name` (See `ConfigureAppTelemetry`).
+
 * **Server.Api** and **Server.Web**
 
     Requests, EF Core commands, Hangfire jobs, HttpClient calls and FusionCache, besides the app's own logs, activities and meters.
@@ -196,13 +198,15 @@ Every project sends its telemetry through [bit Belemetry](https://github.com/bit
     connections, Identity's sign-ins, sign-ups and token checks, and authentication and authorization results (See
     `ConfigureTelemetry` in `WebApplicationBuilderExtensions.cs`).
 
-    **Sampling** is enabled to reduce costs: unknown/unhandled exceptions and slow activities are always captured (100%), while known/transient exceptions, warnings, and info logs are sampled at **5%**. See [`AppBelemetryProcessor.cs`](../src/Server/Bit.Fabric.Server.Shared/Infrastructure/Services/AppBelemetryProcessor.cs) and [`AppLoggingSampler.cs`](../src/Server/Bit.Fabric.Server.Shared/Infrastructure/Services/AppLoggingSampler.cs).
+    **Sampling** is enabled to reduce costs: unknown/unhandled exceptions and slow activities are always captured (100%), while known/transient exceptions, warnings, and info logs are sampled at **5%**. See [`AppBelemetryProcessor.cs`](../src/Shared/Infrastructure/Services/AppBelemetryProcessor.cs) and [`AppLoggingSampler.cs`](../src/Server/Bit.Fabric.Server.Shared/Infrastructure/Services/AppLoggingSampler.cs).
 
 ### 📱 Client Applications
 
 * **Client.Web**, **Client.Windows** and **Client.Maui**
 
     The page's own telemetry (page views, clicks, web vitals, JavaScript errors and fetch calls), besides the app's .NET logs, traces and metrics. Page views, clicks, sessions and the ids that recognize a device wait for the Analytics consent (See `ConsentService`). A deployment's dashboard gets it through `Belemetry:OtlpEndpoint` (See In a Deployment, below).
+
+    **Sampling** follows the servers' rule, through the same `AppBelemetryProcessor`, which the clients add where they run on the device: unexpected errors and spans slower than a second are kept, while known/transient exceptions, the other logs and the other spans are kept at **5%**, decided on the trace id, so a kept request keeps its client and server spans together. Each kept item carries its ratio, so OTLP backends and Application Insights count it for the ones dropped. `ClientExceptionHandlerBase` marks the entry it logs for a known or transient exception, as `ApiServerExceptionHandler` marks the request's span. In the browser, the page's own telemetry goes from the page to the exporters whole: Belemetry samples it only by whole sessions, which would drop their errors too ([bitplatform#15573](https://github.com/bitfoundation/bitplatform/issues/15573) asks for a sampler there that keeps them). In the Windows, Android and iOS apps it passes through the processor like the rest.
 
     Client.Maui also runs `Sentry.Maui`, for crashes only: Belemetry's Sentry exporter sends every other error, as in the other projects.
 
@@ -240,8 +244,9 @@ https://localhost:2229
 A Docker Compose deployment runs the dashboard next to the apps, on the server's loopback
 (`bitfabric-internal/.github/agents/deploy.agent.md` says how to open it). It keeps its telemetry in SQLite on a volume,
 so a restart or a deployment doesn't lose it, and holds 100,000 logs and 100,000 traces at most. Outside Development the
-server sends it about 5% of its ordinary logs and fast successful spans, and every unexpected error and every span slower
-than a second, though not always the rest of its trace (`AppLoggingSampler` and `AppBelemetryProcessor`).
+servers and the apps send it about 5% of their ordinary logs and fast successful spans, and every unexpected error and
+every span slower than a second, though not always the rest of its trace (`AppLoggingSampler` and
+`AppBelemetryProcessor`).
 
 The app's pages and its Windows, Android and iOS apps send the dashboard their errors, and their logs and traces once
 the user consents. They can't reach the gRPC endpoint the servers use inside the Compose network, so they post over
@@ -388,6 +393,9 @@ provider outage does not take an otherwise healthy instance out of the load bala
   grpc-status other than 0) and an unreachable collector fail it.
 - **`aspireDashboard`**: lists the resources of the dashboard's telemetry API with `AspireDashboard:ApiKey`, the call the
   dev MCP's telemetry tools make. A key the dashboard refuses fails it.
+- **`appInsights`**: posts an envelope without data, which Application Insights refuses without storing anything, to the
+  ingestion endpoint of `ApplicationInsights:ConnectionString`. An unknown instrumentation key ("Invalid instrumentation
+  key"), throttling and a resource that only accepts Entra ID tokens fail it.
 - **`smtp`**: connects, runs STARTTLS when `EnableSsl` is on, signs in when credentials are set, then quits without sending.
 - **`emailDelivery`**: reads the DNS of the domain of `Email:DefaultFromEmail`, the address every mail is sent from, so it
   needs no setting of its own. Without an SPF record, with one that ends in `+all` (any server may send as the domain),
@@ -444,10 +452,11 @@ quota problem therefore shows up in the check the same way it would in the featu
 In development, `sms`,
 `cloudflare`,
 `entraId`, `appleSignIn`, `googleSignIn`, `gitHubSignIn`, `twitterSignIn`, `facebookSignIn`, `webPush`, `firebase`, `apns`,
+`appInsights`,
 and the AI checks are registered only when their settings are present. In any other environment they are always
 registered, and one without settings says "... is not configured", and `/bitfabric/v1/health` marks its entry `isNotConfigured`, so
 a monitor shows it as a setup gap rather than as a failing dependency. It reports Healthy, as the app works without it,
-so `/health` stays Healthy, except `sms`, `cloudflare` and, in Production, the backup check, which report
+so `/health` stays Healthy, except `sms`, `cloudflare`, `appInsights` and, in Production, the backup check, which report
 Degraded: important flows rely on SMS, and nothing shows the others aren't working until it costs, so a deployment that
 forgot their settings gets noticed. If your project doesn't use one of them, remove its code, check included.
 
@@ -460,6 +469,7 @@ it, so a missing setting is a choice rather than a gap.
 
 `smtp`, `emailDelivery`, `websites`, `webPush`, `firebase`, `apns`, `otlp`, `aspireDashboard`,
 `cloudflare`,
+`appInsights`,
 the sign-in checks, `reCaptcha` and the AI checks are registered with
 `AddCachedCheck`, which reuses a healthy result for 5 minutes (1 minute for `azureSignalR`, `otlp` and `aspireDashboard`, 30 seconds for `websites`, 30 minutes for
 `emailDelivery`, whose DNS lookups also keep each answer for its TTL). Probes that arrive together share one run. A

@@ -62,14 +62,20 @@ public static partial class Program
                 options.Prerender = BmotionPrerenderMode.Animate;
             });
 
-            // Sends the browser's and the server's logs, traces and metrics to the OTLP endpoint the OTEL_ variables name, such as the Aspire dashboard's.
+            // The server's and the pages' logs, traces and metrics go where the apps' go, through the exporters
+            // ConfigureAppTelemetry adds (AddClientCoreProjectServices applies it): the OTLP endpoint the OTEL_ variables name,
+            // which is the Aspire dashboard's while one runs (the app host's ASPIRE_DASHBOARD_OTLP_ENDPOINT_URL, in
+            // Properties/launchSettings.json), and Application Insights when the build wrote its connection string in.
             services.AddBitBelemetryServices(options =>
             {
                 options.ServiceName = "Bit.Fabric.Workbench";
-                // With no consent banner, a visitor's browser reports errors only, while a developer's sends everything.
-                options.Consent.Default = builder.Environment.IsDevelopment() ? BelemetryFeatures.All : BelemetryFeatures.Errors;
+                // With no consent banner, a visitor's browser sends what the apps send before a yes, while a developer's sends everything.
+                options.Consent.Default = builder.Environment.IsDevelopment() ? BelemetryFeatures.All : ConsentService.TelemetryWithoutAnalytics;
                 options.Server.CollectDotnetTelemetry = true;
                 options.Server.IgnoredRequestPaths.AddRange(["/_framework", "/_content", "/_blazor"]);
+                options.AddMeters("Microsoft.AspNetCore.Hosting", "Microsoft.AspNetCore.Http.Connections");
+                // The apps' sampling. The logs too, as no AppLoggingSampler runs here.
+                options.AddProcessor(new AppBelemetryProcessor(exportEverything: builder.Environment.IsDevelopment(), sampleLogs: true));
             });
 
             services.AddWorkbenchServices(configuration);
