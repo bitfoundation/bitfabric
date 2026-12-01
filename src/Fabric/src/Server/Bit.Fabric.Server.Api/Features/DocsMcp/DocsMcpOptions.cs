@@ -1,7 +1,7 @@
 namespace Bit.Fabric.Server.Api;
 
 /// <summary>
-/// The bit platform documentation MCP server at /docs-mcp. Usable as is: every tool but the source code ones answers
+/// bit Fabric's public MCP server at /public-mcp. Usable as is: every tool but the source code ones answers
 /// without settings, and those say why they don't until <see cref="CodeIndex"/> names a data directory.
 /// </summary>
 public class DocsMcpOptions
