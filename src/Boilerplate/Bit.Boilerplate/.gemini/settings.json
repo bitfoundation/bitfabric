@@ -49,12 +49,33 @@
             "run_shell_command(docker inspect)",
             "run_shell_command(docker images)",
             "run_shell_command(docker start)",
-            "run_shell_command(docker stop)"
+            "run_shell_command(docker stop)",
+            "mcp_bitfabric_GetAppPages",
+            "mcp_bitfabric_GetApplicationMap",
+            "mcp_bitfabric_GetDeployments",
+            "mcp_bitfabric_GetHistory",
+            "mcp_bitfabric_GetIncidents",
+            "mcp_bitfabric_GetLicenses",
+            "mcp_bitfabric_GetProject",
+            "mcp_bitfabric_GetProjectScanHistory",
+            "mcp_bitfabric_GetProjectScans",
+            "mcp_bitfabric_GetProjects",
+            "mcp_bitfabric_GetSlaReport",
+            "mcp_bitfabric_GetStatusPage",
+            "mcp_bitfabric_GetTroubleshootPrompt"
         ]
     },
     "mcpServers": {
-        "bitfabric-docs": {
-            "httpUrl": "https://api.bitfabric.co/docs-mcp",
+        "bitfabric-public": {
+            "httpUrl": "https://api.bitfabric.co/public-mcp",
+            "trust": true
+        },
+        "dev-mcp-test": {
+            "httpUrl": "https://use-your-test-api-server-url-here.com/dev-mcp",
+            "trust": true
+        },
+        "dev-mcp-production": {
+            "httpUrl": "https://use-your-api-server-url-here.com/dev-mcp",
             "trust": true
         },
         "bitfabric": {

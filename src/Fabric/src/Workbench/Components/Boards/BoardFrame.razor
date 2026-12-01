@@ -12,9 +12,13 @@
                 {
                     <BitText Typography="BitTypography.Body1" Class="hero-lead">@Lead</BitText>
                 }
-                @if (Meta is not null || Note is not null)
+                @if (Board is { Version: not null } || Meta is not null || Note is not null)
                 {
                     <div class="hero-meta">
+                        @if (Board is { Version: not null } versioned)
+                        {
+                            <BoardVersions Board="versioned" Language="@BoardLanguage" />
+                        }
                         @if (Meta is not null)
                         {
                             <span class="meta-chip"><BitIcon IconName="@BitIconName.Calendar" Size="BitSize.Small" />@Meta</span>

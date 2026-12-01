@@ -43,12 +43,9 @@ public partial class TestsAssemblyInitializer
             aspireAppBuilder.Resources.Remove(res);
 
         // The following resources are not that much useful in tests and just add to the startup time, so we remove them from the application.
-        // Matched by name because some of them (OtlpLoopbackResource, CloudflareTunnelInstallerResource) are internal types.
+        // Matched by name because some of them (OtlpLoopbackResource) are internal types.
         string[] typeNamesToBeRemoved = [
             "OtlpLoopbackResource",
-            nameof(Aspire.Hosting.ApplicationModel.CloudflareTunnelResource),
-            nameof(Aspire.Hosting.ApplicationModel.CloudflareQuickTunnelResource),
-            "CloudflareTunnelInstallerResource",
             nameof(DbGateContainerResource),
         ];
 

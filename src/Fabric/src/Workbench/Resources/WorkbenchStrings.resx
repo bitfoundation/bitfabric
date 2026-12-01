@@ -4611,6 +4611,12 @@
     <data name="BoardKindReport" xml:space="preserve">
         <value>Reports</value>
     </data>
+    <data name="BoardVersion" xml:space="preserve">
+        <value>Version {0}</value>
+    </data>
+    <data name="BoardVersions" xml:space="preserve">
+        <value>What changed</value>
+    </data>
     <data name="ProgressPlan" xml:space="preserve">
         <value>Plan</value>
     </data>
@@ -4664,6 +4670,9 @@
     </data>
     <data name="GetStartedBoardButton" xml:space="preserve">
         <value>Get started</value>
+    </data>
+    <data name="GetStartedBoardVersion1" xml:space="preserve">
+        <value>First version: from the home page to a new project, on its two pages.</value>
     </data>
     <data name="TelemetryTitle" xml:space="preserve">
         <value>Telemetry</value>

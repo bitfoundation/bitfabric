@@ -1,7 +1,7 @@
 namespace Bit.Fabric.Server.Api.Features.DocsMcp;
 
 /// <summary>
-/// What the address an agent connected with asks of /docs-mcp: <c>docs-mcp?libraries=all&amp;project=...</c>. Read once
+/// What the address an agent connected with asks of /public-mcp: <c>public-mcp?libraries=all&amp;project=...</c>. Read once
 /// per session (See DocsMcpServer.ConfigureSession), since every request of a session carries the same address.
 /// </summary>
 /// <param name="EveryLibrary">Whether every bit library's tools are listed (libraries=all), or BlazorUI's and Butil's alone.</param>

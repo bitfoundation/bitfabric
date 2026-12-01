@@ -5369,11 +5369,20 @@
     <data name="DeployBoardSummary" xml:space="preserve">
         <value>From your changes to your users, drawn for this project.</value>
     </data>
+    <data name="DeployBoardVersion1" xml:space="preserve">
+        <value>First version: from your changes to your users, drawn for this project.</value>
+    </data>
     <data name="PaymentsBoardTitle" xml:space="preserve">
         <value>Taking payments</value>
     </data>
     <data name="PaymentsBoardSummary" xml:space="preserve">
         <value>Who keeps what from a sale, on the web and in the stores.</value>
+    </data>
+    <data name="PaymentsBoardVersion1" xml:space="preserve">
+        <value>First version: who keeps what from a sale, on the web and in the stores, with a calculator.</value>
+    </data>
+    <data name="PaymentsBoardVersion2" xml:space="preserve">
+        <value>Added a check on each provider and a Submit button, because you asked to pick which providers to set up.</value>
     </data>
     <data name="HomeBoardsTitle" xml:space="preserve">
         <value>Boards, not walls of text</value>
@@ -5603,6 +5612,12 @@
     <data name="BoardKindReport" xml:space="preserve">
         <value>Reports</value>
     </data>
+    <data name="BoardVersion" xml:space="preserve">
+        <value>Version {0}</value>
+    </data>
+    <data name="BoardVersions" xml:space="preserve">
+        <value>What changed</value>
+    </data>
     <data name="ProgressPlan" xml:space="preserve">
         <value>Plan</value>
     </data>
@@ -5738,7 +5753,40 @@
     <data name="AddBuildingBoardSummary" xml:space="preserve">
         <value>From the list to the form and the map: the buildings page, step by step.</value>
     </data>
+    <data name="AddBuildingBoardVersion1" xml:space="preserve">
+        <value>First version: from the list to the form and the map, step by step.</value>
+    </data>
     <data name="AddBuildingBoardLead" xml:space="preserve">
         <value>How someone adds a landmark building, told on the page itself.</value>
+    </data>
+    <data name="ReconnectConnectionLost" xml:space="preserve">
+        <value>Connection lost</value>
+    </data>
+    <data name="ReconnectReconnecting" xml:space="preserve">
+        <value>Reconnecting...</value>
+    </data>
+    <data name="ReconnectReconnectingAttempt" xml:space="preserve">
+        <value>Reconnecting, attempt {0}...</value>
+    </data>
+    <data name="ReconnectFailed" xml:space="preserve">
+        <value>Can't reach the server</value>
+    </data>
+    <data name="ReconnectRejected" xml:space="preserve">
+        <value>The server ended this page's session</value>
+    </data>
+    <data name="ReconnectPaused" xml:space="preserve">
+        <value>The connection is paused</value>
+    </data>
+    <data name="ReconnectResumeFailed" xml:space="preserve">
+        <value>The connection couldn't resume</value>
+    </data>
+    <data name="ReconnectTryAgain" xml:space="preserve">
+        <value>Try again</value>
+    </data>
+    <data name="ReconnectReload" xml:space="preserve">
+        <value>Reload</value>
+    </data>
+    <data name="ReconnectResume" xml:space="preserve">
+        <value>Resume</value>
     </data>
 </root>

@@ -2,7 +2,7 @@ using ModelContextProtocol.Protocol;
 
 namespace Bit.Fabric.Server.Api.Features.DocsMcp;
 
-/// <summary>What the tools /docs-mcp answers itself return, and how they read their arguments.</summary>
+/// <summary>What the tools /public-mcp answers itself return, and how they read their arguments.</summary>
 internal static class DocsMcpToolResults
 {
     public static CallToolResult Succeeded(string text)

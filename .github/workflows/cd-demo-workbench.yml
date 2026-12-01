@@ -64,6 +64,15 @@ jobs:
     - name: Create project with bit new
       run: bit new Bit.Boilerplate --framework net10.0 --module Admin --multitenant --appInsights --ads --cloudflare --template-package "${{ env.BIT_TEMPLATE_PACKAGE }}" --yes --no-build --no-format --no-migration --no-trust
 
+    # bit Fabric's own Application Insights resource, not the demos': the Demos environment holds bit Fabric's connection
+    # string under a name of its own, since APPLICATION_INSIGHTS_CONNECTION_STRING there is the demos' resource.
+    - name: Update core appsettings.json
+      uses: devops-actions/variable-substitution@2344e258b5e8b1bd83b53f14271a410f7a4f5a44 # v3.1.0
+      with:
+        files: 'Bit.Boilerplate/**/appsettings*json'
+      env:
+        ApplicationInsights.ConnectionString: ${{ secrets.FABRIC_APPLICATION_INSIGHTS_CONNECTION_STRING }}
+
     - name: Publish
       working-directory: Bit.Boilerplate
       run: dotnet publish src/Workbench/Bit.Boilerplate.Workbench.csproj -c Release -o ../server -p:Version="${{ vars.APP_VERSION}}" -p:AspNetCoreHostingModel=OutOfProcess

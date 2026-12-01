@@ -21,7 +21,7 @@ public static class DockerComposePublishingExtensions
         /// the deploy job supplies: the connection strings and parameters of
         /// the generated <c>.env</c>, the <c>serverweb.env</c> (and <c>serverapi.env</c>) files, and the environment's own
         /// <c>AppCertificate</c>. The Lighthouse service's image goes to the registry with the apps', and the service runs
-        /// locked down on a network of its own that only the api joins. The api keeps the source code index of its /docs-mcp
+        /// locked down on a network of its own that only the api joins. The api keeps the source code index of its /public-mcp
         /// on a <c>docs-mcp</c> volume.
         /// </summary>
         public void ConfigureDockerComposePublishing(
@@ -142,7 +142,7 @@ public static class DockerComposePublishingExtensions
                     service.AddVolume(new Volume { Name = "app-certificate", Type = "bind", Source = "./app-certificate", Target = "/app-certificate", ReadOnly = true });
                 });
 
-            // The source code index of the api's /docs-mcp (See DocsMcpCodeIndexer): the codebase-memory command line it
+            // The source code index of the api's /public-mcp (See DocsMcpCodeIndexer): the codebase-memory command line it
             // installs, the sources of the newest bit platform tag and their index - minutes of work a tag - kept across
             // deployments on a volume of their own. It is mounted over /home/app, the home of the aspnet image's app user,
             // which nothing else of the app uses: Docker fills a new volume with what the image holds at its target,
@@ -291,7 +291,7 @@ public static class DockerComposePublishingExtensions
                 // alone. The migrations, made from the api's service above, stay off it.
                 composeFile.Networks["lighthouse"] = new Network { Name = "lighthouse", Driver = "bridge" };
 
-                // The api's /docs-mcp volume, which it is given above.
+                // The api's docs-mcp volume, which it is given above for the source code index of /public-mcp.
                 composeFile.AddVolume(new Volume { Name = "docs-mcp", Driver = "local" });
                 composeFile.Services[lighthouse.Resource.Name].Networks = ["lighthouse"];
                 api.Networks.Add("lighthouse");

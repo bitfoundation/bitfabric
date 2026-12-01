@@ -414,7 +414,7 @@ public class LicenseTests
         Assert.AreEqual(second.ProjectId, (await someoneElse.GetController<ILicenseController>().GetLicenses(TestContext.CancellationToken)).Single().ProjectId);
     }
 
-    /// <summary>What the docs MCP server asks of a project's id: a trial or any team's license in force, the weeks of grace included.</summary>
+    /// <summary>What the public MCP server asks of a project's id: a trial or any team's license in force, the weeks of grace included.</summary>
     [TestMethod]
     public async Task TheLicenseStatus_Should_FollowTheTrialAndTheLicenses()
     {
