@@ -428,6 +428,15 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
         if (disconnected is 0 && await DbContext.Monitorings.AnyAsync(project => project.Id == id, cancellationToken) is false)
             throw new ResourceNotFoundException(Localizer[nameof(AppStrings.ResourceNotFoundException)]);
 
+        // Counted as soon as the row changed, so a cleanup below that fails, and a retry that then changes nothing, still
+        // leave the disconnection counted once. The cleanup doesn't change this row.
+        var monitoring = await DbContext.Monitorings.AsNoTracking().FirstAsync(project => project.Id == id, cancellationToken);
+
+        if (disconnected is not 0)
+        {
+            GrowthMetrics.Disconnected(problem: null, monitoring.Environment);
+        }
+
         // The approval's tokens go: bit Fabric keeps no key to an app it no longer watches. The app has no way to be told
         // (the template has no RFC 7009 revocation endpoint), so its session of bit Fabric ends when it expires, or at once
         // from the app's own Settings, Sessions.
@@ -437,13 +446,6 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
         // woken for an app nobody watches.
         await DbContext.ProjectIncidents.Where(incident => incident.MonitoringId == id && incident.EndedAt == null)
                                         .ExecuteUpdateAsync(setters => setters.SetProperty(incident => incident.NextEscalationAt, (DateTimeOffset?)null), cancellationToken);
-
-        var monitoring = await DbContext.Monitorings.AsNoTracking().FirstAsync(project => project.Id == id, cancellationToken);
-
-        if (disconnected is not 0)
-        {
-            GrowthMetrics.Disconnected(problem: null, monitoring.Environment);
-        }
 
         return monitoring.Map();
     }

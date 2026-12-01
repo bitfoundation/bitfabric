@@ -62,10 +62,13 @@ public partial class NewProjectLineSteps
 
     private async Task Copy(string text)
     {
+        // What the line was made of when it was copied, before an option picked while the write is pending changes it
+        var (arguments, computer, isInstaller) = (Arguments, Answers.Computer.ToString(), text == InstallLine);
+
         await clipboard.WriteText(text);
         copiedText = text;
 
-        SiteMetrics.LineCopied(Arguments, Answers.Computer.ToString(), isInstaller: text == InstallLine);
+        SiteMetrics.LineCopied(arguments, computer, isInstaller);
     }
 
     /// <summary>The line's words, each kept on one piece, so a line wraps between words and never inside an option like --database.</summary>
