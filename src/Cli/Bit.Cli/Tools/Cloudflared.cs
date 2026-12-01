@@ -1,0 +1,108 @@
+﻿using System.Runtime.InteropServices;
+using System.Text.RegularExpressions;
+using Bit.Cli.Infrastructure;
+
+namespace Bit.Cli.Tools;
+
+/// <summary>
+/// cloudflared, which gives bit share its link: a TryCloudflare quick tunnel, which needs no Cloudflare account. bit runs a
+/// copy of its own, of this version, from its tools folder.
+/// </summary>
+public static partial class Cloudflared
+{
+    public const string Version = "2026.11.2";
+
+    private static readonly Dictionary<string, string> fileSha256 = new(StringComparer.Ordinal)
+    {
+        ["cloudflared-windows-amd64.exe"] = "555b46c85582461d189cac30d14ad05480d612613801be9f110b8ce08c5b2113",
+        ["cloudflared-linux-amd64"] = "56f13335143ec0e22772963290683a84a04114a35ec64cbc794a4d39ff9bb8cf",
+        ["cloudflared-linux-arm64"] = "04a7b7f08bce85d56b26ffe1fdbfbb21a074495a363d16f0783c40e25b5c5281",
+        ["cloudflared-linux-arm"] = "d219494581180764c6d2454409691bb06879d01b43cdeae12476070a7e4e4762",
+        ["cloudflared-darwin-amd64.tgz"] = "6153d9ec629174882a3adbff2f7dc5a24b4f3bdd7ccc38eaa84fba26eb890311",
+        ["cloudflared-darwin-arm64.tgz"] = "f6d58eeec91ad1ec5fd1f7e4a587303772929b2625be5d24068033851c36ff55"
+    };
+
+    /// <summary>The release's file for this machine. Windows on Arm runs the x64 one, as there is no Arm build for Windows.</summary>
+    public static string? ReleaseFile(CliEnvironment environment) => (environment.Os, environment.Architecture) switch
+    {
+        (HostOs.Windows, Architecture.X64 or Architecture.Arm64) => "cloudflared-windows-amd64.exe",
+        (HostOs.Linux, Architecture.X64) => "cloudflared-linux-amd64",
+        (HostOs.Linux, Architecture.Arm64) => "cloudflared-linux-arm64",
+        (HostOs.Linux, Architecture.Arm) => "cloudflared-linux-arm",
+        (HostOs.MacOS, Architecture.X64) => "cloudflared-darwin-amd64.tgz",
+        (HostOs.MacOS, Architecture.Arm64) => "cloudflared-darwin-arm64.tgz",
+        _ => null
+    };
+
+    public static string ReleaseFileUrl(string file) => $"https://github.com/cloudflare/cloudflared/releases/download/{Version}/{file}";
+
+    public static string ExecutablePath(CliEnvironment environment) => Path.Combine(Folder(environment), Version, environment.IsWindows ? "cloudflared.exe" : "cloudflared");
+
+    /// <summary>
+    /// The settings bit runs it with, instead of the user's own <c>~/.cloudflared/config.yml</c>, which may name a tunnel of
+    /// theirs that a quick tunnel isn't.
+    /// </summary>
+    public static string ConfigPath(CliEnvironment environment) => Path.Combine(Folder(environment), "config.yml");
+
+    private static string Folder(CliEnvironment environment) => Path.Combine(environment.BitDirectory, "tools", "cloudflared");
+
+    public static async Task<string> EnsureAsync(CliEnvironment environment, HttpMessageHandler handler, CancellationToken cancellationToken)
+    {
+        var executable = ExecutablePath(environment);
+
+        if (File.Exists(executable) is false)
+        {
+            var file = ReleaseFile(environment) ?? throw new PlatformNotSupportedException($"cloudflared has no build for {environment.Os} on {environment.Architecture}.");
+            var url = ReleaseFileUrl(file);
+            var content = await VerifiedDownload.GetAsync(handler, url, fileSha256[file], $"cloudflared {Version}", cancellationToken);
+
+            Directory.CreateDirectory(Path.GetDirectoryName(executable)!);
+            var download = executable + ".download";
+
+            if (file.EndsWith(".tgz", StringComparison.Ordinal))
+            {
+                if (await VerifiedDownload.ExtractAsync(content, "cloudflared", download, cancellationToken) is false)
+                    throw new InvalidDataException($"{url} has no cloudflared.");
+            }
+            else
+            {
+                await File.WriteAllBytesAsync(download, content, cancellationToken);
+            }
+
+            VerifiedDownload.Install(download, executable);
+        }
+
+        if (File.Exists(ConfigPath(environment)) is false)
+        {
+            await File.WriteAllTextAsync(ConfigPath(environment), "# bit share runs cloudflared with these settings, rather than the ones in ~/.cloudflared.\nno-autoupdate: true\n", cancellationToken);
+        }
+
+        return executable;
+    }
+
+    /// <summary>
+    /// A quick tunnel to the origin. An https origin on this machine is reached without checking its certificate, which is
+    /// a development certificate cloudflared doesn't trust on Windows, and the connection never leaves the machine.
+    /// </summary>
+    public static ProcessSpec QuickTunnel(CliEnvironment environment, Uri origin) => new()
+    {
+        FileName = ExecutablePath(environment),
+        EndsWithBit = true,
+        Arguments = ["tunnel", "--config", ConfigPath(environment), "--no-autoupdate", "--url", origin.GetLeftPart(UriPartial.Authority), .. (origin.Scheme == Uri.UriSchemeHttps && origin.IsLoopback ? new[] { "--no-tls-verify" } : [])]
+    };
+
+    /// <summary>The link a line of cloudflared's output announces. Its words are joined by hyphens, which tells it from api.trycloudflare.com in an error.</summary>
+    public static string? LinkIn(string line) => LinkRegex().Match(line) is { Success: true } match ? match.Value : null;
+
+    /// <summary>Whether the line says Cloudflare's edge reached cloudflared, from which on the link opens.</summary>
+    public static bool IsConnected(string line) => line.Contains("Registered tunnel connection", StringComparison.Ordinal);
+
+    /// <summary>The message of a line cloudflared logs as an error.</summary>
+    public static string? ErrorIn(string line) => ErrorRegex().Match(line) is { Success: true } match ? match.Groups["message"].Value.Trim() : null;
+
+    [GeneratedRegex(@"https://[a-z0-9]+(-[a-z0-9]+)+\.trycloudflare\.com", RegexOptions.IgnoreCase)]
+    private static partial Regex LinkRegex();
+
+    [GeneratedRegex(@"^\S+\s+(ERR|FTL)\s+(?<message>.+)$")]
+    private static partial Regex ErrorRegex();
+}

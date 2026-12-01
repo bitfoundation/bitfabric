@@ -117,7 +117,8 @@ building, told on the buildings page itself with a `BoardFlow`.
   repeat the board in the chat.
 - On a board that asks for picks, tell them to submit when they're done, and wait on your task for it rather than asking
   them to paste the picks into the chat.
-- To show it to someone on another machine, share it the way the **workbench** skill's section 6 says.
+- Offer a link that opens on their phone or another computer too, made the way the **workbench** skill's section 6
+  says.
 
 ## 6. Keep it or let it go
 

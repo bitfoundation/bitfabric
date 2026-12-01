@@ -126,7 +126,7 @@ bit run android
 bit run ios
 ```
 
-- Without a platform, it starts the project the way `bit new` does at its end: `aspire start` with Aspire, or a build and `dotnet run` of the servers without it. It opens the app in your browser, and the Aspire dashboard with Aspire, and keeps it running until you close the terminal or press Ctrl+C.
+- Without a platform, it starts the project the way `bit new` does at its end: `aspire start` with Aspire, or a build and `dotnet run` of the servers without it. It opens the app in your browser, and the Aspire dashboard with Aspire, and keeps it running until you close the terminal or press Ctrl+C. For a link to the app that opens on your phone or another computer, run [bit share](#bit-share) in another terminal.
 - `android` uses a connected device or a running emulator. Without one, it gets the Android emulator ready in the Android SDK the build uses: it installs the emulator when it's missing, and when there's no virtual device yet, a Google APIs system image for this machine's CPU (x86_64 or arm64-v8a) at the Android version the app targets, and a virtual device, `bit_android_<version>`, with 8 GB of storage for debug installs. On Windows, when the SDK's folder needs administrator rights for that, Windows asks once. It starts the device, waits up to 10 minutes for it to boot, and turns off its autofill and stylus handwriting, because Google's "Save password?" and the keyboard's stylus sheets cover the app and take Back presses. Then it builds, installs and starts the app with `dotnet build -t:Run`.
 - `ios` runs the app in the iOS simulator and `macos` on the Mac, both on macOS only. `windows` builds and starts Client.Windows, on Windows only.
 - When this machine can't build that app yet, it says so and leaves the installing to `bit setup --platforms <platform>`.
@@ -153,6 +153,20 @@ bit codespace delete
 - In the codespace, on a new one, it waits for the dev container's `bit setup` to finish, brings the branch up to date when that's a fast-forward, and runs `bit run` in your terminal. It forwards the ports of the app, of a standalone api and of the Aspire dashboard to the same ports on your machine, so the `localhost` addresses `bit run` shows, and the app's own `ServerAddress`, work as they do locally, and opens the app in your browser once it answers (`--no-open` doesn't). Ctrl+C stops it.
 - The codespace keeps running until it's idle for its timeout, 30 minutes unless you changed it in your GitHub settings, and GitHub deletes a stopped one after its retention period. `bit codespace stop` stops it at once, and `bit codespace delete` deletes it, after asking, and saying when it has changes that aren't committed or pushed. `bit codespace code` opens it in VS Code, or with `--web` in VS Code for the Web, creating it first when there's none.
 - bit runs the project through the codespace's SSH server, which bit Boilerplate's dev container has (`ghcr.io/devcontainers/features/sshd`). Codespaces reads the dev container from `.devcontainer` at the repository's root, where `bit new` puts the project.
+
+## bit share
+
+Gives an address on this machine a public https link that opens on any other device, such as your phone or a teammate's computer:
+
+```bash
+bit share 5000
+bit share https://localhost:5001/boards
+```
+
+- It takes a port, which stands for `http://localhost:<port>`, or an address, and keeps a path in the link. It prints the link once it opens, and keeps it open until you press Ctrl+C or close the terminal. The next `bit share` gets another link.
+- Anyone who has the link can open it while it's open, so give it only to the people it's for. It works while this machine is on and something answers at the address.
+- Today the link is a Cloudflare quick tunnel ([TryCloudflare](https://try.cloudflare.com)), which needs no account and is meant for trying things out, under Cloudflare's terms and with no uptime guarantee. bit downloads its own `cloudflared` the first time, checked against the SHA-256 of its release, and runs it with settings of its own rather than the ones in `~/.cloudflared`. It ends with bit, even when bit is stopped by its process id.
+- An https address on this machine is reached without checking its certificate: a development certificate, which `cloudflared` can't check on Windows, and the connection never leaves the machine.
 
 ## bit diff
 
@@ -511,7 +525,7 @@ When another bit is the one to run the command, bit takes it from `~/.bitplatfor
 When the project is on an older bit Boilerplate than the newest bit, bit says so with every command, and `bit diff` shows what changed.
 
 - `bit diff` always runs with the newest bit of all, and looks for it every time. It upgrades the project to the version of the bit that runs it, so an older one would stop at its own version.
-- Every command does this except `bit new`, which always takes the newest bit, and `bit remove`, `bit decode`, `bit trust`, `bit update`, `bit about` and `bit telemetry`, which don't read the project. `bit --version` and `--help` are the installed bit's own.
+- Every command does this except `bit new`, which always takes the newest bit, and `bit remove`, `bit decode`, `bit trust`, `bit share`, `bit update`, `bit about` and `bit telemetry`, which don't read the project. `bit --version` and `--help` are the installed bit's own.
 - It happens before bit reads the command, so a command or an option that only the other bit knows still reaches it, exactly as it was typed.
 - `bit setup`, `bit clean`, `bit rename` and a command with `--project` go by the folder they're given, not the one they run in. `bit setup` with a repository's address checks right after cloning it.
 - bit looks the other bit up, and downloads it, from its own folder, so the project's `global.json` and `NuGet.config` have no say in it: it works before the project's .NET SDK is installed.
@@ -536,7 +550,7 @@ When the project is on an older bit Boilerplate than the newest bit, bit says so
 - **Trust entries**, only for the folder `bit new` created or the one you pass to `bit trust`: `projects` in `~/.claude.json`, `trustedFolders` in `~/.copilot/config.json`, `[projects]` in `~/.codex/config.toml`, `~/.gemini/trustedFolders.json`, and VS Code's trust store in `~/.vscode-shared/sharedStorage/state.vscdb` (only while VS Code isn't running). Each file keeps everything else in it. To undo, delete the entry, or use each tool's own trust settings.
 - **bit itself**, when a newer version is out or a project needs another one: a copy for the run in `~/.bitplatform/cli`, then, when that copy is newer, `dotnet tool update --global Bit.Cli` once the run ends.
 - **Secrets, environments and pull request and Actions settings** of your GitHub repository, only with `bit pipeline`, after you confirm or with `--yes`.
-- **oasdiff**, for `bit api`, in `~/.bitplatform/tools`.
+- **oasdiff**, for `bit api`, and **cloudflared**, for `bit share`, in `~/.bitplatform/tools`.
 - **Its own folder**, `~/.bitplatform`: `settings.json`, the template cache, logs, telemetry not sent yet, the repositories `bit diff` creates, and in `keys` the keys `bit pipeline` and `bit keys android` create, which only your user can read on macOS and Linux.
 
 ## Telemetry

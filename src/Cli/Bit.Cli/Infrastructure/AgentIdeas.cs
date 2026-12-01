@@ -16,7 +16,9 @@ public sealed class AgentIdeas
         new("Run", "#A3E635",
         [
             new YouSay("Run the web app"),
-            new AgentWorks("starting the web app", "the app is running", 2.4),
+            new AgentWorks("starting the web app", "the app is running at localhost:5030", 2.4),
+            new AgentSays("Want a link that opens on your phone too?"),
+            new YouSay("Yes"),
             new AgentSays("Open calm-river-42.trycloudflare.com on any device you like"),
             new YouSay("Now run the Android app on my mobile"),
             new AgentWorks("building it for Android and installing it on your phone", "it's open on your phone", 2.6),
