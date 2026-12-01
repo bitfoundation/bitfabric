@@ -113,4 +113,41 @@ public class ReleaseNotesTests
         Assert.IsFalse(ReleaseNotesCatalog.Latest.IsPrerelease);
         Assert.AreEqual(ReleaseNotesCatalog.All[0], ReleaseNotesCatalog.Newest);
     }
+
+    /// <summary>
+    /// The package caps bit outdated moves a project's packages from bit Boilerplate no higher than: one file per version, which
+    /// package-caps.yml writes when the version is published, joins its release notes' entry, and the api gives it to anyone.
+    /// </summary>
+    [TestMethod]
+    public async Task TheApi_Should_GiveAVersionsPackageCapsPerDotNetVersion()
+    {
+        Assert.IsNotEmpty(PackageCapsCatalog.All, "At least one version has its package caps.");
+
+        foreach (var (version, caps) in PackageCapsCatalog.All)
+        {
+            Assert.IsNotNull(ReleaseNotesCatalog.Find(version), $"{version}'s package caps go with its release notes.");
+            CollectionAssert.AreEquivalent(new[] { "net10.0", "net11.0" }, caps.Frameworks.Keys.ToArray(), $"{version} has the caps of both .NET versions a project can be made for.");
+
+            foreach (var (framework, packages) in caps.Frameworks)
+            {
+                Assert.AreEqual(version, packages.GetValueOrDefault("Bit.BlazorUI"), $"{version} on {framework} brings its own bit BlazorUI.");
+                foreach (var database in new[] { "Microsoft.EntityFrameworkCore.SqlServer", "Npgsql.EntityFrameworkCore.PostgreSQL", "Microsoft.EntityFrameworkCore.Sqlite", "MySql.EntityFrameworkCore" })
+                {
+                    Assert.IsTrue(packages.ContainsKey(database), $"{version} on {framework} has {database}, as its caps take every database option.");
+                }
+            }
+        }
+
+        await using var server = new AppTestServer();
+        await server.Build().Start(TestContext.CancellationToken);
+        await using var anonymous = server.CreateAppClient();
+        var releaseNotes = anonymous.GetController<IReleaseNotesController>();
+        var (newest, expected) = PackageCapsCatalog.All.MaxBy(caps => caps.Key, ReleaseNotesCatalog.VersionComparer.Instance);
+
+        var given = await releaseNotes.GetPackageCaps(newest, TestContext.CancellationToken);
+        Assert.AreEqual(newest, given.Version);
+        CollectionAssert.AreEquivalent(expected.Frameworks["net10.0"].ToArray(), given.Frameworks["net10.0"].ToArray());
+
+        await Assert.ThrowsExactlyAsync<ResourceNotFoundException>(() => releaseNotes.GetPackageCaps("10.7.0", TestContext.CancellationToken), "A version without package caps answers 404.");
+    }
 }
