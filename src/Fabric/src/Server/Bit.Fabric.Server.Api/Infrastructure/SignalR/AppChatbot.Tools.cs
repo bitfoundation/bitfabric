@@ -13,7 +13,7 @@ public partial class AppChatbot
     /// Returns the current date and time based on the user's timezone.
     /// </summary>
     [Description("Returns the current date and time based on the user's timezone.")]
-    [McpServerTool(Name = nameof(GetCurrentDateTime))]
+    [McpServerTool(Name = nameof(GetCurrentDateTime), Title = "Get the current date and time", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     private string GetCurrentDateTime([Required, Description("User's timezone id")] string timeZoneId)
     {
         try
@@ -96,7 +96,7 @@ public partial class AppChatbot
     /// Returns the list of available application pages with their relative URLs and descriptions.
     /// </summary>
     [Description("Returns the list of available application pages, each with its relative URL and a short description. Call this tool whenever the user asks to find, open or navigate to a specific page/section of the app, then use the returned relative URL (e.g. /dashboard) with the NavigateToPage tool.")]
-    [McpServerTool(Name = nameof(GetAppPages))]
+    [McpServerTool(Name = nameof(GetAppPages), Title = "List the app's pages", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     private object GetAppPages()
     {
         return PageUrls.GetPages();

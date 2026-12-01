@@ -15,6 +15,7 @@
     "chat.defaultConfiguration": {
         "approvals": "assisted"
     },
+    "chat.permissions.assisted.instructions": "The tools of the bitfabric-docs, dev-mcp-test, dev-mcp-production and bitfabric MCP servers only read, so approve them without asking, except bitfabric's AcknowledgeIncident, PostIncidentUpdate, RunProjectScans, ScheduleMaintenance and SetProjectScanSettings: they change a project for its whole team, so ask me before each call.",
     "chat.agent.maxRequests": 1000,
     "chat.tools.terminal.autoApprove": {
         "dotnet": true,

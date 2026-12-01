@@ -49,7 +49,21 @@
             "run_shell_command(docker inspect)",
             "run_shell_command(docker images)",
             "run_shell_command(docker start)",
-            "run_shell_command(docker stop)"
+            "run_shell_command(docker stop)",
+            "mcp_bitfabric_GetAppPages",
+            "mcp_bitfabric_GetApplicationMap",
+            "mcp_bitfabric_GetCurrentDateTime",
+            "mcp_bitfabric_GetDeployments",
+            "mcp_bitfabric_GetHistory",
+            "mcp_bitfabric_GetIncidents",
+            "mcp_bitfabric_GetLicenses",
+            "mcp_bitfabric_GetProject",
+            "mcp_bitfabric_GetProjectScanHistory",
+            "mcp_bitfabric_GetProjectScans",
+            "mcp_bitfabric_GetProjects",
+            "mcp_bitfabric_GetSlaReport",
+            "mcp_bitfabric_GetStatusPage",
+            "mcp_bitfabric_GetTroubleshootPrompt"
         ]
     },
     "mcpServers": {

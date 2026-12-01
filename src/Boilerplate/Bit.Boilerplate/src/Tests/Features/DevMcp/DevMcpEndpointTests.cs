@@ -107,6 +107,65 @@ public class DevMcpEndpointTests
         //#endif
     }
 
+    /// <summary>
+    /// Every tool states the MCP spec's five tool annotations, so an AI client tells a tool that only reads, which the
+    /// project's AI client settings run without asking, from one that changes something. Every /dev-mcp tool only reads.
+    /// </summary>
+    [TestMethod]
+    public async Task EveryTool_Should_StateItsAnnotations()
+    {
+        await using var server = new AppTestServer();
+        await server.Build().Start(TestContext.CancellationToken);
+        await using var client = server.CreateAppClient();
+
+        var (_, grant) = await DevMcpTestUtils.SignInAsGlobalAdmin(client, TestContext.CancellationToken);
+        await using var _ = grant;
+        var accessToken = await DevMcpTestUtils.AccessToken(client);
+
+        await using var devClient = await DevMcpTestUtils.Connect(server, accessToken, "dev-mcp", TestContext.CancellationToken);
+        var devTools = await devClient.ListToolsAsync(cancellationToken: TestContext.CancellationToken);
+        Assert.IsNotEmpty(devTools);
+
+        foreach (var tool in devTools)
+        {
+            AssertAnnotated(tool);
+            Assert.AreEqual(true, tool.ProtocolTool.Annotations!.ReadOnlyHint, $"{tool.Name} is on /dev-mcp, which only reads.");
+            Assert.AreEqual(false, tool.ProtocolTool.Annotations.OpenWorldHint, $"{tool.Name} reads the deployment it runs in.");
+        }
+
+        //#if (signalR == true)
+        await using var chatbotClient = await DevMcpTestUtils.Connect(server, accessToken, "mcp", TestContext.CancellationToken);
+        var chatbotTools = await chatbotClient.ListToolsAsync(cancellationToken: TestContext.CancellationToken);
+        Assert.IsNotEmpty(chatbotTools);
+
+        foreach (var tool in chatbotTools)
+        {
+            AssertAnnotated(tool);
+        }
+
+        Assert.AreEqual(true, chatbotTools.Single(tool => tool.Name == "GetCurrentDateTime").ProtocolTool.Annotations!.ReadOnlyHint);
+        Assert.AreEqual(true, chatbotTools.Single(tool => tool.Name == "GetAppPages").ProtocolTool.Annotations!.ReadOnlyHint);
+        //#endif
+    }
+
+    private static void AssertAnnotated(McpClientTool tool)
+    {
+        var annotations = tool.ProtocolTool.Annotations;
+
+        Assert.IsNotNull(annotations, $"{tool.Name} has no annotations, so a client has to assume it might change something.");
+        Assert.IsFalse(string.IsNullOrWhiteSpace(annotations.Title), $"{tool.Name} has no title.");
+        Assert.IsNotNull(annotations.ReadOnlyHint, $"{tool.Name} doesn't say whether it only reads.");
+        Assert.IsNotNull(annotations.DestructiveHint, $"{tool.Name} doesn't say whether it is destructive.");
+        Assert.IsNotNull(annotations.IdempotentHint, $"{tool.Name} doesn't say whether it is idempotent.");
+        Assert.IsNotNull(annotations.OpenWorldHint, $"{tool.Name} doesn't say whether it reaches an open world.");
+
+        if (annotations.ReadOnlyHint is true)
+        {
+            Assert.AreEqual(false, annotations.DestructiveHint, $"{tool.Name} only reads, so it destroys nothing.");
+            Assert.AreEqual(true, annotations.IdempotentHint, $"{tool.Name} only reads, so calling it again changes nothing.");
+        }
+    }
+
     [TestMethod]
     public async Task DevMcpTools_Should_WorkWithoutElevatedAccess()
     {

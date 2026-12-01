@@ -50,6 +50,45 @@ public partial class DocsMcpTests
         Assert.Contains("SearchBitBlazorUI", all);
     }
 
+    /// <summary>
+    /// Every tool states the MCP spec's five tool annotations, whatever its own server says (here: nothing, as DeepWiki
+    /// and codebase-memory leave them out), so the project's AI client settings run them without asking, apart from the
+    /// feedback, which reaches people. A renamed tool takes a title of its own, as its server's spells out its old name.
+    /// </summary>
+    [TestMethod]
+    public async Task EveryTool_Should_StateItsAnnotations()
+    {
+        await using var platform = new FakeBitPlatform();
+        await using var server = await StartServer(platform);
+        await using var mcp = await Connect(server, "libraries=all");
+
+        var tools = (await mcp.ListToolsAsync(cancellationToken: TestContext.CancellationToken)).ToDictionary(tool => tool.Name);
+
+        foreach (var tool in tools.Values)
+        {
+            var annotations = tool.ProtocolTool.Annotations;
+
+            Assert.IsNotNull(annotations, $"{tool.Name} has no annotations, so a client has to assume it might change something.");
+            Assert.IsFalse(string.IsNullOrWhiteSpace(annotations.Title), $"{tool.Name} has no title.");
+            Assert.IsNotNull(annotations.DestructiveHint, $"{tool.Name} doesn't say whether it is destructive.");
+            Assert.IsNotNull(annotations.IdempotentHint, $"{tool.Name} doesn't say whether it is idempotent.");
+            Assert.IsNotNull(annotations.OpenWorldHint, $"{tool.Name} doesn't say whether it reaches an open world.");
+            Assert.AreEqual(tool.Name is not "SendBitPlatformFeedback", annotations.ReadOnlyHint, $"{tool.Name}: only the feedback changes something.");
+
+            if (annotations.ReadOnlyHint is true)
+            {
+                Assert.AreEqual(false, annotations.DestructiveHint, $"{tool.Name} only reads, so it destroys nothing.");
+                Assert.AreEqual(true, annotations.IdempotentHint, $"{tool.Name} only reads, so calling it again changes nothing.");
+            }
+        }
+
+        Assert.AreEqual("Ask about a GitHub repository", tools["AskGitHubRepository"].ProtocolTool.Annotations!.Title);
+        Assert.AreEqual("Find bit platform symbols", tools["FindBitPlatformSymbols"].ProtocolTool.Annotations!.Title);
+        Assert.AreEqual(true, tools["AskGitHubRepository"].ProtocolTool.Annotations!.OpenWorldHint, "DeepWiki answers about any public repository.");
+        Assert.AreEqual(false, tools["SearchBmage"].ProtocolTool.Annotations!.OpenWorldHint, "A library's server answers from its own build.");
+        Assert.AreEqual(false, tools["FindBitPlatformSymbols"].ProtocolTool.Annotations!.OpenWorldHint, "The index holds bit platform's own code.");
+    }
+
     [TestMethod]
     public async Task EveryTool_Should_Answer()
     {

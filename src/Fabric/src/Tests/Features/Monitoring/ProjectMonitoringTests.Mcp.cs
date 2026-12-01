@@ -55,6 +55,75 @@ public partial class ProjectMonitoringTests
         }
     }
 
+    /// <summary>
+    /// Every tool on <c>/mcp</c> states the MCP spec's five tool annotations, and the AI client settings bit Boilerplate
+    /// ships run exactly the read-only ones without asking (bitfabric-internal/specs/mcp-tool-annotations.md): Claude Code's
+    /// permissions.allow and Gemini CLI's tools.allowed name each of them, and the instructions of VS Code's assisted
+    /// permissions name every tool that changes something.
+    /// </summary>
+    [TestMethod]
+    public async Task EveryTool_Should_StateItsAnnotations_AndTheTemplatesAIClients_Should_RunOnlyTheReadOnlyOnesWithoutAsking()
+    {
+        await using var server = await StartServer(new FakeCustomerApp());
+        await using var client = await SignInWithATeamOfTheirOwn(server);
+        await using var mcp = await ConnectToMcp(server, await AccessTokenOf(client));
+
+        var tools = await mcp.ListToolsAsync(cancellationToken: TestContext.CancellationToken);
+
+        foreach (var tool in tools)
+        {
+            var annotations = tool.ProtocolTool.Annotations;
+
+            Assert.IsNotNull(annotations, $"{tool.Name} has no annotations, so a client has to assume it might change something.");
+            Assert.IsFalse(string.IsNullOrWhiteSpace(annotations.Title), $"{tool.Name} has no title.");
+            Assert.IsNotNull(annotations.ReadOnlyHint, $"{tool.Name} doesn't say whether it only reads.");
+            Assert.IsNotNull(annotations.DestructiveHint, $"{tool.Name} doesn't say whether it is destructive.");
+            Assert.IsNotNull(annotations.IdempotentHint, $"{tool.Name} doesn't say whether it is idempotent.");
+            Assert.IsNotNull(annotations.OpenWorldHint, $"{tool.Name} doesn't say whether it reaches an open world.");
+        }
+
+        string[] reads = [.. tools.Where(tool => tool.ProtocolTool.Annotations!.ReadOnlyHint is true).Select(tool => tool.Name).Order(StringComparer.Ordinal)];
+        string[] changes = [.. tools.Where(tool => tool.ProtocolTool.Annotations!.ReadOnlyHint is false).Select(tool => tool.Name)];
+
+        var template = TemplateFolder();
+        var jsonOptions = new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true };
+
+        using var claude = JsonDocument.Parse(File.ReadAllText(Path.Combine(template, ".claude", "settings.json")), jsonOptions);
+        string[] claudeRules = [.. claude.RootElement.GetProperty("permissions").GetProperty("allow").EnumerateArray().Select(rule => rule.GetString()!)];
+        Assert.AreSequenceEqual(reads, AllowedTools(claudeRules, "mcp__bitfabric__"), "Claude Code runs every read-only tool without asking, and only those.");
+        Assert.DoesNotContain(rule => rule is "mcp__bitfabric" || rule.StartsWith("mcp__bitfabric__*", StringComparison.Ordinal), claudeRules, "A rule for the whole server would run the tools that change something too.");
+
+        using var gemini = JsonDocument.Parse(File.ReadAllText(Path.Combine(template, ".gemini", "settings.json")), jsonOptions);
+        string[] geminiAllowed = [.. gemini.RootElement.GetProperty("tools").GetProperty("allowed").EnumerateArray().Select(tool => tool.GetString()!)];
+        Assert.AreSequenceEqual(reads, AllowedTools(geminiAllowed, "mcp_bitfabric_"), "Gemini CLI runs every read-only tool without asking, and only those.");
+        Assert.IsFalse(gemini.RootElement.GetProperty("mcpServers").GetProperty("bitfabric").TryGetProperty("trust", out var trust) && trust.GetBoolean(), "Trusting the server would run the tools that change something too.");
+
+        using var vsCode = JsonDocument.Parse(File.ReadAllText(Path.Combine(template, ".vscode", "settings.json")), jsonOptions);
+        var instructions = vsCode.RootElement.GetProperty("chat.permissions.assisted.instructions").GetString()!;
+        foreach (var name in changes)
+        {
+            Assert.Contains(name, instructions, $"VS Code's assisted permissions ask before {name}.");
+        }
+
+        static string[] AllowedTools(IEnumerable<string> entries, string prefix)
+            => [.. entries.Where(entry => entry.StartsWith(prefix, StringComparison.Ordinal)).Select(entry => entry[prefix.Length..]).Order(StringComparer.Ordinal)];
+    }
+
+    /// <summary>bit Boilerplate's folder in this repository, whose AI client settings name bit Fabric's tools.</summary>
+    private static string TemplateFolder()
+    {
+        for (var folder = new DirectoryInfo(AppContext.BaseDirectory); folder is not null; folder = folder.Parent)
+        {
+            var template = Path.Combine(folder.FullName, "src", "Boilerplate", "Bit.Boilerplate");
+
+            if (Directory.Exists(Path.Combine(template, ".claude")))
+                return template;
+        }
+
+        Assert.Fail($"bit Boilerplate's folder isn't above {AppContext.BaseDirectory}.");
+        return null!;
+    }
+
     [TestMethod]
     public async Task AProjectsHealth_AndAFailingPart_Should_ComeBackByTheAppsOwnNames()
     {
