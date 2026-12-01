@@ -11,7 +11,7 @@ public partial class ProjectConfiguration : IEntityTypeConfiguration<Project>
                .IsUnique()
                .HasFilter($"\"{nameof(Project.BitProjectId)}\" IS NOT NULL");
 
-        // What the docs MCP server's check and the trial and conversion figures look projects up by, across teams.
+        // What the public MCP server's check and the trial and conversion figures look projects up by, across teams.
         builder.HasIndex(project => project.BitProjectId);
     }
 }

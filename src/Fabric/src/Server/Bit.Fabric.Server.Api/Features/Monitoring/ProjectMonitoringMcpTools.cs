@@ -41,7 +41,7 @@ public partial class ProjectMonitoringMcpTools(AppDbContext dbContext,
 
     private const string ConfirmFirst = "It changes the project for the whole team, so first tell the user exactly what you are about to do and call it only once they have confirmed in the conversation.";
 
-    [McpServerTool(Name = nameof(GetProjects), Title = "List the projects and their environments", ReadOnly = true, OpenWorld = false)]
+    [McpServerTool(Name = nameof(GetProjects), Title = "List the projects and their environments", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     [Description("Lists every project of the user's team in bit Fabric, those needing someone first. A project is one of their apps; it has a License (Licensed until a date, LicenseEndingSoon within a month, LicenseInGrace for two weeks after it ended while bit CLI keeps working, LicenseEnded, Trial until a date, TrialEnded, None, or Unknown while bit Fabric doesn't know the project's id yet) and one environment per deployment bit Fabric monitors, such as Production and Test. Each environment has its health right now: Operational; Degraded, some parts don't work while the app itself does; Down; NeedsReconnecting, bit Fabric's approval in the app stopped working, so nothing is read until a team member reconnects it on the environment's Settings tab; Disconnected, a team member disconnected it on its Settings tab, so nothing is read until someone reconnects it; NotCheckedYet, its first checks are running; or NoData. Each environment also has its uptime over the last 30 days, the days of those 30 a check found it down or a part failing, as its card's day bars show them, the typical (median) and the slowest 5% response time of its home page over the last 24 hours past any cache (the server's own time), the typical time a visitor waits for it through the cache in front of the app when one answers it, the parts not working right now by the app's own names, its ongoing incident, a cache warning, and when it was last checked. Call it first for any question about the user's projects or apps, such as \"are my projects healthy?\", \"how did they do this month?\" or \"which licenses end soon?\". The other tools take an environment by its name as listed here, such as \"Orbit\" for Production or \"Orbit (Test)\", or by its address.")]
     public async Task<JsonElement> GetProjects(
         [Description("The IANA time zone the last 30 days are counted in, such as \"Asia/Tehran\": the user's own when they say it. UTC when left out.")] string? timeZone = null,
@@ -77,7 +77,7 @@ public partial class ProjectMonitoringMcpTools(AppDbContext dbContext,
                                           .Select(day => new DayWithProblems(day.Date, $"{day.Tone}", day.DownMinutes, day.DegradedMinutes))]))]))]));
     }
 
-    [McpServerTool(Name = nameof(GetLicenses), Title = "List the team's licenses", ReadOnly = true, OpenWorld = false)]
+    [McpServerTool(Name = nameof(GetLicenses), Title = "List the team's licenses", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     [Description("Lists the licenses the user's team holds for its projects, newest first: the project each is for, the first commit of the project's git history it names, its plan (free), when it was issued and until when it lasts, where it stands (InForce; EndingSoon, within a month, so renew it; InGrace, ended less than two weeks ago while bit CLI keeps working; Ended), and who got it. A license goes into the project's bit.json from bitfabric.co's license page, which bit CLI links to, or with bit license; this tool never gives the license itself.")]
     public async Task<JsonElement> GetLicenses(CancellationToken cancellationToken = default)
     {
@@ -118,7 +118,7 @@ public partial class ProjectMonitoringMcpTools(AppDbContext dbContext,
         _ => $"{license.Kind}"
     };
 
-    [McpServerTool(Name = nameof(GetProject), Title = "Show a project in detail", ReadOnly = true, OpenWorld = false)]
+    [McpServerTool(Name = nameof(GetProject), Title = "Show a project in detail", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     [Description("Shows one project in detail, as its Overview does: its health, every part of the app from its last health report grouped by category, each with its status (Healthy, Degraded, Unhealthy, or NotConfigured: its settings are missing, which is a setup finding rather than an outage), the app's own message about it, what it proves, how long it took against its limit in milliseconds, when a reused result was measured, and since when it has been in that status; the build it runs, its last deployment and restart, a maintenance window it is in right now, and where it is checked from with each location's newest reading.")]
     public async Task<JsonElement> GetProject([Description(ProjectParameter)] string project, CancellationToken cancellationToken = default)
     {
@@ -181,7 +181,7 @@ public partial class ProjectMonitoringMcpTools(AppDbContext dbContext,
             checkedFrom));
     }
 
-    [McpServerTool(Name = nameof(GetTroubleshootPrompt), Title = "Get the prompt to troubleshoot a project with the AI that works on its code", ReadOnly = true, OpenWorld = false)]
+    [McpServerTool(Name = nameof(GetTroubleshootPrompt), Title = "Get the prompt to troubleshoot a project with the AI that works on its code", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     [Description("Returns the prompt a project's Troubleshoot button shows, in English, as Markdown, for the AI that works on the app's code (Claude Code, Codex, Copilot or another) in its repository: when the environment needs reconnecting, why bit Fabric can't read its health report, the addresses of the OAuth flow it uses, and what to check for that problem; otherwise how the app is doing, the parts that fail and since when, the build that runs and how to investigate with the project's own troubleshoot skill and dev MCP. Call it when the user asks how to fix a project, why it needs reconnecting, or what to tell their coding AI; give them the prompt as it is, or follow it yourself when you work in that repository.")]
     public async Task<JsonElement> GetTroubleshootPrompt([Description(ProjectParameter)] string project, CancellationToken cancellationToken = default)
     {
@@ -197,7 +197,7 @@ public partial class ProjectMonitoringMcpTools(AppDbContext dbContext,
         return Result(new TroubleshootPrompt(new ProjectRef(found.Id, found.Name), $"{prompt.Kind}", prompt.Prompt));
     }
 
-    [McpServerTool(Name = nameof(GetApplicationMap), Title = "Show a project's application map", ReadOnly = true, OpenWorld = false)]
+    [McpServerTool(Name = nameof(GetApplicationMap), Title = "Show a project's application map", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     [Description("Shows what an app depends on and talks to, as its Application map tab draws it: every part its last health report names (its database, cache, file storage, email, SMS, push, AI services, sign-in providers and the like, by the app's own names), grouped by category, each with what lies behind it when the app's report names it (the outside service, such as Twilio behind SMS, its host and an AI part's model), its status (Healthy, Degraded, Unhealthy, or NotConfigured: its settings are missing, a setup finding rather than an outage), since when, when the app last really ran it, how long that took, its typical (average) and slowest time over the last 24 hours in milliseconds, how many of the last 24 hours' rounds found it failing or degraded, and the ongoing incident about it. Call it for questions such as \"what does my app depend on?\" or \"which of my app's services is slow?\".")]
     public async Task<JsonElement> GetApplicationMap([Description(ProjectParameter)] string project, CancellationToken cancellationToken = default)
     {
@@ -235,7 +235,7 @@ public partial class ProjectMonitoringMcpTools(AppDbContext dbContext,
         return Result(new ApplicationMap(new ProjectRef(found.Id, found.Name), map.CheckedAt, map.HomePageMs, groups));
     }
 
-    [McpServerTool(Name = nameof(GetIncidents), Title = "List incidents", ReadOnly = true, OpenWorld = false)]
+    [McpServerTool(Name = nameof(GetIncidents), Title = "List incidents", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     [Description("Lists incidents, ongoing ones first, then the newest: what broke, its impact (Down, or Degraded when some parts failed while the app worked), when it began and ended and how long it took, the parts it was about by the app's own names, whether a deployment shortly before it is its likely cause, whether it happened during maintenance, who acknowledged it, the story of its updates, who was alerted and whether each alert arrived, and once it is over a prompt for the team's AI agent to find the cause in the app's logs. Incidents bit Fabric opened from the checks close by themselves once the checks pass again.")]
     public async Task<JsonElement> GetIncidents(
         [Description(ProjectParameter + " Leave it out for every project of the team.")] string? project = null,
@@ -277,7 +277,7 @@ public partial class ProjectMonitoringMcpTools(AppDbContext dbContext,
         return Result(new IncidentList([.. incidents.OrderByDescending(incident => incident.Ongoing).ThenByDescending(incident => incident.StartedAt)]));
     }
 
-    [McpServerTool(Name = nameof(GetHistory), Title = "Show a project's history", ReadOnly = true, OpenWorld = false)]
+    [McpServerTool(Name = nameof(GetHistory), Title = "Show a project's history", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     [Description("Shows how a project did day by day, as its History tab does: for each day the app's uptime and its minutes down and degraded, from its incidents, and whether maintenance was planned that day; each part of the app with its uptime over the span and the days it had trouble; the incidents, deployments, restarts and maintenance windows of the span. Days run midnight to midnight in the time zone given, the project's own when none is.")]
     public async Task<JsonElement> GetHistory(
         [Description(ProjectParameter)] string project,
@@ -327,7 +327,7 @@ public partial class ProjectMonitoringMcpTools(AppDbContext dbContext,
             [.. history.Maintenance.Select(window => new Maintenance(window.Id, window.Title, window.StartsAt, window.EndsAt, window.RepeatsWeekly))]));
     }
 
-    [McpServerTool(Name = nameof(GetDeployments), Title = "List a project's deployments and what each changed", ReadOnly = true, OpenWorld = false)]
+    [McpServerTool(Name = nameof(GetDeployments), Title = "List a project's deployments and what each changed", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     [Description("Lists the deployments of a project's environment that bit Fabric saw, newest first, as its Deployments tab does: when each went out, the app's version with its commit, the bit platform template version and whether it upgraded the template, and every setting of the app it changed, with its value before and after it. The settings are what the app reports to bit Fabric right after each deployment: how it renders (its Blazor mode and pre-rendering), caching (output caching, a CDN's edge cache, purging Cloudflare's), security (the HSTS and Content-Security-Policy headers, rate limits, two factor for everyone, passkeys, open sign-up), its languages, its store ids and the minimum app versions it requires, telemetry, the .NET version and the options the project was created with; never a secret. A deployment bit Fabric saw before it read settings, or whose settings it couldn't read, has none. It also gives the settings as the app reported them last. Call it for questions such as \"what did my last deployment change?\", \"when did we upgrade the template?\" or \"is output caching on?\".")]
     public async Task<JsonElement> GetDeployments(
         [Description(ProjectParameter)] string project,
@@ -370,7 +370,7 @@ public partial class ProjectMonitoringMcpTools(AppDbContext dbContext,
         return document.RootElement.Clone();
     }
 
-    [McpServerTool(Name = nameof(GetSlaReport), Title = "Show a project's SLA report", ReadOnly = true, OpenWorld = false)]
+    [McpServerTool(Name = nameof(GetSlaReport), Title = "Show a project's SLA report", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     [Description("Shows a month's SLA report, as the SLA tab does: the app's availability against the target the owner set, the downtime the target allows that month and how much of it is still affordable, how partial outages are weighed, the credit tier of the owner's contract the month falls into, each part of the app with its own availability, what was left out of the count (maintenance, time bit Fabric couldn't read the app, time before it watched it) and the last 12 months' figures. A month runs from midnight of its first day in the project's time zone; this month, so far, when none is given.")]
     public async Task<JsonElement> GetSlaReport(
         [Description(ProjectParameter)] string project,
@@ -428,7 +428,7 @@ public partial class ProjectMonitoringMcpTools(AppDbContext dbContext,
             [.. report.Months.Select(each => new SlaMonth(each.Year, each.Month, Round(each.Availability, 3), each.IsCurrent))]));
     }
 
-    [McpServerTool(Name = nameof(GetStatusPage), Title = "Show a project's status page", ReadOnly = true, OpenWorld = false)]
+    [McpServerTool(Name = nameof(GetStatusPage), Title = "Show a project's status page", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     [Description("Shows a project's public status page, as its Status page tab does: whether it is published and its address, the team's own host name for it and whether it is active yet, its languages, the overall state and each component (a part of the app as its users know it) with its state, the incidents it shows right now, whether maintenance is going on, and how many visitors follow it by push.")]
     public async Task<JsonElement> GetStatusPage([Description(ProjectParameter)] string project, CancellationToken cancellationToken = default)
     {

@@ -16,7 +16,7 @@ public partial class DevMcpHangfireTools
     /// <summary>Unguarded on purpose: nothing reaches a tool here without the endpoint's global-admin + 2FA authorization.</summary>
     private Guid CallerId => httpContextAccessor.HttpContext!.User.GetUserId();
 
-    [McpServerTool(Name = nameof(GetHangfireStats))]
+    [McpServerTool(Name = nameof(GetHangfireStats), Title = "Count the background jobs by state", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     [Description("Returns Hangfire job counts by state via JobStorage.GetMonitoringApi, not by querying Hangfire tables. Correct whether this deployment stores jobs in the shared database (jobs schema) or in an isolated SQLite file (Hangfire.UseIsolatedStorage). Recurring-job count is included. This is read-only: it cannot enqueue, retry, delete or trigger jobs.")]
     public string GetHangfireStats()
     {
@@ -46,7 +46,7 @@ public partial class DevMcpHangfireTools
         });
     }
 
-    [McpServerTool(Name = nameof(ListHangfireJobs))]
+    [McpServerTool(Name = nameof(ListHangfireJobs), Title = "List the background jobs in one state", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     [Description("Lists Hangfire jobs in one state with paging, via IMonitoringApi. State must be one of: succeeded, failed, scheduled, processing, enqueued, deleted, any. Optional argumentContains matches any argument as text. Optional fromUtc/toUtc filter on the state's timestamp. A succeeded job disappears after Hangfire.JobExpiration (see GetDeploymentInfo). Failed jobs do not expire. Does not enqueue, retry, delete or trigger jobs. Default queue is used when listing enqueued jobs if queue is omitted. Naming one state with no argumentContains/fromUtc/toUtc is the cheap call: the storage pages it and only that page is read, in the order Hangfire's own dashboard shows. Any filter, and state=any, instead scan the newest 500 of each state and page what matched - so a job older than that window is not found this way; narrow the state, or use GetHangfireJob when you know the id. Scanned in the result says which of the two happened. Job arguments are returned verbatim and are not redacted: a mail job carries its recipient and rendered body, so one-time codes and sign-in links are visible here. That is what this tool is for, and it is why the whole endpoint is global-admin only and every call is logged.")]
     public string ListHangfireJobs(
         [Required, Description("succeeded | failed | scheduled | processing | enqueued | deleted | any")] string state,
@@ -119,7 +119,7 @@ public partial class DevMcpHangfireTools
         }
     }
 
-    [McpServerTool(Name = nameof(GetHangfireJob))]
+    [McpServerTool(Name = nameof(GetHangfireJob), Title = "Show one background job", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     [Description("Fetches one Hangfire job by id, including method, arguments, state history and, for a failed job, the exception. Arguments are returned verbatim and unredacted, so a mail job's recipient and rendered body - one-time codes and sign-in links included - are visible. Returns not-found if the job has expired (Hangfire.JobExpiration) or never existed. Read-only.")]
     public string GetHangfireJob([Required, Description("Hangfire job id")] string jobId)
     {
@@ -172,7 +172,7 @@ public partial class DevMcpHangfireTools
         });
     }
 
-    [McpServerTool(Name = nameof(ListHangfireRecurringJobs))]
+    [McpServerTool(Name = nameof(ListHangfireRecurringJobs), Title = "List the recurring jobs", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     [Description("Lists Hangfire recurring jobs with cron, last and next execution, last job id and last error. Read through JobStorage.GetConnection().GetRecurringJobs, not the jobs tables. Does not add, update or trigger recurring jobs.")]
     public string ListHangfireRecurringJobs()
     {

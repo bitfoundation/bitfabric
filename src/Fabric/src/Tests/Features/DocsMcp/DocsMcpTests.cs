@@ -14,7 +14,7 @@ using ModelContextProtocol.Protocol;
 namespace Bit.Fabric.Tests.Features.DocsMcp;
 
 /// <summary>
-/// The bit platform's documentation MCP server at /docs-mcp, called over HTTP the way a coding agent calls it, with every
+/// bit Fabric's public MCP server at /public-mcp, called over HTTP the way a coding agent calls it, with every
 /// server it reaches stood in by <see cref="FakeBitPlatform"/>; and the same tools as the in-app assistant calls them.
 /// </summary>
 [TestClass, TestCategory("IntegrationTest")]
@@ -29,7 +29,7 @@ public partial class DocsMcpTests
         await using var server = await StartServer(platform);
         await using var mcp = await Connect(server);
 
-        Assert.AreEqual("bitfabric-docs", mcp.ServerInfo!.Name);
+        Assert.AreEqual("bitfabric-public", mcp.ServerInfo!.Name);
 
         var tools = (await mcp.ListToolsAsync(cancellationToken: TestContext.CancellationToken)).ToDictionary(tool => tool.Name);
 
@@ -49,6 +49,45 @@ public partial class DocsMcpTests
         Assert.Contains("SearchBmage", all);
         Assert.Contains("SearchBheadless", all);
         Assert.Contains("SearchBitBlazorUI", all);
+    }
+
+    /// <summary>
+    /// Every tool states the MCP spec's five tool annotations, whatever its own server says (here: nothing, as DeepWiki
+    /// and codebase-memory leave them out), so the project's AI client settings run them without asking, apart from the
+    /// feedback, which reaches people. A renamed tool takes a title of its own, as its server's spells out its old name.
+    /// </summary>
+    [TestMethod]
+    public async Task EveryTool_Should_StateItsAnnotations()
+    {
+        await using var platform = new FakeBitPlatform();
+        await using var server = await StartServer(platform);
+        await using var mcp = await Connect(server, "libraries=all");
+
+        var tools = (await mcp.ListToolsAsync(cancellationToken: TestContext.CancellationToken)).ToDictionary(tool => tool.Name);
+
+        foreach (var tool in tools.Values)
+        {
+            var annotations = tool.ProtocolTool.Annotations;
+
+            Assert.IsNotNull(annotations, $"{tool.Name} has no annotations, so a client has to assume it might change something.");
+            Assert.IsFalse(string.IsNullOrWhiteSpace(annotations.Title), $"{tool.Name} has no title.");
+            Assert.IsNotNull(annotations.DestructiveHint, $"{tool.Name} doesn't say whether it is destructive.");
+            Assert.IsNotNull(annotations.IdempotentHint, $"{tool.Name} doesn't say whether it is idempotent.");
+            Assert.IsNotNull(annotations.OpenWorldHint, $"{tool.Name} doesn't say whether it reaches an open world.");
+            Assert.AreEqual(tool.Name is not "SendBitPlatformFeedback", annotations.ReadOnlyHint, $"{tool.Name}: only the feedback changes something.");
+
+            if (annotations.ReadOnlyHint is true)
+            {
+                Assert.IsFalse(annotations.DestructiveHint, $"{tool.Name} only reads, so it destroys nothing.");
+                Assert.IsTrue(annotations.IdempotentHint, $"{tool.Name} only reads, so calling it again changes nothing.");
+            }
+        }
+
+        Assert.AreEqual("Ask about a GitHub repository", tools["AskGitHubRepository"].ProtocolTool.Annotations!.Title);
+        Assert.AreEqual("Find bit platform symbols", tools["FindBitPlatformSymbols"].ProtocolTool.Annotations!.Title);
+        Assert.IsTrue(tools["AskGitHubRepository"].ProtocolTool.Annotations!.OpenWorldHint, "DeepWiki answers about any public repository.");
+        Assert.IsFalse(tools["SearchBmage"].ProtocolTool.Annotations!.OpenWorldHint, "A library's server answers from its own build.");
+        Assert.IsFalse(tools["FindBitPlatformSymbols"].ProtocolTool.Annotations!.OpenWorldHint, "The index holds bit platform's own code.");
     }
 
     [TestMethod]
@@ -210,7 +249,7 @@ public partial class DocsMcpTests
                 Assert.Contains("Its source code tools read 11.0.0, the newest bit platform tag indexed so far.", mcp.ServerInstructions!);
             }
 
-            using (var served = JsonDocument.Parse(await server.CreateRawHttpClient().GetStringAsync(new Uri(server.ApiAppAddress, "docs-mcp/versions"), TestContext.CancellationToken)))
+            using (var served = JsonDocument.Parse(await server.CreateRawHttpClient().GetStringAsync(new Uri(server.ApiAppAddress, "public-mcp/versions"), TestContext.CancellationToken)))
             {
                 Assert.AreEqual("11.0.0", served.RootElement.GetProperty("latest").GetString());
                 Assert.AreEqual(1, served.RootElement.GetProperty("versions").GetArrayLength());
@@ -404,7 +443,7 @@ public partial class DocsMcpTests
         Assert.IsTrue(result.IsError);
         Assert.Contains("The source code index is not available: this server has no source code index configured", Text(result));
 
-        using var versions = JsonDocument.Parse(await server.CreateRawHttpClient().GetStringAsync(new Uri(server.ApiAppAddress, "docs-mcp/versions"), TestContext.CancellationToken));
+        using var versions = JsonDocument.Parse(await server.CreateRawHttpClient().GetStringAsync(new Uri(server.ApiAppAddress, "public-mcp/versions"), TestContext.CancellationToken));
         Assert.AreEqual(JsonValueKind.Null, versions.RootElement.GetProperty("latest").ValueKind);
         Assert.AreEqual(0, versions.RootElement.GetProperty("versions").GetArrayLength());
     }
@@ -496,7 +535,7 @@ public partial class DocsMcpTests
         Assert.Contains("not a tool GetBitLibraryTools lists", feedback, "Only the libraries' tools: feedback reaches people.");
     }
 
-    /// <summary>The server, with the far side of /docs-mcp stood in by <paramref name="platform"/>.</summary>
+    /// <summary>The server, with the far side of /public-mcp stood in by <paramref name="platform"/>.</summary>
     private async Task<AppTestServer> StartServer(FakeBitPlatform platform, CapturingSender? sender = null, Action<IServiceCollection>? configureServices = null, Action<Microsoft.Extensions.Configuration.ConfigurationManager>? configure = null)
     {
         await platform.Start(TestContext.CancellationToken);
@@ -505,7 +544,7 @@ public partial class DocsMcpTests
 
         await server.Build(configureTestServices: services =>
         {
-            // Last in the pipeline but the socket: everything /docs-mcp reaches is answered by the fake.
+            // Last in the pipeline but the socket: everything /public-mcp reaches is answered by the fake.
             services.AddHttpClient(DocsMcpHttp.ClientName).AddHttpMessageHandler(() => new FakeBitPlatform.Handler(platform));
 
             // These tests are about the documentation, not the license: every project gets it, unless a test says otherwise.
@@ -530,7 +569,7 @@ public partial class DocsMcpTests
     {
         var transport = new HttpClientTransport(new HttpClientTransportOptions
         {
-            Endpoint = new Uri(server.ApiAppAddress, query is null ? "docs-mcp" : $"docs-mcp?{query}"),
+            Endpoint = new Uri(server.ApiAppAddress, query is null ? "public-mcp" : $"public-mcp?{query}"),
             TransportMode = HttpTransportMode.StreamableHttp
         });
 
