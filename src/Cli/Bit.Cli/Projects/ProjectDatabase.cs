@@ -10,9 +10,10 @@ namespace Bit.Cli.Projects;
 
 /// <summary>
 /// The development database of a project, as its Aspire AppHost runs it: a container whose data is in a volume Aspire names
-/// after the AppHost (<c>&lt;app&gt;-&lt;hash&gt;-&lt;resource&gt;-data</c>), or a SQLite file in the temp folder. bit reads
-/// both from the AppHost's code, not from the template's names. A project without an AppHost keeps its database where its
-/// development settings point, which EF Core's tools reach.
+/// after the AppHost (<c>&lt;app&gt;-&lt;hash&gt;-&lt;resource&gt;-data</c>, or with a suffix of the AppHost's own after it,
+/// such as a PostgreSQL major's <c>-data-pg19</c>), or a SQLite file in the temp folder. bit reads the resource and the file
+/// from the AppHost's code and the volumes from Docker or Podman, not from the template's names. A project without an
+/// AppHost keeps its database where its development settings point, which EF Core's tools reach.
 /// </summary>
 public sealed partial class ProjectDatabase(CliServices cli, ProjectContext project)
 {
@@ -88,7 +89,20 @@ public sealed partial class ProjectDatabase(CliServices cli, ProjectContext proj
             : StepResult.Failed("Couldn't stop the app", DiagnosticCodes.FirstErrorLine(stop.Output), "Stop the app, then run bit db reset again.") with { Attempt = stop.Spec?.Attempt };
     }
 
-    /// <summary>Deletes the database server's container and its data volume, which the next start of the app creates again, empty.</summary>
+    /// <summary>
+    /// Whether a volume holds this AppHost's data of a resource: <c>&lt;app&gt;-&lt;hash&gt;-&lt;resource&gt;-data</c>, the name
+    /// Aspire's <c>WithDataVolume</c> gives it, or that name with a suffix the AppHost adds after it, such as bit Fabric's
+    /// <c>-data-pg19</c>, where each PostgreSQL major keeps its data apart. Another clone's or worktree's volumes have another
+    /// hash, and the AppHost's other resources another name, so they never match.
+    /// </summary>
+    public bool IsDataVolume(string volume, string resource)
+    {
+        var name = $"-{AppHostHash}-{resource}-data";
+        var at = volume.IndexOf(name, StringComparison.OrdinalIgnoreCase);
+        return at > 0 && (at + name.Length == volume.Length || volume[at + name.Length] is '-');
+    }
+
+    /// <summary>Deletes the database server's container and its data volumes, which the next start of the app creates again, empty.</summary>
     public async Task<StepResult> ResetContainerAsync(string resource, CancellationToken cancellationToken)
     {
         if (await ToolCatalog.ContainerCliAsync(cli.Runner, cli.Environment, cancellationToken) is not { } runtime)
@@ -99,8 +113,7 @@ public sealed partial class ProjectDatabase(CliServices cli, ProjectContext proj
         if (volumes.Succeeded is false)
             return StepResult.Failed("Couldn't list the volumes", DiagnosticCodes.FirstErrorLine(volumes.Output)) with { Attempt = volumes.Spec?.Attempt };
 
-        var suffix = $"-{AppHostHash}-{resource}-data";
-        var ours = volumes.OutputLines.Select(v => v.Trim()).Where(v => v.EndsWith(suffix, StringComparison.OrdinalIgnoreCase)).ToList();
+        var ours = volumes.OutputLines.Select(v => v.Trim()).Where(v => IsDataVolume(v, resource)).ToList();
 
         if (ours.Count == 0)
             return StepResult.Succeeded("Nothing to reset", $"{resource} has no data volume yet");
