@@ -1,0 +1,136 @@
+@inherits ExtensionPart
+
+<div class="tab">
+    @* What VS Code draws itself above the page: the editor's tabs, bit's beside the code. *@
+    <div class="editor-tabs" aria-hidden="true">
+        <span class="editor-tab active"><span class="tab-mark">b</span>bit<BitIcon IconName="@BitIconName.Cancel" Size="BitSize.Small" /></span>
+        <span class="editor-tab">README.md</span>
+        <span class="editor-tab">Program.cs</span>
+    </div>
+
+    <main class="home">
+        @if (IsLoading)
+        {
+            <div class="skeleton" aria-busy="true" aria-label="@T("Loading", "در حال بارگذاری")">
+                <BitShimmer Width="40%" Height="2.5rem" />
+                <BitShimmer Width="100%" Height="8rem" />
+                <div class="skeleton-columns">
+                    <BitShimmer Width="100%" Height="20rem" />
+                    <BitShimmer Width="100%" Height="20rem" />
+                </div>
+            </div>
+        }
+        else if (IsFailed)
+        {
+            <div class="state" role="alert">
+                <BitEmptyState IconName="@BitIconName.Warning" HeadingLevel="1" Title="@T("Couldn't read this project", "این پروژه خوانده نشد")"
+                               Description="@T("bit.json couldn't be read. Check that it is valid JSON, then try again.", "bit.json خوانده نشد. ببینید JSON معتبری است و دوباره امتحان کنید.")">
+                    <BitButton Color="BitColor.Info" Class="x-primary" IconName="@BitIconName.Refresh" OnClick="OnRetry">@T("Try again", "دوباره")</BitButton>
+                </BitEmptyState>
+            </div>
+        }
+        else if (Project is null)
+        {
+            <div class="state">
+                <BitEmptyState IconName="@BitIconName.FabricFolder" HeadingLevel="1" Title="@T("Open a bit project", "یک پروژه‌ی bit را باز کنید")"
+                               Description="@T("This page fills in when the folder open in VS Code is a project made with bit Boilerplate.", "این صفحه وقتی پر می‌شود که پوشه‌ی باز در VS Code پروژه‌ای ساخته‌شده با bit Boilerplate باشد.")">
+                    <div class="state-actions">
+                        <BitButton Color="BitColor.Info" Class="x-primary" Href="https://bitfabric.co/new" Target="_blank" IconName="@BitIconName.Add">@T("Make a new project", "ساختن پروژه‌ی تازه")</BitButton>
+                        <BitButton Variant="BitVariant.Text" Class="x-text" Href="https://bitfabric.co/setup" Target="_blank">@T("Set up an existing one", "راه انداختن پروژه‌ای که هست")</BitButton>
+                    </div>
+                </BitEmptyState>
+            </div>
+        }
+        else
+        {
+            var hidden = HiddenCards(Project);
+
+            <header class="hero">
+                <span class="mark" aria-hidden="true">b</span>
+                <div class="hero-text">
+                    <h1 class="hero-title">@Project.Name</h1>
+                    <span class="hero-facts">
+                        <span class="fact app-latin-digits" dir="ltr">bit @Project.TemplateVersion</span>
+                        <span class="fact"><BitIcon IconName="@BitIconName.BranchFork2" Size="BitSize.Small" /><span dir="ltr">@Project.Branch</span></span>
+                        <span class="fact folder" dir="ltr">@Project.Folder</span>
+                    </span>
+                </div>
+                <div class="hero-actions">
+                    @if (SharedWorkbench is { } workbench)
+                    {
+                        <BitButton Color="BitColor.Info" Class="x-primary" IconName="@BitIconName.ViewDashboard" Href="@($"{workbench.Url}/pages")" Target="_blank">@T("Open the Workbench", "باز کردن Workbench")</BitButton>
+                    }
+                    @if (hidden.Contains(ExtensionSamples.StarCard) is false)
+                    {
+                        @if (WasStarred || Store.IsStarred)
+                        {
+                            <span class="starred"><BitIcon IconName="@BitIconName.CheckMark" Size="BitSize.Small" />@T("Starred, thank you!", "ستاره داده شد، ممنون!")</span>
+                        }
+                        else
+                        {
+                            <BitButton Variant="BitVariant.Text" Class="x-text" IconName="@BitIconName.FavoriteStar" Loading="isStarring" OnClick="Star"
+                                       Title="@T("Like bit? Star it on GitHub", "bit را دوست دارید؟ در GitHub به آن ستاره بدهید")">
+                                @T("Star on GitHub", "ستاره در GitHub")
+                            </BitButton>
+                        }
+                    }
+                </div>
+            </header>
+
+            <UpdateNotice Store="Store" Release="@(Project.Release ?? ExtensionSamples.Current)" CurrentVersion="@Project.TemplateVersion" IsNewer="@(Project.Release is not null)" Wide />
+
+            <div class="columns">
+                <div class="main-column">
+                    <HomeSection Store="Store" Key="prompts" Title="@T("Ask your AI", "از AI خود بخواهید")" IconName="@BitIconName.Robot" Count="@PromptCount(hidden)" Plain>
+                        <PromptCards Store="Store" Prompts="Project.Prompts" Hidden="hidden" Wide />
+                    </HomeSection>
+                    <HomeSection Store="Store" Key="boards" Title="@T("Boards", "تابلوها")" IconName="@BitIconName.ViewDashboard" Count="@CountOf(Workspace?.Boards.Length)" Plain>
+                        @if (IsWorkspaceFailed)
+                        {
+                            <ReadFailure Store="Store" OnRetry="OnRetry" />
+                        }
+                        else if (Workspace is { } workspace)
+                        {
+                            <BoardsList Store="Store" Boards="workspace.Boards" Workbenches="workspace.Workbenches" Wide />
+                        }
+                    </HomeSection>
+                </div>
+                <aside class="side-column">
+                    <HomeSection Store="Store" Key="apps" Title="@T("Running apps", "اپ‌های در حال اجرا")" IconName="@BitIconName.Play" Count="@CountOf(Workspace?.Apps.Length)">
+                        @if (IsWorkspaceFailed)
+                        {
+                            <ReadFailure Store="Store" OnRetry="OnRetry" Message="@T("Couldn't read the running apps.", "اپ‌های در حال اجرا خوانده نشدند.")" />
+                        }
+                        else
+                        {
+                            <RunningApps Store="Store" Apps="@(Workspace?.Apps ?? [])" />
+                        }
+                    </HomeSection>
+                    <HomeSection Store="Store" Key="tasks" Title="@T("Progress", "پیشرفت")" IconName="@BitIconName.TaskList" Count="@CountOf(Workspace?.Tasks.Sum(task => task.Questions))">
+                        @if (IsWorkspaceFailed)
+                        {
+                            <ReadFailure Store="Store" OnRetry="OnRetry" />
+                        }
+                        else if (Workspace is { } workspace)
+                        {
+                            <TasksList Store="Store" Tasks="workspace.Tasks" Workbenches="workspace.Workbenches" />
+                        }
+                    </HomeSection>
+                    <HomeSection Store="Store" Key="workbenches" Title="@T("Workbench pages", "صفحه‌های Workbench")" IconName="@BitIconName.Page" Count="@CountOf(Workspace?.Workbenches.Length)">
+                        @if (IsWorkspaceFailed)
+                        {
+                            <ReadFailure Store="Store" OnRetry="OnRetry" />
+                        }
+                        else if (Workspace is { } workspace)
+                        {
+                            <WorkbenchList Store="Store" Workbenches="workspace.Workbenches" />
+                        }
+                    </HomeSection>
+                    <HomeSection Store="Store" Key="settings" Title="@T("Settings", "تنظیمات")" IconName="@BitIconName.Settings">
+                        <SettingsPanel Store="Store" Hidden="hidden" />
+                    </HomeSection>
+                </aside>
+            </div>
+        }
+    </main>
+</div>

@@ -26,7 +26,7 @@ public static class TelemetryFields
     public const string ResultCode = "bit.result_code";
     public const string ProblemId = "bit.problem_id";
     public const string UserId = "enduser.pseudo.id";
-    public const string SessionId = "microsoft.session.id";
+    public const string SessionId = "session.id";
     public const string Platforms = "bit.platforms";
     public const string Tools = "bit.tools";
     public const string Ide = "bit.ide";

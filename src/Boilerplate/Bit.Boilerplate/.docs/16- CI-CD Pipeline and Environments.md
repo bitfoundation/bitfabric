@@ -213,6 +213,9 @@ Apple for push notifications and Sign in with Apple, from which it stores their 
 <!--#if (notification == true)-->
 | `GOOGLE_SERVICES_JSON_FILE_BASE64` | secret, optional | The Android app's `google-services.json` in base64. Without it the Android app gets no push notifications (`.docs/22`) |
 <!--#endif-->
+<!--#if (appInsights == true)-->
+| `APPLICATION_INSIGHTS_CONNECTION_STRING` | secret | The Application Insights resource's connection string. Every app is built with it as `ApplicationInsights:ConnectionString`, the server and the clients alike. Environments can share a resource: each shows as a cloud role of its own, such as `[Production]/serverapi` and `[Test]/serverapi` |
+<!--#endif-->
 | `ANDROID_RELEASE_*`, `APPSTORE_*`, `IOS_CODE_SIGN_PROVISION` | secret, variable | Signing the Android and iOS apps |
 | `CODE_SIGNING_*`, `WINDOWS_UPDATE_FILES_URL` | secret, variable | Signing the Windows app, and where it looks for updates |
 

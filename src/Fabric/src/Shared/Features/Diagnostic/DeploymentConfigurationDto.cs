@@ -69,6 +69,7 @@ public class DeploymentConfigurationDto
     public TimeSpan BackgroundJobExpiration { get; set; }
 
 
+    public bool AzureMonitorConfigured { get; set; }
 
     public bool OtlpExporterConfigured { get; set; }
 

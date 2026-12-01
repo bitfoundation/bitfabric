@@ -34,4 +34,33 @@ public class BrowserTelemetryTests
         Assert.Contains("{\"type\":\"otlp\",\"endpoint\":\"https://app.example.invalid/\",\"protocol\":\"http/protobuf\"", html);
         Assert.DoesNotContain("compose-dashboard", html, "A page never gets the servers' own endpoint.");
     }
+
+    /// <summary>
+    /// With a connection string, the page sends what only it sees to Application Insights too, straight from the browser,
+    /// which its Content-Security-Policy lets it reach. Development sends no policy, so the policy is the one a deployment
+    /// sends.
+    /// </summary>
+    [TestMethod]
+    public async Task ThePage_Should_SendToApplicationInsights_WhichItsContentSecurityPolicyAllows()
+    {
+        const string instrumentationKey = "8a1f9d4c-2b3e-4f5a-9c8d-7e6f5a4b3c2d";
+
+        await using var server = new AppTestServer();
+        await server.Build(configureTestConfiguration: configuration =>
+            {
+                configuration["ApplicationInsights:ConnectionString"] = $"InstrumentationKey={instrumentationKey};IngestionEndpoint=https://westeurope-5.in.applicationinsights.azure.com/";
+            })
+            .Start(TestContext.CancellationToken);
+
+        using var visitor = new HttpClient { BaseAddress = server.WebAppAddress };
+
+        var html = await visitor.GetStringAsync("/en-US/", TestContext.CancellationToken);
+
+        Assert.Contains(instrumentationKey, html, "The browser script exports with the connection string.");
+
+        var csp = Bit.Fabric.Client.Core.Components.Layout.ContentSecurityPolicy.BuildCspString(new(),
+            new AbsoluteServerAddressProvider { GetAddress = () => server.ApiAppAddress }, server.WebApp.Configuration);
+        var connectSrc = csp.Split(';').Single(directive => directive.Trim().StartsWith("connect-src ", StringComparison.Ordinal));
+        Assert.Contains("https://*.in.applicationinsights.azure.com", connectSrc, "The Content-Security-Policy lets the page reach the ingestion endpoint.");
+    }
 }
