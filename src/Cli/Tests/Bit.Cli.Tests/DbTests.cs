@@ -1,0 +1,119 @@
+using Bit.Cli.Infrastructure;
+using Bit.Cli.Projects;
+using Bit.Cli.Tests.Infrastructure;
+
+namespace Bit.Cli.Tests;
+
+[TestClass]
+public class DbTests
+{
+    [TestMethod]
+    public void HashOf_Should_BeWhatAspireNamesTheAppHostsVolumesWith()
+    {
+        // A volume Aspire 13.6 made for this AppHost: bit.fabric.server.apphost-2d0846bc33-postgresserver-data
+        Assert.AreEqual("2d0846bc33", ProjectDatabase.HashOf(@"D:\Sources\bitfabric.Worktrees\137-dev-blazor-server\src\Fabric\src\Server\Bit.Fabric.Server.AppHost\Bit.Fabric.Server.AppHost.csproj"));
+    }
+
+    [TestMethod]
+    public async Task Reset_Should_DeleteOnlyThisAppHostsDatabaseContainerAndVolume()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        var project = CreateProject(host, """builder.AddPostgres("postgresserver").WithDbGate().WithDataVolume();""");
+        var hash = ProjectDatabase.HashOf(AppHost(project));
+        var ours = $"contoso.server.apphost-{hash}-postgresserver-data";
+        host.Runner.On("aspire", "ps", 0, "[]");
+        host.Runner.On("docker", "version", 0, "28.5.1");
+        host.Runner.On("docker", "volume ls", 0, $"{ours}\ncontoso.server.apphost-0123456789-postgresserver-data\ncontoso.server.apphost-{hash}-keycloak-data\n");
+        host.Runner.On("docker", $"ps -a --filter volume={ours}", 0, $"postgresserver-{hash[..8]}\n");
+
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("db", "reset", "--project", project, "--yes"), host.Output);
+
+        var docker = host.Runner.Calls.Where(c => c.FileName is "docker").Select(c => string.Join(' ', c.Arguments)).ToList();
+        CollectionAssert.Contains(docker, $"rm --force postgresserver-{hash[..8]}");
+        CollectionAssert.Contains(docker, $"volume rm --force {ours}");
+        Assert.AreEqual(1, docker.Count(c => c.StartsWith("volume rm", StringComparison.Ordinal)), "Another worktree's database and the AppHost's other volumes stay.");
+        Assert.IsFalse(host.Runner.Calls.Any(c => c.FileName is "aspire" && c.Arguments[0] is "stop"));
+        StringAssert.Contains(host.FlatOutput, "The database is reset");
+    }
+
+    [TestMethod]
+    public async Task Reset_Should_StopTheRunningAppAndDeleteTheSqliteFile()
+    {
+        var temp = Directory.CreateTempSubdirectory("bit-cli-db-").FullName;
+
+        try
+        {
+            using var host = new TestHost(HostOs.Linux, variables: new Dictionary<string, string> { ["TMPDIR"] = temp });
+            var project = CreateProject(host, """builder.AddSqlite("sqlite", databasePath, "ContosoDb.db");""");
+            File.WriteAllText(Path.Combine(temp, "ContosoDb.db"), "data");
+            File.WriteAllText(Path.Combine(temp, "ContosoDb.db-wal"), "data");
+            host.Runner.On("aspire", "ps", 0, $$"""[{"appHostPath":"{{Path.GetDirectoryName(AppHost(project))!.Replace("\\", "\\\\")}}"}]""");
+
+            Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("db", "reset", "--project", project, "--yes"), host.Output);
+
+            Assert.IsTrue(host.Runner.Calls.Any(c => c.FileName is "aspire" && c.Arguments[0] is "stop"));
+            Assert.IsFalse(File.Exists(Path.Combine(temp, "ContosoDb.db")));
+            Assert.IsFalse(File.Exists(Path.Combine(temp, "ContosoDb.db-wal")));
+        }
+        finally
+        {
+            Directory.Delete(temp, recursive: true);
+        }
+    }
+
+    [TestMethod]
+    public async Task Reset_Should_NeedYesWithoutATerminal()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        var project = CreateProject(host, """builder.AddPostgres("postgresserver");""");
+
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("db", "reset", "--project", project), host.Output);
+
+        StringAssert.Contains(host.FlatOutput, "Pass --yes");
+        Assert.IsFalse(host.Runner.Calls.Any(c => c.FileName is "docker"));
+    }
+
+    [TestMethod]
+    public async Task Open_Should_StartDbGateNextToTheRunningAppAndGiveItsAddress()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        var project = CreateProject(host, """builder.AddPostgres("postgresserver").WithDbGate();""");
+        host.Runner.On("aspire", "ps", 0, $$"""[{"appHostPath":"{{Path.GetDirectoryName(AppHost(project))!.Replace("\\", "\\\\")}}"}]""");
+        host.Runner.On("aspire", "describe dbgate", 0, """{"resources":[{"name":"dbgate","urls":[{"url":"http://localhost:49152","isInternal":false}]}]}""");
+
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("db", "open", "--project", project, "--no-open"), host.Output);
+
+        Assert.IsTrue(host.Runner.Calls.Any(c => c.FileName is "aspire" && string.Join(' ', c.Arguments).StartsWith("resource dbgate start", StringComparison.Ordinal)));
+        StringAssert.Contains(host.FlatOutput, "DbGate http://localhost:49152");
+    }
+
+    [TestMethod]
+    public async Task Open_Should_AskForTheAppFirst()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        var project = CreateProject(host, """builder.AddPostgres("postgresserver").WithDbGate();""");
+        host.Runner.On("aspire", "ps", 0, "[]");
+
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("db", "open", "--project", project), host.Output);
+
+        StringAssert.Contains(host.FlatOutput, "Start it with bit run");
+    }
+
+    private static string AppHost(string project) => Path.Combine(project, "src", "Server", "Contoso.Server.AppHost", "Contoso.Server.AppHost.csproj");
+
+    private static string CreateProject(TestHost host, string database)
+    {
+        var project = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "Contoso")).FullName;
+        Write(Path.Combine(project, "Contoso.slnx"), "<Solution />");
+        Write(Path.Combine(project, "Contoso.Web.slnf"), "{}");
+        Write(AppHost(project), "<Project Sdk=\"Aspire.AppHost.Sdk/13.6.5\" />");
+        Write(Path.Combine(Path.GetDirectoryName(AppHost(project))!, "Infrastructure", "Extensions", "IDistributedApplicationBuilderExtensions.cs"), database);
+        return project;
+    }
+
+    private static void Write(string path, string text)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        File.WriteAllText(path, text);
+    }
+}

@@ -17,8 +17,9 @@ commands themselves are in `AGENTS.md` section 4.
   (`.github/agents/workbench.agent.md`) even when nothing else in that skill applies: it has to run in dev mode, with you
   connected to its review and listening to the comments the user leaves on it.
 - When the user asks for the Workbench, the landing page or a part of one of them, run that site alone, with
-  `dotnet watch` in its folder, never from Aspire, and don't start the app for it; for a public link, make one yourself
-  with a TryCloudflare quick tunnel and hand it to them.
+  `dotnet watch` in its folder, never from Aspire, and don't start the app for it.
+- Whenever you hand the user one of these addresses, offer a link that opens on their phone or another computer too,
+  made with `bit share` (`AGENTS.md` section 4).
 
 For the app itself:
 

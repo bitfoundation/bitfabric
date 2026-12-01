@@ -16,7 +16,7 @@ public sealed class CliServices : IDisposable
         Prompter = prompter ?? (IsInteractive ? new SpectrePrompter(console.Out) : new NonInteractivePrompter());
         Runner = runner ?? new ProcessRunner(environment, Log);
         Settings = CliSettings.Load(environment);
-        Telemetry = CliTelemetry.Disabled(TelemetryDecision.Resolve(environment, Settings, null));
+        Telemetry = CliTelemetry.Disabled(TelemetryDecision.Resolve(environment, Settings, canSend: false));
         SelfUpdate = new SelfUpdate(this);
     }
 
@@ -37,6 +37,9 @@ public sealed class CliServices : IDisposable
     public SelfUpdate SelfUpdate { get; set; }
 
     public Licensing.LicenseOptions License { get; } = new();
+
+    /// <summary>What answers the requests bit outdated sends to the registries; null sends them for real. The tests set it.</summary>
+    public HttpMessageHandler? Http { get; set; }
 
     public IReadOnlyList<string> Arguments { get; set; } = [];
 

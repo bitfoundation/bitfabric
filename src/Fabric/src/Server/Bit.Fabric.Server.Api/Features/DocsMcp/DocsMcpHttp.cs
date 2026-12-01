@@ -6,7 +6,7 @@ namespace Bit.Fabric.Server.Api.Features.DocsMcp;
 public static class DocsMcpHttp
 {
     /// <summary>
-    /// The http client of everything /docs-mcp reaches: the libraries' and the other upstream MCP servers, GitHub's releases,
+    /// The http client of everything /public-mcp reaches: the libraries' and the other upstream MCP servers, GitHub's releases,
     /// and the downloads of the source code index. The tests stand the far side of it in.
     /// </summary>
     public const string ClientName = "DocsMcp";

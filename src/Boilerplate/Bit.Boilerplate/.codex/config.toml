@@ -4,17 +4,22 @@ sandbox_mode = "workspace-write"
 [sandbox_workspace_write]
 network_access = true
 
-[mcp_servers.bitfabric-docs]
-url = "https://api.bitfabric.co/docs-mcp"
+# The tools these servers mark read-only run without asking; any other one still asks.
+[mcp_servers.bitfabric-public]
+url = "https://api.bitfabric.co/public-mcp"
+default_tools_approval_mode = "writes"
 
 [mcp_servers.dev-mcp-test]
 url = "https://use-your-test-api-server-url-here.com/dev-mcp"
+default_tools_approval_mode = "writes"
 
 [mcp_servers.dev-mcp-production]
 url = "https://use-your-api-server-url-here.com/dev-mcp"
+default_tools_approval_mode = "writes"
 
 [mcp_servers.bitfabric]
 url = "https://api.bitfabric.co/mcp"
+default_tools_approval_mode = "writes"
 
 [mcp_servers.aspire]
 command = "aspire"

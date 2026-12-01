@@ -14,7 +14,7 @@ public static class CliApp
     public const int ExitUsage = 2;
     public const int ExitCheckFailed = 3;
 
-    private static readonly string[] longRunningCommands = ["new", "setup", "run", "diff", "translate", "doctor", "clean", "aot-profile", "migration", "pipeline", "api", "codespace"];
+    private static readonly string[] longRunningCommands = ["new", "setup", "run", "diff", "translate", "doctor", "clean", "aot-profile", "migration", "pipeline", "api", "codespace", "check", "outdated", "db"];
 
     private static readonly Dictionary<string, string> projectFolders = new() { ["setup"] = "folder-or-repository", ["clean"] = "path", ["rename"] = "path" };
 
@@ -26,14 +26,19 @@ public static class CliApp
             SetupCommand.Create(services),
             RunCommand.Create(services),
             CodespaceCommand.Create(services),
+            ShareCommand.Create(services),
             DiffCommand.Create(services),
             DoctorCommand.Create(services),
             TrustCommand.Create(services),
             CleanCommand.Create(services),
             RenameCommand.Create(services),
             RemoveCommand.Create(services),
+            WorktreeCommand.Create(services),
             MigrationCommand.Create(services),
             ApiCommand.Create(services),
+            CheckCommand.Create(services),
+            DbCommand.Create(services),
+            OutdatedCommand.Create(services),
             TranslateCommand.Create(services),
             DecodeCommand.Create(services),
             KeysCommand.Create(services),
@@ -138,7 +143,9 @@ public static class CliApp
         log.Write($"bit {BuildInfo.Version} ({BuildInfo.Commit ?? "local build"}) on {environment.Os} {environment.Architecture}: {string.Join(' ', args.Select(ProcessSpec.Quote))}");
 
         var isMeta = parseResult.Errors.Count > 0 || command == root || commandName is Tools.AdministratorSession.CommandName || AsksAboutBit(parseResult, args);
-        var decision = TelemetryDecision.Resolve(environment, services.Settings, BuildInfo.TelemetryConnectionString);
+        // A project's own setting applies to every command that works in it, or on it.
+        var folder = isMeta ? null : ProjectFolder(root, parseResult, services, args) ?? environment.CurrentDirectory;
+        var decision = TelemetryDecision.Resolve(environment, services.Settings, BuildInfo.CanSendTelemetry, folder);
 
         if (isMeta is false && commandName is not "telemetry" && TelemetryNotice.ShouldShow(decision, services.Settings))
         {
@@ -189,7 +196,7 @@ public static class CliApp
         }
         finally
         {
-            services.Telemetry.Complete(exitCode);
+            await services.Telemetry.CompleteAsync(exitCode);
         }
     }
 

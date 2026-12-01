@@ -23,14 +23,14 @@ public partial class DevMcpDiagnosticTools
     /// <summary>Unguarded on purpose: nothing reaches a tool here without the endpoint's global-admin + 2FA authorization.</summary>
     private Guid CallerId => httpContextAccessor.HttpContext!.User.GetUserId();
 
-    [McpServerTool(Name = nameof(GetDiagnosticReport))]
+    [McpServerTool(Name = nameof(GetDiagnosticReport), Title = "Show how the server sees this call", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     [Description("Returns, as plain text, what the server makes of this very call: the client ip it resolved (the edge's address when a CDN is in front and its network is not trusted), whether the call arrived through the CDN, the protocol and endpoint, the trace id, who the caller is, the culture, every request header, and the environment/base url/web app url/server clock. It is the same report the anonymous /diagnostic page shows and the same one AppHub's GetDiagnosticReport returns over the websocket, so the three can be compared - which is the point when a proxy resolves a different client ip per path. Headers arrive as they were sent except the two that are credentials: Authorization is reduced to its scheme and Cookie to its cookie names, so no token or session value is in the answer. Nothing about other users, other requests or the database is in it either. For configuration rather than this request, use GetDeploymentInfo.")]
     public string GetDiagnosticReport()
     {
         return diagnostic.BuildReport(DiagnosticReportSource.DevMcp);
     }
 
-    [McpServerTool(Name = nameof(GetDeploymentInfo))]
+    [McpServerTool(Name = nameof(GetDeploymentInfo), Title = "Show how this deployment runs", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     [Description("Returns how this process is actually running: its effective configuration, not the contents of a file on disk. Under scale-out one instance answers, so what is read from the process itself - its machine, version, uptime, memory, clock and time zone - is grouped under Instance and holds for that one alone, while the settings around it have to match across the deployment. Secrets are never returned: identity-provider, SMS, push, recaptcha, AI, SMTP, Cloudflare, Application Insights and Sentry values are booleans or names only. Nothing about the current request is here - the client ip, the headers it arrived with and the per-request WebAppUrl belong to GetDiagnosticReport. Query filters, Hangfire job arguments and database rows are not part of this tool either. Rendering is absent unless the API is integrated with the web app: a standalone API serves no Blazor.")]
     public string GetDeploymentInfo()
     {
@@ -104,7 +104,7 @@ public partial class DevMcpDiagnosticTools
         });
     }
 
-    [McpServerTool(Name = nameof(GetHealth))]
+    [McpServerTool(Name = nameof(GetHealth), Title = "Run the health checks", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     [Description("Runs the same health checks as GET /health and returns per-check status, duration, description, tags, the check's own diagnostic data and, for anything that did not report Healthy, the full exception including its inner exceptions and stack trace. Nothing here is redacted: a database or storage check's exception can carry a connection string, which is the point - the failure is what you came for - and it is why the whole endpoint is global-admin only and every unhealthy read is logged. A Degraded check is still HTTP 200 on /health and does not mean the process is out of rotation.")]
     public async Task<string> GetHealth(CancellationToken cancellationToken)
     {

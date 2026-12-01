@@ -17,7 +17,7 @@
         "notification": "True",
         "sample": "False",
         "sentry": "False",
-        "appInsights": "False",
+        "appInsights": "True",
         "signalR": "True",
         "offlineDb": "False",
         "cloudflare": "True",

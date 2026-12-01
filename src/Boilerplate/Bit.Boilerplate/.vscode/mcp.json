@@ -1,8 +1,8 @@
 {
     "servers": {
-        "bitfabric-docs": {
+        "bitfabric-public": {
             "type": "http",
-            "url": "https://api.bitfabric.co/docs-mcp"
+            "url": "https://api.bitfabric.co/public-mcp"
         },
         "dev-mcp-test": {
             "type": "http",

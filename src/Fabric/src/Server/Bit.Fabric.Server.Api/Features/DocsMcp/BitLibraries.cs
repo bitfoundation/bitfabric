@@ -2,13 +2,13 @@ namespace Bit.Fabric.Server.Api.Features.DocsMcp;
 
 /// <summary>
 /// The bit platform libraries, each of which answers for itself through an MCP server of its own at
-/// https://{name in lowercase}.bitplatform.dev/mcp, which /docs-mcp proxies. Every list of them an agent reads - the server
+/// https://{name in lowercase}.bitplatform.dev/mcp, which /public-mcp proxies. Every list of them an agent reads - the server
 /// instructions, the descriptions of the tools that point at them, the chatbot's library tools - is written from here, so
 /// adding or renaming a library is one edit.
 /// </summary>
 public static class BitLibraries
 {
-    /// <summary>Listed to every caller of /docs-mcp.</summary>
+    /// <summary>Listed to every caller of /public-mcp.</summary>
     public static readonly BitLibrary[] Listed =
     [
         new("BlazorUI", "a component, an icon or a theme"),
@@ -68,6 +68,6 @@ public static class BitLibraries
 /// <param name="Topic">What a question has to be about for this library to answer it, worded to follow "a question about".</param>
 public sealed record BitLibrary(string Name, string Topic)
 {
-    /// <summary>Its own MCP server, which /docs-mcp proxies.</summary>
+    /// <summary>Its own MCP server, which /public-mcp proxies.</summary>
     public Uri Address { get; } = new($"https://{Name.ToLowerInvariant()}.bitplatform.dev/mcp");
 }

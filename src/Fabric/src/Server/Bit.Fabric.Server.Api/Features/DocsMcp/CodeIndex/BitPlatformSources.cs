@@ -24,7 +24,7 @@ public class BitPlatformSources(IHttpClientFactory httpClientFactory, ILogger<Bi
 
     /// <summary>
     /// The parts of bitfoundation/bitplatform that get indexed, and so the only code the source tools reach besides the
-    /// template. What is left out answers for itself elsewhere on /docs-mcp: each of <see cref="BitLibraries.All"/> has MCP
+    /// template. What is left out answers for itself elsewhere on /public-mcp: each of <see cref="BitLibraries.All"/> has MCP
     /// tools of its own, written for the library rather than grepped out of it.
     /// </summary>
     private static readonly string[] bitPlatformPaths =
