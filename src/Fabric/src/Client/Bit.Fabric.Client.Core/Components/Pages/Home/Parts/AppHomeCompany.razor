@@ -29,7 +29,7 @@
         <ul class="ahco-numbers" aria-label="@Localizer[nameof(AppStrings.AppHomeNumbersLabel)]">
             @foreach (var (number, label, url) in AppHomeNumbers.Of(Localizer))
             {
-                @* Isolated left to right, or a right-to-left page shows 120+ as +120. The stars link to the repository they count. *@
+                @* Isolated left to right, or a right-to-left page shows 120+ as +120. The stars link to the repository they count, the improvements a month to its monthly Pulse. *@
                 <li @key="label">@if (url is null)
                     {
                         <text><strong><bdi dir="ltr">@number</bdi></strong> @label</text>

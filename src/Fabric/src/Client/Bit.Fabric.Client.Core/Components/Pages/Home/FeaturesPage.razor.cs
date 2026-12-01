@@ -313,7 +313,8 @@ public partial class FeaturesPage
             new("troubleshoot", BitIconName.Repair, Localizer[nameof(AppStrings.AppHomeTroubleshoot)], Localizer[nameof(AppStrings.AppHomeTellYourAIWhatWentWrongOnTheLiveApp)]),
             new("dev-mcp", BitIconName.PlugConnected, Localizer[nameof(AppStrings.AppHomeYourAILooksIntoTheLiveApp)], Localizer[nameof(AppStrings.AppHomeYourAILooksIntoTheLiveAppText)]),
             new("ai-dlc", BitIconName.TestBeaker, Localizer[nameof(AppStrings.AppHomeAIDLC)], Localizer[nameof(AppStrings.AppHomeTheAIWorksLikeATeamOfExperienced2)]),
-            new("up-to-date", BitIconName.PostUpdate, Localizer[nameof(AppStrings.AppHomeAlwaysUpToDate)], Localizer[nameof(AppStrings.AppHomeOurTeamMakes500ImprovementsAMonthOn)])
+            // Its Learn more, on the card and at its film's end, opens bit platform's monthly Pulse, where the improvements are counted (2026-12-01)
+            new("up-to-date", BitIconName.PostUpdate, Localizer[nameof(AppStrings.AppHomeAlwaysUpToDate)], Localizer[nameof(AppStrings.AppHomeOurTeamMakes500ImprovementsAMonthOn)], More: AppHomeNumbers.ImprovementsUrl)
         ], Localizer[nameof(AppStrings.AppHomeSeeEveryComponent)], "https://blazorui.bitplatform.dev",
         // After the image editor, the barcode scanner and any library, so the Accordion closes the components (2026-11-11, 2026-11-27)
         new("libraries", Localizer[nameof(AppStrings.AppHomeShowcaseTitle)], Localizer[nameof(AppStrings.AppHomeShowcaseIntro)],
