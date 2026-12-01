@@ -20,7 +20,17 @@ public static class BuildInfo
 
     public static string? RunUrl { get; } = Metadata("BitCliBuildRunUrl");
 
+    /// <summary>Application Insights, where an official build sends its telemetry (See the README's Telemetry).</summary>
     public static string? TelemetryConnectionString { get; } = Metadata("BitCliTelemetryConnectionString");
+
+    /// <summary>
+    /// bit Fabric's own OTLP/HTTP endpoint, where an official build also sends its telemetry: <c>/v1/traces</c> and
+    /// <c>/v1/metrics</c> under it reach bit Fabric Production's Aspire dashboard.
+    /// </summary>
+    public static Uri? TelemetryOtlpEndpoint { get; } = Uri.TryCreate(Metadata("BitCliTelemetryOtlpEndpoint"), UriKind.Absolute, out var endpoint) && endpoint.Scheme is "https" or "http" ? endpoint : null;
+
+    /// <summary>Whether this build has anywhere to send telemetry; a local build has nowhere.</summary>
+    public static bool CanSendTelemetry => TelemetryConnectionString is not null || TelemetryOtlpEndpoint is not null;
 
     public static bool IsOfficialBuild => RunUrl is not null;
 

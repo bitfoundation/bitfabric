@@ -1,8 +1,4 @@
-﻿using System.Formats.Tar;
-using System.IO.Compression;
-using System.Net.Http.Headers;
-using System.Runtime.InteropServices;
-using System.Security.Cryptography;
+﻿using System.Runtime.InteropServices;
 using Bit.Cli.Infrastructure;
 
 namespace Bit.Cli.Tools;
@@ -43,43 +39,15 @@ public static class Oasdiff
 
         var platform = Platform(environment) ?? throw new PlatformNotSupportedException($"oasdiff has no build for {environment.Os} on {environment.Architecture}.");
         var url = ArchiveUrl(platform);
-
-        using var http = new HttpClient(handler, disposeHandler: false) { Timeout = TimeSpan.FromMinutes(5) };
-        using var request = new HttpRequestMessage(HttpMethod.Get, url);
-        request.Headers.UserAgent.Add(new ProductInfoHeaderValue("bit-cli", BuildInfo.Version));
-
-        using var response = await http.SendAsync(request, cancellationToken);
-        response.EnsureSuccessStatusCode();
-        var archive = await response.Content.ReadAsByteArrayAsync(cancellationToken);
-
-        if (Convert.ToHexStringLower(SHA256.HashData(archive)) != archiveSha256[platform])
-            throw new InvalidDataException($"{url} isn't the archive oasdiff {Version} released: its SHA-256 differs.");
+        var archive = await VerifiedDownload.GetAsync(handler, url, archiveSha256[platform], $"oasdiff {Version}", cancellationToken);
 
         Directory.CreateDirectory(Path.GetDirectoryName(executable)!);
         var download = executable + ".download";
 
-        await using (var gzip = new GZipStream(new MemoryStream(archive), CompressionMode.Decompress))
-        await using (var tar = new TarReader(gzip))
-        {
-            while (await tar.GetNextEntryAsync(cancellationToken: cancellationToken) is { } entry)
-            {
-                if (entry.EntryType is TarEntryType.RegularFile or TarEntryType.V7RegularFile && entry.Name == Path.GetFileName(executable))
-                {
-                    await entry.ExtractToFileAsync(download, overwrite: true, cancellationToken);
-                    break;
-                }
-            }
-        }
-
-        if (File.Exists(download) is false)
+        if (await VerifiedDownload.ExtractAsync(archive, Path.GetFileName(executable), download, cancellationToken) is false)
             throw new InvalidDataException($"{url} has no {Path.GetFileName(executable)}.");
 
-        if (OperatingSystem.IsLinux() || OperatingSystem.IsMacOS())
-        {
-            File.SetUnixFileMode(download, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute | UnixFileMode.GroupRead | UnixFileMode.GroupExecute | UnixFileMode.OtherRead | UnixFileMode.OtherExecute);
-        }
-
-        File.Move(download, executable, overwrite: true);
+        VerifiedDownload.Install(download, executable);
         return executable;
     }
 }

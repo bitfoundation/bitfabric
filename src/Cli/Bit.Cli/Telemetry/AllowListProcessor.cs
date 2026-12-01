@@ -1,18 +1,16 @@
-﻿using System.Diagnostics;
-using OpenTelemetry;
+﻿using Bit.Belemetry;
 
 namespace Bit.Cli.Telemetry;
 
-public sealed class AllowListProcessor(TelemetryLevel level) : BaseProcessor<Activity>
+/// <summary>
+/// Takes off a span every field that isn't on <see cref="TelemetryFields"/>' list, and the usage fields below
+/// <see cref="TelemetryLevel.All"/>, so nothing else leaves the machine whatever the code set on it.
+/// </summary>
+public sealed class AllowListProcessor(TelemetryLevel level) : IBelemetryProcessor
 {
-    public override void OnEnd(Activity activity)
+    public bool OnSpan(BelemetrySpan span)
     {
-        foreach (var tag in activity.TagObjects.ToArray())
-        {
-            if (TelemetryFields.IsAllowed(tag.Key) is false || (level is not TelemetryLevel.All && TelemetryFields.IsUsage(tag.Key)))
-            {
-                activity.SetTag(tag.Key, null);
-            }
-        }
+        span.Attributes.RemoveWhere((key, _) => TelemetryFields.IsAllowed(key) is false || (level is not TelemetryLevel.All && TelemetryFields.IsUsage(key)));
+        return true;
     }
 }

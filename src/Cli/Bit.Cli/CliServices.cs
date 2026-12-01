@@ -16,7 +16,7 @@ public sealed class CliServices : IDisposable
         Prompter = prompter ?? (IsInteractive ? new SpectrePrompter(console.Out) : new NonInteractivePrompter());
         Runner = runner ?? new ProcessRunner(environment, Log);
         Settings = CliSettings.Load(environment);
-        Telemetry = CliTelemetry.Disabled(TelemetryDecision.Resolve(environment, Settings, null));
+        Telemetry = CliTelemetry.Disabled(TelemetryDecision.Resolve(environment, Settings, canSend: false));
         SelfUpdate = new SelfUpdate(this);
     }
 

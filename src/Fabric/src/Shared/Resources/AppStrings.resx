@@ -11460,6 +11460,9 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="CliRefRun" xml:space="preserve">
     <value>Builds and starts the project: the website and its server, or the Android, iOS, macOS or Windows app.</value>
   </data>
+  <data name="CliRefShare" xml:space="preserve">
+    <value>Gives an address on this computer a link that opens on your phone or a teammate's computer, open to everyone or only to the email addresses you pick, until you stop it.</value>
+  </data>
   <data name="CliRefCodespace" xml:space="preserve">
     <value>Runs the project on GitHub Codespaces, in its branch's codespace, which it reuses and creates only when there's none, with the app's addresses working on this computer.</value>
   </data>
