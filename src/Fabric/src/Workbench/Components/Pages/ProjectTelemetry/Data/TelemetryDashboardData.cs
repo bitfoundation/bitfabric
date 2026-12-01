@@ -33,10 +33,11 @@ public sealed record DashboardRow(string Name, string Value, DashboardLevel Leve
 /// <summary>
 /// One card of a project's telemetry dashboard: a ready one every project gets, or one the customer's AI added through
 /// MCP, with the request it was asked in. Its texts are resource keys; a value is formatted for the culture it shows in.
+/// A new card, one the app's latest metrics made possible, says so in its corner until the person has seen it.
 /// </summary>
 public sealed record DashboardCard(string Key, string GroupKey, DashboardCardKind Kind, string TitleKey, string Value, string Unit, string SentenceKey,
                                    DashboardLevel Level, double? Change = null, bool LowerIsBetter = false, bool IsLive = false, bool IsEstimate = false,
-                                   double[]? Series = null, DashboardRow[]? Rows = null, int DefaultSize = 1, string? AskedKey = null)
+                                   double[]? Series = null, DashboardRow[]? Rows = null, int DefaultSize = 1, string? AskedKey = null, bool IsNew = false)
 {
     /// <summary>A card the customer's AI added: it can be deleted, where a ready card can only be hidden.</summary>
     public bool IsMadeByAi => AskedKey is not null;
@@ -51,7 +52,8 @@ public sealed record DashboardGroup(string Key, string IconName, string TitleKey
 /// <summary>
 /// A project's telemetry on sample numbers, the same on every run: an app with a few hundred people a day, an AI chat,
 /// background jobs and images, one thing that needs a look and two worth watching, two cards and three alerts its AI
-/// added. The page creates it itself while its design moves.
+/// added. The page creates it itself while its design moves. The business cards, each marked new, are bit Fabric's own
+/// project's: the numbers its server, its pages and bit CLI report (bitfabric-internal/specs/growth.md, Business metrics).
 /// </summary>
 public static class TelemetryDashboardData
 {
@@ -70,6 +72,9 @@ public static class TelemetryDashboardData
         new(YoursGroup, BitIconName.Robot, nameof(WorkbenchStrings.TelemetryGroupYours)),
         new("speed", BitIconName.SpeedHigh, nameof(WorkbenchStrings.TelemetryGroupSpeed)),
         new("people", BitIconName.People, nameof(WorkbenchStrings.TelemetryGroupPeople)),
+        new("visitors", BitIconName.Rocket, nameof(WorkbenchStrings.TelemetryGroupVisitors)),
+        new("monitoring-use", BitIconName.Diagnostic, nameof(WorkbenchStrings.TelemetryGroupMonitoringUse)),
+        new("cli", BitIconName.CommandPrompt, nameof(WorkbenchStrings.TelemetryGroupCli)),
         new("ai", BitIconName.Lightbulb, nameof(WorkbenchStrings.TelemetryGroupAi)),
         new("jobs", BitIconName.Clock, nameof(WorkbenchStrings.TelemetryGroupJobs)),
         new("files", BitIconName.Photo2, nameof(WorkbenchStrings.TelemetryGroupFiles)),
@@ -117,6 +122,38 @@ public static class TelemetryDashboardData
             new("failed-signins", "people", DashboardCardKind.Number, nameof(WorkbenchStrings.TelemetryCardFailedSignIns), N(18), "", nameof(WorkbenchStrings.TelemetryCardFailedSignInsLine), DashboardLevel.Watch, 0.64, LowerIsBetter: true, Series: Wave(8, 1, 2)),
             new("signups", "people", DashboardCardKind.Number, nameof(WorkbenchStrings.TelemetryCardSignUps), N(9), "", nameof(WorkbenchStrings.TelemetryCardSignUpsLine), DashboardLevel.Info, 0.29, Series: Wave(10, 1, 1)),
             new("denied", "people", DashboardCardKind.Number, nameof(WorkbenchStrings.TelemetryCardDenied), N(7), "", nameof(WorkbenchStrings.TelemetryCardDeniedLine), DashboardLevel.Good, -0.3, LowerIsBetter: true, Series: Wave(9, 1, 1)),
+            new("signup-ways", "people", DashboardCardKind.List, nameof(WorkbenchStrings.TelemetryCardSignUpWays), "", "", nameof(WorkbenchStrings.TelemetryCardSignUpWaysLine), DashboardLevel.Info, IsNew: true,
+                Rows: [new(nameof(WorkbenchStrings.TelemetryWayCode), N(41)), new("GitHub", N(23)), new(nameof(WorkbenchStrings.TelemetryWayForm), N(12)), new("Google", N(9)), new(nameof(WorkbenchStrings.TelemetryWayInvitation), N(4))]),
+            new("signin-methods", "people", DashboardCardKind.List, nameof(WorkbenchStrings.TelemetryCardSignInMethods), "", "", nameof(WorkbenchStrings.TelemetryCardSignInMethodsLine), DashboardLevel.Info, IsNew: true,
+                Rows: [new(nameof(WorkbenchStrings.TelemetryMethodEmail), N(118)), new(nameof(WorkbenchStrings.TelemetryMethodExternal), N(64)), new(nameof(WorkbenchStrings.TelemetryMethodPasskey), N(21)), new(nameof(WorkbenchStrings.TelemetryMethodPassword), N(9))]),
+
+            new("ctas", "visitors", DashboardCardKind.List, nameof(WorkbenchStrings.TelemetryCardCallsToAction), "", "", nameof(WorkbenchStrings.TelemetryCardCallsToActionLine), DashboardLevel.Info, IsNew: true,
+                Rows: [new(nameof(WorkbenchStrings.TelemetryCtaGetStarted), N(386)), new(nameof(WorkbenchStrings.TelemetryCtaSeeItRunning), N(142)), new(nameof(WorkbenchStrings.TelemetryCtaPricing), N(97)), new(nameof(WorkbenchStrings.TelemetryCtaCompare), N(58))]),
+            new("new-project", "visitors", DashboardCardKind.List, nameof(WorkbenchStrings.TelemetryCardNewProject), "", "", nameof(WorkbenchStrings.TelemetryCardNewProjectLine), DashboardLevel.Info, DefaultSize: 2, IsNew: true,
+                Rows: [new(nameof(WorkbenchStrings.TelemetryStepProduct), $"{N(412)} ({N(1, "P0")})"), new(nameof(WorkbenchStrings.TelemetryStepWhatItDoes), $"{N(268)} ({N(0.65, "P0")})"),
+                       new(nameof(WorkbenchStrings.TelemetryStepDevices), $"{N(191)} ({N(0.46, "P0")})"), new(nameof(WorkbenchStrings.TelemetryStepGetIt), $"{N(163)} ({N(0.4, "P0")})"),
+                       new(nameof(WorkbenchStrings.TelemetryStepLineCopied), $"{N(118)} ({N(0.29, "P0")})", DashboardLevel.Good)]),
+            new("trials", "visitors", DashboardCardKind.Number, nameof(WorkbenchStrings.TelemetryCardTrials), N(84), "", nameof(WorkbenchStrings.TelemetryCardTrialsLine), DashboardLevel.Info, 0.18, Series: Wave(35, 3.5, 2), IsNew: true),
+            new("licenses", "visitors", DashboardCardKind.List, nameof(WorkbenchStrings.TelemetryCardLicenses), "", "", nameof(WorkbenchStrings.TelemetryCardLicensesLine), DashboardLevel.Good, IsNew: true,
+                Rows: [new(nameof(WorkbenchStrings.TelemetryLicenseAfterTrial), N(6), DashboardLevel.Good), new(nameof(WorkbenchStrings.TelemetryLicenseWithoutTrial), N(2)), new(nameof(WorkbenchStrings.TelemetryLicenseAgain), N(1))]),
+            new("evaluations", "visitors", DashboardCardKind.List, nameof(WorkbenchStrings.TelemetryCardEvaluations), "", "", nameof(WorkbenchStrings.TelemetryCardEvaluationsLine), DashboardLevel.Info, IsNew: true,
+                Rows: [new(nameof(WorkbenchStrings.TelemetryConvinced), N(31), DashboardLevel.Good), new(nameof(WorkbenchStrings.TelemetryNotConvinced), N(6), DashboardLevel.Watch), new(nameof(WorkbenchStrings.TelemetryDidNotSay), N(14))]),
+            new("mcp-tools", "visitors", DashboardCardKind.List, nameof(WorkbenchStrings.TelemetryCardMcpTools), "", "", nameof(WorkbenchStrings.TelemetryCardMcpToolsLine), DashboardLevel.Info, IsNew: true,
+                Rows: [new("SearchBitBlazorUI", N(2140)), new("GetBitBlazorUIComponent", N(1385)), new("GetProjects", N(212)), new("GetIncidents", N(64))]),
+            new("status-views", "visitors", DashboardCardKind.Number, nameof(WorkbenchStrings.TelemetryCardStatusViews), N(1730), "", nameof(WorkbenchStrings.TelemetryCardStatusViewsLine), DashboardLevel.Info, 0.21, Series: Wave(30, 70, 40), IsNew: true),
+
+            new("apps-connected", "monitoring-use", DashboardCardKind.Number, nameof(WorkbenchStrings.TelemetryCardAppsConnected), N(14), "", nameof(WorkbenchStrings.TelemetryCardAppsConnectedLine), DashboardLevel.Info, 0.4, Series: Wave(31, 0.6, 0.6), IsNew: true),
+            new("connections-lost", "monitoring-use", DashboardCardKind.List, nameof(WorkbenchStrings.TelemetryCardConnectionsLost), "", "", nameof(WorkbenchStrings.TelemetryCardConnectionsLostLine), DashboardLevel.Watch, IsNew: true,
+                Rows: [new(nameof(WorkbenchStrings.TelemetryLostWithdrawn), N(3), DashboardLevel.Watch), new(nameof(WorkbenchStrings.TelemetryLostByTeam), N(2)), new(nameof(WorkbenchStrings.TelemetryLostReportGone), N(1), DashboardLevel.Watch)]),
+            new("scans-run", "monitoring-use", DashboardCardKind.Number, nameof(WorkbenchStrings.TelemetryCardScansRun), N(96), "", nameof(WorkbenchStrings.TelemetryCardScansRunLine), DashboardLevel.Info, 0.12, Series: Wave(32, 4, 3), IsNew: true),
+            new("incidents", "monitoring-use", DashboardCardKind.Number, nameof(WorkbenchStrings.TelemetryCardIncidents), N(5), "", nameof(WorkbenchStrings.TelemetryCardIncidentsLine), DashboardLevel.Good, -0.29, LowerIsBetter: true, Series: Wave(33, 0.2, 0.4), IsNew: true),
+
+            new("cli-commands", "cli", DashboardCardKind.List, nameof(WorkbenchStrings.TelemetryCardCliCommands), "", "", nameof(WorkbenchStrings.TelemetryCardCliCommandsLine), DashboardLevel.Info, DefaultSize: 2, IsNew: true,
+                Rows: [new("bit run", $"{N(1240)} ({N(0.97, "P0")})", DashboardLevel.Good), new("bit new", $"{N(163)} ({N(0.91, "P0")})", DashboardLevel.Good), new("bit setup", $"{N(58)} ({N(0.86, "P0")})", DashboardLevel.Watch),
+                       new("bit pipeline", $"{N(21)} ({N(0.81, "P0")})", DashboardLevel.Watch), new("bit keys", $"{N(17)} ({N(1, "P0")})", DashboardLevel.Good)]),
+            new("cli-new", "cli", DashboardCardKind.Number, nameof(WorkbenchStrings.TelemetryCardCliNew), N(91), "%", nameof(WorkbenchStrings.TelemetryCardCliNewLine), DashboardLevel.Good, 0.03, Series: Wave(34, 90, 6), IsNew: true),
+            new("cli-failing", "cli", DashboardCardKind.List, nameof(WorkbenchStrings.TelemetryCardCliFailing), "", "", nameof(WorkbenchStrings.TelemetryCardCliFailingLine), DashboardLevel.Info, IsNew: true,
+                Rows: [new("restore", N(9), DashboardLevel.Watch), new("containers", N(5), DashboardLevel.Watch), new("github-login", N(3))]),
 
             new("cost", "ai", DashboardCardKind.Number, nameof(WorkbenchStrings.TelemetryCardAiCost), $"${N(3.4, "0.00")}", "", nameof(WorkbenchStrings.TelemetryCardAiCostLine), DashboardLevel.Info, 0.17, LowerIsBetter: true, Series: Wave(12, 0.15, 0.1), DefaultSize: 2),
             new("tokens", "ai", DashboardCardKind.List, nameof(WorkbenchStrings.TelemetryCardTokens), "", "", nameof(WorkbenchStrings.TelemetryCardTokensLine), DashboardLevel.Info,

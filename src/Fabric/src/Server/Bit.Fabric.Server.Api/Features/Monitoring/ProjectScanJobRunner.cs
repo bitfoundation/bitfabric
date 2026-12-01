@@ -1,3 +1,4 @@
+using Bit.Fabric.Server.Api.Features.Growth;
 using Bit.Fabric.Server.Api.Features.Monitoring.Models;
 using Bit.Fabric.Server.Api.Features.Monitoring.Services;
 using Bit.Fabric.Server.Api.Features.Monitoring.Services.Scanners;
@@ -90,6 +91,8 @@ public partial class ProjectScanJobRunner
         }), cancellationToken);
 
         await dbContext.SaveChangesAsync(cancellationToken);
+
+        GrowthMetrics.ScanEnded(scan);
 
         logger.LogInformation("Scan {ScanId} ({Kind}) of project {MonitoringId} ended {Outcome} with {Findings} finding(s), {Score} {Grade}.",
                               scan.Id, scan.Kind, scan.MonitoringId, scan.Outcome, result.Findings.Count, scan.Score, scan.Grade);

@@ -215,6 +215,9 @@ public static class WebApplicationBuilderExtensions
                 options.AddMeters("Microsoft.AspNetCore.Hosting", "Microsoft.AspNetCore.Http.Connections", "Microsoft.AspNetCore.Identity",
                     "Microsoft.AspNetCore.Authentication", "Microsoft.AspNetCore.Authorization");
 
+                // The MCP servers' calls, by method and tool (mcp.server.operation.duration), and their sessions, without a session's id.
+                options.AddMeters("Experimental.ModelContextProtocol");
+
                 options.Traces.IgnoredActivityNames.Add("Microsoft.AspNetCore.Components.HandleEvent");
 
                 options.AddProcessor(new AppBelemetryProcessor(builder.Environment));

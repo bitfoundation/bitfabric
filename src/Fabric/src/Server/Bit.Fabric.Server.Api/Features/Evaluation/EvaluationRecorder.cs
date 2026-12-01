@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 using Bit.Fabric.Server.Api.Features.Evaluation.Models;
+using Bit.Fabric.Server.Api.Features.Growth;
 
 namespace Bit.Fabric.Server.Api.Features.Evaluation;
 
@@ -19,6 +20,7 @@ public partial class EvaluationRecorder(AppDbContext dbContext, TimeProvider tim
         if (summary.Length is 0 || Identifies(summary))
         {
             logger.LogInformation("An evaluation's summary wasn't kept: it was empty or named an address, a phone number or a site.");
+            GrowthMetrics.EvaluationEnded(source, convinced, kept: false);
             return false;
         }
 
@@ -33,6 +35,8 @@ public partial class EvaluationRecorder(AppDbContext dbContext, TimeProvider tim
         });
 
         await dbContext.SaveChangesAsync(cancellationToken);
+
+        GrowthMetrics.EvaluationEnded(source, convinced, kept: true);
 
         return true;
     }

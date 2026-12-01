@@ -17,6 +17,9 @@ public partial class NewProjectPage
 
     private readonly NewProjectState state = new();
 
+    /// <summary>The steps this visit reached, each counted once (See SiteMetrics.NewProjectStepReached).</summary>
+    private readonly HashSet<int> reachedSteps = [];
+
     private NewProjectState Store => state;
 
     private NewProjectAnswers Answers => state.Answers;
@@ -58,6 +61,8 @@ public partial class NewProjectPage
         await base.OnAfterFirstRenderAsync();
 
         state.Changed += WriteAddress;
+        state.Changed += CountStep;
+        CountStep();
 
         // The visitor's operating system, so the computer is guessed for them; a phone or tablet leaves it to them.
         var browser = await userAgent.Extract();
@@ -85,10 +90,20 @@ public partial class NewProjectPage
 
     private void Render() => _ = InvokeAsync(StateHasChanged);
 
+    /// <summary>Counts the step shown the first time this visit reaches it, once the page is interactive, so a crawler counts none.</summary>
+    private void CountStep()
+    {
+        if (reachedSteps.Add(CurrentStep))
+        {
+            SiteMetrics.NewProjectStepReached(CurrentStep);
+        }
+    }
+
     protected override async ValueTask DisposeAsync(bool disposing)
     {
         state.Changed -= Render;
         state.Changed -= WriteAddress;
+        state.Changed -= CountStep;
 
         await base.DisposeAsync(disposing);
     }

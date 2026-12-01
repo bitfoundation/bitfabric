@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Net;
 using System.Net.Http.Headers;
+using Bit.Fabric.Server.Api.Features.Growth;
 using Bit.Fabric.Server.Api.Features.Monitoring.Models;
 using Bit.Fabric.Shared.Features.Diagnostic;
 using Bit.Fabric.Shared.Features.Monitoring;
@@ -136,6 +137,17 @@ public partial class ProjectProber
         var connectionLost = TrackConnection(project, probe, problem);
 
         await dbContext.SaveChangesAsync(cancellationToken);
+
+        // Counted as soon as they're saved: a later step that fails leaves them saved, and the next round makes neither again.
+        if (change is not null)
+        {
+            GrowthMetrics.IncidentChanged(change.Kind, change.Incident);
+        }
+
+        if (connectionLost)
+        {
+            GrowthMetrics.Disconnected(project.ConnectionProblem, project.Environment);
+        }
 
         // The project the app says it is, once its report names one (bitfabric-internal/specs/monitoring.md, The approval
         // links an app to a project).

@@ -18,6 +18,9 @@ public partial class HomePage
         await StartOnboarding();
     }
 
+    /// <summary>Counts a click on one of the page's calls to action (See SiteMetrics.CallToAction).</summary>
+    private static void Cta(string action, string place) => SiteMetrics.CallToAction("home", action, place);
+
     protected override async ValueTask DisposeAsync(bool disposing)
     {
         StopWatchingOnboarding();

@@ -5118,4 +5118,190 @@
     <data name="TelemetryDeleteAlertMessage" xml:space="preserve">
         <value>Your AI can set it up again any time.</value>
     </data>
+    <data name="TelemetryGroupVisitors" xml:space="preserve">
+        <value>From visit to customer</value>
+    </data>
+    <data name="TelemetryGroupMonitoringUse" xml:space="preserve">
+        <value>Monitoring in use</value>
+    </data>
+    <data name="TelemetryGroupCli" xml:space="preserve">
+        <value>bit CLI</value>
+    </data>
+    <data name="TelemetryNew" xml:space="preserve">
+        <value>New</value>
+    </data>
+    <data name="TelemetryNewTip" xml:space="preserve">
+        <value>A card the app's newest metrics made possible.</value>
+    </data>
+    <data name="TelemetryCardSignUpWays" xml:space="preserve">
+        <value>New accounts by way</value>
+    </data>
+    <data name="TelemetryCardSignUpWaysLine" xml:space="preserve">
+        <value>How each new account was made.</value>
+    </data>
+    <data name="TelemetryCardSignInMethods" xml:space="preserve">
+        <value>Sign-ins by method</value>
+    </data>
+    <data name="TelemetryCardSignInMethodsLine" xml:space="preserve">
+        <value>How people signed in, by their first step.</value>
+    </data>
+    <data name="TelemetryCardCallsToAction" xml:space="preserve">
+        <value>Calls to action</value>
+    </data>
+    <data name="TelemetryCardCallsToActionLine" xml:space="preserve">
+        <value>Clicks on the home page's buttons.</value>
+    </data>
+    <data name="TelemetryCardNewProject" xml:space="preserve">
+        <value>New project page</value>
+    </data>
+    <data name="TelemetryCardNewProjectLine" xml:space="preserve">
+        <value>Visits that reached each step, and the lines copied.</value>
+    </data>
+    <data name="TelemetryCardTrials" xml:space="preserve">
+        <value>Trials started</value>
+    </data>
+    <data name="TelemetryCardTrialsLine" xml:space="preserve">
+        <value>Projects bit new asked a Trial for, without the runs from CI.</value>
+    </data>
+    <data name="TelemetryCardLicenses" xml:space="preserve">
+        <value>Licenses issued</value>
+    </data>
+    <data name="TelemetryCardLicensesLine" xml:space="preserve">
+        <value>Licenses teams got, by whether the project had a Trial first.</value>
+    </data>
+    <data name="TelemetryCardEvaluations" xml:space="preserve">
+        <value>AI evaluations</value>
+    </data>
+    <data name="TelemetryCardEvaluationsLine" xml:space="preserve">
+        <value>Visitors' AI evaluations of bit Fabric, by whether they convinced.</value>
+    </data>
+    <data name="TelemetryCardMcpTools" xml:space="preserve">
+        <value>MCP tool calls</value>
+    </data>
+    <data name="TelemetryCardMcpToolsLine" xml:space="preserve">
+        <value>The tools AI agents called most.</value>
+    </data>
+    <data name="TelemetryCardStatusViews" xml:space="preserve">
+        <value>Status page views</value>
+    </data>
+    <data name="TelemetryCardStatusViewsLine" xml:space="preserve">
+        <value>Public status pages shown.</value>
+    </data>
+    <data name="TelemetryCardAppsConnected" xml:space="preserve">
+        <value>Apps connected</value>
+    </data>
+    <data name="TelemetryCardAppsConnectedLine" xml:space="preserve">
+        <value>Approvals completed: new projects, new environments and reconnects.</value>
+    </data>
+    <data name="TelemetryCardConnectionsLost" xml:space="preserve">
+        <value>Connections lost</value>
+    </data>
+    <data name="TelemetryCardConnectionsLostLine" xml:space="preserve">
+        <value>Environments bit Fabric stopped reading, by why.</value>
+    </data>
+    <data name="TelemetryCardScansRun" xml:space="preserve">
+        <value>Scans run</value>
+    </data>
+    <data name="TelemetryCardScansRunLine" xml:space="preserve">
+        <value>Security, SEO, domain and performance scans that ended.</value>
+    </data>
+    <data name="TelemetryCardIncidents" xml:space="preserve">
+        <value>Incidents opened</value>
+    </data>
+    <data name="TelemetryCardIncidentsLine" xml:space="preserve">
+        <value>Incidents opened outside maintenance.</value>
+    </data>
+    <data name="TelemetryCardCliCommands" xml:space="preserve">
+        <value>Commands run</value>
+    </data>
+    <data name="TelemetryCardCliCommandsLine" xml:space="preserve">
+        <value>Runs of each command outside CI, and the share that worked.</value>
+    </data>
+    <data name="TelemetryCardCliNew" xml:space="preserve">
+        <value>bit new worked</value>
+    </data>
+    <data name="TelemetryCardCliNewLine" xml:space="preserve">
+        <value>Share of bit new runs outside CI that made the project.</value>
+    </data>
+    <data name="TelemetryCardCliFailing" xml:space="preserve">
+        <value>Where runs fail</value>
+    </data>
+    <data name="TelemetryCardCliFailingLine" xml:space="preserve">
+        <value>The steps that failed most.</value>
+    </data>
+    <data name="TelemetryWayCode" xml:space="preserve">
+        <value>Code at sign-in</value>
+    </data>
+    <data name="TelemetryWayForm" xml:space="preserve">
+        <value>Sign-up form</value>
+    </data>
+    <data name="TelemetryWayInvitation" xml:space="preserve">
+        <value>Invitation</value>
+    </data>
+    <data name="TelemetryMethodEmail" xml:space="preserve">
+        <value>Email code</value>
+    </data>
+    <data name="TelemetryMethodExternal" xml:space="preserve">
+        <value>Google or GitHub</value>
+    </data>
+    <data name="TelemetryMethodPasskey" xml:space="preserve">
+        <value>Passkey</value>
+    </data>
+    <data name="TelemetryMethodPassword" xml:space="preserve">
+        <value>Password</value>
+    </data>
+    <data name="TelemetryCtaGetStarted" xml:space="preserve">
+        <value>Get started</value>
+    </data>
+    <data name="TelemetryCtaSeeItRunning" xml:space="preserve">
+        <value>See it running</value>
+    </data>
+    <data name="TelemetryCtaPricing" xml:space="preserve">
+        <value>Pricing</value>
+    </data>
+    <data name="TelemetryCtaCompare" xml:space="preserve">
+        <value>Compare</value>
+    </data>
+    <data name="TelemetryStepProduct" xml:space="preserve">
+        <value>Product</value>
+    </data>
+    <data name="TelemetryStepWhatItDoes" xml:space="preserve">
+        <value>What it does</value>
+    </data>
+    <data name="TelemetryStepDevices" xml:space="preserve">
+        <value>Devices</value>
+    </data>
+    <data name="TelemetryStepGetIt" xml:space="preserve">
+        <value>Get it</value>
+    </data>
+    <data name="TelemetryStepLineCopied" xml:space="preserve">
+        <value>Line copied</value>
+    </data>
+    <data name="TelemetryLicenseAfterTrial" xml:space="preserve">
+        <value>After a Trial</value>
+    </data>
+    <data name="TelemetryLicenseWithoutTrial" xml:space="preserve">
+        <value>Without a Trial</value>
+    </data>
+    <data name="TelemetryLicenseAgain" xml:space="preserve">
+        <value>Renewed or moved</value>
+    </data>
+    <data name="TelemetryConvinced" xml:space="preserve">
+        <value>Convinced</value>
+    </data>
+    <data name="TelemetryNotConvinced" xml:space="preserve">
+        <value>Not convinced</value>
+    </data>
+    <data name="TelemetryDidNotSay" xml:space="preserve">
+        <value>Didn't say</value>
+    </data>
+    <data name="TelemetryLostWithdrawn" xml:space="preserve">
+        <value>Approval withdrawn</value>
+    </data>
+    <data name="TelemetryLostByTeam" xml:space="preserve">
+        <value>Disconnected by the team</value>
+    </data>
+    <data name="TelemetryLostReportGone" xml:space="preserve">
+        <value>Report gone</value>
+    </data>
 </root>

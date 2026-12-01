@@ -1,3 +1,4 @@
+using Bit.Fabric.Server.Api.Features.Growth;
 using Bit.Fabric.Server.Api.Features.PushNotification;
 using Microsoft.AspNetCore.Authentication.BearerToken;
 using Microsoft.AspNetCore.RateLimiting;
@@ -72,6 +73,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
         }
 
         await userManager.CreateUserWithDemoRole(userToAdd, request.Password!);
+        GrowthMetrics.AccountCreated(GrowthMetrics.ViaForm);
 
         await SendConfirmationToken(userToAdd, request.ReturnUrl, cancellationToken);
     }
@@ -81,8 +83,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
     {
         request.PhoneNumber = phoneService.NormalizePhoneNumber(request.PhoneNumber);
 
-        var user = await userManager.FindUser(request)
-                    ?? await userManager.CreateUserWithDemoRole(request); // Check out SignInModalService for more details
+        var user = await userManager.FindUser(request) ?? await CreateAtSignIn(request);
 
         await SignIn(request, user, cancellationToken);
     }
@@ -156,7 +157,17 @@ public partial class IdentityController : AppControllerBase, IIdentityController
         user.TwoFactorTokenRequestedOn = null;
         await DbContext.SaveChangesAsync(cancellationToken);
 
+        GrowthMetrics.SignedIn(firstStepAuthenticationMethod, user.TwoFactorEnabled);
+
         await EnforcePrivilegedSessionsCap(userSession, cancellationToken);
+    }
+
+    /// <summary>The account of someone signing in for the first time with a code sent to them. Check out SignInModalService for more details.</summary>
+    private async Task<User> CreateAtSignIn(IdentityRequestDto request)
+    {
+        var user = await userManager.CreateUserWithDemoRole(request);
+        GrowthMetrics.AccountCreated(GrowthMetrics.ViaSignIn);
+        return user;
     }
 
     private BadRequestException UserLockedOutException(User user)
@@ -480,8 +491,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
     public async Task SendOtp(IdentityRequestDto request, string? returnUrl = null, CancellationToken cancellationToken = default)
     {
         request.PhoneNumber = phoneService.NormalizePhoneNumber(request.PhoneNumber);
-        var user = await userManager.FindUser(request)
-                    ?? await userManager.CreateUserWithDemoRole(request); // Check out SignInModalService for more details
+        var user = await userManager.FindUser(request) ?? await CreateAtSignIn(request);
 
         if (await userConfirmation.IsConfirmedAsync(userManager, user) is false)
         {
