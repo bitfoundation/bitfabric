@@ -12,8 +12,22 @@ public partial class CliPage
 {
     [AutoInject] private Clipboard clipboard = default!;
 
+    [AutoInject] private IBitCliInstallVersion bitCliInstallVersion = default!;
+
+    [AutoInject] private IPrerenderStateService prerenderStateService = default!;
+
     /// <summary>The line copied last, which its button says was copied.</summary>
     private string? copied;
+
+    /// <summary>The version the line that installs bit CLI from nuget.org names, the prerendered page's kept for the browser's.</summary>
+    private string? installVersion;
+
+    protected override async Task OnInitAsync()
+    {
+        await base.OnInitAsync();
+
+        installVersion = await prerenderStateService.GetValue(() => bitCliInstallVersion.Get(CurrentCancellationToken));
+    }
 
     private static string GetStartedUrl => CultureInfoManager.GetCurrentCultureUrl(PageUrls.NewProject);
 
