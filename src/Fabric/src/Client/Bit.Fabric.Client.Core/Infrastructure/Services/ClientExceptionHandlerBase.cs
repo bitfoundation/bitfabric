@@ -38,6 +38,17 @@ public abstract partial class ClientExceptionHandlerBase : SharedExceptionHandle
 
         var isDevEnv = AppEnvironment.IsDevelopment();
 
+        // The same marks ApiServerExceptionHandler puts on the request's span, so AppBelemetryProcessor samples an
+        // expected error the way the server does, and keeps every unexpected one.
+        if (exception is KnownException)
+        {
+            parameters["HasKnownException"] = "true";
+        }
+        else if (IsTransientException(exception))
+        {
+            parameters["HasTransientException"] = "true";
+        }
+
         using (var scope = Logger.BeginScope(parameters.ToDictionary(i => i.Key, i => i.Value ?? string.Empty)))
         {
             var exceptionMessageToLog = GetExceptionMessageToLog(exception);

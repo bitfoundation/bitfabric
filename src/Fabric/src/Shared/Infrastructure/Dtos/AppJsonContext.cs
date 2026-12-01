@@ -6,6 +6,7 @@ using Bit.Fabric.Shared.Features.Licensing.Dtos;
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 using Bit.Fabric.Shared.Features.Projects.Dtos;
 using Bit.Fabric.Shared.Features.PushNotification;
+using Bit.Fabric.Shared.Features.ReleaseNotes.Dtos;
 using Bit.Fabric.Shared.Features.Statistics;
 using Bit.Fabric.Shared.Features.Tenants.Dtos;
 using Bit.Fabric.Shared.Infrastructure.Dtos.SignalR;
@@ -34,6 +35,8 @@ namespace Bit.Fabric.Shared.Infrastructure.Dtos;
 [JsonSerializable(typeof(IAsyncEnumerable<string>))] // DiagnosticController.PerformDiagnostic
 [JsonSerializable(typeof(GitHubStats))]
 [JsonSerializable(typeof(NugetStatsDto))]
+[JsonSerializable(typeof(ReleaseVersionDto[]))]
+[JsonSerializable(typeof(ReleaseNotesDto))]
 [JsonSerializable(typeof(AppProblemDetails))]
 [JsonSerializable(typeof(HealthReportDto))]
 [JsonSerializable(typeof(DeploymentConfigurationDto))]
@@ -105,9 +108,6 @@ namespace Bit.Fabric.Shared.Infrastructure.Dtos;
 [JsonSerializable(typeof(ProjectDto))]
 [JsonSerializable(typeof(List<ProjectDto>))]
 [JsonSerializable(typeof(RenameProjectRequestDto))]
-[JsonSerializable(typeof(ProjectMemberDto))]
-[JsonSerializable(typeof(List<ProjectMemberDto>))]
-[JsonSerializable(typeof(ProjectMemberRequestDto))]
 
 [JsonSerializable(typeof(TenantDto))]
 [JsonSerializable(typeof(List<TenantDto>))]

@@ -109,7 +109,8 @@ public static class EvaluationBrief
         md.Append("- Every project made with bit Fabric is under its license, [LICENSE.md](").Append(LicenseUrl).AppendLine("), in bit Fabric's public repository.");
         Line($"{l[nameof(AppStrings.PricingLicenseTitle)]}: {l[nameof(AppStrings.PricingLicenseIntro)]} " +
              string.Join(" ", AppPricing.License(l).Select(tile => $"{tile.Title}: {tile.Text}")), PageUrls.Pricing);
-        Line(l[nameof(AppStrings.AppHomeUpgradesAreYours), AppHomeNumbers.ImprovementsAMonth], PageUrls.Home);
+        // The improvements a month link where they are counted, as on the page, so an AI that checks the figure finds it
+        Line(l[nameof(AppStrings.AppHomeUpgradesAreYours), $"[{AppHomeNumbers.ImprovementsAMonth}]({AppHomeNumbers.ImprovementsUrl})"], PageUrls.Home);
 
         Section("Who owns what");
         Line($"{l[nameof(AppStrings.AppHomeOwnTitle)]}. {l[nameof(AppStrings.AppHomeOwnIntro)]} {l[nameof(AppStrings.AppHomeOwnLine)]}", PageUrls.Home);

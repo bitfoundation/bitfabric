@@ -220,7 +220,8 @@ public static class WebApplicationBuilderExtensions
 
                 options.Traces.IgnoredActivityNames.Add("Microsoft.AspNetCore.Components.HandleEvent");
 
-                options.AddProcessor(new AppBelemetryProcessor(builder.Environment));
+                // AppLoggingSampler has already sampled the logs, for every logger provider.
+                options.AddProcessor(new AppBelemetryProcessor(exportEverything: builder.Environment.IsDevelopment(), sampleLogs: false));
             });
 
             return builder;

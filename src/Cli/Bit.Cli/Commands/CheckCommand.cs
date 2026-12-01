@@ -1,0 +1,168 @@
+using System.CommandLine;
+using Bit.Cli.Infrastructure;
+using Bit.Cli.Projects;
+using Bit.Cli.Templates;
+using Spectre.Console;
+
+namespace Bit.Cli.Commands;
+
+/// <summary>bit check: what a change has to pass before its pull request, in one command.</summary>
+public static class CheckCommand
+{
+    public static Command Create(Func<CliServices> services)
+    {
+        var fixOption = new Option<bool>("--fix") { Description = "Format the code instead of only checking its formatting." };
+        var filterOption = new Option<string?>("--filter") { Description = "The tests to run, as dotnet test --filter takes them, instead of the ones that cover the change, e.g. \"TestCategory=UITest\".", HelpName = "expression" };
+        var allTestsOption = new Option<bool>("--all-tests") { Description = "Run every test, but the end-to-end ones, instead of the ones that cover the change." };
+        var noTestsOption = new Option<bool>("--no-tests") { Description = "Don't run the tests." };
+        var noApiOption = new Option<bool>("--no-api") { Description = "Don't check the api with bit api check." };
+        var baseOption = new Option<string?>("--base") { Description = "What the change is compared with to find the tests that cover it. Default: where the branch left origin's default branch, else main.", HelpName = "ref" };
+
+        var command = new Command("check", "Check a change before its pull request: the code's formatting, the api against the app versions it supports (bit api check), and the tests that cover the change, found by the types and components the changed files declare.")
+        {
+            fixOption,
+            filterOption,
+            allTestsOption,
+            noTestsOption,
+            noApiOption,
+            baseOption
+        };
+
+        var projectOptions = new ProjectOptions().SearchedAbove();
+        projectOptions.AddTo(command, projectOptions.Project, projectOptions.ServerApi);
+
+        command.SetAction(async (parseResult, cancellationToken) =>
+        {
+            var cli = services();
+            var directory = projectOptions.ProjectDirectory(parseResult, cli, out var folder);
+
+            if (directory is null || ProjectContext.FindProjectName(directory) is not { } name)
+                return cli.UsageError("not-a-project", $"{ProjectOptions.NotInAProject(folder)} Run bit check in the project's folder, or name it with {ProjectOptions.ProjectName}.");
+
+            var (parts, partsError) = projectOptions.Read(parseResult, cli, directory);
+
+            if (partsError is not null)
+                return cli.UsageError("project-part-missing", partsError);
+
+            var project = new ProjectContext { Name = name, Directory = directory, Platforms = new HashSet<Platform> { Platform.Web }, Parts = parts };
+            var check = new ProjectCheck(cli, project);
+            var steps = new StepRunner(cli);
+            var fix = parseResult.GetValue(fixOption);
+
+            cli.Console.Out.MarkupLine($"Checking [bold]{Markup.Escape(name)}[/] [grey]in {Markup.Escape(directory)}[/]");
+
+            await steps.RunAsync("check-format", fix ? "Formatting the code" : "Checking the formatting", (progress, token) => check.FormatAsync(fix, progress, token), cancellationToken);
+
+            var apiExit = CliApp.ExitOk;
+
+            if (parseResult.GetValue(noApiOption))
+            {
+                steps.Add("check-api", StepResult.Skipped("Didn't check the api", "--no-api"));
+            }
+            else if (File.Exists(project.ServerApiProject) is false)
+            {
+                steps.Add("check-api", StepResult.Skipped("No api to check", $"{project.Relative(project.ServerApiProject)} isn't there"));
+            }
+            else
+            {
+                cli.Console.Out.WriteLine();
+                cli.Console.Out.MarkupLine("[grey]bit api check[/]");
+                var api = ApiCommand.Create(() => cli);
+                apiExit = await api.Parse(["check", "--project", directory, .. parts.ServerApi is { } serverApi ? new[] { "--server-api", serverApi } : []])
+                    .InvokeAsync(new InvocationConfiguration { EnableDefaultExceptionHandler = false }, cancellationToken);
+                cli.Console.Out.WriteLine();
+            }
+
+            if (parseResult.GetValue(noTestsOption))
+            {
+                steps.Add("check-tests", StepResult.Skipped("Didn't run the tests", "--no-tests"));
+            }
+            else
+            {
+                await TestAsync(cli, check, steps, parseResult.GetValue(filterOption), parseResult.GetValue(allTestsOption), parseResult.GetValue(baseOption), cancellationToken);
+            }
+
+            return Finish(cli, steps, apiExit);
+        });
+
+        return command;
+    }
+
+    private static async Task TestAsync(CliServices cli, ProjectCheck check, StepRunner steps, string? filter, bool all, string? baseRef, CancellationToken cancellationToken)
+    {
+        var testProjects = check.TestProjects();
+
+        if (testProjects.Count == 0)
+        {
+            steps.Add("check-tests", StepResult.Skipped("No tests to run", "the project has no test project"));
+            return;
+        }
+
+        IReadOnlyList<(string Project, string? Filter)> runs;
+
+        if (filter is { Length: > 0 } || all)
+        {
+            runs = [.. testProjects.Select(p => (p, filter is { Length: > 0 } ? filter : null))];
+        }
+        else
+        {
+            var (changed, comparedWith, problem) = await check.ChangedFilesAsync(baseRef, cancellationToken);
+
+            if (problem is not null)
+            {
+                steps.Add("check-tests", StepResult.Failed("Couldn't tell which tests cover the change", problem, "Name them with --filter, or run them all with --all-tests."));
+                return;
+            }
+
+            var related = check.RelatedTests(testProjects, changed);
+
+            if (related.Count == 0)
+            {
+                steps.Add("check-tests", StepResult.Skipped("No test covers the change", $"{Count(changed.Count, "file")} changed since {comparedWith}; --filter or --all-tests runs others"));
+                return;
+            }
+
+            foreach (var tests in related)
+            {
+                cli.Console.Dim($"{Path.GetFileNameWithoutExtension(tests.Project)}: {string.Join(", ", tests.Classes)}");
+            }
+
+            runs = [.. related.Select(r => (r.Project, (string?)r.Filter))];
+        }
+
+        foreach (var (project, projectFilter) in runs)
+        {
+            await steps.RunAsync("check-tests", $"Running {Path.GetFileNameWithoutExtension(project)}", (progress, token) => check.TestAsync(project, projectFilter, progress, token), cancellationToken);
+        }
+    }
+
+    private static int Finish(CliServices cli, StepRunner steps, int apiExit)
+    {
+        var failed = steps.Reports.Where(r => r.Result.Status is StepStatus.Failed).ToList();
+
+        cli.Console.Out.WriteLine();
+
+        if (failed.Count == 0 && apiExit == CliApp.ExitOk)
+        {
+            cli.Console.Out.MarkupLine("  [green bold]Ready for a pull request[/]");
+            return CliApp.ExitOk;
+        }
+
+        cli.Console.Out.MarkupLine("  [yellow bold]Not ready yet[/]");
+
+        foreach (var report in failed)
+        {
+            cli.Console.Out.MarkupLine($"    {Markup.Escape(report.Result.Title)}{(report.Result.FollowUp is { } followUp ? $": {Markup.Escape(followUp)}" : "")}");
+        }
+
+        if (apiExit != CliApp.ExitOk)
+        {
+            cli.Console.Out.MarkupLine("    bit api check failed: see above.");
+        }
+
+        // A check that ran and found something is exit code 3; a tool that couldn't run is 1
+        return failed.All(r => r.Result.ResultCode is "format" or "tests") && apiExit is CliApp.ExitOk or CliApp.ExitCheckFailed ? CliApp.ExitCheckFailed : CliApp.ExitFailed;
+    }
+
+    private static string Count(int count, string what) => count == 1 ? $"1 {what}" : $"{count} {what}s";
+}

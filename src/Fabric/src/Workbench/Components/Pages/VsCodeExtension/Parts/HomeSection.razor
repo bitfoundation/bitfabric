@@ -1,0 +1,16 @@
+@inherits ExtensionPart
+
+@* A section of the bit tab: its title and count, and what it holds; on a quiet surface beside the main column, on the page itself in it. *@
+<section class="@(Plain ? "section plain" : "section")" aria-labelledby="@HeadingId">
+    <header class="section-head">
+        <BitIcon IconName="@IconName" Size="BitSize.Small" Class="section-icon" />
+        <h2 id="@HeadingId" class="section-title">@Title</h2>
+        @if (Count is { } count)
+        {
+            <span class="section-count">@N(count)</span>
+        }
+    </header>
+    <div class="section-body">
+        @ChildContent
+    </div>
+</section>

@@ -1,0 +1,76 @@
+@import 'extension-card';
+
+@include extension-card;
+
+.tools {
+    margin: 0.25rem (-0.5rem) 0;
+    padding: 0;
+    display: flex;
+    list-style: none;
+    flex-direction: column;
+}
+
+// One extension: its Marketplace icon, its name and vendor, then Install or Installed.
+.tool {
+    @include hover-row;
+    gap: 0.625rem;
+    display: flex;
+    align-items: center;
+    padding: 0.375rem 0.5rem;
+}
+
+// Every icon the same size and shape, as VS Code's extension list shows them.
+::deep .tool-icon {
+    width: 1.75rem;
+    height: 1.75rem;
+    flex-shrink: 0;
+}
+
+.tool-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.tool-name {
+    overflow: hidden;
+    line-height: 1.4;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: $x-fs-body;
+    font-weight: $bit-typography-fw-semibold;
+}
+
+.tool-vendor {
+    overflow: hidden;
+    line-height: 1.4;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: $x-fs-meta;
+    color: $x-muted;
+}
+
+::deep .tool-desktop {
+    --bit-Link-color: #{$x-accent-text};
+    --bit-Link-hover-color: #{$x-accent-text};
+    align-self: flex-start;
+    line-height: 1.4;
+    font-size: $x-fs-meta;
+}
+
+.installed {
+    --bit-Icon-color: #{$x-muted};
+    gap: 0.25rem;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    white-space: nowrap;
+    font-size: $x-fs-meta;
+    color: $x-muted;
+}
+
+::deep .tools-more {
+    align-self: flex-start;
+    margin-inline-start: -0.375rem;
+}

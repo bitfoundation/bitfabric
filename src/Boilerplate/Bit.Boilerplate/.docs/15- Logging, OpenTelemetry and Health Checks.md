@@ -189,6 +189,10 @@ What the app logs can be read **inside the app**, on any device and in every env
 
 Every project sends its telemetry through [bit Belemetry](https://github.com/bitfoundation/bitplatform/tree/develop/src/Utilities/Belemetry): logs, traces and metrics over OTLP (the Aspire dashboard, Datadog, New Relic etc.) and to Azure Application Insights, and errors to Sentry as Issues. [`ConfigureAppTelemetry`](../src/Shared/Infrastructure/Extensions/BelemetryOptionsExtensions.cs) adds each exporter whose setting is there: `OTEL_EXPORTER_OTLP_ENDPOINT`, `ApplicationInsights:ConnectionString` or `Sentry:Dsn`.
 
+<!--#if (appInsights == true)-->
+The CD builds every app with the `APPLICATION_INSIGHTS_CONNECTION_STRING` secret as `ApplicationInsights:ConnectionString`, the server and the clients alike, since the clients read no setting at run time. Application Insights tells apps apart by their cloud role, which is the environment and the service name (`[Production]/serverapi`, `[Test]/Boilerplate.Client.Web`), so Test and Production can share a resource; OTLP backends get the environment as `deployment.environment.name` (See `ConfigureAppTelemetry`).
+<!--#endif-->
+
 * **Server.Api** and **Server.Web**
 
     Requests, EF Core commands, Hangfire jobs, HttpClient calls and FusionCache, besides the app's own logs, activities and meters.
@@ -196,13 +200,15 @@ Every project sends its telemetry through [bit Belemetry](https://github.com/bit
     connections, Identity's sign-ins, sign-ups and token checks, and authentication and authorization results (See
     `ConfigureTelemetry` in `WebApplicationBuilderExtensions.cs`).
 
-    **Sampling** is enabled to reduce costs: unknown/unhandled exceptions and slow activities are always captured (100%), while known/transient exceptions, warnings, and info logs are sampled at **5%**. See [`AppBelemetryProcessor.cs`](../src/Server/Boilerplate.Server.Shared/Infrastructure/Services/AppBelemetryProcessor.cs) and [`AppLoggingSampler.cs`](../src/Server/Boilerplate.Server.Shared/Infrastructure/Services/AppLoggingSampler.cs).
+    **Sampling** is enabled to reduce costs: unknown/unhandled exceptions and slow activities are always captured (100%), while known/transient exceptions, warnings, and info logs are sampled at **5%**. See [`AppBelemetryProcessor.cs`](../src/Shared/Infrastructure/Services/AppBelemetryProcessor.cs) and [`AppLoggingSampler.cs`](../src/Server/Boilerplate.Server.Shared/Infrastructure/Services/AppLoggingSampler.cs).
 
 ### 📱 Client Applications
 
 * **Client.Web**, **Client.Windows** and **Client.Maui**
 
     The page's own telemetry (page views, clicks, web vitals, JavaScript errors and fetch calls), besides the app's .NET logs, traces and metrics. Page views, clicks, sessions and the ids that recognize a device wait for the Analytics consent (See `ConsentService`). A deployment's dashboard gets it through `Belemetry:OtlpEndpoint` (See In a Deployment, below).
+
+    **Sampling** follows the servers' rule, through the same `AppBelemetryProcessor`, which the clients add where they run on the device: unexpected errors and spans slower than a second are kept, while known/transient exceptions, the other logs and the other spans are kept at **5%**, decided on the trace id, so a kept request keeps its client and server spans together. Each kept item carries its ratio, so OTLP backends and Application Insights count it for the ones dropped. `ClientExceptionHandlerBase` marks the entry it logs for a known or transient exception, as `ApiServerExceptionHandler` marks the request's span. In the browser, the page's own telemetry goes from the page to the exporters whole: Belemetry samples it only by whole sessions, which would drop their errors too ([bitplatform#15573](https://github.com/bitfoundation/bitplatform/issues/15573) asks for a sampler there that keeps them). In the Windows, Android and iOS apps it passes through the processor like the rest.
 
     Client.Maui also runs `Sentry.Maui`, for crashes only: Belemetry's Sentry exporter sends every other error, as in the other projects.
 
@@ -239,9 +245,9 @@ https://localhost:2030
 
 A Docker Compose deployment runs the dashboard next to the apps, on the server's loopback (`.github/agents/deploy.agent.md`
 says how to open it). It keeps its telemetry in SQLite on a volume, so a restart or a deployment doesn't lose it, and
-holds 100,000 logs and 100,000 traces at most. Outside Development the server sends it about 5% of its ordinary logs and
-fast successful spans, and every unexpected error and every span slower than a second, though not always the rest of its
-trace (`AppLoggingSampler` and `AppBelemetryProcessor`).
+holds 100,000 logs and 100,000 traces at most. Outside Development the servers and the apps send it about 5% of their
+ordinary logs and fast successful spans, and every unexpected error and every span slower than a second, though not
+always the rest of its trace (`AppLoggingSampler` and `AppBelemetryProcessor`).
 
 The app's pages, its Windows, Android and iOS apps and the landing page send the dashboard their errors, and their logs
 and traces once the user consents. They can't reach the gRPC endpoint the servers use inside the Compose network, so

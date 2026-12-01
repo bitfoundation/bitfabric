@@ -31,11 +31,9 @@ architecture or a report, is a board, in the Workbench's Boards section: the **b
   apart from every other build of it and of the projects it uses, like the editor's whole-solution build or the
   Workbench's tests, which it would otherwise hold locked (`MSB3027`), so they build while it runs; it costs one build of
   its own on the first start.
-- **It runs on its own, with `dotnet watch` in `src/Workbench`, never from Aspire.** A public link to it is a
-  TryCloudflare quick tunnel you make yourself (`cloudflared tunnel --url http://localhost:<port>`, installing
-  `cloudflared` first if it is missing), never an app host's tunnel, and you hand them its `https://….trycloudflare.com`
-  address: pointed at the Workbench `dotnet watch` runs when it is for the user's own review from another device, and at
-  a published copy when it is for someone else, as section 6 says.
+- **It runs on its own, with `dotnet watch` in `src/Workbench`, never from Aspire.** A public link to it is one
+  `bit share` makes: pointed at the Workbench `dotnet watch` runs when it is for the user's own review from another
+  device, and at a published copy when it is for someone else, as section 6 says.
 - It shows the code of the working tree it runs from, and the user follows every chat's task on it while chats add pages,
   so no chat stops, moves or restarts it for its own pages. A chat whose pages are in another worktree shows them on a
   Workbench of its own, run from that worktree on another port with an artifacts path of its own
@@ -193,22 +191,22 @@ ships, and section 8 has nothing to rebuild. What follows is for a page whose da
 
 ## 6. Share a link
 
-- A link to the user's `localhost` works only on their machine. When they want to send the page to someone else (a
-  teammate, a client), publish the Workbench in Release to a folder outside the repository and run it from there on a
-  free port, so it keeps running while they go on working in the repository.
-- Put it online with a Cloudflare quick tunnel (`cloudflared` pointed at that local address; install `cloudflared` first
-  if it is missing). It needs no account and prints an `https://….trycloudflare.com` address.
-- Tell the user plainly: the link works only while their laptop is on and both the Workbench and the tunnel keep
-  running; every new tunnel gets a new address; anyone who has the link can open it. Screenshots taken through the link
+- A link to the user's `localhost` works only on their machine, so whenever you hand them a Workbench address, offer one
+  that opens on their phone or another computer too. When they want to send the page to someone else (a teammate, a
+  client), publish the Workbench in Release to a folder outside the repository and run it from there on a free port, so
+  it keeps running while they go on working in the repository.
+- Put it online with `bit share <port>`, which prints an https link that opens anywhere.
+- Tell the user plainly: the link works only while their laptop is on and both the Workbench and `bit share` keep
+  running; every new `bit share` gets a new link; anyone who has the link can open it. Screenshots taken through the link
   are rendered on the user's machine.
 - A visitor through the link sees the review, but their comments stay in their tab. When the user wants to comment from
-  another device themselves, say from their phone, point a tunnel at the Workbench `dotnet watch` runs instead, since
-  only dev mode has an agent to read comments, and hand them an invite link: that tunnel's address with the query string
+  another device themselves, say from their phone, point `bit share` at the Workbench `dotnet watch` runs instead, since
+  only dev mode has an agent to read comments, and hand them an invite link: that link with the query string
   `GET /api/review/invite` returns (`?review-key=…`). Opening it once turns the key into a cookie in that browser, and
   from then on its comments reach you like the ones left at this computer; nothing else they do is saved. Give it only
   to the user, as anyone who has it can send you comments. Deleting `reviewer-key.txt` in the folder `GET /api/workbench`
   names revokes every invite.
-- Open the link yourself before you hand it over, and stop the tunnel and the published copy when the user is done.
+- Open the link yourself before you hand it over, and stop `bit share` and the published copy when the user is done.
 
 ## 7. Settle it with the user
 

@@ -2,6 +2,8 @@ import { highlight, isSweepingNow, parseColor, reveal, runChecks } from './check
 import { anchorInView, connectFrames, inspectAgain, prepareFrame, setComponentNames, setMode, showPins } from './frames';
 import { forceStates } from './states';
 import { standInForStatusFollow } from './statusFollow';
+// The reconnect state's buttons and attempt number, shared with Server.Web's app.js (See AppReconnectIndicator.razor).
+import '../../Client/Bit.Fabric.Client.Core/Scripts/reconnect';
 
 /** The window, typed loosely to reach Blazor and the workbench interop object. */
 const host = window as any;

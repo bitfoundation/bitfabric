@@ -62,7 +62,8 @@ public partial class HomePageSeoTests
         }
         foreach (var link in links)
         {
-            if (link == EvaluationBrief.LicenseUrl)
+            // The license, and where the improvements a month are counted, are on GitHub
+            if (link == EvaluationBrief.LicenseUrl || link == AppHomeNumbers.ImprovementsUrl)
                 continue;
 
             Assert.StartsWith(origin, link, $"{link} is this site's own.");
