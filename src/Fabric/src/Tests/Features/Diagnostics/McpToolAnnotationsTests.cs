@@ -6,7 +6,7 @@ namespace Bit.Fabric.Tests.Features.Diagnostics;
 
 /// <summary>
 /// Every tool the api declares with <see cref="McpServerToolAttribute"/>, on <c>/mcp</c> and <c>/dev-mcp</c> alike, states
-/// the MCP spec's five tool annotations (bitfabric-internal/specs/mcp-tool-annotations.md), so an AI client tells a tool
+/// the MCP spec's five tool annotations (bitfabric-internal/specs/getting-started.md, Decisions), so an AI client tells a tool
 /// that only reads, which the project's AI client settings run without asking, from one that changes something.
 /// </summary>
 [TestClass, TestCategory("UnitTest")]
@@ -42,8 +42,8 @@ public class McpToolAnnotationsTests
 
             if (annotations.ReadOnlyHint is true)
             {
-                Assert.AreEqual(false, annotations.DestructiveHint, $"{name} only reads, so it destroys nothing.");
-                Assert.AreEqual(true, annotations.IdempotentHint, $"{name} only reads, so calling it again changes nothing.");
+                Assert.IsFalse(annotations.DestructiveHint, $"{name} only reads, so it destroys nothing.");
+                Assert.IsTrue(annotations.IdempotentHint, $"{name} only reads, so calling it again changes nothing.");
             }
         }
     }
@@ -58,8 +58,9 @@ public class McpToolAnnotationsTests
         {
             var annotations = AnnotationsOf(method);
 
-            Assert.AreEqual(true, annotations?.ReadOnlyHint, $"{type.Name}.{method.Name} is on /dev-mcp, which only reads.");
-            Assert.AreEqual(false, annotations?.OpenWorldHint, $"{type.Name}.{method.Name} reads the deployment it runs in.");
+            Assert.IsNotNull(annotations, $"{type.Name}.{method.Name} has no annotations.");
+            Assert.IsTrue(annotations.ReadOnlyHint, $"{type.Name}.{method.Name} is on /dev-mcp, which only reads.");
+            Assert.IsFalse(annotations.OpenWorldHint, $"{type.Name}.{method.Name} reads the deployment it runs in.");
         }
     }
 }

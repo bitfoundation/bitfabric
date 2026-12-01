@@ -129,8 +129,8 @@ public class DevMcpEndpointTests
         foreach (var tool in devTools)
         {
             AssertAnnotated(tool);
-            Assert.AreEqual(true, tool.ProtocolTool.Annotations!.ReadOnlyHint, $"{tool.Name} is on /dev-mcp, which only reads.");
-            Assert.AreEqual(false, tool.ProtocolTool.Annotations.OpenWorldHint, $"{tool.Name} reads the deployment it runs in.");
+            Assert.IsTrue(tool.ProtocolTool.Annotations!.ReadOnlyHint, $"{tool.Name} is on /dev-mcp, which only reads.");
+            Assert.IsFalse(tool.ProtocolTool.Annotations.OpenWorldHint, $"{tool.Name} reads the deployment it runs in.");
         }
 
         //#if (signalR == true)
@@ -143,8 +143,8 @@ public class DevMcpEndpointTests
             AssertAnnotated(tool);
         }
 
-        Assert.AreEqual(true, chatbotTools.Single(tool => tool.Name == "GetCurrentDateTime").ProtocolTool.Annotations!.ReadOnlyHint);
-        Assert.AreEqual(true, chatbotTools.Single(tool => tool.Name == "GetAppPages").ProtocolTool.Annotations!.ReadOnlyHint);
+        Assert.IsTrue(chatbotTools.Single(tool => tool.Name == "GetCurrentDateTime").ProtocolTool.Annotations!.ReadOnlyHint);
+        Assert.IsTrue(chatbotTools.Single(tool => tool.Name == "GetAppPages").ProtocolTool.Annotations!.ReadOnlyHint);
         //#endif
     }
 
@@ -161,8 +161,8 @@ public class DevMcpEndpointTests
 
         if (annotations.ReadOnlyHint is true)
         {
-            Assert.AreEqual(false, annotations.DestructiveHint, $"{tool.Name} only reads, so it destroys nothing.");
-            Assert.AreEqual(true, annotations.IdempotentHint, $"{tool.Name} only reads, so calling it again changes nothing.");
+            Assert.IsFalse(annotations.DestructiveHint, $"{tool.Name} only reads, so it destroys nothing.");
+            Assert.IsTrue(annotations.IdempotentHint, $"{tool.Name} only reads, so calling it again changes nothing.");
         }
     }
 

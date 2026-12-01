@@ -390,7 +390,7 @@ public class DocsMcpProxy(IHttpClientFactory httpClientFactory,
     {
         var title = exposedTool?.Title ?? tool.Annotations?.Title ?? tool.Title ?? tool.Name;
 
-        tool.Title = title;
+        tool.Title = exposedTool is null ? tool.Title ?? title : title;
         tool.Annotations = new()
         {
             Title = title,

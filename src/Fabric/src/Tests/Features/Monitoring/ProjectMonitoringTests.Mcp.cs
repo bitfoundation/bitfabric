@@ -57,7 +57,7 @@ public partial class ProjectMonitoringTests
 
     /// <summary>
     /// Every tool on <c>/mcp</c> states the MCP spec's five tool annotations, and the AI client settings bit Boilerplate
-    /// ships run exactly the read-only ones without asking (bitfabric-internal/specs/mcp-tool-annotations.md): Claude Code's
+    /// ships run exactly the read-only ones without asking (bitfabric-internal/specs/getting-started.md, Decisions): Claude Code's
     /// permissions.allow and Gemini CLI's tools.allowed name each of them, and the instructions of VS Code's assisted
     /// permissions name every tool that changes something.
     /// </summary>

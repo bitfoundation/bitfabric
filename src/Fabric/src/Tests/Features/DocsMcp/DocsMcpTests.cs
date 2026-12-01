@@ -77,16 +77,16 @@ public partial class DocsMcpTests
 
             if (annotations.ReadOnlyHint is true)
             {
-                Assert.AreEqual(false, annotations.DestructiveHint, $"{tool.Name} only reads, so it destroys nothing.");
-                Assert.AreEqual(true, annotations.IdempotentHint, $"{tool.Name} only reads, so calling it again changes nothing.");
+                Assert.IsFalse(annotations.DestructiveHint, $"{tool.Name} only reads, so it destroys nothing.");
+                Assert.IsTrue(annotations.IdempotentHint, $"{tool.Name} only reads, so calling it again changes nothing.");
             }
         }
 
         Assert.AreEqual("Ask about a GitHub repository", tools["AskGitHubRepository"].ProtocolTool.Annotations!.Title);
         Assert.AreEqual("Find bit platform symbols", tools["FindBitPlatformSymbols"].ProtocolTool.Annotations!.Title);
-        Assert.AreEqual(true, tools["AskGitHubRepository"].ProtocolTool.Annotations!.OpenWorldHint, "DeepWiki answers about any public repository.");
-        Assert.AreEqual(false, tools["SearchBmage"].ProtocolTool.Annotations!.OpenWorldHint, "A library's server answers from its own build.");
-        Assert.AreEqual(false, tools["FindBitPlatformSymbols"].ProtocolTool.Annotations!.OpenWorldHint, "The index holds bit platform's own code.");
+        Assert.IsTrue(tools["AskGitHubRepository"].ProtocolTool.Annotations!.OpenWorldHint, "DeepWiki answers about any public repository.");
+        Assert.IsFalse(tools["SearchBmage"].ProtocolTool.Annotations!.OpenWorldHint, "A library's server answers from its own build.");
+        Assert.IsFalse(tools["FindBitPlatformSymbols"].ProtocolTool.Annotations!.OpenWorldHint, "The index holds bit platform's own code.");
     }
 
     [TestMethod]
