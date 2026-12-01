@@ -32,7 +32,7 @@ public partial class DocsMcpTests
 
         var tools = (await mcp.ListToolsAsync(cancellationToken: TestContext.CancellationToken)).ToDictionary(tool => tool.Name);
 
-        string[] listed = ["SendBitPlatformFeedback", "GetBitPlatformReleases", "SearchBitBlazorUI", "SearchButil", "FindBitPlatformSymbols", "SearchBitPlatformCode",
+        string[] listed = ["SendBitPlatformFeedback", "GetBitPlatformReleases", "GetBitFabricReleaseNotes", "SearchBitBlazorUI", "SearchButil", "FindBitPlatformSymbols", "SearchBitPlatformCode",
                            "GetBitPlatformSymbolSource", "microsoft_docs_search", "AskGitHubRepository"];
         Assert.IsEmpty(listed.Except(tools.Keys), $"Listed: {string.Join(", ", tools.Keys)}");
         Assert.DoesNotContain("SearchBmage", tools.Keys, "Every other library's tools are listed on request.");
@@ -150,6 +150,43 @@ public partial class DocsMcpTests
         var bitPlatformNotes = answer.IndexOf("Every library on .NET 11.", StringComparison.Ordinal);
         Assert.IsGreaterThan(0, bitPlatformNotes);
         Assert.IsGreaterThan(bitPlatformNotes, answer.IndexOf("The template on .NET 11.", StringComparison.Ordinal), "bitplatform's notes, then bitfabric's.");
+    }
+
+    /// <summary>
+    /// bit Fabric's own release notes, from the source the site's pages read (bitfabric-internal/specs/home-page.md, "The release
+    /// notes"): without a version, every version newest first with its page and the newest one's highlights, which ai-dlc tells
+    /// the user about when the project is behind; with one, its highlights, in English or Persian. It only reads.
+    /// </summary>
+    [TestMethod]
+    public async Task TheReleaseNotesTool_Should_ListTheVersions_AndGiveAVersionsHighlights()
+    {
+        await using var platform = new FakeBitPlatform();
+        await using var server = await StartServer(platform);
+        await using var mcp = await Connect(server);
+
+        var tool = (await mcp.ListToolsAsync(cancellationToken: TestContext.CancellationToken)).Single(tool => tool.Name is "GetBitFabricReleaseNotes").ProtocolTool;
+        Assert.IsTrue(tool.Annotations!.ReadOnlyHint);
+        Assert.IsTrue(tool.Annotations.IdempotentHint);
+        Assert.IsFalse(tool.Annotations.DestructiveHint);
+        Assert.IsFalse(tool.Annotations.OpenWorldHint, "It answers from bit Fabric's own notes, not from GitHub.");
+
+        var newest = await Call(mcp, "GetBitFabricReleaseNotes");
+        Assert.StartsWith("bit Fabric's versions with release notes, newest first:\n- 11.0.0, released 2026-12-01: https://bitfabric.co/en-US/releases/11.0.0\n", newest);
+        Assert.Contains("- 11.0.0-pre-26 (a prerelease), released 2026-11-30: https://bitfabric.co/en-US/releases/11.0.0-pre-26\n", newest);
+        Assert.Contains("# bit Fabric 11.0.0, released 2026-12-01, https://bitfabric.co/en-US/releases/11.0.0\n\n### Starting and building\n\n- **See every page before it's built**: ", newest, "The newest version's highlights, after the list.");
+
+        var prerelease = await Call(mcp, "GetBitFabricReleaseNotes", new() { ["version"] = "v-11.0.0-PRE-26" });
+        Assert.StartsWith("# bit Fabric 11.0.0-pre-26 (a prerelease), released 2026-11-30, https://bitfabric.co/en-US/releases/11.0.0-pre-26", prerelease, "A version may be passed as its tag.");
+        Assert.Contains("- **Ask your AI about your live app**: ", prerelease);
+        Assert.DoesNotContain("See every page before it's built", prerelease, "Only that version's.");
+
+        var persian = await Call(mcp, "GetBitFabricReleaseNotes", new() { ["version"] = "11.0.0", ["language"] = "fa" });
+        Assert.StartsWith("# bit Fabric 11.0.0, released 2026-12-01, https://bitfabric.co/fa-IR/releases/11.0.0", persian);
+        Assert.Contains("### شروع و ساختن", persian);
+
+        var unknown = await mcp.CallToolAsync("GetBitFabricReleaseNotes", new Dictionary<string, object?> { ["version"] = "10.7.0" }, cancellationToken: TestContext.CancellationToken);
+        Assert.IsTrue(unknown.IsError);
+        Assert.StartsWith("10.7.0 has no release notes. The versions that have them: 11.0.0, 11.0.0-pre-26.", Text(unknown));
     }
 
     /// <summary>

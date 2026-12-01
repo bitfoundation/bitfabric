@@ -1882,95 +1882,32 @@
     <data name="NewProjectReleaseNew" xml:space="preserve">
       <value>تازه</value>
     </data>
-    <data name="NewProjectReleaseTitle" xml:space="preserve">
-      <value>bit Fabric 11 منتشر شد</value>
+    <data name="NewProjectReleasePage" xml:space="preserve">
+      <value>همه را در یک صفحه ببینید</value>
     </data>
-    <data name="NewProjectReleaseLead" xml:space="preserve">
-      <value>آنچه این نسخه برای شما تازه دارد، به‌طور خلاصه.</value>
+    <data name="ReleasesEyebrow" xml:space="preserve">
+      <value>یادداشت‌های انتشار</value>
     </data>
-    <data name="NewProjectReleaseGroupBuild" xml:space="preserve">
-      <value>شروع و ساختن</value>
+    <data name="ReleasesPageTitle" xml:space="preserve">
+      <value>تازه‌های bit Fabric</value>
     </data>
-    <data name="NewProjectReleaseGroupLive" xml:space="preserve">
-      <value>انتشار و سالم ماندن</value>
+    <data name="ReleasesPageDescription" xml:space="preserve">
+      <value>هر نسخهٔ bit Fabric، از تازه‌ترین، هر کدام با آنچه برایتان می‌آورد، به زبان ساده.</value>
     </data>
-    <data name="NewProjectReleaseGroupApp" xml:space="preserve">
-      <value>در اپ شما</value>
+    <data name="ReleasesVersionTitle" xml:space="preserve">
+      <value>تازه‌های bit Fabric {0}</value>
     </data>
-    <data name="NewProjectReleaseWorkbench" xml:space="preserve">
-      <value>هر صفحه را پیش از ساخته شدن ببینید</value>
+    <data name="ReleasesVersionDescription" xml:space="preserve">
+      <value>تازه‌های bit Fabric {0} برای شما، منتشرشده در {1}، به زبان ساده.</value>
     </data>
-    <data name="NewProjectReleaseWorkbenchText" xml:space="preserve">
-      <value>Workbench پروژهٔ شما هر صفحهٔ اپ را روی گوشی، تبلت و دسکتاپ نشان می‌دهد، با دادهٔ نمونه، در هر theme و هر زبان. روی صفحه comment بگذارید تا AI شما آن را بردارد.</value>
+    <data name="ReleasesReleasedOn" xml:space="preserve">
+      <value>منتشرشده در {0}</value>
     </data>
-    <data name="NewProjectReleaseProgress" xml:space="preserve">
-      <value>AI شما در جریانتان نگه می‌دارد</value>
+    <data name="ReleasesPrerelease" xml:space="preserve">
+      <value>پیش‌انتشار</value>
     </data>
-    <data name="NewProjectReleaseProgressText" xml:space="preserve">
-      <value>کارهای بلندش را در صفحهٔ Progress دنبال کنید و به سؤال‌هایش با یک کلیک یا با صدای خودتان جواب دهید. وقتی جوابی دیدنی‌تر از خواندنی است، آن را روی یک board نشانتان می‌دهد.</value>
-    </data>
-    <data name="NewProjectReleaseBring" xml:space="preserve">
-      <value>آنچه دارید را بیاورید</value>
-    </data>
-    <data name="NewProjectReleaseBringText" xml:space="preserve">
-      <value>AI شما می‌تواند اپ فعلی‌تان را منتقل کند، و ظاهرش را از یک وب‌سایت زنده یا یک طرح Figma بگیرد.</value>
-    </data>
-    <data name="NewProjectReleaseSetup" xml:space="preserve">
-      <value>راه‌اندازی برایتان انجام می‌شود</value>
-    </data>
-    <data name="NewProjectReleaseSetupText" xml:space="preserve">
-      <value>کلیدها و certificateهای push notification، Android و Apple، بدون نیاز به Mac، و تنظیمات GitHub شما برایتان ساخته می‌شوند. روی کامپیوتری دیگر، یک خط پروژه‌تان را دوباره راه می‌اندازد.</value>
-    </data>
-    <data name="NewProjectReleaseLive" xml:space="preserve">
-      <value>با هزینهٔ کم live شوید</value>
-    </data>
-    <data name="NewProjectReleaseLiveText" xml:space="preserve">
-      <value>به AI خود دسترسی به یک Linux server ارزان بدهید تا اپ‌تان را امن و بدون downtime روی آن تحویل دهد، یا روی Azure، AWS یا هر host دیگری.</value>
-    </data>
-    <data name="NewProjectReleaseProduction" xml:space="preserve">
-      <value>Production فقط وقتی شما بگویید عوض می‌شود</value>
-    </data>
-    <data name="NewProjectReleaseProductionText" xml:space="preserve">
-      <value>merge کردن یک تغییر چیزی را منتشر نمی‌کند. وقتی release بخواهید، AI شما دقیقاً همان نسخه را، تست‌شده، منتشر می‌کند، و برگشتن به نسخهٔ قبلی یک فرمان است.</value>
-    </data>
-    <data name="NewProjectReleaseScans" xml:space="preserve">
-      <value>بررسی بعد از هر deployment</value>
-    </data>
-    <data name="NewProjectReleaseScansText" xml:space="preserve">
-      <value>روشنش کنید تا bit Fabric بعد از هر deployment امنیت، سرعت، SEO و accessibility اپ‌تان را بررسی کند، با راه‌حلی برای هر یافته که AI شما اعمالش می‌کند.</value>
-    </data>
-    <data name="NewProjectReleaseUp" xml:space="preserve">
-      <value>همیشه بالا، و شما اول باخبر می‌شوید</value>
-    </data>
-    <data name="NewProjectReleaseUpText" xml:space="preserve">
-      <value>bit Fabric هر دقیقه همهٔ بخش‌های اپ live شما را بررسی می‌کند، سرعت home page آن را از جاهایی که بازدیدکننده‌هایتان هستند می‌سنجد، و اول به خود شما خبر می‌دهد، با push، ایمیل، SMS، Slack، Teams یا Discord. مشتری‌هایتان یک status page روی دامنهٔ خودتان دارند، و اپ‌تان خودش به آن‌ها خبر می‌دهد.</value>
-    </data>
-    <data name="NewProjectReleaseWebsite" xml:space="preserve">
-      <value>یک وب‌سایت برای اپ‌تان</value>
-    </data>
-    <data name="NewProjectReleaseWebsiteText" xml:space="preserve">
-      <value>یک landing page با 9 نمونه، یکی برای هر نوع کسب‌وکار، با waitlist پیش از launch و نشان storeها بعد از آن. در accessibility، SEO و performance نمرهٔ 100 از 100 می‌گیرد.</value>
-    </data>
-    <data name="NewProjectReleaseChat" xml:space="preserve">
-      <value>یک AI chat با همهٔ آنچه انتظار دارید</value>
-    </data>
-    <data name="NewProjectReleaseChatText" xml:space="preserve">
-      <value>AI chat اپ شما جوابش را لحظه‌به‌لحظه نشان می‌دهد، پیش از هر کاری اجازه می‌گیرد، دیکته می‌گیرد و جوابش را بلند می‌خواند.</value>
-    </data>
-    <data name="NewProjectReleaseBetter" xml:space="preserve">
-      <value>مدام بهتر می‌شود</value>
-    </data>
-    <data name="NewProjectReleaseBetterText" xml:space="preserve">
-      <value>نسخه‌های تازه با یک skill وارد پروژه‌تان می‌شوند، با بهبودهای امنیت، سرعت و امکاناتشان، و AI شما همیشه docs همان چیزی را می‌خواند که اپ‌تان اجرا می‌کند.</value>
-    </data>
-    <data name="NewProjectReleaseSafe" xml:space="preserve">
-      <value>سریع‌تر و امن‌تر</value>
-    </data>
-    <data name="NewProjectReleaseSafeText" xml:space="preserve">
-      <value>اپ‌ها سریع‌تر بالا می‌آیند، تصویرهای upload‌شده امن‌تر پردازش می‌شوند، و sessionها، sign-out و componentهای UI از security review گذشتند و هرچه پیدا شد رفع شد.</value>
-    </data>
-    <data name="NewProjectReleaseStart" xml:space="preserve">
-      <value>پروژه‌ام را شروع کنم</value>
+    <data name="ReleasesEveryVersion" xml:space="preserve">
+      <value>همهٔ نسخه‌ها</value>
     </data>
     <data name="NewProjectSetUpTitle" xml:space="preserve">
     <value>محصولتان را راه بیندازید</value>
