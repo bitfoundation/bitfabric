@@ -130,12 +130,15 @@ public static class AppCliGuide
         new("bit about", l[nameof(AppStrings.CliRefAbout)])
     ];
 
-    /// <summary>The ways to install it on its own: the one line's installers, or the package with the SDK already there.</summary>
-    public static AppCliInstall[] Installs(IStringLocalizer<AppStrings> l) =>
+    /// <summary>
+    /// The ways to install it on its own: the one line's installers, or the package with the SDK already there, at
+    /// <paramref name="version"/> (See IBitCliInstallVersion).
+    /// </summary>
+    public static AppCliInstall[] Installs(IStringLocalizer<AppStrings> l, string? version = null) =>
     [
         new(BitIconName.WindowsLogo, l[nameof(AppStrings.NewProjectWindows)], l[nameof(AppStrings.CliInstallWindowsText)], WindowsInstallLine),
         new(BitIconName.CommandPrompt, l[nameof(AppStrings.CliInstallUnix)], l[nameof(AppStrings.CliInstallUnixText)], UnixInstallLine),
-        new(BitIconName.Package, l[nameof(AppStrings.CliInstallSdk)], l[nameof(AppStrings.CliInstallSdkText)], NewProjectAnswers.ManualInstallLine)
+        new(BitIconName.Package, l[nameof(AppStrings.CliInstallSdk)], l[nameof(AppStrings.CliInstallSdkText)], NewProjectAnswers.ManualInstallLine(version))
     ];
 
     /// <summary>What the visitor can check for themselves: the source, the build and what it reports.</summary>
@@ -158,7 +161,7 @@ public static class AppCliGuide
     /// The page as Markdown for AI agents, in the order the page shows it. <paramref name="pageUrl"/> and
     /// <paramref name="getStartedUrl"/> are whole addresses on the host serving it.
     /// </summary>
-    public static string Markdown(IStringLocalizer<AppStrings> l, string pageUrl, string getStartedUrl)
+    public static string Markdown(IStringLocalizer<AppStrings> l, string pageUrl, string getStartedUrl, string? installVersion = null)
     {
         var md = new StringBuilder();
 
@@ -203,7 +206,7 @@ public static class AppCliGuide
 
         md.Append("## ").AppendLine(l[nameof(AppStrings.CliInstallTitle)]).AppendLine();
         md.AppendLine(l[nameof(AppStrings.CliInstallIntro)]).AppendLine();
-        foreach (var install in Installs(l))
+        foreach (var install in Installs(l, installVersion))
         {
             md.Append("### ").AppendLine(install.Title).AppendLine();
             md.AppendLine(install.Text).AppendLine();

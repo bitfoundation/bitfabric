@@ -16,6 +16,10 @@ public static partial class WebApplicationBuilderExtensions
             builder.AddServerWebProjectServices();
 
             // Register test-specific services for all tests here
+
+            // The version the line that installs bit CLI names, without asking nuget.org (See TestBitCliInstallVersion)
+            builder.Services.RemoveAll<IBitCliInstallVersion>();
+            builder.Services.AddScoped<IBitCliInstallVersion, TestBitCliInstallVersion>();
         }
 
         /// <summary>

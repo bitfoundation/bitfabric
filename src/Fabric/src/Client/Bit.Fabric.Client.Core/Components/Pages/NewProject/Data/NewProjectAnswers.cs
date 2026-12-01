@@ -193,11 +193,17 @@ public sealed record NewProjectAnswers
     /// </summary>
     public const int InstallerTimeoutSeconds = 30;
 
-    /// <summary>bit CLI from nuget.org, on a computer that has the SDK already: the newest one, a preview as well as a release, as the installers take.</summary>
-    public const string ManualInstallLine = "dotnet tool install --global Bit.Cli --prerelease";
+    /// <summary>
+    /// bit CLI from nuget.org, on a computer that has the SDK already: the version the web server names, the newest bit
+    /// Fabric's release notes list that nuget.org has, as the installers take (See IBitCliInstallVersion). Without one, the
+    /// newest on nuget.org, a preview as well as a release.
+    /// </summary>
+    public static string ManualInstallLine(string? version) => ClientBitCliInstallVersion.IsVersion(version)
+        ? $"dotnet tool install --global Bit.Cli --version {version}"
+        : "dotnet tool install --global Bit.Cli --prerelease";
 
     /// <summary>The two lines for a computer the one-line installer isn't signed for yet: bit CLI from nuget.org, then bit.</summary>
-    public static string ManualLinesFor(string bitArguments) => $"{ManualInstallLine}{Environment.NewLine}bit {bitArguments}";
+    public static string ManualLinesFor(string bitArguments, string? version) => $"{ManualInstallLine(version)}{Environment.NewLine}bit {bitArguments}";
 
     /// <summary>A link that opens the wizard with these answers on another device, so a phone visitor can send it to their computer.</summary>
     public string ShareLink

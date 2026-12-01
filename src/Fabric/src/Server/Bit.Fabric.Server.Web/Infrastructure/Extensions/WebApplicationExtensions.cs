@@ -2,6 +2,7 @@ using System.Reflection;
 using System.Runtime.Loader;
 using System.Text.RegularExpressions;
 using Bit.Fabric.Client.Core.Components.Pages.Home;
+using Bit.Fabric.Client.Core.Infrastructure.Services.Contracts;
 using Bit.Fabric.Server.Shared.Features.ReleaseNotes;
 using Bit.Fabric.Server.Web.Infrastructure.Services;
 using Microsoft.AspNetCore.Authorization;
@@ -288,14 +289,15 @@ public static partial class WebApplicationExtensions
 
             // /cli as Markdown for AI agents, which the page links from its head. AppCliGuide writes it from the texts the page
             // renders, so the two can't say different things; in English, with links that carry this host's own address.
-            app.MapGet(AppCliGuide.MarkdownUrl, [AppResponseCache(SharedMaxAge = 3600 * 24)] async (HttpContext context, IStringLocalizer<AppStrings> localizer) =>
+            app.MapGet(AppCliGuide.MarkdownUrl, [AppResponseCache(SharedMaxAge = 3600 * 24)] async (HttpContext context, IStringLocalizer<AppStrings> localizer, IBitCliInstallVersion installVersion) =>
             {
                 CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = CultureInfoManager.DefaultCulture;
 
                 var origin = context.Request.GetBaseUrl().ToString().TrimEnd('/');
                 var markdown = AppCliGuide.Markdown(localizer,
                     pageUrl: $"{origin}{CultureInfoManager.GetCurrentCultureUrl(PageUrls.Cli)}",
-                    getStartedUrl: $"{origin}{CultureInfoManager.GetCurrentCultureUrl(PageUrls.NewProject)}");
+                    getStartedUrl: $"{origin}{CultureInfoManager.GetCurrentCultureUrl(PageUrls.NewProject)}",
+                    installVersion: await installVersion.Get(context.RequestAborted));
 
                 context.Response.Headers.ContentType = "text/plain; charset=utf-8";
 

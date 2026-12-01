@@ -125,4 +125,13 @@ public partial class HomePageSeoTests
 
         Assert.AreSequenceEqual(new[] { "11.0.0" }, InstallerEndpoints.BitCliVersions(new() { BitCliVersion = "11.0.0" }).ToArray(), "A pinned version is the one they install.");
     }
+
+    [TestMethod]
+    public async Task TheVersionTheManualLineInstalls_Should_BeServedForThePagesInTheBrowser()
+    {
+        await using var server = await StartPrerenderingServer();
+        using var client = new HttpClient { BaseAddress = server.WebAppAddress };
+
+        Assert.AreEqual(TestBitCliInstallVersion.Version, await client.GetStringAsync($"/{ClientBitCliInstallVersion.Path}", TestContext.CancellationToken));
+    }
 }
