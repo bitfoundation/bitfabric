@@ -1,0 +1,72 @@
+@import '../../Styles/abstracts/_bit-css-variables.scss';
+
+// A card at the bottom-start corner, over nothing else: the page under it keeps scrolling and its text stays
+// selectable while the circuit is down. Blazor sets one of the components-reconnect-* classes while it is.
+.app-reconnect {
+    position: fixed;
+    z-index: $bit-zindex-snackbar;
+    bottom: calc(1rem + #{$bit-env-inset-bottom});
+    inset-inline-start: calc(1rem + #{$bit-env-inset-inline-start});
+    display: none;
+    align-items: center;
+    gap: 0.75rem;
+    box-sizing: border-box;
+    max-width: min(26rem, calc(100vw - 2rem - #{$bit-env-inset-left} - #{$bit-env-inset-right}));
+    padding: 0.625rem 0.75rem;
+    color: $bit-color-foreground-primary;
+    background-color: $bit-color-background-primary;
+    border: 1px solid $bit-color-border-tertiary;
+    border-radius: $bit-shape-radius-popup;
+    box-shadow: $bit-box-shadow-callout;
+    animation: app-reconnect-in $bit-motion-duration-long $bit-motion-easing-decelerate;
+
+    &.components-reconnect-show,
+    &.components-reconnect-failed,
+    &.components-reconnect-rejected,
+    &.components-reconnect-paused,
+    &.components-reconnect-resume-failed {
+        display: flex;
+    }
+
+    // Each state shows its own text and button, and only reconnecting spins.
+    &:not(.components-reconnect-show) {
+        .busy, ::deep .when-reconnecting {
+            display: none;
+        }
+    }
+
+    &.components-reconnect-show .down,
+    &:not(.components-reconnect-failed) ::deep .when-failed,
+    &:not(.components-reconnect-rejected) ::deep .when-rejected,
+    &:not(.components-reconnect-paused) ::deep .when-paused,
+    &:not(.components-reconnect-resume-failed) ::deep .when-resume-failed,
+    &:not(.components-reconnect-paused):not(.components-reconnect-resume-failed) ::deep .when-paused-or-resume-failed {
+        display: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+.busy, .down {
+    display: flex;
+    flex-shrink: 0;
+}
+
+.down {
+    font-size: 1.25rem;
+}
+
+.texts {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+@keyframes app-reconnect-in {
+    from {
+        opacity: 0;
+        transform: translateY(0.5rem);
+    }
+}

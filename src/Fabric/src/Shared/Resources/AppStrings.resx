@@ -12573,4 +12573,31 @@ In under 250 words: what holds and what doesn't for each of the three, and your 
     <data name="MonitoringSettingSentry" xml:space="preserve">
         <value>Sentry</value>
     </data>
+    <data name="ReconnectConnectionLost" xml:space="preserve">
+        <value>Connection lost</value>
+    </data>
+    <data name="ReconnectReconnecting" xml:space="preserve">
+        <value>Reconnecting...</value>
+    </data>
+    <data name="ReconnectReconnectingAttempt" xml:space="preserve">
+        <value>Reconnecting, attempt {0}...</value>
+    </data>
+    <data name="ReconnectFailed" xml:space="preserve">
+        <value>Can't reach the server</value>
+    </data>
+    <data name="ReconnectRejected" xml:space="preserve">
+        <value>The server ended this page's session</value>
+    </data>
+    <data name="ReconnectPaused" xml:space="preserve">
+        <value>The connection is paused</value>
+    </data>
+    <data name="ReconnectResumeFailed" xml:space="preserve">
+        <value>The connection couldn't resume</value>
+    </data>
+    <data name="ReconnectReload" xml:space="preserve">
+        <value>Reload</value>
+    </data>
+    <data name="ReconnectResume" xml:space="preserve">
+        <value>Resume</value>
+    </data>
 </root>

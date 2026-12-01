@@ -1,0 +1,27 @@
+@* The state of a Blazor Server circuit that dropped, in a card at the page's bottom-start corner. Blazor finds it by its
+   id, sets the state on it as a class and raises components-reconnect-state-changed on it, which Scripts/reconnect.ts
+   answers with the attempt number and the buttons (https://learn.microsoft.com/aspnet/core/blazor/fundamentals/signalr#reflect-the-server-side-connection-state-in-the-ui).
+   Blazor's own reconnect modal would cover the page instead, so someone only reading it could no longer scroll or select it.
+   Rendered statically by the host page: it has to be there before the circuit starts, and it works while the circuit is down. *@
+<div id="components-reconnect-modal" class="app-reconnect" role="status" aria-live="polite" data-nosnippet data-permanent>
+    <span class="busy" aria-hidden="true">
+        <BitProgress Circular Indeterminate Size="BitSize.Small" />
+    </span>
+    <span class="down" aria-hidden="true">
+        <BitIcon IconName="@BitIconName.PlugDisconnected" Color="BitColor.Error" />
+    </span>
+
+    <span class="texts">
+        <BitText Typography="BitTypography.Subtitle2" Element="span" Class="when-reconnecting">@localizer[nameof(AppStrings.ReconnectConnectionLost)]</BitText>
+        <BitText Typography="BitTypography.Caption1" Element="span" Color="BitColor.SecondaryForeground" Class="when-reconnecting"
+                 data-reconnect-attempt="@localizer[nameof(AppStrings.ReconnectReconnectingAttempt)]">@localizer[nameof(AppStrings.ReconnectReconnecting)]</BitText>
+        <BitText Typography="BitTypography.Subtitle2" Element="span" Class="when-failed">@localizer[nameof(AppStrings.ReconnectFailed)]</BitText>
+        <BitText Typography="BitTypography.Subtitle2" Element="span" Class="when-rejected">@localizer[nameof(AppStrings.ReconnectRejected)]</BitText>
+        <BitText Typography="BitTypography.Subtitle2" Element="span" Class="when-paused">@localizer[nameof(AppStrings.ReconnectPaused)]</BitText>
+        <BitText Typography="BitTypography.Subtitle2" Element="span" Class="when-resume-failed">@localizer[nameof(AppStrings.ReconnectResumeFailed)]</BitText>
+    </span>
+
+    <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" Class="when-failed" data-reconnect-action="retry">@localizer[nameof(AppStrings.TryAgain)]</BitButton>
+    <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" Class="when-rejected" data-reconnect-action="reload">@localizer[nameof(AppStrings.ReconnectReload)]</BitButton>
+    <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" Class="when-paused-or-resume-failed" data-reconnect-action="resume">@localizer[nameof(AppStrings.ReconnectResume)]</BitButton>
+</div>
