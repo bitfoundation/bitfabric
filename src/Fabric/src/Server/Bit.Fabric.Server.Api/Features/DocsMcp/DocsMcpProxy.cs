@@ -8,7 +8,7 @@ using ModelContextProtocol.Protocol;
 namespace Bit.Fabric.Server.Api.Features.DocsMcp;
 
 /// <summary>
-/// Backs /docs-mcp by fanning it out to the MCP servers below, so one connection exposes the tools of all of them: the
+/// Backs /public-mcp by fanning it out to the MCP servers below, so one connection exposes the tools of all of them: the
 /// documentation server of every bit library (<see cref="BitLibraries"/>), Microsoft Learn and DeepWiki, which the bit
 /// platform team develops against, and the source code index, a codebase-memory process this server runs over stdio (See
 /// DocsMcpCodeIndexer). An upstream may be narrowed down to a subset of its tools, each then exposed under a name and a
@@ -61,17 +61,17 @@ public class DocsMcpProxy(IHttpClientFactory httpClientFactory,
     /// </summary>
     private static readonly ExposedTool[] codeIndexTools =
     [
-        new("search_graph", "FindBitPlatformSymbols", $"Finds classes, methods, routes and other symbols by keywords (query) or by a regex over their names (name_pattern), returning the qualified names GetBitPlatformSymbolSource takes. Page with offset while has_more is true. {bitPlatformSourceScope}",
+        new("search_graph", "FindBitPlatformSymbols", "Find bit platform symbols", $"Finds classes, methods, routes and other symbols by keywords (query) or by a regex over their names (name_pattern), returning the qualified names GetBitPlatformSymbolSource takes. Page with offset while has_more is true. {bitPlatformSourceScope}",
             StandIn(("query", "Keywords to look the symbols up by."), ("name_pattern", "A regex over the symbols' names."))),
-        new("search_code", "SearchBitPlatformCode", $"Greps for a text, or a regex with regex set, and returns the matches grouped by their enclosing method or class, with signatures and line numbers. The one to use for literal or non-code text; narrow it with file_pattern or path_filter. It matches case-sensitively; for any case, set regex and start the pattern with (?i). {bitPlatformSourceScope}",
+        new("search_code", "SearchBitPlatformCode", "Search the bit platform code", $"Greps for a text, or a regex with regex set, and returns the matches grouped by their enclosing method or class, with signatures and line numbers. The one to use for literal or non-code text; narrow it with file_pattern or path_filter. It matches case-sensitively; for any case, set regex and start the pattern with (?i). {bitPlatformSourceScope}",
             StandIn(("pattern", "The text, or with regex set the regex, to look for."))),
-        new("get_code_snippet", "GetBitPlatformSymbolSource", $"Returns the full source of one class, method or other symbol, addressed by a qualified name FindBitPlatformSymbols or SearchBitPlatformCode returned. A short name answers with candidates when it is ambiguous. {bitPlatformSourceScope}",
+        new("get_code_snippet", "GetBitPlatformSymbolSource", "Read a bit platform symbol's source", $"Returns the full source of one class, method or other symbol, addressed by a qualified name FindBitPlatformSymbols or SearchBitPlatformCode returned. A short name answers with candidates when it is ambiguous. {bitPlatformSourceScope}",
             StandIn(("qualified_name", "The qualified name FindBitPlatformSymbols or SearchBitPlatformCode returned.")))
     ];
 
     /// <summary>
     /// Tool definitions only change when an upstream server is redeployed, so the merged list is cached. This lifetime
-    /// bounds how long a newly published tool takes to show up on /docs-mcp.
+    /// bounds how long a newly published tool takes to show up on /public-mcp.
     /// </summary>
     private static readonly TimeSpan toolsCacheLifetime = TimeSpan.FromMinutes(15);
 
@@ -100,11 +100,13 @@ public class DocsMcpProxy(IHttpClientFactory httpClientFactory,
     [
         .. BitLibraries.Listed.Select(library => new Upstream($"the bit {library.Name} documentation server", library.Address, library)),
         new("the source code index", url: null, exposedTools: codeIndexTools),
+        // Microsoft's own documentation, where its tools leave openWorldHint unsaid.
         new("Microsoft Learn", new("https://learn.microsoft.com/api/mcp")),
         // Only ask_wiki_question is exposed: it answers against the whole repository by itself, while read_wiki_structure and
         // read_wiki_contents dump the generated wiki of a repository, a slower and far more token hungry way to the same
-        // answer. Renamed, as a developer may have DeepWiki's own server installed next to this one.
-        new("DeepWiki", new("https://mcp.deepwiki.com/mcp"), exposedTools: [new("ask_wiki_question", "AskGitHubRepository", askQuestionDescription)]),
+        // answer. Renamed, as a developer may have DeepWiki's own server installed next to this one. Open world: it answers
+        // about any public repository, from text anyone can write.
+        new("DeepWiki", new("https://mcp.deepwiki.com/mcp"), exposedTools: [new("ask_wiki_question", "AskGitHubRepository", "Ask about a GitHub repository", askQuestionDescription)], isOpenWorld: true),
         .. BitLibraries.OnRequest.Select(library => new Upstream($"the bit {library.Name} documentation server", library.Address, library))
     ];
 
@@ -315,7 +317,7 @@ public class DocsMcpProxy(IHttpClientFactory httpClientFactory,
     {
         // Nothing to run the index's tools over yet, so they are listed as their stand-ins (See codeIndexTools).
         if (upstream.IsCodeIndex && versions.Served is null)
-            return [.. codeIndexTools.Select(exposedTool => ReadOnly(new Tool { Name = exposedTool.ExposedName, Description = exposedTool.Description, InputSchema = exposedTool.StandInSchema!.Value }))];
+            return [.. codeIndexTools.Select(exposedTool => ReadOnly(new Tool { Name = exposedTool.ExposedName, Description = exposedTool.Description, InputSchema = exposedTool.StandInSchema!.Value }, upstream, exposedTool))];
 
         try
         {
@@ -334,14 +336,14 @@ public class DocsMcpProxy(IHttpClientFactory httpClientFactory,
                 cursor = page.NextCursor;
             } while (cursor is not null);
 
-            if (upstream.ExposedTools is null) return [.. upstreamTools.Select(ReadOnly)];
+            if (upstream.ExposedTools is null) return [.. upstreamTools.Select(tool => ReadOnly(tool, upstream))];
 
             // A tool that disappears upstream silently drops off this endpoint, so the mismatch is reported: it means the
             // configuration above no longer matches what the server provides.
             var missingToolNames = upstream.ExposedTools.Keys.Except(upstreamTools.Select(tool => tool.Name)).ToArray();
             if (missingToolNames.Length > 0)
             {
-                logger.LogError("{McpServerName} does not provide the {ToolNames} tool(s) /docs-mcp is configured to expose.", upstream.Name, string.Join(", ", missingToolNames));
+                logger.LogError("{McpServerName} does not provide the {ToolNames} tool(s) /public-mcp is configured to expose.", upstream.Name, string.Join(", ", missingToolNames));
             }
 
             List<Tool> exposedTools = [];
@@ -352,7 +354,6 @@ public class DocsMcpProxy(IHttpClientFactory httpClientFactory,
 
                 // Freshly deserialized per call, so the tool of the upstream's own list result is never the one changed here.
                 tool.Name = exposedTool.ExposedName;
-                tool.Title = null; // It spells out the name the tool is renamed from.
                 tool.Description = exposedTool.Description;
                 tool.InputSchema = JsonSerializer.Deserialize<JsonElement>(RenameTools(upstream, tool.InputSchema.GetRawText()));
 
@@ -361,7 +362,7 @@ public class DocsMcpProxy(IHttpClientFactory httpClientFactory,
                     tool.InputSchema = WithoutProject(tool.InputSchema);
                 }
 
-                exposedTools.Add(ReadOnly(tool));
+                exposedTools.Add(ReadOnly(tool, upstream, exposedTool));
             }
 
             return exposedTools;
@@ -380,17 +381,23 @@ public class DocsMcpProxy(IHttpClientFactory httpClientFactory,
 
     /// <summary>
     /// Every tool served here only looks things up, but some servers leave that unsaid and codebase-memory marks its read
-    /// tools destructive, so clients would ask to approve each call.
+    /// tools destructive, so clients would ask to approve each call. Each tool states all five annotations, so a client
+    /// never falls back to the spec's defaults (possibly destructive, not idempotent, open world): a renamed tool takes the
+    /// title it is exposed with, since its own spells out the name it is renamed from, and any other keeps its server's
+    /// title and openWorldHint when its server gives them.
     /// </summary>
-    private static Tool ReadOnly(Tool tool)
+    private static Tool ReadOnly(Tool tool, Upstream upstream, ExposedTool? exposedTool = null)
     {
+        var title = exposedTool?.Title ?? tool.Annotations?.Title ?? tool.Title ?? tool.Name;
+
+        tool.Title = exposedTool is null ? tool.Title ?? title : title;
         tool.Annotations = new()
         {
-            Title = tool.Annotations?.Title,
-            IdempotentHint = tool.Annotations?.IdempotentHint,
-            OpenWorldHint = tool.Annotations?.OpenWorldHint,
+            Title = title,
             ReadOnlyHint = true,
-            DestructiveHint = false
+            DestructiveHint = false,
+            IdempotentHint = true,
+            OpenWorldHint = (exposedTool is null ? tool.Annotations?.OpenWorldHint : null) ?? upstream.IsOpenWorld
         };
 
         return tool;
@@ -454,7 +461,7 @@ public class DocsMcpProxy(IHttpClientFactory httpClientFactory,
 
             return upstream.Client = await McpClient.CreateAsync(transport, new()
             {
-                ClientInfo = new() { Name = "bitfabric-docs-mcp", Version = typeof(DocsMcpProxy).Assembly.GetName().Version!.ToString() }
+                ClientInfo = new() { Name = "bitfabric-public-mcp", Version = typeof(DocsMcpProxy).Assembly.GetName().Version!.ToString() }
             }, loggerFactory, cancellationToken);
         }
         finally
@@ -520,12 +527,19 @@ public class DocsMcpProxy(IHttpClientFactory httpClientFactory,
 
     /// <param name="Name">The tool, out of the ones its server provides, that this server exposes.</param>
     /// <param name="ExposedName">The name it is exposed under, apart from the names other MCP servers give their tools.</param>
+    /// <param name="Title">The title it is exposed with, as its own title spells out the name it is renamed from.</param>
     /// <param name="Description">The description it is exposed with, rather than the one its own server provides.</param>
     /// <param name="StandInSchema">What it is listed with while its server has nothing to answer from (See codeIndexTools).</param>
-    private sealed record ExposedTool(string Name, string ExposedName, string Description, JsonElement? StandInSchema = null);
+    private sealed record ExposedTool(string Name, string ExposedName, string Title, string Description, JsonElement? StandInSchema = null);
 
-    private sealed class Upstream(string name, Uri? url, BitLibrary? library = null, ExposedTool[]? exposedTools = null)
+    private sealed class Upstream(string name, Uri? url, BitLibrary? library = null, ExposedTool[]? exposedTools = null, bool isOpenWorld = false)
     {
+        /// <summary>
+        /// The openWorldHint of the tools of a server that leaves it unsaid: true only when they answer from content anyone
+        /// can write, rather than from a library's own build or one vendor's documentation.
+        /// </summary>
+        public bool IsOpenWorld { get; } = isOpenWorld;
+
         /// <summary>For logs and errors, worded to start a sentence: "the bit Bmage documentation server", "DeepWiki".</summary>
         public string Name { get; } = name;
 

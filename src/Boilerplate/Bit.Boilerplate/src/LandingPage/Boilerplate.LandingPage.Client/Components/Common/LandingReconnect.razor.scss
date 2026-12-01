@@ -1,0 +1,91 @@
+@import '../../Styles/tokens';
+
+// A card at the bottom-start corner, over nothing else: the page under it keeps scrolling and its text stays selectable
+// while the circuit is down. Blazor sets one of the components-reconnect-* classes while it is.
+.lp-reconnect {
+    position: fixed;
+    z-index: 1000;
+    inset-inline-start: max(16px, env(safe-area-inset-left, 0px));
+    bottom: max(16px, env(safe-area-inset-bottom, 0px));
+    display: none;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    max-width: min(26rem, calc(100% - 32px));
+    padding: 10px 12px;
+    border: 1px solid var(--lp-line);
+    border-radius: var(--lp-radius);
+    background: var(--lp-surface);
+    color: var(--lp-fg);
+    box-shadow: 0 18px 48px -18px color-mix(in oklab, var(--lp-fg) 40%, transparent);
+    font-size: .9375rem;
+    line-height: 1.4;
+    animation: lp-reconnect-in .35s var(--lp-ease) both;
+
+    &.components-reconnect-show,
+    &.components-reconnect-failed,
+    &.components-reconnect-rejected,
+    &.components-reconnect-paused,
+    &.components-reconnect-resume-failed {
+        display: flex;
+    }
+
+    // Each state shows its own text and button, and only reconnecting spins.
+    &:not(.components-reconnect-show) {
+        .lp-reconnect-busy, .when-reconnecting {
+            display: none;
+        }
+    }
+
+    &.components-reconnect-show .lp-reconnect-down,
+    &:not(.components-reconnect-failed) .when-failed,
+    &:not(.components-reconnect-rejected) .when-rejected,
+    &:not(.components-reconnect-paused) .when-paused,
+    &:not(.components-reconnect-resume-failed) .when-resume-failed,
+    &:not(.components-reconnect-paused):not(.components-reconnect-resume-failed) .when-paused-or-resume-failed,
+    &:not(.components-reconnect-failed) ::deep .when-failed,
+    &:not(.components-reconnect-rejected) ::deep .when-rejected,
+    &:not(.components-reconnect-paused):not(.components-reconnect-resume-failed) ::deep .when-paused-or-resume-failed {
+        display: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+// The start is the right edge in a right-to-left page, so the card clears that edge's safe area.
+.lp-reconnect:dir(rtl) {
+    inset-inline-start: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.lp-reconnect-busy, .lp-reconnect-down {
+    display: flex;
+    flex-shrink: 0;
+}
+
+.lp-reconnect-down {
+    font-size: 1.25rem;
+}
+
+.lp-reconnect-texts {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+
+    strong {
+        font-weight: 600;
+    }
+}
+
+.lp-reconnect-detail {
+    color: var(--lp-fg-muted);
+    font-size: .8125rem;
+}
+
+@keyframes lp-reconnect-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}

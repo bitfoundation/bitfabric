@@ -34,6 +34,8 @@ public partial class ContentSecurityPolicy
         var frameSrc = new HashSet<string>(ownOrigins);
         var mediaSrc = new HashSet<string>(ownOrigins);
 
+        // --- Add Azure App Insights ---
+        connectSrc.Add("https://dc.services.visualstudio.com https://*.in.applicationinsights.azure.com");
 
 
         // --- Add the OTLP collector Belemetry's browser script posts to: Belemetry:OtlpEndpoint, else the server's own ---

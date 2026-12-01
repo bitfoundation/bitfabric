@@ -1,0 +1,88 @@
+@attribute [Route(PageUrls.Releases)]
+@attribute [Route("{culture:nonfile?}" + PageUrls.Releases)]
+@attribute [Route(PageUrls.Releases + "/{Version}")]
+@attribute [Route("{culture:nonfile?}" + PageUrls.Releases + "/{Version}")]
+@attribute [AppResponseCache(SharedMaxAge = 3600 * 24, MaxAge = 60 * 5)]
+@inherits AppPageBase
+@using Bit.Fabric.Client.Core.Components.Pages.Home.Parts
+
+@* bit Fabric's release notes: every version, newest first, and a page per version with its highlights by group, as tiles, the
+   way the home page's bands read. Its title is its one h1, as on the home page: the header shows no title for a page that
+   gives it none. Versions read left to right with Latin digits, in a right-to-left page too. *@
+@{
+    const string sectionHeading = "h2";
+    const string cardHeading = "h3";
+}
+
+<AppPageData PageTitle="@Title" Description="@Description">
+    <Head>
+        <script type="application/ld+json">@((MarkupString)BuildJsonLd())</script>
+    </Head>
+</AppPageData>
+
+<div class="ah-page rl">
+    <section class="ah-hero">
+        <span class="ah-eyebrow">@Localizer[nameof(AppStrings.ReleasesEyebrow)]</span>
+        <BitText Typography="BitTypography.H2" Element="h1" Class="ah-hero-title">@Title</BitText>
+        @if (notes is null)
+        {
+            <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary" Class="ah-hero-lead">@Localizer[nameof(AppStrings.ReleasesPageDescription)]</BitText>
+        }
+        else
+        {
+            <div class="rl-when">
+                <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary" Element="span">@Localizer[nameof(AppStrings.ReleasesReleasedOn), DayOf(notes)]</BitText>
+                @if (notes.IsPrerelease)
+                {
+                    <BitTag Text="@Localizer[nameof(AppStrings.ReleasesPrerelease)]" Size="BitSize.Small" Variant="BitVariant.Outline" Color="BitColor.Secondary" />
+                }
+            </div>
+        }
+    </section>
+
+    @if (notes is not null)
+    {
+        @for (var i = 0; i < notes.Groups.Count; i++)
+        {
+            var group = notes.Groups[i];
+            var anchor = $"highlights-{i + 1}";
+
+            <section @key="anchor" class="ah-band" id="ah-@anchor" aria-labelledby="ah-@anchor-title">
+                <header class="ah-band-head">
+                    <AppHomeBandTitle Anchor="@anchor" Element="@sectionHeading" Text="@group.Title" />
+                </header>
+                <AppHomeTiles Tiles="@TilesOf(group)" HeadingElement="@cardHeading" MinWidth="13rem" />
+            </section>
+        }
+    }
+
+    @* Every version, the one on this page marked *@
+    <section class="ah-band" id="ah-versions" aria-labelledby="ah-versions-title">
+        <header class="ah-band-head">
+            <AppHomeBandTitle Anchor="versions" Element="@sectionHeading" Text="@Localizer[nameof(AppStrings.ReleasesEveryVersion)]" />
+        </header>
+        <ul class="rl-versions">
+            @foreach (var version in versions)
+            {
+                var isThis = version.Version == notes?.Version;
+
+                <li @key="version.Version" class="rl-version">
+                    <BitLink Href="@UrlOf(version)" aria-current="@(isThis ? "page" : null)" Class="rl-version-link">
+                        bit Fabric <bdi dir="ltr" class="app-latin-digits">@version.Version</bdi>
+                    </BitLink>
+                    <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary" Element="span">@DayOf(version)</BitText>
+                    @if (version.IsPrerelease)
+                    {
+                        <BitTag Text="@Localizer[nameof(AppStrings.ReleasesPrerelease)]" Size="BitSize.Small" Variant="BitVariant.Outline" Color="BitColor.Secondary" />
+                    }
+                </li>
+            }
+        </ul>
+    </section>
+
+    <section class="ah-final">
+        <BitText Typography="BitTypography.H3" Element="@sectionHeading">@Localizer[nameof(AppStrings.AppHomeFinalTitle)]</BitText>
+        <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.AppHomeFinalText)]</BitText>
+        <BitButton Href="@GetStartedUrl" IconName="@BitIconName.Rocket">@Localizer[nameof(AppStrings.AppHomeGetStarted)]</BitButton>
+    </section>
+</div>

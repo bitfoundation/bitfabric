@@ -20,6 +20,13 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
     public const string HttpClientName = nameof(PageMarkdown);
 
     /// <summary>
+    /// Who asks a page for its copy. A page read under it is rendered whole, as a crawler gets it, without streaming: what a page
+    /// loads from the api, such as the release notes, would otherwise come after the html, where only the scripts apply it
+    /// (See HttpRequestExtensions.IsStreamPrerenderingSuppressed). On the deployed site the CDN's caching already does that.
+    /// </summary>
+    public const string UserAgent = "bitFabric-PageMarkdown/1.0";
+
+    /// <summary>
     /// The address a page's copy is served at, as plain text every browser shows and every AI's web fetch reads:
     /// <c>/features.txt</c>, and <c>/index.txt</c> for the home page.
     /// </summary>

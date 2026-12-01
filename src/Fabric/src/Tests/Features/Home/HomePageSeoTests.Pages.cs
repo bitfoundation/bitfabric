@@ -153,7 +153,8 @@ public partial class HomePageSeoTests
         }
         Assert.DoesNotContain("<img", who, "The co-founders are linked without photos.");
         // bit platform is named, and only its stars link its repository, the one they count, so a reader looking for them
-        // doesn't land on bit Fabric's own (bitfabric-internal/specs/home-page.md, 2026-11-30).
+        // doesn't land on bit Fabric's own (bitfabric-internal/specs/home-page.md, 2026-11-30). The improvements a month link
+        // its monthly Pulse instead (HomePageSeoTests.Numbers.cs).
         var stars = $"href=\"{AppHomeNumbers.GitHubUrl}\"";
         Assert.Contains(stars, who, "The stars link the repository they count.");
         Assert.HasCount(2, html.Split(stars), "Nothing else on the page links bit platform's repository.");

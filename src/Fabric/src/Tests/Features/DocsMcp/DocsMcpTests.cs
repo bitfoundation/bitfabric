@@ -2,6 +2,7 @@ using System.Collections.Concurrent;
 using Bit.Fabric.Server.Api.Features.DocsMcp;
 using Bit.Fabric.Server.Api.Features.DocsMcp.CodeIndex;
 using Bit.Fabric.Server.Api.Infrastructure.SignalR;
+using Bit.Fabric.Server.Shared.Features.ReleaseNotes;
 using FluentEmail.Core;
 using FluentEmail.Core.Interfaces;
 using FluentEmail.Core.Models;
@@ -13,7 +14,7 @@ using ModelContextProtocol.Protocol;
 namespace Bit.Fabric.Tests.Features.DocsMcp;
 
 /// <summary>
-/// The bit platform's documentation MCP server at /docs-mcp, called over HTTP the way a coding agent calls it, with every
+/// bit Fabric's public MCP server at /public-mcp, called over HTTP the way a coding agent calls it, with every
 /// server it reaches stood in by <see cref="FakeBitPlatform"/>; and the same tools as the in-app assistant calls them.
 /// </summary>
 [TestClass, TestCategory("IntegrationTest")]
@@ -28,11 +29,11 @@ public partial class DocsMcpTests
         await using var server = await StartServer(platform);
         await using var mcp = await Connect(server);
 
-        Assert.AreEqual("bitfabric-docs", mcp.ServerInfo!.Name);
+        Assert.AreEqual("bitfabric-public", mcp.ServerInfo!.Name);
 
         var tools = (await mcp.ListToolsAsync(cancellationToken: TestContext.CancellationToken)).ToDictionary(tool => tool.Name);
 
-        string[] listed = ["SendBitPlatformFeedback", "GetBitPlatformReleases", "SearchBitBlazorUI", "SearchButil", "FindBitPlatformSymbols", "SearchBitPlatformCode",
+        string[] listed = ["SendBitPlatformFeedback", "GetBitFabricReleases", "SearchBitBlazorUI", "SearchButil", "FindBitPlatformSymbols", "SearchBitPlatformCode",
                            "GetBitPlatformSymbolSource", "microsoft_docs_search", "AskGitHubRepository"];
         Assert.IsEmpty(listed.Except(tools.Keys), $"Listed: {string.Join(", ", tools.Keys)}");
         Assert.DoesNotContain("SearchBmage", tools.Keys, "Every other library's tools are listed on request.");
@@ -50,6 +51,45 @@ public partial class DocsMcpTests
         Assert.Contains("SearchBitBlazorUI", all);
     }
 
+    /// <summary>
+    /// Every tool states the MCP spec's five tool annotations, whatever its own server says (here: nothing, as DeepWiki
+    /// and codebase-memory leave them out), so the project's AI client settings run them without asking, apart from the
+    /// feedback, which reaches people. A renamed tool takes a title of its own, as its server's spells out its old name.
+    /// </summary>
+    [TestMethod]
+    public async Task EveryTool_Should_StateItsAnnotations()
+    {
+        await using var platform = new FakeBitPlatform();
+        await using var server = await StartServer(platform);
+        await using var mcp = await Connect(server, "libraries=all");
+
+        var tools = (await mcp.ListToolsAsync(cancellationToken: TestContext.CancellationToken)).ToDictionary(tool => tool.Name);
+
+        foreach (var tool in tools.Values)
+        {
+            var annotations = tool.ProtocolTool.Annotations;
+
+            Assert.IsNotNull(annotations, $"{tool.Name} has no annotations, so a client has to assume it might change something.");
+            Assert.IsFalse(string.IsNullOrWhiteSpace(annotations.Title), $"{tool.Name} has no title.");
+            Assert.IsNotNull(annotations.DestructiveHint, $"{tool.Name} doesn't say whether it is destructive.");
+            Assert.IsNotNull(annotations.IdempotentHint, $"{tool.Name} doesn't say whether it is idempotent.");
+            Assert.IsNotNull(annotations.OpenWorldHint, $"{tool.Name} doesn't say whether it reaches an open world.");
+            Assert.AreEqual(tool.Name is not "SendBitPlatformFeedback", annotations.ReadOnlyHint, $"{tool.Name}: only the feedback changes something.");
+
+            if (annotations.ReadOnlyHint is true)
+            {
+                Assert.IsFalse(annotations.DestructiveHint, $"{tool.Name} only reads, so it destroys nothing.");
+                Assert.IsTrue(annotations.IdempotentHint, $"{tool.Name} only reads, so calling it again changes nothing.");
+            }
+        }
+
+        Assert.AreEqual("Ask about a GitHub repository", tools["AskGitHubRepository"].ProtocolTool.Annotations!.Title);
+        Assert.AreEqual("Find bit platform symbols", tools["FindBitPlatformSymbols"].ProtocolTool.Annotations!.Title);
+        Assert.IsTrue(tools["AskGitHubRepository"].ProtocolTool.Annotations!.OpenWorldHint, "DeepWiki answers about any public repository.");
+        Assert.IsFalse(tools["SearchBmage"].ProtocolTool.Annotations!.OpenWorldHint, "A library's server answers from its own build.");
+        Assert.IsFalse(tools["FindBitPlatformSymbols"].ProtocolTool.Annotations!.OpenWorldHint, "The index holds bit platform's own code.");
+    }
+
     [TestMethod]
     public async Task EveryTool_Should_Answer()
     {
@@ -64,9 +104,9 @@ public partial class DocsMcpTests
         Assert.AreEqual("Microsoft Learn on Blazor.", await Call(mcp, "microsoft_docs_search", new() { ["query"] = "Blazor" }));
         Assert.AreEqual("riok/mapperly answers How?.", await Call(mcp, "AskGitHubRepository", new() { ["repoName"] = "riok/mapperly", ["question"] = "How?" }));
 
-        var releases = await Call(mcp, "GetBitPlatformReleases", new() { ["version"] = "10.6.0" });
-        Assert.StartsWith("10.6.0 is behind: 4 newer versions, the newest being 11.0.0-pre-24", releases);
-        Assert.Contains("BitDataGrid exports to Excel.", releases);
+        var releases = await Call(mcp, "GetBitFabricReleases", new() { ["version"] = "10.6.0" });
+        Assert.StartsWith($"10.6.0 is behind: {ReleaseNotesCatalog.All.Length} newer versions, the newest being {ReleaseNotesCatalog.Newest.Version}", releases);
+        Assert.Contains(ReleaseNotesCatalog.Newest.Highlights.First().Title.En, releases);
 
         Assert.AreEqual("The report reached the bit platform team. Tell the user it was sent.",
             await Call(mcp, "SendBitPlatformFeedback", new() { ["title"] = "BitDropdown loses its selection", ["report"] = "Scroll a virtualized list, then pick." }));
@@ -84,72 +124,56 @@ public partial class DocsMcpTests
     }
 
     /// <summary>
-    /// Every tag of bitplatform newer than the project's version counts, prereleases included, newest first. A version's
-    /// notes are those of its GitHub release in bitfabric (bit Boilerplate and bit CLI, from 11.0.0-pre-24 on) or bitplatform
-    /// (a stable version), and a version with neither is listed by its tag and the date of its commit.
+    /// One tool for bit platform's one version line (bitfabric-internal/specs/home-page.md, "The release notes"): every
+    /// version with release notes newer than the project's counts, prereleases included, newest first, each with its
+    /// highlights from the source bitfabric.co's release notes api reads, its page and its full notes on GitHub. A version may
+    /// be passed as its tag; without one, the tool lists the versions with the newest one's highlights. It only reads.
     /// </summary>
     [TestMethod]
-    public async Task TheReleasesTool_Should_CountEveryNewerVersion_PrereleasesIncluded()
+    public async Task TheReleasesTool_Should_CountEveryNewerVersion_WithWhatEachBrings()
     {
         await using var platform = new FakeBitPlatform();
         await using var server = await StartServer(platform);
         await using var mcp = await Connect(server);
 
-        Assert.AreEqual("11.0.0-pre-24 is up to date: the newest version is 11.0.0-pre-24, published 2026-11-24, https://github.com/bitfoundation/bitfabric/releases/tag/v-11.0.0-pre-24",
-            await Call(mcp, "GetBitPlatformReleases", new() { ["version"] = "11.0.0-pre-24" }));
+        var tool = (await mcp.ListToolsAsync(cancellationToken: TestContext.CancellationToken)).Single(tool => tool.Name is "GetBitFabricReleases").ProtocolTool;
+        Assert.IsTrue(tool.Annotations!.ReadOnlyHint);
+        Assert.IsFalse(tool.Annotations.OpenWorldHint, "It answers from bit Fabric's own release notes, not from GitHub.");
 
-        var withoutVersion = await mcp.CallToolAsync("GetBitPlatformReleases", new Dictionary<string, object?>(), cancellationToken: TestContext.CancellationToken);
-        Assert.IsTrue(withoutVersion.IsError);
-        Assert.StartsWith("Pass version", Text(withoutVersion), "The agent passes the version its project is on; the address names none.");
+        var newest = ReleaseNotesCatalog.Newest;
+        var oldest = ReleaseNotesCatalog.All[^1];
 
-        var behind = await Call(mcp, "GetBitPlatformReleases", new() { ["version"] = "11.0.0-pre-22" });
-        Assert.StartsWith("11.0.0-pre-22 is behind: 2 newer versions, the newest being 11.0.0-pre-24, published 2026-11-24.", behind);
-        Assert.Contains("# 11.0.0-pre-24 of bit Boilerplate and bit CLI, published 2026-11-24, https://github.com/bitfoundation/bitfabric/releases/tag/v-11.0.0-pre-24", behind);
-        Assert.Contains("bit Boilerplate and bit CLI move to bitfabric.", behind);
-        Assert.Contains("11.0.0-pre-23, dated 2026-11-19: no release notes, https://github.com/bitfoundation/bitplatform/releases/tag/v-11.0.0-pre-23", behind);
-        Assert.IsLessThan(behind.IndexOf("11.0.0-pre-23, dated", StringComparison.Ordinal), behind.IndexOf("# 11.0.0-pre-24", StringComparison.Ordinal), "Newest first.");
+        var behind = await Call(mcp, "GetBitFabricReleases", new() { ["version"] = "11.0.0-pre-22" });
+        Assert.StartsWith($"11.0.0-pre-22 is behind: {ReleaseNotesCatalog.All.Length} newer versions, the newest being {newest.Version}", behind);
+        Assert.Contains("# 11.0.0, released 2026-12-01: https://bitfabric.co/en-US/releases/11.0.0\nFull release notes: https://github.com/bitfoundation/bitfabric/releases/tag/v-11.0.0\n\n### Starting and building\n\n- **See every page before it's built**: ", behind);
+        Assert.Contains("# 11.0.0-pre-26 (a prerelease), released 2026-11-30: https://bitfabric.co/en-US/releases/11.0.0-pre-26", behind, "Prereleases count.");
+        Assert.IsLessThan(behind.IndexOf("# 11.0.0-pre-26", StringComparison.Ordinal), behind.IndexOf("# 11.0.0,", StringComparison.Ordinal), "Newest first.");
 
-        // A stable version is behind every prerelease since, and may be passed as its tag.
-        var stable = await Call(mcp, "GetBitPlatformReleases", new() { ["version"] = "v-10.7.0" });
-        Assert.StartsWith("v-10.7.0 is behind: 3 newer versions, the newest being 11.0.0-pre-24", stable);
-        Assert.Contains("11.0.0-pre-01, dated 2026-10-27: no release notes", stable);
-        Assert.DoesNotContain("BitDataGrid exports to Excel.", stable, "Only the versions newer than the project's.");
+        // Only the versions newer than the project's, which may be passed as its tag
+        var onPrerelease = await Call(mcp, "GetBitFabricReleases", new() { ["version"] = $"v-{oldest.Version.ToUpperInvariant()}" });
+        Assert.StartsWith($"v-{oldest.Version.ToUpperInvariant()} is behind: {ReleaseNotesCatalog.All.Length - 1} newer version", onPrerelease);
+        Assert.DoesNotContain($"# {oldest.Version} (a prerelease)", onPrerelease);
 
-        var older = await Call(mcp, "GetBitPlatformReleases", new() { ["version"] = "10.6.0" });
-        Assert.StartsWith("10.6.0 is behind: 4 newer versions", older);
-        Assert.Contains("# 10.7.0, published 2026-10-25, https://github.com/bitfoundation/bitplatform/releases/tag/v-10.7.0", older);
-        Assert.DoesNotContain("A draft.", older);
+        // On the newest version: up to date, with what that version brought
+        var upToDate = await Call(mcp, "GetBitFabricReleases", new() { ["version"] = newest.Version });
+        Assert.StartsWith($"{newest.Version} is up to date: the newest version is {newest.Version}", upToDate);
+        Assert.Contains(newest.Highlights.First().Title.En, upToDate);
+        Assert.AreEqual($"12.0.0-pre-01 is up to date: the newest version is {newest.Version}, released {newest.ReleasedOn.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}.", await Call(mcp, "GetBitFabricReleases", new() { ["version"] = "12.0.0-pre-01" }));
 
-        // A version no tag names still gets an answer, with or without its prerelease part.
-        Assert.StartsWith("10.6.5 is behind: 4 newer versions", await Call(mcp, "GetBitPlatformReleases", new() { ["version"] = "10.6.5" }));
-        Assert.StartsWith("11.0.0-pre-99 is up to date: no version is newer", await Call(mcp, "GetBitPlatformReleases", new() { ["version"] = "11.0.0-pre-99" }));
-        Assert.StartsWith("11.0.0 is up to date: no version is newer", await Call(mcp, "GetBitPlatformReleases", new() { ["version"] = "11.0.0" }), "A stable version comes after every prerelease of it.");
+        // Without a version: the list, then the newest one's highlights
+        var list = await Call(mcp, "GetBitFabricReleases");
+        Assert.StartsWith($"The versions with release notes, newest first:\n- {newest.Version}, released {newest.ReleasedOn.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}: https://bitfabric.co/en-US/releases/{newest.Version}\n", list);
+        Assert.Contains("- 11.0.0-pre-26 (a prerelease), released 2026-11-30: https://bitfabric.co/en-US/releases/11.0.0-pre-26\n", list);
+        Assert.Contains($"# {newest.Version}, released", list);
 
-        var refused = await mcp.CallToolAsync("GetBitPlatformReleases", new Dictionary<string, object?> { ["version"] = "11.0" }, cancellationToken: TestContext.CancellationToken);
+        // In Persian
+        var persian = await Call(mcp, "GetBitFabricReleases", new() { ["version"] = "11.0.0-pre-26", ["language"] = "fa" });
+        Assert.Contains("https://bitfabric.co/fa-IR/releases/11.0.0", persian);
+        Assert.Contains("### شروع و ساختن", persian);
+
+        var refused = await mcp.CallToolAsync("GetBitFabricReleases", new Dictionary<string, object?> { ["version"] = "11.0" }, cancellationToken: TestContext.CancellationToken);
         Assert.IsTrue(refused.IsError);
         Assert.StartsWith("11.0 is not a bit platform version", Text(refused));
-    }
-
-    /// <summary>A stable version has a release in both repositories: bitplatform's notes come first, then bitfabric's.</summary>
-    [TestMethod]
-    public async Task TheReleasesTool_Should_ShowBothRepositoriesNotes_OfAStableVersion()
-    {
-        await using var platform = new FakeBitPlatform();
-        platform.Tags.Enqueue("v-11.0.0");
-        platform.Releases.Enqueue(new("bitplatform", "v-11.0.0", "2026-12-01T00:00:00Z", "Every library on .NET 11."));
-        platform.Releases.Enqueue(new("bitfabric", "v-11.0.0", "2026-12-01T00:00:00Z", "The template on .NET 11."));
-
-        await using var server = await StartServer(platform);
-        await using var mcp = await Connect(server);
-
-        var answer = await Call(mcp, "GetBitPlatformReleases", new() { ["version"] = "11.0.0-pre-24" });
-        Assert.StartsWith("11.0.0-pre-24 is behind: 1 newer version, the newest being 11.0.0, published 2026-12-01.", answer, "A stable version comes after every prerelease of it.");
-        Assert.Contains("# 11.0.0, published 2026-12-01, https://github.com/bitfoundation/bitplatform/releases/tag/v-11.0.0", answer);
-        Assert.Contains("# 11.0.0 of bit Boilerplate and bit CLI, published 2026-12-01, https://github.com/bitfoundation/bitfabric/releases/tag/v-11.0.0", answer);
-
-        var bitPlatformNotes = answer.IndexOf("Every library on .NET 11.", StringComparison.Ordinal);
-        Assert.IsGreaterThan(0, bitPlatformNotes);
-        Assert.IsGreaterThan(bitPlatformNotes, answer.IndexOf("The template on .NET 11.", StringComparison.Ordinal), "bitplatform's notes, then bitfabric's.");
     }
 
     /// <summary>
@@ -225,7 +249,7 @@ public partial class DocsMcpTests
                 Assert.Contains("Its source code tools read 11.0.0, the newest bit platform tag indexed so far.", mcp.ServerInstructions!);
             }
 
-            using (var served = JsonDocument.Parse(await server.CreateRawHttpClient().GetStringAsync(new Uri(server.ApiAppAddress, "docs-mcp/versions"), TestContext.CancellationToken)))
+            using (var served = JsonDocument.Parse(await server.CreateRawHttpClient().GetStringAsync(new Uri(server.ApiAppAddress, "public-mcp/versions"), TestContext.CancellationToken)))
             {
                 Assert.AreEqual("11.0.0", served.RootElement.GetProperty("latest").GetString());
                 Assert.AreEqual(1, served.RootElement.GetProperty("versions").GetArrayLength());
@@ -419,7 +443,7 @@ public partial class DocsMcpTests
         Assert.IsTrue(result.IsError);
         Assert.Contains("The source code index is not available: this server has no source code index configured", Text(result));
 
-        using var versions = JsonDocument.Parse(await server.CreateRawHttpClient().GetStringAsync(new Uri(server.ApiAppAddress, "docs-mcp/versions"), TestContext.CancellationToken));
+        using var versions = JsonDocument.Parse(await server.CreateRawHttpClient().GetStringAsync(new Uri(server.ApiAppAddress, "public-mcp/versions"), TestContext.CancellationToken));
         Assert.AreEqual(JsonValueKind.Null, versions.RootElement.GetProperty("latest").ValueKind);
         Assert.AreEqual(0, versions.RootElement.GetProperty("versions").GetArrayLength());
     }
@@ -511,7 +535,7 @@ public partial class DocsMcpTests
         Assert.Contains("not a tool GetBitLibraryTools lists", feedback, "Only the libraries' tools: feedback reaches people.");
     }
 
-    /// <summary>The server, with the far side of /docs-mcp stood in by <paramref name="platform"/>.</summary>
+    /// <summary>The server, with the far side of /public-mcp stood in by <paramref name="platform"/>.</summary>
     private async Task<AppTestServer> StartServer(FakeBitPlatform platform, CapturingSender? sender = null, Action<IServiceCollection>? configureServices = null, Action<Microsoft.Extensions.Configuration.ConfigurationManager>? configure = null)
     {
         await platform.Start(TestContext.CancellationToken);
@@ -520,7 +544,7 @@ public partial class DocsMcpTests
 
         await server.Build(configureTestServices: services =>
         {
-            // Last in the pipeline but the socket: everything /docs-mcp reaches is answered by the fake.
+            // Last in the pipeline but the socket: everything /public-mcp reaches is answered by the fake.
             services.AddHttpClient(DocsMcpHttp.ClientName).AddHttpMessageHandler(() => new FakeBitPlatform.Handler(platform));
 
             // These tests are about the documentation, not the license: every project gets it, unless a test says otherwise.
@@ -545,7 +569,7 @@ public partial class DocsMcpTests
     {
         var transport = new HttpClientTransport(new HttpClientTransportOptions
         {
-            Endpoint = new Uri(server.ApiAppAddress, query is null ? "docs-mcp" : $"docs-mcp?{query}"),
+            Endpoint = new Uri(server.ApiAppAddress, query is null ? "public-mcp" : $"public-mcp?{query}"),
             TransportMode = HttpTransportMode.StreamableHttp
         });
 

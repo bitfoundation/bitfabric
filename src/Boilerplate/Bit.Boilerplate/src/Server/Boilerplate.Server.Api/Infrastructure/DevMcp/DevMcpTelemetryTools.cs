@@ -21,7 +21,7 @@ public partial class DevMcpTelemetryTools
 
     private Guid CallerId => httpContextAccessor.HttpContext!.User.GetUserId();
 
-    [McpServerTool(Name = nameof(ListLogs))]
+    [McpServerTool(Name = nameof(ListLogs), Title = "List the newest logs", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     [Description("Lists the newest structured logs that the Aspire dashboard running next to this deployment keeps, newest first. The apps of the Docker Compose project send it their logs, traces and metrics over OTLP, and it keeps them across restarts and deployments. Each entry has its time, level, service, category, message, trace and span ids, attributes and exception. Filters combine: resource (one service name), traceId, severity (that level and above) and search. " + SamplingNote + " " + ForgeryNote + " Values are returned verbatim and are not redacted: a log line carries whatever the code logged, which is why the whole endpoint is global-admin only and every call is logged. Answers that no dashboard is configured when AspireDashboard:Url is empty, as it is outside a Docker Compose deployment. Read-only.")]
     public async Task<string> ListLogs(
         [Description("One service name, such as Boilerplate.Server.Web or Boilerplate.Server.Api; every instance of it, across restarts, is read")] string? resource = null,
@@ -63,7 +63,7 @@ public partial class DevMcpTelemetryTools
         }, cancellationToken);
     }
 
-    [McpServerTool(Name = nameof(ListTraces))]
+    [McpServerTool(Name = nameof(ListTraces), Title = "List the newest traces", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     [Description("Lists the newest traces that the Aspire dashboard running next to this deployment keeps, newest first, one entry each: the root span's name, the services the trace crossed, its start, duration and span count, and whether a span failed, with the failed spans' names. hasError=true keeps the failed traces only. Pass a trace id from here, from an error or from BevTools' Logs panel to GetTrace for its spans and logs. " + SamplingNote + " " + ForgeryNote + " Answers that no dashboard is configured when AspireDashboard:Url is empty, as it is outside a Docker Compose deployment. Read-only.")]
     public async Task<string> ListTraces(
         [Description("One service name, such as Boilerplate.Server.Web or Boilerplate.Server.Api; every instance of it, across restarts, is read")] string? resource = null,
@@ -100,7 +100,7 @@ public partial class DevMcpTelemetryTools
         }, cancellationToken);
     }
 
-    [McpServerTool(Name = nameof(GetTrace))]
+    [McpServerTool(Name = nameof(GetTrace), Title = "Show one trace", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     [Description("Returns one trace that the Aspire dashboard running next to this deployment keeps: every span in start order, with its service, name, kind, parent, start, duration, status, attributes and events, and the logs written inside the trace, oldest first, as ListLogs returns them. The start of a trace id is enough when no other trace shares it. Spans and logs are capped at 200 each. Returns not-found when the dashboard never received the trace, because sampling left it out, or has dropped it. Values are returned verbatim and are not redacted, which is why the whole endpoint is global-admin only and every call is logged. Read-only.")]
     public async Task<string> GetTrace(
         [Required, Description("The trace id, or the start of it")] string traceId,

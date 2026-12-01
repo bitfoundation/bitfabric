@@ -65,7 +65,8 @@ serverWebProject.WithReference(redisCache).WaitFor(redisCache);
 serverWebProject.WithReference(redisPersistent).WaitFor(redisPersistent); // Its Data Protection keys
 serverApiProject.WithReference(redisPersistent).WaitFor(redisPersistent);
 
-// cloudflared connects straight to the projects (no reverse proxy) - possible now that RemoveWildcardEndpoints drops http2.
+// Published, cloudflared connects straight to the projects (no reverse proxy). Running, there is no tunnel: bit share gives
+// the app a public link when the user asks for one.
 builder.AddCloudflareTunnels(serverWebProject
     , serverApiProject
     );

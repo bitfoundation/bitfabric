@@ -49,6 +49,7 @@ public static class DeploymentConfigurationReader
             BlazorMode = ReadBlazorMode(configuration),
             PrerenderEnabled = ReadPrerenderEnabled(configuration) is true,
 
+            AzureMonitorConfigured = IsAzureMonitorConfigured(configuration),
             OtlpExporterConfigured = IsOtlpExporterConfigured(configuration)
         };
     }
@@ -121,6 +122,7 @@ public static class DeploymentConfigurationReader
                 DashboardMaxLogCount = hasDashboard ? DashboardMaxTelemetryCount : null,
                 DashboardMaxTraceCount = hasDashboard ? DashboardMaxTelemetryCount : null,
                 OtlpExporterConfigured = IsOtlpExporterConfigured(configuration),
+                AzureMonitorConfigured = IsAzureMonitorConfigured(configuration),
             }
         };
     }
@@ -195,6 +197,7 @@ public static class DeploymentConfigurationReader
            || string.IsNullOrWhiteSpace(configuration["OTEL_EXPORTER_OTLP_LOGS_ENDPOINT"]) is false;
 
 
+    public static bool IsAzureMonitorConfigured(IConfiguration configuration) => string.IsNullOrWhiteSpace(configuration["ApplicationInsights:ConnectionString"]) is false;
 
     /// <summary>The policies named by the endpoints' <c>[EnableRateLimiting]</c> or <c>RequireRateLimiting</c>.</summary>
     private static string[] ReadRateLimitPolicies(EndpointDataSource endpoints)

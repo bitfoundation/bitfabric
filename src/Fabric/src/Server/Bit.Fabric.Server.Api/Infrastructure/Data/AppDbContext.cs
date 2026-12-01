@@ -49,7 +49,6 @@ public partial class AppDbContext
 
     /// <summary>The teams' projects, and who works on each (See Project).</summary>
     public DbSet<Project> Projects { get; set; } = default!;
-    public DbSet<ProjectMember> ProjectMembers { get; set; } = default!;
 
     /// <summary>The environments of projects bit Fabric watches, and what each round of checking them saw.</summary>
     public DbSet<ProjectMonitoring> Monitorings { get; set; } = default!;

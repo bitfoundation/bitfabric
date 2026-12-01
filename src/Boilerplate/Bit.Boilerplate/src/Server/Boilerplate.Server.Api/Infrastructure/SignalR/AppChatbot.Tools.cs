@@ -17,10 +17,11 @@ namespace Boilerplate.Server.Api.Infrastructure.SignalR;
 public partial class AppChatbot
 {
     /// <summary>
-    /// Returns the current date and time based on the user's timezone.
+    /// Returns the current date and time based on the user's timezone. Only an example of how to add a tool: one method
+    /// serves the in-app assistant and, with [McpServerTool], external MCP clients on /mcp too.
     /// </summary>
     [Description("Returns the current date and time based on the user's timezone.")]
-    [McpServerTool(Name = nameof(GetCurrentDateTime))]
+    [McpServerTool(Name = nameof(GetCurrentDateTime), Title = "Get the current date and time", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     private string GetCurrentDateTime([Required, Description("User's timezone id")] string timeZoneId)
     {
         try
@@ -103,7 +104,7 @@ public partial class AppChatbot
     /// Returns the list of available application pages with their relative URLs and descriptions.
     /// </summary>
     [Description("Returns the list of available application pages, each with its relative URL and a short description. Call this tool whenever the user asks to find, open or navigate to a specific page/section of the app, then use the returned relative URL (e.g. /dashboard) with the NavigateToPage tool.")]
-    [McpServerTool(Name = nameof(GetAppPages))]
+    [McpServerTool(Name = nameof(GetAppPages), Title = "List the app's pages", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     private object GetAppPages()
     {
         return PageUrls.GetPages();
@@ -257,7 +258,7 @@ public partial class AppChatbot
     /// Searches for and recommends products based on user's needs and preferences.
     /// </summary>
     [Description("This tool searches for and recommends products based on a detailed description of the user's needs and preferences and returns recommended products. Show the ones worth recommending with the ShowProducts tool.")]
-    [McpServerTool(Name = nameof(GetProductRecommendations))]
+    [McpServerTool(Name = nameof(GetProductRecommendations), Title = "Recommend products", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     private async Task<object?> GetProductRecommendations(
         [Required, Description("Concise summary of user requirements")] string userNeeds,
         [Description("Car manufacturer's name (Optional)")] string? manufacturer,
