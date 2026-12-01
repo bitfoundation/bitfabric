@@ -110,11 +110,10 @@ public partial class AppChatbot
             ?? "There is no such page, or it can't be read just now. GetAppPages lists the pages.";
     }
 
-    /// <summary>Keeps the anonymous outcome of an evaluation opened from the home page (See Features.Evaluation.EvaluationRecorder).</summary>
+    /// <summary>Keeps the anonymous concerns of an evaluation opened from the home page (See Features.Evaluation.EvaluationRecorder).</summary>
     [Description(Features.Evaluation.EvaluationPrompt.RecordToolDescription)]
-    private async Task<string> RecordEvaluationOutcome([Required, Description("The anonymous summary, two or three lines.")] string summary,
-                                                       [Required, Description("Whether the visitor was convinced: yes or no")] string convinced,
-                                                       CancellationToken cancellationToken)
+    private async Task<string> RecordEvaluationConcerns([Required, Description("The concerns, a short anonymous line each.")] string concerns,
+                                                        CancellationToken cancellationToken)
     {
         if (isEvaluation is false)
             return "Only an evaluation opened from the home page's fact-check band is recorded: don't call this tool in this chat.";
@@ -128,11 +127,9 @@ public partial class AppChatbot
 
         await using var scope = serviceProvider.CreateAsyncScope();
 
+        // In the chat's own language, which this answer runs in (See UserCulture).
         var kept = await scope.ServiceProvider.GetRequiredService<Features.Evaluation.EvaluationRecorder>()
-            .Record(Features.Evaluation.Models.EvaluationSource.Chat,
-                    summary,
-                    convinced.Trim().ToLowerInvariant() switch { "yes" or "true" => Features.Evaluation.Models.EvaluationConvinced.Yes, "no" or "false" => Features.Evaluation.Models.EvaluationConvinced.No, _ => Features.Evaluation.Models.EvaluationConvinced.Unknown },
-                    cancellationToken);
+            .Record(Features.Evaluation.Models.EvaluationSource.Chat, concerns, culture: null, cancellationToken);
 
         isEvaluationRecorded = kept;
 

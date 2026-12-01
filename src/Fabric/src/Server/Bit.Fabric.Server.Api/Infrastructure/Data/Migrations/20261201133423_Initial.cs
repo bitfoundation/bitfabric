@@ -9,7 +9,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Bit.Fabric.Server.Api.Infrastructure.Data.Migrations;
 
 /// <inheritdoc />
-public partial class _20261201111500_Initial : Migration
+public partial class _20261201133423_Initial : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -50,19 +50,18 @@ public partial class _20261201111500_Initial : Migration
             });
 
         migrationBuilder.CreateTable(
-            name: "EvaluationOutcomes",
+            name: "EvaluationConcerns",
             columns: table => new
             {
                 Id = table.Column<Guid>(type: "uuid", nullable: false, defaultValueSql: "uuidv7()"),
                 CreatedOn = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
                 Source = table.Column<int>(type: "integer", nullable: false),
-                Summary = table.Column<string>(type: "character varying(1000)", maxLength: 1000, nullable: false),
-                Convinced = table.Column<int>(type: "integer", nullable: false),
+                Concerns = table.Column<string>(type: "character varying(1000)", maxLength: 1000, nullable: false),
                 Culture = table.Column<string>(type: "character varying(16)", maxLength: 16, nullable: true)
             },
             constraints: table =>
             {
-                table.PrimaryKey("PK_EvaluationOutcomes", x => x.Id);
+                table.PrimaryKey("PK_EvaluationConcerns", x => x.Id);
             });
 
         migrationBuilder.CreateTable(
@@ -1444,8 +1443,8 @@ public partial class _20261201111500_Initial : Migration
             });
 
         migrationBuilder.CreateIndex(
-            name: "IX_EvaluationOutcomes_Source_CreatedOn",
-            table: "EvaluationOutcomes",
+            name: "IX_EvaluationConcerns_Source_CreatedOn",
+            table: "EvaluationConcerns",
             columns: new[] { "Source", "CreatedOn" });
 
         migrationBuilder.CreateIndex(
@@ -2049,7 +2048,7 @@ public partial class _20261201111500_Initial : Migration
             name: "DataProtectionKeys");
 
         migrationBuilder.DropTable(
-            name: "EvaluationOutcomes");
+            name: "EvaluationConcerns");
 
         migrationBuilder.DropTable(
             name: "HangfireCounter",

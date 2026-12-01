@@ -339,6 +339,92 @@
         }
       }
     },
+    "/api/v1/ReleaseNotes/GetVersions": {
+      "get": {
+        "tags": [
+          "ReleaseNotes"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ReleaseVersionDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ReleaseNotes/GetNotes/{version}": {
+      "get": {
+        "tags": [
+          "ReleaseNotes"
+        ],
+        "parameters": [
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReleaseNotesDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ReleaseNotes/GetLatest": {
+      "get": {
+        "tags": [
+          "ReleaseNotes"
+        ],
+        "parameters": [
+          {
+            "name": "language",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReleaseNotesDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/PushNotification/Subscribe": {
       "post": {
         "tags": [
@@ -506,118 +592,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProjectDto"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "Bearer": [ ]
-          }
-        ]
-      }
-    },
-    "/api/v1/Projects/GetMembers/{id}": {
-      "get": {
-        "tags": [
-          "Projects"
-        ],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/ProjectMemberDto"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "Bearer": [ ]
-          }
-        ]
-      }
-    },
-    "/api/v1/Projects/AddMember": {
-      "post": {
-        "tags": [
-          "Projects"
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ProjectMemberRequestDto"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/ProjectMemberDto"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "Bearer": [ ]
-          }
-        ]
-      }
-    },
-    "/api/v1/Projects/RemoveMember": {
-      "post": {
-        "tags": [
-          "Projects"
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ProjectMemberRequestDto"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/ProjectMemberDto"
-                  }
                 }
               }
             }
@@ -879,6 +853,54 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProjectMapDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
+    "/api/v1/Monitorings/GetDeployments/{id}": {
+      "get": {
+        "tags": [
+          "Monitorings"
+        ],
+        "summary": "Read the same way by the AI tools (See MonitoringsService.GetDeployments).",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "skip",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectDeploymentsDto"
                 }
               }
             }
@@ -5083,6 +5105,59 @@
         ]
       }
     },
+    "/api/v1/Growth/GetProjects/{period}": {
+      "get": {
+        "tags": [
+          "Growth"
+        ],
+        "parameters": [
+          {
+            "name": "period",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/GrowthPeriod"
+            }
+          },
+          {
+            "name": "timeZone",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "skip",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GrowthProjectsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
     "/api/v1/Diagnostic/PerformDiagnostic": {
       "get": {
         "tags": [
@@ -5588,7 +5663,7 @@
               "null",
               "string"
             ],
-            "description": "Where the health report is read, `https://host`, as the app's `/.well-known/bit-app.json` names it."
+            "description": "Where the health report is read, `https://host`, as the app's `/.well-known/bit-app/v1.json` names it."
           },
           "hasStaticFrontEnd": {
             "type": "boolean",
@@ -5611,6 +5686,20 @@
           "isAlreadyAdded": {
             "type": "boolean",
             "description": "Whether a project of the same address is already watched in this tenant."
+          },
+          "watchedProjectName": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The name of the project whose environment already watches this address, which approving again keeps."
+          },
+          "watchedEnvironment": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The environment already watching this address, such as Test, which approving again keeps."
           }
         }
       },
@@ -6587,6 +6676,9 @@
             "pattern": "^-?(\\d+\\.)?\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,7})?$",
             "type": "string"
           },
+          "azureMonitorConfigured": {
+            "type": "boolean"
+          },
           "otlpExporterConfigured": {
             "type": "boolean"
           },
@@ -6947,6 +7039,105 @@
           }
         },
         "description": "How many projects got their first License on DateOnly GrowthLicenseDelayDto.Day, int GrowthLicenseDelayDto.Days days after their Trial began."
+      },
+      "GrowthPeriod": {
+        "type": "integer",
+        "description": "The span the growth page shows: each is compared with the same length of time just before it, but All."
+      },
+      "GrowthProjectDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The id in its bit.json.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The name bit new gave it, or the one its first License names when it had no Trial."
+          },
+          "madeOn": {
+            "type": "string",
+            "description": "When bit Fabric first heard of it: its Trial, or its first License when it had none.",
+            "format": "date-time"
+          },
+          "status": {
+            "$ref": "#/components/schemas/GrowthProjectStatus"
+          },
+          "trialEndsOn": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "When its Trial ends or ended; null when it had none.",
+            "format": "date-time"
+          },
+          "licensedOn": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "When it got its first License, from any team; null while it has none.",
+            "format": "date-time"
+          },
+          "teams": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The teams that hold a License for it, the first to license it first."
+          },
+          "options": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "The bit Boilerplate options it was made with, for a project whose bit CLI shared them; null otherwise."
+          },
+          "country": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The two-letter code of the country its Trial was asked from, kept only with Dictionary&lt;string, string&gt;? GrowthProjectDto.Options."
+          }
+        },
+        "description": "One project as the growth page counts it: a codebase, known by the id in its bit.json, with its Trial or, with none, its\r\nfirst License."
+      },
+      "GrowthProjectsDto": {
+        "type": "object",
+        "properties": {
+          "projects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GrowthProjectDto"
+            }
+          },
+          "total": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The projects made in the period, every page together: the period's projects made on the Overview tab.",
+            "format": "int32"
+          },
+          "hasMore": {
+            "type": "boolean",
+            "description": "Older projects are left, which the next page, skipping these, brings."
+          }
+        },
+        "description": "A page of the projects made in a period, newest first."
+      },
+      "GrowthProjectStatus": {
+        "type": "integer",
+        "description": "Where a project stands today."
       },
       "HealthCheckStatus": {
         "enum": [
@@ -7735,6 +7926,14 @@
               "string"
             ],
             "description": "Optional; the user must be an accepted member of that active tenant. Absent means the tenant the approving session\r\nis in, which is what an MCP client gets, since none of them sends this, and Guid Guid.Empty means none,\r\nwhich the consent page sends when it showed none (See OAuthConsentDto.TenantId). Kept as the raw string so a\r\nmalformed one is still malformed when it reaches validation - parsed to null at the boundary, it would read as \"no\r\ntenant asked for\" and quietly grant the session's tenant instead of `invalid_request`."
+          },
+          "userId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Not a wire parameter: the account Review answered for (See OAuthConsentDto.UserId), which the consent page sends\r\nback with its approval. Approve refuses it when the session is another account's by then, switched in another tab\r\nfor example, so an approval never goes to an account the page didn't show.",
+            "format": "uuid"
           }
         },
         "description": "An OAuth 2.1 authorization request, carried unchanged from /oauth/authorize through the consent page and back to\r\nApprove. Property names mirror the wire names because the browser arrives with them in the query string."
@@ -7831,6 +8030,18 @@
               "type": "string"
             },
             "description": "Scopes the user does not hold. The grant proceeds with what is left, unless nothing is."
+          },
+          "userId": {
+            "type": "string",
+            "description": "The account the grant will be for. The consent page sends it back with its approval, which Approve refuses once\r\nthe session is another account's, so the user grants the account they saw.",
+            "format": "uuid"
+          },
+          "userName": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The account's e-mail, phone number or user name, which tell two accounts apart where a full name may not."
           },
           "tenantId": {
             "type": [
@@ -8245,6 +8456,76 @@
         ],
         "description": "How a day of a project went, as History's day bars color it: down beats degraded beats maintenance."
       },
+      "ProjectDeploymentDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "at": {
+            "type": "string",
+            "description": "When the first instance that runs it started, as the app's report says.",
+            "format": "date-time"
+          },
+          "applicationVersion": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The build, from the app's report: its version, with the commit after a '+'."
+          },
+          "templateVersion": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The bit platform template version the app named once it was out; null when it named none."
+          },
+          "previousTemplateVersion": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The template version of the deployment before it, to tell an upgrade; null when there is none or it named none."
+          },
+          "settings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectSettingValueDto"
+            },
+            "description": "Every value of the settings read right after it, a path for each (See ProjectSettingsJson); empty when bit Fabric\r\nhas none, as for a deployment it saw before it read an app's settings, or one whose settings it couldn't read."
+          },
+          "hasSettingsBefore": {
+            "type": "boolean",
+            "description": "Whether bit Fabric held settings from before it, which ProjectSettingChangeDto[] ProjectDeploymentDto.Changes compares them with."
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectSettingChangeDto"
+            },
+            "description": "The values it changed: each one that differs from the settings bit Fabric held before it."
+          }
+        },
+        "description": "One deployment: when it went out, the build and the template it brought, and what the app's\r\n`/bitfabric/v1/settings` said right after it, with every value that differs from the settings bit Fabric held\r\nbefore it."
+      },
+      "ProjectDeploymentsDto": {
+        "type": "object",
+        "properties": {
+          "deployments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectDeploymentDto"
+            }
+          },
+          "hasOlder": {
+            "type": "boolean",
+            "description": "Older deployments are left, which the next page, skipping these, brings."
+          }
+        },
+        "description": "A page of the deployments bit Fabric saw of one environment, newest first, as its Deployments tab shows them\r\n(bitfabric-internal/specs/monitoring.md, A project's Deployments tab)."
+      },
       "ProjectDto": {
         "type": "object",
         "properties": {
@@ -8276,14 +8557,6 @@
           "license": {
             "$ref": "#/components/schemas/ProjectLicenseDto"
           },
-          "memberCount": {
-            "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
-            "format": "int32"
-          },
           "createdOn": {
             "type": "string",
             "format": "date-time"
@@ -8297,7 +8570,7 @@
             "format": "int64"
           }
         },
-        "description": "A team's project (bitfabric-internal/specs/monitoring.md, Projects, environments and their people): its card on the\r\nprojects page, its row on their Licenses tab, and the head of its page."
+        "description": "A team's project (bitfabric-internal/specs/monitoring.md, Projects and environments): its card on the projects page,\r\nits row on their Licenses tab, and the head of its page."
       },
       "ProjectHealth": {
         "enum": [
@@ -8842,56 +9115,6 @@
           }
         },
         "description": "One thing the app depends on, such as its database or its email service, as its report names it."
-      },
-      "ProjectMemberDto": {
-        "type": "object",
-        "properties": {
-          "userId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "name": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "isMember": {
-            "type": "boolean",
-            "description": "A member of the project; otherwise someone of the team who can be added."
-          },
-          "addedOn": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "When they became a member; null for one who isn't.",
-            "format": "date-time"
-          },
-          "alertRouteCount": {
-            "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
-            "description": "The project's environments whose alerts reach them.",
-            "format": "int32"
-          }
-        },
-        "description": "Someone of the team, and whether they work on the project."
-      },
-      "ProjectMemberRequestDto": {
-        "type": "object",
-        "properties": {
-          "projectId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "userId": {
-            "type": "string",
-            "format": "uuid"
-          }
-        }
       },
       "ProjectNetworkReadingDto": {
         "type": "object",
@@ -9571,6 +9794,32 @@
           null
         ]
       },
+      "ProjectSettingChangeDto": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "before": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The value before it, as JSON; null when the settings before didn't have it."
+          },
+          "after": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The value after it, as JSON; null when the settings after don't have it."
+          }
+        },
+        "description": "A value a deployment changed."
+      },
       "ProjectSettingsDto": {
         "required": [
           "name",
@@ -9641,6 +9890,26 @@
             "format": "int64"
           }
         }
+      },
+      "ProjectSettingValueDto": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Where it is in the settings, by the names the app sends: `rendering.blazorMode`, `template.options.signalR`."
+          },
+          "value": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The value as JSON: `true`, `\"BlazorServer\"`, `[\"en-US\",\"fa-IR\"]` or `null`."
+          }
+        },
+        "description": "One value of an app's settings, such as `caching.outputCachingEnabled` and `true`."
       },
       "ProjectSlaCreditDto": {
         "type": "object",
@@ -10512,6 +10781,120 @@
             "format": "uuid"
           }
         }
+      },
+      "ReleaseHighlightDto": {
+        "type": "object",
+        "properties": {
+          "icon": {
+            "type": "string",
+            "description": "A BitIconName that pictures it."
+          },
+          "title": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "description": "One thing a version brings, said in a title and a line."
+      },
+      "ReleaseHighlightGroupDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "highlights": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReleaseHighlightDto"
+            }
+          }
+        },
+        "description": "Highlights that belong together, such as those for going live."
+      },
+      "ReleaseNotesDto": {
+        "type": "object",
+        "properties": {
+          "language": {
+            "type": "string",
+            "description": "The language the highlights are in: en or fa."
+          },
+          "stories": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "What the site's stories show around the highlights; a stable version has it.",
+                "$ref": "#/components/schemas/ReleaseStoriesDto"
+              }
+            ]
+          },
+          "highlights": {
+            "type": "string",
+            "description": "The highlights as Markdown: a `###` heading per group, then a `- **Title**: text` line per highlight."
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReleaseHighlightGroupDto"
+            },
+            "description": "The same highlights, by group, for a page or the stories to lay out."
+          },
+          "version": {
+            "type": "string",
+            "description": "As bit.json records it: 11.0.0, or 11.0.0-pre-26 for a prerelease."
+          },
+          "releasedOn": {
+            "type": "string",
+            "description": "The day it was published.",
+            "format": "date"
+          },
+          "isPrerelease": {
+            "type": "boolean"
+          }
+        },
+        "description": "A version's release notes: its highlights, grouped, in one language."
+      },
+      "ReleaseStoriesDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Such as \"bit Fabric 11 has been released\"."
+          },
+          "lead": {
+            "type": "string"
+          },
+          "ctaText": {
+            "type": "string",
+            "description": "Such as \"Start my project\"."
+          },
+          "ctaUrl": {
+            "type": "string",
+            "description": "The page it leads to, without a culture, such as /new."
+          }
+        },
+        "description": "The stories' frame around the highlights: the pill's and the opening story's title and line, and the last story's call to\r\naction, so the stories look the same whichever version they show."
+      },
+      "ReleaseVersionDto": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "description": "As bit.json records it: 11.0.0, or 11.0.0-pre-26 for a prerelease."
+          },
+          "releasedOn": {
+            "type": "string",
+            "description": "The day it was published.",
+            "format": "date"
+          },
+          "isPrerelease": {
+            "type": "boolean"
+          }
+        },
+        "description": "A version of bit Fabric that has release notes."
       },
       "RenameProjectRequestDto": {
         "required": [
@@ -11472,6 +11855,16 @@
               "string"
             ],
             "description": "The CI bit CLI asks from, by the name it gives it (`github-actions`, `other`, ...); null outside CI. bit\r\nFabric keeps it only to count such trials apart: the trial is the same, as long, and allows the same."
+          },
+          "options": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "The bit Boilerplate options the project was made with, by name (`database`: `PostgreSQL`, `aspire`:\r\n`true`, ...), sent only by someone who shares what they pick with bit CLI; null otherwise. Kept to learn which\r\nparts of the template projects use: the trial is the same with them or without them."
           }
         },
         "description": "What `bit new` sends for a new project's trial, right after the project's first commit."
@@ -11923,6 +12316,9 @@
     },
     {
       "name": "PushNotification"
+    },
+    {
+      "name": "ReleaseNotes"
     },
     {
       "name": "RoleManagement"

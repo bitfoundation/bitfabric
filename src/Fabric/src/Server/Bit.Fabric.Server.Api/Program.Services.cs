@@ -79,9 +79,11 @@ public static partial class Program
         services.AddDocsMcp();
         services.AddLicensing();
 
-        // The AI evaluation: the site and the license as the assistant reads them, and what is kept of each evaluation.
+        // The AI evaluation: the site and the license as the assistant and the evaluation's agent read them, the concerns kept
+        // of each evaluation or question, and the two tools a customer's own AI calls on /public-mcp (See EvaluationMcpTools).
         services.AddSingleton<Features.Evaluation.SiteContent>();
         services.AddScoped<Features.Evaluation.EvaluationRecorder>();
+        services.AddSingleton<Features.Evaluation.EvaluationMcpTools>();
         services.AddHttpClient(Features.Evaluation.SiteContent.HttpClientName, client =>
         {
             client.Timeout = TimeSpan.FromSeconds(60);

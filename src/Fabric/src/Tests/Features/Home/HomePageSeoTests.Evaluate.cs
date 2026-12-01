@@ -8,7 +8,7 @@ namespace Bit.Fabric.Tests.Features.Home;
 /// <summary>
 /// /evaluate.txt, the short brief an AI evaluating bit Fabric reads first (bitfabric-internal/specs/home-page.md, "What crawlers and agents get", 2026-11-29):
 /// small enough for any reader, with the plans and their prices as /pricing has them, every line leading to a page that
-/// answers, and nothing the site doesn't say.
+/// answers, nothing the site doesn't say, and bit Fabric's public MCP server, which an evaluating AI asks first.
 /// </summary>
 public partial class HomePageSeoTests
 {
@@ -48,8 +48,9 @@ public partial class HomePageSeoTests
             Assert.Contains(fact, brief, $"/evaluate.txt says \"{fact}\".");
         }
 
-        // The site is the whole answer: no agent of ours to call
-        Assert.DoesNotContain("MCP", brief, "/evaluate.txt sends an AI to no agent of ours.");
+        // An AI can ask bit Fabric itself first, on its public MCP server, with no sign-in
+        // (bitfabric-internal/specs/home-page.md, "The AI evaluation", 2026-12-01)
+        Assert.Contains(EvaluationBrief.PublicMcpLine(PublicMcp.Address(server.ApiAppAddress)), brief, "/evaluate.txt names bit Fabric's public MCP server and its two tools.");
 
         // Every line leads to the page it comes from, and every such page answers
         var lines = brief.Split('\n').Where(line => line.StartsWith("- ", StringComparison.Ordinal)).ToArray();

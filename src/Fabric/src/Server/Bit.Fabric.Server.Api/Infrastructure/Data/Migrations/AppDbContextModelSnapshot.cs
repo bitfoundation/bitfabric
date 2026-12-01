@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261201111500_Initial";
+    public override string LastMigrationId => "20261201133423_Initial";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -92,15 +92,17 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     });
             });
 
-        modelBuilder.Entity("Bit.Fabric.Server.Api.Features.Evaluation.Models.EvaluationOutcome", b =>
+        modelBuilder.Entity("Bit.Fabric.Server.Api.Features.Evaluation.Models.EvaluationConcern", b =>
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("uuid")
                     .HasDefaultValueSql("uuidv7()");
 
-                b.Property<int>("Convinced")
-                    .HasColumnType("integer");
+                b.Property<string>("Concerns")
+                    .IsRequired()
+                    .HasMaxLength(1000)
+                    .HasColumnType("character varying(1000)");
 
                 b.Property<DateTimeOffset>("CreatedOn")
                     .HasColumnType("timestamp with time zone");
@@ -112,16 +114,11 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<int>("Source")
                     .HasColumnType("integer");
 
-                b.Property<string>("Summary")
-                    .IsRequired()
-                    .HasMaxLength(1000)
-                    .HasColumnType("character varying(1000)");
-
                 b.HasKey("Id");
 
                 b.HasIndex("Source", "CreatedOn");
 
-                b.ToTable("EvaluationOutcomes");
+                b.ToTable("EvaluationConcerns");
             });
 
         modelBuilder.Entity("Bit.Fabric.Server.Api.Features.Identity.Models.Role", b =>

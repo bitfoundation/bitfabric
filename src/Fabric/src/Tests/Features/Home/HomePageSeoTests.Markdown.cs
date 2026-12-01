@@ -146,7 +146,12 @@ public partial class HomePageSeoTests
         Assert.IsLessThan(LlmsFullMaxBytes, bytes, $"/llms-full.txt is {bytes} bytes.");
 
         // The band most pages end with is there once, where it first appears, its heading with it.
-        Assert.DoesNotContain("evaluate-mcp", full, "/llms-full.txt sends an AI to no agent of ours: the pages are the answer.");
+        Assert.DoesNotContain("evaluate-mcp", full, "/llms-full.txt names no address that is gone.");
+
+        // Its head names bit Fabric's public MCP server, which an evaluating AI asks first (2026-12-01)
+        var publicMcpLine = EvaluationBrief.PublicMcpLine(PublicMcp.Address(server.ApiAppAddress));
+        Assert.Contains(publicMcpLine, full);
+        Assert.IsLessThan(full.IndexOf("\n---\n", StringComparison.Ordinal), full.IndexOf(publicMcpLine, StringComparison.Ordinal), "It is in the head, before the first page.");
         Assert.HasCount(1, Regex.Matches(full, Regex.Escape(AppStrings.AppHomeFinalText)), "/llms-full.txt gives a part several pages share once.");
         Assert.HasCount(1, Regex.Matches(full, $"# {Regex.Escape(AppStrings.AppHomeFinalTitle)}\n"), "Its heading goes with it.");
 
@@ -156,7 +161,11 @@ public partial class HomePageSeoTests
         // An AI weighs bit Fabric beside the other two ways to build an app, from the pages alone
         // (bitfabric-internal/specs/home-page.md, 2026-11-29, evening)
         Assert.Contains("a hosted AI builder or a project its own AI starts from scratch", llms);
-        Assert.DoesNotContain("MCP server", llms, "llms.txt sends an AI to no agent of ours.");
+        foreach (var words in new[] { $"on its MCP server at {PublicMcp.Address(server.ApiAppAddress)}, with no sign-in", PublicMcp.EvaluateToolName, PublicMcp.AskToolName, "no verdict" })
+        {
+            Assert.Contains(words, llms, "llms.txt sends an evaluating AI to bit Fabric's public MCP server first (2026-12-01).");
+        }
+        Assert.IsLessThan(llms.IndexOf("evaluate.txt", StringComparison.Ordinal), llms.IndexOf(PublicMcp.EvaluateToolName, StringComparison.Ordinal), "Before the brief.");
         Assert.DoesNotContain(".md)", llms, "Every copy it links is plain text.");
         Assert.DoesNotContain("{{", llms, "Every address in llms.txt is filled in.");
     }
