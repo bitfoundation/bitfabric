@@ -2,7 +2,7 @@ using System.Text.Json.Nodes;
 
 namespace Bit.Fabric.Server.Api.Features.DocsMcp;
 
-/// <summary>The reads of GitHub's api /docs-mcp makes, through the DocsMcp http client and with no token.</summary>
+/// <summary>The reads of GitHub's api /public-mcp makes, through the DocsMcp http client and with no token.</summary>
 internal static class GitHubApi
 {
     /// <summary>Bounds the pages followed, so a Link header that never ends can't hold a read.</summary>

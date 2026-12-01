@@ -55,7 +55,7 @@
         <ul class="ah-proof-list" aria-label="@Localizer[nameof(AppStrings.AppHomeNumbersLabel)]">
             @foreach (var (number, label, url) in AppHomeNumbers.Of(Localizer))
             {
-                @* Isolated left to right, or a right-to-left page shows 120+ as +120. The stars link to the repository they count. *@
+                @* Isolated left to right, or a right-to-left page shows 120+ as +120. The stars link to the repository they count, the improvements a month to its monthly Pulse. *@
                 <li>@if (url is null)
                     {
                         <text><strong><bdi dir="ltr">@number</bdi></strong> @label</text>
@@ -144,9 +144,7 @@
         <AppHomeIfWeStop HeadingElement="@cardHeading" />
         <div class="ah-band-note">
             <BitIcon IconName="@BitIconName.Sync" Color="BitColor.Primary" FontSize="1.125rem" Class="ah-band-note-icon" />
-            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">
-                @Localizer[nameof(AppStrings.AppHomeUpgradesAreYours), AppHomeNumbers.ImprovementsAMonth]
-            </BitText>
+            <AppHomeUpgradesLine />
         </div>
     </section>
 

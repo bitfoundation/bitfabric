@@ -46,7 +46,7 @@ public partial class AssistantTests
     }
 
     /// <summary>
-    /// A question about a bit platform library is answered from that library's own documentation, through the tools /docs-mcp
+    /// A question about a bit platform library is answered from that library's own documentation, through the tools /public-mcp
     /// serves (See DocsMcpChatbotTools): Bmage's here, stood in by one that says what no model knows from memory.
     /// </summary>
     [TestMethod]

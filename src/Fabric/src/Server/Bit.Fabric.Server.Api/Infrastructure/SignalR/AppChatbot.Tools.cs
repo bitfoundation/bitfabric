@@ -10,10 +10,10 @@ namespace Bit.Fabric.Server.Api.Infrastructure.SignalR;
 public partial class AppChatbot
 {
     /// <summary>
-    /// Returns the current date and time based on the user's timezone.
+    /// Returns the current date and time based on the user's timezone. No [McpServerTool]: it is only an example of a tool,
+    /// kept for the in-app assistant, and an MCP client knows the date by itself.
     /// </summary>
     [Description("Returns the current date and time based on the user's timezone.")]
-    [McpServerTool(Name = nameof(GetCurrentDateTime))]
     private string GetCurrentDateTime([Required, Description("User's timezone id")] string timeZoneId)
     {
         try
@@ -96,7 +96,7 @@ public partial class AppChatbot
     /// Returns the list of available application pages with their relative URLs and descriptions.
     /// </summary>
     [Description("Returns the list of available application pages, each with its relative URL and a short description. Call this tool whenever the user asks to find, open or navigate to a specific page/section of the app, then use the returned relative URL (e.g. /dashboard) with the NavigateToPage tool.")]
-    [McpServerTool(Name = nameof(GetAppPages))]
+    [McpServerTool(Name = nameof(GetAppPages), Title = "List the app's pages", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     private object GetAppPages()
     {
         return PageUrls.GetPages();

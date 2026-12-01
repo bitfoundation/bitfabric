@@ -26,10 +26,12 @@ public partial class DocsMcpReleasesTool(BitPlatformTags bitPlatformTags, BitPla
     [GeneratedRegex(@"^v?-?(?<version>\d+\.\d+\.\d+)(-pre-(?<prerelease>\d+))?$", RegexOptions.IgnoreCase)]
     private static partial Regex VersionRegex();
 
+    private const string ToolTitle = "Check for a newer bit platform version";
+
     public static readonly Tool Definition = new()
     {
         Name = ToolName,
-        Title = "Check for a newer bit platform version",
+        Title = ToolTitle,
         Description = """
             Tells whether a bit platform version is the newest and, when it is not, how many versions are newer and what
             changed in each, newest first. Prereleases count: bit platform ships one often, and its MCP servers answer from
@@ -55,6 +57,7 @@ public partial class DocsMcpReleasesTool(BitPlatformTags bitPlatformTags, BitPla
         }),
         Annotations = new()
         {
+            Title = ToolTitle,
             ReadOnlyHint = true,
             DestructiveHint = false,
             IdempotentHint = true,

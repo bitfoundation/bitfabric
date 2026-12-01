@@ -3,14 +3,14 @@ using ModelContextProtocol.Protocol;
 namespace Bit.Fabric.Server.Api.Features.DocsMcp;
 
 /// <summary>
-/// The bit platform's documentation MCP server, at /docs-mcp (https://api.bitfabric.co/docs-mcp): every bit library's
+/// bit Fabric's public MCP server, at /public-mcp (https://api.bitfabric.co/public-mcp): every bit library's
 /// tools, the source code index of bitfoundation/bitplatform, the releases and feedback tools, and Microsoft Learn's and
 /// DeepWiki's, behind one address and no sign-in. It shares the api's one MCP server registration with /mcp and /dev-mcp,
 /// each session taking the tools and instructions of the path it was opened on (See DevMcpServiceCollectionExtensions).
 /// </summary>
 public class DocsMcpServer(DocsMcpProxy proxy, DocsMcpVersions versions, DocsMcpFeedbackTool feedbackTool, DocsMcpReleasesTool releasesTool)
 {
-    public const string Path = "/docs-mcp";
+    public const string Path = "/public-mcp";
 
     /// <summary>
     /// Gives a session opened on <see cref="Path"/> this server's name, instructions and tools in place of the chatbot's,
@@ -23,8 +23,8 @@ public class DocsMcpServer(DocsMcpProxy proxy, DocsMcpVersions versions, DocsMcp
 
         options.ServerInfo = new()
         {
-            Name = "bitfabric-docs",
-            Title = "bit Fabric docs",
+            Name = "bitfabric-public",
+            Title = "bit Fabric public",
             Version = typeof(DocsMcpServer).Assembly.GetName().Version?.ToString(3) ?? "0.0.1"
         };
         options.ServerInstructions = access.IsAllowed ? Instructions(connection) : $"{Instructions(connection)} {access.Refusal}";
