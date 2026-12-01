@@ -258,8 +258,9 @@ public sealed partial class SelfUpdate(CliServices cli)
         if (now is false && LookedLately(project, copy is not null))
             return copy;
 
-        var found = await cli.Console.RunWithStatusAsync(tooOld ? "Looking for a newer bit" : "Looking for an older bit", _ => FindVersionsAsync(prerelease: true, CopiesDirectory, cancellationToken));
-        var target = Newest(found.Concat(copies));
+        var (catalog, found) = await cli.Console.RunWithStatusAsync(tooOld ? "Looking for a newer bit" : "Looking for an older bit", _ => LookUpAsync(prerelease: true, CopiesDirectory, cancellationToken));
+        // Without bit Fabric's list, only a copy this machine already has: nothing new comes from NuGet.
+        var target = Newest(catalog is null ? copies : found.Concat(copies).Where(v => ReleaseCatalog.Allows(catalog, v)));
 
         Touch(Note(target is null ? "missed" : "newest", project));
 
@@ -281,11 +282,19 @@ public sealed partial class SelfUpdate(CliServices cli)
         if (now is false && LookedLately(project, hasOne: true))
             return Newest(copies);
 
+        var (catalog, found) = await cli.Console.RunWithStatusAsync("Looking for a newer bit", _ => LookUpAsync(prerelease, CopiesDirectory, cancellationToken));
+
+        if (catalog is null)
+        {
+            // Without bit Fabric's list, only a copy this machine already has: nothing new comes from NuGet. Looked for again
+            // in a while, not on every command.
+            Touch(Note("missed", project));
+            return Newest(copies);
+        }
+
         Touch(Note("newest", project));
 
-        var found = await cli.Console.RunWithStatusAsync("Looking for a newer bit", _ => FindVersionsAsync(prerelease, CopiesDirectory, cancellationToken));
-
-        return Newest(found.Concat(copies));
+        return Newest(found.Concat(copies).Where(v => ReleaseCatalog.Allows(catalog, v)));
     }
 
     private bool LookedLately(ProjectBit project, bool hasOne) => IsRecent(Note("missed", project), LookupPause) || (hasOne && IsRecent(Note("newest", project), NewerBitPause));
@@ -326,7 +335,13 @@ public sealed partial class SelfUpdate(CliServices cli)
             return CliApp.ExitOk;
         }
 
-        var latest = await cli.Console.RunWithStatusAsync("Looking for a newer bit", _ => LatestVersionAsync(cancellationToken));
+        var (reached, latest) = await cli.Console.RunWithStatusAsync("Looking for a newer bit", _ => LatestAsync(cancellationToken));
+
+        if (reached is false)
+        {
+            cli.Console.Warn($"Couldn't reach bit Fabric, which says which bit is the newest, so bit {CurrentVersion} stays. Try again later.");
+            return CliApp.ExitFailed;
+        }
 
         if (latest is null)
         {
@@ -359,14 +374,33 @@ public sealed partial class SelfUpdate(CliServices cli)
         return CliApp.ExitOk;
     }
 
-    public async Task<string?> LatestVersionAsync(CancellationToken cancellationToken)
+    /// <summary>
+    /// The newest bit this one may move to: the newest bit Fabric lists (<see cref="ReleaseCatalog"/>) that this machine's
+    /// NuGet sources have, a prerelease only for a prerelease bit. Null when bit Fabric can't be reached, so nothing moves.
+    /// </summary>
+    public async Task<string?> LatestVersionAsync(CancellationToken cancellationToken) => (await LatestAsync(cancellationToken)).Latest;
+
+    private async Task<(bool Reached, string? Latest)> LatestAsync(CancellationToken cancellationToken)
     {
         var prerelease = IsPrerelease(CurrentVersion);
+        var (catalog, found) = await LookUpAsync(prerelease, cli.Environment.CurrentDirectory, cancellationToken);
 
-        return (await FindVersionsAsync(prerelease, cli.Environment.CurrentDirectory, cancellationToken))
-            .Where(v => prerelease || IsPrerelease(v) is false)
+        if (catalog is null)
+            return (false, null);
+
+        return (true, found
+            .Where(v => (prerelease || IsPrerelease(v) is false) && ReleaseCatalog.Allows(catalog, v))
             .OrderDescending(Comparer<string>.Create(CompareVersions))
-            .FirstOrDefault();
+            .FirstOrDefault());
+    }
+
+    /// <summary>bit Fabric's list and what NuGet has, asked side by side.</summary>
+    private async Task<(IReadOnlyList<string>? Listed, IReadOnlyList<string> Found)> LookUpAsync(bool prerelease, string workingDirectory, CancellationToken cancellationToken)
+    {
+        var listing = ReleaseCatalog.VersionsAsync(cli, cancellationToken);
+        var finding = FindVersionsAsync(prerelease, workingDirectory, cancellationToken);
+
+        return (await listing, await finding);
     }
 
     private async Task<IReadOnlyList<string>> FindVersionsAsync(bool prerelease, string workingDirectory, CancellationToken cancellationToken)

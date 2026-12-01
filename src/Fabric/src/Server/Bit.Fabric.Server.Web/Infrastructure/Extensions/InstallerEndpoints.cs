@@ -1,3 +1,4 @@
+using Bit.Fabric.Server.Shared.Features.ReleaseNotes;
 using Bit.Fabric.Server.Web;
 
 namespace Microsoft.AspNetCore.Builder;
@@ -45,6 +46,17 @@ public static class InstallerEndpoints
 
         return reader.ReadToEnd()
             .Replace("{{SdkChannel}}", options.SdkChannel, StringComparison.Ordinal)
-            .Replace("{{BitCliVersion}}", options.BitCliVersion ?? string.Empty, StringComparison.Ordinal);
+            .Replace("{{BitCliVersions}}", string.Join(' ', BitCliVersions(options)), StringComparison.Ordinal);
     }
+
+    /// <summary>
+    /// The bit CLI versions the scripts try, newest first: the one the settings pin, or the newest of bit Fabric's release
+    /// notes (bitfabric-internal/specs/home-page.md, "The release notes"), which list only the versions a project may move to.
+    /// The scripts pass over one nuget.org doesn't have yet, such as a release whose notes came first.
+    /// </summary>
+    public static IReadOnlyList<string> BitCliVersions(InstallOptions options)
+        => options.BitCliVersion is { Length: > 0 } pinned ? [pinned] : [.. ReleaseNotesCatalog.All.Take(MaxVersionsTried).Select(notes => notes.Version)];
+
+    /// <summary>How many of the newest listed versions the scripts try before they give up.</summary>
+    public const int MaxVersionsTried = 3;
 }
