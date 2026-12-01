@@ -110,8 +110,12 @@ public sealed record ProjectKey(string? ProjectId, string? Git, string Name)
         return OperatingSystem.IsWindows() ? full.ToLowerInvariant() : full;
     }
 
-    /// <summary>The path with each of its folders that is a link replaced by where the link leads, as far as they exist.</summary>
-    private static string WithLinksFollowed(string full)
+    /// <summary>
+    /// The path with each of its folders that is a link replaced by where the link leads, as far as they exist. Where a
+    /// link leads is followed the same way, since its path can pass through another link, as a link to a folder under
+    /// macOS's <c>/var</c> does.
+    /// </summary>
+    private static string WithLinksFollowed(string full, int depth = 0)
     {
         var root = Path.GetPathRoot(full)!;
         var current = root;
@@ -124,7 +128,8 @@ public sealed record ProjectKey(string? ProjectId, string? Git, string Name)
             {
                 if (new DirectoryInfo(current) is { Exists: true, LinkTarget: not null } link && link.ResolveLinkTarget(returnFinalTarget: true) is { } target)
                 {
-                    current = Path.TrimEndingDirectorySeparator(target.FullName);
+                    var targetPath = Path.TrimEndingDirectorySeparator(target.FullName);
+                    current = depth < 32 ? WithLinksFollowed(targetPath, depth + 1) : targetPath;
                 }
             }
             catch (Exception exp) when (exp is IOException or UnauthorizedAccessException)
