@@ -14,7 +14,7 @@ public static class CliApp
     public const int ExitUsage = 2;
     public const int ExitCheckFailed = 3;
 
-    private static readonly string[] longRunningCommands = ["new", "setup", "run", "diff", "translate", "doctor", "clean", "aot-profile", "migration", "pipeline", "api", "codespace"];
+    private static readonly string[] longRunningCommands = ["new", "setup", "run", "diff", "translate", "doctor", "clean", "aot-profile", "migration", "pipeline", "api", "codespace", "check", "outdated", "db"];
 
     private static readonly Dictionary<string, string> projectFolders = new() { ["setup"] = "folder-or-repository", ["clean"] = "path", ["rename"] = "path" };
 
@@ -32,8 +32,12 @@ public static class CliApp
             CleanCommand.Create(services),
             RenameCommand.Create(services),
             RemoveCommand.Create(services),
+            WorktreeCommand.Create(services),
             MigrationCommand.Create(services),
             ApiCommand.Create(services),
+            CheckCommand.Create(services),
+            DbCommand.Create(services),
+            OutdatedCommand.Create(services),
             TranslateCommand.Create(services),
             DecodeCommand.Create(services),
             KeysCommand.Create(services),

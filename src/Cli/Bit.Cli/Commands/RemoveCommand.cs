@@ -39,114 +39,124 @@ public static class RemoveCommand
             yesOption
         };
 
-        command.SetAction(async (parseResult, cancellationToken) =>
+        command.SetAction((parseResult, cancellationToken) =>
         {
             var cli = services();
-            var limit = WaitLimitOf(cli);
-            var wait = Deadline.After(limit);
-            var checks = new GitChecks(cli, wait.Earlier(limit * (1 - ChecksShare)));
-            var polite = wait.Earlier(limit / 2 < ForcingTime ? limit / 2 : ForcingTime);
             var folder = Path.TrimEndingDirectorySeparator(Path.GetFullPath(parseResult.GetValue(pathArgument) ?? ".", cli.Environment.CurrentDirectory));
 
-            if (Directory.Exists(folder) is false)
-            {
-                return cli.UsageError("no-folder", File.Exists(folder) ? $"{folder} is a file, not a folder." : $"{folder} doesn't exist.");
-            }
-
-            var realFolder = RealPath(folder);
-
-            if (KeptFolder(cli, folder, realFolder) is { } kept)
-            {
-                return cli.UsageError("unsafe-folder", $"{folder} {kept}, so bit remove won't delete it.");
-            }
-
-            if (await RepositoryOfTheCurrentFolderAsync(checks, realFolder, cancellationToken) is { } current)
-            {
-                return cli.UsageError("unsafe-folder", $"{folder} holds the git repository of {current}, the folder you're in, so bit remove won't delete it from there. Run it from outside that repository's worktrees.");
-            }
-
-            // Deleting a symbolic link or a junction deletes the link alone, which loses nothing of the folder it leads to.
-            var git = new DirectoryInfo(folder).LinkTarget is null ? await FindGitAsync(checks, folder, realFolder, cancellationToken) : null;
-            var losses = await FindLossesAsync(checks, folder, git, cancellationToken);
-
-            if (checks.TimedOut)
-            {
-                losses.Add("git didn't answer in time, so bit couldn't check everything deleting it would lose.");
-            }
-
-            if (parseResult.GetValue(yesOption))
-            {
-                WriteLosses(cli, losses);
-            }
-            else if (cli.IsInteractive is false || cli.Prompter.CanPrompt is false)
-            {
-                WriteLosses(cli, losses);
-                return cli.UsageError("needs-yes", $"Deleting {folder} can't be undone. Pass --yes to delete it.");
-            }
-            else
-            {
-                bool confirmed;
-
-                // The time someone takes to answer isn't bit's own waiting
-                using (wait.Pause())
-                {
-                    confirmed = cli.Prompter.Confirm(string.Join('\n', losses.Append(git is { IsLinkedWorktree: true, IsRoot: true } ? $"Delete {folder} and everything in it, and remove it from its repository's worktrees?" : $"Delete {folder} and everything in it?")), false);
-                }
-
-                if (confirmed is false)
-                {
-                    cli.Console.Dim("Nothing was changed.");
-                    return CliApp.ExitOk;
-                }
-            }
-
-            var name = Path.GetFileName(folder);
-            cli.Console.Out.MarkupLine($"Removing [bold]{Markup.Escape(name)}[/] [grey]in {Markup.Escape(folder)}[/]");
-
-            var steps = new StepRunner(cli);
-            Removal? removal = null;
-
-            var stoppedBuilds = await ProjectProcesses.StopAsync(cli, steps, folder, "the folder's files", cancellationToken, polite);
-            LeaveFolder(folder);
-
-            var result = await steps.RunAsync("remove", "Deleting the folder", (progress, token) => Task.Run(() =>
-            {
-                removal = Delete(cli, folder, stoppedBuilds, polite, wait, progress, token);
-                return removal.Result;
-            }, token), cancellationToken);
-
-            if (git is { IsLinkedWorktree: true, IsRoot: true } && File.Exists(Path.Combine(folder, ".git")) is false && File.Exists(Path.Combine(git.TopLevel, ".git")) is false)
-            {
-                await steps.RunAsync("worktree", "Removing it from its repository's worktrees", (_, token) => RemoveWorktreeAsync(cli, git, wait, token), cancellationToken);
-            }
-
-            cli.Console.Out.WriteLine();
-
-            if (result.Status is StepStatus.Failed)
-            {
-                cli.Console.Out.MarkupLine($"  [yellow bold]Some of {Markup.Escape(name)} is left[/]");
-                cli.Console.Out.MarkupLine("    Close the apps that use these files, then run bit remove again.");
-
-                if (cli.Log.FilePath is { } logPath)
-                {
-                    cli.Console.Out.MarkupLine($"    [grey]Every file that's left is in the log:[/] {Markup.Escape(logPath)}");
-                }
-
-                return CliApp.ExitFailed;
-            }
-
-            cli.Console.Out.MarkupLine($"  [green bold]Removed {Markup.Escape(name)}[/]");
-
-            if (removal is { OnlyEmptyFoldersLeft: true, InFolder: var inFolder })
-            {
-                var leave = removal.TerminalInFolder && inFolder.Count == 1 ? $"Run cd {ProcessSpec.ShellQuote(Path.GetDirectoryName(folder)!, cli.Environment.Os)}" : $"Close {(inFolder.Count > 1 ? "them" : "it")}";
-                cli.Console.Out.MarkupLine($"    [grey]{Markup.Escape(folder)} stays, empty, while {Markup.Escape(Describe(inFolder))} {(inFolder.Count > 1 ? "are" : "is")} in it. {leave}, then delete the folder.[/]");
-            }
-
-            return CliApp.ExitOk;
+            return RemoveAsync(cli, folder, parseResult.GetValue(yesOption), "bit remove", cancellationToken);
         });
 
         return command;
+    }
+
+    /// <summary>
+    /// Deletes the folder for good, the way bit remove does, which bit worktree remove does too, under its own name
+    /// (<paramref name="command"/>) in what it says.
+    /// </summary>
+    public static async Task<int> RemoveAsync(CliServices cli, string folder, bool yes, string command, CancellationToken cancellationToken)
+    {
+        var limit = WaitLimitOf(cli);
+        var wait = Deadline.After(limit);
+        var checks = new GitChecks(cli, wait.Earlier(limit * (1 - ChecksShare)));
+        var polite = wait.Earlier(limit / 2 < ForcingTime ? limit / 2 : ForcingTime);
+
+        if (Directory.Exists(folder) is false)
+        {
+            return cli.UsageError("no-folder", File.Exists(folder) ? $"{folder} is a file, not a folder." : $"{folder} doesn't exist.");
+        }
+
+        var realFolder = RealPath(folder);
+
+        if (KeptFolder(cli, folder, realFolder) is { } kept)
+        {
+            return cli.UsageError("unsafe-folder", $"{folder} {kept}, so {command} won't delete it.");
+        }
+
+        if (await RepositoryOfTheCurrentFolderAsync(checks, realFolder, cancellationToken) is { } current)
+        {
+            return cli.UsageError("unsafe-folder", $"{folder} holds the git repository of {current}, the folder you're in, so {command} won't delete it from there. Run it from outside that repository's worktrees.");
+        }
+
+        // Deleting a symbolic link or a junction deletes the link alone, which loses nothing of the folder it leads to.
+        var git = new DirectoryInfo(folder).LinkTarget is null ? await FindGitAsync(checks, folder, realFolder, cancellationToken) : null;
+        var losses = await FindLossesAsync(checks, folder, git, cancellationToken);
+
+        if (checks.TimedOut)
+        {
+            losses.Add("git didn't answer in time, so bit couldn't check everything deleting it would lose.");
+        }
+
+        if (yes)
+        {
+            WriteLosses(cli, losses);
+        }
+        else if (cli.IsInteractive is false || cli.Prompter.CanPrompt is false)
+        {
+            WriteLosses(cli, losses);
+            return cli.UsageError("needs-yes", $"Deleting {folder} can't be undone. Pass --yes to delete it.");
+        }
+        else
+        {
+            bool confirmed;
+
+            // The time someone takes to answer isn't bit's own waiting
+            using (wait.Pause())
+            {
+                confirmed = cli.Prompter.Confirm(string.Join('\n', losses.Append(git is { IsLinkedWorktree: true, IsRoot: true } ? $"Delete {folder} and everything in it, and remove it from its repository's worktrees?" : $"Delete {folder} and everything in it?")), false);
+            }
+
+            if (confirmed is false)
+            {
+                cli.Console.Dim("Nothing was changed.");
+                return CliApp.ExitOk;
+            }
+        }
+
+        var name = Path.GetFileName(folder);
+        cli.Console.Out.MarkupLine($"Removing [bold]{Markup.Escape(name)}[/] [grey]in {Markup.Escape(folder)}[/]");
+
+        var steps = new StepRunner(cli);
+        Removal? removal = null;
+
+        var stoppedBuilds = await ProjectProcesses.StopAsync(cli, steps, folder, "the folder's files", cancellationToken, polite);
+        LeaveFolder(folder);
+
+        var result = await steps.RunAsync("remove", "Deleting the folder", (progress, token) => Task.Run(() =>
+        {
+            removal = Delete(cli, folder, stoppedBuilds, polite, wait, progress, token);
+            return removal.Result;
+        }, token), cancellationToken);
+
+        if (git is { IsLinkedWorktree: true, IsRoot: true } && File.Exists(Path.Combine(folder, ".git")) is false && File.Exists(Path.Combine(git.TopLevel, ".git")) is false)
+        {
+            await steps.RunAsync("worktree", "Removing it from its repository's worktrees", (_, token) => RemoveWorktreeAsync(cli, git, wait, token), cancellationToken);
+        }
+
+        cli.Console.Out.WriteLine();
+
+        if (result.Status is StepStatus.Failed)
+        {
+            cli.Console.Out.MarkupLine($"  [yellow bold]Some of {Markup.Escape(name)} is left[/]");
+            cli.Console.Out.MarkupLine($"    Close the apps that use these files, then run {Markup.Escape(command)} again.");
+
+            if (cli.Log.FilePath is { } logPath)
+            {
+                cli.Console.Out.MarkupLine($"    [grey]Every file that's left is in the log:[/] {Markup.Escape(logPath)}");
+            }
+
+            return CliApp.ExitFailed;
+        }
+
+        cli.Console.Out.MarkupLine($"  [green bold]Removed {Markup.Escape(name)}[/]");
+
+        if (removal is { OnlyEmptyFoldersLeft: true, InFolder: var inFolder })
+        {
+            var leave = removal.TerminalInFolder && inFolder.Count == 1 ? $"Run cd {ProcessSpec.ShellQuote(Path.GetDirectoryName(folder)!, cli.Environment.Os)}" : $"Close {(inFolder.Count > 1 ? "them" : "it")}";
+            cli.Console.Out.MarkupLine($"    [grey]{Markup.Escape(folder)} stays, empty, while {Markup.Escape(Describe(inFolder))} {(inFolder.Count > 1 ? "are" : "is")} in it. {leave}, then delete the folder.[/]");
+        }
+
+        return CliApp.ExitOk;
     }
 
     private static TimeSpan WaitLimitOf(CliServices cli)
