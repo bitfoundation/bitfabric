@@ -1061,7 +1061,8 @@
                         "src/Tests/Features/RateLimiting/IdentityRateLimitTests.cs",
                         "src/Tests/Features/Identity/RoleQuotaClaimLifecycleTests.cs",
                         "src/Tests/Features/Tenants/TenantMembershipStateTests.cs",
-                        "src/Tests/Features/Tenants/TenantSwitchListTests.cs"
+                        "src/Tests/Features/Tenants/TenantSwitchListTests.cs",
+                        "src/Tests/Features/Identity/BitFabricOAuthTests.cs"
                     ]
                 },
                 {
