@@ -10,8 +10,9 @@ using System.Text.Json;
 namespace Bit.Cli.Tests.Infrastructure;
 
 /// <summary>
-/// bit Fabric as bit sees it: the trial and claim endpoints, and a key pair of its own the licenses are signed with, which
-/// a test makes bit accept in place of bit Fabric's (See LicenseOptions.PublicKeys). Offline until <see cref="Online"/>.
+/// bit Fabric as bit sees it: the trial and claim endpoints, the versions its release notes list, and a key pair of its own
+/// the licenses are signed with, which a test makes bit accept in place of bit Fabric's (See LicenseOptions.PublicKeys).
+/// Offline until <see cref="Online"/>.
 /// </summary>
 public sealed class FakeBitFabric : HttpMessageHandler
 {
@@ -25,6 +26,14 @@ public sealed class FakeBitFabric : HttpMessageHandler
     public string PublicKey { get; }
 
     public bool Online { get; set; }
+
+    /// <summary>The versions its release notes list, as the release notes api gives them.</summary>
+    public IReadOnlyList<string> Versions { get; set; } = [];
+
+    private int versionRequests;
+
+    /// <summary>How many times bit asked for <see cref="Versions"/>.</summary>
+    public int VersionRequests => versionRequests;
 
     /// <summary>When the trials it gives start; now when null.</summary>
     public DateTimeOffset? TrialsIssued { get; set; }
@@ -88,6 +97,16 @@ public sealed class FakeBitFabric : HttpMessageHandler
             var license = Trials.GetOrAdd(project, _ => Sign(project, json.RootElement.GetProperty("commit").GetString()!, "trial", issued, issued.AddDays(30), json.RootElement.GetProperty("name").GetString()!));
 
             return Answer(license);
+        }
+
+        if (request.Method == HttpMethod.Get && path is "/api/v1/ReleaseNotes/GetVersions")
+        {
+            Interlocked.Increment(ref versionRequests);
+
+            return new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent(JsonSerializer.Serialize(Versions.Select(version => new { version, releasedOn = "2026-12-01", isPrerelease = version.Contains('-', StringComparison.Ordinal) })), Encoding.UTF8, "application/json")
+            };
         }
 
         if (request.Method == HttpMethod.Get && path is "/api/v1/License/Claim")

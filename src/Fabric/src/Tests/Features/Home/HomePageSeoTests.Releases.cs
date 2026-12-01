@@ -1,6 +1,7 @@
 using System.Net;
 using Bit.Fabric.Server.Shared.Features.ReleaseNotes;
 using Bit.Fabric.Server.Web.Infrastructure.Services;
+using Microsoft.AspNetCore.Builder;
 
 namespace Bit.Fabric.Tests.Features.Home;
 
@@ -96,5 +97,32 @@ public partial class HomePageSeoTests
             Assert.AreEqual(HttpStatusCode.NotFound, response.StatusCode, $"{path} ends at {response.RequestMessage!.RequestUri} with {(int)response.StatusCode}.");
             Assert.Contains(PageUrls.NotFound, response.RequestMessage!.RequestUri!.AbsolutePath, $"{path} ends at the not-found page.");
         }
+    }
+
+    /// <summary>
+    /// The one-line installers install the newest bit CLI the release notes list, not the newest on nuget.org, which can be
+    /// a prerelease left out of the list because it has a problem (bitfabric-internal/specs/home-page.md, "The release
+    /// notes", 2026-12-01). They try the newest few, newest first, as nuget.org may not have the newest yet.
+    /// </summary>
+    [TestMethod]
+    public async Task TheInstallers_Should_InstallTheNewestBitCliTheReleaseNotesList()
+    {
+        await using var server = await StartPrerenderingServer();
+        using var client = new HttpClient { BaseAddress = server.WebAppAddress };
+        var listed = string.Join(' ', ReleaseNotesCatalog.All.Take(InstallerEndpoints.MaxVersionsTried).Select(notes => notes.Version));
+
+        var shell = await client.GetStringAsync("/install.sh", TestContext.CancellationToken);
+        Assert.Contains($"local bit_cli_versions='{listed}'", shell);
+
+        var powerShell = await client.GetStringAsync("/install.ps1", TestContext.CancellationToken);
+        Assert.Contains($"$bitCliVersions = '{listed}'", powerShell);
+
+        foreach (var script in new[] { shell, powerShell })
+        {
+            Assert.DoesNotContain("--prerelease", script, "No version from nuget.org alone.");
+            Assert.DoesNotContain("{{", script);
+        }
+
+        Assert.AreSequenceEqual(new[] { "11.0.0" }, InstallerEndpoints.BitCliVersions(new() { BitCliVersion = "11.0.0" }).ToArray(), "A pinned version is the one they install.");
     }
 }

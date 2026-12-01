@@ -10,10 +10,10 @@ public static class OutdatedCommand
 {
     public static Command Create(Func<CliServices> services)
     {
-        var prereleaseOption = new Option<bool>("--prerelease") { Description = "Compare stable pins with prereleases too. A pin on a prerelease always is." };
+        var prereleaseOption = new Option<bool>("--prerelease") { Description = "Compare stable pins with prereleases too. A pin on a prerelease takes prereleases until a newer stable is out, and the Bit.* packages take the newest version bit Fabric lists, a prerelease included." };
         var checkOption = new Option<bool>("--check") { Description = "Exit with code 3 when a pin that isn't held is outdated, for CI." };
 
-        var command = new Command("outdated", "List the versions the project pins that have a newer one out: NuGet packages and MSBuild SDKs, npm packages, GitHub Actions and the .NET SDK, read from the project's own files, with the file and line of each pin. A version held back in .github/dependency-holds.md shows as held, with why. It changes nothing.")
+        var command = new Command("outdated", "List the versions the project pins that have a newer one out: NuGet packages and MSBuild SDKs, npm packages, GitHub Actions and the .NET SDK, read from the project's own files, with the file and line of each pin. A stable pin compares with stables, whatever their major, and the Bit.* packages with the versions bit Fabric lists. A version held back in .github/dependency-holds.md shows as held, with why. It changes nothing.")
         {
             prereleaseOption,
             checkOption
@@ -46,6 +46,11 @@ public static class OutdatedCommand
 
             var found = await cli.Console.RunWithStatusAsync("Asking the registries for the newest versions", progress => outdated.FindAsync(pins, parseResult.GetValue(prereleaseOption), progress, cancellationToken, holds));
             var behind = found.Where(p => p.IsOutdated).ToList();
+
+            if (outdated.MissedBitPlatform)
+            {
+                cli.Console.Warn("Couldn't reach bit Fabric, which lists bit platform's versions, so the Bit.* packages weren't checked.");
+            }
             var held = found.Where(p => p.HeldBack is not null).ToList();
 
             if (behind.Count > 0)

@@ -31,9 +31,11 @@ public class OutdatedTests
     {
         using var host = new TestHost();
         var project = CreateProject(host);
+        host.BitFabric.Online = true;
+        host.BitFabric.Versions = ["11.0.0-pre-25", "11.0.0-pre-26"];
         host.Services.Http = new Registries(new Dictionary<string, string>
         {
-            ["https://api.nuget.org/v3-flatcontainer/bit.blazorui/index.json"] = """{"versions":["10.4.0","11.0.0-pre-3","11.0.0-pre-25","11.0.0-pre-26"]}""",
+            ["https://api.nuget.org/v3-flatcontainer/bit.blazorui/index.json"] = """{"versions":["10.4.0","11.0.0-pre-3","11.0.0-pre-25","11.0.0-pre-26","11.0.0-pre-27"]}""",
             ["https://api.nuget.org/v3-flatcontainer/humanizer/index.json"] = """{"versions":["2.14.1","3.0.0-beta.54"]}""",
             ["https://api.nuget.org/v3-flatcontainer/aspire.apphost.sdk/index.json"] = """{"versions":["13.6.0","13.6.5"]}""",
             ["https://api.nuget.org/v3-flatcontainer/dotnet-ef/index.json"] = """{"versions":["10.0.1"]}""",
@@ -45,7 +47,7 @@ public class OutdatedTests
         Assert.AreEqual(CliApp.ExitCheckFailed, await host.RunAsync("outdated", "--project", project, "--check"), host.Output);
 
         var output = host.FlatOutput;
-        StringAssert.Contains(output, "Bit.BlazorUI 11.0.0-pre-3 11.0.0-pre-26", "A prerelease pin compares with prereleases, in number order.");
+        StringAssert.Contains(output, "Bit.BlazorUI 11.0.0-pre-3 11.0.0-pre-26", "bit platform's packages take the newest bit Fabric lists, not 11.0.0-pre-27, which it leaves out.");
         StringAssert.Contains(output, "Aspire.AppHost.Sdk 13.6.0 13.6.5");
         StringAssert.Contains(output, "typescript 5.9.3 6.0.2");
         StringAssert.Contains(output, "actions/checkout v5.0.0 v6.0.1");
@@ -71,6 +73,8 @@ public class OutdatedTests
             | actions/* | v5 | | Runners still on the old image. |
             | dotnet-sdk | 10.0.100 | | The workload set isn't out. |
             """);
+        host.BitFabric.Online = true;
+        host.BitFabric.Versions = ["11.0.0-pre-26"];
         host.Services.Http = new Registries(new Dictionary<string, string>
         {
             ["https://api.nuget.org/v3-flatcontainer/bit.blazorui/index.json"] = """{"versions":["11.0.0-pre-3","11.0.0-pre-26"]}""",
@@ -96,6 +100,45 @@ public class OutdatedTests
         File.WriteAllText(Path.Combine(project, ".github", "dependency-holds.md"), File.ReadAllText(Path.Combine(project, ".github", "dependency-holds.md")).Replace("src/Elsewhere", "", StringComparison.Ordinal).Replace("| 13 |", "| 13.6.0 |", StringComparison.Ordinal));
 
         Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("outdated", "--project", project, "--check"), host.Output);
+    }
+
+    [TestMethod]
+    public async Task Outdated_Should_MoveAPrereleasePinToAStableOnceOneIsOut_AndCheckBitPlatformOnlyAgainstBitFabric()
+    {
+        using var host = new TestHost();
+        var project = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "Contoso")).FullName;
+        Write(Path.Combine(project, "Contoso.slnx"), "<Solution />");
+        Write(Path.Combine(project, "src", "Directory.Packages.props"), """
+            <Project>
+              <ItemGroup>
+                <PackageVersion Include="Humanizer" Version="3.0.0-beta.54" />
+                <PackageVersion Include="Polly" Version="8.0.0-alpha.1" />
+                <PackageVersion Include="Bit.Butil" Version="11.0.0-pre-25" />
+              </ItemGroup>
+            </Project>
+            """);
+        host.Services.Http = new Registries(new Dictionary<string, string>
+        {
+            ["https://api.nuget.org/v3-flatcontainer/humanizer/index.json"] = """{"versions":["2.14.1","3.0.0-beta.54","3.0.1","3.1.0-beta.2"]}""",
+            ["https://api.nuget.org/v3-flatcontainer/polly/index.json"] = """{"versions":["7.2.4","8.0.0-alpha.1","8.0.0-alpha.2"]}""",
+            ["https://api.nuget.org/v3-flatcontainer/bit.butil/index.json"] = """{"versions":["11.0.0-pre-25","11.0.0-pre-26","11.0.0-pre-27"]}"""
+        });
+
+        Assert.AreEqual(CliApp.ExitCheckFailed, await host.RunAsync("outdated", "--project", project, "--check"), host.Output);
+
+        var output = host.FlatOutput;
+        StringAssert.Contains(output, "Humanizer 3.0.0-beta.54 3.0.1", "A stable newer than the prerelease is out, so the pin moves to it.");
+        StringAssert.Contains(output, "Polly 8.0.0-alpha.1 8.0.0-alpha.2", "No newer stable yet, so the newest prerelease.");
+        StringAssert.Contains(output, "Couldn't reach bit Fabric, which lists bit platform's versions, so the Bit.* packages weren't checked.");
+        Assert.IsFalse(output.Contains("Bit.Butil 11.0.0-pre-25", StringComparison.Ordinal), "Without bit Fabric's list, NuGet's newest isn't offered.");
+
+        host.BitFabric.Online = true;
+        host.BitFabric.Versions = ["11.0.0", "11.0.0-pre-26", "11.0.0-pre-25"];
+
+        Assert.AreEqual(CliApp.ExitCheckFailed, await host.RunAsync("outdated", "--project", project, "--check"), host.Output);
+
+        output = host.FlatOutput;
+        StringAssert.Contains(output, "Bit.Butil 11.0.0-pre-25 11.0.0-pre-26", "11.0.0-pre-27 is left out of bit Fabric's list, and 11.0.0 isn't on NuGet yet.");
     }
 
     [TestMethod]

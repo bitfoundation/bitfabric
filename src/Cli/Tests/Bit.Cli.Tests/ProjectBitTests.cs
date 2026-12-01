@@ -175,7 +175,7 @@ public class ProjectBitTests
         using var host = new TestHost(os);
         var copies = Official(host).CopiesDirectory;
         WriteBitJson(host.Root, "1.7.0", null);
-        host.Runner.On("dotnet", "package search", 0, Search("1.6.2", "1.7.0", "1.8.0", "1.9.0-pre-01"));
+        Offers(host, "1.6.2", "1.7.0", "1.8.0", "1.9.0-pre-01");
         var copy = InstallsCopy(host, "1.8.0", executable);
         RunsCopy(host, 7);
 
@@ -213,7 +213,7 @@ public class ProjectBitTests
     {
         using var host = new TestHost(HostOs.Linux);
         WriteBitJson(host.WorkingDirectory, "1.4.0", "1.5.0");
-        host.Runner.On("dotnet", "package search", 0, Search("1.3.0", "1.4.0", "1.4.2", "1.5.1", "1.6.2", "1.7.0"));
+        Offers(host, "1.3.0", "1.4.0", "1.4.2", "1.5.1", "1.6.2", "1.7.0");
         var copy = InstallsCopy(host, "1.4.2", "bit");
         RunsCopy(host, 0);
 
@@ -232,7 +232,7 @@ public class ProjectBitTests
         using var host = new TestHost(HostOs.Linux);
         Official(host, oldestProjects: oldestProjects);
         WriteBitJson(host.WorkingDirectory, template, null);
-        host.Runner.On("dotnet", "package search", 0, Search("1.3.0", "1.4.9", "1.5.0-pre-01", "1.5.0", "1.5.3", "1.6.0-pre-01", "1.6.0", "1.6.2", "1.7.0"));
+        Offers(host, "1.3.0", "1.4.9", "1.5.0-pre-01", "1.5.0", "1.5.3", "1.6.0-pre-01", "1.6.0", "1.6.2", "1.7.0");
         var copy = InstallsCopy(host, target, "bit");
         RunsCopy(host, 3);
 
@@ -250,7 +250,7 @@ public class ProjectBitTests
         using var host = new TestHost(HostOs.Linux);
         Official(host, "1.4.9", oldestProjects: oldestProjects);
         WriteBitJson(host.WorkingDirectory, "1.4.0", null);
-        host.Runner.On("dotnet", "package search", 0, Search("1.4.9", "1.5.0", "1.6.2"));
+        Offers(host, "1.4.9", "1.5.0", "1.6.2");
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("run"), host.Output);
 
@@ -269,7 +269,7 @@ public class ProjectBitTests
         using var host = new TestHost(HostOs.Linux, variable is null ? null : new Dictionary<string, string> { [variable] = "true" });
         Official(host);
         WriteBitJson(host.WorkingDirectory, template, null);
-        host.Runner.On("dotnet", "package search", 0, Search("1.6.2"));
+        Offers(host, "1.6.2");
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("run"), host.Output);
 
@@ -283,7 +283,7 @@ public class ProjectBitTests
         using var host = new TestHost(HostOs.Linux);
         Official(host, oldestProjects: oldestProjects);
         WriteBitJson(host.WorkingDirectory, "1.4.0", null);
-        host.Runner.On("dotnet", "package search", 0, Search("1.5.0", "1.6.2"));
+        Offers(host, "1.5.0", "1.6.2");
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("run"), host.Output);
 
@@ -337,7 +337,7 @@ public class ProjectBitTests
         using var host = new TestHost(HostOs.Linux);
         Official(host, "1.3.0", oldestProjects: oldestProjects);
         WriteBitJson(host.WorkingDirectory, "1.4.0", "1.4.5");
-        host.Runner.On("dotnet", "package search", 0, Search("1.3.0", "1.4.2", "1.4.9", "1.6.2"));
+        Offers(host, "1.3.0", "1.4.2", "1.4.9", "1.6.2");
         var copy = InstallsCopy(host, target, "bit");
         RunsCopy(host, 0);
 
@@ -354,7 +354,7 @@ public class ProjectBitTests
         using var host = new TestHost(HostOs.Linux);
         Official(host, "1.3.0");
         WriteBitJson(host.WorkingDirectory, "1.4.0", null);
-        host.Runner.On("dotnet", "package search", 0, Search("1.3.0", "1.4.2"));
+        Offers(host, "1.3.0", "1.4.2");
         var first = WriteCopy(host, "1.4.2", "bit");
         RunsCopy(host, 0);
 
@@ -362,7 +362,7 @@ public class ProjectBitTests
 
         Assert.AreEqual(Path.Combine(first, "bit"), host.Runner.Calls[^1].FileName);
 
-        host.Runner.On("dotnet", "package search", 0, Search("1.3.0", "1.4.2", "1.6.2"));
+        Offers(host, "1.3.0", "1.4.2", "1.6.2");
         var newest = InstallsCopy(host, "1.6.2", "bit");
         Official(host, "1.3.0");
 
@@ -377,7 +377,7 @@ public class ProjectBitTests
         using var host = new TestHost(HostOs.Linux);
         var copies = Official(host).CopiesDirectory;
         WriteBitJson(host.WorkingDirectory, "1.6.0", null);
-        host.Runner.On("dotnet", "package search", 0, Search("1.6.2", "1.7.0"));
+        Offers(host, "1.6.2", "1.7.0");
         host.Runner.On("dotnet", "tool install", 1, "error NU1301: Unable to load the service index.");
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("run"), host.Output);
@@ -411,7 +411,7 @@ public class ProjectBitTests
         host.AllToolsInstalled();
         var copies = Official(host).CopiesDirectory;
         WriteBitJson(host.WorkingDirectory, "1.6.0", null);
-        host.Runner.On("dotnet", "package search", 0, Search("1.6.2"));
+        Offers(host, "1.6.2");
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("run"), host.Output);
 
@@ -437,11 +437,11 @@ public class ProjectBitTests
         using var host = new TestHost(HostOs.Linux);
         Official(host, oldestProjects: oldestProjects);
         WriteBitJson(host.WorkingDirectory, "1.4.0", "1.4.5");
-        host.Runner.On("dotnet", "package search", 0, Search("1.4.2", "1.6.2"));
+        Offers(host, "1.4.2", "1.6.2");
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("diff", "--yes"), host.Output);
 
-        host.Runner.On("dotnet", "package search", 0, Search("1.4.2", "1.6.2", "1.7.0"));
+        Offers(host, "1.4.2", "1.6.2", "1.7.0");
         var copy = InstallsCopy(host, "1.7.0", "bit");
         RunsCopy(host, 0);
         Official(host, oldestProjects: oldestProjects);
@@ -459,7 +459,7 @@ public class ProjectBitTests
         using var host = new TestHost(HostOs.Linux);
         var copies = Official(host).CopiesDirectory;
         WriteBitJson(host.WorkingDirectory, "1.6.0", "1.6.2");
-        host.Runner.On("dotnet", "package search", 0, Search("1.6.0", "1.6.2", "1.6.3-pre-01", "1.7.0"));
+        Offers(host, "1.6.0", "1.6.2", "1.6.3-pre-01", "1.7.0");
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("run"), host.Output);
 
@@ -496,7 +496,7 @@ public class ProjectBitTests
         using var host = new TestHost(HostOs.Linux);
         Official(host, version, oldestProjects: oldestProjects);
         WriteBitJson(host.WorkingDirectory, template, max);
-        host.Runner.On("dotnet", "package search", 0, Search("1.4.2", "1.4.9", "1.5.0", "1.6.2", "1.6.4", "1.7.0", "1.8.0-pre-01"));
+        Offers(host, "1.4.2", "1.4.9", "1.5.0", "1.6.2", "1.6.4", "1.7.0", "1.8.0-pre-01");
         var copy = InstallsCopy(host, target, "bit");
         RunsCopy(host, 0);
 
@@ -554,7 +554,7 @@ public class ProjectBitTests
         WriteBitJson(host.WorkingDirectory, "1.7.0", null);
         var older = WriteCopy(host, "1.6.9", "bit");
         var copy = WriteCopy(host, "1.7.1", "bit");
-        host.Runner.On("dotnet", "package search", 0, Search("1.6.9", "1.7.1"));
+        Offers(host, "1.6.9", "1.7.1");
         RunsCopy(host, 0);
 
         Assert.AreEqual(0, await host.RunAsync("clean"), host.Output);
@@ -585,7 +585,7 @@ public class ProjectBitTests
     {
         using var host = new TestHost(HostOs.Linux);
         WriteBitJson(host.WorkingDirectory, "1.7.0-pre-02", "1.8.0");
-        host.Runner.On("dotnet", "package search", 0, Search("1.6.2", "1.7.0-pre-01", "1.7.0-pre-03", "1.9.0"));
+        Offers(host, "1.6.2", "1.7.0-pre-01", "1.7.0-pre-03", "1.9.0");
         var prerelease = InstallsCopy(host, "1.7.0-pre-03", "bit");
         RunsCopy(host, 0);
 
@@ -595,7 +595,7 @@ public class ProjectBitTests
         Assert.IsTrue(host.Runner.Calls.Any(c => c.FileName == Path.Combine(prerelease, "bit")));
         Assert.IsEmpty(host.Runner.Detached, "A stable bit isn't replaced by a prerelease because of one project.");
 
-        host.Runner.On("dotnet", "package search", 0, Search("1.6.2", "1.7.0-pre-03", "1.7.0", "1.8.0-pre-01"));
+        Offers(host, "1.6.2", "1.7.0-pre-03", "1.7.0", "1.8.0-pre-01");
         var stable = InstallsCopy(host, "1.7.0", "bit");
         Official(host);
         Assert.AreEqual(0, await host.RunAsync("clean"), host.Output);
@@ -620,7 +620,7 @@ public class ProjectBitTests
         using var host = new TestHost(HostOs.Linux);
         Official(host, "1.7.0-pre-01");
         WriteBitJson(host.WorkingDirectory, "1.7.0-pre-02", null);
-        host.Runner.On("dotnet", "package search", 0, Search("1.6.2", "1.7.0-pre-03", "1.7.0", "1.8.0-pre-01"));
+        Offers(host, "1.6.2", "1.7.0-pre-03", "1.7.0", "1.8.0-pre-01");
         var copy = InstallsCopy(host, "1.8.0-pre-01", "bit");
         RunsCopy(host, 0);
 
@@ -694,7 +694,7 @@ public class ProjectBitTests
         using var notOut = new TestHost(HostOs.Linux);
         Official(notOut);
         WriteBitJson(notOut.WorkingDirectory, "1.7.0", null);
-        notOut.Runner.On("dotnet", "package search", 0, Search("1.6.2", "1.6.3"));
+        Offers(notOut, "1.6.2", "1.6.3");
 
         Assert.AreEqual(CliApp.ExitUsage, await notOut.RunAsync("run"), notOut.Output);
 
@@ -704,7 +704,7 @@ public class ProjectBitTests
         using var failing = new TestHost(HostOs.Linux);
         Official(failing);
         WriteBitJson(failing.WorkingDirectory, "1.7.0", null);
-        failing.Runner.On("dotnet", "package search", 0, Search("1.7.0"));
+        Offers(failing, "1.7.0");
         failing.Runner.On("dotnet", "tool install", 1, "error NU1101: Unable to find package Bit.Cli.");
 
         Assert.AreEqual(CliApp.ExitUsage, await failing.RunAsync("run"), failing.Output);
@@ -718,6 +718,32 @@ public class ProjectBitTests
         Assert.AreEqual(CliApp.ExitUsage, await failing.RunAsync("run"), failing.Output);
 
         Assert.HasCount(2, failing.Runner.Calls, "A download that just failed isn't tried again by the next command.");
+    }
+
+    [TestMethod]
+    public async Task ABitBitFabricDoesntList_Should_NeverRunAProjectsCommand()
+    {
+        using var unlisted = new TestHost(HostOs.Linux);
+        Official(unlisted);
+        WriteBitJson(unlisted.WorkingDirectory, "1.7.0", null);
+        unlisted.Runner.On("dotnet", "package search", 0, Search("1.6.2", "1.7.0", "1.8.0"));
+        unlisted.BitFabric.Online = true;
+        unlisted.BitFabric.Versions = ["1.6.2", "1.7.0-pre-01"];
+
+        Assert.AreEqual(CliApp.ExitUsage, await unlisted.RunAsync("run"), unlisted.Output);
+
+        StringAssert.Contains(unlisted.FlatOutput, "and bit couldn't find one, so bit 1.6.2 goes on.", "1.7.0 and 1.8.0 are on NuGet, but bit Fabric left them out.");
+        Assert.IsFalse(unlisted.Runner.Calls.Any(c => c.Arguments is ["tool", "install", ..]));
+
+        using var unreachable = new TestHost(HostOs.Linux);
+        Official(unreachable);
+        WriteBitJson(unreachable.WorkingDirectory, "1.7.0", null);
+        unreachable.Runner.On("dotnet", "package search", 0, Search("1.6.2", "1.7.0"));
+
+        Assert.AreEqual(CliApp.ExitUsage, await unreachable.RunAsync("run"), unreachable.Output);
+
+        StringAssert.Contains(unreachable.FlatOutput, "and bit couldn't find one, so bit 1.6.2 goes on.", "Without bit Fabric's list, nothing new comes from NuGet.");
+        Assert.IsFalse(unreachable.Runner.Calls.Any(c => c.Arguments is ["tool", "install", ..]));
     }
 
     [TestMethod]
@@ -787,7 +813,7 @@ public class ProjectBitTests
         Official(host);
         WriteBitJson(host.WorkingDirectory, "1.7.0", null);
         WriteCopy(host, "1.7.0", "bit");
-        host.Runner.On("dotnet", "package search", 0, Search("1.6.2"));
+        Offers(host, "1.6.2");
 
         await host.RunAsync(command.Split(' ', StringSplitOptions.RemoveEmptyEntries));
 
@@ -903,7 +929,7 @@ public class ProjectBitTests
         using var host = new TestHost(HostOs.Linux);
         host.AllToolsInstalled();
         var copies = Official(host).CopiesDirectory;
-        host.Runner.On("dotnet", "package search", 0, Search("1.6.2"));
+        Offers(host, "1.6.2");
         var used = WriteCopy(host, "1.5.0", "bit");
         var forgotten = WriteCopy(host, "1.4.0", "bit");
         var unused = WriteCopy(host, "1.3.0", "bit");
@@ -958,7 +984,7 @@ public class ProjectBitTests
         using var host = new TestHost(HostOs.Linux);
         var copies = Official(host).CopiesDirectory;
         WriteBitJson(host.WorkingDirectory, "1.7.0", null);
-        host.Runner.On("dotnet", "package search", 0, Search("1.7.0"));
+        Offers(host, "1.7.0");
         RunsCopy(host, 0);
 
         using var other = await SelfUpdate.LockAsync(Path.Combine(copies, ".lock"), TimeSpan.Zero, CancellationToken.None);
@@ -1026,6 +1052,14 @@ public class ProjectBitTests
         });
 
         return copy;
+    }
+
+    /// <summary>This machine's NuGet sources have these versions of bit, and bit Fabric lists every one of them.</summary>
+    private static void Offers(TestHost host, params string[] versions)
+    {
+        host.Runner.On("dotnet", "package search", 0, Search(versions));
+        host.BitFabric.Online = true;
+        host.BitFabric.Versions = versions;
     }
 
     private static string Search(params string[] versions)
