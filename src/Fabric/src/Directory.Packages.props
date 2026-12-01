@@ -2,37 +2,36 @@
 <Project>
     <ItemGroup>
         <!-- https://learn.microsoft.com/en-us/nuget/consume-packages/central-package-management -->
-        <PackageVersion Include="Bit.Butil" Version="11.0.0-pre-25" />
-        <PackageVersion Include="Bit.Brouter" Version="11.0.0-pre-25" />
-        <PackageVersion Include="Bit.BlazorUI" Version="11.0.0-pre-25" />
-        <PackageVersion Include="Bit.BlazorES2019" Version="11.0.0-pre-25" />
-        <PackageVersion Include="Bit.BlazorUI.Icons" Version="11.0.0-pre-25" />
-        <PackageVersion Include="Bit.BlazorUI.Assets" Version="11.0.0-pre-25" />
-        <PackageVersion Include="Bit.BlazorUI.Extras" Version="11.0.0-pre-25" />
-        <PackageVersion Include="Bit.BlazorUI.AI" Version="11.0.0-pre-25" />
-        <PackageVersion Include="Bit.BlazorUI.AI.Core" Version="11.0.0-pre-25" />
-        <PackageVersion Include="Bit.BlazorUI.AI.Server" Version="11.0.0-pre-25" />
-        <PackageVersion Include="Bit.BlazorUI.AI.SignalR" Version="11.0.0-pre-25" />
-        <PackageVersion Include="Bit.BlazorUI.AI.ChatClient" Version="11.0.0-pre-25" />
-        <PackageVersion Include="Bit.Bmage" Version="11.0.0-pre-25" />
-        <PackageVersion Include="Bit.Bmage.Blazor" Version="11.0.0-pre-25" />
-        <PackageVersion Include="Bit.BevTools" Version="11.0.0-pre-25" />
-        <PackageVersion Include="Bit.BevTools.Loader" Version="11.0.0-pre-25" />
-        <PackageVersion Include="Bit.Bswup" Version="11.0.0-pre-25" />
-        <PackageVersion Include="Bit.Minifier" Version="11.0.0-pre-25" />
-        <PackageVersion Include="Bit.CodeAnalyzers" Version="11.0.0-pre-25" />
-        <PackageVersion Include="Bit.SourceGenerators" Version="11.0.0-pre-25" />
-        <PackageVersion Include="Bit.Bmotion" Version="11.0.0-pre-25" />
-        <PackageVersion Include="Bit.Bortable" Version="11.0.0-pre-25" />
-        <PackageVersion Include="Bit.Blex" Version="11.0.0-pre-25" />
-        <PackageVersion Include="Bit.Bcrdt" Version="11.0.0-pre-25" />
-        <PackageVersion Include="Bit.Bcrdt.Server" Version="11.0.0-pre-25" />
-        <PackageVersion Include="Bit.Blow" Version="11.0.0-pre-25" />
-        <PackageVersion Include="Bit.Bonboarding" Version="11.0.0-pre-25" />
-        <PackageVersion Include="Bit.Belemetry" Version="11.0.0-pre-25" />
-        <PackageVersion Include="Bit.Belemetry.EntityFrameworkCore" Version="11.0.0-pre-25" />
-        <PackageVersion Include="Bit.Belemetry.Hangfire" Version="11.0.0-pre-25" />
-        <PackageVersion Include="Bit.BevTools.Belemetry" Version="11.0.0-pre-25" />
+        <PackageVersion Include="Bit.Butil" Version="11.0.0-pre-26" />
+        <PackageVersion Include="Bit.Brouter" Version="11.0.0-pre-26" />
+        <PackageVersion Include="Bit.BlazorUI" Version="11.0.0-pre-26" />
+        <PackageVersion Include="Bit.BlazorES2019" Version="11.0.0-pre-26" />
+        <PackageVersion Include="Bit.BlazorUI.Icons" Version="11.0.0-pre-26" />
+        <PackageVersion Include="Bit.BlazorUI.Assets" Version="11.0.0-pre-26" />
+        <PackageVersion Include="Bit.BlazorUI.Extras" Version="11.0.0-pre-26" />
+        <PackageVersion Include="Bit.BlazorUI.AI" Version="11.0.0-pre-26" />
+        <PackageVersion Include="Bit.BlazorUI.AI.Core" Version="11.0.0-pre-26" />
+        <PackageVersion Include="Bit.BlazorUI.AI.Server" Version="11.0.0-pre-26" />
+        <PackageVersion Include="Bit.BlazorUI.AI.SignalR" Version="11.0.0-pre-26" />
+        <PackageVersion Include="Bit.BlazorUI.AI.ChatClient" Version="11.0.0-pre-26" />
+        <PackageVersion Include="Bit.Bmage" Version="11.0.0-pre-26" />
+        <PackageVersion Include="Bit.Bmage.Blazor" Version="11.0.0-pre-26" />
+        <PackageVersion Include="Bit.BevTools" Version="11.0.0-pre-26" />
+        <PackageVersion Include="Bit.BevTools.Loader" Version="11.0.0-pre-26" />
+        <PackageVersion Include="Bit.Bswup" Version="11.0.0-pre-26" />
+        <PackageVersion Include="Bit.Minifier" Version="11.0.0-pre-26" />
+        <PackageVersion Include="Bit.CodeAnalyzers" Version="11.0.0-pre-26" />
+        <PackageVersion Include="Bit.SourceGenerators" Version="11.0.0-pre-26" />
+        <PackageVersion Include="Bit.Bmotion" Version="11.0.0-pre-26" />
+        <PackageVersion Include="Bit.Blex" Version="11.0.0-pre-26" />
+        <PackageVersion Include="Bit.Bcrdt" Version="11.0.0-pre-26" />
+        <PackageVersion Include="Bit.Bcrdt.Server" Version="11.0.0-pre-26" />
+        <PackageVersion Include="Bit.Blow" Version="11.0.0-pre-26" />
+        <PackageVersion Include="Bit.Bonboarding" Version="11.0.0-pre-26" />
+        <PackageVersion Include="Bit.Belemetry" Version="11.0.0-pre-26" />
+        <PackageVersion Include="Bit.Belemetry.EntityFrameworkCore" Version="11.0.0-pre-26" />
+        <PackageVersion Include="Bit.Belemetry.Hangfire" Version="11.0.0-pre-26" />
+        <PackageVersion Include="Bit.BevTools.Belemetry" Version="11.0.0-pre-26" />
         <PackageVersion Include="DistributedLock.FileSystem" Version="1.0.3" />
         <PackageVersion Include="Fido2.AspNet" Version="4.3.3" />
         <PackageVersion Include="HtmlSanitizer" Version="11.0.74" />
@@ -49,11 +48,11 @@
         <PackageVersion Include="Plugin.Maui.AppRating" Version="1.3.0" />
         <!-- Not 118.3.1.1: it pulls AndroidX Fragment 1.9, whose classes clash with MAUI's Fragment.Ktx and break the Android build. -->
         <PackageVersion Include="Xamarin.GooglePlayServices.Auth.Api.Phone" Version="118.3.1" />
-        <PackageVersion Include="Scalar.AspNetCore" Version="3.3.0" />
+        <PackageVersion Include="Scalar.AspNetCore" Version="3.4.0" />
         <PackageVersion Include="Velopack" Version="1.3.39-g8d2844f" />
         <PackageVersion Include="ModelContextProtocol" Version="2.4.0" />
         <PackageVersion Include="ModelContextProtocol.AspNetCore" Version="2.4.0" />
-        <PackageVersion Include="System.Linq.Dynamic.Core" Version="1.7.4" />
+        <PackageVersion Include="System.Linq.Dynamic.Core" Version="1.8.0" />
         <PackageVersion Include="Aspire.Hosting.Testing" Version="13.6.5" />
         <PackageVersion Include="CommunityToolkit.Aspire.Hosting.MailPit" Version="13.6.1" />
         <PackageVersion Include="CommunityToolkit.Aspire.Hosting.PostgreSQL.Extensions" Version="13.6.1" />
@@ -103,7 +102,7 @@
         <PackageVersion Include="Microsoft.Identity.Web" Version="4.18.0" />
         <PackageVersion Include="ReverseMarkdown" Version="6.3.1" />
         <PackageVersion Include="Riok.Mapperly" Version="4.3.1" />
-        <PackageVersion Include="SmsBridge" Version="0.8.0" />
+        <PackageVersion Include="SmsBridge" Version="0.9.0" />
         <PackageVersion Include="FakeItEasy" Version="9.0.1" />
         <PackageVersion Include="Microsoft.Playwright" Version="1.65.1" />
         <PackageVersion Include="Microsoft.Playwright.MSTest.v4" Version="1.65.1" />
@@ -156,7 +155,7 @@
         <PackageVersion Include="Microsoft.Extensions.Telemetry" Version="11.0.1" />
         <PackageVersion Include="Microsoft.Extensions.AI" Version="11.0.1" />
         <PackageVersion Include="Microsoft.Extensions.AI.OpenAI" Version="11.0.1" />
-        <PackageVersion Include="Anthropic" Version="13.14.0" />
+        <PackageVersion Include="Anthropic" Version="13.15.0" />
         <PackageVersion Include="AspNet.Security.OAuth.Apple" Version="11.0.0" />
         <PackageVersion Include="AspNet.Security.OAuth.GitHub" Version="11.0.0" />
         <PackageVersion Include="Microsoft.Extensions.TimeProvider.Testing" Version="11.0.1" />
