@@ -212,6 +212,9 @@ public sealed class ProtectedResourceMetadata
 
     /// <summary>The template says it made the app, and which version ("unknown" without it).</summary>
     [JsonPropertyName("bit_template_version")] public string? BitTemplateVersion { get; set; }
+
+    /// <summary>The environment the app's server says it runs as, such as Test; null from a template made before it said.</summary>
+    [JsonPropertyName("bit_environment")] public string? BitEnvironment { get; set; }
 }
 
 public sealed class TokenResponse

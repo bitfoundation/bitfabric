@@ -71,6 +71,9 @@ public partial class AddressProbeResultDto
     /// <summary>The app's own name, from its web app manifest, to suggest as the project's.</summary>
     public string? AppTitle { get; set; }
 
+    /// <summary>The environment the app's server says it runs as, such as Test, which the page starts from; null when it doesn't say.</summary>
+    public string? Environment { get; set; }
+
     /// <summary>Whether a project of the same address is already watched in this tenant.</summary>
     public bool IsAlreadyAdded { get; set; }
 
@@ -98,7 +101,7 @@ public partial class StartConnectRequestDto
     /// </summary>
     public Guid? ProjectId { get; set; }
 
-    /// <summary>Production, Test, Staging or a name the team gives; Production when empty.</summary>
+    /// <summary>Production, Test, Staging or a name the team gives; when empty, the one the app says it is, else Production.</summary>
     [MaxLength(50, ErrorMessage = nameof(AppStrings.MaxLengthAttribute_ValidationError))]
     [Display(Name = "Environment")]
     public string? Environment { get; set; }

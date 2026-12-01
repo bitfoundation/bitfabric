@@ -13,7 +13,11 @@ public partial class NewProjectLineSteps
 {
     [AutoInject] private Clipboard clipboard = default!;
 
+    [AutoInject] private IBitCliInstallVersion bitCliInstallVersion = default!;
+
     private NewProjectRelease? release;
+    /// <summary>The version the manual lines install bit CLI at (See IBitCliInstallVersion).</summary>
+    private string? installVersion;
     private NewProjectLoadStatus status = NewProjectLoadStatus.Loading;
     private string? copiedText;
     private bool isSafeOpen;
@@ -32,7 +36,7 @@ public partial class NewProjectLineSteps
 
     private string InstallLine => NewProjectAnswers.LineFor(Answers.Computer, Arguments);
 
-    private string ManualLines => NewProjectAnswers.ManualLinesFor(Arguments);
+    private string ManualLines => NewProjectAnswers.ManualLinesFor(Arguments, installVersion);
 
     /// <summary>The line the film shows pasted: the one this page gives the visitor to copy.</summary>
     private string GuideLine => release is not null && release.HasInstaller(Answers.Computer) is false ? ManualLines : InstallLine;
@@ -52,12 +56,11 @@ public partial class NewProjectLineSteps
     /// its one-line installer is offered on. The design's loading and failure states stay for when it
     /// comes from the server.
     /// </summary>
-    private Task LoadRelease()
+    private async Task LoadRelease()
     {
         release = NewProjectRelease.Current;
+        installVersion = await bitCliInstallVersion.Get(CurrentCancellationToken);
         status = NewProjectLoadStatus.Ready;
-
-        return Task.CompletedTask;
     }
 
     private async Task Copy(string text)

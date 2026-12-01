@@ -1,3 +1,4 @@
+using Bit.Fabric.Client.Core.Infrastructure.Services.Contracts;
 using Bit.Fabric.Server.Shared.Features.ReleaseNotes;
 using Bit.Fabric.Server.Web;
 
@@ -31,6 +32,13 @@ public static class InstallerEndpoints
                 .ExcludeFromDescription();
 
             app.MapGet("/install.sh", [AppResponseCache(SharedMaxAge = 3600, SkipOutputCache = true)] () => Results.Text(shell, "text/plain; charset=utf-8"))
+                .CacheOutput("AppResponseCachePolicy")
+                .ExcludeFromDescription();
+
+            // The version the line that installs bit CLI from nuget.org names, for the pages once they run in the browser
+            // (See ClientBitCliInstallVersion); no content when nuget.org can't tell just now
+            app.MapGet($"/{ClientBitCliInstallVersion.Path}", [AppResponseCache(SharedMaxAge = 600, SkipOutputCache = true)] async (IBitCliInstallVersion installVersion, CancellationToken cancellationToken)
+                => await installVersion.Get(cancellationToken) is { } version ? Results.Text(version, "text/plain; charset=utf-8") : Results.NoContent())
                 .CacheOutput("AppResponseCachePolicy")
                 .ExcludeFromDescription();
 

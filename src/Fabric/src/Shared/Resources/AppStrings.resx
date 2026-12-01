@@ -6040,6 +6040,12 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="MonitoringAlreadyWatched" xml:space="preserve">
     <value>Your team already watches it; approving again reconnects it.</value>
   </data>
+  <data name="MonitoringJoinsItsProject" xml:space="preserve">
+    <value>If it's already one of your team's projects, it joins that project once you approve.</value>
+  </data>
+  <data name="MonitoringNamedAfterItsAddress" xml:space="preserve">
+    <value>{0} already had an environment of the name this one came with, so this one is named after its address. You can rename it in its Settings.</value>
+  </data>
   <data name="MonitoringProjectName" xml:space="preserve">
     <value>Project name</value>
   </data>
