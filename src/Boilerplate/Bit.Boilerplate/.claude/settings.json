@@ -9,7 +9,7 @@
             "../Boilerplate.Worktrees/"
         ],
         "allow": [
-            "mcp__bitfabric-docs",
+            "mcp__bitfabric-public",
             "mcp__aspire",
             "mcp__playwright",
             "mcp__dev-mcp-test",

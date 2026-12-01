@@ -5,8 +5,8 @@ sandbox_mode = "workspace-write"
 network_access = true
 
 # The tools these servers mark read-only run without asking; any other one still asks.
-[mcp_servers.bitfabric-docs]
-url = "https://api.bitfabric.co/docs-mcp"
+[mcp_servers.bitfabric-public]
+url = "https://api.bitfabric.co/public-mcp"
 default_tools_approval_mode = "writes"
 
 [mcp_servers.dev-mcp-test]

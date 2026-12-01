@@ -14,7 +14,7 @@ using ModelContextProtocol.Server;
 namespace Bit.Fabric.Tests.Features.DocsMcp;
 
 /// <summary>
-/// The far side of /docs-mcp, as it meets it over the network: every bit library's documentation server, Microsoft Learn's
+/// The far side of /public-mcp, as it meets it over the network: every bit library's documentation server, Microsoft Learn's
 /// and DeepWiki's MCP servers - real MCP servers, run in this process on a loopback port - and GitHub's releases and tags,
 /// the archives of their sources and codebase-memory's downloads. Its <see cref="Handler"/> sits in the DocsMcp http client's
 /// pipeline and answers every request itself, so no test reaches the internet: anything it doesn't stand in for fails.

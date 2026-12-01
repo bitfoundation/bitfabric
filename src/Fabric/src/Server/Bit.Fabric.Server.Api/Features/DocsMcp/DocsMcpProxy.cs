@@ -8,7 +8,7 @@ using ModelContextProtocol.Protocol;
 namespace Bit.Fabric.Server.Api.Features.DocsMcp;
 
 /// <summary>
-/// Backs /docs-mcp by fanning it out to the MCP servers below, so one connection exposes the tools of all of them: the
+/// Backs /public-mcp by fanning it out to the MCP servers below, so one connection exposes the tools of all of them: the
 /// documentation server of every bit library (<see cref="BitLibraries"/>), Microsoft Learn and DeepWiki, which the bit
 /// platform team develops against, and the source code index, a codebase-memory process this server runs over stdio (See
 /// DocsMcpCodeIndexer). An upstream may be narrowed down to a subset of its tools, each then exposed under a name and a
@@ -71,7 +71,7 @@ public class DocsMcpProxy(IHttpClientFactory httpClientFactory,
 
     /// <summary>
     /// Tool definitions only change when an upstream server is redeployed, so the merged list is cached. This lifetime
-    /// bounds how long a newly published tool takes to show up on /docs-mcp.
+    /// bounds how long a newly published tool takes to show up on /public-mcp.
     /// </summary>
     private static readonly TimeSpan toolsCacheLifetime = TimeSpan.FromMinutes(15);
 
@@ -343,7 +343,7 @@ public class DocsMcpProxy(IHttpClientFactory httpClientFactory,
             var missingToolNames = upstream.ExposedTools.Keys.Except(upstreamTools.Select(tool => tool.Name)).ToArray();
             if (missingToolNames.Length > 0)
             {
-                logger.LogError("{McpServerName} does not provide the {ToolNames} tool(s) /docs-mcp is configured to expose.", upstream.Name, string.Join(", ", missingToolNames));
+                logger.LogError("{McpServerName} does not provide the {ToolNames} tool(s) /public-mcp is configured to expose.", upstream.Name, string.Join(", ", missingToolNames));
             }
 
             List<Tool> exposedTools = [];
@@ -461,7 +461,7 @@ public class DocsMcpProxy(IHttpClientFactory httpClientFactory,
 
             return upstream.Client = await McpClient.CreateAsync(transport, new()
             {
-                ClientInfo = new() { Name = "bitfabric-docs-mcp", Version = typeof(DocsMcpProxy).Assembly.GetName().Version!.ToString() }
+                ClientInfo = new() { Name = "bitfabric-public-mcp", Version = typeof(DocsMcpProxy).Assembly.GetName().Version!.ToString() }
             }, loggerFactory, cancellationToken);
         }
         finally

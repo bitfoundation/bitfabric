@@ -6,7 +6,7 @@ using ModelContextProtocol.Protocol;
 namespace Bit.Fabric.Server.Api.Features.DocsMcp;
 
 /// <summary>
-/// The one tool of /docs-mcp that writes rather than reads: it emails what an agent reports to the team that maintains the
+/// The one tool of /public-mcp that writes rather than reads: it emails what an agent reports to the team that maintains the
 /// bit platform, at <see cref="DocsMcpOptions.FeedbackEmailAddress"/>. A singleton, for the limit it keeps per caller.
 /// </summary>
 public class DocsMcpFeedbackTool(ServerApiSettings settings, ILogger<DocsMcpFeedbackTool> logger) : IDisposable

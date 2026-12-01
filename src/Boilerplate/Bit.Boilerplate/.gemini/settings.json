@@ -67,8 +67,16 @@
         ]
     },
     "mcpServers": {
-        "bitfabric-docs": {
-            "httpUrl": "https://api.bitfabric.co/docs-mcp",
+        "bitfabric-public": {
+            "httpUrl": "https://api.bitfabric.co/public-mcp",
+            "trust": true
+        },
+        "dev-mcp-test": {
+            "httpUrl": "https://use-your-test-api-server-url-here.com/dev-mcp",
+            "trust": true
+        },
+        "dev-mcp-production": {
+            "httpUrl": "https://use-your-api-server-url-here.com/dev-mcp",
             "trust": true
         },
         "bitfabric": {
