@@ -78,7 +78,7 @@
              the DbContext throws "Method not found: RelationalTypeMapping.Clone", the same break the EF 10
              Npgsql provider hit. MySQL is blocked on .NET 11 until Oracle ships an EF 11 build. -->
         <PackageVersion Include="FluentStorage.AWS" Version="8.0.24" />
-        <PackageVersion Include="AWSSDK.Core" Version="4.1.1.2" />
+        <PackageVersion Include="AWSSDK.Core" Version="4.1.1.3" />
         <PackageVersion Include="Aspire.Hosting.Redis" Version="13.6.5" />
         <PackageVersion Include="Aspire.StackExchange.Redis" Version="13.6.5" />
         <PackageVersion Include="ZiggyCreatures.FusionCache.Backplane.StackExchangeRedis" Version="2.10.0" />
