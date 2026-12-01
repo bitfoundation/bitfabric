@@ -132,6 +132,25 @@ public class WorktreeTests
     }
 
     [TestMethod]
+    public async Task Remove_Should_KnowTheMainWorkingTreeThroughALink()
+    {
+        // git lists a worktree at the path its links lead to, as on macOS, where /var is a link to /private/var. Windows
+        // paths are compared without following links.
+        if (OperatingSystem.IsWindows() || await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var host = new TestHost(variables: GitIdentity.RealPath(), realProcesses: true);
+        using var identity = new GitIdentity(host.Root);
+        var main = await CreateRepositoryAsync(host);
+        var link = Path.Combine(host.Root, "link-to-the-repository");
+        Directory.CreateSymbolicLink(link, main);
+
+        Assert.AreEqual(CliApp.ExitUsage, await RunInAsync(host, main, "worktree", "remove", link, "--yes"), host.Output);
+        StringAssert.Contains(host.FlatOutput, "is the repository's main working tree");
+        Assert.IsTrue(Directory.Exists(main));
+    }
+
+    [TestMethod]
     public void Parse_Should_ReadGitsPorcelainList()
     {
         // git prints the folders the way the machine writes them, so a root this machine has.
