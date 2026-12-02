@@ -17,6 +17,10 @@ public partial class HomePage
 
     [AutoInject] private HomeOnboardingService homeOnboarding = default!;
     [AutoInject] private LocalStorage localStorage = default!;
+    [AutoInject] private ConsentService consentService = default!;
+
+    /// <summary>Set while the tour waits for the consent banner's answer.</summary>
+    private Action? stopWaitingForConsent;
 
     /// <summary>The film the onboarding plays: the fast website search engines love.</summary>
     private AppHomeFeature OnboardingFilm => DayOne.Single(f => f.Id is "website");
@@ -28,6 +32,19 @@ public partial class HomePage
 
     private async Task StartOnboarding()
     {
+        // The consent banner asks first: on a phone the tour's spotlight would sit over it, and two questions at once are
+        // one too many. The tour starts once the banner is answered (bitfabric-internal/specs/home-page.md).
+        if (homeOnboarding.HostType is null && await consentService.IsPending())
+        {
+            stopWaitingForConsent ??= PubSubService.Subscribe(ClientAppMessages.CONSENT_CHANGED, async _ =>
+            {
+                stopWaitingForConsent?.Invoke();
+                stopWaitingForConsent = null;
+                await InvokeAsync(StartOnboarding);
+            });
+            return;
+        }
+
         homeOnboarding.FilmStepChanged += OnFilmStepChanged;
         homeOnboarding.ShowHero = BringHeroIntoView;
 
@@ -123,6 +140,9 @@ public partial class HomePage
 
     private void StopWatchingOnboarding()
     {
+        stopWaitingForConsent?.Invoke();
+        stopWaitingForConsent = null;
+
         homeOnboarding.FilmStepChanged -= OnFilmStepChanged;
 
         // Unless the next home page has already taken it over

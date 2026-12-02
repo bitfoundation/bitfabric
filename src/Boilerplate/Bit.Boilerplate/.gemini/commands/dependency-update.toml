@@ -1,0 +1,9 @@
+description = "Update the project's own dependencies to their newest versions, skipping only the versions that failed."
+
+prompt = """
+Follow these instructions exactly:
+
+@{.github/agents/dependency-update.agent.md}
+
+What to update, and notes: {{args}}
+"""

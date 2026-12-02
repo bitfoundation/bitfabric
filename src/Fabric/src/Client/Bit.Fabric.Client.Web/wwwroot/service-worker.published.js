@@ -1,7 +1,7 @@
 // [mirror] push notification and notificationclick handlers - keep in sync with:
 // - src/Client/Bit.Fabric.Client.Web/wwwroot/service-worker.js
 
-// bit version: 11.0.0-pre-25
+// bit version: 11.0.0-pre-26
 // https://github.com/bitfoundation/bitplatform/tree/develop/src/Bswup
 
 

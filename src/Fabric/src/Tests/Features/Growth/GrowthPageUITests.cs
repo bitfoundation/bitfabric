@@ -34,4 +34,30 @@ public class GrowthPageUITests : AppPageTest
         await Expect(Page.Locator(".hero-value")).ToBeVisibleAsync();
         await Expect(Page.GetByRole(AriaRole.Radio, new() { Name = AppStrings.GrowthYear, Exact = true })).ToBeVisibleAsync();
     }
+
+    /// <summary>The Projects tab lists a project made today as a card, under the period picked above the tabs.</summary>
+    [TestMethod]
+    public async Task TheProjectsTab_Should_ShowAProjectMadeToday()
+    {
+        await using var server = new AppTestServer(Context);
+        await server.Build().Start(TestContext.CancellationToken);
+
+        var name = $"Contoso.{Guid.NewGuid():N}"[..24];
+
+        using (var api = server.CreateRawHttpClient())
+        {
+            using var trial = await api.PostAsJsonAsync("api/v1/License/Trial", new TrialLicenseRequestDto { Project = Guid.NewGuid(), Name = name, Commit = "0123456789abcdef0123456789abcdef01234567" }, TestContext.CancellationToken);
+            trial.EnsureSuccessStatusCode();
+        }
+
+        await SignInPanelUtils.SignIn(Page, server, TestData.DefaultTestEmail, TestData.DefaultTestPassword, TestData.DefaultTestFullName);
+        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.Growth).ToString());
+
+        await Page.GetByRole(AriaRole.Radio, new() { Name = AppStrings.GrowthWeek, Exact = true }).ClickAsync();
+        await Page.GetByRole(AriaRole.Tab, new() { Name = AppStrings.GrowthProjects }).ClickAsync();
+
+        var card = Page.Locator("article.project").Filter(new() { Has = Page.GetByRole(AriaRole.Heading, new() { Name = name }) });
+        await Expect(card).ToBeVisibleAsync();
+        await Expect(card).ToContainTextAsync(AppStrings.GrowthStateRunning);
+    }
 }

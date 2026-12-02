@@ -71,7 +71,8 @@ infrastructure is `.docs/17- Automated Testing (Unitigration Tests).md`; this is
 ## 4. Run them and read a failure
 
 - `dotnet test` in `src/Tests` runs them all, `--filter "TestCategory=UITest"` one kind, and
-  `--filter "FullyQualifiedName~<ClassName>"` one class. Cap the run the way `AGENTS.md` section 6 says.
+  `--filter "FullyQualifiedName~<ClassName>"` one class, and `bit check` the ones that cover the change. Cap the run the way
+  `AGENTS.md` section 6 says.
 - A failure's message and stack trace are in the output and in the trx report under `src/Tests/TestResults`, and a UI
   test that failed on a retry leaves a video of it there.
 <!--#if (advancedTests == true)-->

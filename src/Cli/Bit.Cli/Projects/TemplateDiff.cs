@@ -25,6 +25,9 @@ public sealed record DiffRequest
 public sealed record ProjectRecord(string? Version, string? Name, IReadOnlyDictionary<string, string> Options)
 {
     public string? CliMaxVersion { get; init; }
+
+    /// <summary>The one bit the project is locked to, <c>"cli": { "version": "..." }</c> (See <see cref="ProjectBit.Locked"/>).</summary>
+    public string? CliVersion { get; init; }
 }
 
 public sealed class TemplateDiff(CliServices cli)
@@ -266,7 +269,7 @@ public sealed class TemplateDiff(CliServices cli)
                 }
             }
 
-            return new ProjectRecord(Text("version"), Text("name"), options) { CliMaxVersion = TextOf(cli, "maxVersion") };
+            return new ProjectRecord(Text("version"), Text("name"), options) { CliMaxVersion = TextOf(cli, "maxVersion"), CliVersion = TextOf(cli, "version") };
         }
         catch (JsonException)
         {

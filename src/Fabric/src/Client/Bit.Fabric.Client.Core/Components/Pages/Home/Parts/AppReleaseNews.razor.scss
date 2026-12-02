@@ -219,6 +219,11 @@
     color: $bit-color-foreground-secondary;
 }
 
+// The way from the opening story to the version's own page
+::deep .st-page {
+    font-weight: $bit-typography-fw-semibold;
+}
+
 .st-eleven {
     line-height: 0.9;
     font-size: 168px;

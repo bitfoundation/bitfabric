@@ -218,7 +218,7 @@
             <BitPivotItem Key="@SettingsTab" HeaderText="@Localizer[nameof(AppStrings.Settings)]" IconName="@BitIconName.Settings">
                 @if (SelectedTab == SettingsTab)
                 {
-                    <ProjectSettings Details="details" ProjectId="parent.Id" OnRenamed="WrapHandled<string>(Renamed)" OnDisconnected="WrapHandled<MonitoringDto>(saved => details.Monitoring = saved)" OnOpenTab="WrapHandled<string>(OpenTab)" />
+                    <ProjectSettings Details="details" OnRenamed="WrapHandled<string>(Renamed)" OnDisconnected="WrapHandled<MonitoringDto>(saved => details.Monitoring = saved)" OnOpenTab="WrapHandled<string>(OpenTab)" />
                 }
             </BitPivotItem>
         </BitPivot>

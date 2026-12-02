@@ -1,4 +1,5 @@
 ﻿using Bit.Cli.Infrastructure;
+using Bit.Cli.Projects;
 
 namespace Bit.Cli.Telemetry;
 
@@ -17,6 +18,10 @@ public sealed record TelemetryDecision(TelemetryLevel Level, bool LogOnly, strin
 
     public const string DefaultReason = "the default";
 
+    public const string UserReason = "bit telemetry";
+
+    public const string ProjectReason = "this project's setting";
+
     public static TelemetryLevel? ParseLevel(string? value) => value?.Trim().ToLowerInvariant() switch
     {
         "off" or "false" or "0" or "none" or "no" => TelemetryLevel.Off,
@@ -32,10 +37,15 @@ public sealed record TelemetryDecision(TelemetryLevel Level, bool LogOnly, strin
         _ => "all"
     };
 
-    public static TelemetryDecision Resolve(CliEnvironment environment, CliSettings settings, string? connectionString)
+    /// <summary>
+    /// What a run sends, from the most specific choice to the least: the variables that turn every tool's telemetry off,
+    /// then <c>BIT_CLI_TELEMETRY</c>, then the setting of the project <paramref name="folder"/> belongs to (See
+    /// <see cref="ProjectSettings"/>), then the user's own (<c>bit telemetry</c>), then the default, error reports.
+    /// </summary>
+    /// <param name="canSend">Whether this build has anywhere to send telemetry (See <see cref="BuildInfo.CanSendTelemetry"/>).</param>
+    /// <param name="folder">The folder the command works in; null for none, which leaves any project's setting out.</param>
+    public static TelemetryDecision Resolve(CliEnvironment environment, CliSettings settings, bool canSend, string? folder = null)
     {
-        var canSend = string.IsNullOrWhiteSpace(connectionString) is false;
-
         if (environment.IsVariableTrue("DO_NOT_TRACK"))
             return new(TelemetryLevel.Off, false, "DO_NOT_TRACK", canSend);
 
@@ -51,8 +61,13 @@ public sealed record TelemetryDecision(TelemetryLevel Level, bool LogOnly, strin
                 return new(fromVariable, false, "BIT_CLI_TELEMETRY", canSend);
         }
 
+        // The file is read first: without one, finding the project is work for nothing.
+        if (folder is not null && ProjectSettings.Load(environment) is { IsEmpty: false } projects && ProjectKey.Find(folder) is { } project
+            && ParseLevel(projects.Telemetry(project)) is { } fromProject)
+            return new(fromProject, false, ProjectReason, canSend);
+
         if (ParseLevel(settings.Telemetry) is { } fromSettings)
-            return new(fromSettings, false, "bit telemetry", canSend);
+            return new(fromSettings, false, UserReason, canSend);
 
         return new(TelemetryLevel.Errors, false, DefaultReason, canSend);
     }

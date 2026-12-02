@@ -45,7 +45,7 @@ public static partial class GrowthMetrics
 
     private static readonly Counter<long> statusPageFollows = Meter.Current.CreateCounter<long>("status_page.follows", "{follow}", "Visitors of a status page who turned on its notifications.");
 
-    private static readonly Counter<long> evaluations = Meter.Current.CreateCounter<long>("evaluation.outcomes", "{evaluation}", "AI evaluations of bit Fabric that ended, by whether they convinced the visitor.");
+    private static readonly Counter<long> evaluations = Meter.Current.CreateCounter<long>("evaluation.requests", "{request}", "AI evaluations of bit Fabric and questions asked about it, by where they were asked and whether their concerns were kept.");
 
     /// <param name="via">One of the Via constants.</param>
     /// <param name="provider">The external sign-in's scheme, such as Google or GitHub, which bit Fabric's own settings name.</param>
@@ -131,11 +131,10 @@ public static partial class GrowthMetrics
 
     public static void StatusPageFollowed() => statusPageFollows.Add(1);
 
-    public static void EvaluationEnded(EvaluationSource source, EvaluationConvinced convinced, bool kept)
+    public static void EvaluationAsked(EvaluationSource source, bool kept)
         => evaluations.Add(1, new TagList
         {
             { "evaluation.source", SnakeCase(source.ToString()) },
-            { "evaluation.convinced", SnakeCase(convinced.ToString()) },
             { "evaluation.kept", kept }
         });
 

@@ -1,0 +1,178 @@
+name: package-caps
+
+# Writes what bit outdated moves the packages a project got from bit Boilerplate no higher than, for one published version:
+# it makes projects with that version's bit new for net10.0 and net11.0, with every option that brings a package, restores them
+# on Windows (web, Android and Windows) and on macOS (web, Android, iOS and macOS), and takes the highest version of every
+# package their project.assets.json files name, direct and transitive (.github/scripts/package-caps.ps1). The file belongs
+# beside that version's release notes, in src/Fabric/src/Server/Bit.Fabric.Server.Shared/Features/ReleaseNotes/package-caps,
+# and is announced with them. Started by hand or by cd-release.yml, the run pushes it to the branch package-caps/<version> for
+# a pull request, since GitHub Actions can't open one in this repository. A pull request that changes this workflow or its
+# script runs it on the newest bit Boilerplate NuGet has, and keeps the file as the run's artifact.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The bit Boilerplate version, as NuGet has it, such as 11.0.0
+        required: true
+  workflow_call:
+    inputs:
+      version:
+        type: string
+        required: true
+  pull_request:
+    paths:
+    - '.github/workflows/package-caps.yml'
+    - '.github/scripts/package-caps.ps1'
+
+env:
+  DOTNET_SYSTEM_CONSOLE_ALLOW_ANSI_COLOR_REDIRECTION: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  BIT_CLI_NO_UPDATE: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: package-caps-${{ inputs.version || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  version:
+    name: wait for NuGet
+    runs-on: ubuntu-26.04
+    timeout-minutes: 70
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+
+    - name: Wait until NuGet has the version
+      id: version
+      shell: pwsh
+      env:
+        VERSION: ${{ inputs.version }}
+      run: |
+        # A version cd-release.yml just pushed takes NuGet a while to index; a pull request takes the newest one.
+        for ($attempt = 1; $attempt -le 60; $attempt++) {
+          $listed = @((Invoke-RestMethod https://api.nuget.org/v3-flatcontainer/bit.boilerplate/index.json).versions)
+          $cli = @((Invoke-RestMethod https://api.nuget.org/v3-flatcontainer/bit.cli/index.json).versions)
+          $version = if ($env:VERSION) { $env:VERSION } else { $listed[-1] }
+
+          if ($listed -contains $version -and $cli -contains $version) {
+            "version=$version" >> $env:GITHUB_OUTPUT
+            Write-Host "bit Boilerplate and bit CLI $version are on NuGet."
+            exit 0
+          }
+
+          Write-Host "Not on NuGet yet: $version ($attempt)"
+          Start-Sleep -Seconds 60
+        }
+
+        throw "bit Boilerplate or bit CLI $env:VERSION didn't reach NuGet within an hour."
+
+  restore:
+    name: restore (${{ matrix.os }}, ${{ matrix.framework }})
+    needs: version
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ windows-2025, macOS-26 ]
+        framework: [ net10.0, net11.0 ]
+        include:
+        - os: windows-2025
+          platforms: web,android,windows
+        - os: macOS-26
+          platforms: web,android,ios,macos
+
+    steps:
+
+    - name: Checkout source code
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+          persist-credentials: false
+
+    - name: Setup .NET 10.0 and 11.0
+      uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+      with:
+        global-json-file: src/global.json
+        dotnet-version: 10.0.x
+
+    - name: Install the version's bit CLI
+      shell: pwsh
+      env:
+        VERSION: ${{ needs.version.outputs.version }}
+      run: |
+        $PSNativeCommandUseErrorActionPreference = $true
+        $tools = Join-Path $env:RUNNER_TEMP 'bit-cli'
+        dotnet tool install Bit.Cli --version $env:VERSION --tool-path $tools
+        Add-Content $env:GITHUB_PATH $tools
+
+    - name: Make the projects and restore them
+      shell: pwsh
+      run: ./.github/scripts/package-caps.ps1 -Make -Framework ${{ matrix.framework }} -Platforms '${{ matrix.platforms }}' -Folder (Join-Path $env:RUNNER_TEMP 'caps') -Output (Join-Path $env:RUNNER_TEMP 'partial.json')
+
+    - name: Upload what they restored
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: partial-${{ matrix.os }}-${{ matrix.framework }}
+        path: ${{ runner.temp }}/partial.json
+        retention-days: 7
+
+  merge:
+    name: write the package caps
+    needs: [ version, restore ]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+
+    steps:
+
+    - name: Checkout source code
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+          persist-credentials: ${{ github.event_name != 'pull_request' }}
+
+    - name: Download what the runners restored
+      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      with:
+        pattern: partial-*
+        path: ${{ runner.temp }}/partials
+
+    - name: Merge them and check them against the template
+      id: merge
+      shell: pwsh
+      env:
+        VERSION: ${{ needs.version.outputs.version }}
+      run: |
+        $package = Join-Path $env:RUNNER_TEMP 'bit.boilerplate.nupkg'
+        $lower = $env:VERSION.ToLowerInvariant()
+        Invoke-WebRequest "https://api.nuget.org/v3-flatcontainer/bit.boilerplate/$lower/bit.boilerplate.$lower.nupkg" -OutFile $package
+        Expand-Archive $package -DestinationPath (Join-Path $env:RUNNER_TEMP 'template')
+        $file = "src/Fabric/src/Server/Bit.Fabric.Server.Shared/Features/ReleaseNotes/package-caps/$env:VERSION.json"
+
+        ./.github/scripts/package-caps.ps1 -Merge -Partials (Join-Path $env:RUNNER_TEMP 'partials') -Version $env:VERSION -Template (Join-Path $env:RUNNER_TEMP 'template/content') -Output $file
+        "file=$file" >> $env:GITHUB_OUTPUT
+
+    - name: Upload the package caps
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: package-caps-${{ needs.version.outputs.version }}
+        path: ${{ steps.merge.outputs.file }}
+
+    - name: Push them for a pull request
+      if: github.event_name != 'pull_request'
+      env:
+        VERSION: ${{ needs.version.outputs.version }}
+        FILE: ${{ steps.merge.outputs.file }}
+      run: |
+        branch="package-caps/$VERSION"
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git checkout -b "$branch"
+        git add "$FILE"
+        git commit -m "The package caps of bit Boilerplate $VERSION"
+        git push --force origin "$branch"
+        echo "The package caps of $VERSION are on [$branch](https://github.com/$GITHUB_REPOSITORY/compare/main...$branch?expand=1): open its pull request, and merge it with the release notes' entry of $VERSION." >> "$GITHUB_STEP_SUMMARY"

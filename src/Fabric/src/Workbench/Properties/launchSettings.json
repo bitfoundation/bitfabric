@@ -5,7 +5,9 @@
             "launchBrowser": true,
             "applicationUrl": "http://localhost:6198",
             "environmentVariables": {
-                "ASPNETCORE_ENVIRONMENT": "Development"
+                "ASPNETCORE_ENVIRONMENT": "Development",
+                "OTEL_EXPORTER_OTLP_ENDPOINT": "https://localhost:2103",
+                "OTEL_EXPORTER_OTLP_PROTOCOL": "grpc"
             }
         }
     }

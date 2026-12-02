@@ -120,12 +120,6 @@ public partial class ProjectIncidentsController : AppControllerBase, IProjectInc
             Culture = existing.FirstOrDefault(old => old.Id == route.Id)?.Culture ?? culture
         }), cancellationToken);
 
-        // Someone an alert reaches works on the project (bitfabric-internal/specs/monitoring.md, Members are who works on it).
-        foreach (var userId in alertSettings.Routes.Where(route => route.Channel is not ProjectAlertChannel.Webhook).Select(route => route.UserId!.Value).Distinct())
-        {
-            await projectsService.EnsureMember(project.ProjectId, project.TenantId, userId, cancellationToken);
-        }
-
         await DbContext.SaveChangesAsync(cancellationToken);
 
         return await GetAlertSettings(project.Id, cancellationToken);

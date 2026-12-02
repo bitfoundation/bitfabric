@@ -1,0 +1,63 @@
+@inherits ExtensionPart
+
+@* Each Workbench running from this repository or one of its worktrees, named by its folder, with the task its branch is for and a link to its Pages page. *@
+@if (Workbenches.Length == 0)
+{
+    <PromptLine Store="Store" Message="@T("No Workbench runs from this repository or its worktrees.", "هیچ Workbench ای از این repository یا worktree هایش اجرا نیست.")"
+                Prompt="@T("Bring up the Workbench, I want to give feedback on the UI.", "Workbench را بالا بیاور، می‌خواهم روی UI نظر بدهم.")" />
+}
+else
+{
+    var shown = Shown;
+
+    <div class="list">
+        <BitSearchBox Value="@Store.WorkbenchSearch" ValueChanged="SetSearch" Immediate DebounceTime="200" Class="x-search"
+                      Placeholder="@T("Search Workbenches and pages", "جستجوی Workbench ها و صفحه‌ها")" />
+
+        @if (shown.Count == 0)
+        {
+            <p class="quiet">@NoMatch</p>
+        }
+
+        @for (var i = 0; i < shown.Count; i++)
+        {
+            var workbench = shown[i];
+            var key = $"workbench-{workbench.Key}";
+            var isFirst = i == 0;
+
+            <BitAccordion @key="key" Expanded="@(IsSearching || Store.IsGroupOpen(key, isFirst))" ExpandedChanged="open => Store.SetGroupOpen(key, open)"
+                          ExpanderIconPlacement="BitPlacement.Start" NoBorder HeadingLevel="3" ExpanderIconName="@ExpanderIcon" ExpandedExpanderIconName="@BitIconName.ChevronDown" Title="@workbench.Folder" Description="@TaskOf(workbench)"
+                          Classes="@(new() { Root = "group", Header = "group-header", HeaderContent = "group-head-content", ExpanderIconWrapper = "group-chevron", Title = "group-title", Description = "group-description app-latin-digits", Content = "group-content", Actions = "group-actions" })">
+                <Actions>
+                    @if (workbench.IsShared)
+                    {
+                        <span class="shared" title="@T("The Workbench every chat shares, on the project's own port", "Workbench ای که همه‌ی چت‌ها با هم دارند، روی پورت خود پروژه")">@T("Shared", "مشترک")</span>
+                    }
+                </Actions>
+                <Body>
+                    <div class="facts app-latin-digits">
+                        <span class="fact" title="@T("Branch", "شاخه")"><BitIcon IconName="@BitIconName.BranchFork2" Size="BitSize.Small" /><span dir="ltr">@workbench.Branch</span></span>
+                        <span class="fact" dir="ltr">localhost:@(workbench.Port)</span>
+                    </div>
+                    <div class="actions">
+                        <BitButton Variant="BitVariant.Text" Class="x-text" Href="@($"{workbench.Url}/pages")" Target="_blank">@T("Pages", "صفحه‌ها")</BitButton>
+                        <BitButton Variant="BitVariant.Text" Class="x-text" Href="@($"{workbench.Url}/boards")" Target="_blank">@T("Boards", "تابلوها")</BitButton>
+                        <BitButton Variant="BitVariant.Text" Class="x-text" Href="@($"{workbench.Url}/progress")" Target="_blank">@T("Progress", "پیشرفت")</BitButton>
+                    </div>
+                    <ul class="links">
+                        @foreach (var page in workbench.Pages)
+                        {
+                            <li>
+                                <BitLink Class="link" Href="@($"{workbench.Url}/pages/{page.Key}")" Target="_blank" NoUnderline>
+                                    <BitIcon IconName="@BitIconName.Page" Size="BitSize.Small" Class="link-icon" />
+                                    <span class="link-text"><span class="link-label">@T(page.Title)</span></span>
+                                    <span class="@($"status {page.Status.ToString().ToLowerInvariant()}")"><span class="dot" aria-hidden="true"></span>@StatusOf(page.Status)</span>
+                                </BitLink>
+                            </li>
+                        }
+                    </ul>
+                </Body>
+            </BitAccordion>
+        }
+    </div>
+}

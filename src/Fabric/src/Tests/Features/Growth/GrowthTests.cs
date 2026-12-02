@@ -15,7 +15,7 @@ namespace Bit.Fabric.Tests.Features.Growth;
 /// only those days are read.
 /// </summary>
 [TestClass, TestCategory("IntegrationTest")]
-public class GrowthTests
+public partial class GrowthTests
 {
     public TestContext TestContext { get; set; } = default!;
 
@@ -121,7 +121,7 @@ public class GrowthTests
         Assert.DoesNotContain(count => count.Day == day && count.ProjectsMade > 0, tehran.Days);
     }
 
-    /// <summary>Only the global admin has the growth page's feature: a team's own admin doesn't.</summary>
+    /// <summary>Only the global admin has the growth page's feature, its projects included: a team's own admin doesn't.</summary>
     [TestMethod]
     public async Task TheGrowthCounts_Should_BeTheGlobalAdminsOnly()
     {
@@ -129,6 +129,7 @@ public class GrowthTests
 
         await using var anonymous = server.CreateAppClient();
         await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => anonymous.GetController<IGrowthController>().GetData(null, TestContext.CancellationToken));
+        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => anonymous.GetController<IGrowthController>().GetProjects(GrowthPeriod.Month, null, null, TestContext.CancellationToken));
 
         var email = await TestUsers.SignUp(server, TestContext.CancellationToken);
         await using var member = server.CreateAppClient();
@@ -136,6 +137,7 @@ public class GrowthTests
         await CreateTeam(member, "Someone's team");
 
         await Assert.ThrowsExactlyAsync<ForbiddenException>(() => member.GetController<IGrowthController>().GetData(null, TestContext.CancellationToken));
+        await Assert.ThrowsExactlyAsync<ForbiddenException>(() => member.GetController<IGrowthController>().GetProjects(GrowthPeriod.Month, null, null, TestContext.CancellationToken));
 
         Assert.Contains(AppFeatures.System.Growth_View, AppFeatures.GetGlobalAdminFeatures().Select(feature => feature.Value).ToArray());
         Assert.DoesNotContain(AppFeatures.System.Growth_View, AppFeatures.GetTenantAdminFeatures().Select(feature => feature.Value).ToArray());

@@ -31,6 +31,7 @@ public partial class ConsentService
     /// </summary>
     public static readonly ConsentCategory[] AskableCategories =
     [
+        ConsentCategory.Analytics,
     ];
 
     /// <summary>Nothing is granted until it is asked for and answered: consent cannot be a default.</summary>

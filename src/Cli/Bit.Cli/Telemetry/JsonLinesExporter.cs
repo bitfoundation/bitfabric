@@ -1,34 +1,63 @@
-﻿using System.Diagnostics;
-using System.Text.Json;
-using OpenTelemetry;
+﻿using System.Text.Json;
+using Bit.Belemetry;
 
 namespace Bit.Cli.Telemetry;
 
-public sealed class JsonLinesExporter(TextWriter writer) : BaseExporter<Activity>
+/// <summary>
+/// <c>BIT_CLI_TELEMETRY=log</c>: each span and each metric point a line on stderr, exactly as the fields leave for the
+/// real endpoints, sent nowhere.
+/// </summary>
+public sealed class JsonLinesExporter(TextWriter writer) : IBelemetryExporter
 {
-    public override ExportResult Export(in Batch<Activity> batch)
-    {
-        foreach (var activity in batch)
-        {
-            var item = new Dictionary<string, object?>
-            {
-                ["name"] = activity.DisplayName,
-                ["kind"] = activity.Kind.ToString(),
-                ["traceId"] = activity.TraceId.ToHexString(),
-                ["spanId"] = activity.SpanId.ToHexString(),
-                ["parentSpanId"] = activity.ParentSpanId == default ? null : activity.ParentSpanId.ToHexString(),
-                ["durationMs"] = Math.Round(activity.Duration.TotalMilliseconds),
-                ["status"] = activity.Status.ToString(),
-                ["tags"] = activity.TagObjects.ToDictionary(t => t.Key, t => t.Value?.ToString()),
-                ["events"] = activity.Events.Select(e => new { name = e.Name, tags = e.Tags.ToDictionary(t => t.Key, t => t.Value?.ToString()) }).ToArray()
-            };
+    public string Name => "log";
 
-            lock (writer)
+    public ValueTask<BelemetryExportResult> ExportAsync(BelemetryBatch batch, CancellationToken cancellationToken)
+    {
+        foreach (var span in batch.Spans)
+        {
+            Write(new Dictionary<string, object?>
             {
-                writer.WriteLine("telemetry " + JsonSerializer.Serialize(item));
+                ["name"] = span.Name,
+                ["kind"] = span.Kind.ToString(),
+                ["traceId"] = span.TraceId,
+                ["spanId"] = span.SpanId,
+                ["parentSpanId"] = span.ParentSpanId,
+                ["durationMs"] = Math.Round(span.Duration.TotalMilliseconds),
+                ["status"] = span.Status.ToString(),
+                ["samplingRatio"] = span.SamplingRatio,
+                ["tags"] = Tags(span.Attributes),
+                ["events"] = span.Events.Select(e => new Dictionary<string, object?> { ["name"] = e.Name, ["tags"] = Tags(e.Attributes) }).ToArray()
+            });
+        }
+
+        foreach (var metric in batch.Metrics)
+        {
+            foreach (var point in metric.Points.Where(p => p.HasDeltaUpdate))
+            {
+                Write(new Dictionary<string, object?>
+                {
+                    ["metric"] = metric.Name,
+                    ["unit"] = metric.Unit,
+                    ["tags"] = Tags(point.Attributes),
+                    ["value"] = metric.Type is BelemetryMetricType.Histogram
+                        ? new Dictionary<string, object> { ["count"] = point.DeltaCount, ["sum"] = point.DeltaSum }
+                        : point.IsInteger ? point.DeltaLongValue : point.DeltaValue
+                });
             }
         }
 
-        return ExportResult.Success;
+        return ValueTask.FromResult(BelemetryExportResult.Success);
+    }
+
+    private static Dictionary<string, string?> Tags(BelemetryAttributes attributes) => attributes.ToDictionary(a => a.Key, a => (string?)BelemetryAttributes.ToInvariantString(a.Value));
+
+    private void Write(Dictionary<string, object?> item)
+    {
+        var line = "telemetry " + JsonSerializer.Serialize(item);
+
+        lock (writer)
+        {
+            writer.WriteLine(line);
+        }
     }
 }

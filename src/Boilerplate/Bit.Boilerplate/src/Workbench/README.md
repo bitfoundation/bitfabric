@@ -24,6 +24,10 @@ comment, so those stay read-only there, and a small notice on every page says no
 comments, the pages and their states, what a visitor changes on a page, which stays in their browser, screenshots and
 checks.
 
+Its server and its pages send their logs, traces and metrics the way the app's do, sampled the same way
+(`.docs/15`): to the Aspire dashboard while the app runs with `aspire start`, as `Properties/launchSettings.json`
+points the `OTEL_` variables at it, and to Application Insights when a build wrote its connection string in.
+
 Screenshots are taken by a headless Chromium-based browser on the machine that runs the Workbench: Playwright's own
 Chromium when it is installed, otherwise Microsoft Edge or Google Chrome. To install Playwright's Chromium, run
 `pwsh bin/Debug/net11.0/playwright.ps1 install chromium` here after a build.
@@ -42,7 +46,7 @@ Chromium when it is installed, otherwise Microsoft Edge or Google Chrome. To ins
   a long answer in the chat, such as payment providers compared side by side or how this project ships, visual first and
   in few words, with the app's own components and theme, in light and dark and on every device. Three examples come with
   it, one of them a process told on the buildings page itself, its screens joined by arrows; ask your agent to show you something, and its board shows up under Boards, at an address you can come back to. Its
-  `boards` skill builds them.
+  `boards` skill builds them. Each board shows its version, which opens what changed in each one, in the board's language; hover a date for its time.
   A board that asks you to pick, like the payments board's providers to set up, has a Submit button at its foot, «ثبت» on a board in Persian: what
   you pick goes into a file of that board's as you go, `Boards/<board>.json` in the Workbench's folder next to the review,
   where your agent reads it, and Submit tells your agent you're done.

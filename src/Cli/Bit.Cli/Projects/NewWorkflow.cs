@@ -491,7 +491,7 @@ public sealed partial class NewWorkflow(CliServices cli)
 
     private void AskUsageTelemetry()
     {
-        var decision = TelemetryDecision.Resolve(cli.Environment, cli.Settings, BuildInfo.TelemetryConnectionString);
+        var decision = TelemetryDecision.Resolve(cli.Environment, cli.Settings, BuildInfo.CanSendTelemetry, cli.Environment.CurrentDirectory);
 
         if (decision.IsDefault is false || decision.CanSend is false || cli.Settings.UsageQuestionAsked)
             return;
