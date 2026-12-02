@@ -18,6 +18,10 @@ public partial class LicensingOptions
     [Range(1, 3650)]
     public int FreeDays { get; set; } = 365;
 
+    /// <summary>How long the trial of a project that never got a license is kept, from the day it was asked for (See ProjectTrialsRetentionJobRunner).</summary>
+    [Range(1, 120)]
+    public int TrialRetentionMonths { get; set; } = 6;
+
     /// <summary>How long bit CLI can read a license with the one-time code it waits with.</summary>
     public TimeSpan ClaimCodeLifetime { get; set; } = TimeSpan.FromMinutes(15);
 }

@@ -70,6 +70,13 @@ public sealed class CliEnvironment
         Environment.SetEnvironmentVariable("PATH", path);
     }
 
+    /// <summary>Sets a variable for the rest of the run, so the processes bit starts get it too.</summary>
+    public void SetVariable(string name, string value)
+    {
+        variables[name] = value;
+        Environment.SetEnvironmentVariable(name, value);
+    }
+
     public bool IsVariableTrue(string name)
     {
         return GetVariable(name)?.Trim().ToLowerInvariant() is "1" or "true" or "yes" or "on";

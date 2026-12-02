@@ -142,6 +142,49 @@ public class ProjectStepTests
     }
 
     [TestMethod]
+    public async Task Git_Should_CommitAsTheGitHubAccountWhenGitDoesntKnowTheUserAndGhIsSignedIn()
+    {
+        using var host = new TestHost(HostOs.Windows, new Dictionary<string, string> { ["USERNAME"] = "Jane Doe" });
+        host.Runner.Executables["git"] = "git";
+        host.Runner.Executables["gh"] = "gh";
+        host.Runner.On("git", "rev-parse", 128, "fatal: not a git repository");
+        host.Runner.On("gh", "api user --hostname github.com --jq .id,.login", 0, "583231\njane-doe\n");
+        var commits = 0;
+        host.Runner.On("git", "commit", _ => ++commits == 1
+            ? new ProcessResult { ExitCode = 128, Output = "Author identity unknown\n*** Please tell me who you are." }
+            : new ProcessResult { ExitCode = 0 });
+        var project = CreateFakeProject(host, "Contoso");
+
+        var result = await new ProjectSteps(host.Services, project).GitAsync(_ => { }, CancellationToken.None);
+
+        Assert.AreEqual(StepStatus.Succeeded, result.Status, result.Detail);
+        Assert.AreEqual("main, committed as jane-doe <583231+jane-doe@users.noreply.github.com>", result.Detail);
+        var configs = host.Runner.Calls.Where(c => c.FileName is "git" && c.Arguments.FirstOrDefault() is "config" && c.Arguments[1] is not "core.longpaths").Select(c => string.Join(' ', c.Arguments)).ToArray();
+        CollectionAssert.AreEqual(new[] { "config user.name jane-doe", "config user.email 583231+jane-doe@users.noreply.github.com" }, configs);
+    }
+
+    [TestMethod]
+    [DataRow("Jane.Doe@git.com", true)]
+    [DataRow("jane@contoso.com", false)]
+    public async Task TheGitHubRepo_Should_CommitAsTheGitHubAccountFromNowOnOnlyInPlaceOfTheUserName(string email, bool switched)
+    {
+        using var host = new TestHost();
+        var project = CreateFakeProject(host, "Contoso");
+        project.GitReady = true;
+        host.Runner.Executables["gh"] = "/usr/bin/gh";
+        host.Runner.On("git", "config --local user.email", 0, email + "\n");
+        host.Runner.On("gh", "api user", 0, "jane-doe\n");
+        host.Runner.On("gh", "api user --hostname github.com --jq .id,.login", 0, "583231\njane-doe\n");
+
+        await new ProjectSteps(host.Services, project).GitHubRepositoryAsync(_ => { }, CancellationToken.None);
+
+        var git = host.Runner.Calls.Where(c => c.FileName is "git").Select(c => string.Join(' ', c.Arguments)).ToList();
+        var configs = git.Where(c => c.StartsWith("config user.", StringComparison.Ordinal)).ToArray();
+        CollectionAssert.AreEqual(switched ? new[] { "config user.name jane-doe", "config user.email 583231+jane-doe@users.noreply.github.com" } : Array.Empty<string>(), configs);
+        Assert.IsFalse(git.Any(c => c.StartsWith("commit", StringComparison.Ordinal)), "The first commit, which the license names, is never rewritten.");
+    }
+
+    [TestMethod]
     [DataRow(HostOs.Windows, true)]
     [DataRow(HostOs.Linux, false)]
     public async Task Git_Should_TurnOnLongPathsOnWindowsInTheRepositoryAlone(HostOs os, bool turnedOn)

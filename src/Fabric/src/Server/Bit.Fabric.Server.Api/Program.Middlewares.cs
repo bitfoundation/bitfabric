@@ -5,6 +5,7 @@ using Bit.Fabric.Server.Api.Features.Identity;
 using Bit.Fabric.Server.Api.Features.Diagnostic;
 using Bit.Fabric.Server.Api.Features.Identity.OAuth;
 using Bit.Fabric.Server.Api.Features.Identity.OAuth.Services;
+using Bit.Fabric.Server.Api.Features.Licensing;
 using Bit.Fabric.Server.Api.Features.Monitoring;
 using Bit.Fabric.Server.Api.Features.PushNotification;
 using Hangfire.Storage;
@@ -143,6 +144,11 @@ public static partial class Program
                                                                             runner => runner.EnforceRetention(CancellationToken.None),
                                                                             Cron.Daily);
         scheduled.Add(PushSubscriptionsRetentionJobRunner.RecurringJobId);
+
+        recurringJobManager.AddOrUpdate<ProjectTrialsRetentionJobRunner>(ProjectTrialsRetentionJobRunner.RecurringJobId,
+                                                                        runner => runner.EnforceRetention(CancellationToken.None),
+                                                                        Cron.Daily);
+        scheduled.Add(ProjectTrialsRetentionJobRunner.RecurringJobId);
 
         recurringJobManager.AddOrUpdate<AiChatImagesRetentionJobRunner>(AiChatImagesRetentionJobRunner.RecurringJobId,
                                                                        runner => runner.EnforceRetention(CancellationToken.None),

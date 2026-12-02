@@ -272,6 +272,7 @@ public class CodespaceTests
 
         StringAssert.StartsWith(script, "cd /workspaces/shop/src/Shop || exit 1; ");
         StringAssert.Contains(script, "export PATH=$PATH:$HOME/.dotnet/tools:$HOME/.aspire/bin");
+        StringAssert.Contains(script, "export ASPIRE_CLI_TELEMETRY_OPTOUT=true", "The dev container's environment, which turns it off, doesn't reach an SSH session.");
         StringAssert.Contains(script, "GIT_TERMINAL_PROMPT=0 git pull --ff-only");
         StringAssert.EndsWith(script, "; exec bit run");
         Assert.DoesNotContain("bit setup", script, "The script looks for bit setup with a pattern that doesn't find the script itself.");

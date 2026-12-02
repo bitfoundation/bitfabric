@@ -18,6 +18,9 @@ public static partial class ShareCommand
 {
     private static readonly TimeSpan LinkWait = TimeSpan.FromMinutes(1);
 
+    /// <summary>How long a new link's name gets to resolve in DNS before it's printed anyway.</summary>
+    private static readonly TimeSpan ResolveWait = TimeSpan.FromSeconds(20);
+
     public static Command Create(Func<CliServices> services)
     {
         var addressArgument = new Argument<string>("port-or-address") { Description = "A port on this device, such as 5000 or 5000/boards, or an address on it, such as https://localhost:5001/boards. A path is kept in the link." };
@@ -60,15 +63,17 @@ public static partial class ShareCommand
 
         var steps = new StepRunner(cli);
 
-        if (File.Exists(Cloudflared.ExecutablePath(cli.Environment)) is false || File.Exists(Cloudflared.ConfigPath(cli.Environment)) is false)
+        if (Cloudflared.IsInstalled(cli.Environment) is false)
         {
             if (Cloudflared.ReleaseFile(cli.Environment) is null)
                 return cli.UsageError("share-unsupported", $"bit share has nothing to run on {cli.Environment.Os} on {cli.Environment.Architecture}.");
 
-            var got = await steps.RunAsync("share-download", $"Downloading cloudflared {Cloudflared.Version}, which makes the link", async (_, token) =>
+            var downloading = $"Downloading cloudflared {Cloudflared.Version}, which makes the link, this one time";
+
+            var got = await steps.RunAsync("share-download", downloading, async (progress, token) =>
             {
-                using var handler = new HttpClientHandler();
-                var executable = await Cloudflared.EnsureAsync(cli.Environment, handler, token);
+                using var ownHandler = cli.Http is null ? new HttpClientHandler() : null;
+                var executable = await Cloudflared.EnsureAsync(cli.Environment, cli.Http ?? ownHandler!, token, cli.Console.IsInteractive ? received => progress(received.ToString()) : DownloadLines(cli, downloading));
                 return StepResult.Succeeded($"Downloaded cloudflared {Cloudflared.Version}", Path.GetDirectoryName(executable));
             }, cancellationToken);
 
@@ -138,7 +143,7 @@ public static partial class ShareCommand
 
         try
         {
-            var ready = await steps.RunAsync("share-link", $"Getting a link to {Authority(target)}", async (_, token) =>
+            var ready = await steps.RunAsync("share-link", $"Getting a link to {Authority(target)}", async (progress, token) =>
             {
                 using var waited = CancellationTokenSource.CreateLinkedTokenSource(token);
                 var first = await Task.WhenAny(announced.Task, refused.Task, running, Task.Delay(LinkWait, waited.Token));
@@ -146,7 +151,13 @@ public static partial class ShareCommand
                 token.ThrowIfCancellationRequested();
 
                 if (first == announced.Task)
-                    return StepResult.Succeeded("Got a link", Authority(target));
+                {
+                    progress("waiting for its name to resolve");
+
+                    return await ResolvesAsync(cli, new Uri(announced.Task.Result).Host, token)
+                        ? StepResult.Succeeded("Got a link", Authority(target))
+                        : StepResult.Succeeded("Got a link", Authority(target), hint: $"Its name didn't resolve in {ResolveWait.TotalSeconds:0} seconds, so it may take a little longer to open.");
+                }
 
                 if (first == running && (await running) is { NotFound: true })
                     return StepResult.Failed("Couldn't get a link", $"{tunnel.FileName} didn't start", hint: $"Delete {Path.GetDirectoryName(tunnel.FileName)}, and bit share downloads it again.");
@@ -235,6 +246,32 @@ public static partial class ShareCommand
         return Uri.TryCreate(text, UriKind.Absolute, out var uri) && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps) && uri.Host.Length > 0 ? uri : null;
     }
 
+    /// <summary>
+    /// The download's progress as lines of their own, for output that isn't a terminal and so shows no spinner, such as an AI agent's:
+    /// what it downloads and its size first, then each quarter of it, so a slow download doesn't look like a hang.
+    /// </summary>
+    private static Action<DownloadProgress> DownloadLines(CliServices cli, string downloading)
+    {
+        var shown = -1;
+
+        return received =>
+        {
+            // Without a size from the server, every 10 MB instead
+            var step = received.Percent is { } percent ? percent / 25 : (int)(received.ReceivedMegabytes / 10);
+
+            if (shown < 0)
+            {
+                shown = step;
+                cli.Console.Dim(received.TotalMegabytes is { } total ? $"  {downloading}: {total} MB" : $"  {downloading}");
+            }
+            else if (step > shown)
+            {
+                shown = step;
+                cli.Console.Dim($"    {received}");
+            }
+        };
+    }
+
     // cloudflared's sign-in prints the address to open, for a browser it couldn't open itself, and where it saved the key
     private static void ShowLoginLine(CliServices cli, string line)
     {
@@ -263,6 +300,39 @@ public static partial class ShareCommand
         {
             return false;
         }
+    }
+
+    /// <summary>
+    /// Whether the link's name resolves, retried each second for a while: cloudflared announces a new quick tunnel's name a few seconds
+    /// before DNS has it, and whoever opens the link first would get an error page meanwhile.
+    /// </summary>
+    private static async Task<bool> ResolvesAsync(CliServices cli, string host, CancellationToken cancellationToken)
+    {
+        var waiting = System.Diagnostics.Stopwatch.StartNew();
+        TimeSpan AtMost(TimeSpan span) => ResolveWait - waiting.Elapsed is var left && left < span ? left : span;
+
+        // The pause can end past the deadline, so each attempt checks it again
+        while (AtMost(TimeSpan.FromSeconds(5)) is { Ticks: > 0 } limit)
+        {
+            using var attempt = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            attempt.CancelAfter(limit);
+
+            try
+            {
+                if (await cli.ResolvesHost(host, attempt.Token))
+                    return true;
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested is false)
+            {
+            }
+
+            if (AtMost(TimeSpan.FromSeconds(1)) is not { Ticks: > 0 } pause)
+                return false;
+
+            await Task.Delay(pause, cancellationToken);
+        }
+
+        return false;
     }
 
     private static async Task StoppedAsync(Task<ProcessResult> running)

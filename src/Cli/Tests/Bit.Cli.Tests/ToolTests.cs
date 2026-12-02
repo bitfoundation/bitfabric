@@ -1,5 +1,6 @@
 ﻿using Bit.Cli.Infrastructure;
 using Bit.Cli.Projects;
+using Bit.Cli.Telemetry;
 using Bit.Cli.Templates;
 using Bit.Cli.Tests.Infrastructure;
 using Bit.Cli.Tools;
@@ -14,6 +15,7 @@ public class ToolTests
     {
         using var host = new TestHost(HostOs.Linux);
         AllInstalled(host.Runner);
+        host.GiveCloudflared();
 
         var checks = await CheckAsync(host, new ToolNeeds { Aspire = true });
 
@@ -1454,6 +1456,339 @@ public class ToolTests
     }
 
     [TestMethod]
+    public async Task AToolBitInstalls_Should_HaveItsTelemetryTurnedOff()
+    {
+        using var host = new TestHost(HostOs.MacOS);
+        AllInstalled(host.Runner);
+        host.Runner.NotFound("gh");
+        var needs = new ToolNeeds { GitHubRepo = true };
+        var gh = (await CheckAsync(host, needs)).Single(c => c.Tool.Id == "gh");
+        host.Runner.On("brew", "install gh", _ =>
+        {
+            host.Runner.On("gh", "--version", 0, "gh version 2.83.0 (2026-11-20)").On("gh", "config", 0);
+            return new ProcessResult { ExitCode = 0 };
+        });
+
+        var steps = new StepRunner(host.Services);
+        await new ToolInstaller(host.Services, steps).InstallAsync([gh], new ToolContext(host.Environment, host.Runner, needs, PackageManagers.Detect(host.Environment, host.Runner)), CancellationToken.None);
+
+        Assert.IsTrue(host.Runner.Calls.Any(c => c.FileName == "gh" && c.Arguments.SequenceEqual(["config", "set", "telemetry", "disabled"])));
+        Assert.AreEqual("Turned off the GitHub CLI's telemetry", steps.Reports.Single(r => r.Id == "gh-telemetry").Result.Title);
+    }
+
+    [TestMethod]
+    public async Task AToolThatWasAlreadyThere_Should_KeepItsTelemetry()
+    {
+        using var host = new TestHost(HostOs.Windows);
+        AllInstalled(host.Runner);
+        var needs = new ToolNeeds { Aspire = true, AspireVersion = new Version(13, 6, 0) };
+        host.Runner.On("aspire", "--version", 0, "13.5.2+5b4c1f0");
+        var outdated = (await CheckAsync(host, needs)).Single(c => c.Tool.Id == "aspire");
+        host.Runner.On("dotnet", "tool update --global Aspire.Cli", _ =>
+        {
+            host.Runner.On("aspire", "--version", 0, "13.6.0+b33d222");
+            return new ProcessResult { ExitCode = 0 };
+        });
+
+        var steps = new StepRunner(host.Services);
+        await new ToolInstaller(host.Services, steps).InstallAsync([outdated], new ToolContext(host.Environment, host.Runner, needs, PackageManagers.Detect(host.Environment, host.Runner)), CancellationToken.None);
+
+        Assert.AreEqual(StepStatus.Succeeded, steps.Reports.Single(r => r.Id == "aspire").Result.Status);
+        Assert.IsFalse(host.Runner.Calls.Any(c => c.FileName == "setx"), "The Aspire CLI was there before bit, so its setting stays its user's.");
+        Assert.IsFalse(steps.Reports.Any(r => r.Id == "aspire-telemetry"));
+    }
+
+    [TestMethod]
+    public async Task TheAspireCliBitInstalls_Should_HaveItsTelemetryTurnedOffForTheUserOnWindows()
+    {
+        const string optOut = "ASPIRE_CLI_TELEMETRY_OPTOUT";
+        var inherited = Environment.GetEnvironmentVariable(optOut);
+
+        try
+        {
+            using var windows = new TestHost(HostOs.Windows);
+            AllInstalled(windows.Runner);
+            var needs = new ToolNeeds { Aspire = true, AspireVersion = new Version(13, 6, 5) };
+            windows.Runner.NotFound("aspire");
+            var aspire = (await CheckAsync(windows, needs)).Single(c => c.Tool.Id == "aspire");
+            windows.Runner.On("powershell", "-NoProfile", _ =>
+            {
+                windows.Runner.On("aspire", "--version", 0, "13.6.5+b33d222");
+                return new ProcessResult { ExitCode = 0 };
+            });
+
+            var steps = new StepRunner(windows.Services);
+            await new ToolInstaller(windows.Services, steps).InstallAsync([aspire], new ToolContext(windows.Environment, windows.Runner, needs, PackageManagers.Detect(windows.Environment, windows.Runner)), CancellationToken.None);
+
+            Assert.IsTrue(windows.Runner.Calls.Any(c => c.FileName == "setx" && c.Arguments.SequenceEqual([optOut, "true"])));
+            Assert.AreEqual("true", windows.Environment.GetVariable(optOut), "The aspire commands the rest of the run starts are covered too.");
+            Assert.AreEqual(StepStatus.Succeeded, steps.Reports.Single(r => r.Id == "aspire-telemetry").Result.Status);
+
+            using var linux = new TestHost(HostOs.Linux);
+            AllInstalled(linux.Runner);
+            linux.Runner.NotFound("aspire");
+            aspire = (await CheckAsync(linux, needs)).Single(c => c.Tool.Id == "aspire");
+            linux.Runner.On("sh", "-c", _ =>
+            {
+                linux.Runner.On("aspire", "--version", 0, "13.6.5+b33d222");
+                return new ProcessResult { ExitCode = 0 };
+            });
+
+            steps = new StepRunner(linux.Services);
+            await new ToolInstaller(linux.Services, steps).InstallAsync([aspire], new ToolContext(linux.Environment, linux.Runner, needs, PackageManagers.Detect(linux.Environment, linux.Runner)), CancellationToken.None);
+
+            Assert.AreEqual(StepStatus.Succeeded, steps.Reports.Single(r => r.Id == "aspire-telemetry").Result.Status);
+            CollectionAssert.Contains(File.ReadAllLines(Path.Combine(linux.Home, ".bashrc")), $"export {optOut}=true", "With no shell profile yet, bit makes the shell's first.");
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable(optOut, inherited);
+        }
+    }
+
+    [TestMethod]
+    public async Task Cloudflared_Should_BeInstalledUpFrontForBitShareButNotInCi()
+    {
+        using var host = new TestHost(HostOs.Windows);
+        AllInstalled(host.Runner);
+
+        var cloudflared = (await CheckAsync(host, new ToolNeeds { Aspire = true })).Single(c => c.Tool.Id == "cloudflared");
+        Assert.AreEqual(ToolState.Missing, cloudflared.Status.State);
+        Assert.IsTrue(cloudflared.Needed, "bit setup and bit new install it by default, as the project's AGENTS.md has agents offer a bit share link.");
+        Assert.AreEqual(Elevation.None, cloudflared.Action!.Elevation);
+        Assert.IsNotNull(cloudflared.Action.Download, "It's bit share's own download, into bit's tools folder.");
+        Assert.AreEqual(0, cloudflared.Action.Commands.Count);
+
+        host.GiveCloudflared();
+        var installed = (await CheckAsync(host, new ToolNeeds { Aspire = true })).Single(c => c.Tool.Id == "cloudflared");
+        Assert.AreEqual(ToolStatus.Installed(Cloudflared.Version), installed.Status);
+
+        using var ci = new TestHost(HostOs.Linux, variables: new Dictionary<string, string> { ["GITHUB_ACTIONS"] = "true" });
+        AllInstalled(ci.Runner);
+        Assert.IsFalse((await CheckAsync(ci, new ToolNeeds { Aspire = true })).Any(c => c.Tool.Id == "cloudflared"));
+    }
+
+    [TestMethod]
+    public async Task Cloudflared_Should_FollowTheToolsOptionsLikeTheRest()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        AllInstalled(host.Runner);
+        host.Runner.NotFound("node");
+        var needs = new ToolNeeds { Aspire = true };
+
+        var byDefault = await NewWorkflow.ChooseToolsAsync(host.Services, needs, [], requestedGiven: false, interactive: false, hardware: null, CancellationToken.None);
+        CollectionAssert.AreEquivalent(new[] { "node", "cloudflared" }, byDefault.Select(c => c.Tool.Id).ToArray());
+
+        var named = await NewWorkflow.ChooseToolsAsync(host.Services, needs, ["node"], requestedGiven: true, interactive: false, hardware: null, CancellationToken.None);
+        CollectionAssert.AreEqual(new[] { "node" }, named.Select(c => c.Tool.Id).ToArray());
+
+        var onlyIt = await NewWorkflow.ChooseToolsAsync(host.Services, needs, ["cloudflared"], requestedGiven: true, interactive: false, hardware: null, CancellationToken.None);
+        CollectionAssert.AreEqual(new[] { "cloudflared" }, onlyIt.Select(c => c.Tool.Id).ToArray());
+    }
+
+    [TestMethod]
+    public async Task ACloudflaredThatDoesntDownload_Should_BeAWarningThatLeavesNothingBehind()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        AllInstalled(host.Runner);
+        var needs = new ToolNeeds { Aspire = true };
+        var cloudflared = (await CheckAsync(host, needs)).Single(c => c.Tool.Id == "cloudflared");
+        var planted = new byte[3 * 1024 * 1024];
+        using var handler = new Download(planted);
+        host.Services.Http = handler;
+        var checkedCalls = host.Runner.Calls.Count;
+
+        var steps = new StepRunner(host.Services);
+        await new ToolInstaller(host.Services, steps).InstallAsync([cloudflared], new ToolContext(host.Environment, host.Runner, needs, PackageManagers.Detect(host.Environment, host.Runner)), CancellationToken.None);
+
+        var result = steps.Reports.Single(r => r.Id == "cloudflared").Result;
+        Assert.AreEqual(Cloudflared.ReleaseFileUrl("cloudflared-linux-amd64"), handler.RequestedUrl);
+        Assert.AreEqual(StepStatus.Warning, result.Status, "Only bit share needs it, and it downloads it again.");
+        Assert.AreEqual($"Couldn't install cloudflared {Cloudflared.Version}", result.Title);
+        StringAssert.Contains(result.Detail, "SHA-256 differs");
+        Assert.IsFalse(steps.AnyFailed);
+        Assert.IsFalse(Cloudflared.IsInstalled(host.Environment));
+        Assert.AreEqual(checkedCalls, host.Runner.Calls.Count, "bit runs nothing to install it, and it has no telemetry to turn off.");
+    }
+
+    [TestMethod]
+    public void DownloadProgress_Should_SayHowMuchOfHowManyMegabytesCameIn()
+    {
+        Assert.AreEqual("0 of 53 MB", new DownloadProgress(0, 55_470_800).ToString());
+        Assert.AreEqual("12 of 53 MB", new DownloadProgress(12 * 1024 * 1024 + 5, 55_470_800).ToString());
+        Assert.AreEqual(22, new DownloadProgress(12 * 1024 * 1024, 55_470_800).Percent);
+        Assert.AreEqual("7 MB", new DownloadProgress(7 * 1024 * 1024, null).ToString());
+        Assert.IsNull(new DownloadProgress(7 * 1024 * 1024, null).Percent);
+    }
+
+    [TestMethod]
+    public async Task TheAspireCliBitInstalls_Should_HaveItsTelemetryTurnedOffInTheShellProfileItsInstallerEdited()
+    {
+        const string optOut = "ASPIRE_CLI_TELEMETRY_OPTOUT";
+        var inherited = Environment.GetEnvironmentVariable(optOut);
+
+        try
+        {
+            foreach (var (shell, profile, line) in new[]
+            {
+                ("/bin/zsh", ".zshrc", $"export {optOut}=true"),
+                ("/usr/bin/fish", Path.Combine("fish", "config.fish"), $"set -gx {optOut} true"),
+                ("/bin/bash", ".bashrc", $"export {optOut}=true")
+            })
+            {
+                using var host = new TestHost(HostOs.MacOS, variables: new Dictionary<string, string> { ["SHELL"] = shell });
+                AllInstalled(host.Runner);
+                host.Runner.NotFound("aspire");
+                var needs = new ToolNeeds { Aspire = true, AspireVersion = new Version(13, 6, 5) };
+                // fish reads its profile from XDG_CONFIG_HOME, the rest from the home folder
+                var path = Path.Combine(shell.EndsWith("fish", StringComparison.Ordinal) ? host.Environment.GetVariable("XDG_CONFIG_HOME")! : host.Home, profile);
+
+                // What install.sh does: it adds its PATH line to the shell's first profile that exists, and creates one when there's none
+                host.Runner.On("sh", "-c", _ =>
+                {
+                    Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+                    File.AppendAllText(path, "\n# Added by get-aspire-cli.sh\nexport PATH=\"$HOME/.aspire/bin:$PATH\"\n");
+                    host.Runner.On("aspire", "--version", 0, "13.6.5+b33d222");
+                    return new ProcessResult { ExitCode = 0 };
+                });
+
+                for (var run = 0; run < 2; run++)
+                {
+                    host.Environment.SetVariable(optOut, "");
+                    host.Runner.NotFound("aspire");
+                    var aspire = (await CheckAsync(host, needs)).Single(c => c.Tool.Id == "aspire");
+                    var steps = new StepRunner(host.Services);
+                    await new ToolInstaller(host.Services, steps).InstallAsync([aspire], new ToolContext(host.Environment, host.Runner, needs, PackageManagers.Detect(host.Environment, host.Runner)), CancellationToken.None);
+
+                    Assert.AreEqual(StepStatus.Succeeded, steps.Reports.Single(r => r.Id == "aspire-telemetry").Result.Status, shell);
+                    Assert.AreEqual("true", host.Environment.GetVariable(optOut), "The aspire commands the rest of the run starts are covered too.");
+                }
+
+                Assert.AreEqual(1, File.ReadAllLines(path).Count(l => l == line), $"{shell}: the line is added once, however often bit installs it.");
+                Assert.IsTrue(File.ReadAllText(path).Contains("# Added by get-aspire-cli.sh", StringComparison.Ordinal), "The installer's own lines stay.");
+            }
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable(optOut, inherited);
+        }
+    }
+
+    [TestMethod]
+    public async Task TheSdkBitInstalls_Should_HaveItsTelemetryTurnedOffWithoutTurningOffBits()
+    {
+        const string optOut = "DOTNET_CLI_TELEMETRY_OPTOUT";
+        var inherited = Environment.GetEnvironmentVariable(optOut);
+
+        try
+        {
+            using var host = new TestHost(HostOs.Linux, variables: new Dictionary<string, string> { ["SHELL"] = "/bin/bash" });
+            AllInstalled(host.Runner);
+            host.Runner.On("dotnet", "--version", 145);
+            host.Runner.Executables["dotnet"] = Path.Combine(DotnetRoot(Path.Combine(host.Home, ".dotnet")), "dotnet");
+            var needs = new ToolNeeds { Sdk = new SdkRequirement("10.0.100") };
+            var sdk = (await CheckAsync(host, needs)).Single(c => c.Tool.Id == "dotnet-sdk");
+            host.Runner.On("sh", "-c", _ =>
+            {
+                host.Runner.On("dotnet", "--version", 0, "10.0.100");
+                return new ProcessResult { ExitCode = 0 };
+            });
+
+            var steps = new StepRunner(host.Services);
+            await new ToolInstaller(host.Services, steps).InstallAsync([sdk], new ToolContext(host.Environment, host.Runner, needs, PackageManagers.Detect(host.Environment, host.Runner)), CancellationToken.None);
+
+            Assert.AreEqual("Turned off the .NET SDK's telemetry", steps.Reports.Single(r => r.Id == "dotnet-sdk-telemetry").Result.Title);
+            CollectionAssert.Contains(File.ReadAllLines(Path.Combine(host.Home, ".bashrc")), $"export {optOut}=1", "Microsoft's install script edits no profile, so bit makes one.");
+            Assert.AreEqual("1", host.Environment.GetVariable(optOut), "The dotnet commands the rest of the run starts are covered too.");
+            Assert.IsTrue(CliSettings.Load(host.Environment).DotnetTelemetryOptOutByBit);
+            Assert.AreEqual(TelemetryLevel.Errors, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true).Level, "bit set the variable for the SDK, not for itself.");
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable(optOut, inherited);
+        }
+    }
+
+    [TestMethod]
+    public async Task TheSdkOfAUserWhoTurnedItsTelemetryOff_Should_KeepBitsOffToo()
+    {
+        using var host = new TestHost(HostOs.Linux, variables: new Dictionary<string, string> { ["SHELL"] = "/bin/bash", ["DOTNET_CLI_TELEMETRY_OPTOUT"] = "1" });
+        AllInstalled(host.Runner);
+        host.Runner.On("dotnet", "--version", 145);
+        host.Runner.Executables["dotnet"] = Path.Combine(DotnetRoot(Path.Combine(host.Home, ".dotnet")), "dotnet");
+        var needs = new ToolNeeds { Sdk = new SdkRequirement("10.0.100") };
+        var sdk = (await CheckAsync(host, needs)).Single(c => c.Tool.Id == "dotnet-sdk");
+        host.Runner.On("sh", "-c", _ =>
+        {
+            host.Runner.On("dotnet", "--version", 0, "10.0.100");
+            return new ProcessResult { ExitCode = 0 };
+        });
+
+        var steps = new StepRunner(host.Services);
+        await new ToolInstaller(host.Services, steps).InstallAsync([sdk], new ToolContext(host.Environment, host.Runner, needs, PackageManagers.Detect(host.Environment, host.Runner)), CancellationToken.None);
+
+        Assert.IsFalse(File.Exists(Path.Combine(host.Home, ".bashrc")));
+        Assert.IsFalse(host.Services.Settings.DotnetTelemetryOptOutByBit);
+        Assert.AreEqual(TelemetryLevel.Off, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true).Level, "The user set it, so it turns bit's off too.");
+    }
+
+    [TestMethod]
+    public async Task Homebrew_Should_StopItsAnalyticsBeforeInstallingAnythingElse()
+    {
+        using var host = new TestHost(HostOs.MacOS);
+        host.Runner.NotFound("node");
+        host.Runner.On("git", "--version", 0, "git version 2.47.1");
+        host.Runner.On("bash", "-c", _ =>
+        {
+            host.Runner.Executables["brew"] = "/opt/homebrew/bin/brew";
+            return new ProcessResult { ExitCode = 0 };
+        });
+
+        var context = new ToolContext(host.Environment, host.Runner, new ToolNeeds(), new PackageManagers { HasSudo = true });
+        var checks = await ToolCatalog.CheckAsync(context, CancellationToken.None);
+        var steps = new StepRunner(host.Services);
+
+        await new ToolInstaller(host.Services, steps).InstallAsync([checks.Single(c => c.Tool.Id == "homebrew"), checks.Single(c => c.Tool.Id == "node")], context, CancellationToken.None);
+
+        var calls = host.Runner.Calls.Select(c => string.Join(' ', [c.FileName, .. c.Arguments])).ToList();
+        var analyticsOff = calls.IndexOf("/opt/homebrew/bin/brew analytics off");
+
+        Assert.AreNotEqual(-1, analyticsOff, string.Join(" | ", calls));
+        Assert.IsLessThan(calls.IndexOf("/opt/homebrew/bin/brew install node"), analyticsOff);
+        Assert.AreEqual("Turned off Homebrew's analytics", steps.Reports.Single(r => r.Id == "homebrew-telemetry").Result.Title);
+    }
+
+    [TestMethod]
+    public async Task VsCodeBitInstalls_Should_StartWithItsTelemetryOff()
+    {
+        using var host = new TestHost(HostOs.Windows);
+        AllInstalled(host.Runner);
+        host.Runner.Executables.Remove("code");
+        host.Runner.Executables["winget"] = @"C:\winget.exe";
+        var vscode = (await CheckAsync(host, new ToolNeeds())).Single(c => c.Tool.Id == "vscode");
+        host.Runner.On("winget", "install --id Microsoft.VisualStudioCode", _ =>
+        {
+            host.Runner.Executables["code"] = typeof(ToolTests).Assembly.Location;
+            return new ProcessResult { ExitCode = 0 };
+        });
+        var settings = Path.Combine(host.Root, "AppData", "Code", "User", "settings.json");
+
+        var steps = new StepRunner(host.Services);
+        await new ToolInstaller(host.Services, steps).InstallAsync([vscode], new ToolContext(host.Environment, host.Runner, new ToolNeeds(), PackageManagers.Detect(host.Environment, host.Runner)), CancellationToken.None);
+
+        Assert.AreEqual("off", System.Text.Json.JsonDocument.Parse(File.ReadAllText(settings)).RootElement.GetProperty("telemetry.telemetryLevel").GetString());
+
+        const string earlier = "{ \"editor.fontSize\": 15 }";
+        File.WriteAllText(settings, earlier);
+        host.Runner.Executables.Remove("code");
+        steps = new StepRunner(host.Services);
+        await new ToolInstaller(host.Services, steps).InstallAsync([vscode], new ToolContext(host.Environment, host.Runner, new ToolNeeds(), PackageManagers.Detect(host.Environment, host.Runner)), CancellationToken.None);
+
+        Assert.AreEqual(earlier, File.ReadAllText(settings), "The settings a VS Code installed before left behind stay as its user made them.");
+        Assert.AreEqual(StepStatus.Skipped, steps.Reports.Single(r => r.Id == "vscode-telemetry").Result.Status);
+    }
+
+    [TestMethod]
     public void DescribeTool_Should_SayWhyAndHow()
     {
         var check = new ToolCheck(ToolCatalog.Find("node")!, new ToolStatus(ToolState.Outdated, "18.0.0", "20 or later is needed"), true, "the build runs npm",
@@ -1536,6 +1871,17 @@ public class ToolTests
 
     private static string NuGetSources(string name, string state, string url = "https://api.nuget.org/v3/index.json")
         => $"Registered Sources:\n  1.  {name} [{state}]\n      {url}\n  2.  Microsoft Visual Studio Offline Packages [Enabled]\n      C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\\n";
+
+    private sealed class Download(byte[] content) : HttpMessageHandler
+    {
+        public string? RequestedUrl { get; private set; }
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            RequestedUrl = request.RequestUri?.ToString();
+            return Task.FromResult(new HttpResponseMessage(System.Net.HttpStatusCode.OK) { Content = new ByteArrayContent(content) });
+        }
+    }
 
     private static void AllInstalled(FakeProcessRunner runner)
     {

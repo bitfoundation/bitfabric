@@ -38,7 +38,12 @@
     },
     "containerEnv": {
         "DEVCONTAINER": "true",
-        "SSL_CERT_DIR": "/root/.aspnet/dev-certs/trust:/usr/lib/ssl/certs"
+        "SSL_CERT_DIR": "/root/.aspnet/dev-certs/trust:/usr/lib/ssl/certs",
+        "POWERSHELL_TELEMETRY_OPTOUT": "1",
+        "ASPIRE_CLI_TELEMETRY_OPTOUT": "true",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DISABLE_TELEMETRY": "1",
+        "DISABLE_ERROR_REPORTING": "1"
     },
     "remoteEnv": {
         "ASPNETCORE_ENVIRONMENT": "Development",

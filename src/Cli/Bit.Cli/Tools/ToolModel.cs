@@ -127,6 +127,12 @@ public sealed record ToolAction
 
     public required IReadOnlyList<ProcessSpec> Commands { get; init; }
 
+    /// <summary>
+    /// Installs a tool bit downloads itself into its tools folder, such as cloudflared, in place of <see cref="Commands"/>: it's given
+    /// what sends the requests and a callback for the download's progress.
+    /// </summary>
+    public Func<HttpMessageHandler, Action<string>, CancellationToken, Task>? Download { get; init; }
+
     public IReadOnlyList<ProcessSpec> Fallback { get; init; } = [];
 
     public Elevation Elevation { get; init; }
@@ -163,6 +169,9 @@ public sealed class ToolContext(CliEnvironment environment, IProcessRunner runne
 
     public PackageManagers PackageManagers { get; } = packageManagers;
 
+    /// <summary>The user's bit settings, where a tool notes what it changed; none where nothing should be noted.</summary>
+    public CliSettings? Settings { get; init; }
+
     public async Task<ProcessResult> RunAsync(string fileName, IReadOnlyList<string> arguments, CancellationToken cancellationToken, TimeSpan? timeout = null, IReadOnlyDictionary<string, string?>? environment = null)
     {
         return await Runner.RunAsync(new ProcessSpec
@@ -196,6 +205,15 @@ public abstract class Tool
     public virtual string? ManualInstructions(ToolContext context) => null;
 
     public virtual string? ManualInstructions(ToolContext context, ToolStatus status) => ManualInstructions(context);
+
+    /// <summary>The tool's own telemetry, such as "the GitHub CLI's telemetry"; null when it sends none that bit turns off.</summary>
+    public virtual string? Telemetry => null;
+
+    /// <summary>
+    /// Turns <see cref="Telemetry"/> off in the copy bit has just installed, and returns null, or why it was left as it was. bit never
+    /// calls it for a tool that was on the machine before, whose setting stays its user's.
+    /// </summary>
+    public virtual Task<string?> TurnOffTelemetryAsync(ToolContext context, CancellationToken cancellationToken) => Task.FromResult<string?>(null);
 }
 
 public sealed record ToolCheck(Tool Tool, ToolStatus Status, bool Needed, string Why, ToolAction? Action, string? Manual)

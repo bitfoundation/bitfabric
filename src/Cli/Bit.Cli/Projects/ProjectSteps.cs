@@ -134,11 +134,15 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         await Git(["add", "-A"], cancellationToken);
         var commit = await Git(["commit", "-q", "-m", $"Create {project.Name} with bit new"], cancellationToken);
         string? identity = null;
+        var fromGitHub = false;
 
         if (commit.Succeeded is false && (commit.Output.Contains("user.email", StringComparison.Ordinal) || commit.Output.Contains("Please tell me who you are", StringComparison.Ordinal)))
         {
-            var name = cli.Environment.GetVariable("USERNAME") ?? cli.Environment.GetVariable("USER") ?? Path.GetFileName(cli.Environment.HomeDirectory.TrimEnd('/', '\\'));
-            var email = $"{(GitEmailRegex().Replace(name, ".").Trim('.') is { Length: > 0 } local ? local : "user")}@git.com";
+            // The GitHub account gh is signed in to, with its private no-reply address, which the push makes public anyway; else the user name
+            var github = await GitHubIdentityAsync(cancellationToken);
+            fromGitHub = github is not null;
+            var name = github?.Name ?? cli.Environment.GetVariable("USERNAME") ?? cli.Environment.GetVariable("USER") ?? Path.GetFileName(cli.Environment.HomeDirectory.TrimEnd('/', '\\'));
+            var email = github?.Email ?? $"{(GitEmailRegex().Replace(name, ".").Trim('.') is { Length: > 0 } local ? local : "user")}@git.com";
             await Git(["config", "user.name", name], cancellationToken);
             await Git(["config", "user.email", email], cancellationToken);
             commit = await Git(["commit", "-q", "-m", $"Create {project.Name} with bit new"], cancellationToken);
@@ -150,9 +154,45 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
 
         project.GitReady = true;
 
-        return identity is null
-            ? StepResult.Succeeded("Initialized git", "main")
-            : StepResult.Succeeded("Initialized git", $"main, committed as {identity}", "git didn't know your name, so this repository uses your user name; change it with git config user.name and user.email");
+        return identity switch
+        {
+            null => StepResult.Succeeded("Initialized git", "main"),
+            _ when fromGitHub => StepResult.Succeeded("Initialized git", $"main, committed as {identity}", "git didn't know your name, so this repository uses your GitHub account's, with GitHub's private no-reply address"),
+            _ => StepResult.Succeeded("Initialized git", $"main, committed as {identity}", "git didn't know your name, so this repository uses your user name; change it with git config user.name and user.email")
+        };
+    }
+
+    /// <summary>
+    /// The login of the github.com account gh is signed in to, and its private no-reply address (See
+    /// https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-email-preferences/setting-your-commit-email-address);
+    /// null when gh isn't signed in.
+    /// </summary>
+    private async Task<(string Name, string Email)?> GitHubIdentityAsync(CancellationToken cancellationToken)
+    {
+        if (await IsSignedInToGitHubAsync(cancellationToken) is false)
+            return null;
+
+        var user = await Gh(["api", "user", "--hostname", "github.com", "--jq", ".id,.login"], cancellationToken);
+
+        return user.Succeeded && user.Output.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries) is [var id, var login] && long.TryParse(id, out _)
+            ? (login, $"{id}+{login}@users.noreply.github.com")
+            : null;
+    }
+
+    /// <summary>
+    /// The repository's commits from now on as the GitHub account just signed in to, when bit new gave it the user name before gh was
+    /// signed in. The first commit keeps its author: the project's license names that commit.
+    /// </summary>
+    private async Task UseGitHubIdentityAsync(CancellationToken cancellationToken)
+    {
+        var email = await Git(["config", "--local", "user.email"], cancellationToken);
+
+        if (email.Succeeded is false || email.Output.Trim().EndsWith("@git.com", StringComparison.OrdinalIgnoreCase) is false
+            || await GitHubIdentityAsync(cancellationToken) is not { } github)
+            return;
+
+        await Git(["config", "user.name", github.Name], cancellationToken);
+        await Git(["config", "user.email", github.Email], cancellationToken);
     }
 
     public async Task<StepResult> SdkAsync(Action<string> progress, CancellationToken cancellationToken)
@@ -1203,6 +1243,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         if (create.Succeeded is false)
             return StepResult.FromProcess(create, "", title, followUp);
 
+        await UseGitHubIdentityAsync(cancellationToken);
         var lockedDown = await LockDownRepositoryAsync(cancellationToken);
         var lockDown = lockedDown ? "" : " && bit pipeline";
         await Gh(["auth", "setup-git"], cancellationToken);

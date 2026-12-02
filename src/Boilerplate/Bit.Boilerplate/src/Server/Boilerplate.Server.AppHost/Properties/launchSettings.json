@@ -12,7 +12,8 @@
                 "ASPIRE_DASHBOARD_OTLP_ENDPOINT_URL": "https://localhost:2031",
                 "ASPIRE_DASHBOARD_OTLP_HTTP_ENDPOINT_URL": "https://localhost:2033",
                 "ASPIRE_RESOURCE_SERVICE_ENDPOINT_URL": "https://localhost:2032",
-                "DOTNET_DASHBOARD_UNSECURED_ALLOW_ANONYMOUS": "true"
+                "DOTNET_DASHBOARD_UNSECURED_ALLOW_ANONYMOUS": "true",
+                "ASPIRE_DASHBOARD_TELEMETRY_OPTOUT": "true"
             }
         }
     }

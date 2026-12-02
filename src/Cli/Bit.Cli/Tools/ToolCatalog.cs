@@ -24,7 +24,8 @@ public static partial class ToolCatalog
         new DeveloperModeTool(),
         new PythonTool(),
         new XcodeTool(),
-        new VsCodeTool()
+        new VsCodeTool(),
+        new CloudflaredTool()
     ];
 
     public static Tool? Find(string id) => All.FirstOrDefault(t => string.Equals(t.Id, id, StringComparison.OrdinalIgnoreCase));
@@ -232,6 +233,31 @@ public static partial class ToolCatalog
 
         public override string? ManualInstructions(ToolContext context) => $"https://dotnet.microsoft.com/download/dotnet/{context.Needs.Sdk?.Channel}";
 
+        private const string TelemetryOptOut = "DOTNET_CLI_TELEMETRY_OPTOUT";
+
+        public override string? Telemetry => "the .NET SDK's telemetry";
+
+        /// <summary>
+        /// Its only switch is an environment variable (https://learn.microsoft.com/dotnet/core/tools/telemetry), which covers the user's
+        /// other SDKs too. bit notes that it set it, so the variable doesn't turn bit's own telemetry off as well (TelemetryDecision); one
+        /// the user set already stays theirs.
+        /// </summary>
+        public override async Task<string?> TurnOffTelemetryAsync(ToolContext context, CancellationToken cancellationToken)
+        {
+            if (context.Environment.IsVariableTrue(TelemetryOptOut))
+                return null;
+
+            await TurnOffWithVariableAsync(context, TelemetryOptOut, "1", Telemetry!, cancellationToken);
+
+            if (context.Settings is { } settings)
+            {
+                settings.DotnetTelemetryOptOutByBit = true;
+                settings.Save();
+            }
+
+            return null;
+        }
+
         private static string WindowsScript(ToolContext context, SdkRequirement sdk, string? root)
         {
             static string Quote(string value) => $"'{value.Replace("'", "''", StringComparison.Ordinal)}'";
@@ -377,6 +403,21 @@ public static partial class ToolCatalog
         };
 
         public override string? ManualInstructions(ToolContext context) => "https://cli.github.com";
+
+        public override string? Telemetry => "the GitHub CLI's telemetry";
+
+        // https://cli.github.com/manual/gh_config
+        public override Task<string?> TurnOffTelemetryAsync(ToolContext context, CancellationToken cancellationToken)
+            => TurnOffWithAsync(context, "gh", ["config", "set", "telemetry", "disabled"], cancellationToken);
+    }
+
+    private static async Task<string?> TurnOffWithAsync(ToolContext context, string fileName, string[] arguments, CancellationToken cancellationToken)
+    {
+        var result = await context.RunAsync(fileName, arguments, cancellationToken, TimeSpan.FromMinutes(1));
+
+        return result.Succeeded
+            ? null
+            : throw new InvalidOperationException($"{Path.GetFileNameWithoutExtension(fileName)} {string.Join(' ', arguments)}: {result.OutputLines.LastOrDefault(l => l.Trim().Length > 0) ?? $"exit code {result.ExitCode}"}");
     }
 
     private sealed class NodeTool : Tool
@@ -550,6 +591,12 @@ public static partial class ToolCatalog
         };
 
         public override string? ManualInstructions(ToolContext context) => "https://brew.sh";
+
+        public override string? Telemetry => "Homebrew's analytics";
+
+        // https://docs.brew.sh/Analytics: its installer sends none, so turning them off before the tools that come with it is in time
+        public override Task<string?> TurnOffTelemetryAsync(ToolContext context, CancellationToken cancellationToken)
+            => TurnOffWithAsync(context, context.PackageManagers.Brew ?? "brew", ["analytics", "off"], cancellationToken);
     }
 
     private static async Task<bool> WindowsFeatureEnabledAsync(ToolContext context, string feature, CancellationToken cancellationToken)
@@ -985,6 +1032,69 @@ public static partial class ToolCatalog
         }
 
         private static Version Normalize(Version version) => new(version.Major, version.Minor, Math.Max(version.Build, 0));
+
+        private const string TelemetryOptOut = "ASPIRE_CLI_TELEMETRY_OPTOUT";
+
+        public override string? Telemetry => "the Aspire CLI's telemetry";
+
+        /// <summary>
+        /// Its only switch is an environment variable (https://aspire.dev/reference/cli/microsoft-collected-cli-telemetry/), which goes in the
+        /// shell profile Aspire's installer has just added its PATH line to on macOS and Linux.
+        /// </summary>
+        public override Task<string?> TurnOffTelemetryAsync(ToolContext context, CancellationToken cancellationToken)
+            => TurnOffWithVariableAsync(context, TelemetryOptOut, "true", "the Aspire CLI's telemetry", cancellationToken);
+    }
+
+    /// <summary>
+    /// Turns a tool's telemetry off with the environment variable that is its only switch: among the user's variables on Windows, and on
+    /// macOS and Linux in the shell's profile (<see cref="ShellProfile"/>, or the shell's first when there's none yet), once, however
+    /// often bit installs the tool. The rest of the run gets it too.
+    /// </summary>
+    private static async Task<string?> TurnOffWithVariableAsync(ToolContext context, string variable, string value, string telemetry, CancellationToken cancellationToken)
+    {
+        if (context.Environment.IsVariableTrue(variable))
+            return null;
+
+        if (context.Environment.IsWindows)
+        {
+            await TurnOffWithAsync(context, "setx", [variable, value], cancellationToken);
+        }
+        else
+        {
+            var profile = ShellProfile(context.Environment) ?? ShellProfiles(context.Environment)[0];
+            var line = profile.EndsWith(".fish", StringComparison.Ordinal) ? $"set -gx {variable} {value}" : $"export {variable}={value}";
+            var text = File.Exists(profile) ? await File.ReadAllTextAsync(profile, cancellationToken) : "";
+
+            if (text.Split('\n').Any(l => l.Trim() == line) is false)
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(profile)!);
+                var separator = text.Length == 0 || text.EndsWith('\n') ? "" : "\n";
+                await File.AppendAllTextAsync(profile, $"{separator}\n# Added by bit: turns off {telemetry}\n{line}\n", cancellationToken);
+            }
+        }
+
+        context.Environment.SetVariable(variable, value);
+        return null;
+    }
+
+    /// <summary>
+    /// The profile an installer like Aspire's install.sh adds its PATH line to: the first of its shell's profiles that exists. A system-wide
+    /// one, like /etc/profile, isn't the user's to edit.
+    /// </summary>
+    internal static string? ShellProfile(CliEnvironment environment) => ShellProfiles(environment).FirstOrDefault(File.Exists);
+
+    private static string[] ShellProfiles(CliEnvironment environment)
+    {
+        var home = environment.HomeDirectory;
+        var config = environment.GetVariable("XDG_CONFIG_HOME") is { Length: > 0 } xdg ? xdg : Path.Combine(home, ".config");
+
+        return Path.GetFileName(environment.GetVariable("SHELL") ?? "bash") switch
+        {
+            "zsh" => [Path.Combine(home, ".zshrc"), Path.Combine(home, ".zshenv"), Path.Combine(config, "zsh", ".zshrc"), Path.Combine(config, "zsh", ".zshenv")],
+            "fish" => [Path.Combine(config, "fish", "config.fish")],
+            "sh" or "dash" or "ash" => [Path.Combine(home, ".profile")],
+            _ => [Path.Combine(home, ".bashrc"), Path.Combine(home, ".bash_profile"), Path.Combine(home, ".profile"), Path.Combine(config, "bash", ".bashrc"), Path.Combine(config, "bash", ".bash_profile")]
+        };
     }
 
     private sealed class DevCertificateTool : Tool
@@ -1190,5 +1300,62 @@ public static partial class ToolCatalog
         };
 
         public override string? ManualInstructions(ToolContext context) => "https://code.visualstudio.com/download";
+
+        public override string? Telemetry => "VS Code's telemetry";
+
+        /// <summary>
+        /// https://code.visualstudio.com/docs/configure/telemetry. A settings.json that was already there, from a VS Code removed
+        /// before, keeps what its user chose.
+        /// </summary>
+        public override async Task<string?> TurnOffTelemetryAsync(ToolContext context, CancellationToken cancellationToken)
+        {
+            var settings = UserSettingsPath(context.Environment);
+
+            if (File.Exists(settings))
+                return $"{settings} was already there";
+
+            Directory.CreateDirectory(Path.GetDirectoryName(settings)!);
+            await File.WriteAllTextAsync(settings, "{\n    \"telemetry.telemetryLevel\": \"off\"\n}\n", cancellationToken);
+            return null;
+        }
+
+        private static string UserSettingsPath(CliEnvironment environment) => Path.Combine(environment.Os switch
+        {
+            HostOs.Windows => environment.GetVariable("APPDATA") ?? Path.Combine(environment.HomeDirectory, "AppData", "Roaming"),
+            HostOs.MacOS => Path.Combine(environment.HomeDirectory, "Library", "Application Support"),
+            _ => environment.GetVariable("XDG_CONFIG_HOME") ?? Path.Combine(environment.HomeDirectory, ".config")
+        }, "Code", "User", "settings.json");
+    }
+
+    /// <summary>
+    /// bit's own cloudflared, which bit share runs, installed up front so the first bit share gives its link in seconds, as the
+    /// project's AGENTS.md has an agent offer one whenever it hands over a local address. It runs with automatic updates off.
+    /// </summary>
+    private sealed class CloudflaredTool : Tool
+    {
+        public override string Id => "cloudflared";
+
+        public override string Name => "cloudflared";
+
+        public override bool AppliesTo(ToolContext context) => Cloudflared.ReleaseFile(context.Environment) is not null;
+
+        public override bool AppliesInCi(ToolContext context) => false;
+
+        public override string Why(ToolContext context) => "bit share runs it to give a local address a link that opens on a phone or another computer";
+
+        public override bool IsNeeded(ToolContext context) => true;
+
+        public override Task<ToolStatus> DetectAsync(ToolContext context, CancellationToken cancellationToken)
+        {
+            return Task.FromResult(Cloudflared.IsInstalled(context.Environment) ? ToolStatus.Installed(Cloudflared.Version) : ToolStatus.Missing());
+        }
+
+        public override ToolAction? PlanInstall(ToolContext context, ToolStatus status) => new()
+        {
+            ToolId = Id,
+            Title = $"Install cloudflared {Cloudflared.Version}",
+            Commands = [],
+            Download = (handler, progress, cancellationToken) => Cloudflared.EnsureAsync(context.Environment, handler, cancellationToken, received => progress(received.ToString()))
+        };
     }
 }
