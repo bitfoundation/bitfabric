@@ -279,9 +279,10 @@ public class LicenseTests
 
         await using var scope = server.ApiApp.Services.CreateAsyncScope();
         var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-        var teamsProject = await dbContext.Projects.IgnoreQueryFilters().Include(row => row.Members).SingleAsync(row => row.TenantId == team && row.BitProjectId == project, TestContext.CancellationToken);
+        var teamsProject = await dbContext.Projects.IgnoreQueryFilters().SingleAsync(row => row.TenantId == team && row.BitProjectId == project, TestContext.CancellationToken);
         Assert.AreEqual(issued.ProjectId, teamsProject.Id);
-        Assert.AreEqual(await UserIdOf(server, email), teamsProject.Members.Single().UserId, "Whoever got it works on the project.");
+        var issuedRow = await dbContext.IssuedLicenses.IgnoreQueryFilters().SingleAsync(row => row.ProjectId == teamsProject.Id, TestContext.CancellationToken);
+        Assert.AreEqual(await UserIdOf(server, email), issuedRow.IssuedByUserId, "The license names whoever got it.");
 
         var listed = (await licenses.GetLicenses(TestContext.CancellationToken)).Single();
         Assert.AreEqual("Contoso Labs", listed.TeamTitle);
@@ -409,8 +410,12 @@ public class LicenseTests
         Assert.AreEqual(first.ProjectId, again.ProjectId, "One project of the team per id.");
 
         await using var scope = server.ApiApp.Services.CreateAsyncScope();
-        var row = await scope.ServiceProvider.GetRequiredService<AppDbContext>().Projects.IgnoreQueryFilters().SingleAsync(row => row.Id == first.ProjectId, TestContext.CancellationToken);
-        Assert.AreEqual(newCommit, row.FirstCommit);
+        var commits = await scope.ServiceProvider.GetRequiredService<AppDbContext>().IssuedLicenses.IgnoreQueryFilters()
+            .Where(row => row.ProjectId == first.ProjectId)
+            .Select(row => row.FirstCommit)
+            .ToListAsync(TestContext.CancellationToken);
+        Assert.HasCount(2, commits);
+        Assert.Contains(newCommit, commits, "Each license keeps the first commit it names.");
     }
 
     /// <summary>
@@ -516,7 +521,7 @@ public class LicenseTests
 
         if (licenseEnded is { } ended)
         {
-            var project = new Project { Id = Guid.NewGuid(), TenantId = team, Name = "Contoso", BitProjectId = bitId, FirstCommit = commit, CreatedOn = ended.AddDays(-365) };
+            var project = new Project { Id = Guid.NewGuid(), TenantId = team, Name = "Contoso", BitProjectId = bitId, CreatedOn = ended.AddDays(-365) };
             project.Licenses.Add(new() { Id = Guid.NewGuid(), TenantId = team, Plan = "free", FirstCommit = commit, IssuedOn = ended.AddDays(-365), ExpiresOn = ended, Document = "bfl1.test.test" });
             await dbContext.Projects.AddAsync(project, TestContext.CancellationToken);
         }

@@ -1,0 +1,176 @@
+@import 'extension-look';
+
+@include quiet-buttons;
+
+.prompts {
+    gap: 0.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.intro {
+    gap: 0.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.lead,
+.none {
+    margin: 0;
+    line-height: 1.5;
+    font-size: $x-fs-body;
+    color: $x-muted;
+}
+
+.none {
+    padding: 0.75rem 0.5rem;
+    text-align: center;
+    border-radius: $x-radius;
+    background-color: $x-hover;
+}
+
+// The filters: plain words, the chosen one on a soft tint of bit's blue.
+.groups {
+    gap: 0.125rem;
+    display: flex;
+    flex-wrap: wrap;
+    margin-inline-start: -0.375rem;
+}
+
+::deep .group {
+    --bit-Button-min-width: 0;
+    --bit-Button-min-height: 1.5rem;
+    --bit-Button-padding: 0.125rem 0.5rem;
+    --bit-Button-font-size: #{$x-fs-body};
+    --bit-Button-text-transform: none;
+    --bit-Button-letter-spacing: normal;
+    --bit-Button-radius: #{$x-radius};
+    --bit-Button-text-color: #{$x-muted};
+    --bit-Button-text-hover-color: #{$bit-color-foreground-primary};
+    --bit-Button-text-hover-background: #{$x-hover};
+    --bit-Button-text-active-color: #{$bit-color-foreground-primary};
+    --bit-Button-text-active-background: #{$x-press};
+}
+
+::deep .group.selected {
+    --bit-Button-text-color: #{$x-accent-text};
+    --bit-Button-text-hover-color: #{$x-accent-text};
+    --bit-Button-text-background: #{$x-accent-soft};
+    --bit-Button-text-hover-background: #{$x-accent-soft};
+    --bit-Button-font-weight: #{$bit-typography-fw-semibold};
+}
+
+.list {
+    gap: 0.125rem;
+    margin: 0 (-0.5rem);
+    padding: 0;
+    display: flex;
+    list-style: none;
+    flex-direction: column;
+}
+
+// A prompt on the sidebar: a flat row, its words first.
+.prompt {
+    @include hover-row;
+    gap: 0.25rem;
+    display: flex;
+    padding: 0.375rem 0.5rem 0.5rem;
+    flex-direction: column;
+}
+
+.prompt-head {
+    gap: 0.375rem;
+    display: flex;
+    min-height: 1.5rem;
+    align-items: center;
+}
+
+::deep .prompt-icon {
+    --bit-Icon-color: #{$x-muted};
+    flex-shrink: 0;
+}
+
+.prompt-title {
+    flex: 1;
+    margin: 0;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: $x-fs-meta;
+    color: $x-muted;
+    font-weight: $bit-typography-fw-semibold;
+}
+
+// Copy and the X, quiet until the prompt is hovered or one of them is focused; never hidden, for a keyboard and a touch.
+.prompt-actions {
+    gap: 0.125rem;
+    display: flex;
+    opacity: 0.6;
+    margin: -0.125rem -0.25rem;
+    transition: opacity $bit-motion-duration-short $bit-motion-easing;
+}
+
+.prompt:hover .prompt-actions,
+.prompt:focus-within .prompt-actions {
+    opacity: 1;
+}
+
+.prompt-text {
+    margin: 0;
+    line-height: 1.5;
+    font-size: $x-fs-body;
+    color: $bit-color-foreground-primary;
+}
+
+// The skill that answers it: small, muted, in the code's typeface, after the words it answers.
+.prompt-skill {
+    align-self: flex-start;
+    line-height: 1.4;
+    font-size: $x-fs-meta;
+    color: $x-muted;
+    font-family: $bit-typography-font-family-mono;
+}
+
+// On the bit tab: the prompts are cards on a quiet surface, side by side, their words the largest thing on them.
+.wide {
+    gap: 1rem;
+
+    .intro {
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .list {
+        gap: 0.75rem;
+        margin: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    }
+
+    .prompt {
+        gap: 0.625rem;
+        padding: 0.875rem 1rem 1rem;
+        border-radius: $bit-shape-radius-md;
+        background-color: $bit-color-background-secondary;
+
+        &:hover,
+        &:focus-within {
+            background-color: color-mix(in srgb, #{$bit-color-foreground-primary} 5%, #{$bit-color-background-secondary});
+        }
+    }
+
+    .prompt-text {
+        flex: 1;
+        font-weight: $bit-typography-fw-medium;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .prompt-actions {
+        transition: none;
+    }
+}

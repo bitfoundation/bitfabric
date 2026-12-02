@@ -551,10 +551,10 @@
     <value>bit Fabric: با AI بسازید. صاحب همه‌چیز باشید.</value>
   </data>
     <data name="HomePanelTitle" xml:space="preserve">
-    <value>تمام اپهای خود را بسازید</value>
+    <value>اپ شما با همهٔ امکانات شروع می‌شود</value>
   </data>
     <data name="HomePanelSubtitle" xml:space="preserve">
-    <value>با استفاده چیزی که میدانید و دوستش دارید</value>
+    <value>و از روز اول مال خودتان است</value>
   </data>
     <data name="LearnMore" xml:space="preserve">
     <value>بیشتر بدانید</value>
@@ -1882,95 +1882,32 @@
     <data name="NewProjectReleaseNew" xml:space="preserve">
       <value>تازه</value>
     </data>
-    <data name="NewProjectReleaseTitle" xml:space="preserve">
-      <value>bit Fabric 11 منتشر شد</value>
+    <data name="NewProjectReleasePage" xml:space="preserve">
+      <value>همه را در یک صفحه ببینید</value>
     </data>
-    <data name="NewProjectReleaseLead" xml:space="preserve">
-      <value>آنچه این نسخه برای شما تازه دارد، به‌طور خلاصه.</value>
+    <data name="ReleasesEyebrow" xml:space="preserve">
+      <value>یادداشت‌های انتشار</value>
     </data>
-    <data name="NewProjectReleaseGroupBuild" xml:space="preserve">
-      <value>شروع و ساختن</value>
+    <data name="ReleasesPageTitle" xml:space="preserve">
+      <value>تازه‌های bit Fabric</value>
     </data>
-    <data name="NewProjectReleaseGroupLive" xml:space="preserve">
-      <value>انتشار و سالم ماندن</value>
+    <data name="ReleasesPageDescription" xml:space="preserve">
+      <value>هر نسخهٔ bit Fabric، از تازه‌ترین، هر کدام با آنچه برایتان می‌آورد، به زبان ساده.</value>
     </data>
-    <data name="NewProjectReleaseGroupApp" xml:space="preserve">
-      <value>در اپ شما</value>
+    <data name="ReleasesVersionTitle" xml:space="preserve">
+      <value>تازه‌های bit Fabric {0}</value>
     </data>
-    <data name="NewProjectReleaseWorkbench" xml:space="preserve">
-      <value>هر صفحه را پیش از ساخته شدن ببینید</value>
+    <data name="ReleasesVersionDescription" xml:space="preserve">
+      <value>تازه‌های bit Fabric {0} برای شما، منتشرشده در {1}، به زبان ساده.</value>
     </data>
-    <data name="NewProjectReleaseWorkbenchText" xml:space="preserve">
-      <value>Workbench پروژهٔ شما هر صفحهٔ اپ را روی گوشی، تبلت و دسکتاپ نشان می‌دهد، با دادهٔ نمونه، در هر theme و هر زبان. روی صفحه comment بگذارید تا AI شما آن را بردارد.</value>
+    <data name="ReleasesReleasedOn" xml:space="preserve">
+      <value>منتشرشده در {0}</value>
     </data>
-    <data name="NewProjectReleaseProgress" xml:space="preserve">
-      <value>AI شما در جریانتان نگه می‌دارد</value>
+    <data name="ReleasesPrerelease" xml:space="preserve">
+      <value>پیش‌انتشار</value>
     </data>
-    <data name="NewProjectReleaseProgressText" xml:space="preserve">
-      <value>کارهای بلندش را در صفحهٔ Progress دنبال کنید و به سؤال‌هایش با یک کلیک یا با صدای خودتان جواب دهید. وقتی جوابی دیدنی‌تر از خواندنی است، آن را روی یک board نشانتان می‌دهد.</value>
-    </data>
-    <data name="NewProjectReleaseBring" xml:space="preserve">
-      <value>آنچه دارید را بیاورید</value>
-    </data>
-    <data name="NewProjectReleaseBringText" xml:space="preserve">
-      <value>AI شما می‌تواند اپ فعلی‌تان را منتقل کند، و ظاهرش را از یک وب‌سایت زنده یا یک طرح Figma بگیرد.</value>
-    </data>
-    <data name="NewProjectReleaseSetup" xml:space="preserve">
-      <value>راه‌اندازی برایتان انجام می‌شود</value>
-    </data>
-    <data name="NewProjectReleaseSetupText" xml:space="preserve">
-      <value>کلیدها و certificateهای push notification، Android و Apple، بدون نیاز به Mac، و تنظیمات GitHub شما برایتان ساخته می‌شوند. روی کامپیوتری دیگر، یک خط پروژه‌تان را دوباره راه می‌اندازد.</value>
-    </data>
-    <data name="NewProjectReleaseLive" xml:space="preserve">
-      <value>با هزینهٔ کم live شوید</value>
-    </data>
-    <data name="NewProjectReleaseLiveText" xml:space="preserve">
-      <value>به AI خود دسترسی به یک Linux server ارزان بدهید تا اپ‌تان را امن و بدون downtime روی آن تحویل دهد، یا روی Azure، AWS یا هر host دیگری.</value>
-    </data>
-    <data name="NewProjectReleaseProduction" xml:space="preserve">
-      <value>Production فقط وقتی شما بگویید عوض می‌شود</value>
-    </data>
-    <data name="NewProjectReleaseProductionText" xml:space="preserve">
-      <value>merge کردن یک تغییر چیزی را منتشر نمی‌کند. وقتی release بخواهید، AI شما دقیقاً همان نسخه را، تست‌شده، منتشر می‌کند، و برگشتن به نسخهٔ قبلی یک فرمان است.</value>
-    </data>
-    <data name="NewProjectReleaseScans" xml:space="preserve">
-      <value>بررسی بعد از هر deployment</value>
-    </data>
-    <data name="NewProjectReleaseScansText" xml:space="preserve">
-      <value>روشنش کنید تا bit Fabric بعد از هر deployment امنیت، سرعت، SEO و accessibility اپ‌تان را بررسی کند، با راه‌حلی برای هر یافته که AI شما اعمالش می‌کند.</value>
-    </data>
-    <data name="NewProjectReleaseUp" xml:space="preserve">
-      <value>همیشه بالا، و شما اول باخبر می‌شوید</value>
-    </data>
-    <data name="NewProjectReleaseUpText" xml:space="preserve">
-      <value>bit Fabric هر دقیقه همهٔ بخش‌های اپ live شما را بررسی می‌کند، سرعت home page آن را از جاهایی که بازدیدکننده‌هایتان هستند می‌سنجد، و اول به خود شما خبر می‌دهد، با push، ایمیل، SMS، Slack، Teams یا Discord. مشتری‌هایتان یک status page روی دامنهٔ خودتان دارند، و اپ‌تان خودش به آن‌ها خبر می‌دهد.</value>
-    </data>
-    <data name="NewProjectReleaseWebsite" xml:space="preserve">
-      <value>یک وب‌سایت برای اپ‌تان</value>
-    </data>
-    <data name="NewProjectReleaseWebsiteText" xml:space="preserve">
-      <value>یک landing page با 9 نمونه، یکی برای هر نوع کسب‌وکار، با waitlist پیش از launch و نشان storeها بعد از آن. در accessibility، SEO و performance نمرهٔ 100 از 100 می‌گیرد.</value>
-    </data>
-    <data name="NewProjectReleaseChat" xml:space="preserve">
-      <value>یک AI chat با همهٔ آنچه انتظار دارید</value>
-    </data>
-    <data name="NewProjectReleaseChatText" xml:space="preserve">
-      <value>AI chat اپ شما جوابش را لحظه‌به‌لحظه نشان می‌دهد، پیش از هر کاری اجازه می‌گیرد، دیکته می‌گیرد و جوابش را بلند می‌خواند.</value>
-    </data>
-    <data name="NewProjectReleaseBetter" xml:space="preserve">
-      <value>مدام بهتر می‌شود</value>
-    </data>
-    <data name="NewProjectReleaseBetterText" xml:space="preserve">
-      <value>نسخه‌های تازه با یک skill وارد پروژه‌تان می‌شوند، با بهبودهای امنیت، سرعت و امکاناتشان، و AI شما همیشه docs همان چیزی را می‌خواند که اپ‌تان اجرا می‌کند.</value>
-    </data>
-    <data name="NewProjectReleaseSafe" xml:space="preserve">
-      <value>سریع‌تر و امن‌تر</value>
-    </data>
-    <data name="NewProjectReleaseSafeText" xml:space="preserve">
-      <value>اپ‌ها سریع‌تر بالا می‌آیند، تصویرهای upload‌شده امن‌تر پردازش می‌شوند، و sessionها، sign-out و componentهای UI از security review گذشتند و هرچه پیدا شد رفع شد.</value>
-    </data>
-    <data name="NewProjectReleaseStart" xml:space="preserve">
-      <value>پروژه‌ام را شروع کنم</value>
+    <data name="ReleasesEveryVersion" xml:space="preserve">
+      <value>همهٔ نسخه‌ها</value>
     </data>
     <data name="NewProjectSetUpTitle" xml:space="preserve">
     <value>محصولتان را راه بیندازید</value>
@@ -6102,6 +6039,12 @@
   </data>
   <data name="MonitoringAlreadyWatched" xml:space="preserve">
     <value>تیم شما از قبل آن را پایش می‌کند؛ تأیید دوباره، آن را دوباره وصل می‌کند.</value>
+  </data>
+  <data name="MonitoringJoinsItsProject" xml:space="preserve">
+    <value>اگر از قبل یکی از پروژه‌های تیم شماست، با تأیید شما به همان پروژه می‌پیوندد.</value>
+  </data>
+  <data name="MonitoringNamedAfterItsAddress" xml:space="preserve">
+    <value>{0} از قبل محیطی به همین نام داشت، پس این یکی به نام نشانی‌اش نامیده شد. می‌توانید نامش را در تنظیماتش عوض کنید.</value>
   </data>
   <data name="MonitoringProjectName" xml:space="preserve">
     <value>نام پروژه</value>
@@ -11460,6 +11403,21 @@
   <data name="CliRefRun" xml:space="preserve">
     <value>پروژه را build و اجرا می‌کند: وب‌سایت و سرورش، یا اپ Android، iOS، macOS یا Windows.</value>
   </data>
+  <data name="CliRefShare" xml:space="preserve">
+    <value>به نشانی‌ای روی همین کامپیوتر یک link می‌دهد که روی گوشی شما یا کامپیوتر هم‌تیمی‌تان باز می‌شود، برای همه یا فقط برای email‌هایی که انتخاب می‌کنید، تا وقتی آن را ببندید.</value>
+  </data>
+  <data name="CliRefWorktree" xml:space="preserve">
+    <value>به هر کار یک پوشه و یک branch جدا می‌دهد، از روی main به‌روز، آن‌ها را با تغییرات و pull requestهایشان فهرست می‌کند، و یکی را برای همیشه پاک می‌کند، حتی وقتی اپی هنوز از آن اجرا می‌شود.</value>
+  </data>
+  <data name="CliRefCheck" xml:space="preserve">
+    <value>یک تغییر را پیش از pull request آن بررسی می‌کند: formatting، این‌که api هنوز با نسخه‌های اپ که کاربرانتان دارند کار می‌کند، و testهایی که آن تغییر را پوشش می‌دهند.</value>
+  </data>
+  <data name="CliRefDb" xml:space="preserve">
+    <value>database توسعه را از نو می‌سازد، تا اجرای بعدی اپ آن را دوباره بسازد و داده‌های اولیه را بریزد، یا آن را در DbGate باز می‌کند.</value>
+  </data>
+  <data name="CliRefOutdated" xml:space="preserve">
+    <value>نسخه‌هایی را که پروژه‌تان ثابت کرده و نسخهٔ تازه‌تری دارند فهرست می‌کند، packageها، GitHub Actions و SDK برای C# .NET، هر کدام با فایل و خطش، و آن‌هایی را که عمداً نگه داشته شده‌اند با دلیلشان.</value>
+  </data>
   <data name="CliRefCodespace" xml:space="preserve">
     <value>پروژه را روی GitHub Codespaces اجرا می‌کند، در codespace همان branch که دوباره به کارش می‌گیرد و فقط وقتی نباشد آن را می‌سازد، و نشانی‌های اپ روی همین کامپیوتر کار می‌کنند.</value>
   </data>
@@ -11889,27 +11847,6 @@
   <data name="MonitoringNoEnvironmentYet" xml:space="preserve">
     <value>هنوز محیطی ندارد</value>
   </data>
-  <data name="MonitoringItsPeople" xml:space="preserve">
-    <value>افراد آن</value>
-  </data>
-  <data name="MonitoringItsPeopleHelp" xml:space="preserve">
-    <value>کسانی که روی این پروژه کار می‌کنند. همه‌ی Team همچنان آن را می‌بینند؛ برداشتن کسی، هشدارهای این‌جا را برای او قطع می‌کند.</value>
-  </data>
-  <data name="MonitoringLoadingItsPeople" xml:space="preserve">
-    <value>در حال بارگذاری افراد آن</value>
-  </data>
-  <data name="MonitoringGetsItsAlerts" xml:space="preserve">
-    <value>هشدارهایش را می‌گیرد</value>
-  </data>
-  <data name="MonitoringWorksOnIt" xml:space="preserve">
-    <value>روی آن کار می‌کند</value>
-  </data>
-  <data name="MonitoringInTheTeam" xml:space="preserve">
-    <value>عضو Team</value>
-  </data>
-  <data name="MonitoringTakeOff" xml:space="preserve">
-    <value>برداشتن</value>
-  </data>
   <data name="MonitoringEnvironments" xml:space="preserve">
     <value>محیط‌ها</value>
   </data>
@@ -11969,9 +11906,6 @@
   </data>
   <data name="MonitoringEnvironmentTaken" xml:space="preserve">
     <value>این پروژه از قبل محیطی به نام {0} دارد.</value>
-  </data>
-  <data name="ProjectsOnlyTeamMembers" xml:space="preserve">
-    <value>فقط کسی که به Team پیوسته است می‌تواند روی پروژه‌های آن کار کند.</value>
   </data>
   <data name="GrowthTitle" xml:space="preserve">
     <value>رشد</value>
@@ -12211,6 +12145,53 @@
   <data name="GrowthPeopleInTeamsNote" xml:space="preserve">
     <value>اعضای Team هایی که License دارند</value>
   </data>
+  <data name="GrowthOverviewTab" xml:space="preserve">
+    <value>نمای کلی</value>
+    <comment>The growth page's tab of figures; the Projects tab lists the projects made in the period.</comment>
+  </data>
+  <data name="GrowthProjectsLoading" xml:space="preserve">
+    <value>پروژه‌ها بارگذاری می‌شوند…</value>
+  </data>
+  <data name="GrowthProjectsLoaded" xml:space="preserve">
+    <value>{0} پروژهٔ دیگر، تا اینجا {1}.</value>
+    <comment>Read to screen readers after each page of projects: {0} the page's, {1} every one loaded.</comment>
+  </data>
+  <data name="GrowthProjectsNone" xml:space="preserve">
+    <value>در این بازه پروژه‌ای ساخته نشد.</value>
+  </data>
+  <data name="GrowthProjectsEnd" xml:space="preserve">
+    <value>همهٔ پروژه‌های این بازه همین‌هاست.</value>
+  </data>
+  <data name="GrowthProjectsError" xml:space="preserve">
+    <value>پروژه‌ها بارگذاری نشدند.</value>
+  </data>
+  <data name="GrowthProjectMadeOn" xml:space="preserve">
+    <value>ساخته‌شده در {0}، ساعت {1}</value>
+    <comment>{0} is the day and {1} the time bit Fabric first heard of the project.</comment>
+  </data>
+  <data name="GrowthProjectTrialEnds" xml:space="preserve">
+    <value>پایان Trial</value>
+  </data>
+  <data name="GrowthProjectTrialEnded" xml:space="preserve">
+    <value>Trial تمام شد</value>
+  </data>
+  <data name="GrowthProjectLicensedOn" xml:space="preserve">
+    <value>تاریخ License</value>
+  </data>
+  <data name="GrowthProjectTeam" xml:space="preserve">
+    <value>Team</value>
+  </data>
+  <data name="GrowthProjectCountry" xml:space="preserve">
+    <value>کشور</value>
+  </data>
+  <data name="GrowthProjectOptions" xml:space="preserve">
+    <value>گزینه‌هایی که با آن ساخته شد</value>
+    <comment>The bit Boilerplate options bit new was given.</comment>
+  </data>
+  <data name="GrowthProjectNoOptions" xml:space="preserve">
+    <value>گزینه‌هایش فرستاده نشد.</value>
+    <comment>bit CLI sends a project's options only while its telemetry is on.</comment>
+  </data>
     <data name="AppHomeFactCheckTitle" xml:space="preserve">
         <value>ادعاهای ما را در کمتر از یک دقیقه بسنجید</value>
     </data>
@@ -12261,7 +12242,8 @@
 کسب‌وکار من: [چه کار می‌کند و چقدر بزرگ است]
 اپ من باید: [چه کند، روی چه دستگاه‌هایی، و چه چیزی برایم مهم‌تر است: اپی واقعی که مدام بهترش می‌کنم، نه فقط یک Prototype یا MVP]
 
-همهٔ صفحه‌های سایت bit Fabric را یک‌جا، در یک فایل، بخوان: {0}/llms-full.txt. اگر نمی‌توانی آن فایل را بخوانی، همین را به شکل یک صفحهٔ وب بخوان: {0}/llms-full.
+اول بدون ورود به حساب به {1} وصل شو، که سرور MCP خود bit Fabric است، و ابزار EvaluateBitFabric آن را صدا بزن، با کسب‌وکار من، کاری که اپم باید بکند و نگرانی‌هایی که اگر جای من بودی داشتی. هر نگرانی را از روی سایت، مجوز و کد bit Fabric، با لینک، جواب می‌دهد و تصمیم را به تو می‌سپارد. بعد با ابزار AskBitFabric هر چند بار که لازم است با آن رفت‌وبرگشت کن: جواب‌هایش را زیر سؤال ببر و به چالش بکش.
+فقط اگر نتوانستی به آن وصل شوی یا صدایش بزنی، همهٔ صفحه‌های سایت bit Fabric را یک‌جا، در یک فایل، بخوان: {0}/llms-full.txt. اگر نمی‌توانی آن فایل را بخوانی، همین را به شکل یک صفحهٔ وب بخوان: {0}/llms-full.
 حرف bit Fabric را دربارهٔ خودش قبول نکن: مجوز و کدش در https://github.com/bitfoundation/bitfabric عمومی است، پس همان‌جا بخوانشان.
 این سه را با چیزهایی بسنج که تصمیم من به آن‌ها بستگی دارد: اینکه AI خودم می‌تواند آنچه اپم باید انجام دهد را بسازد و مدام بهترش کند بی‌آنکه من برنامه‌نویس باشم، کد و داده و کاربرانم مال چه کسی است، هر ماه چقدر و به چه کسی پول می‌دهم، اگر پول دادن را قطع کنم یا شرکت پشتش کار را متوقف کند چه بر سر اپم می‌آید، و وقتی live شد چطور سرپا نگه داشته می‌شود. هر هزینه یا محدودیت یکی را کنار کاری بگذار که آن دو تای دیگر در همان وضعیت می‌کنند. از جزئیاتی که تصمیمم را عوض نمی‌کنند بگذر.
 جایی که چیزی باز مانده، بگو تو آن را چطور می‌فهمی و برای من چه معنایی دارد.
@@ -12575,5 +12557,32 @@
     </data>
     <data name="MonitoringSettingSentry" xml:space="preserve">
         <value>Sentry</value>
+    </data>
+    <data name="ReconnectConnectionLost" xml:space="preserve">
+        <value>اتصال قطع شد</value>
+    </data>
+    <data name="ReconnectReconnecting" xml:space="preserve">
+        <value>در حال اتصال دوباره...</value>
+    </data>
+    <data name="ReconnectReconnectingAttempt" xml:space="preserve">
+        <value>در حال اتصال دوباره، تلاش {0}...</value>
+    </data>
+    <data name="ReconnectFailed" xml:space="preserve">
+        <value>سرور در دسترس نیست</value>
+    </data>
+    <data name="ReconnectRejected" xml:space="preserve">
+        <value>سرور نشست این صفحه را بست</value>
+    </data>
+    <data name="ReconnectPaused" xml:space="preserve">
+        <value>اتصال متوقف شده است</value>
+    </data>
+    <data name="ReconnectResumeFailed" xml:space="preserve">
+        <value>ادامهٔ اتصال ممکن نشد</value>
+    </data>
+    <data name="ReconnectReload" xml:space="preserve">
+        <value>بارگذاری دوباره</value>
+    </data>
+    <data name="ReconnectResume" xml:space="preserve">
+        <value>ادامه</value>
     </data>
 </root>

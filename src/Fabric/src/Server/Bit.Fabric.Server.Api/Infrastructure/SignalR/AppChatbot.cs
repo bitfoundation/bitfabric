@@ -34,7 +34,7 @@ public partial class AppChatbot
 {
     private AIAgent? supportAgent = default!;
 
-    /// <summary>Whether this answer is part of an evaluation opened from the home page, the only chat whose outcome is kept.</summary>
+    /// <summary>Whether this answer is part of an evaluation opened from the home page, the only chat whose concerns are kept.</summary>
     private bool isEvaluation;
     private bool isEvaluationRecorded;
 
@@ -132,7 +132,7 @@ public partial class AppChatbot
 
             if (isEvaluation)
             {
-                conversation.Add(new(ChatRole.System, $"{Features.Evaluation.EvaluationPrompt.Instructions}\n{Features.Evaluation.EvaluationPrompt.ChatRecording}"));
+                conversation.Add(new(ChatRole.System, Features.Evaluation.EvaluationPrompt.ChatInstructions));
             }
 
             conversation.AddRange(await ToChatMessages(request, cancellationToken));
@@ -526,7 +526,7 @@ public partial class AppChatbot
             AIFunctionFactory.Create(CheckLastError),
             AIFunctionFactory.Create(ClearAppFiles),
             AIFunctionFactory.Create(ReadSitePage),
-            AIFunctionFactory.Create(RecordEvaluationOutcome),
+            AIFunctionFactory.Create(RecordEvaluationConcerns),
         };
 
         // The same tools /mcp serves, so "are my projects healthy?" gets the same answer here as in grok.com.

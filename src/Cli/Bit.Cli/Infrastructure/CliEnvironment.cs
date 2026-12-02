@@ -12,17 +12,6 @@ public enum HostOs
 
 public sealed class CliEnvironment
 {
-    public static readonly string[] InProcessOnlyVariables =
-    [
-        "APPLICATIONINSIGHTS_STATSBEAT_DISABLED",
-        "APPLICATIONINSIGHTS_CLOUD_ROLE_NAME",
-        "APPLICATIONINSIGHTS_CLOUD_ROLE_INSTANCE",
-        "OTEL_RESOURCE_ATTRIBUTES",
-        "OTEL_SERVICE_NAME",
-        "OTEL_TRACES_SAMPLER",
-        "OTEL_TRACES_SAMPLER_ARG"
-    ];
-
     public required HostOs Os { get; init; }
 
     public required Architecture Architecture { get; init; }

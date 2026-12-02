@@ -90,12 +90,12 @@ public partial class HomePageUITests : AppPageTest
         await Page.Locator(".np-stepper-step").Nth(3).ClickAsync();
         await PickComputer(AppStrings.NewProjectMac);
         await Page.Locator(".np-stepper-step").Last.ClickAsync();
-        await Expect(LineToCopy).ToHaveTextAsync(new Regex(@"^curl -fsSL https://bitfabric\.co/install\.sh \| bash -s -- new CoffeeShop .*--yes$"));
+        await Expect(LineToCopy).ToHaveTextAsync(new Regex(@"^curl -fsSL --max-time 30 https://bitfabric\.co/install\.sh \| bash -s -- new CoffeeShop .*--yes$"));
 
         await Page.Locator(".np-stepper-step").Nth(3).ClickAsync();
         await PickComputer(AppStrings.NewProjectWindows);
         await Page.Locator(".np-stepper-step").Last.ClickAsync();
-        await Expect(LineToCopy).ToHaveTextAsync(new Regex(@"^powershell -c ""irm https://bitfabric\.co/install\.ps1 \| iex; bit new CoffeeShop [^""]*--yes""$"));
+        await Expect(LineToCopy).ToHaveTextAsync(new Regex(@"^powershell -c ""irm https://bitfabric\.co/install\.ps1 -TimeoutSec 30 \| iex; bit new CoffeeShop [^""]*--yes""$"));
     }
 
     /// <summary>

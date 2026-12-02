@@ -114,6 +114,16 @@ public static partial class PageUrls
     [Description("DeepSeek, Qwen, Kimi, GLM and MiniMax with your own key in GitHub Copilot or Claude Code, on a bit Fabric project: where the key goes, how each is sold, and who sees your code.")]
     public const string ForChineseModels = "/for/chinese-models";
 
+    /// <summary>
+    /// bit Fabric's release notes (bitfabric-internal/specs/home-page.md, "The release notes", 2026-12-01): every version,
+    /// newest first, each with a page of its own at <see cref="Release(string)"/>, which the sitemap lists one by one.
+    /// </summary>
+    [Description("What's new in bit Fabric: every version, newest first, each with its highlights in plain words on a page of its own.")]
+    public const string Releases = "/releases";
+
+    /// <summary>One version's release notes, such as <c>/releases/11.0.0</c> or <c>/releases/11.0.0-pre-26</c>.</summary>
+    public static string Release(string version) => $"{Releases}/{version}";
+
     [Description("Set up a new project: a few questions, then the one line that creates it on your own computer.")]
     public const string NewProject = "/new";
 

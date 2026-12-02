@@ -1,0 +1,35 @@
+@import 'extension-card';
+
+@include extension-card;
+
+.highlights {
+    gap: 0.125rem;
+    margin: 0;
+    display: flex;
+    line-height: 1.5;
+    flex-direction: column;
+    font-size: $x-fs-body;
+    padding-inline-start: 1.25rem;
+}
+
+.update-foot {
+    gap: 0.5rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 0.25rem;
+    align-items: center;
+}
+
+::deep .notes {
+    --bit-Link-color: #{$x-accent-text};
+    --bit-Link-hover-color: #{$x-accent-text};
+    font-size: $x-fs-body;
+}
+
+// On the bit tab: the same notice as a card of its own, on the page's edge, with room inside it.
+.card.notice.wide {
+    gap: 0.5rem;
+    margin: 0;
+    padding: 1rem 1.25rem 1.125rem;
+    border-radius: $bit-shape-radius-md;
+}

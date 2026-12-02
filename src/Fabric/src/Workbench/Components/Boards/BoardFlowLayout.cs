@@ -26,9 +26,6 @@ public static class BoardFlowLayout
         if (screens.Count == 0)
             return [];
 
-        if (screens.Count == 0)
-            return [];
-
         var depth = new Dictionary<string, int>();
         var targets = links.Select(link => link.To).ToHashSet();
 

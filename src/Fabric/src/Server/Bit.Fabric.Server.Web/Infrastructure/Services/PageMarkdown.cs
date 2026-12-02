@@ -20,6 +20,13 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
     public const string HttpClientName = nameof(PageMarkdown);
 
     /// <summary>
+    /// Who asks a page for its copy. A page read under it is rendered whole, as a crawler gets it, without streaming: what a page
+    /// loads from the api, such as the release notes, would otherwise come after the html, where only the scripts apply it
+    /// (See HttpRequestExtensions.IsStreamPrerenderingSuppressed). On the deployed site the CDN's caching already does that.
+    /// </summary>
+    public const string UserAgent = "bitFabric-PageMarkdown/1.0";
+
+    /// <summary>
     /// The address a page's copy is served at, as plain text every browser shows and every AI's web fetch reads:
     /// <c>/features.txt</c>, and <c>/index.txt</c> for the home page.
     /// </summary>
@@ -115,8 +122,10 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
     /// first, then the sitemap's order, then <see cref="LastPages"/>, each under its address, without <see cref="RepeatedPages"/>
     /// and with each part several pages share once (<see cref="WithoutRepeats"/>). Null when a page can't be read, so an
     /// incomplete site is never served or cached. One request makes them at a time; the others wait and find them in the cache.
+    /// Its head names bit Fabric's public MCP server at <paramref name="publicMcp"/>, which an evaluating AI asks first
+    /// (See <see cref="EvaluationBrief.PublicMcpLine"/>).
     /// </summary>
-    public async Task<string?> All(IEnumerable<string> pages, Uri origin, CancellationToken cancellationToken)
+    public async Task<string?> All(IEnumerable<string> pages, Uri origin, string publicMcp, CancellationToken cancellationToken)
     {
         await allPages.WaitAsync(cancellationToken);
 
@@ -125,6 +134,7 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
             var text = new StringBuilder();
             text.Append("# bit Fabric: every page of bitfabric.co\n\n");
             text.Append("> Each public page of the site as Markdown, in English, one after another under its address. A part several pages share is given once, where it first appears. The site's index is llms.txt.\n");
+            text.Append(">\n> ").Append(EvaluationBrief.PublicMcpLine(publicMcp)).Append('\n');
 
             var seen = new HashSet<string>(StringComparer.Ordinal);
 
@@ -153,7 +163,10 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
     /// A page's Markdown without the blocks a page before it already had, so a part several pages share - the call to start,
     /// what every agent can do, the plans - is read once, where it first appears, and the whole site stays small enough for an
     /// AI's web fetch to read in one go. A heading goes with the block under it, so a question never loses its answer, nor an
-    /// answer its question. The page's title and address, its first block, always stay, and so does a short block.
+    /// answer its question. A list is one block, kept or left out whole: an item's last line and the next item's heading have
+    /// no empty line between them, so a list cut at its empty lines lost an item's words and the next item's heading where they
+    /// repeated, and an agent page's cost read the server's price under bit Fabric's name (bitfoundation/bitfabric#262). The
+    /// page's title and address, its first block, always stay, and so does a short block.
     /// </summary>
     private static string WithoutRepeats(string markdown, HashSet<string> seen)
     {
@@ -163,7 +176,7 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
         for (var i = 1; i < blocks.Length; i++)
         {
             var unit = blocks[i];
-            while (IsHeading(blocks[i]) && i + 1 < blocks.Length)
+            while (i + 1 < blocks.Length && (IsHeading(blocks[i]) || GoesOnWithList(blocks[i], blocks[i + 1])))
             {
                 unit += "\n\n" + blocks[++i];
             }
@@ -185,6 +198,15 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
             || line.StartsWith("- #", StringComparison.Ordinal)
             || (line.StartsWith("**", StringComparison.Ordinal) && line.EndsWith("**", StringComparison.Ordinal) && line.Contains('\n') is false);
     }
+
+    /// <summary>
+    /// Whether <paramref name="next"/> goes on with a list <paramref name="block"/> ends in: an item's own line, indented under
+    /// it, or the list's next item.
+    /// </summary>
+    private static bool GoesOnWithList(string block, string next) => IsListLine(block[(block.LastIndexOf('\n') + 1)..]) && IsListLine(next);
+
+    /// <summary>A list's item, as ReverseMarkdown writes it (- or 1.), or a line indented under one.</summary>
+    private static bool IsListLine(string line) => line.StartsWith("- ", StringComparison.Ordinal) || line.StartsWith(' ') || ListNumber().IsMatch(line);
 
     /// <summary>Where a page goes in <c>/llms-full.txt</c>: <see cref="FirstPages"/> in their order, every other page in the sitemap's, then <see cref="LastPages"/>.</summary>
     private static int Rank(string page) => Array.IndexOf(FirstPages, page) is var first and >= 0 ? first
@@ -336,6 +358,9 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
 
     [GeneratedRegex(@"\n{3,}")]
     private static partial Regex ManyEmptyLines();
+
+    [GeneratedRegex(@"^\d+\. ")]
+    private static partial Regex ListNumber();
 
     [GeneratedRegex(@"://(\+|\*|0\.0\.0\.0|\[::\])")]
     private static partial Regex WildcardHost();
