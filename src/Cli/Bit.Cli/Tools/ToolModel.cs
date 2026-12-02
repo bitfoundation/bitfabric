@@ -169,6 +169,9 @@ public sealed class ToolContext(CliEnvironment environment, IProcessRunner runne
 
     public PackageManagers PackageManagers { get; } = packageManagers;
 
+    /// <summary>The user's bit settings, where a tool notes what it changed; none where nothing should be noted.</summary>
+    public CliSettings? Settings { get; init; }
+
     public async Task<ProcessResult> RunAsync(string fileName, IReadOnlyList<string> arguments, CancellationToken cancellationToken, TimeSpan? timeout = null, IReadOnlyDictionary<string, string?>? environment = null)
     {
         return await Runner.RunAsync(new ProcessSpec

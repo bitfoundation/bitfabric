@@ -633,7 +633,7 @@ BIT_CLI_VERSION=11.3.0 bit run
 ## What it changes on your machine
 
 - **Tools** you tick, with `winget` on Windows, Homebrew on macOS and the distribution's package manager on Linux. Each command is shown before it runs.
-- **The telemetry of a tool bit installs**, turned off, never that of a tool you already had: `gh config set telemetry disabled` for the GitHub CLI, `brew analytics off` for Homebrew, before it installs anything else, `"telemetry.telemetryLevel": "off"` in a new VS Code's `settings.json`, unless one is already there, and `ASPIRE_CLI_TELEMETRY_OPTOUT=true` for the Aspire CLI: among your user's environment variables on Windows, and on macOS and Linux in the shell profile Aspire's installer has just added its `PATH` line to, once, however often bit installs it.
+- **The telemetry of a tool bit installs**, turned off, never that of a tool you already had: `gh config set telemetry disabled` for the GitHub CLI, `brew analytics off` for Homebrew, before it installs anything else, `"telemetry.telemetryLevel": "off"` in a new VS Code's `settings.json`, unless one is already there, `ASPIRE_CLI_TELEMETRY_OPTOUT=true` for the Aspire CLI and `DOTNET_CLI_TELEMETRY_OPTOUT=1` for a .NET SDK: among your user's environment variables on Windows, and on macOS and Linux in your shell's profile, the one Aspire's installer has just added its `PATH` line to, once, however often bit installs it. The .NET SDK's variable covers the SDKs you already had too.
 - **The .NET SDK** a project pins, next to the SDKs you already have: with `winget` on Windows (Microsoft's `dotnet-install.ps1` when winget doesn't list that build yet), Microsoft's installer package on macOS after checking it's signed by Microsoft, and Microsoft's `dotnet-install.sh` on Linux.
 - **VS Code extensions** the project's `.vscode/extensions.json` recommends, only the missing ones, with `code --install-extension`.
 - **Playwright's Chromium**, in Playwright's own browser folder, with the driver the project's tests were built with.
@@ -646,7 +646,7 @@ BIT_CLI_VERSION=11.3.0 bit run
 - **Trust entries**, only for the folder `bit new` created or the one you pass to `bit trust`: `projects` in `~/.claude.json`, `trustedFolders` in `~/.copilot/config.json`, `[projects]` in `~/.codex/config.toml`, `~/.gemini/trustedFolders.json`, and VS Code's trust store in `~/.vscode-shared/sharedStorage/state.vscdb` (only while VS Code isn't running). Each file keeps everything else in it. To undo, delete the entry, or use each tool's own trust settings.
 - **bit itself**, when a newer version is out or a project needs another one: a copy for the run in `~/.bitplatform/cli`, then, when that copy is newer, `dotnet tool update --global Bit.Cli` once the run ends.
 - **Secrets, environments and pull request and Actions settings** of your GitHub repository, only with `bit pipeline`, after you confirm or with `--yes`.
-- **oasdiff**, for `bit api`, and **cloudflared**, for `bit share`, in `~/.bitplatform/tools`. `bit new` and `bit setup` install cloudflared with the other tools, unless `--tools` leaves it out or `--no-tools` is given, and CI never gets it.
+- **oasdiff**, for `bit api`, and **cloudflared**, for `bit share`, in `~/.bitplatform/tools`. `bit new` and `bit setup` install cloudflared with the other tools, unless `--tools` leaves it out or `--no-tools` is given, and CI never gets it. cloudflared reports its own crashes to Cloudflare through Sentry, which it has no setting to turn off.
 - **The project's development database**, only with `bit db reset`, after you confirm or with `--yes`: its container and data volume, or its SQLite file.
 - **Worktrees**, with `bit worktree`: `add` creates a folder next to the repository and a branch in it, and `remove` deletes one.
 - **Its own folder**, `~/.bitplatform`: `settings.json`, `projects.json` with the settings you made for one project, the template cache, logs, the repositories `bit diff` creates, and in `keys` the keys `bit pipeline` and `bit keys android` create, which only your user can read on macOS and Linux.
@@ -676,7 +676,7 @@ Every run that fails, or has a step fail, is sent whole. Of the runs that go fin
 | change it | `bit telemetry off`, `bit telemetry errors` or `bit telemetry all` |
 | change it for one project only | `bit telemetry off --project` in the project, or `--project <folder>` |
 | drop a setting and follow the one above it | `bit telemetry default`, or `bit telemetry default --project` |
-| turn it off in CI or a container | `BIT_CLI_TELEMETRY=off`, or `DO_NOT_TRACK=1`, or `DOTNET_CLI_TELEMETRY_OPTOUT=1` |
+| turn it off in CI or a container | `BIT_CLI_TELEMETRY=off`, or `DO_NOT_TRACK=1`, or `DOTNET_CLI_TELEMETRY_OPTOUT=1`, unless bit set that one itself for a .NET SDK it installed |
 | see exactly what would be sent | `BIT_CLI_TELEMETRY=log` prints every item to stderr and sends nothing |
 
 When more than one is set, this order decides: `DO_NOT_TRACK` or `DOTNET_CLI_TELEMETRY_OPTOUT`, then `BIT_CLI_TELEMETRY`, then the project's own setting, then yours, then the default, error reports. A run that turns telemetry off sends nothing, not even itself.

@@ -275,7 +275,7 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
             return;
 
         RefreshPath();
-        var installed = new ToolContext(context.Environment, context.Runner, context.Needs, PackageManagers.Detect(context.Environment, context.Runner));
+        var installed = new ToolContext(context.Environment, context.Runner, context.Needs, PackageManagers.Detect(context.Environment, context.Runner)) { Settings = cli.Settings };
 
         await steps.RunAsync($"{check.Tool.Id}-telemetry", $"Turning off {telemetry}", async (_, ct) =>
         {

@@ -38,7 +38,8 @@ public sealed record TelemetryDecision(TelemetryLevel Level, bool LogOnly, strin
     };
 
     /// <summary>
-    /// What a run sends, from the most specific choice to the least: the variables that turn every tool's telemetry off,
+    /// What a run sends, from the most specific choice to the least: the variables that turn every tool's telemetry off (but not
+    /// DOTNET_CLI_TELEMETRY_OPTOUT when bit set it for a .NET SDK it installed),
     /// then <c>BIT_CLI_TELEMETRY</c>, then the setting of the project <paramref name="folder"/> belongs to (See
     /// <see cref="ProjectSettings"/>), then the user's own (<c>bit telemetry</c>), then the default, error reports.
     /// </summary>
@@ -49,7 +50,7 @@ public sealed record TelemetryDecision(TelemetryLevel Level, bool LogOnly, strin
         if (environment.IsVariableTrue("DO_NOT_TRACK"))
             return new(TelemetryLevel.Off, false, "DO_NOT_TRACK", canSend);
 
-        if (environment.IsVariableTrue("DOTNET_CLI_TELEMETRY_OPTOUT"))
+        if (environment.IsVariableTrue("DOTNET_CLI_TELEMETRY_OPTOUT") && settings.DotnetTelemetryOptOutByBit is false)
             return new(TelemetryLevel.Off, false, "DOTNET_CLI_TELEMETRY_OPTOUT", canSend);
 
         if (environment.GetVariable("BIT_CLI_TELEMETRY") is { } variable)
