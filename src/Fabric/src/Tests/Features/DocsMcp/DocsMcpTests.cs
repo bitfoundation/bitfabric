@@ -145,7 +145,7 @@ public partial class DocsMcpTests
 
         var behind = await Call(mcp, "GetBitFabricReleases", new() { ["version"] = "11.0.0-pre-22" });
         Assert.StartsWith($"11.0.0-pre-22 is behind: {ReleaseNotesCatalog.All.Length} newer versions, the newest being {newest.Version}", behind);
-        Assert.Contains("# 11.0.0, released 2026-12-01: https://bitfabric.co/en-US/releases/11.0.0\nFull release notes: https://github.com/bitfoundation/bitfabric/releases/tag/v-11.0.0\n\n### Starting and building\n\n- **See every page before it's built**: ", behind);
+        Assert.Contains("# 11.0.0, released 2026-12-02: https://bitfabric.co/en-US/releases/11.0.0\nFull release notes: https://github.com/bitfoundation/bitfabric/releases/tag/v-11.0.0\n\n### Starting and building\n\n- **See every page before it's built**: ", behind);
         Assert.Contains("# 11.0.0-pre-26 (a prerelease), released 2026-11-30: https://bitfabric.co/en-US/releases/11.0.0-pre-26", behind, "Prereleases count.");
         Assert.IsLessThan(behind.IndexOf("# 11.0.0-pre-26", StringComparison.Ordinal), behind.IndexOf("# 11.0.0,", StringComparison.Ordinal), "Newest first.");
 
