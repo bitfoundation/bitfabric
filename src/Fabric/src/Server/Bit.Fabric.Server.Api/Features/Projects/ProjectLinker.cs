@@ -1,4 +1,5 @@
 using Bit.Fabric.Server.Api.Features.Monitoring.Models;
+using Bit.Fabric.Server.Api.Features.Monitoring.Services;
 using Bit.Fabric.Server.Api.Features.Projects.Models;
 
 namespace Bit.Fabric.Server.Api.Features.Projects;
@@ -9,7 +10,7 @@ namespace Bit.Fabric.Server.Api.Features.Projects;
 /// report, which the app's own approval lets bit Fabric read, links an app to an id; nothing is guessed from names or
 /// addresses. It runs in background jobs, so every query names its team and ignores the tenant filter.
 /// </summary>
-public partial class ProjectLinker(AppDbContext dbContext, ILogger<ProjectLinker> logger)
+public partial class ProjectLinker(AppDbContext dbContext, ProjectAddressProbe addressProbe, TimeProvider timeProvider, ILogger<ProjectLinker> logger)
 {
     public async Task Link(ProjectMonitoring monitoring, Guid reportedProjectId, CancellationToken cancellationToken)
     {
@@ -34,6 +35,10 @@ public partial class ProjectLinker(AppDbContext dbContext, ILogger<ProjectLinker
             {
                 project.BitProjectId = reportedProjectId;
                 await dbContext.SaveChangesAsync(cancellationToken);
+            }
+            else
+            {
+                await SplitOff(monitoring, project, reportedProjectId, cancellationToken);
             }
         }
         catch (DbUpdateException exp)
@@ -95,8 +100,40 @@ public partial class ProjectLinker(AppDbContext dbContext, ILogger<ProjectLinker
         LogMoved(logger, monitoring.Id, from.Id, to.Id);
     }
 
+    /// <summary>
+    /// The environment's app is another codebase than its project, which keeps its own id, as todo.bitfabric.co was when it
+    /// was added on bit AdminPanel's page as its Test (bitfoundation/bitfabric#267): it leaves for a project of its own, named
+    /// and set up as adding it as a new project would (See ProjectAddressProbe.Probe). Its history goes with it.
+    /// </summary>
+    private async Task SplitOff(ProjectMonitoring monitoring, Project from, Guid reportedProjectId, CancellationToken cancellationToken)
+    {
+        var app = await addressProbe.Probe(monitoring.Address, cancellationToken);
+
+        Project to = new()
+        {
+            Id = Guid.CreateSequentialGuid(),
+            TenantId = monitoring.TenantId,
+            Name = app.AppTitle ?? new Uri(monitoring.Address!).Host,
+            BitProjectId = reportedProjectId,
+            CreatedOn = timeProvider.GetUtcNow()
+        };
+        await dbContext.Projects.AddAsync(to, cancellationToken);
+
+        monitoring.Environment = app.Environment ?? monitoring.Environment;
+        monitoring.ProjectId = to.Id;
+        monitoring.Project = to;
+        monitoring.Name = ProjectMonitoring.NameOf(to.Name, monitoring.Environment);
+
+        await dbContext.SaveChangesAsync(cancellationToken);
+
+        LogSplitOff(logger, monitoring.Id, from.Id, to.Id);
+    }
+
     [LoggerMessage(Level = LogLevel.Information, Message = "Monitoring {MonitoringId} moved from project {From} to {To}, the project of the id its app reports.")]
     private static partial void LogMoved(ILogger logger, Guid monitoringId, Guid from, Guid to);
+
+    [LoggerMessage(Level = LogLevel.Information, Message = "Monitoring {MonitoringId} left project {From} for a project of its own, {To}, since its app reports another id.")]
+    private static partial void LogSplitOff(ILogger logger, Guid monitoringId, Guid from, Guid to);
 
     [LoggerMessage(Level = LogLevel.Information, Message = "Linking monitoring {MonitoringId} raced another round: {Problem}")]
     private static partial void LogLinkRaced(ILogger logger, Guid monitoringId, string problem);

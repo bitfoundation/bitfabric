@@ -258,7 +258,12 @@ public partial class LicenseController : AppControllerBase, ILicenseController
         if (commit is null || CommitSha().IsMatch(commit) is false)
             throw new BadRequestException(Localizer[nameof(AppStrings.LicenseFirstCommitMissing)]);
 
-        return (name!.Trim(), commit);
+        name = name?.Trim();
+
+        if (LicenseProjectName.IsValid(name) is false)
+            throw new BadRequestException(Localizer[nameof(AppStrings.LicenseProjectNameInvalid)]);
+
+        return (name!, commit);
     }
 
     /// <summary>

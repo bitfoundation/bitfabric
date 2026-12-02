@@ -9,6 +9,8 @@ public partial class ChangePasswordTab
     private readonly ChangePasswordRequestDto model = new();
     private AppDataAnnotationsValidator validatorRef = default!;
 
+    private static string ForgotPasswordUrl => $"{PageUrls.ForgotPassword}?return-url={Uri.EscapeDataString($"{PageUrls.Settings}/{PageUrls.SettingsSections.Account}")}";
+
 
     private async Task ChangePassword()
     {

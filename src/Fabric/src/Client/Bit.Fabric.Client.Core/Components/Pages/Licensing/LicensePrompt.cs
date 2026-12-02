@@ -9,7 +9,7 @@ public static class LicensePrompt
 {
     public static string For(string? projectName, string license)
         => $"""
-            Save this bit Fabric license in the {projectName} project: in the project's root folder, run `bit license {license}`, which checks that the license belongs to this project and writes it into bit.json. Don't edit bit.json by hand. Then commit bit.json with the message "Add the project's license".
+            Save this bit Fabric license in the `{projectName}` project: in the project's root folder, run `bit license {license}`, which checks that the license belongs to this project and writes it into bit.json. Don't edit bit.json by hand. Then commit bit.json with the message "Add the project's license".
             """;
 
     /// <summary>The terminal's way, the same command the prompt asks the AI to run.</summary>
