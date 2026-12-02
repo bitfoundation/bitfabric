@@ -81,13 +81,10 @@ public partial class AppAiChat
         isVoiceCallConnecting = true;
         StateHasChanged();
 
-        // Hanging up cancels it, dialing included, so the server hangs up the call it was creating. Made before the microphone
-        // is asked for, as the browser may ask the user first and wait for as long as they take.
+        // Hanging up cancels it, dialing included; made before the microphone prompt, which waits on the user.
         var callCts = voiceCallCts = CancellationTokenSource.CreateLinkedTokenSource(CurrentCancellationToken);
 
-        // Hanging up, clearing the chat included, while one of the awaits below was pending let go of what the call had so far,
-        // not of what that await brought, which the fields hold now: the microphone, live, or the call's connection. This lets
-        // go of that too and stops dialing.
+        // A hang-up during an await below can't let go of what that await brings, such as the live microphone; this does.
         async Task<bool> HungUp()
         {
             if (callCts.IsCancellationRequested is false) return false;
