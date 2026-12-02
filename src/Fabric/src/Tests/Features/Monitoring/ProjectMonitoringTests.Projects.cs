@@ -11,8 +11,8 @@ using Bit.Fabric.Tests.Infrastructure.Services;
 namespace Bit.Fabric.Tests.Features.Monitoring;
 
 /// <summary>
-/// A team's projects, their environments and their people (bitfabric-internal/specs/monitoring.md, Projects, environments
-/// and their people), and leaving a team ending its alerts (Alerts, Leaving a Team ends its alerts).
+/// A team's projects and their environments (bitfabric-internal/specs/monitoring.md, Projects and environments), and
+/// leaving a team ending its alerts (Alerts, Leaving a Team ends its alerts).
 /// </summary>
 public partial class ProjectMonitoringTests
 {
@@ -40,7 +40,6 @@ public partial class ProjectMonitoringTests
         Assert.AreEqual(bitProjectId, project.BitProjectId);
         Assert.AreEqual(ProjectLicenseKind.Licensed, project.License.Kind);
         Assert.AreEqual("Production", project.Monitorings.Single().Environment);
-        Assert.AreEqual(1, project.MemberCount);
     }
 
     /// <summary>
@@ -83,8 +82,78 @@ public partial class ProjectMonitoringTests
     }
 
     /// <summary>
+    /// The regression of bitfoundation/bitfabric#247: an app's Test, added from the page for a new project, came in as
+    /// Production, then joined the team's project of the id its app reports, which already had a Production, under its
+    /// host's name. Its server says which environment it is, the page starts from that, and it joins its project as Test.
+    /// </summary>
+    [TestMethod]
+    public async Task AnAppsTest_AddedAsANewProject_Should_JoinItsProjectAsTest()
+    {
+        var bitProjectId = Guid.NewGuid();
+        var customerApp = new FakeCustomerApp { Environment = "Production" };
+        customerApp.Report.ProjectId = bitProjectId;
+        await using var server = await StartServer(customerApp);
+        await using var client = await SignInWithATeamOfTheirOwn(server);
+        var monitorings = client.GetController<IMonitoringsController>();
+        var projects = client.GetController<IProjectsController>();
+
+        var production = await Connect(monitorings, customerApp, "customer.example");
+
+        customerApp.Address = customerApp.Server = "https://test.customer.example";
+        customerApp.Environment = "Test";
+
+        var found = await monitorings.ProbeAddress(new() { Address = "test.customer.example" }, TestContext.CancellationToken);
+        Assert.AreEqual("Test", found.Environment, "Its server says which environment it is, and the page starts from that.");
+
+        // Neither a project nor an environment from the page: what the app says decides.
+        var test = await Connect(monitorings, customerApp, "test.customer.example");
+
+        Assert.AreEqual(production.ProjectId, test.ProjectId, "It joined the project of the id its app reports.");
+        var project = await projects.GetProject(production.ProjectId, null, TestContext.CancellationToken);
+        Assert.AreSequenceEqual(new[] { "Production", "Test" }, project.Monitorings.Select(environment => environment.Environment).ToArray(),
+            "As its app says it is, not as its host.");
+    }
+
+    /// <summary>
+    /// The regression of bitfoundation/bitfabric#267: todo.bitfabric.co, added on bit AdminPanel's page as its Test, stayed in
+    /// AdminPanel, since AdminPanel's Production still reported AdminPanel's id. An app whose report names another id leaves
+    /// for a project of its own, named and set up as adding it as a new project would.
+    /// </summary>
+    [TestMethod]
+    public async Task AnotherApp_AddedToAProject_Should_GetAProjectOfItsOwn()
+    {
+        var customerApp = new FakeCustomerApp { Environment = "Production" };
+        customerApp.Report.ProjectId = Guid.NewGuid();
+        await using var server = await StartServer(customerApp);
+        await using var client = await SignInWithATeamOfTheirOwn(server);
+        var monitorings = client.GetController<IMonitoringsController>();
+        var projects = client.GetController<IProjectsController>();
+
+        var admin = await Connect(monitorings, customerApp, "customer.example");
+
+        var todoProjectId = Guid.NewGuid();
+        customerApp.Address = customerApp.Server = "https://todo.customer.example";
+        customerApp.AppName = "Todo";
+        customerApp.Report.ProjectId = todoProjectId;
+
+        // The page of the first project suggests the first environment it lacks.
+        var todo = await Connect(monitorings, customerApp, "todo.customer.example", admin.ProjectId, "Test");
+
+        Assert.AreNotEqual(admin.ProjectId, todo.ProjectId, "It left the project it was added to.");
+        var project = await projects.GetProject(todo.ProjectId, null, TestContext.CancellationToken);
+        Assert.AreEqual("Todo", project.Name, "Named as its web app manifest names the app.");
+        Assert.AreEqual(todoProjectId, project.BitProjectId);
+        Assert.AreEqual("Production", project.Monitorings.Single().Environment, "As its app says it is.");
+        Assert.AreEqual("Todo", project.Monitorings.Single().Name);
+
+        var first = await projects.GetProject(admin.ProjectId, null, TestContext.CancellationToken);
+        Assert.AreEqual(admin.Id, first.Monitorings.Single().Id, "The first project keeps only its own environment.");
+        Assert.AreNotEqual(todoProjectId, first.BitProjectId);
+    }
+
+    /// <summary>
     /// The regression of the data model review of 2026-11-26: someone who left the team kept getting its alerts. Leaving takes
-    /// their place on its projects and every route that reaches them; a route left behind from before reaches no one.
+    /// every route that reaches them; a route left behind from before reaches no one.
     /// </summary>
     [TestMethod]
     public async Task LeavingATeam_Should_EndItsAlerts()
@@ -98,15 +167,13 @@ public partial class ProjectMonitoringTests
         var colleagueEmail = await TestUsers.SignUp(server, TestContext.CancellationToken);
         var colleagueId = await JoinTeam(server, colleagueEmail, team);
 
-        // The owner routes the alerts to the colleague too, which makes them a member of the project.
+        // The owner routes the alerts to the colleague too.
         var incidents = owner.GetController<IProjectIncidentsController>();
         var alertSettings = await incidents.GetAlertSettings(environment.Id, TestContext.CancellationToken);
         var ownersRoutes = alertSettings.Routes.Length;
         alertSettings.Routes = [.. alertSettings.Routes, new() { Id = Guid.NewGuid(), Step = 0, Channel = ProjectAlertChannel.Email, UserId = colleagueId }];
-        await incidents.SaveAlertSettings(alertSettings, TestContext.CancellationToken);
-
-        var members = await owner.GetController<IProjectsController>().GetMembers(environment.ProjectId, TestContext.CancellationToken);
-        Assert.IsTrue(members.Single(member => member.UserId == colleagueId).IsMember);
+        alertSettings = await incidents.SaveAlertSettings(alertSettings, TestContext.CancellationToken);
+        Assert.Contains(route => route.UserId == colleagueId, alertSettings.Routes);
 
         // The colleague leaves the team, as its page does: switched into it, with elevated access.
         await using var colleague = server.CreateAppClient();
@@ -116,7 +183,6 @@ public partial class ProjectMonitoringTests
         await colleague.GetController<IUserController>().LeaveTenant(team, TestContext.CancellationToken);
 
         Assert.DoesNotContain(route => route.UserId == colleagueId, (await incidents.GetAlertSettings(environment.Id, TestContext.CancellationToken)).Routes, "Their routes went with them.");
-        Assert.DoesNotContain(member => member.UserId == colleagueId, await owner.GetController<IProjectsController>().GetMembers(environment.ProjectId, TestContext.CancellationToken), "So did their place on the project.");
 
         // A route left behind, as one from before this change: alerts skip whoever isn't an accepted member.
         await using (var scope = server.ApiApp.Services.CreateAsyncScope())
@@ -128,33 +194,6 @@ public partial class ProjectMonitoringTests
 
         var sent = await incidents.SendTestAlert(environment.Id, TestContext.CancellationToken);
         Assert.HasCount(ownersRoutes, sent, "The owner's routes get it, and nothing reaches someone who left.");
-    }
-
-    /// <summary>Taking someone off a project takes their alert routes on its environments too.</summary>
-    [TestMethod]
-    public async Task RemovingAProjectMember_Should_RemoveTheirAlertRoutes()
-    {
-        var customerApp = new FakeCustomerApp();
-        await using var server = await StartServer(customerApp);
-        await using var owner = await SignInWithATeamOfTheirOwn(server);
-        var team = (await owner.GetController<ILicenseController>().GetTeams(TestContext.CancellationToken)).Single().Id;
-        var environment = await Connect(owner.GetController<IMonitoringsController>(), customerApp, "customer.example");
-        var projects = owner.GetController<IProjectsController>();
-
-        var colleagueId = await JoinTeam(server, await TestUsers.SignUp(server, TestContext.CancellationToken), team);
-
-        var members = await projects.AddMember(new() { ProjectId = environment.ProjectId, UserId = colleagueId }, TestContext.CancellationToken);
-        Assert.IsTrue(members.Single(member => member.UserId == colleagueId).IsMember);
-
-        var incidents = owner.GetController<IProjectIncidentsController>();
-        var alertSettings = await incidents.GetAlertSettings(environment.Id, TestContext.CancellationToken);
-        alertSettings.Routes = [.. alertSettings.Routes, new() { Id = Guid.NewGuid(), Step = 1, DelayMinutes = 5, Channel = ProjectAlertChannel.Email, UserId = colleagueId }];
-        await incidents.SaveAlertSettings(alertSettings, TestContext.CancellationToken);
-
-        members = await projects.RemoveMember(new() { ProjectId = environment.ProjectId, UserId = colleagueId }, TestContext.CancellationToken);
-
-        Assert.IsFalse(members.Single(member => member.UserId == colleagueId).IsMember, "Still in the team, no longer on the project.");
-        Assert.DoesNotContain(route => route.UserId == colleagueId, (await incidents.GetAlertSettings(environment.Id, TestContext.CancellationToken)).Routes);
     }
 
     /// <summary>A member of the team, as accepting an invitation makes one (inviting asks for an elevated session this test needn't show).</summary>

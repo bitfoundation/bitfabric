@@ -2,8 +2,9 @@ name: cd-release
 
 # Publishes bit CLI (Bit.Cli) and bit Boilerplate (Bit.Boilerplate) to nuget.org at the version in src/Bit.Build.props,
 # from main, then tags v-<version> and writes its GitHub release. By hand, once the version's pull request is merged.
+# Then package-caps.yml writes the version's package caps.
 # The Release environment holds what it needs and lets only main use it: the Azure Artifact Signing sign-in, bit CLI's
-# telemetry connection string and the nuget.org user whose trusted publishing policy names this workflow.
+# telemetry connection string and OTLP endpoint, and the nuget.org user whose trusted publishing policy names this workflow.
 on:
   workflow_dispatch:
 
@@ -42,6 +43,8 @@ jobs:
       env:
         BitCliBuildRunUrl: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         BitCliTelemetryConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
+        # bit Fabric Production's OTLP/HTTP endpoint, https://bitfabric.co, whose /v1/ paths reach its Aspire dashboard.
+        BitCliTelemetryOtlpEndpoint: ${{ vars.BIT_CLI_TELEMETRY_OTLP_ENDPOINT }}
       run: |
         dotnet build src/Cli/Bit.Cli/Bit.Cli.csproj -c Release -p:GeneratePackageOnBuild=false -p:WarningLevel=0 -p:RunCodeAnalysis=false
         dotnet pack src/Cli/Bit.Cli/Bit.Cli.csproj --output packages --configuration Release
@@ -163,3 +166,14 @@ jobs:
         prerelease=""
         [[ "$VERSION" == *-pre-* ]] && prerelease="--prerelease"
         gh release create "v-$VERSION" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "v-$VERSION" --generate-notes $prerelease "$RUNNER_TEMP"/packages/*.nupkg
+
+  # What bit outdated moves the packages a project got from bit Boilerplate no higher than, for this version: pushed to the
+  # branch package-caps/<version>, whose pull request goes in with the release notes' entry of the version.
+  package-caps:
+    name: package caps
+    needs: [ pack, publish ]
+    permissions:
+      contents: write
+    uses: ./.github/workflows/package-caps.yml
+    with:
+      version: ${{ needs.pack.outputs.version }}

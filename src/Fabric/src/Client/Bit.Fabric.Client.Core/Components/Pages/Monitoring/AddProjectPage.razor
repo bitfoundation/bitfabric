@@ -16,7 +16,7 @@
     @if (Connected is { } connectedId)
     {
         @* The approval came back: the first checks as they arrive, and what to do next. *@
-        <ProjectConnected @key="connectedId" MonitoringId="connectedId" />
+        <ProjectConnected @key="connectedId" MonitoringId="connectedId" AddedTo="ProjectId" />
     }
     else if (IsCallback)
     {
@@ -89,6 +89,11 @@
                                                     Selected="@string.Equals(environment, choice, StringComparison.OrdinalIgnoreCase)" SelectedChanged="@(_ => environment = choice)" />
                                         }
                                     </div>
+                                }
+                                @if (joining is null && probe.IsAlreadyAdded is false)
+                                {
+                                    @* An app that reports the id of one of the team's projects joins it on its first round (See ProjectLinker). *@
+                                    <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringJoinsItsProject)]</BitText>
                                 }
                                 @if (isWaitingForApproval)
                                 {

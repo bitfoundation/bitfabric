@@ -545,10 +545,10 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>bit Fabric: Mit KI entwickeln. Alles besitzen.</value>
   </data>
   <data name="HomePanelTitle" xml:space="preserve">
-    <value>Bauen Sie all Ihre Apps</value>
+    <value>Ihre App startet voll ausgestattet</value>
   </data>
   <data name="HomePanelSubtitle" xml:space="preserve">
-    <value>mit dem, was Sie bereits kennen und lieben</value>
+    <value>und gehört Ihnen vom ersten Tag an</value>
   </data>
   <data name="LearnMore" xml:space="preserve">
     <value>Mehr erfahren</value>
@@ -1671,6 +1671,9 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   </data>
     <data name="OAuthErrorTwoFactorRequired" xml:space="preserve">
     <value>Diese Anwendung erfordert Zwei-Faktor-Authentifizierung. Aktivieren Sie sie in Ihren Kontoeinstellungen, melden Sie sich erneut an und starten Sie dann von der Anwendung aus neu.</value>
+  </data>
+    <data name="OAuthErrorAccountChanged" xml:space="preserve">
+    <value>Sie haben das Konto gewechselt, nachdem diese Anfrage angezeigt wurde. Prüfen Sie sie erneut, bevor Sie sie autorisieren.</value>
   </data>
     <data name="OAuthConsentWorkspace" xml:space="preserve">
     <value>Arbeitsbereich</value>

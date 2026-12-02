@@ -98,7 +98,6 @@ public partial class LicenseController : AppControllerBase, ILicenseController
         var now = LicenseSigner.ToSeconds(TimeProvider.GetUtcNow());
 
         var project = await DbContext.Projects.IgnoreQueryFilters()
-            .Include(project => project.Members.Where(member => member.UserId == userId))
             .FirstOrDefaultAsync(project => project.TenantId == team.Id && project.BitProjectId == request.Project, cancellationToken);
 
         // What the business numbers tell of this License (See GrowthMetrics.LicenseIssued): the team's project before it, and
@@ -118,14 +117,6 @@ public partial class LicenseController : AppControllerBase, ILicenseController
                 CreatedOn = now
             };
             await DbContext.Projects.AddAsync(project, cancellationToken);
-        }
-
-        // A new first commit is the same project in a new repository, which the license moves on to.
-        project.FirstCommit = commit;
-
-        if (project.Members.Count is 0)
-        {
-            await DbContext.ProjectMembers.AddAsync(new() { ProjectId = project.Id, TenantId = team.Id, UserId = userId, AddedOn = now }, cancellationToken);
         }
 
         var holder = team.Title ?? "";
@@ -267,7 +258,12 @@ public partial class LicenseController : AppControllerBase, ILicenseController
         if (commit is null || CommitSha().IsMatch(commit) is false)
             throw new BadRequestException(Localizer[nameof(AppStrings.LicenseFirstCommitMissing)]);
 
-        return (name!.Trim(), commit);
+        name = name?.Trim();
+
+        if (LicenseProjectName.IsValid(name) is false)
+            throw new BadRequestException(Localizer[nameof(AppStrings.LicenseProjectNameInvalid)]);
+
+        return (name!, commit);
     }
 
     /// <summary>

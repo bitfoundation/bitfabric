@@ -191,7 +191,7 @@
             <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.CliInstallIntro)]</BitText>
         </header>
         <ul class="cli-installs">
-            @foreach (var install in AppCliGuide.Installs(Localizer))
+            @foreach (var install in AppCliGuide.Installs(Localizer, installVersion))
             {
                 <li @key="install.Line" class="cli-install">
                     <div class="cli-install-words">

@@ -20,6 +20,9 @@ public partial class ProjectConnected
 
     [Parameter, EditorRequired] public Guid MonitoringId { get; set; }
 
+    /// <summary>The project whose page it was added on, if any; the first round may have put it in another (See ProjectLinker).</summary>
+    [Parameter] public Guid? AddedTo { get; set; }
+
     [AutoInject] private IMonitoringsController monitoringsController = default!;
     [AutoInject] private IPushNotificationService pushNotificationService = default!;
     [AutoInject] private NotificationPreferenceService notificationPreferenceService = default!;
@@ -30,6 +33,13 @@ public partial class ProjectConnected
     private bool isPushBlocked;
 
     private static string ForwardIcon => CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? BitIconName.Back : BitIconName.Forward;
+
+    /// <summary>
+    /// It joined the project of the id its app reports, which already had an environment of the name it came with, so it
+    /// took its address's host as its name (See ProjectLinker), and the page says so rather than leaving it to be found.
+    /// </summary>
+    private static bool IsNamedAfterItsAddress(MonitoringDto project)
+        => Uri.TryCreate(project.Address, UriKind.Absolute, out var address) && string.Equals(project.Environment, address.Host, StringComparison.OrdinalIgnoreCase);
 
     protected override async Task OnInitAsync()
     {

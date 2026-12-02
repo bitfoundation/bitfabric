@@ -12,17 +12,19 @@ public partial class AppDevToolsPanel
     [AutoInject] private IExternalNavigationService externalNavigationService = default!;
     [AutoInject] private NotificationPreferenceService notificationPreferenceService = default!;
 
-    private static bool showKnownException = true;
+    // The first click throws the unexpected error, which every error tracker gets: the apps keep only a share of the
+    // known ones, as the server does (See AppBelemetryProcessor).
+    private static bool throwKnownException = true;
 
     private static async Task ThrowTestException()
     {
         await Task.Delay(250);
 
-        showKnownException = !showKnownException;
+        throwKnownException = !throwKnownException;
 
-        throw showKnownException
-            ? new InvalidOperationException("Something critical happened.").WithData("TestData", 1)
-            : new DomainLogicException("Something bad happened.").WithData("TestData", 2);
+        throw throwKnownException
+            ? new DomainLogicException("Something bad happened.").WithData("TestData", 2)
+            : new InvalidOperationException("Something critical happened.").WithData("TestData", 1);
     }
 
     private async Task ClearAppFiles()

@@ -46,6 +46,9 @@ public sealed class FakeCustomerApp
 
     public string? TemplateVersion { get; set; } = "11.0.0";
 
+    /// <summary>The environment its server says it is, as a template that reports one does; null as an older one does.</summary>
+    public string? Environment { get; set; }
+
     /// <summary>The home page comes from a cache that ignores the query string.</summary>
     public bool CachesIgnoringQueryString { get; set; }
 
@@ -315,7 +318,8 @@ public sealed class FakeCustomerApp
                 ["resource"] = $"{Server}/bitfabric",
                 ["authorization_servers"] = new[] { Server },
                 ["scopes_supported"] = new[] { "bitfabric" },
-                ["bit_template_version"] = TemplateVersion
+                ["bit_template_version"] = TemplateVersion,
+                ["bit_environment"] = Environment
             }),
             ("GET", "/.well-known/oauth-authorization-server") when origin == Server => Json(new Dictionary<string, object?>
             {

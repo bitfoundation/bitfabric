@@ -5369,11 +5369,20 @@
     <data name="DeployBoardSummary" xml:space="preserve">
         <value>从您的更改到您的用户，为本项目绘制。</value>
     </data>
+    <data name="DeployBoardVersion1" xml:space="preserve">
+        <value>第一版：从您的更改到您的用户，为本项目绘制。</value>
+    </data>
     <data name="PaymentsBoardTitle" xml:space="preserve">
         <value>收款</value>
     </data>
     <data name="PaymentsBoardSummary" xml:space="preserve">
         <value>每笔销售中谁拿走多少，网页上与应用商店里。</value>
+    </data>
+    <data name="PaymentsBoardVersion1" xml:space="preserve">
+        <value>第一版：每笔销售中谁拿走多少，网页上与应用商店里，附计算器。</value>
+    </data>
+    <data name="PaymentsBoardVersion2" xml:space="preserve">
+        <value>为每个服务商加了勾选框和一个提交按钮，因为您想选出要设置哪些服务商。</value>
     </data>
     <data name="HomeBoardsTitle" xml:space="preserve">
         <value>用展板，而不是大段文字</value>
@@ -5603,6 +5612,12 @@
     <data name="BoardKindReport" xml:space="preserve">
         <value>报告</value>
     </data>
+    <data name="BoardVersion" xml:space="preserve">
+        <value>版本 {0}</value>
+    </data>
+    <data name="BoardVersions" xml:space="preserve">
+        <value>更新内容</value>
+    </data>
     <data name="ProgressPlan" xml:space="preserve">
         <value>计划</value>
     </data>
@@ -5738,7 +5753,40 @@
     <data name="AddBuildingBoardSummary" xml:space="preserve">
         <value>从列表到表单再到地图：一步步看懂建筑页面。</value>
     </data>
+    <data name="AddBuildingBoardVersion1" xml:space="preserve">
+        <value>第一版：从列表到表单再到地图，一步一步。</value>
+    </data>
     <data name="AddBuildingBoardLead" xml:space="preserve">
         <value>演示如何添加一座地标建筑，直接在页面上讲解。</value>
+    </data>
+    <data name="ReconnectConnectionLost" xml:space="preserve">
+        <value>连接已断开</value>
+    </data>
+    <data name="ReconnectReconnecting" xml:space="preserve">
+        <value>正在重新连接...</value>
+    </data>
+    <data name="ReconnectReconnectingAttempt" xml:space="preserve">
+        <value>正在重新连接，第 {0} 次尝试...</value>
+    </data>
+    <data name="ReconnectFailed" xml:space="preserve">
+        <value>无法连接到服务器</value>
+    </data>
+    <data name="ReconnectRejected" xml:space="preserve">
+        <value>服务器已结束此页面的会话</value>
+    </data>
+    <data name="ReconnectPaused" xml:space="preserve">
+        <value>连接已暂停</value>
+    </data>
+    <data name="ReconnectResumeFailed" xml:space="preserve">
+        <value>无法恢复连接</value>
+    </data>
+    <data name="ReconnectTryAgain" xml:space="preserve">
+        <value>重试</value>
+    </data>
+    <data name="ReconnectReload" xml:space="preserve">
+        <value>重新加载</value>
+    </data>
+    <data name="ReconnectResume" xml:space="preserve">
+        <value>继续</value>
     </data>
 </root>

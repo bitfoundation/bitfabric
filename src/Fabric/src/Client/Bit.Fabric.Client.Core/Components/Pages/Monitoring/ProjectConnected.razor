@@ -14,6 +14,14 @@
                 <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary" aria-live="polite">
                     @(AllAnswered ? Localizer[nameof(AppStrings.MonitoringFirstChecksAllIn)] : Localizer[nameof(AppStrings.MonitoringFirstChecksFromEveryLocation)])
                 </BitText>
+                @if (IsNamedAfterItsAddress(project))
+                {
+                    <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringNamedAfterItsAddress), project.ProjectName ?? ""]</BitText>
+                }
+                @if (AddedTo is { } addedTo && project.ProjectId != addedTo)
+                {
+                    <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringInAnotherProject), project.ProjectName ?? ""]</BitText>
+                }
             </div>
         </div>
 

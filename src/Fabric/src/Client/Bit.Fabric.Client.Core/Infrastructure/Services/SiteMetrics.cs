@@ -5,8 +5,8 @@ namespace Bit.Fabric.Client.Core.Infrastructure.Services;
 /// <summary>
 /// The site's business numbers, counted where the visitor acts (bitfabric-internal/specs/growth.md, Business metrics): the
 /// home page's calls to action, how far the new project page gets, the lines copied from it, and the status pages viewed.
-/// They are metrics of the app's own meter, which Belemetry sends with the rest under its Metrics feature, granted without a
-/// banner (See ConsentService.TelemetryWithoutAnalytics): a count with a few tags of a fixed set of values carries nothing of
+/// They are metrics of the app's own meter, which Belemetry sends with the rest under its Metrics feature, granted without
+/// asking (See ConsentService.TelemetryWithoutAnalytics), so they don't wait for the consent banner: a count with a few tags of a fixed set of values carries nothing of
 /// the visitor, their session or their device, unlike Belemetry's page views and events, which are Analytics. The server's
 /// side is Server.Api's GrowthMetrics.
 /// </summary>

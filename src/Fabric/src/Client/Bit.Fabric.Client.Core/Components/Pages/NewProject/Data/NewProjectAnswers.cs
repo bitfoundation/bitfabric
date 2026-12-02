@@ -183,14 +183,27 @@ public sealed record NewProjectAnswers
     /// either shell would read on its own.
     /// </summary>
     public static string LineFor(NewProjectComputer computer, string bitArguments) => computer is NewProjectComputer.Windows
-        ? $"powershell -c \"irm {InstallerHost}/install.ps1 | iex; bit {bitArguments}\""
-        : $"curl -fsSL {InstallerHost}/install.sh | bash -s -- {bitArguments}";
+        ? $"powershell -c \"irm {InstallerHost}/install.ps1 -TimeoutSec {InstallerTimeoutSeconds} | iex; bit {bitArguments}\""
+        : $"curl -fsSL --max-time {InstallerTimeoutSeconds} {InstallerHost}/install.sh | bash -s -- {bitArguments}";
 
-    /// <summary>bit CLI from nuget.org, on a computer that has the SDK already: the newest one, a preview as well as a release, as the installers take.</summary>
-    public const string ManualInstallLine = "dotnet tool install --global Bit.Cli --prerelease";
+    /// <summary>
+    /// How long the line waits for bitfabric.co to send the installer (bitfabric-internal/specs/getting-started.md). Past it,
+    /// on macOS and Linux nothing runs and pasting the line again tries again; on Windows bit goes on with the bit CLI the
+    /// computer has, as bit new does when bit Fabric doesn't say which bit is the newest.
+    /// </summary>
+    public const int InstallerTimeoutSeconds = 30;
+
+    /// <summary>
+    /// bit CLI from nuget.org, on a computer that has the SDK already: the version the web server names, the newest bit
+    /// Fabric's release notes list that nuget.org has, as the installers take (See IBitCliInstallVersion). Without one, the
+    /// newest on nuget.org, a preview as well as a release.
+    /// </summary>
+    public static string ManualInstallLine(string? version) => ClientBitCliInstallVersion.IsVersion(version)
+        ? $"dotnet tool install --global Bit.Cli --version {version}"
+        : "dotnet tool install --global Bit.Cli --prerelease";
 
     /// <summary>The two lines for a computer the one-line installer isn't signed for yet: bit CLI from nuget.org, then bit.</summary>
-    public static string ManualLinesFor(string bitArguments) => $"{ManualInstallLine}{Environment.NewLine}bit {bitArguments}";
+    public static string ManualLinesFor(string bitArguments, string? version) => $"{ManualInstallLine(version)}{Environment.NewLine}bit {bitArguments}";
 
     /// <summary>A link that opens the wizard with these answers on another device, so a phone visitor can send it to their computer.</summary>
     public string ShareLink

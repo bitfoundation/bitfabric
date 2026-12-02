@@ -133,9 +133,13 @@ public static partial class Program
 
         // The pages as Markdown read them from this host itself, with no proxy, cookie or retry of the app's own clients.
         services.AddMemoryCache();
-        services.AddHttpClient(PageMarkdown.HttpClientName, client => client.DefaultRequestHeaders.UserAgent.ParseAdd("bitFabric-PageMarkdown/1.0"));
+        services.AddHttpClient(PageMarkdown.HttpClientName, client => client.DefaultRequestHeaders.UserAgent.ParseAdd(PageMarkdown.UserAgent));
         services.AddSingleton<PageMarkdown>();
         services.AddScoped<ISiteText, ServerSiteText>();
+        // The version the line that installs bit CLI from nuget.org names, from nuget.org's own index, asked every 10 minutes
+        services.AddHttpClient(ServerBitCliInstallVersion.HttpClientName);
+        services.AddSingleton<ServerBitCliInstallVersion>();
+        services.AddScoped<IBitCliInstallVersion>(sp => sp.GetRequiredService<ServerBitCliInstallVersion>());
         services.AddScoped<IPrerenderStateService, WebServerPrerenderStateService>();
         services.AddScoped<ClientExceptionHandlerBase, WebServerExceptionHandler>();
         services.AddScoped<SharedExceptionHandler>(sp => sp.GetRequiredService<ClientExceptionHandlerBase>());

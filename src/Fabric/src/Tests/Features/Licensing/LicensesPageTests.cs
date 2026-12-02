@@ -55,7 +55,7 @@ public class LicensesPageTests
 
         cut.WaitForAssertion(() => Assert.Contains("Copied", cut.FindAll(".license").Single(card => card.TextContent.Contains("Orbit")).TextContent));
         Assert.DoesNotContain("Copied", cut.FindAll(".license").Single(card => card.TextContent.Contains("Corner shop")).TextContent, "Only the one copied.");
-        Assert.Contains(invocation => invocation.Arguments.OfType<string>().Any(text => text.Contains("run `bit license bfl1.orbit`") && text.Contains("Orbit project")),
+        Assert.Contains(invocation => invocation.Arguments.OfType<string>().Any(text => text.Contains("run `bit license bfl1.orbit`") && text.Contains("`Orbit` project")),
                         ctx.JSInterop.Invocations, "The prompt for the customer's own AI, not the bare license.");
         Assert.Contains("Your project's name and whether it has a license are all we know about it.", cut.Markup);
     }

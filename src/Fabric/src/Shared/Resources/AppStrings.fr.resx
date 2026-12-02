@@ -545,10 +545,10 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>bit Fabric : Créez avec l'IA. Possédez tout.</value>
   </data>
   <data name="HomePanelTitle" xml:space="preserve">
-    <value>Construisez toutes vos applications</value>
+    <value>Votre application démarre complète</value>
   </data>
   <data name="HomePanelSubtitle" xml:space="preserve">
-    <value>en utilisant ce que vous connaissez et aimez déjà</value>
+    <value>et elle vous appartient dès le premier jour</value>
   </data>
   <data name="LearnMore" xml:space="preserve">
     <value>En savoir plus</value>
@@ -1671,6 +1671,9 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   </data>
     <data name="OAuthErrorTwoFactorRequired" xml:space="preserve">
     <value>Cette application exige l'authentification à deux facteurs. Activez-la dans les paramètres de votre compte, reconnectez-vous, puis recommencez depuis l'application.</value>
+  </data>
+    <data name="OAuthErrorAccountChanged" xml:space="preserve">
+    <value>Vous avez changé de compte après l'affichage de cette demande. Vérifiez-la de nouveau avant de l'autoriser.</value>
   </data>
     <data name="OAuthConsentWorkspace" xml:space="preserve">
     <value>Espace de travail</value>

@@ -9,8 +9,8 @@ using Bunit;
 namespace Bit.Fabric.Tests.Features.Monitoring;
 
 /// <summary>
-/// A project's page, its environments and its people (bitfabric-internal/specs/monitoring.md, Projects, environments and
-/// their people), rendered in memory against stand-ins of the projects and monitorings apis.
+/// A project's page and its environments (bitfabric-internal/specs/monitoring.md, Projects and environments), rendered in
+/// memory against stand-ins of the projects and monitorings apis.
 /// </summary>
 [TestClass, TestCategory("UITest")]
 public class ProjectEnvironmentsTests
@@ -148,45 +148,6 @@ public class ProjectEnvironmentsTests
         Assert.Contains(link => link.GetAttribute("href") == $"{PageUrls.AddProject}?project={projectId}", cut.FindAll(".no-environment a"));
         A.CallTo(() => monitorings.GetMonitoring(A<Guid>._, A<CancellationToken>._)).MustNotHaveHappened();
     }
-
-    [TestMethod]
-    public async Task ItsPeople_Should_ListTheTeam_MembersFirst_AndAddOrTakeOffWithOneButton()
-    {
-        var projectId = Guid.NewGuid();
-        ProjectMemberDto jane = new() { UserId = Guid.NewGuid(), Name = "Jane", IsMember = true, AddedOn = DateTimeOffset.UtcNow, AlertRouteCount = 1 };
-        ProjectMemberDto omid = new() { UserId = Guid.NewGuid(), Name = "Omid", IsMember = true, AddedOn = DateTimeOffset.UtcNow };
-        ProjectMemberDto sara = new() { UserId = Guid.NewGuid(), Name = "Sara" };
-
-        var projects = A.Fake<IProjectsController>();
-        A.CallTo(() => projects.GetMembers(projectId, A<CancellationToken>._)).Returns([jane, omid, sara]);
-        A.CallTo(() => projects.AddMember(A<ProjectMemberRequestDto>._, A<CancellationToken>._))
-            .Returns([jane, omid, new ProjectMemberDto { UserId = sara.UserId, Name = "Sara", IsMember = true, AddedOn = DateTimeOffset.UtcNow }]);
-        A.CallTo(() => projects.RemoveMember(A<ProjectMemberRequestDto>._, A<CancellationToken>._))
-            .Returns([omid, new ProjectMemberDto { UserId = jane.UserId, Name = "Jane" }, sara]);
-
-        await using var server = await StartServer(projects, A.Fake<IMonitoringsController>());
-        await using var ctx = server.CreateBunitContext();
-
-        var cut = ctx.Render<ProjectMembers>(parameters => parameters.Add(p => p.ProjectId, projectId));
-
-        cut.WaitForAssertion(() => Assert.HasCount(3, cut.FindAll(".person")));
-        Assert.Contains("Its people", cut.Markup);
-        Assert.Contains("Gets its alerts", Person(cut, "Jane").TextContent, "A member whose alerts reach them says so.");
-        Assert.Contains("Works on it", Person(cut, "Omid").TextContent);
-        Assert.Contains("In the team", Person(cut, "Sara").TextContent, "Someone of the team who isn't on it.");
-        Assert.Contains("not-member", Person(cut, "Sara").GetAttribute("class"));
-
-        Person(cut, "Sara").QuerySelector("button")!.Click();
-        cut.WaitForAssertion(() => Assert.Contains("Works on it", Person(cut, "Sara").TextContent));
-        A.CallTo(() => projects.AddMember(A<ProjectMemberRequestDto>.That.Matches(request => request.ProjectId == projectId && request.UserId == sara.UserId), A<CancellationToken>._)).MustHaveHappenedOnceExactly();
-
-        Person(cut, "Jane").QuerySelector("button")!.Click();
-        cut.WaitForAssertion(() => Assert.Contains("In the team", Person(cut, "Jane").TextContent));
-        A.CallTo(() => projects.RemoveMember(A<ProjectMemberRequestDto>.That.Matches(request => request.ProjectId == projectId && request.UserId == jane.UserId), A<CancellationToken>._)).MustHaveHappenedOnceExactly();
-    }
-
-    private static AngleSharp.Dom.IElement Person(IRenderedComponent<ProjectMembers> cut, string name)
-        => cut.FindAll(".person").Single(person => person.TextContent.Contains(name));
 
     private async Task<AppTestServer> StartServer(IProjectsController projects, IMonitoringsController monitorings)
     {
