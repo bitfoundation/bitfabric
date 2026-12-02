@@ -2,7 +2,8 @@
 @* - src/Workbench/Components/Chrome/ChromeShell.razor *@
 @inherits AppComponentBase;
 
-<section>
+@* app-bottom-bar: the reconnect card (AppReconnectIndicator) sits above it rather than over it. *@
+<section class="app-bottom-bar">
     <BitNavBar FullWidth TItem="BitNavBarOption">
 
         @* Each links to the page under the current culture, and knows the page's other addresses (See MainLayout.AddCultureUrls).

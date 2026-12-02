@@ -57,9 +57,9 @@ public static class AppCliGuide
     public const string TelemetryOffLine = "bit telemetry off";
 
     /// <summary>The installer the one line runs, without a project to create: it installs the SDK and bit CLI for the user.</summary>
-    public static string WindowsInstallLine => $"powershell -c \"irm {NewProjectAnswers.InstallerHost}/install.ps1 | iex\"";
+    public static string WindowsInstallLine => $"powershell -c \"irm {NewProjectAnswers.InstallerHost}/install.ps1 -TimeoutSec {NewProjectAnswers.InstallerTimeoutSeconds} | iex\"";
 
-    public static string UnixInstallLine => $"curl -fsSL {NewProjectAnswers.InstallerHost}/install.sh | bash";
+    public static string UnixInstallLine => $"curl -fsSL --max-time {NewProjectAnswers.InstallerTimeoutSeconds} {NewProjectAnswers.InstallerHost}/install.sh | bash";
 
     /// <summary>The hero's conversation: the visitor asks in their own words, and their AI runs bit CLI.</summary>
     public static AppCliTurn[] Conversation(IStringLocalizer<AppStrings> l) =>
@@ -105,6 +105,7 @@ public static class AppCliGuide
         new("bit new", l[nameof(AppStrings.CliRefNew)]),
         new("bit setup", l[nameof(AppStrings.CliRefSetup)]),
         new("bit run", l[nameof(AppStrings.CliRefRun)]),
+        new("bit share", l[nameof(AppStrings.CliRefShare)]),
         new("bit codespace", l[nameof(AppStrings.CliRefCodespace)]),
         new("bit diff", l[nameof(AppStrings.CliRefDiff)]),
         new("bit doctor", l[nameof(AppStrings.CliRefDoctor)]),
@@ -112,8 +113,12 @@ public static class AppCliGuide
         new("bit clean", l[nameof(AppStrings.CliRefClean)]),
         new("bit rename", l[nameof(AppStrings.CliRefRename)]),
         new("bit remove", l[nameof(AppStrings.CliRefRemove)]),
+        new("bit worktree", l[nameof(AppStrings.CliRefWorktree)]),
         new("bit migration", l[nameof(AppStrings.CliRefMigration)]),
         new("bit api", l[nameof(AppStrings.CliRefApi)]),
+        new("bit check", l[nameof(AppStrings.CliRefCheck)]),
+        new("bit db", l[nameof(AppStrings.CliRefDb)]),
+        new("bit outdated", l[nameof(AppStrings.CliRefOutdated)]),
         new("bit translate", l[nameof(AppStrings.CliRefTranslate)]),
         new("bit decode", l[nameof(AppStrings.CliRefDecode)]),
         new("bit keys", l[nameof(AppStrings.CliRefKeys)]),
@@ -125,12 +130,15 @@ public static class AppCliGuide
         new("bit about", l[nameof(AppStrings.CliRefAbout)])
     ];
 
-    /// <summary>The ways to install it on its own: the one line's installers, or the package with the SDK already there.</summary>
-    public static AppCliInstall[] Installs(IStringLocalizer<AppStrings> l) =>
+    /// <summary>
+    /// The ways to install it on its own: the one line's installers, or the package with the SDK already there, at
+    /// <paramref name="version"/> (See IBitCliInstallVersion).
+    /// </summary>
+    public static AppCliInstall[] Installs(IStringLocalizer<AppStrings> l, string? version = null) =>
     [
         new(BitIconName.WindowsLogo, l[nameof(AppStrings.NewProjectWindows)], l[nameof(AppStrings.CliInstallWindowsText)], WindowsInstallLine),
         new(BitIconName.CommandPrompt, l[nameof(AppStrings.CliInstallUnix)], l[nameof(AppStrings.CliInstallUnixText)], UnixInstallLine),
-        new(BitIconName.Package, l[nameof(AppStrings.CliInstallSdk)], l[nameof(AppStrings.CliInstallSdkText)], NewProjectAnswers.ManualInstallLine)
+        new(BitIconName.Package, l[nameof(AppStrings.CliInstallSdk)], l[nameof(AppStrings.CliInstallSdkText)], NewProjectAnswers.ManualInstallLine(version))
     ];
 
     /// <summary>What the visitor can check for themselves: the source, the build and what it reports.</summary>
@@ -153,7 +161,7 @@ public static class AppCliGuide
     /// The page as Markdown for AI agents, in the order the page shows it. <paramref name="pageUrl"/> and
     /// <paramref name="getStartedUrl"/> are whole addresses on the host serving it.
     /// </summary>
-    public static string Markdown(IStringLocalizer<AppStrings> l, string pageUrl, string getStartedUrl)
+    public static string Markdown(IStringLocalizer<AppStrings> l, string pageUrl, string getStartedUrl, string? installVersion = null)
     {
         var md = new StringBuilder();
 
@@ -198,7 +206,7 @@ public static class AppCliGuide
 
         md.Append("## ").AppendLine(l[nameof(AppStrings.CliInstallTitle)]).AppendLine();
         md.AppendLine(l[nameof(AppStrings.CliInstallIntro)]).AppendLine();
-        foreach (var install in Installs(l))
+        foreach (var install in Installs(l, installVersion))
         {
             md.Append("### ").AppendLine(install.Title).AppendLine();
             md.AppendLine(install.Text).AppendLine();

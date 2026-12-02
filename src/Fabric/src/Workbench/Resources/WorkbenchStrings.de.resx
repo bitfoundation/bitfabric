@@ -249,6 +249,27 @@
     <data name="SearchPages" xml:space="preserve">
         <value>Seiten suchen</value>
     </data>
+    <data name="SectionHomeHint" xml:space="preserve">
+        <value>Was die Workbench ist und kann</value>
+    </data>
+    <data name="SectionPagesHint" xml:space="preserve">
+        <value>Die Seiten deiner App mit Beispieldaten</value>
+    </data>
+    <data name="SectionBoardsHint" xml:space="preserve">
+        <value>Was deine Agenten dir zeigen</value>
+    </data>
+    <data name="SectionProgressHint" xml:space="preserve">
+        <value>Die langen Aufgaben und Fragen deiner Agenten</value>
+    </data>
+    <data name="SearchBoards" xml:space="preserve">
+        <value>Boards suchen</value>
+    </data>
+    <data name="SearchTasks" xml:space="preserve">
+        <value>Aufgaben suchen</value>
+    </data>
+    <data name="NoSearchMatches" xml:space="preserve">
+        <value>Nichts passt zu deiner Suche.</value>
+    </data>
     <data name="PageNotFound" xml:space="preserve">
         <value>Diese Seite ist nicht auf der Werkbank.</value>
     </data>
@@ -1799,9 +1820,6 @@
     </data>
     <data name="HomeWhyLiveTitle" xml:space="preserve">
         <value>Live mit Ihrem KI-Agenten prüfen</value>
-    </data>
-    <data name="HomeWhyLiveText" xml:space="preserve">
-        <value>Heften Sie einen Kommentar an eine beliebige Stelle einer Seite, getippt oder gesprochen. Auf Ihrem eigenen Computer erhält Ihr Coding-Agent ihn, während Sie schreiben, ändert die Seite, antwortet auf den Kommentar und hakt ihn ab. Funktioniert mit Claude Code, Codex, Copilot, Gemini, Junie und Cursor.</value>
     </data>
     <data name="TourLiveText" xml:space="preserve">
         <value>Heften Sie einen Kommentar an eine beliebige Stelle einer Seite, getippt oder gesprochen: Das Mikrofon neben Senden macht aus Ihrer Stimme Text. Auf Ihrem eigenen Computer erhält Ihr Coding-Agent ihn, während Sie schreiben, ändert die Seite, antwortet auf den Kommentar und hakt ihn ab. Funktioniert mit Claude Code, Codex, Copilot, Gemini, Junie und Cursor. Probieren Sie es jetzt: Schreiben Sie Ihren Kommentar und senden Sie ihn.</value>
@@ -4218,6 +4236,9 @@
     <data name="ProgressUseSuggestion" xml:space="preserve">
         <value>Vorschlag übernehmen</value>
     </data>
+    <data name="ProgressRecommended" xml:space="preserve">
+        <value>Empfohlen</value>
+    </data>
     <data name="ProgressAnswerFailed" xml:space="preserve">
         <value>Diese Frage wurde inzwischen beantwortet oder zurückgezogen.</value>
     </data>
@@ -4256,6 +4277,9 @@
     </data>
     <data name="ProgressEntryStepDone" xml:space="preserve">
         <value>Erledigt: {0}</value>
+    </data>
+    <data name="ProgressEntryBoardSubmitted" xml:space="preserve">
+        <value>Abgesendet: {0}</value>
     </data>
     <data name="ProgressAgentNeedsYou" xml:space="preserve">
         <value>{0} braucht Sie</value>
@@ -4403,5 +4427,146 @@
     </data>
     <data name="ProgressPlanOutline" xml:space="preserve">
         <value>Inhalt</value>
+    </data>
+    <data name="Home" xml:space="preserve">
+        <value>Start</value>
+    </data>
+    <data name="WorkbenchSections" xml:space="preserve">
+        <value>Bereiche der Werkbank</value>
+    </data>
+    <data name="AllBoards" xml:space="preserve">
+        <value>Alle Boards</value>
+    </data>
+    <data name="BoardKindHowItWorks" xml:space="preserve">
+        <value>So funktioniert es</value>
+    </data>
+    <data name="BoardKindComparison" xml:space="preserve">
+        <value>Vergleiche</value>
+    </data>
+    <data name="BoardKindPlan" xml:space="preserve">
+        <value>Pläne</value>
+    </data>
+    <data name="BoardKindReport" xml:space="preserve">
+        <value>Berichte</value>
+    </data>
+    <data name="BoardVersion" xml:space="preserve">
+        <value>Version {0}</value>
+    </data>
+    <data name="BoardVersions" xml:space="preserve">
+        <value>Was sich geändert hat</value>
+    </data>
+    <data name="HomeAgentPageTitle" xml:space="preserve">
+        <value>Werkbank · Wo Ihr KI-Agent an der App arbeitet und Sie ihn steuern</value>
+    </data>
+    <data name="HomeAgentHeadline" xml:space="preserve">
+        <value>Wo Ihr KI-Agent an der App arbeitet und Sie ihn steuern.</value>
+    </data>
+    <data name="HomeAgentLead" xml:space="preserve">
+        <value>Ihr KI-Agent baut hier jede Seite auf Beispieldaten, in jedem Szenario und jedem Zustand, und prüft sie nach späteren Änderungen erneut. Er erklärt Ihnen Dinge als interaktive Boards, und Sie zeigen, was sich ändern soll, auch per Stimme, verfolgen seine langen Aufgaben, entscheiden und antworten. Alles in Ihrem Projekt, mit den Komponenten und dem Theme Ihrer App.</value>
+    </data>
+    <data name="HomeForWhoTitle" xml:space="preserve">
+        <value>Für wen die Werkbank ist</value>
+    </data>
+    <data name="HomeForWhoSubtitle" xml:space="preserve">
+        <value>Vor allem für Ihren KI-Agenten. Sie schauen vorbei, um zu zeigen, zu entscheiden, zu antworten und sich anzusehen, was er erklärt.</value>
+    </data>
+    <data name="HomeBigAgentBadge" xml:space="preserve">
+        <value>Hauptnutzer</value>
+    </data>
+    <data name="HomeBigAgentTitle" xml:space="preserve">
+        <value>Ihr KI-Agent</value>
+    </data>
+    <data name="HomeBigAgentText" xml:space="preserve">
+        <value>Er baut hier jede Seite in verschiedenen Szenarien und Datenzuständen. Nach späteren Änderungen kommt er zurück und probiert sie von Hand in einem echten Browser aus, um sicherzugehen, dass nichts kaputtgegangen ist.</value>
+    </data>
+    <data name="HomeBigAgentNote" xml:space="preserve">
+        <value>Ihr Projekt hat auch automatisierte Tests.</value>
+    </data>
+    <data name="HomeBigYouBadge" xml:space="preserve">
+        <value>Für Sie</value>
+    </data>
+    <data name="HomeBigFeedbackTitle" xml:space="preserve">
+        <value>Darauf zeigen und sagen, was sich ändern soll</value>
+    </data>
+    <data name="HomeBigFeedbackText" xml:space="preserve">
+        <value>Wählen Sie einen beliebigen Teil einer Seite aus und hinterlassen Sie Ihr Feedback, getippt oder gesprochen. Ihr Agent erhält es, während Sie schreiben, ändert die Seite und antwortet Ihnen direkt dort.</value>
+    </data>
+    <data name="HomeBigProgressTitle" xml:space="preserve">
+        <value>Eine Aufgabe verfolgen und entscheiden</value>
+    </data>
+    <data name="HomeBigProgressText" xml:space="preserve">
+        <value>Sehen Sie, wie eine lange Aufgabe läuft, etwa eine Bereitstellung oder eine neue Funktion, treffen Sie die Entscheidungen, die sie braucht, und beantworten Sie ihre Fragen mit einem Klick, ein paar Worten oder Ihrer Stimme.</value>
+    </data>
+    <data name="HomeBigBoardsTitle" xml:space="preserve">
+        <value>Interaktive, visuelle Dokumentation</value>
+    </data>
+    <data name="HomeBigBoardsText" xml:space="preserve">
+        <value>Fragen Sie, wie etwas funktioniert, lassen Sie Optionen abwägen oder einen Plan machen, und Ihr Agent antwortet mit einem Board statt eines langen Texts: Seiten Ihrer App, mit Pfeilen verbunden, Diagramme und Zahlen zum Ausprobieren.</value>
+    </data>
+    <data name="HomeCardRealTitle" xml:space="preserve">
+        <value>Echte Komponenten</value>
+    </data>
+    <data name="HomeCardRealText" xml:space="preserve">
+        <value>Dieselben bit BlazorUI-Komponenten, dasselbe Design und dieselben Stile wie Ihre App, sodass alles, was Sie freigeben, nach dem Einbau genauso aussieht.</value>
+    </data>
+    <data name="HomeCardStatesTitle" xml:space="preserve">
+        <value>Jeder Zustand</value>
+    </data>
+    <data name="HomeCardStatesText" xml:space="preserve">
+        <value>Ladende, leere, fehlerhafte, unvollständige und langsame Daten, nur einen Klick entfernt.</value>
+    </data>
+    <data name="HomeCardDevicesTitle" xml:space="preserve">
+        <value>Jedes Gerät</value>
+    </data>
+    <data name="HomeCardDevicesText" xml:space="preserve">
+        <value>Smartphones, Tablets und Desktops in echter Größe, hell und dunkel und in jeder Sprache.</value>
+    </data>
+    <data name="HomeCardStoresTitle" xml:space="preserve">
+        <value>Store-Screenshots</value>
+    </data>
+    <data name="HomeCardStoresText" xml:space="preserve">
+        <value>Pixelgenaue Bilder für App Store, Google Play und Microsoft Store, mit Hintergrund und Beschriftung.</value>
+    </data>
+    <data name="HomeCardHeadStartTitle" xml:space="preserve">
+        <value>Ein Vorsprung</value>
+    </data>
+    <data name="HomeCardHeadStartText" xml:space="preserve">
+        <value>Fertige Seiten, die Sie übernehmen oder von denen Sie lernen können, etwa ein Kassen-Dashboard und ein Schichtplaner.</value>
+    </data>
+    <data name="HomeCardSafeTitle" xml:space="preserve">
+        <value>Gefahrlos ausprobieren</value>
+    </data>
+    <data name="HomeCardSafeText" xml:space="preserve">
+        <value>Nichts hier spricht mit Ihrer API oder Datenbank, daher beschädigt eine Idee nie Ihre App oder ihre Daten.</value>
+    </data>
+    <data name="HomeCardManyAppsTitle" xml:space="preserve">
+        <value>Mehrere Apps</value>
+    </data>
+    <data name="HomeCardManyAppsText" xml:space="preserve">
+        <value>Jede Ihrer Apps nebeneinander, jede mit ihrem eigenen Design.</value>
+    </data>
+    <data name="HomeCardAgentsTitle" xml:space="preserve">
+        <value>Jeder KI-Agent</value>
+    </data>
+    <data name="HomeCardAgentsText" xml:space="preserve">
+        <value>Claude Code, Codex, Copilot, Gemini, Junie oder Cursor. Claude Design oder Figma sind nicht nötig.</value>
+    </data>
+    <data name="HomeCardCustomizeTitle" xml:space="preserve">
+        <value>Die Werkbank selbst ändern</value>
+    </data>
+    <data name="HomeCardCustomizeText" xml:space="preserve">
+        <value>Bitten Sie Ihren Agenten, die Werkzeuge, Geräte und Zustände hinzuzufügen, die Ihr Team braucht.</value>
+    </data>
+    <data name="HomeBoardsPointPages" xml:space="preserve">
+        <value>Ein Ablauf auf den eigenen Seiten Ihrer App, mit Pfeilen verbunden</value>
+    </data>
+    <data name="ZoomIn" xml:space="preserve">
+        <value>Vergrößern</value>
+    </data>
+    <data name="ZoomOut" xml:space="preserve">
+        <value>Verkleinern</value>
+    </data>
+    <data name="HomeWhyLiveText" xml:space="preserve">
+        <value>Heften Sie einen Kommentar an eine beliebige Stelle einer Seite, getippt oder gesprochen. Auf Ihrem eigenen Computer erhält Ihr Coding-Agent ihn, während Sie schreiben, ändert die Seite, antwortet auf den Kommentar und hakt ihn ab. Funktioniert mit Claude Code, Codex, Copilot, Gemini, Junie und Cursor.</value>
     </data>
 </root>

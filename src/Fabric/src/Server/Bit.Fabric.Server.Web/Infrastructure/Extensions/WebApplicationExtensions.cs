@@ -2,8 +2,11 @@ using System.Reflection;
 using System.Runtime.Loader;
 using System.Text.RegularExpressions;
 using Bit.Fabric.Client.Core.Components.Pages.Home;
+using Bit.Fabric.Client.Core.Infrastructure.Services.Contracts;
+using Bit.Fabric.Server.Shared.Features.ReleaseNotes;
 using Bit.Fabric.Server.Web.Infrastructure.Services;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Components.Endpoints;
 using Microsoft.AspNetCore.Http.Extensions;
 using Microsoft.AspNetCore.StaticFiles;
 using Microsoft.Net.Http.Headers;
@@ -145,6 +148,31 @@ public static partial class WebApplicationExtensions
             return app;
         }
 
+        /// <summary>
+        /// Sends an address under /releases that names a version without release notes to the not-found page, which answers
+        /// 404, as an address no page has is: <c>ReleasesPage</c> takes any version from its address, and only
+        /// <see cref="ReleaseNotesCatalog"/> knows which have notes.
+        /// </summary>
+        public WebApplication UseUnknownReleaseRedirection()
+        {
+            app.Use(async (context, next) =>
+            {
+                if ((HttpMethods.IsGet(context.Request.Method) || HttpMethods.IsHead(context.Request.Method))
+                    && context.GetEndpoint()?.Metadata.OfType<ComponentTypeMetadata>().Any(metadata => metadata.Type == typeof(ReleasesPage)) is true
+                    && context.GetRouteValue(nameof(ReleasesPage.Version)) is string version
+                    && ReleaseNotesCatalog.Find(version) is null)
+                {
+                    context.Response.GetTypedHeaders().CacheControl = new() { NoStore = true, Private = true };
+                    context.Response.Redirect($"{PageUrls.NotFound}{QueryString.Create("url", context.Request.GetEncodedPathAndQuery())}");
+                    return;
+                }
+
+                await next(context);
+            });
+
+            return app;
+        }
+
         public WebApplication UseSiteMap()
         {
             const string siteMapHeader = @"<?xml version=""1.0"" encoding=""UTF-8""?>
@@ -208,14 +236,19 @@ public static partial class WebApplicationExtensions
             // https://llmstxt.org - a markdown file that tells AI agents what the site is and which of its pages to read.
             // Written by hand for bit Fabric (Seo/llms.txt) rather than made of PageUrls' descriptions, which describe the
             // template's pages, those that need an account included. Its links carry this host's own address, so the Test
-            // site's lead to the Test site.
-            var llmsTxt = ReadSeoFile("llms.txt");
+            // site's lead to the Test site. Its {{Releases}} is a link to each version's release notes, newest first.
+            var llmsTxt = ReadSeoFile("llms.txt").Replace("{{Releases}}",
+                string.Join(", ", ReleaseNotesCatalog.All.Select(notes => $"[{notes.Version}]({{{{Origin}}}}/en-US{PageUrls.Release(notes.Version)})")),
+                StringComparison.Ordinal);
 
-            app.MapGet("/llms.txt", [AppResponseCache(SharedMaxAge = 3600 * 24 * 7)] async (context) =>
+            app.MapGet("/llms.txt", [AppResponseCache(SharedMaxAge = 3600 * 24 * 7)] async (HttpContext context, AbsoluteServerAddressProvider serverAddress) =>
             {
                 context.Response.Headers.ContentType = "text/plain; charset=utf-8";
 
-                await context.Response.WriteAsync(WithOrigin(llmsTxt, context), context.RequestAborted);
+                // bit Fabric's public MCP server is on the api's address, which an evaluating AI asks first (See PublicMcp).
+                var text = WithOrigin(llmsTxt, context).Replace("{{PublicMcp}}", PublicMcp.Address(serverAddress), StringComparison.Ordinal);
+
+                await context.Response.WriteAsync(text, context.RequestAborted);
             }).CacheOutput("AppResponseCachePolicy").WithTags("Sitemaps");
 
             // /pricing as Markdown for AI agents, which the page links from its head. AppPricing writes it from the texts and
@@ -256,14 +289,15 @@ public static partial class WebApplicationExtensions
 
             // /cli as Markdown for AI agents, which the page links from its head. AppCliGuide writes it from the texts the page
             // renders, so the two can't say different things; in English, with links that carry this host's own address.
-            app.MapGet(AppCliGuide.MarkdownUrl, [AppResponseCache(SharedMaxAge = 3600 * 24)] async (HttpContext context, IStringLocalizer<AppStrings> localizer) =>
+            app.MapGet(AppCliGuide.MarkdownUrl, [AppResponseCache(SharedMaxAge = 3600 * 24)] async (HttpContext context, IStringLocalizer<AppStrings> localizer, IBitCliInstallVersion installVersion) =>
             {
                 CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = CultureInfoManager.DefaultCulture;
 
                 var origin = context.Request.GetBaseUrl().ToString().TrimEnd('/');
                 var markdown = AppCliGuide.Markdown(localizer,
                     pageUrl: $"{origin}{CultureInfoManager.GetCurrentCultureUrl(PageUrls.Cli)}",
-                    getStartedUrl: $"{origin}{CultureInfoManager.GetCurrentCultureUrl(PageUrls.NewProject)}");
+                    getStartedUrl: $"{origin}{CultureInfoManager.GetCurrentCultureUrl(PageUrls.NewProject)}",
+                    installVersion: await installVersion.Get(context.RequestAborted));
 
                 context.Response.Headers.ContentType = "text/plain; charset=utf-8";
 
@@ -271,13 +305,13 @@ public static partial class WebApplicationExtensions
             }).CacheOutput("AppResponseCachePolicy").WithTags("Sitemaps");
 
             // The short brief an AI evaluating bit Fabric reads first, which llms.txt points to (See EvaluationBrief).
-            app.MapGet(EvaluationBrief.MarkdownUrl, [AppResponseCache(SharedMaxAge = 3600 * 24)] async (HttpContext context, IStringLocalizer<AppStrings> localizer) =>
+            app.MapGet(EvaluationBrief.MarkdownUrl, [AppResponseCache(SharedMaxAge = 3600 * 24)] async (HttpContext context, IStringLocalizer<AppStrings> localizer, AbsoluteServerAddressProvider serverAddress) =>
             {
                 CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = CultureInfoManager.DefaultCulture;
 
                 context.Response.Headers.ContentType = "text/plain; charset=utf-8";
 
-                await context.Response.WriteAsync(EvaluationBrief.Markdown(localizer, context.Request.GetBaseUrl()), context.RequestAborted);
+                await context.Response.WriteAsync(EvaluationBrief.Markdown(localizer, context.Request.GetBaseUrl(), PublicMcp.Address(serverAddress)), context.RequestAborted);
             }).CacheOutput("AppResponseCachePolicy").WithTags("Sitemaps");
 
             // Every other public page as Markdown, made from what the page pre-renders (See PageMarkdown), and all of them in one
@@ -303,10 +337,10 @@ public static partial class WebApplicationExtensions
                 }).CacheOutput("AppResponseCachePolicy").WithTags("Sitemaps");
             }
 
-            app.MapGet("/llms-full.txt", [AppResponseCache(SharedMaxAge = 3600 * 24)] async (HttpContext context, PageMarkdown pageMarkdown) =>
+            app.MapGet("/llms-full.txt", [AppResponseCache(SharedMaxAge = 3600 * 24)] async (HttpContext context, PageMarkdown pageMarkdown, AbsoluteServerAddressProvider serverAddress) =>
             {
                 // A page that can't be read fails the whole file rather than leaving it out: a 503 isn't cached, a partial site would be.
-                if (await pageMarkdown.All(markdownPages, context.Request.GetBaseUrl(), context.RequestAborted) is not { } full)
+                if (await pageMarkdown.All(markdownPages, context.Request.GetBaseUrl(), PublicMcp.Address(serverAddress), context.RequestAborted) is not { } full)
                 {
                     context.Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
                     return;

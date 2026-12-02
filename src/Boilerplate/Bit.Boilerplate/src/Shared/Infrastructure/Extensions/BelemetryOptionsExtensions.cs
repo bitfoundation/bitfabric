@@ -14,6 +14,9 @@ public static class BelemetryOptionsExtensions
 
             options.Browser.TrackPageVisitTime = true;
 
+            // deployment.environment.name, which OTLP backends filter on. Test builds pass -p:Environment=Test (See AppEnvironment).
+            options.Environment ??= AppEnvironment.Current;
+
             // The clients have no endpoint but this one (See GetBelemetryOtlpEndpoint).
             var browserEndpoint = configuration.GetBelemetryOtlpEndpoint();
             var endpoint = configuration["OTEL_EXPORTER_OTLP_ENDPOINT"];
@@ -45,6 +48,11 @@ public static class BelemetryOptionsExtensions
             if (options.AzureMonitorExporters.Count is 0 && string.IsNullOrWhiteSpace(configuration["ApplicationInsights:ConnectionString"]) is false)
             {
                 options.AddAzureMonitorExporter(configuration["ApplicationInsights:ConnectionString"]!);
+
+                // Application Insights tells apps apart by their cloud role, [service.namespace]/service.name, and reads no
+                // environment: with the environment as the namespace, the environments that share a resource stay apart
+                // ([Production]/serverapi, [Test]/serverapi, [Test]/Boilerplate.Client.Web).
+                options.ServiceNamespace ??= AppEnvironment.Current;
             }
             //#endif
 

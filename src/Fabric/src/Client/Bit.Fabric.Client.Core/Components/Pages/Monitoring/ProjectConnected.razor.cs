@@ -31,6 +31,13 @@ public partial class ProjectConnected
 
     private static string ForwardIcon => CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? BitIconName.Back : BitIconName.Forward;
 
+    /// <summary>
+    /// It joined the project of the id its app reports, which already had an environment of the name it came with, so it
+    /// took its address's host as its name (See ProjectLinker), and the page says so rather than leaving it to be found.
+    /// </summary>
+    private static bool IsNamedAfterItsAddress(MonitoringDto project)
+        => Uri.TryCreate(project.Address, UriKind.Absolute, out var address) && string.Equals(project.Environment, address.Host, StringComparison.OrdinalIgnoreCase);
+
     protected override async Task OnInitAsync()
     {
         await base.OnInitAsync();

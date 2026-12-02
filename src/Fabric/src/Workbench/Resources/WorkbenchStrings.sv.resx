@@ -249,6 +249,27 @@
     <data name="SearchPages" xml:space="preserve">
         <value>Sök sidor</value>
     </data>
+    <data name="SectionHomeHint" xml:space="preserve">
+        <value>Vad Workbench är och gör</value>
+    </data>
+    <data name="SectionPagesHint" xml:space="preserve">
+        <value>Appens sidor med exempeldata</value>
+    </data>
+    <data name="SectionBoardsHint" xml:space="preserve">
+        <value>Det dina agenter visar dig</value>
+    </data>
+    <data name="SectionProgressHint" xml:space="preserve">
+        <value>Dina agenters långa uppgifter och frågor</value>
+    </data>
+    <data name="SearchBoards" xml:space="preserve">
+        <value>Sök tavlor</value>
+    </data>
+    <data name="SearchTasks" xml:space="preserve">
+        <value>Sök uppgifter</value>
+    </data>
+    <data name="NoSearchMatches" xml:space="preserve">
+        <value>Inget matchar din sökning.</value>
+    </data>
     <data name="PageNotFound" xml:space="preserve">
         <value>Den här sidan finns inte på arbetsbänken.</value>
     </data>
@@ -1799,9 +1820,6 @@
     </data>
     <data name="HomeWhyLiveTitle" xml:space="preserve">
         <value>Granska live med din AI-agent</value>
-    </data>
-    <data name="HomeWhyLiveText" xml:space="preserve">
-        <value>Fäst en kommentar var som helst på en sida, skriven eller talad. På din egen dator får din kodagent den medan du skriver, ändrar sidan, svarar på kommentaren och bockar av den. Fungerar med Claude Code, Codex, Copilot, Gemini, Junie och Cursor.</value>
     </data>
     <data name="TourLiveText" xml:space="preserve">
         <value>Fäst en kommentar var som helst på en sida, skriven eller talad: mikrofonen bredvid Skicka gör om din röst till text. På din egen dator får din kodagent den medan du skriver, ändrar sidan, svarar på kommentaren och bockar av den. Fungerar med Claude Code, Codex, Copilot, Gemini, Junie och Cursor. Prova nu: skriv din kommentar och skicka den.</value>
@@ -4218,6 +4236,9 @@
     <data name="ProgressUseSuggestion" xml:space="preserve">
         <value>Använd förslaget</value>
     </data>
+    <data name="ProgressRecommended" xml:space="preserve">
+        <value>Rekommenderas</value>
+    </data>
     <data name="ProgressAnswerFailed" xml:space="preserve">
         <value>Frågan har besvarats eller dragits tillbaka under tiden.</value>
     </data>
@@ -4256,6 +4277,9 @@
     </data>
     <data name="ProgressEntryStepDone" xml:space="preserve">
         <value>Klart: {0}</value>
+    </data>
+    <data name="ProgressEntryBoardSubmitted" xml:space="preserve">
+        <value>Skickat: {0}</value>
     </data>
     <data name="ProgressAgentNeedsYou" xml:space="preserve">
         <value>{0} behöver dig</value>
@@ -4403,5 +4427,146 @@
     </data>
     <data name="ProgressPlanOutline" xml:space="preserve">
         <value>Innehåll</value>
+    </data>
+    <data name="Home" xml:space="preserve">
+        <value>Start</value>
+    </data>
+    <data name="WorkbenchSections" xml:space="preserve">
+        <value>Arbetsbänkens delar</value>
+    </data>
+    <data name="AllBoards" xml:space="preserve">
+        <value>Alla tavlor</value>
+    </data>
+    <data name="BoardKindHowItWorks" xml:space="preserve">
+        <value>Så fungerar det</value>
+    </data>
+    <data name="BoardKindComparison" xml:space="preserve">
+        <value>Jämförelser</value>
+    </data>
+    <data name="BoardKindPlan" xml:space="preserve">
+        <value>Planer</value>
+    </data>
+    <data name="BoardKindReport" xml:space="preserve">
+        <value>Rapporter</value>
+    </data>
+    <data name="BoardVersion" xml:space="preserve">
+        <value>Version {0}</value>
+    </data>
+    <data name="BoardVersions" xml:space="preserve">
+        <value>Vad som har ändrats</value>
+    </data>
+    <data name="HomeAgentPageTitle" xml:space="preserve">
+        <value>Arbetsbänk · Där din AI-agent arbetar med appen och du styr den</value>
+    </data>
+    <data name="HomeAgentHeadline" xml:space="preserve">
+        <value>Där din AI-agent arbetar med appen och du styr den.</value>
+    </data>
+    <data name="HomeAgentLead" xml:space="preserve">
+        <value>Din AI-agent bygger varje sida här på exempeldata, i varje scenario och tillstånd, och kontrollerar den igen efter senare ändringar. Den förklarar saker för dig som interaktiva tavlor, och du pekar ut vad som ska ändras, även med rösten, följer dess långa uppgifter, fattar beslut och svarar. Allt i ditt eget projekt, med appens egna komponenter och tema.</value>
+    </data>
+    <data name="HomeForWhoTitle" xml:space="preserve">
+        <value>Vem arbetsbänken är till för</value>
+    </data>
+    <data name="HomeForWhoSubtitle" xml:space="preserve">
+        <value>Främst din AI-agent. Du kommer in för att peka, bestämma, svara och se vad den förklarar.</value>
+    </data>
+    <data name="HomeBigAgentBadge" xml:space="preserve">
+        <value>Huvudanvändaren</value>
+    </data>
+    <data name="HomeBigAgentTitle" xml:space="preserve">
+        <value>Din AI-agent</value>
+    </data>
+    <data name="HomeBigAgentText" xml:space="preserve">
+        <value>Den bygger varje sida här i olika scenarier och datalägen. Efter senare ändringar kommer den tillbaka och provar dem för hand i en riktig webbläsare, för att se att inget har gått sönder.</value>
+    </data>
+    <data name="HomeBigAgentNote" xml:space="preserve">
+        <value>Ditt projekt har även automatiska tester.</value>
+    </data>
+    <data name="HomeBigYouBadge" xml:space="preserve">
+        <value>För dig</value>
+    </data>
+    <data name="HomeBigFeedbackTitle" xml:space="preserve">
+        <value>Peka på det och säg vad som ska ändras</value>
+    </data>
+    <data name="HomeBigFeedbackText" xml:space="preserve">
+        <value>Markera valfri del av en sida och lämna din feedback, skriven eller talad. Din agent får den medan du skriver, ändrar sidan och svarar dig direkt där.</value>
+    </data>
+    <data name="HomeBigProgressTitle" xml:space="preserve">
+        <value>Följ en uppgift och bestäm</value>
+    </data>
+    <data name="HomeBigProgressText" xml:space="preserve">
+        <value>Se hur en lång uppgift går, som en driftsättning eller en ny funktion, fatta de beslut den behöver och svara på dess frågor med ett klick, några ord eller din röst.</value>
+    </data>
+    <data name="HomeBigBoardsTitle" xml:space="preserve">
+        <value>Interaktiv, visuell dokumentation</value>
+    </data>
+    <data name="HomeBigBoardsText" xml:space="preserve">
+        <value>Fråga hur något fungerar, be om att väga alternativ eller om en plan, så svarar din agent med en tavla i stället för en lång text: appens sidor sammanbundna med pilar, diagram och siffror du kan pröva.</value>
+    </data>
+    <data name="HomeCardRealTitle" xml:space="preserve">
+        <value>Riktiga komponenter</value>
+    </data>
+    <data name="HomeCardRealText" xml:space="preserve">
+        <value>Samma bit BlazorUI-komponenter, tema och stilar som din app, så det du godkänner ser likadant ut när det väl är byggt.</value>
+    </data>
+    <data name="HomeCardStatesTitle" xml:space="preserve">
+        <value>Varje läge</value>
+    </data>
+    <data name="HomeCardStatesText" xml:space="preserve">
+        <value>Laddning, tomt läge, fel, ofullständiga och långsamma data, ett klick bort.</value>
+    </data>
+    <data name="HomeCardDevicesTitle" xml:space="preserve">
+        <value>Varje enhet</value>
+    </data>
+    <data name="HomeCardDevicesText" xml:space="preserve">
+        <value>Telefoner, surfplattor och datorer i verklig storlek, i ljust och mörkt läge och på alla språk.</value>
+    </data>
+    <data name="HomeCardStoresTitle" xml:space="preserve">
+        <value>Skärmbilder för appbutiker</value>
+    </data>
+    <data name="HomeCardStoresText" xml:space="preserve">
+        <value>Pixelexakta bilder för App Store, Google Play och Microsoft Store, med bakgrund och bildtext.</value>
+    </data>
+    <data name="HomeCardHeadStartTitle" xml:space="preserve">
+        <value>Ett försprång</value>
+    </data>
+    <data name="HomeCardHeadStartText" xml:space="preserve">
+        <value>Färdiga sidor att återanvända eller lära av, till exempel en kassaöversikt och en schemaplanerare.</value>
+    </data>
+    <data name="HomeCardSafeTitle" xml:space="preserve">
+        <value>Tryggt att prova</value>
+    </data>
+    <data name="HomeCardSafeText" xml:space="preserve">
+        <value>Inget här pratar med ditt API eller din databas, så en idé förstör aldrig din app eller dess data.</value>
+    </data>
+    <data name="HomeCardManyAppsTitle" xml:space="preserve">
+        <value>Flera appar</value>
+    </data>
+    <data name="HomeCardManyAppsText" xml:space="preserve">
+        <value>Alla dina appar sida vid sida, var och en med sitt eget tema.</value>
+    </data>
+    <data name="HomeCardAgentsTitle" xml:space="preserve">
+        <value>Valfri AI-agent</value>
+    </data>
+    <data name="HomeCardAgentsText" xml:space="preserve">
+        <value>Claude Code, Codex, Copilot, Gemini, Junie eller Cursor. Varken Claude Design eller Figma behövs.</value>
+    </data>
+    <data name="HomeCardCustomizeTitle" xml:space="preserve">
+        <value>Ändra själva arbetsbänken</value>
+    </data>
+    <data name="HomeCardCustomizeText" xml:space="preserve">
+        <value>Be din agent lägga till de verktyg, enheter och tillstånd som ditt team behöver.</value>
+    </data>
+    <data name="HomeBoardsPointPages" xml:space="preserve">
+        <value>En process på appens egna sidor, sammanbundna med pilar</value>
+    </data>
+    <data name="ZoomIn" xml:space="preserve">
+        <value>Zooma in</value>
+    </data>
+    <data name="ZoomOut" xml:space="preserve">
+        <value>Zooma ut</value>
+    </data>
+    <data name="HomeWhyLiveText" xml:space="preserve">
+        <value>Fäst en kommentar var som helst på en sida, skriven eller talad. På din egen dator får din kodagent den medan du skriver, ändrar sidan, svarar på kommentaren och bockar av den. Fungerar med Claude Code, Codex, Copilot, Gemini, Junie och Cursor.</value>
     </data>
 </root>

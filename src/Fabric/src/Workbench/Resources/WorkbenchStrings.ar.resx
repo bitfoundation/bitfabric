@@ -249,6 +249,27 @@
     <data name="SearchPages" xml:space="preserve">
         <value>البحث في الصفحات</value>
     </data>
+    <data name="SectionHomeHint" xml:space="preserve">
+        <value>ما هي منصة العمل وما تفعله</value>
+    </data>
+    <data name="SectionPagesHint" xml:space="preserve">
+        <value>صفحات تطبيقك على بيانات تجريبية</value>
+    </data>
+    <data name="SectionBoardsHint" xml:space="preserve">
+        <value>ما يعرضه عليك وكلاؤك</value>
+    </data>
+    <data name="SectionProgressHint" xml:space="preserve">
+        <value>مهام وكلائك الطويلة وأسئلتهم</value>
+    </data>
+    <data name="SearchBoards" xml:space="preserve">
+        <value>البحث في اللوحات</value>
+    </data>
+    <data name="SearchTasks" xml:space="preserve">
+        <value>البحث في المهام</value>
+    </data>
+    <data name="NoSearchMatches" xml:space="preserve">
+        <value>لا شيء يطابق بحثك.</value>
+    </data>
     <data name="PageNotFound" xml:space="preserve">
         <value>هذه الصفحة غير موجودة في منضدة العمل.</value>
     </data>
@@ -1799,9 +1820,6 @@
     </data>
     <data name="HomeWhyLiveTitle" xml:space="preserve">
         <value>راجع مباشرةً مع وكيل الذكاء الاصطناعي الخاص بك</value>
-    </data>
-    <data name="HomeWhyLiveText" xml:space="preserve">
-        <value>ثبّت تعليقًا على أي موضع في الصفحة، كتابةً أو صوتًا. على حاسوبك، يتلقاه وكيل البرمجة أثناء كتابتك، فيغيّر الصفحة ويرد على التعليق ويعلّمه منجزًا. يعمل مع Claude Code وCodex وCopilot وGemini وJunie وCursor.</value>
     </data>
     <data name="TourLiveText" xml:space="preserve">
         <value>ثبّت تعليقًا على أي موضع في الصفحة، كتابةً أو صوتًا: يحوّل الميكروفون بجانب زر الإرسال صوتك إلى نص. على حاسوبك، يتلقاه وكيل البرمجة أثناء كتابتك، فيغيّر الصفحة ويرد على التعليق ويعلّمه منجزًا. يعمل مع Claude Code وCodex وCopilot وGemini وJunie وCursor. جرّب الآن: اكتب تعليقك وأرسله.</value>
@@ -4218,6 +4236,9 @@
     <data name="ProgressUseSuggestion" xml:space="preserve">
         <value>استخدم الاقتراح</value>
     </data>
+    <data name="ProgressRecommended" xml:space="preserve">
+        <value>موصى به</value>
+    </data>
     <data name="ProgressAnswerFailed" xml:space="preserve">
         <value>تمت الإجابة عن هذا السؤال أو سُحب في الأثناء.</value>
     </data>
@@ -4256,6 +4277,9 @@
     </data>
     <data name="ProgressEntryStepDone" xml:space="preserve">
         <value>تم: {0}</value>
+    </data>
+    <data name="ProgressEntryBoardSubmitted" xml:space="preserve">
+        <value>تم الإرسال: {0}</value>
     </data>
     <data name="ProgressAgentNeedsYou" xml:space="preserve">
         <value>{0} بحاجة إليك</value>
@@ -4403,5 +4427,146 @@
     </data>
     <data name="ProgressPlanOutline" xml:space="preserve">
         <value>المحتويات</value>
+    </data>
+    <data name="Home" xml:space="preserve">
+        <value>الرئيسية</value>
+    </data>
+    <data name="WorkbenchSections" xml:space="preserve">
+        <value>أقسام منضدة العمل</value>
+    </data>
+    <data name="AllBoards" xml:space="preserve">
+        <value>كل اللوحات</value>
+    </data>
+    <data name="BoardKindHowItWorks" xml:space="preserve">
+        <value>كيف يعمل</value>
+    </data>
+    <data name="BoardKindComparison" xml:space="preserve">
+        <value>مقارنات</value>
+    </data>
+    <data name="BoardKindPlan" xml:space="preserve">
+        <value>خطط</value>
+    </data>
+    <data name="BoardKindReport" xml:space="preserve">
+        <value>تقارير</value>
+    </data>
+    <data name="BoardVersion" xml:space="preserve">
+        <value>الإصدار {0}</value>
+    </data>
+    <data name="BoardVersions" xml:space="preserve">
+        <value>ما الذي تغيّر</value>
+    </data>
+    <data name="HomeAgentPageTitle" xml:space="preserve">
+        <value>منضدة العمل · حيث يعمل وكيل الذكاء الاصطناعي الخاص بك على التطبيق وأنت توجّهه</value>
+    </data>
+    <data name="HomeAgentHeadline" xml:space="preserve">
+        <value>حيث يعمل وكيل الذكاء الاصطناعي الخاص بك على التطبيق، وأنت توجّهه.</value>
+    </data>
+    <data name="HomeAgentLead" xml:space="preserve">
+        <value>يبني وكيل الذكاء الاصطناعي الخاص بك هنا كل صفحة على بيانات تجريبية، في كل سيناريو وكل حالة، ثم يعيد فحصها بعد التغييرات اللاحقة. يشرح لك الأمور في لوحات تفاعلية، وأنت تشير إلى ما يجب تغييره، ولو بصوتك، وتتابع مهامه الطويلة، وتقرّر وتجيب. كل ذلك داخل مشروعك، بمكوّنات تطبيقك وسمته.</value>
+    </data>
+    <data name="HomeForWhoTitle" xml:space="preserve">
+        <value>لمن صُمّمت منضدة العمل</value>
+    </data>
+    <data name="HomeForWhoSubtitle" xml:space="preserve">
+        <value>لوكيل الذكاء الاصطناعي الخاص بك في الغالب. وأنت تأتي لتشير وتقرّر وتجيب وترى ما يشرحه.</value>
+    </data>
+    <data name="HomeBigAgentBadge" xml:space="preserve">
+        <value>مستخدمها الرئيسي</value>
+    </data>
+    <data name="HomeBigAgentTitle" xml:space="preserve">
+        <value>وكيل الذكاء الاصطناعي الخاص بك</value>
+    </data>
+    <data name="HomeBigAgentText" xml:space="preserve">
+        <value>يبني هنا كل صفحة في سيناريوهات وحالات بيانات مختلفة. وبعد التغييرات اللاحقة يعود ليجرّبها يدويًا في متصفح حقيقي ويتأكد أن شيئًا لم يتعطل.</value>
+    </data>
+    <data name="HomeBigAgentNote" xml:space="preserve">
+        <value>يضم مشروعك اختبارات آلية أيضًا.</value>
+    </data>
+    <data name="HomeBigYouBadge" xml:space="preserve">
+        <value>لك</value>
+    </data>
+    <data name="HomeBigFeedbackTitle" xml:space="preserve">
+        <value>أشر إليه وقل ما يجب تغييره</value>
+    </data>
+    <data name="HomeBigFeedbackText" xml:space="preserve">
+        <value>حدّد أي جزء من الصفحة واترك ملاحظتك، كتابةً أو صوتًا. يتلقاها وكيلك أثناء كتابتك، فيغيّر الصفحة ويرد عليك في المكان نفسه.</value>
+    </data>
+    <data name="HomeBigProgressTitle" xml:space="preserve">
+        <value>تابع المهمة وقرّر</value>
+    </data>
+    <data name="HomeBigProgressText" xml:space="preserve">
+        <value>اطّلع على سير مهمة طويلة، مثل النشر أو ميزة جديدة، واتخذ القرارات التي تحتاجها، وأجب عن أسئلتها بنقرة أو ببضع كلمات أو بصوتك.</value>
+    </data>
+    <data name="HomeBigBoardsTitle" xml:space="preserve">
+        <value>مستندات مرئية وتفاعلية</value>
+    </data>
+    <data name="HomeBigBoardsText" xml:space="preserve">
+        <value>اسأل كيف يعمل شيء ما، أو اطلب موازنة خيارات أو خطة، فيجيبك وكيلك بلوحة بدل نص طويل: صفحات تطبيقك موصولة بأسهم، ومخططات، وأرقام يمكنك تجربتها.</value>
+    </data>
+    <data name="HomeCardRealTitle" xml:space="preserve">
+        <value>مكونات حقيقية</value>
+    </data>
+    <data name="HomeCardRealText" xml:space="preserve">
+        <value>مكونات bit BlazorUI نفسها والمظهر والأنماط نفسها التي يستخدمها تطبيقك، لذا يبدو ما تعتمده بالشكل نفسه بعد بنائه.</value>
+    </data>
+    <data name="HomeCardStatesTitle" xml:space="preserve">
+        <value>كل حالة</value>
+    </data>
+    <data name="HomeCardStatesText" xml:space="preserve">
+        <value>التحميل والفراغ والخطأ والبيانات الجزئية والبطيئة، على بُعد نقرة.</value>
+    </data>
+    <data name="HomeCardDevicesTitle" xml:space="preserve">
+        <value>كل جهاز</value>
+    </data>
+    <data name="HomeCardDevicesText" xml:space="preserve">
+        <value>الهواتف والأجهزة اللوحية والحواسيب المكتبية بمقاساتها الحقيقية، بالوضعين الفاتح والداكن وبكل لغة.</value>
+    </data>
+    <data name="HomeCardStoresTitle" xml:space="preserve">
+        <value>لقطات شاشة للمتاجر</value>
+    </data>
+    <data name="HomeCardStoresText" xml:space="preserve">
+        <value>صور دقيقة حتى البكسل لـ App Store و Google Play و Microsoft Store، مع خلفية وعنوان.</value>
+    </data>
+    <data name="HomeCardHeadStartTitle" xml:space="preserve">
+        <value>انطلاقة سريعة</value>
+    </data>
+    <data name="HomeCardHeadStartText" xml:space="preserve">
+        <value>صفحات جاهزة لتعيد استخدامها أو تتعلم منها، مثل لوحة تحكم لنقاط البيع ومخطط للمناوبات.</value>
+    </data>
+    <data name="HomeCardSafeTitle" xml:space="preserve">
+        <value>جرّب بأمان</value>
+    </data>
+    <data name="HomeCardSafeText" xml:space="preserve">
+        <value>لا شيء هنا يتصل بواجهة API أو بقاعدة بياناتك، لذا لا تُعطّل أي فكرة تطبيقك أو بياناته أبدًا.</value>
+    </data>
+    <data name="HomeCardManyAppsTitle" xml:space="preserve">
+        <value>عدة تطبيقات</value>
+    </data>
+    <data name="HomeCardManyAppsText" xml:space="preserve">
+        <value>كل تطبيقاتك جنبًا إلى جنب، لكل منها سمتها الخاصة.</value>
+    </data>
+    <data name="HomeCardAgentsTitle" xml:space="preserve">
+        <value>أي وكيل ذكاء اصطناعي</value>
+    </data>
+    <data name="HomeCardAgentsText" xml:space="preserve">
+        <value>Claude Code أو Codex أو Copilot أو Gemini أو Junie أو Cursor. لا حاجة إلى Claude Design أو Figma.</value>
+    </data>
+    <data name="HomeCardCustomizeTitle" xml:space="preserve">
+        <value>غيّر منضدة العمل نفسها</value>
+    </data>
+    <data name="HomeCardCustomizeText" xml:space="preserve">
+        <value>اطلب من وكيلك إضافة الأدوات والأجهزة والحالات التي يحتاجها فريقك.</value>
+    </data>
+    <data name="HomeBoardsPointPages" xml:space="preserve">
+        <value>مسار على صفحات تطبيقك نفسها، موصولة بأسهم</value>
+    </data>
+    <data name="ZoomIn" xml:space="preserve">
+        <value>تكبير</value>
+    </data>
+    <data name="ZoomOut" xml:space="preserve">
+        <value>تصغير</value>
+    </data>
+    <data name="HomeWhyLiveText" xml:space="preserve">
+        <value>ثبّت تعليقًا على أي موضع في الصفحة، كتابةً أو صوتًا. على حاسوبك، يتلقاه وكيل البرمجة أثناء كتابتك، فيغيّر الصفحة ويرد على التعليق ويعلّمه منجزًا. يعمل مع Claude Code وCodex وCopilot وGemini وJunie وCursor.</value>
     </data>
 </root>

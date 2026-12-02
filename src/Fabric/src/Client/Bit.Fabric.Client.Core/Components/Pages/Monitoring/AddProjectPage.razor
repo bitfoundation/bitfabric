@@ -90,6 +90,11 @@
                                         }
                                     </div>
                                 }
+                                @if (joining is null && probe.IsAlreadyAdded is false)
+                                {
+                                    @* An app that reports the id of one of the team's projects joins it on its first round (See ProjectLinker). *@
+                                    <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringJoinsItsProject)]</BitText>
+                                }
                                 @if (isWaitingForApproval)
                                 {
                                     @* The approval runs beside this page; its answer comes back here (See Complete). *@

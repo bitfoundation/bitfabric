@@ -9,7 +9,7 @@ namespace Bit.Fabric.Server.Api.Features.Projects;
 /// report, which the app's own approval lets bit Fabric read, links an app to an id; nothing is guessed from names or
 /// addresses. It runs in background jobs, so every query names its team and ignores the tenant filter.
 /// </summary>
-public partial class ProjectLinker(AppDbContext dbContext, TimeProvider timeProvider, ILogger<ProjectLinker> logger)
+public partial class ProjectLinker(AppDbContext dbContext, ILogger<ProjectLinker> logger)
 {
     public async Task Link(ProjectMonitoring monitoring, Guid reportedProjectId, CancellationToken cancellationToken)
     {
@@ -55,7 +55,7 @@ public partial class ProjectLinker(AppDbContext dbContext, TimeProvider timeProv
 
     /// <summary>
     /// The environment joins the project of the id its app reports. Every table of its history is keyed by the environment,
-    /// so only its project changes. A project left with no environment and no license goes, its members joining the other.
+    /// so only its project changes. A project left with no environment and no license goes.
     /// </summary>
     private async Task Move(ProjectMonitoring monitoring, Project from, Project to, CancellationToken cancellationToken)
     {
@@ -82,14 +82,6 @@ public partial class ProjectLinker(AppDbContext dbContext, TimeProvider timeProv
         monitoring.Project = to;
         monitoring.Name = ProjectMonitoring.NameOf(to.Name, monitoring.Environment);
 
-        var now = timeProvider.GetUtcNow();
-        var members = await dbContext.ProjectMembers.IgnoreQueryFilters().Where(member => member.TenantId == tenantId && (member.ProjectId == from.Id || member.ProjectId == to.Id)).ToListAsync(cancellationToken);
-
-        foreach (var joining in members.Where(member => member.ProjectId == from.Id && members.Any(existing => existing.ProjectId == to.Id && existing.UserId == member.UserId) is false))
-        {
-            await dbContext.ProjectMembers.AddAsync(new() { ProjectId = to.Id, TenantId = tenantId, UserId = joining.UserId, AddedOn = now }, cancellationToken);
-        }
-
         await dbContext.SaveChangesAsync(cancellationToken);
 
         var isLeftEmpty = await dbContext.Monitorings.IgnoreQueryFilters().AnyAsync(other => other.TenantId == tenantId && other.ProjectId == from.Id, cancellationToken) is false
@@ -97,7 +89,6 @@ public partial class ProjectLinker(AppDbContext dbContext, TimeProvider timeProv
 
         if (isLeftEmpty)
         {
-            // Its members go with it (cascade).
             await dbContext.Projects.IgnoreQueryFilters().Where(project => project.TenantId == tenantId && project.Id == from.Id).ExecuteDeleteAsync(cancellationToken);
         }
 

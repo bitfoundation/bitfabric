@@ -1,0 +1,33 @@
+@inherits ExtensionPart
+
+@* The agents' tasks on the Workbenches' Progress pages, the ones waiting for the user first. *@
+@if (Workbenches.Length == 0)
+{
+    <PromptLine Store="Store" Message="@T("Your agents' tasks show here while a Workbench runs.", "کارهای agent ها وقتی یک Workbench اجرا است اینجا دیده می‌شوند.")"
+                Prompt="@T("Bring up the Workbench.", "Workbench را بالا بیاور.")" />
+}
+else if (Tasks.Length == 0)
+{
+    <p class="quiet">@T("No agent is on a task now.", "الان هیچ agent ای روی کاری نیست.")</p>
+}
+else
+{
+    <ul class="links">
+        @foreach (var task in Ordered)
+        {
+            <li>
+                <BitLink Class="link" Href="@($"{UrlOf(task)}/progress/{task.Id}")" Target="_blank" NoUnderline>
+                    <BitIcon IconName="@IconOf(task)" Size="BitSize.Small" Class="@($"link-icon {task.State.ToString().ToLowerInvariant()}")" />
+                    <span class="link-text">
+                        <span class="link-label">@T(task.Title)</span>
+                        <span class="link-purpose">@StateOf(task)</span>
+                    </span>
+                    @if (task.Questions > 0)
+                    {
+                        <span class="waiting" aria-hidden="true">@N(task.Questions)</span>
+                    }
+                </BitLink>
+            </li>
+        }
+    </ul>
+}
