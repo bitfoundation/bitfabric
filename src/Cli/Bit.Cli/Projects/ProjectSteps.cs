@@ -172,7 +172,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         if (await IsSignedInToGitHubAsync(cancellationToken) is false)
             return null;
 
-        var user = await Gh(["api", "user", "--jq", ".id,.login"], cancellationToken);
+        var user = await Gh(["api", "user", "--hostname", "github.com", "--jq", ".id,.login"], cancellationToken);
 
         return user.Succeeded && user.Output.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries) is [var id, var login] && long.TryParse(id, out _)
             ? (login, $"{id}+{login}@users.noreply.github.com")

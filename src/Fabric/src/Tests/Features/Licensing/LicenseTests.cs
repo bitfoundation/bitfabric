@@ -483,11 +483,12 @@ public class LicenseTests
         await using var server = await StartServer();
         await using var cli = server.CreateAppClient();
         var trials = cli.GetController<ILicenseController>();
-        var (forgotten, licensed, recent) = (Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid());
+        var (forgotten, licensed, recent, running) = (Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid());
 
         await trials.Trial(new() { Project = forgotten, Name = "Contoso", Commit = NewCommit() }, TestContext.CancellationToken);
         await trials.Trial(new() { Project = licensed, Name = "Fabrikam", Commit = NewCommit() }, TestContext.CancellationToken);
         await trials.Trial(new() { Project = recent, Name = "Northwind", Commit = NewCommit() }, TestContext.CancellationToken);
+        await trials.Trial(new() { Project = running, Name = "Tailspin", Commit = NewCommit() }, TestContext.CancellationToken);
 
         var email = await TestUsers.SignUp(server, TestContext.CancellationToken);
         await using var client = await SignIn(server, email);
@@ -498,16 +499,23 @@ public class LicenseTests
         var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
         var now = DateTimeOffset.UtcNow;
 
-        foreach (var (project, issuedOn) in new[] { (forgotten, now.AddMonths(-6).AddDays(-1)), (licensed, now.AddMonths(-6).AddDays(-1)), (recent, now.AddMonths(-6).AddDays(1)) })
+        // running: a trial longer than the retention, still valid
+        foreach (var (project, issuedOn, expiresOn) in new[]
+        {
+            (forgotten, now.AddMonths(-6).AddDays(-1), now.AddMonths(-6).AddDays(29)),
+            (licensed, now.AddMonths(-6).AddDays(-1), now.AddMonths(-6).AddDays(29)),
+            (recent, now.AddMonths(-6).AddDays(1), now.AddMonths(-6).AddDays(31)),
+            (running, now.AddMonths(-6).AddDays(-1), now.AddDays(1))
+        })
         {
             await dbContext.ProjectTrials.Where(trial => trial.Id == project)
-                .ExecuteUpdateAsync(setters => setters.SetProperty(trial => trial.IssuedOn, issuedOn).SetProperty(trial => trial.ExpiresOn, issuedOn.AddDays(30)), TestContext.CancellationToken);
+                .ExecuteUpdateAsync(setters => setters.SetProperty(trial => trial.IssuedOn, issuedOn).SetProperty(trial => trial.ExpiresOn, expiresOn), TestContext.CancellationToken);
         }
 
         await ActivatorUtilities.CreateInstance<ProjectTrialsRetentionJobRunner>(scope.ServiceProvider).EnforceRetention(TestContext.CancellationToken);
 
-        var left = await dbContext.ProjectTrials.Where(trial => trial.Id == forgotten || trial.Id == licensed || trial.Id == recent).Select(trial => trial.Id).ToListAsync(TestContext.CancellationToken);
-        Assert.AreSequenceEqual(new[] { licensed, recent }.Order(), left.Order(), "Only the trial of the project never licensed, asked for more than six months ago, is gone.");
+        var left = await dbContext.ProjectTrials.Where(trial => trial.Id == forgotten || trial.Id == licensed || trial.Id == recent || trial.Id == running).Select(trial => trial.Id).ToListAsync(TestContext.CancellationToken);
+        Assert.AreSequenceEqual(new[] { licensed, recent, running }.Order(), left.Order(), "Only the ended trial of the project never licensed, asked for more than six months ago, is gone.");
     }
 
     private async Task<AppTestServer> StartServer(Action<Microsoft.Extensions.Configuration.ConfigurationManager>? configure = null)

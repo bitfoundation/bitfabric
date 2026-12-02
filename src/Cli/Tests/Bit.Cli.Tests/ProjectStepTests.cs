@@ -148,7 +148,7 @@ public class ProjectStepTests
         host.Runner.Executables["git"] = "git";
         host.Runner.Executables["gh"] = "gh";
         host.Runner.On("git", "rev-parse", 128, "fatal: not a git repository");
-        host.Runner.On("gh", "api user --jq .id,.login", 0, "583231\njane-doe\n");
+        host.Runner.On("gh", "api user --hostname github.com --jq .id,.login", 0, "583231\njane-doe\n");
         var commits = 0;
         host.Runner.On("git", "commit", _ => ++commits == 1
             ? new ProcessResult { ExitCode = 128, Output = "Author identity unknown\n*** Please tell me who you are." }
@@ -174,7 +174,7 @@ public class ProjectStepTests
         host.Runner.Executables["gh"] = "/usr/bin/gh";
         host.Runner.On("git", "config --local user.email", 0, email + "\n");
         host.Runner.On("gh", "api user", 0, "jane-doe\n");
-        host.Runner.On("gh", "api user --jq .id,.login", 0, "583231\njane-doe\n");
+        host.Runner.On("gh", "api user --hostname github.com --jq .id,.login", 0, "583231\njane-doe\n");
 
         await new ProjectSteps(host.Services, project).GitHubRepositoryAsync(_ => { }, CancellationToken.None);
 
