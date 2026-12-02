@@ -1,7 +1,7 @@
 [
     {
         "version": "11.0.0",
-        "releasedOn": "2026-12-01",
+        "releasedOn": "2026-12-02",
         "stories": {
             "title": { "en": "bit Fabric 11 has been released", "fa": "bit Fabric 11 منتشر شد" },
             "lead": { "en": "What's new for you in this release, in short.", "fa": "آنچه این نسخه برای شما تازه دارد، به‌طور خلاصه." },
