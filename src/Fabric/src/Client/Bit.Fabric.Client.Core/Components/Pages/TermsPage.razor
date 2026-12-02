@@ -136,11 +136,15 @@
                             <BitText Typography="BitTypography.Body1">
                                 <b>bit CLI's error reports</b>, while you use bit CLI on your computer and until you turn them
                                 off - a random identifier for your installation, the command, how it ended, your operating
-                                system and versions, and what failed, never your name, your files or your project's code. We
-                                hold these to find and fix what fails on computers we never see (legitimate interests).
-                                <code>bit telemetry off</code> or <code>DO_NOT_TRACK=1</code> turns them off. With
-                                <code>bit telemetry all</code>, or a yes to the question the first <code>bit new</code> asks,
-                                they also carry the template options, tools and IDE you pick.
+                                system and versions, and what failed, never your name, your files or your project's code.
+                                Every run that fails is reported, and one in ten of those that go well; how long each command
+                                and step took is counted for every run, without the identifier. We hold these to find and fix
+                                what fails or is slow on computers we never see (legitimate interests).
+                                <code>DO_NOT_TRACK=1</code> turns them off whatever else is set, and
+                                <code>bit telemetry off</code> does too, unless a project's own setting or
+                                <code>BIT_CLI_TELEMETRY</code> says otherwise. With <code>bit telemetry all</code>, or a yes
+                                to the question the first <code>bit new</code> asks, they also carry the template options,
+                                tools and IDE you pick.
                             </BitText>
                         </li>
                         <li>
@@ -149,8 +153,9 @@
                                 identifier, its name and the identifier of its first commit, which the license is tied to
                                 (contract). While bit CLI's telemetry is on and you didn't say no to that question, the trial
                                 also carries the template options you chose and the country the request came from, which
-                                show us which parts of bit Boilerplate projects use, and where (legitimate interests). Kept
-                                as long as the project's license.
+                                show us which parts of bit Boilerplate projects use, and where (legitimate interests). We keep
+                                a trial for six months from the day it was asked for, so you have time to license your
+                                project, and once the project has a license, as long as its license.
                             </BitText>
                         </li>
                         <li>

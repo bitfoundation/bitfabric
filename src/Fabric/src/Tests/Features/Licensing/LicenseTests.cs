@@ -473,6 +473,43 @@ public class LicenseTests
         Assert.IsFalse(await status.IsLicensed("not-an-id", TestContext.CancellationToken));
     }
 
+    /// <summary>
+    /// A trial is kept six months from the day it was asked for, time enough to license the project, and a licensed project's
+    /// trial stays with its license. [DoNotParallelize]: the job deletes every such trial, other tests' too.
+    /// </summary>
+    [TestMethod, DoNotParallelize]
+    public async Task TheTrialOfAProjectNeverLicensed_Should_BeDeletedSixMonthsAfterItWasAskedFor()
+    {
+        await using var server = await StartServer();
+        await using var cli = server.CreateAppClient();
+        var trials = cli.GetController<ILicenseController>();
+        var (forgotten, licensed, recent) = (Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid());
+
+        await trials.Trial(new() { Project = forgotten, Name = "Contoso", Commit = NewCommit() }, TestContext.CancellationToken);
+        await trials.Trial(new() { Project = licensed, Name = "Fabrikam", Commit = NewCommit() }, TestContext.CancellationToken);
+        await trials.Trial(new() { Project = recent, Name = "Northwind", Commit = NewCommit() }, TestContext.CancellationToken);
+
+        var email = await TestUsers.SignUp(server, TestContext.CancellationToken);
+        await using var client = await SignIn(server, email);
+        var team = await CreateTeam(client, "Fabrikam Labs");
+        await client.GetController<ILicenseController>().Issue(new() { Project = licensed, Name = "Fabrikam", Commit = NewCommit(), TeamId = team }, TestContext.CancellationToken);
+
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        var now = DateTimeOffset.UtcNow;
+
+        foreach (var (project, issuedOn) in new[] { (forgotten, now.AddMonths(-6).AddDays(-1)), (licensed, now.AddMonths(-6).AddDays(-1)), (recent, now.AddMonths(-6).AddDays(1)) })
+        {
+            await dbContext.ProjectTrials.Where(trial => trial.Id == project)
+                .ExecuteUpdateAsync(setters => setters.SetProperty(trial => trial.IssuedOn, issuedOn).SetProperty(trial => trial.ExpiresOn, issuedOn.AddDays(30)), TestContext.CancellationToken);
+        }
+
+        await ActivatorUtilities.CreateInstance<ProjectTrialsRetentionJobRunner>(scope.ServiceProvider).EnforceRetention(TestContext.CancellationToken);
+
+        var left = await dbContext.ProjectTrials.Where(trial => trial.Id == forgotten || trial.Id == licensed || trial.Id == recent).Select(trial => trial.Id).ToListAsync(TestContext.CancellationToken);
+        Assert.AreSequenceEqual(new[] { licensed, recent }.Order(), left.Order(), "Only the trial of the project never licensed, asked for more than six months ago, is gone.");
+    }
+
     private async Task<AppTestServer> StartServer(Action<Microsoft.Extensions.Configuration.ConfigurationManager>? configure = null)
     {
         var server = new AppTestServer();
