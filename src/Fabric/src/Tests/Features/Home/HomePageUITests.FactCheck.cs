@@ -24,6 +24,10 @@ public partial class HomePageUITests
         await band.GetByRole(AriaRole.Button, new() { Name = AppStrings.AppHomeFactCheckShowHow }).ClickAsync();
 
         var prompt = band.Locator(".afc-prompt-text");
+        // bit Fabric's public MCP server first, with its two tools, and the whole site only when the AI can't call it
+        await Expect(prompt).ToContainTextAsync($"MCP server at {PublicMcp.Address(server.ApiAppAddress)}, with no sign-in");
+        await Expect(prompt).ToContainTextAsync(PublicMcp.EvaluateToolName);
+        await Expect(prompt).ToContainTextAsync(PublicMcp.AskToolName);
         await Expect(prompt).ToContainTextAsync($"{server.WebAppAddress.ToString().TrimEnd('/')}/llms-full.txt");
         await Expect(prompt).ToContainTextAsync($"{server.WebAppAddress.ToString().TrimEnd('/')}{PageUrls.LlmsFull}.");
 
@@ -46,7 +50,9 @@ public partial class HomePageUITests
         await Context.GrantPermissionsAsync(["clipboard-read", "clipboard-write"]);
         await band.GetByRole(AriaRole.Button, new() { Name = AppStrings.Copy }).ClickAsync();
         await Expect(band.GetByRole(AriaRole.Button, new() { Name = AppStrings.Copied })).ToBeVisibleAsync();
-        Assert.Contains("/llms-full.txt", await Page.EvaluateAsync<string>("() => navigator.clipboard.readText()"));
+        var copied = await Page.EvaluateAsync<string>("() => navigator.clipboard.readText()");
+        Assert.Contains(PublicMcp.Address(server.ApiAppAddress), copied, "The copied prompt sends the AI to the MCP server first.");
+        Assert.Contains("/llms-full.txt", copied);
 
         // The assistant opens with the visitor's first message: an evaluation of bit Fabric for their business
         await band.GetByRole(AriaRole.Button, new() { Name = AppStrings.AppHomeFactCheckAskAssistant }).ClickAsync();

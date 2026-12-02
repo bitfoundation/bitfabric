@@ -545,10 +545,10 @@
     <value>bit Fabric: أنشئ باستخدام الذكاء الاصطناعي. وامتلك كل شيء.</value>
   </data>
   <data name="HomePanelTitle" xml:space="preserve">
-    <value>بناء جميع تطبيقاتك</value>
+    <value>تطبيقك يبدأ متكاملًا</value>
   </data>
   <data name="HomePanelSubtitle" xml:space="preserve">
-    <value>باستخدام ما تعرفه وتحبه بالفعل</value>
+    <value>وهو ملكك من اليوم الأول</value>
   </data>
   <data name="LearnMore" xml:space="preserve">
     <value>تعرف على المزيد</value>
@@ -1671,6 +1671,9 @@
   </data>
     <data name="OAuthErrorTwoFactorRequired" xml:space="preserve">
     <value>يتطلب هذا التطبيق المصادقة الثنائية. فعّلها في إعدادات حسابك، وسجّل الدخول مرة أخرى، ثم ابدأ من جديد من التطبيق.</value>
+  </data>
+    <data name="OAuthErrorAccountChanged" xml:space="preserve">
+    <value>لقد بدّلت الحساب بعد عرض هذا الطلب. راجعه مرة أخرى قبل تفويضه.</value>
   </data>
     <data name="OAuthConsentWorkspace" xml:space="preserve">
     <value>مساحة العمل</value>

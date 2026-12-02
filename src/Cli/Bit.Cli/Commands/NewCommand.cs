@@ -1,4 +1,5 @@
 ﻿using System.CommandLine;
+using Bit.Cli.Infrastructure;
 using Bit.Cli.Projects;
 using Bit.Cli.Templates;
 
@@ -145,6 +146,7 @@ public static class NewCommand
 
         command.SetAction(async (parseResult, cancellationToken) =>
         {
+            var cli = services();
             var values = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
             foreach (var (name, option) in templateOptions)
@@ -167,7 +169,8 @@ public static class NewCommand
                 Tools = SharedOptions.SplitList(parseResult.GetValue(shared.Tools)),
                 ToolsGiven = parseResult.GetResult(shared.Tools) is not null,
                 Ide = parseResult.GetValue(ideOption),
-                TemplateVersion = parseResult.GetValue(templateVersionOption),
+                // BIT_CLI_VERSION names the bit, and so the template version, the way --template-version does.
+                TemplateVersion = parseResult.GetValue(templateVersionOption) ?? (cli.Environment.GetVariable(SelfUpdate.VersionVariable)?.Trim() is { Length: > 0 } asked ? asked : null),
                 TemplatePackage = parseResult.GetValue(templatePackageOption),
                 ProjectId = parseResult.GetValue(projectIdOption),
                 Yes = parseResult.GetValue(shared.Yes),
@@ -195,7 +198,7 @@ public static class NewCommand
                 ExtraTemplateArguments = [.. parseResult.UnmatchedTokens]
             };
 
-            return await new NewWorkflow(services()).RunAsync(request, cancellationToken);
+            return await new NewWorkflow(cli).RunAsync(request, cancellationToken);
         });
 
         return command;

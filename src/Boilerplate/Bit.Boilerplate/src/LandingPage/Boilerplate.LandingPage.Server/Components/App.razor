@@ -42,6 +42,11 @@
 
     @if (OmitScripts is false)
     {
+        @* Only a Blazor Server circuit drops and reconnects *@
+        if (settings.WebAppRender.RenderMode is InteractiveServerRenderMode or InteractiveAutoRenderMode)
+        {
+            <LandingReconnect />
+        }
         <Script Src="_framework/bit.blazor.web.es2019.js" autostart="false"></Script>
         <script>
             (() => {

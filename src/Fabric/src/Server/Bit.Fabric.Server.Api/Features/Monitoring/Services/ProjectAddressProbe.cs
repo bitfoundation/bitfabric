@@ -70,6 +70,7 @@ public partial class ProjectAddressProbe(IHttpClientFactory httpClientFactory, S
             ServerAddress = server,
             HasStaticFrontEnd = document.FrontEnd is "static",
             TemplateVersion = metadata.BitTemplateVersion,
+            Environment = metadata.BitEnvironment?.Trim() is { Length: > 0 and <= 50 } environment ? environment : null,
             AppTitle = (manifest?.Name ?? manifest?.ShortName)?.Trim() is { Length: > 0 and <= 100 } name ? name : null
         };
     }

@@ -49,7 +49,6 @@ public partial class AppDbContext
 
     /// <summary>The teams' projects, and who works on each (See Project).</summary>
     public DbSet<Project> Projects { get; set; } = default!;
-    public DbSet<ProjectMember> ProjectMembers { get; set; } = default!;
 
     /// <summary>The environments of projects bit Fabric watches, and what each round of checking them saw.</summary>
     public DbSet<ProjectMonitoring> Monitorings { get; set; } = default!;
@@ -76,8 +75,8 @@ public partial class AppDbContext
     public DbSet<ProjectTrial> ProjectTrials { get; set; } = default!;
     public DbSet<IssuedLicense> IssuedLicenses { get; set; } = default!;
 
-    /// <summary>The anonymous summaries of the AI evaluations of bit Fabric (See EvaluationRecorder).</summary>
-    public DbSet<Features.Evaluation.Models.EvaluationOutcome> EvaluationOutcomes { get; set; } = default!;
+    /// <summary>The anonymous concerns of the AI evaluations of bit Fabric and the questions asked about it (See EvaluationRecorder).</summary>
+    public DbSet<Features.Evaluation.Models.EvaluationConcern> EvaluationConcerns { get; set; } = default!;
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

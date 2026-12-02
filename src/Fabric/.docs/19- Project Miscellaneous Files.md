@@ -223,7 +223,7 @@ These namespaces are **automatically imported** in every C# file, eliminating th
 
 Instead of this in each `.csproj`:
 ```xml
-<PackageReference Include="Bit.BlazorUI" Version="11.0.0-pre-25" />
+<PackageReference Include="Bit.BlazorUI" Version="11.0.0-pre-26" />
 ```
 
 You write this in `.csproj`:
@@ -233,7 +233,7 @@ You write this in `.csproj`:
 
 And the version is defined centrally in `Directory.Packages.props`:
 ```xml
-<PackageVersion Include="Bit.BlazorUI" Version="11.0.0-pre-25" />
+<PackageVersion Include="Bit.BlazorUI" Version="11.0.0-pre-26" />
 ```
 
 **Benefits**:
@@ -244,8 +244,8 @@ And the version is defined centrally in `Directory.Packages.props`:
 **Example packages included**:
 
 ```xml
-<PackageVersion Include="Bit.BlazorUI" Version="11.0.0-pre-25" />
-<PackageVersion Include="Bit.Butil" Version="11.0.0-pre-25" />
+<PackageVersion Include="Bit.BlazorUI" Version="11.0.0-pre-26" />
+<PackageVersion Include="Bit.Butil" Version="11.0.0-pre-26" />
 <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.0" />
 <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.0" />
 <PackageVersion Include="Hangfire.AspNetCore" Version="1.8.21" />
@@ -339,7 +339,7 @@ chmod +x Clean.sh  # Make it executable (first time only)
 
 ```bash
 # Run the translator anywhere in the project; dnx fetches the bit CLI, nothing is installed
-dnx Bit.Cli --version 11.0.0-pre-25 -- translate
+dnx Bit.Cli --version 11.0.0-pre-26 -- translate
 ```
 
 **To add a new language**:
@@ -446,7 +446,7 @@ dnx Bit.Cli --version 11.0.0-pre-25 -- translate
 - **Model Context Protocol**: A standardized way to connect AI assistants (like GitHub Copilot) to external data sources and tools
 
 **Configured Servers**:
-- **bitfabric-public**: bit Fabric's public MCP server, which needs no sign-in. It exposes the bit BlazorUI tools (`SearchBitBlazorUI`, `GetBitBlazorUIComponent`, `GetBitBlazorUIComponentExamples`, ...), the Butil tools, the `AskGitHubRepository` tool for the third-party libraries this project builds on, the `GetBitPlatformReleases` tool that says whether a version is the newest bit platform version, prereleases included and returns the release notes of every newer one, the tools that read the source code of the bitfoundation/bitplatform repository itself rather than this project (`FindBitPlatformSymbols`, `GetBitPlatformSymbolSource`, ...), and the Microsoft Docs tools - all answering from the shipped assemblies, documentation and source rather than from the model's memory. Every other bit library has an MCP server of its own, which `bitfabric-internal/AGENTS.md` lists and the agent connects to by itself when it needs one
+- **bitfabric-public**: bit Fabric's public MCP server, which needs no sign-in. It exposes the bit BlazorUI tools (`SearchBitBlazorUI`, `GetBitBlazorUIComponent`, `GetBitBlazorUIComponentExamples`, ...), the Butil tools, the `AskGitHubRepository` tool for the third-party libraries this project builds on, the `GetBitFabricReleases` tool that says whether a version is the newest bit platform version, prereleases included and returns the release notes of every newer one, the tools that read the source code of the bitfoundation/bitplatform repository itself rather than this project (`FindBitPlatformSymbols`, `GetBitPlatformSymbolSource`, ...), and the Microsoft Docs tools - all answering from the shipped assemblies, documentation and source rather than from the model's memory. It also has `EvaluateBitFabric` and `AskBitFabric`, which answer anyone, with or without a project, about bit Fabric itself - from its site, its license and its code - for an AI weighing it for a business. Every other bit library has an MCP server of its own, which `bitfabric-internal/AGENTS.md` lists and the agent connects to by itself when it needs one
 - **aspire**: The .NET Aspire CLI's own MCP server, for inspecting the running application's resources, logs and traces
 - **playwright**: Browser automation, so the agent can drive and verify the running app
 
@@ -592,7 +592,7 @@ When you open the project in VS Code, you'll be prompted to install these extens
 
 **Who uses it**: `bit diff` and the `template-diff` skill read the version and the options to create the project again on either side of a change: the old and the new template version, the old and the new .NET version, or one feature switched off and on. The skill updates what changed in it - the version, the framework or the feature's option - and new options arrive through the diff like any other change. `Bit.Fabric.Server.Api`'s build reads the version too, and the app serves it as `bit_template_version` in its OAuth protected resource metadata, so a monitor can tell which template version an app is on.
 
-**The bit CLI it works with**: in the project's folder, bit runs the project's commands with the newest bit CLI that works with the version recorded here, so everyone on the team runs them with the same one. A bit CLI older than that version updates itself, and one that has become too new for it runs them with an older one until the project is upgraded. When a bit CLI turns out not to work with the project, add `"cli": { "maxVersion": "..." }` with the newest one that does.
+**The bit CLI it works with**: in the project's folder, bit runs the project's commands with the newest bit CLI that works with the version recorded here, so everyone on the team runs them with the same one. A bit CLI older than that version updates itself, and one that has become too new for it runs them with an older one until the project is upgraded. When a bit CLI turns out not to work with the project, add `"cli": { "maxVersion": "..." }` with the newest one that does. To hold the project on one bit CLI, so nothing moves it, run `bit update --lock <version>`, which writes `"cli": { "version": "..." }`, and `bit update --unlock` to let it move again; `BIT_CLI_VERSION=<version>` runs a single command with another one.
 
 **Keep it**: the bit CLI may keep more of what it needs to know about the project here. Edit an option's value when you change the project in a way that matches another option, such as removing Aspire, so the next upgrade compares the right templates.
 

@@ -39,6 +39,8 @@ public partial class AppInfoCard
     private static readonly string? repositoryUrl = Metadata("SourceRepositoryUrl");
     private static readonly string? commit = Metadata("SourceCommit");
     private static readonly string? buildRunUrl = Metadata("BuildRunUrl");
+    // Only the builds of a public repository are attested, while Test shows its run and commit in a private one too.
+    private static readonly string? attestationsUrl = Metadata("BuildAttestationsUrl");
 
     private static string? Metadata(string key) =>
         typeof(AppInfoCard).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>().FirstOrDefault(a => a.Key == key)?.Value is { Length: > 0 } value ? value : null;

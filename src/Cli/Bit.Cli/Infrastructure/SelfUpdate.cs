@@ -12,6 +12,9 @@ public sealed partial class SelfUpdate(CliServices cli)
 
     public const string OptOutVariable = "BIT_CLI_NO_UPDATE";
 
+    /// <summary>The bit to run this command with, whatever the project's lock or a newer one says, such as BIT_CLI_VERSION=11.3.0.</summary>
+    public const string VersionVariable = "BIT_CLI_VERSION";
+
     public const string ProjectMarker = "used-by-a-project";
 
     public const string UpdateMarker = "update-scheduled";
@@ -22,7 +25,7 @@ public sealed partial class SelfUpdate(CliServices cli)
 
     public static readonly TimeSpan UpdatePause = TimeSpan.FromHours(1);
 
-    public static readonly IReadOnlySet<string> CommandsWithoutAProject = new HashSet<string> { "new", "remove", "decode", "trust", "update", "about", "telemetry", Tools.AdministratorSession.CommandName };
+    public static readonly IReadOnlySet<string> CommandsWithoutAProject = new HashSet<string> { "new", "remove", "worktree", "decode", "trust", "share", "update", "about", "telemetry", Tools.AdministratorSession.CommandName };
 
     public static readonly TimeSpan NewerBitPause = TimeSpan.FromDays(1);
 
@@ -120,6 +123,13 @@ public sealed partial class SelfUpdate(CliServices cli)
             return null;
 
         var project = ProjectBit.Find(directory, OldestProjects);
+
+        if (cli.Environment.GetVariable(VersionVariable)?.Trim() is { Length: > 0 } asked)
+            return await RunLockedAsync(asked, $"{VersionVariable} names it", project, arguments, cancellationToken);
+
+        if (project?.Locked is { } locked)
+            return checkedProjects.Add(project.FilePath) ? await RunLockedAsync(locked, $"{ProjectBit.FileName} locks this project to it", project, arguments, cancellationToken) : null;
+
         var newestOfAll = command is not null && CommandsOfTheNewestBit.Contains(command);
 
         if (newestOfAll)
@@ -137,7 +147,7 @@ public sealed partial class SelfUpdate(CliServices cli)
             : $"works with bit up to {project.MaxVersion}";
 
         var target = await FindOtherBitAsync(project, fits, tooOld, needs, newestOfAll, cancellationToken);
-        var updateInstalled = target is not null && CompareVersions(target, CurrentVersion) > 0 && (IsPrerelease(CurrentVersion) || IsPrerelease(target) is false) && IsRecent(Path.Combine(CopiesDirectory, target, UpdateMarker), UpdatePause) is false;
+        var updateInstalled = target is not null && CompareVersions(target, CurrentVersion) > 0 && IsRecent(Path.Combine(CopiesDirectory, target, UpdateMarker), UpdatePause) is false;
 
         if (target is not null)
         {
@@ -199,6 +209,130 @@ public sealed partial class SelfUpdate(CliServices cli)
         return result.ExitCode;
     }
 
+    /// <summary>
+    /// Runs the command with the one bit a lock names, this one or a copy, and moves nothing: no newer bit is looked for, and the
+    /// installed one isn't updated. A bit the project's bit Boilerplate doesn't work with is refused, and one that can't be got
+    /// stops the command rather than run it with another.
+    /// </summary>
+    private async Task<int?> RunLockedAsync(string version, string why, ProjectBit? project, IReadOnlyList<string> arguments, CancellationToken cancellationToken)
+    {
+        if (IsValidVersion(version) is false)
+        {
+            cli.Console.Fail($"{version} isn't a bit version, and {why}.");
+            return CliApp.ExitUsage;
+        }
+
+        if (project is not null && project.Fits(version) is false)
+        {
+            cli.Console.Fail($"bit {version} doesn't work with this project, which {Needs(project, version)}, and {why}. Run bit update --lock with a version that does, or bit update --unlock.");
+            return CliApp.ExitUsage;
+        }
+
+        if (CompareVersions(version, CurrentVersion) == 0)
+            return null;
+
+        var executable = await GetCopyAsync(version, CopiesDirectory, cancellationToken);
+
+        if (executable is null)
+        {
+            cli.Console.Fail($"Couldn't get bit {version}, and {why}, so no other bit runs this.");
+            return CliApp.ExitFailed;
+        }
+
+        cancellationToken.ThrowIfCancellationRequested();
+        Touch(Path.Combine(CopiesDirectory, version, ProjectMarker));
+
+        var result = await cli.Runner.RunAsync(new ProcessSpec
+        {
+            FileName = executable,
+            Arguments = arguments,
+            WorkingDirectory = cli.Environment.CurrentDirectory,
+            Environment = new Dictionary<string, string?> { [HandedOffVariable] = CurrentVersion },
+            Interactive = true,
+            TakesOver = true
+        }, CancellationToken.None);
+
+        if (result.NotFound)
+        {
+            cli.Console.Fail($"Couldn't start bit {version}, and {why}.");
+            return CliApp.ExitFailed;
+        }
+
+        return result.ExitCode;
+    }
+
+    private static string Needs(ProjectBit project, string version) => project.NeedsNewerThan(version) ? $"needs bit {project.MinVersion} or newer"
+        : project.IsTooOldFor(version) ? $"is on bit Boilerplate {project.TemplateVersion}, too old for bit {project.TooOldFor} and newer"
+        : $"works with bit up to {project.MaxVersion}";
+
+    /// <summary>
+    /// bit update --lock and --unlock: writes the one bit that runs the project's commands into its bit.json, or takes it out.
+    /// <paramref name="version"/> defaults to this bit.
+    /// </summary>
+    public int Lock(string directory, string? version, bool unlock)
+    {
+        if (ProjectBit.FindFile(directory) is not { } file)
+        {
+            cli.Console.Fail($"No {ProjectBit.FileName} at or above {directory}: run it in the project's folder.");
+            return CliApp.ExitUsage;
+        }
+
+        version = (version ?? CurrentVersion.Split('+')[0]).Trim();
+
+        if (unlock is false && IsValidVersion(version) is false)
+        {
+            cli.Console.Fail($"{version} isn't a bit version.");
+            return CliApp.ExitUsage;
+        }
+
+        var project = ProjectBit.Find(directory, OldestProjects) is { } found ? found with { Locked = null } : null;
+
+        if (unlock is false && project is not null && project.Fits(version) is false)
+        {
+            cli.Console.Fail($"bit {version} doesn't work with this project, which {Needs(project, version)}.");
+            return CliApp.ExitUsage;
+        }
+
+        System.Text.Json.Nodes.JsonObject root;
+
+        try
+        {
+            root = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(file), documentOptions: new() { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true }) as System.Text.Json.Nodes.JsonObject
+                ?? throw new JsonException();
+        }
+        catch (JsonException)
+        {
+            cli.Console.Fail($"Couldn't read {file}.");
+            return CliApp.ExitFailed;
+        }
+
+        if (root["cli"] is not System.Text.Json.Nodes.JsonObject section)
+        {
+            root["cli"] = section = [];
+        }
+
+        if (unlock)
+        {
+            section.Remove("version");
+
+            if (section.Count is 0)
+            {
+                root.Remove("cli");
+            }
+        }
+        else
+        {
+            section["version"] = version;
+        }
+
+        AtomicFile.WriteAllText(file, root.ToJsonString(new JsonSerializerOptions { WriteIndented = true, IndentSize = 4, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }) + Environment.NewLine);
+
+        cli.Console.Text(unlock
+            ? "bit runs this project's commands with the newest bit that works with it again."
+            : $"bit {version} runs this project's commands from now on, and nothing moves it: bit update --unlock lets it move again. Commit {ProjectBit.FileName} so the team runs it too.");
+        return CliApp.ExitOk;
+    }
+
     private async Task<string?> FindOtherBitAsync(ProjectBit project, bool fits, bool tooOld, string needs, bool newestOfAll, CancellationToken cancellationToken)
     {
         if (fits is false)
@@ -243,14 +377,8 @@ public sealed partial class SelfUpdate(CliServices cli)
     private async Task<string?> FindFittingAsync(ProjectBit project, bool tooOld, bool now, CancellationToken cancellationToken)
     {
         var comparer = Comparer<string>.Create(CompareVersions);
-        var stableOnly = IsPrerelease(CurrentVersion) is false;
 
-        string? Newest(IEnumerable<string> versions)
-        {
-            var fitting = versions.Where(project.Fits).OrderDescending(comparer).ToList();
-
-            return (stableOnly ? fitting.FirstOrDefault(v => IsPrerelease(v) is false) : null) ?? fitting.FirstOrDefault();
-        }
+        string? Newest(IEnumerable<string> versions) => versions.Where(project.Fits).OrderDescending(comparer).FirstOrDefault();
 
         var copies = Copies();
         var copy = Newest(copies);
@@ -258,8 +386,9 @@ public sealed partial class SelfUpdate(CliServices cli)
         if (now is false && LookedLately(project, copy is not null))
             return copy;
 
-        var found = await cli.Console.RunWithStatusAsync(tooOld ? "Looking for a newer bit" : "Looking for an older bit", _ => FindVersionsAsync(prerelease: true, CopiesDirectory, cancellationToken));
-        var target = Newest(found.Concat(copies));
+        var (catalog, found) = await cli.Console.RunWithStatusAsync(tooOld ? "Looking for a newer bit" : "Looking for an older bit", _ => LookUpAsync(CopiesDirectory, cancellationToken));
+        // Without bit Fabric's list, only a copy this machine already has: nothing new comes from NuGet.
+        var target = Newest(catalog is null ? copies : found.Concat(copies).Where(v => ReleaseCatalog.Allows(catalog, v)));
 
         Touch(Note(target is null ? "missed" : "newest", project));
 
@@ -269,10 +398,10 @@ public sealed partial class SelfUpdate(CliServices cli)
     private async Task<string?> FindNewerAsync(ProjectBit project, bool now, CancellationToken cancellationToken)
     {
         var comparer = Comparer<string>.Create(CompareVersions);
-        var prerelease = IsPrerelease(CurrentVersion);
 
+        // A prerelease too, for a stable bit as well: bit Fabric lists only the prereleases a project may move to.
         string? Newest(IEnumerable<string> versions) => versions
-            .Where(v => project.Fits(v) && CompareVersions(v, CurrentVersion) > 0 && (prerelease || IsPrerelease(v) is false))
+            .Where(v => project.Fits(v) && CompareVersions(v, CurrentVersion) > 0)
             .OrderDescending(comparer)
             .FirstOrDefault();
 
@@ -281,11 +410,19 @@ public sealed partial class SelfUpdate(CliServices cli)
         if (now is false && LookedLately(project, hasOne: true))
             return Newest(copies);
 
+        var (catalog, found) = await cli.Console.RunWithStatusAsync("Looking for a newer bit", _ => LookUpAsync(CopiesDirectory, cancellationToken));
+
+        if (catalog is null)
+        {
+            // Without bit Fabric's list, only a copy this machine already has: nothing new comes from NuGet. Looked for again
+            // in a while, not on every command.
+            Touch(Note("missed", project));
+            return Newest(copies);
+        }
+
         Touch(Note("newest", project));
 
-        var found = await cli.Console.RunWithStatusAsync("Looking for a newer bit", _ => FindVersionsAsync(prerelease, CopiesDirectory, cancellationToken));
-
-        return Newest(found.Concat(copies));
+        return Newest(found.Concat(copies).Where(v => ReleaseCatalog.Allows(catalog, v)));
     }
 
     private bool LookedLately(ProjectBit project, bool hasOne) => IsRecent(Note("missed", project), LookupPause) || (hasOne && IsRecent(Note("newest", project), NewerBitPause));
@@ -318,15 +455,31 @@ public sealed partial class SelfUpdate(CliServices cli)
         return result.TimedOut is false && result.Succeeded is false;
     }
 
-    public async Task<int> UpdateAsync(CancellationToken cancellationToken)
+    public async Task<int> UpdateAsync(CancellationToken cancellationToken) => await UpdateAsync(check: false, cancellationToken);
+
+    /// <param name="check">
+    /// Only print the newest version, which bit Boilerplate and the <c>Bit.*</c> packages share, changing nothing: what the
+    /// skills read to know the newest release a project can move to.
+    /// </param>
+    /// <param name="cancellationToken">Ends the lookup.</param>
+    public async Task<int> UpdateAsync(bool check, CancellationToken cancellationToken)
     {
+        if (check)
+            return await CheckAsync(cancellationToken);
+
         if (IsOfficialBuild is false)
         {
             cli.Console.Text("This bit was built from source, so it updates when you build it again.");
             return CliApp.ExitOk;
         }
 
-        var latest = await cli.Console.RunWithStatusAsync("Looking for a newer bit", _ => LatestVersionAsync(cancellationToken));
+        var (reached, latest) = await cli.Console.RunWithStatusAsync("Looking for a newer bit", _ => LatestAsync(cancellationToken));
+
+        if (reached is false)
+        {
+            cli.Console.Warn($"Couldn't reach bit Fabric, which says which bit is the newest, so bit {CurrentVersion} stays. Try again later.");
+            return CliApp.ExitFailed;
+        }
 
         if (latest is null)
         {
@@ -359,22 +512,61 @@ public sealed partial class SelfUpdate(CliServices cli)
         return CliApp.ExitOk;
     }
 
-    public async Task<string?> LatestVersionAsync(CancellationToken cancellationToken)
+    private async Task<int> CheckAsync(CancellationToken cancellationToken)
     {
-        var prerelease = IsPrerelease(CurrentVersion);
+        var (reached, latest) = await LatestAsync(cancellationToken);
 
-        return (await FindVersionsAsync(prerelease, cli.Environment.CurrentDirectory, cancellationToken))
-            .Where(v => prerelease || IsPrerelease(v) is false)
-            .OrderDescending(Comparer<string>.Create(CompareVersions))
-            .FirstOrDefault();
+        if (reached is false)
+        {
+            cli.Console.Warn("Couldn't reach bit Fabric, which says which version is the newest. Try again later.");
+            return CliApp.ExitFailed;
+        }
+
+        if (latest is null)
+        {
+            cli.Console.Warn($"Couldn't look up {BuildInfo.PackageId} on this machine's NuGet sources.");
+            return CliApp.ExitFailed;
+        }
+
+        cli.Console.Text(latest);
+        return CliApp.ExitOk;
     }
 
-    private async Task<IReadOnlyList<string>> FindVersionsAsync(bool prerelease, string workingDirectory, CancellationToken cancellationToken)
+    /// <summary>
+    /// The newest bit this one may move to: the newest bit Fabric lists (<see cref="ReleaseCatalog"/>) that this machine's
+    /// NuGet sources have, a prerelease as well as a release, whatever this bit is on. bit Boilerplate and the <c>Bit.*</c>
+    /// packages ship under the same version, so it is theirs too. Null when bit Fabric can't be reached, so nothing moves.
+    /// </summary>
+    public async Task<string?> LatestVersionAsync(CancellationToken cancellationToken) => (await LatestAsync(cancellationToken)).Latest;
+
+    private async Task<(bool Reached, string? Latest)> LatestAsync(CancellationToken cancellationToken)
+    {
+        var (catalog, found) = await LookUpAsync(cli.Environment.CurrentDirectory, cancellationToken);
+
+        if (catalog is null)
+            return (false, null);
+
+        return (true, found
+            .Where(v => ReleaseCatalog.Allows(catalog, v))
+            .OrderDescending(Comparer<string>.Create(CompareVersions))
+            .FirstOrDefault());
+    }
+
+    /// <summary>bit Fabric's list and what NuGet has, asked side by side.</summary>
+    private async Task<(IReadOnlyList<string>? Listed, IReadOnlyList<string> Found)> LookUpAsync(string workingDirectory, CancellationToken cancellationToken)
+    {
+        var listing = ReleaseCatalog.VersionsAsync(cli, cancellationToken);
+        var finding = FindVersionsAsync(workingDirectory, cancellationToken);
+
+        return (await listing, await finding);
+    }
+
+    private async Task<IReadOnlyList<string>> FindVersionsAsync(string workingDirectory, CancellationToken cancellationToken)
     {
         var result = await cli.Runner.RunAsync(new ProcessSpec
         {
             FileName = "dotnet",
-            Arguments = ["package", "search", BuildInfo.PackageId, "--exact-match", "--format", "json", .. prerelease ? new[] { "--prerelease" } : []],
+            Arguments = ["package", "search", BuildInfo.PackageId, "--exact-match", "--format", "json", "--prerelease"],
             WorkingDirectory = workingDirectory,
             Timeout = TimeSpan.FromSeconds(20)
         }, cancellationToken);

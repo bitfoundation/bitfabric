@@ -79,9 +79,11 @@ public static partial class Program
         services.AddDocsMcp();
         services.AddLicensing();
 
-        // The AI evaluation: the site and the license as the assistant reads them, and what is kept of each evaluation.
+        // The AI evaluation: the site and the license as the assistant and the evaluation's agent read them, the concerns kept
+        // of each evaluation or question, and the two tools a customer's own AI calls on /public-mcp (See EvaluationMcpTools).
         services.AddSingleton<Features.Evaluation.SiteContent>();
         services.AddScoped<Features.Evaluation.EvaluationRecorder>();
+        services.AddSingleton<Features.Evaluation.EvaluationMcpTools>();
         services.AddHttpClient(Features.Evaluation.SiteContent.HttpClientName, client =>
         {
             client.Timeout = TimeSpan.FromSeconds(60);
@@ -976,6 +978,11 @@ public static partial class Program
         healthChecksBuilder.TalksTo("cloudflare", "Cloudflare", "api.cloudflare.com");
 
 
+        AddCachedCheckIfConfigured("appInsights", HealthCheckCategories.Integrations, string.IsNullOrWhiteSpace(configuration["ApplicationInsights:ConnectionString"]) is false, "ApplicationInsights:ConnectionString",
+            sp => ActivatorUtilities.CreateInstance<AppInsightsHealthCheck>(sp), cacheDuration: TimeSpan.FromMinutes(5), timeout: TimeSpan.FromSeconds(10), degradedWhenNotConfigured: true);
+        // The ingestion endpoint's host only: the connection string's instrumentation key stays out.
+        healthChecksBuilder.TalksTo("appInsights", "Azure Application Insights",
+            configuration["ApplicationInsights:ConnectionString"] is { Length: > 0 } appInsights ? HealthCheckDependency.HostOf(GetConnectionStringValue(appInsights, "IngestionEndpoint", "")) : null);
 
         if (string.IsNullOrWhiteSpace(configuration["OTEL_EXPORTER_OTLP_ENDPOINT"]) is false || string.IsNullOrWhiteSpace(configuration["OTEL_EXPORTER_OTLP_LOGS_ENDPOINT"]) is false
             || configuration.GetBelemetryOtlpEndpoint() is not null)

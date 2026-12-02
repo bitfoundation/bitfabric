@@ -27,7 +27,6 @@ public sealed class WorkbenchProjectsController(WorkbenchScenarioState scenarioS
             BitProjectId = index % 5 is 4 ? null : group.Key,
             Monitorings = [.. group],
             License = LicenseOf(index, World.Now),
-            MemberCount = 1 + index % 3,
             CreatedOn = group.Min(environment => environment.CreatedOn)
         })];
     }
@@ -47,30 +46,6 @@ public sealed class WorkbenchProjectsController(WorkbenchScenarioState scenarioS
         }, cancellationToken);
 
         return await GetProject(request.Id, null, cancellationToken);
-    }
-
-    public async Task<List<ProjectMemberDto>> GetMembers(Guid id, CancellationToken cancellationToken)
-    {
-        var me = await CurrentUserName();
-
-        return await Load<List<ProjectMemberDto>>("members", () =>
-        [
-            new() { UserId = Guid.Parse("8ff71671-a1d6-4f97-abb9-d87d7b47d6e7"), Name = me, IsMember = true, AddedOn = World.Now.AddDays(-40), AlertRouteCount = 2 },
-            new() { UserId = Guid.Parse("2b9a6c1e-5d3f-4e8a-9b7c-1f2e3d4c5b6a"), Name = "Sara", IsMember = true, AddedOn = World.Now.AddDays(-12), AlertRouteCount = 1 },
-            new() { UserId = Guid.Parse("7c1d2e3f-4a5b-4c6d-8e9f-0a1b2c3d4e5f"), Name = "Navid", IsMember = false }
-        ], () => [], cancellationToken);
-    }
-
-    public async Task<List<ProjectMemberDto>> AddMember(ProjectMemberRequestDto request, CancellationToken cancellationToken)
-    {
-        await Save(() => { }, cancellationToken);
-        return await GetMembers(request.ProjectId, cancellationToken);
-    }
-
-    public async Task<List<ProjectMemberDto>> RemoveMember(ProjectMemberRequestDto request, CancellationToken cancellationToken)
-    {
-        await Save(() => { }, cancellationToken);
-        return await GetMembers(request.ProjectId, cancellationToken);
     }
 
     /// <summary>Every state the Licenses tab draws, one after the other down the list.</summary>

@@ -249,6 +249,27 @@
     <data name="SearchPages" xml:space="preserve">
         <value>搜索页面</value>
     </data>
+    <data name="SectionHomeHint" xml:space="preserve">
+        <value>Workbench 是什么、能做什么</value>
+    </data>
+    <data name="SectionPagesHint" xml:space="preserve">
+        <value>你的应用页面，基于示例数据</value>
+    </data>
+    <data name="SectionBoardsHint" xml:space="preserve">
+        <value>你的代理展示给你的内容</value>
+    </data>
+    <data name="SectionProgressHint" xml:space="preserve">
+        <value>你的代理的长任务和问题</value>
+    </data>
+    <data name="SearchBoards" xml:space="preserve">
+        <value>搜索展板</value>
+    </data>
+    <data name="SearchTasks" xml:space="preserve">
+        <value>搜索任务</value>
+    </data>
+    <data name="NoSearchMatches" xml:space="preserve">
+        <value>没有与你的搜索匹配的内容。</value>
+    </data>
     <data name="PageNotFound" xml:space="preserve">
         <value>工作台中没有这个页面。</value>
     </data>
@@ -1799,9 +1820,6 @@
     </data>
     <data name="HomeWhyLiveTitle" xml:space="preserve">
         <value>与您的 AI 智能体实时评审</value>
-    </data>
-    <data name="HomeWhyLiveText" xml:space="preserve">
-        <value>在页面任意位置钉一条评论，可以打字也可以说话。在您自己的电脑上，编程智能体会在您输入时就收到它，修改页面，在评论里回复并勾掉它。支持 Claude Code、Codex、Copilot、Gemini、Junie 和 Cursor。</value>
     </data>
     <data name="TourLiveText" xml:space="preserve">
         <value>在页面任意位置钉一条评论，可以打字也可以说话：“发送”旁的麦克风会把语音转成文字。在您自己的电脑上，编程智能体会在您输入时就收到它，修改页面，在评论里回复并勾掉它。支持 Claude Code、Codex、Copilot、Gemini、Junie 和 Cursor。现在就试试：写下评论并发送。</value>
@@ -4218,6 +4236,9 @@
     <data name="ProgressUseSuggestion" xml:space="preserve">
         <value>使用建议</value>
     </data>
+    <data name="ProgressRecommended" xml:space="preserve">
+        <value>推荐</value>
+    </data>
     <data name="ProgressAnswerFailed" xml:space="preserve">
         <value>这个问题在此期间已被回答或撤回。</value>
     </data>
@@ -4256,6 +4277,9 @@
     </data>
     <data name="ProgressEntryStepDone" xml:space="preserve">
         <value>已完成：{0}</value>
+    </data>
+    <data name="ProgressEntryBoardSubmitted" xml:space="preserve">
+        <value>已提交：{0}</value>
     </data>
     <data name="ProgressAgentNeedsYou" xml:space="preserve">
         <value>{0} 需要您</value>
@@ -4403,5 +4427,146 @@
     </data>
     <data name="ProgressPlanOutline" xml:space="preserve">
         <value>目录</value>
+    </data>
+    <data name="Home" xml:space="preserve">
+        <value>首页</value>
+    </data>
+    <data name="WorkbenchSections" xml:space="preserve">
+        <value>工作台的各部分</value>
+    </data>
+    <data name="AllBoards" xml:space="preserve">
+        <value>全部展板</value>
+    </data>
+    <data name="BoardKindHowItWorks" xml:space="preserve">
+        <value>工作原理</value>
+    </data>
+    <data name="BoardKindComparison" xml:space="preserve">
+        <value>对比</value>
+    </data>
+    <data name="BoardKindPlan" xml:space="preserve">
+        <value>计划</value>
+    </data>
+    <data name="BoardKindReport" xml:space="preserve">
+        <value>报告</value>
+    </data>
+    <data name="BoardVersion" xml:space="preserve">
+        <value>版本 {0}</value>
+    </data>
+    <data name="BoardVersions" xml:space="preserve">
+        <value>更新内容</value>
+    </data>
+    <data name="HomeAgentPageTitle" xml:space="preserve">
+        <value>工作台 · 您的 AI 智能体在这里开发应用，由您来掌舵</value>
+    </data>
+    <data name="HomeAgentHeadline" xml:space="preserve">
+        <value>您的 AI 智能体在这里开发应用，由您来掌舵。</value>
+    </data>
+    <data name="HomeAgentLead" xml:space="preserve">
+        <value>您的 AI 智能体在这里基于示例数据构建每个页面，覆盖每种场景和状态，并在之后每次修改后重新检查。它用可交互的展板向您讲解，您指出哪里要改，甚至可以用语音，跟进它的长任务，做出决定并回答问题。一切都在您的项目里，使用您应用自己的组件和主题。</value>
+    </data>
+    <data name="HomeForWhoTitle" xml:space="preserve">
+        <value>工作台为谁而设</value>
+    </data>
+    <data name="HomeForWhoSubtitle" xml:space="preserve">
+        <value>主要是您的 AI 智能体。您来这里指出问题、做决定、回答问题，并查看它的讲解。</value>
+    </data>
+    <data name="HomeBigAgentBadge" xml:space="preserve">
+        <value>主要用户</value>
+    </data>
+    <data name="HomeBigAgentTitle" xml:space="preserve">
+        <value>您的 AI 智能体</value>
+    </data>
+    <data name="HomeBigAgentText" xml:space="preserve">
+        <value>它在这里按不同场景和数据状态构建每个页面。之后有改动时，它会回来在真实浏览器中手动试一遍，确认没有东西被改坏。</value>
+    </data>
+    <data name="HomeBigAgentNote" xml:space="preserve">
+        <value>您的项目也有自动化测试。</value>
+    </data>
+    <data name="HomeBigYouBadge" xml:space="preserve">
+        <value>为您</value>
+    </data>
+    <data name="HomeBigFeedbackTitle" xml:space="preserve">
+        <value>指出来，说说要改什么</value>
+    </data>
+    <data name="HomeBigFeedbackText" xml:space="preserve">
+        <value>选中页面的任意部分，留下您的反馈，打字或语音都行。智能体会在您输入时就收到，修改页面，并在原处回复您。</value>
+    </data>
+    <data name="HomeBigProgressTitle" xml:space="preserve">
+        <value>跟进任务，做出决定</value>
+    </data>
+    <data name="HomeBigProgressText" xml:space="preserve">
+        <value>查看一个长任务的进展，比如一次部署或一个新功能，做出它需要的决定，并用一次点击、几句话或语音回答它的问题。</value>
+    </data>
+    <data name="HomeBigBoardsTitle" xml:space="preserve">
+        <value>可交互的可视化文档</value>
+    </data>
+    <data name="HomeBigBoardsText" xml:space="preserve">
+        <value>问问某件事如何运作，让它权衡几个方案或制定计划，智能体会用展板而不是长篇文字来回答：用箭头连起来的应用页面、图表，以及可以试算的数字。</value>
+    </data>
+    <data name="HomeCardRealTitle" xml:space="preserve">
+        <value>真实组件</value>
+    </data>
+    <data name="HomeCardRealText" xml:space="preserve">
+        <value>与您的应用相同的 bit BlazorUI 组件、主题和样式，因此您确认的设计，构建出来后看起来完全一样。</value>
+    </data>
+    <data name="HomeCardStatesTitle" xml:space="preserve">
+        <value>每种状态</value>
+    </data>
+    <data name="HomeCardStatesText" xml:space="preserve">
+        <value>加载中、无数据、出错、部分数据和慢速数据，一键即达。</value>
+    </data>
+    <data name="HomeCardDevicesTitle" xml:space="preserve">
+        <value>每种设备</value>
+    </data>
+    <data name="HomeCardDevicesText" xml:space="preserve">
+        <value>按真实尺寸呈现手机、平板和台式机，支持浅色、深色和每种语言。</value>
+    </data>
+    <data name="HomeCardStoresTitle" xml:space="preserve">
+        <value>应用商店截图</value>
+    </data>
+    <data name="HomeCardStoresText" xml:space="preserve">
+        <value>为 App Store、Google Play 和 Microsoft Store 生成像素级精确的图片，带背景和说明文字。</value>
+    </data>
+    <data name="HomeCardHeadStartTitle" xml:space="preserve">
+        <value>快人一步</value>
+    </data>
+    <data name="HomeCardHeadStartText" xml:space="preserve">
+        <value>可直接复用或借鉴的现成页面，例如 POS 仪表板和排班表。</value>
+    </data>
+    <data name="HomeCardSafeTitle" xml:space="preserve">
+        <value>放心尝试</value>
+    </data>
+    <data name="HomeCardSafeText" xml:space="preserve">
+        <value>这里的一切都不会连接您的 API 或数据库，因此任何想法都不会破坏您的应用或其数据。</value>
+    </data>
+    <data name="HomeCardManyAppsTitle" xml:space="preserve">
+        <value>多个应用</value>
+    </data>
+    <data name="HomeCardManyAppsText" xml:space="preserve">
+        <value>您的每个应用并排呈现，各有自己的主题。</value>
+    </data>
+    <data name="HomeCardAgentsTitle" xml:space="preserve">
+        <value>任意 AI 智能体</value>
+    </data>
+    <data name="HomeCardAgentsText" xml:space="preserve">
+        <value>Claude Code、Codex、Copilot、Gemini、Junie 或 Cursor。无需 Claude Design 或 Figma。</value>
+    </data>
+    <data name="HomeCardCustomizeTitle" xml:space="preserve">
+        <value>修改工作台本身</value>
+    </data>
+    <data name="HomeCardCustomizeText" xml:space="preserve">
+        <value>让您的智能体添加团队需要的工具、设备和状态。</value>
+    </data>
+    <data name="HomeBoardsPointPages" xml:space="preserve">
+        <value>在应用自己的页面上展示流程，用箭头串联</value>
+    </data>
+    <data name="ZoomIn" xml:space="preserve">
+        <value>放大</value>
+    </data>
+    <data name="ZoomOut" xml:space="preserve">
+        <value>缩小</value>
+    </data>
+    <data name="HomeWhyLiveText" xml:space="preserve">
+        <value>在页面任意位置钉一条评论，可以打字也可以说话。在您自己的电脑上，编程智能体会在您输入时就收到它，修改页面，在评论里回复并勾掉它。支持 Claude Code、Codex、Copilot、Gemini、Junie 和 Cursor。</value>
     </data>
 </root>

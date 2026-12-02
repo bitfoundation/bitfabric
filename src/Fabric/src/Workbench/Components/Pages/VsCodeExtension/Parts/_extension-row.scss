@@ -1,0 +1,59 @@
+@import 'extension-look';
+
+// A row of a pane, like an item of VS Code's tree: an icon, a label with a line under it, what sits at its end, and a
+// highlight under the pointer and around keyboard focus.
+@mixin extension-row {
+    ::deep .link {
+        --bit-Link-color: #{$bit-color-foreground-primary};
+        --bit-Link-hover-color: #{$bit-color-foreground-primary};
+        --bit-Link-active-color: #{$bit-color-foreground-primary};
+        gap: 0.5rem;
+        display: flex;
+        min-width: 0;
+        min-height: 1.75rem;
+        align-items: center;
+        box-sizing: border-box;
+        text-decoration: none;
+        padding: 0.1875rem 0.5rem;
+        border-radius: $x-radius;
+
+        &:hover {
+            background-color: $x-hover;
+        }
+
+        &:focus-visible {
+            outline-offset: -1px;
+            background-color: $x-hover;
+            outline: $bit-shape-focus-ring-width solid $x-accent;
+        }
+    }
+
+    ::deep .link-icon {
+        --bit-Icon-color: #{$x-muted};
+        flex-shrink: 0;
+    }
+
+    .link-text {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .link-label {
+        overflow: hidden;
+        line-height: 1.4;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        font-size: $x-fs-body;
+    }
+
+    .link-purpose {
+        overflow: hidden;
+        line-height: 1.4;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        font-size: $x-fs-meta;
+        color: $x-muted;
+    }
+}

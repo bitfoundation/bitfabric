@@ -7,7 +7,7 @@
         <NoWarn>$(NoWarn);CS1998;CS1591;ASPIREPROXYENDPOINTS001;RMG012;RMG020</NoWarn>
         <WarningsAsErrors>$(WarningsAsErrors);CS0114;CS8785;RZ10012;ASP0018;IDE0161</WarningsAsErrors>
 
-        <Version>1.0.7</Version>
+        <Version>1.0.9</Version>
         <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
 
         <!-- You have the flexibility to modify all of these properties using the -p parameters during the build process. -->
@@ -117,11 +117,12 @@
         <RuntimeHostConfigurationOption Include="Bit.Fabric.IsAot" Value="true" Trim="true" />
     </ItemGroup>
 
-    <!-- When the CD sets ShowBuildProvenance, the About page shows the GitHub Actions run, the commit and the attestations. -->
+    <!-- When the CD sets ShowBuildProvenance, the About page shows the GitHub Actions run and the commit, and with ShowBuildAttestations the attestations too. -->
     <ItemGroup Condition="'$(GITHUB_ACTIONS)' == 'true' AND '$(ShowBuildProvenance)' == 'true'">
         <AssemblyMetadata Include="SourceRepositoryUrl" Value="$(GITHUB_SERVER_URL)/$(GITHUB_REPOSITORY)" />
         <AssemblyMetadata Include="SourceCommit" Value="$(GITHUB_SHA)" />
         <AssemblyMetadata Include="BuildRunUrl" Value="$(GITHUB_SERVER_URL)/$(GITHUB_REPOSITORY)/actions/runs/$(GITHUB_RUN_ID)" />
+        <AssemblyMetadata Include="BuildAttestationsUrl" Value="$(GITHUB_SERVER_URL)/$(GITHUB_REPOSITORY)/attestations" Condition="'$(ShowBuildAttestations)' == 'true'" />
     </ItemGroup>
 
 </Project>

@@ -1,20 +1,23 @@
 ﻿using System.Diagnostics;
+using System.Text.Json.Nodes;
+using Bit.Belemetry;
 using Bit.Cli.Infrastructure;
+using Bit.Cli.Projects;
 using Bit.Cli.Telemetry;
 using Bit.Cli.Tests.Infrastructure;
-using OpenTelemetry.Metrics;
-using OpenTelemetry.Trace;
 
 namespace Bit.Cli.Tests;
 
 [TestClass]
 public class TelemetryTests
 {
+    public TestContext TestContext { get; set; } = null!;
+
     [TestMethod]
     public void TheDefault_Should_BeErrorReports()
     {
         using var host = new TestHost();
-        var decision = TelemetryDecision.Resolve(host.Environment, host.Services.Settings, "InstrumentationKey=00000000-0000-0000-0000-000000000000");
+        var decision = TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true, host.WorkingDirectory);
 
         Assert.AreEqual(TelemetryLevel.Errors, decision.Level);
         Assert.IsTrue(decision.IsDefault);
@@ -22,10 +25,10 @@ public class TelemetryTests
     }
 
     [TestMethod]
-    public void ABuildWithoutAConnectionString_Should_SendNothing()
+    public void ABuildWithNoEndpoint_Should_SendNothing()
     {
         using var host = new TestHost();
-        var decision = TelemetryDecision.Resolve(host.Environment, host.Services.Settings, null);
+        var decision = TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: false);
 
         Assert.AreEqual(TelemetryLevel.Errors, decision.Level);
         Assert.IsFalse(decision.IsActive);
@@ -40,7 +43,7 @@ public class TelemetryTests
     public void Variables_Should_SetTheLevel(string name, string value, TelemetryLevel expected)
     {
         using var host = new TestHost(variables: new Dictionary<string, string> { [name] = value });
-        var decision = TelemetryDecision.Resolve(host.Environment, host.Services.Settings, "x");
+        var decision = TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true, host.WorkingDirectory);
 
         Assert.AreEqual(expected, decision.Level);
         Assert.AreEqual(name, decision.Reason);
@@ -51,26 +54,378 @@ public class TelemetryTests
     {
         using var host = new TestHost(variables: new Dictionary<string, string> { ["DO_NOT_TRACK"] = "1", ["BIT_CLI_TELEMETRY"] = "all" });
         host.Services.Settings.Telemetry = "all";
+        var project = Project(host, "Shop", Guid.NewGuid());
+        SetForProject(host, project, "all");
 
-        Assert.AreEqual(TelemetryLevel.Off, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, "x").Level);
+        Assert.AreEqual(TelemetryLevel.Off, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true, project).Level);
     }
 
     [TestMethod]
-    public void LogMode_Should_PrintInsteadOfSending()
+    public void TheSetting_Should_ApplyWhenNoVariableOverridesIt()
+    {
+        using var host = new TestHost();
+        host.Services.Settings.Telemetry = "off";
+        Assert.IsTrue(host.Services.Settings.Save());
+
+        var reloaded = CliSettings.Load(host.Environment);
+        var decision = TelemetryDecision.Resolve(host.Environment, reloaded, canSend: true, host.WorkingDirectory);
+
+        Assert.AreEqual(TelemetryLevel.Off, decision.Level);
+        Assert.AreEqual(TelemetryDecision.UserReason, decision.Reason);
+    }
+
+    /// <summary>
+    /// A project's own setting is the user's choice for that project: it wins over their setting for every project, either
+    /// way, and loses to the variables, which a shell or a CI job sets for everything it runs.
+    /// </summary>
+    [TestMethod]
+    [DataRow("off", "errors", null, TelemetryLevel.Errors, TelemetryDecision.ProjectReason)]
+    [DataRow("all", "off", null, TelemetryLevel.Off, TelemetryDecision.ProjectReason)]
+    [DataRow(null, "off", null, TelemetryLevel.Off, TelemetryDecision.ProjectReason)]
+    [DataRow("off", "all", "errors", TelemetryLevel.Errors, "BIT_CLI_TELEMETRY")]
+    [DataRow("all", null, null, TelemetryLevel.All, TelemetryDecision.UserReason)]
+    public void AProjectsSetting_Should_WinOverTheUsersAndLoseToTheVariables(string? user, string? project, string? variable, TelemetryLevel expected, string reason)
+    {
+        using var host = new TestHost(variables: variable is null ? null : new Dictionary<string, string> { ["BIT_CLI_TELEMETRY"] = variable });
+        host.Services.Settings.Telemetry = user;
+        var folder = Project(host, "Shop", Guid.NewGuid());
+        SetForProject(host, folder, project);
+
+        var decision = TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true, Directory.CreateDirectory(Path.Combine(folder, "src", "Client")).FullName);
+
+        Assert.AreEqual(expected, decision.Level);
+        Assert.AreEqual(reason, decision.Reason);
+    }
+
+    /// <summary>The setting follows the project's id, so another clone of it, made elsewhere, has it too; another project doesn't.</summary>
+    [TestMethod]
+    public void AProjectsSetting_Should_FollowItsProjectIdIntoEveryClone()
+    {
+        using var host = new TestHost();
+        var id = Guid.NewGuid();
+        var clone = Project(host, "clone", id);
+        var otherClone = Project(host, "other-clone", id);
+        var otherProject = Project(host, "other-project", Guid.NewGuid());
+
+        SetForProject(host, clone, "off");
+
+        Assert.AreEqual(TelemetryLevel.Off, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true, otherClone).Level);
+        Assert.AreEqual(TelemetryLevel.Errors, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true, otherProject).Level);
+        Assert.AreEqual(TelemetryLevel.Errors, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true, host.WorkingDirectory).Level);
+    }
+
+    /// <summary>
+    /// A project with no id yet goes by its clone's git common directory, which its worktrees share: they are laid out here
+    /// as git lays them out (a worktree's .git file names its git directory, whose commondir names the common one).
+    /// </summary>
+    [TestMethod]
+    public void AProjectWithNoId_Should_ShareItsSettingAcrossTheWorktreesOfItsClone()
+    {
+        using var host = new TestHost();
+        var main = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "shop")).FullName;
+        var gitDirectory = Directory.CreateDirectory(Path.Combine(main, ".git")).FullName;
+        var worktreeGitDirectory = Directory.CreateDirectory(Path.Combine(gitDirectory, "worktrees", "feature")).FullName;
+        File.WriteAllText(Path.Combine(worktreeGitDirectory, "commondir"), "../..\n");
+        var worktree = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "shop.Worktrees", "feature")).FullName;
+        File.WriteAllText(Path.Combine(worktree, ".git"), $"gitdir: {worktreeGitDirectory.Replace('\\', '/')}\n");
+        var otherRepository = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "other", ".git")).Parent!.FullName;
+
+        SetForProject(host, Directory.CreateDirectory(Path.Combine(main, "src")).FullName, "off");
+
+        var key = ProjectKey.Find(worktree)!;
+        Assert.IsNull(key.ProjectId);
+        Assert.AreEqual(ProjectKey.GitPrefix + ProjectKey.Normalize(gitDirectory), key.Git);
+        Assert.AreEqual("shop", key.Name);
+        Assert.AreEqual(TelemetryLevel.Off, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true, worktree).Level);
+        Assert.AreEqual(TelemetryLevel.Errors, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true, otherRepository).Level);
+    }
+
+    /// <summary>The git directory bit names a clone by is the one git itself reports, from the clone and from a worktree of it.</summary>
+    [TestMethod]
+    public async Task TheGitCommonDirectory_Should_BeTheOneGitReports_FromEveryWorktree()
+    {
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var host = new TestHost(variables: GitIdentity.RealPath());
+        using var identity = new GitIdentity(host.Root);
+        var main = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "Shop")).FullName;
+        var worktree = Path.Combine(host.WorkingDirectory, "Shop.Worktrees", "feature");
+
+        await GitAsync(host, main, "init", "--quiet");
+        await GitAsync(host, main, "commit", "--allow-empty", "--quiet", "-m", "First");
+        await GitAsync(host, main, "worktree", "add", "--quiet", worktree);
+
+        var reported = (await GitAsync(host, worktree, "rev-parse", "--path-format=absolute", "--git-common-dir")).Trim();
+
+        Assert.AreEqual(ProjectKey.Normalize(reported), ProjectKey.Normalize(ProjectKey.GitCommonDirectory(worktree)!));
+        Assert.AreEqual(ProjectKey.Find(main)!.Git, ProjectKey.Find(Directory.CreateDirectory(Path.Combine(worktree, "src")).FullName)!.Git);
+    }
+
+    /// <summary>
+    /// A setting written under the clone's git directory before the project got an id still applies once it has one, and
+    /// a new setting goes under the id and takes the old one's place.
+    /// </summary>
+    [TestMethod]
+    public void ASettingFromBeforeTheProjectHadAnId_Should_StillApply()
+    {
+        using var host = new TestHost();
+        var folder = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "shop", ".git")).Parent!.FullName;
+        SetForProject(host, folder, "off");
+
+        File.WriteAllText(Path.Combine(folder, ProjectBit.FileName), $$"""{ "name": "Shop", "projectId": "{{Guid.NewGuid()}}" }""");
+
+        Assert.AreEqual(TelemetryLevel.Off, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true, folder).Level);
+
+        SetForProject(host, folder, "all");
+        var projects = (JsonObject)JsonNode.Parse(File.ReadAllText(ProjectSettings.PathOf(host.Environment)))!["projects"]!;
+
+        Assert.AreEqual(TelemetryLevel.All, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true, folder).Level);
+        Assert.AreEqual(1, projects.Count, projects.ToJsonString());
+        StringAssert.StartsWith(projects.Single().Key, ProjectKey.ProjectIdPrefix);
+    }
+
+    /// <summary>
+    /// bit's VS Code extension writes ~/.bitplatform/projects.json itself, in the shape the README gives: this is that shape,
+    /// written by hand, with entries and fields bit doesn't know kept as they are when bit writes the file.
+    /// </summary>
+    [TestMethod]
+    public void TheProjectsFileTheExtensionWrites_Should_BeRead_AndKeptWhenBitWritesIt()
+    {
+        using var host = new TestHost();
+        var id = Guid.NewGuid();
+        var folder = Project(host, "Shop", id);
+        Directory.CreateDirectory(host.Environment.BitDirectory);
+        File.WriteAllText(ProjectSettings.PathOf(host.Environment), $$"""
+            {
+              "projects": {
+                "project:{{id:D}}": { "telemetry": "off", "name": "Shop", "writtenBy": "vscode" },
+                "git:/home/someone/other/.git": { "telemetry": "all" }
+              },
+              "version": 1
+            }
+            """);
+
+        Assert.AreEqual(TelemetryLevel.Off, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true, folder).Level);
+
+        SetForProject(host, folder, "errors");
+        var root = JsonNode.Parse(File.ReadAllText(ProjectSettings.PathOf(host.Environment)))!;
+
+        Assert.AreEqual("errors", root["projects"]![$"project:{id:D}"]!["telemetry"]!.GetValue<string>());
+        Assert.AreEqual("vscode", root["projects"]![$"project:{id:D}"]!["writtenBy"]!.GetValue<string>());
+        Assert.AreEqual("all", root["projects"]!["git:/home/someone/other/.git"]!["telemetry"]!.GetValue<string>());
+        Assert.AreEqual(1, root["version"]!.GetValue<int>());
+    }
+
+    [TestMethod]
+    public async Task TheCommand_Should_SetItForTheProjectAndDropItAgain()
+    {
+        using var host = new TestHost();
+        var folder = Project(host, "Shop", Guid.NewGuid());
+        var inside = Directory.CreateDirectory(Path.Combine(folder, "src")).FullName;
+
+        Assert.AreEqual(0, await host.RunAsync("telemetry", "off", "--project", inside));
+        StringAssert.Contains(host.FlatOutput, "Telemetry is off (set by this project's setting)");
+        StringAssert.Contains(host.FlatOutput, "Shop's own setting");
+        Assert.AreEqual(TelemetryLevel.Off, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true, folder).Level);
+        Assert.IsNull(CliSettings.Load(host.Environment).Telemetry, "The user's own setting is left alone.");
+
+        Assert.AreEqual(0, await host.RunAsync("telemetry", "default", "--project", inside));
+        Assert.AreEqual(TelemetryDecision.DefaultReason, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true, folder).Reason);
+        Assert.IsTrue(ProjectSettings.Load(host.Environment).IsEmpty);
+    }
+
+    /// <summary>Without a folder, --project is the project of the current folder, before the level or after it.</summary>
+    [TestMethod]
+    [DataRow("telemetry off --project")]
+    [DataRow("telemetry --project off")]
+    public async Task TheCommand_Should_TakeTheCurrentFoldersProject_WithoutAFolder(string line)
+    {
+        var args = line.Split(' ');
+        using var host = new TestHost();
+        var project = Project(host, "Shop", Guid.NewGuid());
+        var environment = new CliEnvironment
+        {
+            Os = host.Environment.Os,
+            Architecture = host.Environment.Architecture,
+            HomeDirectory = host.Home,
+            CurrentDirectory = project,
+            Variables = host.Environment.Variables,
+            IsInputRedirected = true,
+            IsOutputRedirected = true
+        };
+        using var services = new CliServices(environment, host.Console);
+        var root = CliApp.BuildRootCommand(() => services);
+
+        Assert.AreEqual(0, await CliApp.InvokeAsync(root, root.Parse(args), services, args, new System.CommandLine.InvocationConfiguration { Output = new StringWriter(), Error = new StringWriter() }), host.Output);
+
+        var decision = TelemetryDecision.Resolve(environment, services.Settings, canSend: true, project);
+        Assert.AreEqual(TelemetryLevel.Off, decision.Level);
+        Assert.AreEqual(TelemetryDecision.ProjectReason, decision.Reason);
+    }
+
+    [TestMethod]
+    public async Task TheCommand_Should_RefuseAProjectOutsideAnyProjectOrRepository()
+    {
+        using var host = new TestHost();
+
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("telemetry", "off", "--project", host.WorkingDirectory));
+        StringAssert.Contains(host.FlatOutput, "no project to set it for");
+        Assert.IsFalse(File.Exists(ProjectSettings.PathOf(host.Environment)));
+    }
+
+    [TestMethod]
+    public async Task LogMode_Should_PrintInsteadOfSending()
     {
         using var host = new TestHost(variables: new Dictionary<string, string> { ["BIT_CLI_TELEMETRY"] = "log" });
-        var decision = TelemetryDecision.Resolve(host.Environment, host.Services.Settings, null);
+        var decision = TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: false);
 
         Assert.IsTrue(decision.LogOnly);
         Assert.IsTrue(decision.IsActive);
 
         var writer = new StringWriter();
         var telemetry = CliTelemetry.Start(decision, host.Environment, host.Services.Settings, "translate", longRunning: false, writer);
-        telemetry.Complete(0);
+        await telemetry.CompleteAsync(0);
 
         StringAssert.Contains(writer.ToString(), "\"name\":\"bit translate\"");
         StringAssert.Contains(writer.ToString(), "bit.command");
         StringAssert.Contains(writer.ToString(), "\"metric\":\"bit.cli.command.duration\"");
+    }
+
+    /// <summary>
+    /// A run that went fine is kept as often as <see cref="CliTelemetry.SamplingRatio"/> says, decided on its trace id, and a
+    /// kept one stands for the runs left out.
+    /// </summary>
+    [TestMethod]
+    public void TheRunsThatWentFine_Should_BeSampled_ByTheirTraceId()
+    {
+        var sampler = new RunSampler(CliTelemetry.SamplingRatio);
+        var kept = 0;
+
+        for (var i = 0; i < 10_000; i++)
+        {
+            var span = new BelemetrySpan { TraceId = ActivityTraceId.CreateRandom().ToHexString(), SpanId = ActivitySpanId.CreateRandom().ToHexString(), Name = "bit new" };
+
+            if (sampler.OnSpan(span))
+            {
+                kept++;
+                Assert.AreEqual(CliTelemetry.SamplingRatio, span.SamplingRatio);
+                Assert.IsTrue(BelemetrySampler.ShouldSample(span.TraceId, CliTelemetry.SamplingRatio));
+            }
+        }
+
+        Assert.IsTrue(kept is > 800 and < 1_200, $"{kept} of 10000");
+    }
+
+    [TestMethod]
+    public async Task ARunThatWentFine_Should_SendItsMetrics_ButNotItsTrace_WhenItIsLeftOut()
+    {
+        using var host = new TestHost();
+        using var trace = Trace(sampled: false);
+        var (exported, telemetry) = Start(host, TelemetryLevel.Errors, "sampled-out");
+
+        telemetry.CompleteStep(telemetry.StartStep("sampled-out-restore"), StepStatus.Succeeded);
+        await telemetry.CompleteAsync(0);
+
+        Assert.AreEqual(0, exported.Spans.Count(s => s.TraceId == trace.TraceId.ToHexString()));
+        Assert.AreEqual(1L, PointsOf(exported, "bit.cli.command.duration").Single(p => Equals(p.Tags[TelemetryFields.Command], "sampled-out")).Count);
+        Assert.AreEqual(1L, PointsOf(exported, "bit.cli.step.duration").Single(p => Equals(p.Tags[TelemetryFields.Step], "sampled-out-restore")).Count);
+    }
+
+    [TestMethod]
+    public async Task ARunThatWentFine_Should_StandForTheRunsLeftOut_WhenItIsKept()
+    {
+        using var host = new TestHost();
+        using var trace = Trace(sampled: true);
+        var (exported, telemetry) = Start(host, TelemetryLevel.Errors, "sampled-in");
+
+        telemetry.CompleteStep(telemetry.StartStep("restore"), StepStatus.Succeeded);
+        await telemetry.CompleteAsync(0);
+
+        var spans = exported.Spans.Where(s => s.TraceId == trace.TraceId.ToHexString()).ToList();
+
+        Assert.AreEqual(2, spans.Count);
+        Assert.IsTrue(spans.All(s => s.SamplingRatio == CliTelemetry.SamplingRatio));
+    }
+
+    /// <summary>
+    /// A run that failed, or had a step fail, is kept whole whatever its trace id: the steps that went fine before the one
+    /// that failed included, each standing for itself alone.
+    /// </summary>
+    [TestMethod]
+    [DataRow(CliApp.ExitFailed, StepStatus.Failed)]
+    [DataRow(CliApp.ExitUsage, StepStatus.Succeeded)]
+    [DataRow(130, StepStatus.Succeeded)]
+    [DataRow(CliApp.ExitOk, StepStatus.Failed)]
+    public async Task ARunThatFailed_Should_BeKeptWhole(int exitCode, StepStatus lastStep)
+    {
+        using var host = new TestHost();
+        using var trace = Trace(sampled: false);
+        var (exported, telemetry) = Start(host, TelemetryLevel.Errors, "failed");
+
+        telemetry.CompleteStep(telemetry.StartStep("template"), StepStatus.Succeeded);
+        telemetry.CompleteStep(telemetry.StartStep("restore"), lastStep, lastStep is StepStatus.Failed ? ["NU1301"] : null);
+        await telemetry.CompleteAsync(exitCode);
+
+        var spans = exported.Spans.Where(s => s.TraceId == trace.TraceId.ToHexString()).ToList();
+        var root = spans.Single(s => s.Name == "bit failed");
+
+        CollectionAssert.AreEquivalent(new[] { "bit failed", "template", "restore" }, spans.Select(s => s.Name).ToArray());
+        Assert.IsTrue(spans.All(s => s.SamplingRatio == 1));
+        Assert.IsTrue(spans.Where(s => s != root).All(s => s.ParentSpanId == root.SpanId), "Each step is the run's child, not the step's before it.");
+    }
+
+    /// <summary>Turning telemetry off sends nothing, not even the run that turned it off.</summary>
+    [TestMethod]
+    public async Task AMutedRun_Should_SendNothing()
+    {
+        using var host = new TestHost();
+        using var trace = Trace(sampled: true);
+        var (exported, telemetry) = Start(host, TelemetryLevel.Errors, "muted");
+
+        telemetry.Mute();
+        await telemetry.CompleteAsync(1);
+
+        Assert.AreEqual(0, exported.Spans.Count(s => s.TraceId == trace.TraceId.ToHexString()));
+        Assert.AreEqual(0, PointsOf(exported, "bit.cli.command.duration").Count(p => Equals(p.Tags[TelemetryFields.Command], "muted")));
+    }
+
+    /// <summary>
+    /// A run goes to Application Insights and to bit Fabric's OTLP endpoint alike. The OTLP requests are not gzipped, as
+    /// the Aspire dashboard behind bitfabric.co answers a gzipped one with 500, and the second flush at the end of a run
+    /// posts no metrics request with nothing new in it.
+    /// </summary>
+    [TestMethod]
+    public async Task ARun_Should_ReachBothEndpoints_AsTheDashboardReadsIt()
+    {
+        using var host = new TestHost();
+        using var trace = Trace(sampled: false);
+        var sent = new CapturingHandler();
+        var endpoints = new TelemetryEndpoints("InstrumentationKey=00000000-0000-0000-0000-000000000000;IngestionEndpoint=https://ingest.example.invalid/", new Uri("https://otlp.example.invalid"), sent);
+        var telemetry = CliTelemetry.Start(new TelemetryDecision(TelemetryLevel.Errors, false, "test", true), host.Environment, host.Services.Settings, "endpoints", longRunning: false, TextWriter.Null, endpoints: endpoints);
+
+        telemetry.CompleteStep(telemetry.StartStep("restore"), StepStatus.Failed, ["NU1301"]);
+        await telemetry.CompleteAsync(CliApp.ExitFailed);
+
+        var otlp = sent.Requests.Where(r => r.Uri.Host is "otlp.example.invalid").ToList();
+
+        CollectionAssert.AreEquivalent(new[] { "/v1/traces", "/v1/metrics" }, otlp.Select(r => r.Uri.AbsolutePath).ToArray());
+        Assert.IsTrue(otlp.All(r => r.ContentType is "application/x-protobuf" && r.ContentEncoding is null), string.Join(", ", otlp.Select(r => $"{r.ContentType} {r.ContentEncoding}")));
+        Assert.IsTrue(sent.Requests.Any(r => r.Uri.Host is "ingest.example.invalid" && r.Uri.AbsolutePath is "/v2.1/track"));
+    }
+
+    [TestMethod]
+    public async Task ARunLeftOut_Should_SendItsMetricsAlone()
+    {
+        using var host = new TestHost();
+        using var trace = Trace(sampled: false);
+        var sent = new CapturingHandler();
+        var telemetry = CliTelemetry.Start(new TelemetryDecision(TelemetryLevel.Errors, false, "test", true), host.Environment, host.Services.Settings, "left-out", longRunning: false, TextWriter.Null,
+            endpoints: new TelemetryEndpoints(null, new Uri("https://otlp.example.invalid"), sent));
+
+        await telemetry.CompleteAsync(CliApp.ExitOk);
+
+        CollectionAssert.AreEqual(new[] { "/v1/metrics" }, sent.Requests.Select(r => r.Uri.AbsolutePath).ToArray());
     }
 
     [TestMethod]
@@ -79,13 +434,13 @@ public class TelemetryTests
     [DataRow(2, "wrong_usage")]
     [DataRow(3, "check_failed")]
     [DataRow(130, "canceled")]
-    public void ACommand_Should_BeCountedByHowItEnded(int exitCode, string outcome)
+    public async Task ACommand_Should_BeCountedByHowItEnded(int exitCode, string outcome)
     {
         using var host = new TestHost();
-        var (metrics, telemetry) = StartWithMetrics(host, TelemetryLevel.Errors, $"metrics-{exitCode}");
-        telemetry.Complete(exitCode);
+        var (exported, telemetry) = Start(host, TelemetryLevel.Errors, $"metrics-{exitCode}");
+        await telemetry.CompleteAsync(exitCode);
 
-        var point = PointsOf(metrics, "bit.cli.command.duration").Single(p => Equals(p.Tags[TelemetryFields.Command], $"metrics-{exitCode}"));
+        var point = PointsOf(exported, "bit.cli.command.duration").Single(p => Equals(p.Tags[TelemetryFields.Command], $"metrics-{exitCode}"));
 
         Assert.AreEqual(outcome, point.Tags[TelemetryFields.CommandOutcome]);
         Assert.AreEqual(1L, point.Count);
@@ -95,30 +450,30 @@ public class TelemetryTests
     }
 
     [TestMethod]
-    public void ARefusedCommand_Should_SayWhichCheckRefusedIt()
+    public async Task ARefusedCommand_Should_SayWhichCheckRefusedIt()
     {
         using var host = new TestHost();
-        var (metrics, telemetry) = StartWithMetrics(host, TelemetryLevel.Errors, "metrics-refused");
+        var (exported, telemetry) = Start(host, TelemetryLevel.Errors, "metrics-refused");
         telemetry.SetTag(TelemetryFields.UsageError, "no-license");
-        telemetry.Complete(CliApp.ExitUsage);
+        await telemetry.CompleteAsync(CliApp.ExitUsage);
 
-        var point = PointsOf(metrics, "bit.cli.command.duration").Single(p => Equals(p.Tags[TelemetryFields.Command], "metrics-refused"));
+        var point = PointsOf(exported, "bit.cli.command.duration").Single(p => Equals(p.Tags[TelemetryFields.Command], "metrics-refused"));
 
         Assert.AreEqual("wrong_usage", point.Tags[TelemetryFields.CommandOutcome]);
         Assert.AreEqual("no-license", point.Tags[TelemetryFields.UsageError]);
     }
 
     [TestMethod]
-    public void AStep_Should_BeCountedByHowItEnded()
+    public async Task AStep_Should_BeCountedByHowItEnded()
     {
         using var host = new TestHost();
-        var (metrics, telemetry) = StartWithMetrics(host, TelemetryLevel.Errors, "metrics-step");
+        var (exported, telemetry) = Start(host, TelemetryLevel.Errors, "metrics-step");
 
-        CliTelemetry.CompleteStep(telemetry.StartStep("metrics-restore"), StepStatus.Failed, ["NU1301"], "restore.failed");
-        CliTelemetry.CompleteStep(telemetry.StartStep("metrics-build"), StepStatus.Succeeded);
-        telemetry.Complete(1);
+        telemetry.CompleteStep(telemetry.StartStep("metrics-restore"), StepStatus.Failed, ["NU1301"], "restore.failed");
+        telemetry.CompleteStep(telemetry.StartStep("metrics-build"), StepStatus.Succeeded);
+        await telemetry.CompleteAsync(1);
 
-        var steps = PointsOf(metrics, "bit.cli.step.duration");
+        var steps = PointsOf(exported, "bit.cli.step.duration");
 
         Assert.AreEqual("failed", steps.Single(p => Equals(p.Tags[TelemetryFields.Step], "metrics-restore")).Tags[TelemetryFields.StepOutcome]);
         Assert.AreEqual("succeeded", steps.Single(p => Equals(p.Tags[TelemetryFields.Step], "metrics-build")).Tags[TelemetryFields.StepOutcome]);
@@ -131,19 +486,19 @@ public class TelemetryTests
     [TestMethod]
     [DataRow(TelemetryLevel.Errors)]
     [DataRow(TelemetryLevel.All)]
-    public void Metrics_Should_CarryOnlyTheErrorLevelsFields(TelemetryLevel level)
+    public async Task Metrics_Should_CarryOnlyTheErrorLevelsFields(TelemetryLevel level)
     {
         const string canary = "Canary7f3a1c";
         using var host = new TestHost();
-        var (metrics, telemetry) = StartWithMetrics(host, level, "metrics-fields");
+        var (exported, telemetry) = Start(host, level, "metrics-fields");
 
         telemetry.SetTag(TelemetryFields.Platforms, "web,android");
         telemetry.SetTag(TelemetryFields.TemplatePrefix + "database", "PostgreSQL");
         telemetry.SetTag("bit.project.name", canary);
-        CliTelemetry.CompleteStep(telemetry.StartStep("metrics-create"), StepStatus.Succeeded);
-        telemetry.Complete(0);
+        telemetry.CompleteStep(telemetry.StartStep("metrics-create"), StepStatus.Succeeded);
+        await telemetry.CompleteAsync(0);
 
-        var points = PointsOf(metrics, "bit.cli.command.duration").Concat(PointsOf(metrics, "bit.cli.step.duration")).ToList();
+        var points = PointsOf(exported, "bit.cli.command.duration").Concat(PointsOf(exported, "bit.cli.step.duration")).ToList();
 
         Assert.IsTrue(points.Count > 0);
 
@@ -158,34 +513,20 @@ public class TelemetryTests
     }
 
     [TestMethod]
-    public void TheSetting_Should_ApplyWhenNoVariableOverridesIt()
+    public async Task OnlyAllowedFields_Should_LeaveTheMachine()
     {
         using var host = new TestHost();
-        host.Services.Settings.Telemetry = "off";
-        Assert.IsTrue(host.Services.Settings.Save());
-
-        var reloaded = CliSettings.Load(host.Environment);
-        var decision = TelemetryDecision.Resolve(host.Environment, reloaded, "x");
-
-        Assert.AreEqual(TelemetryLevel.Off, decision.Level);
-        Assert.AreEqual("bit telemetry", decision.Reason);
-    }
-
-    [TestMethod]
-    public void OnlyAllowedFields_Should_LeaveTheMachine()
-    {
-        using var host = new TestHost();
-        var (activities, telemetry) = StartWithMemoryExporter(host, TelemetryLevel.Errors);
+        using var trace = Trace(sampled: true);
+        var (exported, telemetry) = Start(host, TelemetryLevel.Errors);
 
         telemetry.SetTag(TelemetryFields.ErrorCode, "NU1301");
         telemetry.SetTag("bit.project.name", "Contoso.Shop");
         telemetry.SetTag("file.path", @"C:\Users\jane\Contoso");
         telemetry.SetTag(TelemetryFields.Platforms, "web,android");
         telemetry.SetTag(TelemetryFields.TemplatePrefix + "database", "PostgreSQL");
-        telemetry.Complete(0);
+        await telemetry.CompleteAsync(0);
 
-        var root = activities.Single(a => a.DisplayName == "bit new");
-        var tags = root.TagObjects.Select(t => t.Key).ToList();
+        var tags = RootOf(exported, trace).Attributes.Select(t => t.Key).ToList();
 
         CollectionAssert.Contains(tags, TelemetryFields.ErrorCode);
         CollectionAssert.Contains(tags, TelemetryFields.OsType);
@@ -196,27 +537,29 @@ public class TelemetryTests
     }
 
     [TestMethod]
-    public void UsageFields_Should_LeaveTheMachineOnlyAtLevelAll()
+    public async Task UsageFields_Should_LeaveTheMachineOnlyAtLevelAll()
     {
         using var host = new TestHost();
-        var (activities, telemetry) = StartWithMemoryExporter(host, TelemetryLevel.All);
+        using var trace = Trace(sampled: true);
+        var (exported, telemetry) = Start(host, TelemetryLevel.All);
 
         telemetry.SetTag(TelemetryFields.Platforms, "web,android");
         telemetry.SetTag(TelemetryFields.TemplatePrefix + "database", "PostgreSQL");
-        telemetry.Complete(0);
+        await telemetry.CompleteAsync(0);
 
-        var tags = activities.Single(a => a.DisplayName == "bit new").TagObjects.ToDictionary(t => t.Key, t => t.Value);
+        var root = RootOf(exported, trace);
 
-        Assert.AreEqual("web,android", tags[TelemetryFields.Platforms]);
-        Assert.AreEqual("PostgreSQL", tags[TelemetryFields.TemplatePrefix + "database"]);
+        Assert.AreEqual("web,android", root.Attributes.GetString(TelemetryFields.Platforms));
+        Assert.AreEqual("PostgreSQL", root.Attributes.GetString(TelemetryFields.TemplatePrefix + "database"));
     }
 
     [TestMethod]
-    public void Exceptions_Should_LeaveWithoutTheirMessage()
+    public async Task Exceptions_Should_LeaveWithoutTheirMessage()
     {
         const string canary = "canary-7f3a1c";
         using var host = new TestHost();
-        var (activities, telemetry) = StartWithMemoryExporter(host, TelemetryLevel.Errors);
+        using var trace = Trace(sampled: false);
+        var (exported, telemetry) = Start(host, TelemetryLevel.Errors);
 
         try
         {
@@ -228,45 +571,47 @@ public class TelemetryTests
         }
 
         var step = telemetry.StartStep("restore");
-        CliTelemetry.CompleteStep(step, StepStatus.Failed, ["NU1301"], "restore.failed");
-        telemetry.Complete(1);
+        telemetry.CompleteStep(step, StepStatus.Failed, ["NU1301"], "restore.failed");
+        await telemetry.CompleteAsync(1);
 
-        var everything = string.Join('\n', activities.SelectMany(a => a.TagObjects.Select(t => $"{t.Key}={t.Value}")
-            .Concat(a.Events.SelectMany(e => e.Tags.Select(t => $"{e.Name}.{t.Key}={t.Value}")))
-            .Append(a.DisplayName)));
+        var spans = exported.Spans.Where(s => s.TraceId == trace.TraceId.ToHexString()).ToList();
+        var everything = string.Join('\n', spans.SelectMany(s => s.Attributes.Select(t => $"{t.Key}={t.Value}")
+            .Concat(s.Events.SelectMany(e => e.Attributes.Select(t => $"{e.Name}.{t.Key}={t.Value}")))
+            .Append(s.Name)));
 
         Assert.IsFalse(everything.Contains(canary, StringComparison.Ordinal), everything);
 
-        var root = activities.Single(a => a.DisplayName == "bit new");
+        var root = RootOf(exported, trace);
         var exception = root.Events.Single(e => e.Name == "exception");
-        var eventTags = exception.Tags.ToDictionary(t => t.Key, t => t.Value?.ToString());
 
-        Assert.AreEqual("System.IO.IOException", eventTags[TelemetryFields.ExceptionType]);
-        StringAssert.StartsWith(eventTags[TelemetryFields.ExceptionMessage], "HResult 0x");
-        StringAssert.Contains(eventTags[TelemetryFields.ExceptionStackTrace], "System.UnauthorizedAccessException");
-        StringAssert.Contains(eventTags[TelemetryFields.ProblemId], "System.IO.IOException at ");
-        Assert.AreEqual(ActivityStatusCode.Error, root.Status);
+        Assert.AreEqual("System.IO.IOException", exception.Attributes.GetString(TelemetryFields.ExceptionType));
+        StringAssert.StartsWith(exception.Attributes.GetString(TelemetryFields.ExceptionMessage), "HResult 0x");
+        StringAssert.Contains(exception.Attributes.GetString(TelemetryFields.ExceptionStackTrace), "System.UnauthorizedAccessException");
+        StringAssert.Contains(exception.Attributes.GetString(TelemetryFields.ProblemId), "System.IO.IOException at ");
+        Assert.AreEqual(BelemetryStatusCode.Error, root.Status);
 
-        var stepActivity = activities.Single(a => a.DisplayName == "restore");
-        Assert.AreEqual("NU1301", stepActivity.GetTagItem(TelemetryFields.ErrorCode));
-        Assert.AreEqual("failed", stepActivity.GetTagItem(TelemetryFields.StepOutcome));
-        Assert.AreEqual(root.SpanId, stepActivity.ParentSpanId);
+        var stepSpan = spans.Single(s => s.Name == "restore");
+        Assert.AreEqual("NU1301", stepSpan.Attributes.GetString(TelemetryFields.ErrorCode));
+        Assert.AreEqual("failed", stepSpan.Attributes.GetString(TelemetryFields.StepOutcome));
+        Assert.AreEqual(root.SpanId, stepSpan.ParentSpanId);
     }
 
     [TestMethod]
-    public void TheRootSpan_Should_BeARequestWithTheMachineFacts()
+    public async Task TheRootSpan_Should_BeARequestWithTheMachineFacts()
     {
         using var host = new TestHost();
-        var (activities, telemetry) = StartWithMemoryExporter(host, TelemetryLevel.Errors);
-        telemetry.Complete(0);
+        using var trace = Trace(sampled: true);
+        var (exported, telemetry) = Start(host, TelemetryLevel.Errors);
+        await telemetry.CompleteAsync(0);
 
-        var root = activities.Single();
+        var root = RootOf(exported, trace);
 
-        Assert.AreEqual(ActivityKind.Server, root.Kind);
-        Assert.AreEqual("new", root.GetTagItem(TelemetryFields.Command));
-        Assert.AreEqual(0, root.GetTagItem(TelemetryFields.ExitCode));
-        Assert.IsNotNull(root.GetTagItem(TelemetryFields.UserId));
-        Assert.IsNotNull(root.GetTagItem(TelemetryFields.RuntimeVersion));
+        Assert.AreEqual(BelemetrySpanKind.Server, root.Kind);
+        Assert.AreEqual("new", root.Attributes.GetString(TelemetryFields.Command));
+        Assert.AreEqual(0L, root.Attributes.GetInt64(TelemetryFields.ExitCode));
+        Assert.IsNotNull(root.Attributes.GetString(TelemetryFields.UserId));
+        Assert.IsNotNull(root.Attributes.GetString(TelemetryFields.SessionId));
+        Assert.IsNotNull(root.Attributes.GetString(TelemetryFields.RuntimeVersion));
         Assert.AreEqual(32, telemetry.ErrorId!.Length);
     }
 
@@ -288,86 +633,98 @@ public class TelemetryTests
     {
         const string canary = "Canary7f3a1c";
         using var host = new TestHost();
-        var (activities, telemetry) = StartWithMemoryExporter(host, TelemetryLevel.Errors);
+        using var trace = Trace(sampled: false);
+        var (exported, telemetry) = Start(host, TelemetryLevel.Errors);
         host.Services.Telemetry = telemetry;
         var folder = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, canary)).FullName;
         File.WriteAllText(Path.Combine(folder, "keep.txt"), "");
 
         var exitCode = await host.RunAsync("new", canary, "--yes");
-        telemetry.Complete(exitCode);
+        await telemetry.CompleteAsync(exitCode);
 
-        var root = activities.Single(a => a.DisplayName == "bit new");
-        var everything = string.Join('\n', root.TagObjects.Select(t => $"{t.Key}={t.Value}"));
+        var root = RootOf(exported, trace);
+        var everything = string.Join('\n', root.Attributes.Select(t => $"{t.Key}={t.Value}"));
 
         Assert.AreEqual(CliApp.ExitUsage, exitCode);
-        Assert.AreEqual("folder-not-empty", root.GetTagItem(TelemetryFields.UsageError));
+        Assert.AreEqual("folder-not-empty", root.Attributes.GetString(TelemetryFields.UsageError));
         Assert.IsFalse(everything.Contains(canary, StringComparison.Ordinal), everything);
     }
 
-    [TestMethod]
-    public void ProcessOnlyVariables_Should_NotReachChildProcesses()
+    /// <summary>Answers every export request as accepted, and keeps what each one was.</summary>
+    private sealed class CapturingHandler : HttpMessageHandler
     {
-        var original = Environment.GetEnvironmentVariable("APPLICATIONINSIGHTS_STATSBEAT_DISABLED");
+        public List<(Uri Uri, string? ContentType, string? ContentEncoding)> Requests { get; } = [];
 
-        try
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
-            Environment.SetEnvironmentVariable("APPLICATIONINSIGHTS_STATSBEAT_DISABLED", null);
-            var environment = CliEnvironment.FromProcess();
-            Environment.SetEnvironmentVariable("APPLICATIONINSIGHTS_STATSBEAT_DISABLED", "true");
+            lock (Requests)
+            {
+                Requests.Add((request.RequestUri!, request.Content?.Headers.ContentType?.MediaType, request.Content?.Headers.ContentEncoding.FirstOrDefault()));
+            }
 
-            var runner = new ProcessRunner(environment, CliLog.None);
-            var spec = OperatingSystem.IsWindows()
-                ? new ProcessSpec { FileName = "cmd.exe", Arguments = ["/c", "echo [%APPLICATIONINSIGHTS_STATSBEAT_DISABLED%]"] }
-                : new ProcessSpec { FileName = "sh", Arguments = ["-c", "echo [$APPLICATIONINSIGHTS_STATSBEAT_DISABLED]"] };
+            var azure = request.RequestUri!.AbsolutePath.EndsWith("/track", StringComparison.Ordinal);
 
-            var result = runner.RunAsync(spec).GetAwaiter().GetResult();
-
-            Assert.IsTrue(result.Succeeded);
-            Assert.IsFalse(result.Output.Contains("[true]", StringComparison.Ordinal), result.Output);
-        }
-        finally
-        {
-            Environment.SetEnvironmentVariable("APPLICATIONINSIGHTS_STATSBEAT_DISABLED", original);
+            return Task.FromResult(new HttpResponseMessage(System.Net.HttpStatusCode.OK)
+            {
+                Content = azure
+                    ? new StringContent("""{ "itemsReceived": 1, "itemsAccepted": 1, "errors": [] }""", System.Text.Encoding.UTF8, "application/json")
+                    : new ByteArrayContent([]) { Headers = { ContentType = new("application/x-protobuf") } }
+            });
         }
     }
 
-    private static (List<MetricSnapshot> Metrics, CliTelemetry Telemetry) StartWithMetrics(TestHost host, TelemetryLevel level, string command)
+    /// <summary>A bit project in a folder of its own, with the id its bit.json gives it.</summary>
+    private static string Project(TestHost host, string name, Guid id)
     {
-        var metrics = new List<MetricSnapshot>();
+        var folder = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, name)).FullName;
+        File.WriteAllText(Path.Combine(folder, ProjectBit.FileName), $$"""{ "name": "{{name}}", "projectId": "{{id}}" }""");
+        return folder;
+    }
+
+    private static void SetForProject(TestHost host, string folder, string? level)
+    {
+        var projects = ProjectSettings.Load(host.Environment);
+        projects.SetTelemetry(ProjectKey.Find(folder)!, level);
+        Assert.IsTrue(projects.Save());
+    }
+
+    private async Task<string> GitAsync(TestHost host, string folder, params string[] args)
+    {
+        var result = await new ProcessRunner(host.Environment, CliLog.None).RunAsync(new ProcessSpec { FileName = "git", Arguments = ["-C", folder, .. args] }, TestContext.CancellationToken);
+        Assert.IsTrue(result.Succeeded, result.Output);
+        return result.Output;
+    }
+
+    /// <summary>
+    /// Makes the next run's trace one the sampler keeps, or leaves out, at <see cref="CliTelemetry.SamplingRatio"/>: the
+    /// run's root span is a child of this activity, so it takes its trace id.
+    /// </summary>
+    private static Activity Trace(bool sampled)
+    {
+        ActivityTraceId traceId;
+
+        do
+        {
+            traceId = ActivityTraceId.CreateRandom();
+        }
+        while (BelemetrySampler.ShouldSample(traceId, CliTelemetry.SamplingRatio) != sampled);
+
+        return new Activity("test").SetParentId(traceId, ActivitySpanId.CreateRandom(), ActivityTraceFlags.Recorded).Start();
+    }
+
+    private static BelemetrySpan RootOf(BelemetryInMemoryExporter exported, Activity trace) =>
+        exported.Spans.Single(s => s.TraceId == trace.TraceId.ToHexString() && s.Kind is BelemetrySpanKind.Server);
+
+    private static (BelemetryInMemoryExporter Exported, CliTelemetry Telemetry) Start(TestHost host, TelemetryLevel level, string command = "new")
+    {
+        var exported = new BelemetryInMemoryExporter();
         var decision = new TelemetryDecision(level, false, "test", true);
-        var telemetry = CliTelemetry.Start(decision, host.Environment, host.Services.Settings, command, longRunning: false, TextWriter.Null,
-            tracing => { }, builder => builder.AddInMemoryExporter(metrics));
-        return (metrics, telemetry);
+        var telemetry = CliTelemetry.Start(decision, host.Environment, host.Services.Settings, command, longRunning: false, TextWriter.Null, options => options.AddExporter(exported));
+        return (exported, telemetry);
     }
 
     /// <summary>Each point of one instrument, with its tags and, for a histogram, how many runs it counts.</summary>
-    private static List<(Dictionary<string, object?> Tags, long Count)> PointsOf(List<MetricSnapshot> metrics, string name)
-    {
-        var points = new List<(Dictionary<string, object?>, long)>();
-
-        foreach (var metric in metrics.Where(m => m.Name == name))
-        {
-            foreach (var point in metric.MetricPoints)
-            {
-                var tags = new Dictionary<string, object?>();
-
-                foreach (var tag in point.Tags)
-                {
-                    tags[tag.Key] = tag.Value;
-                }
-
-                points.Add((tags, point.GetHistogramCount()));
-            }
-        }
-
-        return points;
-    }
-
-    private static (List<Activity> Activities, CliTelemetry Telemetry) StartWithMemoryExporter(TestHost host, TelemetryLevel level)
-    {
-        var activities = new List<Activity>();
-        var decision = new TelemetryDecision(level, false, "test", true);
-        var telemetry = CliTelemetry.Start(decision, host.Environment, host.Services.Settings, "new", longRunning: false, TextWriter.Null, tracing => tracing.AddInMemoryExporter(activities));
-        return (activities, telemetry);
-    }
+    private static List<(Dictionary<string, object?> Tags, long Count)> PointsOf(BelemetryInMemoryExporter exported, string name) =>
+        [.. exported.Metrics.Where(m => m.Name == name).SelectMany(m => m.Points).Where(p => p.HasDeltaUpdate)
+            .Select(p => (p.Attributes.ToDictionary(t => t.Key, t => (object?)t.Value), p.DeltaCount))];
 }

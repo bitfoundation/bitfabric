@@ -38,6 +38,12 @@ public static partial class IClientCoreServiceCollectionExtensions
             {
                 options.Consent.Default = ConsentService.TelemetryWithoutAnalytics;
                 options.Diagnostics.Enabled = bevToolsAtStartup;
+                // Where the app runs on the user's device. Prerendering and Blazor Server run on the server, whose own
+                // registration samples (See ConfigureTelemetry).
+                if (AppPlatform.IsBlazorHybridOrBrowser)
+                {
+                    options.AddProcessor(new AppBelemetryProcessor(exportEverything: AppEnvironment.IsDevelopment(), sampleLogs: true));
+                }
             });
             if (bevToolsAtStartup)
             {
@@ -48,6 +54,7 @@ public static partial class IClientCoreServiceCollectionExtensions
             services.AddScoped<ImageEditorService>();
             services.AddScoped<IAuthTokenProvider, ClientSideAuthTokenProvider>();
             services.AddScoped<ISiteText, NoSiteText>();
+            services.AddScoped<IBitCliInstallVersion, ClientBitCliInstallVersion>();
             services.AddScoped<IExternalNavigationService, DefaultExternalNavigationService>();
             services.AddScoped<FileSaveService>();
             services.AddScoped<ClearAppFilesService>();
