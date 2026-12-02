@@ -6046,6 +6046,9 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="MonitoringNamedAfterItsAddress" xml:space="preserve">
     <value>{0} already had an environment of the name this one came with, so this one is named after its address. You can rename it in its Settings.</value>
   </data>
+  <data name="MonitoringInAnotherProject" xml:space="preserve">
+    <value>This app's bit.json names a different project from the one you added it to, so it is in {0}.</value>
+  </data>
   <data name="MonitoringProjectName" xml:space="preserve">
     <value>Project name</value>
   </data>

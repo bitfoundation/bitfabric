@@ -206,7 +206,7 @@ public partial class AddProjectPage
 
     /// <summary>The last step, in place of the approval's answer in the address, which can't be spent twice.</summary>
     private void ShowConnected(MonitoringDto project)
-        => NavigationManager.NavigateTo($"{PageUrls.AddProject}?connected={project.Id}", replace: true);
+        => NavigationManager.NavigateTo($"{PageUrls.AddProject}?connected={project.Id}{(ProjectId is { } addedTo ? $"&project={addedTo}" : "")}", replace: true);
 
     private void CancelApproval()
     {
