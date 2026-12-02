@@ -309,11 +309,12 @@ public static partial class ShareCommand
     private static async Task<bool> ResolvesAsync(CliServices cli, string host, CancellationToken cancellationToken)
     {
         var waiting = System.Diagnostics.Stopwatch.StartNew();
+        TimeSpan AtMost(TimeSpan span) => ResolveWait - waiting.Elapsed is var left && left < span ? left : span;
 
         while (true)
         {
             using var attempt = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-            attempt.CancelAfter(TimeSpan.FromSeconds(5));
+            attempt.CancelAfter(AtMost(TimeSpan.FromSeconds(5)));
 
             try
             {
@@ -324,10 +325,10 @@ public static partial class ShareCommand
             {
             }
 
-            if (waiting.Elapsed >= ResolveWait)
+            if (AtMost(TimeSpan.FromSeconds(1)) is not { Ticks: > 0 } pause)
                 return false;
 
-            await Task.Delay(TimeSpan.FromSeconds(1), cancellationToken);
+            await Task.Delay(pause, cancellationToken);
         }
     }
 

@@ -247,8 +247,7 @@ public static partial class ToolCatalog
             if (context.Environment.IsVariableTrue(TelemetryOptOut))
                 return null;
 
-            if (await TurnOffWithVariableAsync(context, TelemetryOptOut, "1", Telemetry!, createProfile: true, cancellationToken) is { } why)
-                return why;
+            await TurnOffWithVariableAsync(context, TelemetryOptOut, "1", Telemetry!, cancellationToken);
 
             if (context.Settings is { } settings)
             {
@@ -1043,15 +1042,15 @@ public static partial class ToolCatalog
         /// shell profile Aspire's installer has just added its PATH line to on macOS and Linux.
         /// </summary>
         public override Task<string?> TurnOffTelemetryAsync(ToolContext context, CancellationToken cancellationToken)
-            => TurnOffWithVariableAsync(context, TelemetryOptOut, "true", "the Aspire CLI's telemetry", createProfile: false, cancellationToken);
+            => TurnOffWithVariableAsync(context, TelemetryOptOut, "true", "the Aspire CLI's telemetry", cancellationToken);
     }
 
     /// <summary>
     /// Turns a tool's telemetry off with the environment variable that is its only switch: among the user's variables on Windows, and on
-    /// macOS and Linux in the shell's profile (<see cref="ShellProfile"/>), once, however often bit installs the tool. The rest of the run
-    /// gets it too. A profile is created only with <paramref name="createProfile"/>; otherwise it says why the variable wasn't added.
+    /// macOS and Linux in the shell's profile (<see cref="ShellProfile"/>, or the shell's first when there's none yet), once, however
+    /// often bit installs the tool. The rest of the run gets it too.
     /// </summary>
-    private static async Task<string?> TurnOffWithVariableAsync(ToolContext context, string variable, string value, string telemetry, bool createProfile, CancellationToken cancellationToken)
+    private static async Task<string?> TurnOffWithVariableAsync(ToolContext context, string variable, string value, string telemetry, CancellationToken cancellationToken)
     {
         if (context.Environment.IsVariableTrue(variable))
             return null;
@@ -1062,9 +1061,7 @@ public static partial class ToolCatalog
         }
         else
         {
-            if ((ShellProfile(context.Environment) ?? (createProfile ? ShellProfiles(context.Environment)[0] : null)) is not { } profile)
-                return $"no shell profile was found to add {variable}={value} to";
-
+            var profile = ShellProfile(context.Environment) ?? ShellProfiles(context.Environment)[0];
             var line = profile.EndsWith(".fish", StringComparison.Ordinal) ? $"set -gx {variable} {value}" : $"export {variable}={value}";
             var text = File.Exists(profile) ? await File.ReadAllTextAsync(profile, cancellationToken) : "";
 
@@ -1094,7 +1091,7 @@ public static partial class ToolCatalog
         return Path.GetFileName(environment.GetVariable("SHELL") ?? "bash") switch
         {
             "zsh" => [Path.Combine(home, ".zshrc"), Path.Combine(home, ".zshenv"), Path.Combine(config, "zsh", ".zshrc"), Path.Combine(config, "zsh", ".zshenv")],
-            "fish" => [Path.Combine(home, ".config", "fish", "config.fish")],
+            "fish" => [Path.Combine(config, "fish", "config.fish")],
             "sh" or "dash" or "ash" => [Path.Combine(home, ".profile")],
             _ => [Path.Combine(home, ".bashrc"), Path.Combine(home, ".bash_profile"), Path.Combine(home, ".profile"), Path.Combine(config, "bash", ".bashrc"), Path.Combine(config, "bash", ".bash_profile")]
         };

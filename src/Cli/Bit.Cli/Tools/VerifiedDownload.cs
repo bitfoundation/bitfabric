@@ -22,13 +22,26 @@ internal static class VerifiedDownload
         using var request = new HttpRequestMessage(HttpMethod.Get, url);
         request.Headers.UserAgent.Add(new ProductInfoHeaderValue("bit-cli", BuildInfo.Version));
 
-        using var response = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
+        // The stall timeout covers the wait for the response's headers too, not only its body.
+        using var stalled = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        stalled.CancelAfter(StallTimeout);
+        HttpResponseMessage answered;
+
+        try
+        {
+            answered = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, stalled.Token);
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested is false)
+        {
+            throw new TimeoutException($"{url} didn't answer for {StallTimeout.TotalSeconds:0} seconds.");
+        }
+
+        using var response = answered;
         response.EnsureSuccessStatusCode();
 
         var total = response.Content.Headers.ContentLength;
         using var content = total is { } length and <= int.MaxValue ? new MemoryStream((int)length) : new MemoryStream();
         await using var body = await response.Content.ReadAsStreamAsync(cancellationToken);
-        using var stalled = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         var buffer = new byte[81920];
         var reported = -1L;
 

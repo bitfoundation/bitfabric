@@ -1502,6 +1502,7 @@ public class ToolTests
     public async Task TheAspireCliBitInstalls_Should_HaveItsTelemetryTurnedOffForTheUserOnWindows()
     {
         const string optOut = "ASPIRE_CLI_TELEMETRY_OPTOUT";
+        var inherited = Environment.GetEnvironmentVariable(optOut);
 
         try
         {
@@ -1536,13 +1537,12 @@ public class ToolTests
             steps = new StepRunner(linux.Services);
             await new ToolInstaller(linux.Services, steps).InstallAsync([aspire], new ToolContext(linux.Environment, linux.Runner, needs, PackageManagers.Detect(linux.Environment, linux.Runner)), CancellationToken.None);
 
-            var left = steps.Reports.Single(r => r.Id == "aspire-telemetry").Result;
-            Assert.AreEqual(StepStatus.Skipped, left.Status, "There's no shell profile to add it to.");
-            StringAssert.Contains(left.Detail, optOut);
+            Assert.AreEqual(StepStatus.Succeeded, steps.Reports.Single(r => r.Id == "aspire-telemetry").Result.Status);
+            CollectionAssert.Contains(File.ReadAllLines(Path.Combine(linux.Home, ".bashrc")), $"export {optOut}=true", "With no shell profile yet, bit makes the shell's first.");
         }
         finally
         {
-            Environment.SetEnvironmentVariable(optOut, null);
+            Environment.SetEnvironmentVariable(optOut, inherited);
         }
     }
 
@@ -1625,13 +1625,14 @@ public class ToolTests
     public async Task TheAspireCliBitInstalls_Should_HaveItsTelemetryTurnedOffInTheShellProfileItsInstallerEdited()
     {
         const string optOut = "ASPIRE_CLI_TELEMETRY_OPTOUT";
+        var inherited = Environment.GetEnvironmentVariable(optOut);
 
         try
         {
             foreach (var (shell, profile, line) in new[]
             {
                 ("/bin/zsh", ".zshrc", $"export {optOut}=true"),
-                ("/usr/bin/fish", Path.Combine(".config", "fish", "config.fish"), $"set -gx {optOut} true"),
+                ("/usr/bin/fish", Path.Combine("fish", "config.fish"), $"set -gx {optOut} true"),
                 ("/bin/bash", ".bashrc", $"export {optOut}=true")
             })
             {
@@ -1639,7 +1640,8 @@ public class ToolTests
                 AllInstalled(host.Runner);
                 host.Runner.NotFound("aspire");
                 var needs = new ToolNeeds { Aspire = true, AspireVersion = new Version(13, 6, 5) };
-                var path = Path.Combine(host.Home, profile);
+                // fish reads its profile from XDG_CONFIG_HOME, the rest from the home folder
+                var path = Path.Combine(shell.EndsWith("fish", StringComparison.Ordinal) ? host.Environment.GetVariable("XDG_CONFIG_HOME")! : host.Home, profile);
 
                 // What install.sh does: it adds its PATH line to the shell's first profile that exists, and creates one when there's none
                 host.Runner.On("sh", "-c", _ =>
@@ -1668,7 +1670,7 @@ public class ToolTests
         }
         finally
         {
-            Environment.SetEnvironmentVariable(optOut, null);
+            Environment.SetEnvironmentVariable(optOut, inherited);
         }
     }
 
@@ -1676,6 +1678,7 @@ public class ToolTests
     public async Task TheSdkBitInstalls_Should_HaveItsTelemetryTurnedOffWithoutTurningOffBits()
     {
         const string optOut = "DOTNET_CLI_TELEMETRY_OPTOUT";
+        var inherited = Environment.GetEnvironmentVariable(optOut);
 
         try
         {
@@ -1702,7 +1705,7 @@ public class ToolTests
         }
         finally
         {
-            Environment.SetEnvironmentVariable(optOut, null);
+            Environment.SetEnvironmentVariable(optOut, inherited);
         }
     }
 
