@@ -31,10 +31,13 @@ main() {
     }
 
     has_sdk() {
-        command -v dotnet >/dev/null 2>&1 && dotnet --list-sdks 2>/dev/null | grep -q "^${sdk_channel//./\\.}\."
+        command -v dotnet >/dev/null 2>&1 && dotnet --list-sdks 2>/dev/null | grep -q "^${sdk_channel//./[.]}\."
     }
 
-    # The lines that put .NET and bit CLI on the PATH of every terminal opened later, added once to each profile
+    # The lines that put .NET and bit CLI on the PATH of every terminal opened later, added once to each profile. They decide
+    # as the terminal opens, so they stay right when the SDK changes: DOTNET_ROOT, where bit CLI and the other .NET tools look
+    # for .NET, names ~/.dotnet only while it holds the .NET this script installed, and a .NET installed another way is found
+    # where its installer registered it, or through the user's own DOTNET_ROOT.
     remember_path() {
         local profile marker='# bit Fabric: .NET and bit CLI for this user'
         local profiles=("$HOME/.profile")
@@ -53,7 +56,7 @@ main() {
                 continue
             fi
 
-            printf '\n%s\nexport DOTNET_ROOT="$HOME/.dotnet"\nexport PATH="$HOME/.dotnet:$HOME/.dotnet/tools:$PATH"\n' "$marker" >> "$profile"
+            printf '\n%s\nif [ -x "$HOME/.dotnet/dotnet" ]; then export DOTNET_ROOT="$HOME/.dotnet"; export PATH="$HOME/.dotnet:$PATH"; fi\nexport PATH="$HOME/.dotnet/tools:$PATH"\n' "$marker" >> "$profile"
         done
     }
 
@@ -77,6 +80,18 @@ main() {
 
         export DOTNET_ROOT="$dotnet_root"
         export PATH="$dotnet_root:$PATH"
+    fi
+
+    # The folder of the .NET whose SDK has_sdk found: "10.0.100 [/usr/local/share/dotnet/sdk]" gives /usr/local/share/dotnet.
+    local sdk_folder
+    sdk_folder="$(dotnet --list-sdks 2>/dev/null | sed -n "s/^${sdk_channel//./[.]}\.[^[]*\[\(.*\)\]\$/\1/p" | head -n 1)" || true
+    # Compared as the folders they are, a home reached through a link included; a folder that isn't there as its name.
+    physical() { (cd "$1" 2>/dev/null && pwd -P) || printf '%s' "$1"; }
+
+    if [ -n "$sdk_folder" ] && [ "$(physical "${sdk_folder%/sdk}")" != "$(physical "$dotnet_root")" ]; then
+        export DOTNET_ROOT="${sdk_folder%/sdk}"
+    else
+        export DOTNET_ROOT="$dotnet_root"
     fi
 
     export PATH="$tools_path:$PATH"

@@ -342,6 +342,7 @@ Runs EF Core's `dotnet ef` for the project, in any folder of it, with the `dotne
 - `bundle` builds `efbundle` in Server.Api: one executable that applies the migrations to a deployed database. `--runtime` is the machine it runs on: `linux-x64` by default, or e.g. `win-x64` or `osx-arm64`.
 - The project names above are where the template puts things. bit finds them in the code, so a project whose folders were renamed, moved or merged still works: the project of each database context is the one whose `.cs` files declare `AppDbContext` or `AppOfflineDbContext`, EF Core's tools start it with the ASP.NET Core project that is it or references it, and new migrations and the compiled model go where the existing ones are. When one of these is missing, bit says which, with the EF Core command to run by hand.
 - `add` then runs `dotnet format` on the new migration's files alone, so it follows the project's code style.
+- A project that was never restored, such as a fresh clone or a new worktree, is restored first, since EF Core's tools read it before they build it.
 - When `dotnet ef` fails, bit shows its errors and the command to run it again. A project created with `--database Other` has no database provider until you add one, and bit says so.
 
 ## bit db

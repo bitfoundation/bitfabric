@@ -37,7 +37,7 @@ public static class MigrationCommand
             var name = parseResult.GetValue(nameArgument)?.Trim() ?? "";
             var offline = parseResult.GetValue(offlineOption);
 
-            return RunAsync(services(), parseResult, projectOptions, offline, async (steps, migrations) =>
+            return RunAsync(services(), parseResult, projectOptions, offline, cancellationToken, async (steps, migrations) =>
             {
                 var before = migrations.MigrationFiles(offline);
                 var added = await steps.RunAsync("migration-add", $"Adding the {name} migration", (progress, token) => migrations.AddAsync(name, offline, progress, token), cancellationToken);
@@ -72,7 +72,7 @@ public static class MigrationCommand
         {
             var offline = parseResult.GetValue(offlineOption);
 
-            return RunAsync(services(), parseResult, projectOptions, offline, async (steps, migrations) =>
+            return RunAsync(services(), parseResult, projectOptions, offline, cancellationToken, async (steps, migrations) =>
             {
                 var removed = await steps.RunAsync("migration-remove", "Removing the last migration", (progress, token) => migrations.RemoveAsync(offline, progress, token), cancellationToken);
 
@@ -92,7 +92,7 @@ public static class MigrationCommand
 
         var projectOptions = ProjectOptionsOf(command);
 
-        command.SetAction((parseResult, cancellationToken) => RunAsync(services(), parseResult, projectOptions, offline: true, (steps, migrations) =>
+        command.SetAction((parseResult, cancellationToken) => RunAsync(services(), parseResult, projectOptions, offline: true, cancellationToken, (steps, migrations) =>
             steps.RunAsync("migration-optimize", "Regenerating the offline database's compiled model", (progress, token) => migrations.OptimizeAsync(build: true, progress, token), cancellationToken)));
 
         return command;
@@ -114,7 +114,7 @@ public static class MigrationCommand
             var cli = services();
             var runtime = parseResult.GetValue(runtimeOption)?.Trim() is { Length: > 0 } value ? value : "linux-x64";
 
-            return RunAsync(cli, parseResult, projectOptions, offline: false, async (steps, migrations) =>
+            return RunAsync(cli, parseResult, projectOptions, offline: false, cancellationToken, async (steps, migrations) =>
             {
                 var bundle = await steps.RunAsync("migration-bundle", $"Building the migrations bundle for {runtime}", (progress, token) => migrations.BundleAsync(runtime, progress, token), cancellationToken);
 
@@ -148,7 +148,7 @@ public static class MigrationCommand
         return options.AddTo(command, options.Project, options.ServerApi, options.ServerWeb, options.ClientCore);
     }
 
-    private static async Task<int> RunAsync(CliServices cli, ParseResult parseResult, ProjectOptions projectOptions, bool offline, Func<StepRunner, ProjectMigrations, Task> work)
+    private static async Task<int> RunAsync(CliServices cli, ParseResult parseResult, ProjectOptions projectOptions, bool offline, CancellationToken cancellationToken, Func<StepRunner, ProjectMigrations, Task> work)
     {
         var directory = projectOptions.ProjectDirectory(parseResult, cli, out var folder);
 
@@ -183,7 +183,11 @@ public static class MigrationCommand
         cli.Console.Out.MarkupLine($"[grey]{Markup.Escape(migrations.Describe(target))}[/]");
 
         var steps = new StepRunner(cli);
-        await work(steps, migrations);
+
+        if (await migrations.RestoreAsync(steps, target, cancellationToken))
+        {
+            await work(steps, migrations);
+        }
 
         var failed = steps.Reports.Where(r => r.Result is { Status: StepStatus.Failed or StepStatus.Warning, FollowUp: not null }).ToList();
 

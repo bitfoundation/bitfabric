@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppName" xml:space="preserve">
+    <value>bit Fabric</value>
+  </data>
+  <data name="DefaultFromName" xml:space="preserve">
+    <value>bit Fabric</value>
+  </data>
+  <data name="EmailGreeting" xml:space="preserve">
+    <value>Hej {0}</value>
+  </data>
+  <data name="EmailGreetingNoName" xml:space="preserve">
+    <value>Hej</value>
+  </data>
+  <data name="EmailFooterCompany" xml:space="preserve">
+    <value>BitPlatform, Leeuwarden, Nederlandene</value>
+  </data>
+  <data name="EmailButtonFallbackLead" xml:space="preserve">
+    <value>Virker knappen ikke?</value>
+  </data>
+  <data name="EmailButtonFallbackLink" xml:space="preserve">
+    <value>Åbn dette link</value>
+  </data>
+  <data name="EmailCodeValidOneMinute" xml:space="preserve">
+    <value>Koden virker i ét minut.</value>
+  </data>
+  <data name="EmailCodeValidMinutes" xml:space="preserve">
+    <value>Koden virker i {0} minutter.</value>
+  </data>
+  <data name="EmailCodeValidHours" xml:space="preserve">
+    <value>Koden virker i {0} timer.</value>
+  </data>
+  <data name="SignInButton" xml:space="preserve">
+    <value>Log ind</value>
+  </data>
+  <data name="ConfirmEmailSubject" xml:space="preserve">
+    <value>{0} er din bekræftelseskode til bit Fabric</value>
+  </data>
+  <data name="ConfirmEmailHeading" xml:space="preserve">
+    <value>Bekræft din e-mailadresse</value>
+  </data>
+  <data name="ConfirmEmailPreheader" xml:space="preserve">
+    <value>Indtast koden i bit Fabric, eller bekræft med ét klik.</value>
+  </data>
+  <data name="ConfirmEmailCodeIntro" xml:space="preserve">
+    <value>Indtast denne kode i bit Fabric for at bekræfte {0}:</value>
+  </data>
+  <data name="ConfirmEmailButtonIntro" xml:space="preserve">
+    <value>Eller bekræft den med ét klik:</value>
+  </data>
+  <data name="ConfirmEmailButton" xml:space="preserve">
+    <value>Bekræft e-mailadresse</value>
+  </data>
+  <data name="ConfirmEmailWhy" xml:space="preserve">
+    <value>Du har fået denne e-mail, fordi {0} lige er blevet tilføjet til en bit Fabric-konto. Hvis det ikke var dig, kan du ignorere den.</value>
+  </data>
+  <data name="ResetPasswordCodeSubject" xml:space="preserve">
+    <value>{0} er din kode til nulstilling af adgangskode til bit Fabric</value>
+  </data>
+  <data name="ResetPasswordHeading" xml:space="preserve">
+    <value>Nulstil din adgangskode</value>
+  </data>
+  <data name="ResetPasswordPreheader" xml:space="preserve">
+    <value>Indtast koden på nulstillingssiden, eller nulstil den med ét klik.</value>
+  </data>
+  <data name="ResetPasswordCodeIntro" xml:space="preserve">
+    <value>Vi har modtaget en anmodning om at nulstille din adgangskode. Indtast denne kode på nulstillingssiden:</value>
+  </data>
+  <data name="ResetPasswordButtonIntro" xml:space="preserve">
+    <value>Eller nulstil den med ét klik:</value>
+  </data>
+  <data name="ResetPasswordButton" xml:space="preserve">
+    <value>Nulstil adgangskode</value>
+  </data>
+  <data name="ResetPasswordWhy" xml:space="preserve">
+    <value>Hvis du ikke har bedt om dette, kan du ignorere denne e-mail. Din adgangskode forbliver uændret.</value>
+  </data>
+  <data name="OtpCodeSubject" xml:space="preserve">
+    <value>{0} er din loginkode til bit Fabric</value>
+  </data>
+  <data name="OtpHeading" xml:space="preserve">
+    <value>Din loginkode</value>
+  </data>
+  <data name="OtpPreheader" xml:space="preserve">
+    <value>Indtast koden på login-siden, eller log ind med ét klik.</value>
+  </data>
+  <data name="OtpCodeIntro" xml:space="preserve">
+    <value>Indtast denne kode på login-siden:</value>
+  </data>
+  <data name="OtpButtonIntro" xml:space="preserve">
+    <value>Eller log ind med ét klik:</value>
+  </data>
+  <data name="OtpWhy" xml:space="preserve">
+    <value>Nogen har bedt om at logge ind på bit Fabric med denne e-mailadresse. Hvis det ikke var dig, kan du ignorere denne e-mail.</value>
+  </data>
+  <data name="TwoFactorCodeSubject" xml:space="preserve">
+    <value>{0} er din 2FA-kode til bit Fabric</value>
+  </data>
+  <data name="TwoFactorHeading" xml:space="preserve">
+    <value>Afslut dit login</value>
+  </data>
+  <data name="TwoFactorPreheader" xml:space="preserve">
+    <value>Indtast denne kode for at afslutte dit login.</value>
+  </data>
+  <data name="TwoFactorCodeIntro" xml:space="preserve">
+    <value>Indtast denne kode for at afslutte dit login:</value>
+  </data>
+  <data name="TwoFactorWhy" xml:space="preserve">
+    <value>Hvis du ikke er ved at logge ind lige nu, kan nogen have dine loginoplysninger. Skift din adgangskode i din kontos indstillinger.</value>
+  </data>
+  <data name="ElevatedAccessCodeSubject" xml:space="preserve">
+    <value>{0} er din bekræftelseskode til bit Fabric</value>
+  </data>
+  <data name="ElevatedAccessHeading" xml:space="preserve">
+    <value>Bekræft, at det er dig</value>
+  </data>
+  <data name="ElevatedAccessPreheader" xml:space="preserve">
+    <value>Indtast denne kode for at fortsætte med en vigtig ændring af din konto.</value>
+  </data>
+  <data name="ElevatedAccessCodeIntro" xml:space="preserve">
+    <value>For at holde din konto sikker beder bit Fabric om denne kode før en vigtig ændring. Indtast den i bit Fabric:</value>
+  </data>
+  <data name="ElevatedAccessWhy" xml:space="preserve">
+    <value>Hvis du ikke har bedt om denne kode, kan du ignorere denne e-mail.</value>
+  </data>
+  <data name="AccountExistsSubject" xml:space="preserve">
+    <value>Du har allerede en bit Fabric-konto</value>
+  </data>
+  <data name="AccountExistsHeading" xml:space="preserve">
+    <value>Du har allerede en konto</value>
+  </data>
+  <data name="AccountExistsPreheader" xml:space="preserve">
+    <value>Nogen forsøgte at oprette en konto med denne e-mailadresse. Log ind i stedet.</value>
+  </data>
+  <data name="AccountExistsBody" xml:space="preserve">
+    <value>Nogen har lige forsøgt at oprette en konto med denne e-mailadresse, som allerede har en bit Fabric-konto. Hvis det var dig, så log ind i stedet:</value>
+  </data>
+  <data name="AccountExistsForgotLead" xml:space="preserve">
+    <value>Har du glemt din adgangskode?</value>
+  </data>
+  <data name="AccountExistsForgotLink" xml:space="preserve">
+    <value>Nulstil den</value>
+  </data>
+  <data name="AccountExistsWhy" xml:space="preserve">
+    <value>Hvis det ikke var dig, kan du ignorere denne e-mail. Intet er ændret på din konto.</value>
+  </data>
+  <data name="TeamInvitationSubject" xml:space="preserve">
+    <value>{0} har inviteret dig til teamet {1} på bit Fabric</value>
+  </data>
+  <data name="TeamInvitationHeading" xml:space="preserve">
+    <value>Bliv medlem af {0} på bit Fabric</value>
+  </data>
+  <data name="TeamInvitationPreheader" xml:space="preserve">
+    <value>Åbn invitationen, og log ind for at blive medlem.</value>
+  </data>
+  <data name="TeamInvitationBody" xml:space="preserve">
+    <value>{0} har inviteret dig til at blive medlem af teamet {1}. Åbn invitationen, og log ind for at blive medlem.</value>
+  </data>
+  <data name="TeamInvitationButton" xml:space="preserve">
+    <value>Bliv medlem af teamet</value>
+  </data>
+  <data name="TeamInvitationWhy" xml:space="preserve">
+    <value>Du har fået denne e-mail, fordi {0} indtastede din e-mailadresse. Hvis du ikke kender personen, kan du ignorere denne e-mail.</value>
+  </data>
+  <data name="ScansEmailHeading" xml:space="preserve">
+    <value>Denne uges scanninger</value>
+  </data>
+  <data name="AlertEmailButton" xml:space="preserve">
+    <value>Åbn i bit Fabric</value>
+  </data>
+  <data name="AlertEmailWhy" xml:space="preserve">
+    <value>Du får denne e-mail, fordi alarmerne for {0} er sat op til at sende dig en e-mail. Åbn fanen Alarmer for at ændre det.</value>
+  </data>
+</root>

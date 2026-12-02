@@ -103,6 +103,25 @@ public class DbTests
     }
 
     [TestMethod]
+    public async Task ResetWithoutAspire_Should_RestoreAProjectThatWasNeverRestoredBeforeEfCoreDropsTheDatabase()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        var project = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "Contoso")).FullName;
+        var api = Path.Combine(project, "src", "Server", "Contoso.Server.Api");
+        Write(Path.Combine(project, "Contoso.slnx"), "<Solution />");
+        Write(Path.Combine(api, "Contoso.Server.Api.csproj"), "<Project Sdk=\"Microsoft.NET.Sdk.Web\" />");
+        Write(Path.Combine(api, "Infrastructure", "Data", "AppDbContext.cs"), "public partial class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options);");
+
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("db", "reset", "--project", project, "--yes"), host.Output);
+
+        var calls = host.Runner.Calls.Select(c => string.Join(' ', c.Arguments)).ToList();
+        Assert.HasCount(2, calls);
+        Assert.AreEqual("restore src/Server/Contoso.Server.Api", calls[0]);
+        StringAssert.StartsWith(calls[1], "dnx dotnet-ef -- database drop --force --context AppDbContext");
+        StringAssert.Contains(host.FlatOutput, "The database is reset");
+    }
+
+    [TestMethod]
     public async Task Open_Should_StartDbGateNextToTheRunningAppAndGiveItsAddress()
     {
         using var host = new TestHost(HostOs.Linux);

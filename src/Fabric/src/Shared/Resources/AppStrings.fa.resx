@@ -6046,6 +6046,9 @@
   <data name="MonitoringNamedAfterItsAddress" xml:space="preserve">
     <value>{0} از قبل محیطی به همین نام داشت، پس این یکی به نام نشانی‌اش نامیده شد. می‌توانید نامش را در تنظیماتش عوض کنید.</value>
   </data>
+  <data name="MonitoringInAnotherProject" xml:space="preserve">
+    <value>فایل bit.json این اپ پروژهٔ دیگری را نام می‌برد، نه پروژه‌ای که آن را به آن اضافه کردید؛ پس در {0} قرار گرفت.</value>
+  </data>
   <data name="MonitoringProjectName" xml:space="preserve">
     <value>نام پروژه</value>
   </data>
@@ -11897,6 +11900,9 @@
   </data>
   <data name="LicenseProjectIdMissing" xml:space="preserve">
     <value>شناسه‌ی پروژه نیست. برای لینک تازه، فرمان bit را دوباره در پوشه‌ی پروژه اجرا کنید.</value>
+  </data>
+  <data name="LicenseProjectNameInvalid" xml:space="preserve">
+    <value>نام پروژه در این لینک نامی نیست که bit به پروژه بدهد: فقط حرف، رقم، زیرخط و نقطه. برای لینک تازه، bit license را در پوشه‌ی پروژه اجرا کنید.</value>
   </data>
   <data name="LicenseFirstCommitMissing" xml:space="preserve">
     <value>اولین commit پروژه نیست. پروژه را در گیت commit کنید، سپس فرمان bit را دوباره در پوشه‌اش اجرا کنید.</value>

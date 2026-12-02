@@ -21,6 +21,19 @@ public sealed partial class ProjectMigrations(CliServices cli, ProjectContext pr
         .Distinct(StringComparer.OrdinalIgnoreCase)
         .All(directory => ReadText(Path.Combine(directory, "Program.Services.cs")).Contains(MissingProviderText, StringComparison.Ordinal) is false);
 
+    /// <summary>
+    /// EF Core's tools read the projects' metadata before they build, which fails with NETSDK1004 in a project that was never restored, such as a fresh clone or worktree.
+    /// The startup project is the target's project or references it, so its restore covers both.
+    /// </summary>
+    public async Task<bool> RestoreAsync(StepRunner steps, MigrationTarget target, CancellationToken cancellationToken)
+    {
+        if (new[] { target.StartupDirectory, target.ProjectDirectory }.All(directory => File.Exists(Path.Combine(directory, "obj", "project.assets.json"))))
+            return true;
+
+        var restored = await steps.RunAsync("restore", "Restoring NuGet packages", (progress, token) => new ProjectSteps(cli, project).RestoreProjectAsync(project.Relative(target.StartupDirectory), progress, token), cancellationToken);
+        return restored.Status is not StepStatus.Failed;
+    }
+
     public string Describe(MigrationTarget target)
     {
         var where = $"{target.Context} in {Path.GetRelativePath(project.Directory, target.ProjectFile)}";
