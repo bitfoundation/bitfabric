@@ -77,6 +77,34 @@ public class ProjectConnectedTests
         Assert.DoesNotContain("checking…", cut.Markup);
     }
 
+    /// <summary>
+    /// An app added on another project's page whose bit.json names a different project is in that one after its first round
+    /// (See ProjectLinker), and the last step says so rather than leaving it to be found (bitfoundation/bitfabric#267).
+    /// </summary>
+    [TestMethod]
+    public async Task TheLastStep_Should_SayTheAppIsInAnotherProject_ThanTheOneItWasAddedTo()
+    {
+        var monitoringId = Guid.NewGuid();
+        var addedTo = Guid.NewGuid();
+        var controller = A.Fake<IMonitoringsController>();
+        A.CallTo(() => controller.GetMonitoring(monitoringId, A<CancellationToken>._)).Returns(new MonitoringDetailsDto
+        {
+            Monitoring = new() { Id = monitoringId, ProjectId = monitoringId, Name = "Todo", ProjectName = "Todo", Address = "https://todo.customer.example", ConnectionStatus = ProjectConnectionStatus.Connected, Health = ProjectHealth.Operational }
+        });
+
+        await using var server = new AppTestServer();
+        await server.Build(configureTestWebAppServices: services => services.Replace(ServiceDescriptor.Singleton(controller))).Start(TestContext.CancellationToken);
+        await using var ctx = server.CreateBunitContext();
+
+        var cut = ctx.Render<ProjectConnected>(parameters => parameters.Add(p => p.MonitoringId, monitoringId).Add(p => p.AddedTo, addedTo));
+        cut.WaitForAssertion(() => Assert.Contains("Todo is connected", cut.Markup));
+        Assert.Contains("bit.json names a different project from the one you added it to, so it is in Todo.", cut.Markup);
+
+        var inItsProject = ctx.Render<ProjectConnected>(parameters => parameters.Add(p => p.MonitoringId, monitoringId).Add(p => p.AddedTo, monitoringId));
+        inItsProject.WaitForAssertion(() => Assert.Contains("Todo is connected", inItsProject.Markup));
+        Assert.DoesNotContain("names a different project", inItsProject.Markup, "It is in the project it was added to.");
+    }
+
     [TestMethod]
     public async Task TheProjectCard_Should_DrawItsLast30Days_ABarADay_ThatOpenTheHistory()
     {
