@@ -69,6 +69,10 @@ public partial class LicensePage
         {
             missing = Localizer[nameof(AppStrings.LicenseLinkHasNoFirstCommit)];
         }
+        else if (LicenseProjectName.IsValid(ProjectName.Trim()) is false)
+        {
+            missing = Localizer[nameof(AppStrings.LicenseProjectNameInvalid)];
+        }
 
         redirectToSignIn = missing is null && (await AuthenticationStateTask).User.IsAuthenticated() is false;
 

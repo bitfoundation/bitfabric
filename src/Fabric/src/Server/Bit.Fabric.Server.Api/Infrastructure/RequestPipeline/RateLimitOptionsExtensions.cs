@@ -34,6 +34,12 @@ public static class RateLimitOptionsExtensions
     /// </summary>
     public const string LICENSE_CLAIM = "licenseClaim";
 
+    /// <summary>
+    /// Applied to <c>ChatbotController.RequestHumanFollowUp</c>, which anyone can call and which sends the team an email: a
+    /// person asks for a human a few times at most, a script would fill the team's inbox.
+    /// </summary>
+    public const string HUMAN_FOLLOW_UP = "humanFollowUp";
+
     extension(RateLimiterOptions options)
     {
         /// <summary>
@@ -79,6 +85,15 @@ public static class RateLimitOptionsExtensions
                     factory: _ => new FixedWindowRateLimiterOptions
                     {
                         PermitLimit = 10,
+                        Window = TimeSpan.FromHours(1)
+                    }));
+
+            options.AddPolicy(HUMAN_FOLLOW_UP, context =>
+                RateLimitPartition.GetFixedWindowLimiter(
+                    partitionKey: GetPartitionKey(context),
+                    factory: _ => new FixedWindowRateLimiterOptions
+                    {
+                        PermitLimit = 5,
                         Window = TimeSpan.FromHours(1)
                     }));
 
