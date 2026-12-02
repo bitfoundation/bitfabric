@@ -81,10 +81,13 @@ public static class DbCommand
             {
                 var migrations = new ProjectMigrations(cli, project);
 
-                if (migrations.Find(offline: false).Target is null)
+                if (migrations.Find(offline: false).Target is not { } target)
                     return cli.UsageError(migrations.Find(offline: false).Code, migrations.Find(offline: false).Problem);
 
-                await steps.RunAsync("db-reset", "Dropping the database", (progress, token) => migrations.DropAsync(progress, token), cancellationToken);
+                if (await migrations.RestoreAsync(steps, target, cancellationToken))
+                {
+                    await steps.RunAsync("db-reset", "Dropping the database", (progress, token) => migrations.DropAsync(progress, token), cancellationToken);
+                }
             }
 
             return Finish(cli, steps, true);

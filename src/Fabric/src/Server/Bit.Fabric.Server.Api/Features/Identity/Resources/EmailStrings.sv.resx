@@ -124,4 +124,169 @@
   <data name="DefaultFromName" xml:space="preserve">
     <value>bit Fabric</value>
   </data>
+  <data name="EmailGreeting" xml:space="preserve">
+    <value>Hej {0},</value>
+  </data>
+  <data name="EmailGreetingNoName" xml:space="preserve">
+    <value>Hej,</value>
+  </data>
+  <data name="EmailFooterCompany" xml:space="preserve">
+    <value>BitPlatform, Leeuwarden, Nederländerna</value>
+  </data>
+  <data name="EmailButtonFallbackLead" xml:space="preserve">
+    <value>Fungerar inte knappen?</value>
+  </data>
+  <data name="EmailButtonFallbackLink" xml:space="preserve">
+    <value>Öppna den här länken</value>
+  </data>
+  <data name="EmailCodeValidOneMinute" xml:space="preserve">
+    <value>Koden gäller i en minut.</value>
+  </data>
+  <data name="EmailCodeValidMinutes" xml:space="preserve">
+    <value>Koden gäller i {0} minuter.</value>
+  </data>
+  <data name="EmailCodeValidHours" xml:space="preserve">
+    <value>Koden gäller i {0} timmar.</value>
+  </data>
+  <data name="SignInButton" xml:space="preserve">
+    <value>Logga in</value>
+  </data>
+  <data name="ConfirmEmailSubject" xml:space="preserve">
+    <value>{0} är din bekräftelsekod för bit Fabric</value>
+  </data>
+  <data name="ConfirmEmailHeading" xml:space="preserve">
+    <value>Bekräfta din e-postadress</value>
+  </data>
+  <data name="ConfirmEmailPreheader" xml:space="preserve">
+    <value>Ange koden i bit Fabric, eller bekräfta med ett klick.</value>
+  </data>
+  <data name="ConfirmEmailCodeIntro" xml:space="preserve">
+    <value>Ange den här koden i bit Fabric för att bekräfta {0}:</value>
+  </data>
+  <data name="ConfirmEmailButtonIntro" xml:space="preserve">
+    <value>Eller bekräfta den med ett klick:</value>
+  </data>
+  <data name="ConfirmEmailButton" xml:space="preserve">
+    <value>Bekräfta e-postadressen</value>
+  </data>
+  <data name="ConfirmEmailWhy" xml:space="preserve">
+    <value>Du fick det här mejlet eftersom {0} just har lagts till i ett bit Fabric-konto. Om det inte var du kan du ignorera det.</value>
+  </data>
+  <data name="ResetPasswordCodeSubject" xml:space="preserve">
+    <value>{0} är din kod för att återställa lösenordet i bit Fabric</value>
+  </data>
+  <data name="ResetPasswordHeading" xml:space="preserve">
+    <value>Återställ ditt lösenord</value>
+  </data>
+  <data name="ResetPasswordPreheader" xml:space="preserve">
+    <value>Ange koden på återställningssidan, eller återställ det med ett klick.</value>
+  </data>
+  <data name="ResetPasswordCodeIntro" xml:space="preserve">
+    <value>Vi har fått en begäran om att återställa ditt lösenord. Ange den här koden på återställningssidan:</value>
+  </data>
+  <data name="ResetPasswordButtonIntro" xml:space="preserve">
+    <value>Eller återställ det med ett klick:</value>
+  </data>
+  <data name="ResetPasswordButton" xml:space="preserve">
+    <value>Återställ lösenordet</value>
+  </data>
+  <data name="ResetPasswordWhy" xml:space="preserve">
+    <value>Om du inte bad om det här kan du ignorera mejlet. Ditt lösenord förblir oförändrat.</value>
+  </data>
+  <data name="OtpCodeSubject" xml:space="preserve">
+    <value>{0} är din inloggningskod för bit Fabric</value>
+  </data>
+  <data name="OtpHeading" xml:space="preserve">
+    <value>Din inloggningskod</value>
+  </data>
+  <data name="OtpPreheader" xml:space="preserve">
+    <value>Ange koden på inloggningssidan, eller logga in med ett klick.</value>
+  </data>
+  <data name="OtpCodeIntro" xml:space="preserve">
+    <value>Ange den här koden på inloggningssidan:</value>
+  </data>
+  <data name="OtpButtonIntro" xml:space="preserve">
+    <value>Eller logga in med ett klick:</value>
+  </data>
+  <data name="OtpWhy" xml:space="preserve">
+    <value>Någon bad om att logga in i bit Fabric med den här e-postadressen. Om det inte var du kan du ignorera mejlet.</value>
+  </data>
+  <data name="TwoFactorCodeSubject" xml:space="preserve">
+    <value>{0} är din tvåfaktorskod för bit Fabric</value>
+  </data>
+  <data name="TwoFactorHeading" xml:space="preserve">
+    <value>Slutför inloggningen</value>
+  </data>
+  <data name="TwoFactorPreheader" xml:space="preserve">
+    <value>Ange den här koden för att slutföra inloggningen.</value>
+  </data>
+  <data name="TwoFactorCodeIntro" xml:space="preserve">
+    <value>Ange den här koden för att slutföra inloggningen:</value>
+  </data>
+  <data name="TwoFactorWhy" xml:space="preserve">
+    <value>Om du inte loggar in just nu kan någon ha dina inloggningsuppgifter. Byt lösenord i ditt kontos inställningar.</value>
+  </data>
+  <data name="ElevatedAccessCodeSubject" xml:space="preserve">
+    <value>{0} är din verifieringskod för bit Fabric</value>
+  </data>
+  <data name="ElevatedAccessHeading" xml:space="preserve">
+    <value>Bekräfta att det är du</value>
+  </data>
+  <data name="ElevatedAccessPreheader" xml:space="preserve">
+    <value>Ange den här koden för att fortsätta med en viktig ändring av ditt konto.</value>
+  </data>
+  <data name="ElevatedAccessCodeIntro" xml:space="preserve">
+    <value>För att skydda ditt konto ber bit Fabric om den här koden före en viktig ändring. Ange den i bit Fabric:</value>
+  </data>
+  <data name="ElevatedAccessWhy" xml:space="preserve">
+    <value>Om du inte bad om den här koden kan du ignorera mejlet.</value>
+  </data>
+  <data name="AccountExistsSubject" xml:space="preserve">
+    <value>Du har redan ett bit Fabric-konto</value>
+  </data>
+  <data name="AccountExistsHeading" xml:space="preserve">
+    <value>Du har redan ett konto</value>
+  </data>
+  <data name="AccountExistsPreheader" xml:space="preserve">
+    <value>Någon försökte registrera sig med den här e-postadressen. Logga in i stället.</value>
+  </data>
+  <data name="AccountExistsBody" xml:space="preserve">
+    <value>Någon försökte just registrera sig med den här e-postadressen, som redan har ett bit Fabric-konto. Om det var du, logga in i stället:</value>
+  </data>
+  <data name="AccountExistsForgotLead" xml:space="preserve">
+    <value>Glömt ditt lösenord?</value>
+  </data>
+  <data name="AccountExistsForgotLink" xml:space="preserve">
+    <value>Återställ det</value>
+  </data>
+  <data name="AccountExistsWhy" xml:space="preserve">
+    <value>Om det inte var du kan du ignorera mejlet. Ingenting har ändrats i ditt konto.</value>
+  </data>
+  <data name="TeamInvitationSubject" xml:space="preserve">
+    <value>{0} har bjudit in dig till teamet {1} på bit Fabric</value>
+  </data>
+  <data name="TeamInvitationHeading" xml:space="preserve">
+    <value>Gå med i {0} på bit Fabric</value>
+  </data>
+  <data name="TeamInvitationPreheader" xml:space="preserve">
+    <value>Öppna inbjudan och logga in för att gå med.</value>
+  </data>
+  <data name="TeamInvitationBody" xml:space="preserve">
+    <value>{0} har bjudit in dig att gå med i teamet {1}. Öppna inbjudan och logga in för att gå med.</value>
+  </data>
+  <data name="TeamInvitationButton" xml:space="preserve">
+    <value>Gå med i teamet</value>
+  </data>
+  <data name="TeamInvitationWhy" xml:space="preserve">
+    <value>Du fick det här eftersom {0} angav din e-postadress. Om du inte känner personen kan du ignorera mejlet.</value>
+  </data>
+  <data name="ScansEmailHeading" xml:space="preserve">
+    <value>Veckans skanningar</value>
+  </data>
+  <data name="AlertEmailButton" xml:space="preserve">
+    <value>Öppna i bit Fabric</value>
+  </data>
+  <data name="AlertEmailWhy" xml:space="preserve">
+    <value>Du får det här eftersom larmen för {0} är inställda på att mejla dig. Om du vill ändra det öppnar du dess flik Larm.</value>
+  </data>
 </root>

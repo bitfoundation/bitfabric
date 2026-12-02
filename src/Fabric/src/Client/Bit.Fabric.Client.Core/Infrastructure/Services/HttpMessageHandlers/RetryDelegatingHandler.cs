@@ -25,6 +25,10 @@ public partial class RetryDelegatingHandler(HttpMessageHandler handler)
                 if (request.HasNoRetryPolicyAttribute())
                     throw;
 
+                // A POST, PUT, PATCH or DELETE may fail after the server did its work, so only a read is sent again.
+                if (IsSafe(request.Method) is false)
+                    throw;
+
                 if (AppEnvironment.IsDevelopment())
                     throw;
 
@@ -55,6 +59,8 @@ public partial class RetryDelegatingHandler(HttpMessageHandler handler)
         lastExp!.Throw();
         throw null; // Unreachable: Throw() above never returns, but the compiler cannot know that.
     }
+
+    private static bool IsSafe(HttpMethod method) => method == HttpMethod.Get || method == HttpMethod.Head || method == HttpMethod.Options;
 
     /// <summary>
     /// Generates an infinite sequence of exponentially increasing delays with jitter for retry attempts.

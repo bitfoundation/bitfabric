@@ -124,4 +124,169 @@
   <data name="DefaultFromName" xml:space="preserve">
     <value>bit Fabric</value>
   </data>
+  <data name="EmailGreeting" xml:space="preserve">
+    <value>Hallo {0},</value>
+  </data>
+  <data name="EmailGreetingNoName" xml:space="preserve">
+    <value>Hallo,</value>
+  </data>
+  <data name="EmailFooterCompany" xml:space="preserve">
+    <value>BitPlatform, Leeuwarden, Niederlande</value>
+  </data>
+  <data name="EmailButtonFallbackLead" xml:space="preserve">
+    <value>Die Schaltfläche funktioniert nicht?</value>
+  </data>
+  <data name="EmailButtonFallbackLink" xml:space="preserve">
+    <value>Öffnen Sie diesen Link</value>
+  </data>
+  <data name="EmailCodeValidOneMinute" xml:space="preserve">
+    <value>Der Code gilt eine Minute lang.</value>
+  </data>
+  <data name="EmailCodeValidMinutes" xml:space="preserve">
+    <value>Der Code gilt {0} Minuten lang.</value>
+  </data>
+  <data name="EmailCodeValidHours" xml:space="preserve">
+    <value>Der Code gilt {0} Stunden lang.</value>
+  </data>
+  <data name="SignInButton" xml:space="preserve">
+    <value>Anmelden</value>
+  </data>
+  <data name="ConfirmEmailSubject" xml:space="preserve">
+    <value>{0} ist Ihr Bestätigungscode für bit Fabric</value>
+  </data>
+  <data name="ConfirmEmailHeading" xml:space="preserve">
+    <value>Bestätigen Sie Ihre E-Mail-Adresse</value>
+  </data>
+  <data name="ConfirmEmailPreheader" xml:space="preserve">
+    <value>Geben Sie den Code in bit Fabric ein oder bestätigen Sie mit einem Klick.</value>
+  </data>
+  <data name="ConfirmEmailCodeIntro" xml:space="preserve">
+    <value>Geben Sie diesen Code in bit Fabric ein, um {0} zu bestätigen:</value>
+  </data>
+  <data name="ConfirmEmailButtonIntro" xml:space="preserve">
+    <value>Oder bestätigen Sie sie mit einem Klick:</value>
+  </data>
+  <data name="ConfirmEmailButton" xml:space="preserve">
+    <value>E-Mail-Adresse bestätigen</value>
+  </data>
+  <data name="ConfirmEmailWhy" xml:space="preserve">
+    <value>Sie haben diese E-Mail erhalten, weil {0} gerade zu einem bit Fabric-Konto hinzugefügt wurde. Falls Sie das nicht waren, können Sie sie ignorieren.</value>
+  </data>
+  <data name="ResetPasswordCodeSubject" xml:space="preserve">
+    <value>{0} ist Ihr Code zum Zurücksetzen Ihres bit Fabric-Passworts</value>
+  </data>
+  <data name="ResetPasswordHeading" xml:space="preserve">
+    <value>Setzen Sie Ihr Passwort zurück</value>
+  </data>
+  <data name="ResetPasswordPreheader" xml:space="preserve">
+    <value>Geben Sie den Code auf der Seite zum Zurücksetzen ein oder setzen Sie es mit einem Klick zurück.</value>
+  </data>
+  <data name="ResetPasswordCodeIntro" xml:space="preserve">
+    <value>Wir haben eine Anfrage erhalten, Ihr Passwort zurückzusetzen. Geben Sie diesen Code auf der Seite zum Zurücksetzen ein:</value>
+  </data>
+  <data name="ResetPasswordButtonIntro" xml:space="preserve">
+    <value>Oder setzen Sie es mit einem Klick zurück:</value>
+  </data>
+  <data name="ResetPasswordButton" xml:space="preserve">
+    <value>Passwort zurücksetzen</value>
+  </data>
+  <data name="ResetPasswordWhy" xml:space="preserve">
+    <value>Falls Sie das nicht angefordert haben, können Sie diese E-Mail ignorieren. Ihr Passwort bleibt unverändert.</value>
+  </data>
+  <data name="OtpCodeSubject" xml:space="preserve">
+    <value>{0} ist Ihr Anmeldecode für bit Fabric</value>
+  </data>
+  <data name="OtpHeading" xml:space="preserve">
+    <value>Ihr Anmeldecode</value>
+  </data>
+  <data name="OtpPreheader" xml:space="preserve">
+    <value>Geben Sie den Code auf der Anmeldeseite ein oder melden Sie sich mit einem Klick an.</value>
+  </data>
+  <data name="OtpCodeIntro" xml:space="preserve">
+    <value>Geben Sie diesen Code auf der Anmeldeseite ein:</value>
+  </data>
+  <data name="OtpButtonIntro" xml:space="preserve">
+    <value>Oder melden Sie sich mit einem Klick an:</value>
+  </data>
+  <data name="OtpWhy" xml:space="preserve">
+    <value>Jemand wollte sich mit dieser E-Mail-Adresse bei bit Fabric anmelden. Falls Sie das nicht waren, können Sie diese E-Mail ignorieren.</value>
+  </data>
+  <data name="TwoFactorCodeSubject" xml:space="preserve">
+    <value>{0} ist Ihr 2FA-Code für bit Fabric</value>
+  </data>
+  <data name="TwoFactorHeading" xml:space="preserve">
+    <value>Anmeldung abschließen</value>
+  </data>
+  <data name="TwoFactorPreheader" xml:space="preserve">
+    <value>Geben Sie diesen Code ein, um die Anmeldung abzuschließen.</value>
+  </data>
+  <data name="TwoFactorCodeIntro" xml:space="preserve">
+    <value>Geben Sie diesen Code ein, um die Anmeldung abzuschließen:</value>
+  </data>
+  <data name="TwoFactorWhy" xml:space="preserve">
+    <value>Falls Sie sich gerade nicht anmelden, kennt womöglich jemand Ihre Anmeldedaten. Ändern Sie Ihr Passwort in den Einstellungen Ihres Kontos.</value>
+  </data>
+  <data name="ElevatedAccessCodeSubject" xml:space="preserve">
+    <value>{0} ist Ihr Bestätigungscode für bit Fabric</value>
+  </data>
+  <data name="ElevatedAccessHeading" xml:space="preserve">
+    <value>Bestätigen Sie, dass Sie es sind</value>
+  </data>
+  <data name="ElevatedAccessPreheader" xml:space="preserve">
+    <value>Geben Sie diesen Code ein, um mit einer wichtigen Änderung an Ihrem Konto fortzufahren.</value>
+  </data>
+  <data name="ElevatedAccessCodeIntro" xml:space="preserve">
+    <value>Zum Schutz Ihres Kontos fragt bit Fabric vor einer wichtigen Änderung nach diesem Code. Geben Sie ihn in bit Fabric ein:</value>
+  </data>
+  <data name="ElevatedAccessWhy" xml:space="preserve">
+    <value>Falls Sie diesen Code nicht angefordert haben, können Sie diese E-Mail ignorieren.</value>
+  </data>
+  <data name="AccountExistsSubject" xml:space="preserve">
+    <value>Sie haben bereits ein bit Fabric-Konto</value>
+  </data>
+  <data name="AccountExistsHeading" xml:space="preserve">
+    <value>Sie haben bereits ein Konto</value>
+  </data>
+  <data name="AccountExistsPreheader" xml:space="preserve">
+    <value>Jemand wollte sich mit dieser E-Mail-Adresse registrieren. Melden Sie sich stattdessen an.</value>
+  </data>
+  <data name="AccountExistsBody" xml:space="preserve">
+    <value>Jemand wollte sich gerade mit dieser E-Mail-Adresse registrieren, zu der es bereits ein bit Fabric-Konto gibt. Falls Sie das waren, melden Sie sich stattdessen an:</value>
+  </data>
+  <data name="AccountExistsForgotLead" xml:space="preserve">
+    <value>Passwort vergessen?</value>
+  </data>
+  <data name="AccountExistsForgotLink" xml:space="preserve">
+    <value>Zurücksetzen</value>
+  </data>
+  <data name="AccountExistsWhy" xml:space="preserve">
+    <value>Falls Sie das nicht waren, können Sie diese E-Mail ignorieren. An Ihrem Konto hat sich nichts geändert.</value>
+  </data>
+  <data name="TeamInvitationSubject" xml:space="preserve">
+    <value>{0} hat Sie zum Team {1} auf bit Fabric eingeladen</value>
+  </data>
+  <data name="TeamInvitationHeading" xml:space="preserve">
+    <value>Treten Sie {0} auf bit Fabric bei</value>
+  </data>
+  <data name="TeamInvitationPreheader" xml:space="preserve">
+    <value>Öffnen Sie die Einladung und melden Sie sich an, um beizutreten.</value>
+  </data>
+  <data name="TeamInvitationBody" xml:space="preserve">
+    <value>{0} hat Sie eingeladen, dem Team {1} beizutreten. Öffnen Sie die Einladung und melden Sie sich an, um beizutreten.</value>
+  </data>
+  <data name="TeamInvitationButton" xml:space="preserve">
+    <value>Dem Team beitreten</value>
+  </data>
+  <data name="TeamInvitationWhy" xml:space="preserve">
+    <value>Sie erhalten diese E-Mail, weil {0} Ihre E-Mail-Adresse eingegeben hat. Falls Sie diese Person nicht kennen, können Sie diese E-Mail ignorieren.</value>
+  </data>
+  <data name="ScansEmailHeading" xml:space="preserve">
+    <value>Die Scans dieser Woche</value>
+  </data>
+  <data name="AlertEmailButton" xml:space="preserve">
+    <value>In bit Fabric öffnen</value>
+  </data>
+  <data name="AlertEmailWhy" xml:space="preserve">
+    <value>Sie erhalten diese E-Mail, weil die Alarme von {0} so eingestellt sind, dass Sie per E-Mail benachrichtigt werden. Um das zu ändern, öffnen Sie dort den Tab „Alarme“.</value>
+  </data>
 </root>

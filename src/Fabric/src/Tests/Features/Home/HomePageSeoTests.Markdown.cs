@@ -1,5 +1,6 @@
 using System.Net;
 using Bit.Fabric.Client.Core.Components.Pages.Home;
+using Bit.Fabric.Client.Core.Components.Pages.Home.For.Data;
 using Bit.Fabric.Server.Web.Infrastructure.Services;
 
 namespace Bit.Fabric.Tests.Features.Home;
@@ -168,6 +169,44 @@ public partial class HomePageSeoTests
         Assert.IsLessThan(llms.IndexOf("evaluate.txt", StringComparison.Ordinal), llms.IndexOf(PublicMcp.EvaluateToolName, StringComparison.Ordinal), "Before the brief.");
         Assert.DoesNotContain(".md)", llms, "Every copy it links is plain text.");
         Assert.DoesNotContain("{{", llms, "Every address in llms.txt is filled in.");
+    }
+
+    /// <summary>
+    /// /llms-full.txt keeps a list whole or leaves it out whole (bitfoundation/bitfabric#262): every agent and model page keeps
+    /// each tile of What it costs, each under its own heading, and each step of How to start, though the page before it has
+    /// bit Fabric's tile, the server's and the first steps too.
+    /// </summary>
+    [TestMethod]
+    public async Task LlmsFull_Should_KeepEveryCostTileAndStep_OnEveryAgentPage()
+    {
+        await using var server = await StartPrerenderingServer();
+        CultureInfo.CurrentUICulture = CultureInfo.CurrentCulture = new("en-US");
+        using var client = new HttpClient { BaseAddress = server.WebAppAddress };
+        var origin = server.WebAppAddress.ToString().TrimEnd('/');
+        var localizer = server.WebApp.Services.GetRequiredService<IStringLocalizer<AppStrings>>();
+
+        var full = await client.GetStringAsync("/llms-full.txt", TestContext.CancellationToken);
+
+        var sharedTiles = $"- ### bit Fabric\n\n  {AppStrings.ForCostFabricText}\n- ### {AppStrings.ForCostServerTitle}\n\n  {string.Format(AppStrings.ForCostServerValue, AppPricing.Server)}\n\n  {AppStrings.ForCostServerText}\n";
+
+        foreach (var subject in ForHub.Pages(localizer))
+        {
+            var page = subject.Url;
+            var start = full.IndexOf($"url: {origin}/en-US{page}\n", StringComparison.Ordinal);
+            Assert.IsGreaterThanOrEqualTo(0, start, $"/llms-full.txt has {page}.");
+            var end = full.IndexOf("\n---\n\n---\n", start, StringComparison.Ordinal);
+            var part = end < 0 ? full[start..] : full[start..end];
+
+            Assert.Contains($"## {AppStrings.ForCostTitle}\n", part, $"{page} keeps What it costs in /llms-full.txt.");
+            Assert.Contains(subject.Cost.Text, part, $"{page} keeps its own tile.");
+            Assert.Contains(sharedTiles, part, $"{page} keeps bit Fabric's tile and the server's, each tile's words under its own heading.");
+
+            Assert.Contains($"## {AppStrings.ForSetupTitle}\n", part, $"{page} keeps How to start in /llms-full.txt.");
+            foreach (var step in ForShared.FirstSteps(localizer).Concat(subject.Steps))
+            {
+                Assert.Contains($"### {step.Title}\n\n   {step.Text}", part, $"{page} keeps the step \"{step.Title}\".");
+            }
+        }
     }
 
     /// <summary>

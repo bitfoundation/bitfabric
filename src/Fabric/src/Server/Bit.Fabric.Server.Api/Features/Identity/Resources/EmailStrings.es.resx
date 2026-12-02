@@ -124,4 +124,169 @@
   <data name="DefaultFromName" xml:space="preserve">
     <value>bit Fabric</value>
   </data>
+  <data name="EmailGreeting" xml:space="preserve">
+    <value>Hola, {0}:</value>
+  </data>
+  <data name="EmailGreetingNoName" xml:space="preserve">
+    <value>Hola:</value>
+  </data>
+  <data name="EmailFooterCompany" xml:space="preserve">
+    <value>BitPlatform, Leeuwarden, Países Bajos</value>
+  </data>
+  <data name="EmailButtonFallbackLead" xml:space="preserve">
+    <value>¿El botón no funciona?</value>
+  </data>
+  <data name="EmailButtonFallbackLink" xml:space="preserve">
+    <value>Abre este enlace</value>
+  </data>
+  <data name="EmailCodeValidOneMinute" xml:space="preserve">
+    <value>El código es válido durante un minuto.</value>
+  </data>
+  <data name="EmailCodeValidMinutes" xml:space="preserve">
+    <value>El código es válido durante {0} minutos.</value>
+  </data>
+  <data name="EmailCodeValidHours" xml:space="preserve">
+    <value>El código es válido durante {0} horas.</value>
+  </data>
+  <data name="SignInButton" xml:space="preserve">
+    <value>Iniciar sesión</value>
+  </data>
+  <data name="ConfirmEmailSubject" xml:space="preserve">
+    <value>{0} es tu código de confirmación de bit Fabric</value>
+  </data>
+  <data name="ConfirmEmailHeading" xml:space="preserve">
+    <value>Confirma tu dirección de correo</value>
+  </data>
+  <data name="ConfirmEmailPreheader" xml:space="preserve">
+    <value>Introduce el código en bit Fabric, o confirma con un clic.</value>
+  </data>
+  <data name="ConfirmEmailCodeIntro" xml:space="preserve">
+    <value>Introduce este código en bit Fabric para confirmar {0}:</value>
+  </data>
+  <data name="ConfirmEmailButtonIntro" xml:space="preserve">
+    <value>O confírmala con un clic:</value>
+  </data>
+  <data name="ConfirmEmailButton" xml:space="preserve">
+    <value>Confirmar dirección de correo</value>
+  </data>
+  <data name="ConfirmEmailWhy" xml:space="preserve">
+    <value>Recibes este correo porque {0} se acaba de añadir a una cuenta de bit Fabric. Si no has sido tú, puedes ignorarlo.</value>
+  </data>
+  <data name="ResetPasswordCodeSubject" xml:space="preserve">
+    <value>{0} es tu código para restablecer la contraseña de bit Fabric</value>
+  </data>
+  <data name="ResetPasswordHeading" xml:space="preserve">
+    <value>Restablece tu contraseña</value>
+  </data>
+  <data name="ResetPasswordPreheader" xml:space="preserve">
+    <value>Introduce el código en la página de restablecimiento, o restablécela con un clic.</value>
+  </data>
+  <data name="ResetPasswordCodeIntro" xml:space="preserve">
+    <value>Hemos recibido una solicitud para restablecer tu contraseña. Introduce este código en la página de restablecimiento:</value>
+  </data>
+  <data name="ResetPasswordButtonIntro" xml:space="preserve">
+    <value>O restablécela con un clic:</value>
+  </data>
+  <data name="ResetPasswordButton" xml:space="preserve">
+    <value>Restablecer contraseña</value>
+  </data>
+  <data name="ResetPasswordWhy" xml:space="preserve">
+    <value>Si no lo has pedido tú, puedes ignorar este correo. Tu contraseña sigue igual.</value>
+  </data>
+  <data name="OtpCodeSubject" xml:space="preserve">
+    <value>{0} es tu código de inicio de sesión de bit Fabric</value>
+  </data>
+  <data name="OtpHeading" xml:space="preserve">
+    <value>Tu código de inicio de sesión</value>
+  </data>
+  <data name="OtpPreheader" xml:space="preserve">
+    <value>Introduce el código en la página de inicio de sesión, o inicia sesión con un clic.</value>
+  </data>
+  <data name="OtpCodeIntro" xml:space="preserve">
+    <value>Introduce este código en la página de inicio de sesión:</value>
+  </data>
+  <data name="OtpButtonIntro" xml:space="preserve">
+    <value>O inicia sesión con un clic:</value>
+  </data>
+  <data name="OtpWhy" xml:space="preserve">
+    <value>Alguien ha pedido iniciar sesión en bit Fabric con esta dirección de correo. Si no has sido tú, puedes ignorar este correo.</value>
+  </data>
+  <data name="TwoFactorCodeSubject" xml:space="preserve">
+    <value>{0} es tu código de verificación en dos pasos de bit Fabric</value>
+  </data>
+  <data name="TwoFactorHeading" xml:space="preserve">
+    <value>Termina de iniciar sesión</value>
+  </data>
+  <data name="TwoFactorPreheader" xml:space="preserve">
+    <value>Introduce este código para terminar de iniciar sesión.</value>
+  </data>
+  <data name="TwoFactorCodeIntro" xml:space="preserve">
+    <value>Introduce este código para terminar de iniciar sesión:</value>
+  </data>
+  <data name="TwoFactorWhy" xml:space="preserve">
+    <value>Si no estás iniciando sesión ahora mismo, puede que alguien tenga tus datos de inicio de sesión. Cambia tu contraseña en los ajustes de tu cuenta.</value>
+  </data>
+  <data name="ElevatedAccessCodeSubject" xml:space="preserve">
+    <value>{0} es tu código de verificación de bit Fabric</value>
+  </data>
+  <data name="ElevatedAccessHeading" xml:space="preserve">
+    <value>Confirma que eres tú</value>
+  </data>
+  <data name="ElevatedAccessPreheader" xml:space="preserve">
+    <value>Introduce este código para continuar con un cambio importante en tu cuenta.</value>
+  </data>
+  <data name="ElevatedAccessCodeIntro" xml:space="preserve">
+    <value>Para mantener tu cuenta segura, bit Fabric pide este código antes de un cambio importante. Introdúcelo en bit Fabric:</value>
+  </data>
+  <data name="ElevatedAccessWhy" xml:space="preserve">
+    <value>Si no has pedido este código, puedes ignorar este correo.</value>
+  </data>
+  <data name="AccountExistsSubject" xml:space="preserve">
+    <value>Ya tienes una cuenta de bit Fabric</value>
+  </data>
+  <data name="AccountExistsHeading" xml:space="preserve">
+    <value>Ya tienes una cuenta</value>
+  </data>
+  <data name="AccountExistsPreheader" xml:space="preserve">
+    <value>Alguien ha intentado registrarse con esta dirección de correo. Inicia sesión en su lugar.</value>
+  </data>
+  <data name="AccountExistsBody" xml:space="preserve">
+    <value>Alguien acaba de intentar registrarse con esta dirección de correo, que ya tiene una cuenta de bit Fabric. Si has sido tú, inicia sesión en su lugar:</value>
+  </data>
+  <data name="AccountExistsForgotLead" xml:space="preserve">
+    <value>¿Has olvidado tu contraseña?</value>
+  </data>
+  <data name="AccountExistsForgotLink" xml:space="preserve">
+    <value>Restablécela</value>
+  </data>
+  <data name="AccountExistsWhy" xml:space="preserve">
+    <value>Si no has sido tú, puedes ignorar este correo. No ha cambiado nada en tu cuenta.</value>
+  </data>
+  <data name="TeamInvitationSubject" xml:space="preserve">
+    <value>{0} te ha invitado al equipo {1} en bit Fabric</value>
+  </data>
+  <data name="TeamInvitationHeading" xml:space="preserve">
+    <value>Únete a {0} en bit Fabric</value>
+  </data>
+  <data name="TeamInvitationPreheader" xml:space="preserve">
+    <value>Abre la invitación e inicia sesión para unirte.</value>
+  </data>
+  <data name="TeamInvitationBody" xml:space="preserve">
+    <value>{0} te ha invitado a unirte al equipo {1}. Abre la invitación e inicia sesión para unirte.</value>
+  </data>
+  <data name="TeamInvitationButton" xml:space="preserve">
+    <value>Unirme al equipo</value>
+  </data>
+  <data name="TeamInvitationWhy" xml:space="preserve">
+    <value>Recibes esto porque {0} introdujo tu dirección de correo. Si no conoces a esa persona, puedes ignorar este correo.</value>
+  </data>
+  <data name="ScansEmailHeading" xml:space="preserve">
+    <value>Los escaneos de esta semana</value>
+  </data>
+  <data name="AlertEmailButton" xml:space="preserve">
+    <value>Abrir en bit Fabric</value>
+  </data>
+  <data name="AlertEmailWhy" xml:space="preserve">
+    <value>Recibes esto porque las alertas de {0} están configuradas para enviarte un correo. Para cambiarlo, abre su pestaña Alertas.</value>
+  </data>
 </root>

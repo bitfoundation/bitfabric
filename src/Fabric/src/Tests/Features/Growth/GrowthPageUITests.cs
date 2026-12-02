@@ -42,7 +42,7 @@ public class GrowthPageUITests : AppPageTest
         await using var server = new AppTestServer(Context);
         await server.Build().Start(TestContext.CancellationToken);
 
-        var name = $"Contoso.{Guid.NewGuid():N}"[..24];
+        var name = $"Contoso.App{Guid.NewGuid():N}"[..24];
 
         using (var api = server.CreateRawHttpClient())
         {

@@ -270,6 +270,7 @@ public class MigrationTests
         Write(Path.Combine(data, "Offline", "Model", "AppOfflineDbContextModel.cs"), "namespace Contoso.Client.Data.Offline.Model;");
         Write(Path.Combine(project, "src", "Client", "Contoso.Client.Web", "Contoso.Client.Web.csproj"), """<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly"><ItemGroup><ProjectReference Include="..\Contoso.Client.Data\Contoso.Client.Data.csproj" /></ItemGroup></Project>""");
         Write(Path.Combine(project, "src", "Contoso.Host", "Contoso.Host.csproj"), """<Project Sdk="Microsoft.NET.Sdk.Web"><ItemGroup><ProjectReference Include="..\Client\Contoso.Client.Web\Contoso.Client.Web.csproj" /></ItemGroup></Project>""");
+        Restore(data, Path.Combine(project, "src", "Contoso.Host"));
         host.Runner.On("dotnet", "dnx dotnet-ef@10.0.14 -- migrations add", spec =>
         {
             File.WriteAllText(Path.Combine(data, "Offline", "History", "20261029000000_AddTodoTags.cs"), "");
@@ -299,6 +300,7 @@ public class MigrationTests
         var data = Path.Combine(project, "src", "Server", "Contoso.Server.Data");
         Write(Path.Combine(data, "Contoso.Server.Data.csproj"), "<Project Sdk=\"Microsoft.NET.Sdk\" />");
         Write(Path.Combine(data, "AppDbContext.cs"), "namespace Contoso.Server.Data;\n\npublic partial class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options);");
+        Restore(data);
 
         Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, project, "migration", "add", "AddProductRating"), host.Output);
 
@@ -325,6 +327,45 @@ public class MigrationTests
         StringAssert.Contains(host.FlatOutput, "no ASP.NET Core project (Microsoft.NET.Sdk.Web) is it or references it");
         StringAssert.Contains(host.FlatOutput, "dotnet dnx dotnet-ef@10.0.14 -- migrations add <name> --context AppOfflineDbContext --project src/Client/Contoso.Client.Core/Contoso.Client.Core.csproj --startup-project <the app's .csproj>");
         Assert.IsEmpty(host.Runner.Calls);
+    }
+
+    [TestMethod]
+    public async Task AProjectThatWasNeverRestored_Should_BeRestoredBeforeDotnetEfRuns()
+    {
+        using var host = new TestHost();
+        var project = CreateProject(host, offline: true, restored: false);
+
+        Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, project, "migration", "add", "AddProductRating"), host.Output);
+
+        Assert.HasCount(2, host.Runner.Calls);
+        var (restore, add) = (host.Runner.Calls[0], host.Runner.Calls[1]);
+        Assert.AreEqual(project, restore.WorkingDirectory);
+        CollectionAssert.AreEqual(new[] { "restore", "src/Server/Contoso.Server.Api" }, restore.Arguments.ToArray());
+        CollectionAssert.AreEqual(Ef("migrations", "add", "AddProductRating", "--output-dir", "Infrastructure/Data/Migrations", "--context", "AppDbContext"), add.Arguments.ToArray());
+        StringAssert.Contains(host.FlatOutput, "Restored NuGet packages");
+
+        host.Runner.Calls.Clear();
+        Restore(ServerApi(project), ServerWeb(project));
+
+        Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, project, "migration", "optimize"), host.Output);
+
+        Assert.HasCount(2, host.Runner.Calls);
+        CollectionAssert.AreEqual(new[] { "restore", "src/Server/Contoso.Server.Web" }, host.Runner.Calls[0].Arguments.ToArray());
+        Assert.AreEqual(ServerWeb(project), host.Runner.Calls[1].WorkingDirectory);
+    }
+
+    [TestMethod]
+    public async Task AFailedRestore_Should_SayHowToRestoreAndNotRunDotnetEf()
+    {
+        using var host = new TestHost();
+        var project = CreateProject(host, restored: false);
+        host.Runner.On("dotnet", "restore", 1, $"{Path.Combine(ServerApi(project), "Contoso.Server.Api.csproj")} : error NU1101: Unable to find package Contoso.Missing. No packages exist with this id in source(s): nuget.org");
+
+        Assert.AreEqual(CliApp.ExitFailed, await RunInAsync(host, project, "migration", "remove"));
+
+        Assert.AreEqual("restore", host.Runner.Calls.Single().Arguments[0]);
+        StringAssert.Contains(host.FlatOutput, "Couldn't restore NuGet packages NU1101");
+        StringAssert.Contains(host.FlatOutput, "dotnet restore src/Server/Contoso.Server.Api");
     }
 
     [TestMethod]
@@ -366,7 +407,7 @@ public class MigrationTests
 
     private static string ServerWeb(string project) => Path.Combine(project, "src", "Server", "Contoso.Server.Web");
 
-    private static string CreateProject(TestHost host, bool offline = false)
+    private static string CreateProject(TestHost host, bool offline = false, bool restored = true)
     {
         var directory = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "Contoso")).FullName;
         File.WriteAllText(Path.Combine(directory, "Contoso.slnx"), "<Solution />");
@@ -395,7 +436,20 @@ public class MigrationTests
             </Project>
             """);
 
+        if (restored)
+        {
+            Restore(api, ServerWeb(directory), core);
+        }
+
         return directory;
+    }
+
+    private static void Restore(params string[] projects)
+    {
+        foreach (var project in projects)
+        {
+            Write(Path.Combine(project, "obj", "project.assets.json"), "{}");
+        }
     }
 
     private static void Write(string path, string text)

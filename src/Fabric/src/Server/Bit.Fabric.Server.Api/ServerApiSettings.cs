@@ -264,6 +264,13 @@ public partial class EmailOptions
 {
     [Required]
     public string DefaultFromEmail { get; set; } = default!;
+
+    /// <summary>
+    /// Where a person's request for a human goes, made in the AI chat when it couldn't help (See
+    /// <c>ChatbotController.RequestHumanFollowUp</c>).
+    /// </summary>
+    [Required, EmailAddress]
+    public string HumanFollowUpTo { get; set; } = default!;
 }
 
 /// <summary>

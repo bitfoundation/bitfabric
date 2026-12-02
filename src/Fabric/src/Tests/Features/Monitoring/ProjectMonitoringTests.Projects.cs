@@ -115,6 +115,43 @@ public partial class ProjectMonitoringTests
     }
 
     /// <summary>
+    /// The regression of bitfoundation/bitfabric#267: todo.bitfabric.co, added on bit AdminPanel's page as its Test, stayed in
+    /// AdminPanel, since AdminPanel's Production still reported AdminPanel's id. An app whose report names another id leaves
+    /// for a project of its own, named and set up as adding it as a new project would.
+    /// </summary>
+    [TestMethod]
+    public async Task AnotherApp_AddedToAProject_Should_GetAProjectOfItsOwn()
+    {
+        var customerApp = new FakeCustomerApp { Environment = "Production" };
+        customerApp.Report.ProjectId = Guid.NewGuid();
+        await using var server = await StartServer(customerApp);
+        await using var client = await SignInWithATeamOfTheirOwn(server);
+        var monitorings = client.GetController<IMonitoringsController>();
+        var projects = client.GetController<IProjectsController>();
+
+        var admin = await Connect(monitorings, customerApp, "customer.example");
+
+        var todoProjectId = Guid.NewGuid();
+        customerApp.Address = customerApp.Server = "https://todo.customer.example";
+        customerApp.AppName = "Todo";
+        customerApp.Report.ProjectId = todoProjectId;
+
+        // The page of the first project suggests the first environment it lacks.
+        var todo = await Connect(monitorings, customerApp, "todo.customer.example", admin.ProjectId, "Test");
+
+        Assert.AreNotEqual(admin.ProjectId, todo.ProjectId, "It left the project it was added to.");
+        var project = await projects.GetProject(todo.ProjectId, null, TestContext.CancellationToken);
+        Assert.AreEqual("Todo", project.Name, "Named as its web app manifest names the app.");
+        Assert.AreEqual(todoProjectId, project.BitProjectId);
+        Assert.AreEqual("Production", project.Monitorings.Single().Environment, "As its app says it is.");
+        Assert.AreEqual("Todo", project.Monitorings.Single().Name);
+
+        var first = await projects.GetProject(admin.ProjectId, null, TestContext.CancellationToken);
+        Assert.AreEqual(admin.Id, first.Monitorings.Single().Id, "The first project keeps only its own environment.");
+        Assert.AreNotEqual(todoProjectId, first.BitProjectId);
+    }
+
+    /// <summary>
     /// The regression of the data model review of 2026-11-26: someone who left the team kept getting its alerts. Leaving takes
     /// every route that reaches them; a route left behind from before reaches no one.
     /// </summary>
