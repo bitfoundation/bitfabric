@@ -124,4 +124,169 @@
   <data name="DefaultFromName" xml:space="preserve">
     <value>bit Fabric</value>
   </data>
+  <data name="EmailGreeting" xml:space="preserve">
+    <value>{0}，您好：</value>
+  </data>
+  <data name="EmailGreetingNoName" xml:space="preserve">
+    <value>您好：</value>
+  </data>
+  <data name="EmailFooterCompany" xml:space="preserve">
+    <value>BitPlatform，荷兰吕伐登</value>
+  </data>
+  <data name="EmailButtonFallbackLead" xml:space="preserve">
+    <value>按钮无法使用？</value>
+  </data>
+  <data name="EmailButtonFallbackLink" xml:space="preserve">
+    <value>打开此链接</value>
+  </data>
+  <data name="EmailCodeValidOneMinute" xml:space="preserve">
+    <value>验证码在 1 分钟内有效。</value>
+  </data>
+  <data name="EmailCodeValidMinutes" xml:space="preserve">
+    <value>验证码在 {0} 分钟内有效。</value>
+  </data>
+  <data name="EmailCodeValidHours" xml:space="preserve">
+    <value>验证码在 {0} 小时内有效。</value>
+  </data>
+  <data name="SignInButton" xml:space="preserve">
+    <value>登录</value>
+  </data>
+  <data name="ConfirmEmailSubject" xml:space="preserve">
+    <value>{0} 是您的 bit Fabric 确认码</value>
+  </data>
+  <data name="ConfirmEmailHeading" xml:space="preserve">
+    <value>确认您的电子邮件地址</value>
+  </data>
+  <data name="ConfirmEmailPreheader" xml:space="preserve">
+    <value>在 bit Fabric 中输入验证码，或一键确认。</value>
+  </data>
+  <data name="ConfirmEmailCodeIntro" xml:space="preserve">
+    <value>在 bit Fabric 中输入此验证码以确认 {0}：</value>
+  </data>
+  <data name="ConfirmEmailButtonIntro" xml:space="preserve">
+    <value>或一键确认：</value>
+  </data>
+  <data name="ConfirmEmailButton" xml:space="preserve">
+    <value>确认电子邮件地址</value>
+  </data>
+  <data name="ConfirmEmailWhy" xml:space="preserve">
+    <value>您收到此邮件，是因为 {0} 刚刚被添加到一个 bit Fabric 账户。如果这不是您本人操作，可以忽略此邮件。</value>
+  </data>
+  <data name="ResetPasswordCodeSubject" xml:space="preserve">
+    <value>{0} 是您的 bit Fabric 密码重置验证码</value>
+  </data>
+  <data name="ResetPasswordHeading" xml:space="preserve">
+    <value>重置您的密码</value>
+  </data>
+  <data name="ResetPasswordPreheader" xml:space="preserve">
+    <value>在重置页面输入验证码，或一键重置。</value>
+  </data>
+  <data name="ResetPasswordCodeIntro" xml:space="preserve">
+    <value>我们收到了重置您密码的请求。请在重置页面输入此验证码：</value>
+  </data>
+  <data name="ResetPasswordButtonIntro" xml:space="preserve">
+    <value>或一键重置：</value>
+  </data>
+  <data name="ResetPasswordButton" xml:space="preserve">
+    <value>重置密码</value>
+  </data>
+  <data name="ResetPasswordWhy" xml:space="preserve">
+    <value>如果您没有提出此请求，可以忽略此邮件。您的密码将保持不变。</value>
+  </data>
+  <data name="OtpCodeSubject" xml:space="preserve">
+    <value>{0} 是您的 bit Fabric 登录验证码</value>
+  </data>
+  <data name="OtpHeading" xml:space="preserve">
+    <value>您的登录验证码</value>
+  </data>
+  <data name="OtpPreheader" xml:space="preserve">
+    <value>在登录页面输入验证码，或一键登录。</value>
+  </data>
+  <data name="OtpCodeIntro" xml:space="preserve">
+    <value>请在登录页面输入此验证码：</value>
+  </data>
+  <data name="OtpButtonIntro" xml:space="preserve">
+    <value>或一键登录：</value>
+  </data>
+  <data name="OtpWhy" xml:space="preserve">
+    <value>有人请求使用此电子邮件地址登录 bit Fabric。如果这不是您本人，可以忽略此邮件。</value>
+  </data>
+  <data name="TwoFactorCodeSubject" xml:space="preserve">
+    <value>{0} 是您的 bit Fabric 双重验证码</value>
+  </data>
+  <data name="TwoFactorHeading" xml:space="preserve">
+    <value>完成登录</value>
+  </data>
+  <data name="TwoFactorPreheader" xml:space="preserve">
+    <value>输入此验证码以完成登录。</value>
+  </data>
+  <data name="TwoFactorCodeIntro" xml:space="preserve">
+    <value>输入此验证码以完成登录：</value>
+  </data>
+  <data name="TwoFactorWhy" xml:space="preserve">
+    <value>如果您现在没有在登录，可能有人掌握了您的登录信息。请在账户设置中更改密码。</value>
+  </data>
+  <data name="ElevatedAccessCodeSubject" xml:space="preserve">
+    <value>{0} 是您的 bit Fabric 验证码</value>
+  </data>
+  <data name="ElevatedAccessHeading" xml:space="preserve">
+    <value>确认是您本人</value>
+  </data>
+  <data name="ElevatedAccessPreheader" xml:space="preserve">
+    <value>输入此验证码，继续对您的账户进行重要更改。</value>
+  </data>
+  <data name="ElevatedAccessCodeIntro" xml:space="preserve">
+    <value>为了保护您的账户安全，bit Fabric 会在进行重要更改前要求输入此验证码。请在 bit Fabric 中输入：</value>
+  </data>
+  <data name="ElevatedAccessWhy" xml:space="preserve">
+    <value>如果您没有请求此验证码，可以忽略此邮件。</value>
+  </data>
+  <data name="AccountExistsSubject" xml:space="preserve">
+    <value>您已经有一个 bit Fabric 账户</value>
+  </data>
+  <data name="AccountExistsHeading" xml:space="preserve">
+    <value>您已经有账户了</value>
+  </data>
+  <data name="AccountExistsPreheader" xml:space="preserve">
+    <value>有人尝试使用此电子邮件地址注册。请直接登录。</value>
+  </data>
+  <data name="AccountExistsBody" xml:space="preserve">
+    <value>有人刚刚尝试使用此电子邮件地址注册，而该地址已经有一个 bit Fabric 账户。如果是您本人，请直接登录：</value>
+  </data>
+  <data name="AccountExistsForgotLead" xml:space="preserve">
+    <value>忘记密码？</value>
+  </data>
+  <data name="AccountExistsForgotLink" xml:space="preserve">
+    <value>重置密码</value>
+  </data>
+  <data name="AccountExistsWhy" xml:space="preserve">
+    <value>如果这不是您本人，可以忽略此邮件。您的账户没有任何变化。</value>
+  </data>
+  <data name="TeamInvitationSubject" xml:space="preserve">
+    <value>{0} 邀请您加入 bit Fabric 上的 {1} 团队</value>
+  </data>
+  <data name="TeamInvitationHeading" xml:space="preserve">
+    <value>加入 bit Fabric 上的 {0}</value>
+  </data>
+  <data name="TeamInvitationPreheader" xml:space="preserve">
+    <value>打开邀请并登录即可加入。</value>
+  </data>
+  <data name="TeamInvitationBody" xml:space="preserve">
+    <value>{0} 邀请您加入 {1} 团队。打开邀请并登录即可加入。</value>
+  </data>
+  <data name="TeamInvitationButton" xml:space="preserve">
+    <value>加入团队</value>
+  </data>
+  <data name="TeamInvitationWhy" xml:space="preserve">
+    <value>您收到此邮件，是因为 {0} 输入了您的电子邮件地址。如果您不认识对方，可以忽略此邮件。</value>
+  </data>
+  <data name="ScansEmailHeading" xml:space="preserve">
+    <value>本周扫描结果</value>
+  </data>
+  <data name="AlertEmailButton" xml:space="preserve">
+    <value>在 bit Fabric 中打开</value>
+  </data>
+  <data name="AlertEmailWhy" xml:space="preserve">
+    <value>您收到此邮件，是因为 {0} 的提醒设置为通过电子邮件通知您。如需更改，请打开其“提醒”选项卡。</value>
+  </data>
 </root>

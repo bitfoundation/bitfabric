@@ -233,8 +233,8 @@ public partial class HomePageSeoTests
         {
             ("en-US", "your prompts, your users and their data live with them, and your app runs on their servers", "your prompts, your code and your users"),
             ("fa-IR", "promptها، کاربران و داده‌هایشان پیش آن‌ها می‌مانند، و اپ شما روی سرورهای آن‌ها اجرا می‌شود", "promptها، کد و کاربرانتان"),
-            // No translation of the corrected sentence yet: the English one, never the old Dutch one
-            ("nl-NL", "your prompts, your users and their data live with them, and your app runs on their servers", "je prompts, je code en je gebruikers")
+            // The corrected sentence's translation, never the old Dutch one
+            ("nl-NL", "je prompts, je gebruikers en hun gegevens zitten bij hen, en je app draait op hun servers", "je prompts, je code en je gebruikers")
         })
         {
             var band = WebUtility.HtmlDecode(Regex.Match(await GetPage(server, Googlebot, $"/{culture}/"), "<section[^>]*id=\"ah-compare\".*?</section>", RegexOptions.Singleline).Value);

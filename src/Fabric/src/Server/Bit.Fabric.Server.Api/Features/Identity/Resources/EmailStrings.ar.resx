@@ -124,4 +124,169 @@
   <data name="DefaultFromName" xml:space="preserve">
     <value>bit Fabric</value>
   </data>
+  <data name="EmailGreeting" xml:space="preserve">
+    <value>مرحبًا {0}،</value>
+  </data>
+  <data name="EmailGreetingNoName" xml:space="preserve">
+    <value>مرحبًا،</value>
+  </data>
+  <data name="EmailFooterCompany" xml:space="preserve">
+    <value>BitPlatform، ليوواردن، هولندا</value>
+  </data>
+  <data name="EmailButtonFallbackLead" xml:space="preserve">
+    <value>الزر لا يعمل؟</value>
+  </data>
+  <data name="EmailButtonFallbackLink" xml:space="preserve">
+    <value>افتح هذا الرابط</value>
+  </data>
+  <data name="EmailCodeValidOneMinute" xml:space="preserve">
+    <value>يعمل الرمز لمدة دقيقة واحدة.</value>
+  </data>
+  <data name="EmailCodeValidMinutes" xml:space="preserve">
+    <value>يعمل الرمز لمدة {0} دقيقة.</value>
+  </data>
+  <data name="EmailCodeValidHours" xml:space="preserve">
+    <value>يعمل الرمز لمدة {0} ساعة.</value>
+  </data>
+  <data name="SignInButton" xml:space="preserve">
+    <value>تسجيل الدخول</value>
+  </data>
+  <data name="ConfirmEmailSubject" xml:space="preserve">
+    <value>{0} هو رمز التأكيد الخاص بك في bit Fabric</value>
+  </data>
+  <data name="ConfirmEmailHeading" xml:space="preserve">
+    <value>أكّد عنوان بريدك الإلكتروني</value>
+  </data>
+  <data name="ConfirmEmailPreheader" xml:space="preserve">
+    <value>أدخل الرمز في bit Fabric، أو أكّد بنقرة واحدة.</value>
+  </data>
+  <data name="ConfirmEmailCodeIntro" xml:space="preserve">
+    <value>أدخل هذا الرمز في bit Fabric لتأكيد {0}:</value>
+  </data>
+  <data name="ConfirmEmailButtonIntro" xml:space="preserve">
+    <value>أو أكّده بنقرة واحدة:</value>
+  </data>
+  <data name="ConfirmEmailButton" xml:space="preserve">
+    <value>تأكيد عنوان البريد الإلكتروني</value>
+  </data>
+  <data name="ConfirmEmailWhy" xml:space="preserve">
+    <value>وصلتك هذه الرسالة لأن {0} أُضيف للتو إلى حساب في bit Fabric. إذا لم تكن أنت، يمكنك تجاهلها.</value>
+  </data>
+  <data name="ResetPasswordCodeSubject" xml:space="preserve">
+    <value>{0} هو رمز إعادة تعيين كلمة المرور الخاص بك في bit Fabric</value>
+  </data>
+  <data name="ResetPasswordHeading" xml:space="preserve">
+    <value>أعد تعيين كلمة المرور</value>
+  </data>
+  <data name="ResetPasswordPreheader" xml:space="preserve">
+    <value>أدخل الرمز في صفحة إعادة التعيين، أو أعد تعيينها بنقرة واحدة.</value>
+  </data>
+  <data name="ResetPasswordCodeIntro" xml:space="preserve">
+    <value>تلقينا طلبًا لإعادة تعيين كلمة المرور الخاصة بك. أدخل هذا الرمز في صفحة إعادة التعيين:</value>
+  </data>
+  <data name="ResetPasswordButtonIntro" xml:space="preserve">
+    <value>أو أعد تعيينها بنقرة واحدة:</value>
+  </data>
+  <data name="ResetPasswordButton" xml:space="preserve">
+    <value>إعادة تعيين كلمة المرور</value>
+  </data>
+  <data name="ResetPasswordWhy" xml:space="preserve">
+    <value>إذا لم تطلب ذلك، يمكنك تجاهل هذه الرسالة. تبقى كلمة المرور الخاصة بك كما هي.</value>
+  </data>
+  <data name="OtpCodeSubject" xml:space="preserve">
+    <value>{0} هو رمز تسجيل الدخول الخاص بك في bit Fabric</value>
+  </data>
+  <data name="OtpHeading" xml:space="preserve">
+    <value>رمز تسجيل الدخول الخاص بك</value>
+  </data>
+  <data name="OtpPreheader" xml:space="preserve">
+    <value>أدخل الرمز في صفحة تسجيل الدخول، أو سجّل الدخول بنقرة واحدة.</value>
+  </data>
+  <data name="OtpCodeIntro" xml:space="preserve">
+    <value>أدخل هذا الرمز في صفحة تسجيل الدخول:</value>
+  </data>
+  <data name="OtpButtonIntro" xml:space="preserve">
+    <value>أو سجّل الدخول بنقرة واحدة:</value>
+  </data>
+  <data name="OtpWhy" xml:space="preserve">
+    <value>طلب شخص ما تسجيل الدخول إلى bit Fabric بعنوان البريد الإلكتروني هذا. إذا لم تكن أنت، يمكنك تجاهل هذه الرسالة.</value>
+  </data>
+  <data name="TwoFactorCodeSubject" xml:space="preserve">
+    <value>{0} هو رمز التحقق بخطوتين الخاص بك في bit Fabric</value>
+  </data>
+  <data name="TwoFactorHeading" xml:space="preserve">
+    <value>أكمل تسجيل الدخول</value>
+  </data>
+  <data name="TwoFactorPreheader" xml:space="preserve">
+    <value>أدخل هذا الرمز لإكمال تسجيل الدخول.</value>
+  </data>
+  <data name="TwoFactorCodeIntro" xml:space="preserve">
+    <value>أدخل هذا الرمز لإكمال تسجيل الدخول:</value>
+  </data>
+  <data name="TwoFactorWhy" xml:space="preserve">
+    <value>إذا لم تكن تسجّل الدخول الآن، فقد يكون لدى شخص ما بيانات تسجيل دخولك. غيّر كلمة المرور في إعدادات حسابك.</value>
+  </data>
+  <data name="ElevatedAccessCodeSubject" xml:space="preserve">
+    <value>{0} هو رمز التحقق الخاص بك في bit Fabric</value>
+  </data>
+  <data name="ElevatedAccessHeading" xml:space="preserve">
+    <value>أكّد أنه أنت</value>
+  </data>
+  <data name="ElevatedAccessPreheader" xml:space="preserve">
+    <value>أدخل هذا الرمز للمتابعة في إجراء تغيير مهم على حسابك.</value>
+  </data>
+  <data name="ElevatedAccessCodeIntro" xml:space="preserve">
+    <value>للحفاظ على أمان حسابك، يطلب bit Fabric هذا الرمز قبل أي تغيير مهم. أدخله في bit Fabric:</value>
+  </data>
+  <data name="ElevatedAccessWhy" xml:space="preserve">
+    <value>إذا لم تطلب هذا الرمز، يمكنك تجاهل هذه الرسالة.</value>
+  </data>
+  <data name="AccountExistsSubject" xml:space="preserve">
+    <value>لديك بالفعل حساب في bit Fabric</value>
+  </data>
+  <data name="AccountExistsHeading" xml:space="preserve">
+    <value>لديك حساب بالفعل</value>
+  </data>
+  <data name="AccountExistsPreheader" xml:space="preserve">
+    <value>حاول شخص ما التسجيل بعنوان البريد الإلكتروني هذا. سجّل الدخول بدلًا من ذلك.</value>
+  </data>
+  <data name="AccountExistsBody" xml:space="preserve">
+    <value>حاول شخص ما للتو التسجيل بعنوان البريد الإلكتروني هذا، الذي لديه بالفعل حساب في bit Fabric. إذا كنت أنت، فسجّل الدخول بدلًا من ذلك:</value>
+  </data>
+  <data name="AccountExistsForgotLead" xml:space="preserve">
+    <value>نسيت كلمة المرور؟</value>
+  </data>
+  <data name="AccountExistsForgotLink" xml:space="preserve">
+    <value>أعد تعيينها</value>
+  </data>
+  <data name="AccountExistsWhy" xml:space="preserve">
+    <value>إذا لم تكن أنت، يمكنك تجاهل هذه الرسالة. لم يتغير شيء في حسابك.</value>
+  </data>
+  <data name="TeamInvitationSubject" xml:space="preserve">
+    <value>دعاك {0} إلى فريق {1} على bit Fabric</value>
+  </data>
+  <data name="TeamInvitationHeading" xml:space="preserve">
+    <value>انضم إلى {0} على bit Fabric</value>
+  </data>
+  <data name="TeamInvitationPreheader" xml:space="preserve">
+    <value>افتح الدعوة وسجّل الدخول للانضمام.</value>
+  </data>
+  <data name="TeamInvitationBody" xml:space="preserve">
+    <value>دعاك {0} للانضمام إلى فريق {1}. افتح الدعوة وسجّل الدخول للانضمام.</value>
+  </data>
+  <data name="TeamInvitationButton" xml:space="preserve">
+    <value>انضم إلى الفريق</value>
+  </data>
+  <data name="TeamInvitationWhy" xml:space="preserve">
+    <value>وصلتك هذه الرسالة لأن {0} أدخل عنوان بريدك الإلكتروني. إذا كنت لا تعرفه، يمكنك تجاهل هذه الرسالة.</value>
+  </data>
+  <data name="ScansEmailHeading" xml:space="preserve">
+    <value>فحوصات هذا الأسبوع</value>
+  </data>
+  <data name="AlertEmailButton" xml:space="preserve">
+    <value>افتح في bit Fabric</value>
+  </data>
+  <data name="AlertEmailWhy" xml:space="preserve">
+    <value>تصلك هذه الرسالة لأن تنبيهات {0} مضبوطة لمراسلتك بالبريد الإلكتروني. لتغيير ذلك، افتح علامة تبويب التنبيهات الخاصة به.</value>
+  </data>
 </root>
