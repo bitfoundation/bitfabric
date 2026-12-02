@@ -311,10 +311,11 @@ public static partial class ShareCommand
         var waiting = System.Diagnostics.Stopwatch.StartNew();
         TimeSpan AtMost(TimeSpan span) => ResolveWait - waiting.Elapsed is var left && left < span ? left : span;
 
-        while (true)
+        // The pause can end past the deadline, so each attempt checks it again
+        while (AtMost(TimeSpan.FromSeconds(5)) is { Ticks: > 0 } limit)
         {
             using var attempt = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-            attempt.CancelAfter(AtMost(TimeSpan.FromSeconds(5)));
+            attempt.CancelAfter(limit);
 
             try
             {
@@ -330,6 +331,8 @@ public static partial class ShareCommand
 
             await Task.Delay(pause, cancellationToken);
         }
+
+        return false;
     }
 
     private static async Task StoppedAsync(Task<ProcessResult> running)
