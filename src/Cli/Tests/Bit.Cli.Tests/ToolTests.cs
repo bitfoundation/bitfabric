@@ -1536,7 +1536,7 @@ public class ToolTests
             await new ToolInstaller(linux.Services, steps).InstallAsync([aspire], new ToolContext(linux.Environment, linux.Runner, needs, PackageManagers.Detect(linux.Environment, linux.Runner)), CancellationToken.None);
 
             var left = steps.Reports.Single(r => r.Id == "aspire-telemetry").Result;
-            Assert.AreEqual(StepStatus.Skipped, left.Status, "bit doesn't edit a shell's profile.");
+            Assert.AreEqual(StepStatus.Skipped, left.Status, "There's no shell profile to add it to.");
             StringAssert.Contains(left.Detail, optOut);
         }
         finally
@@ -1618,6 +1618,57 @@ public class ToolTests
         Assert.AreEqual(22, new DownloadProgress(12 * 1024 * 1024, 55_470_800).Percent);
         Assert.AreEqual("7 MB", new DownloadProgress(7 * 1024 * 1024, null).ToString());
         Assert.IsNull(new DownloadProgress(7 * 1024 * 1024, null).Percent);
+    }
+
+    [TestMethod]
+    public async Task TheAspireCliBitInstalls_Should_HaveItsTelemetryTurnedOffInTheShellProfileItsInstallerEdited()
+    {
+        const string optOut = "ASPIRE_CLI_TELEMETRY_OPTOUT";
+
+        try
+        {
+            foreach (var (shell, profile, line) in new[]
+            {
+                ("/bin/zsh", ".zshrc", $"export {optOut}=true"),
+                ("/usr/bin/fish", Path.Combine(".config", "fish", "config.fish"), $"set -gx {optOut} true"),
+                ("/bin/bash", ".bashrc", $"export {optOut}=true")
+            })
+            {
+                using var host = new TestHost(HostOs.MacOS, variables: new Dictionary<string, string> { ["SHELL"] = shell });
+                AllInstalled(host.Runner);
+                host.Runner.NotFound("aspire");
+                var needs = new ToolNeeds { Aspire = true, AspireVersion = new Version(13, 6, 5) };
+                var path = Path.Combine(host.Home, profile);
+
+                // What install.sh does: it adds its PATH line to the shell's first profile that exists, and creates one when there's none
+                host.Runner.On("sh", "-c", _ =>
+                {
+                    Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+                    File.AppendAllText(path, "\n# Added by get-aspire-cli.sh\nexport PATH=\"$HOME/.aspire/bin:$PATH\"\n");
+                    host.Runner.On("aspire", "--version", 0, "13.6.5+b33d222");
+                    return new ProcessResult { ExitCode = 0 };
+                });
+
+                for (var run = 0; run < 2; run++)
+                {
+                    host.Environment.SetVariable(optOut, "");
+                    host.Runner.NotFound("aspire");
+                    var aspire = (await CheckAsync(host, needs)).Single(c => c.Tool.Id == "aspire");
+                    var steps = new StepRunner(host.Services);
+                    await new ToolInstaller(host.Services, steps).InstallAsync([aspire], new ToolContext(host.Environment, host.Runner, needs, PackageManagers.Detect(host.Environment, host.Runner)), CancellationToken.None);
+
+                    Assert.AreEqual(StepStatus.Succeeded, steps.Reports.Single(r => r.Id == "aspire-telemetry").Result.Status, shell);
+                    Assert.AreEqual("true", host.Environment.GetVariable(optOut), "The aspire commands the rest of the run starts are covered too.");
+                }
+
+                Assert.AreEqual(1, File.ReadAllLines(path).Count(l => l == line), $"{shell}: the line is added once, however often bit installs it.");
+                Assert.IsTrue(File.ReadAllText(path).Contains("# Added by get-aspire-cli.sh", StringComparison.Ordinal), "The installer's own lines stay.");
+            }
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable(optOut, null);
+        }
     }
 
     [TestMethod]

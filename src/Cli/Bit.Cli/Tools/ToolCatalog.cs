@@ -1014,19 +1014,54 @@ public static partial class ToolCatalog
 
         /// <summary>
         /// Its only switch is an environment variable (https://aspire.dev/reference/cli/microsoft-collected-cli-telemetry/), which Windows
-        /// keeps for the user. On macOS and Linux it belongs in a shell's profile, which bit doesn't edit.
+        /// keeps for the user. On macOS and Linux it goes in the shell profile Aspire's installer has just added its PATH line to.
         /// </summary>
         public override async Task<string?> TurnOffTelemetryAsync(ToolContext context, CancellationToken cancellationToken)
         {
             if (context.Environment.IsVariableTrue(TelemetryOptOut))
                 return null;
 
-            if (context.Environment.IsWindows is false)
-                return $"add {TelemetryOptOut}=true to your shell's profile to turn it off";
+            if (context.Environment.IsWindows)
+            {
+                await TurnOffWithAsync(context, "setx", [TelemetryOptOut, "true"], cancellationToken);
+            }
+            else
+            {
+                if (ShellProfile(context.Environment) is not { } profile)
+                    return $"no shell profile was found to add {TelemetryOptOut}=true to";
 
-            await TurnOffWithAsync(context, "setx", [TelemetryOptOut, "true"], cancellationToken);
+                var line = profile.EndsWith(".fish", StringComparison.Ordinal) ? $"set -gx {TelemetryOptOut} true" : $"export {TelemetryOptOut}=true";
+                var text = await File.ReadAllTextAsync(profile, cancellationToken);
+
+                if (text.Split('\n').Any(l => l.Trim() == line) is false)
+                {
+                    var separator = text.Length == 0 || text.EndsWith('\n') ? "" : "\n";
+                    await File.AppendAllTextAsync(profile, $"{separator}\n# Added by bit: turns off the Aspire CLI's telemetry\n{line}\n", cancellationToken);
+                }
+            }
+
             context.Environment.SetVariable(TelemetryOptOut, "true");
             return null;
+        }
+
+        /// <summary>
+        /// The profile Aspire's install.sh adds its PATH line to: the first of its shell's profiles that exists, which the installer creates
+        /// when there's none. A system-wide one, like /etc/profile, isn't the user's to edit.
+        /// </summary>
+        internal static string? ShellProfile(CliEnvironment environment)
+        {
+            var home = environment.HomeDirectory;
+            var config = environment.GetVariable("XDG_CONFIG_HOME") is { Length: > 0 } xdg ? xdg : Path.Combine(home, ".config");
+
+            string[] profiles = Path.GetFileName(environment.GetVariable("SHELL") ?? "bash") switch
+            {
+                "zsh" => [Path.Combine(home, ".zshrc"), Path.Combine(home, ".zshenv"), Path.Combine(config, "zsh", ".zshrc"), Path.Combine(config, "zsh", ".zshenv")],
+                "fish" => [Path.Combine(home, ".config", "fish", "config.fish")],
+                "sh" or "dash" or "ash" => [Path.Combine(home, ".profile")],
+                _ => [Path.Combine(home, ".bashrc"), Path.Combine(home, ".bash_profile"), Path.Combine(home, ".profile"), Path.Combine(config, "bash", ".bashrc"), Path.Combine(config, "bash", ".bash_profile")]
+            };
+
+            return profiles.FirstOrDefault(File.Exists);
         }
     }
 
