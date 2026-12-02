@@ -382,6 +382,7 @@ public class ReshapedProjectTests
         using var host = new TestHost();
         var directory = Shop(host);
         var backend = Write(Path.Combine(directory, "src", "Backend", "Shop.Backend.csproj"), "<Project Sdk=\"Microsoft.NET.Sdk.Web\" />");
+        Write(Path.Combine(directory, "src", "Backend", "obj", "project.assets.json"), "{}");
 
         Assert.AreEqual(CliApp.ExitUsage, await RunInAsync(host, directory, "migration", "add", "AddProductRating"), host.Output);
         StringAssert.Contains(host.FlatOutput, "Shop has no src/Server/Shop.Server.Api folder and none of its .cs files declares the AppDbContext class");
