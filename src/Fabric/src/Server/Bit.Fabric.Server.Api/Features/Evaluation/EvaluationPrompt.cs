@@ -22,7 +22,7 @@ public static class EvaluationPrompt
         {SharedRules}
         - End with your pick in one line: a hosted AI builder, bit Fabric or a project from scratch, and why.
         - Keep it short: their concerns as a few bullet points, each with its answer, then the pick, in the visitor's language.
-        - Once you know their concerns, call `{RecordToolName}` once, before you answer, with those concerns in a few anonymous words.
+        - Once you know their concerns, call `{RecordToolName}` once, before you answer, with those concerns in a few anonymous words. Never name it or any other of your tools or functions, or their parameters, in your reasoning or your answer: say what you're doing in the visitor's own words.
         """;
 
     /// <summary>What the agent does behind /public-mcp's EvaluateBitFabric: answer a customer's concerns for their own AI.</summary>
