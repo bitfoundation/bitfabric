@@ -1,0 +1,91 @@
+@import 'extension-row';
+@import 'extension-group';
+
+@include extension-row;
+@include extension-group;
+@include search-field;
+
+.list {
+    gap: 0.375rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+// On the sidebar, a board sits under its group like a tree's item, its icon under the group's title.
+::deep .link {
+    align-items: flex-start;
+    padding-block: 0.3125rem;
+    padding-inline: 2rem 0.5rem;
+}
+
+::deep .link-icon {
+    margin-top: 0.125rem;
+}
+
+// A board's title and what it shows wrap rather than end in an ellipsis at the side bar's width.
+.link-label,
+.link-purpose {
+    white-space: normal;
+}
+
+// Its version, what changed in it, when, and on which Workbench: one muted line that wraps, set apart by space alone.
+.meta {
+    gap: 0 0.625rem;
+    display: flex;
+    flex-wrap: wrap;
+    line-height: 1.4;
+    font-size: $x-fs-meta;
+    color: $x-muted;
+}
+
+.version {
+    color: $bit-color-foreground-primary;
+    font-weight: $bit-typography-fw-semibold;
+}
+
+.where {
+    font-family: $bit-typography-font-family-mono;
+}
+
+.quiet {
+    margin: 0;
+    font-size: $x-fs-body;
+    color: $x-muted;
+}
+
+// On the bit tab, a group's boards are cards on a quiet surface, side by side, on the section's own edge.
+.wide ::deep .group {
+    margin-inline: 0;
+    --bit-Accordion-header-padding: 0.25rem 0;
+}
+
+.wide .links {
+    gap: 0.75rem;
+    display: grid;
+    padding-top: 0.375rem;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+}
+
+.wide ::deep .link {
+    gap: 0.625rem;
+    height: 100%;
+    padding: 0.75rem 0.875rem;
+    padding-inline: 0.875rem;
+    border-radius: $bit-shape-radius-md;
+    background-color: $bit-color-background-secondary;
+
+    &:hover,
+    &:focus-visible {
+        background-color: color-mix(in srgb, #{$bit-color-foreground-primary} 5%, #{$bit-color-background-secondary});
+    }
+}
+
+.wide .link-text {
+    gap: 0.125rem;
+}

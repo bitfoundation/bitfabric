@@ -94,7 +94,11 @@ public partial class HomePageSeoTests
         {
             Assert.IsTrue(Contains(html, answer), $"The answer \"{answer}\" is in the page, though its question is closed.");
         }
-        Assert.IsTrue(Contains(html, string.Format(AppStrings.AppHomeUpgradesAreYours, AppHomeNumbers.ImprovementsAMonth)), "The upgrades line names the improvements a month.");
+        // The upgrades line, around its figure, which links where it is counted (HomePageSeoTests.Numbers.cs)
+        foreach (var words in AppStrings.AppHomeUpgradesAreYours.Split("{0}"))
+        {
+            Assert.IsTrue(Contains(html, words), $"The upgrades line says \"{words}\".");
+        }
 
         Assert.DoesNotContain("bit-blow.css", html, "The home page has no picture, so it brings none of their styles.");
         Assert.Contains($"href=\"/en-US{PageUrls.Features}\"", html, "The home page leads to everything a project starts with.");

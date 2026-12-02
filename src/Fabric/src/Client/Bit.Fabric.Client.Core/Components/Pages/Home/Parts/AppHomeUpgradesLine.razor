@@ -1,0 +1,14 @@
+@inherits AppComponentBase
+@* The upgrades line under the home page's and /trust's band on what happens if bit Fabric stops, its figure linked where it is counted *@
+
+<BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">
+    @foreach (var (part, index) in Parts.Select((part, index) => (part, index)))
+    {
+        if (index > 0)
+        {
+            @* Isolated left to right, or a right-to-left page shows 500+ as +500 *@
+            <BitLink Href="@AppHomeNumbers.ImprovementsUrl" Target="_blank"><bdi dir="ltr">@AppHomeNumbers.ImprovementsAMonth</bdi></BitLink>
+        }
+        @part
+    }
+</BitText>

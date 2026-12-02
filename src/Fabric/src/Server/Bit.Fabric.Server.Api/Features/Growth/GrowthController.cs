@@ -12,4 +12,8 @@ public partial class GrowthController : AppControllerBase, IGrowthController
 
     [HttpGet]
     public Task<GrowthDataDto> GetData(string? timeZone, CancellationToken cancellationToken) => growthService.GetData(timeZone, cancellationToken);
+
+    [HttpGet("{period}")]
+    public Task<GrowthProjectsDto> GetProjects(GrowthPeriod period, string? timeZone, int? skip, CancellationToken cancellationToken)
+        => growthService.GetProjects(period, timeZone, Math.Max(skip ?? 0, 0), GrowthProjectsDto.PageSize, cancellationToken);
 }

@@ -67,10 +67,10 @@ public static class AiChatProtocol
         public const string GetBitLibraryTools = nameof(GetBitLibraryTools);
         public const string CallBitLibraryTool = nameof(CallBitLibraryTool);
         public const string ReadSitePage = nameof(ReadSitePage);
-        public const string RecordEvaluationOutcome = nameof(RecordEvaluationOutcome);
+        public const string RecordEvaluationConcerns = nameof(RecordEvaluationConcerns);
 
         /// <summary>The calls the user doesn't see: the ones that only feed the model, and the suggestions, which show under the answer.</summary>
-        public static readonly IReadOnlySet<string> Hidden = new HashSet<string>([GetCurrentDateTime, GetAppPages, ShowFollowUpSuggestions, GetBitLibraryTools, RecordEvaluationOutcome]);
+        public static readonly IReadOnlySet<string> Hidden = new HashSet<string>([GetCurrentDateTime, GetAppPages, ShowFollowUpSuggestions, GetBitLibraryTools, RecordEvaluationConcerns]);
 
         /// <summary>The calls drawn as a card of their own: a form, an approval, products.</summary>
         public static readonly IReadOnlySet<string> Cards = new HashSet<string>([

@@ -5,9 +5,9 @@ using Bit.Fabric.Server.Api.Features.Tenants;
 namespace Bit.Fabric.Server.Api.Features.Projects.Models;
 
 /// <summary>
-/// A team's project (bitfabric-internal/specs/monitoring.md, Projects, environments and their people): its name, the id in
-/// its <c>bit.json</c> once a license or its app names it, its people, the licenses the team holds for it, and one
-/// monitoring per environment of its app. Every member of the team sees it; its members are who works on it.
+/// A team's project (bitfabric-internal/specs/monitoring.md, Projects and environments): its name, the id in its
+/// <c>bit.json</c> once a license or its app names it, the licenses the team holds for it, and one monitoring per
+/// environment of its app. Every member of the team sees it; the team is who works on it.
 /// </summary>
 public partial class Project : ITenantAware
 {
@@ -26,15 +26,9 @@ public partial class Project : ITenantAware
     /// </summary>
     public Guid? BitProjectId { get; set; }
 
-    /// <summary>The full sha of the first commit its newest license names.</summary>
-    [MaxLength(64)]
-    public string? FirstCommit { get; set; }
-
     public DateTimeOffset CreatedOn { get; set; }
 
     public List<ProjectMonitoring> Monitorings { get; set; } = [];
-
-    public List<ProjectMember> Members { get; set; } = [];
 
     public List<IssuedLicense> Licenses { get; set; } = [];
 

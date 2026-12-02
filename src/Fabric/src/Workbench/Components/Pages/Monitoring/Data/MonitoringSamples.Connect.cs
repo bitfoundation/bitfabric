@@ -73,7 +73,10 @@ public static partial class MonitoringSamples
                 ServerAddress = sample.ServerHost is null ? address : $"https://{sample.ServerHost}",
                 HasStaticFrontEnd = sample.HasStaticFrontEnd,
                 TemplateVersion = sample.TemplateVersion,
-                AppTitle = sample.AppTitle
+                AppTitle = sample.AppTitle,
+                // As the app's server says it in its metadata (bit_environment); the sample world names it by the host's first label.
+                Environment = host.StartsWith("test.", StringComparison.OrdinalIgnoreCase) ? "Test"
+                    : host.StartsWith("staging.", StringComparison.OrdinalIgnoreCase) ? "Staging" : "Production"
             }
             : new() { Outcome = sample.Outcome, Address = address };
     }

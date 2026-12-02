@@ -80,6 +80,12 @@ public static class ProjectRun
         }
 
         cli.Console.Out.MarkupLine($"  [grey]{(running.Count > 1 ? "They keep" : "It keeps")} running while this terminal is open. Close it, or press Ctrl+C, to stop {Names(running)}.[/]");
+
+        if ((project?.AppUrl ?? workbench?.AppUrl ?? landingPage?.AppUrl) is { } shareable)
+        {
+            cli.Console.Out.MarkupLine($"  [grey]For a link that opens on another device, like your phone, run bit share {Markup.Escape(shareable)} in another terminal.[/]");
+        }
+
         cli.Console.Out.WriteLine();
         cli.Console.Title.Settle(urls.Count > 0 ? $"Running {project?.AppUrl ?? urls[0].Url}" : "Running");
 

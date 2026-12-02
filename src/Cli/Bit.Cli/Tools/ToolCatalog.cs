@@ -117,6 +117,15 @@ public static partial class ToolCatalog
             : null;
     }
 
+    /// <summary>The command-line tool of the container runtime that answers: docker, or Podman's own; null when neither does.</summary>
+    public static async Task<string?> ContainerCliAsync(IProcessRunner runner, CliEnvironment environment, CancellationToken cancellationToken) =>
+        await ContainerRuntimeAsync(runner, environment, cancellationToken) switch
+        {
+            "docker" => "docker",
+            "podman" => DockerTool.FindPodman(runner, environment),
+            _ => null
+        };
+
     internal const int DockerEngineDidntAnswer = 2;
 
     private const int DockerEngineWaitSeconds = 180;

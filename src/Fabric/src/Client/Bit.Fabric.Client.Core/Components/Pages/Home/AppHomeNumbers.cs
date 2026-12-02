@@ -9,6 +9,12 @@ public static class AppHomeNumbers
     /// </summary>
     public const string GitHubUrl = "https://github.com/bitfoundation/bitplatform";
 
+    /// <summary>
+    /// Where the improvements a month are counted: bit platform's monthly Pulse on GitHub, its merged pull requests, closed issues
+    /// and commits of the last month. The figure links to it wherever a visitor can click it, and the pages' text copies keep its address.
+    /// </summary>
+    public const string ImprovementsUrl = "https://github.com/bitfoundation/bitplatform/pulse?period=monthly";
+
     /// <summary>The bit platform team's admin panel demo on the web, built on the same template.</summary>
     public const string AdminPanelDemoUrl = "https://adminpanel.bitfabric.co/";
 
@@ -19,20 +25,23 @@ public static class AppHomeNumbers
     public static string DemoStatusPageUrl => $"https://bitfabric.co/{CultureInfo.CurrentUICulture.Name}/status/bit-adminpanel";
 
     // Written in the page and updated by hand, here only: the texts that name them take them as arguments: 1,382 stars and
-    // 127 contributors on 2026-11-07, and the team's 500+ improvements a month on average, the team's own figure of the same
-    // day. The downloads are of bit platform's packages on nuget.org, named "downloads" alone, as the persona has never heard
-    // of NuGet.
+    // 127 contributors on 2026-11-07. The 500+ improvements a month, checked with GitHub's API on 2026-12-01 for the 30 days
+    // since 2026-11-01: 508 merged pull requests, 554 closed issues and 503 commits on develop, as ImprovementsUrl shows them.
+    // The downloads are of bit platform's packages on nuget.org, named "downloads" alone, as the persona has never heard of NuGet.
     public const string GitHubStars = "1.4K";
     public const string Contributors = "120+";
     public const string Downloads = "10M+";
     public const string ImprovementsAMonth = "500+";
 
-    /// <summary>The numbers with their labels, and where the one that can be checked is checked: the stars, on GitHub.</summary>
+    /// <summary>
+    /// The numbers with their labels, and where the ones that can be checked are checked: the stars on bit platform's repository,
+    /// the improvements a month on its monthly Pulse.
+    /// </summary>
     public static (string Number, string Label, string? Url)[] Of(IStringLocalizer<AppStrings> localizer) =>
     [
         (GitHubStars, localizer[nameof(AppStrings.AppHomeGitHubStars)], GitHubUrl),
         (Contributors, localizer[nameof(AppStrings.AppHomeContributors)], null),
         (Downloads, localizer[nameof(AppStrings.AppHomeDownloads)], null),
-        (ImprovementsAMonth, localizer[nameof(AppStrings.AppHomeImprovementsAMonth)], null)
+        (ImprovementsAMonth, localizer[nameof(AppStrings.AppHomeImprovementsAMonth)], ImprovementsUrl)
     ];
 }
