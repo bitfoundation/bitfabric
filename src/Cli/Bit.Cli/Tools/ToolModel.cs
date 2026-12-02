@@ -196,6 +196,15 @@ public abstract class Tool
     public virtual string? ManualInstructions(ToolContext context) => null;
 
     public virtual string? ManualInstructions(ToolContext context, ToolStatus status) => ManualInstructions(context);
+
+    /// <summary>The tool's own telemetry, such as "the GitHub CLI's telemetry"; null when it sends none that bit turns off.</summary>
+    public virtual string? Telemetry => null;
+
+    /// <summary>
+    /// Turns <see cref="Telemetry"/> off in the copy bit has just installed, and returns null, or why it was left as it was. bit never
+    /// calls it for a tool that was on the machine before, whose setting stays its user's.
+    /// </summary>
+    public virtual Task<string?> TurnOffTelemetryAsync(ToolContext context, CancellationToken cancellationToken) => Task.FromResult<string?>(null);
 }
 
 public sealed record ToolCheck(Tool Tool, ToolStatus Status, bool Needed, string Why, ToolAction? Action, string? Manual)

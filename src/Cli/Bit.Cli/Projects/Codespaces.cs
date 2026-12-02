@@ -173,8 +173,8 @@ public sealed partial class Codespaces(CliServices cli, string root, string repo
 
     /// <summary>
     /// What runs in the codespace, in its shell: the project's folder in the workspace Codespaces clones the repository into,
-    /// with bit's own folders on the PATH and the development certificate's trust for .NET, as the dev container's environment,
-    /// which an SSH session doesn't get, has them. It first waits for the codespace to finish setting the project up, while bit
+    /// with bit's own folders on the PATH, the development certificate's trust for .NET and the Aspire CLI's telemetry off, as
+    /// the dev container's environment, which an SSH session doesn't get, has them. It first waits for the codespace to finish setting the project up, while bit
     /// setup, the dev container's onCreateCommand, runs; a fresh codespace is available before that ends. Then it brings the
     /// branch up to date, when that's a fast-forward, and runs bit run. The lines have no double quotes or apostrophes, which
     /// gh, ssh and the shell would each read again.
@@ -189,6 +189,7 @@ public sealed partial class Codespaces(CliServices cli, string root, string repo
             "export PATH=$PATH:$HOME/.dotnet/tools:$HOME/.aspire/bin",
             ": ${SSL_CERT_DIR:=$HOME/.aspnet/dev-certs/trust:/usr/lib/ssl/certs:/etc/ssl/certs}",
             "export SSL_CERT_DIR",
+            "export ASPIRE_CLI_TELEMETRY_OPTOUT=true",
             // [b]it matches bit, but not this line itself, which is on the shell's own command line
             @"busy() { for f in /proc/[0-9]*/cmdline; do tr '\0' ' ' < $f 2>/dev/null | grep -q '[b]it setup' && return 0; done; return 1; }",
             "w=0",

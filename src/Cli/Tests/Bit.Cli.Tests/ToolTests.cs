@@ -1454,6 +1454,153 @@ public class ToolTests
     }
 
     [TestMethod]
+    public async Task AToolBitInstalls_Should_HaveItsTelemetryTurnedOff()
+    {
+        using var host = new TestHost(HostOs.MacOS);
+        AllInstalled(host.Runner);
+        host.Runner.NotFound("gh");
+        var needs = new ToolNeeds { GitHubRepo = true };
+        var gh = (await CheckAsync(host, needs)).Single(c => c.Tool.Id == "gh");
+        host.Runner.On("brew", "install gh", _ =>
+        {
+            host.Runner.On("gh", "--version", 0, "gh version 2.83.0 (2026-11-20)").On("gh", "config", 0);
+            return new ProcessResult { ExitCode = 0 };
+        });
+
+        var steps = new StepRunner(host.Services);
+        await new ToolInstaller(host.Services, steps).InstallAsync([gh], new ToolContext(host.Environment, host.Runner, needs, PackageManagers.Detect(host.Environment, host.Runner)), CancellationToken.None);
+
+        Assert.IsTrue(host.Runner.Calls.Any(c => c.FileName == "gh" && c.Arguments.SequenceEqual(["config", "set", "telemetry", "disabled"])));
+        Assert.AreEqual("Turned off the GitHub CLI's telemetry", steps.Reports.Single(r => r.Id == "gh-telemetry").Result.Title);
+    }
+
+    [TestMethod]
+    public async Task AToolThatWasAlreadyThere_Should_KeepItsTelemetry()
+    {
+        using var host = new TestHost(HostOs.Windows);
+        AllInstalled(host.Runner);
+        var needs = new ToolNeeds { Aspire = true, AspireVersion = new Version(13, 6, 0) };
+        host.Runner.On("aspire", "--version", 0, "13.5.2+5b4c1f0");
+        var outdated = (await CheckAsync(host, needs)).Single(c => c.Tool.Id == "aspire");
+        host.Runner.On("dotnet", "tool update --global Aspire.Cli", _ =>
+        {
+            host.Runner.On("aspire", "--version", 0, "13.6.0+b33d222");
+            return new ProcessResult { ExitCode = 0 };
+        });
+
+        var steps = new StepRunner(host.Services);
+        await new ToolInstaller(host.Services, steps).InstallAsync([outdated], new ToolContext(host.Environment, host.Runner, needs, PackageManagers.Detect(host.Environment, host.Runner)), CancellationToken.None);
+
+        Assert.AreEqual(StepStatus.Succeeded, steps.Reports.Single(r => r.Id == "aspire").Result.Status);
+        Assert.IsFalse(host.Runner.Calls.Any(c => c.FileName == "setx"), "The Aspire CLI was there before bit, so its setting stays its user's.");
+        Assert.IsFalse(steps.Reports.Any(r => r.Id == "aspire-telemetry"));
+    }
+
+    [TestMethod]
+    public async Task TheAspireCliBitInstalls_Should_HaveItsTelemetryTurnedOffForTheUserOnWindows()
+    {
+        const string optOut = "ASPIRE_CLI_TELEMETRY_OPTOUT";
+
+        try
+        {
+            using var windows = new TestHost(HostOs.Windows);
+            AllInstalled(windows.Runner);
+            var needs = new ToolNeeds { Aspire = true, AspireVersion = new Version(13, 6, 5) };
+            windows.Runner.NotFound("aspire");
+            var aspire = (await CheckAsync(windows, needs)).Single(c => c.Tool.Id == "aspire");
+            windows.Runner.On("powershell", "-NoProfile", _ =>
+            {
+                windows.Runner.On("aspire", "--version", 0, "13.6.5+b33d222");
+                return new ProcessResult { ExitCode = 0 };
+            });
+
+            var steps = new StepRunner(windows.Services);
+            await new ToolInstaller(windows.Services, steps).InstallAsync([aspire], new ToolContext(windows.Environment, windows.Runner, needs, PackageManagers.Detect(windows.Environment, windows.Runner)), CancellationToken.None);
+
+            Assert.IsTrue(windows.Runner.Calls.Any(c => c.FileName == "setx" && c.Arguments.SequenceEqual([optOut, "true"])));
+            Assert.AreEqual("true", windows.Environment.GetVariable(optOut), "The aspire commands the rest of the run starts are covered too.");
+            Assert.AreEqual(StepStatus.Succeeded, steps.Reports.Single(r => r.Id == "aspire-telemetry").Result.Status);
+
+            using var linux = new TestHost(HostOs.Linux);
+            AllInstalled(linux.Runner);
+            linux.Runner.NotFound("aspire");
+            aspire = (await CheckAsync(linux, needs)).Single(c => c.Tool.Id == "aspire");
+            linux.Runner.On("sh", "-c", _ =>
+            {
+                linux.Runner.On("aspire", "--version", 0, "13.6.5+b33d222");
+                return new ProcessResult { ExitCode = 0 };
+            });
+
+            steps = new StepRunner(linux.Services);
+            await new ToolInstaller(linux.Services, steps).InstallAsync([aspire], new ToolContext(linux.Environment, linux.Runner, needs, PackageManagers.Detect(linux.Environment, linux.Runner)), CancellationToken.None);
+
+            var left = steps.Reports.Single(r => r.Id == "aspire-telemetry").Result;
+            Assert.AreEqual(StepStatus.Skipped, left.Status, "bit doesn't edit a shell's profile.");
+            StringAssert.Contains(left.Detail, optOut);
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable(optOut, null);
+        }
+    }
+
+    [TestMethod]
+    public async Task Homebrew_Should_StopItsAnalyticsBeforeInstallingAnythingElse()
+    {
+        using var host = new TestHost(HostOs.MacOS);
+        host.Runner.NotFound("node");
+        host.Runner.On("git", "--version", 0, "git version 2.47.1");
+        host.Runner.On("bash", "-c", _ =>
+        {
+            host.Runner.Executables["brew"] = "/opt/homebrew/bin/brew";
+            return new ProcessResult { ExitCode = 0 };
+        });
+
+        var context = new ToolContext(host.Environment, host.Runner, new ToolNeeds(), new PackageManagers { HasSudo = true });
+        var checks = await ToolCatalog.CheckAsync(context, CancellationToken.None);
+        var steps = new StepRunner(host.Services);
+
+        await new ToolInstaller(host.Services, steps).InstallAsync([checks.Single(c => c.Tool.Id == "homebrew"), checks.Single(c => c.Tool.Id == "node")], context, CancellationToken.None);
+
+        var calls = host.Runner.Calls.Select(c => string.Join(' ', [c.FileName, .. c.Arguments])).ToList();
+        var analyticsOff = calls.IndexOf("/opt/homebrew/bin/brew analytics off");
+
+        Assert.AreNotEqual(-1, analyticsOff, string.Join(" | ", calls));
+        Assert.IsLessThan(calls.IndexOf("/opt/homebrew/bin/brew install node"), analyticsOff);
+        Assert.AreEqual("Turned off Homebrew's analytics", steps.Reports.Single(r => r.Id == "homebrew-telemetry").Result.Title);
+    }
+
+    [TestMethod]
+    public async Task VsCodeBitInstalls_Should_StartWithItsTelemetryOff()
+    {
+        using var host = new TestHost(HostOs.Windows);
+        AllInstalled(host.Runner);
+        host.Runner.Executables.Remove("code");
+        host.Runner.Executables["winget"] = @"C:\winget.exe";
+        var vscode = (await CheckAsync(host, new ToolNeeds())).Single(c => c.Tool.Id == "vscode");
+        host.Runner.On("winget", "install --id Microsoft.VisualStudioCode", _ =>
+        {
+            host.Runner.Executables["code"] = typeof(ToolTests).Assembly.Location;
+            return new ProcessResult { ExitCode = 0 };
+        });
+        var settings = Path.Combine(host.Root, "AppData", "Code", "User", "settings.json");
+
+        var steps = new StepRunner(host.Services);
+        await new ToolInstaller(host.Services, steps).InstallAsync([vscode], new ToolContext(host.Environment, host.Runner, new ToolNeeds(), PackageManagers.Detect(host.Environment, host.Runner)), CancellationToken.None);
+
+        Assert.AreEqual("off", System.Text.Json.JsonDocument.Parse(File.ReadAllText(settings)).RootElement.GetProperty("telemetry.telemetryLevel").GetString());
+
+        const string earlier = "{ \"editor.fontSize\": 15 }";
+        File.WriteAllText(settings, earlier);
+        host.Runner.Executables.Remove("code");
+        steps = new StepRunner(host.Services);
+        await new ToolInstaller(host.Services, steps).InstallAsync([vscode], new ToolContext(host.Environment, host.Runner, new ToolNeeds(), PackageManagers.Detect(host.Environment, host.Runner)), CancellationToken.None);
+
+        Assert.AreEqual(earlier, File.ReadAllText(settings), "The settings a VS Code installed before left behind stay as its user made them.");
+        Assert.AreEqual(StepStatus.Skipped, steps.Reports.Single(r => r.Id == "vscode-telemetry").Result.Status);
+    }
+
+    [TestMethod]
     public void DescribeTool_Should_SayWhyAndHow()
     {
         var check = new ToolCheck(ToolCatalog.Find("node")!, new ToolStatus(ToolState.Outdated, "18.0.0", "20 or later is needed"), true, "the build runs npm",

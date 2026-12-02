@@ -58,9 +58,16 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
                 await RunWindowsAdministratorBatchAsync(adminActions, cancellationToken);
             }
 
+            // As the user, not the administrator, whose settings these would otherwise become
+            foreach (var check in adminChecks)
+            {
+                await TurnOffTelemetryAsync(check, context, cancellationToken);
+            }
+
             foreach (var check in withActions.Where(c => c.Action!.Elevation is not Elevation.Admin))
             {
                 await RunActionAsync(check.Action!, useSudo: false, cancellationToken, Detect(check));
+                await TurnOffTelemetryAsync(check, context, cancellationToken);
             }
         }
         else
@@ -103,6 +110,8 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
                     {
                         RefreshPath();
                     }
+
+                    await TurnOffTelemetryAsync(check, context, cancellationToken);
                 }
             }
             finally
@@ -224,6 +233,34 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
             var failed = StepResult.FromProcess(last ?? new ProcessResult { ExitCode = -1 }, done, $"Couldn't {char.ToLowerInvariant(action.Title[0])}{action.Title[1..]}", string.Join(" && ", commands.Select(c => (useSudo ? "sudo " : "") + c.ShellCommandLine(cli.Environment.Os))));
             return action.Optional ? failed with { Status = StepStatus.Warning } : failed;
         }, cancellationToken, needsTerminal: interactive);
+    }
+
+    /// <summary>
+    /// Turns off the telemetry of a tool bit has just installed. One that was on the machine before keeps whatever its user chose, so
+    /// nothing is written for it either way.
+    /// </summary>
+    private async Task TurnOffTelemetryAsync(ToolCheck check, ToolContext context, CancellationToken cancellationToken)
+    {
+        if (check.Status.State is not ToolState.Missing || check.Tool.Telemetry is not { } telemetry
+            || steps.Reports.LastOrDefault(r => r.Id == check.Tool.Id)?.Result.Status is not StepStatus.Succeeded)
+            return;
+
+        RefreshPath();
+        var installed = new ToolContext(context.Environment, context.Runner, context.Needs, PackageManagers.Detect(context.Environment, context.Runner));
+
+        await steps.RunAsync($"{check.Tool.Id}-telemetry", $"Turning off {telemetry}", async (_, ct) =>
+        {
+            try
+            {
+                return await check.Tool.TurnOffTelemetryAsync(installed, ct) is { } why
+                    ? StepResult.Skipped($"Left {telemetry} as it was", why)
+                    : StepResult.Succeeded($"Turned off {telemetry}");
+            }
+            catch (Exception exp) when (exp is not OperationCanceledException)
+            {
+                return StepResult.Warning($"Couldn't turn off {telemetry}", exp.Message);
+            }
+        }, cancellationToken);
     }
 
     private async Task<bool> PrepareSudoAsync(IReadOnlyList<ToolAction> actions, CancellationToken cancellationToken)

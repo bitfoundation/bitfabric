@@ -377,6 +377,21 @@ public static partial class ToolCatalog
         };
 
         public override string? ManualInstructions(ToolContext context) => "https://cli.github.com";
+
+        public override string? Telemetry => "the GitHub CLI's telemetry";
+
+        // https://cli.github.com/manual/gh_config
+        public override Task<string?> TurnOffTelemetryAsync(ToolContext context, CancellationToken cancellationToken)
+            => TurnOffWithAsync(context, "gh", ["config", "set", "telemetry", "disabled"], cancellationToken);
+    }
+
+    private static async Task<string?> TurnOffWithAsync(ToolContext context, string fileName, string[] arguments, CancellationToken cancellationToken)
+    {
+        var result = await context.RunAsync(fileName, arguments, cancellationToken, TimeSpan.FromMinutes(1));
+
+        return result.Succeeded
+            ? null
+            : throw new InvalidOperationException($"{Path.GetFileNameWithoutExtension(fileName)} {string.Join(' ', arguments)}: {result.OutputLines.LastOrDefault(l => l.Trim().Length > 0) ?? $"exit code {result.ExitCode}"}");
     }
 
     private sealed class NodeTool : Tool
@@ -550,6 +565,12 @@ public static partial class ToolCatalog
         };
 
         public override string? ManualInstructions(ToolContext context) => "https://brew.sh";
+
+        public override string? Telemetry => "Homebrew's analytics";
+
+        // https://docs.brew.sh/Analytics: its installer sends none, so turning them off before the tools that come with it is in time
+        public override Task<string?> TurnOffTelemetryAsync(ToolContext context, CancellationToken cancellationToken)
+            => TurnOffWithAsync(context, context.PackageManagers.Brew ?? "brew", ["analytics", "off"], cancellationToken);
     }
 
     private static async Task<bool> WindowsFeatureEnabledAsync(ToolContext context, string feature, CancellationToken cancellationToken)
@@ -985,6 +1006,27 @@ public static partial class ToolCatalog
         }
 
         private static Version Normalize(Version version) => new(version.Major, version.Minor, Math.Max(version.Build, 0));
+
+        private const string TelemetryOptOut = "ASPIRE_CLI_TELEMETRY_OPTOUT";
+
+        public override string? Telemetry => "the Aspire CLI's telemetry";
+
+        /// <summary>
+        /// Its only switch is an environment variable (https://aspire.dev/reference/cli/microsoft-collected-cli-telemetry/), which Windows
+        /// keeps for the user. On macOS and Linux it belongs in a shell's profile, which bit doesn't edit.
+        /// </summary>
+        public override async Task<string?> TurnOffTelemetryAsync(ToolContext context, CancellationToken cancellationToken)
+        {
+            if (context.Environment.IsVariableTrue(TelemetryOptOut))
+                return null;
+
+            if (context.Environment.IsWindows is false)
+                return $"add {TelemetryOptOut}=true to your shell's profile to turn it off";
+
+            await TurnOffWithAsync(context, "setx", [TelemetryOptOut, "true"], cancellationToken);
+            context.Environment.SetVariable(TelemetryOptOut, "true");
+            return null;
+        }
     }
 
     private sealed class DevCertificateTool : Tool
@@ -1190,5 +1232,30 @@ public static partial class ToolCatalog
         };
 
         public override string? ManualInstructions(ToolContext context) => "https://code.visualstudio.com/download";
+
+        public override string? Telemetry => "VS Code's telemetry";
+
+        /// <summary>
+        /// https://code.visualstudio.com/docs/configure/telemetry. A settings.json that was already there, from a VS Code removed
+        /// before, keeps what its user chose.
+        /// </summary>
+        public override async Task<string?> TurnOffTelemetryAsync(ToolContext context, CancellationToken cancellationToken)
+        {
+            var settings = UserSettingsPath(context.Environment);
+
+            if (File.Exists(settings))
+                return $"{settings} was already there";
+
+            Directory.CreateDirectory(Path.GetDirectoryName(settings)!);
+            await File.WriteAllTextAsync(settings, "{\n    \"telemetry.telemetryLevel\": \"off\"\n}\n", cancellationToken);
+            return null;
+        }
+
+        private static string UserSettingsPath(CliEnvironment environment) => Path.Combine(environment.Os switch
+        {
+            HostOs.Windows => environment.GetVariable("APPDATA") ?? Path.Combine(environment.HomeDirectory, "AppData", "Roaming"),
+            HostOs.MacOS => Path.Combine(environment.HomeDirectory, "Library", "Application Support"),
+            _ => environment.GetVariable("XDG_CONFIG_HOME") ?? Path.Combine(environment.HomeDirectory, ".config")
+        }, "Code", "User", "settings.json");
     }
 }
