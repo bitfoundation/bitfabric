@@ -1,8 +1,10 @@
 //+:cnd:noEmit
 using System.Text.Json.Nodes;
-//#if (multitenant == true && (module == "Admin" || module == "Sales"))
+//#if (multitenant == true)
+//#if (module == "Admin" || module == "Sales")
 using Boilerplate.Server.Api.Features.Tenants;
 using Boilerplate.Server.Api.Features.Categories;
+//#endif
 //#endif
 
 namespace Boilerplate.Tests.Features.DevMcp;

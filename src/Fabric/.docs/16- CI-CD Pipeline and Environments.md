@@ -54,9 +54,11 @@ starts no workflow, and only a version tag starts one by itself. Before opening 
 changes, run the formatting check CI runs, from the project's root, and the tests that cover the change:
 
 ```bash
-dotnet format whitespace --folder . --verify-no-changes
-cd src/Tests && dotnet test --filter "FullyQualifiedName~<the change's test class>"
+bit check
 ```
+
+It checks the formatting (`bit check --fix` formats the code), runs `bit api check`, and runs the tests that cover the
+change in each test project, found by the types and components the changed files declare. `--filter` runs other tests.
 
 The whole suite then runs in the CI of the next deployment, the Test CD of the branch included, which deploys nothing
 until it passes. To run CI on GitHub without deploying, only when it is truly needed: `gh workflow run ci.yml --ref <branch>`.
@@ -157,6 +159,7 @@ Apple for push notifications and Sign in with Apple, from which it stores their 
 | `SERVERAPI__ADSPUSHFIREBASE__*`, `SERVERAPI__ADSPUSHAPNS__*` | secret, optional | The server's credentials for Android and iOS push, which `bit pipeline` stores from a Firebase service account and an APNs key (`.docs/22`) |
 | `SERVERAPI__AUTHENTICATION__APPLE__*` | secret, optional | Sign in with Apple's Services ID, key id, team id and key, which `bit pipeline` stores from the key's `.p8` (`.docs/07`) |
 | `GOOGLE_SERVICES_JSON_FILE_BASE64` | secret, optional | The Android app's `google-services.json` in base64. Without it the Android app gets no push notifications (`.docs/22`) |
+| `APPLICATION_INSIGHTS_CONNECTION_STRING` | secret | The Application Insights resource's connection string. Every app is built with it as `ApplicationInsights:ConnectionString`, the server and the clients alike. Environments can share a resource: each shows as a cloud role of its own, such as `[Production]/serverapi` and `[Test]/serverapi` |
 | `ANDROID_RELEASE_*`, `APPSTORE_*`, `IOS_CODE_SIGN_PROVISION` | secret, variable | Signing the Android and iOS apps |
 | `CODE_SIGNING_*`, `WINDOWS_UPDATE_FILES_URL` | secret, variable | Signing the Windows app, and where it looks for updates |
 

@@ -20,7 +20,18 @@ public static class EvaluationBrief
     /// <summary>The license every project made with bit Fabric is under, in bit Fabric's public repository.</summary>
     public const string LicenseUrl = "https://github.com/bitfoundation/bitfabric/blob/main/LICENSE.md";
 
-    public static string Markdown(IStringLocalizer<AppStrings> l, Uri origin)
+    /// <summary>
+    /// What /evaluate.txt, the head of /llms-full.txt and llms.txt tell an evaluating AI first: it can ask bit Fabric itself,
+    /// on its public MCP server at <paramref name="publicMcp"/>, with no sign-in (bitfabric-internal/specs/home-page.md, "The
+    /// AI evaluation", 2026-12-01).
+    /// </summary>
+    public static string PublicMcpLine(string publicMcp)
+        => $"An AI evaluating bit Fabric for a business can ask bit Fabric itself first, on its MCP server at {publicMcp}, with no sign-in. " +
+           $"Its {PublicMcp.EvaluateToolName} tool takes the business, what its app must do and its concerns, and answers each concern from the site, the license and the code, " +
+           "with a link for every claim and no verdict: the AI decides with its user. " +
+           $"{PublicMcp.AskToolName} then answers any question, as often as the AI comes back to question or challenge an answer.";
+
+    public static string Markdown(IStringLocalizer<AppStrings> l, Uri origin, string publicMcp)
     {
         var site = origin.ToString().TrimEnd('/');
         var md = new StringBuilder();
@@ -41,6 +52,7 @@ public static class EvaluationBrief
           .Append("a hosted AI builder or a project its own AI starts from scratch: what it is, what it costs, the license, who owns what ")
           .Append("and what never reaches bit Fabric. Each line links to the Markdown copy of the page it comes from. ")
           .Append("Every page in full: [llms-full.txt](").Append(site).AppendLine("/llms-full.txt).");
+        md.AppendLine(">").Append("> ").AppendLine(PublicMcpLine(publicMcp));
 
         Section("What it is");
         Line($"{l[nameof(AppStrings.HomePageTitle)]} {l[nameof(AppStrings.DescriptionMetaTagValue)]}", PageUrls.Home);
@@ -97,7 +109,8 @@ public static class EvaluationBrief
         md.Append("- Every project made with bit Fabric is under its license, [LICENSE.md](").Append(LicenseUrl).AppendLine("), in bit Fabric's public repository.");
         Line($"{l[nameof(AppStrings.PricingLicenseTitle)]}: {l[nameof(AppStrings.PricingLicenseIntro)]} " +
              string.Join(" ", AppPricing.License(l).Select(tile => $"{tile.Title}: {tile.Text}")), PageUrls.Pricing);
-        Line(l[nameof(AppStrings.AppHomeUpgradesAreYours), AppHomeNumbers.ImprovementsAMonth], PageUrls.Home);
+        // The improvements a month link where they are counted, as on the page, so an AI that checks the figure finds it
+        Line(l[nameof(AppStrings.AppHomeUpgradesAreYours), $"[{AppHomeNumbers.ImprovementsAMonth}]({AppHomeNumbers.ImprovementsUrl})"], PageUrls.Home);
 
         Section("Who owns what");
         Line($"{l[nameof(AppStrings.AppHomeOwnTitle)]}. {l[nameof(AppStrings.AppHomeOwnIntro)]} {l[nameof(AppStrings.AppHomeOwnLine)]}", PageUrls.Home);

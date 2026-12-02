@@ -92,7 +92,7 @@ public sealed class StepRunner(CliServices cli)
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
-            CliTelemetry.CompleteStep(activity, StepStatus.Failed, resultCode: "user.canceled");
+            cli.Telemetry.CompleteStep(activity, StepStatus.Failed, resultCode: "user.canceled");
             throw;
         }
         catch (Exception exp)
@@ -103,7 +103,7 @@ public sealed class StepRunner(CliServices cli)
         }
 
         stopwatch.Stop();
-        CliTelemetry.CompleteStep(activity, result.Status, result.Codes, result.ResultCode);
+        cli.Telemetry.CompleteStep(activity, result.Status, result.Codes, result.ResultCode);
 
         cli.Console.Step(result.Status, result.Title, result.Detail, result.Status is StepStatus.Skipped ? null : stopwatch.Elapsed);
         WriteAttempt(result);

@@ -1,5 +1,6 @@
 using System.Net;
 using Bit.Fabric.Client.Core.Components.Pages.Home;
+using Bit.Fabric.Client.Core.Components.Pages.Home.For.Data;
 using Bit.Fabric.Server.Web.Infrastructure.Services;
 
 namespace Bit.Fabric.Tests.Features.Home;
@@ -94,9 +95,10 @@ public partial class HomePageSeoTests
         {
             Assert.Contains(line, wizard, $"/new.txt has \"{line}\".");
         }
-        // The release's highlights are in the copy too, though the pill that opens them is a button (2026-11-30)
-        Assert.Contains($"## {AppStrings.NewProjectReleaseTitle}", wizard, "/new.txt says bit Fabric 11 has been released.");
-        Assert.Contains(AppStrings.NewProjectReleaseUpText, wizard, "And its highlights.");
+        // The release's highlights are in the copy too, though the pill that opens them is a button (2026-11-30), from the release notes api
+        var latest = Bit.Fabric.Server.Shared.Features.ReleaseNotes.ReleaseNotesCatalog.Latest;
+        Assert.Contains($"## {latest.Stories!.Title.En}", wizard, "/new.txt says bit Fabric 11 has been released.");
+        Assert.Contains(latest.Highlights.Last().Text.En, wizard, "And its highlights.");
 
         var company = await client.GetStringAsync(PageMarkdown.MarkdownUrl(PageUrls.Trust), TestContext.CancellationToken);
         Assert.Contains("- **Name**: BitPlatform", company, "A list of facts reads as term and value.");
@@ -145,7 +147,12 @@ public partial class HomePageSeoTests
         Assert.IsLessThan(LlmsFullMaxBytes, bytes, $"/llms-full.txt is {bytes} bytes.");
 
         // The band most pages end with is there once, where it first appears, its heading with it.
-        Assert.DoesNotContain("evaluate-mcp", full, "/llms-full.txt sends an AI to no agent of ours: the pages are the answer.");
+        Assert.DoesNotContain("evaluate-mcp", full, "/llms-full.txt names no address that is gone.");
+
+        // Its head names bit Fabric's public MCP server, which an evaluating AI asks first (2026-12-01)
+        var publicMcpLine = EvaluationBrief.PublicMcpLine(PublicMcp.Address(server.ApiAppAddress));
+        Assert.Contains(publicMcpLine, full);
+        Assert.IsLessThan(full.IndexOf("\n---\n", StringComparison.Ordinal), full.IndexOf(publicMcpLine, StringComparison.Ordinal), "It is in the head, before the first page.");
         Assert.HasCount(1, Regex.Matches(full, Regex.Escape(AppStrings.AppHomeFinalText)), "/llms-full.txt gives a part several pages share once.");
         Assert.HasCount(1, Regex.Matches(full, $"# {Regex.Escape(AppStrings.AppHomeFinalTitle)}\n"), "Its heading goes with it.");
 
@@ -155,9 +162,51 @@ public partial class HomePageSeoTests
         // An AI weighs bit Fabric beside the other two ways to build an app, from the pages alone
         // (bitfabric-internal/specs/home-page.md, 2026-11-29, evening)
         Assert.Contains("a hosted AI builder or a project its own AI starts from scratch", llms);
-        Assert.DoesNotContain("MCP server", llms, "llms.txt sends an AI to no agent of ours.");
+        foreach (var words in new[] { $"on its MCP server at {PublicMcp.Address(server.ApiAppAddress)}, with no sign-in", PublicMcp.EvaluateToolName, PublicMcp.AskToolName, "no verdict" })
+        {
+            Assert.Contains(words, llms, "llms.txt sends an evaluating AI to bit Fabric's public MCP server first (2026-12-01).");
+        }
+        Assert.IsLessThan(llms.IndexOf("evaluate.txt", StringComparison.Ordinal), llms.IndexOf(PublicMcp.EvaluateToolName, StringComparison.Ordinal), "Before the brief.");
         Assert.DoesNotContain(".md)", llms, "Every copy it links is plain text.");
         Assert.DoesNotContain("{{", llms, "Every address in llms.txt is filled in.");
+    }
+
+    /// <summary>
+    /// /llms-full.txt keeps a list whole or leaves it out whole (bitfoundation/bitfabric#262): every agent and model page keeps
+    /// each tile of What it costs, each under its own heading, and each step of How to start, though the page before it has
+    /// bit Fabric's tile, the server's and the first steps too.
+    /// </summary>
+    [TestMethod]
+    public async Task LlmsFull_Should_KeepEveryCostTileAndStep_OnEveryAgentPage()
+    {
+        await using var server = await StartPrerenderingServer();
+        CultureInfo.CurrentUICulture = CultureInfo.CurrentCulture = new("en-US");
+        using var client = new HttpClient { BaseAddress = server.WebAppAddress };
+        var origin = server.WebAppAddress.ToString().TrimEnd('/');
+        var localizer = server.WebApp.Services.GetRequiredService<IStringLocalizer<AppStrings>>();
+
+        var full = await client.GetStringAsync("/llms-full.txt", TestContext.CancellationToken);
+
+        var sharedTiles = $"- ### bit Fabric\n\n  {AppStrings.ForCostFabricText}\n- ### {AppStrings.ForCostServerTitle}\n\n  {string.Format(AppStrings.ForCostServerValue, AppPricing.Server)}\n\n  {AppStrings.ForCostServerText}\n";
+
+        foreach (var subject in ForHub.Pages(localizer))
+        {
+            var page = subject.Url;
+            var start = full.IndexOf($"url: {origin}/en-US{page}\n", StringComparison.Ordinal);
+            Assert.IsGreaterThanOrEqualTo(0, start, $"/llms-full.txt has {page}.");
+            var end = full.IndexOf("\n---\n\n---\n", start, StringComparison.Ordinal);
+            var part = end < 0 ? full[start..] : full[start..end];
+
+            Assert.Contains($"## {AppStrings.ForCostTitle}\n", part, $"{page} keeps What it costs in /llms-full.txt.");
+            Assert.Contains(subject.Cost.Text, part, $"{page} keeps its own tile.");
+            Assert.Contains(sharedTiles, part, $"{page} keeps bit Fabric's tile and the server's, each tile's words under its own heading.");
+
+            Assert.Contains($"## {AppStrings.ForSetupTitle}\n", part, $"{page} keeps How to start in /llms-full.txt.");
+            foreach (var step in ForShared.FirstSteps(localizer).Concat(subject.Steps))
+            {
+                Assert.Contains($"### {step.Title}\n\n   {step.Text}", part, $"{page} keeps the step \"{step.Title}\".");
+            }
+        }
     }
 
     /// <summary>

@@ -25,7 +25,7 @@ public partial class ProjectPage
     /// <summary>What the page shows now, so a switch to another project or environment loads it.</summary>
     private (Guid ProjectId, Guid? MonitoringId)? loaded;
 
-    /// <summary>The project (bitfabric-internal/specs/monitoring.md, Projects, environments and their people).</summary>
+    /// <summary>The project (bitfabric-internal/specs/monitoring.md, Projects and environments).</summary>
     [Parameter] public Guid ProjectId { get; set; }
 
     /// <summary>Its environment the page shows: its Production, or its first, when the address names none.</summary>

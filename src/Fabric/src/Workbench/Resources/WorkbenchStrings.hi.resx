@@ -249,6 +249,27 @@
     <data name="SearchPages" xml:space="preserve">
         <value>पेज खोजें</value>
     </data>
+    <data name="SectionHomeHint" xml:space="preserve">
+        <value>Workbench क्या है और क्या करता है</value>
+    </data>
+    <data name="SectionPagesHint" xml:space="preserve">
+        <value>सैंपल डेटा पर आपकी ऐप के पेज</value>
+    </data>
+    <data name="SectionBoardsHint" xml:space="preserve">
+        <value>आपके एजेंट आपको क्या दिखाते हैं</value>
+    </data>
+    <data name="SectionProgressHint" xml:space="preserve">
+        <value>आपके एजेंटों के लंबे काम और सवाल</value>
+    </data>
+    <data name="SearchBoards" xml:space="preserve">
+        <value>बोर्ड खोजें</value>
+    </data>
+    <data name="SearchTasks" xml:space="preserve">
+        <value>काम खोजें</value>
+    </data>
+    <data name="NoSearchMatches" xml:space="preserve">
+        <value>आपकी खोज से कुछ मेल नहीं खाता।</value>
+    </data>
     <data name="PageNotFound" xml:space="preserve">
         <value>यह पेज वर्कबेंच में नहीं है।</value>
     </data>
@@ -1799,9 +1820,6 @@
     </data>
     <data name="HomeWhyLiveTitle" xml:space="preserve">
         <value>अपने AI एजेंट के साथ लाइव रिव्यू करें</value>
-    </data>
-    <data name="HomeWhyLiveText" xml:space="preserve">
-        <value>पेज की किसी भी जगह पर टिप्पणी लगाएँ, लिखकर या बोलकर। आपके अपने कंप्यूटर पर, आपका कोडिंग एजेंट उसे आपके लिखते-लिखते पाता है, पेज बदलता है, टिप्पणी पर जवाब देता है और उसे पूरा चिह्नित करता है। Claude Code, Codex, Copilot, Gemini, Junie और Cursor के साथ काम करता है।</value>
     </data>
     <data name="TourLiveText" xml:space="preserve">
         <value>पेज की किसी भी जगह पर टिप्पणी लगाएँ, लिखकर या बोलकर: भेजें के पास वाला माइक्रोफ़ोन आपकी आवाज़ को टेक्स्ट बना देता है। आपके अपने कंप्यूटर पर, आपका कोडिंग एजेंट उसे आपके लिखते-लिखते पाता है, पेज बदलता है, टिप्पणी पर जवाब देता है और उसे पूरा चिह्नित करता है। Claude Code, Codex, Copilot, Gemini, Junie और Cursor के साथ काम करता है। अभी आज़माएँ: अपनी टिप्पणी लिखें और भेजें।</value>
@@ -4218,6 +4236,9 @@
     <data name="ProgressUseSuggestion" xml:space="preserve">
         <value>सुझाव इस्तेमाल करें</value>
     </data>
+    <data name="ProgressRecommended" xml:space="preserve">
+        <value>अनुशंसित</value>
+    </data>
     <data name="ProgressAnswerFailed" xml:space="preserve">
         <value>इस बीच इस सवाल का जवाब दे दिया गया या इसे वापस ले लिया गया।</value>
     </data>
@@ -4256,6 +4277,9 @@
     </data>
     <data name="ProgressEntryStepDone" xml:space="preserve">
         <value>पूरा: {0}</value>
+    </data>
+    <data name="ProgressEntryBoardSubmitted" xml:space="preserve">
+        <value>भेजा गया: {0}</value>
     </data>
     <data name="ProgressAgentNeedsYou" xml:space="preserve">
         <value>{0} को आपकी ज़रूरत है</value>
@@ -4403,5 +4427,146 @@
     </data>
     <data name="ProgressPlanOutline" xml:space="preserve">
         <value>विषय-सूची</value>
+    </data>
+    <data name="Home" xml:space="preserve">
+        <value>होम</value>
+    </data>
+    <data name="WorkbenchSections" xml:space="preserve">
+        <value>वर्कबेंच के हिस्से</value>
+    </data>
+    <data name="AllBoards" xml:space="preserve">
+        <value>सभी बोर्ड</value>
+    </data>
+    <data name="BoardKindHowItWorks" xml:space="preserve">
+        <value>यह कैसे काम करता है</value>
+    </data>
+    <data name="BoardKindComparison" xml:space="preserve">
+        <value>तुलनाएँ</value>
+    </data>
+    <data name="BoardKindPlan" xml:space="preserve">
+        <value>योजनाएँ</value>
+    </data>
+    <data name="BoardKindReport" xml:space="preserve">
+        <value>रिपोर्ट</value>
+    </data>
+    <data name="BoardVersion" xml:space="preserve">
+        <value>संस्करण {0}</value>
+    </data>
+    <data name="BoardVersions" xml:space="preserve">
+        <value>क्या बदला</value>
+    </data>
+    <data name="HomeAgentPageTitle" xml:space="preserve">
+        <value>वर्कबेंच · जहाँ आपका AI एजेंट ऐप पर काम करता है और आप उसे दिशा देते हैं</value>
+    </data>
+    <data name="HomeAgentHeadline" xml:space="preserve">
+        <value>जहाँ आपका AI एजेंट ऐप पर काम करता है और आप उसे दिशा देते हैं।</value>
+    </data>
+    <data name="HomeAgentLead" xml:space="preserve">
+        <value>आपका AI एजेंट यहाँ हर पेज को सैंपल डेटा पर, हर परिदृश्य और हर स्थिति में बनाता है, और बाद के बदलावों के बाद उसे फिर से जाँचता है। वह चीज़ें आपको इंटरैक्टिव बोर्ड के ज़रिए समझाता है, और आप बताते हैं कि क्या बदलना चाहिए, अपनी आवाज़ से भी, उसके लंबे कामों पर नज़र रखते हैं, फ़ैसले लेते हैं और जवाब देते हैं। सब कुछ आपके प्रोजेक्ट के अंदर, आपके ऐप के अपने कंपोनेंट और थीम के साथ।</value>
+    </data>
+    <data name="HomeForWhoTitle" xml:space="preserve">
+        <value>वर्कबेंच किसके लिए है</value>
+    </data>
+    <data name="HomeForWhoSubtitle" xml:space="preserve">
+        <value>ज़्यादातर आपके AI एजेंट के लिए। आप यहाँ बताने, फ़ैसला करने, जवाब देने और यह देखने आते हैं कि वह क्या समझा रहा है।</value>
+    </data>
+    <data name="HomeBigAgentBadge" xml:space="preserve">
+        <value>मुख्य उपयोगकर्ता</value>
+    </data>
+    <data name="HomeBigAgentTitle" xml:space="preserve">
+        <value>आपका AI एजेंट</value>
+    </data>
+    <data name="HomeBigAgentText" xml:space="preserve">
+        <value>वह यहाँ हर पेज को अलग-अलग परिदृश्यों और डेटा स्थितियों में बनाता है। बाद में बदलाव होने पर वह लौटकर उन्हें असली ब्राउज़र में खुद हाथ से आज़माता है, ताकि पक्का हो कि कुछ टूटा नहीं।</value>
+    </data>
+    <data name="HomeBigAgentNote" xml:space="preserve">
+        <value>आपके प्रोजेक्ट में ऑटोमेटेड टेस्ट भी हैं।</value>
+    </data>
+    <data name="HomeBigYouBadge" xml:space="preserve">
+        <value>आपके लिए</value>
+    </data>
+    <data name="HomeBigFeedbackTitle" xml:space="preserve">
+        <value>इशारा करें और बताएँ कि क्या बदलना है</value>
+    </data>
+    <data name="HomeBigFeedbackText" xml:space="preserve">
+        <value>पेज का कोई भी हिस्सा चुनें और अपनी राय दें, लिखकर या बोलकर। आपका एजेंट आपके लिखते-लिखते उसे पाता है, पेज बदलता है और वहीं आपको जवाब देता है।</value>
+    </data>
+    <data name="HomeBigProgressTitle" xml:space="preserve">
+        <value>काम पर नज़र रखें और फ़ैसला करें</value>
+    </data>
+    <data name="HomeBigProgressText" xml:space="preserve">
+        <value>देखें कि कोई लंबा काम, जैसे डिप्लॉयमेंट या नया फ़ीचर, कहाँ तक पहुँचा, उसके लिए ज़रूरी फ़ैसले लें और उसके सवालों का जवाब एक क्लिक, कुछ शब्दों या अपनी आवाज़ से दें।</value>
+    </data>
+    <data name="HomeBigBoardsTitle" xml:space="preserve">
+        <value>इंटरैक्टिव और विज़ुअल दस्तावेज़</value>
+    </data>
+    <data name="HomeBigBoardsText" xml:space="preserve">
+        <value>पूछें कि कोई चीज़ कैसे काम करती है, विकल्पों की तुलना या कोई योजना माँगें, और आपका एजेंट लंबे टेक्स्ट के बजाय एक बोर्ड से जवाब देता है: तीरों से जुड़े आपके ऐप के पेज, डायग्राम और आज़माने लायक आँकड़े।</value>
+    </data>
+    <data name="HomeCardRealTitle" xml:space="preserve">
+        <value>असली कंपोनेंट</value>
+    </data>
+    <data name="HomeCardRealText" xml:space="preserve">
+        <value>आपके ऐप जैसे ही bit BlazorUI कंपोनेंट, थीम और स्टाइल, इसलिए जो आप मंज़ूर करते हैं, वह बनने के बाद भी वैसा ही दिखता है।</value>
+    </data>
+    <data name="HomeCardStatesTitle" xml:space="preserve">
+        <value>हर स्थिति</value>
+    </data>
+    <data name="HomeCardStatesText" xml:space="preserve">
+        <value>लोडिंग, खाली, त्रुटि, आंशिक और धीमा डेटा, बस एक क्लिक दूर।</value>
+    </data>
+    <data name="HomeCardDevicesTitle" xml:space="preserve">
+        <value>हर डिवाइस</value>
+    </data>
+    <data name="HomeCardDevicesText" xml:space="preserve">
+        <value>फ़ोन, टैबलेट और डेस्कटॉप अपने असली साइज़ में, लाइट, डार्क और हर भाषा में।</value>
+    </data>
+    <data name="HomeCardStoresTitle" xml:space="preserve">
+        <value>स्टोर स्क्रीनशॉट</value>
+    </data>
+    <data name="HomeCardStoresText" xml:space="preserve">
+        <value>App Store, Google Play और Microsoft Store के लिए पिक्सेल-सटीक इमेज, बैकग्राउंड और कैप्शन के साथ।</value>
+    </data>
+    <data name="HomeCardHeadStartTitle" xml:space="preserve">
+        <value>शुरुआती बढ़त</value>
+    </data>
+    <data name="HomeCardHeadStartText" xml:space="preserve">
+        <value>दोबारा इस्तेमाल करने या सीखने के लिए तैयार पेज, जैसे POS डैशबोर्ड और शिफ़्ट प्लानर।</value>
+    </data>
+    <data name="HomeCardSafeTitle" xml:space="preserve">
+        <value>बेझिझक आज़माएँ</value>
+    </data>
+    <data name="HomeCardSafeText" xml:space="preserve">
+        <value>यहाँ कुछ भी आपके API या डेटाबेस से बात नहीं करता, इसलिए कोई आइडिया आपके ऐप या उसके डेटा को कभी नहीं बिगाड़ता।</value>
+    </data>
+    <data name="HomeCardManyAppsTitle" xml:space="preserve">
+        <value>कई ऐप्स</value>
+    </data>
+    <data name="HomeCardManyAppsText" xml:space="preserve">
+        <value>आपके सभी ऐप्स साथ-साथ, हर एक की अपनी थीम के साथ।</value>
+    </data>
+    <data name="HomeCardAgentsTitle" xml:space="preserve">
+        <value>कोई भी AI एजेंट</value>
+    </data>
+    <data name="HomeCardAgentsText" xml:space="preserve">
+        <value>Claude Code, Codex, Copilot, Gemini, Junie या Cursor। Claude Design या Figma की ज़रूरत नहीं।</value>
+    </data>
+    <data name="HomeCardCustomizeTitle" xml:space="preserve">
+        <value>वर्कबेंच को ही बदलें</value>
+    </data>
+    <data name="HomeCardCustomizeText" xml:space="preserve">
+        <value>अपने एजेंट से वे टूल, डिवाइस और स्थितियाँ जोड़ने को कहें जिनकी आपकी टीम को ज़रूरत है।</value>
+    </data>
+    <data name="HomeBoardsPointPages" xml:space="preserve">
+        <value>तीरों से जुड़े आपके ऐप के अपने पेजों पर एक प्रक्रिया</value>
+    </data>
+    <data name="ZoomIn" xml:space="preserve">
+        <value>ज़ूम इन</value>
+    </data>
+    <data name="ZoomOut" xml:space="preserve">
+        <value>ज़ूम आउट</value>
+    </data>
+    <data name="HomeWhyLiveText" xml:space="preserve">
+        <value>पेज की किसी भी जगह पर टिप्पणी लगाएँ, लिखकर या बोलकर। आपके अपने कंप्यूटर पर, आपका कोडिंग एजेंट उसे आपके लिखते-लिखते पाता है, पेज बदलता है, टिप्पणी पर जवाब देता है और उसे पूरा चिह्नित करता है। Claude Code, Codex, Copilot, Gemini, Junie और Cursor के साथ काम करता है।</value>
     </data>
 </root>

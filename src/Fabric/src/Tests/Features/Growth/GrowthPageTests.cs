@@ -9,8 +9,8 @@ namespace Bit.Fabric.Tests.Features.Growth;
 
 /// <summary>
 /// The growth page (bitfabric-internal/specs/growth.md) rendered in memory on a stand-in of its api: the figures it reads,
-/// another period built from the same counts with no second request, the one line on automated runs, an empty start and
-/// a failed load. GrowthPageUITests opens it in a browser.
+/// another period built from the same counts with no second request, the one line on automated runs, an empty start, a
+/// failed load, and the Projects tab's cards. GrowthPageUITests opens it in a browser.
 /// </summary>
 [TestClass, TestCategory("UITest")]
 public class GrowthPageTests
@@ -76,6 +76,75 @@ public class GrowthPageTests
 
         cut.WaitForAssertion(() => Assert.AreEqual("17", cut.Find(".hero-value").TextContent.Trim()));
     }
+
+    /// <summary>The Projects tab: the period's projects as cards, counted in its header, and read again for another period.</summary>
+    [TestMethod]
+    public async Task TheProjectsTab_Should_ShowThePeriodsProjects_AndReadThemAgainForAnotherPeriod()
+    {
+        var growth = A.Fake<IGrowthController>();
+        A.CallTo(() => growth.GetData(A<string?>._, A<CancellationToken>._)).Returns(Sample());
+        A.CallTo(() => growth.GetProjects(A<GrowthPeriod>._, A<string?>._, A<int?>._, A<CancellationToken>._)).Returns(Projects());
+
+        await using var server = await StartServer(growth);
+        await using var ctx = server.CreateBunitContext();
+
+        var cut = Render(ctx);
+
+        cut.WaitForAssertion(() => Assert.AreEqual("17", cut.Find(".hero-value").TextContent.Trim()));
+        var projectsTab = cut.FindAll("[role=tab]").Single(tab => tab.TextContent.Contains(AppStrings.GrowthProjects));
+        Assert.Contains("12", projectsTab.TextContent, "The month's projects made, as the Overview tab counts them.");
+        A.CallTo(() => growth.GetProjects(A<GrowthPeriod>._, A<string?>._, A<int?>._, A<CancellationToken>._)).MustNotHaveHappened();
+
+        projectsTab.Click();
+
+        cut.WaitForAssertion(() => Assert.HasCount(2, cut.FindAll(".project")));
+        var (licensed, inTrial) = (cut.FindAll(".project")[0].TextContent, cut.FindAll(".project")[1].TextContent);
+
+        Assert.Contains("Contoso.Shop", licensed);
+        Assert.Contains(AppStrings.GrowthStateLicensed, licensed);
+        Assert.Contains("Growth Labs", licensed);
+        Assert.AreEqual("PostgreSQL|aspire", string.Join("|", cut.FindAll(".project")[0].QuerySelectorAll(".choice").Select(choice => choice.TextContent.Trim())),
+            "A value, then an option that is on; one that is off or None isn't shown.");
+
+        Assert.Contains("Fabrikam.Crm", inTrial);
+        Assert.Contains(AppStrings.GrowthStateRunning, inTrial);
+        Assert.Contains(AppStrings.GrowthProjectNoOptions, inTrial);
+
+        A.CallTo(() => growth.GetProjects(GrowthPeriod.Month, A<string?>._, 0, A<CancellationToken>._)).MustHaveHappenedOnceExactly();
+
+        cut.FindAll("button").Single(button => button.TextContent.Trim() == AppStrings.GrowthWeek).Click();
+
+        cut.WaitForAssertion(() => A.CallTo(() => growth.GetProjects(GrowthPeriod.Week, A<string?>._, 0, A<CancellationToken>._)).MustHaveHappenedOnceExactly());
+    }
+
+    /// <summary>A licensed project that shared its options, and one in Trial that didn't.</summary>
+    private static GrowthProjectsDto Projects() => new()
+    {
+        Total = 2,
+        Projects =
+        [
+            new()
+            {
+                Id = Guid.NewGuid(),
+                Name = "Contoso.Shop",
+                MadeOn = DateTimeOffset.UtcNow.AddHours(-5),
+                Status = GrowthProjectStatus.Licensed,
+                TrialEndsOn = DateTimeOffset.UtcNow.AddDays(29),
+                LicensedOn = DateTimeOffset.UtcNow.AddHours(-1),
+                Teams = ["Growth Labs"],
+                Options = new() { ["database"] = "PostgreSQL", ["aspire"] = "True", ["sentry"] = "False", ["module"] = "None" },
+                Country = "NL"
+            },
+            new()
+            {
+                Id = Guid.NewGuid(),
+                Name = "Fabrikam.Crm",
+                MadeOn = DateTimeOffset.UtcNow.AddDays(-3),
+                Status = GrowthProjectStatus.Trial,
+                TrialEndsOn = DateTimeOffset.UtcNow.AddDays(27)
+            }
+        ]
+    };
 
     /// <summary>Seventeen projects over two months: in the last 30 days 10 Trials ended, 4 of them licensed.</summary>
     private static GrowthDataDto Sample() => new()

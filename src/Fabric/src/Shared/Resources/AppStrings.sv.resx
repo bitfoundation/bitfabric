@@ -545,10 +545,10 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>bit Fabric: Bygg med AI. Äg allt.</value>
   </data>
   <data name="HomePanelTitle" xml:space="preserve">
-    <value>Bygg alla dina appar</value>
+    <value>Din app börjar komplett</value>
   </data>
   <data name="HomePanelSubtitle" xml:space="preserve">
-    <value>med det du redan kan och älskar</value>
+    <value>och den är din från första dagen</value>
   </data>
   <data name="LearnMore" xml:space="preserve">
     <value>Läs mer</value>
@@ -1671,6 +1671,9 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   </data>
     <data name="OAuthErrorTwoFactorRequired" xml:space="preserve">
     <value>Den här applikationen kräver tvåfaktorsautentisering. Slå på den i dina kontoinställningar, logga in igen och börja sedan om från applikationen.</value>
+  </data>
+    <data name="OAuthErrorAccountChanged" xml:space="preserve">
+    <value>Du bytte konto efter att den här begäran visades. Granska den igen innan du auktoriserar den.</value>
   </data>
     <data name="OAuthConsentWorkspace" xml:space="preserve">
     <value>Arbetsyta</value>

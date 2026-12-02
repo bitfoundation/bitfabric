@@ -4,9 +4,10 @@ namespace Bit.Fabric.Client.Core.Components.Pages.Home.Parts;
 
 /// <summary>
 /// The home page's fact-check band (bitfabric-internal/specs/home-page.md, "The AI evaluation"): a prompt the visitor copies
-/// into their own AI, which reads the whole site in llms-full.txt, or the same as a web page at /llms-full when it can't read
-/// the file, whose address in the prompt opens that page for a curious visitor, in a new tab; and a button that opens bit Fabric's own assistant on the same
-/// evaluation. A common kind of business, picked as an example, fills in both, always as a real project to customize and
+/// into their own AI, which first calls EvaluateBitFabric on bit Fabric's public MCP server and goes back and forth with
+/// AskBitFabric, and only when it can't, reads the whole site in llms-full.txt, or the same as a web page at /llms-full when
+/// it can't read the file, whose address in the prompt opens that page for a curious visitor, in a new tab; and a button
+/// that opens bit Fabric's own assistant on the same evaluation. A common kind of business, picked as an example, fills in both, always as a real project to customize and
 /// keep building on.
 /// </summary>
 public partial class AppHomeFactCheck
@@ -30,14 +31,17 @@ public partial class AppHomeFactCheck
     private FactCheckExample Example(string icon, string name, string business, string needs)
         => new(icon, Localizer[name], Localizer[business], Localizer[needs]);
 
-    /// <summary>What the visitor pastes into their own AI, with this site's own addresses, and the picked example's business.</summary>
+    /// <summary>
+    /// What the visitor pastes into their own AI, with this site's own addresses and its api's public MCP server, which the AI
+    /// calls first, and the picked example's business.
+    /// </summary>
     private string Prompt
     {
         get
         {
             var site = new Uri(NavigationManager.BaseUri).GetLeftPart(UriPartial.Authority);
 
-            string prompt = Localizer[nameof(AppStrings.AppHomeFactCheckPrompt), site];
+            string prompt = Localizer[nameof(AppStrings.AppHomeFactCheckPrompt), site, PublicMcp.Address(AbsoluteServerAddress)];
 
             if (example is null)
                 return prompt;

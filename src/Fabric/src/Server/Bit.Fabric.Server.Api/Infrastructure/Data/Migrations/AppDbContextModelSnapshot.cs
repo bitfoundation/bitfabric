@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261130204642_AddTrialCountry";
+    public override string LastMigrationId => "20261201133423_Initial";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -92,15 +92,17 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     });
             });
 
-        modelBuilder.Entity("Bit.Fabric.Server.Api.Features.Evaluation.Models.EvaluationOutcome", b =>
+        modelBuilder.Entity("Bit.Fabric.Server.Api.Features.Evaluation.Models.EvaluationConcern", b =>
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("uuid")
                     .HasDefaultValueSql("uuidv7()");
 
-                b.Property<int>("Convinced")
-                    .HasColumnType("integer");
+                b.Property<string>("Concerns")
+                    .IsRequired()
+                    .HasMaxLength(1000)
+                    .HasColumnType("character varying(1000)");
 
                 b.Property<DateTimeOffset>("CreatedOn")
                     .HasColumnType("timestamp with time zone");
@@ -112,16 +114,11 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<int>("Source")
                     .HasColumnType("integer");
 
-                b.Property<string>("Summary")
-                    .IsRequired()
-                    .HasMaxLength(1000)
-                    .HasColumnType("character varying(1000)");
-
                 b.HasKey("Id");
 
                 b.HasIndex("Source", "CreatedOn");
 
-                b.ToTable("EvaluationOutcomes");
+                b.ToTable("EvaluationConcerns");
             });
 
         modelBuilder.Entity("Bit.Fabric.Server.Api.Features.Identity.Models.Role", b =>
@@ -1916,10 +1913,6 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<DateTimeOffset>("CreatedOn")
                     .HasColumnType("timestamp with time zone");
 
-                b.Property<string>("FirstCommit")
-                    .HasMaxLength(64)
-                    .HasColumnType("character varying(64)");
-
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(100)
@@ -1945,35 +1938,6 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasFilter("\"BitProjectId\" IS NOT NULL");
 
                 b.ToTable("Projects");
-            });
-
-        modelBuilder.Entity("Bit.Fabric.Server.Api.Features.Projects.Models.ProjectMember", b =>
-            {
-                b.Property<Guid>("ProjectId")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("uuid")
-                    .HasDefaultValueSql("uuidv7()");
-
-                b.Property<Guid>("UserId")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("uuid")
-                    .HasDefaultValueSql("uuidv7()");
-
-                b.Property<DateTimeOffset>("AddedOn")
-                    .HasColumnType("timestamp with time zone");
-
-                b.Property<Guid>("TenantId")
-                    .HasColumnType("uuid");
-
-                b.HasKey("ProjectId", "UserId");
-
-                b.HasIndex("UserId");
-
-                b.HasIndex("TenantId", "ProjectId");
-
-                b.HasIndex("TenantId", "UserId");
-
-                b.ToTable("ProjectMembers");
             });
 
         modelBuilder.Entity("Bit.Fabric.Server.Api.Features.PushNotification.PushNotificationSubscription", b =>
@@ -2107,14 +2071,10 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("timestamp with time zone");
 
                 b.Property<Guid>("TenantId")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("uuid")
-                    .HasDefaultValueSql("uuidv7()");
+                    .HasColumnType("uuid");
 
                 b.Property<Guid>("UserId")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("uuid")
-                    .HasDefaultValueSql("uuidv7()");
+                    .HasColumnType("uuid");
 
                 b.HasKey("Id");
 
@@ -3298,43 +3258,6 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("Tenant");
             });
 
-        modelBuilder.Entity("Bit.Fabric.Server.Api.Features.Projects.Models.ProjectMember", b =>
-            {
-                b.HasOne("Bit.Fabric.Server.Api.Features.Tenants.Tenant", "Tenant")
-                    .WithMany()
-                    .HasForeignKey("TenantId")
-                    .OnDelete(DeleteBehavior.NoAction)
-                    .IsRequired();
-
-                b.HasOne("Bit.Fabric.Server.Api.Features.Identity.Models.User", "User")
-                    .WithMany()
-                    .HasForeignKey("UserId")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
-
-                b.HasOne("Bit.Fabric.Server.Api.Features.Projects.Models.Project", "Project")
-                    .WithMany("Members")
-                    .HasForeignKey("TenantId", "ProjectId")
-                    .HasPrincipalKey("TenantId", "Id")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
-
-                b.HasOne("Bit.Fabric.Server.Api.Features.Tenants.TenantMembership", "Membership")
-                    .WithMany()
-                    .HasForeignKey("TenantId", "UserId")
-                    .HasPrincipalKey("TenantId", "UserId")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
-
-                b.Navigation("Membership");
-
-                b.Navigation("Project");
-
-                b.Navigation("Tenant");
-
-                b.Navigation("User");
-            });
-
         modelBuilder.Entity("Bit.Fabric.Server.Api.Features.PushNotification.PushNotificationSubscription", b =>
             {
                 b.HasOne("Bit.Fabric.Server.Api.Features.Tenants.Tenant", "Tenant")
@@ -3463,8 +3386,6 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
         modelBuilder.Entity("Bit.Fabric.Server.Api.Features.Projects.Models.Project", b =>
             {
                 b.Navigation("Licenses");
-
-                b.Navigation("Members");
 
                 b.Navigation("Monitorings");
             });

@@ -88,7 +88,7 @@ public partial class HomePageSeoTests
         Assert.Contains("<html lang=\"fa-IR\"", persianHtml);
         var persian = PlainText(persianHtml);
         Assert.Contains(AppStrings.ResourceManager.GetString(nameof(AppStrings.CliLead), new CultureInfo("fa-IR"))!, persian, "The Persian page has its Persian lead.");
-        foreach (var install in AppCliGuide.Installs(localizer))
+        foreach (var install in AppCliGuide.Installs(localizer, TestBitCliInstallVersion.Version))
         {
             Assert.Contains(install.Line, persian, $"The Persian page gives \"{install.Line}\" as it is typed.");
         }
@@ -159,7 +159,7 @@ public partial class HomePageSeoTests
             .. AppCliGuide.Conversation(localizer).SelectMany(turn => new[] { turn.Ask, turn.Command, turn.Reply }),
             .. AppCliGuide.YourAI(localizer).SelectMany(tile => new[] { tile.Title, tile.Text }),
             .. AppCliGuide.Commands(localizer).SelectMany(command => new[] { command.Command, command.Text }),
-            .. AppCliGuide.Installs(localizer).SelectMany(install => new[] { install.Title, install.Text, install.Line }),
+            .. AppCliGuide.Installs(localizer, TestBitCliInstallVersion.Version).SelectMany(install => new[] { install.Title, install.Text, install.Line }),
             .. AppCliGuide.Check(localizer).SelectMany(tile => new[] { tile.Title, tile.Text }),
             AppCliGuide.AttestationLine,
             AppCliGuide.TelemetryOffLine,

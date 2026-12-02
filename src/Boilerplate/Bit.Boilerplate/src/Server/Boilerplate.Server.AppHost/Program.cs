@@ -149,7 +149,8 @@ serverWebProject.WithReference(redisPersistent).WaitFor(redisPersistent);
 //#endif
 
 //#if (cloudflare == true)
-// cloudflared connects straight to the projects (no reverse proxy) - possible now that RemoveWildcardEndpoints drops http2.
+// Published, cloudflared connects straight to the projects (no reverse proxy). Running, there is no tunnel: bit share gives
+// the app a public link when the user asks for one.
 builder.AddCloudflareTunnels(serverWebProject, landingPageProject
     //#if (api == "Standalone")
     , serverApiProject
@@ -188,13 +189,6 @@ if (builder.ExecutionContext.IsRunMode) // The following project is only added f
     serverWebProject.WithReference(mailpit);
     //#endif
     landingPageProject.WithReference(mailpit);
-
-    //#if (cloudflare == true)
-    builder.AddCloudflareQuickTunnel("cloudflare-tunnel-landingpage")
-        .WithReference(landingPageProject)
-        .WaitFor(landingPageProject)
-        .WithExplicitStart();
-    //#endif
 
     if (OperatingSystem.IsWindows())
     {

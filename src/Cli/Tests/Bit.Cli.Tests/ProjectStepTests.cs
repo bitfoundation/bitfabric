@@ -787,6 +787,7 @@ public class ProjectStepTests
 
         StringAssert.Contains(host.FlatOutput, "Running http://localhost:6030 The Workbench http://localhost:7030 The landing page https://localhost:17030/login?t=abc Aspire dashboard http://localhost:5030 The app");
         StringAssert.Contains(host.FlatOutput, "They keep running while this terminal is open. Close it, or press Ctrl+C, to stop the project, the Workbench and the landing page.");
+        StringAssert.Contains(host.FlatOutput, "For a link that opens on another device, like your phone, run bit share http://localhost:5030 in another terminal.");
         StringAssert.Contains(host.FlatOutput, "Stopping the project, the Workbench and the landing page");
         CollectionAssert.AreEquivalent(new[] { ("workbench", true), ("landing page", true), ("project", true) }, stopped);
         Assert.IsEmpty(host.Runner.Detached, "Each one opened in the browser as soon as it started.");

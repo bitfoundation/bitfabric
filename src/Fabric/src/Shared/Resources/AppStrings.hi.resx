@@ -545,10 +545,10 @@
     <value>bit Fabric: AI के साथ बनाएँ। हर चीज़ का स्वामित्व आपका हो।</value>
   </data>
   <data name="HomePanelTitle" xml:space="preserve">
-    <value>अपने सभी ऐप्स बनाएँ</value>
+    <value>आपका ऐप पूरी सुविधाओं के साथ शुरू होता है</value>
   </data>
   <data name="HomePanelSubtitle" xml:space="preserve">
-    <value>उस चीज़ का उपयोग करके जो आप पहले से जानते और पसंद करते हैं</value>
+    <value>और यह पहले दिन से आपका है</value>
   </data>
   <data name="LearnMore" xml:space="preserve">
     <value>और जानें</value>
@@ -1671,6 +1671,9 @@
   </data>
     <data name="OAuthErrorTwoFactorRequired" xml:space="preserve">
     <value>इस एप्लिकेशन के लिए दो-कारक प्रमाणीकरण ज़रूरी है। इसे अपने खाते की सेटिंग्स में चालू करें, दोबारा साइन इन करें, फिर एप्लिकेशन से नए सिरे से शुरू करें।</value>
+  </data>
+    <data name="OAuthErrorAccountChanged" xml:space="preserve">
+    <value>यह अनुरोध दिखाए जाने के बाद आपने खाता बदल दिया। इसे अधिकृत करने से पहले इसे फिर से देखें।</value>
   </data>
     <data name="OAuthConsentWorkspace" xml:space="preserve">
     <value>कार्यक्षेत्र</value>
