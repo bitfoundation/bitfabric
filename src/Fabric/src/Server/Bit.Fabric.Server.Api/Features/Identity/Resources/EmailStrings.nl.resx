@@ -124,4 +124,169 @@
   <data name="DefaultFromName" xml:space="preserve">
     <value>bit Fabric</value>
   </data>
+  <data name="EmailGreeting" xml:space="preserve">
+    <value>Hoi {0},</value>
+  </data>
+  <data name="EmailGreetingNoName" xml:space="preserve">
+    <value>Hoi,</value>
+  </data>
+  <data name="EmailFooterCompany" xml:space="preserve">
+    <value>BitPlatform, Leeuwarden, Nederland</value>
+  </data>
+  <data name="EmailButtonFallbackLead" xml:space="preserve">
+    <value>Werkt de knop niet?</value>
+  </data>
+  <data name="EmailButtonFallbackLink" xml:space="preserve">
+    <value>Open deze link</value>
+  </data>
+  <data name="EmailCodeValidOneMinute" xml:space="preserve">
+    <value>De code werkt één minuut.</value>
+  </data>
+  <data name="EmailCodeValidMinutes" xml:space="preserve">
+    <value>De code werkt {0} minuten.</value>
+  </data>
+  <data name="EmailCodeValidHours" xml:space="preserve">
+    <value>De code werkt {0} uur.</value>
+  </data>
+  <data name="SignInButton" xml:space="preserve">
+    <value>Aanmelden</value>
+  </data>
+  <data name="ConfirmEmailSubject" xml:space="preserve">
+    <value>{0} is je bevestigingscode voor bit Fabric</value>
+  </data>
+  <data name="ConfirmEmailHeading" xml:space="preserve">
+    <value>Bevestig je e-mailadres</value>
+  </data>
+  <data name="ConfirmEmailPreheader" xml:space="preserve">
+    <value>Voer de code in bij bit Fabric, of bevestig met één klik.</value>
+  </data>
+  <data name="ConfirmEmailCodeIntro" xml:space="preserve">
+    <value>Voer deze code in bij bit Fabric om {0} te bevestigen:</value>
+  </data>
+  <data name="ConfirmEmailButtonIntro" xml:space="preserve">
+    <value>Of bevestig het met één klik:</value>
+  </data>
+  <data name="ConfirmEmailButton" xml:space="preserve">
+    <value>E-mailadres bevestigen</value>
+  </data>
+  <data name="ConfirmEmailWhy" xml:space="preserve">
+    <value>Je krijgt deze e-mail omdat {0} zojuist aan een bit Fabric-account is toegevoegd. Als jij dat niet was, kun je hem negeren.</value>
+  </data>
+  <data name="ResetPasswordCodeSubject" xml:space="preserve">
+    <value>{0} is je code om je wachtwoord voor bit Fabric opnieuw in te stellen</value>
+  </data>
+  <data name="ResetPasswordHeading" xml:space="preserve">
+    <value>Stel je wachtwoord opnieuw in</value>
+  </data>
+  <data name="ResetPasswordPreheader" xml:space="preserve">
+    <value>Voer de code in op de resetpagina, of stel het opnieuw in met één klik.</value>
+  </data>
+  <data name="ResetPasswordCodeIntro" xml:space="preserve">
+    <value>We hebben een verzoek gekregen om je wachtwoord opnieuw in te stellen. Voer deze code in op de resetpagina:</value>
+  </data>
+  <data name="ResetPasswordButtonIntro" xml:space="preserve">
+    <value>Of stel het opnieuw in met één klik:</value>
+  </data>
+  <data name="ResetPasswordButton" xml:space="preserve">
+    <value>Wachtwoord opnieuw instellen</value>
+  </data>
+  <data name="ResetPasswordWhy" xml:space="preserve">
+    <value>Als je hier niet om hebt gevraagd, kun je deze e-mail negeren. Je wachtwoord blijft zoals het is.</value>
+  </data>
+  <data name="OtpCodeSubject" xml:space="preserve">
+    <value>{0} is je aanmeldcode voor bit Fabric</value>
+  </data>
+  <data name="OtpHeading" xml:space="preserve">
+    <value>Je aanmeldcode</value>
+  </data>
+  <data name="OtpPreheader" xml:space="preserve">
+    <value>Voer de code in op de aanmeldpagina, of meld je aan met één klik.</value>
+  </data>
+  <data name="OtpCodeIntro" xml:space="preserve">
+    <value>Voer deze code in op de aanmeldpagina:</value>
+  </data>
+  <data name="OtpButtonIntro" xml:space="preserve">
+    <value>Of meld je aan met één klik:</value>
+  </data>
+  <data name="OtpWhy" xml:space="preserve">
+    <value>Iemand heeft gevraagd om zich met dit e-mailadres aan te melden bij bit Fabric. Als jij dat niet was, kun je deze e-mail negeren.</value>
+  </data>
+  <data name="TwoFactorCodeSubject" xml:space="preserve">
+    <value>{0} is je 2FA-code voor bit Fabric</value>
+  </data>
+  <data name="TwoFactorHeading" xml:space="preserve">
+    <value>Voltooi het aanmelden</value>
+  </data>
+  <data name="TwoFactorPreheader" xml:space="preserve">
+    <value>Voer deze code in om het aanmelden te voltooien.</value>
+  </data>
+  <data name="TwoFactorCodeIntro" xml:space="preserve">
+    <value>Voer deze code in om het aanmelden te voltooien:</value>
+  </data>
+  <data name="TwoFactorWhy" xml:space="preserve">
+    <value>Als je je nu niet aanmeldt, heeft iemand misschien je aanmeldgegevens. Wijzig je wachtwoord in de instellingen van je account.</value>
+  </data>
+  <data name="ElevatedAccessCodeSubject" xml:space="preserve">
+    <value>{0} is je verificatiecode voor bit Fabric</value>
+  </data>
+  <data name="ElevatedAccessHeading" xml:space="preserve">
+    <value>Bevestig dat jij het bent</value>
+  </data>
+  <data name="ElevatedAccessPreheader" xml:space="preserve">
+    <value>Voer deze code in om door te gaan met een belangrijke wijziging aan je account.</value>
+  </data>
+  <data name="ElevatedAccessCodeIntro" xml:space="preserve">
+    <value>Om je account veilig te houden, vraagt bit Fabric om deze code vóór een belangrijke wijziging. Voer hem in bij bit Fabric:</value>
+  </data>
+  <data name="ElevatedAccessWhy" xml:space="preserve">
+    <value>Als je niet om deze code hebt gevraagd, kun je deze e-mail negeren.</value>
+  </data>
+  <data name="AccountExistsSubject" xml:space="preserve">
+    <value>Je hebt al een bit Fabric-account</value>
+  </data>
+  <data name="AccountExistsHeading" xml:space="preserve">
+    <value>Je hebt al een account</value>
+  </data>
+  <data name="AccountExistsPreheader" xml:space="preserve">
+    <value>Iemand probeerde zich met dit e-mailadres te registreren. Meld je in plaats daarvan aan.</value>
+  </data>
+  <data name="AccountExistsBody" xml:space="preserve">
+    <value>Iemand probeerde zich zojuist te registreren met dit e-mailadres, dat al een bit Fabric-account heeft. Als jij het was, meld je dan in plaats daarvan aan:</value>
+  </data>
+  <data name="AccountExistsForgotLead" xml:space="preserve">
+    <value>Wachtwoord vergeten?</value>
+  </data>
+  <data name="AccountExistsForgotLink" xml:space="preserve">
+    <value>Stel het opnieuw in</value>
+  </data>
+  <data name="AccountExistsWhy" xml:space="preserve">
+    <value>Als jij het niet was, kun je deze e-mail negeren. Er is niets aan je account gewijzigd.</value>
+  </data>
+  <data name="TeamInvitationSubject" xml:space="preserve">
+    <value>{0} heeft je uitgenodigd voor het team {1} op bit Fabric</value>
+  </data>
+  <data name="TeamInvitationHeading" xml:space="preserve">
+    <value>Word lid van {0} op bit Fabric</value>
+  </data>
+  <data name="TeamInvitationPreheader" xml:space="preserve">
+    <value>Open de uitnodiging en meld je aan om lid te worden.</value>
+  </data>
+  <data name="TeamInvitationBody" xml:space="preserve">
+    <value>{0} heeft je uitgenodigd om lid te worden van het team {1}. Open de uitnodiging en meld je aan om lid te worden.</value>
+  </data>
+  <data name="TeamInvitationButton" xml:space="preserve">
+    <value>Word lid van het team</value>
+  </data>
+  <data name="TeamInvitationWhy" xml:space="preserve">
+    <value>Je krijgt dit omdat {0} je e-mailadres heeft ingevoerd. Als je die persoon niet kent, kun je deze e-mail negeren.</value>
+  </data>
+  <data name="ScansEmailHeading" xml:space="preserve">
+    <value>De scans van deze week</value>
+  </data>
+  <data name="AlertEmailButton" xml:space="preserve">
+    <value>Openen in bit Fabric</value>
+  </data>
+  <data name="AlertEmailWhy" xml:space="preserve">
+    <value>Je krijgt dit omdat de waarschuwingen van {0} zijn ingesteld om jou te e-mailen. Open het tabblad Waarschuwingen ervan om dat te wijzigen.</value>
+  </data>
 </root>
