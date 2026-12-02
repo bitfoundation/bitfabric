@@ -244,6 +244,9 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
     public Task<StepResult> NativeRestoreAsync(Action<string> progress, CancellationToken cancellationToken)
         => RestoreAsync(Path.GetFileName(project.Solution), "the native apps' NuGet packages", progress, cancellationToken);
 
+    public Task<StepResult> RestoreProjectAsync(string path, Action<string> progress, CancellationToken cancellationToken)
+        => RestoreAsync(path, "NuGet packages", progress, cancellationToken);
+
     private async Task<StepResult> RestoreAsync(string path, string what, Action<string> progress, CancellationToken cancellationToken)
     {
         string[] arguments = ["restore", path, .. BuildProperties];
