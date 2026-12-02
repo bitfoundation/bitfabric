@@ -22,7 +22,7 @@
                        your data" in step with what is switched on, and the date above with every change. *@
 
                     <BitText Typography="BitTypography.H3">Privacy Notice and Terms of Use</BitText>
-                    <BitText Typography="BitTypography.Body2">Last updated: 1 December 2026</BitText>
+                    <BitText Typography="BitTypography.Body2">Last updated: 2 December 2026</BitText>
 
                     <BitText Typography="BitTypography.H5">Who is responsible for your data</BitText>
                     <BitText Typography="BitTypography.Body1">
@@ -75,8 +75,9 @@
                         </li>
                         <li>
                             <BitText Typography="BitTypography.Body1">
-                                <b>Push notification registrations</b> - a device identifier and the address your device's
-                                push service delivers to, so we can notify you (consent, given by enabling notifications).
+                                <b>Push notification registrations</b> - a device identifier, the address your device's
+                                push service delivers to, and the IP address it registered from with the country and city our
+                                CDN reports for it, so we can notify you (consent, given by enabling notifications).
                                 A registration expires one month after it was last renewed.
                             </BitText>
                         </li>
@@ -100,23 +101,23 @@
                         <li>
                             <BitText Typography="BitTypography.Body1">
                                 <b>Your conversations with the AI assistant</b>, including anything you type, attach or say
-                                to it, which are sent to the AI provider named below to produce a reply (legitimate
+                                to it, which are sent to the AI providers named below to produce a reply (legitimate
                                 interests in offering the feature). A message you dictate and an answer you have read aloud
-                                pass through our servers to that provider and are not stored by us. In a voice call your
-                                device connects to the provider directly, so it also sees your device's IP address, and we
-                                give it a pseudonymous identifier derived from your account so it can detect abuse. Your
-                                voice is used only to understand what you say, never to identify you. Do not put anything in
-                                a chat that you would not want leaving our systems. What that provider keeps, and for how
-                                long, is governed by its own terms.
+                                pass through our servers to the provider that handles them and are not stored by us. In a voice call your
+                                device connects to OpenAI directly, so it also sees your device's IP address, and we give it
+                                a pseudonymous identifier derived from your account so it can detect abuse. Your voice is
+                                used only to understand what you say, never to identify you. Do not put anything in a chat
+                                that you would not want leaving our systems. What each provider keeps, and for how long, is
+                                governed by its own terms.
                             </BitText>
                         </li>
                         <li>
                             <BitText Typography="BitTypography.Body1">
                                 <b>A request for a human to follow up</b>, if the assistant cannot resolve your issue and you
                                 send one - the e-mail address or phone number you enter, or your account's if you are signed
-                                in, and a summary of the conversation, which you can edit before sending. We hold this to
-                                answer your request (steps taken at your request) and delete it once your request has been
-                                dealt with.
+                                in, and a summary of the conversation, which you can edit before sending. It reaches our team
+                                as an e-mail. We hold this to answer your request (steps taken at your request) and delete it
+                                once your request has been dealt with.
                             </BitText>
                         </li>
                         <li>
@@ -129,6 +130,27 @@
                                 their app (legitimate interests). Our servers don't keep the conversation, the question or
                                 the answer, and concerns that name an e-mail address, a phone number or a site are not kept
                                 at all.
+                            </BitText>
+                        </li>
+                        <li>
+                            <BitText Typography="BitTypography.Body1">
+                                <b>bit CLI's error reports</b>, while you use bit CLI on your computer and until you turn them
+                                off - a random identifier for your installation, the command, how it ended, your operating
+                                system and versions, and what failed, never your name, your files or your project's code. We
+                                hold these to find and fix what fails on computers we never see (legitimate interests).
+                                <code>bit telemetry off</code> or <code>DO_NOT_TRACK=1</code> turns them off. With
+                                <code>bit telemetry all</code>, or a yes to the question the first <code>bit new</code> asks,
+                                they also carry the template options, tools and IDE you pick.
+                            </BitText>
+                        </li>
+                        <li>
+                            <BitText Typography="BitTypography.Body1">
+                                <b>Your project's trial and license</b>, when <code>bit new</code> creates a project - its
+                                identifier, its name and the identifier of its first commit, which the license is tied to
+                                (contract). While bit CLI's telemetry is on and you didn't say no to that question, the trial
+                                also carries the template options you chose and the country the request came from, which
+                                show us which parts of bit Boilerplate projects use, and where (legitimate interests). Kept
+                                as long as the project's license.
                             </BitText>
                         </li>
                         <li>
@@ -154,14 +176,14 @@
                         case the transfer relies on the safeguards permitted by Chapter V of the GDPR.
                     </BitText>
                     <ul>
-                        <li><BitText Typography="BitTypography.Body1"><b>Cloudflare</b> - sits in front of this service, so every request passes through it. It also tells us the approximate country and city of your IP address, and caches some responses at its edge. It also stores our backups.</BitText></li>
-                        <li><BitText Typography="BitTypography.Body1"><b>Our e-mail provider</b> - delivers the messages we send you.</BitText></li>
+                        <li><BitText Typography="BitTypography.Body1"><b>Cloudflare</b> - like many of the web's most popular sites, we serve this service through Cloudflare's network, which guards it against attacks with its DDoS protection and web application firewall, and makes it faster by caching some responses close to you. Your requests pass through it on their way to us, and it tells us the approximate country and city of your IP address. It also stores our backups.</BitText></li>
+                        <li><BitText Typography="BitTypography.Body1"><b>Our e-mail provider</b> - delivers the messages we send you, and the follow-up requests you send our team from the assistant.</BitText></li>
                         <li><BitText Typography="BitTypography.Body1"><b>Our SMS provider</b> - delivers text messages, where you gave us a phone number.</BitText></li>
                         <li><BitText Typography="BitTypography.Body1"><b>Our hosting and storage providers</b> - run the servers and store the files.</BitText></li>
                         <li><BitText Typography="BitTypography.Body1"><b>Firebase Cloud Messaging (Google) and Apple Push Notification service</b> - carry push notifications to your device.</BitText></li>
-                        <li><BitText Typography="BitTypography.Body1"><b>The AI provider configured for this deployment</b> - receives the content of your conversations with the assistant, and any audio or images you send it. During a voice call your device connects to it directly.</BitText></li>
-                        <li><BitText Typography="BitTypography.Body1"><b>Our support tool</b> - receives the follow-up requests you send from the assistant.</BitText></li>
-                        <li><BitText Typography="BitTypography.Body1"><b>Azure Application Insights (Microsoft)</b> - stores the technical logs described above, apart from your IP address: error reports and how long pages and requests take. Only if you agree to usage analytics, it also receives telemetry about how the app is used.</BitText></li>
+                        <li><BitText Typography="BitTypography.Body1"><b>Our AI providers</b> - Anthropic, whose Claude writes the assistant's replies; OpenAI, which turns what you say into text and runs voice calls; and OpenRouter, which reads answers aloud in xAI's voices. Each receives the part of your conversation it works on, with any audio or images you send. During a voice call your device connects to OpenAI directly.</BitText></li>
+                        <li><BitText Typography="BitTypography.Body1"><b>DeepWiki (Cognition) and Microsoft Learn (Microsoft)</b> - receive the questions an AI asks our public MCP server about a GitHub repository or about Microsoft's documentation, so they can answer them.</BitText></li>
+                        <li><BitText Typography="BitTypography.Body1"><b>Azure Application Insights (Microsoft)</b> - stores the technical logs described above, with the IP address of a request that failed, and how long pages and requests take, and bit CLI's error reports. Only if you agree to usage analytics, it also receives telemetry about how the app is used.</BitText></li>
                     </ul>
 
                     <BitText Typography="BitTypography.H5">Cookies and what we store on your device</BitText>

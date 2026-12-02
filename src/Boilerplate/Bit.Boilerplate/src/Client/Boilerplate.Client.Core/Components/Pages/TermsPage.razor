@@ -24,7 +24,7 @@
                        below, and keep "Who else receives your data" in step with what you switch on. *@
 
                     <BitText Typography="BitTypography.H3">Privacy Notice and Terms of Use</BitText>
-                    <BitText Typography="BitTypography.Body2">Last updated: 14 September 2026</BitText>
+                    <BitText Typography="BitTypography.Body2">Last updated: 2 December 2026</BitText>
 
                     <BitText Typography="BitTypography.H5">Who is responsible for your data</BitText>
                     <BitText Typography="BitTypography.Body1">
@@ -90,8 +90,12 @@
                         @*#if (notification == true)*@
                         <li>
                             <BitText Typography="BitTypography.Body1">
-                                <b>Push notification registrations</b> - a device identifier and the address your device's
-                                push service delivers to, so we can notify you (consent, given by enabling notifications).
+                                <b>Push notification registrations</b> - a device identifier, the address your device's
+                                push service delivers to, and the IP address it registered from,
+                                @*#if (cloudflare == true)*@
+                                with the country and city our CDN reports for it,
+                                @*#endif*@
+                                so we can notify you (consent, given by enabling notifications).
                                 A registration expires one month after it was last renewed.
                             </BitText>
                         </li>
@@ -151,7 +155,7 @@
                     </BitText>
                     <ul>
                         @*#if (cloudflare == true)*@
-                        <li><BitText Typography="BitTypography.Body1"><b>Cloudflare</b> - sits in front of this service, so every request passes through it. It also tells us the approximate country and city of your IP address, and caches some responses at its edge.</BitText></li>
+                        <li><BitText Typography="BitTypography.Body1"><b>Cloudflare</b> - like many of the web's most popular sites, we serve this service through Cloudflare's network, which guards it against attacks with its DDoS protection and web application firewall, and makes it faster by caching some responses close to you. Your requests pass through it on their way to us, and it tells us the approximate country and city of your IP address.</BitText></li>
                         @*#endif*@
                         <li><BitText Typography="BitTypography.Body1"><b>Our e-mail provider</b> - delivers the messages we send you.</BitText></li>
                         <li><BitText Typography="BitTypography.Body1"><b>Our SMS provider</b> - delivers text messages, where you gave us a phone number.</BitText></li>
