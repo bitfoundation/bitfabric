@@ -20,6 +20,9 @@ public partial class ProjectConnected
 
     [Parameter, EditorRequired] public Guid MonitoringId { get; set; }
 
+    /// <summary>The project whose page it was added on, if any; the first round may have put it in another (See ProjectLinker).</summary>
+    [Parameter] public Guid? AddedTo { get; set; }
+
     [AutoInject] private IMonitoringsController monitoringsController = default!;
     [AutoInject] private IPushNotificationService pushNotificationService = default!;
     [AutoInject] private NotificationPreferenceService notificationPreferenceService = default!;
