@@ -25,9 +25,7 @@ public partial class RetryDelegatingHandler(HttpMessageHandler handler)
                 if (request.HasNoRetryPolicyAttribute())
                     throw;
 
-                // Only a request that changes nothing is sent again. A POST, PUT, PATCH or DELETE can fail after the server
-                // did its work, as a 500 or a gateway's 504 may come after the email or SMS went out or the password changed,
-                // and sending it again would do the work again, or fail because it was done.
+                // A POST, PUT, PATCH or DELETE may fail after the server did its work, so only a read is sent again.
                 if (IsSafe(request.Method) is false)
                     throw;
 
@@ -62,7 +60,6 @@ public partial class RetryDelegatingHandler(HttpMessageHandler handler)
         throw null; // Unreachable: Throw() above never returns, but the compiler cannot know that.
     }
 
-    /// <summary>The methods that only read, which sending twice can't change anything with.</summary>
     private static bool IsSafe(HttpMethod method) => method == HttpMethod.Get || method == HttpMethod.Head || method == HttpMethod.Options;
 
     /// <summary>
