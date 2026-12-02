@@ -51,6 +51,16 @@ public sealed class TestHost : IDisposable
         Services.License.ChecksCommands = checksLicenses;
         // No test reaches bit Fabric: one that asks it for a license gets bit Fabric of its own (See FakeBitFabric).
         Services.License.Http = BitFabric;
+        // Every name resolves at once, so bit share's tests don't wait on DNS for a link that's made up
+        Services.ResolvesHost = (_, _) => Task.FromResult(true);
+        // No test downloads a tool, such as the cloudflared bit setup installs, unless it answers the download itself
+        Services.Http = new Offline();
+    }
+
+    private sealed class Offline : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+            => throw new HttpRequestException($"The tests are offline: {request.RequestUri}");
     }
 
     /// <summary>What answers bit's requests to bit Fabric: nothing, as offline, until a test sets it up.</summary>
@@ -87,6 +97,15 @@ public sealed class TestHost : IDisposable
         Runner.On("dotnet", "--version", 0, TemplateRequirements.Embedded.Sdk?.Version ?? "11.0.100");
         Runner.On("dotnet", "nuget list source", 0, "Registered Sources:\n  1.  nuget.org [Enabled]\n      https://api.nuget.org/v3/index.json\n");
         Runner.Executables["code"] = typeof(TestHost).Assembly.Location;
+        GiveCloudflared();
+    }
+
+    /// <summary>Puts a stand-in for bit's own cloudflared, and its settings, in bit's tools folder, where bit share runs it from.</summary>
+    public void GiveCloudflared()
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(Bit.Cli.Tools.Cloudflared.ExecutablePath(Environment))!);
+        File.WriteAllText(Bit.Cli.Tools.Cloudflared.ExecutablePath(Environment), "");
+        File.WriteAllText(Bit.Cli.Tools.Cloudflared.ConfigPath(Environment), "");
     }
 
     public async Task<int> RunAsync(params string[] args)

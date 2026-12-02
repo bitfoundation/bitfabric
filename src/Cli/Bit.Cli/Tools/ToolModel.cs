@@ -127,6 +127,12 @@ public sealed record ToolAction
 
     public required IReadOnlyList<ProcessSpec> Commands { get; init; }
 
+    /// <summary>
+    /// Installs a tool bit downloads itself into its tools folder, such as cloudflared, in place of <see cref="Commands"/>: it's given
+    /// what sends the requests and a callback for the download's progress.
+    /// </summary>
+    public Func<HttpMessageHandler, Action<string>, CancellationToken, Task>? Download { get; init; }
+
     public IReadOnlyList<ProcessSpec> Fallback { get; init; } = [];
 
     public Elevation Elevation { get; init; }

@@ -14,6 +14,7 @@ public class ToolTests
     {
         using var host = new TestHost(HostOs.Linux);
         AllInstalled(host.Runner);
+        host.GiveCloudflared();
 
         var checks = await CheckAsync(host, new ToolNeeds { Aspire = true });
 
@@ -1545,6 +1546,81 @@ public class ToolTests
     }
 
     [TestMethod]
+    public async Task Cloudflared_Should_BeInstalledUpFrontForBitShareButNotInCi()
+    {
+        using var host = new TestHost(HostOs.Windows);
+        AllInstalled(host.Runner);
+
+        var cloudflared = (await CheckAsync(host, new ToolNeeds { Aspire = true })).Single(c => c.Tool.Id == "cloudflared");
+        Assert.AreEqual(ToolState.Missing, cloudflared.Status.State);
+        Assert.IsTrue(cloudflared.Needed, "bit setup and bit new install it by default, as the project's AGENTS.md has agents offer a bit share link.");
+        Assert.AreEqual(Elevation.None, cloudflared.Action!.Elevation);
+        Assert.IsNotNull(cloudflared.Action.Download, "It's bit share's own download, into bit's tools folder.");
+        Assert.AreEqual(0, cloudflared.Action.Commands.Count);
+
+        host.GiveCloudflared();
+        var installed = (await CheckAsync(host, new ToolNeeds { Aspire = true })).Single(c => c.Tool.Id == "cloudflared");
+        Assert.AreEqual(ToolStatus.Installed(Cloudflared.Version), installed.Status);
+
+        using var ci = new TestHost(HostOs.Linux, variables: new Dictionary<string, string> { ["GITHUB_ACTIONS"] = "true" });
+        AllInstalled(ci.Runner);
+        Assert.IsFalse((await CheckAsync(ci, new ToolNeeds { Aspire = true })).Any(c => c.Tool.Id == "cloudflared"));
+    }
+
+    [TestMethod]
+    public async Task Cloudflared_Should_FollowTheToolsOptionsLikeTheRest()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        AllInstalled(host.Runner);
+        host.Runner.NotFound("node");
+        var needs = new ToolNeeds { Aspire = true };
+
+        var byDefault = await NewWorkflow.ChooseToolsAsync(host.Services, needs, [], requestedGiven: false, interactive: false, hardware: null, CancellationToken.None);
+        CollectionAssert.AreEquivalent(new[] { "node", "cloudflared" }, byDefault.Select(c => c.Tool.Id).ToArray());
+
+        var named = await NewWorkflow.ChooseToolsAsync(host.Services, needs, ["node"], requestedGiven: true, interactive: false, hardware: null, CancellationToken.None);
+        CollectionAssert.AreEqual(new[] { "node" }, named.Select(c => c.Tool.Id).ToArray());
+
+        var onlyIt = await NewWorkflow.ChooseToolsAsync(host.Services, needs, ["cloudflared"], requestedGiven: true, interactive: false, hardware: null, CancellationToken.None);
+        CollectionAssert.AreEqual(new[] { "cloudflared" }, onlyIt.Select(c => c.Tool.Id).ToArray());
+    }
+
+    [TestMethod]
+    public async Task ACloudflaredThatDoesntDownload_Should_BeAWarningThatLeavesNothingBehind()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        AllInstalled(host.Runner);
+        var needs = new ToolNeeds { Aspire = true };
+        var cloudflared = (await CheckAsync(host, needs)).Single(c => c.Tool.Id == "cloudflared");
+        var planted = new byte[3 * 1024 * 1024];
+        using var handler = new Download(planted);
+        host.Services.Http = handler;
+        var checkedCalls = host.Runner.Calls.Count;
+
+        var steps = new StepRunner(host.Services);
+        await new ToolInstaller(host.Services, steps).InstallAsync([cloudflared], new ToolContext(host.Environment, host.Runner, needs, PackageManagers.Detect(host.Environment, host.Runner)), CancellationToken.None);
+
+        var result = steps.Reports.Single(r => r.Id == "cloudflared").Result;
+        Assert.AreEqual(Cloudflared.ReleaseFileUrl("cloudflared-linux-amd64"), handler.RequestedUrl);
+        Assert.AreEqual(StepStatus.Warning, result.Status, "Only bit share needs it, and it downloads it again.");
+        Assert.AreEqual($"Couldn't install cloudflared {Cloudflared.Version}", result.Title);
+        StringAssert.Contains(result.Detail, "SHA-256 differs");
+        Assert.IsFalse(steps.AnyFailed);
+        Assert.IsFalse(Cloudflared.IsInstalled(host.Environment));
+        Assert.AreEqual(checkedCalls, host.Runner.Calls.Count, "bit runs nothing to install it, and it has no telemetry to turn off.");
+    }
+
+    [TestMethod]
+    public void DownloadProgress_Should_SayHowMuchOfHowManyMegabytesCameIn()
+    {
+        Assert.AreEqual("0 of 53 MB", new DownloadProgress(0, 55_470_800).ToString());
+        Assert.AreEqual("12 of 53 MB", new DownloadProgress(12 * 1024 * 1024 + 5, 55_470_800).ToString());
+        Assert.AreEqual(22, new DownloadProgress(12 * 1024 * 1024, 55_470_800).Percent);
+        Assert.AreEqual("7 MB", new DownloadProgress(7 * 1024 * 1024, null).ToString());
+        Assert.IsNull(new DownloadProgress(7 * 1024 * 1024, null).Percent);
+    }
+
+    [TestMethod]
     public async Task Homebrew_Should_StopItsAnalyticsBeforeInstallingAnythingElse()
     {
         using var host = new TestHost(HostOs.MacOS);
@@ -1683,6 +1759,17 @@ public class ToolTests
 
     private static string NuGetSources(string name, string state, string url = "https://api.nuget.org/v3/index.json")
         => $"Registered Sources:\n  1.  {name} [{state}]\n      {url}\n  2.  Microsoft Visual Studio Offline Packages [Enabled]\n      C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\\n";
+
+    private sealed class Download(byte[] content) : HttpMessageHandler
+    {
+        public string? RequestedUrl { get; private set; }
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            RequestedUrl = request.RequestUri?.ToString();
+            return Task.FromResult(new HttpResponseMessage(System.Net.HttpStatusCode.OK) { Content = new ByteArrayContent(content) });
+        }
+    }
 
     private static void AllInstalled(FakeProcessRunner runner)
     {

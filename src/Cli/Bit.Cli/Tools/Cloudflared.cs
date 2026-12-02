@@ -46,7 +46,15 @@ public static partial class Cloudflared
 
     private static string Folder(CliEnvironment environment) => Path.Combine(environment.BitDirectory, "tools", "cloudflared");
 
-    public static async Task<string> EnsureAsync(CliEnvironment environment, HttpMessageHandler handler, CancellationToken cancellationToken)
+    /// <summary>Whether bit's own copy, and the settings it runs with, are in its tools folder.</summary>
+    public static bool IsInstalled(CliEnvironment environment) => File.Exists(ExecutablePath(environment)) && File.Exists(ConfigPath(environment));
+
+    /// <summary>
+    /// Downloads this version into bit's tools folder, unless it's there already, for bit share, and for bit setup and bit new, which
+    /// install it up front so the first bit share needn't wait for it.
+    /// </summary>
+    /// <param name="progress">Told how much of the download has come in.</param>
+    public static async Task<string> EnsureAsync(CliEnvironment environment, HttpMessageHandler handler, CancellationToken cancellationToken, Action<DownloadProgress>? progress = null)
     {
         var executable = ExecutablePath(environment);
 
@@ -54,7 +62,7 @@ public static partial class Cloudflared
         {
             var file = ReleaseFile(environment) ?? throw new PlatformNotSupportedException($"cloudflared has no build for {environment.Os} on {environment.Architecture}.");
             var url = ReleaseFileUrl(file);
-            var content = await VerifiedDownload.GetAsync(handler, url, fileSha256[file], $"cloudflared {Version}", cancellationToken);
+            var content = await VerifiedDownload.GetAsync(handler, url, fileSha256[file], $"cloudflared {Version}", cancellationToken, progress);
 
             Directory.CreateDirectory(Path.GetDirectoryName(executable)!);
             var download = executable + ".download";

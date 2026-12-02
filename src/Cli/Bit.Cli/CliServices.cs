@@ -41,6 +41,19 @@ public sealed class CliServices : IDisposable
     /// <summary>What answers the requests bit outdated sends to the registries; null sends them for real. The tests set it.</summary>
     public HttpMessageHandler? Http { get; set; }
 
+    /// <summary>Whether a host name resolves to an address in DNS yet, such as the one of a new bit share link. The tests set it.</summary>
+    public Func<string, CancellationToken, Task<bool>> ResolvesHost { get; set; } = async (host, cancellationToken) =>
+    {
+        try
+        {
+            return (await System.Net.Dns.GetHostAddressesAsync(host, cancellationToken)).Length > 0;
+        }
+        catch (System.Net.Sockets.SocketException)
+        {
+            return false;
+        }
+    };
+
     public IReadOnlyList<string> Arguments { get; set; } = [];
 
     public Tools.AdministratorSession? Administrator { get; set; }

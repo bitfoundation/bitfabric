@@ -18,7 +18,7 @@ public class ShareTests
     public async Task Share_Should_PrintTheLinkOnceItOpensAndKeepItUntilCtrlC()
     {
         using var host = new TestHost();
-        GiveCloudflared(host);
+        host.GiveCloudflared();
         var stopped = false;
         host.Runner.OnAsync("cloudflared", "tunnel", async (spec, token) =>
         {
@@ -60,7 +60,7 @@ public class ShareTests
     public async Task Share_Should_SayWhyWhenNoLinkCame()
     {
         using var host = new TestHost();
-        GiveCloudflared(host);
+        host.GiveCloudflared();
         host.Runner.On("cloudflared", "tunnel", spec =>
         {
             spec.OnOutputLine?.Invoke("2026-12-01T07:32:00Z INF Requesting new quick Tunnel on trycloudflare.com...");
@@ -79,7 +79,7 @@ public class ShareTests
     public async Task Share_Should_SayWhenTheLinkStopsWorkingBeforeCtrlC()
     {
         using var host = new TestHost();
-        GiveCloudflared(host);
+        host.GiveCloudflared();
         host.Runner.On("cloudflared", "tunnel", spec =>
         {
             Announce(spec);
@@ -97,7 +97,7 @@ public class ShareTests
     public async Task AnAddressNothingAnswersAt_Should_BeSharedWithAWarning()
     {
         using var host = new TestHost();
-        GiveCloudflared(host);
+        host.GiveCloudflared();
         host.Runner.On("cloudflared", "tunnel", 1);
         var listener = new TcpListener(IPAddress.Loopback, 0);
         listener.Start();
@@ -173,7 +173,7 @@ public class ShareTests
     public async Task AHostname_Should_GetTheUsersOwnTunnelUnderThatName()
     {
         using var host = new TestHost();
-        GiveCloudflared(host);
+        host.GiveCloudflared();
         GiveAccountKey(host);
         host.Runner.OnAsync("cloudflared", "tunnel --config", async (spec, token) =>
         {
@@ -199,7 +199,7 @@ public class ShareTests
     public async Task AHostname_Should_SignInThroughCloudflaredsOwnBrowserLoginTheFirstTime()
     {
         using var host = new TestHost();
-        GiveCloudflared(host);
+        host.GiveCloudflared();
         host.Runner.On("cloudflared", "tunnel login", spec =>
         {
             spec.OnOutputLine?.Invoke("Please open the following URL and log in with your Cloudflare account:");
@@ -220,7 +220,7 @@ public class ShareTests
     public async Task AHostnameWithARecordOfItsOwn_Should_BeRefusedWithWhy()
     {
         using var host = new TestHost();
-        GiveCloudflared(host);
+        host.GiveCloudflared();
         GiveAccountKey(host);
         host.Runner.OnAsync("cloudflared", "tunnel --config", async (spec, token) =>
         {
@@ -239,7 +239,7 @@ public class ShareTests
     public async Task AllowedMail_Should_OpenTheLinkOnlyToThoseAddresses()
     {
         using var host = new TestHost();
-        GiveCloudflared(host);
+        host.GiveCloudflared();
         host.Runner.On("cloudflared", "tunnel --config", spec =>
         {
             Announce(spec);
@@ -310,6 +310,57 @@ public class ShareTests
     }
 
     [TestMethod]
+    public async Task Share_Should_PrintTheLinkOnlyOnceItsNameResolves()
+    {
+        using var host = new TestHost();
+        host.GiveCloudflared();
+        var lookups = 0;
+        var printedEarly = false;
+        host.Services.ResolvesHost = (name, _) =>
+        {
+            Assert.AreEqual(new Uri(Link).Host, name);
+            printedEarly |= host.Out.Output.Contains(Link, StringComparison.Ordinal);
+            return Task.FromResult(++lookups > 1);
+        };
+        host.Runner.OnAsync("cloudflared", "tunnel", async (spec, token) =>
+        {
+            Announce(spec);
+            await Task.Delay(Timeout.Infinite, token);
+            return new ProcessResult { ExitCode = 0 };
+        });
+
+        using var ctrlC = CancellationTokenSource.CreateLinkedTokenSource(TestContext.CancellationToken);
+        var share = ShareCommand.RunAsync(host.Services, new ShareCommand.ShareRequest("5000"), ctrlC.Token);
+
+        await UntilAsync(() => host.Out.Output.Contains(Link, StringComparison.Ordinal));
+        await ctrlC.CancelAsync();
+
+        Assert.AreEqual(CliApp.ExitOk, await share, host.Output);
+        Assert.AreEqual(2, lookups, "It asks again until the name resolves.");
+        Assert.IsFalse(printedEarly, "Whoever opens the link first mustn't get an error for a name DNS doesn't have yet.");
+    }
+
+    [TestMethod]
+    public async Task Share_Should_ShowTheDownloadOfCloudflaredAndHowFarItGot()
+    {
+        using var host = new TestHost(os: HostOs.Linux);
+        using var handler = new FileHandler(new byte[4 * 1024 * 1024]);
+        host.Services.Http = handler;
+
+        Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("share", "5000"), host.Output);
+
+        Assert.AreEqual(Cloudflared.ReleaseFileUrl("cloudflared-linux-amd64"), handler.RequestedUrl);
+        StringAssert.Contains(host.Out.Output, $"Downloading cloudflared {Cloudflared.Version}, which makes the link, this one time: 4 MB");
+
+        foreach (var received in new[] { "1 of 4 MB", "2 of 4 MB", "3 of 4 MB", "4 of 4 MB" })
+        {
+            StringAssert.Contains(host.Out.Output, received, "Output that isn't a terminal shows no spinner, so each quarter gets a line of its own.");
+        }
+
+        Assert.IsFalse(Cloudflared.IsInstalled(host.Environment));
+    }
+
+    [TestMethod]
     public async Task Cloudflared_Should_RefuseAFileWhoseHashDiffers()
     {
         using var host = new TestHost(os: HostOs.Linux);
@@ -340,13 +391,6 @@ public class ShareTests
     {
         Directory.CreateDirectory(Path.GetDirectoryName(Cloudflared.AccountKeyPath(host.Environment))!);
         File.WriteAllText(Cloudflared.AccountKeyPath(host.Environment), "");
-    }
-
-    private static void GiveCloudflared(TestHost host)
-    {
-        Directory.CreateDirectory(Path.GetDirectoryName(Cloudflared.ExecutablePath(host.Environment))!);
-        File.WriteAllText(Cloudflared.ExecutablePath(host.Environment), "");
-        File.WriteAllText(Cloudflared.ConfigPath(host.Environment), "");
     }
 
     // What cloudflared 2026.11.2 prints once a quick tunnel is ready

@@ -126,6 +126,12 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
 
     private async Task RunActionAsync(ToolAction action, bool useSudo, CancellationToken cancellationToken, Func<CancellationToken, Task<ToolStatus>>? detect = null, AdministratorSession? administrator = null)
     {
+        if (action.Download is { } download)
+        {
+            await DownloadAsync(action, download, cancellationToken);
+            return;
+        }
+
         var interactive = action.Interactive || action.Commands.Concat(action.Fallback).Any(c => c.Interactive);
 
         bool Succeeded(ProcessResult? result) => result is not null && action.SuccessExitCodes.Contains(result.ExitCode) && result.NotFound is false && result.TimedOut is false;
@@ -233,6 +239,29 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
             var failed = StepResult.FromProcess(last ?? new ProcessResult { ExitCode = -1 }, done, $"Couldn't {char.ToLowerInvariant(action.Title[0])}{action.Title[1..]}", string.Join(" && ", commands.Select(c => (useSudo ? "sudo " : "") + c.ShellCommandLine(cli.Environment.Os))));
             return action.Optional ? failed with { Status = StepStatus.Warning } : failed;
         }, cancellationToken, needsTerminal: interactive);
+    }
+
+    /// <summary>
+    /// A tool bit downloads into its own tools folder. One that doesn't download is a warning rather than a failure, since only the
+    /// command that runs it needs it, and that command downloads it again.
+    /// </summary>
+    private async Task DownloadAsync(ToolAction action, Func<HttpMessageHandler, Action<string>, CancellationToken, Task> download, CancellationToken cancellationToken)
+    {
+        await steps.RunAsync(action.ToolId, action.Title, async (progress, ct) =>
+        {
+            using var ownHandler = cli.Http is null ? new HttpClientHandler() : null;
+
+            try
+            {
+                await download(cli.Http ?? ownHandler!, progress, ct);
+                return StepResult.Succeeded(DoneTitle(action.Title), action.Note);
+            }
+            catch (Exception exp) when (exp is not OperationCanceledException || ct.IsCancellationRequested is false)
+            {
+                cli.Log.Write(exp.ToString());
+                return StepResult.Warning($"Couldn't {char.ToLowerInvariant(action.Title[0])}{action.Title[1..]}", exp.Message);
+            }
+        }, cancellationToken);
     }
 
     /// <summary>

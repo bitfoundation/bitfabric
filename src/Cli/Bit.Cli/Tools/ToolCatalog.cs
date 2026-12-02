@@ -24,7 +24,8 @@ public static partial class ToolCatalog
         new DeveloperModeTool(),
         new PythonTool(),
         new XcodeTool(),
-        new VsCodeTool()
+        new VsCodeTool(),
+        new CloudflaredTool()
     ];
 
     public static Tool? Find(string id) => All.FirstOrDefault(t => string.Equals(t.Id, id, StringComparison.OrdinalIgnoreCase));
@@ -1257,5 +1258,37 @@ public static partial class ToolCatalog
             HostOs.MacOS => Path.Combine(environment.HomeDirectory, "Library", "Application Support"),
             _ => environment.GetVariable("XDG_CONFIG_HOME") ?? Path.Combine(environment.HomeDirectory, ".config")
         }, "Code", "User", "settings.json");
+    }
+
+    /// <summary>
+    /// bit's own cloudflared, which bit share runs, installed up front so the first bit share gives its link in seconds, as the
+    /// project's AGENTS.md has an agent offer one whenever it hands over a local address. It runs with automatic updates off.
+    /// </summary>
+    private sealed class CloudflaredTool : Tool
+    {
+        public override string Id => "cloudflared";
+
+        public override string Name => "cloudflared";
+
+        public override bool AppliesTo(ToolContext context) => Cloudflared.ReleaseFile(context.Environment) is not null;
+
+        public override bool AppliesInCi(ToolContext context) => false;
+
+        public override string Why(ToolContext context) => "bit share runs it to give a local address a link that opens on a phone or another computer";
+
+        public override bool IsNeeded(ToolContext context) => true;
+
+        public override Task<ToolStatus> DetectAsync(ToolContext context, CancellationToken cancellationToken)
+        {
+            return Task.FromResult(Cloudflared.IsInstalled(context.Environment) ? ToolStatus.Installed(Cloudflared.Version) : ToolStatus.Missing());
+        }
+
+        public override ToolAction? PlanInstall(ToolContext context, ToolStatus status) => new()
+        {
+            ToolId = Id,
+            Title = $"Install cloudflared {Cloudflared.Version}",
+            Commands = [],
+            Download = (handler, progress, cancellationToken) => Cloudflared.EnsureAsync(context.Environment, handler, cancellationToken, received => progress(received.ToString()))
+        };
     }
 }
