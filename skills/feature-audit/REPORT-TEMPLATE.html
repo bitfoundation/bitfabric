@@ -448,13 +448,13 @@ const CATALOG = [{"id":"platforms","name":"Platforms & devices","items":[{"id":"
       <div class="tiles" role="group" aria-label="Filter the list">
         ${EMPTY ? `<div class="tile stat"><b class="n" data-n="all"></b><span class="l">features</span></div>
         <div class="tile stat"><b class="n">${groups.length}</b><span class="l">groups</span></div>
-        <div class="tile stat"><b class="n" data-n="you"></b><span class="l">only you can check</span></div>`
+        <div class="tile stat"><b class="n" data-n="you"></b><span class="l">usually outside the code</span></div>`
           : Object.keys(STATUS).map(s => `<button type="button" class="tile ${s}" data-f="${s}" aria-pressed="false" title="Show only these. Click again to show all."><b class="n" data-n="${s}"></b><span class="l">${shape(s)}${STATUS[s].count}</span>${tick}</button>`).join("")}
         ${imp}
       </div>
       <label class="search">${ic("search", 18)}<input id="q1" type="search" placeholder="Search ${all.length} features" aria-label="Search features" autocomplete="off" spellcheck="false"></label>
     </div>
-    <p class="privacy">${ic("lock", 16)}${EMPTY ? "Your AI reads your project on your own computer. Nothing is uploaded." : "Read on your own computer by your own AI. Nothing was uploaded."}</p>
+    <p class="privacy">${ic("lock", 16)}${EMPTY ? "Your own AI reads your project on your own computer. Nothing about the review is logged by or sent to bit Fabric, unless you ask for the fit check it offers at the end." : "Read on your own computer by your own AI. Nothing about this review is logged by or sent to bit Fabric, unless you ask for the fit check it offers."}</p>
   </section>
 
   <div class="sec"><div><h2>By group</h2><p>Each feature counts by its weight, 1 to 5. What you check yourself doesn't count.</p></div></div>
@@ -473,14 +473,14 @@ const CATALOG = [{"id":"platforms","name":"Platforms & devices","items":[{"id":"
     ${groups.map(g => `<section class="card grp" id="g-${esc(g.id)}">
       <div class="grp-h">${EMPTY ? `<span class="gcount">${g.items.length}</span>` : ring(score(g.items), 52)}<div class="gt"><h3>${esc(g.name)}</h3>${lines[g.id] ? `<p>${esc(lines[g.id])}</p>` : ""}</div>
         ${EMPTY ? "" : `<div class="tally">${Object.keys(STATUS).map(s => `<span title="${STATUS[s].label}">${shape(s)}${g.items.filter(i => i.status === s).length}<span class="sr"> ${STATUS[s].count}</span></span>`).join("")}</div>`}</div>
-      <ul class="rows">${g.sorted.map(i => `<li class="row ${i.status}">${EMPTY ? "" : shape(i.status)}<div>${body(i, true)}${EMPTY && i.you ? '<span class="tag">Only you can check this</span>' : ""}</div>${pips(i.weight)}</li>`).join("")}</ul>
+      <ul class="rows">${g.sorted.map(i => `<li class="row ${i.status}">${EMPTY ? "" : shape(i.status)}<div>${body(i, true)}${EMPTY && i.you ? '<span class="tag">Usually outside the code</span>' : ""}</div>${pips(i.weight)}</li>`).join("")}</ul>
     </section>`).join("")}
     <div class="card none" id="none" hidden><p>No feature matches these filters.</p><button type="button" class="btn-line" data-clear>Clear filters</button></div>
   </section>
 
   ${!EMPTY && yours.length ? `
   <details class="card acc" id="check">
-    <summary><span class="acc-ic">${shape("check")}</span><span class="acc-t"><b>Check these yourself <span class="count">${yours.length}</span></b><small>The code can't show these: they're settings in a provider's dashboard, documents, measurements of the live app or things people do.</small></span>${ic("chev", 20, "chev")}</summary>
+    <summary><span class="acc-ic">${shape("check")}</span><span class="acc-t"><b>Check these yourself <span class="count">${yours.length}</span></b><small>The code can't show these: they're settings in a provider's dashboard, documents, measurements of the live app or things people do. Your own AI agent can plan and check them too, but it needs more than the source code for them, so they're outside this skill.</small></span>${ic("chev", 20, "chev")}</summary>
     <ul class="acc-list">${yours.map(i => `<li class="ci check">${shape("check")}<div>${body(i)}<div class="foot-row"><span class="chip">${esc(groupName(i.group))}</span></div></div>${pips(i.weight)}</li>`).join("")}</ul>
   </details>` : ""}
 
@@ -493,7 +493,7 @@ const CATALOG = [{"id":"platforms","name":"Platforms & devices","items":[{"id":"
     <div class="actions"><a class="btn btn-p" href="https://bitfabric.co/new" target="_blank" rel="noopener">Start free, no sign-up${ic("arrow", 18)}</a><a class="btn btn-s" href="https://bitfabric.co" target="_blank" rel="noopener">Learn more at bitfabric.co</a></div>
   </section>
 
-  <p class="foot">${ic("shield", 15)}Made with the Feature Audit skill. This page loads nothing from the internet: its own security policy forbids it.</p>`;
+  <p class="foot">${ic("shield", 15)}Made with the Feature Audit skill.</p>`;
 
   const app = $("#app");
   app.classList.toggle("empty", EMPTY);
