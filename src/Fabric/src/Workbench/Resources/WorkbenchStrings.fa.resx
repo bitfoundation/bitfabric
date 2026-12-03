@@ -5355,8 +5355,14 @@
     <data name="ShareReadyNote" xml:space="preserve">
         <value>فقط {0} می‌تواند آن را باز کند، هر کدام پس از کدی که Cloudflare برایش ایمیل می‌کند. تا وقتی این کامپیوتر، میز کار و bit share عامل روشن بمانند کار می‌کند.</value>
     </data>
-    <data name="ShareForMyDevices" xml:space="preserve">
-        <value>برای دستگاه‌های خودم: نظرها و پاسخ‌هایی که آنجا گذاشته شود به عامل می‌رسد</value>
+    <data name="ShareCanDo" xml:space="preserve">
+        <value>چه کاری می‌توانند بکنند</value>
+    </data>
+    <data name="ShareViewOnly" xml:space="preserve">
+        <value>فقط دیدن</value>
+    </data>
+    <data name="ShareViewAndComment" xml:space="preserve">
+        <value>دیدن و نظر دادن</value>
     </data>
     <data name="ShareStop" xml:space="preserve">
         <value>توقف اشتراک‌گذاری</value>

@@ -5828,8 +5828,14 @@
     <data name="ShareReadyNote" xml:space="preserve">
         <value>只有 {0} 可以打开它，每个人都要先输入 Cloudflare 通过邮件发送的验证码。只要这台电脑、工作台和智能体的 bit share 保持运行，它就可用。</value>
     </data>
-    <data name="ShareForMyDevices" xml:space="preserve">
-        <value>用于我自己的设备：在那里留下的评论和回答会送达智能体</value>
+    <data name="ShareCanDo" xml:space="preserve">
+        <value>他们可以做什么</value>
+    </data>
+    <data name="ShareViewOnly" xml:space="preserve">
+        <value>仅查看</value>
+    </data>
+    <data name="ShareViewAndComment" xml:space="preserve">
+        <value>查看和评论</value>
     </data>
     <data name="ShareStop" xml:space="preserve">
         <value>停止分享</value>

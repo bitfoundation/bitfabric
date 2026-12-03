@@ -5828,8 +5828,14 @@
     <data name="ShareReadyNote" xml:space="preserve">
         <value>Nur {0} kann ihn öffnen, jeweils nach einem Code, den Cloudflare per E-Mail schickt. Er funktioniert, solange dieser Computer, die Werkbank und das bit share des Agenten laufen.</value>
     </data>
-    <data name="ShareForMyDevices" xml:space="preserve">
-        <value>Für meine eigenen Geräte: Kommentare und Antworten von dort erreichen den Agenten</value>
+    <data name="ShareCanDo" xml:space="preserve">
+        <value>Was sie tun können</value>
+    </data>
+    <data name="ShareViewOnly" xml:space="preserve">
+        <value>Nur ansehen</value>
+    </data>
+    <data name="ShareViewAndComment" xml:space="preserve">
+        <value>Ansehen und kommentieren</value>
     </data>
     <data name="ShareStop" xml:space="preserve">
         <value>Teilen beenden</value>

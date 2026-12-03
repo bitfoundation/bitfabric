@@ -5828,8 +5828,14 @@
     <data name="ShareReadyNote" xml:space="preserve">
         <value>لا يستطيع فتحه إلا {0}، كلٌّ بعد رمز يرسله إليه Cloudflare بالبريد الإلكتروني. ويعمل ما دام هذا الحاسوب ومنضدة العمل و bit share الخاص بالوكيل قيد التشغيل.</value>
     </data>
-    <data name="ShareForMyDevices" xml:space="preserve">
-        <value>لأجهزتي الخاصة: تصل التعليقات والإجابات المتروكة هناك إلى الوكيل</value>
+    <data name="ShareCanDo" xml:space="preserve">
+        <value>ما الذي يمكنهم فعله</value>
+    </data>
+    <data name="ShareViewOnly" xml:space="preserve">
+        <value>العرض فقط</value>
+    </data>
+    <data name="ShareViewAndComment" xml:space="preserve">
+        <value>العرض والتعليق</value>
     </data>
     <data name="ShareStop" xml:space="preserve">
         <value>إيقاف المشاركة</value>

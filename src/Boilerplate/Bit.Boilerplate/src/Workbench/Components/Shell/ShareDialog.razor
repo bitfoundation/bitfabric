@@ -35,6 +35,7 @@
                     <div class="share-ready">
                         <img class="share-qr" src="@QrCodeOf(link)" width="200" height="200" alt="@Localizer[nameof(WorkbenchStrings.ShareQrCode)]" />
                         <div class="share-details">
+                            <BitChoiceGroup Label="@Localizer[nameof(WorkbenchStrings.ShareCanDo)]" Items="AccessItems" @bind-Value="access" Horizontal NoCircle Variant="BitVariant.Fill" />
                             <BitTextField Label="@Localizer[nameof(WorkbenchStrings.ShareLinkLabel)]" Value="@link" ReadOnly Dir="BitDir.Ltr" FullWidth />
                             <div class="share-actions">
                                 <BitButton IconName="@(isCopied ? BitIconName.CheckMark : BitIconName.Copy)" OnClick="() => Copy(link)">
@@ -45,7 +46,6 @@
                             <BitText Typography="BitTypography.Body2" Class="share-note">
                                 @Localizer[nameof(WorkbenchStrings.ShareReadyNote), Link.AllowedMailText]
                             </BitText>
-                            <BitToggle Text="@Localizer[nameof(WorkbenchStrings.ShareForMyDevices)]" @bind-Value="withInvite" />
                         </div>
                     </div>
                     <div class="share-actions end">
@@ -83,6 +83,7 @@
                                   Value="@Mail" ValueChanged="(string? value) => mail = value ?? string.Empty" Immediate
                                   Dir="BitDir.Ltr" InputMode="BitInputMode.Email" FullWidth
                                   ErrorMessage="@MailError" OnEnter="Make" />
+                    <BitChoiceGroup Label="@Localizer[nameof(WorkbenchStrings.ShareCanDo)]" Items="AccessItems" @bind-Value="access" Horizontal NoCircle Variant="BitVariant.Fill" />
                     @if (session.IsAgentConnected is false)
                     {
                         <BitMessage Color="BitColor.Warning" Multiline>@Localizer[nameof(WorkbenchStrings.ShareNoAgent)]</BitMessage>

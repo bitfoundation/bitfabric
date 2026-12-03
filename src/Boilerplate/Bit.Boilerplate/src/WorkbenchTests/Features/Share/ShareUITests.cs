@@ -18,6 +18,10 @@ public class ShareUITests : WorkbenchPageTest
 
     private ILocator Who => Dialog.GetByRole(AriaRole.Textbox, new() { Name = WorkbenchStrings.ShareWho });
 
+    private ILocator LinkField => Dialog.GetByRole(AriaRole.Textbox, new() { Name = WorkbenchStrings.ShareLinkLabel });
+
+    private ILocator Access(string name) => Dialog.GetByText(name, new() { Exact = true });
+
     [TestInitialize]
     public async Task RemoveALeftoverLink()
     {
@@ -49,6 +53,7 @@ public class ShareUITests : WorkbenchPageTest
         await Expect(DialogButton(WorkbenchStrings.ShareMake)).ToBeDisabledAsync();
 
         await Who.FillAsync("Alice@Example.com, *@contoso.com");
+        await Press(Access(WorkbenchStrings.ShareViewAndComment));
         await Press(DialogButton(WorkbenchStrings.ShareMake));
 
         await Expect(Dialog).ToContainTextAsync(WorkbenchStrings.ShareAsking);
@@ -68,7 +73,10 @@ public class ShareUITests : WorkbenchPageTest
         Assert.IsTrue(await Server.Agent.CompleteShare(AgentName, link.Id, "https://calm-river.trycloudflare.com", null, CancellationToken.None));
 
         await Expect(Dialog.Locator("img.share-qr")).ToBeInViewportAsync();
-        await Expect(Dialog.GetByRole(AriaRole.Textbox, new() { Name = WorkbenchStrings.ShareLinkLabel })).ToHaveValueAsync("https://calm-river.trycloudflare.com/pages/shifts");
+        await Expect(LinkField).ToHaveValueAsync(new Regex($@"^https://calm-river\.trycloudflare\.com/pages/shifts\?{WorkbenchReviewers.QueryName}=\S+$"));
+
+        await Press(Access(WorkbenchStrings.ShareViewOnly));
+        await Expect(LinkField).ToHaveValueAsync("https://calm-river.trycloudflare.com/pages/shifts");
         await Expect(Dialog).ToContainTextAsync("alice@example.com");
         await Expect(Dialog).ToContainTextAsync("*@contoso.com");
         await Expect(Page.Locator(".share-button.live")).ToHaveCountAsync(1);

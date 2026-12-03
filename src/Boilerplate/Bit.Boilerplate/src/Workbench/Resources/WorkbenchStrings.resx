@@ -5828,8 +5828,14 @@
     <data name="ShareReadyNote" xml:space="preserve">
         <value>Only {0} can open it, each after a code Cloudflare emails them. It works while this computer, the Workbench and the agent's bit share keep running.</value>
     </data>
-    <data name="ShareForMyDevices" xml:space="preserve">
-        <value>For my own devices: comments and answers left there reach the agent</value>
+    <data name="ShareCanDo" xml:space="preserve">
+        <value>What they can do</value>
+    </data>
+    <data name="ShareViewOnly" xml:space="preserve">
+        <value>View only</value>
+    </data>
+    <data name="ShareViewAndComment" xml:space="preserve">
+        <value>View and comment</value>
     </data>
     <data name="ShareStop" xml:space="preserve">
         <value>Stop sharing</value>

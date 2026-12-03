@@ -5828,8 +5828,14 @@
     <data name="ShareReadyNote" xml:space="preserve">
         <value>इसे केवल {0} खोल सकते हैं, हर कोई Cloudflare के ईमेल किए कोड के बाद। यह तब तक काम करता है जब तक यह कंप्यूटर, वर्कबेंच और एजेंट का bit share चलते रहें।</value>
     </data>
-    <data name="ShareForMyDevices" xml:space="preserve">
-        <value>मेरे अपने डिवाइस के लिए: वहाँ छोड़ी गई टिप्पणियाँ और जवाब एजेंट तक पहुँचते हैं</value>
+    <data name="ShareCanDo" xml:space="preserve">
+        <value>वे क्या कर सकते हैं</value>
+    </data>
+    <data name="ShareViewOnly" xml:space="preserve">
+        <value>केवल देखना</value>
+    </data>
+    <data name="ShareViewAndComment" xml:space="preserve">
+        <value>देखना और टिप्पणी करना</value>
     </data>
     <data name="ShareStop" xml:space="preserve">
         <value>शेयर करना बंद करें</value>

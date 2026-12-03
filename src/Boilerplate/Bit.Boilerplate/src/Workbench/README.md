@@ -138,8 +138,8 @@ On this machine, the Share button in the header asks the connected agent for a p
 to the email addresses you write in its dialog: Cloudflare emails each visitor a code before the page opens. The agent
 makes it with `bit share` on the address your browser has the Workbench at, and the dialog shows it with its QR code,
 to the page you are on, until Stop sharing ends it. The link works while your machine, the Workbench and `bit share`
-keep running. Whoever opens it sees the review, and what they comment stays in their own tab, unless the dialog's switch
-for your own devices added the invite key.
+keep running. The dialog also sets what they can do there: View only, or View and comment, which adds the invite key
+so their comments reach the agent; without it, what they comment stays in their own tab.
 
 The Workbench is not deployed with the app. To show a page to someone else while you go on working, publish it to a
 folder, run it from there and ask your agent for a link to that copy, or run `bit share <port> --allowed-mail <email>`

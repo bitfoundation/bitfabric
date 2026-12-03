@@ -5828,8 +5828,14 @@
     <data name="ShareReadyNote" xml:space="preserve">
         <value>Kun {0} kan åbne det, hver efter en kode, som Cloudflare mailer dem. Det virker, så længe denne computer, arbejdsbænken og agentens bit share kører.</value>
     </data>
-    <data name="ShareForMyDevices" xml:space="preserve">
-        <value>Til mine egne enheder: kommentarer og svar, der skrives der, når frem til agenten</value>
+    <data name="ShareCanDo" xml:space="preserve">
+        <value>Hvad de kan gøre</value>
+    </data>
+    <data name="ShareViewOnly" xml:space="preserve">
+        <value>Kun se</value>
+    </data>
+    <data name="ShareViewAndComment" xml:space="preserve">
+        <value>Se og kommentere</value>
     </data>
     <data name="ShareStop" xml:space="preserve">
         <value>Stop deling</value>

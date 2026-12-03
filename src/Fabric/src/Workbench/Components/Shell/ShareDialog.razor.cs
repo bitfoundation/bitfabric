@@ -14,8 +14,11 @@ public partial class ShareDialog
     // How long a request or a stop waits for an agent before the dialog says what to do.
     private static readonly TimeSpan slowAfter = TimeSpan.FromSeconds(30);
 
+    private const string ViewOnly = "view";
+    private const string ViewAndComment = "comment";
+
     private bool isCopied;
-    private bool withInvite;
+    private string? access = ViewOnly;
     private string? mail;
     private string? inviteKey;
     private (string Link, string Image)? qrCode;
@@ -28,6 +31,12 @@ public partial class ShareDialog
     [AutoInject] private Bit.Butil.Clipboard clipboard = default!;
 
     private WorkbenchShareLink? Link => session.ShareLink;
+
+    private BitChoiceGroupItem<string>[] AccessItems =>
+    [
+        new() { Value = ViewOnly, Text = Localizer[nameof(WorkbenchStrings.ShareViewOnly)] },
+        new() { Value = ViewAndComment, Text = Localizer[nameof(WorkbenchStrings.ShareViewAndComment)] }
+    ];
 
     // What the user wrote, or the addresses they shared with last time.
     private string? Mail => mail ?? WorkbenchStore.ShareMail;
@@ -47,14 +56,14 @@ public partial class ShareDialog
         _ => false
     };
 
-    /// <summary>The agent's link to the page the user is on, with the invite key when it is for their own devices.</summary>
+    /// <summary>The agent's link to the page the user is on, with the invite key when the people on it can comment.</summary>
     private string ShownLink
     {
         get
         {
             var link = $"{Link!.Url!.TrimEnd('/')}/{NavigationManager.ToBaseRelativePath(NavigationManager.Uri)}";
 
-            return withInvite ? QueryHelpers.AddQueryString(link, WorkbenchReviewers.QueryName, inviteKey ??= WorkbenchReviewers.Key) : link;
+            return access is ViewAndComment ? QueryHelpers.AddQueryString(link, WorkbenchReviewers.QueryName, inviteKey ??= WorkbenchReviewers.Key) : link;
         }
     }
 
