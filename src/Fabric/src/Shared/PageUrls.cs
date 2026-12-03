@@ -51,7 +51,7 @@ public static partial class PageUrls
     /// Feature Audit, the free skill a project's own AI agent runs to see which features today's apps are expected to have that the
     /// project lacks: why it matters, what it checks, how to install and run it. The skill is <c>skills/feature-audit</c> at bitfabric's root.
     /// </summary>
-    [Description("Feature Audit, a free skill for your own AI agent: it checks your project against nearly 500 features today's apps are expected to have, from two-step sign-in and backups to push notifications and GDPR rights, and shows what is missing in a report on your own computer. How to install it in Claude Code, Codex, GitHub Copilot, Cursor, Gemini CLI or any other agent, and how to run it.")]
+    [Description("Feature Audit, a free skill for your own AI agent: it checks your project against nearly 500 features today's apps are expected to have, from two-step sign-in and force update to push notifications and GDPR rights, and shows what is missing in a report on your own computer. How to install it in Claude Code, Codex, GitHub Copilot, Cursor, Gemini CLI or any other agent, and how to run it.")]
     public const string FeatureAudit = "/feature-audit";
 
     /// <summary>

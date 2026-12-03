@@ -49,7 +49,7 @@ public partial class FeatureAuditPage
         (BitIconName.Devices3, Localizer["Platforms & devices"], Localizer["Web, Android, iOS, Windows and macOS apps, deep links, installable web app"]),
         (BitIconName.Fingerprint, Localizer["Identity"], Localizer["Password reset, two-step sign-in, passkeys, social sign-in, delete my account"]),
         (BitIconName.Permissions, Localizer["Access & tenants"], Localizer["Roles, every action checked on the server, multi-tenancy"]),
-        (BitIconName.Database, Localizer["Data & storage"], Localizer["Migrations, server-side validation, backups, file storage"]),
+        (BitIconName.Database, Localizer["Data & storage"], Localizer["Migrations, server-side validation, edit conflicts, file storage"]),
         (BitIconName.Server, Localizer["Backend & APIs"], Localizer["Background and scheduled jobs, real-time updates, retries"]),
         (BitIconName.ChatBot, Localizer["AI features"], Localizer["An assistant that takes actions within the user's rights, streaming, speech"]),
         (BitIconName.Translate, Localizer["Experience & languages"], Localizer["Responsive screens, languages, accessibility, dark mode"]),
