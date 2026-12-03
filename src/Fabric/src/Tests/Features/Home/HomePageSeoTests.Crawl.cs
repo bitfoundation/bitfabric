@@ -15,7 +15,7 @@ public partial class HomePageSeoTests
 {
     /// <summary>The site's public pages, which the sitemap lists under every culture and llms.txt may name.</summary>
     private static readonly string[] PublicPages =
-        [PageUrls.Home, PageUrls.Features, PageUrls.Pricing, PageUrls.Trust, PageUrls.Cost, PageUrls.Cli, PageUrls.Contents, PageUrls.NewProject, PageUrls.SetupProject, PageUrls.Terms, PageUrls.PrivacyPolicy, PageUrls.About, .. ComparePages, .. ForPages, .. ReleasePages];
+        [PageUrls.Home, PageUrls.Features, PageUrls.Pricing, PageUrls.Trust, PageUrls.Cost, PageUrls.Cli, PageUrls.BlindSpots, PageUrls.Contents, PageUrls.NewProject, PageUrls.SetupProject, PageUrls.Terms, PageUrls.PrivacyPolicy, PageUrls.About, .. ComparePages, .. ForPages, .. ReleasePages];
 
     /// <summary>Pages that only exist to sign in, or that need an account to show anything.</summary>
     private static readonly string[] AccountPages = [PageUrls.SignIn, PageUrls.SignUp, PageUrls.Projects, PageUrls.Settings];

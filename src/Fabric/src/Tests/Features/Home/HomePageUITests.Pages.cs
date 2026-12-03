@@ -117,4 +117,33 @@ public partial class HomePageUITests
         await Expect(windows.GetByRole(AriaRole.Button, new() { Name = AppStrings.NewProjectCopied })).ToBeVisibleAsync();
         Assert.AreEqual(AppCliGuide.WindowsInstallLine, await Page.EvaluateAsync<string>("() => navigator.clipboard.readText()"));
     }
+
+    /// <summary>
+    /// /blind-spots as someone reaches it from its QR code: the hero's Install it leads to the lines, the other agents' tab
+    /// gives the lines for their folder, and a line's Copy puts it on the clipboard as it is.
+    /// </summary>
+    [TestMethod]
+    public async Task AVisitor_Should_CopyTheLineThatInstallsBlindSpots_ForTheirAgent()
+    {
+        await using var server = new AppTestServer(Context);
+        await server.Build().Start(TestContext.CancellationToken);
+
+        await Page.GotoAsync(new Uri(server.WebAppAddress, $"en-US{PageUrls.BlindSpots}").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Level = 1, Name = "Find your app's blind spots." })).ToBeVisibleAsync();
+        await Expect(Page.GetByRole(AriaRole.Img, new() { Name = $"QR code that opens {AppBlindSpotsGuide.QrAddress}" })).ToBeVisibleAsync();
+        await Page.WaitForBlazorInteractive();
+
+        await Page.GetByRole(AriaRole.Link, new() { Name = "Install it" }).First.ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.BlindSpots}#install$"));
+
+        await Page.GetByRole(AriaRole.Tab, new() { Name = "Other agents" }).ClickAsync();
+        var line = AppBlindSpotsGuide.ShellLine(AppBlindSpotsGuide.AgentsFolder);
+        var paste = Page.Locator(".bs-paste").Filter(new() { HasText = AppBlindSpotsGuide.AgentsFolder }).First;
+        await Expect(paste).ToBeVisibleAsync();
+
+        await Context.GrantPermissionsAsync(["clipboard-read", "clipboard-write"]);
+        await paste.GetByRole(AriaRole.Button, new() { Name = AppStrings.NewProjectCopy }).ClickAsync();
+        await Expect(paste.GetByRole(AriaRole.Button, new() { Name = AppStrings.NewProjectCopied })).ToBeVisibleAsync();
+        Assert.AreEqual(line, await Page.EvaluateAsync<string>("() => navigator.clipboard.readText()"));
+    }
 }

@@ -193,6 +193,15 @@ public static class WorkbenchPageCatalog
             nameof(WorkbenchStrings.CategoryBitFabric),
             ["BitButton", "BitAccordion", "BitIcon", "BitLink"],
             "Your AI runs it for you"),
+        // Blind Spots, the free skill that has a project's own AI check it for the features production apps need, the app's own page
+        new(SitePageHost.BlindSpotsKey,
+            "Blind Spots",
+            "The app's /blind-spots page, bitfabric.co's: the free skill your own AI agent runs to find what your app is missing, why it matters now, what it checks, that your code stays yours, how to install and run it, and a QR code of the page for an event",
+            BitIconName.CheckList,
+            typeof(BlindSpotsHost),
+            nameof(WorkbenchStrings.CategoryBitFabric),
+            ["BitButton", "BitPivot", "BitAccordion", "BitIcon", "BitImage"],
+            "Find your app's blind spots"),
         // Competing directions for bitfabric.co's home page, to compare with the app's own (app-home) and with each other (2026-11-19)
         new(Bit.Fabric.Workbench.Components.Pages.HomeDirections.HomeDirectionsPage.Key,
             "Home page directions",

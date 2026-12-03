@@ -118,8 +118,17 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
     public static readonly string[] RepeatedPages = [PageUrls.Contents, PageUrls.PrivacyPolicy];
 
     /// <summary>
+    /// Pages about something other than bit Fabric, which an AI weighing bit Fabric doesn't need and <c>/llms-full.txt</c> leaves
+    /// out to stay under its size: /blind-spots, a free skill for any project. Their own copies keep them, and llms.txt lists them.
+    /// </summary>
+    public static readonly string[] ApartPages = [PageUrls.BlindSpots];
+
+    /// <summary>The pages <c>/llms-full.txt</c> leaves out: <see cref="RepeatedPages"/> and <see cref="ApartPages"/>.</summary>
+    public static readonly string[] LeftOutPages = [.. RepeatedPages, .. ApartPages];
+
+    /// <summary>
     /// Every public page's copy, one after another, for <c>/llms-full.txt</c> and the assistant: <see cref="FirstPages"/>
-    /// first, then the sitemap's order, then <see cref="LastPages"/>, each under its address, without <see cref="RepeatedPages"/>
+    /// first, then the sitemap's order, then <see cref="LastPages"/>, each under its address, without <see cref="LeftOutPages"/>
     /// and with each part several pages share once (<see cref="WithoutRepeats"/>). Null when a page can't be read, so an
     /// incomplete site is never served or cached. One request makes them at a time; the others wait and find them in the cache.
     /// Its head names bit Fabric's public MCP server at <paramref name="publicMcp"/>, which an evaluating AI asks first
@@ -138,7 +147,7 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
 
             var seen = new HashSet<string>(StringComparer.Ordinal);
 
-            foreach (var page in pages.Where(page => RepeatedPages.Contains(page) is false)
+            foreach (var page in pages.Where(page => LeftOutPages.Contains(page) is false)
                                       .OrderBy(Rank))
             {
                 if (await Of(page, origin, cancellationToken) is not { Length: > 0 } markdown)

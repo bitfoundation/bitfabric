@@ -48,6 +48,13 @@ public static partial class PageUrls
     public const string Cli = "/cli";
 
     /// <summary>
+    /// Blind Spots, the free skill a project's own AI agent runs to see which features production apps need that the project
+    /// lacks: why it matters, what it checks, how to install and run it. The skill is <c>skills/blind-spots</c> at bitfabric's root.
+    /// </summary>
+    [Description("Blind Spots, a free skill for your own AI agent: it checks your project against nearly 500 features production apps need, from two-step sign-in and backups to push notifications and GDPR rights, and shows what is missing in a report on your own computer. How to install it in Claude Code, Codex, GitHub Copilot, Cursor, Gemini CLI or any other agent, and how to run it.")]
+    public const string BlindSpots = "/blind-spots";
+
+    /// <summary>
     /// bit Fabric side by side with hosted AI builders, an AI agent on an empty project and starter kits, then a page for each
     /// (bitfabric-internal/specs/home-page.md, "The comparison pages", 2026-11-19). Each page is a literal route of
     /// <c>ComparePage</c>, so each is in the sitemap and an unknown subject answers 404.

@@ -1,0 +1,484 @@
+@import '_app-home-page.scss';
+
+// --- The hero: the words beside the page's QR code, one under the other on a phone ---
+
+.bs-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 3rem;
+    padding-block: 2rem 1rem;
+
+    @include lt-md {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 2rem;
+        text-align: center;
+    }
+}
+
+.bs-hero-words {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+
+    @include lt-md {
+        align-items: center;
+    }
+}
+
+::deep .bs-title {
+    font-size: clamp(2rem, 1.2rem + 3.2vw, 3.5rem);
+    line-height: 1.08;
+}
+
+.bs-title-accent {
+    color: $bit-color-foreground-secondary;
+}
+
+.bs-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-top: .5rem;
+
+    @include lt-md {
+        justify-content: center;
+    }
+}
+
+.bs-actions-center {
+    justify-content: center;
+}
+
+.bs-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.25rem;
+    margin: .25rem 0 0;
+    padding: 0;
+    list-style: none;
+    color: $bit-color-foreground-secondary;
+    font-size: $bit-typography-fs-sm;
+
+    li {
+        display: inline-flex;
+        align-items: center;
+        gap: .375rem;
+    }
+
+    @include lt-md {
+        justify-content: center;
+    }
+}
+
+// The QR code: dark on white in both themes, so every phone reads it, in a frame that says what it opens
+.bs-qr {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .875rem;
+    margin: 0;
+    padding: 1.25rem 1.25rem 1rem;
+    border: 1px solid $bit-color-border-secondary;
+    border-radius: calc(#{$bit-shape-radius-surface} + .5rem);
+    background: $bit-color-background-secondary;
+    box-shadow: $bit-box-shadow-card;
+}
+
+.bs-qr-card {
+    padding: .75rem;
+    border-radius: $bit-shape-radius-surface;
+    background: $bit-color-neutrals-white;
+    line-height: 0;
+}
+
+::deep .bs-qr-image {
+    display: block;
+    width: 15rem;
+    height: 15rem;
+
+    @include lt-md {
+        width: 12rem;
+        height: 12rem;
+    }
+}
+
+.bs-qr-caption {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .125rem;
+    text-align: center;
+}
+
+.bs-qr-title {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    font-weight: $bit-typography-fw-semibold;
+}
+
+.bs-qr-address {
+    color: $bit-color-foreground-secondary;
+    font-family: $bit-typography-font-family-mono;
+    font-size: $bit-typography-fs-sm;
+}
+
+// --- What it checks: a card a group, its icon beside its name and a few of its features ---
+
+.bs-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+    gap: .75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.bs-group {
+    display: flex;
+    align-items: flex-start;
+    gap: .875rem;
+    padding: 1rem 1.125rem;
+    border: 1px solid $bit-color-border-secondary;
+    border-radius: $bit-shape-radius-surface;
+    transition: border-color $bit-motion-duration $bit-motion-easing, background-color $bit-motion-duration $bit-motion-easing;
+
+    &:hover {
+        border-color: $bit-color-border-primary;
+        background: $bit-color-background-secondary;
+    }
+}
+
+::deep .bs-group-icon {
+    flex-shrink: 0;
+    margin-top: .125rem;
+    color: $bit-color-foreground-primary;
+    font-size: 1.25rem;
+}
+
+.bs-group-words {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    min-width: 0;
+}
+
+// --- How it works: the steps beside an example of the report ---
+
+.bs-how {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+    align-items: center;
+    gap: 2.5rem;
+
+    @include lt-md {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+    }
+}
+
+.bs-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.bs-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+
+    > div {
+        display: flex;
+        flex-direction: column;
+        gap: .25rem;
+    }
+}
+
+.bs-step-number {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: $bit-shape-radius-full;
+    background: $bit-color-primary;
+    color: $bit-color-primary-text;
+    font-weight: $bit-typography-fw-semibold;
+}
+
+// The example report: a score ring, the three counts and the gaps to close first, the way the report draws them
+.bs-report {
+    display: flex;
+    flex-direction: column;
+    gap: .875rem;
+    margin: 0;
+    padding: 1.5rem;
+    border: 1px solid $bit-color-border-secondary;
+    border-radius: calc(#{$bit-shape-radius-surface} + .5rem);
+    background: $bit-color-background-secondary;
+    box-shadow: $bit-box-shadow-card;
+}
+
+.bs-report-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.bs-ring {
+    flex-shrink: 0;
+    width: 5.5rem;
+    height: 5.5rem;
+
+    text {
+        fill: $bit-color-warning;
+        font-size: 1.75rem;
+        font-weight: $bit-typography-fw-semibold;
+        text-anchor: middle;
+        dominant-baseline: central;
+    }
+}
+
+.bs-ring-disc {
+    fill: $bit-color-warning-tint;
+}
+
+.bs-ring-arc {
+    fill: none;
+    stroke: $bit-color-warning;
+    stroke-width: 8;
+    stroke-linecap: round;
+}
+
+.bs-report-title {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    min-width: 0;
+}
+
+.bs-report-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .375rem;
+}
+
+.bs-pill {
+    padding: .125rem .625rem;
+    border: 1px solid $bit-color-border-secondary;
+    border-radius: $bit-shape-radius-full;
+    color: $bit-color-foreground-secondary;
+    font-size: $bit-typography-fs-xs;
+    white-space: nowrap;
+}
+
+.bs-pill-has {
+    border-color: $bit-color-success;
+    color: $bit-color-success;
+}
+
+.bs-pill-missing {
+    border-color: $bit-color-error;
+    color: $bit-color-error;
+}
+
+::deep .bs-report-label {
+    margin-top: .25rem;
+    font-weight: $bit-typography-fw-semibold;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+}
+
+.bs-report-rows {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        padding: .625rem 0;
+        border-top: 1px solid $bit-color-border-secondary;
+        font-size: $bit-typography-fs-sm;
+    }
+}
+
+// Missing, as the report marks it: a red triangle, so the status doesn't rest on color alone
+.bs-shape {
+    flex-shrink: 0;
+    width: 0;
+    height: 0;
+    border-inline: .375rem solid transparent;
+    border-bottom: .625rem solid $bit-color-error;
+}
+
+.bs-pips {
+    display: inline-flex;
+    gap: .1875rem;
+    margin-inline-start: auto;
+
+    b {
+        width: .375rem;
+        height: .375rem;
+        border-radius: $bit-shape-radius-full;
+        background: $bit-color-foreground-primary;
+    }
+
+    .off {
+        background: $bit-color-border-secondary;
+    }
+}
+
+.bs-report-note {
+    color: $bit-color-foreground-secondary;
+    font-size: $bit-typography-fs-xs;
+}
+
+// --- Install: two cards side by side, one under the other on a phone, then how to run it ---
+
+.bs-install {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+    gap: 1rem;
+}
+
+.bs-card,
+.bs-run {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+    padding: 1.5rem;
+    border: 1px solid $bit-color-border-secondary;
+    border-radius: $bit-shape-radius-surface;
+
+    @include lt-sm {
+        padding: 1.25rem;
+    }
+}
+
+.bs-card-head {
+    display: flex;
+    align-items: flex-start;
+    gap: .875rem;
+
+    > div {
+        display: flex;
+        flex-direction: column;
+        gap: .25rem;
+    }
+}
+
+::deep .bs-card-icon {
+    --bit-Icon-size: 1.125rem;
+    --bit-Icon-padding: .55rem;
+    flex-shrink: 0;
+}
+
+.bs-run {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: .875rem;
+    background: $bit-color-background-secondary;
+    border-color: transparent;
+}
+
+.bs-run-words {
+    display: flex;
+    flex-direction: column;
+    gap: .375rem;
+    min-width: 0;
+}
+
+.bs-lines {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    padding-top: .75rem;
+}
+
+::deep .bs-os {
+    font-weight: $bit-typography-fw-semibold;
+}
+
+// A command, small and set apart, kept whole
+.bs-chip {
+    display: inline-block;
+    max-width: 100%;
+}
+
+.bs-code {
+    display: inline-block;
+    max-width: 100%;
+    padding: .0625rem .5rem;
+    border: 1px solid $bit-color-border-secondary;
+    border-radius: $bit-shape-radius-sm;
+    background: $bit-color-background-primary;
+    color: $bit-color-foreground-primary;
+    font-family: $bit-typography-font-family-mono;
+    font-size: $bit-typography-fs-sm;
+    overflow-wrap: anywhere;
+}
+
+// The line and its copy button; on a phone the button goes under the line, so the line has the width
+.bs-paste {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .75rem;
+    padding: .625rem .625rem .625rem 1rem;
+    border: 1px solid $bit-color-border-secondary;
+    border-radius: $bit-shape-radius-md;
+    background: $bit-color-background-secondary;
+
+    // The line reads left to right in every language, so its own padding stays on its left
+    &:dir(rtl) {
+        padding: .625rem 1rem .625rem .625rem;
+    }
+
+    @include lt-sm {
+        grid-template-columns: minmax(0, 1fr);
+        gap: .5rem;
+    }
+}
+
+.bs-paste-text {
+    min-width: 0;
+    color: $bit-color-foreground-primary;
+    font-family: $bit-typography-font-family-mono;
+    font-size: $bit-typography-fs-xs;
+    line-height: 1.6;
+    text-align: left;
+}
+
+// A word of the line, kept whole, in the line's own font rather than the one the app gives a span
+.bs-word {
+    font-family: inherit;
+    white-space: nowrap;
+}
+
+// An address longer than a phone's line, broken where it has to be
+.bs-word-long {
+    font-family: inherit;
+    overflow-wrap: anywhere;
+}
+
+
+::deep .bs-paste-copy {
+    min-width: 5.5rem;
+
+    @include lt-sm {
+        justify-self: end;
+    }
+}
