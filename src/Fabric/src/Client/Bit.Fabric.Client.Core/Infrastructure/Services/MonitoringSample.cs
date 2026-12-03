@@ -37,8 +37,21 @@ public partial class MonitoringSample
     public async Task<bool> Answers()
         => IsSamplePage() || (await authenticationStateProvider.GetAuthenticationStateAsync()).User.IsAuthenticated() is false;
 
-    /// <summary>The sample's own page, <c>/projects/&lt;its id&gt;</c>, in any language.</summary>
-    public bool IsSamplePage() => new Uri(navigationManager.Uri).AbsolutePath.Contains($"{PageUrls.Projects}/{ProjectId}", StringComparison.OrdinalIgnoreCase);
+    /// <summary>
+    /// The sample's own page, <c>/projects/&lt;its id&gt;</c>, in any language. A call made where no page is open, such as a
+    /// test calling the controllers directly, finds the navigation manager not initialized: it isn't the sample's page then.
+    /// </summary>
+    public bool IsSamplePage()
+    {
+        try
+        {
+            return new Uri(navigationManager.Uri).AbsolutePath.Contains($"{PageUrls.Projects}/{ProjectId}", StringComparison.OrdinalIgnoreCase);
+        }
+        catch (InvalidOperationException)
+        {
+            return false;
+        }
+    }
 
     /// <summary>The sample's stand-in of <typeparamref name="TController"/>, the samples downloaded first if they aren't yet.</summary>
     public async Task<TController> Get<TController>() where TController : class

@@ -156,6 +156,39 @@ public class VisitorSampleTests
         A.CallTo(() => api.GetProject(A<Guid>._, A<string?>._, A<CancellationToken>._)).MustNotHaveHappened();
     }
 
+    /// <summary>Signing out while the team's projects are still on their way: the visitor sees the sample, never the team's.</summary>
+    [TestMethod]
+    public async Task ATeamsProjects_ArrivingAfterSigningOut_Should_NotShowToTheVisitor()
+    {
+        // The controllers hand the team's call to the api and the visitor's to the sample.
+        TaskCompletionSource<List<ProjectDto>> teams = new();
+        var projects = A.Fake<IProjectsController>();
+        A.CallTo(() => projects.GetProjects(A<string?>._, A<CancellationToken>._)).ReturnsNextFromSequence(
+            teams.Task,
+            Task.FromResult<List<ProjectDto>>([new() { Id = MonitoringSample.ProjectId, Name = "Your project", License = new() { Kind = ProjectLicenseKind.Unknown } }]));
+
+        await using var server = new AppTestServer();
+        await server.Build(configureTestWebAppServices: services => services.Replace(ServiceDescriptor.Singleton(projects))).Start(TestContext.CancellationToken);
+        await using var ctx = server.CreateBunitContext();
+
+        var host = ctx.Render<CascadingValue<Task<AuthenticationState>>>(builder => builder
+            .Add(p => p.Value, Task.FromResult(new AuthenticationState(InATeam())))
+            .AddChildContent<ProjectsPage>());
+
+        // The same page, signed out: a parameter update replaces them all, so the page is handed in again.
+        host.Render(builder => builder
+            .Add(p => p.Value, Task.FromResult(new AuthenticationState(visitor)))
+            .AddChildContent<ProjectsPage>());
+        host.WaitForAssertion(() => Assert.Contains("Your project", host.Markup), TimeSpan.FromSeconds(30));
+
+        teams.SetResult([new() { Id = Guid.NewGuid(), Name = "Orbit", License = new() { Kind = ProjectLicenseKind.Unknown } }]);
+        // Once the renderer has run what the team's answer resumed.
+        await host.InvokeAsync(() => { });
+
+        Assert.Contains("Your project", host.Markup);
+        Assert.DoesNotContain("Orbit", host.Markup);
+    }
+
     /// <summary>
     /// The sample tells one story at any hour it is opened, since it is built back from that hour: over the card's 30 days one
     /// outage, one announced maintenance and two parts failing for a while, and every month of the SLA's year keeping the promise.

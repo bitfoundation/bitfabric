@@ -27,6 +27,9 @@ public partial class ProjectsPage
     /// <summary>Whom the page was loaded for, a visitor or a team, so signing out loads it again.</summary>
     private string? loadedFor;
 
+    /// <summary>The newest load, so one still pending for whoever was signed in before shows nothing once it returns.</summary>
+    private int loads;
+
     [AutoInject] private IProjectsController projectsController = default!;
     [AutoInject] private MonitoringSample monitoringSample = default!;
     [AutoInject] private ITenantController tenantController = default!;
@@ -86,6 +89,7 @@ public partial class ProjectsPage
 
     private async Task Load(ClaimsPrincipal user)
     {
+        var load = ++loads;
         isLoading = true;
         isVisitor = user.IsAuthenticated() is false;
         hasTeam = isVisitor || user.GetTenantId() is not null;
@@ -106,6 +110,9 @@ public partial class ProjectsPage
             var timeZone = TimeZoneService.CurrentTimeZone.Id;
             var loaded = await projectsController.GetProjects(timeZone, CurrentCancellationToken);
 
+            if (load != loads)
+                return;
+
             if (isVisitor)
             {
                 sample = loaded;
@@ -117,12 +124,16 @@ public partial class ProjectsPage
             if (projects.Count is 0)
             {
                 var sampleProjects = await monitoringSample.Get<IProjectsController>();
-                sample = [await sampleProjects.GetProject(MonitoringSample.ProjectId, timeZone, CurrentCancellationToken)];
+                var sampleProject = await sampleProjects.GetProject(MonitoringSample.ProjectId, timeZone, CurrentCancellationToken);
+
+                if (load == loads)
+                    sample = [sampleProject];
             }
         }
         finally
         {
-            isLoading = false;
+            if (load == loads)
+                isLoading = false;
         }
     }
 
