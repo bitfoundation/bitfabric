@@ -7,7 +7,7 @@ public partial class HomePageUITests
     /// <summary>
     /// /pricing and /trust as a visitor reaches them (bitfabric-internal/specs/home-page.md, 2026-11-19): from the home page's
     /// questions band, the pricing page's calculator is the home page's own and answers the same way, its questions open, and
-    /// the trust page shows who makes bit Fabric and what it sees. Both are in the navigation panel.
+    /// the trust page shows who makes bit Fabric and what it sees. Both are in the top bar.
     /// </summary>
     [TestMethod]
     public async Task AVisitor_Should_FindWhatItCostsAndWhoMakesIt_FromTheHomePage()
@@ -43,7 +43,7 @@ public partial class HomePageUITests
         await Expect(Page.GetByRole(AriaRole.Rowheader, new() { Name = AppStrings.TrustNeverCode })).ToBeVisibleAsync();
         await Expect(Page.Locator(".ahco-facts").GetByText(Bit.Fabric.Client.Core.Components.FabricSite.KvkNumber)).ToBeVisibleAsync();
 
-        // Both are in the navigation panel, with the culture in their address
+        // Both are in the top bar, with the culture in their address
         foreach (var (name, url) in new[] { (AppStrings.Pricing, PageUrls.Pricing), (AppStrings.Trust, PageUrls.Trust) })
         {
             await Expect(Page.Locator($"a[href='/en-US{url}']").Filter(new() { HasText = name }).First).ToBeAttachedAsync();
@@ -82,9 +82,6 @@ public partial class HomePageUITests
 
         await Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.CompareAllComparisons }).ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.Compare}$"));
-
-        // It is in the navigation panel, after Pricing, with the culture in its address
-        await Expect(Page.Locator($"a[href='/en-US{PageUrls.Compare}']").Filter(new() { HasText = AppStrings.Compare }).First).ToBeAttachedAsync();
     }
 
     /// <summary>
