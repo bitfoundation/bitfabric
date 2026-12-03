@@ -155,10 +155,8 @@ button.tile:hover { border-color: var(--line-2); background: var(--surface); tra
 .shape.average { border-radius: 2px; background: var(--avg-ic); }
 .shape.missing, .shape.fail { width: 0; height: 0; border: 0 solid transparent; border-width: 0 6px 10px; border-bottom-color: var(--fail-ic); }
 .shape.check { border: 2px solid var(--na-ic); border-radius: 50%; }
-.pips { display: inline-flex; align-items: flex-end; gap: 2px; flex: none; height: 14px; }
-.pips b { width: 4px; border-radius: 1px; background: var(--line-2); }
-.pips b:nth-child(1) { height: 6px; } .pips b:nth-child(2) { height: 8px; } .pips b:nth-child(3) { height: 10px; } .pips b:nth-child(4) { height: 12px; } .pips b:nth-child(5) { height: 14px; }
-.pips b.on { background: var(--muted); }
+.wgt { display: inline-flex; align-items: center; flex: none; height: 22px; padding: 0 9px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-size: 12px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wgt.w4, .wgt.w5 { border-color: var(--line-2); color: var(--text); }
 
 /* Features */
 .nm { font-weight: 650; line-height: 1.35; }
@@ -188,7 +186,7 @@ button.tile:hover { border-color: var(--line-2); background: var(--surface); tra
 .row { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 4px 16px; align-items: start; padding: 14px 22px; border-top: 1px solid var(--line); }
 .row:hover { background: var(--surface-2); }
 .row > .shape { margin-top: 6px; }
-.row > .pips { margin-top: 4px; }
+.row > .wgt { margin-top: 1px; }
 .empty .row { grid-template-columns: minmax(0, 1fr) auto; }
 .none { padding: 40px 20px; color: var(--muted); text-align: center; }
 .none p { margin: 0 0 14px; }
@@ -207,23 +205,20 @@ button.tile:hover { border-color: var(--line-2); background: var(--surface); tra
 .ci { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 4px 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); }
 .ci > .shape { margin-top: 6px; }
 
-/* Closing card */
-.cta { position: relative; isolation: isolate; overflow: hidden; margin-top: 28px; padding: 52px 48px; border-radius: 26px; color: #fff; background: radial-gradient(640px 380px at 92% 8%, rgba(129, 140, 248, .5), transparent 70%), radial-gradient(520px 320px at 0% 110%, rgba(45, 212, 191, .2), transparent 70%), linear-gradient(140deg, #13113a, #25226a 55%, #3a33a8); box-shadow: 0 30px 60px -34px rgba(30, 27, 75, .7); }
-.cta-art { position: absolute; z-index: -1; top: 50%; right: 6%; width: 300px; height: 300px; transform: translateY(-50%); pointer-events: none; }
-.cta-in { max-width: 640px; }
-.perks { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; }
-.perks li { display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px 6px 9px; border: 1px solid rgba(255, 255, 255, .18); border-radius: 99px; background: rgba(255, 255, 255, .09); font-size: 13.5px; font-weight: 600; }
-.perks .ic { color: #86efac; }
-.cta h2 { margin: 0 0 16px; font-size: clamp(26px, 3.3vw, 36px); line-height: 1.12; letter-spacing: -.025em; }
-.cta p { margin: 0 0 12px; color: rgba(255, 255, 255, .8); font-size: 15.5px; line-height: 1.65; }
-.cta strong { color: #fff; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 50px; padding: 0 22px; border-radius: 14px; font-size: 15.5px; font-weight: 650; text-decoration: none; transition: transform .15s, background .15s; }
-.btn-p { background: #fff; color: #1b1850; box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .6); }
-.btn-p:hover { transform: translateY(-1px); }
-.btn-s { border: 1px solid rgba(255, 255, 255, .28); color: #fff; }
-.btn-s:hover { background: rgba(255, 255, 255, .08); }
-.cta :focus-visible { outline-color: #fff; }
+/* Closing card: the invitation, in the page's own quiet style */
+.cta { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px 48px; margin-top: 28px; padding: 36px 40px; }
+.cta h2 { margin: 0 0 10px; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.15; letter-spacing: -.02em; }
+.cta p { max-width: 62ch; margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.6; }
+.cta strong { color: var(--text); }
+.perks { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 16px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 13.5px; font-weight: 550; }
+.perks li { display: inline-flex; align-items: center; gap: 6px; }
+.perks .ic { color: var(--pass); }
+.actions { display: flex; flex-direction: column; gap: 10px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 0 20px; border-radius: 12px; font-size: 15px; font-weight: 650; text-decoration: none; white-space: nowrap; transition: opacity .15s, background .15s; }
+.btn-p { background: var(--text); color: var(--surface); }
+.btn-p:hover { opacity: .88; }
+.btn-s { border: 1px solid var(--line-2); color: var(--text); }
+.btn-s:hover { background: var(--surface-2); }
 .foot { margin: 28px 0 0; color: var(--muted); font-size: 13px; text-align: center; }
 .foot .ic { margin-right: 7px; vertical-align: -3px; }
 
@@ -261,8 +256,8 @@ button.tile:hover { border-color: var(--line-2); background: var(--surface); tra
   .tile.imp { grid-column: 1 / -1; min-height: 64px; }
   .privacy { justify-content: center; padding: 14px 20px; }
   .acc-list { grid-template-columns: minmax(0, 1fr); }
-  .cta { padding: 36px 28px; }
-  .cta-art { top: -80px; right: -80px; width: 230px; height: 230px; transform: none; opacity: .35; }
+  .cta { grid-template-columns: minmax(0, 1fr); padding: 30px 28px; }
+  .actions { flex-direction: row; flex-wrap: wrap; }
 }
 @media (max-width: 640px) {
   .wrap { padding: 0 16px 40px; }
@@ -297,8 +292,7 @@ button.tile:hover { border-color: var(--line-2); background: var(--surface); tra
   .acc-t b { font-size: 17px; }
   .acc-list { padding: 14px; }
   .ci { padding: 12px 14px; }
-  .cta { padding: 30px 20px 24px; border-radius: 22px; }
-  .cta-art { display: none; }
+  .cta { padding: 24px 18px; }
   .btn { width: 100%; }
   .dock-in { gap: 4px; padding: 7px 16px; }
   .dock-id { display: none; }
@@ -411,7 +405,7 @@ const CATALOG = [{"id":"platforms","name":"Platforms & devices","items":[{"id":"
     return `<svg class="ring ${band(s)}" width="${size}" height="${size}" viewBox="0 0 100 100" role="img" aria-label="${s === null ? "No score" : `Score ${s} out of 100`}"><circle class="trk" cx="50" cy="50" r="${r}"/>${s ? `<circle class="arc" cx="50" cy="50" r="${r}" stroke-width="${stroke}" pathLength="100" stroke-dasharray="${s} 100" transform="rotate(-90 50 50)"/>` : ""}<text x="50" y="50" font-size="${fs}">${s === null ? "–" : s}</text></svg>`;
   }
   const shape = st => `<i class="shape ${st}" aria-hidden="true"></i>`;
-  const pips = w => `<span class="pips" role="img" aria-label="Weight ${w} of 5" title="Weight ${w} of 5">${[1, 2, 3, 4, 5].map(n => `<b${n <= w ? ' class="on"' : ""}></b>`).join("")}</span>`;
+  const pips = w => `<span class="wgt w${w}" title="Weight ${w} of 5: 5 hurts users or the business without it, 1 is nice to have">Weight ${w}</span>`;
   const groupName = id => (groups.find(g => g.id === id) || {}).name || id;
   const body = (i, ev) => `<div class="nm">${EMPTY ? "" : `<span class="sr">${STATUS[i.status].label}: </span>`}${esc(i.name)}</div><div class="wt">${esc(i.what)}</div>${i.note ? `<div class="note">${esc(i.note)}</div>` : ""}${ev && i.evidence ? `<div class="ev">${ic("file", 13)}<span>${esc(i.evidence)}</span></div>` : ""}`;
 
@@ -467,7 +461,7 @@ const CATALOG = [{"id":"platforms","name":"Platforms & devices","items":[{"id":"
   <section class="card">
     ${EMPTY ? `<div class="gchips">${groups.map(g => `<a class="gchip" href="#g-${esc(g.id)}" data-g="${esc(g.id)}">${esc(g.name)}<b>${g.items.length}</b></a>`).join("")}</div>`
       : `<div class="gauges">${groups.map(g => `<a class="gauge" href="#g-${esc(g.id)}" data-g="${esc(g.id)}"${lines[g.id] ? ` title="${esc(lines[g.id])}"` : ""}>${ring(score(g.items), 76)}<span>${esc(g.name)}</span></a>`).join("")}</div>
-    <div class="legend"><span>${shape("fail")}0–49</span><span>${shape("average")}50–89</span><span>${shape("pass")}90–100</span><span>${shape("check")}Check it yourself</span><span>${pips(3)}Weight</span></div>`}
+    <div class="legend"><span>${shape("fail")}0–49</span><span>${shape("average")}50–89</span><span>${shape("pass")}90–100</span><span>${shape("check")}Check it yourself</span><span>${pips(5)}hurts without it</span><span>${pips(1)}nice to have</span></div>`}
   </section>
 
   ${first.length ? `
@@ -490,15 +484,13 @@ const CATALOG = [{"id":"platforms","name":"Platforms & devices","items":[{"id":"
     <ul class="acc-list">${yours.map(i => `<li class="ci check">${shape("check")}<div>${body(i)}<div class="foot-row"><span class="chip">${esc(groupName(i.group))}</span></div></div>${pips(i.weight)}</li>`).join("")}</ul>
   </details>` : ""}
 
-  <section class="cta">
-    <svg class="cta-art" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke-width="13" stroke-linecap="round"><circle cx="100" cy="100" r="88" stroke="#fff" stroke-opacity=".07"/><circle cx="100" cy="100" r="62" stroke="#fff" stroke-opacity=".07"/><circle cx="100" cy="100" r="36" stroke="#fff" stroke-opacity=".07"/><circle cx="100" cy="100" r="88" stroke="#6ee7b7" stroke-opacity=".6" pathLength="100" stroke-dasharray="92 100" transform="rotate(-90 100 100)"/><circle cx="100" cy="100" r="62" stroke="#a5b4fc" stroke-opacity=".6" pathLength="100" stroke-dasharray="78 100" transform="rotate(-90 100 100)"/><circle cx="100" cy="100" r="36" stroke="#fde68a" stroke-opacity=".55" pathLength="100" stroke-dasharray="64 100" transform="rotate(-90 100 100)"/></g></svg>
-    <div class="cta-in">
+  <section class="card cta">
+    <div>
+      <h2>Build your app with bit Fabric</h2>
+      <p>Most of this list comes built in and tested, and your own AI keeps building on it. It can move this app over in under a day, for <strong>less than ${cost}, once</strong>, paid to your own AI provider, not to us.</p>
       <ul class="perks"><li>${ic("check", 15)}Free to start</li><li>${ic("check", 15)}No sign-up needed</li><li>${ic("check", 15)}Privacy first</li></ul>
-      <h2>Most of this checklist comes built in with bit Fabric</h2>
-      <p>bit Fabric supports most of these features today, built and tested, and the rest is on its way. A project made with it starts with web, Android, iOS, Windows and macOS apps, a complete identity solution, multi-tenancy, an admin panel, an AI assistant, push notifications, monitoring and CI/CD. Your own AI keeps building it, guided by the project's skills. It's privacy first: your code, your data and your users stay yours, on your own server.</p>
-      <p>Your AI can move this app onto it with the project's port skill in less than a day. That costs <strong>less than ${cost}, once</strong>, not every month, and it goes to your own AI provider, such as OpenAI, Google or Anthropic, not to us.</p>
-      <div class="actions"><a class="btn btn-p" href="https://bitfabric.co/new" target="_blank" rel="noopener">Start free, no sign-up${ic("arrow", 18)}</a><a class="btn btn-s" href="https://bitfabric.co" target="_blank" rel="noopener">Learn more at bitfabric.co</a></div>
     </div>
+    <div class="actions"><a class="btn btn-p" href="https://bitfabric.co/new" target="_blank" rel="noopener">Start free, no sign-up${ic("arrow", 18)}</a><a class="btn btn-s" href="https://bitfabric.co" target="_blank" rel="noopener">Learn more at bitfabric.co</a></div>
   </section>
 
   <p class="foot">${ic("shield", 15)}Made with the Feature Audit skill. This page loads nothing from the internet: its own security policy forbids it.</p>`;

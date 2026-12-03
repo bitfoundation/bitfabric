@@ -359,21 +359,17 @@
     border-bottom: .625rem solid $bit-color-error;
 }
 
-.fa-pips {
-    display: inline-flex;
-    gap: .1875rem;
+// A feature's weight in words, as the report writes it
+.fa-weight {
+    flex-shrink: 0;
     margin-inline-start: auto;
-
-    b {
-        width: .375rem;
-        height: .375rem;
-        border-radius: $bit-shape-radius-full;
-        background: $bit-color-foreground-primary;
-    }
-
-    .off {
-        background: $bit-color-border-secondary;
-    }
+    padding: 0 .5rem;
+    border: 1px solid $bit-color-border-secondary;
+    border-radius: $bit-shape-radius-full;
+    color: $bit-color-foreground-secondary;
+    font-size: $bit-typography-fs-xs;
+    font-weight: $bit-typography-fw-semibold;
+    white-space: nowrap;
 }
 
 .fa-report-note {
