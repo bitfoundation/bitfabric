@@ -62,8 +62,9 @@ public class AppBelemetryProcessor(bool exportEverything, bool sampleLogs) : IBe
 
         // The rest at the spans' ratio, decided on the trace id like them when the entry was written within a trace, so a
         // kept trace keeps its logs.
-        var withinTrace = string.IsNullOrEmpty(log.TraceId) is false && log.TraceId.Any(c => c is not '0');
-        if ((withinTrace ? BelemetrySampler.ShouldSample(log.TraceId, SamplingRatio) : Random.Shared.NextDouble() < SamplingRatio) is false)
+        var traceId = log.TraceId is { } id && id.Any(c => c is not '0') ? id : null;
+        var withinTrace = traceId is not null;
+        if ((traceId is not null ? BelemetrySampler.ShouldSample(traceId, SamplingRatio) : Random.Shared.NextDouble() < SamplingRatio) is false)
             return false;
 
         log.SamplingRatio = withinTrace ? Math.Min(log.SamplingRatio, SamplingRatio) : log.SamplingRatio * SamplingRatio;
