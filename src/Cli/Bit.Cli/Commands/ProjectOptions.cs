@@ -25,10 +25,6 @@ public sealed class ProjectOptions
 
     public Option<string?> Windows { get; } = new("--windows") { Description = "Client.Windows' .csproj. Default: src/Client/<name>.Client.Windows, or the *.Windows.csproj the project's .slnx lists under src/Client.", HelpName = "csproj" };
 
-    public Option<string?> Workbench { get; } = new("--workbench") { Description = "The Workbench's .csproj. Default: src/Workbench/<name>.Workbench.csproj, or the *.Workbench.csproj the project's .slnx lists.", HelpName = "csproj" };
-
-    public Option<string?> LandingPage { get; } = new("--landing-page") { Description = "The landing page's server .csproj. Default: src/LandingPage/<name>.LandingPage.Server, or the *.LandingPage.Server.csproj the project's .slnx lists.", HelpName = "csproj" };
-
     public Option<string[]> WellKnown { get; } = new("--well-known") { Description = "A wwwroot/.well-known folder, whose assetlinks.json and apple-app-site-association.json name the app. Repeat it for a project that serves more than one web app. Default: every one under src/Client that has one of the two.", HelpName = "folder" };
 
     public ProjectOptions AddTo(Command command, params Option[] options)
@@ -124,8 +120,6 @@ public sealed class ProjectOptions
             Web = Many(Web),
             Maui = One(Maui),
             Windows = One(Windows),
-            Workbench = One(Workbench),
-            LandingPage = One(LandingPage),
             WellKnown = Many(WellKnown, folder: true)
         };
 

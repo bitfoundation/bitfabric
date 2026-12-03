@@ -2144,7 +2144,7 @@
     <value>تا کارش تمام شود، گشتی بزنید</value>
   </data>
     <data name="NewProjectLookAroundText" xml:space="preserve">
-    <value>حدود {0} دقیقه بعد، اپ‌تان همراه صفحهٔ معرفی و Workbench آن در مرورگرتان باز می‌شود. بعد VS Code با هوش مصنوعی‌تان و یک پرامپت اول آماده باز می‌شود: آن را بخوانید و Enter را بزنید.</value>
+    <value>حدود {0} دقیقه بعد، اپ‌تان در مرورگرتان باز می‌شود. بعد VS Code با هوش مصنوعی‌تان و یک پرامپت اول آماده باز می‌شود: آن را بخوانید و Enter را بزنید.</value>
   </data>
     <data name="NewProjectToolsInBackground" xml:space="preserve">
     <value>در همین فاصله، ابزارهای {0} در پس‌زمینه آماده می‌شوند.</value>
@@ -2228,7 +2228,7 @@
     <value>یک مخزن خصوصی GitHub در حساب شما می‌سازد. مرورگرتان یک بار باز می‌شود تا وارد شوید.</value>
   </data>
     <data name="NewProjectPlanStart" xml:space="preserve">
-    <value>اپ‌تان، صفحهٔ معرفی و Workbench آن را اجرا می‌کند و در مرورگرتان باز می‌کند.</value>
+    <value>اپ‌تان را اجرا می‌کند و در مرورگرتان باز می‌کند.</value>
   </data>
     <data name="NewProjectPlanDevices" xml:space="preserve">
     <value>بعد، تا شما گشتی می‌زنید، ابزارهای {0} را آماده می‌کند.</value>
@@ -2869,12 +2869,6 @@
     <data name="NewProjectFilmNo" xml:space="preserve">
     <value>خیر</value>
   </data>
-    <data name="NewProjectFilmWorkbench" xml:space="preserve">
-    <value>Workbench</value>
-  </data>
-    <data name="NewProjectFilmLanding" xml:space="preserve">
-    <value>صفحهٔ معرفی</value>
-  </data>
     <data name="NewProjectFilmApp" xml:space="preserve">
     <value>اپ</value>
   </data>
@@ -2953,14 +2947,8 @@
     <data name="NewProjectFilmAllow" xml:space="preserve">
     <value>Windows یک بار اجازه می‌خواهد. روی «بله» کلیک کنید.</value>
   </data>
-    <data name="NewProjectFilmWorkbenchOpens" xml:space="preserve">
-    <value>Workbench شما خودش باز می‌شود: صفحه‌های اپ‌تان، روی همهٔ دستگاه‌ها.</value>
-  </data>
-    <data name="NewProjectFilmLandingOpens" xml:space="preserve">
-    <value>بعد صفحهٔ معرفی‌تان، سایتی که مشتریانتان می‌بینند.</value>
-  </data>
     <data name="NewProjectFilmAppOpens" xml:space="preserve">
-    <value>بعد خود اپ‌تان، در حال اجرا روی کامپیوترتان.</value>
+    <value>اپ‌تان خودش باز می‌شود، در حال اجرا روی کامپیوترتان.</value>
   </data>
     <data name="NewProjectFilmPromptCaption" xml:space="preserve">
     <value>در آخر، VS Code با هوش مصنوعی‌تان باز می‌شود. هر چه می‌خواهید، به زبان خودتان بخواهید.</value>
@@ -8833,7 +8821,7 @@
     <value>آن را روی این کامپیوتر آماده کنید</value>
   </data>
     <data name="SetupProjectLookAroundText" xml:space="preserve">
-    <value>چند دقیقه بعد، اپ‌تان همراه صفحهٔ معرفی و Workbench آن در مرورگرتان باز می‌شود و VS Code پروژه‌تان را باز می‌کند.</value>
+    <value>چند دقیقه بعد، اپ‌تان در مرورگرتان باز می‌شود و VS Code پروژه‌تان را باز می‌کند.</value>
   </data>
     <data name="SetupProjectWaitingForAddress" xml:space="preserve">
     <value>نشانی مخزن‌تان را بالا بچسبانید تا خطِ این کامپیوتر اینجا ظاهر شود.</value>

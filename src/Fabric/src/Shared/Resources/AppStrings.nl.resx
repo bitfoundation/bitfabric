@@ -2096,7 +2096,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Kijk rond terwijl het werkt</value>
   </data>
     <data name="NewProjectLookAroundText" xml:space="preserve">
-    <value>Over ongeveer {0} minuten wordt je app geopend in je browser, met de landingspagina en de Workbench. Daarna wordt VS Code geopend met je AI en een eerste prompt klaar: lees deze en druk op Enter.</value>
+    <value>Over ongeveer {0} minuten wordt je app geopend in je browser. Daarna wordt VS Code geopend met je AI en een eerste prompt klaar: lees deze en druk op Enter.</value>
   </data>
     <data name="NewProjectToolsInBackground" xml:space="preserve">
     <value>De {0}-tools worden ondertussen op de achtergrond geïnstalleerd.</value>
@@ -2177,7 +2177,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Maakt een privé-GitHub-repository in je account. Je browser wordt één keer geopend zodat je kunt inloggen.</value>
   </data>
     <data name="NewProjectPlanStart" xml:space="preserve">
-    <value>Start je app, de landingspagina en de Workbench en opent ze in je browser.</value>
+    <value>Start je app en opent deze in je browser.</value>
   </data>
     <data name="NewProjectPlanDevices" xml:space="preserve">
     <value>Stelt daarna de {0}-tools in terwijl je rondkijkt.</value>
@@ -2809,12 +2809,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <data name="NewProjectFilmNo" xml:space="preserve">
     <value>Nee</value>
   </data>
-    <data name="NewProjectFilmWorkbench" xml:space="preserve">
-    <value>Workbench</value>
-  </data>
-    <data name="NewProjectFilmLanding" xml:space="preserve">
-    <value>Landingspagina</value>
-  </data>
     <data name="NewProjectFilmApp" xml:space="preserve">
     <value>App</value>
   </data>
@@ -2893,14 +2887,8 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <data name="NewProjectFilmAllow" xml:space="preserve">
     <value>Windows vraagt één keer om toestemming. Klik op Ja.</value>
   </data>
-    <data name="NewProjectFilmWorkbenchOpens" xml:space="preserve">
-    <value>Je Workbench wordt vanzelf geopend: de pagina's van je app, op elk apparaat.</value>
-  </data>
-    <data name="NewProjectFilmLandingOpens" xml:space="preserve">
-    <value>Daarna je landingspagina, de site die je klanten zien.</value>
-  </data>
     <data name="NewProjectFilmAppOpens" xml:space="preserve">
-    <value>Daarna je app zelf, die op je computer draait.</value>
+    <value>Je app wordt vanzelf geopend en draait op je computer.</value>
   </data>
     <data name="NewProjectFilmPromptCaption" xml:space="preserve">
     <value>Tot slot wordt VS Code geopend met je AI. Vraag wat je wilt, in je eigen woorden.</value>
@@ -7400,7 +7388,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Zet het klaar op deze computer</value>
   </data>
     <data name="SetupProjectLookAroundText" xml:space="preserve">
-    <value>Over een paar minuten wordt je app geopend in je browser, met de landingspagina en de Workbench, en wordt je project geopend in VS Code.</value>
+    <value>Over een paar minuten wordt je app geopend in je browser en wordt je project geopend in VS Code.</value>
   </data>
     <data name="SetupProjectWaitingForAddress" xml:space="preserve">
     <value>Plak hierboven het adres van je repository, dan verschijnt hier de regel voor deze computer.</value>

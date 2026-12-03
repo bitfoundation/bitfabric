@@ -39,7 +39,7 @@
     background: $bit-color-background-secondary;
 }
 
-// The schematic pieces: bars stand for text, blocks for pictures
+// The schematic pieces: bars stand for text
 .np-mv-line {
     display: block;
     width: var(--w, 62%);
@@ -55,25 +55,6 @@
         width: 46%;
         height: .8em;
         background: $bit-color-foreground-secondary;
-    }
-}
-
-.np-mv-block {
-    display: block;
-    height: 1.8em;
-    border-radius: .3em;
-    background: $bit-color-border-secondary;
-}
-
-.np-mv-pill {
-    display: inline-block;
-    width: 4em;
-    height: 1.3em;
-    border-radius: 9999px;
-    background: $bit-color-border-secondary;
-
-    &.is-filled {
-        background: $bit-color-primary;
     }
 }
 
@@ -602,106 +583,7 @@
     }
 }
 
-// What opens by itself: the Workbench, the landing page and the app
-.np-mv-workbench {
-    grid-template-columns: 22% minmax(0, 1fr);
-    align-items: end;
-    gap: 1em;
-    height: 100%;
-}
-
-.np-mv-wb-nav {
-    display: grid;
-    align-self: stretch;
-    align-content: start;
-    gap: .55em;
-    padding-inline-end: .8em;
-    border-inline-end: $bit-shape-border-width solid $bit-color-border-secondary;
-}
-
-.np-mv-wb-views {
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    gap: .8em;
-}
-
-.np-mv-device {
-    display: grid;
-    align-content: start;
-    gap: .35em;
-    padding: .45em;
-    border: .2em solid $bit-color-foreground-secondary;
-    border-radius: .5em;
-    background: $bit-color-background-secondary;
-
-    &.is-phone {
-        width: 3.4em;
-        height: 6.6em;
-    }
-
-    &.is-tablet {
-        width: 6.4em;
-        height: 7.6em;
-    }
-
-    &.is-desktop {
-        width: 10em;
-        height: 6.4em;
-        border-radius: .3em;
-    }
-
-    .np-mv-line {
-        width: 80%;
-        height: .35em;
-    }
-
-    .np-mv-block {
-        height: 1.6em;
-    }
-}
-
-.np-mv-landing {
-    justify-items: center;
-    gap: .7em;
-
-    .np-mv-line {
-        &.is-hero {
-            width: 64%;
-            height: .95em;
-            background: $bit-color-foreground-secondary;
-        }
-
-        &.is-hero.is-short {
-            width: 44%;
-        }
-
-        &.is-lede {
-            width: 56%;
-            margin-top: .3em;
-        }
-    }
-
-    .is-cta {
-        width: 6em;
-        height: 1.6em;
-        margin-top: .4em;
-    }
-}
-
-.np-mv-landing-nav {
-    display: flex;
-    align-items: center;
-    gap: .5em;
-    justify-self: stretch;
-    margin-bottom: 1.2em;
-    font-size: .8em;
-
-    .np-mv-pill {
-        margin-inline-start: auto;
-    }
-}
-
+// What opens by itself: the app
 .np-mv-app-screen {
     gap: .8em;
     height: 100%;

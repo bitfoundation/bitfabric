@@ -2207,7 +2207,7 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
     <value>Kig dig omkring, mens den arbejder</value>
   </data>
     <data name="NewProjectLookAroundText" xml:space="preserve">
-    <value>Om cirka {0} minutter åbner din app i din browser, med sin landingsside og sin Workbench. Derefter åbner VS Code med din AI og en første prompt klar: læs den, og tryk på Enter.</value>
+    <value>Om cirka {0} minutter åbner din app i din browser. Derefter åbner VS Code med din AI og en første prompt klar: læs den, og tryk på Enter.</value>
   </data>
     <data name="NewProjectToolsInBackground" xml:space="preserve">
     <value>Værktøjerne til {0} bliver færdige i baggrunden imens.</value>
@@ -2291,7 +2291,7 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
     <value>Opretter et privat GitHub-repository på din konto. Din browser åbner én gang, så du kan logge ind.</value>
   </data>
     <data name="NewProjectPlanStart" xml:space="preserve">
-    <value>Starter din app, dens landingsside og dens Workbench og åbner dem i din browser.</value>
+    <value>Starter din app og åbner den i din browser.</value>
   </data>
     <data name="NewProjectPlanDevices" xml:space="preserve">
     <value>Sætter derefter værktøjerne til {0} op, mens du kigger dig omkring.</value>
@@ -2932,12 +2932,6 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
     <data name="NewProjectFilmNo" xml:space="preserve">
     <value>Nej</value>
   </data>
-    <data name="NewProjectFilmWorkbench" xml:space="preserve">
-    <value>Workbench</value>
-  </data>
-    <data name="NewProjectFilmLanding" xml:space="preserve">
-    <value>Landingsside</value>
-  </data>
     <data name="NewProjectFilmApp" xml:space="preserve">
     <value>App</value>
   </data>
@@ -3016,14 +3010,8 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
     <data name="NewProjectFilmAllow" xml:space="preserve">
     <value>Windows beder én gang om tilladelse. Klik på Ja.</value>
   </data>
-    <data name="NewProjectFilmWorkbenchOpens" xml:space="preserve">
-    <value>Din Workbench åbner af sig selv: din apps sider på alle enheder.</value>
-  </data>
-    <data name="NewProjectFilmLandingOpens" xml:space="preserve">
-    <value>Derefter din landingsside, det site, dine kunder ser.</value>
-  </data>
     <data name="NewProjectFilmAppOpens" xml:space="preserve">
-    <value>Derefter selve din app, der kører på din computer.</value>
+    <value>Din app åbner af sig selv og kører på din computer.</value>
   </data>
     <data name="NewProjectFilmPromptCaption" xml:space="preserve">
     <value>Til sidst åbner VS Code med din AI. Bed om det, du vil have, med dine egne ord.</value>
@@ -8885,7 +8873,7 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
     <value>Gør det klar på denne computer</value>
   </data>
     <data name="SetupProjectLookAroundText" xml:space="preserve">
-    <value>Om få minutter åbner din app i din browser med dens landingsside og dens Workbench, og VS Code åbner med dit projekt.</value>
+    <value>Om få minutter åbner din app i din browser, og VS Code åbner med dit projekt.</value>
   </data>
     <data name="SetupProjectWaitingForAddress" xml:space="preserve">
     <value>Indsæt adressen på dit repository ovenfor, så vises linjen til denne computer her.</value>

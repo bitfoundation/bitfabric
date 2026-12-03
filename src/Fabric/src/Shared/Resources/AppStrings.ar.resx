@@ -2096,7 +2096,7 @@
     <value>ألقِ نظرة حولك أثناء عمله</value>
   </data>
     <data name="NewProjectLookAroundText" xml:space="preserve">
-    <value>خلال نحو {0} دقيقة، سيفتح تطبيقك في المتصفح، مع صفحته التعريفية وWorkbench الخاص به. ثم سيفتح VS Code مع الذكاء الاصطناعي وأول مطالبة جاهزة: اقرأها واضغط على Enter.</value>
+    <value>خلال نحو {0} دقيقة، سيفتح تطبيقك في المتصفح. ثم سيفتح VS Code مع الذكاء الاصطناعي وأول مطالبة جاهزة: اقرأها واضغط على Enter.</value>
   </data>
     <data name="NewProjectToolsInBackground" xml:space="preserve">
     <value>وفي هذه الأثناء، تُكمل أدوات {0} عملها في الخلفية.</value>
@@ -2177,7 +2177,7 @@
     <value>ينشئ مستودع GitHub خاصًا في حسابك. سيفتح المتصفح مرة واحدة لتتمكن من تسجيل الدخول.</value>
   </data>
     <data name="NewProjectPlanStart" xml:space="preserve">
-    <value>يشغّل تطبيقك وصفحته التعريفية وWorkbench الخاص به، ويفتحها في متصفحك.</value>
+    <value>يشغّل تطبيقك ويفتحه في متصفحك.</value>
   </data>
     <data name="NewProjectPlanDevices" xml:space="preserve">
     <value>ثم يُعد أدوات {0} بينما تلقي نظرة حولك.</value>
@@ -2809,12 +2809,6 @@
     <data name="NewProjectFilmNo" xml:space="preserve">
     <value>لا</value>
   </data>
-    <data name="NewProjectFilmWorkbench" xml:space="preserve">
-    <value>Workbench</value>
-  </data>
-    <data name="NewProjectFilmLanding" xml:space="preserve">
-    <value>صفحة الهبوط</value>
-  </data>
     <data name="NewProjectFilmApp" xml:space="preserve">
     <value>التطبيق</value>
   </data>
@@ -2893,14 +2887,8 @@
     <data name="NewProjectFilmAllow" xml:space="preserve">
     <value>سيطلب Windows الإذن مرة واحدة. انقر فوق «نعم».</value>
   </data>
-    <data name="NewProjectFilmWorkbenchOpens" xml:space="preserve">
-    <value>يفتح Workbench تلقائيًا: صفحات تطبيقك على كل جهاز.</value>
-  </data>
-    <data name="NewProjectFilmLandingOpens" xml:space="preserve">
-    <value>ثم صفحة الهبوط، الموقع الذي يراه عملاؤك.</value>
-  </data>
     <data name="NewProjectFilmAppOpens" xml:space="preserve">
-    <value>ثم تطبيقك نفسه، وهو يعمل على حاسوبك.</value>
+    <value>يفتح تطبيقك تلقائيًا، وهو يعمل على حاسوبك.</value>
   </data>
     <data name="NewProjectFilmPromptCaption" xml:space="preserve">
     <value>أخيرًا، يُفتح VS Code مع الذكاء الاصطناعي الخاص بك. اطلب ما تريده بكلماتك الخاصة.</value>
@@ -7400,7 +7388,7 @@
     <value>جهّزه على هذا الحاسوب</value>
   </data>
     <data name="SetupProjectLookAroundText" xml:space="preserve">
-    <value>خلال بضع دقائق، سيفتح تطبيقك في المتصفح مع صفحته التعريفية وWorkbench الخاص به، وسيفتح VS Code على مشروعك.</value>
+    <value>خلال بضع دقائق، سيفتح تطبيقك في المتصفح، وسيفتح VS Code على مشروعك.</value>
   </data>
     <data name="SetupProjectWaitingForAddress" xml:space="preserve">
     <value>الصق عنوان مستودعك في الأعلى، وسيظهر هنا السطر الخاص بهذا الحاسوب.</value>

@@ -152,7 +152,7 @@ public sealed partial class NewWorkflow(CliServices cli)
                     await RunProjectStepAsync(steps, context, "trial-license", "Getting a trial license", projectSteps.TrialLicenseAsync, cancellationToken);
                 }
 
-                var sdkReady = await RunSetupStepsAsync(cli, steps, context, projectSteps, request.NoWorkloads, request.NoRestore, request.NoBuild, request.NoBrowsers, runMode, cancellationToken);
+                var sdkReady = await RunSetupStepsAsync(cli, steps, context, projectSteps, request.NoWorkloads, request.NoRestore, request.NoBuild, request.NoBrowsers, cancellationToken);
 
                 if (sdkReady is false)
                 {
@@ -215,15 +215,15 @@ public sealed partial class NewWorkflow(CliServices cli)
 
             WriteSummary(cli, steps, context, selection, stopwatch.Elapsed, request.NoSetup);
         }
-        catch (OperationCanceledException) when (projectSteps.Running is not null || projectSteps.Workbench is not null || projectSteps.LandingPage is not null)
+        catch (OperationCanceledException) when (projectSteps.Running is { } running)
         {
-            await ProjectRun.StopAsync(projectSteps.Running, projectSteps.Workbench, projectSteps.LandingPage);
+            await running.StopAsync(true);
             throw;
         }
 
         var exitCode = steps.AnyFailed ? CliApp.ExitFailed : CliApp.ExitOk;
 
-        await ProjectRun.KeepRunningAsync(cli, projectSteps.Running, projectSteps.Workbench, projectSteps.LandingPage, cancellationToken);
+        await ProjectRun.KeepRunningAsync(cli, projectSteps.Running, cancellationToken);
 
         return exitCode;
     }
@@ -236,7 +236,7 @@ public sealed partial class NewWorkflow(CliServices cli)
         }
     }
 
-    public static async Task<bool> RunSetupStepsAsync(CliServices cli, StepRunner steps, ProjectContext context, ProjectSteps projectSteps, bool noWorkloads, bool noRestore, bool noBuild, bool noBrowsers, ProjectRunMode runMode, CancellationToken cancellationToken)
+    public static async Task<bool> RunSetupStepsAsync(CliServices cli, StepRunner steps, ProjectContext context, ProjectSteps projectSteps, bool noWorkloads, bool noRestore, bool noBuild, bool noBrowsers, CancellationToken cancellationToken)
     {
         await RunProjectStepAsync(steps, context, "sdk", "Checking the .NET SDK", projectSteps.SdkAsync, cancellationToken);
 
@@ -249,41 +249,6 @@ public sealed partial class NewWorkflow(CliServices cli)
         if (cli.Environment.IsCI is false && Directory.Exists(context.AppHostDirectory))
         {
             await RunProjectStepAsync(steps, context, "container-runtime", "Checking the container runtime", projectSteps.ContainerRuntimeAsync, cancellationToken);
-        }
-
-        if (noBuild is false)
-        {
-            await RunProjectStepAsync(steps, context, "workbench-build", "Building the Workbench", projectSteps.WorkbenchBuildAsync, cancellationToken);
-
-            if (runMode is ProjectRunMode.UntilClosed && steps.Reports.LastOrDefault() is { Id: "workbench-build", Result.Status: StepStatus.Failed })
-            {
-                steps.Add("workbench-run", StepResult.Skipped("Didn't start the Workbench", "its build failed"));
-            }
-            else if (runMode is ProjectRunMode.UntilClosed)
-            {
-                await RunProjectStepAsync(steps, context, "workbench-run", "Starting the Workbench", projectSteps.WorkbenchRunAsync, cancellationToken);
-
-                if (projectSteps.Workbench?.AppUrl is { } url)
-                {
-                    ProjectRun.OpenInBrowser(cli, url);
-                }
-            }
-
-            await RunProjectStepAsync(steps, context, "landingpage-build", "Building the landing page", projectSteps.LandingPageBuildAsync, cancellationToken);
-
-            if (runMode is ProjectRunMode.UntilClosed && steps.Reports.LastOrDefault() is { Id: "landingpage-build", Result.Status: StepStatus.Failed })
-            {
-                steps.Add("landingpage-run", StepResult.Skipped("Didn't start the landing page", "its build failed"));
-            }
-            else if (runMode is ProjectRunMode.UntilClosed)
-            {
-                await RunProjectStepAsync(steps, context, "landingpage-run", "Starting the landing page", projectSteps.LandingPageRunAsync, cancellationToken);
-
-                if (projectSteps.LandingPage?.AppUrl is { } url)
-                {
-                    ProjectRun.OpenInBrowser(cli, url);
-                }
-            }
         }
 
         if (noWorkloads is false)
@@ -603,8 +568,6 @@ public sealed partial class NewWorkflow(CliServices cli)
         if (request.NoGit is false) stepsList.Add("trial license");
         stepsList.Add(".NET SDK check");
         if (selection.Aspire && cli.Environment.IsCI is false) stepsList.Add("container runtime for Aspire");
-        if (request.NoBuild is false) stepsList.Add(runMode is ProjectRunMode.UntilClosed ? "build and open the Workbench" : "build the Workbench");
-        if (request.NoBuild is false) stepsList.Add(runMode is ProjectRunMode.UntilClosed ? "build and open the landing page" : "build the landing page");
         if (request.NoWorkloads is false) stepsList.Add(Platforms.BuildSupport([Platform.Web]));
         if (request.NoRestore is false || request.NoBuild is false) stepsList.Add(RestoreAndBuild("the web app"));
         if (request.NoBuild is false && request.NoBrowsers is false) stepsList.Add(cli.Environment.IsCI ? "Playwright's browsers" : "Chromium for UI tests");

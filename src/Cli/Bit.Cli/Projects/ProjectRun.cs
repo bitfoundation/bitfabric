@@ -57,20 +57,12 @@ public static class ProjectRun
         }
     }
 
-    public static async Task KeepRunningAsync(CliServices cli, RunningProject? project, RunningProject? workbench, RunningProject? landingPage, CancellationToken cancellationToken)
+    public static async Task KeepRunningAsync(CliServices cli, RunningProject? project, CancellationToken cancellationToken)
     {
-        List<RunningProject> running = [.. new[] { workbench, landingPage, project }.OfType<RunningProject>()];
-
-        if (running.Count == 0)
+        if (project is null)
             return;
 
-        var urls = new[] { (Url: workbench?.AppUrl, Label: "The Workbench"), (Url: landingPage?.AppUrl, Label: "The landing page"), (Url: project?.DashboardUrl, Label: "Aspire dashboard"), (Url: project?.AppUrl, Label: "The app") }.Where(u => u.Url is not null).ToList();
-        string Name(RunningProject one) => one == workbench ? "the Workbench" : one == landingPage ? "the landing page" : "the project";
-        string Names(IReadOnlyList<RunningProject> list)
-        {
-            string[] names = [.. list.OrderBy(r => r == project ? 0 : r == workbench ? 1 : 2).Select(Name)];
-            return names.Length > 1 ? $"{string.Join(", ", names[..^1])} and {names[^1]}" : names[0];
-        }
+        var urls = new[] { (Url: project.DashboardUrl, Label: "Aspire dashboard"), (Url: project.AppUrl, Label: "The app") }.Where(u => u.Url is not null).ToList();
 
         cli.Console.Out.WriteLine();
 
@@ -79,15 +71,15 @@ public static class ProjectRun
             cli.Console.Out.MarkupLine($"{(i == 0 ? "  [bold]Running[/]  " : "           ")}{Markup.Escape(urls[i].Url!)}  [grey]{urls[i].Label}[/]");
         }
 
-        cli.Console.Out.MarkupLine($"  [grey]{(running.Count > 1 ? "They keep" : "It keeps")} running while this terminal is open. Close it, or press Ctrl+C, to stop {Names(running)}.[/]");
+        cli.Console.Out.MarkupLine("  [grey]It keeps running while this terminal is open. Close it, or press Ctrl+C, to stop the project.[/]");
 
-        if ((project?.AppUrl ?? workbench?.AppUrl ?? landingPage?.AppUrl) is { } shareable)
+        if (project.AppUrl is { } shareable)
         {
             cli.Console.Out.MarkupLine($"  [grey]For a link that opens on another device, like your phone, run bit share {Markup.Escape(shareable)} in another terminal.[/]");
         }
 
         cli.Console.Out.WriteLine();
-        cli.Console.Title.Settle(urls.Count > 0 ? $"Running {project?.AppUrl ?? urls[0].Url}" : "Running");
+        cli.Console.Title.Settle(urls.Count > 0 ? $"Running {project.AppUrl ?? urls[0].Url}" : "Running");
 
         using var closed = new CancellationTokenSource();
         var terminalClosed = false;
@@ -96,40 +88,29 @@ public static class ProjectRun
         {
             signal.Cancel = true;
             terminalClosed = true;
-            Task.WhenAll(running.Select(r => r.StopAsync(cli.Environment.IsWindows))).Wait(TimeSpan.FromSeconds(cli.Environment.IsWindows ? 4 : 60));
+            project.StopAsync(cli.Environment.IsWindows).Wait(TimeSpan.FromSeconds(cli.Environment.IsWindows ? 4 : 60));
             closed.Cancel();
         });
 
         using var stop = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, closed.Token);
 
         var waiting = Task.Delay(Timeout.Infinite, stop.Token);
-        List<RunningProject> left = [.. running];
 
-        while (true)
+        var first = await Task.WhenAny([waiting, .. new[] { project.Exited }.OfType<Task>()]);
+
+        if (first != waiting && stop.IsCancellationRequested is false)
         {
-            var first = await Task.WhenAny([waiting, .. left.Select(r => r.Exited).OfType<Task>()]);
-
-            if (first == waiting || stop.IsCancellationRequested)
-                break;
-
-            var exited = left.First(r => r.Exited == first);
-            var name = Name(exited);
-            left.Remove(exited);
-            cli.Console.Out.MarkupLine($"  [yellow]{char.ToUpperInvariant(name[0])}{name[1..]} stopped.[/]");
-            await exited.StopAsync(false);
-
-            if (left.Count == 0)
-                return;
+            cli.Console.Out.MarkupLine("  [yellow]The project stopped.[/]");
+            await project.StopAsync(false);
+            return;
         }
 
         if (terminalClosed)
             return;
 
-        cli.Console.Out.MarkupLine($"  [grey]Stopping {Names(left)}[/]");
-        await Task.WhenAll(left.Select(r => r.StopAsync(true)));
+        cli.Console.Out.MarkupLine("  [grey]Stopping the project[/]");
+        await project.StopAsync(true);
     }
-
-    public static Task StopAsync(RunningProject? project, RunningProject? workbench, RunningProject? landingPage) => Task.WhenAll(new[] { project, workbench, landingPage }.OfType<RunningProject>().Select(r => r.StopAsync(true)));
 
     public static void OpenInBrowser(CliServices cli, string url)
     {

@@ -81,7 +81,6 @@ Paths below are relative to `src/LandingPage/Boilerplate.LandingPage.Client/` un
 ## 3. Run it
 
 - Run it on its own, with `dotnet watch` in `src/LandingPage/Boilerplate.LandingPage.Server`, never from Aspire.
-  `bit setup` starts it right after the Workbench.
 - Whenever you hand the user its address, offer a link that opens on their phone or another computer too. When they
   want it, run `bit share <port>`, open the link yourself and hand it to them. It works only while their computer, the
   site and `bit share` keep running, and every new `bit share` gets a new link.
