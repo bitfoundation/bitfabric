@@ -52,7 +52,17 @@ public partial class HomePageSeoTests
         using var client = NoRedirectClient(server);
         using var qr = await client.GetAsync($"/{AppFeatureAuditGuide.QrImage}", TestContext.CancellationToken);
         Assert.AreEqual(HttpStatusCode.OK, qr.StatusCode);
-        Assert.Contains(AppFeatureAuditGuide.QrImage, html);
+
+        // A link to it shows its own card where it is shared, not bit Fabric's
+        var shared = await GetPage(server, TelegramBot, $"/en-US{PageUrls.FeatureAudit}");
+        var card = Meta(Head(shared), "property", "og:image");
+        Assert.IsNotNull(card, "The page names the picture its link shows.");
+        Assert.EndsWith($"/{AppFeatureAuditGuide.ShareCard}", card, "The page shares its own card, not bit Fabric's.");
+        Assert.AreEqual(card, Meta(Head(shared), "name", "twitter:image"));
+        using var picture = await client.GetAsync(card, TestContext.CancellationToken);
+        Assert.AreEqual(HttpStatusCode.OK, picture.StatusCode);
+        Assert.IsNotNull(picture.Content.Headers.ContentType, "The card has a type.");
+        Assert.AreEqual("image/png", picture.Content.Headers.ContentType.MediaType);
 
         // It introduces the skill, not bit Fabric: no way into making a project
         var page = html[html.IndexOf("class=\"ah-page fa\"", StringComparison.Ordinal)..];

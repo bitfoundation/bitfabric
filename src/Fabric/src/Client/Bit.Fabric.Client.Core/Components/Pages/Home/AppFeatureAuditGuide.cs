@@ -15,6 +15,9 @@ public static class AppFeatureAuditGuide
 
     public const string QrImage = "_content/Bit.Fabric.Client.Core/images/feature-audit-qr.svg";
 
+    /// <summary>What a link to the page shows where it is shared: the skill and its slogan, with a few rows of a report.</summary>
+    public const string ShareCard = "images/og/feature-audit.png?v=1";
+
     /// <summary>The skill's files, the ones an agent needs to run it.</summary>
     public static readonly string[] Files = ["SKILL.md", "FEATURES.md", "REPORT-TEMPLATE.html"];
 

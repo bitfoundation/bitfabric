@@ -38,7 +38,9 @@
 }
 
 <AppPageData PageTitle="@Localizer["Feature Audit: check your app against the new standard, with your own AI"]"
-             Description="@Localizer["A free skill for your own AI agent. It checks your project against nearly 500 features today's apps are expected to have and shows what is missing, on your own computer."]">
+             Description="@Localizer["A free skill for your own AI agent. It checks your project against nearly 500 features today's apps are expected to have and shows what is missing, on your own computer."]"
+             ShareCard="@AppFeatureAuditGuide.ShareCard"
+             ShareCardAlt="@Localizer["Feature Audit. Apps have a new standard. Raise the bar on yours. A free skill for your AI agent: nearly 500 features, any language or stack."]">
     <Head>
         <script type="application/ld+json">@((MarkupString)BuildJsonLd())</script>
     </Head>
@@ -53,7 +55,18 @@
                 <span class="ah-hero-line fa-title-accent">@Localizer["Raise the bar on yours."]</span>
             </BitText>
             <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary" Class="ah-hero-lead">
-                @Localizer["Feature Audit is a free skill your own AI agent runs on your project. It checks the code against nearly 500 features today's apps are expected to have, from two-step sign-in and force update to push notifications and GDPR rights, and shows you on one page what is missing and what to add first."]
+                @Localizer["With AI, anyone can build an app. A good-enough app no longer keeps its users: they build their own, or switch to a rival who builds to 2027's standard."]
+            </BitText>
+            @* The skill's name starts its own paragraph, in bold, so it reads as a name *@
+            <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary" Class="ah-hero-lead">
+                @foreach (var (part, index) in IntroParts.Select((part, index) => (part, index)))
+                {
+                    if (index > 0)
+                    {
+                        <span class="fa-name">Feature Audit</span>
+                    }
+                    @part
+                }
             </BitText>
             <div class="fa-actions">
                 <BitButton Href="@InPage("install")" IconName="@BitIconName.Download">@Localizer["Install it"]</BitButton>
@@ -65,21 +78,6 @@
                 <li><BitIcon IconName="@BitIconName.CheckMark" Size="BitSize.Small" Color="BitColor.Success" />@Localizer["No upload, no telemetry"]</li>
             </ul>
         </div>
-
-        @* The page's own address as a QR code, so a phone opens it from any screen it's shown on; on white in both themes so every phone reads it *@
-        <figure class="fa-qr">
-            <div class="fa-qr-card">
-                <BitImage Src="@AppFeatureAuditGuide.QrImage" Alt="@Localizer["QR code that opens {0}", AppFeatureAuditGuide.QrAddress]" Class="fa-qr-image" />
-            </div>
-            <figcaption class="fa-qr-caption">
-                <span class="fa-qr-title">
-                    <BitIcon IconName="@BitIconName.QRCode" Size="BitSize.Small" />
-                    @Localizer["Scan to open it on your phone"]
-                </span>
-                <bdi dir="ltr" class="fa-qr-address">@AppFeatureAuditGuide.QrAddress</bdi>
-            </figcaption>
-            <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.FullScreen" OnClick="() => isQrLarge = true">@Localizer["Show it large"]</BitButton>
-        </figure>
     </section>
 
     @* The QR code across the whole screen, for phones a few metres away *@
@@ -100,7 +98,7 @@
         <header class="ah-band-head">
             <AppHomeBandTitle Anchor="why" Element="@sectionHeading" Text="@Localizer["The bar moved"]" />
             <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">
-                @Localizer["AI made building fast and cheap. That didn't lower what people expect of an app: it raised it, and it keeps rising. An app made the way they were five years ago falls short of it."]
+                @Localizer["AI made building fast and cheap, and people now expect more of every app, not less."]
             </BitText>
         </header>
         <AppHomeTiles Tiles="Why" HeadingElement="@cardHeading" MinWidth="16rem" />
@@ -270,5 +268,7 @@
             <BitButton Href="@InPage("install")" IconName="@BitIconName.Download">@Localizer["Install it"]</BitButton>
             <BitButton Variant="BitVariant.Outline" Href="@GitHubUrl" Target="_blank" IconName="@BitIconName.Code">@Localizer["See it on GitHub"]</BitButton>
         </div>
+        @* The page's address as a QR code, for showing it on a screen at a talk or a stand, so phones in the room open it *@
+        <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.QRCode" OnClick="() => isQrLarge = true">@Localizer["Show this page's QR code"]</BitButton>
     </section>
 </div>

@@ -11,7 +11,7 @@
         <meta name="robots" content="noindex" />
     }
 
-    @* What a link to this page shows where it is shared - a chat, a social network: bit Fabric's card, on every page. *@
-    <AppSharePreview Title="@(PageTitle ?? Title ?? "bit Fabric")" Description="@MetaDescription" />
+    @* What a link to this page shows where it is shared - a chat, a social network: bit Fabric's card, or the page's own. *@
+    <AppSharePreview Title="@(PageTitle ?? Title ?? "bit Fabric")" Description="@MetaDescription" Card="@ShareCard" CardAlt="@ShareCardAlt" />
     @Head
 </SectionContent>

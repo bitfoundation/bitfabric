@@ -6,8 +6,8 @@ namespace Bit.Fabric.Client.Core.Components.Pages.Home;
 /// <summary>
 /// bitfabric.co/feature-audit: Feature Audit, the free skill a project's own AI agent runs to find the features today's apps are
 /// expected to have that the project lacks. It introduces the skill, not bit Fabric: why apps have a new standard, what it
-/// checks, that only the visitor's own AI reads the code, and how to install and run it, with a QR code of its own address that a
-/// phone opens it from.
+/// checks, that only the visitor's own AI reads the code, and how to install and run it. Its end can fill the screen with a QR
+/// code of its own address, for showing it at a talk or a stand.
 /// </summary>
 public partial class FeatureAuditPage
 {
@@ -24,6 +24,9 @@ public partial class FeatureAuditPage
     /// <summary>A place on this page, with the page's own path: the site's base address is its root, so a bare #anchor leads home.</summary>
     private string InPage(string anchor) => $"{new Uri(NavigationManager.Uri).AbsolutePath}#{anchor}";
 
+    /// <summary>What the skill is, around {0}, where its name goes.</summary>
+    private string[] IntroParts => Localizer["{0} is a free skill your own AI agent runs on your project. It checks the code against nearly 500 features today's apps are expected to have, from two-step sign-in and force update to push notifications and GDPR rights, and shows you on one page what is missing and what to add first."].Value.Split("{0}");
+
     private string AskLine => Localizer["Install the Feature Audit skill from {0}: put its files in a feature-audit folder where you read your skills.", AppFeatureAuditGuide.RepositoryUrl];
 
     private async Task Copy(string text)
@@ -36,7 +39,7 @@ public partial class FeatureAuditPage
     private AppHomeTile[] Why =>
     [
         new(BitIconName.Rocket, Localizer["Building got fast"],
-            Localizer["An AI agent turns an idea into a working app in days. Making it work is no longer the hard part."]),
+            Localizer["An AI agent turns an idea into a working app in days, for your customers and your competitors as much as for you."]),
         new(BitIconName.FavoriteStar, Localizer["Expectations went up"],
             Localizer["Two-step sign-in, an app on every platform, notifications, offline use, a copy of their data on request, a status page when something breaks: what only the best products had is what users now expect."]),
         new(BitIconName.CheckList, Localizer["Checking got within reach"],

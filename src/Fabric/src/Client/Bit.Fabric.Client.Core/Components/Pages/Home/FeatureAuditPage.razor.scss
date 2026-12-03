@@ -1,18 +1,11 @@
 @import '_app-home-page.scss';
 
-// --- The hero: the words beside the page's QR code, one under the other on a phone ---
+// --- The hero: its words, centered on a phone ---
 
 .fa-hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 3rem;
     padding-block: 2rem 1rem;
 
     @include lt-md {
-        grid-template-columns: minmax(0, 1fr);
-        justify-items: center;
-        gap: 2rem;
         text-align: center;
     }
 }
@@ -35,6 +28,12 @@
 
 .fa-title-accent {
     color: $bit-color-foreground-secondary;
+}
+
+.fa-name {
+    font-weight: $bit-typography-fw-bold;
+    white-space: nowrap;
+    color: $bit-color-foreground-primary;
 }
 
 .fa-actions {
@@ -73,52 +72,13 @@
     }
 }
 
-// The QR code: dark on white in both themes, so every phone reads it, in a frame that says what it opens
-.fa-qr {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: .875rem;
-    margin: 0;
-    padding: 1.25rem 1.25rem 1rem;
-    border: 1px solid $bit-color-border-secondary;
-    border-radius: calc(#{$bit-shape-radius-surface} + .5rem);
-    background: $bit-color-background-secondary;
-    box-shadow: $bit-box-shadow-card;
-}
-
-// The image carries its own white margin, which phones need to find the code
+// The QR code: dark on white in both themes, so every phone reads it. The image carries its own white margin, which phones
+// need to find the code
 .fa-qr-card {
     overflow: hidden;
     border-radius: $bit-shape-radius-surface;
     background: $bit-color-neutrals-white;
     line-height: 0;
-}
-
-::deep .fa-qr-image {
-    display: block;
-    width: 15rem;
-    height: 15rem;
-
-    @include lt-md {
-        width: 12rem;
-        height: 12rem;
-    }
-}
-
-.fa-qr-caption {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: .125rem;
-    text-align: center;
-}
-
-.fa-qr-title {
-    display: inline-flex;
-    align-items: center;
-    gap: .375rem;
-    font-weight: $bit-typography-fw-semibold;
 }
 
 .fa-qr-address {

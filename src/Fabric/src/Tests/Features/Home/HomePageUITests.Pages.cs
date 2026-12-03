@@ -119,8 +119,9 @@ public partial class HomePageUITests
     }
 
     /// <summary>
-    /// /feature-audit as someone reaches it from its QR code: the hero's Install it leads to the lines, the other agents' tab
-    /// gives the lines for their folder, and a line's Copy puts it on the clipboard as it is.
+    /// /feature-audit: the QR code stays out of the way until its link at the page's end fills the screen with it, the hero's
+    /// Install it leads to the lines, the other agents' tab gives the lines for their folder, and a line's Copy puts it on the
+    /// clipboard as it is.
     /// </summary>
     [TestMethod]
     public async Task AVisitor_Should_ShowTheQrCodeLarge_AndCopyTheLineThatInstallsFeatureAudit()
@@ -130,11 +131,11 @@ public partial class HomePageUITests
 
         await Page.GotoAsync(new Uri(server.WebAppAddress, $"en-US{PageUrls.FeatureAudit}").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Expect(Page.GetByRole(AriaRole.Heading, new() { Level = 1, Name = "Apps have a new standard." })).ToBeVisibleAsync();
-        await Expect(Page.GetByRole(AriaRole.Img, new() { Name = $"QR code that opens {AppFeatureAuditGuide.QrAddress}" })).ToBeVisibleAsync();
+        await Expect(Page.GetByRole(AriaRole.Img, new() { Name = $"QR code that opens {AppFeatureAuditGuide.QrAddress}" })).ToHaveCountAsync(0);
         await Page.WaitForBlazorInteractive();
 
         // For phones a few metres away, the QR code fills the screen, and closes again
-        await Page.GetByRole(AriaRole.Button, new() { Name = "Show it large" }).ClickAsync();
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Show this page's QR code" }).ClickAsync();
         var large = Page.GetByRole(AriaRole.Dialog, new() { Name = "The QR code, large" });
         await Expect(large.GetByRole(AriaRole.Img, new() { Name = $"QR code that opens {AppFeatureAuditGuide.QrAddress}" })).ToBeVisibleAsync();
         await large.GetByRole(AriaRole.Button, new() { Name = "Close" }).ClickAsync();
