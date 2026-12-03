@@ -381,6 +381,8 @@ public static partial class MonitoringSamples
                                           "یک Load test صدها اتصال را روی دیتابیس Test باز گذاشته است. داریم آنها را می‌بندیم.")
         });
         AddReadings(test, now);
+        // Its app still answers, so the failing database, a critical part, doesn't take its home page's time away.
+        test.HomePageMs = (int)Math.Round(test.BaseMs * (0.85 + 0.3 * MonitoringNoise.Of($"{test.Key}:home", 0)));
 
         // Published for the team's testers, so it shows Test's incident as the app's users would see it.
         SetStatusPage(test, published: true, followers: 18, support: "support@yourapp.example.com", hostname: null, hostnameState: null,

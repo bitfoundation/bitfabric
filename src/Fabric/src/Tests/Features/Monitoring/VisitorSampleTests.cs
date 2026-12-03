@@ -240,6 +240,7 @@ public class VisitorSampleTests
             Assert.AreEqual(ProjectHealth.Degraded, test.Health, $"Test on {now:g}");
             Assert.AreEqual("Database", Assert.ContainsSingle(test.FailingChecks), $"Test on {now:g}");
             Assert.IsNotNull(test.OngoingIncident, $"Test on {now:g}");
+            Assert.IsNotNull(MonitoringReads.Details(visitors[1], TimeZoneInfo.Utc, now).HomePageMs, $"Test's app not answering on {now:g}");
             Assert.IsTrue(visitors.All(environment => environment.StatusPage.IsPublished), $"A status page off on {now:g}");
         }
     }
