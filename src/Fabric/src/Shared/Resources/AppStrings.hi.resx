@@ -12546,4 +12546,547 @@ bit Fabric की बात पर भरोसा मत करो: इसक�
   <data name="MonitoringSettingSentry" xml:space="preserve">
     <value>Sentry</value>
   </data>
+  <data name="NewProjectReleasePage" xml:space="preserve">
+    <value>सब एक ही पेज पर देखें</value>
+  </data>
+  <data name="ReleasesEyebrow" xml:space="preserve">
+    <value>रिलीज़ नोट्स</value>
+  </data>
+  <data name="ReleasesPageTitle" xml:space="preserve">
+    <value>bit Fabric में नया क्या है</value>
+  </data>
+  <data name="ReleasesPageDescription" xml:space="preserve">
+    <value>bit Fabric का हर वर्शन, सबसे नया पहले, हर एक के साथ सरल शब्दों में कि वह आपके लिए क्या लाता है।</value>
+  </data>
+  <data name="ReleasesVersionTitle" xml:space="preserve">
+    <value>bit Fabric {0} में नया क्या है</value>
+  </data>
+  <data name="ReleasesVersionDescription" xml:space="preserve">
+    <value>bit Fabric {0} में आपके लिए नया क्या है, जो {1} को जारी हुआ, सरल शब्दों में।</value>
+  </data>
+  <data name="ReleasesReleasedOn" xml:space="preserve">
+    <value>{0} को जारी हुआ</value>
+  </data>
+  <data name="ReleasesPrerelease" xml:space="preserve">
+    <value>प्रीरिलीज़</value>
+  </data>
+  <data name="ReleasesEveryVersion" xml:space="preserve">
+    <value>सभी वर्शन</value>
+  </data>
+  <data name="MonitoringSampleTitle" xml:space="preserve">
+    <value>आपको जो मिलता है, यह उसका एक नमूना है</value>
+  </data>
+  <data name="MonitoringSampleText" xml:space="preserve">
+    <value>अपने ऐप की इसी तरह निगरानी करने के लिए साइन इन करें, सुरक्षा, परफ़ॉर्मेंस और SEO स्कैनर और बहुत कुछ के साथ।</value>
+  </data>
+  <data name="MonitoringSampleUntilThen" xml:space="preserve">
+    <value>तब तक, देखिए आपको क्या दिखेगा, उसका एक नमूना</value>
+  </data>
+  <data name="MonitoringJoinsItsProject" xml:space="preserve">
+    <value>अगर यह पहले से आपकी टीम का कोई प्रोजेक्ट है, तो आपके मंज़ूर करते ही यह उसी प्रोजेक्ट में जुड़ जाता है।</value>
+  </data>
+  <data name="MonitoringNamedAfterItsAddress" xml:space="preserve">
+    <value>{0} में पहले से उसी नाम का एक environment था जिस नाम से यह आया, इसलिए इसका नाम इसके पते पर रखा गया है। आप इसकी सेटिंग्स में इसका नाम बदल सकते हैं।</value>
+  </data>
+  <data name="MonitoringInAnotherProject" xml:space="preserve">
+    <value>इस ऐप की bit.json में उस प्रोजेक्ट से अलग प्रोजेक्ट लिखा है जिसमें आपने इसे जोड़ा था, इसलिए यह {0} में है।</value>
+  </data>
+  <data name="CliRefShare" xml:space="preserve">
+    <value>इस कंप्यूटर के किसी पते को एक लिंक देता है जो आपके फ़ोन या किसी साथी के कंप्यूटर पर खुलता है, सबके लिए या सिर्फ़ आपके चुने ईमेल पतों के लिए, जब तक आप उसे रोक न दें।</value>
+  </data>
+  <data name="CliRefWorktree" xml:space="preserve">
+    <value>हर काम को अप-टू-डेट main से अपना फ़ोल्डर और अपनी branch देता है, उन्हें उनके बदलावों और pull requests के साथ दिखाता है, और किसी एक को हमेशा के लिए हटाता है, तब भी जब कोई ऐप अभी उससे चल रहा हो।</value>
+  </data>
+  <data name="CliRefCheck" xml:space="preserve">
+    <value>किसी बदलाव को उसके pull request से पहले जाँचता है: फ़ॉर्मैटिंग, क्या api अब भी आपके उपयोगकर्ताओं के ऐप वर्शन के साथ काम करता है, और वे टेस्ट जो उस बदलाव को कवर करते हैं।</value>
+  </data>
+  <data name="CliRefDb" xml:space="preserve">
+    <value>development डेटाबेस को रीसेट करता है, ताकि ऐप अगली बार शुरू होने पर उसे फिर से बनाए और seed करे, या उसे DbGate में खोलता है।</value>
+  </data>
+  <data name="CliRefOutdated" xml:space="preserve">
+    <value>आपके प्रोजेक्ट में तय वे वर्शन दिखाता है जिनका नया वर्शन आ चुका है, packages, GitHub Actions और C# .NET का SDK, हर एक उसकी फ़ाइल और पंक्ति के साथ, और जानबूझकर रोके गए वर्शन, कारण सहित।</value>
+  </data>
+  <data name="LicenseProjectNameInvalid" xml:space="preserve">
+    <value>इस लिंक में प्रोजेक्ट का नाम वैसा नहीं है जैसा bit किसी प्रोजेक्ट को देता है: सिर्फ़ अक्षर, अंक, अंडरस्कोर और डॉट। नए लिंक के लिए प्रोजेक्ट के फ़ोल्डर में bit license चलाएँ।</value>
+  </data>
+  <data name="GrowthOverviewTab" xml:space="preserve">
+    <value>अवलोकन</value>
+  </data>
+  <data name="GrowthProjectsLoading" xml:space="preserve">
+    <value>प्रोजेक्ट लोड हो रहे हैं…</value>
+  </data>
+  <data name="GrowthProjectsLoaded" xml:space="preserve">
+    <value>{0} और प्रोजेक्ट, अब तक {1}।</value>
+  </data>
+  <data name="GrowthProjectsNone" xml:space="preserve">
+    <value>इस अवधि में कोई प्रोजेक्ट नहीं बना।</value>
+  </data>
+  <data name="GrowthProjectsEnd" xml:space="preserve">
+    <value>इस अवधि के सभी प्रोजेक्ट यही हैं।</value>
+  </data>
+  <data name="GrowthProjectsError" xml:space="preserve">
+    <value>प्रोजेक्ट लोड नहीं हो सके।</value>
+  </data>
+  <data name="GrowthProjectMadeOn" xml:space="preserve">
+    <value>{0}, {1} को बना</value>
+  </data>
+  <data name="GrowthProjectTrialEnds" xml:space="preserve">
+    <value>ट्रायल समाप्त होगा</value>
+  </data>
+  <data name="GrowthProjectTrialEnded" xml:space="preserve">
+    <value>ट्रायल समाप्त हुआ</value>
+  </data>
+  <data name="GrowthProjectLicensedOn" xml:space="preserve">
+    <value>लाइसेंस मिला</value>
+  </data>
+  <data name="GrowthProjectTeam" xml:space="preserve">
+    <value>टीम</value>
+  </data>
+  <data name="GrowthProjectCountry" xml:space="preserve">
+    <value>देश</value>
+  </data>
+  <data name="GrowthProjectOptions" xml:space="preserve">
+    <value>जिन विकल्पों से यह बना</value>
+  </data>
+  <data name="GrowthProjectNoOptions" xml:space="preserve">
+    <value>इसके विकल्प साझा नहीं किए गए।</value>
+  </data>
+  <data name="ReconnectConnectionLost" xml:space="preserve">
+    <value>कनेक्शन टूट गया</value>
+  </data>
+  <data name="ReconnectReconnecting" xml:space="preserve">
+    <value>फिर से जुड़ रहा है...</value>
+  </data>
+  <data name="ReconnectReconnectingAttempt" xml:space="preserve">
+    <value>फिर से जुड़ रहा है, प्रयास {0}...</value>
+  </data>
+  <data name="ReconnectFailed" xml:space="preserve">
+    <value>सर्वर तक नहीं पहुँच पा रहे</value>
+  </data>
+  <data name="ReconnectRejected" xml:space="preserve">
+    <value>सर्वर ने इस पेज का सत्र समाप्त कर दिया</value>
+  </data>
+  <data name="ReconnectPaused" xml:space="preserve">
+    <value>कनेक्शन रुका हुआ है</value>
+  </data>
+  <data name="ReconnectResumeFailed" xml:space="preserve">
+    <value>कनेक्शन फिर से शुरू नहीं हो सका</value>
+  </data>
+  <data name="ReconnectReload" xml:space="preserve">
+    <value>फिर से लोड करें</value>
+  </data>
+  <data name="ReconnectResume" xml:space="preserve">
+    <value>जारी रखें</value>
+  </data>
+  <data name="AppMenuProduct" xml:space="preserve">
+    <value>प्रोडक्ट</value>
+  </data>
+  <data name="AppMenuProductGives" xml:space="preserve">
+    <value>आपके ऐप में क्या-क्या आता है, और यह कैसे चालू रहता है</value>
+  </data>
+  <data name="AppMenuPricingGives" xml:space="preserve">
+    <value>आपका पहला प्रोजेक्ट मुफ़्त है</value>
+  </data>
+  <data name="AppMenuWorkbenchGives" xml:space="preserve">
+    <value>आपका AI जो बनाता है, उसे रिलीज़ से पहले देखें</value>
+  </data>
+  <data name="AppMenuWorkbenchNote" xml:space="preserve">
+    <value>ये आपको आपके अपने प्रोजेक्ट में मिलते हैं, और इनका काम आपकी अपनी repository में रहता है, चाहे आप कोई भी AI इस्तेमाल करें। ये तीनों डेमो हैं।</value>
+  </data>
+  <data name="AppMenuWorkbenchPages" xml:space="preserve">
+    <value>पेज</value>
+  </data>
+  <data name="AppMenuWorkbenchProgress" xml:space="preserve">
+    <value>प्रगति</value>
+  </data>
+  <data name="AppMenuWorkbenchPagesLine" xml:space="preserve">
+    <value>आपका AI बाकी हिस्सा बनाने से पहले असली कंपोनेंट से डिज़ाइन करता है</value>
+  </data>
+  <data name="AppMenuWorkbenchProgressLine" xml:space="preserve">
+    <value>सादी टेक्स्ट चैट नहीं: हर कदम देखें और फ़ीडबैक दें</value>
+  </data>
+  <data name="AppMenuWorkbenchBoards" xml:space="preserve">
+    <value>बोर्ड (Artifacts)</value>
+  </data>
+  <data name="AppMenuWorkbenchBoardsLine" xml:space="preserve">
+    <value>आपके फ़ैसलों के लिए इंटरैक्टिव प्रोडक्ट डॉक्स</value>
+  </data>
+  <data name="AppMenuCompany" xml:space="preserve">
+    <value>कंपनी</value>
+  </data>
+  <data name="AppMenuCompanyGives" xml:space="preserve">
+    <value>हम कौन हैं, और आपसे हमारा क्या वादा है</value>
+  </data>
+  <data name="AppMenuManagementGives" xml:space="preserve">
+    <value>लोग, उनकी पहुँच और ऐप की सेटिंग्स</value>
+  </data>
+  <data name="AppMenuMainMenu" xml:space="preserve">
+    <value>मुख्य मेन्यू</value>
+  </data>
+  <data name="AppMenuTitle" xml:space="preserve">
+    <value>मेन्यू</value>
+  </data>
+  <data name="AppMenuTermsLine" xml:space="preserve">
+    <value>आपका डेटा, आपके अधिकार और लाइसेंस</value>
+  </data>
+  <data name="FeatureAuditWindowsPowerShell" xml:space="preserve">
+    <value>Windows (PowerShell)</value>
+  </data>
+  <data name="FeatureAuditPageTitle" xml:space="preserve">
+    <value>Feature Audit: अपने ही AI से अपने ऐप को नए मानक पर जाँचें</value>
+  </data>
+  <data name="FeatureAuditPageDescription" xml:space="preserve">
+    <value>आपके अपने AI एजेंट के लिए एक मुफ़्त स्किल। यह आपके प्रोजेक्ट को लगभग 500 ऐसे फ़ीचर पर जाँचती है जिनकी आज के ऐप से उम्मीद की जाती है, और आपके अपने कंप्यूटर पर दिखाती है कि क्या कमी है।</value>
+  </data>
+  <data name="FeatureAuditShareCardAlt" xml:space="preserve">
+    <value>Feature Audit. ऐप्स का नया मानक आ गया है। अपने ऐप का स्तर ऊँचा करें। आपके AI एजेंट के लिए एक मुफ़्त स्किल: लगभग 500 फ़ीचर, कोई भी भाषा या stack।</value>
+  </data>
+  <data name="FeatureAuditEyebrow" xml:space="preserve">
+    <value>Feature Audit, आपके AI एजेंट के लिए एक मुफ़्त स्किल</value>
+  </data>
+  <data name="FeatureAuditTitleLine1" xml:space="preserve">
+    <value>ऐप्स का नया मानक आ गया है।</value>
+  </data>
+  <data name="FeatureAuditTitleLine2" xml:space="preserve">
+    <value>अपने ऐप का स्तर ऊँचा करें।</value>
+  </data>
+  <data name="FeatureAuditLead" xml:space="preserve">
+    <value>AI के साथ कोई भी ऐप बना सकता है। अब ठीक-ठाक ऐप अपने उपयोगकर्ताओं को नहीं रोक पाता: वे अपना खुद का बना लेते हैं, या ऐसे प्रतिद्वंद्वी के पास चले जाते हैं जो 2027 के मानक पर बनाता है।</value>
+  </data>
+  <data name="FeatureAuditSeeOnGitHub" xml:space="preserve">
+    <value>GitHub पर देखें</value>
+  </data>
+  <data name="FeatureAuditFactFree" xml:space="preserve">
+    <value>मुफ़्त</value>
+  </data>
+  <data name="FeatureAuditFactAnyStack" xml:space="preserve">
+    <value>कोई भी भाषा या stack</value>
+  </data>
+  <data name="FeatureAuditFactNoTelemetry" xml:space="preserve">
+    <value>हमारी तरफ़ कोई टेलीमेट्री या लॉग नहीं</value>
+  </data>
+  <data name="FeatureAuditQrLarge" xml:space="preserve">
+    <value>QR कोड, बड़ा</value>
+  </data>
+  <data name="FeatureAuditQrAlt" xml:space="preserve">
+    <value>QR कोड जो {0} खोलता है</value>
+  </data>
+  <data name="FeatureAuditQrScan" xml:space="preserve">
+    <value>अपने फ़ोन पर खोलने के लिए स्कैन करें</value>
+  </data>
+  <data name="FeatureAuditWhyTitle" xml:space="preserve">
+    <value>पैमाना बदल गया है</value>
+  </data>
+  <data name="FeatureAuditWhyLead" xml:space="preserve">
+    <value>AI ने ऐप बनाना तेज़ और सस्ता कर दिया है, और अब लोग हर ऐप से ज़्यादा उम्मीद करते हैं, कम नहीं।</value>
+  </data>
+  <data name="FeatureAuditChecksTitle" xml:space="preserve">
+    <value>21 समूहों में लगभग 500 फ़ीचर</value>
+  </data>
+  <data name="FeatureAuditChecksLead" xml:space="preserve">
+    <value>हर फ़ीचर का एक वज़न है, 1 यानी होना अच्छा है, से 5 तक, यानी उसके बिना उपयोगकर्ताओं या बिज़नेस को नुकसान होता है, इसलिए जो सबसे ज़रूरी है वह पहले आता है। आपके अपने बिज़नेस फ़ीचर इस सूची में नहीं हैं: सिर्फ़ वह जो हर गंभीर ऐप को चाहिए।</value>
+  </data>
+  <data name="FeatureAuditHowTitle" xml:space="preserve">
+    <value>आपकी रिपोर्ट तक तीन कदम</value>
+  </data>
+  <data name="FeatureAuditStepInstallText" xml:space="preserve">
+    <value>तीन फ़ाइलें वहाँ जाती हैं जहाँ से आपका एजेंट अपनी स्किल्स पढ़ता है। आपके एजेंट से कहा गया एक वाक्य यह काम कर देता है।</value>
+  </data>
+  <data name="FeatureAuditStepRun" xml:space="preserve">
+    <value>चलाएँ</value>
+  </data>
+  <data name="FeatureAuditStepRunText" xml:space="preserve">
+    <value>अपने एजेंट से feature-audit चलाने को कहें। वह आपका कोड, कॉन्फ़िगरेशन और डॉक्स पढ़ता है, और हर फ़ीचर को मिले सबूत के साथ जाँचता है।</value>
+  </data>
+  <data name="FeatureAuditStepRead" xml:space="preserve">
+    <value>अपनी रिपोर्ट पढ़ें</value>
+  </data>
+  <data name="FeatureAuditStepReadText" xml:space="preserve">
+    <value>आपके अपने कंप्यूटर पर एक पेज: हर समूह का स्कोर, पहले दूर करने वाली कमियाँ, और वह जो कोड नहीं दिखा सकता, जैसे penetration test या आपके ईमेल के DNS रिकॉर्ड।</value>
+  </data>
+  <data name="FeatureAuditReportExample" xml:space="preserve">
+    <value>रिपोर्ट का एक उदाहरण</value>
+  </data>
+  <data name="FeatureAuditReportHas" xml:space="preserve">
+    <value>{0} मौजूद</value>
+  </data>
+  <data name="FeatureAuditReportMissing" xml:space="preserve">
+    <value>{0} गायब</value>
+  </data>
+  <data name="FeatureAuditReportCheck" xml:space="preserve">
+    <value>{0} खुद जाँचें</value>
+  </data>
+  <data name="FeatureAuditReportFirst" xml:space="preserve">
+    <value>पहले इन्हें पूरा करें</value>
+  </data>
+  <data name="FeatureAuditReportOwnData" xml:space="preserve">
+    <value>उपयोगकर्ता सिर्फ़ अपना डेटा देख पाते हैं</value>
+  </data>
+  <data name="FeatureAuditWeightOf" xml:space="preserve">
+    <value>वज़न 5 में से {0}</value>
+  </data>
+  <data name="FeatureAuditWeight" xml:space="preserve">
+    <value>वज़न {0}</value>
+  </data>
+  <data name="FeatureAuditReportPasswordReset" xml:space="preserve">
+    <value>पासवर्ड रीसेट</value>
+  </data>
+  <data name="FeatureAuditReportNote" xml:space="preserve">
+    <value>यह एक उदाहरण है। आपकी रिपोर्ट आपके अपने कोड से बनती है।</value>
+  </data>
+  <data name="FeatureAuditPrivateTitle" xml:space="preserve">
+    <value>आपका कोड सिर्फ़ आपका अपना AI पढ़ता है</value>
+  </data>
+  <data name="FeatureAuditPrivateLead" xml:space="preserve">
+    <value>यह स्किल सादा टेक्स्ट है जिसका आपका एजेंट पालन करता है। चलाने से पहले आप इसे पूरा पढ़ सकते हैं।</value>
+  </data>
+  <data name="FeatureAuditInstallTitle" xml:space="preserve">
+    <value>एक मिनट में इंस्टॉल करें</value>
+  </data>
+  <data name="FeatureAuditInstallLead" xml:space="preserve">
+    <value>आपके प्रोजेक्ट में तीन फ़ाइलें, वहाँ जहाँ से आपका एजेंट अपनी स्किल्स पढ़ता है।</value>
+  </data>
+  <data name="FeatureAuditAskAgent" xml:space="preserve">
+    <value>अपने एजेंट से कहें</value>
+  </data>
+  <data name="FeatureAuditAskAgentText" xml:space="preserve">
+    <value>इसे अपने प्रोजेक्ट में, अपने एजेंट की चैट में पेस्ट करें। वह फ़ाइलें लाकर वहाँ रख देता है जहाँ से वह स्किल्स पढ़ता है।</value>
+  </data>
+  <data name="FeatureAuditCopyYourself" xml:space="preserve">
+    <value>या उन्हें खुद कॉपी करें</value>
+  </data>
+  <data name="FeatureAuditCopyYourselfText" xml:space="preserve">
+    <value>अपने प्रोजेक्ट के फ़ोल्डर में एक पंक्ति चलाएँ।</value>
+  </data>
+  <data name="FeatureAuditOtherAgents" xml:space="preserve">
+    <value>दूसरे एजेंट</value>
+  </data>
+  <data name="FeatureAuditFolders" xml:space="preserve">
+    <value>Claude Code स्किल्स {0} से पढ़ता है। Codex, GitHub Copilot, Cursor, Gemini CLI, Antigravity, Junie और Devin उन्हें {1} से पढ़ते हैं।</value>
+  </data>
+  <data name="FeatureAuditThenRun" xml:space="preserve">
+    <value>फिर इसे चलाएँ</value>
+  </data>
+  <data name="FeatureAuditThenRunTell" xml:space="preserve">
+    <value>अपने एजेंट में अपना प्रोजेक्ट खोलें और उससे कहें:</value>
+  </data>
+  <data name="FeatureAuditThenRunText" xml:space="preserve">
+    <value>वह आपका कोड पढ़ता है, हर फ़ीचर जाँचता है और रिपोर्ट आपके ब्राउज़र में खोलता है। नया सेशन समीक्षा को बाकी बातचीत से अलग रखता है।</value>
+  </data>
+  <data name="FeatureAuditFinalTitle" xml:space="preserve">
+    <value>अपने ऐप को नए मानक पर जाँचें</value>
+  </data>
+  <data name="FeatureAuditFinalText" xml:space="preserve">
+    <value>तीन फ़ाइलें, आपके एजेंट से एक वाक्य, और आपके अपने कंप्यूटर पर एक रिपोर्ट।</value>
+  </data>
+  <data name="FeatureAuditShowQr" xml:space="preserve">
+    <value>इस पेज का QR कोड दिखाएँ</value>
+  </data>
+  <data name="FeatureAuditIntro" xml:space="preserve">
+    <value>{0} एक मुफ़्त स्किल है जिसे आपका अपना AI एजेंट आपके प्रोजेक्ट पर चलाता है। यह कोड को लगभग 500 ऐसे फ़ीचर पर जाँचती है जिनकी आज के ऐप से उम्मीद की जाती है, दो-चरणीय साइन-इन और फ़ोर्स अपडेट से लेकर पुश नोटिफ़िकेशन और GDPR अधिकारों तक, और एक ही पेज पर दिखाती है कि क्या कमी है और पहले क्या जोड़ना है।</value>
+  </data>
+  <data name="FeatureAuditWhyFast" xml:space="preserve">
+    <value>बनाना तेज़ हो गया</value>
+  </data>
+  <data name="FeatureAuditWhyFastText" xml:space="preserve">
+    <value>AI एजेंट किसी आइडिया को कुछ ही दिनों में चलता हुआ ऐप बना देता है, आपके लिए भी, और उतना ही आपके ग्राहकों और प्रतिस्पर्धियों के लिए भी।</value>
+  </data>
+  <data name="FeatureAuditWhyExpectations" xml:space="preserve">
+    <value>उम्मीदें बढ़ गईं</value>
+  </data>
+  <data name="FeatureAuditWhyExpectationsText" xml:space="preserve">
+    <value>दो-चरणीय साइन-इन, हर प्लेटफ़ॉर्म पर ऐप, नोटिफ़िकेशन, ऑफ़लाइन इस्तेमाल, माँगने पर उनके डेटा की कॉपी, कुछ टूटने पर स्टेटस पेज: जो पहले सिर्फ़ सबसे अच्छे प्रोडक्ट में होता था, अब उपयोगकर्ता वही उम्मीद करते हैं।</value>
+  </data>
+  <data name="FeatureAuditWhyReach" xml:space="preserve">
+    <value>जाँचना आसान हो गया</value>
+  </data>
+  <data name="FeatureAuditWhyReachText" xml:space="preserve">
+    <value>वही AI एक ही बार में आपके अपने कोड पर यह सब जाँच सकता है, किसी को नौकरी पर रखे बिना, और आपके उपयोगकर्ताओं से पहले आपको बता सकता है कि क्या कमी है।</value>
+  </data>
+  <data name="FeatureAuditGroupPlatforms" xml:space="preserve">
+    <value>प्लेटफ़ॉर्म और डिवाइस</value>
+  </data>
+  <data name="FeatureAuditGroupPlatformsExamples" xml:space="preserve">
+    <value>वेब, Android, iOS, Windows और macOS ऐप, डीप लिंक, इंस्टॉल होने वाला वेब ऐप</value>
+  </data>
+  <data name="FeatureAuditGroupIdentityExamples" xml:space="preserve">
+    <value>पासवर्ड रीसेट, दो-चरणीय साइन-इन, पासकी, सोशल साइन-इन, मेरा खाता हटाएँ</value>
+  </data>
+  <data name="FeatureAuditGroupAccess" xml:space="preserve">
+    <value>एक्सेस और टेनेंट</value>
+  </data>
+  <data name="FeatureAuditGroupAccessExamples" xml:space="preserve">
+    <value>भूमिकाएँ, हर कार्रवाई की सर्वर पर जाँच, मल्टी-टेनेंसी</value>
+  </data>
+  <data name="FeatureAuditGroupData" xml:space="preserve">
+    <value>डेटा और स्टोरेज</value>
+  </data>
+  <data name="FeatureAuditGroupDataExamples" xml:space="preserve">
+    <value>माइग्रेशन, सर्वर-साइड वैलिडेशन, एडिट टकराव, फ़ाइल स्टोरेज</value>
+  </data>
+  <data name="FeatureAuditGroupBackend" xml:space="preserve">
+    <value>बैकएंड और API</value>
+  </data>
+  <data name="FeatureAuditGroupBackendExamples" xml:space="preserve">
+    <value>बैकग्राउंड और शेड्यूल किए गए जॉब, रियल-टाइम अपडेट, दोबारा प्रयास</value>
+  </data>
+  <data name="FeatureAuditGroupAi" xml:space="preserve">
+    <value>AI फ़ीचर</value>
+  </data>
+  <data name="FeatureAuditGroupAiExamples" xml:space="preserve">
+    <value>उपयोगकर्ता के अधिकारों के भीतर काम करने वाला असिस्टेंट, स्ट्रीमिंग, आवाज़</value>
+  </data>
+  <data name="FeatureAuditGroupExperience" xml:space="preserve">
+    <value>अनुभव और भाषाएँ</value>
+  </data>
+  <data name="FeatureAuditGroupExperienceExamples" xml:space="preserve">
+    <value>रिस्पॉन्सिव स्क्रीन, भाषाएँ, सुलभता, डार्क मोड</value>
+  </data>
+  <data name="FeatureAuditGroupMessagingExamples" xml:space="preserve">
+    <value>ट्रांज़ैक्शनल ईमेल, पुश नोटिफ़िकेशन, टेक्स्ट मैसेज</value>
+  </data>
+  <data name="FeatureAuditGroupPaymentsExamples" xml:space="preserve">
+    <value>सब्सक्रिप्शन, इनवॉइस, VAT, पेमेंट इवेंट की हैंडलिंग</value>
+  </data>
+  <data name="FeatureAuditGroupAdmin" xml:space="preserve">
+    <value>एडमिन और सपोर्ट</value>
+  </data>
+  <data name="FeatureAuditGroupAdminExamples" xml:space="preserve">
+    <value>एडमिन पैनल, उपयोगकर्ता प्रबंधन, ऑडिट लॉग</value>
+  </data>
+  <data name="FeatureAuditGroupSecurityExamples" xml:space="preserve">
+    <value>सुरक्षित आउटपुट, injection से सुरक्षित क्वेरी, कोड से बाहर रखे गए secrets</value>
+  </data>
+  <data name="FeatureAuditGroupPrivacy" xml:space="preserve">
+    <value>प्राइवेसी और अनुपालन</value>
+  </data>
+  <data name="FeatureAuditGroupPrivacyExamples" xml:space="preserve">
+    <value>प्राइवेसी पॉलिसी, कुकी सहमति, मेरा डेटा देखें, डाउनलोड करें और मिटाएँ</value>
+  </data>
+  <data name="FeatureAuditGroupObservability" xml:space="preserve">
+    <value>ऑब्ज़र्वेबिलिटी</value>
+  </data>
+  <data name="FeatureAuditGroupObservabilityExamples" xml:space="preserve">
+    <value>एक जगह सारे लॉग, एरर ट्रैकिंग, हेल्थ चेक, अपटाइम</value>
+  </data>
+  <data name="FeatureAuditGroupReleases" xml:space="preserve">
+    <value>रिलीज़ और अपडेट</value>
+  </data>
+  <data name="FeatureAuditGroupReleasesExamples" xml:space="preserve">
+    <value>फ़ोर्स अपडेट, अपडेट प्रॉम्प्ट, फ़ीचर फ़्लैग</value>
+  </data>
+  <data name="FeatureAuditGroupPerformance" xml:space="preserve">
+    <value>परफ़ॉर्मेंस और स्केल</value>
+  </data>
+  <data name="FeatureAuditGroupPerformanceExamples" xml:space="preserve">
+    <value>तेज़ पहली स्क्रीन, CDN, कम्प्रेशन, lazy loading</value>
+  </data>
+  <data name="FeatureAuditGroupSeo" xml:space="preserve">
+    <value>SEO और ग्रोथ</value>
+  </data>
+  <data name="FeatureAuditGroupSeoExamples" xml:space="preserve">
+    <value>सर्च इंजन द्वारा पढ़े जाने वाले पेज, लिंक प्रीव्यू, साइटमैप, एनालिटिक्स</value>
+  </data>
+  <data name="FeatureAuditGroupTesting" xml:space="preserve">
+    <value>टेस्टिंग और क्वालिटी</value>
+  </data>
+  <data name="FeatureAuditGroupTestingExamples" xml:space="preserve">
+    <value>यूनिट, इंटीग्रेशन और UI टेस्ट, merge से पहले जाँच</value>
+  </data>
+  <data name="FeatureAuditGroupDevOps" xml:space="preserve">
+    <value>DevOps और डिलीवरी</value>
+  </data>
+  <data name="FeatureAuditGroupDevOpsExamples" xml:space="preserve">
+    <value>CI/CD, एक टेस्ट environment, आपका डोमेन, कंटेनर</value>
+  </data>
+  <data name="FeatureAuditGroupAiReady" xml:space="preserve">
+    <value>AI के लिए तैयार डेवलपमेंट</value>
+  </data>
+  <data name="FeatureAuditGroupAiReadyExamples" xml:space="preserve">
+    <value>AI एजेंटों के लिए निर्देश और स्किल्स, किसी एक AI कंपनी से बंधे बिना</value>
+  </data>
+  <data name="FeatureAuditGroupIntegrations" xml:space="preserve">
+    <value>इंटीग्रेशन और सहयोग</value>
+  </data>
+  <data name="FeatureAuditGroupIntegrationsExamples" xml:space="preserve">
+    <value>Slack और Teams, Zapier और n8n, कैलेंडर सिंक</value>
+  </data>
+  <data name="FeatureAuditGroupArchitecture" xml:space="preserve">
+    <value>आर्किटेक्चर</value>
+  </data>
+  <data name="FeatureAuditGroupArchitectureExamples" xml:space="preserve">
+    <value>हर प्लेटफ़ॉर्म के लिए एक कोडबेस, एक कंपोनेंट लाइब्रेरी</value>
+  </data>
+  <data name="FeatureAuditPrivacyOwnAi" xml:space="preserve">
+    <value>इसे आपका अपना AI पढ़ता है</value>
+  </data>
+  <data name="FeatureAuditPrivacyOwnAiText" xml:space="preserve">
+    <value>जो एजेंट आप पहले से इस्तेमाल करते हैं, वही आपका कोड पढ़ता है, आपके AI प्रदाता की शर्तों पर, जैसे किसी भी दूसरे काम में। यह स्किल किसी और को शामिल नहीं करती।</value>
+  </data>
+  <data name="FeatureAuditPrivacyNothing" xml:space="preserve">
+    <value>हम तक कुछ नहीं पहुँचता</value>
+  </data>
+  <data name="FeatureAuditPrivacyNothingText" xml:space="preserve">
+    <value>हमारी तरफ़ न कोई टेलीमेट्री, न कोई लॉग: समीक्षा के बारे में कुछ भी हमें नहीं भेजा जाता। सिर्फ़ अंत में दी जाने वाली उपयुक्तता जाँच हमसे पूछती है, अगर आप हाँ कहें, और वह कभी आपका कोड नहीं भेजती।</value>
+  </data>
+  <data name="FeatureAuditPrivacyReads" xml:space="preserve">
+    <value>यह सिर्फ़ पढ़ती है</value>
+  </data>
+  <data name="FeatureAuditPrivacyReadsText" xml:space="preserve">
+    <value>यह कुछ भी इंस्टॉल, build, रन या डिप्लॉय नहीं करती, और आपकी कोई फ़ाइल नहीं बदलती।</value>
+  </data>
+  <data name="FeatureAuditPrivacyFile" xml:space="preserve">
+    <value>आपके कंप्यूटर पर एक फ़ाइल</value>
+  </data>
+  <data name="FeatureAuditPrivacyFileText" xml:space="preserve">
+    <value>रिपोर्ट एक HTML फ़ाइल है जिसे आपका एजेंट आपके कंप्यूटर पर सेव करता है और आपके ब्राउज़र में खोलता है।</value>
+  </data>
+  <data name="FeatureAuditQuestionFree" xml:space="preserve">
+    <value>क्या यह मुफ़्त है?</value>
+  </data>
+  <data name="FeatureAuditAnswerFree" xml:space="preserve">
+    <value>हाँ। इसे चलाने में आपका अपना AI एजेंट इस्तेमाल होता है, इसलिए यह आपके AI प्लान या API उपयोग में गिना जाता है, जैसे कोई भी दूसरा काम जो आप उसे देते हैं।</value>
+  </data>
+  <data name="FeatureAuditQuestionStacks" xml:space="preserve">
+    <value>यह किन भाषाओं और stacks के साथ काम करती है?</value>
+  </data>
+  <data name="FeatureAuditAnswerStacks" xml:space="preserve">
+    <value>किसी के भी साथ। यह वही पढ़ती है जो मौजूद है, चाहे आपने उसे हाथ से लिखा हो, AI एजेंट से बनाया हो, या Lovable, Bolt, Replit, Base44 या v0 जैसे होस्टेड बिल्डर पर बनाया हो। होस्टेड बिल्डर आपका कोड अपने प्लेटफ़ॉर्म पर रखता है: पहले उसे GitHub पर एक्सपोर्ट करें या डाउनलोड करें, और स्किल आपको बताती है कि कैसे।</value>
+  </data>
+  <data name="FeatureAuditQuestionAll" xml:space="preserve">
+    <value>क्या लाइव होने से पहले मेरे ऐप में यह सब होना ज़रूरी है?</value>
+  </data>
+  <data name="FeatureAuditAnswerAll" xml:space="preserve">
+    <value>नहीं। पहले वर्शन को वह चाहिए जिसके बिना उसके पहले उपयोगकर्ताओं का काम न चले। वज़न दिखाते हैं कि सबसे ज़्यादा क्या मायने रखता है, ताकि बाकी आप ऐप के बढ़ने के साथ जोड़ें, चाहे वह किसी भी चरण में हो।</value>
+  </data>
+  <data name="FeatureAuditQuestionChanges" xml:space="preserve">
+    <value>क्या यह मेरा कोड बदलती है?</value>
+  </data>
+  <data name="FeatureAuditAnswerChanges" xml:space="preserve">
+    <value>नहीं। यह सिर्फ़ आपकी फ़ाइलें पढ़ती है। यह जो इकलौती फ़ाइल लिखती है वह इसकी रिपोर्ट है, जिसे यह git की पकड़ से बाहर रखती है।</value>
+  </data>
+  <data name="FeatureAuditQuestionYourself" xml:space="preserve">
+    <value>कुछ फ़ीचर खुद जाँचने को क्यों कहते हैं?</value>
+  </data>
+  <data name="FeatureAuditAnswerYourself" xml:space="preserve">
+    <value>कुछ चीज़ें कोड में नहीं होतीं: आपके होस्टिंग प्रदाता पर बैकअप चलते हैं या नहीं, penetration test, स्टेटस पेज, आपके ईमेल के DNS रिकॉर्ड। आपका अपना AI एजेंट इनकी भी योजना बना और जाँच कर सकता है, लेकिन इसके लिए उसे आपके सोर्स कोड से ज़्यादा चाहिए, इसलिए ये इस स्किल के दायरे से बाहर हैं। रिपोर्ट इन्हें अलग से दिखाती है, बताती है कि हर एक कहाँ तय होता है, और इन्हें स्कोर में नहीं गिनती।</value>
+  </data>
+  <data name="FeatureAuditQuestionScore" xml:space="preserve">
+    <value>स्कोर कैसे निकाला जाता है?</value>
+  </data>
+  <data name="FeatureAuditAnswerScore" xml:space="preserve">
+    <value>हर फ़ीचर का एक वज़न है, 1 यानी होना अच्छा है, से 5 तक, यानी उसके बिना उपयोगकर्ताओं या बिज़नेस को नुकसान होता है। हर समूह का स्कोर आपके प्रोजेक्ट में मौजूद फ़ीचर को उसी वज़न से गिनता है, जैसे Lighthouse किसी पेज को स्कोर देता है।</value>
+  </data>
+  <data name="FeatureAuditQuestionWho" xml:space="preserve">
+    <value>इसे कौन बनाता है?</value>
+  </data>
+  <data name="FeatureAuditAnswerWho" xml:space="preserve">
+    <value>bit Fabric के पीछे की टीम। यह GitHub पर bit Fabric की सार्वजनिक repository में है, जहाँ चलाने से पहले आप इसकी हर पंक्ति पढ़ सकते हैं।</value>
+  </data>
+  <data name="FeatureAuditQuestionEnd" xml:space="preserve">
+    <value>अंत में यह क्या पेशकश करती है?</value>
+  </data>
+  <data name="FeatureAuditAnswerEnd" xml:space="preserve">
+    <value>एक संशयवादी समीक्षक की तरह यह जाँचना कि bit Fabric आपके प्रोजेक्ट के लिए सही है या नहीं, और उसका फ़ैसला 'नहीं' भी हो सकता है। सिर्फ़ आपके हाँ कहने पर आपका AI bit Fabric के सार्वजनिक MCP सर्वर से पूछता है, आपके बिज़नेस और ऐप के छोटे विवरण के साथ, कभी आपके कोड या आपकी पहचान बताने वाली किसी चीज़ के साथ नहीं, और फ़ैसला करने से पहले GitHub पर bit Fabric का लाइसेंस और कोड पढ़ता है। bit Fabric उससे पूछी गई चिंताओं को गुमनाम रूप में रखता है, और अपने जवाब का कुछ भी नहीं रखता।</value>
+  </data>
 </root>
