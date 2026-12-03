@@ -12597,6 +12597,18 @@
     <data name="AppMenuWorkbenchProgress" xml:space="preserve">
         <value>Progress</value>
     </data>
+    <data name="AppMenuWorkbenchPagesLine" xml:space="preserve">
+        <value>AI‌تان پیش از ساختن بقیه، با کامپوننت‌های واقعی طراحی می‌کند</value>
+    </data>
+    <data name="AppMenuWorkbenchProgressLine" xml:space="preserve">
+        <value>نه یک چت سیاه و سفید: هر قدم را ببینید و فیدبک بدهید</value>
+    </data>
+    <data name="AppMenuWorkbenchBoards" xml:space="preserve">
+        <value>تابلوها (Artifacts)</value>
+    </data>
+    <data name="AppMenuWorkbenchBoardsLine" xml:space="preserve">
+        <value>مستندات تعاملی محصول برای تصمیم‌هایتان</value>
+    </data>
     <data name="AppMenuCompany" xml:space="preserve">
         <value>شرکت</value>
     </data>

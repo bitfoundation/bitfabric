@@ -12597,6 +12597,18 @@ In under 250 words: what holds and what doesn't for each of the three, and your 
     <data name="AppMenuWorkbenchProgress" xml:space="preserve">
         <value>Progress</value>
     </data>
+    <data name="AppMenuWorkbenchPagesLine" xml:space="preserve">
+        <value>Your AI designs with real components before it builds the rest</value>
+    </data>
+    <data name="AppMenuWorkbenchProgressLine" xml:space="preserve">
+        <value>Not a black-and-white chat: see each step and give feedback</value>
+    </data>
+    <data name="AppMenuWorkbenchBoards" xml:space="preserve">
+        <value>Boards (Artifacts)</value>
+    </data>
+    <data name="AppMenuWorkbenchBoardsLine" xml:space="preserve">
+        <value>Interactive product docs for your decisions</value>
+    </data>
     <data name="AppMenuCompany" xml:space="preserve">
         <value>Company</value>
     </data>

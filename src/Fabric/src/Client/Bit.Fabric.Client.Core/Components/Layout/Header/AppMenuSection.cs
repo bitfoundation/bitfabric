@@ -67,9 +67,9 @@ public static class AppMenuSections
             // The Workbench every project gets, in the template's demo
             new(WorkbenchKey, "Workbench", BitIconName.Devices2, localizer[nameof(AppStrings.AppMenuWorkbenchGives)],
             [
-                Demo(localizer[nameof(AppStrings.AppMenuWorkbenchPages)], localizer[nameof(AppStrings.AppHomePhonesTabletsAndDesktopsLightAndDark)], BitIconName.Devices3, "pages"),
-                Demo(localizer[nameof(AppStrings.AppMenuWorkbenchProgress)], localizer[nameof(AppStrings.AppHomeAProgressPageText)], BitIconName.TaskList, "progress"),
-                Demo(localizer[nameof(AppStrings.AppHomeBoards)], localizer[nameof(AppStrings.AppHomeBoardsText)], BitIconName.ViewDashboard, "boards")
+                Demo(localizer[nameof(AppStrings.AppMenuWorkbenchPages)], localizer[nameof(AppStrings.AppMenuWorkbenchPagesLine)], BitIconName.Devices3, "pages"),
+                Demo(localizer[nameof(AppStrings.AppMenuWorkbenchProgress)], localizer[nameof(AppStrings.AppMenuWorkbenchProgressLine)], BitIconName.TaskList, "progress"),
+                Demo(localizer[nameof(AppStrings.AppMenuWorkbenchBoards)], localizer[nameof(AppStrings.AppMenuWorkbenchBoardsLine)], BitIconName.ViewDashboard, "boards")
             ], Note: localizer[nameof(AppStrings.AppMenuWorkbenchNote)]),
 
             new(CompanyKey, localizer[nameof(AppStrings.AppMenuCompany)], BitIconName.Info, localizer[nameof(AppStrings.AppMenuCompanyGives)],

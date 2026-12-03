@@ -88,7 +88,7 @@ public partial class AppShellUITests : AppPageTest
         var pages = await AppShellPage.MenuPage(Page, "Workbench", AppStrings.AppMenuWorkbenchPages);
         await Expect(AppShellPage.SectionMenu(Page).GetByText(AppStrings.AppMenuWorkbenchNote, new() { Exact = true })).ToBeVisibleAsync();
 
-        foreach (var (demo, path) in new[] { (pages, "pages"), (AppShellPage.Tile(AppShellPage.SectionMenu(Page), AppStrings.AppMenuWorkbenchProgress), "progress"), (AppShellPage.Tile(AppShellPage.SectionMenu(Page), AppStrings.AppHomeBoards), "boards") })
+        foreach (var (demo, path) in new[] { (pages, "pages"), (AppShellPage.Tile(AppShellPage.SectionMenu(Page), AppStrings.AppMenuWorkbenchProgress), "progress"), (AppShellPage.Tile(AppShellPage.SectionMenu(Page), AppStrings.AppMenuWorkbenchBoards), "boards") })
         {
             await Expect(demo).ToHaveAttributeAsync("href", $"{AppHomeNumbers.WorkbenchDemoUrl}/{path}");
             await Expect(demo).ToHaveAttributeAsync("target", "_blank");
