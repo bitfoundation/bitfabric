@@ -162,6 +162,7 @@ public static partial class IClientCoreServiceCollectionExtensions
             services.Switch<IProjectScansController, ProjectScansSwitch>();
             services.Switch<IProjectSlaController, ProjectSlaSwitch>();
             services.Switch<IStatusPagesController, StatusPagesSwitch>();
+            services.Switch<IPublicStatusController, PublicStatusSwitch>();
         }
 
         private void Switch<TController, [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] TSwitch>()

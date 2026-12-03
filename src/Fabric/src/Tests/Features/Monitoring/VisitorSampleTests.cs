@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Components.Authorization;
 using Bit.Fabric.Client.Core.Components.Pages.Monitoring;
+using Bit.Fabric.Client.Core.Components.Pages.Status;
 using Bit.Fabric.Client.Core.Infrastructure.Services;
 using Bit.Fabric.Client.Samples.Monitoring;
 using Bit.Fabric.Shared.Features.Licensing.Dtos;
@@ -156,6 +157,31 @@ public class VisitorSampleTests
         A.CallTo(() => api.GetProject(A<Guid>._, A<string?>._, A<CancellationToken>._)).MustNotHaveHappened();
     }
 
+    /// <summary>
+    /// The sample's status pages open for anyone, signed in or not, from the sample, without following, feeds or a link to its
+    /// made-up app, which would leave it; every other page comes from the api.
+    /// </summary>
+    [TestMethod]
+    public async Task TheSamplesStatusPages_Should_OpenForAnyone_AndEveryOtherPageComeFromTheApi()
+    {
+        var api = A.Fake<IPublicStatusController>();
+
+        await using var server = new AppTestServer();
+        await server.Build(configureTestWebAppServices: services => services.Replace(ServiceDescriptor.KeyedSingleton(MonitoringSample.ApiKey, api))).Start(TestContext.CancellationToken);
+        await using var ctx = server.CreateBunitContext();
+
+        var page = Render<StatusPublicPage>(ctx, InATeam(), page => page.Add(p => p.Slug, MonitoringSamples.VisitorTestStatusSlug));
+
+        page.WaitForAssertion(() => Assert.Contains("Website and sign-in", page.Markup), TimeSpan.FromSeconds(30));
+        Assert.HasCount(1, page.FindAll("article.incident"), "Test's database incident is on its page.");
+        Assert.IsEmpty(page.FindAll("[data-follow]"));
+        Assert.DoesNotContain("summary.json", page.Markup);
+        A.CallTo(api).MustNotHaveHappened();
+
+        await ctx.Services.GetRequiredService<IPublicStatusController>().Get("orbit", "en-US", TestContext.CancellationToken);
+        A.CallTo(() => api.Get("orbit", "en-US", A<CancellationToken>._)).MustHaveHappenedOnceExactly();
+    }
+
     /// <summary>Signing out while the team's projects are still on their way: the visitor sees the sample, never the team's.</summary>
     [TestMethod]
     public async Task ATeamsProjects_ArrivingAfterSigningOut_Should_NotShowToTheVisitor()
@@ -192,7 +218,7 @@ public class VisitorSampleTests
     /// <summary>
     /// The sample tells one story at any hour it is opened, since it is built back from that hour: over the card's 30 days one
     /// outage, one announced maintenance and two parts failing for a while, and every month of the SLA's year keeping the promise;
-    /// and its Test's database failing right now while the app answers.
+    /// and its Test's database failing right now while the app answers. Both have their status page published.
     /// </summary>
     [TestMethod]
     public void TheSample_Should_ShowOneOutageOneMaintenanceAndTwoPartialFailures_KeepItsPromiseEveryMonth_AndItsTestsDatabaseFailing()
@@ -214,6 +240,7 @@ public class VisitorSampleTests
             Assert.AreEqual(ProjectHealth.Degraded, test.Health, $"Test on {now:g}");
             Assert.AreEqual("Database", Assert.ContainsSingle(test.FailingChecks), $"Test on {now:g}");
             Assert.IsNotNull(test.OngoingIncident, $"Test on {now:g}");
+            Assert.IsTrue(visitors.All(environment => environment.StatusPage.IsPublished), $"A status page off on {now:g}");
         }
     }
 

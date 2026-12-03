@@ -25,7 +25,8 @@ public sealed class MonitoringSampleControllers
             [typeof(IProjectIncidentsController)] = new SampleProjectIncidentsController(scenario, World, authenticationStateProvider),
             [typeof(IProjectScansController)] = new SampleProjectScansController(scenario, World, authenticationStateProvider),
             [typeof(IProjectSlaController)] = new SampleProjectSlaController(scenario, World, authenticationStateProvider),
-            [typeof(IStatusPagesController)] = new SampleStatusPagesController(scenario, World, authenticationStateProvider)
+            [typeof(IStatusPagesController)] = new SampleStatusPagesController(scenario, World, authenticationStateProvider),
+            [typeof(IPublicStatusController)] = new SamplePublicStatusController(scenario, World, authenticationStateProvider)
         };
     }
 

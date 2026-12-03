@@ -251,6 +251,17 @@ public static partial class MonitoringSamples
         return Finish(project, now);
     }
 
+    /// <summary>The parts of your project's app as its users know them, on the status pages of its Production and its Test.</summary>
+    private static readonly (string English, string Persian, string[] Keys)[] yourAppComponents =
+    [
+        ("Website and sign-in", "وب‌سایت و ورود", ["binStorage", "AppDbContext", "appCertificate", "reCaptcha"]),
+        ("Emails", "ایمیل‌ها", ["smtp", "emailDelivery"]),
+        ("Text messages", "پیامک‌ها", ["sms"]),
+        ("App notifications", "اعلان‌های اپ", ["firebase", "apns"]),
+        ("AI assistant", "دستیار AI", ["aiChat", "aiEmbedding", "aiRealtime"]),
+        ("File uploads", "بارگذاری فایل", ["userProfileImages"])
+    ];
+
     /// <summary>
     /// Your own project, healthy, the one that shows everything a project page has: over its last 90 days one short outage, one
     /// announced maintenance, and a few parts failing for a while or slow, the visitor's first look at what they get.
@@ -329,14 +340,7 @@ public static partial class MonitoringSamples
         AddReadings(project, now);
 
         SetStatusPage(project, published: true, followers: 412, support: "support@yourapp.example.com", hostname: "status.yourapp.example.com", hostnameState: "active",
-        [
-            ("Website and sign-in", "وب‌سایت و ورود", ["binStorage", "AppDbContext", "appCertificate", "reCaptcha"]),
-            ("Emails", "ایمیل‌ها", ["smtp", "emailDelivery"]),
-            ("Text messages", "پیامک‌ها", ["sms"]),
-            ("App notifications", "اعلان‌های اپ", ["firebase", "apns"]),
-            ("AI assistant", "دستیار AI", ["aiChat", "aiEmbedding", "aiRealtime"]),
-            ("File uploads", "بارگذاری فایل", ["userProfileImages"])
-        ], languages: ["en-US", "fa-IR"]);
+            yourAppComponents, languages: ["en-US", "fa-IR"], slug: VisitorStatusSlug);
 
         project.Sla = new() { MonitoringId = project.Id, Credits = [new() { BelowPercent = 99.9, CreditPercent = 10 }, new() { BelowPercent = 99, CreditPercent = 25 }, new() { BelowPercent = 95, CreditPercent = 50 }] };
         project.OlderMonthsTrouble = 0.2;
@@ -377,6 +381,10 @@ public static partial class MonitoringSamples
                                           "یک Load test صدها اتصال را روی دیتابیس Test باز گذاشته است. داریم آنها را می‌بندیم.")
         });
         AddReadings(test, now);
+
+        // Published for the team's testers, so it shows Test's incident as the app's users would see it.
+        SetStatusPage(test, published: true, followers: 18, support: "support@yourapp.example.com", hostname: null, hostnameState: null,
+            yourAppComponents, languages: ["en-US", "fa-IR"], slug: VisitorTestStatusSlug);
 
         return Finish(test, now);
     }

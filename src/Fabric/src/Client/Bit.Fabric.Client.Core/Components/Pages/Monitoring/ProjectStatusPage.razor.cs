@@ -214,7 +214,10 @@ public partial class ProjectStatusPage
 
     private string EmbedSnippet => $"<script src=\"{Api("Embed")}\" async></script>";
 
-    private string BadgeSnippet => $"[![Status]({Api("Badge")})]({statusPage?.PublicUrl})";
+    private string BadgeSnippet => $"[![Status]({Api("Badge")})]({PublicUrl})";
+
+    /// <summary>Where a visitor reaches the page; the sample's own pages come as a path on this app's address.</summary>
+    private string? PublicUrl => statusPage?.PublicUrl is { } url ? NavigationManager.ToAbsoluteUri(url).ToString() : null;
 
     private async Task Copy(string text)
     {

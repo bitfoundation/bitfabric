@@ -38,11 +38,12 @@ public sealed partial class SampleStatusPagesController(IMonitoringSampleScenari
 
     public Task<StatusPageSettingsDto> SaveStatusPage(StatusPageSettingsDto settings, CancellationToken cancellationToken) => Save(() =>
     {
-        if (settings.Slug is null || SlugRegex().IsMatch(settings.Slug) is false)
-            throw new BadRequestException();
-
         var project = World.Get(settings.MonitoringId);
         var page = project.StatusPage;
+
+        // The visitor's sample pages keep a slug no real page can have.
+        if (settings.Slug is null || (settings.Slug != page.Slug && SlugRegex().IsMatch(settings.Slug) is false))
+            throw new BadRequestException();
 
         page.Slug = settings.Slug;
         page.IsPublished = settings.IsPublished;

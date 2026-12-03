@@ -48,6 +48,12 @@
     }
 }
 
+::deep .verdict {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
 .panel {
     display: flex;
     flex-direction: column;

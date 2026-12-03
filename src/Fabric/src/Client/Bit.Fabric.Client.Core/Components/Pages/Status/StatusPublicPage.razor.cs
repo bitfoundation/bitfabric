@@ -19,6 +19,9 @@ public partial class StatusPublicPage
 
     [AutoInject] private IPublicStatusController publicStatusController = default!;
 
+    /// <summary>The visitor's sample page: following it, its feeds and its made-up app address would leave the sample, so they stay off.</summary>
+    private bool IsSample => MonitoringSample.IsSampleStatusPage(Slug);
+
     private PublicStatusDto? status;
     private bool notFound;
     private (Guid Id, string Name, StatusDays.Day[] Days, double? Uptime)[] rows = [];
