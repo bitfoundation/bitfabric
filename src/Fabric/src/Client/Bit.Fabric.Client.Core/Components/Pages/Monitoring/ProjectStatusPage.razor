@@ -67,7 +67,7 @@
         <section class="panel" aria-labelledby="page-title">
             <div class="panel-head">
                 <BitText Typography="BitTypography.Subtitle1" Element="h3" Id="page-title">@Localizer[nameof(AppStrings.MonitoringThePage)]</BitText>
-                @if (statusPage.PublicUrl is { } url)
+                @if (PublicUrl is { } url)
                 {
                     <BitLink Href="@url" Target="_blank"><span class="ltr app-latin-digits">@url</span></BitLink>
                 }

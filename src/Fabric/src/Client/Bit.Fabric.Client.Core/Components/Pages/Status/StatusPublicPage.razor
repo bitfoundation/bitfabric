@@ -51,7 +51,7 @@
                         }
                     </ul>
                 </details>
-                @if (status.PushPublicKey is not null)
+                @if (status.PushPublicKey is not null && IsSample is false)
                 {
                     <button type="button" class="follow" data-follow
                             data-api="@FollowApi" data-slug="@Slug" data-key="@status.PushPublicKey" data-culture="@CultureInfo.CurrentUICulture.Name"
@@ -63,7 +63,7 @@
                     @* Shown by the script once this browser follows the page (See wwwroot/status-follow.js). *@
                     <button type="button" class="unfollow" data-unfollow hidden>@Localizer[nameof(AppStrings.MonitoringStopFollowing)]</button>
                 }
-                @if (status.AppAddress is { } appAddress)
+                @if (status.AppAddress is { } appAddress && IsSample is false)
                 {
                     <a class="to-app" href="@appAddress" target="_blank" rel="noopener">@Localizer[nameof(AppStrings.MonitoringGoTo), status.Name ?? ""]</a>
                 }
@@ -223,10 +223,13 @@
 
         <footer class="site-foot">
             <nav class="foot-links" aria-label="@Localizer[nameof(AppStrings.MonitoringOtherWaysToFollow)]">
-                <a href="@Feed("Rss")"><BitIcon IconName="@BitIconName.RssFeed" Size="BitSize.Small" /> RSS</a>
-                <a href="@Feed("Atom")">Atom</a>
-                <a href="@Feed("Calendar")"><BitIcon IconName="@BitIconName.EventDate" Size="BitSize.Small" /> @Localizer[nameof(AppStrings.MonitoringMaintenanceCalendar)]</a>
-                <a href="@Feed("Summary")">summary.json</a>
+                @if (IsSample is false)
+                {
+                    <a href="@Feed("Rss")"><BitIcon IconName="@BitIconName.RssFeed" Size="BitSize.Small" /> RSS</a>
+                    <a href="@Feed("Atom")">Atom</a>
+                    <a href="@Feed("Calendar")"><BitIcon IconName="@BitIconName.EventDate" Size="BitSize.Small" /> @Localizer[nameof(AppStrings.MonitoringMaintenanceCalendar)]</a>
+                    <a href="@Feed("Summary")">summary.json</a>
+                }
                 @if (status.SupportAddress is { } support)
                 {
                     <a href="@(support.Contains('@') ? $"mailto:{support}" : support)"><BitIcon IconName="@BitIconName.Mail" Size="BitSize.Small" /> @Localizer[nameof(AppStrings.MonitoringContactSupport)]</a>

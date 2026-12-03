@@ -53,6 +53,9 @@ public partial class MonitoringSample
         }
     }
 
+    /// <summary>One of the sample's own status pages, which the app serves from the sample to anyone (See PublicStatusSwitch).</summary>
+    public static bool IsSampleStatusPage(string? slug) => slug is MonitoringSamples.VisitorStatusSlug or MonitoringSamples.VisitorTestStatusSlug;
+
     /// <summary>The sample's stand-in of <typeparamref name="TController"/>, the samples downloaded first if they aren't yet.</summary>
     public async Task<TController> Get<TController>() where TController : class
     {

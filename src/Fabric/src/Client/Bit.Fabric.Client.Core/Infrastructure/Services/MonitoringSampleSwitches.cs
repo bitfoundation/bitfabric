@@ -88,3 +88,19 @@ public sealed class StatusPagesSwitch(MonitoringSample sample, [FromKeyedService
     public async Task<ProjectIncidentDto> Post(StatusPostRequestDto request, CancellationToken cancellationToken) => await (await Pick()).Post(request, cancellationToken);
     public async Task<Dictionary<string, string>> DraftTranslations(DraftTranslationsRequestDto request, CancellationToken cancellationToken) => await (await Pick()).DraftTranslations(request, cancellationToken);
 }
+
+/// <summary>
+/// The public status pages: the sample's own pages by their slugs, whoever is signed in, and every other page from the api.
+/// The sample is resolved only for its own pages, as Server.Web also asks this controller which page a host name serves.
+/// </summary>
+public sealed class PublicStatusSwitch(IServiceProvider services, [FromKeyedServices(MonitoringSample.ApiKey)] IPublicStatusController api)
+    : IPublicStatusController
+{
+    public async Task<PublicStatusDto> Get(string slug, string? language, CancellationToken cancellationToken) => await (await Pick(slug)).Get(slug, language, cancellationToken);
+    public async Task<string?> SlugOf(string hostname, CancellationToken cancellationToken) => await api.SlugOf(hostname, cancellationToken);
+    public async Task Follow(FollowStatusPageRequestDto request, CancellationToken cancellationToken) => await (await Pick(request.Slug)).Follow(request, cancellationToken);
+    public async Task Unfollow(FollowStatusPageRequestDto request, CancellationToken cancellationToken) => await (await Pick(request.Slug)).Unfollow(request, cancellationToken);
+
+    private async Task<IPublicStatusController> Pick(string? slug)
+        => MonitoringSample.IsSampleStatusPage(slug) ? await services.GetRequiredService<MonitoringSample>().Get<IPublicStatusController>() : api;
+}

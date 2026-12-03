@@ -251,6 +251,17 @@ public static partial class MonitoringSamples
         return Finish(project, now);
     }
 
+    /// <summary>The parts of your project's app as its users know them, on the status pages of its Production and its Test.</summary>
+    private static readonly (string English, string Persian, string[] Keys)[] yourAppComponents =
+    [
+        ("Website and sign-in", "وب‌سایت و ورود", ["binStorage", "AppDbContext", "appCertificate", "reCaptcha"]),
+        ("Emails", "ایمیل‌ها", ["smtp", "emailDelivery"]),
+        ("Text messages", "پیامک‌ها", ["sms"]),
+        ("App notifications", "اعلان‌های اپ", ["firebase", "apns"]),
+        ("AI assistant", "دستیار AI", ["aiChat", "aiEmbedding", "aiRealtime"]),
+        ("File uploads", "بارگذاری فایل", ["userProfileImages"])
+    ];
+
     /// <summary>
     /// Your own project, healthy, the one that shows everything a project page has: over its last 90 days one short outage, one
     /// announced maintenance, and a few parts failing for a while or slow, the visitor's first look at what they get.
@@ -329,14 +340,7 @@ public static partial class MonitoringSamples
         AddReadings(project, now);
 
         SetStatusPage(project, published: true, followers: 412, support: "support@yourapp.example.com", hostname: "status.yourapp.example.com", hostnameState: "active",
-        [
-            ("Website and sign-in", "وب‌سایت و ورود", ["binStorage", "AppDbContext", "appCertificate", "reCaptcha"]),
-            ("Emails", "ایمیل‌ها", ["smtp", "emailDelivery"]),
-            ("Text messages", "پیامک‌ها", ["sms"]),
-            ("App notifications", "اعلان‌های اپ", ["firebase", "apns"]),
-            ("AI assistant", "دستیار AI", ["aiChat", "aiEmbedding", "aiRealtime"]),
-            ("File uploads", "بارگذاری فایل", ["userProfileImages"])
-        ], languages: ["en-US", "fa-IR"]);
+            yourAppComponents, languages: ["en-US", "fa-IR"], slug: VisitorStatusSlug);
 
         project.Sla = new() { MonitoringId = project.Id, Credits = [new() { BelowPercent = 99.9, CreditPercent = 10 }, new() { BelowPercent = 99, CreditPercent = 25 }, new() { BelowPercent = 95, CreditPercent = 50 }] };
         project.OlderMonthsTrouble = 0.2;
@@ -347,7 +351,10 @@ public static partial class MonitoringSamples
         return Finish(project, now);
     }
 
-    /// <summary>Your project's Test, healthy, which gets each version a few hours before Production.</summary>
+    /// <summary>
+    /// Your project's Test, which gets each version a few hours before Production, with its database failing as the visitor
+    /// looks while the app still answers: the card shows what a problem looks like, on Test, beside a healthy Production.
+    /// </summary>
     private static SampleProject YourProjectTest(DateTimeOffset now)
     {
         var test = NewProject(now, "yourapp-test", "Your project", "test.yourapp.example.com", "Europe/Berlin", 120, baseMs: 190);
@@ -359,7 +366,27 @@ public static partial class MonitoringSamples
         Deploy(test, DaysAgo(now, 3, 7, 30), 3);
         test.ApplicationVersion = test.Starts[^1].ApplicationVersion;
         AddBlips(test, now, 3, "userProfileImages", "aiEmbedding");
+        // The card draws Test while it needs someone, so it has its own scans to show.
+        AddScans(test, now, new("A", 96, 89, 88, 96, 64));
+
+        Fail(test, "AppDbContext", HealthCheckStatus.Unhealthy, now.AddMinutes(-14), "53300: sorry, too many clients already", durationMs: 3012);
+        var database = AutoIncident(test, "database", ProjectHealth.Degraded, now.AddMinutes(-13), null, ["AppDbContext"],
+            acknowledgedBy: Member("Daniel"), acknowledgedAfter: TimeSpan.FromMinutes(4), now: now);
+        database.Updates.Insert(0, new()
+        {
+            At = now.AddMinutes(-6),
+            Phase = ProjectIncidentPhase.Identified,
+            Author = "Daniel Ortiz",
+            Text = MonitoringTexts.OfTeam("A load test left hundreds of connections open on Test's database. We're closing them.",
+                                          "یک Load test صدها اتصال را روی دیتابیس Test باز گذاشته است. داریم آنها را می‌بندیم.")
+        });
         AddReadings(test, now);
+        // Its app still answers, so the failing database, a critical part, doesn't take its home page's time away.
+        test.HomePageMs = (int)Math.Round(test.BaseMs * (0.85 + 0.3 * MonitoringNoise.Of($"{test.Key}:home", 0)));
+
+        // Published for the team's testers, so it shows Test's incident as the app's users would see it.
+        SetStatusPage(test, published: true, followers: 18, support: "support@yourapp.example.com", hostname: null, hostnameState: null,
+            yourAppComponents, languages: ["en-US", "fa-IR"], slug: VisitorTestStatusSlug);
 
         return Finish(test, now);
     }

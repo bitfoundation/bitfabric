@@ -27,6 +27,13 @@ public static partial class MonitoringSamples
     /// </summary>
     public const string VisitorProjectId = "741d1d2c-f33e-45b8-b93f-5145033d19d3";
 
+    /// <summary>
+    /// The slugs of the visitor's sample status pages, Production's and Test's, which the app serves from the sample at
+    /// <c>/status/&lt;slug&gt;</c>. A real page's slug can't have an underscore, so these never hide a team's page.
+    /// </summary>
+    public const string VisitorStatusSlug = "your_app";
+    public const string VisitorTestStatusSlug = "your_app_test";
+
     /// <summary>The team, who alerts reach: one without a confirmed phone number and one without a confirmed email.</summary>
     public static readonly SampleMember[] Team =
     [

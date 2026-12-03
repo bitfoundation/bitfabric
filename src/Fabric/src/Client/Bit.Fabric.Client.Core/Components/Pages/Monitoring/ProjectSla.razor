@@ -31,7 +31,7 @@
             <div class="@($"kpi big {tone}")">
                 <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@(report.IsCurrent ? Localizer[nameof(AppStrings.MonitoringSlaAvailabilityInSoFar), monthName] : Localizer[nameof(AppStrings.MonitoringSlaAvailabilityIn), monthName])</BitText>
                 <BitText Typography="BitTypography.H3" Element="span" Numeric>@Percent(availability)</BitText>
-                <BitText Typography="BitTypography.Body2">
+                <BitText Typography="BitTypography.Body2" Class="verdict">
                     @if (availability is null)
                     {
                         @Localizer[nameof(AppStrings.MonitoringSlaNothingCountedYetHelp)]
