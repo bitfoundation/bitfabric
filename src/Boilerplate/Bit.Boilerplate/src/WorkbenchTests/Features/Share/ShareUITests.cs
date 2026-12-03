@@ -85,6 +85,7 @@ public class ShareUITests : WorkbenchPageTest
 
         await Expect(Dialog).ToContainTextAsync(string.Format(CultureInfo.InvariantCulture, WorkbenchStrings.ShareStopping, AgentName));
         Assert.AreEqual(WorkbenchShareStatus.Stopping, (await Server.Agent.GetShare(CancellationToken.None))!.Status);
+        await Expect(Page.Locator(".share-button.live")).ToHaveCountAsync(1);
 
         Assert.IsTrue(await Server.Agent.RemoveShare(link.Id, CancellationToken.None));
 

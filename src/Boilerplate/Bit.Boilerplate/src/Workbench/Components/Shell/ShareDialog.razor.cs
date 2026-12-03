@@ -13,11 +13,13 @@ public partial class ShareDialog
 {
     // How long a request or a stop waits for an agent before the dialog says what to do.
     private static readonly TimeSpan slowAfter = TimeSpan.FromSeconds(30);
+    private static readonly TimeSpan checkEvery = TimeSpan.FromSeconds(5);
 
     private const string ViewOnly = "view";
     private const string ViewAndComment = "comment";
 
     private bool isCopied;
+    private bool isWatching;
     private string? access = ViewOnly;
     private string? mail;
     private string? inviteKey;
@@ -110,11 +112,20 @@ public partial class ShareDialog
         WatchTheWait();
     }
 
-    /// <summary>Renders again every little while the link waits for an agent, so the dialog says when it waits too long, or no longer.</summary>
+    /// <summary>
+    /// Renders again every little while the link waits for an agent, so the dialog says when it waits too long, or no longer;
+    /// also for a link that already waited when this window opened.
+    /// </summary>
     private void WatchTheWait()
     {
+        var waits = Link is { Status: WorkbenchShareStatus.Requested or WorkbenchShareStatus.Stopping };
+
+        if (waits == isWatching)
+            return;
+
+        isWatching = waits;
         slowTimer ??= new(_ => InvokeAsync(StateHasChanged));
-        slowTimer.Change(slowAfter, slowAfter);
+        slowTimer.Change(waits ? checkEvery : Timeout.InfiniteTimeSpan, waits ? checkEvery : Timeout.InfiniteTimeSpan);
     }
 
     private void Forget() => session.ForgetShare();
@@ -177,11 +188,7 @@ public partial class ShareDialog
 
     private void OnSessionChanged() => InvokeAsync(() =>
     {
-        if (Link is not { Status: WorkbenchShareStatus.Requested or WorkbenchShareStatus.Stopping })
-        {
-            slowTimer?.Change(Timeout.Infinite, Timeout.Infinite);
-        }
-
+        WatchTheWait();
         StateHasChanged();
     });
 

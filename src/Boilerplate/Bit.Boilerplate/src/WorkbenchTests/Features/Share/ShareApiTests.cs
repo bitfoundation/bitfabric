@@ -112,6 +112,7 @@ public class ShareApiTests
 
         Assert.IsNull(review["share"], "A request an agent took waits for nobody.");
 
+        Assert.AreEqual(HttpStatusCode.Conflict, (await Send(link.Id, new { agent = "Codex", url = "https://other-river.trycloudflare.com" })).StatusCode, "Only the chat that took it answers it.");
         Assert.AreEqual(HttpStatusCode.NoContent, (await Send(link.Id, new { agent = "Claude Code", url = "https://calm-river.trycloudflare.com" })).StatusCode);
 
         var ready = (await Seen(s => s is { Status: WorkbenchShareStatus.Ready }))!;
@@ -168,6 +169,7 @@ public class ShareApiTests
 
         Assert.AreEqual((link.Id, "stop", "Claude Code"), ((string?)share["id"], (string?)share["request"], (string?)share["agent"]), "Only the chat that took this id has a bit share to stop.");
         Assert.AreEqual(HttpStatusCode.Conflict, (await Send(link.Id, new { agent = "Claude Code", url = "https://calm-river.trycloudflare.com" })).StatusCode, "A link the user stopped isn't shown again.");
+        Assert.IsFalse(await user.Change(session => Task.FromResult(session.RequestShare(Address, ["*@example.com"], "Sarah"))), "A new link waits until the agent stopped this one.");
 
         Assert.AreEqual(HttpStatusCode.NoContent, (await client.DeleteAsync($"api/share/{link.Id}", TestContext.CancellationToken)).StatusCode);
         await Seen(s => s is null);
@@ -216,6 +218,7 @@ public class ShareApiTests
     [TestMethod]
     [DataRow("alice@example.com", "alice@example.com")]
     [DataRow(" Alice@Example.com, *@contoso.com;bob@example.org\nalice@example.com ", "alice@example.com|*@contoso.com|bob@example.org")]
+    [DataRow("alice@example.com\u060C bob@example.org\u060C*@contoso.com", "alice@example.com|bob@example.org|*@contoso.com")]
     public void AllowedMail_Should_BeReadFromWhatTheUserWrote(string text, string expected)
     {
         Assert.AreSequenceEqual(expected.Split('|'), WorkbenchShareDocument.ParseAllowedMail(text)!.ToArray());

@@ -13,7 +13,8 @@ public partial class ShareButton
 
     private WorkbenchShareLink? Link => session.ShareLink;
 
-    private bool IsLive => Link is { Status: WorkbenchShareStatus.Ready };
+    // Until the agent says its bit share stopped, the link still opens.
+    private bool IsLive => Link is { Status: WorkbenchShareStatus.Ready or WorkbenchShareStatus.Stopping, Url: not null };
 
     private bool CanOpen => session.IsAgentConnected || Link is not null;
 

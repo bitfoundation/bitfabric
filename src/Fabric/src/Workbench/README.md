@@ -141,7 +141,9 @@ to the email addresses you write in its dialog: Cloudflare emails each visitor a
 makes it with `bit share` on the address your browser has the Workbench at, and the dialog shows it with its QR code,
 to the page you are on, until Stop sharing ends it. The link works while your machine, the Workbench and `bit share`
 keep running. The dialog also sets what they can do there: View only, or View and comment, which adds the invite key
-so their comments reach the agent; without it, what they comment stays in their own tab.
+so their comments reach the agent; without it, what they comment stays in their own tab. A browser that opened a View
+and comment link keeps its invite until you delete `reviewer-key.txt` in the Workbench's `bit-workbench` folder (above),
+which revokes every invite.
 
 The Workbench is not deployed with the app. To show a page to someone else while you go on working, publish it to a
 folder, run it from there and ask your agent for a link to that copy, or run `bit share <port> --allowed-mail <email>`

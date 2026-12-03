@@ -20,12 +20,12 @@ public static partial class WorkbenchShareDocument
     public const int MaxAllowedMail = 20;
 
     /// <summary>
-    /// The addresses written with commas, spaces or new lines between them, each a whole address or <c>*@</c> and a domain,
+    /// The addresses written with commas, Persian and Arabic ones too, spaces or new lines between them, each a whole address or <c>*@</c> and a domain,
     /// as bit share's --allowed-mail takes them; null when there is none, too many or one that isn't an address.
     /// </summary>
     public static IReadOnlyList<string>? ParseAllowedMail(string? text)
     {
-        var entries = (text ?? string.Empty).Split([',', ';', ' ', '\n', '\r', '\t'], StringSplitOptions.RemoveEmptyEntries)
+        var entries = (text ?? string.Empty).Split([',', '\u060C', ';', ' ', '\n', '\r', '\t'], StringSplitOptions.RemoveEmptyEntries)
                                             .Select(entry => entry.ToLowerInvariant())
                                             .Distinct()
                                             .ToList();
@@ -57,10 +57,14 @@ public static partial class WorkbenchShareDocument
 
     /// <summary>
     /// Asks for a link to the Workbench at the address, which opens only to the allowed addresses, in place of one that failed
-    /// or is being stopped.
+    /// or a request no agent took in time; false while a link is live or being stopped, which another window may have asked
+    /// for since this one last read it.
     /// </summary>
-    public static void Request(BcrdtMap share, string id, string address, IReadOnlyList<string> allowedMail, string by)
+    public static bool Request(BcrdtMap share, string id, string address, IReadOnlyList<string> allowedMail, string by)
     {
+        if (Read(share) is { IsLive: true } or { Status: WorkbenchShareStatus.Stopping })
+            return false;
+
         Clear(share);
 
         var now = Now();
@@ -73,6 +77,8 @@ public static partial class WorkbenchShareDocument
         share.Set("seq", WorkbenchReviewDocument.NextSequence());
         share.Set("requestedAt", now);
         share.Set("at", now);
+
+        return true;
     }
 
     /// <summary>
@@ -92,18 +98,17 @@ public static partial class WorkbenchShareDocument
     }
 
     /// <summary>
-    /// The agent that took the request sends the link, or what went wrong; false when it isn't the current request or it isn't
-    /// being prepared any more, as when the user stopped it meanwhile.
+    /// The agent that took the request sends the link, or what went wrong; false when it isn't the current request, another
+    /// agent took it, or it isn't being prepared any more, as when the user stopped it meanwhile.
     /// </summary>
     public static bool Complete(BcrdtMap share, string id, string agent, string? url, string? error)
     {
-        if (Read(share) is not { Status: WorkbenchShareStatus.Preparing } link || link.Id != id)
+        if (Read(share) is not { Status: WorkbenchShareStatus.Preparing } link || link.Id != id || link.Agent != Trim(agent, WorkbenchReviewDocument.MaxNameLength))
             return false;
 
         share.Set("status", (url is null ? WorkbenchShareStatus.Failed : WorkbenchShareStatus.Ready).ToString());
         share.Set("url", Trim(url, MaxUrlLength));
         share.Set("error", url is null ? Trim(error, MaxErrorLength) : null);
-        share.Set("agent", Trim(agent, WorkbenchReviewDocument.MaxNameLength));
         share.Set("at", Now());
 
         return true;

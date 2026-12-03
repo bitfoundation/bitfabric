@@ -204,7 +204,8 @@ ships, and section 8 has nothing to rebuild. What follows is for a page whose da
   another chat took it), run `bit share <address> --allowed-mail <allowedMail, comma-separated>` in the background on
   the `address` it names, the one the user's browser has, which may be another worktree's Workbench than yours, and send
   back the link it prints with `POST /api/share/<id>` (`{"agent", "url"}`), or `{"agent", "error"}` with why it failed.
-  On `request` `stop` for an id you took, stop that `bit share` by its process id, then `DELETE /api/share/<id>`; one
+  A 409 there means the user stopped it meanwhile: stop that `bit share` and `DELETE /api/share/<id>`, so no link runs
+  that the Workbench doesn't show. On `request` `stop` for an id you took, stop that `bit share` by its process id, then `DELETE /api/share/<id>`; one
   you didn't take is another chat's to stop, even under your name. A request no agent took within five minutes is no
   longer handed out. The dialog shows the link with its QR code, to the page the user is on.
 - When they want to send the page to someone else (a teammate, a client) and go on working meanwhile, publish the

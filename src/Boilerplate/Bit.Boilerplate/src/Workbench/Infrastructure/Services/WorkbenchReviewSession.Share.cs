@@ -25,19 +25,25 @@ public sealed partial class WorkbenchReviewSession
 
     /// <summary>
     /// Asks a connected agent for a link to the Workbench at the address the browser has it at, open only to the allowed
-    /// addresses; false when this circuit may not, no agent is connected, a link is already live, or an address isn't one.
+    /// addresses; false when this circuit may not, no agent is connected, a link is already live or being stopped, or an address
+    /// isn't one.
     /// </summary>
     public bool RequestShare(string address, IReadOnlyList<string> allowedMail, string by)
     {
-        if (document is null || IsAgentConnected is false || ShareLink is { IsLive: true } || WorkbenchShareDocument.ParseAllowedMail(string.Join(',', allowedMail)) is not { } allowed)
+        if (document is null || IsAgentConnected is false || ShareLink is { IsLive: true } or { Status: WorkbenchShareStatus.Stopping } || WorkbenchShareDocument.ParseAllowedMail(string.Join(',', allowedMail)) is not { } allowed)
             return false;
 
         var id = Guid.NewGuid().ToString("N")[..12];
+        var requested = false;
 
-        document.Transact(_ => WorkbenchShareDocument.Request(document.GetMap(WorkbenchShareDocument.MapName), id, address, allowed, by), null);
-        shareAskedHere = id;
+        document.Transact(_ => requested = WorkbenchShareDocument.Request(document.GetMap(WorkbenchShareDocument.MapName), id, address, allowed, by), null);
 
-        return true;
+        if (requested)
+        {
+            shareAskedHere = id;
+        }
+
+        return requested;
     }
 
     /// <summary>Drops a request no agent took or one that failed, and asks the agent that made a link to stop it.</summary>
