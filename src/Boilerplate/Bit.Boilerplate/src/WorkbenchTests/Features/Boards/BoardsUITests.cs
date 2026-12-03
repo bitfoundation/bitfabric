@@ -3,9 +3,9 @@ namespace Boilerplate.WorkbenchTests.Features.Boards;
 /// <summary>
 /// The boards an agent builds instead of a long answer in the chat, through the three that ship as examples: the section's own
 /// board lists them by kind, each opens on its own address with every board in the side panel, whose search reads what they
-/// say, what the reader changes on one works without the page jumping, a flow of live screens joined by labeled arrows shows
-/// them one at a time and goes full screen, a board reads in its own language whatever the Workbench's, and the home page
-/// and the header lead to them.
+/// say, what the reader changes on one works without the page jumping, a block of any height shows its content once it
+/// scrolls into view, a flow of live screens joined by labeled arrows shows them one at a time and goes full screen, a board
+/// reads in its own language whatever the Workbench's, and the home page and the header lead to them.
 /// </summary>
 [TestClass, TestCategory("UITest")]
 public class BoardsUITests : WorkbenchPageTest
@@ -265,6 +265,21 @@ public class BoardsUITests : WorkbenchPageTest
 
         await Expect(ways).ToContainTextAsync("Reader apps");
         Assert.AreEqual(size, await height(), 0.5, "The terms keep their size from one region to the next.");
+    }
+
+    [TestMethod, OnPhones]
+    public async Task ABlockTallerThanFiveScreens_Should_ShowItsContentOnceItScrollsIntoView(WorkbenchSurface surface)
+    {
+        await OpenBoards("/payments");
+
+        // The last block is still below the screen; a long list of cards on a phone makes one this tall.
+        var block = Page.Locator("article.board section.block").Last;
+        var body = block.Locator(".block-body");
+
+        await body.EvaluateAsync("body => body.style.minHeight = `${window.innerHeight * 6}px`");
+        await block.EvaluateAsync("block => block.scrollIntoView({ block: 'start' })");
+
+        await Expect(body).ToHaveCSSAsync("opacity", "1");
     }
 
     [TestMethod, OnDesktops]
