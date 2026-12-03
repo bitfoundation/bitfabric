@@ -6,7 +6,7 @@ namespace Bit.Fabric.Client.Core.Components.Pages.Home;
 /// <summary>
 /// bitfabric.co/feature-audit: Feature Audit, the free skill a project's own AI agent runs to find the features today's apps are
 /// expected to have that the project lacks. It introduces the skill, not bit Fabric: why apps have a new standard, what it
-/// checks, that the code stays with the visitor, and how to install and run it, with a QR code of its own address that a
+/// checks, that only the visitor's own AI reads the code, and how to install and run it, with a QR code of its own address that a
 /// phone opens it from.
 /// </summary>
 public partial class FeatureAuditPage
@@ -69,10 +69,10 @@ public partial class FeatureAuditPage
         (BitIconName.Puzzle, Localizer["Architecture"], Localizer["One codebase for every platform, one component library"])
     ];
 
-    /// <summary>What happens to the visitor's code: their own AI reads it, and nothing leaves their computer.</summary>
+    /// <summary>What happens to the visitor's code: their own AI reads it, on their AI provider's terms, and the skill sends nothing.</summary>
     private AppHomeTile[] Privacy =>
     [
-        new(BitIconName.Robot, Localizer["Your own AI reads it"], Localizer["The agent you already use reads your code. Nobody else does."]),
+        new(BitIconName.Robot, Localizer["Your own AI reads it"], Localizer["The agent you already use reads your code, on your AI provider's terms, as on any other task. The skill brings in no one else."]),
         new(BitIconName.BlockedSite, Localizer["Nothing is sent"], Localizer["The skill is a checklist and a page template: no telemetry, no upload, no API call of its own."]),
         new(BitIconName.View, Localizer["It only reads"], Localizer["It doesn't install, build, run or deploy anything, and changes none of your files."]),
         new(BitIconName.FileHTML, Localizer["A file on your computer"], Localizer["The report is one HTML file that loads nothing from the internet."])

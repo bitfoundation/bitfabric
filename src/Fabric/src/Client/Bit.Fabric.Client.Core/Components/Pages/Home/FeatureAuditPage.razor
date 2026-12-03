@@ -5,7 +5,7 @@
 @using Bit.Fabric.Client.Core.Components.Pages.Home.Parts
 
 @* Feature Audit, the free skill: why apps have a new standard and checking a whole app got within reach, what it checks,
-   that the code stays with the visitor, and how to install and run it. It introduces the skill, not bit Fabric, whose invitation is the report's own
+   that only the visitor's own AI reads the code, and how to install and run it. It introduces the skill, not bit Fabric, whose invitation is the report's own
    closing card. Its title is its one h1, as on /cli. Commands and lines to paste read left to right whole. *@
 @{
     const string sectionHeading = "h2";
@@ -62,7 +62,7 @@
             <ul class="fa-facts">
                 <li><BitIcon IconName="@BitIconName.CheckMark" Size="BitSize.Small" Color="BitColor.Success" />@Localizer["Free"]</li>
                 <li><BitIcon IconName="@BitIconName.CheckMark" Size="BitSize.Small" Color="BitColor.Success" />@Localizer["Any language or stack"]</li>
-                <li><BitIcon IconName="@BitIconName.CheckMark" Size="BitSize.Small" Color="BitColor.Success" />@Localizer["Nothing leaves your computer"]</li>
+                <li><BitIcon IconName="@BitIconName.CheckMark" Size="BitSize.Small" Color="BitColor.Success" />@Localizer["No upload, no telemetry"]</li>
             </ul>
         </div>
 
@@ -189,7 +189,7 @@
     @* 4. What happens to the visitor's code *@
     <section class="ah-band" id="ah-private" aria-labelledby="ah-private-title">
         <header class="ah-band-head">
-            <AppHomeBandTitle Anchor="private" Element="@sectionHeading" Text="@Localizer["Your code stays on your computer"]" />
+            <AppHomeBandTitle Anchor="private" Element="@sectionHeading" Text="@Localizer["Only your own AI reads your code"]" />
             <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer["The skill is plain text your agent follows. You can read all of it before you run it."]</BitText>
         </header>
         <AppHomeTiles Tiles="Privacy" HeadingElement="@cardHeading" MinWidth="14rem" />

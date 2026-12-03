@@ -28,7 +28,7 @@ public static class AppFeatureAuditGuide
 
     /// <summary>The line that downloads the files into <paramref name="folder"/> on macOS and Linux.</summary>
     public static string ShellLine(string folder) =>
-        $"mkdir -p {folder} && for f in {string.Join(' ', Files)}; do curl -fsSL -o {folder}/$f {RawUrl}/$f; done";
+        $"curl -fsSL --fail-early --create-dirs -o \"{folder}/#1\" \"{RawUrl}/{{{string.Join(',', Files)}}}\"";
 
     /// <summary>The line that downloads the files into <paramref name="folder"/> in Windows PowerShell.</summary>
     public static string PowerShellLine(string folder) =>

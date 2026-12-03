@@ -11,7 +11,7 @@ Find what your app is missing before your users do.
 
 Before you read anything, tell the user, in their language:
 
-- **Who reads the code:** the AI they are already using, which is you, reads their code. Nobody else does.
+- **Who reads the code:** the AI they are already using, which is you, reads their code, on their AI provider's terms, as on any other task. The skill brings in no one else.
 - **What the skill sends:** nothing, to anyone. There is no telemetry, no logging service, no upload and no API call. The skill is a checklist and a page template.
 - **What the review does:** it only reads the code, the configuration and the docs. It doesn't install, build, run or deploy anything.
 - **Where the result goes:** the report is a single HTML file on their computer. It loads nothing from the internet.
