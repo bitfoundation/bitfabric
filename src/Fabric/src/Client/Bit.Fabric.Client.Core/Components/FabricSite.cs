@@ -3,8 +3,8 @@ namespace Bit.Fabric.Client.Core.Components;
 /// <summary>
 /// The company behind bitfabric.co (bitfabric-internal/specs/home-page.md, Decisions): the legal pages, the About
 /// and Trust pages' company card and the home page's JSON-LD print it from here. Dutch law (BW 3:15d) asks a business's site to show its name, address, Chamber of
-/// Commerce (KvK) number and VAT number where they are easy to find: the legal page, which every page links to. The nav panel
-/// no longer shows them on every page. No legal form, such as B.V., is known, so none is
+/// Commerce (KvK) number and VAT number where they are easy to find: the legal page, which every page links to. The other
+/// pages don't show them. No legal form, such as B.V., is known, so none is
 /// written.
 /// </summary>
 public static class FabricSite

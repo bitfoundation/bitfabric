@@ -16,8 +16,15 @@ public partial class AppMenu
     /// </summary>
     [CascadingParameter(Name = Parameters.IsOnline)] public bool? IsOnline { get; set; }
 
+    /// <summary>The team the user is signed into, shown under their name on the menu's button.</summary>
+    [CascadingParameter] public TenantDto? CurrentTenant { get; set; }
+
+    /// <summary>The management pages the signed in user may open, listed under Management (See MainLayout.SetMenuItems).</summary>
+    [Parameter] public AppMenuLink[] ManagementLinks { get; set; } = [];
+
 
     [AutoInject] private ThemeService themeService = default!;
+    [AutoInject] private IAppUpdateService appUpdateService = default!;
     [AutoInject] private CultureService cultureService = default!;
     [AutoInject] private IUserController userController = default!;
     [AutoInject] private SignInModalService signInModalService = default!;
@@ -37,6 +44,7 @@ public partial class AppMenu
     private bool notificationsEnabled;
     private bool pushNotificationsBlocked;
     private bool showTenants;
+    private bool showManagement;
     private string? currentTenantId;
     private BitChoiceGroupItem<string>[] tenants = [];
     private HashSet<string> pendingInvitationTenantIds = [];
@@ -44,10 +52,13 @@ public partial class AppMenu
     private bool ShowMainMenu =>
         showCultures is false
         && showTenants is false
+        && showManagement is false
         ;
 
 
     private string? ProfileImageUrl => CurrentUser?.GetProfileImageUrl(AbsoluteServerAddress);
+
+    private string? CurrentTenantName => string.IsNullOrWhiteSpace(CurrentTenant?.Title) ? CurrentTenant?.Name : CurrentTenant.Title;
 
     private string AccountMenuLabel => CurrentUser?.DisplayName ?? Localizer[nameof(AppStrings.AccountMenuTitle)].Value;
 
@@ -57,10 +68,11 @@ public partial class AppMenu
 
 
     /// <summary>
-    /// MainLayout cascades CurrentUser, so each of its renders would re-render this menu as well.
+    /// MainLayout cascades CurrentUser and CurrentTenant, so each of its renders would re-render this menu as well.
+    /// ManagementLinks is compared by reference, as MainLayout assigns a fully built array and never changes it.
     /// </summary>
     protected override object? GetParametersRenderKey()
-        => (CurrentDir, CurrentTheme, IsOnline, AuthenticationStateTask,
+        => (CurrentDir, CurrentTheme, IsOnline, AuthenticationStateTask, ManagementLinks, CurrentTenant?.Title, CurrentTenant?.Name,
             CurrentUser?.Id, CurrentUser?.DisplayName, CurrentUser?.Email, CurrentUser?.PhoneNumber, CurrentUser?.HasProfileImage, CurrentUser?.Version);
 
     protected override async Task OnInitAsync()
@@ -217,8 +229,8 @@ public partial class AppMenu
         // Switching calls the refresh token api that stores the new tenant id in the token's claims (See IdentityController.Refresh).
         if (await AuthManager.SwitchTenant(newTenantId, CurrentCancellationToken))
         {
-            // Rebuilds everything the previous tenant's data reached: the current page, the tenant shown in the
-            // nav panel, this menu itself.
+            // Rebuilds everything the previous tenant's data reached: the current page, the tenant shown on
+            // this menu's button, this menu itself.
             PubSubService.Publish(ClientAppMessages.SOFT_RESTART);
         }
     }
@@ -262,6 +274,12 @@ public partial class AppMenu
     {
         showCultures = false;
         showTenants = false;
+        showManagement = false;
+    }
+
+    private async Task UpdateApp()
+    {
+        await appUpdateService.ForceUpdate();
     }
 
     private void AuthManager_AuthenticationStateChanged(Task<AuthenticationState> task)

@@ -1,14 +1,15 @@
 namespace Bit.Fabric.Workbench.Components.Chrome;
 
 /// <summary>
-/// The app's account menu in a view: accounts, language, tenant, time zone, notifications and theme, run on
-/// sample data and the view's scenario instead of the app's services.
+/// The app's account menu in a view: accounts, language, tenant, management, time zone, notifications, theme and the app's
+/// version, run on sample data and the view's scenario instead of the app's services.
 /// </summary>
 public partial class ChromeAppMenu
 {
     private bool isDark;
     private bool showCultures;
     private bool showTenants;
+    private bool showManagement;
     private bool isSignOutConfirmOpen;
     private BitChoiceGroupItem<string>[] cultures = [];
     private BitChoiceGroupItem<string>[] tenants = [];
@@ -98,6 +99,7 @@ public partial class ChromeAppMenu
     {
         showCultures = false;
         showTenants = false;
+        showManagement = false;
     }
 
     /// <summary>Toggles the view's theme in place and records it in the scenario, so the shell and screenshots follow.</summary>

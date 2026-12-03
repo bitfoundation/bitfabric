@@ -28,11 +28,31 @@
     }
 
 
+    .menu-names {
+        display: flex;
+        line-height: 1.2;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    // Only the picture on a phone, and next to the top bar's sections until the screen has room for the name too
     .menu-chevron,
-    .menu-displayname {
+    .menu-names {
         @include lt-sm {
             display: none;
         }
+
+        @include md {
+            display: none;
+        }
+    }
+
+    .current-tenant {
+        display: block;
+        max-width: 10rem;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
     }
 
     .time-zone-row {

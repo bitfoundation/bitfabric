@@ -33,7 +33,7 @@ public partial class OAuthConsentPageUITests : AppPageTest
         // The sign-in page, in the identity layout, carrying the request as its return url.
         await Expect(Page).ToHaveTitleAsync(AppStrings.SignInPageTitle);
         Assert.Contains("return-url=", Page.Url);
-        await Expect(AppShellPage.NavPanel(Page)).ToHaveCountAsync(0);
+        await Expect(AppShellPage.TopBar(Page)).ToHaveCountAsync(0);
 
         await SignInPanelUtils.FillCredentials(Page, email, TestUsers.Password);
         await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Continue, Exact = true }).ClickAsync();
@@ -41,7 +41,7 @@ public partial class OAuthConsentPageUITests : AppPageTest
         // Back on the same request, now in the app's own layout, with the account menu that switches team and account.
         await Expect(AuthorizeButton()).ToBeVisibleAsync();
         Assert.Contains(PageUrls.OAuthConsent, Page.Url);
-        await Expect(AppShellPage.NavPanel(Page)).ToBeVisibleAsync();
+        await Expect(AppShellPage.TopBar(Page)).ToBeVisibleAsync();
         await Expect(AppShellPage.AccountMenuButton(Page, email)).ToBeVisibleAsync();
         await Expect(ConsentFacts()).ToContainTextAsync(email);
     }

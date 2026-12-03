@@ -1368,6 +1368,9 @@
     <data name="NavShowcases" xml:space="preserve">
         <value>Showcases</value>
     </data>
+    <data name="NavShowcasesGives" xml:space="preserve">
+        <value>The Workbench's own pages</value>
+    </data>
     <data name="ShiftsAddTitle" xml:space="preserve">
         <value>New shift</value>
     </data>

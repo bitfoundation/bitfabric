@@ -1,0 +1,124 @@
+@import '../../../Styles/abstracts/_media-queries.scss';
+@import '../../../Styles/abstracts/_bit-css-variables.scss';
+
+// The sections read as text on the page, and a soft shade marks the one pointed at, open or shown
+.top-bar {
+    top: 0;
+    gap: 0.25rem;
+    width: 100%;
+    display: flex;
+    position: sticky;
+    align-items: center;
+    z-index: $bit-zindex-base;
+    padding: 0.5rem;
+    background-color: $bit-color-background-primary;
+    transition: box-shadow $bit-motion-duration $bit-motion-easing;
+    --bit-Button-text-color: #{$bit-color-foreground-primary};
+    --bit-Button-text-hover-color: #{$bit-color-foreground-primary};
+    --bit-Button-text-active-color: #{$bit-color-foreground-primary};
+    --bit-Button-text-hover-background: #{$bit-color-background-secondary};
+    --bit-Button-text-active-background: #{$bit-color-background-tertiary};
+    --bit-DropMenu-text-hover-background: #{$bit-color-background-secondary};
+    --bit-DropMenu-text-active-background: #{$bit-color-background-tertiary};
+
+    @include gt-sm {
+        gap: 0.5rem;
+        padding: 0.625rem 1.5rem;
+    }
+
+    @include md {
+        padding: 0.625rem 1rem;
+    }
+}
+
+// It stays at the top as the page scrolls, and lifts once the page leaves its top (BitAppShell's TrackScrollState)
+[data-bit-ash-scrolled] .top-bar {
+    box-shadow: $bit-box-shadow-appbar-top;
+}
+
+// The mark's foot stands on the word's baseline, so "bit" and "Fabric" read as one line
+::deep .logo {
+    gap: 0.375rem;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: baseline;
+    text-decoration: none;
+    color: $bit-color-foreground-primary;
+}
+
+::deep .logo-image {
+    filter: var(--app-logo-filter);
+
+    @media (forced-colors: active) {
+        filter: none;
+    }
+}
+
+.logo-word {
+    font-weight: $bit-typography-fw-bold;
+    font-size: 1.125rem;
+    letter-spacing: -0.01em;
+}
+
+.sections {
+    gap: 0.125rem;
+    display: flex;
+    align-items: center;
+
+    @include lt-md {
+        display: none;
+    }
+
+    // Below 1280px the sections share the bar with the ways in, so their buttons sit closer
+    @include md {
+        --bit-Button-padding: 0.3125rem 0.5rem;
+        --bit-DropMenu-padding: 0.3125rem 0.5rem;
+    }
+}
+
+::deep .section {
+    white-space: nowrap;
+}
+
+::deep .section.current {
+    --bit-Button-text-background: #{$bit-color-background-secondary};
+    --bit-DropMenu-text-background: #{$bit-color-background-secondary};
+}
+
+.end {
+    gap: 0.25rem;
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+}
+
+::deep .wide-only {
+    @include lt-md {
+        display: none;
+    }
+}
+
+::deep .get-started {
+    @include lt-md {
+        --bit-Button-min-height: 2rem;
+        --bit-Button-padding: 0.25rem 0.75rem;
+        --bit-Button-font-size: #{$bit-typography-body2-font-size};
+    }
+}
+
+::deep .menu-button {
+    @include gt-sm {
+        display: none;
+    }
+}
+
+.tiles {
+    gap: 0.125rem 0.5rem;
+    display: grid;
+    padding: 0.5rem;
+    grid-template-columns: minmax(0, 1fr);
+
+    &.wide {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

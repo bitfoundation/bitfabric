@@ -1368,6 +1368,9 @@
     <data name="NavShowcases" xml:space="preserve">
         <value>نمونه‌ها</value>
     </data>
+    <data name="NavShowcasesGives" xml:space="preserve">
+        <value>صفحه‌های خود Workbench</value>
+    </data>
     <data name="ShiftsAddTitle" xml:space="preserve">
         <value>شیفت جدید</value>
     </data>

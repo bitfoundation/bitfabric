@@ -179,11 +179,11 @@ public partial class HomePageSeoTests
 
     /// <summary>
     /// Dutch law (BW 3:15d) asks a business's site to show who it is where it is easy to find: the legal page, which every page's
-    /// navigation links to (bitfabric-internal/specs/home-page.md, 2026-11-19). The nav panel itself no longer carries the
-    /// company's numbers on every page (bitfabric-internal/specs/product.md, Decisions, 2026-11-20).
+    /// top bar links to (bitfabric-internal/specs/home-page.md, 2026-11-19). The other pages don't carry the company's
+    /// numbers (bitfabric-internal/specs/product.md, Decisions, 2026-11-20).
     /// </summary>
     [TestMethod]
-    public async Task TheLegalAboutAndTrustPages_Should_ShowTheCompany_WhileTheNavPanelDoesNot()
+    public async Task TheLegalAboutAndTrustPages_Should_ShowTheCompany_WhileOtherPagesDoNot()
     {
         await using var server = await StartPrerenderingServer();
         CultureInfo.CurrentUICulture = CultureInfo.CurrentCulture = new("en-US");
@@ -205,8 +205,8 @@ public partial class HomePageSeoTests
             {
                 var html = WithoutScripts(await GetPage(server, Googlebot, path));
 
-                Assert.IsFalse(Contains(html, FabricSite.KvkNumber), $"{path} keeps the KvK number off its nav panel.");
-                Assert.IsFalse(Contains(html, FabricSite.VatNumber), $"{path} keeps the VAT number off its nav panel.");
+                Assert.IsFalse(Contains(html, FabricSite.KvkNumber), $"{path} keeps the KvK number off.");
+                Assert.IsFalse(Contains(html, FabricSite.VatNumber), $"{path} keeps the VAT number off.");
             }
         }
     }

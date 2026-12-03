@@ -1,16 +1,27 @@
 namespace Bit.Fabric.Client.Core.Components.Layout.Header;
 
+/// <summary>
+/// The top of every page but the identity pages: the top bar (AppTopBar) with the account menu, then the page's title, with
+/// a way back where the page asks for one.
+/// </summary>
 public partial class Header : AppComponentBase
 {
     [CascadingParameter] public BitDir? CurrentDir { get; set; }
 
+    [Parameter] public AppMenuSection[] Sections { get; set; } = [];
+
+    /// <summary>The management pages the signed in user may open, which the account menu lists.</summary>
+    [Parameter] public AppMenuLink[] ManagementLinks { get; set; } = [];
+
 
     [AutoInject] private History history = default!;
+    [AutoInject] private SignInModalService signInModalService = default!;
 
 
     private string? pageTitle;
     private string? pageSubtitle;
     private bool showGoBackButton;
+    private bool isSignedIn;
     private Action unsubscribePageTitleChanged = default!;
 
 
@@ -26,10 +37,18 @@ public partial class Header : AppComponentBase
         });
     }
 
-
-    private void OpenNavPanel()
+    protected override async Task OnParamsSetAsync()
     {
-        PubSubService.Publish(ClientAppMessages.OPEN_NAV_PANEL);
+        await base.OnParamsSetAsync();
+
+        isSignedIn = (await AuthenticationStateTask).User.IsAuthenticated();
+    }
+
+
+    /// <summary>One sign in, in a popup that keeps the visitor on the page; /sign-in stays for links and redirects.</summary>
+    private async Task SignIn()
+    {
+        await signInModalService.SignIn();
     }
 
     private async Task GoBack()

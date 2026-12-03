@@ -60,7 +60,7 @@ public partial class MainLayout : IAsyncDisposable
     /// </summary>
     protected override bool ShouldRender()
     {
-        object state = (Body, currentTenant, currentDir, currentUser, currentUserVersion, currentTheme, currentRouteData, IsOnline, isIdentityPage, navPanelItems);
+        object state = (Body, currentTenant, currentDir, currentUser, currentUserVersion, currentTheme, currentRouteData, IsOnline, isIdentityPage, menuSections, managementLinks);
 
         if (Equals(state, renderedState))
             return false;
@@ -257,7 +257,7 @@ public partial class MainLayout : IAsyncDisposable
     {
         var authUser = (await task).User;
 
-        await SetNavPanelItems(authUser);
+        await SetMenuItems(authUser);
 
         using var currentCts = getCurrentUserCts;
         getCurrentUserCts = new();
@@ -364,7 +364,6 @@ public partial class MainLayout : IAsyncDisposable
         if (type.Namespace?.Contains("Client.Core.Components.Pages.Identity") is true)
         {
             isIdentityPage = true;
-            pubSubService.Publish(ClientAppMessages.CLOSE_NAV_PANEL);
             return;
         }
 
