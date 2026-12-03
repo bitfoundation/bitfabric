@@ -72,13 +72,16 @@ public partial class FeatureAuditPage
         (BitIconName.Puzzle, Localizer["Architecture"], Localizer["One codebase for every platform, one component library"])
     ];
 
-    /// <summary>What happens to the visitor's code: their own AI reads it, on their AI provider's terms, and the skill sends nothing.</summary>
+    /// <summary>
+    /// What happens to the visitor's code: their own AI reads it, on their AI provider's terms, and nothing about the review
+    /// reaches bit Fabric, unless the visitor says yes to the fit check it offers at the end.
+    /// </summary>
     private AppHomeTile[] Privacy =>
     [
         new(BitIconName.Robot, Localizer["Your own AI reads it"], Localizer["The agent you already use reads your code, on your AI provider's terms, as on any other task. The skill brings in no one else."]),
-        new(BitIconName.BlockedSite, Localizer["Nothing is sent"], Localizer["The skill is a checklist and a page template: no telemetry, no upload, no API call of its own."]),
+        new(BitIconName.BlockedSite, Localizer["Nothing reaches us"], Localizer["No telemetry and no logs on our side: nothing about the review is sent to us. Only the fit check it offers at the end asks us, if you say yes, and it never sends your code."]),
         new(BitIconName.View, Localizer["It only reads"], Localizer["It doesn't install, build, run or deploy anything, and changes none of your files."]),
-        new(BitIconName.FileHTML, Localizer["A file on your computer"], Localizer["The report is one HTML file that loads nothing from the internet."])
+        new(BitIconName.FileHTML, Localizer["A file on your computer"], Localizer["The report is one HTML file your agent saves on your computer and opens in your browser."])
     ];
 
     private (string Question, string Answer)[] Questions =>
@@ -92,11 +95,13 @@ public partial class FeatureAuditPage
         (Localizer["Does it change my code?"],
             Localizer["No. It only reads your files. The one file it writes is its report, which it keeps out of what git picks up."]),
         (Localizer["Why do some features say to check them yourself?"],
-            Localizer["Some things don't live in code: whether backups run at your hosting provider, a penetration test, a status page, your email's DNS records. The report lists them apart, says where to look, and leaves them out of the score."]),
+            Localizer["Some things don't live in code: whether backups run at your hosting provider, a penetration test, a status page, your email's DNS records. Your own AI agent can plan and check these too, but it needs more than your source code for them, so they're outside this skill. The report lists them apart, says where each is decided, and leaves them out of the score."]),
         (Localizer["How is the score worked out?"],
             Localizer["Every feature has a weight, from 1 for nice to have to 5 for users or the business being hurt without it. Each group's score counts what your project has by that weight, the way Lighthouse scores a page."]),
         (Localizer["Who makes it?"],
-            Localizer["The team behind bit Fabric. It lives in bit Fabric's public repository on GitHub, where you can read every line of it before you run it."])
+            Localizer["The team behind bit Fabric. It lives in bit Fabric's public repository on GitHub, where you can read every line of it before you run it."]),
+        (Localizer["What does it offer at the end?"],
+            Localizer["To check, as a skeptical reviewer, whether bit Fabric fits your project, and its verdict can be no. Only if you say yes, your AI asks bit Fabric's public MCP server, with a short description of your business and your app, never your code or anything that names you, and reads bit Fabric's license and code on GitHub before it judges. bit Fabric keeps the concerns it was asked about, anonymized, and nothing of its answer."])
     ];
 
     /// <summary>The page as JSON-LD: the page, the skill's source code on GitHub, and the way back to the home page.</summary>

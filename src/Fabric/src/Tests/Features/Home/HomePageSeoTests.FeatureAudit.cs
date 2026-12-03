@@ -7,7 +7,7 @@ namespace Bit.Fabric.Tests.Features.Home;
 /// <summary>
 /// /feature-audit as a crawler reads it, and the skill it introduces, read from skills/feature-audit in this repository: the page
 /// introduces the skill rather than bit Fabric, installs exactly the files the skill has, from where they are, names the
-/// groups its checklist has, and serves the QR code of its own address.
+/// groups its checklist has, and serves the QR code of its own address; the skill's fit check asks bit Fabric's public MCP server.
 /// </summary>
 public partial class HomePageSeoTests
 {
@@ -36,11 +36,11 @@ public partial class HomePageSeoTests
         }
         Assert.Contains(AppFeatureAuditGuide.RunLine, text);
         Assert.Contains($"href=\"{AppFeatureAuditGuide.RepositoryUrl}\"", html, "The page leads to the skill on GitHub.");
-        Assert.AreEqual("feature-audit", Match(File.ReadAllText(Path.Combine(skill, "SKILL.md")), "(?m)^name: ([a-z-]+)$"), $"\"{AppFeatureAuditGuide.RunLine}\" runs the skill by its name.");
+        Assert.AreEqual("feature-audit", Match(File.ReadAllText(Path.Combine(skill, "SKILL.md")), @"(?m)^name: ([a-z-]+)\r?$"), $"\"{AppFeatureAuditGuide.RunLine}\" runs the skill by its name.");
 
         // Every group of its checklist, and as many features as the page says
         var features = File.ReadAllText(Path.Combine(skill, "FEATURES.md"));
-        var groups = Regex.Matches(features, @"(?m)^## (?<name>.+?) \(`[a-z-]+`\)$").Select(group => group.Groups["name"].Value).ToArray();
+        var groups = Regex.Matches(features, @"(?m)^## (?<name>.+?) \(`[a-z-]+`\)\r?$").Select(group => group.Groups["name"].Value).ToArray();
         Assert.Contains($"Nearly 500 features, in {groups.Length} groups", text);
         foreach (var group in groups)
         {
@@ -91,6 +91,19 @@ public partial class HomePageSeoTests
         }
         Assert.Contains("content=\"default-src 'none';", template, "Its security policy forbids loading anything.");
         Assert.DoesNotMatchRegex(new Regex("(src|href)=\"https?://(?!bitfabric\\.co)"), template, "It loads nothing from the internet.");
+    }
+
+    /// <summary>The fit check the skill offers at its end asks bit Fabric's public MCP server, at its Production address, by its two tools' names.</summary>
+    [TestMethod]
+    public void TheFeatureAuditSkill_Should_AskThePublicMcpServerForTheFitCheck()
+    {
+        var instructions = File.ReadAllText(Path.Combine(FeatureAuditSkill(), "SKILL.md"));
+
+        Assert.Contains(PublicMcp.Address(new Uri("https://api.bitfabric.co")), instructions, "The fit check connects to the public MCP server's Production address.");
+        foreach (var tool in new[] { PublicMcp.EvaluateToolName, PublicMcp.AskToolName })
+        {
+            Assert.Contains($"`{tool}`", instructions, $"The fit check calls {tool} by its name.");
+        }
     }
 
     /// <summary>The skill's folder, found from the tests' own folder up to the repository's root.</summary>
