@@ -105,9 +105,10 @@ public static partial class MonitoringReads
         {
             var seed = from.UtcDateTime.Year * 12 + from.UtcDateTime.Month;
             var n = MonitoringNoise.Of($"{project.Key}:sla:{partKey}", seed);
-            down = Math.Round(n * n * 38);
-            partial = partKey is null ? Math.Round(MonitoringNoise.Of($"{project.Key}:sla-partial", seed) * 95) : 0;
-            degraded = Math.Round(MonitoringNoise.Of($"{project.Key}:sla-degraded:{partKey}", seed) * 140);
+            var trouble = project.OlderMonthsTrouble;
+            down = Math.Round(n * n * 38 * trouble);
+            partial = partKey is null ? Math.Round(MonitoringNoise.Of($"{project.Key}:sla-partial", seed) * 95 * trouble) : 0;
+            degraded = Math.Round(MonitoringNoise.Of($"{project.Key}:sla-degraded:{partKey}", seed) * 140 * trouble);
         }
         else
         {

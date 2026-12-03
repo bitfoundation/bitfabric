@@ -2,8 +2,10 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Components.Authorization;
 using Bit.Fabric.Client.Core.Components.Pages.Monitoring;
 using Bit.Fabric.Client.Core.Infrastructure.Services;
+using Bit.Fabric.Client.Samples.Monitoring;
 using Bit.Fabric.Shared.Features.Licensing.Dtos;
 using Bit.Fabric.Shared.Features.Monitoring;
+using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 using Bit.Fabric.Shared.Features.Projects;
 using Bit.Fabric.Shared.Features.Projects.Dtos;
 using Bunit;
@@ -35,7 +37,7 @@ public class VisitorSampleTests
 
         cut.WaitForAssertion(() => Assert.HasCount(1, cut.FindAll(".project-card")), TimeSpan.FromSeconds(30));
         var card = cut.Find(".project-card");
-        Assert.Contains("Your app", card.TextContent);
+        Assert.Contains("Your project", card.TextContent);
         Assert.IsNotNull(card.QuerySelector($"a[href^='{PageUrls.Projects}/{MonitoringSample.ProjectId}/']"), "It opens the sample's own page.");
         Assert.Contains("Test", card.TextContent, "Its Test environment beside its Production.");
 
@@ -60,7 +62,7 @@ public class VisitorSampleTests
         cut.WaitForAssertion(() => Assert.HasCount(1, cut.FindAll(".sample .project-card")), TimeSpan.FromSeconds(30));
         Assert.Contains("Add your first app", cut.Find(".empty").TextContent);
         Assert.Contains(link => link.GetAttribute("href") == PageUrls.AddProject, cut.FindAll(".empty a"), "Adding their own app comes first.");
-        Assert.Contains("Your app", cut.Find(".sample .project-card").TextContent);
+        Assert.Contains("Your project", cut.Find(".sample .project-card").TextContent);
         A.CallTo(() => projects.GetProjects(A<string?>._, A<CancellationToken>._)).MustHaveHappenedOnceExactly();
     }
 
@@ -150,8 +152,29 @@ public class VisitorSampleTests
         Assert.AreEqual(own.Id, Assert.ContainsSingle(await projects.GetProjects(null, TestContext.CancellationToken)).Id, "Someone signed in gets the team's own.");
 
         ctx.Services.GetRequiredService<NavigationManager>().NavigateTo($"/fa-IR{PageUrls.Projects}/{MonitoringSample.ProjectId}?tab=incidents");
-        Assert.AreEqual("Your app", (await projects.GetProject(MonitoringSample.ProjectId, null, TestContext.CancellationToken)).Name, "The sample's page, in any language, is the sample's.");
+        Assert.AreEqual("Your project", (await projects.GetProject(MonitoringSample.ProjectId, null, TestContext.CancellationToken)).Name, "The sample's page, in any language, is the sample's.");
         A.CallTo(() => api.GetProject(A<Guid>._, A<string?>._, A<CancellationToken>._)).MustNotHaveHappened();
+    }
+
+    /// <summary>
+    /// The sample tells one story at any hour it is opened, since it is built back from that hour: over the card's 30 days one
+    /// outage, one announced maintenance and two parts failing for a while, and every month of the SLA's year keeping the promise.
+    /// </summary>
+    [TestMethod]
+    public void TheSample_Should_ShowOneOutageOneMaintenanceAndTwoPartialFailures_AndKeepItsPromiseEveryMonth()
+    {
+        foreach (var now in Enumerable.Range(0, 365 * 3).Select(step => new DateTimeOffset(2026, 1, 1, 1, 0, 0, TimeSpan.Zero).AddHours(step * 8)))
+        {
+            var project = MonitoringSamples.CreateForVisitors(now)[0];
+            var days = MonitoringReads.Project(project, TimeZoneInfo.Utc, now).Last30Days;
+
+            Assert.ContainsSingle(day => day.Tone is ProjectDayTone.Down, days, $"Outages on {now:g}");
+            Assert.ContainsSingle(day => day.Tone is ProjectDayTone.Maintenance, days, $"Maintenance on {now:g}");
+            Assert.AreEqual(2, days.Count(day => day.Tone is ProjectDayTone.Degraded), $"Partial failures on {now:g}");
+
+            var sla = MonitoringReads.SlaReport(project, null, null, now);
+            Assert.IsTrue(sla.Months.All(month => month.Availability is null or >= ProjectSlaSettingsDto.DefaultTargetPercent), $"A month below the promise on {now:g}");
+        }
     }
 
     private static IRenderedComponent<TPage> Render<TPage>(BunitContext ctx, ClaimsPrincipal user, Action<ComponentParameterCollectionBuilder<TPage>>? parameters = null)

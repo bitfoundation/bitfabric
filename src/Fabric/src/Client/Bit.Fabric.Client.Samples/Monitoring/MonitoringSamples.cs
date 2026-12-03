@@ -18,11 +18,11 @@ public static partial class MonitoringSamples
     /// <summary>The projects of the "some" view, in the order the server lists them: failing ones first.</summary>
     public static readonly string[] SomeKeys = ["brightcart", "fieldnote", "ledgerline", "crewboard", "parcelpoint", "yourapp", "inkpad", "stockroom"];
 
-    /// <summary>What a visitor sees: their own app, healthy, with its Test (bitfabric-internal/specs/monitoring.md, The projects page).</summary>
+    /// <summary>What a visitor sees: their own project, healthy, with its Test (bitfabric-internal/specs/monitoring.md, The projects page).</summary>
     public static readonly string[] VisitorKeys = ["yourapp", "yourapp-test"];
 
     /// <summary>
-    /// The id of the visitor's sample project, "Your app". A constant, so the app tells the sample's page by its address
+    /// The id of the visitor's sample project, "Your project". A constant, so the app tells the sample's page by its address
     /// without loading the samples; no real project has it, as theirs are random.
     /// </summary>
     public const string VisitorProjectId = "741d1d2c-f33e-45b8-b93f-5145033d19d3";
@@ -56,15 +56,15 @@ public static partial class MonitoringSamples
         Ledgerline(now),
         Crewboard(now),
         Parcelpoint(now),
-        YourApp(now),
-        YourAppTest(now),
+        YourProject(now),
+        YourProjectTest(now),
         Inkpad(now),
         Stockroom(now),
         .. Agency(now)
     ];
 
     /// <summary>The visitor's projects alone, without building the others.</summary>
-    public static List<SampleProject> CreateForVisitors(DateTimeOffset now) => [YourApp(now), YourAppTest(now)];
+    public static List<SampleProject> CreateForVisitors(DateTimeOffset now) => [YourProject(now), YourProjectTest(now)];
 
     // ---------------------------------------------------------------- Building blocks
 

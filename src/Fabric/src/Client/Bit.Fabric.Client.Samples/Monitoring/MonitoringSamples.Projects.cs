@@ -251,10 +251,13 @@ public static partial class MonitoringSamples
         return Finish(project, now);
     }
 
-    /// <summary>Your own app, healthy: the one that shows everything a project page has.</summary>
-    private static SampleProject YourApp(DateTimeOffset now)
+    /// <summary>
+    /// Your own project, healthy, the one that shows everything a project page has: over its last 90 days one short outage, one
+    /// announced maintenance, and a few parts failing for a while or slow, the visitor's first look at what they get.
+    /// </summary>
+    private static SampleProject YourProject(DateTimeOffset now)
     {
-        var project = NewProject(now, "yourapp", "Your app", "yourapp.example.com", "Europe/Berlin", 400, hasIcon: true, baseMs: 160, id: Guid.Parse(VisitorProjectId));
+        var project = NewProject(now, "yourapp", "Your project", "yourapp.example.com", "Europe/Berlin", 400, hasIcon: true, baseMs: 160, id: Guid.Parse(VisitorProjectId));
         project.VisitorBaseMs = 38;
         project.Locations = ["enam", "weur", "oc"];
         AddParts(project, now, [.. usualParts, "reCaptcha", "websites", "aiRealtime"]);
@@ -283,22 +286,24 @@ public static partial class MonitoringSamples
         Restart(project, DaysAgo(now, 1, 4, 2), 3);
         project.ApplicationVersion = project.Starts[^1].ApplicationVersion;
 
-        Period(project, "smtp", HealthCheckStatus.Unhealthy, DaysAgo(now, 3, 10, 1), DaysAgo(now, 3, 10, 41), "The SMTP server didn't answer within 10 seconds.");
-        AutoIncident(project, "email", ProjectHealth.Degraded, DaysAgo(now, 3, 10, 2), DaysAgo(now, 3, 10, 41), ["smtp"], afterDeployAt: DaysAgo(now, 3, 9, 58), acknowledgedBy: Member("Maya"), acknowledgedAfter: TimeSpan.FromMinutes(3));
+        // Short enough that the month it falls in, counted so far from its first days, still keeps the promise.
+        Period(project, "smtp", HealthCheckStatus.Unhealthy, DaysAgo(now, 3, 10, 1), DaysAgo(now, 3, 10, 14), "The SMTP server didn't answer within 10 seconds.");
+        AutoIncident(project, "email", ProjectHealth.Degraded, DaysAgo(now, 3, 10, 2), DaysAgo(now, 3, 10, 14), ["smtp"], afterDeployAt: DaysAgo(now, 3, 9, 58), acknowledgedBy: Member("Maya"), acknowledgedAfter: TimeSpan.FromMinutes(3));
 
-        var upgrade = Window(project, "Database upgrade", DaysAgo(now, 9, 2, 0), TimeSpan.FromMinutes(45));
-        Period(project, "AppDbContext", HealthCheckStatus.Unhealthy, upgrade.StartsAt.AddMinutes(5), upgrade.StartsAt.AddMinutes(31));
-        AutoIncident(project, "upgrade", ProjectHealth.Down, upgrade.StartsAt.AddMinutes(6), upgrade.StartsAt.AddMinutes(31), ["AppDbContext"], duringMaintenance: true);
-        Window(project, "Weekly server updates", Next(now, DayOfWeek.Sunday, 2, 0).AddDays(-7 * 3), TimeSpan.FromMinutes(30), weekly: true);
+        Window(project, "Database upgrade", DaysAgo(now, 9, 2, 0), TimeSpan.FromMinutes(45));
+        Window(project, "Weekly server updates", Next(now, DayOfWeek.Sunday, 2, 0), TimeSpan.FromMinutes(30), weekly: true);
+
+        Period(project, "sms", HealthCheckStatus.Unhealthy, DaysAgo(now, 24, 19, 4), DaysAgo(now, 24, 19, 23), "The SMS provider answered 503 Service Unavailable.");
+        AutoIncident(project, "sms", ProjectHealth.Degraded, DaysAgo(now, 24, 19, 5), DaysAgo(now, 24, 19, 23), ["sms"], acknowledgedBy: Member("Daniel"), acknowledgedAfter: TimeSpan.FromMinutes(4));
 
         // The last day has a slow stretch and a restart too, so Performance's first view shows them.
         Restart(project, now.AddHours(-6).AddMinutes(-17), 3);
         Period(project, "userProfileImages", HealthCheckStatus.Degraded, now.AddHours(-5).AddMinutes(-40), now.AddHours(-5).AddMinutes(-28), "The storage took 4.8 seconds to answer.");
 
         AutoIncident(project, "down", ProjectHealth.Down, DaysAgo(now, 17, 3, 20), DaysAgo(now, 17, 3, 26), [], acknowledgedBy: Member("Sara"), acknowledgedAfter: TimeSpan.FromMinutes(2));
-        Period(project, "aiChat", HealthCheckStatus.Degraded, DaysAgo(now, 33, 13, 0), DaysAgo(now, 33, 14, 20), "The chat model took 14 seconds to answer.");
-        AutoIncident(project, "ai", ProjectHealth.Degraded, DaysAgo(now, 33, 13, 1), DaysAgo(now, 33, 14, 20), ["aiChat"], afterDeployAt: DaysAgo(now, 33, 11, 0), acknowledgedBy: Member("Daniel"), acknowledgedAfter: TimeSpan.FromMinutes(9));
-        AddBlips(project, now, 8, "userProfileImages", "cloudflare", "aiEmbedding", "websites");
+        Period(project, "aiChat", HealthCheckStatus.Degraded, DaysAgo(now, 33, 13, 0), DaysAgo(now, 33, 13, 27), "The chat model took 14 seconds to answer.");
+        AutoIncident(project, "ai", ProjectHealth.Degraded, DaysAgo(now, 33, 13, 1), DaysAgo(now, 33, 13, 27), ["aiChat"], afterDeployAt: DaysAgo(now, 33, 11, 0), acknowledgedBy: Member("Daniel"), acknowledgedAfter: TimeSpan.FromMinutes(9));
+        AddBlips(project, now, 4, "userProfileImages", "cloudflare", "aiEmbedding", "websites");
 
         project.Incidents.Add(new()
         {
@@ -334,6 +339,7 @@ public static partial class MonitoringSamples
         ], languages: ["en-US", "fa-IR"]);
 
         project.Sla = new() { MonitoringId = project.Id, Credits = [new() { BelowPercent = 99.9, CreditPercent = 10 }, new() { BelowPercent = 99, CreditPercent = 25 }, new() { BelowPercent = 95, CreditPercent = 50 }] };
+        project.OlderMonthsTrouble = 0.2;
         project.ScanSettings = new() { MonitoringId = project.Id, ScanAfterDeployments = true };
 
         AddScans(project, now, new("A", 96, 92, 88, 96, 64), history: true);
@@ -341,10 +347,10 @@ public static partial class MonitoringSamples
         return Finish(project, now);
     }
 
-    /// <summary>Your app's Test, healthy, which gets each version a few hours before Production.</summary>
-    private static SampleProject YourAppTest(DateTimeOffset now)
+    /// <summary>Your project's Test, healthy, which gets each version a few hours before Production.</summary>
+    private static SampleProject YourProjectTest(DateTimeOffset now)
     {
-        var test = NewProject(now, "yourapp-test", "Your app", "test.yourapp.example.com", "Europe/Berlin", 120, baseMs: 190);
+        var test = NewProject(now, "yourapp-test", "Your project", "test.yourapp.example.com", "Europe/Berlin", 120, baseMs: 190);
         test.ProjectId = Guid.Parse(VisitorProjectId);
         test.Environment = "Test";
         AddParts(test, now, usualParts);

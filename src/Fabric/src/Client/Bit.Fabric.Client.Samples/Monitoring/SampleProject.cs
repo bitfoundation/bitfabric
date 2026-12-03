@@ -90,6 +90,9 @@ public sealed class SampleProject
 
     public ProjectSlaSettingsDto Sla { get; set; } = new();
 
+    /// <summary>The share of the usual trouble the months before the last 90 days had, whose figures are all that's kept of them.</summary>
+    public double OlderMonthsTrouble { get; set; } = 1;
+
     public required StatusPageSettingsDto StatusPage { get; set; }
 
     public ProjectScanSettingsDto ScanSettings { get; set; } = new();

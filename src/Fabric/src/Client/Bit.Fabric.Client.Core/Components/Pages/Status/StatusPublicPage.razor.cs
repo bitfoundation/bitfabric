@@ -1,3 +1,4 @@
+using Bit.Fabric.Client.Core.Components.Pages.Monitoring;
 using Bit.Fabric.Shared.Features.Attachments;
 using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
@@ -141,7 +142,7 @@ public partial class StatusPublicPage
 
     private static string DateText(DateOnly date) => date.ToString("d", CultureInfo.CurrentUICulture);
 
-    private static string Percent(double? value) => value is { } percent ? $"{percent.ToString(percent >= 99.995 ? "0" : "0.00", CultureInfo.CurrentUICulture)}%" : "—";
+    private static string Percent(double? value) => value is { } percent ? ProjectCard.FormatPercent(percent) : "—";
 
     /// <summary>The app's own icon, from bit Fabric's server (See ProjectIcons); the monogram stands in for none and for one that fails to load.</summary>
     private string? IconUrl => status?.IconId is { } id ? new Uri(AbsoluteServerAddress, $"api/v1/Attachment/GetAttachment/{id}/{AttachmentKind.ProjectIcon}").ToString() : null;
