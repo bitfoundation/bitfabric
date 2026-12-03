@@ -191,14 +191,16 @@ public class VisitorSampleTests
 
     /// <summary>
     /// The sample tells one story at any hour it is opened, since it is built back from that hour: over the card's 30 days one
-    /// outage, one announced maintenance and two parts failing for a while, and every month of the SLA's year keeping the promise.
+    /// outage, one announced maintenance and two parts failing for a while, and every month of the SLA's year keeping the promise;
+    /// and its Test's database failing right now while the app answers.
     /// </summary>
     [TestMethod]
-    public void TheSample_Should_ShowOneOutageOneMaintenanceAndTwoPartialFailures_AndKeepItsPromiseEveryMonth()
+    public void TheSample_Should_ShowOneOutageOneMaintenanceAndTwoPartialFailures_KeepItsPromiseEveryMonth_AndItsTestsDatabaseFailing()
     {
         foreach (var now in Enumerable.Range(0, 365 * 3).Select(step => new DateTimeOffset(2026, 1, 1, 1, 0, 0, TimeSpan.Zero).AddHours(step * 8)))
         {
-            var project = MonitoringSamples.CreateForVisitors(now)[0];
+            var visitors = MonitoringSamples.CreateForVisitors(now);
+            var project = visitors[0];
             var days = MonitoringReads.Project(project, TimeZoneInfo.Utc, now).Last30Days;
 
             Assert.ContainsSingle(day => day.Tone is ProjectDayTone.Down, days, $"Outages on {now:g}");
@@ -207,6 +209,11 @@ public class VisitorSampleTests
 
             var sla = MonitoringReads.SlaReport(project, null, null, now);
             Assert.IsTrue(sla.Months.All(month => month.Availability is null or >= ProjectSlaSettingsDto.DefaultTargetPercent), $"A month below the promise on {now:g}");
+
+            var test = MonitoringReads.Project(visitors[1], TimeZoneInfo.Utc, now);
+            Assert.AreEqual(ProjectHealth.Degraded, test.Health, $"Test on {now:g}");
+            Assert.AreEqual("Database", Assert.ContainsSingle(test.FailingChecks), $"Test on {now:g}");
+            Assert.IsNotNull(test.OngoingIncident, $"Test on {now:g}");
         }
     }
 

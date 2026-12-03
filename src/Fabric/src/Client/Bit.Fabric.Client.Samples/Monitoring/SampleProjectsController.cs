@@ -25,7 +25,9 @@ public sealed class SampleProjectsController(IMonitoringSampleScenario scenario,
             Id = group.Key,
             Name = group.First().ProjectName,
             BitProjectId = index % 5 is 4 ? null : group.Key,
-            Monitorings = [.. group],
+            // Production first, as the server orders them, so the card is drawn from it however the others are doing.
+            Monitorings = [.. group.OrderBy(environment => string.Equals(environment.Environment, "Production", StringComparison.OrdinalIgnoreCase) ? 0 : 1)
+                                   .ThenBy(environment => environment.Environment, StringComparer.CurrentCultureIgnoreCase)],
             License = LicenseOf(index, World.Now),
             CreatedOn = group.Min(environment => environment.CreatedOn)
         })];

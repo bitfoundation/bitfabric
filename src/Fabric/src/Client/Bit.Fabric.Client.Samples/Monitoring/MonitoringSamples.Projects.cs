@@ -347,7 +347,10 @@ public static partial class MonitoringSamples
         return Finish(project, now);
     }
 
-    /// <summary>Your project's Test, healthy, which gets each version a few hours before Production.</summary>
+    /// <summary>
+    /// Your project's Test, which gets each version a few hours before Production, with its database failing as the visitor
+    /// looks while the app still answers: the card shows what a problem looks like, on Test, beside a healthy Production.
+    /// </summary>
     private static SampleProject YourProjectTest(DateTimeOffset now)
     {
         var test = NewProject(now, "yourapp-test", "Your project", "test.yourapp.example.com", "Europe/Berlin", 120, baseMs: 190);
@@ -359,6 +362,20 @@ public static partial class MonitoringSamples
         Deploy(test, DaysAgo(now, 3, 7, 30), 3);
         test.ApplicationVersion = test.Starts[^1].ApplicationVersion;
         AddBlips(test, now, 3, "userProfileImages", "aiEmbedding");
+        // The card draws Test while it needs someone, so it has its own scans to show.
+        AddScans(test, now, new("A", 96, 89, 88, 96, 64));
+
+        Fail(test, "AppDbContext", HealthCheckStatus.Unhealthy, now.AddMinutes(-14), "53300: sorry, too many clients already", durationMs: 3012);
+        var database = AutoIncident(test, "database", ProjectHealth.Degraded, now.AddMinutes(-13), null, ["AppDbContext"],
+            acknowledgedBy: Member("Daniel"), acknowledgedAfter: TimeSpan.FromMinutes(4), now: now);
+        database.Updates.Insert(0, new()
+        {
+            At = now.AddMinutes(-6),
+            Phase = ProjectIncidentPhase.Identified,
+            Author = "Daniel Ortiz",
+            Text = MonitoringTexts.OfTeam("A load test left hundreds of connections open on Test's database. We're closing them.",
+                                          "یک Load test صدها اتصال را روی دیتابیس Test باز گذاشته است. داریم آنها را می‌بندیم.")
+        });
         AddReadings(test, now);
 
         return Finish(test, now);
