@@ -196,7 +196,7 @@ public static class WorkbenchPageCatalog
         // Blind Spots, the free skill that has a project's own AI check it for the features production apps need, the app's own page
         new(SitePageHost.BlindSpotsKey,
             "Blind Spots",
-            "The app's /blind-spots page, bitfabric.co's: the free skill your own AI agent runs to find what your app is missing, why it matters now, what it checks, that your code stays yours, how to install and run it, and a QR code of the page for an event",
+            "The app's /blind-spots page, bitfabric.co's: the free skill your own AI agent runs to find what your app is missing, why it matters now, what it checks, that your code stays yours, how to install and run it, and a QR code of the page",
             BitIconName.CheckList,
             typeof(BlindSpotsHost),
             nameof(WorkbenchStrings.CategoryBitFabric),

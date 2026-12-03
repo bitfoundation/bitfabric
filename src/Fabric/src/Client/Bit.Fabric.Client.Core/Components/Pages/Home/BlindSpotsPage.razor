@@ -66,7 +66,7 @@
             </ul>
         </div>
 
-        @* For a talk or an event: the page's own address as a QR code, on white in both themes so every phone reads it *@
+        @* The page's own address as a QR code, so a phone opens it from any screen it's shown on; on white in both themes so every phone reads it *@
         <figure class="bs-qr">
             <div class="bs-qr-card">
                 <BitImage Src="@AppBlindSpotsGuide.QrImage" Alt="@Localizer["QR code that opens {0}", AppBlindSpotsGuide.QrAddress]" Class="bs-qr-image" />
@@ -82,7 +82,7 @@
         </figure>
     </section>
 
-    @* The QR code across the whole screen, for a room to scan it from a few metres away *@
+    @* The QR code across the whole screen, for phones a few metres away *@
     <BitModal @bind-IsOpen="isQrLarge" ModeFull NoBorder AriaLabel="@Localizer["The QR code, large"]"
               Classes="@(new() { Root = "bs-qr-modal", Content = "bs-qr-modal-content", Body = "bs-qr-modal-body" })">
         <div class="bs-qr-large">

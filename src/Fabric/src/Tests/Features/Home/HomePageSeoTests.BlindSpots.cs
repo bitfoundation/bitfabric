@@ -7,7 +7,7 @@ namespace Bit.Fabric.Tests.Features.Home;
 /// <summary>
 /// /blind-spots as a crawler reads it, and the skill it introduces, read from skills/blind-spots in this repository: the page
 /// introduces the skill rather than bit Fabric, installs exactly the files the skill has, from where they are, names the
-/// groups its checklist has, and shows the QR code it carries for an event.
+/// groups its checklist has, and serves the QR code of its own address.
 /// </summary>
 public partial class HomePageSeoTests
 {

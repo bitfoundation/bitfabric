@@ -6,8 +6,8 @@ namespace Bit.Fabric.Client.Core.Components.Pages.Home;
 /// <summary>
 /// bitfabric.co/blind-spots: Blind Spots, the free skill a project's own AI agent runs to find the features production apps
 /// need that the project lacks. It introduces the skill, not bit Fabric: why checking a whole app got within reach, what it
-/// checks, that the code stays with the visitor, and how to install and run it, with a QR code of its own address for a
-/// talk or an event.
+/// checks, that the code stays with the visitor, and how to install and run it, with a QR code of its own address that a
+/// phone opens it from.
 /// </summary>
 public partial class BlindSpotsPage
 {
@@ -16,7 +16,7 @@ public partial class BlindSpotsPage
     /// <summary>The line copied last, which its button says was copied.</summary>
     private string? copied;
 
-    /// <summary>Whether the QR code fills the screen, for a room to scan it from afar.</summary>
+    /// <summary>Whether the QR code fills the screen, for phones a few metres away.</summary>
     private bool isQrLarge;
 
     private static string GitHubUrl => AppBlindSpotsGuide.RepositoryUrl;

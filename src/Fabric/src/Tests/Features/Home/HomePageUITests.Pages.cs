@@ -133,7 +133,7 @@ public partial class HomePageUITests
         await Expect(Page.GetByRole(AriaRole.Img, new() { Name = $"QR code that opens {AppBlindSpotsGuide.QrAddress}" })).ToBeVisibleAsync();
         await Page.WaitForBlazorInteractive();
 
-        // For a room to scan from afar, the QR code fills the screen and closes again
+        // For phones a few metres away, the QR code fills the screen, and closes again
         await Page.GetByRole(AriaRole.Button, new() { Name = "Show it large" }).ClickAsync();
         var large = Page.GetByRole(AriaRole.Dialog, new() { Name = "The QR code, large" });
         await Expect(large.GetByRole(AriaRole.Img, new() { Name = $"QR code that opens {AppBlindSpotsGuide.QrAddress}" })).ToBeVisibleAsync();
