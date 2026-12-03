@@ -34,6 +34,11 @@ public class ShareUITests : WorkbenchPageTest
     private async Task<WorkbenchShareLink> Requested() =>
         (await WorkbenchTestReviewer.WaitFor(() => Server.Agent.GetShare(CancellationToken.None), share => share is { Status: WorkbenchShareStatus.Requested }))!;
 
+    /// <summary>Moves one of the link's times back, as if it had waited that long.</summary>
+    private ValueTask Backdate(string time, TimeSpan ago) =>
+        Server.ReviewHost.EditAsync(WorkbenchReviewDocument.Id, document =>
+            document.GetMap(WorkbenchShareDocument.MapName).Set(time, (DateTimeOffset.UtcNow - ago).ToString("O", CultureInfo.InvariantCulture)));
+
     [TestMethod, WithAnAgent]
     public async Task TheLink_Should_ArriveForTheAddressesTheUserWrote(WorkbenchSurface surface)
     {
@@ -91,6 +96,38 @@ public class ShareUITests : WorkbenchPageTest
 
         await Expect(Who).ToHaveValueAsync("alice@example.com, *@contoso.com");
         await Expect(Page.Locator(".share-button.live")).ToHaveCountAsync(0);
+    }
+
+    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithAgent)]
+    public async Task AWindowOpenedWhileTheLinkWaits_Should_StillSayWhenItWaitsTooLong(WorkbenchSurface surface)
+    {
+        await Server.Agent.Wait(AgentName, long.MaxValue, TimeSpan.Zero, CancellationToken.None);
+        await OpenWorkbench("shifts");
+        await Press(ShareButton);
+        await Who.FillAsync("alice@example.com");
+        await Press(DialogButton(WorkbenchStrings.ShareMake));
+
+        var link = await Requested();
+
+        // Another window, which neither asked nor stopped, opens the dialog a little before the wait counts as long; nothing
+        // in the document changes after that.
+        await Backdate("requestedAt", TimeSpan.FromSeconds(25));
+        await OpenWorkbench("shifts");
+        await Press(ShareButton);
+
+        await Expect(Dialog).ToContainTextAsync(WorkbenchStrings.ShareAsking);
+        await Expect(Dialog).ToContainTextAsync(WorkbenchStrings.ShareNotTaken);
+
+        Assert.IsTrue(await Server.Agent.ClaimShare(AgentName, link.Id, CancellationToken.None));
+        Assert.IsTrue(await Server.Agent.CompleteShare(AgentName, link.Id, "https://calm-river.trycloudflare.com", null, CancellationToken.None));
+        await Press(DialogButton(WorkbenchStrings.ShareStop));
+        await Expect(Dialog).ToContainTextAsync(string.Format(CultureInfo.InvariantCulture, WorkbenchStrings.ShareStopping, AgentName));
+
+        await Backdate("at", TimeSpan.FromSeconds(25));
+        await OpenWorkbench("shifts");
+        await Press(ShareButton);
+
+        await Expect(DialogButton(WorkbenchStrings.ShareForget)).ToBeVisibleAsync();
     }
 
     [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
