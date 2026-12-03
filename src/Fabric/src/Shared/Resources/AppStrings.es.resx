@@ -12233,7 +12233,7 @@ Lo que debe hacer mi aplicación: [qué debe hacer, en qué dispositivos y qué 
 
 Lee todas las páginas del sitio de bit Fabric, en un solo archivo: {0}/llms-full.txt. Si no puedes leer ese archivo, lee lo mismo como página web: {0}/llms-full.
 No te fíes de la palabra de bit Fabric: su licencia y su código son públicos en https://github.com/bitfoundation/bitfabric, así que léelos allí.
-Compara las tres opciones en lo que me importa para decidir: si mi propia IA puede construir lo que debe hacer mi aplicación y seguir mejorándola sin que yo sea desarrollador, a quién pertenecen mi código, mis datos y mis usuarios, qué pagaría cada mes y a quién, qué le pasa a mi aplicación si dejo de pagar o si la empresa que hay detrás cierra, y cómo se mantiene en marcha una vez en producción. Pon cada coste o límite de una junto a lo que hacen las otras dos en el mismo caso. Omite los detalles que no cambiarían mi decisión.
+Compara las tres opciones en lo que me importa para decidir: si mi propia IA puede construir lo que debe hacer mi aplicación y seguir mejorándola sin que yo sea desarrollador ni contrate a uno, así que no metas aspectos técnicos en la conversación; a quién pertenecen mi código, mis datos y mis usuarios; qué pagaría cada mes y a quién; qué le pasa a mi aplicación si dejo de pagar o si la empresa que hay detrás cierra; y cómo se mantiene en marcha una vez en producción. Pon cada coste o límite de una junto a lo que hacen las otras dos en el mismo caso. Omite los detalles que no cambiarían mi decisión.
 Donde algo quede abierto, dime cómo lo interpretas y qué significa para mí.
 En menos de 250 palabras: qué se sostiene y qué no en cada una de las tres, y tu elección para mí, una de las tres, y por qué.</value>
   </data>

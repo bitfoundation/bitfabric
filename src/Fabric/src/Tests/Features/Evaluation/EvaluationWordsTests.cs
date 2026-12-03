@@ -142,8 +142,8 @@ public class EvaluationWordsTests
         {
             foreach (var words in new[]
             {
-                "without them being a developer", "Skip what wouldn't change their decision",
-                "The customer needn't be a developer: their own AI builds the app and maintains it",
+                "without them being a developer or hiring one", "Skip what wouldn't change their decision",
+                "The customer needn't be a developer or hire one: their own AI builds the app and maintains it, so don't bring technical aspects into the conversation unless asked",
                 "ChatGPT and its Codex are one: a ChatGPT plan includes Codex",
                 "Point them to bit Fabric's license and code, public at https://github.com/bitfoundation/bitfabric"
             })
@@ -156,11 +156,18 @@ public class EvaluationWordsTests
         foreach (var words in new[]
         {
             "Don't take bit Fabric's word for it: its license and its code are public at https://github.com/bitfoundation/bitfabric, so read them there.",
-            "Weigh the three on what decides it for me:", "without me being a developer", "Skip details that wouldn't change my decision."
+            "Weigh the three on what decides it for me:",
+            "without me being a developer or hiring one, so don't bring technical aspects into the conversation;",
+            "Skip details that wouldn't change my decision."
         })
         {
             Assert.Contains(words, prompt);
         }
+        Assert.Contains("The user needn't be a developer or hire one: their own AI builds the app and maintains it, so don't bring technical aspects into the conversation unless asked.", EvaluationPrompt.AskInstructions);
+
+        // The prompt a visitor reads and pastes keeps technical aspects out in general, never by naming one
+        foreach (var words in new[] { "stack", ".NET", "C#" })
+            Assert.DoesNotContain(words, prompt, StringComparison.OrdinalIgnoreCase, $"The home page's prompt names no \"{words}\".");
 
         var persian = AppStrings.ResourceManager.GetString(nameof(AppStrings.AppHomeFactCheckPrompt), new CultureInfo("fa-IR"))!;
         Assert.Contains("https://github.com/bitfoundation/bitfabric", persian, "The Persian prompt leads to the same repository.");
