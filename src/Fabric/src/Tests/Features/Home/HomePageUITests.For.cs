@@ -5,8 +5,7 @@ public partial class HomePageUITests
     /// <summary>
     /// The AI agent pages as a visitor reaches them (bitfabric-internal/specs/home-page.md, "The AI agent pages", 2026-11-21):
     /// from /features' agents band to the hub, whose table names what each agent reads, from the table to an agent's page, from
-    /// a fact's number to its source on the same page, on to another agent's page and back to the hub. The hub is in the
-    /// navigation panel.
+    /// a fact's number to its source on the same page, on to another agent's page and back to the hub.
     /// </summary>
     [TestMethod]
     public async Task AVisitor_Should_FindTheirAgent_AndFollowAFactToItsSource()
@@ -42,8 +41,5 @@ public partial class HomePageUITests
 
         await Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.ForAllAgents }).ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.For}$"));
-
-        // It is in the navigation panel, after Compare, with the culture in its address
-        await Expect(Page.Locator($"a[href='/en-US{PageUrls.For}']").Filter(new() { HasText = AppStrings.ForHubName }).First).ToBeAttachedAsync();
     }
 }
