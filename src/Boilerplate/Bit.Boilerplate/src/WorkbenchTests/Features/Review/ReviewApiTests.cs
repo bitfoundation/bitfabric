@@ -121,13 +121,13 @@ public class ReviewApiTests
         await server.Agent.Reply("Agent", id, "Done", TestContext.CancellationToken);
         await server.Agent.SetStatus("Agent", id, WorkbenchReviewStatus.Working, TestContext.CancellationToken);
 
-        var (_, threads) = await server.Agent.Wait("Agent", sequence, TimeSpan.FromMilliseconds(400), TestContext.CancellationToken);
+        var (_, threads, _) = await server.Agent.Wait("Agent", sequence, TimeSpan.FromMilliseconds(400), TestContext.CancellationToken);
 
         Assert.DoesNotContain(t => t.Id == id, threads);
 
         await reviewer.Change(session => session.Reply(id, "Sarah", "Still too small"));
 
-        var (_, woken) = await server.Agent.Wait("Agent", sequence, TimeSpan.FromSeconds(10), TestContext.CancellationToken);
+        var (_, woken, _) = await server.Agent.Wait("Agent", sequence, TimeSpan.FromSeconds(10), TestContext.CancellationToken);
 
         Assert.Contains(t => t.Id == id, woken, "A reviewer's reply wakes the agent.");
     }
@@ -135,7 +135,7 @@ public class ReviewApiTests
     [TestMethod]
     public async Task Wait_Should_ReturnNothingOnceItTimesOut()
     {
-        var (cursor, threads) = await server.Agent.Wait("Agent", long.MaxValue - 1, TimeSpan.FromMilliseconds(300), TestContext.CancellationToken);
+        var (cursor, threads, _) = await server.Agent.Wait("Agent", long.MaxValue - 1, TimeSpan.FromMilliseconds(300), TestContext.CancellationToken);
 
         Assert.AreEqual(long.MaxValue - 1, cursor);
         Assert.IsEmpty(threads);

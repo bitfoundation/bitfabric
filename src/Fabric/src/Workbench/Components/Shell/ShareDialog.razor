@@ -1,0 +1,100 @@
+@inherits WorkbenchComponentBase
+
+@if (session.IsOnThisMachine)
+{
+    <BitModal IsOpen="session.IsShareDialogOpen" IsOpenChanged="(bool open) => session.ShowShareDialog(open)" TitleAriaId="share-title" Styles="@(new() { Content = "width: min(36rem, calc(100vw - 2rem))" })">
+        <div class="share-dialog">
+            <header class="share-head">
+                <BitIcon IconName="@BitIconName.Share" Color="BitColor.Primary" />
+                <h2 id="share-title" class="share-title">@Localizer[nameof(WorkbenchStrings.ShareTitle)]</h2>
+                <BitButton IconOnly Variant="BitVariant.Text" IconName="@BitIconName.Cancel" OnClick="() => session.ShowShareDialog(false)"
+                           Title="@Localizer[nameof(WorkbenchStrings.Close)]" AriaLabel="@Localizer[nameof(WorkbenchStrings.Close)]" />
+            </header>
+
+            @switch (Link?.Status)
+            {
+                case WorkbenchShareStatus.Requested or WorkbenchShareStatus.Preparing when Link.IsExpired is false:
+                    <div class="share-waiting" role="status">
+                        <BitRingLoading Size="BitSize.Small" />
+                        <BitText>
+                            @(Link.Agent is { } agent ? Localizer[nameof(WorkbenchStrings.ShareMaking), agent] : Localizer[nameof(WorkbenchStrings.ShareAsking)])
+                        </BitText>
+                    </div>
+                    <BitText Typography="BitTypography.Body2" Class="share-note">@Localizer[nameof(WorkbenchStrings.ShareOnlyThem), Link.AllowedMailText]</BitText>
+                    @if (Link.Status is WorkbenchShareStatus.Requested && IsTakingLong)
+                    {
+                        <BitMessage Color="BitColor.Warning" Multiline>@Localizer[nameof(WorkbenchStrings.ShareNotTaken)]</BitMessage>
+                    }
+                    <div class="share-actions">
+                        <BitButton Variant="BitVariant.Outline" OnClick="Stop">@Localizer[nameof(WorkbenchStrings.Cancel)]</BitButton>
+                    </div>
+                    break;
+
+                case WorkbenchShareStatus.Ready:
+                    var link = ShownLink;
+                    <div class="share-ready">
+                        <img class="share-qr" src="@QrCodeOf(link)" width="200" height="200" alt="@Localizer[nameof(WorkbenchStrings.ShareQrCode)]" />
+                        <div class="share-details">
+                            <BitChoiceGroup Label="@Localizer[nameof(WorkbenchStrings.ShareCanDo)]" Items="AccessItems" @bind-Value="access" Horizontal NoCircle Variant="BitVariant.Fill" />
+                            <BitTextField Label="@Localizer[nameof(WorkbenchStrings.ShareLinkLabel)]" Value="@link" ReadOnly Dir="BitDir.Ltr" FullWidth />
+                            <div class="share-actions">
+                                <BitButton IconName="@(isCopied ? BitIconName.CheckMark : BitIconName.Copy)" OnClick="() => Copy(link)">
+                                    @(isCopied ? Localizer[nameof(WorkbenchStrings.ShareCopied)] : Localizer[nameof(WorkbenchStrings.ShareCopy)])
+                                </BitButton>
+                                <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.OpenInNewWindow" Href="@link" Target="_blank">@Localizer[nameof(WorkbenchStrings.ShareOpen)]</BitButton>
+                            </div>
+                            <BitText Typography="BitTypography.Body2" Class="share-note">
+                                @Localizer[nameof(WorkbenchStrings.ShareReadyNote), Link.AllowedMailText]
+                            </BitText>
+                        </div>
+                    </div>
+                    <div class="share-actions end">
+                        <BitButton Variant="BitVariant.Outline" Color="BitColor.Error" IconName="@BitIconName.Blocked" OnClick="Stop">@Localizer[nameof(WorkbenchStrings.ShareStop)]</BitButton>
+                    </div>
+                    break;
+
+                case WorkbenchShareStatus.Stopping:
+                    <div class="share-waiting" role="status">
+                        <BitRingLoading Size="BitSize.Small" />
+                        <BitText>@(Link.Agent is { } stopping ? Localizer[nameof(WorkbenchStrings.ShareStopping), stopping] : Localizer[nameof(WorkbenchStrings.ShareStoppingAgent)])</BitText>
+                    </div>
+                    @if (session.IsAgentConnected is false || IsTakingLong)
+                    {
+                        <BitMessage Color="BitColor.Warning" Multiline>@Localizer[nameof(WorkbenchStrings.ShareNotStopped)]</BitMessage>
+                        <div class="share-actions end">
+                            <BitButton Variant="BitVariant.Outline" OnClick="Forget">@Localizer[nameof(WorkbenchStrings.ShareForget)]</BitButton>
+                        </div>
+                    }
+                    break;
+
+                default:
+                    @if (Link is { Status: WorkbenchShareStatus.Failed } failed)
+                    {
+                        <BitMessage Color="BitColor.SevereWarning" Multiline Title="@Localizer[nameof(WorkbenchStrings.ShareFailed)]">@failed.Error</BitMessage>
+                    }
+                    else if (Link is { IsExpired: true })
+                    {
+                        <BitMessage Color="BitColor.Warning" Multiline>@Localizer[nameof(WorkbenchStrings.ShareNotTaken)]</BitMessage>
+                    }
+                    <BitText Typography="BitTypography.Body2">@Localizer[nameof(WorkbenchStrings.ShareLead)]</BitText>
+                    <BitTextField Label="@Localizer[nameof(WorkbenchStrings.ShareWho)]"
+                                  Placeholder="@("you@example.com, *@yourcompany.com")"
+                                  Description="@Localizer[nameof(WorkbenchStrings.ShareWhoHint)]"
+                                  Value="@Mail" ValueChanged="(string? value) => mail = value ?? string.Empty" Immediate
+                                  Dir="BitDir.Ltr" InputMode="BitInputMode.Email" FullWidth
+                                  ErrorMessage="@MailError" OnEnter="Make" />
+                    <BitChoiceGroup Label="@Localizer[nameof(WorkbenchStrings.ShareCanDo)]" Items="AccessItems" @bind-Value="access" Horizontal NoCircle Variant="BitVariant.Fill" />
+                    @if (session.IsAgentConnected is false)
+                    {
+                        <BitMessage Color="BitColor.Warning" Multiline>@Localizer[nameof(WorkbenchStrings.ShareNoAgent)]</BitMessage>
+                    }
+                    <div class="share-actions end">
+                        <BitButton IconName="@BitIconName.Link" Disabled="CanMake is false" OnClick="Make">
+                            @(Link is { Status: WorkbenchShareStatus.Failed } or { IsExpired: true } ? Localizer[nameof(WorkbenchStrings.ShareTryAgain)] : Localizer[nameof(WorkbenchStrings.ShareMake)])
+                        </BitButton>
+                    </div>
+                    break;
+            }
+        </div>
+    </BitModal>
+}

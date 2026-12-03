@@ -19,7 +19,8 @@ rest.
 
 - `bit new` and `bit setup` build it, without starting it, so its first start doesn't wait for a build.
 - Run `dotnet watch` in `src/LandingPage/Boilerplate.LandingPage.Server`, on its own and never from Aspire.
-- `bit share <port>` gives it a link that opens on your phone or another computer while it runs.
+- `bit share <port> --allowed-mail <email>` gives it a link that opens on your phone or another computer while it runs,
+  only for the addresses you name.
 - It needs no database and no keys: without an AI key the chat streams a sample answer, and without an SMTP server
   the waitlist emails are written to the log (under Aspire they land in Mailpit).
 

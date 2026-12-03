@@ -192,7 +192,7 @@ public class ReviewAgentUITests : ReviewPageTest
 
         var id = await LeaveAComment(ShiftsHeading, text);
 
-        var (next, threads) = await waiting;
+        var (next, threads, _) = await waiting;
 
         Assert.Contains(t => t.Id == id && t.Messages[0].Text == text, threads);
 
@@ -203,7 +203,7 @@ public class ReviewAgentUITests : ReviewPageTest
         await ReplyBox.FillAsync(reply);
         await ReplyBox.PressAsync("Control+Enter");
 
-        (_, threads) = await waiting;
+        (_, threads, _) = await waiting;
 
         Assert.Contains(t => t.Id == id && t.Messages[^1].Text == reply, threads);
     }

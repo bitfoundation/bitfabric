@@ -23,6 +23,8 @@ public partial class WorkbenchStore
     [BlexState] private bool _replyNotifications;
     [BlexState] private bool _wasAskedToNotify;
     [BlexState] private bool _isReplySoundMuted;
+    // Who may open the Workbench's public link, as last asked for, which the Share dialog offers again.
+    [BlexState] private string? _shareMail;
     // The side panel every section has, folded away on a desktop; it is open over the page on a smaller screen only while
     // the user looks at it, so a reload starts with it closed there.
     [BlexState] private bool _isNavigatorCollapsed;
@@ -139,6 +141,8 @@ public partial class WorkbenchStore
     [BlexAction] private void OnMarkAskedToNotify() => WasAskedToNotify = true;
 
     [BlexAction] private void OnToggleReplySound() => IsReplySoundMuted = IsReplySoundMuted is false;
+
+    [BlexAction] private void OnRememberShareMail(string mail) => ShareMail = mail;
 
     /// <summary>Sets the selected view's scenario and copies each setting that changed to the other views.</summary>
     [BlexAction]

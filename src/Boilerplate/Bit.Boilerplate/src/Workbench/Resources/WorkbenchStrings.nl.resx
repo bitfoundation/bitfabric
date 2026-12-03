@@ -5789,4 +5789,94 @@
     <data name="ReconnectResume" xml:space="preserve">
         <value>Hervatten</value>
     </data>
+    <data name="ShareTitle" xml:space="preserve">
+        <value>De werkbank delen</value>
+    </data>
+    <data name="ShareSharedWith" xml:space="preserve">
+        <value>Gedeeld met {0}</value>
+    </data>
+    <data name="ShareNeedsAgent" xml:space="preserve">
+        <value>Delen kan alleen met een AI-agent die met de werkbank verbonden is</value>
+    </data>
+    <data name="ShareAsking" xml:space="preserve">
+        <value>Je agent wordt om een link gevraagd…</value>
+    </data>
+    <data name="ShareMaking" xml:space="preserve">
+        <value>{0} maakt je link…</value>
+    </data>
+    <data name="ShareOnlyThem" xml:space="preserve">
+        <value>Alleen {0} kan hem openen.</value>
+    </data>
+    <data name="ShareNotTaken" xml:space="preserve">
+        <value>Nog geen agent heeft het opgepakt. Doet de jouwe dat niet, vraag hem dan in de chat om de werkbank te delen met bit share.</value>
+    </data>
+    <data name="ShareQrCode" xml:space="preserve">
+        <value>QR-code van de link</value>
+    </data>
+    <data name="ShareLinkLabel" xml:space="preserve">
+        <value>Link</value>
+    </data>
+    <data name="ShareCopied" xml:space="preserve">
+        <value>Gekopieerd</value>
+    </data>
+    <data name="ShareCopy" xml:space="preserve">
+        <value>Kopiëren</value>
+    </data>
+    <data name="ShareOpen" xml:space="preserve">
+        <value>Openen</value>
+    </data>
+    <data name="ShareReadyNote" xml:space="preserve">
+        <value>Alleen {0} kan hem openen, ieder na een code die Cloudflare mailt. Hij werkt zolang deze computer, de werkbank en de bit share van de agent blijven draaien.</value>
+    </data>
+    <data name="ShareCanDo" xml:space="preserve">
+        <value>Wat ze kunnen doen</value>
+    </data>
+    <data name="ShareViewOnly" xml:space="preserve">
+        <value>Alleen bekijken</value>
+    </data>
+    <data name="ShareViewAndComment" xml:space="preserve">
+        <value>Bekijken en reageren</value>
+    </data>
+    <data name="ShareStop" xml:space="preserve">
+        <value>Stoppen met delen</value>
+    </data>
+    <data name="ShareStopping" xml:space="preserve">
+        <value>{0} wordt gevraagd de link te stoppen…</value>
+    </data>
+    <data name="ShareStoppingAgent" xml:space="preserve">
+        <value>De agent wordt gevraagd de link te stoppen…</value>
+    </data>
+    <data name="ShareNotStopped" xml:space="preserve">
+        <value>Nog geen agent heeft hem gestopt. Hij werkt tot de bit share erachter stopt; vergeet hem om een nieuwe te maken.</value>
+    </data>
+    <data name="ShareForget" xml:space="preserve">
+        <value>Vergeten</value>
+    </data>
+    <data name="ShareFailed" xml:space="preserve">
+        <value>De agent kon de link niet maken</value>
+    </data>
+    <data name="ShareLead" xml:space="preserve">
+        <value>Je agent maakt met bit share een openbare link naar deze werkbank. Alleen de e-mailadressen hieronder kunnen hem openen: Cloudflare mailt elk adres eerst een code.</value>
+    </data>
+    <data name="ShareWho" xml:space="preserve">
+        <value>Wie hem kan openen</value>
+    </data>
+    <data name="ShareWhoHint" xml:space="preserve">
+        <value>Scheid adressen met komma's. *@ en een domein laat iedereen daar binnen.</value>
+    </data>
+    <data name="ShareWhoInvalid" xml:space="preserve">
+        <value>Schrijf e-mailadressen, zoals you@example.com, of *@ en een domein.</value>
+    </data>
+    <data name="ShareNoAgent" xml:space="preserve">
+        <value>Er is geen AI-agent met de werkbank verbonden. Vraag de jouwe om hem te starten.</value>
+    </data>
+    <data name="ShareTryAgain" xml:space="preserve">
+        <value>Opnieuw proberen</value>
+    </data>
+    <data name="ShareMake" xml:space="preserve">
+        <value>Link maken</value>
+    </data>
+    <data name="ShareReady" xml:space="preserve">
+        <value>Je link naar de werkbank is klaar</value>
+    </data>
 </root>

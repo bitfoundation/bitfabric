@@ -3,7 +3,7 @@ namespace Boilerplate.Workbench.Components.Shell;
 /// <summary>
 /// The header of every section, the same everywhere: the toggle of the section's side panel, the logo, which leads home,
 /// the section switcher (<see cref="SectionMenu"/>) with what waits for the user on Progress counted on it, the open item's
-/// title, the section's own buttons, then the Workbench's language, sound and theme. A desktop folds the side panel away
+/// title, the section's own buttons, then the Workbench's share, language, sound and theme. A desktop folds the side panel away
 /// with its toggle; a smaller screen opens it over the page.
 /// </summary>
 public partial class ShellHeader

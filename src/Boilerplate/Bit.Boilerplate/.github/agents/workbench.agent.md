@@ -61,7 +61,8 @@ architecture or a report, is a board, in the Workbench's Boards section: the **b
   chat that owns its page; leave `pages` out only when the user asked you to go through the whole review. A chat that works
   on no page doesn't listen to the review at all. Read what is already waiting (`GET /api/review`), then keep waiting for
   more with `GET /api/review/wait?cursor=<cursor>&agent=<your name>`, passing the cursor the last answer returned, in the
-  background where your client can, so you can go on working and talking to the user. Tell the user you are listening, and go on until
+  background where your client can, so you can go on working and talking to the user. Whatever `pages` you listen for, a
+  wait also answers with the Share button's request (`share`, section 6). Tell the user you are listening, and go on until
   they say the review is over or the Workbench stops: a wait that ends empty or at its time limit is the cue to wait again.
   So is one that fails, as it does while the Workbench restarts: cursors survive a restart, so retry it a few seconds apart,
   and if it still fails after a few tries, tell the user that listening has stopped.
@@ -192,21 +193,31 @@ ships, and section 8 has nothing to rebuild. What follows is for a page whose da
 ## 6. Share a link
 
 - A link to the user's `localhost` works only on their machine, so whenever you hand them a Workbench address, offer one
-  that opens on their phone or another computer too. When they want to send the page to someone else (a teammate, a
-  client), publish the Workbench in Release to a folder outside the repository and run it from there on a free port, so
-  it keeps running while they go on working in the repository.
-- Put it online with `bit share <port>`, which prints an https link that opens anywhere.
-- Tell the user plainly: the link works only while their laptop is on and both the Workbench and `bit share` keep
-  running; every new `bit share` gets a new link; anyone who has the link can open it. Screenshots taken through the link
-  are rendered on the user's machine.
-- A visitor through the link sees the review, but their comments stay in their tab. When the user wants to comment from
-  another device themselves, say from their phone, point `bit share` at the Workbench `dotnet watch` runs instead, since
-  only dev mode has an agent to read comments, and hand them an invite link: that link with the query string
-  `GET /api/review/invite` returns (`?review-key=…`). Opening it once turns the key into a cookie in that browser, and
-  from then on its comments reach you like the ones left at this computer; nothing else they do is saved. Give it only
-  to the user, as anyone who has it can send you comments. Deleting `reviewer-key.txt` in the folder `GET /api/workbench`
-  names revokes every invite.
-- Open the link yourself before you hand it over, and stop `bit share` and the published copy when the user is done.
+  that opens on their phone or another computer too. When they want it, ask who will open it - their own email, a
+  teammate's, or `*@` and a company's domain - and run `bit share <the Workbench's address> --allowed-mail <them>` in the
+  background. Only those addresses can open the link, each after a code Cloudflare emails them, so make it and hand it
+  over without more warnings. It works while their computer, the Workbench and `bit share` keep running, and every new
+  `bit share` gets a new link. Screenshots taken through it are rendered on the user's machine.
+- The header's Share button asks you for the same link from the Workbench, with the addresses the user wrote in its
+  dialog: a wait on the review (section 1) or on your Progress task (section 9) answers with `share`, whatever pages you
+  listen for. On `request` `start`, take it with `POST /api/share/<id>/claim` (`{"agent": "<your name>"}`; a 409 means
+  another chat took it), run `bit share <address> --allowed-mail <allowedMail, comma-separated>` in the background on
+  the `address` it names, the one the user's browser has, which may be another worktree's Workbench than yours, and send
+  back the link it prints with `POST /api/share/<id>` (`{"agent", "url"}`), or `{"agent", "error"}` with why it failed.
+  A 409 there means the user stopped it meanwhile: stop that `bit share` and `DELETE /api/share/<id>`, so no link runs
+  that the Workbench doesn't show. On `request` `stop` for an id you took, stop that `bit share` by its process id, then `DELETE /api/share/<id>`; one
+  you didn't take is another chat's to stop, even under your name. A request no agent took within five minutes is no
+  longer handed out. The dialog shows the link with its QR code, to the page the user is on.
+- When they want to send the page to someone else (a teammate, a client) and go on working meanwhile, publish the
+  Workbench in Release to a folder outside the repository, run it from there on a free port and share that one: a
+  visitor of the Workbench `dotnet watch` runs sees every change as you make it.
+- A visitor through the link sees the review, but their comments stay in their tab. When the people on it should
+  comment too, share the Workbench `dotnet watch` runs, since only dev mode has an agent to read comments, and add the
+  query string `GET /api/review/invite` returns (`?review-key=…`) to the link, as the Share dialog's View and comment
+  does. Opening it once turns the key into a cookie in that browser, and from then on its comments reach you like the
+  ones left at this computer; nothing else they do is saved. Deleting `reviewer-key.txt` in the folder
+  `GET /api/workbench` names revokes every invite.
+- Stop `bit share` and the published copy when the user is done.
 
 ## 7. Settle it with the user
 
@@ -302,7 +313,8 @@ as its host here. The rest of this section is for a page of the Workbench's own.
   first wait is missed (a chat that finds its task again starts from 0 too and skips what it already handled): it answers as soon as they
   answer a question, finish a step of theirs, write to you, remove one of the task's notes (`removed-note`, with its
   id as `note`) or a line of its activity (`removed-line`), or submit their picks on a board that names the task
-  (`board`, with the board's id as `board` and its `file`, the **boards** skill), and with nothing within a minute. Act on what they sent,
+  (`board`, with the board's id as `board` and its `file`, the **boards** skill), and with nothing within a minute. It
+  also answers with the Share button's request (`share`, section 6). Act on what they sent,
   update the task, and wait again until it is over. What they removed, with its `text`, stays out: a removed note's id
   adds nothing again, and something new to tell them takes a new one. A wait that fails while the Workbench restarts is retried a few
   seconds apart, as in section 1.

@@ -5789,4 +5789,94 @@
     <data name="ReconnectResume" xml:space="preserve">
         <value>Återuppta</value>
     </data>
+    <data name="ShareTitle" xml:space="preserve">
+        <value>Dela arbetsbänken</value>
+    </data>
+    <data name="ShareSharedWith" xml:space="preserve">
+        <value>Delad med {0}</value>
+    </data>
+    <data name="ShareNeedsAgent" xml:space="preserve">
+        <value>Delning kräver en AI-agent som är ansluten till arbetsbänken</value>
+    </data>
+    <data name="ShareAsking" xml:space="preserve">
+        <value>Ber din agent om en länk…</value>
+    </data>
+    <data name="ShareMaking" xml:space="preserve">
+        <value>{0} skapar din länk…</value>
+    </data>
+    <data name="ShareOnlyThem" xml:space="preserve">
+        <value>Bara {0} kan öppna den.</value>
+    </data>
+    <data name="ShareNotTaken" xml:space="preserve">
+        <value>Ingen agent har tagit den än. Om din inte gör det, be den i chatten att dela arbetsbänken med bit share.</value>
+    </data>
+    <data name="ShareQrCode" xml:space="preserve">
+        <value>QR-kod för länken</value>
+    </data>
+    <data name="ShareLinkLabel" xml:space="preserve">
+        <value>Länk</value>
+    </data>
+    <data name="ShareCopied" xml:space="preserve">
+        <value>Kopierad</value>
+    </data>
+    <data name="ShareCopy" xml:space="preserve">
+        <value>Kopiera</value>
+    </data>
+    <data name="ShareOpen" xml:space="preserve">
+        <value>Öppna</value>
+    </data>
+    <data name="ShareReadyNote" xml:space="preserve">
+        <value>Bara {0} kan öppna den, var och en efter en kod som Cloudflare mejlar. Den fungerar så länge den här datorn, arbetsbänken och agentens bit share är igång.</value>
+    </data>
+    <data name="ShareCanDo" xml:space="preserve">
+        <value>Vad de kan göra</value>
+    </data>
+    <data name="ShareViewOnly" xml:space="preserve">
+        <value>Bara visa</value>
+    </data>
+    <data name="ShareViewAndComment" xml:space="preserve">
+        <value>Visa och kommentera</value>
+    </data>
+    <data name="ShareStop" xml:space="preserve">
+        <value>Sluta dela</value>
+    </data>
+    <data name="ShareStopping" xml:space="preserve">
+        <value>Ber {0} att stoppa länken…</value>
+    </data>
+    <data name="ShareStoppingAgent" xml:space="preserve">
+        <value>Ber agenten att stoppa länken…</value>
+    </data>
+    <data name="ShareNotStopped" xml:space="preserve">
+        <value>Ingen agent har stoppat den än. Den fungerar tills bit share bakom den stoppas; glöm den för att skapa en ny.</value>
+    </data>
+    <data name="ShareForget" xml:space="preserve">
+        <value>Glöm den</value>
+    </data>
+    <data name="ShareFailed" xml:space="preserve">
+        <value>Agenten kunde inte skapa länken</value>
+    </data>
+    <data name="ShareLead" xml:space="preserve">
+        <value>Din agent skapar en offentlig länk till den här arbetsbänken med bit share. Bara e-postadresserna nedan kan öppna den: Cloudflare mejlar först en kod till var och en.</value>
+    </data>
+    <data name="ShareWho" xml:space="preserve">
+        <value>Vem som kan öppna den</value>
+    </data>
+    <data name="ShareWhoHint" xml:space="preserve">
+        <value>Skilj adresserna åt med kommatecken. *@ och en domän släpper in alla där.</value>
+    </data>
+    <data name="ShareWhoInvalid" xml:space="preserve">
+        <value>Skriv e-postadresser, som you@example.com, eller *@ och en domän.</value>
+    </data>
+    <data name="ShareNoAgent" xml:space="preserve">
+        <value>Ingen AI-agent är ansluten till arbetsbänken. Be din att köra den.</value>
+    </data>
+    <data name="ShareTryAgain" xml:space="preserve">
+        <value>Försök igen</value>
+    </data>
+    <data name="ShareMake" xml:space="preserve">
+        <value>Skapa länken</value>
+    </data>
+    <data name="ShareReady" xml:space="preserve">
+        <value>Din länk till arbetsbänken är klar</value>
+    </data>
 </root>

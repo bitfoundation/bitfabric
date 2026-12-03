@@ -75,7 +75,7 @@ public static class ProjectRun
 
         if (project.AppUrl is { } shareable)
         {
-            cli.Console.Out.MarkupLine($"  [grey]For a link that opens on another device, like your phone, run bit share {Markup.Escape(shareable)} in another terminal.[/]");
+            cli.Console.Out.MarkupLine($"  [grey]For a link that opens on another device, like your phone, run bit share {Markup.Escape(shareable)} --allowed-mail <your email> in another terminal.[/]");
         }
 
         cli.Console.Out.WriteLine();

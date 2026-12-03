@@ -1,0 +1,20 @@
+@import '../../../Client/Boilerplate.Client.Core/Styles/abstracts/_bit-css-variables.scss';
+
+.share-button {
+    display: inline-flex;
+    position: relative;
+}
+
+// A link is out there: a dot on the button, so a public Workbench is never forgotten.
+.live::after {
+    top: 4px;
+    width: 8px;
+    height: 8px;
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    inset-inline-end: 4px;
+    background-color: $bit-color-success;
+    box-shadow: 0 0 0 2px $bit-color-background-primary;
+}

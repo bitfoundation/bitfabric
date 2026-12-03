@@ -3,13 +3,32 @@ namespace Boilerplate.Workbench.Infrastructure.Services;
 /// <summary>Shapes the review into the JSON the agent reads.</summary>
 public static class WorkbenchReviewJson
 {
-    public static object Describe(IEnumerable<WorkbenchReviewThread> threads, Dictionary<string, WorkbenchPageReview>? pages, long cursor)
+    public static object Describe(IEnumerable<WorkbenchReviewThread> threads, Dictionary<string, WorkbenchPageReview>? pages, long cursor, WorkbenchShareLink? share)
     {
         return new
         {
             Cursor = cursor,
             Comments = threads.Select(Describe).ToArray(),
-            Pages = pages?.Values.Select(page => new { Page = page.PageKey, Status = page.Status.ToString().ToLowerInvariant(), page.By, page.At }).ToArray()
+            Pages = pages?.Values.Select(page => new { Page = page.PageKey, Status = page.Status.ToString().ToLowerInvariant(), page.By, page.At }).ToArray(),
+            Share = DescribeShare(share)
+        };
+    }
+
+    /// <summary>
+    /// A request about the Workbench's public link that waits for an agent: start bit share on the address the user's browser
+    /// has the Workbench at, open only to the allowed email addresses, or stop the one started for this id, by the agent named.
+    /// </summary>
+    public static object? DescribeShare(WorkbenchShareLink? share)
+    {
+        return share is null ? null : new
+        {
+            share.Id,
+            Request = share.Status is WorkbenchShareStatus.Stopping ? "stop" : "start",
+            share.Address,
+            share.AllowedMail,
+            share.Agent,
+            share.By,
+            share.At
         };
     }
 

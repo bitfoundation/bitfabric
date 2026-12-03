@@ -3,7 +3,7 @@
 <BitMediaQuery ScreenQuery="BitScreenQuery.LtLg" OnChange="OnNarrowChanged" />
 
 @* The one header of every section: the side panel's toggle, the logo, the section switcher and the open item, then the
-   section's own buttons and the Workbench's. *@
+   section's own buttons and the Workbench's: share, language, sound and theme. *@
 <header class="shell-header @Class">
     @if (HasSidePanel)
     {
@@ -35,6 +35,8 @@
     <BitSpacer />
 
     @Actions
+
+    <ShareButton Size="BitSize.Small" />
 
     <LanguageMenu Size="BitSize.Small" />
 
