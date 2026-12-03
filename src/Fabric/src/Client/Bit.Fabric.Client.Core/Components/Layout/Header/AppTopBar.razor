@@ -44,6 +44,10 @@
                                  IsOpen="openSection == key"
                                  IsOpenChanged="WrapHandled((bool open) => OnSectionToggled(key, open))"
                                  Classes="@(new() { Button = IsCurrent(section) ? "section current" : "section", Callout = "section-callout" })">
+                        @if (section.Note is not null)
+                        {
+                            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary" Class="section-note">@section.Note</BitText>
+                        }
                         <div class="tiles @(section.IsWide ? "wide" : null)">
                             @foreach (var link in section.Links)
                             {
@@ -52,6 +56,7 @@
                                                IconName="@link.IconName"
                                                Monogram="@link.Monogram"
                                                Href="@link.Url"
+                                               NewTab="link.NewTab"
                                                Current="IsCurrent(link)" />
                             }
                         </div>

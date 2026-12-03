@@ -17,6 +17,9 @@ public partial class AppTopBarTile
     /// <summary>The page it opens; without one it calls <see cref="OnClick"/>, as a section on a phone does.</summary>
     [Parameter] public string? Href { get; set; }
 
+    /// <summary>Opens <see cref="Href"/> in a tab of its own.</summary>
+    [Parameter] public bool NewTab { get; set; }
+
     [Parameter] public EventCallback OnClick { get; set; }
 
     /// <summary>Marks it as the page shown.</summary>

@@ -126,19 +126,6 @@
                             </BitActionButton>
                         </AuthorizeView>
 
-                        @if (ManagementLinks.Length > 0)
-                        {
-                            <BitActionButton IconName="@BitIconName.SettingsSecure" FullWidth OnClick="() => showManagement = true">
-                                <BitStack Horizontal Gap="0" Grows VerticalAlign="BitAlignment.Center">
-                                    @Localizer[nameof(AppStrings.Management)]
-                                    <BitSpacer />
-                                    <BitIcon Size="BitSize.Small"
-                                             Color="BitColor.SecondaryForeground"
-                                             IconName="@(CurrentDir is BitDir.Rtl ? BitIconName.ChevronLeft : BitIconName.ChevronRight)" />
-                                </BitStack>
-                            </BitActionButton>
-                        }
-
                         <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0" Class="time-zone-row">
                             <BitIcon IconName="@BitIconName.WorldClock" Color="BitColor.Primary" />
                             <BitTimeZonePicker TValue="string"
@@ -239,25 +226,6 @@
                                 </BitStack>
                             </ItemTemplate>
                         </BitChoiceGroup>
-                    </BitStack>
-                }
-                else if (showManagement)
-                {
-                    <BitStack HorizontalAlign="BitAlignment.Start" AutoSize>
-                        <BitActionButton FullWidth
-                                         OnClick="() => showManagement = false"
-                                         IconName="@(CurrentDir is BitDir.Rtl ? BitIconName.ChromeBackMirrored : BitIconName.ChromeBack)">
-                            @Localizer[nameof(AppStrings.Management)]
-                        </BitActionButton>
-
-                        <BitSeparator />
-
-                        @foreach (var link in ManagementLinks)
-                        {
-                            <BitActionButton FullWidth IconName="@link.IconName" Href="@link.Url" OnClick="CloseMenu">
-                                @link.Text
-                            </BitActionButton>
-                        }
                     </BitStack>
                 }
                 @if (showTenants)

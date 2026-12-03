@@ -26,9 +26,7 @@ public class GrowthPageUITests : AppPageTest
 
         await SignInPanelUtils.SignIn(Page, server, TestData.DefaultTestEmail, TestData.DefaultTestPassword, TestData.DefaultTestFullName);
 
-        await AppShellPage.OpenAccountMenu(Page, TestData.DefaultTestFullName);
-        await AppShellPage.AccountMenuButtonNamed(Page, AppStrings.Management).ClickAsync();
-        await AppShellPage.AccountMenuLink(Page, AppStrings.GrowthTitle).ClickAsync();
+        await (await AppShellPage.MenuPage(Page, AppStrings.Management, AppStrings.GrowthTitle)).ClickAsync();
 
         await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.Growth}$"));
         await Expect(AppShellPage.PageHeading(Page)).ToHaveTextAsync(AppStrings.GrowthTitle);

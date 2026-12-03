@@ -9,7 +9,6 @@ public partial class ChromeAppMenu
     private bool isDark;
     private bool showCultures;
     private bool showTenants;
-    private bool showManagement;
     private bool isSignOutConfirmOpen;
     private BitChoiceGroupItem<string>[] cultures = [];
     private BitChoiceGroupItem<string>[] tenants = [];
@@ -99,7 +98,6 @@ public partial class ChromeAppMenu
     {
         showCultures = false;
         showTenants = false;
-        showManagement = false;
     }
 
     /// <summary>Toggles the view's theme in place and records it in the scenario, so the shell and screenshots follow.</summary>

@@ -25,6 +25,10 @@
             @Localizer[nameof(AppStrings.Back)]
         </BitButton>
         <BitText Typography="BitTypography.H6" Element="h2" Class="sheet-title">@OpenSection.Text</BitText>
+        @if (OpenSection.Note is not null)
+        {
+            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary" Class="sheet-note">@OpenSection.Note</BitText>
+        }
         <div class="cards">
             @foreach (var link in OpenSection.Links)
             {
@@ -34,6 +38,7 @@
                                IconName="@link.IconName"
                                Monogram="@link.Monogram"
                                Href="@link.Url"
+                               NewTab="link.NewTab"
                                Current="IsCurrent(link)" />
             }
         </div>

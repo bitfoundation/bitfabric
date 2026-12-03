@@ -12585,23 +12585,26 @@ In under 250 words: what holds and what doesn't for each of the three, and your 
     <data name="AppMenuPricingGives" xml:space="preserve">
         <value>Your first project is free</value>
     </data>
-    <data name="AppMenuCompareGives" xml:space="preserve">
-        <value>Side by side with the AI builders you know</value>
+    <data name="AppMenuWorkbenchGives" xml:space="preserve">
+        <value>See what your AI makes before it ships</value>
     </data>
-    <data name="AppMenuEmptyProject" xml:space="preserve">
-        <value>An empty project</value>
+    <data name="AppMenuWorkbenchNote" xml:space="preserve">
+        <value>You get these in your own project, and their work is kept in your own repository, whichever AI you use. These three are demos.</value>
     </data>
-    <data name="AppMenuStarterKits" xml:space="preserve">
-        <value>Starter kits</value>
+    <data name="AppMenuWorkbenchPages" xml:space="preserve">
+        <value>Pages</value>
     </data>
-    <data name="AppMenuAgentsGives" xml:space="preserve">
-        <value>Build with the AI you already use</value>
+    <data name="AppMenuWorkbenchProgress" xml:space="preserve">
+        <value>Progress</value>
     </data>
     <data name="AppMenuCompany" xml:space="preserve">
         <value>Company</value>
     </data>
     <data name="AppMenuCompanyGives" xml:space="preserve">
         <value>Who we are, and what we promise you</value>
+    </data>
+    <data name="AppMenuManagementGives" xml:space="preserve">
+        <value>The people, their access and the app's settings</value>
     </data>
     <data name="AppMenuMainMenu" xml:space="preserve">
         <value>Main menu</value>
