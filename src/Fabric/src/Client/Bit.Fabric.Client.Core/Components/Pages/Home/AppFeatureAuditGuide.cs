@@ -29,6 +29,9 @@ public static class AppFeatureAuditGuide
 
     public const string RunLine = "run feature-audit";
 
+    /// <summary>The sentence that has an agent install the skill, in English in every language, as the skill's README gives it.</summary>
+    public const string AskLine = $"Install the Feature Audit skill from {RepositoryUrl}: put its files in a feature-audit folder where you read your skills.";
+
     /// <summary>The line that downloads the files into <paramref name="folder"/> on macOS and Linux.</summary>
     public static string ShellLine(string folder) =>
         $"curl -fsSL --fail-early --create-dirs -o \"{folder}/#1\" \"{RawUrl}/{{{string.Join(',', Files)}}}\"";

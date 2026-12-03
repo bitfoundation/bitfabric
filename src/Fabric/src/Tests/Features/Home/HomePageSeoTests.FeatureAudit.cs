@@ -71,6 +71,16 @@ public partial class HomePageSeoTests
         using var document = JsonDocument.Parse(JsonLdOf(html));
         var graph = AssertJsonLdOfAPage(document, origin, PageUrls.FeatureAudit, "WebPage", "SoftwareSourceCode", "BreadcrumbList");
         Assert.AreEqual(AppFeatureAuditGuide.RepositoryUrl, graph[1].GetProperty("codeRepository").GetString());
+
+        // The Persian page is a page of its own, in Persian, with the lines an agent or a terminal is given as they are typed
+        var persianHtml = await GetPage(server, Googlebot, $"/fa-IR{PageUrls.FeatureAudit}");
+        Assert.Contains("<html lang=\"fa-IR\"", persianHtml);
+        var persian = PlainText(persianHtml);
+        Assert.Contains(AppStrings.ResourceManager.GetString(nameof(AppStrings.FeatureAuditLead), new CultureInfo("fa-IR"))!, persian, "The Persian page has its Persian lead.");
+        foreach (var line in new[] { AppFeatureAuditGuide.AskLine, AppFeatureAuditGuide.ShellLine(AppFeatureAuditGuide.ClaudeCodeFolder), AppFeatureAuditGuide.PowerShellLine(AppFeatureAuditGuide.ClaudeCodeFolder), AppFeatureAuditGuide.RunLine })
+        {
+            Assert.Contains(line, persian, $"The Persian page gives \"{line}\" as it is typed.");
+        }
     }
 
     /// <summary>The report's template keeps the contract SKILL.md gives the agent: the blocks it fills in and the one it never loads anything outside.</summary>

@@ -12627,4 +12627,364 @@ In under 250 words: what holds and what doesn't for each of the three, and your 
     <data name="AppMenuTermsLine" xml:space="preserve">
         <value>Your data, your rights and the license</value>
     </data>
+    <data name="FeatureAuditWindowsPowerShell" xml:space="preserve">
+        <value>Windows (PowerShell)</value>
+    </data>
+    <data name="FeatureAuditPageTitle" xml:space="preserve">
+        <value>Feature Audit: check your app against the new standard, with your own AI</value>
+    </data>
+    <data name="FeatureAuditPageDescription" xml:space="preserve">
+        <value>A free skill for your own AI agent. It checks your project against nearly 500 features today's apps are expected to have and shows what is missing, on your own computer.</value>
+    </data>
+    <data name="FeatureAuditShareCardAlt" xml:space="preserve">
+        <value>Feature Audit. Apps have a new standard. Raise the bar on yours. A free skill for your AI agent: nearly 500 features, any language or stack.</value>
+    </data>
+    <data name="FeatureAuditEyebrow" xml:space="preserve">
+        <value>Feature Audit, a free skill for your AI agent</value>
+    </data>
+    <data name="FeatureAuditTitleLine1" xml:space="preserve">
+        <value>Apps have a new standard.</value>
+    </data>
+    <data name="FeatureAuditTitleLine2" xml:space="preserve">
+        <value>Raise the bar on yours.</value>
+    </data>
+    <data name="FeatureAuditLead" xml:space="preserve">
+        <value>With AI, anyone can build an app. A good-enough app no longer keeps its users: they build their own, or switch to a rival who builds to 2027's standard.</value>
+    </data>
+    <data name="FeatureAuditSeeOnGitHub" xml:space="preserve">
+        <value>See it on GitHub</value>
+    </data>
+    <data name="FeatureAuditFactFree" xml:space="preserve">
+        <value>Free</value>
+    </data>
+    <data name="FeatureAuditFactAnyStack" xml:space="preserve">
+        <value>Any language or stack</value>
+    </data>
+    <data name="FeatureAuditFactNoTelemetry" xml:space="preserve">
+        <value>No telemetry or logs on our side</value>
+    </data>
+    <data name="FeatureAuditQrLarge" xml:space="preserve">
+        <value>The QR code, large</value>
+    </data>
+    <data name="FeatureAuditQrAlt" xml:space="preserve">
+        <value>QR code that opens {0}</value>
+    </data>
+    <data name="FeatureAuditQrScan" xml:space="preserve">
+        <value>Scan to open it on your phone</value>
+    </data>
+    <data name="FeatureAuditWhyTitle" xml:space="preserve">
+        <value>The bar moved</value>
+    </data>
+    <data name="FeatureAuditWhyLead" xml:space="preserve">
+        <value>AI made building fast and cheap, and people now expect more of every app, not less.</value>
+    </data>
+    <data name="FeatureAuditChecksTitle" xml:space="preserve">
+        <value>Nearly 500 features, in 21 groups</value>
+    </data>
+    <data name="FeatureAuditChecksLead" xml:space="preserve">
+        <value>Each feature has a weight from 1, nice to have, to 5, where users or the business are hurt without it, so what matters most comes first. Your own business features aren't on the list: only what every serious app needs.</value>
+    </data>
+    <data name="FeatureAuditHowTitle" xml:space="preserve">
+        <value>Three steps to your report</value>
+    </data>
+    <data name="FeatureAuditStepInstallText" xml:space="preserve">
+        <value>Three files go where your agent reads its skills. One sentence to your agent does it for you.</value>
+    </data>
+    <data name="FeatureAuditStepRun" xml:space="preserve">
+        <value>Run it</value>
+    </data>
+    <data name="FeatureAuditStepRunText" xml:space="preserve">
+        <value>Tell your agent to run feature-audit. It reads your code, configuration and docs, and checks every feature with the evidence it found.</value>
+    </data>
+    <data name="FeatureAuditStepRead" xml:space="preserve">
+        <value>Read your report</value>
+    </data>
+    <data name="FeatureAuditStepReadText" xml:space="preserve">
+        <value>A page on your own computer: a score for each group, the gaps to close first, and what the code can't show, such as a penetration test or your email's DNS records.</value>
+    </data>
+    <data name="FeatureAuditReportExample" xml:space="preserve">
+        <value>An example of the report</value>
+    </data>
+    <data name="FeatureAuditReportHas" xml:space="preserve">
+        <value>{0} have it</value>
+    </data>
+    <data name="FeatureAuditReportMissing" xml:space="preserve">
+        <value>{0} missing</value>
+    </data>
+    <data name="FeatureAuditReportCheck" xml:space="preserve">
+        <value>{0} to check yourself</value>
+    </data>
+    <data name="FeatureAuditReportFirst" xml:space="preserve">
+        <value>Close these first</value>
+    </data>
+    <data name="FeatureAuditReportOwnData" xml:space="preserve">
+        <value>Users reach only their own data</value>
+    </data>
+    <data name="FeatureAuditWeightOf" xml:space="preserve">
+        <value>Weight {0} of 5</value>
+    </data>
+    <data name="FeatureAuditWeight" xml:space="preserve">
+        <value>Weight {0}</value>
+    </data>
+    <data name="FeatureAuditReportPasswordReset" xml:space="preserve">
+        <value>Password reset</value>
+    </data>
+    <data name="FeatureAuditReportNote" xml:space="preserve">
+        <value>An example. Yours comes from your own code.</value>
+    </data>
+    <data name="FeatureAuditPrivateTitle" xml:space="preserve">
+        <value>Only your own AI reads your code</value>
+    </data>
+    <data name="FeatureAuditPrivateLead" xml:space="preserve">
+        <value>The skill is plain text your agent follows. You can read all of it before you run it.</value>
+    </data>
+    <data name="FeatureAuditInstallTitle" xml:space="preserve">
+        <value>Install it in a minute</value>
+    </data>
+    <data name="FeatureAuditInstallLead" xml:space="preserve">
+        <value>Three files in your project, where your agent reads its skills.</value>
+    </data>
+    <data name="FeatureAuditAskAgent" xml:space="preserve">
+        <value>Ask your agent</value>
+    </data>
+    <data name="FeatureAuditAskAgentText" xml:space="preserve">
+        <value>Paste this into your agent's chat, in your project. It fetches the files and puts them where it reads skills.</value>
+    </data>
+    <data name="FeatureAuditCopyYourself" xml:space="preserve">
+        <value>Or copy them yourself</value>
+    </data>
+    <data name="FeatureAuditCopyYourselfText" xml:space="preserve">
+        <value>Run one line in your project's folder.</value>
+    </data>
+    <data name="FeatureAuditOtherAgents" xml:space="preserve">
+        <value>Other agents</value>
+    </data>
+    <data name="FeatureAuditFolders" xml:space="preserve">
+        <value>Claude Code reads skills from {0}. Codex, GitHub Copilot, Cursor, Gemini CLI, Antigravity, Junie and Devin read them from {1}.</value>
+    </data>
+    <data name="FeatureAuditThenRun" xml:space="preserve">
+        <value>Then run it</value>
+    </data>
+    <data name="FeatureAuditThenRunTell" xml:space="preserve">
+        <value>Open your project in your agent and tell it:</value>
+    </data>
+    <data name="FeatureAuditThenRunText" xml:space="preserve">
+        <value>It reads your code, checks every feature and opens the report in your browser. A fresh session keeps the review to itself.</value>
+    </data>
+    <data name="FeatureAuditFinalTitle" xml:space="preserve">
+        <value>Check your app against the new standard</value>
+    </data>
+    <data name="FeatureAuditFinalText" xml:space="preserve">
+        <value>Three files, one sentence to your agent, and a report on your own computer.</value>
+    </data>
+    <data name="FeatureAuditShowQr" xml:space="preserve">
+        <value>Show this page's QR code</value>
+    </data>
+    <data name="FeatureAuditIntro" xml:space="preserve">
+        <value>{0} is a free skill your own AI agent runs on your project. It checks the code against nearly 500 features today's apps are expected to have, from two-step sign-in and force update to push notifications and GDPR rights, and shows you on one page what is missing and what to add first.</value>
+    </data>
+    <data name="FeatureAuditWhyFast" xml:space="preserve">
+        <value>Building got fast</value>
+    </data>
+    <data name="FeatureAuditWhyFastText" xml:space="preserve">
+        <value>An AI agent turns an idea into a working app in days, for your customers and your competitors as much as for you.</value>
+    </data>
+    <data name="FeatureAuditWhyExpectations" xml:space="preserve">
+        <value>Expectations went up</value>
+    </data>
+    <data name="FeatureAuditWhyExpectationsText" xml:space="preserve">
+        <value>Two-step sign-in, an app on every platform, notifications, offline use, a copy of their data on request, a status page when something breaks: what only the best products had is what users now expect.</value>
+    </data>
+    <data name="FeatureAuditWhyReach" xml:space="preserve">
+        <value>Checking got within reach</value>
+    </data>
+    <data name="FeatureAuditWhyReachText" xml:space="preserve">
+        <value>The same AI can go through all of it on your own code in one sitting, without hiring anyone, and tell you what is missing before your users do.</value>
+    </data>
+    <data name="FeatureAuditGroupPlatforms" xml:space="preserve">
+        <value>Platforms &amp; devices</value>
+    </data>
+    <data name="FeatureAuditGroupPlatformsExamples" xml:space="preserve">
+        <value>Web, Android, iOS, Windows and macOS apps, deep links, installable web app</value>
+    </data>
+    <data name="FeatureAuditGroupIdentityExamples" xml:space="preserve">
+        <value>Password reset, two-step sign-in, passkeys, social sign-in, delete my account</value>
+    </data>
+    <data name="FeatureAuditGroupAccess" xml:space="preserve">
+        <value>Access &amp; tenants</value>
+    </data>
+    <data name="FeatureAuditGroupAccessExamples" xml:space="preserve">
+        <value>Roles, every action checked on the server, multi-tenancy</value>
+    </data>
+    <data name="FeatureAuditGroupData" xml:space="preserve">
+        <value>Data &amp; storage</value>
+    </data>
+    <data name="FeatureAuditGroupDataExamples" xml:space="preserve">
+        <value>Migrations, server-side validation, edit conflicts, file storage</value>
+    </data>
+    <data name="FeatureAuditGroupBackend" xml:space="preserve">
+        <value>Backend &amp; APIs</value>
+    </data>
+    <data name="FeatureAuditGroupBackendExamples" xml:space="preserve">
+        <value>Background and scheduled jobs, real-time updates, retries</value>
+    </data>
+    <data name="FeatureAuditGroupAi" xml:space="preserve">
+        <value>AI features</value>
+    </data>
+    <data name="FeatureAuditGroupAiExamples" xml:space="preserve">
+        <value>An assistant that takes actions within the user's rights, streaming, speech</value>
+    </data>
+    <data name="FeatureAuditGroupExperience" xml:space="preserve">
+        <value>Experience &amp; languages</value>
+    </data>
+    <data name="FeatureAuditGroupExperienceExamples" xml:space="preserve">
+        <value>Responsive screens, languages, accessibility, dark mode</value>
+    </data>
+    <data name="FeatureAuditGroupMessagingExamples" xml:space="preserve">
+        <value>Transactional emails, push notifications, text messages</value>
+    </data>
+    <data name="FeatureAuditGroupPaymentsExamples" xml:space="preserve">
+        <value>Subscriptions, invoices, VAT, payment events handled</value>
+    </data>
+    <data name="FeatureAuditGroupAdmin" xml:space="preserve">
+        <value>Admin &amp; support</value>
+    </data>
+    <data name="FeatureAuditGroupAdminExamples" xml:space="preserve">
+        <value>Admin panel, user management, audit log</value>
+    </data>
+    <data name="FeatureAuditGroupSecurityExamples" xml:space="preserve">
+        <value>Safe output, injection-safe queries, secrets kept out of the code</value>
+    </data>
+    <data name="FeatureAuditGroupPrivacy" xml:space="preserve">
+        <value>Privacy &amp; compliance</value>
+    </data>
+    <data name="FeatureAuditGroupPrivacyExamples" xml:space="preserve">
+        <value>Privacy policy, cookie consent, see, download and erase my data</value>
+    </data>
+    <data name="FeatureAuditGroupObservability" xml:space="preserve">
+        <value>Observability</value>
+    </data>
+    <data name="FeatureAuditGroupObservabilityExamples" xml:space="preserve">
+        <value>Logs in one place, error tracking, health checks, uptime</value>
+    </data>
+    <data name="FeatureAuditGroupReleases" xml:space="preserve">
+        <value>Releases &amp; updates</value>
+    </data>
+    <data name="FeatureAuditGroupReleasesExamples" xml:space="preserve">
+        <value>Force update, update prompt, feature flags</value>
+    </data>
+    <data name="FeatureAuditGroupPerformance" xml:space="preserve">
+        <value>Performance &amp; scale</value>
+    </data>
+    <data name="FeatureAuditGroupPerformanceExamples" xml:space="preserve">
+        <value>Fast first screen, CDN, compression, lazy loading</value>
+    </data>
+    <data name="FeatureAuditGroupSeo" xml:space="preserve">
+        <value>SEO &amp; growth</value>
+    </data>
+    <data name="FeatureAuditGroupSeoExamples" xml:space="preserve">
+        <value>Pages search engines read, link previews, sitemap, analytics</value>
+    </data>
+    <data name="FeatureAuditGroupTesting" xml:space="preserve">
+        <value>Testing &amp; quality</value>
+    </data>
+    <data name="FeatureAuditGroupTestingExamples" xml:space="preserve">
+        <value>Unit, integration and UI tests, checks before merging</value>
+    </data>
+    <data name="FeatureAuditGroupDevOps" xml:space="preserve">
+        <value>DevOps &amp; delivery</value>
+    </data>
+    <data name="FeatureAuditGroupDevOpsExamples" xml:space="preserve">
+        <value>CI/CD, a test environment, your domain, containers</value>
+    </data>
+    <data name="FeatureAuditGroupAiReady" xml:space="preserve">
+        <value>AI-ready development</value>
+    </data>
+    <data name="FeatureAuditGroupAiReadyExamples" xml:space="preserve">
+        <value>Instructions and skills for AI agents, not tied to one AI company</value>
+    </data>
+    <data name="FeatureAuditGroupIntegrations" xml:space="preserve">
+        <value>Integrations &amp; collaboration</value>
+    </data>
+    <data name="FeatureAuditGroupIntegrationsExamples" xml:space="preserve">
+        <value>Slack and Teams, Zapier and n8n, calendar sync</value>
+    </data>
+    <data name="FeatureAuditGroupArchitecture" xml:space="preserve">
+        <value>Architecture</value>
+    </data>
+    <data name="FeatureAuditGroupArchitectureExamples" xml:space="preserve">
+        <value>One codebase for every platform, one component library</value>
+    </data>
+    <data name="FeatureAuditPrivacyOwnAi" xml:space="preserve">
+        <value>Your own AI reads it</value>
+    </data>
+    <data name="FeatureAuditPrivacyOwnAiText" xml:space="preserve">
+        <value>The agent you already use reads your code, on your AI provider's terms, as on any other task. The skill brings in no one else.</value>
+    </data>
+    <data name="FeatureAuditPrivacyNothing" xml:space="preserve">
+        <value>Nothing reaches us</value>
+    </data>
+    <data name="FeatureAuditPrivacyNothingText" xml:space="preserve">
+        <value>No telemetry and no logs on our side: nothing about the review is sent to us. Only the fit check it offers at the end asks us, if you say yes, and it never sends your code.</value>
+    </data>
+    <data name="FeatureAuditPrivacyReads" xml:space="preserve">
+        <value>It only reads</value>
+    </data>
+    <data name="FeatureAuditPrivacyReadsText" xml:space="preserve">
+        <value>It doesn't install, build, run or deploy anything, and changes none of your files.</value>
+    </data>
+    <data name="FeatureAuditPrivacyFile" xml:space="preserve">
+        <value>A file on your computer</value>
+    </data>
+    <data name="FeatureAuditPrivacyFileText" xml:space="preserve">
+        <value>The report is one HTML file your agent saves on your computer and opens in your browser.</value>
+    </data>
+    <data name="FeatureAuditQuestionFree" xml:space="preserve">
+        <value>Is it free?</value>
+    </data>
+    <data name="FeatureAuditAnswerFree" xml:space="preserve">
+        <value>Yes. Running it uses your own AI agent, so it counts on your AI plan or API usage like any other task you give it.</value>
+    </data>
+    <data name="FeatureAuditQuestionStacks" xml:space="preserve">
+        <value>Which languages and stacks does it work with?</value>
+    </data>
+    <data name="FeatureAuditAnswerStacks" xml:space="preserve">
+        <value>Any. It reads what is there, whether you wrote it by hand, built it with an AI agent or made it on a hosted builder such as Lovable, Bolt, Replit, Base44 or v0. A hosted builder keeps your code on its platform: export it to GitHub or download it first, and the skill tells you how.</value>
+    </data>
+    <data name="FeatureAuditQuestionAll" xml:space="preserve">
+        <value>Does my app need all of it before it goes live?</value>
+    </data>
+    <data name="FeatureAuditAnswerAll" xml:space="preserve">
+        <value>No. A first version needs what its first users can't do without. The weights show what matters most, so you add the rest as your app grows, whatever stage it's at.</value>
+    </data>
+    <data name="FeatureAuditQuestionChanges" xml:space="preserve">
+        <value>Does it change my code?</value>
+    </data>
+    <data name="FeatureAuditAnswerChanges" xml:space="preserve">
+        <value>No. It only reads your files. The one file it writes is its report, which it keeps out of what git picks up.</value>
+    </data>
+    <data name="FeatureAuditQuestionYourself" xml:space="preserve">
+        <value>Why do some features say to check them yourself?</value>
+    </data>
+    <data name="FeatureAuditAnswerYourself" xml:space="preserve">
+        <value>Some things don't live in code: whether backups run at your hosting provider, a penetration test, a status page, your email's DNS records. Your own AI agent can plan and check these too, but it needs more than your source code for them, so they're outside this skill. The report lists them apart, says where each is decided, and leaves them out of the score.</value>
+    </data>
+    <data name="FeatureAuditQuestionScore" xml:space="preserve">
+        <value>How is the score worked out?</value>
+    </data>
+    <data name="FeatureAuditAnswerScore" xml:space="preserve">
+        <value>Every feature has a weight, from 1 for nice to have to 5 for users or the business being hurt without it. Each group's score counts what your project has by that weight, the way Lighthouse scores a page.</value>
+    </data>
+    <data name="FeatureAuditQuestionWho" xml:space="preserve">
+        <value>Who makes it?</value>
+    </data>
+    <data name="FeatureAuditAnswerWho" xml:space="preserve">
+        <value>The team behind bit Fabric. It lives in bit Fabric's public repository on GitHub, where you can read every line of it before you run it.</value>
+    </data>
+    <data name="FeatureAuditQuestionEnd" xml:space="preserve">
+        <value>What does it offer at the end?</value>
+    </data>
+    <data name="FeatureAuditAnswerEnd" xml:space="preserve">
+        <value>To check, as a skeptical reviewer, whether bit Fabric fits your project, and its verdict can be no. Only if you say yes, your AI asks bit Fabric's public MCP server, with a short description of your business and your app, never your code or anything that names you, and reads bit Fabric's license and code on GitHub before it judges. bit Fabric keeps the concerns it was asked about, anonymized, and nothing of its answer.</value>
+    </data>
 </root>

@@ -12627,4 +12627,364 @@
     <data name="AppMenuTermsLine" xml:space="preserve">
         <value>داده‌های شما، حقوق شما و لایسنس</value>
     </data>
+    <data name="FeatureAuditWindowsPowerShell" xml:space="preserve">
+        <value>Windows (PowerShell)</value>
+    </data>
+    <data name="FeatureAuditPageTitle" xml:space="preserve">
+        <value>Feature Audit: اپ‌تان را با AI خودتان با استاندارد تازه بسنجید</value>
+    </data>
+    <data name="FeatureAuditPageDescription" xml:space="preserve">
+        <value>یک Skill رایگان برای AI agent خودتان. پروژه‌تان را با نزدیک به ۵۰۰ ویژگی که امروز از هر اپ انتظار می‌رود می‌سنجد و روی کامپیوتر خودتان نشان می‌دهد چه چیزی کم دارد.</value>
+    </data>
+    <data name="FeatureAuditShareCardAlt" xml:space="preserve">
+        <value>Feature Audit. اپ‌ها استاندارد تازه‌ای دارند. سطح اپ خودتان را بالاتر ببرید. یک Skill رایگان برای AI agent شما: نزدیک به ۵۰۰ ویژگی، برای هر زبان و هر stack.</value>
+    </data>
+    <data name="FeatureAuditEyebrow" xml:space="preserve">
+        <value>Feature Audit، یک Skill رایگان برای AI agent شما</value>
+    </data>
+    <data name="FeatureAuditTitleLine1" xml:space="preserve">
+        <value>اپ‌ها استاندارد تازه‌ای دارند.</value>
+    </data>
+    <data name="FeatureAuditTitleLine2" xml:space="preserve">
+        <value>سطح اپ خودتان را بالاتر ببرید.</value>
+    </data>
+    <data name="FeatureAuditLead" xml:space="preserve">
+        <value>با AI هر کسی می‌تواند اپ بسازد. اپی که فقط «به اندازهٔ کافی خوب» است دیگر کاربرانش را نگه نمی‌دارد: آن‌ها اپ خودشان را می‌سازند، یا سراغ رقیبی می‌روند که با استاندارد ۲۰۲۷ می‌سازد.</value>
+    </data>
+    <data name="FeatureAuditSeeOnGitHub" xml:space="preserve">
+        <value>در GitHub ببینید</value>
+    </data>
+    <data name="FeatureAuditFactFree" xml:space="preserve">
+        <value>رایگان</value>
+    </data>
+    <data name="FeatureAuditFactAnyStack" xml:space="preserve">
+        <value>هر زبان و هر stack</value>
+    </data>
+    <data name="FeatureAuditFactNoTelemetry" xml:space="preserve">
+        <value>بدون telemetry و log در سمت ما</value>
+    </data>
+    <data name="FeatureAuditQrLarge" xml:space="preserve">
+        <value>کد QR در اندازهٔ بزرگ</value>
+    </data>
+    <data name="FeatureAuditQrAlt" xml:space="preserve">
+        <value>کد QR که ⁦{0}⁩ را باز می‌کند</value>
+    </data>
+    <data name="FeatureAuditQrScan" xml:space="preserve">
+        <value>اسکن کنید تا روی گوشی‌تان باز شود</value>
+    </data>
+    <data name="FeatureAuditWhyTitle" xml:space="preserve">
+        <value>استاندارد بالا رفته است</value>
+    </data>
+    <data name="FeatureAuditWhyLead" xml:space="preserve">
+        <value>AI ساختن اپ را سریع و ارزان کرده است، و مردم حالا از هر اپ بیشتر انتظار دارند، نه کمتر.</value>
+    </data>
+    <data name="FeatureAuditChecksTitle" xml:space="preserve">
+        <value>نزدیک به ۵۰۰ ویژگی در ۲۱ گروه</value>
+    </data>
+    <data name="FeatureAuditChecksLead" xml:space="preserve">
+        <value>هر ویژگی وزنی از ۱ (داشتنش خوب است) تا ۵ (بدون آن کاربران یا کسب‌وکار آسیب می‌بینند) دارد، تا مهم‌ترها اول بیایند. ویژگی‌های کسب‌وکار خودتان در این فهرست نیستند: فقط چیزهایی که هر اپ جدی لازم دارد.</value>
+    </data>
+    <data name="FeatureAuditHowTitle" xml:space="preserve">
+        <value>سه قدم تا گزارش شما</value>
+    </data>
+    <data name="FeatureAuditStepInstallText" xml:space="preserve">
+        <value>سه فایل همان‌جا می‌روند که agent شما Skillهایش را می‌خواند. یک جمله به agent شما این کار را برایتان انجام می‌دهد.</value>
+    </data>
+    <data name="FeatureAuditStepRun" xml:space="preserve">
+        <value>اجرایش کنید</value>
+    </data>
+    <data name="FeatureAuditStepRunText" xml:space="preserve">
+        <value>به agent خودتان بگویید feature-audit را اجرا کند. کد، تنظیمات و مستندات شما را می‌خواند و هر ویژگی را با شواهدی که پیدا کرده بررسی می‌کند.</value>
+    </data>
+    <data name="FeatureAuditStepRead" xml:space="preserve">
+        <value>گزارش‌تان را بخوانید</value>
+    </data>
+    <data name="FeatureAuditStepReadText" xml:space="preserve">
+        <value>یک صفحه روی کامپیوتر خودتان: امتیاز هر گروه، کمبودهایی که اول باید برطرف شوند، و آنچه کد نمی‌تواند نشان دهد، مثل تست نفوذ یا رکوردهای DNS ایمیل‌تان.</value>
+    </data>
+    <data name="FeatureAuditReportExample" xml:space="preserve">
+        <value>نمونه‌ای از گزارش</value>
+    </data>
+    <data name="FeatureAuditReportHas" xml:space="preserve">
+        <value>{0} مورد را دارد</value>
+    </data>
+    <data name="FeatureAuditReportMissing" xml:space="preserve">
+        <value>{0} مورد را ندارد</value>
+    </data>
+    <data name="FeatureAuditReportCheck" xml:space="preserve">
+        <value>{0} مورد برای بررسی خودتان</value>
+    </data>
+    <data name="FeatureAuditReportFirst" xml:space="preserve">
+        <value>اول این‌ها را برطرف کنید</value>
+    </data>
+    <data name="FeatureAuditReportOwnData" xml:space="preserve">
+        <value>هر کاربر فقط به داده‌های خودش دسترسی دارد</value>
+    </data>
+    <data name="FeatureAuditWeightOf" xml:space="preserve">
+        <value>وزن {0} از ۵</value>
+    </data>
+    <data name="FeatureAuditWeight" xml:space="preserve">
+        <value>وزن {0}</value>
+    </data>
+    <data name="FeatureAuditReportPasswordReset" xml:space="preserve">
+        <value>بازیابی رمز عبور</value>
+    </data>
+    <data name="FeatureAuditReportNote" xml:space="preserve">
+        <value>یک نمونه. گزارش شما از کد خودتان ساخته می‌شود.</value>
+    </data>
+    <data name="FeatureAuditPrivateTitle" xml:space="preserve">
+        <value>کدتان را فقط AI خودتان می‌خواند</value>
+    </data>
+    <data name="FeatureAuditPrivateLead" xml:space="preserve">
+        <value>این Skill متنی ساده است که agent شما دنبالش می‌کند. پیش از اجرا می‌توانید همه‌اش را بخوانید.</value>
+    </data>
+    <data name="FeatureAuditInstallTitle" xml:space="preserve">
+        <value>در یک دقیقه نصبش کنید</value>
+    </data>
+    <data name="FeatureAuditInstallLead" xml:space="preserve">
+        <value>سه فایل در پروژه‌تان، همان‌جا که agent شما Skillهایش را می‌خواند.</value>
+    </data>
+    <data name="FeatureAuditAskAgent" xml:space="preserve">
+        <value>از agent خودتان بخواهید</value>
+    </data>
+    <data name="FeatureAuditAskAgentText" xml:space="preserve">
+        <value>این خط را در چت agent خودتان، داخل پروژه‌تان، paste کنید. فایل‌ها را می‌گیرد و همان‌جا می‌گذارد که Skillها را می‌خواند.</value>
+    </data>
+    <data name="FeatureAuditCopyYourself" xml:space="preserve">
+        <value>یا خودتان کپی‌شان کنید</value>
+    </data>
+    <data name="FeatureAuditCopyYourselfText" xml:space="preserve">
+        <value>یک خط را در پوشهٔ پروژه‌تان اجرا کنید.</value>
+    </data>
+    <data name="FeatureAuditOtherAgents" xml:space="preserve">
+        <value>agentهای دیگر</value>
+    </data>
+    <data name="FeatureAuditFolders" xml:space="preserve">
+        <value>Claude Code فایل‌های Skill را از ⁦{0}⁩ می‌خواند. Codex،‏ GitHub Copilot،‏ Cursor،‏ Gemini CLI،‏ Antigravity،‏ Junie و Devin آن‌ها را از ⁦{1}⁩ می‌خوانند.</value>
+    </data>
+    <data name="FeatureAuditThenRun" xml:space="preserve">
+        <value>بعد اجرایش کنید</value>
+    </data>
+    <data name="FeatureAuditThenRunTell" xml:space="preserve">
+        <value>پروژه‌تان را در agent خودتان باز کنید و به آن بگویید:</value>
+    </data>
+    <data name="FeatureAuditThenRunText" xml:space="preserve">
+        <value>کدتان را می‌خواند، هر ویژگی را بررسی می‌کند و گزارش را در مرورگرتان باز می‌کند. یک session تازه این بررسی را از کارهای دیگرتان جدا نگه می‌دارد.</value>
+    </data>
+    <data name="FeatureAuditFinalTitle" xml:space="preserve">
+        <value>اپ‌تان را با استاندارد تازه بسنجید</value>
+    </data>
+    <data name="FeatureAuditFinalText" xml:space="preserve">
+        <value>سه فایل، یک جمله به agent شما، و یک گزارش روی کامپیوتر خودتان.</value>
+    </data>
+    <data name="FeatureAuditShowQr" xml:space="preserve">
+        <value>نمایش کد QR این صفحه</value>
+    </data>
+    <data name="FeatureAuditIntro" xml:space="preserve">
+        <value>{0} یک Skill رایگان است که AI agent خودتان روی پروژه‌تان اجرا می‌کند. کد را با نزدیک به ۵۰۰ ویژگی که امروز از اپ‌ها انتظار می‌رود می‌سنجد، از ورود دومرحله‌ای و Force update تا اعلان‌های Push و حقوق GDPR، و در یک صفحه نشان‌تان می‌دهد چه چیزی کم است و اول چه چیزی را اضافه کنید.</value>
+    </data>
+    <data name="FeatureAuditWhyFast" xml:space="preserve">
+        <value>ساختن سریع شد</value>
+    </data>
+    <data name="FeatureAuditWhyFastText" xml:space="preserve">
+        <value>یک AI agent در چند روز یک ایده را به اپی کارا تبدیل می‌کند؛ برای مشتری‌ها و رقبایتان هم، همان‌قدر که برای شما.</value>
+    </data>
+    <data name="FeatureAuditWhyExpectations" xml:space="preserve">
+        <value>انتظارها بالا رفت</value>
+    </data>
+    <data name="FeatureAuditWhyExpectationsText" xml:space="preserve">
+        <value>ورود دومرحله‌ای، اپ برای هر پلتفرم، اعلان، کار بدون اینترنت، نسخه‌ای از داده‌ها هر وقت کاربر بخواهد، صفحهٔ وضعیت وقتی چیزی خراب می‌شود: آنچه فقط بهترین محصولات داشتند، حالا چیزی است که کاربران انتظار دارند.</value>
+    </data>
+    <data name="FeatureAuditWhyReach" xml:space="preserve">
+        <value>بررسی‌اش در دسترس شد</value>
+    </data>
+    <data name="FeatureAuditWhyReachText" xml:space="preserve">
+        <value>همان AI می‌تواند همهٔ این‌ها را یک‌جا روی کد خودتان بررسی کند، بدون استخدام کسی، و پیش از کاربرانتان به شما بگوید چه چیزی کم است.</value>
+    </data>
+    <data name="FeatureAuditGroupPlatforms" xml:space="preserve">
+        <value>پلتفرم‌ها و دستگاه‌ها</value>
+    </data>
+    <data name="FeatureAuditGroupPlatformsExamples" xml:space="preserve">
+        <value>اپ‌های وب، Android،‏ iOS،‏ Windows و macOS،‏ deep link، اپ وب نصب‌شدنی</value>
+    </data>
+    <data name="FeatureAuditGroupIdentityExamples" xml:space="preserve">
+        <value>بازیابی رمز عبور، ورود دومرحله‌ای، Passkey، ورود با شبکه‌های اجتماعی، حذف حساب کاربری</value>
+    </data>
+    <data name="FeatureAuditGroupAccess" xml:space="preserve">
+        <value>دسترسی و tenantها</value>
+    </data>
+    <data name="FeatureAuditGroupAccessExamples" xml:space="preserve">
+        <value>نقش‌ها، بررسی هر کار در سمت سرور، Multi-tenancy</value>
+    </data>
+    <data name="FeatureAuditGroupData" xml:space="preserve">
+        <value>داده و ذخیره‌سازی</value>
+    </data>
+    <data name="FeatureAuditGroupDataExamples" xml:space="preserve">
+        <value>Migrationها، اعتبارسنجی در سمت سرور، تداخل ویرایش‌ها، ذخیرهٔ فایل</value>
+    </data>
+    <data name="FeatureAuditGroupBackend" xml:space="preserve">
+        <value>Backend و APIها</value>
+    </data>
+    <data name="FeatureAuditGroupBackendExamples" xml:space="preserve">
+        <value>کارهای پس‌زمینه و زمان‌بندی‌شده، به‌روزرسانی زنده، تلاش دوباره</value>
+    </data>
+    <data name="FeatureAuditGroupAi" xml:space="preserve">
+        <value>قابلیت‌های AI</value>
+    </data>
+    <data name="FeatureAuditGroupAiExamples" xml:space="preserve">
+        <value>دستیاری که در حد دسترسی کاربر کار انجام می‌دهد، streaming، گفتار</value>
+    </data>
+    <data name="FeatureAuditGroupExperience" xml:space="preserve">
+        <value>تجربهٔ کاربری و زبان‌ها</value>
+    </data>
+    <data name="FeatureAuditGroupExperienceExamples" xml:space="preserve">
+        <value>صفحه‌های واکنش‌گرا، چند زبان، دسترس‌پذیری، حالت تیره</value>
+    </data>
+    <data name="FeatureAuditGroupMessagingExamples" xml:space="preserve">
+        <value>ایمیل‌های تراکنشی، اعلان‌های Push، پیامک</value>
+    </data>
+    <data name="FeatureAuditGroupPaymentsExamples" xml:space="preserve">
+        <value>اشتراک، فاکتور، مالیات بر ارزش افزوده، رسیدگی به رویدادهای پرداخت</value>
+    </data>
+    <data name="FeatureAuditGroupAdmin" xml:space="preserve">
+        <value>مدیریت و پشتیبانی</value>
+    </data>
+    <data name="FeatureAuditGroupAdminExamples" xml:space="preserve">
+        <value>پنل مدیریت، مدیریت کاربران، audit log</value>
+    </data>
+    <data name="FeatureAuditGroupSecurityExamples" xml:space="preserve">
+        <value>خروجی امن، کوئری‌های ایمن در برابر injection،‏ secretها بیرون از کد</value>
+    </data>
+    <data name="FeatureAuditGroupPrivacy" xml:space="preserve">
+        <value>حریم خصوصی و انطباق با قوانین</value>
+    </data>
+    <data name="FeatureAuditGroupPrivacyExamples" xml:space="preserve">
+        <value>سیاست حریم خصوصی، رضایت cookie، دیدن، دانلود و پاک کردن داده‌هایم</value>
+    </data>
+    <data name="FeatureAuditGroupObservability" xml:space="preserve">
+        <value>Observability</value>
+    </data>
+    <data name="FeatureAuditGroupObservabilityExamples" xml:space="preserve">
+        <value>logها در یک جا، ردیابی خطا، health check،‏ uptime</value>
+    </data>
+    <data name="FeatureAuditGroupReleases" xml:space="preserve">
+        <value>انتشار و به‌روزرسانی</value>
+    </data>
+    <data name="FeatureAuditGroupReleasesExamples" xml:space="preserve">
+        <value>Force update، پیشنهاد به‌روزرسانی، feature flag</value>
+    </data>
+    <data name="FeatureAuditGroupPerformance" xml:space="preserve">
+        <value>کارایی و مقیاس</value>
+    </data>
+    <data name="FeatureAuditGroupPerformanceExamples" xml:space="preserve">
+        <value>باز شدن سریع صفحهٔ اول، CDN، فشرده‌سازی، lazy loading</value>
+    </data>
+    <data name="FeatureAuditGroupSeo" xml:space="preserve">
+        <value>SEO و رشد</value>
+    </data>
+    <data name="FeatureAuditGroupSeoExamples" xml:space="preserve">
+        <value>صفحه‌هایی که موتورهای جستجو می‌خوانند، پیش‌نمایش لینک، sitemap،‏ analytics</value>
+    </data>
+    <data name="FeatureAuditGroupTesting" xml:space="preserve">
+        <value>تست و کیفیت</value>
+    </data>
+    <data name="FeatureAuditGroupTestingExamples" xml:space="preserve">
+        <value>تست‌های Unit،‏ Integration و UI، بررسی پیش از merge</value>
+    </data>
+    <data name="FeatureAuditGroupDevOps" xml:space="preserve">
+        <value>DevOps و تحویل</value>
+    </data>
+    <data name="FeatureAuditGroupDevOpsExamples" xml:space="preserve">
+        <value>CI/CD، محیط Test، دامنهٔ خودتان، containerها</value>
+    </data>
+    <data name="FeatureAuditGroupAiReady" xml:space="preserve">
+        <value>توسعهٔ آماده برای AI</value>
+    </data>
+    <data name="FeatureAuditGroupAiReadyExamples" xml:space="preserve">
+        <value>دستورالعمل‌ها و Skillها برای AI agentها، بدون وابستگی به یک شرکت AI</value>
+    </data>
+    <data name="FeatureAuditGroupIntegrations" xml:space="preserve">
+        <value>یکپارچه‌سازی و همکاری</value>
+    </data>
+    <data name="FeatureAuditGroupIntegrationsExamples" xml:space="preserve">
+        <value>Slack و Teams،‏ Zapier و n8n، همگام‌سازی تقویم</value>
+    </data>
+    <data name="FeatureAuditGroupArchitecture" xml:space="preserve">
+        <value>معماری</value>
+    </data>
+    <data name="FeatureAuditGroupArchitectureExamples" xml:space="preserve">
+        <value>یک codebase برای همهٔ پلتفرم‌ها، یک کتابخانهٔ component</value>
+    </data>
+    <data name="FeatureAuditPrivacyOwnAi" xml:space="preserve">
+        <value>AI خودتان آن را می‌خواند</value>
+    </data>
+    <data name="FeatureAuditPrivacyOwnAiText" xml:space="preserve">
+        <value>همان agentی که از قبل به کار می‌برید کدتان را می‌خواند، با شرایط ارائه‌دهندهٔ AI خودتان، مثل هر کار دیگری. این Skill پای هیچ کس دیگری را به میان نمی‌آورد.</value>
+    </data>
+    <data name="FeatureAuditPrivacyNothing" xml:space="preserve">
+        <value>چیزی به ما نمی‌رسد</value>
+    </data>
+    <data name="FeatureAuditPrivacyNothingText" xml:space="preserve">
+        <value>نه telemetry، نه log در سمت ما: هیچ چیزی از این بررسی برای ما فرستاده نمی‌شود. فقط بررسی‌ای که در پایان پیشنهاد می‌کند، اگر قبول کنید، از ما سؤال می‌پرسد، و آن هم هرگز کدتان را نمی‌فرستد.</value>
+    </data>
+    <data name="FeatureAuditPrivacyReads" xml:space="preserve">
+        <value>فقط می‌خواند</value>
+    </data>
+    <data name="FeatureAuditPrivacyReadsText" xml:space="preserve">
+        <value>چیزی نصب، build، اجرا یا deploy نمی‌کند و هیچ‌کدام از فایل‌هایتان را تغییر نمی‌دهد.</value>
+    </data>
+    <data name="FeatureAuditPrivacyFile" xml:space="preserve">
+        <value>یک فایل روی کامپیوتر خودتان</value>
+    </data>
+    <data name="FeatureAuditPrivacyFileText" xml:space="preserve">
+        <value>گزارش یک فایل HTML است که agent شما روی کامپیوترتان ذخیره می‌کند و در مرورگرتان باز می‌کند.</value>
+    </data>
+    <data name="FeatureAuditQuestionFree" xml:space="preserve">
+        <value>رایگان است؟</value>
+    </data>
+    <data name="FeatureAuditAnswerFree" xml:space="preserve">
+        <value>بله. اجرایش با AI agent خودتان است، پس مثل هر کار دیگری که به آن می‌دهید، از پلن AI یا مصرف API شما حساب می‌شود.</value>
+    </data>
+    <data name="FeatureAuditQuestionStacks" xml:space="preserve">
+        <value>با کدام زبان‌ها و stackها کار می‌کند؟</value>
+    </data>
+    <data name="FeatureAuditAnswerStacks" xml:space="preserve">
+        <value>با همه. هر چه هست را می‌خواند، چه خودتان نوشته باشید، چه با یک AI agent ساخته باشید یا روی یک hosted builder مثل Lovable،‏ Bolt،‏ Replit،‏ Base44 یا v0. یک hosted builder کدتان را روی پلتفرم خودش نگه می‌دارد: اول آن را به GitHub بفرستید یا دانلودش کنید؛ این Skill می‌گوید چطور.</value>
+    </data>
+    <data name="FeatureAuditQuestionAll" xml:space="preserve">
+        <value>اپ من پیش از انتشار به همهٔ این‌ها نیاز دارد؟</value>
+    </data>
+    <data name="FeatureAuditAnswerAll" xml:space="preserve">
+        <value>نه. نسخهٔ اول چیزهایی را لازم دارد که اولین کاربرانش بدون آن‌ها کارشان راه نمی‌افتد. وزن‌ها نشان می‌دهند چه چیزی مهم‌تر است، تا بقیه را با رشد اپ‌تان اضافه کنید، در هر مرحله‌ای که باشد.</value>
+    </data>
+    <data name="FeatureAuditQuestionChanges" xml:space="preserve">
+        <value>کدم را تغییر می‌دهد؟</value>
+    </data>
+    <data name="FeatureAuditAnswerChanges" xml:space="preserve">
+        <value>نه. فقط فایل‌هایتان را می‌خواند. تنها فایلی که می‌نویسد گزارشش است، و آن را از دید git بیرون نگه می‌دارد.</value>
+    </data>
+    <data name="FeatureAuditQuestionYourself" xml:space="preserve">
+        <value>چرا بعضی ویژگی‌ها می‌گویند خودتان بررسی‌شان کنید؟</value>
+    </data>
+    <data name="FeatureAuditAnswerYourself" xml:space="preserve">
+        <value>بعضی چیزها در کد نیستند: اینکه backupها در سرویس میزبانی‌تان اجرا می‌شوند یا نه، تست نفوذ، صفحهٔ وضعیت، رکوردهای DNS ایمیل‌تان. AI agent خودتان این‌ها را هم می‌تواند برنامه‌ریزی و بررسی کند، ولی برایشان به چیزی بیش از سورس کد نیاز دارد، پس بیرون از این Skill هستند. گزارش آن‌ها را جدا فهرست می‌کند، می‌گوید هر کدام کجا تعیین می‌شود، و در امتیاز حسابشان نمی‌کند.</value>
+    </data>
+    <data name="FeatureAuditQuestionScore" xml:space="preserve">
+        <value>امتیاز چطور حساب می‌شود؟</value>
+    </data>
+    <data name="FeatureAuditAnswerScore" xml:space="preserve">
+        <value>هر ویژگی وزنی دارد، از ۱ برای «داشتنش خوب است» تا ۵ برای «بدون آن کاربران یا کسب‌وکار آسیب می‌بینند». امتیاز هر گروه آنچه را پروژه‌تان دارد با همین وزن‌ها حساب می‌کند، همان‌طور که Lighthouse به یک صفحه امتیاز می‌دهد.</value>
+    </data>
+    <data name="FeatureAuditQuestionWho" xml:space="preserve">
+        <value>چه کسی آن را می‌سازد؟</value>
+    </data>
+    <data name="FeatureAuditAnswerWho" xml:space="preserve">
+        <value>تیم سازندهٔ bit Fabric. در ریپازیتوری عمومی bit Fabric در GitHub است و پیش از اجرا می‌توانید تک‌تک خط‌هایش را بخوانید.</value>
+    </data>
+    <data name="FeatureAuditQuestionEnd" xml:space="preserve">
+        <value>در پایان چه پیشنهادی می‌دهد؟</value>
+    </data>
+    <data name="FeatureAuditAnswerEnd" xml:space="preserve">
+        <value>اینکه مثل یک بازبین سخت‌گیر بررسی کند bit Fabric به پروژهٔ شما می‌خورد یا نه، و جوابش می‌تواند منفی باشد. فقط اگر قبول کنید، AI شما از MCP server عمومی bit Fabric می‌پرسد، با توضیح کوتاهی از کسب‌وکار و اپ‌تان، و هرگز با کدتان یا چیزی که نامی از شما ببرد، و پیش از قضاوت، license و کد bit Fabric را در GitHub می‌خواند. bit Fabric دغدغه‌هایی را که از آن پرسیده شده، بی‌نام نگه می‌دارد و هیچ چیزی از جوابش را نگه نمی‌دارد.</value>
+    </data>
 </root>
