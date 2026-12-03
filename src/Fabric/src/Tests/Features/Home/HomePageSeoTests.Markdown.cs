@@ -121,24 +121,26 @@ public partial class HomePageSeoTests
             await File.WriteAllTextAsync(Path.Combine(dump, "llms-full.txt"), full, TestContext.CancellationToken);
         }
 
-        foreach (var page in pages.Where(page => PageMarkdown.RepeatedPages.Contains(page) is false))
+        foreach (var page in pages.Where(page => PageMarkdown.LeftOutPages.Contains(page) is false))
         {
             Assert.Contains($"url: {origin}/en-US{(page is "/" ? "/" : page)}\n", full, $"/llms-full.txt has {page}.");
         }
 
         // /privacy-policy is /terms again, so the whole site has it once; its own copy still answers above.
         Assert.DoesNotContain($"url: {origin}/en-US{PageUrls.PrivacyPolicy}\n", full, "/llms-full.txt has the terms page once.");
+        // /feature-audit is a free skill for any project rather than bit Fabric, and its own copy keeps it.
+        Assert.DoesNotContain($"url: {origin}/en-US{PageUrls.FeatureAudit}\n", full, "/llms-full.txt leaves out the Feature Audit page.");
 
         // An AI that reads only the start of the file still reads what bit Fabric is, its price, the company and its terms.
         var starts = PageMarkdown.FirstPages.Select(page => full.IndexOf($"url: {origin}/en-US{(page is "/" ? "/" : page)}\n", StringComparison.Ordinal)).ToArray();
-        var others = pages.Where(page => PageMarkdown.FirstPages.Contains(page) is false && PageMarkdown.RepeatedPages.Contains(page) is false)
+        var others = pages.Where(page => PageMarkdown.FirstPages.Contains(page) is false && PageMarkdown.LeftOutPages.Contains(page) is false)
                           .Min(page => full.IndexOf($"url: {origin}/en-US{page}\n", StringComparison.Ordinal));
         Assert.AreSequenceEqual(starts.Order().ToArray(), starts, "/llms-full.txt starts with the home, pricing, trust and terms pages, in that order.");
         Assert.IsLessThan(others, starts[^1], "Every other page comes after them.");
 
         // The pages for starting a project come last, so their commands don't come before what bit Fabric is for.
         var ends = PageMarkdown.LastPages.Select(page => full.IndexOf($"url: {origin}/en-US{page}\n", StringComparison.Ordinal)).ToArray();
-        var middle = pages.Where(page => PageMarkdown.FirstPages.Contains(page) is false && PageMarkdown.LastPages.Contains(page) is false && PageMarkdown.RepeatedPages.Contains(page) is false)
+        var middle = pages.Where(page => PageMarkdown.FirstPages.Contains(page) is false && PageMarkdown.LastPages.Contains(page) is false && PageMarkdown.LeftOutPages.Contains(page) is false)
                           .Max(page => full.IndexOf($"url: {origin}/en-US{page}\n", StringComparison.Ordinal));
         Assert.AreSequenceEqual(ends.Order().ToArray(), ends, "/llms-full.txt ends with the new project, setup and bit CLI pages, in that order.");
         Assert.IsGreaterThan(middle, ends[0], "They come after every other page.");

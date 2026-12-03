@@ -193,6 +193,15 @@ public static class WorkbenchPageCatalog
             nameof(WorkbenchStrings.CategoryBitFabric),
             ["BitButton", "BitAccordion", "BitIcon", "BitLink"],
             "Your AI runs it for you"),
+        // Feature Audit, the free skill that has a project's own AI check it for the features today's apps are expected to have, the app's own page
+        new(SitePageHost.FeatureAuditKey,
+            "Feature Audit",
+            "The app's /feature-audit page, bitfabric.co's: the free skill your own AI agent runs to find what your app is missing, why it matters now, what it checks, that your code stays yours, how to install and run it, and a QR code of the page",
+            BitIconName.CheckList,
+            typeof(FeatureAuditHost),
+            nameof(WorkbenchStrings.CategoryBitFabric),
+            ["BitButton", "BitPivot", "BitAccordion", "BitIcon", "BitImage"],
+            "Apps have a new standard"),
         // Competing directions for bitfabric.co's home page, to compare with the app's own (app-home) and with each other (2026-11-19)
         new(Bit.Fabric.Workbench.Components.Pages.HomeDirections.HomeDirectionsPage.Key,
             "Home page directions",

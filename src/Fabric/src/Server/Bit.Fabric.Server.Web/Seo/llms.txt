@@ -18,7 +18,7 @@ What it costs: every new project starts with a 30-day trial, with no account and
 
 If bit Fabric stops: your app and its database keep running on your server, your code stays in your repository, and the pipeline keeps building and deploying it. Only what runs on bitfabric.co stops: monitoring, alerts and status pages. The app's health report is plain HTTP any other monitor can read, and the health history and SLA reports can be exported.
 
-Every page below, as Markdown in one file: [llms-full.txt]({{Origin}}/llms-full.txt). Each page also has its own copy at its address without the language, ending in .txt, like [features.txt]({{Origin}}/features.txt), and the home page at [index.txt]({{Origin}}/index.txt).
+Every page below but Feature Audit, as Markdown in one file: [llms-full.txt]({{Origin}}/llms-full.txt). Each page also has its own copy at its address without the language, ending in .txt, like [features.txt]({{Origin}}/features.txt), and the home page at [index.txt]({{Origin}}/index.txt).
 
 ## Start
 
@@ -46,3 +46,4 @@ Every page below, as Markdown in one file: [llms-full.txt]({{Origin}}/llms-full.
 
 - [Everything on one page]({{Origin}}/en-US/contents): the home page as it was until 18 November 2026, every band of it.
 - [A live admin panel](https://adminpanel.bitfabric.co/): an app made from the same starting point, to see how complete day one can be.
+- [Feature Audit]({{Origin}}/en-US/feature-audit): a free skill your own AI agent runs on any project, in any language or stack, to see which of nearly 500 features today's apps are expected to have it lacks, in a report on your own computer; how to install it in Claude Code, Codex, GitHub Copilot, Cursor, Gemini CLI or any other agent.
