@@ -1,3 +1,4 @@
+using System.Globalization;
 using Bit.Fabric.Client.Core.Components.Pages.Monitoring;
 using Bit.Fabric.Shared.Features.Diagnostic;
 using Bit.Fabric.Shared.Features.Monitoring;
@@ -47,6 +48,31 @@ public class ProjectHistoryTabTests
         Assert.Contains(label => label.Contains("not in the app's report that day", StringComparison.Ordinal), search, "The days between the project's first and the part's.");
         Assert.Contains(label => label.Contains("not watched yet", StringComparison.Ordinal), search, "The days before the project was watched.");
         Assert.Contains("worked all day", search[^1]);
+    }
+
+    /// <summary>An app down for a few minutes in 90 days reads just under 100%, as its card does, never rounded up to it beside a red day.</summary>
+    [TestMethod]
+    public async Task AFewMinutesDown_Should_ReadUnder100Percent()
+    {
+        var now = DateTimeOffset.UtcNow;
+
+        var controller = A.Fake<IProjectIncidentsController>();
+        A.CallTo(() => controller.GetHistory(A<ProjectHistoryRequestDto>._, A<CancellationToken>._)).Returns(new ProjectHistoryDto
+        {
+            WatchedSince = now.AddDays(-120),
+            Incidents = [new() { Id = Guid.NewGuid(), Impact = ProjectHealth.Down, StartedAt = now.AddDays(-2), EndedAt = now.AddDays(-2).AddMinutes(6) }]
+        });
+
+        await using var server = new AppTestServer();
+        await server.Build(configureTestWebAppServices: services => services.Replace(ServiceDescriptor.Singleton(controller))).Start(TestContext.CancellationToken);
+        await using var ctx = server.CreateBunitContext();
+
+        var cut = ctx.Render<ProjectHistory>(parameters => parameters.Add(p => p.Project, new MonitoringDto { Id = Guid.NewGuid(), Name = "Bluebird" }));
+
+        cut.WaitForAssertion(() => Assert.IsNotEmpty(cut.FindAll(".row-uptime")));
+        var uptime = cut.Find(".row-uptime").TextContent.Trim();
+        Assert.AreNotEqual("100%", uptime);
+        Assert.StartsWith(99.99.ToString(CultureInfo.CurrentCulture), uptime);
     }
 
     public Microsoft.VisualStudio.TestTools.UnitTesting.TestContext TestContext { get; set; } = default!;

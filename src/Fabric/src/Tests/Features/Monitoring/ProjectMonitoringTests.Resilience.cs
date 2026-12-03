@@ -4,6 +4,7 @@ using Bit.Fabric.Shared.Features.Diagnostic;
 using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 using Bunit;
+using Microsoft.AspNetCore.Components.Authorization;
 
 namespace Bit.Fabric.Tests.Features.Monitoring;
 
@@ -250,7 +251,8 @@ public partial class ProjectMonitoringTests
             await storage.SetItem(key, await client.Services.GetRequiredService<IStorageService>().GetItem(key));
         }
 
-        var cut = ctx.Render<Bit.Fabric.Client.Core.Components.Pages.Monitoring.ProjectPage>(parameters => parameters.Add(p => p.ProjectId, project.ProjectId));
+        var cut = ctx.Render<CascadingAuthenticationState>(parameters => parameters
+            .AddChildContent<Bit.Fabric.Client.Core.Components.Pages.Monitoring.ProjectPage>(page => page.Add(p => p.ProjectId, project.ProjectId)));
 
         cut.WaitForAssertion(() => Assert.AreEqual("tone-ok", ProjectEnvironmentsTests.ToneOf(cut.Find("nav.environments .environment"))));
         Assert.IsNull(ProjectEnvironmentsTests.ConnectionOf(cut.Find("nav.environments .environment")), "Connected: nothing to say of it.");

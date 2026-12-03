@@ -54,6 +54,7 @@
     <Project Path="src/Client/Bit.Fabric.Client.Core/Bit.Fabric.Client.Core.csproj" />
     <Project Path="src/Client/Bit.Fabric.Client.Films/Bit.Fabric.Client.Films.csproj" />
     <Project Path="src/Client/Bit.Fabric.Client.Diagrams/Bit.Fabric.Client.Diagrams.csproj" />
+    <Project Path="src/Client/Bit.Fabric.Client.Samples/Bit.Fabric.Client.Samples.csproj" />
     <Project Path="src/Client/Bit.Fabric.Client.Maui/Bit.Fabric.Client.Maui.csproj">
       <Build Solution="DebugBlazorServer|*" Project="false" />
       <Deploy Solution="Debug|*" />

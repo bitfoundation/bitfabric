@@ -72,7 +72,6 @@
     gap: 0.75rem;
 }
 
-.pitch,
 .empty,
 .team {
     max-width: 36rem;
@@ -122,13 +121,37 @@
     padding-top: 1rem;
 }
 
-.project-stub {
+.sample {
+    width: 100%;
+    max-width: 36rem;
+    margin-inline: auto;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 0.75rem;
+    gap: 1rem;
+}
+
+.invitation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
     padding: 1rem;
     border-radius: $bit-shape-radius-surface;
-    border: 1px dashed $bit-color-border-secondary;
+    border: 1px solid $bit-color-border-secondary;
     background-color: $bit-color-background-primary;
+    box-shadow: $bit-box-shadow-card;
+
+    .pitch-mark {
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 0.75rem;
+    }
+}
+
+.invitation-text {
+    flex: 1 1 14rem;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
 }

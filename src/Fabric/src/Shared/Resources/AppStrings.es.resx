@@ -5785,9 +5785,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="MonitoringPitchTitle" xml:space="preserve">
     <value>Sabe si tu aplicación funciona antes de que te lo digan tus clientes</value>
   </data>
-  <data name="MonitoringPitchText" xml:space="preserve">
-    <value>Inicia sesión para supervisar tu aplicación y obtener los escáneres de seguridad, rendimiento y SEO, y mucho más.</value>
-  </data>
   <data name="MonitoringLoadingYourProjects" xml:space="preserve">
     <value>Cargando tus proyectos</value>
   </data>

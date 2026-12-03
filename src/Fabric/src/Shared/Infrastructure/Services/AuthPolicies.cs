@@ -36,4 +36,11 @@ public class AuthPolicies
     /// meaning the access token contains the <see cref="AppClaimTypes.TENANT_ID"/> claim.
     /// </summary>
     public const string TENANT_SELECTED = nameof(TENANT_SELECTED);
+
+    /// <summary>
+    /// <see cref="TENANT_SELECTED"/>, or nobody signed in: a page a visitor sees a sample of, such as a project's page
+    /// (bitfabric-internal/specs/monitoring.md, Its menu item shows to everyone, and a visitor sees a sample project).
+    /// The page itself sends a visitor to sign in for anything else.
+    /// </summary>
+    public const string TENANT_SELECTED_OR_VISITOR = nameof(TENANT_SELECTED_OR_VISITOR);
 }

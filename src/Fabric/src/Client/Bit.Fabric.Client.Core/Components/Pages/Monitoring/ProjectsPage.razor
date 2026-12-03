@@ -5,129 +5,121 @@
 <AppPageData Title="@Localizer[nameof(AppStrings.MonitoringProjects)]" PageTitle="@Localizer[nameof(AppStrings.MonitoringYourProjects)]" />
 
 <div class="projects-page">
-    <AuthorizeView>
-        <NotAuthorized>
-            @* The menu item shows to everyone; signed out, the page says what signing in gives. *@
-            <section class="pitch" aria-labelledby="pitch-title">
-                <span class="pitch-mark" aria-hidden="true"><BitIcon IconName="@BitIconName.Health" Size="BitSize.Large" /></span>
-                <BitText Typography="BitTypography.H5" Element="h2" Id="pitch-title">@Localizer[nameof(AppStrings.MonitoringPitchTitle)]</BitText>
-                <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringPitchText)]</BitText>
+    @if (isLoading)
+    {
+        <div class="grid" aria-busy="true">
+            @for (var i = 0; i < 3; i++)
+            {
+                <BitShimmer Height="14rem" Radius="0.75rem" Label="@(i is 0 ? Localizer[nameof(AppStrings.MonitoringLoadingYourProjects)] : null)" />
+            }
+        </div>
+    }
+    else if (hasTeam is false)
+    {
+        @* A project belongs to a team, so someone without one makes it first, in one step. *@
+        <section class="team" aria-labelledby="team-title">
+            <BitText Typography="BitTypography.H6" Element="h2" Id="team-title">@Localizer[nameof(AppStrings.MonitoringFirstATeam)]</BitText>
+            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringFirstATeamHelp)]</BitText>
+            <div class="team-form">
+                <BitTextField @bind-Value="teamName" Immediate Label="@Localizer[nameof(AppStrings.MonitoringTeamName)]" MaxLength="64" Class="team-name" />
+                <BitButton IconName="@BitIconName.People" Loading="isCreatingTeam" Disabled="@string.IsNullOrWhiteSpace(teamName)"
+                           OnClick="WrapHandled(CreateTeam)">@Localizer[nameof(AppStrings.MonitoringCreateTheTeam)]</BitButton>
+            </div>
+        </section>
+    }
+    else if (isVisitor)
+    {
+        @* The menu item shows to everyone; signed out, the page shows the sample project, under an invitation in place of the
+           tabs' headers and without Add a project. *@
+        <div class="sample">
+            <section class="invitation" aria-labelledby="invitation-title">
+                <span class="pitch-mark" aria-hidden="true"><BitIcon IconName="@BitIconName.Health" /></span>
+                <div class="invitation-text">
+                    <BitText Typography="BitTypography.Subtitle1" Element="h2" Id="invitation-title">@Localizer[nameof(AppStrings.MonitoringSampleTitle)]</BitText>
+                    <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringSampleText)]</BitText>
+                </div>
                 <BitButton Href="@SignInUrl" IconName="@BitIconName.Signin">@Localizer[nameof(AppStrings.SignIn)]</BitButton>
             </section>
-        </NotAuthorized>
-        <Authorized>
-            @if (isLoading)
-            {
-                <div class="grid" aria-busy="true">
-                    @for (var i = 0; i < 3; i++)
-                    {
-                        <BitShimmer Height="14rem" Radius="0.75rem" Label="@(i is 0 ? Localizer[nameof(AppStrings.MonitoringLoadingYourProjects)] : null)" />
-                    }
-                </div>
-            }
-            else if (hasTeam is false)
-            {
-                @* A project belongs to a team, so someone without one makes it first, in one step. *@
-                <section class="team" aria-labelledby="team-title">
-                    <BitText Typography="BitTypography.H6" Element="h2" Id="team-title">@Localizer[nameof(AppStrings.MonitoringFirstATeam)]</BitText>
-                    <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringFirstATeamHelp)]</BitText>
-                    <div class="team-form">
-                        <BitTextField @bind-Value="teamName" Immediate Label="@Localizer[nameof(AppStrings.MonitoringTeamName)]" MaxLength="64" Class="team-name" />
-                        <BitButton IconName="@BitIconName.People" Loading="isCreatingTeam" Disabled="@string.IsNullOrWhiteSpace(teamName)"
-                                   OnClick="WrapHandled(CreateTeam)">@Localizer[nameof(AppStrings.MonitoringCreateTheTeam)]</BitButton>
-                    </div>
-                </section>
-            }
-            else if (projects.Count is 0)
-            {
-                <section class="empty" aria-labelledby="empty-title">
-                    <span class="pitch-mark" aria-hidden="true"><BitIcon IconName="@BitIconName.Health" Size="BitSize.Large" /></span>
-                    <BitText Typography="BitTypography.H6" Element="h2" Id="empty-title">@Localizer[nameof(AppStrings.MonitoringAddYourFirstApp)]</BitText>
-                    <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringAddYourFirstAppHelp)]</BitText>
+            <ProjectCards Projects="sample" />
+        </div>
+    }
+    else if (projects.Count is 0)
+    {
+        <section class="empty" aria-labelledby="empty-title">
+            <span class="pitch-mark" aria-hidden="true"><BitIcon IconName="@BitIconName.Health" Size="BitSize.Large" /></span>
+            <BitText Typography="BitTypography.H6" Element="h2" Id="empty-title">@Localizer[nameof(AppStrings.MonitoringAddYourFirstApp)]</BitText>
+            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringAddYourFirstAppHelp)]</BitText>
+            <BitButton Href="@PageUrls.AddProject" IconName="@BitIconName.Add">@Localizer[nameof(AppStrings.MonitoringAddAProject)]</BitButton>
+            <ol class="steps">
+                <li><span class="step-number" aria-hidden="true">1</span>@Localizer[nameof(AppStrings.MonitoringStepTypeTheAddress)]</li>
+                <li><span class="step-number" aria-hidden="true">2</span>@Localizer[nameof(AppStrings.MonitoringStepApproveInYourApp)]</li>
+                <li><span class="step-number" aria-hidden="true">3</span>@Localizer[nameof(AppStrings.MonitoringStepSeeEveryPart)]</li>
+            </ol>
+        </section>
+        @if (sample.Count > 0)
+        {
+            <section class="sample" aria-labelledby="sample-title">
+                <BitText Typography="BitTypography.Subtitle2" Element="h2" Id="sample-title" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringSampleUntilThen)]</BitText>
+                <ProjectCards Projects="sample" />
+            </section>
+        }
+    }
+    else
+    {
+        var visible = Visible().ToArray();
+
+        @* The tabs' headers only; the page draws the open one below, in the address so it can be shared. *@
+        <BitPivot HeaderOnly SelectedKey="@SelectedTab" SelectedKeyChanged="@((string? key) => OpenTab(key))" Class="tabs">
+            <BitPivotItem Key="@ProjectsTab" HeaderText="@Localizer[nameof(AppStrings.MonitoringProjects)]" IconName="@BitIconName.Health" />
+            <BitPivotItem Key="@LicensesTab" HeaderText="@Localizer[nameof(AppStrings.Licenses)]" IconName="@BitIconName.Certificate" />
+        </BitPivot>
+
+        @if (SelectedTab == LicensesTab)
+        {
+            <ProjectLicenses Projects="projects" />
+        }
+        else
+        {
+            <div class="tab">
+                <div class="toolbar">
+                    <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">
+                        @(NeedsAttention is 0 ? Localizer[nameof(AppStrings.MonitoringAllProjectsFine), projects.Count] : Localizer[nameof(AppStrings.MonitoringProjectsNeedYou), NeedsAttention, projects.Count])
+                    </BitText>
                     <BitButton Href="@PageUrls.AddProject" IconName="@BitIconName.Add">@Localizer[nameof(AppStrings.MonitoringAddAProject)]</BitButton>
-                    <ol class="steps">
-                        <li><span class="step-number" aria-hidden="true">1</span>@Localizer[nameof(AppStrings.MonitoringStepTypeTheAddress)]</li>
-                        <li><span class="step-number" aria-hidden="true">2</span>@Localizer[nameof(AppStrings.MonitoringStepApproveInYourApp)]</li>
-                        <li><span class="step-number" aria-hidden="true">3</span>@Localizer[nameof(AppStrings.MonitoringStepSeeEveryPart)]</li>
-                    </ol>
-                </section>
-            }
-            else
-            {
-                var visible = Visible().ToArray();
-
-                @* The tabs' headers only; the page draws the open one below, in the address so it can be shared. *@
-                <BitPivot HeaderOnly SelectedKey="@SelectedTab" SelectedKeyChanged="@((string? key) => OpenTab(key))" Class="tabs">
-                    <BitPivotItem Key="@ProjectsTab" HeaderText="@Localizer[nameof(AppStrings.MonitoringProjects)]" IconName="@BitIconName.Health" />
-                    <BitPivotItem Key="@LicensesTab" HeaderText="@Localizer[nameof(AppStrings.Licenses)]" IconName="@BitIconName.Certificate" />
-                </BitPivot>
-
-                @if (SelectedTab == LicensesTab)
+                </div>
+                @if (NeedsAttention > 0 || projects.Count > SearchFrom)
                 {
-                    <ProjectLicenses Projects="projects" />
+                    @* From the approved design: only what needs you, and a search once there are more cards than a screen holds. *@
+                    <div class="filters-bar">
+                        <div class="filters" role="group" aria-label="@Localizer[nameof(AppStrings.MonitoringShowProjects)]">
+                            <BitTag Variant="BitVariant.Outline" Shape="BitShape.Pill" Color="BitColor.Primary"
+                                    Text="@Localizer[nameof(AppStrings.MonitoringLabelWithCount), Localizer[nameof(AppStrings.All)], projects.Count]"
+                                    Selected="@(onlyAttention is false)" SelectedChanged="@(_ => onlyAttention = false)" />
+                            <BitTag Variant="BitVariant.Outline" Shape="BitShape.Pill" Color="@(NeedsAttention > 0 ? BitColor.Error : BitColor.Primary)"
+                                    Text="@Localizer[nameof(AppStrings.MonitoringLabelWithCount), Localizer[nameof(AppStrings.MonitoringNeedsAttention)], NeedsAttention]"
+                                    Disabled="@(NeedsAttention is 0)"
+                                    Selected="onlyAttention" SelectedChanged="@(_ => onlyAttention = true)" />
+                        </div>
+                        @if (projects.Count > SearchFrom)
+                        {
+                            <BitSearchBox @bind-Value="search" Immediate DebounceTime="200" Placeholder="@Localizer[nameof(AppStrings.MonitoringSearchProjects)]"
+                                          AriaLabel="@Localizer[nameof(AppStrings.MonitoringSearchProjects)]" Class="search" />
+                        }
+                    </div>
+                }
+                @if (visible.Length is 0)
+                {
+                    <BitStack HorizontalAlign="BitAlignment.Center" Gap="0.5rem" Padding="3rem 1rem">
+                        <BitIcon IconName="@BitIconName.Search" Size="BitSize.Large" Color="BitColor.SecondaryForeground" />
+                        <BitText Typography="BitTypography.Subtitle1">@Localizer[nameof(AppStrings.MonitoringNoProjectMatches)]</BitText>
+                        <BitButton Variant="BitVariant.Text" OnClick="ShowAll">@Localizer[nameof(AppStrings.MonitoringShowAllProjects)]</BitButton>
+                    </BitStack>
                 }
                 else
                 {
-                        <div class="tab">
-                            <div class="toolbar">
-                                <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">
-                                    @(NeedsAttention is 0 ? Localizer[nameof(AppStrings.MonitoringAllProjectsFine), projects.Count] : Localizer[nameof(AppStrings.MonitoringProjectsNeedYou), NeedsAttention, projects.Count])
-                                </BitText>
-                                <BitButton Href="@PageUrls.AddProject" IconName="@BitIconName.Add">@Localizer[nameof(AppStrings.MonitoringAddAProject)]</BitButton>
-                            </div>
-                            @if (NeedsAttention > 0 || projects.Count > SearchFrom)
-                            {
-                                @* From the approved design: only what needs you, and a search once there are more cards than a screen holds. *@
-                                <div class="filters-bar">
-                                    <div class="filters" role="group" aria-label="@Localizer[nameof(AppStrings.MonitoringShowProjects)]">
-                                        <BitTag Variant="BitVariant.Outline" Shape="BitShape.Pill" Color="BitColor.Primary"
-                                                Text="@Localizer[nameof(AppStrings.MonitoringLabelWithCount), Localizer[nameof(AppStrings.All)], projects.Count]"
-                                                Selected="@(onlyAttention is false)" SelectedChanged="@(_ => onlyAttention = false)" />
-                                        <BitTag Variant="BitVariant.Outline" Shape="BitShape.Pill" Color="@(NeedsAttention > 0 ? BitColor.Error : BitColor.Primary)"
-                                                Text="@Localizer[nameof(AppStrings.MonitoringLabelWithCount), Localizer[nameof(AppStrings.MonitoringNeedsAttention)], NeedsAttention]"
-                                                Disabled="@(NeedsAttention is 0)"
-                                                Selected="onlyAttention" SelectedChanged="@(_ => onlyAttention = true)" />
-                                    </div>
-                                    @if (projects.Count > SearchFrom)
-                                    {
-                                        <BitSearchBox @bind-Value="search" Immediate DebounceTime="200" Placeholder="@Localizer[nameof(AppStrings.MonitoringSearchProjects)]"
-                                                      AriaLabel="@Localizer[nameof(AppStrings.MonitoringSearchProjects)]" Class="search" />
-                                    }
-                                </div>
-                            }
-                            @if (visible.Length is 0)
-                            {
-                                <BitStack HorizontalAlign="BitAlignment.Center" Gap="0.5rem" Padding="3rem 1rem">
-                                    <BitIcon IconName="@BitIconName.Search" Size="BitSize.Large" Color="BitColor.SecondaryForeground" />
-                                    <BitText Typography="BitTypography.Subtitle1">@Localizer[nameof(AppStrings.MonitoringNoProjectMatches)]</BitText>
-                                    <BitButton Variant="BitVariant.Text" OnClick="ShowAll">@Localizer[nameof(AppStrings.MonitoringShowAllProjects)]</BitButton>
-                                </BitStack>
-                            }
-                            else
-                            {
-                                <div class="grid">
-                                    @foreach (var project in visible)
-                                    {
-                                        if (CardOf(project) is { } card)
-                                        {
-                                            <ProjectCard @key="project.Id" Project="card" Parent="project" />
-                                        }
-                                        else
-                                        {
-                                            @* Licensed on the license page, its app not watched yet. *@
-                                            <article @key="project.Id" class="project-stub" aria-labelledby="@($"stub-{project.Id:N}")">
-                                                <BitText Typography="BitTypography.Subtitle1" Element="h2" Id="@($"stub-{project.Id:N}")">@project.Name</BitText>
-                                                <ProjectLicenseTag License="project.License" />
-                                                <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringAppNotWatchedYet)]</BitText>
-                                                <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.Add" Href="@($"{PageUrls.AddProject}?project={project.Id}")">@Localizer[nameof(AppStrings.MonitoringAddAnEnvironment)]</BitButton>
-                                            </article>
-                                        }
-                                    }
-                                </div>
-                            }
-                        </div>
+                    <ProjectCards Projects="visible" />
                 }
-            }
-        </Authorized>
-    </AuthorizeView>
+            </div>
+        }
+    }
 </div>

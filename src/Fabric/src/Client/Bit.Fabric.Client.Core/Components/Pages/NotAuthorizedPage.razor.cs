@@ -53,7 +53,7 @@ public partial class NotAuthorizedPage
             var failedPolicies = await GetFailedPolicies(user);
 
             lacksValidPrivilege = failedPolicies.Contains(AuthPolicies.PRIVILEGED_ACCESS);
-            lacksSelectedTenant = failedPolicies.Contains(AuthPolicies.TENANT_SELECTED);
+            lacksSelectedTenant = failedPolicies.Contains(AuthPolicies.TENANT_SELECTED) || failedPolicies.Contains(AuthPolicies.TENANT_SELECTED_OR_VISITOR);
 
             if (lacksSelectedTenant)
             {

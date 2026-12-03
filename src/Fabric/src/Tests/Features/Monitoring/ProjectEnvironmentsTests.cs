@@ -1,3 +1,5 @@
+using System.Security.Claims;
+using Microsoft.AspNetCore.Components.Authorization;
 using Bit.Fabric.Client.Core.Components.Pages.Monitoring;
 using Bit.Fabric.Shared.Features.Licensing.Dtos;
 using Bit.Fabric.Shared.Features.Monitoring;
@@ -39,7 +41,7 @@ public class ProjectEnvironmentsTests
         await using var server = await StartServer(projects, monitorings);
         await using var ctx = server.CreateBunitContext();
 
-        var cut = ctx.Render<ProjectPage>(parameters => parameters.Add(p => p.ProjectId, projectId).Add(p => p.MonitoringId, test.Id));
+        var cut = RenderSignedIn(ctx, projectId, test.Id);
 
         cut.WaitForAssertion(() => Assert.HasCount(2, cut.FindAll("nav.environments .environment")));
         var environments = cut.FindAll("nav.environments .environment");
@@ -83,7 +85,7 @@ public class ProjectEnvironmentsTests
         await using var ctx = server.CreateBunitContext();
 
         // Under the project's name.
-        var cut = ctx.Render<ProjectPage>(parameters => parameters.Add(p => p.ProjectId, projectId).Add(p => p.MonitoringId, production.Id));
+        var cut = RenderSignedIn(ctx, projectId, production.Id);
 
         cut.WaitForAssertion(() => Assert.HasCount(3, cut.FindAll("nav.environments .environment")));
         AssertPills(cut.FindAll("nav.environments .environment"), "the project's page");
@@ -140,13 +142,24 @@ public class ProjectEnvironmentsTests
         await using var server = await StartServer(projects, monitorings);
         await using var ctx = server.CreateBunitContext();
 
-        var cut = ctx.Render<ProjectPage>(parameters => parameters.Add(p => p.ProjectId, projectId));
+        var cut = RenderSignedIn(ctx, projectId);
 
         cut.WaitForAssertion(() => Assert.Contains("Watch its app", cut.Find(".no-environment").TextContent));
         Assert.IsEmpty(cut.FindAll("nav.environments .environment"));
         Assert.Contains("License ends", cut.Markup);
         Assert.Contains(link => link.GetAttribute("href") == $"{PageUrls.AddProject}?project={projectId}", cut.FindAll(".no-environment a"));
         A.CallTo(() => monitorings.GetMonitoring(A<Guid>._, A<CancellationToken>._)).MustNotHaveHappened();
+    }
+
+    /// <summary>The page as someone of the project's team sees it: signed in, in a team.</summary>
+    private static IRenderedComponent<ProjectPage> RenderSignedIn(BunitContext ctx, Guid projectId, Guid? monitoringId = null)
+    {
+        ClaimsPrincipal user = new(new ClaimsIdentity([new Claim(ClaimTypes.Name, "Ada"), new Claim(AppClaimTypes.TENANT_ID, Guid.NewGuid().ToString())], "Test"));
+
+        return ctx.Render<CascadingValue<Task<AuthenticationState>>>(parameters => parameters
+            .Add(p => p.Value, Task.FromResult(new AuthenticationState(user)))
+            .AddChildContent<ProjectPage>(page => page.Add(p => p.ProjectId, projectId).Add(p => p.MonitoringId, monitoringId)))
+            .FindComponent<ProjectPage>();
     }
 
     private async Task<AppTestServer> StartServer(IProjectsController projects, IMonitoringsController monitorings)

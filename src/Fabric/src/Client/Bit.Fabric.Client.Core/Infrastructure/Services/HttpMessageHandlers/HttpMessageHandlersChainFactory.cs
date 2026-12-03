@@ -10,9 +10,10 @@ namespace Bit.Fabric.Client.Core.Infrastructure.Services.HttpMessageHandlers;
 /// 1. <see cref="LoggingDelegatingHandler"/>
 /// 2. <see cref="CacheDelegatingHandler"/>
 /// 3. <see cref="RequestHeadersDelegatingHandler" />
-/// 4. <see cref="AuthDelegatingHandler" />
-/// 5. <see cref="RetryDelegatingHandler" />
-/// 6. <see cref="ExceptionDelegatingHandler" />
+/// 4. <see cref="MonitoringSampleDelegatingHandler" />
+/// 5. <see cref="AuthDelegatingHandler" />
+/// 6. <see cref="RetryDelegatingHandler" />
+/// 7. <see cref="ExceptionDelegatingHandler" />
 /// 
 /// </summary>
 /// <param name="transportHandler">The underlying HTTP message handler to use for network communication.</param>

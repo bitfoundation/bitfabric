@@ -1,0 +1,23 @@
+@inherits AppComponentBase
+
+@* The projects page's cards (bitfabric-internal/specs/monitoring.md, A card per project, its environments on it): the
+   team's, and the sample project's a visitor, or a team with none yet, sees. *@
+<div class="grid">
+    @foreach (var project in Projects)
+    {
+        if (CardOf(project) is { } card)
+        {
+            <ProjectCard @key="project.Id" Project="card" Parent="project" />
+        }
+        else
+        {
+            @* Licensed on the license page, its app not watched yet. *@
+            <article @key="project.Id" class="project-stub" aria-labelledby="@($"stub-{project.Id:N}")">
+                <BitText Typography="BitTypography.Subtitle1" Element="h2" Id="@($"stub-{project.Id:N}")">@project.Name</BitText>
+                <ProjectLicenseTag License="project.License" />
+                <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringAppNotWatchedYet)]</BitText>
+                <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.Add" Href="@($"{PageUrls.AddProject}?project={project.Id}")">@Localizer[nameof(AppStrings.MonitoringAddAnEnvironment)]</BitButton>
+            </article>
+        }
+    }
+</div>

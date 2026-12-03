@@ -5785,9 +5785,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="MonitoringPitchTitle" xml:space="preserve">
     <value>Vet att din app fungerar innan dina kunder säger något</value>
   </data>
-  <data name="MonitoringPitchText" xml:space="preserve">
-    <value>Logga in för att övervaka din app och få skannrarna för säkerhet, prestanda och SEO, och mycket mer.</value>
-  </data>
   <data name="MonitoringLoadingYourProjects" xml:space="preserve">
     <value>Läser in dina projekt</value>
   </data>

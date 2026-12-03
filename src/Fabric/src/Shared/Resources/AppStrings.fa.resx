@@ -5917,8 +5917,14 @@
   <data name="MonitoringPitchTitle" xml:space="preserve">
     <value>پیش از آنکه مشتری‌هایتان بگویند، بدانید اپ شما کار می‌کند</value>
   </data>
-  <data name="MonitoringPitchText" xml:space="preserve">
-    <value>وارد شوید تا اپ‌تان را پایش کنید و اسکنرهای امنیت، Performance و SEO و خیلی چیزهای دیگر را داشته باشید.</value>
+  <data name="MonitoringSampleTitle" xml:space="preserve">
+    <value>این نمونه‌ای است از آنچه می‌گیرید</value>
+  </data>
+  <data name="MonitoringSampleText" xml:space="preserve">
+    <value>وارد شوید تا اپ خودتان را همین‌طور پایش کنید، با اسکنرهای امنیت، Performance و SEO و خیلی چیزهای دیگر.</value>
+  </data>
+  <data name="MonitoringSampleUntilThen" xml:space="preserve">
+    <value>تا آن موقع، این نمونه‌ای است از آنچه خواهید دید</value>
   </data>
   <data name="MonitoringLoadingYourProjects" xml:space="preserve">
     <value>در حال بارگذاری پروژه‌های شما</value>

@@ -84,5 +84,5 @@ public partial class ProjectHistory
 
     private string LocalTime(DateTimeOffset at, string format) => TimeZoneService.ToLocalTime(at).ToString(format, CultureInfo.CurrentUICulture);
 
-    private static string Percent(double? value) => value is { } percent ? $"{percent.ToString(percent >= 99.995 ? "0" : "0.00", CultureInfo.CurrentUICulture)}%" : "—";
+    private static string Percent(double? value) => value is { } percent ? ProjectCard.FormatPercent(percent) : "—";
 }

@@ -26,17 +26,18 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddSingleton<WorkbenchSnapshots>();
             services.AddScoped<AssistantService>();
 
-            // The app's monitoring pages run on the sample world, through stand-ins of bit Fabric's controllers that win over
-            // Client.Core's HTTP clients, and of what those pages ask the app's client for: this device's notifications, a team
-            // to create, the approval page in the customer's own app.
-            services.AddScoped<MonitoringSampleWorld>();
-            services.AddScoped<IMonitoringsController, WorkbenchMonitoringsController>();
-            services.AddScoped<Bit.Fabric.Shared.Features.Projects.IProjectsController, WorkbenchProjectsController>();
-            services.AddScoped<IProjectIncidentsController, WorkbenchProjectIncidentsController>();
-            services.AddScoped<IProjectScansController, WorkbenchProjectScansController>();
-            services.AddScoped<IProjectSlaController, WorkbenchProjectSlaController>();
-            services.AddScoped<IStatusPagesController, WorkbenchStatusPagesController>();
-            services.AddScoped<IPublicStatusController, WorkbenchPublicStatusController>();
+            // The app's monitoring pages run on every sample of Bit.Fabric.Client.Samples, through its stand-ins of bit Fabric's
+            // controllers that win over Client.Core's, the view's scenario between them, and on stand-ins of what those pages
+            // ask the app's client for: this device's notifications, a team to create, the approval page in the customer's own app.
+            services.AddScoped(_ => new MonitoringSampleWorld(MonitoringSamples.Create));
+            services.AddScoped<IMonitoringSampleScenario, WorkbenchMonitoringScenario>();
+            services.AddScoped<IMonitoringsController, SampleMonitoringsController>();
+            services.AddScoped<Bit.Fabric.Shared.Features.Projects.IProjectsController, SampleProjectsController>();
+            services.AddScoped<IProjectIncidentsController, SampleProjectIncidentsController>();
+            services.AddScoped<IProjectScansController, SampleProjectScansController>();
+            services.AddScoped<IProjectSlaController, SampleProjectSlaController>();
+            services.AddScoped<IStatusPagesController, SampleStatusPagesController>();
+            services.AddScoped<IPublicStatusController, SamplePublicStatusController>();
             services.AddScoped<ITenantController, WorkbenchTenantController>();
 
             // The app's growth page, on the sample worlds of Components/Pages/Growth/Data.

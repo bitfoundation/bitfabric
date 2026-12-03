@@ -57,6 +57,7 @@
         <!-- The home page's films, which Client.Web loads lazily: nothing may name one of its types before LazyAssemblyLoader has loaded it -->
         <ProjectReference Include="..\Bit.Fabric.Client.Films\Bit.Fabric.Client.Films.csproj" />
         <ProjectReference Include="..\Bit.Fabric.Client.Diagrams\Bit.Fabric.Client.Diagrams.csproj" />
+        <ProjectReference Include="..\Bit.Fabric.Client.Samples\Bit.Fabric.Client.Samples.csproj" />
     </ItemGroup>
 
     <ItemGroup>

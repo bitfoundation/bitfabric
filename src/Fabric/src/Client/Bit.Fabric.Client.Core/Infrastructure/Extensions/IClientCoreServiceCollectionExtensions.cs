@@ -3,6 +3,8 @@ using Bit.BevTools;
 using Bit.Belemetry;
 using Bit.Fabric.Client.Core;
 using Bit.Fabric.Client.Core.Components.Layout.Diagnostic;
+using Bit.Fabric.Shared.Features.Monitoring;
+using Bit.Fabric.Shared.Features.Projects;
 using Microsoft.AspNetCore.Components.WebAssembly.Services;
 using Microsoft.Extensions.Options;
 
@@ -129,19 +131,47 @@ public static partial class IClientCoreServiceCollectionExtensions
                 var constructedHttpMessageHandler = ActivatorUtilities.CreateInstance<LoggingDelegatingHandler>(serviceProvider,
                             [ActivatorUtilities.CreateInstance<CacheDelegatingHandler>(serviceProvider,
                             [ActivatorUtilities.CreateInstance<RequestHeadersDelegatingHandler>(serviceProvider,
+                            [ActivatorUtilities.CreateInstance<MonitoringSampleDelegatingHandler>(serviceProvider,
                             [ActivatorUtilities.CreateInstance<AuthDelegatingHandler>(serviceProvider,
                             [ActivatorUtilities.CreateInstance<RetryDelegatingHandler>(serviceProvider,
-                            [ActivatorUtilities.CreateInstance<ExceptionDelegatingHandler>(serviceProvider, [transportHandler!])])])])])]);
+                            [ActivatorUtilities.CreateInstance<ExceptionDelegatingHandler>(serviceProvider, [transportHandler!])])])])])])]);
                 return constructedHttpMessageHandler;
             });
 
 
             services.AddTypedHttpClients(); // See Bit.Fabric.Shared/Controllers/Readme.md
+            services.AddMonitoringSample();
 
             services.AddScoped<IRetryPolicy, SignalRInfiniteRetryPolicy>();
             services.AddSessioned<AppHubConnection>();
 
             return services;
+        }
+
+        /// <summary>
+        /// The sample project a visitor sees (See <see cref="MonitoringSample"/>): each monitoring controller's api client
+        /// moves under <see cref="MonitoringSample.ApiKey"/>, and its switch takes its place.
+        /// </summary>
+        private void AddMonitoringSample()
+        {
+            services.AddScoped<MonitoringSample>();
+
+            services.Switch<IMonitoringsController, MonitoringsSwitch>();
+            services.Switch<IProjectsController, ProjectsSwitch>();
+            services.Switch<IProjectIncidentsController, ProjectIncidentsSwitch>();
+            services.Switch<IProjectScansController, ProjectScansSwitch>();
+            services.Switch<IProjectSlaController, ProjectSlaSwitch>();
+            services.Switch<IStatusPagesController, StatusPagesSwitch>();
+        }
+
+        private void Switch<TController, [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] TSwitch>()
+            where TController : class
+            where TSwitch : class, TController
+        {
+            var api = services.Single(descriptor => descriptor.ServiceType == typeof(TController) && descriptor.IsKeyedService is false);
+            services.Remove(api);
+            services.Add(new ServiceDescriptor(typeof(TController), MonitoringSample.ApiKey, api.ImplementationType!, api.Lifetime));
+            services.AddTransient<TController, TSwitch>();
         }
 
         // Apart, so the startup code names no Bit.BevTools type: the browser lazy loads it outside Development

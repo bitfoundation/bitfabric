@@ -2,7 +2,8 @@
 @attribute [Route("{culture?}" + PageUrls.Projects + "/{ProjectId:guid}")]
 @attribute [Route(PageUrls.Projects + "/{ProjectId:guid}/{MonitoringId:guid}")]
 @attribute [Route("{culture?}" + PageUrls.Projects + "/{ProjectId:guid}/{MonitoringId:guid}")]
-@attribute [Authorize(Policy = AuthPolicies.TENANT_SELECTED)]
+@* A visitor opens the sample project's page; the page sends them to sign in for any other. *@
+@attribute [Authorize(Policy = AuthPolicies.TENANT_SELECTED_OR_VISITOR)]
 @inherits AppPageBase
 
 <AppPageData Title="@(details?.Monitoring?.Name ?? parent?.Name ?? Localizer[nameof(AppStrings.MonitoringProject)])" PageTitle="@(details?.Monitoring?.Name ?? parent?.Name ?? Localizer[nameof(AppStrings.MonitoringProject)])" />
@@ -91,7 +92,10 @@
                     <ProjectEnvironmentLabel Environment="environment" OnFill="isSelected" />
                 </BitButton>
             }
-            <BitButton Size="BitSize.Small" Variant="BitVariant.Text" IconName="@BitIconName.Add" Href="@($"{PageUrls.AddProject}?project={parent.Id}")">@Localizer[nameof(AppStrings.MonitoringAddAnEnvironment)]</BitButton>
+            @if (IsSample is false)
+            {
+                <BitButton Size="BitSize.Small" Variant="BitVariant.Text" IconName="@BitIconName.Add" Href="@($"{PageUrls.AddProject}?project={parent.Id}")">@Localizer[nameof(AppStrings.MonitoringAddAnEnvironment)]</BitButton>
+            }
         </nav>
 
         @if (project is null)

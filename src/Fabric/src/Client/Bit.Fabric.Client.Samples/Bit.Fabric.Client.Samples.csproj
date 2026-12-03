@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!--
+        The sample world of the monitoring pages and its stand-ins of their controllers: what a visitor sees on the projects
+        page and a sample project's page in the app (Client.Core's MonitoringSample), and what the Workbench shows them on.
+        Client.Web loads it lazily, so only a visit to those pages downloads it.
+    -->
+    <PropertyGroup>
+        <TargetFramework>net11.0</TargetFramework>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <SupportedPlatform Include="browser" />
+
+        <PackageReference Include="Microsoft.AspNetCore.Components.Authorization" />
+
+        <Using Include="Microsoft.AspNetCore.Components.Authorization" />
+        <Using Include="Microsoft.Extensions.Localization" />
+        <Using Include="Bit.Fabric.Shared" />
+        <Using Include="Bit.Fabric.Shared.Resources" />
+        <Using Include="Bit.Fabric.Shared.Infrastructure.Services" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\Shared\Bit.Fabric.Shared.csproj" />
+    </ItemGroup>
+
+</Project>

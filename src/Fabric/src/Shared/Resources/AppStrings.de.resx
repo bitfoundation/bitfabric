@@ -5785,9 +5785,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="MonitoringPitchTitle" xml:space="preserve">
     <value>Erfahre, ob deine App funktioniert, bevor deine Kunden es dir sagen</value>
   </data>
-  <data name="MonitoringPitchText" xml:space="preserve">
-    <value>Melde dich an, um deine App zu überwachen und die Scanner für Sicherheit, Performance und SEO zu bekommen, und vieles mehr.</value>
-  </data>
   <data name="MonitoringLoadingYourProjects" xml:space="preserve">
     <value>Deine Projekte werden geladen</value>
   </data>

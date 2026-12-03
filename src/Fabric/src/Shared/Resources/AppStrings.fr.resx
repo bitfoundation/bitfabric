@@ -5785,9 +5785,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   <data name="MonitoringPitchTitle" xml:space="preserve">
     <value>Sachez si votre application fonctionne avant que vos clients ne vous le disent</value>
   </data>
-  <data name="MonitoringPitchText" xml:space="preserve">
-    <value>Connectez-vous pour surveiller votre application et obtenir les scanners de sécurité, de performances et de SEO, et bien plus encore.</value>
-  </data>
   <data name="MonitoringLoadingYourProjects" xml:space="preserve">
     <value>Chargement de vos projets</value>
   </data>

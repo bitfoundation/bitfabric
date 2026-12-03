@@ -5980,9 +5980,6 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
   <data name="MonitoringPitchTitle" xml:space="preserve">
     <value>Vid, at din app virker, før dine kunder fortæller dig det</value>
   </data>
-  <data name="MonitoringPitchText" xml:space="preserve">
-    <value>Log ind for at overvåge din app og få sikkerheds-, ydeevne- og SEO-scannerne og meget mere.</value>
-  </data>
   <data name="MonitoringLoadingYourProjects" xml:space="preserve">
     <value>Indlæser dine projekter</value>
   </data>
