@@ -58,6 +58,7 @@
         <Using Include="Bit.Fabric.Client.Films.Components" />
         <Using Include="Bit.Fabric.Workbench.Components.Pages.Monitoring" />
         <Using Include="Bit.Fabric.Workbench.Components.Pages.Monitoring.Data" />
+        <Using Include="Bit.Fabric.Client.Samples.Monitoring" />
         <Using Include="Bit.Fabric.Workbench.Components.Pages.Showcases.Assistant" />
         <Using Include="Bit.Fabric.Workbench.Components.Pages.Showcases.Assistant.Data" />
         <Using Include="Bit.Fabric.Workbench.Components.Pages.Showcases.Theme" />

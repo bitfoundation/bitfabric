@@ -60,7 +60,7 @@ public partial class ProjectConnectHost
                 address = "menuly.app";
                 break;
             case "already":
-                address = "yourapp.com";
+                address = "yourapp.example.com";
                 break;
             case "not-bit":
                 address = "myblog.com";

@@ -5785,9 +5785,6 @@
   <data name="MonitoringPitchTitle" xml:space="preserve">
     <value>在客户告诉您之前，就知道您的应用是否正常</value>
   </data>
-  <data name="MonitoringPitchText" xml:space="preserve">
-    <value>登录即可监控您的应用，并使用安全、性能和 SEO 扫描器等更多功能。</value>
-  </data>
   <data name="MonitoringLoadingYourProjects" xml:space="preserve">
     <value>正在加载您的项目</value>
   </data>

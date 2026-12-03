@@ -5785,9 +5785,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="MonitoringPitchTitle" xml:space="preserve">
     <value>Weet of je app werkt voordat je klanten het je vertellen</value>
   </data>
-  <data name="MonitoringPitchText" xml:space="preserve">
-    <value>Log in om je app te monitoren en de scanners voor beveiliging, prestaties en SEO te krijgen, en nog veel meer.</value>
-  </data>
   <data name="MonitoringLoadingYourProjects" xml:space="preserve">
     <value>Je projecten laden</value>
   </data>

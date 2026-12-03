@@ -5917,8 +5917,14 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="MonitoringPitchTitle" xml:space="preserve">
     <value>Know your app works before your customers tell you</value>
   </data>
-  <data name="MonitoringPitchText" xml:space="preserve">
-    <value>Sign in to monitor your app and get the security, performance and SEO scanners, and much more.</value>
+  <data name="MonitoringSampleTitle" xml:space="preserve">
+    <value>This is a sample of what you get</value>
+  </data>
+  <data name="MonitoringSampleText" xml:space="preserve">
+    <value>Sign in to monitor your own app the same way, with the security, performance and SEO scanners, and much more.</value>
+  </data>
+  <data name="MonitoringSampleUntilThen" xml:space="preserve">
+    <value>Until then, here's a sample of what you'll see</value>
   </data>
   <data name="MonitoringLoadingYourProjects" xml:space="preserve">
     <value>Loading your projects</value>

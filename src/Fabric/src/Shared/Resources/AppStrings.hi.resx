@@ -5785,9 +5785,6 @@
   <data name="MonitoringPitchTitle" xml:space="preserve">
     <value>ग्राहकों के बताने से पहले जानें कि आपका ऐप काम कर रहा है</value>
   </data>
-  <data name="MonitoringPitchText" xml:space="preserve">
-    <value>अपने ऐप की निगरानी करने और सुरक्षा, परफ़ॉर्मेंस और SEO स्कैनर पाने के लिए साइन इन करें, और भी बहुत कुछ।</value>
-  </data>
   <data name="MonitoringLoadingYourProjects" xml:space="preserve">
     <value>आपके प्रोजेक्ट लोड हो रहे हैं</value>
   </data>

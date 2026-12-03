@@ -12,12 +12,12 @@ namespace Bit.Fabric.Workbench.Components.Pages.Monitoring.Data;
 /// team has no project yet, and the page's host shows it; the app would then switch into it with a new token, which the
 /// Workbench has no server to issue, so the call ends when the host replaces the page.
 /// </summary>
-public sealed class WorkbenchTenantController(WorkbenchScenarioState scenarioState, MonitoringSampleWorld world, AuthenticationStateProvider authenticationStateProvider)
-    : MonitoringStandIn(scenarioState, world, authenticationStateProvider), ITenantController
+public sealed class WorkbenchTenantController(IMonitoringSampleScenario scenario, MonitoringSampleWorld world, AuthenticationStateProvider authenticationStateProvider)
+    : MonitoringSampleController(scenario, world, authenticationStateProvider), ITenantController
 {
     public async Task<TenantDto> Create(TenantDto request, CancellationToken cancellationToken)
     {
-        await ScenarioState.Save(cancellationToken);
+        await Scenario.Save(cancellationToken);
 
         World.CreateTeam();
 
@@ -27,11 +27,11 @@ public sealed class WorkbenchTenantController(WorkbenchScenarioState scenarioSta
         return request;
     }
 
-    public Task<TenantDto?> GetCurrentTenant(CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
+    public Task<TenantDto?> GetCurrentTenant(CancellationToken cancellationToken) => throw NotUsedBySamples();
 
-    public Task<TenantDto> Update(TenantDto request, CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
+    public Task<TenantDto> Update(TenantDto request, CancellationToken cancellationToken) => throw NotUsedBySamples();
 
-    public Task InviteUser(InviteUserToTenantRequestDto request, CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
+    public Task InviteUser(InviteUserToTenantRequestDto request, CancellationToken cancellationToken) => throw NotUsedBySamples();
 }
 
 /// <summary>

@@ -22,6 +22,9 @@ public partial class ProjectPage
     private ProjectDto? parent;
     private MonitoringDetailsDto? details;
 
+    /// <summary>Sent to sign in, so the page asks for nothing more on its way out.</summary>
+    private bool isSigningIn;
+
     /// <summary>What the page shows now, so a switch to another project or environment loads it.</summary>
     private (Guid ProjectId, Guid? MonitoringId)? loaded;
 
@@ -89,11 +92,25 @@ public partial class ProjectPage
     private string EnvironmentHref(MonitoringDto environment)
         => string.IsNullOrEmpty(Tab) ? PageUrls.ProjectEnvironment(environment.ProjectId, environment.Id) : $"{PageUrls.ProjectEnvironment(environment.ProjectId, environment.Id)}?tab={Uri.EscapeDataString(Tab)}";
 
+    /// <summary>The sample project a visitor, or a team with none yet, opens from the projects page (See MonitoringSample).</summary>
+    private bool IsSample => ProjectId == MonitoringSample.ProjectId;
+
     private static string BackIcon => CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? BitIconName.Forward : BitIconName.Back;
 
     protected override async Task OnParamsSetAsync()
     {
         await base.OnParamsSetAsync();
+
+        if (isSigningIn)
+            return;
+
+        if (IsSample is false && (await AuthenticationStateTask).User.IsAuthenticated() is false)
+        {
+            // Any project but the sample is a team's, such as one an alert links to: its page is theirs to sign in to.
+            isSigningIn = true;
+            NavigationManager.NavigateTo($"{CultureInfoManager.GetCurrentCultureUrl(PageUrls.SignIn)}?return-url={Uri.EscapeDataString(NavigationManager.GetRelativePath())}", replace: true);
+            return;
+        }
 
         // The switcher and the environments lead here again with other ids: the same page, another project.
         if (loaded != (ProjectId, MonitoringId))
