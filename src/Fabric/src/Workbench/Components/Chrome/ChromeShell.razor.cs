@@ -1,4 +1,4 @@
-// [mirror] app chrome - the top bar's sections and the management links - keep in sync with:
+// [mirror] app chrome - the top bar's sections, Management among them - keep in sync with:
 // - src/Client/Bit.Fabric.Client.Core/Components/Layout/MainLayout.razor.items.cs
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
@@ -38,9 +38,6 @@ public partial class ChromeShell
     public string TenantKey => chromeStore.TenantKey;
 
     public bool IsSignedIn => Auth is not WorkbenchAuthState.SignedOut;
-
-    /// <summary>The management pages the signed in user may open, which the account menu lists.</summary>
-    public AppMenuLink[] ManagementLinks { get; private set; } = [];
 
     /// <summary>The demo user the view is signed in as.</summary>
     public WorkbenchDemoUser ActiveUser => WorkbenchDemoUsers.Find(Scenario.User);
@@ -111,23 +108,10 @@ public partial class ChromeShell
         _ => $"#{pageUrl.Trim('/').Replace('/', '-')}"
     };
 
-    /// <summary>Builds the bar's sections and the management links the way the app does, from the signed-in user's permissions, with the showcases added.</summary>
+    /// <summary>Builds the bar's sections the way the app does, Management from the signed-in user's permissions, with the showcases added.</summary>
     private async Task SetMenuItems()
     {
         var authUser = (await authenticationStateProvider.GetAuthenticationStateAsync()).User;
-
-        var sections = AppMenuSections.Create(AppLocalizer, LinkTo, urls => [LinkTo(urls[0])]);
-
-        // The showcases, which the app doesn't have, get a section of their own at the end, without the ones a signed-out
-        // visitor can't open.
-        AppMenuLink[] showcases = [.. WorkbenchPageCatalog.Pages
-            .Where(page => page.HasAppShell && IsAppPage(page) is false && (authUser.IsAuthenticated() || page.NeedsSignIn is false))
-            .Select(page => new AppMenuLink(Localizer[page.TitleKey], PageUrl(page.Key, page.Key), IconName: page.IconName) { Urls = [PageUrl(page.Key, page.Key)] })];
-
-        if (showcases.Length > 0)
-        {
-            sections = [.. sections, new("showcases", Localizer[nameof(WorkbenchStrings.NavShowcases)], BitIconName.Tiles, Localizer[nameof(WorkbenchStrings.NavShowcasesGives)], showcases)];
-        }
 
         var tenantIsSelected = await AuthorizationService.IsAuthorized(authUser, AuthPolicies.TENANT_SELECTED);
 
@@ -178,9 +162,21 @@ public partial class ChromeShell
             management.Add(new(AppLocalizer[nameof(AppStrings.ManageAllTenants)], "#tenants", IconName: BitIconName.Org));
         }
 
-        // Assigned once they are complete, the way MainLayout does it.
+        var sections = AppMenuSections.Create(AppLocalizer, LinkTo, urls => [LinkTo(urls[0])], [.. management]);
+
+        // The showcases, which the app doesn't have, get a section of their own at the end, without the ones a signed-out
+        // visitor can't open.
+        AppMenuLink[] showcases = [.. WorkbenchPageCatalog.Pages
+            .Where(page => page.HasAppShell && IsAppPage(page) is false && (authUser.IsAuthenticated() || page.NeedsSignIn is false))
+            .Select(page => new AppMenuLink(Localizer[page.TitleKey], PageUrl(page.Key, page.Key), IconName: page.IconName) { Urls = [PageUrl(page.Key, page.Key)] })];
+
+        if (showcases.Length > 0)
+        {
+            sections = [.. sections, new("showcases", Localizer[nameof(WorkbenchStrings.NavShowcases)], BitIconName.Tiles, Localizer[nameof(WorkbenchStrings.NavShowcasesGives)], showcases)];
+        }
+
+        // Assigned once complete, the way MainLayout does it.
         menuSections = sections;
-        ManagementLinks = [.. management];
     }
 
     public override async ValueTask DisposeAsync()

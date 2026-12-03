@@ -60,7 +60,7 @@ public partial class MainLayout : IAsyncDisposable
     /// </summary>
     protected override bool ShouldRender()
     {
-        object state = (Body, currentTenant, currentDir, currentUser, currentUserVersion, currentTheme, currentRouteData, IsOnline, isIdentityPage, menuSections, managementLinks);
+        object state = (Body, currentTenant, currentDir, currentUser, currentUserVersion, currentTheme, currentRouteData, IsOnline, isIdentityPage, menuSections);
 
         if (Equals(state, renderedState))
             return false;

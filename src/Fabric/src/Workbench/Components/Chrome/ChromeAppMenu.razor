@@ -86,23 +86,8 @@
                         </BitActionButton>
                     </BitStack>
                 }
-                @if (showManagement)
-                {
-                    <BitStack HorizontalAlign="BitAlignment.Start" AutoSize>
-                        <BitActionButton FullWidth OnClick="() => showManagement = false" IconName="@BackIconName">
-                            @AppLocalizer[nameof(AppStrings.Management)]
-                        </BitActionButton>
-                        <BitSeparator />
-                        @foreach (var link in Shell.ManagementLinks)
-                        {
-                            <BitActionButton FullWidth IconName="@link.IconName" Href="@link.Url" OnClick="() => chromeStore.OpenMenu(false)">
-                                @link.Text
-                            </BitActionButton>
-                        }
-                    </BitStack>
-                }
-                @* Main list: accounts, language, tenant, management, time zone, notifications, theme, sign-out and the app's version *@
-                @if (showCultures is false && showTenants is false && showManagement is false)
+                @* Main list: accounts, language, tenant, time zone, notifications, theme, sign-out and the app's version *@
+                @if (showCultures is false && showTenants is false)
                 {
                     <BitStack AutoSize>
                         @if (Shell.IsSignedIn)
@@ -162,17 +147,6 @@
                             <BitActionButton IconName="@BitIconName.Org" FullWidth OnClick="() => showTenants = true">
                                 <BitStack Horizontal Gap="0" Grows VerticalAlign="BitAlignment.Center">
                                     @AppLocalizer[nameof(AppStrings.Tenant)]
-                                    <BitSpacer />
-                                    <BitIcon Size="BitSize.Small" Color="BitColor.SecondaryForeground" IconName="@ChevronIconName" />
-                                </BitStack>
-                            </BitActionButton>
-                        }
-
-                        @if (Shell.ManagementLinks.Length > 0)
-                        {
-                            <BitActionButton IconName="@BitIconName.SettingsSecure" FullWidth OnClick="() => showManagement = true">
-                                <BitStack Horizontal Gap="0" Grows VerticalAlign="BitAlignment.Center">
-                                    @AppLocalizer[nameof(AppStrings.Management)]
                                     <BitSpacer />
                                     <BitIcon Size="BitSize.Small" Color="BitColor.SecondaryForeground" IconName="@ChevronIconName" />
                                 </BitStack>

@@ -12,7 +12,7 @@
                         <AppHeadCoordinator />
 
                         @* Only @Body goes inside: AppShell skips the renders whose parameters didn't change (See AppShell.GetParametersRenderKey). *@
-                        <AppShell MenuSections="menuSections" ManagementLinks="managementLinks" IsIdentityPage="isIdentityPage">
+                        <AppShell MenuSections="menuSections" IsIdentityPage="isIdentityPage">
                             @Body
                         </AppShell>
 

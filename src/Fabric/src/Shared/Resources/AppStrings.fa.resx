@@ -12585,23 +12585,38 @@
     <data name="AppMenuPricingGives" xml:space="preserve">
         <value>اولین پروژه‌تان رایگان است</value>
     </data>
-    <data name="AppMenuCompareGives" xml:space="preserve">
-        <value>کنار هم با AI builderهایی که می‌شناسید</value>
+    <data name="AppMenuWorkbenchGives" xml:space="preserve">
+        <value>آنچه AI‌تان می‌سازد را پیش از انتشار ببینید</value>
     </data>
-    <data name="AppMenuEmptyProject" xml:space="preserve">
-        <value>یک پروژهٔ خالی</value>
+    <data name="AppMenuWorkbenchNote" xml:space="preserve">
+        <value>این‌ها را در پروژهٔ خودتان خواهید داشت، و کارشان در Repo خودتان ذخیره می‌شود، فارغ از اینکه از چه AI‌ای استفاده کنید. این سه، دمو هستند.</value>
     </data>
-    <data name="AppMenuStarterKits" xml:space="preserve">
-        <value>Starter kitها</value>
+    <data name="AppMenuWorkbenchPages" xml:space="preserve">
+        <value>صفحه‌ها</value>
     </data>
-    <data name="AppMenuAgentsGives" xml:space="preserve">
-        <value>با همان AI که الان دارید بسازید</value>
+    <data name="AppMenuWorkbenchProgress" xml:space="preserve">
+        <value>Progress</value>
+    </data>
+    <data name="AppMenuWorkbenchPagesLine" xml:space="preserve">
+        <value>AI‌تان پیش از ساختن بقیه، با کامپوننت‌های واقعی طراحی می‌کند</value>
+    </data>
+    <data name="AppMenuWorkbenchProgressLine" xml:space="preserve">
+        <value>نه یک چت سیاه و سفید: هر قدم را ببینید و فیدبک بدهید</value>
+    </data>
+    <data name="AppMenuWorkbenchBoards" xml:space="preserve">
+        <value>تابلوها (Artifacts)</value>
+    </data>
+    <data name="AppMenuWorkbenchBoardsLine" xml:space="preserve">
+        <value>مستندات تعاملی محصول برای تصمیم‌هایتان</value>
     </data>
     <data name="AppMenuCompany" xml:space="preserve">
         <value>شرکت</value>
     </data>
     <data name="AppMenuCompanyGives" xml:space="preserve">
         <value>ما که هستیم، و چه قولی به شما می‌دهیم</value>
+    </data>
+    <data name="AppMenuManagementGives" xml:space="preserve">
+        <value>افراد، دسترسی‌هایشان و تنظیمات اپ</value>
     </data>
     <data name="AppMenuMainMenu" xml:space="preserve">
         <value>منوی اصلی</value>

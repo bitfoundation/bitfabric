@@ -3,6 +3,7 @@
 <div class="tile-wrap">
     <BitButton Variant="BitVariant.Text" FullWidth
                Href="@Href"
+               Target="@(NewTab ? "_blank" : null)"
                OnClick="OnClick"
                SecondaryText="@Line"
                aria-current="@(Current ? "page" : null)"

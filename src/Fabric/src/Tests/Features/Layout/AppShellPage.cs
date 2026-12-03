@@ -113,9 +113,12 @@ public static class AppShellPage
         await Assertions.Expect(TopBarLink(page, AppStrings.Home)).ToBeVisibleAsync();
         await Assertions.Expect(Section(page, AppStrings.AppMenuProduct)).ToBeVisibleAsync();
         await Assertions.Expect(SectionLink(page, AppStrings.Pricing)).ToBeVisibleAsync();
-        await Assertions.Expect(Section(page, AppStrings.Compare)).ToBeVisibleAsync();
-        await Assertions.Expect(Section(page, AppStrings.ForHubName)).ToBeVisibleAsync();
+        await Assertions.Expect(Section(page, "Workbench")).ToBeVisibleAsync();
         await Assertions.Expect(Section(page, AppStrings.AppMenuCompany)).ToBeVisibleAsync();
+        // Compare and AI agents stay out of the bar, their pages linked from the others'; Management is for those who manage
+        await Assertions.Expect(Section(page, AppStrings.Compare)).ToHaveCountAsync(0);
+        await Assertions.Expect(Section(page, AppStrings.ForHubName)).ToHaveCountAsync(0);
+        await Assertions.Expect(Section(page, AppStrings.Management)).ToHaveCountAsync(0);
         // One sign in, the popup: no link to the sign in page beside it
         await Assertions.Expect(TopBarButton(page, AppStrings.SignIn)).ToBeVisibleAsync();
         await Assertions.Expect(TopBarLink(page, AppStrings.SignIn)).ToHaveCountAsync(0);

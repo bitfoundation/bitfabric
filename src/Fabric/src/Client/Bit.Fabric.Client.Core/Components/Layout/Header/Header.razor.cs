@@ -10,9 +10,6 @@ public partial class Header : AppComponentBase
 
     [Parameter] public AppMenuSection[] Sections { get; set; } = [];
 
-    /// <summary>The management pages the signed in user may open, which the account menu lists.</summary>
-    [Parameter] public AppMenuLink[] ManagementLinks { get; set; } = [];
-
 
     [AutoInject] private History history = default!;
     [AutoInject] private SignInModalService signInModalService = default!;

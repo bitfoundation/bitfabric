@@ -19,9 +19,6 @@ public partial class AppMenu
     /// <summary>The team the user is signed into, shown under their name on the menu's button.</summary>
     [CascadingParameter] public TenantDto? CurrentTenant { get; set; }
 
-    /// <summary>The management pages the signed in user may open, listed under Management (See MainLayout.SetMenuItems).</summary>
-    [Parameter] public AppMenuLink[] ManagementLinks { get; set; } = [];
-
 
     [AutoInject] private ThemeService themeService = default!;
     [AutoInject] private IAppUpdateService appUpdateService = default!;
@@ -44,7 +41,6 @@ public partial class AppMenu
     private bool notificationsEnabled;
     private bool pushNotificationsBlocked;
     private bool showTenants;
-    private bool showManagement;
     private string? currentTenantId;
     private BitChoiceGroupItem<string>[] tenants = [];
     private HashSet<string> pendingInvitationTenantIds = [];
@@ -52,7 +48,6 @@ public partial class AppMenu
     private bool ShowMainMenu =>
         showCultures is false
         && showTenants is false
-        && showManagement is false
         ;
 
 
@@ -69,10 +64,9 @@ public partial class AppMenu
 
     /// <summary>
     /// MainLayout cascades CurrentUser and CurrentTenant, so each of its renders would re-render this menu as well.
-    /// ManagementLinks is compared by reference, as MainLayout assigns a fully built array and never changes it.
     /// </summary>
     protected override object? GetParametersRenderKey()
-        => (CurrentDir, CurrentTheme, IsOnline, AuthenticationStateTask, ManagementLinks, CurrentTenant?.Title, CurrentTenant?.Name,
+        => (CurrentDir, CurrentTheme, IsOnline, AuthenticationStateTask, CurrentTenant?.Title, CurrentTenant?.Name,
             CurrentUser?.Id, CurrentUser?.DisplayName, CurrentUser?.Email, CurrentUser?.PhoneNumber, CurrentUser?.HasProfileImage, CurrentUser?.Version);
 
     protected override async Task OnInitAsync()
@@ -274,7 +268,6 @@ public partial class AppMenu
     {
         showCultures = false;
         showTenants = false;
-        showManagement = false;
     }
 
     private async Task UpdateApp()

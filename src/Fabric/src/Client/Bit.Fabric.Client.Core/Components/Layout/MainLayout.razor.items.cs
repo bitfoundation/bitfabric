@@ -1,4 +1,4 @@
-// [mirror] app chrome - the top bar's sections and the management links - keep in sync with:
+// [mirror] app chrome - the top bar's sections, Management among them - keep in sync with:
 // - src/Workbench/Components/Chrome/ChromeShell.razor.cs
 using Bit.Fabric.Client.Core.Components.Layout.Header;
 
@@ -7,15 +7,12 @@ namespace Bit.Fabric.Client.Core.Components.Layout;
 public partial class MainLayout
 {
     private AppMenuSection[] menuSections = [];
-    private AppMenuLink[] managementLinks = [];
 
     [AutoInject] protected IStringLocalizer<AppStrings> localizer = default!;
     [AutoInject] protected IAuthorizationService authorizationService = default!;
 
     private async Task SetMenuItems(ClaimsPrincipal authUser)
     {
-        var sections = AppMenuSections.Create(localizer, CultureInfoManager.GetCurrentCultureUrl, AddressesOf);
-
         var tenantIsSelected = await authorizationService.IsAuthorized(authUser!, AuthPolicies.TENANT_SELECTED);
 
         var (manageRoles, manageUsers) = await (authorizationService.IsAuthorized(authUser!, AppFeatures.Management.Roles_Manage),
@@ -35,7 +32,7 @@ public partial class MainLayout
 
         var manageTenantsGlobally = await authorizationService.IsAuthorized(authUser!, AppFeatures.Management.Tenants_Manage_Global);
 
-        // The account menu lists them under Management, which it shows only when there is one (See AppMenu)
+        // The bar shows Management only when there is one (See AppMenuSections)
         List<AppMenuLink> management = [];
 
         if (manageRoles)
@@ -68,10 +65,9 @@ public partial class MainLayout
             management.Add(Link(localizer[nameof(AppStrings.ManageAllTenants)], BitIconName.Org, PageUrls.ManageAllTenants));
         }
 
-        // Assigned once they are complete: a render can happen at any of the awaits above, and AppShell compares them by
-        // reference (See AppShell.GetParametersRenderKey), so arrays filled in after they were assigned would stay half shown.
-        menuSections = sections;
-        managementLinks = [.. management];
+        // Assigned once complete: a render can happen at any of the awaits above, and AppShell compares the sections by
+        // reference (See AppShell.GetParametersRenderKey), so an array filled in after it was assigned would stay half shown.
+        menuSections = AppMenuSections.Create(localizer, CultureInfoManager.GetCurrentCultureUrl, AddressesOf, [.. management]);
     }
 
     private static AppMenuLink Link(string text, string iconName, string url)

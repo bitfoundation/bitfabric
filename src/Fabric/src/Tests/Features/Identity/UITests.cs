@@ -62,23 +62,27 @@ public partial class UITests : AppPageTest
         await Expect(AppShellPage.TopBarLink(Page, AppStrings.MonitoringProjects)).ToBeVisibleAsync();
         await Expect(AppShellPage.TopBarButton(Page, AppStrings.SignIn)).ToHaveCountAsync(0);
 
+        // What they manage is a section of the bar, not of the account menu
         await AppShellPage.OpenAccountMenu(Page, TestData.DefaultTestFullName);
         await Expect(AppShellPage.AccountMenuLink(Page, AppStrings.ProfileTitle)).ToBeVisibleAsync();
-        await AppShellPage.AccountMenuButtonNamed(Page, AppStrings.Management).ClickAsync();
+        await Expect(AppShellPage.AccountMenuButtonNamed(Page, AppStrings.Management)).ToHaveCountAsync(0);
+        await Page.Keyboard.PressAsync("Escape");
+        await Expect(AppShellPage.AccountMenu(Page)).ToBeHiddenAsync();
 
-        foreach (var title in new[] { AppStrings.UserGroups, AppStrings.Users, AppStrings.OAuthClients, AppStrings.SystemPromptsTitle, AppStrings.ManageAllTenants })
+        foreach (var title in new[] { AppStrings.UserGroups, AppStrings.Users, AppStrings.OAuthClients, AppStrings.GrowthTitle, AppStrings.SystemPromptsTitle, AppStrings.ManageAllTenants })
         {
-            await Expect(AppShellPage.AccountMenuLink(Page, title)).ToBeVisibleAsync();
+            await Expect(await AppShellPage.MenuPage(Page, AppStrings.Management, title)).ToBeVisibleAsync();
         }
 
         // bit Fabric's health is seen in its own monitoring, like any other app's (bitfabric-internal/specs/monitoring.md),
         // so the app has no page of its own for it.
-        await Expect(AppShellPage.AccountMenu(Page).Locator("a[href$='/operations']")).ToHaveCountAsync(0);
+        await Expect(AppShellPage.SectionMenu(Page).Locator("a[href$='/operations']")).ToHaveCountAsync(0);
 
-        // A page picked there closes the menu
-        await AppShellPage.AccountMenuLink(Page, AppStrings.Users).ClickAsync();
+        // A page picked there closes the menu and marks the section
+        await AppShellPage.Tile(AppShellPage.SectionMenu(Page), AppStrings.Users).ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.Users}$"));
-        await Expect(AppShellPage.AccountMenu(Page)).ToBeHiddenAsync();
+        await Expect(AppShellPage.SectionMenu(Page)).ToBeHiddenAsync();
+        await Expect(AppShellPage.Section(Page, AppStrings.Management)).ToHaveClassAsync(new Regex(@"\bcurrent\b"));
 
         await AppShellPage.SignOut(Page, TestData.DefaultTestFullName);
 

@@ -1,4 +1,5 @@
 using System.Globalization;
+using Bit.Fabric.Client.Core.Components.Pages.Home;
 
 namespace Bit.Fabric.Tests.Features.Layout;
 
@@ -69,6 +70,29 @@ public partial class AppShellUITests : AppPageTest
         // The page stayed the same document all along: the app navigated in place, it did not reload.
         await Expect(AppShellPage.TopBar(Page)).ToBeVisibleAsync();
         await AppShellPage.ExpectAVisitorsShell(Page);
+    }
+
+    /// <summary>
+    /// The Workbench's menu says that a project gets these, kept in its own repository whichever AI it uses, and that the
+    /// three are demos, which open in a tab of their own.
+    /// </summary>
+    [TestMethod]
+    public async Task TheWorkbenchMenu_Should_SayWhatAProjectGets_AndOpenTheDemosInANewTab()
+    {
+        await using var server = new AppTestServer(Context);
+        await server.Build().Start(TestContext.CancellationToken);
+
+        await Page.GotoAsync(server.WebAppAddress.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.WaitForBlazorInteractive();
+
+        var pages = await AppShellPage.MenuPage(Page, "Workbench", AppStrings.AppMenuWorkbenchPages);
+        await Expect(AppShellPage.SectionMenu(Page).GetByText(AppStrings.AppMenuWorkbenchNote, new() { Exact = true })).ToBeVisibleAsync();
+
+        foreach (var (demo, path) in new[] { (pages, "pages"), (AppShellPage.Tile(AppShellPage.SectionMenu(Page), AppStrings.AppMenuWorkbenchProgress), "progress"), (AppShellPage.Tile(AppShellPage.SectionMenu(Page), AppStrings.AppMenuWorkbenchBoards), "boards") })
+        {
+            await Expect(demo).ToHaveAttributeAsync("href", $"{AppHomeNumbers.WorkbenchDemoUrl}/{path}");
+            await Expect(demo).ToHaveAttributeAsync("target", "_blank");
+        }
     }
 
     /// <summary>
