@@ -5789,4 +5789,88 @@
     <data name="ReconnectResume" xml:space="preserve">
         <value>استئناف</value>
     </data>
+    <data name="ShareTitle" xml:space="preserve">
+        <value>مشاركة منضدة العمل</value>
+    </data>
+    <data name="ShareSharedWith" xml:space="preserve">
+        <value>تمت مشاركتها مع {0}</value>
+    </data>
+    <data name="ShareNeedsAgent" xml:space="preserve">
+        <value>تحتاج المشاركة إلى وكيل ذكاء اصطناعي متصل بمنضدة العمل</value>
+    </data>
+    <data name="ShareAsking" xml:space="preserve">
+        <value>جارٍ طلب رابط من وكيلك…</value>
+    </data>
+    <data name="ShareMaking" xml:space="preserve">
+        <value>يُنشئ {0} رابطك…</value>
+    </data>
+    <data name="ShareOnlyThem" xml:space="preserve">
+        <value>لا يستطيع فتحه إلا {0}.</value>
+    </data>
+    <data name="ShareNotTaken" xml:space="preserve">
+        <value>لم يتسلّمه أي وكيل بعد. إن لم يفعل وكيلك، فاطلب منه في المحادثة أن يشارك منضدة العمل باستخدام bit share.</value>
+    </data>
+    <data name="ShareQrCode" xml:space="preserve">
+        <value>رمز QR للرابط</value>
+    </data>
+    <data name="ShareLinkLabel" xml:space="preserve">
+        <value>الرابط</value>
+    </data>
+    <data name="ShareCopied" xml:space="preserve">
+        <value>تم النسخ</value>
+    </data>
+    <data name="ShareCopy" xml:space="preserve">
+        <value>نسخ</value>
+    </data>
+    <data name="ShareOpen" xml:space="preserve">
+        <value>فتح</value>
+    </data>
+    <data name="ShareReadyNote" xml:space="preserve">
+        <value>لا يستطيع فتحه إلا {0}، كلٌّ بعد رمز يرسله إليه Cloudflare بالبريد الإلكتروني. ويعمل ما دام هذا الحاسوب ومنضدة العمل و bit share الخاص بالوكيل قيد التشغيل.</value>
+    </data>
+    <data name="ShareForMyDevices" xml:space="preserve">
+        <value>لأجهزتي الخاصة: تصل التعليقات والإجابات المتروكة هناك إلى الوكيل</value>
+    </data>
+    <data name="ShareStop" xml:space="preserve">
+        <value>إيقاف المشاركة</value>
+    </data>
+    <data name="ShareStopping" xml:space="preserve">
+        <value>جارٍ طلب إيقاف الرابط من {0}…</value>
+    </data>
+    <data name="ShareStoppingAgent" xml:space="preserve">
+        <value>جارٍ طلب إيقاف الرابط من الوكيل…</value>
+    </data>
+    <data name="ShareNotStopped" xml:space="preserve">
+        <value>لم يوقفه أي وكيل بعد. سيعمل حتى يتوقف bit share الذي يقف خلفه؛ انسَه لإنشاء رابط جديد.</value>
+    </data>
+    <data name="ShareForget" xml:space="preserve">
+        <value>انسَه</value>
+    </data>
+    <data name="ShareFailed" xml:space="preserve">
+        <value>لم يتمكن الوكيل من إنشاء الرابط</value>
+    </data>
+    <data name="ShareLead" xml:space="preserve">
+        <value>ينشئ وكيلك رابطًا عامًا إلى منضدة العمل هذه باستخدام bit share. لا تستطيع فتحه إلا عناوين البريد الإلكتروني أدناه: يرسل Cloudflare إلى كل منها رمزًا أولًا.</value>
+    </data>
+    <data name="ShareWho" xml:space="preserve">
+        <value>من يمكنه فتحه</value>
+    </data>
+    <data name="ShareWhoHint" xml:space="preserve">
+        <value>افصل بين العناوين بفواصل. ⁨*@⁩ متبوعة بنطاق تسمح لكل من في ذلك النطاق بالدخول.</value>
+    </data>
+    <data name="ShareWhoInvalid" xml:space="preserve">
+        <value>اكتب عناوين بريد إلكتروني، مثل you@example.com، أو ⁨*@⁩ ونطاقًا.</value>
+    </data>
+    <data name="ShareNoAgent" xml:space="preserve">
+        <value>لا يوجد وكيل ذكاء اصطناعي متصل بمنضدة العمل. اطلب من وكيلك تشغيلها.</value>
+    </data>
+    <data name="ShareTryAgain" xml:space="preserve">
+        <value>حاول مرة أخرى</value>
+    </data>
+    <data name="ShareMake" xml:space="preserve">
+        <value>إنشاء الرابط</value>
+    </data>
+    <data name="ShareReady" xml:space="preserve">
+        <value>رابط منضدة العمل جاهز</value>
+    </data>
 </root>

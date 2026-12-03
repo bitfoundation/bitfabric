@@ -29,7 +29,7 @@ public static partial class ShareCommand
 
         var allowedMailOption = new Option<string[]>("--allowed-mail") { Description = "Open the link only to these email addresses, or to every address of a domain written as *@example.com, each after a code Cloudflare emails them. Repeat it, or separate them with commas. It needs no account, and doesn't go with --hostname: a link on your own domain is limited with Cloudflare Access, in your Cloudflare account.", HelpName = "email" };
 
-        var command = new Command("share", "Give a port or address on this device a public https link that opens on any other device, such as a phone or a teammate's computer, and keep it open until Ctrl+C. Anyone who has the link can open it.")
+        var command = new Command("share", "Give a port or address on this device a public https link that opens on any other device, such as a phone or a teammate's computer, and keep it open until Ctrl+C. Anyone who has the link can open it, unless --allowed-mail names who may.")
         {
             addressArgument,
             hostnameOption,

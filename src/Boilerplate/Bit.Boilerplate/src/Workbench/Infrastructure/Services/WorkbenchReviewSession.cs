@@ -192,17 +192,42 @@ public sealed partial class WorkbenchReviewSession : IAsyncDisposable
         Agent = WorkbenchReviewDocument.ReadAgent(document.GetMap("agent"));
 
         RefreshTasks();
+        RefreshShare();
         WatchAgent();
     }
 
-    /// <summary>An agent that stops calling changes nothing in the document, so the review is told once it counts as gone.</summary>
+    /// <summary>
+    /// An agent that stops calling changes nothing in the document, so the review and the Share button are told once the
+    /// next of the agents, on the review or on a task, counts as gone.
+    /// </summary>
     private void WatchAgent()
     {
-        if (Agent is not { IsActive: true } agent)
+        var now = DateTimeOffset.UtcNow;
+        var nextGone = Tasks.Where(task => task.IsFinished is false).Select(task => task.SeenAt)
+                            .Append(Agent?.At)
+                            .OfType<DateTimeOffset>()
+                            .Select(seen => seen + WorkbenchReviewAgentInfo.OnlineFor)
+                            .Where(gone => gone > now)
+                            .Select(gone => (DateTimeOffset?)gone)
+                            .Min();
+
+        if (nextGone is null)
             return;
 
-        agentGoneTimer ??= new(_ => Changed?.Invoke());
-        agentGoneTimer.Change(agent.At + WorkbenchReviewAgentInfo.OnlineFor + TimeSpan.FromSeconds(1) - DateTimeOffset.UtcNow, Timeout.InfiniteTimeSpan);
+        agentGoneTimer ??= new(_ =>
+        {
+            WatchAgent();
+            Changed?.Invoke();
+        });
+
+        // The circuit can end while a callback that re-arms it is on its way.
+        try
+        {
+            agentGoneTimer.Change(nextGone.Value + TimeSpan.FromSeconds(1) - now, Timeout.InfiniteTimeSpan);
+        }
+        catch (ObjectDisposedException)
+        {
+        }
     }
 
     public async ValueTask DisposeAsync()

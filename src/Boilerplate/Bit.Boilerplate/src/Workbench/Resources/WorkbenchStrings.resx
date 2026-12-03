@@ -5789,4 +5789,88 @@
     <data name="ReconnectResume" xml:space="preserve">
         <value>Resume</value>
     </data>
+    <data name="ShareTitle" xml:space="preserve">
+        <value>Share the Workbench</value>
+    </data>
+    <data name="ShareSharedWith" xml:space="preserve">
+        <value>Shared with {0}</value>
+    </data>
+    <data name="ShareNeedsAgent" xml:space="preserve">
+        <value>Sharing needs an AI agent connected to the Workbench</value>
+    </data>
+    <data name="ShareAsking" xml:space="preserve">
+        <value>Asking your agent for a link…</value>
+    </data>
+    <data name="ShareMaking" xml:space="preserve">
+        <value>{0} is making your link…</value>
+    </data>
+    <data name="ShareOnlyThem" xml:space="preserve">
+        <value>Only {0} can open it.</value>
+    </data>
+    <data name="ShareNotTaken" xml:space="preserve">
+        <value>No agent has taken it yet. If yours doesn't, ask it in the chat to share the Workbench with bit share.</value>
+    </data>
+    <data name="ShareQrCode" xml:space="preserve">
+        <value>QR code of the link</value>
+    </data>
+    <data name="ShareLinkLabel" xml:space="preserve">
+        <value>Link</value>
+    </data>
+    <data name="ShareCopied" xml:space="preserve">
+        <value>Copied</value>
+    </data>
+    <data name="ShareCopy" xml:space="preserve">
+        <value>Copy</value>
+    </data>
+    <data name="ShareOpen" xml:space="preserve">
+        <value>Open</value>
+    </data>
+    <data name="ShareReadyNote" xml:space="preserve">
+        <value>Only {0} can open it, each after a code Cloudflare emails them. It works while this computer, the Workbench and the agent's bit share keep running.</value>
+    </data>
+    <data name="ShareForMyDevices" xml:space="preserve">
+        <value>For my own devices: comments and answers left there reach the agent</value>
+    </data>
+    <data name="ShareStop" xml:space="preserve">
+        <value>Stop sharing</value>
+    </data>
+    <data name="ShareStopping" xml:space="preserve">
+        <value>Asking {0} to stop the link…</value>
+    </data>
+    <data name="ShareStoppingAgent" xml:space="preserve">
+        <value>Asking the agent to stop the link…</value>
+    </data>
+    <data name="ShareNotStopped" xml:space="preserve">
+        <value>No agent has stopped it yet. It works until the bit share behind it stops; forget it to make a new one.</value>
+    </data>
+    <data name="ShareForget" xml:space="preserve">
+        <value>Forget it</value>
+    </data>
+    <data name="ShareFailed" xml:space="preserve">
+        <value>The agent couldn't make the link</value>
+    </data>
+    <data name="ShareLead" xml:space="preserve">
+        <value>Your agent makes a public link to this Workbench with bit share. Only the email addresses below can open it: Cloudflare emails each one a code first.</value>
+    </data>
+    <data name="ShareWho" xml:space="preserve">
+        <value>Who can open it</value>
+    </data>
+    <data name="ShareWhoHint" xml:space="preserve">
+        <value>Separate addresses with commas. *@ and a domain lets everyone there in.</value>
+    </data>
+    <data name="ShareWhoInvalid" xml:space="preserve">
+        <value>Write email addresses, such as you@example.com, or *@ and a domain.</value>
+    </data>
+    <data name="ShareNoAgent" xml:space="preserve">
+        <value>No AI agent is connected to the Workbench. Ask yours to run it.</value>
+    </data>
+    <data name="ShareTryAgain" xml:space="preserve">
+        <value>Try again</value>
+    </data>
+    <data name="ShareMake" xml:space="preserve">
+        <value>Make the link</value>
+    </data>
+    <data name="ShareReady" xml:space="preserve">
+        <value>Your link to the Workbench is ready</value>
+    </data>
 </root>

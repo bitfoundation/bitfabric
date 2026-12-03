@@ -242,12 +242,13 @@ public static class IWorkbenchEndpointRouteBuilderExtensions
                 return Results.Json(await agent.DescribeReview(includeDone is true, PageKeys(pages), cancellationToken));
             });
 
-            // A long poll: answers once a reviewer adds, answers or reopens a comment on one of the pages, or with nothing within a minute.
+            // A long poll: answers once a reviewer adds, answers or reopens a comment on one of the pages, or the user asks for the
+            // Workbench's public link or stops it, or with nothing within a minute.
             review.MapGet("wait", async (long? cursor, string? agent, string? pages, WorkbenchReviewAgent reviewAgent, CancellationToken cancellationToken) =>
             {
-                var (next, threads) = await reviewAgent.Wait(AgentName(agent), cursor ?? 0, WorkbenchReviewAgent.MaxWait, cancellationToken, PageKeys(pages));
+                var (next, threads, share) = await reviewAgent.Wait(AgentName(agent), cursor ?? 0, WorkbenchReviewAgent.MaxWait, cancellationToken, PageKeys(pages));
 
-                return Results.Json(WorkbenchReviewJson.Describe(threads, null, next));
+                return Results.Json(WorkbenchReviewJson.Describe(threads, null, next, share));
             });
 
             review.MapPost("{id}/reply", async (string id, WorkbenchReviewReplyRequest request, WorkbenchReviewAgent agent, CancellationToken cancellationToken) =>
@@ -285,6 +286,40 @@ public static class IWorkbenchEndpointRouteBuilderExtensions
             });
 
             endpoints.MapProgressEndpoints();
+            endpoints.MapShareEndpoints();
+        }
+
+        /// <summary>
+        /// Maps what the agent does with the Workbench's public link, which it finds in the answers of its waits on the review
+        /// and on its Progress task: take the request, send the link or what went wrong, and say the link has stopped. Like the
+        /// review's, they answer only local requests in dev mode (see Program.Middlewares).
+        /// </summary>
+        private void MapShareEndpoints()
+        {
+            var share = endpoints.MapGroup("api/share");
+
+            // Taken before bit share starts, so of several agents waiting only one makes the link; 409 when it's taken or gone.
+            share.MapPost("{id}/claim", async (string id, WorkbenchShareRequest request, WorkbenchReviewAgent agent, CancellationToken cancellationToken) =>
+            {
+                return await agent.ClaimShare(AgentName(request.Agent), id, cancellationToken) ? Results.NoContent() : Results.Conflict();
+            });
+
+            // The link bit share printed, or what went wrong; 409 when the request isn't this agent's to answer any more, as when the user stopped it.
+            share.MapPost("{id}", async (string id, WorkbenchShareRequest request, WorkbenchReviewAgent agent, CancellationToken cancellationToken) =>
+            {
+                var url = string.IsNullOrWhiteSpace(request.Url) ? null : request.Url.Trim();
+
+                if (url is null ? string.IsNullOrWhiteSpace(request.Error) : IsPublicLink(url) is false)
+                    return Results.BadRequest();
+
+                return await agent.CompleteShare(AgentName(request.Agent), id, url, request.Error, cancellationToken) ? Results.NoContent() : Results.Conflict();
+            });
+
+            // The link's bit share stopped, as the user asked or on its own.
+            share.MapDelete("{id}", async (string id, WorkbenchReviewAgent agent, CancellationToken cancellationToken) =>
+            {
+                return await agent.RemoveShare(id, cancellationToken) ? Results.NoContent() : Results.NotFound();
+            });
         }
 
         /// <summary>
@@ -332,11 +367,12 @@ public static class IWorkbenchEndpointRouteBuilderExtensions
                 return found is false ? Results.NotFound() : problem is null ? Results.NoContent() : Results.BadRequest(problem);
             });
 
-            // A long poll: answers once the user answers, finishes a step of theirs or writes to the agent, or with nothing within a minute.
+            // A long poll: answers once the user answers, finishes a step of theirs or writes to the agent, or asks for the Workbench's
+            // public link or stops it, or with nothing within a minute.
             progress.MapGet("{id}/wait", async (string id, long? cursor, string? agent, WorkbenchProgressAgent progressAgent, CancellationToken cancellationToken) =>
             {
                 return await progressAgent.Wait(AgentName(agent), id, cursor ?? 0, WorkbenchProgressAgent.MaxWait, cancellationToken) is { } result
-                    ? Results.Json(WorkbenchProgressJson.DescribeWait(result.Cursor, result.Task, result.Events))
+                    ? Results.Json(WorkbenchProgressJson.DescribeWait(result.Cursor, result.Task, result.Events, result.Share))
                     : Results.NotFound();
             });
 
@@ -354,6 +390,9 @@ public static class IWorkbenchEndpointRouteBuilderExtensions
     {
         return string.IsNullOrWhiteSpace(pages) ? null : [.. pages.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)];
     }
+
+    /// <summary>An https address the Workbench can show as a link and a QR code, short enough to keep.</summary>
+    private static bool IsPublicLink(string url) => url.Length <= WorkbenchShareDocument.MaxUrlLength && Uri.TryCreate(url, UriKind.Absolute, out var uri) && uri.Scheme == Uri.UriSchemeHttps;
 
     /// <summary>The name the review shows the agent's changes under.</summary>
     private static string AgentName(string? agent) => string.IsNullOrWhiteSpace(agent) ? "Agent" : agent.Trim();

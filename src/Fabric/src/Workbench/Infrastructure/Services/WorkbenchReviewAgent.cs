@@ -37,23 +37,29 @@ public sealed partial class WorkbenchReviewAgent
 
     /// <summary>
     /// The review as the agent reads it from get_review and GET /api/review: the comments (done ones too when asked),
-    /// the page statuses and the cursor to wait from. With pages, only the comments on those pages.
+    /// the page statuses, a request about the Workbench's public link that waits for an agent, and the cursor to wait from.
+    /// With pages, only the comments on those pages.
     /// </summary>
     public async Task<object> DescribeReview(bool includeDone, IReadOnlySet<string>? onPages, CancellationToken cancellationToken)
     {
-        var (threads, pages) = await Host.ReadAsync(WorkbenchReviewDocument.Id, document => (WorkbenchReviewDocument.ReadThreads(document.GetMap("threads")),
-                                                                                              WorkbenchReviewDocument.ReadPages(document.GetMap("pages"))), cancellationToken);
+        var (threads, pages, share) = await Host.ReadAsync(WorkbenchReviewDocument.Id, document => (WorkbenchReviewDocument.ReadThreads(document.GetMap("threads")),
+                                                                                                     WorkbenchReviewDocument.ReadPages(document.GetMap("pages")),
+                                                                                                     WorkbenchShareDocument.Read(document.GetMap(WorkbenchShareDocument.MapName))), cancellationToken);
 
         threads = [.. threads.Where(t => onPages is null || onPages.Contains(t.PageKey))];
+        share = FreshShare(share, 0);
 
-        return WorkbenchReviewJson.Describe(threads.Where(t => includeDone || t.Status is not WorkbenchReviewStatus.Done), pages, threads.Select(t => t.Sequence).DefaultIfEmpty(0).Max());
+        var cursor = threads.Select(t => t.Sequence).Append(share?.Sequence ?? 0).Max();
+
+        return WorkbenchReviewJson.Describe(threads.Where(t => includeDone || t.Status is not WorkbenchReviewStatus.Done), pages, cursor, share);
     }
 
     /// <summary>
-    /// Returns the comments that aren't done and changed after the cursor, as soon as there are any, or none once the timeout passes.
-    /// With pages, only the comments on those pages, so each of several chats hears about its own.
+    /// Returns the comments that aren't done and changed after the cursor, and a request about the Workbench's public link
+    /// made after it, as soon as there are any, or none once the timeout passes. With pages, only the comments on those pages,
+    /// so each of several chats hears about its own; the link's request reaches every one of them.
     /// </summary>
-    public async Task<(long Cursor, List<WorkbenchReviewThread> Threads)> Wait(string agentName, long since, TimeSpan timeout, CancellationToken cancellationToken, IReadOnlySet<string>? onPages = null)
+    public async Task<(long Cursor, List<WorkbenchReviewThread> Threads, WorkbenchShareLink? Share)> Wait(string agentName, long since, TimeSpan timeout, CancellationToken cancellationToken, IReadOnlySet<string>? onPages = null)
     {
         await Touch(agentName, null, cancellationToken);
 
@@ -62,15 +68,18 @@ public sealed partial class WorkbenchReviewAgent
         while (true)
         {
             var signal = Volatile.Read(ref changed).Task;
-            var fresh = (await GetThreads(cancellationToken)).Where(t => t.Sequence > since && t.Status is not WorkbenchReviewStatus.Done && (onPages is null || onPages.Contains(t.PageKey))).ToList();
+            var (threads, share) = await Host.ReadAsync(WorkbenchReviewDocument.Id, document => (WorkbenchReviewDocument.ReadThreads(document.GetMap("threads")),
+                                                                                                 WorkbenchShareDocument.Read(document.GetMap(WorkbenchShareDocument.MapName))), cancellationToken);
+            var fresh = threads.Where(t => t.Sequence > since && t.Status is not WorkbenchReviewStatus.Done && (onPages is null || onPages.Contains(t.PageKey))).ToList();
+            var freshShare = FreshShare(share, since);
 
-            if (fresh.Count > 0)
-                return (fresh.Max(t => t.Sequence), fresh);
+            if (fresh.Count > 0 || freshShare is not null)
+                return (fresh.Select(t => t.Sequence).Append(freshShare?.Sequence ?? since).Max(), fresh, freshShare);
 
             var remaining = deadline - DateTimeOffset.UtcNow;
 
             if (remaining <= TimeSpan.Zero)
-                return (since, []);
+                return (since, [], null);
 
             // The delay's timer is cancelled as soon as the signal wins, so a busy review doesn't pile timers up.
             using (var delay = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken))

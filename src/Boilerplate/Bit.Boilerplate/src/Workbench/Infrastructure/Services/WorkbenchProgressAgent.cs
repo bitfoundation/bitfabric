@@ -86,10 +86,10 @@ public sealed partial class WorkbenchProgressAgent
 
     /// <summary>
     /// Returns what the user did on the task after the cursor (answers, finished steps, messages, the notes and lines they
-    /// removed and the boards they submitted) as soon as there is any, or nothing once the timeout passes; null when the task
-    /// is gone. Waiting shows the agent as there.
+    /// removed and the boards they submitted), and a request about the Workbench's public link made after it, as soon as
+    /// there is any, or nothing once the timeout passes; null when the task is gone. Waiting shows the agent as there.
     /// </summary>
-    public async Task<(long Cursor, WorkbenchProgressTask Task, List<WorkbenchProgressEntry> Events)?> Wait(string agentName, string id, long since, TimeSpan timeout, CancellationToken cancellationToken)
+    public async Task<(long Cursor, WorkbenchProgressTask Task, List<WorkbenchProgressEntry> Events, WorkbenchShareLink? Share)?> Wait(string agentName, string id, long since, TimeSpan timeout, CancellationToken cancellationToken)
     {
         var touched = false;
 
@@ -103,19 +103,22 @@ public sealed partial class WorkbenchProgressAgent
         while (true)
         {
             var signal = Volatile.Read(ref changed).Task;
+            var (found, share) = await Host.ReadAsync(WorkbenchReviewDocument.Id, document => (WorkbenchProgressDocument.ReadTask(document.GetMap(WorkbenchProgressDocument.MapName), id),
+                                                                                               WorkbenchShareDocument.Read(document.GetMap(WorkbenchShareDocument.MapName))), cancellationToken);
 
-            if (await GetTask(id, cancellationToken) is not { } task)
+            if (found is not { } task)
                 return null;
 
             var fresh = task.Feed.Concat(task.Removed).Where(e => e.FromYou && e.Sequence > since).OrderBy(e => e.Sequence).ToList();
+            var freshShare = WorkbenchReviewAgent.FreshShare(share, since);
 
-            if (fresh.Count > 0)
-                return (fresh.Max(e => e.Sequence), task, fresh);
+            if (fresh.Count > 0 || freshShare is not null)
+                return (fresh.Select(e => e.Sequence).Append(freshShare?.Sequence ?? since).Max(), task, fresh, freshShare);
 
             var remaining = deadline - DateTimeOffset.UtcNow;
 
             if (remaining <= TimeSpan.Zero)
-                return (since, task, []);
+                return (since, task, [], null);
 
             // The delay's timer is cancelled as soon as the signal wins, so a busy page doesn't pile timers up.
             using (var delay = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken))

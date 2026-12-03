@@ -59,9 +59,9 @@ public static class WorkbenchProgressJson
 
     /// <summary>
     /// What the user did since the cursor: answers, finished steps, messages, what they removed and the boards they submitted,
-    /// with each board's file, oldest first.
+    /// with each board's file, oldest first, and a request about the Workbench's public link.
     /// </summary>
-    public static object DescribeWait(long cursor, WorkbenchProgressTask task, IEnumerable<WorkbenchProgressEntry> events)
+    public static object DescribeWait(long cursor, WorkbenchProgressTask task, IEnumerable<WorkbenchProgressEntry> events, WorkbenchShareLink? share)
     {
         return new
         {
@@ -94,7 +94,8 @@ public static class WorkbenchProgressJson
                     By = entry.Author,
                     entry.At
                 };
-            }).ToArray()
+            }).ToArray(),
+            Share = WorkbenchReviewJson.DescribeShare(share)
         };
     }
 

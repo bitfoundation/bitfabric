@@ -136,9 +136,15 @@ visitor's comments stay in their tab until it reloads.
 
 ## Sharing it
 
-The Workbench is not deployed with the app. To show a page to someone else for a while, publish it to a folder, run it
-from there and put it online with a Cloudflare quick tunnel: the link works while your machine, the Workbench and the
-tunnel keep running. Whoever has the link sees the review, and what they comment stays in their own tab. To keep it
-online, publish it like any ASP.NET Core app to a server that has a Chromium-based browser for the screenshots. The
+On this machine, the Share button in the header asks the connected agent for a public link to the Workbench, open only
+to the email addresses you write in its dialog: Cloudflare emails each visitor a code before the page opens. The agent
+makes it with `bit share` on the address your browser has the Workbench at, and the dialog shows it with its QR code,
+to the page you are on, until Stop sharing ends it. The link works while your machine, the Workbench and `bit share`
+keep running. Whoever opens it sees the review, and what they comment stays in their own tab, unless the dialog's switch
+for your own devices added the invite key.
+
+The Workbench is not deployed with the app. To show a page to someone else while you go on working, publish it to a
+folder, run it from there and ask your agent for a link to that copy, or run `bit share <port> --allowed-mail <email>`
+yourself. To keep it online, publish it like any ASP.NET Core app to a server that has a Chromium-based browser for the screenshots. The
 `Screenshots` section of
 `appsettings.json` caps how many captures run at once and how many each client may ask for per minute.

@@ -82,8 +82,9 @@ Paths below are relative to `src/LandingPage/Boilerplate.LandingPage.Client/` un
 
 - Run it on its own, with `dotnet watch` in `src/LandingPage/Boilerplate.LandingPage.Server`, never from Aspire.
 - Whenever you hand the user its address, offer a link that opens on their phone or another computer too. When they
-  want it, run `bit share <port>`, open the link yourself and hand it to them. It works only while their computer, the
-  site and `bit share` keep running, and every new `bit share` gets a new link.
+  want it, ask who will open it, run `bit share <port> --allowed-mail <them>` and hand them the link. Only those
+  addresses can open it, each after a code Cloudflare emails them. It works only while their computer, the site and
+  `bit share` keep running, and every new `bit share` gets a new link.
 - Without an AI key the chat streams a sample answer, and without an SMTP server the emails are written to the log.
 - Check pages the way the **run-app** skill (`.github/agents/run-app.agent.md`) uses a browser: each changed page in
   every language the site has, light and dark, at phone and desktop widths, and its prerendered HTML (the page's source

@@ -5789,4 +5789,88 @@
     <data name="ReconnectResume" xml:space="preserve">
         <value>Fortsetzen</value>
     </data>
+    <data name="ShareTitle" xml:space="preserve">
+        <value>Werkbank teilen</value>
+    </data>
+    <data name="ShareSharedWith" xml:space="preserve">
+        <value>Geteilt mit {0}</value>
+    </data>
+    <data name="ShareNeedsAgent" xml:space="preserve">
+        <value>Zum Teilen muss ein KI-Agent mit der Werkbank verbunden sein</value>
+    </data>
+    <data name="ShareAsking" xml:space="preserve">
+        <value>Ihr Agent wird um einen Link gebeten…</value>
+    </data>
+    <data name="ShareMaking" xml:space="preserve">
+        <value>{0} erstellt Ihren Link…</value>
+    </data>
+    <data name="ShareOnlyThem" xml:space="preserve">
+        <value>Nur {0} kann ihn öffnen.</value>
+    </data>
+    <data name="ShareNotTaken" xml:space="preserve">
+        <value>Noch hat kein Agent die Anfrage übernommen. Falls Ihrer es nicht tut, bitten Sie ihn im Chat, die Werkbank mit bit share zu teilen.</value>
+    </data>
+    <data name="ShareQrCode" xml:space="preserve">
+        <value>QR-Code des Links</value>
+    </data>
+    <data name="ShareLinkLabel" xml:space="preserve">
+        <value>Link</value>
+    </data>
+    <data name="ShareCopied" xml:space="preserve">
+        <value>Kopiert</value>
+    </data>
+    <data name="ShareCopy" xml:space="preserve">
+        <value>Kopieren</value>
+    </data>
+    <data name="ShareOpen" xml:space="preserve">
+        <value>Öffnen</value>
+    </data>
+    <data name="ShareReadyNote" xml:space="preserve">
+        <value>Nur {0} kann ihn öffnen, jeweils nach einem Code, den Cloudflare per E-Mail schickt. Er funktioniert, solange dieser Computer, die Werkbank und das bit share des Agenten laufen.</value>
+    </data>
+    <data name="ShareForMyDevices" xml:space="preserve">
+        <value>Für meine eigenen Geräte: Kommentare und Antworten von dort erreichen den Agenten</value>
+    </data>
+    <data name="ShareStop" xml:space="preserve">
+        <value>Teilen beenden</value>
+    </data>
+    <data name="ShareStopping" xml:space="preserve">
+        <value>{0} wird gebeten, den Link zu beenden…</value>
+    </data>
+    <data name="ShareStoppingAgent" xml:space="preserve">
+        <value>Der Agent wird gebeten, den Link zu beenden…</value>
+    </data>
+    <data name="ShareNotStopped" xml:space="preserve">
+        <value>Noch hat kein Agent ihn beendet. Er funktioniert, bis das bit share dahinter endet; vergessen Sie ihn, um einen neuen zu erstellen.</value>
+    </data>
+    <data name="ShareForget" xml:space="preserve">
+        <value>Vergessen</value>
+    </data>
+    <data name="ShareFailed" xml:space="preserve">
+        <value>Der Agent konnte den Link nicht erstellen</value>
+    </data>
+    <data name="ShareLead" xml:space="preserve">
+        <value>Ihr Agent erstellt mit bit share einen öffentlichen Link zu dieser Werkbank. Nur die E-Mail-Adressen unten können ihn öffnen: Cloudflare schickt jeder zuerst einen Code.</value>
+    </data>
+    <data name="ShareWho" xml:space="preserve">
+        <value>Wer ihn öffnen kann</value>
+    </data>
+    <data name="ShareWhoHint" xml:space="preserve">
+        <value>Trennen Sie Adressen mit Kommas. *@ und eine Domain lassen alle dort hinein.</value>
+    </data>
+    <data name="ShareWhoInvalid" xml:space="preserve">
+        <value>Schreiben Sie E-Mail-Adressen wie you@example.com oder *@ und eine Domain.</value>
+    </data>
+    <data name="ShareNoAgent" xml:space="preserve">
+        <value>Kein KI-Agent ist mit der Werkbank verbunden. Bitten Sie Ihren, sie zu starten.</value>
+    </data>
+    <data name="ShareTryAgain" xml:space="preserve">
+        <value>Erneut versuchen</value>
+    </data>
+    <data name="ShareMake" xml:space="preserve">
+        <value>Link erstellen</value>
+    </data>
+    <data name="ShareReady" xml:space="preserve">
+        <value>Ihr Link zur Werkbank ist bereit</value>
+    </data>
 </root>

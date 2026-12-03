@@ -5316,4 +5316,88 @@
     <data name="TelemetryLostReportGone" xml:space="preserve">
         <value>گزارش دیگر نیست</value>
     </data>
+    <data name="ShareTitle" xml:space="preserve">
+        <value>اشتراک‌گذاری میز کار</value>
+    </data>
+    <data name="ShareSharedWith" xml:space="preserve">
+        <value>به اشتراک گذاشته شده با {0}</value>
+    </data>
+    <data name="ShareNeedsAgent" xml:space="preserve">
+        <value>برای اشتراک‌گذاری باید عاملی به میز کار وصل باشد</value>
+    </data>
+    <data name="ShareAsking" xml:space="preserve">
+        <value>در حال درخواست لینک از عامل‌تان…</value>
+    </data>
+    <data name="ShareMaking" xml:space="preserve">
+        <value>{0} دارد لینک‌تان را می‌سازد…</value>
+    </data>
+    <data name="ShareOnlyThem" xml:space="preserve">
+        <value>فقط {0} می‌تواند آن را باز کند.</value>
+    </data>
+    <data name="ShareNotTaken" xml:space="preserve">
+        <value>هنوز هیچ عاملی آن را برنداشته. اگر عامل‌تان برنداشت، در چت از آن بخواهید میز کار را با bit share به اشتراک بگذارد.</value>
+    </data>
+    <data name="ShareQrCode" xml:space="preserve">
+        <value>کد QR لینک</value>
+    </data>
+    <data name="ShareLinkLabel" xml:space="preserve">
+        <value>لینک</value>
+    </data>
+    <data name="ShareCopied" xml:space="preserve">
+        <value>کپی شد</value>
+    </data>
+    <data name="ShareCopy" xml:space="preserve">
+        <value>کپی</value>
+    </data>
+    <data name="ShareOpen" xml:space="preserve">
+        <value>باز کردن</value>
+    </data>
+    <data name="ShareReadyNote" xml:space="preserve">
+        <value>فقط {0} می‌تواند آن را باز کند، هر کدام پس از کدی که Cloudflare برایش ایمیل می‌کند. تا وقتی این کامپیوتر، میز کار و bit share عامل روشن بمانند کار می‌کند.</value>
+    </data>
+    <data name="ShareForMyDevices" xml:space="preserve">
+        <value>برای دستگاه‌های خودم: نظرها و پاسخ‌هایی که آنجا گذاشته شود به عامل می‌رسد</value>
+    </data>
+    <data name="ShareStop" xml:space="preserve">
+        <value>توقف اشتراک‌گذاری</value>
+    </data>
+    <data name="ShareStopping" xml:space="preserve">
+        <value>در حال درخواست از {0} برای متوقف کردن لینک…</value>
+    </data>
+    <data name="ShareStoppingAgent" xml:space="preserve">
+        <value>در حال درخواست از عامل برای متوقف کردن لینک…</value>
+    </data>
+    <data name="ShareNotStopped" xml:space="preserve">
+        <value>هنوز هیچ عاملی آن را متوقف نکرده. تا وقتی bit share پشتش متوقف نشود کار می‌کند؛ برای ساختن لینک تازه، فراموشش کنید.</value>
+    </data>
+    <data name="ShareForget" xml:space="preserve">
+        <value>فراموشش کنید</value>
+    </data>
+    <data name="ShareFailed" xml:space="preserve">
+        <value>عامل نتوانست لینک را بسازد</value>
+    </data>
+    <data name="ShareLead" xml:space="preserve">
+        <value>عامل‌تان با bit share یک لینک عمومی به این میز کار می‌سازد. فقط ایمیل‌های زیر می‌توانند آن را باز کنند: Cloudflare اول برای هر کدام یک کد ایمیل می‌کند.</value>
+    </data>
+    <data name="ShareWho" xml:space="preserve">
+        <value>چه کسانی می‌توانند بازش کنند</value>
+    </data>
+    <data name="ShareWhoHint" xml:space="preserve">
+        <value>آدرس‌ها را با ویرگول جدا کنید. ⁨*@⁩ و یک دامنه، همه آن دامنه را راه می‌دهد.</value>
+    </data>
+    <data name="ShareWhoInvalid" xml:space="preserve">
+        <value>آدرس ایمیل بنویسید، مثل you@example.com، یا ⁨*@⁩ و یک دامنه.</value>
+    </data>
+    <data name="ShareNoAgent" xml:space="preserve">
+        <value>هیچ عاملی به میز کار وصل نیست. از عامل‌تان بخواهید آن را اجرا کند.</value>
+    </data>
+    <data name="ShareTryAgain" xml:space="preserve">
+        <value>دوباره امتحان کنید</value>
+    </data>
+    <data name="ShareMake" xml:space="preserve">
+        <value>ساختن لینک</value>
+    </data>
+    <data name="ShareReady" xml:space="preserve">
+        <value>لینک میز کارتان آماده است</value>
+    </data>
 </root>
