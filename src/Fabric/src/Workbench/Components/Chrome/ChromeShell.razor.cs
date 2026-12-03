@@ -27,9 +27,9 @@ public partial class ChromeShell
     /// Whether the page's title is shown under the bar in an h1, as the app's header does only for a page that gives it a
     /// title: bitfabric.co's home page and /features give none, as their own titles are their h1s
     /// (bitfabric-internal/specs/home-page.md, 2026-11-18), and nor do the home page's directions, each of which is a home
-    /// page too, or the comparison pages, /cli and /blind-spots, whose heroes hold their h1s the same way.
+    /// page too, or the comparison pages, /cli and /feature-audit, whose heroes hold their h1s the same way.
     /// </summary>
-    private bool ShowsTitle => Page.Key is not (SitePageHost.HomeKey or SitePageHost.FeaturesKey or SitePageHost.CliKey or SitePageHost.BlindSpotsKey or Pages.HomeDirections.HomeDirectionsPage.Key);
+    private bool ShowsTitle => Page.Key is not (SitePageHost.HomeKey or SitePageHost.FeaturesKey or SitePageHost.CliKey or SitePageHost.FeatureAuditKey or Pages.HomeDirections.HomeDirectionsPage.Key);
 
     [Parameter] public RenderFragment? ChildContent { get; set; }
 

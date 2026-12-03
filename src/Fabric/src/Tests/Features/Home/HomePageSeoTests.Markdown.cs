@@ -128,8 +128,8 @@ public partial class HomePageSeoTests
 
         // /privacy-policy is /terms again, so the whole site has it once; its own copy still answers above.
         Assert.DoesNotContain($"url: {origin}/en-US{PageUrls.PrivacyPolicy}\n", full, "/llms-full.txt has the terms page once.");
-        // /blind-spots is a free skill for any project rather than bit Fabric, and its own copy keeps it.
-        Assert.DoesNotContain($"url: {origin}/en-US{PageUrls.BlindSpots}\n", full, "/llms-full.txt leaves out the Blind Spots page.");
+        // /feature-audit is a free skill for any project rather than bit Fabric, and its own copy keeps it.
+        Assert.DoesNotContain($"url: {origin}/en-US{PageUrls.FeatureAudit}\n", full, "/llms-full.txt leaves out the Feature Audit page.");
 
         // An AI that reads only the start of the file still reads what bit Fabric is, its price, the company and its terms.
         var starts = PageMarkdown.FirstPages.Select(page => full.IndexOf($"url: {origin}/en-US{(page is "/" ? "/" : page)}\n", StringComparison.Ordinal)).ToArray();

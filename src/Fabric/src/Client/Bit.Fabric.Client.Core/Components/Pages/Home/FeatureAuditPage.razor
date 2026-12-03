@@ -1,65 +1,65 @@
-@attribute [Route(PageUrls.BlindSpots)]
-@attribute [Route("{culture:nonfile?}" + PageUrls.BlindSpots)]
+@attribute [Route(PageUrls.FeatureAudit)]
+@attribute [Route("{culture:nonfile?}" + PageUrls.FeatureAudit)]
 @attribute [AppResponseCache(SharedMaxAge = 3600 * 24, MaxAge = 60 * 5)]
 @inherits AppPageBase
 @using Bit.Fabric.Client.Core.Components.Pages.Home.Parts
 
-@* Blind Spots, the free skill: why checking a whole app got within reach, what it checks, that the code stays with the
-   visitor, and how to install and run it. It introduces the skill, not bit Fabric, whose invitation is the report's own
+@* Feature Audit, the free skill: why apps have a new standard and checking a whole app got within reach, what it checks,
+   that the code stays with the visitor, and how to install and run it. It introduces the skill, not bit Fabric, whose invitation is the report's own
    closing card. Its title is its one h1, as on /cli. Commands and lines to paste read left to right whole. *@
 @{
     const string sectionHeading = "h2";
     const string cardHeading = "h3";
 
-    RenderFragment<string> chip = text => @<bdi dir="ltr" class="bs-chip"><code class="bs-code">@text</code></bdi>;
+    RenderFragment<string> chip = text => @<bdi dir="ltr" class="fa-chip"><code class="fa-code">@text</code></bdi>;
 
     // A line to paste, with its copy button. It wraps between its words, and inside one only when it is an address too long
     // for a phone's line
-    RenderFragment<string> paste = text => @<div class="bs-paste">
-        <code class="bs-paste-text" dir="ltr">
+    RenderFragment<string> paste = text => @<div class="fa-paste">
+        <code class="fa-paste-text" dir="ltr">
             @foreach (var (word, i) in text.Split(' ').Select((word, i) => (word, i)))
             {
-                @(i > 0 ? " " : null)<span class="@(word.Length > 32 ? "bs-word-long" : "bs-word")">@word</span>
+                @(i > 0 ? " " : null)<span class="@(word.Length > 32 ? "fa-word-long" : "fa-word")">@word</span>
             }
         </code>
         <BitButton Size="BitSize.Small" Variant="BitVariant.Outline"
                    IconName="@(copied == text ? BitIconName.CheckMark : BitIconName.Copy)"
-                   OnClick="WrapHandled(() => Copy(text))" Class="bs-paste-copy">
+                   OnClick="WrapHandled(() => Copy(text))" Class="fa-paste-copy">
             @(copied == text ? Localizer[nameof(AppStrings.NewProjectCopied)] : Localizer[nameof(AppStrings.NewProjectCopy)])
         </BitButton>
     </div>;
 
-    RenderFragment<string> lines = folder => @<div class="bs-lines">
-        <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="bs-os">@Localizer["macOS and Linux"]</BitText>
-        @paste(AppBlindSpotsGuide.ShellLine(folder))
-        <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="bs-os">@Localizer["Windows (PowerShell)"]</BitText>
-        @paste(AppBlindSpotsGuide.PowerShellLine(folder))
+    RenderFragment<string> lines = folder => @<div class="fa-lines">
+        <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="fa-os">@Localizer["macOS and Linux"]</BitText>
+        @paste(AppFeatureAuditGuide.ShellLine(folder))
+        <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="fa-os">@Localizer["Windows (PowerShell)"]</BitText>
+        @paste(AppFeatureAuditGuide.PowerShellLine(folder))
     </div>;
 }
 
-<AppPageData PageTitle="@Localizer["Blind Spots: find what your app is missing, with your own AI"]"
-             Description="@Localizer["A free skill for your own AI agent. It checks your project against nearly 500 features production apps need and shows what is missing, on your own computer."]">
+<AppPageData PageTitle="@Localizer["Feature Audit: check your app against the new standard, with your own AI"]"
+             Description="@Localizer["A free skill for your own AI agent. It checks your project against nearly 500 features today's apps are expected to have and shows what is missing, on your own computer."]">
     <Head>
         <script type="application/ld+json">@((MarkupString)BuildJsonLd())</script>
     </Head>
 </AppPageData>
 
-<div class="ah-page bs">
-    <section class="bs-hero">
-        <div class="bs-hero-words">
-            <span class="ah-eyebrow">@Localizer["A free skill for your AI agent"]</span>
-            <BitText Typography="BitTypography.H2" Element="h1" Class="ah-hero-title bs-title">
-                <span class="ah-hero-line">@Localizer["Find your app's blind spots."]</span>
-                <span class="ah-hero-line bs-title-accent">@Localizer["Before your users do."]</span>
+<div class="ah-page fa">
+    <section class="fa-hero">
+        <div class="fa-hero-words">
+            <span class="ah-eyebrow">@Localizer["Feature Audit, a free skill for your AI agent"]</span>
+            <BitText Typography="BitTypography.H2" Element="h1" Class="ah-hero-title fa-title">
+                <span class="ah-hero-line">@Localizer["Apps have a new standard."]</span>
+                <span class="ah-hero-line fa-title-accent">@Localizer["Raise the bar on yours."]</span>
             </BitText>
             <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary" Class="ah-hero-lead">
-                @Localizer["Blind Spots is a free skill your own AI agent runs on your project. It checks the code against nearly 500 features production apps need, from two-step sign-in and backups to push notifications and GDPR rights, and shows you on one page what is missing and what to close first."]
+                @Localizer["Feature Audit is a free skill your own AI agent runs on your project. It checks the code against nearly 500 features today's apps are expected to have, from two-step sign-in and backups to push notifications and GDPR rights, and shows you on one page what is missing and what to add first."]
             </BitText>
-            <div class="bs-actions">
+            <div class="fa-actions">
                 <BitButton Href="@InPage("install")" IconName="@BitIconName.Download">@Localizer["Install it"]</BitButton>
                 <BitButton Variant="BitVariant.Outline" Href="@GitHubUrl" Target="_blank" IconName="@BitIconName.Code">@Localizer["See it on GitHub"]</BitButton>
             </div>
-            <ul class="bs-facts">
+            <ul class="fa-facts">
                 <li><BitIcon IconName="@BitIconName.CheckMark" Size="BitSize.Small" Color="BitColor.Success" />@Localizer["Free"]</li>
                 <li><BitIcon IconName="@BitIconName.CheckMark" Size="BitSize.Small" Color="BitColor.Success" />@Localizer["Any language or stack"]</li>
                 <li><BitIcon IconName="@BitIconName.CheckMark" Size="BitSize.Small" Color="BitColor.Success" />@Localizer["Nothing leaves your computer"]</li>
@@ -67,16 +67,16 @@
         </div>
 
         @* The page's own address as a QR code, so a phone opens it from any screen it's shown on; on white in both themes so every phone reads it *@
-        <figure class="bs-qr">
-            <div class="bs-qr-card">
-                <BitImage Src="@AppBlindSpotsGuide.QrImage" Alt="@Localizer["QR code that opens {0}", AppBlindSpotsGuide.QrAddress]" Class="bs-qr-image" />
+        <figure class="fa-qr">
+            <div class="fa-qr-card">
+                <BitImage Src="@AppFeatureAuditGuide.QrImage" Alt="@Localizer["QR code that opens {0}", AppFeatureAuditGuide.QrAddress]" Class="fa-qr-image" />
             </div>
-            <figcaption class="bs-qr-caption">
-                <span class="bs-qr-title">
+            <figcaption class="fa-qr-caption">
+                <span class="fa-qr-title">
                     <BitIcon IconName="@BitIconName.QRCode" Size="BitSize.Small" />
                     @Localizer["Scan to open it on your phone"]
                 </span>
-                <bdi dir="ltr" class="bs-qr-address">@AppBlindSpotsGuide.QrAddress</bdi>
+                <bdi dir="ltr" class="fa-qr-address">@AppFeatureAuditGuide.QrAddress</bdi>
             </figcaption>
             <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.FullScreen" OnClick="() => isQrLarge = true">@Localizer["Show it large"]</BitButton>
         </figure>
@@ -84,23 +84,23 @@
 
     @* The QR code across the whole screen, for phones a few metres away *@
     <BitModal @bind-IsOpen="isQrLarge" ModeFull NoBorder AriaLabel="@Localizer["The QR code, large"]"
-              Classes="@(new() { Root = "bs-qr-modal", Content = "bs-qr-modal-content", Body = "bs-qr-modal-body" })">
-        <div class="bs-qr-large">
-            <div class="bs-qr-card">
-                <BitImage Src="@AppBlindSpotsGuide.QrImage" Alt="@Localizer["QR code that opens {0}", AppBlindSpotsGuide.QrAddress]" Class="bs-qr-large-image" />
+              Classes="@(new() { Root = "fa-qr-modal", Content = "fa-qr-modal-content", Body = "fa-qr-modal-body" })">
+        <div class="fa-qr-large">
+            <div class="fa-qr-card">
+                <BitImage Src="@AppFeatureAuditGuide.QrImage" Alt="@Localizer["QR code that opens {0}", AppFeatureAuditGuide.QrAddress]" Class="fa-qr-large-image" />
             </div>
             <BitText Typography="BitTypography.H4" Element="span">@Localizer["Scan to open it on your phone"]</BitText>
-            <bdi dir="ltr" class="bs-qr-address">@AppBlindSpotsGuide.QrAddress</bdi>
+            <bdi dir="ltr" class="fa-qr-address">@AppFeatureAuditGuide.QrAddress</bdi>
             <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.ChromeClose" OnClick="() => isQrLarge = false">@Localizer["Close"]</BitButton>
         </div>
     </BitModal>
 
-    @* 1. Why now: building got fast, expectations went up, and checking all of it got within reach *@
+    @* 1. Why now: the bar moved, as building got fast and expectations went up, and checking all of it got within reach *@
     <section class="ah-band" id="ah-why" aria-labelledby="ah-why-title">
         <header class="ah-band-head">
-            <AppHomeBandTitle Anchor="why" Element="@sectionHeading" Text="@Localizer["A good app was always a long list"]" />
+            <AppHomeBandTitle Anchor="why" Element="@sectionHeading" Text="@Localizer["The bar moved"]" />
             <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">
-                @Localizer["Users never see most of what makes an app good, until it's missing: the password reset that never arrives, the data nobody backed up, the account they can't delete."]
+                @Localizer["AI made building fast and cheap. That didn't lower what people expect of an app: it raised it, and it keeps rising. An app made the way they were five years ago falls short of it."]
             </BitText>
         </header>
         <AppHomeTiles Tiles="Why" HeadingElement="@cardHeading" MinWidth="16rem" />
@@ -114,12 +114,12 @@
                 @Localizer["Each feature has a weight from 1, nice to have, to 5, where users or the business are hurt without it, so what matters most comes first. Your own business features aren't on the list: only what every serious app needs."]
             </BitText>
         </header>
-        <ul class="bs-groups">
+        <ul class="fa-groups">
             @foreach (var group in Groups)
             {
-                <li @key="group.Name" class="bs-group">
-                    <BitIcon IconName="@group.Icon" Class="bs-group-icon" />
-                    <div class="bs-group-words">
+                <li @key="group.Name" class="fa-group">
+                    <BitIcon IconName="@group.Icon" Class="fa-group-icon" />
+                    <div class="fa-group-words">
                         <BitText Typography="BitTypography.Subtitle2" Element="@cardHeading">@group.Name</BitText>
                         <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@group.Examples</BitText>
                     </div>
@@ -133,24 +133,24 @@
         <header class="ah-band-head">
             <AppHomeBandTitle Anchor="how" Element="@sectionHeading" Text="@Localizer["Three steps to your report"]" />
         </header>
-        <div class="bs-how">
-            <ol class="bs-steps">
-                <li class="bs-step">
-                    <span class="bs-step-number" aria-hidden="true">1</span>
+        <div class="fa-how">
+            <ol class="fa-steps">
+                <li class="fa-step">
+                    <span class="fa-step-number" aria-hidden="true">1</span>
                     <div>
                         <BitText Typography="BitTypography.H6" Element="@cardHeading">@Localizer["Install it"]</BitText>
                         <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer["Three files go where your agent reads its skills. One sentence to your agent does it for you."]</BitText>
                     </div>
                 </li>
-                <li class="bs-step">
-                    <span class="bs-step-number" aria-hidden="true">2</span>
+                <li class="fa-step">
+                    <span class="fa-step-number" aria-hidden="true">2</span>
                     <div>
                         <BitText Typography="BitTypography.H6" Element="@cardHeading">@Localizer["Run it"]</BitText>
-                        <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer["Tell your agent to run blind-spots. It reads your code, configuration and docs, and checks every feature with the evidence it found."]</BitText>
+                        <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer["Tell your agent to run feature-audit. It reads your code, configuration and docs, and checks every feature with the evidence it found."]</BitText>
                     </div>
                 </li>
-                <li class="bs-step">
-                    <span class="bs-step-number" aria-hidden="true">3</span>
+                <li class="fa-step">
+                    <span class="fa-step-number" aria-hidden="true">3</span>
                     <div>
                         <BitText Typography="BitTypography.H6" Element="@cardHeading">@Localizer["Read your report"]</BitText>
                         <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer["A page on your own computer: a score for each group, the gaps to close first, and what only you can check, such as your backups or a penetration test."]</BitText>
@@ -159,29 +159,29 @@
             </ol>
 
             @* An example of the report, drawn here rather than a picture of it, so it follows the theme *@
-            <figure class="bs-report" aria-label="@Localizer["An example of the report"]">
-                <div class="bs-report-head">
-                    <svg class="bs-ring" viewBox="0 0 100 100" aria-hidden="true">
-                        <circle class="bs-ring-disc" cx="50" cy="50" r="45" />
-                        <circle class="bs-ring-arc" cx="50" cy="50" r="45" stroke-dasharray="203.6 282.7" transform="rotate(-90 50 50)" />
+            <figure class="fa-report" aria-label="@Localizer["An example of the report"]">
+                <div class="fa-report-head">
+                    <svg class="fa-ring" viewBox="0 0 100 100" aria-hidden="true">
+                        <circle class="fa-ring-disc" cx="50" cy="50" r="45" />
+                        <circle class="fa-ring-arc" cx="50" cy="50" r="45" stroke-dasharray="203.6 282.7" transform="rotate(-90 50 50)" />
                         <text x="50" y="51">72</text>
                     </svg>
-                    <div class="bs-report-title">
+                    <div class="fa-report-title">
                         <BitText Typography="BitTypography.Subtitle1">@Localizer["Your app"]</BitText>
-                        <div class="bs-report-counts">
-                            <span class="bs-pill bs-pill-has">@Localizer["{0} have it", 312]</span>
-                            <span class="bs-pill bs-pill-missing">@Localizer["{0} missing", 146]</span>
-                            <span class="bs-pill">@Localizer["{0} to check yourself", 39]</span>
+                        <div class="fa-report-counts">
+                            <span class="fa-pill fa-pill-has">@Localizer["{0} have it", 312]</span>
+                            <span class="fa-pill fa-pill-missing">@Localizer["{0} missing", 146]</span>
+                            <span class="fa-pill">@Localizer["{0} to check yourself", 39]</span>
                         </div>
                     </div>
                 </div>
-                <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="bs-report-label">@Localizer["Close these first"]</BitText>
-                <ul class="bs-report-rows">
-                    <li><i class="bs-shape" aria-hidden="true"></i>@Localizer["Automatic backups"]<span class="bs-pips" aria-label="@Localizer["Weight {0} of 5", 5]"><b></b><b></b><b></b><b></b><b></b></span></li>
-                    <li><i class="bs-shape" aria-hidden="true"></i>@Localizer["Two-step sign-in"]<span class="bs-pips" aria-label="@Localizer["Weight {0} of 5", 5]"><b></b><b></b><b></b><b></b><b></b></span></li>
-                    <li><i class="bs-shape" aria-hidden="true"></i>@Localizer["Force update"]<span class="bs-pips" aria-label="@Localizer["Weight {0} of 5", 4]"><b></b><b></b><b></b><b></b><b class="off"></b></span></li>
+                <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="fa-report-label">@Localizer["Close these first"]</BitText>
+                <ul class="fa-report-rows">
+                    <li><i class="fa-shape" aria-hidden="true"></i>@Localizer["Automatic backups"]<span class="fa-pips" aria-label="@Localizer["Weight {0} of 5", 5]"><b></b><b></b><b></b><b></b><b></b></span></li>
+                    <li><i class="fa-shape" aria-hidden="true"></i>@Localizer["Two-step sign-in"]<span class="fa-pips" aria-label="@Localizer["Weight {0} of 5", 5]"><b></b><b></b><b></b><b></b><b></b></span></li>
+                    <li><i class="fa-shape" aria-hidden="true"></i>@Localizer["Force update"]<span class="fa-pips" aria-label="@Localizer["Weight {0} of 5", 4]"><b></b><b></b><b></b><b></b><b class="off"></b></span></li>
                 </ul>
-                <figcaption class="bs-report-note">@Localizer["An example. Yours comes from your own code."]</figcaption>
+                <figcaption class="fa-report-note">@Localizer["An example. Yours comes from your own code."]</figcaption>
             </figure>
         </div>
     </section>
@@ -201,10 +201,10 @@
             <AppHomeBandTitle Anchor="install" Element="@sectionHeading" Text="@Localizer["Install it in a minute"]" />
             <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer["Three files in your project, where your agent reads its skills."]</BitText>
         </header>
-        <div class="bs-install">
-            <article class="bs-card">
-                <header class="bs-card-head">
-                    <BitIcon IconName="@BitIconName.Chat" Variant="BitVariant.Fill" Circular="true" Class="bs-card-icon" />
+        <div class="fa-install">
+            <article class="fa-card">
+                <header class="fa-card-head">
+                    <BitIcon IconName="@BitIconName.Chat" Variant="BitVariant.Fill" Circular="true" Class="fa-card-icon" />
                     <div>
                         <BitText Typography="BitTypography.H6" Element="@cardHeading">@Localizer["Ask your agent"]</BitText>
                         <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer["Paste this into your agent's chat, in your project. It fetches the files and puts them where it reads skills."]</BitText>
@@ -213,20 +213,20 @@
                 @paste(AskLine)
             </article>
 
-            <article class="bs-card">
-                <header class="bs-card-head">
-                    <BitIcon IconName="@BitIconName.CommandPrompt" Variant="BitVariant.Fill" Circular="true" Class="bs-card-icon" />
+            <article class="fa-card">
+                <header class="fa-card-head">
+                    <BitIcon IconName="@BitIconName.CommandPrompt" Variant="BitVariant.Fill" Circular="true" Class="fa-card-icon" />
                     <div>
                         <BitText Typography="BitTypography.H6" Element="@cardHeading">@Localizer["Or copy them yourself"]</BitText>
                         <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer["Run one line in your project's folder."]</BitText>
                     </div>
                 </header>
-                <BitPivot Class="bs-pivot">
+                <BitPivot Class="fa-pivot">
                     <BitPivotItem HeaderText="Claude Code" Key="claude-code">
-                        @lines(AppBlindSpotsGuide.ClaudeCodeFolder)
+                        @lines(AppFeatureAuditGuide.ClaudeCodeFolder)
                     </BitPivotItem>
                     <BitPivotItem HeaderText="@Localizer["Other agents"]" Key="agents">
-                        @lines(AppBlindSpotsGuide.AgentsFolder)
+                        @lines(AppFeatureAuditGuide.AgentsFolder)
                     </BitPivotItem>
                 </BitPivot>
                 @* Outside the tabs, so the page names both folders whichever tab is open, and a crawler reads them too *@
@@ -236,12 +236,12 @@
             </article>
         </div>
 
-        <div class="bs-run">
-            <BitIcon IconName="@BitIconName.Play" Variant="BitVariant.Fill" Circular="true" Class="bs-card-icon" />
-            <div class="bs-run-words">
+        <div class="fa-run">
+            <BitIcon IconName="@BitIconName.Play" Variant="BitVariant.Fill" Circular="true" Class="fa-card-icon" />
+            <div class="fa-run-words">
                 <BitText Typography="BitTypography.H6" Element="@cardHeading">@Localizer["Then run it"]</BitText>
                 <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">
-                    @Localizer["Open your project in your agent and tell it:"] @chip(AppBlindSpotsGuide.RunLine)
+                    @Localizer["Open your project in your agent and tell it:"] @chip(AppFeatureAuditGuide.RunLine)
                     @Localizer["It reads your code, checks every feature and opens the report in your browser. A fresh session keeps the review to itself."]
                 </BitText>
             </div>
@@ -264,9 +264,9 @@
     </section>
 
     <section class="ah-final">
-        <BitText Typography="BitTypography.H3" Element="@sectionHeading">@Localizer["See what your app is missing"]</BitText>
+        <BitText Typography="BitTypography.H3" Element="@sectionHeading">@Localizer["Check your app against the new standard"]</BitText>
         <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer["Three files, one sentence to your agent, and a report on your own computer."]</BitText>
-        <div class="bs-actions bs-actions-center">
+        <div class="fa-actions fa-actions-center">
             <BitButton Href="@InPage("install")" IconName="@BitIconName.Download">@Localizer["Install it"]</BitButton>
             <BitButton Variant="BitVariant.Outline" Href="@GitHubUrl" Target="_blank" IconName="@BitIconName.Code">@Localizer["See it on GitHub"]</BitButton>
         </div>

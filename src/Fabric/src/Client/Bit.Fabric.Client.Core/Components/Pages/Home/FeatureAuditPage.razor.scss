@@ -2,7 +2,7 @@
 
 // --- The hero: the words beside the page's QR code, one under the other on a phone ---
 
-.bs-hero {
+.fa-hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
@@ -17,7 +17,7 @@
     }
 }
 
-.bs-hero-words {
+.fa-hero-words {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -28,16 +28,16 @@
     }
 }
 
-::deep .bs-title {
+::deep .fa-title {
     font-size: clamp(2rem, 1.2rem + 3.2vw, 3.5rem);
     line-height: 1.08;
 }
 
-.bs-title-accent {
+.fa-title-accent {
     color: $bit-color-foreground-secondary;
 }
 
-.bs-actions {
+.fa-actions {
     display: flex;
     flex-wrap: wrap;
     gap: .75rem;
@@ -48,11 +48,11 @@
     }
 }
 
-.bs-actions-center {
+.fa-actions-center {
     justify-content: center;
 }
 
-.bs-facts {
+.fa-facts {
     display: flex;
     flex-wrap: wrap;
     gap: .5rem 1.25rem;
@@ -74,7 +74,7 @@
 }
 
 // The QR code: dark on white in both themes, so every phone reads it, in a frame that says what it opens
-.bs-qr {
+.fa-qr {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -88,14 +88,14 @@
 }
 
 // The image carries its own white margin, which phones need to find the code
-.bs-qr-card {
+.fa-qr-card {
     overflow: hidden;
     border-radius: $bit-shape-radius-surface;
     background: $bit-color-neutrals-white;
     line-height: 0;
 }
 
-::deep .bs-qr-image {
+::deep .fa-qr-image {
     display: block;
     width: 15rem;
     height: 15rem;
@@ -106,7 +106,7 @@
     }
 }
 
-.bs-qr-caption {
+.fa-qr-caption {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -114,37 +114,37 @@
     text-align: center;
 }
 
-.bs-qr-title {
+.fa-qr-title {
     display: inline-flex;
     align-items: center;
     gap: .375rem;
     font-weight: $bit-typography-fw-semibold;
 }
 
-.bs-qr-address {
+.fa-qr-address {
     color: $bit-color-foreground-secondary;
     font-family: $bit-typography-font-family-mono;
     font-size: $bit-typography-fs-sm;
 }
 
 // The QR code across the whole screen, as large as the screen leaves room for under it for its caption and the way out
-::deep .bs-qr-modal {
+::deep .fa-qr-modal {
     --bit-Modal-radius: 0;
 }
 
-::deep .bs-qr-modal-content {
+::deep .fa-qr-modal-content {
     width: 100vw;
     height: 100dvh;
     max-width: none;
     max-height: none;
 }
 
-::deep .bs-qr-modal-body {
+::deep .fa-qr-modal-body {
     height: 100%;
     padding: 0;
 }
 
-.bs-qr-large {
+.fa-qr-large {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -156,7 +156,7 @@
     text-align: center;
 }
 
-::deep .bs-qr-large-image {
+::deep .fa-qr-large-image {
     display: block;
     width: min(100dvh - 14rem, 100vw - 2rem);
     height: min(100dvh - 14rem, 100vw - 2rem);
@@ -164,7 +164,7 @@
 
 // --- What it checks: a card a group, its icon beside its name and a few of its features ---
 
-.bs-groups {
+.fa-groups {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
     gap: .75rem;
@@ -173,7 +173,7 @@
     list-style: none;
 }
 
-.bs-group {
+.fa-group {
     display: flex;
     align-items: flex-start;
     gap: .875rem;
@@ -188,14 +188,14 @@
     }
 }
 
-::deep .bs-group-icon {
+::deep .fa-group-icon {
     flex-shrink: 0;
     margin-top: .125rem;
     color: $bit-color-foreground-primary;
     font-size: 1.25rem;
 }
 
-.bs-group-words {
+.fa-group-words {
     display: flex;
     flex-direction: column;
     gap: .25rem;
@@ -204,7 +204,7 @@
 
 // --- How it works: the steps beside an example of the report ---
 
-.bs-how {
+.fa-how {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
     align-items: center;
@@ -216,7 +216,7 @@
     }
 }
 
-.bs-steps {
+.fa-steps {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
@@ -225,7 +225,7 @@
     list-style: none;
 }
 
-.bs-step {
+.fa-step {
     display: flex;
     align-items: flex-start;
     gap: 1rem;
@@ -237,7 +237,7 @@
     }
 }
 
-.bs-step-number {
+.fa-step-number {
     display: inline-flex;
     flex-shrink: 0;
     align-items: center;
@@ -251,7 +251,7 @@
 }
 
 // The example report: a score ring, the three counts and the gaps to close first, the way the report draws them
-.bs-report {
+.fa-report {
     display: flex;
     flex-direction: column;
     gap: .875rem;
@@ -263,13 +263,13 @@
     box-shadow: $bit-box-shadow-card;
 }
 
-.bs-report-head {
+.fa-report-head {
     display: flex;
     align-items: center;
     gap: 1rem;
 }
 
-.bs-ring {
+.fa-ring {
     flex-shrink: 0;
     width: 5.5rem;
     height: 5.5rem;
@@ -283,31 +283,31 @@
     }
 }
 
-.bs-ring-disc {
+.fa-ring-disc {
     fill: $bit-color-warning-tint;
 }
 
-.bs-ring-arc {
+.fa-ring-arc {
     fill: none;
     stroke: $bit-color-warning;
     stroke-width: 8;
     stroke-linecap: round;
 }
 
-.bs-report-title {
+.fa-report-title {
     display: flex;
     flex-direction: column;
     gap: .5rem;
     min-width: 0;
 }
 
-.bs-report-counts {
+.fa-report-counts {
     display: flex;
     flex-wrap: wrap;
     gap: .375rem;
 }
 
-.bs-pill {
+.fa-pill {
     padding: .125rem .625rem;
     border: 1px solid $bit-color-border-secondary;
     border-radius: $bit-shape-radius-full;
@@ -316,24 +316,24 @@
     white-space: nowrap;
 }
 
-.bs-pill-has {
+.fa-pill-has {
     border-color: $bit-color-success;
     color: $bit-color-success;
 }
 
-.bs-pill-missing {
+.fa-pill-missing {
     border-color: $bit-color-error;
     color: $bit-color-error;
 }
 
-::deep .bs-report-label {
+::deep .fa-report-label {
     margin-top: .25rem;
     font-weight: $bit-typography-fw-semibold;
     letter-spacing: .02em;
     text-transform: uppercase;
 }
 
-.bs-report-rows {
+.fa-report-rows {
     display: flex;
     flex-direction: column;
     margin: 0;
@@ -351,7 +351,7 @@
 }
 
 // Missing, as the report marks it: a red triangle, so the status doesn't rest on color alone
-.bs-shape {
+.fa-shape {
     flex-shrink: 0;
     width: 0;
     height: 0;
@@ -359,7 +359,7 @@
     border-bottom: .625rem solid $bit-color-error;
 }
 
-.bs-pips {
+.fa-pips {
     display: inline-flex;
     gap: .1875rem;
     margin-inline-start: auto;
@@ -376,21 +376,21 @@
     }
 }
 
-.bs-report-note {
+.fa-report-note {
     color: $bit-color-foreground-secondary;
     font-size: $bit-typography-fs-xs;
 }
 
 // --- Install: two cards side by side, one under the other on a phone, then how to run it ---
 
-.bs-install {
+.fa-install {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
     gap: 1rem;
 }
 
-.bs-card,
-.bs-run {
+.fa-card,
+.fa-run {
     display: flex;
     flex-direction: column;
     gap: 1rem;
@@ -404,7 +404,7 @@
     }
 }
 
-.bs-card-head {
+.fa-card-head {
     display: flex;
     align-items: flex-start;
     gap: .875rem;
@@ -416,13 +416,13 @@
     }
 }
 
-::deep .bs-card-icon {
+::deep .fa-card-icon {
     --bit-Icon-size: 1.125rem;
     --bit-Icon-padding: .55rem;
     flex-shrink: 0;
 }
 
-.bs-run {
+.fa-run {
     flex-direction: row;
     align-items: flex-start;
     gap: .875rem;
@@ -430,31 +430,31 @@
     border-color: transparent;
 }
 
-.bs-run-words {
+.fa-run-words {
     display: flex;
     flex-direction: column;
     gap: .375rem;
     min-width: 0;
 }
 
-.bs-lines {
+.fa-lines {
     display: flex;
     flex-direction: column;
     gap: .5rem;
     padding-top: .75rem;
 }
 
-::deep .bs-os {
+::deep .fa-os {
     font-weight: $bit-typography-fw-semibold;
 }
 
 // A command, small and set apart, kept whole
-.bs-chip {
+.fa-chip {
     display: inline-block;
     max-width: 100%;
 }
 
-.bs-code {
+.fa-code {
     display: inline-block;
     max-width: 100%;
     padding: .0625rem .5rem;
@@ -468,7 +468,7 @@
 }
 
 // The line and its copy button; on a phone the button goes under the line, so the line has the width
-.bs-paste {
+.fa-paste {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
@@ -489,7 +489,7 @@
     }
 }
 
-.bs-paste-text {
+.fa-paste-text {
     min-width: 0;
     color: $bit-color-foreground-primary;
     font-family: $bit-typography-font-family-mono;
@@ -499,19 +499,19 @@
 }
 
 // A word of the line, kept whole, in the line's own font rather than the one the app gives a span
-.bs-word {
+.fa-word {
     font-family: inherit;
     white-space: nowrap;
 }
 
 // An address longer than a phone's line, broken where it has to be
-.bs-word-long {
+.fa-word-long {
     font-family: inherit;
     overflow-wrap: anywhere;
 }
 
 
-::deep .bs-paste-copy {
+::deep .fa-paste-copy {
     min-width: 5.5rem;
 
     @include lt-sm {

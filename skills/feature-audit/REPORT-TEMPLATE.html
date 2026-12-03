@@ -6,7 +6,7 @@
 <!-- This page may load nothing from the internet: no scripts, styles, fonts, images or requests. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="color-scheme" content="light dark">
-<title>Blind Spots report</title>
+<title>Feature Audit report</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%23c7cbe0' stroke-width='4'/%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%234f46e5' stroke-width='4' stroke-linecap='round' pathLength='100' stroke-dasharray='70 100' transform='rotate(-90 16 16)'/%3E%3Ccircle cx='6.3' cy='9' r='2.6' fill='%23ff4e42'/%3E%3C/svg%3E">
 <style>
 :root {
@@ -323,7 +323,7 @@ button.tile:hover { border-color: var(--line-2); background: var(--surface); tra
 <body>
 <div class="wrap pre" id="app"></div>
 <script>
-/* REPORT: the AI that ran the Blind Spots skill fills this object in. */
+/* REPORT: the AI that ran the Feature Audit skill fills this object in. */
 const REPORT = {
   project: "Your app",
   date: "",
@@ -427,7 +427,7 @@ const CATALOG = [{"id":"platforms","name":"Platforms & devices","items":[{"id":"
 
   const html = `
   <div class="dock" id="dock" role="region" aria-label="Filters"><div class="dock-in">
-    <a class="dock-id" href="#top" title="Back to top">${EMPTY ? MARK : ring(overall, 40, 34, 11)}<span>${EMPTY ? "Blind Spots" : project}</span></a>
+    <a class="dock-id" href="#top" title="Back to top">${EMPTY ? MARK : ring(overall, 40, 34, 11)}<span>${EMPTY ? "Feature Audit" : project}</span></a>
     ${EMPTY ? `<span class="dock-n"><b data-n="all"></b> features</span>` : `<div class="seg" role="group" aria-label="Show features by status">${Object.keys(STATUS).map(s =>
       `<button type="button" class="${s}" data-f="${s}" aria-pressed="false">${shape(s)}<b data-n="${s}"></b><span class="lbl">${STATUS[s].short}</span></button>`).join("")}</div>`}
     <button type="button" class="dchip" role="switch" aria-checked="false" data-imp><span class="sw sm"></span><span>Important<span class="lbl"> only</span></span></button>
@@ -436,7 +436,7 @@ const CATALOG = [{"id":"platforms","name":"Platforms & devices","items":[{"id":"
   </div></div>
 
   <header class="top" id="top">
-    <div class="brand">${MARK}Blind Spots</div>
+    <div class="brand">${MARK}Feature Audit</div>
     <button class="icon-btn" id="theme" type="button" aria-label="Switch theme">${ic("moon", 18, "i-moon")}${ic("sun", 18, "i-sun")}</button>
   </header>
 
@@ -444,9 +444,9 @@ const CATALOG = [{"id":"platforms","name":"Platforms & devices","items":[{"id":"
     <div class="hero">
       <div class="hero-ring">${ring(overall, 172)}<span class="cap">${EMPTY ? "No score yet" : "Overall score"}</span></div>
       <div>
-        <div class="eyebrow">${EMPTY ? "Report template" : "Blind Spots report"}</div>
-        <h1>${EMPTY ? "Blind Spots report" : project}</h1>
-        ${EMPTY ? `<div class="notice">${ic("info", 18)}<div><b>This is the Blind Spots report template.</b> Your AI agent fills it in when it runs the Blind Spots skill on your project, and then this page shows your scores and what your project is missing. Until then, you can browse the checklist it checks against.</div></div>`
+        <div class="eyebrow">${EMPTY ? "Report template" : "Feature Audit report"}</div>
+        <h1>${EMPTY ? "Feature Audit report" : project}</h1>
+        ${EMPTY ? `<div class="notice">${ic("info", 18)}<div><b>This is the Feature Audit report template.</b> Your AI agent fills it in when it runs the Feature Audit skill on your project, and then this page shows your scores and what your project is missing. Until then, you can browse the checklist it checks against.</div></div>`
           : `${meta ? `<div class="meta">${meta}</div>` : ""}${REPORT.summary ? `<p class="summary">${esc(REPORT.summary)}</p>` : ""}`}
       </div>
     </div>
@@ -501,12 +501,12 @@ const CATALOG = [{"id":"platforms","name":"Platforms & devices","items":[{"id":"
     </div>
   </section>
 
-  <p class="foot">${ic("shield", 15)}Made with the Blind Spots skill. This page loads nothing from the internet: its own security policy forbids it.</p>`;
+  <p class="foot">${ic("shield", 15)}Made with the Feature Audit skill. This page loads nothing from the internet: its own security policy forbids it.</p>`;
 
   const app = $("#app");
   app.classList.toggle("empty", EMPTY);
   app.innerHTML = html;
-  document.title = !EMPTY && REPORT.project ? `${REPORT.project} – Blind Spots` : "Blind Spots report";
+  document.title = !EMPTY && REPORT.project ? `${REPORT.project} – Feature Audit` : "Feature Audit report";
 
   // Filters: one status, "Important only" and the search, combined. Both the hero and the sticky bar drive the same state.
   const dock = $("#dock"), q1 = $("#q1"), q2 = $("#q2"), stog = $("#stog"), filters = $("#filters"), every = $("#every"), root = document.documentElement;

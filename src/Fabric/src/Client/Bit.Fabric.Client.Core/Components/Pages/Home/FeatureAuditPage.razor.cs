@@ -4,12 +4,12 @@ using Bit.Fabric.Client.Core.Components.Pages.Home.Parts;
 namespace Bit.Fabric.Client.Core.Components.Pages.Home;
 
 /// <summary>
-/// bitfabric.co/blind-spots: Blind Spots, the free skill a project's own AI agent runs to find the features production apps
-/// need that the project lacks. It introduces the skill, not bit Fabric: why checking a whole app got within reach, what it
+/// bitfabric.co/feature-audit: Feature Audit, the free skill a project's own AI agent runs to find the features today's apps are
+/// expected to have that the project lacks. It introduces the skill, not bit Fabric: why apps have a new standard, what it
 /// checks, that the code stays with the visitor, and how to install and run it, with a QR code of its own address that a
 /// phone opens it from.
 /// </summary>
-public partial class BlindSpotsPage
+public partial class FeatureAuditPage
 {
     [AutoInject] private Clipboard clipboard = default!;
 
@@ -19,12 +19,12 @@ public partial class BlindSpotsPage
     /// <summary>Whether the QR code fills the screen, for phones a few metres away.</summary>
     private bool isQrLarge;
 
-    private static string GitHubUrl => AppBlindSpotsGuide.RepositoryUrl;
+    private static string GitHubUrl => AppFeatureAuditGuide.RepositoryUrl;
 
     /// <summary>A place on this page, with the page's own path: the site's base address is its root, so a bare #anchor leads home.</summary>
     private string InPage(string anchor) => $"{new Uri(NavigationManager.Uri).AbsolutePath}#{anchor}";
 
-    private string AskLine => Localizer["Install the Blind Spots skill from {0}: put its files in a blind-spots folder where you read your skills.", AppBlindSpotsGuide.RepositoryUrl];
+    private string AskLine => Localizer["Install the Feature Audit skill from {0}: put its files in a feature-audit folder where you read your skills.", AppFeatureAuditGuide.RepositoryUrl];
 
     private async Task Copy(string text)
     {
@@ -32,7 +32,7 @@ public partial class BlindSpotsPage
         copied = text;
     }
 
-    /// <summary>Why it matters now: building got fast, so users expect more, and checking all of it got within reach.</summary>
+    /// <summary>Why the bar moved: building got fast, so users expect more, and checking all of it got within reach.</summary>
     private AppHomeTile[] Why =>
     [
         new(BitIconName.Rocket, Localizer["Building got fast"],
@@ -40,7 +40,7 @@ public partial class BlindSpotsPage
         new(BitIconName.FavoriteStar, Localizer["Expectations went up"],
             Localizer["Two-step sign-in, an app on every platform, notifications, offline use, a copy of their data on request, a status page when something breaks: what only the best products had is what users now expect."]),
         new(BitIconName.CheckList, Localizer["Checking got within reach"],
-            Localizer["The same AI can go through all of it on your own code in one sitting, without an expensive audit, and tell you what is missing before your users do."])
+            Localizer["The same AI can go through all of it on your own code in one sitting, without hiring anyone, and tell you what is missing before your users do."])
     ];
 
     /// <summary>The checklist's groups, each with a few of its features.</summary>
@@ -84,6 +84,8 @@ public partial class BlindSpotsPage
             Localizer["Yes. Running it uses your own AI agent, so it counts on your AI plan or API usage like any other task you give it."]),
         (Localizer["Which languages and stacks does it work with?"],
             Localizer["Any. It reads what is there, whether you wrote it by hand, built it with an AI agent or made it on a hosted builder such as Lovable, Bolt, Replit, Base44 or v0. A hosted builder keeps your code on its platform: export it to GitHub or download it first, and the skill tells you how."]),
+        (Localizer["Does my app need all of it before it goes live?"],
+            Localizer["No. A first version needs what its first users can't do without. The weights show what matters most, so you add the rest as your app grows, whatever stage it's at."]),
         (Localizer["Does it change my code?"],
             Localizer["No. It only reads your files. The one file it writes is its report, which it keeps out of what git picks up."]),
         (Localizer["Why do some features say to check them yourself?"],
@@ -98,17 +100,17 @@ public partial class BlindSpotsPage
     private string BuildJsonLd()
     {
         var siteUrl = AppHomeJsonLd.SiteUrlOf(NavigationManager);
-        var skillId = $"{siteUrl}/#blind-spots";
-        var title = Localizer["Blind Spots: find what your app is missing, with your own AI"].Value;
-        var description = Localizer["A free skill for your own AI agent. It checks your project against nearly 500 features production apps need and shows what is missing, on your own computer."].Value;
+        var skillId = $"{siteUrl}/#feature-audit";
+        var title = Localizer["Feature Audit: check your app against the new standard, with your own AI"].Value;
+        var description = Localizer["A free skill for your own AI agent. It checks your project against nearly 500 features today's apps are expected to have and shows what is missing, on your own computer."].Value;
 
         var skill = new JsonObject
         {
             ["@type"] = "SoftwareSourceCode",
             ["@id"] = skillId,
-            ["name"] = "Blind Spots",
+            ["name"] = "Feature Audit",
             ["description"] = description,
-            ["codeRepository"] = AppBlindSpotsGuide.RepositoryUrl,
+            ["codeRepository"] = AppFeatureAuditGuide.RepositoryUrl,
             ["url"] = CanonicalUrl,
             ["publisher"] = AppHomeJsonLd.Ref(AppHomeJsonLd.OrganizationId(siteUrl))
         };
@@ -116,6 +118,6 @@ public partial class BlindSpotsPage
         return AppHomeJsonLd.Document(
             AppHomeJsonLd.WebPage(CanonicalUrl, siteUrl, title, description, skillId),
             skill,
-            AppHomeJsonLd.Breadcrumb(CanonicalUrl, siteUrl, Localizer[nameof(AppStrings.Home)], "Blind Spots"));
+            AppHomeJsonLd.Breadcrumb(CanonicalUrl, siteUrl, Localizer[nameof(AppStrings.Home)], "Feature Audit"));
     }
 }

@@ -1,6 +1,6 @@
 # The checklist
 
-What production apps need, whatever they're built with. Your own business features aren't here.
+What today's apps are expected to have, whatever they're built with. Your own business features aren't here.
 
 **Weight:**
 - 5: users or the business are hurt without it.

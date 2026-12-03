@@ -119,9 +119,9 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
 
     /// <summary>
     /// Pages about something other than bit Fabric, which an AI weighing bit Fabric doesn't need and <c>/llms-full.txt</c> leaves
-    /// out to stay under its size: /blind-spots, a free skill for any project. Their own copies keep them, and llms.txt lists them.
+    /// out to stay under its size: /feature-audit, a free skill for any project. Their own copies keep them, and llms.txt lists them.
     /// </summary>
-    public static readonly string[] ApartPages = [PageUrls.BlindSpots];
+    public static readonly string[] ApartPages = [PageUrls.FeatureAudit];
 
     /// <summary>The pages <c>/llms-full.txt</c> leaves out: <see cref="RepeatedPages"/> and <see cref="ApartPages"/>.</summary>
     public static readonly string[] LeftOutPages = [.. RepeatedPages, .. ApartPages];

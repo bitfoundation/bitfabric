@@ -5,38 +5,38 @@ using Bit.Fabric.Client.Core.Components.Pages.Home;
 namespace Bit.Fabric.Tests.Features.Home;
 
 /// <summary>
-/// /blind-spots as a crawler reads it, and the skill it introduces, read from skills/blind-spots in this repository: the page
+/// /feature-audit as a crawler reads it, and the skill it introduces, read from skills/feature-audit in this repository: the page
 /// introduces the skill rather than bit Fabric, installs exactly the files the skill has, from where they are, names the
 /// groups its checklist has, and serves the QR code of its own address.
 /// </summary>
 public partial class HomePageSeoTests
 {
     [TestMethod]
-    public async Task TheBlindSpotsPage_Should_IntroduceTheSkill_AndInstallTheFilesItHas()
+    public async Task TheFeatureAuditPage_Should_IntroduceTheSkill_AndInstallTheFilesItHas()
     {
         await using var server = await StartPrerenderingServer();
         var origin = server.WebAppAddress.ToString().TrimEnd('/');
 
-        var html = await GetPage(server, Googlebot, $"/en-US{PageUrls.BlindSpots}");
-        Assert.AreEqual("Blind Spots: find what your app is missing, with your own AI", Match(Head(html), "<title>([^<]*)</title>"));
-        AssertOneH1(html, "Find your app's blind spots.");
+        var html = await GetPage(server, Googlebot, $"/en-US{PageUrls.FeatureAudit}");
+        Assert.AreEqual("Feature Audit: check your app against the new standard, with your own AI", Match(Head(html), "<title>([^<]*)</title>"));
+        AssertOneH1(html, "Apps have a new standard.");
         AssertBandsInOrder(html, "why", "checks", "how", "private", "install", "questions");
 
         // It installs exactly the skill's files, from where they are, into the folders the agents read, and says how to run it
-        var skill = BlindSpotsSkill();
+        var skill = FeatureAuditSkill();
         var files = Directory.GetFiles(skill).Select(Path.GetFileName).Where(file => file is not "README.md").Order().ToArray();
-        Assert.AreSequenceEqual(AppBlindSpotsGuide.Files.Order().ToArray(), files, "The page installs every file the skill has, and only those.");
+        Assert.AreSequenceEqual(AppFeatureAuditGuide.Files.Order().ToArray(), files, "The page installs every file the skill has, and only those.");
         var text = PlainText(html);
         // The open tab's, Claude Code's; the other agents' tab renders its own once it's opened, and the page names both folders
-        Assert.Contains(AppBlindSpotsGuide.ShellLine(AppBlindSpotsGuide.ClaudeCodeFolder), text, "The page gives the line that installs it on macOS and Linux.");
-        Assert.Contains(AppBlindSpotsGuide.PowerShellLine(AppBlindSpotsGuide.ClaudeCodeFolder), text, "The page gives the line that installs it in Windows.");
-        foreach (var folder in new[] { AppBlindSpotsGuide.ClaudeCodeFolder, AppBlindSpotsGuide.AgentsFolder })
+        Assert.Contains(AppFeatureAuditGuide.ShellLine(AppFeatureAuditGuide.ClaudeCodeFolder), text, "The page gives the line that installs it on macOS and Linux.");
+        Assert.Contains(AppFeatureAuditGuide.PowerShellLine(AppFeatureAuditGuide.ClaudeCodeFolder), text, "The page gives the line that installs it in Windows.");
+        foreach (var folder in new[] { AppFeatureAuditGuide.ClaudeCodeFolder, AppFeatureAuditGuide.AgentsFolder })
         {
             Assert.Contains(folder[..folder.LastIndexOf('/')], text, $"The page names {folder}'s folder.");
         }
-        Assert.Contains(AppBlindSpotsGuide.RunLine, text);
-        Assert.Contains($"href=\"{AppBlindSpotsGuide.RepositoryUrl}\"", html, "The page leads to the skill on GitHub.");
-        Assert.AreEqual("blind-spots", Match(File.ReadAllText(Path.Combine(skill, "SKILL.md")), "(?m)^name: ([a-z-]+)$"), $"\"{AppBlindSpotsGuide.RunLine}\" runs the skill by its name.");
+        Assert.Contains(AppFeatureAuditGuide.RunLine, text);
+        Assert.Contains($"href=\"{AppFeatureAuditGuide.RepositoryUrl}\"", html, "The page leads to the skill on GitHub.");
+        Assert.AreEqual("feature-audit", Match(File.ReadAllText(Path.Combine(skill, "SKILL.md")), "(?m)^name: ([a-z-]+)$"), $"\"{AppFeatureAuditGuide.RunLine}\" runs the skill by its name.");
 
         // Every group of its checklist, and as many features as the page says
         var features = File.ReadAllText(Path.Combine(skill, "FEATURES.md"));
@@ -50,32 +50,32 @@ public partial class HomePageSeoTests
 
         // The QR code is served, for any phone that scans it
         using var client = NoRedirectClient(server);
-        using var qr = await client.GetAsync($"/{AppBlindSpotsGuide.QrImage}", TestContext.CancellationToken);
+        using var qr = await client.GetAsync($"/{AppFeatureAuditGuide.QrImage}", TestContext.CancellationToken);
         Assert.AreEqual(HttpStatusCode.OK, qr.StatusCode);
-        Assert.Contains(AppBlindSpotsGuide.QrImage, html);
+        Assert.Contains(AppFeatureAuditGuide.QrImage, html);
 
         // It introduces the skill, not bit Fabric: no way into making a project
-        var page = html[html.IndexOf("class=\"ah-page bs\"", StringComparison.Ordinal)..];
+        var page = html[html.IndexOf("class=\"ah-page fa\"", StringComparison.Ordinal)..];
         Assert.DoesNotContain($"href=\"/en-US{PageUrls.NewProject}\"", page, "The page doesn't lead to making a bit Fabric project.");
 
         using var document = JsonDocument.Parse(JsonLdOf(html));
-        var graph = AssertJsonLdOfAPage(document, origin, PageUrls.BlindSpots, "WebPage", "SoftwareSourceCode", "BreadcrumbList");
-        Assert.AreEqual(AppBlindSpotsGuide.RepositoryUrl, graph[1].GetProperty("codeRepository").GetString());
+        var graph = AssertJsonLdOfAPage(document, origin, PageUrls.FeatureAudit, "WebPage", "SoftwareSourceCode", "BreadcrumbList");
+        Assert.AreEqual(AppFeatureAuditGuide.RepositoryUrl, graph[1].GetProperty("codeRepository").GetString());
     }
 
     /// <summary>The report's template keeps the contract SKILL.md gives the agent: the blocks it fills in and the one it never loads anything outside.</summary>
     [TestMethod]
-    public void TheBlindSpotsReportTemplate_Should_KeepTheBlocksTheSkillFillsIn_AndLoadNothing()
+    public void TheFeatureAuditReportTemplate_Should_KeepTheBlocksTheSkillFillsIn_AndLoadNothing()
     {
-        var skill = BlindSpotsSkill();
+        var skill = FeatureAuditSkill();
         var instructions = File.ReadAllText(Path.Combine(skill, "SKILL.md"));
         var template = File.ReadAllText(Path.Combine(skill, "REPORT-TEMPLATE.html"));
 
-        foreach (var file in AppBlindSpotsGuide.Files.Where(file => file is not "SKILL.md"))
+        foreach (var file in AppFeatureAuditGuide.Files.Where(file => file is not "SKILL.md"))
         {
             Assert.Contains($"]({file})", instructions, $"SKILL.md links {file}.");
         }
-        foreach (var marker in new[] { "/* REPORT: the AI that ran the Blind Spots skill fills this object in. */", "/* END REPORT */", "/* CATALOG: generated from FEATURES.md. */", "/* END CATALOG */" })
+        foreach (var marker in new[] { "/* REPORT: the AI that ran the Feature Audit skill fills this object in. */", "/* END REPORT */", "/* CATALOG: generated from FEATURES.md. */", "/* END CATALOG */" })
         {
             Assert.Contains(marker, template);
         }
@@ -84,15 +84,15 @@ public partial class HomePageSeoTests
     }
 
     /// <summary>The skill's folder, found from the tests' own folder up to the repository's root.</summary>
-    private static string BlindSpotsSkill()
+    private static string FeatureAuditSkill()
     {
         for (var folder = new DirectoryInfo(AppContext.BaseDirectory); folder is not null; folder = folder.Parent)
         {
-            var skill = Path.Combine(folder.FullName, "skills", "blind-spots");
+            var skill = Path.Combine(folder.FullName, "skills", "feature-audit");
             if (File.Exists(Path.Combine(skill, "SKILL.md")))
                 return skill;
         }
 
-        throw new DirectoryNotFoundException("The Blind Spots skill (skills/blind-spots) isn't in a folder above the tests.");
+        throw new DirectoryNotFoundException("The Feature Audit skill (skills/feature-audit) isn't in a folder above the tests.");
     }
 }

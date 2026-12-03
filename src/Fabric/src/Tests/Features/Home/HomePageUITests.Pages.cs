@@ -119,33 +119,33 @@ public partial class HomePageUITests
     }
 
     /// <summary>
-    /// /blind-spots as someone reaches it from its QR code: the hero's Install it leads to the lines, the other agents' tab
+    /// /feature-audit as someone reaches it from its QR code: the hero's Install it leads to the lines, the other agents' tab
     /// gives the lines for their folder, and a line's Copy puts it on the clipboard as it is.
     /// </summary>
     [TestMethod]
-    public async Task AVisitor_Should_ShowTheQrCodeLarge_AndCopyTheLineThatInstallsBlindSpots()
+    public async Task AVisitor_Should_ShowTheQrCodeLarge_AndCopyTheLineThatInstallsFeatureAudit()
     {
         await using var server = new AppTestServer(Context);
         await server.Build().Start(TestContext.CancellationToken);
 
-        await Page.GotoAsync(new Uri(server.WebAppAddress, $"en-US{PageUrls.BlindSpots}").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Level = 1, Name = "Find your app's blind spots." })).ToBeVisibleAsync();
-        await Expect(Page.GetByRole(AriaRole.Img, new() { Name = $"QR code that opens {AppBlindSpotsGuide.QrAddress}" })).ToBeVisibleAsync();
+        await Page.GotoAsync(new Uri(server.WebAppAddress, $"en-US{PageUrls.FeatureAudit}").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Level = 1, Name = "Apps have a new standard." })).ToBeVisibleAsync();
+        await Expect(Page.GetByRole(AriaRole.Img, new() { Name = $"QR code that opens {AppFeatureAuditGuide.QrAddress}" })).ToBeVisibleAsync();
         await Page.WaitForBlazorInteractive();
 
         // For phones a few metres away, the QR code fills the screen, and closes again
         await Page.GetByRole(AriaRole.Button, new() { Name = "Show it large" }).ClickAsync();
         var large = Page.GetByRole(AriaRole.Dialog, new() { Name = "The QR code, large" });
-        await Expect(large.GetByRole(AriaRole.Img, new() { Name = $"QR code that opens {AppBlindSpotsGuide.QrAddress}" })).ToBeVisibleAsync();
+        await Expect(large.GetByRole(AriaRole.Img, new() { Name = $"QR code that opens {AppFeatureAuditGuide.QrAddress}" })).ToBeVisibleAsync();
         await large.GetByRole(AriaRole.Button, new() { Name = "Close" }).ClickAsync();
         await Expect(large).ToBeHiddenAsync();
 
         await Page.GetByRole(AriaRole.Link, new() { Name = "Install it" }).First.ClickAsync();
-        await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.BlindSpots}#install$"));
+        await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.FeatureAudit}#install$"));
 
         await Page.GetByRole(AriaRole.Tab, new() { Name = "Other agents" }).ClickAsync();
-        var line = AppBlindSpotsGuide.ShellLine(AppBlindSpotsGuide.AgentsFolder);
-        var paste = Page.Locator(".bs-paste").Filter(new() { HasText = AppBlindSpotsGuide.AgentsFolder }).First;
+        var line = AppFeatureAuditGuide.ShellLine(AppFeatureAuditGuide.AgentsFolder);
+        var paste = Page.Locator(".fa-paste").Filter(new() { HasText = AppFeatureAuditGuide.AgentsFolder }).First;
         await Expect(paste).ToBeVisibleAsync();
 
         await Context.GrantPermissionsAsync(["clipboard-read", "clipboard-write"]);

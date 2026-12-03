@@ -1,9 +1,9 @@
 ---
-name: blind-spots
-description: Checks a software project against a checklist of about 500 features that production apps need, and finds what is missing. It works on any language or stack, whether the project was written by hand, built with an AI agent or exported from a hosted AI builder. The checklist covers items such as two-factor sign-in, force update, push notifications, backups, audit logs, CI/CD, observability, GDPR rights and AI features. Each feature carries a weight, and the result is a local HTML report with a score for each group, the gaps to close first and what the user has to check themselves. The skill only reads the code and sends nothing anywhere. Use when the user asks what their app is missing, whether it is production ready, for a feature audit or gap analysis, or says "run blind-spots".
+name: feature-audit
+description: Checks a software project against a checklist of about 500 features that production apps need, and finds what is missing. It works on any language or stack, whether the project was written by hand, built with an AI agent or exported from a hosted AI builder. The checklist covers items such as two-factor sign-in, force update, push notifications, backups, audit logs, CI/CD, observability, GDPR rights and AI features. Each feature carries a weight, and the result is a local HTML report with a score for each group, the gaps to close first and what the user has to check themselves. The skill only reads the code and sends nothing anywhere. Use when the user asks what their app is missing, whether it is production ready, for a feature audit or gap analysis, or says "run feature-audit".
 ---
 
-# Blind Spots
+# Feature Audit
 
 Find what your app is missing before your users do.
 
@@ -74,7 +74,7 @@ Without subagents, go group by group.
 
 ## 5. Write the report
 
-1. **Make a copy.** Copy [REPORT-TEMPLATE.html](REPORT-TEMPLATE.html) to a file the user's git won't pick up by accident, such as `blind-spots-report.html` in a git-ignored folder or their temp folder.
+1. **Make a copy.** Copy [REPORT-TEMPLATE.html](REPORT-TEMPLATE.html) to a file the user's git won't pick up by accident, such as `feature-audit-report.html` in a git-ignored folder or their temp folder.
 2. **Fill in the `REPORT` object** between its markers. The page already carries the checklist, so give it only:
    - **The project's facts:** its name, the date, the stack, the platforms, its size (`small` or `big`), and which AI and model you are.
    - **`summary`:** one honest sentence on where the project stands.
