@@ -115,7 +115,10 @@ public partial class HomePageSeoTests
             Assert.AreSequenceEqual(expected, crumbs, $"{page}'s breadcrumb");
 
             // A subject's page leads back to the hub, and the hub to each subject
-            Assert.Contains($"href=\"/en-US{PageUrls.Compare}\"", html, $"{page} leads to the hub.");
+            if (page != PageUrls.Compare)
+            {
+                Assert.Contains($"href=\"/en-US{PageUrls.Compare}\"", html, $"{page} leads to the hub.");
+            }
         }
 
         var hub = await GetPage(server, Googlebot, $"/en-US{PageUrls.Compare}");
