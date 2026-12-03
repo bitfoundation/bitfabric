@@ -119,7 +119,8 @@
                     <BitIcon IconName="@group.Icon" Class="fa-group-icon" />
                     <div class="fa-group-words">
                         <BitText Typography="BitTypography.Subtitle2" Element="@cardHeading">@group.Name</BitText>
-                        <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@group.Examples</BitText>
+                        @* app-latin-digits keeps names such as n8n, Base44 and v0 in Latin digits in Persian, whose prose writes its own digits *@
+                        <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary" Class="app-latin-digits">@group.Examples</BitText>
                     </div>
                 </li>
             }
@@ -255,7 +256,7 @@
             @foreach (var question in Questions)
             {
                 <BitAccordion @key="question.Question" Title="@question.Question" HeadingLevel="3" HiddenUntilFound Class="ah-faq-item">
-                    <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@question.Answer</BitText>
+                    <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary" Class="app-latin-digits">@question.Answer</BitText>
                 </BitAccordion>
             }
         </div>
