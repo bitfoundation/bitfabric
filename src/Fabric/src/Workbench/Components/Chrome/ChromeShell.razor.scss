@@ -11,27 +11,16 @@ main {
     }
 
     .main-container {
-        width: auto;
+        width: 100%;
         height: auto;
         display: flex;
-        flex-direction: row;
     }
 
     .main-body {
+        width: 100%;
         display: flex;
         flex-grow: 1;
         flex-direction: column;
-        // Leaves room for the 256px nav panel beside the page.
-        width: calc(100% - 256px);
-
-        @include lt-md {
-            gap: 1rem;
-            width: 100%;
-        }
-
-        @include lt-sm {
-            gap: 0;
-        }
     }
 
     .body {
@@ -39,6 +28,10 @@ main {
         height: 100%;
         padding: 1rem;
         background-color: $bit-color-background-primary;
+
+        @include gt-sm {
+            padding-inline: 1.5rem;
+        }
 
         @include lt-md {
             height: unset;
@@ -48,13 +41,12 @@ main {
     }
 }
 
-header {
-    top: 0;
-    width: 100%;
-    padding: 0.5rem;
-    position: sticky;
-    z-index: $bit-zindex-base;
-    background-color: $bit-color-background-primary;
+.page-title {
+    padding: 1rem 1rem 0;
+
+    @include gt-sm {
+        padding-inline: 1.5rem;
+    }
 }
 
 .nav-bar {
@@ -76,49 +68,31 @@ header {
     }
 }
 
-::deep {
-    .nav-panel {
-        --bit-NavPanel-width: 256px;
+// As the app's NavBar: there only at the top of the page, sliding away as the page scrolls down
+@supports (animation-timeline: scroll()) {
+    .nav-bar {
+        animation: leave linear both;
+        animation-timeline: --app-scroll;
+        animation-range: 0 10rem;
+    }
+}
+
+@supports not (animation-timeline: scroll()) {
+    .nav-bar {
+        transition: transform $bit-motion-duration-long $bit-motion-easing;
     }
 
-    .nav-panel-header {
-        min-height: 3.5rem;
-        padding-inline: 0.25rem;
+    [data-bit-ash-scrolled] .nav-bar {
+        transform: translateY(calc(100% + #{$bit-env-inset-bottom}));
+    }
+}
+
+@keyframes leave {
+    from {
+        transform: none;
     }
 
-    .nav-panel-logo {
-        filter: var(--app-logo-filter);
-
-        @media (forced-colors: active) {
-            filter: none;
-        }
-    }
-
-    .nav-panel-search {
-        border: $bit-shape-border-width solid $bit-color-border-primary;
-        border-radius: $bit-shape-radius-control;
-    }
-
-    .menu-btn {
-        @include gt-sm {
-            display: none;
-        }
-    }
-
-    .footer-stack {
-        position: relative;
-    }
-
-    .app-version {
-        position: absolute;
-        inset-block-end: 0;
-        inset-inline-end: 0;
-    }
-
-    .current-tenant {
-        max-width: 60%;
-        position: absolute;
-        inset-block-end: 0;
-        inset-inline-start: 0;
+    to {
+        transform: translateY(calc(100% + #{$bit-env-inset-bottom}));
     }
 }

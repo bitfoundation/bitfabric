@@ -12588,4 +12588,40 @@
     <data name="ReconnectResume" xml:space="preserve">
         <value>ادامه</value>
     </data>
+    <data name="AppMenuProduct" xml:space="preserve">
+        <value>محصول</value>
+    </data>
+    <data name="AppMenuProductGives" xml:space="preserve">
+        <value>آنچه اپ شما همراه دارد، و اینکه چطور سرپا می‌ماند</value>
+    </data>
+    <data name="AppMenuPricingGives" xml:space="preserve">
+        <value>اولین پروژه‌تان رایگان است</value>
+    </data>
+    <data name="AppMenuCompareGives" xml:space="preserve">
+        <value>کنار هم با AI builderهایی که می‌شناسید</value>
+    </data>
+    <data name="AppMenuEmptyProject" xml:space="preserve">
+        <value>یک پروژهٔ خالی</value>
+    </data>
+    <data name="AppMenuStarterKits" xml:space="preserve">
+        <value>Starter kitها</value>
+    </data>
+    <data name="AppMenuAgentsGives" xml:space="preserve">
+        <value>با همان AI که الان دارید بسازید</value>
+    </data>
+    <data name="AppMenuCompany" xml:space="preserve">
+        <value>شرکت</value>
+    </data>
+    <data name="AppMenuCompanyGives" xml:space="preserve">
+        <value>ما که هستیم، و چه قولی به شما می‌دهیم</value>
+    </data>
+    <data name="AppMenuMainMenu" xml:space="preserve">
+        <value>منوی اصلی</value>
+    </data>
+    <data name="AppMenuTitle" xml:space="preserve">
+        <value>منو</value>
+    </data>
+    <data name="AppMenuTermsLine" xml:space="preserve">
+        <value>داده‌های شما، حقوق شما و لایسنس</value>
+    </data>
 </root>

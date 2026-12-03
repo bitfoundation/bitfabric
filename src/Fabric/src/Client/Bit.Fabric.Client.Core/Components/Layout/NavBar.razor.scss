@@ -18,3 +18,35 @@ section {
         display: none;
     }
 }
+
+// It is there only at the top of the page: it slides away as the page scrolls down, following the scroll over its first
+// 10rem, and comes back as the page returns to its top (bitfabric-internal/specs/app-shell.md, Horizon). The scroll timeline
+// is BitAppShell's scroller (See AppShell.razor); a browser without scroll-driven animations slides it away once the page
+// leaves its top (BitAppShell's TrackScrollState).
+@supports (animation-timeline: scroll()) {
+    section {
+        animation: leave linear both;
+        animation-timeline: --app-scroll;
+        animation-range: 0 10rem;
+    }
+}
+
+@supports not (animation-timeline: scroll()) {
+    section {
+        transition: transform $bit-motion-duration-long $bit-motion-easing;
+    }
+
+    [data-bit-ash-scrolled] section {
+        transform: translateY(calc(100% + #{$bit-env-inset-bottom}));
+    }
+}
+
+@keyframes leave {
+    from {
+        transform: none;
+    }
+
+    to {
+        transform: translateY(calc(100% + #{$bit-env-inset-bottom}));
+    }
+}

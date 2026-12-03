@@ -31,16 +31,6 @@ public partial class ClientAppMessages
     public const string CLOSE_MODAL = nameof(CLOSE_MODAL);
 
     /// <summary>
-    /// A publisher that sends this message announces that the subscriber should open the navigation panel.
-    /// </summary>
-    public const string OPEN_NAV_PANEL = nameof(OPEN_NAV_PANEL);
-
-    /// <summary>
-    /// A publisher that sends this message announces that the subscriber should close the navigation panel.
-    /// </summary>
-    public const string CLOSE_NAV_PANEL = nameof(CLOSE_NAV_PANEL);
-
-    /// <summary>
     /// A publisher that sends this message announces that the subscriber should open bit BevTools, the app's in-app dev
     /// tools (See AppDevTools). The payload, when given, is the panel to open it on, optionally followed by a space and a
     /// filter for that panel (<c>logs level:error</c>); without one it opens on the app's own panel.

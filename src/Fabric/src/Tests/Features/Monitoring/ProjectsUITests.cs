@@ -19,7 +19,7 @@ public partial class ProjectsUITests : AppPageTest
         await Page.GotoAsync(server.WebAppAddress.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
 
-        await AppShellPage.NavPanelItem(Page, "Projects").ClickAsync();
+        await (await AppShellPage.MenuPage(Page, AppStrings.AppMenuProduct, AppStrings.MonitoringProjects)).ClickAsync();
 
         await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.Projects}$"));
         await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Know your app works before your customers tell you" })).ToBeVisibleAsync();

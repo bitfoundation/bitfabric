@@ -56,22 +56,29 @@ public partial class UITests : AppPageTest
 
         await SignInPanelUtils.SignIn(Page, server, TestData.DefaultTestEmail, TestData.DefaultTestPassword, TestData.DefaultTestFullName);
 
-        // The seeded user manages the app and is signed into a tenant.
-        await Expect(AppShellPage.NavPanelItem(Page, AppStrings.Settings)).ToBeVisibleAsync();
-        await Expect(AppShellPage.NavPanelGroup(Page, AppStrings.Management)).ToBeVisibleAsync();
+        // The seeded user manages the app and is signed into a tenant, which the account menu's button shows under their
+        // name. Projects takes Sign in's place in the bar.
         await Expect(AppShellPage.CurrentTenant(Page)).ToBeVisibleAsync();
-        await Expect(AppShellPage.NavPanelButton(Page, AppStrings.SignIn)).ToHaveCountAsync(0);
+        await Expect(AppShellPage.TopBarLink(Page, AppStrings.MonitoringProjects)).ToBeVisibleAsync();
+        await Expect(AppShellPage.TopBarButton(Page, AppStrings.SignIn)).ToHaveCountAsync(0);
 
-        await AppShellPage.NavPanelGroup(Page, AppStrings.Management).ClickAsync();
+        await AppShellPage.OpenAccountMenu(Page, TestData.DefaultTestFullName);
+        await Expect(AppShellPage.AccountMenuLink(Page, AppStrings.ProfileTitle)).ToBeVisibleAsync();
+        await AppShellPage.AccountMenuButtonNamed(Page, AppStrings.Management).ClickAsync();
 
         foreach (var title in new[] { AppStrings.UserGroups, AppStrings.Users, AppStrings.OAuthClients, AppStrings.SystemPromptsTitle, AppStrings.ManageAllTenants })
         {
-            await Expect(AppShellPage.NavPanelItem(Page, title)).ToBeVisibleAsync();
+            await Expect(AppShellPage.AccountMenuLink(Page, title)).ToBeVisibleAsync();
         }
 
         // bit Fabric's health is seen in its own monitoring, like any other app's (bitfabric-internal/specs/monitoring.md),
         // so the app has no page of its own for it.
-        await Expect(AppShellPage.NavPanel(Page).Locator("a[href$='/operations']")).ToHaveCountAsync(0);
+        await Expect(AppShellPage.AccountMenu(Page).Locator("a[href$='/operations']")).ToHaveCountAsync(0);
+
+        // A page picked there closes the menu
+        await AppShellPage.AccountMenuLink(Page, AppStrings.Users).ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.Users}$"));
+        await Expect(AppShellPage.AccountMenu(Page)).ToBeHiddenAsync();
 
         await AppShellPage.SignOut(Page, TestData.DefaultTestFullName);
 
@@ -169,6 +176,6 @@ public partial class UITests : AppPageTest
         // A new user has no full name yet, so the app calls them by their e-mail.
         await Expect(AppShellPage.AccountMenuButton(Page, email)).ToBeVisibleAsync();
         await Expect(Page).ToHaveTitleAsync(AppStrings.HomePageTitle);
-        await Expect(AppShellPage.NavPanelItem(Page, AppStrings.Settings)).ToBeVisibleAsync();
+        await Expect(AppShellPage.TopBarLink(Page, AppStrings.MonitoringProjects)).ToBeVisibleAsync();
     }
 }

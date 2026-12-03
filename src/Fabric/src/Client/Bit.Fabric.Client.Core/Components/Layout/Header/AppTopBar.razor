@@ -1,0 +1,125 @@
+@* [mirror] app chrome - the top bar draws itself for both; only the sections and the account menu each passes in are mirrors: *@
+@* - src/Workbench/Components/Chrome/ChromeShell.razor *@
+@inherits AppComponentBase
+
+@* Horizon (bitfabric-internal/specs/app-shell.md): the sections in the middle, the ways in and the account menu at the end.
+   On a phone the sections move into a sheet that rises from the bottom, opened from the bar's start. *@
+<header class="top-bar">
+    <BitButton IconOnly
+               Class="menu-button"
+               Variant="BitVariant.Text"
+               Color="BitColor.SecondaryBackground"
+               IconName="@BitIconName.GlobalNavButton"
+               OnClick="WrapHandled(OpenSheet)"
+               Title="@Localizer[nameof(AppStrings.OpenNavigationMenuTitle)]"
+               AriaLabel="@Localizer[nameof(AppStrings.OpenNavigationMenuTitle)]" />
+
+    <BitLink Href="@HomeUrl" Class="logo" AriaLabel="@Localizer[nameof(AppStrings.Home)]">
+        <BitImage Src="_content/Bit.Fabric.Client.Core/images/bit-logo.svg" Alt="" Height="20px" Class="logo-image" />
+        <span class="logo-word">Fabric</span>
+    </BitLink>
+
+    <BitSpacer />
+
+    <nav class="sections" aria-label="@Localizer[nameof(AppStrings.AppMenuMainMenu)]">
+        <BitParams Parameters="sectionDefaults">
+            @foreach (var section in Sections)
+            {
+                @if (section.IsPage)
+                {
+                    var pageLink = section.Links[0];
+                    <BitButton Href="@pageLink.Url"
+                               Class="@(IsCurrent(pageLink) ? "section current" : "section")"
+                               aria-current="@(IsCurrent(pageLink) ? "page" : null)">
+                        @section.Text
+                    </BitButton>
+                }
+                else
+                {
+                    var key = section.Key;
+                    <BitDropMenu Text="@section.Text"
+                                 Alignment="BitPlacement.Center"
+                                 Width="@(section.IsWide ? "40rem" : "22rem")"
+                                 MaxWidth="calc(100vw - 2rem)"
+                                 IsOpen="openSection == key"
+                                 IsOpenChanged="WrapHandled((bool open) => OnSectionToggled(key, open))"
+                                 Classes="@(new() { Button = IsCurrent(section) ? "section current" : "section", Callout = "section-callout" })">
+                        <div class="tiles @(section.IsWide ? "wide" : null)">
+                            @foreach (var link in section.Links)
+                            {
+                                <AppTopBarTile Text="@link.Text"
+                                               Line="@link.Line"
+                                               IconName="@link.IconName"
+                                               Monogram="@link.Monogram"
+                                               Href="@link.Url"
+                                               Current="IsCurrent(link)" />
+                            }
+                        </div>
+                    </BitDropMenu>
+                }
+            }
+        </BitParams>
+    </nav>
+
+    <DiagnosticSpacer />
+
+    <div class="end">
+        @if (SignedIn)
+        {
+            <BitButton Variant="BitVariant.Text" Href="@ProjectsUrl" Class="wide-only">
+                @Localizer[nameof(AppStrings.MonitoringProjects)]
+            </BitButton>
+        }
+        else
+        {
+            <BitButton Variant="BitVariant.Text" OnClick="OnSignIn" Class="wide-only">
+                @Localizer[nameof(AppStrings.SignIn)]
+            </BitButton>
+        }
+
+        <BitButton IconName="@BitIconName.Rocket" Href="@GetStartedUrl" Class="get-started">
+            @Localizer[nameof(AppStrings.AppHomeGetStarted)]
+        </BitButton>
+
+        @AccountMenu
+    </div>
+</header>
+
+<BitPanel Class="sheet-panel"
+          IsOpen="isSheetOpen"
+          IsOpenChanged="WrapHandled<bool>(OnSheetToggled)"
+          ModeFull
+          ShowCloseButton
+          Placement="BitPlacement.Bottom"
+          AriaLabel="@Localizer[nameof(AppStrings.AppMenuTitle)]"
+          CloseButtonTitle="@Localizer[nameof(AppStrings.Close)]"
+          Style="--bit-Panel-padding:1rem">
+    <Header>
+        <span class="sheet-logo">
+            <BitImage Src="_content/Bit.Fabric.Client.Core/images/bit-logo.svg" Alt="bit" Height="20px" Class="logo-image" />
+        </span>
+    </Header>
+    <Body>
+        @if (isSheetOpen)
+        {
+            <AppTopBarSheet Sections="Sections"
+                            OpenSection="sheetSection"
+                            OnOpenSection="WrapHandled<AppMenuSection>(OpenSheetSection)"
+                            OnBack="WrapHandled(SheetBack)"
+                            IsCurrent="IsCurrent" />
+        }
+    </Body>
+    <Footer>
+        <BitStack Gap="0.5rem">
+            <BitButton FullWidth IconName="@BitIconName.Rocket" Href="@GetStartedUrl">
+                @Localizer[nameof(AppStrings.AppHomeGetStarted)]
+            </BitButton>
+            @if (SignedIn is false)
+            {
+                <BitButton FullWidth Variant="BitVariant.Outline" IconName="@BitIconName.Signin" OnClick="WrapHandled(SignInFromSheet)">
+                    @Localizer[nameof(AppStrings.SignIn)]
+                </BitButton>
+            }
+        </BitStack>
+    </Footer>
+</BitPanel>

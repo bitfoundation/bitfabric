@@ -1,47 +1,43 @@
-@* [mirror] app chrome - nav panel, header, account menu and bottom bar - keep in sync with: *@
+@* [mirror] app chrome - the top bar, the page's title, the account menu and the bottom bar - keep in sync with: *@
 @* - src/Workbench/Components/Chrome/ChromeShell.razor *@
 @inherits AppComponentBase
 
-<header>
-    <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.25rem">
-        <BitButton IconOnly FixedColor
-                   Class="menu-btn"
-                   Size="BitSize.Large"
-                   OnClick="OpenNavPanel"
-                   Variant="BitVariant.Text"
-                   Color="BitColor.SecondaryBackground"
-                   IconName="@BitIconName.CollapseMenu"
-                   Title="@Localizer[nameof(AppStrings.OpenNavigationMenuTitle)]"
-                   AriaLabel="@Localizer[nameof(AppStrings.OpenNavigationMenuTitle)]" />
+<AppTopBar Sections="Sections"
+           SignedIn="isSignedIn"
+           HomeUrl="@CultureInfoManager.GetCurrentCultureUrl(PageUrls.Home)"
+           GetStartedUrl="@CultureInfoManager.GetCurrentCultureUrl(PageUrls.NewProject)"
+           ProjectsUrl="@CultureInfoManager.GetCurrentCultureUrl(PageUrls.Projects)"
+           OnSignIn="WrapHandled(SignIn)">
+    <AccountMenu>
+        <AppMenu ManagementLinks="ManagementLinks" />
+    </AccountMenu>
+</AppTopBar>
 
-        <BitStack VerticalAlign="BitAlignment.Center" Gap="0.5rem" AutoSize>
-            <BitStack VerticalAlign="BitAlignment.Center" Gap="0.25rem" Horizontal>
-                @if (showGoBackButton)
-                {
-                    <BitButton Variant="BitVariant.Text"
-                               IconName="@(CurrentDir is BitDir.Rtl ? BitIconName.ChromeBackMirrored : BitIconName.ChromeBack)"
-                               OnClick="GoBack"
-                               Title="@Localizer[nameof(AppStrings.Back)]"
-                               AriaLabel="@Localizer[nameof(AppStrings.Back)]" />
-                }
-                @* A page that gives no title has a heading of its own, such as the home page's hero: no empty h1 here then *@
-                @if (string.IsNullOrWhiteSpace(pageTitle) is false)
-                {
-                    <BitText Typography="BitTypography.H5" Element="h1">
-                        @pageTitle
-                    </BitText>
-                }
-            </BitStack>
-            @if (string.IsNullOrWhiteSpace(pageSubtitle) is false)
+@* A page that gives no title has a heading of its own, such as the home page's hero: no empty h1 here then *@
+@if (showGoBackButton || string.IsNullOrWhiteSpace(pageTitle) is false)
+{
+    <div class="page-title">
+        <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.25rem">
+            @if (showGoBackButton)
             {
-                <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">
-                    @pageSubtitle
+                <BitButton Variant="BitVariant.Text"
+                           IconName="@(CurrentDir is BitDir.Rtl ? BitIconName.ChromeBackMirrored : BitIconName.ChromeBack)"
+                           OnClick="GoBack"
+                           Title="@Localizer[nameof(AppStrings.Back)]"
+                           AriaLabel="@Localizer[nameof(AppStrings.Back)]" />
+            }
+            @if (string.IsNullOrWhiteSpace(pageTitle) is false)
+            {
+                <BitText Typography="BitTypography.H5" Element="h1">
+                    @pageTitle
                 </BitText>
             }
         </BitStack>
-
-        <DiagnosticSpacer />
-
-        <AppMenu />
-    </BitStack>
-</header>
+        @if (string.IsNullOrWhiteSpace(pageSubtitle) is false)
+        {
+            <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">
+                @pageSubtitle
+            </BitText>
+        }
+    </div>
+}

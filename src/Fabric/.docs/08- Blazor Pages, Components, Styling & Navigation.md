@@ -186,19 +186,16 @@ For a page to be accessible in the application, it needs to be added to the navi
 </BitNavBar>
 ```
 
-#### Adding to Navigation Panel
-**Location**: [`/src/Client/Bit.Fabric.Client.Core/Components/Layout/MainLayout.razor.items.cs`](/src/Client/Bit.Fabric.Client.Core/Components/Layout/MainLayout.razor.items.cs)
+#### Adding to the Top Bar
+**Location**: [`/src/Client/Bit.Fabric.Client.Core/Components/Layout/Header/AppMenuSection.cs`](/src/Client/Bit.Fabric.Client.Core/Components/Layout/Header/AppMenuSection.cs)
+
+The top bar's sections and their pages are built in `AppMenuSections.Create`. Add the page to the section it belongs to, with the line that says what it gives and every address that marks it as the page shown:
 
 ```csharp
-navPanelItems.Add(new()
-{
-    Text = localizer[nameof(AppStrings.About)],
-    IconName = BitIconName.Info,
-    Url = PageUrls.About,
-});
+Link(localizer[nameof(AppStrings.About)], localizer[nameof(AppStrings.AboutTitle)], BitIconName.Info, PageUrls.About, PageUrls.OpenSourceLicenses)
 ```
 
-This ensures the page appears in both the navigation panel and nav bar (mobile).
+The page then appears in the top bar's menus on wide screens and in the menu that rises from the bottom on phones. The nav bar holds only the few pages a phone reaches most. A management page, which only some users may open, goes into `managementLinks` in [`MainLayout.razor.items.cs`](/src/Client/Bit.Fabric.Client.Core/Components/Layout/MainLayout.razor.items.cs) instead, under its permission, and the account menu lists it.
 
 ### Cross-Platform Pages: Platform-Specific Components
 

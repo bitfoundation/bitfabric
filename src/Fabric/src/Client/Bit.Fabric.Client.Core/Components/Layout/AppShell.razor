@@ -1,64 +1,12 @@
-@* [mirror] app chrome - nav panel, header, account menu and bottom bar - keep in sync with: *@
+@* [mirror] app chrome - the top bar, the page's title, the account menu and the bottom bar - keep in sync with: *@
 @* - src/Workbench/Components/Chrome/ChromeShell.razor *@
 @inherits AppComponentBase
 
-<BitAppShell PersistScroll ScrollPadding="5rem 0 4rem">
+@* TrackScrollState lifts the top bar and, where the browser can't follow the scroll in CSS, takes the bottom bar away
+   once the page leaves its top; the named scroll timeline lets the bottom bar follow the scroll (See NavBar.razor.scss). *@
+<BitAppShell PersistScroll TrackScrollState ScrollPadding="5rem 0 4rem" Styles="@(new() { Main = "scroll-timeline:--app-scroll block" })">
     <main class="@GetMainCssClass()">
         <div class="main-container">
-            @if (IsIdentityPage is not true)
-            {
-                <BitNavPanel @bind-IsOpen="isNavPanelOpen"
-                             @bind-Toggled="isNavPanelToggled"
-                             IconNavUrl="@CultureInfoManager.GetCurrentCultureUrl(PageUrls.Home)"
-                             Class="nav-panel"
-                             Classes="@(new() { Header = "nav-panel-header", HeaderIcon = "nav-panel-logo" })"
-                             SearchBoxClasses="@(new() { InputContainer = "nav-panel-search" })"
-                             Items="NavPanelItems"
-                             IconUrl="_content/Bit.Fabric.Client.Core/images/bit-logo.svg">
-                    <Footer>
-                        <BitStack Class="footer-stack">
-                            <AuthorizeView>
-                                <NotAuthorized>
-                                    @* One sign-in, in a popup that keeps the visitor on the page; /sign-in stays for links and redirects *@
-                                    <BitActionButton IconOnly="isNavPanelToggled"
-                                                     IconName="@BitIconName.Signin"
-                                                     OnClick="WrapHandled(ModalSignIn)"
-                                                     Title="@Localizer[nameof(AppStrings.SignIn)]"
-                                                     AriaLabel="@Localizer[nameof(AppStrings.SignIn)]">
-                                        @Localizer[nameof(AppStrings.SignIn)]
-                                    </BitActionButton>
-                                    <BitActionButton IconOnly="isNavPanelToggled"
-                                                     IconName="@BitIconName.AddFriend"
-                                                     Title="@Localizer[nameof(AppStrings.SignUp)]"
-                                                     AriaLabel="@Localizer[nameof(AppStrings.SignUp)]"
-                                                     Href="@($"{CultureInfoManager.GetCurrentCultureUrl(PageUrls.SignUp)}?return-url={Uri.EscapeDataString(NavigationManager.GetRelativePath())}")">
-                                        @Localizer[nameof(AppStrings.SignUp)]
-                                    </BitActionButton>
-                                </NotAuthorized>
-                            </AuthorizeView>
-                            @if (isNavPanelToggled is false)
-                            {
-                                @if (CurrentTenant is not null)
-                                {
-                                    <BitActionButton Class="current-tenant"
-                                                     IconName="@BitIconName.Org"
-                                                     Href="@PageUrls.ManageMyTenants"
-                                                     Title="@Localizer[nameof(AppStrings.CurrentTenant)]"
-                                                     NoWrap>
-                                        <BitText Typography="BitTypography.Caption2">
-                                            @(string.IsNullOrWhiteSpace(CurrentTenant.Title) ? CurrentTenant.Name : CurrentTenant.Title)
-                                        </BitText>
-                                    </BitActionButton>
-                                }
-                                <BitActionButton Class="app-version" OnClick="WrapHandled(UpdateApp)">
-                                    <BitText Class="app-latin-digits" Typography="BitTypography.Caption2">@TelemetryContext.AppVersion</BitText>
-                                </BitActionButton>
-                            }
-                        </BitStack>
-                    </Footer>
-                </BitNavPanel>
-            }
-
             <div class="main-body">
                 @if (IsIdentityPage is true)
                 {
@@ -67,7 +15,7 @@
 
                 @if (IsIdentityPage is false)
                 {
-                    <Header />
+                    <Header Sections="MenuSections" ManagementLinks="ManagementLinks" />
                 }
 
                 <div class="body">

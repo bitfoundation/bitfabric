@@ -15,7 +15,11 @@
             <BitIcon IconName="@BitIconName.ChevronDown" Size="BitSize.Small" Color="BitColor.SecondaryForeground" Class="menu-chevron" />
             @if (Shell.IsSignedIn)
             {
-                <BitText Class="menu-displayname">@Localizer[Shell.ActiveUser.NameKey]</BitText>
+                @* The team the view is signed into, under the user's name *@
+                <span class="menu-names">
+                    <BitText Class="menu-displayname">@Localizer[Shell.ActiveUser.NameKey]</BitText>
+                    <BitText Typography="BitTypography.Caption2" Foreground="BitColorKind.Secondary" Class="current-tenant">@Localizer[Shell.TenantKey]</BitText>
+                </span>
                 <BitPersona Class="persona"
                             ImageUrl="@WorkbenchPhotos.Find(Shell.ActiveUser.NameKey)"
                             Size="BitPersonaSize.Size32"
@@ -82,8 +86,23 @@
                         </BitActionButton>
                     </BitStack>
                 }
-                @* Main list: accounts, language, tenant, time zone, notifications, theme and sign-out *@
-                @if (showCultures is false && showTenants is false)
+                @if (showManagement)
+                {
+                    <BitStack HorizontalAlign="BitAlignment.Start" AutoSize>
+                        <BitActionButton FullWidth OnClick="() => showManagement = false" IconName="@BackIconName">
+                            @AppLocalizer[nameof(AppStrings.Management)]
+                        </BitActionButton>
+                        <BitSeparator />
+                        @foreach (var link in Shell.ManagementLinks)
+                        {
+                            <BitActionButton FullWidth IconName="@link.IconName" Href="@link.Url" OnClick="() => chromeStore.OpenMenu(false)">
+                                @link.Text
+                            </BitActionButton>
+                        }
+                    </BitStack>
+                }
+                @* Main list: accounts, language, tenant, management, time zone, notifications, theme, sign-out and the app's version *@
+                @if (showCultures is false && showTenants is false && showManagement is false)
                 {
                     <BitStack AutoSize>
                         @if (Shell.IsSignedIn)
@@ -149,6 +168,17 @@
                             </BitActionButton>
                         }
 
+                        @if (Shell.ManagementLinks.Length > 0)
+                        {
+                            <BitActionButton IconName="@BitIconName.SettingsSecure" FullWidth OnClick="() => showManagement = true">
+                                <BitStack Horizontal Gap="0" Grows VerticalAlign="BitAlignment.Center">
+                                    @AppLocalizer[nameof(AppStrings.Management)]
+                                    <BitSpacer />
+                                    <BitIcon Size="BitSize.Small" Color="BitColor.SecondaryForeground" IconName="@ChevronIconName" />
+                                </BitStack>
+                            </BitActionButton>
+                        }
+
                         <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0" Class="time-zone-row">
                             <BitIcon IconName="@BitIconName.WorldClock" Color="BitColor.Primary" />
                             <BitTimeZonePicker TValue="string"
@@ -195,6 +225,12 @@
                                 @AppLocalizer[nameof(AppStrings.SignOut)]
                             </BitActionButton>
                         }
+
+                        <BitActionButton FullWidth Class="app-version" Title="@AppLocalizer[nameof(AppStrings.AppVersion)]">
+                            <BitText Typography="BitTypography.Caption2" Foreground="BitColorKind.Secondary">
+                                @AppLocalizer[nameof(AppStrings.AppVersion)] <span class="app-latin-digits">0.0.1</span>
+                            </BitText>
+                        </BitActionButton>
                     </BitStack>
                 }
             </BitCard>

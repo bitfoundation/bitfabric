@@ -1,0 +1,73 @@
+@import '../../../Styles/abstracts/_bit-css-variables.scss';
+
+.tile-wrap {
+    min-width: 0;
+    --bit-Button-text-color: #{$bit-color-foreground-primary};
+    --bit-Button-text-hover-color: #{$bit-color-foreground-primary};
+    --bit-Button-text-active-color: #{$bit-color-foreground-primary};
+    --bit-Button-text-hover-background: #{$bit-color-background-secondary};
+    --bit-Button-text-active-background: #{$bit-color-background-tertiary};
+    --bit-Button-secondary-color: #{$bit-color-foreground-secondary};
+    --bit-Button-secondary-font-size: #{$bit-typography-body2-font-size};
+}
+
+::deep .tile {
+    height: auto;
+    min-height: 3rem;
+    text-align: start;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 0.5rem 0.625rem;
+
+    &.card {
+        height: 100%;
+        min-height: 6.5rem;
+        flex-direction: column;
+        border-radius: $bit-shape-radius-surface;
+        border: $bit-shape-border-width solid $bit-color-border-secondary;
+        --bit-Button-text-background: #{$bit-color-background-primary};
+    }
+
+    &.current {
+        --bit-Button-text-background: #{$bit-color-background-secondary};
+    }
+}
+
+::deep .tile-text {
+    min-width: 0;
+    align-items: flex-start;
+}
+
+::deep .tile-line {
+    display: -webkit-box;
+    overflow: hidden;
+    font-weight: $bit-typography-fw-regular;
+    white-space: normal;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+::deep .card .tile-line {
+    -webkit-line-clamp: 3;
+}
+
+.mark {
+    display: flex;
+    flex: 0 0 auto;
+    width: 2rem;
+    height: 2rem;
+    font-weight: $bit-typography-fw-bold;
+    align-items: center;
+    justify-content: center;
+    color: $bit-color-primary;
+    font-size: $bit-typography-caption1-font-size;
+    border-radius: $bit-shape-radius-control;
+    background-color: $bit-color-background-secondary;
+    --bit-Icon-size: 1rem;
+    --bit-Icon-color: #{$bit-color-primary};
+
+    &.monogram {
+        color: $bit-color-foreground-secondary;
+        background-color: $bit-color-background-tertiary;
+    }
+}

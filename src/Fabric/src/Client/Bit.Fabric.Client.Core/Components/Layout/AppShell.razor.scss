@@ -15,12 +15,8 @@ main {
     }
 
     .main-body {
+        width: 100%;
         display: flex;
-        width: calc(100% - 256px);
-
-        @include lt-md {
-            width: 100%;
-        }
     }
 
     &.identity {
@@ -68,22 +64,13 @@ main {
 
     &.non-identity {
         .main-container {
-            width: auto;
+            width: 100%;
             height: auto;
-            flex-direction: row;
         }
 
         .main-body {
             flex-grow: 1;
             flex-direction: column;
-
-            @include lt-md {
-                gap: 1rem;
-            }
-
-            @include lt-sm {
-                gap: 0;
-            }
         }
 
         .body {
@@ -91,6 +78,10 @@ main {
             height: 100%;
             padding: 1rem;
             background-color: $bit-color-background-primary;
+
+            @include gt-sm {
+                padding-inline: 1.5rem;
+            }
 
             @include lt-md {
                 height: unset;
@@ -106,44 +97,5 @@ main {
         text-align: start;
         line-height: 16px;
         color: $bit-color-error;
-    }
-
-    .nav-panel {
-        --bit-NavPanel-width: 256px;
-    }
-
-    .nav-panel-header {
-        min-height: 3.5rem;
-        padding-inline: 0.25rem;
-    }
-
-    .nav-panel-logo {
-        filter: var(--app-logo-filter);
-
-        @media (forced-colors: active) {
-            filter: none;
-        }
-    }
-
-    .nav-panel-search {
-        border: $bit-shape-border-width solid $bit-color-border-primary;
-        border-radius: $bit-shape-radius-control;
-    }
-
-    .footer-stack {
-        position: relative;
-    }
-
-    .app-version {
-        position: absolute;
-        inset-block-end: 0;
-        inset-inline-end: 0;
-    }
-
-    .current-tenant {
-        max-width: 60%;
-        position: absolute;
-        inset-block-end: 0;
-        inset-inline-start: 0;
     }
 }

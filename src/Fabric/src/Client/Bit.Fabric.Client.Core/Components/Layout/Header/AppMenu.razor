@@ -14,7 +14,14 @@
             <BitIcon IconName="@BitIconName.ChevronDown" Size="BitSize.Small" Color="BitColor.SecondaryForeground" Class="menu-chevron" />
             <AuthorizeView>
                 <Authorized>
-                    <BitText Class="menu-displayname">@CurrentUser?.DisplayName</BitText>
+                    @* The team the user is signed into, under their name *@
+                    <span class="menu-names">
+                        <BitText Class="menu-displayname">@CurrentUser?.DisplayName</BitText>
+                        @if (CurrentTenant is not null)
+                        {
+                            <BitText Typography="BitTypography.Caption2" Foreground="BitColorKind.Secondary" Class="current-tenant">@CurrentTenantName</BitText>
+                        }
+                    </span>
                     <BitPersona Class="persona"
                                 ImageUrl="@ProfileImageUrl"
                                 Size=@BitPersonaSize.Size32
@@ -119,6 +126,19 @@
                             </BitActionButton>
                         </AuthorizeView>
 
+                        @if (ManagementLinks.Length > 0)
+                        {
+                            <BitActionButton IconName="@BitIconName.SettingsSecure" FullWidth OnClick="() => showManagement = true">
+                                <BitStack Horizontal Gap="0" Grows VerticalAlign="BitAlignment.Center">
+                                    @Localizer[nameof(AppStrings.Management)]
+                                    <BitSpacer />
+                                    <BitIcon Size="BitSize.Small"
+                                             Color="BitColor.SecondaryForeground"
+                                             IconName="@(CurrentDir is BitDir.Rtl ? BitIconName.ChevronLeft : BitIconName.ChevronRight)" />
+                                </BitStack>
+                            </BitActionButton>
+                        }
+
                         <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0" Class="time-zone-row">
                             <BitIcon IconName="@BitIconName.WorldClock" Color="BitColor.Primary" />
                             <BitTimeZonePicker TValue="string"
@@ -186,6 +206,13 @@
                                 @Localizer[nameof(AppStrings.SignOut)]
                             </BitActionButton>
                         </AuthorizeView>
+
+                        @* The app's version, which updates the app when clicked *@
+                        <BitActionButton FullWidth Class="app-version" OnClick="WrapHandled(UpdateApp)" Title="@Localizer[nameof(AppStrings.AppVersion)]">
+                            <BitText Typography="BitTypography.Caption2" Foreground="BitColorKind.Secondary">
+                                @Localizer[nameof(AppStrings.AppVersion)] <span class="app-latin-digits">@TelemetryContext.AppVersion</span>
+                            </BitText>
+                        </BitActionButton>
                     </BitStack>
                 }
                 else if (showCultures)
@@ -212,6 +239,25 @@
                                 </BitStack>
                             </ItemTemplate>
                         </BitChoiceGroup>
+                    </BitStack>
+                }
+                else if (showManagement)
+                {
+                    <BitStack HorizontalAlign="BitAlignment.Start" AutoSize>
+                        <BitActionButton FullWidth
+                                         OnClick="() => showManagement = false"
+                                         IconName="@(CurrentDir is BitDir.Rtl ? BitIconName.ChromeBackMirrored : BitIconName.ChromeBack)">
+                            @Localizer[nameof(AppStrings.Management)]
+                        </BitActionButton>
+
+                        <BitSeparator />
+
+                        @foreach (var link in ManagementLinks)
+                        {
+                            <BitActionButton FullWidth IconName="@link.IconName" Href="@link.Url" OnClick="CloseMenu">
+                                @link.Text
+                            </BitActionButton>
+                        }
                     </BitStack>
                 }
                 @if (showTenants)

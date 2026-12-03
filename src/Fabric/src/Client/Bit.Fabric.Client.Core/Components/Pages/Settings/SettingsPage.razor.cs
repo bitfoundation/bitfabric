@@ -35,10 +35,14 @@ public partial class SettingsPage
     /// A navigation to the section the URL already holds - clicking the nav entry of the page one is on - leaves
     /// <see cref="Section"/> untouched, so <see cref="OnParamsSetAsync"/> has nothing to react to, and the
     /// accordion still has to follow the entry the user just clicked. Whichever of the two runs first, both end
-    /// up expanding the section the URL now names.
+    /// up expanding the section the URL now names. Only a link does this: the top bar's phone menu also steps through the
+    /// history on the page's own address, and that leaves the accordion as the user left it.
     /// </summary>
     private void NavigationManager_LocationChanged(object? sender, LocationChangedEventArgs e)
     {
+        if (e.IsNavigationIntercepted is false)
+            return;
+
         Expand();
         StateHasChanged();
     }
