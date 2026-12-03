@@ -87,8 +87,9 @@
     box-shadow: $bit-box-shadow-card;
 }
 
+// The image carries its own white margin, which phones need to find the code
 .bs-qr-card {
-    padding: .75rem;
+    overflow: hidden;
     border-radius: $bit-shape-radius-surface;
     background: $bit-color-neutrals-white;
     line-height: 0;
@@ -124,6 +125,41 @@
     color: $bit-color-foreground-secondary;
     font-family: $bit-typography-font-family-mono;
     font-size: $bit-typography-fs-sm;
+}
+
+// The QR code across the whole screen, as large as the screen leaves room for under it for its caption and the way out
+::deep .bs-qr-modal {
+    --bit-Modal-radius: 0;
+}
+
+::deep .bs-qr-modal-content {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+}
+
+::deep .bs-qr-modal-body {
+    height: 100%;
+    padding: 0;
+}
+
+.bs-qr-large {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .75rem;
+    height: 100%;
+    padding: calc(1rem + #{$bit-env-inset-top}) 1rem calc(1rem + #{$bit-env-inset-bottom});
+    background: $bit-color-background-primary;
+    text-align: center;
+}
+
+::deep .bs-qr-large-image {
+    display: block;
+    width: min(100dvh - 14rem, 100vw - 2rem);
+    height: min(100dvh - 14rem, 100vw - 2rem);
 }
 
 // --- What it checks: a card a group, its icon beside its name and a few of its features ---

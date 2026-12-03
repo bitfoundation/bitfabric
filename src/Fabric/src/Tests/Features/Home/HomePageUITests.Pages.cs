@@ -123,7 +123,7 @@ public partial class HomePageUITests
     /// gives the lines for their folder, and a line's Copy puts it on the clipboard as it is.
     /// </summary>
     [TestMethod]
-    public async Task AVisitor_Should_CopyTheLineThatInstallsBlindSpots_ForTheirAgent()
+    public async Task AVisitor_Should_ShowTheQrCodeLarge_AndCopyTheLineThatInstallsBlindSpots()
     {
         await using var server = new AppTestServer(Context);
         await server.Build().Start(TestContext.CancellationToken);
@@ -132,6 +132,13 @@ public partial class HomePageUITests
         await Expect(Page.GetByRole(AriaRole.Heading, new() { Level = 1, Name = "Find your app's blind spots." })).ToBeVisibleAsync();
         await Expect(Page.GetByRole(AriaRole.Img, new() { Name = $"QR code that opens {AppBlindSpotsGuide.QrAddress}" })).ToBeVisibleAsync();
         await Page.WaitForBlazorInteractive();
+
+        // For a room to scan from afar, the QR code fills the screen and closes again
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Show it large" }).ClickAsync();
+        var large = Page.GetByRole(AriaRole.Dialog, new() { Name = "The QR code, large" });
+        await Expect(large.GetByRole(AriaRole.Img, new() { Name = $"QR code that opens {AppBlindSpotsGuide.QrAddress}" })).ToBeVisibleAsync();
+        await large.GetByRole(AriaRole.Button, new() { Name = "Close" }).ClickAsync();
+        await Expect(large).ToBeHiddenAsync();
 
         await Page.GetByRole(AriaRole.Link, new() { Name = "Install it" }).First.ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.BlindSpots}#install$"));

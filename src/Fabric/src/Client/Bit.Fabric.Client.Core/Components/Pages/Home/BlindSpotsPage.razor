@@ -78,8 +78,22 @@
                 </span>
                 <bdi dir="ltr" class="bs-qr-address">@AppBlindSpotsGuide.QrAddress</bdi>
             </figcaption>
+            <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.FullScreen" OnClick="() => isQrLarge = true">@Localizer["Show it large"]</BitButton>
         </figure>
     </section>
+
+    @* The QR code across the whole screen, for a room to scan it from a few metres away *@
+    <BitModal @bind-IsOpen="isQrLarge" ModeFull NoBorder AriaLabel="@Localizer["The QR code, large"]"
+              Classes="@(new() { Root = "bs-qr-modal", Content = "bs-qr-modal-content", Body = "bs-qr-modal-body" })">
+        <div class="bs-qr-large">
+            <div class="bs-qr-card">
+                <BitImage Src="@AppBlindSpotsGuide.QrImage" Alt="@Localizer["QR code that opens {0}", AppBlindSpotsGuide.QrAddress]" Class="bs-qr-large-image" />
+            </div>
+            <BitText Typography="BitTypography.H4" Element="span">@Localizer["Scan to open it on your phone"]</BitText>
+            <bdi dir="ltr" class="bs-qr-address">@AppBlindSpotsGuide.QrAddress</bdi>
+            <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.ChromeClose" OnClick="() => isQrLarge = false">@Localizer["Close"]</BitButton>
+        </div>
+    </BitModal>
 
     @* 1. Why now: building got fast, expectations went up, and checking all of it got within reach *@
     <section class="ah-band" id="ah-why" aria-labelledby="ah-why-title">

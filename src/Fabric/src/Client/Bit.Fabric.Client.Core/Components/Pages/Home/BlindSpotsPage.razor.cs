@@ -16,6 +16,9 @@ public partial class BlindSpotsPage
     /// <summary>The line copied last, which its button says was copied.</summary>
     private string? copied;
 
+    /// <summary>Whether the QR code fills the screen, for a room to scan it from afar.</summary>
+    private bool isQrLarge;
+
     private static string GitHubUrl => AppBlindSpotsGuide.RepositoryUrl;
 
     /// <summary>A place on this page, with the page's own path: the site's base address is its root, so a bare #anchor leads home.</summary>
