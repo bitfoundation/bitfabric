@@ -548,9 +548,9 @@ const CATALOG = [{"id":"platforms","name":"Platforms & devices","items":[{"id":"
     dock.classList.toggle("on", on);
     if (!on && !st.q) { dock.classList.remove("searching"); stog.setAttribute("aria-expanded", "false"); }
   }
+  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : darkMq.matches;
   function themeLabel() {
-    const dark = root.dataset.theme ? root.dataset.theme === "dark" : darkMq.matches;
-    $("#theme").setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+    $("#theme").setAttribute("aria-label", isDark() ? "Switch to light theme" : "Switch to dark theme");
   }
 
   app.addEventListener("click", e => {
@@ -565,7 +565,7 @@ const CATALOG = [{"id":"platforms","name":"Platforms & devices","items":[{"id":"
       if (g.classList.contains("off")) { clearAll(); apply(false); }
       g.scrollIntoView({ behavior: motion(), block: "start" });
     }
-    else if (t.id === "theme") { root.dataset.theme = t.getAttribute("aria-label").includes("light") ? "light" : "dark"; themeLabel(); }
+    else if (t.id === "theme") { root.dataset.theme = isDark() ? "light" : "dark"; themeLabel(); }
     else if (t.id === "stog") {
       const open = !dock.classList.contains("searching");
       dock.classList.toggle("searching", open);

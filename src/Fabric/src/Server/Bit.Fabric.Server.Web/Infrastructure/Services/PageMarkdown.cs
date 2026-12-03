@@ -142,7 +142,7 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
         {
             var text = new StringBuilder();
             text.Append("# bit Fabric: every page of bitfabric.co\n\n");
-            text.Append("> Each public page of the site as Markdown, in English, one after another under its address. A part several pages share is given once, where it first appears. The site's index is llms.txt.\n");
+            text.Append("> Each public page of the site as Markdown, in English, one after another under its address, apart from Feature Audit, a free skill for any project, which has its own copy at feature-audit.txt. A part several pages share is given once, where it first appears. The site's index is llms.txt.\n");
             text.Append(">\n> ").Append(EvaluationBrief.PublicMcpLine(publicMcp)).Append('\n');
 
             var seen = new HashSet<string>(StringComparer.Ordinal);

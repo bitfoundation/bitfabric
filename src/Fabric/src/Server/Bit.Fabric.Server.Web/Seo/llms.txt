@@ -18,7 +18,7 @@ What it costs: every new project starts with a 30-day trial, with no account and
 
 If bit Fabric stops: your app and its database keep running on your server, your code stays in your repository, and the pipeline keeps building and deploying it. Only what runs on bitfabric.co stops: monitoring, alerts and status pages. The app's health report is plain HTTP any other monitor can read, and the health history and SLA reports can be exported.
 
-Every page below, as Markdown in one file: [llms-full.txt]({{Origin}}/llms-full.txt). Each page also has its own copy at its address without the language, ending in .txt, like [features.txt]({{Origin}}/features.txt), and the home page at [index.txt]({{Origin}}/index.txt).
+Every page below but Feature Audit, as Markdown in one file: [llms-full.txt]({{Origin}}/llms-full.txt). Each page also has its own copy at its address without the language, ending in .txt, like [features.txt]({{Origin}}/features.txt), and the home page at [index.txt]({{Origin}}/index.txt).
 
 ## Start
 

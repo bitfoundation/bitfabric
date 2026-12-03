@@ -80,6 +80,7 @@ Without subagents, go group by group.
    - **`summary`:** one honest sentence on where the project stands.
    - **`groups`:** one line per group, on its biggest gap or its strength.
    - **`results`:** one result per feature, keyed by id, each with its status (`has`, `missing` or `check`), evidence and note.
+   - **Write it as JSON with every `<` as `\u003c`**, so a note that quotes `</script>` can't end the page's script.
 3. **Write for the reader:**
    - The reader is a founder or a developer deciding what to build next. Every note says what is missing for their users, in plain words.
    - A `check` note says where to look: the hosting provider's backup settings, the store's console, the DNS records.
