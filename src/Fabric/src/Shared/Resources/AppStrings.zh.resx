@@ -12546,4 +12546,547 @@
   <data name="MonitoringSettingSentry" xml:space="preserve">
     <value>Sentry</value>
   </data>
+  <data name="NewProjectReleasePage" xml:space="preserve">
+    <value>在一个页面上查看全部</value>
+  </data>
+  <data name="ReleasesEyebrow" xml:space="preserve">
+    <value>发行说明</value>
+  </data>
+  <data name="ReleasesPageTitle" xml:space="preserve">
+    <value>bit Fabric 的新变化</value>
+  </data>
+  <data name="ReleasesPageDescription" xml:space="preserve">
+    <value>bit Fabric 的每个版本，从新到旧，每个版本都用通俗的话说明它为你带来了什么。</value>
+  </data>
+  <data name="ReleasesVersionTitle" xml:space="preserve">
+    <value>bit Fabric {0} 的新变化</value>
+  </data>
+  <data name="ReleasesVersionDescription" xml:space="preserve">
+    <value>bit Fabric {0} 于 {1} 发布，这里用通俗的话说明它为你带来的新变化。</value>
+  </data>
+  <data name="ReleasesReleasedOn" xml:space="preserve">
+    <value>发布于 {0}</value>
+  </data>
+  <data name="ReleasesPrerelease" xml:space="preserve">
+    <value>预发布版</value>
+  </data>
+  <data name="ReleasesEveryVersion" xml:space="preserve">
+    <value>所有版本</value>
+  </data>
+  <data name="MonitoringSampleTitle" xml:space="preserve">
+    <value>这是您将获得的内容示例</value>
+  </data>
+  <data name="MonitoringSampleText" xml:space="preserve">
+    <value>登录后即可用同样的方式监控您自己的应用，还有安全、性能和 SEO 扫描器等更多功能。</value>
+  </data>
+  <data name="MonitoringSampleUntilThen" xml:space="preserve">
+    <value>在此之前，先看看您将看到的示例</value>
+  </data>
+  <data name="MonitoringJoinsItsProject" xml:space="preserve">
+    <value>如果它已经是您团队的项目之一，在您批准后它会加入该项目。</value>
+  </data>
+  <data name="MonitoringNamedAfterItsAddress" xml:space="preserve">
+    <value>{0} 已有一个与此环境自带名称相同的环境，因此此环境以其地址命名。您可以在其设置中重命名。</value>
+  </data>
+  <data name="MonitoringInAnotherProject" xml:space="preserve">
+    <value>此应用的 bit.json 指定的项目与您添加到的项目不同，因此它位于 {0} 中。</value>
+  </data>
+  <data name="CliRefShare" xml:space="preserve">
+    <value>为这台电脑上的地址生成一个链接，可在你的手机或队友的电脑上打开，可以对所有人开放，也可以只对你选择的电子邮件地址开放，直到你停止它。</value>
+  </data>
+  <data name="CliRefWorktree" xml:space="preserve">
+    <value>为每个任务创建独立的文件夹和分支，基于最新的 main，列出它们及其更改和拉取请求，并能彻底删除其中一个，即使仍有应用在其中运行。</value>
+  </data>
+  <data name="CliRefCheck" xml:space="preserve">
+    <value>在提交拉取请求前检查更改：格式、api 是否仍适用于用户正在运行的应用版本，以及覆盖此更改的测试。</value>
+  </data>
+  <data name="CliRefDb" xml:space="preserve">
+    <value>重置开发数据库，让应用下次启动时重新创建并填充数据，或在 DbGate 中打开它。</value>
+  </data>
+  <data name="CliRefOutdated" xml:space="preserve">
+    <value>列出项目中已有更新版本的固定版本：包、GitHub Actions 和 C# .NET 的 SDK，每项都附带所在文件和行号，并列出有意保留的版本及原因。</value>
+  </data>
+  <data name="LicenseProjectNameInvalid" xml:space="preserve">
+    <value>此链接中的项目名称不是 bit 会给项目起的名称：只能包含字母、数字、下划线和点。请在项目文件夹中运行 bit license 获取新链接。</value>
+  </data>
+  <data name="GrowthOverviewTab" xml:space="preserve">
+    <value>概览</value>
+  </data>
+  <data name="GrowthProjectsLoading" xml:space="preserve">
+    <value>正在加载项目…</value>
+  </data>
+  <data name="GrowthProjectsLoaded" xml:space="preserve">
+    <value>又加载了 {0} 个项目，目前共 {1} 个。</value>
+  </data>
+  <data name="GrowthProjectsNone" xml:space="preserve">
+    <value>此时段内没有创建项目。</value>
+  </data>
+  <data name="GrowthProjectsEnd" xml:space="preserve">
+    <value>此时段的项目已全部列出。</value>
+  </data>
+  <data name="GrowthProjectsError" xml:space="preserve">
+    <value>无法加载项目。</value>
+  </data>
+  <data name="GrowthProjectMadeOn" xml:space="preserve">
+    <value>创建于 {0} {1}</value>
+  </data>
+  <data name="GrowthProjectTrialEnds" xml:space="preserve">
+    <value>试用到期</value>
+  </data>
+  <data name="GrowthProjectTrialEnded" xml:space="preserve">
+    <value>试用已结束</value>
+  </data>
+  <data name="GrowthProjectLicensedOn" xml:space="preserve">
+    <value>获得许可证日期</value>
+  </data>
+  <data name="GrowthProjectTeam" xml:space="preserve">
+    <value>团队</value>
+  </data>
+  <data name="GrowthProjectCountry" xml:space="preserve">
+    <value>国家/地区</value>
+  </data>
+  <data name="GrowthProjectOptions" xml:space="preserve">
+    <value>创建时使用的选项</value>
+  </data>
+  <data name="GrowthProjectNoOptions" xml:space="preserve">
+    <value>其选项未共享。</value>
+  </data>
+  <data name="ReconnectConnectionLost" xml:space="preserve">
+    <value>连接已断开</value>
+  </data>
+  <data name="ReconnectReconnecting" xml:space="preserve">
+    <value>正在重新连接…</value>
+  </data>
+  <data name="ReconnectReconnectingAttempt" xml:space="preserve">
+    <value>正在重新连接，第 {0} 次尝试…</value>
+  </data>
+  <data name="ReconnectFailed" xml:space="preserve">
+    <value>无法连接到服务器</value>
+  </data>
+  <data name="ReconnectRejected" xml:space="preserve">
+    <value>服务器已结束此页面的会话</value>
+  </data>
+  <data name="ReconnectPaused" xml:space="preserve">
+    <value>连接已暂停</value>
+  </data>
+  <data name="ReconnectResumeFailed" xml:space="preserve">
+    <value>无法恢复连接</value>
+  </data>
+  <data name="ReconnectReload" xml:space="preserve">
+    <value>重新加载</value>
+  </data>
+  <data name="ReconnectResume" xml:space="preserve">
+    <value>恢复</value>
+  </data>
+  <data name="AppMenuProduct" xml:space="preserve">
+    <value>产品</value>
+  </data>
+  <data name="AppMenuProductGives" xml:space="preserve">
+    <value>你的应用自带的功能，以及它如何保持在线</value>
+  </data>
+  <data name="AppMenuPricingGives" xml:space="preserve">
+    <value>你的第一个项目免费</value>
+  </data>
+  <data name="AppMenuWorkbenchGives" xml:space="preserve">
+    <value>在发布前看到你的 AI 做出的成果</value>
+  </data>
+  <data name="AppMenuWorkbenchNote" xml:space="preserve">
+    <value>这些就在你自己的项目里，无论你使用哪个 AI，它们的工作成果都保存在你自己的代码仓库中。这三个是演示。</value>
+  </data>
+  <data name="AppMenuWorkbenchPages" xml:space="preserve">
+    <value>页面</value>
+  </data>
+  <data name="AppMenuWorkbenchProgress" xml:space="preserve">
+    <value>进度</value>
+  </data>
+  <data name="AppMenuWorkbenchPagesLine" xml:space="preserve">
+    <value>你的 AI 先用真实组件设计，再构建其余部分</value>
+  </data>
+  <data name="AppMenuWorkbenchProgressLine" xml:space="preserve">
+    <value>不是单调的聊天：查看每一步并提供反馈</value>
+  </data>
+  <data name="AppMenuWorkbenchBoards" xml:space="preserve">
+    <value>看板（Artifacts）</value>
+  </data>
+  <data name="AppMenuWorkbenchBoardsLine" xml:space="preserve">
+    <value>为你的决策提供可交互的产品文档</value>
+  </data>
+  <data name="AppMenuCompany" xml:space="preserve">
+    <value>公司</value>
+  </data>
+  <data name="AppMenuCompanyGives" xml:space="preserve">
+    <value>我们是谁，以及我们对你的承诺</value>
+  </data>
+  <data name="AppMenuManagementGives" xml:space="preserve">
+    <value>人员、他们的访问权限和应用的设置</value>
+  </data>
+  <data name="AppMenuMainMenu" xml:space="preserve">
+    <value>主菜单</value>
+  </data>
+  <data name="AppMenuTitle" xml:space="preserve">
+    <value>菜单</value>
+  </data>
+  <data name="AppMenuTermsLine" xml:space="preserve">
+    <value>你的数据、你的权利和许可证</value>
+  </data>
+  <data name="FeatureAuditWindowsPowerShell" xml:space="preserve">
+    <value>Windows (PowerShell)</value>
+  </data>
+  <data name="FeatureAuditPageTitle" xml:space="preserve">
+    <value>Feature Audit：用你自己的 AI 按新标准检查你的应用</value>
+  </data>
+  <data name="FeatureAuditPageDescription" xml:space="preserve">
+    <value>一个供你自己的 AI 代理使用的免费技能。它会对照当今应用应具备的近 500 项功能检查你的项目，并在你自己的电脑上显示缺少什么。</value>
+  </data>
+  <data name="FeatureAuditShareCardAlt" xml:space="preserve">
+    <value>Feature Audit。应用有了新标准。提升你的应用水准。一个供你的 AI 代理使用的免费技能：近 500 项功能，支持任何语言或技术栈。</value>
+  </data>
+  <data name="FeatureAuditEyebrow" xml:space="preserve">
+    <value>Feature Audit，供你的 AI 代理使用的免费技能</value>
+  </data>
+  <data name="FeatureAuditTitleLine1" xml:space="preserve">
+    <value>应用有了新标准。</value>
+  </data>
+  <data name="FeatureAuditTitleLine2" xml:space="preserve">
+    <value>提升你的应用水准。</value>
+  </data>
+  <data name="FeatureAuditLead" xml:space="preserve">
+    <value>有了 AI，人人都能构建应用。一个“够用”的应用已经留不住用户：他们会自己动手构建，或转向按 2027 年标准打造产品的竞争对手。</value>
+  </data>
+  <data name="FeatureAuditSeeOnGitHub" xml:space="preserve">
+    <value>在 GitHub 上查看</value>
+  </data>
+  <data name="FeatureAuditFactFree" xml:space="preserve">
+    <value>免费</value>
+  </data>
+  <data name="FeatureAuditFactAnyStack" xml:space="preserve">
+    <value>任何语言或技术栈</value>
+  </data>
+  <data name="FeatureAuditFactNoTelemetry" xml:space="preserve">
+    <value>我们这边没有遥测或日志</value>
+  </data>
+  <data name="FeatureAuditQrLarge" xml:space="preserve">
+    <value>放大的二维码</value>
+  </data>
+  <data name="FeatureAuditQrAlt" xml:space="preserve">
+    <value>打开 {0} 的二维码</value>
+  </data>
+  <data name="FeatureAuditQrScan" xml:space="preserve">
+    <value>扫码在手机上打开</value>
+  </data>
+  <data name="FeatureAuditWhyTitle" xml:space="preserve">
+    <value>标准提高了</value>
+  </data>
+  <data name="FeatureAuditWhyLead" xml:space="preserve">
+    <value>AI 让构建变得又快又便宜，人们对每个应用的期望只增不减。</value>
+  </data>
+  <data name="FeatureAuditChecksTitle" xml:space="preserve">
+    <value>近 500 项功能，分为 21 组</value>
+  </data>
+  <data name="FeatureAuditChecksLead" xml:space="preserve">
+    <value>每项功能都有权重，从 1（锦上添花）到 5（缺少它会伤害用户或业务），因此最重要的排在最前面。你自己的业务功能不在清单上：清单只包含每个正经应用都需要的功能。</value>
+  </data>
+  <data name="FeatureAuditHowTitle" xml:space="preserve">
+    <value>三步得到你的报告</value>
+  </data>
+  <data name="FeatureAuditStepInstallText" xml:space="preserve">
+    <value>把三个文件放到你的代理读取技能的位置。对代理说一句话，它就会替你完成。</value>
+  </data>
+  <data name="FeatureAuditStepRun" xml:space="preserve">
+    <value>运行</value>
+  </data>
+  <data name="FeatureAuditStepRunText" xml:space="preserve">
+    <value>让你的代理运行 feature-audit。它会读取你的代码、配置和文档，并根据找到的证据检查每项功能。</value>
+  </data>
+  <data name="FeatureAuditStepRead" xml:space="preserve">
+    <value>阅读报告</value>
+  </data>
+  <data name="FeatureAuditStepReadText" xml:space="preserve">
+    <value>一个在你自己电脑上的页面：每组的得分、最先要补上的缺口，以及代码无法体现的内容，例如渗透测试或电子邮件的 DNS 记录。</value>
+  </data>
+  <data name="FeatureAuditReportExample" xml:space="preserve">
+    <value>报告示例</value>
+  </data>
+  <data name="FeatureAuditReportHas" xml:space="preserve">
+    <value>{0} 项已具备</value>
+  </data>
+  <data name="FeatureAuditReportMissing" xml:space="preserve">
+    <value>{0} 项缺失</value>
+  </data>
+  <data name="FeatureAuditReportCheck" xml:space="preserve">
+    <value>{0} 项需自行检查</value>
+  </data>
+  <data name="FeatureAuditReportFirst" xml:space="preserve">
+    <value>优先补上这些</value>
+  </data>
+  <data name="FeatureAuditReportOwnData" xml:space="preserve">
+    <value>用户只能访问自己的数据</value>
+  </data>
+  <data name="FeatureAuditWeightOf" xml:space="preserve">
+    <value>权重 {0}/5</value>
+  </data>
+  <data name="FeatureAuditWeight" xml:space="preserve">
+    <value>权重 {0}</value>
+  </data>
+  <data name="FeatureAuditReportPasswordReset" xml:space="preserve">
+    <value>密码重置</value>
+  </data>
+  <data name="FeatureAuditReportNote" xml:space="preserve">
+    <value>这是示例。你的报告来自你自己的代码。</value>
+  </data>
+  <data name="FeatureAuditPrivateTitle" xml:space="preserve">
+    <value>只有你自己的 AI 会读取你的代码</value>
+  </data>
+  <data name="FeatureAuditPrivateLead" xml:space="preserve">
+    <value>这个技能是你的代理遵循的纯文本。运行前你可以完整阅读它。</value>
+  </data>
+  <data name="FeatureAuditInstallTitle" xml:space="preserve">
+    <value>一分钟完成安装</value>
+  </data>
+  <data name="FeatureAuditInstallLead" xml:space="preserve">
+    <value>在你的项目中放三个文件，放在你的代理读取技能的位置。</value>
+  </data>
+  <data name="FeatureAuditAskAgent" xml:space="preserve">
+    <value>让你的代理来做</value>
+  </data>
+  <data name="FeatureAuditAskAgentText" xml:space="preserve">
+    <value>在你的项目中，把这段话粘贴到代理的聊天里。它会获取这些文件，并放到它读取技能的位置。</value>
+  </data>
+  <data name="FeatureAuditCopyYourself" xml:space="preserve">
+    <value>或者自己复制</value>
+  </data>
+  <data name="FeatureAuditCopyYourselfText" xml:space="preserve">
+    <value>在你的项目文件夹中运行一行命令。</value>
+  </data>
+  <data name="FeatureAuditOtherAgents" xml:space="preserve">
+    <value>其他代理</value>
+  </data>
+  <data name="FeatureAuditFolders" xml:space="preserve">
+    <value>Claude Code 从 {0} 读取技能。Codex、GitHub Copilot、Cursor、Gemini CLI、Antigravity、Junie 和 Devin 从 {1} 读取。</value>
+  </data>
+  <data name="FeatureAuditThenRun" xml:space="preserve">
+    <value>然后运行它</value>
+  </data>
+  <data name="FeatureAuditThenRunTell" xml:space="preserve">
+    <value>在代理中打开你的项目，然后告诉它：</value>
+  </data>
+  <data name="FeatureAuditThenRunText" xml:space="preserve">
+    <value>它会读取你的代码，检查每项功能，并在浏览器中打开报告。在新会话中运行，可以让审查不受其他内容干扰。</value>
+  </data>
+  <data name="FeatureAuditFinalTitle" xml:space="preserve">
+    <value>按新标准检查你的应用</value>
+  </data>
+  <data name="FeatureAuditFinalText" xml:space="preserve">
+    <value>三个文件，对代理说一句话，就能在你自己的电脑上得到一份报告。</value>
+  </data>
+  <data name="FeatureAuditShowQr" xml:space="preserve">
+    <value>显示此页面的二维码</value>
+  </data>
+  <data name="FeatureAuditIntro" xml:space="preserve">
+    <value>{0} 是一个免费技能，由你自己的 AI 代理在你的项目上运行。它会对照当今应用应具备的近 500 项功能检查代码，从两步登录和强制更新，到推送通知和 GDPR 权利，并在一个页面上告诉你缺少什么、应该先添加什么。</value>
+  </data>
+  <data name="FeatureAuditWhyFast" xml:space="preserve">
+    <value>构建变快了</value>
+  </data>
+  <data name="FeatureAuditWhyFastText" xml:space="preserve">
+    <value>AI 代理几天就能把一个想法变成可用的应用，对你如此，对你的客户和竞争对手也一样。</value>
+  </data>
+  <data name="FeatureAuditWhyExpectations" xml:space="preserve">
+    <value>期望提高了</value>
+  </data>
+  <data name="FeatureAuditWhyExpectationsText" xml:space="preserve">
+    <value>两步登录、覆盖所有平台的应用、通知、离线使用、按需获取自己数据的副本、出问题时的状态页：过去只有顶尖产品才有的东西，如今已是用户的基本期望。</value>
+  </data>
+  <data name="FeatureAuditWhyReach" xml:space="preserve">
+    <value>检查变得触手可及</value>
+  </data>
+  <data name="FeatureAuditWhyReachText" xml:space="preserve">
+    <value>同样的 AI 可以一次性在你自己的代码上把这些全部过一遍，无需雇人，并在用户发现之前告诉你缺少什么。</value>
+  </data>
+  <data name="FeatureAuditGroupPlatforms" xml:space="preserve">
+    <value>平台和设备</value>
+  </data>
+  <data name="FeatureAuditGroupPlatformsExamples" xml:space="preserve">
+    <value>Web、Android、iOS、Windows 和 macOS 应用，深层链接，可安装的 Web 应用</value>
+  </data>
+  <data name="FeatureAuditGroupIdentityExamples" xml:space="preserve">
+    <value>密码重置、两步登录、通行密钥、社交账号登录、删除我的账户</value>
+  </data>
+  <data name="FeatureAuditGroupAccess" xml:space="preserve">
+    <value>访问权限和租户</value>
+  </data>
+  <data name="FeatureAuditGroupAccessExamples" xml:space="preserve">
+    <value>角色、在服务器上检查每个操作、多租户</value>
+  </data>
+  <data name="FeatureAuditGroupData" xml:space="preserve">
+    <value>数据和存储</value>
+  </data>
+  <data name="FeatureAuditGroupDataExamples" xml:space="preserve">
+    <value>迁移、服务器端验证、编辑冲突、文件存储</value>
+  </data>
+  <data name="FeatureAuditGroupBackend" xml:space="preserve">
+    <value>后端和 API</value>
+  </data>
+  <data name="FeatureAuditGroupBackendExamples" xml:space="preserve">
+    <value>后台任务和计划任务、实时更新、重试</value>
+  </data>
+  <data name="FeatureAuditGroupAi" xml:space="preserve">
+    <value>AI 功能</value>
+  </data>
+  <data name="FeatureAuditGroupAiExamples" xml:space="preserve">
+    <value>在用户权限范围内执行操作的助手、流式输出、语音</value>
+  </data>
+  <data name="FeatureAuditGroupExperience" xml:space="preserve">
+    <value>体验和语言</value>
+  </data>
+  <data name="FeatureAuditGroupExperienceExamples" xml:space="preserve">
+    <value>响应式界面、多语言、无障碍、深色模式</value>
+  </data>
+  <data name="FeatureAuditGroupMessagingExamples" xml:space="preserve">
+    <value>事务性电子邮件、推送通知、短信</value>
+  </data>
+  <data name="FeatureAuditGroupPaymentsExamples" xml:space="preserve">
+    <value>订阅、发票、增值税、支付事件处理</value>
+  </data>
+  <data name="FeatureAuditGroupAdmin" xml:space="preserve">
+    <value>管理和支持</value>
+  </data>
+  <data name="FeatureAuditGroupAdminExamples" xml:space="preserve">
+    <value>管理面板、用户管理、审计日志</value>
+  </data>
+  <data name="FeatureAuditGroupSecurityExamples" xml:space="preserve">
+    <value>安全输出、防注入查询、密钥不放在代码中</value>
+  </data>
+  <data name="FeatureAuditGroupPrivacy" xml:space="preserve">
+    <value>隐私和合规</value>
+  </data>
+  <data name="FeatureAuditGroupPrivacyExamples" xml:space="preserve">
+    <value>隐私政策、Cookie 同意、查看、下载和删除我的数据</value>
+  </data>
+  <data name="FeatureAuditGroupObservability" xml:space="preserve">
+    <value>可观测性</value>
+  </data>
+  <data name="FeatureAuditGroupObservabilityExamples" xml:space="preserve">
+    <value>集中管理的日志、错误跟踪、健康检查、正常运行时间</value>
+  </data>
+  <data name="FeatureAuditGroupReleases" xml:space="preserve">
+    <value>发布和更新</value>
+  </data>
+  <data name="FeatureAuditGroupReleasesExamples" xml:space="preserve">
+    <value>强制更新、更新提示、功能开关</value>
+  </data>
+  <data name="FeatureAuditGroupPerformance" xml:space="preserve">
+    <value>性能和扩展</value>
+  </data>
+  <data name="FeatureAuditGroupPerformanceExamples" xml:space="preserve">
+    <value>首屏快速加载、CDN、压缩、懒加载</value>
+  </data>
+  <data name="FeatureAuditGroupSeo" xml:space="preserve">
+    <value>SEO 和增长</value>
+  </data>
+  <data name="FeatureAuditGroupSeoExamples" xml:space="preserve">
+    <value>搜索引擎可读的页面、链接预览、站点地图、分析</value>
+  </data>
+  <data name="FeatureAuditGroupTesting" xml:space="preserve">
+    <value>测试和质量</value>
+  </data>
+  <data name="FeatureAuditGroupTestingExamples" xml:space="preserve">
+    <value>单元测试、集成测试和 UI 测试，合并前的检查</value>
+  </data>
+  <data name="FeatureAuditGroupDevOps" xml:space="preserve">
+    <value>DevOps 和交付</value>
+  </data>
+  <data name="FeatureAuditGroupDevOpsExamples" xml:space="preserve">
+    <value>CI/CD、测试环境、你的域名、容器</value>
+  </data>
+  <data name="FeatureAuditGroupAiReady" xml:space="preserve">
+    <value>面向 AI 的开发</value>
+  </data>
+  <data name="FeatureAuditGroupAiReadyExamples" xml:space="preserve">
+    <value>面向 AI 代理的指令和技能，不绑定任何一家 AI 公司</value>
+  </data>
+  <data name="FeatureAuditGroupIntegrations" xml:space="preserve">
+    <value>集成和协作</value>
+  </data>
+  <data name="FeatureAuditGroupIntegrationsExamples" xml:space="preserve">
+    <value>Slack 和 Teams、Zapier 和 n8n、日历同步</value>
+  </data>
+  <data name="FeatureAuditGroupArchitecture" xml:space="preserve">
+    <value>架构</value>
+  </data>
+  <data name="FeatureAuditGroupArchitectureExamples" xml:space="preserve">
+    <value>所有平台共用一套代码库，一个组件库</value>
+  </data>
+  <data name="FeatureAuditPrivacyOwnAi" xml:space="preserve">
+    <value>由你自己的 AI 读取</value>
+  </data>
+  <data name="FeatureAuditPrivacyOwnAiText" xml:space="preserve">
+    <value>读取你代码的是你已经在用的代理，遵循你的 AI 提供商的条款，和其他任务一样。这个技能不会引入任何其他人。</value>
+  </data>
+  <data name="FeatureAuditPrivacyNothing" xml:space="preserve">
+    <value>不会有任何内容发送给我们</value>
+  </data>
+  <data name="FeatureAuditPrivacyNothingText" xml:space="preserve">
+    <value>我们这边没有遥测，也没有日志：审查的任何内容都不会发送给我们。只有它在最后提供的适配性检查，在你同意后才会询问我们，而且绝不会发送你的代码。</value>
+  </data>
+  <data name="FeatureAuditPrivacyReads" xml:space="preserve">
+    <value>它只读取</value>
+  </data>
+  <data name="FeatureAuditPrivacyReadsText" xml:space="preserve">
+    <value>它不安装、不构建、不运行、也不部署任何东西，不会更改你的任何文件。</value>
+  </data>
+  <data name="FeatureAuditPrivacyFile" xml:space="preserve">
+    <value>你电脑上的一个文件</value>
+  </data>
+  <data name="FeatureAuditPrivacyFileText" xml:space="preserve">
+    <value>报告是一个 HTML 文件，由你的代理保存在你的电脑上，并在浏览器中打开。</value>
+  </data>
+  <data name="FeatureAuditQuestionFree" xml:space="preserve">
+    <value>它免费吗？</value>
+  </data>
+  <data name="FeatureAuditAnswerFree" xml:space="preserve">
+    <value>是的。运行它会使用你自己的 AI 代理，因此和你交给它的其他任务一样，计入你的 AI 套餐或 API 用量。</value>
+  </data>
+  <data name="FeatureAuditQuestionStacks" xml:space="preserve">
+    <value>它支持哪些语言和技术栈？</value>
+  </data>
+  <data name="FeatureAuditAnswerStacks" xml:space="preserve">
+    <value>任何语言和技术栈都可以。它会读取现有的内容，无论是你手写的、用 AI 代理构建的，还是在 Lovable、Bolt、Replit、Base44 或 v0 等托管式构建平台上制作的。托管式构建平台会把你的代码保存在其平台上：请先将代码导出到 GitHub 或下载下来，这个技能会告诉你怎么做。</value>
+  </data>
+  <data name="FeatureAuditQuestionAll" xml:space="preserve">
+    <value>我的应用上线前需要具备全部功能吗？</value>
+  </data>
+  <data name="FeatureAuditAnswerAll" xml:space="preserve">
+    <value>不需要。第一个版本只需要首批用户离不开的功能。权重会显示什么最重要，因此无论你的应用处于哪个阶段，都可以随着它的成长逐步补上其余功能。</value>
+  </data>
+  <data name="FeatureAuditQuestionChanges" xml:space="preserve">
+    <value>它会更改我的代码吗？</value>
+  </data>
+  <data name="FeatureAuditAnswerChanges" xml:space="preserve">
+    <value>不会。它只读取你的文件。它唯一写入的文件是报告，并且会让 git 忽略这个文件。</value>
+  </data>
+  <data name="FeatureAuditQuestionYourself" xml:space="preserve">
+    <value>为什么有些功能要我自己检查？</value>
+  </data>
+  <data name="FeatureAuditAnswerYourself" xml:space="preserve">
+    <value>有些内容不在代码里：托管服务商那边是否在运行备份、渗透测试、状态页、电子邮件的 DNS 记录。你自己的 AI 代理也能规划和检查这些，但它需要的不仅仅是源代码，所以这些不在本技能的范围内。报告会单独列出它们，说明每项在哪里决定，并且不计入得分。</value>
+  </data>
+  <data name="FeatureAuditQuestionScore" xml:space="preserve">
+    <value>得分是怎么算的？</value>
+  </data>
+  <data name="FeatureAuditAnswerScore" xml:space="preserve">
+    <value>每项功能都有权重，从 1（锦上添花）到 5（缺少它会伤害用户或业务）。每组的得分按权重统计你的项目已具备的功能，就像 Lighthouse 给页面打分一样。</value>
+  </data>
+  <data name="FeatureAuditQuestionWho" xml:space="preserve">
+    <value>它是谁做的？</value>
+  </data>
+  <data name="FeatureAuditAnswerWho" xml:space="preserve">
+    <value>bit Fabric 背后的团队。它位于 bit Fabric 在 GitHub 上的公开仓库中，运行前你可以阅读它的每一行。</value>
+  </data>
+  <data name="FeatureAuditQuestionEnd" xml:space="preserve">
+    <value>它在最后提供什么？</value>
+  </data>
+  <data name="FeatureAuditAnswerEnd" xml:space="preserve">
+    <value>以持怀疑态度的审查者身份，检查 bit Fabric 是否适合你的项目，而它的结论可能是否定的。只有在你同意后，你的 AI 才会向 bit Fabric 的公开 MCP 服务器提问，附上对你的业务和应用的简短描述，绝不包含你的代码或任何能识别你身份的内容，并在做出判断前阅读 bit Fabric 在 GitHub 上的许可证和代码。bit Fabric 会以匿名方式保留被问到的顾虑，而不会保留其回答的任何内容。</value>
+  </data>
 </root>

@@ -12546,4 +12546,547 @@ In minder dan 250 woorden: wat klopt en wat niet voor elk van de drie, en jouw k
   <data name="MonitoringSettingSentry" xml:space="preserve">
     <value>Sentry</value>
   </data>
+  <data name="NewProjectReleasePage" xml:space="preserve">
+    <value>Bekijk ze allemaal op één pagina</value>
+  </data>
+  <data name="ReleasesEyebrow" xml:space="preserve">
+    <value>Releasenotes</value>
+  </data>
+  <data name="ReleasesPageTitle" xml:space="preserve">
+    <value>Wat is er nieuw in bit Fabric</value>
+  </data>
+  <data name="ReleasesPageDescription" xml:space="preserve">
+    <value>Elke versie van bit Fabric, de nieuwste eerst, elk met wat die jou brengt, in gewone woorden.</value>
+  </data>
+  <data name="ReleasesVersionTitle" xml:space="preserve">
+    <value>Wat is er nieuw in bit Fabric {0}</value>
+  </data>
+  <data name="ReleasesVersionDescription" xml:space="preserve">
+    <value>Wat er nieuw is voor jou in bit Fabric {0}, uitgebracht op {1}, in gewone woorden.</value>
+  </data>
+  <data name="ReleasesReleasedOn" xml:space="preserve">
+    <value>Uitgebracht op {0}</value>
+  </data>
+  <data name="ReleasesPrerelease" xml:space="preserve">
+    <value>Pre-release</value>
+  </data>
+  <data name="ReleasesEveryVersion" xml:space="preserve">
+    <value>Alle versies</value>
+  </data>
+  <data name="MonitoringSampleTitle" xml:space="preserve">
+    <value>Dit is een voorbeeld van wat je krijgt</value>
+  </data>
+  <data name="MonitoringSampleText" xml:space="preserve">
+    <value>Meld je aan om je eigen app op dezelfde manier te monitoren, met de scanners voor beveiliging, prestaties en SEO, en nog veel meer.</value>
+  </data>
+  <data name="MonitoringSampleUntilThen" xml:space="preserve">
+    <value>Tot die tijd een voorbeeld van wat je te zien krijgt</value>
+  </data>
+  <data name="MonitoringJoinsItsProject" xml:space="preserve">
+    <value>Als het al een van de projecten van je team is, komt het bij dat project zodra je goedkeurt.</value>
+  </data>
+  <data name="MonitoringNamedAfterItsAddress" xml:space="preserve">
+    <value>{0} had al een omgeving met de naam die deze meebracht, dus deze is naar zijn adres genoemd. Je kunt de naam wijzigen in de Instellingen ervan.</value>
+  </data>
+  <data name="MonitoringInAnotherProject" xml:space="preserve">
+    <value>De bit.json van deze app noemt een ander project dan het project waaraan je hem hebt toegevoegd, dus hij staat in {0}.</value>
+  </data>
+  <data name="CliRefShare" xml:space="preserve">
+    <value>Geeft een adres op deze computer een link die opent op je telefoon of op de computer van een teamgenoot, open voor iedereen of alleen voor de e-mailadressen die je kiest, totdat je hem stopt.</value>
+  </data>
+  <data name="CliRefWorktree" xml:space="preserve">
+    <value>Geeft elke taak een eigen map en branch, vanaf een bijgewerkte main, toont ze met hun wijzigingen en pull requests, en verwijdert er een definitief, zelfs terwijl er nog een app vanuit draait.</value>
+  </data>
+  <data name="CliRefCheck" xml:space="preserve">
+    <value>Controleert een wijziging vóór de pull request: de opmaak, of de api nog werkt met de appversies die je gebruikers draaien, en de tests die de wijziging dekken.</value>
+  </data>
+  <data name="CliRefDb" xml:space="preserve">
+    <value>Zet de ontwikkeldatabase terug, zodat de volgende start van de app hem opnieuw aanmaakt en vult, of opent hem in DbGate.</value>
+  </data>
+  <data name="CliRefOutdated" xml:space="preserve">
+    <value>Toont de versies die je project vastzet en waarvan een nieuwere uit is, pakketten, GitHub Actions en de SDK voor C# .NET, elk met het bestand en de regel, en de versies die bewust worden tegengehouden, met de reden.</value>
+  </data>
+  <data name="LicenseProjectNameInvalid" xml:space="preserve">
+    <value>De projectnaam in deze link is geen naam die bit aan een project geeft: alleen letters, cijfers, underscores en punten. Voer bit license uit in de map van het project voor een nieuwe link.</value>
+  </data>
+  <data name="GrowthOverviewTab" xml:space="preserve">
+    <value>Overzicht</value>
+  </data>
+  <data name="GrowthProjectsLoading" xml:space="preserve">
+    <value>Projecten laden…</value>
+  </data>
+  <data name="GrowthProjectsLoaded" xml:space="preserve">
+    <value>{0} projecten meer, {1} tot nu toe.</value>
+  </data>
+  <data name="GrowthProjectsNone" xml:space="preserve">
+    <value>Er is in deze periode geen project gemaakt.</value>
+  </data>
+  <data name="GrowthProjectsEnd" xml:space="preserve">
+    <value>Dat zijn alle projecten van deze periode.</value>
+  </data>
+  <data name="GrowthProjectsError" xml:space="preserve">
+    <value>De projecten konden niet worden geladen.</value>
+  </data>
+  <data name="GrowthProjectMadeOn" xml:space="preserve">
+    <value>Gemaakt {0}, {1}</value>
+  </data>
+  <data name="GrowthProjectTrialEnds" xml:space="preserve">
+    <value>Proefperiode eindigt</value>
+  </data>
+  <data name="GrowthProjectTrialEnded" xml:space="preserve">
+    <value>Proefperiode afgelopen</value>
+  </data>
+  <data name="GrowthProjectLicensedOn" xml:space="preserve">
+    <value>Licentie sinds</value>
+  </data>
+  <data name="GrowthProjectTeam" xml:space="preserve">
+    <value>Team</value>
+  </data>
+  <data name="GrowthProjectCountry" xml:space="preserve">
+    <value>Land</value>
+  </data>
+  <data name="GrowthProjectOptions" xml:space="preserve">
+    <value>Opties waarmee het is gemaakt</value>
+  </data>
+  <data name="GrowthProjectNoOptions" xml:space="preserve">
+    <value>De opties zijn niet gedeeld.</value>
+  </data>
+  <data name="ReconnectConnectionLost" xml:space="preserve">
+    <value>Verbinding verbroken</value>
+  </data>
+  <data name="ReconnectReconnecting" xml:space="preserve">
+    <value>Opnieuw verbinden...</value>
+  </data>
+  <data name="ReconnectReconnectingAttempt" xml:space="preserve">
+    <value>Opnieuw verbinden, poging {0}...</value>
+  </data>
+  <data name="ReconnectFailed" xml:space="preserve">
+    <value>Kan de server niet bereiken</value>
+  </data>
+  <data name="ReconnectRejected" xml:space="preserve">
+    <value>De server heeft de sessie van deze pagina beëindigd</value>
+  </data>
+  <data name="ReconnectPaused" xml:space="preserve">
+    <value>De verbinding is gepauzeerd</value>
+  </data>
+  <data name="ReconnectResumeFailed" xml:space="preserve">
+    <value>De verbinding kon niet worden hervat</value>
+  </data>
+  <data name="ReconnectReload" xml:space="preserve">
+    <value>Opnieuw laden</value>
+  </data>
+  <data name="ReconnectResume" xml:space="preserve">
+    <value>Hervatten</value>
+  </data>
+  <data name="AppMenuProduct" xml:space="preserve">
+    <value>Product</value>
+  </data>
+  <data name="AppMenuProductGives" xml:space="preserve">
+    <value>Wat je app meekrijgt, en hoe hij online blijft</value>
+  </data>
+  <data name="AppMenuPricingGives" xml:space="preserve">
+    <value>Je eerste project is gratis</value>
+  </data>
+  <data name="AppMenuWorkbenchGives" xml:space="preserve">
+    <value>Zie wat je AI maakt voordat het live gaat</value>
+  </data>
+  <data name="AppMenuWorkbenchNote" xml:space="preserve">
+    <value>Je krijgt deze in je eigen project, en hun werk wordt in je eigen repository bewaard, welke AI je ook gebruikt. Deze drie zijn demo's.</value>
+  </data>
+  <data name="AppMenuWorkbenchPages" xml:space="preserve">
+    <value>Pagina's</value>
+  </data>
+  <data name="AppMenuWorkbenchProgress" xml:space="preserve">
+    <value>Voortgang</value>
+  </data>
+  <data name="AppMenuWorkbenchPagesLine" xml:space="preserve">
+    <value>Je AI ontwerpt met echte componenten voordat hij de rest bouwt</value>
+  </data>
+  <data name="AppMenuWorkbenchProgressLine" xml:space="preserve">
+    <value>Geen zwart-witte chat: zie elke stap en geef feedback</value>
+  </data>
+  <data name="AppMenuWorkbenchBoards" xml:space="preserve">
+    <value>Borden (Artifacts)</value>
+  </data>
+  <data name="AppMenuWorkbenchBoardsLine" xml:space="preserve">
+    <value>Interactieve productdocumentatie voor je beslissingen</value>
+  </data>
+  <data name="AppMenuCompany" xml:space="preserve">
+    <value>Bedrijf</value>
+  </data>
+  <data name="AppMenuCompanyGives" xml:space="preserve">
+    <value>Wie we zijn, en wat we je beloven</value>
+  </data>
+  <data name="AppMenuManagementGives" xml:space="preserve">
+    <value>De mensen, hun toegang en de instellingen van de app</value>
+  </data>
+  <data name="AppMenuMainMenu" xml:space="preserve">
+    <value>Hoofdmenu</value>
+  </data>
+  <data name="AppMenuTitle" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+  <data name="AppMenuTermsLine" xml:space="preserve">
+    <value>Je gegevens, je rechten en de licentie</value>
+  </data>
+  <data name="FeatureAuditWindowsPowerShell" xml:space="preserve">
+    <value>Windows (PowerShell)</value>
+  </data>
+  <data name="FeatureAuditPageTitle" xml:space="preserve">
+    <value>Feature Audit: toets je app aan de nieuwe standaard, met je eigen AI</value>
+  </data>
+  <data name="FeatureAuditPageDescription" xml:space="preserve">
+    <value>Een gratis skill voor je eigen AI-agent. Hij toetst je project aan bijna 500 functies die van apps van nu worden verwacht en laat zien wat ontbreekt, op je eigen computer.</value>
+  </data>
+  <data name="FeatureAuditShareCardAlt" xml:space="preserve">
+    <value>Feature Audit. Apps hebben een nieuwe standaard. Leg de lat hoger voor de jouwe. Een gratis skill voor je AI-agent: bijna 500 functies, elke taal of stack.</value>
+  </data>
+  <data name="FeatureAuditEyebrow" xml:space="preserve">
+    <value>Feature Audit, een gratis skill voor je AI-agent</value>
+  </data>
+  <data name="FeatureAuditTitleLine1" xml:space="preserve">
+    <value>Apps hebben een nieuwe standaard.</value>
+  </data>
+  <data name="FeatureAuditTitleLine2" xml:space="preserve">
+    <value>Leg de lat hoger voor de jouwe.</value>
+  </data>
+  <data name="FeatureAuditLead" xml:space="preserve">
+    <value>Met AI kan iedereen een app bouwen. Een app die goed genoeg is, houdt zijn gebruikers niet meer vast: ze bouwen er zelf een, of stappen over naar een concurrent die bouwt volgens de standaard van 2027.</value>
+  </data>
+  <data name="FeatureAuditSeeOnGitHub" xml:space="preserve">
+    <value>Bekijk het op GitHub</value>
+  </data>
+  <data name="FeatureAuditFactFree" xml:space="preserve">
+    <value>Gratis</value>
+  </data>
+  <data name="FeatureAuditFactAnyStack" xml:space="preserve">
+    <value>Elke taal of stack</value>
+  </data>
+  <data name="FeatureAuditFactNoTelemetry" xml:space="preserve">
+    <value>Geen telemetrie of logs bij ons</value>
+  </data>
+  <data name="FeatureAuditQrLarge" xml:space="preserve">
+    <value>De QR-code, groot</value>
+  </data>
+  <data name="FeatureAuditQrAlt" xml:space="preserve">
+    <value>QR-code die {0} opent</value>
+  </data>
+  <data name="FeatureAuditQrScan" xml:space="preserve">
+    <value>Scan om het op je telefoon te openen</value>
+  </data>
+  <data name="FeatureAuditWhyTitle" xml:space="preserve">
+    <value>De lat ligt hoger</value>
+  </data>
+  <data name="FeatureAuditWhyLead" xml:space="preserve">
+    <value>AI heeft bouwen snel en goedkoop gemaakt, en mensen verwachten nu meer van elke app, niet minder.</value>
+  </data>
+  <data name="FeatureAuditChecksTitle" xml:space="preserve">
+    <value>Bijna 500 functies, in 21 groepen</value>
+  </data>
+  <data name="FeatureAuditChecksLead" xml:space="preserve">
+    <value>Elke functie heeft een gewicht van 1, leuk om te hebben, tot 5, waarbij gebruikers of het bedrijf schade lijden als die ontbreekt, dus wat het meest telt komt eerst. Je eigen zakelijke functies staan niet op de lijst: alleen wat elke serieuze app nodig heeft.</value>
+  </data>
+  <data name="FeatureAuditHowTitle" xml:space="preserve">
+    <value>In drie stappen naar je rapport</value>
+  </data>
+  <data name="FeatureAuditStepInstallText" xml:space="preserve">
+    <value>Drie bestanden komen waar je agent zijn skills leest. Eén zin aan je agent regelt het voor je.</value>
+  </data>
+  <data name="FeatureAuditStepRun" xml:space="preserve">
+    <value>Voer het uit</value>
+  </data>
+  <data name="FeatureAuditStepRunText" xml:space="preserve">
+    <value>Zeg tegen je agent dat hij feature-audit moet uitvoeren. Hij leest je code, configuratie en documentatie, en controleert elke functie met het bewijs dat hij vond.</value>
+  </data>
+  <data name="FeatureAuditStepRead" xml:space="preserve">
+    <value>Lees je rapport</value>
+  </data>
+  <data name="FeatureAuditStepReadText" xml:space="preserve">
+    <value>Een pagina op je eigen computer: een score per groep, de gaten die je eerst dicht, en wat de code niet kan laten zien, zoals een penetratietest of de DNS-records van je e-mail.</value>
+  </data>
+  <data name="FeatureAuditReportExample" xml:space="preserve">
+    <value>Een voorbeeld van het rapport</value>
+  </data>
+  <data name="FeatureAuditReportHas" xml:space="preserve">
+    <value>{0} aanwezig</value>
+  </data>
+  <data name="FeatureAuditReportMissing" xml:space="preserve">
+    <value>{0} ontbreken</value>
+  </data>
+  <data name="FeatureAuditReportCheck" xml:space="preserve">
+    <value>{0} zelf te controleren</value>
+  </data>
+  <data name="FeatureAuditReportFirst" xml:space="preserve">
+    <value>Dicht deze eerst</value>
+  </data>
+  <data name="FeatureAuditReportOwnData" xml:space="preserve">
+    <value>Gebruikers kunnen alleen bij hun eigen gegevens</value>
+  </data>
+  <data name="FeatureAuditWeightOf" xml:space="preserve">
+    <value>Gewicht {0} van 5</value>
+  </data>
+  <data name="FeatureAuditWeight" xml:space="preserve">
+    <value>Gewicht {0}</value>
+  </data>
+  <data name="FeatureAuditReportPasswordReset" xml:space="preserve">
+    <value>Wachtwoord resetten</value>
+  </data>
+  <data name="FeatureAuditReportNote" xml:space="preserve">
+    <value>Een voorbeeld. Het jouwe komt uit je eigen code.</value>
+  </data>
+  <data name="FeatureAuditPrivateTitle" xml:space="preserve">
+    <value>Alleen je eigen AI leest je code</value>
+  </data>
+  <data name="FeatureAuditPrivateLead" xml:space="preserve">
+    <value>De skill is platte tekst die je agent volgt. Je kunt hem helemaal lezen voordat je hem uitvoert.</value>
+  </data>
+  <data name="FeatureAuditInstallTitle" xml:space="preserve">
+    <value>Installeer het in een minuut</value>
+  </data>
+  <data name="FeatureAuditInstallLead" xml:space="preserve">
+    <value>Drie bestanden in je project, waar je agent zijn skills leest.</value>
+  </data>
+  <data name="FeatureAuditAskAgent" xml:space="preserve">
+    <value>Vraag het je agent</value>
+  </data>
+  <data name="FeatureAuditAskAgentText" xml:space="preserve">
+    <value>Plak dit in de chat van je agent, in je project. Hij haalt de bestanden op en zet ze waar hij skills leest.</value>
+  </data>
+  <data name="FeatureAuditCopyYourself" xml:space="preserve">
+    <value>Of kopieer ze zelf</value>
+  </data>
+  <data name="FeatureAuditCopyYourselfText" xml:space="preserve">
+    <value>Voer één regel uit in de map van je project.</value>
+  </data>
+  <data name="FeatureAuditOtherAgents" xml:space="preserve">
+    <value>Andere agents</value>
+  </data>
+  <data name="FeatureAuditFolders" xml:space="preserve">
+    <value>Claude Code leest skills uit {0}. Codex, GitHub Copilot, Cursor, Gemini CLI, Antigravity, Junie en Devin lezen ze uit {1}.</value>
+  </data>
+  <data name="FeatureAuditThenRun" xml:space="preserve">
+    <value>Voer het dan uit</value>
+  </data>
+  <data name="FeatureAuditThenRunTell" xml:space="preserve">
+    <value>Open je project in je agent en zeg:</value>
+  </data>
+  <data name="FeatureAuditThenRunText" xml:space="preserve">
+    <value>Hij leest je code, controleert elke functie en opent het rapport in je browser. Een nieuwe sessie houdt de review los van ander werk.</value>
+  </data>
+  <data name="FeatureAuditFinalTitle" xml:space="preserve">
+    <value>Toets je app aan de nieuwe standaard</value>
+  </data>
+  <data name="FeatureAuditFinalText" xml:space="preserve">
+    <value>Drie bestanden, één zin aan je agent, en een rapport op je eigen computer.</value>
+  </data>
+  <data name="FeatureAuditShowQr" xml:space="preserve">
+    <value>Toon de QR-code van deze pagina</value>
+  </data>
+  <data name="FeatureAuditIntro" xml:space="preserve">
+    <value>{0} is een gratis skill die je eigen AI-agent op je project uitvoert. Hij toetst de code aan bijna 500 functies die van apps van nu worden verwacht, van inloggen in twee stappen en update afdwingen tot pushmeldingen en AVG-rechten, en laat je op één pagina zien wat ontbreekt en wat je eerst toevoegt.</value>
+  </data>
+  <data name="FeatureAuditWhyFast" xml:space="preserve">
+    <value>Bouwen werd snel</value>
+  </data>
+  <data name="FeatureAuditWhyFastText" xml:space="preserve">
+    <value>Een AI-agent maakt van een idee in enkele dagen een werkende app, voor je klanten en je concurrenten net zo goed als voor jou.</value>
+  </data>
+  <data name="FeatureAuditWhyExpectations" xml:space="preserve">
+    <value>De verwachtingen stegen</value>
+  </data>
+  <data name="FeatureAuditWhyExpectationsText" xml:space="preserve">
+    <value>Inloggen in twee stappen, een app op elk platform, meldingen, offline gebruik, een kopie van hun gegevens op verzoek, een statuspagina als er iets misgaat: wat alleen de beste producten hadden, verwachten gebruikers nu.</value>
+  </data>
+  <data name="FeatureAuditWhyReach" xml:space="preserve">
+    <value>Controleren kwam binnen bereik</value>
+  </data>
+  <data name="FeatureAuditWhyReachText" xml:space="preserve">
+    <value>Dezelfde AI kan dat allemaal in één keer op je eigen code nalopen, zonder dat je iemand inhuurt, en je vertellen wat ontbreekt voordat je gebruikers dat doen.</value>
+  </data>
+  <data name="FeatureAuditGroupPlatforms" xml:space="preserve">
+    <value>Platformen &amp; apparaten</value>
+  </data>
+  <data name="FeatureAuditGroupPlatformsExamples" xml:space="preserve">
+    <value>Web-, Android-, iOS-, Windows- en macOS-apps, deeplinks, installeerbare webapp</value>
+  </data>
+  <data name="FeatureAuditGroupIdentityExamples" xml:space="preserve">
+    <value>Wachtwoord resetten, inloggen in twee stappen, passkeys, inloggen met sociale accounts, mijn account verwijderen</value>
+  </data>
+  <data name="FeatureAuditGroupAccess" xml:space="preserve">
+    <value>Toegang &amp; tenants</value>
+  </data>
+  <data name="FeatureAuditGroupAccessExamples" xml:space="preserve">
+    <value>Rollen, elke actie gecontroleerd op de server, multi-tenancy</value>
+  </data>
+  <data name="FeatureAuditGroupData" xml:space="preserve">
+    <value>Gegevens &amp; opslag</value>
+  </data>
+  <data name="FeatureAuditGroupDataExamples" xml:space="preserve">
+    <value>Migraties, validatie op de server, bewerkingsconflicten, bestandsopslag</value>
+  </data>
+  <data name="FeatureAuditGroupBackend" xml:space="preserve">
+    <value>Backend &amp; API's</value>
+  </data>
+  <data name="FeatureAuditGroupBackendExamples" xml:space="preserve">
+    <value>Achtergrondtaken en geplande taken, realtime updates, nieuwe pogingen</value>
+  </data>
+  <data name="FeatureAuditGroupAi" xml:space="preserve">
+    <value>AI-functies</value>
+  </data>
+  <data name="FeatureAuditGroupAiExamples" xml:space="preserve">
+    <value>Een assistent die acties uitvoert binnen de rechten van de gebruiker, streaming, spraak</value>
+  </data>
+  <data name="FeatureAuditGroupExperience" xml:space="preserve">
+    <value>Ervaring &amp; talen</value>
+  </data>
+  <data name="FeatureAuditGroupExperienceExamples" xml:space="preserve">
+    <value>Responsieve schermen, talen, toegankelijkheid, donkere modus</value>
+  </data>
+  <data name="FeatureAuditGroupMessagingExamples" xml:space="preserve">
+    <value>Transactionele e-mails, pushmeldingen, sms-berichten</value>
+  </data>
+  <data name="FeatureAuditGroupPaymentsExamples" xml:space="preserve">
+    <value>Abonnementen, facturen, btw, verwerkte betalingsgebeurtenissen</value>
+  </data>
+  <data name="FeatureAuditGroupAdmin" xml:space="preserve">
+    <value>Beheer &amp; support</value>
+  </data>
+  <data name="FeatureAuditGroupAdminExamples" xml:space="preserve">
+    <value>Beheerpaneel, gebruikersbeheer, auditlog</value>
+  </data>
+  <data name="FeatureAuditGroupSecurityExamples" xml:space="preserve">
+    <value>Veilige uitvoer, query's die bestand zijn tegen injectie, geheimen buiten de code</value>
+  </data>
+  <data name="FeatureAuditGroupPrivacy" xml:space="preserve">
+    <value>Privacy &amp; compliance</value>
+  </data>
+  <data name="FeatureAuditGroupPrivacyExamples" xml:space="preserve">
+    <value>Privacybeleid, cookietoestemming, mijn gegevens inzien, downloaden en wissen</value>
+  </data>
+  <data name="FeatureAuditGroupObservability" xml:space="preserve">
+    <value>Observeerbaarheid</value>
+  </data>
+  <data name="FeatureAuditGroupObservabilityExamples" xml:space="preserve">
+    <value>Logs op één plek, fouttracking, statuscontroles, uptime</value>
+  </data>
+  <data name="FeatureAuditGroupReleases" xml:space="preserve">
+    <value>Releases &amp; updates</value>
+  </data>
+  <data name="FeatureAuditGroupReleasesExamples" xml:space="preserve">
+    <value>Update afdwingen, updatemelding, feature flags</value>
+  </data>
+  <data name="FeatureAuditGroupPerformance" xml:space="preserve">
+    <value>Prestaties &amp; schaal</value>
+  </data>
+  <data name="FeatureAuditGroupPerformanceExamples" xml:space="preserve">
+    <value>Snel eerste scherm, CDN, compressie, lazy loading</value>
+  </data>
+  <data name="FeatureAuditGroupSeo" xml:space="preserve">
+    <value>SEO &amp; groei</value>
+  </data>
+  <data name="FeatureAuditGroupSeoExamples" xml:space="preserve">
+    <value>Pagina's die zoekmachines lezen, linkvoorbeelden, sitemap, analytics</value>
+  </data>
+  <data name="FeatureAuditGroupTesting" xml:space="preserve">
+    <value>Testen &amp; kwaliteit</value>
+  </data>
+  <data name="FeatureAuditGroupTestingExamples" xml:space="preserve">
+    <value>Unit-, integratie- en UI-tests, controles vóór het samenvoegen</value>
+  </data>
+  <data name="FeatureAuditGroupDevOps" xml:space="preserve">
+    <value>DevOps &amp; oplevering</value>
+  </data>
+  <data name="FeatureAuditGroupDevOpsExamples" xml:space="preserve">
+    <value>CI/CD, een testomgeving, je domein, containers</value>
+  </data>
+  <data name="FeatureAuditGroupAiReady" xml:space="preserve">
+    <value>AI-klare ontwikkeling</value>
+  </data>
+  <data name="FeatureAuditGroupAiReadyExamples" xml:space="preserve">
+    <value>Instructies en skills voor AI-agents, niet gebonden aan één AI-bedrijf</value>
+  </data>
+  <data name="FeatureAuditGroupIntegrations" xml:space="preserve">
+    <value>Integraties &amp; samenwerking</value>
+  </data>
+  <data name="FeatureAuditGroupIntegrationsExamples" xml:space="preserve">
+    <value>Slack en Teams, Zapier en n8n, agendasynchronisatie</value>
+  </data>
+  <data name="FeatureAuditGroupArchitecture" xml:space="preserve">
+    <value>Architectuur</value>
+  </data>
+  <data name="FeatureAuditGroupArchitectureExamples" xml:space="preserve">
+    <value>Eén codebase voor elk platform, één componentenbibliotheek</value>
+  </data>
+  <data name="FeatureAuditPrivacyOwnAi" xml:space="preserve">
+    <value>Je eigen AI leest het</value>
+  </data>
+  <data name="FeatureAuditPrivacyOwnAiText" xml:space="preserve">
+    <value>De agent die je al gebruikt leest je code, onder de voorwaarden van je AI-provider, zoals bij elke andere taak. De skill haalt er niemand anders bij.</value>
+  </data>
+  <data name="FeatureAuditPrivacyNothing" xml:space="preserve">
+    <value>Er komt niets bij ons</value>
+  </data>
+  <data name="FeatureAuditPrivacyNothingText" xml:space="preserve">
+    <value>Geen telemetrie en geen logs bij ons: niets over de review wordt naar ons gestuurd. Alleen de check die hij aan het eind aanbiedt, of bit Fabric bij je past, vraagt ons iets als je ja zegt, en die stuurt nooit je code.</value>
+  </data>
+  <data name="FeatureAuditPrivacyReads" xml:space="preserve">
+    <value>Hij leest alleen</value>
+  </data>
+  <data name="FeatureAuditPrivacyReadsText" xml:space="preserve">
+    <value>Hij installeert, bouwt, draait of implementeert niets, en wijzigt geen van je bestanden.</value>
+  </data>
+  <data name="FeatureAuditPrivacyFile" xml:space="preserve">
+    <value>Een bestand op je computer</value>
+  </data>
+  <data name="FeatureAuditPrivacyFileText" xml:space="preserve">
+    <value>Het rapport is één HTML-bestand dat je agent op je computer opslaat en in je browser opent.</value>
+  </data>
+  <data name="FeatureAuditQuestionFree" xml:space="preserve">
+    <value>Is het gratis?</value>
+  </data>
+  <data name="FeatureAuditAnswerFree" xml:space="preserve">
+    <value>Ja. Het draait op je eigen AI-agent, dus het telt mee in je AI-abonnement of API-gebruik, zoals elke andere taak die je hem geeft.</value>
+  </data>
+  <data name="FeatureAuditQuestionStacks" xml:space="preserve">
+    <value>Met welke talen en stacks werkt het?</value>
+  </data>
+  <data name="FeatureAuditAnswerStacks" xml:space="preserve">
+    <value>Met allemaal. Hij leest wat er is, of je het nu met de hand hebt geschreven, met een AI-agent hebt gebouwd of op een gehoste builder hebt gemaakt, zoals Lovable, Bolt, Replit, Base44 of v0. Een gehoste builder houdt je code op zijn platform: exporteer hem eerst naar GitHub of download hem, en de skill vertelt je hoe.</value>
+  </data>
+  <data name="FeatureAuditQuestionAll" xml:space="preserve">
+    <value>Heeft mijn app dat allemaal nodig voordat hij live gaat?</value>
+  </data>
+  <data name="FeatureAuditAnswerAll" xml:space="preserve">
+    <value>Nee. Een eerste versie heeft nodig waar de eerste gebruikers niet zonder kunnen. De gewichten laten zien wat het meest telt, zodat je de rest toevoegt terwijl je app groeit, in welke fase hij ook is.</value>
+  </data>
+  <data name="FeatureAuditQuestionChanges" xml:space="preserve">
+    <value>Wijzigt het mijn code?</value>
+  </data>
+  <data name="FeatureAuditAnswerChanges" xml:space="preserve">
+    <value>Nee. Hij leest alleen je bestanden. Het enige bestand dat hij schrijft is zijn rapport, en dat houdt hij buiten wat git oppikt.</value>
+  </data>
+  <data name="FeatureAuditQuestionYourself" xml:space="preserve">
+    <value>Waarom staat bij sommige functies dat je ze zelf moet controleren?</value>
+  </data>
+  <data name="FeatureAuditAnswerYourself" xml:space="preserve">
+    <value>Sommige dingen staan niet in code: of er back-ups draaien bij je hostingprovider, een penetratietest, een statuspagina, de DNS-records van je e-mail. Je eigen AI-agent kan ook die plannen en controleren, maar daarvoor heeft hij meer nodig dan je broncode, dus ze vallen buiten deze skill. Het rapport noemt ze apart, zegt waar elk ervan wordt bepaald en laat ze buiten de score.</value>
+  </data>
+  <data name="FeatureAuditQuestionScore" xml:space="preserve">
+    <value>Hoe wordt de score berekend?</value>
+  </data>
+  <data name="FeatureAuditAnswerScore" xml:space="preserve">
+    <value>Elke functie heeft een gewicht, van 1 voor leuk om te hebben tot 5 als gebruikers of het bedrijf schade lijden wanneer die ontbreekt. De score van elke groep telt wat je project heeft naar dat gewicht, zoals Lighthouse een pagina scoort.</value>
+  </data>
+  <data name="FeatureAuditQuestionWho" xml:space="preserve">
+    <value>Wie maakt het?</value>
+  </data>
+  <data name="FeatureAuditAnswerWho" xml:space="preserve">
+    <value>Het team achter bit Fabric. Het staat in de openbare repository van bit Fabric op GitHub, waar je elke regel ervan kunt lezen voordat je het uitvoert.</value>
+  </data>
+  <data name="FeatureAuditQuestionEnd" xml:space="preserve">
+    <value>Wat biedt het aan het eind aan?</value>
+  </data>
+  <data name="FeatureAuditAnswerEnd" xml:space="preserve">
+    <value>Om als kritische reviewer na te gaan of bit Fabric bij je project past, en het oordeel kan nee zijn. Alleen als je ja zegt, vraagt je AI het aan de openbare MCP-server van bit Fabric, met een korte beschrijving van je bedrijf en je app, nooit je code of iets wat naar jou verwijst, en leest hij de licentie en code van bit Fabric op GitHub voordat hij oordeelt. bit Fabric bewaart de zorgen waarnaar gevraagd werd, geanonimiseerd, en niets van zijn antwoord.</value>
+  </data>
 </root>

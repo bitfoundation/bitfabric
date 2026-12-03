@@ -12546,4 +12546,547 @@
   <data name="MonitoringSettingSentry" xml:space="preserve">
     <value>Sentry</value>
   </data>
+  <data name="NewProjectReleasePage" xml:space="preserve">
+    <value>اطّلع عليها كلها في صفحة واحدة</value>
+  </data>
+  <data name="ReleasesEyebrow" xml:space="preserve">
+    <value>ملاحظات الإصدار</value>
+  </data>
+  <data name="ReleasesPageTitle" xml:space="preserve">
+    <value>الجديد في bit Fabric</value>
+  </data>
+  <data name="ReleasesPageDescription" xml:space="preserve">
+    <value>كل إصدارات bit Fabric، الأحدث أولًا، ومع كلٍّ منها ما يقدّمه لك بكلمات بسيطة.</value>
+  </data>
+  <data name="ReleasesVersionTitle" xml:space="preserve">
+    <value>الجديد في bit Fabric {0}</value>
+  </data>
+  <data name="ReleasesVersionDescription" xml:space="preserve">
+    <value>ما الجديد لك في bit Fabric {0}، الصادر في {1}، بكلمات بسيطة.</value>
+  </data>
+  <data name="ReleasesReleasedOn" xml:space="preserve">
+    <value>صدر في {0}</value>
+  </data>
+  <data name="ReleasesPrerelease" xml:space="preserve">
+    <value>إصدار أولي</value>
+  </data>
+  <data name="ReleasesEveryVersion" xml:space="preserve">
+    <value>كل الإصدارات</value>
+  </data>
+  <data name="MonitoringSampleTitle" xml:space="preserve">
+    <value>هذا نموذج لما ستحصل عليه</value>
+  </data>
+  <data name="MonitoringSampleText" xml:space="preserve">
+    <value>سجّل الدخول لمراقبة تطبيقك بالطريقة نفسها، مع أدوات فحص الأمان والأداء وSEO، وغير ذلك الكثير.</value>
+  </data>
+  <data name="MonitoringSampleUntilThen" xml:space="preserve">
+    <value>وحتى ذلك الحين، إليك نموذجًا لما ستراه</value>
+  </data>
+  <data name="MonitoringJoinsItsProject" xml:space="preserve">
+    <value>إذا كان بالفعل أحد مشاريع فريقك، فسينضم إلى ذلك المشروع بمجرد موافقتك.</value>
+  </data>
+  <data name="MonitoringNamedAfterItsAddress" xml:space="preserve">
+    <value>كان لدى {0} بالفعل بيئة بالاسم الذي جاءت به هذه البيئة، لذا سُمّيت باسم عنوانها. يمكنك إعادة تسميتها من إعداداتها.</value>
+  </data>
+  <data name="MonitoringInAnotherProject" xml:space="preserve">
+    <value>يذكر ملف bit.json لهذا التطبيق مشروعًا غير الذي أضفته إليه، لذا فهو في {0}.</value>
+  </data>
+  <data name="CliRefShare" xml:space="preserve">
+    <value>يمنح عنوانًا على هذا الكمبيوتر رابطًا يُفتح على هاتفك أو على كمبيوتر أحد زملائك، متاحًا للجميع أو لعناوين البريد الإلكتروني التي تختارها فقط، حتى توقفه.</value>
+  </data>
+  <data name="CliRefWorktree" xml:space="preserve">
+    <value>يمنح كل مهمة مجلدًا وفرعًا خاصين بها، انطلاقًا من main محدَّث، ويعرضها مع تغييراتها وطلبات السحب (pull requests) الخاصة بها، ويزيل أيًّا منها نهائيًا، حتى أثناء تشغيل تطبيق منه.</value>
+  </data>
+  <data name="CliRefCheck" xml:space="preserve">
+    <value>يفحص التغيير قبل طلب السحب (pull request) الخاص به: التنسيق، وما إذا كانت الـ api لا تزال تعمل مع إصدارات التطبيق التي يشغّلها مستخدموك، والاختبارات التي تغطي التغيير.</value>
+  </data>
+  <data name="CliRefDb" xml:space="preserve">
+    <value>يعيد تعيين قاعدة بيانات التطوير، فيُنشئها التطبيق ويملؤها بالبيانات الأولية من جديد عند تشغيله التالي، أو يفتحها في DbGate.</value>
+  </data>
+  <data name="CliRefOutdated" xml:space="preserve">
+    <value>يسرد الإصدارات المثبّتة في مشروعك التي صدر لها إصدار أحدث، من الحزم وGitHub Actions وSDK الخاص بـ C# .NET، مع ملف كلٍّ منها وسطره، والإصدارات المُبقاة عمدًا مع سبب إبقائها.</value>
+  </data>
+  <data name="LicenseProjectNameInvalid" xml:space="preserve">
+    <value>اسم المشروع في هذا الرابط ليس اسمًا يمنحه bit لمشروع: أحرف وأرقام وشرطات سفلية ونقاط فقط. شغّل bit license في مجلد المشروع للحصول على رابط جديد.</value>
+  </data>
+  <data name="GrowthOverviewTab" xml:space="preserve">
+    <value>نظرة عامة</value>
+  </data>
+  <data name="GrowthProjectsLoading" xml:space="preserve">
+    <value>جارٍ تحميل المشاريع…</value>
+  </data>
+  <data name="GrowthProjectsLoaded" xml:space="preserve">
+    <value>مشاريع إضافية: {0}، والإجمالي حتى الآن: {1}.</value>
+  </data>
+  <data name="GrowthProjectsNone" xml:space="preserve">
+    <value>لم يُنشأ أي مشروع في هذه الفترة.</value>
+  </data>
+  <data name="GrowthProjectsEnd" xml:space="preserve">
+    <value>هذه كل مشاريع هذه الفترة.</value>
+  </data>
+  <data name="GrowthProjectsError" xml:space="preserve">
+    <value>تعذّر تحميل المشاريع.</value>
+  </data>
+  <data name="GrowthProjectMadeOn" xml:space="preserve">
+    <value>أُنشئ {0}، {1}</value>
+  </data>
+  <data name="GrowthProjectTrialEnds" xml:space="preserve">
+    <value>تنتهي الفترة التجريبية</value>
+  </data>
+  <data name="GrowthProjectTrialEnded" xml:space="preserve">
+    <value>انتهت الفترة التجريبية</value>
+  </data>
+  <data name="GrowthProjectLicensedOn" xml:space="preserve">
+    <value>رُخّص في</value>
+  </data>
+  <data name="GrowthProjectTeam" xml:space="preserve">
+    <value>الفريق</value>
+  </data>
+  <data name="GrowthProjectCountry" xml:space="preserve">
+    <value>الدولة</value>
+  </data>
+  <data name="GrowthProjectOptions" xml:space="preserve">
+    <value>الخيارات التي أُنشئ بها</value>
+  </data>
+  <data name="GrowthProjectNoOptions" xml:space="preserve">
+    <value>لم تُشارَك خياراته.</value>
+  </data>
+  <data name="ReconnectConnectionLost" xml:space="preserve">
+    <value>انقطع الاتصال</value>
+  </data>
+  <data name="ReconnectReconnecting" xml:space="preserve">
+    <value>جارٍ إعادة الاتصال...</value>
+  </data>
+  <data name="ReconnectReconnectingAttempt" xml:space="preserve">
+    <value>جارٍ إعادة الاتصال، المحاولة {0}...</value>
+  </data>
+  <data name="ReconnectFailed" xml:space="preserve">
+    <value>تعذّر الوصول إلى الخادم</value>
+  </data>
+  <data name="ReconnectRejected" xml:space="preserve">
+    <value>أنهى الخادم جلسة هذه الصفحة</value>
+  </data>
+  <data name="ReconnectPaused" xml:space="preserve">
+    <value>الاتصال متوقف مؤقتًا</value>
+  </data>
+  <data name="ReconnectResumeFailed" xml:space="preserve">
+    <value>تعذّر استئناف الاتصال</value>
+  </data>
+  <data name="ReconnectReload" xml:space="preserve">
+    <value>إعادة التحميل</value>
+  </data>
+  <data name="ReconnectResume" xml:space="preserve">
+    <value>استئناف</value>
+  </data>
+  <data name="AppMenuProduct" xml:space="preserve">
+    <value>المنتج</value>
+  </data>
+  <data name="AppMenuProductGives" xml:space="preserve">
+    <value>ما يأتي به تطبيقك، وكيف يبقى يعمل</value>
+  </data>
+  <data name="AppMenuPricingGives" xml:space="preserve">
+    <value>مشروعك الأول مجاني</value>
+  </data>
+  <data name="AppMenuWorkbenchGives" xml:space="preserve">
+    <value>شاهد ما يصنعه ذكاؤك الاصطناعي قبل إطلاقه</value>
+  </data>
+  <data name="AppMenuWorkbenchNote" xml:space="preserve">
+    <value>تحصل على هذه في مشروعك أنت، ويُحفظ عملها في مستودعك أنت، أيًّا كان الذكاء الاصطناعي الذي تستخدمه. وهذه الثلاثة عروض توضيحية.</value>
+  </data>
+  <data name="AppMenuWorkbenchPages" xml:space="preserve">
+    <value>الصفحات</value>
+  </data>
+  <data name="AppMenuWorkbenchProgress" xml:space="preserve">
+    <value>التقدّم</value>
+  </data>
+  <data name="AppMenuWorkbenchPagesLine" xml:space="preserve">
+    <value>يصمّم ذكاؤك الاصطناعي بمكوّنات حقيقية قبل أن يبني الباقي</value>
+  </data>
+  <data name="AppMenuWorkbenchProgressLine" xml:space="preserve">
+    <value>ليست دردشة بالأبيض والأسود: شاهد كل خطوة وأبدِ ملاحظاتك</value>
+  </data>
+  <data name="AppMenuWorkbenchBoards" xml:space="preserve">
+    <value>اللوحات (Artifacts)</value>
+  </data>
+  <data name="AppMenuWorkbenchBoardsLine" xml:space="preserve">
+    <value>وثائق منتج تفاعلية لقراراتك</value>
+  </data>
+  <data name="AppMenuCompany" xml:space="preserve">
+    <value>الشركة</value>
+  </data>
+  <data name="AppMenuCompanyGives" xml:space="preserve">
+    <value>من نحن، وما نعدك به</value>
+  </data>
+  <data name="AppMenuManagementGives" xml:space="preserve">
+    <value>الأشخاص وصلاحياتهم وإعدادات التطبيق</value>
+  </data>
+  <data name="AppMenuMainMenu" xml:space="preserve">
+    <value>القائمة الرئيسية</value>
+  </data>
+  <data name="AppMenuTitle" xml:space="preserve">
+    <value>القائمة</value>
+  </data>
+  <data name="AppMenuTermsLine" xml:space="preserve">
+    <value>بياناتك وحقوقك والترخيص</value>
+  </data>
+  <data name="FeatureAuditWindowsPowerShell" xml:space="preserve">
+    <value>Windows (PowerShell)</value>
+  </data>
+  <data name="FeatureAuditPageTitle" xml:space="preserve">
+    <value>Feature Audit: افحص تطبيقك وفق المعيار الجديد، بذكائك الاصطناعي أنت</value>
+  </data>
+  <data name="FeatureAuditPageDescription" xml:space="preserve">
+    <value>مهارة مجانية لوكيل الذكاء الاصطناعي الخاص بك. تفحص مشروعك مقابل قرابة 500 ميزة يُتوقع وجودها في تطبيقات اليوم، وتُظهر ما ينقصه، على حاسوبك أنت.</value>
+  </data>
+  <data name="FeatureAuditShareCardAlt" xml:space="preserve">
+    <value>Feature Audit. للتطبيقات معيار جديد. ارفع مستوى تطبيقك. مهارة مجانية لوكيل الذكاء الاصطناعي الخاص بك: قرابة 500 ميزة، بأي لغة أو حزمة تقنيات.</value>
+  </data>
+  <data name="FeatureAuditEyebrow" xml:space="preserve">
+    <value>Feature Audit، مهارة مجانية لوكيل الذكاء الاصطناعي الخاص بك</value>
+  </data>
+  <data name="FeatureAuditTitleLine1" xml:space="preserve">
+    <value>للتطبيقات معيار جديد.</value>
+  </data>
+  <data name="FeatureAuditTitleLine2" xml:space="preserve">
+    <value>ارفع مستوى تطبيقك.</value>
+  </data>
+  <data name="FeatureAuditLead" xml:space="preserve">
+    <value>مع الذكاء الاصطناعي، يستطيع أي شخص بناء تطبيق. والتطبيق الجيد بما يكفي لم يعد يحتفظ بمستخدميه: فهم يبنون تطبيقهم الخاص، أو ينتقلون إلى منافس يبني وفق معيار 2027.</value>
+  </data>
+  <data name="FeatureAuditSeeOnGitHub" xml:space="preserve">
+    <value>شاهدها على GitHub</value>
+  </data>
+  <data name="FeatureAuditFactFree" xml:space="preserve">
+    <value>مجانية</value>
+  </data>
+  <data name="FeatureAuditFactAnyStack" xml:space="preserve">
+    <value>أي لغة أو حزمة تقنيات</value>
+  </data>
+  <data name="FeatureAuditFactNoTelemetry" xml:space="preserve">
+    <value>لا قياس عن بُعد ولا سجلات من جهتنا</value>
+  </data>
+  <data name="FeatureAuditQrLarge" xml:space="preserve">
+    <value>رمز QR بحجم كبير</value>
+  </data>
+  <data name="FeatureAuditQrAlt" xml:space="preserve">
+    <value>رمز QR يفتح {0}</value>
+  </data>
+  <data name="FeatureAuditQrScan" xml:space="preserve">
+    <value>امسحه لفتحه على هاتفك</value>
+  </data>
+  <data name="FeatureAuditWhyTitle" xml:space="preserve">
+    <value>ارتفع المعيار</value>
+  </data>
+  <data name="FeatureAuditWhyLead" xml:space="preserve">
+    <value>جعل الذكاء الاصطناعي البناء سريعًا ورخيصًا، وصار الناس يتوقعون من كل تطبيق أكثر، لا أقل.</value>
+  </data>
+  <data name="FeatureAuditChecksTitle" xml:space="preserve">
+    <value>قرابة 500 ميزة، في 21 مجموعة</value>
+  </data>
+  <data name="FeatureAuditChecksLead" xml:space="preserve">
+    <value>لكل ميزة وزن من 1، أي من الجيد توفرها، إلى 5، أي يتضرر المستخدمون أو العمل من دونها، فيأتي الأهم أولًا. ميزات عملك الخاصة ليست في القائمة: فقط ما يحتاجه كل تطبيق جاد.</value>
+  </data>
+  <data name="FeatureAuditHowTitle" xml:space="preserve">
+    <value>ثلاث خطوات إلى تقريرك</value>
+  </data>
+  <data name="FeatureAuditStepInstallText" xml:space="preserve">
+    <value>ثلاثة ملفات توضع حيث يقرأ وكيلك مهاراته. وتكفي جملة واحدة لوكيلك ليفعل ذلك نيابةً عنك.</value>
+  </data>
+  <data name="FeatureAuditStepRun" xml:space="preserve">
+    <value>شغّلها</value>
+  </data>
+  <data name="FeatureAuditStepRunText" xml:space="preserve">
+    <value>اطلب من وكيلك تشغيل feature-audit. فيقرأ كودك وإعداداتك ووثائقك، ويفحص كل ميزة بالأدلة التي وجدها.</value>
+  </data>
+  <data name="FeatureAuditStepRead" xml:space="preserve">
+    <value>اقرأ تقريرك</value>
+  </data>
+  <data name="FeatureAuditStepReadText" xml:space="preserve">
+    <value>صفحة على حاسوبك أنت: درجة لكل مجموعة، والثغرات التي يجب سدّها أولًا، وما لا يستطيع الكود إظهاره، مثل اختبار الاختراق أو سجلات DNS لبريدك الإلكتروني.</value>
+  </data>
+  <data name="FeatureAuditReportExample" xml:space="preserve">
+    <value>مثال على التقرير</value>
+  </data>
+  <data name="FeatureAuditReportHas" xml:space="preserve">
+    <value>{0} متوفرة</value>
+  </data>
+  <data name="FeatureAuditReportMissing" xml:space="preserve">
+    <value>{0} ناقصة</value>
+  </data>
+  <data name="FeatureAuditReportCheck" xml:space="preserve">
+    <value>{0} للتحقق منها بنفسك</value>
+  </data>
+  <data name="FeatureAuditReportFirst" xml:space="preserve">
+    <value>عالِج هذه أولًا</value>
+  </data>
+  <data name="FeatureAuditReportOwnData" xml:space="preserve">
+    <value>لا يصل المستخدمون إلا إلى بياناتهم</value>
+  </data>
+  <data name="FeatureAuditWeightOf" xml:space="preserve">
+    <value>الوزن {0} من 5</value>
+  </data>
+  <data name="FeatureAuditWeight" xml:space="preserve">
+    <value>الوزن {0}</value>
+  </data>
+  <data name="FeatureAuditReportPasswordReset" xml:space="preserve">
+    <value>إعادة تعيين كلمة المرور</value>
+  </data>
+  <data name="FeatureAuditReportNote" xml:space="preserve">
+    <value>مجرد مثال. تقريرك يأتي من كودك أنت.</value>
+  </data>
+  <data name="FeatureAuditPrivateTitle" xml:space="preserve">
+    <value>لا يقرأ كودك إلا ذكاؤك الاصطناعي أنت</value>
+  </data>
+  <data name="FeatureAuditPrivateLead" xml:space="preserve">
+    <value>المهارة نص عادي يتبعه وكيلك. ويمكنك قراءتها كلها قبل تشغيلها.</value>
+  </data>
+  <data name="FeatureAuditInstallTitle" xml:space="preserve">
+    <value>ثبّتها في دقيقة</value>
+  </data>
+  <data name="FeatureAuditInstallLead" xml:space="preserve">
+    <value>ثلاثة ملفات في مشروعك، حيث يقرأ وكيلك مهاراته.</value>
+  </data>
+  <data name="FeatureAuditAskAgent" xml:space="preserve">
+    <value>اطلب من وكيلك</value>
+  </data>
+  <data name="FeatureAuditAskAgentText" xml:space="preserve">
+    <value>الصق هذا في دردشة وكيلك، داخل مشروعك. سيجلب الملفات ويضعها حيث يقرأ المهارات.</value>
+  </data>
+  <data name="FeatureAuditCopyYourself" xml:space="preserve">
+    <value>أو انسخها بنفسك</value>
+  </data>
+  <data name="FeatureAuditCopyYourselfText" xml:space="preserve">
+    <value>شغّل سطرًا واحدًا في مجلد مشروعك.</value>
+  </data>
+  <data name="FeatureAuditOtherAgents" xml:space="preserve">
+    <value>وكلاء آخرون</value>
+  </data>
+  <data name="FeatureAuditFolders" xml:space="preserve">
+    <value>يقرأ Claude Code المهارات من {0}. ويقرأها Codex وGitHub Copilot وCursor وGemini CLI وAntigravity وJunie وDevin من {1}.</value>
+  </data>
+  <data name="FeatureAuditThenRun" xml:space="preserve">
+    <value>ثم شغّلها</value>
+  </data>
+  <data name="FeatureAuditThenRunTell" xml:space="preserve">
+    <value>افتح مشروعك في وكيلك وقل له:</value>
+  </data>
+  <data name="FeatureAuditThenRunText" xml:space="preserve">
+    <value>يقرأ كودك، ويفحص كل ميزة، ويفتح التقرير في متصفحك. والجلسة الجديدة تُبقي المراجعة بمعزل عن غيرها.</value>
+  </data>
+  <data name="FeatureAuditFinalTitle" xml:space="preserve">
+    <value>افحص تطبيقك وفق المعيار الجديد</value>
+  </data>
+  <data name="FeatureAuditFinalText" xml:space="preserve">
+    <value>ثلاثة ملفات، وجملة واحدة لوكيلك، وتقرير على حاسوبك أنت.</value>
+  </data>
+  <data name="FeatureAuditShowQr" xml:space="preserve">
+    <value>اعرض رمز QR لهذه الصفحة</value>
+  </data>
+  <data name="FeatureAuditIntro" xml:space="preserve">
+    <value>{0} مهارة مجانية يشغّلها وكيل الذكاء الاصطناعي الخاص بك على مشروعك. تفحص الكود مقابل قرابة 500 ميزة يُتوقع وجودها في تطبيقات اليوم، من تسجيل الدخول بخطوتين وفرض التحديث إلى الإشعارات الفورية وحقوق GDPR، وتعرض لك في صفحة واحدة ما ينقص وما يجب إضافته أولًا.</value>
+  </data>
+  <data name="FeatureAuditWhyFast" xml:space="preserve">
+    <value>صار البناء سريعًا</value>
+  </data>
+  <data name="FeatureAuditWhyFastText" xml:space="preserve">
+    <value>يحوّل وكيل الذكاء الاصطناعي الفكرة إلى تطبيق يعمل في أيام، لعملائك ومنافسيك بقدر ما يفعل لك.</value>
+  </data>
+  <data name="FeatureAuditWhyExpectations" xml:space="preserve">
+    <value>ارتفعت التوقعات</value>
+  </data>
+  <data name="FeatureAuditWhyExpectationsText" xml:space="preserve">
+    <value>تسجيل الدخول بخطوتين، وتطبيق على كل منصة، والإشعارات، والعمل دون اتصال، ونسخة من بياناتهم عند الطلب، وصفحة حالة عندما يتعطل شيء: ما كان حكرًا على أفضل المنتجات صار ما يتوقعه المستخدمون الآن.</value>
+  </data>
+  <data name="FeatureAuditWhyReach" xml:space="preserve">
+    <value>صار الفحص في المتناول</value>
+  </data>
+  <data name="FeatureAuditWhyReachText" xml:space="preserve">
+    <value>يستطيع الذكاء الاصطناعي نفسه أن يمرّ على ذلك كله في كودك أنت في جلسة واحدة، دون توظيف أحد، ويخبرك بما ينقص قبل أن يكتشفه مستخدموك.</value>
+  </data>
+  <data name="FeatureAuditGroupPlatforms" xml:space="preserve">
+    <value>المنصات والأجهزة</value>
+  </data>
+  <data name="FeatureAuditGroupPlatformsExamples" xml:space="preserve">
+    <value>تطبيقات الويب وAndroid وiOS وWindows وmacOS، والروابط العميقة، وتطبيق ويب قابل للتثبيت</value>
+  </data>
+  <data name="FeatureAuditGroupIdentityExamples" xml:space="preserve">
+    <value>إعادة تعيين كلمة المرور، وتسجيل الدخول بخطوتين، ومفاتيح المرور، وتسجيل الدخول عبر الشبكات الاجتماعية، وحذف حسابي</value>
+  </data>
+  <data name="FeatureAuditGroupAccess" xml:space="preserve">
+    <value>الوصول والمستأجرون</value>
+  </data>
+  <data name="FeatureAuditGroupAccessExamples" xml:space="preserve">
+    <value>الأدوار، والتحقق من كل إجراء على الخادم، وتعدد المستأجرين</value>
+  </data>
+  <data name="FeatureAuditGroupData" xml:space="preserve">
+    <value>البيانات والتخزين</value>
+  </data>
+  <data name="FeatureAuditGroupDataExamples" xml:space="preserve">
+    <value>عمليات الترحيل، والتحقق على الخادم، وتعارضات التعديل، وتخزين الملفات</value>
+  </data>
+  <data name="FeatureAuditGroupBackend" xml:space="preserve">
+    <value>الواجهة الخلفية وAPI</value>
+  </data>
+  <data name="FeatureAuditGroupBackendExamples" xml:space="preserve">
+    <value>المهام في الخلفية والمجدولة، والتحديثات الفورية، وإعادة المحاولة</value>
+  </data>
+  <data name="FeatureAuditGroupAi" xml:space="preserve">
+    <value>ميزات الذكاء الاصطناعي</value>
+  </data>
+  <data name="FeatureAuditGroupAiExamples" xml:space="preserve">
+    <value>مساعد ينفّذ إجراءات ضمن صلاحيات المستخدم، والبث المتدفق، والكلام</value>
+  </data>
+  <data name="FeatureAuditGroupExperience" xml:space="preserve">
+    <value>التجربة واللغات</value>
+  </data>
+  <data name="FeatureAuditGroupExperienceExamples" xml:space="preserve">
+    <value>شاشات متجاوبة، واللغات، وإمكانية الوصول، والوضع الداكن</value>
+  </data>
+  <data name="FeatureAuditGroupMessagingExamples" xml:space="preserve">
+    <value>رسائل البريد الإلكتروني للمعاملات، والإشعارات الفورية، والرسائل النصية</value>
+  </data>
+  <data name="FeatureAuditGroupPaymentsExamples" xml:space="preserve">
+    <value>الاشتراكات، والفواتير، وضريبة القيمة المضافة، ومعالجة أحداث الدفع</value>
+  </data>
+  <data name="FeatureAuditGroupAdmin" xml:space="preserve">
+    <value>الإدارة والدعم</value>
+  </data>
+  <data name="FeatureAuditGroupAdminExamples" xml:space="preserve">
+    <value>لوحة الإدارة، وإدارة المستخدمين، وسجل التدقيق</value>
+  </data>
+  <data name="FeatureAuditGroupSecurityExamples" xml:space="preserve">
+    <value>مخرجات آمنة، واستعلامات محمية من الحقن، وإبقاء الأسرار خارج الكود</value>
+  </data>
+  <data name="FeatureAuditGroupPrivacy" xml:space="preserve">
+    <value>الخصوصية والامتثال</value>
+  </data>
+  <data name="FeatureAuditGroupPrivacyExamples" xml:space="preserve">
+    <value>سياسة الخصوصية، والموافقة على ملفات تعريف الارتباط، وعرض بياناتي وتنزيلها ومحوها</value>
+  </data>
+  <data name="FeatureAuditGroupObservability" xml:space="preserve">
+    <value>قابلية المراقبة</value>
+  </data>
+  <data name="FeatureAuditGroupObservabilityExamples" xml:space="preserve">
+    <value>السجلات في مكان واحد، وتتبّع الأخطاء، وفحوصات الحالة، ووقت التشغيل</value>
+  </data>
+  <data name="FeatureAuditGroupReleases" xml:space="preserve">
+    <value>الإصدارات والتحديثات</value>
+  </data>
+  <data name="FeatureAuditGroupReleasesExamples" xml:space="preserve">
+    <value>فرض التحديث، والمطالبة بالتحديث، ومفاتيح تفعيل الميزات</value>
+  </data>
+  <data name="FeatureAuditGroupPerformance" xml:space="preserve">
+    <value>الأداء والتوسّع</value>
+  </data>
+  <data name="FeatureAuditGroupPerformanceExamples" xml:space="preserve">
+    <value>شاشة أولى سريعة، وCDN، والضغط، والتحميل عند الطلب</value>
+  </data>
+  <data name="FeatureAuditGroupSeo" xml:space="preserve">
+    <value>SEO والنمو</value>
+  </data>
+  <data name="FeatureAuditGroupSeoExamples" xml:space="preserve">
+    <value>صفحات تقرأها محركات البحث، ومعاينات الروابط، وخريطة الموقع، والتحليلات</value>
+  </data>
+  <data name="FeatureAuditGroupTesting" xml:space="preserve">
+    <value>الاختبار والجودة</value>
+  </data>
+  <data name="FeatureAuditGroupTestingExamples" xml:space="preserve">
+    <value>اختبارات الوحدة والتكامل والواجهة، والفحوصات قبل الدمج</value>
+  </data>
+  <data name="FeatureAuditGroupDevOps" xml:space="preserve">
+    <value>DevOps والتسليم</value>
+  </data>
+  <data name="FeatureAuditGroupDevOpsExamples" xml:space="preserve">
+    <value>CI/CD، وبيئة اختبار، ونطاقك الخاص، والحاويات</value>
+  </data>
+  <data name="FeatureAuditGroupAiReady" xml:space="preserve">
+    <value>تطوير جاهز للذكاء الاصطناعي</value>
+  </data>
+  <data name="FeatureAuditGroupAiReadyExamples" xml:space="preserve">
+    <value>تعليمات ومهارات لوكلاء الذكاء الاصطناعي، غير مرتبطة بشركة ذكاء اصطناعي واحدة</value>
+  </data>
+  <data name="FeatureAuditGroupIntegrations" xml:space="preserve">
+    <value>التكاملات والتعاون</value>
+  </data>
+  <data name="FeatureAuditGroupIntegrationsExamples" xml:space="preserve">
+    <value>Slack وTeams، وZapier وn8n، ومزامنة التقويم</value>
+  </data>
+  <data name="FeatureAuditGroupArchitecture" xml:space="preserve">
+    <value>البنية المعمارية</value>
+  </data>
+  <data name="FeatureAuditGroupArchitectureExamples" xml:space="preserve">
+    <value>قاعدة كود واحدة لكل المنصات، ومكتبة مكوّنات واحدة</value>
+  </data>
+  <data name="FeatureAuditPrivacyOwnAi" xml:space="preserve">
+    <value>يقرؤه ذكاؤك الاصطناعي أنت</value>
+  </data>
+  <data name="FeatureAuditPrivacyOwnAiText" xml:space="preserve">
+    <value>الوكيل الذي تستخدمه بالفعل يقرأ كودك، وفق شروط مزوّد الذكاء الاصطناعي لديك، كما في أي مهمة أخرى. ولا تُدخل المهارة أي طرف آخر.</value>
+  </data>
+  <data name="FeatureAuditPrivacyNothing" xml:space="preserve">
+    <value>لا يصلنا شيء</value>
+  </data>
+  <data name="FeatureAuditPrivacyNothingText" xml:space="preserve">
+    <value>لا قياس عن بُعد ولا سجلات من جهتنا: لا يُرسَل إلينا شيء عن المراجعة. وحده فحص الملاءمة الذي تعرضه في النهاية يسألنا، إن وافقت، ولا يرسل كودك أبدًا.</value>
+  </data>
+  <data name="FeatureAuditPrivacyReads" xml:space="preserve">
+    <value>تقرأ فقط</value>
+  </data>
+  <data name="FeatureAuditPrivacyReadsText" xml:space="preserve">
+    <value>لا تثبّت شيئًا ولا تبنيه ولا تشغّله ولا تنشره، ولا تغيّر أيًّا من ملفاتك.</value>
+  </data>
+  <data name="FeatureAuditPrivacyFile" xml:space="preserve">
+    <value>ملف على حاسوبك</value>
+  </data>
+  <data name="FeatureAuditPrivacyFileText" xml:space="preserve">
+    <value>التقرير ملف HTML واحد يحفظه وكيلك على حاسوبك ويفتحه في متصفحك.</value>
+  </data>
+  <data name="FeatureAuditQuestionFree" xml:space="preserve">
+    <value>هل هي مجانية؟</value>
+  </data>
+  <data name="FeatureAuditAnswerFree" xml:space="preserve">
+    <value>نعم. تشغيلها يستخدم وكيل الذكاء الاصطناعي الخاص بك، لذا يُحتسب من خطة الذكاء الاصطناعي لديك أو من استخدامك لـ API كأي مهمة أخرى تكلّفه بها.</value>
+  </data>
+  <data name="FeatureAuditQuestionStacks" xml:space="preserve">
+    <value>مع أي لغات وتقنيات تعمل؟</value>
+  </data>
+  <data name="FeatureAuditAnswerStacks" xml:space="preserve">
+    <value>مع أيٍّ منها. تقرأ ما هو موجود، سواء كتبته بيدك، أو بنيته بوكيل ذكاء اصطناعي، أو صنعته على أداة بناء مستضافة مثل Lovable أو Bolt أو Replit أو Base44 أو v0. تحتفظ أداة البناء المستضافة بكودك على منصتها: صدّره إلى GitHub أو نزّله أولًا، وستخبرك المهارة بالطريقة.</value>
+  </data>
+  <data name="FeatureAuditQuestionAll" xml:space="preserve">
+    <value>هل يحتاج تطبيقي إلى كل ذلك قبل إطلاقه؟</value>
+  </data>
+  <data name="FeatureAuditAnswerAll" xml:space="preserve">
+    <value>لا. الإصدار الأول يحتاج إلى ما لا يستغني عنه مستخدموه الأوائل. وتُظهر الأوزان ما هو أهم، فتضيف الباقي مع نمو تطبيقك، أيًّا كانت مرحلته.</value>
+  </data>
+  <data name="FeatureAuditQuestionChanges" xml:space="preserve">
+    <value>هل تغيّر كودي؟</value>
+  </data>
+  <data name="FeatureAuditAnswerChanges" xml:space="preserve">
+    <value>لا. تقرأ ملفاتك فقط. والملف الوحيد الذي تكتبه هو تقريرها، وتُبقيه خارج ما يلتقطه git.</value>
+  </data>
+  <data name="FeatureAuditQuestionYourself" xml:space="preserve">
+    <value>لماذا تطلب بعض الميزات أن تتحقق منها بنفسك؟</value>
+  </data>
+  <data name="FeatureAuditAnswerYourself" xml:space="preserve">
+    <value>بعض الأمور لا توجد في الكود: هل تعمل النسخ الاحتياطية لدى مزوّد الاستضافة، واختبار الاختراق، وصفحة الحالة، وسجلات DNS لبريدك الإلكتروني. يستطيع وكيل الذكاء الاصطناعي الخاص بك أن يخطط لها ويفحصها أيضًا، لكنه يحتاج فيها إلى أكثر من الكود المصدري، لذا فهي خارج نطاق هذه المهارة. يسردها التقرير على حدة، ويذكر أين يُقرَّر كلٌّ منها، ويستثنيها من الدرجة.</value>
+  </data>
+  <data name="FeatureAuditQuestionScore" xml:space="preserve">
+    <value>كيف تُحسب الدرجة؟</value>
+  </data>
+  <data name="FeatureAuditAnswerScore" xml:space="preserve">
+    <value>لكل ميزة وزن، من 1 لما هو جيد توفره إلى 5 لما يتضرر المستخدمون أو العمل من دونه. وتحتسب درجة كل مجموعة ما يملكه مشروعك بحسب ذلك الوزن، على طريقة Lighthouse في تقييم الصفحة.</value>
+  </data>
+  <data name="FeatureAuditQuestionWho" xml:space="preserve">
+    <value>من يصنعها؟</value>
+  </data>
+  <data name="FeatureAuditAnswerWho" xml:space="preserve">
+    <value>الفريق الذي يقف وراء bit Fabric. وهي موجودة في المستودع العام لـ bit Fabric على GitHub، حيث يمكنك قراءة كل سطر منها قبل تشغيلها.</value>
+  </data>
+  <data name="FeatureAuditQuestionEnd" xml:space="preserve">
+    <value>ماذا تعرض في النهاية؟</value>
+  </data>
+  <data name="FeatureAuditAnswerEnd" xml:space="preserve">
+    <value>أن تتحقق، كمراجع متشكك، مما إذا كان bit Fabric يناسب مشروعك، وقد يكون حكمها بالرفض. وفقط إن وافقت، يسأل ذكاؤك الاصطناعي خادم MCP العام لـ bit Fabric، مع وصف قصير لعملك وتطبيقك، دون كودك أبدًا أو أي شيء يدلّ عليك، ويقرأ ترخيص bit Fabric وكوده على GitHub قبل أن يحكم. ويحتفظ bit Fabric بالمخاوف التي سُئل عنها، دون ما يدلّ على أصحابها، ولا يحتفظ بشيء من إجابته.</value>
+  </data>
 </root>

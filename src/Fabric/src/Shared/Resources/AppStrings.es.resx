@@ -12546,4 +12546,547 @@ En menos de 250 palabras: qué se sostiene y qué no en cada una de las tres, y 
   <data name="MonitoringSettingSentry" xml:space="preserve">
     <value>Sentry</value>
   </data>
+  <data name="NewProjectReleasePage" xml:space="preserve">
+    <value>Míralas todas en una página</value>
+  </data>
+  <data name="ReleasesEyebrow" xml:space="preserve">
+    <value>Notas de la versión</value>
+  </data>
+  <data name="ReleasesPageTitle" xml:space="preserve">
+    <value>Novedades de bit Fabric</value>
+  </data>
+  <data name="ReleasesPageDescription" xml:space="preserve">
+    <value>Todas las versiones de bit Fabric, de la más reciente a la más antigua, cada una con lo que te aporta en palabras sencillas.</value>
+  </data>
+  <data name="ReleasesVersionTitle" xml:space="preserve">
+    <value>Novedades de bit Fabric {0}</value>
+  </data>
+  <data name="ReleasesVersionDescription" xml:space="preserve">
+    <value>Lo nuevo para ti en bit Fabric {0}, publicada el {1}, en palabras sencillas.</value>
+  </data>
+  <data name="ReleasesReleasedOn" xml:space="preserve">
+    <value>Publicada el {0}</value>
+  </data>
+  <data name="ReleasesPrerelease" xml:space="preserve">
+    <value>Versión preliminar</value>
+  </data>
+  <data name="ReleasesEveryVersion" xml:space="preserve">
+    <value>Todas las versiones</value>
+  </data>
+  <data name="MonitoringSampleTitle" xml:space="preserve">
+    <value>Esto es una muestra de lo que obtienes</value>
+  </data>
+  <data name="MonitoringSampleText" xml:space="preserve">
+    <value>Inicia sesión para supervisar tu propia aplicación del mismo modo, con los escáneres de seguridad, rendimiento y SEO, y mucho más.</value>
+  </data>
+  <data name="MonitoringSampleUntilThen" xml:space="preserve">
+    <value>Hasta entonces, aquí tienes una muestra de lo que verás</value>
+  </data>
+  <data name="MonitoringJoinsItsProject" xml:space="preserve">
+    <value>Si ya es uno de los proyectos de tu equipo, se une a ese proyecto en cuanto lo apruebes.</value>
+  </data>
+  <data name="MonitoringNamedAfterItsAddress" xml:space="preserve">
+    <value>{0} ya tenía un entorno con el nombre que traía este, así que este toma el nombre de su dirección. Puedes cambiarle el nombre en su Configuración.</value>
+  </data>
+  <data name="MonitoringInAnotherProject" xml:space="preserve">
+    <value>El bit.json de esta aplicación indica un proyecto distinto de aquel al que la añadiste, así que está en {0}.</value>
+  </data>
+  <data name="CliRefShare" xml:space="preserve">
+    <value>Da a una dirección de este ordenador un enlace que se abre en tu móvil o en el ordenador de un compañero, abierto a todos o solo a las direcciones de correo que elijas, hasta que lo detengas.</value>
+  </data>
+  <data name="CliRefWorktree" xml:space="preserve">
+    <value>Da a cada tarea una carpeta y una rama propias, a partir de un main actualizado, las lista con sus cambios y pull requests, y elimina una para siempre, incluso mientras una aplicación sigue ejecutándose desde ella.</value>
+  </data>
+  <data name="CliRefCheck" xml:space="preserve">
+    <value>Comprueba un cambio antes de su pull request: el formato, si la api sigue funcionando con las versiones de la aplicación que usan tus usuarios y las pruebas que cubren el cambio.</value>
+  </data>
+  <data name="CliRefDb" xml:space="preserve">
+    <value>Restablece la base de datos de desarrollo, para que la aplicación la vuelva a crear y a llenar con datos iniciales en su próximo inicio, o la abre en DbGate.</value>
+  </data>
+  <data name="CliRefOutdated" xml:space="preserve">
+    <value>Lista las versiones que fija tu proyecto para las que ya hay una más nueva (paquetes, GitHub Actions y el SDK de C# .NET), cada una con su archivo y su línea, y las que se retienen a propósito, con el motivo.</value>
+  </data>
+  <data name="LicenseProjectNameInvalid" xml:space="preserve">
+    <value>El nombre del proyecto de este enlace no es uno que bit dé a un proyecto: solo letras, dígitos, guiones bajos y puntos. Ejecuta bit license en la carpeta del proyecto para obtener un enlace nuevo.</value>
+  </data>
+  <data name="GrowthOverviewTab" xml:space="preserve">
+    <value>Resumen</value>
+  </data>
+  <data name="GrowthProjectsLoading" xml:space="preserve">
+    <value>Cargando proyectos…</value>
+  </data>
+  <data name="GrowthProjectsLoaded" xml:space="preserve">
+    <value>{0} proyectos más, {1} hasta ahora.</value>
+  </data>
+  <data name="GrowthProjectsNone" xml:space="preserve">
+    <value>No se creó ningún proyecto en este periodo.</value>
+  </data>
+  <data name="GrowthProjectsEnd" xml:space="preserve">
+    <value>Esos son todos los proyectos de este periodo.</value>
+  </data>
+  <data name="GrowthProjectsError" xml:space="preserve">
+    <value>No se pudieron cargar los proyectos.</value>
+  </data>
+  <data name="GrowthProjectMadeOn" xml:space="preserve">
+    <value>Creado el {0}, {1}</value>
+  </data>
+  <data name="GrowthProjectTrialEnds" xml:space="preserve">
+    <value>Fin de la Prueba</value>
+  </data>
+  <data name="GrowthProjectTrialEnded" xml:space="preserve">
+    <value>Prueba terminada</value>
+  </data>
+  <data name="GrowthProjectLicensedOn" xml:space="preserve">
+    <value>Con licencia desde</value>
+  </data>
+  <data name="GrowthProjectTeam" xml:space="preserve">
+    <value>Equipo</value>
+  </data>
+  <data name="GrowthProjectCountry" xml:space="preserve">
+    <value>País</value>
+  </data>
+  <data name="GrowthProjectOptions" xml:space="preserve">
+    <value>Opciones con las que se creó</value>
+  </data>
+  <data name="GrowthProjectNoOptions" xml:space="preserve">
+    <value>Sus opciones no se compartieron.</value>
+  </data>
+  <data name="ReconnectConnectionLost" xml:space="preserve">
+    <value>Conexión perdida</value>
+  </data>
+  <data name="ReconnectReconnecting" xml:space="preserve">
+    <value>Reconectando...</value>
+  </data>
+  <data name="ReconnectReconnectingAttempt" xml:space="preserve">
+    <value>Reconectando, intento {0}...</value>
+  </data>
+  <data name="ReconnectFailed" xml:space="preserve">
+    <value>No se puede contactar con el servidor</value>
+  </data>
+  <data name="ReconnectRejected" xml:space="preserve">
+    <value>El servidor cerró la sesión de esta página</value>
+  </data>
+  <data name="ReconnectPaused" xml:space="preserve">
+    <value>La conexión está en pausa</value>
+  </data>
+  <data name="ReconnectResumeFailed" xml:space="preserve">
+    <value>No se pudo reanudar la conexión</value>
+  </data>
+  <data name="ReconnectReload" xml:space="preserve">
+    <value>Volver a cargar</value>
+  </data>
+  <data name="ReconnectResume" xml:space="preserve">
+    <value>Reanudar</value>
+  </data>
+  <data name="AppMenuProduct" xml:space="preserve">
+    <value>Producto</value>
+  </data>
+  <data name="AppMenuProductGives" xml:space="preserve">
+    <value>Lo que incluye tu app y cómo se mantiene en marcha</value>
+  </data>
+  <data name="AppMenuPricingGives" xml:space="preserve">
+    <value>Tu primer proyecto es gratis</value>
+  </data>
+  <data name="AppMenuWorkbenchGives" xml:space="preserve">
+    <value>Mira lo que crea tu IA antes de publicarlo</value>
+  </data>
+  <data name="AppMenuWorkbenchNote" xml:space="preserve">
+    <value>Los tienes en tu propio proyecto, y su trabajo se guarda en tu propio repositorio, uses la IA que uses. Estos tres son demos.</value>
+  </data>
+  <data name="AppMenuWorkbenchPages" xml:space="preserve">
+    <value>Páginas</value>
+  </data>
+  <data name="AppMenuWorkbenchProgress" xml:space="preserve">
+    <value>Progreso</value>
+  </data>
+  <data name="AppMenuWorkbenchPagesLine" xml:space="preserve">
+    <value>Tu IA diseña con componentes reales antes de construir el resto</value>
+  </data>
+  <data name="AppMenuWorkbenchProgressLine" xml:space="preserve">
+    <value>No es un chat en blanco y negro: ve cada paso y da tu opinión</value>
+  </data>
+  <data name="AppMenuWorkbenchBoards" xml:space="preserve">
+    <value>Tableros (Artifacts)</value>
+  </data>
+  <data name="AppMenuWorkbenchBoardsLine" xml:space="preserve">
+    <value>Documentación de producto interactiva para tus decisiones</value>
+  </data>
+  <data name="AppMenuCompany" xml:space="preserve">
+    <value>Empresa</value>
+  </data>
+  <data name="AppMenuCompanyGives" xml:space="preserve">
+    <value>Quiénes somos y lo que te prometemos</value>
+  </data>
+  <data name="AppMenuManagementGives" xml:space="preserve">
+    <value>Las personas, su acceso y la configuración de la app</value>
+  </data>
+  <data name="AppMenuMainMenu" xml:space="preserve">
+    <value>Menú principal</value>
+  </data>
+  <data name="AppMenuTitle" xml:space="preserve">
+    <value>Menú</value>
+  </data>
+  <data name="AppMenuTermsLine" xml:space="preserve">
+    <value>Tus datos, tus derechos y la licencia</value>
+  </data>
+  <data name="FeatureAuditWindowsPowerShell" xml:space="preserve">
+    <value>Windows (PowerShell)</value>
+  </data>
+  <data name="FeatureAuditPageTitle" xml:space="preserve">
+    <value>Feature Audit: compara tu app con el nuevo estándar, con tu propia IA</value>
+  </data>
+  <data name="FeatureAuditPageDescription" xml:space="preserve">
+    <value>Una skill gratuita para tu propio agente de IA. Revisa tu proyecto frente a casi 500 funciones que se esperan de las apps actuales y muestra lo que falta, en tu propio ordenador.</value>
+  </data>
+  <data name="FeatureAuditShareCardAlt" xml:space="preserve">
+    <value>Feature Audit. Las apps tienen un nuevo estándar. Sube el listón de la tuya. Una skill gratuita para tu agente de IA: casi 500 funciones, cualquier lenguaje o stack.</value>
+  </data>
+  <data name="FeatureAuditEyebrow" xml:space="preserve">
+    <value>Feature Audit, una skill gratuita para tu agente de IA</value>
+  </data>
+  <data name="FeatureAuditTitleLine1" xml:space="preserve">
+    <value>Las apps tienen un nuevo estándar.</value>
+  </data>
+  <data name="FeatureAuditTitleLine2" xml:space="preserve">
+    <value>Sube el listón de la tuya.</value>
+  </data>
+  <data name="FeatureAuditLead" xml:space="preserve">
+    <value>Con la IA, cualquiera puede crear una app. Una app que solo cumple ya no retiene a sus usuarios: se crean la suya propia o se van a un rival que construye con el estándar de 2027.</value>
+  </data>
+  <data name="FeatureAuditSeeOnGitHub" xml:space="preserve">
+    <value>Verla en GitHub</value>
+  </data>
+  <data name="FeatureAuditFactFree" xml:space="preserve">
+    <value>Gratis</value>
+  </data>
+  <data name="FeatureAuditFactAnyStack" xml:space="preserve">
+    <value>Cualquier lenguaje o stack</value>
+  </data>
+  <data name="FeatureAuditFactNoTelemetry" xml:space="preserve">
+    <value>Sin telemetría ni registros por nuestra parte</value>
+  </data>
+  <data name="FeatureAuditQrLarge" xml:space="preserve">
+    <value>El código QR, en grande</value>
+  </data>
+  <data name="FeatureAuditQrAlt" xml:space="preserve">
+    <value>Código QR que abre {0}</value>
+  </data>
+  <data name="FeatureAuditQrScan" xml:space="preserve">
+    <value>Escanéalo para abrirla en tu móvil</value>
+  </data>
+  <data name="FeatureAuditWhyTitle" xml:space="preserve">
+    <value>El listón ha subido</value>
+  </data>
+  <data name="FeatureAuditWhyLead" xml:space="preserve">
+    <value>La IA ha hecho que construir sea rápido y barato, y ahora la gente espera más de cada app, no menos.</value>
+  </data>
+  <data name="FeatureAuditChecksTitle" xml:space="preserve">
+    <value>Casi 500 funciones, en 21 grupos</value>
+  </data>
+  <data name="FeatureAuditChecksLead" xml:space="preserve">
+    <value>Cada función tiene un peso de 1, deseable, a 5, cuando los usuarios o el negocio salen perjudicados sin ella, así que lo más importante va primero. Las funciones propias de tu negocio no están en la lista: solo lo que toda app seria necesita.</value>
+  </data>
+  <data name="FeatureAuditHowTitle" xml:space="preserve">
+    <value>Tres pasos hasta tu informe</value>
+  </data>
+  <data name="FeatureAuditStepInstallText" xml:space="preserve">
+    <value>Tres archivos van donde tu agente lee sus skills. Una frase a tu agente lo hace por ti.</value>
+  </data>
+  <data name="FeatureAuditStepRun" xml:space="preserve">
+    <value>Ejecútala</value>
+  </data>
+  <data name="FeatureAuditStepRunText" xml:space="preserve">
+    <value>Dile a tu agente que ejecute feature-audit. Lee tu código, tu configuración y tu documentación, y revisa cada función con la evidencia que encontró.</value>
+  </data>
+  <data name="FeatureAuditStepRead" xml:space="preserve">
+    <value>Lee tu informe</value>
+  </data>
+  <data name="FeatureAuditStepReadText" xml:space="preserve">
+    <value>Una página en tu propio ordenador: una puntuación por grupo, las carencias que cerrar primero y lo que el código no puede mostrar, como una prueba de penetración o los registros DNS de tu correo.</value>
+  </data>
+  <data name="FeatureAuditReportExample" xml:space="preserve">
+    <value>Un ejemplo del informe</value>
+  </data>
+  <data name="FeatureAuditReportHas" xml:space="preserve">
+    <value>{0} presentes</value>
+  </data>
+  <data name="FeatureAuditReportMissing" xml:space="preserve">
+    <value>{0} ausentes</value>
+  </data>
+  <data name="FeatureAuditReportCheck" xml:space="preserve">
+    <value>{0} para revisar por tu cuenta</value>
+  </data>
+  <data name="FeatureAuditReportFirst" xml:space="preserve">
+    <value>Resuelve estas primero</value>
+  </data>
+  <data name="FeatureAuditReportOwnData" xml:space="preserve">
+    <value>Los usuarios solo acceden a sus propios datos</value>
+  </data>
+  <data name="FeatureAuditWeightOf" xml:space="preserve">
+    <value>Peso {0} de 5</value>
+  </data>
+  <data name="FeatureAuditWeight" xml:space="preserve">
+    <value>Peso {0}</value>
+  </data>
+  <data name="FeatureAuditReportPasswordReset" xml:space="preserve">
+    <value>Restablecimiento de contraseña</value>
+  </data>
+  <data name="FeatureAuditReportNote" xml:space="preserve">
+    <value>Un ejemplo. El tuyo sale de tu propio código.</value>
+  </data>
+  <data name="FeatureAuditPrivateTitle" xml:space="preserve">
+    <value>Solo tu propia IA lee tu código</value>
+  </data>
+  <data name="FeatureAuditPrivateLead" xml:space="preserve">
+    <value>La skill es texto plano que sigue tu agente. Puedes leerla entera antes de ejecutarla.</value>
+  </data>
+  <data name="FeatureAuditInstallTitle" xml:space="preserve">
+    <value>Instálala en un minuto</value>
+  </data>
+  <data name="FeatureAuditInstallLead" xml:space="preserve">
+    <value>Tres archivos en tu proyecto, donde tu agente lee sus skills.</value>
+  </data>
+  <data name="FeatureAuditAskAgent" xml:space="preserve">
+    <value>Pídeselo a tu agente</value>
+  </data>
+  <data name="FeatureAuditAskAgentText" xml:space="preserve">
+    <value>Pega esto en el chat de tu agente, en tu proyecto. Descarga los archivos y los pone donde lee las skills.</value>
+  </data>
+  <data name="FeatureAuditCopyYourself" xml:space="preserve">
+    <value>O cópialos tú mismo</value>
+  </data>
+  <data name="FeatureAuditCopyYourselfText" xml:space="preserve">
+    <value>Ejecuta una línea en la carpeta de tu proyecto.</value>
+  </data>
+  <data name="FeatureAuditOtherAgents" xml:space="preserve">
+    <value>Otros agentes</value>
+  </data>
+  <data name="FeatureAuditFolders" xml:space="preserve">
+    <value>Claude Code lee las skills de {0}. Codex, GitHub Copilot, Cursor, Gemini CLI, Antigravity, Junie y Devin las leen de {1}.</value>
+  </data>
+  <data name="FeatureAuditThenRun" xml:space="preserve">
+    <value>Después, ejecútala</value>
+  </data>
+  <data name="FeatureAuditThenRunTell" xml:space="preserve">
+    <value>Abre tu proyecto en tu agente y dile:</value>
+  </data>
+  <data name="FeatureAuditThenRunText" xml:space="preserve">
+    <value>Lee tu código, revisa cada función y abre el informe en tu navegador. Una sesión nueva mantiene la revisión independiente.</value>
+  </data>
+  <data name="FeatureAuditFinalTitle" xml:space="preserve">
+    <value>Compara tu app con el nuevo estándar</value>
+  </data>
+  <data name="FeatureAuditFinalText" xml:space="preserve">
+    <value>Tres archivos, una frase a tu agente y un informe en tu propio ordenador.</value>
+  </data>
+  <data name="FeatureAuditShowQr" xml:space="preserve">
+    <value>Mostrar el código QR de esta página</value>
+  </data>
+  <data name="FeatureAuditIntro" xml:space="preserve">
+    <value>{0} es una skill gratuita que tu propio agente de IA ejecuta en tu proyecto. Revisa el código frente a casi 500 funciones que se esperan de las apps actuales, desde el inicio de sesión en dos pasos y la actualización forzada hasta las notificaciones push y los derechos del RGPD, y te muestra en una sola página lo que falta y qué añadir primero.</value>
+  </data>
+  <data name="FeatureAuditWhyFast" xml:space="preserve">
+    <value>Construir se ha vuelto rápido</value>
+  </data>
+  <data name="FeatureAuditWhyFastText" xml:space="preserve">
+    <value>Un agente de IA convierte una idea en una app que funciona en días, para tus clientes y tus competidores tanto como para ti.</value>
+  </data>
+  <data name="FeatureAuditWhyExpectations" xml:space="preserve">
+    <value>Las expectativas han subido</value>
+  </data>
+  <data name="FeatureAuditWhyExpectationsText" xml:space="preserve">
+    <value>Inicio de sesión en dos pasos, una app en cada plataforma, notificaciones, uso sin conexión, una copia de sus datos cuando la piden, una página de estado cuando algo falla: lo que antes solo tenían los mejores productos es lo que los usuarios esperan ahora.</value>
+  </data>
+  <data name="FeatureAuditWhyReach" xml:space="preserve">
+    <value>Revisarlo está a tu alcance</value>
+  </data>
+  <data name="FeatureAuditWhyReachText" xml:space="preserve">
+    <value>La misma IA puede repasarlo todo en tu propio código de una sentada, sin contratar a nadie, y decirte lo que falta antes de que lo hagan tus usuarios.</value>
+  </data>
+  <data name="FeatureAuditGroupPlatforms" xml:space="preserve">
+    <value>Plataformas y dispositivos</value>
+  </data>
+  <data name="FeatureAuditGroupPlatformsExamples" xml:space="preserve">
+    <value>Apps web, Android, iOS, Windows y macOS, enlaces profundos, app web instalable</value>
+  </data>
+  <data name="FeatureAuditGroupIdentityExamples" xml:space="preserve">
+    <value>Restablecimiento de contraseña, inicio de sesión en dos pasos, claves de acceso, inicio de sesión social, eliminar mi cuenta</value>
+  </data>
+  <data name="FeatureAuditGroupAccess" xml:space="preserve">
+    <value>Acceso e inquilinos</value>
+  </data>
+  <data name="FeatureAuditGroupAccessExamples" xml:space="preserve">
+    <value>Roles, cada acción comprobada en el servidor, multiinquilino</value>
+  </data>
+  <data name="FeatureAuditGroupData" xml:space="preserve">
+    <value>Datos y almacenamiento</value>
+  </data>
+  <data name="FeatureAuditGroupDataExamples" xml:space="preserve">
+    <value>Migraciones, validación en el servidor, conflictos de edición, almacenamiento de archivos</value>
+  </data>
+  <data name="FeatureAuditGroupBackend" xml:space="preserve">
+    <value>Backend y APIs</value>
+  </data>
+  <data name="FeatureAuditGroupBackendExamples" xml:space="preserve">
+    <value>Tareas en segundo plano y programadas, actualizaciones en tiempo real, reintentos</value>
+  </data>
+  <data name="FeatureAuditGroupAi" xml:space="preserve">
+    <value>Funciones de IA</value>
+  </data>
+  <data name="FeatureAuditGroupAiExamples" xml:space="preserve">
+    <value>Un asistente que actúa dentro de los permisos del usuario, respuestas en streaming, voz</value>
+  </data>
+  <data name="FeatureAuditGroupExperience" xml:space="preserve">
+    <value>Experiencia e idiomas</value>
+  </data>
+  <data name="FeatureAuditGroupExperienceExamples" xml:space="preserve">
+    <value>Pantallas adaptables, idiomas, accesibilidad, modo oscuro</value>
+  </data>
+  <data name="FeatureAuditGroupMessagingExamples" xml:space="preserve">
+    <value>Correos transaccionales, notificaciones push, mensajes de texto</value>
+  </data>
+  <data name="FeatureAuditGroupPaymentsExamples" xml:space="preserve">
+    <value>Suscripciones, facturas, IVA, eventos de pago gestionados</value>
+  </data>
+  <data name="FeatureAuditGroupAdmin" xml:space="preserve">
+    <value>Administración y soporte</value>
+  </data>
+  <data name="FeatureAuditGroupAdminExamples" xml:space="preserve">
+    <value>Panel de administración, gestión de usuarios, registro de auditoría</value>
+  </data>
+  <data name="FeatureAuditGroupSecurityExamples" xml:space="preserve">
+    <value>Salida segura, consultas protegidas contra inyección, secretos fuera del código</value>
+  </data>
+  <data name="FeatureAuditGroupPrivacy" xml:space="preserve">
+    <value>Privacidad y cumplimiento</value>
+  </data>
+  <data name="FeatureAuditGroupPrivacyExamples" xml:space="preserve">
+    <value>Política de privacidad, consentimiento de cookies, ver, descargar y borrar mis datos</value>
+  </data>
+  <data name="FeatureAuditGroupObservability" xml:space="preserve">
+    <value>Observabilidad</value>
+  </data>
+  <data name="FeatureAuditGroupObservabilityExamples" xml:space="preserve">
+    <value>Registros en un solo lugar, seguimiento de errores, comprobaciones de estado, disponibilidad</value>
+  </data>
+  <data name="FeatureAuditGroupReleases" xml:space="preserve">
+    <value>Versiones y actualizaciones</value>
+  </data>
+  <data name="FeatureAuditGroupReleasesExamples" xml:space="preserve">
+    <value>Actualización forzada, aviso de actualización, feature flags</value>
+  </data>
+  <data name="FeatureAuditGroupPerformance" xml:space="preserve">
+    <value>Rendimiento y escala</value>
+  </data>
+  <data name="FeatureAuditGroupPerformanceExamples" xml:space="preserve">
+    <value>Primera pantalla rápida, CDN, compresión, carga diferida</value>
+  </data>
+  <data name="FeatureAuditGroupSeo" xml:space="preserve">
+    <value>SEO y crecimiento</value>
+  </data>
+  <data name="FeatureAuditGroupSeoExamples" xml:space="preserve">
+    <value>Páginas que leen los buscadores, vistas previas de enlaces, mapa del sitio, analítica</value>
+  </data>
+  <data name="FeatureAuditGroupTesting" xml:space="preserve">
+    <value>Pruebas y calidad</value>
+  </data>
+  <data name="FeatureAuditGroupTestingExamples" xml:space="preserve">
+    <value>Pruebas unitarias, de integración y de interfaz, comprobaciones antes de fusionar</value>
+  </data>
+  <data name="FeatureAuditGroupDevOps" xml:space="preserve">
+    <value>DevOps y entrega</value>
+  </data>
+  <data name="FeatureAuditGroupDevOpsExamples" xml:space="preserve">
+    <value>CI/CD, un entorno de pruebas, tu dominio, contenedores</value>
+  </data>
+  <data name="FeatureAuditGroupAiReady" xml:space="preserve">
+    <value>Desarrollo listo para IA</value>
+  </data>
+  <data name="FeatureAuditGroupAiReadyExamples" xml:space="preserve">
+    <value>Instrucciones y skills para agentes de IA, sin atarte a una empresa de IA</value>
+  </data>
+  <data name="FeatureAuditGroupIntegrations" xml:space="preserve">
+    <value>Integraciones y colaboración</value>
+  </data>
+  <data name="FeatureAuditGroupIntegrationsExamples" xml:space="preserve">
+    <value>Slack y Teams, Zapier y n8n, sincronización de calendario</value>
+  </data>
+  <data name="FeatureAuditGroupArchitecture" xml:space="preserve">
+    <value>Arquitectura</value>
+  </data>
+  <data name="FeatureAuditGroupArchitectureExamples" xml:space="preserve">
+    <value>Una base de código para todas las plataformas, una biblioteca de componentes</value>
+  </data>
+  <data name="FeatureAuditPrivacyOwnAi" xml:space="preserve">
+    <value>Lo lee tu propia IA</value>
+  </data>
+  <data name="FeatureAuditPrivacyOwnAiText" xml:space="preserve">
+    <value>El agente que ya usas lee tu código, según las condiciones de tu proveedor de IA, como en cualquier otra tarea. La skill no involucra a nadie más.</value>
+  </data>
+  <data name="FeatureAuditPrivacyNothing" xml:space="preserve">
+    <value>Nada nos llega</value>
+  </data>
+  <data name="FeatureAuditPrivacyNothingText" xml:space="preserve">
+    <value>Sin telemetría ni registros por nuestra parte: no se nos envía nada sobre la revisión. Solo la comprobación de encaje que ofrece al final nos consulta, si dices que sí, y nunca envía tu código.</value>
+  </data>
+  <data name="FeatureAuditPrivacyReads" xml:space="preserve">
+    <value>Solo lee</value>
+  </data>
+  <data name="FeatureAuditPrivacyReadsText" xml:space="preserve">
+    <value>No instala, compila, ejecuta ni despliega nada, y no cambia ninguno de tus archivos.</value>
+  </data>
+  <data name="FeatureAuditPrivacyFile" xml:space="preserve">
+    <value>Un archivo en tu ordenador</value>
+  </data>
+  <data name="FeatureAuditPrivacyFileText" xml:space="preserve">
+    <value>El informe es un único archivo HTML que tu agente guarda en tu ordenador y abre en tu navegador.</value>
+  </data>
+  <data name="FeatureAuditQuestionFree" xml:space="preserve">
+    <value>¿Es gratis?</value>
+  </data>
+  <data name="FeatureAuditAnswerFree" xml:space="preserve">
+    <value>Sí. Ejecutarla usa tu propio agente de IA, así que cuenta en tu plan de IA o en tu uso de la API como cualquier otra tarea que le encargues.</value>
+  </data>
+  <data name="FeatureAuditQuestionStacks" xml:space="preserve">
+    <value>¿Con qué lenguajes y stacks funciona?</value>
+  </data>
+  <data name="FeatureAuditAnswerStacks" xml:space="preserve">
+    <value>Con cualquiera. Lee lo que hay, tanto si lo escribiste a mano como si lo construiste con un agente de IA o lo creaste en un creador alojado como Lovable, Bolt, Replit, Base44 o v0. Un creador alojado guarda tu código en su plataforma: primero expórtalo a GitHub o descárgalo, y la skill te dice cómo.</value>
+  </data>
+  <data name="FeatureAuditQuestionAll" xml:space="preserve">
+    <value>¿Necesita mi app todo esto antes de publicarse?</value>
+  </data>
+  <data name="FeatureAuditAnswerAll" xml:space="preserve">
+    <value>No. Una primera versión necesita aquello sin lo que sus primeros usuarios no pueden pasar. Los pesos muestran lo que más importa, así que añades el resto a medida que tu app crece, esté en la etapa que esté.</value>
+  </data>
+  <data name="FeatureAuditQuestionChanges" xml:space="preserve">
+    <value>¿Cambia mi código?</value>
+  </data>
+  <data name="FeatureAuditAnswerChanges" xml:space="preserve">
+    <value>No. Solo lee tus archivos. El único archivo que escribe es su informe, que mantiene fuera de lo que git registra.</value>
+  </data>
+  <data name="FeatureAuditQuestionYourself" xml:space="preserve">
+    <value>¿Por qué algunas funciones dicen que las revises tú mismo?</value>
+  </data>
+  <data name="FeatureAuditAnswerYourself" xml:space="preserve">
+    <value>Algunas cosas no están en el código: si las copias de seguridad se ejecutan en tu proveedor de alojamiento, una prueba de penetración, una página de estado, los registros DNS de tu correo. Tu propio agente de IA también puede planificarlas y revisarlas, pero para ellas necesita más que tu código fuente, así que quedan fuera de esta skill. El informe las lista aparte, indica dónde se decide cada una y las deja fuera de la puntuación.</value>
+  </data>
+  <data name="FeatureAuditQuestionScore" xml:space="preserve">
+    <value>¿Cómo se calcula la puntuación?</value>
+  </data>
+  <data name="FeatureAuditAnswerScore" xml:space="preserve">
+    <value>Cada función tiene un peso, de 1 para lo deseable a 5 para cuando los usuarios o el negocio salen perjudicados sin ella. La puntuación de cada grupo cuenta lo que tiene tu proyecto según ese peso, igual que Lighthouse puntúa una página.</value>
+  </data>
+  <data name="FeatureAuditQuestionWho" xml:space="preserve">
+    <value>¿Quién la hace?</value>
+  </data>
+  <data name="FeatureAuditAnswerWho" xml:space="preserve">
+    <value>El equipo que está detrás de bit Fabric. Está en el repositorio público de bit Fabric en GitHub, donde puedes leer cada línea antes de ejecutarla.</value>
+  </data>
+  <data name="FeatureAuditQuestionEnd" xml:space="preserve">
+    <value>¿Qué ofrece al final?</value>
+  </data>
+  <data name="FeatureAuditAnswerEnd" xml:space="preserve">
+    <value>Comprobar, como un revisor escéptico, si bit Fabric encaja con tu proyecto, y su veredicto puede ser que no. Solo si dices que sí, tu IA consulta el servidor MCP público de bit Fabric, con una breve descripción de tu negocio y de tu app, nunca tu código ni nada que te identifique, y lee la licencia y el código de bit Fabric en GitHub antes de juzgar. bit Fabric guarda, anonimizadas, las dudas sobre las que se le preguntó, y nada de su respuesta.</value>
+  </data>
 </root>

@@ -12543,4 +12543,547 @@ På under 250 ord: hvad der holder, og hvad der ikke gør, for hver af de tre, o
     <data name="MonitoringSettingSentry" xml:space="preserve">
         <value>Sentry</value>
     </data>
+  <data name="NewProjectReleasePage" xml:space="preserve">
+    <value>Se dem alle på én side</value>
+  </data>
+  <data name="ReleasesEyebrow" xml:space="preserve">
+    <value>Udgivelsesnoter</value>
+  </data>
+  <data name="ReleasesPageTitle" xml:space="preserve">
+    <value>Nyheder i bit Fabric</value>
+  </data>
+  <data name="ReleasesPageDescription" xml:space="preserve">
+    <value>Alle versioner af bit Fabric, nyeste først, hver med det, den giver dig, fortalt i almindelige ord.</value>
+  </data>
+  <data name="ReleasesVersionTitle" xml:space="preserve">
+    <value>Nyheder i bit Fabric {0}</value>
+  </data>
+  <data name="ReleasesVersionDescription" xml:space="preserve">
+    <value>Det nye for dig i bit Fabric {0}, udgivet {1}, fortalt i almindelige ord.</value>
+  </data>
+  <data name="ReleasesReleasedOn" xml:space="preserve">
+    <value>Udgivet {0}</value>
+  </data>
+  <data name="ReleasesPrerelease" xml:space="preserve">
+    <value>Forhåndsudgivelse</value>
+  </data>
+  <data name="ReleasesEveryVersion" xml:space="preserve">
+    <value>Alle versioner</value>
+  </data>
+  <data name="MonitoringSampleTitle" xml:space="preserve">
+    <value>Dette er et eksempel på, hvad du får</value>
+  </data>
+  <data name="MonitoringSampleText" xml:space="preserve">
+    <value>Log ind for at overvåge din egen app på samme måde, med sikkerheds-, ydeevne- og SEO-scannerne og meget mere.</value>
+  </data>
+  <data name="MonitoringSampleUntilThen" xml:space="preserve">
+    <value>Indtil da er her et eksempel på, hvad du vil se</value>
+  </data>
+  <data name="MonitoringJoinsItsProject" xml:space="preserve">
+    <value>Hvis appen allerede er et af dit teams projekter, kommer den med i det projekt, når du godkender.</value>
+  </data>
+  <data name="MonitoringNamedAfterItsAddress" xml:space="preserve">
+    <value>{0} havde allerede et miljø med det navn, som dette kom med, så dette er opkaldt efter sin adresse. Du kan omdøbe det under dets Indstillinger.</value>
+  </data>
+  <data name="MonitoringInAnotherProject" xml:space="preserve">
+    <value>Denne apps bit.json angiver et andet projekt end det, du tilføjede den til, så den ligger i {0}.</value>
+  </data>
+  <data name="CliRefShare" xml:space="preserve">
+    <value>Giver en adresse på denne computer et link, der åbner på din telefon eller en kollegas computer, åbent for alle eller kun for de e-mailadresser, du vælger, indtil du stopper det.</value>
+  </data>
+  <data name="CliRefWorktree" xml:space="preserve">
+    <value>Giver hver opgave sin egen mappe og branch ud fra en opdateret main, viser dem med deres ændringer og pull requests og fjerner en for altid, selv mens en app stadig kører fra den.</value>
+  </data>
+  <data name="CliRefCheck" xml:space="preserve">
+    <value>Tjekker en ændring før dens pull request: formateringen, om api'et stadig virker med de appversioner, dine brugere kører, og de tests, der dækker ændringen.</value>
+  </data>
+  <data name="CliRefDb" xml:space="preserve">
+    <value>Nulstiller udviklingsdatabasen, så appens næste start opretter den og fylder den med data igen, eller åbner den i DbGate.</value>
+  </data>
+  <data name="CliRefOutdated" xml:space="preserve">
+    <value>Viser de versioner, dit projekt fastlåser, som der er kommet en nyere af, pakker, GitHub Actions og SDK'et til C# .NET, hver med sin fil og linje, og dem, der bevidst holdes tilbage, med begrundelsen.</value>
+  </data>
+  <data name="LicenseProjectNameInvalid" xml:space="preserve">
+    <value>Projektnavnet i dette link er ikke et, som bit giver et projekt: kun bogstaver, cifre, understregninger og punktummer. Kør bit license i projektets mappe for at få et nyt link.</value>
+  </data>
+  <data name="GrowthOverviewTab" xml:space="preserve">
+    <value>Oversigt</value>
+  </data>
+  <data name="GrowthProjectsLoading" xml:space="preserve">
+    <value>Indlæser projekter…</value>
+  </data>
+  <data name="GrowthProjectsLoaded" xml:space="preserve">
+    <value>{0} projekter mere, {1} indtil nu.</value>
+  </data>
+  <data name="GrowthProjectsNone" xml:space="preserve">
+    <value>Der blev ikke lavet noget projekt i denne periode.</value>
+  </data>
+  <data name="GrowthProjectsEnd" xml:space="preserve">
+    <value>Det er alle projekter fra denne periode.</value>
+  </data>
+  <data name="GrowthProjectsError" xml:space="preserve">
+    <value>Projekterne kunne ikke indlæses.</value>
+  </data>
+  <data name="GrowthProjectMadeOn" xml:space="preserve">
+    <value>Lavet {0}, {1}</value>
+  </data>
+  <data name="GrowthProjectTrialEnds" xml:space="preserve">
+    <value>Prøveperioden slutter</value>
+  </data>
+  <data name="GrowthProjectTrialEnded" xml:space="preserve">
+    <value>Prøveperioden sluttede</value>
+  </data>
+  <data name="GrowthProjectLicensedOn" xml:space="preserve">
+    <value>Licenseret den</value>
+  </data>
+  <data name="GrowthProjectTeam" xml:space="preserve">
+    <value>Team</value>
+  </data>
+  <data name="GrowthProjectCountry" xml:space="preserve">
+    <value>Land</value>
+  </data>
+  <data name="GrowthProjectOptions" xml:space="preserve">
+    <value>Indstillinger, det blev lavet med</value>
+  </data>
+  <data name="GrowthProjectNoOptions" xml:space="preserve">
+    <value>Dets indstillinger blev ikke delt.</value>
+  </data>
+  <data name="ReconnectConnectionLost" xml:space="preserve">
+    <value>Forbindelsen blev afbrudt</value>
+  </data>
+  <data name="ReconnectReconnecting" xml:space="preserve">
+    <value>Genopretter forbindelsen...</value>
+  </data>
+  <data name="ReconnectReconnectingAttempt" xml:space="preserve">
+    <value>Genopretter forbindelsen, forsøg {0}...</value>
+  </data>
+  <data name="ReconnectFailed" xml:space="preserve">
+    <value>Kan ikke nå serveren</value>
+  </data>
+  <data name="ReconnectRejected" xml:space="preserve">
+    <value>Serveren afsluttede denne sides session</value>
+  </data>
+  <data name="ReconnectPaused" xml:space="preserve">
+    <value>Forbindelsen er sat på pause</value>
+  </data>
+  <data name="ReconnectResumeFailed" xml:space="preserve">
+    <value>Forbindelsen kunne ikke genoptages</value>
+  </data>
+  <data name="ReconnectReload" xml:space="preserve">
+    <value>Genindlæs</value>
+  </data>
+  <data name="ReconnectResume" xml:space="preserve">
+    <value>Genoptag</value>
+  </data>
+  <data name="AppMenuProduct" xml:space="preserve">
+    <value>Produkt</value>
+  </data>
+  <data name="AppMenuProductGives" xml:space="preserve">
+    <value>Hvad din app kommer med, og hvordan den bliver ved med at køre</value>
+  </data>
+  <data name="AppMenuPricingGives" xml:space="preserve">
+    <value>Dit første projekt er gratis</value>
+  </data>
+  <data name="AppMenuWorkbenchGives" xml:space="preserve">
+    <value>Se, hvad din AI laver, før det udgives</value>
+  </data>
+  <data name="AppMenuWorkbenchNote" xml:space="preserve">
+    <value>Du får dem i dit eget projekt, og deres arbejde gemmes i dit eget repository, uanset hvilken AI du bruger. Disse tre er demoer.</value>
+  </data>
+  <data name="AppMenuWorkbenchPages" xml:space="preserve">
+    <value>Sider</value>
+  </data>
+  <data name="AppMenuWorkbenchProgress" xml:space="preserve">
+    <value>Fremskridt</value>
+  </data>
+  <data name="AppMenuWorkbenchPagesLine" xml:space="preserve">
+    <value>Din AI designer med rigtige komponenter, før den bygger resten</value>
+  </data>
+  <data name="AppMenuWorkbenchProgressLine" xml:space="preserve">
+    <value>Ikke en sort-hvid chat: se hvert trin, og giv feedback</value>
+  </data>
+  <data name="AppMenuWorkbenchBoards" xml:space="preserve">
+    <value>Tavler (Artifacts)</value>
+  </data>
+  <data name="AppMenuWorkbenchBoardsLine" xml:space="preserve">
+    <value>Interaktive produktdokumenter til dine beslutninger</value>
+  </data>
+  <data name="AppMenuCompany" xml:space="preserve">
+    <value>Virksomhed</value>
+  </data>
+  <data name="AppMenuCompanyGives" xml:space="preserve">
+    <value>Hvem vi er, og hvad vi lover dig</value>
+  </data>
+  <data name="AppMenuManagementGives" xml:space="preserve">
+    <value>Personerne, deres adgang og appens indstillinger</value>
+  </data>
+  <data name="AppMenuMainMenu" xml:space="preserve">
+    <value>Hovedmenu</value>
+  </data>
+  <data name="AppMenuTitle" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+  <data name="AppMenuTermsLine" xml:space="preserve">
+    <value>Dine data, dine rettigheder og licensen</value>
+  </data>
+  <data name="FeatureAuditWindowsPowerShell" xml:space="preserve">
+    <value>Windows (PowerShell)</value>
+  </data>
+  <data name="FeatureAuditPageTitle" xml:space="preserve">
+    <value>Feature Audit: tjek din app mod den nye standard med din egen AI</value>
+  </data>
+  <data name="FeatureAuditPageDescription" xml:space="preserve">
+    <value>En gratis skill til din egen AI-agent. Den tjekker dit projekt mod næsten 500 funktioner, som nutidens apps forventes at have, og viser, hvad der mangler, på din egen computer.</value>
+  </data>
+  <data name="FeatureAuditShareCardAlt" xml:space="preserve">
+    <value>Feature Audit. Apps har en ny standard. Hæv barren for din. En gratis skill til din AI-agent: næsten 500 funktioner, ethvert sprog og enhver stak.</value>
+  </data>
+  <data name="FeatureAuditEyebrow" xml:space="preserve">
+    <value>Feature Audit, en gratis skill til din AI-agent</value>
+  </data>
+  <data name="FeatureAuditTitleLine1" xml:space="preserve">
+    <value>Apps har en ny standard.</value>
+  </data>
+  <data name="FeatureAuditTitleLine2" xml:space="preserve">
+    <value>Hæv barren for din.</value>
+  </data>
+  <data name="FeatureAuditLead" xml:space="preserve">
+    <value>Med AI kan alle bygge en app. En god nok app holder ikke længere på sine brugere: de bygger deres egen eller skifter til en konkurrent, der bygger efter standarden for 2027.</value>
+  </data>
+  <data name="FeatureAuditSeeOnGitHub" xml:space="preserve">
+    <value>Se den på GitHub</value>
+  </data>
+  <data name="FeatureAuditFactFree" xml:space="preserve">
+    <value>Gratis</value>
+  </data>
+  <data name="FeatureAuditFactAnyStack" xml:space="preserve">
+    <value>Ethvert sprog og enhver stak</value>
+  </data>
+  <data name="FeatureAuditFactNoTelemetry" xml:space="preserve">
+    <value>Ingen telemetri eller logs hos os</value>
+  </data>
+  <data name="FeatureAuditQrLarge" xml:space="preserve">
+    <value>QR-koden i stor størrelse</value>
+  </data>
+  <data name="FeatureAuditQrAlt" xml:space="preserve">
+    <value>QR-kode, der åbner {0}</value>
+  </data>
+  <data name="FeatureAuditQrScan" xml:space="preserve">
+    <value>Scan for at åbne den på din telefon</value>
+  </data>
+  <data name="FeatureAuditWhyTitle" xml:space="preserve">
+    <value>Barren er flyttet</value>
+  </data>
+  <data name="FeatureAuditWhyLead" xml:space="preserve">
+    <value>AI har gjort det hurtigt og billigt at bygge, og folk forventer nu mere af hver app, ikke mindre.</value>
+  </data>
+  <data name="FeatureAuditChecksTitle" xml:space="preserve">
+    <value>Næsten 500 funktioner i 21 grupper</value>
+  </data>
+  <data name="FeatureAuditChecksLead" xml:space="preserve">
+    <value>Hver funktion har en vægt fra 1, rart at have, til 5, hvor brugerne eller forretningen tager skade uden den, så det vigtigste kommer først. Dine egne forretningsfunktioner er ikke på listen: kun det, enhver seriøs app har brug for.</value>
+  </data>
+  <data name="FeatureAuditHowTitle" xml:space="preserve">
+    <value>Tre trin til din rapport</value>
+  </data>
+  <data name="FeatureAuditStepInstallText" xml:space="preserve">
+    <value>Tre filer lægges der, hvor din agent læser sine skills. Én sætning til din agent klarer det for dig.</value>
+  </data>
+  <data name="FeatureAuditStepRun" xml:space="preserve">
+    <value>Kør den</value>
+  </data>
+  <data name="FeatureAuditStepRunText" xml:space="preserve">
+    <value>Bed din agent om at køre feature-audit. Den læser din kode, konfiguration og dokumentation og tjekker hver funktion med de beviser, den fandt.</value>
+  </data>
+  <data name="FeatureAuditStepRead" xml:space="preserve">
+    <value>Læs din rapport</value>
+  </data>
+  <data name="FeatureAuditStepReadText" xml:space="preserve">
+    <value>En side på din egen computer: en score for hver gruppe, de huller, der skal lukkes først, og det, koden ikke kan vise, f.eks. en penetrationstest eller din e-mails DNS-poster.</value>
+  </data>
+  <data name="FeatureAuditReportExample" xml:space="preserve">
+    <value>Et eksempel på rapporten</value>
+  </data>
+  <data name="FeatureAuditReportHas" xml:space="preserve">
+    <value>{0} på plads</value>
+  </data>
+  <data name="FeatureAuditReportMissing" xml:space="preserve">
+    <value>{0} mangler</value>
+  </data>
+  <data name="FeatureAuditReportCheck" xml:space="preserve">
+    <value>{0} skal du selv tjekke</value>
+  </data>
+  <data name="FeatureAuditReportFirst" xml:space="preserve">
+    <value>Luk disse først</value>
+  </data>
+  <data name="FeatureAuditReportOwnData" xml:space="preserve">
+    <value>Brugere har kun adgang til deres egne data</value>
+  </data>
+  <data name="FeatureAuditWeightOf" xml:space="preserve">
+    <value>Vægt {0} af 5</value>
+  </data>
+  <data name="FeatureAuditWeight" xml:space="preserve">
+    <value>Vægt {0}</value>
+  </data>
+  <data name="FeatureAuditReportPasswordReset" xml:space="preserve">
+    <value>Nulstilling af adgangskode</value>
+  </data>
+  <data name="FeatureAuditReportNote" xml:space="preserve">
+    <value>Et eksempel. Din kommer fra din egen kode.</value>
+  </data>
+  <data name="FeatureAuditPrivateTitle" xml:space="preserve">
+    <value>Kun din egen AI læser din kode</value>
+  </data>
+  <data name="FeatureAuditPrivateLead" xml:space="preserve">
+    <value>Skillen er almindelig tekst, som din agent følger. Du kan læse det hele, før du kører den.</value>
+  </data>
+  <data name="FeatureAuditInstallTitle" xml:space="preserve">
+    <value>Installer den på et minut</value>
+  </data>
+  <data name="FeatureAuditInstallLead" xml:space="preserve">
+    <value>Tre filer i dit projekt, der hvor din agent læser sine skills.</value>
+  </data>
+  <data name="FeatureAuditAskAgent" xml:space="preserve">
+    <value>Spørg din agent</value>
+  </data>
+  <data name="FeatureAuditAskAgentText" xml:space="preserve">
+    <value>Indsæt dette i din agents chat i dit projekt. Den henter filerne og lægger dem der, hvor den læser skills.</value>
+  </data>
+  <data name="FeatureAuditCopyYourself" xml:space="preserve">
+    <value>Eller kopiér dem selv</value>
+  </data>
+  <data name="FeatureAuditCopyYourselfText" xml:space="preserve">
+    <value>Kør én linje i dit projekts mappe.</value>
+  </data>
+  <data name="FeatureAuditOtherAgents" xml:space="preserve">
+    <value>Andre agenter</value>
+  </data>
+  <data name="FeatureAuditFolders" xml:space="preserve">
+    <value>Claude Code læser skills fra {0}. Codex, GitHub Copilot, Cursor, Gemini CLI, Antigravity, Junie og Devin læser dem fra {1}.</value>
+  </data>
+  <data name="FeatureAuditThenRun" xml:space="preserve">
+    <value>Kør den derefter</value>
+  </data>
+  <data name="FeatureAuditThenRunTell" xml:space="preserve">
+    <value>Åbn dit projekt i din agent, og sig til den:</value>
+  </data>
+  <data name="FeatureAuditThenRunText" xml:space="preserve">
+    <value>Den læser din kode, tjekker hver funktion og åbner rapporten i din browser. En ny session holder gennemgangen for sig selv.</value>
+  </data>
+  <data name="FeatureAuditFinalTitle" xml:space="preserve">
+    <value>Tjek din app mod den nye standard</value>
+  </data>
+  <data name="FeatureAuditFinalText" xml:space="preserve">
+    <value>Tre filer, én sætning til din agent og en rapport på din egen computer.</value>
+  </data>
+  <data name="FeatureAuditShowQr" xml:space="preserve">
+    <value>Vis denne sides QR-kode</value>
+  </data>
+  <data name="FeatureAuditIntro" xml:space="preserve">
+    <value>{0} er en gratis skill, som din egen AI-agent kører på dit projekt. Den tjekker koden mod næsten 500 funktioner, som nutidens apps forventes at have, fra totrinslogin og tvungen opdatering til pushnotifikationer og GDPR-rettigheder, og viser dig på én side, hvad der mangler, og hvad du skal tilføje først.</value>
+  </data>
+  <data name="FeatureAuditWhyFast" xml:space="preserve">
+    <value>Det er blevet hurtigt at bygge</value>
+  </data>
+  <data name="FeatureAuditWhyFastText" xml:space="preserve">
+    <value>En AI-agent gør en idé til en fungerende app på få dage, for dine kunder og konkurrenter lige så meget som for dig.</value>
+  </data>
+  <data name="FeatureAuditWhyExpectations" xml:space="preserve">
+    <value>Forventningerne er steget</value>
+  </data>
+  <data name="FeatureAuditWhyExpectationsText" xml:space="preserve">
+    <value>Totrinslogin, en app på alle platforme, notifikationer, offlinebrug, en kopi af deres data på forespørgsel, en statusside, når noget går i stykker: det, kun de bedste produkter havde, er det, brugerne nu forventer.</value>
+  </data>
+  <data name="FeatureAuditWhyReach" xml:space="preserve">
+    <value>Tjekket er inden for rækkevidde</value>
+  </data>
+  <data name="FeatureAuditWhyReachText" xml:space="preserve">
+    <value>Den samme AI kan gennemgå det hele i din egen kode på én gang, uden at du ansætter nogen, og fortælle dig, hvad der mangler, før dine brugere gør det.</value>
+  </data>
+  <data name="FeatureAuditGroupPlatforms" xml:space="preserve">
+    <value>Platforme &amp; enheder</value>
+  </data>
+  <data name="FeatureAuditGroupPlatformsExamples" xml:space="preserve">
+    <value>Web-, Android-, iOS-, Windows- og macOS-apps, deep links, installerbar webapp</value>
+  </data>
+  <data name="FeatureAuditGroupIdentityExamples" xml:space="preserve">
+    <value>Nulstilling af adgangskode, totrinslogin, adgangsnøgler, login med sociale medier, slet min konto</value>
+  </data>
+  <data name="FeatureAuditGroupAccess" xml:space="preserve">
+    <value>Adgang &amp; lejere</value>
+  </data>
+  <data name="FeatureAuditGroupAccessExamples" xml:space="preserve">
+    <value>Roller, hver handling tjekket på serveren, multi-tenancy</value>
+  </data>
+  <data name="FeatureAuditGroupData" xml:space="preserve">
+    <value>Data &amp; lagring</value>
+  </data>
+  <data name="FeatureAuditGroupDataExamples" xml:space="preserve">
+    <value>Migrationer, validering på serveren, redigeringskonflikter, fillagring</value>
+  </data>
+  <data name="FeatureAuditGroupBackend" xml:space="preserve">
+    <value>Backend &amp; API'er</value>
+  </data>
+  <data name="FeatureAuditGroupBackendExamples" xml:space="preserve">
+    <value>Baggrundsjob og planlagte job, opdateringer i realtid, genforsøg</value>
+  </data>
+  <data name="FeatureAuditGroupAi" xml:space="preserve">
+    <value>AI-funktioner</value>
+  </data>
+  <data name="FeatureAuditGroupAiExamples" xml:space="preserve">
+    <value>En assistent, der handler inden for brugerens rettigheder, streaming, tale</value>
+  </data>
+  <data name="FeatureAuditGroupExperience" xml:space="preserve">
+    <value>Oplevelse &amp; sprog</value>
+  </data>
+  <data name="FeatureAuditGroupExperienceExamples" xml:space="preserve">
+    <value>Responsive skærme, sprog, tilgængelighed, mørk tilstand</value>
+  </data>
+  <data name="FeatureAuditGroupMessagingExamples" xml:space="preserve">
+    <value>Transaktionelle e-mails, pushnotifikationer, sms'er</value>
+  </data>
+  <data name="FeatureAuditGroupPaymentsExamples" xml:space="preserve">
+    <value>Abonnementer, fakturaer, moms, håndterede betalingshændelser</value>
+  </data>
+  <data name="FeatureAuditGroupAdmin" xml:space="preserve">
+    <value>Administration &amp; support</value>
+  </data>
+  <data name="FeatureAuditGroupAdminExamples" xml:space="preserve">
+    <value>Administrationspanel, brugeradministration, revisionslog</value>
+  </data>
+  <data name="FeatureAuditGroupSecurityExamples" xml:space="preserve">
+    <value>Sikkert output, injektionssikre forespørgsler, hemmeligheder holdt ude af koden</value>
+  </data>
+  <data name="FeatureAuditGroupPrivacy" xml:space="preserve">
+    <value>Privatliv &amp; compliance</value>
+  </data>
+  <data name="FeatureAuditGroupPrivacyExamples" xml:space="preserve">
+    <value>Privatlivspolitik, cookiesamtykke, se, download og slet mine data</value>
+  </data>
+  <data name="FeatureAuditGroupObservability" xml:space="preserve">
+    <value>Observerbarhed</value>
+  </data>
+  <data name="FeatureAuditGroupObservabilityExamples" xml:space="preserve">
+    <value>Logs samlet ét sted, fejlsporing, tilstandstjek, oppetid</value>
+  </data>
+  <data name="FeatureAuditGroupReleases" xml:space="preserve">
+    <value>Udgivelser &amp; opdateringer</value>
+  </data>
+  <data name="FeatureAuditGroupReleasesExamples" xml:space="preserve">
+    <value>Tvungen opdatering, opdateringsprompt, feature flags</value>
+  </data>
+  <data name="FeatureAuditGroupPerformance" xml:space="preserve">
+    <value>Ydeevne &amp; skalering</value>
+  </data>
+  <data name="FeatureAuditGroupPerformanceExamples" xml:space="preserve">
+    <value>Hurtig første skærm, CDN, komprimering, lazy loading</value>
+  </data>
+  <data name="FeatureAuditGroupSeo" xml:space="preserve">
+    <value>SEO &amp; vækst</value>
+  </data>
+  <data name="FeatureAuditGroupSeoExamples" xml:space="preserve">
+    <value>Sider, som søgemaskiner læser, linkforhåndsvisninger, sitemap, analyse</value>
+  </data>
+  <data name="FeatureAuditGroupTesting" xml:space="preserve">
+    <value>Test &amp; kvalitet</value>
+  </data>
+  <data name="FeatureAuditGroupTestingExamples" xml:space="preserve">
+    <value>Unit-, integrations- og UI-tests, tjek før merge</value>
+  </data>
+  <data name="FeatureAuditGroupDevOps" xml:space="preserve">
+    <value>DevOps &amp; levering</value>
+  </data>
+  <data name="FeatureAuditGroupDevOpsExamples" xml:space="preserve">
+    <value>CI/CD, et testmiljø, dit domæne, containere</value>
+  </data>
+  <data name="FeatureAuditGroupAiReady" xml:space="preserve">
+    <value>AI-klar udvikling</value>
+  </data>
+  <data name="FeatureAuditGroupAiReadyExamples" xml:space="preserve">
+    <value>Instruktioner og skills til AI-agenter, ikke bundet til ét AI-firma</value>
+  </data>
+  <data name="FeatureAuditGroupIntegrations" xml:space="preserve">
+    <value>Integrationer &amp; samarbejde</value>
+  </data>
+  <data name="FeatureAuditGroupIntegrationsExamples" xml:space="preserve">
+    <value>Slack og Teams, Zapier og n8n, kalendersynkronisering</value>
+  </data>
+  <data name="FeatureAuditGroupArchitecture" xml:space="preserve">
+    <value>Arkitektur</value>
+  </data>
+  <data name="FeatureAuditGroupArchitectureExamples" xml:space="preserve">
+    <value>Én kodebase til alle platforme, ét komponentbibliotek</value>
+  </data>
+  <data name="FeatureAuditPrivacyOwnAi" xml:space="preserve">
+    <value>Din egen AI læser den</value>
+  </data>
+  <data name="FeatureAuditPrivacyOwnAiText" xml:space="preserve">
+    <value>Den agent, du allerede bruger, læser din kode på din AI-udbyders vilkår, som ved enhver anden opgave. Skillen inddrager ingen andre.</value>
+  </data>
+  <data name="FeatureAuditPrivacyNothing" xml:space="preserve">
+    <value>Intet når frem til os</value>
+  </data>
+  <data name="FeatureAuditPrivacyNothingText" xml:space="preserve">
+    <value>Ingen telemetri og ingen logs hos os: intet om gennemgangen sendes til os. Kun det tjek af, om vi passer til dig, som den tilbyder til sidst, spørger os, hvis du siger ja, og det sender aldrig din kode.</value>
+  </data>
+  <data name="FeatureAuditPrivacyReads" xml:space="preserve">
+    <value>Den læser kun</value>
+  </data>
+  <data name="FeatureAuditPrivacyReadsText" xml:space="preserve">
+    <value>Den installerer, bygger, kører eller udruller ikke noget og ændrer ingen af dine filer.</value>
+  </data>
+  <data name="FeatureAuditPrivacyFile" xml:space="preserve">
+    <value>En fil på din computer</value>
+  </data>
+  <data name="FeatureAuditPrivacyFileText" xml:space="preserve">
+    <value>Rapporten er én HTML-fil, som din agent gemmer på din computer og åbner i din browser.</value>
+  </data>
+  <data name="FeatureAuditQuestionFree" xml:space="preserve">
+    <value>Er den gratis?</value>
+  </data>
+  <data name="FeatureAuditAnswerFree" xml:space="preserve">
+    <value>Ja. Når du kører den, bruger den din egen AI-agent, så det tæller på dit AI-abonnement eller dit API-forbrug som enhver anden opgave, du giver den.</value>
+  </data>
+  <data name="FeatureAuditQuestionStacks" xml:space="preserve">
+    <value>Hvilke sprog og stakke virker den med?</value>
+  </data>
+  <data name="FeatureAuditAnswerStacks" xml:space="preserve">
+    <value>Alle. Den læser det, der er, uanset om du skrev det i hånden, byggede det med en AI-agent eller lavede det i en hostet builder som Lovable, Bolt, Replit, Base44 eller v0. En hostet builder holder din kode på sin platform: eksportér den til GitHub, eller download den først, så fortæller skillen dig hvordan.</value>
+  </data>
+  <data name="FeatureAuditQuestionAll" xml:space="preserve">
+    <value>Skal min app have det hele, før den går live?</value>
+  </data>
+  <data name="FeatureAuditAnswerAll" xml:space="preserve">
+    <value>Nej. En første version skal have det, dens første brugere ikke kan undvære. Vægtene viser, hvad der betyder mest, så du tilføjer resten, efterhånden som din app vokser, uanset hvilket stadie den er på.</value>
+  </data>
+  <data name="FeatureAuditQuestionChanges" xml:space="preserve">
+    <value>Ændrer den min kode?</value>
+  </data>
+  <data name="FeatureAuditAnswerChanges" xml:space="preserve">
+    <value>Nej. Den læser kun dine filer. Den eneste fil, den skriver, er dens rapport, som den holder uden for det, git opfanger.</value>
+  </data>
+  <data name="FeatureAuditQuestionYourself" xml:space="preserve">
+    <value>Hvorfor står der ved nogle funktioner, at du selv skal tjekke dem?</value>
+  </data>
+  <data name="FeatureAuditAnswerYourself" xml:space="preserve">
+    <value>Nogle ting findes ikke i koden: om der tages backup hos din hostingudbyder, en penetrationstest, en statusside, din e-mails DNS-poster. Din egen AI-agent kan også planlægge og tjekke dem, men den skal bruge mere end din kildekode til det, så de ligger uden for denne skill. Rapporten viser dem for sig, siger, hvor hver af dem afgøres, og holder dem uden for scoren.</value>
+  </data>
+  <data name="FeatureAuditQuestionScore" xml:space="preserve">
+    <value>Hvordan beregnes scoren?</value>
+  </data>
+  <data name="FeatureAuditAnswerScore" xml:space="preserve">
+    <value>Hver funktion har en vægt, fra 1 for rart at have til 5 for, at brugerne eller forretningen tager skade uden den. Hver gruppes score tæller det, dit projekt har, efter den vægt, sådan som Lighthouse scorer en side.</value>
+  </data>
+  <data name="FeatureAuditQuestionWho" xml:space="preserve">
+    <value>Hvem laver den?</value>
+  </data>
+  <data name="FeatureAuditAnswerWho" xml:space="preserve">
+    <value>Teamet bag bit Fabric. Den ligger i bit Fabrics offentlige repository på GitHub, hvor du kan læse hver eneste linje af den, før du kører den.</value>
+  </data>
+  <data name="FeatureAuditQuestionEnd" xml:space="preserve">
+    <value>Hvad tilbyder den til sidst?</value>
+  </data>
+  <data name="FeatureAuditAnswerEnd" xml:space="preserve">
+    <value>At tjekke, som en skeptisk anmelder, om bit Fabric passer til dit projekt, og dens vurdering kan godt være nej. Kun hvis du siger ja, spørger din AI bit Fabrics offentlige MCP-server med en kort beskrivelse af din virksomhed og din app, aldrig din kode eller noget, der navngiver dig, og læser bit Fabrics licens og kode på GitHub, før den vurderer. bit Fabric gemmer de bekymringer, den blev spurgt om, anonymiseret, og intet af sit svar.</value>
+  </data>
 </root>
