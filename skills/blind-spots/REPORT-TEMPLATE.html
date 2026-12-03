@@ -5,148 +5,323 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- This page may load nothing from the internet: no scripts, styles, fonts, images or requests. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
 <title>Blind Spots report</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%23c7cbe0' stroke-width='4'/%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%234f46e5' stroke-width='4' stroke-linecap='round' pathLength='100' stroke-dasharray='70 100' transform='rotate(-90 16 16)'/%3E%3Ccircle cx='6.3' cy='9' r='2.6' fill='%23ff4e42'/%3E%3C/svg%3E">
 <style>
 :root {
-  color-scheme: light dark;
-  --bg: #f7f7f8;
-  --surface: #ffffff;
-  --surface-2: #f0f1f3;
-  --text: #17181c;
-  --muted: #5d6170;
-  --line: #e2e4e9;
-  --accent: #2b59c3;
-  --pass: #0a8f4a;
-  --pass-arc: #0cce6b;
-  --pass-bg: #0cce6b1f;
-  --average: #b85c00;
-  --average-arc: #ffa400;
-  --average-bg: #ffa4001f;
-  --fail: #c8231a;
-  --fail-arc: #ff4e42;
-  --fail-bg: #ff4e421a;
-  --na: #8a8f9c;
-  --na-bg: #8a8f9c1a;
-  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+  --bg: #f4f5f8;
+  --glow: rgba(99, 102, 241, .11);
+  --surface: #fff;
+  --surface-2: #f5f6f9;
+  --line: #e3e6ec;
+  --line-2: #cfd4dd;
+  --text: #0f1218;
+  --muted: #586074;
+  --accent: #4338ca;
+  --accent-soft: rgba(67, 56, 202, .1);
+  --switch: #4f46e5;
+  --pass: #05793d; --pass-ic: #10a556; --pass-arc: #0cce6b; --pass-bg: rgba(12, 206, 107, .13);
+  --avg: #9a4a00; --avg-ic: #e08600; --avg-arc: #ffa400; --avg-bg: rgba(255, 164, 0, .15);
+  --fail: #c4251c; --fail-ic: #e0362b; --fail-arc: #ff4e42; --fail-bg: rgba(255, 78, 66, .12);
+  --na: #5f6677; --na-ic: #8a90a0; --na-arc: #a3a8b5; --na-bg: rgba(138, 143, 156, .14);
+  --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 14px 34px -20px rgba(16, 24, 40, .2);
+  --dock: rgba(244, 245, 248, .86);
+  --sun: none; --moon: block;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #1d1e21;
-    --surface: #26272b;
-    --surface-2: #2e3035;
-    --text: #eceef2;
-    --muted: #a3a8b5;
-    --line: #3a3c42;
-    --accent: #8fb0ff;
-    --pass: #0cce6b;
-    --average: #ffa400;
-    --fail: #ff6b61;
+    color-scheme: dark;
+    --bg: #0b0d12; --glow: rgba(129, 140, 248, .14); --surface: #13161d; --surface-2: #1a1e27; --line: #262b36; --line-2: #383e4c;
+    --text: #eef0f5; --muted: #a3a9b8; --accent: #a5b4fc; --accent-soft: rgba(165, 180, 252, .13); --switch: #6366f1;
+    --pass: #3ddc8a; --pass-ic: #2fd17f; --pass-bg: rgba(12, 206, 107, .14);
+    --avg: #ffb547; --avg-ic: #ffa400; --avg-bg: rgba(255, 164, 0, .14);
+    --fail: #ff7d73; --fail-ic: #ff5a4f; --fail-bg: rgba(255, 78, 66, .15);
+    --na: #a3a9b8; --na-ic: #7d8494; --na-arc: #6b7280; --na-bg: rgba(138, 143, 156, .15);
+    --shadow: 0 18px 40px -26px rgba(0, 0, 0, .8); --dock: rgba(11, 13, 18, .84); --sun: block; --moon: none;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #1d1e21;
-  --surface: #26272b;
-  --surface-2: #2e3035;
-  --text: #eceef2;
-  --muted: #a3a8b5;
-  --line: #3a3c42;
-  --accent: #8fb0ff;
-  --pass: #0cce6b;
-  --average: #ffa400;
-  --fail: #ff6b61;
+  color-scheme: dark;
+  --bg: #0b0d12; --glow: rgba(129, 140, 248, .14); --surface: #13161d; --surface-2: #1a1e27; --line: #262b36; --line-2: #383e4c;
+  --text: #eef0f5; --muted: #a3a9b8; --accent: #a5b4fc; --accent-soft: rgba(165, 180, 252, .13); --switch: #6366f1;
+  --pass: #3ddc8a; --pass-ic: #2fd17f; --pass-bg: rgba(12, 206, 107, .14);
+  --avg: #ffb547; --avg-ic: #ffa400; --avg-bg: rgba(255, 164, 0, .14);
+  --fail: #ff7d73; --fail-ic: #ff5a4f; --fail-bg: rgba(255, 78, 66, .15);
+  --na: #a3a9b8; --na-ic: #7d8494; --na-arc: #6b7280; --na-bg: rgba(138, 143, 156, .15);
+  --shadow: 0 18px 40px -26px rgba(0, 0, 0, .8); --dock: rgba(11, 13, 18, .84); --sun: block; --moon: none;
 }
 * { box-sizing: border-box; }
+[hidden], .off { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 var(--sans); }
+body { margin: 0; background: radial-gradient(1100px 560px at 50% -260px, var(--glow), transparent 70%) no-repeat var(--bg); color: var(--text); font: 15px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
 a { color: var(--accent); }
-.wrap { max-width: 1040px; margin: 0 auto; padding: 24px 16px 64px; }
-.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
-.brand { font-weight: 700; letter-spacing: .02em; display: flex; align-items: center; gap: 8px; }
-.brand svg { width: 22px; height: 22px; }
-.theme { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 13px; cursor: pointer; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
-.hero { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: center; }
-.hero h1 { margin: 0 0 4px; font-size: 26px; line-height: 1.2; overflow-wrap: anywhere; }
-.meta { color: var(--muted); font-size: 13px; margin: 0 0 12px; overflow-wrap: anywhere; }
-.summary { margin: 0 0 14px; font-size: 16px; }
-.counts { display: flex; flex-wrap: wrap; gap: 8px; }
-.pill { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 600; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
-.pill.pass { background: var(--pass-bg); color: var(--pass); }
-.pill.average { background: var(--average-bg); color: var(--average); }
-.pill.fail { background: var(--fail-bg); color: var(--fail); }
-.private { margin-top: 12px; background: var(--pass-bg); color: var(--pass); white-space: normal; border-radius: 12px; }
-.ring { display: block; }
-.ring .disc { stroke: none; }
-.ring .arc { fill: none; stroke-linecap: round; transition: stroke-dasharray .8s ease; }
-.ring text { font-family: var(--mono); font-weight: 500; dominant-baseline: central; text-anchor: middle; }
-.ring.pass .disc { fill: var(--pass-bg); } .ring.pass .arc { stroke: var(--pass-arc); } .ring.pass text { fill: var(--pass); }
-.ring.average .disc { fill: var(--average-bg); } .ring.average .arc { stroke: var(--average-arc); } .ring.average text { fill: var(--average); }
-.ring.fail .disc { fill: var(--fail-bg); } .ring.fail .arc { stroke: var(--fail-arc); } .ring.fail text { fill: var(--fail); }
-.ring.na .disc { fill: var(--na-bg); } .ring.na .arc { stroke: var(--na); } .ring.na text { fill: var(--na); }
-@media (prefers-reduced-motion: reduce) { .ring .arc { transition: none; } }
-.section-title { font-size: 18px; margin: 32px 0 12px; }
-.lead { margin: -4px 0 12px; color: var(--muted); font-size: 14px; }
-.gauges { display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 18px 8px; }
-.gauge { display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: var(--text); border-radius: 12px; padding: 6px 2px; }
-.gauge:hover { background: var(--surface-2); }
-.gauge span { font-size: 13px; text-align: center; line-height: 1.3; min-height: 2.6em; }
-.legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 18px; color: var(--muted); font-size: 12px; }
-.legend i { display: inline-block; vertical-align: middle; margin-inline-end: 6px; }
-.shape { display: inline-block; width: 10px; height: 10px; flex: none; justify-self: center; }
-.shape.pass { background: var(--pass-arc); border-radius: 50%; }
-.shape.average { background: var(--average-arc); }
-.shape.fail { width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 10px solid var(--fail-arc); }
-.shape.check { background: none; border: 2px solid var(--na); border-radius: 50%; }
-.fix { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.fix li { display: grid; grid-template-columns: 12px 1fr auto; gap: 4px 12px; align-items: start; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
-.fix .shape { margin-top: 6px; }
-.fix .side { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; }
-.name { font-weight: 600; }
-.what { color: var(--muted); font-size: 14px; }
-.note { font-size: 14px; margin-top: 2px; }
-.chip { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
-.pips { display: inline-flex; gap: 3px; vertical-align: middle; }
-.pips b { width: 6px; height: 6px; border-radius: 50%; background: var(--line); }
+button, input { font: inherit; color: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ic { flex: none; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 4px 24px 48px; }
+
+/* Header */
+.top { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; letter-spacing: -.01em; }
+.mark { width: 28px; height: 28px; flex: none; }
+.mark .t { stroke: var(--line-2); } .mark .a { stroke: var(--accent); } .mark .d { fill: var(--fail-ic); }
+.icon-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--muted); cursor: pointer; transition: color .15s, border-color .15s; }
+.icon-btn:hover { color: var(--text); border-color: var(--line-2); }
+.i-sun { display: var(--sun); } .i-moon { display: var(--moon); }
+
+/* Hero */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); }
+.hero-card { overflow: hidden; }
+.hero { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 44px; padding: 40px 40px 30px; }
+.hero-ring { display: grid; justify-items: center; gap: 12px; }
+.hero-ring .ring { width: 172px; height: 172px; }
+.cap { color: var(--muted); font-size: 11.5px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; }
+.eyebrow { color: var(--accent); font-size: 12px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; }
+h1 { margin: 6px 0 12px; font-size: clamp(30px, 4.2vw, 44px); line-height: 1.08; letter-spacing: -.028em; font-weight: 750; overflow-wrap: anywhere; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--muted); font-size: 13.5px; }
+.meta span { display: inline-flex; align-items: center; gap: 7px; }
+.summary { max-width: 64ch; margin: 16px 0 0; font-size: 17px; }
+.notice { display: flex; gap: 12px; max-width: 64ch; margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: var(--accent-soft); text-align: left; }
+.notice .ic { margin-top: 3px; color: var(--accent); }
+.filters { display: grid; gap: 12px; padding: 0 40px 32px; }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.2fr); gap: 12px; }
+.tile { --c: var(--na); --c-bg: var(--na-bg); position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; min-height: 102px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface-2); text-align: left; cursor: pointer; transition: background .15s, border-color .15s, box-shadow .15s, opacity .15s, transform .15s; }
+.has { --c: var(--pass); --c-bg: var(--pass-bg); }
+.missing { --c: var(--fail); --c-bg: var(--fail-bg); }
+.check { --c: var(--na); --c-bg: var(--na-bg); }
+.tile .n { color: var(--c); font-size: 36px; font-weight: 700; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.tile.stat .n { color: var(--text); }
+.tile .l { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; font-weight: 550; line-height: 1.3; }
+button.tile:hover { border-color: var(--line-2); background: var(--surface); transform: translateY(-1px); }
+.tile[aria-pressed="true"] { border-color: var(--c); background: var(--c-bg); box-shadow: inset 0 0 0 1px var(--c); }
+.tile[aria-pressed="true"] .l { color: var(--text); }
+.tick { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--c); color: var(--surface); opacity: 0; transform: scale(.5); transition: opacity .18s, transform .18s; }
+[aria-pressed="true"] > .tick { opacity: 1; transform: none; }
+.tiles.active > [aria-pressed="false"] { opacity: .55; }
+.tiles.active > [aria-pressed="false"]:hover { opacity: 1; }
+.tile.imp { flex-direction: row; align-items: center; justify-content: flex-start; gap: 14px; }
+.tile.imp b { display: block; font-size: 15.5px; }
+.tile.imp small { display: block; color: var(--muted); font-size: 13px; }
+.tile.imp[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.tile.stat { cursor: default; }
+.sw { position: relative; flex: none; width: 46px; height: 28px; border-radius: 99px; background: var(--line-2); transition: background .2s; }
+.sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); transition: transform .2s; }
+[aria-checked="true"] .sw { background: var(--switch); }
+[aria-checked="true"] .sw::after { transform: translateX(18px); }
+.sw.sm { width: 32px; height: 20px; }
+.sw.sm::after { top: 2px; left: 2px; width: 16px; height: 16px; }
+[aria-checked="true"] .sw.sm::after { transform: translateX(12px); }
+.search { position: relative; display: flex; align-items: center; min-width: 0; }
+.search .ic { position: absolute; left: 16px; color: var(--muted); pointer-events: none; }
+.search input { width: 100%; min-width: 0; height: 50px; padding: 0 16px 0 46px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); outline: none; font-size: 15px; transition: border-color .15s, box-shadow .15s, background .15s; }
+.search input::placeholder { color: var(--muted); opacity: 1; }
+.search input:focus { border-color: var(--accent); background: var(--surface); box-shadow: 0 0 0 4px var(--accent-soft); }
+.privacy { display: flex; align-items: center; gap: 10px; margin: 0; padding: 14px 40px; border-top: 1px solid var(--line); background: var(--pass-bg); color: var(--pass); font-size: 14px; font-weight: 600; }
+
+/* Sections */
+.sec { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 16px; margin: 56px 0 16px; }
+.sec h2 { margin: 0; font-size: 24px; line-height: 1.2; letter-spacing: -.02em; }
+.sec p { margin: 6px 0 0; color: var(--muted); font-size: 14.5px; }
+.gauges { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 4px; padding: 18px; }
+.gauge { display: grid; justify-items: center; align-content: start; gap: 8px; padding: 14px 6px 10px; border-radius: 14px; color: var(--text); text-decoration: none; transition: background .15s, transform .15s; }
+.gauge:hover { background: var(--surface-2); transform: translateY(-2px); }
+.gauge .ring { width: 76px; height: 76px; }
+.gauge span { font-size: 13px; font-weight: 550; line-height: 1.3; text-align: center; }
+.legend { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 22px; padding: 14px 20px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.gchips { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; padding: 16px; }
+.gchip { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); color: var(--text); font-size: 14px; font-weight: 550; text-decoration: none; }
+.gchip:hover { border-color: var(--line-2); }
+.gchip b, .gcount { color: var(--muted); font-variant-numeric: tabular-nums; }
+.gcount { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 14px; background: var(--surface-2); font-weight: 700; }
+
+/* Rings, shapes, weights */
+.ring { display: block; flex: none; overflow: visible; }
+.ring .arc { fill: none; stroke-linecap: round; transition: stroke-dasharray 1.2s cubic-bezier(.2, .8, .2, 1), opacity .3s; }
+.pre .ring .arc { stroke-dasharray: 0 100; opacity: 0; }
+.ring text { font-family: var(--sans); font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; dominant-baseline: central; text-anchor: middle; }
+.ring.pass .trk { fill: var(--pass-bg); } .ring.pass .arc { stroke: var(--pass-arc); } .ring.pass text { fill: var(--pass); }
+.ring.average .trk { fill: var(--avg-bg); } .ring.average .arc { stroke: var(--avg-arc); } .ring.average text { fill: var(--avg); }
+.ring.fail .trk { fill: var(--fail-bg); } .ring.fail .arc { stroke: var(--fail-arc); } .ring.fail text { fill: var(--fail); }
+.ring.na .trk { fill: var(--na-bg); } .ring.na text { fill: var(--na); }
+.shape { display: inline-block; flex: none; width: 10px; height: 10px; }
+.shape.has, .shape.pass { border-radius: 50%; background: var(--pass-ic); }
+.shape.average { border-radius: 2px; background: var(--avg-ic); }
+.shape.missing, .shape.fail { width: 0; height: 0; border: 0 solid transparent; border-width: 0 6px 10px; border-bottom-color: var(--fail-ic); }
+.shape.check { border: 2px solid var(--na-ic); border-radius: 50%; }
+.pips { display: inline-flex; align-items: flex-end; gap: 2px; flex: none; height: 14px; }
+.pips b { width: 4px; border-radius: 1px; background: var(--line-2); }
+.pips b:nth-child(1) { height: 6px; } .pips b:nth-child(2) { height: 8px; } .pips b:nth-child(3) { height: 10px; } .pips b:nth-child(4) { height: 12px; } .pips b:nth-child(5) { height: 14px; }
 .pips b.on { background: var(--muted); }
-.tools { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 10px 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.tools button { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
-.tools button[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
-.tools input { flex: 1 1 180px; min-width: 0; font: inherit; font-size: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 999px; padding: 6px 14px; }
-.group { margin-top: 18px; }
-.group-head { display: flex; align-items: center; gap: 14px; padding: 16px 18px; }
-.group-head h3 { margin: 0; font-size: 17px; }
-.group-head p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
-.rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.row { display: grid; grid-template-columns: 12px 1fr auto; gap: 2px 12px; padding: 12px 18px; border-bottom: 1px solid var(--line); }
-.row:last-child { border-bottom: 0; }
-.row .shape { margin-top: 6px; }
-.row .side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-.evidence { font-family: var(--mono); font-size: 12px; color: var(--muted); overflow-wrap: anywhere; margin-top: 2px; }
-.hidden { display: none !important; }
-.cta { margin-top: 36px; display: grid; gap: 14px; }
-.cta h2 { margin: 0; font-size: 22px; line-height: 1.3; }
-.cta p { margin: 0; }
-.button { display: inline-block; justify-self: start; background: var(--accent); color: var(--surface); text-decoration: none; font-weight: 600; border-radius: 999px; padding: 10px 20px; }
-.foot { margin-top: 28px; color: var(--muted); font-size: 12px; text-align: center; }
-@media (max-width: 640px) {
-  .hero { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 16px; }
-  .counts { justify-content: center; }
-  .card { padding: 18px; }
-  .row, .fix li { grid-template-columns: 12px 1fr; }
-  .row .side, .fix li > :last-child { grid-column: 2; flex-direction: row; align-items: center; justify-self: start; }
-  .group-head { padding: 14px; }
-  .row { padding: 12px 14px; }
+
+/* Features */
+.nm { font-weight: 650; line-height: 1.35; }
+.wt { margin-top: 2px; color: var(--muted); font-size: 14px; }
+.note { margin-top: 8px; padding-left: 10px; border-left: 2px solid var(--c, var(--line-2)); font-size: 14px; }
+.ev { display: inline-flex; align-items: flex-start; gap: 6px; max-width: 100%; margin-top: 8px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); color: var(--muted); font: 12.5px/1.5 var(--mono); overflow-wrap: anywhere; }
+.ev .ic { margin-top: 3px; }
+.ev span { min-width: 0; }
+.tag { display: inline-block; margin-top: 8px; padding: 1px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; }
+.chip { display: inline-flex; align-items: center; gap: 7px; padding: 2px 10px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+.foot-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 10px; }
+.top10 { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.t10 { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 4px 14px; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); }
+.rank { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: var(--fail-bg); color: var(--fail); font-weight: 700; font-variant-numeric: tabular-nums; }
+.btn-line { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: 14px; font-weight: 600; cursor: pointer; }
+.btn-line:hover { border-color: var(--line-2); }
+.grp { overflow: hidden; scroll-margin-top: 92px; }
+.grp + .grp { margin-top: 16px; }
+.grp-h { display: flex; align-items: center; gap: 16px; padding: 18px 22px; }
+.grp-h .ring { width: 52px; height: 52px; }
+.grp-h .gt { flex: 1; min-width: 0; }
+.grp-h h3 { margin: 0; font-size: 17px; letter-spacing: -.01em; }
+.grp-h p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+.tally { display: flex; gap: 14px; flex: none; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.tally span { display: inline-flex; align-items: center; gap: 6px; }
+.rows { margin: 0; padding: 0; list-style: none; }
+.row { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 4px 16px; align-items: start; padding: 14px 22px; border-top: 1px solid var(--line); }
+.row:hover { background: var(--surface-2); }
+.row > .shape { margin-top: 6px; }
+.row > .pips { margin-top: 4px; }
+.empty .row { grid-template-columns: minmax(0, 1fr) auto; }
+.none { padding: 40px 20px; color: var(--muted); text-align: center; }
+.none p { margin: 0 0 14px; }
+.acc { margin-top: 56px; overflow: hidden; }
+.acc > summary { display: flex; align-items: center; gap: 16px; min-height: 72px; padding: 20px 22px; cursor: pointer; list-style: none; }
+.acc > summary::-webkit-details-marker { display: none; }
+.acc-ic { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 14px; background: var(--na-bg); }
+.acc-ic .shape { width: 15px; height: 15px; }
+.acc-t { flex: 1; min-width: 0; }
+.acc-t b { display: flex; align-items: center; gap: 10px; font-size: 18px; letter-spacing: -.01em; }
+.acc-t small { display: block; margin-top: 3px; color: var(--muted); font-size: 14px; }
+.count { display: inline-grid; place-items: center; min-width: 30px; height: 24px; padding: 0 9px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface-2); font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.chev { color: var(--muted); transition: transform .2s; }
+.acc[open] .chev { transform: rotate(180deg); }
+.acc-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 18px 22px 22px; border-top: 1px solid var(--line); list-style: none; }
+.ci { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 4px 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); }
+.ci > .shape { margin-top: 6px; }
+
+/* Closing card */
+.cta { position: relative; isolation: isolate; overflow: hidden; margin-top: 28px; padding: 52px 48px; border-radius: 26px; color: #fff; background: radial-gradient(640px 380px at 92% 8%, rgba(129, 140, 248, .5), transparent 70%), radial-gradient(520px 320px at 0% 110%, rgba(45, 212, 191, .2), transparent 70%), linear-gradient(140deg, #13113a, #25226a 55%, #3a33a8); box-shadow: 0 30px 60px -34px rgba(30, 27, 75, .7); }
+.cta-art { position: absolute; z-index: -1; top: 50%; right: 6%; width: 300px; height: 300px; transform: translateY(-50%); pointer-events: none; }
+.cta-in { max-width: 640px; }
+.perks { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; }
+.perks li { display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px 6px 9px; border: 1px solid rgba(255, 255, 255, .18); border-radius: 99px; background: rgba(255, 255, 255, .09); font-size: 13.5px; font-weight: 600; }
+.perks .ic { color: #86efac; }
+.cta h2 { margin: 0 0 16px; font-size: clamp(26px, 3.3vw, 36px); line-height: 1.12; letter-spacing: -.025em; }
+.cta p { margin: 0 0 12px; color: rgba(255, 255, 255, .8); font-size: 15.5px; line-height: 1.65; }
+.cta strong { color: #fff; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 50px; padding: 0 22px; border-radius: 14px; font-size: 15.5px; font-weight: 650; text-decoration: none; transition: transform .15s, background .15s; }
+.btn-p { background: #fff; color: #1b1850; box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .6); }
+.btn-p:hover { transform: translateY(-1px); }
+.btn-s { border: 1px solid rgba(255, 255, 255, .28); color: #fff; }
+.btn-s:hover { background: rgba(255, 255, 255, .08); }
+.cta :focus-visible { outline-color: #fff; }
+.foot { margin: 28px 0 0; color: var(--muted); font-size: 13px; text-align: center; }
+.foot .ic { margin-right: 7px; vertical-align: -3px; }
+
+/* Sticky filter bar */
+.dock { position: fixed; z-index: 30; inset: 0 0 auto; border-bottom: 1px solid var(--line); background: var(--dock); -webkit-backdrop-filter: saturate(1.8) blur(16px); backdrop-filter: saturate(1.8) blur(16px); box-shadow: 0 12px 30px -24px rgba(0, 0, 0, .5); transform: translateY(-110%); visibility: hidden; transition: transform .3s cubic-bezier(.2, .8, .2, 1), visibility 0s .3s; }
+.dock.on { transform: none; visibility: visible; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.dock-in { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; max-width: 1120px; margin: 0 auto; padding: 9px 24px; }
+.dock-id { display: flex; align-items: center; gap: 10px; min-width: 0; max-width: 220px; min-height: 44px; color: var(--text); font-weight: 650; text-decoration: none; }
+.dock-id .ring, .dock-id .mark { width: 40px; height: 40px; }
+.dock-id span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dock-n { color: var(--muted); font-size: 14px; } .dock-n b { color: var(--text); }
+.seg { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); }
+.seg button { display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 12px; border: 0; border-radius: 10px; background: none; color: var(--muted); font-size: 13.5px; font-weight: 550; white-space: nowrap; cursor: pointer; }
+.seg b { color: var(--text); font-variant-numeric: tabular-nums; }
+.seg button:hover { background: var(--surface-2); }
+.seg button[aria-pressed="true"] { background: var(--c-bg); color: var(--c); box-shadow: inset 0 0 0 1.5px var(--c); }
+.seg button[aria-pressed="true"] b { color: var(--c); }
+.dchip { display: inline-flex; align-items: center; gap: 9px; height: 48px; padding: 0 14px 0 10px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); font-size: 13.5px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.dchip[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.dq { flex: 1 1 200px; }
+.dq input { height: 48px; background: var(--surface); }
+.stog { display: none; }
+.stog .i-x, .searching .stog .i-s { display: none; }
+.searching .stog .i-x { display: block; }
+
+@media (min-width: 1000px) { .gauges { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .top10 { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), auto); grid-auto-flow: column; } }
+@media (max-width: 999px) { .dock-id span { display: none; } }
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 18px; padding: 28px 20px 22px; text-align: center; }
+  .meta { justify-content: center; }
+  .summary { margin-inline: auto; }
+  .filters { padding: 0 20px 20px; }
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tile.imp { grid-column: 1 / -1; min-height: 64px; }
+  .privacy { justify-content: center; padding: 14px 20px; }
+  .acc-list { grid-template-columns: minmax(0, 1fr); }
+  .cta { padding: 36px 28px; }
+  .cta-art { top: -80px; right: -80px; width: 230px; height: 230px; transform: none; opacity: .35; }
 }
+@media (max-width: 640px) {
+  .wrap { padding: 0 16px 40px; }
+  .top { height: 60px; }
+  .hero { padding: 24px 16px 18px; }
+  .hero-ring .ring { width: 148px; height: 148px; }
+  .summary { font-size: 16px; }
+  .filters { gap: 10px; padding: 0 14px 16px; }
+  .tiles { gap: 8px; }
+  .tile { justify-content: flex-start; gap: 6px; min-height: 88px; padding: 14px 12px 12px; border-radius: 14px; }
+  .tile .n { font-size: 27px; }
+  .tile .l { align-items: flex-start; gap: 6px; font-size: 12.5px; }
+  .tile .l .shape { margin-top: 3px; }
+  .tick { top: 8px; right: 8px; width: 18px; height: 18px; }
+  .privacy { align-items: flex-start; padding: 12px 16px; font-size: 13px; text-align: left; }
+  .privacy .ic { margin-top: 2px; }
+  .sec { margin-top: 44px; }
+  .sec h2 { font-size: 21px; }
+  .gauges { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; padding: 8px; }
+  .gauge .ring { width: 68px; height: 68px; }
+  .gauge span { font-size: 12.5px; }
+  .legend { gap: 8px 16px; }
+  .t10 { grid-template-columns: 30px minmax(0, 1fr); gap: 4px 12px; padding: 14px; border-radius: 16px; }
+  .rank { width: 30px; height: 30px; border-radius: 10px; font-size: 14px; }
+  .grp-h { gap: 12px; padding: 16px; }
+  .tally { display: none; }
+  .row { gap: 4px 12px; padding: 14px 16px; }
+  .acc { margin-top: 44px; }
+  .acc > summary { align-items: flex-start; gap: 12px; padding: 16px; }
+  .chev { margin-top: 10px; }
+  .acc-ic { width: 40px; height: 40px; border-radius: 12px; }
+  .acc-t b { font-size: 17px; }
+  .acc-list { padding: 14px; }
+  .ci { padding: 12px 14px; }
+  .cta { padding: 30px 20px 24px; border-radius: 22px; }
+  .cta-art { display: none; }
+  .btn { width: 100%; }
+  .dock-in { gap: 4px; padding: 7px 16px; }
+  .dock-id { display: none; }
+  .seg { padding: 2px; }
+  .seg button { gap: 5px; padding: 0 8px; }
+  .seg .lbl, .dchip .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .dchip { gap: 6px; padding: 0 10px 0 8px; }
+  .dchip .sw.sm { width: 28px; height: 18px; }
+  .dchip .sw.sm::after { width: 14px; height: 14px; }
+  .stog { display: inline-grid; width: 44px; height: 48px; margin-left: auto; }
+  .dq { display: none; order: 9; flex-basis: 100%; margin-top: 4px; }
+  .searching .dq { display: flex; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
 @media print {
-  .tools, .theme { display: none; }
+  .dock, .top .icon-btn, .filters .search { display: none !important; }
   body { background: #fff; }
-  .card, .fix li { break-inside: avoid; }
+  .row, .t10, .ci { break-inside: avoid; }
 }
 </style>
 </head>
 <body>
-<div class="wrap" id="app"></div>
+<div class="wrap pre" id="app"></div>
 <script>
 /* REPORT: the AI that ran the Blind Spots skill fills this object in. */
 const REPORT = {
@@ -167,15 +342,21 @@ const CATALOG = [{"id":"platforms","name":"Platforms & devices","items":[{"id":"
 /* END CATALOG */
 
 (function () {
+  "use strict";
   // Three answers: the project has the feature, it doesn't, or the user has to check it, because the code can't show it.
   const STATUS = {
-    has: { label: "Has it", credit: 1, shape: "pass" },
-    missing: { label: "Missing", credit: 0, shape: "fail" },
-    check: { label: "Check it yourself", credit: null, shape: "check" }
+    has: { label: "Has it", count: "have it", short: "have it", credit: 1 },
+    missing: { label: "Missing", count: "missing", short: "missing", credit: 0 },
+    check: { label: "Check it yourself", count: "to check yourself", short: "to check", credit: null }
   };
+  const IMPORTANT = 3;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const norm = s => { s = String(s || "").toLowerCase().trim(); return s === "has" ? "has" : s === "missing" || s === "partial" ? "missing" : "check"; };
   const results = REPORT.results || {};
+  const lines = REPORT.groups || {};
+  const EMPTY = !Object.keys(results).length;
 
   // The checklist, with each result on its feature, and any feature the AI added that the catalog doesn't know.
   const groups = CATALOG.map(g => ({ id: g.id, name: g.name, items: g.items.map(i => ({ ...i, group: g.id })) }));
@@ -186,11 +367,16 @@ const CATALOG = [{"id":"platforms","name":"Platforms & devices","items":[{"id":"
     if (!g) { g = { id: r.group || "other", name: r.group || "Other", items: [] }; groups.push(g); }
     g.items.push({ id, name: r.name, weight: Math.min(5, Math.max(1, Number(r.weight) || 1)), what: r.what || "", group: g.id });
   }
-  for (const g of groups) for (const i of g.items) {
-    const r = results[i.id] || {};
-    i.status = norm(typeof r === "string" ? r : r.status);
-    i.evidence = r.evidence || "";
-    i.note = r.note || "";
+  const byWeight = (a, b) => b.weight - a.weight;
+  for (const g of groups) {
+    for (const i of g.items) {
+      const r = results[i.id] || {};
+      i.status = norm(typeof r === "string" ? r : r.status);
+      i.evidence = r.evidence || "";
+      i.note = r.note || "";
+      i.text = [i.name, i.what, i.note, i.evidence].join(" ").toLowerCase();
+    }
+    g.sorted = [...g.items].sort(byWeight);
   }
   const all = groups.flatMap(g => g.items);
 
@@ -201,122 +387,219 @@ const CATALOG = [{"id":"platforms","name":"Platforms & devices","items":[{"id":"
   }
   const band = s => s === null ? "na" : s >= 90 ? "pass" : s >= 50 ? "average" : "fail";
 
-  function ring(s, size, stroke) {
-    const r = 50 - stroke / 2, c = 2 * Math.PI * r, len = s === null ? 0 : c * s / 100;
-    const fs = size >= 120 ? 34 : 26;
-    return `<svg class="ring ${band(s)}" width="${size}" height="${size}" viewBox="0 0 100 100" role="img" aria-label="${s === null ? "No score" : "Score " + s + " out of 100"}">
-      <circle class="disc" cx="50" cy="50" r="${r}"></circle>
-      ${len > 0 ? `<circle class="arc" cx="50" cy="50" r="${r}" stroke-width="${stroke}" stroke-dasharray="${len.toFixed(2)} ${c.toFixed(2)}" transform="rotate(-90 50 50)"></circle>` : ""}
-      <text x="50" y="51" font-size="${fs}">${s === null ? "–" : s}</text></svg>`;
+  const ICONS = {
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+    x: '<path d="M18 6 6 18M6 6l12 12"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    moon: '<path d="M20.5 14.1A8.5 8.5 0 1 1 9.9 3.5a6.6 6.6 0 0 0 10.6 10.6z"/>',
+    calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+    layers: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
+    devices: '<rect x="2" y="4" width="15" height="11" rx="2"/><path d="M6 19h7m-3.5-4v4"/><rect x="17" y="9" width="5" height="11" rx="1.5"/>',
+    bot: '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4m-3 5v2m6-2v2"/>',
+    lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    check: '<path d="m5 12 5 5L20 7"/>',
+    chev: '<path d="m6 9 6 6 6-6"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-3h.01"/>',
+    arrow: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
+    file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
+    shield: '<path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6z"/><path d="m9 12 2 2 4-4"/>'
+  };
+  const ic = (n, s = 16, cls = "") => `<svg class="ic ${cls}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
+  const MARK = '<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle class="t" cx="16" cy="16" r="12" fill="none" stroke-width="4"/><circle class="a" cx="16" cy="16" r="12" fill="none" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="70 100" transform="rotate(-90 16 16)"/><circle class="d" cx="6.3" cy="9" r="2.6"/></svg>';
+  function ring(s, size, fs = 30, stroke = 8) {
+    const r = 50 - stroke / 2;
+    return `<svg class="ring ${band(s)}" width="${size}" height="${size}" viewBox="0 0 100 100" role="img" aria-label="${s === null ? "No score" : `Score ${s} out of 100`}"><circle class="trk" cx="50" cy="50" r="${r}"/>${s ? `<circle class="arc" cx="50" cy="50" r="${r}" stroke-width="${stroke}" pathLength="100" stroke-dasharray="${s} 100" transform="rotate(-90 50 50)"/>` : ""}<text x="50" y="50" font-size="${fs}">${s === null ? "–" : s}</text></svg>`;
   }
-  const pips = w => `<span class="pips" title="Weight ${w} of 5" aria-label="Weight ${w} of 5">${[1, 2, 3, 4, 5].map(n => `<b class="${n <= w ? "on" : ""}"></b>`).join("")}</span>`;
-  const shape = st => `<i class="shape ${STATUS[st].shape}" title="${STATUS[st].label}" aria-label="${STATUS[st].label}"></i>`;
+  const shape = st => `<i class="shape ${st}" aria-hidden="true"></i>`;
+  const pips = w => `<span class="pips" role="img" aria-label="Weight ${w} of 5" title="Weight ${w} of 5">${[1, 2, 3, 4, 5].map(n => `<b${n <= w ? ' class="on"' : ""}></b>`).join("")}</span>`;
   const groupName = id => (groups.find(g => g.id === id) || {}).name || id;
-  const byWeight = (a, b) => b.weight - a.weight;
-  const listItem = i => `<li>${shape(i.status)}<div><div class="name">${esc(i.name)}</div><div class="what">${esc(i.what)}</div>${i.note ? `<div class="note">${esc(i.note)}</div>` : ""}</div>
-      <div class="side"><span class="chip">${esc(groupName(i.group))}</span>${pips(i.weight)}</div></li>`;
+  const body = (i, ev) => `<div class="nm">${EMPTY ? "" : `<span class="sr">${STATUS[i.status].label}: </span>`}${esc(i.name)}</div><div class="wt">${esc(i.what)}</div>${i.note ? `<div class="note">${esc(i.note)}</div>` : ""}${ev && i.evidence ? `<div class="ev">${ic("file", 13)}<span>${esc(i.evidence)}</span></div>` : ""}`;
 
   const overall = score(all);
-  const count = st => all.filter(i => i.status === st).length;
   const first = all.filter(i => i.status === "missing").sort(byWeight).slice(0, 10);
   const yours = all.filter(i => i.status === "check").sort(byWeight);
   const cost = REPORT.size === "big" ? "€30" : "€15";
-  const meta = [REPORT.date, REPORT.stack, REPORT.platforms, REPORT.checkedBy ? "Checked by " + REPORT.checkedBy : ""].filter(Boolean).map(esc).join(" · ");
+  const project = esc(REPORT.project || "Your app");
+  const meta = [[REPORT.date, "calendar"], [REPORT.stack, "layers"], [REPORT.platforms, "devices"], [REPORT.checkedBy && "Checked by " + REPORT.checkedBy, "bot"]]
+    .filter(m => m[0]).map(([t, n]) => `<span>${ic(n, 15)}${esc(t)}</span>`).join("");
+  const tick = `<span class="tick">${ic("check", 13)}</span>`;
+  const imp = `<button type="button" class="tile imp" role="switch" aria-checked="false" data-imp><span class="sw"></span><span><b>Important only</b><small>Weight 3 to 5</small></span></button>`;
 
   const html = `
-  <div class="top">
-    <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2a10 10 0 0 1 10 10H12z" fill="currentColor"/></svg>Blind Spots</div>
-    <button class="theme" id="theme" type="button">Light / dark</button>
-  </div>
+  <div class="dock" id="dock" role="region" aria-label="Filters"><div class="dock-in">
+    <a class="dock-id" href="#top" title="Back to top">${EMPTY ? MARK : ring(overall, 40, 34, 11)}<span>${EMPTY ? "Blind Spots" : project}</span></a>
+    ${EMPTY ? `<span class="dock-n"><b data-n="all"></b> features</span>` : `<div class="seg" role="group" aria-label="Show features by status">${Object.keys(STATUS).map(s =>
+      `<button type="button" class="${s}" data-f="${s}" aria-pressed="false">${shape(s)}<b data-n="${s}"></b><span class="lbl">${STATUS[s].short}</span></button>`).join("")}</div>`}
+    <button type="button" class="dchip" role="switch" aria-checked="false" data-imp><span class="sw sm"></span><span>Important<span class="lbl"> only</span></span></button>
+    <label class="search dq">${ic("search", 17)}<input id="q2" type="search" placeholder="Search features" aria-label="Search features" autocomplete="off" spellcheck="false"></label>
+    <button type="button" class="icon-btn stog" id="stog" aria-label="Search features" aria-expanded="false">${ic("search", 18, "i-s")}${ic("x", 18, "i-x")}</button>
+  </div></div>
 
-  <section class="card hero">
-    ${ring(overall, 132, 8)}
-    <div>
-      <h1>${esc(REPORT.project || "Your app")}</h1>
-      <p class="meta">${meta}</p>
-      ${REPORT.summary ? `<p class="summary">${esc(REPORT.summary)}</p>` : ""}
-      <div class="counts">
-        <span class="pill pass">${count("has")} have it</span>
-        <span class="pill fail">${count("missing")} missing</span>
-        <span class="pill">${count("check")} to check yourself</span>
+  <header class="top" id="top">
+    <div class="brand">${MARK}Blind Spots</div>
+    <button class="icon-btn" id="theme" type="button" aria-label="Switch theme">${ic("moon", 18, "i-moon")}${ic("sun", 18, "i-sun")}</button>
+  </header>
+
+  <section class="card hero-card">
+    <div class="hero">
+      <div class="hero-ring">${ring(overall, 172)}<span class="cap">${EMPTY ? "No score yet" : "Overall score"}</span></div>
+      <div>
+        <div class="eyebrow">${EMPTY ? "Report template" : "Blind Spots report"}</div>
+        <h1>${EMPTY ? "Blind Spots report" : project}</h1>
+        ${EMPTY ? `<div class="notice">${ic("info", 18)}<div><b>This is the Blind Spots report template.</b> Your AI agent fills it in when it runs the Blind Spots skill on your project, and then this page shows your scores and what your project is missing. Until then, you can browse the checklist it checks against.</div></div>`
+          : `${meta ? `<div class="meta">${meta}</div>` : ""}${REPORT.summary ? `<p class="summary">${esc(REPORT.summary)}</p>` : ""}`}
       </div>
-      <span class="pill private">Read on your own computer by your own AI. Nothing was uploaded.</span>
     </div>
+    <div class="filters" id="filters">
+      <div class="tiles" role="group" aria-label="Filter the list">
+        ${EMPTY ? `<div class="tile stat"><b class="n" data-n="all"></b><span class="l">features</span></div>
+        <div class="tile stat"><b class="n">${groups.length}</b><span class="l">groups</span></div>
+        <div class="tile stat"><b class="n" data-n="you"></b><span class="l">only you can check</span></div>`
+          : Object.keys(STATUS).map(s => `<button type="button" class="tile ${s}" data-f="${s}" aria-pressed="false" title="Show only these. Click again to show all."><b class="n" data-n="${s}"></b><span class="l">${shape(s)}${STATUS[s].count}</span>${tick}</button>`).join("")}
+        ${imp}
+      </div>
+      <label class="search">${ic("search", 18)}<input id="q1" type="search" placeholder="Search ${all.length} features" aria-label="Search features" autocomplete="off" spellcheck="false"></label>
+    </div>
+    <p class="privacy">${ic("lock", 16)}${EMPTY ? "Your AI reads your project on your own computer. Nothing is uploaded." : "Read on your own computer by your own AI. Nothing was uploaded."}</p>
   </section>
 
-  <h2 class="section-title">By group</h2>
+  <div class="sec"><div><h2>By group</h2><p>Each feature counts by its weight, 1 to 5. What you check yourself doesn't count.</p></div></div>
   <section class="card">
-    <div class="gauges">
-      ${groups.map(g => `<a class="gauge" href="#g-${esc(g.id)}">${ring(score(g.items), 84, 7)}<span>${esc(g.name)}</span></a>`).join("")}
-    </div>
-    <div class="legend"><span><i class="shape fail"></i>0–49</span><span><i class="shape average"></i>50–89</span><span><i class="shape pass"></i>90–100</span><span>Each feature counts by its weight, 1 to 5. What you check yourself doesn't count.</span></div>
+    ${EMPTY ? `<div class="gchips">${groups.map(g => `<a class="gchip" href="#g-${esc(g.id)}" data-g="${esc(g.id)}">${esc(g.name)}<b>${g.items.length}</b></a>`).join("")}</div>`
+      : `<div class="gauges">${groups.map(g => `<a class="gauge" href="#g-${esc(g.id)}" data-g="${esc(g.id)}"${lines[g.id] ? ` title="${esc(lines[g.id])}"` : ""}>${ring(score(g.items), 76)}<span>${esc(g.name)}</span></a>`).join("")}</div>
+    <div class="legend"><span>${shape("fail")}0–49</span><span>${shape("average")}50–89</span><span>${shape("pass")}90–100</span><span>${shape("check")}Check it yourself</span><span>${pips(3)}Weight</span></div>`}
   </section>
 
   ${first.length ? `
-  <h2 class="section-title">Close these first</h2>
-  <ol class="fix">${first.map(listItem).join("")}</ol>` : ""}
+  <div class="sec"><div><h2>Close these first</h2><p>The heaviest features your project is missing.</p></div></div>
+  <ol class="top10" style="--rows:${Math.ceil(first.length / 2)}">${first.map((i, n) => `<li class="t10 missing"><span class="rank">${n + 1}</span><div>${body(i)}<div class="foot-row"><span class="chip">${shape("missing")}${esc(groupName(i.group))}</span>${pips(i.weight)}</div></div></li>`).join("")}</ol>` : ""}
 
-  ${yours.length ? `
-  <h2 class="section-title">Check these yourself</h2>
-  <p class="lead">The code can't show these: they're settings in a provider's dashboard, documents, measurements of the live app or things people do.</p>
-  <ul class="fix">${yours.map(listItem).join("")}</ul>` : ""}
-
-  <h2 class="section-title">Every feature</h2>
-  <div class="every">
-  <div class="tools" role="toolbar" aria-label="Filter">
-    <button type="button" data-f="all" aria-pressed="true">All</button>
-    <button type="button" data-f="missing">Missing</button>
-    <button type="button" data-f="has">Has it</button>
-    <button type="button" data-f="check">Check yourself</button>
-    <input id="q" type="search" placeholder="Search features" aria-label="Search features">
-  </div>
-  ${groups.map(g => {
-    const s = score(g.items);
-    return `<section class="card group" id="g-${esc(g.id)}" style="padding:0">
-      <div class="group-head">${ring(s, 56, 8)}<div><h3>${esc(g.name)}</h3>${REPORT.groups && REPORT.groups[g.id] ? `<p>${esc(REPORT.groups[g.id])}</p>` : ""}</div></div>
-      <ul class="rows">
-        ${[...g.items].sort(byWeight).map(i => `<li class="row" data-s="${i.status}" data-t="${esc((i.name + " " + i.what + " " + i.note + " " + i.evidence).toLowerCase())}">
-          ${shape(i.status)}
-          <div><div class="name">${esc(i.name)}</div><div class="what">${esc(i.what)}</div>${i.note ? `<div class="note">${esc(i.note)}</div>` : ""}${i.evidence ? `<div class="evidence">${esc(i.evidence)}</div>` : ""}</div>
-          <div class="side">${pips(i.weight)}</div>
-        </li>`).join("")}
-      </ul>
-    </section>`;
-  }).join("")}
-  </div>
-
-  <section class="card cta">
-    <h2>Most of this checklist comes built in with bit Fabric</h2>
-    <p>bit Fabric supports most of these features today, built and tested, and the rest is on its way. A project made with it starts with web, Android, iOS, Windows and macOS apps, a complete identity solution, multi-tenancy, an admin panel, an AI assistant, push notifications, monitoring and CI/CD. Your own AI keeps building it, guided by the project's skills. It's privacy first: your code, your data and your users stay yours, on your own server.</p>
-    <p>Your AI can move this app onto it with the project's port skill in less than a day. That costs less than ${cost}, once, not every month, and it goes to your own AI provider, such as OpenAI, Google or Anthropic, not to us.</p>
-    <a class="button" href="https://bitfabric.co" target="_blank" rel="noopener">See bit Fabric</a>
+  <section id="every">
+    <div class="sec"><div><h2 id="every-h">Every feature</h2><p id="showing" aria-live="polite"></p></div><button type="button" class="btn-line" id="clear" data-clear hidden>${ic("x", 15)}Clear filters</button></div>
+    ${groups.map(g => `<section class="card grp" id="g-${esc(g.id)}">
+      <div class="grp-h">${EMPTY ? `<span class="gcount">${g.items.length}</span>` : ring(score(g.items), 52)}<div class="gt"><h3>${esc(g.name)}</h3>${lines[g.id] ? `<p>${esc(lines[g.id])}</p>` : ""}</div>
+        ${EMPTY ? "" : `<div class="tally">${Object.keys(STATUS).map(s => `<span title="${STATUS[s].label}">${shape(s)}${g.items.filter(i => i.status === s).length}<span class="sr"> ${STATUS[s].count}</span></span>`).join("")}</div>`}</div>
+      <ul class="rows">${g.sorted.map(i => `<li class="row ${i.status}">${EMPTY ? "" : shape(i.status)}<div>${body(i, true)}${EMPTY && i.you ? '<span class="tag">Only you can check this</span>' : ""}</div>${pips(i.weight)}</li>`).join("")}</ul>
+    </section>`).join("")}
+    <div class="card none" id="none" hidden><p>No feature matches these filters.</p><button type="button" class="btn-line" data-clear>Clear filters</button></div>
   </section>
 
-  <p class="foot">Made with the Blind Spots skill. This page loads nothing from the internet: its own security policy forbids it.</p>`;
+  ${!EMPTY && yours.length ? `
+  <details class="card acc" id="check">
+    <summary><span class="acc-ic">${shape("check")}</span><span class="acc-t"><b>Check these yourself <span class="count">${yours.length}</span></b><small>The code can't show these: they're settings in a provider's dashboard, documents, measurements of the live app or things people do.</small></span>${ic("chev", 20, "chev")}</summary>
+    <ul class="acc-list">${yours.map(i => `<li class="ci check">${shape("check")}<div>${body(i)}<div class="foot-row"><span class="chip">${esc(groupName(i.group))}</span></div></div>${pips(i.weight)}</li>`).join("")}</ul>
+  </details>` : ""}
 
-  document.getElementById("app").innerHTML = html;
+  <section class="cta">
+    <svg class="cta-art" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke-width="13" stroke-linecap="round"><circle cx="100" cy="100" r="88" stroke="#fff" stroke-opacity=".07"/><circle cx="100" cy="100" r="62" stroke="#fff" stroke-opacity=".07"/><circle cx="100" cy="100" r="36" stroke="#fff" stroke-opacity=".07"/><circle cx="100" cy="100" r="88" stroke="#6ee7b7" stroke-opacity=".6" pathLength="100" stroke-dasharray="92 100" transform="rotate(-90 100 100)"/><circle cx="100" cy="100" r="62" stroke="#a5b4fc" stroke-opacity=".6" pathLength="100" stroke-dasharray="78 100" transform="rotate(-90 100 100)"/><circle cx="100" cy="100" r="36" stroke="#fde68a" stroke-opacity=".55" pathLength="100" stroke-dasharray="64 100" transform="rotate(-90 100 100)"/></g></svg>
+    <div class="cta-in">
+      <ul class="perks"><li>${ic("check", 15)}Free to start</li><li>${ic("check", 15)}No sign-up needed</li><li>${ic("check", 15)}Privacy first</li></ul>
+      <h2>Most of this checklist comes built in with bit Fabric</h2>
+      <p>bit Fabric supports most of these features today, built and tested, and the rest is on its way. A project made with it starts with web, Android, iOS, Windows and macOS apps, a complete identity solution, multi-tenancy, an admin panel, an AI assistant, push notifications, monitoring and CI/CD. Your own AI keeps building it, guided by the project's skills. It's privacy first: your code, your data and your users stay yours, on your own server.</p>
+      <p>Your AI can move this app onto it with the project's port skill in less than a day. That costs <strong>less than ${cost}, once</strong>, not every month, and it goes to your own AI provider, such as OpenAI, Google or Anthropic, not to us.</p>
+      <div class="actions"><a class="btn btn-p" href="https://bitfabric.co/new" target="_blank" rel="noopener">Start free, no sign-up${ic("arrow", 18)}</a><a class="btn btn-s" href="https://bitfabric.co" target="_blank" rel="noopener">Learn more at bitfabric.co</a></div>
+    </div>
+  </section>
 
-  let filter = "all";
-  const q = document.getElementById("q");
-  function apply() {
-    const text = q.value.trim().toLowerCase();
-    for (const row of document.querySelectorAll(".row")) {
-      const okS = filter === "all" || row.dataset.s === filter;
-      row.classList.toggle("hidden", !(okS && (!text || row.dataset.t.includes(text))));
+  <p class="foot">${ic("shield", 15)}Made with the Blind Spots skill. This page loads nothing from the internet: its own security policy forbids it.</p>`;
+
+  const app = $("#app");
+  app.classList.toggle("empty", EMPTY);
+  app.innerHTML = html;
+  document.title = !EMPTY && REPORT.project ? `${REPORT.project} – Blind Spots` : "Blind Spots report";
+
+  // Filters: one status, "Important only" and the search, combined. Both the hero and the sticky bar drive the same state.
+  const dock = $("#dock"), q1 = $("#q1"), q2 = $("#q2"), stog = $("#stog"), filters = $("#filters"), every = $("#every"), root = document.documentElement;
+  const st = { f: "", imp: false, q: "", raw: "" };
+  const view = $$(".grp", every).map((el, k) => ({ el, rows: $$(".row", el).map((r, n) => ({ el: r, i: groups[k].sorted[n] })) }));
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)"), darkMq = matchMedia("(prefers-color-scheme: dark)");
+  const motion = () => reduce.matches ? "auto" : "smooth";
+  const match = i => (!st.f || i.status === st.f) && (!st.imp || i.weight >= IMPORTANT) && (!st.q || i.text.includes(st.q));
+
+  function apply(reveal) {
+    let shown = 0;
+    for (const g of view) {
+      let any = false;
+      for (const r of g.rows) { const ok = match(r.i); r.el.classList.toggle("off", !ok); if (ok) { any = true; shown++; } }
+      g.el.classList.toggle("off", !any);
     }
-    for (const g of document.querySelectorAll(".group")) g.classList.toggle("hidden", !g.querySelector(".row:not(.hidden)"));
+    const pool = all.filter(i => !st.imp || i.weight >= IMPORTANT), n = { all: pool.length, you: pool.filter(i => i.you).length };
+    for (const s in STATUS) n[s] = pool.filter(i => i.status === s).length;
+    for (const el of $$("[data-n]")) el.textContent = n[el.dataset.n];
+    for (const b of $$("[data-f]")) b.setAttribute("aria-pressed", b.dataset.f === st.f);
+    for (const b of $$("[data-imp]")) b.setAttribute("aria-checked", st.imp);
+    for (const x of $$(".tiles, .seg")) x.classList.toggle("active", !!st.f);
+    const parts = [st.f && STATUS[st.f].label, st.imp && "Important only", st.raw && `“${st.raw}”`].filter(Boolean);
+    $("#showing").textContent = (shown === all.length ? `Showing all ${shown} features` : `Showing ${shown} of ${all.length} features`) + (parts.length ? " · " + parts.join(" · ") : "");
+    $("#clear").hidden = !parts.length;
+    $("#none").hidden = shown > 0;
+    if (reveal) revealList();
   }
-  for (const b of document.querySelectorAll(".tools button")) b.addEventListener("click", () => {
-    filter = b.dataset.f;
-    for (const x of document.querySelectorAll(".tools button")) x.setAttribute("aria-pressed", String(x === b));
-    apply();
+  function setQ(v) {
+    if (q1.value !== v) q1.value = v;
+    if (q2.value !== v) q2.value = v;
+    st.raw = v.trim(); st.q = st.raw.toLowerCase();
+    apply(true);
+  }
+  function clearAll() { st.f = ""; st.imp = false; st.q = st.raw = q1.value = q2.value = ""; }
+  // After a filter changes, bring the top of the list just under the sticky bar, unless it's already in view.
+  function revealList() {
+    const top = $("#every-h").getBoundingClientRect().top, off = dock.offsetHeight + 16;
+    if (top >= off - 2 && top <= innerHeight * .4) return;
+    scrollTo({ top: scrollY + top - off, behavior: motion() });
+  }
+  // The sticky bar shows once the hero's filters scroll away, and while the list is still on screen.
+  let ticking = false;
+  function dockUpdate() {
+    ticking = false;
+    const on = (filters.getBoundingClientRect().bottom < 0 && every.getBoundingClientRect().bottom > dock.offsetHeight + 24) || dock.contains(document.activeElement);
+    dock.classList.toggle("on", on);
+    if (!on && !st.q) { dock.classList.remove("searching"); stog.setAttribute("aria-expanded", "false"); }
+  }
+  function themeLabel() {
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : darkMq.matches;
+    $("#theme").setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+  }
+
+  app.addEventListener("click", e => {
+    const t = e.target.closest("[data-f], [data-imp], [data-clear], [data-g], #theme, #stog, .dock-id");
+    if (!t) return;
+    if (t.dataset.f) { st.f = st.f === t.dataset.f ? "" : t.dataset.f; apply(true); }
+    else if (t.hasAttribute("data-imp")) { st.imp = !st.imp; apply(true); }
+    else if (t.hasAttribute("data-clear")) { clearAll(); apply(true); }
+    else if (t.dataset.g) {
+      e.preventDefault();
+      const g = document.getElementById("g-" + t.dataset.g);
+      if (g.classList.contains("off")) { clearAll(); apply(false); }
+      g.scrollIntoView({ behavior: motion(), block: "start" });
+    }
+    else if (t.id === "theme") { root.dataset.theme = t.getAttribute("aria-label").includes("light") ? "light" : "dark"; themeLabel(); }
+    else if (t.id === "stog") {
+      const open = !dock.classList.contains("searching");
+      dock.classList.toggle("searching", open);
+      t.setAttribute("aria-expanded", open);
+      if (open) q2.focus(); else if (st.q) setQ("");
+    }
+    else { e.preventDefault(); scrollTo({ top: 0, behavior: motion() }); }
   });
-  q.addEventListener("input", apply);
-  document.getElementById("theme").addEventListener("click", () => {
-    const root = document.documentElement;
-    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-    root.dataset.theme = dark ? "light" : "dark";
+  // Typing in the hero's search carries on in the sticky bar's, so the results stay in view.
+  q1.addEventListener("input", () => {
+    dock.classList.add("on", "searching");
+    stog.setAttribute("aria-expanded", "true");
+    q2.focus({ preventScroll: true });
+    setQ(q1.value);
+    q2.setSelectionRange(q2.value.length, q2.value.length);
   });
+  q2.addEventListener("input", () => setQ(q2.value));
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(dockUpdate); } }, { passive: true });
+  addEventListener("resize", dockUpdate);
+  dock.addEventListener("focusout", () => setTimeout(dockUpdate));
+  darkMq.addEventListener("change", themeLabel);
+
+  apply(false);
+  themeLabel();
+  dockUpdate();
+  requestAnimationFrame(() => requestAnimationFrame(() => app.classList.remove("pre")));
 })();
 </script>
 </body>
