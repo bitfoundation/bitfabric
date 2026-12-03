@@ -7,6 +7,7 @@ namespace Bit.Fabric.Workbench.Components.Shell;
 public partial class ShareButton
 {
     [AutoInject] private WorkbenchReviewSession session = default!;
+    [AutoInject] private ILogger<ShareButton> logger = default!;
 
     [Parameter] public BitSize? Size { get; set; }
 
@@ -23,6 +24,29 @@ public partial class ShareButton
     protected override void OnInitialized()
     {
         session.Changed += OnSessionChanged;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender is false || session.IsOnThisMachine is false)
+            return;
+
+        // Whether an agent is connected is known once the review document is open, which opening it doesn't announce,
+        // and the header's own render after it leaves this button as it was.
+        try
+        {
+            await session.Open(Localizer[nameof(WorkbenchStrings.Reviewer)]);
+        }
+        catch (Exception exception)
+        {
+            logger.LogError(exception, "The review document could not be opened for the Share button.");
+            return;
+        }
+
+        if (CurrentCancellationToken.IsCancellationRequested is false)
+        {
+            StateHasChanged();
+        }
     }
 
     private void OnSessionChanged() => InvokeAsync(StateHasChanged);
