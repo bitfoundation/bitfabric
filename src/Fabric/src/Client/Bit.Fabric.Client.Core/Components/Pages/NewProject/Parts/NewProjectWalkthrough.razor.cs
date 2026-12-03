@@ -5,8 +5,8 @@ namespace Bit.Fabric.Client.Core.Components.Pages.NewProject.Parts;
 
 /// <summary>
 /// A short film of the whole way, played on a drawing of the visitor's computer (the user's review, 2026-11-07): the line
-/// copied on bitfabric.co, the terminal opened, the line pasted, Windows' permission given, then the Workbench, the landing
-/// page and the app opening by themselves, VS Code with a first prompt typed, and what that prompt builds: on their own computer, unseen by us and theirs to keep (the user's review, the same day). The persona has never opened a terminal,
+/// copied on bitfabric.co, the terminal opened, the line pasted, Windows' permission given, then the app opening by itself,
+/// VS Code with a first prompt typed, and what that prompt builds: on their own computer, unseen by us and theirs to keep (the user's review, the same day). The persona has never opened a terminal,
 /// so they see it done before they do it. Everything in it is HTML in the page's theme, so its words are translated and it
 /// follows light, dark and the computer picked; it stays schematic on purpose, like the home page's picture of the product.
 /// It moves on by itself and can be paused or stepped through; the steps under it say the same in words.
@@ -20,19 +20,19 @@ public partial class NewProjectWalkthrough
     private static readonly Scene[] windowsScenes =
     [
         new("copy", 3200), new("start", 2600), new("search", 3400), new("paste-click", 3200), new("enter", 3000),
-        new("allow", 3200), new("workbench", 3000), new("landing", 3000), new("app", 3200), new("prompt", 5600), new("yours", 7000)
+        new("allow", 3200), new("app", 3200), new("prompt", 5600), new("yours", 7000)
     ];
 
     private static readonly Scene[] macScenes =
     [
         new("copy", 3200), new("spotlight", 2400), new("search", 3000), new("paste-keys", 3000), new("enter", 3000),
-        new("workbench", 3000), new("landing", 3000), new("app", 3200), new("prompt", 5600), new("yours", 7000)
+        new("app", 3200), new("prompt", 5600), new("yours", 7000)
     ];
 
     private static readonly Scene[] linuxScenes =
     [
         new("copy", 3200), new("open", 2800), new("paste-keys", 3000), new("enter", 3000),
-        new("workbench", 3000), new("landing", 3000), new("app", 3200), new("prompt", 5600), new("yours", 7000)
+        new("app", 3200), new("prompt", 5600), new("yours", 7000)
     ];
 
     [Parameter] public NewProjectComputer Computer { get; set; }
@@ -134,8 +134,6 @@ public partial class NewProjectWalkthrough
         "enter" when Computer is NewProjectComputer.MacOs => Localizer[nameof(AppStrings.NewProjectFilmEnterMac)],
         "enter" => Localizer[nameof(AppStrings.NewProjectFilmEnter)],
         "allow" => Localizer[nameof(AppStrings.NewProjectFilmAllow)],
-        "workbench" => Localizer[nameof(AppStrings.NewProjectFilmWorkbenchOpens)],
-        "landing" => Localizer[nameof(AppStrings.NewProjectFilmLandingOpens)],
         "app" => Localizer[nameof(AppStrings.NewProjectFilmAppOpens)],
         "prompt" => Localizer[nameof(AppStrings.NewProjectFilmPromptCaption)],
         _ => Localizer[nameof(AppStrings.NewProjectFilmYoursCaption)]

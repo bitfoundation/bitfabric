@@ -30,7 +30,7 @@ public static class SetupCommand
         shared.AddTo(command);
 
         var projectOptions = new ProjectOptions();
-        projectOptions.AddTo(command, projectOptions.ServerApi, projectOptions.ServerWeb, projectOptions.AppHost, projectOptions.ClientCore, projectOptions.Web, projectOptions.Maui, projectOptions.Windows, projectOptions.Workbench, projectOptions.LandingPage);
+        projectOptions.AddTo(command, projectOptions.ServerApi, projectOptions.ServerWeb, projectOptions.AppHost, projectOptions.ClientCore, projectOptions.Web, projectOptions.Maui, projectOptions.Windows);
 
         command.SetAction(async (parseResult, cancellationToken) =>
         {
@@ -210,7 +210,7 @@ public static class SetupCommand
                         await new ToolInstaller(cli, steps).InstallAsync(tools, NewWorkflow.CreateToolContext(cli, needs), cancellationToken);
                     }
 
-                    var sdkReady = await NewWorkflow.RunSetupStepsAsync(cli, steps, context, projectSteps, parseResult.GetValue(shared.NoWorkloads), parseResult.GetValue(shared.NoRestore), parseResult.GetValue(shared.NoBuild), parseResult.GetValue(shared.NoBrowsers), runMode, cancellationToken);
+                    var sdkReady = await NewWorkflow.RunSetupStepsAsync(cli, steps, context, projectSteps, parseResult.GetValue(shared.NoWorkloads), parseResult.GetValue(shared.NoRestore), parseResult.GetValue(shared.NoBuild), parseResult.GetValue(shared.NoBrowsers), cancellationToken);
 
                     if (sdkReady && parseResult.GetValue(shared.NoRestore) is false && projectSteps.LacksInitialMigration)
                     {
@@ -248,15 +248,15 @@ public static class SetupCommand
                     await NewWorkflow.RunProjectStepAsync(steps, context, "open", "Opening the IDE", (progress, ct) => projectSteps.OpenIdeAsync(ide, progress, ct, isTrusted: parseResult.GetValue(noTrust) is false), cancellationToken);
                 }
             }
-            catch (OperationCanceledException) when (projectSteps.Running is not null || projectSteps.Workbench is not null || projectSteps.LandingPage is not null)
+            catch (OperationCanceledException) when (projectSteps.Running is { } running)
             {
-                await ProjectRun.StopAsync(projectSteps.Running, projectSteps.Workbench, projectSteps.LandingPage);
+                await running.StopAsync(true);
                 throw;
             }
 
             WriteSummary(cli, steps, name!, stopwatch.Elapsed);
 
-            await ProjectRun.KeepRunningAsync(cli, projectSteps.Running, projectSteps.Workbench, projectSteps.LandingPage, cancellationToken);
+            await ProjectRun.KeepRunningAsync(cli, projectSteps.Running, cancellationToken);
 
             return steps.AnyFailed ? CliApp.ExitFailed : CliApp.ExitOk;
         });

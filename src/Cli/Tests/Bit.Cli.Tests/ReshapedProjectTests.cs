@@ -27,24 +27,19 @@ public class ReshapedProjectTests
         Assert.AreEqual(Path.Combine(directory, "src", "Server", "Shop.Server.Web"), template.ServerWebDirectory);
         Assert.AreEqual(Path.Combine(directory, "src", "Server", "Shop.Server.AppHost"), template.AppHostDirectory);
         Assert.AreEqual(Path.Combine(directory, "src", "Client", "Shop.Client.Core"), template.ClientCoreDirectory);
-        Assert.AreEqual(Path.Combine(directory, "src", "Workbench"), template.WorkbenchDirectory);
-        Assert.AreEqual(Path.Combine(directory, "src", "LandingPage", "Shop.LandingPage.Server"), template.LandingPageDirectory);
         Assert.AreEqual("src/Client/Shop.Client.Maui/Shop.Client.Maui.csproj", template.MauiProject);
 
         var api = Write(Path.Combine(directory, "backend", "Api", "Shop.Server.Api.csproj"), "<Project />");
         var appHost = Write(Path.Combine(directory, "hosting", "Shop.Server.AppHost.csproj"), "<Project />");
-        var workbench = Write(Path.Combine(directory, "design", "Shop.Workbench.csproj"), "<Project />");
         File.WriteAllText(Path.Combine(directory, "Shop.slnx"), """
             <Solution>
               <Project Path="backend/Api/Shop.Server.Api.csproj" />
               <Project Path="hosting\Shop.Server.AppHost.csproj" />
-              <Project Path="design/Shop.Workbench.csproj" />
             </Solution>
             """);
 
         Assert.AreEqual(api, template.ServerApiProject);
         Assert.AreEqual(appHost, template.AppHostProject);
-        Assert.AreEqual(workbench, template.WorkbenchProject);
         Assert.AreEqual(Path.Combine(directory, "src", "Server", "Shop.Server.Web"), template.ServerWebDirectory, "The solution lists none, so it stays the template's.");
 
         var named = Write(Path.Combine(directory, "src", "Backend", "Shop.Backend.csproj"), "<Project />");
@@ -62,7 +57,7 @@ public class ReshapedProjectTests
         var template = ProjectContext.At(directory, "Boilerplate");
         var web = Path.Combine(directory, "src", "Client", "Boilerplate.Client.Web");
 
-        foreach (var project in new[] { template.ServerApiProject, template.ServerWebProjects.Single(), template.AppHostProject, template.WorkbenchProject, template.LandingPageProject, Path.Combine(directory, template.MauiProject), Path.Combine(directory, template.WindowsProject) })
+        foreach (var project in new[] { template.ServerApiProject, template.ServerWebProjects.Single(), template.AppHostProject, Path.Combine(directory, template.MauiProject), Path.Combine(directory, template.WindowsProject) })
         {
             Assert.IsTrue(File.Exists(project), project);
         }

@@ -2096,7 +2096,7 @@
     <value>इसके काम करते समय थोड़ा देखें</value>
   </data>
     <data name="NewProjectLookAroundText" xml:space="preserve">
-    <value>लगभग {0} मिनट में आपका ऐप आपके ब्राउज़र में खुलेगा, जिसमें उसका लैंडिंग पेज और Workbench होगा। फिर VS Code आपके AI और पहला प्रॉम्प्ट तैयार करके खुलेगा: उसे पढ़ें और Enter दबाएँ।</value>
+    <value>लगभग {0} मिनट में आपका ऐप आपके ब्राउज़र में खुलेगा। फिर VS Code आपके AI और पहला प्रॉम्प्ट तैयार करके खुलेगा: उसे पढ़ें और Enter दबाएँ।</value>
   </data>
     <data name="NewProjectToolsInBackground" xml:space="preserve">
     <value>इस दौरान {0} टूल बैकग्राउंड में इंस्टॉल हो जाएँगे।</value>
@@ -2177,7 +2177,7 @@
     <value>आपके खाते में एक निजी GitHub रिपॉज़िटरी बनाता है। आपका ब्राउज़र एक बार खुलेगा, ताकि आप साइन इन कर सकें।</value>
   </data>
     <data name="NewProjectPlanStart" xml:space="preserve">
-    <value>आपका ऐप, उसका लैंडिंग पेज और Workbench शुरू करता है और उन्हें आपके ब्राउज़र में खोलता है।</value>
+    <value>आपका ऐप शुरू करता है और उसे आपके ब्राउज़र में खोलता है।</value>
   </data>
     <data name="NewProjectPlanDevices" xml:space="preserve">
     <value>फिर आपके देखते समय {0} टूल सेट अप करता है।</value>
@@ -2809,12 +2809,6 @@
     <data name="NewProjectFilmNo" xml:space="preserve">
     <value>नहीं</value>
   </data>
-    <data name="NewProjectFilmWorkbench" xml:space="preserve">
-    <value>Workbench</value>
-  </data>
-    <data name="NewProjectFilmLanding" xml:space="preserve">
-    <value>लैंडिंग पेज</value>
-  </data>
     <data name="NewProjectFilmApp" xml:space="preserve">
     <value>ऐप</value>
   </data>
@@ -2893,14 +2887,8 @@
     <data name="NewProjectFilmAllow" xml:space="preserve">
     <value>Windows एक बार अनुमति माँगता है। Yes पर क्लिक करें।</value>
   </data>
-    <data name="NewProjectFilmWorkbenchOpens" xml:space="preserve">
-    <value>आपका Workbench अपने-आप खुलता है: हर डिवाइस पर आपके ऐप के पेज।</value>
-  </data>
-    <data name="NewProjectFilmLandingOpens" xml:space="preserve">
-    <value>फिर आपका लैंडिंग पेज, वह साइट जिसे आपके ग्राहक देखते हैं।</value>
-  </data>
     <data name="NewProjectFilmAppOpens" xml:space="preserve">
-    <value>फिर आपका ऐप स्वयं, जो आपके कंप्यूटर पर चल रहा है।</value>
+    <value>आपका ऐप अपने-आप खुलता है, जो आपके कंप्यूटर पर चल रहा है।</value>
   </data>
     <data name="NewProjectFilmPromptCaption" xml:space="preserve">
     <value>अंत में, VS Code आपके AI के साथ खुलता है। अपनी भाषा में, अपने शब्दों में जो चाहिए वह माँगें।</value>
@@ -7400,7 +7388,7 @@
     <value>इसे इस कंप्यूटर पर तैयार करें</value>
   </data>
     <data name="SetupProjectLookAroundText" xml:space="preserve">
-    <value>कुछ ही मिनटों में आपका ऐप आपके ब्राउज़र में खुलेगा, जिसमें उसका लैंडिंग पेज और Workbench होगा, और VS Code में आपका प्रोजेक्ट खुलेगा।</value>
+    <value>कुछ ही मिनटों में आपका ऐप आपके ब्राउज़र में खुलेगा, और VS Code में आपका प्रोजेक्ट खुलेगा।</value>
   </data>
     <data name="SetupProjectWaitingForAddress" xml:space="preserve">
     <value>ऊपर अपनी रिपॉज़िटरी का पता पेस्ट करें, और इस कंप्यूटर के लिए लाइन यहाँ दिखेगी।</value>

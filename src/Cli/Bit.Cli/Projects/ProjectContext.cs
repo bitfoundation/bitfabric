@@ -29,19 +29,11 @@ public sealed partial class ProjectContext
 
     public bool BuildsSolution => Templates.Platforms.BuildsSolution(Platforms);
 
-    public string WorkbenchProject => Part(Parts.Workbench, Templates.Platforms.WorkbenchProject(Name), ".Workbench.csproj");
-
-    public string WorkbenchDirectory => Path.GetDirectoryName(WorkbenchProject)!;
-
-    public string LandingPageProject => Part(Parts.LandingPage, Templates.Platforms.LandingPageProject(Name), ".LandingPage.Server.csproj");
-
-    public string LandingPageDirectory => Path.GetDirectoryName(LandingPageProject)!;
-
     public IReadOnlyList<string> ProjectsOutsideWebFilter
     {
         get
         {
-            var built = ReadFilterProjects(WebSolutionFilter).Select(FullProjectPath).Append(WorkbenchProject).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var built = ReadFilterProjects(WebSolutionFilter).Select(FullProjectPath).ToHashSet(StringComparer.OrdinalIgnoreCase);
 
             return [.. ReadSolutionProjects(Solution).Where(project => built.Contains(FullProjectPath(project)) is false)];
         }

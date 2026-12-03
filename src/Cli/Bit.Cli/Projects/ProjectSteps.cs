@@ -358,22 +358,6 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
     public Task<StepResult> BuildAsync(Action<string> progress, CancellationToken cancellationToken)
         => BuildAsync(Path.GetFileName(project.WebSolutionFilter), "the web app", progress, cancellationToken);
 
-    public Task<StepResult> WorkbenchBuildAsync(Action<string> progress, CancellationToken cancellationToken)
-        => BuildOptionalPartAsync(project.WorkbenchDirectory, project.Relative(project.WorkbenchProject), "Workbench", "--workbench", progress, cancellationToken);
-
-    public Task<StepResult> LandingPageBuildAsync(Action<string> progress, CancellationToken cancellationToken)
-        => BuildOptionalPartAsync(project.LandingPageDirectory, project.Relative(project.LandingPageProject), "landing page", "--landing-page", progress, cancellationToken);
-
-    private Task<StepResult> BuildOptionalPartAsync(string directory, string path, string name, string option, Action<string> progress, CancellationToken cancellationToken)
-        => System.IO.Directory.Exists(directory)
-            ? BuildAsync(path, $"the {name}", progress, cancellationToken)
-            : Task.FromResult(NoPart($"Didn't build the {name}", name, directory, option));
-
-    private StepResult NoPart(string title, string name, string directory, string option) => StepResult.Skipped(title, $"the project has no {name}") with
-    {
-        Hint = project.Template is null ? $"{project.Relative(directory)} isn't there. {option} names the {name}'s .csproj when it's somewhere else." : null
-    };
-
     public Task<StepResult> BuildProjectAsync(string path, Action<string> progress, CancellationToken cancellationToken)
         => BuildAsync(path, Path.GetFileNameWithoutExtension(path), progress, cancellationToken);
 
@@ -608,59 +592,6 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
     }
 
     private sealed record Server(string Directory, string Run, string Option, bool Given);
-
-    public RunningProject? Workbench { get; private set; }
-
-    public RunningProject? LandingPage { get; private set; }
-
-    public async Task<StepResult> WorkbenchRunAsync(Action<string> progress, CancellationToken cancellationToken)
-    {
-        var (result, running) = await RunUntilClosedAsync(project.WorkbenchDirectory, project.Parts.Workbench ?? project.WorkbenchDirectory, "Workbench", progress, cancellationToken);
-        Workbench = running;
-        return result;
-    }
-
-    public async Task<StepResult> LandingPageRunAsync(Action<string> progress, CancellationToken cancellationToken)
-    {
-        var (result, running) = await RunUntilClosedAsync(project.LandingPageDirectory, project.Parts.LandingPage ?? project.LandingPageDirectory, "landing page", progress, cancellationToken);
-        LandingPage = running;
-        return result;
-    }
-
-    private async Task<(StepResult Result, RunningProject? Running)> RunUntilClosedAsync(string directory, string target, string name, Action<string> progress, CancellationToken cancellationToken)
-    {
-        var followUp = $"cd {ProcessSpec.Quote(project.Directory)} && dotnet run --project {ProcessSpec.Quote(Path.GetRelativePath(project.Directory, target))}";
-
-        if (System.IO.Directory.Exists(directory) is false)
-            return (StepResult.Skipped($"Didn't start the {name}", $"the project has no {name}"), null);
-
-        if (ReadLaunchUrl(directory) is not { } url)
-            return (StepResult.Skipped($"Didn't start the {name}", "it has no URL in its launchSettings.json"), null);
-
-        var running = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-        var run = RunUntilStoppedAsync(new ProcessSpec
-        {
-            FileName = "dotnet",
-            Arguments = ["run", "--project", target, "--no-build", .. project.BuildProperties.Select(p => $"--property:{p}")],
-            WorkingDirectory = project.Directory,
-            Environment = new Dictionary<string, string?> { ["DOTNET_NOLOGO"] = "1" }
-        }, running.Token);
-
-        async Task StopAsync()
-        {
-            await running.CancelAsync();
-            await Task.WhenAny(run, Task.Delay(TimeSpan.FromSeconds(3), CancellationToken.None));
-        }
-
-        if (await WaitUntilAliveAsync(new Uri(url), new Uri(url), run, progress, cancellationToken) is { } reason)
-        {
-            await StopAsync();
-            running.Dispose();
-            return (StepResult.Warning($"Couldn't start the {name}", reason, followUp), null);
-        }
-
-        return (StepResult.Succeeded($"Started the {name}", url), new RunningProject { AppUrl = url, StopAsync = _ => StopAsync(), Exited = run });
-    }
 
     private async Task<ProcessResult?> RunUntilStoppedAsync(ProcessSpec spec, CancellationToken cancellationToken)
     {

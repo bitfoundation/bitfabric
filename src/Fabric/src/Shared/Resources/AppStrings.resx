@@ -2144,7 +2144,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Look around while it works</value>
   </data>
     <data name="NewProjectLookAroundText" xml:space="preserve">
-    <value>In about {0} minutes your app opens in your browser, with its landing page and its Workbench. Then VS Code opens with your AI and a first prompt ready: read it and press Enter.</value>
+    <value>In about {0} minutes your app opens in your browser. Then VS Code opens with your AI and a first prompt ready: read it and press Enter.</value>
   </data>
     <data name="NewProjectToolsInBackground" xml:space="preserve">
     <value>The {0} tools finish in the background meanwhile.</value>
@@ -2228,7 +2228,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Creates a private GitHub repository in your account. Your browser opens once so you can sign in.</value>
   </data>
     <data name="NewProjectPlanStart" xml:space="preserve">
-    <value>Starts your app, its landing page and its Workbench, and opens them in your browser.</value>
+    <value>Starts your app and opens it in your browser.</value>
   </data>
     <data name="NewProjectPlanDevices" xml:space="preserve">
     <value>Then sets up the {0} tools while you look around.</value>
@@ -2869,12 +2869,6 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="NewProjectFilmNo" xml:space="preserve">
     <value>No</value>
   </data>
-    <data name="NewProjectFilmWorkbench" xml:space="preserve">
-    <value>Workbench</value>
-  </data>
-    <data name="NewProjectFilmLanding" xml:space="preserve">
-    <value>Landing page</value>
-  </data>
     <data name="NewProjectFilmApp" xml:space="preserve">
     <value>App</value>
   </data>
@@ -2953,14 +2947,8 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="NewProjectFilmAllow" xml:space="preserve">
     <value>Windows asks once for permission. Click Yes.</value>
   </data>
-    <data name="NewProjectFilmWorkbenchOpens" xml:space="preserve">
-    <value>Your Workbench opens by itself: your app's pages, on every device.</value>
-  </data>
-    <data name="NewProjectFilmLandingOpens" xml:space="preserve">
-    <value>Then your landing page, the site your customers see.</value>
-  </data>
     <data name="NewProjectFilmAppOpens" xml:space="preserve">
-    <value>Then your app itself, running on your computer.</value>
+    <value>Your app opens by itself, running on your computer.</value>
   </data>
     <data name="NewProjectFilmPromptCaption" xml:space="preserve">
     <value>Last, VS Code opens with your AI. Ask for what you want, in your own words.</value>
@@ -8833,7 +8821,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Get it ready on this computer</value>
   </data>
     <data name="SetupProjectLookAroundText" xml:space="preserve">
-    <value>In a few minutes your app opens in your browser, with its landing page and its Workbench, and VS Code opens on your project.</value>
+    <value>In a few minutes your app opens in your browser, and VS Code opens on your project.</value>
   </data>
     <data name="SetupProjectWaitingForAddress" xml:space="preserve">
     <value>Paste your repository's address above, and the line for this computer shows up here.</value>

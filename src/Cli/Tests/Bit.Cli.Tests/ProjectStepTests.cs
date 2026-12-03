@@ -345,7 +345,7 @@ public class ProjectStepTests
         host.Runner.On("dotnet", "--version", 145, "A compatible .NET SDK was not found.");
         var steps = new StepRunner(host.Services);
 
-        var ready = await NewWorkflow.RunSetupStepsAsync(host.Services, steps, project, new ProjectSteps(host.Services, project), noWorkloads: false, noRestore: false, noBuild: false, noBrowsers: true, runMode: ProjectRunMode.None, CancellationToken.None);
+        var ready = await NewWorkflow.RunSetupStepsAsync(host.Services, steps, project, new ProjectSteps(host.Services, project), noWorkloads: false, noRestore: false, noBuild: false, noBrowsers: true, CancellationToken.None);
 
         Assert.IsFalse(ready);
         var sdk = steps.Reports.Single(r => r.Id == "sdk").Result;
@@ -631,168 +631,21 @@ public class ProjectStepTests
     }
 
     [TestMethod]
-    public async Task TheWorkbenchAndTheLandingPage_Should_BuildStartAndOpenBeforeTheWebApp()
+    public async Task TheWorkbenchAndTheLandingPage_Should_BeBuiltWithTheWebAppAndNeverStarted()
     {
         using var host = new TestHost(HostOs.Windows);
         var project = CreateFakeProject(host, "Contoso");
         WriteWorkbench(project, "http://localhost:6030");
         WriteLandingPage(project, "http://localhost:7030");
-        host.Runner.On("dotnet", "workload list", 0, "Installed Workload Id\n---\n");
-        host.Runner.OnAsync("dotnet", "run", async (_, ct) =>
-        {
-            await Task.Delay(Timeout.Infinite, ct);
-            return new ProcessResult { ExitCode = 0 };
-        });
-        string[] openedBeforeTheWebBuild = [];
-        host.Runner.On("dotnet", "build Contoso.Web.slnf", _ =>
-        {
-            openedBeforeTheWebBuild = [.. host.Runner.Detached.Select(d => d.Arguments.Last())];
-            return new ProcessResult { ExitCode = 0 };
-        });
-        var probes = new List<Uri>();
-        var projectSteps = new ProjectSteps(host.Services, project) { AliveProbe = (url, _) => { probes.Add(url); return Task.FromResult(true); } };
-        var steps = new StepRunner(host.Services);
-
-        await NewWorkflow.RunSetupStepsAsync(host.Services, steps, project, projectSteps, false, false, false, true, ProjectRunMode.UntilClosed, CancellationToken.None);
-
-        CollectionAssert.AreEqual(new[]
-        {
-            "build src/Workbench/Contoso.Workbench.csproj",
-            $"run --project {project.WorkbenchDirectory} --no-build",
-            "build src/LandingPage/Contoso.LandingPage.Server/Contoso.LandingPage.Server.csproj",
-            $"run --project {project.LandingPageDirectory} --no-build",
-            "workload list",
-            "workload install wasm-tools",
-            "restore Contoso.Web.slnf",
-            "build Contoso.Web.slnf"
-        }, DotnetCommands(host).ToArray());
-        CollectionAssert.AreEqual(new[] { "http://localhost:6030", "http://localhost:7030" }, openedBeforeTheWebBuild, "Each one opens in the browser as soon as it answers, the Workbench first.");
-        CollectionAssert.AreEqual(new[] { new Uri("http://localhost:6030"), new Uri("http://localhost:7030") }, probes);
-        Assert.AreEqual("Installed WebAssembly build support", steps.Reports.Single(r => r.Id == "workloads").Result.Title);
-        Assert.AreEqual("http://localhost:6030", steps.Reports.Single(r => r.Id == "workbench-run").Result.Detail);
-        Assert.AreEqual("http://localhost:7030", steps.Reports.Single(r => r.Id == "landingpage-run").Result.Detail);
-        Assert.AreEqual("http://localhost:6030", projectSteps.Workbench?.AppUrl);
-        Assert.AreEqual("http://localhost:7030", projectSteps.LandingPage?.AppUrl);
-
-        await projectSteps.Workbench!.StopAsync(false);
-        await projectSteps.LandingPage!.StopAsync(false);
-        Assert.IsTrue(projectSteps.Workbench.Exited!.IsCompleted, "Stopping it ends dotnet run.");
-        Assert.IsTrue(projectSteps.LandingPage.Exited!.IsCompleted, "Stopping it ends dotnet run.");
-    }
-
-    [TestMethod]
-    public async Task AProjectWithoutAWorkbenchOrALandingPage_Should_SkipThemAndNotFail()
-    {
-        using var host = new TestHost(HostOs.Windows);
-        var project = CreateFakeProject(host, "Contoso");
         host.Runner.On("dotnet", "workload list", 0, "Installed Workload Id\n---\nwasm-tools   10.0.12/10.0.100   SDK 10.0.400\n");
-        host.Runner.On("dotnet", "build src/Workbench", 1, "MSBUILD : error MSB1009: Project file does not exist.");
-        host.Runner.On("dotnet", "build src/LandingPage", 1, "MSBUILD : error MSB1009: Project file does not exist.");
         var projectSteps = new ProjectSteps(host.Services, project) { AliveProbe = (_, _) => Task.FromResult(true) };
         var steps = new StepRunner(host.Services);
 
-        Assert.IsTrue(await NewWorkflow.RunSetupStepsAsync(host.Services, steps, project, projectSteps, false, false, false, true, ProjectRunMode.UntilClosed, CancellationToken.None));
+        await NewWorkflow.RunSetupStepsAsync(host.Services, steps, project, projectSteps, false, false, false, true, CancellationToken.None);
 
-        var byId = steps.Reports.ToDictionary(r => r.Id, r => r.Result);
-        Assert.IsFalse(steps.AnyFailed, host.Output);
-        Assert.AreEqual(StepStatus.Skipped, byId["workbench-build"].Status);
-        Assert.AreEqual("Didn't build the Workbench", byId["workbench-build"].Title);
-        Assert.AreEqual("the project has no Workbench", byId["workbench-build"].Detail);
-        Assert.AreEqual(StepStatus.Skipped, byId["workbench-run"].Status);
-        Assert.AreEqual("the project has no Workbench", byId["workbench-run"].Detail);
-        Assert.AreEqual(StepStatus.Skipped, byId["landingpage-build"].Status);
-        Assert.AreEqual("Didn't build the landing page", byId["landingpage-build"].Title);
-        Assert.AreEqual("the project has no landing page", byId["landingpage-build"].Detail);
-        Assert.AreEqual(StepStatus.Skipped, byId["landingpage-run"].Status);
-        Assert.AreEqual("the project has no landing page", byId["landingpage-run"].Detail);
-        Assert.AreEqual(StepStatus.Succeeded, byId["build"].Status);
-        Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.FirstOrDefault() is "run"));
-        CollectionAssert.DoesNotContain(DotnetCommands(host).ToArray(), "build src/Workbench/Contoso.Workbench.csproj");
-    }
-
-    [TestMethod]
-    public async Task AWorkbenchAndALandingPageThatDontBuild_Should_LeaveTheRestOfTheSetupGoing()
-    {
-        using var host = new TestHost(HostOs.Windows);
-        var project = CreateFakeProject(host, "Contoso");
-        WriteWorkbench(project, "http://localhost:6030");
-        WriteLandingPage(project, "http://localhost:7030");
-        host.Runner.On("dotnet", "workload list", 0, "Installed Workload Id\n---\nwasm-tools   10.0.12/10.0.100   SDK 10.0.400\n");
-        host.Runner.On("dotnet", "build src/Workbench", 1, "Components/Pages/HomePage.razor.cs(12,5): error CS0103: The name 'Foo' does not exist in the current context");
-        host.Runner.On("dotnet", "build src/LandingPage", 1, "Components/Pages/Gallery/GalleryPage.razor.cs(9,5): error CS0246: The type or namespace name 'Bar' could not be found");
-        var projectSteps = new ProjectSteps(host.Services, project) { AliveProbe = (_, _) => Task.FromResult(true) };
-        var steps = new StepRunner(host.Services);
-
-        Assert.IsTrue(await NewWorkflow.RunSetupStepsAsync(host.Services, steps, project, projectSteps, false, false, false, true, ProjectRunMode.UntilClosed, CancellationToken.None));
-
-        var byId = steps.Reports.ToDictionary(r => r.Id, r => r.Result);
-        Assert.AreEqual(StepStatus.Failed, byId["workbench-build"].Status);
-        Assert.AreEqual("Couldn't build the Workbench", byId["workbench-build"].Title);
-        Assert.AreEqual("CS0103", byId["workbench-build"].Detail);
-        StringAssert.EndsWith(byId["workbench-build"].FollowUp, "dotnet build src/Workbench/Contoso.Workbench.csproj");
-        Assert.AreEqual(StepStatus.Skipped, byId["workbench-run"].Status);
-        Assert.AreEqual("its build failed", byId["workbench-run"].Detail);
-        Assert.AreEqual(StepStatus.Failed, byId["landingpage-build"].Status);
-        Assert.AreEqual("Couldn't build the landing page", byId["landingpage-build"].Title);
-        Assert.AreEqual("CS0246", byId["landingpage-build"].Detail);
-        StringAssert.EndsWith(byId["landingpage-build"].FollowUp, "dotnet build src/LandingPage/Contoso.LandingPage.Server/Contoso.LandingPage.Server.csproj");
-        Assert.AreEqual(StepStatus.Skipped, byId["landingpage-run"].Status);
-        Assert.AreEqual("its build failed", byId["landingpage-run"].Detail);
-        Assert.AreEqual(StepStatus.Succeeded, byId["restore"].Status);
-        Assert.AreEqual(StepStatus.Succeeded, byId["build"].Status);
-        Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.FirstOrDefault() is "run"));
-        Assert.IsNull(projectSteps.Workbench);
-        Assert.IsNull(projectSteps.LandingPage);
-        Assert.IsEmpty(host.Runner.Detached);
-    }
-
-    [TestMethod]
-    public async Task AWorkbenchAndALandingPageThatDontStart_Should_LeaveTheRestOfTheSetupGoing()
-    {
-        using var host = new TestHost(HostOs.Windows);
-        var project = CreateFakeProject(host, "Contoso");
-        WriteWorkbench(project, "http://localhost:6030");
-        WriteLandingPage(project, "http://localhost:7030");
-        host.Runner.On("dotnet", "workload list", 0, "Installed Workload Id\n---\nwasm-tools   10.0.12/10.0.100   SDK 10.0.400\n");
-        host.Runner.On("dotnet", "run", 1, "Unhandled exception. System.IO.IOException: Failed to bind to address http://127.0.0.1:6030: address already in use.");
-        var projectSteps = new ProjectSteps(host.Services, project) { AliveProbe = (_, _) => Task.FromResult(false) };
-        var steps = new StepRunner(host.Services);
-
-        await NewWorkflow.RunSetupStepsAsync(host.Services, steps, project, projectSteps, false, false, false, true, ProjectRunMode.UntilClosed, CancellationToken.None);
-
-        var started = steps.Reports.Single(r => r.Id == "workbench-run").Result;
-        Assert.AreEqual(StepStatus.Warning, started.Status);
-        Assert.AreEqual("Couldn't start the Workbench", started.Title);
-        StringAssert.EndsWith(started.FollowUp, $"dotnet run --project {Path.Combine("src", "Workbench")}");
-        var landingPage = steps.Reports.Single(r => r.Id == "landingpage-run").Result;
-        Assert.AreEqual(StepStatus.Warning, landingPage.Status);
-        Assert.AreEqual("Couldn't start the landing page", landingPage.Title);
-        StringAssert.EndsWith(landingPage.FollowUp, $"dotnet run --project {Path.Combine("src", "LandingPage", "Contoso.LandingPage.Server")}");
-        Assert.IsFalse(steps.AnyFailed);
-        Assert.AreEqual(StepStatus.Succeeded, steps.Reports.Single(r => r.Id == "build").Result.Status);
-        Assert.IsNull(projectSteps.Workbench);
-        Assert.IsNull(projectSteps.LandingPage);
-        Assert.IsEmpty(host.Runner.Detached);
-    }
-
-    [TestMethod]
-    public async Task TheWorkbenchAndTheLandingPage_Should_OnlyBeBuiltWhenTheProjectIsntRunUntilTheTerminalCloses()
-    {
-        foreach (var mode in new[] { ProjectRunMode.None, ProjectRunMode.Once })
-        {
-            using var host = new TestHost(HostOs.Windows);
-            var project = CreateFakeProject(host, "Contoso");
-            WriteWorkbench(project, "http://localhost:6030");
-            WriteLandingPage(project, "http://localhost:7030");
-            host.Runner.On("dotnet", "workload list", 0, "Installed Workload Id\n---\nwasm-tools   10.0.12/10.0.100   SDK 10.0.400\n");
-            var steps = new StepRunner(host.Services);
-
-            await NewWorkflow.RunSetupStepsAsync(host.Services, steps, project, new ProjectSteps(host.Services, project), false, false, false, true, mode, CancellationToken.None);
-
-            CollectionAssert.AreEqual(new[] { "build src/Workbench/Contoso.Workbench.csproj", "build src/LandingPage/Contoso.LandingPage.Server/Contoso.LandingPage.Server.csproj", "workload list", "restore Contoso.Web.slnf", "build Contoso.Web.slnf" }, DotnetCommands(host).ToArray(), mode.ToString());
-            Assert.IsFalse(steps.Reports.Any(r => r.Id is "workbench-run" or "landingpage-run"), mode.ToString());
-            Assert.IsEmpty(host.Runner.Detached, mode.ToString());
-        }
+        CollectionAssert.AreEqual(new[] { "workload list", "restore Contoso.Web.slnf", "build Contoso.Web.slnf" }, DotnetCommands(host).ToArray(), "Web.slnf lists them, so the web app's build builds them.");
+        Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.FirstOrDefault() is "run"), "Only the app starts.");
+        Assert.IsEmpty(host.Runner.Detached, "Only the app opens in the browser.");
     }
 
     [TestMethod]
@@ -816,39 +669,36 @@ public class ProjectStepTests
     }
 
     [TestMethod]
-    public async Task KeepRunning_Should_ListAndStopTheWorkbenchAndTheLandingPageWithTheProject()
+    public async Task KeepRunning_Should_ListAndStopTheProject()
     {
         using var host = new TestHost(HostOs.Windows);
-        var stopped = new List<(string What, bool Detached)>();
-        var project = new RunningProject { DashboardUrl = "https://localhost:17030/login?t=abc", AppUrl = "http://localhost:5030", StopAsync = detached => { stopped.Add(("project", detached)); return Task.CompletedTask; } };
-        var workbench = new RunningProject { AppUrl = "http://localhost:6030", Exited = new TaskCompletionSource().Task, StopAsync = detached => { stopped.Add(("workbench", detached)); return Task.CompletedTask; } };
-        var landingPage = new RunningProject { AppUrl = "http://localhost:7030", Exited = new TaskCompletionSource().Task, StopAsync = detached => { stopped.Add(("landing page", detached)); return Task.CompletedTask; } };
+        var stopped = new List<bool>();
+        var project = new RunningProject { DashboardUrl = "https://localhost:17030/login?t=abc", AppUrl = "http://localhost:5030", StopAsync = detached => { stopped.Add(detached); return Task.CompletedTask; } };
         using var closed = new CancellationTokenSource();
         await closed.CancelAsync();
 
-        await ProjectRun.KeepRunningAsync(host.Services, project, workbench, landingPage, closed.Token);
+        await ProjectRun.KeepRunningAsync(host.Services, project, closed.Token);
 
-        StringAssert.Contains(host.FlatOutput, "Running http://localhost:6030 The Workbench http://localhost:7030 The landing page https://localhost:17030/login?t=abc Aspire dashboard http://localhost:5030 The app");
-        StringAssert.Contains(host.FlatOutput, "They keep running while this terminal is open. Close it, or press Ctrl+C, to stop the project, the Workbench and the landing page.");
+        StringAssert.Contains(host.FlatOutput, "Running https://localhost:17030/login?t=abc Aspire dashboard http://localhost:5030 The app");
+        StringAssert.Contains(host.FlatOutput, "It keeps running while this terminal is open. Close it, or press Ctrl+C, to stop the project.");
         StringAssert.Contains(host.FlatOutput, "For a link that opens on another device, like your phone, run bit share http://localhost:5030 in another terminal.");
-        StringAssert.Contains(host.FlatOutput, "Stopping the project, the Workbench and the landing page");
-        CollectionAssert.AreEquivalent(new[] { ("workbench", true), ("landing page", true), ("project", true) }, stopped);
-        Assert.IsEmpty(host.Runner.Detached, "Each one opened in the browser as soon as it started.");
+        StringAssert.Contains(host.FlatOutput, "Stopping the project");
+        CollectionAssert.AreEqual(new[] { true }, stopped);
+        Assert.IsEmpty(host.Runner.Detached, "It opened in the browser as soon as it started.");
     }
 
     [TestMethod]
-    public async Task AWorkbenchThatStops_Should_LeaveTheProjectRunning()
+    public async Task AProjectThatStops_Should_EndKeepRunning()
     {
         using var host = new TestHost(HostOs.Windows);
-        using var closed = new CancellationTokenSource();
-        var stopped = new List<(string What, bool Detached)>();
-        var project = new RunningProject { AppUrl = "http://localhost:5030", StopAsync = detached => { stopped.Add(("project", detached)); return Task.CompletedTask; } };
-        var workbench = new RunningProject { AppUrl = "http://localhost:6030", Exited = Task.CompletedTask, StopAsync = async detached => { stopped.Add(("workbench", detached)); await closed.CancelAsync(); } };
+        var stopped = new List<bool>();
+        var project = new RunningProject { AppUrl = "http://localhost:5030", Exited = Task.CompletedTask, StopAsync = detached => { stopped.Add(detached); return Task.CompletedTask; } };
 
-        await ProjectRun.KeepRunningAsync(host.Services, project, workbench, null, closed.Token);
+        await ProjectRun.KeepRunningAsync(host.Services, project, CancellationToken.None);
 
-        StringAssert.Contains(host.FlatOutput, "The Workbench stopped. Stopping the project");
-        CollectionAssert.AreEqual(new[] { ("workbench", false), ("project", true) }, stopped);
+        StringAssert.Contains(host.FlatOutput, "The project stopped.");
+        Assert.IsFalse(host.FlatOutput.Contains("Stopping the project", StringComparison.Ordinal), host.FlatOutput);
+        CollectionAssert.AreEqual(new[] { false }, stopped);
     }
 
     [TestMethod]
@@ -969,7 +819,7 @@ public class ProjectStepTests
         var steps = new StepRunner(host.Services);
         var projectSteps = new ProjectSteps(host.Services, project);
 
-        await NewWorkflow.RunSetupStepsAsync(host.Services, steps, project, projectSteps, false, false, false, false, ProjectRunMode.UntilClosed, CancellationToken.None);
+        await NewWorkflow.RunSetupStepsAsync(host.Services, steps, project, projectSteps, false, false, false, false, CancellationToken.None);
         await NewWorkflow.RunNativeStepsAsync(host.Services, steps, project, projectSteps, false, false, false, CancellationToken.None);
 
         Assert.IsTrue(steps.Reports.Any(r => r.Id is "native-build"), string.Join(Environment.NewLine, steps.Reports.Select(r => r.Id)));
@@ -1002,16 +852,14 @@ public class ProjectStepTests
         var web = CreateFakeProject(host, "Contoso");
         var project = new ProjectContext { Name = web.Name, Directory = web.Directory, Platforms = new HashSet<Platform> { Platform.Web, Platform.Windows } };
         WriteSolution(project);
-        WriteWorkbench(project, "http://localhost:6030");
-        WriteLandingPage(project, "http://localhost:7030");
         host.Runner.On("dotnet", "workload list", 0, "Installed Workload Id\n---\nwasm-tools   10.0.12/10.0.100   SDK 10.0.400\n");
         var steps = new StepRunner(host.Services);
         var projectSteps = new ProjectSteps(host.Services, project);
 
-        await NewWorkflow.RunSetupStepsAsync(host.Services, steps, project, projectSteps, false, false, false, false, ProjectRunMode.None, CancellationToken.None);
+        await NewWorkflow.RunSetupStepsAsync(host.Services, steps, project, projectSteps, false, false, false, false, CancellationToken.None);
 
         var webCommands = DotnetCommands(host);
-        CollectionAssert.AreEqual(new[] { "build src/Workbench/Contoso.Workbench.csproj", "build src/LandingPage/Contoso.LandingPage.Server/Contoso.LandingPage.Server.csproj", "workload list", "restore Contoso.Web.slnf", "build Contoso.Web.slnf" }, webCommands.ToArray(), "Only the web app's build support, the Workbench, the landing page and the web app's packages and build come before the native apps.");
+        CollectionAssert.AreEqual(new[] { "workload list", "restore Contoso.Web.slnf", "build Contoso.Web.slnf" }, webCommands.ToArray(), "Only the web app's build support, packages and build come before the native apps.");
 
         await NewWorkflow.RunNativeStepsAsync(host.Services, steps, project, projectSteps, false, false, false, CancellationToken.None);
 
@@ -1048,12 +896,11 @@ public class ProjectStepTests
     }
 
     [TestMethod]
-    public void TheNativeBuild_Should_CoverOnlyWhatTheWebFilterAndTheWorkbenchLeaveOut()
+    public void TheNativeBuild_Should_CoverOnlyWhatTheWebFilterLeavesOut()
     {
         using var host = new TestHost();
         var project = CreateFakeProject(host, "Contoso");
         WriteSolution(project);
-        WriteWorkbench(project, "http://localhost:6030");
 
         CollectionAssert.AreEqual(new[] { "src/Client/Contoso.Client.Maui/Contoso.Client.Maui.csproj", "src/Client/Contoso.Client.Windows/Contoso.Client.Windows.csproj" }, project.ProjectsOutsideWebFilter.ToArray());
 
@@ -1095,7 +942,7 @@ public class ProjectStepTests
         host.Runner.On("dotnet", "workload list", 0, "Installed Workload Id\n---\nwasm-tools   10.0.12/10.0.100   SDK 10.0.400\n");
         var steps = new StepRunner(host.Services);
 
-        await NewWorkflow.RunSetupStepsAsync(host.Services, steps, project, new ProjectSteps(host.Services, project), false, false, false, false, ProjectRunMode.None, CancellationToken.None);
+        await NewWorkflow.RunSetupStepsAsync(host.Services, steps, project, new ProjectSteps(host.Services, project), false, false, false, false, CancellationToken.None);
 
         var byId = steps.Reports.ToDictionary(r => r.Id, r => r.Result);
         Assert.AreEqual(StepStatus.Failed, byId["restore"].Status);
@@ -1115,7 +962,7 @@ public class ProjectStepTests
         host.Runner.On("dotnet", "workload list", 0, "Installed Workload Id\n---\nwasm-tools   10.0.12/10.0.100   SDK 10.0.400\n");
         var steps = new StepRunner(host.Services);
 
-        await NewWorkflow.RunSetupStepsAsync(host.Services, steps, project, new ProjectSteps(host.Services, project), false, false, false, false, ProjectRunMode.None, CancellationToken.None);
+        await NewWorkflow.RunSetupStepsAsync(host.Services, steps, project, new ProjectSteps(host.Services, project), false, false, false, false, CancellationToken.None);
 
         Assert.AreEqual(error, steps.Reports.Single(r => r.Id == "restore").Result.Hint);
         StringAssert.Contains(host.Output, "end-of-error");
@@ -1349,7 +1196,7 @@ public class ProjectStepTests
         var project = new ProjectContext { Name = web.Name, Directory = web.Directory, Platforms = web.Platforms, BuildProperties = ["EnforceCodeStyleInBuild=true", "Environment=Staging"] };
         var steps = new StepRunner(host.Services);
 
-        await NewWorkflow.RunSetupStepsAsync(host.Services, steps, project, new ProjectSteps(host.Services, project), true, false, false, true, ProjectRunMode.None, CancellationToken.None);
+        await NewWorkflow.RunSetupStepsAsync(host.Services, steps, project, new ProjectSteps(host.Services, project), true, false, false, true, CancellationToken.None);
 
         var commands = host.Runner.Calls.Select(c => string.Join(' ', c.Arguments)).ToList();
         CollectionAssert.Contains(commands, "restore Contoso.Web.slnf -p:EnforceCodeStyleInBuild=true -p:Environment=Staging");
@@ -1665,30 +1512,32 @@ public class ProjectStepTests
 
     private static void WriteWorkbench(ProjectContext project, string url)
     {
-        var properties = Directory.CreateDirectory(Path.Combine(project.WorkbenchDirectory, "Properties")).FullName;
+        var workbench = Path.Combine(project.Directory, "src", "Workbench");
+        var properties = Directory.CreateDirectory(Path.Combine(workbench, "Properties")).FullName;
 
-        File.WriteAllText(Path.Combine(project.WorkbenchDirectory, $"{project.Name}.Workbench.csproj"), $"<Project Sdk=\"Microsoft.NET.Sdk.Web\"><ItemGroup><ProjectReference Include=\"..\\Client\\{project.Name}.Client.Core\\{project.Name}.Client.Core.csproj\" /></ItemGroup></Project>");
+        File.WriteAllText(Path.Combine(workbench, $"{project.Name}.Workbench.csproj"), $"<Project Sdk=\"Microsoft.NET.Sdk.Web\"><ItemGroup><ProjectReference Include=\"..\\Client\\{project.Name}.Client.Core\\{project.Name}.Client.Core.csproj\" /></ItemGroup></Project>");
         File.WriteAllText(Path.Combine(properties, "launchSettings.json"), $$"""{ "profiles": { "{{project.Name}}.Workbench": { "commandName": "Project", "launchBrowser": true, "applicationUrl": "{{url}}" } } }""");
     }
 
     private static void WriteLandingPage(ProjectContext project, string url)
     {
-        var properties = Directory.CreateDirectory(Path.Combine(project.LandingPageDirectory, "Properties")).FullName;
+        var landingPage = Path.Combine(project.Directory, "src", "LandingPage", $"{project.Name}.LandingPage.Server");
+        var properties = Directory.CreateDirectory(Path.Combine(landingPage, "Properties")).FullName;
 
-        File.WriteAllText(Path.Combine(project.LandingPageDirectory, $"{project.Name}.LandingPage.Server.csproj"), $"<Project Sdk=\"Microsoft.NET.Sdk.Web\"><ItemGroup><ProjectReference Include=\"..\\{project.Name}.LandingPage.Client\\{project.Name}.LandingPage.Client.csproj\" /></ItemGroup></Project>");
+        File.WriteAllText(Path.Combine(landingPage, $"{project.Name}.LandingPage.Server.csproj"), $"<Project Sdk=\"Microsoft.NET.Sdk.Web\"><ItemGroup><ProjectReference Include=\"..\\{project.Name}.LandingPage.Client\\{project.Name}.LandingPage.Client.csproj\" /></ItemGroup></Project>");
         File.WriteAllText(Path.Combine(properties, "launchSettings.json"), $$"""{ "profiles": { "{{project.Name}}.LandingPage.Server": { "commandName": "Project", "launchBrowser": true, "applicationUrl": "{{url}}" } } }""");
     }
 
     private static void WriteSolution(ProjectContext project)
     {
         var name = project.Name;
-        string[] web = [$"src/Client/{name}.Client.Core/{name}.Client.Core.csproj", $"src/Client/{name}.Client.Web/{name}.Client.Web.csproj", $"src/LandingPage/{name}.LandingPage.Client/{name}.LandingPage.Client.csproj", Platforms.LandingPageProject(name), $"src/Server/{name}.Server.Api/{name}.Server.Api.csproj", $"src/Server/{name}.Server.Web/{name}.Server.Web.csproj", $"src/Tests/{name}.Tests.csproj"];
+        string[] web = [$"src/Client/{name}.Client.Core/{name}.Client.Core.csproj", $"src/Client/{name}.Client.Web/{name}.Client.Web.csproj", $"src/LandingPage/{name}.LandingPage.Client/{name}.LandingPage.Client.csproj", $"src/LandingPage/{name}.LandingPage.Server/{name}.LandingPage.Server.csproj", $"src/Server/{name}.Server.Api/{name}.Server.Api.csproj", $"src/Server/{name}.Server.Web/{name}.Server.Web.csproj", $"src/Tests/{name}.Tests.csproj", $"src/Workbench/{name}.Workbench.csproj"];
         string[] native = [Platforms.MauiProject(name), Platforms.WindowsProject(name)];
 
         File.WriteAllText(project.Solution, $"""
             <Solution>
               <Folder Name="/Projects/">
-            {string.Join(Environment.NewLine, web.Concat(native).Append(Platforms.WorkbenchProject(name)).Select(p => $"    <Project Path=\"{p}\">{Environment.NewLine}      <Build Solution=\"DebugBlazorServer|*\" Project=\"false\" />{Environment.NewLine}    </Project>"))}
+            {string.Join(Environment.NewLine, web.Concat(native).Select(p => $"    <Project Path=\"{p}\">{Environment.NewLine}      <Build Solution=\"DebugBlazorServer|*\" Project=\"false\" />{Environment.NewLine}    </Project>"))}
               </Folder>
             </Solution>
             """);

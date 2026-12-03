@@ -17,7 +17,7 @@ rest.
 
 ## Run it
 
-- `bit new` and `bit setup` build it and open it in the browser right after the Workbench.
+- `bit new` and `bit setup` build it, without starting it, so its first start doesn't wait for a build.
 - Run `dotnet watch` in `src/LandingPage/Boilerplate.LandingPage.Server`, on its own and never from Aspire.
 - `bit share <port>` gives it a link that opens on your phone or another computer while it runs.
 - It needs no database and no keys: without an AI key the chat streams a sample answer, and without an SMTP server

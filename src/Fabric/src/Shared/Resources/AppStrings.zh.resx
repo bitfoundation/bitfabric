@@ -2096,7 +2096,7 @@
     <value>运行时可以四处看看</value>
   </data>
     <data name="NewProjectLookAroundText" xml:space="preserve">
-    <value>大约 {0} 分钟后，您的应用会在浏览器中打开，其中包含着陆页和工作台。随后 VS Code 会打开，您的 AI 和第一条提示已准备就绪：阅读提示并按 Enter。</value>
+    <value>大约 {0} 分钟后，您的应用会在浏览器中打开。随后 VS Code 会打开，您的 AI 和第一条提示已准备就绪：阅读提示并按 Enter。</value>
   </data>
     <data name="NewProjectToolsInBackground" xml:space="preserve">
     <value>与此同时，{0} 工具会在后台完成安装。</value>
@@ -2177,7 +2177,7 @@
     <value>在您的账户中创建一个私有 GitHub 仓库。浏览器会打开一次，以便您登录。</value>
   </data>
     <data name="NewProjectPlanStart" xml:space="preserve">
-    <value>启动您的应用、着陆页和工作台，并在浏览器中打开它们。</value>
+    <value>启动您的应用，并在浏览器中打开它。</value>
   </data>
     <data name="NewProjectPlanDevices" xml:space="preserve">
     <value>然后在您浏览时设置 {0} 工具。</value>
@@ -2809,12 +2809,6 @@
     <data name="NewProjectFilmNo" xml:space="preserve">
     <value>否</value>
   </data>
-    <data name="NewProjectFilmWorkbench" xml:space="preserve">
-    <value>Workbench</value>
-  </data>
-    <data name="NewProjectFilmLanding" xml:space="preserve">
-    <value>落地页</value>
-  </data>
     <data name="NewProjectFilmApp" xml:space="preserve">
     <value>应用</value>
   </data>
@@ -2893,14 +2887,8 @@
     <data name="NewProjectFilmAllow" xml:space="preserve">
     <value>Windows 会请求一次权限。点击“是”。</value>
   </data>
-    <data name="NewProjectFilmWorkbenchOpens" xml:space="preserve">
-    <value>Workbench 会自动打开：你的应用页面可在每台设备上使用。</value>
-  </data>
-    <data name="NewProjectFilmLandingOpens" xml:space="preserve">
-    <value>接下来是你的落地页，也就是客户看到的网站。</value>
-  </data>
     <data name="NewProjectFilmAppOpens" xml:space="preserve">
-    <value>然后是你的应用本身，它正在电脑上运行。</value>
+    <value>你的应用会自动打开，在你的电脑上运行。</value>
   </data>
     <data name="NewProjectFilmPromptCaption" xml:space="preserve">
     <value>最后，VS Code 会与 AI 一起打开。用你自己的话提出需求。</value>
@@ -7400,7 +7388,7 @@
     <value>在这台电脑上准备好它</value>
   </data>
     <data name="SetupProjectLookAroundText" xml:space="preserve">
-    <value>几分钟后，您的应用会在浏览器中打开，其中包含着陆页和工作台，VS Code 也会打开您的项目。</value>
+    <value>几分钟后，您的应用会在浏览器中打开，VS Code 也会打开您的项目。</value>
   </data>
     <data name="SetupProjectWaitingForAddress" xml:space="preserve">
     <value>在上方粘贴您的仓库地址，这台电脑对应的那一行就会显示在这里。</value>
