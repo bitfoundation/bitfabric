@@ -12784,7 +12784,7 @@ In minder dan 250 woorden: wat klopt en wat niet voor elk van de drie, en jouw k
     <value>Bijna 500 functies, in 21 groepen</value>
   </data>
   <data name="FeatureAuditChecksLead" xml:space="preserve">
-    <value>Elke functie heeft een gewicht van 1, leuk om te hebben, tot 5, waarbij gebruikers of het bedrijf er zonder schade van lijden, dus wat het meest telt komt eerst. Je eigen zakelijke functies staan niet op de lijst: alleen wat elke serieuze app nodig heeft.</value>
+    <value>Elke functie heeft een gewicht van 1, leuk om te hebben, tot 5, waarbij gebruikers of het bedrijf schade lijden als die ontbreekt, dus wat het meest telt komt eerst. Je eigen zakelijke functies staan niet op de lijst: alleen wat elke serieuze app nodig heeft.</value>
   </data>
   <data name="FeatureAuditHowTitle" xml:space="preserve">
     <value>In drie stappen naar je rapport</value>
@@ -13075,7 +13075,7 @@ In minder dan 250 woorden: wat klopt en wat niet voor elk van de drie, en jouw k
     <value>Hoe wordt de score berekend?</value>
   </data>
   <data name="FeatureAuditAnswerScore" xml:space="preserve">
-    <value>Elke functie heeft een gewicht, van 1 voor leuk om te hebben tot 5 als gebruikers of het bedrijf er zonder schade van lijden. De score van elke groep telt wat je project heeft naar dat gewicht, zoals Lighthouse een pagina scoort.</value>
+    <value>Elke functie heeft een gewicht, van 1 voor leuk om te hebben tot 5 als gebruikers of het bedrijf schade lijden wanneer die ontbreekt. De score van elke groep telt wat je project heeft naar dat gewicht, zoals Lighthouse een pagina scoort.</value>
   </data>
   <data name="FeatureAuditQuestionWho" xml:space="preserve">
     <value>Wie maakt het?</value>
