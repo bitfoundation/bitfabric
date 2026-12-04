@@ -118,7 +118,7 @@ public static class DbCommand
             {
                 var connectionString = database.SettingsConnectionString();
                 cli.Console.Out.MarkupLine($"[bold]{Markup.Escape(project.Name)}[/] runs no DbGate. Open its database in any database tool:");
-                cli.Console.Out.WriteLine(connectionString ?? $"the connection string in {project.Relative(project.ServerApiDirectory)}/appsettings.json");
+                cli.Console.Out.WriteLine(connectionString ?? $"the connection string in {project.Relative(project.ServerApiDirectory)}/appsettings.Development.json");
                 return CliApp.ExitOk;
             }
 

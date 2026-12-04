@@ -55,7 +55,7 @@
     <ItemGroup>
         <Resource Include="Resources\**\*.*" />
         <Content Remove="appsettings*.json" />
-        <EmbeddedResource Include="appsettings*.json" />
+        <EmbeddedResource Include="appsettings*.json" Exclude="$(DevelopmentAppSettings)" />
     </ItemGroup>
 
     <Target Name="BeforeBuildTasks" BeforeTargets="ResolveScopedCssInputs" Condition=" '$(DesignTimeBuild)' != 'true' ">

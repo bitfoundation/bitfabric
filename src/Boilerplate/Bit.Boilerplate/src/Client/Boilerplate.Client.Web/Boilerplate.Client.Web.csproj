@@ -36,7 +36,7 @@
     <ItemGroup>
         <ProjectReference Include="..\Boilerplate.Client.Core\Boilerplate.Client.Core.csproj" />
         <Content Remove="appsettings*.json" />
-        <EmbeddedResource Include="appsettings*.json" />
+        <EmbeddedResource Include="appsettings*.json" Exclude="$(DevelopmentAppSettings)" />
         <Using Include="Microsoft.JSInterop" />
         <Using Include="Boilerplate.Client.Core.Components" />
         <Using Include="Boilerplate.Client.Core.Infrastructure.Services" />

@@ -14,7 +14,7 @@
 
     <ItemGroup>
         <Content Remove="appsettings*.json" />
-        <EmbeddedResource Include="appsettings*.json" />
+        <EmbeddedResource Include="appsettings*.json" Exclude="$(DevelopmentAppSettings)" />
         <EmbeddedResource Include="Components\Pages\Showcases\Buildings\Data\netherlands.geojson" />
 
         <PackageReference Include="Bit.BlazorUI.AI" />

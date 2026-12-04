@@ -45,6 +45,10 @@
         <Compile Remove="Infrastructure\Services\FileWatcherService.cs" />
     </ItemGroup>
 
+    <ItemGroup>
+        <Content Update="$(DevelopmentAppSettings)" CopyToPublishDirectory="Never" />
+    </ItemGroup>
+
 
     <!--
     https://learn.microsoft.com/en-us/dotnet/core/docker/publish-as-container
