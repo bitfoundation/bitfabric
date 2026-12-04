@@ -5,7 +5,7 @@ namespace Bit.Fabric.Server.Api.Features.Identity.Services;
 /// <summary>
 /// The domains of throwaway email services, which bit Fabric doesn't take for an account (bitfabric-internal/specs/accounts.md,
 /// "No throwaway addresses"). The list is disposable-email-domains' <c>disposable_email_blocklist.conf</c>
-/// (github.com/disposable-email-domains/disposable-email-domains, CC0, commit 41ba78282d3e of 2026-11-30), embedded as it
+/// (github.com/disposable-email-domains/disposable-email-domains, CC0, commit 065991708993 of 2026-12-01), embedded as it
 /// is and refreshed with the dependency updates. A subdomain of a listed domain counts as listed.
 /// </summary>
 public static class DisposableEmailDomains

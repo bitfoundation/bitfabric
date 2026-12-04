@@ -3,11 +3,11 @@ using Bit.Fabric.Shared.Features.Monitoring;
 
 namespace Bit.Fabric.Tests.Features.Monitoring;
 
-/// <summary>A project's application map (bitfabric-internal/specs/monitoring.md, Application map), from a fake customer app's rounds.</summary>
+/// <summary>A project's checks map (bitfabric-internal/specs/monitoring.md, Checks map), from a fake customer app's rounds.</summary>
 public partial class ProjectMonitoringTests
 {
     [TestMethod]
-    public async Task TheApplicationMap_Should_ShowEveryPartByTheAppsOwnNames_WithItsLast24Hours_AndItsIncident()
+    public async Task TheChecksMap_Should_ShowEveryPartByTheAppsOwnNames_WithItsLast24Hours_AndItsIncident()
     {
         var customerApp = new FakeCustomerApp();
         await using var server = await StartServer(customerApp);
@@ -56,7 +56,7 @@ public partial class ProjectMonitoringTests
     }
 
     [TestMethod]
-    public async Task TheApplicationMap_Should_ComeFromTheTools_WorstPartFirst()
+    public async Task TheChecksMap_Should_ComeFromTheTools_WorstPartFirst()
     {
         var customerApp = new FakeCustomerApp();
         await using var server = await StartServer(customerApp);
@@ -67,7 +67,7 @@ public partial class ProjectMonitoringTests
         await Probe(server, project.Id);
 
         await using var mcp = await ConnectToMcp(server, await AccessTokenOf(client));
-        var map = await Call(mcp, "GetApplicationMap", new() { ["project"] = "Customer app" });
+        var map = await Call(mcp, "GetChecksMap", new() { ["project"] = "Customer app" });
 
         Assert.AreEqual(project.Id, map.GetProperty("project").GetProperty("id").GetGuid());
 

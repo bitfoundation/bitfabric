@@ -85,7 +85,7 @@ public partial class ProjectMonitoringMcpTools
     /// <c>CheckedAt</c>: When the newest health report was read.<br/>
     /// <c>HomePageMs</c>: How long the app's own page took in that round.
     /// </summary>
-    public sealed record ApplicationMap(ProjectRef Project, DateTimeOffset? CheckedAt, int? HomePageMs, MapGroup[] Parts);
+    public sealed record ChecksMap(ProjectRef Project, DateTimeOffset? CheckedAt, int? HomePageMs, MapGroup[] Parts);
 
     public sealed record MapGroup(string Category, MapPart[] Parts);
 

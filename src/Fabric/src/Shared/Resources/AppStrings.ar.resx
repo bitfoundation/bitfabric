@@ -11645,7 +11645,7 @@
     <value>ما يفعله bit CLI</value>
   </data>
   <data name="MonitoringAppMap" xml:space="preserve">
-    <value>خريطة التطبيق</value>
+    <value>خريطة الفحوصات</value>
   </data>
   <data name="MonitoringAppMapAria" xml:space="preserve">
     <value>ما يتواصل معه {0}، وحال كل جزء</value>

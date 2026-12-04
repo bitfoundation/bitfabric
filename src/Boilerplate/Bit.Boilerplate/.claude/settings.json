@@ -15,7 +15,7 @@
             "mcp__dev-mcp-test",
             "mcp__dev-mcp-production",
             "mcp__bitfabric__GetAppPages",
-            "mcp__bitfabric__GetApplicationMap",
+            "mcp__bitfabric__GetChecksMap",
             "mcp__bitfabric__GetDeployments",
             "mcp__bitfabric__GetHistory",
             "mcp__bitfabric__GetIncidents",

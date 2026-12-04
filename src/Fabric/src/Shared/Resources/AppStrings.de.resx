@@ -11645,7 +11645,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Was bit CLI tut</value>
   </data>
   <data name="MonitoringAppMap" xml:space="preserve">
-    <value>Anwendungskarte</value>
+    <value>Prüfungskarte</value>
   </data>
   <data name="MonitoringAppMapAria" xml:space="preserve">
     <value>Womit {0} kommuniziert und wie es jedem Teil geht</value>

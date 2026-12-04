@@ -11645,7 +11645,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Ce que fait bit CLI</value>
   </data>
   <data name="MonitoringAppMap" xml:space="preserve">
-    <value>Carte de l’application</value>
+    <value>Carte des vérifications</value>
   </data>
   <data name="MonitoringAppMapAria" xml:space="preserve">
     <value>Avec quoi {0} communique, et l’état de chaque partie</value>

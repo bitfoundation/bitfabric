@@ -6,7 +6,7 @@ namespace Bit.Fabric.Server.Api.Features.Monitoring.Services;
 public partial class MonitoringsService
 {
     /// <summary>
-    /// The project's application map (bitfabric-internal/specs/monitoring.md, Application map), for its tab and the AI tools
+    /// The project's checks map (bitfabric-internal/specs/monitoring.md, Checks map), for its tab and the AI tools
     /// alike: the parts its last report names, as the Overview reads them, each with its last 24 hours from the rollups and
     /// the ongoing incident about it. Nothing is guessed: a part is what the app's own report calls it.
     /// </summary>

@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Components.WebAssembly.Services;
 namespace Bit.Fabric.Client.Core.Components.Pages.Monitoring;
 
 /// <summary>
-/// A project's Application map tab (bitfabric-internal/specs/monitoring.md, Application map): the app in the middle, what
+/// A project's Checks map tab (bitfabric-internal/specs/monitoring.md, Checks map): the app in the middle, what
 /// it talks to around it by its report's categories, each part coloured by how it's doing, and the picked part's last 24
 /// hours beside it. The drawing is bit Blow's, in the lazily loaded Bit.Fabric.Client.Diagrams; this page names none of
 /// its types until it is loaded, and falls back to a plain list when it can't be.

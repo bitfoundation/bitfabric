@@ -7,7 +7,7 @@ using Bunit;
 namespace Bit.Fabric.Tests.Features.Monitoring;
 
 /// <summary>
-/// The application map's way into a part (bitfabric-internal/specs/monitoring.md, A part's History and Performance open on
+/// The checks map's way into a part (bitfabric-internal/specs/monitoring.md, A part's History and Performance open on
 /// that part, The map shows what lies behind a part), rendered in memory: its buttons name the part in the link they
 /// open, its details say what lies behind it, and History shows that part alone with a chip that shows every part again.
 /// </summary>

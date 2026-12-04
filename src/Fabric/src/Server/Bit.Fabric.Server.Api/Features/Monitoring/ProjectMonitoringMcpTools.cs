@@ -197,9 +197,9 @@ public partial class ProjectMonitoringMcpTools(AppDbContext dbContext,
         return Result(new TroubleshootPrompt(new ProjectRef(found.Id, found.Name), $"{prompt.Kind}", prompt.Prompt));
     }
 
-    [McpServerTool(Name = nameof(GetApplicationMap), Title = "Show a project's application map", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
-    [Description("Shows what an app depends on and talks to, as its Application map tab draws it: every part its last health report names (its database, cache, file storage, email, SMS, push, AI services, sign-in providers and the like, by the app's own names), grouped by category, each with what lies behind it when the app's report names it (the outside service, such as Twilio behind SMS, its host and an AI part's model), its status (Healthy, Degraded, Unhealthy, or NotConfigured: its settings are missing, a setup finding rather than an outage), since when, when the app last really ran it, how long that took, its typical (average) and slowest time over the last 24 hours in milliseconds, how many of the last 24 hours' rounds found it failing or degraded, and the ongoing incident about it. Call it for questions such as \"what does my app depend on?\" or \"which of my app's services is slow?\".")]
-    public async Task<JsonElement> GetApplicationMap([Description(ProjectParameter)] string project, CancellationToken cancellationToken = default)
+    [McpServerTool(Name = nameof(GetChecksMap), Title = "Show a project's checks map", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
+    [Description("Shows the parts of an app its health checks cover, as its Checks map tab draws it: every part its last health report names (its database, cache, file storage, email, SMS, push, AI services, sign-in providers and the like, by the app's own names), grouped by category, each with what lies behind it when the app's report names it (the outside service, such as Twilio behind SMS, its host and an AI part's model), its status (Healthy, Degraded, Unhealthy, or NotConfigured: its settings are missing, a setup finding rather than an outage), since when, when the app last really ran it, how long that took, its typical (average) and slowest time over the last 24 hours in milliseconds, how many of the last 24 hours' rounds found it failing or degraded, and the ongoing incident about it. Call it for questions such as \"what does my app check?\" or \"which of my app's services is slow?\".")]
+    public async Task<JsonElement> GetChecksMap([Description(ProjectParameter)] string project, CancellationToken cancellationToken = default)
     {
         if (await Refusal() is { } refusal)
             return Result(refusal);
@@ -232,7 +232,7 @@ public partial class ProjectMonitoringMcpTools(AppDbContext dbContext,
             .ThenBy(group => group.Key, StringComparer.OrdinalIgnoreCase)
             .Select(group => new MapGroup(group.Key, [.. group.OrderBy(part => StatusRank(part.Status)).ThenBy(part => part.Title, StringComparer.OrdinalIgnoreCase)]))];
 
-        return Result(new ApplicationMap(new ProjectRef(found.Id, found.Name), map.CheckedAt, map.HomePageMs, groups));
+        return Result(new ChecksMap(new ProjectRef(found.Id, found.Name), map.CheckedAt, map.HomePageMs, groups));
     }
 
     [McpServerTool(Name = nameof(GetIncidents), Title = "List incidents", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
