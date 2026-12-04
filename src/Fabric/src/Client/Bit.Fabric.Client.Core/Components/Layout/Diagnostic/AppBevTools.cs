@@ -3,7 +3,7 @@ using Bit.BevTools;
 namespace Bit.Fabric.Client.Core.Components.Layout.Diagnostic;
 
 /// <summary>
-/// The app's part of bit BevTools, for both ways it runs: registered at startup (Development and Blazor Hybrid) and
+/// The app's part of bit BevTools, for both ways it runs: registered at startup (Development, Test and Blazor Hybrid) and
 /// attached on demand everywhere else. IClientCoreServiceCollectionExtensions hands it to the loader through a lambda
 /// (BevToolsLoaderOptions.ConfigureBevTools), so the startup code names no Bit.BevTools type and this runs only once
 /// Bit.BevTools is loaded.

@@ -54,8 +54,8 @@
         <BlazorWebAssemblyLazyLoad Include="Bit.Bmotion.wasm" />
         <!-- The visitor's sample project on the projects page and its own page (See MonitoringSample) -->
         <BlazorWebAssemblyLazyLoad Include="Bit.Fabric.Client.Samples.wasm" />
-        <BlazorWebAssemblyLazyLoad Condition=" '$(Environment)' != 'Development' " Include="Bit.BevTools.wasm" />
-        <BlazorWebAssemblyLazyLoad Condition=" '$(Environment)' != 'Development' " Include="Bit.BevTools.Belemetry.wasm" />
+        <BlazorWebAssemblyLazyLoad Condition=" '$(Environment)' != 'Development' and '$(Environment)' != 'Test' " Include="Bit.BevTools.wasm" />
+        <BlazorWebAssemblyLazyLoad Condition=" '$(Environment)' != 'Development' and '$(Environment)' != 'Test' " Include="Bit.BevTools.Belemetry.wasm" />
         <!-- The AI chat, downloaded the first time its panel is reached for (See AppAiChatPanel.lazyAssemblies). -->
         <BlazorWebAssemblyLazyLoad Include="Bit.BlazorUI.AI.wasm" />
         <BlazorWebAssemblyLazyLoad Include="Bit.BlazorUI.AI.Core.wasm" />

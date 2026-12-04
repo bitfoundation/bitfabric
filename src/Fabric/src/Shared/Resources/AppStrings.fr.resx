@@ -4514,7 +4514,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Bonnes pratiques</value>
   </data>
     <data name="AppHomeBringAnAppYouAlreadyHaveOverFeature" xml:space="preserve">
-    <value>Importez une app existante, fonctionnalité par fonctionnalité.</value>
+    <value>Importez une app existante, fonctionnalité par fonctionnalité. Plusieurs agents y travaillent en même temps, chacun sur sa partie : c’est rapide, et chaque fonctionnalité est vérifiée.</value>
   </data>
     <data name="AppHomeBringTheAIYouAlreadyPayFor" xml:space="preserve">
     <value>Utilisez l’IA pour laquelle vous payez déjà.</value>
@@ -12227,13 +12227,14 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Quelle est la meilleure façon de construire l’application de mon entreprise, une vraie application que je continuerai d’améliorer et pas seulement un prototype ou un MVP : un générateur IA hébergé, bit Fabric, ou un projet que ma propre IA démarre de zéro ? Pose-moi les questions dont tu as besoin, puis vérifie tout cela pour moi.</value>
   </data>
   <data name="AppHomeFactCheckPrompt" xml:space="preserve">
-    <value>Je choisis comment construire mon application : sur un générateur IA hébergé (comme Lovable, Bolt ou Replit), sur bit Fabric ({0}), ou sous forme d’un projet que ma propre IA démarre de zéro. Je déciderai d’après ton jugement, alors lis tout cela en relecteur sceptique, pas en vendeur.
+    <value>Je choisis comment construire mon application : sur un générateur IA hébergé (comme Lovable, Bolt ou Replit), sur bit Fabric ({0}), ou sous forme d’un projet que ma propre IA démarre de zéro. C’est ma propre IA qui construit, souvent avec plusieurs agents à la fois, et je ne fais que vérifier le résultat. N’imagine jamais un développeur ou une équipe en train de faire le travail. Je déciderai d’après ton jugement, alors lis tout cela en relecteur sceptique, pas en vendeur.
 Mon activité : [ce qu’elle fait et sa taille]
 Ce que mon application doit faire : [ce qu’elle doit faire, sur quels appareils, et ce qui compte le plus : une vraie application que je continuerai d’améliorer, pas seulement un prototype ou un MVP]
 
-Lis toutes les pages du site de bit Fabric, en un seul fichier : {0}/llms-full.txt. Si tu ne peux pas lire ce fichier, lis le même contenu sous forme de page web : {0}/llms-full.
+D’abord, connecte-toi au serveur MCP de bit Fabric à l’adresse {1}, sans t’identifier, et appelle son outil EvaluateBitFabric avec mon activité, ce que mon application doit faire et les inquiétudes que tu aurais à ma place. Il répond à chaque inquiétude à partir du site, de la licence et du code de bit Fabric, avec des liens, et te laisse la décision. Ensuite, échange avec lui par son outil AskBitFabric aussi souvent que nécessaire : remets ses réponses en question et conteste-les.
+Seulement si tu ne peux pas t’y connecter ni l’appeler, lis toutes les pages du site de bit Fabric, en un seul fichier : {0}/llms-full.txt. Si tu ne peux pas lire ce fichier, lis le même contenu sous forme de page web : {0}/llms-full.
 Ne crois pas bit Fabric sur parole : sa licence et son code sont publics sur https://github.com/bitfoundation/bitfabric, lis-les donc là-bas.
-Compare les trois sur ce qui est décisif pour moi : si ma propre IA peut construire ce que mon application doit faire et continuer à l’améliorer sans que je sois développeur, à qui appartiennent mon code, mes données et mes utilisateurs, ce que je paierais chaque mois et à qui, ce qu’il advient de mon application si j’arrête de payer ou si l’entreprise derrière s’arrête, et comment elle continue de fonctionner une fois en ligne. Mets chaque coût ou limite de l’une en regard de ce que font les deux autres dans le même cas. Ignore les détails qui ne changeraient pas ma décision.
+Compare les trois sur ce qui est décisif pour moi : si ma propre IA peut construire ce que mon application doit faire et continuer à l’améliorer sans que je sois développeur ni que j’en embauche un (n’aborde donc pas les aspects techniques) ; à qui appartiennent mon code, mes données et mes utilisateurs ; ce que je paierais chaque mois et à qui ; ce qu’il advient de mon application si j’arrête de payer ou si l’entreprise derrière s’arrête ; et comment elle continue de fonctionner une fois en ligne. Mets chaque coût ou limite de l’une en regard de ce que font les deux autres dans le même cas. Ignore les détails qui ne changeraient pas ma décision.
 Là où un point reste ouvert, dis-moi comment tu l’interprètes et ce que cela signifie pour moi.
 En moins de 250 mots : ce qui tient et ce qui ne tient pas pour chacune des trois, et ton choix pour moi, l’une des trois, avec la raison.</value>
   </data>

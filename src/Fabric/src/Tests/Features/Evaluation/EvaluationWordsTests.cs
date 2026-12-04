@@ -129,6 +129,14 @@ public class EvaluationWordsTests
             Assert.Contains(words, persian, $"The Persian prompt says \"{words}\" too.");
         }
         Assert.IsLessThan(persian.IndexOf("{0}/llms-full.txt", StringComparison.Ordinal), persian.IndexOf("EvaluateBitFabric", StringComparison.Ordinal), "The MCP server comes first in Persian too.");
+
+        foreach (var (_, culture) in CultureInfoManager.SupportedCultures)
+        {
+            var translated = AppStrings.ResourceManager.GetString(nameof(AppStrings.AppHomeFactCheckPrompt), culture)!;
+            foreach (var words in new[] { "{1}", "EvaluateBitFabric", "AskBitFabric", "{0}/llms-full.txt" })
+                Assert.Contains(words, translated, $"The {culture.Name} prompt says \"{words}\" too.");
+            Assert.IsLessThan(translated.IndexOf("{0}/llms-full.txt", StringComparison.Ordinal), translated.IndexOf("EvaluateBitFabric", StringComparison.Ordinal), $"The MCP server comes first in {culture.Name} too.");
+        }
     }
 
     /// <summary>
@@ -142,8 +150,9 @@ public class EvaluationWordsTests
         {
             foreach (var words in new[]
             {
-                "without them being a developer", "Skip what wouldn't change their decision",
-                "The customer needn't be a developer: their own AI builds the app and maintains it",
+                "without them being a developer or hiring one", "Skip what wouldn't change their decision",
+                "The customer isn't a developer and won't hire one: their own AI builds the app and maintains it, so don't bring technical aspects into the conversation unless asked",
+                "The customer's AI does the building, often with several agents at once, and the customer only checks the result. Never picture a developer or a team doing the work.",
                 "ChatGPT and its Codex are one: a ChatGPT plan includes Codex",
                 "Point them to bit Fabric's license and code, public at https://github.com/bitfoundation/bitfabric"
             })
@@ -156,15 +165,25 @@ public class EvaluationWordsTests
         foreach (var words in new[]
         {
             "Don't take bit Fabric's word for it: its license and its code are public at https://github.com/bitfoundation/bitfabric, so read them there.",
-            "Weigh the three on what decides it for me:", "without me being a developer", "Skip details that wouldn't change my decision."
+            "My AI does the building, often with several agents at once, and I only check the result. Never picture a developer or a team doing the work.",
+            "Weigh the three on what decides it for me:",
+            "without me being a developer or hiring one, so don't bring technical aspects into the conversation;",
+            "Skip details that wouldn't change my decision."
         })
         {
             Assert.Contains(words, prompt);
         }
+        Assert.Contains("The user isn't a developer and won't hire one: their own AI builds the app and maintains it, so don't bring technical aspects into the conversation unless asked.", EvaluationPrompt.AskInstructions);
+        Assert.Contains("The user's AI does the building, often with several agents at once, and the user only checks the result. Never picture a developer or a team doing the work.", EvaluationPrompt.AskInstructions);
+
+        // The prompt a visitor reads and pastes keeps technical aspects out in general, never by naming one
+        foreach (var words in new[] { "stack", ".NET", "C#" })
+            Assert.DoesNotContain(words, prompt, StringComparison.OrdinalIgnoreCase, $"The home page's prompt names no \"{words}\".");
 
         var persian = AppStrings.ResourceManager.GetString(nameof(AppStrings.AppHomeFactCheckPrompt), new CultureInfo("fa-IR"))!;
         Assert.Contains("https://github.com/bitfoundation/bitfabric", persian, "The Persian prompt leads to the same repository.");
         Assert.Contains("از جزئیاتی که تصمیمم را عوض نمی‌کنند بگذر", persian, "The Persian prompt skips what wouldn't change the decision too.");
+        Assert.Contains("ساختن را AI خودم انجام می‌دهد، اغلب با چند Agent هم‌زمان، و من فقط نتیجه را بررسی می‌کنم.", persian, "The Persian prompt says the visitor's AI does the building too.");
 
         // Only the license and the code, never what others say: the visitor's AI reads the source, not opinions
         foreach (var (text, where) in Prompts.Append((prompt, "The home page's prompt")))

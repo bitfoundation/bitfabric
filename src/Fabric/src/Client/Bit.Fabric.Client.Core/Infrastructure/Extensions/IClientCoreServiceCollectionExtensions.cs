@@ -25,7 +25,8 @@ public static partial class IClientCoreServiceCollectionExtensions
             services.AddScoped<CultureService>();
             services.AddScoped<TimeZoneService>();
             services.AddScoped<LazyAssemblyLoader>();
-            var bevToolsAtStartup = AppEnvironment.IsDevelopment() || AppPlatform.IsBlazorHybrid;
+            // Test too, so every panel holds what happened since the app started; Production downloads it only when it's opened.
+            var bevToolsAtStartup = AppEnvironment.IsDevelopment() || AppEnvironment.IsTest() || AppPlatform.IsBlazorHybrid;
             services.AddBitBevToolsLoaderServices(options =>
             {
                 options.RegisterAtStartup = bevToolsAtStartup;
@@ -175,7 +176,7 @@ public static partial class IClientCoreServiceCollectionExtensions
             services.AddTransient<TController, TSwitch>();
         }
 
-        // Apart, so the startup code names no Bit.BevTools type: the browser lazy loads it outside Development
+        // Apart, so the startup code names no Bit.BevTools type: the browser lazy loads it outside Development and Test
         [MethodImpl(MethodImplOptions.NoInlining)]
         private void AddBevToolsBelemetry()
         {
