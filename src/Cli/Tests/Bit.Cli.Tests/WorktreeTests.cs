@@ -151,6 +151,58 @@ public class WorktreeTests
     }
 
     [TestMethod]
+    public async Task AddAndRemove_Should_BringTheMainWorkingTreeUpToOriginsMain()
+    {
+        // An AI tool reads AGENTS.md and the skills from the main working tree, so a change to them merged from a task's
+        // worktree reaches the next chat only once the main working tree has it.
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var host = new TestHost(variables: GitIdentity.RealPath(), realProcesses: true);
+        using var identity = new GitIdentity(host.Root);
+        var (main, teammate) = await CloneFromOriginAsync(host);
+        await PushAsync(teammate, "README.md", "# Contoso, merged by a teammate");
+
+        Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, main, "worktree", "add", "jane/7/agents"), host.Output);
+
+        Assert.AreEqual("# Contoso, merged by a teammate", File.ReadAllText(Path.Combine(main, "README.md")));
+        StringAssert.Contains(host.FlatOutput, "Brought the main working tree up to origin/main 1 new commit");
+
+        var folder = Path.Combine($"{main}.Worktrees", "agents");
+        await PushAsync(folder, "AGENTS.md", "# Run the tests first");
+
+        Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, main, "worktree", "remove", "agents", "--yes", "--delete-branch"), host.Output);
+
+        Assert.AreEqual("# Run the tests first", File.ReadAllText(Path.Combine(main, "AGENTS.md")));
+    }
+
+    [TestMethod]
+    public async Task Add_Should_LeaveTheMainWorkingTreeWhenAChangeOrAnotherBranchIsInTheWay()
+    {
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var host = new TestHost(variables: GitIdentity.RealPath(), realProcesses: true);
+        using var identity = new GitIdentity(host.Root);
+        var (main, teammate) = await CloneFromOriginAsync(host);
+        await PushAsync(teammate, "README.md", "# Contoso, merged by a teammate");
+        File.WriteAllText(Path.Combine(main, "README.md"), "# Contoso, not committed");
+
+        Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, main, "worktree", "add", "cart"), host.Output);
+
+        StringAssert.Contains(host.FlatOutput, "Couldn't bring the main working tree up to date");
+        Assert.AreEqual("# Contoso, not committed", File.ReadAllText(Path.Combine(main, "README.md")));
+        Assert.AreEqual("# Contoso, merged by a teammate", File.ReadAllText(Path.Combine($"{main}.Worktrees", "cart", "README.md")), "The task still starts off origin's main.");
+
+        await GitAsync(main, "checkout", "--quiet", "-b", "draft");
+
+        Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, main, "worktree", "add", "orders"), host.Output);
+
+        StringAssert.Contains(host.FlatOutput, "it is on draft, not main");
+        Assert.AreEqual("draft", (await GitAsync(main, "branch", "--show-current")).Trim());
+    }
+
+    [TestMethod]
     public void Parse_Should_ReadGitsPorcelainList()
     {
         // git prints the folders the way the machine writes them, so a root this machine has.
@@ -190,6 +242,27 @@ public class WorktreeTests
         await GitAsync(main, "add", ".");
         await GitAsync(main, "commit", "-m", "First");
         return main;
+    }
+
+    /// <summary>A main working tree cloned from a bare origin, as a repository on GitHub is cloned, and a teammate's repository that pushes to it.</summary>
+    private static async Task<(string Main, string Teammate)> CloneFromOriginAsync(TestHost host)
+    {
+        var teammate = await CreateRepositoryAsync(host);
+        var origin = Path.Combine(host.Root, "origin.git");
+        await GitAsync(host.Root, "clone", "--quiet", "--bare", teammate, origin);
+        await GitAsync(teammate, "remote", "add", "origin", origin);
+        var main = Path.Combine(host.Root, "Shop");
+        await GitAsync(host.Root, "clone", "--quiet", origin, main);
+        return (main, teammate);
+    }
+
+    /// <summary>Commits a file in <paramref name="folder"/> and pushes it to origin's main, as a merged pull request lands there.</summary>
+    private static async Task PushAsync(string folder, string file, string content)
+    {
+        File.WriteAllText(Path.Combine(folder, file), content);
+        await GitAsync(folder, "add", file);
+        await GitAsync(folder, "commit", "--quiet", "-m", file);
+        await GitAsync(folder, "push", "--quiet", "origin", "HEAD:main");
     }
 
     private static async Task<string> GitAsync(string folder, params string[] arguments)

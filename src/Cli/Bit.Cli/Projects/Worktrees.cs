@@ -217,6 +217,23 @@ public sealed class Worktrees(CliServices cli, string mainFolder)
         return found;
     }
 
+    /// <summary>The branch the main working tree is on; null when it is detached or git can't tell.</summary>
+    public async Task<string?> MainBranchAsync(CancellationToken cancellationToken)
+    {
+        var current = await GitAsync(cli, MainFolder, ["branch", "--show-current"], cancellationToken);
+        return current.Succeeded && current.Output.Trim() is { Length: > 0 } branch ? branch : null;
+    }
+
+    /// <summary>How many commits a range such as <c>HEAD..origin/main</c> holds; null when git can't tell.</summary>
+    public async Task<int?> CountAsync(string range, CancellationToken cancellationToken)
+    {
+        var count = await GitAsync(cli, MainFolder, ["rev-list", "--count", range], cancellationToken);
+        return count.Succeeded && int.TryParse(count.Output.Trim(), out var commits) ? commits : null;
+    }
+
+    /// <summary>Moves the main working tree's branch up to <paramref name="to"/> when it is only behind it, as git pull does.</summary>
+    public Task<ProcessResult> FastForwardMainAsync(string to, CancellationToken cancellationToken) => GitAsync(cli, MainFolder, ["merge", "--ff-only", "--quiet", to], cancellationToken);
+
     public Task<ProcessResult> DeleteBranchAsync(string branch, CancellationToken cancellationToken) => GitAsync(cli, MainFolder, ["branch", "-D", branch], cancellationToken);
 
     /// <summary>Takes a worktree whose folder is gone off the repository's worktrees, that one alone.</summary>
