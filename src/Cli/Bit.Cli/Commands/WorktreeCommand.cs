@@ -14,7 +14,7 @@ public static class WorktreeCommand
 {
     public static Command Create(Func<CliServices> services)
     {
-        return new Command("worktree", "Work on a task in a git worktree of its own: add one on its own branch off an up-to-date main, list them, and remove one for good, even while an app or a build still uses its files.")
+        return new Command("worktree", "Work on a task in a git worktree of its own: add one on its own branch off an up-to-date main, list them, and remove one for good, even while an app or a build still uses its files. add and remove also bring the main working tree up to date with origin.")
         {
             Add(services),
             List(services),
@@ -61,11 +61,8 @@ public static class WorktreeCommand
 
             if (await worktrees.HasRemoteAsync("origin", cancellationToken))
             {
-                await steps.RunAsync("worktree-fetch", "Fetching origin", async (_, token) =>
-                {
-                    var fetched = await worktrees.FetchAsync(token);
-                    return fetched.Succeeded ? StepResult.Succeeded("Fetched origin") : StepResult.Warning("Couldn't fetch origin", DiagnosticCodes.FirstErrorLine(fetched.Output) ?? $"git fetch ended with exit code {fetched.ExitCode}", hint: "The new branch starts from what this repository has of origin.");
-                }, cancellationToken);
+                await FetchAsync(steps, worktrees, cancellationToken);
+                await UpdateMainAsync(steps, worktrees, cancellationToken);
             }
 
             from = from is { Length: > 0 } ? from : await worktrees.DefaultBaseAsync(cancellationToken);
@@ -210,11 +207,57 @@ public static class WorktreeCommand
                 cli.Console.Dim($"The branch {kept} stays in the repository; --delete-branch deletes it too.");
             }
 
+            if (await worktrees.HasRemoteAsync("origin", cancellationToken))
+            {
+                var steps = new StepRunner(cli);
+                await FetchAsync(steps, worktrees, cancellationToken);
+                await UpdateMainAsync(steps, worktrees, cancellationToken);
+            }
+
             return CliApp.ExitOk;
         });
 
         return command;
     }
+
+    private static Task<StepResult> FetchAsync(StepRunner steps, Worktrees worktrees, CancellationToken cancellationToken) =>
+        steps.RunAsync("worktree-fetch", "Fetching origin", async (_, token) =>
+        {
+            var fetched = await worktrees.FetchAsync(token);
+            return fetched.Succeeded ? StepResult.Succeeded("Fetched origin") : StepResult.Warning("Couldn't fetch origin", DiagnosticCodes.FirstErrorLine(fetched.Output) ?? $"git fetch ended with exit code {fetched.ExitCode}", hint: "bit worktree goes on with what this repository has of origin.");
+        }, cancellationToken);
+
+    /// <summary>
+    /// Moves the main working tree up to origin's default branch when it is on that branch, so the next chat opened on the
+    /// repository reads what the merged pull requests changed, AGENTS.md and the skills included. git refuses when the main
+    /// working tree has commits origin doesn't, or a change not committed that the new commits would overwrite.
+    /// </summary>
+    private static Task<StepResult> UpdateMainAsync(StepRunner steps, Worktrees worktrees, CancellationToken cancellationToken) =>
+        steps.RunAsync("worktree-main", "Bringing the main working tree up to date", async (_, token) =>
+        {
+            var upstream = await worktrees.DefaultBaseAsync(token);
+
+            if (upstream.StartsWith("origin/", StringComparison.Ordinal) is false)
+                return StepResult.Skipped("Left the main working tree as it is", "origin has no default branch here");
+
+            var branch = upstream["origin/".Length..];
+
+            var current = await worktrees.MainBranchAsync(token);
+
+            if (current != branch)
+                return StepResult.Skipped("Left the main working tree as it is", current is null ? "its HEAD is detached" : $"it is on {current}, not {branch}");
+
+            var behind = await worktrees.CountAsync($"HEAD..{upstream}", token);
+
+            if (behind is 0)
+                return StepResult.Succeeded("The main working tree is up to date", $"on {upstream}");
+
+            var merged = await worktrees.FastForwardMainAsync(upstream, token);
+
+            return merged.Succeeded
+                ? StepResult.Succeeded($"Brought the main working tree up to {upstream}", behind is { } count ? Plural(count, "new commit") : null)
+                : StepResult.Warning("Couldn't bring the main working tree up to date", DiagnosticCodes.FirstErrorLine(merged.Output) ?? $"git merge ended with exit code {merged.ExitCode}", hint: $"Run git pull in {worktrees.MainFolder} once what is in the way is settled.");
+        }, cancellationToken);
 
     private static int NotInARepository(CliServices cli) =>
         cli.UsageError("not-a-repository", $"{cli.Environment.CurrentDirectory} isn't in a git repository. Run bit worktree in the repository or in one of its worktrees.");

@@ -328,6 +328,7 @@ Gives each task a git worktree of its own, so several tasks, chats or AI agents 
 - It copies the local files git ignores that the app and the AI tools read from the main working tree into the new one: `.env` files, `*.local.json` (like `.claude/settings.local.json`) and the Firebase config files. Build output isn't copied.
 - `list` shows every worktree with its branch, its changes that aren't committed, its commits that aren't pushed, and its branch's pull request on GitHub when the GitHub CLI is signed in.
 - `remove <worktree>` takes its folder, the folder's name or its branch, and deletes it the way `bit remove` does: it says what would be lost, stops the apps and builds that run from the worktree or keep its files in use, like a running Workbench, deletes the folder, and takes it off the repository's worktrees. A worktree whose folder is already gone just leaves the list. The branch stays, unless `--delete-branch` deletes it too. It never removes the repository's main working tree.
+- `add` and `remove` both fetch origin and bring the main working tree up to origin's default branch when it is on that branch, as `git pull` would, so the next chat opened on the repository reads what the merged pull requests changed, its `AGENTS.md` and skills among them. git leaves it as it is when it has commits origin doesn't, or a change not committed that the new commits would overwrite, and bit worktree says so.
 
 ## bit migration
 
