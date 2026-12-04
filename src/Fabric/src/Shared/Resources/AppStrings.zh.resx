@@ -11645,7 +11645,7 @@
     <value>bit CLI 能做什么</value>
   </data>
   <data name="MonitoringAppMap" xml:space="preserve">
-    <value>应用地图</value>
+    <value>检查地图</value>
   </data>
   <data name="MonitoringAppMapAria" xml:space="preserve">
     <value>{0} 与哪些部分通信，以及每个部分的状况</value>

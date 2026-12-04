@@ -3,7 +3,7 @@ using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 namespace Bit.Fabric.Client.Core.Components.Pages.Monitoring;
 
 /// <summary>
-/// Beside the application map (See ProjectMap): the picked part's status, its last run and its last 24 hours, with the
+/// Beside the checks map (See ProjectMap): the picked part's status, its last run and its last 24 hours, with the
 /// way into its history, its performance and its incident; with nothing picked, how many parts work.
 /// </summary>
 public partial class ProjectMapDetails

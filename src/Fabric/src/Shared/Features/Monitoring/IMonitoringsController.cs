@@ -37,7 +37,7 @@ public interface IMonitoringsController : IAppController
     [HttpGet("{id}")]
     Task<TroubleshootPromptDto> GetTroubleshootPrompt(Guid id, CancellationToken cancellationToken);
 
-    /// <summary>The project's application map: every part its last report names, with how it's doing now and over 24 hours.</summary>
+    /// <summary>The project's checks map: every part its last report names, with how it's doing now and over 24 hours.</summary>
     [HttpGet("{id}")]
     Task<ProjectMapDto> GetMap(Guid id, CancellationToken cancellationToken);
 

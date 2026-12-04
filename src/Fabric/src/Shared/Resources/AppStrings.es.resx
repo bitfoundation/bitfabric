@@ -11645,7 +11645,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Lo que hace bit CLI</value>
   </data>
   <data name="MonitoringAppMap" xml:space="preserve">
-    <value>Mapa de la aplicación</value>
+    <value>Mapa de comprobaciones</value>
   </data>
   <data name="MonitoringAppMapAria" xml:space="preserve">
     <value>Con qué se comunica {0}, y cómo está cada parte</value>

@@ -11645,7 +11645,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Vad bit CLI gör</value>
   </data>
   <data name="MonitoringAppMap" xml:space="preserve">
-    <value>Applikationskarta</value>
+    <value>Kontrollkarta</value>
   </data>
   <data name="MonitoringAppMapAria" xml:space="preserve">
     <value>Vad {0} pratar med, och hur det går för varje del</value>

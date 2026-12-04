@@ -11579,7 +11579,7 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
     <value>Hvad bit CLI gør</value>
   </data>
   <data name="MonitoringAppMap" xml:space="preserve">
-    <value>Applikationskort</value>
+    <value>Kontrolkort</value>
   </data>
   <data name="MonitoringAppMapAria" xml:space="preserve">
     <value>Hvad {0} taler med, og hvordan hver del har det</value>

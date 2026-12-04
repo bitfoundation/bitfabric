@@ -3,7 +3,7 @@ using Bit.Fabric.Shared.Features.Diagnostic;
 namespace Bit.Fabric.Shared.Features.Monitoring.Dtos;
 
 /// <summary>
-/// A project's application map (bitfabric-internal/specs/monitoring.md, Application map): everything its last health report
+/// A project's checks map (bitfabric-internal/specs/monitoring.md, Checks map): everything its last health report
 /// says the app talks to, each part with how it's doing now and over the last 24 hours.
 /// </summary>
 public partial class ProjectMapDto

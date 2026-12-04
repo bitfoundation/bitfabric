@@ -11645,7 +11645,7 @@
     <value>bit CLI क्या करता है</value>
   </data>
   <data name="MonitoringAppMap" xml:space="preserve">
-    <value>ऐप्लिकेशन मैप</value>
+    <value>जाँचों का मैप</value>
   </data>
   <data name="MonitoringAppMapAria" xml:space="preserve">
     <value>{0} किससे बात करता है, और हर हिस्से का हाल कैसा है</value>

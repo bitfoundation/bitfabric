@@ -10,16 +10,16 @@ namespace Bit.Cli.Tools;
 /// </summary>
 public static partial class Cloudflared
 {
-    public const string Version = "2026.11.2";
+    public const string Version = "2026.12.0";
 
     private static readonly Dictionary<string, string> fileSha256 = new(StringComparer.Ordinal)
     {
-        ["cloudflared-windows-amd64.exe"] = "555b46c85582461d189cac30d14ad05480d612613801be9f110b8ce08c5b2113",
-        ["cloudflared-linux-amd64"] = "56f13335143ec0e22772963290683a84a04114a35ec64cbc794a4d39ff9bb8cf",
-        ["cloudflared-linux-arm64"] = "04a7b7f08bce85d56b26ffe1fdbfbb21a074495a363d16f0783c40e25b5c5281",
-        ["cloudflared-linux-arm"] = "d219494581180764c6d2454409691bb06879d01b43cdeae12476070a7e4e4762",
-        ["cloudflared-darwin-amd64.tgz"] = "6153d9ec629174882a3adbff2f7dc5a24b4f3bdd7ccc38eaa84fba26eb890311",
-        ["cloudflared-darwin-arm64.tgz"] = "f6d58eeec91ad1ec5fd1f7e4a587303772929b2625be5d24068033851c36ff55"
+        ["cloudflared-windows-amd64.exe"] = "d0e5ea55d46d0d28e5b55029f5a960b08751594634eb75e43652aeeb0082bcba",
+        ["cloudflared-linux-amd64"] = "55a73f40dfac9bee4a3bde83d8e8ff9364ba35816c4921adca949dc4fb9ba3ef",
+        ["cloudflared-linux-arm64"] = "113022beb797eb4bb1fa4a32f451aac7ea013dbfad1a55ee22b59c424bf2d373",
+        ["cloudflared-linux-arm"] = "df03c66aee487f6b4e51329ae170eb1179ccfd967bf0bca9e992966bc36a04a0",
+        ["cloudflared-darwin-amd64.tgz"] = "09d1bf18ac1659e14d008e4111be2e312b0227173ace39f96219c8e1fa3bf5a7",
+        ["cloudflared-darwin-arm64.tgz"] = "898c3fbb9660b56c1badc03e9cb978e9c503c206dc9ce611126da681de726d60"
     };
 
     /// <summary>The release's file for this machine. Windows on Arm runs the x64 one, as there is no Arm build for Windows.</summary>

@@ -3,10 +3,10 @@ using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 
 namespace Bit.Fabric.Client.Core.Components.Pages.Monitoring;
 
-/// <summary>How a part of the application map is doing, in the same five tones its Overview uses.</summary>
+/// <summary>How a part of the checks map is doing, in the same five tones its Overview uses.</summary>
 public enum ProjectMapPartTone { Healthy, Degraded, Failing, NotConfigured, Neutral }
 
-/// <summary>The application map's tones and names, shared by its tab and its details (See ProjectMap).</summary>
+/// <summary>The checks map's tones and names, shared by its tab and its details (See ProjectMap).</summary>
 public static class ProjectMapTones
 {
     public static ProjectMapPartTone ToneOf(ProjectMapPartDto part) => part.IsNotConfigured

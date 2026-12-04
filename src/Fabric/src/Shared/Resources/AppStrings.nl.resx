@@ -11645,7 +11645,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Wat bit CLI doet</value>
   </data>
   <data name="MonitoringAppMap" xml:space="preserve">
-    <value>Applicatiekaart</value>
+    <value>Controlekaart</value>
   </data>
   <data name="MonitoringAppMapAria" xml:space="preserve">
     <value>Waarmee {0} communiceert, en hoe het met elk onderdeel gaat</value>

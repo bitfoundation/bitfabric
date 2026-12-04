@@ -11551,7 +11551,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>What bit CLI does</value>
   </data>
   <data name="MonitoringAppMap" xml:space="preserve">
-    <value>Application map</value>
+    <value>Checks map</value>
   </data>
   <data name="MonitoringAppMapAria" xml:space="preserve">
     <value>What {0} talks to, and how each part is doing</value>

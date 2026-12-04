@@ -14,8 +14,11 @@ dependency-update skill adds a row when a version fails, with what failed, and d
 | Package | Skip | In | Why |
 |---|---|---|---|
 | Aspire.* | 17.0.0 |  | Aspire 17 builds the projects it starts in MSBuild's multithreaded mode, where the WebAssembly SDK's `ReadWasmProps` can't run (microsoft/aspire#20709, fixed by dotnet/runtime#137426 on `release/11.0` only), so the web app never starts under `aspire start`. |
+| Aspire.* | 17.0.1 |  | microsoft/aspire#20709 is still open. 17.0.1 adds only microsoft/aspire#22576, which turns the multithreaded mode off for Windows coordinated builds; the dashboard's rebuilds and Linux and macOS builds are unchanged, and dotnet/runtime#137426 ships with the first SDK after 11.0.100. |
+| Aspire.Hosting.Keycloak | 17.0.1-preview.1.26602.2 |  | Moves with Aspire. |
 | CommunityToolkit.Aspire.* | 17.0.0 |  | Moves with Aspire. |
 | Xamarin.Firebase.Messaging | 126.0.1 |  | Through Play Services Basement 118.12.0 it brings `Xamarin.AndroidX.Fragment` 1.9.0, while MAUI 11.0.10 brings `Fragment.Ktx` 1.8.9.4, and R8 fails the Android build with `FragmentKt is defined multiple times`. |
+| Xamarin.Firebase.Messaging | 125.1.3 |  | Through Play Services Basement 118.11.0 it brings `Fragment` 1.9.0, as 126.0.1 does. |
 | Xamarin.GooglePlayServices.Auth.Api.Phone | 118.3.1.1 |  | Through Play Services Basement 118.10.0.3 it brings `Fragment` 1.9.0, as `Xamarin.Firebase.Messaging` 126.0.1 does. |
 | Microsoft.Extensions.* | 11.0.1 | net10.0 | Their 11.x builds bring `Microsoft.Extensions.Logging.Abstractions` 11 into .NET 10 server projects, whose targets file turns the framework's logging generator back on, and the build fails with CS0757. |
 | Microsoft.Extensions.* | 11.0.0 | net10.0 | The same, for the packages whose newest is 11.0.0. |
