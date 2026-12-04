@@ -143,18 +143,21 @@ public partial class ProjectPerformance
 
         foreach (var series in performance.Series)
         {
-            var row = series.Key is ProjectRollupKeys.HomePage ? $"{series.Key}|{series.Region}" : series.Key!;
+            if (series.Key is not { } key)
+                continue;
+
+            var row = key is ProjectRollupKeys.HomePage ? $"{key}|{series.Region}" : key;
 
             // A part the last report no longer has keeps its history, but not a row.
             if (rows.Contains(row) is false)
                 continue;
 
-            var title = series.Key switch
+            var title = key switch
             {
                 ProjectRollupKeys.HomePage => Localizer[nameof(AppStrings.MonitoringHomePageRegion), MonitoringWords.Region(Localizer, series.Region!)].Value,
                 ProjectRollupKeys.HomePageForVisitors => Localizer[nameof(AppStrings.MonitoringHomePageForVisitors)].Value,
                 ProjectRollupKeys.Report => Localizer[nameof(AppStrings.MonitoringHealthReport)].Value,
-                _ => Checks.FirstOrDefault(check => check.Key == series.Key) is { } check ? ProjectChecks.TitleOf(check) : series.Key
+                _ => Checks.FirstOrDefault(check => check.Key == key) is { } check ? ProjectChecks.TitleOf(check) : key
             };
 
             bars.AddRange(series.Points.Select(point => Bar(row, title, point, performance.StepMinutes)));

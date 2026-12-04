@@ -66,7 +66,7 @@ public partial class ProjectMapDetails
 
     private string? Ms(int? ms) => ms switch
     {
-        null => null,
+        null => (string?)null,
         < 1 => Localizer[nameof(AppStrings.MonitoringLessThanOneMs)],
         < 1000 => Localizer[nameof(AppStrings.AppHomeMs), ms],
         _ => Localizer[nameof(AppStrings.AppHomeS), (ms.Value / 1000.0).ToString("N1", CultureInfo.CurrentUICulture)]

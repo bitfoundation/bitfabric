@@ -23,7 +23,7 @@ internal static class DevMcpToolCatalog
             foreach (var method in type.GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
                 .Where(method => method.GetCustomAttribute<McpServerToolAttribute>() is not null))
             {
-                yield return McpServerTool.Create(method, context => ActivatorUtilities.GetServiceOrCreateInstance(context.Services, type)!);
+                yield return McpServerTool.Create(method, context => ActivatorUtilities.GetServiceOrCreateInstance(context.Services ?? throw new InvalidOperationException($"The MCP request carries no services to create {type.Name} from."), type));
             }
         }
     }

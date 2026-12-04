@@ -25,7 +25,7 @@ public partial class NewProjectPartBase : AppComponentBase
 
     /// <summary>What the computer choice says under its label: the guess, or that there was nothing to guess from.</summary>
     protected string? ComputerHint => Store.Computer is not null
-        ? null
+        ? (string?)null
         : DetectedComputer is null
             ? Localizer[nameof(AppStrings.NewProjectComputerPick)]
             : Localizer[nameof(AppStrings.NewProjectComputerGuessed)];

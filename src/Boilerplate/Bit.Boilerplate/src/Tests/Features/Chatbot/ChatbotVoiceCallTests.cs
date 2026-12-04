@@ -90,7 +90,7 @@ public class ChatbotVoiceCallTests
         Assert.AreEqual("conversation.item.create", (string?)output["type"]);
         Assert.AreEqual("function_call_output", (string?)output["item"]!["type"]);
         Assert.AreEqual("call-1", (string?)output["item"]!["call_id"]);
-        Assert.Contains("Current date/time", (string?)output["item"]!["output"]!);
+        Assert.Contains("Current date/time", output["item"]!["output"]!.GetValue<string>());
 
         var next = await realtime.Sideband.NextSent(TestContext.CancellationToken);
         Assert.AreEqual("response.create", (string?)next["type"], "Without a new response the model never speaks the result.");
@@ -115,7 +115,7 @@ public class ChatbotVoiceCallTests
         var output = await realtime.Sideband.NextSent(TestContext.CancellationToken);
 
         Assert.AreEqual("call-2", (string?)output["item"]!["call_id"]);
-        Assert.Contains("There is no tool named 'DeleteEveryUser'", (string?)output["item"]!["output"]!);
+        Assert.Contains("There is no tool named 'DeleteEveryUser'", output["item"]!["output"]!.GetValue<string>());
 
         realtime.Sideband.End();
     }
@@ -210,7 +210,7 @@ public class ChatbotVoiceCallTests
         var output = await realtime.Sideband.NextSent(TestContext.CancellationToken);
 
         Assert.AreEqual("call-7", (string?)output["item"]!["call_id"]);
-        Assert.Contains("nothing was cleared", (string?)output["item"]!["output"]!);
+        Assert.Contains("nothing was cleared", output["item"]!["output"]!.GetValue<string>());
 
         realtime.Sideband.End();
     }
@@ -236,7 +236,7 @@ public class ChatbotVoiceCallTests
 
         var output = await realtime.Sideband.NextSent(TestContext.CancellationToken);
 
-        Assert.Contains("Theme changed to dark", (string?)output["item"]!["output"]!, $"The tool went to the connection the call started with. Sent: {output}");
+        Assert.Contains("Theme changed to dark", output["item"]!["output"]!.GetValue<string>(), $"The tool went to the connection the call started with. Sent: {output}");
 
         realtime.Sideband.End();
     }
