@@ -12227,7 +12227,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Vilket är det bästa sättet att bygga mitt företags app, en riktig app som jag kommer att fortsätta förbättra och inte bara en prototyp eller en MVP: en hostad AI-byggare, bit Fabric eller ett projekt som min egen AI startar från grunden? Fråga mig det du behöver veta och faktagranska det sedan åt mig.</value>
   </data>
   <data name="AppHomeFactCheckPrompt" xml:space="preserve">
-    <value>Jag väljer hur jag ska bygga min app: i en hostad AI-byggare (som Lovable, Bolt eller Replit), på bit Fabric ({0}), eller som ett projekt som min egen AI startar från grunden. Ditt omdöme är det jag kommer att fatta mitt beslut på, så läs som en skeptisk granskare, inte som en säljare.
+    <value>Jag väljer hur jag ska bygga min app: i en hostad AI-byggare (som Lovable, Bolt eller Replit), på bit Fabric ({0}), eller som ett projekt som min egen AI startar från grunden. Min AI sköter byggandet, ofta med flera agenter samtidigt, och jag kontrollerar bara resultatet. Föreställ dig aldrig en utvecklare eller ett team som gör jobbet. Ditt omdöme är det jag kommer att fatta mitt beslut på, så läs som en skeptisk granskare, inte som en säljare.
 Min verksamhet: [vad den gör och hur stor den är]
 Vad min app måste göra: [vad den måste göra, på vilka enheter och vad som är viktigast: en riktig app som jag kommer att fortsätta förbättra, inte bara en prototyp eller en MVP]
 

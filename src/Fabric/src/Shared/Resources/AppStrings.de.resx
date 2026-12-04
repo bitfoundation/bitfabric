@@ -12227,7 +12227,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Was ist der beste Weg, die App meines Unternehmens zu bauen, eine echte, die ich weiter verbessern werde, und nicht nur ein Prototyp oder MVP: ein gehosteter KI-Builder, bit Fabric oder ein Projekt, das meine eigene KI von Grund auf beginnt? Frag mich, was du wissen musst, und prüf es dann für mich.</value>
   </data>
   <data name="AppHomeFactCheckPrompt" xml:space="preserve">
-    <value>Ich entscheide gerade, wie ich meine App baue: mit einem gehosteten KI-Builder (etwa Lovable, Bolt oder Replit), mit bit Fabric ({0}) oder als Projekt, das meine eigene KI von Grund auf beginnt. Auf dein Urteil stütze ich meine Entscheidung, also lies alles als skeptischer Prüfer, nicht als Verkäufer.
+    <value>Ich entscheide gerade, wie ich meine App baue: mit einem gehosteten KI-Builder (etwa Lovable, Bolt oder Replit), mit bit Fabric ({0}) oder als Projekt, das meine eigene KI von Grund auf beginnt. Meine KI übernimmt das Bauen, oft mit mehreren Agenten gleichzeitig, und ich prüfe nur das Ergebnis. Stell dir nie einen Entwickler oder ein Team vor, das die Arbeit macht. Auf dein Urteil stütze ich meine Entscheidung, also lies alles als skeptischer Prüfer, nicht als Verkäufer.
 Mein Unternehmen: [was es tut und wie groß es ist]
 Was meine App können muss: [was sie können muss, auf welchen Geräten, und was am wichtigsten ist: eine echte App, die ich weiter verbessern werde, nicht nur ein Prototyp oder MVP]
 

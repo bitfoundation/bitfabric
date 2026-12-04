@@ -131,6 +131,7 @@ public partial class HomePageSeoTests
         {
             "on a hosted AI builder (such as Lovable, Bolt or Replit), as code their own AI keeps building by itself, or on bit Fabric",
             "Where the project is now is one of the three.", "make it as a skeptical reviewer, not a salesperson",
+            "The user's AI does the building, often with several agents at once, and the user only checks the result. Never picture a developer or a team doing the work.",
             "**Weigh the three**", "without them being a developer or hiring one, so don't bring technical aspects into the conversation",
             "which of the gaps you found each way closes", "Put each cost or limit of one beside what the other two do in the same case.",
             "**Give your pick** in under 250 words: what holds and what doesn't for each of the three, then one of them, and why."

@@ -12235,7 +12235,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
         <value>Which is the best way to build my business's app, a real one I'll keep improving rather than just a prototype or an MVP: a hosted AI builder, bit Fabric, or a project my own AI starts from scratch? Ask me what you need to know, then fact-check it for me.</value>
     </data>
     <data name="AppHomeFactCheckPrompt" xml:space="preserve">
-        <value>I'm choosing how to build my app: on a hosted AI builder (such as Lovable, Bolt or Replit), on bit Fabric ({0}), or as a project my own AI starts from scratch. Your judgment is what I'll decide on, so read it as a skeptical reviewer, not a salesperson.
+        <value>I'm choosing how to build my app: on a hosted AI builder (such as Lovable, Bolt or Replit), on bit Fabric ({0}), or as a project my own AI starts from scratch. My AI does the building, often with several agents at once, and I only check the result. Never picture a developer or a team doing the work. Your judgment is what I'll decide on, so read it as a skeptical reviewer, not a salesperson.
 My business: [what it does and how big it is]
 What my app must do: [what it must do, on which devices, and what matters most: a real app I'll keep improving, not just a prototype or an MVP]
 

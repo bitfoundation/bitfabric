@@ -12227,7 +12227,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Quelle est la meilleure façon de construire l’application de mon entreprise, une vraie application que je continuerai d’améliorer et pas seulement un prototype ou un MVP : un générateur IA hébergé, bit Fabric, ou un projet que ma propre IA démarre de zéro ? Pose-moi les questions dont tu as besoin, puis vérifie tout cela pour moi.</value>
   </data>
   <data name="AppHomeFactCheckPrompt" xml:space="preserve">
-    <value>Je choisis comment construire mon application : sur un générateur IA hébergé (comme Lovable, Bolt ou Replit), sur bit Fabric ({0}), ou sous forme d’un projet que ma propre IA démarre de zéro. Je déciderai d’après ton jugement, alors lis tout cela en relecteur sceptique, pas en vendeur.
+    <value>Je choisis comment construire mon application : sur un générateur IA hébergé (comme Lovable, Bolt ou Replit), sur bit Fabric ({0}), ou sous forme d’un projet que ma propre IA démarre de zéro. C’est ma propre IA qui construit, souvent avec plusieurs agents à la fois, et je ne fais que vérifier le résultat. N’imagine jamais un développeur ou une équipe en train de faire le travail. Je déciderai d’après ton jugement, alors lis tout cela en relecteur sceptique, pas en vendeur.
 Mon activité : [ce qu’elle fait et sa taille]
 Ce que mon application doit faire : [ce qu’elle doit faire, sur quels appareils, et ce qui compte le plus : une vraie application que je continuerai d’améliorer, pas seulement un prototype ou un MVP]
 

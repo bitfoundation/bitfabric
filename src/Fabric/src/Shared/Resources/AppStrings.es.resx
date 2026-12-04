@@ -12227,7 +12227,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>¿Cuál es la mejor forma de construir la aplicación de mi negocio, una real que seguiré mejorando y no solo un prototipo o un MVP: un creador de aplicaciones con IA alojado, bit Fabric o un proyecto que mi propia IA empieza desde cero? Pregúntame lo que necesites saber y luego verifícalo por mí.</value>
   </data>
   <data name="AppHomeFactCheckPrompt" xml:space="preserve">
-    <value>Estoy eligiendo cómo construir mi aplicación: en un creador de aplicaciones con IA alojado (como Lovable, Bolt o Replit), en bit Fabric ({0}), o como un proyecto que mi propia IA empieza desde cero. Tu juicio es lo que usaré para decidir, así que analízalo como un revisor escéptico, no como un vendedor.
+    <value>Estoy eligiendo cómo construir mi aplicación: en un creador de aplicaciones con IA alojado (como Lovable, Bolt o Replit), en bit Fabric ({0}), o como un proyecto que mi propia IA empieza desde cero. Mi IA se encarga de construir, a menudo con varios agentes a la vez, y yo solo reviso el resultado. Nunca imagines a un desarrollador o a un equipo haciendo el trabajo. Tu juicio es lo que usaré para decidir, así que analízalo como un revisor escéptico, no como un vendedor.
 Mi negocio: [qué hace y qué tamaño tiene]
 Lo que debe hacer mi aplicación: [qué debe hacer, en qué dispositivos y qué es lo más importante: una aplicación real que seguiré mejorando, no solo un prototipo o un MVP]
 

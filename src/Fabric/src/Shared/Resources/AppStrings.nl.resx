@@ -12227,7 +12227,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Wat is de beste manier om de app van mijn bedrijf te bouwen, een echte app die ik blijf verbeteren en niet alleen een prototype of een MVP: een gehoste AI-builder, bit Fabric, of een project dat mijn eigen AI vanaf nul begint? Vraag me wat je moet weten, en controleer het daarna voor me.</value>
   </data>
   <data name="AppHomeFactCheckPrompt" xml:space="preserve">
-    <value>Ik kies hoe ik mijn app ga bouwen: op een gehoste AI-builder (zoals Lovable, Bolt of Replit), op bit Fabric ({0}), of als een project dat mijn eigen AI vanaf nul begint. Op jouw oordeel baseer ik mijn beslissing, dus lees het als een sceptische recensent, niet als een verkoper.
+    <value>Ik kies hoe ik mijn app ga bouwen: op een gehoste AI-builder (zoals Lovable, Bolt of Replit), op bit Fabric ({0}), of als een project dat mijn eigen AI vanaf nul begint. Mijn AI doet het bouwen, vaak met meerdere agents tegelijk, en ik controleer alleen het resultaat. Stel je nooit een ontwikkelaar of een team voor dat het werk doet. Op jouw oordeel baseer ik mijn beslissing, dus lees het als een sceptische recensent, niet als een verkoper.
 Mijn bedrijf: [wat het doet en hoe groot het is]
 Wat mijn app moet doen: [wat hij moet doen, op welke apparaten, en wat het belangrijkst is: een echte app die ik blijf verbeteren, niet alleen een prototype of een MVP]
 
