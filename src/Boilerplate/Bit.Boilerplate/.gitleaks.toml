@@ -1,0 +1,12 @@
+# Read by gitleaks (https://github.com/gitleaks/gitleaks), which tools such as CodeRabbit run on each pull request. The
+# files below hold only values for a developer's machine, which the app refuses in any other environment. Real keys live
+# in each environment's GitHub secrets and in dotnet user-secrets. .github/secret_scanning.yml lists the same files.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Values for a developer's machine only"
+paths = [
+    '''(^|/)appsettings\.Development\.json$''',
+    '''(^|/)AppCertificate\.key$''',
+]

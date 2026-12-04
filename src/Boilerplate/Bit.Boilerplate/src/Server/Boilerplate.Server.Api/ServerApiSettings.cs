@@ -100,7 +100,7 @@ public partial class ServerApiSettings : ServerSharedSettings
 
     /// <summary>
     /// The root ConnectionStrings section. Bound so <see cref="Validate"/> can reject the shared development
-    /// defaults shipped in appsettings.json outside of Development.
+    /// defaults of appsettings.Development.json when they are copied into another environment.
     /// </summary>
     public Dictionary<string, string?>? ConnectionStrings { get; set; }
 

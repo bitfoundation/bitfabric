@@ -173,7 +173,7 @@ In [`src/Client/Bit.Fabric.Client.Core/appsettings.json`](/src/Client/Bit.Fabric
 {
     "ServerAddress": "http://localhost:5000/",
     "ServerAddress_Comment": "If you're running Bit.Fabric.Server.Web project, then you can also use relative urls such as / for Blazor Server and WebAssembly",
-    "GoogleRecaptchaSiteKey": "6LdMKr4pAAAAAKMyuEPn3IHNf04EtULXA8uTIVRw"
+    "GoogleRecaptchaSiteKey": null
 }
 ```
 
@@ -199,9 +199,9 @@ In [`src/Server/Bit.Fabric.Server.Api/appsettings.json`](/src/Server/Bit.Fabric.
 ```json
 {
     "ConnectionStrings": {
-        "mssqldb": "Data Source=(localdb)\\mssqllocaldb; Initial Catalog=Bit.FabricDb;...",
-        "s3": "Endpoint=http://localhost:9000;BucketName=files;AccessKey=rustfsadmin;SecretKey=P@ssw0rd;",
-        "smtp": "Endpoint=smtp://smtp.ethereal.email:587;UserName=..."
+        "mssqldb": null,
+        "s3": null,
+        "smtp": null
     },
     "AI": {
         "ChatOptions": {
@@ -227,9 +227,26 @@ In [`src/Server/Bit.Fabric.Server.Api/appsettings.json`](/src/Server/Bit.Fabric.
     "Email": {
         "DefaultFromEmail": "DoNotReply@bitfabric.co"
     },
-    "GoogleRecaptchaSecretKey": "6LdMKr4pAAAAANvngWNam_nlHzEDJ2t6SfV6L_DS"
+    "GoogleRecaptchaSecretKey": null
 }
 ```
+
+### Local Development Values
+
+`appsettings.json` holds what every environment shares. What only works on a developer's machine is in the
+`appsettings.Development.json` next to it, which only Development loads: the connection strings to the local
+containers and their passwords, a sample ethereal.email login and the sample web push key pair. Every other environment sets
+its own values, as environment variables or through the deployment's secrets (See
+[CI-CD Pipeline and Environments](/.docs/16-%20CI-CD%20Pipeline%20and%20Environments.md)), and a value that `appsettings.json`
+leaves empty stops the app at startup where it is required.
+
+A build for any environment other than Development leaves `appsettings.Development.json` out: the servers don't publish
+it and the clients don't embed it (`DevelopmentAppSettings` in [`src/Directory.Build.props`](/src/Directory.Build.props)),
+and the CD refuses to deploy to an environment named Development. Secret scanners skip these files, through
+the repository's `.github/secret_scanning.yml` for GitHub and `.gitleaks.toml` for
+gitleaks, so what they report is worth a look. The ethereal.email login there is a sample of the format: ethereal.email
+deletes its accounts after a while, so create your own at https://ethereal.email/create, or run the app host, whose
+Mailpit catches every email.
 
 ## The `__Comment` Pattern
 
@@ -252,9 +269,8 @@ When you want to add explanatory comments to configuration files, append `__Comm
     
     "ConnectionStrings": {
         "Aspire__Comment": "Running Bit.Fabric.Server.AppHost `overrides` the following connection strings at runtime.",
-        "mssqldb": "Data Source=(localdb)\\mssqllocaldb; Initial Catalog=Bit.FabricDb;...",
-        "smtp": "Endpoint=smtp://smtp.ethereal.email:587;...",
-        "smtp_Comment": "You can also use https://ethereal.email/create for testing purposes."
+        "smtp": null,
+        "smtp_Comment": "Endpoint=smtp://host:port;UserName=...;Password=... You can also use https://ethereal.email/create for testing purposes."
     }
 }
 ```

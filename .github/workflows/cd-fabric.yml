@@ -40,6 +40,17 @@ jobs:
       sha: ${{ steps.find.outputs.sha }}
       ci_passed: ${{ steps.find.outputs.ci_passed }}
     steps:
+      # Development is a developer's machine: its settings stay out of every app built for another environment, and the
+      # server's checks against development values are off in it.
+      - name: Refuse to deploy as Development
+        env:
+          ENV_NAME: ${{ inputs.ENV_NAME }}
+        run: |
+          if [[ "${ENV_NAME,,}" == development ]]; then
+            echo "::error::An environment to deploy to can't be named Development. Name it Test, Production or another name of its own."
+            exit 1
+          fi
+
       - name: Find the commit and its CI result
         id: find
         env:

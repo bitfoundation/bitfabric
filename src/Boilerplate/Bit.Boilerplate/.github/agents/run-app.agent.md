@@ -52,7 +52,7 @@ For the app itself:
   the `smtp` resource. Read it there.
 <!--#else-->
 - A flow that sends a code or a link (sign-up, a one-time code, a password reset) delivers it to the server of the
-  `smtp` connection string in the server's `appsettings.json`. Read it in that server's inbox.
+  `smtp` connection string in the server's `appsettings.Development.json`. Read it in that server's inbox.
 <!--#endif-->
 
 ## 4. Use it like a user
