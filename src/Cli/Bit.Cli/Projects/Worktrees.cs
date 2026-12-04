@@ -231,8 +231,11 @@ public sealed class Worktrees(CliServices cli, string mainFolder)
         return count.Succeeded && int.TryParse(count.Output.Trim(), out var commits) ? commits : null;
     }
 
-    /// <summary>Moves the main working tree's branch up to <paramref name="to"/> when it is only behind it, as git pull does.</summary>
-    public Task<ProcessResult> FastForwardMainAsync(string to, CancellationToken cancellationToken) => GitAsync(cli, MainFolder, ["merge", "--ff-only", "--quiet", to], cancellationToken);
+    /// <summary>
+    /// Moves the main working tree's branch up to <paramref name="to"/> when it is only behind it, as git pull does. Never
+    /// with merge.autoStash, which would stash a change the new commits overwrite and leave a conflict putting it back.
+    /// </summary>
+    public Task<ProcessResult> FastForwardMainAsync(string to, CancellationToken cancellationToken) => GitAsync(cli, MainFolder, ["merge", "--ff-only", "--no-autostash", "--quiet", to], cancellationToken);
 
     public Task<ProcessResult> DeleteBranchAsync(string branch, CancellationToken cancellationToken) => GitAsync(cli, MainFolder, ["branch", "-D", branch], cancellationToken);
 

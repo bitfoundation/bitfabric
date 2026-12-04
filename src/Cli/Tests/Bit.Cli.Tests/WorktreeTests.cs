@@ -187,6 +187,7 @@ public class WorktreeTests
         var (main, teammate) = await CloneFromOriginAsync(host);
         await PushAsync(teammate, "README.md", "# Contoso, merged by a teammate");
         File.WriteAllText(Path.Combine(main, "README.md"), "# Contoso, not committed");
+        await GitAsync(main, "config", "merge.autoStash", "true"); // which would stash the change, move main and leave a conflict when it puts it back
 
         Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, main, "worktree", "add", "cart"), host.Output);
 
