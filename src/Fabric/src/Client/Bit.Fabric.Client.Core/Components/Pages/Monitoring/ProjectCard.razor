@@ -18,16 +18,16 @@
             <BitText Typography="BitTypography.Subtitle1" Element="h2" Id="@($"project-{Project.Id:N}")">@(Parent?.Name ?? Project.Name)</BitText>
             <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="ltr app-latin-digits">@Host</BitText>
         </span>
-        <BitTag Size="BitSize.Small" Variant="BitVariant.Fill" Color="@StateColor" IconName="@StateIcon" Text="@StateText" />
     </header>
 
-    @if (Parent is { } parent)
-    {
-        @* The project's license, and its other environments, each with its health and whether bit Fabric is connected to it,
-           above the link that covers the card. *@
-        <div class="project-line">
+    @* The state always starts the line under the name, so every card puts it in the same place, whatever the name's length.
+       The project's license and its other environments follow, each with its health and whether bit Fabric is connected to it. *@
+    <div class="project-line">
+        <BitTag Size="BitSize.Small" Variant="BitVariant.Fill" Color="@StateColor" IconName="@StateIcon" Text="@StateText" Class="state" />
+        @if (Parent is { } parent)
+        {
             <ProjectLicenseTag License="parent.License" />
-            @if (parent.Monitorings.Count > 1)
+            if (parent.Monitorings.Count > 1)
             {
                 <span class="environments">
                     @foreach (var environment in parent.Monitorings)
@@ -39,8 +39,8 @@
                     }
                 </span>
             }
-        </div>
-    }
+        }
+    </div>
 
     @if (Project.ConnectionStatus is ProjectConnectionStatus.ReconnectNeeded or ProjectConnectionStatus.Disconnected)
     {
