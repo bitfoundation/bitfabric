@@ -173,8 +173,7 @@ public partial class GrowthPage
 
         overTimeData = new()
         {
-            // Three labels: a month and its year, as Persian writes them, is long on a phone.
-            Labels = Spaced(totalLabels, 3),
+            Labels = totalLabels,
             Datasets =
             {
                 Line(Localizer[nameof(AppStrings.GrowthSeriesProjects)], sinceStart.ProjectsTotal, ProjectsColor),
@@ -184,7 +183,7 @@ public partial class GrowthPage
 
         eachData = new()
         {
-            Labels = Spaced(labels),
+            Labels = labels,
             Datasets =
             {
                 Bars(Localizer[nameof(AppStrings.GrowthSeriesMade)], r.MadePerBucket, ProjectsColor, r.LastBucketIsPartial),
@@ -216,10 +215,11 @@ public partial class GrowthPage
             MaintainAspectRatio = false,
             Culture = culture,
             Interaction = new BitChartInteractionOptions { Mode = BitChartInteractionMode.Index, Intersect = false },
-            Plugins = new BitChartPluginOptions { Legend = new BitChartLegendOptions { Placement = BitPlacement.Bottom }, Tooltip = TitledBy(totalLabels) },
+            Plugins = new BitChartPluginOptions { Legend = new BitChartLegendOptions { Placement = BitPlacement.Bottom } },
             Scales =
             {
-                ["x"] = new BitChartScaleOptions { Id = "x", Type = BitChartScaleType.Category, Grid = new BitChartGridOptions { Display = false }, Ticks = new BitChartTickOptions { AutoSkip = false, MaxRotation = 0 } },
+                // Three labels: a month and its year, as Persian writes them, is long on a phone.
+                ["x"] = new BitChartScaleOptions { Id = "x", Type = BitChartScaleType.Category, Grid = new BitChartGridOptions { Display = false }, Ticks = Spaced(totalLabels, 3) },
                 ["y"] = new BitChartScaleOptions { Id = "y", Type = BitChartScaleType.Linear, BeginAtZero = true, SuggestedMax = 4, Ticks = new BitChartTickOptions { MaxTicksLimit = 5, Precision = 0 } }
             }
         };
@@ -229,10 +229,10 @@ public partial class GrowthPage
             MaintainAspectRatio = false,
             Culture = culture,
             Interaction = new BitChartInteractionOptions { Mode = BitChartInteractionMode.Index, Intersect = false },
-            Plugins = new BitChartPluginOptions { Legend = new BitChartLegendOptions { Placement = BitPlacement.Bottom }, Tooltip = TitledBy(labels) },
+            Plugins = new BitChartPluginOptions { Legend = new BitChartLegendOptions { Placement = BitPlacement.Bottom } },
             Scales =
             {
-                ["x"] = new BitChartScaleOptions { Id = "x", Type = BitChartScaleType.Category, Grid = new BitChartGridOptions { Display = false }, Ticks = new BitChartTickOptions { AutoSkip = false, MaxRotation = 0 } },
+                ["x"] = new BitChartScaleOptions { Id = "x", Type = BitChartScaleType.Category, Grid = new BitChartGridOptions { Display = false }, Ticks = Spaced(labels) },
                 ["y"] = new BitChartScaleOptions { Id = "y", Type = BitChartScaleType.Linear, BeginAtZero = true, SuggestedMax = 4, Ticks = new BitChartTickOptions { MaxTicksLimit = 5, Precision = 0 } }
             }
         };
@@ -288,21 +288,20 @@ public partial class GrowthPage
     private static BitDir? ChartDir => CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? BitDir.Rtl : null;
 
     /// <summary>
-    /// A few labels under a time axis, evenly spaced back from the last one, which is today's; the rest are left blank. The
-    /// chart's own skipping keeps the last label and can lay it over the one before it (specs/workarounds.md).
+    /// A time axis names a few of its points, evenly spaced back from the last one, which is today's: the chart's own
+    /// skipping counts from the first one.
     /// </summary>
-    private static List<string> Spaced(List<string> labels, int count = 5)
+    private static BitChartTickOptions Spaced(List<string> labels, int count = 5)
     {
         var step = Math.Max(1, (int)Math.Ceiling((labels.Count - 1) / (double)(count - 1)));
 
-        return [.. labels.Select((label, index) => (labels.Count - 1 - index) % step is 0 ? label : "")];
+        return new()
+        {
+            AutoSkip = false,
+            MaxRotation = 0,
+            Callback = (value, _) => (labels.Count - 1 - (int)value) % step is 0 ? labels[(int)value] : ""
+        };
     }
-
-    /// <summary>The tooltip's title is the full label of the point, which the axis may leave blank.</summary>
-    private static BitChartTooltipOptions TitledBy(List<string> labels) => new()
-    {
-        Callbacks = new BitChartTooltipCallbacks { Title = items => items.Count > 0 && items[0].DataIndex < labels.Count ? labels[items[0].DataIndex] : "" }
-    };
 
     /// <summary>A running total, drawn as a 2px line over a light wash of its color.</summary>
     private static BitChartDataset Line(string label, int[] values, string color) => new()
