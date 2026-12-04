@@ -223,7 +223,7 @@ These namespaces are **automatically imported** in every C# file, eliminating th
 
 Instead of this in each `.csproj`:
 ```xml
-<PackageReference Include="Bit.BlazorUI" Version="11.0.0" />
+<PackageReference Include="Bit.BlazorUI" Version="11.1.0-pre-01" />
 ```
 
 You write this in `.csproj`:
@@ -233,7 +233,7 @@ You write this in `.csproj`:
 
 And the version is defined centrally in `Directory.Packages.props`:
 ```xml
-<PackageVersion Include="Bit.BlazorUI" Version="11.0.0" />
+<PackageVersion Include="Bit.BlazorUI" Version="11.1.0-pre-01" />
 ```
 
 **Benefits**:
@@ -244,8 +244,8 @@ And the version is defined centrally in `Directory.Packages.props`:
 **Example packages included**:
 
 ```xml
-<PackageVersion Include="Bit.BlazorUI" Version="11.0.0" />
-<PackageVersion Include="Bit.Butil" Version="11.0.0" />
+<PackageVersion Include="Bit.BlazorUI" Version="11.1.0-pre-01" />
+<PackageVersion Include="Bit.Butil" Version="11.1.0-pre-01" />
 <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.0" />
 <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.0" />
 <PackageVersion Include="Hangfire.AspNetCore" Version="1.8.21" />
@@ -329,7 +329,7 @@ bit setup    # restores and builds again
 
 ```bash
 # Run the translator anywhere in the project; dnx fetches the bit CLI, nothing is installed
-dnx Bit.Cli --version 11.0.0 -- translate
+dnx Bit.Cli --version 11.1.0-pre-01 -- translate
 ```
 
 **To add a new language**:
