@@ -4577,7 +4577,7 @@
     <value>Best Practices</value>
   </data>
     <data name="AppHomeBringAnAppYouAlreadyHaveOverFeature" xml:space="preserve">
-    <value>اپی را که از قبل دارید، امکان به امکان بیاورید.</value>
+    <value>اپی را که از قبل دارید، امکان به امکان بیاورید. چند Agent هم‌زمان رویش کار می‌کنند، هر کدام روی بخش خودش، پس کار هم سریع پیش می‌رود و هم تک‌تک امکانات بررسی می‌شوند.</value>
   </data>
     <data name="AppHomeBringTheAIYouAlreadyPayFor" xml:space="preserve">
     <value>همان AIای را بیاورید که برایش پول می‌دهید.</value>

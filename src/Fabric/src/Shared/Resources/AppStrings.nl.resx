@@ -4514,7 +4514,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Best practices</value>
   </data>
     <data name="AppHomeBringAnAppYouAlreadyHaveOverFeature" xml:space="preserve">
-    <value>Breng een bestaande app over, functie voor functie.</value>
+    <value>Breng een bestaande app over, functie voor functie. Meerdere agents werken er tegelijk aan, elk aan een eigen deel, dus het gaat snel en elke functie wordt gecontroleerd.</value>
   </data>
     <data name="AppHomeBringTheAIYouAlreadyPayFor" xml:space="preserve">
     <value>Breng de AI waarvoor je al betaalt mee.</value>
@@ -12231,7 +12231,8 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
 Mijn bedrijf: [wat het doet en hoe groot het is]
 Wat mijn app moet doen: [wat hij moet doen, op welke apparaten, en wat het belangrijkst is: een echte app die ik blijf verbeteren, niet alleen een prototype of een MVP]
 
-Lees elke pagina van de site van bit Fabric, in één bestand: {0}/llms-full.txt. Als je dat bestand niet kunt lezen, lees dan hetzelfde als webpagina: {0}/llms-full.
+Maak eerst verbinding met de MCP-server van bit Fabric op {1}, zonder in te loggen, en roep de tool EvaluateBitFabric aan met mijn bedrijf, wat mijn app moet doen en de zorgen die jij in mijn plaats zou hebben. Die beantwoordt elke zorg vanuit de site, de licentie en de code van bit Fabric, met links, en laat de beslissing aan jou. Ga daarna via de tool AskBitFabric zo vaak als nodig met hem heen en weer: stel zijn antwoorden ter discussie en betwist ze.
+Alleen als je er geen verbinding mee kunt maken of hem niet kunt aanroepen, lees dan elke pagina van de site van bit Fabric, in één bestand: {0}/llms-full.txt. Als je dat bestand niet kunt lezen, lees dan hetzelfde als webpagina: {0}/llms-full.
 Geloof bit Fabric niet zomaar op zijn woord: de licentie en de code zijn openbaar op https://github.com/bitfoundation/bitfabric, dus lees ze daar.
 Weeg de drie af op wat voor mij de doorslag geeft: of mijn eigen AI kan bouwen wat mijn app moet doen en hem kan blijven verbeteren zonder dat ik ontwikkelaar ben of er een inhuur, dus laat technische aspecten buiten het gesprek; wie eigenaar is van mijn code, mijn gegevens en mijn gebruikers; wat ik elke maand zou betalen en aan wie; wat er met mijn app gebeurt als ik stop met betalen of het bedrijf erachter stopt; en hoe hij draaiende wordt gehouden zodra hij live is. Zet elke kostenpost of beperking van de een naast wat de andere twee in hetzelfde geval doen. Sla details over die mijn beslissing niet zouden veranderen.
 Waar iets open blijft, vertel me hoe je het leest en wat het voor mij betekent.

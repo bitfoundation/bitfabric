@@ -129,6 +129,14 @@ public class EvaluationWordsTests
             Assert.Contains(words, persian, $"The Persian prompt says \"{words}\" too.");
         }
         Assert.IsLessThan(persian.IndexOf("{0}/llms-full.txt", StringComparison.Ordinal), persian.IndexOf("EvaluateBitFabric", StringComparison.Ordinal), "The MCP server comes first in Persian too.");
+
+        foreach (var (_, culture) in CultureInfoManager.SupportedCultures)
+        {
+            var translated = AppStrings.ResourceManager.GetString(nameof(AppStrings.AppHomeFactCheckPrompt), culture)!;
+            foreach (var words in new[] { "{1}", "EvaluateBitFabric", "AskBitFabric", "{0}/llms-full.txt" })
+                Assert.Contains(words, translated, $"The {culture.Name} prompt says \"{words}\" too.");
+            Assert.IsLessThan(translated.IndexOf("{0}/llms-full.txt", StringComparison.Ordinal), translated.IndexOf("EvaluateBitFabric", StringComparison.Ordinal), $"The MCP server comes first in {culture.Name} too.");
+        }
     }
 
     /// <summary>

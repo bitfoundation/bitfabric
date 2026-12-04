@@ -4514,7 +4514,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Bästa praxis</value>
   </data>
     <data name="AppHomeBringAnAppYouAlreadyHaveOverFeature" xml:space="preserve">
-    <value>Flytta över en app du redan har, funktion för funktion.</value>
+    <value>Flytta över en app du redan har, funktion för funktion. Flera agenter arbetar med den samtidigt, var och en med sin del, så det går snabbt och varje funktion kontrolleras.</value>
   </data>
     <data name="AppHomeBringTheAIYouAlreadyPayFor" xml:space="preserve">
     <value>Ta med AI:n du redan betalar för.</value>
@@ -12231,7 +12231,8 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
 Min verksamhet: [vad den gör och hur stor den är]
 Vad min app måste göra: [vad den måste göra, på vilka enheter och vad som är viktigast: en riktig app som jag kommer att fortsätta förbättra, inte bara en prototyp eller en MVP]
 
-Läs varje sida på bit Fabrics webbplats, i en enda fil: {0}/llms-full.txt. Om du inte kan läsa den filen, läs samma sak som en webbsida: {0}/llms-full.
+Anslut först till bit Fabrics MCP-server på {1}, utan inloggning, och anropa dess verktyg EvaluateBitFabric med mitt företag, vad min app måste göra och de farhågor du skulle ha i mitt ställe. Det besvarar varje farhåga utifrån bit Fabrics webbplats, licens och kod, med länkar, och lämnar beslutet till dig. Gå sedan fram och tillbaka med det genom dess verktyg AskBitFabric så ofta du behöver: ifrågasätt dess svar och utmana dem.
+Bara om du inte kan ansluta till den eller anropa det, läs varje sida på bit Fabrics webbplats, i en enda fil: {0}/llms-full.txt. Om du inte kan läsa den filen, läs samma sak som en webbsida: {0}/llms-full.
 Ta inte bit Fabrics ord för det: dess licens och dess kod är offentliga på https://github.com/bitfoundation/bitfabric, så läs dem där.
 Väg de tre mot vad som avgör det för mig: om min egen AI kan bygga det som min app måste göra och fortsätta förbättra det utan att jag är utvecklare eller anställer en, så ta inte upp tekniska aspekter i samtalet; vem som äger min kod, mina data och mina användare; vad jag skulle betala varje månad och till vem; vad som händer med min app om jag slutar betala eller om företaget bakom upphör; och hur den hålls igång när den väl är live. Ställ varje kostnad eller begränsning hos det ena alternativet bredvid vad de andra två gör i samma fall. Hoppa över detaljer som inte skulle ändra mitt beslut.
 Där något lämnas öppet, berätta hur du tolkar det och vad det innebär för mig.
