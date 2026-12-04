@@ -26,9 +26,12 @@ public class ReleaseNotesTests
 
         var versions = await releaseNotes.GetVersions(TestContext.CancellationToken);
         Assert.AreSequenceEqual(ReleaseNotesCatalog.All.Select(notes => notes.Version).ToArray(), versions.Select(version => version.Version).ToArray());
-        Assert.AreEqual("11.0.0", versions[0].Version, "A stable version comes after every prerelease of it.");
-        Assert.IsFalse(versions[0].IsPrerelease);
-        Assert.AreEqual(new DateOnly(2026, 12, 2), versions[0].ReleasedOn);
+        var order = versions.Select(version => version.Version).ToList();
+        Assert.IsLessThan(order.IndexOf("11.0.0-pre-26"), order.IndexOf("11.0.0"), "A stable version comes after every prerelease of it.");
+        Assert.IsLessThan(order.IndexOf("11.0.0"), order.IndexOf("11.1.0-pre-01"), "A prerelease of the next version comes after the last stable one.");
+        var stable = versions.Single(version => version.Version is "11.0.0");
+        Assert.IsFalse(stable.IsPrerelease);
+        Assert.AreEqual(new DateOnly(2026, 12, 2), stable.ReleasedOn);
         var prerelease = versions.Single(version => version.Version is "11.0.0-pre-26");
         Assert.IsTrue(prerelease.IsPrerelease);
         Assert.AreEqual(new DateOnly(2026, 11, 30), prerelease.ReleasedOn);
