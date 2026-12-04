@@ -151,7 +151,7 @@ public class EvaluationWordsTests
             foreach (var words in new[]
             {
                 "without them being a developer or hiring one", "Skip what wouldn't change their decision",
-                "The customer needn't be a developer or hire one: their own AI builds the app and maintains it, so don't bring technical aspects into the conversation unless asked",
+                "The customer isn't a developer and won't hire one: their own AI builds the app and maintains it, so don't bring technical aspects into the conversation unless asked",
                 "The customer's AI does the building, often with several agents at once, and the customer only checks the result. Never picture a developer or a team doing the work.",
                 "ChatGPT and its Codex are one: a ChatGPT plan includes Codex",
                 "Point them to bit Fabric's license and code, public at https://github.com/bitfoundation/bitfabric"
@@ -173,7 +173,7 @@ public class EvaluationWordsTests
         {
             Assert.Contains(words, prompt);
         }
-        Assert.Contains("The user needn't be a developer or hire one: their own AI builds the app and maintains it, so don't bring technical aspects into the conversation unless asked.", EvaluationPrompt.AskInstructions);
+        Assert.Contains("The user isn't a developer and won't hire one: their own AI builds the app and maintains it, so don't bring technical aspects into the conversation unless asked.", EvaluationPrompt.AskInstructions);
         Assert.Contains("The user's AI does the building, often with several agents at once, and the user only checks the result. Never picture a developer or a team doing the work.", EvaluationPrompt.AskInstructions);
 
         // The prompt a visitor reads and pastes keeps technical aspects out in general, never by naming one
