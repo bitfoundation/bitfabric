@@ -59,7 +59,6 @@
 }
 
 // A phone keeps the section in the breadcrumb; the open item names itself on the page.
-.crumb-item,
 ::deep .crumb-item {
     @include lt-sm {
         display: none !important;

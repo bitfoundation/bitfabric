@@ -38,11 +38,8 @@
     }
 
     &.components-reconnect-show .lp-reconnect-down,
-    &:not(.components-reconnect-failed) .when-failed,
-    &:not(.components-reconnect-rejected) .when-rejected,
     &:not(.components-reconnect-paused) .when-paused,
     &:not(.components-reconnect-resume-failed) .when-resume-failed,
-    &:not(.components-reconnect-paused):not(.components-reconnect-resume-failed) .when-paused-or-resume-failed,
     &:not(.components-reconnect-failed) ::deep .when-failed,
     &:not(.components-reconnect-rejected) ::deep .when-rejected,
     &:not(.components-reconnect-paused):not(.components-reconnect-resume-failed) ::deep .when-paused-or-resume-failed {
