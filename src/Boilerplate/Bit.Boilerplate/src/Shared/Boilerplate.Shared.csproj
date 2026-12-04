@@ -71,7 +71,7 @@
 
     <ItemGroup>
         <Content Remove="appsettings*.json" />
-        <EmbeddedResource Include="appsettings*.json" />
+        <EmbeddedResource Include="appsettings*.json" Exclude="$(DevelopmentAppSettings)" />
         <Content Include="..\..\Bit.ResxTranslator.json" Link="Resources\Bit.ResxTranslator.json" />
         <EmbeddedResource Update="appsettings.*.json">
             <DependentUpon>appsettings.json</DependentUpon>

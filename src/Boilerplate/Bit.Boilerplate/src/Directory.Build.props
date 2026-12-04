@@ -25,6 +25,10 @@
         <Environment Condition="'$(Environment)' == '' AND '$(Configuration)' == 'Release'">Production</Environment>
         <Environment Condition="'$(Environment)' == '' AND  $(Configuration.Contains('Debug'))">Development</Environment>
 
+        <!-- appsettings.Development.json holds values that only work on a developer's machine, so a build for any other
+             environment leaves it out of the apps it ships. -->
+        <DevelopmentAppSettings Condition="'$(Environment)' != 'Development'">appsettings.Development.json</DevelopmentAppSettings>
+
         <DefineConstants Condition="  $(TargetFramework.Contains('-android')) ">$(DefineConstants);Android</DefineConstants>
         <DefineConstants Condition="  $(TargetFramework.Contains('-ios')) ">$(DefineConstants);iOS</DefineConstants>
         <DefineConstants Condition="  $(TargetFramework.Contains('-windows')) ">$(DefineConstants);Windows</DefineConstants>

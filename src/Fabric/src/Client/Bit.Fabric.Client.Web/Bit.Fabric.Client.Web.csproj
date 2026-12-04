@@ -32,7 +32,7 @@
     <ItemGroup>
         <ProjectReference Include="..\Bit.Fabric.Client.Core\Bit.Fabric.Client.Core.csproj" />
         <Content Remove="appsettings*.json" />
-        <EmbeddedResource Include="appsettings*.json" />
+        <EmbeddedResource Include="appsettings*.json" Exclude="$(DevelopmentAppSettings)" />
         <Using Include="Microsoft.JSInterop" />
         <Using Include="Bit.Fabric.Client.Core.Components" />
         <Using Include="Bit.Fabric.Client.Core.Infrastructure.Services" />

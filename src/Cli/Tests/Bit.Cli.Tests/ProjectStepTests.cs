@@ -39,7 +39,7 @@ public class ProjectStepTests
     {
         using var host = new TestHost();
         var project = Path.Combine(host.WorkingDirectory, "Shop");
-        string[] files = [Path.Combine("src", "Client", "Boilerplate.Client.Web", "appsettings.json"), Path.Combine("src", "Server", "Boilerplate.Server.Api", "appsettings.json"), Path.Combine("src", "Server", "Boilerplate.Server.Web", "appsettings.json")];
+        string[] files = [Path.Combine("src", "Client", "Boilerplate.Client.Web", "appsettings.Development.json"), Path.Combine("src", "Server", "Boilerplate.Server.Api", "appsettings.Development.json"), Path.Combine("src", "Server", "Boilerplate.Server.Web", "appsettings.Development.json")];
 
         foreach (var file in files)
         {

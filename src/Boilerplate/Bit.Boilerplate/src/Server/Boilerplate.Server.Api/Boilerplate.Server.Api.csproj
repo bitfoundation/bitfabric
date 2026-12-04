@@ -145,6 +145,8 @@
             <DependentUpon>AppCertificate.md</DependentUpon>
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </None>
+
+        <Content Update="$(DevelopmentAppSettings)" CopyToPublishDirectory="Never" />
     </ItemGroup>
 
     <!--

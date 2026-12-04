@@ -20,10 +20,28 @@ permissions:
 
 jobs:
 
+  # Development is a developer's machine: appsettings.Development.json stays out of every app built for another
+  # environment, and the server's checks against development values are off in it.
+  check_environment:
+    name: check the environment
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Refuse to deploy as Development
+        env:
+          ENV_NAME: ${{ inputs.ENV_NAME }}
+        run: |
+          if [[ "${ENV_NAME,,}" == development ]]; then
+            echo "::error::An environment to deploy to can't be named Development. Name it Test, Production or another name of its own."
+            exit 1
+          fi
+
   # ci.yml's checks: the build with the code style enforced, the formatting, the api's compatibility and the tests. Nothing
   # is deployed or published until they pass, while the server's images build alongside them.
   ci:
     name: ci
+    needs: check_environment
     permissions:
       contents: read
     uses: ./.github/workflows/ci.yml
@@ -34,6 +52,7 @@ jobs:
   # hands the Compose file to deploy_server, which runs on the environment's own server and builds nothing.
   build_server:
     name: build server
+    needs: check_environment
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     permissions:

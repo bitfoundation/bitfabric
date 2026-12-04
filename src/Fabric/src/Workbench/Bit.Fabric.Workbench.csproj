@@ -14,7 +14,7 @@
 
     <ItemGroup>
         <Content Remove="appsettings*.json" />
-        <EmbeddedResource Include="appsettings*.json" />
+        <EmbeddedResource Include="appsettings*.json" Exclude="$(DevelopmentAppSettings)" />
 
         <PackageReference Include="Bit.BlazorUI.AI" />
         <PackageReference Include="Bit.Bmotion" />

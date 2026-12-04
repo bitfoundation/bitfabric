@@ -40,11 +40,16 @@
         <Compile Remove="Infrastructure\Services\FileWatcherService.cs" />
     </ItemGroup>
 
+    <ItemGroup>
+        <Content Update="$(DevelopmentAppSettings)" CopyToPublishDirectory="Never" />
+    </ItemGroup>
+
     <ItemGroup Condition=" '$(api)' == 'Integrated' OR '$(api)' == ''">
         <None Include="..\Boilerplate.Server.Api\appsettings*.json">
             <Link>%(Filename)%(Extension)</Link>
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </None>
+        <None Update="..\Boilerplate.Server.Api\$(DevelopmentAppSettings)" CopyToPublishDirectory="Never" />
         <None Include="..\Boilerplate.Server.Api\AppCertificate*">
             <Link>%(Filename)%(Extension)</Link>
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

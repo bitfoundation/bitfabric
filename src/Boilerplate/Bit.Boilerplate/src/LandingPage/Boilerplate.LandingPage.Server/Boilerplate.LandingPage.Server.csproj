@@ -42,6 +42,10 @@
         <Using Include="Boilerplate.LandingPage.Server.Infrastructure.Services" />
     </ItemGroup>
 
+    <ItemGroup>
+        <Content Update="$(DevelopmentAppSettings)" CopyToPublishDirectory="Never" />
+    </ItemGroup>
+
     <ItemGroup Condition="'$(Environment)' == 'Development'">
         <Compile Include="..\..\Server\Boilerplate.Server.Web\Infrastructure\Services\FileWatcherService.cs" Link="Infrastructure\Services\FileWatcherService.cs" />
     </ItemGroup>
