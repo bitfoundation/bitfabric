@@ -37,12 +37,10 @@
     }
 }
 
-// The name wins the room: the state's tag goes under it when both don't fit on one line.
 .card-head {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem 0.75rem;
+    gap: 0.75rem;
 }
 
 .monogram {
@@ -56,7 +54,6 @@
 }
 
 .card-title {
-    // As wide as the name and the address on one line each, so the tag wraps before the name has to.
     flex: 1 1 auto;
     min-width: 0;
     display: flex;
@@ -242,7 +239,8 @@
     unicode-bidi: isolate;
 }
 
-// The project's license and its environments, above the link that covers the card, so each one opens its own page
+// The project's state, license and environments, above the link that covers the card, so the license and each environment
+// open their own page, while a click on the state or between the tags still opens the project.
 .project-line {
     position: relative;
     z-index: 1;
@@ -250,6 +248,15 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem;
+    pointer-events: none;
+
+    ::deep > * {
+        pointer-events: auto;
+    }
+
+    ::deep .state {
+        pointer-events: none;
+    }
 }
 
 // Each with its health and its connection (See ProjectEnvironmentLabel)
