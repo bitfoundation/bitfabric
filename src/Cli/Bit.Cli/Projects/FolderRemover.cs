@@ -6,6 +6,9 @@ namespace Bit.Cli.Projects;
 public sealed record FolderDeletion(IReadOnlyList<PathFailure> Failures, bool OnlyEmptyFoldersLeft, bool Unfinished)
 {
     public bool IsGone => Failures.Count == 0 && OnlyEmptyFoldersLeft is false && Unfinished is false;
+
+    /// <summary>The size of the files it deleted.</summary>
+    public long Bytes { get; init; }
 }
 
 public static class FolderRemover
@@ -22,26 +25,27 @@ public static class FolderRemover
         var failures = new List<PathFailure>();
         var root = new DirectoryInfo(folder);
         var unfinished = false;
+        var bytes = 0L;
 
         if (root.Exists && root.Attributes.HasFlag(FileAttributes.ReparsePoint))
         {
-            TryDelete(root, failures);
+            TryDelete(root, failures, ref bytes);
         }
         else
         {
-            DeleteTree(root, failures, deadline, ref unfinished);
+            DeleteTree(root, failures, deadline, ref unfinished, ref bytes);
         }
 
         if (Directory.Exists(folder) is false)
-            return new([], false, false);
+            return new([], false, false) { Bytes = bytes };
 
         if (unfinished)
-            return new(failures, false, true);
+            return new(failures, false, true) { Bytes = bytes };
 
-        return HasFiles(folder) ? new(failures, false, false) : new([], true, false);
+        return HasFiles(folder) ? new(failures, false, false) { Bytes = bytes } : new([], true, false) { Bytes = bytes };
     }
 
-    private static void DeleteTree(DirectoryInfo folder, List<PathFailure> failures, Deadline? deadline, ref bool unfinished)
+    private static void DeleteTree(DirectoryInfo folder, List<PathFailure> failures, Deadline? deadline, ref bool unfinished, ref long bytes)
     {
         var before = failures.Count;
         List<FileSystemInfo> entries;
@@ -67,11 +71,11 @@ public static class FolderRemover
 
             if (entry is DirectoryInfo directory && directory.Attributes.HasFlag(FileAttributes.ReparsePoint) is false)
             {
-                DeleteTree(directory, failures, deadline, ref unfinished);
+                DeleteTree(directory, failures, deadline, ref unfinished, ref bytes);
             }
             else
             {
-                TryDelete(entry, failures);
+                TryDelete(entry, failures, ref bytes);
             }
         }
 
@@ -80,16 +84,18 @@ public static class FolderRemover
 
         if (failures.Count == before)
         {
-            TryDelete(folder, failures);
+            TryDelete(folder, failures, ref bytes);
         }
     }
 
-    private static void TryDelete(FileSystemInfo entry, List<PathFailure> failures)
+    private static void TryDelete(FileSystemInfo entry, List<PathFailure> failures, ref long bytes)
     {
         try
         {
+            var size = entry is FileInfo file && file.Attributes.HasFlag(FileAttributes.ReparsePoint) is false ? file.Length : 0;
             ClearReadOnly(entry);
             Delete(entry);
+            bytes += size;
         }
         catch (Exception exp) when (exp is IOException or UnauthorizedAccessException)
         {

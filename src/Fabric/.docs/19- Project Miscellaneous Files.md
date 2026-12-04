@@ -259,37 +259,27 @@ And the version is defined centrally in `Directory.Packages.props`:
 
 ## 4. Cleanup Scripts
 
-### 4.1 `Clean.bat` (Windows)
+**Location**: [`/Clean.bat`](/Clean.bat) (Windows) and [`/Clean.sh`](/Clean.sh) (macOS/Linux)
 
-**Location**: [`/Clean.bat`](/Clean.bat)
-
-**Purpose**: A PowerShell-based cleanup script for **Windows** that removes build artifacts and temporary files.
+**Purpose**: Both run `bit clean` on the project's folder, which deletes the build outputs, so the next build starts from scratch.
 
 **What it does**:
-1. Deletes untracked CSS, JS, and map files (generated files not in Git)
-2. Runs `dotnet clean` on all `.csproj` files
-3. Removes common build folders: `bin`, `obj`, `node_modules`, `.vs`, etc.
-4. Deletes empty directories
+1. On Windows, stops the apps that run from the project folder, like the app, its Aspire AppHost, or Node.js and Sass
+2. Deletes the build folders: `bin`, `obj`, `node_modules`, `.vs`, `TestResults`, `artifacts` and the like
+3. Deletes the CSS, JavaScript and source map files the build generates
+4. Deletes the folders this leaves empty, and says how much it deleted
 
-**When to use**: 
+It deletes only what git ignores: a file git tracks, like `service-worker.js`, or a new one you haven't added yet, stays, and so does `.env`. When an app such as an IDE still holds a file, it names the app; close it and run `bit clean` again.
+
+**When to use**:
 - When your project won't build due to corrupted cache
 - Before switching branches with major structural changes
 - When you want to ensure a completely clean build
 
-**⚠️ Important**: Close all IDEs (Visual Studio, VS Code) before running this script to prevent file locks.
-
----
-
-### 4.2 `Clean.sh` (macOS/Linux)
-
-**Location**: [`/Clean.sh`](/Clean.sh)
-
-**Purpose**: The **macOS/Linux equivalent** of `Clean.bat`.
-
 **Usage**:
 ```bash
-chmod +x Clean.sh  # Make it executable (first time only)
-./Clean.sh         # Run the script
+bit clean    # in the project's folder; Clean.bat and ./Clean.sh do the same
+bit setup    # restores and builds again
 ```
 
 ---

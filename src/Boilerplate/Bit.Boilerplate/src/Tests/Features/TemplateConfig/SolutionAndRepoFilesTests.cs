@@ -163,42 +163,6 @@ public class SolutionAndRepoFilesTests
     }
 
     /// <summary>
-    /// Both clean scripts delete every <c>*.css</c>/<c>*.js</c>/<c>*.map</c> in the tree, and the repository has
-    /// exactly two git-tracked files matching those patterns: <c>service-worker.js</c> and
-    /// <c>service-worker.published.js</c> - hand-written PWA/push source that nothing regenerates. The scripts'
-    /// behavior is shell-runtime and cannot run inside this suite, so what is pinned here is the presence of the
-    /// three guards that keep them from destroying source: the tracked-file check, that the check is by exact path
-    /// rather than by regex (a name is a pattern to <c>-Match</c>, so <c>chunk[1].js</c> fails to match itself), and
-    /// the refusal to run the deletion pass at all outside a git repository (where "tracked" cannot be answered and
-    /// <c>Clean.bat</c>'s original guard silently matched nothing - precisely the state, fresh from
-    /// <c>dotnet new</c>, with no history to restore from).
-    /// </summary>
-    [TestMethod]
-    public void CleanScripts_Should_GuardGitTrackedFilesFromDeletion()
-    {
-        var templateRoot = FindTemplateRoot();
-
-        var cleanSh = File.ReadAllText(Path.Combine(templateRoot, "Clean.sh"));
-        var cleanBat = File.ReadAllText(Path.Combine(templateRoot, "Clean.bat"));
-
-        Assert.IsTrue(cleanSh.Contains("git ls-files --error-unmatch", StringComparison.Ordinal),
-            "Clean.sh no longer skips git-tracked files before deleting css/js/map files, so it deletes the hand-written service worker sources.");
-        Assert.IsTrue(cleanSh.Contains("git rev-parse --is-inside-work-tree", StringComparison.Ordinal),
-            "Clean.sh no longer refuses the css/js/map deletion pass outside a git repository, where it cannot tell source files from build output.");
-
-        Assert.IsTrue(cleanBat.Contains("git ls-files", StringComparison.Ordinal),
-            "Clean.bat no longer consults git for tracked files before deleting css/js/map files.");
-        Assert.IsTrue(cleanBat.Contains("$trackedFiles.Count -eq 0", StringComparison.Ordinal),
-            "Clean.bat no longer detects the git-ls-files-failed case (not a git repository), where its tracked-file guard matches nothing and everything gets deleted.");
-        Assert.IsTrue(cleanBat.Contains("$tracked.Contains($_.FullName)", StringComparison.Ordinal),
-            "Clean.bat no longer decides by exact full path whether a candidate is tracked.");
-        Assert.IsFalse(cleanBat.Contains("-NotMatch", StringComparison.Ordinal),
-            "Clean.bat is answering \"is this tracked?\" with a regex again. The file NAME becomes the pattern, so a "
-            + "tracked assets/chunk[1].js never matches itself - [1] is a character class - and the guard deletes the "
-            + "very file it exists to protect.");
-    }
-
-    /// <summary>
     /// <c>src/Shared/appsettings*.json</c> is embedded into <c>Boilerplate.Shared.dll</c>
     /// (<c>Boilerplate.Shared.csproj</c>'s <c>EmbeddedResource</c> rule), and browsers download that assembly as part
     /// of the Client.Web WebAssembly payload - so anything in these files is world-readable. The
