@@ -371,7 +371,7 @@ public partial class MainLayout : IAsyncDisposable
     }
 
     /// <summary>
-    /// BevTools' own Ctrl+Shift+D, for the time before it is attached: a browser outside Development loads it on its first
+    /// BevTools' own Ctrl+Shift+D, for the time before it is attached: a browser outside Development and Test loads it on its first
     /// open, and until then nothing of it listens. Once it runs, it answers the shortcut itself, toggling the panel.
     /// </summary>
     private void OpenDevTools()
