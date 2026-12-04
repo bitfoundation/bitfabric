@@ -267,11 +267,14 @@ Marks the git repository around the current folder as trusted for VS Code, Claud
 bit clean
 ```
 
-Deletes the project's build outputs and downloaded packages, so the next build starts from scratch:
+Deletes the project's build outputs, so the next build starts from scratch. The project's `Clean.bat` and `Clean.sh` run it.
 
 - On Windows it first stops every app that runs from the project folder, like the app itself, its Aspire AppHost, or Node.js and Sass from `node_modules`. macOS and Linux don't lock open files, so there nothing is stopped.
-- Runs the project's own `Clean.bat` on Windows or `Clean.sh` on macOS and Linux, which deletes `bin`, `obj`, `node_modules` and the generated CSS and JS.
-- When a `bin`, `obj` or `.vs` folder is still there on Windows, it asks Windows which processes hold its files. A build process among them (`dotnet`, `MSBuild`, `VBCSCompiler`, WinUI's `XamlCompiler`, or a tool one of them started) is stopped, that one process and no other build server, and the script runs once more. Any other app that holds them, such as an IDE, keeps running and is named.
+- Deletes the folders builds, test runs and tools write: `bin`, `obj`, `node_modules`, `.vs`, `TestResults`, `AppPackages`, `artifacts`, `aspire-output`, `.meteor` and `.playwright-mcp`. Then the files builds write next to the project's own: the CSS that Sass compiles, the JavaScript that TypeScript compiles or a build copies, their `.map` files, `*.csproj.user` and `*.proj.Backup.tmp`.
+- Deletes only what git ignores, so a file git tracks, like `service-worker.js`, stays, and so does a new one you haven't added yet. Git-ignored files that aren't build outputs, like `.env`, stay too. Where git can't tell, as outside a git repository, it deletes only the folders and says so. A repository or worktree inside the project, like one an AI agent made in `.claude/worktrees`, is left alone.
+- Then deletes the folders this leaves empty, and says how much it deleted.
+- When a file is still in use on Windows, it asks Windows which processes hold it. A build process among them (`dotnet`, `MSBuild`, `VBCSCompiler`, WinUI's `XamlCompiler`, or a tool one of them started) is stopped, that one process and no other build server, and the rest is deleted once more. Any other app that holds them, such as an IDE, keeps running and is named.
+- It doesn't run `dotnet clean`: deleting `bin` and `obj` removes what it would, without needing each project's workloads.
 
 Run `bit setup` afterwards to restore and build again.
 

@@ -9,54 +9,104 @@ namespace Bit.Cli.Tests;
 public class CleanTests
 {
     [TestMethod]
-    public async Task Clean_Should_RunTheProjectsScriptAndLeaveTheBuildServersAlone()
+    public async Task Clean_Should_DeleteOnlyTheBuildOutputsGitIgnores()
     {
-        using var windows = new TestHost(HostOs.Windows);
-        var windowsProject = CreateProject(windows, "Clean.bat");
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
 
-        Assert.AreEqual(0, await windows.RunAsync("clean", windowsProject), windows.Output);
-        AssertRanOnlyTheScript(windows, windowsProject, "cmd.exe", "/c Clean.bat");
+        using var host = new TestHost(variables: GitIdentity.RealPath(), realProcesses: true);
+        using var identity = new GitIdentity(host.Root);
+        var folder = CreateProject(host);
+        var app = Path.Combine(folder, "src", "Contoso.Client");
 
-        using var linux = new TestHost(HostOs.Linux);
-        var linuxProject = CreateProject(linux, "Clean.sh");
+        Write(folder, ".gitignore", "[Bb]in/\n[Oo]bj/\nnode_modules/\nartifacts/\n*.user\n*.map\n/**/*.css\n/src/Contoso.Client/wwwroot/scripts/app*.js\n.env\n");
+        Write(app, "wwwroot/service-worker.js", "self.addEventListener('fetch', () => {});");
+        Write(app, "wwwroot/styles/brand.css", ":root { --brand: teal; }");
+        Write(app, "Components/HomePage.razor.scss", ".home { color: teal; }");
+        await GitAsync(folder, "init", "-b", "main");
+        await GitAsync(folder, "add", ".");
+        await GitAsync(folder, "add", "-f", "src/Contoso.Client/wwwroot/styles/brand.css");
+        await GitAsync(folder, "commit", "-m", "First");
 
-        Assert.AreEqual(0, await linux.RunAsync("clean", linuxProject), linux.Output);
-        AssertRanOnlyTheScript(linux, linuxProject, "bash", "Clean.sh");
+        Write(app, "bin/Debug/Contoso.Client.dll", new string('x', 2048));
+        Write(app, "obj/project.assets.json", "{}");
+        Write(app, "node_modules/sass/sass.js", "");
+        Write(folder, "artifacts/workbench/Contoso.Workbench.dll", "");
+        Write(app, "Contoso.Client.csproj.user", "<Project />");
+        Write(app, "Components/HomePage.razor.css", ".home { color: teal; }");
+        Write(app, "Components/HomePage.razor.css.map", "{}");
+        Write(app, "wwwroot/scripts/app.js", "");
+        Write(app, "wwwroot/scripts/app.js.map", "{}");
+        Write(app, "Scripts/push.js", "export {};");
+        Write(folder, ".env", "OpenAI__ApiKey=local");
+        Directory.CreateDirectory(Path.Combine(folder, "src", "Contoso.Client", "Features"));
+        Write(folder, ".claude/worktrees/cart/.git", "gitdir: ../../../.git/worktrees/cart");
+        Write(folder, ".claude/worktrees/cart/src/Contoso.Client/bin/Contoso.Client.dll", "");
+        Write(folder, ".claude/worktrees/cart/src/Contoso.Client/wwwroot/service-worker.js", "");
+
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("clean", folder), host.Output);
+
+        foreach (var gone in new[] { "bin", "obj", "node_modules", "Contoso.Client.csproj.user", "Components/HomePage.razor.css", "Components/HomePage.razor.css.map", "wwwroot/scripts" })
+        {
+            Assert.IsFalse(Path.Exists(Path.Combine(app, gone)), $"{gone} is still there.");
+        }
+
+        Assert.IsFalse(Directory.Exists(Path.Combine(folder, "artifacts")));
+
+        foreach (var kept in new[] { "src/Contoso.Client/wwwroot/service-worker.js", "src/Contoso.Client/wwwroot/styles/brand.css", "src/Contoso.Client/Components/HomePage.razor.scss", "src/Contoso.Client/Scripts/push.js", ".env", "src/Contoso.Client/Features", ".git", ".claude/worktrees/cart/src/Contoso.Client/bin", ".claude/worktrees/cart/src/Contoso.Client/wwwroot/service-worker.js" })
+        {
+            Assert.IsTrue(Path.Exists(Path.Combine(folder, kept)), $"{kept} was deleted.");
+        }
+
+        StringAssert.Contains(host.FlatOutput, "Deleted the build outputs 4 folders and 5 files, 2 KB");
     }
 
     [TestMethod]
-    public async Task Clean_Should_FailWhenTheScriptFails()
+    public async Task Clean_Should_DeleteOnlyTheBuildFoldersWhereGitCantTellTheFilesApart()
     {
         using var host = new TestHost(HostOs.Linux);
-        var folder = CreateProject(host, "Clean.sh");
-        host.Runner.On("bash", "Clean.sh", 1, "rm: cannot remove 'bin': Device or resource busy");
+        var folder = CreateProject(host);
+        Write(folder, "src/Contoso.Client/obj/project.assets.json", "{}");
+        Write(folder, "src/Contoso.Client/wwwroot/service-worker.js", "");
+        host.Runner.On("git", "check-ignore", 128, "fatal: not a git repository (or any of the parent directories): .git");
 
-        Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("clean", folder));
-        StringAssert.Contains(host.FlatOutput, "Clean.sh failed");
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("clean", folder), host.Output);
+
+        Assert.IsFalse(Directory.Exists(Path.Combine(folder, "src", "Contoso.Client", "obj")));
+        Assert.IsTrue(File.Exists(Path.Combine(folder, "src", "Contoso.Client", "wwwroot", "service-worker.js")));
+        StringAssert.Contains(host.FlatOutput, "Left the generated CSS and JavaScript files git can't tell them from the project's own here");
+        StringAssert.Contains(host.FlatOutput, "not a git repository (or any of the parent directories): .git");
+        Assert.IsTrue(host.Runner.Calls.All(call => call.FileName == "git"), "bit clean runs nothing but git: no dotnet clean, and no build server is stopped.");
     }
 
     [TestMethod]
-    public async Task Clean_Should_SayWhichBuildFoldersTheScriptLeft()
+    public async Task Clean_Should_NameWhatItCouldNotDelete()
     {
+        if (OperatingSystem.IsWindows() is false)
+            return;
+
         using var host = new TestHost(HostOs.Linux);
-        var folder = CreateProject(host, "Clean.sh");
-        var obj = Directory.CreateDirectory(Path.Combine(folder, "src", "Contoso.Server.Api.With.A.Name.Long.Enough.To.Pass.The.Width.Of.A.Terminal", "obj")).FullName;
+        var folder = CreateProject(host);
+        var obj = Path.Combine(folder, "src", "Contoso.Server.Api.With.A.Name.Long.Enough.To.Pass.The.Width.Of.A.Terminal", "obj");
+        Write(obj, "project.assets.json", "{}");
+        Write(folder, "src/Contoso.Client/bin/Contoso.Client.dll", "");
+        host.Runner.On("git", "check-ignore", spec => new ProcessResult { ExitCode = 0, Output = spec.StandardInput ?? "" });
 
-        await host.RunAsync("clean", folder);
+        using (File.Open(Path.Combine(obj, "project.assets.json"), FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("clean", folder));
+        }
 
-        StringAssert.Contains(host.FlatOutput, "Some build folders are still there");
+        Assert.IsFalse(Directory.Exists(Path.Combine(folder, "src", "Contoso.Client", "bin")));
+        StringAssert.Contains(host.FlatOutput, "Couldn't delete some build outputs deleted 1 folder");
         StringAssert.Contains(host.FlatOutput, obj);
+        StringAssert.Contains(host.FlatOutput, "Close the IDEs and apps that use the project, then run bit clean again.");
     }
 
     [TestMethod]
-    public async Task Clean_Should_NeedTheProjectsScript()
+    public async Task Clean_Should_NeedAProjectFolder()
     {
         using var host = new TestHost(HostOs.Linux);
-        var folder = CreateProject(host, "Clean.bat");
-
-        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("clean", folder));
-        StringAssert.Contains(host.Output, "has no Clean.sh");
-        Assert.IsEmpty(host.Runner.Calls);
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("clean", host.WorkingDirectory));
         StringAssert.Contains(host.Output, "isn't a bit Boilerplate project folder");
@@ -70,7 +120,7 @@ public class CleanTests
             return;
 
         using var host = new TestHost(HostOs.Windows);
-        var folder = CreateProject(host, "Clean.bat");
+        var folder = CreateProject(host);
         var app = Path.Combine(Directory.CreateDirectory(Path.Combine(folder, "src", "Server", "Contoso.Server.Api", "bin", "Debug")).FullName, "Contoso.Server.Api.exe");
         File.Copy(Path.Combine(Environment.SystemDirectory, "cmd.exe"), app);
 
@@ -135,20 +185,24 @@ public class CleanTests
         Assert.IsFalse(ProjectProcesses.Mentions("aspire ps --follow --format json", shop, projects));
     }
 
-    private static void AssertRanOnlyTheScript(TestHost host, string folder, string fileName, string arguments)
-    {
-        var call = host.Runner.Calls.Single();
-
-        Assert.AreEqual(fileName, call.FileName, host.Output);
-        Assert.AreEqual(arguments, string.Join(' ', call.Arguments));
-        Assert.AreEqual(folder, call.WorkingDirectory);
-    }
-
-    private static string CreateProject(TestHost host, string script)
+    private static string CreateProject(TestHost host)
     {
         var folder = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "Contoso")).FullName;
         File.WriteAllText(Path.Combine(folder, "Contoso.slnx"), "<Solution />");
-        File.WriteAllText(Path.Combine(folder, script), "");
         return folder;
+    }
+
+    private static void Write(string folder, string relative, string text)
+    {
+        var path = Path.Combine(folder, relative);
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        File.WriteAllText(path, text);
+    }
+
+    private static async Task GitAsync(string folder, params string[] arguments)
+    {
+        using var host = new TestHost(variables: GitIdentity.RealPath());
+        var result = await new ProcessRunner(host.Environment, CliLog.None).RunAsync(new ProcessSpec { FileName = "git", Arguments = arguments, WorkingDirectory = folder });
+        Assert.IsTrue(result.Succeeded, $"git {string.Join(' ', arguments)}: {result.Output}");
     }
 }
