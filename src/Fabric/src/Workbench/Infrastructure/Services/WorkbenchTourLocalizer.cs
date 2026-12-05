@@ -23,5 +23,5 @@ public sealed class WorkbenchTourLocalizer(IStringLocalizer<WorkbenchStrings> lo
         HintDone = localizer[nameof(WorkbenchStrings.GotIt)]
     };
 
-    public string? Localize(string? text) => text is null ? null : localizer[text];
+    public string? Localize(string? text) => text is null ? null : localizer[text].Value;
 }

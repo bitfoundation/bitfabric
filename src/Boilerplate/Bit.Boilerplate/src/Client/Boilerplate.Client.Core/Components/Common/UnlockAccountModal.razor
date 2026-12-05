@@ -38,7 +38,7 @@
                           AutoFocus
                           Invalid="attemptsLeft is not null"
                           IsLoading="isUnlocking"
-                          Description="@(attemptsLeft is null ? null : Localizer[nameof(AppStrings.WrongPinAttemptsLeft), attemptsLeft])"
+                          Description="@(attemptsLeft is null ? null : Localizer[nameof(AppStrings.WrongPinAttemptsLeft), attemptsLeft].Value)"
                           OnFill="WrapHandled(async (string? _) => await Unlock())" />
             }
 

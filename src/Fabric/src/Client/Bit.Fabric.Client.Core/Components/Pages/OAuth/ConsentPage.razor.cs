@@ -280,7 +280,7 @@ public partial class ConsentPage
     private string? ScopeTitle(string scope) => scope switch
     {
         OAuthScopes.BitFabric => Localizer[nameof(AppStrings.OAuthScopeBitFabricTitle)],
-        _ => null
+        _ => (string?)null
     };
 
     private string ScopeDescription(string scope) => scope switch

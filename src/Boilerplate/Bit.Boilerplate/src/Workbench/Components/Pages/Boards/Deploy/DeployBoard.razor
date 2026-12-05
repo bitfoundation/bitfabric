@@ -161,22 +161,25 @@
         </BoardBlock>
 
         @* The settings' names are for whoever sets them up, so they wait folded, out of the story. *@
-        <BitAccordion Title="@Localizer[nameof(WorkbenchStrings.DeploySettingsTitle), DeployFacts.Settings.Length]"
-                      Description="@Localizer[nameof(WorkbenchStrings.DeploySettingsKicker)]"
-                      IconName="@BitIconName.Settings" NoBorder Class="settings-fold">
-            <ul class="settings" dir="ltr">
-                @foreach (var setting in DeployFacts.Settings)
-                {
-                    <li class="setting @(setting.IsSecret ? "secret" : "variable")">
-                        <BitIcon IconName="@(setting.IsSecret ? BitIconName.Lock : BitIconName.Tag)" />
-                        <code>@setting.Name</code>
-                    </li>
-                }
-            </ul>
-            <div class="legend">
-                <span><BitIcon IconName="@BitIconName.Lock" />@Localizer[nameof(WorkbenchStrings.DeploySecret)]</span>
-                <span><BitIcon IconName="@BitIconName.Tag" />@Localizer[nameof(WorkbenchStrings.DeploySetting)]</span>
-            </div>
-        </BitAccordion>
+        @* An element of this page around the fold, which ::deep .settings-fold starts from. *@
+        <div class="settings-fold-host">
+            <BitAccordion Title="@Localizer[nameof(WorkbenchStrings.DeploySettingsTitle), DeployFacts.Settings.Length]"
+                          Description="@Localizer[nameof(WorkbenchStrings.DeploySettingsKicker)]"
+                          IconName="@BitIconName.Settings" NoBorder Class="settings-fold">
+                <ul class="settings" dir="ltr">
+                    @foreach (var setting in DeployFacts.Settings)
+                    {
+                        <li class="setting @(setting.IsSecret ? "secret" : "variable")">
+                            <BitIcon IconName="@(setting.IsSecret ? BitIconName.Lock : BitIconName.Tag)" />
+                            <code>@setting.Name</code>
+                        </li>
+                    }
+                </ul>
+                <div class="legend">
+                    <span><BitIcon IconName="@BitIconName.Lock" />@Localizer[nameof(WorkbenchStrings.DeploySecret)]</span>
+                    <span><BitIcon IconName="@BitIconName.Tag" />@Localizer[nameof(WorkbenchStrings.DeploySetting)]</span>
+                </div>
+            </BitAccordion>
+        </div>
     </ChildContent>
 </BoardFrame>

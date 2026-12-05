@@ -78,8 +78,9 @@ public partial class BuildingsPage
             provider.Zoom = zoom;
         }
 
-        // The editor reopens the draft the store holds, so it renders only once the store is restored.
+        // The editor reopens the draft the store holds, so it renders only once the store is restored, and without waiting for the buildings.
         isRestored = true;
+        StateHasChanged();
 
         await Reload();
     }
@@ -93,7 +94,6 @@ public partial class BuildingsPage
     private async Task Reload()
     {
         status = PosWidgetStatus.Loading;
-        StateHasChanged();
 
         try
         {

@@ -270,7 +270,7 @@ public partial class ProjectAlerter
     /// 'AdaptiveCard'", once Teams has already answered 202. So the alert is a card, in a message's attachments, the shape
     /// of Microsoft's own sample.
     /// </summary>
-    private static JsonObject TeamsCard(Message message, string projectName, string link) => new()
+    private static JsonObject TeamsCard(Message message, string? projectName, string link) => new()
     {
         ["type"] = "message",
         ["attachments"] = new JsonArray(new JsonObject

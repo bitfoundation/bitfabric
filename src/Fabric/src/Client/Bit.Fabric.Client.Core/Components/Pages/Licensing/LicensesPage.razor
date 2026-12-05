@@ -20,7 +20,7 @@
         <div class="list" aria-busy="true">
             @for (var i = 0; i < 3; i++)
             {
-                <BitShimmer Height="6rem" Radius="0.75rem" Label="@(i is 0 ? Localizer[nameof(AppStrings.LicensesLoading)] : null)" />
+                <BitShimmer Height="6rem" Radius="0.75rem" Label="@(i is 0 ? Localizer[nameof(AppStrings.LicensesLoading)].Value : null)" />
             }
         </div>
     }

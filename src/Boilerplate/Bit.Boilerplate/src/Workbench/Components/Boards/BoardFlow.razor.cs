@@ -238,7 +238,6 @@ public partial class BoardFlow
     private void OnNarrowChanged(bool narrow)
     {
         isNarrow = narrow;
-        StateHasChanged();
     }
 
     public override async ValueTask DisposeAsync()

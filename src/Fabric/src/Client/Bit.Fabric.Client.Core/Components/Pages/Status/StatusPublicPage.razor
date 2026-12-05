@@ -6,7 +6,7 @@
 
 <AppPageData Title="@(status is null ? Localizer[nameof(AppStrings.AppHomeStatus)] : Localizer[nameof(AppStrings.MonitoringAppStatus), status.Name ?? ""])"
              PageTitle="@(status is null ? Localizer[nameof(AppStrings.AppHomeStatus)] : Localizer[nameof(AppStrings.MonitoringAppStatus), status.Name ?? ""])"
-             Description="@(status is null ? null : Localizer[nameof(AppStrings.MonitoringStatusPageDescription), status.Name ?? ""])" />
+             Description="@(status is null ? null : Localizer[nameof(AppStrings.MonitoringStatusPageDescription), status.Name ?? ""].Value)" />
 
 <div class="status-site">
     @if (notFound || status is null)

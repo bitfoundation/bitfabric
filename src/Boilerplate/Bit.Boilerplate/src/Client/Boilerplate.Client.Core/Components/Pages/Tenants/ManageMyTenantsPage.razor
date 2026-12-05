@@ -72,7 +72,7 @@
                                             IsDisabled="currentTenant is null"
                                             Title="@(currentTenant is null
                                                        ? Localizer[nameof(AppStrings.Invite)]
-                                                       : Localizer[nameof(AppStrings.InviteUserToTenant), string.IsNullOrWhiteSpace(currentTenant.Title) ? currentTenant.Name : currentTenant.Title!])">
+                                                       : Localizer[nameof(AppStrings.InviteUserToTenant), string.IsNullOrWhiteSpace(currentTenant.Title) ? currentTenant.Name! : currentTenant.Title!])">
                         <EditForm Model="inviteRequest" OnValidSubmit="WrapHandled(InviteUser)" Context="inviteFormContext" novalidate>
                             <AppDataAnnotationsValidator @ref="inviteValidatorRef" />
                             <BitStack Gap="0.5rem">

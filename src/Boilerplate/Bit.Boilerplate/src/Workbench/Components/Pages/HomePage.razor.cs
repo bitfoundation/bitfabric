@@ -144,6 +144,5 @@ public partial class HomePage
         await Task.Delay(1500);
 
         isPromptCopied = false;
-        StateHasChanged();
     }
 }

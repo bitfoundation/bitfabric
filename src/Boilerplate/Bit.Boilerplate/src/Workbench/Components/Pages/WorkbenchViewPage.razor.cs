@@ -778,7 +778,6 @@ public partial class WorkbenchViewPage
         await Task.Delay(1500);
 
         isLinkCopied = false;
-        StateHasChanged();
     }
 
     private async Task ToggleShellTheme()

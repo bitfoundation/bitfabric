@@ -74,7 +74,6 @@ public partial class SectionSidebar
 
         var search = contentSearch = new CancellationTokenSource();
         isSearchingContent = true;
-        StateHasChanged();
 
         try
         {

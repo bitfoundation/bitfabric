@@ -137,11 +137,12 @@ public class PushNotificationSubscriptionTests
             // By the row's own id: the job's arguments carry the subscription ids it was given, so this both waits for
             // the right job and proves the filter picked this device and not the hundred others on the deployment.
             var marker = stored.Id.ToString();
-            var before = await globalApiClient.McpClient!.HangfireJobIds(marker, cancellationToken);
+            var mcp = globalApiClient.McpClient!;
+            var before = await mcp.HangfireJobIds(marker, cancellationToken);
 
             await pushNotificationController.TestPushNotificationSetup(subscription, cancellationToken);
 
-            var job = await globalApiClient.McpClient.WaitForHangfireJob(marker, before, cancellationToken);
+            var job = await mcp.WaitForHangfireJob(marker, before, cancellationToken);
 
             Assert.Contains(nameof(Server.Api.Features.PushNotification.PushNotificationJobRunner), job.ToJsonString(), StringComparison.OrdinalIgnoreCase,
                 $"The job enqueued for this subscription is not the push runner: {job}");

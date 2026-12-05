@@ -92,6 +92,7 @@ public partial class TenantInvitationEmailCultureTests
         var subject = (string?)enqueuedJob.Args[2];
         // Decoded because HtmlRenderer emits non-ASCII (Persian) text as HTML entities.
         var body = System.Net.WebUtility.HtmlDecode((string?)enqueuedJob.Args[3]);
+        Assert.IsNotNull(body, "The e-mail delivery job carries no body.");
 
         var faCulture = CultureInfoManager.GetCultureInfo("fa-IR")!;
         var expectedSubject = string.Format(EmailStrings.ResourceManager.GetString(nameof(EmailStrings.TenantInvitationEmailSubject), faCulture)!, "Contoso");

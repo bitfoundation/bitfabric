@@ -91,7 +91,7 @@ public partial class ShiftsPage
         OwnsSubscription(store.Subscribe(() => store.Shifts, stored => OnStoredShiftsChanged(stored)));
         OwnsSubscription(store.Subscribe(() => (store.StaffFilter, store.RoleFilter), _ => OnFiltersChanged()));
 
-        await Reload();
+        await ReloadAndRender();
     }
 
     /// <summary>Loads the shifts and builds the calendar's events; a simulated failure shows the retry message.</summary>
@@ -99,7 +99,6 @@ public partial class ShiftsPage
     {
         isLoading = true;
         isFailed = false;
-        StateHasChanged();
 
         try
         {
@@ -151,7 +150,19 @@ public partial class ShiftsPage
 
         appliedShifts = stored;
 
-        _ = InvokeAsync(Reload);
+        _ = InvokeAsync(ReloadAndRender);
+    }
+
+    /// <summary>
+    /// Reloads where no event callback renders the page, as the retry button's does: the loading state as it starts, then
+    /// what came back.
+    /// </summary>
+    private async Task ReloadAndRender()
+    {
+        var reload = Reload();
+        StateHasChanged();
+        await reload;
+        StateHasChanged();
     }
 
     /// <summary>Rebuilds the rows and events for the filters the store holds.</summary>

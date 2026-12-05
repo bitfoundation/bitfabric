@@ -183,7 +183,7 @@ public partial class ProductController : AppControllerBase, IProductController
         {
             var filePath = attachment.Path;
 
-            if (await blobStorage.ObjectExists(filePath, cancellationToken))
+            if (filePath is not null && await blobStorage.ObjectExists(filePath, cancellationToken))
             {
                 await blobStorage.DeleteSingleObject(filePath, cancellationToken);
             }
