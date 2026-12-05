@@ -34,7 +34,7 @@
             case GuideTable table:
                 <div class="prose-table-wrap">
                     <table class="prose-table">
-                        <thead><tr>@foreach (var head in table.Head) { <th>@head</th> }</tr></thead>
+                        <thead><tr>@foreach (var head in table.Head) { <th>@Inline(head)</th> }</tr></thead>
                         <tbody>
                             @foreach (var row in table.Rows)
                             {
