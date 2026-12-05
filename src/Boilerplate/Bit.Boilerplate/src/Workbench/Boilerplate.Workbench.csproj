@@ -67,6 +67,7 @@
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Mapperly" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Payments" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.ServiceRegistration" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.TypeScript" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Showcases.Assistant" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Showcases.Assistant.Data" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Showcases.Buildings" />

@@ -149,6 +149,10 @@ public static class WorkbenchBoardCatalog
         new("identity", "ASP.NET Core Identity", "How users sign in and what they may do: the two ways in, JWTs and sessions, roles, features and policies, one-time codes, external providers, Keycloak and OAuth, stop by stop.", BitIconName.Permissions, typeof(IdentityBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
             Versions = [new(1, "2026-12-05T19:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("typescript-interop", "TypeScript, the build and JavaScript interop", "How TypeScript and SCSS become app.js and app.css on every build with tsc, esbuild and sass, and how C# and JavaScript call each other, stop by stop.", BitIconName.TypeScriptLanguage, typeof(TypeScriptBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T20:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
         }
     ];
 }

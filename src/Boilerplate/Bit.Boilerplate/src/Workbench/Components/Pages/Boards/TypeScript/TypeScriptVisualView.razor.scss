@@ -1,0 +1,345 @@
+@import '../../../../../Client/Boilerplate.Client.Core/Styles/abstracts/_media-queries.scss';
+@import '../../../../../Client/Boilerplate.Client.Core/Styles/abstracts/_bit-css-variables.scss';
+
+// Calm: the theme's neutrals on a dotted canvas, the board's tone for what a step writes and where a call goes.
+.visual {
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    border: 1px solid $bit-color-border-tertiary;
+    background: radial-gradient(color-mix(in srgb, #{$bit-color-foreground-primary} 7%, transparent) 1px, transparent 1.5px) 0 0 / 1.375rem 1.375rem,
+                $bit-color-background-secondary;
+
+    @include lt-md {
+        padding: 1rem;
+    }
+}
+
+code {
+    font-size: 0.875em;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.chip {
+    display: inline-flex;
+    min-width: 0;
+    padding: 0.375rem 0.625rem;
+    align-items: center;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    border-radius: 0.75rem;
+    border: 1px solid $bit-color-border-tertiary;
+    background-color: $bit-color-background-primary;
+
+    &.on {
+        border-color: color-mix(in srgb, var(--tone) 55%, transparent);
+    }
+
+    &.none {
+        font-style: italic;
+        border-style: dashed;
+        background-color: transparent;
+        color: $bit-color-foreground-tertiary;
+    }
+}
+
+// ---- Pipeline: a numbered rail of steps, each its inputs, its tool and its outputs.
+.steps {
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    list-style: none;
+    flex-direction: column;
+}
+
+.step {
+    gap: 0.875rem;
+    display: flex;
+    position: relative;
+    align-items: flex-start;
+
+    // The rail between two dots.
+    &:not(:last-child)::before {
+        content: "";
+        top: 2rem;
+        bottom: -1rem;
+        width: 2px;
+        position: absolute;
+        inset-inline-start: calc(1rem - 1px);
+        background-color: color-mix(in srgb, var(--tone) 30%, transparent);
+    }
+}
+
+.step-dot {
+    --bit-Icon-size: 0.875rem;
+    --bit-Icon-color: var(--tone);
+    z-index: 1;
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+    display: flex;
+    font-weight: 700;
+    font-size: 0.875rem;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    color: var(--tone);
+    border: 2px solid color-mix(in srgb, var(--tone) 55%, transparent);
+    background-color: $bit-color-background-primary;
+}
+
+.step-in {
+    gap: 0.5rem;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding-top: 0.25rem;
+}
+
+.step-target {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    overflow-wrap: anywhere;
+    color: $bit-color-foreground-secondary;
+}
+
+.step-flow {
+    gap: 0.5rem;
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) 1.25rem auto 1.25rem minmax(0, 1fr);
+
+    @include lt-md {
+        display: flex;
+        align-items: stretch;
+        flex-direction: column;
+    }
+}
+
+.chips {
+    gap: 0.375rem;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.tool {
+    padding: 0.375rem 0.875rem;
+    font-weight: 700;
+    font-size: 0.875rem;
+    text-align: center;
+    border-radius: 999px;
+    color: var(--tone);
+    background-color: color-mix(in srgb, var(--tone) 12%, transparent);
+
+    @include lt-md {
+        align-self: flex-start;
+    }
+}
+
+.arrow {
+    height: 2px;
+    position: relative;
+    background-color: color-mix(in srgb, var(--tone) 45%, transparent);
+
+    &::after {
+        content: "";
+        top: -4px;
+        inset-inline-end: -1px;
+        position: absolute;
+        border: 5px solid transparent;
+        border-inline-start-color: color-mix(in srgb, var(--tone) 70%, transparent);
+        border-inline-end-width: 0;
+    }
+
+    // On a phone the step reads top to bottom, so its arrows point down.
+    @include lt-md {
+        width: 2px;
+        height: 1rem;
+        margin-inline-start: 1rem;
+
+        &::after {
+            top: auto;
+            bottom: -1px;
+            inset-inline-end: -4px;
+            border: 5px solid transparent;
+            border-top-color: color-mix(in srgb, var(--tone) 70%, transparent);
+            border-bottom-width: 0;
+        }
+    }
+}
+
+.step-note {
+    font-size: 0.75rem;
+    line-height: 1.35;
+    color: $bit-color-foreground-tertiary;
+}
+
+.apps {
+    gap: 0.5rem;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    @include lt-md {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.app {
+    gap: 0.125rem;
+    display: flex;
+    min-width: 0;
+    padding: 0.5rem 0.625rem;
+    flex-direction: column;
+    font-size: 0.8125rem;
+    border-radius: 0.75rem;
+    border: 1px solid $bit-color-border-tertiary;
+    background-color: $bit-color-background-primary;
+
+    small {
+        font-size: 0.6875rem;
+        overflow-wrap: anywhere;
+        color: $bit-color-foreground-tertiary;
+    }
+}
+
+// ---- Bridge: C# on one side, JavaScript on the other, an arrow from the side a call starts on.
+.bridge {
+    row-gap: 0.75rem;
+    column-gap: 0.75rem;
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.1fr);
+
+    @include lt-md {
+        gap: 1rem;
+        display: flex;
+        align-items: stretch;
+        flex-direction: column;
+    }
+}
+
+.bridge-row {
+    display: contents;
+
+    @include lt-md {
+        row-gap: 0.375rem;
+        display: grid;
+        grid-template-areas: "dotnet" "note" "js";
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.bridge-heads {
+    @include lt-md {
+        display: none;
+    }
+}
+
+.bridge-head {
+    gap: 0.125rem;
+    display: flex;
+    font-size: 0.875rem;
+    font-weight: 700;
+    flex-direction: column;
+
+    &.js {
+        grid-column: 3;
+    }
+
+    small {
+        font-size: 0.6875rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: $bit-color-foreground-tertiary;
+    }
+}
+
+.chip.dotnet {
+    @include lt-md {
+        grid-area: dotnet;
+    }
+}
+
+.chip.js {
+    @include lt-md {
+        grid-area: js;
+    }
+}
+
+.chip.from {
+    border-color: color-mix(in srgb, var(--tone) 55%, transparent);
+}
+
+.bridge-note {
+    gap: 0.25rem;
+    display: flex;
+    min-width: 0;
+    text-align: center;
+    flex-direction: column;
+    font-size: 0.75rem;
+    line-height: 1.3;
+    color: $bit-color-foreground-secondary;
+
+    @include lt-md {
+        gap: 0.5rem;
+        grid-area: note;
+        text-align: start;
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+.bridge-line {
+    height: 2px;
+    position: relative;
+    background-color: color-mix(in srgb, var(--tone) 45%, transparent);
+
+    &::after {
+        content: "";
+        top: -4px;
+        position: absolute;
+        border: 5px solid transparent;
+    }
+
+    .right &::after {
+        inset-inline-end: -1px;
+        border-inline-start-color: color-mix(in srgb, var(--tone) 70%, transparent);
+        border-inline-end-width: 0;
+    }
+
+    .left &::after {
+        inset-inline-start: -1px;
+        border-inline-end-color: color-mix(in srgb, var(--tone) 70%, transparent);
+        border-inline-start-width: 0;
+    }
+
+    // On a phone C# sits above JavaScript, so the arrow points down, or up for a call from JavaScript.
+    @include lt-md {
+        width: 2px;
+        height: 1.5rem;
+        flex-shrink: 0;
+        margin-inline-start: 1rem;
+
+        .right &::after {
+            top: auto;
+            bottom: -1px;
+            inset-inline-end: auto;
+            inset-inline-start: -4px;
+            border: 5px solid transparent;
+            border-top-color: color-mix(in srgb, var(--tone) 70%, transparent);
+            border-bottom-width: 0;
+        }
+
+        .left &::after {
+            top: -1px;
+            inset-inline-start: -4px;
+            border: 5px solid transparent;
+            border-bottom-color: color-mix(in srgb, var(--tone) 70%, transparent);
+            border-top-width: 0;
+        }
+    }
+}

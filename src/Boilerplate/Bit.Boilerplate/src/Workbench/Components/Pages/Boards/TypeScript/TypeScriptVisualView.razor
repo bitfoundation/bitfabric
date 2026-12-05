@@ -1,0 +1,71 @@
+@inherits WorkbenchComponentBase
+
+<div class="visual">
+    @switch (Kind)
+    {
+        case TypeScriptVisuals.Pipeline:
+            <ol class="steps">
+                @for (var i = 0; i < TypeScriptFacts.BuildSteps.Length; i++)
+                {
+                    var step = TypeScriptFacts.BuildSteps[i];
+                    <li class="step">
+                        <span class="step-dot">@(i + 1)</span>
+                        <div class="step-in">
+                            <span class="step-target">@step.Target</span>
+                            <div class="step-flow">
+                                <div class="chips">
+                                    @foreach (var input in step.Inputs)
+                                    {
+                                        <code class="chip">@input</code>
+                                    }
+                                </div>
+                                <span class="arrow" aria-hidden="true"></span>
+                                <span class="tool">@step.Tool</span>
+                                <span class="arrow" aria-hidden="true"></span>
+                                <div class="chips">
+                                    @foreach (var output in step.Outputs)
+                                    {
+                                        <code class="chip @(step.WritesNothing ? "none" : "on")">@output</code>
+                                    }
+                                </div>
+                            </div>
+                            <span class="step-note">@step.Note</span>
+                        </div>
+                    </li>
+                }
+                <li class="step last">
+                    <span class="step-dot"><BitIcon IconName="@BitIconName.Code" /></span>
+                    <div class="step-in">
+                        <span class="step-target">Then C# compiles, and every app loads <code>@TypeScriptFacts.AppJsUrl</code></span>
+                        <div class="apps">
+                            @foreach (var app in TypeScriptFacts.LoadedBy)
+                            {
+                                <span class="app"><strong>@app[0]</strong><small>@app[1]</small></span>
+                            }
+                        </div>
+                    </div>
+                </li>
+            </ol>
+            break;
+
+        case TypeScriptVisuals.Bridge:
+            <div class="bridge">
+                <div class="bridge-row bridge-heads">
+                    <span class="bridge-head">C# <small>Client.Core</small></span>
+                    <span class="bridge-head js">JavaScript <small>app.js, on window</small></span>
+                </div>
+                @foreach (var row in TypeScriptFacts.Bridge)
+                {
+                    <div class="bridge-row">
+                        <code class="chip dotnet @(row.ToJavaScript ? "from" : "to")">@row.DotNet</code>
+                        <span class="bridge-note @(row.ToJavaScript ? "right" : "left")">
+                            <span class="bridge-line" aria-hidden="true"></span>
+                            <span>@row.Note</span>
+                        </span>
+                        <code class="chip js @(row.ToJavaScript ? "to" : "from")">@row.JavaScript</code>
+                    </div>
+                }
+            </div>
+            break;
+    }
+</div>

@@ -40,7 +40,6 @@
   <Folder Name="/.SolutionItems/.docs/">
     <File Path=".docs/00- Wiki.md" />
     <File Path=".docs/10- Configuration (appsettings.json).md" />
-    <File Path=".docs/11- TypeScript, Build Process &amp; JavaScript Interop.md" />
     <File Path=".docs/12- Blazor Modes, PreRendering &amp; PWA.md" />
     <File Path=".docs/13- Force Update System.md" />
     <File Path=".docs/14- Response Caching System.md" />
