@@ -10,7 +10,7 @@ namespace Boilerplate.Tests.Features.Diagnostics;
 /// <summary>
 /// The CD writes APPLICATION_INSIGHTS_CONNECTION_STRING into every app it builds, and each app takes its environment as
 /// the namespace of its cloud role, the only thing Application Insights tells apps apart by, so environments can share a
-/// resource (See the Logging, OpenTelemetry and health checks board, /boards/logging-telemetry-health in the Workbench).
+/// resource.
 /// </summary>
 [TestClass]
 public class ApplicationInsightsTests

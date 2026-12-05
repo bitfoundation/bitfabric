@@ -3,7 +3,6 @@
         This project uses a split pipeline. TypeScript performs validation without 
         generating files (noEmit: true), while the actual app.js is bundled by esbuild as part 
         of the MSBuild process defined in the Boilerplate.Client.Core.csproj file's `BuildJavaScript` target.
-        For more information, check out the TypeScript board (/boards/typescript-interop in the Workbench).
     */
     "compilerOptions": {
         "strict": true,

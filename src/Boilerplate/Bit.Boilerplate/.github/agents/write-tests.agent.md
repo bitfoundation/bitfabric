@@ -6,8 +6,7 @@ description: Writes and runs this project's automated tests. It decides which ki
 # Write and run the tests
 
 `src/Tests` starts the real app in-process for each test - its server, its database and its services - so a test
-checks what users get rather than a mock of it, and fakes only what it has to. The team's guide to that
-infrastructure is the Automated testing board, `/boards/automated-testing` in the Workbench; this is how to use it.
+checks what users get rather than a mock of it, and fakes only what it has to.
 
 ## 1. Before the change
 

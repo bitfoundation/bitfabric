@@ -105,11 +105,11 @@ jobs:
         env:
           StatusPageSummaryUrl: ${{ vars.STATUS_PAGE_SUMMARY_URL }}
           ServerAddress: ${{ vars.SERVER_API_ADDRESS || vars.SERVER_ADDRESS }}
-          # The pages and the apps post their telemetry to the web app's own address, whose /v1/ paths go to the dashboard
-          # (See its Aspire dashboard stop in the Logging, OpenTelemetry and health checks board, /boards/logging-telemetry-health in the Workbench). The landing page's servers override it with the landing page's own address.
+          # The pages and the apps post their telemetry to the web app's own address, whose /v1/ paths go to the dashboard.
+          # The landing page's servers override it with the landing page's own address.
           Belemetry.OtlpEndpoint: ${{ vars.SERVER_ADDRESS }}
 #if (appInsights == true)
-          # Built into every app, the server and the clients alike, as the clients read no setting at run time (See the Logging, OpenTelemetry and health checks board, /boards/logging-telemetry-health in the Workbench).
+          # Built into every app, the server and the clients alike, as the clients read no setting at run time.
           ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
 #endif
 #if (notification == true)
@@ -706,7 +706,7 @@ jobs:
   build_blazor_hybrid_windows:
     name: build blazor hybrid (windows)
     # Off until the app ships on this platform: every run spends Actions minutes. Turn it on for the environments that
-    # build it, such as `if: inputs.ENV_NAME == 'Production'`, and set its secrets (the CI/CD board, /boards/ci-cd).
+    # build it, such as `if: inputs.ENV_NAME == 'Production'`, and set the secrets its steps read.
     if: false
     needs: ci
     runs-on: windows-2025
@@ -802,7 +802,7 @@ jobs:
   build_blazor_hybrid_android:
     name: build blazor hybrid (android)
     # Off until the app ships on this platform: every run spends Actions minutes. Turn it on for the environments that
-    # build it, such as `if: inputs.ENV_NAME == 'Production'`, and set its secrets (the CI/CD board, /boards/ci-cd).
+    # build it, such as `if: inputs.ENV_NAME == 'Production'`, and set the secrets its steps read.
     if: false
     needs: ci
     runs-on: ubuntu-26.04
@@ -844,7 +844,7 @@ jobs:
           encodedString: ${{ secrets.ANDROID_RELEASE_KEYSTORE_FILE_BASE64 }}
 #if (notification == true)
 
-      # Firebase's google-services.json, without which the app gets no push token (See the Messaging board, /boards/messaging in the Workbench).
+      # Firebase's google-services.json, without which the app gets no push token.
       - name: Extract google-services.json
         if: env.GOOGLE_SERVICES_JSON_FILE_BASE64 != ''
         uses: timheuer/base64-to-file@dfa5a5dd38803cb4f5c3a081eeb28e8362d43e9c # v2.0.0
@@ -907,7 +907,7 @@ jobs:
   build_blazor_hybrid_iOS:
     name: build blazor hybrid (iOS)
     # Off until the app ships on this platform: every run spends Actions minutes. Turn it on for the environments that
-    # build it, such as `if: inputs.ENV_NAME == 'Production'`, and set its secrets (the CI/CD board, /boards/ci-cd).
+    # build it, such as `if: inputs.ENV_NAME == 'Production'`, and set the secrets its steps read.
     if: false
     needs: ci
     runs-on: xcode-27

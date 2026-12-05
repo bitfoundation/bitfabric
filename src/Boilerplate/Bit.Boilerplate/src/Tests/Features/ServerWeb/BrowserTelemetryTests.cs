@@ -8,7 +8,7 @@ namespace Boilerplate.Tests.Features.ServerWeb;
 /// A deployment's servers send their telemetry to the dashboard over gRPC inside the Docker Compose network: an address a
 /// page and an app can't reach, in a protocol a page can't speak. So the CD builds the app with the web app's own address
 /// as <c>Belemetry:OtlpEndpoint</c>, whose <c>/v1/</c> paths the tunnel (or Caddy) sends to the dashboard's OTLP/HTTP
-/// port (See the Aspire dashboard stop of the Logging, OpenTelemetry and health checks board, /boards/logging-telemetry-health in the Workbench).
+/// port.
 /// </summary>
 [TestClass, TestCategory("IntegrationTest")]
 public class BrowserTelemetryTests
