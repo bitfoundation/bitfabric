@@ -137,11 +137,11 @@ public static class MessagingTourFacts
             ]),
             new GuideText("The Diagnostic page's report asks the user's tab to show a message, and learns whether it could:"),
             new GuideCode(MessagingFacts.InvokeOnServer),
-            new GuideText("The client's handlers are registered in `AppClientCoordinator`, in `SubscribeToSignalRSharedAppMessages`. `SHOW_MESSAGE` shows a native notification when the device allows one, or a snack bar, and tells the server which:"),
+            new GuideText("The client's handlers are registered in `AppClientCoordinator`, in `SubscribeToSignalRSharedAppMessages`. `SHOW_MESSAGE` shows a native notification when the device allows one, or a snack bar, and tells the server which. A click on the notification opens the message's `pageUrl`:"),
             new GuideCode(MessagingFacts.ShowMessageHandler),
             new GuideTable(["Message", "The client", "Answers"],
             [
-                ["`SHOW_MESSAGE`", "shows it as a notification or a snack bar", "`true`; `false` when it had data a snack bar can't carry"],
+                ["`SHOW_MESSAGE`", "shows it as a notification that opens its `pageUrl` when clicked, or as a snack bar", "`true`; `false` when it had data a snack bar can't carry"],
                 ["`NAVIGATE_TO`", "goes to an app-relative url", "`false` for any other url"],
                 ["`CHANGE_CULTURE`", "switches the language, given its LCID", "`true`"],
                 ["`CHANGE_THEME`", "switches between light and dark", "whether it changed"],
@@ -238,7 +238,7 @@ public static class MessagingTourFacts
         [
             new GuideText("`Bit.Butil`'s `Notification` service shows a system notification through the browser's Notification API: outside the browser window, even while the tab isn't active, but only while the app is running and after the user allowed it."),
             //#if (signalR == true)
-            new GuideText("`SHOW_MESSAGE` from the server uses it, and falls back to a snack bar when it can't."),
+            new GuideText("`SHOW_MESSAGE` from the server uses `ShowTracked`, whose `onClick` opens the message's `pageUrl`, and falls back to a snack bar when it can't."),
             //#endif
             new GuideTable(["Method", "Does"],
             [
@@ -251,8 +251,8 @@ public static class MessagingTourFacts
             new GuideText("`IsNotificationAvailable`, the project's own extension, says whether one can be shown now: supported and allowed."),
             new GuideCode(MessagingFacts.NotificationAvailable),
             new GuideCode(MessagingFacts.NotificationUse),
-            //#if (notification == true)
-            new GuideCallout(true, "A click does nothing by itself", "`Show` puts `Data` on the notification, but nothing in the project acts on a click on a notification the page showed. To act on one, use `ShowTracked` with an `onClick`. Only where the browser refuses a page notification, as Chrome on Android does, does Butil show it through the service worker, whose click handler opens `Data`'s `pageUrl`."),
+            //#if (notification == true || signalR == true)
+            new GuideCallout(true, "A click does nothing by itself", "`Show` puts `Data` on the notification, but nothing acts on a click on a notification the page showed with it. To act on one, use `ShowTracked` with an `onClick`. Only where the browser refuses a page notification, as Chrome on Android does, does Butil show it through the service worker, whose click handler opens `Data`'s `pageUrl`."),
             //#else
             //#if (IsInsideProjectTemplate == true)
             /*

@@ -1105,6 +1105,7 @@
                     "condition": "(advancedTests != true || signalR != true)",
                     "exclude": [
                         "src/Tests/Features/SignalR/ProfileRealtimeUpdateUITests.cs",
+                        "src/Tests/Features/SignalR/ShowMessageNotificationUITests.cs",
                         "src/Tests/Features/SignalR/SignalRInfiniteRetryPolicyTests.cs",
                         "src/Tests/Features/SignalR/SessionRevocationTests.cs",
                         "src/Tests/Features/Diagnostics/DiagnosticReportSourcesTests.cs",

@@ -378,7 +378,7 @@ self.addEventListener('push', function (event) {
 
 self.addEventListener('notificationclick', function (event) {
     event.notification.close();
-    const pageUrl = event.notification.data.pageUrl;
+    const pageUrl = event.notification.data?.pageUrl;
     if (pageUrl != null) {
         // Navigate to specific page when notification is clicked
         event.waitUntil(

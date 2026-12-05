@@ -383,12 +383,15 @@ public static class MessagingFacts
             {
                 // Show local notification
                 // Note that this code has nothing to do with push notification.
-                await notification.Show("Boilerplate SignalR", new()
+                // The browser hands a click on a notification the page showed back to the page, not to the service worker's
+                // notificationclick, so its pageUrl is opened here, through the same NAVIGATE_TO.
+                var pageUrl = data?.GetValueOrDefault("pageUrl");
+                await notification.ShowTracked("Boilerplate SignalR", new()
                 {
                     Icon = "/images/icons/bit-icon-512.png",
                     Body = message,
                     Data = data
-                });
+                }, onClick: string.IsNullOrWhiteSpace(pageUrl) ? null : () => PubSubService.Publish(ClientAppMessages.NAVIGATE_TO, pageUrl));
             }
             else
             {
@@ -399,7 +402,7 @@ public static class MessagingFacts
 
             return true;
         }));
-        """, [2, 5, 9, 18, 20, 23]);
+        """, [2, 5, 12, 17, 21, 23, 26]);
 
     //#if (module == "Admin")
     public const string DashboardControllerFile = "src/Server/Boilerplate.Server.Api/Features/Products/ProductController.cs";
@@ -559,7 +562,7 @@ public static class MessagingFacts
     public static readonly GuideExcerpt NotificationClick = new(ServiceWorkerFile, """
         self.addEventListener('notificationclick', function (event) {
             event.notification.close();
-            const pageUrl = event.notification.data.pageUrl;
+            const pageUrl = event.notification.data?.pageUrl;
             if (pageUrl != null && isAppRelativeUrl(pageUrl)) {
                 event.waitUntil(
                     clients
