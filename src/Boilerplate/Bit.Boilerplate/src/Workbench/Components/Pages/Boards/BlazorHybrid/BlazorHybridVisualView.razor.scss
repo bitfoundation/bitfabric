@@ -3,21 +3,21 @@
 
 // Calm: the theme's neutrals on a dotted canvas, the board's tone for what the apps share, the warning color only for a build that stops.
 .visual {
-    padding: 1.5rem;
-    border-radius: 1.5rem;
+    padding: calc(#{$bit-spacing-card-lg} * 1.5);
+    border-radius: calc(#{$bit-shape-radius-2xl} * 1.5);
     border: 1px solid $bit-color-border-tertiary;
     background: radial-gradient(color-mix(in srgb, #{$bit-color-foreground-primary} 7%, transparent) 1px, transparent 1.5px) 0 0 / 1.375rem 1.375rem,
                 $bit-color-background-secondary;
 
     @include lt-md {
-        padding: 1rem;
+        padding: $bit-spacing-card-lg;
     }
 }
 
 code {
     font-size: 0.8125rem;
     overflow-wrap: anywhere;
-    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-family: $bit-typography-font-family-mono;
 }
 
 .out-label {
@@ -36,7 +36,7 @@ code {
     display: grid;
     flex-shrink: 0;
     place-items: center;
-    border-radius: 0.75rem;
+    border-radius: $bit-shape-radius-xl;
     background-color: color-mix(in srgb, var(--tone) 12%, transparent);
 }
 
@@ -52,7 +52,7 @@ code {
     display: flex;
     padding: 0.875rem 1rem;
     align-items: center;
-    border-radius: 0.875rem;
+    border-radius: $bit-shape-radius-xl;
     background-color: $bit-color-background-primary;
     border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent);
 }
@@ -91,7 +91,7 @@ code {
     padding: 0.875rem;
     position: relative;
     flex-direction: column;
-    border-radius: 0.875rem;
+    border-radius: $bit-shape-radius-xl;
     border: 1px solid $bit-color-border-tertiary;
     background-color: $bit-color-background-primary;
 
@@ -195,7 +195,7 @@ code {
 .link-cell {
     padding: 0.625rem;
     font-size: 0.8125rem;
-    border-radius: 0.75rem;
+    border-radius: $bit-shape-radius-xl;
     border: 1px solid $bit-color-border-tertiary;
     background-color: $bit-color-background-primary;
 
@@ -254,9 +254,9 @@ code {
     gap: 0.25rem;
     display: flex;
     height: 7rem;
-    padding: 0.75rem;
+    padding: $bit-spacing-card-md;
     flex-direction: column;
-    border-radius: 0.75rem;
+    border-radius: $bit-shape-radius-xl;
     border: 1px solid $bit-color-border-tertiary;
     background-color: $bit-color-background-primary;
 

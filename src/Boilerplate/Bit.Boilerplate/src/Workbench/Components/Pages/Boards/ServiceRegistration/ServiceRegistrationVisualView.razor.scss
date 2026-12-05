@@ -3,20 +3,20 @@
 
 // Calm: the theme's neutrals on a dotted canvas, a color per layer, green and the warning color only for right and wrong.
 .visual {
-    padding: 1.5rem;
-    border-radius: 1.5rem;
+    padding: calc(#{$bit-spacing-card-lg} * 1.5);
+    border-radius: calc(#{$bit-shape-radius-2xl} * 1.5);
     border: 1px solid $bit-color-border-tertiary;
     background: radial-gradient(color-mix(in srgb, #{$bit-color-foreground-primary} 7%, transparent) 1px, transparent 1.5px) 0 0 / 1.375rem 1.375rem,
                 $bit-color-background-secondary;
 
     @include lt-md {
-        padding: 1rem;
+        padding: $bit-spacing-card-lg;
     }
 }
 
 code {
     font-size: 0.875em;
-    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-family: $bit-typography-font-family-mono;
 }
 
 .picker {
@@ -70,7 +70,7 @@ code {
     min-width: 0;
     flex-direction: column;
     padding: 0.625rem 0.875rem;
-    border-radius: 0.75rem;
+    border-radius: $bit-shape-radius-xl;
     margin-inline-start: calc(var(--depth) * 1.5rem);
     border: 1px solid $bit-color-border-tertiary;
     border-inline-start: 4px solid var(--layer);
@@ -162,7 +162,7 @@ code {
     min-width: 0;
     padding: 0.875rem;
     flex-direction: column;
-    border-radius: 1rem;
+    border-radius: $bit-shape-radius-2xl;
     border: 1px solid $bit-color-border-tertiary;
     background-color: $bit-color-background-primary;
 
@@ -193,9 +193,9 @@ code {
     display: flex;
     flex: 1 1 8rem;
     min-width: 0;
-    padding: 0.5rem;
+    padding: $bit-spacing-card-sm;
     flex-direction: column;
-    border-radius: 0.75rem;
+    border-radius: $bit-shape-radius-xl;
     border: 1px dashed $bit-color-border-secondary;
 }
 
@@ -209,7 +209,7 @@ code {
 
 .copy {
     padding: 0.25rem 0.5rem;
-    border-radius: 0.5rem;
+    border-radius: $bit-shape-radius-lg;
     overflow-wrap: anywhere;
     font-size: 0.75rem;
 

@@ -11,7 +11,7 @@
 .prose-list {
     margin: 0;
     max-width: 48rem;
-    font-size: 1rem;
+    font-size: $bit-typography-fs-md;
     line-height: 1.6;
     color: $bit-color-foreground-primary;
 }
@@ -30,9 +30,9 @@
 ::deep .prose-code {
     font-size: 0.875em;
     padding: 0.0625rem 0.375rem;
-    border-radius: 0.375rem;
+    border-radius: $bit-shape-radius-md;
     overflow-wrap: anywhere;
-    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-family: $bit-typography-font-family-mono;
     background-color: color-mix(in srgb, var(--tone) 9%, transparent);
 }
 
@@ -45,9 +45,9 @@
     gap: 0.75rem;
     display: flex;
     max-width: 48rem;
-    padding: 0.875rem 1rem;
+    padding: $bit-spacing-card-md $bit-spacing-card-lg;
     align-items: flex-start;
-    border-radius: 1rem;
+    border-radius: $bit-shape-radius-2xl;
     font-size: 0.9375rem;
     line-height: 1.55;
 
@@ -78,13 +78,13 @@
 
 .prose-table-wrap {
     overflow-x: auto;
-    border-radius: 1rem;
+    border-radius: $bit-shape-radius-2xl;
     border: 1px solid $bit-color-border-tertiary;
 }
 
 .prose-table {
     width: 100%;
-    font-size: 0.875rem;
+    font-size: $bit-typography-fs-sm;
     line-height: 1.45;
     border-collapse: collapse;
 
@@ -97,7 +97,7 @@
     }
 
     th {
-        font-size: 0.75rem;
+        font-size: $bit-typography-fs-xs;
         font-weight: 700;
         letter-spacing: 0.04em;
         text-transform: uppercase;

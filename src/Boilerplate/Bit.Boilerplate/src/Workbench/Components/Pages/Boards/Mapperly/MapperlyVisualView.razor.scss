@@ -3,20 +3,20 @@
 
 // Calm: the theme's neutrals on a dotted canvas, the board's tone for what crosses, the warning color only for what is lost.
 .visual {
-    padding: 1.5rem;
-    border-radius: 1.5rem;
+    padding: calc(#{$bit-spacing-card-lg} * 1.5);
+    border-radius: calc(#{$bit-shape-radius-2xl} * 1.5);
     border: 1px solid $bit-color-border-tertiary;
     background: radial-gradient(color-mix(in srgb, #{$bit-color-foreground-primary} 7%, transparent) 1px, transparent 1.5px) 0 0 / 1.375rem 1.375rem,
                 $bit-color-background-secondary;
 
     @include lt-md {
-        padding: 1rem;
+        padding: $bit-spacing-card-lg;
     }
 }
 
 code {
     font-size: 0.875em;
-    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-family: $bit-typography-font-family-mono;
 }
 
 // ---- Wire: the entity's members, the DTO's, and what stays behind.
@@ -104,7 +104,7 @@ code {
     white-space: nowrap;
     text-overflow: ellipsis;
     font-size: 0.8125rem;
-    border-radius: 0.75rem;
+    border-radius: $bit-shape-radius-xl;
     border: 1px solid $bit-color-border-tertiary;
     background-color: $bit-color-background-primary;
 
@@ -218,7 +218,7 @@ code {
     align-items: center;
     font-size: 0.8125rem;
     line-height: 1.3;
-    border-radius: 0.75rem;
+    border-radius: $bit-shape-radius-xl;
     border: 1px solid $bit-color-border-tertiary;
     background-color: $bit-color-background-primary;
 

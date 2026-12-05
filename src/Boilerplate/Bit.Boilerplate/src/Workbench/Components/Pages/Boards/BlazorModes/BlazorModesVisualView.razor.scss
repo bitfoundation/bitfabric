@@ -3,26 +3,26 @@
 
 // Calm: the theme's neutrals on a dotted canvas, the board's tone for what matters, nothing else in color.
 .visual {
-    padding: 1.5rem;
-    border-radius: 1.5rem;
+    padding: calc(#{$bit-spacing-card-lg} * 1.5);
+    border-radius: calc(#{$bit-shape-radius-2xl} * 1.5);
     border: 1px solid $bit-color-border-tertiary;
     background: radial-gradient(color-mix(in srgb, #{$bit-color-foreground-primary} 7%, transparent) 1px, transparent 1.5px) 0 0 / 1.375rem 1.375rem,
                 $bit-color-background-secondary;
 
     @include lt-md {
-        padding: 1rem;
+        padding: $bit-spacing-card-lg;
     }
 }
 
 code {
     font-size: 0.875em;
     overflow-wrap: anywhere;
-    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-family: $bit-typography-font-family-mono;
 }
 
 %card {
-    padding: 1rem;
-    border-radius: 1rem;
+    padding: $bit-spacing-card-lg;
+    border-radius: $bit-shape-radius-2xl;
     background-color: $bit-color-background-primary;
     border: 1px solid $bit-color-border-tertiary;
 }
@@ -33,7 +33,7 @@ code {
     display: grid;
     flex-shrink: 0;
     place-items: center;
-    border-radius: 0.625rem;
+    border-radius: $bit-shape-radius-lg;
     --bit-Icon-size: 1rem;
     --bit-Icon-color: #{$bit-color-primary};
     background-color: color-mix(in srgb, #{$bit-color-primary} 12%, transparent);
@@ -82,7 +82,7 @@ code {
 .host-script {
     align-self: flex-start;
     padding: 0.125rem 0.5rem;
-    border-radius: 0.5rem;
+    border-radius: $bit-shape-radius-lg;
     font-size: 0.75rem;
     color: $bit-color-foreground-secondary;
     background-color: $bit-color-background-secondary;
@@ -94,7 +94,7 @@ code {
     margin-top: 0.75rem;
     align-items: center;
     padding: 0.75rem 1rem;
-    border-radius: 1rem;
+    border-radius: $bit-shape-radius-2xl;
     font-size: 0.875rem;
     font-weight: 600;
     --bit-Icon-color: #{$bit-color-primary};

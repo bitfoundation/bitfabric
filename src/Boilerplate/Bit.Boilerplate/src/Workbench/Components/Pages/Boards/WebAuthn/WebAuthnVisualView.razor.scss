@@ -3,21 +3,21 @@
 
 // Calm: the theme's neutrals on a dotted canvas, the board's tone for the path the data takes.
 .visual {
-    padding: 1.5rem;
-    border-radius: 1.5rem;
+    padding: calc(#{$bit-spacing-card-lg} * 1.5);
+    border-radius: calc(#{$bit-shape-radius-2xl} * 1.5);
     border: 1px solid $bit-color-border-tertiary;
     background: radial-gradient(color-mix(in srgb, #{$bit-color-foreground-primary} 7%, transparent) 1px, transparent 1.5px) 0 0 / 1.375rem 1.375rem,
                 $bit-color-background-secondary;
 
     @include lt-md {
-        padding: 1rem;
+        padding: $bit-spacing-card-lg;
     }
 }
 
 code {
     font-size: 0.8125rem;
     overflow-wrap: anywhere;
-    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-family: $bit-typography-font-family-mono;
 }
 
 // ---- Map: the pages, the two ways to the device, then the server.
@@ -57,7 +57,7 @@ code {
     min-width: 0;
     flex-direction: column;
     padding: 0.5rem 0.75rem;
-    border-radius: 0.75rem;
+    border-radius: $bit-shape-radius-xl;
     border: 1px solid $bit-color-border-tertiary;
     background-color: $bit-color-background-primary;
 }
@@ -99,8 +99,8 @@ code {
 }
 
 .map-lane {
-    padding: 0.75rem;
-    border-radius: 1rem;
+    padding: $bit-spacing-card-md;
+    border-radius: $bit-shape-radius-2xl;
     border: 1px dashed $bit-color-border-secondary;
 
     .map-part {
@@ -179,7 +179,7 @@ code {
     text-align: center;
     font-weight: 700;
     font-size: 0.8125rem;
-    border-radius: 999px;
+    border-radius: $bit-shape-radius-full;
     border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent);
     background-color: color-mix(in srgb, var(--tone) 10%, #{$bit-color-background-primary});
 }
@@ -218,7 +218,7 @@ code {
     grid-column: var(--actor);
     flex-direction: column;
     padding: 0.5rem 0.75rem;
-    border-radius: 0.75rem;
+    border-radius: $bit-shape-radius-xl;
     border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent);
     background-color: $bit-color-background-primary;
 }
@@ -258,7 +258,7 @@ code {
 .sequence-flag {
     font-size: 0.6875rem;
     padding: 0.0625rem 0.5rem;
-    border-radius: 999px;
+    border-radius: $bit-shape-radius-full;
     color: $bit-color-foreground-secondary;
     border: 1px dashed $bit-color-border-secondary;
 }

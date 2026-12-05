@@ -4,21 +4,21 @@
 // Calm: the theme's neutrals on a dotted canvas, the board's tone for what the reader writes, the error color only for
 // what misses.
 .visual {
-    padding: 1.5rem;
-    border-radius: 1.5rem;
+    padding: calc(#{$bit-spacing-card-lg} * 1.5);
+    border-radius: calc(#{$bit-shape-radius-2xl} * 1.5);
     border: 1px solid $bit-color-border-tertiary;
     background: radial-gradient(color-mix(in srgb, #{$bit-color-foreground-primary} 7%, transparent) 1px, transparent 1.5px) 0 0 / 1.375rem 1.375rem,
                 $bit-color-background-secondary;
 
     @include lt-md {
-        padding: 1rem;
+        padding: $bit-spacing-card-lg;
     }
 }
 
 code {
     font-size: 0.875em;
     overflow-wrap: anywhere;
-    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-family: $bit-typography-font-family-mono;
 }
 
 // ---- Files: three cards that join into one component.
@@ -35,8 +35,8 @@ code {
 .file-card {
     gap: 0.25rem;
     display: flex;
-    padding: 1rem;
-    border-radius: 1rem;
+    padding: $bit-spacing-card-lg;
+    border-radius: $bit-shape-radius-2xl;
     flex-direction: column;
     background-color: $bit-color-background-primary;
     border: 1px solid $bit-color-border-tertiary;
@@ -47,7 +47,7 @@ code {
     height: 2rem;
     display: grid;
     place-items: center;
-    border-radius: 0.625rem;
+    border-radius: $bit-shape-radius-lg;
     margin-bottom: 0.25rem;
     --bit-Icon-size: 1rem;
     --bit-Icon-color: #{$bit-color-primary};
@@ -85,7 +85,7 @@ code {
     display: flex;
     padding: 0.875rem 1rem;
     align-items: center;
-    border-radius: 1rem;
+    border-radius: $bit-shape-radius-2xl;
     font-size: 0.9375rem;
     font-weight: 600;
     --bit-Icon-color: #{$bit-color-primary};
@@ -127,7 +127,7 @@ code {
 .screen-frame {
     display: flex;
     overflow: hidden;
-    border-radius: 0.875rem;
+    border-radius: $bit-shape-radius-xl;
     background-color: $bit-color-background-primary;
     border: 1px solid $bit-color-border-secondary;
 }
@@ -146,7 +146,7 @@ code {
     gap: 0.125rem;
     width: 46%;
     display: flex;
-    padding: 0.5rem;
+    padding: $bit-spacing-card-sm;
     flex-direction: column;
     background-color: $bit-color-background-secondary;
     border-inline-end: 1px solid $bit-color-border-tertiary;
@@ -158,7 +158,7 @@ code {
     align-items: center;
     font-size: 0.8125rem;
     white-space: nowrap;
-    border-radius: 0.5rem;
+    border-radius: $bit-shape-radius-lg;
     padding: 0.375rem 0.5rem;
     --bit-Icon-size: 0.875rem;
 }
@@ -167,13 +167,13 @@ code {
     flex: 1;
     gap: 0.5rem;
     display: flex;
-    padding: 0.75rem;
+    padding: $bit-spacing-card-md;
     flex-direction: column;
 }
 
 .content-line {
     height: 0.5rem;
-    border-radius: 0.25rem;
+    border-radius: $bit-shape-radius-sm;
     background-color: $bit-color-background-tertiary;
 
     &.short {
@@ -193,7 +193,7 @@ code {
     height: 1.75rem;
     display: grid;
     place-items: center;
-    border-radius: 0.5rem;
+    border-radius: $bit-shape-radius-lg;
     --bit-Icon-size: 0.875rem;
 }
 
@@ -227,8 +227,8 @@ code {
     @include lt-md {
         gap: 0.375rem;
         display: flex;
-        padding: 0.75rem;
-        border-radius: 0.875rem;
+        padding: $bit-spacing-card-md;
+        border-radius: $bit-shape-radius-xl;
         flex-direction: column;
         background-color: $bit-color-background-primary;
         border: 1px solid $bit-color-border-tertiary;
@@ -252,14 +252,14 @@ code {
 .chip {
     display: block;
     padding: 0.5rem 0.625rem;
-    border-radius: 0.625rem;
+    border-radius: $bit-shape-radius-lg;
     background-color: $bit-color-background-primary;
     border: 1px solid $bit-color-border-tertiary;
 
     mark {
         color: inherit;
         font-weight: 700;
-        border-radius: 0.25rem;
+        border-radius: $bit-shape-radius-sm;
         padding: 0 0.125rem;
         background-color: color-mix(in srgb, #{$bit-color-primary} 16%, transparent);
     }
@@ -303,8 +303,8 @@ code {
 .theme-panel {
     gap: 0.625rem;
     display: flex;
-    padding: 1rem;
-    border-radius: 1rem;
+    padding: $bit-spacing-card-lg;
+    border-radius: $bit-shape-radius-2xl;
     flex-direction: column;
     color: $bit-color-foreground-primary;
     background-color: $bit-color-background-primary;
@@ -323,8 +323,8 @@ code {
     gap: 0.25rem;
     display: flex;
     min-height: 4.25rem;
-    padding: 0.75rem;
-    border-radius: 0.75rem;
+    padding: $bit-spacing-card-md;
+    border-radius: $bit-shape-radius-xl;
     flex-direction: column;
     justify-content: center;
 
@@ -361,7 +361,7 @@ code {
     display: flex;
     padding: 0.75rem 1rem;
     align-items: center;
-    border-radius: 0.875rem;
+    border-radius: $bit-shape-radius-xl;
     background-color: $bit-color-background-primary;
     border: 1px solid $bit-color-border-tertiary;
 

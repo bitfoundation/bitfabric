@@ -3,20 +3,20 @@
 
 // Calm: the theme's neutrals on a dotted canvas, the board's tone for where every message ends up.
 .visual {
-    padding: 1.5rem;
-    border-radius: 1.5rem;
+    padding: calc(#{$bit-spacing-card-lg} * 1.5);
+    border-radius: calc(#{$bit-shape-radius-2xl} * 1.5);
     border: 1px solid $bit-color-border-tertiary;
     background: radial-gradient(color-mix(in srgb, #{$bit-color-foreground-primary} 7%, transparent) 1px, transparent 1.5px) 0 0 / 1.375rem 1.375rem,
                 $bit-color-background-secondary;
 
     @include lt-md {
-        padding: 1rem;
+        padding: $bit-spacing-card-lg;
     }
 }
 
 code {
     font-size: 0.875em;
-    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-family: $bit-typography-font-family-mono;
 }
 
 ul,
@@ -49,7 +49,7 @@ ol {
     display: flex;
     padding: 0.75rem 0.875rem;
     align-items: flex-start;
-    border-radius: 1rem;
+    border-radius: $bit-shape-radius-2xl;
     border: 1px solid $bit-color-border-secondary;
     background: $bit-color-background-primary;
 }
@@ -61,7 +61,7 @@ ol {
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    border-radius: 0.75rem;
+    border-radius: $bit-shape-radius-xl;
 }
 
 .source-icon {
@@ -117,7 +117,7 @@ ol {
     padding: 1.25rem 1rem;
     text-align: center;
     align-items: center;
-    border-radius: 1.25rem;
+    border-radius: calc(#{$bit-shape-radius-2xl} * 1.25);
     flex-direction: column;
     border: 2px solid $bit-color-primary;
     background: color-mix(in srgb, #{$bit-color-primary} 8%, #{$bit-color-background-primary});
@@ -150,7 +150,7 @@ ol {
     display: flex;
     padding: 0.625rem;
     font-size: 0.8125rem;
-    border-radius: 0.75rem;
+    border-radius: $bit-shape-radius-xl;
     flex-direction: column;
     color: $bit-color-foreground-secondary;
     border: 1px dashed $bit-color-border-secondary;
@@ -178,7 +178,7 @@ ol {
     display: flex;
     position: relative;
     padding: 0.875rem;
-    border-radius: 1rem;
+    border-radius: $bit-shape-radius-2xl;
     flex-direction: column;
     border: 1px solid $bit-color-border-secondary;
     background: $bit-color-background-primary;

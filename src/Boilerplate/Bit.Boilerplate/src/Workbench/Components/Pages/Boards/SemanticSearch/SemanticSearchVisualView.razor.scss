@@ -3,21 +3,21 @@
 
 // Calm: the theme's neutrals on a dotted canvas, the board's tone for what a vector search keeps.
 .visual {
-    padding: 1.5rem;
-    border-radius: 1.5rem;
+    padding: calc(#{$bit-spacing-card-lg} * 1.5);
+    border-radius: calc(#{$bit-shape-radius-2xl} * 1.5);
     border: 1px solid $bit-color-border-tertiary;
     background: radial-gradient(color-mix(in srgb, #{$bit-color-foreground-primary} 7%, transparent) 1px, transparent 1.5px) 0 0 / 1.375rem 1.375rem,
                 $bit-color-background-secondary;
 
     @include lt-md {
-        padding: 1rem;
+        padding: $bit-spacing-card-lg;
     }
 }
 
 code {
     font-size: 0.8125rem;
     overflow-wrap: anywhere;
-    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-family: $bit-typography-font-family-mono;
 }
 
 small {
@@ -70,7 +70,7 @@ small {
     display: grid;
     align-items: center;
     padding: 0.625rem 0.875rem;
-    border-radius: 0.875rem;
+    border-radius: $bit-shape-radius-xl;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto;
     transition: opacity $bit-motion-duration;
 
@@ -134,14 +134,14 @@ small {
     flex: 1;
     height: 0.625rem;
     position: relative;
-    border-radius: 999px;
+    border-radius: $bit-shape-radius-full;
     background-color: color-mix(in srgb, #{$bit-color-foreground-primary} 8%, transparent);
 }
 
 .bar {
     height: 100%;
     display: block;
-    border-radius: 999px;
+    border-radius: $bit-shape-radius-full;
     transition: width $bit-motion-duration;
     background-color: $bit-color-foreground-tertiary;
 
@@ -195,7 +195,7 @@ small {
 .tally-item {
     font-size: 0.8125rem;
     padding: 0.375rem 0.75rem;
-    border-radius: 999px;
+    border-radius: $bit-shape-radius-full;
     color: $bit-color-foreground-secondary;
     border: 1px solid $bit-color-border-tertiary;
     background-color: $bit-color-background-primary;
@@ -239,7 +239,7 @@ small {
     display: grid;
     align-items: center;
     padding: 0.5rem 0.75rem;
-    border-radius: 0.75rem;
+    border-radius: $bit-shape-radius-xl;
     border: 1px solid $bit-color-border-tertiary;
     background-color: $bit-color-background-primary;
     grid-template-columns: minmax(0, 1fr) 7rem;
@@ -265,14 +265,14 @@ small {
 .weight-track {
     flex: 1;
     height: 0.5rem;
-    border-radius: 999px;
+    border-radius: $bit-shape-radius-full;
     background-color: color-mix(in srgb, #{$bit-color-foreground-primary} 8%, transparent);
 }
 
 .weight-bar {
     height: 100%;
     display: block;
-    border-radius: 999px;
+    border-radius: $bit-shape-radius-full;
     background-color: var(--tone);
 }
 
@@ -284,7 +284,7 @@ small {
     align-items: center;
     font-size: 0.8125rem;
     padding: 0.625rem 0.75rem;
-    border-radius: 0.75rem;
+    border-radius: $bit-shape-radius-xl;
     color: $bit-color-foreground-secondary;
     border: 1px solid $bit-color-border-tertiary;
     background-color: $bit-color-background-primary;
@@ -323,7 +323,7 @@ small {
     display: flex;
     align-items: center;
     padding: 0.75rem 1rem;
-    border-radius: 0.875rem;
+    border-radius: $bit-shape-radius-xl;
     border: 1px solid color-mix(in srgb, var(--tone) 35%, transparent);
     background-color: color-mix(in srgb, var(--tone) 6%, #{$bit-color-background-primary});
 }

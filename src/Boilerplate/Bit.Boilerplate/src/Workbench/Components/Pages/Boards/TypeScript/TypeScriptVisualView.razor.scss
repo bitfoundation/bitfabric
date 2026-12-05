@@ -3,20 +3,20 @@
 
 // Calm: the theme's neutrals on a dotted canvas, the board's tone for what a step writes and where a call goes.
 .visual {
-    padding: 1.5rem;
-    border-radius: 1.5rem;
+    padding: calc(#{$bit-spacing-card-lg} * 1.5);
+    border-radius: calc(#{$bit-shape-radius-2xl} * 1.5);
     border: 1px solid $bit-color-border-tertiary;
     background: radial-gradient(color-mix(in srgb, #{$bit-color-foreground-primary} 7%, transparent) 1px, transparent 1.5px) 0 0 / 1.375rem 1.375rem,
                 $bit-color-background-secondary;
 
     @include lt-md {
-        padding: 1rem;
+        padding: $bit-spacing-card-lg;
     }
 }
 
 code {
     font-size: 0.875em;
-    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-family: $bit-typography-font-family-mono;
 }
 
 .chip {
@@ -27,7 +27,7 @@ code {
     font-size: 0.8125rem;
     line-height: 1.35;
     overflow-wrap: anywhere;
-    border-radius: 0.75rem;
+    border-radius: $bit-shape-radius-xl;
     border: 1px solid $bit-color-border-tertiary;
     background-color: $bit-color-background-primary;
 
@@ -130,7 +130,7 @@ code {
     font-weight: 700;
     font-size: 0.875rem;
     text-align: center;
-    border-radius: 999px;
+    border-radius: $bit-shape-radius-full;
     color: var(--tone);
     background-color: color-mix(in srgb, var(--tone) 12%, transparent);
 
@@ -194,7 +194,7 @@ code {
     padding: 0.5rem 0.625rem;
     flex-direction: column;
     font-size: 0.8125rem;
-    border-radius: 0.75rem;
+    border-radius: $bit-shape-radius-xl;
     border: 1px solid $bit-color-border-tertiary;
     background-color: $bit-color-background-primary;
 
