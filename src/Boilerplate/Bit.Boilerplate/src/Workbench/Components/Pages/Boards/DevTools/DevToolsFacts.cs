@@ -123,7 +123,7 @@ public static class DevToolsFacts
     [
         new(BitIconName.Code, "Development, every platform", "at startup", "everything, from the first render"),
         new(BitIconName.Devices3, "The Android, iOS, Windows and macOS apps, every environment", "at startup", "everything, from the first render"),
-        new(BitIconName.Globe, "The browser outside Development", "the first time it's opened: Bit.BevTools.wasm is downloaded, then attached", "what happens after that, plus the logs from the app's start"),
+        new(BitIconName.Globe, "The browser outside Development", "the first time it's opened: Bit.BevTools.wasm is downloaded, then attached", "what happens after that, plus the logs and Belemetry's timeline from the app's start"),
         new(BitIconName.Blocked, "Blazor Server outside Development", "never: a snack bar says why", "nothing; the /diagnostic page still shows the App tab's report", Refused: true)
     ];
 
@@ -136,10 +136,12 @@ public static class DevToolsFacts
             // A BevTools attached on demand shows in its Logs panel what was logged before it too: a support session
             // opens it after the problem, not before.
             options.AutoStart = BevToolsAutoStart.Logs;
+            // Loaded with Bit.BevTools, for AppBevTools' Belemetry Support panel.
+            options.AdditionalAssemblies.Add("Bit.BevTools.Belemetry");
             // A lambda, so this method names no Bit.BevTools type: its body is compiled once Bit.BevTools is loaded.
             options.ConfigureBevTools(static bevToolsOptions => AppBevTools.Configure((BevToolsOptions)bevToolsOptions));
         });
-        """, [1, 4, 8, 10]);
+        """, [1, 4, 8, 10, 12]);
 
     public static readonly GuideExcerpt LazyLoad = new(ClientWebProjectFile, """
         <ItemGroup Condition=" '$(RunAOTCompilation)' != 'true' AND '$(PublishAot)' != 'true' ">

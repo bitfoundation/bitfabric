@@ -26,5 +26,7 @@ public static class AppBevTools
         // Before BevTools' other extension panels, so they are the first tabs after the built-in ones.
         options.AddPanel<AppDevToolsPanel>(AppPanelId, "App", order: 0);
         options.AddPanel<AppStatusPagePanel>(StatusPanelId, "Status", order: 1);
+        // Belemetry's Support panel: the session's diagnostic timeline, its exception groups and a support bundle.
+        options.AddBelemetry();
     }
 }
