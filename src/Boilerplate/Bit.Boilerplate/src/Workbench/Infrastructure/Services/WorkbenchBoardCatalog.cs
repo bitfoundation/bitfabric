@@ -193,6 +193,10 @@ public static class WorkbenchBoardCatalog
         new("maui-blazor-hybrid", ".NET MAUI and Blazor Hybrid", "How the project's pages become Android, iOS, macOS and Windows apps: running them, MauiProgram, BlazorWebView and its version, each app's services, app links, the store version and Client.Windows, stop by stop.", BitIconName.Devices3, typeof(BlazorHybridBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
             Versions = [new(1, "2026-12-05T22:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("aspire", ".NET Aspire", "How the app host runs and wires everything the app needs: its resources, WithReference and WaitFor, run and publish modes, the dashboard, the database tools, containers between runs and publishing, stop by stop.", BitIconName.Org, typeof(AspireBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T22:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
         }
     ];
 }

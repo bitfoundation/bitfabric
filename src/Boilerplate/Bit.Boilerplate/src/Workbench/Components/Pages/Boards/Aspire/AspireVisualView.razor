@@ -1,0 +1,69 @@
+@inherits WorkbenchComponentBase
+
+<div class="visual">
+    @switch (Kind)
+    {
+        case AspireVisuals.Resources:
+            <div class="model">
+                <div class="host">
+                    <span class="host-icon"><BitIcon IconName="@BitIconName.Org" /></span>
+                    <div class="host-text">
+                        <strong>The app host</strong>
+                        <span>starts, wires and watches everything below</span>
+                    </div>
+                </div>
+                <div class="lanes">
+                    @foreach (var lane in Lanes)
+                    {
+                        <section class="lane">
+                            <header class="lane-head">
+                                <BitIcon IconName="@lane.IconName" />
+                                <span>@lane.Title</span>
+                            </header>
+                            <ul class="items">
+                                @foreach (var resource in lane.Resources)
+                                {
+                                    <li class="item">
+                                        <span class="item-top">
+                                            <code class="item-name">@resource.Name</code>
+                                            @if (resource.Kind is AspireResourceKind.File)
+                                            {
+                                                <span class="tag">a file</span>
+                                            }
+                                            @if (resource.StartsByHand)
+                                            {
+                                                <span class="tag hand">from the dashboard</span>
+                                            }
+                                            @if (resource.RunOnly)
+                                            {
+                                                <span class="tag">your machine only</span>
+                                            }
+                                        </span>
+                                        <span class="item-what">@resource.What</span>
+                                    </li>
+                                }
+                            </ul>
+                        </section>
+                    }
+                </div>
+                <p class="legend">
+                    <span><span class="tag hand">from the dashboard</span> starts when you start it there</span>
+                    <span><span class="tag">your machine only</span> never published</span>
+                </p>
+            </div>
+            break;
+
+        case AspireVisuals.Life:
+            <ol class="life">
+                @foreach (var step in AspireFacts.Life)
+                {
+                    <li class="life-step @(step.IsStop ? "idle" : null)">
+                        <span class="life-icon"><BitIcon IconName="@step.IconName" /></span>
+                        <strong class="life-when">@step.When</strong>
+                        <span class="life-what">@step.What</span>
+                    </li>
+                }
+            </ol>
+            break;
+    }
+</div>
