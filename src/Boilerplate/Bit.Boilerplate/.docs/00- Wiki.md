@@ -1,8 +1,6 @@
 # Wiki - Boilerplate project documentation
 
-This project's guides cover everything from Entity Framework Core to advanced topics like WebAuthn and RAG/Semantic Search. Most are files in the `.docs/` folder; the rest are interactive boards in the Guides group of the Workbench's Boards section (`src/Workbench`), starting with Entity Framework Core.
-
-> **📝 Important**: We **strongly recommend using Visual Studio Code** for reading these documentation files, as VS Code provides a **significantly better Markdown Preview experience** with proper formatting, syntax highlighting, and readability compared to Visual Studio.
+This project's guides, from Entity Framework Core to advanced topics like WebAuthn and RAG/Semantic Search, are interactive boards in the Workbench (`src/Workbench`). Run it the way [its README](../src/Workbench/README.md) says and open **Boards**, where the Guides group lists them. Each one walks through its subject in stops, with this project's own code, a check at each stop and a recap at the end, and shows only what your project was created with.
 
 ---
 

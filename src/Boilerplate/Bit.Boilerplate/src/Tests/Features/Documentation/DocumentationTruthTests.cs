@@ -53,12 +53,12 @@ public class DocumentationTruthTests
     /// Only two constructs are treated as a path reference: a markdown link destination (<c>](...)</c>) and a
     /// backticked span. Bare prose is deliberately NOT scanned - a sentence like "run it in the src/Tests
     /// directory" would otherwise be read as a path called <c>src/Tests directory</c>, and filenames in this repo
-    /// legitimately contain spaces (<c>.docs/24- WebAuthn and Passwordless Authentication (Advanced).md</c>), so
+    /// legitimately contain spaces (<c>.docs/00- Wiki.md</c>), so
     /// there is no character class that separates the two.
     /// </summary>
     /// <remarks>
     /// The inner alternation is what makes <c>[Stage 24](/.docs/24-%20...%20(Advanced).md)</c> work. CommonMark
-    /// allows balanced parentheses in an unbracketed destination, and one of this repository's own filenames uses
+    /// allows balanced parentheses in an unbracketed destination, and a filename may use
     /// them - so a naive <c>[^)]*</c> stops at <c>(Advanced</c> and reports a working link as broken.
     /// </remarks>
     private static readonly Regex linkDestination = new(
@@ -254,8 +254,8 @@ public class DocumentationTruthTests
 
         // A link destination may carry an anchor or a title after the path, so it ends at the first
         // space. A backticked span has no such tail - it is the literal path - and several documents
-        // name files whose names contain spaces (every .docs/NN- Title.md), which cutting would turn
-        // into a search for `.docs/NN-`.
+        // name files whose names contain spaces (like .docs/00- Wiki.md), which cutting would turn
+        // into a search for `.docs/00-`.
         var cut = fromLink ? candidate.IndexOfAny([' ', '#']) : candidate.IndexOf('#');
         if (cut >= 0)
             candidate = candidate[..cut];
