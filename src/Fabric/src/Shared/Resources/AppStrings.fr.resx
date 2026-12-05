@@ -5251,9 +5251,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <data name="NewProjectOptionCaptcha" xml:space="preserve">
     <value>Protection contre les bots</value>
   </data>
-    <data name="NewProjectOptionAdvancedTests" xml:space="preserve">
-    <value>Tests avancés</value>
-  </data>
     <data name="NewProjectOptionIntroLead" xml:space="preserve">
     <value>Les autres options du modèle de projet, chacune réglée sur sa valeur par défaut. La plupart des projets ne les changent jamais, et votre IA peut modifier chacune d’elles plus tard.</value>
   </data>
@@ -5289,9 +5286,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   </data>
     <data name="NewProjectOptionAdsLead" xml:space="preserve">
     <value>Publicités avec récompense : les gens en regardent une en échange de quelque chose que vous leur offrez.</value>
-  </data>
-    <data name="NewProjectOptionAdvancedTestsLead" xml:space="preserve">
-    <value>Des tests automatisés supplémentaires, comme le test de synchronisation hors ligne, avec la configuration dont ils ont besoin.</value>
   </data>
     <data name="NewProjectOptionApiIntegrated" xml:space="preserve">
     <value>Dans l’application web</value>

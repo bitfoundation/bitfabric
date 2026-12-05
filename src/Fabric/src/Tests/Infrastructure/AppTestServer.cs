@@ -40,6 +40,9 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
     /// </summary>
     public readonly Uri ApiAppAddress = new(GenerateServerUrl("127.0.0.1"));
 
+    /// <summary>False only for the server that migrates the database during that very start (See <see cref="TestsAssemblyInitializer"/>).</summary>
+    internal bool WaitsForSharedStart { get; init; } = true;
+
     /// <param name="configureTestServices">
     /// Overrides the services of Server.Web and Server.Api alike, so the test does not have to know which of the two a
     /// service lives in. Prefer it to the two below.
@@ -54,6 +57,11 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
     {
         if (webApp != null)
             throw new InvalidOperationException("Server is already built.");
+
+        if (WaitsForSharedStart)
+        {
+            TestsAssemblyInitializer.EnsureStarted();
+        }
 
         apiApp = BuildApi(configureTestServices, configureTestApiAppServices, configureTestConfiguration);
 

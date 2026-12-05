@@ -5,6 +5,7 @@ using System.Net.Sockets;
 using System.Collections.Concurrent;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Routing;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components.Authorization;
 using Boilerplate.Client.Core.Components;
@@ -24,9 +25,7 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
     /*
     //#endif
     private WebApplication? apiApp;
-    //#if (advancedTests == true)
     private WebApplicationBuilder? apiAppBuilder;
-    //#endif
     //#if (IsInsideProjectTemplate)
     */
     //#endif
@@ -54,7 +53,6 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
     public WebApplication ApiApp => WebApp;
     //#endif
 
-    //#if (advancedTests == true)
     public IServiceCollection WebAppServiceCollection => webAppBuilder?.Services ?? throw new InvalidOperationException($"{nameof(WebAppServiceCollection)} is null. Call {nameof(Build)} method first.");
     //#if (api == "Standalone")
     //#if (IsInsideProjectTemplate)
@@ -68,7 +66,32 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
     /// <summary>The registrations of the host Server.Api's services live in (See <see cref="ApiApp"/>).</summary>
     public IServiceCollection ApiAppServiceCollection => WebAppServiceCollection;
     //#endif
-    //#endif
+
+    /// <summary>
+    /// The environment both hosts run in, Development unless a test sets another. Production sends what a deployment
+    /// sends - the security headers and the app-wide content security policy among them - over plain http, since
+    /// UseHttpsRedirection finds no https port to redirect to. Its configuration has no appsettings.Development.json, so the
+    /// database's connection strings come from the ones it was migrated with (See <see cref="TestsAssemblyInitializer.ConnectionStrings"/>).
+    /// <para>
+    /// <see cref="AppEnvironment"/> is one value for the whole test process, and Build sets it, so a test that builds a
+    /// server outside Development is [DoNotParallelize], as every <see cref="AppPageTest"/> already is.
+    /// </para>
+    /// </summary>
+    public string EnvironmentName { get; init; } = Environments.Development;
+
+    /// <summary>
+    /// Settings the browser's WebAssembly app starts with besides this server's api address (See
+    /// <see cref="ConfigureBrowserApp"/>). A client setting a test changes through <c>configureTestConfiguration</c> reaches
+    /// the app under Blazor Server, which reads the server's configuration, but not under WebAssembly, which reads its own.
+    /// Set before <see cref="Start"/>.
+    /// </summary>
+    public Dictionary<string, string> BrowserAppConfiguration { get; } = [];
+
+    /// <summary>False only for the server that migrates the database during that very start (See <see cref="TestsAssemblyInitializer"/>).</summary>
+    internal bool WaitsForSharedStart { get; init; } = true;
+
+    private string? environmentBeforeBuild;
+
     /// <summary>
     /// Under localhost rather than an IP: WebAuthn only takes a domain as its relying party id.
     /// </summary>
@@ -97,13 +120,25 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
     /// <param name="configureTestWebAppServices">Overrides Server.Web's services, the client services it hosts included.</param>
     /// <param name="configureTestApiAppServices">Overrides Server.Api's services.</param>
     /// <param name="configureTestConfiguration">Overrides Server.Web's and Server.Api's configuration.</param>
+    /// <param name="configureTestEndpoints">
+    /// Maps endpoints only this test needs on <see cref="WebApp"/>, the origin the app is served from, such as a stand-in for
+    /// a third party the app calls (See <see cref="FakeStatusPage"/>).
+    /// </param>
     public AppTestServer Build(Action<IServiceCollection>? configureTestServices = null,
         Action<IServiceCollection>? configureTestWebAppServices = null,
         Action<IServiceCollection>? configureTestApiAppServices = null,
-        Action<ConfigurationManager>? configureTestConfiguration = null)
+        Action<ConfigurationManager>? configureTestConfiguration = null,
+        Action<IEndpointRouteBuilder>? configureTestEndpoints = null)
     {
         if (webApp != null)
             throw new InvalidOperationException("Server is already built.");
+
+        if (WaitsForSharedStart)
+        {
+            TestsAssemblyInitializer.EnsureStarted();
+        }
+
+        environmentBeforeBuild = AppEnvironment.Current;
 
         //#if (api == "Standalone")
         //#if (IsInsideProjectTemplate)
@@ -117,7 +152,7 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
         //#endif
         webAppBuilder = WebApplication.CreateBuilder(options: new()
         {
-            EnvironmentName = Environments.Development,
+            EnvironmentName = EnvironmentName,
             //#if (api == "Standalone")
             //#if (IsInsideProjectTemplate)
             /*
@@ -145,9 +180,30 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
 
         webAppBuilder.Configuration.AddClientConfigurations(clientEntryAssemblyName: "Boilerplate.Client.Web");
 
+        if (EnvironmentName != Environments.Development)
+        {
+            webAppBuilder.Configuration.AddInMemoryCollection(TestsAssemblyInitializer.ConnectionStrings);
+        }
+
         configureTestConfiguration?.Invoke(webAppBuilder.Configuration);
 
         webAppBuilder.AddTestWebProjectServices();
+
+        //#if (api == "Standalone")
+        //#if (IsInsideProjectTemplate)
+        /*
+        //#endif
+        if (EnvironmentName != Environments.Development)
+        {
+            // Outside Development JwtBearer only reads the discovery document over https, and Server.Api serves it over http here.
+            webAppBuilder.Services.Configure<Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerOptions>(Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerDefaults.AuthenticationScheme,
+                options => options.RequireHttpsMetadata = false);
+        }
+
+        //#if (IsInsideProjectTemplate)
+        */
+        //#endif
+        //#endif
 
         // The HttpClient the app's services get here, the typed api clients among them (See AppClient.HttpClient).
         webAppBuilder.Services.AddTransient(BuildAppHttpClient);
@@ -168,6 +224,8 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
 
         app.ConfigureMiddlewares();
 
+        configureTestEndpoints?.Invoke(app);
+
         return this;
     }
 
@@ -183,15 +241,12 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
         Action<IServiceCollection>? configureTestApiAppServices,
         Action<ConfigurationManager>? configureTestConfiguration)
     {
-        var apiAppBuilder = WebApplication.CreateBuilder(options: new()
+        var apiAppBuilder = this.apiAppBuilder = WebApplication.CreateBuilder(options: new()
         {
-            EnvironmentName = Environments.Development,
+            EnvironmentName = EnvironmentName,
             ApplicationName = typeof(Server.Api.Program).Assembly.GetName().Name,
             ContentRootPath = ProjectDirectoryOf(typeof(Server.Api.Program).Assembly.GetName().Name!)
         });
-        //#if (advancedTests == true)
-        this.apiAppBuilder = apiAppBuilder;
-        //#endif
 
         // The links the api builds (e-mail confirmation, reset password, ...) point at the web app, which is another host here.
         apiAppBuilder.Configuration["WebAppUrl"] = WebAppAddress.ToString();
@@ -200,6 +255,11 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
         AppEnvironment.Set(apiAppBuilder.Environment.EnvironmentName);
 
         apiAppBuilder.Configuration.AddSharedConfigurations();
+
+        if (EnvironmentName != Environments.Development)
+        {
+            apiAppBuilder.Configuration.AddInMemoryCollection(TestsAssemblyInitializer.ConnectionStrings);
+        }
 
         configureTestConfiguration?.Invoke(apiAppBuilder.Configuration);
 
@@ -236,9 +296,19 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
         await WebApp.StartAsync(cancellationToken);
         if (ClientBrowserContext is not null)
         {
-            // Points the app in the browser at this server's api.
-            await ClientBrowserContext.AddInitScriptAsync($"window.startupParams = function() {{ return [ 'ServerAddress={ApiAppAddress}' ]; }};");
+            await ConfigureBrowserApp(ClientBrowserContext);
         }
+    }
+
+    /// <summary>
+    /// Points the WebAssembly app in <paramref name="context"/>'s pages at this server's api, with
+    /// <see cref="BrowserAppConfiguration"/>, through the <c>startupParams</c> Client.Web's Program.cs reads as it starts.
+    /// </summary>
+    public Task ConfigureBrowserApp(IBrowserContext context)
+    {
+        string[] startupParams = [$"ServerAddress={ApiAppAddress}", .. BrowserAppConfiguration.Select(setting => $"{setting.Key}={setting.Value}")];
+
+        return context.AddInitScriptAsync($"window.startupParams = function() {{ return {JsonSerializer.Serialize(startupParams)}; }};");
     }
 
     /// <summary>
@@ -290,6 +360,33 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
                 throw new InvalidOperationException(
                     $"No captured e-mail addressed to '{email}' matched within the timeout. " +
                     $"Captured {store.Captured.Count} e-mail(s) to: [{string.Join(", ", recipients)}].");
+            }
+
+            await Task.Delay(TimeSpan.FromMilliseconds(250), cancellationToken);
+        }
+    }
+
+    /// <summary>
+    /// Returns the newest text message captured for <paramref name="phoneNumber"/>, in E.164 as the app normalizes it, or
+    /// throws after a timeout (See <see cref="TestPhoneService"/>).
+    /// </summary>
+    public async Task<CapturedSms> WaitForCapturedSms(string phoneNumber, CancellationToken cancellationToken)
+    {
+        var store = ApiApp.Services.GetRequiredService<SmsCaptureStore>();
+
+        var deadline = DateTimeOffset.UtcNow + TimeSpan.FromSeconds(30);
+
+        while (true)
+        {
+            var match = store.Captured.Reverse().FirstOrDefault(sms => sms.PhoneNumber == phoneNumber);
+            if (match is not null)
+                return match;
+
+            if (DateTimeOffset.UtcNow >= deadline)
+            {
+                throw new InvalidOperationException(
+                    $"No text message to '{phoneNumber}' was captured within the timeout. " +
+                    $"Captured {store.Captured.Count} message(s) to: [{string.Join(", ", store.Captured.Select(sms => sms.PhoneNumber).Distinct())}].");
             }
 
             await Task.Delay(TimeSpan.FromMilliseconds(250), cancellationToken);
@@ -375,6 +472,11 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
 
     public async ValueTask DisposeAsync()
     {
+        if (environmentBeforeBuild is not null && EnvironmentName != Environments.Development)
+        {
+            AppEnvironment.Set(environmentBeforeBuild);
+        }
+
         await StopAndDispose(webApp);
         //#if (api == "Standalone")
         //#if (IsInsideProjectTemplate)

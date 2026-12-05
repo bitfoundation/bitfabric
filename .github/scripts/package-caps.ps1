@@ -64,7 +64,7 @@ if ($Make) {
         @('--database', 'Sqlite', '--filesStorage', 'S3', '--api', 'Standalone', '--module', 'Admin', '--redis', 'false'),
         @('--database', 'MySql', '--filesStorage', 'AzureBlobStorage', '--api', 'Integrated', '--module', 'Sales', '--redis')
     )
-    $on = @('--captcha', 'reCaptcha', '--multitenant', '--aspire', '--notification', '--sample', '--sentry', '--appInsights', '--signalR', '--offlineDb', '--cloudflare', '--ads', '--brouter', '--advancedTests')
+    $on = @('--captcha', 'reCaptcha', '--multitenant', '--aspire', '--notification', '--sample', '--sentry', '--appInsights', '--signalR', '--offlineDb', '--cloudflare', '--ads', '--brouter')
 
     New-Item -ItemType Directory -Force $Folder | Out-Null
 

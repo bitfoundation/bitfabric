@@ -92,20 +92,6 @@ public partial class HealthCheckRulesTests
         Assert.AreEqual(expectedStatus, result.Status, result.Description);
     }
 
-    /// <summary>
-    /// The template's development AppCertificate must be renewed before generated projects report it (See AppCertificate.md).
-    /// </summary>
-    [TestMethod]
-    public void ShippedAppCertificate_Should_NotBeCloseToExpiry()
-    {
-        using var certificate = X509Certificate2.CreateFromPemFile(Path.Combine(AppContext.BaseDirectory, "AppCertificate.crt"),
-            Path.Combine(AppContext.BaseDirectory, "AppCertificate.key"));
-
-        var result = AppCertificateHealthCheck.Check(certificate, DateTimeOffset.UtcNow);
-
-        Assert.AreEqual(HealthStatus.Healthy, result.Status, $"{result.Description}. Renew the shipped AppCertificate.");
-    }
-
     [TestMethod]
     [DataRow("user", "secret", HealthStatus.Healthy, DisplayName = "Accepted credentials")]
     [DataRow("user", "wrong", HealthStatus.Degraded, DisplayName = "Rejected credentials")]

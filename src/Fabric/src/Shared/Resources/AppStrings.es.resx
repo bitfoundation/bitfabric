@@ -5251,9 +5251,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <data name="NewProjectOptionCaptcha" xml:space="preserve">
     <value>Protección contra bots</value>
   </data>
-    <data name="NewProjectOptionAdvancedTests" xml:space="preserve">
-    <value>Pruebas avanzadas</value>
-  </data>
     <data name="NewProjectOptionIntroLead" xml:space="preserve">
     <value>Las demás opciones de la plantilla del proyecto, cada una con su valor predeterminado. La mayoría de los proyectos nunca las cambian, y tu IA puede cambiar cualquiera de ellas más adelante.</value>
   </data>
@@ -5289,9 +5286,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   </data>
     <data name="NewProjectOptionAdsLead" xml:space="preserve">
     <value>Anuncios con recompensa: la gente ve uno a cambio de algo que tú le das.</value>
-  </data>
-    <data name="NewProjectOptionAdvancedTestsLead" xml:space="preserve">
-    <value>Pruebas automatizadas adicionales, como la de sincronización sin conexión, con la configuración que necesitan.</value>
   </data>
     <data name="NewProjectOptionApiIntegrated" xml:space="preserve">
     <value>Dentro de la aplicación web</value>

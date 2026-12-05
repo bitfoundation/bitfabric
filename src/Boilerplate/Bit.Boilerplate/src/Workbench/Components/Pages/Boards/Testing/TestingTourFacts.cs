@@ -54,17 +54,7 @@ public static class TestingTourFacts
             ]),
             new GuideCode(TestingFacts.Parallel),
             new GuideText("Tests run in parallel, three at a time, each test method on its own. The Playwright tests are the exception: their base class is marked `[DoNotParallelize]`, so they run one after another, as several browsers at once on a small CI runner fail for reasons that aren't the app's."),
-            //#if (advancedTests == true)
-            new GuideText("This project was created with the advanced tests, so beside the four examples it has the template's own tests of each feature, which use the same infrastructure."),
-            //#else
-            //#if (IsInsideProjectTemplate == true)
-            /*
-            //#endif
-            new GuideText("Every project gets the four examples. A project created with `--advancedTests` also gets the template's own tests of each feature, on the same infrastructure, with the packages they need."),
-            //#if (IsInsideProjectTemplate == true)
-            */
-            //#endif
-            //#endif
+            new GuideText("Beside the examples, the project has the template's own tests of each of its features, which use the same infrastructure."),
             new GuideCallout(false, "An AI agent writes them the same way", $"`{TestingFacts.WriteTestsSkillFile}` is the skill an AI agent follows to pick the kind of test a change needs and write it on this infrastructure.")
         ],
         new("place", "You add an Orders feature and its tests. Where do they go?",
@@ -176,17 +166,7 @@ public static class TestingTourFacts
             new GuideText("A test fakes what it can't control or must not reach: the clock, a payment provider, an external api. It replaces that service in `configureTestServices`, with `services.Replace`, a class of its own or a FakeItEasy fake, and leaves the rest of the app as it ships, so the test still catches what goes wrong between the parts."),
             new GuideCode(TestingFacts.Fake),
             new GuideText("`FakeExternalStatistics` is the project's own example: pre-rendering the home page would call nuget.org, so the tests that pre-render it fake that one controller, and every other service is the real one."),
-            //#if (advancedTests == true)
             new GuideText("For time, the test project references `Microsoft.Extensions.TimeProvider.Testing`: create a `FakeTimeProvider` and replace `TimeProvider` with it, as the comment in `SignInTest` shows, then move the clock with `Advance`."),
-            //#else
-            //#if (IsInsideProjectTemplate == true)
-            /*
-            //#endif
-            new GuideText("For time, add the `Microsoft.Extensions.TimeProvider.Testing` package, create a `FakeTimeProvider` and replace `TimeProvider` with it, as the comment in `SignInTest` shows, then move the clock with `Advance`."),
-            //#if (IsInsideProjectTemplate == true)
-            */
-            //#endif
-            //#endif
             new GuideCallout(false, "Writing a test, in order", "A new `AppTestServer`; `Build` with only the fakes the test needs, then `Start`; an `AppClient` per user, or the browser's `Page`; act through the app's own clients or pages; assert on what the user or the api would see.")
         ],
         new("clock", "A code expires after 2 minutes, and your test must see it expire. What do you do?",

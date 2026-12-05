@@ -6,11 +6,11 @@
       "src\\Client\\Boilerplate.Client.Web\\Boilerplate.Client.Web.csproj",
       "src\\LandingPage\\Boilerplate.LandingPage.Client\\Boilerplate.LandingPage.Client.csproj",
       "src\\LandingPage\\Boilerplate.LandingPage.Server\\Boilerplate.LandingPage.Server.csproj",
-//#if (advancedTests == true)
+//#if (IsInsideProjectTemplate == true)
       "src\\LandingPage\\Boilerplate.LandingPage.Tests\\Boilerplate.LandingPage.Tests.csproj",
 //#endif
 //#if (IsInsideProjectTemplate == true)
-      "src\\Internal\\Boilerplate.Tests.E2E\\Boilerplate.Tests.E2E.csproj",
+      "src\\Internal\\Boilerplate.Tests.Internal\\Boilerplate.Tests.Internal.csproj",
 //#endif
 //#if (aspire == true)
       "src\\Server\\Boilerplate.Server.AppHost\\Boilerplate.Server.AppHost.csproj",
@@ -20,7 +20,7 @@
       "src\\Server\\Boilerplate.Server.Web\\Boilerplate.Server.Web.csproj",
       "src\\Shared\\Boilerplate.Shared.csproj",
       "src\\Tests\\Boilerplate.Tests.csproj",
-//#if (advancedTests == true)
+//#if (IsInsideProjectTemplate == true)
       "src\\WorkbenchTests\\Boilerplate.WorkbenchTests.csproj",
 //#endif
       "src\\Workbench\\Boilerplate.Workbench.csproj"

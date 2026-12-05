@@ -42,9 +42,7 @@ public static class WebAuthnFacts
     public const string SignInPanelFile = "src/Client/Boilerplate.Client.Core/Components/Pages/Identity/SignIn/SignInPanel.razor.cs";
     public const string ElevatedAccessModalFile = "src/Client/Boilerplate.Client.Core/Components/Common/ElevatedAccessModal.razor.cs";
     public const string AuthManagerFile = "src/Client/Boilerplate.Client.Core/Infrastructure/Services/AuthManager.cs";
-    //#if (advancedTests == true)
     public const string UiTestFile = "src/Tests/Features/Identity/WebAuthnPasswordlessUITests.cs";
-    //#endif
 
     // ---- The map
 
@@ -596,9 +594,7 @@ public static class WebAuthnFacts
         new(SignInPanelFile),
         new(ElevatedAccessModalFile),
         new(AuthManagerFile),
-        //#if (advancedTests == true)
         new(UiTestFile),
-        //#endif
         new("Fido2NetLib (fido2-net-lib)", "https://github.com/passwordless-lib/fido2-net-lib"),
         new("Web Authentication, W3C", "https://www.w3.org/TR/webauthn-3/")
     ];

@@ -5428,9 +5428,6 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
     <data name="NewProjectOptionCaptcha" xml:space="preserve">
     <value>Beskyttelse mod bots</value>
   </data>
-    <data name="NewProjectOptionAdvancedTests" xml:space="preserve">
-    <value>Avancerede tests</value>
-  </data>
     <data name="NewProjectOptionIntroLead" xml:space="preserve">
     <value>Projektskabelonens øvrige indstillinger, hver sat til sin standard. De fleste projekter ændrer dem aldrig, og din AI kan ændre dem alle senere.</value>
   </data>
@@ -5466,9 +5463,6 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
   </data>
     <data name="NewProjectOptionAdsLead" xml:space="preserve">
     <value>Belønnede reklamer: folk ser en til gengæld for noget, du giver dem.</value>
-  </data>
-    <data name="NewProjectOptionAdvancedTestsLead" xml:space="preserve">
-    <value>Ekstra automatiserede tests, fx testen af offlinesynkronisering, med den opsætning, de kræver.</value>
   </data>
     <data name="NewProjectOptionApiIntegrated" xml:space="preserve">
     <value>Inde i webappen</value>

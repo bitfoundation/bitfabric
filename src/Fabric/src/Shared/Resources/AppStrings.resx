@@ -5365,9 +5365,6 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="NewProjectOptionCaptcha" xml:space="preserve">
     <value>Bot protection</value>
   </data>
-    <data name="NewProjectOptionAdvancedTests" xml:space="preserve">
-    <value>Advanced tests</value>
-  </data>
     <data name="NewProjectOptionIntroLead" xml:space="preserve">
     <value>The project template's other options, each set to its default. Most projects never change them, and your AI can change any of them later.</value>
   </data>
@@ -5403,9 +5400,6 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   </data>
     <data name="NewProjectOptionAdsLead" xml:space="preserve">
     <value>Rewarded ads: people watch one in return for something you give them.</value>
-  </data>
-    <data name="NewProjectOptionAdvancedTestsLead" xml:space="preserve">
-    <value>Extra automated tests, such as the offline sync test, with the setup they need.</value>
   </data>
     <data name="NewProjectOptionApiIntegrated" xml:space="preserve">
     <value>Inside the web app</value>

@@ -9,7 +9,7 @@ namespace Boilerplate.Tests.Features.Categories;
 /// AddOrEditCategoryModal's NavigationLock refuses a navigation while the form is modified, and otherwise closes the
 /// modal. "Modified" is the EditContext's, so a field that commits only on change left an edit that was typed but not
 /// yet blurred looking unmodified: the browser's back button closed the modal and dropped the edit. The deployed
-/// counterpart is Boilerplate.Tests.E2E's UnsavedCategoryTestsBase.
+/// counterpart is Boilerplate.Tests.Internal's UnsavedCategoryTestsBase.
 /// </summary>
 [TestClass, TestCategory("UITest"), Retry(2)]
 public class AddOrEditCategoryModalTests

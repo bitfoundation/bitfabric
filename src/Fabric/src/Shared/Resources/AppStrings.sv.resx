@@ -5251,9 +5251,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <data name="NewProjectOptionCaptcha" xml:space="preserve">
     <value>Botskydd</value>
   </data>
-    <data name="NewProjectOptionAdvancedTests" xml:space="preserve">
-    <value>Avancerade tester</value>
-  </data>
     <data name="NewProjectOptionIntroLead" xml:space="preserve">
     <value>Projektmallens övriga alternativ, vart och ett satt till sitt standardval. De flesta projekt ändrar dem aldrig, och din AI kan ändra vilket som helst av dem senare.</value>
   </data>
@@ -5289,9 +5286,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   </data>
     <data name="NewProjectOptionAdsLead" xml:space="preserve">
     <value>Belönade annonser: folk tittar på en i utbyte mot något du ger dem.</value>
-  </data>
-    <data name="NewProjectOptionAdvancedTestsLead" xml:space="preserve">
-    <value>Extra automatiserade tester, som testet av offlinesynkronisering, med den uppsättning de behöver.</value>
   </data>
     <data name="NewProjectOptionApiIntegrated" xml:space="preserve">
     <value>Inuti webbappen</value>

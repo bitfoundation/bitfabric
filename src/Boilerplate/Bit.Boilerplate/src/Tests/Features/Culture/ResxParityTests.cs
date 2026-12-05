@@ -13,7 +13,7 @@ namespace Boilerplate.Tests.Features.Culture;
 /// whole reason these assertions exist: the failure mode of a machine translator is not a compile error, it is a
 /// value that is subtly wrong in exactly one language, in a resource nobody on the team reads.
 /// <para>
-/// Four invariants, each of which has already been violated at least once:
+/// Three invariants, each of which has already been violated at least once:
 /// </para>
 /// <list type="number">
 /// <item><b>Same keys everywhere.</b> A key missing from one locale falls back to the neutral file, so a single
@@ -22,11 +22,6 @@ namespace Boilerplate.Tests.Features.Culture;
 /// <c>{0}</c> that the neutral value does not have and that the only call site never fills, so Hindi users read a
 /// literal brace. The mirror failure - a translation that <i>drops</i> a placeholder the call site does pass -
 /// silently swallows the value instead.</item>
-/// <item><b>No key declared twice in one file.</b> <c>AiChatPanelPrompt3</c> was once three sibling
-/// <c>&lt;data&gt;</c> elements, one per <c>module</c> branch. Because the branch markers are XML comments, all
-/// three were live XML in this tree: ResGen emitted twenty <c>MSB3568</c> warnings and silently kept the first.
-/// The fix keeps one <c>&lt;data&gt;</c> and moves the branches down to its <c>&lt;value&gt;</c> children, which is
-/// exactly the shape assertion 3 pins.</item>
 /// <item><b>No markup in any value.</b> Nothing renders these strings through <c>MarkupString</c> today, and this
 /// keeps it that way from the other end: a translated value that grows an <c>&lt;a&gt;</c> or an
 /// <c>&lt;img onerror&gt;</c> is a supply-chain injection waiting for the first call site that does.</item>
@@ -125,29 +120,6 @@ public class ResxParityTests
             $"A translated value no longer lines up with the neutral value. Either the call site never fills an extra " +
             $"placeholder (it renders as a literal brace), or it fills one that has been dropped (the value is " +
             $"silently swallowed), or the template branches themselves no longer correspond:" +
-            $"{Environment.NewLine}{string.Join(Environment.NewLine, failures)}");
-    }
-
-    [TestMethod]
-    public void NoResourceFile_Should_DeclareTheSameKeyTwice()
-    {
-        var failures = new List<string>();
-
-        foreach (var file in ResourceFamilies().SelectMany(f => f.AllFiles))
-        {
-            var duplicates = DataElements(file).GroupBy(NameOf)
-                                               .Where(g => g.Count() > 1)
-                                               .Select(g => $"{g.Key} (x{g.Count()})")
-                                               .ToArray();
-
-            if (duplicates.Length > 0)
-                failures.Add($"{Path.GetFileName(file)}: {string.Join(", ", duplicates)}");
-        }
-
-        Assert.IsEmpty(failures,
-            $"A .resx declares the same key more than once. ResGen answers this with MSB3568 and keeps the FIRST " +
-            $"occurrence, so the others are silently discarded. If the intent was one value per template branch, put " +
-            $"the branch markers inside a single <data> element, around its <value> children:" +
             $"{Environment.NewLine}{string.Join(Environment.NewLine, failures)}");
     }
 

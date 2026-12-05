@@ -23,7 +23,6 @@
         "cloudflare": "True",
         "ads": "False",
         "brouter": "True",
-        "theme": "Fluent2",
-        "advancedTests": "False"
+        "theme": "Fluent2"
     }
 }

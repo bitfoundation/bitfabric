@@ -21,7 +21,7 @@ on:
         type: boolean
         default: true
       boilerplate_workbench:
-        description: Boilerplate Workbench tests
+        description: Boilerplate Workbench, landing page and template tree tests
         type: boolean
         default: true
       boilerplate_configurations:
@@ -93,7 +93,7 @@ jobs:
       uses: ./.github/actions/setup-bit-cli
 
     - name: Create project with bit new
-      run: bit new TestPostgreSQL --framework net10.0 --database PostgreSQL --module Sales --signalR --aspire --redis --advancedTests --template-package "$BIT_TEMPLATE_PACKAGE" --yes --no-trust
+      run: bit new TestPostgreSQL --framework net10.0 --database PostgreSQL --module Sales --signalR --aspire --redis --template-package "$BIT_TEMPLATE_PACKAGE" --yes --no-trust
 
     - name: Verify the new project passes its own CI's code checks
       working-directory: TestPostgreSQL
@@ -157,11 +157,6 @@ jobs:
         path: ./TestPostgreSQL/src/Tests/TestResults
         retention-days: 14
 
-    - name: Run landing page tests (InvariantGlobalization)
-      if: ${{ !cancelled() }}
-      working-directory: TestPostgreSQL/src/LandingPage/TestPostgreSQL.LandingPage.Tests
-      run: dotnet test -p:InvariantGlobalization=true
-
   test_boilerplate_mysql:
     name: create project with bit new with mysql and test it
     needs: test_boilerplate_postgres
@@ -190,7 +185,7 @@ jobs:
       uses: ./.github/actions/setup-bit-cli
 
     - name: Create project with bit new
-      run: bit new TestMySql --framework net10.0 --database MySql --module Sales --signalR --aspire --redis --advancedTests --template-package "$BIT_TEMPLATE_PACKAGE" --yes --no-trust
+      run: bit new TestMySql --framework net10.0 --database MySql --module Sales --signalR --aspire --redis --template-package "$BIT_TEMPLATE_PACKAGE" --yes --no-trust
 
     - name: Create appsettings.json for Client.Web
       run: |
@@ -275,7 +270,7 @@ jobs:
       uses: ./.github/actions/setup-bit-cli
 
     - name: Create project with bit new
-      run: bit new TestSqlServer --framework net11.0 --database SqlServer --module Admin --signalR --aspire false --api Standalone --advancedTests --template-package "$BIT_TEMPLATE_PACKAGE" --yes --no-trust
+      run: bit new TestSqlServer --framework net11.0 --database SqlServer --module Admin --signalR --aspire false --api Standalone --template-package "$BIT_TEMPLATE_PACKAGE" --yes --no-trust
 
     - name: Create appsettings.json for Client.Web
       run: |
@@ -328,17 +323,14 @@ jobs:
         path: ./TestSqlServer/src/Tests/TestResults
         retention-days: 14
 
-    - name: Run landing page tests
-      if: ${{ !cancelled() }}
-      working-directory: TestSqlServer/src/LandingPage/TestSqlServer.LandingPage.Tests
-      run: dotnet test
-
     # This job deliberately has no InvariantGlobalization run: Microsoft.Data.SqlClient throws
     # "Globalization Invariant Mode is not supported." out of SqlConnection.Open, so the whole assembly aborts in
     # its initializer before a single browser starts. The PostgreSQL job above covers that configuration.
 
+  # The template's own tree, not a project made from it: the Workbench's and the landing page's tests, which never ship
+  # to a project, and the template's checks that start the test server, with every option's code in at once.
   test_boilerplate_workbench:
-    name: create project with bit new and test its workbench
+    name: test the template's own tree - its workbench, landing page and server checks
     needs: test_boilerplate_mssql
     if: ${{ !cancelled() && inputs.boilerplate_workbench }}
     runs-on: ubuntu-26.04
@@ -363,15 +355,44 @@ jobs:
     - name: Setup bit CLI
       uses: ./.github/actions/setup-bit-cli
 
-    # With the options that add to the Workbench (the Admin dashboard, the ads' upgrade section, the tenants, offline
-    # data and the rest) on, as they are in the template's own source the Workbench tests are written in. The Workbench
-    # reads no database, so the default one is enough.
-    - name: Create project with bit new
-      run: bit new TestWorkbench --framework net11.0 --module Admin --multitenant --signalR --notification --ads --offlineDb --appInsights --advancedTests --template-package "$BIT_TEMPLATE_PACKAGE" --yes --no-trust
+    # About 5 minutes, as in ci-boilerplate, with a time limit of its own well past that. It also installs Playwright's
+    # browsers, which the Workbench's tests use.
+    - name: Set up and build Boilerplate with bit setup
+      run: bit setup src/Boilerplate/Bit.Boilerplate --yes
+      timeout-minutes: 20
+
+    - name: Run landing page tests
+      if: ${{ !cancelled() }}
+      working-directory: src/Boilerplate/Bit.Boilerplate/src/LandingPage/Boilerplate.LandingPage.Tests
+      run: dotnet test
+      timeout-minutes: 15
+
+    - name: Run landing page tests (InvariantGlobalization)
+      if: ${{ !cancelled() }}
+      working-directory: src/Boilerplate/Bit.Boilerplate/src/LandingPage/Boilerplate.LandingPage.Tests
+      run: dotnet test -p:InvariantGlobalization=true
+      timeout-minutes: 15
+
+    # On an in-process test server, with the containers of every database and service the template's tree has at once.
+    - name: Run the template's server checks
+      id: test-template-server
+      if: ${{ !cancelled() }}
+      working-directory: src/Boilerplate/Bit.Boilerplate/src/Internal/Boilerplate.Tests.Internal
+      run: dotnet test --filter "TestCategory=TemplateServer"
+      timeout-minutes: 45
+
+    - name: Upload template server test results on failure
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      if: ${{ !cancelled() && steps.test-template-server.outcome == 'failure' }}
+      with:
+        name: tests-template-server
+        path: ./src/Boilerplate/Bit.Boilerplate/src/Internal/Boilerplate.Tests.Internal/TestResults
+        retention-days: 14
 
     - name: Run Workbench tests
       id: test-workbench
-      working-directory: TestWorkbench/src/WorkbenchTests
+      if: ${{ !cancelled() }}
+      working-directory: src/Boilerplate/Bit.Boilerplate/src/WorkbenchTests
       run: dotnet test
 
     - name: Upload Workbench test results on failure
@@ -379,7 +400,7 @@ jobs:
       if: ${{ !cancelled() && steps.test-workbench.outcome == 'failure' }}
       with:
         name: tests-workbench
-        path: ./TestWorkbench/src/WorkbenchTests/TestResults
+        path: ./src/Boilerplate/Bit.Boilerplate/src/WorkbenchTests/TestResults
         retention-days: 14
 
   build_boilerplate_configurations:

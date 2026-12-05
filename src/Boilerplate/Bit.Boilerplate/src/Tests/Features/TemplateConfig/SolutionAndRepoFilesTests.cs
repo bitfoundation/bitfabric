@@ -1,113 +1,15 @@
-//-:cnd:noEmit
-// Conditional processing is off for this whole file, and the marker above has to stay on the very first line.
-// These tests quote the solution files' own #if guards and template.json conditions verbatim; with processing on,
-// the engine would read those quotes as real directives and truncate the file in every generated project.
-
 namespace Boilerplate.Tests.Features.TemplateConfig;
 
 /// <summary>
-/// Guards the repository-surface files that no build ever validates: the two solution files, the clean scripts and
-/// the browser-embedded shared appsettings. Nothing compiles them, so their defects ship silently - four distinct
-/// instances were found in one review pass (a solution item whose file the template engine had excluded, a
-/// <c>README.MD</c> reference to a file stored as <c>README.md</c>, an unmatched <c>EndProjectSection</c>
-/// that only parser leniency hid, and a clean script that deleted the two git-tracked service worker sources).
+/// Guards the browser-embedded shared appsettings, which no build validates.
 /// <para>
-/// Like <see cref="TemplateConfigurationTests"/>, this runs against the template's own working copy and reports
-/// inconclusive in a generated project (which has no <c>.template.config</c> directory).
+/// This runs against the template's own working copy and reports inconclusive in a generated project (which has no
+/// <c>.template.config</c> directory).
 /// </para>
 /// </summary>
 [TestClass, TestCategory("UnitTest")]
 public class SolutionAndRepoFilesTests
 {
-    /// <summary>Matches a <c>File</c> or <c>Project</c> item's <c>Path</c> attribute in the .slnx.</summary>
-    private static readonly Regex slnxItemPath = new(@"<(?:File|Project)\s+Path=""(?<path>[^""]+)""", RegexOptions.Compiled);
-
-    /// <summary>Matches the project path inside a .sln <c>Project("{...}") = "name", "path", "{guid}"</c> line.</summary>
-    private static readonly Regex slnProjectPath = new(@"=\s*""[^""]+"",\s*""(?<path>[^""]+\.csproj)"",\s*""\{", RegexOptions.Compiled);
-
-    /// <summary>
-    /// Every path either solution file references must exist on disk <b>with exactly the casing it is written in</b>.
-    /// Windows and macOS hide a casing mismatch forever - the maintainers' machines and Windows CI resolve
-    /// <c>README.MD</c> to <c>README.md</c> happily - while every Linux dev container, Codespace and Rider-on-Linux
-    /// user gets a permanently broken solution item. That is exactly how a solution item named <c>README.MD</c> once shipped.
-    /// </summary>
-    [TestMethod]
-    public void EverySolutionFilePath_Should_ExistOnDiskWithExactCasing()
-    {
-        var templateRoot = FindTemplateRoot();
-
-        List<(string Origin, string Path)> referencedPaths = [];
-
-        foreach (var line in File.ReadLines(Path.Combine(templateRoot, "Boilerplate.slnx")))
-        {
-            if (slnxItemPath.Match(line) is { Success: true } match)
-                referencedPaths.Add(("Boilerplate.slnx", match.Groups["path"].Value.Replace("&amp;", "&")));
-        }
-
-        foreach (var rawLine in File.ReadLines(Path.Combine(templateRoot, "Boilerplate.sln")))
-        {
-            var line = rawLine.Trim();
-
-            if (slnProjectPath.Match(line) is { Success: true } project)
-            {
-                referencedPaths.Add(("Boilerplate.sln", project.Groups["path"].Value));
-                continue;
-            }
-
-            // Solution items are written as `path = path`. Requiring both sides to be identical (and free of the
-            // `|` that configuration rows like `Debug|Any CPU = Debug|Any CPU` carry, and of the `{` that nested
-            // project guid pairs start with) is what distinguishes them from every other `lhs = rhs` line.
-            var separator = line.IndexOf('=');
-            if (separator <= 0 || line.Contains('|') || line.StartsWith('{'))
-                continue;
-
-            var left = line[..separator].Trim();
-            var right = line[(separator + 1)..].Trim();
-
-            if (left.Length > 0 && left == right && left.Contains('.'))
-                referencedPaths.Add(("Boilerplate.sln", left));
-        }
-
-        // Non-vacuity: the two files reference ~26 docs, ~14 root items and ~10 projects each.
-        Assert.IsGreaterThan(40, referencedPaths.Count,
-            $"Only {referencedPaths.Count} referenced paths were parsed out of the solution files - the parsing above is no longer matching their format.");
-
-        var missing = referencedPaths
-            .Where(reference => ExistsWithExactCasing(templateRoot, reference.Path) is false)
-            .Select(reference => $"{reference.Origin}: '{reference.Path}'")
-            .ToList();
-
-        Assert.IsEmpty(missing,
-            "These solution entries do not resolve to a file with that exact casing, so on a case-sensitive file " +
-            $"system (Linux dev container, Codespaces) they are dead solution items:{Environment.NewLine}{string.Join(Environment.NewLine, missing)}");
-    }
-
-    /// <summary>
-    /// Every section opened in the .sln must be closed exactly once. Visual Studio and <c>dotnet sln</c> tolerate an
-    /// unmatched <c>EndProjectSection</c> - one shipped for months - so leniency, not correctness, is all that keeps
-    /// a malformed solution working, and stricter third-party parsers get to be the first to notice.
-    /// </summary>
-    [TestMethod]
-    public void SolutionFileSections_Should_BeBalanced()
-    {
-        var templateRoot = FindTemplateRoot();
-
-        var lines = File.ReadAllLines(Path.Combine(templateRoot, "Boilerplate.sln")).Select(line => line.Trim()).ToArray();
-
-        int Openers(string keyword) => lines.Count(line => line.StartsWith($"{keyword}(", StringComparison.Ordinal));
-        int Closers(string keyword) => lines.Count(line => line == keyword);
-
-        // Non-vacuity: the solution declares several item folders, each with one ProjectSection.
-        Assert.IsGreaterThan(3, Openers("ProjectSection"), "Almost no ProjectSection lines were found - the .sln is not being read as expected.");
-
-        Assert.AreEqual(Openers("Project"), Closers("EndProject"),
-            "The .sln opens a different number of Project blocks than it closes.");
-        Assert.AreEqual(Openers("ProjectSection"), Closers("EndProjectSection"),
-            "The .sln opens a different number of ProjectSections than it closes - a stray or missing EndProjectSection.");
-        Assert.AreEqual(Openers("GlobalSection"), Closers("EndGlobalSection"),
-            "The .sln opens a different number of GlobalSections than it closes.");
-    }
-
     /// <summary>
     /// <c>src/Shared/appsettings*.json</c> is embedded into <c>Boilerplate.Shared.dll</c>
     /// (<c>Boilerplate.Shared.csproj</c>'s <c>EmbeddedResource</c> rule), and browsers download that assembly as part
@@ -151,30 +53,6 @@ public class SolutionAndRepoFilesTests
             $"visitor downloads. Move them to Server.Api/Server.Web appsettings or environment variables:{Environment.NewLine}{string.Join(Environment.NewLine, filled)}");
     }
 
-    /// <summary>
-    /// True when every segment of <paramref name="relativePath"/> matches an on-disk entry with ordinal (case-exact)
-    /// comparison - which is what a case-sensitive file system requires, and what <see cref="File.Exists(string)"/>
-    /// on Windows cannot answer.
-    /// </summary>
-    private static bool ExistsWithExactCasing(string root, string relativePath)
-    {
-        var current = root;
-
-        foreach (var segment in relativePath.Split('/', '\\'))
-        {
-            var match = Directory.Exists(current)
-                ? Directory.EnumerateFileSystemEntries(current).FirstOrDefault(entry => string.Equals(Path.GetFileName(entry), segment, StringComparison.Ordinal))
-                : null;
-
-            if (match is null)
-                return false;
-
-            current = match;
-        }
-
-        return true;
-    }
-
     private static string FindTemplateRoot()
     {
         var (templateRoot, template) = LoadTemplateJson();
@@ -183,9 +61,8 @@ public class SolutionAndRepoFilesTests
     }
 
     /// <summary>
-    /// Finds the template root by walking up from the test binaries, exactly as
-    /// <see cref="TemplateConfigurationTests"/> does. <c>template.json</c> carries <c>//</c> comments, so it is not
-    /// strict JSON.
+    /// Finds the template root by walking up from the test binaries. <c>template.json</c> carries <c>//</c> comments,
+    /// so it is not strict JSON.
     /// </summary>
     private static (string TemplateRoot, JsonDocument Template) LoadTemplateJson()
     {

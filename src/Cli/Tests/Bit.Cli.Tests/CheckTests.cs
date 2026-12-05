@@ -56,6 +56,7 @@ public class CheckTests
         StringAssert.Contains(host.FlatOutput, "Contoso.Tests has failing tests");
         StringAssert.Contains(host.FlatOutput, "Not ready yet");
         Assert.IsFalse(host.Runner.Calls.Any(c => c.WorkingDirectory?.Contains("E2E", StringComparison.Ordinal) is true), "End-to-end tests run against a deployed app.");
+        Assert.IsFalse(host.Runner.Calls.Any(c => c.WorkingDirectory?.Contains("Contoso.Tests.Internal", StringComparison.Ordinal) is true), "The tests under src/Internal never ship, and some run against a deployed app.");
     }
 
     [TestMethod]
@@ -71,7 +72,7 @@ public class CheckTests
             Path.Combine(project, "src", "Server", "Contoso.Server.Api", "Program.cs")
         ]);
 
-        Assert.HasCount(1, tests, "The end-to-end tests aren't run.");
+        Assert.AreEqual("Contoso.Tests.csproj", Path.GetFileName(tests.Single()), "The end-to-end tests and the ones under src/Internal aren't run.");
         Assert.AreEqual("ProductsPageTests", related.Single().Classes.Single());
         Assert.AreEqual("FullyQualifiedName~.ProductsPageTests.", related.Single().Filter);
         CollectionAssert.AreEquivalent(new[] { "ProductsPage" }, ProjectCheck.DeclaredNames("ProductsPage.razor.cs").ToArray());
@@ -95,7 +96,8 @@ public class CheckTests
         Write(Path.Combine(project, "src", "Tests", "Features", "Products", "ProductControllerTests.cs"), "[TestClass] public class ProductControllerTests { [TestMethod] public void Create_Should_Save() { var client = new ProductController(); } }");
         Write(Path.Combine(project, "src", "Tests", "Features", "Products", "ProductsPageTests.cs"), "[TestClass] public partial class ProductsPageTests { [TestMethod] public void Opens() => Render<ProductsPage>(); }");
         Write(Path.Combine(project, "src", "Tests", "Features", "Identity", "SignInTests.cs"), "[TestClass] public class SignInTests { [TestMethod] public void SignsIn() { } }");
-        Write(Path.Combine(project, "src", "Internal", "Contoso.Tests.E2E", "Contoso.Tests.E2E.csproj"), "<Project Sdk=\"MSTest.Sdk/4.0.0\" />");
+        Write(Path.Combine(project, "src", "Internal", "Contoso.Tests.Internal", "Contoso.Tests.Internal.csproj"), "<Project Sdk=\"MSTest.Sdk/4.0.0\" />");
+        Write(Path.Combine(project, "src", "Contoso.Tests.E2E", "Contoso.Tests.E2E.csproj"), "<Project Sdk=\"MSTest.Sdk/4.0.0\" />");
         return project;
     }
 

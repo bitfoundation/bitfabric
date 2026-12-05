@@ -5251,9 +5251,6 @@
     <data name="NewProjectOptionCaptcha" xml:space="preserve">
     <value>बॉट से सुरक्षा</value>
   </data>
-    <data name="NewProjectOptionAdvancedTests" xml:space="preserve">
-    <value>उन्नत टेस्ट</value>
-  </data>
     <data name="NewProjectOptionIntroLead" xml:space="preserve">
     <value>प्रोजेक्ट टेम्पलेट के बाकी विकल्प, हर एक अपने डिफ़ॉल्ट पर। ज़्यादातर प्रोजेक्ट इन्हें कभी नहीं बदलते, और आपका AI इनमें से किसी को भी बाद में बदल सकता है।</value>
   </data>
@@ -5289,9 +5286,6 @@
   </data>
     <data name="NewProjectOptionAdsLead" xml:space="preserve">
     <value>रिवॉर्डेड विज्ञापन: लोग एक विज्ञापन देखते हैं और बदले में आप उन्हें कुछ देते हैं।</value>
-  </data>
-    <data name="NewProjectOptionAdvancedTestsLead" xml:space="preserve">
-    <value>अतिरिक्त स्वचालित टेस्ट, जैसे ऑफ़लाइन सिंक टेस्ट, ज़रूरी सेटअप के साथ।</value>
   </data>
     <data name="NewProjectOptionApiIntegrated" xml:space="preserve">
     <value>वेब ऐप के अंदर</value>

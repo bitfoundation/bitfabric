@@ -21,7 +21,6 @@ public static class NewProjectOptionTexts
         "cloudflare" => "Cloudflare",
         "brouter" => "bit Brouter",
         "ads" => "Google Ads",
-        "advancedTests" => localizer[nameof(AppStrings.NewProjectOptionAdvancedTests)],
         _ => name
     };
 
@@ -39,7 +38,6 @@ public static class NewProjectOptionTexts
         "cloudflare" => localizer[nameof(AppStrings.NewProjectOptionCloudflareLead)],
         "brouter" => localizer[nameof(AppStrings.NewProjectOptionBrouterLead)],
         "ads" => localizer[nameof(AppStrings.NewProjectOptionAdsLead)],
-        "advancedTests" => localizer[nameof(AppStrings.NewProjectOptionAdvancedTestsLead)],
         _ => (string?)null
     };
 

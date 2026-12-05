@@ -12,8 +12,8 @@
         <PackageReference Condition=" '$(aspire)' == 'true' OR '$(aspire)' == '' " Include="Aspire.Hosting.Testing" />
         <PackageReference Include="Bit.BlazorES2019" />
         <PackageReference Include="FakeItEasy" />
-        <PackageReference Condition=" '$(advancedTests)' == 'true' OR '$(advancedTests)' == '' " Include="Microsoft.Extensions.TimeProvider.Testing" />
-        <PackageReference Condition=" '$(advancedTests)' == 'true' OR '$(advancedTests)' == '' " Include="Otp.NET" />
+        <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
+        <PackageReference Include="Otp.NET" />
         <PackageReference Include="Microsoft.Playwright.MSTest.v4" />
         <PackageReference Include="bunit" />
         <PackageReference Include="MSTest" />
@@ -52,7 +52,7 @@
         <Using Include="Microsoft.Playwright" />
         <Using Include="Microsoft.Playwright.MSTest" />
         <Using Include="FakeItEasy" />
-        <Using Condition=" '$(advancedTests)' == 'true' OR '$(advancedTests)' == '' " Include="Boilerplate.Tests.Infrastructure.Components" />
+        <Using Include="Boilerplate.Tests.Infrastructure.Components" />
     </ItemGroup>
 
 </Project>

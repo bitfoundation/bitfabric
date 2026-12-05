@@ -53,16 +53,6 @@ infrastructure is the Automated testing board, `/boards/automated-testing` in th
   user does - `GetByRole`, `GetByLabel`, `GetByPlaceholder` - with the app's own `AppStrings` text, and asserts with
   `Expect`, which waits until the page gets there. Never wait with `Task.Delay`.
 - **A component**: `server.CreateBunitContext()` renders it against the running server.
-<!--#if (advancedTests == true)-->
-- **The Workbench**: its tests are in `src/WorkbenchTests`, built the same way: `WorkbenchTestServer` runs it in-process,
-  `WorkbenchPageTest` opens it in a browser and `WorkbenchBunit.Create()` renders its components. A change to
-  `src/Workbench` gets its test there, and `dotnet test` in that folder runs them. A browser test runs on each surface
-  the feature has: a phone or a desktop screen, with an agent or without one. `WorkbenchSurface.cs` has the attributes
-  that do it, so one test body runs four times and an `if` covers only what really differs; it presses with a finger on
-  a phone, and checks the page itself changed, not only its address.
-- **The landing page**: its tests are in `src/LandingPage/Boilerplate.LandingPage.Tests`. `LandingTestServer` runs it
-  in-process and a test reads the prerendered HTML the way a crawler does, so a change there needs no browser.
-<!--#endif-->
 - A comment above a test says why it exists when its name can't: the defect it guards against, or why this kind of
   test rather than another.
 - A new test isn't described in `.docs` or a board. The Automated testing board introduces one example of each kind - a unit test, an integration
@@ -75,10 +65,6 @@ infrastructure is the Automated testing board, `/boards/automated-testing` in th
   `AGENTS.md` section 6 says.
 - A failure's message and stack trace are in the output and in the trx report under `src/Tests/TestResults`, and a UI
   test that failed on a retry leaves a video of it there.
-<!--#if (advancedTests == true)-->
-- A Workbench browser test that failed leaves a screenshot of its page, views included, under
-  `src/WorkbenchTests/TestResults/Screenshots`.
-<!--#endif-->
 - A test that fails only now and then has a cause too: find what it races with rather than adding a delay.
 - CI runs the whole suite on GitHub, in each CD before it deploys. Before a pull request, run the tests that cover the
   change here.

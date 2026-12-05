@@ -49,9 +49,6 @@ public static class LandingFacts
     public const string AppHostFile = "src/Server/Boilerplate.Server.AppHost/Program.cs";
     public const string CdFile = ".github/workflows/cd-template.yml";
     //#endif
-    //#if (advancedTests == true)
-    public const string TestsFolder = "src/LandingPage/Boilerplate.LandingPage.Tests";
-    //#endif
 
     public static readonly LandingMapPart[] Map =
     [
@@ -353,9 +350,6 @@ public static class LandingFacts
         //#if (aspire == true)
         new(AppHostFile),
         new(CdFile),
-        //#endif
-        //#if (advancedTests == true)
-        new(TestsFolder),
         //#endif
         new(SkillFile)
     ];

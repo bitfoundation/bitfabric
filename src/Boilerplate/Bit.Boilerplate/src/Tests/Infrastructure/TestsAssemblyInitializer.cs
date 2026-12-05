@@ -10,45 +10,76 @@ using Microsoft.Data.Sqlite;
 
 namespace Boilerplate.Tests.Infrastructure;
 
+/// <summary>
+/// What every test server shares - the migrated database and what it runs on - started once, by the first
+/// <see cref="AppTestServer"/> that builds rather than before the first test. A run whose tests build no server, such as
+/// <c>dotnet test --filter TestCategory=FastTest</c>, starts nothing.
+/// </summary>
 [TestClass]
 public partial class TestsAssemblyInitializer
 {
+    private static readonly Lazy<Task> start = new(() => Task.Run(Start));
+
     //#if (aspire == true)
     private static DistributedApplication? aspireApp;
 
     /// <summary>
-    /// The running Aspire host - with real backing containers such as Redis
-    /// Started by <see cref="RunAspireHost"/> during assembly initialization.
+    /// The running Aspire host - with real backing containers such as Redis - started on first use (See <see cref="RunAspireHost"/>).
     /// </summary>
-    internal static DistributedApplication AspireApp => aspireApp ?? throw new InvalidOperationException();
+    internal static DistributedApplication AspireApp
+    {
+        get
+        {
+            EnsureStarted();
+            return aspireApp!;
+        }
+    }
     //#endif
 
-    [AssemblyInitialize]
-    public static async Task Initialize(TestContext testContext)
+    /// <summary>
+    /// The connection strings the database was migrated with, for a server built outside Development (See
+    /// <see cref="AppTestServer.EnvironmentName"/>), whose configuration has no appsettings.Development.json. All of them
+    /// but smtp, whose sample there the app refuses outside Development.
+    /// </summary>
+    internal static IReadOnlyDictionary<string, string?> ConnectionStrings { get; private set; } = new Dictionary<string, string?>();
+
+    /// <summary>
+    /// Runs the start once, whichever test server asks first, and holds the others until it is done: the suite runs its
+    /// tests in parallel, and <see cref="AppTestServer.Build"/>, which is synchronous, reads the connection strings it puts
+    /// in the environment. A start that failed fails every server after it with the same exception. A test assembly that
+    /// references this one gets the same start through its own servers.
+    /// </summary>
+    internal static void EnsureStarted() => start.Value.GetAwaiter().GetResult();
+
+    private static async Task Start()
     {
         //#if (aspire == true)
-        await RunAspireHost(testContext);
+        await RunAspireHost(CancellationToken.None);
         //#endif
-        await using var testServer = new AppTestServer();
 
-        await testServer.Build().Start(testContext.CancellationToken);
+        await using var testServer = new AppTestServer { WaitsForSharedStart = false };
+
+        await testServer.Build().Start(CancellationToken.None);
 
         await InitializeDatabase(testServer);
+
+        ConnectionStrings = testServer.ApiApp.Configuration.GetSection("ConnectionStrings").GetChildren()
+            .Where(connectionString => connectionString.Key is not "smtp" && connectionString.Value is not null)
+            .ToDictionary(connectionString => connectionString.Path, connectionString => connectionString.Value);
     }
 
     //#if (aspire == true)
     /// <summary>
     /// Aspire.Hosting.Testing executes the complete application, including dependencies like databases,
     /// closely mimicking a production environment. However, it has a limitation: backend services cannot
-    /// be overridden in tests if needed, unlike <see cref="AppTestServer"/> used in <see cref="UITests"/>
-    /// and <see cref="IntegrationTests"/>. The code below runs the Aspire app without the server web
-    /// project, retrieves necessary connection strings (e.g., database connection string), and passes
-    /// them to <see cref="AppTestServer"/>, so you can override services in the server project.
+    /// be overridden in tests if needed, unlike <see cref="AppTestServer"/>. The code below runs the Aspire app
+    /// without the server projects, retrieves the necessary connection strings (e.g., the database's), and passes
+    /// them to <see cref="AppTestServer"/>, so a test can override services in the server projects.
     /// </summary>
-    private static async Task RunAspireHost(TestContext testContext)
+    private static async Task RunAspireHost(CancellationToken cancellationToken)
     {
         var aspireAppBuilder = await DistributedApplicationTestingBuilder
-            .CreateAsync<Program>(testContext.CancellationToken);
+            .CreateAsync<Program>(cancellationToken);
 
         foreach (var res in aspireAppBuilder.Resources.Where(r => r is ProjectResource or IResourceWithParent<ProjectResource>).ToList())
             aspireAppBuilder.Resources.Remove(res);
@@ -67,30 +98,30 @@ public partial class TestsAssemblyInitializer
             aspireAppBuilder.Resources.Remove(res);
         }
 
-        aspireApp = await aspireAppBuilder.BuildAsync(testContext.CancellationToken);
+        var app = aspireApp = await aspireAppBuilder.BuildAsync(cancellationToken);
 
-        await aspireApp.StartAsync(testContext.CancellationToken);
+        await app.StartAsync(cancellationToken);
 
         foreach (var connectionString in aspireAppBuilder.Resources.OfType<IResourceWithConnectionString>())
         {
-            Environment.SetEnvironmentVariable($"ConnectionStrings__{connectionString.Name}", await aspireApp.GetConnectionStringAsync(connectionString.Name, testContext.CancellationToken));
+            Environment.SetEnvironmentVariable($"ConnectionStrings__{connectionString.Name}", await app.GetConnectionStringAsync(connectionString.Name, cancellationToken));
             // Running, finished, or in the error state, where a resource that couldn't set itself up stays.
-            var state = (await aspireApp.ResourceNotifications.WaitForResourceAsync(connectionString.Name, e => e.Snapshot.State?.Style == KnownResourceStateStyles.Error
-                || e.Snapshot.State?.Text is { } text && (text == KnownResourceStates.Running || KnownResourceStates.TerminalStates.Contains(text)), testContext.CancellationToken)).Snapshot.State!;
+            var state = (await app.ResourceNotifications.WaitForResourceAsync(connectionString.Name, e => e.Snapshot.State?.Style == KnownResourceStateStyles.Error
+                || e.Snapshot.State?.Text is { } text && (text == KnownResourceStates.Running || KnownResourceStates.TerminalStates.Contains(text)), cancellationToken)).Snapshot.State!;
 
             if (state.Style == KnownResourceStateStyles.Error)
                 throw new InvalidOperationException($"{connectionString.Name} couldn't start: {state.Text}");
         }
 
-        using var healthBudget = CancellationTokenSource.CreateLinkedTokenSource(testContext.CancellationToken);
+        using var healthBudget = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         healthBudget.CancelAfter(TimeSpan.FromSeconds(10));
 
         try
         {
             await Task.WhenAll(aspireAppBuilder.Resources.OfType<IResourceWithConnectionString>()
-                .Select(resource => AspireApp.ResourceNotifications.WaitForResourceHealthyAsync(resource.Name, healthBudget.Token)));
+                .Select(resource => app.ResourceNotifications.WaitForResourceHealthyAsync(resource.Name, healthBudget.Token)));
         }
-        catch (OperationCanceledException) when (testContext.CancellationToken.IsCancellationRequested is false)
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested is false)
         {
         }
     }
@@ -124,6 +155,10 @@ public partial class TestsAssemblyInitializer
     }
 
     //#if (aspire == true)
+    /// <summary>
+    /// Stops the Aspire host, if a test server started it. A test assembly that references this one calls it from its own
+    /// [AssemblyCleanup], since MSTest runs only the test assembly's.
+    /// </summary>
     [AssemblyCleanup]
     public static async Task Cleanup()
     {
@@ -131,6 +166,7 @@ public partial class TestsAssemblyInitializer
         {
             await aspireApp.StopAsync();
             await aspireApp.DisposeAsync();
+            aspireApp = null;
         }
     }
     //#endif

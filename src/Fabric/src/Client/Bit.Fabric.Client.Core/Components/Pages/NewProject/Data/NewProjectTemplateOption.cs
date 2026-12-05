@@ -37,7 +37,6 @@ public sealed record NewProjectTemplateOption(string Name, NewProjectOptionKind 
         new("cloudflare", NewProjectOptionKind.Toggle, "true", "true", []) { IsTechnical = true },
         new("brouter", NewProjectOptionKind.Toggle, "true", "true", []),
         new("ads", NewProjectOptionKind.Toggle, "false", "false", []),
-        new("advancedTests", NewProjectOptionKind.Toggle, "false", "false", []),
         // The last item of the section.
         new("theme", NewProjectOptionKind.Choice, "Fluent2", "Fluent2", ["Fluent2", "Fluent", "Cupertino", "Material"])
     ];

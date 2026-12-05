@@ -1,5 +1,6 @@
 //+:cnd:noEmit
 using Boilerplate.Server.Api.Features.Identity.Services;
+using Boilerplate.Server.Api.Infrastructure.Services;
 using Hangfire;
 using Hangfire.EntityFrameworkCore;
 
@@ -36,6 +37,11 @@ public static partial class WebApplicationBuilderExtensions
             services.AddSingleton<EmailCaptureStore>();
             services.RemoveAll<IdentityEmailService>();
             services.AddScoped<IdentityEmailService, TestIdentityEmailService>();
+
+            // The same for the codes the app texts (See TestPhoneService).
+            services.AddSingleton<SmsCaptureStore>();
+            services.RemoveAll<PhoneService>();
+            services.AddScoped<PhoneService, TestPhoneService>();
 
             EFCoreStorage? storage = null;
 

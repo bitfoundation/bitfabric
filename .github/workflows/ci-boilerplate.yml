@@ -1,7 +1,8 @@
 name: ci-boilerplate
 
-# Packs bit Boilerplate, then sets up and builds the template itself with this checkout's bit CLI, and checks its
-# formatting. By hand it can take the libraries from bitplatform's newest prerelease run instead of nuget.org.
+# Packs bit Boilerplate, then sets up and builds the template itself with this checkout's bit CLI, checks its
+# formatting and runs its tests that need no server or container: the fast ones of src/Tests and the checks of the
+# template's own tree. By hand it can take the libraries from bitplatform's newest prerelease run instead of nuget.org.
 on:
   pull_request:
     paths:
@@ -67,8 +68,23 @@ jobs:
     # It takes about 5 minutes here, and has a time limit of its own well past that, so a step that gets stuck fails under
     # its own name instead of running to the job's limit.
     - name: Set up and build Boilerplate with bit setup
+      id: build
       run: bit setup src/Boilerplate/Bit.Boilerplate --platforms android --no-browsers --yes -p:EnforceCodeStyleInBuild=true
       timeout-minutes: 20
 
     - name: Verify formatting
       run: dotnet format whitespace src/Boilerplate/Bit.Boilerplate/Boilerplate.slnx --verify-no-changes
+
+    # The unit, bUnit and rule tests, which start neither Aspire nor the test server.
+    - name: Run the fast tests
+      if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+      working-directory: src/Boilerplate/Bit.Boilerplate/src/Tests
+      run: dotnet test --filter "TestCategory=FastTest"
+      timeout-minutes: 15
+
+    # template.json, the solution files and the docs, checked in the template's own tree.
+    - name: Run the template's checks
+      if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+      working-directory: src/Boilerplate/Bit.Boilerplate/src/Internal/Boilerplate.Tests.Internal
+      run: dotnet test --filter "TestCategory=Template"
+      timeout-minutes: 15

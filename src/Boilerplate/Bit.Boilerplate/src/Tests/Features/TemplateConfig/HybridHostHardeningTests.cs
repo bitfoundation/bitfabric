@@ -96,28 +96,6 @@ public class HybridHostHardeningTests
     }
 
     /// <summary>
-    /// Both pipelines write the android release keystore into <c>src/Client/Boilerplate.Client.Maui/</c>, and
-    /// a developer reproducing a signed build locally puts their own there. A `git add .` then
-    /// commits the play store upload key, which cannot be quietly rotated once it is public - recovery needs a
-    /// Google-assisted key reset.
-    /// </summary>
-    [TestMethod]
-    [DataRow("*.keystore")]
-    [DataRow("*.jks")]
-    [DataRow("*.p12")]
-    [DataRow("*.p8")]
-    [DataRow("*.pfx")]
-    public void GitIgnore_Should_CoverSigningMaterial(string pattern)
-    {
-        var gitIgnore = ReadTemplateFile(".gitignore");
-
-        Assert.Contains(line => line.Trim() == pattern, gitIgnore.Split('\n'),
-            $".gitignore has no '{pattern}' rule. cd-template.yml materialises " +
-            "Boilerplate.keystore into a tracked source directory, and the documented local workflow puts a real one " +
-            "at the same path.");
-    }
-
-    /// <summary>
     /// The android <c>versionCode</c> is derived from <c>$(Version)</c> by a regex in the MAUI csproj. Anchoring that
     /// regex at the end - which is how it shipped - makes <c>1.0.3.4</c> and <c>1.0.3-rc1</c> fail to match, and the
     /// csproj turns a miss into patch <c>0</c> <b>silently</b>. Two consecutive releases then produce the same
@@ -272,8 +250,7 @@ public class HybridHostHardeningTests
     }
 
     /// <summary>
-    /// Walks up from the test assembly to the directory that owns <c>.template.config/template.json</c>, which is the
-    /// same anchor <c>SourceNameLeakTests</c> and <c>TemplateConfigurationTests</c> use.
+    /// Walks up from the test assembly to the directory that owns <c>.template.config/template.json</c>.
     /// </summary>
     private static string GetTemplateRoot()
     {
