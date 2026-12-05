@@ -524,7 +524,7 @@ Each account signed in on a device has a row of its own, so a push about an acco
 
 ### Turning Push Notifications On
 
-Each platform needs credentials of its own, none of them in the repository. For Test and Production, `bit pipeline` asks for them and stores them as the environment's secrets, which the CD writes into the server's settings (`.docs/16`). In development, set the same settings with `dotnet user-secrets set "<Section>:<Key>" "<value>"` in the server project. Each `.p8` and service account file can be downloaded only once, so keep them somewhere safe, outside the repository.
+Each platform needs credentials of its own, none of them in the repository. For Test and Production, `bit pipeline` asks for them and stores them as the environment's secrets, which the CD writes into the server's settings (the CI/CD board, `/boards/ci-cd` in the Workbench). In development, set the same settings with `dotnet user-secrets set "<Section>:<Key>" "<value>"` in the server project. Each `.p8` and service account file can be downloaded only once, so keep them somewhere safe, outside the repository.
 
 **Web**: nothing to make. `bit pipeline` creates the VAPID key pair (`PUBLIC_VAPIDKEY`, `PRIVATE_VAPIDKEY`) and asks for `VAPID_SUBJECT`; `bit keys vapid` prints a pair for elsewhere. On iPhone and iPad, web push reaches only a web app added to the Home Screen, on iOS and iPadOS 16.4 or later, and the app asks for permission only after a tap ([WebKit](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/)). A page in a Safari tab gets none.
 

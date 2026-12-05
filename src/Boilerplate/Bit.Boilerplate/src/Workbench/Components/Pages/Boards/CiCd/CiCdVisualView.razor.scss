@@ -1,0 +1,374 @@
+@import '../../../../../Client/Boilerplate.Client.Core/Styles/abstracts/_media-queries.scss';
+@import '../../../../../Client/Boilerplate.Client.Core/Styles/abstracts/_bit-css-variables.scss';
+
+// Calm: the theme's neutrals on a dotted canvas, the board's tone for what runs and for the new version.
+.visual {
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    border: 1px solid $bit-color-border-tertiary;
+    background: radial-gradient(color-mix(in srgb, #{$bit-color-foreground-primary} 7%, transparent) 1px, transparent 1.5px) 0 0 / 1.375rem 1.375rem,
+                $bit-color-background-secondary;
+
+    @include lt-md {
+        padding: 1rem;
+    }
+}
+
+code {
+    font-size: 0.8125rem;
+    overflow-wrap: anywhere;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.out-label {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $bit-color-foreground-tertiary;
+}
+
+.step-icon {
+    --bit-Icon-size: 1rem;
+    --bit-Icon-color: var(--tone);
+    width: 2rem;
+    height: 2rem;
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 0.625rem;
+    background-color: color-mix(in srgb, var(--tone) 12%, transparent);
+}
+
+// ---- Pipeline: the rows of jobs down the page, each joined to the next by the tone's line.
+.tiers {
+    margin: 0;
+    padding: 0;
+    gap: 1.25rem;
+    display: flex;
+    list-style: none;
+    flex-direction: column;
+}
+
+.tier {
+    gap: 0.5rem;
+    display: flex;
+    position: relative;
+    flex-direction: column;
+
+    &:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        width: 2px;
+        height: 1.25rem;
+        bottom: -1.25rem;
+        inset-inline-start: 1.25rem;
+        background-color: var(--tone);
+    }
+}
+
+.jobs {
+    gap: 0.625rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+}
+
+.job {
+    gap: 0.25rem;
+    display: flex;
+    padding: 0.75rem 0.875rem;
+    flex-direction: column;
+    border-radius: 0.875rem;
+    border: 1px solid $bit-color-border-tertiary;
+    border-inline-start: 3px solid var(--tone);
+    background-color: $bit-color-background-primary;
+
+    &.off {
+        border-style: dashed;
+        border-inline-start-width: 1px;
+        background-color: transparent;
+    }
+}
+
+.job-head {
+    gap: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.job-name {
+    font-weight: 600;
+    overflow-wrap: normal;
+    color: $bit-color-foreground-primary;
+}
+
+.job-where {
+    font-size: 0.75rem;
+    color: $bit-color-foreground-tertiary;
+}
+
+.job-note {
+    font-size: 0.8125rem;
+    color: $bit-color-foreground-secondary;
+}
+
+.badge {
+    flex-shrink: 0;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    padding: 0.0625rem 0.5rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+    color: $bit-color-foreground-secondary;
+    border: 1px solid $bit-color-border-secondary;
+}
+
+// ---- Lanes: each way to an environment, its steps left to right, joined by chevrons; down the page on a phone.
+.lanes {
+    gap: 1.25rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.lane {
+    gap: 0.625rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.lane-title {
+    gap: 0.625rem;
+    display: flex;
+    font-weight: 600;
+    align-items: center;
+    color: $bit-color-foreground-primary;
+}
+
+.lane-steps {
+    margin: 0;
+    padding: 0;
+    gap: 1.25rem;
+    display: grid;
+    list-style: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+
+    @include lt-md {
+        gap: 0.875rem;
+        grid-auto-flow: row;
+    }
+}
+
+.lane-step {
+    gap: 0.25rem;
+    display: flex;
+    position: relative;
+    padding: 0.625rem 0.75rem;
+    flex-direction: column;
+    border-radius: 0.75rem;
+    border: 1px solid $bit-color-border-tertiary;
+    background-color: $bit-color-background-primary;
+
+    strong {
+        font-size: 0.8125rem;
+        color: $bit-color-foreground-primary;
+    }
+
+    &:last-child {
+        border-color: var(--tone);
+    }
+
+    // The chevron to the next step: to its side, or under it on a phone.
+    &:not(:last-child)::after {
+        content: "›";
+        position: absolute;
+        top: 50%;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--tone);
+        transform: translateY(-50%);
+        inset-inline-end: -0.9rem;
+
+        @include lt-md {
+            top: auto;
+            bottom: -0.95rem;
+            inset-inline-end: auto;
+            inset-inline-start: 1rem;
+            transform: rotate(90deg);
+        }
+    }
+}
+
+.lane-detail {
+    font-size: 0.75rem;
+    overflow-wrap: anywhere;
+    color: $bit-color-foreground-secondary;
+}
+
+// ---- Deploy: each step, and which version users reach while it runs.
+.deploy {
+    gap: 0.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.deploy-row {
+    gap: 0.75rem;
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) 8.5rem;
+
+    // On a phone the version users reach sits under its step, saying so itself.
+    @include lt-md {
+        gap: 0.375rem;
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.deploy-heads {
+    padding-inline: 0.875rem;
+
+    @include lt-md {
+        display: none;
+    }
+}
+
+.serving-lead {
+    display: none;
+
+    @include lt-md {
+        display: inline;
+    }
+}
+
+.deploy-step {
+    gap: 0.75rem;
+    display: flex;
+    padding: 0.625rem 0.875rem;
+    align-items: flex-start;
+    border-radius: 0.875rem;
+    border: 1px solid $bit-color-border-tertiary;
+    background-color: $bit-color-background-primary;
+}
+
+.deploy-text {
+    gap: 0.125rem;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+
+    strong {
+        font-size: 0.875rem;
+        color: $bit-color-foreground-primary;
+    }
+}
+
+.deploy-note {
+    font-size: 0.8125rem;
+    color: $bit-color-foreground-secondary;
+}
+
+.serving {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: center;
+    padding: 0.375rem 0.5rem;
+    border-radius: 999px;
+    border: 1px solid $bit-color-border-secondary;
+    color: $bit-color-foreground-secondary;
+
+    @include lt-md {
+        justify-self: start;
+        margin-inline-start: 0.875rem;
+        padding: 0.25rem 0.75rem;
+    }
+
+    &.both {
+        color: var(--tone);
+        border-color: var(--tone);
+    }
+
+    &.new {
+        border-color: var(--tone);
+        color: var(--tone-text);
+        background-color: var(--tone);
+    }
+}
+
+// ---- Setting: a key of appsettings.json, and the name of the secret or variable that sets it.
+.setting {
+    gap: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.chips {
+    gap: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.setting-out {
+    gap: 0.75rem;
+    display: flex;
+    padding: 1rem;
+    align-items: stretch;
+    flex-direction: column;
+    border-radius: 1rem;
+    border: 1px solid $bit-color-border-tertiary;
+    background-color: $bit-color-background-primary;
+}
+
+.setting-part {
+    gap: 0.375rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.segments {
+    gap: 0.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    min-height: 1.75rem;
+    align-items: center;
+}
+
+.segment {
+    padding: 0.125rem 0.5rem;
+    border-radius: 0.375rem;
+    color: $bit-color-foreground-primary;
+    background-color: $bit-color-background-tertiary;
+
+    &.app {
+        color: var(--tone-text);
+        background-color: var(--tone);
+    }
+}
+
+.joint {
+    font-weight: 700;
+    color: $bit-color-foreground-tertiary;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.setting-file {
+    font-size: 0.75rem;
+    overflow-wrap: anywhere;
+    color: $bit-color-foreground-tertiary;
+}
+
+::deep .setting-arrow {
+    --bit-Icon-size: 1rem;
+    --bit-Icon-color: var(--tone);
+    align-self: center;
+}
+
+.setting-command {
+    display: block;
+    min-height: 2.75rem;
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.625rem;
+    border: 1px dashed $bit-color-border-secondary;
+    color: $bit-color-foreground-secondary;
+}

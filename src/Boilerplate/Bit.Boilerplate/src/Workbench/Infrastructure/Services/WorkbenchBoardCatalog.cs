@@ -173,6 +173,10 @@ public static class WorkbenchBoardCatalog
         new("response-caching", "Response caching", "How a page or an api answer is cached in the app's memory, the browser, the CDN edge and the output cache, who may share it, and how a change purges it, stop by stop.", BitIconName.SpeedHigh, typeof(ResponseCachingBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
             Versions = [new(1, "2026-12-05T21:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("ci-cd", "CI/CD pipeline and environments", "How a change reaches Test and Production: AppEnvironment, the workflows and their tags, CI inside each deployment, the server's and the apps' builds, and each environment's secrets, stop by stop.", BitIconName.BuildQueue, typeof(CiCdBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T21:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
         }
     ];
 }

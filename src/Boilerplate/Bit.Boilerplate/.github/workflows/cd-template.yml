@@ -706,7 +706,7 @@ jobs:
   build_blazor_hybrid_windows:
     name: build blazor hybrid (windows)
     # Off until the app ships on this platform: every run spends Actions minutes. Turn it on for the environments that
-    # build it, such as `if: inputs.ENV_NAME == 'Production'`, and set its secrets (.docs/16).
+    # build it, such as `if: inputs.ENV_NAME == 'Production'`, and set its secrets (the CI/CD board, /boards/ci-cd).
     if: false
     needs: ci
     runs-on: windows-2025
@@ -802,7 +802,7 @@ jobs:
   build_blazor_hybrid_android:
     name: build blazor hybrid (android)
     # Off until the app ships on this platform: every run spends Actions minutes. Turn it on for the environments that
-    # build it, such as `if: inputs.ENV_NAME == 'Production'`, and set its secrets (.docs/16).
+    # build it, such as `if: inputs.ENV_NAME == 'Production'`, and set its secrets (the CI/CD board, /boards/ci-cd).
     if: false
     needs: ci
     runs-on: ubuntu-26.04
@@ -907,7 +907,7 @@ jobs:
   build_blazor_hybrid_iOS:
     name: build blazor hybrid (iOS)
     # Off until the app ships on this platform: every run spends Actions minutes. Turn it on for the environments that
-    # build it, such as `if: inputs.ENV_NAME == 'Production'`, and set its secrets (.docs/16).
+    # build it, such as `if: inputs.ENV_NAME == 'Production'`, and set its secrets (the CI/CD board, /boards/ci-cd).
     if: false
     needs: ci
     runs-on: xcode-27

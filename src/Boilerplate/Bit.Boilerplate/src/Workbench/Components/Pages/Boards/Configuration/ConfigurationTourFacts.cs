@@ -91,7 +91,7 @@ public static class ConfigurationTourFacts
             new GuideTable(["Project", "Its Development file holds"], ConfigurationFacts.DevelopmentValues),
             new GuideCode(ConfigurationFacts.ServerApiDevelopment),
             new GuideText("The ethereal.email login is a sample of the format: ethereal.email deletes its accounts after a while. Create your own at [ethereal.email/create](https://ethereal.email/create)" + ConfigurationTourText.Mailpit),
-            new GuideText("The server's `appsettings.json` leaves those values empty, and every other environment sets its own, as environment variables or through the deployment's secrets (the CI-CD guide, `.docs/16- CI-CD Pipeline and Environments.md`). A value it leaves empty stops the app at start where it is required."),
+            new GuideText("The server's `appsettings.json` leaves those values empty, and every other environment sets its own, as environment variables or through the deployment's secrets (the CI/CD board, `/boards/ci-cd`). A value it leaves empty stops the app at start where it is required."),
             new GuideCode(ConfigurationFacts.ServerApi),
             new GuideText("A build for any environment but Development leaves `appsettings.Development.json` out: the servers don't publish it, and the clients don't build it in."),
             new GuideCode(ConfigurationFacts.LeftOut),

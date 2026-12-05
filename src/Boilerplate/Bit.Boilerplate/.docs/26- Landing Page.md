@@ -163,7 +163,7 @@ The server's settings are in
 [`appsettings.json`](/src/LandingPage/Boilerplate.LandingPage.Server/appsettings.json), and a deployment reads each one
 from a secret of its own, such as `LANDINGPAGE__AI__OPENAI__CHATAPIKEY` for `AI:OpenAI:ChatApiKey`, or a variable for
 what isn't secret, except `ConnectionStrings:smtp`, which it gets from `SMTP_CONNECTION_STRING` like the app's server
-([Stage 16](/.docs/16-%20CI-CD%20Pipeline%20and%20Environments.md)). The client's settings are built into its
+(the CI/CD board, `/boards/ci-cd` in the Workbench). The client's settings are built into its
 assembly, so what the browser reads, such as its `ApplicationInsights:ConnectionString`, is set in its own
 `appsettings.json`.
 

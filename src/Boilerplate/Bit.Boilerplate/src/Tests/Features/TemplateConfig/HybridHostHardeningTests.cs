@@ -97,7 +97,7 @@ public class HybridHostHardeningTests
 
     /// <summary>
     /// Both pipelines write the android release keystore into <c>src/Client/Boilerplate.Client.Maui/</c>, and
-    /// <c>.docs/16</c> tells a developer reproducing a signed build locally to put their own there. A `git add .` then
+    /// a developer reproducing a signed build locally puts their own there. A `git add .` then
     /// commits the play store upload key, which cannot be quietly rotated once it is public - recovery needs a
     /// Google-assisted key reset.
     /// </summary>
