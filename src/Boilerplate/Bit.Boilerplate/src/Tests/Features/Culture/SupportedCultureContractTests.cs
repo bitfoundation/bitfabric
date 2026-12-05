@@ -1,8 +1,9 @@
 namespace Boilerplate.Tests.Features.Culture;
 
 /// <summary>
-/// Adding (or removing) a culture touches three lists in three subsystems that cannot share code - an attribute
-/// argument must be a constant and the translator's configuration is JSON - so they are bound together here instead:
+/// Adding (or removing) a culture touches four lists in four subsystems that cannot share code - an attribute
+/// argument must be a constant, the translator's configuration is JSON and a static page has no server to render it -
+/// so they are bound together here instead:
 /// <list type="number">
 /// <item><c>CultureInfoManager.SupportedCultures</c> - what the app itself supports.</item>
 /// <item>Android's <c>MainActivity</c> <c>DataPathPrefixes</c> - the culture-prefixed app-link paths, in BOTH the
@@ -11,6 +12,8 @@ namespace Boilerplate.Tests.Features.Culture;
 /// instead of the installed app. No error anywhere; it just looks like a marketing problem.</item>
 /// <item><c>Bit.ResxTranslator.json</c>'s <c>SupportedLanguages</c> - without the language there, the CD pipelines
 /// deploy that culture with untranslated resources.</item>
+/// <item>Client.Web's <c>index.html</c> - the cultures the standalone app can start in, each with only its own ICU data
+/// (See <c>CultureService.IsCultureDataLoaded</c>).</item>
 /// </list>
 /// The repository root is located by <c>Bit.ResxTranslator.json</c> rather than by <c>.template.config</c>, and the
 /// MAUI project is found by pattern rather than by name, so neither lookup depends on the template layout.
@@ -77,6 +80,32 @@ public partial class SupportedCultureContractTests
         Assert.IsEmpty(missingLanguages,
             $"Bit.ResxTranslator.json's SupportedLanguages is missing: {string.Join(", ", missingLanguages)}. " +
             "Without them, the CD pipelines deploy those cultures with untranslated resources.");
+    }
+
+    [TestMethod]
+    public void EverySupportedCulture_Should_AppearInClientWebIndexHtml()
+    {
+        if (CultureInfoManager.InvariantGlobalization)
+        {
+            Assert.Inconclusive("On an invariant globalization build the app loads no ICU data; there is nothing to keep in step.");
+        }
+
+        var indexHtmlFile = Directory
+            .EnumerateFiles(Path.Combine(FindRepositoryRoot(), "src", "Client"), "index.html", SearchOption.AllDirectories)
+            .SingleOrDefault(file => file.Replace('\\', '/').EndsWith(".Client.Web/wwwroot/index.html", StringComparison.Ordinal));
+
+        Assert.IsNotNull(indexHtmlFile, "No Client.Web wwwroot/index.html was found under src/Client - its cultures cannot be verified.");
+
+        var indexHtml = File.ReadAllText(indexHtmlFile);
+
+        var missingCultures = CultureInfoManager.SupportedCultures
+            .Select(sc => sc.Culture.Name)
+            .Where(cultureName => indexHtml.Contains($"'{cultureName}'", StringComparison.Ordinal) is false)
+            .ToArray();
+
+        Assert.IsEmpty(missingCultures,
+            $"Client.Web's index.html is missing: {string.Join(", ", missingCultures)}. Without them, the standalone app opened in " +
+            "those cultures starts with the ICU data of the browser's language, and formats their dates, numbers and text direction without their own.");
     }
 
     /// <summary>

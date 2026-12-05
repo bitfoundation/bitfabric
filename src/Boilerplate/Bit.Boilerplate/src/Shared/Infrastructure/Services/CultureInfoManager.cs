@@ -31,7 +31,7 @@ public partial class CultureInfoManager
         ("العربية", CreateCultureInfo("ar-SA")),
         ("Deutsch", CreateCultureInfo("de-DE")),
         ("dansk", CreateCultureInfo("da-DK"))
-        // Adding new cultures requires changing MainActivity's DataPathPrefixes.
+        // Adding new cultures requires changing MainActivity's DataPathPrefixes and Client.Web's index.html.
     ];
 
     public static CultureInfo CreateCultureInfo(string name)
