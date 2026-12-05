@@ -57,6 +57,7 @@
         <Using Include="Boilerplate.Workbench.Components.Pages.LandingPages.Minimal" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.AddBuilding" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.BackgroundJobs" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.BlazorModes" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.BlazorPages" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Configuration" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.ApiOData" />

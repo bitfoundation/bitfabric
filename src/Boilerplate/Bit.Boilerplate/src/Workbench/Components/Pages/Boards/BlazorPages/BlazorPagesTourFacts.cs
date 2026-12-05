@@ -102,7 +102,7 @@ public static class BlazorPagesTourFacts
                 "`og:*` and `twitter:card` are what a link to the page shows where it is shared, in a chat or a social network.",
                 "`App.razor`, in Server.Web, adds the `hreflang` alternates of each page: one per supported culture, one per language for its first culture, and `x-default`, the culture-less address.",
                 "A tag every page needs goes in `AppHead`, not in a page."),
-            new GuideCallout(true, "Crawlers need pre-rendering", "Search engines and link-preview bots read these tags from the first HTML they get, so they need pre-rendering on (the Blazor Modes and Pre-Rendering guide, `.docs/12- Blazor Modes, PreRendering & PWA.md`)."),
+            new GuideCallout(true, "Crawlers need pre-rendering", "Search engines and link-preview bots read these tags from the first HTML they get, so they need pre-rendering on (the Blazor modes, pre-rendering and PWA board, `/boards/blazor-modes-pwa`)."),
             new GuideText("A page that a search should never land on, like a step of a flow the app sends people to or a page for troubleshooting, marks its `PageUrls` constant `[NoIndex]`: `Confirm`, `ForgotPassword`, `ResetPassword`, `OAuthConsent`, `Diagnostic`, `NotFound` and `NotAuthorized` are. A page people do search for but that isn't worth ranking, like sign-in and sign-up, takes `[NotInSitemap]` instead."),
             new GuideCode(BlazorPagesFacts.NoIndexUse),
             new GuideTable(["The page", "Search engines", "sitemap.xml and llms.txt"], BlazorPagesFacts.Indexing),

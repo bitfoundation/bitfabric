@@ -1,0 +1,89 @@
+@inherits WorkbenchComponentBase
+
+<div class="visual">
+    @switch (Kind)
+    {
+        case BlazorModesVisuals.Hosts:
+            <div class="hosts">
+                @foreach (var host in BlazorModesFacts.Hosts)
+                {
+                    <div class="host">
+                        <span class="host-icon"><BitIcon IconName="@host.IconName" /></span>
+                        <code class="host-file">@host.File</code>
+                        <span class="host-project">@host.Project</span>
+                        <span class="host-runs">@host.Runs</span>
+                        <code class="host-script">@host.Script</code>
+                    </div>
+                }
+            </div>
+            <div class="hosts-sync">
+                <BitIcon IconName="@BitIconName.Sync" />
+                <span>Head tags, stylesheets and scripts kept in step: each file's <code>[mirror]</code> comment names the others</span>
+            </div>
+            break;
+
+        case BlazorModesVisuals.FirstLoad:
+            <div class="loads">
+                @foreach (var (title, setting, steps) in new[] { ("Pre-rendering off", "PrerenderEnabled: false", BlazorModesFacts.LoadOff), ("Pre-rendering on", "PrerenderEnabled: true", BlazorModesFacts.LoadOn) })
+                {
+                    <div class="load">
+                        <div class="load-head">
+                            <strong>@title</strong>
+                            <code>@setting</code>
+                        </div>
+                        <ol class="load-steps">
+                            @for (var i = 0; i < steps.Length; i++)
+                            {
+                                var step = steps[i];
+                                <li class="load-step">
+                                    <span class="load-number">@(i + 1)</span>
+                                    <span class="load-what">@step.What</span>
+                                    <span class="load-sees @(step.IsContent ? "content" : "empty")">
+                                        <BitIcon IconName="@(step.IsContent ? BitIconName.Page : BitIconName.ProgressRingDots)" />
+                                        <span>@step.Sees</span>
+                                    </span>
+                                </li>
+                            }
+                        </ol>
+                        <div class="load-crawler">
+                            <BitIcon IconName="@BitIconName.Search" />
+                            <span>@(steps[0].IsContent ? "A crawler reads the whole page" : "A crawler reads a loading screen")</span>
+                        </div>
+                    </div>
+                }
+            </div>
+            break;
+
+        case BlazorModesVisuals.WorkerModes:
+            <div class="modes">
+                @foreach (var mode in BlazorModesFacts.WorkerModes)
+                {
+                    <div class="mode @(mode.IsDefault ? "default" : null)">
+                        <div class="mode-head">
+                            <code class="mode-name">@mode.Name</code>
+                            @if (mode.IsDefault)
+                            {
+                                <span class="mode-badge">the project's default</span>
+                            }
+                        </div>
+                        <span class="mode-line">@mode.Line</span>
+                        <dl class="mode-rows">
+                            <dt>First visit</dt>
+                            <dd>@mode.FirstVisit</dd>
+                            <dt>Next visits</dt>
+                            <dd>@mode.NextVisits</dd>
+                            <dt>With no network</dt>
+                            <dd>@mode.Offline</dd>
+                            <dt>Choose it for</dt>
+                            <dd>@mode.ChooseFor</dd>
+                        </dl>
+                        <BitLink Href="@($"https://{mode.Demo}")" Target="_blank" Rel="BitLinkRels.NoOpener" Class="mode-demo">
+                            <BitIcon IconName="@BitIconName.OpenInNewWindow" />
+                            <span>@mode.Demo.Split('/')[0]</span>
+                        </BitLink>
+                    </div>
+                }
+            </div>
+            break;
+    }
+</div>
