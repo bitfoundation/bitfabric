@@ -521,15 +521,16 @@ public static partial class Program
                 }
 
                 var transport = new HttpClientPipelineTransport(httpClient);
+                var chatApiKey = appSettings.AI.OpenAI?.ChatApiKey ?? throw new InvalidOperationException("AI:OpenAI:ChatApiKey is not set.");
 
                 // See AI:OpenAI:ChatUseResponsesApi comment in Server.Api's appsettings.json
                 return appSettings.AI.OpenAI!.ChatUseResponsesApi
-                    ? new OpenAI.Responses.ResponsesClient(credential: new(appSettings.AI.OpenAI.ChatApiKey), options: new()
+                    ? new OpenAI.Responses.ResponsesClient(credential: new(chatApiKey), options: new()
                     {
                         Endpoint = appSettings.AI.OpenAI.ChatEndpoint,
                         Transport = transport
                     }).AsIChatClient(appSettings.AI.OpenAI.ChatModel)
-                    : new OpenAI.Chat.ChatClient(model: appSettings.AI.OpenAI.ChatModel, credential: new(appSettings.AI.OpenAI.ChatApiKey), options: new()
+                    : new OpenAI.Chat.ChatClient(model: appSettings.AI.OpenAI.ChatModel, credential: new(chatApiKey), options: new()
                     {
                         Endpoint = appSettings.AI.OpenAI.ChatEndpoint,
                         Transport = transport

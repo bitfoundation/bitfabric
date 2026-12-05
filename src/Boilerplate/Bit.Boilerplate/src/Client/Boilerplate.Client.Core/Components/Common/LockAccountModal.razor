@@ -30,7 +30,7 @@
                       AutoFocus
                       Invalid="isMismatch"
                       Label="@Localizer[firstPin is null ? nameof(AppStrings.NewPin) : nameof(AppStrings.RepeatPin)]"
-                      Description="@(isMismatch ? Localizer[nameof(AppStrings.PinsDoNotMatch)] : null)"
+                      Description="@(isMismatch ? Localizer[nameof(AppStrings.PinsDoNotMatch)].Value : null)"
                       OnFill="WrapHandled(async (string? value) => await OnPinFill(value))" />
         </BitStack>
     </BitStack>

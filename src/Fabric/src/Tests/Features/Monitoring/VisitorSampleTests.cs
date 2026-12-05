@@ -43,7 +43,7 @@ public class VisitorSampleTests
         Assert.Contains("Test", card.TextContent, "Its Test environment beside its Production.");
 
         Assert.Contains("This is a sample of what you get", cut.Find(".invitation").TextContent);
-        Assert.Contains("return-url=%2Fprojects", cut.Find(".invitation a").GetAttribute("href"));
+        Assert.Contains("return-url=%2Fprojects", cut.Find(".invitation a").GetAttribute("href") ?? string.Empty);
         Assert.IsEmpty(cut.FindAll(".tabs"), "The invitation takes the tabs' place.");
         Assert.DoesNotContain(link => link.GetAttribute("href")?.StartsWith(PageUrls.AddProject) is true, cut.FindAll("a"), "A visitor adds no project.");
     }

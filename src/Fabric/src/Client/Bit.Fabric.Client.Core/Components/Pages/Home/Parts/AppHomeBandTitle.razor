@@ -11,5 +11,5 @@
                  Color="@(isCopied ? BitColor.Success : null)"
                  Class="@(isCopied ? null : "ahb-icon")" />
     </BitLink>
-    <span class="ahb-copied" role="status">@(isCopied ? Localizer[nameof(AppStrings.AppHomeLinkCopied)] : null)</span>
+    <span class="ahb-copied" role="status">@(isCopied ? Localizer[nameof(AppStrings.AppHomeLinkCopied)].Value : null)</span>
 </BitText>

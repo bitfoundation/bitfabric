@@ -172,7 +172,7 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
         {
             var filePath = attachment.Path;
 
-            if (await blobStorage.ObjectExists(filePath, cancellationToken) is false)
+            if (filePath is null || await blobStorage.ObjectExists(filePath, cancellationToken) is false)
                 throw new ResourceNotFoundException(Localizer[nameof(AppStrings.ImageCouldNotBeFound)]);
 
             await blobStorage.DeleteSingleObject(filePath, cancellationToken);

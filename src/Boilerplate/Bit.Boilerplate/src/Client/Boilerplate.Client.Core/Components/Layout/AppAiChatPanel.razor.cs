@@ -158,7 +158,6 @@ public partial class AppAiChatPanel
     private void HandleOnStatusChanged(AppAiChatStatus status)
     {
         this.status = status;
-        StateHasChanged();
     }
 
     /// <summary>

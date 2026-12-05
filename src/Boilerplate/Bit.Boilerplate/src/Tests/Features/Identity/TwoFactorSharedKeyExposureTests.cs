@@ -50,7 +50,7 @@ public class TwoFactorSharedKeyExposureTests
             "valid codes forever - and nothing the victim can do (password change, revoking sessions) invalidates it.");
         Assert.IsEmpty(read.AuthenticatorUri,
             "The otpauth uri embeds the raw secret, so withholding SharedKey while returning this changes nothing.");
-        Assert.IsEmpty(read.QrCode,
+        Assert.AreEqual(string.Empty, read.QrCode,
             "The QR encodes the same uri; this was already suppressed and must stay suppressed.");
     }
 

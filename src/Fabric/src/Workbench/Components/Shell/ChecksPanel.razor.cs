@@ -171,7 +171,6 @@ public partial class ChecksPanel
         await Task.Delay(1500);
 
         isExported = false;
-        StateHasChanged();
     }
 
     /// <summary>The prompt of every finding, in Markdown: what the view is, what to do, then each finding with where it is.</summary>

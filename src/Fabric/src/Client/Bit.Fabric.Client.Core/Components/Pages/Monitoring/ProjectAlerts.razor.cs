@@ -168,7 +168,7 @@ public partial class ProjectAlerts
     /// <summary>Why an alert didn't reach its route, in the reader's language; null for one that did.</summary>
     public static string? ProblemText(IStringLocalizer localizer, ProjectAlertDto alert) => alert.Problem switch
     {
-        null => null,
+        null => (string?)null,
         ProjectAlertProblem.NoDevice => localizer[nameof(AppStrings.MonitoringAlertProblemNoDevice)],
         ProjectAlertProblem.NoConfirmedEmail => localizer[nameof(AppStrings.MonitoringNoConfirmedEmail)],
         ProjectAlertProblem.NoConfirmedPhoneNumber => localizer[nameof(AppStrings.MonitoringNoConfirmedPhoneNumber)],

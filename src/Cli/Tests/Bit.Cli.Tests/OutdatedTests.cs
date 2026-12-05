@@ -111,6 +111,33 @@ public class OutdatedTests
     }
 
     [TestMethod]
+    public async Task Outdated_Should_MarkAMoveOffAVulnerablePinAsASecurityFix()
+    {
+        using var host = new TestHost();
+        var project = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "Contoso")).FullName;
+        Write(Path.Combine(project, "Contoso.slnx"), "<Solution />");
+        Write(Path.Combine(project, "src", "Directory.Packages.props"), """
+            <Project>
+              <ItemGroup>
+                <PackageVersion Include="Polly" Version="8.6.1" />
+              </ItemGroup>
+            </Project>
+            """);
+        host.Services.Http = new Registries(new Dictionary<string, string>
+        {
+            ["https://api.nuget.org/v3-flatcontainer/polly/index.json"] = """{"versions":["8.6.1","8.6.2","8.7.0"]}""",
+            [NuGetAudit.IndexUrl] = """[{"@name":"base","@id":"https://api.nuget.org/v3-vulnerabilities/base.json"}]""",
+            ["https://api.nuget.org/v3-vulnerabilities/base.json"] = """{"polly":[{"url":"https://github.com/advisories/GHSA-polly","severity":2,"versions":"[8.6.0, 8.6.2)"}]}"""
+        });
+
+        Assert.AreEqual(CliApp.ExitCheckFailed, await host.RunAsync("outdated", "--project", project, "--check"), host.Output);
+
+        var output = host.FlatOutput;
+        StringAssert.Contains(output, "Polly 8.6.1 8.7.0 security fix", "8.7.0 is safe, but the pin it leaves is vulnerable.");
+        StringAssert.Contains(output, "https://github.com/advisories/GHSA-polly");
+    }
+
+    [TestMethod]
     public async Task Outdated_Should_MoveThePackagesBitBoilerplateBroughtNoHigherThanItsCaps_AndAVulnerableOnePastThem()
     {
         using var host = new TestHost();

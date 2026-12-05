@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using Bit.BlazorUI;
 using Bit.Fabric.Client.Core.Components.Pages.Management.Growth;
 using Bit.Fabric.Shared.Features.Growth;
 using Bit.Fabric.Shared.Features.Growth.Dtos;
@@ -75,6 +76,36 @@ public class GrowthPageTests
         cut.FindAll("button").Single(button => button.TextContent.Trim() == AppStrings.GrowthRetry).Click();
 
         cut.WaitForAssertion(() => Assert.AreEqual("17", cut.Find(".hero-value").TextContent.Trim()));
+    }
+
+    /// <summary>
+    /// The chart of each day holds every day's label, which its table and its tooltip read, and its axis names a few of them,
+    /// evenly spaced back from today's.
+    /// </summary>
+    [TestMethod]
+    public async Task TheDailyChart_Should_NameEveryDay_AndAFewUnderItsAxis_SpacedBackFromToday()
+    {
+        var growth = A.Fake<IGrowthController>();
+        A.CallTo(() => growth.GetData(A<string?>._, A<CancellationToken>._)).Returns(Sample());
+
+        await using var server = await StartServer(growth);
+        await using var ctx = server.CreateBunitContext();
+
+        var cut = Render(ctx);
+
+        cut.WaitForAssertion(() => Assert.AreEqual("17", cut.Find(".hero-value").TextContent.Trim()));
+
+        var daily = cut.FindComponents<BitChart>().Single(chart => chart.Instance.Type is BitChartType.Bar && chart.Instance.Data!.Labels.Count == 30);
+        var labels = daily.Instance.Data!.Labels;
+
+        Assert.IsTrue(labels.All(label => label.Length > 0), "Every day has its label.");
+        Assert.AreSequenceEqual(labels, daily.FindAll("thead th").Skip(1).Select(th => th.TextContent).ToList(), "The table names every day.");
+
+        var axis = daily.Instance.Options!.Scales["x"].Ticks.Callback!;
+        var named = Enumerable.Range(0, labels.Count).Where(index => axis(index, 0).Length > 0).ToList();
+
+        Assert.AreSequenceEqual([5, 13, 21, 29], named, "Four days, eight apart, the last of them today.");
+        Assert.IsTrue(named.All(index => axis(index, 0) == labels[index]));
     }
 
     /// <summary>The Projects tab: the period's projects as cards, counted in its header, and read again for another period.</summary>

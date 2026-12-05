@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 using Microsoft.AspNetCore.Components.WebAssembly.Services;
@@ -127,7 +128,7 @@ public partial class ProjectMap
 
         return new(Project.Name ?? host ?? "",
             host,
-            map!.HomePageMs is { } homePageMs ? Localizer[nameof(AppStrings.MonitoringAppMapHomePage), Ms(homePageMs)] : null,
+            map!.HomePageMs is { } homePageMs ? Localizer[nameof(AppStrings.MonitoringAppMapHomePage), Ms(homePageMs)].Value : null,
             Look(AppTone),
             [.. Groups.Select(group => new Bit.Fabric.Client.Diagrams.Components.ProjectMapGroup(group.Key,
                 Localizer[ProjectChecks.TitleOf(group.Key)],
@@ -138,14 +139,15 @@ public partial class ProjectMap
                     part.IconName,
                     part.IsNotConfigured ? null : Ms(part.TypicalMs ?? part.LastMs),
                     Look(ProjectMapTones.ToneOf(part)),
-                    part.OngoingIncidentId is null ? null : Localizer[nameof(AppStrings.MonitoringAppMapIncident)],
+                    part.OngoingIncidentId is null ? null : Localizer[nameof(AppStrings.MonitoringAppMapIncident)].Value,
                     ProjectMapTones.BehindOf(part)))]))],
             Localizer[nameof(AppStrings.MonitoringAppMapAria), Project.Name ?? host ?? ""]);
     }
 
+    [return: NotNullIfNotNull(nameof(ms))]
     private string? Ms(int? ms) => ms switch
     {
-        null => null,
+        null => (string?)null,
         < 1 => Localizer[nameof(AppStrings.MonitoringLessThanOneMs)],
         < 1000 => Localizer[nameof(AppStrings.AppHomeMs), ms],
         _ => Localizer[nameof(AppStrings.AppHomeS), (ms.Value / 1000.0).ToString("N1", CultureInfo.CurrentUICulture)]
