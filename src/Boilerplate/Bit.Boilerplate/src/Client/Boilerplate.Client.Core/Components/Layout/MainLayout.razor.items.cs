@@ -224,7 +224,8 @@ public partial class MainLayout
 
         // Assigned once complete: SetCurrentUser runs on the first render and again on every change of the authentication
         // state, and the two can interleave at the awaits above, where a field filled in place would get a second
-        // AddCultureUrls pass, which doubles the culture of each link.
+        // AddCultureUrls pass, which doubles the culture of each link. AppShell also compares the list by reference
+        // (See AppShell.GetParametersRenderKey), so a list filled in after it was assigned would stay half shown.
         navPanelItems = items;
     }
 
