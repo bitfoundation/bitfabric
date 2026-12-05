@@ -1,0 +1,349 @@
+@import '../../../../../Client/Boilerplate.Client.Core/Styles/abstracts/_media-queries.scss';
+@import '../../../../../Client/Boilerplate.Client.Core/Styles/abstracts/_bit-css-variables.scss';
+
+// Calm: the theme's neutrals on a dotted canvas, the board's tone for the layers the server reaches, dashes for what it can't.
+.visual {
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    border: 1px solid $bit-color-border-tertiary;
+    background: radial-gradient(color-mix(in srgb, #{$bit-color-foreground-primary} 7%, transparent) 1px, transparent 1.5px) 0 0 / 1.375rem 1.375rem,
+                $bit-color-background-secondary;
+
+    @include lt-md {
+        padding: 1rem;
+    }
+}
+
+code {
+    font-size: 0.875em;
+    overflow-wrap: anywhere;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+// ---- Flow: a request on its way down through the four layers.
+.flow {
+    display: flex;
+    align-items: stretch;
+    flex-direction: column;
+}
+
+.flow-end {
+    --bit-Icon-size: 1rem;
+    --bit-Icon-color: #{$bit-color-foreground-tertiary};
+    gap: 0.5rem;
+    display: flex;
+    align-items: center;
+    font-size: 0.8125rem;
+    color: $bit-color-foreground-secondary;
+}
+
+.flow-arrow {
+    width: 2px;
+    height: 1.25rem;
+    margin-inline-start: 1.375rem;
+    background-color: color-mix(in srgb, var(--tone) 45%, transparent);
+}
+
+.flow-network {
+    gap: 0.5rem;
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 0;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $bit-color-foreground-tertiary;
+
+    &::before,
+    &::after {
+        flex: 1;
+        content: "";
+        border-top: 1px dashed $bit-color-border-secondary;
+    }
+}
+
+.flow-layer {
+    gap: 0.75rem;
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.75rem;
+    border: 1px solid $bit-color-border-tertiary;
+    background-color: $bit-color-background-primary;
+
+    &.shared {
+        border-color: color-mix(in srgb, var(--tone) 55%, transparent);
+    }
+
+    @include lt-md {
+        flex-wrap: wrap;
+    }
+}
+
+.flow-n {
+    display: flex;
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    font-weight: 700;
+    font-size: 0.8125rem;
+    align-items: center;
+    border-radius: 50%;
+    justify-content: center;
+    color: var(--tone);
+    background-color: color-mix(in srgb, var(--tone) 12%, transparent);
+}
+
+.flow-text {
+    gap: 0.125rem;
+    flex: 1;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+}
+
+.flow-name {
+    font-size: 0.875rem;
+}
+
+.flow-where {
+    font-size: 0.75rem;
+    color: $bit-color-foreground-secondary;
+}
+
+.flow-tags {
+    gap: 0.25rem;
+    display: flex;
+    flex: none;
+    align-items: flex-end;
+    flex-direction: column;
+
+    @include lt-md {
+        flex: 1 1 100%;
+        flex-wrap: wrap;
+        align-items: center;
+        flex-direction: row;
+        padding-inline-start: 2.5rem;
+    }
+}
+
+.flow-speed,
+.flow-ttl {
+    font-size: 0.75rem;
+    color: $bit-color-foreground-secondary;
+}
+
+.flow-purge {
+    --bit-Icon-size: 0.75rem;
+    gap: 0.25rem;
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    padding: 0.125rem 0.5rem;
+    border-radius: 1rem;
+
+    &.yes {
+        --bit-Icon-color: var(--tone);
+        color: var(--tone);
+        background-color: color-mix(in srgb, var(--tone) 12%, transparent);
+    }
+
+    &.no {
+        --bit-Icon-color: #{$bit-color-foreground-tertiary};
+        color: $bit-color-foreground-tertiary;
+        border: 1px dashed $bit-color-border-secondary;
+    }
+}
+
+// ---- Calculator: an endpoint, the request, and what each layer gets.
+.calc {
+    gap: 0.875rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.choices {
+    gap: 0.375rem;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.calc-attribute {
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.75rem;
+    border: 1px solid $bit-color-border-tertiary;
+    background-color: $bit-color-background-primary;
+}
+
+.calc-switches {
+    row-gap: 0.5rem;
+    column-gap: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.calc-layers {
+    gap: 0.5rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    @include lt-md {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.calc-layer {
+    gap: 0.25rem;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.75rem;
+    border: 1px solid $bit-color-border-tertiary;
+    background-color: $bit-color-background-primary;
+
+    &.on {
+        border-color: color-mix(in srgb, var(--tone) 55%, transparent);
+    }
+
+    &.off {
+        border-style: dashed;
+        background-color: transparent;
+
+        .calc-ttl {
+            color: $bit-color-foreground-tertiary;
+        }
+    }
+}
+
+.calc-name {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $bit-color-foreground-tertiary;
+}
+
+.calc-ttl {
+    font-size: 1.125rem;
+}
+
+.calc-why {
+    font-size: 0.75rem;
+    color: $bit-color-foreground-secondary;
+}
+
+.calc-headers {
+    margin: 0;
+    row-gap: 0.375rem;
+    column-gap: 0.75rem;
+    display: grid;
+    font-size: 0.8125rem;
+    grid-template-columns: max-content minmax(0, 1fr);
+
+    dt {
+        font-weight: 600;
+        color: $bit-color-foreground-secondary;
+    }
+
+    dd {
+        margin: 0;
+        min-width: 0;
+    }
+
+    @include lt-md {
+        grid-template-columns: minmax(0, 1fr);
+
+        dd {
+            margin-bottom: 0.375rem;
+        }
+    }
+}
+
+.calc-note {
+    --bit-Icon-size: 1rem;
+    --bit-Icon-color: #{$bit-color-warning};
+    gap: 0.5rem;
+    margin: 0;
+    display: flex;
+    font-size: 0.8125rem;
+    align-items: flex-start;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.75rem;
+    color: $bit-color-foreground-secondary;
+    background-color: color-mix(in srgb, #{$bit-color-warning} 10%, transparent);
+}
+
+// ---- Tags: the urls a page is cached under, and the one tag they share.
+.tags {
+    gap: 0.75rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.tag-urls {
+    gap: 0.375rem;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    list-style: none;
+    flex-direction: column;
+}
+
+.tag-url {
+    gap: 0.75rem;
+    display: grid;
+    align-items: center;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.75rem;
+    border: 1px solid $bit-color-border-tertiary;
+    background-color: $bit-color-background-primary;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+
+    span {
+        font-size: 0.75rem;
+        color: $bit-color-foreground-secondary;
+    }
+
+    @include lt-md {
+        gap: 0.25rem;
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.tag-arrow {
+    width: 2px;
+    height: 1.25rem;
+    align-self: center;
+    background-color: color-mix(in srgb, var(--tone) 45%, transparent);
+}
+
+.tag-one {
+    --bit-Icon-size: 1rem;
+    --bit-Icon-color: var(--tone);
+    gap: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.75rem;
+    font-size: 0.8125rem;
+    color: $bit-color-foreground-secondary;
+    border: 1px solid color-mix(in srgb, var(--tone) 55%, transparent);
+    background-color: color-mix(in srgb, var(--tone) 8%, transparent);
+}
+
+.tag-value {
+    font-weight: 700;
+    margin-inline-start: auto;
+    color: $bit-color-foreground-primary;
+}
+
+.tag-purge {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: $bit-color-foreground-secondary;
+}

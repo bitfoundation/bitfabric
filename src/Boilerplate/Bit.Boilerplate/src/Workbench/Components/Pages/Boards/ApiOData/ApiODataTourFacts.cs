@@ -169,7 +169,7 @@ public static class ApiODataTourFacts
         "Who may call is decided before the action runs, and which rows they get is decided inside it; OData only narrows from there.",
         [
             new GuideVisual(ApiODataVisuals.Security),
-            new GuideText("Every controller action requires a signed-in user, because the app maps them all with `RequireAuthorization()`; `[AllowAnonymous]` marks the exceptions, such as `IdentityController`'s sign-in. `CacheOutput` there caches only the actions marked `[AppResponseCache]` (the Response Caching guide, `.docs/14- Response Caching System.md`). Policies on the controller narrow it further:"),
+            new GuideText("Every controller action requires a signed-in user, because the app maps them all with `RequireAuthorization()`; `[AllowAnonymous]` marks the exceptions, such as `IdentityController`'s sign-in. `CacheOutput` there caches only the actions marked `[AppResponseCache]` (the Response caching board, `/boards/response-caching`). Policies on the controller narrow it further:"),
             new GuideCode(ApiODataFacts.RequireAuthorization),
             new GuideCode(ApiODataFacts.Policies),
             new GuideList(

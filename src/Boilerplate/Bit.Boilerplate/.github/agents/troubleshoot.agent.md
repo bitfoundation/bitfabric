@@ -95,7 +95,7 @@ without one of them, knowing what it hides.
       which breaks the app with nothing deployed on its side. The provider's own dashboard and changelog say.
     - **A stale copy.** An older app version on the user's device (the Force update board, `/boards/force-update` in the Workbench), an old
       client the browser's service worker still serves, or a cached response or cached data that outlived what it
-      described (`.docs/14- Response Caching System.md`).
+      described (the Response caching board, `/boards/response-caching` in the Workbench).
     - **The edge.** The Content Security Policy, which is strict outside Development, the trusted origins, the client
       address the server sees (`GetDiagnosticReport`), and rate limits.
     - **The user's context.** Their culture, time zone and permissions.

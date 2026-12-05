@@ -204,7 +204,7 @@ public static class LocalizationTourFacts
             new GuideText("Then `UseCultureUrlRedirection` (Server.Web, before `UseOutputCache`) 302s every Blazor page GET or HEAD whose URL isn't the canonical `/{culture}/...` form onto it: `/about`, `/about?culture=fa-IR` and `/FA-ir/about` all land on `/fa-IR/about`. A URL without a culture goes where the cookie, or else the browser, says; a URL that names one is served in that one, for everyone. The redirect is per caller and `no-store`."),
             new GuideCode(LocalizationFacts.Redirect),
             new GuideList(
-                "That's what lets a CDN and the browser cache pre-rendered pages: the address alone tells the languages apart, so no cache varies on a cookie or `Accept-Language` (`.docs/14- Response Caching System.md`).",
+                "That's what lets a CDN and the browser cache pre-rendered pages: the address alone tells the languages apart, so no cache varies on a cookie or `Accept-Language` (the Response caching board, `/boards/response-caching`).",
                 "The service worker's `?no-prerender` app-shell request is let through, as a service worker may not answer a navigation with a redirect.",
                 //#if (module == "Sales")
                 "`sitemap.xml` and `products.xml` list only the culture-prefixed URLs, since the bare ones always redirect."

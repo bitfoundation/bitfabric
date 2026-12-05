@@ -247,7 +247,7 @@ business, and only what the project doesn't answer by itself.
   container, so prerendering doesn't go out to its public address and back.
 <!--#endif-->
 <!--#if (multitenant == true)-->
-- Pages that differ per tenant stay out of the edge cache (`UserAgnostic` in `.docs/14- Response Caching System.md`).
+- Pages that differ per tenant stay out of the edge cache (`UserAgnostic`, the Response caching board, `/boards/response-caching` in the Workbench).
 <!--#endif-->
 - The landing page (`src/LandingPage`), when the user deploys it, runs as Blazor WebAssembly (`WebAppRender:BlazorMode`
   in its settings) whatever this decides for the app, so a visitor holds no connection to the server. It is always

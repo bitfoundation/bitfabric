@@ -78,6 +78,7 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddBitBlexStore<GuideStore>();
             services.AddBitBlexStore<ApiODataBoardStore>();
             services.AddBitBlexStore<ForceUpdateBoardStore>();
+            services.AddBitBlexStore<ResponseCachingBoardStore>();
             services.AddBitBlexStore<WorkbenchDeviceStore>();
             services.AddScoped<IBlexStorage, WorkbenchStateStorage>();
             services.AddBitBlexPersistence();

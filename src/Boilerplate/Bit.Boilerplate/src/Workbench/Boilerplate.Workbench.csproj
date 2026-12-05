@@ -70,6 +70,7 @@
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Logging" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Mapperly" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Payments" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.ResponseCaching" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.ServiceRegistration" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.TypeScript" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Showcases.Assistant" />
