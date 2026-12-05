@@ -40,7 +40,6 @@
   <Folder Name="/.SolutionItems/.docs/">
     <File Path=".docs/00- Wiki.md" />
     <File Path=".docs/14- Response Caching System.md" />
-    <File Path=".docs/15- Logging, OpenTelemetry and Health Checks.md" />
     <File Path=".docs/16- CI-CD Pipeline and Environments.md" />
     <File Path=".docs/17- Automated Testing (Unitigration Tests).md" />
     <File Path=".docs/18- Available Agent Skills.md" />

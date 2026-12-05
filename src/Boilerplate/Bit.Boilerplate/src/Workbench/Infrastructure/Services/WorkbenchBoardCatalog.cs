@@ -165,6 +165,10 @@ public static class WorkbenchBoardCatalog
         new("force-update", "Force update", "How an app too old for the server is made to update on its very next request: the headers, ForceUpdateMiddleware, SupportedAppVersions, the snack bar and each platform's update, stop by stop.", BitIconName.Download, typeof(ForceUpdateBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
             Versions = [new(1, "2026-12-05T21:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("logging-telemetry-health", "Logging, OpenTelemetry and health checks", "How the app logs, traces and measures, where its telemetry goes and what is sampled, and how its health checks tell a load balancer and bit Fabric how it is, stop by stop.", BitIconName.Health, typeof(LoggingBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T21:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
         }
     ];
 }

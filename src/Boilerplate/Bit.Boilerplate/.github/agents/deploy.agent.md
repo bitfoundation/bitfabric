@@ -198,7 +198,7 @@ domain and the services of section 5. Then go through the steps with them.
   performance, SEO and accessibility scans, which you can also run.
   Once its status page is published, put the page's `summary.json` address
   (`https://api.bitfabric.co/api/v1/PublicStatus/Summary/<page>`) in the environment's `STATUS_PAGE_SUMMARY_URL`
-  variable: every app the CD builds then tells its users when something is wrong (See .docs/15).
+  variable: every app the CD builds then tells its users when something is wrong (See the Logging, OpenTelemetry and health checks board, `/boards/logging-telemetry-health` in the Workbench).
 <!--#if (cloudflare == true)-->
 - Once the tunnel of section 8 runs and SSH reaches the VM through it, close every inbound port the way section 2
   says, and leave outbound open.

@@ -23,7 +23,7 @@ public static class ErrorHandlingTourFacts
                 "Transient but not known, like a timeout, a dropped connection or a database that's briefly unreachable, and on the api a malformed request (`BadHttpRequestException`): Warning. It passes by itself; it isn't a bug.",
                 "Anything else: Critical. A bug to fix."),
             new GuideText("The client's handler logs on the same ladder, so a level means the same on both sides."),
-            new GuideText("Outside Development, the telemetry the project exports keeps every unknown error and samples the known and transient ones, 5% of them, so the expected ones don't fill your storage (`AppBelemetryProcessor`). The Logging guide (`.docs/15- Logging, OpenTelemetry and Health Checks.md`) has the rest.")
+            new GuideText("Outside Development, the telemetry the project exports keeps every unknown error and samples the known and transient ones, 5% of them, so the expected ones don't fill your storage (`AppBelemetryProcessor`). The Logging, OpenTelemetry and health checks board (`/boards/logging-telemetry-health`) has the rest.")
         ],
         new("unknown", "A user in Production sees a message box saying \"Unknown error has occurred\". What do you know?",
         [

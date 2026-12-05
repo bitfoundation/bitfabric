@@ -67,6 +67,7 @@
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.ForceUpdate" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Identity" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Localization" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Logging" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Mapperly" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Payments" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.ServiceRegistration" />
