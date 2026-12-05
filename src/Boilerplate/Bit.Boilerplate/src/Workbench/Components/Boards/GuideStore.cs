@@ -15,8 +15,6 @@ public partial class GuideStore
 
     [BlexAction] private void OnAnswer(string guide, string check, string option) => Answers = [.. Answers.Where(entry => entry.StartsWith($"{guide}/{check}=", StringComparison.Ordinal) is false), $"{guide}/{check}={option}"];
 
-    [BlexAction] private void OnStartOver(string guide) => Answers = [.. Answers.Where(entry => entry.StartsWith($"{guide}/", StringComparison.Ordinal) is false)];
-
     /// <summary>The stop a guide shows, from 0.</summary>
     public int StopOf(string guide) => int.TryParse(Stops.FirstOrDefault(entry => entry.StartsWith($"{guide}=", StringComparison.Ordinal))?[(guide.Length + 1)..], out var stop) ? stop : 0;
 

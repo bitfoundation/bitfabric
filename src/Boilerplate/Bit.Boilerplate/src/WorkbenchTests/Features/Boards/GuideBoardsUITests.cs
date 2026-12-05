@@ -1,4 +1,5 @@
 using Boilerplate.Workbench.Components.Boards;
+using Boilerplate.Workbench.Components.Pages.Boards.DocsStart;
 using Boilerplate.Workbench.Components.Pages.Boards.EfCore;
 
 namespace Boilerplate.WorkbenchTests.Features.Boards;
@@ -6,12 +7,15 @@ namespace Boilerplate.WorkbenchTests.Features.Boards;
 /// <summary>
 /// A guide board is a tour, through the Entity Framework Core one: Next and Back step through its stops and the rail goes
 /// straight to any of them, a check says why a pick is wrong and which one is right, to a screen reader too, another pick
-/// replaces it, and a reload comes back to the same stop and answers until Start over clears them.
+/// replaces it, a reload comes back to the same stop and answers, and the last stop leads on to the next guide.
 /// </summary>
 [TestClass, TestCategory("UITest")]
 public class GuideBoardsUITests : WorkbenchPageTest
 {
     private static GuideStop[] Stops => EfCoreTourFacts.Stops;
+
+    /// <summary>The guides in reading order, as their group on /boards lists them.</summary>
+    private static List<WorkbenchBoard> Guides => WorkbenchBoardCatalog.Groups.First(group => group.Kind is WorkbenchBoardKind.Guide).Boards;
 
     private static GuideOption RightAnswer => EfCoreTourFacts.Version.Check.Options.First(option => option.IsRight);
 
@@ -62,13 +66,31 @@ public class GuideBoardsUITests : WorkbenchPageTest
 
         await Expect(StopTitle).ToHaveTextAsync(Stops[0].Title);
 
-        // The last stop, straight from the rail, has nothing next and starts over instead.
-        await Press(RailStop(Stops[^1]));
+        // Next from the stop before the last reaches the last, whose next is the guide read after this one.
+        await Press(RailStop(Stops[^2]));
+        await Press(FootButton($"Next: {Stops[^1].Title}"));
 
         await Expect(StopTitle).ToHaveTextAsync(Stops[^1].Title);
         await Expect(StopCount).ToHaveTextAsync($"Stop {Stops.Length} of {Stops.Length}");
         await Expect(Page.Locator(".stop-foot").GetByRole(AriaRole.Button, new() { NameRegex = new Regex("^Next") })).ToHaveCountAsync(0);
-        await Expect(FootButton("Start over")).ToBeVisibleAsync();
+
+        var next = Guides[Guides.FindIndex(guide => guide.Id == "efcore") + 1];
+        await Press(Page.Locator(".stop-foot").GetByRole(AriaRole.Link, new() { Name = $"Next guide: {next.TitleKey}", Exact = true }));
+
+        await Expect(Page).ToHaveURLAsync(new Regex($"/boards/{next.Id}$"));
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = next.TitleKey, Level = 1, Exact = true })).ToBeVisibleAsync();
+    }
+
+    [TestMethod, OnDesktops]
+    public async Task TheLastGuide_Should_LeadBackToAllTheDocs(WorkbenchSurface surface)
+    {
+        await Page.GotoAsync(new Uri(Server.Address, $"boards/{Guides[^1].Id}").ToString());
+        await WaitUntilInteractive();
+
+        await Press(Rail.GetByRole(AriaRole.Button).Last);
+        await Press(Page.Locator(".stop-foot").GetByRole(AriaRole.Link, new() { Name = "Back to all the docs", Exact = true }));
+
+        await Expect(Page).ToHaveURLAsync(new Regex($"/boards/{DocsStartBoard.Id}$"));
     }
 
     [TestMethod, EverySurface]
@@ -104,7 +126,7 @@ public class GuideBoardsUITests : WorkbenchPageTest
     }
 
     [TestMethod, EverySurface]
-    public async Task AGuideBoard_Should_ComeBackAsLeftAfterAReloadUntilStartOver(WorkbenchSurface surface)
+    public async Task AGuideBoard_Should_ComeBackAsLeftAfterAReload(WorkbenchSurface surface)
     {
         await OpenGuide();
 
@@ -119,17 +141,5 @@ public class GuideBoardsUITests : WorkbenchPageTest
         await Expect(Option(RightAnswer)).ToHaveClassAsync(new Regex(@"\bright\b"));
         await Expect(RailStop(EfCoreTourFacts.Version)).ToHaveClassAsync(new Regex(@"\bdone\b"));
         await Expect(Answered).ToHaveTextAsync($"1/{Stops.Length}");
-
-        // Start over, at the last stop, clears the answers and goes back to the first stop.
-        await Press(RailStop(Stops[^1]));
-        await Press(FootButton("Start over"));
-
-        await Expect(StopTitle).ToHaveTextAsync(Stops[0].Title);
-        await Expect(Answered).ToHaveTextAsync($"0/{Stops.Length}");
-        await Expect(RailStop(EfCoreTourFacts.Version)).Not.ToHaveClassAsync(new Regex(@"\bdone\b"));
-
-        await Press(RailStop(EfCoreTourFacts.Version));
-
-        await Expect(Check.Locator(".option-why")).ToHaveCountAsync(0);
     }
 }

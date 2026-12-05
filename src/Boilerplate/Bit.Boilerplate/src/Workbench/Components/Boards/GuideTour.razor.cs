@@ -49,6 +49,17 @@ public partial class GuideTour
 
     private int Answered => Stops.Count(stop => store.AnswerOf(Guide, stop.Check.Id) is not null);
 
+    /// <summary>The guide read after this one, or Start here, which lists them all, after the last.</summary>
+    private WorkbenchBoard? NextGuide
+    {
+        get
+        {
+            var guides = WorkbenchBoardCatalog.Groups.FirstOrDefault(group => group.Kind is WorkbenchBoardKind.Guide).Boards ?? [];
+            var at = guides.FindIndex(guide => guide.Id == Board?.Id);
+            return at < 0 ? null : guides[(at + 1) % guides.Count];
+        }
+    }
+
     private BoardNumber[] Numbers =>
     [
         new($"{Stops.Length}", "stops, each one idea"),
@@ -84,11 +95,5 @@ public partial class GuideTour
     {
         scrollToRail = true;
         store.GoToStop(Guide, stop);
-    }
-
-    private void StartOver()
-    {
-        store.StartOver(Guide);
-        GoTo(0);
     }
 }

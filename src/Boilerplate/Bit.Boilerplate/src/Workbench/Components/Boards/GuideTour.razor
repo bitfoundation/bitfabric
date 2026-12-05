@@ -53,13 +53,16 @@
                                OnClick="() => GoTo(Current - 1)">Back</BitButton>
                     @if (Current < Stops.Length - 1)
                     {
+                        @* Read here, not inside the button's content, which renders again once Current has moved on. *@
+                        var next = Stops[Current + 1];
                         <BitButton IconName="@BitIconName.ChevronRight" ReversedIcon
-                                   OnClick="() => GoTo(Current + 1)">Next: @Stops[Current + 1].Title</BitButton>
+                                   OnClick="() => GoTo(Current + 1)">Next: @next.Title</BitButton>
                     }
-                    else
+                    else if (NextGuide is { } guide)
                     {
-                        <BitButton IconName="@BitIconName.Refresh" Variant="BitVariant.Outline"
-                                   OnClick="StartOver">Start over</BitButton>
+                        <BitButton IconName="@BitIconName.ChevronRight" ReversedIcon Href="@($"/boards/{guide.Id}")">
+                            @(guide.Id == DocsStartBoard.Id ? "Back to all the docs" : $"Next guide: {Localizer[guide.TitleKey]}")
+                        </BitButton>
                     }
                 </footer>
             </div>
