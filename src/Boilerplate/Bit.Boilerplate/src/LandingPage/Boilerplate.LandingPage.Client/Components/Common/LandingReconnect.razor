@@ -27,3 +27,15 @@
     <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" Class="when-rejected" data-reconnect-action="reload">@Localizer[nameof(LandingStrings.ReconnectReload)]</BitButton>
     <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" Class="when-paused-or-resume-failed" data-reconnect-action="resume">@Localizer[nameof(LandingStrings.ReconnectResume)]</BitButton>
 </div>
+
+@* What Blazor shows instead when the circuit can't start, or ends on an error the page doesn't catch, so the page doesn't
+   freeze without a word. Blazor shows it by setting its display, and makes its .reload button reload the page. *@
+<div id="blazor-error-ui" class="lp-circuit-error" role="alert" data-nosnippet data-permanent>
+    <div class="lp-circuit-error-card">
+        <span class="lp-reconnect-down" aria-hidden="true">
+            <BitIcon IconName="@BitIconName.ErrorBadge" Color="BitColor.Error" />
+        </span>
+        <strong>@Localizer[nameof(LandingStrings.ErrorPageTitle)]</strong>
+        <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" Class="reload">@Localizer[nameof(LandingStrings.ReconnectReload)]</BitButton>
+    </div>
+</div>

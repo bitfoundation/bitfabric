@@ -3,12 +3,15 @@
 
 // A card at the bottom-start corner, over nothing else: the page under it keeps scrolling and its text stays
 // selectable while the circuit is down. Blazor sets one of the components-reconnect-* classes while it is.
-.app-reconnect {
+%corner {
     position: fixed;
     z-index: $bit-zindex-snackbar;
     bottom: calc(1rem + #{$bit-env-inset-bottom});
     inset-inline-start: calc(1rem + #{$bit-env-inset-inline-start});
-    display: none;
+}
+
+%card {
+    display: flex;
     align-items: center;
     gap: 0.75rem;
     box-sizing: border-box;
@@ -20,6 +23,16 @@
     border-radius: $bit-shape-radius-popup;
     box-shadow: $bit-box-shadow-callout;
     animation: app-reconnect-in $bit-motion-duration-long $bit-motion-easing-decelerate;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+.app-reconnect {
+    @extend %corner;
+    @extend %card;
+    display: none;
 
     &.components-reconnect-show,
     &.components-reconnect-failed,
@@ -44,15 +57,21 @@
     &:not(.components-reconnect-paused):not(.components-reconnect-resume-failed) ::deep .when-paused-or-resume-failed {
         display: none;
     }
+}
 
-    @media (prefers-reduced-motion: reduce) {
-        animation: none;
-    }
+// Blazor sets display: block on it inline; the card inside lays it out.
+.app-circuit-error {
+    @extend %corner;
+    display: none;
+}
+
+.app-circuit-error-card {
+    @extend %card;
 }
 
 // On a phone the app's bottom bar (NavBar, 3.5rem high, and ChromeShell's in the Workbench) runs along the bottom: the
 // card sits just above it, never over it.
-:root:has(.app-bottom-bar) .app-reconnect {
+:root:has(.app-bottom-bar) :is(.app-reconnect, .app-circuit-error) {
     @include lt-md {
         bottom: calc(3.5rem + 0.5rem + #{$bit-env-inset-bottom});
     }

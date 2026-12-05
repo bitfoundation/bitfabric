@@ -25,3 +25,16 @@
     <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" Class="when-rejected" data-reconnect-action="reload">@localizer[nameof(AppStrings.ReconnectReload)]</BitButton>
     <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" Class="when-paused-or-resume-failed" data-reconnect-action="resume">@localizer[nameof(AppStrings.ReconnectResume)]</BitButton>
 </div>
+
+@* What Blazor shows instead of the card above when the circuit can't start, or ends on an error no error boundary catches:
+   one thrown while a component is disposed, in the page's head or in the error boundary's own view. Without it the page
+   would freeze without a word. Blazor shows it by setting its display, and makes its .reload button reload the page. *@
+<div id="blazor-error-ui" class="app-circuit-error" role="alert" data-nosnippet data-permanent>
+    <div class="app-circuit-error-card">
+        <span class="down" aria-hidden="true">
+            <BitIcon IconName="@BitIconName.ErrorBadge" Color="BitColor.Error" />
+        </span>
+        <BitText Typography="BitTypography.Subtitle2" Element="span">@localizer[nameof(AppStrings.SomethingWentWrong)]</BitText>
+        <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" Class="reload">@localizer[nameof(AppStrings.ReconnectReload)]</BitButton>
+    </div>
+</div>
