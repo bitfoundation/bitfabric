@@ -1,0 +1,49 @@
+@inherits WorkbenchComponentBase
+
+<div class="prose">
+    @foreach (var part in Parts)
+    {
+        switch (part)
+        {
+            case EfCoreText text:
+                <p class="prose-text">@Inline(text.Text)</p>
+                break;
+            case EfCoreList list:
+                <ul class="prose-list">
+                    @foreach (var item in list.Items)
+                    {
+                        <li>@Inline(item)</li>
+                    }
+                </ul>
+                break;
+            case EfCoreCallout callout:
+                <aside class="prose-callout @(callout.IsWarning ? "warning" : "tip")">
+                    <BitIcon IconName="@(callout.IsWarning ? BitIconName.Warning : BitIconName.Lightbulb)" />
+                    <div>
+                        <strong class="prose-callout-title">@callout.Title</strong>
+                        <span class="prose-callout-text">@Inline(callout.Text)</span>
+                    </div>
+                </aside>
+                break;
+            case EfCoreCode excerpt:
+                <BoardCode Code="@excerpt.Excerpt.Code" File="@excerpt.Excerpt.File" Highlight="excerpt.Excerpt.Highlight" Compact="Compact" />
+                break;
+            case EfCoreVisual visual:
+                <EfCoreVisualView Kind="@visual.Kind" />
+                break;
+            case EfCoreTable table:
+                <div class="prose-table-wrap">
+                    <table class="prose-table">
+                        <thead><tr>@foreach (var head in table.Head) { <th>@head</th> }</tr></thead>
+                        <tbody>
+                            @foreach (var row in table.Rows)
+                            {
+                                <tr>@foreach (var cell in row) { <td>@Inline(cell)</td> }</tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                break;
+        }
+    }
+</div>

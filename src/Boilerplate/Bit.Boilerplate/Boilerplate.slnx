@@ -39,7 +39,6 @@
   </Folder>
   <Folder Name="/.SolutionItems/.docs/">
     <File Path=".docs/00- Wiki.md" />
-    <File Path=".docs/01- Entity Framework Core.md" />
     <File Path=".docs/02- DTOs, Mappers, and Mapperly.md" />
     <File Path=".docs/03- API Controllers and OData.md" />
     <File Path=".docs/04- Background Jobs and CancellationToken Management.md" />

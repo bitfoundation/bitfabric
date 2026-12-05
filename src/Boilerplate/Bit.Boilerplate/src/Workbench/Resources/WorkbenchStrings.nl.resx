@@ -5612,6 +5612,9 @@
     <data name="BoardKindReport" xml:space="preserve">
         <value>Rapporten</value>
     </data>
+    <data name="BoardKindGuide" xml:space="preserve">
+        <value>Handleidingen</value>
+    </data>
     <data name="BoardVersion" xml:space="preserve">
         <value>Versie {0}</value>
     </data>

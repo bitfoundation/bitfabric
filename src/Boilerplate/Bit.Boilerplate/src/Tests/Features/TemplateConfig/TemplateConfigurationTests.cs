@@ -762,7 +762,7 @@ public class TemplateConfigurationTests
     /// <para>
     /// That is what makes it dangerous rather than merely untidy: the template's own working copy shows the
     /// content, the local build shows it, and the only way to notice is to generate a project in the losing
-    /// configuration and diff. It already cost <c>.docs/01</c> its trailing footer, and anything appended to the
+    /// configuration and diff. It already cost one of the guides its trailing footer, and anything appended to the
     /// end of such a file joins the region without anyone touching the directive.
     /// </para>
     /// <para>

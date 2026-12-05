@@ -1,0 +1,14 @@
+@inherits WorkbenchComponentBase
+
+<figure class="code @(Compact ? "compact" : null)">
+    @if (File is not null)
+    {
+        <figcaption class="code-file" dir="ltr"><BitIcon IconName="@BitIconName.Code" />@File</figcaption>
+    }
+    <pre class="code-body" dir="ltr"><code>@for (var i = 0; i < Lines.Length; i++)
+{
+    var number = i + 1;
+    <span class="line @(Highlight.Contains(number) ? "on" : null) @(Highlight.Length > 0 && Highlight.Contains(number) is false ? "dim" : null)">@Lines[i]
+</span>
+}</code></pre>
+</figure>

@@ -5612,6 +5612,9 @@
     <data name="BoardKindReport" xml:space="preserve">
         <value>报告</value>
     </data>
+    <data name="BoardKindGuide" xml:space="preserve">
+        <value>指南</value>
+    </data>
     <data name="BoardVersion" xml:space="preserve">
         <value>版本 {0}</value>
     </data>

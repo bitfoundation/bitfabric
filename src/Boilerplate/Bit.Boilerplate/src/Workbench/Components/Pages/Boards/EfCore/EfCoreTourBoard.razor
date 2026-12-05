@@ -1,0 +1,78 @@
+@inherits WorkbenchComponentBase
+
+<BoardFrame Title="Entity Framework Core" Language="en"
+            Lead="How your data gets from a C# class to the database, and how to change it safely."
+            IconName="@BitIconName.Database" Tone="primary"
+            Sources="EfCoreFacts.Sources" SourcesTitle="The code it shows">
+    <Aside>
+        <BoardNumbers Items="Numbers" />
+    </Aside>
+    <ChildContent>
+        <BoardBlock Id="tour">
+            <ol class="rail" aria-label="Stops" @ref="rail">
+                @for (var i = 0; i < Stops.Length; i++)
+                {
+                    var index = i;
+                    var stop = Stops[i];
+                    <li @ref="railItems[index]">
+                        <BitButton Variant="BitVariant.Text"
+                                   Class="@($"rail-stop {(index == Current ? "current" : null)} {(store.AnswerOf(KeyOf(stop)) is null ? null : "done")}")"
+                                   AriaLabel="@stop.Title" OnClick="() => store.GoToStop(index)">
+                            <span class="rail-in">
+                            <span class="rail-dot">
+                                @if (store.AnswerOf(KeyOf(stop)) is null)
+                                {
+                                    @(index + 1)
+                                }
+                                else
+                                {
+                                    <BitIcon IconName="@BitIconName.CheckMark" />
+                                }
+                            </span>
+                            <span class="rail-title">@RailLabels[stop.Key]</span>
+                            </span>
+                        </BitButton>
+                    </li>
+                }
+            </ol>
+
+            <div class="stop" @key="Current">
+                <header class="stop-head">
+                    <span class="stop-icon"><BitIcon IconName="@Stop.IconName" /></span>
+                    <div class="stop-text">
+                        <span class="stop-count">Stop @(Current + 1) of @Stops.Length</span>
+                        <BitText Element="h2" Class="stop-title">@Stop.Title</BitText>
+                        <p class="stop-line">@Stop.Summary</p>
+                    </div>
+                </header>
+                <div class="stop-body">
+                    <EfCoreProse Parts="Stop.Parts" />
+                    <EfCoreCheckCard Check="Stop.Check" Key="@KeyOf(Stop)" />
+                </div>
+                <footer class="stop-foot">
+                    <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.ChevronLeft" Disabled="Current == 0"
+                               OnClick="() => GoTo(Current - 1)">Back</BitButton>
+                    @if (Current < Stops.Length - 1)
+                    {
+                        <BitButton IconName="@BitIconName.ChevronRight" ReversedIcon
+                                   OnClick="() => GoTo(Current + 1)">Next: @Stops[Current + 1].Title</BitButton>
+                    }
+                    else
+                    {
+                        <BitButton IconName="@BitIconName.Refresh" Variant="BitVariant.Outline"
+                                   OnClick="StartOver">Start over</BitButton>
+                    }
+                </footer>
+            </div>
+        </BoardBlock>
+
+        <BoardBlock Id="recap" Title="The guide on one screen">
+            <ul class="recap">
+                @foreach (var (icon, text) in Recap)
+                {
+                    <li class="recap-item"><BitIcon IconName="@icon" /><span>@text</span></li>
+                }
+            </ul>
+        </BoardBlock>
+    </ChildContent>
+</BoardFrame>

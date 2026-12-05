@@ -54,7 +54,10 @@ public enum WorkbenchBoardKind
     Plan,
 
     /// <summary>What was found or done.</summary>
-    Report
+    Report,
+
+    /// <summary>A guide that teaches a part of the project to a developer new to it, one per guide of .docs.</summary>
+    Guide
 }
 
 /// <summary>
@@ -110,6 +113,10 @@ public static class WorkbenchBoardCatalog
         new("add-building", nameof(WorkbenchStrings.SampleFlowBuildings), nameof(WorkbenchStrings.AddBuildingBoardSummary), BitIconName.Flow, typeof(AddBuildingBoard), new(2026, 11, 25), "info", WorkbenchBoardKind.HowItWorks)
         {
             Versions = [new(1, "2026-11-27T20:46:54+01:00", nameof(WorkbenchStrings.AddBuildingBoardVersion1))]
+        },
+        new("efcore", "Entity Framework Core", "How the project's data reaches the database: the context, entities, Version, nullability, configurations and migrations, stop by stop.", BitIconName.Database, typeof(EfCoreTourBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T15:05:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
         }
     ];
 }

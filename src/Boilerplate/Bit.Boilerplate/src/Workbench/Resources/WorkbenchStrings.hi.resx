@@ -5612,6 +5612,9 @@
     <data name="BoardKindReport" xml:space="preserve">
         <value>रिपोर्ट</value>
     </data>
+    <data name="BoardKindGuide" xml:space="preserve">
+        <value>गाइड</value>
+    </data>
     <data name="BoardVersion" xml:space="preserve">
         <value>संस्करण {0}</value>
     </data>

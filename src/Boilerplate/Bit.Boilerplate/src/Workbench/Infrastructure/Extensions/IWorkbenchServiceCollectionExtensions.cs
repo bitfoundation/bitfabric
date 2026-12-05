@@ -75,6 +75,7 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddBitBlexStore<SettingsStore>();
             services.AddBitBlexStore<PaymentsBoardStore>();
             services.AddBitBlexStore<PaymentsPicksStore>();
+            services.AddBitBlexStore<EfCoreBoardsStore>();
             services.AddBitBlexStore<WorkbenchDeviceStore>();
             services.AddScoped<IBlexStorage, WorkbenchStateStorage>();
             services.AddBitBlexPersistence();

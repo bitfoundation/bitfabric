@@ -1,0 +1,63 @@
+@import '../../../Client/Boilerplate.Client.Core/Styles/abstracts/_bit-css-variables.scss';
+
+.code {
+    margin: 0;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 1rem;
+    border: 1px solid $bit-color-border-tertiary;
+    background-color: $bit-color-background-secondary;
+}
+
+.code-file {
+    --bit-Icon-color: var(--tone);
+    --bit-Icon-size: 0.875rem;
+    gap: 0.5rem;
+    display: flex;
+    align-items: center;
+    font-size: 0.75rem;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    padding: 0.5rem 1rem;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: $bit-color-foreground-secondary;
+    border-bottom: 1px solid $bit-color-border-tertiary;
+}
+
+.code-body {
+    margin: 0;
+    overflow-x: auto;
+    padding: 0.75rem 0;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    text-align: left;
+}
+
+.code-body,
+.code-body code,
+.line {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.compact .code-body {
+    font-size: 0.75rem;
+}
+
+.line {
+    display: block;
+    min-height: 1.6em;
+    padding: 0 1rem;
+    white-space: pre;
+    border-inline-start: 3px solid transparent;
+    color: $bit-color-foreground-primary;
+
+    &.on {
+        border-inline-start-color: var(--tone);
+        background-color: color-mix(in srgb, var(--tone) 10%, transparent);
+    }
+
+    &.dim {
+        color: $bit-color-foreground-tertiary;
+    }
+}
