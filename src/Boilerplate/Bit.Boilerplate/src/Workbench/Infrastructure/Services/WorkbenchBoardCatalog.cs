@@ -137,6 +137,10 @@ public static class WorkbenchBoardCatalog
         new("error-handling", "Exceptions and error handling", "Known and unknown exceptions, what the user sees, WithData and WithExtensionData, WrapHandled and each app's handler, stop by stop.", BitIconName.ErrorBadge, typeof(ErrorHandlingBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
             Versions = [new(1, "2026-12-05T19:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("blazor-pages", "Blazor pages, components, styling and navigation", "How a page is built, routed, titled, put in the menus and styled to the theme: the three files, the base classes, PageUrls, AppPageData, scoped SCSS and bit BlazorUI, stop by stop.", BitIconName.Page, typeof(BlazorPagesBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T19:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
         }
     ];
 }
