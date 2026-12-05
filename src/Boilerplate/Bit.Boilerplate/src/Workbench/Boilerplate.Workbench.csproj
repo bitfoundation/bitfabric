@@ -60,6 +60,7 @@
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.ApiOData" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Deploy" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.EfCore" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.ErrorHandling" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Localization" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Mapperly" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Payments" />
