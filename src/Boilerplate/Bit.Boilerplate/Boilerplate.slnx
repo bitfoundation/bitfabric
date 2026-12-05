@@ -39,7 +39,6 @@
   </Folder>
   <Folder Name="/.SolutionItems/.docs/">
     <File Path=".docs/00- Wiki.md" />
-    <File Path=".docs/03- API Controllers and OData.md" />
     <File Path=".docs/06- Exception Handling and Error Management.md" />
     <File Path=".docs/07- ASP.NET Core Identity - Authentication &amp; Authorization.md" />
     <File Path=".docs/08- Blazor Pages, Components, Styling &amp; Navigation.md" />

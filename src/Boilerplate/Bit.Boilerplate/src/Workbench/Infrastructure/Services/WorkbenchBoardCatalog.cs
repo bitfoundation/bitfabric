@@ -129,6 +129,10 @@ public static class WorkbenchBoardCatalog
         new("localization", "Localization", "How texts, rules and messages reach the user in their language: resx files, the localizer, DTOs, bit translate and the culture in the URL, stop by stop.", BitIconName.Translate, typeof(LocalizationBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
             Versions = [new(1, "2026-12-05T17:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("api-odata", "API controllers and OData", "How the api reads, pages, filters and writes data, keeps it to what each user may see, and how the client calls it, stop by stop.", BitIconName.Code, typeof(ApiODataBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T18:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
         }
     ];
 }
