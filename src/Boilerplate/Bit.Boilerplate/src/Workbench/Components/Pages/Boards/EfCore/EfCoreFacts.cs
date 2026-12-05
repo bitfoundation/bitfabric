@@ -15,11 +15,14 @@ public sealed record EfCoreMigrationPlace(string Key, string IconName, string Wh
 public static class EfCoreFacts
 {
     public const string DbContextFile = "src/Server/Boilerplate.Server.Api/Infrastructure/Data/AppDbContext.cs";
-    public const string CategoryFile = "src/Server/Boilerplate.Server.Api/Features/Categories/Category.cs";
-    public const string ProductFile = "src/Server/Boilerplate.Server.Api/Features/Products/Product.cs";
-    public const string ConfigurationFile = "src/Server/Boilerplate.Server.Api/Features/Categories/CategoryConfiguration.cs";
     public const string ProgramFile = "src/Server/Boilerplate.Server.Api/Program.cs";
     public const string MigrationsFolder = "src/Server/Boilerplate.Server.Api/Infrastructure/Data/Migrations/";
+
+    //#if (module == "Admin" || module == "Sales")
+    // The board's examples: the guide's own Category and Product, which a project has with the Admin or the Sales module.
+    public const string EntityFile = "src/Server/Boilerplate.Server.Api/Features/Categories/Category.cs";
+    public const string OneSideFile = "src/Server/Boilerplate.Server.Api/Features/Products/Product.cs";
+    public const string ConfigurationFile = "src/Server/Boilerplate.Server.Api/Features/Categories/CategoryConfiguration.cs";
 
     public static readonly GuideExcerpt DbContext = new(DbContextFile, """
         public partial class AppDbContext
@@ -38,7 +41,21 @@ public static class EfCoreFacts
         }
         """, [4, 5, 11, 12]);
 
-    public static readonly GuideExcerpt Category = new(CategoryFile, """
+    public static readonly GuideExcerpt Folders = new("src/Server/Boilerplate.Server.Api/Features/", """
+        Features/
+        ├── Categories/
+        │   ├── Category.cs                 the entity
+        │   ├── CategoryConfiguration.cs    its rules
+        │   ├── CategoriesMapper.cs
+        │   └── CategoryController.cs
+        ├── Products/
+        ├── Identity/
+        │   ├── Models/                     User.cs, Role.cs, ...
+        │   └── Configurations/             UserConfiguration.cs, ...
+        └── ...
+        """, [3, 4]);
+
+    public static readonly GuideExcerpt Entity = new(EntityFile, """
         public partial class Category
         {
             public Guid Id { get; set; }
@@ -55,12 +72,20 @@ public static class EfCoreFacts
         }
         """, [11, 13]);
 
-    public static readonly GuideExcerpt OneSide = new(ProductFile, """
+    public static readonly GuideExcerpt OneSide = new(OneSideFile, """
         [ForeignKey(nameof(CategoryId))]
         public Category? Category { get; set; }
 
         public Guid CategoryId { get; set; }
         """, [2]);
+
+    public static readonly GuideExcerpt Include = new("A query in a controller", """
+        // Category is null: related rows aren't loaded
+        var product = await dbContext.Products.FirstAsync();
+
+        // Category is loaded
+        var product = await dbContext.Products.Include(p => p.Category).FirstAsync();
+        """, [5]);
 
     public static readonly GuideExcerpt Configuration = new(ConfigurationFile, """
         public partial class CategoryConfiguration : IEntityTypeConfiguration<Category>
@@ -75,6 +100,156 @@ public static class EfCoreFacts
             }
         }
         """, [5, 7, 8, 9]);
+
+    public const string DbSetExample = "`dbContext.Categories`";
+    public const string DtoExample = "`CategoryDto` in `Shared/Features/Categories`";
+    public const string OneSideText = "A product keeps its category's id, which is always set, and the category itself, which is there only once loaded:";
+    public const string UniqueText = "`HasIndex(...).IsUnique()` makes the database refuse a duplicate name, even from two requests at the same moment.";
+
+    public static readonly GuideCheck IncludeCheck = new("include", "product.Category is null right after dbContext.Products.FirstAsync(). Why?",
+    [
+        new("include", "Related rows aren't loaded unless you Include them", true, "Products.Include(p => p.Category) loads it in the same query."),
+        new("fk", "The category's id wasn't saved", false, "CategoryId is a Guid that is always set; only the navigation isn't loaded."),
+        new("type", "Category should be declared without the ?", false, "That only hides it from the compiler; it would still be null.")
+    ]);
+
+    public static readonly EfCoreNullability[] Nullability =
+    [
+        new("Required string", "[Required, MaxLength(64)]\npublic string? Name { get; set; }", true, "The object exists before its values do: [Required] is the rule, string? is honest about the moment before it."),
+        new("The \"one\" side", "public Category? Category { get; set; }", true, "It's null until you load it with Include."),
+        new("The \"many\" side", "public IList<Product> Products { get; set; } = [];", false, "Never null, so Add and foreach need no check."),
+        new("Value type", "public Guid Id { get; set; }", false, "It always has a value, Guid.Empty at worst."),
+        new("Optional value", "public DateTimeOffset? BirthDate { get; set; }", true, "null means \"not given\".")
+    ];
+
+    /// <summary>The entities and configurations the context visual gathers, and the tables they map to.</summary>
+    public static readonly (string Entity, string Configuration)[] VisualFeatures =
+    [
+        ("Category.cs", "CategoryConfiguration.cs"),
+        ("Product.cs", "ProductConfiguration.cs"),
+        ("User.cs", "UserConfiguration.cs")
+    ];
+
+    public static readonly string[] VisualTables = ["Categories", "Products", "Users"];
+    //#else
+    //#if (IsInsideProjectTemplate == true)
+    /*
+    //#endif
+    // The board's examples: Identity's users and their sessions, and attachments, which every project has.
+    public const string EntityFile = "src/Server/Boilerplate.Server.Api/Features/Identity/Models/UserSession.cs";
+    public const string OneSideFile = EntityFile;
+    public const string ConfigurationFile = "src/Server/Boilerplate.Server.Api/Features/Identity/Configurations/UserConfiguration.cs";
+
+    public static readonly GuideExcerpt DbContext = new(DbContextFile, """
+        public partial class AppDbContext
+            : IdentityDbContext<User, Role, Guid, UserClaim, UserRole, UserLogin, RoleClaim, UserToken>
+        {
+            public DbSet<UserSession> UserSessions { get; set; } = default!;
+            public DbSet<Attachment> Attachments { get; set; } = default!;
+            // ... one DbSet per table
+
+            protected override void OnModelCreating(ModelBuilder modelBuilder)
+            {
+                base.OnModelCreating(modelBuilder);
+                modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
+                ConfigureConcurrencyToken(modelBuilder);
+            }
+        }
+        """, [4, 5, 11, 12]);
+
+    public static readonly GuideExcerpt Folders = new("src/Server/Boilerplate.Server.Api/Features/", """
+        Features/
+        ├── Attachments/
+        │   ├── Attachment.cs                 the entity
+        │   ├── AttachmentConfiguration.cs    its rules
+        │   └── AttachmentController.cs
+        ├── Identity/
+        │   ├── Models/                       User.cs, UserSession.cs, ...
+        │   └── Configurations/               UserConfiguration.cs, ...
+        └── ...
+        """, [3, 4]);
+
+    public static readonly GuideExcerpt Entity = new(EntityFile, """
+        public partial class UserSession
+        {
+            public Guid Id { get; set; }
+
+            public string? IP { get; set; }
+
+            public long StartedOn { get; set; }
+
+            public Guid UserId { get; set; }
+
+            [ForeignKey(nameof(UserId))]
+            public User? User { get; set; }
+        }
+        """, [9, 11, 12]);
+
+    public static readonly GuideExcerpt OneSide = new(OneSideFile, """
+        public Guid UserId { get; set; }
+
+        [ForeignKey(nameof(UserId))]
+        public User? User { get; set; }
+        """, [4]);
+
+    public static readonly GuideExcerpt Include = new("A query in a controller", """
+        // User is null: related rows aren't loaded
+        var session = await dbContext.UserSessions.FirstAsync();
+
+        // User is loaded
+        var session = await dbContext.UserSessions.Include(s => s.User).FirstAsync();
+        """, [5]);
+
+    public static readonly GuideExcerpt Configuration = new(ConfigurationFile, """
+        public partial class UserConfiguration : IEntityTypeConfiguration<User>
+        {
+            public void Configure(EntityTypeBuilder<User> builder)
+            {
+                builder.HasMany(user => user.Roles)
+                    .WithOne(ur => ur.User)
+                    .HasForeignKey(ur => ur.UserId);
+
+                builder.HasData([new User { Id = Guid.Parse("8ff71671-..."), UserName = "test", ... }]);
+
+                builder.HasUniqueIndexOnNullable(b => b.NormalizedEmail);
+            }
+        }
+        """, [5, 9, 11]);
+
+    public const string DbSetExample = "`dbContext.UserSessions`";
+    public const string DtoExample = "`UserDto` in `Shared/Features/Identity/Dtos`";
+    public const string OneSideText = "A session keeps its user's id, which is always set, and the user itself, which is there only once loaded:";
+    public const string UniqueText = "`HasUniqueIndexOnNullable(...)` makes the database refuse a duplicate email, even from two requests at the same moment, while any number of users can have none.";
+
+    public static readonly GuideCheck IncludeCheck = new("include", "session.User is null right after dbContext.UserSessions.FirstAsync(). Why?",
+    [
+        new("include", "Related rows aren't loaded unless you Include them", true, "UserSessions.Include(s => s.User) loads it in the same query."),
+        new("fk", "The user's id wasn't saved", false, "UserId is a Guid that is always set; only the navigation isn't loaded."),
+        new("type", "User should be declared without the ?", false, "That only hides it from the compiler; it would still be null.")
+    ]);
+
+    public static readonly EfCoreNullability[] Nullability =
+    [
+        new("Required string", "[Required]\npublic string? Name { get; set; }", true, "The object exists before its values do: [Required] is the rule, string? is honest about the moment before it."),
+        new("The \"one\" side", "public User? User { get; set; }", true, "It's null until you load it with Include."),
+        new("The \"many\" side", "public List<UserSession> Sessions { get; set; } = [];", false, "Never null, so Add and foreach need no check."),
+        new("Value type", "public Guid Id { get; set; }", false, "It always has a value, Guid.Empty at worst."),
+        new("Optional value", "public DateTimeOffset? BirthDate { get; set; }", true, "null means \"not given\".")
+    ];
+
+    /// <summary>The entities and configurations the context visual gathers, and the tables they map to.</summary>
+    public static readonly (string Entity, string Configuration)[] VisualFeatures =
+    [
+        ("User.cs", "UserConfiguration.cs"),
+        ("UserSession.cs", "UserSessionConfiguration.cs"),
+        ("Attachment.cs", "AttachmentConfiguration.cs")
+    ];
+
+    public static readonly string[] VisualTables = ["Users", "UserSessions", "Attachments"];
+    //#if (IsInsideProjectTemplate == true)
+    */
+    //#endif
+    //#endif
 
     //#if (database == "Sqlite")
     //#if (IsInsideProjectTemplate == true)
@@ -159,15 +334,6 @@ public static class EfCoreFacts
     public const string AppliedWhen = "when the app starts in Development";
     //#endif
 
-    public static readonly EfCoreNullability[] Nullability =
-    [
-        new("Required string", "[Required, MaxLength(64)]\npublic string? Name { get; set; }", true, "The object exists before its values do: [Required] is the rule, string? is honest about the moment before it."),
-        new("The \"one\" side", "public Category? Category { get; set; }", true, "It's null until you load it with Include."),
-        new("The \"many\" side", "public IList<Product> Products { get; set; } = [];", false, "Never null, so Add and foreach need no check."),
-        new("Value type", "public Guid Id { get; set; }", false, "It always has a value, Guid.Empty at worst."),
-        new("Optional value", "public DateTimeOffset? BirthDate { get; set; }", true, "null means \"not given\".")
-    ];
-
     /// <summary>Where the server's migrations run, and who runs them there.</summary>
     public static readonly EfCoreMigrationPlace[] MigrationPlaces =
     [
@@ -200,8 +366,10 @@ public static class EfCoreFacts
     public static readonly BoardSource[] Sources =
     [
         new(DbContextFile),
-        new(CategoryFile),
-        new(ProductFile),
+        new(EntityFile),
+        //#if (module == "Admin" || module == "Sales")
+        new(OneSideFile),
+        //#endif
         new(ConfigurationFile),
         new(ProgramFile),
         //#if (offlineDb == true)

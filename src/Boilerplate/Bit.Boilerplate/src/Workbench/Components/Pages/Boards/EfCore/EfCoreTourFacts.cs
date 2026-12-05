@@ -14,7 +14,7 @@ public static class EfCoreTourFacts
             new GuideVisual(EfCoreVisuals.Context),
             new GuideCode(EfCoreFacts.DbContext),
             new GuideList(
-                "A `DbSet<T>` per table you query, like `dbContext.Categories`.",
+                $"A `DbSet<T>` per table you query, like {EfCoreFacts.DbSetExample}.",
                 "`ApplyConfigurationsFromAssembly` applies every configuration class in the project, so you never register one.",
                 "`ConfigureConcurrencyToken` makes every `long Version` a concurrency token, and a stale save becomes a conflict the user is told about.")
         ],
@@ -29,25 +29,13 @@ public static class EfCoreTourFacts
         "An entity is a plain class; its feature's folder keeps it beside everything else about it.",
         [
             new GuideText("An entity's properties are its table's columns. Each feature keeps its entity next to its configuration, its mapper and its controller, so a change to a feature stays in one folder. Identity keeps its entities in `Models` and their configurations in `Configurations`."),
-            new GuideCode(new("src/Server/Boilerplate.Server.Api/Features/", """
-                Features/
-                ├── Categories/
-                │   ├── Category.cs                 the entity
-                │   ├── CategoryConfiguration.cs    its rules
-                │   ├── CategoriesMapper.cs
-                │   └── CategoryController.cs
-                ├── Products/
-                ├── Identity/
-                │   ├── Models/                     User.cs, Role.cs, ...
-                │   └── Configurations/             UserConfiguration.cs, ...
-                └── ...
-                """, [3, 4])),
-            new GuideCode(EfCoreFacts.Category),
-            new GuideCallout(false, "Entities never leave the server", "What the client sees is a DTO, like `CategoryDto` in `Shared/Features/Categories`, mapped from the entity by Mapperly.")
+            new GuideCode(EfCoreFacts.Folders),
+            new GuideCode(EfCoreFacts.Entity),
+            new GuideCallout(false, "Entities never leave the server", $"What the client sees is a DTO, like {EfCoreFacts.DtoExample}, mapped from the entity by Mapperly.")
         ],
-        new("where", "Your products need a brand. Where does Brand.cs go?",
+        new("where", "Your app needs a Brand entity. Where does Brand.cs go?",
         [
-            new("features", "Server.Api/Features/Brands/", true, "Each feature keeps its entity, configuration, mapper and controller together, like Features/Categories.", IsCode: true),
+            new("features", "Server.Api/Features/Brands/", true, "Each feature keeps its entity, configuration, mapper and controller together.", IsCode: true),
             new("data", "Server.Api/Infrastructure/Data/", false, "That folder holds AppDbContext and the migrations, not the entities.", IsCode: true),
             new("shared", "Shared/Features/Brands/", false, "Shared reaches the client too: it gets BrandDto, never the entity.", IsCode: true)
         ]));
@@ -55,7 +43,7 @@ public static class EfCoreTourFacts
     public static readonly GuideStop Version = new("version", "Version", BitIconName.History, "Version: no lost updates",
         "A long Version on every entity that's updated stops two people overwriting each other.",
         [
-            new GuideText("Two people open the same category, and both save. Without a guard the second save silently wins and the first edit is lost. So every entity that can be updated has a `long Version`, and AppDbContext makes each one a concurrency token."),
+            new GuideText("Two people open the same record, and both save. Without a guard the second save silently wins and the first edit is lost. So every entity that can be updated has a `long Version`, and AppDbContext makes each one a concurrency token."),
             new GuideVisual(EfCoreVisuals.Race),
             new GuideCode(new(EfCoreFacts.DbContextFile, """
                 foreach (var property in entityType.GetProperties()
@@ -70,7 +58,7 @@ public static class EfCoreTourFacts
                 "A save whose Version no longer matches throws, and the user gets a conflict to reload."),
             new GuideCallout(true, "Add it to every entity that's updated", "And to its DTO, or the client has nothing to send back.")
         ],
-        new("version", "Two admins open the same category and both save. What happens to the second save?",
+        new("version", "Two admins open the same record and both save. What happens to the second save?",
         [
             new("conflict", "It fails with a conflict", true, "Its Version no longer matches the row's, so the user is told to reload."),
             new("overwrite", "It overwrites the first one", false, "That's what Version prevents: every long Version is a concurrency token."),
@@ -82,23 +70,12 @@ public static class EfCoreTourFacts
         [
             new GuideText("The project turns on C#'s nullable reference types. In an entity, two of the rules surprise people: a required string is still `string?`, and a related entity is nullable because it may not be loaded."),
             new GuideTable(["Property", "Declared as", "Can be null?", "Why"], [.. EfCoreFacts.Nullability.Select(row => new[] { row.Kind, $"`{row.Declaration.Replace("\n", " ")}`",row.IsNullable ? "Yes" : "No", row.Why })]),
-            new GuideText("A product keeps its category's id, which is always set, and the category itself, which is there only once loaded:"),
+            new GuideText(EfCoreFacts.OneSideText),
             new GuideCode(EfCoreFacts.OneSide),
             new GuideText("EF Core never loads a related entity by itself. Ask for it with `Include`, in the same query:"),
-            new GuideCode(new("A query in a controller", """
-                // Category is null: related rows aren't loaded
-                var product = await dbContext.Products.FirstAsync();
-
-                // Category is loaded
-                var product = await dbContext.Products.Include(p => p.Category).FirstAsync();
-                """, [5]))
+            new GuideCode(EfCoreFacts.Include)
         ],
-        new("include", "product.Category is null right after dbContext.Products.FirstAsync(). Why?",
-        [
-            new("include", "Related rows aren't loaded unless you Include them", true, "Products.Include(p => p.Category) loads it in the same query."),
-            new("fk", "The category's id wasn't saved", false, "CategoryId is a Guid that is always set; only the navigation isn't loaded."),
-            new("type", "Category should be declared without the ?", false, "That only hides it from the compiler; it would still be null.")
-        ]));
+        EfCoreFacts.IncludeCheck);
 
     public static readonly GuideStop Configuration = new("configuration", "Configurations", BitIconName.Settings, "Configurations: rules the database keeps",
         "Indexes, keys and seed rows go in a configuration class beside the entity.",
@@ -106,7 +83,7 @@ public static class EfCoreTourFacts
             new GuideText("What the database itself must hold, like a unique name, a key, a relationship or rows every copy starts with, goes in an `IEntityTypeConfiguration<T>` next to the entity, not in attributes or in the controller."),
             new GuideCode(EfCoreFacts.Configuration),
             new GuideList(
-                "`HasIndex(...).IsUnique()` makes the database refuse a duplicate name, even from two requests at the same moment.",
+                EfCoreFacts.UniqueText,
                 "`HasData(...)` seeds rows with fixed ids; the migration that adds them inserts them.",
                 "Nothing to register: `ApplyConfigurationsFromAssembly` scans the project for every configuration.")
         ],
