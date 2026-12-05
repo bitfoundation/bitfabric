@@ -135,6 +135,22 @@
             <AppReconnectIndicator />
         }
         <Script Src="_framework/bit.blazor.web.es2019.js" autostart="false"></Script>
+        if (CultureInfoManager.InvariantGlobalization is false && renderMode is InteractiveServerRenderMode or InteractiveAutoRenderMode)
+        {
+            @* Bswup starts Blazor itself, so the circuit is told the culture the page was rendered in here: its WebSocket
+               request carries no culture in its path and no Referer, and would run in whatever the culture cookie or the
+               browser languages say, which a page served for a shared cache never sets. QueryStringRequestCultureProvider
+               reads it (See UseLocalization). *@
+            <script>
+                (() => {
+                    const start = Blazor.start;
+                    Blazor.start = options => start({
+                        ...options,
+                        circuit: { ...options?.circuit, configureSignalR: builder => { options?.circuit?.configureSignalR?.(builder); builder.withUrl('_blazor?culture=@CultureInfo.CurrentUICulture.Name'); } }
+                    });
+                })();
+            </script>
+        }
         <Script Src="_content/Bit.Bswup/bit-bswup.js" sw="service-worker.js?host=server-web-project" blazorScript="_framework/bit.blazor.web.es2019.js" updateInterval="60" updateOnVisibility="true"></Script>
         <Script Src="_content/Bit.Bswup/bit-bswup.progress.js"></Script>
         <AppBswupProgressBar />
