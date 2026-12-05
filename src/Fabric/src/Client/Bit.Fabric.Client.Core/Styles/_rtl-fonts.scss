@@ -30,6 +30,9 @@
     --bit-tpg-font-family: "Vazirmatn", var(--app-preset-font-family);
 }
 
-:root:lang(fa) :is(.app-latin-digits, .app-latin-digits *, input[type="email"], input[type="url"], input[type="password"]) {
-    font-family: var(--app-preset-font-family), "Vazirmatn";
+// Sets the variable bit BlazorUI's components read and the font the rest inherit, so a part with a font of its own, such
+// as code in a monospace font, keeps it.
+:root:lang(fa) :is(.app-latin-digits, input[type="email"], input[type="url"], input[type="password"]) {
+    --bit-tpg-font-family: var(--app-preset-font-family), "Vazirmatn";
+    font-family: var(--bit-tpg-font-family);
 }

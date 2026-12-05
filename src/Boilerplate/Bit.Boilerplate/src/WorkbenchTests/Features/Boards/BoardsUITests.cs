@@ -321,6 +321,11 @@ public class BoardsUITests : WorkbenchPageTest
         await Expect(Page.Locator("article.board")).ToHaveAttributeAsync("lang", "en");
         await Expect(Page.Locator("article.board")).ToHaveCSSAsync("direction", "ltr");
 
+        // An English board's code keeps its monospace font there too.
+        await OpenBoards("/efcore");
+
+        await Expect(Page.Locator("article.board pre").First).ToHaveCSSAsync("font-family", new Regex("monospace$"));
+
         // The deploy board's words are the Workbench's own, so it reads in Persian, right to left.
         await OpenBoards("/deploy");
 
