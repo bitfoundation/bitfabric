@@ -500,10 +500,10 @@ public partial class IdentityController : AppControllerBase, IIdentityController
             throw new BadRequestException(Localizer[nameof(AppStrings.UserIsNotConfirmed)]).WithData("UserId", user.Id);
         }
 
-        var resendDelay = (TimeProvider.GetUtcNow() - user.OtpRequestedOn) - AppSettings.Identity.OtpTokenLifetime;
+        var tryAgainIn = AppSettings.Identity.OtpTokenLifetime - (TimeProvider.GetUtcNow() - user.OtpRequestedOn);
 
-        if (resendDelay < TimeSpan.Zero)
-            throw new TooManyRequestsException(Localizer[nameof(AppStrings.WaitForOtpRequestResendDelay), resendDelay.Value.Humanize(culture: CultureInfo.CurrentUICulture)]).WithData("UserId", user.Id).WithExtensionData("TryAgainIn", resendDelay);
+        if (tryAgainIn > TimeSpan.Zero)
+            throw new TooManyRequestsException(Localizer[nameof(AppStrings.WaitForOtpRequestResendDelay), tryAgainIn.Value.Humanize(culture: CultureInfo.CurrentUICulture)]).WithData("UserId", user.Id).WithExtensionData("TryAgainIn", tryAgainIn.Value);
 
         var (magicLinkToken, url) = await GenerateAutomaticSignInLink(user, request.ReturnUrl ?? returnUrl, originalAuthenticationMethod: "Email");
 
@@ -566,10 +566,10 @@ public partial class IdentityController : AppControllerBase, IIdentityController
         if (signInResult.RequiresTwoFactor is false)
             throw new BadRequestException().WithData("UserId", user.Id);
 
-        var resendDelay = (TimeProvider.GetUtcNow() - user.TwoFactorTokenRequestedOn) - AppSettings.Identity.TwoFactorTokenLifetime;
+        var tryAgainIn = AppSettings.Identity.TwoFactorTokenLifetime - (TimeProvider.GetUtcNow() - user.TwoFactorTokenRequestedOn);
 
-        if (resendDelay < TimeSpan.Zero)
-            throw new TooManyRequestsException(Localizer[nameof(AppStrings.WaitForTwoFactorTokenRequestResendDelay), resendDelay.Value.Humanize(culture: CultureInfo.CurrentUICulture)]).WithData("UserId", user.Id).WithExtensionData("TryAgainIn", resendDelay);
+        if (tryAgainIn > TimeSpan.Zero)
+            throw new TooManyRequestsException(Localizer[nameof(AppStrings.WaitForTwoFactorTokenRequestResendDelay), tryAgainIn.Value.Humanize(culture: CultureInfo.CurrentUICulture)]).WithData("UserId", user.Id).WithExtensionData("TryAgainIn", tryAgainIn.Value);
 
         user.TwoFactorTokenRequestedOn = TimeProvider.GetUtcNow();
         var result = await userManager.UpdateAsync(user);
