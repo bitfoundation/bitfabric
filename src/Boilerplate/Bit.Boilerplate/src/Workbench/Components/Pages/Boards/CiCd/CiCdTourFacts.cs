@@ -50,7 +50,7 @@ public static class CiCdTourFacts
                 "`artifact-signing` lets `vpk pack` sign the Windows app with Azure Artifact Signing.",
                 "Each is a few lines of YAML. To stop depending on that repository, copy one into this repository and point its step at the copy.")
         ],
-        new("android", "You want the Android app built in every deployment, next to the server. Which workflow do you change?",
+        new("workflow", "You want the Android app built in every deployment, next to the server. Which workflow do you change?",
         [
             new("template", "cd-template.yml, where its job is", true, "The jobs both environments run live there; cd-test.yml and cd-production.yml only check the tag and call it."),
             new("production", "cd-production.yml", false, "It checks the version tag and calls cd-template.yml; it has no build of its own."),

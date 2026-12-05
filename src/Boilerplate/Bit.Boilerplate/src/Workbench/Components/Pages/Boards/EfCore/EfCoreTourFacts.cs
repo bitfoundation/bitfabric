@@ -56,7 +56,10 @@ public static class EfCoreTourFacts
                 "The client sends back the Version it read, in the DTO, and the row is matched on it.",
                 EfCoreFacts.VersionMovedBy,
                 "A save whose Version no longer matches throws, and the user gets a conflict to reload."),
-            new GuideCallout(true, "Add it to every entity that's updated", "And to its DTO, or the client has nothing to send back.")
+            new GuideCallout(true, "Add it to every entity that's updated", "And to its DTO, or the client has nothing to send back."),
+            //#if (offlineDb == true)
+            new GuideCallout(true, "Except on a table that syncs offline", "`TodoItem` and `TodoItemDto` get their `Version` from `RepositoryControlledEntityTableData` and `BaseDtoTableData`, the one Datasync checks; a `long Version` of your own would hide it and break the sync.")
+            //#endif
         ],
         new("version", "Two admins open the same record and both save. What happens to the second save?",
         [

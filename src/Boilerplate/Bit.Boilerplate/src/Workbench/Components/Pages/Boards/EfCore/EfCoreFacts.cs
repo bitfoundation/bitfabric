@@ -95,8 +95,8 @@ public static class EfCoreFacts
                 builder.HasIndex(p => p.Name).IsUnique();
 
                 builder.HasData(
-                    new() { Id = Guid.Parse("31d78bd0-..."), Name = "Ford", Color = "#FFCD56", Version = 1 },
-                    new() { Id = Guid.Parse("582b8c19-..."), Name = "Nissan", Color = "#FF6384", Version = 1 });
+                    new() { Id = Guid.Parse("31d78bd0-0b4f-4e87-b02f-8f66d4ab2845"), Name = "Ford", Color = "#FFCD56", Version = 1 },
+                    new() { Id = Guid.Parse("582b8c19-0709-4dae-b7a6-fa0e704dad3c"), Name = "Nissan", Color = "#FF6384", Version = 1 });
             }
         }
         """, [5, 7, 8, 9]);
@@ -209,7 +209,7 @@ public static class EfCoreFacts
                     .WithOne(ur => ur.User)
                     .HasForeignKey(ur => ur.UserId);
 
-                builder.HasData([new User { Id = Guid.Parse("8ff71671-..."), UserName = "test", ... }]);
+                builder.HasData([new User { Id = Guid.Parse("8ff71671-a1d6-4f97-abb9-d87d7b47d6e7"), UserName = "test", ... }]);
 
                 builder.HasUniqueIndexOnNullable(b => b.NormalizedEmail);
             }
