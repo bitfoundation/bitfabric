@@ -1223,7 +1223,7 @@
                     "condition": "(database != PostgreSQL && database != SqlServer)",
                     "exclude": [
                         "src/Server/Boilerplate.Server.Api/Features/Products/ProductEmbeddingService.cs",
-                        ".docs/25- RAG - Semantic Search with Vector Embeddings (Advanced).md"
+                        "src/Workbench/Components/Pages/Boards/SemanticSearch/**"
                     ]
                 },
                 {
@@ -1235,11 +1235,11 @@
                     ]
                 },
                 {
-                    // Every file this walkthrough is about lives under Features/Products, which the module rules
-                    // below exclude when the module is neither Admin nor Sales.
+                    // Every file the semantic search board is about lives under Features/Products, which the module
+                    // rules below exclude when the module is neither Admin nor Sales.
                     "condition": "(module != Admin && module != Sales)",
                     "exclude": [
-                        ".docs/25- RAG - Semantic Search with Vector Embeddings (Advanced).md"
+                        "src/Workbench/Components/Pages/Boards/SemanticSearch/**"
                     ]
                 },
                 {

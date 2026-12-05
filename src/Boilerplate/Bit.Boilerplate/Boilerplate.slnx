@@ -39,9 +39,6 @@
   </Folder>
   <Folder Name="/.SolutionItems/.docs/">
     <File Path=".docs/00- Wiki.md" />
-    <!--#if ((database == "PostgreSQL" || database == "SqlServer") && (module == "Admin" || module == "Sales"))-->
-    <File Path=".docs/25- RAG - Semantic Search with Vector Embeddings (Advanced).md" />
-    <!--#endif-->
   </Folder>
   <Folder Name="/.SolutionItems/.github/workflows/">
     <File Path=".github/workflows/cd-production.yml" />

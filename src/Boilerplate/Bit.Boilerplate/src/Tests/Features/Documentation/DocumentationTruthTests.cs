@@ -9,10 +9,9 @@ namespace Boilerplate.Tests.Features.Documentation;
 
 /// <summary>
 /// Nothing in this repository checks a documentation claim against the tree, which is why the same class of defect
-/// keeps coming back: a folder is renamed, a namespace moves, a class is renamed, and twenty-six numbered guides
+/// keeps coming back: a folder is renamed, a namespace moves, a class is renamed, and the numbered guides
 /// plus <c>README.md</c> plus <c>AGENTS.md</c> keep pointing at where things used to be. All of it compiles, all of
-/// it builds, and every one of those documents ships verbatim into every generated customer project - only
-/// <c>.docs/25</c> is ever excluded.
+/// it builds, and every one of those documents ships verbatim into every generated customer project.
 /// <para>
 /// Two failure shapes matter, and they are not the same size:
 /// </para>

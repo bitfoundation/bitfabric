@@ -1,0 +1,7 @@
+@inherits WorkbenchComponentBase
+
+@* RAG and semantic search with vector embeddings, as a guided tour (GuideTour, the doc-boards skill). *@
+<GuideTour Title="@SemanticSearchFacts.Title" IconName="@BitIconName.SearchData" Lead="@SemanticSearchFacts.Lead"
+           Stops="SemanticSearchTourFacts.Stops" Recap="SemanticSearchTourFacts.Recap" Sources="SemanticSearchFacts.Sources">
+    <Visual Context="kind"><SemanticSearchVisualView Kind="@kind" /></Visual>
+</GuideTour>

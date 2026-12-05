@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 [assembly: System.Reflection.Metadata.MetadataUpdateHandler(typeof(Boilerplate.Workbench.Infrastructure.Services.WorkbenchBoardCatalog))]
 
 namespace Boilerplate.Workbench.Infrastructure.Services;
@@ -209,6 +210,12 @@ public static class WorkbenchBoardCatalog
         new("webauthn", "WebAuthn and passwordless sign-in", "How users sign in with a passkey on the web and in the apps: the credential table, IWebAuthnService, Blazor Hybrid's local server, enrolling, signing in, elevated access, Fido2NetLib and the relying party, stop by stop.", BitIconName.Fingerprint, typeof(WebAuthnBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
             Versions = [new(1, "2026-12-05T23:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        //#if ((database == "PostgreSQL" || database == "SqlServer") && (module == "Admin" || module == "Sales"))
+        new("semantic-search", SemanticSearchFacts.Title, SemanticSearchFacts.Summary, BitIconName.SearchData, typeof(SemanticSearchBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T23:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
         }
+        //#endif
     ];
 }

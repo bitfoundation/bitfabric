@@ -262,7 +262,7 @@ public static class ApiODataFacts
         """, [2, 4, 6, 8, 9, 11]);
 
     //#if (database == "PostgreSQL" || database == "SqlServer")
-    public const string PagedNote = "`ProductController.SearchProducts` pages the same way over the products closest in meaning to the search, and also ignores `$orderby`, which would undo the embedding search's relevance order. The RAG guide (`.docs/25- RAG - Semantic Search with Vector Embeddings (Advanced).md`) has the search itself.";
+    public const string PagedNote = "`ProductController.SearchProducts` pages the same way over the products closest in meaning to the search, and also ignores `$orderby`, which would undo the embedding search's relevance order. The semantic search board (`/boards/semantic-search`) has the search itself.";
     //#else
     //#if (IsInsideProjectTemplate == true)
     /*
