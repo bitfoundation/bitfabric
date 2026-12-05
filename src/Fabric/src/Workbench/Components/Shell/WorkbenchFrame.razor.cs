@@ -27,8 +27,29 @@ public partial class WorkbenchFrame
     /// <summary>A class for the area the content scrolls in.</summary>
     [Parameter] public string? MainClass { get; set; }
 
+    /// <summary>What the content shows, such as the open board's id: another one opens at its top.</summary>
+    [Parameter] public string? ContentKey { get; set; }
+
+    private ElementReference main;
+    private string? shownKey;
+    private bool scrollToTop;
+
     protected override void OnInitialized()
     {
         Subscribe(WorkbenchStore);
+    }
+
+    protected override void OnParametersSet()
+    {
+        scrollToTop = scrollToTop || ContentKey != shownKey;
+        shownKey = ContentKey;
+        base.OnParametersSet();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (scrollToTop is false || firstRender) return;
+        scrollToTop = false;
+        await main.SetScrollTop(0);
     }
 }

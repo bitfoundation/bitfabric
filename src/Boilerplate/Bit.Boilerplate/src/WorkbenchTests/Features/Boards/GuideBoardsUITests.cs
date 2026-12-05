@@ -78,7 +78,7 @@ public class GuideBoardsUITests : WorkbenchPageTest
         await Press(Page.Locator(".stop-foot").GetByRole(AriaRole.Link, new() { Name = $"Next guide: {next.TitleKey}", Exact = true }));
 
         await Expect(Page).ToHaveURLAsync(new Regex($"/boards/{next.Id}$"));
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = next.TitleKey, Level = 1, Exact = true })).ToBeVisibleAsync();
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = next.TitleKey, Level = 1, Exact = true })).ToBeInViewportAsync();
     }
 
     [TestMethod, OnDesktops]

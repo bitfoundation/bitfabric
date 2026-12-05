@@ -4,7 +4,8 @@
 
 <PageTitle>@(Board is { } titled ? $"{Localizer[titled.TitleKey]} · {Localizer[nameof(WorkbenchStrings.Boards)]}" : $"{Localizer[nameof(WorkbenchStrings.Boards)]} · {Localizer[nameof(WorkbenchStrings.WorkbenchTitle)]}")</PageTitle>
 
-<WorkbenchFrame Section="WorkbenchSection.Boards" Title="@(Board is { } open ? Localizer[open.TitleKey].Value : null)" Class="boards-page">
+<WorkbenchFrame Section="WorkbenchSection.Boards" Title="@(Board is { } open ? Localizer[open.TitleKey].Value : null)" Class="boards-page"
+                ContentKey="@BoardId">
     <SidePanel>
         <SectionSidebar AriaLabel="@Localizer[nameof(WorkbenchStrings.Boards)]"
                         SearchPlaceholder="@Localizer[nameof(WorkbenchStrings.SearchBoards)]"
