@@ -170,7 +170,8 @@ public static class WebApplicationBuilderExtensions
             builder.Services.AddBitBelemetryServices(options =>
             {
                 options.Server.CollectDotnetTelemetry = true;
-                options.Server.IgnoredRequestPaths.AddRange(["/health", "/alive", "/_content", "/_framework"]);
+                // /_blazor is a Blazor Server circuit's WebSocket: one request as long as its tab stays open.
+                options.Server.IgnoredRequestPaths.AddRange(["/health", "/alive", "/_content", "/_framework", "/_blazor"]);
 
                 options.AddTraceSources("Experimental.Microsoft.Extensions.AI", "SmsBridge", FusionCacheDiagnostics.ActivitySourceName)
                     .AddMeters("Experimental.Microsoft.Extensions.AI", FusionCacheDiagnostics.MeterName);
