@@ -89,7 +89,7 @@ public static class OutdatedCommand
 
             foreach (var pin in behind.Where(p => p.Advisory is not null))
             {
-                cli.Console.Out.MarkupLine($"[grey]{Markup.Escape(pin.Name)} {Markup.Escape(pin.Current)} is vulnerable, so it moves to {Markup.Escape(pin.Newest)}, the nearest that isn't: {Markup.Escape(pin.Advisory!)}[/]");
+                cli.Console.Out.MarkupLine($"[grey]{Markup.Escape(pin.Name)} moves to {Markup.Escape(pin.Newest)}, past a vulnerable version: {Markup.Escape(pin.Advisory!)}[/]");
             }
 
             if (held.Count > 0)
