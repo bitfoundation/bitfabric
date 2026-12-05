@@ -43,8 +43,9 @@ public static partial class IClientCoreServiceCollectionExtensions
             services.AddBitBelemetryServices(options =>
             {
                 options.Consent.Default = ConsentService.TelemetryWithoutAnalytics;
-                // Wherever BevTools can be opened, so its Support panel holds what happened before a support session opened it.
-                options.Diagnostics.Enabled = bevToolsAtStartup || AppPlatform.IsBrowser;
+                // Wherever BevTools can be opened outside Production, so its Support panel holds what happened before a support
+                // session opened it.
+                options.Diagnostics.Enabled = bevToolsAtStartup || (AppPlatform.IsBrowser && AppEnvironment.IsProduction() is false);
                 // Where the app runs on the user's device. Prerendering and Blazor Server run on the server, whose own
                 // registration samples (See ConfigureTelemetry).
                 if (AppPlatform.IsBlazorHybridOrBrowser)

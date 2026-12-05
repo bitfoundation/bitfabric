@@ -53,10 +53,10 @@ public static class DevToolsTourFacts
             new GuideCode(DevToolsFacts.Registration),
             new GuideCode(DevToolsFacts.LazyLoad),
             new GuideList(
-                "A BevTools attached that late sees only what happens after it is attached, apart from the logs and the Support panel: `AutoStart = BevToolsAutoStart.Logs` keeps what the app logged from its start, and the Logs panel shows that too.",
+                "A BevTools attached that late sees only what happens after it is attached, apart from the logs, and outside Production the Support panel: `AutoStart = BevToolsAutoStart.Logs` keeps what the app logged from its start, and the Logs panel shows that too.",
                 "AOT builds don't lazy load it: the assembly ships with the app, and BevTools is still attached only on demand.",
                 "Offline, a browser that never opened BevTools can't download it, and the snack bar says so.",
-                "Every BevTools also gets the Support panel of Belemetry, the app's telemetry library (`AddBelemetry` in `AppBevTools`): the session's diagnostic timeline and exception groups, and a support bundle to capture. Belemetry records that timeline from the app's start wherever BevTools can be opened, so one opened later in the browser shows what came before it too."),
+                "Every BevTools also gets the Support panel of Belemetry, the app's telemetry library (`AddBelemetry` in `AppBevTools`): the session's diagnostic timeline and exception groups, and a support bundle to capture. Outside Production, Belemetry records that timeline from the app's start wherever BevTools can be opened, so one opened later in the browser shows what came before it too; a Production browser keeps no timeline."),
             new GuideCallout(true, "Not on Blazor Server outside Development", "One server process serves every visitor there, so BevTools' panels would show a visitor the server side objects of their circuit. Asking for it shows a snack bar instead. The `/diagnostic` page still shows the report the App tab shows.")
         ],
         new("before", "A user hit an error on the Production web app, then opened BevTools. Which panel shows what happened before?",

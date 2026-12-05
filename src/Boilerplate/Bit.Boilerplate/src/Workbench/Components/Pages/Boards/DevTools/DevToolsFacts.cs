@@ -123,7 +123,7 @@ public static class DevToolsFacts
     [
         new(BitIconName.Code, "Development, every platform", "at startup", "everything, from the first render"),
         new(BitIconName.Devices3, "The Android, iOS, Windows and macOS apps, every environment", "at startup", "everything, from the first render"),
-        new(BitIconName.Globe, "The browser outside Development", "the first time it's opened: Bit.BevTools.wasm is downloaded, then attached", "what happens after that, plus the logs and Belemetry's timeline from the app's start"),
+        new(BitIconName.Globe, "The browser outside Development", "the first time it's opened: Bit.BevTools.wasm is downloaded, then attached", "what happens after that, plus the logs from the app's start, and outside Production Belemetry's timeline"),
         new(BitIconName.Blocked, "Blazor Server outside Development", "never: a snack bar says why", "nothing; the /diagnostic page still shows the App tab's report", Refused: true)
     ];
 
