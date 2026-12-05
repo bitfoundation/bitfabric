@@ -205,6 +205,10 @@ public static class WorkbenchBoardCatalog
         new("in-app-dev-tools", "In-app dev tools (bit BevTools)", "How to open the app's own developer tools on any device and what they show: the ways in, where it runs, its panels, the App tab's report and buttons, and a tab of your own, stop by stop.", BitIconName.Bug, typeof(DevToolsBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
             Versions = [new(1, "2026-12-05T23:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("webauthn", "WebAuthn and passwordless sign-in", "How users sign in with a passkey on the web and in the apps: the credential table, IWebAuthnService, Blazor Hybrid's local server, enrolling, signing in, elevated access, Fido2NetLib and the relying party, stop by stop.", BitIconName.Fingerprint, typeof(WebAuthnBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T23:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
         }
     ];
 }

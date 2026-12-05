@@ -81,6 +81,7 @@
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.ServiceRegistration" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Testing" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.TypeScript" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.WebAuthn" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Showcases.Assistant" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Showcases.Assistant.Data" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Showcases.Buildings" />

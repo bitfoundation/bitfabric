@@ -27,7 +27,7 @@ public static class IdentityTourFacts
             new GuideList(
                 "After that first step, two-factor authentication follows when the user turned it on in Settings.",
                 "Sign-in offers email and phone. Sign-up's username tab is there but commented out in `SignUpPage.razor`, since most apps want email or phone; bring it back if yours needs usernames.",
-                $"Passkeys and passwordless sign-in have a guide of their own: `{IdentityFacts.WebAuthnGuide}`."),
+                $"Passkeys and passwordless sign-in have a board of their own: `{IdentityFacts.WebAuthnBoard}`."),
             new GuideCallout(false, "Try it", "Sign in with a password, then with a magic link. Turn on 2FA in Settings with an authenticator app, sign in again, and try a recovery code. A [15-minute video](https://youtu.be/-3viBEtJHLo) walks through the whole topic.")
         ],
         new("ways-in", "You add a \"Sign in with LinkedIn\" button. Will users who turned on 2FA be asked for their second factor?",

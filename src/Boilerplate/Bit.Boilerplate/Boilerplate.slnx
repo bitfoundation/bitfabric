@@ -39,7 +39,6 @@
   </Folder>
   <Folder Name="/.SolutionItems/.docs/">
     <File Path=".docs/00- Wiki.md" />
-    <File Path=".docs/24- WebAuthn and Passwordless Authentication (Advanced).md" />
     <!--#if ((database == "PostgreSQL" || database == "SqlServer") && (module == "Admin" || module == "Sales"))-->
     <File Path=".docs/25- RAG - Semantic Search with Vector Embeddings (Advanced).md" />
     <!--#endif-->

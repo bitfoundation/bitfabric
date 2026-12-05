@@ -57,7 +57,7 @@ public static class IdentityFacts
     public const string UsersPageFile = "src/Client/Boilerplate.Client.Core/Components/Pages/Management/UsersPage.razor";
     public const string SignUpPageFile = "src/Client/Boilerplate.Client.Core/Components/Pages/Identity/SignUp/SignUpPage.razor";
     public const string AndroidWebOtpFile = "src/Client/Boilerplate.Client.Maui/Platforms/Android/Services/AndroidAppWebOtpService.cs";
-    public const string WebAuthnGuide = ".docs/24- WebAuthn and Passwordless Authentication (Advanced).md";
+    public const string WebAuthnBoard = "/boards/webauthn";
     //#if (signalR == true)
     public const string HubFilterFile = "src/Server/Boilerplate.Server.Api/Infrastructure/SignalR/UserSessionHubFilter.cs";
     //#endif

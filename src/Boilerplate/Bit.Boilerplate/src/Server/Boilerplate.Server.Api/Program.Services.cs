@@ -619,7 +619,7 @@ public static partial class Program
         });
 
         // RPID (the WebAuthn RP ID) is resolved PER REQUEST from GetWebAppUrl(), which honours a
-        // caller-supplied origin. See ".docs/24 - Security note" for what that means for Blazor Hybrid passkeys.
+        // caller-supplied origin. The WebAuthn board's Security stop (/boards/webauthn in the Workbench) says what that means for Blazor Hybrid passkeys.
         services.AddScoped(sp =>
         {
             var webAppUrl = sp.GetRequiredService<IHttpContextAccessor>()
