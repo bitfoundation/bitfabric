@@ -80,7 +80,7 @@ public static class ErrorHandlingTourFacts
                 ["plain text from the project's api", "`BadRequestException` with that text"],
                 ["401, 403 or 429 with any other body", "`UnauthorizedException`, `ForbiddenException` or `TooManyRequestsException`"],
                 ["no answer: offline, a server it can't reach, a 502, 503 or 504", "`TransientException`: \"Unable to connect to server.\""],
-                ["the api's `ClientNotSupportedException`, for an app older than it accepts", "it too, once it has started the force update, which asks the user to update (`.docs/13- Force Update System.md`)"]
+                ["the api's `ClientNotSupportedException`, for an app older than it accepts", "it too, once it has started the force update, which asks the user to update (the Force update board, `/boards/force-update`)"]
             ])
         ],
         new("type", "The api throws new ResourceNotFoundException(Localizer[nameof(AppStrings.BrandNotFound)]). What does the page's catch get?",

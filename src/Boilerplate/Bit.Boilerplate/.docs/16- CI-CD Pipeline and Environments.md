@@ -118,7 +118,7 @@ Worth knowing:
 - **The switch takes a few seconds**, while the new containers start.
 - **Production deploys only a recorded api**: `bit api check --release` stops the deployment unless the release kept
   the api it ships as `openapi/<version>.json` and that api still works for every app version the server supports
-  (`.docs/13- Force Update System.md`).
+  (the Force update board, `/boards/force-update` in the Workbench).
 - **To roll back**, deploy an earlier commit again; its images are still in the registry. Once it is up, the deployment runs the
   `Down` of the migrations that commit doesn't have, with the image that was running.
 - **The data** lives in Docker volumes on the server, so back them up off the server.

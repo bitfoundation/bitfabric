@@ -161,6 +161,10 @@ public static class WorkbenchBoardCatalog
         new("blazor-modes-pwa", "Blazor modes, pre-rendering and PWA", "How the app starts and loads on each platform: the host pages, the Blazor mode, pre-rendering, the service worker's modes and what it caches, stop by stop.", BitIconName.Devices3, typeof(BlazorModesBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
             Versions = [new(1, "2026-12-05T20:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("force-update", "Force update", "How an app too old for the server is made to update on its very next request: the headers, ForceUpdateMiddleware, SupportedAppVersions, the snack bar and each platform's update, stop by stop.", BitIconName.Download, typeof(ForceUpdateBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T21:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
         }
     ];
 }

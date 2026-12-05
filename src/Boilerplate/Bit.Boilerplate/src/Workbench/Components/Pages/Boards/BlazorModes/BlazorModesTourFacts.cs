@@ -131,7 +131,7 @@ public static class BlazorModesTourFacts
             new GuideCallout(true, "Edit the worker that ships", "A setting in `service-worker.js` never reaches users: how the app is cached and loaded is set in `service-worker.published.js`."),
             new GuideText("The host pages ask bit Bswup to look for a new version every 60 seconds and whenever the tab comes back (`updateInterval`, `updateOnVisibility`). A version downloaded before the app started is applied at once; after that, Client.Core's `bswup.ts` waits until the user has been away two minutes, so the app never reloads under them:"),
             new GuideCode(BlazorModesFacts.UpdateWhenAway),
-            new GuideText("A version users must install is the Force Update guide's (`.docs/13- Force Update System.md`).")
+            new GuideText("A version users must install is the Force update board's (`/boards/force-update`).")
         ],
         new("offline", "A Blazor Server deployment loses its network. What can the installed app still do?",
         [

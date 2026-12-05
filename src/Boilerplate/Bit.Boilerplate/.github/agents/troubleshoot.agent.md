@@ -93,7 +93,7 @@ without one of them, knowing what it hides.
     - **A provider.** Email, SMS, push, AI, storage or any other service the app calls: a key that expired, a quota
       that ran out, an outage, or a change to its API, such as a new required field or a response of another shape,
       which breaks the app with nothing deployed on its side. The provider's own dashboard and changelog say.
-    - **A stale copy.** An older app version on the user's device (`.docs/13- Force Update System.md`), an old
+    - **A stale copy.** An older app version on the user's device (the Force update board, `/boards/force-update` in the Workbench), an old
       client the browser's service worker still serves, or a cached response or cached data that outlived what it
       described (`.docs/14- Response Caching System.md`).
     - **The edge.** The Content Security Policy, which is strict outside Development, the trusted origins, the client
