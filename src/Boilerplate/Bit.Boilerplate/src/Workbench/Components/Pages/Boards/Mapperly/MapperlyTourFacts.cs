@@ -16,7 +16,7 @@ public static class MapperlyTourFacts
             new GuideCode(MapperlyFacts.Dto),
             new GuideList(
             [
-                "`[DtoResourceType(typeof(AppStrings))]` ties the DTO to the app's translations: its `[Display]` names and error messages are keys of `AppStrings`, so they show in the user's language. The Localization guide (`.docs/05- Localization and Multi-language Support.md`) has the rest.",
+                "`[DtoResourceType(typeof(AppStrings))]` ties the DTO to the app's translations: its `[Display]` names and error messages are keys of `AppStrings`, so they show in the user's language. The Localization board (`/boards/localization`) has the rest.",
                 "`[Required]`, `[MaxLength]`, `[EmailAddress]` and `[Phone]` check a value before it's saved, in the form and again on the server.",
                 .. MapperlyFacts.DtoNotes
             ]),

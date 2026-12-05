@@ -173,7 +173,7 @@ English and Persian ship, and the project's `InvariantGlobalization` switch (`sr
 English. To add a language, add it to
 [`LandingCultures.cs`](/src/LandingPage/Boilerplate.LandingPage.Client/Infrastructure/LandingCultures.cs), add
 `src/LandingPage` to `ResxPaths` in `Bit.ResxTranslator.json`, and run `bit translate`
-([Stage 5](/.docs/05-%20Localization%20and%20Multi-language%20Support.md)).
+(the Localization board, `/boards/localization` in the Workbench).
 
 ## Deploy it
 

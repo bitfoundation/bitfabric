@@ -1,0 +1,63 @@
+@inherits WorkbenchComponentBase
+
+<div class="visual">
+    @switch (Kind)
+    {
+        case LocalizationVisuals.Keys:
+            <div class="keys">
+                <div class="keys-row keys-heads">
+                    <span class="keys-head">Key</span>
+                    <span class="keys-head">AppStrings.resx</span>
+                    <span class="keys-head">AppStrings.fa.resx</span>
+                    <span class="keys-head">AppStrings.sv.resx</span>
+                </div>
+                @foreach (var row in LocalizationFacts.KeyRows)
+                {
+                    var added = row.Persian is null;
+                    <div class="keys-row">
+                        <code class="keys-key @(added ? "added" : null)">@row.Key</code>
+                        <span class="keys-cell" data-lang="en">@row.English</span>
+                        <span class="keys-cell @(added ? "missing" : null)" data-lang="fa" dir="@(added ? null : "rtl")">@(row.Persian ?? $"{row.English}, in English")</span>
+                        <span class="keys-cell @(added ? "missing" : null)" data-lang="sv">@(row.Swedish ?? $"{row.English}, in English")</span>
+                    </div>
+                }
+                <p class="keys-note">Same keys in every file; a key a file lacks shows the default file's text.</p>
+            </div>
+            break;
+
+        case LocalizationVisuals.Providers:
+            <div class="providers">
+                <p class="providers-request"><code>@LocalizationFacts.ProviderRequest</code> <span>@LocalizationFacts.ProviderContext</span></p>
+                <ol class="providers-list">
+                    @{
+                        var answered = false;
+                    }
+                    @foreach (var row in LocalizationFacts.ProviderRows)
+                    {
+                        var state = answered ? "skipped" : row.Answer is null ? "none" : "wins";
+                        if (row.Answer is not null) answered = true;
+                        <li class="provider @state">
+                            <span class="provider-name">@row.Name</span>
+                            <span class="provider-reads">@row.Reads</span>
+                            <span class="provider-answer">
+                                @if (state is "wins")
+                                {
+                                    <BitIcon IconName="@BitIconName.CheckMark" /><code>@row.Answer</code>
+                                }
+                                else if (state is "none")
+                                {
+                                    <span>nothing</span>
+                                }
+                                else
+                                {
+                                    <span>not asked</span>
+                                }
+                            </span>
+                        </li>
+                    }
+                </ol>
+                <p class="providers-result"><BitIcon IconName="@BitIconName.Forward" /><code>@LocalizationFacts.ProviderResult</code></p>
+            </div>
+            break;
+    }
+</div>

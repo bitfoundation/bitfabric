@@ -59,6 +59,7 @@
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.BackgroundJobs" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Deploy" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.EfCore" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Localization" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Mapperly" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Payments" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Showcases.Assistant" />

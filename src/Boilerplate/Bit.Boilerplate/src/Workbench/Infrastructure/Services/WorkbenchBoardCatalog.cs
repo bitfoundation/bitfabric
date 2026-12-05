@@ -125,6 +125,10 @@ public static class WorkbenchBoardCatalog
         new("background-jobs", "Cancellation and background jobs", "What happens to work the user leaves: CancellationToken, NavigationLock and Hangfire's background jobs, stop by stop.", BitIconName.RecurringTask, typeof(BackgroundJobsBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
             Versions = [new(1, "2026-12-05T18:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("localization", "Localization", "How texts, rules and messages reach the user in their language: resx files, the localizer, DTOs, bit translate and the culture in the URL, stop by stop.", BitIconName.Translate, typeof(LocalizationBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T17:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
         }
     ];
 }
