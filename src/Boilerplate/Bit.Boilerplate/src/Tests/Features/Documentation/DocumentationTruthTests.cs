@@ -84,6 +84,7 @@ public class DocumentationTruthTests
         // Created by the test runner on the first `dotnet test`; template.json excludes `**/[Tt]est[Rr]esults/**`.
         ["src/Tests/TestResults"] = "created by the test runner; excluded by template.json",
         ["src/Tests/TestResults/Videos"] = "created by the test runner; excluded by template.json",
+        ["src/WorkbenchTests/TestResults/Screenshots"] = "created by a Workbench browser test that fails; excluded by template.json",
     };
 
     /// <summary>
