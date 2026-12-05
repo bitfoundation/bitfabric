@@ -198,23 +198,22 @@ public static class BlazorHybridTourFacts
             new GuideCode(BlazorHybridFacts.WindowsHost),
             new GuideTable(["", "Client.Windows", "Client.Maui on Windows"],
             [
-                ["Windows versions", "Windows 10 and 11, as far back as .NET and WebView2 go: Windows 10 version 1607, LTSC 2016 included", "Windows 10 version 1809 and later, and 11"],
+                ["Windows versions", "Windows 7 SP1 and later, LTSC editions included", "Windows 10 version 1809 and later, and 11"],
                 ["Speed", "Faster", "Slower"],
                 ["Updates", "Updates itself with Velopack, from `WindowsUpdate:FilesUrl`", "Only through the store it came from"],
                 ["Built by the CD", "Yes: a Velopack installer, which installs WebView2 where it's missing", "No"]
             ]),
-            new GuideCallout(true, "Not Windows 7 or 8", "Neither .NET 11 nor WebView2 run on Windows 7, 8 or 8.1 any longer, so no Windows app of the project does."),
             new GuideCode(BlazorHybridFacts.WindowsUpdate),
             new GuideText("It checks for a newer release at `WindowsUpdate:FilesUrl` each time it starts and downloads it; with `AutoReload`, it restarts into it at once, otherwise the update is applied the next time the app starts. The CD sets `FilesUrl` from the `WINDOWS_UPDATE_FILES_URL` variable. The Force update board, `/boards/force-update`, has how an app too old for the server is made to update."),
             new GuideList(
                 "Use Client.Windows for the Windows app: it reaches the most machines and runs best.",
                 "Use Client.Maui's Windows output only if you want one codebase to build every platform, Windows included.")
         ],
-        new("ltsc", "A customer's shop PCs run Windows 10 LTSC 2016. Which Windows app do you give them?",
+        new("old-windows", "A customer's shop PCs still run Windows 7 SP1. Which Windows app do you give them?",
         [
-            new("windows", "Client.Windows's installer", true, "It runs wherever WebView2 does, and WebView2 supports LTSC 2016."),
-            new("maui", "Client.Maui's Windows build", false, "It needs Windows 10 version 1809, and LTSC 2016 is version 1607."),
-            new("web", "Neither: only the web app runs there", false, "Client.Windows runs on it; it's Windows 7 and 8 no app reaches.")
+            new("windows", "Client.Windows's installer", true, "It runs from Windows 7 SP1 on."),
+            new("maui", "Client.Maui's Windows build", false, "It needs Windows 10 version 1809."),
+            new("web", "Neither: only the web app runs there", false, "Client.Windows runs there too.")
         ]));
 
     /// <summary>The whole guide, in the order each stop builds on the last.</summary>
@@ -231,6 +230,6 @@ public static class BlazorHybridTourFacts
         new(BitIconName.Puzzle, "Each app implements Client.Core's interfaces: tokens in SecureStorage, links in the in-app browser."),
         new(BitIconName.OpenInNewWindow, "App links: each new page into DataPathPrefixes for Android; your apps in the .well-known files; published apps."),
         new(BitIconName.NumberSymbol, "ApplicationVersion = major x 1,000,000 + minor x 1,000 + patch, from Version."),
-        new(BitIconName.WindowsLogo, "Windows ships from Client.Windows: more Windows 10 machines, faster, updates itself.")
+        new(BitIconName.WindowsLogo, "Windows ships from Client.Windows: every Windows from 7 SP1 on, faster, updates itself.")
     ];
 }

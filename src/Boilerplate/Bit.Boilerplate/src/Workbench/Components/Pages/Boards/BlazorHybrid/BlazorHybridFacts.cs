@@ -54,7 +54,7 @@ public static class BlazorHybridFacts
         ["iOS", "iOS 15", "`SupportedOSPlatformVersion` 15.0"],
         ["macOS (Mac Catalyst)", "Mac Catalyst 17", "`SupportedOSPlatformVersion` 17.0"],
         ["Windows, from Client.Maui", "Windows 10 version 1809", "`TargetPlatformMinVersion` 10.0.17763.0"],
-        ["Windows, from Client.Windows", "Windows 10 version 1607 (LTSC 2016)", "`net11.0-windows`: what .NET and WebView2 support"]
+        ["Windows, from Client.Windows", "Windows 7 SP1", "`net11.0-windows`, with WebView2"]
     ];
 
     public static readonly string[][] RunCommands =
