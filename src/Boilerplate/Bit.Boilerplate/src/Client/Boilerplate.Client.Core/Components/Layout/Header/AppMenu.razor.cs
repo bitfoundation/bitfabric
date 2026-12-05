@@ -42,6 +42,7 @@ public partial class AppMenu
     private bool showCultures;
     private bool isPinSupported;
     private bool isSignOutConfirmOpen;
+    private bool isSignOutConfirmRendered;
     private DeviceUserSessionDto[] otherUserSessions = [];
     private BitChoiceGroupItem<string>[] cultures = default!;
     //#if (signalR == true || notification == true)
