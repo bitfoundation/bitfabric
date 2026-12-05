@@ -93,8 +93,7 @@
                 </div>
             </div>
 
-            @* Bottom bar for phone widths. app-bottom-bar: the Workbench's reconnect card (ReconnectIndicator) sits above it
-               rather than over it; the app keeps Blazor's own reconnect modal, so NavBar has no such class. *@
+            @* Bottom bar for phone widths *@
             <section class="nav-bar app-bottom-bar">
                 <BitNavBar FullWidth TItem="BitNavBarOption">
                     <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Home)]" IconName="@BitIconName.Home" Url="#home" />

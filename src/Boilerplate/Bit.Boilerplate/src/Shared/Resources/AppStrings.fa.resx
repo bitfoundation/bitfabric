@@ -2326,4 +2326,31 @@
   <data name="TfaReturnContinueMessage" xml:space="preserve">
     <value>ورود دو مرحله‌ای روشن است و با آن وارد شده‌اید. می‌توانید به جایی که بودید برگردید.</value>
   </data>
+  <data name="ReconnectConnectionLost" xml:space="preserve">
+    <value>اتصال قطع شد</value>
+  </data>
+  <data name="ReconnectReconnecting" xml:space="preserve">
+    <value>در حال اتصال دوباره...</value>
+  </data>
+  <data name="ReconnectReconnectingAttempt" xml:space="preserve">
+    <value>در حال اتصال دوباره، تلاش {0}...</value>
+  </data>
+  <data name="ReconnectFailed" xml:space="preserve">
+    <value>سرور در دسترس نیست</value>
+  </data>
+  <data name="ReconnectRejected" xml:space="preserve">
+    <value>سرور نشست این صفحه را بست</value>
+  </data>
+  <data name="ReconnectPaused" xml:space="preserve">
+    <value>اتصال متوقف شده است</value>
+  </data>
+  <data name="ReconnectResumeFailed" xml:space="preserve">
+    <value>ادامهٔ اتصال ممکن نشد</value>
+  </data>
+  <data name="ReconnectReload" xml:space="preserve">
+    <value>بارگذاری دوباره</value>
+  </data>
+  <data name="ReconnectResume" xml:space="preserve">
+    <value>ادامه</value>
+  </data>
 </root>

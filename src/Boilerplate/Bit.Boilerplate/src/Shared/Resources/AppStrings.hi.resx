@@ -2326,4 +2326,31 @@
   <data name="TfaReturnContinueMessage" xml:space="preserve">
     <value>दो-कारक प्रमाणीकरण चालू है और आपने इसके साथ साइन इन किया है। आप जहाँ थे वहाँ लौट सकते हैं।</value>
   </data>
+  <data name="ReconnectConnectionLost" xml:space="preserve">
+    <value>कनेक्शन टूट गया</value>
+  </data>
+  <data name="ReconnectReconnecting" xml:space="preserve">
+    <value>फिर से कनेक्ट हो रहा है...</value>
+  </data>
+  <data name="ReconnectReconnectingAttempt" xml:space="preserve">
+    <value>फिर से कनेक्ट हो रहा है, प्रयास {0}...</value>
+  </data>
+  <data name="ReconnectFailed" xml:space="preserve">
+    <value>सर्वर तक नहीं पहुँच पा रहे</value>
+  </data>
+  <data name="ReconnectRejected" xml:space="preserve">
+    <value>सर्वर ने इस पेज का सेशन खत्म कर दिया</value>
+  </data>
+  <data name="ReconnectPaused" xml:space="preserve">
+    <value>कनेक्शन रुका हुआ है</value>
+  </data>
+  <data name="ReconnectResumeFailed" xml:space="preserve">
+    <value>कनेक्शन फिर से शुरू नहीं हो सका</value>
+  </data>
+  <data name="ReconnectReload" xml:space="preserve">
+    <value>फिर से लोड करें</value>
+  </data>
+  <data name="ReconnectResume" xml:space="preserve">
+    <value>फिर से शुरू करें</value>
+  </data>
 </root>

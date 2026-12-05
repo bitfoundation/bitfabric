@@ -2326,4 +2326,31 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
   <data name="TfaReturnContinueMessage" xml:space="preserve">
     <value>Totrinsbekræftelse er slået til, og du loggede ind med det. Du kan vende tilbage til, hvor du var.</value>
   </data>
+  <data name="ReconnectConnectionLost" xml:space="preserve">
+    <value>Forbindelsen blev afbrudt</value>
+  </data>
+  <data name="ReconnectReconnecting" xml:space="preserve">
+    <value>Opretter forbindelse igen...</value>
+  </data>
+  <data name="ReconnectReconnectingAttempt" xml:space="preserve">
+    <value>Opretter forbindelse igen, forsøg {0}...</value>
+  </data>
+  <data name="ReconnectFailed" xml:space="preserve">
+    <value>Kan ikke nå serveren</value>
+  </data>
+  <data name="ReconnectRejected" xml:space="preserve">
+    <value>Serveren afsluttede denne sides session</value>
+  </data>
+  <data name="ReconnectPaused" xml:space="preserve">
+    <value>Forbindelsen er sat på pause</value>
+  </data>
+  <data name="ReconnectResumeFailed" xml:space="preserve">
+    <value>Forbindelsen kunne ikke genoptages</value>
+  </data>
+  <data name="ReconnectReload" xml:space="preserve">
+    <value>Genindlæs</value>
+  </data>
+  <data name="ReconnectResume" xml:space="preserve">
+    <value>Genoptag</value>
+  </data>
 </root>

@@ -2326,4 +2326,31 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="TfaReturnContinueMessage" xml:space="preserve">
     <value>Tvåfaktorsautentisering är påslagen och du loggade in med den. Du kan gå tillbaka dit du var.</value>
   </data>
+  <data name="ReconnectConnectionLost" xml:space="preserve">
+    <value>Anslutningen bröts</value>
+  </data>
+  <data name="ReconnectReconnecting" xml:space="preserve">
+    <value>Ansluter igen...</value>
+  </data>
+  <data name="ReconnectReconnectingAttempt" xml:space="preserve">
+    <value>Ansluter igen, försök {0}...</value>
+  </data>
+  <data name="ReconnectFailed" xml:space="preserve">
+    <value>Kan inte nå servern</value>
+  </data>
+  <data name="ReconnectRejected" xml:space="preserve">
+    <value>Servern avslutade sidans session</value>
+  </data>
+  <data name="ReconnectPaused" xml:space="preserve">
+    <value>Anslutningen är pausad</value>
+  </data>
+  <data name="ReconnectResumeFailed" xml:space="preserve">
+    <value>Anslutningen kunde inte återupptas</value>
+  </data>
+  <data name="ReconnectReload" xml:space="preserve">
+    <value>Läs in igen</value>
+  </data>
+  <data name="ReconnectResume" xml:space="preserve">
+    <value>Återuppta</value>
+  </data>
 </root>

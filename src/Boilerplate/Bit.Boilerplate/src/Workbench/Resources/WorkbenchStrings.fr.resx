@@ -5759,36 +5759,6 @@
     <data name="AddBuildingBoardLead" xml:space="preserve">
         <value>Comment ajouter un bâtiment emblématique, raconté sur la page elle-même.</value>
     </data>
-    <data name="ReconnectConnectionLost" xml:space="preserve">
-        <value>Connexion perdue</value>
-    </data>
-    <data name="ReconnectReconnecting" xml:space="preserve">
-        <value>Reconnexion...</value>
-    </data>
-    <data name="ReconnectReconnectingAttempt" xml:space="preserve">
-        <value>Reconnexion, tentative {0}...</value>
-    </data>
-    <data name="ReconnectFailed" xml:space="preserve">
-        <value>Impossible de joindre le serveur</value>
-    </data>
-    <data name="ReconnectRejected" xml:space="preserve">
-        <value>Le serveur a mis fin à la session de cette page</value>
-    </data>
-    <data name="ReconnectPaused" xml:space="preserve">
-        <value>La connexion est en pause</value>
-    </data>
-    <data name="ReconnectResumeFailed" xml:space="preserve">
-        <value>Impossible de reprendre la connexion</value>
-    </data>
-    <data name="ReconnectTryAgain" xml:space="preserve">
-        <value>Réessayer</value>
-    </data>
-    <data name="ReconnectReload" xml:space="preserve">
-        <value>Recharger</value>
-    </data>
-    <data name="ReconnectResume" xml:space="preserve">
-        <value>Reprendre</value>
-    </data>
     <data name="ShareTitle" xml:space="preserve">
         <value>Partager l’établi</value>
     </data>

@@ -5759,36 +5759,6 @@
     <data name="AddBuildingBoardLead" xml:space="preserve">
         <value>Hoe iemand een bijzonder gebouw toevoegt, verteld op de pagina zelf.</value>
     </data>
-    <data name="ReconnectConnectionLost" xml:space="preserve">
-        <value>Verbinding verbroken</value>
-    </data>
-    <data name="ReconnectReconnecting" xml:space="preserve">
-        <value>Opnieuw verbinden...</value>
-    </data>
-    <data name="ReconnectReconnectingAttempt" xml:space="preserve">
-        <value>Opnieuw verbinden, poging {0}...</value>
-    </data>
-    <data name="ReconnectFailed" xml:space="preserve">
-        <value>Kan de server niet bereiken</value>
-    </data>
-    <data name="ReconnectRejected" xml:space="preserve">
-        <value>De server heeft de sessie van deze pagina beëindigd</value>
-    </data>
-    <data name="ReconnectPaused" xml:space="preserve">
-        <value>De verbinding is gepauzeerd</value>
-    </data>
-    <data name="ReconnectResumeFailed" xml:space="preserve">
-        <value>De verbinding kon niet worden hervat</value>
-    </data>
-    <data name="ReconnectTryAgain" xml:space="preserve">
-        <value>Opnieuw proberen</value>
-    </data>
-    <data name="ReconnectReload" xml:space="preserve">
-        <value>Opnieuw laden</value>
-    </data>
-    <data name="ReconnectResume" xml:space="preserve">
-        <value>Hervatten</value>
-    </data>
     <data name="ShareTitle" xml:space="preserve">
         <value>De werkbank delen</value>
     </data>
