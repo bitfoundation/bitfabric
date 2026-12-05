@@ -18,4 +18,6 @@ dependency-update skill adds a row when a version fails, with what failed, and d
 | CommunityToolkit.Aspire.* | 17.0.0 | src/Fabric | Moves with Aspire. |
 | Xamarin.Firebase.Messaging | 126.0.1 | src/Fabric | Through Play Services Basement 118.12.0 it brings `Xamarin.AndroidX.Fragment` 1.9.0, while MAUI 11.0.10 brings `Fragment.Ktx` 1.8.9.4, and R8 fails the Android build with `FragmentKt is defined multiple times`. |
 | Xamarin.Firebase.Messaging | 125.1.3 | src/Fabric | Through Play Services Basement 118.11.0 it brings `Fragment` 1.9.0, as 126.0.1 does. |
+| Xamarin.Firebase.Messaging | 125.1.2 | src/Fabric | Through Play Services Basement 118.11.0 it brings `Fragment` 1.9.0, as 125.1.3 does. |
+| Xamarin.Firebase.Messaging | 125.1.1.1 | src/Fabric | Through Play Services Basement 118.10.0.3 it brings `Fragment` 1.9.0, as `Xamarin.GooglePlayServices.Auth.Api.Phone` 118.3.1.1 does. |
 | Xamarin.GooglePlayServices.Auth.Api.Phone | 118.3.1.1 | src/Fabric | Through Play Services Basement 118.10.0.3 it brings `Fragment` 1.9.0, as `Xamarin.Firebase.Messaging` 126.0.1 does. |
