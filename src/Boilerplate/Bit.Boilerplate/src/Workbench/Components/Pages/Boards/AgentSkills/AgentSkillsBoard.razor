@@ -1,0 +1,8 @@
+@inherits WorkbenchComponentBase
+
+@* Available Agent Skills, as a guided tour (GuideTour, the doc-boards skill). *@
+<GuideTour Title="Available Agent Skills" IconName="@BitIconName.Robot"
+           Lead="Know which of the project's skills fits a task, how the agent picks one, and where to change or add one."
+           Stops="AgentSkillsTourFacts.Stops" Recap="AgentSkillsTourFacts.Recap" Sources="AgentSkillsFacts.Sources">
+    <Visual Context="kind"><AgentSkillsVisualView Kind="@kind" /></Visual>
+</GuideTour>

@@ -181,6 +181,10 @@ public static class WorkbenchBoardCatalog
         new("automated-testing", "Automated testing (Unitigration tests)", "How the tests run the real app and fake only what they must: the test server, AppClient, Playwright, bUnit, unit tests, running them and CI, stop by stop.", BitIconName.TestBeaker, typeof(TestingBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
             Versions = [new(1, "2026-12-05T22:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("agent-skills", "Available Agent Skills", "Which of the project's skills fits a task, how the agent picks one, ai-dlc and the skills its phases call, and where a skill lives, stop by stop.", BitIconName.Robot, typeof(AgentSkillsBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T21:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
         }
     ];
 }
