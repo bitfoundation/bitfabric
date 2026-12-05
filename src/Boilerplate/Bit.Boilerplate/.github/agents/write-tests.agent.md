@@ -65,7 +65,7 @@ infrastructure is the Automated testing board, `/boards/automated-testing` in th
 <!--#endif-->
 - A comment above a test says why it exists when its name can't: the defect it guards against, or why this kind of
   test rather than another.
-- A new test isn't described in `.docs` or a board. The Automated testing board introduces one example of each kind - a unit test, an integration
+- A new test isn't described on a board. The Automated testing board introduces one example of each kind - a unit test, an integration
   test, and a UI test with Playwright and with bUnit - and every other test explains itself by its name and that comment.
 
 ## 4. Run them and read a failure

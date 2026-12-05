@@ -37,9 +37,6 @@
     <File Path=".github/agents/workbench.agent.md" />
     <File Path=".github/agents/write-tests.agent.md" />
   </Folder>
-  <Folder Name="/.SolutionItems/.docs/">
-    <File Path=".docs/00- Wiki.md" />
-  </Folder>
   <Folder Name="/.SolutionItems/.github/workflows/">
     <File Path=".github/workflows/cd-production.yml" />
     <File Path=".github/workflows/cd-test.yml" />

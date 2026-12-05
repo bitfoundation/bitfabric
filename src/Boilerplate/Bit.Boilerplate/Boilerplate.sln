@@ -96,11 +96,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Workbench", "Workbench", "{
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Boilerplate.Workbench", "src\Workbench\Boilerplate.Workbench.csproj", "{2D9C5ABB-ED99-4ADB-9296-F3A5F5FD3C07}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".docs", ".docs", "{8A72BF22-F6D3-C5D9-4099-AB471879EBC8}"
-    ProjectSection(SolutionItems) = preProject
-        .docs\00- Wiki.md = .docs\00- Wiki.md
-    EndProjectSection
-EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "specs", "specs", "{B4254654-25B2-4CD4-A83D-3B3CFD1011F0}"
 	ProjectSection(SolutionItems) = preProject
 		specs\README.md = specs\README.md
@@ -210,7 +205,6 @@ Global
 #if (aspire == true)
         {C1CACA9D-8E95-5A02-3E37-37CE607581A3} = {723683EA-193C-45FD-A64D-7830A2867E4F}
 #endif
-        {8A72BF22-F6D3-C5D9-4099-AB471879EBC8} = {5CF43F76-BB71-4B5B-B4DF-1C753E042A8F}
 		{B4254654-25B2-4CD4-A83D-3B3CFD1011F0} = {5CF43F76-BB71-4B5B-B4DF-1C753E042A8F}
     EndGlobalSection
 EndGlobal
