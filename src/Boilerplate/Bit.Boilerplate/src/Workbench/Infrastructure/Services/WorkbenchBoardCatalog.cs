@@ -201,6 +201,10 @@ public static class WorkbenchBoardCatalog
         new("messaging", MessagingFacts.Title, MessagingFacts.Summary, BitIconName.Message, typeof(MessagingBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
             Versions = [new(1, "2026-12-05T23:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("in-app-dev-tools", "In-app dev tools (bit BevTools)", "How to open the app's own developer tools on any device and what they show: the ways in, where it runs, its panels, the App tab's report and buttons, and a tab of your own, stop by stop.", BitIconName.Bug, typeof(DevToolsBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T23:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
         }
     ];
 }

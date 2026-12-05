@@ -180,7 +180,7 @@ public static class ErrorHandlingTourFacts
             new GuideList(
                 "Home goes to the home page, and Refresh reloads the page.",
                 "Recover renders the app again in place.",
-                "The diagnostic button recovers too, then opens the in-app dev tools on the errors logged (`.docs/23- In-App Dev Tools.md`)."),
+                "The diagnostic button recovers too, then opens the in-app dev tools on the errors logged (the In-app dev tools board, `/boards/in-app-dev-tools`)."),
             new GuideText("Exceptions nobody catches at all, on a background thread or in a task nobody awaited, are caught by each app's start-up code: `AppDomain.UnhandledException` and `TaskScheduler.UnobservedTaskException` everywhere, and `Application.ThreadException` in the Windows app too. They're logged; in Development a snack bar shows them, in Production nothing does, and the web server never shows them."),
             new GuideCode(ErrorHandlingFacts.Unhandled),
             new GuideCallout(true, "Aim never to reach the boundary", "It means an exception got past every catch. Wrap the handler in `WrapHandled`, or move the work into a lifecycle method.")

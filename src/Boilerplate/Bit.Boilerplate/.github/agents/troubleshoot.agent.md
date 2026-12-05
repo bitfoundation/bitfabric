@@ -63,7 +63,7 @@ Before you look for the cause, check each of these, and walk the user through ge
   the key in the deploy folder's `.env`.
 - **The containers' own logs**: `docker compose logs` of the environment's Compose project on the VM, which you
   reach the way the deploy skill set up. They hold what no error tracker received, startup failures included.
-- **What the user's device saw**: the app's in-app dev tools, bit BevTools (`.docs/23- In-App Dev Tools.md`), show the
+- **What the user's device saw**: the app's in-app dev tools, bit BevTools (the In-app dev tools board, `/boards/in-app-dev-tools` in the Workbench), show the
   client's side of a session: its Logs, Errors and Network panels, and the App tab's report with Copy. Ask the person
   who saw the problem to open it (7 taps on the header's empty space) and send what it shows, before they reload or
   close the app: what it holds lives only in memory.

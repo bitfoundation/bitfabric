@@ -87,7 +87,7 @@ public static class LoggingTourFacts
     public static readonly GuideStop InApp = new("in-app", "Logs in the app", BitIconName.Bug, "The logs, inside the app",
         "Any device, any environment: the Logs panel shows what the app logged.",
         [
-            new GuideText("What the app logs can be read inside the app, on any device and in every environment, in the Logs panel of bit BevTools, the app's in-app dev tools (`.docs/23- In-App Dev Tools.md`). Tap the empty space of the app's top bar 7 times, or press `Ctrl+Shift+D`, then open Logs."),
+            new GuideText("What the app logs can be read inside the app, on any device and in every environment, in the Logs panel of bit BevTools, the app's in-app dev tools (the In-app dev tools board, `/boards/in-app-dev-tools`). Tap the empty space of the app's top bar 7 times, or press `Ctrl+Shift+D`, then open Logs."),
             new GuideList(
                 "Entries filter by text, `/regex/`, `level:warning`, `category:` and `trace:`, and each one opens with its exception, scopes and trace id.",
                 "The `BevTools` section of `Logging` decides what the panel gets: Information and above."),

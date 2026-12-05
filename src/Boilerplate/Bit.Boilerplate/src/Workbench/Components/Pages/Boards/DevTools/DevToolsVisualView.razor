@@ -1,0 +1,112 @@
+@inherits WorkbenchComponentBase
+
+<div class="visual">
+    @switch (Kind)
+    {
+        case DevToolsVisuals.Doors:
+            <div class="doors">
+                <ul class="door-list">
+                    @foreach (var door in DevToolsFacts.Doors)
+                    {
+                        <li class="door">
+                            <span class="icon"><BitIcon IconName="@door.IconName" /></span>
+                            <span class="door-how">@door.How</span>
+                            <span class="door-on">@door.OpensOn</span>
+                        </li>
+                    }
+                </ul>
+                <div class="funnel" aria-hidden="true"><BitIcon IconName="@BitIconName.ChevronDown" /></div>
+                <ol class="hub">
+                    <li class="hub-step"><code>SHOW_DEV_TOOLS</code><span>the message, with an optional panel and filter</span></li>
+                    <li class="hub-step"><code>AppDevTools</code><span>in MainLayout: loads, attaches and opens it</span></li>
+                    <li class="hub-step on"><code>BevTools</code><span>on the App tab, or the panel asked for</span></li>
+                </ol>
+            </div>
+            break;
+
+        case DevToolsVisuals.Runs:
+            <div class="runs">
+                @foreach (var run in DevToolsFacts.Runs)
+                {
+                    <div class="run @(run.Refused ? "refused" : null)">
+                        <div class="run-head">
+                            <span class="icon"><BitIcon IconName="@run.IconName" /></span>
+                            <strong>@run.Where</strong>
+                        </div>
+                        <div class="run-row">
+                            <span class="label">Loaded</span>
+                            <span>@run.Loads</span>
+                        </div>
+                        <div class="run-row">
+                            <span class="label">Sees</span>
+                            <span>@run.Sees</span>
+                        </div>
+                    </div>
+                }
+            </div>
+            break;
+
+        case DevToolsVisuals.Panels:
+            <div class="groups">
+                @foreach (var group in DevToolsFacts.PanelGroups)
+                {
+                    <section class="group">
+                        <span class="label">@group.Title</span>
+                        <ul class="tiles">
+                            @foreach (var (name, shows) in group.Panels)
+                            {
+                                <li class="tile"><strong>@name</strong><span>@shows</span></li>
+                            }
+                        </ul>
+                    </section>
+                }
+            </div>
+            break;
+
+        case DevToolsVisuals.Report:
+            <ol class="report">
+                @foreach (var section in DevToolsFacts.ReportSections)
+                {
+                    var device = section.From is "the device" or "where the app runs";
+                    <li class="section @(device ? "device" : "server")">
+                        <div class="section-head">
+                            <strong>@section.Title</strong>
+                            <span class="from">@section.From</span>
+                        </div>
+                        <ul class="lines">
+                            @foreach (var line in section.Lines)
+                            {
+                                <li><code>@line</code></li>
+                            }
+                        </ul>
+                    </li>
+                }
+            </ol>
+            break;
+
+        case DevToolsVisuals.Redactions:
+            <div class="redactions">
+                <div class="red-row red-heads">
+                    <span class="label">Header</span>
+                    <span class="label">Arrived as</span>
+                    <span class="label">The report shows</span>
+                </div>
+                @foreach (var row in DevToolsFacts.Redactions)
+                {
+                    var kept = row.Shown == row.Arrived;
+                    <div class="red-row">
+                        <code class="red-name">@row.Header</code>
+                        <code class="red-cell">@row.Arrived</code>
+                        <span class="red-cell shown @(kept ? null : "redacted")">
+                            @if (kept is false)
+                            {
+                                <BitIcon IconName="@BitIconName.Lock" />
+                            }
+                            <code>@row.Shown</code>
+                        </span>
+                    </div>
+                }
+            </div>
+            break;
+    }
+</div>
