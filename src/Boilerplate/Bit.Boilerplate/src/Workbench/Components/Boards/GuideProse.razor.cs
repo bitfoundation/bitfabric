@@ -18,33 +18,35 @@ public partial class GuideProse
 
     private static RenderFragment Inline(string text) => builder =>
     {
-        var seq = 0;
-
         foreach (var token in InlineTokens().Split(text))
         {
             if (token.Length == 0)
                 continue;
 
+            builder.OpenRegion(0);
+
             if (token.StartsWith('`') && token.EndsWith('`') && token.Length > 1)
             {
-                builder.OpenElement(seq++, "code");
-                builder.AddAttribute(seq++, "class", "prose-code");
-                builder.AddContent(seq++, token[1..^1]);
+                builder.OpenElement(1, "code");
+                builder.AddAttribute(2, "class", "prose-code");
+                builder.AddContent(3, token[1..^1]);
                 builder.CloseElement();
             }
             else if (LinkToken().Match(token) is { Success: true } link)
             {
-                builder.OpenElement(seq++, "a");
-                builder.AddAttribute(seq++, "href", link.Groups[2].Value);
-                builder.AddAttribute(seq++, "target", "_blank");
-                builder.AddAttribute(seq++, "rel", "noopener");
-                builder.AddContent(seq++, link.Groups[1].Value);
+                builder.OpenElement(4, "a");
+                builder.AddAttribute(5, "href", link.Groups[2].Value);
+                builder.AddAttribute(6, "target", "_blank");
+                builder.AddAttribute(7, "rel", "noopener");
+                builder.AddContent(8, link.Groups[1].Value);
                 builder.CloseElement();
             }
             else
             {
-                builder.AddContent(seq++, token);
+                builder.AddContent(9, token);
             }
+
+            builder.CloseRegion();
         }
     };
 

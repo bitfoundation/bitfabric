@@ -9,7 +9,6 @@ public partial class IdentityVisualView
     /// <summary>A visual's line with `code` in it shown as code.</summary>
     private static RenderFragment Inline(string text) => builder =>
     {
-        var seq = 0;
         var parts = text.Split('`');
 
         for (var i = 0; i < parts.Length; i++)
@@ -17,16 +16,20 @@ public partial class IdentityVisualView
             if (parts[i].Length == 0)
                 continue;
 
+            builder.OpenRegion(0);
+
             if (i % 2 == 1)
             {
-                builder.OpenElement(seq++, "code");
-                builder.AddContent(seq++, parts[i]);
+                builder.OpenElement(1, "code");
+                builder.AddContent(2, parts[i]);
                 builder.CloseElement();
             }
             else
             {
-                builder.AddContent(seq++, parts[i]);
+                builder.AddContent(3, parts[i]);
             }
+
+            builder.CloseRegion();
         }
     };
 }
