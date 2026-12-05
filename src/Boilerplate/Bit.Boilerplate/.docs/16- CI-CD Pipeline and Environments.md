@@ -160,7 +160,7 @@ Run `bit pipeline` in the repository. It reads the secrets the workflows use, cr
 and stores each secret in its environment. It creates what it can on its own: the app certificate, the VAPID key pair,
 the database and Redis passwords and the Android signing key, and with an App Store Connect API key you give it, the iOS
 app's signing. It asks for the rest, and an empty answer skips one: among them the files only you can make at Google and
-Apple for push notifications and Sign in with Apple, from which it stores their secrets (`.docs/22`, `.docs/07`).
+Apple for push notifications and Sign in with Apple, from which it stores their secrets (`.docs/22`, and the Identity board, `/boards/identity` in the Workbench).
 `bit pipeline --check` only lists what's missing.
 
 | Name | Kind | Holds |
@@ -204,7 +204,7 @@ Apple for push notifications and Sign in with Apple, from which it stores their 
 | `VAPID_SUBJECT` | secret | The contact the push services see, such as `mailto:you@example.com` |
 | `SERVERAPI__ADSPUSHFIREBASE__*`, `SERVERAPI__ADSPUSHAPNS__*` | secret, optional | The server's credentials for Android and iOS push, which `bit pipeline` stores from a Firebase service account and an APNs key (`.docs/22`) |
 <!--#endif-->
-| `SERVERAPI__AUTHENTICATION__APPLE__*` | secret, optional | Sign in with Apple's Services ID, key id, team id and key, which `bit pipeline` stores from the key's `.p8` (`.docs/07`) |
+| `SERVERAPI__AUTHENTICATION__APPLE__*` | secret, optional | Sign in with Apple's Services ID, key id, team id and key, which `bit pipeline` stores from the key's `.p8` (the Identity board, `/boards/identity` in the Workbench) |
 <!--#endif-->
 <!--#if (notification == true)-->
 | `GOOGLE_SERVICES_JSON_FILE_BASE64` | secret, optional | The Android app's `google-services.json` in base64. Without it the Android app gets no push notifications (`.docs/22`) |

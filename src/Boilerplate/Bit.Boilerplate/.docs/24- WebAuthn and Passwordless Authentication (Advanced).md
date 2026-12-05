@@ -239,7 +239,7 @@ When a user signs in with passwordless authentication:
 ### Elevated Access Flow (Re-proving It Is You)
 
 A passkey is also the fast way through the `ELEVATED_ACCESS` prompt (`ElevatedAccessModal`), which every dangerous
-action opens - see [Stage 07](/.docs/07-%20ASP.NET%20Core%20Identity%20-%20Authentication%20&%20Authorization.md).
+action opens - see the Identity board, `/boards/identity` in the Workbench.
 It reuses the assertion ceremony above and ends in the *same* endpoint that the 6-digit code ends in:
 
 ```

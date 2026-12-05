@@ -334,7 +334,7 @@ there, and the setting or secret that carries it. Every environment gets its own
 <!--#endif-->
 - **External sign-in**: only the providers under `Authentication` the user wants to offer, each one registered with the
   environment's address. Sign in with Apple takes a Services ID and a key the user makes at Apple, which `bit pipeline`
-  stores (`.docs/07`, Sign in with Apple).
+  stores (the Identity board's Sign in with Apple, `/boards/identity` in the Workbench).
 - **App certificate**: a new `AppCertificate` for each environment, never the development one (see `AppCertificate.md`
   in the server project). Generate it yourself.
 - **Client apps**: the Android, iOS, macOS and Windows signing keys, only for the apps the user ships

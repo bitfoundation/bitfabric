@@ -933,7 +933,7 @@ public static partial class Program
 
         if (string.IsNullOrWhiteSpace(keycloakBaseUrl) is false)
         {
-            // In order to have better understanding of Keycloak integration, checkout .docs/07- ASP.NET Core Identity - Authentication & Authorization.md
+            // In order to have better understanding of Keycloak integration, checkout the Identity board, /boards/identity in the Workbench
             authenticationBuilder.AddOpenIdConnect("Keycloak", options =>
             {
                 configuration.GetRequiredSection("Authentication:Keycloak").Bind(options);
