@@ -4,7 +4,7 @@
     <span class="check-kicker"><BitIcon IconName="@BitIconName.Lightbulb" />@Kicker</span>
     <BitText Element="h3" Class="check-question">@Check.Question</BitText>
     <ul class="options">
-        @foreach (var option in Check.Options)
+        @foreach (var option in Options)
         {
             var state = Picked is null ? null : option.IsRight ? "right" : option.Id == Picked ? "wrong" : "other";
             <li>

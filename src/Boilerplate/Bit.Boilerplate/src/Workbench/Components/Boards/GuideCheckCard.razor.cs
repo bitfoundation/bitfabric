@@ -17,6 +17,16 @@ public partial class GuideCheckCard
 
     private string? Picked => store.AnswerOf(Guide, Check.Id);
 
+    // Facts write the right option first; a fixed shuffle per question keeps it from always being first, and the same on every visit.
+    private IEnumerable<GuideOption> Options => Check.Options.OrderBy(option => Fnv($"{Guide}/{Check.Id}/{option.Id}"));
+
+    private static uint Fnv(string text)
+    {
+        var hash = 2166136261;
+        foreach (var c in text) hash = (hash ^ c) * 16777619;
+        return hash;
+    }
+
     protected override void OnInitialized()
     {
         Subscribe(store);
