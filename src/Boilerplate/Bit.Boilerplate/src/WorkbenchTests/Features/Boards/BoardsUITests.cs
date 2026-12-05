@@ -35,7 +35,7 @@ public class BoardsUITests : WorkbenchPageTest
 
     private IFrameLocator Screen(string screenId) => Page.FrameLocator($"iframe[data-screen-id='{screenId}']");
 
-    /// <summary>A guide board for each guide the project ships; the semantic search one only with the options it's about.</summary>
+    /// <summary>The guides' first board, on who they are for, and a guide board per topic; the semantic search one only with the options it's about.</summary>
     private static int Guides => WorkbenchBoardCatalog.Boards.Count(board => board.Kind is WorkbenchBoardKind.Guide);
 
     private ILocator FlowButton(string name) => FlowBar.GetByRole(AriaRole.Button, new() { Name = name, Exact = true });
@@ -62,6 +62,26 @@ public class BoardsUITests : WorkbenchPageTest
 
         await Expect(Page).ToHaveURLAsync(new Regex("/boards/deploy$"));
         await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.DeployBoardTitle, Level = 1, Exact = true })).ToBeVisibleAsync();
+    }
+
+    [TestMethod, EverySurface]
+    public async Task TheGuides_Should_StartWithWhoTheyAreFor_ThenFollowTheReadingOrder(WorkbenchSurface surface)
+    {
+        await OpenBoards();
+
+        var guides = Kind(WorkbenchStrings.BoardKindGuide);
+
+        await Expect(guides).ToContainTextAsync(WorkbenchStrings.BoardKindGuideNote);
+        await Expect(guides.Locator("a.board-card").Nth(0)).ToHaveAttributeAsync("href", "/boards/docs-start");
+        await Expect(guides.Locator("a.board-card").Nth(1)).ToHaveAttributeAsync("href", "/boards/efcore");
+        await Expect(guides.Locator("a.board-card").Nth(2)).ToHaveAttributeAsync("href", "/boards/dtos-mapperly");
+
+        await Press(guides.Locator("a.board-card[href='/boards/docs-start']"));
+
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.DocsStartBoardTitle, Level = 1, Exact = true })).ToBeVisibleAsync();
+        await Expect(Page.Locator("#skip")).ToContainTextAsync(WorkbenchStrings.DocsStartSkipTitle);
+        await Expect(Page.Locator("ol.guides a.guide")).ToHaveCountAsync(Guides - 1);
+        await Expect(Page.Locator("ol.guides a.guide").First).ToHaveAttributeAsync("href", "/boards/efcore");
     }
 
     [TestMethod, OnDesktops]

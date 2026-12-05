@@ -5613,7 +5613,52 @@
         <value>Rapporter</value>
     </data>
     <data name="BoardKindGuide" xml:space="preserve">
-        <value>Vejledninger</value>
+        <value>Dokumentation til udviklere og AI-agenter</value>
+    </data>
+    <data name="BoardKindGuideNote" xml:space="preserve">
+        <value>Ikke teknisk? Så behøver du ikke læse det her.</value>
+    </data>
+    <data name="DocsStartBoardTitle" xml:space="preserve">
+        <value>Start her</value>
+    </data>
+    <data name="DocsStartBoardSummary" xml:space="preserve">
+        <value>Hvad denne dokumentation er, hvem den er til, og hvorfor du kan springe den over, hvis du ikke er teknisk.</value>
+    </data>
+    <data name="DocsStartBoardVersion1" xml:space="preserve">
+        <value>Hvad dokumentationen er, og hvem den er til, med alle vejledninger i læserækkefølge.</value>
+    </data>
+    <data name="DocsStartLead" xml:space="preserve">
+        <value>Projektets tekniske dokumentation, én tavle pr. emne, skrevet til de udviklere og AI-agenter, der arbejder med dets kode.</value>
+    </data>
+    <data name="DocsStartSkipTitle" xml:space="preserve">
+        <value>Ikke teknisk? Så kan du springe den over</value>
+    </data>
+    <data name="DocsStartSkipText" xml:space="preserve">
+        <value>Du har ikke brug for den for at bruge, køre eller udgive din app. Spørg din AI-agent med almindelige ord: den læser selv koden og denne dokumentation.</value>
+    </data>
+    <data name="DocsStartForTitle" xml:space="preserve">
+        <value>Hvem den er til</value>
+    </data>
+    <data name="DocsStartDevelopers" xml:space="preserve">
+        <value>Udviklere</value>
+    </data>
+    <data name="DocsStartDevelopersText" xml:space="preserve">
+        <value>Ny i projektet eller i en del af det: hver vejledning gennemgår det med projektets egen kode.</value>
+    </data>
+    <data name="DocsStartAgents" xml:space="preserve">
+        <value>AI-agenter</value>
+    </data>
+    <data name="DocsStartAgentsText" xml:space="preserve">
+        <value>De læser de samme fakta i projektets kode, så deres ændringer følger den måde, dette projekt gør tingene på.</value>
+    </data>
+    <data name="DocsStartHowTitle" xml:space="preserve">
+        <value>Sådan virker en vejledning</value>
+    </data>
+    <data name="DocsStartHowText" xml:space="preserve">
+        <value>Korte stop i rækkefølge, projektets rigtige kode, et spørgsmål ved hvert stop og en opsummering til sidst. Den viser kun det, dit projekt blev oprettet med.</value>
+    </data>
+    <data name="DocsStartListTitle" xml:space="preserve">
+        <value>Vejledningerne i læserækkefølge</value>
     </data>
     <data name="BoardVersion" xml:space="preserve">
         <value>Version {0}</value>

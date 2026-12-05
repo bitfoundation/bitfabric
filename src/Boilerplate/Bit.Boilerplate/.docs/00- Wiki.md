@@ -1,6 +1,6 @@
 # Wiki - Boilerplate project documentation
 
-This project's guides, from Entity Framework Core to advanced topics like WebAuthn and RAG/Semantic Search, are interactive boards in the Workbench (`src/Workbench`). Run it the way [its README](../src/Workbench/README.md) says and open **Boards**, where the Guides group lists them. Each one walks through its subject in stops, with this project's own code, a check at each stop and a recap at the end, and shows only what your project was created with.
+This project's guides, from Entity Framework Core to advanced topics like WebAuthn and RAG/Semantic Search, are interactive boards in the Workbench (`src/Workbench`). Run it the way [its README](../src/Workbench/README.md) says and open **Boards**, where **Docs for developers and AI agents** lists them in reading order, starting with **Start here**. Each one walks through its subject in stops, with this project's own code, a check at each stop and a recap at the end, and shows only what your project was created with. Not technical? You don't need to read them: ask your AI agent in plain words instead.
 
 ---
 

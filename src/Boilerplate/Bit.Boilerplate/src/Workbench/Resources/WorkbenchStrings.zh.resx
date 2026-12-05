@@ -5613,7 +5613,52 @@
         <value>报告</value>
     </data>
     <data name="BoardKindGuide" xml:space="preserve">
-        <value>指南</value>
+        <value>面向开发者和 AI 智能体的文档</value>
+    </data>
+    <data name="BoardKindGuideNote" xml:space="preserve">
+        <value>不懂技术？您不需要阅读这些。</value>
+    </data>
+    <data name="DocsStartBoardTitle" xml:space="preserve">
+        <value>从这里开始</value>
+    </data>
+    <data name="DocsStartBoardSummary" xml:space="preserve">
+        <value>这些文档是什么、为谁而写，以及如果您不懂技术为什么可以跳过。</value>
+    </data>
+    <data name="DocsStartBoardVersion1" xml:space="preserve">
+        <value>文档是什么、为谁而写，并按阅读顺序列出全部指南。</value>
+    </data>
+    <data name="DocsStartLead" xml:space="preserve">
+        <value>本项目的技术文档，每个主题一个展板，为在其代码上工作的开发者和 AI 智能体而写。</value>
+    </data>
+    <data name="DocsStartSkipTitle" xml:space="preserve">
+        <value>不懂技术？可以跳过</value>
+    </data>
+    <data name="DocsStartSkipText" xml:space="preserve">
+        <value>使用、运行或发布您的应用都不需要它们。用平常的话问您的 AI 智能体：它会自己阅读代码和这些文档。</value>
+    </data>
+    <data name="DocsStartForTitle" xml:space="preserve">
+        <value>为谁而写</value>
+    </data>
+    <data name="DocsStartDevelopers" xml:space="preserve">
+        <value>开发者</value>
+    </data>
+    <data name="DocsStartDevelopersText" xml:space="preserve">
+        <value>刚接触项目或其中某个部分：每份指南都用项目自己的代码带您走一遍。</value>
+    </data>
+    <data name="DocsStartAgents" xml:space="preserve">
+        <value>AI 智能体</value>
+    </data>
+    <data name="DocsStartAgentsText" xml:space="preserve">
+        <value>它们在项目代码中读取同样的内容，让自己的改动遵循本项目的做法。</value>
+    </data>
+    <data name="DocsStartHowTitle" xml:space="preserve">
+        <value>指南如何使用</value>
+    </data>
+    <data name="DocsStartHowText" xml:space="preserve">
+        <value>按顺序的简短站点、项目的真实代码、每站一个问题，最后一份回顾。只显示您的项目创建时选用的内容。</value>
+    </data>
+    <data name="DocsStartListTitle" xml:space="preserve">
+        <value>按阅读顺序排列的指南</value>
     </data>
     <data name="BoardVersion" xml:space="preserve">
         <value>版本 {0}</value>

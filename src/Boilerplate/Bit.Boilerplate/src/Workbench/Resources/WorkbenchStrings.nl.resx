@@ -5613,7 +5613,52 @@
         <value>Rapporten</value>
     </data>
     <data name="BoardKindGuide" xml:space="preserve">
-        <value>Handleidingen</value>
+        <value>Documentatie voor ontwikkelaars en AI-agents</value>
+    </data>
+    <data name="BoardKindGuideNote" xml:space="preserve">
+        <value>Niet technisch? Dan hoef je dit niet te lezen.</value>
+    </data>
+    <data name="DocsStartBoardTitle" xml:space="preserve">
+        <value>Begin hier</value>
+    </data>
+    <data name="DocsStartBoardSummary" xml:space="preserve">
+        <value>Wat deze documentatie is, voor wie ze is en waarom je ze kunt overslaan als je niet technisch bent.</value>
+    </data>
+    <data name="DocsStartBoardVersion1" xml:space="preserve">
+        <value>Wat de documentatie is en voor wie, met alle handleidingen in leesvolgorde.</value>
+    </data>
+    <data name="DocsStartLead" xml:space="preserve">
+        <value>De technische documentatie van dit project, één bord per onderwerp, geschreven voor de ontwikkelaars en AI-agents die aan de code werken.</value>
+    </data>
+    <data name="DocsStartSkipTitle" xml:space="preserve">
+        <value>Niet technisch? Dan kun je ze overslaan</value>
+    </data>
+    <data name="DocsStartSkipText" xml:space="preserve">
+        <value>Je hebt ze niet nodig om je app te gebruiken, te draaien of uit te brengen. Vraag het je AI-agent in gewone woorden: die leest de code en deze documentatie zelf.</value>
+    </data>
+    <data name="DocsStartForTitle" xml:space="preserve">
+        <value>Voor wie ze is</value>
+    </data>
+    <data name="DocsStartDevelopers" xml:space="preserve">
+        <value>Ontwikkelaars</value>
+    </data>
+    <data name="DocsStartDevelopersText" xml:space="preserve">
+        <value>Nieuw in het project of in een deel ervan: elke handleiding loopt het door met de eigen code van het project.</value>
+    </data>
+    <data name="DocsStartAgents" xml:space="preserve">
+        <value>AI-agents</value>
+    </data>
+    <data name="DocsStartAgentsText" xml:space="preserve">
+        <value>Zij lezen dezelfde feiten in de code van het project, zodat hun wijzigingen de werkwijze van dit project volgen.</value>
+    </data>
+    <data name="DocsStartHowTitle" xml:space="preserve">
+        <value>Zo werkt een handleiding</value>
+    </data>
+    <data name="DocsStartHowText" xml:space="preserve">
+        <value>Korte stops op volgorde, de echte code van het project, een vraag bij elke stop en een samenvatting aan het eind. Ze toont alleen waarmee je project is gemaakt.</value>
+    </data>
+    <data name="DocsStartListTitle" xml:space="preserve">
+        <value>De handleidingen, in leesvolgorde</value>
     </data>
     <data name="BoardVersion" xml:space="preserve">
         <value>Versie {0}</value>
