@@ -17,6 +17,16 @@ public partial class GuideCheckCard
 
     private string? Picked => store.AnswerOf(Guide, Check.Id);
 
+    // The marks and colors show whether a pick was right; a screen reader hears it, and why, from this.
+    private string? Result => Check.Options.FirstOrDefault(option => option.Id == Picked) switch
+    {
+        null => null,
+        { IsRight: true } picked => $"Right. {picked.Why}",
+        var picked => $"Not right. {picked.Why} The right answer: {Right.Text}. {Right.Why}"
+    };
+
+    private GuideOption Right => Check.Options.First(option => option.IsRight);
+
     // Facts write the right option first; a fixed shuffle per question keeps it from always being first, and the same on every visit.
     private IEnumerable<GuideOption> Options => Check.Options.OrderBy(option => Fnv($"{Guide}/{Check.Id}/{option.Id}"));
 

@@ -102,3 +102,15 @@
     font-weight: 400;
     color: $bit-color-foreground-secondary;
 }
+
+// Heard, not seen: the result of a pick (Result).
+.check-result {
+    margin: 0;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
