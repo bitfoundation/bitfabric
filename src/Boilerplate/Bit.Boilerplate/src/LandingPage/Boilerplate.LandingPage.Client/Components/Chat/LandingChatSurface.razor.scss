@@ -8,21 +8,6 @@
     --bit-AiChatMessage-user-color: var(--lp-accent-fg);
     --bit-AiChat-background: transparent;
 
-    // The microphone while it listens: in the page's accent and pulsing like a live one, where the library only fills it
-    // in like any pressed button (See specs/workarounds.md)
-    ::deep .lp-chat-dictating {
-        --bit-ToggleButton-checked-color: var(--lp-accent-fg);
-        --bit-ToggleButton-checked-background: var(--lp-accent);
-        --bit-ToggleButton-checked-hover-background: var(--lp-accent);
-        --bit-ToggleButton-checked-active-background: var(--lp-accent);
-        animation: lp-chat-dictating 1.6s var(--lp-ease) infinite;
-
-        @media (prefers-reduced-motion: reduce) {
-            animation: none;
-            box-shadow: 0 0 0 3px color-mix(in oklab, var(--lp-accent) 40%, transparent);
-        }
-    }
-
     // What the model reasoned reads as one quiet line rather than a box: an answer that reasons between its calls shows
     // one panel each time (See LandingChatSurface's BitAiReasoningPartViewParams)
     ::deep .lp-chat-reasoning {
@@ -57,16 +42,6 @@
         margin-inline-start: 6px;
         padding-inline-start: 12px;
         border-inline-start: 1px solid var(--lp-line);
-    }
-}
-
-@keyframes lp-chat-dictating {
-    from {
-        box-shadow: 0 0 0 0 color-mix(in oklab, var(--lp-accent) 55%, transparent);
-    }
-
-    to {
-        box-shadow: 0 0 0 10px color-mix(in oklab, var(--lp-accent) 0%, transparent);
     }
 }
 
