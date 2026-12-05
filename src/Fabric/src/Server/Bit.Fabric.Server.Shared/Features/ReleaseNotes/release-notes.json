@@ -1,5 +1,61 @@
 [
     {
+        "version": "11.1.0-pre-01",
+        "releasedOn": "2026-12-04",
+        "groups": [
+            {
+                "title": { "en": "Starting and building", "fa": "شروع و ساختن" },
+                "highlights": [
+                    {
+                        "icon": "CheckList",
+                        "title": { "en": "Find out what your app is missing, free", "fa": "ببینید اپ‌تان چه کم دارد، رایگان" },
+                        "text": {
+                            "en": "Feature Audit is a skill your own AI agent, such as Claude Code, Codex or Cursor, runs on any project, in any language or stack, even one exported from Lovable or Bolt. It checks the code against a public list of nearly 500 features today's apps are expected to have, from two-step sign-in to GDPR rights, and leaves one report on your computer with what to add first. Nothing about the review is sent to bit Fabric. The fit check it offers at the end sends bit Fabric a short description of your app, never your code, and only if you say yes.",
+                            "fa": "Feature Audit یک skill است که AI agent خودتان، مثل Claude Code، Codex یا Cursor، روی هر پروژه‌ای با هر زبان و stackی اجرا می‌کند، حتی پروژه‌ای که از Lovable یا Bolt بیرون آمده. کد را با فهرستی عمومی از نزدیک به ۵۰۰ امکانی که از اپ‌های امروز انتظار می‌رود، از ورود دومرحله‌ای تا حقوق GDPR، می‌سنجد و یک گزارش روی کامپیوتر خودتان می‌گذارد که می‌گوید اول چه چیزی اضافه کنید. چیزی از این بررسی به bit Fabric فرستاده نمی‌شود. بررسی تناسبی که در پایان پیشنهاد می‌کند، فقط اگر بله بگویید، توضیح کوتاهی از اپ‌تان را به bit Fabric می‌فرستد، هرگز کدتان را."
+                        }
+                    },
+                    {
+                        "icon": "Share",
+                        "title": { "en": "Show your Workbench to anyone you choose", "fa": "Workbench خود را به هر کسی که بخواهید نشان دهید" },
+                        "text": {
+                            "en": "Your project's Workbench shows your app's pages on sample data before they're built. Its Share button asks your AI for a link to the page you are on, with a QR code for your phone. Only the email addresses or the company you name can open it, to view or to comment. The link runs from your own computer through Cloudflare, not through bit Fabric, until you stop it.",
+                            "fa": "Workbench پروژهٔ شما صفحه‌های اپ‌تان را پیش از ساخته شدن، با داده‌های نمونه نشان می‌دهد. دکمهٔ Share آن از AI شما لینکی به همان صفحه‌ای که در آن هستید می‌گیرد، با یک QR code برای گوشی‌تان. فقط ایمیل‌ها یا شرکتی که نام می‌برید می‌توانند آن را باز کنند، برای دیدن یا comment گذاشتن. این لینک از کامپیوتر خودتان و از راه Cloudflare کار می‌کند، نه از راه bit Fabric، تا وقتی که آن را ببندید."
+                        }
+                    },
+                    {
+                        "icon": "Rocket",
+                        "title": { "en": "A faster first run", "fa": "اجرای اول سریع‌تر" },
+                        "text": {
+                            "en": "Creating or setting up a project starts and opens only your app. The Workbench and your app's landing page are built along with it and start when you or your AI need them.",
+                            "fa": "ساختن یا آماده کردن یک پروژه فقط اپ شما را اجرا می‌کند و باز می‌کند. Workbench و landing page اپ‌تان همراه آن build می‌شوند و هر وقت شما یا AI شما لازمشان داشتید اجرا می‌شوند."
+                        }
+                    }
+                ]
+            },
+            {
+                "title": { "en": "Privacy and safety", "fa": "حریم خصوصی و امنیت" },
+                "highlights": [
+                    {
+                        "icon": "Lock",
+                        "title": { "en": "Safer settings", "fa": "تنظیمات امن‌تر" },
+                        "text": {
+                            "en": "What your app uses only on your computer, such as its local database's address and sample keys, stays in settings that never ship to Test or Production, and a test fails when a password or a secret lands in any other settings file.",
+                            "fa": "آنچه اپ شما فقط روی کامپیوتر خودتان به کار می‌برد، مثل آدرس database محلی و کلیدهای نمونه، در تنظیماتی می‌ماند که هرگز به Test یا Production نمی‌رسد، و اگر رمز یا secretی در فایل تنظیمات دیگری بیاید، یک تست fail می‌شود."
+                        }
+                    },
+                    {
+                        "icon": "Hide",
+                        "title": { "en": "Less telemetry", "fa": "telemetry کمتر" },
+                        "text": {
+                            "en": "The tools bit installs for you, such as the GitHub CLI, Homebrew, VS Code and the Aspire CLI, have their telemetry turned off. Tools you already had are left as they were.",
+                            "fa": "ابزارهایی که bit برایتان نصب می‌کند، مثل GitHub CLI، Homebrew، VS Code و Aspire CLI، telemetry‌شان خاموش است. ابزارهایی که از قبل داشتید همان‌طور که بودند می‌مانند."
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
         "version": "11.0.0",
         "releasedOn": "2026-12-02",
         "stories": {
