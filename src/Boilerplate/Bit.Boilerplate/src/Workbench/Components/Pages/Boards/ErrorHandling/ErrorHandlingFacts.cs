@@ -306,9 +306,10 @@ public static class ErrorHandlingFacts
         public override bool IgnoreException(Exception exception)
         {
             return exception is OperationCanceledException ||
-                exception is TimeoutException || base.IgnoreException(exception);
+                exception is TimeoutException ||
+                exception is JSDisconnectedException || base.IgnoreException(exception);
         }
-        """, [3, 6, 9, 13, 14]);
+        """, [3, 6, 9, 13, 14, 15]);
 
     public static readonly GuideExcerpt BoundaryHandle = new(ErrorBoundaryFile, """
         private void HandleError(Exception exception)

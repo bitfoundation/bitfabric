@@ -152,7 +152,7 @@ public static class BlazorModesTourFacts
                 "`InitialPrerender` shows a new visitor content at once and lets search engines read it, then leaves the server alone on later visits. Choose it for public apps whose first impression matters.",
                 "`AlwaysPrerender` fetches the pre-rendered page on every load: the WebAssembly runtime can take a while on low-end phones, so a refresh or a new page shows the server's HTML meanwhile. It costs a pre-render on every load, which response caching cuts down."),
             new GuideCallout(true, "Match it to PrerenderEnabled", "`NoPrerender` goes with pre-rendering off. With `PrerenderEnabled: true`, choose `InitialPrerender` or `AlwaysPrerender`, or an installed user gets the shell without the pre-rendered page."),
-            new GuideText("Try each on its demo: [FullOffline](https://todo-offline.bitfabric.co/offline-todo), [NoPrerender](https://adminpanel.bitfabric.co/), [InitialPrerender](https://todo.bitfabric.co/), [AlwaysPrerender](https://sales.bitfabric.co/).")
+            new GuideText("Try each on its demo: [FullOffline](https://todo-offline.bitfabric.co/offline-todo), [NoPrerender](https://adminpanel.bitfabric.co/), [InitialPrerender](https://bitfabric.co/), [AlwaysPrerender](https://sales.bitfabric.co/).")
         ],
         new("switch", "You turn PrerenderEnabled on for SEO. What else do you change?",
         [
