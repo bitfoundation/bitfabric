@@ -188,24 +188,43 @@ public class ReviewAgentUITests : ReviewPageTest
 
         var cursor = (await Server.Agent.GetThreads(CancellationToken.None)).Select(t => t.Sequence).DefaultIfEmpty(0).Max();
         var text = Unique("Wake up");
-        var waiting = Server.Agent.Wait(AgentName, cursor, WorkbenchReviewAgent.MaxWait, CancellationToken.None);
+        var waiting = WaitFor(cursor, t => t.Messages[0].Text == text);
 
         var id = await LeaveAComment(ShiftsHeading, text);
 
-        var (next, threads, _) = await waiting;
+        var (next, threads) = await waiting;
 
         Assert.Contains(t => t.Id == id && t.Messages[0].Text == text, threads);
 
-        waiting = Server.Agent.Wait(AgentName, next, WorkbenchReviewAgent.MaxWait, CancellationToken.None);
-
         var reply = Unique("And one more thing");
+
+        waiting = WaitFor(next, t => t.Id == id && t.Messages[^1].Text == reply);
 
         await ReplyBox.FillAsync(reply);
         await ReplyBox.PressAsync("Control+Enter");
 
-        (_, threads, _) = await waiting;
+        (_, threads) = await waiting;
 
         Assert.Contains(t => t.Id == id && t.Messages[^1].Text == reply, threads);
+    }
+
+    /// <summary>
+    /// Waits as the agent does until a comment that matches arrives. The other tests leave comments at the same time, and
+    /// a wait wakes up for the first of them, so it waits again from where that one ended.
+    /// </summary>
+    private async Task<(long Cursor, List<WorkbenchReviewThread> Threads)> WaitFor(long since, Func<WorkbenchReviewThread, bool> match)
+    {
+        var deadline = DateTimeOffset.UtcNow + WorkbenchReviewAgent.MaxWait;
+
+        while (true)
+        {
+            var (next, threads, _) = await Server.Agent.Wait(AgentName, since, deadline - DateTimeOffset.UtcNow, CancellationToken.None);
+
+            if (threads.Any(match) || next == since)
+                return (next, threads);
+
+            since = next;
+        }
     }
 
     [TestMethod, WithAnAgent]
