@@ -153,6 +153,10 @@ public static class WorkbenchBoardCatalog
         new("typescript-interop", "TypeScript, the build and JavaScript interop", "How TypeScript and SCSS become app.js and app.css on every build with tsc, esbuild and sass, and how C# and JavaScript call each other, stop by stop.", BitIconName.TypeScriptLanguage, typeof(TypeScriptBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
             Versions = [new(1, "2026-12-05T20:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("configuration", "Configuration (appsettings.json)", "Where each setting lives and which file wins on each app and server: the appsettings files, environments, Development values, settings classes and their validation, stop by stop.", BitIconName.Settings, typeof(ConfigurationBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T20:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
         }
     ];
 }

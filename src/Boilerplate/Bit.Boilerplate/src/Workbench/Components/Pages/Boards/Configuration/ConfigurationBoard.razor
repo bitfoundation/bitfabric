@@ -1,0 +1,8 @@
+@inherits WorkbenchComponentBase
+
+@* Configuration (appsettings.json), as a guided tour (GuideTour, the doc-boards skill). *@
+<GuideTour Title="Configuration (appsettings.json)" IconName="@BitIconName.Settings"
+           Lead="Where each setting lives, which file wins on each app and server, and how code reads it without leaking a secret or breaking another environment."
+           Stops="ConfigurationTourFacts.Stops" Recap="ConfigurationTourFacts.Recap" Sources="ConfigurationFacts.Sources">
+    <Visual Context="kind"><ConfigurationVisualView Kind="@kind" /></Visual>
+</GuideTour>

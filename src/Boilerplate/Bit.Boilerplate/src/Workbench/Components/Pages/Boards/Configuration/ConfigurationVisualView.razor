@@ -1,0 +1,69 @@
+@inherits WorkbenchComponentBase
+
+<div class="visual">
+    @switch (Kind)
+    {
+        case ConfigurationVisuals.Stack:
+            <div class="stack">
+                <div class="controls">
+                    <div class="choices" role="group" aria-label="App or server">
+                        @foreach (var host in ConfigurationFacts.Hosts)
+                        {
+                            var key = host.Key;
+                            <BitButton Size="BitSize.Small" Variant="@(key == Host.Key ? BitVariant.Fill : BitVariant.Outline)"
+                                       OnClick="() => hostKey = key">@host.Name</BitButton>
+                        }
+                    </div>
+                    <div class="choices" role="group" aria-label="Environment">
+                        @foreach (var name in new[] { Development, Production })
+                        {
+                            var picked = name;
+                            <BitButton Size="BitSize.Small" Color="BitColor.Secondary"
+                                       Variant="@(picked == environment ? BitVariant.Fill : BitVariant.Outline)"
+                                       OnClick="() => environment = picked">@picked</BitButton>
+                        }
+                    </div>
+                </div>
+
+                <p class="runs"><strong>@Host.Name</strong> runs @Host.Runs, here in <strong>@environment</strong>.</p>
+
+                <span class="edge">lowest priority</span>
+                <ol class="layers">
+                    @for (var i = 0; i < Host.Layers.Length; i++)
+                    {
+                        var layer = Host.Layers[i];
+                        var off = IsOff(layer);
+                        <li class="layer @KindOf(layer) @(off ? "off" : null)">
+                            <span class="layer-n">@(i + 1)</span>
+                            <span class="layer-text">
+                                <code class="layer-source">@SourceOf(layer)</code>
+                                <span class="layer-adds">@layer.Adds</span>
+                            </span>
+                        </li>
+                    }
+                </ol>
+                <span class="edge">highest priority</span>
+
+                <p class="readout">
+                    <BitIcon IconName="@BitIconName.Info" />
+                    <span><code>Logging:LogLevel:Default</code> is <code>@LogLevel</code> here, from <code>@LogLevelFrom</code>@(IsDevelopment ? "" : ": appsettings.Development.json isn't even in a Production build").</span>
+                </p>
+            </div>
+            break;
+
+        case ConfigurationVisuals.Classes:
+            <ul class="classes">
+                @foreach (var settings in ConfigurationFacts.Classes)
+                {
+                    <li class="class-row" style="--depth:@settings.Depth">
+                        <span class="class-chip">
+                            <code class="class-name">@settings.Name</code>
+                            <span class="class-project">@settings.Project</span>
+                        </span>
+                        <span class="class-reads">@settings.Reads</span>
+                    </li>
+                }
+            </ul>
+            break;
+    }
+</div>
