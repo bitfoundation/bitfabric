@@ -245,9 +245,8 @@ public static class IdentityTourFacts
         "A code pushed to a device is only as safe as that device, so UserSession.Trusted decides who gets one.",
         [
             new GuideText("`UserSession.Trusted` records whether the session was opened in a way that's hard to fake: by a user with 2FA on, through a social provider, or with a passkey. A password or a one-time code doesn't count, and neither does an OAuth grant, since somebody else's app isn't the user's device. It's written once at sign-in, beside `UserSession.AuthenticationMethod`, which keeps the raw fact so the rule can change later without a guess."),
-            new GuideText("Three places push a secret, and all three filter on it: the elevated-access code, the two-factor code and the password-reset code. The last matters most. `SendResetPasswordToken` is anonymous and its code resets the password outright, so a session opened with nothing but a password must not pull one into itself. Otherwise a leaked password alone is a takeover: sign in with it, allow notifications, ask for a reset, and the proof meant for the owner's inbox lands on the attacker's device."),
-            new GuideCallout(true, "What it doesn't defend", "A signed-in device somebody else is sitting at: that session is trusted, and rightly so."),
-            new GuideText("The sign-in code itself isn't filtered: it goes to every device of the user that allows notifications.")
+            new GuideText("Four places push a secret, and all four filter on it: the sign-in code, the elevated-access code, the two-factor code and the password-reset code. The last matters most. `SendResetPasswordToken` is anonymous and its code resets the password outright, so a session opened with nothing but a password must not pull one into itself. Otherwise a leaked password alone is a takeover: sign in with it, allow notifications, ask for a reset, and the proof meant for the owner's inbox lands on the attacker's device."),
+            new GuideCallout(true, "What it doesn't defend", "A signed-in device somebody else is sitting at: that session is trusted, and rightly so.")
         ],
         new("trusted", "An attacker has a user's password, signs in with it and allows notifications. They ask for a password reset. Where does the code go?",
         [
