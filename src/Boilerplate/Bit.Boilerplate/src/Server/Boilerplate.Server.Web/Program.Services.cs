@@ -17,6 +17,7 @@ using StackExchange.Redis;
 using Boilerplate.Client.Web;
 using Boilerplate.Server.Shared;
 using Microsoft.AspNetCore.Antiforgery;
+using Microsoft.AspNetCore.Components.Server.Circuits;
 using Boilerplate.Server.Web.Infrastructure.Services;
 using Boilerplate.Client.Core.Infrastructure.Services.Contracts;
 using Boilerplate.Client.Core.Infrastructure.Services.HttpMessageHandlers;
@@ -148,6 +149,7 @@ public static partial class Program
         var configuration = builder.Configuration;
 
         services.AddScoped<IPrerenderStateService, WebServerPrerenderStateService>();
+        services.AddScoped<CircuitHandler, WebServerPrerenderStateService.InCircuitHandler>();
         services.AddScoped<ClientExceptionHandlerBase, WebServerExceptionHandler>();
         //#if (api == "Standalone")
         //#if (IsInsideProjectTemplate)
