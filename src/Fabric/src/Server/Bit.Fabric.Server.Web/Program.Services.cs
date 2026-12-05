@@ -239,7 +239,7 @@ public static partial class Program
         var razorComponentsBuilder = services.AddRazorComponents();
         // The circuit has hub options of its own, separate from the AddSignalR ones in Bit.Fabric.Server.Api.
         razorComponentsBuilder.AddInteractiveServerComponents()
-                              .AddHubOptions(options => configuration.GetRequiredSection("HubOptions").Bind(options));
+                              .AddHubOptions(options => configuration.GetRequiredSection("CircuitHubOptions").Bind(options));
         razorComponentsBuilder.AddInteractiveWebAssemblyComponents();
     }
 
