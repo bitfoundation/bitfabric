@@ -1,4 +1,3 @@
-using Microsoft.AspNetCore.Identity;
 using Bit.Fabric.Shared.Features.Identity.Dtos;
 
 namespace Bit.Fabric.Tests.Features.Identity;
@@ -40,21 +39,6 @@ public static class TestUsers
 
         if (response.IsSuccessStatusCode is false)
             throw new InvalidOperationException($"{url} answered {(int)response.StatusCode}: {await response.Content.ReadAsStringAsync(cancellationToken)}");
-    }
-
-    /// <summary>Changes the user's full name on the server, the way an edit made on another device would.</summary>
-    public static async Task SetFullName(AppTestServer server, string email, string fullName)
-    {
-        await using var scope = server.ApiApp.Services.CreateAsyncScope();
-
-        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
-
-        var user = await userManager.FindByEmailAsync(email) ?? throw new InvalidOperationException($"No user has the e-mail {email}.");
-        user.FullName = fullName;
-
-        var result = await userManager.UpdateAsync(user);
-        if (result.Succeeded is false)
-            throw new InvalidOperationException(string.Join(", ", result.Errors.Select(error => error.Description)));
     }
 
     /// <summary>An e-mail no other test uses.</summary>
