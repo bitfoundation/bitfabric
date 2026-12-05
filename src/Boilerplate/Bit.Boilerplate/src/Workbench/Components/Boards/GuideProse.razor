@@ -5,10 +5,10 @@
     {
         switch (part)
         {
-            case EfCoreText text:
+            case GuideText text:
                 <p class="prose-text">@Inline(text.Text)</p>
                 break;
-            case EfCoreList list:
+            case GuideList list:
                 <ul class="prose-list">
                     @foreach (var item in list.Items)
                     {
@@ -16,7 +16,7 @@
                     }
                 </ul>
                 break;
-            case EfCoreCallout callout:
+            case GuideCallout callout:
                 <aside class="prose-callout @(callout.IsWarning ? "warning" : "tip")">
                     <BitIcon IconName="@(callout.IsWarning ? BitIconName.Warning : BitIconName.Lightbulb)" />
                     <div>
@@ -25,13 +25,13 @@
                     </div>
                 </aside>
                 break;
-            case EfCoreCode excerpt:
+            case GuideCode excerpt:
                 <BoardCode Code="@excerpt.Excerpt.Code" File="@excerpt.Excerpt.File" Highlight="excerpt.Excerpt.Highlight" Compact="Compact" />
                 break;
-            case EfCoreVisual visual:
-                <EfCoreVisualView Kind="@visual.Kind" />
+            case GuideVisual visual when Visual is not null:
+                @Visual(visual.Kind)
                 break;
-            case EfCoreTable table:
+            case GuideTable table:
                 <div class="prose-table-wrap">
                     <table class="prose-table">
                         <thead><tr>@foreach (var head in table.Head) { <th>@head</th> }</tr></thead>

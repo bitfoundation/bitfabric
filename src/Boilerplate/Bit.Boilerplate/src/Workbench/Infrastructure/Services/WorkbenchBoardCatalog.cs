@@ -117,6 +117,10 @@ public static class WorkbenchBoardCatalog
         new("efcore", "Entity Framework Core", "How the project's data reaches the database: the context, entities, Version, nullability, configurations and migrations, stop by stop.", BitIconName.Database, typeof(EfCoreTourBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
             Versions = [new(1, "2026-12-05T15:05:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("dtos-mapperly", "DTOs and Mapperly", "What crosses the wire between client and server: DTOs, AppJsonContext, Mapperly's Project, Map and Patch, stop by stop.", BitIconName.Switch, typeof(MapperlyBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T16:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
         }
     ];
 }

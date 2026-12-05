@@ -1,0 +1,77 @@
+@inherits WorkbenchComponentBase
+
+<BoardFrame Title="@Title" Language="en" Lead="@Lead" IconName="@IconName" Tone="@Tone"
+            Sources="Sources" SourcesTitle="@SourcesTitle">
+    <Aside>
+        <BoardNumbers Items="Numbers" />
+    </Aside>
+    <ChildContent>
+        <BoardBlock Id="tour">
+            <ol class="rail" aria-label="Stops" @ref="rail">
+                @for (var i = 0; i < Stops.Length; i++)
+                {
+                    var index = i;
+                    var stop = Stops[i];
+                    var answered = store.AnswerOf(Guide, stop.Check.Id) is not null;
+                    <li @ref="railItems[index]">
+                        <BitButton Variant="BitVariant.Text"
+                                   Class="@($"rail-stop {(index == Current ? "current" : null)} {(answered ? "done" : null)}")"
+                                   AriaLabel="@stop.Title" OnClick="() => store.GoToStop(Guide, index)">
+                            <span class="rail-in">
+                                <span class="rail-dot">
+                                    @if (answered)
+                                    {
+                                        <BitIcon IconName="@BitIconName.CheckMark" />
+                                    }
+                                    else
+                                    {
+                                        @(index + 1)
+                                    }
+                                </span>
+                                <span class="rail-title">@stop.RailLabel</span>
+                            </span>
+                        </BitButton>
+                    </li>
+                }
+            </ol>
+
+            <div class="stop" @key="Current">
+                <header class="stop-head">
+                    <span class="stop-icon"><BitIcon IconName="@Stop.IconName" /></span>
+                    <div class="stop-text">
+                        <span class="stop-count">Stop @(Current + 1) of @Stops.Length</span>
+                        <BitText Element="h2" Class="stop-title">@Stop.Title</BitText>
+                        <p class="stop-line">@Stop.Summary</p>
+                    </div>
+                </header>
+                <div class="stop-body">
+                    <GuideProse Parts="Stop.Parts" Visual="Visual" />
+                    <GuideCheckCard Guide="@Guide" Check="Stop.Check" />
+                </div>
+                <footer class="stop-foot">
+                    <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.ChevronLeft" Disabled="Current == 0"
+                               OnClick="() => GoTo(Current - 1)">Back</BitButton>
+                    @if (Current < Stops.Length - 1)
+                    {
+                        <BitButton IconName="@BitIconName.ChevronRight" ReversedIcon
+                                   OnClick="() => GoTo(Current + 1)">Next: @Stops[Current + 1].Title</BitButton>
+                    }
+                    else
+                    {
+                        <BitButton IconName="@BitIconName.Refresh" Variant="BitVariant.Outline"
+                                   OnClick="StartOver">Start over</BitButton>
+                    }
+                </footer>
+            </div>
+        </BoardBlock>
+
+        <BoardBlock Id="recap" Title="The guide on one screen">
+            <ul class="recap">
+                @foreach (var line in Recap)
+                {
+                    <li class="recap-item"><BitIcon IconName="@line.IconName" /><span>@line.Text</span></li>
+                }
+            </ul>
+        </BoardBlock>
+    </ChildContent>
+</BoardFrame>

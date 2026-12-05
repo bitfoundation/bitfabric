@@ -1,20 +1,8 @@
 //+:cnd:noEmit
 namespace Boilerplate.Workbench.Components.Pages.Boards.EfCore;
 
-/// <summary>A few lines of the project's code, the file they come from and the lines that matter, from 1.</summary>
-public sealed record EfCoreExcerpt(string File, string Code, int[] Highlight);
-
 /// <summary>A kind of property, how the project declares it, and why, for the nullability table.</summary>
 public sealed record EfCoreNullability(string Kind, string Declaration, bool IsNullable, string Why);
-
-/// <summary>
-/// A question that asks what the reader would do, and its options: each wrong one is a real misconception, and says why when
-/// picked.
-/// </summary>
-public sealed record EfCoreCheck(string Id, string Question, EfCoreOption[] Options);
-
-/// <summary>An answer to a check: its text, short or code, whether it is right, and why, in a line.</summary>
-public sealed record EfCoreOption(string Id, string Text, bool IsRight, string Why, bool IsCode = false);
 
 /// <summary>Where a migration runs, who applies it there, and the file or command that does.</summary>
 public sealed record EfCoreMigrationPlace(string Key, string IconName, string Where, string Who, string How);
@@ -33,7 +21,7 @@ public static class EfCoreFacts
     public const string ProgramFile = "src/Server/Boilerplate.Server.Api/Program.cs";
     public const string MigrationsFolder = "src/Server/Boilerplate.Server.Api/Infrastructure/Data/Migrations/";
 
-    public static readonly EfCoreExcerpt DbContext = new(DbContextFile, """
+    public static readonly GuideExcerpt DbContext = new(DbContextFile, """
         public partial class AppDbContext
             : IdentityDbContext<User, Role, Guid, UserClaim, UserRole, UserLogin, RoleClaim, UserToken>
         {
@@ -50,7 +38,7 @@ public static class EfCoreFacts
         }
         """, [4, 5, 11, 12]);
 
-    public static readonly EfCoreExcerpt Category = new(CategoryFile, """
+    public static readonly GuideExcerpt Category = new(CategoryFile, """
         public partial class Category
         {
             public Guid Id { get; set; }
@@ -67,14 +55,14 @@ public static class EfCoreFacts
         }
         """, [11, 13]);
 
-    public static readonly EfCoreExcerpt OneSide = new(ProductFile, """
+    public static readonly GuideExcerpt OneSide = new(ProductFile, """
         [ForeignKey(nameof(CategoryId))]
         public Category? Category { get; set; }
 
         public Guid CategoryId { get; set; }
         """, [2]);
 
-    public static readonly EfCoreExcerpt Configuration = new(ConfigurationFile, """
+    public static readonly GuideExcerpt Configuration = new(ConfigurationFile, """
         public partial class CategoryConfiguration : IEntityTypeConfiguration<Category>
         {
             public void Configure(EntityTypeBuilder<Category> builder)
@@ -92,7 +80,7 @@ public static class EfCoreFacts
     //#if (IsInsideProjectTemplate == true)
     /*
     //#endif
-    public static readonly EfCoreExcerpt Migrate = new(ProgramFile, """
+    public static readonly GuideExcerpt Migrate = new(ProgramFile, """
         {
             await using var scope = app.Services.CreateAsyncScope();
             var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
@@ -103,7 +91,7 @@ public static class EfCoreFacts
     */
     //#endif
     //#else
-    public static readonly EfCoreExcerpt Migrate = new(ProgramFile, """
+    public static readonly GuideExcerpt Migrate = new(ProgramFile, """
         if (builder.Environment.IsDevelopment() || migrateDatabaseAndExit)
         {
             await using var scope = app.Services.CreateAsyncScope();
@@ -116,7 +104,7 @@ public static class EfCoreFacts
     //#if (offlineDb == true)
     public const string OfflineDbContextFile = "src/Client/Boilerplate.Client.Core/Infrastructure/Data/AppOfflineDbContext.cs";
 
-    public static readonly EfCoreExcerpt OfflineDbContext = new(OfflineDbContextFile, """
+    public static readonly GuideExcerpt OfflineDbContext = new(OfflineDbContextFile, """
         public partial class AppOfflineDbContext(DbContextOptions<AppOfflineDbContext> options) : OfflineDbContext(options)
         {
             public virtual DbSet<TodoItemDto> TodoItems { get; set; }

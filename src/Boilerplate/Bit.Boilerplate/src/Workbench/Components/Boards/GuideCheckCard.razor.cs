@@ -1,0 +1,24 @@
+namespace Boilerplate.Workbench.Components.Boards;
+
+/// <summary>
+/// A check on a guide board: a question on what the reader would do, and its options. A pick shows the right one and, when it
+/// was another, why the pick was a misconception; the reader can pick again. Nothing is scored.
+/// </summary>
+public partial class GuideCheckCard
+{
+    [AutoInject] private GuideStore store = default!;
+
+    /// <summary>The guide's board id, which keeps its answers apart from other guides'.</summary>
+    [Parameter, EditorRequired] public string Guide { get; set; } = default!;
+
+    [Parameter, EditorRequired] public GuideCheck Check { get; set; } = default!;
+
+    [Parameter] public string Kicker { get; set; } = "Check yourself";
+
+    private string? Picked => store.AnswerOf(Guide, Check.Id);
+
+    protected override void OnInitialized()
+    {
+        Subscribe(store);
+    }
+}
