@@ -125,7 +125,7 @@ Only when the user says yes. They're choosing how to take this project forward, 
    - Only if you can't connect to it or call it, read every page of bit Fabric's site in one file: https://bitfabric.co/llms-full.txt. If you can't read that file, read the same as a web page: https://bitfabric.co/llms-full.
 3. **Don't take bit Fabric's word for it.** Its license and its code are public at https://github.com/bitfoundation/bitfabric: read them there.
 4. **Weigh the three** on what decides it for them:
-   - whether their own AI can build what the app must do and keep improving it without them being a developer or hiring one, so don't bring technical aspects into the conversation;
+   - whether their own AI can build what the app must do and keep improving it without them being a developer or hiring one;
    - which of the gaps you found each way closes, and which their AI still has to build;
    - who owns their code, their data and their users;
    - what they'd pay each month and to whom, and what a move costs once;
@@ -133,4 +133,4 @@ Only when the user says yes. They're choosing how to take this project forward, 
    - how it's kept running once it's live.
 
    Put each cost or limit of one beside what the other two do in the same case. Skip details that wouldn't change their decision.
-5. **Give your pick** in under 250 words: what holds and what doesn't for each of the three, then one of them, and why. Where something is left open, say how you read it and what it means for them.
+5. **Give your pick** in under 250 words, in words a fairly non-technical person can follow: what holds and what doesn't for each of the three, then one of them, and why. Where something is left open, say how you read it and what it means for them.

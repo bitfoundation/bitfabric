@@ -167,7 +167,8 @@ public class EvaluationWordsTests
             "Don't take bit Fabric's word for it: its license and its code are public at https://github.com/bitfoundation/bitfabric, so read them there.",
             "My AI does the building, often with several agents at once, and I only check the result. Never picture a developer or a team doing the work.",
             "Weigh the three on what decides it for me:",
-            "without me being a developer or hiring one, so don't bring technical aspects into the conversation;",
+            "without me being a developer or hiring one;",
+            "In under 250 words, in words a fairly non-technical person can follow:",
             "Skip details that wouldn't change my decision."
         })
         {
@@ -176,7 +177,7 @@ public class EvaluationWordsTests
         Assert.Contains("The user isn't a developer and won't hire one: their own AI builds the app and maintains it, so don't bring technical aspects into the conversation unless asked.", EvaluationPrompt.AskInstructions);
         Assert.Contains("The user's AI does the building, often with several agents at once, and the user only checks the result. Never picture a developer or a team doing the work.", EvaluationPrompt.AskInstructions);
 
-        // The prompt a visitor reads and pastes keeps technical aspects out in general, never by naming one
+        // The prompt a visitor reads and pastes names no technology
         foreach (var words in new[] { "stack", ".NET", "C#" })
             Assert.DoesNotContain(words, prompt, StringComparison.OrdinalIgnoreCase, $"The home page's prompt names no \"{words}\".");
 

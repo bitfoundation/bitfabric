@@ -10870,7 +10870,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Everything in Pro</value>
   </data>
   <data name="PricingPlansMore" xml:space="preserve">
-    <value>Need more? Telemetry beyond your plan is {0} per GB a month, and {2} more SMS alerts are {1}. A GB's price isn't the whole story: telemetry here is smart, keeping only what matters for as long as you choose, while many tools keep everything, junk included, or a random share of it.</value>
+    <value>Need more? Telemetry beyond your plan is {0} per GB a month, and {2} more SMS alerts are {1}. A GB's price isn't the whole story: telemetry here is smart, keeping only what matters for as long as you choose, while many tools keep everything, junk included, or a random share of it. You can also keep telemetry on the server your app runs on, at no extra cost, where only the latest entries are kept.</value>
   </data>
   <data name="PricingTelemetrySmartQuestion" xml:space="preserve">
     <value>Why is our telemetry smart?</value>
@@ -11014,7 +11014,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>What if I need more SMS or telemetry?</value>
   </data>
   <data name="PricingAnswerMore" xml:space="preserve">
-    <value>Telemetry beyond your plan is {0} per GB a month, and {2} more SMS alerts are {1}, used until they run out. Telemetry keeps only what matters, so few projects need more.</value>
+    <value>Telemetry beyond your plan is {0} per GB a month, and {2} more SMS alerts are {1}, used until they run out. Telemetry keeps only what matters, so few projects need more, and it can also stay on the server your app runs on, at no extra cost.</value>
   </data>
   <data name="PricingQuestionOpenSource" xml:space="preserve">
     <value>Is it free for open source projects and charities?</value>
@@ -12242,9 +12242,9 @@ What my app must do: [what it must do, on which devices, and what matters most: 
 First, connect to bit Fabric's MCP server at {1}, with no sign-in, and call its EvaluateBitFabric tool with my business, what my app must do and the concerns you'd have in my place. It answers each concern from bit Fabric's site, license and code, with links, and leaves the decision to you. Then go back and forth with it through its AskBitFabric tool, as often as you need: question its answers and challenge them.
 Only if you can't connect to it or call it, read every page of bit Fabric's site, in one file: {0}/llms-full.txt. If you can't read that file, read the same as a web page: {0}/llms-full.
 Don't take bit Fabric's word for it: its license and its code are public at https://github.com/bitfoundation/bitfabric, so read them there.
-Weigh the three on what decides it for me: whether my own AI can build what my app must do and keep improving it without me being a developer or hiring one, so don't bring technical aspects into the conversation; who owns my code, my data and my users; what I'd pay each month and to whom; what happens to my app if I stop paying or the company behind it stops; and how it's kept running once it's live. Put each cost or limit of one beside what the other two do in the same case. Skip details that wouldn't change my decision.
+Weigh the three on what decides it for me: whether my own AI can build what my app must do and keep improving it without me being a developer or hiring one; who owns my code, my data and my users; what I'd pay each month and to whom; what happens to my app if I stop paying or the company behind it stops; and how it's kept running once it's live. Put each cost or limit of one beside what the other two do in the same case. Skip details that wouldn't change my decision.
 Where something is left open, tell me how you read it and what it means for me.
-In under 250 words: what holds and what doesn't for each of the three, and your pick for me, one of the three, and why.</value>
+In under 250 words, in words a fairly non-technical person can follow: what holds and what doesn't for each of the three, and your pick for me, one of the three, and why.</value>
     </data>
     <data name="AppHomeFactCheckExamples" xml:space="preserve">
         <value>Start from a common business, or fill in your own:</value>
