@@ -49,19 +49,37 @@ public partial class ScopedStylesTests
             <BitText Class="alone">x</BitText>
             """;
 
-        Assert.HasCount(5, Check(razor, ".grid { .tile { height: 1rem; } } .name { color: red; } .chip { &.on { color: red; } } ::deep .alone { color: red; } .grid form { gap: 1rem; }"),
+        Assert.HasCount(5, Check(razor, ".grid { .tile { height: 1rem; } } .name { color: red; } .chip { color: red; &.on { color: red; } } ::deep .alone { color: red; } .grid form { gap: 1rem; }"),
             "The tile, the chip, the chip that is on, the text with no element of its own around it, and a form a child component renders.");
         Assert.IsEmpty(Check(razor, ".grid { ::deep .tile { height: 1rem; } } .tile .name { color: red; } ::deep .chip { &.on { color: red; } } .grid ::deep .chip { color: red; } .grid ::deep form { gap: 1rem; } div span { color: red; }"));
 
         // A card at the root whose class comes from C#: nothing in the markup carries the scope ::deep starts from.
         Assert.HasCount(1, Check("""<CascadingValue Value="this"><BitCard Class="@ClassName">@ChildContent</BitCard></CascadingValue>""", "::deep .filter-card { display: grid; }"));
+
+        // A rule that only nests others emits no selector of its own; one that declares, even inside @media, does.
+        const string card = """<div><BitCard Class="tile"><span class="name">@Name</span></BitCard></div>""";
+        Assert.IsEmpty(Check(card, ".tile { .name { color: red; } }"));
+        Assert.HasCount(1, Check(card, ".tile { .name { color: red; } @media (width > 40rem) { gap: 1rem } }"));
+
+        // span.label reaches the span of the component's own; .label alone misses the text the same class is given to.
+        Assert.HasCount(1, Check("""<div><span class="label">Owned</span><BitText Class="label">Child</BitText></div>""", "span.label { color: red; } .label { color: red; }"));
+
+        // The text of an attribute selector is not a class the rule requires.
+        Assert.IsEmpty(Check("""<div><button data-label="Open .tile">x</button><BitCard Class="tile" /></div>""", """button[data-label="Open .tile"] { color: red; }"""));
+
+        // @at-root leaves .host behind, so its ::deep starts from the top, where the second card has no element of the component's own around it.
+        const string cards = """<div class="host"><BitCard Class="tile" /></div><BitCard Class="tile" />""";
+        Assert.IsEmpty(Check(cards, ".host { ::deep .tile { color: red; } }"));
+        Assert.HasCount(2, Check(cards, ".host { @at-root { ::deep .tile { color: red; } } @at-root ::deep .tile { color: red; } }"));
     }
 
     /// <summary>What each class of a component's markup is put on.</summary>
     private sealed class ClassUse
     {
-        /// <summary>On an element of the markup, which carries the component's scope.</summary>
-        public bool OnElement { get; set; }
+        /// <summary>The elements of the markup it is on, which carry the component's scope.</summary>
+        public HashSet<string> Tags { get; } = new(StringComparer.OrdinalIgnoreCase);
+
+        public bool OnElement => Tags.Count > 0;
 
         /// <summary>The first child component it is given to, whose element carries the child's scope.</summary>
         public string? Component { get; set; }
@@ -82,7 +100,9 @@ public partial class ScopedStylesTests
 
             if (deep < 0)
             {
-                var given = Classes(parts[^1]).FirstOrDefault(n => uses.TryGetValue(n, out var use) && use.Component is not null);
+                // A compound that names an element, such as span.label, reaches the span of the markup that carries the class, though a child component carries it too.
+                var type = Regex.Match(parts[^1], @"^[a-z][a-z0-9]*(?![\w-])", RegexOptions.None, TimeSpan.FromSeconds(1)).Value;
+                var given = Classes(parts[^1]).FirstOrDefault(n => uses.TryGetValue(n, out var use) && use.Component is not null && (type.Length == 0 || use.Tags.Contains(type) is false));
                 if (given is not null)
                 {
                     problems.Add($"{line}: {selector} - .{given} is given to <{uses[given].Component}>, whose element has its own scope: the rule needs ::deep");
@@ -90,7 +110,6 @@ public partial class ScopedStylesTests
                 }
 
                 // An element the markup never writes, such as the form of an EditForm, is a child component's and carries its scope.
-                var type = Regex.Match(parts[^1], @"^[a-z][a-z0-9]*(?![\w-])", RegexOptions.None, TimeSpan.FromSeconds(1)).Value;
                 if (type.Length > 0 && elements.Contains(type) is false)
                     problems.Add($"{line}: {selector} - no <{type}> is written in this component's markup, so a child component renders it with its own scope: the rule needs ::deep");
                 continue;
@@ -145,8 +164,8 @@ public partial class ScopedStylesTests
 
         foreach (var ch in selector)
         {
-            if (ch == '(') depth++;
-            if (ch == ')') depth--;
+            if (ch is '(' or '[') depth++;
+            if (ch is ')' or ']') depth--;
             if (depth == 0 && (char.IsWhiteSpace(ch) || ch is '>' or '+' or '~'))
             {
                 Flush();
@@ -159,10 +178,10 @@ public partial class ScopedStylesTests
         return parts.Count == 0 ? [""] : parts;
     }
 
-    /// <summary>The classes a compound requires, leaving out those inside <c>:not(...)</c>, <c>:has(...)</c> and the like.</summary>
+    /// <summary>The classes a compound requires, leaving out those inside <c>:not(...)</c>, <c>:has(...)</c> and the like, and the text of an attribute selector.</summary>
     private static IEnumerable<string> Classes(string compound)
     {
-        var outside = Regex.Replace(compound, @"\([^()]*\)", "()", RegexOptions.None, TimeSpan.FromSeconds(1));
+        var outside = Regex.Replace(compound, @"\([^()]*\)|\[[^\]]*\]", "()", RegexOptions.None, TimeSpan.FromSeconds(1));
         return Regex.Matches(outside, @"\.(-?[A-Za-z_][\w-]*)", RegexOptions.None, TimeSpan.FromSeconds(1))
             .Select(m => m.Groups[1].Value)
             .Where(n => n.StartsWith("bit-", StringComparison.Ordinal) is false);
@@ -170,15 +189,45 @@ public partial class ScopedStylesTests
 
     // ---- The stylesheet: every rule's selectors, resolved against the rules it is nested in.
 
+    /// <summary>A style rule, with its selectors resolved against the rules it is nested in.</summary>
+    private sealed class Rule(int line, List<string> selectors)
+    {
+        public int Line { get; } = line;
+
+        public List<string> Selectors { get; } = selectors;
+
+        /// <summary>Whether it declares anything itself: <c>.tile { .name { ... } }</c> emits <c>.tile .name</c>, never <c>.tile</c>.</summary>
+        public bool Declares { get; set; }
+    }
+
+    /// <summary>The selectors of the rules that declare something, each with the line it starts on.</summary>
     private static List<(int Line, string Selector)> ReadSelectors(string scss)
     {
         var text = StripScssComments(scss);
-        var found = new List<(int, string)>();
-        // Each open block: the selectors it stands for (null at the top, or when it is not a rule: a mixin, a font face, keyframes).
-        var stack = new Stack<(List<string>? Selectors, bool Skip)>();
+        var rules = new List<Rule>();
+        // Each open block: the rule its declarations go to (null at the top), and whether it is not a rule at all: a mixin, a font face, keyframes.
+        var stack = new Stack<(Rule? Rule, bool Skip)>();
         stack.Push((null, false));
         var prelude = new StringBuilder();
         var preludeStart = -1;
+
+        Rule Add(int line, List<string> selectors)
+        {
+            var rule = new Rule(line, selectors);
+            rules.Add(rule);
+            return rule;
+        }
+
+        // A declaration, or an @include or @extend that brings some in, makes the rule it is in emit its selectors; a Sass variable does not.
+        void EndStatement()
+        {
+            var statement = prelude.ToString().Trim();
+            if (stack.Peek() is ({ } rule, false) && statement.Length > 0 && statement.StartsWith('$') is false
+                && (statement.StartsWith('@') is false || Regex.IsMatch(statement, @"^@(include|extend)\b", RegexOptions.None, TimeSpan.FromSeconds(1))))
+                rule.Declares = true;
+            prelude.Clear();
+            preludeStart = -1;
+        }
 
         for (var i = 0; i < text.Length; i++)
         {
@@ -217,21 +266,32 @@ public partial class ScopedStylesTests
                 else if (head.StartsWith('@'))
                 {
                     var keyword = Regex.Match(head, @"^@([\w-]+)", RegexOptions.None, TimeSpan.FromSeconds(1)).Groups[1].Value;
-                    var transparent = keyword is "media" or "supports" or "container" or "layer" or "include" or "each" or "for" or "if" or "else" or "while" or "at-root";
-                    stack.Push(transparent ? (parent, false) : (null, true));
+                    var rest = head[(keyword.Length + 1)..].Trim();
+                    if (keyword == "at-root" && rest.StartsWith('(') is false)
+                    {
+                        // @at-root leaves the rules it is nested in: what it holds, or the selector it names, stands at the top.
+                        stack.Push(rest.Length == 0
+                            ? (null, false)
+                            : (Add(line, [.. SplitTopLevel(rest).SelectMany(o => parent is not null && o.Contains('&') ? parent.Selectors.Select(p => o.Replace("&", p)) : [o])]), false));
+                    }
+                    else
+                    {
+                        var transparent = keyword is "media" or "supports" or "container" or "layer" or "include" or "each" or "for" or "if" or "else" or "while" or "at-root";
+                        stack.Push(transparent ? (parent, false) : (null, true));
+                    }
                 }
                 else if (head.EndsWith(':'))
                 {
-                    stack.Push((null, true)); // A nested property, such as font: { ... }.
+                    // A nested property, such as font: { family: ... }, declares for the rule it is in.
+                    parent?.Declares = true;
+                    stack.Push((null, true));
                 }
                 else
                 {
                     var own = SplitTopLevel(head);
-                    var selectors = parent is null
+                    stack.Push((Add(line, parent is null
                         ? own
-                        : [.. parent.SelectMany(p => own.Select(o => o.Contains('&') ? o.Replace("&", p) : $"{p} {o}"))];
-                    found.AddRange(selectors.Select(s => (line, s)));
-                    stack.Push((selectors, false));
+                        : [.. parent.Selectors.SelectMany(p => own.Select(o => o.Contains('&') ? o.Replace("&", p) : $"{p} {o}"))]), false));
                 }
 
                 prelude.Clear();
@@ -241,17 +301,15 @@ public partial class ScopedStylesTests
 
             if (ch == '}')
             {
+                EndStatement();
                 if (stack.Count > 1)
                     stack.Pop();
-                prelude.Clear();
-                preludeStart = -1;
                 continue;
             }
 
             if (ch == ';')
             {
-                prelude.Clear();
-                preludeStart = -1;
+                EndStatement();
                 continue;
             }
 
@@ -260,7 +318,7 @@ public partial class ScopedStylesTests
             prelude.Append(ch);
         }
 
-        return found;
+        return [.. rules.Where(r => r.Declares).SelectMany(r => r.Selectors.Select(s => (r.Line, s)))];
     }
 
     private static List<string> SplitTopLevel(string selectors)
@@ -418,7 +476,7 @@ public partial class ScopedStylesTests
                             }
                             else
                             {
-                                use.OnElement = true;
+                                use.Tags.Add(tag);
                             }
                         }
                     }
