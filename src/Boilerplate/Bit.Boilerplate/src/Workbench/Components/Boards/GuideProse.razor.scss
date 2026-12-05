@@ -108,4 +108,9 @@
     tr:last-child td {
         border-bottom: none;
     }
+
+    // A name in a cell breaks only where it must, so a column is never narrower than its longest name; the table scrolls instead.
+    ::deep .prose-code {
+        overflow-wrap: break-word;
+    }
 }
