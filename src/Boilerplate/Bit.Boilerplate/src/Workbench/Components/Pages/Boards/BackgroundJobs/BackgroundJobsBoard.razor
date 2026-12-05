@@ -1,0 +1,8 @@
+@inherits WorkbenchComponentBase
+
+@* Cancellation, NavigationLock and background jobs, as a guided tour (GuideTour, the doc-boards skill). *@
+<GuideTour Title="Cancellation and background jobs" IconName="@BitIconName.RecurringTask"
+           Lead="Decide what happens to work when the user leaves: let it cancel, hold them for a moment, or hand it to a background job."
+           Stops="BackgroundJobsTourFacts.Stops" Recap="BackgroundJobsTourFacts.Recap" Sources="BackgroundJobsFacts.Sources">
+    <Visual Context="kind"><BackgroundJobsVisualView Kind="@kind" /></Visual>
+</GuideTour>

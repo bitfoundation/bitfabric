@@ -56,6 +56,7 @@
         <Using Include="Boilerplate.Workbench.Components.Pages.AppPages.Settings.Data" />
         <Using Include="Boilerplate.Workbench.Components.Pages.LandingPages.Minimal" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.AddBuilding" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.BackgroundJobs" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Deploy" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.EfCore" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Mapperly" />

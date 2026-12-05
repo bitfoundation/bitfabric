@@ -1,0 +1,68 @@
+@inherits WorkbenchComponentBase
+
+<div class="visual">
+    @switch (Kind)
+    {
+        case BackgroundJobsVisuals.Fates:
+            <p class="visual-lead">The user leaves before the answer comes back. The work is…</p>
+            <div class="fates">
+                @foreach (var fate in BackgroundJobsFacts.Fates)
+                {
+                    <div class="fate">
+                        <span class="fate-icon"><BitIcon IconName="@fate.IconName" /></span>
+                        <strong class="fate-name">@fate.Name</strong>
+                        <code class="fate-tool">@fate.Tool</code>
+                        <span class="fate-when">@fate.When</span>
+                        <span class="fate-example">e.g. @fate.Example</span>
+                    </div>
+                }
+            </div>
+            break;
+
+        case BackgroundJobsVisuals.Lifetime:
+            <div class="lanes">
+                <div class="lane">
+                    <span class="lane-name">In the request</span>
+                    <ol class="steps">
+                        <li class="step">User taps</li>
+                        <li class="step">Server works, the user waits</li>
+                        <li class="step stopped"><BitIcon IconName="@BitIconName.Cancel" /> User leaves: canceled</li>
+                    </ol>
+                </div>
+                <div class="lane">
+                    <span class="lane-name">As a background job</span>
+                    <ol class="steps">
+                        <li class="step">User taps</li>
+                        <li class="step">Job stored, the request returns</li>
+                        <li class="step">Hangfire runs it, retries it</li>
+                        <li class="step done"><BitIcon IconName="@BitIconName.CheckMark" /> Done, even after a restart</li>
+                    </ol>
+                </div>
+            </div>
+            break;
+
+        case BackgroundJobsVisuals.Retry:
+            <div class="retry">
+                <div class="retry-track">
+                    <span class="retry-life" aria-hidden="true"></span>
+                    @for (var i = 0; i < BackgroundJobsFacts.Runs.Length; i++)
+                    {
+                        var run = BackgroundJobsFacts.Runs[i];
+                        <div class="retry-run @(run.IsLast ? "last" : null)" style="--at:@(i * 25)%">
+                            <span class="retry-dot" aria-hidden="true"></span>
+                            <span class="retry-label">@run.Label</span>
+                            <span class="retry-at">@run.At</span>
+                            <span class="retry-outcome">@run.Outcome</span>
+                        </div>
+                    }
+                    <div class="retry-run end" style="--at:100%">
+                        <span class="retry-dot" aria-hidden="true"></span>
+                        <span class="retry-label">Code expires</span>
+                        <span class="retry-at">2:00</span>
+                    </div>
+                </div>
+                <p class="retry-note">Minutes after the first run. A one-time code lives 2 minutes, so four runs, each 30 seconds after the last one failed, are all that can still deliver it in time.</p>
+            </div>
+            break;
+    }
+</div>
