@@ -177,6 +177,10 @@ public static class WorkbenchBoardCatalog
         new("ci-cd", "CI/CD pipeline and environments", "How a change reaches Test and Production: AppEnvironment, the workflows and their tags, CI inside each deployment, the server's and the apps' builds, and each environment's secrets, stop by stop.", BitIconName.BuildQueue, typeof(CiCdBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
             Versions = [new(1, "2026-12-05T21:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("automated-testing", "Automated testing (Unitigration tests)", "How the tests run the real app and fake only what they must: the test server, AppClient, Playwright, bUnit, unit tests, running them and CI, stop by stop.", BitIconName.TestBeaker, typeof(TestingBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T22:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
         }
     ];
 }

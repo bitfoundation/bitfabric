@@ -212,7 +212,7 @@ public class TemplateConfigurationTests
     /// </para>
     /// <para>
     /// The allow-list below is the set that is MEANT to ship in every generated project - the sample tests a
-    /// customer is expected to read and extend: the four <c>.docs/17</c> introduces, one of each kind (a unit test, an
+    /// customer is expected to read and extend: the four the Automated testing board (<c>/boards/automated-testing</c> in the Workbench) introduces, one of each kind (a unit test, an
     /// integration test, and a UI test with bUnit and with Playwright), and the files they need. Every other test of the
     /// template is an advanced one.
     /// </para>

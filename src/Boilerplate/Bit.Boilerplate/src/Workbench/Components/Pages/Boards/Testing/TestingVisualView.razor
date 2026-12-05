@@ -1,0 +1,110 @@
+@inherits WorkbenchComponentBase
+
+<div class="visual">
+    @switch (Kind)
+    {
+        case TestingVisuals.Kinds:
+            <div class="kinds" role="table" aria-label="What each kind of test runs for real">
+                <div class="kinds-row kinds-head" role="row">
+                    <span class="layer" role="columnheader">Runs for real</span>
+                    @foreach (var kind in TestingFacts.Kinds)
+                    {
+                        <span class="kind-head" role="columnheader">
+                            <strong>@kind.Name</strong>
+                            <code>@kind.Example</code>
+                        </span>
+                    }
+                </div>
+                @for (var i = 0; i < TestingFacts.Layers.Length; i++)
+                {
+                    var layer = i;
+                    <div class="kinds-row" role="row">
+                        <span class="layer" role="rowheader">@TestingFacts.Layers[layer]</span>
+                        @foreach (var kind in TestingFacts.Kinds)
+                        {
+                            var real = kind.Real[layer];
+                            <span class="cell @(real ? "real" : null)" role="cell" aria-label="@(real ? "real" : "not run")">
+                                @if (real)
+                                {
+                                    <BitIcon IconName="@BitIconName.CheckMark" />
+                                }
+                                else
+                                {
+                                    <span class="none" aria-hidden="true"></span>
+                                }
+                            </span>
+                        }
+                    </div>
+                }
+                <div class="kinds-row kinds-foot" role="row">
+                    <span class="layer" role="rowheader">Your code</span>
+                    @foreach (var kind in TestingFacts.Kinds)
+                    {
+                        <span class="cell real" role="cell" aria-label="real"><BitIcon IconName="@BitIconName.CheckMark" /></span>
+                    }
+                </div>
+            </div>
+            <p class="caption">Left to right: slower, and closer to what a user does.</p>
+            break;
+
+        case TestingVisuals.Run:
+            <ol class="run">
+                @foreach (var step in TestingFacts.Run)
+                {
+                    <li class="run-step">
+                        <span class="run-icon"><BitIcon IconName="@step.IconName" /></span>
+                        <strong class="run-title">@step.Title</strong>
+                        <span class="run-note">@step.Note</span>
+                    </li>
+                }
+            </ol>
+            break;
+
+        case TestingVisuals.Hosts:
+            <div class="hosts">
+                <div class="host test">
+                    <span class="host-icon"><BitIcon IconName="@BitIconName.TestBeaker" /></span>
+                    <strong>The test</strong>
+                    <span>an AppClient, a browser or bUnit</span>
+                </div>
+                <span class="hosts-arrow" aria-hidden="true"></span>
+                <div class="hosts-servers">
+                    @foreach (var host in TestingFacts.Hosts)
+                    {
+                        <div class="host">
+                            <span class="host-icon"><BitIcon IconName="@BitIconName.Server" /></span>
+                            <code class="host-name">@host.Name</code>
+                            <span class="host-address">@host.Address</span>
+                            <span class="host-holds">@host.Holds</span>
+                        </div>
+                    }
+                </div>
+            </div>
+            break;
+
+        case TestingVisuals.Video:
+            <div class="attempts">
+                <div class="attempt">
+                    <span class="attempt-name">Attempt 1</span>
+                    <span class="attempt-rec off"><BitIcon IconName="@BitIconName.VideoOff" />not recorded</span>
+                    <span class="attempt-out fail"><BitIcon IconName="@BitIconName.Cancel" />fails</span>
+                </div>
+                <span class="attempts-arrow" aria-hidden="true"></span>
+                <div class="attempt">
+                    <span class="attempt-name">Retry 1</span>
+                    <span class="attempt-rec"><BitIcon IconName="@BitIconName.Video" />recorded</span>
+                    <span class="attempt-out pass"><BitIcon IconName="@BitIconName.CheckMark" />passes: video deleted</span>
+                    <span class="attempt-out fail"><BitIcon IconName="@BitIconName.Cancel" />fails: on to retry 2</span>
+                </div>
+                <span class="attempts-arrow" aria-hidden="true"></span>
+                <div class="attempt">
+                    <span class="attempt-name">Retry 2</span>
+                    <span class="attempt-rec"><BitIcon IconName="@BitIconName.Video" />recorded</span>
+                    <span class="attempt-out pass"><BitIcon IconName="@BitIconName.CheckMark" />passes: videos deleted</span>
+                    <span class="attempt-out fail"><BitIcon IconName="@BitIconName.Cancel" />fails: videos kept</span>
+                </div>
+            </div>
+            <p class="caption"><code>Retry(2)</code>: up to three attempts. Kept videos go to <code>TestResults/Videos/&lt;test&gt;</code>.</p>
+            break;
+    }
+</div>
