@@ -18,58 +18,62 @@
                Title="@(status.IsInVoiceCall ? Localizer[nameof(AppStrings.AiChatPanelBackToVoiceCall)] : Localizer[nameof(AppStrings.AiChatPanelTitle)])"
                AriaLabel="@(status.IsInVoiceCall ? Localizer[nameof(AppStrings.AiChatPanelBackToVoiceCall)] : Localizer[nameof(AppStrings.AiChatPanelTitle)])" />
 
-    @* Kept mounted, so what is typed survives closing the panel, and a voice call and an answer go on behind it. *@
-    <BitPanel @bind-IsOpen="isOpen"
-              KeepMounted
-              TitleAriaId="ai-chat-panel-title"
-              ShowCloseButton
-              ModeFull="isSmallScreen is true"
-              Modeless="isSmallScreen is false"
-              OnDismiss="WrapHandled(HandleOnDismissPanel)"
-              Classes="@(new() { Container = $"panel-cnt{(isMaximized ? " maximized" : null)}", Body = "panel-body" })">
-        <Header>
-            <BitStack Horizontal Alignment="BitAlignment.Center">
-                <BitText Id="ai-chat-panel-title" Typography="BitTypography.H5">@Localizer[nameof(AppStrings.AiChatPanelTitle)]</BitText>
-                @if (isLoading)
-                {
-                    <BitRollingSquareLoading Size="BitSize.Small" />
-                }
-                <BitSpacer />
-                <BitButton IconOnly
-                           FixedColor
-                           Variant="BitVariant.Text"
-                           IconName="@BitIconName.Delete"
-                           OnClick="WrapHandled(ClearChat)"
-                           Color="BitColor.SecondaryBackground"
-                           Disabled="chat is null"
-                           Title="@Localizer[nameof(AppStrings.Clear)]"
-                           AriaLabel="@Localizer[nameof(AppStrings.Clear)]" />
+    @* Built the first time it opens rather than with every page (See Open), then kept mounted, so what is typed survives
+       closing the panel, and a voice call and an answer go on behind it. *@
+    @if (isPanelRendered)
+    {
+        <BitPanel @bind-IsOpen="isOpen"
+                  KeepMounted
+                  TitleAriaId="ai-chat-panel-title"
+                  ShowCloseButton
+                  ModeFull="isSmallScreen is true"
+                  Modeless="isSmallScreen is false"
+                  OnDismiss="WrapHandled(HandleOnDismissPanel)"
+                  Classes="@(new() { Container = $"panel-cnt{(isMaximized ? " maximized" : null)}", Body = "panel-body" })">
+            <Header>
+                <BitStack Horizontal Alignment="BitAlignment.Center">
+                    <BitText Id="ai-chat-panel-title" Typography="BitTypography.H5">@Localizer[nameof(AppStrings.AiChatPanelTitle)]</BitText>
+                    @if (isLoading)
+                    {
+                        <BitRollingSquareLoading Size="BitSize.Small" />
+                    }
+                    <BitSpacer />
+                    <BitButton IconOnly
+                               FixedColor
+                               Variant="BitVariant.Text"
+                               IconName="@BitIconName.Delete"
+                               OnClick="WrapHandled(ClearChat)"
+                               Color="BitColor.SecondaryBackground"
+                               Disabled="chat is null"
+                               Title="@Localizer[nameof(AppStrings.Clear)]"
+                               AriaLabel="@Localizer[nameof(AppStrings.Clear)]" />
 
-                <BitButton IconOnly
-                           FixedColor
-                           Variant="BitVariant.Text"
-                           Color="BitColor.SecondaryBackground"
-                           OnClick="() => isMaximized = !isMaximized"
-                           IconName="@(isMaximized ? BitIconName.BackToWindow : BitIconName.FullScreen)"
-                           Title="@(isMaximized ? Localizer[nameof(AppStrings.AiChatPanelRestore)] : Localizer[nameof(AppStrings.AiChatPanelMaximize)])"
-                           AriaLabel="@(isMaximized ? Localizer[nameof(AppStrings.AiChatPanelRestore)] : Localizer[nameof(AppStrings.AiChatPanelMaximize)])" />
-            </BitStack>
-        </Header>
-        <Body>
-            <div class="body" onpointerdown="event.stopPropagation()">
-                @* Built on Bit.BlazorUI.AI, so it renders only once EnsureLoaded has loaded that. *@
-                @if (isLoaded)
-                {
-                    <AppAiChat @ref="chat" InitialPrompt="@initialPrompt" OnStatusChanged="HandleOnStatusChanged" EnsureSignedIn="EnsureSignedIn" />
-                }
-                else if (hasFailed)
-                {
-                    <BitStack Alignment="BitAlignment.Center" Class="load-failed">
-                        <BitText Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.AiChatPanelVoiceCallAssistantFailed)]</BitText>
-                        <BitButton Variant="BitVariant.Outline" OnClick="WrapHandled(EnsureLoaded)">@Localizer[nameof(AppStrings.AiChatRetry)]</BitButton>
-                    </BitStack>
-                }
-            </div>
-        </Body>
-    </BitPanel>
+                    <BitButton IconOnly
+                               FixedColor
+                               Variant="BitVariant.Text"
+                               Color="BitColor.SecondaryBackground"
+                               OnClick="() => isMaximized = !isMaximized"
+                               IconName="@(isMaximized ? BitIconName.BackToWindow : BitIconName.FullScreen)"
+                               Title="@(isMaximized ? Localizer[nameof(AppStrings.AiChatPanelRestore)] : Localizer[nameof(AppStrings.AiChatPanelMaximize)])"
+                               AriaLabel="@(isMaximized ? Localizer[nameof(AppStrings.AiChatPanelRestore)] : Localizer[nameof(AppStrings.AiChatPanelMaximize)])" />
+                </BitStack>
+            </Header>
+            <Body>
+                <div class="body" onpointerdown="event.stopPropagation()">
+                    @* Built on Bit.BlazorUI.AI, so it renders only once EnsureLoaded has loaded that. *@
+                    @if (isLoaded)
+                    {
+                        <AppAiChat @ref="chat" InitialPrompt="@initialPrompt" OnStatusChanged="HandleOnStatusChanged" EnsureSignedIn="EnsureSignedIn" />
+                    }
+                    else if (hasFailed)
+                    {
+                        <BitStack Alignment="BitAlignment.Center" Class="load-failed">
+                            <BitText Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.AiChatPanelVoiceCallAssistantFailed)]</BitText>
+                            <BitButton Variant="BitVariant.Outline" OnClick="WrapHandled(EnsureLoaded)">@Localizer[nameof(AppStrings.AiChatRetry)]</BitButton>
+                        </BitStack>
+                    }
+                </div>
+            </Body>
+        </BitPanel>
+    }
 </section>
