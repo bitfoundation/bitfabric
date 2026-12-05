@@ -324,7 +324,7 @@ there, and the setting or secret that carries it. Every environment gets its own
 <!--#if (notification == true)-->
 - **Push notifications**: VAPID keys for web push, a Firebase project for Android and an APNs key for iOS and macOS,
   each only for a platform the app ships on. The user makes the Firebase files and the APNs key, and `bit pipeline`
-  stores them (`.docs/22`, Turning Push Notifications On).
+  stores them (the Messaging board's Turning push notifications on, `/boards/messaging` in the Workbench).
 <!--#endif-->
 <!--#if (captcha == "reCaptcha")-->
 - **reCAPTCHA**: a key pair registered for the environment's domain.

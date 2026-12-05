@@ -237,7 +237,7 @@ public static class CiCdTourFacts
             new GuideCode(CiCdFacts.PipelineCommand),
             new GuideList(
                 "It creates what it can on its own: the app certificate, the VAPID key pair, the database and Redis passwords and the Android signing key, and with an App Store Connect API key you give it, the iOS app's signing.",
-                "It asks for the rest, and an empty answer skips one: among them the files only you can make at Google and Apple for push notifications and Sign in with Apple, from which it stores their secrets (`.docs/22`, and the Identity board, `/boards/identity`).",
+                "It asks for the rest, and an empty answer skips one: among them the files only you can make at Google and Apple for push notifications and Sign in with Apple, from which it stores their secrets (the Messaging board, `/boards/messaging`, and the Identity board, `/boards/identity`).",
                 "It also locks the repository down: only collaborators open pull requests, the workflows' token is read-only and Dependabot alerts are on."),
             new GuideTable(["Name", "Kind", "Holds"], CiCdFacts.SettingRows),
             new GuideText("A changed value reaches an environment with its next deployment, as the apps are built and the server's files written then. To apply one without a new commit, run the workflow by hand on the tag the environment runs, such as `gh workflow run cd-production.yml --ref v1.2.3`."),

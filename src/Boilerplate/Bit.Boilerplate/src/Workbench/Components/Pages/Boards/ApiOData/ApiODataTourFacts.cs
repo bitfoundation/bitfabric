@@ -221,7 +221,7 @@ public static class ApiODataTourFacts
                 ["`ConflictException`", "an update finds the row saved by someone else since it was read", "409, so the user reloads"]
             ]),
             //#if (signalR == true)
-            new GuideText("Where a change shows on other screens, the action then tells them over SignalR, as the dashboard's data does. The Messaging guide (`.docs/22- Messaging.md`) has it."),
+            new GuideText("Where a change shows on other screens, the action then tells them over SignalR, as the dashboard's data does. The Messaging board (`/boards/messaging`) has it."),
             //#endif
             new GuideText("Actions take a `CancellationToken` and hand it to every call that accepts one, so a request the user leaves stops its work.")
         ],

@@ -197,6 +197,10 @@ public static class WorkbenchBoardCatalog
         new("aspire", ".NET Aspire", "How the app host runs and wires everything the app needs: its resources, WithReference and WaitFor, run and publish modes, the dashboard, the database tools, containers between runs and publishing, stop by stop.", BitIconName.Org, typeof(AspireBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
             Versions = [new(1, "2026-12-05T22:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("messaging", MessagingFacts.Title, MessagingFacts.Summary, BitIconName.Message, typeof(MessagingBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T23:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
         }
     ];
 }

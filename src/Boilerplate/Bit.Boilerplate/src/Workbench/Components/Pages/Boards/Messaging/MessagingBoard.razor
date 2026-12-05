@@ -1,0 +1,7 @@
+@inherits WorkbenchComponentBase
+
+@* Messaging and push notifications, as a guided tour (GuideTour, the doc-boards skill). *@
+<GuideTour Title="@MessagingFacts.Title" IconName="@BitIconName.Message" Lead="@MessagingFacts.Lead"
+           Stops="MessagingTourFacts.Stops" Recap="MessagingTourFacts.Recap" Sources="MessagingFacts.Sources">
+    <Visual Context="kind"><MessagingVisualView Kind="@kind" /></Visual>
+</GuideTour>

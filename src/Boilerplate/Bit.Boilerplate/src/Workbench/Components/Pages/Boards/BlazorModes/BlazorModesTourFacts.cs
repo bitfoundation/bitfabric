@@ -207,7 +207,7 @@ public static class BlazorModesTourFacts
             ]),
             new GuideCode(BlazorModesFacts.NotificationClick),
             new GuideList(
-                "An open window of the app gets a `NAVIGATE_TO` message and focus, so it navigates in place; with none open, a new window opens at the page. The Messaging guide (`.docs/22- Messaging.md`) has how the app handles that message.",
+                "An open window of the app gets a `NAVIGATE_TO` message and focus, so it navigates in place; with none open, a new window opens at the page. The Messaging board (`/boards/messaging`) has how the app handles that message.",
                 "Only an address inside the app's own scope is followed (`isAppRelativeUrl`): a notification can't send the user to another site.",
                 "Both workers have these handlers, so push works in development too; a change to one goes in the other (`[mirror]`).")
         ],

@@ -387,12 +387,12 @@ public static class CiCdFacts
         //#if (notification == true)
         ["`PUBLIC_VAPIDKEY`, `PRIVATE_VAPIDKEY`", "secret", "The environment's web push key pair"],
         ["`VAPID_SUBJECT`", "secret", "The contact the push services see, such as `mailto:you@example.com`"],
-        ["`SERVERAPI__ADSPUSHFIREBASE__*`, `SERVERAPI__ADSPUSHAPNS__*`", "secret, optional", "The server's credentials for Android and iOS push, which `bit pipeline` stores from a Firebase service account and an APNs key (`.docs/22`)"],
+        ["`SERVERAPI__ADSPUSHFIREBASE__*`, `SERVERAPI__ADSPUSHAPNS__*`", "secret, optional", "The server's credentials for Android and iOS push, which `bit pipeline` stores from a Firebase service account and an APNs key (the Messaging board, `/boards/messaging`)"],
         //#endif
         ["`SERVERAPI__AUTHENTICATION__APPLE__*`", "secret, optional", "Sign in with Apple's Services ID, key id, team id and key, which `bit pipeline` stores from the key's `.p8` (the Identity board, `/boards/identity`)"],
         //#endif
         //#if (notification == true)
-        ["`GOOGLE_SERVICES_JSON_FILE_BASE64`", "secret, optional", "The Android app's `google-services.json` in base64. Without it the Android app gets no push notifications (`.docs/22`)"],
+        ["`GOOGLE_SERVICES_JSON_FILE_BASE64`", "secret, optional", "The Android app's `google-services.json` in base64. Without it the Android app gets no push notifications (the Messaging board, `/boards/messaging`)"],
         //#endif
         //#if (appInsights == true)
         ["`APPLICATION_INSIGHTS_CONNECTION_STRING`", "secret", "The Application Insights resource's connection string. Every app is built with it as `ApplicationInsights:ConnectionString`, the server and the clients alike. Environments can share a resource: each shows as a cloud role of its own, such as `[Production]/serverapi` and `[Test]/serverapi`"],

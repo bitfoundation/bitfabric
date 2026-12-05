@@ -844,7 +844,7 @@ jobs:
           encodedString: ${{ secrets.ANDROID_RELEASE_KEYSTORE_FILE_BASE64 }}
 #if (notification == true)
 
-      # Firebase's google-services.json, without which the app gets no push token (See .docs/22).
+      # Firebase's google-services.json, without which the app gets no push token (See the Messaging board, /boards/messaging in the Workbench).
       - name: Extract google-services.json
         if: env.GOOGLE_SERVICES_JSON_FILE_BASE64 != ''
         uses: timheuer/base64-to-file@dfa5a5dd38803cb4f5c3a081eeb28e8362d43e9c # v2.0.0
