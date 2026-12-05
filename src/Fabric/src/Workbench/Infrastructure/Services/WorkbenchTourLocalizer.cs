@@ -4,7 +4,7 @@ namespace Bit.Fabric.Workbench.Infrastructure.Services;
 
 /// <summary>
 /// The words of the guides' buttons and announcements, and their steps' texts, which are resource keys. The buttons' words are
-/// AppStrings', which the app's own onboarding reads too.
+/// AppStrings'.
 /// </summary>
 public sealed class WorkbenchTourLocalizer(IStringLocalizer<WorkbenchStrings> localizer, IStringLocalizer<AppStrings> appLocalizer) : IBonboardingLocalizer
 {

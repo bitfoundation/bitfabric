@@ -62,11 +62,6 @@ public static partial class IClientCoreServiceCollectionExtensions
             services.AddScoped<FileSaveService>();
             services.AddScoped<ClearAppFilesService>();
             services.AddScoped<ConsentService>();
-            services.AddScoped<HomeOnboardingService>();
-
-            // The home page's onboarding loads Bit.Bonboarding lazily with the films' library, so nothing registers its services:
-            // its components create them themselves, on every platform alike (Bonboarding's guide, "Lazy loading on WebAssembly").
-            AppContext.SetSwitch("Bit.Bonboarding.LazyLoad", true);
 
             if (Uri.TryCreate(configuration.GetServerAddress(), UriKind.Absolute, out var serverAddress))
             {

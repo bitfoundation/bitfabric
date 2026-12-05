@@ -4390,30 +4390,6 @@
     <data name="AppHomeYourAccountAndItsDataAreDeleted" xml:space="preserve">
     <value>✓ تم حذف حسابك وبياناته</value>
   </data>
-    <data name="AppHomeAFewScenesOfYourAppDoingItPressOnAny" xml:space="preserve">
-    <value>بعض المشاهد لتطبيقك وهو ينفذ ذلك. اضغط على ⓘ بجانب أي عنصر لمشاهدة الفيديو الخاص به.</value>
-  </data>
-    <data name="AppHomeAnswerAFewQuestionsAndPasteOneLine" xml:space="preserve">
-    <value>أجب عن بضعة أسئلة والصق سطرًا واحدًا، وسيفتح مشروعك على جهاز الكمبيوتر. لا تحتاج حتى إلى تسجيل الدخول للبدء!</value>
-  </data>
-    <data name="AppHomeEveryItemHasAShortVideoLikeThisOne" xml:space="preserve">
-    <value>يحتوي كل عنصر على فيديو قصير، مثل هذا الفيديو</value>
-  </data>
-    <data name="AppHomeGetStartedIsAlwaysAtHandAllTheWay" xml:space="preserve">
-    <value>يبقى خيار البدء في متناول يدك دائمًا، حتى أسفل هذه الصفحة.</value>
-  </data>
-    <data name="AppHomeReadyWhenYouAre" xml:space="preserve">
-    <value>جاهز عندما تكون مستعدًا</value>
-  </data>
-    <data name="AppHomeSeeWhatSInItForYou" xml:space="preserve">
-    <value>اطّلع على ما يقدمه لك</value>
-  </data>
-    <data name="AppHomeThenBuildYourProjectEasily" xml:space="preserve">
-    <value>ثم أنشئ مشروعك بسهولة</value>
-  </data>
-    <data name="AppHomeThisPageShowsWhyBitFabricCanBeUseful" xml:space="preserve">
-    <value>توضح هذه الصفحة سبب فائدة bit Fabric لك، وما يأتي به تطبيقك منذ اليوم الأول.</value>
-  </data>
     <data name="AppHome100Components" xml:space="preserve">
     <value>أكثر من 100 مكوّن</value>
   </data>

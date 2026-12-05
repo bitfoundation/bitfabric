@@ -83,8 +83,8 @@ public static class IWorkbenchServiceCollectionExtensions
             // still opens above the dimmed page.
             services.AddBitBonboardingServices(options => options.ZIndex = 1250);
             services.AddBitBonboardingLocalizer<WorkbenchTourLocalizer>();
-            // A view's tours keep their progress in memory, so each view is the visit its switches name, and the Workbench's own
-            // guides in the browser, as Bonboarding does by default (See WorkbenchOnboardingStore).
+            // A view's tours keep their progress in memory, per view, and the Workbench's own guides in the browser, as Bonboarding
+            // does by default (See WorkbenchOnboardingStore).
             services.AddScoped<BonboardingBrowserStore>();
             services.AddScoped<IBonboardingStore, WorkbenchOnboardingStore>();
 

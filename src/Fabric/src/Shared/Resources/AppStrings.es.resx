@@ -4390,30 +4390,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <data name="AppHomeYourAccountAndItsDataAreDeleted" xml:space="preserve">
     <value>✓ Tu cuenta y sus datos han sido eliminados</value>
   </data>
-    <data name="AppHomeAFewScenesOfYourAppDoingItPressOnAny" xml:space="preserve">
-    <value>Algunas escenas de tu aplicación haciéndolo. Pulsa ⓘ en cualquier elemento para ver su vídeo.</value>
-  </data>
-    <data name="AppHomeAnswerAFewQuestionsAndPasteOneLine" xml:space="preserve">
-    <value>Responde unas preguntas y pega una línea, y tu proyecto se abrirá en tu ordenador. ¡Ni siquiera necesitas iniciar sesión para empezar!</value>
-  </data>
-    <data name="AppHomeEveryItemHasAShortVideoLikeThisOne" xml:space="preserve">
-    <value>Cada elemento tiene un vídeo corto, como este</value>
-  </data>
-    <data name="AppHomeGetStartedIsAlwaysAtHandAllTheWay" xml:space="preserve">
-    <value>«Empezar» siempre está a mano, hasta el final de esta página.</value>
-  </data>
-    <data name="AppHomeReadyWhenYouAre" xml:space="preserve">
-    <value>Listo cuando tú lo estés</value>
-  </data>
-    <data name="AppHomeSeeWhatSInItForYou" xml:space="preserve">
-    <value>Descubre qué obtienes</value>
-  </data>
-    <data name="AppHomeThenBuildYourProjectEasily" xml:space="preserve">
-    <value>Después crea tu proyecto fácilmente</value>
-  </data>
-    <data name="AppHomeThisPageShowsWhyBitFabricCanBeUseful" xml:space="preserve">
-    <value>Esta página muestra por qué bit Fabric puede serte útil y lo que tu aplicación incluye desde el primer día.</value>
-  </data>
     <data name="AppHome100Components" xml:space="preserve">
     <value>Más de 100 componentes</value>
   </data>

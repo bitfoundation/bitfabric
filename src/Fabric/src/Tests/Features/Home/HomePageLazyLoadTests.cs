@@ -1,27 +1,25 @@
 using System.Reflection;
-using Bit.Fabric.Client.Core.Components.Layout;
 using Bit.Fabric.Client.Core.Components.Pages.Home;
-using Bit.Fabric.Client.Core.Infrastructure.Services;
 
 namespace Bit.Fabric.Tests.Features.Home;
 
 /// <summary>
-/// The home page loads the films' library and Bonboarding lazily, so in Blazor WebAssembly the code it runs
+/// The home page loads the films' library and its pictures' libraries lazily, so in Blazor WebAssembly the code it runs
 /// before they are loaded may not name their types where the runtime resolves them as it loads a type: a field, the cached
 /// delegate of a lambda, a captured variable, a method's signature. One did (2026-11-08): the films' captions were read
 /// with a lambda typed with a scene, which the compiler kept in a static field of <c>HomePage+&lt;&gt;c</c>, so the page's
-/// first lambda of any kind failed with "Could not load file or assembly 'Bit.Fabric.Client.Films'" and the onboarding never
-/// started. Blazor Server has every assembly loaded and the UI tests run on it, so only a check of the types finds it.
+/// first lambda of any kind failed with "Could not load file or assembly 'Bit.Fabric.Client.Films'". Blazor Server has every
+/// assembly loaded and the UI tests run on it, so only a check of the types finds it.
 /// </summary>
 [TestClass, TestCategory("UnitTest")]
 public class HomePageLazyLoadTests
 {
-    private static readonly string[] LazyAssemblies = ["Bit.Fabric.Client.Films", "Bit.Bonboarding", "Bit.Fabric.Client.Diagrams", "Bit.Blow", "Bit.Bmotion"];
+    private static readonly string[] LazyAssemblies = ["Bit.Fabric.Client.Films", "Bit.Fabric.Client.Diagrams", "Bit.Blow", "Bit.Bmotion"];
 
-    /// <summary>The three pages, what they share, and what hosts the onboarding (bitfabric-internal/specs/home-page.md, 2026-11-18).</summary>
+    /// <summary>The three pages and what they share (bitfabric-internal/specs/home-page.md, 2026-11-18).</summary>
     private static readonly Type[] RunBeforeTheyLoad =
     [
-        typeof(HomePage), typeof(FeaturesPage), typeof(ContentsPage), typeof(AppHomePageBase), typeof(AppHomeFilmDialog), typeof(HomeOnboardingService), typeof(AppOnboardingHost)
+        typeof(HomePage), typeof(FeaturesPage), typeof(ContentsPage), typeof(AppHomePageBase), typeof(AppHomeFilmDialog)
     ];
 
     private const BindingFlags Declared = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly;
