@@ -141,6 +141,7 @@ public partial class DocsMcpTests
         Assert.IsFalse(tool.Annotations.OpenWorldHint, "It answers from bit Fabric's own release notes, not from GitHub.");
 
         var newest = ReleaseNotesCatalog.Newest;
+        var newestName = newest.IsPrerelease ? $"{newest.Version} (a prerelease)" : newest.Version;
         var oldest = ReleaseNotesCatalog.All[^1];
 
         var behind = await Call(mcp, "GetBitFabricReleases", new() { ["version"] = "11.0.0-pre-22" });
@@ -158,13 +159,13 @@ public partial class DocsMcpTests
         var upToDate = await Call(mcp, "GetBitFabricReleases", new() { ["version"] = newest.Version });
         Assert.StartsWith($"{newest.Version} is up to date: the newest version is {newest.Version}", upToDate);
         Assert.Contains(newest.Highlights.First().Title.En, upToDate);
-        Assert.AreEqual($"12.0.0-pre-01 is up to date: the newest version is {newest.Version}, released {newest.ReleasedOn.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}.", await Call(mcp, "GetBitFabricReleases", new() { ["version"] = "12.0.0-pre-01" }));
+        Assert.AreEqual($"12.0.0-pre-01 is up to date: the newest version is {newestName}, released {newest.ReleasedOn.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}.", await Call(mcp, "GetBitFabricReleases", new() { ["version"] = "12.0.0-pre-01" }));
 
         // Without a version: the list, then the newest one's highlights
         var list = await Call(mcp, "GetBitFabricReleases");
-        Assert.StartsWith($"The versions with release notes, newest first:\n- {newest.Version}, released {newest.ReleasedOn.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}: https://bitfabric.co/en-US/releases/{newest.Version}\n", list);
+        Assert.StartsWith($"The versions with release notes, newest first:\n- {newestName}, released {newest.ReleasedOn.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}: https://bitfabric.co/en-US/releases/{newest.Version}\n", list);
         Assert.Contains("- 11.0.0-pre-26 (a prerelease), released 2026-11-30: https://bitfabric.co/en-US/releases/11.0.0-pre-26\n", list);
-        Assert.Contains($"# {newest.Version}, released", list);
+        Assert.Contains($"# {newestName}, released", list);
 
         // In Persian
         var persian = await Call(mcp, "GetBitFabricReleases", new() { ["version"] = "11.0.0-pre-26", ["language"] = "fa" });
