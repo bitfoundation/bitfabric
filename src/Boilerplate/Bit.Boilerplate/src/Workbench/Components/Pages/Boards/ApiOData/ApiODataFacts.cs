@@ -21,6 +21,7 @@ public static class ApiODataFacts
     public const string MiddlewaresFile = "src/Server/Boilerplate.Server.Api/Program.Middlewares.cs";
     public const string ODataQueryFile = "src/Client/Boilerplate.Client.Core/Infrastructure/Services/ODataQuery.cs";
     public const string PagedResponseFile = "src/Shared/Infrastructure/Dtos/PagedResponse.cs";
+    public const string QueryableExtensionsFile = "src/Server/Boilerplate.Server.Api/Infrastructure/Extensions/IQueryableExtensions.cs";
     public const string UserControllerFile = "src/Server/Boilerplate.Server.Api/Features/Identity/UserController.cs";
     public const string UserManagementControllerFile = "src/Server/Boilerplate.Server.Api/Features/Identity/UserManagementController.cs";
     public const string IUserManagementControllerFile = "src/Shared/Features/Identity/IUserManagementController.cs";
@@ -152,6 +153,31 @@ public static class ApiODataFacts
         }
         """, [3, 5]);
 
+    public static readonly GuideExcerpt ToPagedResponse = new(QueryableExtensionsFile, """
+        public async Task<PagedResponse<T>> ToPagedResponse(ODataQueryOptions<T> odataQuery,
+            CancellationToken cancellationToken,
+            AllowedQueryOptions ignoreQueryOptions = AllowedQueryOptions.None)
+        {
+            try
+            {
+                odataQuery.Validate(new ODataValidationSettings());
+            }
+            catch (ODataException exp)
+            {
+                throw new BadRequestException(exp.Message, exp);
+            }
+
+            var query = (IQueryable<T>)odataQuery.ApplyTo(source, ignoreQueryOptions | AllowedQueryOptions.Top | AllowedQueryOptions.Skip);
+
+            var totalCount = await query.LongCountAsync(cancellationToken);
+
+            query = query.SkipIf(odataQuery.Skip is not null, odataQuery.Skip?.Value)
+                         .TakeIf(odataQuery.Top is not null, odataQuery.Top?.Value);
+
+            return new PagedResponse<T>(await query.ToArrayAsync(cancellationToken), totalCount);
+        }
+        """, [7, 14, 16, 18, 19, 21]);
+
     public static readonly GuideExcerpt ExternalApi = new(IStatisticsControllerFile, """
         [Route("api/v1/[controller]/[action]/")]
         public interface IStatisticsController : IAppController
@@ -250,16 +276,9 @@ public static class ApiODataFacts
         [HttpGet]
         public async Task<PagedResponse<CategoryDto>> GetCategories(ODataQueryOptions<CategoryDto> odataQuery, CancellationToken cancellationToken)
         {
-            var query = (IQueryable<CategoryDto>)odataQuery.ApplyTo(Get(), ignoreQueryOptions: AllowedQueryOptions.Top | AllowedQueryOptions.Skip);
-
-            var totalCount = await query.LongCountAsync(cancellationToken);
-
-            query = query.SkipIf(odataQuery.Skip is not null, odataQuery.Skip?.Value)
-                         .TakeIf(odataQuery.Top is not null, odataQuery.Top?.Value);
-
-            return new PagedResponse<CategoryDto>(await query.ToArrayAsync(cancellationToken), totalCount);
+            return await Get().ToPagedResponse(odataQuery, cancellationToken);
         }
-        """, [2, 4, 6, 8, 9, 11]);
+        """, [2, 4]);
 
     //#if (database == "PostgreSQL" || database == "SqlServer")
     public const string PagedNote = "`ProductController.SearchProducts` pages the same way over the products closest in meaning to the search, and also ignores `$orderby`, which would undo the embedding search's relevance order. The semantic search board (`/boards/semantic-search`) has the search itself.";
@@ -560,16 +579,9 @@ public static class ApiODataFacts
         [HttpGet]
         public async Task<PagedResponse<TenantDto>> GetTenants(ODataQueryOptions<TenantDto> odataQuery, CancellationToken cancellationToken)
         {
-            var query = (IQueryable<TenantDto>)odataQuery.ApplyTo(Get(), ignoreQueryOptions: AllowedQueryOptions.Top | AllowedQueryOptions.Skip);
-
-            var totalCount = await query.LongCountAsync(cancellationToken);
-
-            query = query.SkipIf(odataQuery.Skip is not null, odataQuery.Skip?.Value)
-                         .TakeIf(odataQuery.Top is not null, odataQuery.Top?.Value);
-
-            return new PagedResponse<TenantDto>(await query.ToArrayAsync(cancellationToken), totalCount);
+            return await Get().ToPagedResponse(odataQuery, cancellationToken);
         }
-        """, [9, 11, 13, 15, 16, 18]);
+        """, [9, 11]);
 
     public const string PagedNote = "The all-tenants page of a global admin reads tenants this way; it is the project's paged list.";
 
@@ -601,16 +613,9 @@ public static class ApiODataFacts
         [HttpGet]
         public async Task<PagedResponse<UserDto>> GetUsers(ODataQueryOptions<UserDto> odataQuery, CancellationToken cancellationToken)
         {
-            var query = (IQueryable<UserDto>)odataQuery.ApplyTo(GetAllUsers(), ignoreQueryOptions: AllowedQueryOptions.Top | AllowedQueryOptions.Skip);
-
-            var totalCount = await query.LongCountAsync(cancellationToken);
-
-            query = query.SkipIf(odataQuery.Skip is not null, odataQuery.Skip?.Value)
-                         .TakeIf(odataQuery.Top is not null, odataQuery.Top?.Value);
-
-            return new PagedResponse<UserDto>(await query.ToArrayAsync(cancellationToken), totalCount);
+            return await GetAllUsers().ToPagedResponse(odataQuery, cancellationToken);
         }
-        """, [2, 4, 6, 8, 9, 11]);
+        """, [2, 4]);
 
     public const string PagedNote = "This project has neither the Admin module's categories and products nor a multi-tenant project's tenants, whose lists page this way, so this is the shape your first paged list takes. The Todo sample's `GetTodoItems`, in a project created with it, is written the same way.";
 
@@ -755,6 +760,7 @@ public static class ApiODataFacts
         new(FeaturesReadmeFile),
         new(ProxyAttributesFile),
         new(PagedResponseFile),
+        new(QueryableExtensionsFile),
         new(ODataQueryFile),
         //#if (module == "Admin")
         new(ClientPageFile),

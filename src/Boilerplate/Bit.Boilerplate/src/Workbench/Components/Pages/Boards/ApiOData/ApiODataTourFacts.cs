@@ -94,14 +94,15 @@ public static class ApiODataTourFacts
             new GuideText("Without the total, the client can't show how many pages there are, whether there is a next one, or \"10 of 250\". `$count` doesn't give it here (stop 2), so a list a grid pages gets a second action:"),
             new GuideCode(ApiODataFacts.PagedResponse),
             new GuideCode(ApiODataFacts.Paged),
+            new GuideText("It takes `ODataQueryOptions<DTO>` rather than `[EnableQuery]`, and hands them to `ToPagedResponse`, which every paged list shares:"),
+            new GuideCode(ApiODataFacts.ToPagedResponse),
             new GuideVisual(ApiODataVisuals.Paged),
             new GuideText(ApiODataFacts.PagedNote),
             new GuideList(
-                "It takes `ODataQueryOptions<DTO>` and applies the options itself, rather than `[EnableQuery]`.",
+                "It checks the options the way `[EnableQuery]` does, so a `$top` over 100 gets 400 Bad Request here too.",
                 "It applies `$filter` and `$orderby` and holds `$top` and `$skip` back, counts, then pages: count after paging and the total is the page's size.",
-                "These actions take `$filter`, `$orderby`, `$top` and `$skip` only: `$select` and `$expand` turn the rows into wrappers the cast to `IQueryable<DTO>` fails on, and nothing applies `$search`. The OpenAPI document lists just those four for them.",
-                "`SkipIf` and `TakeIf`, the project's LINQ extensions in `src/Shared/Infrastructure/Extensions/LinqExtensions.cs`, apply `Skip` and `Take` only when the client sent them, so a request with no `$top`, like an export, gets every row."),
-            new GuideCallout(true, "The 100-row cap doesn't apply here", "Only `[EnableQuery]` checks `maxTopValue`. These actions take any `$top`, or none, which is what lets an export read every row. Where a list must stay bounded, check `odataQuery.Top` yourself, or call `odataQuery.Validate(...)` with a `MaxTop`.")
+                "These actions take `$filter`, `$orderby`, `$top` and `$skip` only: `$select` and `$expand` turn the rows into wrappers the cast to `IQueryable<T>` fails on, and nothing applies `$search`. The OpenAPI document lists just those four for them.",
+                "`SkipIf` and `TakeIf`, the project's LINQ extensions in `src/Shared/Infrastructure/Extensions/LinqExtensions.cs`, apply `Skip` and `Take` only when the client sent them, so a request with no `$top` gets every row: the grid's CSV and Excel export reads them that way.")
         ],
         new("order", "A paged action counts after it applies $skip and $top. What does the grid show?",
         [
@@ -186,7 +187,7 @@ public static class ApiODataTourFacts
             new GuideCode(ApiODataFacts.TenantQueryFilter),
             //#endif
             new GuideList(
-                "A client can't get rows the action leaves out, call an action its policies refuse, or ask an `[EnableQuery]` action for more than 100 rows.",
+                "A client can't get rows the action leaves out, call an action its policies refuse, or send a list a `$top` over 100.",
                 "The options are translated to parameterized SQL by EF Core, so a `$filter` can't inject SQL.",
                 "An option on a member the DTO doesn't have is refused with 400, so a client only reaches what the DTO already shows.")
         ],

@@ -499,20 +499,13 @@ public static class SemanticSearchFacts
     public static readonly GuidePart[] SearchCallers =
     [
         //#if (module == "Admin")
-        new GuideText("The Products page's search box calls `ProductController.SearchProducts`. It applies the client's OData query but ignores `$orderby`, which would undo the relevance order, and `$top` and `$skip`, which it applies itself after counting. The API controllers and OData board (`/boards/api-odata`) has the paging."),
+        new GuideText("The Products page's search box calls `ProductController.SearchProducts`. It pages the client's OData query like every paged list, with `ToPagedResponse`, but ignores `$orderby`, which would undo the relevance order. The API controllers and OData board (`/boards/api-odata`) has the paging."),
         new GuideCode(new(ControllerFile, """
             [HttpGet("{searchQuery}")]
             public async Task<PagedResponse<ProductDto>> SearchProducts(string searchQuery, ODataQueryOptions<ProductDto> odataQuery, CancellationToken cancellationToken)
             {
-                var query = (IQueryable<ProductDto>)odataQuery.ApplyTo((await (productEmbeddingService.SearchProducts(searchQuery, cancellationToken))).Project(),
-                    ignoreQueryOptions: AllowedQueryOptions.Top | AllowedQueryOptions.Skip | AllowedQueryOptions.OrderBy);
-
-                var totalCount = await query.LongCountAsync(cancellationToken);
-
-                query = query.SkipIf(odataQuery.Skip is not null, odataQuery.Skip?.Value)
-                             .TakeIf(odataQuery.Top is not null, odataQuery.Top?.Value);
-
-                return new PagedResponse<ProductDto>(await query.ToArrayAsync(cancellationToken), totalCount);
+                return await (await productEmbeddingService.SearchProducts(searchQuery, cancellationToken)).Project()
+                    .ToPagedResponse(odataQuery, cancellationToken, ignoreQueryOptions: AllowedQueryOptions.OrderBy);
             }
             """, [4, 5])),
         //#endif

@@ -28,14 +28,7 @@ public partial class TenantManagementController : AppControllerBase, ITenantMana
     [HttpGet]
     public async Task<PagedResponse<TenantDto>> GetTenants(ODataQueryOptions<TenantDto> odataQuery, CancellationToken cancellationToken)
     {
-        var query = (IQueryable<TenantDto>)odataQuery.ApplyTo(Get(), ignoreQueryOptions: AllowedQueryOptions.Top | AllowedQueryOptions.Skip);
-
-        var totalCount = await query.LongCountAsync(cancellationToken);
-
-        query = query.SkipIf(odataQuery.Skip is not null, odataQuery.Skip?.Value)
-                     .TakeIf(odataQuery.Top is not null, odataQuery.Top?.Value);
-
-        return new PagedResponse<TenantDto>(await query.ToArrayAsync(cancellationToken), totalCount);
+        return await Get().ToPagedResponse(odataQuery, cancellationToken);
     }
 
     [HttpPut]
