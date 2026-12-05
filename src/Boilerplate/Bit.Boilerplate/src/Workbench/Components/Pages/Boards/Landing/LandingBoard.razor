@@ -1,0 +1,8 @@
+@inherits WorkbenchComponentBase
+
+@* The landing page, as a guided tour (GuideTour, the doc-boards skill). *@
+<GuideTour Title="Landing page" IconName="@BitIconName.Globe"
+           Lead="Run the landing page, pick and launch a sample as your product's home page, and change it without breaking what makes it fast and found."
+           Stops="LandingTourFacts.Stops" Recap="LandingTourFacts.Recap" Sources="LandingFacts.Sources">
+    <Visual Context="kind"><LandingVisualView Kind="@kind" /></Visual>
+</GuideTour>

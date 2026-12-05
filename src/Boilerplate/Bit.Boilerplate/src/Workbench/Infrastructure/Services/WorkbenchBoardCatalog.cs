@@ -207,6 +207,10 @@ public static class WorkbenchBoardCatalog
         {
             Versions = [new(1, "2026-12-05T23:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
         },
+        new("landing-page", "Landing page", "The public site beside the app: its two projects, the nine samples, the waitlist and store links, the chat, search engines, caching and making a sample your home page, stop by stop.", BitIconName.Globe, typeof(LandingBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T23:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
         new("webauthn", "WebAuthn and passwordless sign-in", "How users sign in with a passkey on the web and in the apps: the credential table, IWebAuthnService, Blazor Hybrid's local server, enrolling, signing in, elevated access, Fido2NetLib and the relying party, stop by stop.", BitIconName.Fingerprint, typeof(WebAuthnBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
             Versions = [new(1, "2026-12-05T23:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]

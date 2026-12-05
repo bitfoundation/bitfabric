@@ -1,0 +1,82 @@
+@inherits WorkbenchComponentBase
+
+<div class="visual">
+    @switch (Kind)
+    {
+        case LandingVisuals.Map:
+            <div class="map">
+                <div class="map-folder"><BitIcon IconName="@BitIconName.FabricFolder" Color="BitColor.Tertiary" /><code>src/LandingPage</code></div>
+                <div class="map-projects">
+                    @foreach (var part in LandingFacts.Map)
+                    {
+                        <div class="map-part card">
+                            <div class="map-head">
+                                <span class="icon"><BitIcon IconName="@part.IconName" /></span>
+                                <span class="map-title">
+                                    <code>@((MarkupString)part.Name.Replace(".", ".<wbr>"))</code>
+                                    <span class="label">@part.Role</span>
+                                </span>
+                            </div>
+                            <ul class="map-holds">
+                                @foreach (var item in part.Holds)
+                                {
+                                    <li>@item</li>
+                                }
+                            </ul>
+                        </div>
+                    }
+                </div>
+                <div class="map-app">
+                    <span class="map-cut"><BitIcon IconName="@BitIconName.Blocked" Color="BitColor.Warning" /></span>
+                    <span><strong>The app's projects</strong>: Client, Server, Shared. Not referenced.</span>
+                </div>
+            </div>
+            break;
+
+        case LandingVisuals.Samples:
+            <ul class="samples">
+                @foreach (var sample in LandingFacts.Samples)
+                {
+                    <li class="sample card">
+                        <div class="sample-head">
+                            <strong>@sample.Name</strong>
+                            <code>@sample.Path</code>
+                        </div>
+                        <span class="sample-for">@sample.For</span>
+                        <span class="chip @sample.Mode">@sample.Launch</span>
+                        <ul class="sample-pages" aria-label="Pages">
+                            @foreach (var pageName in sample.Pages)
+                            {
+                                <li>@pageName</li>
+                            }
+                        </ul>
+                        <span class="sample-chat"><BitIcon IconName="@BitIconName.Chat" Color="BitColor.Tertiary" Size="BitSize.Small" />Chat: @sample.Chat</span>
+                    </li>
+                }
+            </ul>
+            break;
+
+        case LandingVisuals.Launch:
+            <ol class="states">
+                @foreach (var state in LandingFacts.LaunchStates)
+                {
+                    <li class="state card">
+                        <div class="state-head">
+                            <span class="icon"><BitIcon IconName="@state.IconName" /></span>
+                            <code class="state-mode">@state.Mode</code>
+                        </div>
+                        <span class="state-when">When @state.When</span>
+                        <span class="label">The page shows</span>
+                        <ul class="state-shows">
+                            @foreach (var item in state.Shows)
+                            {
+                                <li>@item</li>
+                            }
+                        </ul>
+                        <span class="state-example">@state.Example</span>
+                    </li>
+                }
+            </ol>
+            break;
+    }
+</div>
