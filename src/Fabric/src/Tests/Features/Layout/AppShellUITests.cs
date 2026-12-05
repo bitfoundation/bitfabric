@@ -61,6 +61,13 @@ public partial class AppShellUITests : AppPageTest
         await Expect(AppShellPage.Section(Page, AppStrings.AppMenuCompany)).Not.ToHaveClassAsync(new Regex(@"\bcurrent\b"));
 
         await Page.GoBackAsync();
+
+        // Back again once the terms are on screen, as a user would. Until then Blazor is still asking the router
+        // (Brouter's location changing handler) about the first Back, with the browser stepped forward to Pricing, and a
+        // Back pressed meanwhile takes that same step again.
+        await Expect(AppShellPage.PageHeading(Page)).ToHaveTextAsync(AppStrings.Terms);
+        await Expect(AppShellPage.SectionLink(Page, AppStrings.Pricing)).Not.ToHaveAttributeAsync("aria-current", "page");
+
         await Page.GoBackAsync();
 
         await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.About}$"));
