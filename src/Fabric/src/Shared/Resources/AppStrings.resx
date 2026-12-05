@@ -10870,7 +10870,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Everything in Pro</value>
   </data>
   <data name="PricingPlansMore" xml:space="preserve">
-    <value>Need more? Telemetry beyond your plan is {0} per GB a month, and {2} more SMS alerts are {1}. Or keep telemetry on the server your app runs on, at no extra cost. A GB's price isn't the whole story: telemetry here is smart, keeping only what matters for as long as you choose, while many tools keep everything, junk included, or a random share of it.</value>
+    <value>Need more? Telemetry beyond your plan is {0} per GB a month, and {2} more SMS alerts are {1}. A GB's price isn't the whole story: telemetry here is smart, keeping only what matters for as long as you choose, while many tools keep everything, junk included, or a random share of it. You can also keep telemetry on the server your app runs on, at no extra cost, where only the latest entries are kept.</value>
   </data>
   <data name="PricingTelemetrySmartQuestion" xml:space="preserve">
     <value>Why is our telemetry smart?</value>
