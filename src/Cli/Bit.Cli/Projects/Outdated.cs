@@ -282,6 +282,12 @@ public sealed partial class Outdated(CliServices cli, string folder)
                     advisory = null;
                 }
 
+                // Moving off a pin on a vulnerable version is a security fix too, whatever version it moves to.
+                if (advisory is null && kind is PinKind.NuGet && VersionOrder.Compare(target, current) > 0)
+                {
+                    advisory = audit?.AdvisoryFor(name, current);
+                }
+
                 var held = advisory is null && newestOfAll is not null && VersionOrder.Compare(newestOfAll, target) > 0 ? skips.FirstOrDefault(h => VersionOrder.Compare(h.Skip, newestOfAll) == 0) : null;
 
                 if ((VersionOrder.Compare(target, current) <= 0 || VersionOrder.Covers(current, target)) && held is null)
