@@ -63,7 +63,7 @@ public class DeploymentConfigurationDto
 
     public TimeSpan RefreshTokenLifetime { get; set; }
 
-    /// <summary>In-memory Hangfire storage: jobs do not survive a restart, and no other instance sees them.</summary>
+    /// <summary>Hangfire keeps its jobs in a SQLite file in App_Data instead of the shared storage: they survive a restart, and only an instance that shares that folder sees them.</summary>
     public bool BackgroundJobsUseIsolatedStorage { get; set; }
 
     public TimeSpan BackgroundJobExpiration { get; set; }
