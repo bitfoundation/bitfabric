@@ -80,6 +80,7 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddBitBlexStore<ForceUpdateBoardStore>();
             services.AddBitBlexStore<ResponseCachingBoardStore>();
             services.AddBitBlexStore<CiCdBoardStore>();
+            services.AddBitBlexStore<BlazorHybridBoardStore>();
             services.AddBitBlexStore<WorkbenchDeviceStore>();
             services.AddScoped<IBlexStorage, WorkbenchStateStorage>();
             services.AddBitBlexPersistence();

@@ -189,6 +189,10 @@ public static class WorkbenchBoardCatalog
         new("project-files", "The project's root files", "What each file at the root does: .editorconfig, global.json, the solutions, Directory.Build.props and Directory.Packages.props, bit clean, git, the IDEs, the AI tools, bit.json, the workflows and the dev container, stop by stop.", BitIconName.FabricFolder, typeof(ProjectFilesBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
             Versions = [new(1, "2026-12-05T22:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("maui-blazor-hybrid", ".NET MAUI and Blazor Hybrid", "How the project's pages become Android, iOS, macOS and Windows apps: running them, MauiProgram, BlazorWebView and its version, each app's services, app links, the store version and Client.Windows, stop by stop.", BitIconName.Devices3, typeof(BlazorHybridBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T22:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
         }
     ];
 }
