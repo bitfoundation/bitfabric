@@ -134,6 +134,8 @@ The project supports multiple Blazor hosting models, all configured in a single 
 
 Blazor Server, Auto, WebAssembly, Blazor WebAssembly Standalone and Blazor Hybrid.
 
+The demos run two of them: Blazor Server at https://todo.bitfabric.co/, and Blazor WebAssembly at https://adminpanel.bitfabric.co/ and https://sales.bitfabric.co/.
+
 This [article](https://www.reddit.com/r/Blazor/comments/1kq5eyu/this_is_not_yet_just_another_incorrect_comparison/) is a good resource to compare Blazor modes.
 In a nutshell:
  - We don't recommend Blazor Server for production
@@ -274,7 +276,7 @@ self.mode = 'NoPrerender';
 - Public-facing apps where first impression matters
 - Apps balancing SEO benefits and server resources
 
-**Demo:** https://todo.bitfabric.co/
+**Demo:** https://bitfabric.co/
 
 **Pros:**
 - ✅ Fast perceived load on first visit

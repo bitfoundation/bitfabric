@@ -9,6 +9,10 @@ namespace Boilerplate.Tests.E2E.Features.ForceUpdate;
 /// rewriting the X-App-Version of the browser's own API calls, as a PWA still running an old cached build would send.
 /// The refusal becomes a persistent FORCE_UPDATE message (See ExceptionDelegatingHandler), which ForceUpdateSnackBar shows.
 /// <para>
+/// Not Todo: it runs Blazor Server, whose api calls leave Server.Web - always the deployed build - so there is no stale
+/// web client to be, and no browser request to rewrite.
+/// </para>
+/// <para>
 /// Inconclusive on webkit: the rewrite never reaches the API there - the magic link goes through as if the header were
 /// untouched.
 /// </para>
@@ -22,7 +26,6 @@ public partial class WebForceUpdateTests : AppTestBase
 
     [TestMethod]
     [DataRow(App.Sales, DisplayName = "Sales (prerendered, integrated API)")]
-    [DataRow(App.Todo, DisplayName = "Todo (prerendered, standalone API)")]
     [DataRow(App.AdminPanel, DisplayName = "AdminPanel (prerendered)")]
     [DataRow(App.AdminPanelWasmStandalone, DisplayName = "AdminPanelWasmStandalone (not prerendered)")]
     public async Task AnOutdatedClient_Should_BeShownTheForceUpdatePanel(App app)

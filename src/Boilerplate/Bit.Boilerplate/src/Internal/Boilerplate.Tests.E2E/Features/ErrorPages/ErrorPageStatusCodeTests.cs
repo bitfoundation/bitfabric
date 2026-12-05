@@ -1,7 +1,7 @@
 namespace Boilerplate.Tests.E2E.Features.ErrorPages;
 
 /// <summary>
-/// What a prerendering deployment answers before any WebAssembly runs - a crawler, a link preview, a browser with
+/// What a prerendering deployment answers before the app turns interactive - a crawler, a link preview, a browser with
 /// scripts off. Server.Web's Handle40XStatusCodes redirects Blazor's bodiless 401/404 to NotAuthorizedPage /
 /// NotFoundPage and keeps the status code on them.
 /// <para>

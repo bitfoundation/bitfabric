@@ -130,7 +130,7 @@ self.serverRenderedUrls = [
 // same settings as NoPrerender, so a host that doesn't runs as it did: the first visit gets the server's page, later ones the cached app.
 self.mode = 'InitialPrerender'; // If pre-rendering is enabled in the `Server.Web` configuration, this mode fetches the site's document only on the first load of the app.
 // Useful for SEO-friendly apps, and to display content on the initial visit while files download. Subsequent visits avoid server pressure from pre-rendering.
-// Demo: https://todo.bitfabric.co/
+// Demo: https://bitfabric.co/
 
 // self.mode = 'AlwaysPrerender'; // If pre-rendering is enabled in the Server.Web configuration, this mode fetches the site's document on every load of the app.
 // The reason behind fetching the document on every app load is that Blazor WebAssembly's runtime might takes some time to kick in on low-end mobile devices,

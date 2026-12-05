@@ -30,7 +30,10 @@ public static class DeployedApps
     /// <summary>Admin module, AOT compiled Blazor WebAssembly Standalone (Azure Static Web App).</summary>
     public const string AdminPanelWasmStandalone = "https://adminpanel-standalone.bitfabric.co/";
 
-    /// <summary>Todo sample, prerendered PWA served by Server.Web with a standalone API (Azure Web App + Cloudflare CDN).</summary>
+    /// <summary>
+    /// Todo sample, prerendered Blazor Server PWA served by Server.Web with a standalone API (Azure Web App + Cloudflare
+    /// CDN): the browser runs no .NET, and the api calls and the AppHub connection leave Server.Web, not the browser.
+    /// </summary>
     public const string Todo = "https://todo.bitfabric.co/";
 
     /// <summary>Todo sample, AOT compiled Blazor WebAssembly Standalone (Azure Static Web App).</summary>
