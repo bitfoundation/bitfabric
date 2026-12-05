@@ -149,10 +149,17 @@ await appHubContext.Clients.Group("AuthenticatedClients")
 **Publishing from server to specific user's all devices**:
 
 ```csharp
-// When user updates profile on one device, notify all their other devices
-await appHubContext.Clients.User(userId.ToString())
-    .Publish(SharedAppMessages.PROFILE_UPDATED, userDto, cancellationToken);
+// When user updates profile on one device, notify all their other devices: the connection of each of their sessions (See UserController.Update)
+var otherConnectionIds = await DbContext.UserSessions
+    .Where(us => us.UserId == user.Id && us.Id != currentUserSessionId && us.SignalRConnectionId != null)
+    .Select(us => us.SignalRConnectionId!)
+    .ToArrayAsync(cancellationToken);
+await appHubContext.Clients.Clients(otherConnectionIds)
+    .Publish(SharedAppMessages.PROFILE_UPDATED, updatedUser, cancellationToken);
 ```
+
+`Clients.User(userId)` doesn't do this: SignalR fixes a connection's user when it connects, so a tab that signs in later
+is missed and one that signed out still gets the message.
 
 **Client-Side Reception**:
 
@@ -328,7 +335,7 @@ hubConnection.On<string, Dictionary<string, string?>?, bool>(SharedAppMessages.S
 ### When to Use SendAsync (or Publish)
 
 Use `SendAsync` or the `Publish` extension method when:
-- Broadcasting to multiple clients (e.g., `Clients.All()`, `Clients.Group()`, `Clients.User()`)
+- Broadcasting to multiple clients (e.g., `Clients.All()`, `Clients.Group()`, `Clients.Clients()`)
 - Fire-and-forget messaging is acceptable
 - You don't need confirmation of delivery
 
@@ -350,7 +357,8 @@ The server can send messages to different targets:
 
 1. **`Clients.All()`**: All SignalR connections (authenticated or not)
 2. **`Clients.Group("AuthenticatedClients")`**: All authenticated users (all their devices)
-3. **`Clients.User(userId)`**: All devices of a specific user (web, mobile, desktop)
+3. **`Clients.User(userId)`**: The connections that were signed in as that user when they connected - a tab that
+   signs in later is missed, and one that signed out still gets it, so the app uses `Clients.Clients` instead
 4. **`Clients.Client(connectionId)`**: A specific connection (one browser tab or app)
 5. **`Clients.Clients(connectionIds)`**: Several specific connections - for example every
    `UserSession.SignalRConnectionId` of one user
