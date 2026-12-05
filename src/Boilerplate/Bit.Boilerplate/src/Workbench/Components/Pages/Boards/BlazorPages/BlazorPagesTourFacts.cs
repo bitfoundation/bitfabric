@@ -39,7 +39,7 @@ public static class BlazorPagesTourFacts
             new GuideText("An override calls `await base.OnInitAsync()` too, which costs nothing: the base classes' own are empty. `OnAfterRenderAsync` itself isn't sealed, but an exception in an override of it isn't caught."),
             new GuideText("It also brings the services almost every component needs, so you don't inject them yourself:"),
             new GuideTable(["Member", "For"], BlazorPagesFacts.Inherited),
-            new GuideText("Anything else comes in through a field marked `[AutoInject]`, as the page's api client does in stop 1; a source generator writes the injection, for components and for every other class (the Dependency Injection guide, `.docs/09- Dependency Injection & Service Registration.md`)."),
+            new GuideText("Anything else comes in through a field marked `[AutoInject]`, as the page's api client does in stop 1; a source generator writes the injection, for components and for every other class (the Dependency injection board, `/boards/dependency-injection`)."),
             new GuideCode(BlazorPagesFacts.CancellationToken),
             new GuideList(
             [

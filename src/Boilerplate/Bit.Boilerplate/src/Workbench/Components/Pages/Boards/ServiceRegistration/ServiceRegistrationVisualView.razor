@@ -1,0 +1,68 @@
+@inherits WorkbenchComponentBase
+
+<div class="visual">
+    @switch (Kind)
+    {
+        case ServiceRegistrationVisuals.Chain:
+            <div class="chain">
+                <div class="picker" role="group" aria-label="App">
+                    @foreach (var host in ServiceRegistrationFacts.Hosts)
+                    {
+                        var key = host.Key;
+                        <BitButton Size="BitSize.Small" Variant="@(hostKey == key ? BitVariant.Fill : BitVariant.Outline)"
+                                   OnClick="() => hostKey = key">@host.Name</BitButton>
+                    }
+                </div>
+                <p class="chain-where">@Host.Name: <span>@Host.Where</span></p>
+                <ol class="steps">
+                    @foreach (var step in Host.Steps)
+                    {
+                        <li class="step @step.Layer" style="--depth:@step.Depth">
+                            <span class="step-head">
+                                <code class="step-method">@step.Method</code>
+                                <span class="step-layer">@LayerName(step.Layer)</span>
+                            </span>
+                            <span class="step-adds">@step.Adds</span>
+                            <code class="step-file">@step.File</code>
+                        </li>
+                    }
+                </ol>
+            </div>
+            break;
+
+        case ServiceRegistrationVisuals.Scopes:
+            <div class="scopes">
+                <div class="picker" role="group" aria-label="Lifetime">
+                    <span class="picker-label">PubSubService, registered with</span>
+                    @foreach (var name in ServiceRegistrationScopes.Lifetimes)
+                    {
+                        var choice = name;
+                        <BitButton Size="BitSize.Small" Variant="@(lifetime == choice ? BitVariant.Fill : BitVariant.Outline)"
+                                   OnClick="() => lifetime = choice">@choice</BitButton>
+                    }
+                </div>
+                <div class="hosts">
+                    @foreach (var host in ServiceRegistrationScopes.For(lifetime))
+                    {
+                        <div class="host @(host.IsRight ? "right" : "wrong")">
+                            <span class="host-name">@host.Name</span>
+                            <div class="host-scopes">
+                                @foreach (var copy in host.Copies)
+                                {
+                                    <div class="scope">
+                                        <span class="scope-name">@copy.Scope</span>
+                                        <code class="copy copy-@copy.Copy">PubSubService #@copy.Copy</code>
+                                    </div>
+                                }
+                            </div>
+                            <span class="host-why">
+                                <BitIcon IconName="@(host.IsRight ? BitIconName.CheckMark : BitIconName.Warning)" />
+                                <span>@host.Why</span>
+                            </span>
+                        </div>
+                    }
+                </div>
+            </div>
+            break;
+    }
+</div>

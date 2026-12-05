@@ -141,6 +141,10 @@ public static class WorkbenchBoardCatalog
         new("blazor-pages", "Blazor pages, components, styling and navigation", "How a page is built, routed, titled, put in the menus and styled to the theme: the three files, the base classes, PageUrls, AppPageData, scoped SCSS and bit BlazorUI, stop by stop.", BitIconName.Page, typeof(BlazorPagesBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
             Versions = [new(1, "2026-12-05T19:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("dependency-injection", "Dependency injection", "Where each app registers its services: the layers, each app's chain, an implementation per app, AddSessioned and owned services, stop by stop.", BitIconName.Stack, typeof(ServiceRegistrationBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T20:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
         }
     ];
 }
