@@ -48,10 +48,7 @@ public partial class LandingChatSurface : IAsyncDisposable
         [
             new BitAiPromptInputParams
             {
-                DictationLanguage = CultureInfo.CurrentUICulture.Name,
-                // The microphone says that it listens in the page's own way: the browser's speech recognition, which this chat
-                // dictates with, shows nothing else for it (See specs/workarounds.md)
-                Classes = new() { VoiceInput = new() { Button = new() { Checked = "lp-chat-dictating" } } }
+                DictationLanguage = CultureInfo.CurrentUICulture.Name
             },
             new BitAiMessageActionsParams { ShowFeedback = false },
             // What the model reasoned, as a line rather than a box: an answer that reasons between its calls shows several
