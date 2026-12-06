@@ -6,6 +6,9 @@
         <Features Condition=" '$(framework)' != 'net10.0' ">$(Features);runtime-async=on</Features>
         <IsAspireHost>true</IsAspireHost>
         <EntryPointAccessibility>public</EntryPointAccessibility>
+        <!-- dotnet run starts the app host itself instead of through `aspire run` without a build, which the watch mode aspire.config.json
+             turns on refuses (See specs/workarounds.md). -->
+        <_AspireSuppressCliRunHook>true</_AspireSuppressCliRunHook>
         <UserSecretsId>AC87AA5B-4B37-4E52-8468-2D5DF24AF256</UserSecretsId>
     </PropertyGroup>
 

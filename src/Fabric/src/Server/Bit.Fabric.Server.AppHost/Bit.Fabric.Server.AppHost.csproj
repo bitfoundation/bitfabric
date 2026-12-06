@@ -6,6 +6,9 @@
         <Features>$(Features);runtime-async=on</Features>
         <IsAspireHost>true</IsAspireHost>
         <EntryPointAccessibility>public</EntryPointAccessibility>
+        <!-- dotnet run starts the app host itself instead of through `aspire run` without a build, which the watch mode aspire.config.json
+             turns on refuses (See bitfabric-internal/specs/workarounds.md). -->
+        <_AspireSuppressCliRunHook>true</_AspireSuppressCliRunHook>
         <UserSecretsId>BF12BB12-683A-4D41-8F17-82E0B7A256D0</UserSecretsId>
     </PropertyGroup>
 

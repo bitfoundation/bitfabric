@@ -48,6 +48,14 @@ Code that works around a defect in a library, a tool or the platform this app bu
 - **Workaround:** `src/Server/Boilerplate.Server.AppHost/Program.cs` keeps `AddProject`, and its build shows the CS0618 warnings until then.
 - **Upstream:** not reported, since Aspire's migration guide says so itself, in its "Check workflows before migrating" note (https://aspire.dev/integrations/dotnet/migrate-dotnet-project-resource/#why-migrate).
 - **Remove when:** Aspire's watch supports `AddDotnetProject`, and the guide drops that warning. To check, add `Aspire.Hosting.Dotnet`, move `serverweb` to `AddDotnetProject`, run `aspire start` and change a text in a `.razor` page: the page must update without a restart.
+
+## `dotnet run` of the app host goes through `aspire run`, which refuses it
+
+- **Symptom:** on Aspire 17, `dotnet run` in `src/Server/Boilerplate.Server.AppHost` stops at once with "The --no-build option cannot be used when watch mode is enabled."
+- **Cause:** a C# app host on the `Aspire.Hosting.AppHost` package hands `dotnet run` to `aspire run --project <app host> --no-build`, and the Aspire CLI refuses `--no-build` while `aspire.config.json` turns watch on (`defaultWatchEnabled`).
+- **Workaround:** the app host's project file sets `_AspireSuppressCliRunHook`, so `dotnet run` starts the app host itself, as it did on `Aspire.AppHost.Sdk`; its build still takes DCP and the dashboard from the installed Aspire CLI.
+- **Upstream:** not reported yet.
+- **Remove when:** the Aspire CLI runs its own `dotnet run` hand-off with watch on. To check, remove the property and run `dotnet run` in the app host's folder: the dashboard must start.
 <!--#endif-->
 
 ## A board flow's arrow label reads as struck through
