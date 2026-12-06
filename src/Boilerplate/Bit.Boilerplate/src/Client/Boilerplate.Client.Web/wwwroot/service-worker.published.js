@@ -138,8 +138,7 @@ self.mode = 'NoPrerender'; // Modern PWA app that **starts immediately** and laz
 // carry the ticket a circuit starts with, and ASP.NET Core lets it live 5 minutes after the page is rendered, with no
 // setting to change it. A page this worker kept any longer could no longer start the app, so forcePrerender takes
 // every page from the server: pre-rendered with its data when Server.Web's WebAppRender.PrerenderEnabled is true, the
-// bare app shell when it's false. The kept copy is served only when the server can't answer. Bswup can't yet take
-// the bare app shell from the server on later visits instead (bitfoundation/bitplatform#15656).
+// bare app shell when it's false. The kept copy is served only when the server can't answer.
 if (isServerHosted && new URL(self.location.href).searchParams.get('circuit') === 'true') {
     self.forcePrerender = true;
 }
