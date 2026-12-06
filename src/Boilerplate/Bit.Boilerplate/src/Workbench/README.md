@@ -148,10 +148,3 @@ folder, run it from there and ask your agent for a link to that copy, or run `bi
 yourself. To keep it online, publish it like any ASP.NET Core app to a server that has a Chromium-based browser for the screenshots. The
 `Screenshots` section of
 `appsettings.json` caps how many captures run at once and how many each client may ask for per minute.
-<!--#if (advancedTests == true)-->
-
-## Tests
-
-`src/WorkbenchTests` tests the Workbench itself: its stores and sample data, the review's HTTP endpoints, its
-components with bUnit and its pages in a browser with Playwright. Run `dotnet test` in that folder.
-<!--#endif-->

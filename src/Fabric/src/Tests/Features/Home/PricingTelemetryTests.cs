@@ -9,7 +9,7 @@ namespace Bit.Fabric.Tests.Features.Home;
 /// <see cref="AppBelemetryProcessor"/> and <see cref="AppLoggingSampler"/> sample, and Belemetry's guard against error
 /// floods, whose defaults the template doesn't change (bitfabric-internal/specs/home-page.md, Pricing; bitfoundation/bitfabric#128).
 /// </summary>
-[TestClass, TestCategory("UnitTest")]
+[TestClass, TestCategory("FastTest")]
 public class PricingTelemetryTests
 {
     [TestMethod]

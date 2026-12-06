@@ -405,13 +405,15 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
         //#if (module == "Sales" || module == "Admin")
         if (kinds.Contains(AttachmentKind.ProductPrimaryImageMedium))
         {
-            // Written server-side: an image-only replacement changes no property, so without this EF issues no
-            // UPDATE, Product.Version never moves, and every document keeps naming the same ?v= url.
+            // Written server-side and marked modified: a replacement under the same alt text (none without the
+            // analysis agent) changes no column, so EF would issue no UPDATE, Product.Version would never move, every
+            // document would keep naming the same ?v= url, and a form opened before the upload would still save.
             var product = await DbContext.Products.FindAsync([attachmentId], cancellationToken);
             if (product is not null) // else means product is being added to the database.
             {
                 product.HasPrimaryImage = true;
                 product.PrimaryImageAltText = altText;
+                DbContext.Entry(product).Property(p => p.HasPrimaryImage).IsModified = true;
                 await DbContext.SaveChangesAsync(cancellationToken);
                 await responseCacheService.PurgeProductCache(product.ShortId);
             }

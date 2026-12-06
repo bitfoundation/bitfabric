@@ -9,7 +9,7 @@ namespace Bit.Fabric.Tests.Features.Home;
 /// the one word of it the visitor typed, and a shared link carries it, so an address a shell would read anything in never
 /// gets a line.
 /// </summary>
-[TestClass, TestCategory("UnitTest")]
+[TestClass, TestCategory("FastTest")]
 public partial class SetupProjectAnswersTests
 {
     [TestMethod]

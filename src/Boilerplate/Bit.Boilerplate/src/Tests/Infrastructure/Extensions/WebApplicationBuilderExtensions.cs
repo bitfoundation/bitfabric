@@ -1,7 +1,9 @@
 //+:cnd:noEmit
 using Boilerplate.Server.Api.Features.Identity.Services;
+using Boilerplate.Server.Api.Infrastructure.Services;
 using Hangfire;
 using Hangfire.EntityFrameworkCore;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 
 namespace Microsoft.AspNetCore.Builder;
 
@@ -36,6 +38,11 @@ public static partial class WebApplicationBuilderExtensions
             services.AddSingleton<EmailCaptureStore>();
             services.RemoveAll<IdentityEmailService>();
             services.AddScoped<IdentityEmailService, TestIdentityEmailService>();
+
+            // The same for the codes the app texts (See TestPhoneService).
+            services.AddSingleton<SmsCaptureStore>();
+            services.RemoveAll<PhoneService>();
+            services.AddScoped<PhoneService, TestPhoneService>();
 
             EFCoreStorage? storage = null;
 
@@ -74,6 +81,43 @@ public static partial class WebApplicationBuilderExtensions
                 sp.GetRequiredService<IGlobalConfiguration>();
                 return storage!;
             }));
+
+            // Hangfire keeps its storage and job activator in process-wide statics too (JobStorage.Current, JobActivator.Current),
+            // which every test server's Hangfire configuration overwrites, and a stopped server's storage is gone with its
+            // in-memory database. Each server reads its own instead: its Hangfire server activates the jobs it runs from this
+            // server's services rather than another's, and its hangfire health check counts this server's Hangfire servers.
+            services.Replace(ServiceDescriptor.Singleton<JobActivator>(sp => new Hangfire.AspNetCore.AspNetCoreJobActivator(sp.GetRequiredService<IServiceScopeFactory>())));
+
+            services.PostConfigure<HealthCheckServiceOptions>(options =>
+            {
+                foreach (var registration in options.Registrations.Where(registration => registration.Name is "hangfire"))
+                {
+                    registration.Factory = sp => new OwnJobStorageHangfireHealthCheck(sp.GetRequiredService<JobStorage>());
+                }
+            });
+        }
+    }
+}
+
+/// <summary>
+/// The app's hangfire check - at least one Hangfire server (MinimumAvailableServers = 1) - on its own server's storage,
+/// where the AspNetCore.HealthChecks.Hangfire one reads JobStorage.Current.
+/// </summary>
+file sealed class OwnJobStorageHangfireHealthCheck(JobStorage storage) : IHealthCheck
+{
+    public Task<HealthCheckResult> CheckHealthAsync(HealthCheckContext context, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            var servers = storage.GetMonitoringApi().Servers().Count;
+
+            return Task.FromResult(servers > 0
+                ? HealthCheckResult.Healthy()
+                : new HealthCheckResult(context.Registration.FailureStatus, $"{servers} server registered. Expected minimum 1."));
+        }
+        catch (Exception exception)
+        {
+            return Task.FromResult(new HealthCheckResult(context.Registration.FailureStatus, exception: exception));
         }
     }
 }

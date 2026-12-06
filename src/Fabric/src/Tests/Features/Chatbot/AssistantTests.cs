@@ -19,7 +19,7 @@ namespace Bit.Fabric.Tests.Features.Chatbot;
 /// inconclusive rather than failed, as in CI, which has no key.
 /// </para>
 /// </summary>
-[TestClass, TestCategory("IntegrationTest"), TestCategory("AITest")]
+[TestClass]
 public partial class AssistantTests
 {
     [TestMethod]

@@ -5,7 +5,7 @@ namespace Bit.Fabric.Tests.Features.Home;
 /// funding raised over the last 12 months, under €1 million, self-declared (bitfabric-internal/specs/product.md, Decisions,
 /// 2026-11-29).
 /// </summary>
-[TestClass, TestCategory("UnitTest")]
+[TestClass, TestCategory("FastTest")]
 public class PricingPlansTests
 {
     [TestMethod]

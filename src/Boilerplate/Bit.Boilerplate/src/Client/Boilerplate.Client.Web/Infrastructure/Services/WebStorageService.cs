@@ -3,7 +3,6 @@
 // - src/Client/Boilerplate.Client.Windows/Infrastructure/Services/WindowsStorageService.cs
 // - src/Tests/Infrastructure/Services/TestStorageService.cs
 // - src/Workbench/Infrastructure/Services/StandIns/WorkbenchStorageService.cs
-// IStorageServiceContractTests pins the behaviour all five must share.
 
 using Bit.Butil;
 

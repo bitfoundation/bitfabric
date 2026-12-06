@@ -69,7 +69,6 @@ Every option of the bit Boilerplate template works the same way:
 | `--ads` | `true`, `false` | `false` |
 | `--brouter` | `true`, `false` | `true` |
 | `--sample` | `true`, `false` | `false` |
-| `--advancedTests` | `true`, `false` | `false` |
 | `--apiServerUrl` | a URL | |
 | `--webAppUrl` | a URL | |
 | `--landingPageUrl` | a URL | |
@@ -390,7 +389,7 @@ Checks a change before its pull request, in any folder of the project, as the pr
 
 1. The formatting, with `dotnet format whitespace --verify-no-changes`. `--fix` formats the code instead.
 2. The api, with [bit api check](#bit-api), when the project has Server.Api. `--no-api` skips it.
-3. The tests that cover the change. bit compares the branch with where it left origin's default branch (`--base` picks another), takes the changes that aren't committed too, and runs, in each test project, the test classes that changed or that name a type or a component a changed file declares, like `ProductControllerTests` for a change to `ProductController.cs`. `--filter` runs other tests instead, `--all-tests` all of them, and `--no-tests` none. End-to-end test projects, which run against a deployed app, are left out.
+3. The tests that cover the change. bit compares the branch with where it left origin's default branch (`--base` picks another), takes the changes that aren't committed too, and runs, in each test project, the test classes that changed or that name a type or a component a changed file declares, like `ProductControllerTests` for a change to `ProductController.cs`. `--filter` runs other tests instead, `--all-tests` all of them, and `--no-tests` none. End-to-end test projects, which run against a deployed app, are left out, and so are the test projects under `src/Internal`, which never ship.
 
 It exits with code 3 when a check fails and lists what to fix, or says the change is ready for a pull request.
 

@@ -21,7 +21,6 @@
         "cloudflare": "bit-option-cloudflare",
         "ads": "bit-option-ads",
         "brouter": "bit-option-brouter",
-        "theme": "bit-option-theme",
-        "advancedTests": "bit-option-advancedTests"
+        "theme": "bit-option-theme"
     }
 }

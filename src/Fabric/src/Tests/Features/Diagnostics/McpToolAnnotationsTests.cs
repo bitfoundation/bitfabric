@@ -9,7 +9,7 @@ namespace Bit.Fabric.Tests.Features.Diagnostics;
 /// the MCP spec's five tool annotations (bitfabric-internal/specs/getting-started.md, Decisions), so an AI client tells a tool
 /// that only reads, which the project's AI client settings run without asking, from one that changes something.
 /// </summary>
-[TestClass, TestCategory("UnitTest")]
+[TestClass, TestCategory("FastTest")]
 public class McpToolAnnotationsTests
 {
     private static IEnumerable<(Type Type, MethodInfo Method)> DeclaredTools()

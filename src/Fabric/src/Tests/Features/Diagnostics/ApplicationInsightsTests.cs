@@ -20,7 +20,7 @@ public class ApplicationInsightsTests
 
     public TestContext TestContext { get; set; } = default!;
 
-    [TestMethod, TestCategory("UnitTest")]
+    [TestMethod, TestCategory("FastTest")]
     public void AnApp_Should_SendToApplicationInsights_UnderItsEnvironment_OnlyWithAConnectionString()
     {
         var connectionString = $"InstrumentationKey={InstrumentationKey};IngestionEndpoint=https://westeurope-5.in.applicationinsights.azure.com/";
@@ -42,7 +42,7 @@ public class ApplicationInsightsTests
     /// The servers post their requests, dependencies and logs to the ingestion endpoint of the connection string, each
     /// envelope tagged with the environment's cloud role. A stand-in of the endpoint takes them.
     /// </summary>
-    [TestMethod, TestCategory("IntegrationTest")]
+    [TestMethod]
     public async Task TheServer_Should_SendItsTelemetry_TaggedWithTheEnvironment()
     {
         var envelopes = new ConcurrentQueue<JsonNode>();

@@ -5341,9 +5341,6 @@
     <data name="NewProjectOptionCaptcha" xml:space="preserve">
     <value>محافظت در برابر bot</value>
   </data>
-    <data name="NewProjectOptionAdvancedTests" xml:space="preserve">
-    <value>تست‌های پیشرفته</value>
-  </data>
     <data name="NewProjectOptionIntroLead" xml:space="preserve">
     <value>بقیه‌ی گزینه‌های template پروژه، هر کدام روی پیش‌فرض خودش. بیشتر پروژه‌ها هیچ‌وقت عوضشان نمی‌کنند و AI شما بعداً می‌تواند هر کدام را تغییر دهد.</value>
   </data>
@@ -5379,9 +5376,6 @@
   </data>
     <data name="NewProjectOptionAdsLead" xml:space="preserve">
     <value>تبلیغات جایزه‌دار: کاربران یک تبلیغ را می‌بینند و در عوض چیزی از شما می‌گیرند.</value>
-  </data>
-    <data name="NewProjectOptionAdvancedTestsLead" xml:space="preserve">
-    <value>تست‌های خودکار بیشتر، مثل تست همگام‌سازی آفلاین، با تنظیماتی که لازم دارند.</value>
   </data>
     <data name="NewProjectOptionApiIntegrated" xml:space="preserve">
     <value>داخل وب‌اپ</value>

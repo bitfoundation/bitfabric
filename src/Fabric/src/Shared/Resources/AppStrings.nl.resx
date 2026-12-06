@@ -5227,9 +5227,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <data name="NewProjectOptionCaptcha" xml:space="preserve">
     <value>Botbescherming</value>
   </data>
-    <data name="NewProjectOptionAdvancedTests" xml:space="preserve">
-    <value>Geavanceerde tests</value>
-  </data>
     <data name="NewProjectOptionIntroLead" xml:space="preserve">
     <value>De andere opties van het projectsjabloon, elk op de standaardwaarde. De meeste projecten veranderen ze nooit, en je AI kan ze later allemaal aanpassen.</value>
   </data>
@@ -5265,9 +5262,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
     <data name="NewProjectOptionAdsLead" xml:space="preserve">
     <value>Advertenties met beloning: mensen bekijken er een in ruil voor iets wat jij ze geeft.</value>
-  </data>
-    <data name="NewProjectOptionAdvancedTestsLead" xml:space="preserve">
-    <value>Extra geautomatiseerde tests, zoals de offline-synchronisatietest, met de opzet die ze nodig hebben.</value>
   </data>
     <data name="NewProjectOptionApiIntegrated" xml:space="preserve">
     <value>Binnen de webapp</value>

@@ -312,33 +312,10 @@ public static class LandingTourFacts
     //#endif
     //#endif
 
-    //#if (advancedTests == true)
-    public static readonly GuideStop Tests = new("tests", "Its tests", BitIconName.TestBeaker, "Its own tests",
-        "A test project runs the site in its own process and checks it the way a crawler and a visitor reach it.",
-        [
-            new GuideText("`src/LandingPage/Boilerplate.LandingPage.Tests` runs the landing page in its own process. It needs no database, browser or keys. Run `dotnet test` in that folder; the project's CI runs it too. It checks that:"),
-            new GuideList(
-                "every page in the sitemap is prerendered with its title, description, canonical link, language alternates, one `h1` and valid structured data;",
-                "a missing page answers 404 inside its sample's layout;",
-                "the waitlist confirms, unsubscribes, keeps bots out and limits retries;",
-                "the chat streams its answers and refuses other sites;",
-                "the App Store is asked only about the samples' own apps.")
-        ],
-        new("heading", "A new page you add has two h1 headings. What tells you first?",
-        [
-            new("tests", "The landing page's tests, which prerender every page in the sitemap", true, "They read each page the way a crawler does, and expect one heading."),
-            new("workbench", "The Workbench's tests", false, "They test the Workbench's pages, not the landing page's."),
-            new("app", "The app's tests in src/Tests", false, "They run the app, which the landing page isn't part of.")
-        ]));
-    //#endif
-
     /// <summary>The whole guide, in the order each stop builds on the last.</summary>
     public static readonly GuideStop[] Stops =
     [
-        Site, Run, Samples, Launch, Chat, Found, Built, Tour, Yours, Settings, Deploy,
-        //#if (advancedTests == true)
-        Tests
-        //#endif
+        Site, Run, Samples, Launch, Chat, Found, Built, Tour, Yours, Settings, Deploy
     ];
 
     /// <summary>The guide on one screen.</summary>
@@ -355,18 +332,15 @@ public static class LandingTourFacts
         new(BitIconName.Edit, "The landing-page skill makes a sample yours: home, brand, real facts, chat and launch."),
         new(BitIconName.Settings, "TrustedOrigins must list the site's address, or the waitlist, the sitemap and the QR code answer 400."),
         //#if (aspire == true)
-        new(BitIconName.CloudUpload, "It deploys as landingpage with the app; set LANDING_PAGE_ADDRESS."),
+        new(BitIconName.CloudUpload, "It deploys as landingpage with the app; set LANDING_PAGE_ADDRESS.")
         //#else
         //#if (IsInsideProjectTemplate == true)
         /*
         //#endif
-        new(BitIconName.CloudUpload, "It deploys once the project has .NET Aspire."),
+        new(BitIconName.CloudUpload, "It deploys once the project has .NET Aspire.")
         //#if (IsInsideProjectTemplate == true)
         */
         //#endif
-        //#endif
-        //#if (advancedTests == true)
-        new(BitIconName.TestBeaker, "Its own tests check every page the way crawlers and visitors reach it.")
         //#endif
     ];
 }

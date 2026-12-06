@@ -23,7 +23,7 @@ This is a pragmatic testing approach where tests are written as Integration Test
 The test project is located at [`src/Tests/Bit.Fabric.Tests.csproj`](/src/Tests/Bit.Fabric.Tests.csproj) and contains:
 
 ### Key Files:
-- **[`TestsAssemblyInitializer.cs`](/src/Tests/Infrastructure/TestsAssemblyInitializer.cs)**: Assembly-level setup that runs once before all tests
+- **[`TestsAssemblyInitializer.cs`](/src/Tests/Infrastructure/TestsAssemblyInitializer.cs)**: The setup every test server shares, run once by the first one that builds
 - **[`AppTestServer.cs`](/src/Tests/Infrastructure/AppTestServer.cs)**: Core test infrastructure that spins up the web application
 - **[`IntegrationTests.cs`](/src/Tests/Features/Identity/IntegrationTests.cs)**: Example of API/backend testing
 - **[`UITests.cs`](/src/Tests/Features/Identity/UITests.cs)**: Example of UI testing with Playwright
@@ -130,30 +130,34 @@ The api stands alone, so `ApiApp` is a host of its own next to `WebApp`, on its 
 
 A method that holds more than one DI scope names each one after its host - `scopeWebApp`, `scopeApiApp`. An `AppClient` is `client`, or named after its user's role when a test has several, such as `adminClient`.
 
-### 2. TestsAssemblyInitializer - Assembly Setup
+### 2. TestsAssemblyInitializer - The Shared Start
 
-The [`TestsAssemblyInitializer`](/src/Tests/Infrastructure/TestsAssemblyInitializer.cs) runs **once** before all tests using `[AssemblyInitialize]`:
+The [`TestsAssemblyInitializer`](/src/Tests/Infrastructure/TestsAssemblyInitializer.cs) starts what every test server shares **once**, when the first `AppTestServer` builds - not before the first test. The tests run in parallel, so the others wait for that start, and `AppTestServer.Build` reads the connection strings it puts in the environment:
 
 ```csharp
-[TestClass]
-public partial class TestsAssemblyInitializer
+private static readonly Lazy<Task> start = new(() => Task.Run(Start));
+
+internal static void EnsureStarted() => start.Value.GetAwaiter().GetResult();
+
+private static async Task Start()
 {
-    [AssemblyInitialize]
-    public static async Task Initialize(TestContext testContext)
-    {
-        await RunAspireHost(testContext);
-        await using var testServer = new AppTestServer();
-        await testServer.Build().Start(testContext.CancellationToken);
-        await InitializeDatabase(testServer);
-    }
+    await RunAspireHost(CancellationToken.None);
+
+    await using var testServer = new AppTestServer { WaitsForSharedStart = false };
+
+    await testServer.Build().Start(CancellationToken.None);
+
+    await InitializeDatabase(testServer);
 }
 ```
 
 **What It Does:**
-1. **Starts .NET Aspire Host**: Spins up SQL Server, email server, S3, etc. (via Docker containers)
+1. **Starts .NET Aspire Host**: Spins up the database, the email server, S3 and the rest (via Docker or Podman containers)
 2. **Retrieves Connection Strings**: Gets database and service connection strings from Aspire
-3. **Initializes Database**: Creates the database schema using EF Core
-4. **Sets Environment Variables**: Makes connection strings available to all tests
+3. **Sets Environment Variables**: Makes connection strings available to every test server
+4. **Initializes Database**: Creates the database schema using EF Core
+
+A run whose tests build no `AppTestServer` starts none of it, and `[AssemblyCleanup]` stops the Aspire host only when it started.
 
 **Important Note**: The Aspire app runs **without the web project** - only the infrastructure dependencies. The actual web application is started per-test using `AppTestServer`.
 
@@ -303,7 +307,7 @@ await Expect(Page.GetByRole(AriaRole.Button, new() { Name = userFullName })).ToB
 Code that needs no server, such as a parser, is tested on its own. [`CultureCookieParsingTests.cs`](/src/Tests/Features/Culture/CultureCookieParsingTests.cs) checks how the WebAssembly client reads the UI culture out of the `.AspNetCore.Culture` cookie:
 
 ```csharp
-[TestClass, TestCategory("UnitTest"), TestCategory("Culture")]
+[TestClass, TestCategory("FastTest")]
 public class CultureCookieParsingTests
 {
     [TestMethod]
@@ -319,7 +323,7 @@ public class CultureCookieParsingTests
 **Key Concepts:**
 - **No `AppTestServer`**: The test calls `CultureService.ExtractUiCulture` directly
 - **`[DataRow]`**: Runs the same test once for each input
-- **Assembly setup still runs**: `TestsAssemblyInitializer` runs once before the first test of any kind, so a run of unit tests alone still starts the test dependencies first
+- **`TestCategory("FastTest")`**: every test that builds no `AppTestServer` carries it, so `dotnet test --filter "TestCategory=FastTest"` runs them all with nothing started: no container, no test server
 
 ---
 
@@ -370,8 +374,8 @@ dotnet test
 # Run UI tests
 dotnet test --filter "TestCategory=UITest"
 
-# Run unit tests
-dotnet test --filter "TestCategory=UnitTest"
+# Run the tests that build no test server, with no container started
+dotnet test --filter "TestCategory=FastTest"
 
 # Run with verbose output
 dotnet test --logger "console;verbosity=detailed"

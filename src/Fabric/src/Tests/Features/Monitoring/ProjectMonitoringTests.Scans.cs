@@ -340,7 +340,7 @@ public partial class ProjectMonitoringTests
     /// The real RDAP lookup, its http client answered by a stand-in for IANA's bootstrap file and a registry: the longest name
     /// first, the registry's expiration event, and a TLD without RDAP giving nothing rather than a false alarm.
     /// </summary>
-    [TestMethod, TestCategory("UnitTest")]
+    [TestMethod, TestCategory("FastTest")]
     public async Task ADomainsRegistration_Should_BeReadOverRdap_AndATldWithoutRdap_GiveNothing()
     {
         var expiresAt = new DateTimeOffset(2027, 8, 14, 0, 0, 0, TimeSpan.Zero);

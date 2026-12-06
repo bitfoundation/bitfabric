@@ -9,7 +9,7 @@
    2- MainLayout, as part of the app. The only instance in Client.Web standalone, Client.Maui and Client.Windows.
 
    Nothing else may open a <HeadContent>: the document has one HeadOutlet and only the LAST one rendered into it
-   survives, so a second one silently drops this. HeadContentUsageTests keeps it that way. *@
+   survives, so a second one silently drops this. NoComponentOpensItsOwnHeadContentTests keeps it that way. *@
 
 @if (InHead)
 {

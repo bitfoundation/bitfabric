@@ -1,8 +1,8 @@
+//+:cnd:noEmit
 using Microsoft.Playwright.TestAdapter;
 
 namespace Boilerplate.Tests.Infrastructure;
 
-[DoNotParallelize]
 public class AppPageTest : PageTest
 {
     /// <summary>
@@ -22,8 +22,17 @@ public class AppPageTest : PageTest
             await AnswerConsentBanner(Context);
         }
 
-        await CloseStatusNotices(Context);
+        if (ClosesStatusNotices)
+        {
+            await CloseStatusNotices(Context);
+        }
     }
+
+    /// <summary>
+    /// Whether the status page's notice is closed whenever it is in the way (See <see cref="CloseStatusNotices(IBrowserContext)"/>).
+    /// Off only where the notice itself is wanted (See <see cref="FakeStatusPage"/>).
+    /// </summary>
+    protected virtual bool ClosesStatusNotices => true;
 
     /// <summary>
     /// Closes the status page's notice (See <c>StatusPageNotice</c>) on every page of <paramref name="context"/> whenever it
@@ -77,10 +86,17 @@ public class AppPageTest : PageTest
     }
 
     /// <summary>
-    /// <see cref="NewBrowserContext(Uri)"/> pointed at <paramref name="server"/>'s api, as <see cref="AppTestServer.Start"/>
-    /// points the first browser.
+    /// <see cref="NewBrowserContext(Uri)"/> pointed at <paramref name="server"/>'s api, with its
+    /// <see cref="AppTestServer.BrowserAppConfiguration"/>, as <see cref="AppTestServer.Start"/> points the first browser.
     /// </summary>
-    protected Task<IBrowserContext> NewBrowserContext(AppTestServer server) => NewBrowserContext(server.ApiAppAddress);
+    protected async Task<IBrowserContext> NewBrowserContext(AppTestServer server)
+    {
+        var context = await NewBrowserContext(Browser);
+
+        await server.ConfigureBrowserApp(context);
+
+        return context;
+    }
 
     /// <summary>
     /// Opens a second browser - an isolated context, i.e. its own storage and its own session - already carrying this
@@ -113,21 +129,107 @@ public class AppPageTest : PageTest
 
         await AnswerConsentBanner(context);
 
-        await CloseStatusNotices(context);
+        if (ClosesStatusNotices)
+        {
+            await CloseStatusNotices(context);
+        }
 
         return context;
     }
 
     /// <summary>
     /// Passes the server address to the Blazor WebAssembly app through a <c>startupParams</c> JS function that
-    /// Client.Web/Program.cs reads on startup (see its advancedTests block), overriding the app's configured
-    /// ServerAddress so the browser app talks to our test server rather than a hard-coded address.
+    /// Client.Web/Program.cs reads on startup, overriding the app's configured ServerAddress so the browser app talks to
+    /// our test server rather than a hard-coded address.
     /// More info: https://stackoverflow.com/questions/60831359/how-are-string-args-passed-to-program-main-in-a-blazor-webassembly-app
     /// </summary>
     protected async Task SetBlazorWebAssemblyServerAddress(Uri serverAddress, IBrowserContext context)
     {
         await context.AddInitScriptAsync($"window.startupParams = function() {{ return [ 'ServerAddress={serverAddress}' ]; }};");
     }
+
+    //#if (signalR == true)
+    /// <summary>
+    /// A context pointed at <paramref name="server"/>, on a chromium of its own whose microphone plays a tone of
+    /// <paramref name="soundLength"/> once, then silence, with the page allowed to open it - for the chat panel's dictation,
+    /// with a <see cref="FakeSpeechToTextClient"/> deciding what the tone is heard as. The browser closes with the context.
+    /// <para>
+    /// Its own browser, because the worker's shared one runs the headless shell, which has no audio stack, and is launched
+    /// without these switches. Chromium only: firefox can fake a device but not what it hears, webkit neither, so on any
+    /// other <c>BROWSER</c> the test is inconclusive.
+    /// </para>
+    /// </summary>
+    protected async Task<IBrowserContext> NewBrowserContextWithMicrophone(AppTestServer server, TimeSpan soundLength)
+    {
+        if (PlaywrightSettingsProvider.BrowserName is not Microsoft.Playwright.BrowserType.Chromium)
+            Assert.Inconclusive($"Only chromium can play a file into the microphone; this run is on {PlaywrightSettingsProvider.BrowserName}.");
+
+        var options = (await LaunchOptionsAsync())!;
+
+        options.Channel = "chromium";
+        options.Args =
+        [
+            .. options.Args ?? [],
+            "--use-fake-ui-for-media-stream",
+            "--use-fake-device-for-media-stream",
+            // %noloop: chromium otherwise plays the file for as long as the microphone is open.
+            $"--use-file-for-fake-audio-capture={WriteToneWavFile(soundLength)}%noloop",
+        ];
+
+        var browser = await BrowserType.LaunchAsync(options);
+
+        var context = await NewBrowserContext(browser);
+        context.Close += (_, _) => _ = browser.CloseAsync();
+
+        // getUserMedia asks the page's own permission before the switches above get a say.
+        await context.GrantPermissionsAsync(["microphone"]);
+
+        await server.ConfigureBrowserApp(context);
+
+        return context;
+    }
+
+    /// <summary>A 16 kHz, 16-bit, mono wav of a 440 Hz tone, the format chromium's fake microphone plays.</summary>
+    private static string WriteToneWavFile(TimeSpan length)
+    {
+        const int sampleRate = 16_000;
+
+        var samples = (int)(sampleRate * length.TotalSeconds);
+        var wavFile = Path.Combine(Path.GetTempPath(), $"boilerplate-tests-tone-{samples}.wav");
+
+        if (File.Exists(wavFile))
+            return wavFile;
+
+        using var stream = new MemoryStream();
+        using (var writer = new BinaryWriter(stream, System.Text.Encoding.ASCII, leaveOpen: true))
+        {
+            writer.Write("RIFF"u8);
+            writer.Write(36 + samples * 2);
+            writer.Write("WAVEfmt "u8);
+            writer.Write(16);
+            writer.Write((short)1);
+            writer.Write((short)1);
+            writer.Write(sampleRate);
+            writer.Write(sampleRate * 2);
+            writer.Write((short)2);
+            writer.Write((short)16);
+            writer.Write("data"u8);
+            writer.Write(samples * 2);
+
+            for (var i = 0; i < samples; i++)
+            {
+                writer.Write((short)(short.MaxValue / 4 * Math.Sin(2 * Math.PI * 440 * i / sampleRate)));
+            }
+        }
+
+        // Written whole and moved into place, so a test running in parallel never plays half a file.
+        var partialFile = $"{wavFile}.{Guid.NewGuid():N}";
+        File.WriteAllBytes(partialFile, stream.ToArray());
+        File.Move(partialFile, wavFile, overwrite: true);
+
+        return wavFile;
+    }
+    //#endif
 
     /// <summary>
     /// Runs the selected <c>BROWSER</c> on another computer when <c>PLAYWRIGHT_SERVER_ENDPOINT</c> (see .runsettings)

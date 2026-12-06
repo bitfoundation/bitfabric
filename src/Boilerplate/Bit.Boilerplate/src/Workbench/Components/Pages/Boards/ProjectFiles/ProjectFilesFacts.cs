@@ -9,8 +9,7 @@ public sealed record ProjectFilesSolutionRow(string Project, string Group, bool 
 
 /// <summary>
 /// What the project's root files board shows, read from the files it points at. A part that exists only with a template
-/// option, such as the AppHost with .NET Aspire or the extra test projects with the advanced tests, is in that option's
-/// condition. The excerpts are the project's own files, trimmed to the lines a block is about.
+/// option, such as the AppHost with .NET Aspire, is in that option's condition. The excerpts are the project's own files, trimmed to the lines a block is about.
 /// </summary>
 public static class ProjectFilesFacts
 {
@@ -328,14 +327,8 @@ public static class ProjectFilesFacts
         new("Client.Windows", "Client", false, false),
         new("Shared", "Shared", true, true),
         new("Tests", "Tests", true, false),
-        //#if (advancedTests == true)
-        new("WorkbenchTests", "Tests", true, false),
-        //#endif
         new("LandingPage.Client", "Landing page", true, false),
         new("LandingPage.Server", "Landing page", true, false),
-        //#if (advancedTests == true)
-        new("LandingPage.Tests", "Landing page", true, false),
-        //#endif
         new("Workbench", "Workbench", true, false)
     ];
 

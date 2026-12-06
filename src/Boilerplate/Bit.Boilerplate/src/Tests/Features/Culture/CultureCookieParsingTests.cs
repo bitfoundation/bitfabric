@@ -13,10 +13,10 @@ namespace Boilerplate.Tests.Features.Culture;
 /// needs a test rather than a run: the inputs that break it are the ones the app never produces for itself.
 /// </para>
 /// </summary>
-[TestClass, TestCategory("UnitTest"), TestCategory("Culture")]
+[TestClass]
 public class CultureCookieParsingTests
 {
-    [TestMethod]
+    [TestMethod, TestCategory("FastTest")]
     [DataRow("c=en-US|uic=en-US", "en-US")]
     [DataRow("c=fa-IR|uic=fa-IR", "fa-IR")]
     [DataRow("c=en-US|uic=fa-IR", "fa-IR", DisplayName = "the UI culture is the one that is read, not the formatting culture")]
@@ -33,7 +33,7 @@ public class CultureCookieParsingTests
     /// behind it. <c>""</c> is the one that crashed: Butil's cookie reader returns an empty string, not null, for a
     /// cookie that is present with no value, so <c>""[4..]</c> threw.
     /// </summary>
-    [TestMethod]
+    [TestMethod, TestCategory("FastTest")]
     [DataRow(null, DisplayName = "no cookie at all")]
     [DataRow("", DisplayName = "present but empty - the shape that threw out of Main")]
     [DataRow("x", DisplayName = "shorter than the old slice offset")]

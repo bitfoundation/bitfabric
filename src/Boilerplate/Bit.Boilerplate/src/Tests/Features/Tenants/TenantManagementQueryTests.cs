@@ -5,7 +5,7 @@ using Boilerplate.Shared.Features.Tenants.Dtos;
 
 namespace Boilerplate.Tests.Features.Tenants;
 
-[TestClass, TestCategory("IntegrationTest")]
+[TestClass]
 public partial class TenantManagementQueryTests
 {
     public TestContext TestContext { get; set; } = default!;

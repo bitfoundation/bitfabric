@@ -15,6 +15,18 @@ public static partial class Program
 
         var builder = WebAssemblyHostBuilder.CreateDefault(args);
 
+        // Let automated tests pass configuration (e.g. the ServerAddress) into the Blazor WebAssembly app through a
+        // `startupParams` JS function they inject before the app boots, overriding the app's own configuration, so that
+        // the Playwright tests run under WebAssembly talk to the test server (See AppTestServer.Start).
+        // More info: https://stackoverflow.com/questions/60831359/how-are-string-args-passed-to-program-main-in-a-blazor-webassembly-app
+        try
+        {
+            var js = (IJSInProcessRuntime)builder.Services.BuildServiceProvider().GetRequiredService<IJSRuntime>();
+            var startupParams = js.Invoke<string[]>("startupParams");
+            var configData = startupParams.Select(p => p.Split('=', 2)).ToDictionary(p => p[0], p => p[1]);
+            builder.Configuration.AddInMemoryCollection(configData!);
+        }
+        catch { }
 
         AppEnvironment.Set(builder.HostEnvironment.Environment);
 

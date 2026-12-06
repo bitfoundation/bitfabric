@@ -24,7 +24,8 @@ public sealed class TestAiChatPanel : IAsyncDisposable
 
     private readonly BitAiChatSession session;
 
-    public TestAiChatPanel(IServiceProvider scopedServices, ClaimsPrincipal user, BitAiConversation? conversation = null)
+    // extra: what each question carries besides the conversation (See AiChatProtocol); the UTC time zone when null.
+    public TestAiChatPanel(IServiceProvider scopedServices, ClaimsPrincipal user, BitAiConversation? conversation = null, IReadOnlyDictionary<string, object?>? extra = null)
     {
         session = new BitAiChatSession(new Transport(scopedServices, user), conversation ?? new BitAiConversation(), new()
         {
@@ -33,7 +34,7 @@ public sealed class TestAiChatPanel : IAsyncDisposable
             InterruptOnSubmit = true,
             // Each piece of the answer as the server streamed it, rather than evened out over time
             Pacing = null,
-            RequestOptions = new() { Extra = new Dictionary<string, object?> { [AiChatProtocol.TimeZoneId] = "UTC" } }
+            RequestOptions = new() { Extra = extra ?? new Dictionary<string, object?> { [AiChatProtocol.TimeZoneId] = "UTC" } }
         });
     }
 

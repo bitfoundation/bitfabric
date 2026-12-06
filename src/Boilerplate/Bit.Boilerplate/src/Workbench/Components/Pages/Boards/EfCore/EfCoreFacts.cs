@@ -338,7 +338,7 @@ public static class EfCoreFacts
     public static readonly EfCoreMigrationPlace[] MigrationPlaces =
     [
         new("dev", BitIconName.LaptopSelected, "Your machine", "The app, as it starts", "MigrateAsync() in Program.cs"),
-        new("tests", BitIconName.TestBeaker, "The tests", "The tests, before the first one runs", "TestsAssemblyInitializer.cs"),
+        new("tests", BitIconName.TestBeaker, "The tests", "The tests, for the first one that builds a test server", "TestsAssemblyInitializer.cs"),
         //#if (database == "Sqlite")
         //#if (IsInsideProjectTemplate == true)
         /*

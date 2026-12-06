@@ -12,7 +12,7 @@ namespace Bit.Fabric.Tests.Features.Configuration;
 /// Production. The settings the GitHub environments keep as secrets are not here, since the repository doesn't hold them.
 /// </para>
 /// </summary>
-[TestClass, TestCategory("UnitTest")]
+[TestClass, TestCategory("FastTest")]
 public class EnvironmentParityTests
 {
     /// <summary>

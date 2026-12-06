@@ -11,7 +11,7 @@ namespace Bit.Fabric.Tests.Features.ReleaseNotes;
 /// stable version's for the site's stories. Its source, release-notes.json, is checked too, since the release-notes skill
 /// edits it by hand for every release.
 /// </summary>
-[TestClass, TestCategory("IntegrationTest")]
+[TestClass]
 public class ReleaseNotesTests
 {
     public TestContext TestContext { get; set; } = default!;
@@ -71,7 +71,7 @@ public class ReleaseNotesTests
     /// release-notes.json, which the release-notes skill writes each release's highlights into by hand: every highlight in
     /// English and Persian with an icon the app has, and none that breaks the site's copy rules, as its pages show them.
     /// </summary>
-    [TestMethod, TestCategory("UnitTest")]
+    [TestMethod, TestCategory("FastTest")]
     public void TheReleaseNotesFile_Should_GiveEveryHighlightInEnglishAndPersian_WithAnIconTheAppHas()
     {
         var icons = typeof(BitIconName).GetFields(BindingFlags.Public | BindingFlags.Static).Select(field => field.Name).ToHashSet(StringComparer.Ordinal);

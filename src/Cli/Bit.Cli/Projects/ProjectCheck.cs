@@ -26,9 +26,13 @@ public sealed partial class ProjectCheck(CliServices cli, ProjectContext project
 
     private static readonly HashSet<string> codeExtensions = new([".cs", ".razor", ".cshtml", ".ts", ".js", ".scss", ".css", ".json", ".resx"], StringComparer.OrdinalIgnoreCase);
 
-    /// <summary>The project's test projects, but the end-to-end ones, which run against a deployed app.</summary>
+    /// <summary>
+    /// The project's test projects, but the end-to-end ones, which run against a deployed app, and those under src/Internal,
+    /// which never ship and some of which run against a deployed app too.
+    /// </summary>
     public IReadOnlyList<string> TestProjects() => [.. ProjectContext.FilesUnder(project.Directory, "*.csproj")
         .Where(csproj => Path.GetFileNameWithoutExtension(csproj).Contains("E2E", StringComparison.OrdinalIgnoreCase) is false)
+        .Where(csproj => ProjectProcesses.IsUnder(csproj, Path.Combine(project.Directory, "src", "Internal")) is false)
         .Where(csproj => ProjectContext.ReadText(csproj) is var text
             && (text.Contains("<IsTestProject>true</IsTestProject>", StringComparison.OrdinalIgnoreCase)
                 || text.Contains("Sdk=\"MSTest.Sdk", StringComparison.OrdinalIgnoreCase)

@@ -3,7 +3,6 @@
 // - src/Client/Bit.Fabric.Client.Windows/Infrastructure/Services/WindowsStorageService.cs
 // - src/Client/Bit.Fabric.Client.Web/Infrastructure/Services/WebStorageService.cs
 // - src/Workbench/Infrastructure/Services/StandIns/WorkbenchStorageService.cs
-// IStorageServiceContractTests pins the behaviour all five must share.
 
 namespace Bit.Fabric.Tests.Infrastructure.Services;
 

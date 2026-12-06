@@ -9,7 +9,7 @@ namespace Bit.Fabric.Tests.Features.Growth;
 /// same length of time before it, Trial → License over the Trials that ended, where every Trial is now, the days to a
 /// License, and the bars of a period in the viewer's calendar.
 /// </summary>
-[TestClass, TestCategory("UnitTest")]
+[TestClass, TestCategory("FastTest")]
 public class GrowthReportTests
 {
     private static readonly DateOnly today = new(2026, 11, 26);

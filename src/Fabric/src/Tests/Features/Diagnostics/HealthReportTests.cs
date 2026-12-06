@@ -11,7 +11,7 @@ namespace Bit.Fabric.Tests.Features.Diagnostics;
 /// <c>/bitfabric/v1/health</c> is where bit Fabric's own health is read: its monitoring reads it with a token, as it reads any other
 /// app's (bitfabric-internal/specs/monitoring.md), and a global admin reads it signed in.
 /// </summary>
-[TestClass, TestCategory("IntegrationTest")]
+[TestClass]
 public partial class HealthReportTests
 {
     public TestContext TestContext { get; set; } = default!;
@@ -116,7 +116,7 @@ public partial class HealthReportTests
     /// (bitfabric-internal/specs/monitoring.md, Decisions, 2026-11-29). Only the services are built, which leaves
     /// <c>AppEnvironment</c>, shared by the parallel tests, untouched.
     /// </summary>
-    [TestMethod]
+    [TestMethod, TestCategory("FastTest")]
     public async Task UnconfiguredDependencies_Should_ReportHealthy_ExceptTheOnesToNotice_OutsideDevelopment()
     {
         var builder = WebApplication.CreateBuilder(new WebApplicationOptions

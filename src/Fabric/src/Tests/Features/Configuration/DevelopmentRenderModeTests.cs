@@ -10,12 +10,12 @@ namespace Bit.Fabric.Tests.Features.Configuration;
 /// profile Aspire picks and the app host's own <c>WithEnvironment</c> calls, either of which could put it back on
 /// WebAssembly without that file changing.
 /// </summary>
-[TestClass, TestCategory("IntegrationTest")]
+[TestClass]
 public class DevelopmentRenderModeTests
 {
     public TestContext TestContext { get; set; } = default!;
 
-    [TestMethod]
+    [TestMethod, TestCategory("FastTest")]
     public async Task UnderTheAppHost_TheWebApp_Should_RunInDevelopmentOnItsOwnRenderMode()
     {
         var builder = await DistributedApplicationTestingBuilder.CreateAsync<Program>(TestContext.CancellationToken);

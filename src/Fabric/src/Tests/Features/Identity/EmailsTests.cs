@@ -9,7 +9,7 @@ namespace Bit.Fabric.Tests.Features.Identity;
 /// before any template runs (See TestIdentityEmailService), so a template that throws or loses its link would reach users
 /// unnoticed. The rendered emails are attached to the test's results, to be looked at.
 /// </summary>
-[TestClass, TestCategory("IntegrationTest")]
+[TestClass]
 public class EmailsTests
 {
     private const string Code = "482913";

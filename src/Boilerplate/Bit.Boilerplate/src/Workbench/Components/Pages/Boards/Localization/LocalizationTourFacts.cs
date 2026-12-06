@@ -245,7 +245,7 @@ public static class LocalizationTourFacts
             new GuideList(
                 "`CultureInfoManager.SupportedCultures`, what the app offers. `CreateCultureInfo` is where a culture can be adjusted: `fa-IR` gets the Persian calendar and its own day and month names.",
                 "`DataPathPrefixes` in Android's `MainActivity`, in its exact and lowercase forms (`/fa-IR` and `/fa-ir`), so `https://your-app/fa-IR/...` links open in the installed app instead of the browser.",
-                "The `cultures` list in Client.Web's `index.html`, which picks the ICU data the browser downloads at start; `SupportedCultureContractTests` checks it.",
+                "The `cultures` list in Client.Web's `index.html`, which picks the ICU data the browser downloads at start; `SupportedCulturesInMainActivityTests` checks it.",
                 "`SupportedLanguages` in `Bit.ResxTranslator.json`, so `bit translate` fills in its files, here and in the CD.")
         ],
         new("android", "You add pt-BR to SupportedCultures and pt to Bit.ResxTranslator.json. Android users' /pt-BR/ links open in the browser. Why?",

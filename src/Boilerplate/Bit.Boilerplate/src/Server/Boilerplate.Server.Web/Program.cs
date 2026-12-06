@@ -51,6 +51,11 @@ public static partial class Program
                 await DeploymentMigrations.Run(dbContext, app.Configuration["MigrateDatabaseTo"]);
             else
                 await dbContext.Database.MigrateAsync();
+            //#if (database == "Sqlite")
+            // Several readers and one writer at a time without losing a write: under the default rollback journal,
+            // concurrent requests lost updates that had reported success.
+            await dbContext.Database.ExecuteSqlRawAsync("PRAGMA journal_mode=WAL;");
+            //#endif
         }
 
         if (migrateDatabaseAndExit)

@@ -7,7 +7,7 @@ namespace Bit.Fabric.Tests.Features.Data;
 /// the old names next to the new ones, so 0.0.12 kept working while its migrations ran, and the release after it dropped them
 /// (See bitfabric-internal/specs/changes/2026-11-17-drop-old-names.md).
 /// </summary>
-[TestClass, TestCategory("IntegrationTest")]
+[TestClass]
 public partial class OldDatabaseNamesTests
 {
     public TestContext TestContext { get; set; } = default!;

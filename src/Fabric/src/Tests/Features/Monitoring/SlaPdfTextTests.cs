@@ -6,7 +6,7 @@ namespace Bit.Fabric.Tests.Features.Monitoring;
 /// The SLA report's PDF draws every language the app speaks with the fonts it brings (Features/Monitoring/Fonts), since
 /// the server's image has none of its own: what a server's font would have drawn shows there as empty boxes.
 /// </summary>
-[TestClass, TestCategory("UnitTest")]
+[TestClass, TestCategory("FastTest")]
 public class SlaPdfTextTests
 {
     [TestMethod]

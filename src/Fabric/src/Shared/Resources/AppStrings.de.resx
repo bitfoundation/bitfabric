@@ -5227,9 +5227,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <data name="NewProjectOptionCaptcha" xml:space="preserve">
     <value>Bot-Schutz</value>
   </data>
-    <data name="NewProjectOptionAdvancedTests" xml:space="preserve">
-    <value>Erweiterte Tests</value>
-  </data>
     <data name="NewProjectOptionIntroLead" xml:space="preserve">
     <value>Die übrigen Optionen der Projektvorlage, jeweils auf ihrem Standardwert. Die meisten Projekte ändern sie nie, und deine KI kann jede davon später ändern.</value>
   </data>
@@ -5265,9 +5262,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   </data>
     <data name="NewProjectOptionAdsLead" xml:space="preserve">
     <value>Belohnte Anzeigen: Leute sehen sich eine an und bekommen dafür etwas von dir.</value>
-  </data>
-    <data name="NewProjectOptionAdvancedTestsLead" xml:space="preserve">
-    <value>Zusätzliche automatisierte Tests, etwa der Offline-Synchronisierungstest, mit dem Setup, das sie brauchen.</value>
   </data>
     <data name="NewProjectOptionApiIntegrated" xml:space="preserve">
     <value>In der Web-App</value>

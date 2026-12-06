@@ -6,7 +6,7 @@ namespace Bit.Fabric.Tests.Features.Configuration;
 /// as <c>Belemetry:OtlpEndpoint</c>, whose <c>/v1/</c> paths the tunnel sends to the dashboard's OTLP/HTTP port (See
 /// .docs/15, In a Deployment).
 /// </summary>
-[TestClass, TestCategory("IntegrationTest")]
+[TestClass]
 public class BrowserTelemetryTests
 {
     public TestContext TestContext { get; set; } = default!;

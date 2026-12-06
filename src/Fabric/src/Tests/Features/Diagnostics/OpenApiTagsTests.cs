@@ -7,7 +7,7 @@ namespace Bit.Fabric.Tests.Features.Diagnostics;
 /// Every operation in the api's reference sits under a tag that says what it is for. A minimal api mapped without
 /// <c>WithTags</c> gets the assembly's name, or the name of the class its handler is in, which groups it nowhere.
 /// </summary>
-[TestClass, TestCategory("IntegrationTest")]
+[TestClass]
 public partial class OpenApiTagsTests
 {
     public TestContext TestContext { get; set; } = default!;

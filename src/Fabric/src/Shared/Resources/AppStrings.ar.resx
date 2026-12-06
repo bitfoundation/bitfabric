@@ -5227,9 +5227,6 @@
     <data name="NewProjectOptionCaptcha" xml:space="preserve">
     <value>الحماية من الروبوتات</value>
   </data>
-    <data name="NewProjectOptionAdvancedTests" xml:space="preserve">
-    <value>اختبارات متقدمة</value>
-  </data>
     <data name="NewProjectOptionIntroLead" xml:space="preserve">
     <value>خيارات قالب المشروع الأخرى، كلٌّ منها على قيمته الافتراضية. معظم المشاريع لا تغيّرها أبدًا، ويمكن للذكاء الاصطناعي لديك تغيير أيٍّ منها لاحقًا.</value>
   </data>
@@ -5265,9 +5262,6 @@
   </data>
     <data name="NewProjectOptionAdsLead" xml:space="preserve">
     <value>إعلانات بمكافأة: يشاهد الناس إعلانًا مقابل شيء تمنحه لهم.</value>
-  </data>
-    <data name="NewProjectOptionAdvancedTestsLead" xml:space="preserve">
-    <value>اختبارات آلية إضافية، مثل اختبار المزامنة دون اتصال، مع الإعداد الذي تحتاجه.</value>
   </data>
     <data name="NewProjectOptionApiIntegrated" xml:space="preserve">
     <value>داخل تطبيق الويب</value>

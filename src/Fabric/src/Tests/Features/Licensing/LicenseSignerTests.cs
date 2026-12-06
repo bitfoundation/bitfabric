@@ -9,7 +9,7 @@ namespace Bit.Fabric.Tests.Features.Licensing;
 /// writes an EC key as SEC1, .NET and <c>openssl pkcs8</c> as PKCS#8. Both are the same key, and the server must start with
 /// either, rather than fail its deployment on the encoding.
 /// </summary>
-[TestClass, TestCategory("UnitTest")]
+[TestClass, TestCategory("FastTest")]
 public class LicenseSignerTests
 {
     [TestMethod]

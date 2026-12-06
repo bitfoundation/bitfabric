@@ -3,7 +3,6 @@
 // - src/Client/Boilerplate.Client.Web/Infrastructure/Services/WebStorageService.cs
 // - src/Tests/Infrastructure/Services/TestStorageService.cs
 // - src/Workbench/Infrastructure/Services/StandIns/WorkbenchStorageService.cs
-// IStorageServiceContractTests pins the behaviour all five must share.
 
 using System.Collections.Concurrent;
 

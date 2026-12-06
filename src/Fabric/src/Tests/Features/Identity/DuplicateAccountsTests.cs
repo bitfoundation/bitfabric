@@ -7,7 +7,7 @@ namespace Bit.Fabric.Tests.Features.Identity;
 /// One inbox is one account, and a throwaway address is none, through the app's own api (bitfabric-internal/specs/accounts.md;
 /// bitfoundation/bitfabric#132).
 /// </summary>
-[TestClass, TestCategory("IntegrationTest")]
+[TestClass]
 public class DuplicateAccountsTests
 {
     [TestMethod]

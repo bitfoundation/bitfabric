@@ -35,13 +35,15 @@ public static class MagicLinkSignInUtils
     /// </summary>
     public static async Task RequestMagicLinkAndOtpOnCurrentPanel(IPage page, string email)
     {
-        // Filled through FillEnsuringStable because with pre-rendering on, this panel is on screen before the app is
-        // interactive: a value typed into the pre-rendered input is discarded when hydration swaps that subtree out, and
-        // the send button - which only enables once the debounced e-mail is committed - then stays disabled for good.
-        await SignInPanelUtils.FillEmail(page, email);
+        // With pre-rendering on, this panel is on screen before the app is interactive: a value typed into the pre-rendered
+        // input is discarded when hydration swaps that subtree out. The send button enables once the panel's model holds
+        // the address, so it says the app, not just the page, has it.
+        await page.WaitForBlazorInteractive();
 
-        // The button stays disabled until the debounced e-mail value is committed, so Playwright waits for it to enable.
-        await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.SendMagicLinkButtonText }).ClickAsync();
+        var sendMagicLink = page.GetByRole(AriaRole.Button, new() { Name = AppStrings.SendMagicLinkButtonText });
+        await page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(email, until: () => sendMagicLink.IsEnabledAsync());
+
+        await sendMagicLink.ClickAsync();
 
         // The OTP panel (its 6 input boxes) shows up once the confirmation e-mail has been sent for the new account.
         await page.Locator(".bit-otp-inp").First.WaitForAsync();

@@ -103,7 +103,6 @@
         <PackageVersion Condition="'$(redis)' == 'true' OR '$(redis)' == ''" Include="DistributedLock.Redis" Version="1.1.1" />
         <PackageVersion Condition="'$(redis)' == 'true' OR '$(redis)' == ''" Include="Hangfire.Redis.StackExchange" Version="1.13.0" />
         <PackageVersion Condition="'$(redis)' == 'true' OR '$(redis)' == ''" Include="ZiggyCreatures.FusionCache.Locking.Distributed.Redis" Version="2.10.0" />
-        <PackageVersion Condition=" '$(advancedTests)' == 'true' OR '$(advancedTests)' == '' " Include="Otp.NET" Version="1.4.1" />
 <!--/-:msbuild-conditional:noEmit -->
         <PackageVersion Include="Humanizer" Version="3.0.10" />
         <PackageVersion Include="QRCoder" Version="1.9.0" />
@@ -120,6 +119,7 @@
         <PackageVersion Include="Microsoft.Playwright" Version="1.65.2" />
         <PackageVersion Include="Microsoft.Playwright.MSTest.v4" Version="1.65.2" />
         <PackageVersion Include="bunit" Version="2.15.2" />
+        <PackageVersion Include="Otp.NET" Version="1.4.1" />
         <PackageVersion Include="ZiggyCreatures.FusionCache.AspNetCore.OutputCaching" Version="2.10.0" />
         <PackageVersion Include="ZiggyCreatures.FusionCache.Serialization.SystemTextJson" Version="2.10.0" />
     </ItemGroup>

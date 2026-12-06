@@ -128,7 +128,7 @@ public static class BlazorHybridTourFacts
                 "`IsPersistent` answers from the persistent store, since `AuthManager` works out remember me from it on every token refresh.",
                 "Tokens are never written to `Preferences`. If `SecureStorage` fails, the token is kept in memory until the app closes.",
                 "`SecureStorage` can outlive the app's uninstall, so the first start after an install clears it."),
-            new GuideText("`Boilerplate.Client.Windows` keeps its storage in a file encrypted with DPAPI for the current Windows user (`WindowsStorageService`). Every implementation shares these rules, which `IStorageServiceContractTests` checks."),
+            new GuideText("`Boilerplate.Client.Windows` keeps its storage in a file encrypted with DPAPI for the current Windows user (`WindowsStorageService`). Every implementation shares these rules."),
             new GuideText("`MauiExternalNavigationService` implements `IExternalNavigationService`, which opens a link outside the app, like the terms or privacy policy:"),
             new GuideCode(BlazorHybridFacts.Navigation),
             new GuideList(

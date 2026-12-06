@@ -9,7 +9,7 @@ namespace Bit.Fabric.Tests.Features.Layout;
 /// AdditionalAssemblies, then runs this. The tests run in Development, where BevTools registers at startup, so the
 /// configuration is checked here rather than in a browser.
 /// </summary>
-[TestClass, TestCategory("UnitTest")]
+[TestClass, TestCategory("FastTest")]
 public class AppBevToolsTests
 {
     [TestMethod]

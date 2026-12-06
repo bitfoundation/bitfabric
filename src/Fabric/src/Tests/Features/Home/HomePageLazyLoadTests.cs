@@ -11,7 +11,7 @@ namespace Bit.Fabric.Tests.Features.Home;
 /// first lambda of any kind failed with "Could not load file or assembly 'Bit.Fabric.Client.Films'". Blazor Server has every
 /// assembly loaded and the UI tests run on it, so only a check of the types finds it.
 /// </summary>
-[TestClass, TestCategory("UnitTest")]
+[TestClass, TestCategory("FastTest")]
 public class HomePageLazyLoadTests
 {
     private static readonly string[] LazyAssemblies = ["Bit.Fabric.Client.Films", "Bit.Fabric.Client.Diagrams", "Bit.Blow", "Bit.Bmotion"];

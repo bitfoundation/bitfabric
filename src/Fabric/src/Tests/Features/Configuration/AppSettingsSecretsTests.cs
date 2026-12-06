@@ -6,7 +6,7 @@ namespace Bit.Fabric.Tests.Features.Configuration;
 /// settings file is read by a deployed server too, so one of them that holds a credential runs a deployment on it, or
 /// sends it to every visitor when the file is a client's.
 /// </summary>
-[TestClass, TestCategory("UnitTest")]
+[TestClass, TestCategory("FastTest")]
 public class AppSettingsSecretsTests
 {
     private static readonly Regex secretName = new("(Password|Secret|SecretKey|PrivateKey|ApiKey|Token)$", RegexOptions.IgnoreCase | RegexOptions.Compiled);

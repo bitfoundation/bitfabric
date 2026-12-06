@@ -5227,9 +5227,6 @@
     <data name="NewProjectOptionCaptcha" xml:space="preserve">
     <value>机器人防护</value>
   </data>
-    <data name="NewProjectOptionAdvancedTests" xml:space="preserve">
-    <value>高级测试</value>
-  </data>
     <data name="NewProjectOptionIntroLead" xml:space="preserve">
     <value>项目模板的其他选项，均为默认值。大多数项目从不更改它们，你的 AI 之后也可以随时更改其中任何一项。</value>
   </data>
@@ -5265,9 +5262,6 @@
   </data>
     <data name="NewProjectOptionAdsLead" xml:space="preserve">
     <value>激励广告：用户观看一则广告，换取你给予的奖励。</value>
-  </data>
-    <data name="NewProjectOptionAdvancedTestsLead" xml:space="preserve">
-    <value>额外的自动化测试（例如离线同步测试）及其所需的配置。</value>
   </data>
     <data name="NewProjectOptionApiIntegrated" xml:space="preserve">
     <value>在 Web 应用内</value>

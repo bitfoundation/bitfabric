@@ -12,7 +12,7 @@ namespace Bit.Fabric.Tests.Features.Culture;
 /// needs a test rather than a run: the inputs that break it are the ones the app never produces for itself.
 /// </para>
 /// </summary>
-[TestClass, TestCategory("UnitTest"), TestCategory("Culture")]
+[TestClass, TestCategory("FastTest")]
 public class CultureCookieParsingTests
 {
     [TestMethod]
