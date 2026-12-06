@@ -194,9 +194,10 @@ public static class ResponseCachingFacts
         private static bool IsResponseCacheable(HttpResponse response)
         {
             return response.StatusCode is StatusCodes.Status200OK
+                && response.GetTypedHeaders().CacheControl?.NoStore is not true
                 && response.GetTypedHeaders().SetCookie.Any(sc => sc.Name != CookieRequestCultureProvider.DefaultCookieName) is false;
         }
-        """, [3, 4]);
+        """, [3, 4, 5]);
 
     public static readonly GuideExcerpt VaryRules = new(PolicyFile, """
         context.CacheVaryByRules.QueryKeys = "*";
