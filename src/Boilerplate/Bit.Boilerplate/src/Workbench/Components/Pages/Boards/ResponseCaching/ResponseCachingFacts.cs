@@ -180,7 +180,8 @@ public static class ResponseCachingFacts
 
             if (edgeCacheTtl > 0)
                 context.HttpContext.Response.Headers[CacheTagHeaderName] = cacheTag;
-            // ... OnStarting: no-store, private if the response turns out not cacheable
+            // ... OnStarting: no-store, private if the response turns out not cacheable, and this Cache-Control
+            // again on one a shared cache keeps, over the no-store Blazor writes
         }
 
         if (outputCacheTtl > 0)
@@ -188,16 +189,15 @@ public static class ResponseCachingFacts
             context.Tags.Add(cacheTag);
             context.ResponseExpirationTimeSpan = TimeSpan.FromSeconds(outputCacheTtl);
         }
-        """, [2, 8, 9, 10, 11, 13, 16, 22]);
+        """, [2, 8, 9, 10, 11, 13, 16, 23]);
 
     public static readonly GuideExcerpt NotCacheable = new(PolicyFile, """
         private static bool IsResponseCacheable(HttpResponse response)
         {
             return response.StatusCode is StatusCodes.Status200OK
-                && response.GetTypedHeaders().CacheControl?.NoStore is not true
                 && response.GetTypedHeaders().SetCookie.Any(sc => sc.Name != CookieRequestCultureProvider.DefaultCookieName) is false;
         }
-        """, [3, 4, 5]);
+        """, [3, 4]);
 
     public static readonly GuideExcerpt VaryRules = new(PolicyFile, """
         context.CacheVaryByRules.QueryKeys = "*";
