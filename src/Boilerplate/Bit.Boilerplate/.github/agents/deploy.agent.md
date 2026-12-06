@@ -209,22 +209,30 @@ domain and the services of section 5. Then go through the steps with them.
 ## 4. How the web app is served
 
 Settle this with the user before the pipeline, since it decides what gets built and deployed. Ask in terms of their
-business, and only what the project doesn't answer by itself.
+business, and only what the project doesn't answer by itself. It decides prerendering, the response cache and the
+service worker's `self.mode` (`src/Client/Boilerplate.Client.Web/wwwroot/service-worker.published.js`), never the Blazor
+mode: `WebAppRender:BlazorMode` in `appsettings.json` runs
+<!--#if (offlineDb == true)-->
+Blazor WebAssembly, which the offline database needs,
+<!--#else-->
+Blazor Auto, the first visit on the server and the next ones in the browser,
+<!--#endif-->
+and the CD compiles the WebAssembly app ahead of time (`bit aot-profile`).
 
 - **Should search engines find this app's pages?** Look at the project first. An app whose pages all sit behind
   sign-in, such as an admin panel or an internal tool, doesn't need them, and that takes no question. Ask only when
   the app has public pages whose value depends on being found - products, articles, a landing page - and make clear
   you mean this app's own pages: the user may already run another site, on WordPress for instance, that this choice
   doesn't touch.
-- **Not needed** (the template's default): Server.Web hosts the WebAssembly app without prerendering. A visitor
-  downloads the app once, and the server does little work per request. If the user wants the interface itself served
-  from a CDN, the standalone client (`src/Client/Boilerplate.Client.Web`) can go to Cloudflare Pages or Azure Static
-  Web Apps, and it ships `_headers` and `staticwebapp.config.json` for them. But that is one more deployment: the API
-  stays on the VM, `ServerAddress` becomes the API's absolute address with the static site's origin in
-  `TrustedOrigins`, and the sitemaps, the per-page titles and real 404 pages are gone. Recommend it only when that
-  trade is worth it to the user.
+- **Not needed** (the template's default): prerendering stays off and `self.mode` stays `NoPrerender`. If the user
+  wants the interface itself served from a CDN, the standalone client (`src/Client/Boilerplate.Client.Web`) can go to
+  Cloudflare Pages or Azure Static Web Apps, and it ships `_headers` and `staticwebapp.config.json` for them. But that
+  is one more deployment: the API stays on the VM, `ServerAddress` becomes the API's absolute address with the static
+  site's origin in `TrustedOrigins`, and the sitemaps, the per-page titles and real 404 pages are gone. Recommend it
+  only when that trade is worth it to the user.
 - **Needed**: prerendering on (`WebAppRender:PrerenderEnabled`), so crawlers and link previews get each page's title,
-  description and structured data, and visitors see the page before the app has loaded. It costs server work on every
+  description and structured data, and visitors see the page before the app has loaded, with `self.mode` at
+  `InitialPrerender`, or `AlwaysPrerender` to prerender every load, not only the first. It costs server work on every
   first visit, so cache the public pages:
 <!--#if (cloudflare == true)-->
     - **Cloudflare's edge cache** (`ResponseCaching:EnableCdnEdgeCaching`), the recommendation when traffic is large or
@@ -250,8 +258,8 @@ business, and only what the project doesn't answer by itself.
 - Pages that differ per tenant stay out of the edge cache (`UserAgnostic`).
 <!--#endif-->
 - The landing page (`src/LandingPage`), when the user deploys it, runs as Blazor WebAssembly (`WebAppRender:BlazorMode`
-  in its settings) whatever this decides for the app, so a visitor holds no connection to the server. It is always
-  prerendered, since being found is what it is for.
+  in its settings), so a visitor holds no connection to the server. It is always prerendered, since being found is
+  what it is for.
 <!--#if (cloudflare == true)-->
   Its pages set no cookies and a short shared cache lifetime, so the cache rule of section 8 serves them from the edge.
 - The Workbench (`src/Workbench`), when the user deploys it, runs as Blazor Server, the only mode it has, and only on
@@ -459,7 +467,7 @@ have taken requests, so a failure from then on leaves the database ahead and und
   the Test CD runs on a `test-<commit>` tag, and the Production CD on a `v<Version>` tag of `main`.
 - Set every variable and secret the CD reads for this project's options (section 6).
 - Carry what section 4 decided into the settings: prerendering and the caching flags, each a secret of its own
-  (section 6).
+  (section 6), and `self.mode` into `service-worker.published.js`.
 - If section 4 chose a static host for the client, add a job that publishes `src/Client/Boilerplate.Client.Web` and
   uploads its `wwwroot` there.
 - The first deployment needs the project's first migration, which `bit new` creates as `Initial`.
