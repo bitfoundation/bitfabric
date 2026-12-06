@@ -11,9 +11,6 @@ public partial class AppHomeFilmDialog
     /// <summary>The film player's component, once the films' library is loaded (See AppHomePageBase.Explain).</summary>
     [Parameter] public Type? FilmType { get; set; }
 
-    /// <summary>Whether the home page's onboarding opened it, rather than the visitor.</summary>
-    [Parameter] public bool IsOnboarding { get; set; }
-
     [Parameter] public EventCallback OnClose { get; set; }
 
     private async Task Changed(bool isOpen)

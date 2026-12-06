@@ -4,14 +4,12 @@ namespace Bit.Fabric.Workbench.Infrastructure.Services.StandIns;
 
 /// <summary>
 /// Where the tours keep their progress here. A view's tours keep it in memory, per view, and never in the browser, which every
-/// view of a Workbench shares. The app's home page shows its onboarding on a visitor's first visit only, and the app tells one
-/// from the tour's record in the browser; a view of it is the visit its Visit switch names instead, so two views side by side
-/// can be a first visit and a returning visitor at once, and a reload starts the first visit over, as a design view keeps
-/// nothing. The Workbench's own guides, whose ids start with <see cref="WorkbenchGuidePrefix"/>, are the Workbench's rather
-/// than a view's, so the browser keeps theirs, as Bonboarding does by default: a guide shown once, like the Progress page's,
-/// stays put away after a reload. The Workbench's tour keeps no progress at all (Persist = false).
+/// view of a Workbench shares, so a reload shows them again, as a design view keeps nothing. The Workbench's own guides, whose
+/// ids start with <see cref="WorkbenchGuidePrefix"/>, are the Workbench's rather than a view's, so the browser keeps theirs,
+/// as Bonboarding does by default: a guide shown once, like the Progress page's, stays put away after a reload. The
+/// Workbench's tour keeps no progress at all (Persist = false).
 /// </summary>
-public sealed class WorkbenchOnboardingStore(WorkbenchScenarioState scenarioState, BonboardingBrowserStore browser) : IBonboardingStore, IBonboardingStoreEvents
+public sealed class WorkbenchOnboardingStore(BonboardingBrowserStore browser) : IBonboardingStore, IBonboardingStoreEvents
 {
     public const string WorkbenchGuidePrefix = "workbench-";
 
@@ -24,20 +22,7 @@ public sealed class WorkbenchOnboardingStore(WorkbenchScenarioState scenarioStat
         remove => browser.Changed -= value;
     }
 
-    public async ValueTask<BonboardingRecord?> GetAsync(string tourId, CancellationToken cancellationToken = default)
-    {
-        if (IsWorkbenchGuide(tourId))
-            return await browser.GetAsync(tourId, cancellationToken);
-
-        if (await records.GetAsync(tourId, cancellationToken) is { } record)
-            return record;
-
-        // A returning visitor's browser holds the finished tour, so the home page doesn't show it again.
-        if (tourId is AppHomeOnboarding.Id && scenarioState.Scenario.GetSwitch(HomeHost.VisitSwitch) is not HomeHost.FirstVisit)
-            return new() { TourId = tourId, Version = AppHomeOnboarding.Version, Completed = true, CompletedAt = DateTimeOffset.UnixEpoch, UpdatedAt = DateTimeOffset.UnixEpoch };
-
-        return null;
-    }
+    public ValueTask<BonboardingRecord?> GetAsync(string tourId, CancellationToken cancellationToken = default) => IsWorkbenchGuide(tourId) ? browser.GetAsync(tourId, cancellationToken) : records.GetAsync(tourId, cancellationToken);
 
     public ValueTask SetAsync(BonboardingRecord record, CancellationToken cancellationToken = default) => IsWorkbenchGuide(record.TourId) ? browser.SetAsync(record, cancellationToken) : records.SetAsync(record, cancellationToken);
 

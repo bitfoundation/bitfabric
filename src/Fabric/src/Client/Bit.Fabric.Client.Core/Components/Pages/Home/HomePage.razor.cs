@@ -11,22 +11,8 @@ namespace Bit.Fabric.Client.Core.Components.Pages.Home;
 /// </summary>
 public partial class HomePage
 {
-    protected override async Task OnAfterFirstRenderAsync()
-    {
-        await base.OnAfterFirstRenderAsync();
-
-        await StartOnboarding();
-    }
-
     /// <summary>Counts a click on one of the page's calls to action (See SiteMetrics.CallToAction).</summary>
     private static void Cta(string action, string place) => SiteMetrics.CallToAction("home", action, place);
-
-    protected override async ValueTask DisposeAsync(bool disposing)
-    {
-        StopWatchingOnboarding();
-
-        await base.DisposeAsync(disposing);
-    }
 
     /// <summary>
     /// The site itself, as JSON-LD: the Organization behind it with the company's details, the
@@ -93,7 +79,7 @@ public partial class HomePage
         }.ToJsonString();
     }
 
-    /// <summary>The three values of the hero, which the onboarding's first step points at.</summary>
+    /// <summary>The three values of the hero.</summary>
     private (string Icon, string Title)[] Pills =>
     [
         (BitIconName.Lock, Localizer[nameof(AppStrings.AppHomePrivacyFirst)]),
@@ -112,7 +98,7 @@ public partial class HomePage
 
     /// <summary>
     /// What every project starts with, as ten cards, each playing the film its id names (See AppHomeFilms), but the status
-    /// notice's, which has a note. The website's is the one the onboarding plays. Every other feature, with its own card and
+    /// notice's, which has a note. Every other feature, with its own card and
     /// film, is on /features. Payments name Stripe, Google Play and the App Store with nothing beside them, as /features
     /// shows them (bitfabric-internal/specs/home-page.md, 2026-11-30).
     /// </summary>

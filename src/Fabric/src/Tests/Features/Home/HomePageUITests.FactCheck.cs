@@ -15,7 +15,6 @@ public partial class HomePageUITests
 
         await Page.GotoAsync(server.WebAppAddress.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
-        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.TourSkip }).ClickAsync();
 
         var band = Page.Locator(".afc");
         await Expect(band.GetByRole(AriaRole.Heading, new() { Name = AppStrings.AppHomeFactCheckTitle })).ToBeVisibleAsync();

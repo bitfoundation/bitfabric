@@ -46,8 +46,6 @@
         <BlazorWebAssemblyLazyLoad Include="Bit.Bmage.Blazor.wasm" />
         <!-- The home page's films, loaded the first time one opens -->
         <BlazorWebAssemblyLazyLoad Include="Bit.Fabric.Client.Films.wasm" />
-        <!-- Loaded with the films for the home page's onboarding, on a first visit only; its switch is on in Client.Core -->
-        <BlazorWebAssemblyLazyLoad Include="Bit.Bonboarding.wasm" />
         <!-- The home page's two pictures, loaded once the page is interactive -->
         <BlazorWebAssemblyLazyLoad Include="Bit.Fabric.Client.Diagrams.wasm" />
         <BlazorWebAssemblyLazyLoad Include="Bit.Blow.wasm" />

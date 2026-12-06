@@ -17,7 +17,7 @@
 </AppPageData>
 
 <div class="ah-page">
-    <section class="ah-hero" @ref="hero">
+    <section class="ah-hero">
         @* bit Fabric 11's news, the small pill above the title (bitfabric-internal/specs/home-page.md, 2026-11-30) *@
         <AppReleaseNews />
         <span class="ah-eyebrow">bit Fabric</span>
@@ -42,7 +42,7 @@
         <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary" Class="ah-hero-fine">
             @Localizer[nameof(AppStrings.AppHomeStartingIsFree)]
         </BitText>
-        <ul class="ah-pills" aria-label="@Localizer[nameof(AppStrings.AppHomeWhatWeAdd)]" data-bonboarding-anchor="home-why">
+        <ul class="ah-pills" aria-label="@Localizer[nameof(AppStrings.AppHomeWhatWeAdd)]">
             @foreach (var (icon, title) in Pills)
             {
                 <li><BitIcon IconName="@icon" />@title</li>
@@ -209,4 +209,4 @@
     </div>
 </div>
 
-<AppHomeFilmDialog Playing="playing" FilmType="filmType" IsOnboarding="isOnboardingFilm" OnClose="WrapHandled(CloseFilm)" />
+<AppHomeFilmDialog Playing="playing" FilmType="filmType" OnClose="WrapHandled(CloseFilm)" />
