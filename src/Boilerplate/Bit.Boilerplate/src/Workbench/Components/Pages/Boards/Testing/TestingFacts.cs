@@ -415,7 +415,6 @@ public static class TestingFacts
         """, [6, 9, 11]);
 
     public static readonly GuideExcerpt PageTest = new(AppPageTestFile, """
-        [DoNotParallelize]
         public class AppPageTest : PageTest
         {
             private static readonly TimeSpan defaultTimeout = TimeSpan.FromMinutes(1);
@@ -436,7 +435,7 @@ public static class TestingFacts
                     await CloseStatusNotices(Context);
                 }
             }
-        """, [1, 4, 9, 10, 14, 19]);
+        """, [3, 8, 9, 13, 18]);
 
     public static readonly GuideExcerpt Video = new(AppPageTestFile, """
         public override BrowserNewContextOptions ContextOptions()
@@ -459,7 +458,7 @@ public static class TestingFacts
         """, [7, 15]);
 
     public static readonly GuideExcerpt BunitContext = new(AppTestServerFile, """
-        public BunitContext CreateBunitContext()
+        public BunitContext CreateBunitContext(Action<IServiceCollection>? configureServices = null)
         {
             var ctx = new BunitContext();
 
@@ -474,12 +473,13 @@ public static class TestingFacts
             }
 
             ctx.Services.AddScoped<IStorageService, TestStorageService>();
+            configureServices?.Invoke(ctx.Services);
             ctx.SetRendererInfo(new RendererInfo("Server", isInteractive: true));
             ctx.RenderTree.Add<AppBitParams>();
 
             return ctx;
         }
-        """, [5, 9, 12, 15, 17]);
+        """, [5, 9, 12, 15, 18]);
 
     public static readonly GuideExcerpt BunitExample = new(BunitExampleFile, """
         [TestMethod, TestCategory("FastTest")]

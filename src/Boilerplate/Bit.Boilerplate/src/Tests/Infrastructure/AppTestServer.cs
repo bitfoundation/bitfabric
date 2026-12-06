@@ -79,7 +79,7 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
     /// and the settings a deployment has to set from <see cref="DeploymentSettings"/>.
     /// <para>
     /// <see cref="AppEnvironment"/> is one value for the whole test process, and Build sets it, so a test that builds a
-    /// server outside Development is [DoNotParallelize], as every <see cref="AppPageTest"/> already is.
+    /// server outside Development is [DoNotParallelize].
     /// </para>
     /// </summary>
     public string EnvironmentName { get; init; } = Environments.Development;

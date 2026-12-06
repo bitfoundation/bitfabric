@@ -29,7 +29,7 @@ architecture or a report, is a board, in the Workbench's Boards section: the **b
   host, and poll its URL with a capped retry loop:
   `dotnet watch --non-interactive --artifacts-path ../../artifacts/workbench`. The artifacts path keeps its build output
   apart from every other build of it and of the projects it uses, like the editor's whole-solution build or the
-  Workbench's tests, which it would otherwise hold locked (`MSB3027`), so they build while it runs; it costs one build of
+  tests, which it would otherwise hold locked (`MSB3027`), so they build while it runs; it costs one build of
   its own on the first start.
 - **It runs on its own, with `dotnet watch` in `src/Workbench`, never from Aspire.** A public link to it is one
   `bit share` makes: pointed at the Workbench `dotnet watch` runs when it is for the user's own review from another
