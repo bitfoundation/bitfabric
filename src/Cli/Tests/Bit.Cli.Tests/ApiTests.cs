@@ -45,6 +45,7 @@ public class ApiTests
         CollectionAssert.AreEqual(new[] { "openapi/1.1.0.json", "openapi/1.2.0.json" }, compared);
         Assert.IsTrue(host.Runner.Calls.Where(c => c.FileName == Oasdiff.ExecutablePath(host.Environment)).All(c => c.Arguments.SequenceEqual(["breaking", c.Arguments[1], "openapi/current.json", "--format", "json", "--severity-levels", c.Arguments[6]])));
         StringAssert.Contains(File.ReadAllText(host.Runner.Calls.Last().Arguments[6]), "response-optional-property-removed ERR");
+        StringAssert.Contains(File.ReadAllText(host.Runner.Calls.Last().Arguments[6]), "response-required-property-removed ERR");
 
         var output = host.FlatOutput;
         StringAssert.Contains(output, "It supports the apps from 1.1.0 on: Android 1.1.0, iOS 1.2.0, macOS 1.2.0, Windows 1.2.0, web 1.3.0");
