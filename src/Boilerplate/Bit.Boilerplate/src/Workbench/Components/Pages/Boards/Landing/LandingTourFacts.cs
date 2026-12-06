@@ -134,7 +134,7 @@ public static class LandingTourFacts
         [
             new GuideText("Every page has its own title, description, canonical link, language alternates, preview image and structured data (the organization, the app, the FAQ), set with `LandingHead`. The server writes `sitemap.xml`, `robots.txt` and `llms.txt` from the pages' routes, so a new page needs no entry:"),
             new GuideCode(LandingFacts.SitemapPages),
-            new GuideText("A page that search engines shouldn't list passes `NoIndex` to its `LandingHead`, as the waitlist's confirm and unsubscribe pages do, and is left out of `Pages` by its route, so a new one needs a line there too."),
+            new GuideText("A page that search engines shouldn't list, like the waitlist's confirm and unsubscribe pages, passes `NoIndex` to its `LandingHead` and carries `@attribute [NoIndex]`, which leaves it out of `Pages`. The landing page's tests fail when the two disagree on a page."),
             new GuideList(
                 "`Site:AllowIndexing` is on only in `appsettings.Production.json`. Everywhere else every response carries `X-Robots-Tag: noindex, nofollow`, so Development and Test stay out of search results.",
                 "`Site:GoogleSiteVerification` and `Site:BingSiteVerification` add the search consoles' verification tags.",

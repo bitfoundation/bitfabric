@@ -144,7 +144,7 @@ public partial class DiagnosticReport
             runtime.AppendLine($"IsDynamicCodeCompiled: {RuntimeFeature.IsDynamicCodeCompiled}");
             runtime.AppendLine($"IsDynamicCodeSupported: {RuntimeFeature.IsDynamicCodeSupported}");
             runtime.AppendLine($"Is Aot: {AppPlatform.IsAot}");
-            runtime.AppendLine($"Privilaged process: {Environment.IsPrivilegedProcess}");
+            runtime.AppendLine($"Privileged process: {Environment.IsPrivilegedProcess}");
 
             if (GC.GetConfigurationVariables().TryGetValue("ServerGC", out var serverGC))
                 runtime.AppendLine($"ServerGC: {serverGC}");

@@ -285,7 +285,7 @@ public partial class AppComponentBase : OwningComponentBase, IAsyncDisposable
         }
         finally
         {
-            await DisposeAsyncCore(); // Would dispose OwiningComponentBase's ScopedServices
+            await DisposeAsyncCore(); // Would dispose OwningComponentBase's ScopedServices
         }
     }
 

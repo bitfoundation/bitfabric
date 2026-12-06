@@ -8,8 +8,9 @@
     <File Path=".editorconfig" />
     <File Path=".gitignore" />
     <File Path=".vsconfig" />
-	<File Path="AGENTS.md" />
+    <File Path="AGENTS.md" />
     <File Path="Clean.bat" />
+    <File Path="Clean.sh" />
     <File Path="global.json" />
     <File Path="vs-spell.dic" />
     <File Path=".vscode/mcp.json" />

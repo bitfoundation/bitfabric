@@ -236,14 +236,15 @@ public static class LandingFacts
         """, [1, 7, 8]);
 
     public static readonly GuideExcerpt SitemapPages = new(SeoFile, """
-        // Every page with a fixed route, so a new page needs no entry here; noindex pages must be filtered out too
+        // Every page with a fixed route, so a new page needs no entry here, except the pages marked [NoIndex]
         public static string[] Pages => field ??= [.. typeof(Client.Program).Assembly.ExportedTypes
+            .Where(type => type.GetCustomAttribute<NoIndexAttribute>() is null)
             .SelectMany(type => type.GetCustomAttributes<RouteAttribute>())
             .Select(route => route.Template)
-            .Where(template => template.Contains('{') is false && template is not LandingRoutes.NotFound && template.Contains("/waitlist/") is false)
+            .Where(template => template.Contains('{') is false)
             .Distinct()
             .Order(StringComparer.Ordinal)];
-        """, [2, 3, 5]);
+        """, [2, 3, 4]);
 
     public static readonly GuideExcerpt Cultures = new(CulturesFile, """
         public static CultureInfo Default => field ??= new CultureInfo("en-US");

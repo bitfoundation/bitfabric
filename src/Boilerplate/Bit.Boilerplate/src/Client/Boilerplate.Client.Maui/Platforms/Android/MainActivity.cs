@@ -151,7 +151,7 @@ public partial class MainActivity : MauiAppCompatActivity
     {
         base.OnNewIntent(intent);
 
-        if (intent!.Action is Intent.ActionView) // Handling universal deep links handling when the is running.
+        if (intent!.Action is Intent.ActionView) // Handles universal deep links while the app is running.
         {
             OpenDeepLink(intent);
         }

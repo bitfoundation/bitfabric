@@ -14,7 +14,7 @@ public sealed class FileWatcherService : IDisposable
     /// </summary>
     private static readonly Dictionary<string, string[]> targetsByFilePattern = new()
     {
-        { "*.scss", ["BuildCssFiles"] }, // Checkout <Target Name="BuildCssFiles" ... in Bit.Fabric.Client.Core.csproj
+        { "*.scss", ["BuildCssFiles"] }, // Check out <Target Name="BuildCssFiles" ... in Bit.Fabric.Client.Core.csproj
         { "*.ts", ["BuildJavaScript"] },
         { "*.resx", ["PrepareResources"] }
     };

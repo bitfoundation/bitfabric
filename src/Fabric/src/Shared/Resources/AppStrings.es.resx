@@ -949,13 +949,13 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="EnablePasswordless" xml:space="preserve">
     <value>Habilitar inicio de sesión sin contraseña</value>
   </data>
-  <data name="EnablePasswordlessSucsessMessage" xml:space="preserve">
+  <data name="EnablePasswordlessSuccessMessage" xml:space="preserve">
     <value>Inicio de sesión sin contraseña habilitado exitosamente</value>
   </data>
   <data name="DisablePasswordless" xml:space="preserve">
     <value>Deshabilitar inicio de sesión sin contraseña</value>
   </data>
-  <data name="DisablePasswordlessSucsessMessage" xml:space="preserve">
+  <data name="DisablePasswordlessSuccessMessage" xml:space="preserve">
     <value>Inicio de sesión sin contraseña deshabilitado exitosamente</value>
   </data>
   <data name="Clear" xml:space="preserve">

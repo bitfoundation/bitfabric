@@ -213,7 +213,7 @@ public static partial class Program
 
     /// <summary>
     /// This allows other backends to retrieve the OpenID Connect configuration and the public key for validating JWT tokens issued by this server.
-    /// Checkout AppCertificate.md for more information.
+    /// Check out AppCertificate.md for more information.
     /// </summary>
     public static WebApplication MapOpenIdConfiguration(this WebApplication app)
     {
