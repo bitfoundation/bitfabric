@@ -1,7 +1,7 @@
 namespace Boilerplate.Tests.Internal.Features.WellKnown;
 
 /// <summary>
-/// The app links every web deployment publishes under /.well-known/ - Client.Web's wwwroot/.well-known, served by
+/// The app links the static hosts publish under /.well-known/ (what Server.Web serves is src/Tests' WellKnownFilesAreServed) - Client.Web's wwwroot/.well-known, served by
 /// Server.Web's /.well-known branch or by the Static Web App: assetlinks.json (Android App Links) and
 /// apple-app-site-association (iOS universal links and Handoff). Without them, a link to the site opens the browser
 /// instead of the installed app.
@@ -18,9 +18,6 @@ public partial class WellKnownTests
     public TestContext TestContext { get; set; } = default!;
 
     [TestMethod]
-    [DataRow(App.AdminPanel, DisplayName = "AdminPanel (Server.Web)")]
-    [DataRow(App.Todo, DisplayName = "Todo (Server.Web)")]
-    [DataRow(App.Sales, DisplayName = "Sales (Server.Web)")]
     [DataRow(App.AdminPanelWasmStandalone, DisplayName = "AdminPanelWasmStandalone (Static Web App)")]
     [DataRow(App.TodoAot, DisplayName = "TodoAot (Static Web App)")]
     [DataRow(App.TodoSmall, DisplayName = "TodoSmall (Static Web App)")]
@@ -44,9 +41,6 @@ public partial class WellKnownTests
     }
 
     [TestMethod]
-    [DataRow(App.AdminPanel, DisplayName = "AdminPanel (Server.Web)")]
-    [DataRow(App.Todo, DisplayName = "Todo (Server.Web)")]
-    [DataRow(App.Sales, DisplayName = "Sales (Server.Web)")]
     [DataRow(App.AdminPanelWasmStandalone, DisplayName = "AdminPanelWasmStandalone (Static Web App)")]
     [DataRow(App.TodoAot, DisplayName = "TodoAot (Static Web App)")]
     [DataRow(App.TodoSmall, DisplayName = "TodoSmall (Static Web App)")]
@@ -79,7 +73,6 @@ public partial class WellKnownTests
     /// Static Web Apps behavior (See Security headers.md, finding 2) is reported as what it is.
     /// </summary>
     [TestMethod]
-    [DataRow(App.AdminPanel, DisplayName = "AdminPanel (Server.Web)")]
     [DataRow(App.AdminPanelWasmStandalone, DisplayName = "AdminPanelWasmStandalone (Static Web App)")]
     public async Task AppleAppSiteAssociation_Should_BeServedAsJson(App app)
     {

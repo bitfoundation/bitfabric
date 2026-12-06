@@ -1,268 +1,174 @@
 //+:cnd:noEmit
 using Bit.Bmage;
+using System.Collections.Concurrent;
 using System.Net.Http.Headers;
+using Microsoft.AspNetCore.OutputCaching;
 using Boilerplate.Shared.Features.Products;
 using Boilerplate.Shared.Features.Categories;
 using Boilerplate.Shared.Features.Attachments;
+using Boilerplate.Server.Api.Infrastructure.Services;
+using Boilerplate.Server.Shared.Infrastructure.Services;
 
 namespace Boilerplate.Tests.Features.Products;
 
 /// <summary>
-/// The product image is uploaded on file-pick, which means it is uploaded <b>before</b> the product row exists on the
-/// Add path and <b>behind the client's back</b> on the Edit path. Making <c>HasPrimaryImage</c> server-owned - the
-/// right call, and what <c>[MapperIgnoreTarget]</c> on <c>ProductsMapper</c> enforces - broke both of those:
-/// <list type="bullet">
-/// <item>On <b>Add</b>, <c>UploadAttachment</c>'s flag write is guarded by <c>if (product is not null)</c> and the row
-/// does not exist yet, while the mapper drops the client's copy of the flag. The blob and both <c>Attachment</c> rows
-/// were written and then referenced by nothing: the product showed a placeholder forever.</item>
-/// <item>On <b>Edit</b>, the upload's own <c>SaveChangesAsync</c> advances <c>Version</c>. The page held the
-/// pre-upload DTO, so the next PUT carried a stale token and was rejected with a conflict - permanently, since
-/// retrying resent the same value.</item>
-/// <item>Deleting the product removed neither the <c>Attachment</c> rows nor the blobs. <c>Attachment</c> has no
-/// foreign key to <c>Product</c> (its key is <c>{ Id, Kind }</c>), so nothing cascades, and the image stayed
-/// downloadable from the anonymous <c>GetAttachment</c> endpoint after the product was gone.</item>
-/// </list>
-/// All three are invisible to a happy-path test that never uploads an image, and all three need the real
-/// upload endpoint rather than a database write, because the whole defect lives in what that endpoint does or
-/// does not stamp on the product row.
+/// <c>DoNotParallelize</c>: products are created through the real <c>ProductController.Create</c>, whose ShortId comes
+/// from a coarse clock reading on a provider without its sequence, so two creates close together collide.
 /// </summary>
-/// <remarks>
-/// <c>DoNotParallelize</c> because these tests create products through the real <c>ProductController.Create</c>, and on
-/// a provider without the ShortId sequence that value comes from a coarse clock reading (See <c>Product.ShortId</c>) -
-/// two creates close enough together collide on its unique index. Serialising the class puts a server boot between
-/// them. The demo-grade generator is deliberate; the tests must not be what forces it to be more than that.
-/// </remarks>
-[TestClass, TestCategory("IntegrationTest"), DoNotParallelize]
-public partial class ProductImageLifecycleTests
+[TestClass, DoNotParallelize]
+public class ProductImageLifecycleTests
 {
-    // Seeded tenant-admin of the default (fallback) tenant; holds ProductCatalog_Manage. See UserConfiguration.
-    private const string TenantAdminEmail = "store-admin@bitfabric.co";
-    private const string Password = "12345678";
-
     public TestContext TestContext { get; set; } = default!;
 
     /// <summary>
-    /// The Add path, in the order the page actually performs it: upload first, create second. The product must come
-    /// back with <c>HasPrimaryImage</c> true and its image must be served - proving the server adopted the attachment
-    /// rather than trusting (or dropping) the client's flag.
+    /// A product's picture follows it: the picture uploaded on the new-product form, before the product exists, ends up on
+    /// it; a picture changed while the form is open moves the product's version, so the form's stale save is refused
+    /// rather than overwriting, and saves once re-read; a replaced or removed picture is purged from the caches that serve
+    /// it, or shoppers keep seeing it; and deleting the product deletes its picture, which nothing else would, so it isn't
+    /// served forever at an address the shop already handed out.
     /// </summary>
     [TestMethod]
-    public async Task CreatingAProductAfterUploadingItsImage_Should_AdoptTheImage()
+    public async Task ProductImageLifecycle()
     {
-        await using var server = await StartServer();
-        await using var client = server.CreateAppClient();
+        var recorder = new RecordingOutputCacheStore();
 
-        await SignIn(client);
+        await using var server = new AppTestServer();
+        await server.Build(
+            configureTestApiAppServices: services =>
+            {
+                services.RemoveAll<IOutputCacheStore>();
+                services.AddSingleton<IOutputCacheStore>(recorder);
+            },
+            configureTestConfiguration: configuration =>
+            {
+                // With a chat key the image analysis refuses a solid colour square as no car.
+                configuration["AI:OpenAI:ChatApiKey"] = null;
+                // The Cache-Tag a purge is compared with is only written for a response the edge may keep.
+                configuration["ResponseCaching:EnableCdnEdgeCaching"] = "true";
+            }).Start(TestContext.CancellationToken);
+
+        await using var client = server.CreateAppClient();
+        string email = TestData.DefaultTestEmail, password = TestData.DefaultTestPassword;
+        //#if (multitenant == true)
+        // The seeded store admin of the default store: a privileged session, a selected store and ProductCatalog_Manage.
+        (email, password) = ("store-admin@bitfabric.co", "12345678");
+        //#endif
+        Assert.IsFalse(await client.AuthManager.SignIn(new() { Email = email, Password = password }, TestContext.CancellationToken), "The admin is asked for a second factor.");
 
         var products = client.GetController<IProductController>();
         var httpClient = client.HttpClient;
+        var categoryId = (await client.GetController<ICategoryController>().Get(TestContext.CancellationToken)).First().Id;
 
-        // Exactly what AddOrEditProductPage does: the id is minted client-side and the upload is posted against it
-        // while no such product row exists.
+        // As the new-product form does it: the id minted on the client, the picture uploaded before the product exists.
         var productId = Guid.CreateSequentialGuid();
-        var name = $"adopt-image-{Guid.NewGuid():N}";
+        await UploadImage(httpClient, productId, TestImageFactory.Red);
 
-        await UploadProductImage(httpClient, productId, SolidImage(TestImageFactory.Red));
-
-        var created = await products.Create(await NewProductDto(client, productId, name), TestContext.CancellationToken);
-
-        try
+        var product = await products.Create(new ProductDto
         {
-            Assert.IsTrue(created.HasPrimaryImage,
-                "The image was uploaded before the row existed, so nothing but Create can adopt it. False here means " +
-                "the blob and both Attachment rows are referenced by nothing and the product renders a placeholder.");
-
-            Assert.IsNotNull(created.GetPrimaryMediumImageUrl(server.WebAppAddress),
-                "HasPrimaryImage is the only thing gating the image URL, so a false flag hides an image that is really there.");
-
-            var served = await httpClient.GetByteArrayAsync(
-                $"api/v1/Attachment/GetAttachment/{productId}/{AttachmentKind.ProductPrimaryImageMedium}", TestContext.CancellationToken);
-            Assert.IsGreaterThan(0, served.Length, "The adopted image must actually be downloadable.");
-
-            // The response is projected from the database rather than mapped off the tracked entity; a mapped one
-            // reads Category, a navigation Create never loads, and reports null.
-            Assert.IsNotNull(created.CategoryName, "Create's response must carry the category name it was given an id for.");
-        }
-        finally
-        {
-            await DeleteProduct(products, created);
-        }
-    }
-
-    /// <summary>
-    /// The Edit path. Uploading an image onto an existing product writes the flag server-side, which moves the row's
-    /// concurrency token; a client that kept its pre-upload copy can then never save again. The assertions pin both
-    /// halves - that the stale token really is rejected (so the page must re-read), and that re-reading makes the save
-    /// work - because a fix that skipped the re-read would still pass the second one alone.
-    /// </summary>
-    [TestMethod]
-    public async Task UploadingAnImageOntoAnExistingProduct_Should_MoveTheConcurrencyStamp()
-    {
-        await using var server = await StartServer();
-        await using var client = server.CreateAppClient();
-
-        await SignIn(client);
-
-        var products = client.GetController<IProductController>();
-        var httpClient = client.HttpClient;
-
-        var name = $"stale-version-{Guid.NewGuid():N}";
-        var created = await products.Create(await NewProductDto(client, Guid.CreateSequentialGuid(), name), TestContext.CancellationToken);
-
-        try
-        {
-            Assert.IsFalse(created.HasPrimaryImage, "This product starts without an image, which is what makes the upload below an UPDATE.");
-
-            // The DTO the edit form is holding at this moment.
-            var staleDto = await products.Get(created.Id, TestContext.CancellationToken);
-
-            await UploadProductImage(httpClient, created.Id, SolidImage(TestImageFactory.Blue));
-
-            staleDto.Price = 51_000M;
-
-            await Assert.ThrowsExactlyAsync<ConflictException>(
-                () => products.Update(staleDto, TestContext.CancellationToken),
-                "The upload flipped HasPrimaryImage and therefore advanced Version. A PUT carrying the pre-upload " +
-                "Version must be rejected - if it is accepted, the optimistic-concurrency contract is not being enforced.");
-
-            // What HandleOnUploadComplete now does: re-read, exactly as RemoveProductImage always did.
-            var fresh = await products.Get(created.Id, TestContext.CancellationToken);
-            Assert.IsTrue(fresh.HasPrimaryImage, "The upload must have set the flag server-side.");
-            Assert.AreNotEqual(staleDto.Version, fresh.Version, "A stamp that does not move cannot reject anything.");
-
-            fresh.Price = 51_000M;
-            var updated = await products.Update(fresh, TestContext.CancellationToken);
-
-            Assert.AreEqual(51_000M, updated.Price, "After re-reading, the very same edit must go through.");
-            Assert.IsTrue(updated.HasPrimaryImage, "Updating an unrelated field must not drop the image.");
-        }
-        finally
-        {
-            await DeleteProduct(products, await products.Get(created.Id, TestContext.CancellationToken));
-        }
-    }
-
-    /// <summary>
-    /// Deleting a product must take its image with it. <c>Attachment</c> has no foreign key to <c>Product</c>, so
-    /// there is no cascade to rely on and the only proof is that the anonymous endpoint stops serving the blob.
-    /// </summary>
-    [TestMethod]
-    public async Task DeletingAProduct_Should_TakeItsImageWithIt()
-    {
-        await using var server = await StartServer();
-        await using var client = server.CreateAppClient();
-
-        await SignIn(client);
-
-        var products = client.GetController<IProductController>();
-        var httpClient = client.HttpClient;
-
-        var productId = Guid.CreateSequentialGuid();
-        await UploadProductImage(httpClient, productId, SolidImage(TestImageFactory.Green));
-
-        var created = await products.Create(
-            await NewProductDto(client, productId, $"delete-image-{Guid.NewGuid():N}"), TestContext.CancellationToken);
-
-        // Precondition: without this the assertions below would pass against a product that never had an image.
-        Assert.AreEqual(2, await CountAttachments(server, productId), "One upload writes the medium and the original kind.");
-
-        await products.Delete(created.Id, created.Version, TestContext.CancellationToken);
-
-        Assert.AreEqual(0, await CountAttachments(server, productId),
-            "The Attachment rows outlive the product unless Delete removes them - nothing cascades, the key is { Id, Kind }.");
-
-        // The app's HttpClient translates the server's ProblemDetails back into the original exception type
-        // (See ExceptionDelegatingHandler), so a 404 from GetAttachment arrives as ResourceNotFoundException.
-        await Assert.ThrowsExactlyAsync<ResourceNotFoundException>(
-            () => httpClient.GetByteArrayAsync(
-                $"api/v1/Attachment/GetAttachment/{productId}/{AttachmentKind.ProductPrimaryImageMedium}", TestContext.CancellationToken),
-            "GetAttachment is AllowAnonymous and gates only on the blob existing, so a blob left behind stays " +
-            "publicly downloadable at a URL the storefront already handed out.");
-    }
-
-    /// <summary>
-    /// The chat api key is cleared rather than left to whatever the machine happens to have configured.
-    /// <c>UploadAttachment</c> runs a ProductPrimaryImageMedium past <c>AnalyzeProductImageAgent</c>, which exists
-    /// only when that key is set (See <c>AddAppAIAgents</c>), and rejects with 400 anything the model does not
-    /// recognise as a car - which a solid colour square is not. Without this the whole class passes on a machine
-    /// with no key (CI) and fails on a developer's with one, for a reason that has nothing to do with what it
-    /// asserts. Tests that DO want the agents set a fake key the same way, from the other direction.
-    /// </summary>
-    private async Task<AppTestServer> StartServer()
-    {
-        var server = new AppTestServer();
-        await server.Build(configureTestConfiguration: configuration => configuration["AI:OpenAI:ChatApiKey"] = null)
-                    .Start(TestContext.CancellationToken);
-        return server;
-    }
-
-    /// <summary>
-    /// Signs the tenant-admin in on <paramref name="client"/>, so every controller created from that client
-    /// calls the server as her. ProductController demands a privileged session, a selected tenant and
-    /// ProductCatalog_Manage; a fresh password sign-in as a t-admin of the fallback tenant covers all three.
-    /// </summary>
-    private async Task SignIn(AppClient client)
-    {
-        var authManager = client.AuthManager;
-
-        var requiresTwoFactor = await authManager.SignIn(new()
-        {
-            Email = TenantAdminEmail,
-            Password = Password
-        }, TestContext.CancellationToken);
-
-        Assert.IsFalse(requiresTwoFactor, $"'{TenantAdminEmail}' is not expected to have two factor authentication enabled.");
-    }
-
-    private async Task<ProductDto> NewProductDto(AppClient client, Guid id, string name)
-    {
-        var categories = client.GetController<ICategoryController>();
-        var categoryId = (await categories.Get(TestContext.CancellationToken)).First().Id;
-
-        return new ProductDto
-        {
-            Id = id,
-            Name = name,
+            Id = productId,
+            Name = $"image-lifecycle-{Guid.NewGuid():N}",
             Price = 12_345M,
             CategoryId = categoryId,
             DescriptionText = "description",
             DescriptionHTML = "<p>description</p>"
-        };
+        }, TestContext.CancellationToken);
+
+        try
+        {
+            Assert.IsTrue(product.HasPrimaryImage, "The picture uploaded on the new-product form isn't on the product, which shows a placeholder forever.");
+
+            var imageUrl = $"api/v1/Attachment/GetAttachment/{productId}/{AttachmentKind.ProductPrimaryImageMedium}";
+
+            // What a shopper holds, and the tag a CDN stored it under. Anonymous: a member's answers are kept off the edge.
+            using var visitor = server.CreateRawHttpClient();
+            using var before = await visitor.GetAsync($"{imageUrl}?v={product.Version}", TestContext.CancellationToken);
+            before.EnsureSuccessStatusCode();
+            Assert.IsTrue(before.Headers.TryGetValues(AppResponseCachePolicy.CacheTagHeaderName, out var servedTag), "A product picture a CDN keeps names no tag to purge it by.");
+
+            var formBeforeTheUpload = await products.Get(productId, TestContext.CancellationToken);
+
+            recorder.Reset();
+            await UploadImage(httpClient, productId, TestImageFactory.Blue);
+
+            Assert.Contains(string.Concat(servedTag), recorder.EvictedTags, $"Shoppers keep seeing the replaced picture from the cache. Purged: [{string.Join(", ", recorder.EvictedTags)}]");
+
+            using (var after = await visitor.GetAsync($"{imageUrl}?cb={Guid.NewGuid():N}", TestContext.CancellationToken))
+            {
+                Assert.AreNotSequenceEqual(await before.Content.ReadAsByteArrayAsync(TestContext.CancellationToken), await after.Content.ReadAsByteArrayAsync(TestContext.CancellationToken),
+                    "The replaced picture is still the one served.");
+            }
+
+            formBeforeTheUpload.Price = 51_000M;
+            await Assert.ThrowsExactlyAsync<ConflictException>(() => products.Update(formBeforeTheUpload, TestContext.CancellationToken),
+                "A form opened before the picture changed overwrites the product.");
+
+            var reread = await products.Get(productId, TestContext.CancellationToken);
+            reread.Price = 51_000M;
+            var updated = await products.Update(reread, TestContext.CancellationToken);
+            Assert.AreEqual(51_000M, updated.Price, "Once re-read, the same edit is still refused.");
+            Assert.IsTrue(updated.HasPrimaryImage, "Saving another field drops the picture.");
+
+            recorder.Reset();
+            await client.GetController<IAttachmentController>().DeleteProductPrimaryImage(productId, TestContext.CancellationToken);
+            Assert.Contains(string.Concat(servedTag), recorder.EvictedTags, "Shoppers keep seeing the removed picture from the cache.");
+
+            await UploadImage(httpClient, productId, TestImageFactory.Green);
+            Assert.AreEqual(2, await CountAttachments(server, productId), "The product has no picture, so deleting it proves nothing.");
+
+            product = await products.Get(productId, TestContext.CancellationToken);
+            await products.Delete(productId, product.Version, TestContext.CancellationToken);
+
+            Assert.AreEqual(0, await CountAttachments(server, productId), "A deleted product's picture stays.");
+            await Assert.ThrowsExactlyAsync<ResourceNotFoundException>(() => httpClient.GetByteArrayAsync(imageUrl, TestContext.CancellationToken),
+                "A deleted product's picture is still served to anyone at its address.");
+        }
+        finally
+        {
+            try
+            {
+                var leftover = await products.Get(productId, CancellationToken.None);
+                await products.Delete(leftover.Id, leftover.Version, CancellationToken.None);
+            }
+            catch (Exception) { }
+        }
     }
 
-    /// <summary>A solid-colour PNG at least 512x512, which is the minimum the medium kind's resize accepts.</summary>
-    private static byte[] SolidImage(BmageRgba32 color, int size = 512)
-    {
-        return TestImageFactory.Solid(color, size, size);
-    }
-
-    private async Task UploadProductImage(HttpClient httpClient, Guid productId, byte[] imageBytes)
+    /// <summary>A solid colour, at the 512 pixels the medium kind needs at least.</summary>
+    private async Task UploadImage(HttpClient httpClient, Guid productId, BmageRgba32 color)
     {
         using var form = new MultipartFormDataContent();
-        using var fileContent = new ByteArrayContent(imageBytes);
+        using var fileContent = new ByteArrayContent(TestImageFactory.Solid(color, 512, 512));
         fileContent.Headers.ContentType = new MediaTypeHeaderValue("image/png");
-        form.Add(fileContent, "file", "product.png"); // The endpoint binds an IFormFile parameter named "file".
+        form.Add(fileContent, "file", "product.png");
 
-        using var response = await httpClient.PostAsync(
-            $"api/v1/Attachment/UploadProductPrimaryImage/{productId}", form, TestContext.CancellationToken);
+        using var response = await httpClient.PostAsync($"api/v1/Attachment/UploadProductPrimaryImage/{productId}", form, TestContext.CancellationToken);
         response.EnsureSuccessStatusCode();
     }
 
-    private async Task<int> CountAttachments(AppTestServer server, Guid attachmentId)
+    private async Task<int> CountAttachments(AppTestServer server, Guid productId)
     {
         await using var scope = server.ApiApp.Services.CreateAsyncScope();
-        var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
-        return await dbContext.Attachments.CountAsync(att => att.Id == attachmentId, TestContext.CancellationToken);
+        return await scope.ServiceProvider.GetRequiredService<AppDbContext>().Attachments.CountAsync(attachment => attachment.Id == productId, TestContext.CancellationToken);
     }
 
-    /// <summary>Best effort: a test that failed early must not take the cleanup down with it.</summary>
-    private async Task DeleteProduct(IProductController products, ProductDto product)
+    /// <summary>Records the tags evicted, which are the ones sent to the CDN too, and stores nothing.</summary>
+    private sealed class RecordingOutputCacheStore : IOutputCacheStore
     {
-        try
+        private readonly ConcurrentBag<string> evictedTags = [];
+
+        public string[] EvictedTags => [.. evictedTags];
+
+        public void Reset() => evictedTags.Clear();
+
+        public ValueTask EvictByTagAsync(string tag, CancellationToken cancellationToken)
         {
-            await products.Delete(product.Id, product.Version, CancellationToken.None);
+            evictedTags.Add(tag);
+            return ValueTask.CompletedTask;
         }
-        catch (Exception) { }
+
+        public ValueTask<byte[]?> GetAsync(string key, CancellationToken cancellationToken) => ValueTask.FromResult<byte[]?>(null);
+
+        public ValueTask SetAsync(string key, byte[] value, string[]? tags, TimeSpan validFor, CancellationToken cancellationToken) => ValueTask.CompletedTask;
     }
 }

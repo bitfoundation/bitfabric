@@ -3,7 +3,8 @@ using System.Text.RegularExpressions;
 namespace Boilerplate.Tests.Internal.Features.SecurityHeaders;
 
 /// <summary>
-/// The security baseline as the deployments actually answer it. Three places write it and must agree: Server.Shared's
+/// The security baseline as the static hosts answer it (Server.Web's and Server.Api's are src/Tests'
+/// SecurityHeadersOnEveryResponse). Three places write it and must agree: Server.Shared's
 /// UseSecurityHeaders (Server.Web and Server.Api), Client.Web's wwwroot/staticwebapp.config.json (Azure Static Web Apps)
 /// and wwwroot/_headers (Cloudflare Pages) - the static hosts never run the middleware, so they repeat every header.
 /// </summary>
@@ -27,15 +28,6 @@ public partial class SecurityHeadersTests
     public TestContext TestContext { get; set; } = default!;
 
     [TestMethod]
-    [DataRow(DeployedApps.AdminPanel, "en-US/", true, DisplayName = "AdminPanel page (Server.Web, App.razor)")]
-    [DataRow(DeployedApps.Todo, "en-US/", true, DisplayName = "Todo page (Server.Web, App.razor)")]
-    [DataRow(DeployedApps.AdminPanel, "en-US/oauth-consent", true, DisplayName = "AdminPanel OAuth consent page, which must not be framed (Server.Web, App.razor)")]
-    [DataRow(DeployedApps.Sales, "", false, DisplayName = "Sales culture redirect (302)")]
-    [DataRow(DeployedApps.Sales, "sitemap.xml", false, DisplayName = "Sales sitemap.xml")]
-    [DataRow(DeployedApps.Sales, "openapi/v1.json", false, DisplayName = "Sales OpenAPI document (integrated API)")]
-    [DataRow(DeployedApps.AdminPanelApi, "openapi/v1.json", false, DisplayName = "AdminPanelApi OpenAPI document")]
-    [DataRow(DeployedApps.AdminPanelApi, "scalar/v1", false, DisplayName = "AdminPanelApi Scalar page")]
-    [DataRow(DeployedApps.TodoApi, "e2e/route/that-does-not-exist", false, DisplayName = "TodoApi 404")]
     [DataRow(DeployedApps.AdminPanelWasmStandalone, "", false, DisplayName = "AdminPanelWasmStandalone index.html (Static Web App)")]
     [DataRow(DeployedApps.TodoAot, "_framework/blazor.webassembly.js", false, DisplayName = "TodoAot framework script (Static Web App)")]
     [DataRow(DeployedApps.TodoOffline, "offline-todo", false, DisplayName = "TodoOffline navigation fallback (Static Web App)")]
@@ -44,25 +36,6 @@ public partial class SecurityHeadersTests
         using var response = await Send(HttpMethod.Get, new Uri(new Uri(host), path));
 
         AssertBaseline(response, appWidePolicy);
-    }
-
-    /// <summary>
-    /// A model validation 400 goes through UseExceptionHandler, whose Response.Clear() drops every header written on the
-    /// way in - the reason UseSecurityHeaders writes them from OnStarting.
-    /// </summary>
-    [TestMethod]
-    [DataRow(DeployedApps.AdminPanelApi, DisplayName = "AdminPanelApi (standalone API)")]
-    [DataRow(DeployedApps.Sales, DisplayName = "Sales (integrated API)")]
-    public async Task ExceptionHandlerResponse_Should_StillCarryTheSecurityBaseline(string host)
-    {
-        using var request = new HttpRequestMessage(HttpMethod.Post, new Uri(new Uri(host), "api/v1/Identity/SignIn"))
-        {
-            Content = new StringContent("{}", System.Text.Encoding.UTF8, "application/json")
-        };
-        using var response = await Send(request);
-
-        Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode, "An empty sign in should be a validation error.");
-        AssertBaseline(response);
     }
 
     [TestMethod]
@@ -81,44 +54,10 @@ public partial class SecurityHeadersTests
     }
 
     /// <summary>
-    /// The app-wide policy: ContentSecurityPolicy.razor's, which App.razor sends instead of the baseline's. It is stricter
-    /// (default-src, script-src, connect-src ...). It must name the app's own API, or the app could not call it.
-    /// </summary>
-    [TestMethod]
-    [DataRow(App.Todo, DisplayName = "Todo (standalone API)")]
-    [DataRow(App.AdminPanel, DisplayName = "AdminPanel (standalone API)")]
-    [DataRow(App.Sales, DisplayName = "Sales (integrated API)")]
-    public async Task PrerenderedPage_Should_CarryTheAppWideCspHeader(App app)
-    {
-        using var response = await Send(HttpMethod.Get, new Uri(new Uri(DeployedApps.AddressOf(app)), "en-US/"));
-        var html = await response.Content.ReadAsStringAsync(TestContext.CancellationToken);
-
-        Assert.IsFalse(CspMetaTag().IsMatch(html), $"{app}'s prerendered page has a Content-Security-Policy meta tag, which turns off the browser's preload scanner.");
-
-        var policy = CspPolicies(response).Single();
-        Assert.Contains("default-src", policy, $"{app}'s prerendered page has no app-wide Content-Security-Policy header.");
-
-        var directives = policy
-            .Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-            .Select(d => d.Split(' ', 2))
-            .ToDictionary(d => d[0], d => d.Length > 1 ? d[1] : "");
-
-        Assert.AreEqual("'none'", directives["object-src"]);
-        Assert.AreEqual("'self'", directives["worker-src"]);
-        Assert.AreEqual("'self'", directives["frame-ancestors"]);
-        Assert.IsTrue(directives.ContainsKey("upgrade-insecure-requests"), "Production pages should upgrade insecure requests.");
-        Assert.Contains("'self'", directives["default-src"]);
-        Assert.Contains(DeployedApps.ApiOf(app), directives["connect-src"], $"{app} could not reach its own API.");
-        Assert.Contains(DeployedApps.ApiOf(app), directives["form-action"]);
-        Assert.AreEqual("same-origin-allow-popups", HeaderOf(response, "Cross-Origin-Opener-Policy"), "Social sign-in comes back through window.opener, so same-origin is out.");
-    }
-
-    /// <summary>
     /// staticwebapp.config.json and _headers both declare application/json for this extensionless file, and Server.Web
     /// serves it so (See Program.Middlewares' .well-known branch). Apple's validators expect JSON.
     /// </summary>
     [TestMethod]
-    [DataRow(DeployedApps.AdminPanel, DisplayName = "AdminPanel (Server.Web)")]
     [DataRow(DeployedApps.AdminPanelWasmStandalone, DisplayName = "AdminPanelWasmStandalone (Static Web App)")]
     public async Task AppleAppSiteAssociation_Should_BeServedAsJson(string host)
     {
@@ -131,9 +70,8 @@ public partial class SecurityHeadersTests
     }
 
     /// <param name="appWidePolicy">
-    /// A page App.razor renders carries the app-wide policy instead of the small one, which
-    /// <see cref="PrerenderedPage_Should_CarryTheAppWideCspHeader"/> checks directive by directive. Every other row keeps
-    /// the exact comparison, so a policy such as <c>default-src *</c> showing up there still fails.
+    /// A page App.razor renders carries the app-wide policy instead of the small one. Every other row keeps the exact
+    /// comparison, so a policy such as <c>default-src *</c> showing up there still fails.
     /// </param>
     private void AssertBaseline(HttpResponseMessage response, bool appWidePolicy = false)
     {

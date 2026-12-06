@@ -7,12 +7,11 @@ namespace Boilerplate.Tests.Internal.Features.PushNotification;
 
 /// <summary>
 /// Push is the one feature whose whole delivery path is third party - VAPID and the browser's push service, FCM, APNS -
-/// and none of it exists in process, so <c>Boilerplate.Tests</c> can only assert what is written down before the send:
-/// the row, and the toggle recorded while the browser DENIES the permission.
+/// and none of it exists in process, so <c>Boilerplate.Tests</c> asserts what happens up to the send: the row, the job
+/// a push request becomes, run against a stand-in sender, and the toggle recorded while the browser DENIES the permission.
 /// <para>
-/// What a deployment adds is everything up to the push service: whether it holds the keys at all, what the device
-/// context on the row looks like once the request has been through Cloudflare, and whether asking for a push actually
-/// puts a job on the queue and runs it. The delivery itself is the device's half, and belongs to
+/// What a deployment adds is whether it holds the keys at all, and what the device context on the row looks like once
+/// the request has been through Cloudflare. The delivery itself is the device's half, and belongs to
 /// <c>AndroidPushNotificationTests</c> - here a subscription is deliberately addressed to nobody.
 /// </para>
 /// </summary>
@@ -106,76 +105,6 @@ public class PushNotificationSubscriptionTests
 
         Assert.IsNull(await ReadSubscription(subscription.DeviceId!),
             $"{api} kept the row after the device unsubscribed, so it would keep being pushed to.");
-    }
-
-    /// <summary>
-    /// <c>TestPushNotificationSetup</c> is the welcome push a device gets the moment it subscribes, and it is the
-    /// shortest path through everything the server owns: the subscription is found, a job is enqueued for it, and
-    /// Hangfire runs that job. Only the hand-off to the push service is beyond this - the endpoint is deliberately
-    /// given a subscription addressed to nobody, so no real device is disturbed by a test run.
-    /// </summary>
-    [TestMethod]
-    public async Task AskingForTheWelcomePush_Should_EnqueueAndRunAJobForThatDeviceAlone()
-    {
-        DeployedApiClientProvider.SkipWithoutGlobalAdminCredentials();
-
-        var cancellationToken = TestContext.CancellationToken;
-        var subscription = NewBrowserSubscription();
-
-        var globalApiClient = await DeployedApiClientProvider.GetGlobalApiClient(cancellationToken);
-
-        await using var apiClient = DeployedApiClientProvider.CreateApiClientFor(DeployedApps.AdminPanelApi);
-        var pushNotificationController = apiClient.Services.GetRequiredService<IPushNotificationController>();
-
-        try
-        {
-            await pushNotificationController.Subscribe(subscription, cancellationToken);
-
-            var stored = await ReadSubscription(subscription.DeviceId!);
-            Assert.IsNotNull(stored, "The subscribe wrote no row, so there is nothing for the welcome push to be addressed to.");
-
-            // By the row's own id: the job's arguments carry the subscription ids it was given, so this both waits for
-            // the right job and proves the filter picked this device and not the hundred others on the deployment.
-            var marker = stored.Id.ToString();
-            var mcp = globalApiClient.McpClient!;
-            var before = await mcp.HangfireJobIds(marker, cancellationToken);
-
-            await pushNotificationController.TestPushNotificationSetup(subscription, cancellationToken);
-
-            var job = await mcp.WaitForHangfireJob(marker, before, cancellationToken);
-
-            Assert.Contains(nameof(Server.Api.Features.PushNotification.PushNotificationJobRunner), job.ToJsonString(), StringComparison.OrdinalIgnoreCase,
-                $"The job enqueued for this subscription is not the push runner: {job}");
-        }
-        finally
-        {
-            await Unsubscribe(DeployedApps.AdminPanelApi, subscription);
-        }
-    }
-
-    [TestMethod]
-    [DataRow(DeployedApps.AdminPanelApi, DisplayName = "AdminPanelApi")]
-    [DataRow(DeployedApps.TodoApi, DisplayName = "TodoApi")]
-    [DataRow(DeployedApps.Sales, DisplayName = "Sales (integrated API)")]
-    public async Task ASubscriptionAddressedOutsideThePushServices_Should_BeRefused(string api)
-    {
-        DeployedApiClientProvider.SkipWithoutGlobalAdminCredentials();
-
-        var subscription = NewBrowserSubscription();
-        subscription.Endpoint = "https://169.254.169.254/latest/meta-data";
-
-        await using var apiClient = DeployedApiClientProvider.CreateApiClientFor(api);
-
-        try
-        {
-            await Assert.ThrowsExactlyAsync<BadRequestException>(
-                () => apiClient.Services.GetRequiredService<IPushNotificationController>().Subscribe(subscription, TestContext.CancellationToken),
-                $"{api} accepted a push subscription addressed to the cloud metadata service, so its push jobs could be made to call any address.");
-        }
-        finally
-        {
-            await Unsubscribe(api, subscription);
-        }
     }
 
     /// <summary>

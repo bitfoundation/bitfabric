@@ -1,4 +1,6 @@
 //+:cnd:noEmit
+using OtpNet;
+using Microsoft.AspNetCore.Identity;
 //#if (multitenant == true)
 using Boilerplate.Server.Api.Features.Tenants;
 //#endif
@@ -172,6 +174,70 @@ public static class TestAccountUtils
         user.LockoutEnd = null;
 
         await dbContext.SaveChangesAsync(cancellationToken);
+    }
+
+    /// <summary>
+    /// The password <see cref="SetPassword"/> gives an account: one created through a mailed code has none its owner knows.
+    /// </summary>
+    public const string Password = "P@ssw0rdP@ssw0rd";
+
+    /// <summary>Gives <paramref name="userId"/>'s account <see cref="Password"/>, so it can sign in with one.</summary>
+    public static async Task SetPassword(AppTestServer server, Guid userId, CancellationToken cancellationToken)
+    {
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+        var user = await dbContext.Users.IgnoreQueryFilters().SingleAsync(u => u.Id == userId, cancellationToken);
+        user.PasswordHash = new PasswordHasher<User>().HashPassword(user, Password);
+
+        await dbContext.SaveChangesAsync(cancellationToken);
+    }
+
+    /// <summary>
+    /// Turns two-factor on for the signed-in account the way the settings page does, the test playing the authenticator
+    /// app: it reads the shared key and enables two-factor with a code computed from it. Returns the key and the recovery codes.
+    /// </summary>
+    public static async Task<(string SharedKey, string[] RecoveryCodes)> EnableTwoFactor(AppClient client, CancellationToken cancellationToken)
+    {
+        var userController = client.GetController<IUserController>();
+
+        var enrolment = await userController.TwoFactorAuth(new(), cancellationToken);
+        var sharedKey = enrolment.SharedKey!;
+
+        var enabled = await userController.TwoFactorAuth(new() { Enable = true, TwoFactorCode = AuthenticatorCode(sharedKey) }, cancellationToken);
+        Assert.IsTrue(enabled.IsTwoFactorEnabled, "Two-factor should be on after enabling it with a valid code.");
+
+        return (sharedKey, enabled.RecoveryCodes ?? []);
+    }
+
+    /// <summary>
+    /// <see cref="SetPassword"/>, <see cref="EnableTwoFactor"/>, then signs in again with the password and the
+    /// authenticator's code, so the session is a two-factor one. Returns the shared key.
+    /// </summary>
+    public static async Task<string> EnableTwoFactorAndSignInWithIt(AppClient client, string email, Guid userId, CancellationToken cancellationToken)
+    {
+        await SetPassword(client.Server, userId, cancellationToken);
+
+        var (sharedKey, _) = await EnableTwoFactor(client, cancellationToken);
+
+        await SignInWithTwoFactor(client, email, sharedKey, cancellationToken);
+
+        return sharedKey;
+    }
+
+    /// <summary>Signs the account in on <paramref name="client"/> with <see cref="Password"/> and the authenticator's code.</summary>
+    public static async Task SignInWithTwoFactor(AppClient client, string email, string sharedKey, CancellationToken cancellationToken)
+    {
+        Assert.IsTrue(await client.AuthManager.SignIn(new() { Email = email, Password = Password }, cancellationToken),
+            "An account with two-factor on must be asked for its second factor.");
+
+        await client.AuthManager.SignIn(new() { Email = email, Password = Password, TwoFactorCode = AuthenticatorCode(sharedKey) }, cancellationToken);
+    }
+
+    /// <summary>The code an authenticator app shows for <paramref name="sharedKey"/>: TOTP, as ASP.NET Core Identity's authenticator uses.</summary>
+    public static string AuthenticatorCode(string sharedKey)
+    {
+        return new Totp(Base32Encoding.ToBytes(sharedKey.Replace(" ", "").ToUpperInvariant())).ComputeTotp();
     }
 
     public static async Task<Guid> ReadUserId(AppTestServer server, string email, CancellationToken cancellationToken)

@@ -154,7 +154,7 @@ public static class WebAuthnTourFacts
             new GuideText("Disabling asks the device for a signature first, to prove the passkey is there and this user's, then verifies it (`VerifyWebAuthAssertion`, which also drops the options) and deletes the row with `DeleteWebAuthnCredential`, which only finds the calling user's passkeys. The `bit-webauthn` entry goes in `finally`: a cancel, a timeout and a passkey that's gone all throw the same error, and clearing it lets the user enable again."),
             new GuideCode(WebAuthnFacts.Disable),
             new GuideCallout(false, "Try it", "Sign in, open Settings, Account, Passwordless, enable it and sign out: the sign-in page now has a fingerprint button. In the browser, the app has to run on `localhost` or a domain, not an IP address."),
-            new GuideText("`WebAuthnPasswordlessUITests` does the same in Chromium with a virtual authenticator, as no test can touch a real fingerprint sensor."),
+            new GuideText("`PasskeysTests` does the same in Chromium with a virtual authenticator, as no test can touch a real fingerprint sensor."),
         ],
         new("exclude", "You fill ExcludeCredentials with the user's existing passkeys. The user reinstalls the app on a phone that already holds one, and taps Enable. What happens?",
         [

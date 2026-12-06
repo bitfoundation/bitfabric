@@ -9,10 +9,10 @@ namespace Boilerplate.Tests.Features.Diagnostics;
 /// its AdditionalAssemblies, then runs this. The tests run in Development, where BevTools registers at startup, so the
 /// configuration is checked here rather than in a browser.
 /// </summary>
-[TestClass, TestCategory("UnitTest")]
+[TestClass]
 public class AppBevToolsTests
 {
-    [TestMethod]
+    [TestMethod, TestCategory("FastTest")]
     public void ABevToolsAttachedOnDemand_Should_HaveBelemetrysSupportPanel()
     {
         var options = new BevToolsOptions();

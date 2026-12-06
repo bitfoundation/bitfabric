@@ -103,9 +103,8 @@ public partial class StaticFilesTests
 
         using var response = await Send(new Uri(new Uri(DeployedApps.Sales), WebUtility.HtmlDecode(asset.Value)), browserAcceptEncoding);
 
+        // That the server sends no-transform is src/Tests' PublicPagesReachTheEdgeCache; this is Cloudflare honouring it.
         Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
-        Assert.IsNotNull(response.Headers.CacheControl, $"{asset.Value} has no Cache-Control.");
-        Assert.IsTrue(response.Headers.CacheControl.NoTransform, $"{asset.Value} has no no-transform: {response.Headers.CacheControl}");
         Assert.AreEqual("br", string.Join(',', response.Content.Headers.ContentEncoding), $"{asset.Value} was re-encoded.");
     }
 

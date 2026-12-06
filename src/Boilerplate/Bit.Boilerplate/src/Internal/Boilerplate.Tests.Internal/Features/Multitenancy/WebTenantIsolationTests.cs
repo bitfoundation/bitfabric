@@ -10,8 +10,9 @@ namespace Boilerplate.Tests.Internal.Features.Multitenancy;
 
 /// <summary>
 /// A store of its own on the Sales deployment - a tenant, its admin, a category and one car the main store does not
-/// sell - seen through every surface that is tenant scoped: the api, the sitemap, the home page and the chatbot's
-/// product search over SignalR. The main store sells Mercedes-Benz, BMW, Ford, Nissan and Tesla; this one sells a BYD, so
+/// sell - seen through what only a deployment has: Cloudflare's edge in front of the api and the home page, and the
+/// chatbot's product search with a real model. The api, the sitemap and the output cache in process are src/Tests'
+/// ATenantSeesOnlyItsOwnData. The main store sells Mercedes-Benz, BMW, Ford, Nissan and Tesla; this one sells a BYD, so
 /// an answer or a page that names the wrong store's cars is unmistakable.
 /// </summary>
 [TestClass, TestCategory(TestCategories.Web), Retry(2)]
@@ -58,7 +59,7 @@ public partial class WebTenantIsolationTests : AppTestBase
             .Select(c => c.Id)
             .SingleAsync(TestContext.CancellationToken);
 
-        var created = await adminApiClient.Services.GetRequiredService<IProductController>().Create(new ProductDto
+        await adminApiClient.Services.GetRequiredService<IProductController>().Create(new ProductDto
         {
             Id = Guid.CreateSequentialGuid(),
             Name = productName,
@@ -68,24 +69,9 @@ public partial class WebTenantIsolationTests : AppTestBase
             DescriptionHTML = "<p>A Chinese all-electric sports sedan by BYD with a long range Blade battery.</p>"
         }, TestContext.CancellationToken);
 
-        // ---- API: the member's catalogue on Sales - whose ProductViewController it is - is the store's own ----
+        // The member, on Sales - whose ProductViewController it is.
         await using var memberApiClient = DeployedApiClientProvider.CreateApiClientFor(DeployedApps.Sales);
         await memberApiClient.Services.GetRequiredService<AuthManager>().SignIn(new() { Email = email, Password = password, RememberMe = true }, TestContext.CancellationToken);
-
-        var seenByMember = await memberApiClient.Services.GetRequiredService<IProductViewController>().Get(TestContext.CancellationToken);
-
-        Assert.AreEqual(productName, seenByMember.Single().Name,
-            $"The member of '{tenant.Name}' should be served that store's one product, got: {string.Join(", ", seenByMember.Select(p => p.Name))}.");
-
-        // ---- Sitemap: anonymous, so the host's store - the main one - and nothing of the new one ----
-        using (var httpClient = new HttpClient { Timeout = TimeSpan.FromMinutes(2) })
-        {
-            var productsXml = await httpClient.GetStringAsync(new Uri(new Uri(DeployedApps.Sales), "products.xml"), TestContext.CancellationToken);
-
-            Assert.Contains($"{PageUrls.Product}/", productsXml, "products.xml lists no product at all, so its silence about the new store proves nothing.");
-            Assert.DoesNotContain($"{PageUrls.Product}/{created.ShortId}", productsXml,
-                "products.xml is anonymous, so it is the host's store; it must not advertise another store's product.");
-        }
 
         // ---- API again, off the very urls Home asks for, after an anonymous visitor asked for them ----
         // ProductsCarousel's query and ProductsSection's first page. Asked anonymously they are answered with the main

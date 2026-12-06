@@ -57,28 +57,4 @@ public partial class WebAiChatbotTests : AiChatbotTestsBase
             """,
             answer, TestContext.CancellationToken);
     }
-
-    /// <summary>
-    /// An answer reaches the panel with what the server wrote on it alongside its words - the signature it is sent back
-    /// with, what the model is to read of it later (See <c>AiChatProtocol</c>). Only the words are the user's to read,
-    /// so none of that may reach the screen.
-    /// </summary>
-    [TestMethod]
-    public async Task Assistant_Should_NotRenderWhatTheServerWroteOnAnAnswerIntoIt()
-    {
-        var panel = await OpenChatPanel(App.Sales);
-
-        var answer = await panel.Ask(PwaQuestion);
-
-        // CfDJ8 is how every ASP.NET Core data protection payload, a signature included, starts.
-        foreach (var ofTheMetadata in new[] { "CfDJ8", "replaySignature" })
-        {
-            Assert.DoesNotContain(ofTheMetadata, answer, StringComparison.OrdinalIgnoreCase,
-                $"""
-                The answer shows what the server wrote on it, rather than only its words.
-
-                The answer: {answer}
-                """);
-        }
-    }
 }

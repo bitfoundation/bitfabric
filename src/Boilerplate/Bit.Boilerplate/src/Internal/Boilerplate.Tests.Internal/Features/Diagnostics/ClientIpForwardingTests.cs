@@ -25,8 +25,8 @@ public partial class ClientIpForwardingTests : AppTestBase
     protected override IAppOpener AppOpener => new WebAppOpener();
 
     /// <summary>
-    /// The ip and the caller reported back to the browser, first over http then over the websocket the same page holds
-    /// open - once anonymous, once signed in. The page shows one report at a time, so the assertions run twice against
+    /// The ip reported back to the browser, first over http then over the websocket the same page holds open - once
+    /// anonymous, once signed in (who the caller is, over each way in, is src/Tests' DiagnosticsAreSafe). The page shows one report at a time, so the assertions run twice against
     /// what is on screen.
     /// <para>
     /// Inconclusive on webkit: under playwright's webkit the page's main thread freezes on /diagnostic before the
@@ -51,13 +51,10 @@ public partial class ClientIpForwardingTests : AppTestBase
         // The browser's, which is not this machine's when the browser runs on another one.
         var publicIps = await PublicIpProvider.ResolveFromBrowser(page.Context);
 
-        Guid? sessionId = null;
-
         if (signedIn)
         {
             await WaitUntilInteractive(page);
             await SignIn(page, StoreUser.Email, StoreUser.Password);
-            sessionId = await GetSessionId(page);
         }
 
         // A full load, so both the http client and the hub's handshake start from the stored token.
@@ -69,13 +66,11 @@ public partial class ClientIpForwardingTests : AppTestBase
         // The page runs itself over http on load. Matched by name, so the second half can't pass on the first's answer.
         await Expect(report).ToContainTextAsync("Via: Http", patience);
         await AssertPublicIp(report, publicIps);
-        AssertCaller(await report.InnerTextAsync(), signedIn, sessionId);
 
         await page.GetByRole(AriaRole.Button, new() { Name = "Ask over SignalR" }).ClickAsync();
 
         await Expect(report).ToContainTextAsync("Via: SignalR", patience);
         await AssertPublicIp(report, publicIps);
-        AssertCaller(await report.InnerTextAsync(), signedIn, sessionId);
     }
 
     private async Task AssertPublicIp(ILocator report, IReadOnlyCollection<string> publicIps)

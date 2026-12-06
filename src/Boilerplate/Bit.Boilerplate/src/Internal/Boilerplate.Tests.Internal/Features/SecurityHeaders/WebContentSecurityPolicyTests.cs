@@ -12,9 +12,6 @@ public partial class WebContentSecurityPolicyTests : AppTestBase
     protected override IAppOpener AppOpener => new WebAppOpener();
 
     [TestMethod]
-    [DataRow(App.Todo, DisplayName = "Todo (prerendered)")]
-    [DataRow(App.AdminPanel, DisplayName = "AdminPanel (prerendered)")]
-    [DataRow(App.Sales, DisplayName = "Sales (prerendered)")]
     [DataRow(App.AdminPanelWasmStandalone, DisplayName = "AdminPanelWasmStandalone (Static Web App)")]
     [DataRow(App.TodoAot, DisplayName = "TodoAot (Static Web App)")]
     public async Task App_Should_BootWithoutAnyCspViolation(App app)

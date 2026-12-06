@@ -42,7 +42,7 @@ public static class WebAuthnFacts
     public const string SignInPanelFile = "src/Client/Boilerplate.Client.Core/Components/Pages/Identity/SignIn/SignInPanel.razor.cs";
     public const string ElevatedAccessModalFile = "src/Client/Boilerplate.Client.Core/Components/Common/ElevatedAccessModal.razor.cs";
     public const string AuthManagerFile = "src/Client/Boilerplate.Client.Core/Infrastructure/Services/AuthManager.cs";
-    public const string UiTestFile = "src/Tests/Features/Identity/WebAuthnPasswordlessUITests.cs";
+    public const string UiTestFile = "src/Tests/Features/Identity/PasskeysTests.cs";
 
     // ---- The map
 

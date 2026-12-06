@@ -9,7 +9,7 @@ namespace Boilerplate.Tests.Internal.Features.Chatbot;
 /// sentence is spoken into a wav file and the deployment is asked what it heard.
 /// <para>
 /// Browserless on purpose - the recording is simply the request body, so a failure is the provider, the key or the
-/// endpoint, never the browser's recorder. <c>WebAiChatbotDictationTests</c> covers the panel's own path.
+/// endpoint, never the browser's recorder. src/Tests' <c>ReadAloudAndDictation</c> covers the panel's own path, with the provider faked.
 /// </para>
 /// </summary>
 [TestClass, TestCategory(TestCategories.Api), Retry(2)]
