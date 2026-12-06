@@ -151,7 +151,12 @@
                 })();
             </script>
         }
-        <Script Src="_content/Bit.Bswup/bit-bswup.js" sw="service-worker.js?host=server-web-project" blazorScript="_framework/bit.blazor.web.es2019.js" updateInterval="60" updateOnVisibility="true"></Script>
+        @* The configured mode rather than this page's: a worker registered under another address replaces the one before.
+           circuit=true has every page come from the server (See service-worker.published.js). *@
+        var serviceWorkerUrl = serverWebSettings.WebAppRender.RenderMode is InteractiveServerRenderMode or InteractiveAutoRenderMode
+            ? "service-worker.js?host=server-web-project&circuit=true"
+            : "service-worker.js?host=server-web-project";
+        <Script Src="_content/Bit.Bswup/bit-bswup.js" sw="@serviceWorkerUrl" blazorScript="_framework/bit.blazor.web.es2019.js" updateInterval="60" updateOnVisibility="true"></Script>
         <Script Src="_content/Bit.Bswup/bit-bswup.progress.js"></Script>
         <AppBswupProgressBar />
         <Script Src="_content/Bit.Butil/bit-butil.js"></Script>

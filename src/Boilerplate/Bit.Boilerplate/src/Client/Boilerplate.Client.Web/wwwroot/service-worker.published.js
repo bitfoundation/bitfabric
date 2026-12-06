@@ -134,6 +134,13 @@ self.mode = 'NoPrerender'; // Modern PWA app that **starts immediately** and laz
 // Downside: Increases server load due to frequent pre-rendering.
 // Demo: https://sales.bitfabric.co/
 
+// A Blazor Server or Auto page holds the ticket its circuit starts with, which expires 5 minutes after the page was
+// rendered, so a kept copy of one could no longer start the app. Server.Web's App.razor adds circuit=true to this
+// worker's address then, and every page comes from the server; the kept copy is only for when the server can't answer.
+if (isServerHosted && new URL(self.location.href).searchParams.get('circuit') === 'true') {
+    self.forcePrerender = true;
+}
+
 self.enableCacheControl = false; // false means origin's cache headers are respected, true means service worker would manage the cache headers.
 
 self.importScripts('_content/Bit.Bswup/bit-bswup.sw.js');
