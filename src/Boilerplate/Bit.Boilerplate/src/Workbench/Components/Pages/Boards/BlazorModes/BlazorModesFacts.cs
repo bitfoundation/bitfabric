@@ -143,9 +143,24 @@ public static class BlazorModesFacts
         }
         """, [3, 4, 6, 9]);
 
-    public static readonly GuideExcerpt WebAppRender = new(AppSettingsFile, """
+    /// <summary>The mode every deployed environment runs: Blazor Auto, or WebAssembly, which the offline database needs.</summary>
+    //#if (offlineDb == true)
+    //#if (IsInsideProjectTemplate == true)
+    /*
+    //#endif
+    public const string DeployedBlazorMode = "BlazorWebAssembly";
+    public const string DeployedBlazorModeName = "Blazor WebAssembly";
+    //#if (IsInsideProjectTemplate == true)
+    */
+    //#endif
+    //#else
+    public const string DeployedBlazorMode = "BlazorAuto";
+    public const string DeployedBlazorModeName = "Blazor Auto";
+    //#endif
+
+    public static readonly GuideExcerpt WebAppRender = new(AppSettingsFile, $$"""
         "WebAppRender": {
-            "BlazorMode": "BlazorWebAssembly",
+            "BlazorMode": "{{DeployedBlazorMode}}",
             "PrerenderEnabled": false,
             "PrerenderEnabled_Comment": "for apps with Prerender enabled, follow the instructions in the Client.Web/wwwroot/service-worker.published.js file"
         }
