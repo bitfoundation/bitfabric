@@ -140,8 +140,8 @@
             @* [mirror] the culture the app starts in - keep in sync with: src/Client/Bit.Fabric.Client.Web/wwwroot/index.html
                Bswup calls Blazor.start itself, so the culture is added to its options here, and the browser downloads only
                that culture's ICU data (See CultureService.IsCultureDataLoaded). It is read from the address and the culture
-               cookie the way Client.Web's Program.cs reads it, rather than rendered here, since the service worker serves
-               this page from its cache whichever culture it was rendered in. *@
+               cookie the way Client.Web's Program.cs reads it, rather than rendered here, since with WebAssembly the service
+               worker serves this page from its cache whichever culture it was rendered in. *@
             <Script>
                 (() => {
                     const start = Blazor.start;
@@ -149,9 +149,11 @@
                     const supported = name => cultures.find(c => c.toLowerCase() === name?.toLowerCase());
                     Blazor.start = options => {
                         const url = new URL(location.href);
-                        const cookie = document.cookie.split('; ').find(c => c.startsWith('.AspNetCore.Culture='));
-                        const culture = [url.searchParams.get('culture'), url.pathname.split('/')[1], decodeURIComponent(cookie?.slice(cookie.indexOf('=') + 1) ?? '').split('|uic=')[1]]
-                            .map(supported).find(Boolean);
+                        const fromCookie = () => {
+                            const cookie = document.cookie.split('; ').find(c => c.startsWith('.AspNetCore.Culture='));
+                            try { return decodeURIComponent(cookie?.slice(cookie.indexOf('=') + 1) ?? '').split('|uic=')[1]; } catch { }
+                        };
+                        const culture = supported(url.searchParams.get('culture')) ?? supported(url.pathname.split('/')[1]) ?? supported(fromCookie());
                         return start(culture ? { ...options, webAssembly: { ...options?.webAssembly, applicationCulture: culture } } : options);
                     };
                 })();
