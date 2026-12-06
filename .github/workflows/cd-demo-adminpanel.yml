@@ -139,7 +139,6 @@ jobs:
       env:
         StatusPageSummaryUrl: ${{ env.STATUS_PAGE_SUMMARY_URL }}
         ServerAddress: ${{ env.SERVER_API_ADDRESS }}
-        WebAppRender.BlazorMode: 'BlazorWebAssembly'
         GoogleRecaptchaSiteKey: ${{ secrets.GOOGLE_RECAPTCHA_SITE_KEY }}
         AdsPushVapid.PublicKey: ${{ secrets.ADMINPANEL_PUBLIC_VAPIDKEY }}
         ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
@@ -149,8 +148,13 @@ jobs:
           sed -i 's/IsEmbeddingEnabled = false/IsEmbeddingEnabled = true/' AdminPanel/src/Server/AdminPanel.Server.Api/Infrastructure/Data/AppDbContext.cs
       
       
+    # The site runs Blazor Auto, its WebAssembly part compiled ahead of time with the profile of the methods the app ran
+    # at its own address.
+    - name: Collect the AOT profile
+      run: bit aot-profile AdminPanel/src/Client/AdminPanel.Client.Web/AdminPanel.Client.Web.csproj -o adminpanel-web.aotprofile --origin ${{ env.SERVER_WEB_ADDRESS }} --step "click:.menu-chevron" --step "click:button[role=switch][aria-label*=theme i]" --include AdminPanel.Client.Core --include AdminPanel.Client.Web --include Bit.BlazorUI.AI -p:Version="${{ vars.APP_VERSION}}" -p:BitMinifyAggressive=true
+
     - name: Publish Server Web
-      run: dotnet publish AdminPanel/src/Server/AdminPanel.Server.Web/AdminPanel.Server.Web.csproj -c Release -o server-web -p:Version="${{ vars.APP_VERSION}}" -p:AspNetCoreHostingModel=OutOfProcess -p:BitMinifyAggressive=true -p:BitMinifyMapOutputPath="${{ github.workspace }}/bit-minifier.map"
+      run: dotnet publish AdminPanel/src/Server/AdminPanel.Server.Web/AdminPanel.Server.Web.csproj -c Release -o server-web -p:Version="${{ vars.APP_VERSION}}" -p:AspNetCoreHostingModel=OutOfProcess -p:BitMinifyAggressive=true -p:BitMinifyMapOutputPath="${{ github.workspace }}/bit-minifier.map" -p:WasmAotProfilePath="${{ github.workspace }}/adminpanel-web.aotprofile"
 
     # Every publish renames afresh, so this map reads the stack traces of this release and of no other. It lives in
     # obj, which this checkout throws away - kept here, and never next to the client, which would serve it.
