@@ -56,7 +56,7 @@ public static class TestingTourFacts
                 ["`FakeItEasy`", "fakes for the one service a test must control"]
             ]),
             new GuideCode(TestingFacts.Parallel),
-            new GuideText("Tests run in parallel, three at a time, each test method on its own. The Playwright tests are the exception: their base class is marked `[DoNotParallelize]`, so they run one after another, as several browsers at once on a small CI runner fail for reasons that aren't the app's."),
+            new GuideText("Tests run in parallel, three at a time, each test method on its own, the Playwright tests among them, each in a browser of its own. A test whose server runs outside Development is marked `[DoNotParallelize]`, as the environment is one for the whole test process."),
             new GuideText("Every test, the examples among them, is a journey a user depends on, named after it, and stays only because a user loses something when it is red. A test whose red would only mean that someone changed a number or a sentence isn't written."),
             new GuideCallout(false, "An AI agent writes them the same way", $"`{TestingFacts.WriteTestsSkillFile}` is the skill an AI agent follows to pick the kind of test a change needs and write it on this infrastructure.")
         ],
@@ -201,7 +201,7 @@ public static class TestingTourFacts
                 "Everything waits up to a minute before giving up, the pages a test opens later included.",
                 "The consent banner is answered (refused) before the app asks, and the notice the app shows while its status page reports an incident is closed whenever it is in the way: both sit over the page and take the clicks meant for what's under them. A test of the banner itself overrides `AnswersConsentBanner` to return false, and one of the notice `ClosesStatusNotices`.",
                 "`NewBrowserContext(server)` opens a second, isolated browser with the same settings, for a test with two users.",
-                "A headless run uses Chromium's small headless shell, and `[DoNotParallelize]` makes the Playwright tests run one at a time."),
+                "A headless run uses Chromium's small headless shell."),
             new GuideText($"Something the layout places on every page, such as the status notice, the force update panel, the dev tools or the snackbar, is tested through the app's real layout in the browser, not rendered alone: a layout change that drops it would leave a test of the component alone green. `{TestingFacts.LayoutTestFile}` does that.")
         ],
         new("hydrate", "Your Playwright test fills the e-mail right after the page loads, and Continue bounces back asking for one. Why?",
@@ -259,7 +259,7 @@ public static class TestingTourFacts
                 "Each assertion names its input, so a red run says which address got through.",
                 "It checks both sides: the addresses the app builds itself still pass, and the ones that lead to another site are refused."),
             new GuideText("Nothing in the app builds `//evil.example` as a return-url, which is exactly why it gets a unit test: the inputs that break a check are the ones the app never produces for itself, so running the app never finds them."),
-            new GuideText($"A rule is a unit test over the project's files. `{TestingFacts.RuleExampleFile}` reads the cultures the app supports, Android's `MainActivity` and `Bit.ResxTranslator.json`, and turns red when a culture is missing from one of them, which nothing else notices until a link opens in the phone's browser instead of the app.")
+            new GuideText($"A rule is a unit test over the project's files. `{TestingFacts.RuleExampleFile}` reads the cultures the app supports, Android's `MainActivity`, `Bit.ResxTranslator.json` and Client.Web's `index.html`, and turns red when a culture is missing from one of them, which nothing else notices until a link opens in the phone's browser instead of the app.")
         ],
         new("why", "The app never builds a return-url like //evil.example. Why test that it's refused?",
         [
@@ -317,7 +317,7 @@ public static class TestingTourFacts
     public static readonly GuideRecap[] Recap =
     [
         new(BitIconName.TestBeaker, "Tests run the real server and fake only the one service they must control."),
-        new(BitIconName.FabricFolder, "Tests go in src/Tests/Features/<Feature>, a class per journey a user depends on; three run at once, Playwright ones one by one."),
+        new(BitIconName.FabricFolder, "Tests go in src/Tests/Features/<Feature>, a class per journey a user depends on; three run at once."),
         new(BitIconName.Rocket, "The first test that builds a server starts the dependencies and migrates the database, once; a FastTest run starts nothing."),
         new(BitIconName.Server, "Each test builds its own AppTestServer; configureTestServices changes both hosts."),
         new(BitIconName.PlugConnected, "An AppClient per user calls the api through the app's own clients; CreateRawHttpClient for the raw response."),
