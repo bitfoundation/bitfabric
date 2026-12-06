@@ -39,7 +39,7 @@
         <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.0" />
         <PackageReference Include="Net.Codecrete.QrCodeGenerator" Version="3.2.1" />
         <PackageReference Include="Tomlyn" Version="2.11.1" />
-        <PackageReference Include="YamlDotNet" Version="18.1.0" />
+        <PackageReference Include="YamlDotNet" Version="18.1.1" />
         <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.0" />
         <PackageReference Include="Bit.Belemetry" Version="11.1.0-pre-01" />
     </ItemGroup>

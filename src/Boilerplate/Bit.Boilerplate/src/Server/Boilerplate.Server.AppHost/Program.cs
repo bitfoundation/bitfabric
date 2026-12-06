@@ -44,7 +44,8 @@ var embedding = builder.ExecutionContext.IsRunMode ? builder.AddTextEmbeddingsIn
 //#endif
 
 var serverWebProject = builder.AddProject("serverweb", "../Boilerplate.Server.Web/Boilerplate.Server.Web.csproj")
-    .WithExternalHttpEndpoints();
+    .WithExternalHttpEndpoints()
+    .WithSingleProcessRebuild();
 
 // Adding health checks endpoints to applications in non-development environments has security implications.
 // See https://aka.ms/dotnet/aspire/healthchecks for details before enabling these endpoints in non-development environments.
@@ -54,7 +55,8 @@ if (builder.Environment.IsDevelopment())
 }
 
 var landingPageProject = builder.AddProject("landingpage", "../../LandingPage/Boilerplate.LandingPage.Server/Boilerplate.LandingPage.Server.csproj")
-    .WithExternalHttpEndpoints();
+    .WithExternalHttpEndpoints()
+    .WithSingleProcessRebuild();
 
 if (builder.ExecutionContext.IsRunMode)
 {
@@ -177,7 +179,8 @@ if (builder.ExecutionContext.IsRunMode) // The following project is only added f
     // Aspire gives it, so that endpoint has no proxy in front of it, which would hold the same port.
     builder.AddProject("clientwebwasm", "../../Client/Boilerplate.Client.Web/Boilerplate.Client.Web.csproj")
         .WithEndpoint("http", endpoint => endpoint.IsProxied = false)
-        .WithExplicitStart();
+        .WithExplicitStart()
+        .WithSingleProcessRebuild();
 
     var mailpit = builder.AddMailPit("smtp") // For testing purposes only, in production, you would use a real SMTP server.
         .WithOtlpExporter()

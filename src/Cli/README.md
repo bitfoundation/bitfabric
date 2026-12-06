@@ -411,7 +411,6 @@ Lists the versions the project pins that have a newer one out, with the file and
 ```markdown
 | Package | Skip | In | Why |
 |---|---|---|---|
-| Aspire.* | 17.0.0 | | Aspire 17.0.0 can't start the web app (microsoft/aspire#20709). |
 | Microsoft.Extensions.* | 11.0.1 | net10.0 | A .NET 10 project fails with CS0757. |
 ```
 

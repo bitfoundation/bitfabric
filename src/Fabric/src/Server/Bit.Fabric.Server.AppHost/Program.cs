@@ -26,7 +26,8 @@ var embedding = builder.ExecutionContext.IsRunMode ? builder.AddTextEmbeddingsIn
 var lighthouse = builder.AddLighthouse();
 
 var serverWebProject = builder.AddProject("serverweb", "../Bit.Fabric.Server.Web/Bit.Fabric.Server.Web.csproj")
-    .WithExternalHttpEndpoints();
+    .WithExternalHttpEndpoints()
+    .WithSingleProcessRebuild();
 
 // Adding health checks endpoints to applications in non-development environments has security implications.
 // See https://aka.ms/dotnet/aspire/healthchecks for details before enabling these endpoints in non-development environments.
@@ -94,7 +95,8 @@ if (builder.ExecutionContext.IsRunMode) // The following project is only added f
     // Aspire gives it, so that endpoint has no proxy in front of it, which would hold the same port.
     builder.AddProject("clientwebwasm", "../../Client/Bit.Fabric.Client.Web/Bit.Fabric.Client.Web.csproj")
         .WithEndpoint("http", endpoint => endpoint.IsProxied = false)
-        .WithExplicitStart();
+        .WithExplicitStart()
+        .WithSingleProcessRebuild();
 
     var mailpit = builder.AddMailPit("smtp") // For testing purposes only, in production, you would use a real SMTP server.
         .WithOtlpExporter()

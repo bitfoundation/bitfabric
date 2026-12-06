@@ -167,7 +167,6 @@ public static class AspireFacts
     public static readonly string[][] DatabasePackages =
     [
         ["`Aspire.Hosting.MySql`", "MySQL, as a container"],
-        ["`MySqlConnector`", "pinned past the version `Aspire.Hosting.MySql` brings, which has a known vulnerability"],
         ["`CommunityToolkit.Aspire.Hosting.MySql.Extensions`", "`WithDbGate` for MySQL"]
     ];
 
