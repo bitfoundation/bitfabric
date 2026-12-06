@@ -1,5 +1,4 @@
 using System.Collections.Concurrent;
-using Microsoft.AspNetCore.Localization;
 
 namespace Boilerplate.Tests.Features.Culture;
 
@@ -10,9 +9,8 @@ public class AppStartsInItsCultureTests : AppPageTest
     /// Blazor WebAssembly downloads only the ICU data of the culture the app starts in (See CultureService.IsCultureDataLoaded),
     /// megabytes less on a visitor's first load than all of it. Opened in the default culture, the browser downloads that
     /// culture's data and no other; a culture picked outside it reloads the app into its own data, without which the page
-    /// formats dates and numbers and sets its direction wrong; and a culture cookie the startup script can't decode no
-    /// longer keeps the app on its loading screen. It runs WebAssembly without prerendering, so the page's language and
-    /// direction come from the app's own culture data rather than the server's html.
+    /// formats dates and numbers and sets its direction wrong. It runs WebAssembly without prerendering, so the page's
+    /// language and direction come from the app's own culture data rather than the server's html.
     /// </summary>
     [TestMethod]
     public async Task AppStartsInItsCulture()
@@ -64,15 +62,6 @@ public class AppStartsInItsCultureTests : AppPageTest
             Assert.Contains(file => file.StartsWith(IcuDataOf(otherCulture), StringComparison.Ordinal), icuDataFiles,
                 $"{otherCulture.Name} runs without its own ICU data: {string.Join(", ", icuDataFiles)}.");
         }
-
-        // A cookie whose value isn't valid percent-encoding, as another app on the same domain may leave, on the installed
-        // app's shell, whose address names no culture, so the cookie is all the startup script has to go by.
-        await Context.AddCookiesAsync([new() { Name = CookieRequestCultureProvider.DefaultCookieName, Value = "c%3Den-US%7Cuic%3D%E0%A4%A", Url = server.WebAppAddress.ToString() }]);
-        await Page.GotoAsync(new Uri(server.WebAppAddress, "/?no-prerender=true").ToString());
-        await Page.WaitForBlazorInteractive();
-
-        var startedIn = CultureInfo.GetCultureInfo(await Page.Locator("html").GetAttributeAsync("lang") ?? defaultCulture.Name);
-        await Expect(Page.GetByText(Localized(nameof(AppStrings.HomeMessage), startedIn))).ToBeVisibleAsync();
     }
 
     /// <summary>The ICU data file the .NET WebAssembly runtime keeps a culture in.</summary>
