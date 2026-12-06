@@ -440,7 +440,7 @@ public class ProjectStepTests
         await steps.AspireStartAsync(keepRunning: true, _ => { }, CancellationToken.None);
 
         var starts = host.Runner.Calls.Where(c => c.FileName is "aspire" && c.Arguments.FirstOrDefault() is "start").ToList();
-        Assert.AreEqual("600", starts[0].Environment?["ASPIRE_CLI_START_TIMEOUT"]);
+        Assert.AreEqual("1800", starts[0].Environment?["ASPIRE_CLI_START_TIMEOUT"]);
         Assert.AreEqual("1200", starts[1].Environment?["ASPIRE_CLI_START_TIMEOUT"]);
     }
 

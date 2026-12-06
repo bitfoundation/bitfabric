@@ -463,8 +463,8 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         if (containerProblem is { } missing && keepRunning is false)
             return StepResult.Skipped(skipped, $"there are no containers to get ready: {missing.Detail}");
 
-        // A first start only gets the images, containers and database ready, so it stops at a limit of its own: past it, the
-        // AI agent in the IDE, open by now, starts the project and sees what holds it up
+        // A first start that fails ends at once, so its limit only catches one that neither fails nor gets healthy. It is long
+        // because a slow image pull is what the first start is there for, and the AI agent in the IDE can take it over meanwhile
         var limit = keepRunning ? TimeSpan.FromMinutes(30) : FirstStartLimit;
         var firstStart = Deadline.After(limit);
 
@@ -567,7 +567,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
     }
 
     /// <summary>How long bit new and bit setup wait on the project's first start before they stop it.</summary>
-    public TimeSpan FirstStartLimit { get; init; } = TimeSpan.FromMinutes(10);
+    public TimeSpan FirstStartLimit { get; init; } = TimeSpan.FromMinutes(30);
 
     private enum AppHostOwner
     {
