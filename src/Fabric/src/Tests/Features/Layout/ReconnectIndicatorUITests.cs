@@ -129,6 +129,35 @@ public class ReconnectIndicatorUITests : AppPageTest
     }
 
     /// <summary>
+    /// A server that stops, for a deployment or an app pool recycle, asks its pages to pause their circuits
+    /// (See CircuitPauseOnShutdown), and each page resumes its circuit on the next server by itself, without reloading.
+    /// </summary>
+    [TestMethod]
+    public async Task AServerThatRestarts_Should_LeaveItsPagesWorking_WithoutReloadingThem()
+    {
+        await using var server = new AppTestServer(Context);
+        await server.Build().Start(TestContext.CancellationToken);
+
+        var indicator = Page.Locator("#components-reconnect-modal");
+
+        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.Terms).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.WaitForBlazorInteractive();
+        await Page.EvaluateAsync("() => window.sameDocument = true");
+
+        var restart = server.RestartWebApp(TestContext.CancellationToken);
+        await Expect(indicator).ToBeVisibleAsync();
+        await restart;
+
+        await Expect(indicator).ToBeHiddenAsync();
+        Assert.IsTrue(await Page.EvaluateAsync<bool>("() => window.sameDocument === true"), "The page resumed in the same document, without a reload.");
+
+        // The circuit on the next server runs the page: a navigation through it renders the next page.
+        await Page.EvaluateAsync($"() => Blazor.navigateTo('{PageUrls.OpenSourceLicenses}')");
+        await Expect(AppShellPage.PageHeading(Page)).ToHaveTextAsync(AppStrings.OpenSourceLicensesTitle);
+        Assert.IsTrue(await Page.EvaluateAsync<bool>("() => window.sameDocument === true"), "The navigation ran in the same document.");
+    }
+
+    /// <summary>
     /// How far everything that scrolls the element in the middle of the page has scrolled: the element itself, when the
     /// middle falls on a scrolling container's own space, the app shell's main part and the document.
     /// </summary>
