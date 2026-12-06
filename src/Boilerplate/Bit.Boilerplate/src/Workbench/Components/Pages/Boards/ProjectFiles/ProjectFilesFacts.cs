@@ -179,7 +179,7 @@ public static class ProjectFilesFacts
                 "Model": "gpt-6-luna",
                 "Endpoint": "https://api.openai.com/v1",
                 "ApiKey": null,
-                "ApiKey__Comment": "API key can be set here OR via [OpenAI__ApiKey] environment variable"
+                "ApiKey__Comment": "Leave it null: git keeps this file. Put the key in the OpenAI__ApiKey environment variable instead, and in CI pass it from a secret."
             }
         }
         """, [4, 9, 10, 11]);
