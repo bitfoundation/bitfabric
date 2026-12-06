@@ -10,7 +10,7 @@ namespace Bit.Fabric.Tests.Features.Tenants;
 /// GetTenants takes ODataQueryOptions, which the OpenAPI document leaves out for the $filter, $top and the rest it is bound
 /// from (Program.Services.cs). Leaving it out must change nothing in what the action reads from the query string.
 /// </summary>
-[TestClass, TestCategory("IntegrationTest")]
+[TestClass]
 public partial class TenantManagementQueryTests
 {
     public TestContext TestContext { get; set; } = default!;

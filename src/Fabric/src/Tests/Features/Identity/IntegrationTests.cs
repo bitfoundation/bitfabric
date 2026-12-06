@@ -1,6 +1,6 @@
 namespace Bit.Fabric.Tests.Features.Identity;
 
-[TestClass, TestCategory("IntegrationTest")]
+[TestClass]
 public partial class IntegrationTests
 {
     [TestMethod]

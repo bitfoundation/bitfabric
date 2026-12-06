@@ -9,7 +9,7 @@ namespace Bit.Fabric.Tests.Features.Chatbot;
 /// by email, with what the person or the model wrote encoded, and a signed-in user's own details rather than any the
 /// request names.
 /// </summary>
-[TestClass, TestCategory("IntegrationTest")]
+[TestClass]
 public class HumanFollowUpTests
 {
     public TestContext TestContext { get; set; } = default!;

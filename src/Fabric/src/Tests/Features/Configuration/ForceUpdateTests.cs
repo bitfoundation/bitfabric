@@ -1,6 +1,6 @@
 namespace Bit.Fabric.Tests.Features.Configuration;
 
-[TestClass, TestCategory("IntegrationTest")]
+[TestClass]
 public partial class ForceUpdateTests
 {
     public TestContext TestContext { get; set; } = default!;

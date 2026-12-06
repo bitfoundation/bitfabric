@@ -15,7 +15,7 @@ namespace Bit.Fabric.Tests.Features.Home;
 /// here, as production has it (Server.Web's appsettings.Production.json): only a prerendered page has anything for a
 /// crawler.
 /// </summary>
-[TestClass, TestCategory("IntegrationTest")]
+[TestClass]
 public partial class HomePageSeoTests
 {
     private const string Googlebot = "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)";

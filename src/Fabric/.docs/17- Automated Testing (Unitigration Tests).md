@@ -307,7 +307,7 @@ await Expect(Page.GetByRole(AriaRole.Button, new() { Name = userFullName })).ToB
 Code that needs no server, such as a parser, is tested on its own. [`CultureCookieParsingTests.cs`](/src/Tests/Features/Culture/CultureCookieParsingTests.cs) checks how the WebAssembly client reads the UI culture out of the `.AspNetCore.Culture` cookie:
 
 ```csharp
-[TestClass, TestCategory("UnitTest"), TestCategory("Culture")]
+[TestClass, TestCategory("FastTest")]
 public class CultureCookieParsingTests
 {
     [TestMethod]
@@ -323,7 +323,7 @@ public class CultureCookieParsingTests
 **Key Concepts:**
 - **No `AppTestServer`**: The test calls `CultureService.ExtractUiCulture` directly
 - **`[DataRow]`**: Runs the same test once for each input
-- **Nothing starts**: no `AppTestServer` is built, so `TestsAssemblyInitializer` starts no container
+- **`TestCategory("FastTest")`**: every test that builds no `AppTestServer` carries it, so `dotnet test --filter "TestCategory=FastTest"` runs them all with nothing started: no container, no test server
 
 ---
 
@@ -374,8 +374,8 @@ dotnet test
 # Run UI tests
 dotnet test --filter "TestCategory=UITest"
 
-# Run unit tests
-dotnet test --filter "TestCategory=UnitTest"
+# Run the tests that build no test server, with no container started
+dotnet test --filter "TestCategory=FastTest"
 
 # Run with verbose output
 dotnet test --logger "console;verbosity=detailed"

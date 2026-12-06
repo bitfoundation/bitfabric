@@ -5,7 +5,7 @@ using Bit.Fabric.Server.Api.Infrastructure.HealthChecks;
 
 namespace Bit.Fabric.Tests.Features.Diagnostics;
 
-[TestClass, TestCategory("UnitTest")]
+[TestClass, TestCategory("FastTest")]
 public class AppInsightsHealthCheckTests
 {
     private const string InstrumentationKey = "8a1f9d4c-2b3e-4f5a-9c8d-7e6f5a4b3c2d";

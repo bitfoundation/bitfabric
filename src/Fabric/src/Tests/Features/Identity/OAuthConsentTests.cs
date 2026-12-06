@@ -16,7 +16,7 @@ namespace Bit.Fabric.Tests.Features.Identity;
 /// account and the team while it is open: an approval is for the account the page showed or for none, and only the
 /// user's own calls can give one. And bit Fabric's own client, listed under <c>OAuth:Clients</c>, is shown as vouched for.
 /// </summary>
-[TestClass, TestCategory("IntegrationTest")]
+[TestClass]
 public partial class OAuthConsentTests
 {
     public TestContext TestContext { get; set; } = default!;

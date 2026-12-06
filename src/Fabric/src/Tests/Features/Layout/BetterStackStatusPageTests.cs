@@ -11,7 +11,7 @@ namespace Bit.Fabric.Tests.Features.Layout;
 /// reads for <c>StatusPageNotice</c> and BevTools' Status tab, beside the <c>summary.json</c> shape its customers' pages
 /// serve (See <see cref="BetterStackStatusPage"/>).
 /// </summary>
-[TestClass, TestCategory("UnitTest")]
+[TestClass, TestCategory("FastTest")]
 public class BetterStackStatusPageTests
 {
     private static readonly DateTimeOffset Now = new(2026, 11, 25, 21, 14, 0, TimeSpan.Zero);

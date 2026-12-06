@@ -14,7 +14,7 @@ namespace Bit.Fabric.Tests.Features.Growth;
 /// tests share one database, so the rows each test makes are moved to days of a year long past, picked at random, and
 /// only those days are read.
 /// </summary>
-[TestClass, TestCategory("IntegrationTest")]
+[TestClass]
 public partial class GrowthTests
 {
     public TestContext TestContext { get; set; } = default!;

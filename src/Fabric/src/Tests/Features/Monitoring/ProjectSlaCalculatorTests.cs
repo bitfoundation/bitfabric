@@ -11,7 +11,7 @@ namespace Bit.Fabric.Tests.Features.Monitoring;
 /// The SLA formula (bitfabric-internal/specs/monitoring.md, SLA reports) on hand-made incidents, periods and windows: a
 /// plain unit test, since it is a pure function of what bit Fabric stored about a month. November 2026 has 43,200 minutes.
 /// </summary>
-[TestClass, TestCategory("UnitTest")]
+[TestClass, TestCategory("FastTest")]
 public partial class ProjectSlaCalculatorTests
 {
     private const double NovemberMinutes = 30 * 24 * 60;

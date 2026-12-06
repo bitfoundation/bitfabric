@@ -15,7 +15,7 @@ namespace Bit.Fabric.Tests.Features.Monitoring;
 /// Adding a customer's app and watching it (bitfabric-internal/specs/monitoring.md), through the app's own api client,
 /// against a fake customer app on the monitoring http client (See FakeCustomerApp).
 /// </summary>
-[TestClass, TestCategory("IntegrationTest")]
+[TestClass]
 public partial class ProjectMonitoringTests
 {
     [TestMethod]
@@ -435,7 +435,7 @@ public partial class ProjectMonitoringTests
         Assert.IsNull(shown.MedianVisitorMs);
     }
 
-    [TestMethod, TestCategory("UnitTest")]
+    [TestMethod, TestCategory("FastTest")]
     public void ARoundsMoment_Should_BeTheProjectsOwn_WithinTheSpread()
     {
         var spread = TimeSpan.FromSeconds(30);

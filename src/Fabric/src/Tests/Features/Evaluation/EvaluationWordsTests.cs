@@ -9,7 +9,7 @@ namespace Bit.Fabric.Tests.Features.Evaluation;
 /// Claims; bitfoundation/bitfabric#128). Each of its three prompts is built around the customer's concerns, and only the
 /// chat's ends with a pick (bitfabric-internal/specs/home-page.md, "The AI evaluation", 2026-12-01).
 /// </summary>
-[TestClass, TestCategory("UnitTest")]
+[TestClass, TestCategory("FastTest")]
 public class EvaluationWordsTests
 {
     private static readonly string[] Examples =

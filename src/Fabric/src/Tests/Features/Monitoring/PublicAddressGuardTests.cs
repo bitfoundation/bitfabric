@@ -7,7 +7,7 @@ namespace Bit.Fabric.Tests.Features.Monitoring;
 /// bit Fabric opens addresses its customers type, every minute; one that resolves to the server's own network would let
 /// anyone who adds a project reach it (SSRF). A plain unit test: the guard is a pure function of the address.
 /// </summary>
-[TestClass, TestCategory("UnitTest")]
+[TestClass, TestCategory("FastTest")]
 public partial class PublicAddressGuardTests
 {
     [TestMethod]

@@ -220,7 +220,7 @@ public class VisitorSampleTests
     /// outage, one announced maintenance and two parts failing for a while, and every month of the SLA's year keeping the promise;
     /// and its Test's database failing right now while the app answers. Both have their status page published.
     /// </summary>
-    [TestMethod]
+    [TestMethod, TestCategory("FastTest")]
     public void TheSample_Should_ShowOneOutageOneMaintenanceAndTwoPartialFailures_KeepItsPromiseEveryMonth_AndItsTestsDatabaseFailing()
     {
         foreach (var now in Enumerable.Range(0, 365 * 3).Select(step => new DateTimeOffset(2026, 1, 1, 1, 0, 0, TimeSpan.Zero).AddHours(step * 8)))

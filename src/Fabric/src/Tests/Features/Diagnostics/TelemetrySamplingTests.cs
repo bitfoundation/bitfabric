@@ -8,7 +8,7 @@ namespace Bit.Fabric.Tests.Features.Diagnostics;
 /// error and every slow span, and of the rest the share of the traces <see cref="BelemetrySampler"/> keeps, each kept
 /// item carrying the ratio it stands for, so Application Insights counts it for the ones dropped (See .docs/15, Sampling).
 /// </summary>
-[TestClass, TestCategory("UnitTest")]
+[TestClass, TestCategory("FastTest")]
 public class TelemetrySamplingTests
 {
     private static readonly AppBelemetryProcessor server = new(exportEverything: false, sampleLogs: false);

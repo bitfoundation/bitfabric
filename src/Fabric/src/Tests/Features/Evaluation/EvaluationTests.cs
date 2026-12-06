@@ -24,7 +24,7 @@ namespace Bit.Fabric.Tests.Features.Evaluation;
 /// <see cref="FakeEvaluator"/>, and every server /public-mcp reaches by <see cref="FakeBitPlatform"/>, so these run without a
 /// key or the network.
 /// </summary>
-[TestClass, TestCategory("IntegrationTest")]
+[TestClass]
 public partial class EvaluationTests
 {
     private const string FakeLicense = "FAKE LICENSE: free for one project, paid for more.";

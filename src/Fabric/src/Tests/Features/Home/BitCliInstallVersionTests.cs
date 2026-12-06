@@ -12,7 +12,7 @@ namespace Bit.Fabric.Tests.Features.Home;
 /// The version the line that installs bit CLI from nuget.org names (bitfabric-internal/specs/getting-started.md): the newest
 /// the release notes list that nuget.org has, the pinned one when the server pins one, and none when nuget.org doesn't answer.
 /// </summary>
-[TestClass, TestCategory("UnitTest")]
+[TestClass, TestCategory("FastTest")]
 public class BitCliInstallVersionTests
 {
     [TestMethod]

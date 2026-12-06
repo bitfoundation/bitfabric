@@ -14,7 +14,7 @@ public class GrowthMetricsTests
 {
     public Microsoft.VisualStudio.TestTools.UnitTesting.TestContext TestContext { get; set; } = default!;
 
-    [TestMethod, TestCategory("IntegrationTest"), DoNotParallelize]
+    [TestMethod, DoNotParallelize]
     public async Task SigningUpAndIn_Should_BeCounted_WithNothingOfThePerson()
     {
         using var recorder = new MetricRecorder("account.sign_ups", "account.sign_ins");
@@ -69,7 +69,7 @@ public class GrowthMetricsTests
         }
     }
 
-    [TestMethod, TestCategory("UnitTest")]
+    [TestMethod, TestCategory("FastTest")]
     [DataRow(null, "production")]
     [DataRow("Production", "production")]
     [DataRow(" test ", "test")]
@@ -80,7 +80,7 @@ public class GrowthMetricsTests
         Assert.AreEqual(expected, GrowthMetrics.EnvironmentOf(environment));
     }
 
-    [TestMethod, TestCategory("UnitTest")]
+    [TestMethod, TestCategory("FastTest")]
     [DataRow("DomainAndCertificate", "domain_and_certificate")]
     [DataRow("WebAuthn", "web_authn")]
     [DataRow("Sms", "sms")]
@@ -90,7 +90,7 @@ public class GrowthMetricsTests
         Assert.AreEqual(expected, GrowthMetrics.SnakeCase(value));
     }
 
-    [TestMethod, TestCategory("UnitTest")]
+    [TestMethod, TestCategory("FastTest")]
     [DataRow("new Bluebird --yes", "new")]
     [DataRow("setup https://github.com/acme/Bluebird --yes", "setup")]
     [DataRow("Bluebird", "other")]

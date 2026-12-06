@@ -21,7 +21,7 @@ namespace Bit.Fabric.Tests.Features.Licensing;
 /// teams, which bit CLI reads once with its one-time code. Each license is checked the way bit CLI checks it, with the
 /// public half of the key the server signs with.
 /// </summary>
-[TestClass, TestCategory("IntegrationTest")]
+[TestClass]
 public class LicenseTests
 {
     public TestContext TestContext { get; set; } = default!;
@@ -222,7 +222,7 @@ public class LicenseTests
         await Assert.ThrowsExactlyAsync<BadRequestException>(() => client.GetController<ILicenseController>().Trial(new() { Project = Guid.NewGuid(), Name = name, Commit = NewCommit() }, TestContext.CancellationToken));
     }
 
-    [TestMethod]
+    [TestMethod, TestCategory("FastTest")]
     [DataRow("Contoso")]
     [DataRow("Contoso.Shop")]
     [DataRow("_Contoso.Shop2")]

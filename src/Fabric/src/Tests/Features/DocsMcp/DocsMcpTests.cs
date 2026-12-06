@@ -17,7 +17,7 @@ namespace Bit.Fabric.Tests.Features.DocsMcp;
 /// bit Fabric's public MCP server at /public-mcp, called over HTTP the way a coding agent calls it, with every
 /// server it reaches stood in by <see cref="FakeBitPlatform"/>; and the same tools as the in-app assistant calls them.
 /// </summary>
-[TestClass, TestCategory("IntegrationTest")]
+[TestClass]
 public partial class DocsMcpTests
 {
     private const string TeamAddress = "team@bitplatform.test";
@@ -278,7 +278,7 @@ public partial class DocsMcpTests
     /// its searches to src/Templates - and nothing else of either repository, nor a file that would land outside the
     /// tag's folder.
     /// </summary>
-    [TestMethod]
+    [TestMethod, TestCategory("FastTest")]
     public async Task ATag_Should_BeExtracted_WithTheTemplateWhereverItLives()
     {
         await using var platform = new FakeBitPlatform();
@@ -331,7 +331,7 @@ public partial class DocsMcpTests
     /// The command line installs itself from codebase-memory's GitHub release, the archive for this machine checked against
     /// the checksums published with it. One that doesn't match leaves nothing behind to run.
     /// </summary>
-    [TestMethod]
+    [TestMethod, TestCategory("FastTest")]
     public async Task TheCommandLine_Should_BeInstalled_OnlyAsPublished()
     {
         await using var platform = new FakeBitPlatform { ServesTamperedCli = true };

@@ -84,7 +84,7 @@ public partial class HomePageSeoTests
     }
 
     /// <summary>The report's template keeps the contract SKILL.md gives the agent: the blocks it fills in and the one it never loads anything outside.</summary>
-    [TestMethod]
+    [TestMethod, TestCategory("FastTest")]
     public void TheFeatureAuditReportTemplate_Should_KeepTheBlocksTheSkillFillsIn_AndLoadNothing()
     {
         var skill = FeatureAuditSkill();
@@ -104,7 +104,7 @@ public partial class HomePageSeoTests
     }
 
     /// <summary>The fit check the skill offers at its end asks bit Fabric's public MCP server, at its Production address, by its two tools' names.</summary>
-    [TestMethod]
+    [TestMethod, TestCategory("FastTest")]
     public void TheFeatureAuditSkill_Should_AskThePublicMcpServerForTheFitCheck()
     {
         var instructions = File.ReadAllText(Path.Combine(FeatureAuditSkill(), "SKILL.md"));
@@ -121,7 +121,7 @@ public partial class HomePageSeoTests
     /// them, and ends with a pick of one, never a verdict on bit Fabric alone (bitfabric-internal/specs/home-page.md, "An
     /// evaluating AI chooses between three ways to build", 2026-11-29; bitfoundation/bitfabric#310).
     /// </summary>
-    [TestMethod]
+    [TestMethod, TestCategory("FastTest")]
     public void TheFeatureAuditSkillsFitCheck_Should_WeighTheThreeWays_AndEndWithAPick()
     {
         var instructions = File.ReadAllText(Path.Combine(FeatureAuditSkill(), "SKILL.md"));

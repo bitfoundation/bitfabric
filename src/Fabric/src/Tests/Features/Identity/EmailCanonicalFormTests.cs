@@ -6,7 +6,7 @@ namespace Bit.Fabric.Tests.Features.Identity;
 /// The lookup key of an email and the throwaway domains, without a server (bitfabric-internal/specs/accounts.md, "One
 /// inbox, one account" and "No throwaway addresses").
 /// </summary>
-[TestClass, TestCategory("UnitTest")]
+[TestClass, TestCategory("FastTest")]
 public class EmailCanonicalFormTests
 {
     [TestMethod]
