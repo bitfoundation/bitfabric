@@ -84,7 +84,7 @@ public class LandingPageUITests : ShowcaseUITest
         await View().GetByLabel(AppStrings.Email).FillAsync(Email);
         await Press(Submit);
 
-        await Expect(View().GetByText(AppStrings.SomethingWentWrong, new() { Exact = true })).ToBeVisibleAsync();
+        await Expect(View().GetByText(AppStrings.SomethingWentWrong, new() { Exact = true }).Filter(new() { Visible = true })).ToBeVisibleAsync();
 
         await Press(Submit);
 
