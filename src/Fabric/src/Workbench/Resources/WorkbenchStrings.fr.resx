@@ -4569,4 +4569,94 @@
     <data name="HomeWhyLiveText" xml:space="preserve">
         <value>Épinglez un commentaire n’importe où sur une page, tapé ou dicté. Sur votre propre ordinateur, votre agent de code le reçoit pendant que vous écrivez, modifie la page, répond sur le commentaire et le coche. Fonctionne avec Claude Code, Codex, Copilot, Gemini, Junie et Cursor.</value>
     </data>
+    <data name="ShareTitle" xml:space="preserve">
+        <value>Partager l’établi</value>
+    </data>
+    <data name="ShareSharedWith" xml:space="preserve">
+        <value>Partagé avec {0}</value>
+    </data>
+    <data name="ShareNeedsAgent" xml:space="preserve">
+        <value>Le partage nécessite un agent IA connecté à l’établi</value>
+    </data>
+    <data name="ShareAsking" xml:space="preserve">
+        <value>Demande d’un lien à votre agent…</value>
+    </data>
+    <data name="ShareMaking" xml:space="preserve">
+        <value>{0} crée votre lien…</value>
+    </data>
+    <data name="ShareOnlyThem" xml:space="preserve">
+        <value>Seul {0} peut l’ouvrir.</value>
+    </data>
+    <data name="ShareNotTaken" xml:space="preserve">
+        <value>Aucun agent ne l’a encore prise. Si le vôtre ne le fait pas, demandez-lui dans le chat de partager l’établi avec bit share.</value>
+    </data>
+    <data name="ShareQrCode" xml:space="preserve">
+        <value>QR code du lien</value>
+    </data>
+    <data name="ShareLinkLabel" xml:space="preserve">
+        <value>Lien</value>
+    </data>
+    <data name="ShareCopied" xml:space="preserve">
+        <value>Copié</value>
+    </data>
+    <data name="ShareCopy" xml:space="preserve">
+        <value>Copier</value>
+    </data>
+    <data name="ShareOpen" xml:space="preserve">
+        <value>Ouvrir</value>
+    </data>
+    <data name="ShareReadyNote" xml:space="preserve">
+        <value>Seul {0} peut l’ouvrir, chacun après un code que Cloudflare lui envoie par e-mail. Il fonctionne tant que cet ordinateur, l’établi et le bit share de l’agent tournent.</value>
+    </data>
+    <data name="ShareCanDo" xml:space="preserve">
+        <value>Ce qu’ils peuvent faire</value>
+    </data>
+    <data name="ShareViewOnly" xml:space="preserve">
+        <value>Lecture seule</value>
+    </data>
+    <data name="ShareViewAndComment" xml:space="preserve">
+        <value>Lire et commenter</value>
+    </data>
+    <data name="ShareStop" xml:space="preserve">
+        <value>Arrêter le partage</value>
+    </data>
+    <data name="ShareStopping" xml:space="preserve">
+        <value>Demande à {0} d’arrêter le lien…</value>
+    </data>
+    <data name="ShareStoppingAgent" xml:space="preserve">
+        <value>Demande à l’agent d’arrêter le lien…</value>
+    </data>
+    <data name="ShareNotStopped" xml:space="preserve">
+        <value>Aucun agent ne l’a encore arrêté. Il fonctionne jusqu’à ce que le bit share derrière lui s’arrête ; oubliez-le pour en créer un nouveau.</value>
+    </data>
+    <data name="ShareForget" xml:space="preserve">
+        <value>L’oublier</value>
+    </data>
+    <data name="ShareFailed" xml:space="preserve">
+        <value>L’agent n’a pas pu créer le lien</value>
+    </data>
+    <data name="ShareLead" xml:space="preserve">
+        <value>Votre agent crée un lien public vers cet établi avec bit share. Seules les adresses e-mail ci-dessous peuvent l’ouvrir : Cloudflare envoie d’abord un code à chacune.</value>
+    </data>
+    <data name="ShareWho" xml:space="preserve">
+        <value>Qui peut l’ouvrir</value>
+    </data>
+    <data name="ShareWhoHint" xml:space="preserve">
+        <value>Séparez les adresses par des virgules. *@ suivi d’un domaine laisse entrer tous ceux de ce domaine.</value>
+    </data>
+    <data name="ShareWhoInvalid" xml:space="preserve">
+        <value>Saisissez des adresses e-mail, comme you@example.com, ou *@ suivi d’un domaine.</value>
+    </data>
+    <data name="ShareNoAgent" xml:space="preserve">
+        <value>Aucun agent IA n’est connecté à l’établi. Demandez au vôtre de le lancer.</value>
+    </data>
+    <data name="ShareTryAgain" xml:space="preserve">
+        <value>Réessayer</value>
+    </data>
+    <data name="ShareMake" xml:space="preserve">
+        <value>Créer le lien</value>
+    </data>
+    <data name="ShareReady" xml:space="preserve">
+        <value>Votre lien vers l’établi est prêt</value>
+    </data>
 </root>
