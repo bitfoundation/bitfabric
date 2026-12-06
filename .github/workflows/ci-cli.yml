@@ -67,3 +67,6 @@ jobs:
       run: |
         dotnet build src/Cli/Bit.Cli/Bit.Cli.csproj -c Release -p:GeneratePackageOnBuild=false -p:WarningLevel=0 -p:RunCodeAnalysis=false
         dotnet pack src/Cli/Bit.Cli/Bit.Cli.csproj --output ./packages --configuration Release
+        for rid in win-x64 win-arm64; do
+          unzip -l ./packages/Bit.Cli.*.nupkg | grep -q "shims/$rid/bit.exe" || { echo "::error::The package has no bit.exe for $rid for cd-release to sign."; exit 1; }
+        done

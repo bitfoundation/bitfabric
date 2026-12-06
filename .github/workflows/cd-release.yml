@@ -90,14 +90,17 @@ jobs:
         name: unsigned-nupkg-files
         path: ${{ runner.temp }}/packages
 
-    - name: Unzip bit CLI's assembly
+    - name: Unzip bit CLI's assembly and bit.exe
       run: |
-        # unzip -d makes only the last folder of its path. The template's package has no dll, so its unzip finds nothing.
+        # unzip -d makes only the last folder of its path. The template's package has no dll or bit.exe, so its unzip finds nothing.
         mkdir -p "$RUNNER_TEMP/assemblies"
         for package in "$RUNNER_TEMP"/packages/*.nupkg; do
-          unzip -o -q "$package" '*.dll' -d "$RUNNER_TEMP/assemblies/$(basename "$package" .nupkg)" || true
+          unzip -o -q "$package" '*.dll' '*/bit.exe' -d "$RUNNER_TEMP/assemblies/$(basename "$package" .nupkg)" || true
         done
         find "$RUNNER_TEMP/assemblies" -name bit.dll | grep -q . || { echo "::error::No bit.dll came out of the packages."; exit 1; }
+        for rid in win-x64 win-arm64; do
+          find "$RUNNER_TEMP/assemblies" -path "*/shims/$rid/bit.exe" | grep -q . || { echo "::error::No bit.exe for $rid came out of the packages."; exit 1; }
+        done
 
     - name: Log in to Azure for code signing
       if: vars.CODE_SIGNING_ACCOUNT != ''
@@ -107,7 +110,7 @@ jobs:
         tenant-id: ${{ secrets.CODE_SIGNING_TENANT_ID }}
         subscription-id: ${{ secrets.CODE_SIGNING_SUBSCRIPTION_ID }}
 
-    # Signs bit.dll with Azure Artifact Signing (Jsign, since this runs on Linux) and puts it back into its package.
+    # Signs bit.dll and each bit.exe with Azure Artifact Signing (Jsign, since this runs on Linux) and puts them back into their package.
     - name: Sign bit CLI
       if: vars.CODE_SIGNING_ACCOUNT != ''
       run: |
@@ -117,11 +120,11 @@ jobs:
         endpoint="${{ vars.CODE_SIGNING_ENDPOINT }}"
         endpoint="${endpoint#https://}"
         cd "$RUNNER_TEMP/assemblies"
-        java -jar "$RUNNER_TEMP/jsign.jar" --storetype TRUSTEDSIGNING --keystore "${endpoint%/}" --storepass env:CODE_SIGNING_TOKEN --alias "${{ vars.CODE_SIGNING_ACCOUNT }}/${{ vars.CODE_SIGNING_CERTIFICATE_PROFILE }}" --tsaurl http://timestamp.acs.microsoft.com --tsmode RFC3161 '**/bit.dll'
+        java -jar "$RUNNER_TEMP/jsign.jar" --storetype TRUSTEDSIGNING --keystore "${endpoint%/}" --storepass env:CODE_SIGNING_TOKEN --alias "${{ vars.CODE_SIGNING_ACCOUNT }}/${{ vars.CODE_SIGNING_CERTIFICATE_PROFILE }}" --tsaurl http://timestamp.acs.microsoft.com --tsmode RFC3161 '**/bit.dll' '**/bit.exe'
         for package in "$RUNNER_TEMP"/packages/*.nupkg; do
           folder="$RUNNER_TEMP/assemblies/$(basename "$package" .nupkg)"
           [ -d "$folder" ] || continue
-          files=$(cd "$folder" && find . -name 'bit.dll' -printf '%P\n')
+          files=$(cd "$folder" && find . \( -name 'bit.dll' -o -name 'bit.exe' \) -printf '%P\n')
           [ -z "$files" ] || (cd "$folder" && zip -q "$package" $files)
         done
 
@@ -131,6 +134,7 @@ jobs:
         subject-path: |
           ${{ runner.temp }}/packages/*.nupkg
           ${{ runner.temp }}/assemblies/**/bit.dll
+          ${{ runner.temp }}/assemblies/**/bit.exe
 
     # An SPDX list of everything inside the packages, attested below. The tool targets .NET 8, hence --allow-roll-forward.
     - name: Generate the packages' SBOM
@@ -142,6 +146,7 @@ jobs:
         subject-path: |
           ${{ runner.temp }}/packages/*.nupkg
           ${{ runner.temp }}/assemblies/**/bit.dll
+          ${{ runner.temp }}/assemblies/**/bit.exe
         sbom-path: ${{ runner.temp }}/packages/_manifest/spdx_2.2/manifest.spdx.json
 
     - name: Upload the packages
