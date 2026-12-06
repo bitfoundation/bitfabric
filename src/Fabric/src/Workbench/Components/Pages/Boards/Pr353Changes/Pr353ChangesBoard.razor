@@ -1,0 +1,115 @@
+@inherits WorkbenchComponentBase
+
+@{
+    RenderFragment<Pr353File> fileLink = file =>
+        @<BitLink Href="@file.Url" Target="_blank" Class="@(file.IsTest ? "file test" : "file")" Title="@file.Path">
+            <BitIcon IconName="@(file.IsTest ? BitIconName.TestBeaker : BitIconName.Page)" Size="BitSize.Small" />
+            <span class="file-name" dir="ltr">@file.Name</span>
+        </BitLink>;
+}
+
+<BoardFrame Title="تغییرهای واقعیِ PR ۳۵۳" Language="fa"
+            Lead="در bit Boilerplate، بیرون از Docs و Workbench: ده تغییرِ رفتاری، هر کدام با یک سناریو."
+            IconName="@BitIconName.BranchPullRequest" Tone="primary"
+            Meta="@Pr353ChangesFacts.ReadOn" Note="هر فایل با یک کلیک روی تغییرش در GitHub باز می‌شود">
+    <Aside>
+        <BoardNumbers Items="Numbers" />
+    </Aside>
+    <ChildContent>
+        <BoardBlock Id="changes" Title="تغییرها، جدی‌ترین اول" Kicker="هر کارت: چه کسی می‌بیند، یک سناریو، پیش و پس، و فایل‌هایش.">
+            <nav class="jump" aria-label="پرش به تغییرها">
+                @foreach (var change in Pr353ChangesFacts.Changes)
+                {
+                    <BitLink Href="@($"#change-{change.Id}")" Class="jump-chip">
+                        <BitIcon IconName="@change.Icon" Size="BitSize.Small" />@change.Short
+                    </BitLink>
+                }
+            </nav>
+
+            <ol class="changes">
+                @foreach (var change in Pr353ChangesFacts.Changes)
+                {
+                    <li class="change" id="change-@change.Id">
+                        <header class="change-head">
+                            <span class="change-icon" aria-hidden="true"><BitIcon IconName="@change.Icon" /></span>
+                            <div class="change-titles">
+                                <BitText Element="h3" Class="change-title">@change.Title</BitText>
+                                <span class="change-who">@change.Who</span>
+                            </div>
+                            <span class="chips">
+                                <span class="chip tag">@TagText(change.Tag)</span>
+                                @if (change.InFabric)
+                                {
+                                    <span class="chip">در bit Fabric هم</span>
+                                }
+                            </span>
+                        </header>
+
+                        <div class="scenario">
+                            <BitIcon IconName="@BitIconName.Contact" Size="BitSize.Small" />
+                            <span>@change.Scenario</span>
+                        </div>
+
+                        <div class="before-after">
+                            <div class="side before">
+                                <span class="side-label">پیش از این</span>
+                                <span>@change.Before</span>
+                            </div>
+                            <div class="side after">
+                                <span class="side-label">حالا</span>
+                                <span>@change.After</span>
+                            </div>
+                        </div>
+
+                        @if (change.Example is not null)
+                        {
+                            <code class="example" dir="ltr">@change.Example</code>
+                        }
+
+                        @if (change.Note is not null)
+                        {
+                            <span class="note">@change.Note</span>
+                        }
+
+                        <div class="files">
+                            @foreach (var file in change.Files)
+                            {
+                                @fileLink(file)
+                            }
+                        </div>
+                    </li>
+                }
+            </ol>
+        </BoardBlock>
+
+        <BoardBlock Id="quiet" Title="فقط توضیح عوض شد" Kicker="رفتار همان است: توضیحی که غلط بود، یا اشاره‌ای به Docs.">
+            <BitAccordion Title="@($"{Fa(Pr353ChangesFacts.FixedComments.Length + Pr353ChangesFacts.Pointers.Length)} فایل")" NoBorder Class="quiet">
+                <div class="quiet-group">
+                    <BitText Element="h4" Class="quiet-title">توضیحِ غلطی که درست شد</BitText>
+                    <ul class="quiet-list">
+                        @foreach (var quiet in Pr353ChangesFacts.FixedComments)
+                        {
+                            <li>
+                                @fileLink(quiet.File)
+                                <span class="quiet-what">@quiet.What</span>
+                            </li>
+                        }
+                    </ul>
+                </div>
+                <div class="quiet-group">
+                    <BitText Element="h4" Class="quiet-title">اشاره به Docs، حالا خودِ مطلب یا هیچ</BitText>
+                    <div class="files">
+                        @foreach (var file in Pr353ChangesFacts.Pointers)
+                        {
+                            @fileLink(file)
+                        }
+                    </div>
+                </div>
+                <span class="quiet-what">
+                    و یک commit از غلط‌های تایپی و تمیزکاری، مثلِ نامِ دو کلیدِ پیامِ Passwordless و Clean.sh در solution:
+                    <BitLink Href="@Pr353ChangesFacts.TidyCommitUrl" Target="_blank" Class="file"><span class="file-name" dir="ltr">f894256e</span></BitLink>
+                </span>
+            </BitAccordion>
+        </BoardBlock>
+    </ChildContent>
+</BoardFrame>

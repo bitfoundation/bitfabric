@@ -4677,6 +4677,27 @@
     <data name="GetStartedBoardVersion1" xml:space="preserve">
         <value>نسخهٔ اول: از صفحهٔ اصلی تا یک پروژهٔ تازه، روی دو صفحه‌اش.</value>
     </data>
+    <data name="DocsFindingsBoardTitle" xml:space="preserve">
+        <value>راهنماها در برابر کد</value>
+    </data>
+    <data name="DocsFindingsBoardSummary" xml:space="preserve">
+        <value>جاهایی که هر راهنمای bit Boilerplate با کد نمی‌خواند، و ایرادهایی که در کد پیدا شد، تا هر کدام که باید درست شود انتخاب شود.</value>
+    </data>
+    <data name="DocsFindingsBoardVersion1" xml:space="preserve">
+        <value>هر ۲۶ راهنما: ناهمخوانی‌هایشان با کد، و ۳۹ ایراد برای انتخاب</value>
+    </data>
+    <data name="Pr353ChangesBoardTitle" xml:space="preserve">
+        <value>تغییرهای واقعیِ PR ۳۵۳</value>
+    </data>
+    <data name="Pr353ChangesBoardSummary" xml:space="preserve">
+        <value>تغییرهای رفتاری bit Boilerplate بیرون از Docs و Workbench، با سناریو و لینک به خودِ تغییر.</value>
+    </data>
+    <data name="Pr353ChangesBoardVersion1" xml:space="preserve">
+        <value>هشت تغییرِ رفتاری با سناریو، و فایل‌هایی که فقط توضیحشان عوض شد</value>
+    </data>
+    <data name="Pr353ChangesBoardVersion2" xml:space="preserve">
+        <value>نسخه‌ی اپِ Windows و sitemap اضافه شدند، با توضیح‌های تازه و commit تمیزکاری</value>
+    </data>
     <data name="TelemetryTitle" xml:space="preserve">
         <value>تله‌متری</value>
     </data>
