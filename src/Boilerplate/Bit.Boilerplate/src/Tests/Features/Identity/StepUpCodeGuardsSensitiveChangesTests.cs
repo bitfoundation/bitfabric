@@ -91,7 +91,9 @@ public class StepUpCodeGuardsSensitiveChangesTests
         // on: a device that signs the same account in again signs its earlier session out.
         await using var oldDevice = server.CreateAppClient();
         var (twoFactorEmail, twoFactorUserId) = await TestAccountUtils.CreateAndSignIn(oldDevice, cancellationToken);
+        //#if (signalR == true)
         var sessionOpenedWithAMailedCode = await ReadCurrentSession(oldDevice);
+        //#endif
         await TestAccountUtils.SetPassword(server, twoFactorUserId, cancellationToken);
         var (sharedKey, _) = await TestAccountUtils.EnableTwoFactor(oldDevice, cancellationToken);
 
@@ -100,11 +102,12 @@ public class StepUpCodeGuardsSensitiveChangesTests
         var phoneSession = await ReadCurrentSession(phone);
         Assert.IsTrue(phoneSession.Trusted, "A session that passed the second factor isn't trusted with codes.");
 
+        //#if (signalR == true)
+        // Only a live hub connection reaches another device.
         await using var laptop = server.CreateAppClient();
         await TestAccountUtils.SignInWithTwoFactor(laptop, twoFactorEmail, sharedKey, cancellationToken);
         var laptopUserController = laptop.GetController<IUserController>();
 
-        //#if (signalR == true)
         // Online and allowed to notify, the phone gets the code the laptop asks for, and the answer says so...
         var oldConnectionId = await SetReachability(server, sessionOpenedWithAMailedCode.Id, notificationsAllowed: true, connected: true);
         var phoneConnectionId = await SetReachability(server, phoneSession.Id, notificationsAllowed: true, connected: true);
@@ -121,7 +124,6 @@ public class StepUpCodeGuardsSensitiveChangesTests
         Assert.DoesNotContain(oldConnectionId!, messagedConnectionIds);
 
         await AllowAnotherCodeRightAway(server, twoFactorUserId);
-        //#endif
 
         // Muted or offline, the phone isn't named, so the user doesn't wait on a phone that never rings.
         await SetReachability(server, phoneSession.Id, notificationsAllowed: false, connected: true);
@@ -130,6 +132,7 @@ public class StepUpCodeGuardsSensitiveChangesTests
         await AllowAnotherCodeRightAway(server, twoFactorUserId);
         await SetReachability(server, phoneSession.Id, notificationsAllowed: true, connected: false);
         Assert.IsFalse((await laptopUserController.SendElevatedAccessToken(cancellationToken)).SentToOtherDevices, "An offline device was named.");
+        //#endif
     }
 
     private static JsonElement EmptyAttestation => JsonDocument.Parse("{}").RootElement;
@@ -169,6 +172,7 @@ public class StepUpCodeGuardsSensitiveChangesTests
             .SingleAsync(us => us.Id == sessionId, TestContext.CancellationToken);
     }
 
+    //#if (signalR == true)
     /// <summary>
     /// What a device needs to receive a code: notifications allowed, and a live hub connection. Returns the connection's id.
     /// </summary>
@@ -195,4 +199,5 @@ public class StepUpCodeGuardsSensitiveChangesTests
             .Where(u => u.Id == userId)
             .ExecuteUpdateAsync(u => u.SetProperty(x => x.ElevatedAccessTokenRequestedOn, (DateTimeOffset?)null), TestContext.CancellationToken);
     }
+    //#endif
 }

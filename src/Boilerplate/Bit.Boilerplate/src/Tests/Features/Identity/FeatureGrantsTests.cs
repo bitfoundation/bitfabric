@@ -172,7 +172,7 @@ public partial class FeatureGrantsTests : AppPageTest
 
         // Short enough to read in the user groups list, where the test clicks it.
         var userGroupName = $"test-{Guid.NewGuid().ToString("N")[..8]}";
-        var userGroup = new Role { Name = userGroupName, NormalizedName = userGroupName.ToUpperInvariant(), TenantId = TenantConfiguration.FallbackTenantId };
+        var userGroup = new Role { Id = Guid.NewGuid(), Name = userGroupName, NormalizedName = userGroupName.ToUpperInvariant(), TenantId = TenantConfiguration.FallbackTenantId };
 
         await dbContext.Roles.AddAsync(userGroup, TestContext.CancellationToken);
         await dbContext.UserRoles.AddAsync(new() { UserId = userId, RoleId = userGroup.Id, TenantId = TenantConfiguration.FallbackTenantId }, TestContext.CancellationToken);

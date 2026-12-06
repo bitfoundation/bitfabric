@@ -29,14 +29,14 @@ public partial class AiChatProductCardsTests : AiChatPanelTestBase
             {
                 (SuvQuestion, true) => Answer(SuvAnswer),
                 (SuvQuestion, false) => ToolCalls(
-                    ShowProducts("Electric SUVs",
+                    ShowProducts("show-products", "Electric SUVs",
                                  new(10000, ["Seats seven", " ", "Electric", "All-wheel drive", "One too many"]),
                                  new(99999, ["A car that doesn't exist"]),
                                  new(10000, ["The same car again"]),
                                  new(10003, null)),
                     new FunctionCallContent("show-suggestions", "ShowFollowUpSuggestions", new Dictionary<string, object?> { ["suggestions"] = new[] { "Which one is cheaper?" } })),
                 (AllCarsQuestion, true) => Answer("Here are our cars."),
-                (AllCarsQuestion, false) => ToolCalls(ShowProducts("All cars", [.. allCars.Select(id => new AppChatbot.ProductToShow(id, null))])),
+                (AllCarsQuestion, false) => ToolCalls(ShowProducts("show-all-products", "All cars", [.. allCars.Select(id => new AppChatbot.ProductToShow(id, null))])),
                 _ => Answer(LaterAnswer)
             }
         };
@@ -110,8 +110,9 @@ public partial class AiChatProductCardsTests : AiChatPanelTestBase
         await Expect(panel).ToBeHiddenAsync();
     }
 
-    private static FunctionCallContent ShowProducts(string title, params AppChatbot.ProductToShow[] products) =>
-        new("show-products", "ShowProducts", new Dictionary<string, object?> { ["title"] = title, ["products"] = products });
+    /// <summary>Each call carries an id of its own, as a model's do: the panel keeps the cards it loaded by their call.</summary>
+    private static FunctionCallContent ShowProducts(string callId, string title, params AppChatbot.ProductToShow[] products) =>
+        new(callId, "ShowProducts", new Dictionary<string, object?> { ["title"] = title, ["products"] = products });
 
     /// <summary>What the cards showed, in their order and with their links, is the assistant's own message.</summary>
     private static void AssertShownTheCardsAsTheAssistants(ChatMessage[] conversation)
