@@ -97,7 +97,6 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddBitBlexStore<NewProjectAddressStore>();
             services.AddBitBlexStore<Components.Pages.ProjectTelemetry.ProjectTelemetryStore>();
             services.AddBitBlexStore<WorkbenchDeviceStore>();
-            services.AddBitBlexStore<Components.Pages.Boards.DocsFindings.DocsFindingsPicksStore>();
             services.AddScoped<IBlexStorage, WorkbenchStateStorage>();
             services.AddBitBlexPersistence();
             // What the reader picks on a board goes to a file of the board's too, where the agent that built it reads it.

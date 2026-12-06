@@ -99,20 +99,6 @@ public static class WorkbenchBoardCatalog
             typeof(Components.Pages.Boards.GetStarted.GetStartedBoard), new(2026, 11, 27), "primary", WorkbenchBoardKind.HowItWorks)
         {
             Versions = [new(1, "2026-11-27T20:46:54+01:00", nameof(WorkbenchStrings.GetStartedBoardVersion1))]
-        },
-        new("docs-findings", nameof(WorkbenchStrings.DocsFindingsBoardTitle), nameof(WorkbenchStrings.DocsFindingsBoardSummary), BitIconName.Bug,
-            typeof(Components.Pages.Boards.DocsFindings.DocsFindingsBoard), new(2026, 12, 5), "info", WorkbenchBoardKind.Report)
-        {
-            Versions = [new(1, "2026-12-05T22:40:00+01:00", nameof(WorkbenchStrings.DocsFindingsBoardVersion1))]
-        },
-        new("pr-353-changes", nameof(WorkbenchStrings.Pr353ChangesBoardTitle), nameof(WorkbenchStrings.Pr353ChangesBoardSummary), BitIconName.BranchPullRequest,
-            typeof(Components.Pages.Boards.Pr353Changes.Pr353ChangesBoard), new(2026, 12, 6), "primary", WorkbenchBoardKind.Report)
-        {
-            Versions =
-            [
-                new(1, "2026-12-06T01:30:00+01:00", nameof(WorkbenchStrings.Pr353ChangesBoardVersion1)),
-                new(2, "2026-12-06T04:57:00+01:00", nameof(WorkbenchStrings.Pr353ChangesBoardVersion2))
-            ]
         }
     ];
 }

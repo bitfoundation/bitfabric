@@ -4677,27 +4677,6 @@
     <data name="GetStartedBoardVersion1" xml:space="preserve">
         <value>First version: from the home page to a new project, on its two pages.</value>
     </data>
-    <data name="DocsFindingsBoardTitle" xml:space="preserve">
-        <value>The guides against the code</value>
-    </data>
-    <data name="DocsFindingsBoardSummary" xml:space="preserve">
-        <value>Where each bit Boilerplate guide disagreed with the code, and the defects found in the code, to tick which to fix.</value>
-    </data>
-    <data name="DocsFindingsBoardVersion1" xml:space="preserve">
-        <value>All 26 guides: their disagreements with the code, and 39 defects to tick</value>
-    </data>
-    <data name="Pr353ChangesBoardTitle" xml:space="preserve">
-        <value>PR 353's real changes</value>
-    </data>
-    <data name="Pr353ChangesBoardSummary" xml:space="preserve">
-        <value>bit Boilerplate's changes in behavior outside Docs and the Workbench, each with a scenario and a link to the change.</value>
-    </data>
-    <data name="Pr353ChangesBoardVersion1" xml:space="preserve">
-        <value>Eight changes in behavior, each with a scenario, and the files where only a comment changed</value>
-    </data>
-    <data name="Pr353ChangesBoardVersion2" xml:space="preserve">
-        <value>The Windows app's version and the sitemap added, with the new comments and the tidy-up commit</value>
-    </data>
     <data name="TelemetryTitle" xml:space="preserve">
         <value>Telemetry</value>
     </data>
