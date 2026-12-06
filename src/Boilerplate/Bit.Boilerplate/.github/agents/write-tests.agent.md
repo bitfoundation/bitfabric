@@ -21,12 +21,17 @@ infrastructure is the Automated testing board, `/boards/automated-testing` in th
 
 ## 2. Which test
 
+- **A test stays only if you can say what a user loses when it is red.** When the honest answer is "someone changed a
+  number or a sentence", don't write it.
 - **A bug fix** gets a test that fails without the fix. An existing test counts once you have seen it fail.
 - **Every acceptance criterion** of the feature's spec has a test that checks it, and the change plan names it.
 - **Behind the api** - a rule, a permission, a calculation, what a query returns or refuses: an integration test that
   calls the api the way the app does.
 - **What a page does in a browser** - navigating, a form submitted, JavaScript, what a user of one role sees: a UI test
   with Playwright.
+- **Something the layout places**, such as the status notice, the force update panel, the dev tools or the snackbar, is
+  tested through the app's real layout in a browser, not rendered alone: a layout change that drops it leaves a test of
+  the component alone green (`src/Tests/Features/Layout/LifelinesSurviveTheLayoutTests.cs`).
 - **What a component renders** - which branch it takes, the message it shows after an error, a field's validation
   message: a bUnit test, which renders it in memory without a browser.
 - **Code that needs no server** - a parser, a formatter, a calculation on its own: a plain unit test.
@@ -35,10 +40,10 @@ infrastructure is the Automated testing board, `/boards/automated-testing` in th
 
 ## 3. Write it the way the others are written
 
-- **Where, and its name**: next to the tests of the same area in `src/Tests/Features`, one class per subject, each test
-  named `<Subject>_Should_<Outcome>`, with the condition when it is the point:
-  `AnAnonymousFormPost_Should_BeRefused_WithoutAnAntiforgeryToken`.
-- **Its category**: `IntegrationTest`, `UITest` or `UnitTest`, so `dotnet test --filter` can run one kind.
+- **Where, and its name**: next to the tests of the same area in `src/Tests/Features`, one class per journey a user
+  depends on, named after it, as `UserEnumerationTests.UserEnumeration` is.
+- **Its category**: a test that builds no `AppTestServer` gets `[TestCategory("FastTest")]`, a Playwright test
+  `UITest`.
 - **The server**: `await using var server = new AppTestServer();`, then
   `await server.Build(...).Start(TestContext.CancellationToken);`. Replace a service with `configureTestServices`,
   which reaches Server.Web and Server.Api alike, and a setting with `configureTestConfiguration`. Fake only what the
@@ -52,17 +57,24 @@ infrastructure is the Automated testing board, `/boards/automated-testing` in th
 - **The browser**: a UI test class derives from `AppPageTest`, opens `server.WebAppAddress`, finds elements the way a
   user does - `GetByRole`, `GetByLabel`, `GetByPlaceholder` - with the app's own `AppStrings` text, and asserts with
   `Expect`, which waits until the page gets there. Never wait with `Task.Delay`.
-- **A component**: `server.CreateBunitContext()` renders it against the running server.
+- **A component**: one that needs no server renders on the client's own services with the api faked, as the bUnit
+  example does; `server.CreateBunitContext()` renders one against the running server.
 - A comment above a test says why it exists when its name can't: the defect it guards against, or why this kind of
   test rather than another.
-- A new test isn't described in `.docs` or a board. The Automated testing board introduces one example of each kind - a unit test, an integration
-  test, and a UI test with Playwright and with bUnit - and every other test explains itself by its name and that comment.
+- A new test isn't described in `.docs` or a board: it explains itself by its name and that comment. The Automated
+  testing board walks through one example of each kind: unit,
+  `src/Tests/Features/Identity/RedirectsStayOnTheAppsOriginsTests.cs`; integration,
+  `src/Tests/Features/Identity/UserEnumerationTests.cs`; Playwright,
+  `src/Tests/Features/Identity/TwoFactorSignInInTheBrowserTests.cs`; bUnit,
+  `src/Tests/Features/Identity/AccountSectionOpensOnTheLinksTabTests.cs`; and a rule over the project's files,
+  `src/Tests/Features/Culture/SupportedCulturesInMainActivityTests.cs`.
 
 ## 4. Run them and read a failure
 
-- `dotnet test` in `src/Tests` runs them all, `--filter "TestCategory=UITest"` one kind, and
-  `--filter "FullyQualifiedName~<ClassName>"` one class, and `bit check` the ones that cover the change. Cap the run the way
-  `AGENTS.md` section 6 says.
+- `dotnet test` in `src/Tests` runs them all, `--filter TestCategory=FastTest` the tests that build no
+  `AppTestServer`, in seconds, since the database and what it runs on start only when the first test builds one,
+  `--filter "TestCategory=UITest"` the Playwright ones, `--filter "FullyQualifiedName~<ClassName>"` one class, and
+  `bit check` the ones that cover the change. Cap the run the way `AGENTS.md` section 6 says.
 - A failure's message and stack trace are in the output and in the trx report under `src/Tests/TestResults`, and a UI
   test that failed on a retry leaves a video of it there.
 - A test that fails only now and then has a cause too: find what it races with rather than adding a delay.

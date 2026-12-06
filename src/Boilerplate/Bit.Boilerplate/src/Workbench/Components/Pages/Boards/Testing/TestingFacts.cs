@@ -28,12 +28,14 @@ public static class TestingFacts
     public const string VideoFile = "src/Tests/Infrastructure/Extensions/PlaywrightVideoRecordingExtensions.cs";
     public const string StorageFile = "src/Tests/Infrastructure/Services/TestStorageService.cs";
     public const string TokenProviderFile = "src/Tests/Infrastructure/Services/TestAuthTokenProvider.cs";
-    public const string IntegrationTestsFile = "src/Tests/Features/Identity/IntegrationTests.cs";
-    public const string UITestsFile = "src/Tests/Features/Identity/UITests.cs";
-    public const string BunitTestsFile = "src/Tests/Features/Identity/BunitUITests.cs";
-    public const string UnitTestsFile = "src/Tests/Features/Culture/CultureCookieParsingTests.cs";
+    public const string TestUserFile = "src/Tests/Infrastructure/TestUser.cs";
+    public const string UnitExampleFile = "src/Tests/Features/Identity/RedirectsStayOnTheAppsOriginsTests.cs";
+    public const string RuleExampleFile = "src/Tests/Features/Culture/SupportedCulturesInMainActivityTests.cs";
+    public const string BunitExampleFile = "src/Tests/Features/Identity/AccountSectionOpensOnTheLinksTabTests.cs";
+    public const string IntegrationExampleFile = "src/Tests/Features/Identity/UserEnumerationTests.cs";
+    public const string PlaywrightExampleFile = "src/Tests/Features/Identity/TwoFactorSignInInTheBrowserTests.cs";
+    public const string LayoutTestFile = "src/Tests/Features/Layout/LifelinesSurviveTheLayoutTests.cs";
     public const string TestDataFile = "src/Tests/Features/Identity/TestData.cs";
-    public const string SignInPanelUtilsFile = "src/Tests/Features/Identity/SignInPanelUtils.cs";
     public const string UserConfigurationFile = "src/Server/Boilerplate.Server.Api/Features/Identity/Configurations/UserConfiguration.cs";
     public const string CiFile = ".github/workflows/ci.yml";
     public const string WriteTestsSkillFile = ".github/agents/write-tests.agent.md";
@@ -48,20 +50,21 @@ public static class TestingFacts
         "The database"
     ];
 
+    /// <summary>The example of each kind, from the fastest to the closest to what a user does.</summary>
     public static readonly TestingKind[] Kinds =
     [
-        new("Unit", "CultureCookieParsingTests", "UnitTest", [false, false, false, false, false]),
-        new("Integration", "IntegrationTests", "IntegrationTest", [false, false, true, true, true]),
-        new("bUnit", "BunitUITests", "UITest", [false, true, true, true, true]),
-        new("Playwright", "UITests", "UITest", [true, true, true, true, true])
+        new("Unit", "RedirectsStayOnTheAppsOriginsTests", "FastTest", [false, false, false, false, false]),
+        new("bUnit", "AccountSectionOpensOnTheLinksTabTests", "FastTest", [false, true, false, false, false]),
+        new("Integration", "UserEnumerationTests", "", [false, false, true, true, true]),
+        new("Playwright", "TwoFactorSignInInTheBrowserTests", "UITest", [true, true, true, true, true])
     ];
 
     //#if (aspire == true)
     public static readonly TestingStep[] Run =
     [
-        new(BitIconName.Rocket, "Aspire starts the containers", "the AppHost, without its projects"),
+        new(BitIconName.Rocket, "Aspire starts the containers", "when the first test builds a server"),
         new(BitIconName.Code, "Connection strings become variables", "ConnectionStrings__<name>"),
-        new(BitIconName.Database, "One test server migrates the database", "once, before any test"),
+        new(BitIconName.Database, "One test server migrates the database", "once, before that test goes on"),
         new(BitIconName.Server, "Each test starts its own server", "on a port of its own"),
         new(BitIconName.Delete, "Aspire stops", "after the last test")
     ];
@@ -72,7 +75,7 @@ public static class TestingFacts
     public static readonly TestingStep[] Run =
     [
         new(BitIconName.Settings, "Connection strings come from appsettings", "the server's own files"),
-        new(BitIconName.Database, "One test server migrates the database", "once, before any test"),
+        new(BitIconName.Database, "One test server migrates the database", "once, when the first test builds a server"),
         new(BitIconName.Server, "Each test starts its own server", "on a port of its own")
     ];
     //#if (IsInsideProjectTemplate == true)
@@ -108,16 +111,27 @@ public static class TestingFacts
         """, []);
 
     //#if (aspire == true)
-    public static readonly GuideExcerpt AssemblyInit = new(AssemblyInitializerFile, """
-        [AssemblyInitialize]
-        public static async Task Initialize(TestContext testContext)
-        {
-            await RunAspireHost(testContext);
-            await using var testServer = new AppTestServer();
+    public static readonly GuideExcerpt SharedStart = new(AssemblyInitializerFile, """
+        private static readonly Lazy<Task> start = new(() => Task.Run(Start));
 
-            await testServer.Build().Start(testContext.CancellationToken);
+        internal static void EnsureStarted() => start.Value.GetAwaiter().GetResult();
+
+        private static async Task Start()
+        {
+            await RunAspireHost(CancellationToken.None);
+
+            await using var testServer = new AppTestServer { WaitsForSharedStart = false };
+
+            await testServer.Build().Start(CancellationToken.None);
 
             await InitializeDatabase(testServer);
+            // ...
+        }
+
+        // AppTestServer.Build, before it builds the app
+        if (WaitsForSharedStart)
+        {
+            TestsAssemblyInitializer.EnsureStarted();
         }
 
         // RunAspireHost: the AppHost without its projects...
@@ -125,23 +139,33 @@ public static class TestingFacts
             aspireAppBuilder.Resources.Remove(res);
 
         // ...and each connection string it hands out becomes an environment variable.
-        Environment.SetEnvironmentVariable($"ConnectionStrings__{connectionString.Name}", await aspireApp.GetConnectionStringAsync(connectionString.Name, testContext.CancellationToken));
-        """, [4, 7, 9, 13, 14, 17]);
+        Environment.SetEnvironmentVariable($"ConnectionStrings__{connectionString.Name}", await app.GetConnectionStringAsync(connectionString.Name, cancellationToken));
+        """, [1, 3, 7, 13, 20, 24, 28]);
     //#else
     //#if (IsInsideProjectTemplate == true)
     /*
     //#endif
-    public static readonly GuideExcerpt AssemblyInit = new(AssemblyInitializerFile, """
-        [AssemblyInitialize]
-        public static async Task Initialize(TestContext testContext)
-        {
-            await using var testServer = new AppTestServer();
+    public static readonly GuideExcerpt SharedStart = new(AssemblyInitializerFile, """
+        private static readonly Lazy<Task> start = new(() => Task.Run(Start));
 
-            await testServer.Build().Start(testContext.CancellationToken);
+        internal static void EnsureStarted() => start.Value.GetAwaiter().GetResult();
+
+        private static async Task Start()
+        {
+            await using var testServer = new AppTestServer { WaitsForSharedStart = false };
+
+            await testServer.Build().Start(CancellationToken.None);
 
             await InitializeDatabase(testServer);
+            // ...
         }
-        """, [4, 6, 8]);
+
+        // AppTestServer.Build, before it builds the app
+        if (WaitsForSharedStart)
+        {
+            TestsAssemblyInitializer.EnsureStarted();
+        }
+        """, [1, 3, 11, 18]);
     //#if (IsInsideProjectTemplate == true)
     */
     //#endif
@@ -164,10 +188,11 @@ public static class TestingFacts
         public AppTestServer Build(Action<IServiceCollection>? configureTestServices = null,
             Action<IServiceCollection>? configureTestWebAppServices = null,
             Action<IServiceCollection>? configureTestApiAppServices = null,
-            Action<ConfigurationManager>? configureTestConfiguration = null)
+            Action<ConfigurationManager>? configureTestConfiguration = null,
+            Action<IEndpointRouteBuilder>? configureTestEndpoints = null)
 
         public async Task Start(CancellationToken cancellationToken)
-        """, [1, 2, 3, 4, 6]);
+        """, [1, 2, 3, 4, 5, 7]);
 
     public static readonly GuideExcerpt TestServices = new(TestServicesFile, """
         public void AddTestApiProjectServices()
@@ -191,54 +216,54 @@ public static class TestingFacts
         public async Task<CapturedEmail> WaitForCapturedEmail(string email, Func<CapturedEmail, bool> predicate, CancellationToken cancellationToken)
         """, []);
 
-    public static readonly GuideExcerpt SignInTest = new(IntegrationTestsFile, """
-        [TestClass, TestCategory("IntegrationTest")]
-        public partial class IntegrationTests
+    public static readonly GuideExcerpt IntegrationExample = new(IntegrationExampleFile, """
+        [TestClass]
+        public class UserEnumerationTests
         {
-            [TestMethod]
-            public async Task SignInTest()
-            {
-                await using var server = new AppTestServer();
+            public TestContext TestContext { get; set; } = default!;
 
+            [TestMethod]
+            public async Task UserEnumeration()
+            {
+                var cancellationToken = TestContext.CancellationToken;
+
+                // The app runs in this process, on its real database; the e-mails it sends are captured instead of delivered.
+                await using var server = new AppTestServer();
                 await server.Build(configureTestServices: services =>
                 {
-                    // You can override services here for this specific test if needed:
-                    // services.Replace(ServiceDescriptor.Singleton<TimeProvider>(timeProvider));
-                }).Start(TestContext.CancellationToken);
+                    // ...
+                }).Start(cancellationToken);
 
-                // Once the client's AuthManager signs a user in, the controllers created from it call the api as that user.
+                // The app's own api clients, as the app calls them, with a new account of their own.
                 await using var client = server.CreateAppClient();
+                var identityController = client.GetController<IIdentityController>();
 
-                await client.AuthManager.SignIn(new()
+                var (existingEmail, _) = await TestAccountUtils.CreateAndSignIn(client, cancellationToken);
+                var unknownEmail = MagicLinkSignInUtils.NewTestEmail();
+
+                // Asking for a password reset or a confirmation code succeeds for both addresses...
+                foreach (var email in (string[])[unknownEmail, existingEmail])
                 {
-                    Email = TestData.DefaultTestEmail,
-                    Password = TestData.DefaultTestPassword
-                }, TestContext.CancellationToken);
+                    await identityController.SendResetPasswordToken(new() { Email = email }, cancellationToken);
+                    await identityController.SendConfirmEmailToken(new() { Email = email }, cancellationToken);
+                }
 
-                var userController = client.GetController<IUserController>();
+                // ...asking again right away is refused for both...
+                foreach (var email in (string[])[unknownEmail, existingEmail])
+                {
+                    await Assert.ThrowsExactlyAsync<TooManyRequestsException>(
+                        () => identityController.SendResetPasswordToken(new() { Email = email }, cancellationToken));
+                }
+                // ...
 
-                var user = await userController.GetCurrentUser(TestContext.CancellationToken);
+                // Signing up with a taken address answers like any sign-up, and its owner gets a link to sign in instead...
+                await identityController.SignUp(NewSignUp(existingEmail), cancellationToken);
 
-                Assert.AreEqual(Guid.Parse("8ff71671-a1d6-4f97-abb9-d87d7b47d6e7"), user.Id);
+                var notice = await server.WaitForCapturedEmail(existingEmail, e => e.Kind is CapturedEmailKind.AccountAlreadyExists, cancellationToken);
+                Assert.IsNotNull(notice.Link);
+                // ...
             }
-        """, [7, 9, 16, 18, 24, 26, 28]);
-
-    public static readonly GuideExcerpt Unauthorized = new(IntegrationTestsFile, """
-        [TestMethod]
-        public async Task UnauthorizedAccessTest()
-        {
-            await using var server = new AppTestServer();
-
-            await server.Build().Start(TestContext.CancellationToken);
-
-            await using var client = server.CreateAppClient();
-            var userController = client.GetController<IUserController>();
-
-            await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => userController.GetCurrentUser(TestContext.CancellationToken));
-        }
-
-        public TestContext TestContext { get; set; } = default!;
-        """, [8, 11, 14]);
+        """, [12, 13, 19, 20, 22, 28, 35, 43]);
 
     public static readonly GuideExcerpt AppClient = new(AppClientFile, """
         public sealed class AppClient : IAsyncDisposable
@@ -335,41 +360,59 @@ public static class TestingFacts
         configureTestServices: services => services.FakeExternalStatistics(),
         """, [3, 4, 7, 8, 14]);
 
-    public static readonly GuideExcerpt UITest = new(UITestsFile, """
+    public static readonly GuideExcerpt PlaywrightExample = new(PlaywrightExampleFile, """
         [TestClass, TestCategory("UITest"), Retry(2)]
-        public partial class UITests : AppPageTest
+        public class TwoFactorSignInInTheBrowserTests : AppPageTest
         {
             [TestMethod]
-            public async Task SignIn_Should_WorkAsExpected()
+            public async Task TwoFactorSignInInTheBrowser()
             {
+                var cancellationToken = TestContext.CancellationToken;
+
+                // The app runs in this process and this test's browser opens it; the e-mails it sends are captured.
                 await using var server = new AppTestServer(Context);
-                await server.Build().Start(TestContext.CancellationToken);
+                await server.Build().Start(cancellationToken);
 
-                await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.SignIn).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+                // A new account with a password, signed in on the sign-in page.
+                var user = await TestUser.CreateAndSignIn(Page, server, cancellationToken);
 
-                await Expect(Page).ToHaveTitleAsync(AppStrings.SignInPageTitle);
+                // She sets up an authenticator app. The test plays the app: it reads the shared key from the QR code's link.
+                await Page.GoToInApp($"{PageUrls.Settings}/{PageUrls.SettingsSections.Tfa}");
+                var qrCodeLink = await Page.Locator("a[href^='otpauth']").First.GetAttributeAsync("href") ?? "";
+                var sharedKey = Regex.Match(qrCodeLink, "secret=([^&]+)").Groups[1].Value;
 
-                await SignInPanelUtils.FillCredentials(Page, TestData.DefaultTestEmail, TestData.DefaultTestPassword);
-                await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Continue, Exact = true }).ClickAsync();
+                await BitOtpInputUtils.FillOtpInputs(Page, AuthenticatorCode(sharedKey));
+                await Expect(BitSnackBarUtils.GetSnackBar(Page, AppStrings.TwoFactorAuthenticationEnabled)).ToBeVisibleAsync();
 
-                await Expect(Page).ToHaveURLAsync(server.WebAppAddress.ToString());
-                await Expect(Page.GetByRole(AriaRole.Button, new() { Name = TestData.DefaultTestFullName })).ToBeVisibleAsync();
+                await SignOut();
+
+                // Her password is no longer enough: the app asks for the authenticator's code.
+                await SubmitPassword(user);
+                var secondFactorStep = Page.GetByText(AppStrings.TfaPanelTitle, new() { Exact = true });
+                await Expect(secondFactorStep).ToBeVisibleAsync();
+                // ...
             }
-        }
-        """, [1, 2, 7, 12, 14, 15, 17, 18]);
+        """, [1, 2, 10, 14, 17, 22, 28, 29]);
 
-    public static readonly GuideExcerpt FillCredentials = new(SignInPanelUtilsFile, """
-        public static async Task FillEmail(IPage page, string email)
+    public static readonly GuideExcerpt SignInForm = new(TestUserFile, """
+        public async Task SignIn(IPage page, AppTestServer server)
         {
-            // Wait for the app to attach before touching anything: until then the panel is markup nobody is listening to.
+            await page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.SignIn).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+
+            // With pre-rendering on, the form is on screen before the app listens to it, and a value typed into it then is lost.
             await page.WaitForBlazorInteractive();
 
-            var emailAccepted = EmailAcceptedSignal(page);
+            // The panel enables its send button once its model holds the address, so that button says the app, not just the DOM, has it.
+            var emailAccepted = page.GetByRole(AriaRole.Button, new() { Name = AppStrings.SendMagicLinkButtonText });
 
-            await page.GetByPlaceholder(AppStrings.EmailPlaceholder)
-                      .FillEnsuringStable(email, until: () => emailAccepted.IsEnabledAsync());
+            await page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(Email, until: () => emailAccepted.IsEnabledAsync());
+            await page.GetByPlaceholder(AppStrings.PasswordPlaceholder).FillEnsuringStable(Password);
+
+            await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Continue, Exact = true }).ClickAsync();
+
+            await Assertions.Expect(page).ToHaveURLAsync(server.WebAppAddress.ToString());
         }
-        """, [4, 8, 9]);
+        """, [6, 9, 11]);
 
     public static readonly GuideExcerpt PageTest = new(AppPageTestFile, """
         [DoNotParallelize]
@@ -388,9 +431,12 @@ public static class TestingFacts
                     await AnswerConsentBanner(Context);
                 }
 
-                await CloseStatusNotices(Context);
+                if (ClosesStatusNotices)
+                {
+                    await CloseStatusNotices(Context);
+                }
             }
-        """, [1, 4, 9, 10, 14, 17]);
+        """, [1, 4, 9, 10, 14, 19]);
 
     public static readonly GuideExcerpt Video = new(AppPageTestFile, """
         public override BrowserNewContextOptions ContextOptions()
@@ -435,52 +481,79 @@ public static class TestingFacts
         }
         """, [5, 9, 12, 15, 17]);
 
-    public static readonly GuideExcerpt BunitTest = new(BunitTestsFile, """
-        [TestClass, TestCategory("UITest"), Retry(2)]
-        public class BunitUITests
+    public static readonly GuideExcerpt BunitExample = new(BunitExampleFile, """
+        [TestMethod, TestCategory("FastTest")]
+        public async Task AccountSectionOpensOnTheLinksTab()
         {
-            [TestMethod]
-            public async Task SignIn_Should_WorkAsExpected()
+            // The link a change-e-mail message carries opens the Email tab, which changes the address with its code...
+            await using (var ctx = CreateContext(out var userController))
             {
-                await using var server = new AppTestServer();
-                await server.Build().Start(CancellationToken.None);
+                (string? Email, string? Token) changedTo = default;
+                A.CallTo(() => userController.ChangeEmail(A<ChangeEmailRequestDto>._, A<CancellationToken>._))
+                    .Invokes((ChangeEmailRequestDto request, CancellationToken _) => changedTo = (request.Email, request.Token));
 
-                await using var ctx = server.CreateBunitContext();
+                ctx.Services.GetRequiredService<NavigationManager>()
+                   .NavigateTo($"{PageUrls.Settings}/{PageUrls.SettingsSections.Account}?email=someone%40example.com&emailToken=123456");
 
-                var cut = ctx.Render<CascadingAuthenticationState>(parameters => parameters
-                    .AddChildContent<SignInPanel>(panel => panel
-                        .Add(p => p.SignInPanelType, SignInPanelType.Full)
-                        .Add(p => p.ReturnUrl, PageUrls.Settings)));
+                ctx.Render<CascadingAuthenticationState>(parameters => parameters.AddChildContent<AccountSection>());
 
-                cut.Find($"input[placeholder='{AppStrings.EmailPlaceholder}']").Change(TestData.DefaultTestEmail);
-                cut.Find($"input[placeholder='{AppStrings.PasswordPlaceholder}']").Change(TestData.DefaultTestPassword);
-
-                cut.Find("form").Submit();
-
-                var authenticationStateProvider = ctx.Services.GetRequiredService<AuthenticationStateProvider>();
-
-                await cut.WaitForAssertionAsync(async () =>
-                {
-                    var user = (await authenticationStateProvider.GetAuthenticationStateAsync()).User;
-                    Assert.IsTrue(user.IsAuthenticated());
-                }, timeout: TimeSpan.FromSeconds(30));
-                // ...
-        """, [1, 10, 12, 17, 18, 20, 24]);
-
-    public static readonly GuideExcerpt UnitTest = new(UnitTestsFile, """
-        [TestClass, TestCategory("UnitTest"), TestCategory("Culture")]
-        public class CultureCookieParsingTests
-        {
-            [TestMethod]
-            [DataRow("c=en-US|uic=en-US", "en-US")]
-            [DataRow("c=fa-IR|uic=fa-IR", "fa-IR")]
-            [DataRow("c=en-US|uic=fa-IR", "fa-IR", DisplayName = "the UI culture is the one that is read, not the formatting culture")]
-            [DataRow("c%3Den-US%7Cuic%3Den-US", "en-US", DisplayName = "a percent-encoded cookie value")]
-            public void AWellFormedCultureCookie_Should_YieldItsUiCulture(string cookieValue, string expected)
-            {
-                Assert.AreEqual(expected, CultureService.ExtractUiCulture(cookieValue));
+                Assert.AreEqual(("someone@example.com", "123456"), changedTo, "The change-e-mail link didn't change the address.");
             }
-        """, [1, 5, 6, 7, 8, 11]);
+            // ...
+        }
+        """, [1, 5, 8, 12, 14, 16]);
+
+    public static readonly GuideExcerpt BunitWithoutServer = new(BunitExampleFile, """
+        private static BunitContext CreateContext(out IUserController userController)
+        {
+            var ctx = new BunitContext();
+
+            // Answers every JavaScript call with a default value, as the page needs none of them here.
+            ctx.JSInterop.Mode = JSRuntimeMode.Loose;
+
+            var configuration = new ConfigurationManager();
+            configuration.AddClientConfigurations(clientEntryAssemblyName: "Boilerplate.Client.Web");
+            // ...
+            ctx.Services.AddClientWebProjectServices(configuration);
+            // ...
+            ctx.Services.AddBrowserlessClientServices();
+
+            userController = A.Fake<IUserController>();
+            ctx.Services.AddSingleton(userController);
+
+            // Interactive, as in the browser: during pre-rendering the tab leaves the code for the interactive render.
+            ctx.SetRendererInfo(new RendererInfo("WebAssembly", isInteractive: true));
+
+            return ctx;
+        }
+        """, [6, 11, 13, 15, 16, 19]);
+
+    public static readonly GuideExcerpt UnitExample = new(UnitExampleFile, """
+        [TestClass]
+        public class RedirectsStayOnTheAppsOriginsTests
+        {
+            [TestMethod, TestCategory("FastTest")]
+            public void RedirectsStayOnTheAppsOrigins()
+            {
+                // Every return-url goes through IsAppRelativeUrl before the app navigates to it. The ones the app builds itself,
+                // the rootless ones included, must pass, or every sign-in started from a page lands on the home page...
+                string[] returnUrlsTheAppBuilds = ["/", "/products/1", "/confirm?email=a%40b.c&emailToken=123456", "products/1", "sign-in"];
+
+                foreach (var url in returnUrlsTheAppBuilds)
+                {
+                    Assert.IsTrue(Uri.IsAppRelativeUrl(url, requireLeadingSlash: false), $"'{url}' is a return-url the app builds itself.");
+                }
+
+                // ...while anything a browser resolves to another site is refused, or the sign-in page becomes an open redirect.
+                // "//" and "/\" are well-formed relative urls, so a plain relative-url check lets them through.
+                string[] returnUrlsThatLeaveTheApp = ["//evil.example", "///evil.example", "/\\evil.example", "\\\\evil.example", "https://evil.example", "javascript:alert(1)", ""];
+
+                foreach (var url in returnUrlsThatLeaveTheApp)
+                {
+                    Assert.IsFalse(Uri.IsAppRelativeUrl(url, requireLeadingSlash: false), $"'{url}' leaves the app.");
+                }
+                // ...
+        """, [4, 13, 18, 22]);
 
     public static readonly GuideExcerpt RunSettings = new(RunSettingsFile, """
         <RunSettings>
@@ -511,10 +584,10 @@ public static class TestingFacts
 
     public static readonly GuideExcerpt Commands = new("src/Tests", """
         dotnet test                                       # every test
-        dotnet test --filter "TestCategory=UITest"        # Playwright and bUnit
-        dotnet test --filter "TestCategory=UnitTest"      # the plain unit tests
-        dotnet test --filter "FullyQualifiedName~Identity.UITests"  # one class, by name
-        dotnet test --filter "Name=SignInTest"            # one test, by its method's name
+        dotnet test --filter "TestCategory=FastTest"      # the tests that build no AppTestServer, in seconds
+        dotnet test --filter "TestCategory=UITest"        # the Playwright tests
+        dotnet test --filter "FullyQualifiedName~UserEnumerationTests"  # one class, by name
+        dotnet test --filter "Name=UserEnumeration"       # one test, by its method's name
         dotnet test --output Detailed                     # each test's result and output
 
         pwsh bin/Debug/net11.0/playwright.ps1 install           # Playwright's browsers, once built
@@ -549,12 +622,14 @@ public static class TestingFacts
         new(VideoFile),
         new(StorageFile),
         new(TokenProviderFile),
-        new(IntegrationTestsFile),
-        new(UITestsFile),
-        new(BunitTestsFile),
-        new(UnitTestsFile),
+        new(TestUserFile),
+        new(UnitExampleFile),
+        new(RuleExampleFile),
+        new(BunitExampleFile),
+        new(IntegrationExampleFile),
+        new(PlaywrightExampleFile),
+        new(LayoutTestFile),
         new(TestDataFile),
-        new(SignInPanelUtilsFile),
         new(UserConfigurationFile),
         new(CiFile),
         new(WriteTestsSkillFile),
