@@ -238,9 +238,11 @@
             const supported = name => cultures.find(c => c.toLowerCase() === name?.toLowerCase());
             Blazor.start = options => {
                 const url = new URL(location.href);
-                const cookie = document.cookie.split('; ').find(c => c.startsWith('.AspNetCore.Culture='));
-                const culture = [url.searchParams.get('culture'), url.pathname.split('/')[1], decodeURIComponent(cookie?.slice(cookie.indexOf('=') + 1) ?? '').split('|uic=')[1]]
-                    .map(supported).find(Boolean);
+                const fromCookie = () => {
+                    const cookie = document.cookie.split('; ').find(c => c.startsWith('.AspNetCore.Culture='));
+                    try { return decodeURIComponent(cookie?.slice(cookie.indexOf('=') + 1) ?? '').split('|uic=')[1]; } catch { }
+                };
+                const culture = supported(url.searchParams.get('culture')) ?? supported(url.pathname.split('/')[1]) ?? supported(fromCookie());
                 return start(culture ? { ...options, applicationCulture: culture } : options);
             };
         })();
