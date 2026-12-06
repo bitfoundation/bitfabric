@@ -463,12 +463,17 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         if (containerProblem is { } missing && keepRunning is false)
             return StepResult.Skipped(skipped, $"there are no containers to get ready: {missing.Detail}");
 
+        // A first start that fails ends at once, so its limit only catches one that neither fails nor gets healthy. It is long
+        // because a slow image pull is what the first start is there for, and the AI agent in the IDE can take it over meanwhile
+        var limit = keepRunning ? TimeSpan.FromMinutes(30) : FirstStartLimit;
+        var firstStart = Deadline.After(limit);
+
         var startTimeout = cli.Environment.GetVariable("ASPIRE_CLI_START_TIMEOUT") is null
-            ? new Dictionary<string, string?> { ["ASPIRE_CLI_START_TIMEOUT"] = "1200" }
+            ? new Dictionary<string, string?> { ["ASPIRE_CLI_START_TIMEOUT"] = keepRunning ? "1200" : $"{(int)limit.TotalSeconds}" }
             : null;
 
         var runningBefore = await AppHostMayBeRunningAsync(cancellationToken);
-        var start = await Aspire(["start", "--apphost", project.AppHostDirectory, "--non-interactive", "--format", "Json"], progress, TimeSpan.FromMinutes(30), cancellationToken, startTimeout);
+        var start = await Aspire(["start", "--apphost", project.AppHostDirectory, "--non-interactive", "--format", "Json"], progress, keepRunning ? TimeSpan.FromMinutes(30) : limit + TimeSpan.FromMinutes(1), cancellationToken, startTimeout);
         var stop = AspireSpec(["stop", "--apphost", project.AppHostDirectory, "--non-interactive"], _ => { }, TimeSpan.FromMinutes(5));
 
         if (start.Succeeded is false)
@@ -481,8 +486,21 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
             return StepResult.FromProcess(start, "", failed, followUp) with { Status = StepStatus.Warning };
         }
 
+        var started = AppHostPid(start.Output);
         var keep = false;
-        ProcessResult? stopped = null;
+        var stopChecked = false;
+        var owner = AppHostOwner.Ours;
+
+        // Another aspire start of the same AppHost, such as the AI agent's in the IDE, stops this one first, so bit stops only
+        // the one it started
+        async Task<ProcessResult?> StopOursAsync()
+        {
+            stopChecked = true;
+            owner = await AppHostOwnerAsync(started);
+            return owner is AppHostOwner.Ours ? await Runner.RunAsync(stop with { OnOutputLine = progress }, CancellationToken.None) : null;
+        }
+
+        var takenOver = StepResult.Succeeded("Another aspire start took the project over", "bit left it running");
 
         try
         {
@@ -493,17 +511,27 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
 
             foreach (var resource in webResources.Append(AspireResource(appHost, project.ServerApiProject, project.Parts.ServerApi is null ? "serverapi" : null, project.AppHostDirectory)).OfType<string>().Distinct(StringComparer.Ordinal))
             {
-                if (await WaitUntilHealthyAsync(resource, containerProblem is null, progress, cancellationToken) is { } reason)
-                    return StepResult.Warning($"Aspire started, {resource} didn't get healthy", reason, followUp);
+                if (await WaitUntilHealthyAsync(resource, containerProblem is null, keepRunning ? Deadline.After(limit) : firstStart, limit, progress, cancellationToken) is { } reason)
+                {
+                    await StopOursAsync();
+
+                    return owner is AppHostOwner.Replaced
+                        ? takenOver
+                        : StepResult.Warning($"Aspire started, {resource} didn't get healthy", reason, followUp, keepRunning ? null : "bit stopped it. The images it downloaded stay, so the next start goes on from there.");
+                }
             }
 
             if (keepRunning is false)
             {
-                stopped = await Runner.RunAsync(stop with { OnOutputLine = progress }, CancellationToken.None);
-                var result = StepResult.FromProcess(stopped, "Started and stopped the project with Aspire", "Started the project with Aspire, but couldn't stop it",
-                    $"cd {ProcessSpec.Quote(project.Directory)} && aspire stop", "its images and builds are ready, so the IDE starts it fast");
+                var stopped = await StopOursAsync();
 
-                return stopped.Succeeded ? result : result with { Status = StepStatus.Warning };
+                if (owner is AppHostOwner.Replaced)
+                    return takenOver;
+
+                if (stopped is { Succeeded: false })
+                    return StepResult.FromProcess(stopped, "", "Started the project with Aspire, but couldn't stop it", $"cd {ProcessSpec.Quote(project.Directory)} && aspire stop") with { Status = StepStatus.Warning };
+
+                return StepResult.Succeeded("Started and stopped the project with Aspire", hint: "its images and builds are ready, so the IDE starts it fast");
             }
 
             Running = new RunningProject
@@ -531,10 +559,73 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         }
         finally
         {
-            if (keep is false && stopped is null)
+            if (keep is false && stopChecked is false)
             {
-                await Runner.RunAsync(stop with { OnOutputLine = progress }, CancellationToken.None);
+                await StopOursAsync();
             }
+        }
+    }
+
+    /// <summary>How long bit new and bit setup wait on the project's first start before they stop it.</summary>
+    public TimeSpan FirstStartLimit { get; init; } = TimeSpan.FromMinutes(30);
+
+    private enum AppHostOwner
+    {
+        Ours,
+        Replaced,
+        Gone
+    }
+
+    /// <summary>
+    /// Whether the AppHost bit's aspire start started still runs: Ours when it does, or when bit can't tell, Replaced when another
+    /// start of the same AppHost runs instead, and Gone when none runs.
+    /// </summary>
+    private async Task<AppHostOwner> AppHostOwnerAsync(int? started)
+    {
+        if (started is null)
+            return AppHostOwner.Ours;
+
+        var ps = await Runner.RunAsync(AspireSpec(["ps", "--format", "Json", "--non-interactive"], _ => { }, TimeSpan.FromMinutes(1)), CancellationToken.None);
+
+        if (ps.Succeeded is false)
+            return AppHostOwner.Ours;
+
+        try
+        {
+            using var document = JsonDocument.Parse(string.IsNullOrWhiteSpace(ps.Output) ? "[]" : ps.Output);
+
+            if (document.RootElement.ValueKind is not JsonValueKind.Array)
+                return AppHostOwner.Ours;
+
+            var running = document.RootElement.EnumerateArray()
+                .Where(e => e.ValueKind is JsonValueKind.Object && Text(e, "appHostPath") is { } path && path.StartsWith(project.AppHostDirectory, StringComparison.OrdinalIgnoreCase))
+                .Select(e => Number(e, "appHostPid"))
+                .ToList();
+
+            return running.Count == 0 ? AppHostOwner.Gone : running.Contains(started) ? AppHostOwner.Ours : AppHostOwner.Replaced;
+        }
+        catch (JsonException)
+        {
+            return AppHostOwner.Ours;
+        }
+    }
+
+    private static int? AppHostPid(string startOutput)
+    {
+        var first = startOutput.IndexOf('{');
+        var last = startOutput.LastIndexOf('}');
+
+        if (first < 0 || last <= first)
+            return null;
+
+        try
+        {
+            using var document = JsonDocument.Parse(startOutput[first..(last + 1)]);
+            return document.RootElement.ValueKind is JsonValueKind.Object ? Number(document.RootElement, "appHostPid") : null;
+        }
+        catch (JsonException)
+        {
+            return null;
         }
     }
 
@@ -709,17 +800,18 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         return (worst.Message ?? "Aspire can't use a container runtime", worst.Fix);
     }
 
-    private async Task<string?> WaitUntilHealthyAsync(string resource, bool containersRun, Action<string> progress, CancellationToken cancellationToken)
+    private async Task<string?> WaitUntilHealthyAsync(string resource, bool containersRun, Deadline deadline, TimeSpan limit, Action<string> progress, CancellationToken cancellationToken)
     {
         const int roundSeconds = 30;
-        const int maxRounds = 60;
+        var maxRounds = Math.Max(1, (int)Math.Ceiling(limit.TotalSeconds / roundSeconds));
         const int unhealthyRuntimeRounds = 4;
         var runtimeUnhealthyRounds = 0;
         var pending = "";
 
-        for (var round = 1; round <= maxRounds; round++)
+        for (var round = 1; round <= maxRounds && (round == 1 || deadline.IsOver is false); round++)
         {
-            var wait = await Aspire(["wait", resource, "--status", "healthy", "--timeout", $"{roundSeconds}", "--apphost", project.AppHostDirectory, "--non-interactive"], _ => { }, TimeSpan.FromSeconds(roundSeconds + 90), cancellationToken);
+            var seconds = (int)Math.Clamp(Math.Ceiling(deadline.Left.TotalSeconds), 1, roundSeconds);
+            var wait = await Aspire(["wait", resource, "--status", "healthy", "--timeout", $"{seconds}", "--apphost", project.AppHostDirectory, "--non-interactive"], _ => { }, TimeSpan.FromSeconds(seconds + 90), cancellationToken);
 
             if (wait.Succeeded)
                 return null;
@@ -743,7 +835,8 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
             progress(pending.Length > 0 ? $"Waiting for {resource}: {pending}" : $"Waiting for {resource}");
         }
 
-        return pending.Length > 0 ? $"still waiting after {maxRounds * roundSeconds / 60} minutes on {pending}" : $"not healthy after {maxRounds * roundSeconds / 60} minutes";
+        var minutes = $"{limit.TotalMinutes:0} minute{(limit.TotalMinutes == 1 ? "" : "s")}";
+        return pending.Length > 0 ? $"still waiting after {minutes} on {pending}" : $"not healthy after {minutes}";
     }
 
     private const int AspireWaitTimedOut = 17;
@@ -782,6 +875,17 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         {
             if (string.Equals(property.Name, name, StringComparison.OrdinalIgnoreCase))
                 return property.Value.ValueKind is JsonValueKind.String ? property.Value.GetString() : null;
+        }
+
+        return null;
+    }
+
+    private static int? Number(JsonElement element, string name)
+    {
+        foreach (var property in element.EnumerateObject())
+        {
+            if (string.Equals(property.Name, name, StringComparison.OrdinalIgnoreCase))
+                return property.Value.ValueKind is JsonValueKind.Number && property.Value.TryGetInt32(out var value) ? value : null;
         }
 
         return null;

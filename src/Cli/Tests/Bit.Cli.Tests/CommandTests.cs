@@ -164,7 +164,7 @@ public class CommandTests
         Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--github-repo", "--dry-run", "--yes"), host.Output);
 
         StringAssert.Contains(host.Output, "GitHub CLI");
-        StringAssert.Contains(host.Output.ReplaceLineEndings(" "), "private GitHub");
+        StringAssert.Contains(host.FlatOutput, "private GitHub");
         Assert.IsFalse(host.Runner.Calls.Any(c => c.FileName is "gh" && c.Arguments.FirstOrDefault() is "repo" or "auth"));
     }
 

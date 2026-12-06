@@ -428,17 +428,61 @@ public class ProjectStepTests
     }
 
     [TestMethod]
-    public async Task AspireStart_Should_GiveTheAppHostTimeForItsFirstBuild()
+    public async Task AspireStart_Should_GiveTheFirstStartItsOwnLimitAndARunTheAppHostsFirstBuild()
     {
         using var host = new TestHost(HostOs.Linux);
         host.Runner.Executables["aspire"] = "aspire";
         var project = CreateFakeProject(host, "Contoso");
         WriteAppHost(project, "serverweb");
+        var steps = new ProjectSteps(host.Services, project);
 
-        await new ProjectSteps(host.Services, project).AspireStartAsync(_ => { }, CancellationToken.None);
+        await steps.AspireStartAsync(_ => { }, CancellationToken.None);
+        await steps.AspireStartAsync(keepRunning: true, _ => { }, CancellationToken.None);
 
-        var start = host.Runner.Calls.Single(c => c.FileName is "aspire" && c.Arguments.FirstOrDefault() is "start");
-        Assert.AreEqual("1200", start.Environment?["ASPIRE_CLI_START_TIMEOUT"]);
+        var starts = host.Runner.Calls.Where(c => c.FileName is "aspire" && c.Arguments.FirstOrDefault() is "start").ToList();
+        Assert.AreEqual("1800", starts[0].Environment?["ASPIRE_CLI_START_TIMEOUT"]);
+        Assert.AreEqual("1200", starts[1].Environment?["ASPIRE_CLI_START_TIMEOUT"]);
+    }
+
+    [TestMethod]
+    public async Task AspireStart_Should_StopTheFirstStartAtItsLimit()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        host.Runner.Executables["aspire"] = "aspire";
+        host.Runner.On("aspire", "wait serverweb", 17);
+        host.Runner.On("aspire", "describe", 0, """{"resources":[{"name":"postgres","displayName":"postgres","state":"Starting"},{"name":"serverweb","displayName":"serverweb","state":"Waiting"}]}""");
+        var project = CreateFakeProject(host, "Contoso");
+        WriteAppHost(project, "serverweb");
+
+        var result = await new ProjectSteps(host.Services, project) { FirstStartLimit = TimeSpan.FromMinutes(1) }.AspireStartAsync(_ => { }, CancellationToken.None);
+
+        Assert.AreEqual(StepStatus.Warning, result.Status);
+        Assert.AreEqual("still waiting after 1 minute on postgres Starting, serverweb Waiting", result.Detail);
+        StringAssert.StartsWith(result.Hint, "bit stopped it.");
+        Assert.IsLessThanOrEqualTo(2, host.Runner.Calls.Count(c => c.Arguments.FirstOrDefault() is "wait"));
+        Assert.AreEqual("stop", host.Runner.Calls.Last().Arguments[0]);
+    }
+
+    [TestMethod]
+    public async Task AspireStart_Should_StopOnlyTheAppHostItStarted()
+    {
+        foreach (var (running, stops) in new[] { (12, true), (34, false) })
+        {
+            using var host = new TestHost(HostOs.Linux);
+            host.Runner.Executables["aspire"] = "aspire";
+            var project = CreateFakeProject(host, "Contoso");
+            WriteAppHost(project, "serverweb");
+            var appHost = System.Text.Json.JsonSerializer.Serialize(Path.Combine(project.AppHostDirectory, "Contoso.Server.AppHost.csproj"));
+            var started = false;
+            host.Runner.On("aspire", "start", _ => { started = true; return new ProcessResult { ExitCode = 0, Output = $$"""{ "appHostPath": {{appHost}}, "appHostPid": 12, "cliPid": 2 }""" }; });
+            host.Runner.On("aspire", "ps", _ => new ProcessResult { ExitCode = 0, Output = started ? $$"""[{ "appHostPath": {{appHost}}, "appHostPid": {{running}} }]""" : "[]" });
+
+            var result = await new ProjectSteps(host.Services, project).AspireStartAsync(_ => { }, CancellationToken.None);
+
+            Assert.AreEqual(StepStatus.Succeeded, result.Status, result.Detail);
+            Assert.AreEqual(stops, host.Runner.Calls.Any(c => c.Arguments.FirstOrDefault() is "stop"), $"AppHost {running}");
+            Assert.AreEqual(stops ? "Started and stopped the project with Aspire" : "Another aspire start took the project over", result.Title);
+        }
     }
 
     [TestMethod]
@@ -702,20 +746,20 @@ public class ProjectStepTests
     }
 
     [TestMethod]
-    public void TheProject_Should_KeepRunningOnlyForSomeoneAtTheTerminal()
+    public void TheProject_Should_StartOnceWithAspireOutsideCi()
     {
         using var redirected = new TestHost(HostOs.Linux);
         Assert.AreEqual(ProjectRunMode.Once, ProjectRun.Mode(redirected.Services, aspire: true, noBuild: false, noRun: false));
         Assert.AreEqual(ProjectRunMode.None, ProjectRun.Mode(redirected.Services, aspire: false, noBuild: false, noRun: false));
 
         using var terminal = new TestHost(HostOs.Linux, prompter: new ScriptedPrompter());
-        Assert.AreEqual(ProjectRunMode.UntilClosed, ProjectRun.Mode(terminal.Services, aspire: true, noBuild: false, noRun: false));
-        Assert.AreEqual(ProjectRunMode.UntilClosed, ProjectRun.Mode(terminal.Services, aspire: false, noBuild: false, noRun: false));
+        Assert.AreEqual(ProjectRunMode.Once, ProjectRun.Mode(terminal.Services, aspire: true, noBuild: false, noRun: false), "The IDE runs the project, so someone at the terminal gets a first start too.");
+        Assert.AreEqual(ProjectRunMode.None, ProjectRun.Mode(terminal.Services, aspire: false, noBuild: false, noRun: false), "Without Aspire there are no containers to get ready.");
         Assert.AreEqual(ProjectRunMode.None, ProjectRun.Mode(terminal.Services, aspire: true, noBuild: false, noRun: true));
         Assert.AreEqual(ProjectRunMode.None, ProjectRun.Mode(terminal.Services, aspire: true, noBuild: true, noRun: false));
 
         using var agent = new TestHost(HostOs.Linux, new Dictionary<string, string> { ["CLAUDECODE"] = "1" }, new ScriptedPrompter());
-        Assert.AreEqual(ProjectRunMode.Once, ProjectRun.Mode(agent.Services, aspire: true, noBuild: false, noRun: false), "A coding agent's shell would wait for ever.");
+        Assert.AreEqual(ProjectRunMode.Once, ProjectRun.Mode(agent.Services, aspire: true, noBuild: false, noRun: false));
 
         using var ci = new TestHost(HostOs.Linux, new Dictionary<string, string> { ["CI"] = "true" }, new ScriptedPrompter());
         Assert.AreEqual(ProjectRunMode.None, ProjectRun.Mode(ci.Services, aspire: true, noBuild: false, noRun: false));

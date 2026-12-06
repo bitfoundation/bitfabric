@@ -2227,8 +2227,8 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="NewProjectPlanGitHub" xml:space="preserve">
     <value>Creates a private GitHub repository in your account. Your browser opens once so you can sign in.</value>
   </data>
-    <data name="NewProjectPlanStart" xml:space="preserve">
-    <value>Starts your app and opens it in your browser.</value>
+    <data name="NewProjectPlanFirstStart" xml:space="preserve">
+    <value>Starts your app once to get its database and containers ready, then stops it.</value>
   </data>
     <data name="NewProjectPlanDevices" xml:space="preserve">
     <value>Then sets up the {0} tools while you look around.</value>

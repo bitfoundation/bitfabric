@@ -2176,9 +2176,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <data name="NewProjectPlanGitHub" xml:space="preserve">
     <value>Erstellt ein privates GitHub-Repository in deinem Konto. Dein Browser wird einmal geöffnet, damit du dich anmelden kannst.</value>
   </data>
-    <data name="NewProjectPlanStart" xml:space="preserve">
-    <value>Startet deine App und öffnet sie im Browser.</value>
-  </data>
     <data name="NewProjectPlanDevices" xml:space="preserve">
     <value>Richtet anschließend die {0}-Tools ein, während du dich umsiehst.</value>
   </data>

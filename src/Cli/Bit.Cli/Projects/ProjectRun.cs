@@ -13,26 +13,16 @@ public enum ProjectRunMode
 
 public static class ProjectRun
 {
-    public static ProjectRunMode Mode(CliServices cli, bool aspire, bool noBuild, bool noRun)
-    {
-        if (noBuild || noRun || cli.Environment.IsCI)
-            return ProjectRunMode.None;
-
-        if (cli.HasTerminal && cli.Environment.CodingAgent is null && cli.Environment.IsDevContainer is false)
-            return ProjectRunMode.UntilClosed;
-
-        return aspire ? ProjectRunMode.Once : ProjectRunMode.None;
-    }
+    /// <summary>
+    /// How bit new and bit setup start the project: once with Aspire, to get its images, containers and database ready, then
+    /// stopped. Running it is left to the IDE and its AI agent, whose own aspire start takes this one over.
+    /// </summary>
+    public static ProjectRunMode Mode(CliServices cli, bool aspire, bool noBuild, bool noRun) =>
+        aspire && noBuild is false && noRun is false && cli.Environment.IsCI is false ? ProjectRunMode.Once : ProjectRunMode.None;
 
     public static string Title(ProjectRunMode mode, bool aspire) => mode is ProjectRunMode.Once
         ? "Starting the project once with Aspire"
         : aspire ? "Starting the project with Aspire" : "Starting the project";
-
-    public static string PlanText(ProjectRunMode mode, bool aspire) => mode switch
-    {
-        ProjectRunMode.Once => "a first Aspire start",
-        _ => aspire ? "start it with Aspire and open the dashboard and the app" : "start it and open it in the browser"
-    };
 
     public static async Task RunProjectAsync(CliServices cli, StepRunner steps, ProjectContext context, ProjectSteps projectSteps, ProjectRunMode mode, bool aspire, CancellationToken cancellationToken)
     {
