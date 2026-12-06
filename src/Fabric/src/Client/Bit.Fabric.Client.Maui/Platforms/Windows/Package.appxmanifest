@@ -6,10 +6,11 @@
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
   IgnorableNamespaces="uap rescap">
 
+    <!-- 0.0.0.0 is MAUI's placeholder, which the build replaces with the app's Version (see ApplicationVersion in the csproj). Any other value is packaged as it is, by every build. -->
     <Identity
       Name="maui-package-name-placeholder"
       Publisher="CN=User Name"
-      Version="1.0.0.0" />
+      Version="0.0.0.0" />
 
     <Properties>
         <DisplayName>$placeholder$</DisplayName>

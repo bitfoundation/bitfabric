@@ -180,7 +180,8 @@ public static class BlazorHybridTourFacts
             new GuideVisual(BlazorHybridVisuals.Versions),
             new GuideList(
                 "The build stops with an error, rather than ship a number that would collide or not be accepted: minor and patch have three digits each, a fourth part or a suffix like `-rc1` would be dropped, and Google Play takes 1 to 2,100,000,000.",
-                "`AppVersionCodes` in `src/Shared` uses the same formula, to store and compare the app versions it records: change one, change the other."),
+                "`AppVersionCodes` in `src/Shared` uses the same formula, to store and compare the app versions it records: change one, change the other.",
+                "On Windows, MAUI's package is `Version` with a fourth part of 0, `1.7.3.0`: a part of a Windows package version holds up to 65,535 and the Microsoft Store wants the fourth to be 0, so the csproj sets `ApplicationVersion` to 0 there."),
             new GuideText("The CD builds Test's apps with its run number as `ApplicationVersion`, so each Test build is newer than the last, and Production's from `Version`:"),
             new GuideCode(BlazorHybridFacts.TestBuildNumber)
         ],
