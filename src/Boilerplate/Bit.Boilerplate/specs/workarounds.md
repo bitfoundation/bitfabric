@@ -54,7 +54,7 @@ Code that works around a defect in a library, a tool or the platform this app bu
 - **Symptom:** on Aspire 17, `dotnet run` in `src/Server/Boilerplate.Server.AppHost` stops at once with "The --no-build option cannot be used when watch mode is enabled."
 - **Cause:** a C# app host on the `Aspire.Hosting.AppHost` package hands `dotnet run` to `aspire run --project <app host> --no-build`, and the Aspire CLI refuses `--no-build` while `aspire.config.json` turns watch on (`defaultWatchEnabled`).
 - **Workaround:** the app host's project file sets `_AspireSuppressCliRunHook`, so `dotnet run` starts the app host itself, as it did on `Aspire.AppHost.Sdk`; its build still takes DCP and the dashboard from the installed Aspire CLI.
-- **Upstream:** not reported yet.
+- **Upstream:** [microsoft/aspire#22996](https://github.com/microsoft/aspire/issues/22996).
 - **Remove when:** the Aspire CLI runs its own `dotnet run` hand-off with watch on. To check, remove the property and run `dotnet run` in the app host's folder: the dashboard must start.
 <!--#endif-->
 
