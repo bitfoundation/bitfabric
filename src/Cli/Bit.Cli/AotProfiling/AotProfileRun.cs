@@ -21,6 +21,22 @@ public sealed class AotProfileRun(CliServices cli)
 
     private const int MaxReloads = 5;
 
+    /// <summary>
+    /// Assemblies compiled whole whenever the app has them, as if --include named them. On .NET 11.0.0 the AOT build can lack
+    /// the interpreter's wrapper for a generic method it compiled for reference types, which <see cref="InterpreterCallGaps"/>
+    /// can't find: Bit.BlazorUI.AI's components, first rendered after the run, call Bit.BlazorUI's cascade that way and stop
+    /// the app with a Mono assertion at <c>interp.c</c>.
+    /// </summary>
+    public static readonly string[] AlwaysIncluded = ["Bit.BlazorUI.AI"];
+
+    /// <summary>The assemblies compiled whole: the ones --include names, then those of <see cref="AlwaysIncluded"/> the app has.</summary>
+    public static IReadOnlyList<string> IncludedAssemblies(IReadOnlyList<string> requested, IEnumerable<string> appAssemblies)
+    {
+        var app = appAssemblies.ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        return [.. requested, .. AlwaysIncluded.Where(name => app.Contains(name) && requested.Contains(name, StringComparer.OrdinalIgnoreCase) is false)];
+    }
+
     public async Task<int> RunAsync(AotProfileRequest request, CancellationToken cancellationToken)
     {
         var current = cli.Environment.CurrentDirectory;
@@ -98,6 +114,8 @@ public sealed class AotProfileRun(CliServices cli)
                 return cli.UsageError("include-unknown", $"--include {unknown}: the app has no assembly by that name.");
             }
 
+            var include = IncludedAssemblies(request.Include, assemblies.Select(a => a.Name!));
+
             stopwatch.Restart();
             await using var app = await PublishedApp.StartAsync(publish, origin, cli.Log, cancellationToken);
             await using var chromium = await Chromium.LaunchAsync(browser, cli.Log, cancellationToken);
@@ -173,14 +191,14 @@ public sealed class AotProfileRun(CliServices cli)
             var instantiated = profile.Methods.Select(m => m.Class).ToList();
             var unmanaged = AddAll(profile, images.Images.SelectMany(metadata => AssemblyMethods.Read(metadata, unmanagedCallersOnly: true)));
             var wide = AddAll(profile, images.Images.SelectMany(metadata => AssemblyMethods.ReadWide(metadata, instantiated)));
-            var included = AddAll(profile, request.Include.SelectMany(name => AssemblyMethods.Read(images[assemblies.First(a => string.Equals(a.Name, name, StringComparison.OrdinalIgnoreCase)).Name!], unmanagedCallersOnly: false, instantiated)));
+            var included = AddAll(profile, include.SelectMany(name => AssemblyMethods.Read(images[assemblies.First(a => string.Equals(a.Name, name, StringComparison.OrdinalIgnoreCase)).Name!], unmanagedCallersOnly: false, instantiated)));
             // Last, so the instantiations it lists generic methods for are every one the profile has by now.
             var gapCallers = AddAll(profile, InterpreterCallGaps.Callers(images, profile.Methods));
 
             Directory.CreateDirectory(Path.GetDirectoryName(output)!);
             await File.WriteAllBytesAsync(output, profile.ToArray(), cancellationToken);
 
-            var detail = $"{collected:N0} methods run, {generic:N0} virtual methods of their generic classes, {unmanaged:N0} [UnmanagedCallersOnly], {wide:N0} with more than {AssemblyMethods.MaxInterpreterEntryArguments} parameters, {gapCallers:N0} calling what the interpreter can't call compiled{(request.Include.Count > 0 ? $", {included:N0} of {string.Join(", ", request.Include)}" : "")}";
+            var detail = $"{collected:N0} methods run, {generic:N0} virtual methods of their generic classes, {unmanaged:N0} [UnmanagedCallersOnly], {wide:N0} with more than {AssemblyMethods.MaxInterpreterEntryArguments} parameters, {gapCallers:N0} calling what the interpreter can't call compiled{(include.Count > 0 ? $", {included:N0} of {string.Join(", ", include)}" : "")}";
             cli.Console.Step(StepStatus.Succeeded, $"Wrote {Path.GetRelativePath(current, output)}", detail);
             cli.Console.Line($"[grey]Publish with[/] -p:WasmAotProfilePath={Markup.Escape(output)} [grey]and the same -p properties.[/]");
             return CliApp.ExitOk;
