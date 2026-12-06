@@ -19,6 +19,8 @@
         <PackAsTool>true</PackAsTool>
         <PackageId>Bit.Cli</PackageId>
         <ToolCommandName>bit</ToolCommandName>
+        <!-- The package carries bit.exe for these, so cd-release signs it and dotnet tool install copies it as it is, instead of writing an unsigned one. -->
+        <PackAsToolShimRuntimeIdentifiers>win-x64;win-arm64</PackAsToolShimRuntimeIdentifiers>
         <Title>bit CLI</Title>
         <PackageDescription>Creates bit Fabric projects that are ready to run on Windows, macOS and Linux, translates .resx files with an LLM, decodes stack traces minified by Bit.Minifier and writes AOT profiles for Blazor WebAssembly apps.</PackageDescription>
         <PackageTags>$(PackageTags);bit;cli;Blazor;MAUI;Aspire;template;resx;translation;WebAssembly;AOT</PackageTags>
