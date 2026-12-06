@@ -81,8 +81,10 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddBitBlexStore<ResponseCachingBoardStore>();
             services.AddBitBlexStore<CiCdBoardStore>();
             services.AddBitBlexStore<BlazorHybridBoardStore>();
-            //#if ((database == "PostgreSQL" || database == "SqlServer") && (module == "Admin" || module == "Sales"))
+            //#if (database == "PostgreSQL" || database == "SqlServer")
+            //#if (module == "Admin" || module == "Sales")
             services.AddBitBlexStore<SemanticSearchBoardStore>();
+            //#endif
             //#endif
             services.AddBitBlexStore<WorkbenchDeviceStore>();
             services.AddScoped<IBlexStorage, WorkbenchStateStorage>();

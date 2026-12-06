@@ -237,11 +237,13 @@ public static class WorkbenchBoardCatalog
         {
             Versions = [new(1, "2026-12-05T23:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
         },
-        //#if ((database == "PostgreSQL" || database == "SqlServer") && (module == "Admin" || module == "Sales"))
+        //#if (database == "PostgreSQL" || database == "SqlServer")
+        //#if (module == "Admin" || module == "Sales")
         new("semantic-search", SemanticSearchFacts.Title, SemanticSearchFacts.Summary, BitIconName.SearchData, typeof(SemanticSearchBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
             Versions = [new(1, "2026-12-05T23:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
         },
+        //#endif
         //#endif
         new("landing-page", "Landing page", "The public site beside the app: its two projects, the nine samples, the waitlist and store links, the chat, search engines, caching and making a sample your home page, stop by stop.", BitIconName.Globe, typeof(LandingBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
