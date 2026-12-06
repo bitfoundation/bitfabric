@@ -18,10 +18,10 @@ public class PreRenderingSignInTests : AppPageTest
         await server.Build(configureTestConfiguration: configuration =>
         {
             configuration["WebAppRender:PrerenderEnabled"] = "true";
-            //#if (api == "Standalone")
-            // The app in the browser calls the api on the api's own host, and the cookie still has to be the page's.
+            // The app in the browser writes the cookie (See RequestHeadersDelegatingHandler), so it runs as WebAssembly,
+            // calling the api from the browser, rather than as Development's Blazor Server, which calls it from the server.
+            // With a standalone api it calls the api's own host, and the cookie still has to be the page's.
             configuration["WebAppRender:BlazorMode"] = nameof(BlazorWebAppMode.BlazorWebAssembly);
-            //#endif
         }).Start(cancellationToken);
 
         var protectedPage = new Uri(server.WebAppAddress, PageUrls.Settings).ToString();
@@ -40,7 +40,7 @@ public class PreRenderingSignInTests : AppPageTest
 
         // Signing out removes the cookie, so the pages render for nobody again.
         await AppMenuUtils.ClickItem(Page, AppStrings.SignOut);
-        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.SignOut, Exact = true }).ClickAsync();
+        await Page.GetByRole(AriaRole.Alertdialog, new() { Name = AppStrings.SignOut }).GetByRole(AriaRole.Button, new() { Name = AppStrings.SignOut, Exact = true }).ClickAsync();
 
         await AccessTokenCookie(server, expected: false);
         Assert.Contains(PageUrls.NotAuthorized, (await Context.APIRequest.GetAsync(protectedPage)).Url, "After signing out, a page rendered as her.");

@@ -65,8 +65,10 @@ public class LinksTheServerBuildsStayTrustedTests
             }
             else if (acceptedOrigins.Contains(origin))
             {
+                // The app's pages sit at the root of its host (its base href is "/"), so the links take the origin's scheme,
+                // host and port, while a path base it carries is accepted but not put in front of their paths.
                 var sent = await server.WaitForCapturedEmail(address, e => e.Kind is CapturedEmailKind.EmailToken, cancellationToken);
-                Assert.StartsWith(origin, sent.Link!.ToString(), "A trusted origin is where the links go.");
+                Assert.AreEqual(new Uri(origin).GetLeftPart(UriPartial.Authority), sent.Link!.GetLeftPart(UriPartial.Authority), "A trusted origin is where the links go.");
             }
         }
 

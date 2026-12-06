@@ -151,6 +151,13 @@ public partial class TestsAssemblyInitializer
             //#endif
             //#endif
             await dbContext.Database.MigrateAsync();
+            //#if (database  == 'Sqlite')
+            //#if (IsInsideProjectTemplate == true)
+            if (dbContext.Database.ProviderName!.EndsWith("Sqlite", StringComparison.InvariantCulture))
+                //#endif
+                // As the app does after it migrates (See Server.Api's Program): the tests write in parallel.
+                await dbContext.Database.ExecuteSqlRawAsync("PRAGMA journal_mode=WAL;");
+            //#endif
         }
     }
 

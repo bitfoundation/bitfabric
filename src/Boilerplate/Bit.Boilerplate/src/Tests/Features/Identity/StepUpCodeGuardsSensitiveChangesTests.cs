@@ -87,10 +87,16 @@ public class StepUpCodeGuardsSensitiveChangesTests
         Assert.IsNotInstanceOfType<ForbiddenException>(enrolment, "An elevated session can't add a passkey.");
 
         // A device that signed in with the second factor is trusted with codes, as long as it can actually receive them.
+        // The account starts on a device of its own, whose session, opened with a mailed code, it keeps once two-factor is
+        // on: a device that signs the same account in again signs its earlier session out.
+        await using var oldDevice = server.CreateAppClient();
+        var (twoFactorEmail, twoFactorUserId) = await TestAccountUtils.CreateAndSignIn(oldDevice, cancellationToken);
+        var sessionOpenedWithAMailedCode = await ReadCurrentSession(oldDevice);
+        await TestAccountUtils.SetPassword(server, twoFactorUserId, cancellationToken);
+        var (sharedKey, _) = await TestAccountUtils.EnableTwoFactor(oldDevice, cancellationToken);
+
         await using var phone = server.CreateAppClient();
-        var (twoFactorEmail, twoFactorUserId) = await TestAccountUtils.CreateAndSignIn(phone, cancellationToken);
-        var sessionOpenedWithAMailedCode = await ReadCurrentSession(phone);
-        var sharedKey = await TestAccountUtils.EnableTwoFactorAndSignInWithIt(phone, twoFactorEmail, twoFactorUserId, cancellationToken);
+        await TestAccountUtils.SignInWithTwoFactor(phone, twoFactorEmail, sharedKey, cancellationToken);
         var phoneSession = await ReadCurrentSession(phone);
         Assert.IsTrue(phoneSession.Trusted, "A session that passed the second factor isn't trusted with codes.");
 

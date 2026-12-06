@@ -62,8 +62,15 @@ public class ExternalSignInTests : AppPageTest
         }
 
         // A failed external sign-in tells the user why, on the sign-in panel that started it, and only there; rendered in
-        // memory, with the provider answering with an error at once.
-        await using (var ctx = CreateBunitContextWithAFailingProvider(server))
+        // memory, on a server of its own whose provider answers every sign-in with an error at once (a bUnit context
+        // takes no service once it is made, so the provider is the server's).
+        await using var failingProviderServer = new AppTestServer();
+        await failingProviderServer.Build(configureTestServices: services =>
+        {
+            services.AddScoped<IExternalNavigationService>(sp => new FailingProvider(sp.GetRequiredService<PubSubService>()));
+        }).Start(cancellationToken);
+
+        await using (var ctx = failingProviderServer.CreateBunitContext())
         {
             var shownMessages = CaptureSnackBars(ctx, out var keepAlive);
 
@@ -80,7 +87,7 @@ public class ExternalSignInTests : AppPageTest
         }
 
         // The sign-up page tells her too, and stays, rather than leaving for the sign-in page's generic error.
-        await using (var ctx = CreateBunitContextWithAFailingProvider(server))
+        await using (var ctx = failingProviderServer.CreateBunitContext())
         {
             var shownMessages = CaptureSnackBars(ctx, out var keepAlive);
             var navigationManager = ctx.Services.GetRequiredService<NavigationManager>();
@@ -113,16 +120,6 @@ public class ExternalSignInTests : AppPageTest
         await Expect(Page).ToHaveURLAsync(server.WebAppAddress.ToString());
         await Expect(Page.Locator(".bit-prs.persona").First).ToContainTextAsync("alice");
         //#endif
-    }
-
-    /// <summary>The app's client services in memory, with a provider that answers every sign-in with an error.</summary>
-    private static BunitContext CreateBunitContextWithAFailingProvider(AppTestServer server)
-    {
-        var ctx = server.CreateBunitContext();
-
-        ctx.Services.AddScoped<IExternalNavigationService>(sp => new FailingProvider(sp.GetRequiredService<PubSubService>()));
-
-        return ctx;
     }
 
     private static List<string> CaptureSnackBars(BunitContext ctx, out Func<object?, Task> keepAlive)

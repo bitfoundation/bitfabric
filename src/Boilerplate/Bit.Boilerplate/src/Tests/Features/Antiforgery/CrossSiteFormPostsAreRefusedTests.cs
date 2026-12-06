@@ -1,5 +1,8 @@
 //+:cnd:noEmit
 using Microsoft.AspNetCore.Antiforgery;
+//#if (api == "Integrated")
+using Microsoft.AspNetCore.Authentication;
+//#endif
 
 namespace Boilerplate.Tests.Features.Antiforgery;
 
@@ -9,7 +12,7 @@ namespace Boilerplate.Tests.Features.Antiforgery;
 /// token in a header, and a form the app rendered for the user, go through. Shown on her profile picture's upload.
 /// </summary>
 [TestClass]
-public partial class CrossSiteFormPostsAreRefusedTests
+public class CrossSiteFormPostsAreRefusedTests
 {
     private const string UploadProfilePicture = "api/v1/Attachment/UploadUserProfileImage";
 
@@ -34,7 +37,7 @@ public partial class CrossSiteFormPostsAreRefusedTests
         // The cookie alone, which is all another site's form carries, changes nothing.
         using (var response = await PostPicture(httpClient, cookies: accessTokenCookie))
         {
-            Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
+            await AssertRefusedForItsToken(response);
             Assert.IsFalse(await HasProfilePicture(server, userId), "A cross-site form post changed her picture.");
         }
 
@@ -42,13 +45,13 @@ public partial class CrossSiteFormPostsAreRefusedTests
         var (anonymousCookie, anonymousToken) = AnonymousVisitorsToken(server);
         using (var response = await PostPicture(httpClient, cookies: $"{accessTokenCookie}; {anonymousCookie}", token: anonymousToken))
         {
-            Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
+            await AssertRefusedForItsToken(response);
             Assert.IsFalse(await HasProfilePicture(server, userId), "A form post with another visitor's token changed her picture.");
         }
 
         //#if (api == "Integrated")
         // A form the app rendered for her carries her own token, and goes through.
-        var (ownCookie, ownToken) = await TokenOfAFormRenderedFor(httpClient, accessTokenCookie, $"{PageUrls.Settings}/{PageUrls.SettingsSections.Profile}");
+        var (ownCookie, ownToken) = await TokenOfAPageRenderedFor(server, accessTokenCookie);
         using (var response = await PostPicture(httpClient, cookies: $"{accessTokenCookie}; {ownCookie}", token: ownToken))
         {
             response.EnsureSuccessStatusCode();
@@ -64,10 +67,19 @@ public partial class CrossSiteFormPostsAreRefusedTests
         }
     }
 
+    /// <summary>Refused by the antiforgery check, not for something else about the post.</summary>
+    private async Task AssertRefusedForItsToken(HttpResponseMessage response)
+    {
+        var body = await response.Content.ReadAsStringAsync(TestContext.CancellationToken);
+
+        Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode, body);
+        Assert.Contains("Anti-forgery token validation failed", body);
+    }
+
     private async Task<HttpResponseMessage> PostPicture(HttpClient httpClient, string? cookies = null, string? token = null, string? bearer = null)
     {
         using var form = new MultipartFormDataContent();
-        var picture = new ByteArrayContent(TestImageFactory.Solid(TestImageFactory.Red, 64, 64));
+        var picture = new ByteArrayContent(TestImageFactory.Solid(TestImageFactory.Red, 512, 512));
         picture.Headers.ContentType = new("image/png");
         form.Add(picture, "file", "picture.png");
 
@@ -106,45 +118,32 @@ public partial class CrossSiteFormPostsAreRefusedTests
     }
 
     //#if (api == "Integrated")
-    /// <summary>The cookie and the form token of the page at <paramref name="path"/>, rendered for whoever <paramref name="cookies"/> sign in.</summary>
-    private async Task<(string Cookie, string Token)> TokenOfAFormRenderedFor(HttpClient httpClient, string cookies, string path)
+    /// <summary>
+    /// The cookie and the form token a page rendered for whoever <paramref name="cookies"/> sign in would carry: what
+    /// <c>RazorComponentEndpointInvoker</c> asks <see cref="IAntiforgery"/> for on every render, for the user the request is
+    /// authenticated as. Asked for here because no page of the template puts it in its HTML: it renders no server-side form
+    /// (See SharedResponseCacheCompatibleAntiforgery).
+    /// </summary>
+    private static async Task<(string Cookie, string Token)> TokenOfAPageRenderedFor(AppTestServer server, string cookies)
     {
-        HttpResponseMessage response;
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
 
-        // A link without a culture is redirected to one with it, and the cookie has to come along.
-        for (var redirects = 0; ; redirects++)
-        {
-            using var request = new HttpRequestMessage(HttpMethod.Get, path);
-            request.Headers.Add("Cookie", cookies);
+        var httpContext = new DefaultHttpContext { RequestServices = scope.ServiceProvider };
+        httpContext.Request.Headers.Cookie = cookies;
 
-            response = await httpClient.SendAsync(request, TestContext.CancellationToken);
+        var authentication = await httpContext.AuthenticateAsync();
+        Assert.IsTrue(authentication.Succeeded, "Her access token cookie doesn't sign her in.");
+        httpContext.User = authentication.Principal;
 
-            if (response.Headers.Location is not { } location || redirects is 3)
-                break;
+        var tokens = scope.ServiceProvider.GetRequiredService<IAntiforgery>().GetAndStoreTokens(httpContext);
 
-            path = location.ToString();
-            response.Dispose();
-        }
+        var cookie = httpContext.Response.Headers.SetCookie.Select(value => value!.Split(';')[0]).FirstOrDefault(value => value.StartsWith(".AspNetCore.Antiforgery.", StringComparison.Ordinal));
 
-        using (response)
-        {
-            var html = await response.Content.ReadAsStringAsync(TestContext.CancellationToken);
-            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode, html);
+        Assert.IsNotNull(cookie);
+        Assert.IsNotNull(tokens.RequestToken);
 
-            var cookie = response.Headers.TryGetValues("Set-Cookie", out var setCookies)
-                ? setCookies.Select(value => value.Split(';')[0]).FirstOrDefault(value => value.StartsWith(".AspNetCore.Antiforgery.", StringComparison.Ordinal))
-                : null;
-            Assert.IsNotNull(cookie, $"{path} set no antiforgery cookie.");
-
-            var token = FormToken().Match(html);
-            Assert.IsTrue(token.Success, $"{path} rendered no form with an antiforgery token.");
-
-            return (cookie, WebUtility.HtmlDecode(token.Groups["token"].Value));
-        }
+        return (cookie, tokens.RequestToken);
     }
-
-    [GeneratedRegex("""name="__RequestVerificationToken" value="(?<token>[^"]+)""")]
-    private static partial Regex FormToken();
     //#endif
 
     private async Task<bool> HasProfilePicture(AppTestServer server, Guid userId)

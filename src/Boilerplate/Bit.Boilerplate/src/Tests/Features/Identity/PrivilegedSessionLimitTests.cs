@@ -64,9 +64,10 @@ public class PrivilegedSessionLimitTests : AppPageTest
                 .Or(Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.TryRemovingOtherSessions }))).ToBeVisibleAsync();
             //#endif
 
-            // Once another device signs out, its next refresh earns the privilege back.
+            // Once another device signs out, its next refresh earns the privilege back. A page behind privileged access
+            // starts one: the page that refuses it refreshes the token first, in case the new one carries what was missing.
             await devices[0].AuthManager.SignOut(cancellationToken);
-            await Page.ReloadAsync(new() { WaitUntil = WaitUntilState.NetworkIdle });
+            await Page.GoToInApp(PageUrls.Roles);
 
             var deadline = DateTimeOffset.UtcNow + TimeSpan.FromSeconds(30);
             while (PrivilegedClaim(await AccessTokenInTheBrowser()) is not "true")

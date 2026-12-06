@@ -97,7 +97,9 @@ public class DevMcpAnswersOnlyTwoFactorAdminsTests
 
         using (var httpClient = server.CreateRawHttpClient())
         {
-            var publicStatus = (await httpClient.GetStringAsync("health", cancellationToken)).Trim();
+            // Unhealthy is a 503 with the same one word in its body.
+            using var response = await httpClient.GetAsync("health", cancellationToken);
+            var publicStatus = (await response.Content.ReadAsStringAsync(cancellationToken)).Trim();
 
             Assert.AreEqual(healthJson["status"]!.GetValue<string>(), publicStatus, "The agent and the load balancer must be told the same.");
         }

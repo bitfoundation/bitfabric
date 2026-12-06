@@ -161,12 +161,12 @@ public class PushReachesWhoeverUsesTheDeviceTests
                 await Subscribe(movingClient, secondDevice, "second-channel");
 
                 var nowOwned = await ReadSubscription(server, secondDevice);
-                var letGo = await ReadSubscription(server, firstDevice);
 
                 Assert.IsNotNull(nowOwned);
                 Assert.AreEqual(heldBefore, nowOwned.UserSessionId, "The device the session reports now owns it.");
-                Assert.IsNotNull(letGo);
-                Assert.IsNull(letGo.UserSessionId, "The row it held before let go of it.");
+                Assert.AreEqual("second-channel", nowOwned.PushChannel);
+                // Gone or anonymous: the server takes the session's old device id for the same device's renewed one.
+                Assert.IsNull((await ReadSubscription(server, firstDevice))?.UserSessionId, "The row it held before let go of it.");
             }
 
             // ---- Every account on a device has its own row, tabs subscribing at once included, and follows a new channel ----

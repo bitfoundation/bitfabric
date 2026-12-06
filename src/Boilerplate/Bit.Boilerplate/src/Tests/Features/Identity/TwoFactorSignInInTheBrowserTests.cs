@@ -89,9 +89,9 @@ public class TwoFactorSignInInTheBrowserTests : AppPageTest
     {
         await AppMenuUtils.ClickItem(Page, AppStrings.SignOut);
 
-        // The confirmation dialog's button has the menu item's name.
+        // The confirmation's button has the menu item's name, so it is looked for in the confirmation.
         await Expect(Page.GetByText(AppStrings.SignOutPrompt)).ToBeVisibleAsync();
-        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.SignOut }).Last.ClickAsync();
+        await Page.GetByRole(AriaRole.Alertdialog, new() { Name = AppStrings.SignOut }).GetByRole(AriaRole.Button, new() { Name = AppStrings.SignOut, Exact = true }).ClickAsync();
 
         await Expect(Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.SignIn }).First).ToBeVisibleAsync();
     }

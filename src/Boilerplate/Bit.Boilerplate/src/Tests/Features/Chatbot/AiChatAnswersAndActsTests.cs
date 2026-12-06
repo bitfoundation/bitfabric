@@ -205,8 +205,10 @@ public partial class AiChatAnswersAndActsTests : AiChatPanelTestBase
 
         chatClient.StreamingUpdates = (_, conversation) => (LastQuestion(conversation), conversation.SelectMany(message => message.Contents.OfType<FunctionResultContent>()).Count()) switch
         {
-            ("make it purple", 0) or ("make it purple and open example.com", 0) => ToolCalls(new FunctionCallContent("theme-call", AiChatProtocol.Tools.SetApplicationTheme, new Dictionary<string, object?> { ["theme"] = "purple" })),
+            ("make it purple and open example.com", 0) => ToolCalls(new FunctionCallContent("theme-call", AiChatProtocol.Tools.SetApplicationTheme, new Dictionary<string, object?> { ["theme"] = "purple" })),
             ("make it purple and open example.com", 1) => ToolCalls(new FunctionCallContent("page-call", AiChatProtocol.Tools.NavigateToPage, new Dictionary<string, object?> { ["pageUrl"] = "https://example.com/elsewhere" })),
+            // An id of its own, as a real model gives every call: the panel finds a call's line by its id, in the whole conversation.
+            ("make it purple", 0) => ToolCalls(new FunctionCallContent("another-theme-call", AiChatProtocol.Tools.SetApplicationTheme, new Dictionary<string, object?> { ["theme"] = "purple" })),
             _ => InPieces("I couldn't do that.")
         };
 

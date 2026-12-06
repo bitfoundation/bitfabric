@@ -68,8 +68,9 @@ public class PushAcceptsOnlyDeliverableSubscriptionsTests
             Assert.AreEqual(0, await CountSubscriptions(server, deviceIds), "A refused subscription has been stored.");
 
             // ---- Every browser's own push service is accepted ----
+            // A signed-in session is one device and keeps one row, which each subscription below takes over from the one
+            // before, so each is checked as it is stored.
             var marker = Guid.NewGuid().ToString("N");
-            var accepted = new List<string>();
 
             foreach (var endpoint in new[]
             {
@@ -81,12 +82,11 @@ public class PushAcceptsOnlyDeliverableSubscriptionsTests
             {
                 var subscription = NewBrowserSubscription(endpoint);
                 deviceIds.Add(subscription.DeviceId!);
-                accepted.Add(subscription.DeviceId!);
 
                 await pushNotificationController.Subscribe(subscription, cancellationToken);
-            }
 
-            Assert.AreEqual(accepted.Count, await CountSubscriptions(server, accepted), "Chrome, Firefox, Edge or Safari users can't turn push on.");
+                Assert.AreEqual(1, await CountSubscriptions(server, [subscription.DeviceId!]), $"Chrome, Firefox, Edge or Safari users can't turn push on: '{endpoint}' wasn't stored.");
+            }
         }
         finally
         {

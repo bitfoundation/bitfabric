@@ -28,6 +28,9 @@ public class LifelinesSurviveTheLayoutTests : AppPageTest
         statusPage.AnswerWithIncident();
         await server.Build(configureTestConfiguration: statusPage.PointAppAtIt, configureTestEndpoints: statusPage.Map).Start(cancellationToken);
 
+        // An account whose password the test gets wrong: an address without one gets a confirmation instead.
+        var user = await TestUser.Create(server, cancellationToken);
+
         foreach (var screen in screens)
         {
             var page = await OpenTheApp(server, screen);
@@ -45,7 +48,7 @@ public class LifelinesSurviveTheLayoutTests : AppPageTest
             // An api error reaches the snack bar: here, a sign-in with a wrong password.
             await page.GoToInApp(PageUrls.SignIn);
             var emailAccepted = page.GetByRole(AriaRole.Button, new() { Name = AppStrings.SendMagicLinkButtonText });
-            await page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(MagicLinkSignInUtils.NewTestEmail(), until: () => emailAccepted.IsEnabledAsync());
+            await page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(user.Email, until: () => emailAccepted.IsEnabledAsync());
             await page.GetByPlaceholder(AppStrings.PasswordPlaceholder).FillEnsuringStable("not-the-password");
             await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Continue, Exact = true }).ClickAsync();
             await Expect(BitSnackBarUtils.GetSnackBar(page, AppStrings.InvalidUserCredentials)).ToBeVisibleAsync();

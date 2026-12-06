@@ -69,11 +69,6 @@ public class PersonalDataExportAndErasureTests
             await dbContext.SaveChangesAsync(cancellationToken);
         }
 
-        //#if (notification == true)
-        var pushDeviceId = Guid.CreateVersion7().ToString();
-        await client.GetController<IPushNotificationController>().Subscribe(new() { DeviceId = pushDeviceId, Platform = "fcmV1", PushChannel = Guid.CreateVersion7().ToString() }, cancellationToken);
-        //#endif
-
         //#if (signalR == true)
         // No column records who sent a picture to the chatbot, so it is outside her stores: the export names it as the
         // exception, and only the retention job deletes it.
@@ -87,6 +82,13 @@ public class PersonalDataExportAndErasureTests
         // Two-factor on, so there is an authenticator key to withhold and to erase. Signing in with both factors is the
         // step-up the export asks for.
         var authenticatorKey = await TestAccountUtils.EnableTwoFactorAndSignInWithIt(client, email, userId, cancellationToken);
+
+        //#if (notification == true)
+        // Her phone, subscribed from the session it is signed in with now: signing in again signed the earlier one out,
+        // and the app subscribes a device again for the session that replaces it.
+        var pushDeviceId = Guid.CreateVersion7().ToString();
+        await client.GetController<IPushNotificationController>().Subscribe(new() { DeviceId = pushDeviceId, Platform = "fcmV1", PushChannel = Guid.CreateVersion7().ToString() }, cancellationToken);
+        //#endif
 
         using var export = await httpClient.GetAsync(IUserController.ExportPersonalDataUri, cancellationToken);
         export.EnsureSuccessStatusCode();
@@ -103,7 +105,12 @@ public class PersonalDataExportAndErasureTests
 
         // A section for every store the project keeps personal data in, each saying why, for how long, who else gets it,
         // and how a deletion reaches it.
-        var sources = server.ApiApp.Services.GetServices<IPersonalDataSource>().OrderBy(source => source.Order).Select(source => source.Key);
+        string[] sources;
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            sources = scope.ServiceProvider.GetServices<IPersonalDataSource>().OrderBy(source => source.Order).Select(source => source.Key).ToArray();
+        }
+
         Assert.AreSequenceEqual(sources, sections.Select(section => section.Key));
 
         foreach (var (key, section) in sections)

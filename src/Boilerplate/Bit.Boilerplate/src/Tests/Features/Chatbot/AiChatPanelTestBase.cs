@@ -41,8 +41,11 @@ public abstract class AiChatPanelTestBase : AppPageTest
             """, text, new() { PollingInterval = 100 });
     }
 
-    /// <summary>Where the user types: the panel's only multi-line text box.</summary>
-    protected static ILocator MessageBox(ILocator panel) => panel.Locator("textarea").First;
+    /// <summary>
+    /// Where the user types: the panel's last multi-line text box, under the conversation. A form the chatbot shows in the
+    /// conversation, such as the contact form's summary, has one too.
+    /// </summary>
+    protected static ILocator MessageBox(ILocator panel) => panel.Locator("textarea").Last;
 
     /// <summary>
     /// Types a message, sends it, and waits until the server really received it.
