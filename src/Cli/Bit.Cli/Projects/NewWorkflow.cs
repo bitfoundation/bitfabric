@@ -198,6 +198,13 @@ public sealed partial class NewWorkflow(CliServices cli)
                     await RunProjectStepAsync(steps, context, "github-repo", "Creating a private GitHub repo", projectSteps.GitHubRepositoryAsync, cancellationToken);
                 }
 
+                // While the project runs, and before the native apps' long setup, but after the format commit, which would take in
+                // an edit made in the IDE, and the GitHub sign-in, whose code in the terminal the IDE would cover
+                if (ide is not IdeLocator.None)
+                {
+                    await RunProjectStepAsync(steps, context, "open", "Opening the IDE", (progress, ct) => projectSteps.OpenIdeAsync(ide, progress, ct, isTrusted: request.NoTrust is false), cancellationToken);
+                }
+
                 if (sdkReady)
                 {
                     await RunNativeStepsAsync(cli, steps, context, projectSteps, request.NoWorkloads, request.NoRestore, request.NoBuild, cancellationToken);
@@ -206,11 +213,6 @@ public sealed partial class NewWorkflow(CliServices cli)
             finally
             {
                 await AdministratorNeeds.EndAsync(cli);
-            }
-
-            if (ide is not IdeLocator.None)
-            {
-                await RunProjectStepAsync(steps, context, "open", "Opening the IDE", (progress, ct) => projectSteps.OpenIdeAsync(ide, progress, ct, isTrusted: request.NoTrust is false), cancellationToken);
             }
 
             WriteSummary(cli, steps, context, selection, stopwatch.Elapsed, request.NoSetup);
@@ -577,10 +579,10 @@ public sealed partial class NewWorkflow(CliServices cli)
         if (runMode is not ProjectRunMode.None) stepsList.Add(ProjectRun.PlanText(runMode, selection.Aspire));
         if (request.NoFormat is false) stepsList.Add("dotnet format");
         if (request.GitHubRepo) stepsList.Add("private GitHub repository");
+        if (ide is not IdeLocator.None) stepsList.Add($"open in {IdeLocator.Title(ide)}");
         if (context.BuildsSolution && request.NoWorkloads is false) stepsList.Add(Platforms.NativeBuildSupport(context.Platforms));
         if (context.BuildsSolution && cli.Environment.IsMacOS) stepsList.Add("Xcode check");
         if (context.BuildsSolution && (request.NoRestore is false || request.NoBuild is false)) stepsList.Add(RestoreAndBuild("the native apps"));
-        if (ide is not IdeLocator.None) stepsList.Add($"open in {IdeLocator.Title(ide)}");
         Row("Then", string.Join(", ", stepsList));
 
         cli.Console.Out.WriteLine();

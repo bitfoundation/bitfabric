@@ -158,8 +158,7 @@ public class NewWorkflowTests
         host.Runner.Executables["aspire"] = "aspire";
         var directory = Path.Combine(host.WorkingDirectory, "Contoso");
         WriteProject(directory, "Contoso");
-        var appHost = Directory.CreateDirectory(Path.Combine(directory, "src", "Server", "Contoso.Server.AppHost")).FullName;
-        File.WriteAllText(Path.Combine(appHost, "Program.cs"), "builder.AddProject(\"serverweb\", \"../Contoso.Server.Web.csproj\");");
+        WriteAppHost(directory, "Contoso");
 
         Assert.AreEqual(0, await host.RunAsync("setup", directory, "--yes", "--no-tools", "--no-browsers", "--platforms", "android"), host.Output);
 
@@ -177,6 +176,56 @@ public class NewWorkflowTests
         Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.FirstOrDefault() is "run"), "Only the project starts: " + Calls(host));
         StringAssert.Contains(host.FlatOutput, "Started and stopped the project with Aspire");
         StringAssert.Contains(host.FlatOutput, "Contoso is ready");
+    }
+
+    [TestMethod]
+    public async Task New_Should_OpenVsCodeOnceTheProjectRunsAndBeforeTheNativeApps()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        host.Runner.Executables["aspire"] = "aspire";
+        host.Runner.Executables["code"] = typeof(TestHost).Assembly.Location;
+        var package = FakeTemplatePackage(host);
+        host.Runner.On("dotnet", "new bit-bp", spec =>
+        {
+            var directory = spec.Arguments[spec.Arguments.ToList().IndexOf("--output") + 1];
+            WriteProject(directory, "Contoso");
+            WriteAppHost(directory, "Contoso");
+            return new ProcessResult { ExitCode = 0 };
+        });
+
+        Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--template-package", package, "--yes", "--no-git", "--no-tools", "--no-browsers", "--platforms", "android"), host.Output);
+
+        AssertInOrder(host, [
+            "build Contoso.Web.slnf",
+            "start --apphost",
+            "format Contoso.slnx",
+            "--disable-workspace-trust",
+            "workload install maui-android",
+            "build src/Client/Contoso.Client.Maui/Contoso.Client.Maui.csproj"
+        ]);
+        StringAssert.Contains(host.FlatOutput, "Opened VS Code");
+    }
+
+    [TestMethod]
+    public async Task Setup_Should_OpenVsCodeOnceTheProjectRunsAndBeforeTheNativeApps()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        host.Runner.Executables["aspire"] = "aspire";
+        host.Runner.Executables["code"] = typeof(TestHost).Assembly.Location;
+        var directory = Path.Combine(host.WorkingDirectory, "Contoso");
+        WriteProject(directory, "Contoso");
+        WriteAppHost(directory, "Contoso");
+
+        Assert.AreEqual(0, await host.RunAsync("setup", directory, "--yes", "--no-tools", "--no-browsers", "--platforms", "android"), host.Output);
+
+        AssertInOrder(host, [
+            "build Contoso.Web.slnf",
+            "start --apphost",
+            "--disable-workspace-trust",
+            "workload install maui-android",
+            "build src/Client/Contoso.Client.Maui/Contoso.Client.Maui.csproj"
+        ]);
+        StringAssert.Contains(host.FlatOutput, "Opened VS Code");
     }
 
     [TestMethod]
@@ -465,7 +514,7 @@ public class NewWorkflowTests
 
         Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--template-package", FakeTemplatePackage(host), "--platforms", "android", "--dry-run", "--yes"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, ".NET SDK check, container runtime for Aspire, WebAssembly build support, restore and build the web app, Chromium for UI tests, initial migration, trust for VS Code and AI tools, VS Code extensions, start it with Aspire and open the dashboard and the app, dotnet format, Android build support, restore and build the native apps, open in VS Code");
+        StringAssert.Contains(host.FlatOutput, ".NET SDK check, container runtime for Aspire, WebAssembly build support, restore and build the web app, Chromium for UI tests, initial migration, trust for VS Code and AI tools, VS Code extensions, start it with Aspire and open the dashboard and the app, dotnet format, open in VS Code, Android build support, restore and build the native apps");
     }
 
     [TestMethod]
@@ -683,6 +732,12 @@ public class NewWorkflowTests
             WriteProject(spec.Arguments[^1], name);
             return new ProcessResult { ExitCode = 0, Output = $"Cloning into '{name}'..." };
         });
+    }
+
+    private static void WriteAppHost(string directory, string name)
+    {
+        var appHost = Directory.CreateDirectory(Path.Combine(directory, "src", "Server", $"{name}.Server.AppHost")).FullName;
+        File.WriteAllText(Path.Combine(appHost, "Program.cs"), $"builder.AddProject(\"serverweb\", \"../{name}.Server.Web.csproj\");");
     }
 
     internal static void WriteProject(string directory, string name)

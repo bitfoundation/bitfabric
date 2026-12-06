@@ -14,7 +14,7 @@ public static class SetupCommand
     {
         var shared = new SharedOptions();
         var pathArgument = new Argument<string?>("folder-or-repository") { Description = "The project's folder, or its repository's address to clone it first, e.g. https://github.com/contoso/Contoso. Default: the current folder.", Arity = ArgumentArity.ZeroOrOne };
-        var ideOption = new Option<string?>("--ide") { Description = "Open the project in this IDE when done: code, vs, rider or none. Default: VS Code, when it's installed.", HelpName = "code|vs|rider|none" };
+        var ideOption = new Option<string?>("--ide") { Description = "Open the project in this IDE once it runs: code, vs, rider or none. Default: VS Code, when it's installed.", HelpName = "code|vs|rider|none" };
         ideOption.AcceptOnlyFromAmong(IdeLocator.VsCode, IdeLocator.VisualStudio, IdeLocator.Rider, IdeLocator.None);
         var noTrust = new Option<bool>("--no-trust") { Description = "Don't mark the folder as trusted for VS Code and the AI coding tools." };
         var noOpen = new Option<bool>("--no-open") { Description = "Don't open an IDE." };
@@ -233,6 +233,12 @@ public static class SetupCommand
                         await ProjectRun.RunProjectAsync(cli, steps, context, projectSteps, runMode, aspire, cancellationToken);
                     }
 
+                    // While the project runs, as bit new does, and before the native apps' long setup
+                    if (ide is not IdeLocator.None)
+                    {
+                        await NewWorkflow.RunProjectStepAsync(steps, context, "open", "Opening the IDE", (progress, ct) => projectSteps.OpenIdeAsync(ide, progress, ct, isTrusted: parseResult.GetValue(noTrust) is false), cancellationToken);
+                    }
+
                     if (sdkReady)
                     {
                         await NewWorkflow.RunNativeStepsAsync(cli, steps, context, projectSteps, parseResult.GetValue(shared.NoWorkloads), parseResult.GetValue(shared.NoRestore), parseResult.GetValue(shared.NoBuild), cancellationToken);
@@ -241,11 +247,6 @@ public static class SetupCommand
                 finally
                 {
                     await AdministratorNeeds.EndAsync(cli);
-                }
-
-                if (ide is not IdeLocator.None)
-                {
-                    await NewWorkflow.RunProjectStepAsync(steps, context, "open", "Opening the IDE", (progress, ct) => projectSteps.OpenIdeAsync(ide, progress, ct, isTrusted: parseResult.GetValue(noTrust) is false), cancellationToken);
                 }
             }
             catch (OperationCanceledException) when (projectSteps.Running is { } running)

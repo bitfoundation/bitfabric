@@ -65,11 +65,11 @@ public partial class NewProjectGetIt
             yield return Localizer[nameof(AppStrings.NewProjectPlanGitHub)];
 
         yield return Localizer[nameof(AppStrings.NewProjectPlanStart)];
+        yield return Localizer[nameof(AppStrings.NewProjectPlanVsCode)];
 
         if (answers.Devices.Count > 0)
             yield return Localizer[nameof(AppStrings.NewProjectPlanDevices), ListOf(answers.Devices.Select(DeviceName))];
 
-        yield return Localizer[nameof(AppStrings.NewProjectPlanVsCode)];
         yield return Localizer[nameof(AppStrings.NewProjectPlanFailure)];
     }
 }

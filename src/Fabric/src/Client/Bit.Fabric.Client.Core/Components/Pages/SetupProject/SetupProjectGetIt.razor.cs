@@ -25,11 +25,11 @@ public partial class SetupProjectGetIt
             yield return Localizer[nameof(AppStrings.SetupProjectPlanContainers)];
             yield return Localizer[nameof(AppStrings.SetupProjectPlanBuild)];
             yield return Localizer[nameof(AppStrings.NewProjectPlanStart)];
+            yield return Localizer[nameof(AppStrings.SetupProjectPlanVsCode)];
 
             if (Setup.Devices.Count > 0)
                 yield return Localizer[nameof(AppStrings.NewProjectPlanDevices), ListOf(Setup.Devices.Select(DeviceName))];
 
-            yield return Localizer[nameof(AppStrings.SetupProjectPlanVsCode)];
             yield return Localizer[nameof(AppStrings.NewProjectPlanFailure)];
         }
     }
