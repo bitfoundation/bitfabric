@@ -2326,4 +2326,31 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   <data name="TfaReturnContinueMessage" xml:space="preserve">
     <value>L'authentification à deux facteurs est activée et vous vous êtes connecté avec elle. Vous pouvez revenir là où vous étiez.</value>
   </data>
+  <data name="ReconnectConnectionLost" xml:space="preserve">
+    <value>Connexion perdue</value>
+  </data>
+  <data name="ReconnectReconnecting" xml:space="preserve">
+    <value>Reconnexion...</value>
+  </data>
+  <data name="ReconnectReconnectingAttempt" xml:space="preserve">
+    <value>Reconnexion, tentative {0}...</value>
+  </data>
+  <data name="ReconnectFailed" xml:space="preserve">
+    <value>Impossible de joindre le serveur</value>
+  </data>
+  <data name="ReconnectRejected" xml:space="preserve">
+    <value>Le serveur a mis fin à la session de cette page</value>
+  </data>
+  <data name="ReconnectPaused" xml:space="preserve">
+    <value>La connexion est en pause</value>
+  </data>
+  <data name="ReconnectResumeFailed" xml:space="preserve">
+    <value>Impossible de reprendre la connexion</value>
+  </data>
+  <data name="ReconnectReload" xml:space="preserve">
+    <value>Recharger</value>
+  </data>
+  <data name="ReconnectResume" xml:space="preserve">
+    <value>Reprendre</value>
+  </data>
 </root>

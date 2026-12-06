@@ -142,6 +142,11 @@
        actually carries pre-rendered html - otherwise the caller gets a page with no content AND no way to fetch any. *@
     @if ((HttpContext.Request.IsLightHouseRequest() || HttpContext.Request.IsCrawlerClient()) is false || noPrerenderedContent)
     {
+        @* Only a Blazor Server circuit drops and reconnects, so the WebAssembly and native hosts' index.html have none. *@
+        if (renderMode is InteractiveServerRenderMode or InteractiveAutoRenderMode)
+        {
+            <AppReconnectIndicator />
+        }
         <Script Src="_framework/bit.blazor.web.es2019.js" autostart="false"></Script>
         if (CultureInfoManager.InvariantGlobalization is false)
         {
@@ -165,7 +170,28 @@
                 })();
             </Script>
         }
-        <Script Src="_content/Bit.Bswup/bit-bswup.js" sw="service-worker.js?host=server-web-project" blazorScript="_framework/bit.blazor.web.es2019.js" updateInterval="60" updateOnVisibility="true"></Script>
+        if (CultureInfoManager.InvariantGlobalization is false && renderMode is InteractiveServerRenderMode or InteractiveAutoRenderMode)
+        {
+            @* Bswup starts Blazor itself, so the circuit is told the culture the page was rendered in here: its WebSocket
+               request carries no culture in its path and no Referer, and would run in whatever the culture cookie or the
+               browser languages say, which a page served for a shared cache never sets. QueryStringRequestCultureProvider
+               reads it (See UseLocalization). *@
+            <script>
+                (() => {
+                    const start = Blazor.start;
+                    Blazor.start = options => start({
+                        ...options,
+                        circuit: { ...options?.circuit, configureSignalR: builder => { options?.circuit?.configureSignalR?.(builder); builder.withUrl('_blazor?culture=@CultureInfo.CurrentUICulture.Name'); } }
+                    });
+                })();
+            </script>
+        }
+        @* The configured mode rather than this page's: a worker registered under another address replaces the one before.
+           circuit=true has every page come from the server (See service-worker.published.js). *@
+        var serviceWorkerUrl = serverWebSettings.WebAppRender.RenderMode is InteractiveServerRenderMode or InteractiveAutoRenderMode
+            ? "service-worker.js?host=server-web-project&circuit=true"
+            : "service-worker.js?host=server-web-project";
+        <Script Src="_content/Bit.Bswup/bit-bswup.js" sw="@serviceWorkerUrl" blazorScript="_framework/bit.blazor.web.es2019.js" updateInterval="60" updateOnVisibility="true"></Script>
         <Script Src="_content/Bit.Bswup/bit-bswup.progress.js"></Script>
         <AppBswupProgressBar />
         <Script Src="_content/Bit.Butil/bit-butil.js"></Script>

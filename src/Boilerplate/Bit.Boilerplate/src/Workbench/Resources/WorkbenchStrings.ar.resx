@@ -5759,36 +5759,6 @@
     <data name="AddBuildingBoardLead" xml:space="preserve">
         <value>كيف يضيف أحدهم مبنى بارزًا، مشروحًا على الصفحة نفسها.</value>
     </data>
-    <data name="ReconnectConnectionLost" xml:space="preserve">
-        <value>انقطع الاتصال</value>
-    </data>
-    <data name="ReconnectReconnecting" xml:space="preserve">
-        <value>جارٍ إعادة الاتصال...</value>
-    </data>
-    <data name="ReconnectReconnectingAttempt" xml:space="preserve">
-        <value>جارٍ إعادة الاتصال، المحاولة {0}...</value>
-    </data>
-    <data name="ReconnectFailed" xml:space="preserve">
-        <value>تعذّر الوصول إلى الخادم</value>
-    </data>
-    <data name="ReconnectRejected" xml:space="preserve">
-        <value>أنهى الخادم جلسة هذه الصفحة</value>
-    </data>
-    <data name="ReconnectPaused" xml:space="preserve">
-        <value>الاتصال متوقف مؤقتًا</value>
-    </data>
-    <data name="ReconnectResumeFailed" xml:space="preserve">
-        <value>تعذّر استئناف الاتصال</value>
-    </data>
-    <data name="ReconnectTryAgain" xml:space="preserve">
-        <value>حاول مرة أخرى</value>
-    </data>
-    <data name="ReconnectReload" xml:space="preserve">
-        <value>إعادة التحميل</value>
-    </data>
-    <data name="ReconnectResume" xml:space="preserve">
-        <value>استئناف</value>
-    </data>
     <data name="ShareTitle" xml:space="preserve">
         <value>مشاركة منضدة العمل</value>
     </data>

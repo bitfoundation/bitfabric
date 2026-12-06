@@ -4,6 +4,7 @@ using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization.Metadata;
 using Bit.Fabric.Client.Web.Infrastructure.Services;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Server.Circuits;
 using Bit.Fabric.Client.Core.Infrastructure.Services.Contracts;
 
 namespace Bit.Fabric.Server.Web.Infrastructure.Services;
@@ -20,6 +21,9 @@ public partial class WebServerPrerenderStateService : IPrerenderStateService, IA
     private readonly IAuthTokenProvider authTokenProvider = default!;
     private readonly PersistentComponentState? persistentComponentState;
     private readonly ConcurrentDictionary<string, (object? Value, JsonTypeInfo TypeInfo)> values = new();
+
+    /// <summary>Set when this scope is a Blazor Server circuit's (See <see cref="InCircuitHandler"/>).</summary>
+    private bool inCircuit;
 
     private bool NoPersistent => serverWebSettings.WebAppRender.RenderMode is null /*Ssr*/ ||
                                        serverWebSettings.WebAppRender.PrerenderEnabled is false;
@@ -61,7 +65,7 @@ public partial class WebServerPrerenderStateService : IPrerenderStateService, IA
 
     void Persist<T>(string key, T value)
     {
-        if (NoPersistent || AppPlatform.IsBrowser) return;
+        if (NoPersistent || AppPlatform.IsBrowser || inCircuit) return;
 
         values[key] = (value, jsonSerializerOptions.GetTypeInfo<T>());
     }
@@ -81,5 +85,23 @@ public partial class WebServerPrerenderStateService : IPrerenderStateService, IA
         if (NoPersistent) return;
 
         subscription?.Dispose();
+    }
+
+    /// <summary>
+    /// A circuit has no page left to hand values to: the service takes what the prerender left and keeps nothing more.
+    /// Kept, every api answer stayed in memory until the circuit ended, and pausing the circuit persisted them all, for the
+    /// resumed page to read answers saved hours before.
+    /// </summary>
+    public sealed class InCircuitHandler(IPrerenderStateService prerenderStateService) : CircuitHandler
+    {
+        public override Task OnCircuitOpenedAsync(Circuit circuit, CancellationToken cancellationToken)
+        {
+            if (prerenderStateService is WebServerPrerenderStateService service)
+            {
+                service.inCircuit = true;
+            }
+
+            return Task.CompletedTask;
+        }
     }
 }

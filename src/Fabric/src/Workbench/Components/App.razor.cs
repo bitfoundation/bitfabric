@@ -9,7 +9,5 @@ public partial class App
 {
     private static readonly IComponentRenderMode RenderMode = new InteractiveServerRenderMode(prerender: true);
 
-    [Inject] private IStringLocalizer<AppStrings> AppLocalizer { get; set; } = default!;
-
     [CascadingParameter] public HttpContext HttpContext { get; set; } = default!;
 }

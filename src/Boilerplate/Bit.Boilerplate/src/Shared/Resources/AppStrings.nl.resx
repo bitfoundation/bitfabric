@@ -2326,4 +2326,31 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="TfaReturnContinueMessage" xml:space="preserve">
     <value>Tweefactorauthenticatie staat aan en u bent ermee aangemeld. U kunt teruggaan naar waar u was.</value>
   </data>
+  <data name="ReconnectConnectionLost" xml:space="preserve">
+    <value>Verbinding verbroken</value>
+  </data>
+  <data name="ReconnectReconnecting" xml:space="preserve">
+    <value>Opnieuw verbinden...</value>
+  </data>
+  <data name="ReconnectReconnectingAttempt" xml:space="preserve">
+    <value>Opnieuw verbinden, poging {0}...</value>
+  </data>
+  <data name="ReconnectFailed" xml:space="preserve">
+    <value>Kan de server niet bereiken</value>
+  </data>
+  <data name="ReconnectRejected" xml:space="preserve">
+    <value>De server heeft de sessie van deze pagina beëindigd</value>
+  </data>
+  <data name="ReconnectPaused" xml:space="preserve">
+    <value>De verbinding is gepauzeerd</value>
+  </data>
+  <data name="ReconnectResumeFailed" xml:space="preserve">
+    <value>De verbinding kon niet worden hervat</value>
+  </data>
+  <data name="ReconnectReload" xml:space="preserve">
+    <value>Opnieuw laden</value>
+  </data>
+  <data name="ReconnectResume" xml:space="preserve">
+    <value>Hervatten</value>
+  </data>
 </root>

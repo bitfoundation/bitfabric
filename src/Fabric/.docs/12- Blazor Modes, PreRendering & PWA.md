@@ -134,6 +134,8 @@ The project supports multiple Blazor hosting models, all configured in a single 
 
 Blazor Server, Auto, WebAssembly, Blazor WebAssembly Standalone and Blazor Hybrid.
 
+The demos run two of them: Blazor Server at https://todo.bitfabric.co/, and Blazor WebAssembly at https://adminpanel.bitfabric.co/ and https://sales.bitfabric.co/.
+
 This [article](https://www.reddit.com/r/Blazor/comments/1kq5eyu/this_is_not_yet_just_another_incorrect_comparison/) is a good resource to compare Blazor modes.
 In a nutshell:
  - We don't recommend Blazor Server for production
@@ -186,6 +188,8 @@ This file controls:
 ### Understanding Service Worker Modes
 
 The service worker has **four different modes** to match your app's PreRendering configuration. Let's explore each one:
+
+Under Blazor Server and Auto, every page comes from the server whatever the mode, and a copy the worker kept is served only when the server can't answer: such a page holds the ticket its circuit starts with, which ASP.NET Core lets live 5 minutes after the page is rendered, with no setting to change it. The server answers with the page pre-rendered with its data when `PrerenderEnabled` is `true`, and the bare app shell when it's `false`. `App.razor` tells the worker by adding `circuit=true` to its address.
 
 #### Mode 1: FullOffline (Traditional PWA)
 
@@ -274,7 +278,7 @@ self.mode = 'NoPrerender';
 - Public-facing apps where first impression matters
 - Apps balancing SEO benefits and server resources
 
-**Demo:** https://todo.bitfabric.co/
+**Demo:** https://bitfabric.co/
 
 **Pros:**
 - ✅ Fast perceived load on first visit

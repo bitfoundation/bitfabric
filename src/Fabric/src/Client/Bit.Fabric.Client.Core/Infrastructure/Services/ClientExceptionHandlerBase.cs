@@ -104,8 +104,11 @@ public abstract partial class ClientExceptionHandlerBase : SharedExceptionHandle
 
     public override bool IgnoreException(Exception exception)
     {
+        // JSDisconnectedException: a Blazor Server circuit whose browser tab is gone, closed or reloaded, can no longer
+        // reach its JavaScript. Nothing went wrong, and there is no page left to show an error on.
         return exception is OperationCanceledException ||
-            exception is TimeoutException || base.IgnoreException(exception);
+            exception is TimeoutException ||
+            exception is JSDisconnectedException || base.IgnoreException(exception);
     }
 }
 

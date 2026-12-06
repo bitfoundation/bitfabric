@@ -3,7 +3,8 @@
 @* - src/Workbench/Components/Chrome/ChromeShell.razor *@
 @inherits AppComponentBase;
 
-<section>
+@* app-bottom-bar: the reconnect card (AppReconnectIndicator) sits above it rather than over it. *@
+<section class="app-bottom-bar">
     <BitNavBar FullWidth TItem="BitNavBarOption">
 
         <BitNavBarOption Text="@Localizer[nameof(AppStrings.Home)]" IconName="@BitIconName.Home" Url="@UrlOf(PageUrls.Home)" AdditionalUrls="@AddressesOf(PageUrls.Home)" />

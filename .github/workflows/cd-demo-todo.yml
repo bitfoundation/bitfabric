@@ -219,7 +219,7 @@ jobs:
         StatusPageSummaryUrl: ${{ env.STATUS_PAGE_SUMMARY_URL }}
         WebAppRender.PrerenderEnabled: true
         ServerAddress: ${{ env.SERVER_API_ADDRESS }}
-        WebAppRender.BlazorMode: 'BlazorWebAssembly'
+        WebAppRender.BlazorMode: 'BlazorServer'
         AdsPushVapid.PublicKey: ${{ secrets.TODO_PUBLIC_VAPIDKEY }}
         GoogleRecaptchaSiteKey: ${{ secrets.GOOGLE_RECAPTCHA_SITE_KEY }}
         ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
