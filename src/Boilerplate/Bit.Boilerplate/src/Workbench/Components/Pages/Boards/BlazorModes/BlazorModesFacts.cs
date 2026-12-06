@@ -32,7 +32,6 @@ public static class BlazorModesFacts
     public const string ClientWebProjectFile = "src/Client/Boilerplate.Client.Web/Boilerplate.Client.Web.csproj";
     public const string BswupScriptFile = "src/Client/Boilerplate.Client.Core/Scripts/bswup.ts";
     public const string SolutionFile = "Boilerplate.slnx";
-    public const string ModesArticle = "https://www.reddit.com/r/Blazor/comments/1kq5eyu/this_is_not_yet_just_another_incorrect_comparison/";
 
     //#if (api == "Integrated")
     public const string AppSettingsFile = "src/Server/Boilerplate.Server.Api/appsettings.json";
@@ -356,7 +355,6 @@ public static class BlazorModesFacts
         new(DevServiceWorkerFile),
         new(ClientWebProjectFile),
         new(BswupScriptFile),
-        new("Comparing the Blazor modes (Reddit)", ModesArticle),
         new("bit Bswup", "https://bitplatform.dev/bswup"),
         new("Ask your own question", "https://bitplatform.dev/ask")
     ];

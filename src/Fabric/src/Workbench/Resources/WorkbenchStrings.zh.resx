@@ -4569,4 +4569,94 @@
     <data name="HomeWhyLiveText" xml:space="preserve">
         <value>在页面任意位置钉一条评论，可以打字也可以说话。在您自己的电脑上，编程智能体会在您输入时就收到它，修改页面，在评论里回复并勾掉它。支持 Claude Code、Codex、Copilot、Gemini、Junie 和 Cursor。</value>
     </data>
+    <data name="ShareTitle" xml:space="preserve">
+        <value>分享工作台</value>
+    </data>
+    <data name="ShareSharedWith" xml:space="preserve">
+        <value>已与 {0} 分享</value>
+    </data>
+    <data name="ShareNeedsAgent" xml:space="preserve">
+        <value>分享需要一个已连接到工作台的 AI 智能体</value>
+    </data>
+    <data name="ShareAsking" xml:space="preserve">
+        <value>正在向您的智能体请求链接…</value>
+    </data>
+    <data name="ShareMaking" xml:space="preserve">
+        <value>{0} 正在生成您的链接…</value>
+    </data>
+    <data name="ShareOnlyThem" xml:space="preserve">
+        <value>只有 {0} 可以打开它。</value>
+    </data>
+    <data name="ShareNotTaken" xml:space="preserve">
+        <value>还没有智能体接手。如果您的智能体没有接手，请在聊天中让它用 bit share 分享工作台。</value>
+    </data>
+    <data name="ShareQrCode" xml:space="preserve">
+        <value>链接的二维码</value>
+    </data>
+    <data name="ShareLinkLabel" xml:space="preserve">
+        <value>链接</value>
+    </data>
+    <data name="ShareCopied" xml:space="preserve">
+        <value>已复制</value>
+    </data>
+    <data name="ShareCopy" xml:space="preserve">
+        <value>复制</value>
+    </data>
+    <data name="ShareOpen" xml:space="preserve">
+        <value>打开</value>
+    </data>
+    <data name="ShareReadyNote" xml:space="preserve">
+        <value>只有 {0} 可以打开它，每个人都要先输入 Cloudflare 通过邮件发送的验证码。只要这台电脑、工作台和智能体的 bit share 保持运行，它就可用。</value>
+    </data>
+    <data name="ShareCanDo" xml:space="preserve">
+        <value>他们可以做什么</value>
+    </data>
+    <data name="ShareViewOnly" xml:space="preserve">
+        <value>仅查看</value>
+    </data>
+    <data name="ShareViewAndComment" xml:space="preserve">
+        <value>查看和评论</value>
+    </data>
+    <data name="ShareStop" xml:space="preserve">
+        <value>停止分享</value>
+    </data>
+    <data name="ShareStopping" xml:space="preserve">
+        <value>正在请 {0} 停止该链接…</value>
+    </data>
+    <data name="ShareStoppingAgent" xml:space="preserve">
+        <value>正在请智能体停止该链接…</value>
+    </data>
+    <data name="ShareNotStopped" xml:space="preserve">
+        <value>还没有智能体停止它。它会一直可用，直到背后的 bit share 停止；忘掉它即可生成新的链接。</value>
+    </data>
+    <data name="ShareForget" xml:space="preserve">
+        <value>忘掉它</value>
+    </data>
+    <data name="ShareFailed" xml:space="preserve">
+        <value>智能体无法生成链接</value>
+    </data>
+    <data name="ShareLead" xml:space="preserve">
+        <value>您的智能体会用 bit share 为这个工作台生成一个公开链接。只有下面的邮箱地址可以打开它：Cloudflare 会先给每个地址发送一个验证码。</value>
+    </data>
+    <data name="ShareWho" xml:space="preserve">
+        <value>谁可以打开</value>
+    </data>
+    <data name="ShareWhoHint" xml:space="preserve">
+        <value>用逗号分隔地址。*@ 加域名表示该域名下的所有人都可以进入。</value>
+    </data>
+    <data name="ShareWhoInvalid" xml:space="preserve">
+        <value>请填写邮箱地址，例如 you@example.com，或 *@ 加域名。</value>
+    </data>
+    <data name="ShareNoAgent" xml:space="preserve">
+        <value>没有 AI 智能体连接到工作台。请让您的智能体运行它。</value>
+    </data>
+    <data name="ShareTryAgain" xml:space="preserve">
+        <value>重试</value>
+    </data>
+    <data name="ShareMake" xml:space="preserve">
+        <value>生成链接</value>
+    </data>
+    <data name="ShareReady" xml:space="preserve">
+        <value>您的工作台链接已就绪</value>
+    </data>
 </root>

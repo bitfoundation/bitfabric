@@ -475,7 +475,7 @@ public static partial class Program
         });
 
         // RPID (the WebAuthn RP ID) is resolved PER REQUEST from GetWebAppUrl(), which honours a
-        // caller-supplied origin. See ".docs/24 - Security note" for what that means for Blazor Hybrid passkeys.
+        // caller-supplied origin. Blazor Hybrid's passkeys belong to localhost, so any local page can use one once the user approves the device's prompt.
         services.AddScoped(sp =>
         {
             var webAppUrl = sp.GetRequiredService<IHttpContextAccessor>()
