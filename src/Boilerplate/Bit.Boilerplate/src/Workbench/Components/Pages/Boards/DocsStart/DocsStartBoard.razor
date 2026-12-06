@@ -1,0 +1,51 @@
+@inherits WorkbenchComponentBase
+
+<BoardFrame Title="@Localizer[nameof(WorkbenchStrings.DocsStartBoardTitle)]"
+            Lead="@Localizer[nameof(WorkbenchStrings.DocsStartLead)]"
+            IconName="@BitIconName.ReadingMode" Tone="primary">
+    <BoardBlock Id="skip">
+        <div class="skip">
+            <span class="skip-icon"><BitIcon IconName="@BitIconName.Info" /></span>
+            <span class="skip-text">
+                <BitText Element="h2" Class="skip-title">@Localizer[nameof(WorkbenchStrings.DocsStartSkipTitle)]</BitText>
+                <span class="skip-line">@Localizer[nameof(WorkbenchStrings.DocsStartSkipText)]</span>
+            </span>
+        </div>
+    </BoardBlock>
+
+    <BoardBlock Id="readers" Title="@Localizer[nameof(WorkbenchStrings.DocsStartForTitle)]">
+        <div class="readers">
+            @foreach (var (iconName, nameKey, textKey) in Readers)
+            {
+                <div class="reader">
+                    <span class="reader-icon"><BitIcon IconName="@iconName" /></span>
+                    <span class="reader-name">@Localizer[nameKey]</span>
+                    <span class="reader-text">@Localizer[textKey]</span>
+                </div>
+            }
+        </div>
+    </BoardBlock>
+
+    <BoardBlock Id="how" Title="@Localizer[nameof(WorkbenchStrings.DocsStartHowTitle)]">
+        <p class="line">@Localizer[nameof(WorkbenchStrings.DocsStartHowText)]</p>
+    </BoardBlock>
+
+    <BoardBlock Id="guides" Title="@Localizer[nameof(WorkbenchStrings.DocsStartListTitle)]">
+        <ol class="guides">
+            @for (var i = 0; i < Guides.Count; i++)
+            {
+                var guide = Guides[i];
+                <li>
+                    <a class="guide" href="@WorkbenchUrls.Board(guide.Id)">
+                        <span class="guide-number">@(i + 1)</span>
+                        <span class="guide-icon"><BitIcon IconName="@guide.IconName" /></span>
+                        <span class="guide-text">
+                            <span class="guide-title" dir="auto">@Localizer[guide.TitleKey]</span>
+                            <span class="guide-summary" dir="auto">@Localizer[guide.SummaryKey]</span>
+                        </span>
+                    </a>
+                </li>
+            }
+        </ol>
+    </BoardBlock>
+</BoardFrame>

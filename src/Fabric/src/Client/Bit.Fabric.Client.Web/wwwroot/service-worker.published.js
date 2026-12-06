@@ -29,7 +29,7 @@ function isAppRelativeUrl(pageUrl) {
 
 self.addEventListener('notificationclick', function (event) {
     event.notification.close();
-    const pageUrl = event.notification.data.pageUrl;
+    const pageUrl = event.notification.data?.pageUrl;
     if (pageUrl != null && isAppRelativeUrl(pageUrl)) {
         event.waitUntil(
             clients
@@ -118,7 +118,7 @@ self.serverRenderedUrls = [
 
 // self.mode = 'FullOffline'; // Traditional PWA app that **first** downloads all assets and **then** runs the app.
 // This ensures the app won't break if network connectivity is lost and the user navigates to a new page requiring lazy-loaded JS/WASM/image files.
-// Recommended if the app primarily uses PWA for offline support and has local/offline database such as IndexedeDB or SQLite (Checkout Bit.Bsqlite)
+// Recommended if the app primarily uses PWA for offline support and has local/offline database such as IndexedDB or SQLite (check out Bit.Bsqlite)
 // Demo: https://todo-offline.bitfabric.co/offline-todo
 
 // self.mode = 'NoPrerender'; // Modern PWA app that **starts immediately** and lazy-loads assets as needed.

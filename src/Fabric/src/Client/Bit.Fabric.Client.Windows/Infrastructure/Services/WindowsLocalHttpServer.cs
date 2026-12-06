@@ -9,7 +9,7 @@ using EmbedIO.Actions;
 
 namespace Bit.Fabric.Client.Windows.Infrastructure.Services;
 
-// Checkout Client.web/wwwroot/web-interop-app.html's comments.
+// Check out Client.web/wwwroot/web-interop-app.html's comments.
 public partial class WindowsLocalHttpServer : ILocalHttpServer
 {
     [AutoInject] private PubSubService pubSubService;

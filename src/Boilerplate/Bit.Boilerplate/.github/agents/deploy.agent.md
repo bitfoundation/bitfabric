@@ -198,7 +198,7 @@ domain and the services of section 5. Then go through the steps with them.
   performance, SEO and accessibility scans, which you can also run.
   Once its status page is published, put the page's `summary.json` address
   (`https://api.bitfabric.co/api/v1/PublicStatus/Summary/<page>`) in the environment's `STATUS_PAGE_SUMMARY_URL`
-  variable: every app the CD builds then tells its users when something is wrong (See .docs/15).
+  variable: every app the CD builds then tells its users when something is wrong.
 <!--#if (cloudflare == true)-->
 - Once the tunnel of section 8 runs and SSH reaches the VM through it, close every inbound port the way section 2
   says, and leave outbound open.
@@ -247,7 +247,7 @@ business, and only what the project doesn't answer by itself.
   container, so prerendering doesn't go out to its public address and back.
 <!--#endif-->
 <!--#if (multitenant == true)-->
-- Pages that differ per tenant stay out of the edge cache (`UserAgnostic` in `.docs/14- Response Caching System.md`).
+- Pages that differ per tenant stay out of the edge cache (`UserAgnostic`).
 <!--#endif-->
 - The landing page (`src/LandingPage`), when the user deploys it, runs as Blazor WebAssembly (`WebAppRender:BlazorMode`
   in its settings) whatever this decides for the app, so a visitor holds no connection to the server. It is always
@@ -323,8 +323,11 @@ there, and the setting or secret that carries it. Every environment gets its own
 <!--#endif-->
 <!--#if (notification == true)-->
 - **Push notifications**: VAPID keys for web push, a Firebase project for Android and an APNs key for iOS and macOS,
-  each only for a platform the app ships on. The user makes the Firebase files and the APNs key, and `bit pipeline`
-  stores them (`.docs/22`, Turning Push Notifications On).
+  each only for a platform the app ships on. The user makes the Firebase files and the APNs key, since Apple and
+  Firebase have no api for them, and `bit pipeline` stores them: for Android, a Firebase project with an Android app for each
+  environment's `APP_ID`, its `google-services.json` and a service account key (Project settings, Service accounts); for iOS
+  and macOS, a key with APNs at Apple's Certificates, Identifiers & Profiles, Keys, its `AuthKey_<key id>.p8`, which Apple
+  lets you download once.
 <!--#endif-->
 <!--#if (captcha == "reCaptcha")-->
 - **reCAPTCHA**: a key pair registered for the environment's domain.
@@ -334,13 +337,16 @@ there, and the setting or secret that carries it. Every environment gets its own
 <!--#endif-->
 - **External sign-in**: only the providers under `Authentication` the user wants to offer, each one registered with the
   environment's address. Sign in with Apple takes a Services ID and a key the user makes at Apple, which `bit pipeline`
-  stores (`.docs/07`, Sign in with Apple).
+  stores: the Services ID with Sign in with Apple on, the bundle id as its primary App ID, and each environment's domain and
+  return URL, which `bit keys apple --sign-in-with-apple` prints as it turns the capability on for the App ID; and a key with
+  Sign in with Apple for the same App ID, its `AuthKey_<key id>.p8`.
 - **App certificate**: a new `AppCertificate` for each environment, never the development one (see `AppCertificate.md`
   in the server project). Generate it yourself.
-- **Client apps**: the Android, iOS, macOS and Windows signing keys, only for the apps the user ships
-  (`.docs/16- CI-CD Pipeline and Environments.md`). Their CD jobs are off (`if: false`); turn on only those of the
-  apps the user ships, since every run draws on the Actions minutes of the user's GitHub plan, and macOS minutes cost
-  the most.
+- **Client apps**: the Android, iOS, macOS and Windows signing keys, only for the apps the user ships:
+  Android's keystore, which `bit pipeline` makes and which every update on Google Play needs, the Apple apps' certificate
+  and profile, which it makes from an App Store Connect API key, and Windows' Azure Artifact Signing (`CODE_SIGNING_*`).
+  Their CD jobs are off (`if: false`); turn on only those of the apps the user ships, since every run draws on the
+  Actions minutes of the user's GitHub plan, and macOS minutes cost the most.
 
 ### 5.1 Where the user gets each one
 
@@ -386,19 +392,18 @@ row with its own link.
   certificate, the VAPID keys, the database and Redis passwords and the Android signing key, and turns on Dependabot
   alerts. `bit pipeline --check` lists what is still missing.
 - Set the variables with `gh variable set --env <name>`, and ask for each secret only the user's accounts can give with a
-  secret question that stores it in the environment (section 2). The names are in the table
-  of `.docs/16- CI-CD Pipeline and Environments.md`, and what the workflows read (`vars.*`, `secrets.*`) is the final
-  word.
+  secret question that stores it in the environment (section 2). The names are what the
+  workflows read (`vars.*`, `secrets.*`).
 <!--#if (api == "Standalone")-->
 - Every other setting is a secret or a variable of its own, named after the app and the setting's key: `SERVERAPI__`,
   `SERVERWEB__` or `LANDINGPAGE__`, then the key with `__` between its parts, such as
-  `SERVERAPI__SMS__PROVIDERS__TWILIO__AUTHTOKEN` for the api's `Sms:Providers:Twilio:AuthToken` (`.docs/16`). One per
+  `SERVERAPI__SMS__PROVIDERS__TWILIO__AUTHTOKEN` for the api's `Sms:Providers:Twilio:AuthToken`. One per
   setting, so changing one never means rewriting the others. A key is a secret, asked for like the rest. A model name, a voice, an endpoint or a flag is a variable: GitHub blanks a secret's value out of every log, so
   a secret holding `true` hides every "true" there.
 <!--#else-->
 - Every other setting is a secret or a variable of its own, named after the app and the setting's key: `SERVERWEB__`
   (the api runs inside the web app) or `LANDINGPAGE__`, then the key with `__` between its parts, such as
-  `SERVERWEB__SMS__PROVIDERS__TWILIO__AUTHTOKEN` for `Sms:Providers:Twilio:AuthToken` (`.docs/16`). One per setting, so
+  `SERVERWEB__SMS__PROVIDERS__TWILIO__AUTHTOKEN` for `Sms:Providers:Twilio:AuthToken`. One per setting, so
   changing one never means rewriting the others. A key is a secret, asked for like the rest. A model
   name, a voice, an endpoint or a flag is a variable: GitHub blanks a secret's value out of every log, so a secret
   holding `true` hides every "true" there.
@@ -443,9 +448,8 @@ row with its own link.
 ## 7. The pipeline
 
 <!--#if (aspire == true)-->
-The template's CD already works this way (`.github/workflows/cd-template.yml`, described in
-`.docs/16- CI-CD Pipeline and Environments.md`): `build_server` builds the images on a GitHub-hosted runner and pushes
-them to GHCR, and `deploy_server` runs on the environment's own runner, migrates the database, brings the Compose
+The template's CD already works this way (`.github/workflows/cd-template.yml`): `build_server` builds the images on a
+GitHub-hosted runner and pushes them to GHCR, and `deploy_server` runs on the environment's own runner, migrates the database, brings the Compose
 project up, and fails unless every container is healthy and the public addresses answer. It replaces the apps with no
 downtime: a new container starts next to the running one, and the old ones stop only once every new one is healthy. The
 old version keeps serving while the migrations run, so a migration has to leave the database working for it, and a

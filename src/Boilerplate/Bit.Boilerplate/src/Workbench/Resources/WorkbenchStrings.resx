@@ -5612,6 +5612,54 @@
     <data name="BoardKindReport" xml:space="preserve">
         <value>Reports</value>
     </data>
+    <data name="BoardKindGuide" xml:space="preserve">
+        <value>Docs for developers and AI agents</value>
+    </data>
+    <data name="BoardKindGuideNote" xml:space="preserve">
+        <value>Not technical? You don't need to read these.</value>
+    </data>
+    <data name="DocsStartBoardTitle" xml:space="preserve">
+        <value>Start here</value>
+    </data>
+    <data name="DocsStartBoardSummary" xml:space="preserve">
+        <value>What these docs are, who they're for, and why you can skip them if you're not technical.</value>
+    </data>
+    <data name="DocsStartBoardVersion1" xml:space="preserve">
+        <value>What the docs are and who they're for, with every guide in reading order.</value>
+    </data>
+    <data name="DocsStartLead" xml:space="preserve">
+        <value>This project's technical docs, one board per topic, written for the developers and AI agents who work on its code.</value>
+    </data>
+    <data name="DocsStartSkipTitle" xml:space="preserve">
+        <value>Not technical? You can skip them</value>
+    </data>
+    <data name="DocsStartSkipText" xml:space="preserve">
+        <value>You don't need them to use, run or ship your app. Ask your AI agent in plain words: it reads the code and these docs itself.</value>
+    </data>
+    <data name="DocsStartForTitle" xml:space="preserve">
+        <value>Who they're for</value>
+    </data>
+    <data name="DocsStartDevelopers" xml:space="preserve">
+        <value>Developers</value>
+    </data>
+    <data name="DocsStartDevelopersText" xml:space="preserve">
+        <value>New to the project, or to one part of it: each guide walks through it with the project's own code.</value>
+    </data>
+    <data name="DocsStartAgents" xml:space="preserve">
+        <value>AI agents</value>
+    </data>
+    <data name="DocsStartAgentsText" xml:space="preserve">
+        <value>They read the same facts in the project's code, so their changes follow the way this project does things.</value>
+    </data>
+    <data name="DocsStartHowTitle" xml:space="preserve">
+        <value>How a guide works</value>
+    </data>
+    <data name="DocsStartHowText" xml:space="preserve">
+        <value>Short stops in order, the project's real code, a question at each stop and a recap at the end. It shows only what your project was created with.</value>
+    </data>
+    <data name="DocsStartListTitle" xml:space="preserve">
+        <value>The guides, in reading order</value>
+    </data>
     <data name="BoardVersion" xml:space="preserve">
         <value>Version {0}</value>
     </data>

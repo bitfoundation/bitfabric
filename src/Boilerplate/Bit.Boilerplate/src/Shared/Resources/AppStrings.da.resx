@@ -1176,13 +1176,13 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
   <data name="EnablePasswordless" xml:space="preserve">
     <value>Aktivér log-ind uden adgangskode</value>
   </data>
-  <data name="EnablePasswordlessSucsessMessage" xml:space="preserve">
+  <data name="EnablePasswordlessSuccessMessage" xml:space="preserve">
     <value>Log-ind uden adgangskode er aktiveret</value>
   </data>
   <data name="DisablePasswordless" xml:space="preserve">
     <value>Deaktivér log-ind uden adgangskode</value>
   </data>
-  <data name="DisablePasswordlessSucsessMessage" xml:space="preserve">
+  <data name="DisablePasswordlessSuccessMessage" xml:space="preserve">
     <value>Log-ind uden adgangskode er deaktiveret</value>
   </data>
   <data name="Clear" xml:space="preserve">

@@ -5612,6 +5612,54 @@
     <data name="BoardKindReport" xml:space="preserve">
         <value>Berichte</value>
     </data>
+    <data name="BoardKindGuide" xml:space="preserve">
+        <value>Doku für Entwickler und KI-Agenten</value>
+    </data>
+    <data name="BoardKindGuideNote" xml:space="preserve">
+        <value>Nicht technisch? Dann müssen Sie das nicht lesen.</value>
+    </data>
+    <data name="DocsStartBoardTitle" xml:space="preserve">
+        <value>Hier anfangen</value>
+    </data>
+    <data name="DocsStartBoardSummary" xml:space="preserve">
+        <value>Was diese Doku ist, für wen sie gedacht ist und warum Sie sie überspringen können, wenn Sie nicht technisch sind.</value>
+    </data>
+    <data name="DocsStartBoardVersion1" xml:space="preserve">
+        <value>Was die Doku ist und für wen, mit allen Anleitungen in Lesereihenfolge.</value>
+    </data>
+    <data name="DocsStartLead" xml:space="preserve">
+        <value>Die technische Doku dieses Projekts, ein Board pro Thema, geschrieben für die Entwickler und KI-Agenten, die an seinem Code arbeiten.</value>
+    </data>
+    <data name="DocsStartSkipTitle" xml:space="preserve">
+        <value>Nicht technisch? Dann können Sie sie überspringen</value>
+    </data>
+    <data name="DocsStartSkipText" xml:space="preserve">
+        <value>Sie brauchen sie nicht, um Ihre App zu nutzen, auszuführen oder zu veröffentlichen. Fragen Sie Ihren KI-Agenten in einfachen Worten: Er liest den Code und diese Doku selbst.</value>
+    </data>
+    <data name="DocsStartForTitle" xml:space="preserve">
+        <value>Für wen sie ist</value>
+    </data>
+    <data name="DocsStartDevelopers" xml:space="preserve">
+        <value>Entwickler</value>
+    </data>
+    <data name="DocsStartDevelopersText" xml:space="preserve">
+        <value>Neu im Projekt oder in einem Teil davon: Jede Anleitung führt mit dem eigenen Code des Projekts hindurch.</value>
+    </data>
+    <data name="DocsStartAgents" xml:space="preserve">
+        <value>KI-Agenten</value>
+    </data>
+    <data name="DocsStartAgentsText" xml:space="preserve">
+        <value>Sie lesen dieselben Fakten im Code des Projekts, damit ihre Änderungen der Arbeitsweise dieses Projekts folgen.</value>
+    </data>
+    <data name="DocsStartHowTitle" xml:space="preserve">
+        <value>So funktioniert eine Anleitung</value>
+    </data>
+    <data name="DocsStartHowText" xml:space="preserve">
+        <value>Kurze Stationen der Reihe nach, der echte Code des Projekts, eine Frage pro Station und eine Zusammenfassung am Ende. Sie zeigt nur, womit Ihr Projekt erstellt wurde.</value>
+    </data>
+    <data name="DocsStartListTitle" xml:space="preserve">
+        <value>Die Anleitungen in Lesereihenfolge</value>
+    </data>
     <data name="BoardVersion" xml:space="preserve">
         <value>Version {0}</value>
     </data>

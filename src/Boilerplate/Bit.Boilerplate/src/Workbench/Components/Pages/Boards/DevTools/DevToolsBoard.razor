@@ -1,0 +1,8 @@
+@inherits WorkbenchComponentBase
+
+@* The in-app dev tools, bit BevTools, as a guided tour (GuideTour, the doc-boards skill). *@
+<GuideTour Title="In-app dev tools (bit BevTools)" IconName="@BitIconName.Bug"
+           Lead="Open the app's own developer tools on any device, read what went wrong in a support session, and add a tab of your own."
+           Stops="DevToolsTourFacts.Stops" Recap="DevToolsTourFacts.Recap" Sources="DevToolsFacts.Sources">
+    <Visual Context="kind"><DevToolsVisualView Kind="@kind" /></Visual>
+</GuideTour>

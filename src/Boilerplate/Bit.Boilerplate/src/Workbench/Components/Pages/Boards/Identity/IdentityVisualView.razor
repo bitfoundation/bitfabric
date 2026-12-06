@@ -1,0 +1,125 @@
+@*+:cnd:noEmit*@
+@inherits WorkbenchComponentBase
+
+<div class="visual">
+    @switch (Kind)
+    {
+        case IdentityVisuals.Doors:
+            <div class="doors">
+                @foreach (var start in IdentityFacts.Starts)
+                {
+                    var isCode = start.Door is not "Password";
+                    <div class="doors-row">
+                        <span class="doors-start"><BitIcon IconName="@start.IconName" /><span>@start.Label</span></span>
+                        <span class="doors-line @(start.IsAutomatic ? "automatic" : null)" aria-hidden="true"></span>
+                        <span class="doors-door @(isCode ? "code" : "password")">
+                            @start.Door
+                            @if (start.IsAutomatic)
+                            {
+                                <small>made by the server</small>
+                            }
+                        </span>
+                    </div>
+                }
+                <div class="doors-then">
+                    <span class="doors-step"><BitIcon IconName="@BitIconName.Shield" /><span>2FA, when the user turned it on</span></span>
+                    <span class="doors-arrow" aria-hidden="true"><BitIcon IconName="@BitIconName.Forward" /></span>
+                    <span class="doors-step"><BitIcon IconName="@BitIconName.LaptopSelected" /><span>A session, an access token and a refresh token</span></span>
+                </div>
+            </div>
+            break;
+
+        case IdentityVisuals.Tokens:
+            <div class="tokens">
+                @foreach (var isRefresh in new[] { false, true })
+                {
+                    <div class="token @(isRefresh ? "refresh" : "access")">
+                        <span class="token-name">
+                            <BitIcon IconName="@(isRefresh ? BitIconName.Sync : BitIconName.Send)" />
+                            @(isRefresh ? "Refresh token" : "Access token")
+                        </span>
+                        <dl class="token-rows">
+                            @foreach (var row in IdentityFacts.TokenRows)
+                            {
+                                <dt>@row.Label</dt>
+                                <dd>@Inline(isRefresh ? row.Refresh : row.Access)</dd>
+                            }
+                        </dl>
+                    </div>
+                }
+            </div>
+            break;
+
+        case IdentityVisuals.Privileged:
+            <div class="privileged">
+                <ol class="devices">
+                    @foreach (var device in IdentityFacts.Devices)
+                    {
+                        <li class="device @(device.IsPrivileged ? "on" : "off")">
+                            <span class="device-icon"><BitIcon IconName="@device.IconName" /></span>
+                            <span class="device-name">@device.Name</span>
+                            <span class="device-flag">@(device.IsPrivileged ? "privileged" : "signed in, not privileged")</span>
+                            <span class="device-pages">
+                                <span class="@(device.IsPrivileged ? "open" : "shut")">
+                                    <BitIcon IconName="@(device.IsPrivileged ? BitIconName.CheckMark : BitIconName.Lock)" />
+                                    Privileged pages
+                                </span>
+                                <span class="open"><BitIcon IconName="@BitIconName.CheckMark" />Settings</span>
+                            </span>
+                        </li>
+                    }
+                </ol>
+                <p class="privileged-note">@Inline("Cap: `MaxPrivilegedSessionsCount`, 3 by default. Revoke one of the first three, and the fourth gets its slot at its next refresh.")</p>
+            </div>
+            break;
+
+        case IdentityVisuals.Moments:
+            <ol class="moments">
+                @foreach (var moment in IdentityFacts.Moments)
+                {
+                    <li class="moment @(moment.IsDead ? "dead" : null)">
+                        <span class="moment-time">@moment.Time</span>
+                        <span class="moment-what">@moment.What</span>
+                        <span class="moment-effect">@Inline(moment.Effect)</span>
+                    </li>
+                }
+            </ol>
+            break;
+        @*#if (multitenant == true)*@
+
+        case IdentityVisuals.TenantLookup:
+            <div class="lookup">
+                <p class="lookup-request"><span>@IdentityFacts.TenantRequest</span></p>
+                <ol class="lookup-list">
+                    @{
+                        var answered = false;
+                    }
+                    @foreach (var step in IdentityFacts.TenantSteps)
+                    {
+                        var state = answered ? "skipped" : step.Answer is null ? "none" : "wins";
+                        if (step.Answer is not null) answered = true;
+                        <li class="lookup-step @state">
+                            <span class="lookup-source">@Inline(step.Source)</span>
+                            <span class="lookup-applies">@step.AppliesTo</span>
+                            <span class="lookup-answer">
+                                @if (state is "wins")
+                                {
+                                    <BitIcon IconName="@BitIconName.CheckMark" /><code>@step.Answer</code>
+                                }
+                                else if (state is "none")
+                                {
+                                    <span>no</span>
+                                }
+                                else
+                                {
+                                    <span>not asked</span>
+                                }
+                            </span>
+                        </li>
+                    }
+                </ol>
+            </div>
+            break;
+        @*#endif*@
+    }
+</div>

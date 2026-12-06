@@ -6,8 +6,12 @@ namespace Boilerplate.Server.Api.Infrastructure.SignalR;
 
 /// <summary>
 /// SignalR supports basic scenarios like sending messages to all connected clients using `Clients.All()`, 
-/// which broadcasts to all SignalR connections, whether authenticated or not. Similarly, `Clients.User(userId)`
-/// sends messages to all open browser tabs or applications associated with a specific user.
+/// which broadcasts to all SignalR connections, whether authenticated or not. `Clients.User(userId)` reaches the
+/// connections that were signed in as that user when they connected: SignalR fixes a connection's user then, and
+/// <see cref="ChangeAuthenticationState"/> doesn't change it, so a tab that signs in later is missed and one
+/// that signed out still gets the message. To reach a user wherever they're signed in, send to the
+/// <see cref="UserSession.SignalRConnectionId"/> of each of their sessions with `Clients.Clients(...)`, as
+/// <see cref="UserController"/>'s profile update does.
 ///
 /// In addition to these, the following enhanced scenarios are supported:
 /// 1. `Clients.Group("AuthenticatedClients")`: Sends a message to all browser tabs and apps that are signed in.

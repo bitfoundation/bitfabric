@@ -1,0 +1,59 @@
+@inherits WorkbenchComponentBase
+
+<div class="visual">
+    @switch (Kind)
+    {
+        case MapperlyVisuals.Wire:
+            <div class="wire">
+                <div class="wire-row wire-heads">
+                    <span class="wire-head from">@MapperlyFacts.WireFrom <small>on the server</small></span>
+                    <span class="wire-head to">@MapperlyFacts.WireTo <small>sent to the client</small></span>
+                </div>
+                @foreach (var row in MapperlyFacts.Wire)
+                {
+                    <div class="wire-row">
+                        <code class="chip from">@row.Entity</code>
+                        <span class="wire-note @(row.Dto is null ? "kept" : null)">
+                            <span class="wire-line" aria-hidden="true"></span>
+                            <span>@row.Note</span>
+                        </span>
+                        @if (row.Dto is null)
+                        {
+                            <span class="chip to none"><BitIcon IconName="@BitIconName.Lock" /></span>
+                        }
+                        else
+                        {
+                            <code class="chip to on">@row.Dto</code>
+                        }
+                    </div>
+                }
+            </div>
+            break;
+
+        case MapperlyVisuals.Patch:
+            <div class="patch">
+                <p class="patch-sent">The client sends <code>@MapperlyFacts.PatchSent</code></p>
+                <div class="patch-grid">
+                    <span class="patch-head">Member</span>
+                    <span class="patch-head">Stored</span>
+                    <span class="patch-head">Sent</span>
+                    <span class="patch-head">After Patch</span>
+                    @foreach (var row in MapperlyFacts.PatchRows)
+                    {
+                        var lost = row.Sent is null;
+                        <code class="patch-member">@row.Member</code>
+                        <span class="patch-cell">@row.Stored</span>
+                        <span class="patch-cell @(lost ? "missing" : null)">@(row.Sent ?? "left out")</span>
+                        <span class="patch-cell after @(lost ? "lost" : null)">
+                            @if (lost)
+                            {
+                                <span class="lost-icon"><BitIcon IconName="@BitIconName.Warning" /></span>
+                            }
+                            <span>@row.After</span>
+                        </span>
+                    }
+                </div>
+            </div>
+            break;
+    }
+</div>

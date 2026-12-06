@@ -1,0 +1,587 @@
+//+:cnd:noEmit
+namespace Boilerplate.Workbench.Components.Pages.Boards.ResponseCaching;
+
+/// <summary>A layer a response can be cached in, from the closest to the user to the server, and what sets and clears it.</summary>
+public sealed record CacheLayer(string Name, string Where, string Speed, string Lives, bool Purgeable, string ControlledBy, string BestFor);
+
+/// <summary>
+/// An endpoint of the project that carries [AppResponseCache], with its values as the code has them (-1 when unset), for the
+/// calculator that works out what the policy does with them.
+/// </summary>
+public sealed record CacheEndpoint(string Key, string Name, string Attribute, string Tag, bool IsPage, int MaxAge, int SharedMaxAge, bool UserAgnostic = false, bool SkipOutputCache = false);
+
+/// <summary>A url a page is cached under, and why it is an entry of its own.</summary>
+public sealed record CacheTagVariant(string Url, string Why);
+
+/// <summary>
+/// What the Response Caching board shows, read from the code it points at: the attribute, the policy that turns it into
+/// lifetimes and headers, the service that purges, the client's in-memory cache and the memory they share. Parts that only
+/// exist with the cloudflare, multitenant, redis or a module option are shown only there.
+/// </summary>
+public static class ResponseCachingFacts
+{
+    public const string AttributeFile = "src/Shared/Infrastructure/Attributes/AppResponseCacheAttribute.cs";
+    public const string PolicyFile = "src/Server/Boilerplate.Server.Shared/Infrastructure/Services/AppResponseCachePolicy.cs";
+    public const string ServiceFile = "src/Server/Boilerplate.Server.Api/Infrastructure/Services/ResponseCacheService.cs";
+    public const string HandlerFile = "src/Client/Boilerplate.Client.Core/Infrastructure/Services/HttpMessageHandlers/CacheDelegatingHandler.cs";
+    public const string HomePageFile = "src/Client/Boilerplate.Client.Core/Components/Pages/Home/HomePage.razor";
+    public const string TermsPageFile = "src/Client/Boilerplate.Client.Core/Components/Pages/TermsPage.razor";
+    public const string WebExtensionsFile = "src/Server/Boilerplate.Server.Web/Infrastructure/Extensions/WebApplicationExtensions.cs";
+    public const string ApiMiddlewaresFile = "src/Server/Boilerplate.Server.Api/Program.Middlewares.cs";
+    public const string WebMiddlewaresFile = "src/Server/Boilerplate.Server.Web/Program.Middlewares.cs";
+    public const string StatisticsControllerFile = "src/Server/Boilerplate.Server.Api/Features/Statistics/StatisticsController.cs";
+    public const string AttachmentControllerFile = "src/Server/Boilerplate.Server.Api/Features/Attachments/AttachmentController.cs";
+    public const string HttpContextExtensionsFile = "src/Server/Boilerplate.Server.Shared/Infrastructure/Extensions/HttpContextExtensions.cs";
+    public const string AntiforgeryFile = "src/Server/Boilerplate.Server.Shared/Infrastructure/Services/SharedResponseCacheCompatibleAntiforgery.cs";
+    public const string AppRazorFile = "src/Server/Boilerplate.Server.Web/Components/App.razor.cs";
+    public const string PrerenderStateFile = "src/Client/Boilerplate.Client.Web/Infrastructure/Services/WebClientPrerenderStateService.cs";
+    public const string UserDtoFile = "src/Shared/Features/Identity/Dtos/UserDto.cs";
+    public const string AppMemoryCacheFile = "src/Shared/Infrastructure/Services/AppMemoryCache.cs";
+    public const string SharedAppSettingsFile = "src/Shared/appsettings.json";
+    public const string ApiAppSettingsFile = "src/Server/Boilerplate.Server.Api/appsettings.json";
+    public const string ServerSharedSettingsFile = "src/Server/Boilerplate.Server.Shared/ServerSharedSettings.cs";
+    public const string ServerBuilderFile = "src/Server/Boilerplate.Server.Shared/Infrastructure/Extensions/WebApplicationBuilderExtensions.cs";
+
+    public static readonly CacheLayer[] Layers =
+    [
+        new("Client in-memory cache", "the app's own memory, in CacheDelegatingHandler", "microseconds, synchronous: no spinner, no skeleton", "as long as the app runs, across every user who signs in on it", false, "MaxAge", "going back to a page the app already loaded"),
+        new("Browser HTTP cache", "the browser's own cache", "milliseconds, asynchronous: a loading state flashes", "across sessions and restarts of the browser", false, "MaxAge", "coming back to the app after closing it"),
+        new("CDN edge cache", "the CDN's servers nearest the user, Cloudflare for one", "about 10-50 ms", "shared by every visitor of the url", true, "SharedMaxAge", "public content read by many people worldwide"),
+        new("ASP.NET Core output cache", "the server, in memory or Redis through FusionCache", "about 50-100 ms", "shared by every caller of the url", true, "SharedMaxAge", "pre-rendered pages and api responses")
+    ];
+
+    public static readonly CacheEndpoint[] Endpoints =
+    [
+        new("home", "Home page", "[AppResponseCache(SharedMaxAge = 3600 * 24, MaxAge = 60 * 5)]", "/", IsPage: true, MaxAge: 300, SharedMaxAge: 86400),
+        new("terms", "Terms page", "[AppResponseCache(SharedMaxAge = 3600 * 24 * 7, MaxAge = 60 * 5)]", "/terms", IsPage: true, MaxAge: 300, SharedMaxAge: 604800),
+        new("sitemap", "/sitemap.xml", "[AppResponseCache(SharedMaxAge = 3600 * 24 * 7)]", "/sitemap.xml", IsPage: false, MaxAge: -1, SharedMaxAge: 604800),
+        new("stats", "StatisticsController.GetNugetStats", "[AppResponseCache(MaxAge = 3600 * 24, UserAgnostic = true)]", "/api/v1/statistics/getnugetstats/bit.blazorui", IsPage: false, MaxAge: 86400, SharedMaxAge: -1, UserAgnostic: true),
+        new("attachment", "AttachmentController.GetAttachment", "[AppResponseCache(MaxAge = 3600 * 24 * 7, UserAgnostic = true, SkipOutputCache = true, ...)]", "attachment-6f9619ff-8b86-d011-b42d-00c04fc964ff", IsPage: false, MaxAge: 604800, SharedMaxAge: -1, UserAgnostic: true, SkipOutputCache: true)
+    ];
+
+    //#if (multitenant == true)
+    /// <summary>A signed-in caller of a multi-tenant project always carries its tenant, which keeps its answers out of the edge and the client caches.</summary>
+    public const bool SignedInCarriesTenant = true;
+    //#else
+    //#if (IsInsideProjectTemplate == true)
+    /*
+    //#endif
+    public const bool SignedInCarriesTenant = false;
+    //#if (IsInsideProjectTemplate == true)
+    */
+    //#endif
+    //#endif
+
+    public static readonly GuideExcerpt Attribute = new(AttributeFile, """
+        [AttributeUsage(AttributeTargets.Class | AttributeTargets.Method)]
+        public class AppResponseCacheAttribute : Attribute
+        {
+            public int MaxAge { get; set; } = -1;
+
+            public int SharedMaxAge { get; set; } = -1;
+
+            public bool SkipOutputCache { get; set; }
+
+            public string? CacheTagTemplate { get; set; }
+
+            public bool UserAgnostic { get; set; }
+        }
+        """, [4, 6, 8, 10, 12]);
+
+    public static readonly GuideExcerpt HomePage = new(HomePageFile, """
+        @attribute [Route(PageUrls.Home)]
+        @attribute [Route("{culture:nonfile?}" + PageUrls.Home)]
+        @attribute [AppResponseCache(SharedMaxAge = 3600 * 24, MaxAge = 60 * 5)]
+        @inherits AppPageBase
+        """, [3]);
+
+    public static readonly GuideExcerpt TermsPage = new(TermsPageFile, """
+        @attribute [AppResponseCache(SharedMaxAge = 3600 * 24 * 7, MaxAge = 60 * 5)]
+        """, [1]);
+
+    public static readonly GuideExcerpt Sitemap = new(WebExtensionsFile, """
+        app.MapGet("/sitemap_index.xml", [AppResponseCache(SharedMaxAge = 3600 * 24 * 7)] async (context) =>
+        {
+            // ... writes the sitemap index
+        }).CacheOutput("AppResponseCachePolicy").WithTags("Sitemaps");
+        """, [1, 4]);
+
+    public static readonly GuideExcerpt MinimalApiSample = new(ApiMiddlewaresFile, """
+        app.MapGet("/api/minimal-api-sample/{routeParameter}", [AppResponseCache(MaxAge = 3600 * 24)] (string routeParameter, [FromQuery] string queryStringParameter) => new
+        {
+            RouteParameter = routeParameter,
+            QueryStringParameter = queryStringParameter
+        }).WithTags("Test").CacheOutput("AppResponseCachePolicy").ExcludeFromDescription();
+        """, [1, 5]);
+
+    public static readonly GuideExcerpt Statistics = new(StatisticsControllerFile, """
+        [AllowAnonymous]
+        [HttpGet("{packageId}")]
+        [AppResponseCache(MaxAge = 3600 * 24, UserAgnostic = true)]
+        public async Task<NugetStatsDto> GetNugetStats(string packageId, CancellationToken cancellationToken)
+        """, [3]);
+
+    public static readonly GuideExcerpt Pipeline = new(WebMiddlewaresFile, """
+        app.MapControllers()
+           .RequireAuthorization()
+           .CacheOutput("AppResponseCachePolicy");
+
+        var blazorApp = app.MapRazorComponents<Components.App>()
+            .CacheOutput("AppResponseCachePolicy")
+            // ...
+        """, [3, 6]);
+
+    public static readonly GuideExcerpt BothUnset = new(HttpContextExtensionsFile, """
+        var att = context.GetEndpoint()?.Metadata.OfType<AppResponseCacheAttribute>().LastOrDefault();
+
+        if (att?.MaxAge == -1 && att?.SharedMaxAge == -1)
+            throw new InvalidOperationException("Invalid configuration: Both MaxAge and SharedMaxAge are unset. ...");
+        """, [3, 4]);
+
+    public static readonly GuideExcerpt Ttls = new(PolicyFile, """
+        var sharedMaxAge = responseCacheAtt.SharedMaxAge == -1 ? responseCacheAtt.MaxAge : responseCacheAtt.SharedMaxAge;
+
+        var clientCacheTtl = responseCacheAtt.MaxAge;
+        var edgeCacheTtl = sharedMaxAge;
+        var outputCacheTtl = sharedMaxAge;
+
+        if (settings.ResponseCaching?.EnableCdnEdgeCaching is false)
+            edgeCacheTtl = -1;
+        if (settings.ResponseCaching?.EnableOutputCaching is false)
+            outputCacheTtl = -1;
+        if (responseCacheAtt.SkipOutputCache)
+            outputCacheTtl = -1;
+        if (env.IsDevelopment())
+            clientCacheTtl = -1;
+
+        if (context.HttpContext.User.IsAuthenticated() && responseCacheAtt.UserAgnostic is false)
+        {
+            edgeCacheTtl = -1;
+            outputCacheTtl = -1;
+            clientCacheTtl = -1;
+        }
+        // ... the rules below, then the headers
+        """, [1, 7, 9, 11, 13, 16, 18, 19, 20]);
+
+    public static readonly GuideExcerpt Headers = new(PolicyFile, """
+        if (clientCacheTtl == -1 && edgeCacheTtl == -1 && outputCacheTtl == -1)
+            context.HttpContext.Response.GetTypedHeaders().CacheControl = new() { Private = true };
+
+        if (clientCacheTtl != -1 || edgeCacheTtl != -1)
+        {
+            context.HttpContext.Response.GetTypedHeaders().CacheControl = new()
+            {
+                Public = edgeCacheTtl > 0,
+                Private = edgeCacheTtl <= 0,
+                MaxAge = clientCacheTtl == -1 ? null : TimeSpan.FromSeconds(clientCacheTtl),
+                SharedMaxAge = edgeCacheTtl == -1 ? null : TimeSpan.FromSeconds(edgeCacheTtl)
+            };
+            context.HttpContext.Response.Headers.Append(HeaderNames.Vary, "Origin, X-Origin");
+
+            if (edgeCacheTtl > 0)
+                context.HttpContext.Response.Headers[CacheTagHeaderName] = cacheTag;
+            // ... OnStarting: no-store, private if the response turns out not cacheable
+        }
+
+        if (outputCacheTtl > 0)
+        {
+            context.Tags.Add(cacheTag);
+            context.ResponseExpirationTimeSpan = TimeSpan.FromSeconds(outputCacheTtl);
+        }
+        """, [2, 8, 9, 10, 11, 13, 16, 22]);
+
+    public static readonly GuideExcerpt NotCacheable = new(PolicyFile, """
+        private static bool IsResponseCacheable(HttpResponse response)
+        {
+            return response.StatusCode is StatusCodes.Status200OK
+                && response.GetTypedHeaders().CacheControl?.NoStore is not true
+                && response.GetTypedHeaders().SetCookie.Any(sc => sc.Name != CookieRequestCultureProvider.DefaultCookieName) is false;
+        }
+        """, [3, 4, 5]);
+
+    public static readonly GuideExcerpt VaryRules = new(PolicyFile, """
+        context.CacheVaryByRules.QueryKeys = "*";
+        context.CacheVaryByRules.VaryByHost = true;
+        context.CacheVaryByRules.HeaderNames = new[] { HeaderNames.Origin, "X-Origin" };
+
+        // Only a page's body is culture dependent - its text is translated and its direction flips.
+        if (CultureInfoManager.InvariantGlobalization is false && context.HttpContext.IsBlazorPageContext())
+        {
+            context.CacheVaryByRules.VaryByValues.Add("Culture", FormattableString.Invariant($"{CultureInfo.CurrentCulture.Name}|{CultureInfo.CurrentUICulture.Name}"));
+        }
+        """, [1, 2, 3, 6, 8]);
+
+    public static readonly GuideExcerpt CultureRedirect = new(WebExtensionsFile, """
+        // 302 and never cacheable: the target depends on the caller's cookie and Accept-Language, and a
+        // remembered redirect would pin one user's language onto a url forever.
+        context.Response.GetTypedHeaders().CacheControl = new() { NoStore = true, Private = true };
+        context.Response.Redirect(UriHelper.BuildRelative(request.PathBase, $"/{culture}{barePath}", query));
+        """, [3, 4]);
+
+    public static readonly GuideExcerpt CacheTag = new(PolicyFile, """
+        var cacheTag = (responseCacheAtt.CacheTagTemplate is not null ? CreateCacheTagFromTemplate(context.HttpContext, responseCacheAtt.CacheTagTemplate) : null)
+                       ?? CreateCacheTag(new Uri(context.HttpContext.Request.GetUri().GetUrlWithoutCulture()).AbsolutePath);
+
+        public static string CreateCacheTag(string relativePath)
+        {
+            var path = new Uri(CacheTagBaseUri, relativePath).AbsolutePath;
+
+            return path.ToLowerInvariant().Replace(",", "%2c");
+        }
+        """, [2, 6, 8]);
+
+    public static readonly GuideExcerpt Purge = new(ServiceFile, """
+        public async Task PurgeCache(params string[] relativePaths)
+        {
+            await PurgeCacheTags([.. relativePaths.Select(AppResponseCachePolicy.CreateCacheTag)]);
+        }
+
+        public async Task PurgeCacheTags(params string[] cacheTags)
+        {
+            var tags = cacheTags.Distinct().ToArray();
+
+            foreach (var tag in tags)
+            {
+                await outputCacheStore.EvictByTagAsync(tag, default);
+            }
+            // ... and the CDN, when one is wired up
+        }
+
+        public const string AttachmentCacheTagTemplate = "Attachment-{attachmentId}";
+        """, [3, 12, 17]);
+
+    public static readonly GuideExcerpt AttachmentGet = new(AttachmentControllerFile, """
+        [AllowAnonymous]
+        [HttpGet("{attachmentId}/{kind}")]
+        [AppResponseCache(MaxAge = 3600 * 24 * 7, UserAgnostic = true, SkipOutputCache = true, CacheTagTemplate = ResponseCacheService.AttachmentCacheTagTemplate)]
+        public async Task<IActionResult> GetAttachment(Guid attachmentId, AttachmentKind kind, CancellationToken cancellationToken = default)
+        """, [3]);
+
+    public static readonly GuideExcerpt AttachmentPurge = new(AttachmentControllerFile, """
+        // After the loop: every kind shares one tag, and by now no blob is left for a racing read to re-cache.
+        await responseCacheService.PurgeAttachmentCache(attachmentId);
+        """, [2]);
+
+    public static readonly GuideExcerpt ProfileImageUrl = new(UserDtoFile, """
+        public string? GetProfileImageUrl(Uri absoluteServerAddress)
+        {
+            return HasProfileImage is false
+                ? null
+                : new Uri(absoluteServerAddress, $"/api/v1/Attachment/GetAttachment/{Id}/{AttachmentKind.UserProfileImageSmall}?v={Version}").ToString();
+        }
+        """, [5]);
+
+    public static readonly GuideExcerpt Handler = new(HandlerFile, """
+        var useCache = AppEnvironment.IsDevelopment() is false && AppPlatform.IsBlazorHybridOrBrowser;
+
+        var cacheKey = useCache ? await BuildCacheKey(request) : string.Empty;
+
+        if (useCache && memoryCache.TryGetValue(cacheKey, out ResponseMemoryCacheItems? cachedResponse))
+        {
+            memoryCacheStatus = "HIT";
+            // ... rebuilds the HttpResponseMessage from the stored bytes and headers, synchronously
+            return cachedHttpResponse;
+        }
+
+        var response = await base.SendAsync(request, cancellationToken);
+
+        if (useCache && response.IsSuccessStatusCode && response.Headers.CacheControl?.MaxAge is TimeSpan maxAge && maxAge > TimeSpan.Zero)
+        {
+            memoryCacheStatus = "MISS";
+            var responseContent = await response.Content.ReadAsByteArrayAsync(cancellationToken);
+            memoryCache.Set(cacheKey, new ResponseMemoryCacheItems { Content = responseContent, StatusCode = response.StatusCode, ... }, options: new()
+            {
+                Size = responseContent.Length,
+                AbsoluteExpirationRelativeToNow = maxAge
+            });
+        }
+        """, [1, 5, 14, 20, 21]);
+
+    public static readonly GuideExcerpt CacheKey = new(HandlerFile, """
+        private async Task<string> BuildCacheKey(HttpRequestMessage request)
+        {
+            var user = IAuthTokenProvider.ParseAccessToken(await tokenProvider.GetAccessToken(), validateExpiry: false);
+
+            var identity = "anonymous";
+            // ... the user's id when signed in
+
+            var culture = CultureInfoManager.InvariantGlobalization ? string.Empty : CultureInfo.CurrentUICulture.Name;
+
+            return FormattableString.Invariant($"{identity}-{culture}-{request.Method}-{request.RequestUri}");
+        }
+        """, [5, 8, 10]);
+
+    public static readonly GuideExcerpt PrerenderKey = new(PrerenderStateFile, """
+        public static async Task<string> KeyForCaller(IAuthTokenProvider authTokenProvider, string key)
+        {
+            var user = IAuthTokenProvider.ParseAccessToken(await authTokenProvider.GetAccessToken(), validateExpiry: false);
+
+            return user.IsAuthenticated() ? FormattableString.Invariant($"{user.GetUserId()} {key}") : key;
+        }
+        """, [5]);
+
+    public static readonly GuideExcerpt MemoryCacheSettings = new(SharedAppSettingsFile, """
+        "MemoryCache": {
+            "SizeLimit": 268435456,
+            "SizeLimit__Comment": "Total capacity of the L1 cache, in bytes (256 MB)."
+        }
+        """, [2]);
+
+    public static readonly GuideExcerpt ResponseCachingSettings = new(ApiAppSettingsFile, """
+        "ResponseCaching": {
+            "EnableOutputCaching": false,
+            "EnableCdnEdgeCaching": false
+        }
+        """, [2, 3]);
+
+    public static readonly GuideExcerpt FusionCache = new(ServerBuilderFile, """
+        services
+            .AddFusionCache()
+            .AsHybridCache()
+            .WithRegisteredMemoryCache()
+            // ... with Redis: the backplane, the distributed cache and the distributed locker
+            .WithDefaultEntryOptions(options => options.Size = AppMemoryCache.EstimatedEntrySizeInBytes)
+            .WithOptions(options => options.DefaultEntryOptions.EnableAutoClone = builder.Environment.IsDevelopment())
+            .WithCacheKeyPrefix("Boilerplate:Cache:");
+
+        services.AddFusionOutputCache(); // For ASP.NET Core Output Caching with FusionCache
+        """, [2, 6, 7, 10]);
+
+    public static readonly string[][] MemoryCharges =
+    [
+        ["An output cache response body", "its exact length", "`FusionOutputCacheStore` (`AddFusionOutputCache`)"],
+        ["A response the client keeps in memory", "its exact length", "`CacheDelegatingHandler`"],
+        ["Anything else: FusionCache data entries, 3rd party libraries", "`AppMemoryCache.EstimatedEntrySizeInBytes`, 4 KB", "`WithDefaultEntryOptions` and `AppMemoryCache.CreateEntry`"]
+    ];
+
+    public static readonly GuideExcerpt AntiforgeryTrade = new(AntiforgeryFile, """
+        public AntiforgeryTokenSet GetAndStoreTokens(HttpContext httpContext)
+        {
+            if (httpContext.IsSharedResponseCacheEnabled())
+                return originalAntiforgeryImplementation.GetTokens(httpContext); // No cookie, and no no-store/Pragma headers either.
+
+            // ... removes the policy's Cache-Control first
+            return originalAntiforgeryImplementation.GetAndStoreTokens(httpContext);
+        }
+        """, [3, 4, 7]);
+
+
+    //#if (module == "Sales")
+    public const string TagPath = "/product/5";
+
+    public static readonly CacheTagVariant[] TagVariants =
+    [
+        new("/en-US/product/5", "English: the culture is in the path"),
+        new("/fa-IR/product/5", "Persian: another path, and the output cache varies by culture too"),
+        new("/en-US/product/5?utm_source=newsletter", "QueryKeys = \"*\": every query string is an entry of its own"),
+        new("/fa-IR/product/5?utm_source=newsletter", "Persian and a query string: still the same tag")
+    ];
+    //#else
+    //#if (IsInsideProjectTemplate == true)
+    /*
+    //#endif
+    public const string TagPath = "/terms";
+
+    public static readonly CacheTagVariant[] TagVariants =
+    [
+        new("/en-US/terms", "English: the culture is in the path"),
+        new("/fa-IR/terms", "Persian: another path, and the output cache varies by culture too"),
+        new("/en-US/terms?utm_source=newsletter", "QueryKeys = \"*\": every query string is an entry of its own"),
+        new("/fa-IR/terms?utm_source=newsletter", "Persian and a query string: still the same tag")
+    ];
+    //#if (IsInsideProjectTemplate == true)
+    */
+    //#endif
+    //#endif
+
+    public static readonly string HeadersSample = $"""
+        Cache-Control: public, max-age=300, s-maxage=3600
+        Vary: Origin, X-Origin
+        Cache-Tag: {TagPath}
+        App-Cache-Response: Output:3600,Edge:3600,Client:300
+        """;
+
+    //#if (module == "Admin" || module == "Sales")
+    public const string ProductDtoFile = "src/Shared/Features/Products/ProductDto.cs";
+
+    public static readonly GuideExcerpt PurgeProduct = new(ServiceFile, """
+        public async Task PurgeProductCache(int shortId, bool catalogChanged = false)
+        {
+            List<string> paths = ["/", $"/product/{shortId}", $"/api/v1/ProductView/Get/{shortId}"];
+
+            if (catalogChanged)
+            {
+                // products.xml is rebuilt by calling the collection back through the edge, so a stale collection would be
+                // written straight into the fresh sitemap.
+                paths.AddRange(["/api/v1/ProductView/Get", "/products.xml"]);
+            }
+
+            await PurgeCache([.. paths]);
+        }
+        """, [3, 9, 12]);
+
+    public static readonly GuideExcerpt ProductImageUrl = new(ProductDtoFile, """
+        public string? GetPrimaryMediumImageUrl(Uri absoluteServerAddress)
+        {
+            return HasPrimaryImage is false
+                ? null
+                : new Uri(absoluteServerAddress, $"/api/v1/Attachment/GetAttachment/{Id}/{AttachmentKind.ProductPrimaryImageMedium}?v={Version}").ToString();
+        }
+        """, [5]);
+    //#endif
+
+    //#if (module == "Admin")
+    public const string ProductControllerFile = "src/Server/Boilerplate.Server.Api/Features/Products/ProductController.cs";
+
+    public static readonly GuideExcerpt ProductUpdate = new(ProductControllerFile, """
+        [HttpPut]
+        public async Task<ProductDto> Update(ProductDto dto, CancellationToken cancellationToken)
+        {
+            // ... load, patch, validate
+            await DbContext.SaveChangesAsync(cancellationToken);
+
+            await responseCacheService.PurgeProductCache(entityToUpdate.ShortId);
+
+            return await Get(entityToUpdate.Id, cancellationToken);
+        }
+
+        [HttpDelete("{id}/{version}")]
+        public async Task Delete(Guid id, long version, CancellationToken cancellationToken)
+        {
+            // ... delete the product and its images
+            await DbContext.SaveChangesAsync(cancellationToken);
+
+            await responseCacheService.PurgeProductCache(entityToDelete.ShortId, catalogChanged: true);
+        }
+        """, [5, 7, 16, 18]);
+    //#endif
+
+    //#if (multitenant == true)
+    public const string AuthDelegatingHandlerFile = "src/Client/Boilerplate.Client.Core/Infrastructure/Services/HttpMessageHandlers/AuthDelegatingHandler.cs";
+
+    public static readonly GuideExcerpt TenantRules = new(PolicyFile, """
+        // An authenticated request resolves its tenant from the user's claim rather than from the host.
+        var currentTenantId = context.HttpContext.User.GetTenantId();
+        if (currentTenantId is not null)
+        {
+            context.CacheVaryByRules.VaryByValues.Add("Tenant", currentTenantId.Value.ToString());
+        }
+
+        // ...
+
+        if (currentTenantId is not null || context.HttpContext.Request.Query.ContainsKey(AppResponseCacheAttribute.TenantQueryParameterName))
+        {
+            // ... it never becomes a response header, so the output cache is the only cache that can see it.
+            clientCacheTtl = -1;
+            edgeCacheTtl = -1;
+        }
+        """, [5, 10, 13, 14]);
+
+    public static readonly GuideExcerpt TenantInUrl = new(AuthDelegatingHandlerFile, """
+        if (request.Method != HttpMethod.Get || request.RequestUri is not { IsAbsoluteUri: true } requestUri)
+            return;
+
+        if (IAuthTokenProvider.ParseAccessToken(request.Headers.Authorization?.Parameter, validateExpiry: false).GetTenantId() is not Guid tenantId)
+            return;
+
+        var query = requestUri.Query.TrimStart('?');
+
+        request.RequestUri = new UriBuilder(requestUri)
+        {
+            Query = FormattableString.Invariant($"{query}{(query.Length is 0 ? "" : "&")}{AppResponseCacheAttribute.TenantQueryParameterName}={tenantId}")
+        }.Uri;
+        """, [11]);
+    //#endif
+
+    //#if (cloudflare == true)
+    public const string ServerApiSettingsFile = "src/Server/Boilerplate.Server.Api/ServerApiSettings.cs";
+    public const string CloudflareHealthCheckFile = "src/Server/Boilerplate.Server.Api/Infrastructure/HealthChecks/CloudflareHealthCheck.cs";
+
+    public static readonly GuideExcerpt CloudflareEnqueue = new(ServiceFile, """
+        if (serverApiSettings.Cloudflare?.Configured is true)
+        {
+            // A failed purge must not fail a change that is already saved; the job retries it instead.
+            backgroundJobClient.Enqueue<ResponseCacheService>(x => x.PurgeCloudflareCache(tags));
+        }
+
+        [AutomaticRetry(Attempts = 5, DelaysInSeconds = [15, 60, 180, 600, 1800])]
+        public async Task PurgeCloudflareCache(string[] tags, PerformContext context = null!, CancellationToken cancellationToken = default)
+
+        public virtual async Task PurgeCloudflareTags(string[] tags, CancellationToken cancellationToken)
+        {
+            foreach (var zoneId in serverApiSettings.Cloudflare.ZoneIds)
+            {
+                // Cloudflare accepts at most 100 tags per purge call.
+                foreach (var tagsChunk in tags.Chunk(100))
+                {
+                    // POST {zoneId}/purge_cache with { tags }, then check the body's success flag, not only the status
+                }
+            }
+        }
+        """, [4, 7, 12, 15]);
+
+    public static readonly GuideExcerpt CloudflareSettings = new(ApiAppSettingsFile, """
+        "Cloudflare": {
+            "ApiToken": null,
+            "ZoneIds": [],
+            "ZoneIds_Comment": "The ResponseCacheService purges the edge cache by cache-tag, which covers every hostname of a zone at once. Add more than one zone id only if your app is served from domains belonging to different Cloudflare zones."
+        }
+        """, [2, 3]);
+    //#endif
+
+    //#if (redis == true)
+    public const string AppHostExtensionsFile = "src/Server/Boilerplate.Server.AppHost/Infrastructure/Extensions/IDistributedApplicationBuilderExtensions.cs";
+
+    public static readonly GuideExcerpt RedisConnections = new(ApiAppSettingsFile, """
+        "redis-cache": null,
+        "redis-cache_Comment": "Redis for FusionCache L2 distributed cache layer and SignalR backplane - no persistence needed, acts as fast ephemeral cache",
+        "redis-persistent": null,
+        "redis-persistent_Comment": "Redis for Hangfire background jobs and distributed locking - requires persistence for durability",
+        """, [1, 3]);
+    //#endif
+
+    public static readonly BoardSource[] Sources =
+    [
+        new(AttributeFile),
+        new(PolicyFile),
+        new(ServiceFile),
+        new(HandlerFile),
+        new(HttpContextExtensionsFile),
+        new(AntiforgeryFile),
+        new(AppRazorFile),
+        new(WebExtensionsFile),
+        new(WebMiddlewaresFile),
+        new(ApiMiddlewaresFile),
+        new(HomePageFile),
+        new(TermsPageFile),
+        new(StatisticsControllerFile),
+        new(AttachmentControllerFile),
+        new(UserDtoFile),
+        //#if (module == "Admin" || module == "Sales")
+        new(ProductDtoFile),
+        //#endif
+        //#if (module == "Admin")
+        new(ProductControllerFile),
+        //#endif
+        //#if (multitenant == true)
+        new(AuthDelegatingHandlerFile),
+        //#endif
+        new(PrerenderStateFile),
+        new(AppMemoryCacheFile),
+        new(ServerBuilderFile),
+        new(ServerSharedSettingsFile),
+        new(SharedAppSettingsFile),
+        new(ApiAppSettingsFile),
+        //#if (cloudflare == true)
+        new(ServerApiSettingsFile),
+        new(CloudflareHealthCheckFile),
+        new("Cloudflare: purge by cache-tag", "https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/"),
+        //#endif
+        //#if (redis == true)
+        //#if (aspire == true)
+        new(AppHostExtensionsFile),
+        //#endif
+        //#endif
+        new("FusionCache", "https://github.com/ZiggyCreatures/FusionCache")
+    ];
+}

@@ -1,0 +1,99 @@
+@inherits WorkbenchComponentBase
+
+<div class="visual">
+    @switch (Kind)
+    {
+        case BlazorHybridVisuals.Hosts:
+            <div class="hosts">
+                <div class="core">
+                    <span class="host-icon"><BitIcon IconName="@BitIconName.Code" /></span>
+                    <span class="host-name">
+                        <code class="host-project">Boilerplate.Client.Core</code>
+                        <span class="host-note">the pages, components and services every app shares, registered by AddClientCoreProjectServices</span>
+                    </span>
+                </div>
+                <div class="host-row">
+                    @foreach (var host in BlazorHybridFacts.Hosts)
+                    {
+                        <div class="host">
+                            <div class="host-head">
+                                <span class="host-icon"><BitIcon IconName="@host.IconName" /></span>
+                                <code class="host-project">@host.Project</code>
+                            </div>
+                            <span class="out-label">Runs on</span>
+                            <span class="host-value">@host.RunsOn</span>
+                            <span class="out-label">Renders in</span>
+                            <span class="host-value">@host.WebView</span>
+                            <span class="host-note">@host.Note</span>
+                        </div>
+                    }
+                </div>
+            </div>
+            break;
+
+        case BlazorHybridVisuals.Links:
+            <div class="links">
+                <div class="link-row link-heads">
+                    <span></span>
+                    <span class="link-head">Android</span>
+                    <span class="link-head">iOS</span>
+                </div>
+                @for (var i = 0; i < BlazorHybridFacts.LinkSteps.Length; i++)
+                {
+                    var step = BlazorHybridFacts.LinkSteps[i];
+                    <div class="link-row">
+                        <div class="link-step">
+                            <span class="link-number">@(i + 1)</span>
+                            <strong>@step.Title</strong>
+                        </div>
+                        <div class="link-cell">
+                            <span class="out-label link-label">Android</span>
+                            <GuideProse Parts="@([new GuideText(step.Android)])" />
+                        </div>
+                        <div class="link-cell">
+                            <span class="out-label link-label">iOS</span>
+                            <GuideProse Parts="@([new GuideText(step.Ios)])" />
+                        </div>
+                    </div>
+                }
+                <p class="link-fallback"><BitIcon IconName="@BitIconName.Globe" /><span>@BlazorHybridFacts.LinkFallback</span></p>
+            </div>
+            break;
+
+        case BlazorHybridVisuals.Versions:
+            var (versionCode, why) = Encode(Sample.Version);
+            <div class="versions">
+                <div class="version-control" role="group" aria-label="Version">
+                    <span class="out-label">Version in Directory.Build.props</span>
+                    <span class="chips">
+                        @for (var i = 0; i < BlazorHybridFacts.VersionSamples.Length; i++)
+                        {
+                            var index = i;
+                            <BitButton Size="BitSize.Small" Variant="@(store.Version == index ? BitVariant.Fill : BitVariant.Outline)"
+                                       OnClick="() => store.SetVersion(index)">@BlazorHybridFacts.VersionSamples[index].Version</BitButton>
+                        }
+                    </span>
+                </div>
+                <div class="version-out">
+                    <div class="version-step">
+                        <span class="out-label">Version</span>
+                        <code class="version-value">@Sample.Version</code>
+                        <span class="version-why">@Sample.Note</span>
+                    </div>
+                    <div class="version-step verdict @(versionCode is null ? "refused" : null)">
+                        <span class="out-label">ApplicationVersion</span>
+                        @if (versionCode is null)
+                        {
+                            <span class="verdict-text"><BitIcon IconName="@BitIconName.Blocked" /><span>@why</span></span>
+                        }
+                        else
+                        {
+                            <code class="version-value">@versionCode.Value.ToString(CultureInfo.InvariantCulture)</code>
+                            <span class="version-why">@why</span>
+                        }
+                    </div>
+                </div>
+            </div>
+            break;
+    }
+</div>

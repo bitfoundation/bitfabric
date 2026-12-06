@@ -5612,6 +5612,54 @@
     <data name="BoardKindReport" xml:space="preserve">
         <value>گزارش‌ها</value>
     </data>
+    <data name="BoardKindGuide" xml:space="preserve">
+        <value>مستندات برای برنامه‌نویس‌ها و عامل‌های هوش مصنوعی</value>
+    </data>
+    <data name="BoardKindGuideNote" xml:space="preserve">
+        <value>فنی نیستید؟ لازم نیست این‌ها را بخوانید.</value>
+    </data>
+    <data name="DocsStartBoardTitle" xml:space="preserve">
+        <value>از اینجا شروع کنید</value>
+    </data>
+    <data name="DocsStartBoardSummary" xml:space="preserve">
+        <value>این مستندات چه هستند، برای چه کسانی‌اند، و اگر فنی نیستید چرا می‌توانید از آن‌ها بگذرید.</value>
+    </data>
+    <data name="DocsStartBoardVersion1" xml:space="preserve">
+        <value>مستندات چه هستند و برای چه کسانی‌اند، با همهٔ راهنماها به ترتیب خواندن.</value>
+    </data>
+    <data name="DocsStartLead" xml:space="preserve">
+        <value>مستندات فنی این پروژه، برای هر موضوع یک تابلو، نوشته‌شده برای برنامه‌نویس‌ها و عامل‌های هوش مصنوعی‌ای که روی کد آن کار می‌کنند.</value>
+    </data>
+    <data name="DocsStartSkipTitle" xml:space="preserve">
+        <value>فنی نیستید؟ می‌توانید از آن‌ها بگذرید</value>
+    </data>
+    <data name="DocsStartSkipText" xml:space="preserve">
+        <value>برای استفاده، اجرا یا انتشار اپتان به آن‌ها نیازی ندارید. با زبان ساده از عامل هوش مصنوعی‌تان بپرسید: خودش کد و این مستندات را می‌خواند.</value>
+    </data>
+    <data name="DocsStartForTitle" xml:space="preserve">
+        <value>برای چه کسانی‌اند</value>
+    </data>
+    <data name="DocsStartDevelopers" xml:space="preserve">
+        <value>برنامه‌نویس‌ها</value>
+    </data>
+    <data name="DocsStartDevelopersText" xml:space="preserve">
+        <value>تازه به پروژه یا بخشی از آن آمده‌اید: هر راهنما آن را با کد خود پروژه قدم‌به‌قدم نشان می‌دهد.</value>
+    </data>
+    <data name="DocsStartAgents" xml:space="preserve">
+        <value>عامل‌های هوش مصنوعی</value>
+    </data>
+    <data name="DocsStartAgentsText" xml:space="preserve">
+        <value>همین نکته‌ها را در کد پروژه می‌خوانند تا تغییراتشان به روش همین پروژه باشد.</value>
+    </data>
+    <data name="DocsStartHowTitle" xml:space="preserve">
+        <value>یک راهنما چطور کار می‌کند</value>
+    </data>
+    <data name="DocsStartHowText" xml:space="preserve">
+        <value>ایستگاه‌های کوتاه به ترتیب، کد واقعی پروژه، یک سؤال در هر ایستگاه و یک جمع‌بندی در پایان. فقط چیزهایی را نشان می‌دهد که پروژه‌تان با آن‌ها ساخته شده است.</value>
+    </data>
+    <data name="DocsStartListTitle" xml:space="preserve">
+        <value>راهنماها به ترتیب خواندن</value>
+    </data>
     <data name="BoardVersion" xml:space="preserve">
         <value>نسخهٔ {0}</value>
     </data>

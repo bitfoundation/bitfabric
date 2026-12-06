@@ -80,7 +80,7 @@
         "*.resx": "$(capture).*.resx",
         "*.razor": "$(capture).*.razor, $(capture).razor.cs, $(capture).razor.scss",
         "*.scss": "$(capture).*.scss, $(capture).css, $(capture).css.map",
-        "*.json": "$(capture).*.json, $(capture).*.json",
+        "*.json": "$(capture).*.json",
         "AGENTS.md": "CLAUDE.md, GEMINI.md, COPILOT.md"
     },
     "workbench.editorAssociations": {

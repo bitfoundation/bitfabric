@@ -7,7 +7,7 @@ namespace Boilerplate.WorkbenchTests.Features.Hosting;
 /// <summary>
 /// The Workbench reports the way the apps do: to the OTLP endpoint the OTEL_ variables name, which its launch settings point
 /// at the Aspire dashboard's, and to Application Insights when the build wrote the connection string in, sampled by the
-/// apps' own <see cref="AppBelemetryProcessor"/> (See .docs/15).
+/// apps' own <see cref="AppBelemetryProcessor"/> (See the Logging, OpenTelemetry and health checks board, /boards/logging-telemetry-health in the Workbench).
 /// </summary>
 [TestClass, TestCategory("UnitTest")]
 public class WorkbenchTelemetryTests

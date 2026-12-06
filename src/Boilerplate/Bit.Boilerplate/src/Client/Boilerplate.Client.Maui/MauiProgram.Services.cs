@@ -75,7 +75,7 @@ public static partial class MauiProgram
 #if Android
             services.AddClientMauiProjectAndroidServices(builder.Configuration);
 #elif iOS
-        services.AddClientMauiProjectIosServices(builder.Configuration);
+            services.AddClientMauiProjectIosServices(builder.Configuration);
 #elif Mac
             services.AddClientMauiProjectMacCatalystServices(builder.Configuration);
 #elif Windows

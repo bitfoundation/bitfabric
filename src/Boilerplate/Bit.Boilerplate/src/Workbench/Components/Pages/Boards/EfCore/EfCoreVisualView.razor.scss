@@ -1,0 +1,334 @@
+@import '../../../../../Client/Boilerplate.Client.Core/Styles/abstracts/_media-queries.scss';
+@import '../../../../../Client/Boilerplate.Client.Core/Styles/abstracts/_bit-css-variables.scss';
+
+// Calm: the theme's neutrals on a dotted canvas, the board's tone for what matters, green and red only for right and wrong.
+.visual {
+    padding: calc(#{$bit-spacing-card-lg} * 1.5);
+    border-radius: calc(#{$bit-shape-radius-2xl} * 1.5);
+    border: 1px solid $bit-color-border-tertiary;
+    background: radial-gradient(color-mix(in srgb, #{$bit-color-foreground-primary} 7%, transparent) 1px, transparent 1.5px) 0 0 / 1.375rem 1.375rem,
+                $bit-color-background-secondary;
+
+    @include lt-md {
+        padding: $bit-spacing-card-lg;
+    }
+}
+
+code {
+    font-size: 0.875em;
+    font-family: $bit-typography-font-family-mono;
+}
+
+// ---- Context: files gathered into AppDbContext, mapped to tables.
+.gather {
+    gap: 0.75rem;
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1.3fr) 4.5rem minmax(0, 1fr) 4.5rem minmax(0, 0.9fr);
+
+    @include lt-lg {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.gather-sources,
+.tables {
+    gap: 0.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.feature {
+    gap: 0.25rem;
+    display: flex;
+    padding: 0.625rem 0.875rem;
+    flex-direction: column;
+    border-radius: $bit-shape-radius-xl;
+    border: 1px solid $bit-color-border-tertiary;
+    background-color: $bit-color-background-primary;
+}
+
+.feature-file,
+.table-chip {
+    --bit-Icon-size: 0.875rem;
+    --bit-Icon-color: var(--tone);
+    gap: 0.5rem;
+    display: flex;
+    align-items: center;
+    font-size: 0.8125rem;
+    font-family: $bit-typography-font-family-mono;
+
+    &.soft {
+        --bit-Icon-color: #{$bit-color-foreground-tertiary};
+        color: $bit-color-foreground-secondary;
+    }
+}
+
+.table-chip {
+    padding: 0.5rem 0.875rem;
+    border-radius: $bit-shape-radius-xl;
+    border: 1px dashed $bit-color-border-secondary;
+    background-color: $bit-color-background-primary;
+}
+
+.hub {
+    --bit-Icon-size: 1.75rem;
+    --bit-Icon-color: var(--tone);
+    gap: 0.25rem;
+    display: flex;
+    padding: 1.25rem 1rem;
+    text-align: center;
+    align-items: center;
+    flex-direction: column;
+    border-radius: calc(#{$bit-shape-radius-2xl} * 1.25);
+    border: 2px solid var(--tone);
+    background-color: $bit-color-background-primary;
+
+    strong {
+        font-size: 1rem;
+    }
+
+    span {
+        font-size: 0.8125rem;
+        color: $bit-color-foreground-secondary;
+    }
+}
+
+.arrow {
+    gap: 0.25rem;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+
+    @include lt-lg {
+        flex-direction: row-reverse;
+        justify-content: center;
+    }
+}
+
+.arrow-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: $bit-color-foreground-secondary;
+}
+
+.arrow-line {
+    width: 100%;
+    height: 2px;
+    position: relative;
+    background-color: color-mix(in srgb, var(--tone) 45%, transparent);
+
+    &::after {
+        content: "";
+        top: -4px;
+        inset-inline-end: -1px;
+        position: absolute;
+        border: 5px solid transparent;
+        border-inline-start-color: color-mix(in srgb, var(--tone) 70%, transparent);
+        border-inline-end-width: 0;
+    }
+
+    @include lt-lg {
+        width: 2px;
+        height: 1.25rem;
+
+        &::after {
+            top: auto;
+            bottom: -1px;
+            inset-inline-end: -4px;
+            border: 5px solid transparent;
+            border-top-color: color-mix(in srgb, var(--tone) 70%, transparent);
+            border-bottom-width: 0;
+        }
+    }
+}
+
+// ---- Race: two people, one row; the second save fails.
+.race {
+    gap: 0.75rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.race-row {
+    gap: 0.75rem;
+    display: grid;
+    align-items: center;
+    grid-template-columns: 3.5rem minmax(0, 1fr) minmax(0, 1.4fr);
+
+    @include lt-md {
+        grid-template-columns: 3.5rem minmax(0, 1fr);
+    }
+}
+
+.who {
+    font-weight: 700;
+    color: var(--tone);
+}
+
+.beat {
+    --bit-Icon-size: 0.875rem;
+    gap: 0.5rem;
+    display: flex;
+    align-items: center;
+    font-size: 0.875rem;
+    padding: 0.625rem 0.875rem;
+    border-radius: $bit-shape-radius-xl;
+    background-color: $bit-color-background-primary;
+    border: 1px solid $bit-color-border-tertiary;
+
+    &.ok {
+        --bit-Icon-color: #{$bit-color-success};
+        border-color: color-mix(in srgb, #{$bit-color-success} 50%, transparent);
+    }
+
+    &.fail {
+        --bit-Icon-color: #{$bit-color-error};
+        border-color: color-mix(in srgb, #{$bit-color-error} 50%, transparent);
+    }
+
+    @include lt-md {
+        &.ok,
+        &.fail {
+            grid-column: 2;
+        }
+    }
+}
+
+// ---- Loop: change, migration, start.
+.loop {
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    list-style: none;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    @include lt-md {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    li {
+        gap: 0.25rem;
+        display: flex;
+        padding: $bit-spacing-card-lg;
+        flex-direction: column;
+        border-radius: $bit-shape-radius-2xl;
+        font-size: 0.875rem;
+        color: $bit-color-foreground-secondary;
+        background-color: $bit-color-background-primary;
+        border: 1px solid $bit-color-border-tertiary;
+    }
+
+    strong {
+        font-size: 0.9375rem;
+        color: $bit-color-foreground-primary;
+    }
+}
+
+.loop-n {
+    width: 1.75rem;
+    height: 1.75rem;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    border-radius: 50%;
+    margin-bottom: 0.25rem;
+    color: $bit-color-primary-text;
+    background-color: var(--tone);
+}
+
+// ---- Places: who applies migrations where, same rows in each card.
+.places {
+    gap: 0.75rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+}
+
+.place {
+    gap: 0.375rem;
+    display: flex;
+    padding: $bit-spacing-card-lg;
+    flex-direction: column;
+    border-radius: $bit-shape-radius-2xl;
+    border: 1px solid $bit-color-border-tertiary;
+    background-color: $bit-color-background-primary;
+}
+
+.place-icon {
+    --bit-Icon-size: 1.125rem;
+    --bit-Icon-color: var(--tone);
+    width: 2.25rem;
+    height: 2.25rem;
+    display: grid;
+    place-items: center;
+    border-radius: $bit-shape-radius-xl;
+    background-color: color-mix(in srgb, var(--tone) 12%, transparent);
+}
+
+.place-where {
+    font-weight: 700;
+}
+
+.place-who {
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: $bit-color-foreground-secondary;
+}
+
+.place-how {
+    margin-top: auto;
+    padding-top: 0.25rem;
+    font-size: 0.75rem;
+    overflow-wrap: anywhere;
+    color: $bit-color-foreground-tertiary;
+    font-family: $bit-typography-font-family-mono;
+}
+
+// ---- Deploy: three steps, and what a failure at each leaves behind.
+.deploy {
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    list-style: none;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    @include lt-md {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.deploy-step {
+    gap: 0.25rem;
+    display: flex;
+    padding: $bit-spacing-card-lg;
+    flex-direction: column;
+    font-size: 0.875rem;
+    border-radius: $bit-shape-radius-2xl;
+    color: $bit-color-foreground-secondary;
+    background-color: $bit-color-background-primary;
+    border: 1px solid $bit-color-border-tertiary;
+    border-top: 3px solid var(--tone);
+
+    strong {
+        font-size: 0.9375rem;
+        color: $bit-color-foreground-primary;
+    }
+}
+
+.deploy-fail {
+    --bit-Icon-size: 0.875rem;
+    --bit-Icon-color: #{$bit-color-error};
+    gap: 0.5rem;
+    display: flex;
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    align-items: flex-start;
+    font-size: 0.8125rem;
+    border-top: 1px dashed $bit-color-border-secondary;
+
+    &.warn {
+        --bit-Icon-color: #{$bit-color-warning};
+    }
+}

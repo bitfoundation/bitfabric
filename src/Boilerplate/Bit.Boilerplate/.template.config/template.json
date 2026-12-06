@@ -938,6 +938,7 @@
                         "src/Tests/Features/Diagnostics/TelemetryScopeTests.cs",
                         "src/Tests/Features/Diagnostics/LoggingConfigurationTests.cs",
                         "src/Tests/Features/Diagnostics/DevToolsUITests.cs",
+                        "src/Tests/Features/Diagnostics/AppBevToolsTests.cs",
                         "src/Tests/Features/TemplateConfig/SourceNameLeakTests.cs",
                         "src/Tests/Features/TemplateConfig/HybridHostHardeningTests.cs",
                         "src/Tests/Features/TemplateConfig/VelopackPackagingContractTests.cs",
@@ -945,6 +946,7 @@
                         "src/Tests/Features/TemplateConfig/ThemeColorLiteralTests.cs",
                         "src/Tests/Features/TemplateConfig/HeadContentUsageTests.cs",
                         "src/Tests/Features/TemplateConfig/PlatformDirectiveTests.cs",
+                        "src/Tests/Features/TemplateConfig/ScopedStylesTests.cs",
                         "src/Tests/Features/Culture/CultureUrlRedirectionTests.cs",
                         "src/Tests/Features/Culture/ResxParityTests.cs",
                         "src/Tests/Features/Culture/SupportedCultureContractTests.cs",
@@ -1101,13 +1103,15 @@
                         "src/Tests/Features/Data/ConcurrencyTokenTests.cs",
                         "src/Tests/Features/Tenants/CrossTabTenantSwitchTests.cs",
                         // The rule it pins - a tenant filtered body gets no client max-age - only exists under multitenant.
-                        "src/Tests/Features/Caching/ResponseCachePolicyClientCacheTests.cs"
+                        "src/Tests/Features/Caching/ResponseCachePolicyClientCacheTests.cs",
+                        "src/Tests/Features/Tenants/TenantManagementQueryTests.cs"
                     ]
                 },
                 {
                     "condition": "(advancedTests != true || signalR != true)",
                     "exclude": [
                         "src/Tests/Features/SignalR/ProfileRealtimeUpdateUITests.cs",
+                        "src/Tests/Features/SignalR/ShowMessageNotificationUITests.cs",
                         "src/Tests/Features/SignalR/SignalRInfiniteRetryPolicyTests.cs",
                         "src/Tests/Features/SignalR/SessionRevocationTests.cs",
                         "src/Tests/Features/Diagnostics/DiagnosticReportSourcesTests.cs",
@@ -1227,7 +1231,7 @@
                     "condition": "(database != PostgreSQL && database != SqlServer)",
                     "exclude": [
                         "src/Server/Boilerplate.Server.Api/Features/Products/ProductEmbeddingService.cs",
-                        ".docs/25- RAG - Semantic Search with Vector Embeddings (Advanced).md"
+                        "src/Workbench/Components/Pages/Boards/SemanticSearch/**"
                     ]
                 },
                 {
@@ -1239,11 +1243,11 @@
                     ]
                 },
                 {
-                    // Every file this walkthrough is about lives under Features/Products, which the module rules
-                    // below exclude when the module is neither Admin nor Sales.
+                    // Every file the semantic search board is about lives under Features/Products, which the module
+                    // rules below exclude when the module is neither Admin nor Sales.
                     "condition": "(module != Admin && module != Sales)",
                     "exclude": [
-                        ".docs/25- RAG - Semantic Search with Vector Embeddings (Advanced).md"
+                        "src/Workbench/Components/Pages/Boards/SemanticSearch/**"
                     ]
                 },
                 {

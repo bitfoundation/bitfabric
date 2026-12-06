@@ -1176,13 +1176,13 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="EnablePasswordless" xml:space="preserve">
     <value>Passwortlose Anmeldung aktivieren</value>
   </data>
-  <data name="EnablePasswordlessSucsessMessage" xml:space="preserve">
+  <data name="EnablePasswordlessSuccessMessage" xml:space="preserve">
     <value>Passwortlose Anmeldung erfolgreich aktiviert</value>
   </data>
   <data name="DisablePasswordless" xml:space="preserve">
     <value>Passwortlose Anmeldung deaktivieren</value>
   </data>
-  <data name="DisablePasswordlessSucsessMessage" xml:space="preserve">
+  <data name="DisablePasswordlessSuccessMessage" xml:space="preserve">
     <value>Passwortlose Anmeldung erfolgreich deaktiviert</value>
   </data>
   <data name="Clear" xml:space="preserve">

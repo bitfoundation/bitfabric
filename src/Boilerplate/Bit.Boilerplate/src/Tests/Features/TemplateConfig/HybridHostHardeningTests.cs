@@ -1,5 +1,6 @@
 //+:cnd:noEmit
 using System.Text.RegularExpressions;
+using System.Xml.Linq;
 
 namespace Boilerplate.Tests.Features.TemplateConfig;
 
@@ -33,17 +34,13 @@ namespace Boilerplate.Tests.Features.TemplateConfig;
 /// <c>SetWebContentsDebuggingEnabled</c> or <c>Inspectable</c> in <c>MauiProgram.cs</c>.
 /// </para>
 /// <para>
-/// <b>Deliberately not guarded: the MSIX identity version, and the two <c>.well-known</c> files.</b> Guard tests for
-/// both were written and control-run, then removed when the maintainer reverted the changes they defended. The MAUI
-/// windows head takes <c>$(ApplicationVersion)</c> - an android versionCode - as the fourth component of its MSIX
-/// <c>&lt;Identity Version&gt;</c>, so the default ships as <c>1.0.0.10000</c> and any <c>Version</c> from
-/// <c>6.56.0</c> up exceeds the 65535 per-component cap in <c>AppxManifestTypes.xsd</c>; and
+/// <b>Deliberately not guarded: the two <c>.well-known</c> files.</b> A guard test for them was written and
+/// control-run, then removed when the maintainer reverted the change it defended:
 /// <c>wwwroot/.well-known/assetlinks.json</c> and <c>apple-app-site-association.json</c> ship bitplatform's own store
 /// package names, apple team id and release signing fingerprint rather than placeholders, so a generated app's
-/// <c>AutoVerify</c> app links do not verify until the developer replaces them by hand. Both are the maintainer's
-/// call. If either is revisited, the assertions were: a <c>$(TargetFramework.Contains('-windows'))</c> PropertyGroup
-/// setting <c>&lt;ApplicationVersion&gt;0&lt;/ApplicationVersion&gt;</c> in the MAUI csproj, and no
-/// <c>com.bitplatform.</c> substring or real <c>AA:BB:..</c> SHA-256 fingerprint in either <c>.well-known</c> file.
+/// <c>AutoVerify</c> app links do not verify until the developer replaces them by hand. That is the maintainer's
+/// call. If it is revisited, the assertion was: no <c>com.bitplatform.</c> substring or real <c>AA:BB:..</c> SHA-256
+/// fingerprint in either <c>.well-known</c> file.
 /// </para>
 /// </summary>
 [TestClass, TestCategory("UnitTest")]
@@ -97,7 +94,7 @@ public class HybridHostHardeningTests
 
     /// <summary>
     /// Both pipelines write the android release keystore into <c>src/Client/Boilerplate.Client.Maui/</c>, and
-    /// <c>.docs/16</c> tells a developer reproducing a signed build locally to put their own there. A `git add .` then
+    /// a developer reproducing a signed build locally puts their own there. A `git add .` then
     /// commits the play store upload key, which cannot be quietly rotated once it is public - recovery needs a
     /// Google-assisted key reset.
     /// </summary>
@@ -154,8 +151,8 @@ public class HybridHostHardeningTests
 
     /// <summary>
     /// The other half, and the one that actually closes the defect. <c>versionCode</c> is
-    /// <c>major*10000 + minor*100 + patch</c> — it has nowhere to put a fourth component or a pre-release label, so
-    /// <c>1.0.0.6</c> and <c>1.0.0.7</c> both compute to <b>10000</b>, which is the exact collision the finding
+    /// <c>major*1000000 + minor*1000 + patch</c> — it has nowhere to put a fourth component or a pre-release label, so
+    /// <c>1.0.0.6</c> and <c>1.0.0.7</c> both compute to <b>1000000</b>, which is the exact collision the finding
     /// described. Unanchoring the patch regex did <b>not</b> fix that: it only helps when the patch itself is
     /// non-zero. The build therefore has to refuse a Version it cannot represent, rather than quietly discard part of
     /// it, which is also this project's stated preference for a misconfiguration.
@@ -184,6 +181,48 @@ public class HybridHostHardeningTests
                 ? $"Version '{version}' is a shape the versionCode represents exactly, but the build refuses it."
                 : $"Version '{version}' is accepted by the build, yet the versionCode cannot represent it - the extra " +
                   "component is discarded and the app ships with a versionCode another build has already used.");
+    }
+
+    /// <summary>
+    /// MAUI packages the windows head with <c>ApplicationDisplayVersion.ApplicationVersion</c> as its MSIX
+    /// <c>&lt;Identity Version&gt;</c>, but only where <c>Package.appxmanifest</c> still holds MAUI's <c>0.0.0.0</c>
+    /// placeholder. Any other value there is packaged as it is, so every build ships the same version: Windows won't
+    /// install it over an older build, and <c>VersionTracking</c>, which reads it, reports it as the app's version.
+    /// Left with the versionCode as <c>ApplicationVersion</c>, the fourth part passes the 65535 each part may hold
+    /// (<c>1.0.0</c> gives <c>1.0.0.1000000</c>), and the Microsoft Store wants it to be 0. The versions here are the
+    /// edges of what the build accepts.
+    /// </summary>
+    [TestMethod]
+    [DataRow("0.0.1")]
+    [DataRow("1.0")]
+    [DataRow("999.999.999")]
+    [DataRow("2100.0.0")]
+    public void MauiWindowsPackageVersion_Should_BeVersionWithAFourthPartOfZero(string version)
+    {
+        var manifest = XDocument.Parse(ReadTemplateFile("src/Client/Boilerplate.Client.Maui/Platforms/Windows/Package.appxmanifest"));
+        var identityVersion = manifest.Root!.Element(manifest.Root.GetDefaultNamespace() + "Identity")?.Attribute("Version")?.Value;
+
+        Assert.AreEqual("0.0.0.0", identityVersion,
+            $"Package.appxmanifest's Identity Version is '{identityVersion}'. MAUI only replaces its 0.0.0.0 placeholder, " +
+            "so every build of the windows head is packaged with this one version, whatever Version says.");
+
+        var csproj = ReadTemplateFile("src/Client/Boilerplate.Client.Maui/Boilerplate.Client.Maui.csproj");
+        var windowsApplicationVersion = Regex.Match(csproj,
+            @"<ApplicationVersion Condition=""\$\(TargetFramework\.Contains\('-windows'\)\)"">(?<value>[^<]*)</ApplicationVersion>");
+
+        Assert.IsTrue(windowsApplicationVersion.Success,
+            "Boilerplate.Client.Maui.csproj sets no ApplicationVersion for windows, so the windows head is packaged with " +
+            "the android versionCode as its fourth part, past the 65535 each part may hold from Version 0.65.536 on.");
+
+        var parts = version.Split('.').Select(int.Parse).Concat([0, 0]).Take(3)
+            .Append(int.Parse(windowsApplicationVersion.Groups["value"].Value.Trim()))
+            .ToArray();
+        var packageVersion = string.Join('.', parts);
+
+        Assert.IsTrue(parts.All(part => part is >= 0 and <= 65535),
+            $"Version '{version}' is packaged on windows as {packageVersion}, which Windows refuses: each part may hold 0 to 65535.");
+        Assert.AreEqual(0, parts[3],
+            $"Version '{version}' is packaged on windows as {packageVersion}; the Microsoft Store wants the fourth part to be 0.");
     }
 
     /// <summary>

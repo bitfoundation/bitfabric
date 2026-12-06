@@ -34,7 +34,7 @@ building, told on the buildings page itself with a `BoardFlow`.
 ## 2. Plan it
 
 - Settle one subject, who reads it and the one question it answers; a short name for that question is its title.
-- Ground it in the subject: read the code, the configuration, `.github/workflows`, `.docs`, `specs/`. Read an outside
+- Ground it in the subject: read the code, the configuration, `.github/workflows`, `specs/`. Read an outside
   fact, like a price, a fee or a rule, on its owner's own page, and date it. Real names and numbers only, never a figure
   you didn't read somewhere; an estimate says that it is one.
 - Find the visual that carries each idea before any sentence: a path with stops for a flow, cards with the same rows for
@@ -42,8 +42,8 @@ building, told on the buildings page itself with a `BoardFlow`.
   what-if. Start with `SearchBitBlazorUI` (`AGENTS.md` section 3) for each part; a diagram is drawn in the page as markup
   or inline SVG, in the theme's tokens.
 - Budget the words. A title of a few words and one line under it; each block a short heading and at most one line; labels
-  of one to three words; captions under eight. No paragraphs: a board that needs one is a document, and a document
-  belongs in `.docs`.
+  of one to three words; captions under eight. No paragraphs: what needs them is a guide, a board of kind `Guide`
+  on `GuideTour` (`src/Workbench/Components/Boards`).
 - Write for someone who doesn't build software: everyday words for what happens ("Tested automatically", "Your server
   switches to the new version"), not the tools that do it. File names, commands and setting names go in small print or
   in a fold at the foot.

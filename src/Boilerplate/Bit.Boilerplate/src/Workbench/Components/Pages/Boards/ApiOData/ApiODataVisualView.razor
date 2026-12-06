@@ -1,0 +1,161 @@
+@*+:cnd:noEmit*@
+@inherits WorkbenchComponentBase
+
+<div class="visual">
+    @switch (Kind)
+    {
+        case ApiODataVisuals.Query:
+            <div class="query">
+                <div class="controls" role="group" aria-label="Query options">
+                    <BitToggleButton Size="BitSize.Small" OnVariant="BitVariant.Fill" OffVariant="BitVariant.Outline" ShowCheckMark FixedCheckMark
+                                     Checked="store.Filter" CheckedChanged="(bool on) => store.SetFilter(on)" Text="$filter" />
+                    <BitToggleButton Size="BitSize.Small" OnVariant="BitVariant.Fill" OffVariant="BitVariant.Outline" ShowCheckMark FixedCheckMark
+                                     Checked="store.Sort" CheckedChanged="(bool on) => store.SetSort(on)" Text="$orderby" />
+                    <BitToggleButton Size="BitSize.Small" OnVariant="BitVariant.Fill" OffVariant="BitVariant.Outline" ShowCheckMark FixedCheckMark
+                                     Checked="store.Select" CheckedChanged="(bool on) => store.SetSelect(on)" Text="$select" />
+                    <span class="pages" role="group" aria-label="Page">
+                        <span class="pages-label">page</span>
+                        @for (var page = 1; page <= 3; page++)
+                        {
+                            var number = page;
+                            <BitButton Size="BitSize.Small" Variant="@(store.Page == number ? BitVariant.Fill : BitVariant.Outline)"
+                                       AriaLabel="@($"Page {number}")" OnClick="() => store.SetPage(number)">@number</BitButton>
+                        }
+                    </span>
+                    <BitToggleButton Size="BitSize.Small" OnVariant="BitVariant.Fill" OffVariant="BitVariant.Outline" ShowCheckMark FixedCheckMark
+                                     OnColor="BitColor.Warning" Checked="store.TooMany" CheckedChanged="(bool on) => store.SetTooMany(on)" Text="ask for 500" />
+                </div>
+                <code class="url">@Url</code>
+                <div class="query-out">
+                    <div class="sql @(store.TooMany ? "refused" : null)">
+                        <span class="out-label">SQL, roughly</span>
+                        @foreach (var (sql, missing) in Sql)
+                        {
+                            if (sql is null)
+                            {
+                                <span class="sql-line missing">@missing</span>
+                            }
+                            else
+                            {
+                                <code class="sql-line">@sql</code>
+                            }
+                        }
+                    </div>
+                    <div class="answer @(store.TooMany ? "refused" : null)">
+                        <span class="out-label">The client gets</span>
+                        <span class="answer-text">
+                            <BitIcon IconName="@(store.TooMany ? BitIconName.Blocked2 : BitIconName.CheckMark)" />
+                            <span>@Answer</span>
+                        </span>
+                        <span class="answer-note">@Note</span>
+                    </div>
+                </div>
+            </div>
+            break;
+
+        case ApiODataVisuals.Fast:
+            <div class="fast">
+                <div class="fast-row">
+                    <span class="fast-what"><strong>Return the query</strong><code>return query.Project();</code></span>
+                    <span class="fast-bar"><span class="fill small"></span></span>
+                    <span class="fast-figure">10 rows read</span>
+                </div>
+                <div class="fast-row">
+                    <span class="fast-what"><strong>Read it first</strong><code>(await query.ToListAsync())...</code></span>
+                    <span class="fast-bar"><span class="fill all"></span></span>
+                    <span class="fast-figure">1,000,000 rows read</span>
+                </div>
+                <p class="fast-caption">One page of 10 from a table of a million rows</p>
+            </div>
+            break;
+
+        case ApiODataVisuals.Paged:
+            <ol class="steps">
+                <li class="step">
+                    <span class="step-n">1</span>
+                    <strong>Filter and sort</strong>
+                    <code>ApplyTo(Get(), ignore Top, Skip)</code>
+                    <span>$filter and $orderby only</span>
+                </li>
+                <li class="step">
+                    <span class="step-n">2</span>
+                    <strong>Count</strong>
+                    <code>LongCountAsync()</code>
+                    <span>250 match</span>
+                </li>
+                <li class="step">
+                    <span class="step-n">3</span>
+                    <strong>Page</strong>
+                    <code>SkipIf(...).TakeIf(...)</code>
+                    <span>rows 11 to 20</span>
+                </li>
+                <li class="step result">
+                    <span class="step-n">4</span>
+                    <strong>Answer</strong>
+                    <code>PagedResponse&lt;T&gt;</code>
+                    <span>10 items, totalCount 250</span>
+                </li>
+            </ol>
+            break;
+
+        case ApiODataVisuals.Proxy:
+            <div class="proxy">
+                <div class="side">
+                    <span class="side-label">Client</span>
+                    <strong>@ApiODataFacts.Proxy.Client</strong>
+                    <code>[AutoInject] @ApiODataFacts.Proxy.Interface</code>
+                    <code>@ApiODataFacts.Proxy.Call</code>
+                </div>
+                <span class="link" aria-hidden="true"><span class="link-label">calls</span><span class="link-line"></span></span>
+                <div class="side shared">
+                    <span class="side-label">Shared</span>
+                    <strong>@ApiODataFacts.Proxy.Interface</strong>
+                    <span>route, methods, DTOs</span>
+                </div>
+                <span class="link back" aria-hidden="true"><span class="link-label">implements</span><span class="link-line"></span></span>
+                <div class="side">
+                    <span class="side-label">Server</span>
+                    <strong>@ApiODataFacts.Proxy.Server</strong>
+                    <span>the actions that answer</span>
+                </div>
+                <div class="wire">
+                    <BitIcon IconName="@BitIconName.Globe" />
+                    <span>the generated code sends</span>
+                    <code>@ApiODataFacts.Proxy.Request</code>
+                </div>
+            </div>
+            break;
+
+        case ApiODataVisuals.Security:
+            <ol class="layers">
+                <li class="layer" style="--w: 100%">
+                    <strong>Signed in</strong>
+                    <code>RequireAuthorization()</code>
+                    <span>or [AllowAnonymous]</span>
+                </li>
+                <li class="layer" style="--w: 92%">
+                    <strong>Allowed to call</strong>
+                    <code>[Authorize(Policy = ...)]</code>
+                    <span>the controller's policies</span>
+                </li>
+                <li class="layer" style="--w: 84%">
+                    <strong>Their rows</strong>
+                    <code>.Where(... == userId)</code>
+                    <span>written in the action</span>
+                </li>
+                @*#if (multitenant == true)*@
+                <li class="layer" style="--w: 76%">
+                    <strong>Their tenant</strong>
+                    <code>HasQueryFilter(...)</code>
+                    <span>added to every query</span>
+                </li>
+                @*#endif*@
+                <li class="layer client" style="--w: 68%">
+                    <strong>The client's options</strong>
+                    <code>$filter, $top &le; 100</code>
+                    <span>narrow, never widen</span>
+                </li>
+            </ol>
+            break;
+    }
+</div>

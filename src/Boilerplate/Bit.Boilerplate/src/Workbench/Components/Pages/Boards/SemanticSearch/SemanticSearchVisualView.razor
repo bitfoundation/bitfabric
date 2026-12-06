@@ -1,0 +1,103 @@
+@inherits WorkbenchComponentBase
+
+<div class="visual">
+    @switch (Kind)
+    {
+        case SemanticSearchVisuals.Distances:
+            <div class="distances">
+                <div class="queries" role="group" aria-label="The search">
+                    <span class="out-label">The user searches</span>
+                    <span class="chips">
+                        @for (var i = 0; i < SemanticSearchFacts.Queries.Length; i++)
+                        {
+                            var index = i;
+                            var query = SemanticSearchFacts.Queries[i];
+                            <BitButton Size="BitSize.Small" Variant="@(Query == index ? BitVariant.Fill : BitVariant.Outline)"
+                                       OnClick="() => store.SetQuery(index)">@query.Text</BitButton>
+                        }
+                    </span>
+                    <span class="query-note">@SemanticSearchFacts.Queries[Query].Note</span>
+                </div>
+
+                <div class="results">
+                    <div class="result result-head">
+                        <span>Seeded product</span>
+                        <span>Cosine distance <small>the line is @SemanticSearchFacts.DistanceThreshold</small></span>
+                        <span class="match-head">Name match</span>
+                    </div>
+                    @foreach (var product in Ranked)
+                    {
+                        var distance = product.Distances[Query];
+                        var within = Within(distance);
+                        var nameMatch = product.NameMatches[Query];
+                        <div class="result @(within ? "within" : "beyond")">
+                            <span class="product">
+                                <strong>@product.Name</strong>
+                                <small>@product.About</small>
+                            </span>
+                            <span class="bar-cell">
+                                <span class="bar-track">
+                                    <span class="bar" style="width:@Width(distance)"></span>
+                                    <span class="bar-limit" style="inset-inline-start:@ThresholdAt" aria-hidden="true"></span>
+                                </span>
+                                <code class="bar-value">@distance.ToString("0.00", CultureInfo.InvariantCulture)</code>
+                            </span>
+                            <span class="match @(nameMatch ? "yes" : "no")">
+                                <span class="match-label">Name match</span>
+                                <BitIcon IconName="@(nameMatch ? BitIconName.CheckMark : BitIconName.Cancel)" />
+                            </span>
+                        </div>
+                    }
+                </div>
+
+                <div class="tally">
+                    <span class="tally-item on"><strong>@VectorMatches</strong> found by meaning, closest first</span>
+                    <span class="tally-item"><strong>@NameMatches</strong> found by a name match</span>
+                </div>
+                <p class="disclaimer">The distances are made up to show the idea, not measured; the French search assumes a multilingual model.</p>
+            </div>
+            break;
+
+        case SemanticSearchVisuals.Recipe:
+            <div class="recipe">
+                <ul class="inputs">
+                    @foreach (var input in SemanticSearchFacts.Inputs)
+                    {
+                        <li class="input @(input.WhenPresent ? "optional" : null)">
+                            <span class="input-name">
+                                <span class="out-label">@input.Label@(input.WhenPresent ? ", when present" : null)</span>
+                                <code>@input.Text</code>
+                            </span>
+                            <span class="weight">
+                                <span class="weight-track"><span class="weight-bar" style="width:@Width(double.Parse(input.Weight, CultureInfo.InvariantCulture))"></span></span>
+                                <code>× @input.Weight</code>
+                            </span>
+                        </li>
+                    }
+                </ul>
+                <ol class="steps">
+                    <li class="step"><BitIcon IconName="@BitIconName.Plug" /><span>One request to the generator: a vector per text</span></li>
+                    <li class="step"><BitIcon IconName="@BitIconName.Processing" /><span>Each vector times its weight, summed</span></li>
+                    <li class="step"><BitIcon IconName="@BitIconName.Filter" /><span>L2-normalized to a length of 1</span></li>
+                    <li class="step result-step"><BitIcon IconName="@BitIconName.Database" /><span><code>product.Embedding</code>, one vector</span></li>
+                </ol>
+            </div>
+            break;
+
+        case SemanticSearchVisuals.Rerank:
+            <ol class="funnel">
+                @for (var i = 0; i < SemanticSearchFacts.Stages.Length; i++)
+                {
+                    var stage = SemanticSearchFacts.Stages[i];
+                    <li class="stage stage-@i">
+                        <span class="stage-count">@stage.Count</span>
+                        <span class="stage-text">
+                            <strong>@stage.What</strong>
+                            <small>@stage.How</small>
+                        </span>
+                    </li>
+                }
+            </ol>
+            break;
+    }
+</div>

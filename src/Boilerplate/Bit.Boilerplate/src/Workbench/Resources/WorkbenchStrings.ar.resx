@@ -5612,6 +5612,54 @@
     <data name="BoardKindReport" xml:space="preserve">
         <value>تقارير</value>
     </data>
+    <data name="BoardKindGuide" xml:space="preserve">
+        <value>توثيق للمطوّرين ووكلاء الذكاء الاصطناعي</value>
+    </data>
+    <data name="BoardKindGuideNote" xml:space="preserve">
+        <value>لست تقنيًا؟ لا تحتاج إلى قراءة هذا.</value>
+    </data>
+    <data name="DocsStartBoardTitle" xml:space="preserve">
+        <value>ابدأ من هنا</value>
+    </data>
+    <data name="DocsStartBoardSummary" xml:space="preserve">
+        <value>ما هذا التوثيق، ولمن هو، ولماذا يمكنك تخطّيه إن لم تكن تقنيًا.</value>
+    </data>
+    <data name="DocsStartBoardVersion1" xml:space="preserve">
+        <value>ما التوثيق ولمن هو، مع كل الأدلة بترتيب القراءة.</value>
+    </data>
+    <data name="DocsStartLead" xml:space="preserve">
+        <value>التوثيق التقني لهذا المشروع، لوحة لكل موضوع، مكتوب للمطوّرين ووكلاء الذكاء الاصطناعي الذين يعملون على شيفرته.</value>
+    </data>
+    <data name="DocsStartSkipTitle" xml:space="preserve">
+        <value>لست تقنيًا؟ يمكنك تخطّيه</value>
+    </data>
+    <data name="DocsStartSkipText" xml:space="preserve">
+        <value>لا تحتاج إليه لاستخدام تطبيقك أو تشغيله أو نشره. اسأل وكيل الذكاء الاصطناعي بكلمات بسيطة: فهو يقرأ الشيفرة وهذا التوثيق بنفسه.</value>
+    </data>
+    <data name="DocsStartForTitle" xml:space="preserve">
+        <value>لمن هو</value>
+    </data>
+    <data name="DocsStartDevelopers" xml:space="preserve">
+        <value>المطوّرون</value>
+    </data>
+    <data name="DocsStartDevelopersText" xml:space="preserve">
+        <value>جديد على المشروع أو على جزء منه: كل دليل يمرّ عليه بشيفرة المشروع نفسها.</value>
+    </data>
+    <data name="DocsStartAgents" xml:space="preserve">
+        <value>وكلاء الذكاء الاصطناعي</value>
+    </data>
+    <data name="DocsStartAgentsText" xml:space="preserve">
+        <value>يقرؤون الحقائق نفسها في شيفرة المشروع، فتتبع تغييراتهم طريقة هذا المشروع في العمل.</value>
+    </data>
+    <data name="DocsStartHowTitle" xml:space="preserve">
+        <value>كيف يعمل الدليل</value>
+    </data>
+    <data name="DocsStartHowText" xml:space="preserve">
+        <value>محطات قصيرة بالترتيب، وشيفرة المشروع الحقيقية، وسؤال في كل محطة، وخلاصة في النهاية. ولا يعرض إلا ما أُنشئ به مشروعك.</value>
+    </data>
+    <data name="DocsStartListTitle" xml:space="preserve">
+        <value>الأدلة بترتيب القراءة</value>
+    </data>
     <data name="BoardVersion" xml:space="preserve">
         <value>الإصدار {0}</value>
     </data>

@@ -1,5 +1,4 @@
 using Bit.Fabric.Shared.Features.Statistics;
-using Bit.Fabric.Tests.Services;
 
 namespace Bit.Fabric.Tests.Infrastructure;
 

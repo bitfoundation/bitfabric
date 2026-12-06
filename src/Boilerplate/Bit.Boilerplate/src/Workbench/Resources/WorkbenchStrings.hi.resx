@@ -5612,6 +5612,54 @@
     <data name="BoardKindReport" xml:space="preserve">
         <value>रिपोर्ट</value>
     </data>
+    <data name="BoardKindGuide" xml:space="preserve">
+        <value>डेवलपर्स और AI एजेंट्स के लिए डॉक्स</value>
+    </data>
+    <data name="BoardKindGuideNote" xml:space="preserve">
+        <value>तकनीकी नहीं हैं? इन्हें पढ़ने की ज़रूरत नहीं है।</value>
+    </data>
+    <data name="DocsStartBoardTitle" xml:space="preserve">
+        <value>यहाँ से शुरू करें</value>
+    </data>
+    <data name="DocsStartBoardSummary" xml:space="preserve">
+        <value>ये डॉक्स क्या हैं, किसके लिए हैं, और अगर आप तकनीकी नहीं हैं तो इन्हें क्यों छोड़ सकते हैं।</value>
+    </data>
+    <data name="DocsStartBoardVersion1" xml:space="preserve">
+        <value>डॉक्स क्या हैं और किसके लिए हैं, पढ़ने के क्रम में सभी गाइड के साथ।</value>
+    </data>
+    <data name="DocsStartLead" xml:space="preserve">
+        <value>इस प्रोजेक्ट के तकनीकी डॉक्स, हर विषय का एक बोर्ड, उन डेवलपर्स और AI एजेंट्स के लिए लिखे गए जो इसके कोड पर काम करते हैं।</value>
+    </data>
+    <data name="DocsStartSkipTitle" xml:space="preserve">
+        <value>तकनीकी नहीं हैं? इन्हें छोड़ सकते हैं</value>
+    </data>
+    <data name="DocsStartSkipText" xml:space="preserve">
+        <value>अपना ऐप इस्तेमाल करने, चलाने या रिलीज़ करने के लिए इनकी ज़रूरत नहीं है। अपने AI एजेंट से सीधे शब्दों में पूछें: वह कोड और ये डॉक्स खुद पढ़ता है।</value>
+    </data>
+    <data name="DocsStartForTitle" xml:space="preserve">
+        <value>ये किसके लिए हैं</value>
+    </data>
+    <data name="DocsStartDevelopers" xml:space="preserve">
+        <value>डेवलपर्स</value>
+    </data>
+    <data name="DocsStartDevelopersText" xml:space="preserve">
+        <value>प्रोजेक्ट या उसके किसी हिस्से में नए हैं: हर गाइड प्रोजेक्ट के अपने कोड के साथ उसे समझाती है।</value>
+    </data>
+    <data name="DocsStartAgents" xml:space="preserve">
+        <value>AI एजेंट्स</value>
+    </data>
+    <data name="DocsStartAgentsText" xml:space="preserve">
+        <value>वे प्रोजेक्ट के कोड में यही तथ्य पढ़ते हैं, ताकि उनके बदलाव इस प्रोजेक्ट के तरीके से हों।</value>
+    </data>
+    <data name="DocsStartHowTitle" xml:space="preserve">
+        <value>एक गाइड कैसे काम करती है</value>
+    </data>
+    <data name="DocsStartHowText" xml:space="preserve">
+        <value>क्रम से छोटे पड़ाव, प्रोजेक्ट का असली कोड, हर पड़ाव पर एक सवाल और अंत में सारांश। यह सिर्फ़ वही दिखाती है जिसके साथ आपका प्रोजेक्ट बनाया गया था।</value>
+    </data>
+    <data name="DocsStartListTitle" xml:space="preserve">
+        <value>पढ़ने के क्रम में गाइड</value>
+    </data>
     <data name="BoardVersion" xml:space="preserve">
         <value>संस्करण {0}</value>
     </data>

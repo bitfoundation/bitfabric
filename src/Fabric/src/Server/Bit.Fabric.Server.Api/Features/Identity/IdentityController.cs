@@ -500,10 +500,10 @@ public partial class IdentityController : AppControllerBase, IIdentityController
             throw new BadRequestException(Localizer[nameof(AppStrings.UserIsNotConfirmed)]).WithData("UserId", user.Id);
         }
 
-        var resendDelay = (TimeProvider.GetUtcNow() - user.OtpRequestedOn) - AppSettings.Identity.OtpTokenLifetime;
+        var tryAgainIn = AppSettings.Identity.OtpTokenLifetime - (TimeProvider.GetUtcNow() - user.OtpRequestedOn);
 
-        if (resendDelay < TimeSpan.Zero)
-            throw new TooManyRequestsException(Localizer[nameof(AppStrings.WaitForOtpRequestResendDelay), resendDelay.Value.Humanize(culture: CultureInfo.CurrentUICulture)]).WithData("UserId", user.Id).WithExtensionData("TryAgainIn", resendDelay);
+        if (tryAgainIn > TimeSpan.Zero)
+            throw new TooManyRequestsException(Localizer[nameof(AppStrings.WaitForOtpRequestResendDelay), tryAgainIn.Value.Humanize(culture: CultureInfo.CurrentUICulture)]).WithData("UserId", user.Id).WithExtensionData("TryAgainIn", tryAgainIn.Value);
 
         var (magicLinkToken, url) = await GenerateAutomaticSignInLink(user, request.ReturnUrl ?? returnUrl, originalAuthenticationMethod: "Email");
 
@@ -527,7 +527,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
         var pushMessage = Localizer[nameof(AppStrings.OtpShortText), await userManager.GenerateUserTokenAsync(user, TokenOptions.DefaultPhoneProvider, FormattableString.Invariant($"Otp_Push,{user.OtpRequestedOn?.ToUniversalTime()}"))].ToString();
 
         var userConnectionIds = await DbContext.UserSessions
-            .Where(us => us.NotificationStatus == UserSessionNotificationStatus.Allowed && us.UserId == user.Id && us.SignalRConnectionId != null)
+            .Where(us => us.NotificationStatus == UserSessionNotificationStatus.Allowed && us.UserId == user.Id && us.Trusted && us.SignalRConnectionId != null)
             .Select(us => us.SignalRConnectionId!)
             .ToArrayAsync(cancellationToken);
         sendMessagesTasks.Add(appHubContext.Clients.Clients(userConnectionIds).SendAsync(SharedAppMessages.SHOW_MESSAGE, pushMessage, null, cancellationToken));
@@ -536,7 +536,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
         {
             Message = pushMessage,
             UserRelatedPush = true
-        }, customSubscriptionFilter: s => s.UserSession!.UserId == user.Id, cancellationToken: cancellationToken));
+        }, customSubscriptionFilter: s => s.UserSession!.UserId == user.Id && s.UserSession.Trusted, cancellationToken: cancellationToken));
 
         await Task.WhenAll(sendMessagesTasks);
     }
@@ -566,10 +566,10 @@ public partial class IdentityController : AppControllerBase, IIdentityController
         if (signInResult.RequiresTwoFactor is false)
             throw new BadRequestException().WithData("UserId", user.Id);
 
-        var resendDelay = (TimeProvider.GetUtcNow() - user.TwoFactorTokenRequestedOn) - AppSettings.Identity.TwoFactorTokenLifetime;
+        var tryAgainIn = AppSettings.Identity.TwoFactorTokenLifetime - (TimeProvider.GetUtcNow() - user.TwoFactorTokenRequestedOn);
 
-        if (resendDelay < TimeSpan.Zero)
-            throw new TooManyRequestsException(Localizer[nameof(AppStrings.WaitForTwoFactorTokenRequestResendDelay), resendDelay.Value.Humanize(culture: CultureInfo.CurrentUICulture)]).WithData("UserId", user.Id).WithExtensionData("TryAgainIn", resendDelay);
+        if (tryAgainIn > TimeSpan.Zero)
+            throw new TooManyRequestsException(Localizer[nameof(AppStrings.WaitForTwoFactorTokenRequestResendDelay), tryAgainIn.Value.Humanize(culture: CultureInfo.CurrentUICulture)]).WithData("UserId", user.Id).WithExtensionData("TryAgainIn", tryAgainIn.Value);
 
         user.TwoFactorTokenRequestedOn = TimeProvider.GetUtcNow();
         var result = await userManager.UpdateAsync(user);

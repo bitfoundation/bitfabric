@@ -9,10 +9,9 @@ namespace Boilerplate.Tests.Features.Documentation;
 
 /// <summary>
 /// Nothing in this repository checks a documentation claim against the tree, which is why the same class of defect
-/// keeps coming back: a folder is renamed, a namespace moves, a class is renamed, and twenty-six numbered guides
+/// keeps coming back: a folder is renamed, a namespace moves, a class is renamed, and the numbered guides
 /// plus <c>README.md</c> plus <c>AGENTS.md</c> keep pointing at where things used to be. All of it compiles, all of
-/// it builds, and every one of those documents ships verbatim into every generated customer project - only
-/// <c>.docs/25</c> is ever excluded.
+/// it builds, and every one of those documents ships verbatim into every generated customer project.
 /// <para>
 /// Two failure shapes matter, and they are not the same size:
 /// </para>
@@ -33,13 +32,12 @@ namespace Boilerplate.Tests.Features.Documentation;
 public class DocumentationTruthTests
 {
     /// <summary>
-    /// The documents that ship to the user and are therefore worth holding to this standard. Everything under
-    /// <c>.docs/</c>, the auto-opened <c>README.md</c>, the instruction files an AI agent reads before touching
-    /// anything, and the two READMEs that sit next to shipped configuration.
+    /// The documents that ship to the user and are therefore worth holding to this standard: the auto-opened
+    /// <c>README.md</c>, the instruction files an AI agent reads before touching anything, and the two READMEs that
+    /// sit next to shipped configuration.
     /// </summary>
     private static readonly string[] documentationGlobs =
     [
-        ".docs/*.md",
         "README.md",
         "AGENTS.md",
         "CLAUDE.md",
@@ -53,13 +51,12 @@ public class DocumentationTruthTests
     /// <summary>
     /// Only two constructs are treated as a path reference: a markdown link destination (<c>](...)</c>) and a
     /// backticked span. Bare prose is deliberately NOT scanned - a sentence like "run it in the src/Tests
-    /// directory" would otherwise be read as a path called <c>src/Tests directory</c>, and filenames in this repo
-    /// legitimately contain spaces (<c>.docs/24- WebAuthn and Passwordless Authentication (Advanced).md</c>), so
-    /// there is no character class that separates the two.
+    /// directory" would otherwise be read as a path called <c>src/Tests directory</c>, and a filename may
+    /// legitimately contain spaces, so there is no character class that separates the two.
     /// </summary>
     /// <remarks>
-    /// The inner alternation is what makes <c>[Stage 24](/.docs/24-%20...%20(Advanced).md)</c> work. CommonMark
-    /// allows balanced parentheses in an unbracketed destination, and one of this repository's own filenames uses
+    /// The inner alternation is what makes <c>[Guide](/docs/Caching%20(Advanced).md)</c> work. CommonMark
+    /// allows balanced parentheses in an unbracketed destination, and a filename may use
     /// them - so a naive <c>[^)]*</c> stops at <c>(Advanced</c> and reports a working link as broken.
     /// </remarks>
     private static readonly Regex linkDestination = new(
@@ -69,7 +66,7 @@ public class DocumentationTruthTests
 
     /// <summary>The top-level directories a repository-relative path can start with.</summary>
     private static readonly string[] repositoryRoots =
-        ["src/", ".docs/", ".github/", ".vscode/", ".template.config/",
+        ["src/", ".github/", ".vscode/", ".template.config/",
          ".agents/", ".claude/", ".gemini/", ".cursor/", ".junie/", ".codex/"];
 
     /// <summary>
@@ -87,6 +84,7 @@ public class DocumentationTruthTests
         // Created by the test runner on the first `dotnet test`; template.json excludes `**/[Tt]est[Rr]esults/**`.
         ["src/Tests/TestResults"] = "created by the test runner; excluded by template.json",
         ["src/Tests/TestResults/Videos"] = "created by the test runner; excluded by template.json",
+        ["src/WorkbenchTests/TestResults/Screenshots"] = "created by a Workbench browser test that fails; excluded by template.json",
     };
 
     /// <summary>
@@ -254,9 +252,8 @@ public class DocumentationTruthTests
             return false;
 
         // A link destination may carry an anchor or a title after the path, so it ends at the first
-        // space. A backticked span has no such tail - it is the literal path - and several documents
-        // name files whose names contain spaces (every .docs/NN- Title.md), which cutting would turn
-        // into a search for `.docs/NN-`.
+        // space. A backticked span has no such tail - it is the literal path - and a file's name may
+        // contain spaces, which cutting would turn into a search for its first word.
         var cut = fromLink ? candidate.IndexOfAny([' ', '#']) : candidate.IndexOf('#');
         if (cut >= 0)
             candidate = candidate[..cut];
@@ -266,8 +263,8 @@ public class DocumentationTruthTests
         if (repositoryRoots.Any(root => candidate.StartsWith(root, StringComparison.Ordinal)) is false)
             return false;
 
-        // Build output. `.docs/17` legitimately tells the reader to run `src/Tests/bin/Debug/net11.0/playwright.ps1`,
-        // which only exists after a build.
+        // Build output, such as `src/Tests/bin/Debug/net11.0/playwright.ps1`, which a document may tell the reader to run
+        // and which only exists after a build.
         if (candidate.Contains("/bin/", StringComparison.Ordinal) || candidate.Contains("/obj/", StringComparison.Ordinal))
             return false;
 

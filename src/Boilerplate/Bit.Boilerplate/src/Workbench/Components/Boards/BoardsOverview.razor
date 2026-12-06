@@ -25,7 +25,8 @@
 
     @foreach (var (kind, boards) in WorkbenchBoardCatalog.Groups)
     {
-        <BoardBlock Id="@($"kind-{kind}".ToLowerInvariant())" Title="@Localizer[WorkbenchBoardCatalog.TitleKeyOf(kind)]">
+        <BoardBlock Id="@($"kind-{kind}".ToLowerInvariant())" Title="@Localizer[WorkbenchBoardCatalog.TitleKeyOf(kind)]"
+                    Kicker="@(WorkbenchBoardCatalog.NoteKeyOf(kind) is { } noteKey ? Localizer[noteKey].Value : null)">
             <div class="cards">
                 @foreach (var board in boards)
                 {

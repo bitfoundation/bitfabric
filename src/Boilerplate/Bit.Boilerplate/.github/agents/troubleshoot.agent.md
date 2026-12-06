@@ -63,7 +63,7 @@ Before you look for the cause, check each of these, and walk the user through ge
   the key in the deploy folder's `.env`.
 - **The containers' own logs**: `docker compose logs` of the environment's Compose project on the VM, which you
   reach the way the deploy skill set up. They hold what no error tracker received, startup failures included.
-- **What the user's device saw**: the app's in-app dev tools, bit BevTools (`.docs/23- In-App Dev Tools.md`), show the
+- **What the user's device saw**: the app's in-app dev tools, bit BevTools, show the
   client's side of a session: its Logs, Errors and Network panels, and the App tab's report with Copy. Ask the person
   who saw the problem to open it (7 taps on the header's empty space) and send what it shows, before they reload or
   close the app: what it holds lives only in memory.
@@ -93,9 +93,9 @@ without one of them, knowing what it hides.
     - **A provider.** Email, SMS, push, AI, storage or any other service the app calls: a key that expired, a quota
       that ran out, an outage, or a change to its API, such as a new required field or a response of another shape,
       which breaks the app with nothing deployed on its side. The provider's own dashboard and changelog say.
-    - **A stale copy.** An older app version on the user's device (`.docs/13- Force Update System.md`), an old
+    - **A stale copy.** An older app version on the user's device (the version its telemetry carries; `SupportedAppVersions` in the server's settings makes older ones update), an old
       client the browser's service worker still serves, or a cached response or cached data that outlived what it
-      described (`.docs/14- Response Caching System.md`).
+      described (`ResponseCacheService.PurgeCache` purges a path from the output cache and the edge).
     - **The edge.** The Content Security Policy, which is strict outside Development, the trusted origins, the client
       address the server sees (`GetDiagnosticReport`), and rate limits.
     - **The user's context.** Their culture, time zone and permissions.

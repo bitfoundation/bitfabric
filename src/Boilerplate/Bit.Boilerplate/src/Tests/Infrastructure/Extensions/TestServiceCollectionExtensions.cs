@@ -1,4 +1,3 @@
-using Boilerplate.Tests.Services;
 using Boilerplate.Shared.Features.Statistics;
 
 namespace Boilerplate.Tests.Infrastructure;

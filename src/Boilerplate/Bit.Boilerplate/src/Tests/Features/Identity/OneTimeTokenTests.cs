@@ -1,3 +1,7 @@
+using Boilerplate.Server.Api;
+using Boilerplate.Tests.Features.DevMcp;
+using Boilerplate.Shared.Features.Identity.Dtos;
+
 namespace Boilerplate.Tests.Features.Identity;
 
 /// <summary>
@@ -135,6 +139,67 @@ public class OneTimeTokenTests
         await Assert.ThrowsExactlyAsync<BadRequestException>(
             () => identityController.SendConfirmPhoneToken(new() { PhoneNumber = phoneNumber }, TestContext.CancellationToken),
             $"'{phoneNumber}' passes the [Phone] attribute but libphonenumber cannot parse it; that is a bad request, not a server fault.");
+    }
+
+    /// <summary>
+    /// Asking for a code again before the last one expired is refused with <c>TryAgainIn</c>, which an app or an api
+    /// caller counts down from, so it has to be the time still left: more than zero and no more than the code's
+    /// lifetime. The user's own endpoints always sent it that way; the anonymous ones sent the same span negated.
+    /// </summary>
+    [TestMethod]
+    public async Task AskingForACodeAgainTooSoon_Should_SayHowLongIsLeft()
+    {
+        await using var server = new AppTestServer();
+        await server.Build().Start(TestContext.CancellationToken);
+
+        var lifetimes = server.ApiApp.Services.GetRequiredService<ServerApiSettings>().Identity;
+
+        await using var client = server.CreateAppClient();
+        var identityController = client.GetController<IIdentityController>();
+
+        var (email, userId) = await TestAccountUtils.CreateAndSignIn(client, TestContext.CancellationToken);
+
+        await identityController.SendOtp(new() { Email = email }, null, TestContext.CancellationToken);
+        await AssertTryAgainIn(lifetimes.OtpTokenLifetime,
+            () => identityController.SendOtp(new() { Email = email }, null, TestContext.CancellationToken));
+
+        await identityController.SendResetPasswordToken(new() { Email = email }, TestContext.CancellationToken);
+        await AssertTryAgainIn(lifetimes.ResetPasswordTokenLifetime,
+            () => identityController.SendResetPasswordToken(new() { Email = email }, TestContext.CancellationToken));
+
+        var unknownEmail = MagicLinkSignInUtils.NewTestEmail();
+        await identityController.SendResetPasswordToken(new() { Email = unknownEmail }, TestContext.CancellationToken);
+        await AssertTryAgainIn(lifetimes.ResetPasswordTokenLifetime,
+            () => identityController.SendResetPasswordToken(new() { Email = unknownEmail }, TestContext.CancellationToken));
+
+        // A new e-mail or phone number starts an unconfirmed account and is sent its confirmation code.
+        var unconfirmedEmail = MagicLinkSignInUtils.NewTestEmail();
+        await Assert.ThrowsExactlyAsync<BadRequestException>(
+            () => identityController.SendOtp(new() { Email = unconfirmedEmail }, null, TestContext.CancellationToken));
+        await AssertTryAgainIn(lifetimes.EmailTokenLifetime,
+            () => identityController.SendConfirmEmailToken(new() { Email = unconfirmedEmail }, TestContext.CancellationToken));
+
+        var unconfirmedPhoneNumber = $"+3161{Random.Shared.Next(10_000_000):D7}";
+        await Assert.ThrowsExactlyAsync<BadRequestException>(
+            () => identityController.SendOtp(new() { PhoneNumber = unconfirmedPhoneNumber }, null, TestContext.CancellationToken));
+        await AssertTryAgainIn(lifetimes.PhoneNumberTokenLifetime,
+            () => identityController.SendConfirmPhoneToken(new() { PhoneNumber = unconfirmedPhoneNumber }, TestContext.CancellationToken));
+
+        await DevMcpTestUtils.EnableTwoFactorAndSignInWithIt(client, email, userId, TestContext.CancellationToken);
+        SignInRequestDto withPassword = new() { Email = email, Password = "P@ssw0rdP@ssw0rd" }; // The password DevMcpTestUtils set.
+        await identityController.SendTwoFactorToken(withPassword, TestContext.CancellationToken);
+        await AssertTryAgainIn(lifetimes.TwoFactorTokenLifetime,
+            () => identityController.SendTwoFactorToken(withPassword, TestContext.CancellationToken));
+    }
+
+    private static async Task AssertTryAgainIn(TimeSpan lifetime, Func<Task> askAgain)
+    {
+        var refused = await Assert.ThrowsExactlyAsync<TooManyRequestsException>(askAgain);
+
+        Assert.IsTrue(refused.TryGetExtensionDataValue<TimeSpan>("TryAgainIn", out var tryAgainIn), "The refusal has to say how long to wait.");
+
+        Assert.IsTrue(tryAgainIn > TimeSpan.Zero && tryAgainIn <= lifetime,
+            $"TryAgainIn is {tryAgainIn}, while the last code, which lasts {lifetime}, was asked for a moment ago.");
     }
 
     /// <summary>The phone number <c>UserConfiguration</c> seeds for the default test account.</summary>

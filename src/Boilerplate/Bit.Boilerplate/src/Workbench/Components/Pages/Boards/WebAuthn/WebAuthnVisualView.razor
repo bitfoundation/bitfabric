@@ -1,0 +1,105 @@
+@inherits WorkbenchComponentBase
+
+<div class="visual">
+    @if (Kind is WebAuthnVisuals.Map)
+    {
+        <div class="map">
+            <div class="map-tier">
+                <span class="map-label">Pages</span>
+                <div class="map-row">
+                    @foreach (var part in WebAuthnFacts.UiParts)
+                    {
+                        <div class="map-part">
+                            <code class="map-name">@part.Name</code>
+                            <span class="map-what">@part.What</span>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="map-down" aria-hidden="true"><BitIcon IconName="@BitIconName.Down" /><code>IWebAuthnService</code></div>
+
+            <div class="map-lanes">
+                <div class="map-lane">
+                    <span class="map-label"><BitIcon IconName="@BitIconName.Globe" />Web app</span>
+                    <div class="map-part">
+                        <code class="map-name">@WebAuthnFacts.WebPart.Name</code>
+                        <span class="map-where">@WebAuthnFacts.WebPart.Where</span>
+                        <span class="map-what">@WebAuthnFacts.WebPart.What</span>
+                    </div>
+                </div>
+                <div class="map-lane hybrid">
+                    <span class="map-label"><BitIcon IconName="@BitIconName.Phone" />Blazor Hybrid apps</span>
+                    <ol class="map-chain">
+                        @foreach (var part in WebAuthnFacts.HybridParts)
+                        {
+                            <li class="map-part">
+                                <code class="map-name">@part.Name</code>
+                                <span class="map-where">@part.Where</span>
+                                <span class="map-what">@part.What</span>
+                            </li>
+                        }
+                    </ol>
+                </div>
+            </div>
+
+            <div class="map-down" aria-hidden="true"><BitIcon IconName="@BitIconName.Down" /><span>HTTPS, to the server</span></div>
+
+            <div class="map-tier server">
+                <span class="map-label">Server</span>
+                <ol class="map-chain across">
+                    @foreach (var part in WebAuthnFacts.ServerParts)
+                    {
+                        <li class="map-part">
+                            <code class="map-name">@part.Name</code>
+                            <span class="map-where">@part.Where</span>
+                            <span class="map-what">@part.What</span>
+                        </li>
+                    }
+                </ol>
+            </div>
+        </div>
+    }
+    else if (SequenceOf(Kind) is { } sequence)
+    {
+        <div class="sequence" style="--actors:@sequence.Actors.Length">
+            <div class="sequence-heads" aria-hidden="true">
+                @foreach (var actor in sequence.Actors)
+                {
+                    <span class="sequence-head">@actor</span>
+                }
+            </div>
+            <div class="sequence-body">
+            <div class="sequence-lines" aria-hidden="true">
+                @foreach (var actor in sequence.Actors)
+                {
+                    <span></span>
+                }
+            </div>
+            <ol class="sequence-steps">
+                @for (var i = 0; i < sequence.Steps.Length; i++)
+                {
+                    var step = sequence.Steps[i];
+                    <li class="sequence-step @(step.IsBranch ? "branch" : null)" style="--actor:@(step.Actor + 1)">
+                        <span class="sequence-card">
+                            <span class="sequence-top">
+                                <span class="sequence-number">@(i + 1)</span>
+                                <span class="sequence-actor">@sequence.Actors[step.Actor]</span>
+                                @if (step.IsBranch)
+                                {
+                                    <span class="sequence-flag">2FA only</span>
+                                }
+                            </span>
+                            <span class="sequence-what">@step.What</span>
+                            @if (step.Code is not null)
+                            {
+                                <code class="sequence-code">@step.Code</code>
+                            }
+                        </span>
+                    </li>
+                }
+            </ol>
+            </div>
+        </div>
+    }
+</div>

@@ -25,7 +25,7 @@ comments, the pages and their states, what a visitor changes on a page, which st
 checks.
 
 Its server and its pages send their logs, traces and metrics the way the app's do, sampled the same way
-(`.docs/15`): to the Aspire dashboard while the app runs with `aspire start`, as `Properties/launchSettings.json`
+(the Logging, OpenTelemetry and health checks board, `/boards/logging-telemetry-health`): to the Aspire dashboard while the app runs with `aspire start`, as `Properties/launchSettings.json`
 points the `OTEL_` variables at it, and to Application Insights when a build wrote its connection string in.
 
 Screenshots are taken by a headless Chromium-based browser on the machine that runs the Workbench: Playwright's own

@@ -1176,13 +1176,13 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   <data name="EnablePasswordless" xml:space="preserve">
     <value>Activer la connexion sans mot de passe</value>
   </data>
-  <data name="EnablePasswordlessSucsessMessage" xml:space="preserve">
+  <data name="EnablePasswordlessSuccessMessage" xml:space="preserve">
     <value>Connexion sans mot de passe activée avec succès</value>
   </data>
   <data name="DisablePasswordless" xml:space="preserve">
     <value>Désactiver la connexion sans mot de passe</value>
   </data>
-  <data name="DisablePasswordlessSucsessMessage" xml:space="preserve">
+  <data name="DisablePasswordlessSuccessMessage" xml:space="preserve">
     <value>Connexion sans mot de passe désactivée avec succès</value>
   </data>
   <data name="Clear" xml:space="preserve">

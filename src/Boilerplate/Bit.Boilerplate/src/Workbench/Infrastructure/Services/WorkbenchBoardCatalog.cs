@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 [assembly: System.Reflection.Metadata.MetadataUpdateHandler(typeof(Boilerplate.Workbench.Infrastructure.Services.WorkbenchBoardCatalog))]
 
 namespace Boilerplate.Workbench.Infrastructure.Services;
@@ -54,7 +55,13 @@ public enum WorkbenchBoardKind
     Plan,
 
     /// <summary>What was found or done.</summary>
-    Report
+    Report,
+
+    /// <summary>
+    /// A guide that teaches a part of the project to a developer or an AI agent new to it, one per topic, after the one that
+    /// says who they are for (DocsStartBoard).
+    /// </summary>
+    Guide
 }
 
 /// <summary>
@@ -66,14 +73,30 @@ public static class WorkbenchBoardCatalog
 {
     private static IReadOnlyList<WorkbenchBoard>? boards;
 
-    public static IReadOnlyList<WorkbenchBoard> Boards => boards ??= [.. Build().OrderByDescending(board => board.Newest)];
+    private static List<WorkbenchBoard>? built;
 
-    /// <summary>The boards by kind, each kind's newest first, leaving out the kinds no board has.</summary>
+    /// <summary>The boards in the order <see cref="Build"/> lists them.</summary>
+    private static List<WorkbenchBoard> Built => built ??= [.. Build()];
+
+    public static IReadOnlyList<WorkbenchBoard> Boards => boards ??= [.. Built.OrderByDescending(board => board.Newest)];
+
+    /// <summary>
+    /// The boards by kind, each kind's newest first, leaving out the kinds no board has. The guides keep the order
+    /// <see cref="Build"/> lists them in, the order they are read in.
+    /// </summary>
     public static IEnumerable<(WorkbenchBoardKind Kind, List<WorkbenchBoard> Boards)> Groups =>
-        Boards.GroupBy(board => board.Kind).OrderBy(group => group.Key).Select(group => (group.Key, group.ToList()));
+        Boards.GroupBy(board => board.Kind)
+              .OrderBy(group => group.Key)
+              .Select(group => (group.Key, group.Key is WorkbenchBoardKind.Guide ? [.. group.OrderBy(PlaceInBuild)] : group.ToList()));
+
+    // By id: two requests at once can each build the list, so Boards and Built may hold different copies of a board.
+    private static int PlaceInBuild(WorkbenchBoard board) => Built.FindIndex(listed => listed.Id == board.Id);
 
     /// <summary>The name of a kind's group.</summary>
     public static string TitleKeyOf(WorkbenchBoardKind kind) => $"BoardKind{kind}";
+
+    /// <summary>A line under a kind's group on /boards, for the kinds that need one: who the guides are for.</summary>
+    public static string? NoteKeyOf(WorkbenchBoardKind kind) => kind is WorkbenchBoardKind.Guide ? nameof(WorkbenchStrings.BoardKindGuideNote) : null;
 
     /// <summary>
     /// What the Boards page and the home page suggest asking for under "Try asking": one prompt for each kind of board the
@@ -88,6 +111,7 @@ public static class WorkbenchBoardCatalog
     public static void ClearCache(Type[]? updatedTypes)
     {
         boards = null;
+        built = null;
         WorkbenchBoardText.Clear();
     }
 
@@ -110,6 +134,118 @@ public static class WorkbenchBoardCatalog
         new("add-building", nameof(WorkbenchStrings.SampleFlowBuildings), nameof(WorkbenchStrings.AddBuildingBoardSummary), BitIconName.Flow, typeof(AddBuildingBoard), new(2026, 11, 25), "info", WorkbenchBoardKind.HowItWorks)
         {
             Versions = [new(1, "2026-11-27T20:46:54+01:00", nameof(WorkbenchStrings.AddBuildingBoardVersion1))]
+        },
+        // The guides, in reading order, which their group keeps: what they are and who they are for first, then one per
+        // topic, from the data up to the platforms and the public site.
+        new(DocsStartBoard.Id, nameof(WorkbenchStrings.DocsStartBoardTitle), nameof(WorkbenchStrings.DocsStartBoardSummary), BitIconName.ReadingMode, typeof(DocsStartBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T23:50:00+01:00", nameof(WorkbenchStrings.DocsStartBoardVersion1))]
+        },
+        new("efcore", "Entity Framework Core", "How the project's data reaches the database: the context, entities, Version, nullability, configurations and migrations, stop by stop.", BitIconName.Database, typeof(EfCoreTourBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T15:05:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("dtos-mapperly", "DTOs and Mapperly", "What crosses the wire between client and server: DTOs, AppJsonContext, Mapperly's Project, Map and Patch, stop by stop.", BitIconName.Switch, typeof(MapperlyBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T16:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("api-odata", "API controllers and OData", "How the api reads, pages, filters and writes data, keeps it to what each user may see, and how the client calls it, stop by stop.", BitIconName.Code, typeof(ApiODataBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T18:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("background-jobs", "Cancellation and background jobs", "What happens to work the user leaves: CancellationToken, NavigationLock and Hangfire's background jobs, stop by stop.", BitIconName.RecurringTask, typeof(BackgroundJobsBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T18:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("localization", "Localization", "How texts, rules and messages reach the user in their language: resx files, the localizer, DTOs, bit translate and the culture in the URL, stop by stop.", BitIconName.Translate, typeof(LocalizationBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T17:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("error-handling", "Exceptions and error handling", "Known and unknown exceptions, what the user sees, WithData and WithExtensionData, WrapHandled and each app's handler, stop by stop.", BitIconName.ErrorBadge, typeof(ErrorHandlingBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T19:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("identity", "ASP.NET Core Identity", "How users sign in and what they may do: the two ways in, JWTs and sessions, roles, features and policies, one-time codes, external providers, Keycloak and OAuth, stop by stop.", BitIconName.Permissions, typeof(IdentityBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T19:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("blazor-pages", "Blazor pages, components, styling and navigation", "How a page is built, routed, titled, put in the menus and styled to the theme: the three files, the base classes, PageUrls, AppPageData, scoped SCSS and bit BlazorUI, stop by stop.", BitIconName.Page, typeof(BlazorPagesBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T19:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("dependency-injection", "Dependency injection", "Where each app registers its services: the layers, each app's chain, an implementation per app, AddSessioned and owned services, stop by stop.", BitIconName.Stack, typeof(ServiceRegistrationBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T20:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("configuration", "Configuration (appsettings.json)", "Where each setting lives and which file wins on each app and server: the appsettings files, environments, Development values, settings classes and their validation, stop by stop.", BitIconName.Settings, typeof(ConfigurationBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T20:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("typescript-interop", "TypeScript, the build and JavaScript interop", "How TypeScript and SCSS become app.js and app.css on every build with tsc, esbuild and sass, and how C# and JavaScript call each other, stop by stop.", BitIconName.TypeScriptLanguage, typeof(TypeScriptBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T20:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("blazor-modes-pwa", "Blazor modes, pre-rendering and PWA", "How the app starts and loads on each platform: the host pages, the Blazor mode, pre-rendering, the service worker's modes and what it caches, stop by stop.", BitIconName.Devices3, typeof(BlazorModesBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T20:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("force-update", "Force update", "How an app too old for the server is made to update on its very next request: the headers, ForceUpdateMiddleware, SupportedAppVersions, the snack bar and each platform's update, stop by stop.", BitIconName.Download, typeof(ForceUpdateBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T21:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("response-caching", "Response caching", "How a page or an api answer is cached in the app's memory, the browser, the CDN edge and the output cache, who may share it, and how a change purges it, stop by stop.", BitIconName.SpeedHigh, typeof(ResponseCachingBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T21:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("logging-telemetry-health", "Logging, OpenTelemetry and health checks", "How the app logs, traces and measures, where its telemetry goes and what is sampled, and how its health checks tell a load balancer and bit Fabric how it is, stop by stop.", BitIconName.Health, typeof(LoggingBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T21:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("ci-cd", "CI/CD pipeline and environments", "How a change reaches Test and Production: AppEnvironment, the workflows and their tags, CI inside each deployment, the server's and the apps' builds, and each environment's secrets, stop by stop.", BitIconName.BuildQueue, typeof(CiCdBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T21:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("automated-testing", "Automated testing (Unitigration tests)", "How the tests run the real app and fake only what they must: the test server, AppClient, Playwright, bUnit, unit tests, running them and CI, stop by stop.", BitIconName.TestBeaker, typeof(TestingBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T22:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("agent-skills", "Available Agent Skills", "Which of the project's skills fits a task, how the agent picks one, ai-dlc and the skills its phases call, and where a skill lives, stop by stop.", BitIconName.Robot, typeof(AgentSkillsBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T21:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("project-files", "The project's root files", "What each file at the root does: .editorconfig, global.json, the solutions, Directory.Build.props and Directory.Packages.props, bit clean, git, the IDEs, the AI tools, bit.json, the workflows and the dev container, stop by stop.", BitIconName.FabricFolder, typeof(ProjectFilesBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T22:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("aspire", ".NET Aspire", "How the app host runs and wires everything the app needs: its resources, WithReference and WaitFor, run and publish modes, the dashboard, the database tools, containers between runs and publishing, stop by stop.", BitIconName.Org, typeof(AspireBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T22:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("maui-blazor-hybrid", ".NET MAUI and Blazor Hybrid", "How the project's pages become Android, iOS, macOS and Windows apps: running them, MauiProgram, BlazorWebView and its version, each app's services, app links, the store version and Client.Windows, stop by stop.", BitIconName.Devices3, typeof(BlazorHybridBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T22:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("messaging", MessagingFacts.Title, MessagingFacts.Summary, BitIconName.Message, typeof(MessagingBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T23:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("in-app-dev-tools", "In-app dev tools (bit BevTools)", "How to open the app's own developer tools on any device and what they show: the ways in, where it runs, its panels, the App tab's report and buttons, and a tab of your own, stop by stop.", BitIconName.Bug, typeof(DevToolsBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T23:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        new("webauthn", "WebAuthn and passwordless sign-in", "How users sign in with a passkey on the web and in the apps: the credential table, IWebAuthnService, Blazor Hybrid's local server, enrolling, signing in, elevated access, Fido2NetLib and the relying party, stop by stop.", BitIconName.Fingerprint, typeof(WebAuthnBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T23:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        //#if ((database == "PostgreSQL" || database == "SqlServer") && (module == "Admin" || module == "Sales"))
+        new("semantic-search", SemanticSearchFacts.Title, SemanticSearchFacts.Summary, BitIconName.SearchData, typeof(SemanticSearchBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T23:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        //#endif
+        new("landing-page", "Landing page", "The public site beside the app: its two projects, the nine samples, the waitlist and store links, the chat, search engines, caching and making a sample your home page, stop by stop.", BitIconName.Globe, typeof(LandingBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-05T23:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
         }
     ];
 }

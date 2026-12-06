@@ -1,5 +1,10 @@
 //+:cnd:noEmit
 using Microsoft.AspNetCore.Identity;
+//#if (signalR == true)
+using System.Collections.Concurrent;
+using Microsoft.AspNetCore.SignalR;
+using Boilerplate.Server.Api.Infrastructure.SignalR;
+//#endif
 //#if (advancedTests == true)
 using Boilerplate.Tests.Features.DevMcp;
 //#endif
@@ -8,9 +13,9 @@ namespace Boilerplate.Tests.Features.Identity;
 
 /// <summary>
 /// <c>UserSession.Trusted</c> decides whether a secret may be pushed to a device, so what writes it is as much a
-/// security boundary as the policies that read it: the elevated-access code, the second factor and the password-reset
-/// token all push one. It is per-SESSION, which is the point - the account-level answer only looks the same because
-/// enabling 2fa rotates the security stamp.
+/// security boundary as the policies that read it: the sign-in code, the elevated-access code, the second factor and
+/// the password-reset token all push one. It is per-SESSION, which is the point - the account-level answer only looks
+/// the same because enabling 2fa rotates the security stamp.
 /// </summary>
 [TestClass, TestCategory("IntegrationTest")]
 public class TrustedSessionTests
@@ -219,11 +224,75 @@ public class TrustedSessionTests
             "Nothing can arrive on a muted device, so claiming it leaves the user watching a phone that will never ring.");
     }
 
+    //#if (signalR == true)
+    /// <summary>
+    /// A sign-in code goes where the two-factor code goes. The session an account keeps from before it turned 2fa on
+    /// was opened with an e-mailed code, and SendOtp is anonymous: were it pushed there, whoever holds that session
+    /// could ask for a code and receive it. The hub is replaced so the test reads the connections the server addressed.
+    /// </summary>
+    [TestMethod]
+    public async Task SendOtp_Should_PushTheCodeOnlyToTrustedSessions()
+    {
+        ConcurrentQueue<string> addressedConnectionIds = new();
+        var hubClients = A.Fake<IHubClients>();
+        A.CallTo(() => hubClients.Clients(A<IReadOnlyList<string>>._))
+            .Invokes((IReadOnlyList<string> connectionIds) =>
+            {
+                foreach (var connectionId in connectionIds)
+                    addressedConnectionIds.Enqueue(connectionId);
+            });
+        var hubContext = A.Fake<IHubContext<AppHub>>();
+        A.CallTo(() => hubContext.Clients).Returns(hubClients);
+
+        await using var server = new AppTestServer();
+        await server.Build(configureTestServices: services => services.AddSingleton(hubContext)).Start(TestContext.CancellationToken);
+
+        await using var untrustedDevice = server.CreateAppClient();
+        var (email, userId) = await TestAccountUtils.CreateAndSignIn(untrustedDevice, TestContext.CancellationToken);
+        var untrustedSession = await ReadCurrentSession(untrustedDevice);
+
+        await using var trustedDevice = server.CreateAppClient();
+        await SignInWithAnEmailedCode(trustedDevice, email);
+        await DevMcpTestUtils.EnableTwoFactorAndSignInWithIt(trustedDevice, email, userId, TestContext.CancellationToken);
+        var trustedSession = await ReadCurrentSession(trustedDevice);
+
+        Assert.IsFalse(untrustedSession.Trusted);
+        Assert.IsTrue(trustedSession.Trusted);
+
+        var untrustedConnectionId = await SetReachability(server, untrustedSession.Id, notificationsAllowed: true, connected: true);
+        var trustedConnectionId = await SetReachability(server, trustedSession.Id, notificationsAllowed: true, connected: true);
+
+        addressedConnectionIds.Clear();
+
+        await using var signInPage = server.CreateAppClient();
+        await signInPage.GetController<IIdentityController>()
+                        .SendOtp(new() { Email = email }, null, TestContext.CancellationToken);
+
+        Assert.Contains(trustedConnectionId!, addressedConnectionIds,
+            "A session that passed the second factor is where the two-factor code goes, so the sign-in code goes there too.");
+
+        Assert.DoesNotContain(untrustedConnectionId!, addressedConnectionIds,
+            "That session was opened with an e-mailed code, so it isn't trusted with the next one.");
+    }
+
+    /// <summary>Signs the account in on <paramref name="client"/> with a code sent to its e-mail, as the sign-in page does.</summary>
+    private async Task SignInWithAnEmailedCode(AppClient client, string email)
+    {
+        await client.GetController<IIdentityController>().SendOtp(new() { Email = email }, null, TestContext.CancellationToken);
+
+        var otp = await client.Server.WaitForCapturedEmail(email,
+            capturedEmail => capturedEmail.Kind is CapturedEmailKind.Otp, TestContext.CancellationToken);
+
+        Assert.IsFalse(await client.AuthManager.SignIn(new() { Email = email, Otp = otp.Token }, TestContext.CancellationToken));
+    }
+    //#endif
+
     /// <summary>
     /// Sets the two things a device needs to actually receive the message - the notification opt-in it grants when
     /// asked, and a live hub connection. The answer names the sessions the code really went to, so both count.
+    /// Returns the connection id it gave the session, if any.
     /// </summary>
-    private async Task SetReachability(AppTestServer server, Guid sessionId, bool notificationsAllowed, bool connected)
+    private async Task<string?> SetReachability(AppTestServer server, Guid sessionId, bool notificationsAllowed, bool connected)
     {
         await using var dbScope = server.ApiApp.Services.CreateAsyncScope();
         var dbContext = dbScope.ServiceProvider.GetRequiredService<AppDbContext>();
@@ -234,6 +303,8 @@ public class TrustedSessionTests
         session.SignalRConnectionId = connected ? Guid.NewGuid().ToString() : null;
 
         await dbContext.SaveChangesAsync(TestContext.CancellationToken);
+
+        return session.SignalRConnectionId;
     }
 
     /// <summary>Signs the same account in a second time through the authenticator, producing another trusted session.</summary>

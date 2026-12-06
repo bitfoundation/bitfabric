@@ -1,0 +1,135 @@
+@inherits WorkbenchComponentBase
+
+<div class="visual">
+    @switch (Kind)
+    {
+        case ResponseCachingVisuals.Flow:
+            <div class="flow">
+                <div class="flow-end">
+                    <BitIcon IconName="@BitIconName.Devices3" />
+                    <span>The app asks for a page or an api answer</span>
+                </div>
+                @for (var i = 0; i < ResponseCachingFacts.Layers.Length; i++)
+                {
+                    var layer = ResponseCachingFacts.Layers[i];
+                    @if (i >= 2)
+                    {
+                        <div class="flow-network"><span>@(i == 2 ? "a miss leaves the device, over the network" : "a miss reaches your server")</span></div>
+                    }
+                    else
+                    {
+                        <span class="flow-arrow" aria-hidden="true"></span>
+                    }
+                    <div class="flow-layer @(layer.Purgeable ? "shared" : "device")">
+                        <span class="flow-n">@(i + 1)</span>
+                        <span class="flow-text">
+                            <strong class="flow-name">@layer.Name</strong>
+                            <span class="flow-where">@layer.Where</span>
+                        </span>
+                        <span class="flow-tags">
+                            <span class="flow-speed">@layer.Speed</span>
+                            <span class="flow-ttl">lifetime: <code>@layer.ControlledBy</code></span>
+                            <span class="flow-purge @(layer.Purgeable ? "yes" : "no")">
+                                <BitIcon IconName="@(layer.Purgeable ? BitIconName.Delete : BitIconName.Lock)" />
+                                @(layer.Purgeable ? "purgeable" : "not purgeable")
+                            </span>
+                        </span>
+                    </div>
+                }
+                <span class="flow-arrow" aria-hidden="true"></span>
+                <div class="flow-end">
+                    <BitIcon IconName="@BitIconName.Server" />
+                    <span>Your controller or page runs, and the answer goes back up through each layer</span>
+                </div>
+            </div>
+            break;
+
+        case ResponseCachingVisuals.Calculator:
+            var outcome = Outcome;
+            <div class="calc">
+                <div class="choices" role="group" aria-label="Endpoint">
+                    @foreach (var endpoint in ResponseCachingFacts.Endpoints)
+                    {
+                        var key = endpoint.Key;
+                        <BitButton Size="BitSize.Small" Variant="@(key == Endpoint.Key ? BitVariant.Fill : BitVariant.Outline)"
+                                   OnClick="() => store.PickEndpoint(key)">@endpoint.Name</BitButton>
+                    }
+                </div>
+                <code class="calc-attribute">@Endpoint.Attribute</code>
+                <div class="calc-switches">
+                    <BitCheckbox Value="signedIn" OnChange="(bool value) => store.SetSignedIn(value)" Label="The caller is signed in" />
+                    <BitCheckbox Value="development" OnChange="(bool value) => store.SetDevelopment(value)" Label="Development environment" />
+                    <BitCheckbox Value="outputCaching" OnChange="(bool value) => store.SetOutputCaching(value)" Label="EnableOutputCaching" />
+                    <BitCheckbox Value="edgeCaching" OnChange="(bool value) => store.SetEdgeCaching(value)" Label="EnableCdnEdgeCaching" />
+                </div>
+
+                <div class="calc-layers">
+                    @foreach (var (name, lifetime) in new[] { ("Client: in-memory and browser", outcome.Client), ("CDN edge", outcome.Edge), ("Output cache", outcome.Output) })
+                    {
+                        <div class="calc-layer @(lifetime.IsOn ? "on" : "off")">
+                            <span class="calc-name">@name</span>
+                            @if (lifetime.IsOn)
+                            {
+                                <strong class="calc-ttl">@Duration(lifetime.Ttl)</strong>
+                                @if (outcome.Antiforgery && ReferenceEquals(lifetime, outcome.Client))
+                                {
+                                    <span class="calc-why">asked for, then lost to antiforgery (below)</span>
+                                }
+                            }
+                            else
+                            {
+                                <strong class="calc-ttl">off</strong>
+                                <span class="calc-why">@lifetime.OffBecause</span>
+                            }
+                        </div>
+                    }
+                </div>
+
+                <dl class="calc-headers">
+                    <dt>Cache-Control</dt>
+                    <dd><code>@(outcome.CacheControl is "none" ? "(none written)" : outcome.CacheControl)</code></dd>
+                    @if (outcome.Client.IsOn || outcome.Edge.IsOn)
+                    {
+                        <dt>Vary</dt>
+                        <dd><code>Origin, X-Origin</code></dd>
+                    }
+                    @if (outcome.Edge.IsOn)
+                    {
+                        <dt>Cache-Tag</dt>
+                        <dd><code>@Endpoint.Tag</code></dd>
+                    }
+                    <dt>App-Cache-Response</dt>
+                    <dd><code>@outcome.AppCacheResponse</code></dd>
+                </dl>
+                @if (outcome.Antiforgery)
+                {
+                    <p class="calc-note">
+                        <BitIcon IconName="@BitIconName.Info" />
+                        <span>A page with no shared layer on leaves with the <code>no-cache, no-store</code> ASP.NET Core's antiforgery writes, so its client lifetime is lost too.</span>
+                    </p>
+                }
+            </div>
+            break;
+
+        case ResponseCachingVisuals.Tags:
+            <div class="tags">
+                <ul class="tag-urls">
+                    @foreach (var variant in ResponseCachingFacts.TagVariants)
+                    {
+                        <li class="tag-url">
+                            <code>@variant.Url</code>
+                            <span>@variant.Why</span>
+                        </li>
+                    }
+                </ul>
+                <span class="tag-arrow" aria-hidden="true"></span>
+                <div class="tag-one">
+                    <BitIcon IconName="@BitIconName.Tag" />
+                    <span>one tag, in the output cache and in <code>Cache-Tag</code> on the edge</span>
+                    <code class="tag-value">@ResponseCachingFacts.TagPath</code>
+                </div>
+                <p class="tag-purge"><code>PurgeCache("@ResponseCachingFacts.TagPath")</code> clears all of them at once.</p>
+            </div>
+            break;
+    }
+</div>

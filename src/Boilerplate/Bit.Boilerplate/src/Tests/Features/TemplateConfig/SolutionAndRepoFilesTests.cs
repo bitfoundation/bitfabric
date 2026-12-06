@@ -109,60 +109,6 @@ public class SolutionAndRepoFilesTests
     }
 
     /// <summary>
-    /// <c>.docs/25</c> is the one solution item that <c>template.json</c> excludes conditionally, and it is excluded
-    /// by TWO rules - one on <c>database</c>, one on <c>module</c>. Each solution file's <c>#if</c> guard around the
-    /// entry must mention every symbol those rules test, or the quadrant where the unmentioned rule fires generates a
-    /// solution that lists a file the engine deleted. Both halves have shipped: the .sln had no guard at all (so the
-    /// DEFAULT Sqlite generation carried the dangling entry), and the .slnx guard tested only <c>database</c> (so
-    /// SqlServer + module=None did).
-    /// </summary>
-    [TestMethod]
-    public void ConditionallyExcludedDocsSolutionItem_Should_BeGuardedOnEverySymbolTemplateJsonTestsForIt()
-    {
-        var (templateRoot, template) = LoadTemplateJson();
-
-        using (template)
-        {
-            var requiredSymbols = template.RootElement.GetProperty("sources").EnumerateArray()
-                .Where(source => source.TryGetProperty("modifiers", out _))
-                .SelectMany(source => source.GetProperty("modifiers").EnumerateArray())
-                .Where(modifier => modifier.TryGetProperty("exclude", out var exclude)
-                                   && exclude.ValueKind is JsonValueKind.Array
-                                   && exclude.EnumerateArray().Any(entry => entry.GetString()?.StartsWith(".docs/25", StringComparison.Ordinal) is true))
-                .Select(modifier => modifier.GetProperty("condition").GetString()!)
-                .Select(condition => Regex.Replace(condition, "\"[^\"]*\"", " "))
-                .SelectMany(condition => Regex.Matches(condition, @"[A-Za-z_][A-Za-z0-9_]*").Select(match => match.Value))
-                .Where(token => token is not ("true" or "false" or "null"))
-                .ToHashSet(StringComparer.Ordinal);
-
-            // Non-vacuity: today those rules test `database` and `module`. Zero means the rules moved or the file was
-            // renamed, and this test is checking nothing.
-            Assert.IsGreaterThan(1, requiredSymbols.Count,
-                "No conditional template.json exclusion for '.docs/25*' was found - either the rules changed shape or the doc was renamed; update this test.");
-
-            foreach (var (solutionFile, entryMarker) in new[] { ("Boilerplate.sln", @".docs\25"), ("Boilerplate.slnx", ".docs/25") })
-            {
-                var lines = File.ReadAllLines(Path.Combine(templateRoot, solutionFile));
-                var entryIndex = Array.FindIndex(lines, line => line.Contains(entryMarker, StringComparison.Ordinal));
-
-                Assert.IsGreaterThan(0, entryIndex, $"{solutionFile} no longer references '{entryMarker}' - if the doc was removed, delete this test's guard for it.");
-
-                var guard = lines[entryIndex - 1];
-
-                Assert.IsTrue(guard.Contains("#" + "if", StringComparison.Ordinal),
-                    $"{solutionFile}'s '{entryMarker}' entry is not immediately preceded by a #if guard, so configurations that exclude the file still list it.");
-
-                foreach (var symbol in requiredSymbols)
-                {
-                    Assert.IsTrue(guard.Contains(symbol, StringComparison.Ordinal),
-                        $"{solutionFile}'s guard around '{entryMarker}' does not test '{symbol}', but a template.json rule excludes the file based on it - " +
-                        "the configurations where only that rule fires get a dangling solution item.");
-                }
-            }
-        }
-    }
-
-    /// <summary>
     /// <c>src/Shared/appsettings*.json</c> is embedded into <c>Boilerplate.Shared.dll</c>
     /// (<c>Boilerplate.Shared.csproj</c>'s <c>EmbeddedResource</c> rule), and browsers download that assembly as part
     /// of the Client.Web WebAssembly payload - so anything in these files is world-readable. The

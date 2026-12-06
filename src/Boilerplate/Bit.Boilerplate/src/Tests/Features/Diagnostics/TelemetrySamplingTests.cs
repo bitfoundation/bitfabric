@@ -6,7 +6,7 @@ namespace Boilerplate.Tests.Features.Diagnostics;
 /// <summary>
 /// What <see cref="AppBelemetryProcessor"/> lets out, the same way on the servers and on the clients: every unexpected
 /// error and every slow span, and of the rest the share of the traces <see cref="BelemetrySampler"/> keeps, each kept
-/// item carrying the ratio it stands for, so Application Insights counts it for the ones dropped (See .docs/15, Sampling).
+/// item carrying the ratio it stands for, so Application Insights counts it for the ones dropped.
 /// </summary>
 [TestClass, TestCategory("UnitTest")]
 public class TelemetrySamplingTests

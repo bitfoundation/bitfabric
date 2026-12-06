@@ -1,0 +1,154 @@
+@inherits WorkbenchComponentBase
+
+<div class="visual">
+    @switch (Kind)
+    {
+        case BlazorPagesVisuals.Files:
+            <div class="files">
+                <div class="file-cards">
+                    <div class="file-card">
+                        <span class="file-icon"><BitIcon IconName="@BitIconName.FileHTML" /></span>
+                        <code class="file-name">@(BlazorPagesFacts.PageName).razor</code>
+                        <span class="file-role">What it shows</span>
+                        <span class="file-note">markup, components, bindings</span>
+                    </div>
+                    <div class="file-card">
+                        <span class="file-icon"><BitIcon IconName="@BitIconName.Code" /></span>
+                        <code class="file-name">@(BlazorPagesFacts.PageName).razor.cs</code>
+                        <span class="file-role">What it does</span>
+                        <span class="file-note">fields, handlers, services</span>
+                    </div>
+                    <div class="file-card">
+                        <span class="file-icon"><BitIcon IconName="@BitIconName.Design" /></span>
+                        <code class="file-name">@(BlazorPagesFacts.PageName).razor.scss</code>
+                        <span class="file-role">How it looks</span>
+                        <span class="file-note">styles for this page only</span>
+                    </div>
+                </div>
+                <div class="files-join" aria-hidden="true"><span class="join-line"></span></div>
+                <div class="files-result">
+                    <BitIcon IconName="@BitIconName.Page" />
+                    <span>One component, <code>@BlazorPagesFacts.PageName</code>: one partial class, one scoped stylesheet</span>
+                </div>
+            </div>
+            break;
+
+        case BlazorPagesVisuals.Nav:
+            <div class="nav">
+                <figure class="screen wide">
+                    <div class="screen-frame">
+                        <div class="panel">
+                            <span class="panel-item"><BitIcon IconName="@BitIconName.Home" />Home</span>
+                            <span class="panel-item"><BitIcon IconName="@BitIconName.EntityExtraction" />Terms</span>
+                            <span class="panel-item"><BitIcon IconName="@BitIconName.Info" />About</span>
+                            <span class="panel-item"><BitIcon IconName="@BitIconName.SettingsSecure" />Management</span>
+                            <span class="panel-item new"><BitIcon IconName="@BitIconName.Add" />Your page</span>
+                        </div>
+                        <div class="content"><span class="content-line"></span><span class="content-line short"></span><span class="content-line"></span></div>
+                    </div>
+                    <figcaption><strong>Nav panel</strong><span>every width</span><code>MainLayout.razor.items.cs</code></figcaption>
+                </figure>
+                <figure class="screen phone">
+                    <div class="screen-frame">
+                        <div class="content"><span class="content-line"></span><span class="content-line short"></span></div>
+                        <div class="bar">
+                            <span class="bar-item"><BitIcon IconName="@BitIconName.Home" /></span>
+                            <span class="bar-item"><BitIcon IconName="@BitIconName.EntityExtraction" /></span>
+                            <span class="bar-item new"><BitIcon IconName="@BitIconName.Add" /></span>
+                        </div>
+                    </div>
+                    <figcaption><strong>Bottom bar</strong><span>under 960px, a few pages</span><code>NavBar.razor</code></figcaption>
+                </figure>
+            </div>
+            break;
+
+        case BlazorPagesVisuals.Scope:
+            <div class="scope">
+                <div class="scope-row scope-heads">
+                    <span class="scope-head">You write</span>
+                    <span class="scope-head">The browser gets</span>
+                    <span class="scope-head">It reaches</span>
+                </div>
+                <div class="scope-row">
+                    <code class="chip">@BlazorPagesFacts.ScopedWrapper { … }</code>
+                    <code class="chip on">@BlazorPagesFacts.ScopedWrapper<mark>[@ScopeAttribute]</mark> { … }</code>
+                    <span class="scope-note"><BitIcon IconName="@BitIconName.CheckMark" />the page's own element</span>
+                </div>
+                <div class="scope-row">
+                    <code class="chip">::deep .@BlazorPagesFacts.ScopedClass { … }</code>
+                    <code class="chip on"><mark>[@ScopeAttribute]</mark> .@BlazorPagesFacts.ScopedClass { … }</code>
+                    <span class="scope-note"><BitIcon IconName="@BitIconName.CheckMark" /><span><code>.@BlazorPagesFacts.ScopedClass</code> inside the page, drawn by <code>@BlazorPagesFacts.ScopedChild</code></span></span>
+                </div>
+                <div class="scope-row">
+                    <code class="chip">.@BlazorPagesFacts.ScopedClass { … }</code>
+                    <code class="chip off">.@BlazorPagesFacts.ScopedClass<mark>[@ScopeAttribute]</mark> { … }</code>
+                    <span class="scope-note miss"><BitIcon IconName="@BitIconName.Cancel" /><span>nothing: <code>@BlazorPagesFacts.ScopedChild</code>'s element lacks the attribute</span></span>
+                </div>
+            </div>
+            break;
+
+        case BlazorPagesVisuals.Theme:
+            <div class="theme">
+                @foreach (var (theme, label) in new[] { ("light", "Light"), ("dark", "Dark") })
+                {
+                    <div class="theme-panel" bit-theme="@theme">
+                        <span class="theme-label">@label</span>
+                        <div class="theme-card token">
+                            <code>$bit-color-background-secondary</code>
+                            <span>follows the theme</span>
+                        </div>
+                        <div class="theme-card fixed">
+                            <code>#ffffff; color: black</code>
+                            <span>@(theme == "dark" ? "a white box on a dark page" : "looks fine, for now")</span>
+                        </div>
+                    </div>
+                }
+            </div>
+            break;
+
+        case BlazorPagesVisuals.Ladder:
+            <ol class="ladder">
+                <li class="step">
+                    <span class="step-number">1</span>
+                    <div class="step-text">
+                        <strong>A parameter</strong>
+                        <code>Color="BitColor.Primary"</code>
+                        <span>also <code>Size</code>, <code>Variant</code>, <code>FullWidth</code></span>
+                    </div>
+                </li>
+                <li class="step">
+                    <span class="step-number">2</span>
+                    <div class="step-text">
+                        <strong>A part bag</strong>
+                        <code>Styles="@@(new() { OkButton = "…" })"</code>
+                        <span>or <code>Classes</code>, with your class</span>
+                    </div>
+                </li>
+                <li class="step">
+                    <span class="step-number">3</span>
+                    <div class="step-text">
+                        <strong>Its public CSS variables</strong>
+                        <code>--bit-Button-min-height</code>
+                        <span>each component's <code>--bit-&lt;Component&gt;-*</code></span>
+                    </div>
+                </li>
+                <li class="step">
+                    <span class="step-number">4</span>
+                    <div class="step-text">
+                        <strong>A theme token</strong>
+                        <code>$bit-color-border-tertiary</code>
+                        <span>in your own class</span>
+                    </div>
+                </li>
+                <li class="step never">
+                    <span class="step-number"><BitIcon IconName="@BitIconName.Blocked2" /></span>
+                    <div class="step-text">
+                        <strong>Never</strong>
+                        <code>.bit-dlg-okb</code>
+                        <span>its own <code>.bit-*</code> classes, private <code>--bit-&lt;abbr&gt;-*</code> variables, <code>thead</code>, <code>td</code></span>
+                    </div>
+                </li>
+            </ol>
+            break;
+    }
+</div>

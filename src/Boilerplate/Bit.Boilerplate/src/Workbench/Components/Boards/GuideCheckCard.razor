@@ -1,0 +1,29 @@
+@inherits WorkbenchComponentBase
+
+<div class="check @(Picked is null ? null : "answered")">
+    <span class="check-kicker"><BitIcon IconName="@BitIconName.Lightbulb" />@Kicker</span>
+    <BitText Element="h3" Class="check-question">@Check.Question</BitText>
+    <ul class="options">
+        @foreach (var option in Options)
+        {
+            var state = Picked is null ? null : option.IsRight ? "right" : option.Id == Picked ? "wrong" : "other";
+            <li>
+                <BitButton Variant="BitVariant.Outline" Color="BitColor.SecondaryBackground" FullWidth
+                           Class="@($"option {state}")" AriaLabel="@option.Text"
+                           OnClick="() => store.Answer(Guide, Check.Id, option.Id)">
+                    <span class="option-mark" aria-hidden="true">
+                        <BitIcon IconName="@(state is "right" ? BitIconName.CheckMark : state is "wrong" ? BitIconName.Cancel : BitIconName.CircleRing)" />
+                    </span>
+                    <span class="option-text">
+                        <span class="@(option.IsCode ? "option-code" : null)" dir="@(option.IsCode ? "ltr" : null)">@option.Text</span>
+                        @if (state is "right" || state is "wrong")
+                        {
+                            <span class="option-why">@option.Why</span>
+                        }
+                    </span>
+                </BitButton>
+            </li>
+        }
+    </ul>
+    <p class="check-result" role="status">@Result</p>
+</div>

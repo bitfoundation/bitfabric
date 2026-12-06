@@ -952,13 +952,13 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="EnablePasswordless" xml:space="preserve">
     <value>Enable passwordless sign-in</value>
   </data>
-    <data name="EnablePasswordlessSucsessMessage" xml:space="preserve">
+    <data name="EnablePasswordlessSuccessMessage" xml:space="preserve">
     <value>Passwordless sign-in enabled successfully</value>
   </data>
     <data name="DisablePasswordless" xml:space="preserve">
     <value>Disable passwordless sign-in</value>
   </data>
-    <data name="DisablePasswordlessSucsessMessage" xml:space="preserve">
+    <data name="DisablePasswordlessSuccessMessage" xml:space="preserve">
     <value>Passwordless sign-in disabled successfully</value>
   </data>
     <data name="Clear" xml:space="preserve">

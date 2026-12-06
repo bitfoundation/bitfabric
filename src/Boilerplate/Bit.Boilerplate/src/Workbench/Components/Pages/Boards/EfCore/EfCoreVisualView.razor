@@ -1,0 +1,90 @@
+@*+:cnd:noEmit*@
+@inherits WorkbenchComponentBase
+
+<div class="visual">
+    @switch (Kind)
+    {
+        case EfCoreVisuals.Context:
+            <div class="gather">
+                <div class="gather-sources">
+                    @foreach (var (entity, configuration) in Features)
+                    {
+                        <div class="feature">
+                            <span class="feature-file"><BitIcon IconName="@BitIconName.Product" />@entity</span>
+                            <span class="feature-file soft"><BitIcon IconName="@BitIconName.Settings" />@configuration</span>
+                        </div>
+                    }
+                </div>
+                <span class="arrow" aria-hidden="true"><span class="arrow-label">found by</span><span class="arrow-line"></span></span>
+                <div class="hub">
+                    <BitIcon IconName="@BitIconName.Database" />
+                    <strong>AppDbContext</strong>
+                    <span>a DbSet per table</span>
+                </div>
+                <span class="arrow" aria-hidden="true"><span class="arrow-label">maps to</span><span class="arrow-line"></span></span>
+                <div class="tables">
+                    @foreach (var table in Tables)
+                    {
+                        <span class="table-chip"><BitIcon IconName="@BitIconName.Table" />@table</span>
+                    }
+                </div>
+            </div>
+            break;
+
+        case EfCoreVisuals.Race:
+            <div class="race">
+                <div class="race-row">
+                    <span class="who">Ana</span>
+                    <span class="beat"><span>opens it, <code>Version = 3</code></span></span>
+                    <span class="beat ok"><BitIcon IconName="@BitIconName.CheckMark" /><span>saves first: row is now <code>Version = 4</code></span></span>
+                </div>
+                <div class="race-row">
+                    <span class="who">Ben</span>
+                    <span class="beat"><span>opens it, <code>Version = 3</code></span></span>
+                    <span class="beat fail"><BitIcon IconName="@BitIconName.Blocked2" /><span>saves with <code>3</code>: no row matches, a conflict</span></span>
+                </div>
+            </div>
+            break;
+
+        case EfCoreVisuals.Loop:
+            <ol class="loop">
+                <li><span class="loop-n">1</span><strong>Change the model</strong><span>an entity or a configuration</span></li>
+                <li><span class="loop-n">2</span><strong>Add a migration</strong><code>bit migration add &lt;Name&gt;</code></li>
+                <li><span class="loop-n">3</span><strong>Start the app</strong><span>it applies it @EfCoreFacts.AppliedWhen</span></li>
+            </ol>
+            break;
+
+        case EfCoreVisuals.Places:
+            <div class="places">
+                @foreach (var place in EfCoreFacts.MigrationPlaces)
+                {
+                    <div class="place">
+                        <span class="place-icon"><BitIcon IconName="@place.IconName" /></span>
+                        <span class="place-where">@place.Where</span>
+                        <span class="place-who">@place.Who</span>
+                        <span class="place-how" dir="ltr">@place.How</span>
+                    </div>
+                }
+            </div>
+            break;
+
+        case EfCoreVisuals.Deploy:
+            <ol class="deploy">
+                <li class="deploy-step">
+                    <strong>Migrations container</strong>
+                    <span>applies the new migrations</span>
+                    <span class="deploy-fail"><BitIcon IconName="@BitIconName.Undo" /><span>Fails here: their <code>Down</code> runs</span></span>
+                </li>
+                <li class="deploy-step">
+                    <strong>New version starts</strong>
+                    <span>and may take requests</span>
+                    <span class="deploy-fail warn"><BitIcon IconName="@BitIconName.Warning" /><span>Fails from here: the old version runs on the new schema</span></span>
+                </li>
+                <li class="deploy-step">
+                    <strong>Old version stops</strong>
+                    <span>the deployment is done</span>
+                </li>
+            </ol>
+            break;
+    }
+</div>

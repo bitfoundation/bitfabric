@@ -6,7 +6,7 @@ namespace Boilerplate.Server.Api.Infrastructure.Services;
 
 /// <summary>
 /// An Apple .p8 key (Sign in with Apple's or APNs') in a setting: the whole AuthKey_&lt;key id&gt;.p8, or only its body on one
-/// line, as a CD secret has to carry it (See .docs/16).
+/// line, as a CD secret has to carry it.
 /// </summary>
 public static partial class AppleP8Key
 {

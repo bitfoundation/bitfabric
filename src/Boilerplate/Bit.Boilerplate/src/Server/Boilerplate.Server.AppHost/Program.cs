@@ -197,10 +197,10 @@ if (builder.ExecutionContext.IsRunMode) // The following project is only added f
             .WithExplicitStart();
     }
 
-    // Without Docker or Podman the projects still run, only the containers are missing. See `.docs/20- .NET Aspire.md`.
+    // Without Docker or Podman the projects still run, only the containers are missing.
     builder.RunWithoutContainerRuntime();
 
-    // Keeps the containers alive between runs and stops them once the app host hasn't run for 15 minutes. See `.docs/20- .NET Aspire.md`.
+    // Keeps the containers alive between runs and stops them once the app host hasn't run for 15 minutes.
     builder.UsePersistentContainers();
 
     builder.RemoveWildcardEndpoints();

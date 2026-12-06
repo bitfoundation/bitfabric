@@ -1,0 +1,8 @@
+@inherits WorkbenchComponentBase
+
+@* WebAuthn and passwordless sign-in, as a guided tour (GuideTour, the doc-boards skill). *@
+<GuideTour Title="WebAuthn and passwordless sign-in" IconName="@BitIconName.Fingerprint"
+           Lead="How users sign in with a fingerprint, a face or a PIN on the web and in the apps, and how to change it without opening a hole."
+           Stops="WebAuthnTourFacts.Stops" Recap="WebAuthnTourFacts.Recap" Sources="WebAuthnFacts.Sources">
+    <Visual Context="kind"><WebAuthnVisualView Kind="@kind" /></Visual>
+</GuideTour>

@@ -1,0 +1,122 @@
+@inherits WorkbenchComponentBase
+
+<div class="visual">
+    @switch (Kind)
+    {
+        case CiCdVisuals.Pipeline:
+            <ol class="tiers">
+                @foreach (var tier in CiCdFacts.Pipeline)
+                {
+                    <li class="tier">
+                        <span class="out-label">@tier.Label</span>
+                        <div class="jobs">
+                            @foreach (var job in tier.Jobs)
+                            {
+                                <div class="job @(job.IsOff ? "off" : null)">
+                                    <span class="job-head">
+                                        <code class="job-name">@JobName(job.Name)</code>
+                                        @if (job.IsOff)
+                                        {
+                                            <span class="badge">off</span>
+                                        }
+                                    </span>
+                                    <span class="job-where">@job.Where</span>
+                                    <span class="job-note">@job.Note</span>
+                                </div>
+                            }
+                        </div>
+                    </li>
+                }
+            </ol>
+            break;
+
+        case CiCdVisuals.Lanes:
+            <div class="lanes">
+                @foreach (var lane in CiCdFacts.Lanes)
+                {
+                    <div class="lane">
+                        <span class="lane-title"><span class="step-icon"><BitIcon IconName="@lane.IconName" /></span>@lane.Title</span>
+                        <ol class="lane-steps">
+                            @foreach (var step in lane.Steps)
+                            {
+                                <li class="lane-step">
+                                    <strong>@step.Label</strong>
+                                    @if (step.Detail is not null)
+                                    {
+                                        <span class="lane-detail">@step.Detail</span>
+                                    }
+                                </li>
+                            }
+                        </ol>
+                    </div>
+                }
+            </div>
+            break;
+        @*#if (aspire == true)*@
+
+        case CiCdVisuals.Deploy:
+            <div class="deploy">
+                <div class="deploy-row deploy-heads">
+                    <span class="out-label">Step</span>
+                    <span class="out-label">Users reach</span>
+                </div>
+                @foreach (var step in CiCdFacts.DeploySteps)
+                {
+                    <div class="deploy-row">
+                        <span class="deploy-step">
+                            <span class="step-icon"><BitIcon IconName="@step.IconName" /></span>
+                            <span class="deploy-text">
+                                <strong>@step.Name</strong>
+                                <span class="deploy-note">@step.Note</span>
+                            </span>
+                        </span>
+                        <span class="serving @step.Serving.ToString().ToLowerInvariant()"><span class="serving-lead">Users reach </span>@ServingLabel(step.Serving)</span>
+                    </div>
+                }
+            </div>
+            break;
+
+        case CiCdVisuals.Setting:
+            <div class="setting">
+                <div class="chips" role="group" aria-label="A setting">
+                    @for (var i = 0; i < CiCdFacts.Settings.Length; i++)
+                    {
+                        var index = i;
+                        var item = CiCdFacts.Settings[i];
+                        <BitButton Size="BitSize.Small" Variant="@(Picked == index ? BitVariant.Fill : BitVariant.Outline)"
+                                   OnClick="() => store.PickSetting(index)">@ChipLabel(item)</BitButton>
+                    }
+                </div>
+                <div class="setting-out">
+                    <div class="setting-part">
+                        <span class="out-label">@Setting.App, in appsettings.json</span>
+                        <span class="segments">
+                            @foreach (var part in Setting.Key.Split(':'))
+                            {
+                                <code class="segment">@part</code>
+                            }
+                        </span>
+                        <span class="setting-file">@Setting.File</span>
+                    </div>
+                    <BitIcon Class="setting-arrow" IconName="@BitIconName.ChevronDown" />
+                    <div class="setting-part">
+                        <span class="out-label">Its @(Setting.IsSecret ? "secret" : "variable") in GitHub</span>
+                        <span class="segments">
+                            @for (var i = 0; i < NameParts.Length; i++)
+                            {
+                                if (i > 0)
+                                {
+                                    <span class="joint">__</span>
+                                }
+                                <code class="segment @(i == 0 ? "app" : null)">@NameParts[i]</code>
+                            }
+                        </span>
+                        <span class="setting-file">@NameParts[0] names the app; the rest is the key, one part each</span>
+                    </div>
+                    <code class="setting-command">@Command</code>
+                </div>
+            </div>
+            break;
+        @*#endif*@
+    }
+</div>

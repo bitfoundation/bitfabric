@@ -1,0 +1,285 @@
+@import '../../../../../Client/Boilerplate.Client.Core/Styles/abstracts/_media-queries.scss';
+@import '../../../../../Client/Boilerplate.Client.Core/Styles/abstracts/_bit-css-variables.scss';
+
+// Calm: the theme's neutrals on a dotted canvas, and the board's tone for what the reader acts on.
+.visual {
+    padding: calc(#{$bit-spacing-card-lg} * 1.5);
+    border-radius: calc(#{$bit-shape-radius-2xl} * 1.5);
+    border: 1px solid $bit-color-border-tertiary;
+    background: radial-gradient(color-mix(in srgb, #{$bit-color-foreground-primary} 7%, transparent) 1px, transparent 1.5px) 0 0 / 1.375rem 1.375rem,
+                $bit-color-background-secondary;
+
+    @include lt-md {
+        padding: $bit-spacing-card-lg;
+    }
+}
+
+code {
+    font-size: 0.875em;
+    font-family: $bit-typography-font-family-mono;
+}
+
+.chip {
+    display: inline-flex;
+    min-width: 0;
+    max-width: 100%;
+    height: 2rem;
+    padding: 0 0.625rem;
+    align-items: center;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 0.8125rem;
+    border-radius: $bit-shape-radius-lg;
+    border: 1px solid $bit-color-border-tertiary;
+    background-color: $bit-color-background-primary;
+
+    &.on {
+        border-color: color-mix(in srgb, var(--tone) 55%, transparent);
+    }
+
+    &.more {
+        border-style: dashed;
+        color: $bit-color-foreground-tertiary;
+        background-color: transparent;
+    }
+
+    &.quote {
+        font-style: italic;
+        color: $bit-color-foreground-secondary;
+    }
+
+    &.big {
+        height: 2.5rem;
+        font-size: 0.9375rem;
+    }
+}
+
+// ---- Pick: three steps side by side, stacked on a phone.
+.pick {
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    list-style: none;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    @include lt-md {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.pick-step {
+    gap: 0.375rem;
+    display: flex;
+    padding: $bit-spacing-card-lg;
+    flex-direction: column;
+    border-radius: $bit-shape-radius-2xl;
+    border: 1px solid $bit-color-border-tertiary;
+    background-color: $bit-color-background-primary;
+}
+
+.pick-num,
+.map-num {
+    display: flex;
+    width: 1.75rem;
+    height: 1.75rem;
+    flex-shrink: 0;
+    font-weight: 700;
+    font-size: 0.8125rem;
+    align-items: center;
+    border-radius: 50%;
+    justify-content: center;
+    color: var(--tone);
+    background-color: color-mix(in srgb, var(--tone) 14%, transparent);
+}
+
+.pick-title {
+    font-weight: 700;
+    font-size: 0.9375rem;
+}
+
+.pick-line {
+    flex-grow: 1;
+    font-size: 0.8125rem;
+    color: $bit-color-foreground-secondary;
+}
+
+.pick-chips {
+    gap: 0.375rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.pick-or {
+    font-size: 0.75rem;
+    color: $bit-color-foreground-tertiary;
+}
+
+// ---- Map: ai-dlc's phases as rows, the skills each one calls on the right.
+.map {
+    gap: 0.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.map-legend {
+    gap: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 0.75rem;
+    padding-bottom: 0.25rem;
+    color: $bit-color-foreground-secondary;
+
+    > span {
+        gap: 0.375rem;
+        display: inline-flex;
+        align-items: center;
+    }
+}
+
+.dot {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    border: 1px solid $bit-color-border-secondary;
+
+    &.short {
+        border-color: var(--tone);
+        background-color: var(--tone);
+    }
+}
+
+.map-row {
+    gap: 0.75rem;
+    display: grid;
+    padding: 0.625rem 0.75rem;
+    align-items: center;
+    border-radius: $bit-shape-radius-xl;
+    border: 1px solid $bit-color-border-tertiary;
+    background-color: $bit-color-background-primary;
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+
+    &.short {
+        box-shadow: inset 0.25rem 0 0 var(--tone);
+    }
+
+    @include lt-md {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+}
+
+.map-text {
+    gap: 0.125rem;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+}
+
+.map-name {
+    font-weight: 700;
+    font-size: 0.875rem;
+}
+
+.map-what {
+    font-size: 0.75rem;
+    color: $bit-color-foreground-secondary;
+}
+
+.map-skills {
+    gap: 0.375rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+
+    @include lt-md {
+        grid-column: 2;
+        justify-content: flex-start;
+    }
+}
+
+.map-none {
+    font-size: 0.75rem;
+    color: $bit-color-foreground-tertiary;
+}
+
+// ---- Files: the one file on top, the four ways tools reach it below.
+.files {
+    gap: 0.75rem;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.files-main {
+    gap: 0.375rem;
+    display: flex;
+    max-width: 100%;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+.files-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $bit-color-foreground-tertiary;
+}
+
+.files-also {
+    font-size: 0.75rem;
+    color: $bit-color-foreground-secondary;
+}
+
+.files-arrow {
+    --bit-Icon-size: 1.25rem;
+    --bit-Icon-color: var(--tone);
+}
+
+.files-readers {
+    gap: 0.625rem;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    @include lt-lg {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include lt-md {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.reader {
+    gap: 0.375rem;
+    display: flex;
+    padding: 0.875rem;
+    flex-direction: column;
+    border-radius: $bit-shape-radius-2xl;
+    border: 1px solid $bit-color-border-tertiary;
+    background-color: $bit-color-background-primary;
+}
+
+.reader-who {
+    font-weight: 700;
+    font-size: 0.8125rem;
+}
+
+.reader-how {
+    font-size: 0.75rem;
+    color: $bit-color-foreground-secondary;
+}
+
+// A path in a reader's card wraps rather than being cut, so the whole path stays readable.
+.reader .chip,
+.pick .chip.on {
+    height: auto;
+    min-height: 2rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding: 0.375rem 0.625rem;
+}

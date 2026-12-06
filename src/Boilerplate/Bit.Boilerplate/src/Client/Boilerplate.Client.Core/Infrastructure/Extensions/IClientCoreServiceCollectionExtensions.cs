@@ -35,13 +35,17 @@ public static partial class IClientCoreServiceCollectionExtensions
                 // A BevTools attached on demand shows in its Logs panel what was logged before it too: a support session
                 // opens it after the problem, not before.
                 options.AutoStart = BevToolsAutoStart.Logs;
+                // Loaded with Bit.BevTools, for AppBevTools' Belemetry Support panel.
+                options.AdditionalAssemblies.Add("Bit.BevTools.Belemetry");
                 // A lambda, so this method names no Bit.BevTools type: its body is compiled once Bit.BevTools is loaded.
                 options.ConfigureBevTools(static bevToolsOptions => AppBevTools.Configure((BevToolsOptions)bevToolsOptions));
             });
             services.AddBitBelemetryServices(options =>
             {
                 options.Consent.Default = ConsentService.TelemetryWithoutAnalytics;
-                options.Diagnostics.Enabled = bevToolsAtStartup;
+                // Wherever BevTools can be opened outside Production, so its Support panel holds what happened before a support
+                // session opened it.
+                options.Diagnostics.Enabled = bevToolsAtStartup || (AppPlatform.IsBrowser && AppEnvironment.IsProduction() is false);
                 // Where the app runs on the user's device. Prerendering and Blazor Server run on the server, whose own
                 // registration samples (See ConfigureTelemetry).
                 if (AppPlatform.IsBlazorHybridOrBrowser)
@@ -49,10 +53,6 @@ public static partial class IClientCoreServiceCollectionExtensions
                     options.AddProcessor(new AppBelemetryProcessor(exportEverything: AppEnvironment.IsDevelopment(), sampleLogs: true));
                 }
             });
-            if (bevToolsAtStartup)
-            {
-                services.AddBevToolsBelemetry();
-            }
             services.AddScoped<SignInModalService>();
             services.AddScoped<AccountSwitchService>();
             services.AddScoped<ImageEditorService>();
@@ -154,13 +154,6 @@ public static partial class IClientCoreServiceCollectionExtensions
             //#endif
 
             return services;
-        }
-
-        // Apart, so the startup code names no Bit.BevTools type: the browser lazy loads it outside Development
-        [MethodImpl(MethodImplOptions.NoInlining)]
-        private void AddBevToolsBelemetry()
-        {
-            services.AddBitBevToolsBelemetry();
         }
 
         //#if (offlineDb == true)

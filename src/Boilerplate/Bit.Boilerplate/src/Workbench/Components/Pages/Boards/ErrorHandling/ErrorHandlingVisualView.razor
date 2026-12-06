@@ -1,0 +1,165 @@
+@inherits WorkbenchComponentBase
+
+<div class="visual">
+    @switch (Kind)
+    {
+        case ErrorHandlingVisuals.Outcomes:
+            <p class="visual-lead">The same message box, three exceptions. What the user reads, and what the log calls it:</p>
+            <div class="outcomes">
+                <div class="outcome">
+                    <span class="outcome-name">Known, anywhere</span>
+                    <div class="box">
+                        <strong class="box-title">Error</strong>
+                        <span class="box-text">Expired token.</span>
+                    </div>
+                    <span class="outcome-log">Logged as <strong>Error</strong></span>
+                </div>
+                <div class="outcome bug">
+                    <span class="outcome-name">Unknown, in Production</span>
+                    <div class="box">
+                        <strong class="box-title">Error</strong>
+                        <span class="box-text">Unknown error has occurred</span>
+                    </div>
+                    <span class="outcome-log">Logged as <strong>Critical</strong>, with its details</span>
+                </div>
+                <div class="outcome bug">
+                    <span class="outcome-name">Unknown, in Development</span>
+                    <div class="box">
+                        <strong class="box-title">Error</strong>
+                        <code class="box-text box-trace">System.NullReferenceException: Object reference not set to an instance of an object.
+   at MyComponent.OnInitAsync() ...</code>
+                    </div>
+                    <span class="outcome-log">Logged as <strong>Critical</strong></span>
+                </div>
+            </div>
+            break;
+
+        case ErrorHandlingVisuals.Family:
+            <div class="family">
+                <div class="family-root"><code>KnownException</code><span>its message is for the user</span></div>
+                <div class="family-branches">
+                    <div class="branch">
+                        <span class="branch-name"><code>RestException</code>: an HTTP status</span>
+                        <ul class="members">
+                            @foreach (var member in ErrorHandlingFacts.RestFamily)
+                            {
+                                <li class="member">
+                                    <span class="member-status">@member.Status</span>
+                                    <span class="member-text"><code>@member.Name</code><span>@member.When</span></span>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                    <div class="branch">
+                        <span class="branch-name">Straight from <code>KnownException</code>: no status</span>
+                        <ul class="members">
+                            @foreach (var member in ErrorHandlingFacts.DirectFamily)
+                            {
+                                <li class="member">
+                                    <span class="member-status none">none</span>
+                                    <span class="member-text"><code>@member.Name</code><span>@member.When</span></span>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+                <div class="member other">
+                    <span class="member-status none">500</span>
+                    <span class="member-text"><strong>Any other exception</strong><span>not a KnownException: unknown, a bug, logged as Critical</span></span>
+                </div>
+            </div>
+            break;
+
+        case ErrorHandlingVisuals.Journey:
+            <ol class="journey">
+                @foreach (var step in ErrorHandlingFacts.Journey)
+                {
+                    <li class="journey-step @step.Where.ToLowerInvariant()">
+                        <span class="journey-where">@step.Where</span>
+                        <code class="journey-who">@step.Who</code>
+                        <span class="journey-what">@step.What</span>
+                    </li>
+                }
+            </ol>
+            break;
+
+        case ErrorHandlingVisuals.Data:
+            <div class="lands" role="table" aria-label="Where the values land">
+                <div class="lands-row lands-head" role="row">
+                    <span role="columnheader"></span>
+                    <span role="columnheader">The server's log</span>
+                    <span role="columnheader">The response</span>
+                    <span role="columnheader">The client's exception</span>
+                </div>
+                <div class="lands-row" role="row">
+                    <code role="rowheader">.WithData("UserId", user.Id)</code>
+                    <span role="cell" class="yes"><BitIcon IconName="@BitIconName.CheckMark" /> <span class="lands-where">The server's log:</span> in the entry's scope</span>
+                    <span role="cell" class="no"><BitIcon IconName="@BitIconName.Cancel" /> <span class="lands-where">The response:</span> never</span>
+                    <span role="cell" class="no"><BitIcon IconName="@BitIconName.Cancel" /> <span class="lands-where">The client's exception:</span> never</span>
+                </div>
+                <div class="lands-row" role="row">
+                    <code role="rowheader">.WithExtensionData("TryAgainIn", tryAgainIn)</code>
+                    <span role="cell" class="yes"><BitIcon IconName="@BitIconName.CheckMark" /> <span class="lands-where">The server's log:</span> in the entry's scope</span>
+                    <span role="cell" class="yes"><BitIcon IconName="@BitIconName.CheckMark" /> <span class="lands-where">The response:</span> a top-level member</span>
+                    <span role="cell" class="yes"><BitIcon IconName="@BitIconName.CheckMark" /> <span class="lands-where">The client's exception:</span> TryGetExtensionDataValue</span>
+                </div>
+            </div>
+            break;
+
+        case ErrorHandlingVisuals.Display:
+            <div class="screens">
+                <div class="screen">
+                    <span class="screen-name">Interrupting: a message box</span>
+                    <div class="box raised">
+                        <strong class="box-title">Error</strong>
+                        <span class="box-text">Expired token.</span>
+                        <span class="box-ok">OK</span>
+                    </div>
+                </div>
+                <div class="screen">
+                    <span class="screen-name">Non-interrupting: a snack bar</span>
+                    <div class="snack">
+                        <BitIcon IconName="@BitIconName.ErrorBadge" />
+                        <span class="snack-text"><strong>Boilerplate</strong><span>Unable to connect to server.</span></span>
+                        <BitIcon IconName="@BitIconName.Cancel" />
+                    </div>
+                    <span class="screen-note">goes away by itself</span>
+                </div>
+            </div>
+            break;
+
+        case ErrorHandlingVisuals.Boundary:
+            <div class="page">
+                <strong class="page-title">Oops, something went wrong...</strong>
+                <span class="page-text">A known exception's message shows here.</span>
+                <code class="page-trace">In Development, the whole exception shows here.</code>
+                <div class="page-actions">
+                    <span class="page-button">Home</span>
+                    <span class="page-button">Refresh</span>
+                    <span class="page-button">Recover</span>
+                    <span class="page-icon" title="Diagnostic"><BitIcon IconName="@BitIconName.Diagnostic" /></span>
+                </div>
+            </div>
+            break;
+
+        case ErrorHandlingVisuals.Handlers:
+            <div class="tree">
+                <div class="node root"><code>SharedExceptionHandler</code><span>Shared: what they all share</span></div>
+                <div class="tree-children">
+                    <div class="tree-branch">
+                        <div class="node"><code>ApiServerExceptionHandler</code><span>Server.Api: the api's errors, logged and written as problem details</span></div>
+                    </div>
+                    <div class="tree-branch">
+                        <div class="node"><code>ClientExceptionHandlerBase</code><span>Client.Core: logs with the app's context, and shows</span></div>
+                        <div class="tree-children leaves">
+                            @foreach (var handler in ErrorHandlingFacts.ClientHandlers)
+                            {
+                                <div class="node leaf"><code>@handler.Name</code><span>@handler.Project: @handler.Runs</span></div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+            break;
+    }
+</div>

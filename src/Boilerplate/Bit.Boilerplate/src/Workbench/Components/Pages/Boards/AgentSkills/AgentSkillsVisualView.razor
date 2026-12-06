@@ -1,0 +1,86 @@
+@inherits WorkbenchComponentBase
+
+<div class="visual">
+    @switch (Kind)
+    {
+        case AgentSkillsVisuals.Pick:
+            <ol class="pick">
+                <li class="pick-step">
+                    <span class="pick-num">1</span>
+                    <span class="pick-title">The session starts</span>
+                    <span class="pick-line">The agent holds every skill's name and description, nothing more.</span>
+                    <span class="pick-chips">
+                        <code class="chip">ai-dlc</code><code class="chip">write-tests</code><code class="chip">review</code><code class="chip more">+13</code>
+                    </span>
+                </li>
+                <li class="pick-step">
+                    <span class="pick-num">2</span>
+                    <span class="pick-title">You ask</span>
+                    <span class="pick-line">A slash names the skill; a plain task is matched to a description.</span>
+                    <span class="pick-chips">
+                        <code class="chip on">/write-tests</code><span class="pick-or">or</span><span class="chip quote">"cover the cancellation rules"</span>
+                    </span>
+                </li>
+                <li class="pick-step">
+                    <span class="pick-num">3</span>
+                    <span class="pick-title">It reads the whole skill</span>
+                    <span class="pick-line">Then follows that playbook instead of improvising.</span>
+                    <span class="pick-chips">
+                        <code class="chip on">.github/agents/write-tests.agent.md</code>
+                    </span>
+                </li>
+            </ol>
+            break;
+
+        case AgentSkillsVisuals.Map:
+            <div class="map">
+                <div class="map-legend">
+                    <span><span class="dot full"></span>Full track: every phase</span>
+                    <span><span class="dot short"></span>Short track too</span>
+                </div>
+                @foreach (var phase in AgentSkillsFacts.Phases)
+                {
+                    <div class="map-row @(phase.ShortTrack ? "short" : null)">
+                        <span class="map-num">@phase.Number</span>
+                        <span class="map-text">
+                            <span class="map-name">@phase.Name</span>
+                            <span class="map-what">@phase.What</span>
+                        </span>
+                        <span class="map-skills">
+                            @if (phase.Skills.Length == 0)
+                            {
+                                <span class="map-none">ai-dlc itself</span>
+                            }
+                            @foreach (var skill in phase.Skills)
+                            {
+                                <code class="chip on">@skill</code>
+                            }
+                        </span>
+                    </div>
+                }
+            </div>
+            break;
+
+        case AgentSkillsVisuals.Files:
+            <div class="files">
+                <div class="files-main">
+                    <span class="files-label">The skill, the one file to edit</span>
+                    <code class="chip on big">.github/agents/&lt;name&gt;.agent.md</code>
+                    <span class="files-also">Visual Studio lists it as <code>@@&lt;name&gt;</code></span>
+                </div>
+                <div class="files-arrow" aria-hidden="true"><BitIcon IconName="@BitIconName.Up" /></div>
+                <span class="files-label">Three stubs that point at it, and the list</span>
+                <div class="files-readers">
+                    @foreach (var reader in AgentSkillsFacts.Readers)
+                    {
+                        <div class="reader">
+                            <code class="chip">@reader.File</code>
+                            <span class="reader-who">@reader.ReadBy</span>
+                            <span class="reader-how">@reader.How</span>
+                        </div>
+                    }
+                </div>
+            </div>
+            break;
+    }
+</div>

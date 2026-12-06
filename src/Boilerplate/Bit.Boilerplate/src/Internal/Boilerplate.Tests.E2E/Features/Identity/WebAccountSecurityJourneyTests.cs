@@ -306,7 +306,7 @@ public partial class WebAccountSecurityJourneyTests : AppTestBase
         await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.EnablePasswordless }).ClickAsync();
         await FillElevatedAccessIfPrompted(page, email, mailedBefore, mcp);
 
-        await Expect(BitSnackBarUtils.GetSnackBar(page, AppStrings.EnablePasswordlessSucsessMessage)).ToBeVisibleAsync();
+        await Expect(BitSnackBarUtils.GetSnackBar(page, AppStrings.EnablePasswordlessSuccessMessage)).ToBeVisibleAsync();
         await Expect(page.GetByRole(AriaRole.Button, new() { Name = AppStrings.DisablePasswordless })).ToBeVisibleAsync();
 
         var userId = await GetUserId(page);
@@ -322,7 +322,7 @@ public partial class WebAccountSecurityJourneyTests : AppTestBase
         await page.GoToInApp(AccountSectionUrl);
         await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.DisablePasswordless }).ClickAsync();
 
-        await Expect(BitSnackBarUtils.GetSnackBar(page, AppStrings.DisablePasswordlessSucsessMessage)).ToBeVisibleAsync();
+        await Expect(BitSnackBarUtils.GetSnackBar(page, AppStrings.DisablePasswordlessSuccessMessage)).ToBeVisibleAsync();
         await Expect(page.GetByRole(AriaRole.Button, new() { Name = AppStrings.EnablePasswordless })).ToBeVisibleAsync();
 
         // 4. The credential is gone from the server, not merely forgotten by this browser - the message above shows

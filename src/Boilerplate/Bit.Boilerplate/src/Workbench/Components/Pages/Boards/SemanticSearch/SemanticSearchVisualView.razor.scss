@@ -1,0 +1,369 @@
+@import '../../../../../Client/Boilerplate.Client.Core/Styles/abstracts/_media-queries.scss';
+@import '../../../../../Client/Boilerplate.Client.Core/Styles/abstracts/_bit-css-variables.scss';
+
+// Calm: the theme's neutrals on a dotted canvas, the board's tone for what a vector search keeps.
+.visual {
+    padding: calc(#{$bit-spacing-card-lg} * 1.5);
+    border-radius: calc(#{$bit-shape-radius-2xl} * 1.5);
+    border: 1px solid $bit-color-border-tertiary;
+    background: radial-gradient(color-mix(in srgb, #{$bit-color-foreground-primary} 7%, transparent) 1px, transparent 1.5px) 0 0 / 1.375rem 1.375rem,
+                $bit-color-background-secondary;
+
+    @include lt-md {
+        padding: $bit-spacing-card-lg;
+    }
+}
+
+code {
+    font-size: 0.8125rem;
+    overflow-wrap: anywhere;
+    font-family: $bit-typography-font-family-mono;
+}
+
+small {
+    font-size: 0.75rem;
+    line-height: 1.35;
+    color: $bit-color-foreground-tertiary;
+}
+
+.out-label,
+.match-label {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $bit-color-foreground-tertiary;
+}
+
+// ---- Distances: a search to pick, the seeded cars closest first, a bar for each distance and the threshold's line.
+.distances {
+    gap: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.queries {
+    gap: 0.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.chips {
+    gap: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.query-note {
+    font-size: 0.8125rem;
+    color: $bit-color-foreground-secondary;
+}
+
+.results {
+    gap: 0.375rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.result {
+    gap: 0.75rem;
+    display: grid;
+    align-items: center;
+    padding: 0.625rem 0.875rem;
+    border-radius: $bit-shape-radius-xl;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto;
+    transition: opacity $bit-motion-duration;
+
+    &.within {
+        border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent);
+        background-color: $bit-color-background-primary;
+    }
+
+    &.beyond {
+        opacity: 0.6;
+        border: 1px dashed $bit-color-border-tertiary;
+    }
+
+    @include lt-md {
+        grid-template-columns: minmax(0, 1fr) auto;
+
+        .bar-cell {
+            grid-column: 1 / -1;
+            grid-row: 2;
+        }
+    }
+}
+
+.result-head {
+    padding-block: 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: $bit-color-foreground-secondary;
+
+    small {
+        font-weight: 400;
+    }
+
+    @include lt-md {
+        display: none;
+    }
+}
+
+.match-head {
+    text-align: end;
+}
+
+.product {
+    gap: 0.125rem;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+
+    strong {
+        font-size: 0.875rem;
+    }
+}
+
+.bar-cell {
+    gap: 0.625rem;
+    display: flex;
+    align-items: center;
+}
+
+.bar-track {
+    flex: 1;
+    height: 0.625rem;
+    position: relative;
+    border-radius: $bit-shape-radius-full;
+    background-color: color-mix(in srgb, #{$bit-color-foreground-primary} 8%, transparent);
+}
+
+.bar {
+    height: 100%;
+    display: block;
+    border-radius: $bit-shape-radius-full;
+    transition: width $bit-motion-duration;
+    background-color: $bit-color-foreground-tertiary;
+
+    .within & {
+        background-color: var(--tone);
+    }
+}
+
+.bar-limit {
+    top: -0.25rem;
+    bottom: -0.25rem;
+    width: 2px;
+    position: absolute;
+    background-color: $bit-color-foreground-primary;
+}
+
+.bar-value {
+    min-width: 2.25rem;
+    text-align: end;
+}
+
+.match {
+    gap: 0.375rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    &.yes {
+        --bit-Icon-color: var(--tone);
+    }
+
+    &.no {
+        --bit-Icon-color: #{$bit-color-foreground-tertiary};
+    }
+
+    .match-label {
+        display: none;
+
+        @include lt-md {
+            display: inline;
+        }
+    }
+}
+
+.tally {
+    gap: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.tally-item {
+    font-size: 0.8125rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: $bit-shape-radius-full;
+    color: $bit-color-foreground-secondary;
+    border: 1px solid $bit-color-border-tertiary;
+    background-color: $bit-color-background-primary;
+
+    &.on {
+        color: var(--tone);
+        border-color: color-mix(in srgb, var(--tone) 45%, transparent);
+    }
+}
+
+.disclaimer {
+    margin: 0;
+    font-size: 0.75rem;
+    color: $bit-color-foreground-tertiary;
+}
+
+// ---- Recipe: the texts and their weights, then the steps that make them one vector.
+.recipe {
+    gap: 1rem;
+    display: grid;
+    align-items: start;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+
+    @include lt-md {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.inputs,
+.steps {
+    margin: 0;
+    padding: 0;
+    gap: 0.5rem;
+    display: flex;
+    list-style: none;
+    flex-direction: column;
+}
+
+.input {
+    gap: 0.75rem;
+    display: grid;
+    align-items: center;
+    padding: 0.5rem 0.75rem;
+    border-radius: $bit-shape-radius-xl;
+    border: 1px solid $bit-color-border-tertiary;
+    background-color: $bit-color-background-primary;
+    grid-template-columns: minmax(0, 1fr) 7rem;
+
+    &.optional {
+        border-style: dashed;
+    }
+}
+
+.input-name {
+    gap: 0.125rem;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+}
+
+.weight {
+    gap: 0.5rem;
+    display: flex;
+    align-items: center;
+}
+
+.weight-track {
+    flex: 1;
+    height: 0.5rem;
+    border-radius: $bit-shape-radius-full;
+    background-color: color-mix(in srgb, #{$bit-color-foreground-primary} 8%, transparent);
+}
+
+.weight-bar {
+    height: 100%;
+    display: block;
+    border-radius: $bit-shape-radius-full;
+    background-color: var(--tone);
+}
+
+.step {
+    --bit-Icon-color: var(--tone);
+    gap: 0.625rem;
+    display: flex;
+    position: relative;
+    align-items: center;
+    font-size: 0.8125rem;
+    padding: 0.625rem 0.75rem;
+    border-radius: $bit-shape-radius-xl;
+    color: $bit-color-foreground-secondary;
+    border: 1px solid $bit-color-border-tertiary;
+    background-color: $bit-color-background-primary;
+
+    &:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        width: 2px;
+        height: 0.5rem;
+        bottom: -0.5625rem;
+        inset-inline-start: 1.3rem;
+        background-color: var(--tone);
+    }
+}
+
+.result-step {
+    font-weight: 700;
+    color: $bit-color-foreground-primary;
+    border-color: color-mix(in srgb, var(--tone) 45%, transparent);
+    background-color: color-mix(in srgb, var(--tone) 10%, #{$bit-color-background-primary});
+}
+
+// ---- Rerank: each stage narrower than the last.
+.funnel {
+    margin: 0;
+    padding: 0;
+    gap: 0.5rem;
+    display: flex;
+    list-style: none;
+    align-items: center;
+    flex-direction: column;
+}
+
+.stage {
+    gap: 0.875rem;
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-radius: $bit-shape-radius-xl;
+    border: 1px solid color-mix(in srgb, var(--tone) 35%, transparent);
+    background-color: color-mix(in srgb, var(--tone) 6%, #{$bit-color-background-primary});
+}
+
+// Narrower at each stage; on a phone, a smaller step so the text keeps its room.
+.stage-0 {
+    width: 100%;
+}
+
+.stage-1 {
+    width: 80%;
+
+    @include lt-md {
+        width: 92%;
+    }
+}
+
+.stage-2 {
+    width: 60%;
+    background-color: color-mix(in srgb, var(--tone) 16%, #{$bit-color-background-primary});
+
+    @include lt-md {
+        width: 84%;
+    }
+}
+
+.stage-count {
+    min-width: 3.5rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--tone);
+}
+
+.stage-text {
+    gap: 0.125rem;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+
+    strong {
+        font-size: 0.875rem;
+    }
+}

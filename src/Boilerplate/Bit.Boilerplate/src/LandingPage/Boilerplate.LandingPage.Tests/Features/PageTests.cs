@@ -1,5 +1,7 @@
 //+:cnd:noEmit
+using System.Reflection;
 using System.Xml.Linq;
+using Microsoft.AspNetCore.Components;
 using Boilerplate.LandingPage.Client.Infrastructure.Services;
 using Microsoft.Extensions.Logging;
 
@@ -10,6 +12,7 @@ public class PageTests
 {
     private static readonly Regex scriptTagWithSource = new(@"<script[^>]*\ssrc=");
     private static readonly XNamespace sitemapNamespace = "http://www.sitemaps.org/schemas/sitemap/0.9";
+    private const string noIndexTag = "<meta name=\"robots\" content=\"noindex\"";
     private static readonly string[] headTags = ["<title>", "name=\"description\"", "rel=\"canonical\"", "property=\"og:title\"", "name=\"twitter:card\"", .. LandingCultures.InvariantGlobalization ? Array.Empty<string>() : ["hreflang=\"x-default\""]];
 
     private const string googlebot = "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)";
@@ -62,6 +65,9 @@ public class PageTests
             var persian = new Uri(url).AbsolutePath.StartsWith("/fa-IR", StringComparison.Ordinal);
             if (html.Contains(persian ? "<html lang=\"fa-IR\" dir=\"rtl\"" : "<html lang=\"en-US\" dir=\"ltr\"", StringComparison.Ordinal) is false)
                 failures.Add($"{url} has the wrong language or direction");
+
+            if (html.Contains(noIndexTag, StringComparison.Ordinal))
+                failures.Add($"{url} is noindex");
 
             if (Regex.Count(html, "<h1[ >]") is not 1)
                 failures.Add($"{url} has {Regex.Count(html, "<h1[ >]")} h1 elements");
@@ -136,6 +142,32 @@ public class PageTests
 
         Assert.DoesNotContain(url => url.Contains("/waitlist/", StringComparison.Ordinal), urls, "The waitlist's confirm and unsubscribe pages are noindex.");
         Assert.DoesNotContain(url => url.EndsWith(LandingRoutes.NotFound, StringComparison.Ordinal), urls);
+    }
+
+    /// <summary>
+    /// The sitemap leaves a page out by its <see cref="NoIndexAttribute"/>, while the robots meta tag comes from the
+    /// page's own head, so the two have to agree on every page.
+    /// </summary>
+    [TestMethod]
+    public async Task EveryNoIndexPage_Should_BeMarkedSoTheSitemapLeavesItOut()
+    {
+        List<string> failures = [];
+
+        var pages = typeof(LandingRoutes).Assembly.ExportedTypes
+            .SelectMany(type => type.GetCustomAttributes<RouteAttribute>().Select(route => (Type: type, route.Template)))
+            .Where(page => page.Template.Contains('{') is false);
+
+        foreach (var (type, template) in pages)
+        {
+            using var response = await client.GetAsync(template);
+            var rendersNoIndex = (await response.Content.ReadAsStringAsync()).Contains(noIndexTag, StringComparison.Ordinal);
+            var markedNoIndex = type.GetCustomAttribute<NoIndexAttribute>() is not null;
+
+            if (rendersNoIndex != markedNoIndex)
+                failures.Add($"{template} ({type.Name}) {(rendersNoIndex ? "is noindex but not marked [NoIndex]" : "is marked [NoIndex] but indexable")}");
+        }
+
+        Assert.IsEmpty(failures, string.Join(Environment.NewLine, failures));
     }
 
     [TestMethod]

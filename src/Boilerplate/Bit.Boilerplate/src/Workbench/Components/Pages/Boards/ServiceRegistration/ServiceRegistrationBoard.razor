@@ -1,0 +1,8 @@
+@inherits WorkbenchComponentBase
+
+@* Dependency injection and service registration, as a guided tour (GuideTour, the doc-boards skill). *@
+<GuideTour Title="Dependency injection" IconName="@BitIconName.Stack"
+           Lead="Where to register a service so every app that needs it gets it, with the lifetime that keeps each user's state their own."
+           Stops="ServiceRegistrationTourFacts.Stops" Recap="ServiceRegistrationTourFacts.Recap" Sources="ServiceRegistrationFacts.Sources">
+    <Visual Context="kind"><ServiceRegistrationVisualView Kind="@kind" /></Visual>
+</GuideTour>

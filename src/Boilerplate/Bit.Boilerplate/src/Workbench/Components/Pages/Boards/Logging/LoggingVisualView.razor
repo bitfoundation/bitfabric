@@ -1,0 +1,73 @@
+@*+:cnd:noEmit*@
+@inherits WorkbenchComponentBase
+
+<div class="visual">
+    @switch (Kind)
+    {
+        case LoggingVisuals.Pipeline:
+            <div class="pipeline">
+                <div class="column">
+                    <div class="source">
+                        <span class="source-title"><BitIcon IconName="@BitIconName.Server" />The servers</span>
+                        <span class="source-text">Server.Api, Server.Web</span>
+                    </div>
+                    <div class="source">
+                        <span class="source-title"><BitIcon IconName="@BitIconName.Devices3" />The apps</span>
+                        <span class="source-text">Client.Web, Client.Windows, Client.Maui, and the page's own telemetry</span>
+                    </div>
+                </div>
+                <span class="arrow" aria-hidden="true"><span class="arrow-label">logs, traces, metrics</span><span class="arrow-line"></span></span>
+                <div class="hub">
+                    <BitIcon IconName="@BitIconName.Send" />
+                    <strong>bit Belemetry</strong>
+                    <span><code>ConfigureAppTelemetry</code></span>
+                </div>
+                <span class="arrow" aria-hidden="true"><span class="arrow-label">sampled, then to</span><span class="arrow-line"></span></span>
+                <div class="column">
+                    <div class="target">
+                        <strong>OTLP</strong>
+                        <span>the Aspire dashboard, Datadog, New Relic...</span>
+                    </div>
+                    @*#if (appInsights == true)*@
+                    <div class="target">
+                        <strong>Application Insights</strong>
+                        <span>logs, traces and metrics</span>
+                    </div>
+                    @*#endif*@
+                    @*#if (sentry == true)*@
+                    <div class="target">
+                        <strong>Sentry</strong>
+                        <span>errors, as Issues</span>
+                    </div>
+                    @*#endif*@
+                </div>
+            </div>
+            break;
+
+        case LoggingVisuals.Sampling:
+            <ol class="sampling">
+                @foreach (var rule in Rules)
+                {
+                    <li class="rule">
+                        <span class="rule-what">@rule.What</span>
+                        <span class="rule-bar" aria-hidden="true"><span class="rule-fill @(rule.Percent < 100 ? "thin" : null)" style="width:@(rule.Percent)%"></span></span>
+                        <span class="rule-kept">@rule.Kept</span>
+                    </li>
+                }
+            </ol>
+            break;
+
+        case LoggingVisuals.Statuses:
+            <div class="statuses">
+                @foreach (var status in Statuses)
+                {
+                    <div class="status @status.Key">
+                        <span class="status-head"><BitIcon IconName="@status.IconName" /><strong>@status.Name</strong></span>
+                        <span class="status-code"><code>/health</code> answers <strong>@status.Code</strong></span>
+                        <span class="status-when">@status.When</span>
+                    </div>
+                }
+            </div>
+            break;
+    }
+</div>

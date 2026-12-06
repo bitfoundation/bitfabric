@@ -5612,6 +5612,54 @@
     <data name="BoardKindReport" xml:space="preserve">
         <value>Rapports</value>
     </data>
+    <data name="BoardKindGuide" xml:space="preserve">
+        <value>Documentation pour les développeurs et les agents IA</value>
+    </data>
+    <data name="BoardKindGuideNote" xml:space="preserve">
+        <value>Pas technique ? Vous n’avez pas besoin de lire ceci.</value>
+    </data>
+    <data name="DocsStartBoardTitle" xml:space="preserve">
+        <value>Commencez ici</value>
+    </data>
+    <data name="DocsStartBoardSummary" xml:space="preserve">
+        <value>Ce qu’est cette documentation, à qui elle s’adresse et pourquoi vous pouvez la passer si vous n’êtes pas technique.</value>
+    </data>
+    <data name="DocsStartBoardVersion1" xml:space="preserve">
+        <value>Ce qu’est la documentation et à qui elle s’adresse, avec tous les guides dans l’ordre de lecture.</value>
+    </data>
+    <data name="DocsStartLead" xml:space="preserve">
+        <value>La documentation technique de ce projet, un tableau par sujet, écrite pour les développeurs et les agents IA qui travaillent sur son code.</value>
+    </data>
+    <data name="DocsStartSkipTitle" xml:space="preserve">
+        <value>Pas technique ? Vous pouvez la passer</value>
+    </data>
+    <data name="DocsStartSkipText" xml:space="preserve">
+        <value>Vous n’en avez pas besoin pour utiliser, lancer ou publier votre app. Posez votre question à votre agent IA en mots simples : il lit lui-même le code et cette documentation.</value>
+    </data>
+    <data name="DocsStartForTitle" xml:space="preserve">
+        <value>À qui elle s’adresse</value>
+    </data>
+    <data name="DocsStartDevelopers" xml:space="preserve">
+        <value>Développeurs</value>
+    </data>
+    <data name="DocsStartDevelopersText" xml:space="preserve">
+        <value>Nouveaux dans le projet ou dans une de ses parties : chaque guide le parcourt avec le code du projet lui-même.</value>
+    </data>
+    <data name="DocsStartAgents" xml:space="preserve">
+        <value>Agents IA</value>
+    </data>
+    <data name="DocsStartAgentsText" xml:space="preserve">
+        <value>Ils lisent les mêmes faits dans le code du projet, pour que leurs changements suivent la façon de faire de ce projet.</value>
+    </data>
+    <data name="DocsStartHowTitle" xml:space="preserve">
+        <value>Comment fonctionne un guide</value>
+    </data>
+    <data name="DocsStartHowText" xml:space="preserve">
+        <value>De courtes étapes dans l’ordre, le vrai code du projet, une question à chaque étape et un récapitulatif à la fin. Il ne montre que ce avec quoi votre projet a été créé.</value>
+    </data>
+    <data name="DocsStartListTitle" xml:space="preserve">
+        <value>Les guides, dans l’ordre de lecture</value>
+    </data>
     <data name="BoardVersion" xml:space="preserve">
         <value>Version {0}</value>
     </data>

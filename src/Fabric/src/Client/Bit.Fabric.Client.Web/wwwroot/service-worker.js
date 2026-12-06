@@ -31,7 +31,7 @@ function isAppRelativeUrl(pageUrl) {
 
 self.addEventListener('notificationclick', function (event) {
     event.notification.close();
-    const pageUrl = event.notification.data.pageUrl;
+    const pageUrl = event.notification.data?.pageUrl;
     if (pageUrl != null && isAppRelativeUrl(pageUrl)) {
         event.waitUntil(
             clients

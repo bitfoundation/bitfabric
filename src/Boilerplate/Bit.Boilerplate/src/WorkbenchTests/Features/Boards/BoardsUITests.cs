@@ -2,7 +2,7 @@ namespace Boilerplate.WorkbenchTests.Features.Boards;
 
 /// <summary>
 /// The boards an agent builds instead of a long answer in the chat, through the three that ship as examples: the section's own
-/// board lists them by kind, each opens on its own address with every board in the side panel, whose search reads what they
+/// board lists them by kind, with the project's guide boards, each opens on its own address with every board in the side panel, whose search reads what they
 /// say, what the reader changes on one works without the page jumping, a block of any height shows its content once it
 /// scrolls into view, a flow of live screens joined by labeled arrows shows them one at a time and goes full screen, a board
 /// reads in its own language whatever the Workbench's, and the home page and the header lead to them.
@@ -35,6 +35,9 @@ public class BoardsUITests : WorkbenchPageTest
 
     private IFrameLocator Screen(string screenId) => Page.FrameLocator($"iframe[data-screen-id='{screenId}']");
 
+    /// <summary>The guides' first board, on who they are for, and a guide board per topic; the semantic search one only with the options it's about.</summary>
+    private static int Guides => WorkbenchBoardCatalog.Boards.Count(board => board.Kind is WorkbenchBoardKind.Guide);
+
     private ILocator FlowButton(string name) => FlowBar.GetByRole(AriaRole.Button, new() { Name = name, Exact = true });
 
     [TestMethod, EverySurface]
@@ -44,17 +47,41 @@ public class BoardsUITests : WorkbenchPageTest
 
         await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.Boards, Level = 1, Exact = true })).ToBeVisibleAsync();
 
-        await Expect(Page.Locator("a.board-card")).ToHaveCountAsync(3);
-        await Expect(Page.Locator("article.board section.block h2")).ToContainTextAsync([WorkbenchStrings.HomeCtaPromptLabel, WorkbenchStrings.BoardKindHowItWorks, WorkbenchStrings.BoardKindComparison]);
+        Assert.IsGreaterThanOrEqualTo(25, Guides, "Every project has a guide board for each of its guides.");
+
+        await Expect(Page.Locator("a.board-card")).ToHaveCountAsync(3 + Guides);
+        await Expect(Page.Locator("article.board section.block h2")).ToContainTextAsync([WorkbenchStrings.HomeCtaPromptLabel, WorkbenchStrings.BoardKindHowItWorks, WorkbenchStrings.BoardKindComparison, WorkbenchStrings.BoardKindGuide]);
         await Expect(Page.Locator("article.board .prompts blockquote")).ToHaveTextAsync([WorkbenchStrings.BoardsPromptFlow, WorkbenchStrings.BoardsPromptCompare, WorkbenchStrings.BoardsPromptNumbers]);
         await Expect(Kind(WorkbenchStrings.BoardKindHowItWorks).Locator("a.board-card")).ToHaveCountAsync(2);
         await Expect(Kind(WorkbenchStrings.BoardKindHowItWorks).Locator("a.board-card[href='/boards/add-building']")).ToContainTextAsync(WorkbenchStrings.SampleFlowBuildings);
         await Expect(Kind(WorkbenchStrings.BoardKindComparison).Locator("a.board-card")).ToHaveAttributeAsync("href", "/boards/payments");
+        await Expect(Kind(WorkbenchStrings.BoardKindGuide).Locator("a.board-card")).ToHaveCountAsync(Guides);
+        await Expect(Kind(WorkbenchStrings.BoardKindGuide).Locator("a.board-card[href='/boards/efcore']")).ToContainTextAsync("Entity Framework Core");
 
         await Press(Kind(WorkbenchStrings.BoardKindHowItWorks).Locator("a.board-card[href='/boards/deploy']"));
 
         await Expect(Page).ToHaveURLAsync(new Regex("/boards/deploy$"));
         await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.DeployBoardTitle, Level = 1, Exact = true })).ToBeVisibleAsync();
+    }
+
+    [TestMethod, EverySurface]
+    public async Task TheGuides_Should_StartWithWhoTheyAreFor_ThenFollowTheReadingOrder(WorkbenchSurface surface)
+    {
+        await OpenBoards();
+
+        var guides = Kind(WorkbenchStrings.BoardKindGuide);
+
+        await Expect(guides).ToContainTextAsync(WorkbenchStrings.BoardKindGuideNote);
+        await Expect(guides.Locator("a.board-card").Nth(0)).ToHaveAttributeAsync("href", "/boards/docs-start");
+        await Expect(guides.Locator("a.board-card").Nth(1)).ToHaveAttributeAsync("href", "/boards/efcore");
+        await Expect(guides.Locator("a.board-card").Nth(2)).ToHaveAttributeAsync("href", "/boards/dtos-mapperly");
+
+        await Press(guides.Locator("a.board-card[href='/boards/docs-start']"));
+
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.DocsStartBoardTitle, Level = 1, Exact = true })).ToBeVisibleAsync();
+        await Expect(Page.Locator("#skip")).ToContainTextAsync(WorkbenchStrings.DocsStartSkipTitle);
+        await Expect(Page.Locator("ol.guides a.guide")).ToHaveCountAsync(Guides - 1);
+        await Expect(Page.Locator("ol.guides a.guide").First).ToHaveAttributeAsync("href", "/boards/efcore");
     }
 
     [TestMethod, OnDesktops]
@@ -87,7 +114,7 @@ public class BoardsUITests : WorkbenchPageTest
         await Press(SideList.GetByRole(AriaRole.Link, new() { Name = WorkbenchStrings.AllBoards, Exact = true }));
 
         await Expect(Page).ToHaveURLAsync(new Regex("/boards$"));
-        await Expect(Page.Locator("a.board-card")).ToHaveCountAsync(3);
+        await Expect(Page.Locator("a.board-card")).ToHaveCountAsync(3 + Guides);
         await Expect(SideList).ToBeHiddenAsync();
     }
 
@@ -294,6 +321,11 @@ public class BoardsUITests : WorkbenchPageTest
         await Expect(Page.Locator("article.board")).ToHaveAttributeAsync("lang", "en");
         await Expect(Page.Locator("article.board")).ToHaveCSSAsync("direction", "ltr");
 
+        // An English board's code keeps its monospace font there too.
+        await OpenBoards("/efcore");
+
+        await Expect(Page.Locator("article.board pre").First).ToHaveCSSAsync("font-family", new Regex("monospace$"));
+
         // The deploy board's words are the Workbench's own, so it reads in Persian, right to left.
         await OpenBoards("/deploy");
 
@@ -311,9 +343,13 @@ public class BoardsUITests : WorkbenchPageTest
 
         await Expect(section.GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.HomeBoardsTitle, Level = 2 })).ToBeVisibleAsync();
         await Expect(section.Locator(".boards-prompt blockquote")).ToHaveTextAsync([WorkbenchStrings.BoardsPromptFlow, WorkbenchStrings.BoardsPromptCompare, WorkbenchStrings.BoardsPromptNumbers]);
-        await Expect(section.Locator("a.board-card").Nth(0)).ToHaveAttributeAsync("href", "/boards/payments");
-        await Expect(section.Locator("a.board-card").Nth(1)).ToHaveAttributeAsync("href", "/boards/add-building");
-        await Expect(section.Locator("a.board-card").Nth(2)).ToHaveAttributeAsync("href", "/boards/deploy");
+        // The three that changed last, newest first.
+        var newest = WorkbenchBoardCatalog.Boards.OrderByDescending(board => board.Newest).Take(3).Select(board => WorkbenchUrls.Board(board.Id)).ToArray();
+
+        await Expect(section.Locator("a.board-card")).ToHaveCountAsync(3);
+        await Expect(section.Locator("a.board-card").Nth(0)).ToHaveAttributeAsync("href", newest[0]);
+        await Expect(section.Locator("a.board-card").Nth(1)).ToHaveAttributeAsync("href", newest[1]);
+        await Expect(section.Locator("a.board-card").Nth(2)).ToHaveAttributeAsync("href", newest[2]);
         await Expect(section.Locator("a[href='/boards']")).ToBeVisibleAsync();
     }
 

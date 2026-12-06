@@ -56,8 +56,37 @@
         <Using Include="Boilerplate.Workbench.Components.Pages.AppPages.Settings.Data" />
         <Using Include="Boilerplate.Workbench.Components.Pages.LandingPages.Minimal" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.AddBuilding" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.AgentSkills" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.BackgroundJobs" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.BlazorHybrid" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.BlazorModes" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.BlazorPages" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.CiCd" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Configuration" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.ApiOData" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Aspire" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Deploy" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.DevTools" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.DocsStart" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.EfCore" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.ErrorHandling" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.ForceUpdate" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Identity" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Landing" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Localization" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Logging" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Mapperly" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Messaging" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Payments" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.ProjectFiles" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.ResponseCaching" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.ServiceRegistration" />
+        <!--#if ((database == "PostgreSQL" || database == "SqlServer") && (module == "Admin" || module == "Sales"))-->
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.SemanticSearch" />
+        <!--#endif-->
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Testing" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.TypeScript" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.WebAuthn" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Showcases.Assistant" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Showcases.Assistant.Data" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Showcases.Buildings" />

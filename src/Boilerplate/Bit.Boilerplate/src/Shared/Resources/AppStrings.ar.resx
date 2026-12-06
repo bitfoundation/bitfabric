@@ -1176,13 +1176,13 @@
   <data name="EnablePasswordless" xml:space="preserve">
     <value>تمكين تسجيل الدخول بدون كلمة مرور</value>
   </data>
-  <data name="EnablePasswordlessSucsessMessage" xml:space="preserve">
+  <data name="EnablePasswordlessSuccessMessage" xml:space="preserve">
     <value>تم تمكين تسجيل الدخول بدون كلمة مرور بنجاح</value>
   </data>
   <data name="DisablePasswordless" xml:space="preserve">
     <value>تعطيل تسجيل الدخول بدون كلمة مرور</value>
   </data>
-  <data name="DisablePasswordlessSucsessMessage" xml:space="preserve">
+  <data name="DisablePasswordlessSuccessMessage" xml:space="preserve">
     <value>تم تعطيل تسجيل الدخول بدون كلمة مرور بنجاح</value>
   </data>
   <data name="Clear" xml:space="preserve">

@@ -1,6 +1,6 @@
 ---
 name: localize-strings
-description: Moves hardcoded user-facing strings out of Razor/C# files into AppStrings.resx, rewrites the call sites to use IStringLocalizer with nameof(AppStrings.Key), and fills in the new keys for every other language the project ships. Use when explicitly asked to localize or apply translations, or when the changes are about to be pushed.
+description: Moves hardcoded user-facing strings out of Razor/C# files into AppStrings.resx, rewrites the call sites to use IStringLocalizer with nameof(AppStrings.Key), and fills in the new keys for every other language the project ships. Use when the user explicitly asks to localize a page or component, extract hardcoded text, apply translations, fix missing resource strings, or says "run resx" / "move these strings to resx", and when the changes are about to be pushed.
 ---
 
 # Move user-facing text into the resource files

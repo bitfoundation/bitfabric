@@ -36,14 +36,7 @@ public partial class ProductController : AppControllerBase, IProductController
     [HttpGet]
     public async Task<PagedResponse<ProductDto>> GetProducts(ODataQueryOptions<ProductDto> odataQuery, CancellationToken cancellationToken)
     {
-        var query = (IQueryable<ProductDto>)odataQuery.ApplyTo(Get(), ignoreQueryOptions: AllowedQueryOptions.Top | AllowedQueryOptions.Skip);
-
-        var totalCount = await query.LongCountAsync(cancellationToken);
-
-        query = query.SkipIf(odataQuery.Skip is not null, odataQuery.Skip?.Value)
-                     .TakeIf(odataQuery.Top is not null, odataQuery.Top?.Value);
-
-        return new PagedResponse<ProductDto>(await query.ToArrayAsync(cancellationToken), totalCount);
+        return await Get().ToPagedResponse(odataQuery, cancellationToken);
     }
 
     //#if (database == "PostgreSQL" || database == "SqlServer")
@@ -56,26 +49,20 @@ public partial class ProductController : AppControllerBase, IProductController
     public async Task<PagedResponse<ProductDto>> SearchProducts(string searchQuery, ODataQueryOptions<ProductDto> odataQuery, CancellationToken cancellationToken)
     {
         //#if (database == "PostgreSQL" || database == "SqlServer")
-        var query = (IQueryable<ProductDto>)odataQuery.ApplyTo((await (productEmbeddingService.SearchProducts(searchQuery, cancellationToken))).Project(),
-            ignoreQueryOptions: AllowedQueryOptions.Top | AllowedQueryOptions.Skip | AllowedQueryOptions.OrderBy /* Ordering can disrupt the results of the embedding service. */);
+        return await (await productEmbeddingService.SearchProducts(searchQuery, cancellationToken)).Project()
+            .ToPagedResponse(odataQuery, cancellationToken, ignoreQueryOptions: AllowedQueryOptions.OrderBy /* Ordering can disrupt the results of the embedding service. */);
         //#else
         //#if (IsInsideProjectTemplate == true)
         /*
         //#endif
-        var query = (IQueryable<ProductDto>)odataQuery.ApplyTo(DbContext.Products
+        return await DbContext.Products
             .Where(p => EF.Functions.Like(p.Name!, $"%{searchQuery}%"))
-            .Project(), ignoreQueryOptions: AllowedQueryOptions.Top | AllowedQueryOptions.Skip);
+            .Project()
+            .ToPagedResponse(odataQuery, cancellationToken);
         //#if (IsInsideProjectTemplate == true)
         */
         //#endif
         //#endif
-
-        var totalCount = await query.LongCountAsync(cancellationToken);
-
-        query = query.SkipIf(odataQuery.Skip is not null, odataQuery.Skip?.Value)
-                     .TakeIf(odataQuery.Top is not null, odataQuery.Top?.Value);
-
-        return new PagedResponse<ProductDto>(await query.ToArrayAsync(cancellationToken), totalCount);
     }
 
     [HttpGet("{id}")]

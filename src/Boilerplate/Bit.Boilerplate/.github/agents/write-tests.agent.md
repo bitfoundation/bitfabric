@@ -6,8 +6,7 @@ description: Writes and runs this project's automated tests. It decides which ki
 # Write and run the tests
 
 `src/Tests` starts the real app in-process for each test - its server, its database and its services - so a test
-checks what users get rather than a mock of it, and fakes only what it has to. The team's guide to that
-infrastructure is `.docs/17- Automated Testing (Unitigration Tests).md`; this is how to use it.
+checks what users get rather than a mock of it, and fakes only what it has to.
 
 ## 1. Before the change
 
@@ -65,7 +64,7 @@ infrastructure is `.docs/17- Automated Testing (Unitigration Tests).md`; this is
 <!--#endif-->
 - A comment above a test says why it exists when its name can't: the defect it guards against, or why this kind of
   test rather than another.
-- A new test isn't described in `.docs`. `.docs/17` introduces one example of each kind - a unit test, an integration
+- A new test isn't described on a board. The Automated testing board introduces one example of each kind - a unit test, an integration
   test, and a UI test with Playwright and with bUnit - and every other test explains itself by its name and that comment.
 
 ## 4. Run them and read a failure

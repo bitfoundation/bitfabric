@@ -6,7 +6,7 @@ public partial class TodoPage
 {
     [AutoInject] ITodoItemController todoItemController = default!;
 
-    // Refer to .docs/09- Dependency Injection & Service Registration.md 's Owned services section for more information about ScopedServices
+    // From ScopedServices, the page's own scope, so it's disposed with the page, and its shortcut with it.
     Keyboard keyboard => field ??= ScopedServices.GetRequiredService<Keyboard>();
 
     private bool isLoading;

@@ -26,7 +26,7 @@ public sealed record DeployBox(string Name, string IconName, bool IsApp);
 public sealed record DeploySetting(string Name, bool IsSecret);
 
 /// <summary>
-/// What the deploy board shows, read from .github/workflows, .docs/16 and the deploy skill, in words someone who doesn't
+/// What the deploy board shows, read from .github/workflows, the CI/CD board and the deploy skill, in words someone who doesn't
 /// build software follows; the technical names stay in the small print. Each part is in the template's conditions of what
 /// it describes, so a project sees the board for the options it was created with: Cloudflare or Caddy in front of the
 /// server, its database, Redis, a standalone api, and no server deployment without .NET Aspire.
@@ -225,7 +225,6 @@ public static class DeployFacts
         new(".github/workflows/cd-test.yml"),
         new(".github/workflows/cd-production.yml"),
         new(".github/workflows/ci.yml"),
-        new(".docs/16- CI-CD Pipeline and Environments.md"),
         new(".github/agents/deploy.agent.md")
     ];
 }

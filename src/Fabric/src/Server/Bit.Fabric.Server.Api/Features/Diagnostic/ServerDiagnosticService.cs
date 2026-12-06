@@ -31,8 +31,9 @@ public partial class ServerDiagnosticService
     public string BuildReport(DiagnosticReportSource via) => string.Join($"{Environment.NewLine}{Environment.NewLine}", BuildSections(via));
 
     /// <summary>
-    /// One entry per block the report renders. Headers come back as they arrived, except the two carrying a
-    /// credential (See <see cref="ReadHeaderValue"/>).
+    /// One entry per block the report renders. Headers come back as they arrived, except those carrying a credential
+    /// (See <see cref="ReadHeaderValue"/>): Authorization keeps its scheme and both ends of a long token, Cookie the
+    /// cookies' names, and the others only that they arrived.
     /// </summary>
     public string[] BuildSections(DiagnosticReportSource via)
     {

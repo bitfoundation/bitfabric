@@ -3,7 +3,7 @@
 // - src/Client/Bit.Fabric.Client.Web/Infrastructure/Services/WebStorageService.cs
 // - src/Tests/Infrastructure/Services/TestStorageService.cs
 // - src/Workbench/Infrastructure/Services/StandIns/WorkbenchStorageService.cs
-// IStorageServiceContractTests pins the behaviour all four must share.
+// IStorageServiceContractTests pins the behaviour all five must share.
 
 using System.Collections.Concurrent;
 

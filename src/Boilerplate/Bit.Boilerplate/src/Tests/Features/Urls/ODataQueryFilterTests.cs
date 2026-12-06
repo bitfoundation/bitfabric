@@ -5,7 +5,7 @@ namespace Boilerplate.Tests.Features.Urls;
 /// <summary>
 /// OData binds <c>and</c> tighter than <c>or</c>, so an accumulate-a-predicate API that concatenates without
 /// parentheses silently re-associates what the caller already built: <c>A or B and C</c> is <c>A or (B and C)</c>.
-/// The sequence <c>.docs/03</c> teaches - set <c>Filter</c>, then narrow it with <c>AndFilter</c> - hits exactly that
+/// The sequence the API controllers and OData board (<c>/boards/api-odata</c> in the Workbench) teaches - set <c>Filter</c>, then narrow it with <c>AndFilter</c> - hits exactly that
 /// the moment the seed filter contains a top-level <c>or</c>, and the server answers with a superset of the intended
 /// rows without any error.
 /// </summary>

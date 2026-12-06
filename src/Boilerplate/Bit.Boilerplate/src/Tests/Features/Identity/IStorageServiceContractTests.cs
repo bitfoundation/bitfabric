@@ -2,7 +2,7 @@
 namespace Boilerplate.Tests.Features.Identity;
 
 /// <summary>
-/// The contract every <see cref="IStorageService"/> has to honour, written once so the four implementations have
+/// The contract every <see cref="IStorageService"/> has to honour, written once so the five implementations have
 /// something to be in sync <b>with</b> rather than only a <c>[mirror]</c> comment saying they should be.
 /// <para>
 /// It exists because <c>AuthManager.StoreTokens</c> re-derives the user's "Remember me" choice from

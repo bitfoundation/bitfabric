@@ -1,0 +1,30 @@
+@inherits WorkbenchComponentBase
+
+<div class="visual">
+    @switch (Kind)
+    {
+        case ProjectFilesVisuals.Solutions:
+            <div class="matrix" role="table" aria-label="Which solution file loads each project">
+                <div class="matrix-row matrix-heads" role="row">
+                    <span class="matrix-head project" role="columnheader">Project</span>
+                    <span class="matrix-head" role="columnheader">Boilerplate.<wbr />slnx<small>every project</small></span>
+                    <span class="matrix-head" role="columnheader">Web.slnf<small>loads it</small></span>
+                    <span class="matrix-head" role="columnheader">Debug<wbr />Blazor<wbr />Server<small>builds it</small></span>
+                </div>
+                @foreach (var row in ProjectFilesFacts.Solution)
+                {
+                    <div class="matrix-row" role="row">
+                        <span class="matrix-project" role="cell"><small>@row.Group</small><code>@((MarkupString)row.Project.Replace(".", ".<wbr />"))</code></span>
+                        <span class="mark on" role="cell" aria-label="yes"><BitIcon IconName="@BitIconName.CheckMark" /></span>
+                        <span class="mark @(row.InWebFilter ? "on" : "off")" role="cell" aria-label="@(row.InWebFilter ? "yes" : "no")">
+                            <BitIcon IconName="@(row.InWebFilter ? BitIconName.CheckMark : BitIconName.Remove)" />
+                        </span>
+                        <span class="mark @(row.BuildsOnDebugBlazorServer ? "on" : "off")" role="cell" aria-label="@(row.BuildsOnDebugBlazorServer ? "yes" : "no")">
+                            <BitIcon IconName="@(row.BuildsOnDebugBlazorServer ? BitIconName.CheckMark : BitIconName.Remove)" />
+                        </span>
+                    </div>
+                }
+            </div>
+            break;
+    }
+</div>

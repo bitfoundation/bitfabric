@@ -1,0 +1,53 @@
+@inherits WorkbenchComponentBase
+
+<div class="visual">
+    @switch (Kind)
+    {
+        case MessagingVisuals.Channels:
+            <div class="channels">
+                <ul class="sources">
+                    @foreach (var channel in MessagingFacts.Channels)
+                    {
+                        <li class="source">
+                            <span class="source-icon"><BitIcon IconName="@channel.IconName" /></span>
+                            <span class="source-text">
+                                <span class="source-from">@channel.From</span>
+                                <code class="source-via">@channel.Via</code>
+                                <span class="source-use">@channel.Use</span>
+                            </span>
+                        </li>
+                    }
+                </ul>
+                <div class="hub" aria-hidden="true">
+                    <span class="hub-line"></span>
+                </div>
+                <div class="center">
+                    <span class="center-icon"><BitIcon IconName="@BitIconName.Sync" /></span>
+                    <code class="center-name">PubSubService</code>
+                    <span class="center-note">one per tab, or per app on MAUI and Windows</span>
+                    <span class="center-arrow" aria-hidden="true"><BitIcon IconName="@BitIconName.Down" /></span>
+                    <span class="subscriber">
+                        <code>Subscribe(name, handler)</code>
+                        <span>every handler of that name runs</span>
+                    </span>
+                </div>
+            </div>
+            break;
+
+        @*#if (notification == true)*@
+        case MessagingVisuals.PushFlow:
+            <ol class="flow">
+                @for (var i = 0; i < MessagingFacts.PushSteps.Length; i++)
+                {
+                    var step = MessagingFacts.PushSteps[i];
+                    <li class="step">
+                        <span class="step-icon"><BitIcon IconName="@step.IconName" /></span>
+                        <span class="step-title">@step.Title</span>
+                        <span class="step-text">@step.Text</span>
+                    </li>
+                }
+            </ol>
+            break;
+        @*#endif*@
+    }
+</div>

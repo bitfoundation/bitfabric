@@ -1,0 +1,8 @@
+@inherits WorkbenchComponentBase
+
+@* How the project uses Entity Framework Core, as a guided tour (GuideTour, the doc-boards skill). *@
+<GuideTour Title="Entity Framework Core" IconName="@BitIconName.Database"
+           Lead="How your data gets from a C# class to the database, and how to change it safely."
+           Stops="EfCoreTourFacts.Stops" Recap="EfCoreTourFacts.Recap" Sources="EfCoreFacts.Sources">
+    <Visual Context="kind"><EfCoreVisualView Kind="@kind" /></Visual>
+</GuideTour>

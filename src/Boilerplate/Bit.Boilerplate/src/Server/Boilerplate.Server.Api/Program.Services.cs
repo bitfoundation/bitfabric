@@ -619,7 +619,7 @@ public static partial class Program
         });
 
         // RPID (the WebAuthn RP ID) is resolved PER REQUEST from GetWebAppUrl(), which honours a
-        // caller-supplied origin. See ".docs/24 - Security note" for what that means for Blazor Hybrid passkeys.
+        // caller-supplied origin. Blazor Hybrid's passkeys belong to localhost, so any local page can use one once the user approves the device's prompt.
         services.AddScoped(sp =>
         {
             var webAppUrl = sp.GetRequiredService<IHttpContextAccessor>()
@@ -854,7 +854,7 @@ public static partial class Program
             options.DefaultChallengeScheme = IdentityConstants.BearerScheme;
             options.DefaultAuthenticateScheme = IdentityConstants.BearerScheme;
         })
-        .AddBearerToken(IdentityConstants.BearerScheme /*Checkout AppBearerTokenOptionsConfigurator*/ );
+        .AddBearerToken(IdentityConstants.BearerScheme /*Check out AppBearerTokenOptionsConfigurator*/ );
 
         // Tokens issued to external apps over OAuth: same certificate and issuer, different audience. Only the
         // endpoints that opt in accept this scheme.
@@ -933,7 +933,6 @@ public static partial class Program
 
         if (string.IsNullOrWhiteSpace(keycloakBaseUrl) is false)
         {
-            // In order to have better understanding of Keycloak integration, checkout .docs/07- ASP.NET Core Identity - Authentication & Authorization.md
             authenticationBuilder.AddOpenIdConnect("Keycloak", options =>
             {
                 configuration.GetRequiredSection("Authentication:Keycloak").Bind(options);

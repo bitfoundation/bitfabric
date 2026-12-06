@@ -3,12 +3,12 @@
 // - src/Client/Boilerplate.Client.Windows/Infrastructure/Services/WindowsStorageService.cs
 // - src/Client/Boilerplate.Client.Web/Infrastructure/Services/WebStorageService.cs
 // - src/Workbench/Infrastructure/Services/StandIns/WorkbenchStorageService.cs
-// IStorageServiceContractTests pins the behaviour all four must share.
+// IStorageServiceContractTests pins the behaviour all five must share.
 
 namespace Boilerplate.Tests.Infrastructure.Services;
 
 /// <summary>
-/// In UI tests, browser will uses its own storage, but for api tests, we need to fake the storage.
+/// In UI tests, the browser uses its own storage, but api tests need a fake one.
 /// <para>
 /// It models the two stores the shipped implementations have, because <c>AuthManager.StoreTokens</c> asks
 /// <see cref="IsPersistent"/> which of them a key is in and decides "remember me" from the answer. A single-store fake
