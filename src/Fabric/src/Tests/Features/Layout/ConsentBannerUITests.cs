@@ -32,35 +32,3 @@ public class ConsentBannerUITests : AppPageTest
         Assert.AreEqual($"{ConsentCategory.Analytics}={(agrees ? 1 : 0)}", await Page.EvaluateAsync<string>($"localStorage.getItem('{ConsentService.StorageKey}')"));
     }
 }
-
-/// <summary>
-/// A first visit to the home page is offered its onboarding too, which waits for the consent banner's answer: on a phone
-/// the tour's spotlight would sit over the banner, and two questions at once are one too many
-/// (bitfabric-internal/specs/home-page.md, Decisions, 2026-12-01).
-/// </summary>
-[TestClass, TestCategory("UITest"), Retry(2)]
-public class ConsentBannerAndOnboardingUITests : AppPageTest
-{
-    protected override bool AnswersConsentBanner => false;
-
-    protected override bool SkipsHomeOnboarding => false;
-
-    [TestMethod]
-    public async Task TheHomePagesOnboarding_Should_WaitForTheConsentBannersAnswer()
-    {
-        await using var server = new AppTestServer(Context);
-        await server.Build().Start(TestContext.CancellationToken);
-
-        await Page.GotoAsync(server.WebAppAddress.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
-        await Page.WaitForBlazorInteractive();
-
-        var tour = Page.GetByRole(AriaRole.Heading, new() { Name = AppStrings.AppHomeSeeWhatSInItForYou, Exact = true });
-
-        await Expect(Page.GetByText(AppStrings.ConsentBannerTitle, new() { Exact = true })).ToBeVisibleAsync();
-        await Expect(tour).ToBeHiddenAsync();
-
-        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Reject, Exact = true }).ClickAsync();
-
-        await Expect(tour).ToBeVisibleAsync();
-    }
-}

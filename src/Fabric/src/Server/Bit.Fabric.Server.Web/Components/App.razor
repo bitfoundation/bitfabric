@@ -135,7 +135,50 @@
             <AppReconnectIndicator />
         }
         <Script Src="_framework/bit.blazor.web.es2019.js" autostart="false"></Script>
-        <Script Src="_content/Bit.Bswup/bit-bswup.js" sw="service-worker.js?host=server-web-project" blazorScript="_framework/bit.blazor.web.es2019.js" updateInterval="60" updateOnVisibility="true"></Script>
+        if (CultureInfoManager.InvariantGlobalization is false)
+        {
+            @* [mirror] the culture the app starts in - keep in sync with: src/Client/Bit.Fabric.Client.Web/wwwroot/index.html
+               Bswup calls Blazor.start itself, so the culture is added to its options here, and the browser downloads only
+               that culture's ICU data (See CultureService.IsCultureDataLoaded). It is read from the address and the culture
+               cookie the way Client.Web's Program.cs reads it, rather than rendered here, since the service worker serves
+               this page from its cache whichever culture it was rendered in. *@
+            <Script>
+                (() => {
+                    const start = Blazor.start;
+                    const cultures = [@((MarkupString)string.Join(", ", CultureInfoManager.SupportedCultures.Select(sc => $"'{sc.Culture.Name}'")))];
+                    const supported = name => cultures.find(c => c.toLowerCase() === name?.toLowerCase());
+                    Blazor.start = options => {
+                        const url = new URL(location.href);
+                        const cookie = document.cookie.split('; ').find(c => c.startsWith('.AspNetCore.Culture='));
+                        const culture = [url.searchParams.get('culture'), url.pathname.split('/')[1], decodeURIComponent(cookie?.slice(cookie.indexOf('=') + 1) ?? '').split('|uic=')[1]]
+                            .map(supported).find(Boolean);
+                        return start(culture ? { ...options, webAssembly: { ...options?.webAssembly, applicationCulture: culture } } : options);
+                    };
+                })();
+            </Script>
+        }
+        if (CultureInfoManager.InvariantGlobalization is false && renderMode is InteractiveServerRenderMode or InteractiveAutoRenderMode)
+        {
+            @* Bswup starts Blazor itself, so the circuit is told the culture the page was rendered in here: its WebSocket
+               request carries no culture in its path and no Referer, and would run in whatever the culture cookie or the
+               browser languages say, which a page served for a shared cache never sets. QueryStringRequestCultureProvider
+               reads it (See UseLocalization). *@
+            <script>
+                (() => {
+                    const start = Blazor.start;
+                    Blazor.start = options => start({
+                        ...options,
+                        circuit: { ...options?.circuit, configureSignalR: builder => { options?.circuit?.configureSignalR?.(builder); builder.withUrl('_blazor?culture=@CultureInfo.CurrentUICulture.Name'); } }
+                    });
+                })();
+            </script>
+        }
+        @* The configured mode rather than this page's: a worker registered under another address replaces the one before.
+           circuit=true has every page come from the server (See service-worker.published.js). *@
+        var serviceWorkerUrl = serverWebSettings.WebAppRender.RenderMode is InteractiveServerRenderMode or InteractiveAutoRenderMode
+            ? "service-worker.js?host=server-web-project&circuit=true"
+            : "service-worker.js?host=server-web-project";
+        <Script Src="_content/Bit.Bswup/bit-bswup.js" sw="@serviceWorkerUrl" blazorScript="_framework/bit.blazor.web.es2019.js" updateInterval="60" updateOnVisibility="true"></Script>
         <Script Src="_content/Bit.Bswup/bit-bswup.progress.js"></Script>
         <AppBswupProgressBar />
         <Script Src="_content/Bit.Butil/bit-butil.js"></Script>

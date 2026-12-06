@@ -63,7 +63,6 @@ public partial class HomePageUITests
 
         await Page.GotoAsync(server.WebAppAddress.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
-        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.TourSkip }).ClickAsync();
 
         await Page.GetByRole(AriaRole.Button, new() { Name = ReleaseTitle }).ClickAsync();
 
@@ -89,7 +88,6 @@ public partial class HomePageUITests
 
         await Page.GotoAsync(server.WebAppAddress.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
-        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.TourSkip }).ClickAsync();
 
         await Page.GetByRole(AriaRole.Button, new() { Name = ReleaseTitle }).ClickAsync();
         await Page.GetByRole(AriaRole.Dialog, new() { Name = ReleaseTitle }).GetByRole(AriaRole.Link, new() { Name = AppStrings.NewProjectReleasePage }).ClickAsync();

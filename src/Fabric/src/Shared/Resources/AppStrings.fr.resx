@@ -4390,30 +4390,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <data name="AppHomeYourAccountAndItsDataAreDeleted" xml:space="preserve">
     <value>✓ Votre compte et ses données ont été supprimés</value>
   </data>
-    <data name="AppHomeAFewScenesOfYourAppDoingItPressOnAny" xml:space="preserve">
-    <value>Quelques scènes montrant votre application en action. Appuyez sur ⓘ sur n’importe quel élément pour regarder sa vidéo.</value>
-  </data>
-    <data name="AppHomeAnswerAFewQuestionsAndPasteOneLine" xml:space="preserve">
-    <value>Répondez à quelques questions et collez une ligne : votre projet s’ouvre sur votre ordinateur. Vous n’avez même pas besoin de vous connecter pour commencer !</value>
-  </data>
-    <data name="AppHomeEveryItemHasAShortVideoLikeThisOne" xml:space="preserve">
-    <value>Chaque élément est accompagné d’une courte vidéo, comme celle-ci</value>
-  </data>
-    <data name="AppHomeGetStartedIsAlwaysAtHandAllTheWay" xml:space="preserve">
-    <value>Le bouton Commencer reste toujours à portée de main, jusqu’en bas de cette page.</value>
-  </data>
-    <data name="AppHomeReadyWhenYouAre" xml:space="preserve">
-    <value>Prêt quand vous l’êtes</value>
-  </data>
-    <data name="AppHomeSeeWhatSInItForYou" xml:space="preserve">
-    <value>Découvrez ce que cela vous apporte</value>
-  </data>
-    <data name="AppHomeThenBuildYourProjectEasily" xml:space="preserve">
-    <value>Puis créez facilement votre projet</value>
-  </data>
-    <data name="AppHomeThisPageShowsWhyBitFabricCanBeUseful" xml:space="preserve">
-    <value>Cette page montre pourquoi bit Fabric peut vous être utile et ce que votre application propose dès le premier jour.</value>
-  </data>
     <data name="AppHome100Components" xml:space="preserve">
     <value>Plus de 100 composants</value>
   </data>

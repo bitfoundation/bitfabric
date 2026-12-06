@@ -32,7 +32,7 @@ public partial class CultureService
 
         var currentUri = new Uri(navigationManager.Uri);
 
-        if (AppPlatform.IsBlazorHybridOrBrowser && await EnsureCultureResourcesLoaded(cultureName))
+        if (AppPlatform.IsBlazorHybridOrBrowser && IsCultureDataLoaded(cultureName) && await EnsureCultureResourcesLoaded(cultureName))
         {
             CultureInfoManager.SetCurrentCulture(cultureName);
 
@@ -48,8 +48,9 @@ public partial class CultureService
             return;
         }
 
-        // Blazor Server (no in-place switch there) and the wasm satellite-failure fall-back: a full reload of the
-        // current url, re-addressed to the new culture when the url carries one.
+        // Blazor Server (no in-place switch there), and on wasm a culture outside the loaded ICU data or the
+        // satellite-failure fall-back: a full reload of the current url, re-addressed to the new culture when the url
+        // carries one.
         navigationManager.NavigateTo(currentUri.GetUrlWithCulture(cultureName), forceLoad: true, replace: true);
     }
 
@@ -108,6 +109,30 @@ public partial class CultureService
         var uiCulture = cultureCookie[(uiCultureIndex + uiCultureMarker.Length)..];
 
         return string.IsNullOrWhiteSpace(uiCulture) ? null : uiCulture;
+    }
+
+    /// <summary>
+    /// Blazor WebAssembly downloads only the ICU data of the culture the app starts in (See the Blazor.start options in
+    /// Server.Web's App.razor and Client.Web's index.html): icudt_EFIGS.dat for English, French, Italian, German and
+    /// Spanish, icudt_CJK.dat for Chinese, Japanese and Korean, icudt_no_CJK.dat for the rest. A runtime can't load more,
+    /// and a culture outside that data formats dates, numbers and the text direction without it, so the switch to one
+    /// is a full reload, which starts in that culture's data. A no-op everywhere else, where the platform's ICU data has
+    /// every culture.
+    /// </summary>
+    private static bool IsCultureDataLoaded(string cultureName)
+    {
+        if (AppPlatform.IsBrowser is false)
+            return true;
+
+        try
+        {
+            CultureInfo.GetCultureInfo(cultureName, predefinedOnly: true);
+            return true;
+        }
+        catch (CultureNotFoundException)
+        {
+            return false;
+        }
     }
 
     private static readonly HashSet<string> loadedSatelliteLanguages = new(StringComparer.OrdinalIgnoreCase);

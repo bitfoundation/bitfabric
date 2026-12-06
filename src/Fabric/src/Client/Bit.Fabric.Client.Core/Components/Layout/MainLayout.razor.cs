@@ -137,7 +137,7 @@ public partial class MainLayout : IAsyncDisposable
 
                 currentUser = updatedUser;
                 currentUserVersion++;
-                await authManager.StoreActiveAccount(updatedUser, currentTenant);
+                authManager.SetActiveAccountProfile(updatedUser);
 
                 await InvokeAsync(StateHasChanged);
             }));
@@ -270,34 +270,21 @@ public partial class MainLayout : IAsyncDisposable
         }
         else
         {
-            var showsStoredAccount = false;
-
-            // What this device kept of the account is shown until the server answers below, rather than nobody, and the
-            // server's answer always replaces it.
-            if (currentUser is null && await authManager.GetStoredActiveAccount(authUser) is { User: not null } stored)
-            {
-                (currentUser, currentTenant) = stored;
-                showsStoredAccount = true;
-                await InvokeAsync(StateHasChanged);
-            }
-
             Task[] loads =
             [
-                LoadCurrentUser(authUser, showsStoredAccount, getCurrentUserCts.Token),
-                SetCurrentTenantIfNeeded(authUser.GetTenantId(), showsStoredAccount, getCurrentUserCts.Token),
+                LoadCurrentUser(authUser, getCurrentUserCts.Token),
+                SetCurrentTenantIfNeeded(authUser.GetTenantId(), getCurrentUserCts.Token),
             ];
 
             await (currentUserLoads = Task.WhenAll(loads));
-
-            await authManager.StoreActiveAccount(currentUser!, currentTenant);
         }
 
         lastAuthUser = authUser;
     }
 
-    private async Task LoadCurrentUser(ClaimsPrincipal authUser, bool showsStoredAccount, CancellationToken cancellationToken)
+    private async Task LoadCurrentUser(ClaimsPrincipal authUser, CancellationToken cancellationToken)
     {
-        if (currentUser is null || showsStoredAccount || authUser.IsTheSame(lastAuthUser) is false)
+        if (currentUser is null || authUser.IsTheSame(lastAuthUser) is false)
         {
             currentUser = await userController.GetCurrentUser(cancellationToken);
             authManager.SetActiveAccountProfile(currentUser);
@@ -308,7 +295,7 @@ public partial class MainLayout : IAsyncDisposable
     /// Resolves the tenant the user is currently signed into (shown next to the app version in AppShell).
     /// Switching, signing in/out and leaving a tenant all change the tenant claim, so re-resolving here keeps the display in sync.
     /// </summary>
-    private async Task SetCurrentTenantIfNeeded(Guid? tenantId, bool showsStoredAccount, CancellationToken cancellationToken)
+    private async Task SetCurrentTenantIfNeeded(Guid? tenantId, CancellationToken cancellationToken)
     {
         if (tenantId is null)
         {
@@ -316,7 +303,7 @@ public partial class MainLayout : IAsyncDisposable
             return;
         }
 
-        if (currentTenant?.Id == tenantId && showsStoredAccount is false) return;
+        if (currentTenant?.Id == tenantId) return;
 
         currentTenant = await tenantController.GetCurrentTenant(cancellationToken);
     }

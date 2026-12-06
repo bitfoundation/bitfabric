@@ -8,9 +8,6 @@ namespace Bit.Fabric.Tests.Features.Home;
 [TestClass, TestCategory("UITest"), Retry(2)]
 public partial class HomePageUITests : AppPageTest
 {
-    /// <summary>These are a first visit's, the onboarding included.</summary>
-    protected override bool SkipsHomeOnboarding => false;
-
     [TestMethod]
     public async Task AVisitor_Should_WatchAFeaturesFilm_ThenGetTheLineThatCreatesTheirProject()
     {
@@ -21,10 +18,6 @@ public partial class HomePageUITests : AppPageTest
         await Page.WaitForBlazorInteractive();
 
         await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = AppStrings.AppHomeBuildWithAIOwnEverything })).ToBeVisibleAsync();
-
-        // A first visit is offered the onboarding; this visitor skips it
-        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.TourSkip }).ClickAsync();
-        await Expect(TourCard(AppStrings.AppHomeSeeWhatSInItForYou)).ToBeHiddenAsync();
 
         // A feature's info button plays its film, which comes from the films' own library
         await Page.Locator(".ah-card-info").First.ClickAsync();
@@ -117,66 +110,10 @@ public partial class HomePageUITests : AppPageTest
     private ILocator LineToCopy => Page.Locator(".np-howto code.np-line-text").First;
 
     /// <summary>
-    /// The onboarding, on a first visit only: why bit Fabric is worth a look, a film playing, the wizard and
-    /// back to the home page. The browser keeps that it was seen, so the next visit doesn't show it again.
+    /// A link to one of the page's bands leaves a visitor on that band (bitfabric-internal/specs/home-page.md, 2026-11-09).
     /// </summary>
     [TestMethod]
-    public async Task AFirstVisitor_Should_BeShownAround_OnlyOnce()
-    {
-        await using var server = new AppTestServer(Context);
-        await server.Build().Start(TestContext.CancellationToken);
-
-        await Page.GotoAsync(server.WebAppAddress.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
-        await Page.WaitForBlazorInteractive();
-
-        // The tour card's own button: the wizard has a Next of its own
-        var next = Page.Locator(".guide-next");
-
-        await Expect(TourCard(AppStrings.AppHomeSeeWhatSInItForYou)).ToBeVisibleAsync();
-        await next.ClickAsync();
-
-        // The films step plays the website's film
-        await Expect(TourCard(AppStrings.AppHomeEveryItemHasAShortVideoLikeThisOne)).ToBeVisibleAsync();
-        await Expect(Page.Locator(".ah-film")).ToBeVisibleAsync();
-
-        // The page is left scrolled down, where the app's shell puts it back on the way home
-        await Page.EvaluateAsync("() => document.querySelector('.bit-ash-main')?.scrollTo(0, 2000)");
-        await next.ClickAsync();
-
-        // Then the wizard, and the film is closed
-        await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.NewProject}$"));
-        await Expect(TourCard(AppStrings.AppHomeThenBuildYourProjectEasily)).ToBeVisibleAsync();
-
-        // Back to the films step plays the film again, on the home page
-        await Page.Locator(".guide-previous").ClickAsync();
-        await Expect(TourCard(AppStrings.AppHomeEveryItemHasAShortVideoLikeThisOne)).ToBeVisibleAsync();
-        await Expect(Page.Locator(".ah-film")).ToBeVisibleAsync();
-        await next.ClickAsync();
-        await Expect(TourCard(AppStrings.AppHomeThenBuildYourProjectEasily)).ToBeVisibleAsync();
-        await next.ClickAsync();
-
-        // And back on the home page
-        await Expect(TourCard(AppStrings.AppHomeReadyWhenYouAre)).ToBeVisibleAsync();
-        await Expect(Page.Locator(".ah-actions")).ToBeInViewportAsync();
-        await Expect(Page.Locator(".ah-film")).ToBeHiddenAsync();
-        await Expect(next).ToHaveTextAsync(AppStrings.TourDone);
-        await next.ClickAsync();
-        await Expect(TourCard(AppStrings.AppHomeReadyWhenYouAre)).ToBeHiddenAsync();
-
-        // The next visit gets no tour
-        await Page.ReloadAsync(new() { WaitUntil = WaitUntilState.NetworkIdle });
-        await Page.WaitForBlazorInteractive();
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = AppStrings.AppHomeBuildWithAIOwnEverything })).ToBeVisibleAsync();
-        await Expect(TourCard(AppStrings.AppHomeSeeWhatSInItForYou)).ToBeHiddenAsync();
-        Assert.IsTrue(await Page.EvaluateAsync<bool>("() => (localStorage.getItem('bit-bonboarding:home-onboarding') ?? '').includes('true')"));
-    }
-
-    /// <summary>
-    /// A link to one of the page's bands leaves a first visitor on that band: the tour greets them where they are, instead
-    /// of taking them to the top of the page to point at the hero (bitfabric-internal/specs/home-page.md, 2026-11-09).
-    /// </summary>
-    [TestMethod]
-    public async Task AFirstVisitor_Should_StayOnTheBandTheirLinkOpened()
+    public async Task AVisitor_Should_StayOnTheBandTheirLinkOpened()
     {
         await using var server = new AppTestServer(Context);
         await server.Build().Start(TestContext.CancellationToken);
@@ -184,14 +121,8 @@ public partial class HomePageUITests : AppPageTest
         await Page.GotoAsync(new Uri(server.WebAppAddress, "#cost").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
 
-        await Expect(TourCard(AppStrings.AppHomeSeeWhatSInItForYou)).ToBeVisibleAsync();
-
-        // The jump came a moment after the card showed, so this looks once there has been time for it
+        // A jump away would come a moment after the page is interactive, so this looks once there has been time for it
         await Page.WaitForTimeoutAsync(1500);
-        await Expect(Page.Locator("#ah-cost")).ToBeInViewportAsync();
-
-        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.TourSkip }).ClickAsync();
-        await Expect(TourCard(AppStrings.AppHomeSeeWhatSInItForYou)).ToBeHiddenAsync();
         await Expect(Page.Locator("#ah-cost")).ToBeInViewportAsync();
     }
 
@@ -214,7 +145,7 @@ public partial class HomePageUITests : AppPageTest
         var devTools = await Context.NewCDPSessionAsync(Page);
         await devTools.SendAsync("Emulation.setTouchEmulationEnabled", new() { ["enabled"] = true, ["maxTouchPoints"] = 5 });
 
-        // The pictures are on /features, which has no onboarding (bitfabric-internal/specs/home-page.md, 2026-11-18)
+        // The pictures are on /features (bitfabric-internal/specs/home-page.md, 2026-11-18)
         await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.Features.TrimStart('/')).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
 
@@ -248,7 +179,4 @@ public partial class HomePageUITests : AppPageTest
         // The app's shell scrolls its main part, not the document
         Task<double> ScrollTop() => Page.EvaluateAsync<double>("() => document.querySelector('.bit-ash-main').scrollTop");
     }
-
-    /// <summary>The onboarding's card, by its title: the card's heading, not the screen reader's announcement of it.</summary>
-    private ILocator TourCard(string title) => Page.GetByRole(AriaRole.Heading, new() { Name = title, Exact = true });
 }

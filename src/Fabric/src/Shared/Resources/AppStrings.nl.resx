@@ -4390,30 +4390,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <data name="AppHomeYourAccountAndItsDataAreDeleted" xml:space="preserve">
     <value>✓ Je account en de bijbehorende gegevens zijn verwijderd</value>
   </data>
-    <data name="AppHomeAFewScenesOfYourAppDoingItPressOnAny" xml:space="preserve">
-    <value>Een paar scènes waarin je app dit doet. Druk op ⓘ bij een item om de video te bekijken.</value>
-  </data>
-    <data name="AppHomeAnswerAFewQuestionsAndPasteOneLine" xml:space="preserve">
-    <value>Beantwoord een paar vragen en plak één regel, waarna je project op je computer wordt geopend. Je hoeft je niet eens aan te melden om te beginnen!</value>
-  </data>
-    <data name="AppHomeEveryItemHasAShortVideoLikeThisOne" xml:space="preserve">
-    <value>Elk item heeft een korte video, zoals deze</value>
-  </data>
-    <data name="AppHomeGetStartedIsAlwaysAtHandAllTheWay" xml:space="preserve">
-    <value>‘Aan de slag’ is altijd binnen handbereik, helemaal onderaan deze pagina.</value>
-  </data>
-    <data name="AppHomeReadyWhenYouAre" xml:space="preserve">
-    <value>Klaar wanneer jij dat bent</value>
-  </data>
-    <data name="AppHomeSeeWhatSInItForYou" xml:space="preserve">
-    <value>Bekijk wat het voor jou oplevert</value>
-  </data>
-    <data name="AppHomeThenBuildYourProjectEasily" xml:space="preserve">
-    <value>Bouw daarna eenvoudig je project</value>
-  </data>
-    <data name="AppHomeThisPageShowsWhyBitFabricCanBeUseful" xml:space="preserve">
-    <value>Deze pagina laat zien waarom bit Fabric nuttig voor je kan zijn en wat je app vanaf dag één bevat.</value>
-  </data>
     <data name="AppHome100Components" xml:space="preserve">
     <value>100+ componenten</value>
   </data>

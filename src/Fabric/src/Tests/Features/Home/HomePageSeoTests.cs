@@ -107,7 +107,7 @@ public partial class HomePageSeoTests
     /// <summary>
     /// /contents is the home page as it was until 2026-11-18: the same hero's title as its one h1, then every band
     /// of it in its order, What we add and the comparison first and this site's bill after Fast and watched over. What only a
-    /// home page has stays there: the site's JSON-LD and the onboarding's anchor.
+    /// home page has stays there: the site's JSON-LD.
     /// </summary>
     [TestMethod]
     public async Task TheContentsPage_Should_KeepEveryBandOfTheOldHomePage_InItsOrder()
@@ -141,7 +141,6 @@ public partial class HomePageSeoTests
         }
 
         Assert.DoesNotContain("application/ld+json", WebUtility.HtmlDecode(html), "The site's JSON-LD is the home page's alone.");
-        Assert.DoesNotContain("data-bonboarding-anchor", html, "The onboarding is the home page's alone.");
     }
 
     [TestMethod]

@@ -5,6 +5,7 @@ using Bit.Fabric.Client.Web;
 using Bit.Fabric.Server.Shared;
 using Bit.Fabric.Server.Web.Infrastructure.Services;
 using Microsoft.AspNetCore.Antiforgery;
+using Microsoft.AspNetCore.Components.Server.Circuits;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Bit.Fabric.Shared.Features.Diagnostic;
 using Microsoft.AspNetCore.DataProtection;
@@ -141,6 +142,7 @@ public static partial class Program
         services.AddSingleton<ServerBitCliInstallVersion>();
         services.AddScoped<IBitCliInstallVersion>(sp => sp.GetRequiredService<ServerBitCliInstallVersion>());
         services.AddScoped<IPrerenderStateService, WebServerPrerenderStateService>();
+        services.AddScoped<CircuitHandler, WebServerPrerenderStateService.InCircuitHandler>();
         services.AddScoped<ClientExceptionHandlerBase, WebServerExceptionHandler>();
         services.AddScoped<SharedExceptionHandler>(sp => sp.GetRequiredService<ClientExceptionHandlerBase>());
 
@@ -239,7 +241,7 @@ public static partial class Program
         var razorComponentsBuilder = services.AddRazorComponents();
         // The circuit has hub options of its own, separate from the AddSignalR ones in Bit.Fabric.Server.Api.
         razorComponentsBuilder.AddInteractiveServerComponents()
-                              .AddHubOptions(options => configuration.GetRequiredSection("HubOptions").Bind(options));
+                              .AddHubOptions(options => configuration.GetRequiredSection("CircuitHubOptions").Bind(options));
         razorComponentsBuilder.AddInteractiveWebAssemblyComponents();
     }
 

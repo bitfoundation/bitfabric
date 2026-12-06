@@ -306,10 +306,14 @@ public partial class AppResponseCachePolicy(IHostEnvironment env, ServerSharedSe
     /// The culture cookie is exempt: the output cache varies by culture, and an edge entry only ever lives under a
     /// culture-prefixed url (See Server.Web's <c>UseCultureUrlRedirection</c>) - a replayed culture Set-Cookie names
     /// that url's own culture, the value the origin would have written for any caller.
+    /// A response that says no-store isn't kept either. Blazor says it on every page that carries a Server or Auto
+    /// component, whose markers hold a circuit ticket that expires after 5 minutes (EndpointHtmlRenderer in
+    /// dotnet/aspnetcore); a page that runs as WebAssembly never says it, so this needs no render mode.
     /// </summary>
     private static bool IsResponseCacheable(HttpResponse response)
     {
         return response.StatusCode is StatusCodes.Status200OK
+            && response.GetTypedHeaders().CacheControl?.NoStore is not true
             && response.GetTypedHeaders().SetCookie.Any(sc => sc.Name != CookieRequestCultureProvider.DefaultCookieName) is false;
     }
 }

@@ -17,7 +17,6 @@ public partial class HomePageUITests
 
         await Page.GotoAsync(server.WebAppAddress.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
-        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.TourSkip }).ClickAsync();
 
         await Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.AppHomeSeePricing }).ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.Pricing}$"));
@@ -64,7 +63,6 @@ public partial class HomePageUITests
 
         await Page.GotoAsync(server.WebAppAddress.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
-        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.TourSkip }).ClickAsync();
 
         await Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.AppHomeSeeCompare }).ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.Compare}$"));
@@ -96,7 +94,6 @@ public partial class HomePageUITests
 
         await Page.GotoAsync(server.WebAppAddress.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
-        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.TourSkip }).ClickAsync();
 
         await Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.AppHomeSeeCli }).ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.Cli}$"));
