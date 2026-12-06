@@ -90,7 +90,10 @@ async function retry(indicator: HTMLElement) {
     }
 }
 
-/** The waits, in seconds, between the tries to resume a pause the server asked for while it restarts: about 3 minutes. */
+/**
+ * The waits, in seconds, between the tries to resume a pause the server asked for while it restarts: about 3 minutes.
+ * Each one varies by up to half either way, so the pages one restart paused don't all reach the next server at once.
+ */
 const resumeDelays = [1, 2, 3, 5, 5, 10, 10, 10, 15, 15, 30, 30, 30, 30];
 
 /**
@@ -102,7 +105,7 @@ async function resumeAfterServerPause(indicator: HTMLElement) {
     setState(indicator, 'show');
 
     for (let attempt = 1; attempt <= resumeDelays.length; attempt++) {
-        await new Promise(resolve => setTimeout(resolve, resumeDelays[attempt - 1] * 1000));
+        await new Promise(resolve => setTimeout(resolve, resumeDelays[attempt - 1] * (0.5 + Math.random()) * 1000));
         if (indicator.isConnected === false) return;
 
         setState(indicator, 'retrying');
