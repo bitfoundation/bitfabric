@@ -5,8 +5,9 @@
         <!--If you don't need to use the time zone and your app is in WASM format, you can reduce the output size of the app by disabling the time zone.-->
         <InvariantTimezone>false</InvariantTimezone>
         <BlazorWebAssemblyPreserveCollationData>false</BlazorWebAssemblyPreserveCollationData>
-        <!-- To change InvariantGlobalization's value, Check out Directory.Build.props -->
-        <BlazorWebAssemblyLoadAllGlobalizationData Condition="'$(InvariantGlobalization)' == 'false'">true</BlazorWebAssemblyLoadAllGlobalizationData>
+        <!-- The browser downloads only the ICU data of the culture the app starts in (icudt_EFIGS.dat, icudt_CJK.dat or icudt_no_CJK.dat),
+             which App.razor and index.html pass to Blazor.start (See CultureService.IsCultureDataLoaded) -->
+        <BlazorWebAssemblyLoadAllGlobalizationData>false</BlazorWebAssemblyLoadAllGlobalizationData>
         <ServiceWorkerAssetsManifest>service-worker-assets.js</ServiceWorkerAssetsManifest>
         <StaticWebAssetProjectMode>Default</StaticWebAssetProjectMode>
         <StaticWebAssetPublishCompressAllAssets>true</StaticWebAssetPublishCompressAllAssets>
