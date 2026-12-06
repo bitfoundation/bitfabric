@@ -245,7 +245,7 @@ public static class LandingTourFacts
                 ["`Email:DefaultFromEmail`, `Email:DefaultFromName`", "The sender of the waitlist emails."],
                 ["`ConnectionStrings:smtp`", "The SMTP server, in the same format as the app's server. Without it, emails are logged and `/health` answers `Degraded`."],
                 ["`AI:ChatOptions`, `AI:OpenAI:ChatModel`, `AI:OpenAI:ChatUseResponsesApi`, `AI:OpenAI:ChatApiKey`, `AI:OpenAI:ChatEndpoint`", "The chat's model and what it is sent: the same settings and user secrets as the app's server, so one key serves both."],
-                ["`WebAppRender:BlazorMode`", "`BlazorWebAssembly`, always prerendered, since being found is what the site is for; Development runs on `BlazorServer`. We don't recommend Blazor Server or Auto for a deployed site."],
+                ["`WebAppRender:BlazorMode`", "`BlazorWebAssembly`, always prerendered, since being found is what the site is for; Development runs on `BlazorServer`."],
                 ["`ApplicationInsights:ConnectionString`", "In the client's `appsettings.json`: where errors go, and analytics after consent. The server sends its logs, traces and metrics there too."],
                 //#if (sentry == true)
                 ["`Sentry:Dsn`", "In the client's `appsettings.json`: where errors go as well."],

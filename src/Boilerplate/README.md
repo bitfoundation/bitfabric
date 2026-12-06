@@ -60,4 +60,4 @@ All features can be **selectively chosen during project creation** to match your
 ## Demos
 Try it out on [Google Play, App Store, Web, and Windows](https://bitfabric.co/features).
 
-Learn more at [bitfabric.co](https://bitfabric.co), and in the 30-part documentation in every project's `.docs` folder.
+Learn more at [bitfabric.co](https://bitfabric.co), and in the guides on every project's Workbench, at `/boards`.

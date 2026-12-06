@@ -211,11 +211,10 @@ jobs:
         env:
           StatusPageSummaryUrl: ${{ vars.STATUS_PAGE_SUMMARY_URL }}
           ServerAddress: ${{ vars.SERVER_API_ADDRESS || vars.SERVER_ADDRESS }}
-          # The pages and the apps post their telemetry to the web app's own address, whose /v1/ paths go to the dashboard
-          # (See .docs/15, In a Deployment).
+          # The pages and the apps post their telemetry to the web app's own address, whose /v1/ paths go to the dashboard.
           Belemetry.OtlpEndpoint: ${{ vars.SERVER_ADDRESS }}
           # Every app, the server and the clients alike: the clients read no setting at run time. Test and Production share
-          # one resource, and each shows as a cloud role of its own, such as [Production]/serverapi (src/Fabric/.docs/15).
+          # one resource, and each shows as a cloud role of its own, such as [Production]/serverapi.
           ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
           AdsPushVapid.PublicKey: ${{ secrets.PUBLIC_VAPIDKEY }}
 
@@ -395,7 +394,7 @@ jobs:
   build_blazor_hybrid_android:
     name: build blazor hybrid (android)
     # Off until the app ships on this platform: every run spends Actions minutes. Turn it on for the environments that
-    # build it, such as `if: inputs.ENV_NAME == 'Production'`, and set its secrets (.docs/16).
+    # build it, such as `if: inputs.ENV_NAME == 'Production'`, and set the secrets its steps read.
     if: false
     needs: [code, ci]
     runs-on: ubuntu-26.04
@@ -442,7 +441,7 @@ jobs:
           fileName: 'Bit.Fabric.keystore'
           encodedString: ${{ secrets.ANDROID_RELEASE_KEYSTORE_FILE_BASE64 }}
 
-      # Firebase's google-services.json, without which the app gets no push token (See .docs/22).
+      # Firebase's google-services.json, without which the app gets no push token.
       - name: Extract google-services.json
         if: env.GOOGLE_SERVICES_JSON_FILE_BASE64 != ''
         uses: timheuer/base64-to-file@dfa5a5dd38803cb4f5c3a081eeb28e8362d43e9c # v2.0.0
@@ -502,7 +501,7 @@ jobs:
   build_blazor_hybrid_iOS:
     name: build blazor hybrid (iOS)
     # Off until the app ships on this platform: every run spends Actions minutes. Turn it on for the environments that
-    # build it, such as `if: inputs.ENV_NAME == 'Production'`, and set its secrets (.docs/16).
+    # build it, such as `if: inputs.ENV_NAME == 'Production'`, and set the secrets its steps read.
     if: false
     needs: [code, ci]
     runs-on: xcode-27

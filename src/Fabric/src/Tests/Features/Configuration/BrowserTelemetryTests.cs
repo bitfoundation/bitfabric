@@ -3,8 +3,7 @@ namespace Bit.Fabric.Tests.Features.Configuration;
 /// <summary>
 /// A deployment's servers send their telemetry to the dashboard over gRPC inside the Docker Compose network: an address a
 /// page and an app can't reach, in a protocol a page can't speak. So the CD builds the app with the web app's own address
-/// as <c>Belemetry:OtlpEndpoint</c>, whose <c>/v1/</c> paths the tunnel sends to the dashboard's OTLP/HTTP port (See
-/// .docs/15, In a Deployment).
+/// as <c>Belemetry:OtlpEndpoint</c>, whose <c>/v1/</c> paths the tunnel sends to the dashboard's OTLP/HTTP port.
 /// </summary>
 [TestClass]
 public class BrowserTelemetryTests
