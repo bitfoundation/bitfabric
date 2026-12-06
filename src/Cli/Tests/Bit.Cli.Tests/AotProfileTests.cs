@@ -538,10 +538,10 @@ public class AotProfileTests
         File.WriteAllBytes(Path.Combine(root, "_framework", "dotnet.native.wasm"), [0, 97, 115, 109]);
         File.WriteAllText(Path.Combine(host.Root, "secret.txt"), "secret");
 
-        var wasm = ProfileCollector.ServeStatic(root, new Uri("http://localhost:5000/_framework/dotnet.native.wasm"), document: false);
-        var page = ProfileCollector.ServeStatic(root, new Uri("http://localhost:5000/settings/profile"), document: true);
-        var missing = ProfileCollector.ServeStatic(root, new Uri("http://localhost:5000/missing.js"), document: false);
-        var outside = ProfileCollector.ServeStatic(root, new Uri("http://localhost:5000/%2E%2E/secret.txt"), document: false);
+        var wasm = ProfileCollector.ServeStatic(root, new Uri("http://localhost:5000/_framework/dotnet.native.wasm"), document: false)!.Value;
+        var page = ProfileCollector.ServeStatic(root, new Uri("http://localhost:5000/settings/profile"), document: true)!.Value;
+        var missing = ProfileCollector.ServeStatic(root, new Uri("http://localhost:5000/missing.js"), document: false)!.Value;
+        var outside = ProfileCollector.ServeStatic(root, new Uri("http://localhost:5000/%2E%2E/secret.txt"), document: false)!.Value;
 
         Assert.AreEqual((200, "application/wasm"), (wasm.Status, wasm.ContentType));
         CollectionAssert.AreEqual(new byte[] { 0, 97, 115, 109 }, wasm.Body);
@@ -549,6 +549,23 @@ public class AotProfileTests
         StringAssert.Contains(Encoding.UTF8.GetString(page.Body), "Blazor.start();");
         Assert.AreEqual(404, missing.Status);
         Assert.AreEqual(404, outside.Status);
+    }
+
+    [TestMethod]
+    public void AStaticAppAtItsOwnAddress_Should_LeaveWhatItHasNoFileFor_ToThatAddress_SoAnApiThereAnswers()
+    {
+        using var host = new TestHost();
+        var root = Directory.CreateDirectory(Path.Combine(host.Root, "wwwroot")).FullName;
+        File.WriteAllText(Path.Combine(root, "index.html"), """<script src="_framework/blazor.webassembly.js"></script>""");
+        File.WriteAllText(Path.Combine(root, "app.js"), "start();");
+
+        var api = ProfileCollector.ServeStatic(root, new Uri("https://app.example.com/api/v1/Products"), document: false, atItsAddress: true);
+        var file = ProfileCollector.ServeStatic(root, new Uri("https://app.example.com/app.js"), document: false, atItsAddress: true);
+        var page = ProfileCollector.ServeStatic(root, new Uri("https://app.example.com/products"), document: true, atItsAddress: true);
+
+        Assert.IsNull(api, "A request the publish has no file for goes on to the app's address.");
+        Assert.AreEqual("start();", Encoding.UTF8.GetString(file!.Value.Body));
+        StringAssert.Contains(Encoding.UTF8.GetString(page!.Value.Body), "Blazor.start();");
     }
 
     [TestMethod]

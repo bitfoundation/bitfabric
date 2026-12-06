@@ -14,11 +14,12 @@ public sealed class PublishedApp : IAsyncDisposable
 
     private readonly Process? server;
 
-    private PublishedApp(Uri origin, string webRoot, Process? server)
+    private PublishedApp(Uri origin, string webRoot, Process? server, bool isAtItsAddress = false)
     {
         Origin = origin;
         WebRoot = webRoot;
         this.server = server;
+        IsAtItsAddress = isAtItsAddress;
     }
 
     public Uri Origin { get; }
@@ -26,6 +27,9 @@ public sealed class PublishedApp : IAsyncDisposable
     public string WebRoot { get; }
 
     public bool IsStatic => server is null;
+
+    /// <summary>A static app served at the address --origin gave, rather than the default one nothing answers at.</summary>
+    public bool IsAtItsAddress { get; }
 
     public static string? FindServer(string publishFolder)
     {
@@ -66,7 +70,7 @@ public sealed class PublishedApp : IAsyncDisposable
             if (File.Exists(Path.Combine(webRoot, "index.html")) is false)
                 throw new InvalidOperationException("The publish has neither a server to start nor a wwwroot/index.html to serve.");
 
-            return new PublishedApp(origin ?? DefaultOrigin, webRoot, null);
+            return new PublishedApp(origin ?? DefaultOrigin, webRoot, null, isAtItsAddress: origin is not null);
         }
 
         var dll = entry.EndsWith(".dll", StringComparison.OrdinalIgnoreCase);

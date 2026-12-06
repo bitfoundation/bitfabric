@@ -500,13 +500,22 @@ public sealed partial class ProfileCollector(DevToolsPage page, PublishedApp app
         return string.Concat(html[..script.Index], script.Value[..^1], " autostart=\"false\">", html[(script.Index + script.Length)..end], "<script>Blazor.start();</script>", html[end..]);
     }
 
-    public static (int Status, string ContentType, byte[] Body) ServeStatic(string webRoot, Uri url, bool document)
+    /// <summary>
+    /// A file of the static app's folder, or its index.html for a page. Null for a file the folder lacks when the app is
+    /// served at its own address (<paramref name="atItsAddress"/>): the request goes there, so an api the app calls at
+    /// the same address answers instead of a 404.
+    /// </summary>
+    public static (int Status, string ContentType, byte[] Body)? ServeStatic(string webRoot, Uri url, bool document, bool atItsAddress = false)
     {
         var root = Path.GetFullPath(webRoot);
         var file = Path.GetFullPath(Path.Combine(root, Uri.UnescapeDataString(url.AbsolutePath).TrimStart('/')));
+        var inRoot = file.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
 
-        if (file.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) is false || File.Exists(file) is false)
+        if (inRoot is false || File.Exists(file) is false)
         {
+            if (document is false && inRoot && atItsAddress)
+                return null;
+
             if (document is false)
                 return (404, "text/plain", Encoding.UTF8.GetBytes("Not found"));
 
@@ -604,7 +613,12 @@ public sealed partial class ProfileCollector(DevToolsPage page, PublishedApp app
             }
 
             var url = new Uri(paused.GetProperty("request").GetProperty("url").GetString()!);
-            var (code, contentType, content) = ServeStatic(app.WebRoot, url, paused.GetProperty("resourceType").GetString() == "Document");
+            if (ServeStatic(app.WebRoot, url, paused.GetProperty("resourceType").GetString() == "Document", app.IsAtItsAddress) is not (var code, var contentType, var content))
+            {
+                await page.SendAsync("Fetch.continueRequest", new { requestId });
+                return;
+            }
+
             await page.SendAsync("Fetch.fulfillRequest", new
             {
                 requestId,
