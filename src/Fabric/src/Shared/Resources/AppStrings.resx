@@ -4453,30 +4453,6 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="AppHomeYourAccountAndItsDataAreDeleted" xml:space="preserve">
     <value>✓ Your account and its data are deleted</value>
   </data>
-    <data name="AppHomeAFewScenesOfYourAppDoingItPressOnAny" xml:space="preserve">
-    <value>A few scenes of your app doing it. Press ⓘ on any item to watch its video.</value>
-  </data>
-    <data name="AppHomeAnswerAFewQuestionsAndPasteOneLine" xml:space="preserve">
-    <value>Answer a few questions and paste one line, and your project opens on your computer. You don't even need to sign in to start!</value>
-  </data>
-    <data name="AppHomeEveryItemHasAShortVideoLikeThisOne" xml:space="preserve">
-    <value>Every item has a short video, like this one</value>
-  </data>
-    <data name="AppHomeGetStartedIsAlwaysAtHandAllTheWay" xml:space="preserve">
-    <value>Get started is always at hand, all the way down this page.</value>
-  </data>
-    <data name="AppHomeReadyWhenYouAre" xml:space="preserve">
-    <value>Ready when you are</value>
-  </data>
-    <data name="AppHomeSeeWhatSInItForYou" xml:space="preserve">
-    <value>See what's in it for you</value>
-  </data>
-    <data name="AppHomeThenBuildYourProjectEasily" xml:space="preserve">
-    <value>Then build your project, easily</value>
-  </data>
-    <data name="AppHomeThisPageShowsWhyBitFabricCanBeUseful" xml:space="preserve">
-    <value>This page shows why bit Fabric can be useful for you, and what your app starts with on day one.</value>
-  </data>
     <data name="AppHome100Components" xml:space="preserve">
     <value>100+ components</value>
   </data>

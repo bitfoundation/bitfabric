@@ -38,14 +38,6 @@ public abstract partial class SitePageHost : WorkbenchComponentBase
         linkHandler = appLinks.Add(TranslateAppLink);
     }
 
-    /// <summary>
-    /// A page of the site in a view's settings, without the page's own switches, as the Workbench drops them on its way to
-    /// another page: the address the view is then given is the one it is on already, so it follows the view there without
-    /// loading it again, and a tour going on in the view, such as the home page's onboarding, carries on.
-    /// </summary>
-    public static string PreviewOf(string pageKey, WorkbenchScenario scenario, string? paneId)
-        => WorkbenchUrls.Preview(pageKey, scenario with { Variant = null, Switches = null }, paneId);
-
     /// <summary>What a link of the app means here: the home page, the features page, the cost page, the bit CLI page, the Feature Audit page, the wizard, the setup page or the sign-in note; null leaves it to others.</summary>
     private Func<Task>? TranslateAppLink(Uri target)
     {

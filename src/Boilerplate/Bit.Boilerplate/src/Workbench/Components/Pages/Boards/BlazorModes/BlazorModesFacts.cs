@@ -192,10 +192,11 @@ public static class BlazorModesFacts
         @if ((HttpContext.Request.IsLightHouseRequest() || HttpContext.Request.IsCrawlerClient()) is false || noPrerenderedContent)
         {
             <Script Src="_framework/bit.blazor.web.es2019.js" autostart="false"></Script>
-            <Script Src="_content/Bit.Bswup/bit-bswup.js" sw="service-worker.js?host=server-web-project" blazorScript="_framework/bit.blazor.web.es2019.js" updateInterval="60" updateOnVisibility="true"></Script>
+            // ...
+            <Script Src="_content/Bit.Bswup/bit-bswup.js" sw="@serviceWorkerUrl" blazorScript="_framework/bit.blazor.web.es2019.js" updateInterval="60" updateOnVisibility="true"></Script>
             // ...
         }
-        """, [1, 4]);
+        """, [1, 5]);
 
 
     public static readonly GuideExcerpt PublishedWorker = new(ClientWebProjectFile, """

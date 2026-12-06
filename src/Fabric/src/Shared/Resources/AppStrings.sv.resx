@@ -4390,30 +4390,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <data name="AppHomeYourAccountAndItsDataAreDeleted" xml:space="preserve">
     <value>✓ Ditt konto och dess data har raderats</value>
   </data>
-    <data name="AppHomeAFewScenesOfYourAppDoingItPressOnAny" xml:space="preserve">
-    <value>Några scener där din app gör det. Tryck på ⓘ på valfritt objekt för att se videon.</value>
-  </data>
-    <data name="AppHomeAnswerAFewQuestionsAndPasteOneLine" xml:space="preserve">
-    <value>Svara på några frågor och klistra in en rad, så öppnas projektet på din dator. Du behöver inte ens logga in för att börja!</value>
-  </data>
-    <data name="AppHomeEveryItemHasAShortVideoLikeThisOne" xml:space="preserve">
-    <value>Varje objekt har en kort video, som den här</value>
-  </data>
-    <data name="AppHomeGetStartedIsAlwaysAtHandAllTheWay" xml:space="preserve">
-    <value>Kom igång finns alltid nära till hands, ända längst ned på den här sidan.</value>
-  </data>
-    <data name="AppHomeReadyWhenYouAre" xml:space="preserve">
-    <value>Redo när du är</value>
-  </data>
-    <data name="AppHomeSeeWhatSInItForYou" xml:space="preserve">
-    <value>Se vad du får ut av det</value>
-  </data>
-    <data name="AppHomeThenBuildYourProjectEasily" xml:space="preserve">
-    <value>Bygg sedan ditt projekt enkelt</value>
-  </data>
-    <data name="AppHomeThisPageShowsWhyBitFabricCanBeUseful" xml:space="preserve">
-    <value>Den här sidan visar varför bit Fabric kan vara användbart för dig och vad din app innehåller från dag ett.</value>
-  </data>
     <data name="AppHome100Components" xml:space="preserve">
     <value>100+ komponenter</value>
   </data>

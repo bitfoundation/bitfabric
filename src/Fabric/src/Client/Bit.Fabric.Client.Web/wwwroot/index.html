@@ -213,6 +213,26 @@
     </div>
 
     <script src="_framework/blazor.webassembly.js" autostart="false"></script>
+    <!-- [mirror] the culture the app starts in - keep in sync with: src/Server/Bit.Fabric.Server.Web/Components/App.razor
+         Bswup calls Blazor.start itself, so the culture is added to its options here, and the browser downloads only
+         that culture's ICU data (See CultureService.IsCultureDataLoaded). It is read from the address and the culture
+         cookie the way Program.cs reads it. -->
+    <script>
+        (() => {
+            const start = Blazor.start;
+            const cultures = ['en-US', 'en-GB', 'nl-NL', 'fa-IR', 'sv-SE', 'hi-IN', 'zh-CN', 'es-ES', 'fr-FR', 'ar-SA', 'de-DE', 'da-DK'];
+            const supported = name => cultures.find(c => c.toLowerCase() === name?.toLowerCase());
+            Blazor.start = options => {
+                const url = new URL(location.href);
+                const fromCookie = () => {
+                    const cookie = document.cookie.split('; ').find(c => c.startsWith('.AspNetCore.Culture='));
+                    try { return decodeURIComponent(cookie?.slice(cookie.indexOf('=') + 1) ?? '').split('|uic=')[1]; } catch { }
+                };
+                const culture = supported(url.searchParams.get('culture')) ?? supported(url.pathname.split('/')[1]) ?? supported(fromCookie());
+                return start(culture ? { ...options, applicationCulture: culture } : options);
+            };
+        })();
+    </script>
     <script src="_content/Bit.Bswup/bit-bswup.js" blazorScript="_framework/blazor.webassembly.js" updateInterval="60" updateOnVisibility="true"></script>
     <script src="_content/Bit.Bswup/bit-bswup.progress.js"></script>
     <script>

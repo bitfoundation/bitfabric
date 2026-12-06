@@ -4453,30 +4453,6 @@
     <data name="AppHomeYourAccountAndItsDataAreDeleted" xml:space="preserve">
     <value>✓ حسابتان و داده‌هایش حذف شد</value>
   </data>
-    <data name="AppHomeAFewScenesOfYourAppDoingItPressOnAny" xml:space="preserve">
-    <value>چند صحنه از اپ شما که این کار را انجام می‌دهد. روی ⓘ هر آیتم بزنید تا ویدئویش را ببینید.</value>
-  </data>
-    <data name="AppHomeAnswerAFewQuestionsAndPasteOneLine" xml:space="preserve">
-    <value>به چند سؤال جواب دهید و یک خط را بچسبانید، تا پروژه‌تان روی کامپیوترتان باز شود. برای شروع حتی لازم نیست وارد شوید!</value>
-  </data>
-    <data name="AppHomeEveryItemHasAShortVideoLikeThisOne" xml:space="preserve">
-    <value>هر آیتم یک ویدئوی کوتاه دارد، مثل همین</value>
-  </data>
-    <data name="AppHomeGetStartedIsAlwaysAtHandAllTheWay" xml:space="preserve">
-    <value>«شروع کنید» در تمام طول این صفحه دم دست است.</value>
-  </data>
-    <data name="AppHomeReadyWhenYouAre" xml:space="preserve">
-    <value>هر وقت آماده بودید</value>
-  </data>
-    <data name="AppHomeSeeWhatSInItForYou" xml:space="preserve">
-    <value>ببینید چه چیزی برایتان دارد</value>
-  </data>
-    <data name="AppHomeThenBuildYourProjectEasily" xml:space="preserve">
-    <value>بعد پروژه‌تان را راحت بسازید</value>
-  </data>
-    <data name="AppHomeThisPageShowsWhyBitFabricCanBeUseful" xml:space="preserve">
-    <value>این صفحه نشان می‌دهد چرا bit Fabric می‌تواند برایتان مفید باشد، و اپ شما از روز اول با چه چیزهایی می‌آید.</value>
-  </data>
     <data name="AppHome100Components" xml:space="preserve">
     <value>۱۰۰+ کامپوننت</value>
   </data>

@@ -5807,36 +5807,6 @@
     <data name="AddBuildingBoardLead" xml:space="preserve">
         <value>Hur någon lägger till en känd byggnad, berättat på själva sidan.</value>
     </data>
-    <data name="ReconnectConnectionLost" xml:space="preserve">
-        <value>Anslutningen bröts</value>
-    </data>
-    <data name="ReconnectReconnecting" xml:space="preserve">
-        <value>Ansluter igen...</value>
-    </data>
-    <data name="ReconnectReconnectingAttempt" xml:space="preserve">
-        <value>Ansluter igen, försök {0}...</value>
-    </data>
-    <data name="ReconnectFailed" xml:space="preserve">
-        <value>Kan inte nå servern</value>
-    </data>
-    <data name="ReconnectRejected" xml:space="preserve">
-        <value>Servern avslutade sidans session</value>
-    </data>
-    <data name="ReconnectPaused" xml:space="preserve">
-        <value>Anslutningen är pausad</value>
-    </data>
-    <data name="ReconnectResumeFailed" xml:space="preserve">
-        <value>Anslutningen kunde inte återupptas</value>
-    </data>
-    <data name="ReconnectTryAgain" xml:space="preserve">
-        <value>Försök igen</value>
-    </data>
-    <data name="ReconnectReload" xml:space="preserve">
-        <value>Läs in igen</value>
-    </data>
-    <data name="ReconnectResume" xml:space="preserve">
-        <value>Återuppta</value>
-    </data>
     <data name="ShareTitle" xml:space="preserve">
         <value>Dela arbetsbänken</value>
     </data>

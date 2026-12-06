@@ -4390,30 +4390,6 @@
     <data name="AppHomeYourAccountAndItsDataAreDeleted" xml:space="preserve">
     <value>✓ 你的账户及其数据已删除</value>
   </data>
-    <data name="AppHomeAFewScenesOfYourAppDoingItPressOnAny" xml:space="preserve">
-    <value>应用执行这些操作时的几个场景。点击任意项目上的 ⓘ 即可观看视频。</value>
-  </data>
-    <data name="AppHomeAnswerAFewQuestionsAndPasteOneLine" xml:space="preserve">
-    <value>回答几个问题并粘贴一行内容，项目就会在你的电脑上打开。开始时甚至无需登录！</value>
-  </data>
-    <data name="AppHomeEveryItemHasAShortVideoLikeThisOne" xml:space="preserve">
-    <value>每个项目都有一段简短视频，就像这一段</value>
-  </data>
-    <data name="AppHomeGetStartedIsAlwaysAtHandAllTheWay" xml:space="preserve">
-    <value>“开始使用”始终触手可及，一直位于本页面底部。</value>
-  </data>
-    <data name="AppHomeReadyWhenYouAre" xml:space="preserve">
-    <value>随时等你开始</value>
-  </data>
-    <data name="AppHomeSeeWhatSInItForYou" xml:space="preserve">
-    <value>了解它能为你带来什么</value>
-  </data>
-    <data name="AppHomeThenBuildYourProjectEasily" xml:space="preserve">
-    <value>然后轻松构建你的项目</value>
-  </data>
-    <data name="AppHomeThisPageShowsWhyBitFabricCanBeUseful" xml:space="preserve">
-    <value>本页面展示了 bit Fabric 为什么对你有用，以及你的应用从第一天起就包含哪些功能。</value>
-  </data>
     <data name="AppHome100Components" xml:space="preserve">
     <value>100 多个组件</value>
   </data>

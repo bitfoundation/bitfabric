@@ -57,9 +57,6 @@ public abstract partial class AppHomePageBase : AppPageBase
     /// <summary>The film player's component, once the films' library is loaded.</summary>
     protected Type? filmType;
 
-    /// <summary>Whether the film in the dialog is the one the home page's onboarding opened, rather than one the visitor did.</summary>
-    protected bool isOnboardingFilm;
-
     /// <summary>
     /// The status notice's card on the home page and /features: a few lines rather than a film, since the notice shows only
     /// while something is wrong (bitfabric-internal/specs/monitoring.md, "The app shows it while something is wrong").
@@ -93,7 +90,6 @@ public abstract partial class AppHomePageBase : AppPageBase
     protected void CloseFilm()
     {
         playing = null;
-        isOnboardingFilm = false;
     }
 
     /// <summary>

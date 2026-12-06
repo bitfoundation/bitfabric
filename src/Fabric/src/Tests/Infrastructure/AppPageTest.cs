@@ -1,4 +1,3 @@
-using System.Text.Json;
 using Microsoft.Playwright.TestAdapter;
 
 namespace Bit.Fabric.Tests.Infrastructure;
@@ -23,37 +22,7 @@ public class AppPageTest : PageTest
             await AnswerConsentBanner(Context);
         }
 
-        if (SkipsHomeOnboarding)
-        {
-            await SkipHomeOnboarding(Context);
-        }
-
         await CloseStatusNotices(Context);
-    }
-
-    /// <summary>Whether the home page's onboarding counts as seen for this test. Off only where the tour itself is wanted.</summary>
-    protected virtual bool SkipsHomeOnboarding => true;
-
-    /// <summary>
-    /// Records the home page's onboarding as skipped before the app gets to show it: a first visit gets it, every test's
-    /// browser is a first visit, and its overlay takes the clicks meant for the page under it. The record is Bonboarding's
-    /// own, which the browser keeps when a visitor skips the tour.
-    /// </summary>
-    private static async Task SkipHomeOnboarding(IBrowserContext context)
-    {
-        var key = Bit.Fabric.Client.Films.Components.AppHomeOnboarding.StorageKey;
-        var record = JsonSerializer.Serialize(new
-        {
-            tourId = Bit.Fabric.Client.Films.Components.AppHomeOnboarding.Id,
-            version = Bit.Fabric.Client.Films.Components.AppHomeOnboarding.Version,
-            currentIndex = 0,
-            completed = false,
-            dismissed = true,
-            visitedStepIds = Array.Empty<string>(),
-            updatedAt = DateTimeOffset.UtcNow
-        });
-
-        await context.AddInitScriptAsync($"if (!localStorage.getItem('{key}')) localStorage.setItem('{key}', {JsonSerializer.Serialize(record)});");
     }
 
     /// <summary>
@@ -143,7 +112,6 @@ public class AppPageTest : PageTest
         context.SetDefaultTimeout((float)defaultTimeout.TotalMilliseconds);
 
         await AnswerConsentBanner(context);
-        await SkipHomeOnboarding(context);
 
         await CloseStatusNotices(context);
 

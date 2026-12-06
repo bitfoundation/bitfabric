@@ -54,11 +54,16 @@ public partial class WebServiceWorkerInstallTests : AppTestBase
         // fills the cache as the app fetches. The lists are downloaded by an install that finds the cache already filled
         // - which is what every deployment's update is - so the worker is installed again over the filled cache. Unregistered
         // any sooner, the second install finds the cache as empty as the first did, and proves nothing.
+        // A WebAssembly boot fetches listed assets through the worker that claimed the page; a Blazor Server circuit
+        // (Todo) fetches none, so one listed asset is asked for here.
         await page.WaitForFunctionAsync("""
-            () => navigator.serviceWorker.controller
-                ? caches.keys().then(names => Promise.all(names.map(name => caches.open(name).then(cache => cache.keys()))))
-                                .then(buckets => buckets.some(entries => entries.length > 0))
-                : false
+            () => {
+                if (!navigator.serviceWorker.controller)
+                    return false;
+                window.__listedAssetFetch ??= fetch('/manifest.json').catch(() => { });
+                return caches.keys().then(names => Promise.all(names.map(name => caches.open(name).then(cache => cache.keys()))))
+                                    .then(buckets => buckets.some(entries => entries.length > 0));
+            }
             """, options: new() { Timeout = (float)TimeSpan.FromMinutes(2).TotalMilliseconds, PollingInterval = 500 });
 
         await page.EvaluateAsync("() => navigator.serviceWorker.getRegistration().then(r => r?.unregister())");

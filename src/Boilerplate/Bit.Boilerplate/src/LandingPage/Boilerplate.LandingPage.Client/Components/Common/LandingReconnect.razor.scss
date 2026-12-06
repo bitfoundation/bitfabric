@@ -2,12 +2,20 @@
 
 // A card at the bottom-start corner, over nothing else: the page under it keeps scrolling and its text stays selectable
 // while the circuit is down. Blazor sets one of the components-reconnect-* classes while it is.
-.lp-reconnect {
+%corner {
     position: fixed;
     z-index: 1000;
     inset-inline-start: max(16px, env(safe-area-inset-left, 0px));
     bottom: max(16px, env(safe-area-inset-bottom, 0px));
-    display: none;
+
+    // The start is the right edge in a right-to-left page, so the card clears that edge's safe area.
+    &:dir(rtl) {
+        inset-inline-start: max(16px, env(safe-area-inset-right, 0px));
+    }
+}
+
+%card {
+    display: flex;
     align-items: center;
     gap: 12px;
     box-sizing: border-box;
@@ -21,6 +29,16 @@
     font-size: .9375rem;
     line-height: 1.4;
     animation: lp-reconnect-in .35s var(--lp-ease) both;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+.lp-reconnect {
+    @extend %corner;
+    @extend %card;
+    display: none;
 
     &.components-reconnect-show,
     &.components-reconnect-failed,
@@ -45,15 +63,22 @@
     &:not(.components-reconnect-paused):not(.components-reconnect-resume-failed) ::deep .when-paused-or-resume-failed {
         display: none;
     }
-
-    @media (prefers-reduced-motion: reduce) {
-        animation: none;
-    }
 }
 
-// The start is the right edge in a right-to-left page, so the card clears that edge's safe area.
-.lp-reconnect:dir(rtl) {
-    inset-inline-start: max(16px, env(safe-area-inset-right, 0px));
+// Blazor sets display: block on it inline; the card inside lays it out, and takes its width.
+.lp-circuit-error {
+    @extend %corner;
+    display: none;
+    max-width: min(26rem, calc(100% - 32px));
+}
+
+.lp-circuit-error-card {
+    @extend %card;
+    max-width: none;
+
+    strong {
+        font-weight: 600;
+    }
 }
 
 .lp-reconnect-busy, .lp-reconnect-down {

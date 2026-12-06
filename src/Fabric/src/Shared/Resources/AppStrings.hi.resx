@@ -4390,30 +4390,6 @@
     <data name="AppHomeYourAccountAndItsDataAreDeleted" xml:space="preserve">
     <value>✓ आपका खाता और उसका डेटा हटा दिया गया</value>
   </data>
-    <data name="AppHomeAFewScenesOfYourAppDoingItPressOnAny" xml:space="preserve">
-    <value>आपके ऐप के ऐसा करने के कुछ दृश्य। किसी भी आइटम पर उसका वीडियो देखने के लिए ⓘ दबाएँ।</value>
-  </data>
-    <data name="AppHomeAnswerAFewQuestionsAndPasteOneLine" xml:space="preserve">
-    <value>कुछ सवालों के जवाब दें और एक पंक्ति पेस्ट करें, फिर आपका प्रोजेक्ट आपके कंप्यूटर पर खुल जाएगा। शुरू करने के लिए आपको साइन इन करने की भी ज़रूरत नहीं है!</value>
-  </data>
-    <data name="AppHomeEveryItemHasAShortVideoLikeThisOne" xml:space="preserve">
-    <value>हर आइटम में इस वाले जैसा एक छोटा वीडियो है</value>
-  </data>
-    <data name="AppHomeGetStartedIsAlwaysAtHandAllTheWay" xml:space="preserve">
-    <value>इस पूरे पेज पर नीचे तक ‘शुरू करें’ हमेशा उपलब्ध है।</value>
-  </data>
-    <data name="AppHomeReadyWhenYouAre" xml:space="preserve">
-    <value>जब आप तैयार हों, तब तैयार है</value>
-  </data>
-    <data name="AppHomeSeeWhatSInItForYou" xml:space="preserve">
-    <value>देखें कि इसमें आपके लिए क्या है</value>
-  </data>
-    <data name="AppHomeThenBuildYourProjectEasily" xml:space="preserve">
-    <value>फिर अपना प्रोजेक्ट आसानी से बनाएँ</value>
-  </data>
-    <data name="AppHomeThisPageShowsWhyBitFabricCanBeUseful" xml:space="preserve">
-    <value>यह पेज दिखाता है कि bit Fabric आपके लिए क्यों उपयोगी हो सकता है और आपके ऐप में पहले दिन से क्या-क्या शामिल है।</value>
-  </data>
     <data name="AppHome100Components" xml:space="preserve">
     <value>100+ घटक</value>
   </data>

@@ -351,8 +351,6 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
 
         await storageService.RemoveItem("pin_lock");
 
-        await RemoveStoredActiveAccount();
-
         if (nextUserSession is null)
         {
             await storageService.RemoveItem("refresh_token");

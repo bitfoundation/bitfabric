@@ -4516,30 +4516,6 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
     <data name="AppHomeYourAccountAndItsDataAreDeleted" xml:space="preserve">
     <value>✓ Din konto og dens data er slettet</value>
   </data>
-    <data name="AppHomeAFewScenesOfYourAppDoingItPressOnAny" xml:space="preserve">
-    <value>Et par scener, hvor din app gør det. Tryk på ⓘ ved et hvilket som helst punkt for at se dets video.</value>
-  </data>
-    <data name="AppHomeAnswerAFewQuestionsAndPasteOneLine" xml:space="preserve">
-    <value>Besvar et par spørgsmål, og indsæt én linje, så åbner dit projekt på din computer. Du behøver ikke engang at logge ind for at starte!</value>
-  </data>
-    <data name="AppHomeEveryItemHasAShortVideoLikeThisOne" xml:space="preserve">
-    <value>Hvert punkt har en kort video som denne</value>
-  </data>
-    <data name="AppHomeGetStartedIsAlwaysAtHandAllTheWay" xml:space="preserve">
-    <value>Kom i gang er altid lige ved hånden, hele vejen ned ad denne side.</value>
-  </data>
-    <data name="AppHomeReadyWhenYouAre" xml:space="preserve">
-    <value>Klar, når du er</value>
-  </data>
-    <data name="AppHomeSeeWhatSInItForYou" xml:space="preserve">
-    <value>Se, hvad du får ud af det</value>
-  </data>
-    <data name="AppHomeThenBuildYourProjectEasily" xml:space="preserve">
-    <value>Byg derefter dit projekt, nemt</value>
-  </data>
-    <data name="AppHomeThisPageShowsWhyBitFabricCanBeUseful" xml:space="preserve">
-    <value>Denne side viser, hvorfor bit Fabric kan være nyttig for dig, og hvad din app starter med fra første dag.</value>
-  </data>
     <data name="AppHome100Components" xml:space="preserve">
     <value>100+ komponenter</value>
   </data>

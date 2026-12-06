@@ -59,18 +59,12 @@
     <Link rel="stylesheet" Href="_content/Bit.Fabric.Client.Core/styles/app.css" />
     <Link rel="stylesheet" Href="_content/Bit.Blow/bit-blow.css" />
     <Link rel="stylesheet" Href="_content/Bit.Bonboarding/bit-bonboarding.css" />
-    <Link rel="stylesheet" Href="_content/Bit.Fabric.Client.Films/guide.css" />
+    <Link rel="stylesheet" Href="guide.css" />
     <Link rel="stylesheet" Href="_content/Bit.Bmotion/bit-bmotion.css" />
     <Link rel="stylesheet" Href="styles/workbench.css" />
     <Link rel="stylesheet" Href="Bit.Fabric.Workbench.styles.css" />
 
     <Routes @rendermode="RenderMode" />
-
-    @* Blazor shows this when the circuit fails, so a broken page says so instead of looking like it is still loading. *@
-    <div id="blazor-error-ui" role="alert" style="display:none;position:fixed;inset-inline:0;bottom:0;z-index:1000000;padding:0.75rem 1rem;color:var(--bit-clr-err-text);background-color:var(--bit-clr-err)">
-        @AppLocalizer[nameof(AppStrings.SomethingWentWrong)]
-        <a href="" class="reload" style="color:inherit;font-weight:600;margin-inline-start:0.5rem">@AppLocalizer[nameof(AppStrings.Refresh)]</a>
-    </div>
 
     @* The color blindness filters the data-wb-vision attribute applies to the page. *@
     @if (scenario?.Vision is not null)
@@ -83,7 +77,8 @@
         </svg>
     }
 
-    @* A Workbench often stops while someone only reads a page: this says so in a corner and leaves the page readable. *@
+    @* A Workbench often stops while someone only reads a page: this says so in a corner and leaves the page readable, as it
+       does when the circuit ends on an error. *@
     <Bit.Fabric.Client.Core.Components.Layout.AppReconnectIndicator />
 
     @* Blazor is started by workbench.js, which hands a preview's culture to its circuit. *@

@@ -1,5 +1,3 @@
-using System.Text.Json.Serialization.Metadata;
-using Bit.Fabric.Shared.Features.Tenants.Dtos;
 
 namespace Bit.Fabric.Client.Core.Infrastructure.Services;
 
@@ -117,93 +115,6 @@ public partial class AuthManager
             HasProfileImage = user.HasProfileImage,
             Version = user.Version
         };
-    }
-
-    private const string ActiveAccountProfileKey = "active_account_profile";
-    private const string ActiveAccountTenantKey = "active_account_tenant";
-
-    /// <summary>
-    /// What this device last had of <paramref name="authUser"/>'s profile and tenant, for the app to show at start
-    /// until the server answers who the user is (See <see cref="StoreActiveAccount"/>). Nothing that belongs to another
-    /// user or another tenant comes back.
-    /// </summary>
-    public async Task<(UserDto? User, TenantDto? Tenant)> GetStoredActiveAccount(ClaimsPrincipal authUser)
-    {
-        if (GetUserId(authUser) is not Guid userId)
-            return default;
-
-        // A switch to another account of this device has its profile already (See SwitchAccount).
-        var user = activeAccountProfile is { } profile && profile.UserId == userId
-            ? new UserDto
-            {
-                Id = profile.UserId,
-                UserName = profile.UserName,
-                Email = profile.Email,
-                PhoneNumber = profile.PhoneNumber,
-                FullName = profile.FullName,
-                HasProfileImage = profile.HasProfileImage,
-                Version = profile.Version
-            }
-            : await ReadStored(ActiveAccountProfileKey, IdentityJsonContext.Default.UserDto);
-
-        if (user?.Id != userId)
-            return default;
-
-        var tenant = await ReadStored(ActiveAccountTenantKey, AppJsonContext.Default.TenantDto);
-
-        return (user, tenant is not null && tenant.Id == authUser.GetTenantId() ? tenant : null);
-    }
-
-    /// <summary>
-    /// Keeps the active account's profile and tenant next to its tokens, with the persistence the tokens have, so the
-    /// next start can show them before the server answers. <see cref="ClearTokens"/> removes them with the tokens.
-    /// </summary>
-    public async Task StoreActiveAccount(UserDto user, TenantDto? tenant)
-    {
-        SetActiveAccountProfile(user);
-
-        // An answer that arrives after its account was signed out of, or switched away from, must not bring it back.
-        if (GetUserId(await storageService.GetItem("access_token")) != user.Id)
-            return;
-
-        var persistent = await storageService.IsPersistent("refresh_token");
-
-        await storageService.SetItem(ActiveAccountProfileKey, JsonSerializer.Serialize(user, IdentityJsonContext.Default.UserDto), persistent);
-
-        if (tenant is null)
-        {
-            await storageService.RemoveItem(ActiveAccountTenantKey);
-        }
-        else
-        {
-            await storageService.SetItem(ActiveAccountTenantKey, JsonSerializer.Serialize(tenant, AppJsonContext.Default.TenantDto), persistent);
-        }
-    }
-
-    private async Task RemoveStoredActiveAccount()
-    {
-        await storageService.RemoveItem(ActiveAccountProfileKey);
-        await storageService.RemoveItem(ActiveAccountTenantKey);
-    }
-
-    private async Task<T?> ReadStored<T>(string key, JsonTypeInfo<T> typeInfo)
-        where T : class
-    {
-        var json = await storageService.GetItem(key);
-
-        if (string.IsNullOrWhiteSpace(json))
-            return null;
-
-        try
-        {
-            return JsonSerializer.Deserialize(json, typeInfo);
-        }
-        catch (JsonException exp)
-        {
-            // Written by an older version of the app, perhaps. The server's answer replaces it anyway.
-            authLogger.LogWarning(exp, "The stored {Key} could not be read.", key);
-            return null;
-        }
     }
 
     private static Guid? GetUserId(string? accessToken)
