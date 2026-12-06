@@ -66,7 +66,7 @@ public static class BlazorModesTourFacts
                 ["Blazor Hybrid", "in the app, drawn in a WebView", "its files are on the device", "the Android, iOS, Windows and macOS apps"]
             ]),
             new GuideText("The demos run two of them: Blazor Server at [todo.bitfabric.co](https://todo.bitfabric.co/), and Blazor WebAssembly at [adminpanel.bitfabric.co](https://adminpanel.bitfabric.co/) and [sales.bitfabric.co](https://sales.bitfabric.co/)."),
-            new GuideCallout(false, "What to run in production", $"Blazor WebAssembly or WebAssembly standalone on the web, Blazor Hybrid for the native apps. Blazor Server isn't recommended for production: every user holds a connection and memory on the server, and the page stops responding when the connection drops. [This comparison]({BlazorModesFacts.ModesArticle}) weighs the modes."),
+            new GuideCallout(false, "What to run in production", $"Blazor WebAssembly or WebAssembly standalone on the web, Blazor Hybrid for the native apps. [This comparison]({BlazorModesFacts.ModesArticle}) weighs the modes."),
             new GuideText("Development differs on purpose: `appsettings.Development.json` sets `BlazorServer`, so an edit shows with hot reload and no WebAssembly build, while every other environment runs `BlazorWebAssembly`."),
             new GuideCode(BlazorModesFacts.DevWebAppRender),
             new GuideList(
