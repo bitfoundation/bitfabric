@@ -292,6 +292,8 @@ public partial class ProductResponseCacheTests
             configureTestServices: services => services.FakeExternalStatistics(),
             configureTestConfiguration: configuration =>
             {
+                // Development renders as Blazor Server, whose pages say no-store, and no edge keeps those.
+                configuration["WebAppRender:BlazorMode"] = nameof(Boilerplate.Server.Web.BlazorWebAppMode.BlazorWebAssembly);
                 configuration["WebAppRender:PrerenderEnabled"] = "true";
                 configuration["ResponseCaching:EnableCdnEdgeCaching"] = "true";
             }).Start(TestContext.CancellationToken);
