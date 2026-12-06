@@ -40,6 +40,14 @@ Code that works around a defect in a library, a tool or the platform this app bu
 - **Workaround:** `WithSingleProcessRebuild` in `src/Server/Boilerplate.Server.AppHost/Infrastructure/Extensions/SingleProcessBuildExtensions.cs` takes `-mt` off the builds of the project it is called on: the dashboard's Rebuild of it, and the builds it waits for before it starts. `src/Server/Boilerplate.Server.AppHost/Program.cs` calls it on `serverweb`, `landingpage` and `clientwebwasm`.
 - **Upstream:** https://github.com/microsoft/aspire/issues/20709, closed as a runtime bug. The fix, https://github.com/dotnet/runtime/pull/137426, is in `release/11.0` and ships with .NET 11.0.1. Aspire 17.1 adds an `Aspire:Dotnet:DisableMultithreadedBuild` setting (https://github.com/microsoft/aspire/pull/22607).
 - **Remove when:** the .NET SDK with dotnet/runtime#137426 (11.0.101, of .NET 11.0.1, or later) is out and `global.json` asks for it, or the project is on Aspire 17.1, whose setting can take its place. To check, remove `SingleProcessBuildExtensions.cs` and its calls: `aspire start` on Linux must reach `serverweb` healthy, and the dashboard's Rebuild of `serverweb` must succeed.
+
+## The app host keeps the obsolete `AddProject`
+
+- **Symptom:** on Aspire 17, every `AddProject` in the app host warns CS0618: it is obsolete, and `AddDotnetProject` takes its place.
+- **Cause:** a project added with `AddDotnetProject` doesn't hot reload under `aspire start`, which `aspire.config.json` runs with watch on (`defaultWatchEnabled`): Aspire's watcher isn't implemented for that resource model yet.
+- **Workaround:** `src/Server/Boilerplate.Server.AppHost/Program.cs` keeps `AddProject` and suppresses CS0618 around each call.
+- **Upstream:** not reported, since Aspire's migration guide says so itself, in its "Check workflows before migrating" note (https://aspire.dev/integrations/dotnet/migrate-dotnet-project-resource/#why-migrate).
+- **Remove when:** Aspire's watch supports `AddDotnetProject`, and the guide drops that warning. To check, add `Aspire.Hosting.Dotnet`, move `serverweb` to `AddDotnetProject`, run `aspire start` and change a text in a `.razor` page: the page must update without a restart.
 <!--#endif-->
 
 ## A board flow's arrow label reads as struck through

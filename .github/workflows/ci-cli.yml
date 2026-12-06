@@ -10,7 +10,7 @@ on:
     - 'src/global.json'
     - 'src/Boilerplate/Bit.Boilerplate/.template.config/template.json'
     - 'src/Boilerplate/Bit.Boilerplate/src/Client/Boilerplate.Client.Core/package.json'
-    - 'src/Boilerplate/Bit.Boilerplate/src/Server/Boilerplate.Server.AppHost/Boilerplate.Server.AppHost.csproj'
+    - 'src/Boilerplate/Bit.Boilerplate/src/Directory.Packages.props'
     - 'src/Boilerplate/Bit.Boilerplate/global.json'
     - '.github/actions/setup-bit-cli/**'
     - '.github/workflows/ci-cli.yml'

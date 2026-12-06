@@ -622,7 +622,7 @@ public static class AspireFacts
     /// <summary>The hosting packages of the app host, for the options this project was created with.</summary>
     public static readonly string[][] Packages =
     [
-        ["`Aspire.AppHost.Sdk`", "the first line of the project file: the hosting packages every app host needs"],
+        ["`Aspire.Hosting.AppHost`", "what every app host needs; the Aspire CLI follows its version"],
         ["`Aspire.Hosting.Docker`", "publishes the application model as a Docker Compose project"],
         ["`Aspire.Hosting.Keycloak`", "Keycloak, the development identity server"],
         ["`CommunityToolkit.Aspire.Hosting.MailPit`", "MailPit, the email testing inbox"],

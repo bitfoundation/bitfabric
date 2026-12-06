@@ -53,6 +53,7 @@
         <PackageVersion Include="ModelContextProtocol" Version="2.4.1" />
         <PackageVersion Include="ModelContextProtocol.AspNetCore" Version="2.4.1" />
         <PackageVersion Include="System.Linq.Dynamic.Core" Version="1.8.0" />
+        <PackageVersion Include="Aspire.Hosting.AppHost" Version="17.0.1" />
         <PackageVersion Include="Aspire.Hosting.Testing" Version="17.0.1" />
         <PackageVersion Include="CommunityToolkit.Aspire.Hosting.MailPit" Version="17.0.0" />
         <PackageVersion Include="CommunityToolkit.Aspire.Hosting.PostgreSQL.Extensions" Version="17.0.0" />

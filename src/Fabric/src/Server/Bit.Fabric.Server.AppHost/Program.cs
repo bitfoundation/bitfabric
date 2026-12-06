@@ -25,7 +25,11 @@ var embedding = builder.ExecutionContext.IsRunMode ? builder.AddTextEmbeddingsIn
 // The performance and accessibility scans: Lighthouse and Chrome in a container of bit Fabric's own, which the api calls.
 var lighthouse = builder.AddLighthouse();
 
+// AddProject stays, though obsolete: Aspire's watch doesn't hot reload AddDotnetProject's projects yet (See
+// bitfabric-internal/specs/workarounds.md).
+#pragma warning disable CS0618
 var serverWebProject = builder.AddProject("serverweb", "../Bit.Fabric.Server.Web/Bit.Fabric.Server.Web.csproj")
+#pragma warning restore CS0618
     .WithExternalHttpEndpoints()
     .WithSingleProcessRebuild();
 
@@ -36,7 +40,9 @@ if (builder.Environment.IsDevelopment())
     serverWebProject.WithHttpHealthCheck("/alive");
 }
 
+#pragma warning disable CS0618
 var serverApiProject = builder.AddProject("serverapi", "../Bit.Fabric.Server.Api/Bit.Fabric.Server.Api.csproj")
+#pragma warning restore CS0618
     .WithExternalHttpEndpoints();
 
 // Adding health checks endpoints to applications in non-development environments has security implications.
@@ -78,7 +84,9 @@ builder.ConfigureDbGate();
 // The Workbench is deployed to Test only, for the team and the people they invite, behind Cloudflare Access (See the deploy
 // skill). In run mode it isn't a resource: it runs with dotnet watch in its own folder (See the workbench skill).
 var deployedWorkbench = builder.ExecutionContext.IsPublishMode && builder.Environment.EnvironmentName is "Test"
+#pragma warning disable CS0618
     ? builder.AddProject("workbench", "../../Workbench/Bit.Fabric.Workbench.csproj").WithExternalHttpEndpoints()
+#pragma warning restore CS0618
     : null;
 
 // Publish mode only: the registry the images go to, the migrations service, health checks, restart policies, the
@@ -93,7 +101,9 @@ if (builder.ExecutionContext.IsRunMode) // The following project is only added f
 {
     // Blazor WebAssembly Standalone project. Its dev server listens on its launch profile's address itself, not on a port
     // Aspire gives it, so that endpoint has no proxy in front of it, which would hold the same port.
+#pragma warning disable CS0618
     builder.AddProject("clientwebwasm", "../../Client/Bit.Fabric.Client.Web/Bit.Fabric.Client.Web.csproj")
+#pragma warning restore CS0618
         .WithEndpoint("http", endpoint => endpoint.IsProxied = false)
         .WithExplicitStart()
         .WithSingleProcessRebuild();
@@ -107,7 +117,9 @@ if (builder.ExecutionContext.IsRunMode) // The following project is only added f
     if (OperatingSystem.IsWindows())
     {
         // Blazor Hybrid Windows project.
+#pragma warning disable CS0618
         builder.AddProject("clientwindows", "../../Client/Bit.Fabric.Client.Windows/Bit.Fabric.Client.Windows.csproj")
+#pragma warning restore CS0618
             .WithExplicitStart();
     }
 

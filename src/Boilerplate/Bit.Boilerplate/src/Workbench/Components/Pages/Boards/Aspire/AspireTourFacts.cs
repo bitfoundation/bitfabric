@@ -204,14 +204,14 @@ public static class AspireTourFacts
     public static readonly GuideStop Packages = new("packages", "Packages", BitIconName.Package, "The hosting packages",
         "Which ones the app host has depends on the options the project was created with; its project file is the source of truth.",
         [
-            new GuideText("`Boilerplate.Server.AppHost.csproj` lists them, and their versions are in `src/Directory.Packages.props`, like every package of the project. The `Aspire.AppHost.Sdk` on the project file's first line brings in the hosting packages every app host needs."),
+            new GuideText("`Boilerplate.Server.AppHost.csproj` lists them, and their versions are in `src/Directory.Packages.props`, like every package of the project. `Aspire.Hosting.AppHost` brings in what every app host needs, and the Aspire CLI follows its version."),
             new GuideTable(["Package", "What it adds"], AspireFacts.Packages),
             new GuideCallout(false, "Adding a resource", "Find its integration in [Aspire's integration gallery](https://aspire.dev/integrations/gallery/) or the [Community Toolkit](https://github.com/CommunityToolkit/Aspire). Add its hosting package to the app host and its version to `src/Directory.Packages.props`, write its extension method, add its line to `Program.cs`, then reference it from the project that uses it.")
         ],
         new("version", "You add a PackageReference with a Version to the app host, and the build fails. Why?",
         [
             new("central", "The versions are central: the Version goes in src/Directory.Packages.props", true, "Central package management is on, so a project's PackageReference carries no Version."),
-            new("sdk", "The Aspire.AppHost.Sdk pins every Aspire package's version", false, "The SDK brings its own packages; every other package's version is in Directory.Packages.props."),
+            new("apphost", "Aspire.Hosting.AppHost pins every Aspire package's version", false, "It pins none: every package's version, its own too, is in Directory.Packages.props."),
             new("option", "A package can only come with a template option", false, "Any hosting package can be added; the options only decide which ones the project starts with.")
         ]));
 

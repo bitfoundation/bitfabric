@@ -54,6 +54,7 @@
         <PackageVersion Include="ModelContextProtocol" Version="2.4.1" />
         <PackageVersion Include="ModelContextProtocol.AspNetCore" Version="2.4.1" />
         <PackageVersion Include="System.Linq.Dynamic.Core" Version="1.8.0" />
+        <PackageVersion Condition=" '$(aspire)' == 'true' OR '$(aspire)' == '' " Include="Aspire.Hosting.AppHost" Version="17.0.1" />
         <PackageVersion Condition=" '$(aspire)' == 'true' OR '$(aspire)' == '' " Include="Aspire.Hosting.Testing" Version="17.0.1" />
         <PackageVersion Condition=" '$(aspire)' == 'true' OR '$(aspire)' == '' " Include="CommunityToolkit.Aspire.Hosting.MailPit" Version="17.0.0" />
         <PackageVersion Condition=" ('$(aspire)' == 'true' OR '$(aspire)' == '') AND ('$(database)' == 'Sqlite' OR '$(database)' == '') " Include="CommunityToolkit.Aspire.Hosting.Sqlite" Version="17.0.0" />
