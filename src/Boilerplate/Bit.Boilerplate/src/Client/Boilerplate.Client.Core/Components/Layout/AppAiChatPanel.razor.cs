@@ -19,6 +19,13 @@ public partial class AppAiChatPanel
     [AutoInject] private SignInModalService signInModalService = default!;
 
     private bool isOpen;
+
+    /// <summary>
+    /// The panel is first built when it first opens, not with the page: until then only its button can be seen, and
+    /// the app's start is spent on what can.
+    /// </summary>
+    private bool isPanelRendered;
+
     private bool isLoaded;
     private bool isLoading;
     private bool hasFailed;
@@ -70,7 +77,7 @@ public partial class AppAiChatPanel
 
     private async Task Open()
     {
-        isOpen = true;
+        isOpen = isPanelRendered = true;
 
         await EnsureLoaded();
     }

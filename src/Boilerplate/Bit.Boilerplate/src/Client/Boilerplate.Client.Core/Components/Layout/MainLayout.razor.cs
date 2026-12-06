@@ -48,6 +48,34 @@ public partial class MainLayout : IAsyncDisposable
     private List<Action> unsubscribers = [];
     private CancellationTokenSource getCurrentUserCts = new();
 
+    /// <summary>
+    /// Bumped by <see cref="ClientAppMessages.PROFILE_UPDATED"/>, whose payload can be the same <see cref="currentUser"/>
+    /// instance changed in place (See ProfileSection), so a reference comparison wouldn't see the change.
+    /// </summary>
+    private int currentUserVersion;
+    private object? renderedState;
+
+
+    /// <summary>
+    /// Compares everything this layout renders or cascades with what it last rendered. Each render of the layout offers AppShell
+    /// new parameters and cascades the user again to every component that takes it, so a render that would only repeat what
+    /// is on screen is skipped.
+    /// </summary>
+    protected override bool ShouldRender()
+    {
+        object state = (Body, currentDir, currentUser, currentUserVersion, currentTheme, currentRouteData, IsOnline, isIdentityPage, navPanelItems
+            //#if (multitenant == true)
+            , currentTenant
+            //#endif
+            );
+
+        if (Equals(state, renderedState))
+            return false;
+
+        renderedState = state;
+        return true;
+    }
+
 
     protected override async Task OnInitializedAsync()
     {
@@ -126,6 +154,7 @@ public partial class MainLayout : IAsyncDisposable
                 if (updatedUser.Id != currentUser?.Id) return;
 
                 currentUser = updatedUser;
+                currentUserVersion++;
                 authManager.SetActiveAccountProfile(updatedUser);
 
                 await InvokeAsync(StateHasChanged);
