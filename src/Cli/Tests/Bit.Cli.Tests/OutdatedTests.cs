@@ -17,7 +17,7 @@ public class OutdatedTests
 
         Assert.Contains(new Pin(PinKind.NuGet, "Bit.BlazorUI", "11.0.0-pre-3", Path.Combine(project, "src", "Directory.Packages.props"), 3), pins);
         Assert.Contains(new Pin(PinKind.NuGet, "Humanizer", "2.14.1", Path.Combine(project, "src", "Contoso.Server.Api", "Contoso.Server.Api.csproj"), 1), pins);
-        Assert.Contains(new Pin(PinKind.NuGet, "Aspire.AppHost.Sdk", "13.6.0", Path.Combine(project, "src", "Contoso.AppHost", "Contoso.AppHost.csproj"), 1), pins);
+        Assert.Contains(new Pin(PinKind.NuGet, "MSTest.Sdk", "4.0.0", Path.Combine(project, "src", "Contoso.Tests", "Contoso.Tests.csproj"), 1), pins);
         Assert.Contains(new Pin(PinKind.Npm, "typescript", "5.9.3", Path.Combine(project, "src", "Client", "package.json"), 3), pins);
         Assert.Contains(new Pin(PinKind.Sdk, "dotnet-sdk", "10.0.100", Path.Combine(project, "global.json"), 3), pins);
         Assert.Contains(new Pin(PinKind.NuGet, "dotnet-ef", "10.0.1", Path.Combine(project, ".config", "dotnet-tools.json"), 5), pins);
@@ -37,7 +37,7 @@ public class OutdatedTests
         {
             ["https://api.nuget.org/v3-flatcontainer/bit.blazorui/index.json"] = """{"versions":["10.4.0","11.0.0-pre-3","11.0.0-pre-15","11.0.0-pre-16","11.0.0-pre-17"]}""",
             ["https://api.nuget.org/v3-flatcontainer/humanizer/index.json"] = """{"versions":["2.14.1","3.0.0-beta.54"]}""",
-            ["https://api.nuget.org/v3-flatcontainer/aspire.apphost.sdk/index.json"] = """{"versions":["13.6.0","13.6.5"]}""",
+            ["https://api.nuget.org/v3-flatcontainer/mstest.sdk/index.json"] = """{"versions":["4.0.0","4.0.2"]}""",
             ["https://api.nuget.org/v3-flatcontainer/dotnet-ef/index.json"] = """{"versions":["10.0.1"]}""",
             ["https://registry.npmjs.org/typescript"] = """{"versions":{"5.9.3":{},"6.0.2":{}}}""",
             ["https://api.github.com/repos/actions/checkout/releases?per_page=100"] = """[{"tag_name":"v5.0.0","draft":false},{"tag_name":"v6.0.1","draft":false}]""",
@@ -48,7 +48,7 @@ public class OutdatedTests
 
         var output = host.FlatOutput;
         StringAssert.Contains(output, "Bit.BlazorUI 11.0.0-pre-3 11.0.0-pre-16", "bit platform's packages take the newest bit Fabric lists, not 11.0.0-pre-17, which it leaves out.");
-        StringAssert.Contains(output, "Aspire.AppHost.Sdk 13.6.0 13.6.5");
+        StringAssert.Contains(output, "MSTest.Sdk 4.0.0 4.0.2");
         StringAssert.Contains(output, "typescript 5.9.3 6.0.2");
         StringAssert.Contains(output, "actions/checkout v5.0.0 v6.0.1");
         StringAssert.Contains(output, "dotnet-sdk 10.0.100 10.0.203", "The SDK stays on its own .NET version.");
@@ -290,7 +290,7 @@ public class OutdatedTests
             </Project>
             """);
         Write(Path.Combine(project, "src", "Contoso.Server.Api", "Contoso.Server.Api.csproj"), """<Project Sdk="Microsoft.NET.Sdk.Web"><ItemGroup><PackageReference Include="Humanizer" Version="2.14.1" /></ItemGroup></Project>""");
-        Write(Path.Combine(project, "src", "Contoso.AppHost", "Contoso.AppHost.csproj"), """<Project Sdk="Aspire.AppHost.Sdk/13.6.0" />""");
+        Write(Path.Combine(project, "src", "Contoso.Tests", "Contoso.Tests.csproj"), """<Project Sdk="MSTest.Sdk/4.0.0" />""");
         Write(Path.Combine(project, "src", "Client", "package.json"), """
             {
               "devDependencies": {

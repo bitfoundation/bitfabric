@@ -17,7 +17,7 @@ on the newest version of everything it uses, as far as each one works.
    When `bit outdated` shows one capped below a newer version, say that template-diff brings it with the newer release,
    and offer it. The one exception is a security fix (step 4).
 3. Move each of the project's own pins to the newest version, straight there, and every version that must equal it, such
-   as the EF Core tool's in the workflows and docs, the Aspire SDK on the AppHost's first line, or an action's
+   as the EF Core tool's in the workflows and docs, or an action's
    `# vX.Y.Z` next to its commit SHA (`gh api repos/<owner>/<repo>/git/ref/tags/<tag>`). Read each release's notes for
    what breaks.
    - A stable pin goes to the newest stable release, whether that is a patch, a minor or a major, never one major at a

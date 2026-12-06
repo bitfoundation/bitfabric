@@ -219,11 +219,11 @@ jobs:
           ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
           AdsPushVapid.PublicKey: ${{ secrets.PUBLIC_VAPIDKEY }}
 
-      # bit setup leaves the Aspire CLI out in CI, so it is installed here, at the version of the app host's Aspire SDK.
+      # bit setup leaves the Aspire CLI out in CI, so it is installed here, at the version of the app host's Aspire.Hosting.AppHost.
       - name: Install the Aspire CLI
         timeout-minutes: 10
         run: |
-          version="$(grep -oE 'Aspire\.AppHost\.Sdk/[^"]+' src/Server/Bit.Fabric.Server.AppHost/Bit.Fabric.Server.AppHost.csproj | cut -d/ -f2)"
+          version="$(grep -oE 'Include="Aspire\.Hosting\.AppHost" Version="[^"]+"' src/Directory.Packages.props | cut -d'"' -f4)"
           dotnet tool install Aspire.Cli --version "$version" --tool-path "$RUNNER_TEMP/aspire-cli"
           echo "$RUNNER_TEMP/aspire-cli" >> "$GITHUB_PATH"
 

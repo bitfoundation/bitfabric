@@ -1,5 +1,7 @@
 ﻿using System.Text.Json;
 using System.Text.RegularExpressions;
+using System.Xml;
+using System.Xml.Linq;
 using Bit.Cli.Tools;
 
 namespace Bit.Cli.Templates;
@@ -8,17 +10,17 @@ public sealed partial record TemplateRequirements(int? NodeMajor, Version? Aspir
 {
     private const string PackageJsonEntry = "Bit.Boilerplate/src/Client/Boilerplate.Client.Core/package.json";
 
-    private const string AppHostEntry = "Bit.Boilerplate/src/Server/Boilerplate.Server.AppHost/Boilerplate.Server.AppHost.csproj";
+    private const string PackagesPropsEntry = "Bit.Boilerplate/src/Directory.Packages.props";
 
     private const string GlobalJsonEntry = "Bit.Boilerplate/global.json";
 
-    public static TemplateRequirements Embedded { get; } = FromTemplate(ReadResource("Bit.Cli.package.json"), ReadResource("Bit.Cli.AppHost.csproj"), ReadResource("Bit.Cli.global.json"));
+    public static TemplateRequirements Embedded { get; } = FromTemplate(ReadResource("Bit.Cli.package.json"), ReadResource("Bit.Cli.Directory.Packages.props"), ReadResource("Bit.Cli.global.json"));
 
     public static TemplateRequirements FromPackage(string packagePath)
     {
         return FromTemplate(
             TemplateSource.ReadEntry(packagePath, PackageJsonEntry),
-            TemplateSource.ReadEntry(packagePath, AppHostEntry),
+            TemplateSource.ReadEntry(packagePath, PackagesPropsEntry),
             TemplateSource.ReadEntry(packagePath, GlobalJsonEntry));
     }
 
@@ -27,16 +29,16 @@ public sealed partial record TemplateRequirements(int? NodeMajor, Version? Aspir
         return GlobalJson is null ? this : this with { Sdk = SdkRequirement.FromGlobalJson(selection.Manifest.ApplySwitches(GlobalJson, selection)) ?? Sdk };
     }
 
-    private static TemplateRequirements FromTemplate(string? packageJson, string? appHostProject, string? globalJson)
+    private static TemplateRequirements FromTemplate(string? packageJson, string? packagesProps, string? globalJson)
     {
-        return new(ParseNodeMajor(packageJson), ParseAspire(appHostProject), SdkRequirement.FromGlobalJson(globalJson), globalJson);
+        return new(ParseNodeMajor(packageJson), ParseAspire(packagesProps), SdkRequirement.FromGlobalJson(globalJson), globalJson);
     }
 
     public static TemplateRequirements FromProject(Projects.ProjectContext project)
     {
         return new(
             ParseNodeMajor(ReadFile(Path.Combine(project.ClientCoreDirectory, "package.json"))),
-            ParseAspire(ReadFile(project.AppHostProject)),
+            ParseAspire(ReadFile(Path.Combine(project.Directory, "src", "Directory.Packages.props"))),
             SdkRequirement.FromGlobalJson(ReadFile(Path.Combine(project.Directory, "global.json"))));
     }
 
@@ -60,11 +62,28 @@ public sealed partial record TemplateRequirements(int? NodeMajor, Version? Aspir
         }
     }
 
-    public static Version? ParseAspire(string? appHostProject)
+    /// <summary>
+    /// The Aspire version a <c>Directory.Packages.props</c> asks for: that of <c>Aspire.Hosting.AppHost</c>, which the AppHost's
+    /// other Aspire packages and the Aspire CLI follow.
+    /// </summary>
+    public static Version? ParseAspire(string? packagesProps)
     {
-        return appHostProject is not null && AspireSdkRegex().Match(appHostProject) is { Success: true } match && Version.TryParse(match.Groups["version"].Value, out var version)
-            ? version
-            : null;
+        if (packagesProps is null)
+            return null;
+
+        try
+        {
+            return XDocument.Parse(packagesProps).Descendants()
+                .Where(e => e.Name.LocalName == "PackageVersion" && string.Equals((string?)e.Attribute("Include"), "Aspire.Hosting.AppHost", StringComparison.OrdinalIgnoreCase))
+                .Select(e => VersionRegex().Match((string?)e.Attribute("Version") ?? ""))
+                .Where(match => match.Success)
+                .Select(match => Version.Parse(match.Value))
+                .FirstOrDefault();
+        }
+        catch (XmlException)
+        {
+            return null;
+        }
     }
 
     private static string? ReadResource(string name)
@@ -93,6 +112,6 @@ public sealed partial record TemplateRequirements(int? NodeMajor, Version? Aspir
     [GeneratedRegex(@"(?<major>\d+)")]
     private static partial Regex NodeMajorRegex();
 
-    [GeneratedRegex(@"Aspire\.AppHost\.Sdk/(?<version>\d+\.\d+\.\d+)")]
-    private static partial Regex AspireSdkRegex();
+    [GeneratedRegex(@"^\d+\.\d+\.\d+")]
+    private static partial Regex VersionRegex();
 }
