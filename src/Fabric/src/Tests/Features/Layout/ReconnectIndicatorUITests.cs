@@ -94,6 +94,41 @@ public class ReconnectIndicatorUITests : AppPageTest
     }
 
     /// <summary>
+    /// A server that no longer has the circuit, such as one that restarted, rejects the reconnect once Blazor has failed to
+    /// resume it too, and the page then reloads by itself rather than asking the reader to. Blazor reloads on its own only
+    /// with its built-in modal: on the app's indicator it just sets the rejected class and raises the event, as here.
+    /// </summary>
+    [TestMethod]
+    public async Task AReconnectTheServerRejects_Should_ReloadThePageByItself()
+    {
+        await using var server = new AppTestServer(Context);
+        await server.Build().Start(TestContext.CancellationToken);
+
+        var connection = await CircuitConnection.Route(Page);
+        var indicator = Page.Locator("#components-reconnect-modal");
+
+        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.Terms).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.WaitForBlazorInteractive();
+        await Page.EvaluateAsync("() => window.sameDocument = true");
+
+        await connection.Drop();
+        await Expect(indicator).ToContainTextAsync(reconnectingAttempt, new() { UseInnerText = true });
+
+        connection.Restore();
+        await indicator.EvaluateAsync("""
+            indicator => {
+                indicator.classList.add('components-reconnect-rejected');
+                indicator.dispatchEvent(new CustomEvent('components-reconnect-state-changed', { detail: { state: 'rejected' } }));
+            }
+            """);
+
+        await Page.WaitForFunctionAsync("() => window.sameDocument !== true");
+        await Page.WaitForBlazorInteractive();
+        await Expect(AppShellPage.PageHeading(Page)).ToHaveTextAsync(AppStrings.Terms);
+        await Expect(indicator).ToBeHiddenAsync();
+    }
+
+    /// <summary>
     /// How far everything that scrolls the element in the middle of the page has scrolled: the element itself, when the
     /// middle falls on a scrolling container's own space, the app shell's main part and the document.
     /// </summary>

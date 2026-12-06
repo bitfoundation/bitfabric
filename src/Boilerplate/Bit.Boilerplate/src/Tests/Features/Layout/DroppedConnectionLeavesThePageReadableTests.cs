@@ -58,6 +58,20 @@ public class DroppedConnectionLeavesThePageReadableTests : AppPageTest
         // Once the server can be reached again, the circuit reconnects and the indicator goes away.
         connection.Restore();
         await Expect(indicator).ToBeHiddenAsync();
+
+        // A server that no longer has the circuit, such as one that restarted, rejects the reconnect once Blazor has failed
+        // to resume it too. On the app's indicator Blazor only sets the rejected class and raises the event, as here, and
+        // the page reloads by itself rather than asking the reader to.
+        await Page.EvaluateAsync("() => window.sameDocument = true");
+        await indicator.EvaluateAsync("""
+            indicator => {
+                indicator.classList.add('components-reconnect-rejected');
+                indicator.dispatchEvent(new CustomEvent('components-reconnect-state-changed', { detail: { state: 'rejected' } }));
+            }
+            """);
+        await Page.WaitForFunctionAsync("() => window.sameDocument !== true");
+        await Page.WaitForBlazorInteractive();
+        await Expect(Page.GetByRole(AriaRole.Article)).ToBeVisibleAsync();
     }
 
     /// <summary>

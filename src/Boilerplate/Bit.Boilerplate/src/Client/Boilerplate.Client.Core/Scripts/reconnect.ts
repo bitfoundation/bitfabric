@@ -115,6 +115,9 @@ document.addEventListener('components-reconnect-state-changed', event => {
         retryOnceVisible(indicator);
     } else if (state === 'hide') {
         retryOnceVisible(null);
+    } else if (state === 'rejected') {
+        // The server answered but has neither the circuit nor its state, as after a restart: Blazor's own modal reloads here.
+        location.reload();
     }
 }, true);
 
