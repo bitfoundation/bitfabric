@@ -15,6 +15,11 @@
         <WasmStripILAfterAOT Condition=" '$(offlineDb)' == 'false'">true</WasmStripILAfterAOT>
 <!--/-:msbuild-conditional:noEmit -->
 
+        <!-- Compiled ahead of time when given the profile bit aot-profile collects, as the CD does: the methods the app ran
+             are compiled and the rest stay on the interpreter. The CD passes WasmAotProfilePath to every build, and only this
+             project turns it into AOT, so the landing page stays on the interpreter. -->
+        <RunAOTCompilation Condition=" '$(WasmAotProfilePath)' != '' ">true</RunAOTCompilation>
+
         <WasmApplicationEnvironmentName>$(Environment)</WasmApplicationEnvironmentName>
         <WasmEnableWebcil Condition="'$(Environment)' == 'Development'">false</WasmEnableWebcil>
         <MetricsSupport>true</MetricsSupport>

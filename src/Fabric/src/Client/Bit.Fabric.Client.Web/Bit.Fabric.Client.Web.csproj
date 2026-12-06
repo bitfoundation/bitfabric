@@ -13,6 +13,10 @@
         <StaticWebAssetPublishCompressAllAssets>true</StaticWebAssetPublishCompressAllAssets>
         <WasmStripILAfterAOT>true</WasmStripILAfterAOT>
 
+        <!-- Compiled ahead of time when given the profile bit aot-profile collects, as cd-fabric.yml does: the methods the
+             app ran are compiled and the rest stay on the interpreter. -->
+        <RunAOTCompilation Condition=" '$(WasmAotProfilePath)' != '' ">true</RunAOTCompilation>
+
         <WasmApplicationEnvironmentName>$(Environment)</WasmApplicationEnvironmentName>
         <WasmEnableWebcil Condition="'$(Environment)' == 'Development'">false</WasmEnableWebcil>
         <MetricsSupport>true</MetricsSupport>
