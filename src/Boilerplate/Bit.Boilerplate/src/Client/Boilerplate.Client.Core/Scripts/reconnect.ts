@@ -12,6 +12,8 @@ type ReconnectState = 'show' | 'hide' | 'retrying' | 'failed' | 'rejected' | 'pa
 interface ReconnectStateChange {
     state: ReconnectState;
     currentAttempt?: number;
+    /** Set on a pause the server asked for (See CircuitPauseOnShutdown). */
+    remote?: boolean;
 }
 
 const stateClasses = ['show', 'hide', 'retrying', 'failed', 'rejected', 'paused', 'resume-failed'].map(state => `components-reconnect-${state}`);
@@ -88,6 +90,39 @@ async function retry(indicator: HTMLElement) {
     }
 }
 
+/** The waits, in seconds, between the tries to resume a pause the server asked for while it restarts: about 3 minutes. */
+const resumeDelays = [1, 2, 3, 5, 5, 10, 10, 10, 15, 15, 30, 30, 30, 30];
+
+/**
+ * Blazor waits for the Resume button after a pause the server asked for. The server asks only when it stops, so this
+ * resumes the circuit by itself, as a reconnect, once a server answers.
+ */
+async function resumeAfterServerPause(indicator: HTMLElement) {
+    showAttempt(indicator);
+    setState(indicator, 'show');
+
+    for (let attempt = 1; attempt <= resumeDelays.length; attempt++) {
+        await new Promise(resolve => setTimeout(resolve, resumeDelays[attempt - 1] * 1000));
+        if (indicator.isConnected === false) return;
+
+        setState(indicator, 'retrying');
+        showAttempt(indicator, attempt);
+
+        try {
+            if (await blazor().resumeCircuit()) {
+                setState(indicator, 'hide');
+            } else {
+                location.reload();
+            }
+            return;
+        } catch {
+            // The server is still out of reach.
+        }
+    }
+
+    setState(indicator, 'resume-failed');
+}
+
 async function resume(indicator: HTMLElement) {
     try {
         if (await blazor().resumeCircuit() === false) {
@@ -103,7 +138,7 @@ document.addEventListener('components-reconnect-state-changed', event => {
     const indicator = indicatorOf(event.target);
     if (indicator === null) return;
 
-    const { state, currentAttempt } = (event as CustomEvent<ReconnectStateChange>).detail;
+    const { state, currentAttempt, remote } = (event as CustomEvent<ReconnectStateChange>).detail;
 
     if (state === 'retrying') {
         showAttempt(indicator, currentAttempt);
@@ -115,6 +150,8 @@ document.addEventListener('components-reconnect-state-changed', event => {
         retryOnceVisible(indicator);
     } else if (state === 'hide') {
         retryOnceVisible(null);
+    } else if (state === 'paused' && remote) {
+        resumeAfterServerPause(indicator);
     } else if (state === 'rejected') {
         // The server answered but has neither the circuit nor its state, as after a restart: Blazor's own modal reloads here.
         location.reload();

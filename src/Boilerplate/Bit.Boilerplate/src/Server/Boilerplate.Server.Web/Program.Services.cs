@@ -150,6 +150,8 @@ public static partial class Program
 
         services.AddScoped<IPrerenderStateService, WebServerPrerenderStateService>();
         services.AddScoped<CircuitHandler, WebServerPrerenderStateService.InCircuitHandler>();
+        services.AddSingleton<CircuitPauseOnShutdown>();
+        services.AddScoped<CircuitHandler, CircuitPauseOnShutdown.Handler>();
         services.AddScoped<ClientExceptionHandlerBase, WebServerExceptionHandler>();
         //#if (api == "Standalone")
         //#if (IsInsideProjectTemplate)
