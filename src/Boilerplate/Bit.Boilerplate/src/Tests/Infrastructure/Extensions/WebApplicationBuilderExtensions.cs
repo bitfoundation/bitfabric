@@ -82,38 +82,42 @@ public static partial class WebApplicationBuilderExtensions
                 return storage!;
             }));
 
-            // The hangfire health check reads JobStorage.Current, one for the whole process: the storage of whichever test
-            // server configured Hangfire last, often one that has stopped since. Each server's check reads its own instead.
+            // Hangfire keeps its storage and job activator in process-wide statics too (JobStorage.Current, JobActivator.Current),
+            // which every test server's Hangfire configuration overwrites, and a stopped server's storage is gone with its
+            // in-memory database. Each server reads its own instead: its Hangfire server activates the jobs it runs from this
+            // server's services rather than another's, and its hangfire health check counts this server's Hangfire servers.
+            services.Replace(ServiceDescriptor.Singleton<JobActivator>(sp => new Hangfire.AspNetCore.AspNetCoreJobActivator(sp.GetRequiredService<IServiceScopeFactory>())));
+
             services.PostConfigure<HealthCheckServiceOptions>(options =>
             {
                 foreach (var registration in options.Registrations.Where(registration => registration.Name is "hangfire"))
                 {
-                    var check = registration.Factory;
-                    registration.Factory = sp => new OwnJobStorageHealthCheck(check(sp), sp.GetRequiredService<JobStorage>());
+                    registration.Factory = sp => new OwnJobStorageHangfireHealthCheck(sp.GetRequiredService<JobStorage>());
                 }
             });
         }
     }
 }
 
-/// <summary>Runs <paramref name="check"/> with <see cref="JobStorage.Current"/> set to its own server's storage.</summary>
-file sealed class OwnJobStorageHealthCheck(IHealthCheck check, JobStorage storage) : IHealthCheck
+/// <summary>
+/// The app's hangfire check - at least one Hangfire server (MinimumAvailableServers = 1) - on its own server's storage,
+/// where the AspNetCore.HealthChecks.Hangfire one reads JobStorage.Current.
+/// </summary>
+file sealed class OwnJobStorageHangfireHealthCheck(JobStorage storage) : IHealthCheck
 {
-    private static readonly SemaphoreSlim currentStorageLock = new(1, 1);
-
-    public async Task<HealthCheckResult> CheckHealthAsync(HealthCheckContext context, CancellationToken cancellationToken = default)
+    public Task<HealthCheckResult> CheckHealthAsync(HealthCheckContext context, CancellationToken cancellationToken = default)
     {
-        await currentStorageLock.WaitAsync(cancellationToken);
-
         try
         {
-            JobStorage.Current = storage;
+            var servers = storage.GetMonitoringApi().Servers().Count;
 
-            return await check.CheckHealthAsync(context, cancellationToken);
+            return Task.FromResult(servers > 0
+                ? HealthCheckResult.Healthy()
+                : new HealthCheckResult(context.Registration.FailureStatus, $"{servers} server registered. Expected minimum 1."));
         }
-        finally
+        catch (Exception exception)
         {
-            currentStorageLock.Release();
+            return Task.FromResult(new HealthCheckResult(context.Registration.FailureStatus, exception: exception));
         }
     }
 }
