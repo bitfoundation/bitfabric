@@ -3,6 +3,7 @@ using Boilerplate.Server.Api.Features.Identity.Services;
 using Boilerplate.Server.Api.Infrastructure.Services;
 using Hangfire;
 using Hangfire.EntityFrameworkCore;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 
 namespace Microsoft.AspNetCore.Builder;
 
@@ -80,6 +81,39 @@ public static partial class WebApplicationBuilderExtensions
                 sp.GetRequiredService<IGlobalConfiguration>();
                 return storage!;
             }));
+
+            // The hangfire health check reads JobStorage.Current, one for the whole process: the storage of whichever test
+            // server configured Hangfire last, often one that has stopped since. Each server's check reads its own instead.
+            services.PostConfigure<HealthCheckServiceOptions>(options =>
+            {
+                foreach (var registration in options.Registrations.Where(registration => registration.Name is "hangfire"))
+                {
+                    var check = registration.Factory;
+                    registration.Factory = sp => new OwnJobStorageHealthCheck(check(sp), sp.GetRequiredService<JobStorage>());
+                }
+            });
+        }
+    }
+}
+
+/// <summary>Runs <paramref name="check"/> with <see cref="JobStorage.Current"/> set to its own server's storage.</summary>
+file sealed class OwnJobStorageHealthCheck(IHealthCheck check, JobStorage storage) : IHealthCheck
+{
+    private static readonly SemaphoreSlim currentStorageLock = new(1, 1);
+
+    public async Task<HealthCheckResult> CheckHealthAsync(HealthCheckContext context, CancellationToken cancellationToken = default)
+    {
+        await currentStorageLock.WaitAsync(cancellationToken);
+
+        try
+        {
+            JobStorage.Current = storage;
+
+            return await check.CheckHealthAsync(context, cancellationToken);
+        }
+        finally
+        {
+            currentStorageLock.Release();
         }
     }
 }

@@ -49,7 +49,8 @@ public class ProtectedPagesStayProtectedTests
     private async Task<HttpResponseMessage> GetSettingsPage(AppTestServer server, string? accessToken)
     {
         using var httpClient = new HttpClient(new HttpClientHandler { UseCookies = false, AllowAutoRedirect = false }) { BaseAddress = server.WebAppAddress };
-        using var request = new HttpRequestMessage(HttpMethod.Get, PageUrls.Settings);
+        // Under its culture, which answers as it is: the bare url redirects to it whatever the page is.
+        using var request = new HttpRequestMessage(HttpMethod.Get, CultureInfoManager.InvariantGlobalization ? PageUrls.Settings : $"/{CultureInfoManager.DefaultCulture.Name}{PageUrls.Settings}");
 
         if (accessToken is not null)
         {

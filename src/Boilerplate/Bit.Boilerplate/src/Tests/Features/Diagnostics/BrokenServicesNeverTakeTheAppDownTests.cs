@@ -72,6 +72,7 @@ public class BrokenServicesNeverTakeTheAppDownTests
                 configuration["KEYCLOAK_HTTP"] = "http://keycloak.invalid/";
                 configuration["Authentication:Keycloak:KeycloakUrl"] = "http://keycloak.invalid/";
                 configuration["Authentication:Keycloak:Realm"] = "dev";
+                configuration["Authentication:AzureAD:TenantId"] = "00000000-0000-0000-0000-000000000000";
                 configuration["Authentication:AzureAD:ClientId"] = "not-a-real-client";
                 configuration["Authentication:Google:ClientId"] = "not-a-real-client";
                 configuration["Authentication:Google:ClientSecret"] = "not-a-real-secret";

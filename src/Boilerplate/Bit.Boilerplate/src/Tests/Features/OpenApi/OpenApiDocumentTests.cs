@@ -196,6 +196,10 @@ public partial class OpenApiDocumentTests : AppPageTest
 
         await Expect(client).ToContainTextAsync(new Regex($@"Status:\s*{response.Status}"));
 
+        // Going to the next operation only changes the address's fragment, so the page stays and the client would cover it.
+        await Page.Keyboard.PressAsync("Escape");
+        await Expect(client).ToBeHiddenAsync();
+
         return response;
     }
 

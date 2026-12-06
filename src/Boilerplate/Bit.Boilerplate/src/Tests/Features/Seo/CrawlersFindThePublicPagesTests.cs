@@ -2,7 +2,9 @@ using System.Xml.Linq;
 
 namespace Boilerplate.Tests.Features.Seo;
 
-[TestClass]
+// DoNotParallelize: its server runs as Production, the one environment offered to search engines, and the environment is
+// one for the whole process.
+[TestClass, DoNotParallelize]
 public partial class CrawlersFindThePublicPagesTests
 {
     private static readonly XNamespace sitemapNamespace = "http://www.sitemaps.org/schemas/sitemap/0.9";
@@ -24,7 +26,7 @@ public partial class CrawlersFindThePublicPagesTests
     [TestMethod]
     public async Task CrawlersFindThePublicPages()
     {
-        await using var server = new AppTestServer();
+        await using var server = new AppTestServer { EnvironmentName = Environments.Production };
         await server.Build(configureTestConfiguration: configuration =>
         {
             configuration["LlmsTxt:Name"] = "Contoso Bikes";

@@ -47,8 +47,14 @@ public class AnalyticsWaitsForConsentTests : AppPageTest
 
         var user = await TestUser.CreateAndSignIn(Page, server, TestContext.CancellationToken);
 
-        var analytics = await OpenPrivacySettings();
-        await Expect(analytics).Not.ToBeCheckedAsync();
+        // Analytics is only asked about once something that needs it is wired up (See ConsentService.AskableCategories).
+        // Until then it stays refused for good, and the refused half is the whole journey.
+        var analyticsIsAskable = ConsentService.AskableCategories.Contains(ConsentCategory.Analytics);
+
+        if (analyticsIsAskable)
+        {
+            await Expect(await OpenPrivacySettings()).Not.ToBeCheckedAsync();
+        }
 
         await WalkAboutAndTerms();
         await AssertNoIdentifyingStorage("With Analytics refused");
@@ -56,7 +62,10 @@ public class AnalyticsWaitsForConsentTests : AppPageTest
         Assert.IsEmpty(pageViews.SelectMany(PageViewTagsOf), "With Analytics refused, page views leave the device.");
         //#endif
 
-        analytics = await OpenPrivacySettings();
+        if (analyticsIsAskable is false)
+            return;
+
+        var analytics = await OpenPrivacySettings();
         await analytics.ClickAsync();
         await Expect(analytics).ToBeCheckedAsync();
         //#if (appInsights == true)

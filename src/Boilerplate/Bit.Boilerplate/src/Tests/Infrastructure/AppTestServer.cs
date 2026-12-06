@@ -3,6 +3,10 @@ using Bunit;
 using Hangfire;
 using System.Net.Sockets;
 using System.Collections.Concurrent;
+//#if (notification == true)
+using System.Buffers.Text;
+using System.Security.Cryptography;
+//#endif
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Routing;
@@ -71,13 +75,38 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
     /// The environment both hosts run in, Development unless a test sets another. Production sends what a deployment
     /// sends - the security headers and the app-wide content security policy among them - over plain http, since
     /// UseHttpsRedirection finds no https port to redirect to. Its configuration has no appsettings.Development.json, so the
-    /// database's connection strings come from the ones it was migrated with (See <see cref="TestsAssemblyInitializer.ConnectionStrings"/>).
+    /// database's connection strings come from the ones it was migrated with (See <see cref="TestsAssemblyInitializer.ConnectionStrings"/>)
+    /// and the settings a deployment has to set from <see cref="DeploymentSettings"/>.
     /// <para>
     /// <see cref="AppEnvironment"/> is one value for the whole test process, and Build sets it, so a test that builds a
     /// server outside Development is [DoNotParallelize], as every <see cref="AppPageTest"/> already is.
     /// </para>
     /// </summary>
     public string EnvironmentName { get; init; } = Environments.Development;
+
+    /// <summary>
+    /// A test value, made for this run, for each setting the app refuses to start without outside Development, where
+    /// appsettings.Development.json no longer sets it and a deployment sets its own. Both hosts and the browser's
+    /// WebAssembly app get them (See <see cref="ConfigureBrowserApp"/>).
+    /// </summary>
+    private static IEnumerable<KeyValuePair<string, string?>> DeploymentSettings =>
+    [
+        //#if (notification == true)
+        // Client.Web's appsettings.json asks for the public half of web push's key pair, and outside Development the app
+        // refuses the template's.
+        new("AdsPushVapid:PublicKey", webPushPublicKey.Value),
+        //#endif
+    ];
+    //#if (notification == true)
+
+    private static readonly Lazy<string> webPushPublicKey = new(() =>
+    {
+        using var keyPair = ECDsa.Create(ECCurve.NamedCurves.nistP256);
+        var publicKey = keyPair.ExportParameters(includePrivateParameters: false).Q;
+
+        return Base64Url.EncodeToString([0x04, .. publicKey.X!, .. publicKey.Y!]);
+    });
+    //#endif
 
     /// <summary>
     /// Settings the browser's WebAssembly app starts with besides this server's api address (See
@@ -182,7 +211,11 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
 
         if (EnvironmentName != Environments.Development)
         {
-            webAppBuilder.Configuration.AddInMemoryCollection(TestsAssemblyInitializer.ConnectionStrings);
+            webAppBuilder.Configuration.AddInMemoryCollection([.. TestsAssemblyInitializer.ConnectionStrings, .. DeploymentSettings]);
+
+            // The files under _content - Bit.BlazorUI's styles and scripts, the app's own, Blazor's - are where a publish
+            // copies them, and the build only lists them in a manifest, which the host reads in Development alone.
+            webAppBuilder.WebHost.UseStaticWebAssets();
         }
 
         configureTestConfiguration?.Invoke(webAppBuilder.Configuration);
@@ -258,7 +291,7 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
 
         if (EnvironmentName != Environments.Development)
         {
-            apiAppBuilder.Configuration.AddInMemoryCollection(TestsAssemblyInitializer.ConnectionStrings);
+            apiAppBuilder.Configuration.AddInMemoryCollection([.. TestsAssemblyInitializer.ConnectionStrings, .. DeploymentSettings]);
         }
 
         configureTestConfiguration?.Invoke(apiAppBuilder.Configuration);
@@ -302,11 +335,17 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
 
     /// <summary>
     /// Points the WebAssembly app in <paramref name="context"/>'s pages at this server's api, with
-    /// <see cref="BrowserAppConfiguration"/>, through the <c>startupParams</c> Client.Web's Program.cs reads as it starts.
+    /// <see cref="BrowserAppConfiguration"/> and, outside Development, <see cref="DeploymentSettings"/>, through the
+    /// <c>startupParams</c> Client.Web's Program.cs reads as it starts.
     /// </summary>
     public Task ConfigureBrowserApp(IBrowserContext context)
     {
-        string[] startupParams = [$"ServerAddress={ApiAppAddress}", .. BrowserAppConfiguration.Select(setting => $"{setting.Key}={setting.Value}")];
+        string[] startupParams =
+        [
+            $"ServerAddress={ApiAppAddress}",
+            .. (EnvironmentName == Environments.Development ? [] : DeploymentSettings).Select(setting => $"{setting.Key}={setting.Value}"),
+            .. BrowserAppConfiguration.Select(setting => $"{setting.Key}={setting.Value}")
+        ];
 
         return context.AddInitScriptAsync($"window.startupParams = function() {{ return {JsonSerializer.Serialize(startupParams)}; }};");
     }
@@ -435,7 +474,11 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
     /// which is dramatically faster than a full Playwright end-to-end run and lets a test focus on a single
     /// page/component.
     /// </summary>
-    public BunitContext CreateBunitContext()
+    /// <param name="configureServices">
+    /// Overrides services of this context alone, after the server's are copied in, such as one a component under test calls
+    /// that the test stands in for. The server keeps its own.
+    /// </param>
+    public BunitContext CreateBunitContext(Action<IServiceCollection>? configureServices = null)
     {
         var ctx = new BunitContext();
 
@@ -462,6 +505,8 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
         // There is no browser storage (nor HttpContext) in bUnit, so fake it in-memory (also used by the API
         // integration tests). Registered last so it wins over the server-side storage copied above.
         ctx.Services.AddScoped<IStorageService, TestStorageService>();
+
+        configureServices?.Invoke(ctx.Services);
 
         ctx.SetRendererInfo(new RendererInfo("Server", isInteractive: true));
 

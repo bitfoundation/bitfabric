@@ -24,9 +24,26 @@ public abstract class AiChatPanelTestBase : AppPageTest
         return panel;
     }
 
+    /// <summary>
+    /// Waits until the conversation kept on the device holds <paramref name="text"/>. Polled from here: IndexedDB answers
+    /// asynchronously, and WaitForFunctionAsync takes the promise an async function returns as a truthy answer at once.
+    /// </summary>
     protected async Task WaitUntilKeptOnTheDevice(string text)
     {
-        await Page.WaitForFunctionAsync("""
+        var deadline = DateTimeOffset.UtcNow + TimeSpan.FromMinutes(1);
+
+        while (await IsKeptOnTheDevice(text) is false)
+        {
+            if (DateTimeOffset.UtcNow > deadline)
+                throw new AssertFailedException($"'{text}' was never kept on the device.");
+
+            await Task.Delay(TimeSpan.FromMilliseconds(100), TestContext.CancellationToken);
+        }
+    }
+
+    private Task<bool> IsKeptOnTheDevice(string text)
+    {
+        return Page.EvaluateAsync<bool>("""
             async text => {
                 if ((await indexedDB.databases()).some(database => database.name === 'ai-chat-conversation') === false) return false;
                 const database = await new Promise((resolve, reject) => { const request = indexedDB.open('ai-chat-conversation'); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
@@ -38,7 +55,7 @@ public abstract class AiChatPanelTestBase : AppPageTest
                     database.close();
                 }
             }
-            """, text, new() { PollingInterval = 100 });
+            """, text);
     }
 
     /// <summary>

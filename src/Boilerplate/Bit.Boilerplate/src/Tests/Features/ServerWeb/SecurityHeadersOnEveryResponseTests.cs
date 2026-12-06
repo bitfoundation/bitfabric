@@ -101,6 +101,8 @@ public class SecurityHeadersOnEveryResponseTests : AppPageTest
         await Page.WaitForBlazorInteractive();
         await Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
 
+        Assert.IsTrue(await Page.IsBlazorInteractive(), "The app never started, so nothing it does was tried under its policy.");
+
         var violations = await Page.EvaluateAsync<string[]>("window.__cspViolations");
         Assert.IsEmpty(violations, string.Join(Environment.NewLine, violations));
     }
@@ -128,8 +130,10 @@ public class SecurityHeadersOnEveryResponseTests : AppPageTest
             Assert.IsNull(HeaderOf(response, name), $"{url} names the stack behind it in {name}.");
         }
 
+        // A bare name such as Kestrel says little, and the proxy in front of a deployment replaces it; a version tells an
+        // attacker which known flaws to try first.
         var server = HeaderOf(response, "Server") ?? "";
-        Assert.DoesNotContain("Kestrel", server, $"{url} names the stack behind it in Server.");
+        Assert.DoesNotContain<char>(char.IsDigit, server, $"{url} names the version of the stack behind it in Server: {server}");
     }
 
     private static string Localized(string page) => CultureInfoManager.InvariantGlobalization ? page : $"/{CultureInfoManager.DefaultCulture.Name}{page}";
