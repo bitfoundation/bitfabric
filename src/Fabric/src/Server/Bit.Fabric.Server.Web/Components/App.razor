@@ -140,8 +140,11 @@
             @* [mirror] the culture the app starts in - keep in sync with: src/Client/Bit.Fabric.Client.Web/wwwroot/index.html
                Bswup calls Blazor.start itself, so the culture is added to its options here, and the browser downloads only
                that culture's ICU data (See CultureService.IsCultureDataLoaded). It is read from the address and the culture
-               cookie the way Client.Web's Program.cs reads it, rather than rendered here, since with WebAssembly the service
-               worker serves this page from its cache whichever culture it was rendered in. *@
+               cookie the way Client.Web's Program.cs reads it, rather than rendered here, since the service worker and a
+               shared cache serve this page whichever culture it was rendered in.
+               A circuit is told the same culture: its WebSocket request carries no culture in its path and no Referer, and
+               would run in whatever the culture cookie or the browser languages say, which a page served for a shared cache
+               never sets. QueryStringRequestCultureProvider reads it (See UseLocalization). *@
             <Script>
                 (() => {
                     const start = Blazor.start;
@@ -154,33 +157,16 @@
                             try { return decodeURIComponent(cookie?.slice(cookie.indexOf('=') + 1) ?? '').split('|uic=')[1]; } catch { }
                         };
                         const culture = supported(url.searchParams.get('culture')) ?? supported(url.pathname.split('/')[1]) ?? supported(fromCookie());
-                        return start(culture ? { ...options, webAssembly: { ...options?.webAssembly, applicationCulture: culture } } : options);
+                        return start(culture ? {
+                            ...options,
+                            circuit: { ...options?.circuit, configureSignalR: builder => { options?.circuit?.configureSignalR?.(builder); builder.withUrl(`_blazor?culture=${culture}`); } },
+                            webAssembly: { ...options?.webAssembly, applicationCulture: culture }
+                        } : options);
                     };
                 })();
             </Script>
         }
-        if (CultureInfoManager.InvariantGlobalization is false && renderMode is InteractiveServerRenderMode or InteractiveAutoRenderMode)
-        {
-            @* Bswup starts Blazor itself, so the circuit is told the culture the page was rendered in here: its WebSocket
-               request carries no culture in its path and no Referer, and would run in whatever the culture cookie or the
-               browser languages say, which a page served for a shared cache never sets. QueryStringRequestCultureProvider
-               reads it (See UseLocalization). *@
-            <script>
-                (() => {
-                    const start = Blazor.start;
-                    Blazor.start = options => start({
-                        ...options,
-                        circuit: { ...options?.circuit, configureSignalR: builder => { options?.circuit?.configureSignalR?.(builder); builder.withUrl('_blazor?culture=@CultureInfo.CurrentUICulture.Name'); } }
-                    });
-                })();
-            </script>
-        }
-        @* The configured mode rather than this page's: a worker registered under another address replaces the one before.
-           circuit=true has every page come from the server (See service-worker.published.js). *@
-        var serviceWorkerUrl = serverWebSettings.WebAppRender.RenderMode is InteractiveServerRenderMode or InteractiveAutoRenderMode
-            ? "service-worker.js?host=server-web-project&circuit=true"
-            : "service-worker.js?host=server-web-project";
-        <Script Src="_content/Bit.Bswup/bit-bswup.js" sw="@serviceWorkerUrl" blazorScript="_framework/bit.blazor.web.es2019.js" updateInterval="60" updateOnVisibility="true"></Script>
+        <Script Src="_content/Bit.Bswup/bit-bswup.js" sw="service-worker.js?host=server-web-project" blazorScript="_framework/bit.blazor.web.es2019.js" updateInterval="60" updateOnVisibility="true"></Script>
         <Script Src="_content/Bit.Bswup/bit-bswup.progress.js"></Script>
         <AppBswupProgressBar />
         <Script Src="_content/Bit.Butil/bit-butil.js"></Script>

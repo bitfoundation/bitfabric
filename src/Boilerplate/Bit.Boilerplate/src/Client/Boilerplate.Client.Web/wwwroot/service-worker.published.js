@@ -140,15 +140,6 @@ self.mode = 'NoPrerender'; // Modern PWA app that **starts immediately** and laz
 // Downside: Increases server load due to frequent pre-rendering.
 // Demo: https://sales.bitfabric.co/
 
-// Blazor Server and Auto, which Server.Web's App.razor marks with circuit=true in this worker's address: their pages
-// carry the ticket a circuit starts with, and ASP.NET Core lets it live 5 minutes after the page is rendered, with no
-// setting to change it. A page this worker kept any longer could no longer start the app, so forcePrerender takes
-// every page from the server: pre-rendered with its data when Server.Web's WebAppRender.PrerenderEnabled is true, the
-// bare app shell when it's false. The kept copy is served only when the server can't answer.
-if (isServerHosted && new URL(self.location.href).searchParams.get('circuit') === 'true') {
-    self.forcePrerender = true;
-}
-
 self.enableCacheControl = false; // false means origin's cache headers are respected, true means service worker would manage the cache headers.
 
 self.importScripts('_content/Bit.Bswup/bit-bswup.sw.js');
