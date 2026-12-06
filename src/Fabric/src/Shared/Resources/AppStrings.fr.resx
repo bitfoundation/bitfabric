@@ -2176,9 +2176,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <data name="NewProjectPlanGitHub" xml:space="preserve">
     <value>Crée un dépôt GitHub privé dans votre compte. Votre navigateur s’ouvre une fois pour vous permettre de vous connecter.</value>
   </data>
-    <data name="NewProjectPlanStart" xml:space="preserve">
-    <value>Démarre votre application, puis l’ouvre dans votre navigateur.</value>
-  </data>
     <data name="NewProjectPlanDevices" xml:space="preserve">
     <value>Configure ensuite les outils {0} pendant que vous découvrez l’interface.</value>
   </data>

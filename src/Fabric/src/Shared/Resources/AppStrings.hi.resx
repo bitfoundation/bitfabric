@@ -2176,9 +2176,6 @@
     <data name="NewProjectPlanGitHub" xml:space="preserve">
     <value>आपके खाते में एक निजी GitHub रिपॉज़िटरी बनाता है। आपका ब्राउज़र एक बार खुलेगा, ताकि आप साइन इन कर सकें।</value>
   </data>
-    <data name="NewProjectPlanStart" xml:space="preserve">
-    <value>आपका ऐप शुरू करता है और उसे आपके ब्राउज़र में खोलता है।</value>
-  </data>
     <data name="NewProjectPlanDevices" xml:space="preserve">
     <value>फिर आपके देखते समय {0} टूल सेट अप करता है।</value>
   </data>

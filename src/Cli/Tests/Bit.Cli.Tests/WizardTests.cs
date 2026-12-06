@@ -98,7 +98,7 @@ public class WizardTests
         host.AllToolsInstalled();
 
         Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--dry-run", "--yes"), host.Output);
-        StringAssert.Contains(host.FlatOutput, "VS Code extensions, a first Aspire start, dotnet format, open in VS Code");
+        StringAssert.Contains(host.FlatOutput, "dotnet format, trust for VS Code and AI tools, VS Code extensions, open in VS Code, one Aspire start to get its containers ready");
 
         using var ci = new TestHost(HostOs.Linux, new Dictionary<string, string> { ["GITHUB_ACTIONS"] = "true" });
         ci.AllToolsInstalled();

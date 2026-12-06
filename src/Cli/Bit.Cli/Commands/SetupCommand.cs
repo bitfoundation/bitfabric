@@ -14,7 +14,7 @@ public static class SetupCommand
     {
         var shared = new SharedOptions();
         var pathArgument = new Argument<string?>("folder-or-repository") { Description = "The project's folder, or its repository's address to clone it first, e.g. https://github.com/contoso/Contoso. Default: the current folder.", Arity = ArgumentArity.ZeroOrOne };
-        var ideOption = new Option<string?>("--ide") { Description = "Open the project in this IDE once it runs: code, vs, rider or none. Default: VS Code, when it's installed.", HelpName = "code|vs|rider|none" };
+        var ideOption = new Option<string?>("--ide") { Description = "Open the project in this IDE before its first start: code, vs, rider or none. Default: VS Code, when it's installed.", HelpName = "code|vs|rider|none" };
         ideOption.AcceptOnlyFromAmong(IdeLocator.VsCode, IdeLocator.VisualStudio, IdeLocator.Rider, IdeLocator.None);
         var noTrust = new Option<bool>("--no-trust") { Description = "Don't mark the folder as trusted for VS Code and the AI coding tools." };
         var noOpen = new Option<bool>("--no-open") { Description = "Don't open an IDE." };
@@ -203,61 +203,51 @@ public static class SetupCommand
 
             try
             {
-                try
+                if (tools.Count > 0)
                 {
-                    if (tools.Count > 0)
-                    {
-                        await new ToolInstaller(cli, steps).InstallAsync(tools, NewWorkflow.CreateToolContext(cli, needs), cancellationToken);
-                    }
-
-                    var sdkReady = await NewWorkflow.RunSetupStepsAsync(cli, steps, context, projectSteps, parseResult.GetValue(shared.NoWorkloads), parseResult.GetValue(shared.NoRestore), parseResult.GetValue(shared.NoBuild), parseResult.GetValue(shared.NoBrowsers), cancellationToken);
-
-                    if (sdkReady && parseResult.GetValue(shared.NoRestore) is false && projectSteps.LacksInitialMigration)
-                    {
-                        await NewWorkflow.RunProjectStepAsync(steps, context, "migration", "Adding the Initial EF Core migration", projectSteps.MigrationAsync, cancellationToken);
-                    }
-
-                    // As bit new does, so a clone on a teammate's computer opens without the prompts a new project skips; CI has no one to prompt
-                    if (parseResult.GetValue(noTrust) is false && cli.Environment.IsCI is false)
-                    {
-                        await NewWorkflow.RunProjectStepAsync(steps, context, "trust", "Trusting the folder", projectSteps.TrustAsync, cancellationToken);
-                    }
-
-                    if (cli.Environment.IsCI is false && (ide is IdeLocator.VsCode || IdeLocator.FindVsCode(cli.Environment, cli.Runner) is not null))
-                    {
-                        await NewWorkflow.RunProjectStepAsync(steps, context, "vscode-extensions", "Installing VS Code extensions", projectSteps.VsCodeExtensionsAsync, cancellationToken);
-                    }
-
-                    if (sdkReady && runMode is not ProjectRunMode.None)
-                    {
-                        await ProjectRun.RunProjectAsync(cli, steps, context, projectSteps, runMode, aspire, cancellationToken);
-                    }
-
-                    // While the project runs, as bit new does, and before the native apps' long setup
-                    if (ide is not IdeLocator.None)
-                    {
-                        await NewWorkflow.RunProjectStepAsync(steps, context, "open", "Opening the IDE", (progress, ct) => projectSteps.OpenIdeAsync(ide, progress, ct, isTrusted: parseResult.GetValue(noTrust) is false), cancellationToken);
-                    }
-
-                    if (sdkReady)
-                    {
-                        await NewWorkflow.RunNativeStepsAsync(cli, steps, context, projectSteps, parseResult.GetValue(shared.NoWorkloads), parseResult.GetValue(shared.NoRestore), parseResult.GetValue(shared.NoBuild), cancellationToken);
-                    }
+                    await new ToolInstaller(cli, steps).InstallAsync(tools, NewWorkflow.CreateToolContext(cli, needs), cancellationToken);
                 }
-                finally
+
+                var sdkReady = await NewWorkflow.RunSetupStepsAsync(cli, steps, context, projectSteps, parseResult.GetValue(shared.NoWorkloads), parseResult.GetValue(shared.NoRestore), parseResult.GetValue(shared.NoBuild), parseResult.GetValue(shared.NoBrowsers), cancellationToken);
+
+                if (sdkReady && parseResult.GetValue(shared.NoRestore) is false && projectSteps.LacksInitialMigration)
                 {
-                    await AdministratorNeeds.EndAsync(cli);
+                    await NewWorkflow.RunProjectStepAsync(steps, context, "migration", "Adding the Initial EF Core migration", projectSteps.MigrationAsync, cancellationToken);
+                }
+
+                // As bit new does, so a clone on a teammate's computer opens without the prompts a new project skips; CI has no one to prompt
+                if (parseResult.GetValue(noTrust) is false && cli.Environment.IsCI is false)
+                {
+                    await NewWorkflow.RunProjectStepAsync(steps, context, "trust", "Trusting the folder", projectSteps.TrustAsync, cancellationToken);
+                }
+
+                if (cli.Environment.IsCI is false && (ide is IdeLocator.VsCode || IdeLocator.FindVsCode(cli.Environment, cli.Runner) is not null))
+                {
+                    await NewWorkflow.RunProjectStepAsync(steps, context, "vscode-extensions", "Installing VS Code extensions", projectSteps.VsCodeExtensionsAsync, cancellationToken);
+                }
+
+                // Before the first start, as bit new does, so the AI agent in the IDE is there to help when it takes long or gets stuck
+                if (ide is not IdeLocator.None)
+                {
+                    await NewWorkflow.RunProjectStepAsync(steps, context, "open", "Opening the IDE", (progress, ct) => projectSteps.OpenIdeAsync(ide, progress, ct, isTrusted: parseResult.GetValue(noTrust) is false), cancellationToken);
+                }
+
+                if (sdkReady && runMode is not ProjectRunMode.None)
+                {
+                    await ProjectRun.RunProjectAsync(cli, steps, context, projectSteps, runMode, aspire, cancellationToken);
+                }
+
+                if (sdkReady)
+                {
+                    await NewWorkflow.RunNativeStepsAsync(cli, steps, context, projectSteps, parseResult.GetValue(shared.NoWorkloads), parseResult.GetValue(shared.NoRestore), parseResult.GetValue(shared.NoBuild), cancellationToken);
                 }
             }
-            catch (OperationCanceledException) when (projectSteps.Running is { } running)
+            finally
             {
-                await running.StopAsync(true);
-                throw;
+                await AdministratorNeeds.EndAsync(cli);
             }
 
             WriteSummary(cli, steps, name!, stopwatch.Elapsed);
-
-            await ProjectRun.KeepRunningAsync(cli, projectSteps.Running, cancellationToken);
 
             return steps.AnyFailed ? CliApp.ExitFailed : CliApp.ExitOk;
         });

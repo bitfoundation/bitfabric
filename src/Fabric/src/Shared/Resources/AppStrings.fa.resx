@@ -2227,8 +2227,8 @@
     <data name="NewProjectPlanGitHub" xml:space="preserve">
     <value>یک مخزن خصوصی GitHub در حساب شما می‌سازد. مرورگرتان یک بار باز می‌شود تا وارد شوید.</value>
   </data>
-    <data name="NewProjectPlanStart" xml:space="preserve">
-    <value>اپ‌تان را اجرا می‌کند و در مرورگرتان باز می‌کند.</value>
+    <data name="NewProjectPlanFirstStart" xml:space="preserve">
+    <value>اپ‌تان را یک بار اجرا می‌کند تا دیتابیس و کانتینرهایش آماده شوند، و بعد آن را می‌بندد.</value>
   </data>
     <data name="NewProjectPlanDevices" xml:space="preserve">
     <value>بعد، تا شما گشتی می‌زنید، ابزارهای {0} را آماده می‌کند.</value>

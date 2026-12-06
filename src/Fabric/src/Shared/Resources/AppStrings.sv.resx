@@ -2176,9 +2176,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <data name="NewProjectPlanGitHub" xml:space="preserve">
     <value>Skapar ett privat GitHub-arkiv i ditt konto. Webbläsaren öppnas en gång så att du kan logga in.</value>
   </data>
-    <data name="NewProjectPlanStart" xml:space="preserve">
-    <value>Startar appen och öppnar den i webbläsaren.</value>
-  </data>
     <data name="NewProjectPlanDevices" xml:space="preserve">
     <value>Konfigurerar sedan verktygen för {0} medan du tittar runt.</value>
   </data>

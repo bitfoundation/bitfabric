@@ -132,102 +132,91 @@ public sealed partial class NewWorkflow(CliServices cli)
 
         try
         {
-            try
+            if (selectedTools.Count > 0)
             {
-                if (selectedTools.Count > 0)
-                {
-                    await new ToolInstaller(cli, steps).InstallAsync(selectedTools, CreateToolContext(cli, needs), cancellationToken);
-                }
-
-                await CreateAsync(steps, context, selection, request, projectId, cancellationToken);
-
-                if (request.NoCertificate is false)
-                {
-                    await RunProjectStepAsync(steps, context, "certificate", "Creating a unique app certificate and web push keys", projectSteps.AppCertificateAsync, cancellationToken);
-                }
-
-                if (request.NoGit is false)
-                {
-                    await RunProjectStepAsync(steps, context, "git", "Initializing git", projectSteps.GitAsync, cancellationToken);
-                    await RunProjectStepAsync(steps, context, "trial-license", "Getting a trial license", projectSteps.TrialLicenseAsync, cancellationToken);
-                }
-
-                var sdkReady = await RunSetupStepsAsync(cli, steps, context, projectSteps, request.NoWorkloads, request.NoRestore, request.NoBuild, request.NoBrowsers, cancellationToken);
-
-                if (sdkReady is false)
-                {
-                    steps.Add("format", StepResult.Skipped("Skipped the migration, the first start and dotnet format", "they need the project's .NET SDK"));
-                }
-
-                if (sdkReady && request.NoMigration is false && request.NoRestore && selection.Database is not "Other")
-                {
-                    steps.Add("migration", StepResult.Skipped("Skipped the initial migration", "bit setup adds it"));
-                }
-                else if (sdkReady && request.NoMigration is false)
-                {
-                    await RunProjectStepAsync(steps, context, "migration", "Adding the Initial EF Core migration", projectSteps.MigrationAsync, cancellationToken);
-                }
-
-                if (request.NoTrust is false)
-                {
-                    await RunProjectStepAsync(steps, context, "trust", "Trusting the folder", projectSteps.TrustAsync, cancellationToken);
-                }
-
-                if (ide is IdeLocator.VsCode)
-                {
-                    await RunProjectStepAsync(steps, context, "vscode-extensions", "Installing VS Code extensions", projectSteps.VsCodeExtensionsAsync, cancellationToken);
-                }
-
-                if (sdkReady && runMode is not ProjectRunMode.None)
-                {
-                    await ProjectRun.RunProjectAsync(cli, steps, context, projectSteps, runMode, selection.Aspire, cancellationToken);
-                }
-
-                if (sdkReady && request.NoFormat is false)
-                {
-                    await RunProjectStepAsync(steps, context, "format", "Formatting the code", projectSteps.FormatAsync, cancellationToken);
-                }
-
-                if (request.GitHubRepo)
-                {
-                    if (context.Exists && context.GitReady && await projectSteps.CanSignInToGitHubAsync(cancellationToken))
-                    {
-                        await steps.RunAsync("github-login", "Signing in to GitHub in your browser", projectSteps.GitHubSignInAsync, cancellationToken, needsTerminal: true);
-                    }
-
-                    await RunProjectStepAsync(steps, context, "github-repo", "Creating a private GitHub repo", projectSteps.GitHubRepositoryAsync, cancellationToken);
-                }
-
-                // While the project runs, and before the native apps' long setup, but after the format commit, which would take in
-                // an edit made in the IDE, and the GitHub sign-in, whose code in the terminal the IDE would cover
-                if (ide is not IdeLocator.None)
-                {
-                    await RunProjectStepAsync(steps, context, "open", "Opening the IDE", (progress, ct) => projectSteps.OpenIdeAsync(ide, progress, ct, isTrusted: request.NoTrust is false), cancellationToken);
-                }
-
-                if (sdkReady)
-                {
-                    await RunNativeStepsAsync(cli, steps, context, projectSteps, request.NoWorkloads, request.NoRestore, request.NoBuild, cancellationToken);
-                }
-            }
-            finally
-            {
-                await AdministratorNeeds.EndAsync(cli);
+                await new ToolInstaller(cli, steps).InstallAsync(selectedTools, CreateToolContext(cli, needs), cancellationToken);
             }
 
-            WriteSummary(cli, steps, context, selection, stopwatch.Elapsed, request.NoSetup);
+            await CreateAsync(steps, context, selection, request, projectId, cancellationToken);
+
+            if (request.NoCertificate is false)
+            {
+                await RunProjectStepAsync(steps, context, "certificate", "Creating a unique app certificate and web push keys", projectSteps.AppCertificateAsync, cancellationToken);
+            }
+
+            if (request.NoGit is false)
+            {
+                await RunProjectStepAsync(steps, context, "git", "Initializing git", projectSteps.GitAsync, cancellationToken);
+                await RunProjectStepAsync(steps, context, "trial-license", "Getting a trial license", projectSteps.TrialLicenseAsync, cancellationToken);
+            }
+
+            var sdkReady = await RunSetupStepsAsync(cli, steps, context, projectSteps, request.NoWorkloads, request.NoRestore, request.NoBuild, request.NoBrowsers, cancellationToken);
+
+            if (sdkReady is false)
+            {
+                steps.Add("format", StepResult.Skipped("Skipped the migration, the first start and dotnet format", "they need the project's .NET SDK"));
+            }
+
+            if (sdkReady && request.NoMigration is false && request.NoRestore && selection.Database is not "Other")
+            {
+                steps.Add("migration", StepResult.Skipped("Skipped the initial migration", "bit setup adds it"));
+            }
+            else if (sdkReady && request.NoMigration is false)
+            {
+                await RunProjectStepAsync(steps, context, "migration", "Adding the Initial EF Core migration", projectSteps.MigrationAsync, cancellationToken);
+            }
+
+            if (sdkReady && request.NoFormat is false)
+            {
+                await RunProjectStepAsync(steps, context, "format", "Formatting the code", projectSteps.FormatAsync, cancellationToken);
+            }
+
+            if (request.GitHubRepo)
+            {
+                if (context.Exists && context.GitReady && await projectSteps.CanSignInToGitHubAsync(cancellationToken))
+                {
+                    await steps.RunAsync("github-login", "Signing in to GitHub in your browser", projectSteps.GitHubSignInAsync, cancellationToken, needsTerminal: true);
+                }
+
+                await RunProjectStepAsync(steps, context, "github-repo", "Creating a private GitHub repo", projectSteps.GitHubRepositoryAsync, cancellationToken);
+            }
+
+            if (request.NoTrust is false)
+            {
+                await RunProjectStepAsync(steps, context, "trust", "Trusting the folder", projectSteps.TrustAsync, cancellationToken);
+            }
+
+            if (ide is IdeLocator.VsCode)
+            {
+                await RunProjectStepAsync(steps, context, "vscode-extensions", "Installing VS Code extensions", projectSteps.VsCodeExtensionsAsync, cancellationToken);
+            }
+
+            // Before the first start, which can take long or get stuck, so the AI agent in the IDE is there to help, and after
+            // the format commit, which would take in an edit made in the IDE, and the GitHub sign-in, whose code in the
+            // terminal the IDE would cover
+            if (ide is not IdeLocator.None)
+            {
+                await RunProjectStepAsync(steps, context, "open", "Opening the IDE", (progress, ct) => projectSteps.OpenIdeAsync(ide, progress, ct, isTrusted: request.NoTrust is false), cancellationToken);
+            }
+
+            if (sdkReady && runMode is not ProjectRunMode.None)
+            {
+                await ProjectRun.RunProjectAsync(cli, steps, context, projectSteps, runMode, selection.Aspire, cancellationToken);
+            }
+
+            if (sdkReady)
+            {
+                await RunNativeStepsAsync(cli, steps, context, projectSteps, request.NoWorkloads, request.NoRestore, request.NoBuild, cancellationToken);
+            }
         }
-        catch (OperationCanceledException) when (projectSteps.Running is { } running)
+        finally
         {
-            await running.StopAsync(true);
-            throw;
+            await AdministratorNeeds.EndAsync(cli);
         }
 
-        var exitCode = steps.AnyFailed ? CliApp.ExitFailed : CliApp.ExitOk;
+        WriteSummary(cli, steps, context, selection, stopwatch.Elapsed, request.NoSetup);
 
-        await ProjectRun.KeepRunningAsync(cli, projectSteps.Running, cancellationToken);
-
-        return exitCode;
+        return steps.AnyFailed ? CliApp.ExitFailed : CliApp.ExitOk;
     }
 
     public static void ShowAgentIdeas(CliServices cli)
@@ -574,12 +563,12 @@ public sealed partial class NewWorkflow(CliServices cli)
         if (request.NoRestore is false || request.NoBuild is false) stepsList.Add(RestoreAndBuild("the web app"));
         if (request.NoBuild is false && request.NoBrowsers is false) stepsList.Add(cli.Environment.IsCI ? "Playwright's browsers" : "Chromium for UI tests");
         if (request.NoMigration is false && request.NoRestore is false && selection.Database is not "Other") stepsList.Add("initial migration");
-        if (request.NoTrust is false) stepsList.Add("trust for VS Code and AI tools");
-        if (ide is IdeLocator.VsCode) stepsList.Add("VS Code extensions");
-        if (runMode is not ProjectRunMode.None) stepsList.Add(ProjectRun.PlanText(runMode, selection.Aspire));
         if (request.NoFormat is false) stepsList.Add("dotnet format");
         if (request.GitHubRepo) stepsList.Add("private GitHub repository");
+        if (request.NoTrust is false) stepsList.Add("trust for VS Code and AI tools");
+        if (ide is IdeLocator.VsCode) stepsList.Add("VS Code extensions");
         if (ide is not IdeLocator.None) stepsList.Add($"open in {IdeLocator.Title(ide)}");
+        if (runMode is ProjectRunMode.Once) stepsList.Add("one Aspire start to get its containers ready");
         if (context.BuildsSolution && request.NoWorkloads is false) stepsList.Add(Platforms.NativeBuildSupport(context.Platforms));
         if (context.BuildsSolution && cli.Environment.IsMacOS) stepsList.Add("Xcode check");
         if (context.BuildsSolution && (request.NoRestore is false || request.NoBuild is false)) stepsList.Add(RestoreAndBuild("the native apps"));

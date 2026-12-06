@@ -64,8 +64,10 @@ public partial class NewProjectGetIt
         if (answers.HasGitHubRepo)
             yield return Localizer[nameof(AppStrings.NewProjectPlanGitHub)];
 
-        yield return Localizer[nameof(AppStrings.NewProjectPlanStart)];
         yield return Localizer[nameof(AppStrings.NewProjectPlanVsCode)];
+
+        if (answers.Option("aspire") is "true")
+            yield return Localizer[nameof(AppStrings.NewProjectPlanFirstStart)];
 
         if (answers.Devices.Count > 0)
             yield return Localizer[nameof(AppStrings.NewProjectPlanDevices), ListOf(answers.Devices.Select(DeviceName))];

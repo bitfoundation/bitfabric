@@ -2176,9 +2176,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <data name="NewProjectPlanGitHub" xml:space="preserve">
     <value>Crea un repositorio privado de GitHub en tu cuenta. El navegador se abre una vez para que puedas iniciar sesión.</value>
   </data>
-    <data name="NewProjectPlanStart" xml:space="preserve">
-    <value>Inicia tu aplicación y la abre en el navegador.</value>
-  </data>
     <data name="NewProjectPlanDevices" xml:space="preserve">
     <value>Después configura las herramientas de {0} mientras echas un vistazo.</value>
   </data>

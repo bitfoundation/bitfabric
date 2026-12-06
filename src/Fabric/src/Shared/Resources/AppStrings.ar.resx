@@ -2176,9 +2176,6 @@
     <data name="NewProjectPlanGitHub" xml:space="preserve">
     <value>ينشئ مستودع GitHub خاصًا في حسابك. سيفتح المتصفح مرة واحدة لتتمكن من تسجيل الدخول.</value>
   </data>
-    <data name="NewProjectPlanStart" xml:space="preserve">
-    <value>يشغّل تطبيقك ويفتحه في متصفحك.</value>
-  </data>
     <data name="NewProjectPlanDevices" xml:space="preserve">
     <value>ثم يُعد أدوات {0} بينما تلقي نظرة حولك.</value>
   </data>

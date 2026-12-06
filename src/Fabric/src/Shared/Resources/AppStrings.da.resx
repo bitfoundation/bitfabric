@@ -2290,9 +2290,6 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
     <data name="NewProjectPlanGitHub" xml:space="preserve">
     <value>Opretter et privat GitHub-repository på din konto. Din browser åbner én gang, så du kan logge ind.</value>
   </data>
-    <data name="NewProjectPlanStart" xml:space="preserve">
-    <value>Starter din app og åbner den i din browser.</value>
-  </data>
     <data name="NewProjectPlanDevices" xml:space="preserve">
     <value>Sætter derefter værktøjerne til {0} op, mens du kigger dig omkring.</value>
   </data>

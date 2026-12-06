@@ -2176,9 +2176,6 @@
     <data name="NewProjectPlanGitHub" xml:space="preserve">
     <value>在您的账户中创建一个私有 GitHub 仓库。浏览器会打开一次，以便您登录。</value>
   </data>
-    <data name="NewProjectPlanStart" xml:space="preserve">
-    <value>启动您的应用，并在浏览器中打开它。</value>
-  </data>
     <data name="NewProjectPlanDevices" xml:space="preserve">
     <value>然后在您浏览时设置 {0} 工具。</value>
   </data>

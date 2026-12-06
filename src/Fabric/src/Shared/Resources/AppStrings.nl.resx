@@ -2176,9 +2176,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <data name="NewProjectPlanGitHub" xml:space="preserve">
     <value>Maakt een privé-GitHub-repository in je account. Je browser wordt één keer geopend zodat je kunt inloggen.</value>
   </data>
-    <data name="NewProjectPlanStart" xml:space="preserve">
-    <value>Start je app en opent deze in je browser.</value>
-  </data>
     <data name="NewProjectPlanDevices" xml:space="preserve">
     <value>Stelt daarna de {0}-tools in terwijl je rondkijkt.</value>
   </data>
