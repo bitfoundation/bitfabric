@@ -45,7 +45,7 @@ Code that works around a defect in a library, a tool or the platform this app bu
 
 - **Symptom:** on Aspire 17, every `AddProject` in the app host warns CS0618: it is obsolete, and `AddDotnetProject` takes its place.
 - **Cause:** a project added with `AddDotnetProject` doesn't hot reload under `aspire start`, which `aspire.config.json` runs with watch on (`defaultWatchEnabled`): Aspire's watcher isn't implemented for that resource model yet.
-- **Workaround:** `src/Server/Boilerplate.Server.AppHost/Program.cs` keeps `AddProject` and suppresses CS0618 around each call.
+- **Workaround:** `src/Server/Boilerplate.Server.AppHost/Program.cs` keeps `AddProject`, and its build shows the CS0618 warnings until then.
 - **Upstream:** not reported, since Aspire's migration guide says so itself, in its "Check workflows before migrating" note (https://aspire.dev/integrations/dotnet/migrate-dotnet-project-resource/#why-migrate).
 - **Remove when:** Aspire's watch supports `AddDotnetProject`, and the guide drops that warning. To check, add `Aspire.Hosting.Dotnet`, move `serverweb` to `AddDotnetProject`, run `aspire start` and change a text in a `.razor` page: the page must update without a restart.
 <!--#endif-->
