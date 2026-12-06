@@ -249,10 +249,8 @@ jobs:
         AdsPushVapid.PublicKey: ${{ secrets.ADMINPANEL_PUBLIC_VAPIDKEY }}
 
       
-    # Bit.BlazorUI.AI is compiled whole: the chat's components first render after the run, and on the interpreter their
-    # params call Bit.BlazorUI's compiled TakeFromCascade, which the AOT image has no gsharedvt_out_sig wrapper for (#380).
     - name: Collect the AOT profile
-      run: bit aot-profile AdminPanel/src/Client/AdminPanel.Client.Web/AdminPanel.Client.Web.csproj -o admin.aotprofile --origin https://adminpanel-standalone.bitfabric.co --step "click:.menu-chevron" --step "click:button[role=switch][aria-label*=theme i]" --include AdminPanel.Client.Core --include AdminPanel.Client.Web --include Bit.BlazorUI.AI -p:WasmEnableSIMD=true -p:Version="${{ vars.APP_VERSION}}" -p:BitMinifyAggressive=true
+      run: bit aot-profile AdminPanel/src/Client/AdminPanel.Client.Web/AdminPanel.Client.Web.csproj -o admin.aotprofile --origin https://adminpanel-standalone.bitfabric.co --step "click:.menu-chevron" --step "click:button[role=switch][aria-label*=theme i]" --include AdminPanel.Client.Core --include AdminPanel.Client.Web -p:WasmEnableSIMD=true -p:Version="${{ vars.APP_VERSION}}" -p:BitMinifyAggressive=true
 
     - name: Publish
       run: dotnet publish AdminPanel/src/Client/AdminPanel.Client.Web/AdminPanel.Client.Web.csproj -c Release -o client -p:WasmEnableSIMD=true -p:Version="${{ vars.APP_VERSION}}" -p:RunAOTCompilation=true -p:BitMinifyAggressive=true -p:BitMinifyMapOutputPath="${{ github.workspace }}/bit-minifier.map" -p:WasmAotProfilePath="${{ github.workspace }}/admin.aotprofile"
