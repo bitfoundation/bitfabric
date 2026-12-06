@@ -318,14 +318,14 @@ public static class ResponseCachingTourFacts
                 "A client lifetime and no edge: `private` with `max-age`. An edge lifetime: `public` with `s-maxage`, and a `Cache-Tag` (stop 7).",
                 "The output cache entry gets the same tag, and its lifetime as its expiry.",
                 "A page with no shared layer on leaves with antiforgery's `no-cache, no-store` instead (stop 4)."),
-            new GuideText("A response is kept nowhere unless it is a `200 OK` that doesn't say `no-store` and hands out no cookie, the culture cookie aside, since the caches vary by culture anyway. Blazor says `no-store` on every page with a Server or Auto component, whose circuit ticket expires after 5 minutes. Otherwise a 404 for a product created a minute later would live on the edge for days, and one caller's cookies would be replayed to everybody else. An `OnStarting` callback downgrades `Cache-Control` to `no-store, private` and drops `Cache-Tag` for browsers and CDNs, and `ServeResponseAsync` clears `AllowCacheStorage` for the output cache."),
+            new GuideText("A response is kept nowhere unless it is a `200 OK` that hands out no cookie, the culture cookie aside, since the caches vary by culture anyway. Otherwise a 404 for a product created a minute later would live on the edge for days, and one caller's cookies would be replayed to everybody else. An `OnStarting` callback downgrades `Cache-Control` to `no-store, private` and drops `Cache-Tag` for browsers and CDNs, and `ServeResponseAsync` clears `AllowCacheStorage` for the output cache. On a response a shared cache keeps, the same callback writes the policy's `Cache-Control` back: Blazor writes `no-store` over it on every page with a Server or Auto component, for a circuit ticket that expires 5 minutes after the page is rendered, and the app's tickets never expire (`NonExpiringCircuitTickets` in Server.Web)."),
             new GuideCode(ResponseCachingFacts.NotCacheable),
             new GuideText("On the client, each api call's log records `MemoryCacheStatus`: `HIT` when the in-memory cache answered, `MISS` when it kept a fresh answer, `DYNAMIC` otherwise."),
             new GuideText("Ask your own question at [bitplatform.dev/ask](https://bitplatform.dev/ask).")
         ],
         new("nostore", "App-Cache-Response says Output:3600,Edge:3600,Client:300, yet Cache-Control is no-store, private. What happened?",
         [
-            new("status", "The response wasn't a 200 OK, said no-store, or set a cookie", true, "The OnStarting callback downgrades any response that can't be cached, after App-Cache-Response was written."),
+            new("status", "The response wasn't a 200 OK, or set a cookie", true, "The OnStarting callback downgrades any response that can't be cached, after App-Cache-Response was written."),
             new("signedin", "The caller was signed in", false, "Then App-Cache-Response would show -1 for every layer."),
             new("cdn", "Cloudflare rewrote it", false, "The server sent it that way; Cloudflare strips Cache-Tag, it doesn't change Cache-Control to no-store.")
         ]));
