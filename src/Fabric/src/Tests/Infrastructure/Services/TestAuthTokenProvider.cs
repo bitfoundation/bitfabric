@@ -1,4 +1,4 @@
-namespace Bit.Fabric.Tests.Services;
+namespace Bit.Fabric.Tests.Infrastructure.Services;
 
 public partial class TestAuthTokenProvider : IAuthTokenProvider
 {

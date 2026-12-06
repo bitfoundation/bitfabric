@@ -68,7 +68,7 @@ public partial class PasswordlessTab
 
         isConfigured = true;
 
-        SnackBarService.Success(Localizer[nameof(AppStrings.EnablePasswordlessSucsessMessage)]);
+        SnackBarService.Success(Localizer[nameof(AppStrings.EnablePasswordlessSuccessMessage)]);
     }
 
     private async Task DisablePasswordless()
@@ -109,7 +109,7 @@ public partial class PasswordlessTab
             .WithQueryIf(AppPlatform.IsBlazorHybrid, "origin", localHttpServer.Origin)
             .DeleteWebAuthnCredential(assertion, CurrentCancellationToken);
 
-        SnackBarService.Success(Localizer[nameof(AppStrings.DisablePasswordlessSucsessMessage)]);
+        SnackBarService.Success(Localizer[nameof(AppStrings.DisablePasswordlessSuccessMessage)]);
     }
 
     protected override async Task OnAfterFirstRenderAsync()

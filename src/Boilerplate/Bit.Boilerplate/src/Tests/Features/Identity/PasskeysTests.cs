@@ -36,7 +36,7 @@ public class PasskeysTests : AppPageTest
         var stepUpCode = await server.WaitForCapturedEmail(email, e => e.Kind is CapturedEmailKind.ElevatedAccess, cancellationToken);
         await BitOtpInputUtils.FillOtpInputs(StepUpPrompt, stepUpCode.Token!);
 
-        await Expect(BitSnackBarUtils.GetSnackBar(Page, AppStrings.EnablePasswordlessSucsessMessage)).ToBeVisibleAsync();
+        await Expect(BitSnackBarUtils.GetSnackBar(Page, AppStrings.EnablePasswordlessSuccessMessage)).ToBeVisibleAsync();
         await Expect(Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.DisablePasswordless })).ToBeVisibleAsync();
 
         // The passkey signs her in.
@@ -82,7 +82,7 @@ public class PasskeysTests : AppPageTest
         await Page.GetByRole(AriaRole.Tab, new() { Name = AppStrings.Passwordless, Exact = true }).ClickAsync();
         await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.DisablePasswordless }).ClickAsync();
 
-        await Expect(BitSnackBarUtils.GetSnackBar(Page, AppStrings.DisablePasswordlessSucsessMessage)).ToBeVisibleAsync();
+        await Expect(BitSnackBarUtils.GetSnackBar(Page, AppStrings.DisablePasswordlessSuccessMessage)).ToBeVisibleAsync();
         await Expect(Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.EnablePasswordless })).ToBeVisibleAsync();
         Assert.AreEqual(0, await CountPasskeys(server, userId), "The passkey stays on the server, a way in that no page lists.");
 

@@ -33,5 +33,3 @@ if (builder.ExecutionContext.IsRunMode)
 
 **This realm is for development only.** It seeds accounts with well-known passwords and an OAuth client whose secret is
 in this repository, which is why the import above is gated on run mode and never reaches `aspire publish` output.
-
-For more information, see the Identity board, `/boards/identity` in the Workbench.

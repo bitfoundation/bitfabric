@@ -949,13 +949,13 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="EnablePasswordless" xml:space="preserve">
     <value>Aktivera inloggning utan lösenord</value>
   </data>
-  <data name="EnablePasswordlessSucsessMessage" xml:space="preserve">
+  <data name="EnablePasswordlessSuccessMessage" xml:space="preserve">
     <value>Lösenordslös inloggning har aktiverats</value>
   </data>
   <data name="DisablePasswordless" xml:space="preserve">
     <value>Inaktivera inloggning utan lösenord</value>
   </data>
-  <data name="DisablePasswordlessSucsessMessage" xml:space="preserve">
+  <data name="DisablePasswordlessSuccessMessage" xml:space="preserve">
     <value>Lösenordslös inloggning har inaktiverats</value>
   </data>
   <data name="Clear" xml:space="preserve">

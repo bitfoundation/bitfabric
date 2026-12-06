@@ -24,7 +24,7 @@ public partial class TestsAssemblyInitializer
     private static DistributedApplication? aspireApp;
 
     /// <summary>
-    /// The running Aspire host - with real backing containers such as Redis - started on first use (See <see cref="RunAspireHost"/>).
+    /// The running Aspire host, with real backing containers such as Redis, started on first use (See <see cref="RunAspireHost"/>).
     /// </summary>
     internal static DistributedApplication AspireApp
     {

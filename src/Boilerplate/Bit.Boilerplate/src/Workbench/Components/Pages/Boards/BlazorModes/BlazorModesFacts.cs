@@ -85,7 +85,7 @@ public static class BlazorModesFacts
             "Only pages visited before", "Installability and push; pre-rendering off", "adminpanel.bitfabric.co", true),
         new("InitialPrerender", "Pre-rendered HTML on the first visit only",
             "Shows the server's pre-rendered page while the runtime loads", "Starts from the cache, with no pre-rendering on the server",
-            "Only pages visited before", "SEO and a fast first visit; pre-rendering on", "todo.bitfabric.co", false),
+            "Only pages visited before", "SEO and a fast first visit; pre-rendering on", "bitfabric.co", false),
         new("AlwaysPrerender", "Pre-rendered HTML on every load",
             "Shows the server's pre-rendered page while the runtime loads", "Fetches the pre-rendered page again, on every load",
             "Only pages visited before", "Content at once on slow phones too; pre-rendering on", "sales.bitfabric.co", false)

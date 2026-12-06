@@ -61,7 +61,7 @@ public partial class WebAccountSecurityJourneyTests : AppTestBase
         await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.EnablePasswordless }).ClickAsync();
         await FillElevatedAccessIfPrompted(page, email, mailedBefore, mcp);
 
-        await Expect(BitSnackBarUtils.GetSnackBar(page, AppStrings.EnablePasswordlessSucsessMessage)).ToBeVisibleAsync();
+        await Expect(BitSnackBarUtils.GetSnackBar(page, AppStrings.EnablePasswordlessSuccessMessage)).ToBeVisibleAsync();
         await Expect(page.GetByRole(AriaRole.Button, new() { Name = AppStrings.DisablePasswordless })).ToBeVisibleAsync();
 
         // 2. Sign out and back in with the passkey. The button is icon-only (a Fingerprint), and it shows up once the

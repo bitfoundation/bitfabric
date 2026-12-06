@@ -61,7 +61,7 @@ public partial class ProductEmbeddingService
         // Not `&& env.IsDevelopment()` like SearchProducts above. With embeddings off, ProductConfiguration calls
         // `builder.Ignore(p => p.Embedding)`, so there is no column to write to: generating a vector anyway would bill
         // the embedding API per product write and then discard the result without a word. Reading is meant to fail
-        // loudly on that misconfiguration (See the semantic search board, /boards/semantic-search in the Workbench); writing has nothing to be loud about.
+        // loudly on that misconfiguration; writing has nothing to be loud about.
         if (AppDbContext.IsEmbeddingEnabled is false)
             return;
 

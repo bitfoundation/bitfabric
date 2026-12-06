@@ -10,11 +10,12 @@ public static class SeoEndpoints
     private static readonly XNamespace sitemapNamespace = "http://www.sitemaps.org/schemas/sitemap/0.9";
     private static readonly XNamespace xhtmlNamespace = "http://www.w3.org/1999/xhtml";
 
-    // Every page with a fixed route, so a new page needs no entry here; noindex pages must be filtered out too
+    // Every page with a fixed route, so a new page needs no entry here, except the pages marked [NoIndex]
     public static string[] Pages => field ??= [.. typeof(Client.Program).Assembly.ExportedTypes
+        .Where(type => type.GetCustomAttribute<NoIndexAttribute>() is null)
         .SelectMany(type => type.GetCustomAttributes<RouteAttribute>())
         .Select(route => route.Template)
-        .Where(template => template.Contains('{') is false && template is not LandingRoutes.NotFound && template.Contains("/waitlist/") is false)
+        .Where(template => template.Contains('{') is false)
         .Distinct()
         .Order(StringComparer.Ordinal)];
 

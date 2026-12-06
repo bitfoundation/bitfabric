@@ -703,7 +703,7 @@ public static partial class Program
             options.DefaultChallengeScheme = IdentityConstants.BearerScheme;
             options.DefaultAuthenticateScheme = IdentityConstants.BearerScheme;
         })
-        .AddBearerToken(IdentityConstants.BearerScheme /*Checkout AppBearerTokenOptionsConfigurator*/ );
+        .AddBearerToken(IdentityConstants.BearerScheme /*Check out AppBearerTokenOptionsConfigurator*/ );
 
         // Tokens issued to external apps over OAuth: same certificate and issuer, different audience. Only the
         // endpoints that opt in accept this scheme.

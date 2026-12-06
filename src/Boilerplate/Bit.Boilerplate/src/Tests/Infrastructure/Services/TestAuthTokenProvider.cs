@@ -1,4 +1,4 @@
-namespace Boilerplate.Tests.Services;
+namespace Boilerplate.Tests.Infrastructure.Services;
 
 public partial class TestAuthTokenProvider : IAuthTokenProvider
 {

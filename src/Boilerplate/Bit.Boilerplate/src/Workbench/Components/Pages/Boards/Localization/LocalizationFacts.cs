@@ -333,7 +333,7 @@ public static class LocalizationFacts
 
             var currentUri = new Uri(navigationManager.Uri);
 
-            if (AppPlatform.IsBlazorHybridOrBrowser && await EnsureCultureResourcesLoaded(cultureName))
+            if (AppPlatform.IsBlazorHybridOrBrowser && IsCultureDataLoaded(cultureName) && await EnsureCultureResourcesLoaded(cultureName))
             {
                 CultureInfoManager.SetCurrentCulture(cultureName);
                 pubSubService.Publish(ClientAppMessages.SOFT_RESTART);
@@ -364,7 +364,7 @@ public static class LocalizationFacts
             ("Nederlands", CreateCultureInfo("nl-NL")),
             ("فارسی", CreateCultureInfo("fa-IR")),
             // ... sv-SE, hi-IN, zh-CN, es-ES, fr-FR, ar-SA, de-DE, da-DK
-            // Adding new cultures requires changing MainActivity's DataPathPrefixes.
+            // Adding new cultures requires changing MainActivity's DataPathPrefixes and Client.Web's index.html.
         ];
         """, [1, 8]);
 

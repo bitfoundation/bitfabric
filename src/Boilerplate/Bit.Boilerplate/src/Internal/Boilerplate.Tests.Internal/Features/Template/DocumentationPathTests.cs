@@ -10,13 +10,12 @@ namespace Boilerplate.Tests.Internal.Features.Template;
 public class DocumentationPathTests
 {
     /// <summary>
-    /// The documents that ship to the user and are therefore worth holding to this standard. Everything under
-    /// <c>.docs/</c>, the auto-opened <c>README.md</c>, the instruction files an AI agent reads before touching
-    /// anything, and the two READMEs that sit next to shipped configuration.
+    /// The documents that ship to the user and are therefore worth holding to this standard: the auto-opened
+    /// <c>README.md</c>, the instruction files an AI agent reads before touching anything, and the two READMEs that
+    /// sit next to shipped configuration.
     /// </summary>
     private static readonly string[] documentationGlobs =
     [
-        ".docs/*.md",
         "README.md",
         "AGENTS.md",
         "CLAUDE.md",
@@ -30,12 +29,11 @@ public class DocumentationPathTests
     /// <summary>
     /// Only two constructs are treated as a path reference: a markdown link destination (<c>](...)</c>) and a
     /// backticked span. Bare prose is deliberately NOT scanned - a sentence like "run it in the src/Tests
-    /// directory" would otherwise be read as a path called <c>src/Tests directory</c>, and filenames in this repo
-    /// legitimately contain spaces (<c>.docs/00- Wiki.md</c>), so
-    /// there is no character class that separates the two.
+    /// directory" would otherwise be read as a path called <c>src/Tests directory</c>, and a filename may
+    /// legitimately contain spaces, so there is no character class that separates the two.
     /// </summary>
     /// <remarks>
-    /// The inner alternation is what makes <c>[Stage 24](/.docs/24-%20...%20(Advanced).md)</c> work. CommonMark
+    /// The inner alternation is what makes <c>[Guide](/docs/Caching%20(Advanced).md)</c> work. CommonMark
     /// allows balanced parentheses in an unbracketed destination, and a filename may use
     /// them - so a naive <c>[^)]*</c> stops at <c>(Advanced</c> and reports a working link as broken.
     /// </remarks>
@@ -46,7 +44,7 @@ public class DocumentationPathTests
 
     /// <summary>The top-level directories a repository-relative path can start with.</summary>
     private static readonly string[] repositoryRoots =
-        ["src/", ".docs/", ".github/", ".vscode/", ".template.config/",
+        ["src/", ".github/", ".vscode/", ".template.config/",
          ".agents/", ".claude/", ".gemini/", ".cursor/", ".junie/", ".codex/"];
 
     /// <summary>
@@ -64,6 +62,7 @@ public class DocumentationPathTests
         // Created by the test runner on the first `dotnet test`; template.json excludes `**/[Tt]est[Rr]esults/**`.
         ["src/Tests/TestResults"] = "created by the test runner; excluded by template.json",
         ["src/Tests/TestResults/Videos"] = "created by the test runner; excluded by template.json",
+        ["src/WorkbenchTests/TestResults/Screenshots"] = "created by a Workbench browser test that fails; excluded by template.json",
     };
 
     /// <summary>
@@ -134,9 +133,8 @@ public class DocumentationPathTests
             return false;
 
         // A link destination may carry an anchor or a title after the path, so it ends at the first
-        // space. A backticked span has no such tail - it is the literal path - and several documents
-        // name files whose names contain spaces (like .docs/00- Wiki.md), which cutting would turn
-        // into a search for `.docs/00-`.
+        // space. A backticked span has no such tail - it is the literal path - and a file's name may
+        // contain spaces, which cutting would turn into a search for its first word.
         var cut = fromLink ? candidate.IndexOfAny([' ', '#']) : candidate.IndexOf('#');
         if (cut >= 0)
             candidate = candidate[..cut];

@@ -6,8 +6,7 @@ description: Writes and runs this project's automated tests. It decides which ki
 # Write and run the tests
 
 `src/Tests` starts the real app in-process for each test - its server, its database and its services - so a test
-checks what users get rather than a mock of it, and fakes only what it has to. The team's guide to that
-infrastructure is the Automated testing board, `/boards/automated-testing` in the Workbench; this is how to use it.
+checks what users get rather than a mock of it, and fakes only what it has to.
 
 ## 1. Before the change
 
@@ -61,7 +60,7 @@ infrastructure is the Automated testing board, `/boards/automated-testing` in th
   example does; `server.CreateBunitContext()` renders one against the running server.
 - A comment above a test says why it exists when its name can't: the defect it guards against, or why this kind of
   test rather than another.
-- A new test isn't described in `.docs` or a board: it explains itself by its name and that comment. The Automated
+- A new test isn't described on a board: it explains itself by its name and that comment. The Automated
   testing board walks through one example of each kind: unit,
   `src/Tests/Features/Identity/RedirectsStayOnTheAppsOriginsTests.cs`; integration,
   `src/Tests/Features/Identity/UserEnumerationTests.cs`; Playwright,

@@ -8,8 +8,9 @@
     <File Path=".editorconfig" />
     <File Path=".gitignore" />
     <File Path=".vsconfig" />
-	<File Path="AGENTS.md" />
+    <File Path="AGENTS.md" />
     <File Path="Clean.bat" />
+    <File Path="Clean.sh" />
     <File Path="global.json" />
     <File Path="vs-spell.dic" />
     <File Path=".vscode/mcp.json" />
@@ -36,9 +37,6 @@
     <File Path=".github/agents/troubleshoot.agent.md" />
     <File Path=".github/agents/workbench.agent.md" />
     <File Path=".github/agents/write-tests.agent.md" />
-  </Folder>
-  <Folder Name="/.SolutionItems/.docs/">
-    <File Path=".docs/00- Wiki.md" />
   </Folder>
   <Folder Name="/.SolutionItems/.github/workflows/">
     <File Path=".github/workflows/cd-production.yml" />

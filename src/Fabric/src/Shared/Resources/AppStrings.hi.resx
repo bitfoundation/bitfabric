@@ -949,13 +949,13 @@
   <data name="EnablePasswordless" xml:space="preserve">
     <value>पासवर्डरहित साइन-इन सक्षम करें</value>
   </data>
-  <data name="EnablePasswordlessSucsessMessage" xml:space="preserve">
+  <data name="EnablePasswordlessSuccessMessage" xml:space="preserve">
     <value>पासवर्डरहित साइन-इन सफलतापूर्वक सक्षम</value>
   </data>
   <data name="DisablePasswordless" xml:space="preserve">
     <value>पासवर्डरहित साइन-इन अक्षम करें</value>
   </data>
-  <data name="DisablePasswordlessSucsessMessage" xml:space="preserve">
+  <data name="DisablePasswordlessSuccessMessage" xml:space="preserve">
     <value>पासवर्डरहित साइन-इन सफलतापूर्वक अक्षम</value>
   </data>
   <data name="Clear" xml:space="preserve">

@@ -62,7 +62,7 @@ public static class AgentSkillsFacts
 
         @{.github/agents/review.agent.md}
 
-        Scope to review (defaults to the uncommitted changes if empty): {{args}}
+        Scope to review (defaults to the branch against origin/main if empty): {{args}}
         """
         """", [6, 8]);
 

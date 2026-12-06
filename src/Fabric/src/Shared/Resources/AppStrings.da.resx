@@ -952,13 +952,13 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
     <data name="EnablePasswordless" xml:space="preserve">
     <value>Aktiver login uden adgangskode</value>
   </data>
-    <data name="EnablePasswordlessSucsessMessage" xml:space="preserve">
+    <data name="EnablePasswordlessSuccessMessage" xml:space="preserve">
     <value>Login uden adgangskode er aktiveret</value>
   </data>
     <data name="DisablePasswordless" xml:space="preserve">
     <value>Deaktiver login uden adgangskode</value>
   </data>
-    <data name="DisablePasswordlessSucsessMessage" xml:space="preserve">
+    <data name="DisablePasswordlessSuccessMessage" xml:space="preserve">
     <value>Login uden adgangskode er deaktiveret</value>
   </data>
     <data name="Clear" xml:space="preserve">

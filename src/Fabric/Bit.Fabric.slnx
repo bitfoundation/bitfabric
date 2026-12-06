@@ -9,6 +9,7 @@
     <File Path=".gitignore" />
     <File Path=".vsconfig" />
     <File Path="Clean.bat" />
+    <File Path="Clean.sh" />
     <File Path="global.json" />
     <File Path="vs-spell.dic" />
     <File Path="README.md" />

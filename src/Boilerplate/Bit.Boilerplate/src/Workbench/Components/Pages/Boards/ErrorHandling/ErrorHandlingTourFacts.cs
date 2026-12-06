@@ -162,7 +162,7 @@ public static class ErrorHandlingTourFacts
             ]),
             new GuideCode(ErrorHandlingFacts.DisplayKind),
             new GuideText("To show one differently, pass its kind: `ExceptionHandler.Handle(exp, ExceptionDisplayKind.NonInterrupting)`."),
-            new GuideText("Some exceptions are neither logged nor shown on the client: `OperationCanceledException` (and `TaskCanceledException`, which derives from it), `TimeoutException`, `ClientNotSupportedException`, and any exception that wraps one of them. An api call canceled because the user left the page, or that timed out, ends this way: the client wraps it in a `TransientException`, but what's inside is a cancellation. The api doesn't log a `ClientNotSupportedException` either.")
+            new GuideText("Some exceptions are neither logged nor shown on the client: `OperationCanceledException` (and `TaskCanceledException`, which derives from it), `TimeoutException`, `JSDisconnectedException` (a Blazor Server tab that was closed or reloaded), `ClientNotSupportedException`, and any exception that wraps one of them. An api call canceled because the user left the page, or that timed out, ends this way: the client wraps it in a `TransientException`, but what's inside is a cancellation. The api doesn't log a `ClientNotSupportedException` either.")
         ],
         new("offline", "The phone loses its connection while a page loads its data. What does the user get?",
         [
