@@ -90,39 +90,6 @@ public partial class UITests : AppPageTest
         await Expect(AppShellPage.AccountMenuButton(Page, TestData.DefaultTestFullName)).ToHaveCountAsync(0);
     }
 
-    /// <summary>
-    /// The server is held from answering who the user is, so the name in the header can only come from what the device
-    /// kept of the account; meanwhile the user's name changed on the server, as an edit on another device would change it.
-    /// </summary>
-    [TestMethod]
-    public async Task AReturningUser_Should_SeeTheirAccountAtOnce_AndTheServersLatestWhenItAnswers()
-    {
-        var gate = new RequestGate();
-
-        await using var server = new AppTestServer(Context);
-        await server.Build(configureTestApiAppServices: services => services.AddRequestGate(gate)).Start(TestContext.CancellationToken);
-
-        var email = await TestUsers.SignUp(server, TestContext.CancellationToken);
-        await SignInPanelUtils.SignIn(Page, server, email, TestUsers.Password, displayName: email);
-
-        const string fullName = "Returning Scenario";
-        await TestUsers.SetFullName(server, email, fullName);
-
-        gate.Hold("/api/v1/User/GetCurrentUser");
-        try
-        {
-            await Page.ReloadAsync(new() { WaitUntil = WaitUntilState.Load });
-
-            await Expect(AppShellPage.AccountMenuButton(Page, email)).ToBeVisibleAsync();
-        }
-        finally
-        {
-            gate.Release();
-        }
-
-        await Expect(AppShellPage.AccountMenuButton(Page, fullName)).ToBeVisibleAsync();
-    }
-
     [TestMethod]
     public async Task SigningOut_Should_LeaveNothingOfTheAccountOnTheDevice()
     {

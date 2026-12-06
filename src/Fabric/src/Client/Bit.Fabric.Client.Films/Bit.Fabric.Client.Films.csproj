@@ -3,8 +3,7 @@
     <!--
         The home page's films: their player, their scenes and their content, one copy for the app (Client.Core's HomePage) and
         the Workbench's design of it. It depends on nothing of the app but its strings and bit BlazorUI, so Client.Web loads it
-        lazily, the first time a film opens. The home page's onboarding is here too (AppHomeOnboarding), as it is loaded with
-        Bit.Bonboarding for a first visit only, and plays one of the films.
+        lazily, the first time a film opens.
     -->
     <PropertyGroup>
         <TargetFramework>net11.0</TargetFramework>
@@ -15,7 +14,6 @@
 
         <PackageReference Include="Bit.BlazorUI" />
         <PackageReference Include="Bit.BlazorUI.Icons" />
-        <PackageReference Include="Bit.Bonboarding" />
 
         <Using Include="Microsoft.JSInterop" />
         <Using Include="Microsoft.AspNetCore.Components" />

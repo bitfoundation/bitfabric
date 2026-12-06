@@ -147,23 +147,12 @@ public static class WorkbenchPageCatalog
         // bitfabric.co's own pages: the app's home page, then the wizard it leads to, rendered from Client.Core (See SitePageHost).
         new(SitePageHost.HomeKey,
             "Home page",
-            "The app's home page, bitfabric.co's: the hero, then seven bands that lead a visitor to start, with its onboarding on a first visit",
+            "The app's home page, bitfabric.co's: the hero, then seven bands that lead a visitor to start",
             BitIconName.Home,
             typeof(HomeHost),
             nameof(WorkbenchStrings.CategoryBitFabric),
             ["BitButton", "BitModal", "BitAccordion", "BitToggle", "BitLink"],
-            "Build with AI. Own everything.")
-        {
-            // A first visit shows the onboarding, which a returning visitor never sees again
-            Switches =
-            [
-                new(HomeHost.VisitSwitch, "Visit",
-                [
-                    new("returning", "A returning visitor"),
-                    new(HomeHost.FirstVisit, "A first visit")
-                ])
-            ]
-        },
+            "Build with AI. Own everything."),
         // Everything every project comes with, each with its film, moved off the home page (bitfabric-internal/specs/home-page.md,
         // 2026-11-18). /contents, the old home page whole, is the app's alone: it's for search engines and links the team hands
         // out, not to design.

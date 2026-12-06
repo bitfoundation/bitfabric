@@ -1,9 +1,7 @@
-@using Bit.Bonboarding
-
-@* A tour's card, all of it bit BlazorUI's, so a tour follows the app's theme and button styles: the app's home page onboarding
-   and every tour of the Workbench. Bonboarding renders only the popover around it, which places it, keeps the focus in it and
-   makes it a dialog (its guide, "Headless and custom rendering"), on the app's theme (guide.css): the card brings no surface
-   of its own, so the two read as one. *@
+@* A tour's card, all of it bit BlazorUI's, so every tour of the Workbench follows the app's theme and button styles.
+   Bonboarding renders only the popover around it, which places it, keeps the focus in it and makes it a dialog (its guide,
+   "Headless and custom rendering"), on the app's theme (guide.css): the card brings no surface of its own, so the two read
+   as one. *@
 <BitCard Class="guide-card" Size="BitSize.Small" Background="BitColorKind.Transparent" NoShadow HeadingLevel="2"
          Title="@Model.Title" Subtitle="@(Model.Options.Progress is BonboardingProgressStyle.None ? null : Model.ProgressText)">
     <Actions>

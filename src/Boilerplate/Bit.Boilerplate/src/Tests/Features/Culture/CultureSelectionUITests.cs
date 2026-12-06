@@ -1,3 +1,5 @@
+using System.Collections.Concurrent;
+
 namespace Boilerplate.Tests.Features.Culture;
 
 [TestClass, TestCategory("UITest"), Retry(2)]
@@ -78,5 +80,57 @@ public partial class CultureSelectionUITests : AppPageTest
         // The English home message returns, proving the language switch is reversible.
         await Expect(Page.GetByText(defaultHomeMessage)).ToBeVisibleAsync();
         await Expect(Page.GetByText(faHomeMessage)).ToBeHiddenAsync();
+    }
+
+    /// <summary>
+    /// Blazor WebAssembly downloads only the ICU data of the culture the app starts in (See <c>CultureService.IsCultureDataLoaded</c>):
+    /// <list type="number">
+    /// <item>Open the home page in English: the browser downloads icudt_EFIGS.dat, the data of English, French, Italian, German and Spanish, and no other.</item>
+    /// <item>Pick Persian, which that data doesn't have: the app reloads into icudt_no_CJK.dat and turns right-to-left, which only Persian's own ICU data tells it to.</item>
+    /// </list>
+    /// It runs in Blazor WebAssembly mode without prerendering, so the direction comes from the app's own culture data rather than from the server's html.
+    /// </summary>
+    [TestMethod, TestCategory("Localization")]
+    public async Task ChangingCulture_Should_DownloadOnlyTheIcuDataOfTheCulture()
+    {
+        if (CultureInfoManager.InvariantGlobalization)
+        {
+            Assert.Inconclusive("The culture selector is only available when invariant globalization is disabled.");
+            return;
+        }
+
+        await using var server = new AppTestServer(Context);
+
+        await server.Build(configureTestConfiguration: configuration =>
+        {
+            configuration["WebAppRender:BlazorMode"] = nameof(BlazorWebAppMode.BlazorWebAssembly);
+            configuration["WebAppRender:PrerenderEnabled"] = "false";
+        }).Start(TestContext.CancellationToken);
+
+        ConcurrentBag<string> icuDataFiles = [];
+        Context.Request += (_, request) =>
+        {
+            var fileName = new Uri(request.Url).Segments.Last();
+            if (fileName.StartsWith("icudt", StringComparison.Ordinal))
+                icuDataFiles.Add(fileName);
+        };
+
+        var faCulture = CultureInfoManager.GetCultureInfo("fa-IR")!;
+        var faHomeMessage = AppStrings.ResourceManager.GetString(nameof(AppStrings.HomeMessage), faCulture)!;
+        var faDisplayName = CultureInfoManager.SupportedCultures.First(sc => sc.Culture.Name == "fa-IR").DisplayName;
+
+        await Page.GotoAsync(new Uri(server.WebAppAddress, "/en-US/").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.WaitForBlazorInteractive();
+
+        Assert.IsNotEmpty(icuDataFiles);
+        Assert.IsTrue(icuDataFiles.All(file => file.StartsWith("icudt_EFIGS.", StringComparison.Ordinal)), string.Join(", ", icuDataFiles));
+
+        await Page.Locator(".menu-chevron").ClickAsync();
+        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Language }).ClickAsync();
+        await Page.GetByText(faDisplayName, new() { Exact = true }).ClickAsync();
+
+        await Expect(Page.GetByText(faHomeMessage)).ToBeVisibleAsync();
+        await Expect(Page.Locator("html")).ToHaveAttributeAsync("dir", "rtl");
+        Assert.Contains(file => file.StartsWith("icudt_no_CJK.", StringComparison.Ordinal), icuDataFiles, string.Join(", ", icuDataFiles));
     }
 }
