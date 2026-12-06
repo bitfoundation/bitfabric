@@ -106,7 +106,6 @@ async function resumeAfterServerPause(indicator: HTMLElement) {
         await new Promise(resolve => setTimeout(resolve, resumeDelays[attempt - 1] * (0.5 + Math.random()) * 1000));
         if (indicator.isConnected === false) return;
 
-        setState(indicator, 'retrying');
         showAttempt(indicator, attempt);
 
         try {
