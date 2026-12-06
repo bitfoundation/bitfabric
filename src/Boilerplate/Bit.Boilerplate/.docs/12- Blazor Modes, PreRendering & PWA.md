@@ -194,7 +194,7 @@ This file controls:
 
 The service worker has **four different modes** to match your app's PreRendering configuration. Let's explore each one:
 
-Under Blazor Server and Auto, every page comes from the server whatever the mode, and a copy the worker kept is served only when the server can't answer: such a page holds the ticket its circuit starts with, which expires 5 minutes after the page was rendered. `App.razor` tells the worker by adding `circuit=true` to its address.
+Under Blazor Server and Auto, every page comes from the server whatever the mode, and a copy the worker kept is served only when the server can't answer: such a page holds the ticket its circuit starts with, which ASP.NET Core lets live 5 minutes after the page is rendered, with no setting to change it. The server answers with the page pre-rendered with its data when `PrerenderEnabled` is `true`, and the bare app shell when it's `false`. `App.razor` tells the worker by adding `circuit=true` to its address.
 
 #### Mode 1: FullOffline (Traditional PWA)
 
