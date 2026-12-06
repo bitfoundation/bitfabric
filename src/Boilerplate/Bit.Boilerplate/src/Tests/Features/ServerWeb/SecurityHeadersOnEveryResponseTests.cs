@@ -3,7 +3,8 @@ using Microsoft.AspNetCore.Builder;
 
 namespace Boilerplate.Tests.Features.ServerWeb;
 
-[TestClass, TestCategory("UITest"), Retry(2)]
+// DoNotParallelize: its server runs as Production, and the environment is one for the whole process.
+[TestClass, TestCategory("UITest"), Retry(2), DoNotParallelize]
 public class SecurityHeadersOnEveryResponseTests : AppPageTest
 {
     private const string OwnPolicyPath = "/test-endpoint-with-its-own-policy";

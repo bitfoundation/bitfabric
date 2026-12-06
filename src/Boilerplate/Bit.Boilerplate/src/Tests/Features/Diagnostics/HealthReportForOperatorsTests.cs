@@ -12,7 +12,8 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace Boilerplate.Tests.Features.Diagnostics;
 
-[TestClass]
+// DoNotParallelize: some of its servers run as Production, and the environment is one for the whole process.
+[TestClass, DoNotParallelize]
 public class HealthReportForOperatorsTests
 {
     public TestContext TestContext { get; set; } = default!;

@@ -477,6 +477,10 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
             AppEnvironment.Set(environmentBeforeBuild);
         }
 
+        // IdentityModel keeps one logger for the whole process, the first host's that set it. Once that host is gone its
+        // Windows event log provider throws on every token validation of the hosts still running.
+        Microsoft.IdentityModel.Logging.LogHelper.Logger = Microsoft.IdentityModel.Abstractions.NullIdentityModelLogger.Instance;
+
         await StopAndDispose(webApp);
         //#if (api == "Standalone")
         //#if (IsInsideProjectTemplate)
