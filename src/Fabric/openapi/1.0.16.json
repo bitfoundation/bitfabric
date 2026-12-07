@@ -6729,7 +6729,7 @@
           },
           "backgroundJobsUseIsolatedStorage": {
             "type": "boolean",
-            "description": "Hangfire keeps its jobs in a SQLite file in App_Data instead of the shared storage: they survive a restart, and only an instance that shares that folder sees them."
+            "description": "Hangfire keeps its jobs in a SQLite file in App_Data instead of the shared storage, so only an instance that shares that folder sees them, and they outlive a restart only as long as that folder does: a container needs it on a volume."
           },
           "backgroundJobExpiration": {
             "pattern": "^-?(\\d+\\.)?\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,7})?$",
