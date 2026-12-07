@@ -36,6 +36,7 @@ public partial class ErrorReportingTests : AppTestBase
 
         var page = await OpenApp(app);
         await WaitUntilInteractive(page);
+        await ReloadOnWebAssembly(page);
 
         var throwTestError = page.Locator("button[title='Throw test error']");
         await OpenDevTools(page, throwTestError);
