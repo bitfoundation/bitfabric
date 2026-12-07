@@ -19,6 +19,7 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
 {
     private WebApplication? webApp;
     private WebApplicationBuilder? webAppBuilder;
+    private Func<WebApplication>? buildWebApp;
     private WebApplication? apiApp;
 
     public WebApplication WebApp => webApp ?? throw new InvalidOperationException($"{nameof(WebApp)} is null. Call {nameof(Build)} method first.");
@@ -65,6 +66,16 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
 
         apiApp = BuildApi(configureTestServices, configureTestApiAppServices, configureTestConfiguration);
 
+        buildWebApp = () => BuildWebApp(configureTestServices, configureTestWebAppServices, configureTestConfiguration);
+        webApp = buildWebApp();
+
+        return this;
+    }
+
+    private WebApplication BuildWebApp(Action<IServiceCollection>? configureTestServices,
+        Action<IServiceCollection>? configureTestWebAppServices,
+        Action<ConfigurationManager>? configureTestConfiguration)
+    {
         webAppBuilder = WebApplication.CreateBuilder(options: new()
         {
             EnvironmentName = Environments.Development,
@@ -101,11 +112,22 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
         configureTestServices?.Invoke(webAppBuilder.Services);
         configureTestWebAppServices?.Invoke(webAppBuilder.Services);
 
-        var app = webApp = webAppBuilder.Build();
+        var app = webAppBuilder.Build();
 
         app.ConfigureMiddlewares();
 
-        return this;
+        return app;
+    }
+
+    /// <summary>
+    /// Stops Server.Web the way a deployment or an app pool recycle stops it, then starts a new one at the same address,
+    /// as the next server. Server.Api keeps running.
+    /// </summary>
+    public async Task RestartWebApp(CancellationToken cancellationToken)
+    {
+        await StopAndDispose(webApp);
+        webApp = buildWebApp!();
+        await webApp.StartAsync(cancellationToken);
     }
 
     /// <summary>

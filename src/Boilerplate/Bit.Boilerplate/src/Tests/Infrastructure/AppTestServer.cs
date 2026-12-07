@@ -24,6 +24,7 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
 {
     private WebApplication? webApp;
     private WebApplicationBuilder? webAppBuilder;
+    private Func<WebApplication>? buildWebApp;
     //#if (api == "Standalone")
     //#if (IsInsideProjectTemplate)
     /*
@@ -179,6 +180,18 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
         */
         //#endif
         //#endif
+        buildWebApp = () => BuildWebApp(configureTestServices, configureTestWebAppServices, configureTestApiAppServices, configureTestConfiguration, configureTestEndpoints);
+        webApp = buildWebApp();
+
+        return this;
+    }
+
+    private WebApplication BuildWebApp(Action<IServiceCollection>? configureTestServices,
+        Action<IServiceCollection>? configureTestWebAppServices,
+        Action<IServiceCollection>? configureTestApiAppServices,
+        Action<ConfigurationManager>? configureTestConfiguration,
+        Action<IEndpointRouteBuilder>? configureTestEndpoints)
+    {
         webAppBuilder = WebApplication.CreateBuilder(options: new()
         {
             EnvironmentName = EnvironmentName,
@@ -253,13 +266,27 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
         configureTestApiAppServices?.Invoke(webAppBuilder.Services);
         //#endif
 
-        var app = webApp = webAppBuilder.Build();
+        var app = webAppBuilder.Build();
 
         app.ConfigureMiddlewares();
 
         configureTestEndpoints?.Invoke(app);
 
-        return this;
+        return app;
+    }
+
+    /// <summary>
+    /// Stops Server.Web the way a deployment or an app pool recycle stops it, then starts a new one at the same address,
+    /// as the next server.
+    /// </summary>
+    public async Task RestartWebApp(CancellationToken cancellationToken)
+    {
+        // See DisposeAsync.
+        Microsoft.IdentityModel.Logging.LogHelper.Logger = Microsoft.IdentityModel.Abstractions.NullIdentityModelLogger.Instance;
+
+        await StopAndDispose(webApp);
+        webApp = buildWebApp!();
+        await webApp.StartAsync(cancellationToken);
     }
 
     //#if (api == "Standalone")

@@ -143,6 +143,8 @@ public static partial class Program
         services.AddScoped<IBitCliInstallVersion>(sp => sp.GetRequiredService<ServerBitCliInstallVersion>());
         services.AddScoped<IPrerenderStateService, WebServerPrerenderStateService>();
         services.AddScoped<CircuitHandler, WebServerPrerenderStateService.InCircuitHandler>();
+        services.AddSingleton<CircuitPauseOnShutdown>();
+        services.AddScoped<CircuitHandler, CircuitPauseOnShutdown.Handler>();
         services.AddScoped<ClientExceptionHandlerBase, WebServerExceptionHandler>();
         services.AddScoped<SharedExceptionHandler>(sp => sp.GetRequiredService<ClientExceptionHandlerBase>());
 
