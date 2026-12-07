@@ -5,14 +5,22 @@
     </Routes>
     <Found Context="routeData">
         <AppRouteDataPublisher RouteData="@routeData" />
-        <AuthorizeRouteView RouteData="@routeData">
-            <Authorizing>
-                <LoadingComponent />
-            </Authorizing>
-            <NotAuthorized>
-                <NotAuthorizedPage PageType="@routeData.PageType" />
-            </NotAuthorized>
-        </AuthorizeRouteView>
+        @if (NeedsAuthorization(routeData.PageType))
+        {
+            <AuthorizeRouteView RouteData="@routeData">
+                <Authorizing>
+                    <LoadingComponent />
+                </Authorizing>
+                <NotAuthorized>
+                    <NotAuthorizedPage PageType="@routeData.PageType" />
+                </NotAuthorized>
+            </AuthorizeRouteView>
+        }
+        else
+        {
+            @* Rendered without waiting for the sign-in state, which a circuit reads from the browser's storage after its first render. *@
+            <RouteView RouteData="@routeData" />
+        }
     </Found>
     <NotFound>
         <AppRouteDataPublisher RouteData="@null" />

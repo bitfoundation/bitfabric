@@ -212,16 +212,19 @@ public partial class AppResponseCachePolicy(IHostEnvironment env, ServerSharedSe
             context.HttpContext.Response.GetTypedHeaders().CacheControl = new() { Private = true };
         }
 
+        var sharedCache = outputCacheTtl > 0 || edgeCacheTtl > 0;
+
         // Edge - Client Cache
         if (clientCacheTtl != -1 || edgeCacheTtl != -1)
         {
-            context.HttpContext.Response.GetTypedHeaders().CacheControl = new()
+            CacheControlHeaderValue cacheControl = new()
             {
                 Public = edgeCacheTtl > 0,
                 Private = edgeCacheTtl <= 0,
                 MaxAge = clientCacheTtl == -1 ? null : TimeSpan.FromSeconds(clientCacheTtl),
                 SharedMaxAge = edgeCacheTtl == -1 ? null : TimeSpan.FromSeconds(edgeCacheTtl)
             };
+            context.HttpContext.Response.GetTypedHeaders().CacheControl = cacheControl;
             // Note: a CDN may ignore this. Cloudflare keys every cached response on the request's Origin by itself, but
             // considers the rest of Vary, X-Origin here, only when the zone has a Cache Rules Vary setting that names
             // x-origin and has normalize, not bypass, as its default (See the deploy skill). Without it the edge keeps a
@@ -238,7 +241,7 @@ public partial class AppResponseCachePolicy(IHostEnvironment env, ServerSharedSe
 
             context.HttpContext.Response.OnStarting(static state =>
             {
-                var response = (HttpResponse)state;
+                var (response, cacheControl, sharedCache) = ((HttpResponse, CacheControlHeaderValue, bool))state;
 
                 response.Headers.Remove("Pragma");
 
@@ -249,9 +252,18 @@ public partial class AppResponseCachePolicy(IHostEnvironment env, ServerSharedSe
                     // otherwise pass it on to the visitor.
                     response.Headers.Remove(CacheTagHeaderName);
                 }
+                else if (sharedCache)
+                {
+                    // Blazor writes no-cache, no-store over it on every page with a Server or Auto component, for a circuit
+                    // ticket that expires 5 minutes after the page is rendered (EndpointHtmlRenderer in dotnet/aspnetcore).
+                    // This app's tickets don't expire (See Server.Web's NonExpiringCircuitTickets), so the page is kept as
+                    // the policy says, a copy the output cache serves included. Antiforgery writes no-store too, but not
+                    // under a shared cache (See SharedResponseCacheCompatibleAntiforgery).
+                    response.GetTypedHeaders().CacheControl = cacheControl;
+                }
 
                 return Task.CompletedTask;
-            }, context.HttpContext.Response);
+            }, (context.HttpContext.Response, cacheControl, sharedCache));
         }
 
         // ASP.NET Core Output Cache
@@ -262,8 +274,6 @@ public partial class AppResponseCachePolicy(IHostEnvironment env, ServerSharedSe
             context.AllowCacheStorage = true;
             context.ResponseExpirationTimeSpan = TimeSpan.FromSeconds(outputCacheTtl);
         }
-
-        var sharedCache = outputCacheTtl > 0 || edgeCacheTtl > 0;
 
         context.HttpContext.Items["AppResponseCachePolicy__SharedCacheEnabled"] = sharedCache;
         context.HttpContext.Response.Headers.TryAdd("App-Cache-Response", FormattableString.Invariant($"Output:{outputCacheTtl},Edge:{edgeCacheTtl},Client:{clientCacheTtl}"));
@@ -301,14 +311,10 @@ public partial class AppResponseCachePolicy(IHostEnvironment env, ServerSharedSe
     /// The culture cookie is exempt: the output cache varies by culture, and an edge entry only ever lives under a
     /// culture-prefixed url (See Server.Web's <c>UseCultureUrlRedirection</c>) - a replayed culture Set-Cookie names
     /// that url's own culture, the value the origin would have written for any caller.
-    /// A response that says no-store isn't kept either. Blazor says it on every page that carries a Server or Auto
-    /// component, whose markers hold a circuit ticket that expires after 5 minutes (EndpointHtmlRenderer in
-    /// dotnet/aspnetcore); a page that runs as WebAssembly never says it, so this needs no render mode.
     /// </summary>
     private static bool IsResponseCacheable(HttpResponse response)
     {
         return response.StatusCode is StatusCodes.Status200OK
-            && response.GetTypedHeaders().CacheControl?.NoStore is not true
             && response.GetTypedHeaders().SetCookie.Any(sc => sc.Name != CookieRequestCultureProvider.DefaultCookieName) is false;
     }
 }

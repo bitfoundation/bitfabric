@@ -177,17 +177,25 @@ public static class WorkbenchBoardCatalog
         {
             Versions = [new(1, "2026-12-05T20:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
         },
-        new("configuration", "Configuration (appsettings.json)", "Where each setting lives and which file wins on each app and server: the appsettings files, environments, Development values, settings classes and their validation, stop by stop.", BitIconName.Settings, typeof(ConfigurationBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        new("configuration", "Configuration (appsettings.json)", "Where each setting lives and which file wins on each app and server: the appsettings files, environments, Development values, settings classes and their validation, stop by stop.", BitIconName.Settings, typeof(ConfigurationBoard), new(2026, 12, 6), "primary", WorkbenchBoardKind.Guide)
         {
-            Versions = [new(1, "2026-12-05T20:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+            Versions =
+            [
+                new(1, "2026-12-05T20:00:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
+                new(2, "2026-12-06T23:00:00+01:00", "The deployed environments' render mode is Blazor Auto, or WebAssembly with the offline database.")
+            ]
         },
         new("typescript-interop", "TypeScript, the build and JavaScript interop", "How TypeScript and SCSS become app.js and app.css on every build with tsc, esbuild and sass, and how C# and JavaScript call each other, stop by stop.", BitIconName.TypeScriptLanguage, typeof(TypeScriptBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
             Versions = [new(1, "2026-12-05T20:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
         },
-        new("blazor-modes-pwa", "Blazor modes, pre-rendering and PWA", "How the app starts and loads on each platform: the host pages, the Blazor mode, pre-rendering, the service worker's modes and what it caches, stop by stop.", BitIconName.Devices3, typeof(BlazorModesBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        new("blazor-modes-pwa", "Blazor modes, pre-rendering and PWA", "How the app starts and loads on each platform: the host pages, the Blazor mode, pre-rendering, the service worker's modes and what it caches, stop by stop.", BitIconName.Devices3, typeof(BlazorModesBoard), new(2026, 12, 6), "primary", WorkbenchBoardKind.Guide)
         {
-            Versions = [new(1, "2026-12-05T20:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+            Versions =
+            [
+                new(1, "2026-12-05T20:30:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
+                new(2, "2026-12-06T23:00:00+01:00", "A deployed app runs Blazor Auto, or WebAssembly with the offline database, and the CD compiles its WebAssembly app ahead of time.")
+            ]
         },
         new("force-update", "Force update", "How an app too old for the server is made to update on its very next request: the headers, ForceUpdateMiddleware, SupportedAppVersions, the snack bar and each platform's update, stop by stop.", BitIconName.Download, typeof(ForceUpdateBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {

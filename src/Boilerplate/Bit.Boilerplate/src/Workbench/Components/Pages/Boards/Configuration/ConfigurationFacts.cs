@@ -497,12 +497,12 @@ public static class ConfigurationFacts
         ["`Server.Api` and `Client.Web`", "the sample web push key pair"],
         //#endif
         //#if (api == "Integrated")
-        ["`Server.Api`", "the render mode, `BlazorServer`, where the other environments get `BlazorWebAssembly`"],
+        ["`Server.Api`", $"the render mode, `BlazorServer`, where the other environments get `{BlazorModesFacts.DeployedBlazorMode}`"],
         //#else
         //#if (IsInsideProjectTemplate == true)
         /*
         //#endif
-        ["`Server.Web`", "the render mode, `BlazorServer`, where the other environments get `BlazorWebAssembly`; `DetailedErrors`"],
+        ["`Server.Web`", $"the render mode, `BlazorServer`, where the other environments get `{BlazorModesFacts.DeployedBlazorMode}`; `DetailedErrors`"],
         //#if (IsInsideProjectTemplate == true)
         */
         //#endif

@@ -22,6 +22,11 @@ export class App {
         return App.jsBridgeObj?.invokeMethodAsync('PublishMessage', message, payload);
     }
 
+    /** Reads the key from localStorage, or else from sessionStorage, in one go. */
+    public static getStorageItem(key: string) {
+        return localStorage.getItem(key) ?? sessionStorage.getItem(key);
+    }
+
     /** The channel a sign-in or approval window hands its answer over when its opener was cut (See WebInteropApp.handOver). */
     public static readonly externalCallbackChannel = 'bit-external-callback';
 

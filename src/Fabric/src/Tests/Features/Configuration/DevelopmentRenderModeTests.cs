@@ -5,10 +5,10 @@ using Aspire.Hosting.ApplicationModel;
 namespace Bit.Fabric.Tests.Features.Configuration;
 
 /// <summary>
-/// <c>aspire start</c> runs the web app on Blazor Server, so an edit shows without a WebAssembly build; WebAssembly is
-/// for Test and Production. Two layers decide it: Server.Web's appsettings.Development.json, and above it the launch
-/// profile Aspire picks and the app host's own <c>WithEnvironment</c> calls, either of which could put it back on
-/// WebAssembly without that file changing.
+/// <c>aspire start</c> runs the web app on Blazor Server, so an edit shows without a WebAssembly build; Blazor Auto,
+/// with its WebAssembly part compiled ahead of time, is for Test and Production. Two layers decide it: Server.Web's
+/// appsettings.Development.json, and above it the launch profile Aspire picks and the app host's own
+/// <c>WithEnvironment</c> calls, either of which could put it on another mode without that file changing.
 /// </summary>
 [TestClass]
 public class DevelopmentRenderModeTests
@@ -37,7 +37,7 @@ public class DevelopmentRenderModeTests
         }
 
         Assert.AreEqual("Development", environment.GetValueOrDefault("ASPNETCORE_ENVIRONMENT") as string,
-            "Aspire starts serverweb outside Development, where its appsettings.json puts it on WebAssembly.");
+            "Aspire starts serverweb outside Development, where its appsettings.json puts it on Blazor Auto.");
 
         var renderSettings = environment.Keys.Where(key => key.Replace("__", ":").StartsWith("WebAppRender:", StringComparison.OrdinalIgnoreCase)).ToArray();
 
