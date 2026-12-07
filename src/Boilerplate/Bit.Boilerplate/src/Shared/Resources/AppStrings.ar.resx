@@ -1036,9 +1036,6 @@
   <data name="AdminPanel" xml:space="preserve">
     <value>لوحة الإدارة</value>
   </data>
-  <data name="Last30DaysProductCount" xml:space="preserve">
-    <value>عدد المنتجات في آخر 30 يومًا</value>
-  </data>
   <data name="AddProduct" xml:space="preserve">
     <value>إضافة منتج</value>
   </data>
@@ -1047,12 +1044,6 @@
   </data>
   <data name="SelectCategory" xml:space="preserve">
     <value>اختر الفئة</value>
-  </data>
-  <data name="TotalCategories" xml:space="preserve">
-    <value>إجمالي الفئات</value>
-  </data>
-  <data name="TotalProducts" xml:space="preserve">
-    <value>إجمالي المنتجات</value>
   </data>
   <data name="EditCategory" xml:space="preserve">
     <value>تعديل الفئة</value>
@@ -1069,23 +1060,8 @@
   <data name="EnterProductName" xml:space="preserve">
     <value>أدخل اسم المنتج</value>
   </data>
-  <data name="CategoriesWithProductCount" xml:space="preserve">
-    <value>الفئات مع عدد المنتجات</value>
-  </data>
-  <data name="ProductsCountPerCategoryChart" xml:space="preserve">
-    <value>مخطط عدد المنتجات لكل فئة</value>
-  </data>
-  <data name="ProductsCountPerCategoryChartText" xml:space="preserve">
-    <value>يظهر هذا المخطط عدد المنتجات في كل فئة.</value>
-  </data>
   <data name="ProductsPageTitle" xml:space="preserve">
     <value>المنتجات</value>
-  </data>
-  <data name="ProductsPercentagePerCategory" xml:space="preserve">
-    <value>نسبة المنتجات لكل فئة</value>
-  </data>
-  <data name="ProductsPercentagePerCategoryText" xml:space="preserve">
-    <value>يظهر هذا المخطط نسبة المنتجات في كل فئة.</value>
   </data>
   <data name="Categories" xml:space="preserve">
     <value>الفئات</value>
@@ -2356,4 +2332,220 @@
   <data name="ReconnectResume" xml:space="preserve">
     <value>استئناف</value>
   </data>
+    <data name="AddMembers" xml:space="preserve">
+    <value>إضافة أعضاء</value>
+  </data>
+    <data name="MemberAdded" xml:space="preserve">
+    <value>تمت الإضافة</value>
+  </data>
+    <data name="BuiltInUserGroup" xml:space="preserve">
+    <value>مدمجة</value>
+  </data>
+    <data name="BuiltInUserGroupHint" xml:space="preserve">
+    <value>مدمجة: لا يمكن إعادة تسميتها أو حذفها.</value>
+  </data>
+    <data name="Create" xml:space="preserve">
+    <value>إنشاء</value>
+  </data>
+    <data name="Done" xml:space="preserve">
+    <value>تم</value>
+  </data>
+    <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
+    <value>الجميع في مجموعة المستخدمين هذه بالفعل.</value>
+  </data>
+    <data name="Members" xml:space="preserve">
+    <value>الأعضاء</value>
+  </data>
+    <data name="NoOneIsInThisUserGroup" xml:space="preserve">
+    <value>لا يوجد أحد في مجموعة المستخدمين هذه بعد.</value>
+  </data>
+    <data name="NothingMatchesSearch" xml:space="preserve">
+    <value>لا شيء يطابق «{0}».</value>
+  </data>
+    <data name="Notify" xml:space="preserve">
+    <value>إرسال إشعار</value>
+  </data>
+    <data name="PickAUserGroup" xml:space="preserve">
+    <value>اختر مجموعة مستخدمين لعرض أعضائها وميزاتها وحصتها.</value>
+  </data>
+    <data name="PickAUser" xml:space="preserve">
+    <value>اختر مستخدمًا لعرض ملفه الشخصي وجلساته.</value>
+  </data>
+    <data name="Rename" xml:space="preserve">
+    <value>إعادة تسمية</value>
+  </data>
+    <data name="NotifyUserGroupHint" xml:space="preserve">
+    <value>يرسل إشعارًا إلى كل عضو في مجموعة المستخدمين هذه.</value>
+  </data>
+    <data name="MembersCount" xml:space="preserve">
+    <value>{0} عضو</value>
+  </data>
+    <data name="OnlineCount" xml:space="preserve">
+    <value>{0} متصل</value>
+  </data>
+    <data name="UserGroupsCount" xml:space="preserve">
+    <value>{0} مجموعة مستخدمين</value>
+  </data>
+    <data name="UsersCount" xml:space="preserve">
+    <value>{0} مستخدم</value>
+  </data>
+    <data name="OneUser" xml:space="preserve">
+    <value>1 مستخدم</value>
+  </data>
+    <data name="OneMember" xml:space="preserve">
+    <value>1 عضو</value>
+  </data>
+    <data name="OneUserGroup" xml:space="preserve">
+    <value>1 مجموعة مستخدمين</value>
+  </data>
+    <data name="Loading" xml:space="preserve">
+    <value>جارٍ التحميل</value>
+  </data>
+    <data name="NoActiveSession" xml:space="preserve">
+    <value>لا توجد جلسة نشطة</value>
+  </data>
+    <data name="LastSeenAt" xml:space="preserve">
+    <value>آخر ظهور {0}</value>
+  </data>
+    <!--#if (module == "Admin") -->
+    <data name="DashboardKeyFigures" xml:space="preserve">
+    <value>الأرقام الرئيسية</value>
+  </data>
+    <data name="DashboardRevenue" xml:space="preserve">
+    <value>الإيرادات</value>
+  </data>
+    <data name="DashboardCarsSold" xml:space="preserve">
+    <value>السيارات المباعة</value>
+  </data>
+    <data name="DashboardTestDrives" xml:space="preserve">
+    <value>تجارب القيادة</value>
+  </data>
+    <data name="DashboardTestDriveToSale" xml:space="preserve">
+    <value>من تجربة القيادة إلى البيع</value>
+  </data>
+    <data name="DashboardPoints" xml:space="preserve">
+    <value>{0} نقطة</value>
+  </data>
+    <data name="DashboardVsThe30DaysBefore" xml:space="preserve">
+    <value>مقارنةً بالـ 30 يومًا السابقة</value>
+  </data>
+    <data name="DashboardRevenueByMonth" xml:space="preserve">
+    <value>الإيرادات حسب الشهر</value>
+  </data>
+    <data name="DashboardRevenueByMonthSubtitle" xml:space="preserve">
+    <value>آخر 12 شهرًا، بجانب العام الذي سبقها</value>
+  </data>
+    <data name="DashboardLast12Months" xml:space="preserve">
+    <value>آخر 12 شهرًا</value>
+  </data>
+    <data name="DashboardTheYearBefore" xml:space="preserve">
+    <value>العام السابق</value>
+  </data>
+    <data name="DashboardRevenueSummary" xml:space="preserve">
+    <value>{0} في آخر 12 شهرًا، بزيادة {1} عن العام السابق.</value>
+  </data>
+    <data name="DashboardProductsPerCategory" xml:space="preserve">
+    <value>المنتجات حسب الفئة</value>
+  </data>
+    <data name="DashboardProductsPerCategorySubtitle" xml:space="preserve">
+    <value>عدد المنتجات في كل فئة</value>
+  </data>
+    <data name="DashboardProductsPerCategorySummary" xml:space="preserve">
+    <value>{0} منتج في {1} فئات، أكثرها في {2}.</value>
+  </data>
+    <data name="DashboardNoProductsYet" xml:space="preserve">
+    <value>لا توجد منتجات بعد</value>
+  </data>
+    <data name="DashboardNoProductsYetHint" xml:space="preserve">
+    <value>أضف فئة ومنتجاتها لتظهر هنا.</value>
+  </data>
+    <data name="DashboardProductsPerCategoryFromDatabase" xml:space="preserve">
+    <value>بيانات المنتجات حسب الفئة تأتي من قاعدة بياناتك.</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="DashboardProductsPerCategoryUpdatesLive" xml:space="preserve">
+    <value>وتتحدّث مباشرةً عند إضافة منتج أو فئة أو تعديلهما.</value>
+  </data>
+    <!--#endif -->
+    <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
+    <value>الأرقام الأخرى بيانات نموذجية.</value>
+  </data>
+    <data name="DashboardTopModels" xml:space="preserve">
+    <value>الطرازات الأكثر مبيعًا</value>
+  </data>
+    <data name="DashboardTopModelsSubtitle" xml:space="preserve">
+    <value>حسب السيارات المباعة في آخر 30 يومًا</value>
+  </data>
+    <data name="DashboardSold" xml:space="preserve">
+    <value>{0} مباعة</value>
+  </data>
+    <data name="DashboardRecentOrders" xml:space="preserve">
+    <value>أحدث الطلبات</value>
+  </data>
+    <data name="DashboardRecentOrdersSubtitle" xml:space="preserve">
+    <value>أحدث الطلبات وحالة كل منها</value>
+  </data>
+    <data name="DashboardOrderPending" xml:space="preserve">
+    <value>قيد الانتظار</value>
+  </data>
+    <data name="DashboardOrderPaid" xml:space="preserve">
+    <value>مدفوع</value>
+  </data>
+    <data name="DashboardOrderDelivered" xml:space="preserve">
+    <value>تم التسليم</value>
+  </data>
+    <data name="DashboardOrderCancelled" xml:space="preserve">
+    <value>ملغى</value>
+  </data>
+    <!--#endif -->
+    <!--#if (module != "Sales") -->
+    <data name="HomeFeatureIdentity" xml:space="preserve">
+    <value>حل هوية متكامل</value>
+  </data>
+    <data name="HomeFeatureIdentityText" xml:space="preserve">
+    <value>كلمات المرور، والرموز لمرة واحدة، ومفاتيح المرور، والمصادقة الثنائية، وتسجيل الدخول عبر الشبكات الاجتماعية، ويستطيع مستخدموك رؤية كل جلسة وإنهاءها.</value>
+  </data>
+    <data name="HomeFeaturePrivacy" xml:space="preserve">
+    <value>الخصوصية أولًا</value>
+  </data>
+    <data name="HomeFeaturePrivacyText" xml:space="preserve">
+    <value>تبقى بيانات مستخدميك في قاعدة بياناتك الخاصة، على خادمك الخاص، ويمكنهم الاطلاع على ما تحتفظ به عنهم وتنزيله وحذفه، كما تشترط GDPR.</value>
+  </data>
+    <data name="HomeFeatureReadyToShip" xml:space="preserve">
+    <value>جاهز للإطلاق</value>
+  </data>
+    <data name="HomeFeatureReadyToShipText" xml:space="preserve">
+    <value>تأتي مسارات البناء والنشر وفحوصات السلامة والسجلات جاهزة، فينطلق التطبيق على خادمك الخاص.</value>
+  </data>
+    <data name="HomeFeatureFast" xml:space="preserve">
+    <value>سريع ويسهل العثور عليه</value>
+  </data>
+    <data name="HomeFeatureFastText" xml:space="preserve">
+    <value>تُعرض الصفحات مسبقًا، فتظهر فورًا وتقرؤها محركات البحث، ويُثبَّت تطبيق الويب كأنه تطبيق أصلي.</value>
+  </data>
+    <data name="HomeFeatureSecure" xml:space="preserve">
+    <value>آمن افتراضيًا</value>
+  </data>
+    <data name="HomeFeatureSecureText" xml:space="preserve">
+    <value>تطلب الإجراءات الحساسة من المستخدمين إثبات هويتهم مجددًا، وتحمي ترويسات أمان صارمة كل صفحة.</value>
+  </data>
+    <data name="MadeWithBitFabric" xml:space="preserve">
+    <value>صُنع باستخدام bit Fabric</value>
+  </data>
+    <data name="HomeFeaturesTitle" xml:space="preserve">
+    <value>ما يأتي معه من البداية</value>
+  </data>
+    <data name="HomeNumbersLabel" xml:space="preserve">
+    <value>bit Fabric بالأرقام</value>
+  </data>
+    <data name="HomeNumberFeatures" xml:space="preserve">
+    <value>ميزة جاهزة من اليوم الأول</value>
+  </data>
+    <data name="HomeNumberPlatforms" xml:space="preserve">
+    <value>منصات من قاعدة شفرة واحدة</value>
+  </data>
+    <data name="HomeNumberYours" xml:space="preserve">
+    <value>لك: الكود والبيانات والخادم</value>
+  </data>
+    <!--#endif -->
 </root>

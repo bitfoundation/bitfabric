@@ -1036,9 +1036,6 @@
   <data name="AdminPanel" xml:space="preserve">
     <value>प्रशासक पैनल</value>
   </data>
-  <data name="Last30DaysProductCount" xml:space="preserve">
-    <value>पिछले 30 दिनों में उत्पादों की संख्या</value>
-  </data>
   <data name="AddProduct" xml:space="preserve">
     <value>उत्पाद जोड़ें</value>
   </data>
@@ -1047,12 +1044,6 @@
   </data>
   <data name="SelectCategory" xml:space="preserve">
     <value>श्रेणी चुनें</value>
-  </data>
-  <data name="TotalCategories" xml:space="preserve">
-    <value>कुल श्रेणियां</value>
-  </data>
-  <data name="TotalProducts" xml:space="preserve">
-    <value>कुल उत्पाद</value>
   </data>
   <data name="EditCategory" xml:space="preserve">
     <value>श्रेणी संपादित करें</value>
@@ -1069,23 +1060,8 @@
   <data name="EnterProductName" xml:space="preserve">
     <value>उत्पाद का नाम दर्ज करें</value>
   </data>
-  <data name="CategoriesWithProductCount" xml:space="preserve">
-    <value>उत्पाद संख्या के साथ श्रेणियां</value>
-  </data>
-  <data name="ProductsCountPerCategoryChart" xml:space="preserve">
-    <value>प्रति श्रेणी उत्पाद गणना चार्ट</value>
-  </data>
-  <data name="ProductsCountPerCategoryChartText" xml:space="preserve">
-    <value>यह चार्ट प्रत्येक श्रेणी में उत्पादों की संख्या दर्शाता है।</value>
-  </data>
   <data name="ProductsPageTitle" xml:space="preserve">
     <value>उत्पाद</value>
-  </data>
-  <data name="ProductsPercentagePerCategory" xml:space="preserve">
-    <value>प्रति श्रेणी उत्पाद प्रतिशत</value>
-  </data>
-  <data name="ProductsPercentagePerCategoryText" xml:space="preserve">
-    <value>यह चार्ट प्रत्येक श्रेणी में उत्पादों का प्रतिशत दर्शाता है।</value>
   </data>
   <data name="Categories" xml:space="preserve">
     <value>श्रेणियां</value>
@@ -2356,4 +2332,220 @@
   <data name="ReconnectResume" xml:space="preserve">
     <value>फिर से शुरू करें</value>
   </data>
+    <data name="AddMembers" xml:space="preserve">
+    <value>सदस्य जोड़ें</value>
+  </data>
+    <data name="MemberAdded" xml:space="preserve">
+    <value>जोड़ा गया</value>
+  </data>
+    <data name="BuiltInUserGroup" xml:space="preserve">
+    <value>अंतर्निहित</value>
+  </data>
+    <data name="BuiltInUserGroupHint" xml:space="preserve">
+    <value>अंतर्निहित: इसका नाम बदला या इसे हटाया नहीं जा सकता।</value>
+  </data>
+    <data name="Create" xml:space="preserve">
+    <value>बनाएं</value>
+  </data>
+    <data name="Done" xml:space="preserve">
+    <value>हो गया</value>
+  </data>
+    <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
+    <value>सभी पहले से इस उपयोगकर्ता समूह में हैं।</value>
+  </data>
+    <data name="Members" xml:space="preserve">
+    <value>सदस्य</value>
+  </data>
+    <data name="NoOneIsInThisUserGroup" xml:space="preserve">
+    <value>इस उपयोगकर्ता समूह में अभी कोई नहीं है।</value>
+  </data>
+    <data name="NothingMatchesSearch" xml:space="preserve">
+    <value>"{0}" से कुछ भी मेल नहीं खाता।</value>
+  </data>
+    <data name="Notify" xml:space="preserve">
+    <value>सूचना भेजें</value>
+  </data>
+    <data name="PickAUserGroup" xml:space="preserve">
+    <value>सदस्य, विशेषताएं और कोटा देखने के लिए कोई उपयोगकर्ता समूह चुनें।</value>
+  </data>
+    <data name="PickAUser" xml:space="preserve">
+    <value>प्रोफ़ाइल और सत्र देखने के लिए कोई उपयोगकर्ता चुनें।</value>
+  </data>
+    <data name="Rename" xml:space="preserve">
+    <value>नाम बदलें</value>
+  </data>
+    <data name="NotifyUserGroupHint" xml:space="preserve">
+    <value>इस उपयोगकर्ता समूह के हर सदस्य को सूचना भेजता है।</value>
+  </data>
+    <data name="MembersCount" xml:space="preserve">
+    <value>{0} सदस्य</value>
+  </data>
+    <data name="OnlineCount" xml:space="preserve">
+    <value>{0} ऑनलाइन</value>
+  </data>
+    <data name="UserGroupsCount" xml:space="preserve">
+    <value>{0} उपयोगकर्ता समूह</value>
+  </data>
+    <data name="UsersCount" xml:space="preserve">
+    <value>{0} उपयोगकर्ता</value>
+  </data>
+    <data name="OneUser" xml:space="preserve">
+    <value>1 उपयोगकर्ता</value>
+  </data>
+    <data name="OneMember" xml:space="preserve">
+    <value>1 सदस्य</value>
+  </data>
+    <data name="OneUserGroup" xml:space="preserve">
+    <value>1 उपयोगकर्ता समूह</value>
+  </data>
+    <data name="Loading" xml:space="preserve">
+    <value>लोड हो रहा है</value>
+  </data>
+    <data name="NoActiveSession" xml:space="preserve">
+    <value>कोई सक्रिय सत्र नहीं</value>
+  </data>
+    <data name="LastSeenAt" xml:space="preserve">
+    <value>अंतिम बार देखा गया {0}</value>
+  </data>
+    <!--#if (module == "Admin") -->
+    <data name="DashboardKeyFigures" xml:space="preserve">
+    <value>मुख्य आंकड़े</value>
+  </data>
+    <data name="DashboardRevenue" xml:space="preserve">
+    <value>राजस्व</value>
+  </data>
+    <data name="DashboardCarsSold" xml:space="preserve">
+    <value>बेची गई कारें</value>
+  </data>
+    <data name="DashboardTestDrives" xml:space="preserve">
+    <value>टेस्ट ड्राइव</value>
+  </data>
+    <data name="DashboardTestDriveToSale" xml:space="preserve">
+    <value>टेस्ट ड्राइव से बिक्री</value>
+  </data>
+    <data name="DashboardPoints" xml:space="preserve">
+    <value>{0} अंक</value>
+  </data>
+    <data name="DashboardVsThe30DaysBefore" xml:space="preserve">
+    <value>उससे पहले के 30 दिनों की तुलना में</value>
+  </data>
+    <data name="DashboardRevenueByMonth" xml:space="preserve">
+    <value>महीनेवार राजस्व</value>
+  </data>
+    <data name="DashboardRevenueByMonthSubtitle" xml:space="preserve">
+    <value>पिछले 12 महीने, उससे पहले के साल के साथ</value>
+  </data>
+    <data name="DashboardLast12Months" xml:space="preserve">
+    <value>पिछले 12 महीने</value>
+  </data>
+    <data name="DashboardTheYearBefore" xml:space="preserve">
+    <value>उससे पहले का साल</value>
+  </data>
+    <data name="DashboardRevenueSummary" xml:space="preserve">
+    <value>पिछले 12 महीनों में {0}, उससे पहले के साल से {1} अधिक।</value>
+  </data>
+    <data name="DashboardProductsPerCategory" xml:space="preserve">
+    <value>श्रेणी के अनुसार उत्पाद</value>
+  </data>
+    <data name="DashboardProductsPerCategorySubtitle" xml:space="preserve">
+    <value>हर श्रेणी में कितने उत्पाद हैं</value>
+  </data>
+    <data name="DashboardProductsPerCategorySummary" xml:space="preserve">
+    <value>{1} श्रेणियों में {0} उत्पाद, सबसे ज़्यादा {2} में।</value>
+  </data>
+    <data name="DashboardNoProductsYet" xml:space="preserve">
+    <value>अभी कोई उत्पाद नहीं है</value>
+  </data>
+    <data name="DashboardNoProductsYetHint" xml:space="preserve">
+    <value>यहाँ देखने के लिए एक श्रेणी और उसके उत्पाद जोड़ें।</value>
+  </data>
+    <data name="DashboardProductsPerCategoryFromDatabase" xml:space="preserve">
+    <value>श्रेणी के अनुसार उत्पाद आपके डेटाबेस से आते हैं।</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="DashboardProductsPerCategoryUpdatesLive" xml:space="preserve">
+    <value>कोई उत्पाद या श्रेणी जोड़ने या बदलने पर यह तुरंत अपडेट होता है।</value>
+  </data>
+    <!--#endif -->
+    <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
+    <value>बाकी आँकड़े नमूना डेटा हैं।</value>
+  </data>
+    <data name="DashboardTopModels" xml:space="preserve">
+    <value>शीर्ष मॉडल</value>
+  </data>
+    <data name="DashboardTopModelsSubtitle" xml:space="preserve">
+    <value>पिछले 30 दिनों में बिकी कारों के आधार पर</value>
+  </data>
+    <data name="DashboardSold" xml:space="preserve">
+    <value>{0} बिकीं</value>
+  </data>
+    <data name="DashboardRecentOrders" xml:space="preserve">
+    <value>हाल के ऑर्डर</value>
+  </data>
+    <data name="DashboardRecentOrdersSubtitle" xml:space="preserve">
+    <value>नवीनतम ऑर्डर और हर एक की स्थिति</value>
+  </data>
+    <data name="DashboardOrderPending" xml:space="preserve">
+    <value>लंबित</value>
+  </data>
+    <data name="DashboardOrderPaid" xml:space="preserve">
+    <value>भुगतान हुआ</value>
+  </data>
+    <data name="DashboardOrderDelivered" xml:space="preserve">
+    <value>डिलीवर हुआ</value>
+  </data>
+    <data name="DashboardOrderCancelled" xml:space="preserve">
+    <value>रद्द</value>
+  </data>
+    <!--#endif -->
+    <!--#if (module != "Sales") -->
+    <data name="HomeFeatureIdentity" xml:space="preserve">
+    <value>एक संपूर्ण पहचान समाधान</value>
+  </data>
+    <data name="HomeFeatureIdentityText" xml:space="preserve">
+    <value>पासवर्ड, वन-टाइम कोड, पासकी, दो-कारक और सोशल साइन-इन, और आपके उपयोगकर्ता हर सत्र देख और समाप्त कर सकते हैं।</value>
+  </data>
+    <data name="HomeFeaturePrivacy" xml:space="preserve">
+    <value>गोपनीयता सबसे पहले</value>
+  </data>
+    <data name="HomeFeaturePrivacyText" xml:space="preserve">
+    <value>आपके उपयोगकर्ताओं का डेटा आपके अपने डेटाबेस में, आपके अपने सर्वर पर रहता है, और आप उनके बारे में जो कुछ रखते हैं, उसे वे देख, डाउनलोड और हटा सकते हैं, जैसा GDPR कहता है।</value>
+  </data>
+    <data name="HomeFeatureReadyToShip" xml:space="preserve">
+    <value>प्रकाशन के लिए तैयार</value>
+  </data>
+    <data name="HomeFeatureReadyToShipText" xml:space="preserve">
+    <value>बिल्ड और डिप्लॉयमेंट पाइपलाइन, हेल्थ चेक और लॉग पहले से सेट हैं, ताकि यह आपके अपने सर्वर पर लाइव हो।</value>
+  </data>
+    <data name="HomeFeatureFast" xml:space="preserve">
+    <value>तेज़ और आसानी से मिलने वाला</value>
+  </data>
+    <data name="HomeFeatureFastText" xml:space="preserve">
+    <value>पेज पहले से रेंडर होते हैं, इसलिए वे तुरंत दिखते हैं और सर्च इंजन उन्हें पढ़ पाते हैं, और वेब ऐप नेटिव ऐप की तरह इंस्टॉल होता है।</value>
+  </data>
+    <data name="HomeFeatureSecure" xml:space="preserve">
+    <value>डिफ़ॉल्ट रूप से सुरक्षित</value>
+  </data>
+    <data name="HomeFeatureSecureText" xml:space="preserve">
+    <value>संवेदनशील कार्यों पर उपयोगकर्ताओं से फिर से पुष्टि करवाई जाती है कि वे वही हैं, और सख्त सुरक्षा हेडर हर पेज की रक्षा करते हैं।</value>
+  </data>
+    <data name="MadeWithBitFabric" xml:space="preserve">
+    <value>bit Fabric से बनाया गया</value>
+  </data>
+    <data name="HomeFeaturesTitle" xml:space="preserve">
+    <value>शुरुआत से क्या मिलता है</value>
+  </data>
+    <data name="HomeNumbersLabel" xml:space="preserve">
+    <value>आंकड़ों में bit Fabric</value>
+  </data>
+    <data name="HomeNumberFeatures" xml:space="preserve">
+    <value>सुविधाएँ, पहले दिन से तैयार</value>
+  </data>
+    <data name="HomeNumberPlatforms" xml:space="preserve">
+    <value>प्लेटफ़ॉर्म, एक ही कोडबेस से</value>
+  </data>
+    <data name="HomeNumberYours" xml:space="preserve">
+    <value>आपका: कोड, डेटा और सर्वर</value>
+  </data>
+    <!--#endif -->
 </root>

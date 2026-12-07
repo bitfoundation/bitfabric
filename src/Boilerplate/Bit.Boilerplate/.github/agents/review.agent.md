@@ -51,6 +51,7 @@ Check the change against every rule in `AGENTS.md` section 5, `[mirror]` counter
 - [ ] Every event, timer or subscription a component takes is released when it is disposed
 - [ ] No JS interop runs before the component is interactive, such as while it prerenders
 - [ ] A list of components rendered from data has a `@key`
+- [ ] A list of data that grows over time pages, scrolls in more or loads more, searching and sorting on the server; it never loads every row
 - [ ] No query per row (N+1), and no filtering or paging after `ToListAsync()` that the database should do
 - [ ] A background job does no harm when it runs again, since Hangfire retries a failed one and a one-off fix may be run twice: a job that sends, posts or charges something checks first whether it already did
 

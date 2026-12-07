@@ -45,5 +45,5 @@ Every page below but Feature Audit, as Markdown in one file: [llms-full.txt]({{O
 ## Optional
 
 - [Everything on one page]({{Origin}}/en-US/contents): the home page as it was until 18 November 2026, every band of it.
-- [A live admin panel](https://adminpanel.bitfabric.co/): an app made from the same starting point, to see how complete day one can be.
+- [A live admin panel](https://adminpanel.bitfabric.co/dashboard): an app made from the same starting point, to see how complete day one can be.
 - [Feature Audit]({{Origin}}/en-US/feature-audit): a free skill your own AI agent runs on any project, in any language or stack, to see which of nearly 500 features today's apps are expected to have it lacks, in a report on your own computer; how to install it in Claude Code, Codex, GitHub Copilot, Cursor, Gemini CLI or any other agent.

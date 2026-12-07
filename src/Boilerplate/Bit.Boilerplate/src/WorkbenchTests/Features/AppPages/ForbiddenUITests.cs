@@ -13,7 +13,7 @@ public class ForbiddenUITests : AppViewPageTest
 
     private ILocator Forbidden => View().GetByRole(AriaRole.Heading, new() { Name = AppStrings.ForbiddenException, Exact = true });
 
-    private ILocator Figures => View().GetByText(AppStrings.TotalProducts, new() { Exact = true });
+    private ILocator Figures => View().GetByRole(AriaRole.Heading, new() { Name = AppStrings.DashboardRevenueByMonth, Exact = true });
 
     protected override Task<WorkbenchTestServer> ServerToTest => HasAgent ? withAgent.Value : withoutAgent.Value;
 

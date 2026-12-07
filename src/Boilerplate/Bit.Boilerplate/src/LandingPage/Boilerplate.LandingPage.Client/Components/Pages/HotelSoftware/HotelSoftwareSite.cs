@@ -23,11 +23,11 @@ public static class HotelSoftwareSite
         Logo = typeof(HotelSoftwareLogo),
         Strings = typeof(HotelSoftwareStrings),
         AppleAppId = "6450611349",
-        WebAppUrl = "https://adminpanel.bitfabric.co/",
+        WebAppUrl = "https://adminpanel.bitfabric.co/dashboard",
         StatusUrl = "https://status.example.com/",
         Platforms =
         [
-            new(LandingPlatform.Web, LandingPlatformStatus.Live, "https://adminpanel.bitfabric.co/"),
+            new(LandingPlatform.Web, LandingPlatformStatus.Live, "https://adminpanel.bitfabric.co/dashboard"),
             new(LandingPlatform.Windows, LandingPlatformStatus.Live, "https://windows-adminpanel.bitfabric.co/AdminPanel.Client.Windows-win-Setup.exe"),
             new(LandingPlatform.iOS, LandingPlatformStatus.Live, "https://apps.apple.com/app/bit-adminpanel/id6450611349")
         ],

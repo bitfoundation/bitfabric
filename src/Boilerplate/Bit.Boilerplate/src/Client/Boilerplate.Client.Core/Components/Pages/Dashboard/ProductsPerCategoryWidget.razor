@@ -1,0 +1,28 @@
+@using Boilerplate.Shared.Features.Dashboard
+@inherits DashboardWidgetBase<List<ProductsCountPerCategoryResponseDto>>
+
+<DashboardCard Title="@Localizer[nameof(AppStrings.DashboardProductsPerCategory)]"
+               Subtitle="@Localizer[nameof(AppStrings.DashboardProductsPerCategorySubtitle)]"
+               IsLoading="Data is null">
+    <Placeholder>
+        <BitStack Alignment="BitAlignment.Center">
+            <BitShimmer Circle Height="12rem" Width="12rem" />
+        </BitStack>
+    </Placeholder>
+    <ChildContent>
+        @if (Data is { Count: > 0 } categories && categories.Sum(c => c.ProductCount) > 0)
+        {
+            <BitChart Config="config"
+                      Height="18rem"
+                      AriaLabel="@Localizer[nameof(AppStrings.DashboardProductsPerCategory)]"
+                      Description="@Description" />
+        }
+        else
+        {
+            <BitEmptyState IconName="@BitIconName.ProductCatalog"
+                           Title="@Localizer[nameof(AppStrings.DashboardNoProductsYet)]"
+                           Description="@Localizer[nameof(AppStrings.DashboardNoProductsYetHint)]"
+                           Class="no-products" />
+        }
+    </ChildContent>
+</DashboardCard>

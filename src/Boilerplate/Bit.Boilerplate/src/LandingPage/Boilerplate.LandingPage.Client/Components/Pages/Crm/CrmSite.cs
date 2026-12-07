@@ -19,11 +19,11 @@ public static class CrmSite
         Logo = typeof(CrmLogo),
         Strings = typeof(CrmStrings),
         AppleAppId = "6450611349",
-        WebAppUrl = "https://adminpanel.bitfabric.co/",
+        WebAppUrl = "https://adminpanel.bitfabric.co/dashboard",
         StatusUrl = "https://status.example.com/",
         Platforms =
         [
-            new(LandingPlatform.Web, LandingPlatformStatus.Live, "https://adminpanel.bitfabric.co/"),
+            new(LandingPlatform.Web, LandingPlatformStatus.Live, "https://adminpanel.bitfabric.co/dashboard"),
             new(LandingPlatform.Windows, LandingPlatformStatus.Live, "https://windows-adminpanel.bitfabric.co/AdminPanel.Client.Windows-win-Setup.exe"),
             new(LandingPlatform.macOS, LandingPlatformStatus.Live, "https://apps.apple.com/app/bit-adminpanel/id6450611349"),
             new(LandingPlatform.iOS, LandingPlatformStatus.Live, "https://apps.apple.com/app/bit-adminpanel/id6450611349"),

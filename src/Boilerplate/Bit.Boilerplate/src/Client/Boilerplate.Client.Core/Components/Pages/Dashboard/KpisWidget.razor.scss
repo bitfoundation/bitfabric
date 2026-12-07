@@ -1,0 +1,43 @@
+@import '../../../Styles/abstracts/_bit-css-variables.scss';
+@import '../../../Styles/abstracts/_media-queries.scss';
+
+.kpis {
+    gap: 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+}
+
+.kpi-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: grid;
+    flex-shrink: 0;
+    font-size: 1.125rem;
+    place-items: center;
+    border-radius: $bit-shape-radius-full;
+
+    &.primary {
+        color: $bit-color-primary;
+        background-color: $bit-color-primary-tint;
+    }
+
+    &.info {
+        color: $bit-color-info;
+        background-color: $bit-color-info-tint;
+    }
+
+    &.warning {
+        color: $bit-color-warning-text;
+        background-color: $bit-color-warning-tint;
+    }
+
+    &.success {
+        color: $bit-color-success-text;
+        background-color: $bit-color-success-tint;
+    }
+}
+
+::deep .kpi-value {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}

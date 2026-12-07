@@ -34,12 +34,7 @@ public static class UserSessionDtoExtensions
                         : timeZoneService.ToLocalTime(session.RenewedOnDateTimeOffset).ToString("g");
         }
 
-        public BitPersonaPresence GetPresence(DateTimeOffset utcNow)
-        {
-            return utcNow - session.RenewedOnDateTimeOffset < TimeSpan.FromMinutes(5) ? BitPersonaPresence.Online
-                        : utcNow - session.RenewedOnDateTimeOffset < TimeSpan.FromMinutes(15) ? BitPersonaPresence.Away
-                        : BitPersonaPresence.Offline;
-        }
+        public BitPersonaPresence GetPresence(DateTimeOffset utcNow) => UserPresence.Of(session.RenewedOnDateTimeOffset, utcNow);
 
         //#if (signalR == true || notification == true)
         /// <summary>Shown read-only: only the device itself changes it, through AppMenu's switch.</summary>

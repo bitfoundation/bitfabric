@@ -61,7 +61,7 @@ public partial class NewProjectHelp
             Localizer[nameof(AppStrings.NewProjectHelpStartLead)],
             Localizer[nameof(AppStrings.NewProjectHelpStartAdvice)],
             Localizer[nameof(AppStrings.NewProjectHelpStartLater)],
-            [(Localizer[nameof(AppStrings.NewProjectDemoAdminPanel)], "https://adminpanel.bitfabric.co"), (Localizer[nameof(AppStrings.NewProjectDemoStore)], "https://sales.bitfabric.co")],
+            [(Localizer[nameof(AppStrings.NewProjectDemoAdminPanel)], "https://adminpanel.bitfabric.co/dashboard"), (Localizer[nameof(AppStrings.NewProjectDemoStore)], "https://sales.bitfabric.co")],
             [
                 (Localizer[nameof(AppStrings.NewProjectFaqAdminPanel)], Localizer[nameof(AppStrings.NewProjectFaqAdminPanelAnswer)]),
                 (Localizer[nameof(AppStrings.NewProjectFaqStore)], Localizer[nameof(AppStrings.NewProjectStartStoreText)]),
@@ -74,7 +74,7 @@ public partial class NewProjectHelp
             Localizer[nameof(AppStrings.NewProjectHelpCustomersLead)],
             Localizer[nameof(AppStrings.NewProjectHelpCustomersAdvice)],
             Localizer[nameof(AppStrings.NewProjectHelpCustomersLater)],
-            [(Localizer[nameof(AppStrings.NewProjectDemoTenants)], "https://adminpanel.bitfabric.co")],
+            [(Localizer[nameof(AppStrings.NewProjectDemoTenants)], "https://adminpanel.bitfabric.co/dashboard")],
             [
                 (Localizer[nameof(AppStrings.NewProjectFaqTryDemo)], Localizer[nameof(AppStrings.NewProjectFaqTryDemoAnswer)]),
                 (Localizer[nameof(AppStrings.NewProjectFaqDataApart)], Localizer[nameof(AppStrings.NewProjectFaqDataApartAnswer)]),

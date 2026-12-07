@@ -12966,4 +12966,76 @@
     <data name="FeatureAuditAnswerEnd" xml:space="preserve">
         <value>اینکه مثل یک بازبین سخت‌گیر بررسی کند bit Fabric به پروژهٔ شما می‌خورد یا نه، و جوابش می‌تواند منفی باشد. فقط اگر قبول کنید، AI شما از MCP server عمومی bit Fabric می‌پرسد، با توضیح کوتاهی از کسب‌وکار و اپ‌تان، و هرگز با کدتان یا چیزی که نامی از شما ببرد، و پیش از قضاوت، license و کد bit Fabric را در GitHub می‌خواند. bit Fabric دغدغه‌هایی را که از آن پرسیده شده، بی‌نام نگه می‌دارد و هیچ چیزی از جوابش را نگه نمی‌دارد.</value>
     </data>
+    <data name="AddMembers" xml:space="preserve">
+    <value>افزودن اعضا</value>
+  </data>
+    <data name="MemberAdded" xml:space="preserve">
+    <value>افزوده شد</value>
+  </data>
+    <data name="BuiltInUserGroup" xml:space="preserve">
+    <value>پیش‌ساخته</value>
+  </data>
+    <data name="BuiltInUserGroupHint" xml:space="preserve">
+    <value>پیش‌ساخته: نمی‌توان نامش را تغییر داد یا حذفش کرد.</value>
+  </data>
+    <data name="Create" xml:space="preserve">
+    <value>ایجاد</value>
+  </data>
+    <data name="Done" xml:space="preserve">
+    <value>تمام</value>
+  </data>
+    <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
+    <value>همه از قبل در این گروه کاربری هستند.</value>
+  </data>
+    <data name="Members" xml:space="preserve">
+    <value>اعضا</value>
+  </data>
+    <data name="NoOneIsInThisUserGroup" xml:space="preserve">
+    <value>هنوز کسی در این گروه کاربری نیست.</value>
+  </data>
+    <data name="NothingMatchesSearch" xml:space="preserve">
+    <value>چیزی با «{0}» پیدا نشد.</value>
+  </data>
+    <data name="Notify" xml:space="preserve">
+    <value>ارسال اعلان</value>
+  </data>
+    <data name="PickAUserGroup" xml:space="preserve">
+    <value>یک گروه کاربری انتخاب کنید تا اعضا، امکانات و ظرفیت آن را ببینید.</value>
+  </data>
+    <data name="PickAUser" xml:space="preserve">
+    <value>یک کاربر انتخاب کنید تا پروفایل و نشست‌هایش را ببینید.</value>
+  </data>
+    <data name="Rename" xml:space="preserve">
+    <value>تغییر نام</value>
+  </data>
+    <data name="NotifyUserGroupHint" xml:space="preserve">
+    <value>برای همهٔ اعضای این گروه کاربری اعلان می‌فرستد.</value>
+  </data>
+    <data name="MembersCount" xml:space="preserve">
+    <value>{0} عضو</value>
+  </data>
+    <data name="OnlineCount" xml:space="preserve">
+    <value>{0} آنلاین</value>
+  </data>
+    <data name="UserGroupsCount" xml:space="preserve">
+    <value>{0} گروه کاربری</value>
+  </data>
+    <data name="UsersCount" xml:space="preserve">
+    <value>{0} کاربر</value>
+  </data>
+    <data name="OneUser" xml:space="preserve">
+    <value>1 کاربر</value>
+  </data>
+    <data name="OneMember" xml:space="preserve">
+    <value>1 عضو</value>
+  </data>
+    <data name="OneUserGroup" xml:space="preserve">
+    <value>1 گروه کاربری</value>
+  </data>
+    <data name="NoActiveSession" xml:space="preserve">
+    <value>نشست فعالی ندارد</value>
+  </data>
+    <data name="LastSeenAt" xml:space="preserve">
+    <value>آخرین بازدید {0}</value>
+  </data>
 </root>

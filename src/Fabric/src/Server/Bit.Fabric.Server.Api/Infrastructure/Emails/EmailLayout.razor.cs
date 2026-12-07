@@ -5,13 +5,13 @@ namespace Bit.Fabric.Server.Api.Infrastructure.Emails;
 
 public partial class EmailLayout
 {
-    // Keeps the inbox's preview to the preheader, rather than the email's next lines after it.
+    // Keeps the inbox's preview to the preheader.
     private static readonly string PreheaderFiller = string.Concat(Enumerable.Repeat("&#847;&zwnj;&nbsp;", 60));
 
     /// <summary>The document's title, the email's subject.</summary>
     [Parameter, EditorRequired] public string Title { get; set; } = default!;
 
-    /// <summary>The line an inbox shows after the subject; never shown in the email itself.</summary>
+    /// <summary>The line an inbox shows after the subject.</summary>
     [Parameter, EditorRequired] public string Preheader { get; set; } = default!;
 
     [Parameter, EditorRequired] public string Heading { get; set; } = default!;

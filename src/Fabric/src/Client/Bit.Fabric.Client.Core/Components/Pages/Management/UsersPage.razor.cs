@@ -2,19 +2,12 @@ namespace Bit.Fabric.Client.Core.Components.Pages.Management;
 
 public partial class UsersPage
 {
-    private UserDto selectedUserDto = new();
-
-
-    private bool isLoadingUsers;
+    private UserDto? selectedUser;
     private int? onlineUsersCount;
-    private string? loadingUserKey;
-    private string? userSearchText;
+    private bool isIdCopied;
+    private bool isLoadingSessions;
     private string? sessionSearchText;
-    private List<UserDto> allUsers = [];
     private bool isDeleteUserDialogOpen;
-    private BitNavItem? selectedUserItem;
-    private bool isLoadingOnlineUsersCount;
-    private List<BitNavItem> userNavItems = [];
     private bool isRevokeAllUserSessionsDialogOpen;
     private CancellationTokenSource? loadUserSessionsCts;
     private List<UserSessionDto> allUserSessions = [];
@@ -22,110 +15,87 @@ public partial class UsersPage
     private List<UserSessionDto> filteredApplicationSessions = [];
     private UserSessionDto? applicationToRevoke;
     private bool isRevokeApplicationDialogOpen;
+    private string? searchText;
+    private long? usersCount;
+    private BitSearchBox searchBox = default!;
+    private BitVirtualize<UserDto> usersList = default!;
+    private ButilSubscription[] searchShortcuts = [];
 
 
     [AutoInject] HttpClient httpClient = default!;
+    [AutoInject] Clipboard clipboard = default!;
     [AutoInject] FileSaveService fileSaveService = default!;
     [AutoInject] IUserManagementController userManagementController = default!;
+    [AutoInject] Keyboard keyboard = default!;
 
     protected override async Task OnInitAsync()
     {
         await base.OnInitAsync();
 
-        await RefreshData();
+        await LoadOnlineUsersCount();
     }
 
-
-    private async Task RefreshData()
+    protected override async Task OnAfterFirstRenderAsync()
     {
-        await Task.WhenAll(
-            LoadAllUsers(),
-            LoadOnlineUsersCount()
-        );
+        await base.OnAfterFirstRenderAsync();
+
+        searchShortcuts = [await keyboard.Subscribe(ButilKeyCodes.KeyF, () => searchBox.FocusAsync(), ButilModifiers.Ctrl),
+                           await keyboard.Subscribe(ButilKeyCodes.KeyF, () => searchBox.FocusAsync(), ButilModifiers.Meta)];
     }
 
-    private async Task LoadAllUsers()
+    private async ValueTask<BitVirtualizeItemsProviderResult<UserDto>> LoadUsers(BitVirtualizeItemsProviderRequest request)
     {
-        if (isLoadingUsers) return;
-
         try
         {
-            isLoadingUsers = true;
+            var query = UserDto.ListQuery(searchText, request.StartIndex, request.Count);
+            var page = await userManagementController.WithQuery(query).GetUsers(request.CancellationToken);
 
-            // Any in-flight user session load is now irrelevant: the user list has changed, so the selected user may have been deleted or renamed.
-            if (loadUserSessionsCts is not null)
-            {
-                using var previousCts = loadUserSessionsCts;
-                loadUserSessionsCts = null;
-                await previousCts.TryCancel();
-            }
+            usersCount = page.TotalCount;
 
-            loadingUserKey = null;
-
-            allUsers = await userManagementController.GetAllUsers(CurrentCancellationToken);
-
-            SearchUsers();
-
-            allUserSessions = [];
-            filteredDeviceSessions = [];
-            filteredApplicationSessions = [];
-            selectedUserDto = new();
-            selectedUserItem = null;
+            return new(page.Items, (int)page.TotalCount);
+        }
+        catch (Exception exp)
+        {
+            ExceptionHandler.Handle(exp);
+            return new([], 0);
         }
         finally
         {
-            isLoadingUsers = false;
+            StateHasChanged();
         }
+    }
+
+    private IReadOnlyDictionary<string, object> UserRowAttributes(UserDto user) => new Dictionary<string, object>
+    {
+        ["aria-selected"] = user.Id == selectedUser?.Id ? "true" : "false",
+        ["onfocus"] = EventCallback.Factory.Create(this, WrapHandled(() => SelectUser(user)))
+    };
+
+    private async Task RefreshData()
+    {
+        await SelectUser(null);
+
+        await Task.WhenAll(usersList.RefreshDataAsync(() => usersCount), LoadOnlineUsersCount());
     }
 
     private async Task LoadOnlineUsersCount()
     {
-        if (isLoadingOnlineUsersCount) return;
-
-        try
-        {
-            isLoadingOnlineUsersCount = true;
-            onlineUsersCount = await userManagementController.GetOnlineUsersCount(CurrentCancellationToken);
-        }
-        finally
-        {
-            isLoadingOnlineUsersCount = false;
-        }
+        onlineUsersCount = await userManagementController.GetOnlineUsersCount(CurrentCancellationToken);
     }
 
-    private async Task DeleteUser()
+    private async Task SelectUser(UserDto? user)
     {
-        if (selectedUserItem is null) return;
+        if (user is not null && user.Id == selectedUser?.Id) return;
 
-        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
+        selectedUser = user;
+        isIdCopied = false;
+        sessionSearchText = null;
 
-        await userManagementController.Delete(Guid.Parse(selectedUserItem.Key!), CurrentCancellationToken);
-
-        await LoadAllUsers();
+        await LoadSessions(user);
     }
 
-    /// <summary>
-    /// The same zip the user can download for themselves (See <c>PrivacySection</c>), for a request that arrived by
-    /// e-mail, through a representative, or from somebody who can no longer sign in.
-    /// </summary>
-    private async Task ExportUserPersonalData()
+    private async Task LoadSessions(UserDto? user)
     {
-        if (selectedUserItem is null) return;
-
-        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
-
-        using var response = await httpClient.GetAsync($"{IUserManagementController.ExportPersonalDataUri}/{selectedUserItem.Key}", CurrentCancellationToken);
-
-        var fileName = response.Content.Headers.ContentDisposition?.FileName?.Trim('"') ?? "personal-data.zip";
-        var content = await response.Content.ReadAsByteArrayAsync(CurrentCancellationToken);
-
-        await fileSaveService.Save(fileName, "application/zip", content);
-    }
-
-    private async Task HandleOnSelectUser(BitNavItem? item)
-    {
-        if (item is null) return;
-
         CancellationTokenSource? loadCts = null;
 
         try
@@ -137,21 +107,18 @@ public partial class UsersPage
                 await previousCts.TryCancel();
             }
 
-            loadCts = loadUserSessionsCts = new();
-
-            loadingUserKey = item.Key;
-            selectedUserItem = item;
-            var user = (item.Data as UserDto)!;
-
-            user.Patch(selectedUserDto);
-
             allUserSessions = [];
             filteredDeviceSessions = [];
             filteredApplicationSessions = [];
 
+            if (user is null) return;
+
+            loadCts = loadUserSessionsCts = new();
+            isLoadingSessions = true;
+
             var userSessions = await userManagementController.GetUserSessions(user.Id, loadCts.Token);
 
-            if (ReferenceEquals(loadUserSessionsCts, loadCts) is false) return; // Selected user changed while we were loading, so don't assign the sessions to the previous user.
+            if (ReferenceEquals(loadUserSessionsCts, loadCts) is false) return;
 
             allUserSessions = userSessions;
 
@@ -159,25 +126,68 @@ public partial class UsersPage
         }
         finally
         {
-            // Select Bob, then revoke one of his sessions before the first load lands: RevokeUserSession re-enters here
-            // with Bob's key again. Comparing keys, the first (now superseded) call would find its own key and null the
-            // flag while the second is still fetching - Bob's row stops spinning and his Sessions tab says he has none.
             if (loadCts is not null && ReferenceEquals(loadUserSessionsCts, loadCts))
             {
-                loadingUserKey = null;
+                isLoadingSessions = false;
             }
         }
     }
 
+    private async Task DeleteUser()
+    {
+        if (selectedUser is null) return;
+
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
+
+        await userManagementController.Delete(selectedUser.Id, CurrentCancellationToken);
+
+        await RefreshData();
+    }
+
+    /// <summary>
+    /// The same zip the user can download for themselves (See <c>PrivacySection</c>), for a request that arrived by
+    /// e-mail, through a representative, or from somebody who can no longer sign in.
+    /// </summary>
+    private async Task ExportUserPersonalData()
+    {
+        if (selectedUser is null) return;
+
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
+
+        using var response = await httpClient.GetAsync($"{IUserManagementController.ExportPersonalDataUri}/{selectedUser.Id}", CurrentCancellationToken);
+
+        var fileName = response.Content.Headers.ContentDisposition?.FileName?.Trim('"') ?? "personal-data.zip";
+        var content = await response.Content.ReadAsByteArrayAsync(CurrentCancellationToken);
+
+        await fileSaveService.Save(fileName, "application/zip", content);
+    }
+
+    private async Task CopyUserId()
+    {
+        if (selectedUser is null) return;
+
+        await clipboard.WriteText(selectedUser.Id.ToString());
+
+        isIdCopied = true;
+    }
+
+    private string GenderText(Gender? gender) => gender switch
+    {
+        Gender.Male => Localizer[nameof(AppStrings.GenderMale)],
+        Gender.Female => Localizer[nameof(AppStrings.GenderFemale)],
+        Gender.Other => Localizer[nameof(AppStrings.GenderOther)],
+        _ => "—"
+    };
+
     private async Task RevokeUserSession(UserSessionDto session)
     {
-        if (selectedUserItem is null) return;
+        if (selectedUser is null) return;
 
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
         await userManagementController.RevokeUserSession(session.Id, CurrentCancellationToken);
 
-        await HandleOnSelectUser(selectedUserItem);
+        await LoadSessions(selectedUser);
     }
 
     private void AskToRevokeApplication(UserSessionDto session) => (applicationToRevoke, isRevokeApplicationDialogOpen) = (session, true);
@@ -191,32 +201,13 @@ public partial class UsersPage
 
     private async Task RevokeAllSessions()
     {
-        if (selectedUserItem is null) return;
+        if (selectedUser is null) return;
 
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
-        await userManagementController.RevokeAllUserSessions(Guid.Parse(selectedUserItem.Key!), CurrentCancellationToken);
+        await userManagementController.RevokeAllUserSessions(selectedUser.Id, CurrentCancellationToken);
 
-        await HandleOnSelectUser(selectedUserItem);
-    }
-
-    private void SearchUsers()
-    {
-        var filteredUsers = allUsers;
-
-        if (string.IsNullOrWhiteSpace(userSearchText) is false)
-        {
-            var t = userSearchText.Trim();
-            filteredUsers = [.. allUsers.Where(u => string.Join('|', u.FullName, u.Email, u.PhoneNumber, u.UserName).Contains(t, StringComparison.InvariantCultureIgnoreCase))];
-        }
-
-        userNavItems = [.. filteredUsers.Select(u => new BitNavItem
-        {
-            Key = u.Id.ToString(),
-            Text = u.DisplayName ?? string.Empty,
-            Description = u.DisplayUserName != u.DisplayName ? u.DisplayUserName : null,
-            Data = u
-        })];
+        await LoadSessions(selectedUser);
     }
 
     private void SearchSessions()
@@ -235,6 +226,15 @@ public partial class UsersPage
 
     protected override async ValueTask DisposeAsync(bool disposing)
     {
+        try
+        {
+            foreach (var shortcut in searchShortcuts)
+            {
+                await shortcut.DisposeAsync();
+            }
+        }
+        catch (JSDisconnectedException) { }
+
         if (loadUserSessionsCts is not null)
         {
             await loadUserSessionsCts.TryCancel();
