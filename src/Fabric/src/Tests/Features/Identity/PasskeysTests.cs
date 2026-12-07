@@ -5,8 +5,8 @@ using System.Buffers.Text;
 namespace Bit.Fabric.Tests.Features.Identity;
 
 /// <summary>
-/// A user turns on passwordless sign-in, signs in with her passkey, confirms a sensitive change with it instead of a
-/// code, and removes it again, after which the sign-in page stops offering it. Nobody else can remove it. The passkey is
+/// A user turns on passwordless sign-in, signs in with her passkey, which gives the step-up as a one-time code's sign-in
+/// does, confirms a sensitive change with it instead of a code after a password sign-in, and removes it again, after which the sign-in page stops offering it. Nobody else can remove it. The passkey is
 /// a virtual authenticator in chromium.
 /// </summary>
 [TestClass, TestCategory("UITest"), Retry(2)]
@@ -29,34 +29,35 @@ public class PasskeysTests : AppPageTest
         await MagicLinkSignInUtils.SignInViaMagicLinkOtp(Page, server, email, cancellationToken);
         var userId = await TestAccountUtils.ReadUserId(server, email, cancellationToken);
 
-        // Turning it on adds a way in, so it asks for the step-up code first, mailed to her as she has nothing else.
+        // Turning it on adds a way in, which takes the step-up; the magic link she just signed in with has given it.
         await Page.GoToInApp($"{PageUrls.Settings}/{PageUrls.SettingsSections.Account}");
         await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.EnablePasswordless }).ClickAsync();
-
-        var stepUpCode = await server.WaitForCapturedEmail(email, e => e.Kind is CapturedEmailKind.ElevatedAccess, cancellationToken);
-        await BitOtpInputUtils.FillOtpInputs(StepUpPrompt, stepUpCode.Token!);
 
         await Expect(BitSnackBarUtils.GetSnackBar(Page, AppStrings.EnablePasswordlessSuccessMessage)).ToBeVisibleAsync();
         await Expect(Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.DisablePasswordless })).ToBeVisibleAsync();
 
-        // The passkey signs her in.
+        // The passkey signs her in, with the step-up given too: starting to move to another e-mail address asks for nothing.
         await SignOut();
         await Page.GoToInApp(PageUrls.SignIn);
         await PasskeyButton.ClickAsync();
         await Expect(Page).ToHaveURLAsync(server.WebAppAddress.ToString());
         await Expect(Page.Locator(".bit-prs.persona").First).ToContainTextAsync(email);
 
-        // A sensitive change, here starting to move to another e-mail address, takes the passkey instead of a code.
-        await Page.GoToInApp($"{PageUrls.Settings}/{PageUrls.SettingsSections.Account}");
-        await Page.GetByRole(AriaRole.Tab, new() { Name = AppStrings.Email, Exact = true }).ClickAsync();
-        await Page.GetByPlaceholder(AppStrings.NewEmailPlaceholder).FillEnsuringStable(MagicLinkSignInUtils.NewTestEmail());
-        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Submit }).ClickAsync();
+        await StartMovingToANewEmail();
+        await Expect(BitSnackBarUtils.GetSnackBar(Page, AppStrings.SuccessfulSendChangeEmailTokenMessage)).ToBeVisibleAsync();
 
+        // After a password sign-in, the same change asks for the step-up, and takes the passkey instead of a code.
+        await TestAccountUtils.SetPassword(server, userId, cancellationToken);
+        await SignOut();
+        await new TestUser(userId, email, TestAccountUtils.Password).SignIn(Page, server);
+        await AllowAnotherEmailChangeRightAway(server, userId);
+
+        await StartMovingToANewEmail();
         await StepUpPrompt.Locator(".passkey-card").GetByRole(AriaRole.Button, new() { Name = AppStrings.Verify }).ClickAsync();
         await Expect(BitSnackBarUtils.GetSnackBar(Page, AppStrings.SuccessfulSendChangeEmailTokenMessage)).ToBeVisibleAsync();
 
         var stepUpCodesMailed = server.ApiApp.Services.GetRequiredService<EmailCaptureStore>().Captured.Count(e => e.IsTo(email) && e.Kind is CapturedEmailKind.ElevatedAccess);
-        Assert.AreEqual(1, stepUpCodesMailed, "A code was mailed though she confirmed with her passkey.");
+        Assert.AreEqual(0, stepUpCodesMailed, "A step-up code was mailed, though every step-up was given by a sign-in or her passkey.");
 
         // Nobody else can remove her passkey with its id, which the server hands out to whoever asks to sign in with it.
         byte[] credentialId;
@@ -92,6 +93,25 @@ public class PasskeysTests : AppPageTest
         var passkeysThisBrowserKnows = await Page.EvaluateAsync<string?>("() => localStorage.getItem('bit-webauthn')");
         Assert.DoesNotContain(userId.ToString(), passkeysThisBrowserKnows ?? "", "The sign-in page keeps offering a passkey the server deleted.");
         await Expect(PasskeyButton).ToBeHiddenAsync();
+    }
+
+    /// <summary>Starts moving the account to another e-mail address from the settings' Email tab, a change that takes the step-up.</summary>
+    private async Task StartMovingToANewEmail()
+    {
+        await Page.GoToInApp($"{PageUrls.Settings}/{PageUrls.SettingsSections.Account}");
+        await Page.GetByRole(AriaRole.Tab, new() { Name = AppStrings.Email, Exact = true }).ClickAsync();
+        await Page.GetByPlaceholder(AppStrings.NewEmailPlaceholder).FillEnsuringStable(MagicLinkSignInUtils.NewTestEmail());
+        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Submit }).ClickAsync();
+    }
+
+    /// <summary>A code for a new address can't be asked for again right away; the test clears that wait.</summary>
+    private async Task AllowAnotherEmailChangeRightAway(AppTestServer server, Guid userId)
+    {
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+
+        await scope.ServiceProvider.GetRequiredService<AppDbContext>().Users
+            .Where(u => u.Id == userId)
+            .ExecuteUpdateAsync(u => u.SetProperty(x => x.EmailTokenRequestedOn, (DateTimeOffset?)null), TestContext.CancellationToken);
     }
 
     /// <summary>The sign-in page's passkey button, an icon only, shown once the browser knows of a passkey.</summary>

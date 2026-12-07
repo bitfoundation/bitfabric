@@ -35,7 +35,10 @@ public class PersonalDataExportAndErasureTests
         var (email, userId) = await TestAccountUtils.CreateAndSignIn(client, cancellationToken);
         var httpClient = client.HttpClient;
 
-        // A stolen token can't download a copy of her whole identity: the export asks for the step-up code.
+        // A stolen token can't download a copy of her whole identity: the export asks for the step-up code. A sign-in with a
+        // one-time code starts with it, so she signs in with a password here.
+        await TestAccountUtils.SetPassword(server, userId, cancellationToken);
+        await client.AuthManager.SignIn(new() { Email = email, Password = TestAccountUtils.Password }, cancellationToken);
         await Assert.ThrowsExactlyAsync<ForbiddenException>(() => httpClient.GetAsync(IUserController.ExportPersonalDataUri, cancellationToken));
 
         // Something in every store: her picture, an app she authorized, and what the project's options add.

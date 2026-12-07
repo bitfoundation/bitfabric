@@ -3317,7 +3317,7 @@
         }
       }
     },
-    "/api/v1/RoleManagement/GetAllRoles": {
+    "/api/v1/RoleManagement/GetRoles": {
       "get": {
         "tags": [
           "RoleManagement"
@@ -3327,30 +3327,6 @@
             "name": "$filter",
             "in": "query",
             "description": "Filters the results, based on a Boolean condition. (ex. Age gt 25)",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "$select",
-            "in": "query",
-            "description": "Returns only the selected properties. (ex. FirstName, LastName)",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "$expand",
-            "in": "query",
-            "description": "Include only the selected objects. (ex. Orders, Locations)",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "$search",
-            "in": "query",
-            "description": "Finds resources that match a search criteria. (ex. \"search term\")",
             "schema": {
               "type": "string"
             }
@@ -3386,10 +3362,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/RoleDto"
-                  }
+                  "$ref": "#/components/schemas/PagedResponseOfRoleDto"
                 }
               }
             }
@@ -3402,92 +3375,7 @@
         ]
       }
     },
-    "/api/v1/RoleManagement/GetAllUsers": {
-      "get": {
-        "tags": [
-          "RoleManagement"
-        ],
-        "parameters": [
-          {
-            "name": "$filter",
-            "in": "query",
-            "description": "Filters the results, based on a Boolean condition. (ex. Age gt 25)",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "$select",
-            "in": "query",
-            "description": "Returns only the selected properties. (ex. FirstName, LastName)",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "$expand",
-            "in": "query",
-            "description": "Include only the selected objects. (ex. Orders, Locations)",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "$search",
-            "in": "query",
-            "description": "Finds resources that match a search criteria. (ex. \"search term\")",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "$top",
-            "in": "query",
-            "description": "Returns only the first n items from a collection. (ex. 10)",
-            "schema": {
-              "type": "integer"
-            }
-          },
-          {
-            "name": "$skip",
-            "in": "query",
-            "description": "Skips the first n items from a collection. (ex. 10)",
-            "schema": {
-              "type": "integer"
-            }
-          },
-          {
-            "name": "$orderby",
-            "in": "query",
-            "description": "Orders the results of a query by one or more properties. (ex. Name desc)",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/UserDto"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "Bearer": [ ]
-          }
-        ]
-      }
-    },
-    "/api/v1/RoleManagement/GetUsers/{roleId}": {
+    "/api/v1/RoleManagement/GetMembers/{roleId}": {
       "get": {
         "tags": [
           "RoleManagement"
@@ -3511,25 +3399,69 @@
             }
           },
           {
-            "name": "$select",
+            "name": "$top",
             "in": "query",
-            "description": "Returns only the selected properties. (ex. FirstName, LastName)",
+            "description": "Returns only the first n items from a collection. (ex. 10)",
             "schema": {
-              "type": "string"
+              "type": "integer"
             }
           },
           {
-            "name": "$expand",
+            "name": "$skip",
             "in": "query",
-            "description": "Include only the selected objects. (ex. Orders, Locations)",
+            "description": "Skips the first n items from a collection. (ex. 10)",
             "schema": {
-              "type": "string"
+              "type": "integer"
             }
           },
           {
-            "name": "$search",
+            "name": "$orderby",
             "in": "query",
-            "description": "Finds resources that match a search criteria. (ex. \"search term\")",
+            "description": "Orders the results of a query by one or more properties. (ex. Name desc)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedResponseOfUserDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
+    "/api/v1/RoleManagement/GetNonMembers/{roleId}": {
+      "get": {
+        "tags": [
+          "RoleManagement"
+        ],
+        "summary": "The confirmed users who aren't in the group.",
+        "parameters": [
+          {
+            "name": "roleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filters the results, based on a Boolean condition. (ex. Age gt 25)",
             "schema": {
               "type": "string"
             }
@@ -3565,10 +3497,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/UserDto"
-                  }
+                  "$ref": "#/components/schemas/PagedResponseOfUserDto"
                 }
               }
             }
@@ -4611,7 +4540,7 @@
         ]
       }
     },
-    "/api/v1/UserManagement/GetAllUsers": {
+    "/api/v1/UserManagement/GetUsers": {
       "get": {
         "tags": [
           "UserManagement"
@@ -4621,30 +4550,6 @@
             "name": "$filter",
             "in": "query",
             "description": "Filters the results, based on a Boolean condition. (ex. Age gt 25)",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "$select",
-            "in": "query",
-            "description": "Returns only the selected properties. (ex. FirstName, LastName)",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "$expand",
-            "in": "query",
-            "description": "Include only the selected objects. (ex. Orders, Locations)",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "$search",
-            "in": "query",
-            "description": "Finds resources that match a search criteria. (ex. \"search term\")",
             "schema": {
               "type": "string"
             }
@@ -4680,10 +4585,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/UserDto"
-                  }
+                  "$ref": "#/components/schemas/PagedResponseOfUserDto"
                 }
               }
             }
@@ -5513,6 +5415,29 @@
             "Bearer": [ ]
           }
         ]
+      }
+    },
+    "/api/v1/Chatbot/RequestHumanFollowUp": {
+      "post": {
+        "tags": [
+          "Chatbot"
+        ],
+        "summary": "A person asks for a human after the AI chat couldn't help them (See HumanFollowUpCard): the request goes by email to\r\nthe team (Email:HumanFollowUpTo), who answer it from there. A signed-in user's own email and phone number are used\r\nrather than any the request names; an anonymous person gives at least one of them.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HumanFollowUpRequestDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
       }
     },
     "/api/v1/Chatbot/StartVoiceCall": {
@@ -6706,7 +6631,7 @@
           },
           "backgroundJobsUseIsolatedStorage": {
             "type": "boolean",
-            "description": "In-memory Hangfire storage: jobs do not survive a restart, and no other instance sees them."
+            "description": "Hangfire keeps its jobs in a SQLite file in App_Data instead of the shared storage, so only an instance that shares that folder sees them, and they outlive a restart only as long as that folder does: a container needs it on a volume."
           },
           "backgroundJobExpiration": {
             "pattern": "^-?(\\d+\\.)?\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,7})?$",
@@ -7182,6 +7107,37 @@
           "Healthy"
         ],
         "description": "Mirrors Microsoft.Extensions.Diagnostics.HealthChecks.HealthStatus, which the client doesn't reference."
+      },
+      "HumanFollowUpRequestDto": {
+        "required": [
+          "conversationSummary"
+        ],
+        "type": "object",
+        "properties": {
+          "conversationSummary": {
+            "maxLength": 2048,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The model's summary of the conversation, as the person left it."
+          },
+          "email": {
+            "maxLength": 256,
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "phoneNumber": {
+            "maxLength": 32,
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "description": "A person's request for a human after the AI chat couldn't help (See `ChatbotController.RequestHumanFollowUp`). A\r\nsigned-in user's own email and phone number are used, so only an anonymous one gives them here."
       },
       "IdentityRequestDto": {
         "type": "object",
@@ -8116,6 +8072,29 @@
         },
         "description": "The NuGet packages a bit Boilerplate version brings into a project, direct and transitive, each at the highest version the\r\nprojects made with that version restore, per .NET version (net10.0, net11.0). bit outdated moves the packages a project\r\ngot from bit Boilerplate no higher than these: the versions bit Fabric and the demos ran, so a newer one comes with the\r\nnext bit Boilerplate, through template-diff (bitfabric-internal/specs/home-page.md, \"The release notes\")."
       },
+      "PagedResponseOfRoleDto": {
+        "required": [
+          "items",
+          "totalCount"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RoleDto"
+            }
+          },
+          "totalCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          }
+        }
+      },
       "PagedResponseOfTenantDto": {
         "required": [
           "items",
@@ -8127,6 +8106,29 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/TenantDto"
+            }
+          },
+          "totalCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          }
+        }
+      },
+      "PagedResponseOfUserDto": {
+        "required": [
+          "items",
+          "totalCount"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UserDto"
             }
           },
           "totalCount": {
@@ -9029,7 +9031,7 @@
             "description": "The parts of the app, by the report's categories, as its last report lists them."
           }
         },
-        "description": "A project's application map (bitfabric-internal/specs/monitoring.md, Application map): everything its last health report\r\nsays the app talks to, each part with how it's doing now and over the last 24 hours."
+        "description": "A project's checks map (bitfabric-internal/specs/monitoring.md, Checks map): everything its last health report\r\nsays the app talks to, each part with how it's doing now and over the last 24 hours."
       },
       "ProjectMapPartDto": {
         "type": "object",
@@ -12105,6 +12107,16 @@
               "null",
               "string"
             ]
+          },
+          "lastSeenOn": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "The newest session's last renewal, in Unix seconds; only the lists of users set it.",
+            "format": "int64"
           },
           "displayName": {
             "type": [
