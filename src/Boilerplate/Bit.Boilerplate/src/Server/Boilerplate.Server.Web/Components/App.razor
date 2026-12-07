@@ -189,6 +189,14 @@
         @*#if (signalR == true)*@
         <Script Src="_content/Bit.BlazorUI.AI/scripts/bit.blazorui.ai.js"></Script>
         @*#endif*@
+        @* Blazor Auto's download on a first visit leaves out these, which only starting WebAssembly fetches. Prefetched under the
+           ?v= Bswup asks for too, the service worker takes them from the browser's cache on the next visit. *@
+        if (renderMode is InteractiveAutoRenderMode)
+        {
+            <Link rel="prefetch" Href="_framework/dotnet.native.wasm" />
+            <Link rel="prefetch" Href="_framework/dotnet.native.js" />
+            <Link rel="prefetch" Href="_framework/dotnet.runtime.js" />
+        }
     }
 </body>
 

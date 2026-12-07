@@ -23,6 +23,11 @@ export class App {
         return App.jsBridgeObj?.invokeMethodAsync('PublishMessage', message, payload);
     }
 
+    /** Reads the key from localStorage, or else from sessionStorage, in one go. */
+    public static getStorageItem(key: string) {
+        return localStorage.getItem(key) ?? sessionStorage.getItem(key);
+    }
+
     /* Checks for and applies updates if available.
        Called by `WebAppUpdateService.cs` when the user clicks the app version in `AppShell.razor`
        or when `ForceUpdateSnackbar.razor` appears after a forced update. */

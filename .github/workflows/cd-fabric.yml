@@ -149,7 +149,7 @@ jobs:
     name: build server
     needs: code
     runs-on: ubuntu-26.04
-    timeout-minutes: 30
+    timeout-minutes: 90
     env:
       CODE_SHA: ${{ needs.code.outputs.sha }}
     defaults:
@@ -226,6 +226,26 @@ jobs:
           dotnet tool install Aspire.Cli --version "$version" --tool-path "$RUNNER_TEMP/aspire-cli"
           echo "$RUNNER_TEMP/aspire-cli" >> "$GITHUB_PATH"
 
+      # The web app's WebAssembly part is compiled ahead of time, its methods that run at least: bit aot-profile publishes
+      # Client.Web on the interpreter, uses it in the runner's Chrome at the site's own address, so the api accepts its
+      # requests, and writes the methods that ran. Every dotnet build and publish from here on reads Directory.Build.rsp -
+      # the ones Aspire runs to build the images included - which gives them the environment and the commit the other jobs
+      # pass with -p, the profile's publish too, and then the profile, which only Client.Web compiles with. The commit
+      # replaces GITHUB_SHA, which Directory.Build.props puts on the About page, so the page names the commit CODE_REF
+      # resolved to.
+      - name: Collect the AOT profile
+        timeout-minutes: 20
+        env:
+          ENV_NAME: ${{ inputs.ENV_NAME }}
+          SERVER_ADDRESS: ${{ vars.SERVER_ADDRESS }}
+        run: |
+          printf '%s\n' "-p:Environment=$ENV_NAME" "-p:GITHUB_SHA=$CODE_SHA" > Directory.Build.rsp
+          # The AI chat's components first render after the profile is collected, so its assembly is compiled whole.
+          bit aot-profile src/Client/Bit.Fabric.Client.Web/Bit.Fabric.Client.Web.csproj -o "$RUNNER_TEMP/app.aotprofile" --origin "$SERVER_ADDRESS" \
+            --step "click:.menu-chevron" --step "click:button[role=switch][aria-label*=theme i]" \
+            --include Bit.Fabric.Client.Core --include Bit.Fabric.Client.Web --include Bit.BlazorUI.AI
+          echo "-p:WasmAotProfilePath=$RUNNER_TEMP/app.aotprofile" >> Directory.Build.rsp
+
       - name: Log in to GitHub Container Registry
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -233,15 +253,12 @@ jobs:
 
       # The apps' images and the Lighthouse service's, which Aspire builds from src/Server/Bit.Fabric.Server.Lighthouse/Dockerfile:
       # every image the Compose project's .env lists, as the deployment names them (<repository>/<name>:<environment>-<commit>).
+      # The AOT compilation of the web app's WebAssembly part takes most of this step's time.
       - name: Build and push the images
-        timeout-minutes: 20
+        timeout-minutes: 45
         env:
           ENV_NAME: ${{ inputs.ENV_NAME }}
         run: |
-          # Every dotnet build and publish from here on reads Directory.Build.rsp - the ones Aspire runs to build the images
-          # included - which gives the images the environment and the commit the other jobs pass with -p. The commit replaces
-          # GITHUB_SHA, which Directory.Build.props puts on the About page, so the page names the commit CODE_REF resolved to.
-          printf '%s\n' "-p:Environment=$ENV_NAME" "-p:GITHUB_SHA=$CODE_SHA" > Directory.Build.rsp
           export REGISTRY_ENDPOINT=ghcr.io REGISTRY_REPOSITORY="${GITHUB_REPOSITORY,,}" IMAGE_TAG="${ENV_NAME,,}-$CODE_SHA"
           # shellcheck disable=SC1010 # `do` is the aspire subcommand here, not the shell keyword.
           aspire do push --apphost src/Server/Bit.Fabric.Server.AppHost/Bit.Fabric.Server.AppHost.csproj --environment "$ENV_NAME" --non-interactive

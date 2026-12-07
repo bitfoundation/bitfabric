@@ -15,7 +15,7 @@ public static class AotProfileCommand
 
         var outputOption = new Option<string?>("--output", "-o") { Description = "Where to write the profile. Default: <project>.aotprofile in this folder." };
         var propertyOption = new Option<string[]>("--property", "-p") { Description = "An MSBuild property for the publish, e.g. -p:InvariantGlobalization=true. Pass the ones the AOT publish gets, so both trim and minify alike.", HelpName = "name=value" };
-        var originOption = new Option<string?>("--origin") { Description = $"For an app without a server: the address it's served at, e.g. its real one, so its API accepts the requests. Default: {PublishedApp.DefaultOrigin.ToString().TrimEnd('/')}." };
+        var originOption = new Option<string?>("--origin") { Description = $"For an app without a server: the address it's served at, e.g. its real one, so its API accepts the requests; what the publish has no file for, like an API at that same address, goes there. Default: {PublishedApp.DefaultOrigin.ToString().TrimEnd('/')}." };
         var pathOption = new Option<string>("--path") { Description = "The page to start on.", DefaultValueFactory = _ => "/" };
         var stepOption = new Option<string[]>("--step") { Description = "Something to do once the pages have been visited: a path like /settings, click:<css selector>, key:<key>, wait:<milliseconds> or file:<path>|<css selector>, which gives the file input that file. Repeat it for more." };
         var maxPagesOption = new Option<int>("--max-pages") { Description = "Visit at most this many pages, following the app's links. The start page alone runs the startup every page shares, and each page more makes the AOT download bigger.", DefaultValueFactory = _ => 1 };

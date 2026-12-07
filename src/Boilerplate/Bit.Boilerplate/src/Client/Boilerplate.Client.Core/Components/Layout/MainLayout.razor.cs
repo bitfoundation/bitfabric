@@ -223,6 +223,12 @@ public partial class MainLayout : IAsyncDisposable
     private ClaimsPrincipal? lastAuthUser;
     private async Task SetCurrentUser(Task<AuthenticationState> task)
     {
+        // A circuit reads the sign-in state from the browser's storage after its first render, which shows the signed-out items meanwhile.
+        if (task.IsCompleted is false && navPanelItems.Count is 0)
+        {
+            await SetNavPanelItems(IAuthTokenProvider.Anonymous());
+        }
+
         var authUser = (await task).User;
 
         await SetNavPanelItems(authUser);

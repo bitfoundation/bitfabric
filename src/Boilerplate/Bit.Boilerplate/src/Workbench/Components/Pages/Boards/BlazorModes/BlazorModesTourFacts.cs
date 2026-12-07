@@ -59,15 +59,18 @@ public static class BlazorModesTourFacts
             new GuideTable(["Mode", "Where the UI runs", "Offline", "Use it for"],
             [
                 ["`BlazorServer`", "on the server; each click goes over a live SignalR connection", "no", "development, where the project runs it"],
-                ["`BlazorWebAssembly`", "in the browser, on .NET's WebAssembly runtime", "yes, with the service worker", "production on the web"],
-                ["`BlazorAuto`", "on the server until the browser has the WebAssembly files, then in the browser", "only once it has moved to the browser", "a fast first visit that moves to the browser, at the cost of both"],
+                ["`BlazorWebAssembly`", "in the browser, on .NET's WebAssembly runtime", "yes, with the service worker", "deploying with the offline database, which runs in the browser"],
+                ["`BlazorAuto`", "on the server until the browser has the WebAssembly files, then in the browser", "only once it has moved to the browser", "deploying: the first visit drawn at once by the server, the next ones in the browser"],
                 ["`BlazorSsr`", "on the server, as plain HTML with no interactivity", "no", "content alone: every page uses `SsrLayout`, with no header, nav or menu"],
                 ["WebAssembly standalone", "in the browser, from Client.Web's `index.html` on any static host", "yes, with the service worker", "production on the web, with no .NET web server"],
                 ["Blazor Hybrid", "in the app, drawn in a WebView", "its files are on the device", "the Android, iOS, Windows and macOS apps"]
             ]),
-            new GuideText("The demos run two of them: Blazor Server at [todo.bitfabric.co](https://todo.bitfabric.co/), and Blazor WebAssembly at [adminpanel.bitfabric.co](https://adminpanel.bitfabric.co/) and [sales.bitfabric.co](https://sales.bitfabric.co/)."),
-            new GuideCallout(false, "What to run in production", "Blazor WebAssembly or WebAssembly standalone on the web, Blazor Hybrid for the native apps."),
-            new GuideText("Development differs on purpose: `appsettings.Development.json` sets `BlazorServer`, so an edit shows with hot reload and no WebAssembly build, while every other environment runs `BlazorWebAssembly`."),
+            new GuideText("The demos run Blazor Auto at [todo.bitfabric.co](https://todo.bitfabric.co/), [adminpanel.bitfabric.co](https://adminpanel.bitfabric.co/) and [sales.bitfabric.co](https://sales.bitfabric.co/)."),
+            new GuideCallout(false, "What to run in production", $"`{BlazorModesFacts.DeployedBlazorMode}`, as `appsettings.json` has it, or WebAssembly standalone on a static host; Blazor Hybrid for the native apps."),
+            //#if (aspire == true)
+            new GuideText("`cd-template.yml` compiles the WebAssembly app ahead of time for each deployment: `bit aot-profile` runs Client.Web in a headless browser and lists the methods it ran, and the build compiles those (`WasmAotProfilePath`). What runs in the browser then runs compiled, faster than on the interpreter, for a bigger download."),
+            //#endif
+            new GuideText($"Development differs on purpose: `appsettings.Development.json` sets `BlazorServer`, so an edit shows with hot reload and no WebAssembly build, while every other environment runs `{BlazorModesFacts.DeployedBlazorMode}`."),
             new GuideCode(BlazorModesFacts.DevWebAppRender),
             new GuideList(
             [
@@ -77,10 +80,10 @@ public static class BlazorModesTourFacts
             ]),
             new GuideCode(BlazorModesFacts.LaunchProfile),
             //#if (signalR == true && api == "Integrated")
-            new GuideCallout(true, "Azure SignalR needs WebAssembly", "With `Azure:SignalR:ConnectionString` set, the app refuses to start in any mode but `BlazorWebAssembly`: Azure would carry every Blazor Server circuit's messages, at a cost. Run WebAssembly in production, or make the project with the standalone api, where Server.Web only renders pages and the api runs on its own."),
+            new GuideCallout(true, "Azure SignalR needs WebAssembly", "With `Azure:SignalR:ConnectionString` set, the app refuses to start in any mode but `BlazorWebAssembly`: Azure would carry every Blazor Server circuit's messages, at a cost. Set `BlazorMode` to `BlazorWebAssembly` there, or make the project with the standalone api, where Server.Web only renders pages and the api runs on its own."),
             //#endif
         ],
-        new("dev", "appsettings.json says BlazorWebAssembly, yet locally the app runs on Blazor Server. Why?",
+        new("dev", $"appsettings.json says {BlazorModesFacts.DeployedBlazorMode}, yet locally the app runs on Blazor Server. Why?",
         [
             new("devsettings", "appsettings.Development.json sets BlazorServer", true, "It overrides appsettings.json in Development, so an edit shows with hot reload."),
             new("prerender", "PrerenderEnabled is false, which falls back to Blazor Server", false, "Pre-rendering only decides whether the server sends the page's HTML first; the mode stays."),
@@ -239,7 +242,7 @@ public static class BlazorModesTourFacts
     public static readonly GuideRecap[] Recap =
     [
         new(BitIconName.FileHTML, "Three host pages, App.razor and Client.Web's and Client.Maui's index.html: a change to one usually goes in the others."),
-        new(BitIconName.Settings, "WebAppRender.BlazorMode picks the web mode: WebAssembly in production, Blazor Server in development; Hybrid for the native apps."),
+        new(BitIconName.Settings, $"WebAppRender.BlazorMode picks the web mode: {BlazorModesFacts.DeployedBlazorModeName} once deployed, Blazor Server in development; Hybrid for the native apps."),
         new(BitIconName.Rocket, "PrerenderEnabled sends each page's HTML first, for content at once and SEO; off, the user sees a loading screen."),
         new(BitIconName.Download, "Every web mode is a PWA through bit Bswup, offline only on WebAssembly; edit service-worker.published.js, the one that ships."),
         new(BitIconName.Sync, "self.mode: FullOffline, NoPrerender (the default), InitialPrerender or AlwaysPrerender, matched to PrerenderEnabled."),
