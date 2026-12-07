@@ -15,7 +15,7 @@ public partial class WorkbenchViewPage
     private const string TourDataStatesAnchor = "data-states";
     private const string TourComponentsPage = "assistant";
     private const string TourLandingPage = "new-project";
-    private const string TourBoard = "get-started";
+    private const string TourBoard = "deployments";
 
     // A comment about the page as a whole: one written on the tour's live review step without pressing a spot first, or a
     // finding of the Checks tab whose element is gone.
@@ -41,7 +41,7 @@ public partial class WorkbenchViewPage
         WorkbenchScenario[] viewsBefore = [.. store.Panes.Select(pane => pane.Scenario)];
         var modeBefore = store.Mode;
         var phone = new WorkbenchScenario();
-        // The example board, whose flow shows what a board can be; without it, the Boards section's own board.
+        // A board, to show what one can be; without it, the Boards section's own board.
         var boardsUrl = WorkbenchBoardCatalog.Find(TourBoard) is { } tourBoard ? WorkbenchUrls.Board(tourBoard.Id) : WorkbenchUrls.Boards;
         // Set by the Progress step when Next leaves it, as the Boards step goes there from the Progress page by itself.
         var leavesProgressForward = false;

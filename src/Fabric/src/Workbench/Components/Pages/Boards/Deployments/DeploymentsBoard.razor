@@ -1,0 +1,78 @@
+@inherits WorkbenchComponentBase
+
+<BoardFrame Title="What we deploy, and how" Language="en"
+            Lead="Every demo, site, Workbench and app that bitfabric and bitplatform deploy, with what each runs on."
+            IconName="@BitIconName.Server" Tone="primary"
+            Meta="@($"Read on {DeploymentsFacts.ReadOn}")"
+            Sources="DeploymentsFacts.Sources">
+    <Aside>
+        <BoardNumbers Items="Headline" />
+    </Aside>
+    <ChildContent>
+        <BoardBlock Id="factors" Title="Pick what to look for" Kicker="Tap a factor here or on any card. The deployments that have every factor you picked, or any of them, light up, and the rest turn gray.">
+            <div class="factors">
+                @foreach (var group in DeploymentsFacts.FactorGroups)
+                {
+                    <div class="factor-row">
+                        <span class="factor-head">
+                            <span class="factor-icon" aria-hidden="true"><BitIcon IconName="@group.IconName" /></span>
+                            <span>@group.Title</span>
+                        </span>
+                        <div class="factor-tags">
+                            @foreach (var factor in group.Factors)
+                            {
+                                <BitTag Text="@factor.Label" Size="BitSize.Small" Variant="BitVariant.Outline"
+                                        Selected="@store.On.Contains(factor.Key)" SelectedChanged="@(_ => store.Toggle(factor.Key))">
+                                    <SuffixTemplate>
+                                        <span class="factor-count">@CountOf(factor)</span>
+                                    </SuffixTemplate>
+                                </BitTag>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="factor-foot">
+                <BitText Typography="BitTypography.Body2" Class="match-line">@MatchLine</BitText>
+                <div class="foot-actions">
+                    <BitToggle Inline Size="BitSize.Small" Label="Match" OffText="all (AND)" OnText="any (OR)" Value="@store.MatchesAny" ValueChanged="@((bool any) => store.MatchAny(any))" />
+                    <BitCheckbox Label="Hide the rest" Value="@store.HidesTheRest" ValueChanged="@((bool hides) => store.HideTheRest(hides))" />
+                    <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Cancel"
+                               Disabled="@(Filtering is false)" OnClick="@(() => store.Clear())">Clear</BitButton>
+                </div>
+            </div>
+        </BoardBlock>
+
+        @foreach (var group in DeploymentsFacts.Groups.Where(group => group.Items.Any(Shows)))
+        {
+            <BoardBlock Id="@group.Title.ToLowerInvariant().Replace(' ', '-')" Title="@group.Title" Kicker="@group.Line">
+                <div class="cards">
+                    @foreach (var deployment in group.Items.Where(Shows))
+                    {
+                        <article class="card @StateOf(deployment)" aria-label="@deployment.Name">
+                            <header class="card-head">
+                                <span class="card-icon" aria-hidden="true"><BitIcon IconName="@deployment.IconName" /></span>
+                                <span class="card-text">
+                                    <strong class="card-name">@deployment.Name</strong>
+                                    <BitLink Href="@UrlOf(deployment)" Target="_blank" Class="card-address">@deployment.Address</BitLink>
+                                </span>
+                            </header>
+                            <div class="card-tags">
+                                @foreach (var key in deployment.Factors)
+                                {
+                                    <BitTag Text="@LabelOf(key)" Size="BitSize.Small" HideSelectedIcon
+                                            Variant="@(store.On.Contains(key) ? BitVariant.Outline : BitVariant.Text)"
+                                            Selected="@store.On.Contains(key)" SelectedChanged="@(_ => store.Toggle(key))" />
+                                }
+                            </div>
+                            @if (deployment.Note is not null)
+                            {
+                                <span class="card-note">@deployment.Note</span>
+                            }
+                        </article>
+                    }
+                </div>
+            </BoardBlock>
+        }
+    </ChildContent>
+</BoardFrame>

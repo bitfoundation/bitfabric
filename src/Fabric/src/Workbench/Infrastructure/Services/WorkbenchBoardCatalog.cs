@@ -91,14 +91,13 @@ public static class WorkbenchBoardCatalog
         WorkbenchBoardText.Clear();
     }
 
-    // One example comes with the Workbench, to show what a board can be; the agents' own boards go next to it. Boards that
-    // changed at the same moment keep the order they are listed in.
+    // Boards that changed at the same moment keep the order they are listed in.
     private static IEnumerable<WorkbenchBoard> Build() =>
     [
-        new("get-started", nameof(WorkbenchStrings.GetStartedBoardTitle), nameof(WorkbenchStrings.GetStartedBoardSummary), BitIconName.Flow,
-            typeof(Components.Pages.Boards.GetStarted.GetStartedBoard), new(2026, 11, 27), "primary", WorkbenchBoardKind.HowItWorks)
+        new("deployments", nameof(WorkbenchStrings.DeploymentsBoardTitle), nameof(WorkbenchStrings.DeploymentsBoardSummary), BitIconName.Server,
+            typeof(Components.Pages.Boards.Deployments.DeploymentsBoard), new(2026, 12, 7), "primary", WorkbenchBoardKind.Report)
         {
-            Versions = [new(1, "2026-11-27T20:46:54+01:00", nameof(WorkbenchStrings.GetStartedBoardVersion1))]
+            Versions = [new(1, "2026-12-07T12:30:00+01:00", nameof(WorkbenchStrings.DeploymentsBoardVersion1))]
         }
     ];
 }
