@@ -153,8 +153,8 @@ public static class BlazorModesTourFacts
                 "`InitialPrerender` shows a new visitor content at once and lets search engines read it, then leaves the server alone on later visits. Choose it for public apps whose first impression matters.",
                 "`AlwaysPrerender` fetches the pre-rendered page on every load: the WebAssembly runtime can take a while on low-end phones, so a refresh or a new page shows the server's HTML meanwhile. It costs a pre-render on every load, which response caching cuts down."),
             new GuideCallout(true, "Match it to PrerenderEnabled", "`NoPrerender` goes with pre-rendering off. With `PrerenderEnabled: true`, choose `InitialPrerender` or `AlwaysPrerender`, or an installed user gets the shell without the pre-rendered page."),
-            new GuideCallout(false, "Under Blazor Server and Auto", "Every page comes from the server whatever the mode, and a copy the worker kept is served only when the server can't answer: such a page holds the ticket its circuit starts with, which ASP.NET Core lets live 5 minutes after the page is rendered, with no setting to change it. The server answers with the page pre-rendered with its data when `PrerenderEnabled` is `true`, and the bare app shell when it's `false`. `App.razor` tells the worker by adding `circuit=true` to its address."),
-            new GuideText("Try each on its demo: [FullOffline](https://todo-offline.bitfabric.co/offline-todo), [NoPrerender](https://adminpanel.bitfabric.co/), [InitialPrerender](https://bitfabric.co/), [AlwaysPrerender](https://sales.bitfabric.co/).")
+            new GuideCallout(false, "Under Blazor Server and Auto", "The mode holds there too. A page with a Server or Auto component holds the ticket its circuit starts with, which ASP.NET Core lets live 5 minutes after the page is rendered. The app's tickets never expire (`NonExpiringCircuitTickets` in Server.Web), so a page the worker kept starts its circuit however old it is."),
+            new GuideText("Try each on its demo: [FullOffline](https://todo-offline.bitfabric.co/offline-todo), [NoPrerender](https://adminpanel.bitfabric.co/), [InitialPrerender](https://todo.bitfabric.co/), [AlwaysPrerender](https://sales.bitfabric.co/).")
         ],
         new("switch", "You turn PrerenderEnabled on for SEO. What else do you change?",
         [
@@ -166,7 +166,7 @@ public static class BlazorModesTourFacts
     public static readonly GuideStop Caching = new("caching", "What it caches", BitIconName.Database, "What the worker caches, and what it leaves to the server",
         "Lists in the published worker name the files it skips, the ones it adds, and the requests only the server answers.",
         [
-            new GuideText("The worker caches the files the build lists in `service-worker-assets.js`, minus what you exclude. One worker serves both web hosts: `App.razor` registers it with `?host=server-web-project` (and `&circuit=true` under Blazor Server and Auto) and the standalone `index.html` without, so each caches only the files its host serves:"),
+            new GuideText("The worker caches the files the build lists in `service-worker-assets.js`, minus what you exclude. One worker serves both web hosts: `App.razor` registers it with `?host=server-web-project` and the standalone `index.html` without, so each caches only the files its host serves:"),
             new GuideCode(BlazorModesFacts.AssetLists),
             new GuideList(
                 "`assetsExclude` keeps big files no one needs offline out of the cache: the other Fluent themes' stylesheets, and the country flags, hundreds of images in bit BlazorUI Extras and thousands more in Assets' image sets.",

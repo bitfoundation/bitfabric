@@ -128,26 +128,18 @@ self.serverRenderedUrls = [
 // Recommended if the app uses PWA for benefits other than offline support, such as installability, push notifications, etc.
 // Demo: https://adminpanel.bitfabric.co/
 
-// Production and Test prerender (Server.Web's appsettings.Production.json and appsettings.Test.json), and Bswup gives this mode the
-// same settings as NoPrerender, so a host that doesn't runs as it did: the first visit gets the server's page, later ones the cached app.
-self.mode = 'InitialPrerender'; // If pre-rendering is enabled in the `Server.Web` configuration, this mode fetches the site's document only on the first load of the app.
+// self.mode = 'InitialPrerender'; // If pre-rendering is enabled in the `Server.Web` configuration, this mode fetches the site's document only on the first load of the app.
 // Useful for SEO-friendly apps, and to display content on the initial visit while files download. Subsequent visits avoid server pressure from pre-rendering.
-// Demo: https://bitfabric.co/
+// Demo: https://todo.bitfabric.co/
 
-// self.mode = 'AlwaysPrerender'; // If pre-rendering is enabled in the Server.Web configuration, this mode fetches the site's document on every load of the app.
+// Production and Test prerender (Server.Web's appsettings.Production.json and appsettings.Test.json), and the output cache and the
+// CDN keep the public pages (AppResponseCache), so every load shows the page's latest content at once while the app starts, and
+// costs the server no pre-render. A host that doesn't prerender gets the app shell, as with NoPrerender.
+self.mode = 'AlwaysPrerender'; // If pre-rendering is enabled in the Server.Web configuration, this mode fetches the site's document on every load of the app.
 // The reason behind fetching the document on every app load is that Blazor WebAssembly's runtime might takes some time to kick in on low-end mobile devices,
 // so if the user refreshes the page or visits a new page, it shows the pre-rendered document while the Blazor WebAssembly runtime is loading.
 // Downside: Increases server load due to frequent pre-rendering.
 // Demo: https://sales.bitfabric.co/
-
-// Blazor Server and Auto, which Server.Web's App.razor marks with circuit=true in this worker's address: their pages
-// carry the ticket a circuit starts with, and ASP.NET Core lets it live 5 minutes after the page is rendered, with no
-// setting to change it. A page this worker kept any longer could no longer start the app, so forcePrerender takes
-// every page from the server: pre-rendered with its data when Server.Web's WebAppRender.PrerenderEnabled is true, the
-// bare app shell when it's false. The kept copy is served only when the server can't answer.
-if (isServerHosted && new URL(self.location.href).searchParams.get('circuit') === 'true') {
-    self.forcePrerender = true;
-}
 
 self.enableCacheControl = false; // false means origin's cache headers are respected, true means service worker would manage the cache headers.
 

@@ -1,5 +1,6 @@
 @attribute [Route(PageUrls.NewProject)]
 @attribute [Route("{culture:nonfile?}" + PageUrls.NewProject)]
+@attribute [AppResponseCache(SharedMaxAge = 3600 * 24, MaxAge = 60 * 5)]
 @inherits AppPageBase
 @using Bit.Fabric.Client.Core.Components.Pages.Home.Parts
 
