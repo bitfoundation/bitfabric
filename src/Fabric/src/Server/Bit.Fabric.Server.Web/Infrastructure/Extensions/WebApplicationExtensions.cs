@@ -241,12 +241,13 @@ public static partial class WebApplicationExtensions
                 string.Join(", ", ReleaseNotesCatalog.All.Select(notes => $"[{notes.Version}]({{{{Origin}}}}/en-US{PageUrls.Release(notes.Version)})")),
                 StringComparison.Ordinal);
 
-            app.MapGet("/llms.txt", [AppResponseCache(SharedMaxAge = 3600 * 24 * 7)] async (HttpContext context, AbsoluteServerAddressProvider serverAddress) =>
+            app.MapGet("/llms.txt", [AppResponseCache(SharedMaxAge = 3600 * 24 * 7)] async (HttpContext context, AbsoluteServerAddressProvider serverAddress, TimeProvider timeProvider) =>
             {
                 context.Response.Headers.ContentType = "text/plain; charset=utf-8";
 
                 // bit Fabric's public MCP server is on the api's address, which an evaluating AI asks first (See PublicMcp).
-                var text = WithOrigin(llmsTxt, context).Replace("{{PublicMcp}}", PublicMcp.Address(serverAddress), StringComparison.Ordinal);
+                var text = WithOrigin(llmsTxt, context).Replace("{{PublicMcp}}", PublicMcp.Address(serverAddress), StringComparison.Ordinal)
+                    .Replace("{{MadeOn}}", EvaluationBrief.MadeOnLine(timeProvider.GetUtcNow()), StringComparison.Ordinal);
 
                 await context.Response.WriteAsync(text, context.RequestAborted);
             }).CacheOutput("AppResponseCachePolicy").WithTags("Sitemaps");
@@ -305,13 +306,13 @@ public static partial class WebApplicationExtensions
             }).CacheOutput("AppResponseCachePolicy").WithTags("Sitemaps");
 
             // The short brief an AI evaluating bit Fabric reads first, which llms.txt points to (See EvaluationBrief).
-            app.MapGet(EvaluationBrief.MarkdownUrl, [AppResponseCache(SharedMaxAge = 3600 * 24)] async (HttpContext context, IStringLocalizer<AppStrings> localizer, AbsoluteServerAddressProvider serverAddress) =>
+            app.MapGet(EvaluationBrief.MarkdownUrl, [AppResponseCache(SharedMaxAge = 3600 * 24)] async (HttpContext context, IStringLocalizer<AppStrings> localizer, AbsoluteServerAddressProvider serverAddress, TimeProvider timeProvider) =>
             {
                 CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = CultureInfoManager.DefaultCulture;
 
                 context.Response.Headers.ContentType = "text/plain; charset=utf-8";
 
-                await context.Response.WriteAsync(EvaluationBrief.Markdown(localizer, context.Request.GetBaseUrl(), PublicMcp.Address(serverAddress)), context.RequestAborted);
+                await context.Response.WriteAsync(EvaluationBrief.Markdown(localizer, context.Request.GetBaseUrl(), PublicMcp.Address(serverAddress), timeProvider.GetUtcNow()), context.RequestAborted);
             }).CacheOutput("AppResponseCachePolicy").WithTags("Sitemaps");
 
             // Every other public page as Markdown, made from what the page pre-renders (See PageMarkdown), and all of them in one
