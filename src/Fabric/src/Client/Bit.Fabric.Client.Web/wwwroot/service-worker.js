@@ -21,6 +21,8 @@ self.addEventListener('push', function (event) {
 
 });
 
+// A click on a real-time message's notification lands here too where a page can't show one itself, as on Chrome for
+// Android: Butil shows it through this worker there.
 function isAppRelativeUrl(pageUrl) {
     try {
         return new URL(pageUrl, self.registration.scope).href.startsWith(self.registration.scope);

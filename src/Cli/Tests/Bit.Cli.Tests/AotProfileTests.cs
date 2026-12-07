@@ -504,6 +504,14 @@ public class AotProfileTests
     }
 
     [TestMethod]
+    public void AnAppWithTheAiChat_Should_HaveBitBlazorUIAICompiledWhole_WithoutAskingForIt()
+    {
+        CollectionAssert.AreEqual(new[] { "Bit.BlazorUI.AI" }, AotProfileRun.IncludedAssemblies([], ["App", "Bit.BlazorUI", "Bit.BlazorUI.AI"]).ToArray());
+        CollectionAssert.AreEqual(new[] { "Bit.Bmage", "bit.blazorui.ai" }, AotProfileRun.IncludedAssemblies(["Bit.Bmage", "bit.blazorui.ai"], ["App", "Bit.Bmage", "Bit.BlazorUI.AI"]).ToArray());
+        CollectionAssert.AreEqual(new[] { "Bit.Bmage" }, AotProfileRun.IncludedAssemblies(["Bit.Bmage"], ["App", "Bit.Bmage", "Bit.BlazorUI"]).ToArray());
+    }
+
+    [TestMethod]
     public void AFileStep_Should_SplitAtTheFirstBar()
     {
         Assert.AreEqual(("photo.png", "input[accept='a|b']"), ProfileCollector.FileStep("file:photo.png|input[accept='a|b']"));
