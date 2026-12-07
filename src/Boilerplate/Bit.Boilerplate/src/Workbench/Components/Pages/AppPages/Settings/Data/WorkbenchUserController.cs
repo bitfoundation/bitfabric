@@ -19,6 +19,7 @@ namespace Boilerplate.Workbench.Components.Pages.AppPages.Settings.Data;
 public sealed class WorkbenchUserController(WorkbenchScenarioState scenarioState,
                                             SettingsSampleAccount account,
                                             WorkbenchScenarioSignOut signOut,
+                                            WorkbenchElevation elevation,
                                             IStringLocalizer<AppStrings> localizer)
     : WorkbenchStandIn(scenarioState, "settings"), IUserController
 {
@@ -144,16 +145,18 @@ public sealed class WorkbenchUserController(WorkbenchScenarioState scenarioState
     private TwoFactorAuthResponseDto Answer(string[]? recoveryCodes)
     {
         var isEnabled = account.IsTwoFactorEnabled;
-        var uri = isEnabled ? "" : $"otpauth://totp/{Uri.EscapeDataString("bit platform Boilerplate")}:{Uri.EscapeDataString(account.User.DisplayName ?? "")}?secret={account.AuthenticatorKey}&issuer={Uri.EscapeDataString("bit platform Boilerplate")}&digits=6";
+        // As the server's: the key goes only to a session that lately confirmed it's the user.
+        var showsKey = isEnabled is false && elevation.ElevatedUntil is not null;
+        var uri = showsKey is false ? "" : $"otpauth://totp/{Uri.EscapeDataString("bit platform Boilerplate")}:{Uri.EscapeDataString(account.User.DisplayName ?? "")}?secret={account.AuthenticatorKey}&issuer={Uri.EscapeDataString("bit platform Boilerplate")}&digits=6";
 
         return new()
         {
-            SharedKey = isEnabled ? "" : account.FormattedKey,
+            SharedKey = showsKey ? account.FormattedKey : "",
             AuthenticatorUri = uri,
             RecoveryCodes = recoveryCodes,
             RecoveryCodesLeft = recoveryCodes?.Length ?? account.RecoveryCodesLeft,
             IsTwoFactorEnabled = isEnabled,
-            QrCode = isEnabled ? "" : QrCodeOf(uri)
+            QrCode = showsKey ? QrCodeOf(uri) : ""
         };
     }
 

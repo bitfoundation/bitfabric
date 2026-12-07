@@ -4,7 +4,7 @@ namespace Bit.Fabric.Server.Api.Features.Licensing.Models;
 /// The trial of a project bit CLI made, by the id <c>bit new</c> writes into its bit.json, asked for with no sign-in. It
 /// belongs to no team: the codebase has it, whichever team later gets the project its license. Asked again, the same
 /// trial is given back rather than a new one, signed for the first commit it was first asked with, until
-/// <see cref="ProjectTrialsRetentionJobRunner"/> deletes it.
+/// <see cref="ProjectTrialsRetentionJobRunner"/> deletes it; asked under another id, that first commit gets none.
 /// </summary>
 public partial class ProjectTrial
 {

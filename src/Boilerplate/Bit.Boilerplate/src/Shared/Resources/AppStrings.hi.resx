@@ -827,6 +827,9 @@
   <data name="TfaConfigureAutAppVerifyButtonText" xml:space="preserve">
     <value>सत्यापित करें</value>
   </data>
+  <data name="TfaConfigureAutAppShowKeyButtonText" xml:space="preserve">
+    <value>QR कोड और कुंजी दिखाएँ</value>
+  </data>
   <data name="TfaRecoveryCodesHeader" xml:space="preserve">
     <value>रिकवरी</value>
   </data>

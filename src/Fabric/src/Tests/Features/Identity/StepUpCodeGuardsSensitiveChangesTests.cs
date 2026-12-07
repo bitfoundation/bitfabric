@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.SignalR;
 using Bit.Fabric.Server.Api.Infrastructure.SignalR;
 
@@ -47,9 +48,16 @@ public class StepUpCodeGuardsSensitiveChangesTests
         await Assert.ThrowsExactlyAsync<ForbiddenException>(() => userController.Delete(cancellationToken));
         Assert.IsTrue(await UserExists(server, userId), "A refused delete deleted the account.");
 
-        // Reading the two-factor settings stays open, or the settings page would ask for a code just to show them.
+        // Reading the two-factor settings stays open, or the settings page would ask for a code just to show them, but the
+        // authenticator key isn't in them: a code made from it is what turns two-factor on, with the right code or not.
         var twoFactorSettings = await userController.TwoFactorAuth(new(), cancellationToken);
-        Assert.IsFalse(string.IsNullOrWhiteSpace(twoFactorSettings.SharedKey));
+        Assert.IsFalse(twoFactorSettings.IsTwoFactorEnabled);
+        Assert.IsEmpty(twoFactorSettings.SharedKey ?? "");
+        Assert.IsEmpty(twoFactorSettings.AuthenticatorUri ?? "");
+        Assert.IsEmpty(twoFactorSettings.QrCode ?? "");
+
+        var authenticatorKey = await AuthenticatorKeyOf(server, userId);
+        await Assert.ThrowsExactlyAsync<ForbiddenException>(() => userController.TwoFactorAuth(new() { Enable = true, TwoFactorCode = TestAccountUtils.AuthenticatorCode(authenticatorKey) }, cancellationToken));
 
         // A passkey assertion that matches no stored credential fails the refresh rather than elevating the session.
         var storage = client.Services.GetRequiredService<IStorageService>();
@@ -65,16 +73,20 @@ public class StepUpCodeGuardsSensitiveChangesTests
         Assert.IsFalse(sentTo.SentToOtherDevices);
         Assert.IsFalse((await ReadCurrentSession(client)).Trusted, "A session opened with a mailed code is trusted with the next code.");
 
-        // A code from the authenticator key, which anyone signed in can read while two-factor is off, doesn't elevate...
+        // A code from the authenticator key doesn't elevate while two-factor is off...
         await Assert.ThrowsExactlyAsync<BadRequestException>(() => identityController.Refresh(new()
         {
             RefreshToken = refreshToken,
-            ElevatedAccessToken = TestAccountUtils.AuthenticatorCode(twoFactorSettings.SharedKey!)
+            ElevatedAccessToken = TestAccountUtils.AuthenticatorCode(authenticatorKey)
         }, cancellationToken));
 
-        // ...while the mailed code does, and adding a passkey then gets past the guard.
+        // ...while the mailed code does: the settings then show the key, and adding a passkey gets past the guard.
         var stepUpCode = await server.WaitForCapturedEmail(email, e => e.Kind is CapturedEmailKind.ElevatedAccess, cancellationToken);
         await client.AuthManager.RefreshToken(requestedBy: nameof(StepUpCodeGuardsSensitiveChanges), elevatedAccessToken: stepUpCode.Token);
+
+        var shownKey = (await userController.TwoFactorAuth(new(), cancellationToken)).SharedKey;
+        Assert.IsNotNull(shownKey);
+        Assert.AreEqual(authenticatorKey, shownKey.Replace(" ", "").ToUpperInvariant());
 
         var enrolment = await Assert.ThrowsAsync<Exception>(() => userController.CreateWebAuthnCredential(EmptyAttestation, cancellationToken));
         Assert.IsNotInstanceOfType<ForbiddenException>(enrolment, "An elevated session can't add a passkey.");
@@ -86,7 +98,7 @@ public class StepUpCodeGuardsSensitiveChangesTests
         var (twoFactorEmail, twoFactorUserId) = await TestAccountUtils.CreateAndSignIn(oldDevice, cancellationToken);
         var sessionOpenedWithAMailedCode = await ReadCurrentSession(oldDevice);
         await TestAccountUtils.SetPassword(server, twoFactorUserId, cancellationToken);
-        var (sharedKey, _) = await TestAccountUtils.EnableTwoFactor(oldDevice, cancellationToken);
+        var (sharedKey, _) = await TestAccountUtils.EnableTwoFactor(oldDevice, twoFactorEmail, cancellationToken);
 
         await using var phone = server.CreateAppClient();
         await TestAccountUtils.SignInWithTwoFactor(phone, twoFactorEmail, sharedKey, cancellationToken);
@@ -141,6 +153,18 @@ public class StepUpCodeGuardsSensitiveChangesTests
             }
         }
         """).RootElement;
+
+    /// <summary>The authenticator key the database holds for <paramref name="userId"/>, as whoever got it some other way would have it.</summary>
+    private static async Task<string> AuthenticatorKeyOf(AppTestServer server, Guid userId)
+    {
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+
+        var key = await userManager.GetAuthenticatorKeyAsync((await userManager.FindByIdAsync(userId.ToString()))!);
+        Assert.IsFalse(string.IsNullOrWhiteSpace(key), "Reading the two-factor settings made no authenticator key.");
+
+        return key;
+    }
 
     private async Task<bool> UserExists(AppTestServer server, Guid userId)
     {

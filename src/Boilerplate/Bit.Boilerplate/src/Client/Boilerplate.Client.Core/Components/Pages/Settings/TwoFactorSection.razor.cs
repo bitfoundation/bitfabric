@@ -56,6 +56,14 @@ public partial class TwoFactorSection
         NavigationManager.NavigateTo($"{PageUrls.SignIn}?return-url={Uri.EscapeDataString(ReturnUrl!)}");
     }
 
+    /// <summary>The key is shown only to an elevated session (See UserController.TwoFactorAuth).</summary>
+    private async Task ShowSharedKey()
+    {
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
+
+        await SendTwoFactorAuthRequest(new());
+    }
+
     private async Task EnableTwoFactorAuth()
     {
         if (string.IsNullOrWhiteSpace(verificationCode))
@@ -63,6 +71,9 @@ public partial class TwoFactorSection
             SnackBarService.Error(Localizer[nameof(AppStrings.TfaVerificationCodeRequiredMessage)]);
             return;
         }
+
+        // The elevated window may have closed while the authenticator app was being set up.
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
         // Strip spaces and hyphens
         var twoFactorCode = verificationCode.Replace(" ", string.Empty).Replace("-", string.Empty);
@@ -80,8 +91,7 @@ public partial class TwoFactorSection
 
     private async Task DisableTwoFactorAuth()
     {
-        // Anything that weakens the second factor needs elevated access on the server (See UserController.TwoFactorAuth);
-        // enabling does not, because it already requires a valid code from the authenticator.
+        // Every change to two-factor needs elevated access on the server (See UserController.TwoFactorAuth).
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
         var request = new TwoFactorAuthRequestDto { Enable = false };

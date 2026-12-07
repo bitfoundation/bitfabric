@@ -49,7 +49,11 @@ public partial class OAuthConsentTests : AppPageTest
 
         await Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.OAuthConsentTurnOnTwoFactor }).ClickAsync();
 
-        // The settings' two-factor section, where the test plays the authenticator app.
+        // The settings' two-factor section, which shows the key once the code mailed to her confirms it is her, and where
+        // the test plays the authenticator app.
+        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.TfaConfigureAutAppShowKeyButtonText }).ClickAsync();
+        var stepUpCode = await server.WaitForCapturedEmail(admin.Email, captured => captured.Kind is CapturedEmailKind.ElevatedAccess, cancellationToken);
+        await BitOtpInputUtils.FillOtpInputs(Page.Locator(".elevated-access"), stepUpCode.Token!);
         var qrLink = Page.Locator("a[href^='otpauth']").First;
         await qrLink.WaitForAsync();
         var authenticatorUri = await qrLink.GetAttributeAsync("href") ?? throw new InvalidOperationException("The otpauth link has no href.");

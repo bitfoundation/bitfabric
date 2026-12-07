@@ -787,6 +787,9 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
     <data name="TfaConfigureAutAppVerifyButtonText" xml:space="preserve">
     <value>Bekræft</value>
   </data>
+    <data name="TfaConfigureAutAppShowKeyButtonText" xml:space="preserve">
+    <value>Vis QR-kode og nøgle</value>
+  </data>
     <data name="TfaRecoveryCodesHeader" xml:space="preserve">
     <value>Gendannelse</value>
   </data>

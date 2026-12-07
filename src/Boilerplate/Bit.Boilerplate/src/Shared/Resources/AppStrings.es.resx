@@ -827,6 +827,9 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="TfaConfigureAutAppVerifyButtonText" xml:space="preserve">
     <value>Verificar</value>
   </data>
+  <data name="TfaConfigureAutAppShowKeyButtonText" xml:space="preserve">
+    <value>Mostrar el código QR y la clave</value>
+  </data>
   <data name="TfaRecoveryCodesHeader" xml:space="preserve">
     <value>Recuperación</value>
   </data>

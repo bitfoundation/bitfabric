@@ -374,17 +374,12 @@ public partial class UserController : AppControllerBase, IUserController
         var userId = User.GetUserId();
         var user = await userManager.FindByIdAsync(userId.ToString()) ?? throw new ResourceNotFoundException().WithData("Reason", "User not found.");
 
-        // The empty request is a READ - the settings page calls it on every visit to fetch the enrolment material and the
-        // recovery-code count - so the endpoint itself can't carry [Authorize(ELEVATED_ACCESS)] without prompting for a
-        // code every time the tab is opened. Everything that WEAKENS the second factor is gated here instead. Enabling is
-        // excluded because it already requires a valid TOTP code, which is stronger proof than elevation.
-        // Note the gate below is NOT what keeps the shared key safe once two factor is on - the read is deliberately
-        // ungated, so the response itself withholds the key instead. See the enrolment-material block further down.
-        var weakensTwoFactor = request.Enable is false || request.ResetSharedKey || request.ResetRecoveryCodes;
+        // The empty request is a READ - the settings page calls it on every visit to show the status and the recovery-code
+        // count - so the endpoint itself can't carry [Authorize(ELEVATED_ACCESS)]. Every change needs elevated access here
+        // instead, and so does the shared key: a code made from it is what turns two factor on.
+        var isElevated = User.GetElevatedSessionExpiresOn() > TimeProvider.GetUtcNow();
 
-        var elevatedSessionExpiresOn = User.GetElevatedSessionExpiresOn();
-
-        if (weakensTwoFactor && (elevatedSessionExpiresOn is null || elevatedSessionExpiresOn.Value <= TimeProvider.GetUtcNow()))
+        if ((request.Enable is not null || request.ResetSharedKey || request.ResetRecoveryCodes) && isElevated is false)
             throw new ForbiddenException().WithData("Reason", "Changing two factor authentication settings requires elevated access.");
 
         if (request.Enable is true)
@@ -439,7 +434,7 @@ public partial class UserController : AppControllerBase, IUserController
         var qrCodeBase64 = "";
         var authenticatorUri = "";
         var isTwoFactorEnabled = await userManager.GetTwoFactorEnabledAsync(user);
-        if (isTwoFactorEnabled is false)
+        if (isTwoFactorEnabled is false && isElevated)
         {
             sharedKey = FormatKey(unformattedKey);
             authenticatorUri = GenerateQrCodeUri(user.DisplayName!, unformattedKey);

@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 using System.Net.Http.Json;
+using System.Security.Cryptography;
 using Bit.Fabric.Shared.Features.Licensing.Dtos;
 using Bit.Fabric.Tests.Features.Identity;
 using Bit.Fabric.Tests.Features.Layout;
@@ -20,7 +21,7 @@ public class GrowthPageUITests : AppPageTest
         // A project made today, asked for as bit new asks, so the page has a figure whatever else the shared database holds.
         using (var api = server.CreateRawHttpClient())
         {
-            using var trial = await api.PostAsJsonAsync("api/v1/License/Trial", new TrialLicenseRequestDto { Project = Guid.NewGuid(), Name = "Contoso", Commit = "0123456789abcdef0123456789abcdef01234567" }, TestContext.CancellationToken);
+            using var trial = await api.PostAsJsonAsync("api/v1/License/Trial", new TrialLicenseRequestDto { Project = Guid.NewGuid(), Name = "Contoso", Commit = Convert.ToHexStringLower(RandomNumberGenerator.GetBytes(20)) }, TestContext.CancellationToken);
             trial.EnsureSuccessStatusCode();
         }
 
@@ -45,7 +46,7 @@ public class GrowthPageUITests : AppPageTest
 
         using (var api = server.CreateRawHttpClient())
         {
-            using var trial = await api.PostAsJsonAsync("api/v1/License/Trial", new TrialLicenseRequestDto { Project = Guid.NewGuid(), Name = name, Commit = "0123456789abcdef0123456789abcdef01234567" }, TestContext.CancellationToken);
+            using var trial = await api.PostAsJsonAsync("api/v1/License/Trial", new TrialLicenseRequestDto { Project = Guid.NewGuid(), Name = name, Commit = Convert.ToHexStringLower(RandomNumberGenerator.GetBytes(20)) }, TestContext.CancellationToken);
             trial.EnsureSuccessStatusCode();
         }
 

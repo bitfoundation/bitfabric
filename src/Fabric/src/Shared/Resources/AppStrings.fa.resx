@@ -787,6 +787,9 @@
     <data name="TfaConfigureAutAppVerifyButtonText" xml:space="preserve">
     <value>تأیید</value>
   </data>
+    <data name="TfaConfigureAutAppShowKeyButtonText" xml:space="preserve">
+    <value>نمایش کد QR و کلید</value>
+  </data>
     <data name="TfaRecoveryCodesHeader" xml:space="preserve">
     <value>بازیابی</value>
   </data>
