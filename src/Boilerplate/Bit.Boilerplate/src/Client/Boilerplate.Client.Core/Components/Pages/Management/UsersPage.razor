@@ -78,7 +78,8 @@
                                 SecondaryText="@(selectedUser.DisplayUserName != selectedUser.DisplayName ? selectedUser.DisplayUserName : null)"
                                 TertiaryText="@selectedUser.GetLastSeenOn(TimeProvider.GetUtcNow(), Localizer, TimeZoneService)"
                                 ImageUrl="@selectedUser.GetProfileImageUrl(AbsoluteServerAddress)"
-                                Presence="@selectedUser.GetPresence(TimeProvider.GetUtcNow())" />
+                                Presence="@selectedUser.GetPresence(TimeProvider.GetUtcNow())"
+                                Classes="@(new() { PrimaryTextContainer = "user-text", SecondaryTextContainer = "user-text" })" />
                     <BitSpacer />
                     <BitStack Horizontal FitWidth Wrap Gap="0.5rem" VerticalAlign="BitAlignment.Center">
                         <BitButton AutoLoading IconOnly

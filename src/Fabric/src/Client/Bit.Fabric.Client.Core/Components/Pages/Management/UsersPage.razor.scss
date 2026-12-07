@@ -20,6 +20,9 @@
         overflow: hidden;
         white-space: nowrap;
         text-overflow: ellipsis;
+        // A phone number or an email reads left to right on a right-to-left page, its + in front.
+        unicode-bidi: plaintext;
+        text-align: match-parent;
     }
 
     .details-persona {
