@@ -9,6 +9,7 @@ section {
     --bit-Chart-series-color-3: #{$bit-color-success};
     --bit-Chart-series-color-4: #{$bit-color-warning};
     --bit-Chart-series-color-5: #{$bit-color-severe-warning};
+    --bit-Chart-surface-color: #{$bit-color-background-primary};
 }
 
 ::deep .data-source {
