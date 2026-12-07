@@ -101,8 +101,10 @@ public partial class WebAccountSecurityJourneyTests : AppTestBase
     {
         await ClickAppMenuItem(page, AppStrings.SignOut);
 
-        // SignOutConfirmDialog's OK: the menu's own "Sign out" closed with the menu, and role lookups skip hidden elements.
-        await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.SignOut, Exact = true }).ClickAsync();
+        // SignOutConfirmDialog's OK, looked up in the dialog: on Blazor Server the menu's own "Sign out" is still there until
+        // the round trip that closes the menu, and the dialog only after the one that opens it.
+        await page.GetByRole(AriaRole.Alertdialog, new() { Name = AppStrings.SignOut })
+                  .GetByRole(AriaRole.Button, new() { Name = AppStrings.SignOut, Exact = true }).ClickAsync();
 
         await Expect(page.GetByRole(AriaRole.Link, new() { Name = AppStrings.SignIn }).First).ToBeVisibleAsync();
     }

@@ -54,6 +54,26 @@ public abstract class AppTestBase : AppPageTest
     }
 
     /// <summary>
+    /// Blazor Auto runs a first visit on the server, where what runs only in the browser, such as BevTools outside
+    /// Development, does not. Once the browser has stored the WebAssembly app, this reloads the page, which then runs on
+    /// it. A page that isn't Blazor Auto is left as it is.
+    /// </summary>
+    protected async Task ReloadOnWebAssembly(IPage page)
+    {
+        var html = await (await page.APIRequest.GetAsync(page.Url)).TextAsync();
+
+        if (html.Contains("\"type\":\"auto\"", StringComparison.Ordinal) is false)
+            return;
+
+        // Blazor keeps the hash of the WebAssembly app it downloaded under keys starting with blazor-resource-hash, which tell the next visit to start WebAssembly.
+        await page.WaitForFunctionAsync("() => Object.keys(localStorage).some(k => k.startsWith('blazor-resource-hash'))", null,
+                                        new() { Timeout = (float)TimeSpan.FromMinutes(2).TotalMilliseconds });
+
+        await page.ReloadAsync();
+        await WaitUntilInteractive(page);
+    }
+
+    /// <summary>
     /// Picks <paramref name="cultureName"/> from the header's language menu, the way a user does. On a hybrid app it
     /// also puts that culture in storage, which a link's own culture later has to outrank.
     /// </summary>
