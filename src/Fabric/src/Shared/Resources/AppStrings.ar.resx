@@ -784,6 +784,9 @@
   <data name="TfaConfigureAutAppVerifyButtonText" xml:space="preserve">
     <value>التحقق</value>
   </data>
+  <data name="TfaConfigureAutAppShowKeyButtonText" xml:space="preserve">
+    <value>إظهار رمز QR والمفتاح</value>
+  </data>
   <data name="TfaRecoveryCodesHeader" xml:space="preserve">
     <value>الاسترداد</value>
   </data>

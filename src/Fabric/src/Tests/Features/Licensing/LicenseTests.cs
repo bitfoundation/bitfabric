@@ -64,7 +64,7 @@ public class LicenseTests
         var commit = NewCommit();
 
         var ciTrial = Verify(server, (await licenses.Trial(new() { Project = fromCi, Name = "Contoso", Commit = commit, Ci = "github-actions" }, TestContext.CancellationToken)).License);
-        var trial = Verify(server, (await licenses.Trial(new() { Project = outsideCi, Name = "Contoso", Commit = commit }, TestContext.CancellationToken)).License);
+        var trial = Verify(server, (await licenses.Trial(new() { Project = outsideCi, Name = "Contoso", Commit = NewCommit() }, TestContext.CancellationToken)).License);
 
         Assert.AreEqual("trial", ciTrial.GetProperty("plan").GetString());
         Assert.AreEqual(trial.GetProperty("expires").GetDateTimeOffset() - trial.GetProperty("issued").GetDateTimeOffset(),
@@ -79,6 +79,30 @@ public class LicenseTests
         await using var scope = server.ApiApp.Services.CreateAsyncScope();
         var status = scope.ServiceProvider.GetRequiredService<IProjectLicenseStatus>();
         Assert.IsTrue(await status.IsLicensed(fromCi, TestContext.CancellationToken), "It allows what any trial allows.");
+    }
+
+    /// <summary>
+    /// A codebase gets one trial, by its first commit (bitfabric-internal/specs/product.md): the same first commit under a new
+    /// id in bit.json gets none, nor does a first commit a License names, while the same id still gets its own trial back.
+    /// </summary>
+    [TestMethod]
+    public async Task AFirstCommit_Should_GetOneTrial_WhateverIdItComesWith()
+    {
+        await using var server = await StartServer();
+        var email = await TestUsers.SignUp(server, TestContext.CancellationToken);
+        await using var client = await SignIn(server, email);
+        var licenses = client.GetController<ILicenseController>();
+        var project = Guid.NewGuid();
+        var commit = NewCommit();
+
+        var trial = await licenses.Trial(new() { Project = project, Name = "Contoso", Commit = commit }, TestContext.CancellationToken);
+        Assert.AreEqual(trial.License, (await licenses.Trial(new() { Project = project, Name = "Contoso", Commit = commit }, TestContext.CancellationToken)).License);
+        await Assert.ThrowsExactlyAsync<ConflictException>(() => licenses.Trial(new() { Project = Guid.NewGuid(), Name = "Contoso", Commit = commit }, TestContext.CancellationToken));
+
+        var licensedCommit = NewCommit();
+        var team = await CreateTeam(client, "Contoso Labs");
+        await licenses.Issue(new() { Project = Guid.NewGuid(), Name = "Contoso", Commit = licensedCommit, TeamId = team }, TestContext.CancellationToken);
+        await Assert.ThrowsExactlyAsync<ConflictException>(() => licenses.Trial(new() { Project = Guid.NewGuid(), Name = "Contoso", Commit = licensedCommit }, TestContext.CancellationToken));
     }
 
     /// <summary>

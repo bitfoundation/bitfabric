@@ -784,6 +784,9 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="TfaConfigureAutAppVerifyButtonText" xml:space="preserve">
     <value>Verifizieren</value>
   </data>
+  <data name="TfaConfigureAutAppShowKeyButtonText" xml:space="preserve">
+    <value>QR-Code und Schlüssel anzeigen</value>
+  </data>
   <data name="TfaRecoveryCodesHeader" xml:space="preserve">
     <value>Wiederherstellung</value>
   </data>

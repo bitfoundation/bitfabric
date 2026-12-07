@@ -3,9 +3,9 @@ using OtpNet;
 namespace Bit.Fabric.Tests.Features.Identity;
 
 /// <summary>
-/// Two-factor sign-in as a user meets it in a real browser: she sets up an authenticator app, is asked for its code at
-/// her next sign-in, can step back from that question, and once signed in with both factors can turn two-factor off and
-/// delete her account without being asked for another code.
+/// Two-factor sign-in as a user meets it in a real browser: she sets up an authenticator app once the code mailed to her
+/// confirms it is her, is asked for its code at her next sign-in, can step back from that question, and once signed in
+/// with both factors can turn two-factor off and delete her account without being asked for another code.
 /// </summary>
 [TestClass, TestCategory("UITest"), Retry(2)]
 public class TwoFactorSignInInTheBrowserTests : AppPageTest
@@ -22,8 +22,13 @@ public class TwoFactorSignInInTheBrowserTests : AppPageTest
         // A new account with a password, signed in on the sign-in page.
         var user = await TestUser.CreateAndSignIn(Page, server, cancellationToken);
 
-        // She sets up an authenticator app. The test plays the app: it reads the shared key from the QR code's link.
+        // She sets up an authenticator app, whose key shows once the code mailed to her confirms it is her. The test plays
+        // the app: it reads the shared key from the QR code's link.
         await Page.GoToInApp($"{PageUrls.Settings}/{PageUrls.SettingsSections.Tfa}");
+        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.TfaConfigureAutAppShowKeyButtonText }).ClickAsync();
+        var stepUpCode = await server.WaitForCapturedEmail(user.Email, e => e.Kind is CapturedEmailKind.ElevatedAccess, cancellationToken);
+        await BitOtpInputUtils.FillOtpInputs(Page.Locator(".elevated-access"), stepUpCode.Token!);
+
         var qrCodeLink = await Page.Locator("a[href^='otpauth']").First.GetAttributeAsync("href") ?? "";
         var sharedKey = Regex.Match(qrCodeLink, "secret=([^&]+)").Groups[1].Value;
         Assert.IsFalse(string.IsNullOrWhiteSpace(sharedKey), $"No shared key in the QR code's link '{qrCodeLink}'.");
@@ -65,8 +70,8 @@ public class TwoFactorSignInInTheBrowserTests : AppPageTest
         await Expect(Page).ToHaveTitleAsync(AppStrings.NotAuthorizedPageTitle);
 
         var emails = server.ApiApp.Services.GetRequiredService<EmailCaptureStore>().Captured;
-        Assert.DoesNotContain(email => email.IsTo(user.Email) && email.Kind is CapturedEmailKind.ElevatedAccess, emails,
-            "A code was sent to confirm it was her, though she had just signed in with both factors.");
+        Assert.ContainsSingle(email => email.IsTo(user.Email) && email.Kind is CapturedEmailKind.ElevatedAccess, emails,
+            "Another code was sent to confirm it was her, though she had just signed in with both factors.");
     }
 
     /// <summary>

@@ -827,6 +827,9 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="TfaConfigureAutAppVerifyButtonText" xml:space="preserve">
     <value>Verify</value>
   </data>
+    <data name="TfaConfigureAutAppShowKeyButtonText" xml:space="preserve">
+    <value>Show QR code and key</value>
+  </data>
     <data name="TfaRecoveryCodesHeader" xml:space="preserve">
     <value>Recovery</value>
   </data>

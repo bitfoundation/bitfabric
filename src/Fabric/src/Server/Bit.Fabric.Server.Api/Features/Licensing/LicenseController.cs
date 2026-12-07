@@ -36,6 +36,11 @@ public partial class LicenseController : AppControllerBase, ILicenseController
         if (await DbContext.IssuedLicenses.IgnoreQueryFilters().AnyAsync(license => license.Project!.BitProjectId == request.Project, cancellationToken))
             throw new ConflictException(Localizer[nameof(AppStrings.LicenseProjectAlreadyLicensed)]);
 
+        // A codebase gets one trial, by its first commit, whatever id its bit.json names.
+        if (await DbContext.ProjectTrials.AnyAsync(trial => trial.FirstCommit == commit, cancellationToken)
+            || await DbContext.IssuedLicenses.IgnoreQueryFilters().AnyAsync(license => license.FirstCommit == commit, cancellationToken))
+            throw new ConflictException(Localizer[nameof(AppStrings.LicenseProjectAlreadyLicensed)]);
+
         var now = LicenseSigner.ToSeconds(TimeProvider.GetUtcNow());
         var expires = now.AddDays(AppSettings.Licensing.TrialDays);
 

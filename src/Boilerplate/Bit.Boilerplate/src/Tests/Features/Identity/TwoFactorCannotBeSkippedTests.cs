@@ -6,8 +6,8 @@ namespace Boilerplate.Tests.Features.Identity;
 
 /// <summary>
 /// With two-factor on, nothing signs the account in without the second factor: not the password, not a one-time code,
-/// not a mailed second-factor code used twice, not a password reset. The authenticator's key is shown only while it is
-/// being set up, and a two-factor session stays one after its token is refreshed.
+/// not a mailed second-factor code used twice, not a password reset. The authenticator's key is shown only to a stepped-up
+/// session while it is being set up, and a two-factor session stays one after its token is refreshed.
 /// </summary>
 [TestClass]
 public class TwoFactorCannotBeSkippedTests
@@ -32,20 +32,20 @@ public class TwoFactorCannotBeSkippedTests
         var authorizationService = client.Services.GetRequiredService<IAuthorizationService>();
         async Task<bool> IsATwoFactorSession() => await authorizationService.IsAuthorized((await authManager.GetAuthenticationStateAsync()).User, AuthPolicies.TFA_ENABLED);
 
-        // While two-factor is off, the key, its link and its QR code are there to set an authenticator app up with...
+        // While two-factor is off, a stepped-up session gets the key, its link and its QR code to set an authenticator app up with...
+        await TestAccountUtils.Elevate(client, email, cancellationToken);
         var beforeEnrolment = await userController.TwoFactorAuth(new(), cancellationToken);
         Assert.IsFalse(string.IsNullOrWhiteSpace(beforeEnrolment.SharedKey));
         Assert.IsFalse(string.IsNullOrWhiteSpace(beforeEnrolment.AuthenticatorUri));
         Assert.IsFalse(string.IsNullOrWhiteSpace(beforeEnrolment.QrCode));
 
         // ...and resetting the key gives a new one to set the app up again with.
-        await TestAccountUtils.Elevate(client, email, cancellationToken);
         var afterReset = await userController.TwoFactorAuth(new() { ResetSharedKey = true }, cancellationToken);
         Assert.IsFalse(string.IsNullOrWhiteSpace(afterReset.SharedKey));
         Assert.AreNotEqual(beforeEnrolment.SharedKey, afterReset.SharedKey);
 
         await TestAccountUtils.SetPassword(server, userId, cancellationToken);
-        var (sharedKey, recoveryCodes) = await TestAccountUtils.EnableTwoFactor(client, cancellationToken);
+        var (sharedKey, recoveryCodes) = await TestAccountUtils.EnableTwoFactor(client, email, cancellationToken);
 
         // Once it is on, the key is never shown again: it is the second factor itself, and a stolen access token could
         // otherwise read it and make codes forever.
