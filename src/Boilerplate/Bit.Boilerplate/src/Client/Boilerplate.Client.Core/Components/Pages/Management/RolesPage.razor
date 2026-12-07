@@ -13,35 +13,47 @@
 
 <section class="roles-page @(selectedRole is null ? null : "has-selection")">
     <BitCard Class="list-pane" NoShadow>
-        <AppPagedList @ref="rolesList"
-                      TItem="RoleDto"
-                      Selectable SearchShortcut
-                      Load="LoadRoles"
-                      KeySelector="r => r.Id.ToString()"
-                      SelectedItem="selectedRole"
-                      SelectedItemChanged="WrapHandled(async (RoleDto? role) => await SelectRole(role))"
-                      EmptyIconName="@BitIconName.Group"
-                      AriaLabel="@Localizer[nameof(AppStrings.UserGroups)]"
-                      EmptyText="@Localizer[nameof(AppStrings.NoRoleMessage)]"
-                      SearchPlaceholder="@Localizer[nameof(AppStrings.SearchRolesPlaceholder)]">
-            <ToolbarContent>
-                <BitButton IconOnly
-                           Variant="BitVariant.Text"
-                           IconName="@BitIconName.Add"
-                           OnClick="WrapHandled(() => { newRoleName = null; isNewRoleDialogOpen = true; })"
-                           Title="@Localizer[nameof(AppStrings.AddRole)]"
-                           AriaLabel="@Localizer[nameof(AppStrings.AddRole)]" />
-                <BitButton AutoLoading IconOnly
-                           Variant="BitVariant.Text"
-                           IconName="@BitIconName.Refresh"
-                           OnClick="WrapHandled(RefreshData)"
-                           Title="@Localizer[nameof(AppStrings.Refresh)]"
-                           AriaLabel="@Localizer[nameof(AppStrings.Refresh)]" />
-            </ToolbarContent>
-            <CountTemplate Context="count">
-                <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@(count == 1 ? Localizer[nameof(AppStrings.OneUserGroup)] : Localizer[nameof(AppStrings.UserGroupsCount), count])</BitText>
-            </CountTemplate>
-            <RowTemplate Context="role">
+        <BitStack Horizontal AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.5rem">
+            <BitSearchBox @ref="searchBox"
+                          @bind-Value="searchText"
+                          Immediate DebounceTime="300"
+                          OnChange="WrapHandled(async (string? _) => await rolesList.RefreshDataAsync(() => rolesCount))"
+                          Placeholder="@Localizer[nameof(AppStrings.SearchRolesPlaceholder)]"
+                          AriaLabel="@Localizer[nameof(AppStrings.SearchRolesPlaceholder)]"
+                          Styles="@(new() { Root = "flex-grow:1;min-width:0" })" />
+            <BitButton IconOnly
+                       Variant="BitVariant.Text"
+                       IconName="@BitIconName.Add"
+                       OnClick="WrapHandled(() => { newRoleName = null; isNewRoleDialogOpen = true; })"
+                       Title="@Localizer[nameof(AppStrings.AddRole)]"
+                       AriaLabel="@Localizer[nameof(AppStrings.AddRole)]" />
+            <BitButton AutoLoading IconOnly
+                       Variant="BitVariant.Text"
+                       IconName="@BitIconName.Refresh"
+                       OnClick="WrapHandled(RefreshData)"
+                       Title="@Localizer[nameof(AppStrings.Refresh)]"
+                       AriaLabel="@Localizer[nameof(AppStrings.Refresh)]" />
+        </BitStack>
+
+        <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground" Class="list-count" aria-live="polite">
+            @if (rolesCount is not null)
+            {
+                @(rolesCount == 1 ? Localizer[nameof(AppStrings.OneUserGroup)] : Localizer[nameof(AppStrings.UserGroupsCount), rolesCount])
+            }
+        </BitText>
+
+        <BitVirtualize @ref="rolesList"
+                       TItem="RoleDto"
+                       ItemsProvider="LoadRoles"
+                       ItemSize="56"
+                       ItemKey="r => r.Id"
+                       Role="listbox"
+                       ItemRole="option"
+                       ItemAttributes="RoleRowAttributes"
+                       AriaLabel="@Localizer[nameof(AppStrings.UserGroups)]"
+                       Class="list"
+                       Classes="@(new() { Item = "row" })">
+            <ItemTemplate Context="role">
                 <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.75rem">
                     <BitPersona Size="BitPersonaSize.Size40"
                                 PrimaryText="@role.Name"
@@ -53,19 +65,24 @@
                         <BitTag Size="BitSize.Small" Variant="BitVariant.Outline" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.BuiltInUserGroup)]</BitTag>
                     }
                 </BitStack>
-            </RowTemplate>
-        </AppPagedList>
+            </ItemTemplate>
+            <PlaceholderTemplate>
+                <BitStack Horizontal VerticalAlign="BitAlignment.Center" Class="row-placeholder">
+                    <BitShimmer Circle Height="2.5rem" Width="2.5rem" />
+                    <BitShimmer Height="0.75rem" Width="60%" />
+                </BitStack>
+            </PlaceholderTemplate>
+            <EmptyTemplate>
+                <BitEmptyState IconName="@(string.IsNullOrWhiteSpace(searchText) ? BitIconName.Group : BitIconName.SearchIssue)"
+                               Title="@(string.IsNullOrWhiteSpace(searchText) ? Localizer[nameof(AppStrings.NoRoleMessage)] : Localizer[nameof(AppStrings.NothingMatchesSearch), searchText.Trim()])" />
+            </EmptyTemplate>
+        </BitVirtualize>
     </BitCard>
 
     <BitCard Class="details-pane" NoShadow>
         @if (selectedRole is null)
         {
-            <BitStack Alignment="BitAlignment.Center" Gap="0.75rem" Class="no-selection">
-                <BitIcon IconName="@BitIconName.Group" Size="BitSize.Large" Color="BitColor.TertiaryForeground" />
-                <BitText Typography="BitTypography.Body1" Color="BitColor.SecondaryForeground" Align="BitTextAlign.Center">
-                    @Localizer[nameof(AppStrings.PickAUserGroup)]
-                </BitText>
-            </BitStack>
+            <BitEmptyState IconName="@BitIconName.Group" Title="@Localizer[nameof(AppStrings.PickAUserGroup)]" Class="no-selection" />
         }
         else
         {
@@ -85,7 +102,7 @@
                                 PrimaryText="@selectedRole.Name"
                                 SecondaryText="@(isBuiltIn ? Localizer[nameof(AppStrings.BuiltInUserGroupHint)] : null)" />
                     <BitSpacer />
-                    <BitStack Horizontal FitWidth Wrap Gap="0.5rem" VerticalAlign="BitAlignment.Center">
+                    <BitStack Horizontal FitWidth AutoHeight Wrap Gap="0.5rem" VerticalAlign="BitAlignment.Center">
                         <BitButton AutoLoading IconOnly
                                    Variant="BitVariant.Text"
                                    IconName="@BitIconName.Refresh"
@@ -108,54 +125,74 @@
                     </BitStack>
                 </BitStack>
 
-                <BitPivot @key="selectedRole.Id">
+                <BitPivot @key="selectedRole.Id" Classes="@(new() { Root = "details-tabs", Body = "details-tabs-body" })">
                     <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.Members)]" Key="members">
                         <div class="tab-list">
-                            <AppPagedList @ref="membersList"
-                                          TItem="UserDto"
-                                          Load="LoadMembers"
-                                          KeySelector="u => u.Id.ToString()"
-                                          AriaLabel="@Localizer[nameof(AppStrings.Members)]"
-                                          EmptyText="@Localizer[nameof(AppStrings.NoOneIsInThisUserGroup)]"
-                                          SearchPlaceholder="@Localizer[nameof(AppStrings.SearchRoleUsersPlaceholder)]">
-                                <ToolbarContent>
-                                    <BitButton Variant="BitVariant.Outline"
-                                               IconName="@BitIconName.AddFriend"
-                                               OnClick="WrapHandled(() => { isAddMembersDialogOpen = true; })">
-                                        @Localizer[nameof(AppStrings.AddMembers)]
-                                    </BitButton>
-                                    <BitButton IconOnly
-                                               Variant="BitVariant.Text"
-                                               Color="BitColor.Error"
-                                               IconName="@BitIconName.RemoveFrom"
-                                               OnClick="WrapHandled(() => { isRemoveRoleFromAllUsersDialogOpen = true; })"
-                                               Title="@Localizer[nameof(AppStrings.RemoveRoleFromAllUsers)]"
-                                               AriaLabel="@Localizer[nameof(AppStrings.RemoveRoleFromAllUsers)]" />
-                                </ToolbarContent>
-                                <CountTemplate Context="count">
-                                    <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@(count == 1 ? Localizer[nameof(AppStrings.OneMember)] : Localizer[nameof(AppStrings.MembersCount), count])</BitText>
-                                </CountTemplate>
-                                <RowTemplate Context="user">
+                            <BitStack Horizontal AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.5rem">
+                                <BitSearchBox @bind-Value="membersSearchText"
+                                              Immediate DebounceTime="300"
+                                              OnChange="WrapHandled(async (string? _) => await membersList!.RefreshDataAsync(() => membersCount))"
+                                              Placeholder="@Localizer[nameof(AppStrings.SearchRoleUsersPlaceholder)]"
+                                              AriaLabel="@Localizer[nameof(AppStrings.SearchRoleUsersPlaceholder)]"
+                                              Styles="@(new() { Root = "flex-grow:1;min-width:0" })" />
+                                <BitButton Variant="BitVariant.Outline"
+                                           IconName="@BitIconName.AddFriend"
+                                           OnClick="WrapHandled(() => { isAddMembersDialogOpen = true; })">
+                                    @Localizer[nameof(AppStrings.AddMembers)]
+                                </BitButton>
+                                <BitButton IconOnly
+                                           Variant="BitVariant.Text"
+                                           Color="BitColor.Error"
+                                           IconName="@BitIconName.RemoveFrom"
+                                           OnClick="WrapHandled(() => { isRemoveRoleFromAllUsersDialogOpen = true; })"
+                                           Title="@Localizer[nameof(AppStrings.RemoveRoleFromAllUsers)]"
+                                           AriaLabel="@Localizer[nameof(AppStrings.RemoveRoleFromAllUsers)]" />
+                            </BitStack>
+
+                            <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground" Class="list-count" aria-live="polite">
+                                @if (membersCount is not null)
+                                {
+                                    @(membersCount == 1 ? Localizer[nameof(AppStrings.OneMember)] : Localizer[nameof(AppStrings.MembersCount), membersCount])
+                                }
+                            </BitText>
+
+                            <BitVirtualize @ref="membersList"
+                                           TItem="UserDto"
+                                           ItemsProvider="LoadMembers"
+                                           ItemSize="56"
+                                           ItemKey="u => u.Id"
+                                           AriaLabel="@Localizer[nameof(AppStrings.Members)]"
+                                           Class="list"
+                                           Classes="@(new() { Item = "row member-row" })">
+                                <ItemTemplate Context="user">
                                     @{
                                         var removeLabel = Localizer[nameof(AppStrings.RemoveUserFromGroupTitle), user.DisplayName ?? ""];
                                     }
-                                    <BitStack Horizontal VerticalAlign="BitAlignment.Center" Class="member-row">
-                                        <BitPersona Size="BitPersonaSize.Size40"
-                                                    PrimaryText="@user.DisplayName"
-                                                    SecondaryText="@(user.DisplayUserName != user.DisplayName ? user.DisplayUserName : null)"
-                                                    ImageUrl="@user.GetProfileImageUrl(AbsoluteServerAddress)"
-                                                    Presence="@user.GetPresence(TimeProvider.GetUtcNow())"
-                                                    Classes="@(new() { Root = "list-persona", DetailsContainer = "list-persona-details", PrimaryTextContainer = "role-text", SecondaryTextContainer = "role-text" })" />
-                                        <BitSpacer />
-                                        <BitButton AutoLoading IconOnly
-                                                   Variant="BitVariant.Text"
-                                                   IconName="@BitIconName.Cancel"
-                                                   OnClick="WrapHandled(() => RemoveMember(user))"
-                                                   Title="@removeLabel"
-                                                   AriaLabel="@removeLabel" />
+                                    <BitPersona Size="BitPersonaSize.Size40"
+                                                PrimaryText="@user.DisplayName"
+                                                SecondaryText="@(user.DisplayUserName != user.DisplayName ? user.DisplayUserName : null)"
+                                                ImageUrl="@user.GetProfileImageUrl(AbsoluteServerAddress)"
+                                                Presence="@user.GetPresence(TimeProvider.GetUtcNow())"
+                                                Classes="@(new() { Root = "list-persona", DetailsContainer = "list-persona-details", PrimaryTextContainer = "role-text", SecondaryTextContainer = "role-text" })" />
+                                    <BitSpacer />
+                                    <BitButton AutoLoading IconOnly
+                                               Variant="BitVariant.Text"
+                                               IconName="@BitIconName.Cancel"
+                                               OnClick="WrapHandled(() => RemoveMember(user))"
+                                               Title="@removeLabel"
+                                               AriaLabel="@removeLabel" />
+                                </ItemTemplate>
+                                <PlaceholderTemplate>
+                                    <BitStack Horizontal VerticalAlign="BitAlignment.Center" Class="row-placeholder">
+                                        <BitShimmer Circle Height="2.5rem" Width="2.5rem" />
+                                        <BitShimmer Height="0.75rem" Width="60%" />
                                     </BitStack>
-                                </RowTemplate>
-                            </AppPagedList>
+                                </PlaceholderTemplate>
+                                <EmptyTemplate>
+                                    <BitEmptyState IconName="@(string.IsNullOrWhiteSpace(membersSearchText) ? BitIconName.People : BitIconName.SearchIssue)"
+                                                   Title="@(string.IsNullOrWhiteSpace(membersSearchText) ? Localizer[nameof(AppStrings.NoOneIsInThisUserGroup)] : Localizer[nameof(AppStrings.NothingMatchesSearch), membersSearchText.Trim()])" />
+                                </EmptyTemplate>
+                            </BitVirtualize>
                         </div>
                     </BitPivotItem>
                     <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.Features)]" Key="features">
@@ -263,9 +300,11 @@
            CancelText="@Localizer[nameof(AppStrings.Cancel)]"
            Title="@Localizer[nameof(AppStrings.AddRole)]"
            MinWidth="min(100%, 24rem)">
-    <BitTextField @bind-Value="newRoleName"
-                  Immediate DebounceTime="300"
-                  Label="@Localizer[nameof(AppStrings.RoleName)]" />
+    <div class="dialog-body">
+        <BitTextField @bind-Value="newRoleName"
+                      Immediate DebounceTime="300"
+                      Label="@Localizer[nameof(AppStrings.RoleName)]" />
+    </div>
 </BitDialog>
 
 <BitDialog @bind-IsOpen="isRenameDialogOpen"
@@ -275,9 +314,11 @@
            CancelText="@Localizer[nameof(AppStrings.Cancel)]"
            Title="@Localizer[nameof(AppStrings.EditRole)]"
            MinWidth="min(100%, 24rem)">
-    <BitTextField @bind-Value="editRoleName"
-                  Immediate DebounceTime="300"
-                  Label="@Localizer[nameof(AppStrings.RoleName)]" />
+    <div class="dialog-body">
+        <BitTextField @bind-Value="editRoleName"
+                      Immediate DebounceTime="300"
+                      Label="@Localizer[nameof(AppStrings.RoleName)]" />
+    </div>
 </BitDialog>
 
 <BitDialog @bind-IsOpen="isAddMembersDialogOpen"
@@ -288,41 +329,57 @@
            Subtitle="@selectedRole?.Name"
            Width="min(100%, 32rem)"
            Height="min(100%, 36rem)">
-    <div class="dialog-list">
+    <div class="dialog-body dialog-list">
         @if (selectedRole is not null)
         {
-            <AppPagedList @ref="nonMembersList"
-                          TItem="UserDto"
-                          Load="LoadNonMembers"
-                          KeySelector="u => u.Id.ToString()"
-                          AriaLabel="@Localizer[nameof(AppStrings.AddMembers)]"
-                          EmptyText="@Localizer[nameof(AppStrings.EveryoneIsInThisUserGroup)]"
-                          SearchPlaceholder="@Localizer[nameof(AppStrings.SearchUsersPlaceholder)]">
-                <RowTemplate Context="user">
+            <BitSearchBox @bind-Value="nonMembersSearchText"
+                          Immediate DebounceTime="300"
+                          OnChange="WrapHandled(async (string? _) => { addedUsers.Clear(); await nonMembersList!.RefreshDataAsync(() => nonMembersCount); })"
+                          Placeholder="@Localizer[nameof(AppStrings.SearchUsersPlaceholder)]"
+                          AriaLabel="@Localizer[nameof(AppStrings.SearchUsersPlaceholder)]" />
+
+            <BitVirtualize @ref="nonMembersList"
+                           TItem="UserDto"
+                           ItemsProvider="LoadNonMembers"
+                           ItemSize="56"
+                           ItemKey="u => u.Id"
+                           AriaLabel="@Localizer[nameof(AppStrings.AddMembers)]"
+                           Class="list"
+                           Classes="@(new() { Item = "row member-row" })">
+                <IndexedItemTemplate Context="row">
                     @{
+                        var user = row.Item;
                         var addLabel = Localizer[nameof(AppStrings.AddUserToGroupTitle), user.DisplayName ?? ""];
-                        var isAdded = addedUserIds.Contains(user.Id);
+                        var isAdded = addedUsers.ContainsKey(row.Index);
                     }
-                    <BitStack Horizontal VerticalAlign="BitAlignment.Center" Class="member-row">
-                        <BitPersona Size="BitPersonaSize.Size40"
-                                    PrimaryText="@user.DisplayName"
-                                    SecondaryText="@(user.DisplayUserName != user.DisplayName ? user.DisplayUserName : null)"
-                                    ImageUrl="@user.GetProfileImageUrl(AbsoluteServerAddress)"
-                                    Classes="@(new() { Root = "list-persona", DetailsContainer = "list-persona-details", PrimaryTextContainer = "role-text", SecondaryTextContainer = "role-text" })" />
-                        <BitSpacer />
-                        <BitButton AutoLoading
-                                   Size="BitSize.Small"
-                                   Variant="@(isAdded ? BitVariant.Text : BitVariant.Outline)"
-                                   IconName="@(isAdded ? BitIconName.CheckMark : BitIconName.Add)"
-                                   Disabled="isAdded"
-                                   OnClick="WrapHandled(() => AddMember(user))"
-                                   Title="@addLabel"
-                                   AriaLabel="@addLabel">
-                            @(isAdded ? Localizer[nameof(AppStrings.MemberAdded)] : Localizer[nameof(AppStrings.Add)])
-                        </BitButton>
+                    <BitPersona Size="BitPersonaSize.Size40"
+                                PrimaryText="@user.DisplayName"
+                                SecondaryText="@(user.DisplayUserName != user.DisplayName ? user.DisplayUserName : null)"
+                                ImageUrl="@user.GetProfileImageUrl(AbsoluteServerAddress)"
+                                Classes="@(new() { Root = "list-persona", DetailsContainer = "list-persona-details", PrimaryTextContainer = "role-text", SecondaryTextContainer = "role-text" })" />
+                    <BitSpacer />
+                    <BitButton AutoLoading
+                               Size="BitSize.Small"
+                               Variant="@(isAdded ? BitVariant.Text : BitVariant.Outline)"
+                               IconName="@(isAdded ? BitIconName.CheckMark : BitIconName.Add)"
+                               Disabled="isAdded"
+                               OnClick="WrapHandled(() => AddMember(user, row.Index))"
+                               Title="@addLabel"
+                               AriaLabel="@addLabel">
+                        @(isAdded ? Localizer[nameof(AppStrings.MemberAdded)] : Localizer[nameof(AppStrings.Add)])
+                    </BitButton>
+                </IndexedItemTemplate>
+                <PlaceholderTemplate>
+                    <BitStack Horizontal VerticalAlign="BitAlignment.Center" Class="row-placeholder">
+                        <BitShimmer Circle Height="2.5rem" Width="2.5rem" />
+                        <BitShimmer Height="0.75rem" Width="60%" />
                     </BitStack>
-                </RowTemplate>
-            </AppPagedList>
+                </PlaceholderTemplate>
+                <EmptyTemplate>
+                    <BitEmptyState IconName="@(string.IsNullOrWhiteSpace(nonMembersSearchText) ? BitIconName.People : BitIconName.SearchIssue)"
+                                   Title="@(string.IsNullOrWhiteSpace(nonMembersSearchText) ? Localizer[nameof(AppStrings.EveryoneIsInThisUserGroup)] : Localizer[nameof(AppStrings.NothingMatchesSearch), nonMembersSearchText.Trim()])" />
+                </EmptyTemplate>
+            </BitVirtualize>
         }
     </div>
 </BitDialog>

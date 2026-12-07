@@ -6,8 +6,6 @@ public partial class TodoPage
 {
     [AutoInject] ITodoItemController todoItemController = default!;
 
-    // The circuit's own Keyboard: on Blazor Server one from the page's ScopedServices never reaches the browser.
-    // Its shortcut is released with the page (See DisposeAsync).
     [AutoInject] private Keyboard keyboard = default!;
     private ButilSubscription? searchShortcut;
 
@@ -207,7 +205,7 @@ public partial class TodoPage
                 await searchShortcut.DisposeAsync();
             }
         }
-        catch (JSDisconnectedException) { } // The tab is gone, and its listeners with it.
+        catch (JSDisconnectedException) { }
 
         await base.DisposeAsync(disposing);
     }

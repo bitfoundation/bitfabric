@@ -1,9 +1,6 @@
 namespace Bit.Fabric.Tests.Features.Identity;
 
-/// <summary>
-/// The Users list answers its keys on Blazor Server, where a keyboard from the page's own service scope never reaches the
-/// browser: Ctrl+F puts the cursor in its search box, and the arrow keys, Home and End select the rows.
-/// </summary>
+/// <summary>On Blazor Server, Ctrl+F focuses the Users list's search box, and the arrow keys, Home and End select its rows.</summary>
 [TestClass, TestCategory("UITest"), Retry(2)]
 public class TheUsersListAnswersItsKeysTests : AppPageTest
 {
@@ -16,7 +13,6 @@ public class TheUsersListAnswersItsKeysTests : AppPageTest
         await server.Build(configureTestConfiguration: configuration => configuration["WebAppRender:BlazorMode"] = nameof(BlazorWebAppMode.BlazorServer))
                     .Start(cancellationToken);
 
-        // Two rows at least: the seeded admin and this one.
         await TestUser.Create(server, cancellationToken);
 
         await new TestUser(Guid.Empty, TestData.DefaultTestEmail, TestData.DefaultTestPassword).SignIn(Page, server);
@@ -25,7 +21,7 @@ public class TheUsersListAnswersItsKeysTests : AppPageTest
         var searchBox = Page.GetByPlaceholder(AppStrings.SearchUsersPlaceholder);
         var rows = Page.GetByRole(AriaRole.Listbox, new() { Name = AppStrings.Users, Exact = true }).GetByRole(AriaRole.Option);
 
-        await Expect(rows.Nth(1)).ToBeVisibleAsync();
+        await Expect(rows.Nth(1)).ToHaveAttributeAsync("aria-selected", "false");
         await Expect(searchBox).Not.ToBeFocusedAsync();
 
         await Page.Keyboard.PressAsync("Control+F");

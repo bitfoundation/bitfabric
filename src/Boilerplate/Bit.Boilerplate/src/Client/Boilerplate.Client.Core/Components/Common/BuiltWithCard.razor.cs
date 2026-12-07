@@ -2,13 +2,9 @@ using Boilerplate.Shared.Features.Statistics;
 
 namespace Boilerplate.Client.Core.Components.Common;
 
-/// <summary>
-/// The template's downloads on nuget.org and the stars of bit Fabric's and bit platform's repositories on GitHub. They load
-/// once the page shows, as none of them matters to search engines, and one that can't be loaded shows a dash.
-/// </summary>
 public partial class BuiltWithCard
 {
-    // The template's own package, in two parts so that bit new, which renames the template's name everywhere, leaves it alone.
+    // Split, so bit new's rename leaves it alone.
     private const string PackageId = "Bit.Boiler" + "plate";
 
     [AutoInject] private IStatisticsController statisticsController = default!;
@@ -29,7 +25,6 @@ public partial class BuiltWithCard
     {
         await base.OnAfterFirstRenderAsync();
 
-        // GetNugetStats goes through the app's server, which caches it; GetGitHubStats calls GitHub's API from the client.
         await Task.WhenAll(
             OrNull(async () => package = (await statisticsController.GetNugetStats(PackageId, CurrentCancellationToken)).Data?.FirstOrDefault()),
             OrNull(async () => bitFabricStars = (await statisticsController.GetGitHubStats("bitfabric", CurrentCancellationToken)).StargazersCount),
@@ -39,7 +34,6 @@ public partial class BuiltWithCard
         StateHasChanged();
     }
 
-    /// <summary>The numbers are a nicety of the page, so one that can't be loaded shows a dash rather than an error.</summary>
     private static async Task OrNull(Func<Task> load)
     {
         try

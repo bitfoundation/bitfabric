@@ -40,7 +40,6 @@
             @Localizer[nameof(AppStrings.HomeMessage)]
         </BitText>
         @*#else*@
-        @* What every app made with bit Fabric starts with: the page a new project opens on, until it is the app's own. *@
         <div class="hero">
             <BitLink Href="https://bitfabric.co" Target="_blank" NoUnderline Class="hero-badge">
                 <BitIcon IconName="@BitIconName.Starburst" Size="BitSize.Small" />
@@ -67,7 +66,6 @@
         <ul class="numbers" aria-label="@Localizer[nameof(AppStrings.HomeNumbersLabel)]">
             @foreach (var (number, label) in Numbers)
             {
-                @* Isolated left to right, or a right-to-left page shows 350+ as +350. *@
                 <li class="number">
                     <span class="number-value"><bdi dir="ltr">@number</bdi></span>
                     <span class="number-label">@label</span>

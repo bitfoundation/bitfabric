@@ -2441,14 +2441,31 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <data name="DashboardRevenueSummary" xml:space="preserve">
     <value>{0} en los últimos 12 meses, {1} más que el año anterior.</value>
   </data>
-    <data name="DashboardSalesByBrand" xml:space="preserve">
-    <value>Ventas por marca</value>
+    <data name="DashboardProductsPerCategory" xml:space="preserve">
+    <value>Productos por categoría</value>
   </data>
-    <data name="DashboardCarsSoldInTheLast30Days" xml:space="preserve">
-    <value>Autos vendidos en los últimos 30 días</value>
+    <data name="DashboardProductsPerCategorySubtitle" xml:space="preserve">
+    <value>Cuántos productos tiene cada categoría</value>
   </data>
-    <data name="DashboardSalesByBrandSummary" xml:space="preserve">
-    <value>{0} autos vendidos, {1} de ellos {2}.</value>
+    <data name="DashboardProductsPerCategorySummary" xml:space="preserve">
+    <value>{0} productos en {1} categorías, la mayoría en {2}.</value>
+  </data>
+    <data name="DashboardNoProductsYet" xml:space="preserve">
+    <value>Aún no hay productos</value>
+  </data>
+    <data name="DashboardNoProductsYetHint" xml:space="preserve">
+    <value>Añade una categoría y sus productos para verlos aquí.</value>
+  </data>
+    <data name="DashboardProductsPerCategoryFromDatabase" xml:space="preserve">
+    <value>Productos por categoría viene de tu base de datos.</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="DashboardProductsPerCategoryUpdatesLive" xml:space="preserve">
+    <value>Se actualiza en directo cuando añades o cambias un producto o una categoría.</value>
+  </data>
+    <!--#endif -->
+    <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
+    <value>Las demás cifras son datos de ejemplo.</value>
   </data>
     <data name="DashboardTopModels" xml:space="preserve">
     <value>Modelos más vendidos</value>
@@ -2476,12 +2493,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   </data>
     <data name="DashboardOrderCancelled" xml:space="preserve">
     <value>Cancelado</value>
-  </data>
-    <data name="DashboardSampleData" xml:space="preserve">
-    <value>Datos de ejemplo</value>
-  </data>
-    <data name="DashboardSampleDataHint" xml:space="preserve">
-    <value>Estas cifras son de ejemplo hasta que la app tenga las suyas.</value>
   </data>
     <!--#endif -->
     <!--#if (module != "Sales") -->

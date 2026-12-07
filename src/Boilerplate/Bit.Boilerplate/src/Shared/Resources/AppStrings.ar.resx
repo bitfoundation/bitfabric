@@ -2441,14 +2441,31 @@
     <data name="DashboardRevenueSummary" xml:space="preserve">
     <value>{0} في آخر 12 شهرًا، بزيادة {1} عن العام السابق.</value>
   </data>
-    <data name="DashboardSalesByBrand" xml:space="preserve">
-    <value>المبيعات حسب العلامة التجارية</value>
+    <data name="DashboardProductsPerCategory" xml:space="preserve">
+    <value>المنتجات حسب الفئة</value>
   </data>
-    <data name="DashboardCarsSoldInTheLast30Days" xml:space="preserve">
-    <value>السيارات المباعة في آخر 30 يومًا</value>
+    <data name="DashboardProductsPerCategorySubtitle" xml:space="preserve">
+    <value>عدد المنتجات في كل فئة</value>
   </data>
-    <data name="DashboardSalesByBrandSummary" xml:space="preserve">
-    <value>بيعت {0} سيارة، منها {1} من {2}.</value>
+    <data name="DashboardProductsPerCategorySummary" xml:space="preserve">
+    <value>{0} منتج في {1} فئات، أكثرها في {2}.</value>
+  </data>
+    <data name="DashboardNoProductsYet" xml:space="preserve">
+    <value>لا توجد منتجات بعد</value>
+  </data>
+    <data name="DashboardNoProductsYetHint" xml:space="preserve">
+    <value>أضف فئة ومنتجاتها لتظهر هنا.</value>
+  </data>
+    <data name="DashboardProductsPerCategoryFromDatabase" xml:space="preserve">
+    <value>بيانات المنتجات حسب الفئة تأتي من قاعدة بياناتك.</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="DashboardProductsPerCategoryUpdatesLive" xml:space="preserve">
+    <value>وتتحدّث مباشرةً عند إضافة منتج أو فئة أو تعديلهما.</value>
+  </data>
+    <!--#endif -->
+    <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
+    <value>الأرقام الأخرى بيانات نموذجية.</value>
   </data>
     <data name="DashboardTopModels" xml:space="preserve">
     <value>الطرازات الأكثر مبيعًا</value>
@@ -2476,12 +2493,6 @@
   </data>
     <data name="DashboardOrderCancelled" xml:space="preserve">
     <value>ملغى</value>
-  </data>
-    <data name="DashboardSampleData" xml:space="preserve">
-    <value>بيانات نموذجية</value>
-  </data>
-    <data name="DashboardSampleDataHint" xml:space="preserve">
-    <value>هذه الأرقام نموذجية إلى أن تصبح للتطبيق أرقامه الخاصة.</value>
   </data>
     <!--#endif -->
     <!--#if (module != "Sales") -->

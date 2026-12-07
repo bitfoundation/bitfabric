@@ -1,15 +1,10 @@
 namespace Boilerplate.Client.Core.Components.Pages.Dashboard;
 
-/// <summary>
-/// The dashboard's figures until the app has real ones: a car dealer's last 30 days, on the brands and models of the sample
-/// catalog, each after a short wait as a call to the server would take. To give a widget real data, replace its method's body
-/// with a call to a controller of your own.
-/// </summary>
+/// <summary>Sample figures until the app has real ones; ProductsPerCategoryWidget shows how a widget loads its own.</summary>
 public static class DashboardSampleData
 {
     private static readonly TimeSpan latency = TimeSpan.FromMilliseconds(50);
 
-    /// <summary>The amounts are in US dollars, whatever the app's language.</summary>
     public static readonly CultureInfo Currency = CultureInfo.GetCultureInfo("en-US");
 
     public static async Task<DashboardKpis> GetKpis(CancellationToken cancellationToken)
@@ -22,7 +17,6 @@ public static class DashboardSampleData
                    Conversion: new(0.402m, 0.026));
     }
 
-    /// <summary>The last 12 months, the oldest first, beside the same months a year before.</summary>
     public static async Task<DashboardMonthlyRevenue[]> GetMonthlyRevenue(CancellationToken cancellationToken)
     {
         await Task.Delay(latency, cancellationToken);
@@ -33,13 +27,6 @@ public static class DashboardSampleData
         var firstMonth = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1).AddMonths(-11);
 
         return [.. thisYear.Select((amount, i) => new DashboardMonthlyRevenue(firstMonth.AddMonths(i), amount, lastYear[i]))];
-    }
-
-    public static async Task<DashboardBrandShare[]> GetSalesByBrand(CancellationToken cancellationToken)
-    {
-        await Task.Delay(latency, cancellationToken);
-
-        return [new("Tesla", 27), new("BMW", 21), new("Benz", 18), new("Ford", 13), new("Nissan", 7)];
     }
 
     public static async Task<DashboardTopModel[]> GetTopModels(CancellationToken cancellationToken)
@@ -74,15 +61,12 @@ public static class DashboardSampleData
     }
 }
 
-/// <param name="Change">The change since the 30 days before, as a fraction: 0.124 is 12.4% more.</param>
+/// <param name="Change">A fraction: 0.124 is 12.4% more.</param>
 public record DashboardKpi(decimal Value, double Change);
 
-/// <param name="Conversion">The share of test drives that ended in a sale, as a fraction; its change is in points.</param>
 public record DashboardKpis(DashboardKpi Revenue, DashboardKpi CarsSold, DashboardKpi TestDrives, DashboardKpi Conversion);
 
 public record DashboardMonthlyRevenue(DateTime Month, decimal Revenue, decimal RevenueAYearBefore);
-
-public record DashboardBrandShare(string Brand, int CarsSold);
 
 public record DashboardTopModel(string Name, string Brand, int CarsSold, decimal Revenue);
 

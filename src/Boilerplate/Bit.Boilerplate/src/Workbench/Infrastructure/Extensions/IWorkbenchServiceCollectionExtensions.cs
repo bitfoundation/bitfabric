@@ -4,6 +4,10 @@ using Bit.Bcrdt;
 using Microsoft.Extensions.Localization;
 using Boilerplate.Shared.Features.Identity;
 using Boilerplate.Shared.Features.Attachments;
+//#if (module == "Admin")
+using Boilerplate.Shared.Features.Dashboard;
+using Boilerplate.Workbench.Components.Pages.AppPages.Dashboard.Data;
+//#endif
 
 namespace Boilerplate.Workbench.Infrastructure.Extensions;
 
@@ -28,7 +32,7 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddScoped<ShiftsService>();
 
             // The app's own pages, on stand-ins of its server: the settings page on the view's sample account, through the
-            // user and attachment controllers and the device's passkeys.
+            // user and attachment controllers and the device's passkeys, and the dashboard on a sample product catalog.
             services.AddScoped<SettingsSampleAccount>();
             services.AddScoped<IUserController, WorkbenchUserController>();
             services.AddScoped<IAttachmentController, WorkbenchAttachmentController>();
@@ -36,6 +40,9 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddScoped<WorkbenchScenarioSignOut>();
             //#if (ads == true)
             services.AddScoped<IAdsService, WorkbenchAdsService>();
+            //#endif
+            //#if (module == "Admin")
+            services.AddScoped<IDashboardController, WorkbenchDashboardController>();
             //#endif
 
             // The assistant page's chat runs on the sample replies of AssistantService.

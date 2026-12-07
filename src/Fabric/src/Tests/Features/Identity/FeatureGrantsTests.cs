@@ -179,7 +179,6 @@ public partial class FeatureGrantsTests : AppPageTest
     {
         await page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.Roles).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
 
-        // Within the list of user groups, so a name is never matched in the details beside it.
         var userGroupsCard = page.Locator(".list-pane");
 
         // A group that is always there leaving the list is what says the search ran; seeing it first is what makes its

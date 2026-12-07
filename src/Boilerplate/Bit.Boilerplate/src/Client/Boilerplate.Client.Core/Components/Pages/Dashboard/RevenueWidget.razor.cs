@@ -66,7 +66,6 @@ public partial class RevenueWidget
                                 ((double)((total - before) / before)).ToString("P0", DashboardSampleData.Currency)];
     }
 
-    /// <summary>An axis label short enough for a phone: $4.8M, $950K.</summary>
     private static string Compact(double value) => value switch
     {
         >= 1_000_000 => (value / 1_000_000).ToString("$0.#M", DashboardSampleData.Currency),

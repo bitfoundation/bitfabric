@@ -1,6 +1,105 @@
-@import '_master-detail.scss';
+@import '../../../Styles/abstracts/_media-queries.scss';
+@import '../../../Styles/abstracts/_bit-css-variables.scss';
 
-@include master-detail(roles-page);
+.roles-page {
+    gap: 1rem;
+    width: 100%;
+    display: flex;
+    height: calc(#{$bit-env-height-available} - 10rem);
+
+    @include lt-md {
+        height: calc(#{$bit-env-height-available} - 10.5rem);
+    }
+
+    @include lt-sm {
+        height: calc(#{$bit-env-height-available} - 9.5rem);
+    }
+}
+
+::deep {
+    .list-pane {
+        gap: 0.5rem;
+        flex: 0 0 22rem;
+        min-width: 0;
+        padding: 0.75rem;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .list {
+        flex: 1;
+        min-height: 0;
+    }
+
+    .list-count {
+        min-height: 1.25rem;
+        padding-inline: 0.25rem;
+    }
+
+    .row {
+        display: flex;
+        align-items: center;
+        padding-inline: 0.5rem;
+        border-radius: $bit-shape-radius-md;
+    }
+
+    .row[role=option] {
+        cursor: pointer;
+
+        &:hover {
+            background-color: $bit-color-background-secondary;
+        }
+
+        &[aria-selected=true] {
+            background-color: $bit-color-primary-tint;
+        }
+    }
+
+    .row-placeholder {
+        height: 100%;
+        padding-inline: 0.5rem;
+    }
+
+    .details-pane {
+        flex: 1;
+        min-width: 0;
+        overflow: auto;
+    }
+
+    .no-selection {
+        height: 100%;
+    }
+
+    .back-button {
+        display: none;
+    }
+}
+
+@include lt-md {
+    ::deep {
+        .list-pane {
+            flex: 1;
+        }
+
+        .details-pane {
+            display: none;
+        }
+
+        .back-button {
+            display: inline-flex;
+        }
+    }
+
+    .has-selection ::deep {
+        .list-pane {
+            display: none;
+        }
+
+        .details-pane {
+            display: block;
+        }
+    }
+}
 
 ::deep {
     .list-persona,
@@ -13,7 +112,6 @@
         overflow: hidden;
         white-space: nowrap;
         text-overflow: ellipsis;
-        // A phone number or an email reads left to right on a right-to-left page, its + in front.
         unicode-bidi: plaintext;
         text-align: match-parent;
     }
@@ -22,10 +120,26 @@
         min-width: 0;
     }
 
+    .details-tabs {
+        flex: 1;
+        width: 100%;
+        min-height: 0;
+    }
+
+    .details-tabs-body {
+        flex: 1;
+        display: flex;
+        min-height: 0;
+        flex-direction: column;
+    }
+
     .tab-list {
-        height: 32rem;
+        flex: 1;
+        gap: 0.5rem;
+        display: flex;
+        min-height: 20rem;
         padding-top: 1rem;
-        max-height: calc(#{$bit-env-height-available} - 18rem);
+        flex-direction: column;
     }
 
     .tab-content {
@@ -34,12 +148,20 @@
     }
 
     .member-row {
-        padding: 0.375rem 0.5rem;
+        border-radius: 0;
         border-bottom: 1px solid $bit-color-border-secondary;
     }
 }
 
+.dialog-body {
+    box-sizing: border-box;
+    padding: 0 $bit-spacing-dialog $bit-spacing-dialog;
+}
+
 .dialog-list {
+    gap: 0.5rem;
     height: 100%;
+    display: flex;
     min-height: 20rem;
+    flex-direction: column;
 }

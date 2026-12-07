@@ -2441,14 +2441,31 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <data name="DashboardRevenueSummary" xml:space="preserve">
     <value>{0} in den letzten 12 Monaten, {1} mehr als im Jahr davor.</value>
   </data>
-    <data name="DashboardSalesByBrand" xml:space="preserve">
-    <value>Verkäufe nach Marke</value>
+    <data name="DashboardProductsPerCategory" xml:space="preserve">
+    <value>Produkte pro Kategorie</value>
   </data>
-    <data name="DashboardCarsSoldInTheLast30Days" xml:space="preserve">
-    <value>Verkaufte Autos der letzten 30 Tage</value>
+    <data name="DashboardProductsPerCategorySubtitle" xml:space="preserve">
+    <value>Wie viele Produkte jede Kategorie hat</value>
   </data>
-    <data name="DashboardSalesByBrandSummary" xml:space="preserve">
-    <value>{0} Autos verkauft, davon {1} von {2}.</value>
+    <data name="DashboardProductsPerCategorySummary" xml:space="preserve">
+    <value>{0} Produkte in {1} Kategorien, die meisten in {2}.</value>
+  </data>
+    <data name="DashboardNoProductsYet" xml:space="preserve">
+    <value>Noch keine Produkte</value>
+  </data>
+    <data name="DashboardNoProductsYetHint" xml:space="preserve">
+    <value>Fügen Sie eine Kategorie und ihre Produkte hinzu, um sie hier zu sehen.</value>
+  </data>
+    <data name="DashboardProductsPerCategoryFromDatabase" xml:space="preserve">
+    <value>Produkte pro Kategorie stammen aus Ihrer Datenbank.</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="DashboardProductsPerCategoryUpdatesLive" xml:space="preserve">
+    <value>Sie aktualisieren sich live, sobald Sie ein Produkt oder eine Kategorie hinzufügen oder ändern.</value>
+  </data>
+    <!--#endif -->
+    <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
+    <value>Die übrigen Zahlen sind Beispieldaten.</value>
   </data>
     <data name="DashboardTopModels" xml:space="preserve">
     <value>Top-Modelle</value>
@@ -2476,12 +2493,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   </data>
     <data name="DashboardOrderCancelled" xml:space="preserve">
     <value>Storniert</value>
-  </data>
-    <data name="DashboardSampleData" xml:space="preserve">
-    <value>Beispieldaten</value>
-  </data>
-    <data name="DashboardSampleDataHint" xml:space="preserve">
-    <value>Diese Zahlen sind Beispiele, bis die App eigene hat.</value>
   </data>
     <!--#endif -->
     <!--#if (module != "Sales") -->

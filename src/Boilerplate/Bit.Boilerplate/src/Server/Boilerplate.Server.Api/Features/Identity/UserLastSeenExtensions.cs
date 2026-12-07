@@ -7,10 +7,7 @@ public static class UserLastSeenExtensions
 {
     extension(AppDbContext dbContext)
     {
-        /// <summary>
-        /// Sets <see cref="UserDto.LastSeenOn"/> of one page of users from their newest device session, in one query, so
-        /// a list shows who is online without a query per row. An authorized application's session is not the user.
-        /// </summary>
+        /// <summary>Sets <see cref="UserDto.LastSeenOn"/> of a page of users from their newest device session, in one query.</summary>
         public async Task SetLastSeenOn(UserDto[] users, ClaimsPrincipal caller, CancellationToken cancellationToken)
         {
             if (users.Length == 0) return;
@@ -22,7 +19,6 @@ public static class UserLastSeenExtensions
             //#if (multitenant == true)
             if (caller.HasFeature(AppFeatures.Management.Tenants_Manage_Global) is false)
             {
-                // A session in another tenant would tell a tenant admin where else the user is active (See GetOnlineUsersCount).
                 var tenantId = caller.GetTenantId();
                 sessions = sessions.Where(us => us.TenantId == tenantId);
             }

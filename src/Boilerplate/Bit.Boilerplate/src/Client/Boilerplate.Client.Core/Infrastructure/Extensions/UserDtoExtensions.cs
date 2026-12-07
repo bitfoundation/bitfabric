@@ -1,11 +1,30 @@
 namespace Boilerplate.Shared.Features.Identity.Dtos;
 
-/// <summary>
-/// Presence in the lists of users, worked out the way <see cref="UserSessionDtoExtensions"/> does it for one session:
-/// a user is online while their newest session is.
-/// </summary>
 public static class UserDtoExtensions
 {
+    extension(UserDto)
+    {
+        /// <summary>The OData query of a window of a users list, with only the users whose name, email, phone number or user name contains <paramref name="search"/>.</summary>
+        public static string ListQuery(string? search, int skip, int take)
+        {
+            var query = new ODataQuery
+            {
+                Skip = skip,
+                Top = take,
+                OrderBy = $"{nameof(UserDto.FullName)} asc, {nameof(UserDto.Email)} asc, {nameof(UserDto.Id)} asc"
+            };
+
+            if (string.IsNullOrWhiteSpace(search) is false)
+            {
+                var text = search.Trim().ToLowerInvariant().Replace("'", "''");
+                query.Filter = string.Join(" or ", new[] { nameof(UserDto.FullName), nameof(UserDto.Email), nameof(UserDto.PhoneNumber), nameof(UserDto.UserName) }
+                                                       .Select(field => $"contains(tolower({field}),'{text}')"));
+            }
+
+            return query.ToString()!;
+        }
+    }
+
     extension(UserDto user)
     {
         public DateTimeOffset? LastSeenOnDateTimeOffset => user.LastSeenOn is null ? null : DateTimeOffset.FromUnixTimeSeconds(user.LastSeenOn.Value);

@@ -89,7 +89,7 @@ public partial class ContentSecurityPolicy
         mediaSrc.Add("blob:");
         //#endif
 
-        // The About page's GitHub stars (See BuiltWithCard).
+        // The About page's GitHub stars.
         connectSrc.Add("https://api.github.com");
 
         // Inert today - the component only renders the meta tag when the environment is NOT Development - and kept

@@ -58,9 +58,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
         return page;
     }
 
-    /// <summary>
-    /// The users who could join the group: confirmed, and not in it yet.
-    /// </summary>
+    /// <summary>The confirmed users who aren't in the group.</summary>
     [HttpGet("{roleId}")]
     public async Task<PagedResponse<UserDto>> GetNonMembers(Guid roleId, ODataQueryOptions<UserDto> odataQuery, CancellationToken cancellationToken)
     {

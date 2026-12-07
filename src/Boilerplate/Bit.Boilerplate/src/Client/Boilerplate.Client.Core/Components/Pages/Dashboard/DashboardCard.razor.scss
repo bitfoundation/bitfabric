@@ -2,14 +2,9 @@
 
 ::deep .dashboard-card {
     min-height: 100%;
-    // The charts sit on the card, so the borders between their slices take its color.
     --bit-Chart-surface-color: #{$bit-color-background-primary};
 }
 
 ::deep .dashboard-card-title {
     font-weight: 600;
-}
-
-.dashboard-card-placeholder {
-    width: 100%;
 }

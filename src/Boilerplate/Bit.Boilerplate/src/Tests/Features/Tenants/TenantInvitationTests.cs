@@ -303,7 +303,6 @@ public partial class TenantInvitationTests : AppPageTest
         // also matches the profile's "Refresh the selected user".
         await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Refresh, Exact = true }).ClickAsync();
 
-        // The list's rows, not its empty text, which names the search.
         var userItem = page.GetByRole(AriaRole.Option).Filter(new() { HasText = email });
 
         if (shouldExist)

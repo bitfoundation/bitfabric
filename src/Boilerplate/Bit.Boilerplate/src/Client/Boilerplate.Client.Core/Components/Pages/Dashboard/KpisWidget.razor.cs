@@ -1,6 +1,5 @@
 namespace Boilerplate.Client.Core.Components.Pages.Dashboard;
 
-/// <summary>The four figures a dealer looks at first, each with its change since the 30 days before.</summary>
 public partial class KpisWidget
 {
     protected override Task<DashboardKpis> Load(CancellationToken cancellationToken) => DashboardSampleData.GetKpis(cancellationToken);

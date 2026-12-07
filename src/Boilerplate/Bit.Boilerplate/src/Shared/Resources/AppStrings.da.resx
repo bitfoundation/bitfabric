@@ -2441,14 +2441,31 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
     <data name="DashboardRevenueSummary" xml:space="preserve">
     <value>{0} de seneste 12 måneder, {1} mere end året før.</value>
   </data>
-    <data name="DashboardSalesByBrand" xml:space="preserve">
-    <value>Salg pr. mærke</value>
+    <data name="DashboardProductsPerCategory" xml:space="preserve">
+    <value>Produkter pr. kategori</value>
   </data>
-    <data name="DashboardCarsSoldInTheLast30Days" xml:space="preserve">
-    <value>Solgte biler de seneste 30 dage</value>
+    <data name="DashboardProductsPerCategorySubtitle" xml:space="preserve">
+    <value>Hvor mange produkter hver kategori har</value>
   </data>
-    <data name="DashboardSalesByBrandSummary" xml:space="preserve">
-    <value>{0} biler solgt, heraf {1} {2}.</value>
+    <data name="DashboardProductsPerCategorySummary" xml:space="preserve">
+    <value>{0} produkter i {1} kategorier, flest i {2}.</value>
+  </data>
+    <data name="DashboardNoProductsYet" xml:space="preserve">
+    <value>Ingen produkter endnu</value>
+  </data>
+    <data name="DashboardNoProductsYetHint" xml:space="preserve">
+    <value>Tilføj en kategori og dens produkter for at se dem her.</value>
+  </data>
+    <data name="DashboardProductsPerCategoryFromDatabase" xml:space="preserve">
+    <value>Produkter pr. kategori kommer fra din database.</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="DashboardProductsPerCategoryUpdatesLive" xml:space="preserve">
+    <value>Den opdateres live, når du tilføjer eller ændrer et produkt eller en kategori.</value>
+  </data>
+    <!--#endif -->
+    <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
+    <value>De øvrige tal er eksempeldata.</value>
   </data>
     <data name="DashboardTopModels" xml:space="preserve">
     <value>Topmodeller</value>
@@ -2476,12 +2493,6 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
   </data>
     <data name="DashboardOrderCancelled" xml:space="preserve">
     <value>Annulleret</value>
-  </data>
-    <data name="DashboardSampleData" xml:space="preserve">
-    <value>Eksempeldata</value>
-  </data>
-    <data name="DashboardSampleDataHint" xml:space="preserve">
-    <value>Disse tal er eksempler, indtil appen har sine egne.</value>
   </data>
     <!--#endif -->
     <!--#if (module != "Sales") -->

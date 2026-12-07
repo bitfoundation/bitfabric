@@ -2441,14 +2441,31 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <data name="DashboardRevenueSummary" xml:space="preserve">
     <value>{0} de senaste 12 månaderna, {1} mer än året innan.</value>
   </data>
-    <data name="DashboardSalesByBrand" xml:space="preserve">
-    <value>Försäljning per märke</value>
+    <data name="DashboardProductsPerCategory" xml:space="preserve">
+    <value>Produkter per kategori</value>
   </data>
-    <data name="DashboardCarsSoldInTheLast30Days" xml:space="preserve">
-    <value>Sålda bilar de senaste 30 dagarna</value>
+    <data name="DashboardProductsPerCategorySubtitle" xml:space="preserve">
+    <value>Hur många produkter varje kategori har</value>
   </data>
-    <data name="DashboardSalesByBrandSummary" xml:space="preserve">
-    <value>{0} bilar sålda, varav {1} {2}.</value>
+    <data name="DashboardProductsPerCategorySummary" xml:space="preserve">
+    <value>{0} produkter i {1} kategorier, flest i {2}.</value>
+  </data>
+    <data name="DashboardNoProductsYet" xml:space="preserve">
+    <value>Inga produkter än</value>
+  </data>
+    <data name="DashboardNoProductsYetHint" xml:space="preserve">
+    <value>Lägg till en kategori och dess produkter för att se dem här.</value>
+  </data>
+    <data name="DashboardProductsPerCategoryFromDatabase" xml:space="preserve">
+    <value>Produkter per kategori kommer från din databas.</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="DashboardProductsPerCategoryUpdatesLive" xml:space="preserve">
+    <value>Den uppdateras live när du lägger till eller ändrar en produkt eller kategori.</value>
+  </data>
+    <!--#endif -->
+    <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
+    <value>Övriga siffror är exempeldata.</value>
   </data>
     <data name="DashboardTopModels" xml:space="preserve">
     <value>Toppmodeller</value>
@@ -2476,12 +2493,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   </data>
     <data name="DashboardOrderCancelled" xml:space="preserve">
     <value>Avbeställd</value>
-  </data>
-    <data name="DashboardSampleData" xml:space="preserve">
-    <value>Exempeldata</value>
-  </data>
-    <data name="DashboardSampleDataHint" xml:space="preserve">
-    <value>De här siffrorna är exempel tills appen har egna.</value>
   </data>
     <!--#endif -->
     <!--#if (module != "Sales") -->

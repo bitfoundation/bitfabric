@@ -182,7 +182,6 @@ public abstract class TenantInvitationJourneyTestBase : AppTestBase
 
         await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Refresh, Exact = true }).ClickAsync();
 
-        // The list's rows, not its empty text, which names the search.
         var userItem = page.GetByRole(AriaRole.Option).Filter(new() { HasText = email });
         if (shouldExist)
         {

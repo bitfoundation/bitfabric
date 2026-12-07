@@ -2441,14 +2441,31 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="DashboardRevenueSummary" xml:space="preserve">
     <value>{0} in the last 12 months, {1} more than the year before.</value>
   </data>
-    <data name="DashboardSalesByBrand" xml:space="preserve">
-    <value>Sales by brand</value>
+    <data name="DashboardProductsPerCategory" xml:space="preserve">
+    <value>Products per category</value>
   </data>
-    <data name="DashboardCarsSoldInTheLast30Days" xml:space="preserve">
-    <value>Cars sold in the last 30 days</value>
+    <data name="DashboardProductsPerCategorySubtitle" xml:space="preserve">
+    <value>How many products each category has</value>
   </data>
-    <data name="DashboardSalesByBrandSummary" xml:space="preserve">
-    <value>{0} cars sold, {1} of them {2}.</value>
+    <data name="DashboardProductsPerCategorySummary" xml:space="preserve">
+    <value>{0} products in {1} categories, the most in {2}.</value>
+  </data>
+    <data name="DashboardNoProductsYet" xml:space="preserve">
+    <value>No products yet</value>
+  </data>
+    <data name="DashboardNoProductsYetHint" xml:space="preserve">
+    <value>Add a category and its products to see them here.</value>
+  </data>
+    <data name="DashboardProductsPerCategoryFromDatabase" xml:space="preserve">
+    <value>Products per category comes from your database.</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="DashboardProductsPerCategoryUpdatesLive" xml:space="preserve">
+    <value>It updates live as you add or change a product or a category.</value>
+  </data>
+    <!--#endif -->
+    <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
+    <value>The other figures are sample data.</value>
   </data>
     <data name="DashboardTopModels" xml:space="preserve">
     <value>Top models</value>
@@ -2476,12 +2493,6 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   </data>
     <data name="DashboardOrderCancelled" xml:space="preserve">
     <value>Cancelled</value>
-  </data>
-    <data name="DashboardSampleData" xml:space="preserve">
-    <value>Sample data</value>
-  </data>
-    <data name="DashboardSampleDataHint" xml:space="preserve">
-    <value>These figures are samples until the app has its own.</value>
   </data>
     <!--#endif -->
     <!--#if (module != "Sales") -->

@@ -1,10 +1,6 @@
 //+:cnd:noEmit
 namespace Boilerplate.Client.Core.Components.Pages.Dashboard;
 
-/// <summary>
-/// A dashboard widget: it loads its data when it starts, shows placeholders only until that first load ends, and with SignalR
-/// loads it again whenever the server says the dashboard's data changed.
-/// </summary>
 public abstract class DashboardWidgetBase<TData> : AppComponentBase
     where TData : class
 {
@@ -17,7 +13,6 @@ public abstract class DashboardWidgetBase<TData> : AppComponentBase
 
     protected abstract Task<TData> Load(CancellationToken cancellationToken);
 
-    /// <summary>Called after each load, to turn the data into what the widget draws, such as a chart's configuration.</summary>
     protected virtual void OnDataLoaded(TData data) { }
 
     protected override async Task OnInitAsync()

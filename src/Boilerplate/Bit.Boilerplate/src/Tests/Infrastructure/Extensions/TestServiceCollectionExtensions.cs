@@ -6,14 +6,10 @@ public static class TestServiceCollectionExtensions
 {
     extension(IServiceCollection services)
     {
-        /// <summary>
-        /// Replaces <see cref="IStatisticsController"/> with a fake, so a test that opens the About page, whose numbers come
-        /// from nuget.org and GitHub, never reaches them. This keeps the tests fast and deterministic.
-        /// </summary>
+        /// <summary>Keeps the About page's tests off nuget.org and GitHub.</summary>
         public IServiceCollection FakeExternalStatistics()
         {
             var statisticsController = A.Fake<IStatisticsController>();
-            // No stats, which the page shows as a dash, as it does when nuget.org can't be reached.
             A.CallTo(() => statisticsController.GetNugetStats(A<string>._, A<CancellationToken>._))
                 .ReturnsLazily(() => NoNugetStats());
 

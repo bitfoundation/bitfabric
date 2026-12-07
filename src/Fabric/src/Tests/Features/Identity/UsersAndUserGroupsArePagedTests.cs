@@ -3,11 +3,7 @@ using Bit.Fabric.Shared.Features.Identity.Dtos;
 
 namespace Bit.Fabric.Tests.Features.Identity;
 
-/// <summary>
-/// The Users and User groups pages read their rows a page at a time: the server returns one page with how many rows match,
-/// searches every row, not only the ones loaded, and tells when each user was last seen; a user group's members, and the
-/// users who could join it, are paged the same way.
-/// </summary>
+/// <summary>Users, a user group's members and the users who could join it are paged and searched on the server.</summary>
 [TestClass]
 public class UsersAndUserGroupsArePagedTests
 {
@@ -26,7 +22,6 @@ public class UsersAndUserGroupsArePagedTests
         await using var globalAdminGrant = await TestAccountUtils.MakeGlobalAdmin(adminClient, adminId, cancellationToken);
         await TestAccountUtils.Elevate(adminClient, adminEmail, cancellationToken);
 
-        // Three users of this test's own, each signed in on a device of their own.
         var users = new List<(string Email, Guid Id)>();
         for (var i = 0; i < 3; i++)
         {
@@ -37,7 +32,6 @@ public class UsersAndUserGroupsArePagedTests
         var userManagement = adminClient.GetController<IUserManagementController>();
         var onlyTheseUsers = string.Join(" or ", users.Select(u => $"Id eq {u.Id}"));
 
-        // Two pages of two: each with the total, and together every user once.
         var firstPage = await userManagement.WithQuery(new ODataQuery { Filter = onlyTheseUsers, OrderBy = "Email asc", Top = 2 }.ToString()!).GetUsers(cancellationToken);
         var secondPage = await userManagement.WithQuery(new ODataQuery { Filter = onlyTheseUsers, OrderBy = "Email asc", Top = 2, Skip = 2 }.ToString()!).GetUsers(cancellationToken);
 
@@ -47,16 +41,13 @@ public class UsersAndUserGroupsArePagedTests
         Assert.HasCount(1, secondPage.Items);
         Assert.AreSequenceEqual(users.Select(u => u.Id).Order(), firstPage.Items.Concat(secondPage.Items).Select(u => u.Id).Order());
 
-        // The search box's query, as the list sends it: any of the fields, whatever the case.
         var (searchedEmail, searchedId) = users[1];
-        var search = new AppPagedListRequest(searchedEmail.ToUpperInvariant(), 0, 30, cancellationToken)
-            .ToODataQuery($"{nameof(UserDto.FullName)} asc", nameof(UserDto.FullName), nameof(UserDto.Email), nameof(UserDto.PhoneNumber), nameof(UserDto.UserName));
+        var search = UserDto.ListQuery(searchedEmail.ToUpperInvariant(), 0, 30);
         var found = await userManagement.WithQuery(search).GetUsers(cancellationToken);
 
         Assert.AreEqual(1, found.TotalCount);
         Assert.AreEqual(searchedId, found.Items.Single().Id);
 
-        // Signed in a moment ago, so seen a moment ago; with every session revoked, not seen at all.
         var seenOn = found.Items.Single().LastSeenOn;
         Assert.IsNotNull(seenOn, "A signed-in user wasn't seen.");
         Assert.IsLessThan(TimeSpan.FromMinutes(5), DateTimeOffset.UtcNow - DateTimeOffset.FromUnixTimeSeconds(seenOn.Value));
@@ -64,7 +55,6 @@ public class UsersAndUserGroupsArePagedTests
         await userManagement.RevokeAllUserSessions(searchedId, cancellationToken);
         Assert.IsNull((await userManagement.WithQuery(search).GetUsers(cancellationToken)).Items.Single().LastSeenOn, "A user without a session was still seen.");
 
-        // A new user group has no members; one joins, and is then a member and no longer one who could join.
         var roles = adminClient.GetController<IRoleManagementController>();
         var role = await roles.Create(new() { Id = Guid.CreateVersion7(), Name = $"paged-{Guid.NewGuid():N}" }, cancellationToken);
 

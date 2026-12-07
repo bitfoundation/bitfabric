@@ -7,7 +7,6 @@ public partial class EmailCode
 {
     [Parameter, EditorRequired] public string Code { get; set; } = default!;
 
-    /// <summary>How long the code works, from the identity settings' lifetime of its kind.</summary>
     [Parameter] public TimeSpan? ValidFor { get; set; }
 
     [AutoInject] public IStringLocalizer<EmailStrings> EmailLocalizer { get; set; } = default!;

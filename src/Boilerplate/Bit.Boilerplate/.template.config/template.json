@@ -829,6 +829,8 @@
                     "condition": "(module != Admin)",
                     "exclude": [
                         "src/Tests/Features/Products/ProductFormReportsWhyItCannotSaveTests.cs",
+                        "src/Shared/Features/Dashboard/**",
+                        "src/Server/Boilerplate.Server.Api/Features/Dashboard/**",
                         "src/Server/Boilerplate.Server.Api/Features/Categories/CategoryController.cs",
                         "src/Server/Boilerplate.Server.Api/Features/Products/ProductController.cs",
                         "src/Shared/Features/Categories/ICategoryController.cs",

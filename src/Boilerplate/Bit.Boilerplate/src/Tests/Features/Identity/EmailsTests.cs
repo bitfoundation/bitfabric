@@ -5,11 +5,7 @@ using Microsoft.AspNetCore.Components.Web;
 
 namespace Boilerplate.Tests.Features.Identity;
 
-/// <summary>
-/// Every email the app sends, rendered the way the api renders it: the other tests capture an email's token and link
-/// before any template runs (See TestIdentityEmailService), so a template that throws or loses its link would reach users
-/// unnoticed. The rendered emails are attached to the test's results, to be looked at.
-/// </summary>
+/// <summary>Renders every email the app sends; the other tests capture its token before any template runs.</summary>
 [TestClass]
 public class EmailsTests
 {
@@ -24,7 +20,6 @@ public class EmailsTests
         server.Build();
 
         await using var scope = server.ApiApp.Services.CreateAsyncScope();
-        // A request to the api, as the one that asks for a code; it names no origin, so the emails link to the configured web app.
         var httpContext = new DefaultHttpContext { RequestServices = scope.ServiceProvider };
         httpContext.Request.Scheme = server.ApiAppAddress.Scheme;
         httpContext.Request.Host = new(server.ApiAppAddress.Authority);

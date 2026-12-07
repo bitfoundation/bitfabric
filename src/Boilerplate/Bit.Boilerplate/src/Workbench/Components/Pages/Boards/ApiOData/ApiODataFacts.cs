@@ -34,7 +34,7 @@ public static class ApiODataFacts
     public const string TenantManagementControllerFile = "src/Server/Boilerplate.Server.Api/Features/Tenants/TenantManagementController.cs";
     public const string ManageAllTenantsPageFile = "src/Client/Boilerplate.Client.Core/Components/Pages/Tenants/ManageAllTenantsPage.razor.cs";
     public const string UsersPageFile = "src/Client/Boilerplate.Client.Core/Components/Pages/Management/UsersPage.razor.cs";
-    public const string AppPagedListFile = "src/Client/Boilerplate.Client.Core/Components/Common/AppPagedList.razor.cs";
+    public const string UserDtoExtensionsFile = "src/Client/Boilerplate.Client.Core/Infrastructure/Extensions/UserDtoExtensions.cs";
 
     //#if (multitenant == true)
     private const string TenantProviderLine = "\n\n    [AutoInject] protected TenantProvider TenantProvider = default!;";
@@ -649,44 +649,48 @@ public static class ApiODataFacts
     public const string PagedNote = "The users page reads its users this way. `LastSeenOn` has no column of its own, so `SetLastSeenOn` fills it in for the page's users only, with one more query. The roles page's `GetRoles`, `GetMembers` and `GetNonMembers` page the same way.";
 
     public static readonly GuideExcerpt ClientLoad = new(UsersPageFile, """
-        [AutoInject] IUserManagementController userManagementController = default!;
-
-        private async Task<PagedResponse<UserDto>> LoadUsers(AppPagedListRequest request)
+        private async ValueTask<BitVirtualizeItemsProviderResult<UserDto>> LoadUsers(BitVirtualizeItemsProviderRequest request)
         {
-            // Ordered by Id last, so users that tie on the name and email, such as phone-only ones, keep one order from page to page.
-            var query = request.ToODataQuery($"{nameof(UserDto.FullName)} asc, {nameof(UserDto.Email)} asc, {nameof(UserDto.Id)} asc",
-                                             nameof(UserDto.FullName), nameof(UserDto.Email), nameof(UserDto.PhoneNumber), nameof(UserDto.UserName));
-
-            return await userManagementController.WithQuery(query).GetUsers(request.CancellationToken);
-        }
-        """, [6, 9]);
-
-    public static readonly GuideExcerpt ClientQuery = new(AppPagedListFile, """
-        public record AppPagedListRequest(string? Search, int Skip, int Take, CancellationToken CancellationToken)
-        {
-            public string ToODataQuery(string orderBy, params string[] searchFields)
+            try
             {
-                var query = new ODataQuery { Top = Take, Skip = Skip, OrderBy = orderBy };
+                var query = UserDto.ListQuery(searchText, request.StartIndex, request.Count);
+                var page = await userManagementController.WithQuery(query).GetUsers(request.CancellationToken);
 
-                if (string.IsNullOrWhiteSpace(Search) is false)
-                {
-                    var text = Search.ToLowerInvariant().Replace("'", "''");
-                    query.Filter = string.Join(" or ", searchFields.Select(f => $"contains(tolower({f}),'{text}')"));
-                }
+                usersCount = page.TotalCount;
 
-                return query.ToString()!;
+                return new(page.Items, (int)page.TotalCount);
             }
+        """, [5, 6, 10]);
+
+    public static readonly GuideExcerpt ClientQuery = new(UserDtoExtensionsFile, """
+        public static string ListQuery(string? search, int skip, int take)
+        {
+            var query = new ODataQuery
+            {
+                Skip = skip,
+                Top = take,
+                OrderBy = $"{nameof(UserDto.FullName)} asc, {nameof(UserDto.Email)} asc, {nameof(UserDto.Id)} asc"
+            };
+
+            if (string.IsNullOrWhiteSpace(search) is false)
+            {
+                var text = search.Trim().ToLowerInvariant().Replace("'", "''");
+                query.Filter = string.Join(" or ", new[] { nameof(UserDto.FullName), nameof(UserDto.Email), nameof(UserDto.PhoneNumber), nameof(UserDto.UserName) }
+                                                       .Select(field => $"contains(tolower({field}),'{text}')"));
+            }
+
+            return query.ToString()!;
         }
-        """, [5, 9, 10, 13]);
+        """, [5, 6, 7, 13]);
 
     public static readonly GuidePart[] ClientParts =
     [
-        new GuideText("`AppPagedList`, the list the users and roles pages share, hands `LoadUsers` the rows it needs next and the text in its search box. `ToODataQuery` turns them into the options:"),
+        new GuideText("The users and roles pages list their rows with `BitVirtualize`, which asks `LoadUsers` for the rows it is about to show. `UserDto.ListQuery` turns them and the search box's text into the options:"),
         new GuideCode(ClientQuery),
         new GuideList(
-            "The list asks for 30 rows at a time as it scrolls; `Skip` and `Take` become `$skip` and `$top`.",
-            "The search text becomes one `$filter` that looks for it in each field the page names, joined with `or`, so the server searches every user, not only the ones loaded.",
-            "The answer is a `PagedResponse`: its `Items` join the list and its `TotalCount` tells it when there is nothing more to load.")
+            "`StartIndex` and `Count` become `$skip` and `$top`; `Id` last in `$orderby` keeps users who tie on the name in one order.",
+            "The search text becomes one `$filter` that looks for it in each field, joined with `or`, so the server searches every user, not only the ones shown.",
+            "The answer is a `PagedResponse`: its `Items` fill the rows and its `TotalCount` sizes the whole list, so the End key reaches the last user without loading the ones between.")
     ];
     //#endif
 
@@ -824,7 +828,7 @@ public static class ApiODataFacts
         new(ManageAllTenantsPageFile),
         //#else
         new(UsersPageFile),
-        new(AppPagedListFile),
+        new(UserDtoExtensionsFile),
         //#endif
         new(ServicesFile),
         new(MiddlewaresFile),

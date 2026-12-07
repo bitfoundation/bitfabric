@@ -2441,14 +2441,31 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <data name="DashboardRevenueSummary" xml:space="preserve">
     <value>{0} sur les 12 derniers mois, {1} de plus que l'année précédente.</value>
   </data>
-    <data name="DashboardSalesByBrand" xml:space="preserve">
-    <value>Ventes par marque</value>
+    <data name="DashboardProductsPerCategory" xml:space="preserve">
+    <value>Produits par catégorie</value>
   </data>
-    <data name="DashboardCarsSoldInTheLast30Days" xml:space="preserve">
-    <value>Voitures vendues ces 30 derniers jours</value>
+    <data name="DashboardProductsPerCategorySubtitle" xml:space="preserve">
+    <value>Le nombre de produits de chaque catégorie</value>
   </data>
-    <data name="DashboardSalesByBrandSummary" xml:space="preserve">
-    <value>{0} voitures vendues, dont {1} {2}.</value>
+    <data name="DashboardProductsPerCategorySummary" xml:space="preserve">
+    <value>{0} produits dans {1} catégories, la plupart dans {2}.</value>
+  </data>
+    <data name="DashboardNoProductsYet" xml:space="preserve">
+    <value>Aucun produit pour l'instant</value>
+  </data>
+    <data name="DashboardNoProductsYetHint" xml:space="preserve">
+    <value>Ajoutez une catégorie et ses produits pour les voir ici.</value>
+  </data>
+    <data name="DashboardProductsPerCategoryFromDatabase" xml:space="preserve">
+    <value>Produits par catégorie provient de votre base de données.</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="DashboardProductsPerCategoryUpdatesLive" xml:space="preserve">
+    <value>Le graphique se met à jour en direct quand vous ajoutez ou modifiez un produit ou une catégorie.</value>
+  </data>
+    <!--#endif -->
+    <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
+    <value>Les autres chiffres sont des données d'exemple.</value>
   </data>
     <data name="DashboardTopModels" xml:space="preserve">
     <value>Meilleurs modèles</value>
@@ -2476,12 +2493,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   </data>
     <data name="DashboardOrderCancelled" xml:space="preserve">
     <value>Annulée</value>
-  </data>
-    <data name="DashboardSampleData" xml:space="preserve">
-    <value>Données d'exemple</value>
-  </data>
-    <data name="DashboardSampleDataHint" xml:space="preserve">
-    <value>Ces chiffres sont des exemples, en attendant ceux de l'application.</value>
   </data>
     <!--#endif -->
     <!--#if (module != "Sales") -->

@@ -1,8 +1,9 @@
 namespace Boilerplate.Workbench.Components.Pages.AppPages.Dashboard;
 
 /// <summary>
-/// Hosts the app's dashboard, whose widgets show the app's own sample data (See DashboardSampleData) once the view is
-/// interactive, and the layout the page keeps on the device is the view's own (See WorkbenchViewStorage).
+/// Hosts the app's dashboard on the view's sample product catalog (See WorkbenchDashboardController). Its widgets load their
+/// numbers once the view is interactive, as the app's do, and the layout the page keeps on the device is the view's own
+/// (See WorkbenchViewStorage).
 /// </summary>
 public partial class DashboardHost
 {

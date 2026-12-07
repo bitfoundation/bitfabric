@@ -2441,14 +2441,31 @@
     <data name="DashboardRevenueSummary" xml:space="preserve">
     <value>पिछले 12 महीनों में {0}, उससे पहले के साल से {1} अधिक।</value>
   </data>
-    <data name="DashboardSalesByBrand" xml:space="preserve">
-    <value>ब्रांड के अनुसार बिक्री</value>
+    <data name="DashboardProductsPerCategory" xml:space="preserve">
+    <value>श्रेणी के अनुसार उत्पाद</value>
   </data>
-    <data name="DashboardCarsSoldInTheLast30Days" xml:space="preserve">
-    <value>पिछले 30 दिनों में बेची गई कारें</value>
+    <data name="DashboardProductsPerCategorySubtitle" xml:space="preserve">
+    <value>हर श्रेणी में कितने उत्पाद हैं</value>
   </data>
-    <data name="DashboardSalesByBrandSummary" xml:space="preserve">
-    <value>{0} कारें बिकीं, जिनमें से {1} {2} की थीं।</value>
+    <data name="DashboardProductsPerCategorySummary" xml:space="preserve">
+    <value>{1} श्रेणियों में {0} उत्पाद, सबसे ज़्यादा {2} में।</value>
+  </data>
+    <data name="DashboardNoProductsYet" xml:space="preserve">
+    <value>अभी कोई उत्पाद नहीं है</value>
+  </data>
+    <data name="DashboardNoProductsYetHint" xml:space="preserve">
+    <value>यहाँ देखने के लिए एक श्रेणी और उसके उत्पाद जोड़ें।</value>
+  </data>
+    <data name="DashboardProductsPerCategoryFromDatabase" xml:space="preserve">
+    <value>श्रेणी के अनुसार उत्पाद आपके डेटाबेस से आते हैं।</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="DashboardProductsPerCategoryUpdatesLive" xml:space="preserve">
+    <value>कोई उत्पाद या श्रेणी जोड़ने या बदलने पर यह तुरंत अपडेट होता है।</value>
+  </data>
+    <!--#endif -->
+    <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
+    <value>बाकी आँकड़े नमूना डेटा हैं।</value>
   </data>
     <data name="DashboardTopModels" xml:space="preserve">
     <value>शीर्ष मॉडल</value>
@@ -2476,12 +2493,6 @@
   </data>
     <data name="DashboardOrderCancelled" xml:space="preserve">
     <value>रद्द</value>
-  </data>
-    <data name="DashboardSampleData" xml:space="preserve">
-    <value>नमूना डेटा</value>
-  </data>
-    <data name="DashboardSampleDataHint" xml:space="preserve">
-    <value>जब तक ऐप के अपने आंकड़े नहीं आते, ये आंकड़े नमूने हैं।</value>
   </data>
     <!--#endif -->
     <!--#if (module != "Sales") -->

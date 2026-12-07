@@ -22,7 +22,7 @@
             @foreach (var order in Data!)
             {
                 <li @key="order.Number" class="order">
-                    <BitPersona Text="@order.Customer"
+                    <BitPersona PrimaryText="@order.Customer"
                                 SecondaryText="@order.Model"
                                 Size="BitPersonaSize.Size32"
                                 Classes="@(new() { Root = "customer" })" />

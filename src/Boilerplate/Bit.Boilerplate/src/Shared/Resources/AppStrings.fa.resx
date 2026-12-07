@@ -2441,14 +2441,31 @@
     <data name="DashboardRevenueSummary" xml:space="preserve">
     <value>{0} در ۱۲ ماه گذشته، {1} بیشتر از سال پیش از آن.</value>
   </data>
-    <data name="DashboardSalesByBrand" xml:space="preserve">
-    <value>فروش به تفکیک برند</value>
+    <data name="DashboardProductsPerCategory" xml:space="preserve">
+    <value>محصولات هر دسته</value>
   </data>
-    <data name="DashboardCarsSoldInTheLast30Days" xml:space="preserve">
-    <value>خودروهای فروخته‌شده در ۳۰ روز گذشته</value>
+    <data name="DashboardProductsPerCategorySubtitle" xml:space="preserve">
+    <value>تعداد محصولات هر دسته</value>
   </data>
-    <data name="DashboardSalesByBrandSummary" xml:space="preserve">
-    <value>{0} خودرو فروخته شد که {1} تا از آن‌ها {2} بود.</value>
+    <data name="DashboardProductsPerCategorySummary" xml:space="preserve">
+    <value>{0} محصول در {1} دسته، بیشترشان در {2}.</value>
+  </data>
+    <data name="DashboardNoProductsYet" xml:space="preserve">
+    <value>هنوز محصولی نیست</value>
+  </data>
+    <data name="DashboardNoProductsYetHint" xml:space="preserve">
+    <value>یک دسته و محصولاتش را اضافه کنید تا اینجا ببینید.</value>
+  </data>
+    <data name="DashboardProductsPerCategoryFromDatabase" xml:space="preserve">
+    <value>محصولات هر دسته از دیتابیس شما می‌آید.</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="DashboardProductsPerCategoryUpdatesLive" xml:space="preserve">
+    <value>و با افزودن یا تغییر یک محصول یا دسته، زنده به‌روز می‌شود.</value>
+  </data>
+    <!--#endif -->
+    <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
+    <value>بقیه‌ی اعداد داده‌ی نمونه‌اند.</value>
   </data>
     <data name="DashboardTopModels" xml:space="preserve">
     <value>پرفروش‌ترین مدل‌ها</value>
@@ -2476,12 +2493,6 @@
   </data>
     <data name="DashboardOrderCancelled" xml:space="preserve">
     <value>لغو شده</value>
-  </data>
-    <data name="DashboardSampleData" xml:space="preserve">
-    <value>داده‌های نمونه</value>
-  </data>
-    <data name="DashboardSampleDataHint" xml:space="preserve">
-    <value>این ارقام نمونه‌اند تا وقتی که اپ ارقام خودش را داشته باشد.</value>
   </data>
     <!--#endif -->
     <!--#if (module != "Sales") -->

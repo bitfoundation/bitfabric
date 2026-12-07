@@ -2441,14 +2441,31 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <data name="DashboardRevenueSummary" xml:space="preserve">
     <value>{0} in de afgelopen 12 maanden, {1} meer dan het jaar ervoor.</value>
   </data>
-    <data name="DashboardSalesByBrand" xml:space="preserve">
-    <value>Verkoop per merk</value>
+    <data name="DashboardProductsPerCategory" xml:space="preserve">
+    <value>Producten per categorie</value>
   </data>
-    <data name="DashboardCarsSoldInTheLast30Days" xml:space="preserve">
-    <value>Verkochte auto's in de afgelopen 30 dagen</value>
+    <data name="DashboardProductsPerCategorySubtitle" xml:space="preserve">
+    <value>Hoeveel producten elke categorie heeft</value>
   </data>
-    <data name="DashboardSalesByBrandSummary" xml:space="preserve">
-    <value>{0} auto's verkocht, waarvan {1} {2}.</value>
+    <data name="DashboardProductsPerCategorySummary" xml:space="preserve">
+    <value>{0} producten in {1} categorieën, de meeste in {2}.</value>
+  </data>
+    <data name="DashboardNoProductsYet" xml:space="preserve">
+    <value>Nog geen producten</value>
+  </data>
+    <data name="DashboardNoProductsYetHint" xml:space="preserve">
+    <value>Voeg een categorie en de producten ervan toe om ze hier te zien.</value>
+  </data>
+    <data name="DashboardProductsPerCategoryFromDatabase" xml:space="preserve">
+    <value>Producten per categorie komt uit uw database.</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="DashboardProductsPerCategoryUpdatesLive" xml:space="preserve">
+    <value>Het wordt live bijgewerkt zodra u een product of categorie toevoegt of wijzigt.</value>
+  </data>
+    <!--#endif -->
+    <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
+    <value>De overige cijfers zijn voorbeeldgegevens.</value>
   </data>
     <data name="DashboardTopModels" xml:space="preserve">
     <value>Topmodellen</value>
@@ -2476,12 +2493,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
     <data name="DashboardOrderCancelled" xml:space="preserve">
     <value>Geannuleerd</value>
-  </data>
-    <data name="DashboardSampleData" xml:space="preserve">
-    <value>Voorbeeldgegevens</value>
-  </data>
-    <data name="DashboardSampleDataHint" xml:space="preserve">
-    <value>Deze cijfers zijn voorbeelden tot de app eigen cijfers heeft.</value>
   </data>
     <!--#endif -->
     <!--#if (module != "Sales") -->

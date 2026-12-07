@@ -16,13 +16,18 @@ public partial class UsersPage
     private List<UserSessionDto> filteredApplicationSessions = [];
     private UserSessionDto? applicationToRevoke;
     private bool isRevokeApplicationDialogOpen;
-    private AppPagedList<UserDto> usersList = default!;
+    private string? searchText;
+    private long? usersCount;
+    private BitSearchBox searchBox = default!;
+    private BitVirtualize<UserDto> usersList = default!;
+    private ButilSubscription[] searchShortcuts = [];
 
 
     [AutoInject] HttpClient httpClient = default!;
     [AutoInject] Clipboard clipboard = default!;
     [AutoInject] FileSaveService fileSaveService = default!;
     [AutoInject] IUserManagementController userManagementController = default!;
+    [AutoInject] Keyboard keyboard = default!;
 
     protected override async Task OnInitAsync()
     {
@@ -31,20 +36,47 @@ public partial class UsersPage
         await LoadOnlineUsersCount();
     }
 
-    private async Task<PagedResponse<UserDto>> LoadUsers(AppPagedListRequest request)
+    protected override async Task OnAfterFirstRenderAsync()
     {
-        // Ordered by Id last, so users that tie on the name and email, such as phone-only ones, keep one order from page to page.
-        var query = request.ToODataQuery($"{nameof(UserDto.FullName)} asc, {nameof(UserDto.Email)} asc, {nameof(UserDto.Id)} asc",
-                                         nameof(UserDto.FullName), nameof(UserDto.Email), nameof(UserDto.PhoneNumber), nameof(UserDto.UserName));
+        await base.OnAfterFirstRenderAsync();
 
-        return await userManagementController.WithQuery(query).GetUsers(request.CancellationToken);
+        searchShortcuts = [await keyboard.Subscribe(ButilKeyCodes.KeyF, () => searchBox.FocusAsync(), ButilModifiers.Ctrl),
+                           await keyboard.Subscribe(ButilKeyCodes.KeyF, () => searchBox.FocusAsync(), ButilModifiers.Meta)];
     }
+
+    private async ValueTask<BitVirtualizeItemsProviderResult<UserDto>> LoadUsers(BitVirtualizeItemsProviderRequest request)
+    {
+        try
+        {
+            var query = UserDto.ListQuery(searchText, request.StartIndex, request.Count);
+            var page = await userManagementController.WithQuery(query).GetUsers(request.CancellationToken);
+
+            usersCount = page.TotalCount;
+
+            return new(page.Items, (int)page.TotalCount);
+        }
+        catch (Exception exp)
+        {
+            ExceptionHandler.Handle(exp);
+            return new([], 0);
+        }
+        finally
+        {
+            StateHasChanged();
+        }
+    }
+
+    private IReadOnlyDictionary<string, object> UserRowAttributes(UserDto user) => new Dictionary<string, object>
+    {
+        ["aria-selected"] = user.Id == selectedUser?.Id ? "true" : "false",
+        ["onfocus"] = EventCallback.Factory.Create(this, WrapHandled(() => SelectUser(user)))
+    };
 
     private async Task RefreshData()
     {
         await SelectUser(null);
 
-        await Task.WhenAll(usersList.RefreshAsync(), LoadOnlineUsersCount());
+        await Task.WhenAll(usersList.RefreshDataAsync(() => usersCount), LoadOnlineUsersCount());
     }
 
     private async Task LoadOnlineUsersCount()
@@ -54,6 +86,8 @@ public partial class UsersPage
 
     private async Task SelectUser(UserDto? user)
     {
+        if (user is not null && user.Id == selectedUser?.Id) return;
+
         selectedUser = user;
         isIdCopied = false;
         sessionSearchText = null;
@@ -85,7 +119,7 @@ public partial class UsersPage
 
             var userSessions = await userManagementController.GetUserSessions(user.Id, loadCts.Token);
 
-            if (ReferenceEquals(loadUserSessionsCts, loadCts) is false) return; // Another user was selected meanwhile, so these sessions aren't theirs.
+            if (ReferenceEquals(loadUserSessionsCts, loadCts) is false) return;
 
             allUserSessions = userSessions;
 
@@ -93,7 +127,6 @@ public partial class UsersPage
         }
         finally
         {
-            // Only the newest load clears the flag: an older one that ends later must not stop the newer one's spinner.
             if (loadCts is not null && ReferenceEquals(loadUserSessionsCts, loadCts))
             {
                 isLoadingSessions = false;
@@ -194,6 +227,15 @@ public partial class UsersPage
 
     protected override async ValueTask DisposeAsync(bool disposing)
     {
+        try
+        {
+            foreach (var shortcut in searchShortcuts)
+            {
+                await shortcut.DisposeAsync();
+            }
+        }
+        catch (JSDisconnectedException) { }
+
         if (loadUserSessionsCts is not null)
         {
             await loadUserSessionsCts.TryCancel();

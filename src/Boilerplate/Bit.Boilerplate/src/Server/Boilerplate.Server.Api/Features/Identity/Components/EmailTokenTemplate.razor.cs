@@ -15,6 +15,5 @@ public partial class EmailTokenTemplateModel
     public string? Token { get; set; }
     public Uri? Link { get; set; }
 
-    /// <summary>How long the code works, from the identity settings, which the email says.</summary>
     public TimeSpan? ValidFor { get; set; }
 }

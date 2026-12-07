@@ -10,53 +10,69 @@
 
 <section class="users-page @(selectedUser is null ? null : "has-selection")">
     <BitCard Class="list-pane" NoShadow>
-        <AppPagedList @ref="usersList"
-                      TItem="UserDto"
-                      Selectable SearchShortcut
-                      Load="LoadUsers"
-                      KeySelector="u => u.Id.ToString()"
-                      SelectedItem="selectedUser"
-                      SelectedItemChanged="WrapHandled(async (UserDto? user) => await SelectUser(user))"
-                      AriaLabel="@Localizer[nameof(AppStrings.Users)]"
-                      EmptyText="@Localizer[nameof(AppStrings.NoUserMessage)]"
-                      SearchPlaceholder="@Localizer[nameof(AppStrings.SearchUsersPlaceholder)]">
-            <ToolbarContent>
-                <BitButton AutoLoading IconOnly
-                           Variant="BitVariant.Text"
-                           IconName="@BitIconName.Refresh"
-                           OnClick="WrapHandled(RefreshData)"
-                           Title="@Localizer[nameof(AppStrings.Refresh)]"
-                           AriaLabel="@Localizer[nameof(AppStrings.Refresh)]" />
-            </ToolbarContent>
-            <CountTemplate Context="count">
-                <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">
-                    @(count == 1 ? Localizer[nameof(AppStrings.OneUser)] : Localizer[nameof(AppStrings.UsersCount), count])
-                    @if (onlineUsersCount > 0)
-                    {
-                        <span class="online-count">@Localizer[nameof(AppStrings.OnlineCount), onlineUsersCount]</span>
-                    }
-                </BitText>
-            </CountTemplate>
-            <RowTemplate Context="user">
+        <BitStack Horizontal AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.5rem">
+            <BitSearchBox @ref="searchBox"
+                          @bind-Value="searchText"
+                          Immediate DebounceTime="300"
+                          OnChange="WrapHandled(async (string? _) => await usersList.RefreshDataAsync(() => usersCount))"
+                          Placeholder="@Localizer[nameof(AppStrings.SearchUsersPlaceholder)]"
+                          AriaLabel="@Localizer[nameof(AppStrings.SearchUsersPlaceholder)]"
+                          Styles="@(new() { Root = "flex-grow:1;min-width:0" })" />
+            <BitButton AutoLoading IconOnly
+                       Variant="BitVariant.Text"
+                       IconName="@BitIconName.Refresh"
+                       OnClick="WrapHandled(RefreshData)"
+                       Title="@Localizer[nameof(AppStrings.Refresh)]"
+                       AriaLabel="@Localizer[nameof(AppStrings.Refresh)]" />
+        </BitStack>
+
+        <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground" Class="list-count" aria-live="polite">
+            @if (usersCount is not null)
+            {
+                @(usersCount == 1 ? Localizer[nameof(AppStrings.OneUser)] : Localizer[nameof(AppStrings.UsersCount), usersCount])
+                @if (onlineUsersCount > 0 && string.IsNullOrWhiteSpace(searchText))
+                {
+                    <span class="online-count">@Localizer[nameof(AppStrings.OnlineCount), onlineUsersCount]</span>
+                }
+            }
+        </BitText>
+
+        <BitVirtualize @ref="usersList"
+                       TItem="UserDto"
+                       ItemsProvider="LoadUsers"
+                       ItemSize="56"
+                       ItemKey="u => u.Id"
+                       Role="listbox"
+                       ItemRole="option"
+                       ItemAttributes="UserRowAttributes"
+                       AriaLabel="@Localizer[nameof(AppStrings.Users)]"
+                       Class="list"
+                       Classes="@(new() { Item = "row" })">
+            <ItemTemplate Context="user">
                 <BitPersona Size="BitPersonaSize.Size40"
                             PrimaryText="@user.DisplayName"
                             SecondaryText="@(user.DisplayUserName != user.DisplayName ? user.DisplayUserName : null)"
                             ImageUrl="@user.GetProfileImageUrl(AbsoluteServerAddress)"
                             Presence="@user.GetPresence(TimeProvider.GetUtcNow())"
                             Classes="@(new() { Root = "list-persona", DetailsContainer = "list-persona-details", PrimaryTextContainer = "user-text", SecondaryTextContainer = "user-text" })" />
-            </RowTemplate>
-        </AppPagedList>
+            </ItemTemplate>
+            <PlaceholderTemplate>
+                <BitStack Horizontal VerticalAlign="BitAlignment.Center" Class="row-placeholder">
+                    <BitShimmer Circle Height="2.5rem" Width="2.5rem" />
+                    <BitShimmer Height="0.75rem" Width="60%" />
+                </BitStack>
+            </PlaceholderTemplate>
+            <EmptyTemplate>
+                <BitEmptyState IconName="@(string.IsNullOrWhiteSpace(searchText) ? BitIconName.People : BitIconName.SearchIssue)"
+                               Title="@(string.IsNullOrWhiteSpace(searchText) ? Localizer[nameof(AppStrings.NoUserMessage)] : Localizer[nameof(AppStrings.NothingMatchesSearch), searchText.Trim()])" />
+            </EmptyTemplate>
+        </BitVirtualize>
     </BitCard>
 
     <BitCard Class="details-pane" NoShadow>
         @if (selectedUser is null)
         {
-            <BitStack Alignment="BitAlignment.Center" Gap="0.75rem" Class="no-selection">
-                <BitIcon IconName="@BitIconName.Contact" Size="BitSize.Large" Color="BitColor.TertiaryForeground" />
-                <BitText Typography="BitTypography.Body1" Color="BitColor.SecondaryForeground" Align="BitTextAlign.Center">
-                    @Localizer[nameof(AppStrings.PickAUser)]
-                </BitText>
-            </BitStack>
+            <BitEmptyState IconName="@BitIconName.Contact" Title="@Localizer[nameof(AppStrings.PickAUser)]" Class="no-selection" />
         }
         else
         {
@@ -78,7 +94,7 @@
                                 Presence="@selectedUser.GetPresence(TimeProvider.GetUtcNow())"
                                 Classes="@(new() { PrimaryTextContainer = "user-text", SecondaryTextContainer = "user-text" })" />
                     <BitSpacer />
-                    <BitStack Horizontal FitWidth Wrap Gap="0.5rem" VerticalAlign="BitAlignment.Center">
+                    <BitStack Horizontal FitWidth AutoHeight Wrap Gap="0.5rem" VerticalAlign="BitAlignment.Center">
                         <BitButton AutoLoading IconOnly
                                    Variant="BitVariant.Text"
                                    IconName="@BitIconName.Refresh"
@@ -110,15 +126,15 @@
                             </div>
                             <div class="fact">
                                 <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.UserName)]</BitText>
-                                <BitText Class="app-latin-digits">@(selectedUser.UserName ?? "—")</BitText>
+                                <BitText Class="app-latin-digits"><bdi>@(selectedUser.UserName ?? "—")</bdi></BitText>
                             </div>
                             <div class="fact">
                                 <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.Email)]</BitText>
-                                <BitText Class="ltr-value">@(selectedUser.Email ?? "—")</BitText>
+                                <BitText Class="app-latin-digits"><bdi>@(selectedUser.Email ?? "—")</bdi></BitText>
                             </div>
                             <div class="fact">
                                 <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.PhoneNumber)]</BitText>
-                                <BitText Class="ltr-value app-latin-digits">@(selectedUser.PhoneNumber ?? "—")</BitText>
+                                <BitText Class="app-latin-digits"><bdi>@(selectedUser.PhoneNumber ?? "—")</bdi></BitText>
                             </div>
                             <div class="fact">
                                 <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.Gender)]</BitText>
@@ -131,7 +147,7 @@
                             <div class="fact wide">
                                 <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.Id)]</BitText>
                                 <BitStack Horizontal Gap="0.25rem" VerticalAlign="BitAlignment.Center">
-                                    <BitText Class="ltr-value user-id selectable">@selectedUser.Id</BitText>
+                                    <BitText Class="user-id selectable app-latin-digits"><bdi>@selectedUser.Id</bdi></BitText>
                                     <BitButton IconOnly
                                                Size="BitSize.Small"
                                                Variant="BitVariant.Text"

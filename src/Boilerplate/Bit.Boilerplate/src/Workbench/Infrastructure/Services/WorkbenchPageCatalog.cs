@@ -137,7 +137,7 @@ public static class WorkbenchPageCatalog
             nameof(WorkbenchStrings.AppDashboardTitle),
             nameof(WorkbenchStrings.AppDashboardDescription),
             BitIconName.BarChartVerticalFill,
-            // The app's own page, on its own sample data (See DashboardHost).
+            // The app's own page, on a sample product catalog (See DashboardHost).
             typeof(DashboardHost),
             nameof(WorkbenchStrings.CategoryAppPages),
             ["BitChart", "BitCard", "BitPersona", "BitProgress", "BitShimmer", "BitSortable"],

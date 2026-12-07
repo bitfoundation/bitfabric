@@ -5,11 +5,10 @@ using Boilerplate.WorkbenchTests.Features.Showcases;
 
 namespace Boilerplate.WorkbenchTests.Features.AppPages;
 
-/// <summary>The app's dashboard in the Workbench: its figures and charts on the app's sample data, editing its layout, and who may open it.</summary>
+/// <summary>The app's dashboard in the Workbench: its figures and charts, editing its layout, who may open it, and its data states picked in the tools, as the app shows each.</summary>
 [TestClass, TestCategory("UITest")]
 public class DashboardUITests : AppViewPageTest
 {
-    // Only the widgets: the figures, the top models and the orders are lists of their own inside them.
     private ILocator Widgets => View().GetByRole(AriaRole.List, new() { Name = AppStrings.Dashboard, Exact = true }).Locator("[role=listitem][class*='span-']");
 
     private ILocator EditButton => View().GetByRole(AriaRole.Button, new() { Name = AppStrings.Edit, Exact = true });
@@ -20,16 +19,17 @@ public class DashboardUITests : AppViewPageTest
 
     private ILocator RevenueChart => Widgets.Filter(new() { HasText = AppStrings.DashboardRevenueByMonth });
 
-    private ILocator BrandsChart => Widgets.Filter(new() { HasText = AppStrings.DashboardSalesByBrand });
+    private ILocator ProductsChart => Widgets.Filter(new() { HasText = AppStrings.DashboardProductsPerCategory });
 
     private ILocator TopModels => Widgets.Filter(new() { HasText = AppStrings.DashboardTopModels });
 
     private ILocator RecentOrders => Widgets.Filter(new() { HasText = AppStrings.DashboardRecentOrders });
 
+    private ILocator Unreachable => View().GetByText(AppStrings.TransientException, new() { Exact = true }).First;
+
     /// <summary>A widget's place in the layout the page keeps on the device, as the view saves it: its id, span and whether it's hidden.</summary>
     private static string SavedLayout(string widget, int span, bool hidden) => $"{widget}:{span}:{hidden}";
 
-    /// <summary>The figure of the tile whose text has the label: no label is part of another tile's text.</summary>
     private ILocator Figure(string label) => KeyFigures.GetByRole(AriaRole.Listitem).Filter(new() { HasText = label }).Locator(".kpi-value");
 
     private ILocator ResizeButton(ILocator widget) => widget.GetByRole(AriaRole.Button, new() { Name = AppStrings.Resize, Exact = true });
@@ -43,9 +43,8 @@ public class DashboardUITests : AppViewPageTest
 
         await Expect(PageTitle).ToHaveTextAsync(WorkbenchStrings.AppDashboardTitle);
         await Expect(Widgets).ToHaveCountAsync(5);
-        await Expect(View().GetByText(AppStrings.DashboardSampleData, new() { Exact = true })).ToBeVisibleAsync();
+        await Expect(View().GetByText(AppStrings.DashboardProductsPerCategoryFromDatabase)).ToBeVisibleAsync();
 
-        // The sample data's figures, in US dollars whatever the language (See DashboardSampleData).
         foreach (var (label, value) in new[]
         {
             (AppStrings.DashboardRevenue, "$4,826,400"),
@@ -58,7 +57,7 @@ public class DashboardUITests : AppViewPageTest
         }
 
         await Expect(RevenueChart.GetByRole(AriaRole.Application, new() { Name = AppStrings.DashboardRevenueByMonth, Exact = true })).ToBeVisibleAsync();
-        await Expect(BrandsChart.GetByRole(AriaRole.Application, new() { Name = AppStrings.DashboardSalesByBrand, Exact = true })).ToBeVisibleAsync();
+        await Expect(ProductsChart.GetByRole(AriaRole.Application, new() { Name = AppStrings.DashboardProductsPerCategory, Exact = true })).ToBeVisibleAsync();
         await Expect(TopModels.GetByRole(AriaRole.Listitem)).ToHaveCountAsync(5);
         await Expect(TopModels.GetByRole(AriaRole.Listitem).First).ToContainTextAsync("Tesla Model Y");
         await Expect(RecentOrders.GetByRole(AriaRole.Listitem)).ToHaveCountAsync(6);
@@ -97,7 +96,7 @@ public class DashboardUITests : AppViewPageTest
 
         await Expect(EditButton).ToHaveAttributeAsync("aria-pressed", "true");
 
-        foreach (var widget in new[] { Kpis, RevenueChart, BrandsChart, TopModels, RecentOrders })
+        foreach (var widget in new[] { Kpis, RevenueChart, ProductsChart, TopModels, RecentOrders })
         {
             await Expect(ResizeButton(widget)).ToBeVisibleAsync();
             await Expect(HideButton(widget)).ToBeVisibleAsync();
@@ -116,28 +115,28 @@ public class DashboardUITests : AppViewPageTest
         await OpenWorkbench("dashboard");
 
         await Press(EditButton);
-        await Press(HideButton(BrandsChart));
+        await Press(HideButton(ProductsChart));
 
-        await Expect(HideButton(BrandsChart)).ToHaveAttributeAsync("aria-pressed", "true");
-        await Expect(BrandsChart.GetByRole(AriaRole.Application)).ToBeVisibleAsync();
+        await Expect(HideButton(ProductsChart)).ToHaveAttributeAsync("aria-pressed", "true");
+        await Expect(ProductsChart.GetByRole(AriaRole.Application)).ToBeVisibleAsync();
 
         await Press(EditButton);
 
-        await Expect(BrandsChart).ToHaveCountAsync(0);
+        await Expect(ProductsChart).ToHaveCountAsync(0);
         await Expect(Kpis).ToBeVisibleAsync();
 
-        await ReloadTheViewOnceSaved(SavedLayout("BrandsWidget", 2, hidden: true));
+        await ReloadTheViewOnceSaved(SavedLayout("ProductsPerCategoryWidget", 2, hidden: true));
 
-        await Expect(BrandsChart).ToHaveCountAsync(0);
-
-        await Press(EditButton);
-        await Press(HideButton(BrandsChart));
-
-        await Expect(HideButton(BrandsChart)).ToHaveAttributeAsync("aria-pressed", "false");
+        await Expect(ProductsChart).ToHaveCountAsync(0);
 
         await Press(EditButton);
+        await Press(HideButton(ProductsChart));
 
-        await Expect(BrandsChart.GetByRole(AriaRole.Application)).ToBeVisibleAsync();
+        await Expect(HideButton(ProductsChart)).ToHaveAttributeAsync("aria-pressed", "false");
+
+        await Press(EditButton);
+
+        await Expect(ProductsChart.GetByRole(AriaRole.Application)).ToBeVisibleAsync();
     }
 
     [TestMethod, EverySurface]
@@ -222,13 +221,43 @@ public class DashboardUITests : AppViewPageTest
         await Expect(Widgets.First.GetByRole(AriaRole.List, new() { Name = AppStrings.DashboardKeyFigures, Exact = true })).ToBeVisibleAsync();
     }
 
+    [TestMethod, EverySurface]
+    public async Task Loading_Should_KeepThePlaceholderOfTheProductsPerCategory(WorkbenchSurface surface)
+    {
+        await OpenWorkbench("dashboard", "?data=loading");
+
+        await Expect(RevenueChart.GetByRole(AriaRole.Application)).ToBeVisibleAsync();
+        await Expect(ProductsChart.GetByRole(AriaRole.Application)).ToHaveCountAsync(0);
+        await Expect(ProductsChart.GetByText(AppStrings.DashboardNoProductsYet)).ToHaveCountAsync(0);
+        await Expect(Unreachable).ToHaveCountAsync(0);
+    }
+
+    [TestMethod, EverySurface]
+    public async Task Empty_Should_SayThereAreNoProductsYet(WorkbenchSurface surface)
+    {
+        await OpenWorkbench("dashboard", "?data=empty");
+
+        await Expect(ProductsChart.GetByText(AppStrings.DashboardNoProductsYet)).ToBeVisibleAsync();
+        await Expect(ProductsChart.GetByRole(AriaRole.Application)).ToHaveCountAsync(0);
+        await Expect(Unreachable).ToHaveCountAsync(0);
+    }
+
+    [TestMethod, EverySurface]
+    public async Task Error_Should_SayTheServerCantBeReached(WorkbenchSurface surface)
+    {
+        await OpenWorkbench("dashboard", "?data=error");
+
+        await Expect(Unreachable).ToBeVisibleAsync();
+        await Expect(ProductsChart.GetByRole(AriaRole.Application)).ToHaveCountAsync(0);
+        await Expect(RevenueChart.GetByRole(AriaRole.Application)).ToBeVisibleAsync();
+    }
+
     /// <summary>Drags with the mouse, or a finger held long enough for a drag on a phone.</summary>
     private async Task Drag(ILocator from, ILocator to)
     {
         if (IsPhone is false)
         {
-            // Moved in steps, as a hand moves: the list starts the drag on the first move and finds the drop on the ones
-            // after it, which a single jump to the target never gives it.
+            // In steps: a single jump never finds the drop.
             await from.ScrollIntoViewIfNeededAsync();
 
             var source = (await from.BoundingBoxAsync())!;

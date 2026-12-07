@@ -2441,14 +2441,31 @@
     <data name="DashboardRevenueSummary" xml:space="preserve">
     <value>最近 12 个月营收 {0}，比上一年多 {1}。</value>
   </data>
-    <data name="DashboardSalesByBrand" xml:space="preserve">
-    <value>按品牌销量</value>
+    <data name="DashboardProductsPerCategory" xml:space="preserve">
+    <value>各类别产品数</value>
   </data>
-    <data name="DashboardCarsSoldInTheLast30Days" xml:space="preserve">
-    <value>最近 30 天售出的车辆</value>
+    <data name="DashboardProductsPerCategorySubtitle" xml:space="preserve">
+    <value>每个类别有多少产品</value>
   </data>
-    <data name="DashboardSalesByBrandSummary" xml:space="preserve">
-    <value>共售出 {0} 辆车，其中 {1} 辆为 {2}。</value>
+    <data name="DashboardProductsPerCategorySummary" xml:space="preserve">
+    <value>{1} 个类别共 {0} 个产品，最多的是 {2}。</value>
+  </data>
+    <data name="DashboardNoProductsYet" xml:space="preserve">
+    <value>还没有产品</value>
+  </data>
+    <data name="DashboardNoProductsYetHint" xml:space="preserve">
+    <value>添加一个类别及其产品即可在此看到。</value>
+  </data>
+    <data name="DashboardProductsPerCategoryFromDatabase" xml:space="preserve">
+    <value>各类别产品数来自你的数据库。</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="DashboardProductsPerCategoryUpdatesLive" xml:space="preserve">
+    <value>添加或修改产品或类别时，它会实时更新。</value>
+  </data>
+    <!--#endif -->
+    <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
+    <value>其他数字是示例数据。</value>
   </data>
     <data name="DashboardTopModels" xml:space="preserve">
     <value>热门车型</value>
@@ -2476,12 +2493,6 @@
   </data>
     <data name="DashboardOrderCancelled" xml:space="preserve">
     <value>已取消</value>
-  </data>
-    <data name="DashboardSampleData" xml:space="preserve">
-    <value>示例数据</value>
-  </data>
-    <data name="DashboardSampleDataHint" xml:space="preserve">
-    <value>在应用有自己的数据之前，这些数字仅为示例。</value>
   </data>
     <!--#endif -->
     <!--#if (module != "Sales") -->
