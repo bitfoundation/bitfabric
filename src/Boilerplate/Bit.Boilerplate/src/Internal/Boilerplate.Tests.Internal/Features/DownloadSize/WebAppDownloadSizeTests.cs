@@ -41,7 +41,7 @@ public partial class WebAppDownloadSizeTests : AppPageTest
     /// </summary>
     [TestMethod]
     [DataRow(DeployedApps.AdminPanel, 9.6, DisplayName = nameof(DeployedApps.AdminPanel))]
-    [DataRow(DeployedApps.AdminPanelWasmStandalone, 9.6, DisplayName = nameof(DeployedApps.AdminPanelWasmStandalone))]
+    [DataRow(DeployedApps.AdminPanelWasmStandalone, 5.8, DisplayName = nameof(DeployedApps.AdminPanelWasmStandalone))]
 
     [DataRow(DeployedApps.Todo, 9.6, DisplayName = nameof(DeployedApps.Todo))]
     [DataRow(DeployedApps.TodoAot, 7.1, DisplayName = nameof(DeployedApps.TodoAot))]
