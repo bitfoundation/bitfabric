@@ -46,10 +46,9 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
     private static readonly ReverseMarkdown.Converter converter = new(new ReverseMarkdown.Config
     {
         GithubFlavored = true,
-        RemoveComments = true,
-        SmartHrefHandling = true,
-        UnknownTags = ReverseMarkdown.Config.UnknownTagsOption.Bypass,
-        ListBulletChar = '-'
+        Formatting = { RemoveComments = true, ListBulletChar = '-' },
+        Links = { SmartHref = true },
+        Tags = { Unknown = ReverseMarkdown.Config.UnknownTagsOption.Bypass }
     });
 
     /// <summary>

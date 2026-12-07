@@ -31,6 +31,32 @@ Code that works around a defect in a library, a tool or the platform this app bu
 - **Upstream:** https://github.com/CommunityToolkit/Aspire/issues/2343 (CommunityToolkit.Aspire 13.6.1, reported 2026-10-30), after https://github.com/CommunityToolkit/Aspire/issues/1548 was closed as stale without a fix. Fixed by https://github.com/CommunityToolkit/Aspire/pull/2371, in the release after 13.6.1.
 - **Remove when:** the toolkit takes the URL from the Redis resource, with its scheme and an encoded password, and DbGate trusts Aspire's certificate. To check, remove the code above, then open each Redis in DbGate with `aspire start`, and on a test server with a Redis password that has a `/` in it. The letters and digits rule stays even then, since StackExchange.Redis can't take a comma in a password; only its mention of DbGate goes.
 <!--#endif-->
+<!--#if (aspire == true)-->
+
+## Aspire can't build the projects that have a WebAssembly client
+
+- **Symptom:** on Aspire 17, the dashboard's Rebuild of `serverweb`, `landingpage` or `clientwebwasm` fails on every OS: the build stops in the WebAssembly SDK's `ReadWasmProps` task. The first build of `aspire start` isn't affected while the AppHost adds its projects with `AddProject`; with `AddDotnetProject`, Aspire builds them together before it starts them, and that build fails the same way on Linux and macOS, the dev container and Codespaces included.
+- **Cause:** Aspire 17 runs those builds in MSBuild's multithreaded mode (`-mt`), and `ReadWasmProps` comes from `JsonToItemsTaskFactory`, which that mode can't host. Aspire 17.0.1 turns `-mt` off only where Windows builds several projects together (https://github.com/microsoft/aspire/pull/22576).
+- **Workaround:** `WithSingleProcessRebuild` in `src/Server/Boilerplate.Server.AppHost/Infrastructure/Extensions/SingleProcessBuildExtensions.cs` takes `-mt` off the builds of the project it is called on: the dashboard's Rebuild of it, and the builds it waits for before it starts. `src/Server/Boilerplate.Server.AppHost/Program.cs` calls it on `serverweb`, `landingpage` and `clientwebwasm`.
+- **Upstream:** https://github.com/microsoft/aspire/issues/20709, closed as a runtime bug. The fix, https://github.com/dotnet/runtime/pull/137426, is in `release/11.0` and ships with .NET 11.0.1. Aspire 17.1 adds an `Aspire:Dotnet:DisableMultithreadedBuild` setting (https://github.com/microsoft/aspire/pull/22607).
+- **Remove when:** the .NET SDK with dotnet/runtime#137426 (11.0.101, of .NET 11.0.1, or later) is out and `global.json` asks for it, or the project is on Aspire 17.1, whose setting can take its place. To check, remove `SingleProcessBuildExtensions.cs` and its calls: `aspire start` on Linux must reach `serverweb` healthy, and the dashboard's Rebuild of `serverweb` must succeed.
+
+## The app host keeps the obsolete `AddProject`
+
+- **Symptom:** on Aspire 17, every `AddProject` in the app host warns CS0618: it is obsolete, and `AddDotnetProject` takes its place.
+- **Cause:** a project added with `AddDotnetProject` doesn't hot reload under `aspire start`, which `aspire.config.json` runs with watch on (`defaultWatchEnabled`): Aspire's watcher isn't implemented for that resource model yet.
+- **Workaround:** `src/Server/Boilerplate.Server.AppHost/Program.cs` keeps `AddProject`, and its build shows the CS0618 warnings until then.
+- **Upstream:** not reported, since Aspire's migration guide says so itself, in its "Check workflows before migrating" note (https://aspire.dev/integrations/dotnet/migrate-dotnet-project-resource/#why-migrate).
+- **Remove when:** Aspire's watch supports `AddDotnetProject`, and the guide drops that warning. To check, add `Aspire.Hosting.Dotnet`, move `serverweb` to `AddDotnetProject`, run `aspire start` and change a text in a `.razor` page: the page must update without a restart.
+
+## `dotnet run` of the app host goes through `aspire run`, which refuses it
+
+- **Symptom:** on Aspire 17, `dotnet run` in `src/Server/Boilerplate.Server.AppHost` stops at once with "The --no-build option cannot be used when watch mode is enabled."
+- **Cause:** a C# app host on the `Aspire.Hosting.AppHost` package hands `dotnet run` to `aspire run --project <app host> --no-build`, and the Aspire CLI refuses `--no-build` while `aspire.config.json` turns watch on (`defaultWatchEnabled`).
+- **Workaround:** the app host's project file sets `_AspireSuppressCliRunHook`, so `dotnet run` starts the app host itself, as it did on `Aspire.AppHost.Sdk`; its build still takes DCP and the dashboard from the installed Aspire CLI.
+- **Upstream:** [microsoft/aspire#22996](https://github.com/microsoft/aspire/issues/22996).
+- **Remove when:** the Aspire CLI runs its own `dotnet run` hand-off with watch on. To check, remove the property and run `dotnet run` in the app host's folder: the dashboard must start.
+<!--#endif-->
 
 ## A board flow's arrow label reads as struck through
 

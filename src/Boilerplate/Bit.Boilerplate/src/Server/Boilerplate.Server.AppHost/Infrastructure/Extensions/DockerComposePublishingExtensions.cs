@@ -134,7 +134,7 @@ public static class DockerComposePublishingExtensions
             compose.WithDashboard(dashboard =>
             {
                 dashboard
-                    .WithImage("aspire/dashboard", "13.6")
+                    .WithImage("aspire/dashboard", "17.0")
                     .WithImageRegistry("mcr.microsoft.com")
                     .WithVolume(VolumeNameGenerator.Generate(dashboard, "data"), "/home/app")
                     .WithEnvironment("ASPIRE_DASHBOARD_APPLICATION_NAME", "Boilerplate")

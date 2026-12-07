@@ -22,7 +22,8 @@ public sealed partial class ApiCompatibility(CliServices cli, ProjectContext pro
 
     public static readonly (string Key, string Title)[] Platforms = [("Android", "Android"), ("Ios", "iOS"), ("MacOS", "macOS"), ("Windows", "Windows"), ("Web", "web")];
 
-    public const string SeverityLevels = "response-optional-property-removed ERR\n";
+    // A property declared in one allOf branch and required in another is reported as a required one, at warning level.
+    public const string SeverityLevels = "response-optional-property-removed ERR\nresponse-required-property-removed ERR\n";
 
     public string Directory => directory;
 

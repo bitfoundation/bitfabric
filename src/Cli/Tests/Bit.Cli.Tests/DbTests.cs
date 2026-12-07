@@ -154,7 +154,7 @@ public class DbTests
         var project = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "Contoso")).FullName;
         Write(Path.Combine(project, "Contoso.slnx"), "<Solution />");
         Write(Path.Combine(project, "Contoso.Web.slnf"), "{}");
-        Write(AppHost(project), "<Project Sdk=\"Aspire.AppHost.Sdk/13.6.5\" />");
+        Write(AppHost(project), """<Project Sdk="Microsoft.NET.Sdk"><ItemGroup><PackageReference Include="Aspire.Hosting.AppHost" /></ItemGroup></Project>""");
         Write(Path.Combine(Path.GetDirectoryName(AppHost(project))!, "Infrastructure", "Extensions", "IDistributedApplicationBuilderExtensions.cs"), database);
         return project;
     }
