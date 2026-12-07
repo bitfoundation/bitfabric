@@ -8,9 +8,11 @@ public sealed record DeployFactorGroup(string Title, string IconName, DeployFact
 
 /// <summary>
 /// Something we deploy: a site, an api, a native app or a Workbench, with the keys of the factors it has. Its address links to
-/// https://<Address>, or to <paramref name="Link"/> where that is set: a store page, an installer or a page that answers.
+/// https://<Address>, or to <paramref name="Link"/> where that is set: a store page, an installer or a page that answers. A
+/// site whose pages run in the browser too shows as two cards (DeploymentsFacts.Sides): <paramref name="Note"/> goes on its
+/// server side's card and <paramref name="ClientNote"/> on its client side's.
 /// </summary>
-public sealed record Deployment(string Id, string Name, string Address, string IconName, string[] Factors, string? Note = null, string? Link = null);
+public sealed record Deployment(string Id, string Name, string Address, string IconName, string[] Factors, string? Note = null, string? Link = null, string? ClientNote = null);
 
 /// <summary>Deployments of one owner: the template's demos, bit Fabric or bitplatform.</summary>
 public sealed record DeploymentGroup(string Title, string Line, Deployment[] Items);
@@ -27,7 +29,8 @@ public static class DeploymentsFacts
     [
         new("What it is", BitIconName.Devices3,
         [
-            new("web", "Web site"),
+            new("serverSide", "Server side"),
+            new("clientSide", "Client side"),
             new("api", "API server"),
             new("static", "Static WebAssembly site"),
             new("landing", "Landing page"),
@@ -88,7 +91,43 @@ public static class DeploymentsFacts
         ]),
     ];
 
-    public static readonly DeploymentGroup[] Groups =
+    // What only the server side of a site has, and what only its client side has; the rest both share.
+    private static readonly string[] serverSideOnly = ["coreclr", "prerender", "redis", "mcp"];
+    private static readonly string[] clientSideOnly = ["mono", "interpreter", "aot", "offlineDb", "browserDb"];
+
+    // A site whose pages run in the browser too - prerendered on CoreCLR by its server, then run on Mono in the browser - is
+    // two cards: its server side and its client side, each with the factors that are its own.
+    private static IEnumerable<Deployment> Sides(Deployment deployment)
+    {
+        if (deployment.Factors.Contains("web") is false)
+        {
+            yield return deployment;
+            yield break;
+        }
+
+        string[] shared = [.. deployment.Factors.Where(factor => factor is not "web")];
+
+        yield return deployment with
+        {
+            Id = $"{deployment.Id}-server",
+            Name = $"{deployment.Name}, server side",
+            IconName = BitIconName.ServerProcesses,
+            Factors = ["serverSide", .. shared.Except(clientSideOnly)],
+            ClientNote = null
+        };
+
+        yield return deployment with
+        {
+            Id = $"{deployment.Id}-client",
+            Name = $"{deployment.Name}, client side",
+            IconName = BitIconName.BrowserTab,
+            Factors = ["clientSide", .. shared.Except(serverSideOnly)],
+            Note = deployment.ClientNote,
+            ClientNote = null
+        };
+    }
+
+    private static readonly DeploymentGroup[] groups =
     [
         new("Template demos", "Made with bit new from bit Boilerplate on each cd-demos run, all on PostgreSQL.",
         [
@@ -98,7 +137,7 @@ public static class DeploymentsFacts
             new("adminpanel-api", "AdminPanel api", "adminpanel-api.bitfabric.co", BitIconName.Server,
                 ["api", "net10", "coreclr", "appInsights", "signalR", "multitenant", "admin", "iis"]),
             new("adminpanel-standalone", "AdminPanel standalone", "adminpanel-standalone.bitfabric.co", BitIconName.Globe,
-                ["static", "net11", "wasm", "aot", "mono", "appInsights", "sentry", "signalR", "multitenant", "admin", "swa"],
+                ["static", "clientSide", "net11", "wasm", "aot", "mono", "appInsights", "sentry", "signalR", "multitenant", "admin", "swa"],
                 "Material theme. The browser runs everything, compiled ahead of time from a bit aot-profile run."),
             new("adminpanel-windows", "AdminPanel for Windows", "Windows installer", BitIconName.WindowsLogo,
                 ["windows", "net11", "hybrid", "coreclr", "appInsights", "signalR", "multitenant", "admin", "r2"],
@@ -122,13 +161,13 @@ public static class DeploymentsFacts
                 ["api", "net11", "coreclr", "appInsights", "offlineDb", "signalR", "redis", "noModule", "sample", "iis"],
                 "Built with offlineDb and Redis; the Todo web app is built without them."),
             new("todo-aot", "Todo AOT", "todo-aot.bitfabric.co", BitIconName.Globe,
-                ["static", "net10", "wasm", "aot", "mono", "noModule", "sample", "swa"],
+                ["static", "clientSide", "net10", "wasm", "aot", "mono", "noModule", "sample", "swa"],
                 "Cupertino theme, no SignalR. Compiled ahead of time from a bit aot-profile run."),
             new("todo-offline", "Todo offline", "todo-offline.bitfabric.co", BitIconName.Globe,
-                ["static", "net10", "wasm", "interpreter", "mono", "appInsights", "offlineDb", "browserDb", "signalR", "noModule", "sample", "swa"],
+                ["static", "clientSide", "net10", "wasm", "interpreter", "mono", "appInsights", "offlineDb", "browserDb", "signalR", "noModule", "sample", "swa"],
                 "Fluent theme. Works fully offline: the data lives in the browser's own database."),
             new("todo-small", "Todo small", "todo-small.bitfabric.co", BitIconName.Globe,
-                ["static", "net10", "wasm", "interpreter", "mono", "noModule", "sample", "swa"],
+                ["static", "clientSide", "net10", "wasm", "interpreter", "mono", "noModule", "sample", "swa"],
                 "The smallest download: no SignalR, no Brouter."),
             new("todo-windows", "Todo for Windows", "Windows installer", BitIconName.WindowsLogo,
                 ["windows", "net10", "hybrid", "coreclr", "appInsights", "signalR", "noModule", "sample", "r2"],
@@ -142,28 +181,28 @@ public static class DeploymentsFacts
                 "Mono with its interpreter, as .NET 10 builds iOS.",
                 Link: "https://apps.apple.com/app/bit-todotemplate/id6450611072"),
             new("landingpage", "Landing page", "landingpage.bitfabric.co", BitIconName.Megaphone,
-                ["landing", "net10", "wasm", "prerender", "interpreter", "mono", "coreclr", "appInsights", "noModule", "iis"],
+                ["web", "landing", "net10", "wasm", "prerender", "interpreter", "mono", "coreclr", "appInsights", "noModule", "iis"],
                 "WebAssembly in Production, prerendered by its server; Blazor Server in Development."),
             new("workbench-demo", "Workbench", "workbench.bitfabric.co", BitIconName.Design,
-                ["workbench", "net10", "server", "prerender", "coreclr", "appInsights", "multitenant", "admin", "iis"],
+                ["workbench", "serverSide", "net10", "server", "prerender", "coreclr", "appInsights", "multitenant", "admin", "iis"],
                 "Blazor Server in Development and in Production."),
         ]),
         new("bit Fabric", "bit Fabric's own app in its Test and Production environments, on PostgreSQL and Redis.",
         [
             new("fabric-test-web", "Test web app", "test.bitfabric.co", BitIconName.Website,
                 ["web", "net11", "auto", "prerender", "aot", "mono", "coreclr", "appInsights", "signalR", "redis", "multitenant", "noModule", "compose"],
-                "The WebAssembly part compiled ahead of time from a bit aot-profile run."),
+                ClientNote: "Compiled ahead of time from a bit aot-profile run."),
             new("fabric-test-api", "Test api", "api-test.bitfabric.co", BitIconName.Server,
                 ["api", "net11", "coreclr", "appInsights", "signalR", "redis", "multitenant", "mcp", "noModule", "compose"]),
             new("fabric-test-workbench", "Test Workbench", "workbench-test.bitfabric.co", BitIconName.Design,
-                ["workbench", "net11", "server", "prerender", "coreclr", "noModule", "compose"],
+                ["workbench", "serverSide", "net11", "server", "prerender", "coreclr", "noModule", "compose"],
                 "Behind Cloudflare Access; Blazor Server in Development and in Production."),
             new("fabric-test-windows", "Test Windows app", "Windows installer", BitIconName.WindowsLogo,
                 ["windows", "net11", "hybrid", "coreclr", "appInsights", "signalR", "multitenant", "noModule", "r2"],
                 Link: "https://windows-test.bitfabric.co/co.bitfabric.app.test-win-Setup.exe"),
             new("fabric-prod-web", "Production web app", "bitfabric.co", BitIconName.Website,
                 ["web", "net11", "auto", "prerender", "interpreter", "mono", "coreclr", "appInsights", "signalR", "redis", "multitenant", "noModule", "compose"],
-                "The WebAssembly part on the interpreter, for a smaller first download."),
+                ClientNote: "On the interpreter, for a smaller first download."),
             new("fabric-prod-api", "Production api", "api.bitfabric.co", BitIconName.Server,
                 ["api", "net11", "coreclr", "appInsights", "signalR", "redis", "multitenant", "mcp", "noModule", "compose"],
                 Link: "https://api.bitfabric.co/health"),
@@ -198,10 +237,10 @@ public static class DeploymentsFacts
                 ["web", "net11", "wasm", "prerender", "interpreter", "mono", "coreclr", "appInsights", "mcp", "iis"]),
             new("bbscanner-demo", "BbScanner demo", "bbscanner.bitplatform.dev", BitIconName.Library,
                 ["web", "net11", "wasm", "prerender", "aot", "mono", "coreclr", "appInsights", "mcp", "iis"],
-                "Compiled ahead of time from a bit aot-profile run."),
+                ClientNote: "Compiled ahead of time from a bit aot-profile run."),
             new("bcrdt-demo", "Bcrdt demo", "bcrdt.bitplatform.dev", BitIconName.Library,
                 ["web", "net11", "wasm", "prerender", "interpreter", "mono", "coreclr", "appInsights", "browserDb", "signalR", "mcp", "iis"],
-                "Its documents live in the browser's IndexedDB and sync over SignalR."),
+                ClientNote: "Its documents live in the browser's IndexedDB and sync over SignalR."),
             new("bdnd-demo", "Bdnd demo", "bdnd.bitplatform.dev", BitIconName.Library,
                 ["web", "net11", "wasm", "prerender", "interpreter", "mono", "coreclr", "appInsights", "mcp", "iis"]),
             new("belemetry-demo", "Belemetry demo", "belemetry.bitplatform.dev", BitIconName.Library,
@@ -215,14 +254,14 @@ public static class DeploymentsFacts
                 ["web", "net11", "wasm", "prerender", "interpreter", "mono", "coreclr", "appInsights", "mcp", "iis"]),
             new("blazedb-demo", "BlazeDb demo", "blazedb.bitplatform.dev", BitIconName.Library,
                 ["web", "net10", "wasm", "interpreter", "mono", "coreclr", "appInsights", "browserDb", "mcp", "iis"],
-                "Not prerendered; its database lives in the browser."),
+                "Not prerendered.", ClientNote: "Its database lives in the browser."),
             new("blex-demo", "Blex demo", "blex.bitplatform.dev", BitIconName.Library,
                 ["web", "net11", "wasm", "prerender", "interpreter", "mono", "coreclr", "appInsights", "mcp", "iis"]),
             new("blow-demo", "Blow demo", "blow.bitplatform.dev", BitIconName.Library,
                 ["web", "net11", "wasm", "prerender", "interpreter", "mono", "coreclr", "appInsights", "mcp", "iis"]),
             new("bmage-demo", "Bmage demo", "bmage.bitplatform.dev", BitIconName.Library,
                 ["web", "net11", "wasm", "prerender", "aot", "mono", "coreclr", "appInsights", "mcp", "iis"],
-                "Compiled ahead of time from a bit aot-profile run."),
+                ClientNote: "Compiled ahead of time from a bit aot-profile run."),
             new("bmotion-demo", "Bmotion demo", "bmotion.bitplatform.dev", BitIconName.Library,
                 ["web", "net11", "wasm", "prerender", "interpreter", "mono", "coreclr", "appInsights", "mcp", "iis"]),
             new("bonboarding-demo", "Bonboarding demo", "bonboarding.bitplatform.dev", BitIconName.Library,
@@ -231,9 +270,12 @@ public static class DeploymentsFacts
                 ["web", "net11", "wasm", "prerender", "interpreter", "mono", "coreclr", "appInsights", "mcp", "iis"]),
             new("bsqlite-demo", "Bsqlite demo", "bsqlite.bitplatform.dev", BitIconName.Library,
                 ["web", "net10", "wasm", "prerender", "interpreter", "mono", "coreclr", "appInsights", "browserDb", "mcp", "iis"],
-                "SQLite in the browser."),
+                ClientNote: "SQLite in the browser."),
         ]),
     ];
+
+    // Declared after the groups it is made of, which a static field must be.
+    public static readonly DeploymentGroup[] Groups = [.. groups.Select(group => group with { Items = [.. group.Items.SelectMany(Sides)] })];
 
     public static readonly BoardSource[] Sources =
     [
