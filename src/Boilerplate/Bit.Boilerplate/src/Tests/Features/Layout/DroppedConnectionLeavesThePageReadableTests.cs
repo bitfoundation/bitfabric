@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 using System.Collections.Concurrent;
 
 namespace Boilerplate.Tests.Features.Layout;
@@ -72,6 +73,7 @@ public class DroppedConnectionLeavesThePageReadableTests : AppPageTest
         await Page.WaitForFunctionAsync("() => window.sameDocument !== true");
         await Page.WaitForBlazorInteractive();
         await Expect(Page.GetByRole(AriaRole.Article)).ToBeVisibleAsync();
+        //#if (framework == 'net11.0')
 
         // A server that stops, for a deployment or an app pool recycle, asks its pages to pause their circuits
         // (See CircuitPauseOnShutdown), and the page resumes its circuit on the next server by itself, without reloading.
@@ -87,6 +89,7 @@ public class DroppedConnectionLeavesThePageReadableTests : AppPageTest
         await Page.GoToInApp(PageUrls.About);
         await Expect(Page).ToHaveTitleAsync(AppStrings.AboutPageTitle);
         Assert.IsTrue(await Page.EvaluateAsync<bool>("() => window.sameDocument === true"), "The navigation ran in the same document.");
+        //#endif
     }
 
     /// <summary>
