@@ -17,6 +17,7 @@ public static partial class IdentityMapper
 
 
     [MapProperty(nameof(@User.ConcurrencyStamp), nameof(@UserDto.Version))]
+    [MapperIgnoreTarget(nameof(@UserDto.LastSeenOn))]
     public static partial UserDto Map(this User source);
     public static partial void Patch(this EditUserRequestDto source, User destination);
     public static partial IQueryable<UserDto> Project(this IQueryable<User> query);

@@ -1,17 +1,19 @@
 //+:cnd:noEmit
-using Boilerplate.Shared.Features.Dashboard;
-
 namespace Boilerplate.Client.Core.Components.Pages.Dashboard;
 
-public partial class OverallStatsWidget
+public abstract class DashboardWidgetBase<TData> : AppComponentBase
+    where TData : class
 {
-    [AutoInject] IDashboardController dashboardController = default!;
-
-    private bool isLoading;
-    private OverallAnalyticsStatsDataResponseDto dto = new();
     //#if (signalR == true)
     private Action? unsubscribe;
     //#endif
+
+    /// <summary>Null until the first load ends.</summary>
+    protected TData? Data { get; private set; }
+
+    protected abstract Task<TData> Load(CancellationToken cancellationToken);
+
+    protected virtual void OnDataLoaded(TData data) { }
 
     protected override async Task OnInitAsync()
     {
@@ -27,18 +29,12 @@ public partial class OverallStatsWidget
 
     private async Task GetData()
     {
-        isLoading = true;
-        StateHasChanged();
+        var data = await Load(CurrentCancellationToken);
 
-        try
-        {
-            dto = await dashboardController.GetOverallAnalyticsStatsData(CurrentCancellationToken);
-        }
-        finally
-        {
-            isLoading = false;
-            StateHasChanged();
-        }
+        OnDataLoaded(data);
+        Data = data;
+
+        StateHasChanged();
     }
 
     //#if (signalR == true)

@@ -370,14 +370,20 @@ public static class MapperlyFacts
     public const string MapPropertyNote = "In `IdentityMapper`, `[MapProperty]` maps Identity's `ConcurrencyStamp` to `UserDto.Version`: the names differ, so Mapperly can't pair them by itself.";
 
     public static readonly GuideExcerpt Get = new(ControllerFile, """
-        [HttpGet, EnableQuery]
-        public IQueryable<RoleDto> GetAllRoles()
+        [HttpGet]
+        public async Task<PagedResponse<RoleDto>> GetRoles(ODataQueryOptions<RoleDto> odataQuery, CancellationToken cancellationToken)
         {
+            return await GetRolesQuery().ToPagedResponse(odataQuery, cancellationToken);
+        }
+
+        private IQueryable<RoleDto> GetRolesQuery()
+        {
+            // ...
             return roleManager.Roles
                               // ... only the roles this user may see
                               .Project();
         }
-        """, [1, 6]);
+        """, [4, 12]);
 
     public static readonly GuideExcerpt Sql = new("The SQL it becomes, roughly", """
         SELECT r.Id, r.Name, r.NormalizedName

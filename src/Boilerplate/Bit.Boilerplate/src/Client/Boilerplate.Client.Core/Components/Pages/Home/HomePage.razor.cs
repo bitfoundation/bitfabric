@@ -1,6 +1,5 @@
 //+:cnd:noEmit
 using System.Text.Json.Nodes;
-using Boilerplate.Shared.Features.Statistics;
 
 namespace Boilerplate.Client.Core.Components.Pages.Home;
 
@@ -58,82 +57,23 @@ public partial class HomePage
     //#endif
 
 
-    //#if(module != "Sales")
-    private GitHubStats? gitHubStats;
-    private NugetStatsDto? nugetStats;
-    private bool isLoadingNuget = true;
-    private bool isLoadingGitHub = true;
-    private BitPivotItem? gitHubPivotItem;
-    private Task? loadGitHub;
+    //#if (module != "Sales")
+    private (string Number, string Label)[] Numbers =>
+    [
+        ("350+", Localizer[nameof(AppStrings.HomeNumberFeatures)]),
+        ("5", Localizer[nameof(AppStrings.HomeNumberPlatforms)]),
+        ("100%", Localizer[nameof(AppStrings.HomeNumberYours)])
+    ];
 
-
-    [AutoInject] private IStatisticsController statisticsController = default!;
-
-
-    protected override async Task OnInitAsync()
-    {
-        await base.OnInitAsync();
-
-        // If required, you should typically manage the authorization header for external APIs in **AuthDelegatingHandler.cs**,
-        // and error handling in **ExceptionDelegatingHandler.cs**.  
-
-        // These external API calls are provided as sample references for anonymous API usage in anonymous pages,
-        // and comprehensive exception handling is not intended for these examples.  
-
-        // However, the logic in other HTTP message handlers, such as **LoggingDelegatingHandler** and **RetryDelegatingHandler**,
-        // effectively cover all requests regardless of their destination.
-
-        await LoadNuget();
-    }
-
-    private async Task HandleOnPivotChange(BitPivotItem item)
-    {
-        if (item != gitHubPivotItem || gitHubStats is not null) return;
-
-        if (loadGitHub is null || loadGitHub.IsCompleted)
-        {
-            loadGitHub = LoadGitHub();
-        }
-
-        await loadGitHub;
-    }
-
-
-    private async Task LoadNuget()
-    {
-        try
-        {
-            // The template's own package, in two parts so that bit new, which renames the template's name everywhere, leaves it alone.
-            nugetStats = await statisticsController.GetNugetStats(packageId: "Bit.Boiler" + "plate", CurrentCancellationToken);
-        }
-        finally
-        {
-            isLoadingNuget = false;
-            StateHasChanged();
-        }
-    }
-
-    private async Task LoadGitHub()
-    {
-        isLoadingGitHub = true;
-
-        try
-        {
-            // GitHub results (2nd Bit Pivot tab) aren't shown by default and aren't critical for SEO,
-            // so they are loaded once that tab is opened.
-            gitHubStats = await statisticsController.GetGitHubStats(CurrentCancellationToken);
-        }
-        catch
-        {
-            // GetGitHubStats method calls the GitHub API directly from the client.
-            // We've intentionally ignored proper exception handling to keep this example simple. 
-        }
-        finally
-        {
-            isLoadingGitHub = false;
-            StateHasChanged();
-        }
-    }
+    private (string IconName, string Title, string Text, string Tone)[] Features =>
+    [
+        (BitIconName.Lock, Localizer[nameof(AppStrings.HomeFeaturePrivacy)], Localizer[nameof(AppStrings.HomeFeaturePrivacyText)], "primary"),
+        (BitIconName.Deploy, Localizer[nameof(AppStrings.HomeFeatureReadyToShip)], Localizer[nameof(AppStrings.HomeFeatureReadyToShipText)], "success"),
+        (BitIconName.Fingerprint, Localizer[nameof(AppStrings.HomeFeatureIdentity)], Localizer[nameof(AppStrings.HomeFeatureIdentityText)], "info"),
+        (BitIconName.Robot, Localizer[nameof(AppStrings.WorksWithYourAIAgent)], Localizer[nameof(AppStrings.WorksWithYourAIAgentMessage)], "warning"),
+        (BitIconName.Rocket, Localizer[nameof(AppStrings.HomeFeatureFast)], Localizer[nameof(AppStrings.HomeFeatureFastText)], "info"),
+        (BitIconName.Shield, Localizer[nameof(AppStrings.HomeFeatureSecure)], Localizer[nameof(AppStrings.HomeFeatureSecureText)], "success")
+    ];
     //#endif
     //#if (module == "Sales" && signalR == true)
     private async Task HandleOnSearchBoxClick()

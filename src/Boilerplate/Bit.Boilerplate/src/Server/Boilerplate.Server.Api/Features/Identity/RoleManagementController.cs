@@ -26,8 +26,13 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
     [AutoInject] private RoleManager<Role> roleManager = default!;
 
 
-    [HttpGet, EnableQuery]
-    public IQueryable<RoleDto> GetAllRoles()
+    [HttpGet]
+    public async Task<PagedResponse<RoleDto>> GetRoles(ODataQueryOptions<RoleDto> odataQuery, CancellationToken cancellationToken)
+    {
+        return await GetRolesQuery().ToPagedResponse(odataQuery, cancellationToken);
+    }
+
+    private IQueryable<RoleDto> GetRolesQuery()
     {
         //#if (multitenant == true)
         var currentTenantId = User.GetTenantId();
@@ -58,26 +63,8 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
         //#endif
     }
 
-    [HttpGet, EnableQuery]
-    public IQueryable<UserDto> GetAllUsers()
-    {
-        var query = userManager.Users
-                          .Where(u => u.EmailConfirmed || u.PhoneNumberConfirmed || u.Logins.Any() /*External sign-in*/);
-
-        //#if (multitenant == true)
-        if (User.HasFeature(AppFeatures.Management.Tenants_Manage_Global) is false)
-        {
-            // Non Global admins may only see the users of the current tenant that have accepted their invitation.
-            var tenantId = User.GetTenantId();
-            query = query.Where(u => u.TenantMemberships.Any(tm => tm.TenantId == tenantId && tm.AcceptedOn != null));
-        }
-        //#endif
-
-        return query.Project();
-    }
-
-    [HttpGet("{roleId}"), EnableQuery]
-    public IQueryable<UserDto> GetUsers(Guid roleId)
+    [HttpGet("{roleId}")]
+    public async Task<PagedResponse<UserDto>> GetMembers(Guid roleId, ODataQueryOptions<UserDto> odataQuery, CancellationToken cancellationToken)
     {
         var query = userManager.Users.Where(u => u.Roles.Any(r => r.RoleId == roleId));
 
@@ -90,7 +77,31 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
         }
         //#endif
 
-        return query.Project();
+        var page = await query.Project().ToPagedResponse(odataQuery, cancellationToken);
+
+        await DbContext.SetLastSeenOn(page.Items, User, cancellationToken);
+
+        return page;
+    }
+
+    /// <summary>The confirmed users who aren't in the group.</summary>
+    [HttpGet("{roleId}")]
+    public async Task<PagedResponse<UserDto>> GetNonMembers(Guid roleId, ODataQueryOptions<UserDto> odataQuery, CancellationToken cancellationToken)
+    {
+        var query = userManager.Users
+                          .Where(u => u.EmailConfirmed || u.PhoneNumberConfirmed || u.Logins.Any() /*External sign-in*/)
+                          .Where(u => u.Roles.Any(r => r.RoleId == roleId) == false);
+
+        //#if (multitenant == true)
+        if (User.HasFeature(AppFeatures.Management.Tenants_Manage_Global) is false)
+        {
+            // Non Global admins may only see the users of the current tenant that have accepted their invitation.
+            var tenantId = User.GetTenantId();
+            query = query.Where(u => u.TenantMemberships.Any(tm => tm.TenantId == tenantId && tm.AcceptedOn != null));
+        }
+        //#endif
+
+        return await query.Project().ToPagedResponse(odataQuery, cancellationToken);
     }
 
     [HttpGet("{roleId}"), EnableQuery]

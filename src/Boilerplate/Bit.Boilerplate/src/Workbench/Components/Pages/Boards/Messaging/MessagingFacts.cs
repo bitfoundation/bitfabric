@@ -406,7 +406,7 @@ public static class MessagingFacts
 
     //#if (module == "Admin")
     public const string DashboardControllerFile = "src/Server/Boilerplate.Server.Api/Features/Products/ProductController.cs";
-    public const string DashboardWidgetFile = "src/Client/Boilerplate.Client.Core/Components/Pages/Dashboard/OverallStatsWidget.razor.cs";
+    public const string DashboardWidgetFile = "src/Client/Boilerplate.Client.Core/Components/Pages/Dashboard/DashboardWidgetBase.cs";
 
     //#if (multitenant == true)
     public static readonly GuideExcerpt DashboardPublish = new(DashboardControllerFile, """

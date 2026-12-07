@@ -1,0 +1,59 @@
+@import '../../Styles/abstracts/_bit-css-variables.scss';
+
+.stats-grid {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    list-style: none;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+}
+
+::deep .stat-tile {
+    gap: 0.15rem;
+    height: 100%;
+    display: flex;
+    padding: 1rem;
+    flex-direction: column;
+    box-sizing: border-box;
+    border-radius: $bit-shape-radius-surface;
+    border: 1px solid $bit-color-border-secondary;
+    background-color: $bit-color-background-secondary;
+    transition: border-color $bit-motion-duration, transform $bit-motion-duration;
+
+    &:hover {
+        transform: translateY(-2px);
+        border-color: $bit-color-primary;
+    }
+}
+
+.stat-icon {
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    margin-bottom: 0.5rem;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    color: $bit-color-primary;
+    background-color: $bit-color-primary-tint;
+}
+
+.stat-number {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    min-height: 2.1rem;
+    color: $bit-color-foreground-primary;
+}
+
+.stat-label {
+    font-weight: 600;
+    color: $bit-color-foreground-primary;
+}
+
+.stat-detail {
+    font-size: 0.8rem;
+    color: $bit-color-foreground-secondary;
+}

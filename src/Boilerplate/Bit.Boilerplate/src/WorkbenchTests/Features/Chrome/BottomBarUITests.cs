@@ -47,7 +47,7 @@ public class BottomBarUITests : AppViewPageTest
         await Press(BarLink(AppStrings.Dashboard).First);
 
         await Expect(PageTitle).ToHaveTextAsync(WorkbenchStrings.AppDashboardTitle);
-        await Expect(View().GetByText(AppStrings.TotalProducts, new() { Exact = true })).ToBeVisibleAsync();
+        await Expect(View().GetByRole(AriaRole.Heading, new() { Name = AppStrings.DashboardRevenueByMonth, Exact = true })).ToBeVisibleAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/pages/dashboard"));
     }
 

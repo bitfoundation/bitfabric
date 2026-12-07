@@ -84,7 +84,7 @@ public static class MapperlyTourFacts
     public static readonly GuideStop Project = new("project", "Project vs Map", BitIconName.Filter, "Project for lists, Map for one object",
         "Project turns a query into SQL that reads only the DTO's columns; Map copies an object you already hold.",
         [
-            new GuideText("`Project()` keeps the query a query: EF Core translates the DTO's shape into SQL, reads only the columns the DTO needs, and builds DTOs straight from the rows, with no entities in memory. The api returns that `IQueryable`, and `[EnableQuery]` adds the client's OData `$filter`, `$orderby`, `$top` and `$skip` to the same SQL, so only one page leaves the database."),
+            new GuideText("`Project()` keeps the query a query: EF Core translates the DTO's shape into SQL, reads only the columns the DTO needs, and builds DTOs straight from the rows, with no entities in memory. The api returns that `IQueryable` with `[EnableQuery]`, or pages it with `ToPagedResponse`, and either adds the client's OData `$filter`, `$orderby`, `$top` and `$skip` to the same SQL, so only one page leaves the database."),
             new GuideCode(MapperlyFacts.Get),
             new GuideCode(MapperlyFacts.Sql),
             new GuideText("`Map()` works on one object in memory. Creating a row maps the DTO the client sent to a new entity, saves it, and maps the saved entity back, with its new id:"),

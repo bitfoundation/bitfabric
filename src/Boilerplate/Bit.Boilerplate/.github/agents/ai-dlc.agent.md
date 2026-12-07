@@ -186,3 +186,4 @@ Once per session:
 - When the same step has failed two or three times, stop retrying it: say what you tried and what you saw, and ask
 - This project was generated from a project template that ships TOO MANY features, so before building anything "new", search the project for it - a page, service or pattern to copy is usually already here
 - Limit each task to a single concern; avoid batching unrelated changes
+- A list of data that grows over time, such as users, orders or logs, never loads all of it: it pages, scrolls in more or loads more, with its search and sort done on the server

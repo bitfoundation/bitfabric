@@ -13,10 +13,11 @@ public partial class IdentityEmailService
     [AutoInject] private IHttpContextAccessor httpContextAccessor = default!;
     [AutoInject] private IBackgroundJobClient backgroundJobClient = default!;
     [AutoInject] private IStringLocalizer<EmailStrings> emailLocalizer = default!;
+    [AutoInject] private ServerApiSettings appSettings = default!;
 
     public virtual async Task SendResetPasswordToken(User user, string token, Uri link, CancellationToken cancellationToken)
     {
-        var subject = emailLocalizer[EmailStrings.ResetPasswordEmailSubject, token];
+        var subject = emailLocalizer[nameof(EmailStrings.ResetPasswordCodeSubject), token];
 
         if (hostEnvironment.IsDevelopment())
         {
@@ -30,6 +31,7 @@ public partial class IdentityEmailService
                 Token = token,
                 Link = link,
                 DisplayName = user.DisplayName!,
+                ValidFor = appSettings.Identity.ResetPasswordTokenLifetime
             },
             [nameof(ResetPasswordTokenTemplate.HttpContext)] = httpContextAccessor.HttpContext
         });
@@ -39,7 +41,7 @@ public partial class IdentityEmailService
 
     public virtual async Task SendOtp(User user, string token, Uri link, CancellationToken cancellationToken)
     {
-        var subject = emailLocalizer[EmailStrings.OtpEmailSubject, token];
+        var subject = emailLocalizer[nameof(EmailStrings.OtpCodeSubject), token];
 
         if (hostEnvironment.IsDevelopment())
         {
@@ -53,6 +55,7 @@ public partial class IdentityEmailService
                 Token = token,
                 Link = link,
                 DisplayName = user.DisplayName!,
+                ValidFor = appSettings.Identity.OtpTokenLifetime
             },
             [nameof(OtpTemplate.HttpContext)] = httpContextAccessor.HttpContext
         });
@@ -62,7 +65,7 @@ public partial class IdentityEmailService
 
     public virtual async Task SendTwoFactorToken(User user, string token, CancellationToken cancellationToken)
     {
-        var subject = emailLocalizer[EmailStrings.TfaTokenEmailSubject, token];
+        var subject = emailLocalizer[nameof(EmailStrings.TwoFactorCodeSubject), token];
 
         if (hostEnvironment.IsDevelopment())
         {
@@ -71,7 +74,7 @@ public partial class IdentityEmailService
 
         var body = await BuildBody<TwoFactorTokenTemplate>(new Dictionary<string, object?>()
         {
-            [nameof(TwoFactorTokenTemplate.Model)] = new TwoFactorTokenTemplateModel { DisplayName = user.DisplayName!, Token = token },
+            [nameof(TwoFactorTokenTemplate.Model)] = new TwoFactorTokenTemplateModel { DisplayName = user.DisplayName!, Token = token, ValidFor = appSettings.Identity.TwoFactorTokenLifetime },
             [nameof(TwoFactorTokenTemplate.HttpContext)] = httpContextAccessor.HttpContext
         });
 
@@ -80,7 +83,7 @@ public partial class IdentityEmailService
 
     public virtual async Task SendEmailToken(User user, string toEmailAddress, string token, Uri link, CancellationToken cancellationToken)
     {
-        var subject = emailLocalizer[EmailStrings.ConfirmationEmailSubject, token];
+        var subject = emailLocalizer[nameof(EmailStrings.ConfirmEmailSubject), token];
 
         if (hostEnvironment.IsDevelopment())
         {
@@ -89,7 +92,7 @@ public partial class IdentityEmailService
 
         var body = await BuildBody<EmailTokenTemplate>(new Dictionary<string, object?>()
         {
-            [nameof(EmailTokenTemplate.Model)] = new EmailTokenTemplateModel { Email = toEmailAddress, Token = token, Link = link },
+            [nameof(EmailTokenTemplate.Model)] = new EmailTokenTemplateModel { Email = toEmailAddress, Token = token, Link = link, ValidFor = appSettings.Identity.EmailTokenLifetime },
             [nameof(EmailTokenTemplate.HttpContext)] = httpContextAccessor.HttpContext
         });
 
@@ -98,7 +101,7 @@ public partial class IdentityEmailService
 
     public virtual async Task SendElevatedAccessToken(User user, string token, CancellationToken cancellationToken)
     {
-        var subject = emailLocalizer[EmailStrings.ElevatedAccessTokenEmailSubject, token];
+        var subject = emailLocalizer[nameof(EmailStrings.ElevatedAccessCodeSubject), token];
 
         if (hostEnvironment.IsDevelopment())
         {
@@ -107,7 +110,7 @@ public partial class IdentityEmailService
 
         var body = await BuildBody<ElevatedAccessTokenTemplate>(new Dictionary<string, object?>()
         {
-            [nameof(ElevatedAccessTokenTemplate.Model)] = new ElevatedAccessTokenTemplateModel { DisplayName = user.DisplayName!, Token = token },
+            [nameof(ElevatedAccessTokenTemplate.Model)] = new ElevatedAccessTokenTemplateModel { DisplayName = user.DisplayName!, Token = token, ValidFor = appSettings.Identity.BearerTokenExpiration },
             [nameof(ElevatedAccessTokenTemplate.HttpContext)] = httpContextAccessor.HttpContext
         });
 
@@ -116,7 +119,7 @@ public partial class IdentityEmailService
 
     public virtual async Task SendAccountAlreadyExists(User user, Uri signInLink, Uri forgotPasswordLink, CancellationToken cancellationToken)
     {
-        var subject = emailLocalizer[EmailStrings.AccountAlreadyExistsEmailSubject];
+        var subject = emailLocalizer[nameof(EmailStrings.AccountExistsSubject)];
 
         if (hostEnvironment.IsDevelopment())
         {
@@ -171,7 +174,7 @@ public partial class IdentityEmailService
 
     private async Task SendTenantInvitationCore(User user, string inviterDisplayName, string tenantTitle, Uri link)
     {
-        var subject = emailLocalizer[EmailStrings.TenantInvitationEmailSubject, tenantTitle];
+        var subject = emailLocalizer[nameof(EmailStrings.TenantInvitationSubject), inviterDisplayName, tenantTitle];
 
         if (hostEnvironment.IsDevelopment())
         {

@@ -1,0 +1,49 @@
+@inherits DashboardWidgetBase<DashboardTopModel[]>
+
+<DashboardCard Title="@Localizer[nameof(AppStrings.DashboardTopModels)]"
+               Subtitle="@Localizer[nameof(AppStrings.DashboardTopModelsSubtitle)]"
+               IsLoading="Data is null">
+    <Placeholder>
+        <BitStack Gap="1rem">
+            @for (var i = 0; i < 5; i++)
+            {
+                <BitStack Gap="0.375rem" aria-hidden="true">
+                    <BitShimmer Height="0.75rem" Width="60%" />
+                    <BitShimmer Height="0.5rem" Width="100%" />
+                </BitStack>
+            }
+        </BitStack>
+    </Placeholder>
+    <ChildContent>
+        @{
+            var most = Data!.Max(m => m.CarsSold);
+        }
+        <ol class="models">
+            @foreach (var (model, rank) in Data!.Select((m, i) => (m, i + 1)))
+            {
+                <li @key="model.Name" class="model">
+                    <span class="rank" aria-hidden="true">@rank</span>
+                    <BitStack Gap="0.375rem" Grows Shrinkable HorizontalAlign="BitAlignment.Stretch">
+                        <BitStack Horizontal AutoHeight HorizontalAlign="BitAlignment.SpaceBetween" VerticalAlign="BitAlignment.Center" Gap="0.5rem">
+                            <BitStack Gap="0" AutoWidth Shrinkable>
+                                <BitText Typography="BitTypography.Body1" NoWrap>@model.Name</BitText>
+                                <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@model.Brand</BitText>
+                            </BitStack>
+                            <BitStack Gap="0" AutoWidth HorizontalAlign="BitAlignment.End">
+                                <BitText Typography="BitTypography.Body1" Class="figure">@Localizer[nameof(AppStrings.DashboardSold), model.CarsSold]</BitText>
+                                <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground" Class="figure"><bdi dir="ltr">@model.Revenue.ToString("C0", DashboardSampleData.Currency)</bdi></BitText>
+                            </BitStack>
+                        </BitStack>
+                        <BitProgress Value="model.CarsSold"
+                                     Max="most"
+                                     Meter
+                                     Rounded
+                                     Thickness="6"
+                                     AriaLabel="@model.Name"
+                                     AriaValueText="@Localizer[nameof(AppStrings.DashboardSold), model.CarsSold]" />
+                    </BitStack>
+                </li>
+            }
+        </ol>
+    </ChildContent>
+</DashboardCard>

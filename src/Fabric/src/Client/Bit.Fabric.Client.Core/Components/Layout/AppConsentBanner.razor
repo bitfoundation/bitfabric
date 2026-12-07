@@ -12,7 +12,9 @@
               TitleAriaId="consent-banner-title"
               Style="--bit-Panel-border-width:1px"
               Styles="@(new() { Container = "max-height:60vh" })">
-        <BitStack Gap="0.5rem" Padding="1.25rem clamp(1rem, 4vw, 2rem)" Style="max-width:64rem;margin-inline:auto">
+        @* AutoHeight: the panel takes its height from this stack, and Safari on iOS sizes the stack's default 100% of it
+           to almost nothing, leaving only a clipped row of buttons in sight. *@
+        <BitStack AutoHeight Gap="0.5rem" Padding="1.25rem clamp(1rem, 4vw, 2rem)" Style="max-width:64rem;margin-inline:auto">
 
             <BitText Id="consent-banner-title" Typography="BitTypography.Subtitle1">@Localizer[nameof(AppStrings.ConsentBannerTitle)]</BitText>
 

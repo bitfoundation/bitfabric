@@ -91,8 +91,6 @@ namespace Boilerplate.Shared.Infrastructure.Dtos;
 //#endif
 //#if (module == "Admin")
 [JsonSerializable(typeof(List<ProductsCountPerCategoryResponseDto>))]
-[JsonSerializable(typeof(OverallAnalyticsStatsDataResponseDto))]
-[JsonSerializable(typeof(List<ProductPercentagePerCategoryResponseDto>))]
 //#endif
 
 //#if (multitenant == true)

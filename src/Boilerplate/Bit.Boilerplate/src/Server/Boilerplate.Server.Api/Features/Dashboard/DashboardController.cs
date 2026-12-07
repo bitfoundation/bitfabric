@@ -12,22 +12,6 @@ namespace Boilerplate.Server.Api.Features.Dashboard;
     Authorize(Policy = AppFeatures.AdminPanel.Dashboard_View)]
 public partial class DashboardController : AppControllerBase, IDashboardController
 {
-    [HttpGet]
-    public async Task<OverallAnalyticsStatsDataResponseDto> GetOverallAnalyticsStatsData(CancellationToken cancellationToken)
-    {
-        var result = new OverallAnalyticsStatsDataResponseDto();
-
-        var last30DaysDate = TimeProvider.GetUtcNow().AddDays(-30);
-
-        result.TotalProducts = await DbContext.Products.CountAsync(cancellationToken);
-        result.Last30DaysProductCount = await DbContext.Products.CountAsync(p => p.CreatedOn > last30DaysDate, cancellationToken);
-
-        result.TotalCategories = await DbContext.Categories.CountAsync(cancellationToken);
-        result.CategoriesWithProductCount = await DbContext.Categories.CountAsync(c => c.Products.Count > 0, cancellationToken);
-
-        return result;
-    }
-
     [HttpGet, EnableQuery]
     public IQueryable<ProductsCountPerCategoryResponseDto> GetProductsCountPerCategoryStats()
     {
@@ -38,21 +22,5 @@ public partial class DashboardController : AppControllerBase, IDashboardControll
                             CategoryColor = c.Color,
                             ProductCount = c.Products!.Count()
                         });
-    }
-
-    [HttpGet]
-    public async Task<List<ProductPercentagePerCategoryResponseDto>> GetProductsPercentagePerCategoryStats(CancellationToken cancellationToken)
-    {
-        var productsTotalCount = await DbContext.Products.CountAsync(cancellationToken);
-
-        if (productsTotalCount == 0) return [];
-
-        return await DbContext.Categories
-                              .Select(c => new ProductPercentagePerCategoryResponseDto()
-                              {
-                                  CategoryName = c!.Name,
-                                  CategoryColor = c.Color,
-                                  ProductPercentage = (float)decimal.Divide(c.Products!.Count(), productsTotalCount) * 100
-                              }).ToListAsync(cancellationToken);
     }
 }
