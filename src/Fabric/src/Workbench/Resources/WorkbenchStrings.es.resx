@@ -4569,4 +4569,94 @@
     <data name="HomeWhyLiveText" xml:space="preserve">
         <value>Fija un comentario en cualquier punto de una página, escrito o dictado. En tu propio ordenador, tu agente de código lo recibe mientras escribes, cambia la página, responde en el comentario y lo marca como hecho. Funciona con Claude Code, Codex, Copilot, Gemini, Junie y Cursor.</value>
     </data>
+    <data name="ShareTitle" xml:space="preserve">
+        <value>Compartir el banco de trabajo</value>
+    </data>
+    <data name="ShareSharedWith" xml:space="preserve">
+        <value>Compartido con {0}</value>
+    </data>
+    <data name="ShareNeedsAgent" xml:space="preserve">
+        <value>Para compartir hace falta un agente de IA conectado al banco de trabajo</value>
+    </data>
+    <data name="ShareAsking" xml:space="preserve">
+        <value>Pidiendo un enlace a tu agente…</value>
+    </data>
+    <data name="ShareMaking" xml:space="preserve">
+        <value>{0} está creando tu enlace…</value>
+    </data>
+    <data name="ShareOnlyThem" xml:space="preserve">
+        <value>Solo {0} puede abrirlo.</value>
+    </data>
+    <data name="ShareNotTaken" xml:space="preserve">
+        <value>Ningún agente la ha tomado todavía. Si el tuyo no lo hace, pídele en el chat que comparta el banco de trabajo con bit share.</value>
+    </data>
+    <data name="ShareQrCode" xml:space="preserve">
+        <value>Código QR del enlace</value>
+    </data>
+    <data name="ShareLinkLabel" xml:space="preserve">
+        <value>Enlace</value>
+    </data>
+    <data name="ShareCopied" xml:space="preserve">
+        <value>Copiado</value>
+    </data>
+    <data name="ShareCopy" xml:space="preserve">
+        <value>Copiar</value>
+    </data>
+    <data name="ShareOpen" xml:space="preserve">
+        <value>Abrir</value>
+    </data>
+    <data name="ShareReadyNote" xml:space="preserve">
+        <value>Solo {0} puede abrirlo, cada uno tras un código que Cloudflare le envía por correo. Funciona mientras este ordenador, el banco de trabajo y el bit share del agente sigan en marcha.</value>
+    </data>
+    <data name="ShareCanDo" xml:space="preserve">
+        <value>Qué pueden hacer</value>
+    </data>
+    <data name="ShareViewOnly" xml:space="preserve">
+        <value>Solo ver</value>
+    </data>
+    <data name="ShareViewAndComment" xml:space="preserve">
+        <value>Ver y comentar</value>
+    </data>
+    <data name="ShareStop" xml:space="preserve">
+        <value>Dejar de compartir</value>
+    </data>
+    <data name="ShareStopping" xml:space="preserve">
+        <value>Pidiendo a {0} que detenga el enlace…</value>
+    </data>
+    <data name="ShareStoppingAgent" xml:space="preserve">
+        <value>Pidiendo al agente que detenga el enlace…</value>
+    </data>
+    <data name="ShareNotStopped" xml:space="preserve">
+        <value>Ningún agente lo ha detenido todavía. Funciona hasta que se detenga el bit share que lo sostiene; olvídalo para crear uno nuevo.</value>
+    </data>
+    <data name="ShareForget" xml:space="preserve">
+        <value>Olvidarlo</value>
+    </data>
+    <data name="ShareFailed" xml:space="preserve">
+        <value>El agente no pudo crear el enlace</value>
+    </data>
+    <data name="ShareLead" xml:space="preserve">
+        <value>Tu agente crea un enlace público a este banco de trabajo con bit share. Solo las direcciones de correo de abajo pueden abrirlo: Cloudflare envía primero un código a cada una.</value>
+    </data>
+    <data name="ShareWho" xml:space="preserve">
+        <value>Quién puede abrirlo</value>
+    </data>
+    <data name="ShareWhoHint" xml:space="preserve">
+        <value>Separa las direcciones con comas. *@ y un dominio dejan entrar a todos los de ese dominio.</value>
+    </data>
+    <data name="ShareWhoInvalid" xml:space="preserve">
+        <value>Escribe direcciones de correo, como you@example.com, o *@ y un dominio.</value>
+    </data>
+    <data name="ShareNoAgent" xml:space="preserve">
+        <value>No hay ningún agente de IA conectado al banco de trabajo. Pide al tuyo que lo ejecute.</value>
+    </data>
+    <data name="ShareTryAgain" xml:space="preserve">
+        <value>Intentar de nuevo</value>
+    </data>
+    <data name="ShareMake" xml:space="preserve">
+        <value>Crear el enlace</value>
+    </data>
+    <data name="ShareReady" xml:space="preserve">
+        <value>Tu enlace al banco de trabajo está listo</value>
+    </data>
 </root>

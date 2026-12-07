@@ -4569,4 +4569,94 @@
     <data name="HomeWhyLiveText" xml:space="preserve">
         <value>पेज की किसी भी जगह पर टिप्पणी लगाएँ, लिखकर या बोलकर। आपके अपने कंप्यूटर पर, आपका कोडिंग एजेंट उसे आपके लिखते-लिखते पाता है, पेज बदलता है, टिप्पणी पर जवाब देता है और उसे पूरा चिह्नित करता है। Claude Code, Codex, Copilot, Gemini, Junie और Cursor के साथ काम करता है।</value>
     </data>
+    <data name="ShareTitle" xml:space="preserve">
+        <value>वर्कबेंच शेयर करें</value>
+    </data>
+    <data name="ShareSharedWith" xml:space="preserve">
+        <value>{0} के साथ शेयर किया गया</value>
+    </data>
+    <data name="ShareNeedsAgent" xml:space="preserve">
+        <value>शेयर करने के लिए वर्कबेंच से जुड़ा एक AI एजेंट चाहिए</value>
+    </data>
+    <data name="ShareAsking" xml:space="preserve">
+        <value>आपके एजेंट से लिंक माँगा जा रहा है…</value>
+    </data>
+    <data name="ShareMaking" xml:space="preserve">
+        <value>{0} आपका लिंक बना रहा है…</value>
+    </data>
+    <data name="ShareOnlyThem" xml:space="preserve">
+        <value>इसे केवल {0} खोल सकते हैं।</value>
+    </data>
+    <data name="ShareNotTaken" xml:space="preserve">
+        <value>अभी तक किसी एजेंट ने इसे नहीं लिया है। अगर आपका एजेंट नहीं लेता, तो चैट में उससे bit share से वर्कबेंच शेयर करने को कहें।</value>
+    </data>
+    <data name="ShareQrCode" xml:space="preserve">
+        <value>लिंक का QR कोड</value>
+    </data>
+    <data name="ShareLinkLabel" xml:space="preserve">
+        <value>लिंक</value>
+    </data>
+    <data name="ShareCopied" xml:space="preserve">
+        <value>कॉपी हो गया</value>
+    </data>
+    <data name="ShareCopy" xml:space="preserve">
+        <value>कॉपी करें</value>
+    </data>
+    <data name="ShareOpen" xml:space="preserve">
+        <value>खोलें</value>
+    </data>
+    <data name="ShareReadyNote" xml:space="preserve">
+        <value>इसे केवल {0} खोल सकते हैं, हर कोई Cloudflare के ईमेल किए कोड के बाद। यह तब तक काम करता है जब तक यह कंप्यूटर, वर्कबेंच और एजेंट का bit share चलते रहें।</value>
+    </data>
+    <data name="ShareCanDo" xml:space="preserve">
+        <value>वे क्या कर सकते हैं</value>
+    </data>
+    <data name="ShareViewOnly" xml:space="preserve">
+        <value>केवल देखना</value>
+    </data>
+    <data name="ShareViewAndComment" xml:space="preserve">
+        <value>देखना और टिप्पणी करना</value>
+    </data>
+    <data name="ShareStop" xml:space="preserve">
+        <value>शेयर करना बंद करें</value>
+    </data>
+    <data name="ShareStopping" xml:space="preserve">
+        <value>{0} से लिंक बंद करने को कहा जा रहा है…</value>
+    </data>
+    <data name="ShareStoppingAgent" xml:space="preserve">
+        <value>एजेंट से लिंक बंद करने को कहा जा रहा है…</value>
+    </data>
+    <data name="ShareNotStopped" xml:space="preserve">
+        <value>अभी तक किसी एजेंट ने इसे बंद नहीं किया है। यह तब तक काम करेगा जब तक इसके पीछे का bit share बंद न हो; नया बनाने के लिए इसे भूल जाएँ।</value>
+    </data>
+    <data name="ShareForget" xml:space="preserve">
+        <value>भूल जाएँ</value>
+    </data>
+    <data name="ShareFailed" xml:space="preserve">
+        <value>एजेंट लिंक नहीं बना सका</value>
+    </data>
+    <data name="ShareLead" xml:space="preserve">
+        <value>आपका एजेंट bit share से इस वर्कबेंच का एक सार्वजनिक लिंक बनाता है। इसे केवल नीचे दिए गए ईमेल पते खोल सकते हैं: Cloudflare पहले हर एक को एक कोड ईमेल करता है।</value>
+    </data>
+    <data name="ShareWho" xml:space="preserve">
+        <value>इसे कौन खोल सकता है</value>
+    </data>
+    <data name="ShareWhoHint" xml:space="preserve">
+        <value>पतों को कॉमा से अलग करें। *@ और एक डोमेन लिखने से उस डोमेन के सभी लोग खोल सकते हैं।</value>
+    </data>
+    <data name="ShareWhoInvalid" xml:space="preserve">
+        <value>ईमेल पते लिखें, जैसे you@example.com, या *@ और एक डोमेन।</value>
+    </data>
+    <data name="ShareNoAgent" xml:space="preserve">
+        <value>वर्कबेंच से कोई AI एजेंट जुड़ा नहीं है। अपने एजेंट से इसे चलाने को कहें।</value>
+    </data>
+    <data name="ShareTryAgain" xml:space="preserve">
+        <value>फिर से कोशिश करें</value>
+    </data>
+    <data name="ShareMake" xml:space="preserve">
+        <value>लिंक बनाएँ</value>
+    </data>
+    <data name="ShareReady" xml:space="preserve">
+        <value>वर्कबेंच का आपका लिंक तैयार है</value>
+    </data>
 </root>
