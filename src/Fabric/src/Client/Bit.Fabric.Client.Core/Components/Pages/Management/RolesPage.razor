@@ -14,7 +14,7 @@
             <BitSearchBox @ref="searchBox"
                           @bind-Value="searchText"
                           Immediate DebounceTime="300"
-                          OnChange="WrapHandled(async (string? _) => await rolesList.RefreshDataAsync(() => rolesCount))"
+                          OnChange="WrapHandled(async (string? _) => await rolesList.RefreshFromStartAsync(() => rolesCount))"
                           Placeholder="@Localizer[nameof(AppStrings.SearchRolesPlaceholder)]"
                           AriaLabel="@Localizer[nameof(AppStrings.SearchRolesPlaceholder)]"
                           Styles="@(new() { Root = "flex-grow:1;min-width:0" })" />
@@ -128,7 +128,7 @@
                             <BitStack Horizontal AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.5rem">
                                 <BitSearchBox @bind-Value="membersSearchText"
                                               Immediate DebounceTime="300"
-                                              OnChange="WrapHandled(async (string? _) => await membersList!.RefreshDataAsync(() => membersCount))"
+                                              OnChange="WrapHandled(async (string? _) => await membersList!.RefreshFromStartAsync(() => membersCount))"
                                               Placeholder="@Localizer[nameof(AppStrings.SearchRoleUsersPlaceholder)]"
                                               AriaLabel="@Localizer[nameof(AppStrings.SearchRoleUsersPlaceholder)]"
                                               Styles="@(new() { Root = "flex-grow:1;min-width:0" })" />
@@ -329,7 +329,7 @@
         {
             <BitSearchBox @bind-Value="nonMembersSearchText"
                           Immediate DebounceTime="300"
-                          OnChange="WrapHandled(async (string? _) => { addedUsers.Clear(); await nonMembersList!.RefreshDataAsync(() => nonMembersCount); })"
+                          OnChange="WrapHandled(async (string? _) => { addedUsers.Clear(); await nonMembersList!.RefreshFromStartAsync(() => nonMembersCount); })"
                           Placeholder="@Localizer[nameof(AppStrings.SearchUsersPlaceholder)]"
                           AriaLabel="@Localizer[nameof(AppStrings.SearchUsersPlaceholder)]" />
 

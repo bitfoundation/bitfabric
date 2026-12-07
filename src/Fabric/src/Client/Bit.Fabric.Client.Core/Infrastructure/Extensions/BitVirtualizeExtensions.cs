@@ -16,5 +16,12 @@ public static class BitVirtualizeExtensions
                 await list.RefreshDataAsync();
             }
         }
+
+        /// <summary>Reloads the list from its first row, as a new search does.</summary>
+        public async Task RefreshFromStartAsync(Func<long?> itemCount)
+        {
+            await list.ScrollToStartAsync();
+            await list.RefreshDataAsync(itemCount);
+        }
     }
 }

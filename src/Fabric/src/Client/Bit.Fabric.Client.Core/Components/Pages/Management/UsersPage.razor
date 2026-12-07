@@ -14,7 +14,7 @@
             <BitSearchBox @ref="searchBox"
                           @bind-Value="searchText"
                           Immediate DebounceTime="300"
-                          OnChange="WrapHandled(async (string? _) => await usersList.RefreshDataAsync(() => usersCount))"
+                          OnChange="WrapHandled(async (string? _) => await usersList.RefreshFromStartAsync(() => usersCount))"
                           Placeholder="@Localizer[nameof(AppStrings.SearchUsersPlaceholder)]"
                           AriaLabel="@Localizer[nameof(AppStrings.SearchUsersPlaceholder)]"
                           Styles="@(new() { Root = "flex-grow:1;min-width:0" })" />
