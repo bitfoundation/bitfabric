@@ -19,7 +19,9 @@ public partial class DeploymentsBoard
 
     private bool Filtering => store.On.Count > 0;
 
-    private bool Matches(Deployment deployment) => store.On.All(deployment.Factors.Contains);
+    // All the picked factors (AND), or any of them (OR) with Match any on. With none picked, every deployment matches.
+    private bool Matches(Deployment deployment) => Filtering is false
+        || (store.MatchesAny ? store.On.Any(deployment.Factors.Contains) : store.On.All(deployment.Factors.Contains));
 
     private int MatchCount => all.Count(Matches);
 
@@ -45,5 +47,7 @@ public partial class DeploymentsBoard
 
     private string MatchLine => Filtering is false
         ? $"{all.Length} deployments"
-        : $"{MatchCount} of {all.Length} have all {store.On.Count} picked";
+        : store.MatchesAny
+            ? $"{MatchCount} of {all.Length} have any of the {store.On.Count} picked"
+            : $"{MatchCount} of {all.Length} have all {store.On.Count} picked";
 }

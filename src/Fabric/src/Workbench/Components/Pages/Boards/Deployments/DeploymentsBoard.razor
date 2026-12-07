@@ -9,7 +9,7 @@
         <BoardNumbers Items="Headline" />
     </Aside>
     <ChildContent>
-        <BoardBlock Id="factors" Title="Pick what to look for" Kicker="Tap a factor here or on any card. The deployments that have every factor you picked light up, and the rest turn gray.">
+        <BoardBlock Id="factors" Title="Pick what to look for" Kicker="Tap a factor here or on any card. The deployments that have every factor you picked, or any of them, light up, and the rest turn gray.">
             <div class="factors">
                 @foreach (var group in DeploymentsFacts.FactorGroups)
                 {
@@ -35,6 +35,7 @@
             <div class="factor-foot">
                 <BitText Typography="BitTypography.Body2" Class="match-line">@MatchLine</BitText>
                 <div class="foot-actions">
+                    <BitToggle Inline Size="BitSize.Small" Label="Match" OffText="all (AND)" OnText="any (OR)" Value="@store.MatchesAny" ValueChanged="@((bool any) => store.MatchAny(any))" />
                     <BitCheckbox Label="Hide the rest" Value="@store.HidesTheRest" ValueChanged="@((bool hides) => store.HideTheRest(hides))" />
                     <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Cancel"
                                Disabled="@(Filtering is false)" OnClick="@(() => store.Clear())">Clear</BitButton>
