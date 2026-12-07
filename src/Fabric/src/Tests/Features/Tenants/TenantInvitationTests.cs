@@ -39,7 +39,7 @@ public partial class TenantInvitationTests : AppPageTest
 
         // ---- She invites an address nobody owns yet, which the invitation itself registers as a pending member ----
         var invitedEmail = MagicLinkSignInUtils.NewTestEmail();
-        await InviteUserToCurrentTenant(Page, server, adminEmail, invitedEmail);
+        await InviteUserToCurrentTenant(Page, server, invitedEmail);
 
         // ---- Until it's accepted, the store sees nothing of the invitee: not in its users, not in its roles ----
         await AssertUserInTenantUsersList(Page, invitedEmail, shouldExist: false);
@@ -258,7 +258,7 @@ public partial class TenantInvitationTests : AppPageTest
         await Expect(page.GetByText(tenantName).First).ToBeVisibleAsync();
     }
 
-    private async Task InviteUserToCurrentTenant(IPage page, AppTestServer server, string adminEmail, string email)
+    private async Task InviteUserToCurrentTenant(IPage page, AppTestServer server, string email)
     {
         await page.GoToInApp(PageUrls.ManageMyTenants);
 
@@ -271,11 +271,7 @@ public partial class TenantInvitationTests : AppPageTest
         await page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(email);
         await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Invite, Exact = true }).ClickAsync();
 
-        // Inviting needs the step-up code, which making the team didn't ask for.
-        await page.Locator(".bit-otp-inp").First.WaitForAsync();
-        var captured = await server.WaitForCapturedEmail(adminEmail, capturedEmail => capturedEmail.Kind is CapturedEmailKind.ElevatedAccess, TestContext.CancellationToken);
-        await BitOtpInputUtils.FillOtpInputs(page, captured.Token!);
-
+        // Still elevated from her magic link sign-in, so no step-up prompt.
         await Expect(BitSnackBarUtils.GetSnackBar(page, AppStrings.UserInvitedSuccessfullyMessage)).ToBeVisibleAsync();
         await server.WaitForBackgroundJobsToComplete(TestContext.CancellationToken);
     }
