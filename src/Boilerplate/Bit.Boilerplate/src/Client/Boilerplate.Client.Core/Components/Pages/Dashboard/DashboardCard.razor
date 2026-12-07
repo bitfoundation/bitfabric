@@ -1,0 +1,34 @@
+@inherits AppComponentBase
+
+<BitCard FullSize Class="dashboard-card">
+    <BitStack Gap="1rem" FitHeight>
+        <BitStack Horizontal AutoHeight VerticalAlign="BitAlignment.Start" HorizontalAlign="BitAlignment.SpaceBetween">
+            <BitStack Gap="0.125rem" AutoWidth>
+                <BitText Typography="BitTypography.Subtitle1" Element="h2" Class="dashboard-card-title">@Title</BitText>
+                @if (Subtitle is not null)
+                {
+                    <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@Subtitle</BitText>
+                }
+            </BitStack>
+            @Actions
+        </BitStack>
+
+        @if (IsLoading)
+        {
+            <div class="dashboard-card-placeholder" aria-busy="true" aria-label="@Localizer[nameof(AppStrings.Loading)]">
+                @if (Placeholder is not null)
+                {
+                    @Placeholder
+                }
+                else
+                {
+                    <BitShimmer Width="100%" Height="12rem" />
+                }
+            </div>
+        }
+        else
+        {
+            @ChildContent
+        }
+    </BitStack>
+</BitCard>

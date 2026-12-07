@@ -89,8 +89,7 @@ public partial class ContentSecurityPolicy
         mediaSrc.Add("blob:");
         //#endif
 
-        // --- Add for home page's github stats ---
-        imgSrc.Add("https://img.shields.io");
+        // The About page's GitHub stars (See BuiltWithCard).
         connectSrc.Add("https://api.github.com");
 
         // Inert today - the component only renders the meta tag when the environment is NOT Development - and kept

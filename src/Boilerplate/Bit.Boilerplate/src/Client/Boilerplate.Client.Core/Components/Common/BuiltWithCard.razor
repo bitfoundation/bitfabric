@@ -1,0 +1,38 @@
+@inherits AppComponentBase
+
+@* The numbers behind bit Fabric, which made this app, shared by the About page of every client (Web, MAUI, Windows). *@
+<CascadingValue Value="BitDir.Ltr">
+    <BitCard FullSize Class="built-with-card">
+        <BitStack Gap="1rem">
+            <BitStack Gap="0.25rem">
+                <BitText Typography="BitTypography.H6" Element="h2">Built with bit Fabric</BitText>
+                <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">
+                    The project template this app was made from, and the libraries it runs on.
+                </BitText>
+            </BitStack>
+
+            <ul class="stats-grid">
+                @foreach (var stat in Stats)
+                {
+                    <li @key="stat.Label">
+                        <BitLink Href="@stat.Url" Target="_blank" NoUnderline Class="stat-tile">
+                            <span class="stat-icon"><BitIcon IconName="@stat.IconName" Size="BitSize.Small" /></span>
+                            <span class="stat-number">
+                                @if (isLoading)
+                                {
+                                    <BitShimmer Height="1.75rem" Width="5rem" />
+                                }
+                                else
+                                {
+                                    @(stat.Value?.ToString("N0", CultureInfo.InvariantCulture) ?? "—")
+                                }
+                            </span>
+                            <span class="stat-label">@stat.Label</span>
+                            <span class="stat-detail">@stat.Detail</span>
+                        </BitLink>
+                    </li>
+                }
+            </ul>
+        </BitStack>
+    </BitCard>
+</CascadingValue>

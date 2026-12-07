@@ -16,7 +16,7 @@ public static class AppHomeNumbers
     public const string ImprovementsUrl = "https://github.com/bitfoundation/bitplatform/pulse?period=monthly";
 
     /// <summary>The bit platform team's admin panel demo on the web, built on the same template.</summary>
-    public const string AdminPanelDemoUrl = "https://adminpanel.bitfabric.co/";
+    public const string AdminPanelDemoUrl = "https://adminpanel.bitfabric.co/dashboard";
 
     /// <summary>The template's Workbench on sample data, with its pages, boards and a Progress task, open to anyone.</summary>
     public const string WorkbenchDemoUrl = "https://workbench.bitfabric.co";

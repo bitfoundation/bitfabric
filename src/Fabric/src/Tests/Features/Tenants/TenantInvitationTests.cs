@@ -219,16 +219,16 @@ public partial class TenantInvitationTests : AppPageTest
     private static Task<string> ReadAccessToken(IPage page) =>
         page.EvaluateAsync<string>("() => localStorage.getItem('access_token') ?? sessionStorage.getItem('access_token')");
 
-    private async Task<List<UserDto>> RoleUsers(AppTestServer server, string accessToken, Guid roleId)
+    private async Task<UserDto[]> RoleUsers(AppTestServer server, string accessToken, Guid roleId)
     {
         using var httpClient = server.CreateRawHttpClient();
-        using var request = new HttpRequestMessage(HttpMethod.Get, $"api/v1/RoleManagement/GetUsers/{roleId}");
+        using var request = new HttpRequestMessage(HttpMethod.Get, $"api/v1/RoleManagement/GetMembers/{roleId}");
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
 
         using var response = await httpClient.SendAsync(request, TestContext.CancellationToken);
         response.EnsureSuccessStatusCode();
 
-        return (await response.Content.ReadFromJsonAsync(server.WebApp.Services.GetRequiredService<JsonSerializerOptions>().GetTypeInfo<List<UserDto>>(), TestContext.CancellationToken))!;
+        return (await response.Content.ReadFromJsonAsync(server.WebApp.Services.GetRequiredService<JsonSerializerOptions>().GetTypeInfo<PagedResponse<UserDto>>(), TestContext.CancellationToken))!.Items;
     }
 
     private async Task<Guid> ReadTenantDemoRoleId(AppTestServer server, string tenantName)
@@ -288,10 +288,11 @@ public partial class TenantInvitationTests : AppPageTest
         await page.GetByPlaceholder(AppStrings.SearchUsersPlaceholder).FillEnsuringStable(email);
 
         // A repeat visit changes neither the route nor the search text, so nothing re-queries on its own. Exact, or it
-        // also matches the grid's "Refresh the selected user".
+        // also matches the profile's "Refresh the selected user".
         await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Refresh, Exact = true }).ClickAsync();
 
-        var userItem = page.GetByText(email);
+        // The list's rows, not its empty text, which names the search.
+        var userItem = page.GetByRole(AriaRole.Option).Filter(new() { HasText = email });
 
         if (shouldExist)
         {
@@ -299,7 +300,7 @@ public partial class TenantInvitationTests : AppPageTest
         }
         else
         {
-            await Expect(page.GetByText(AppStrings.NoUserMessage)).ToBeVisibleAsync();
+            await Expect(page.GetByText(string.Format(AppStrings.NothingMatchesSearch, email))).ToBeVisibleAsync();
             await Expect(userItem).ToHaveCountAsync(0);
         }
     }

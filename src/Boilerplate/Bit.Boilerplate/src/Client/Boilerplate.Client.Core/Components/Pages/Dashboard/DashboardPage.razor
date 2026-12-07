@@ -14,7 +14,13 @@
 
 <section>
     <BitStack Gap="1rem">
-        <BitStack Horizontal AutoHeight HorizontalAlign="BitAlignment.End">
+        <BitStack Horizontal AutoHeight VerticalAlign="BitAlignment.Center" HorizontalAlign="BitAlignment.SpaceBetween">
+            @* Until the app has real figures: see DashboardSampleData *@
+            <BitTag Variant="BitVariant.Outline"
+                    Color="BitColor.Info"
+                    IconName="@BitIconName.Info"
+                    Text="@Localizer[nameof(AppStrings.DashboardSampleData)]"
+                    Title="@Localizer[nameof(AppStrings.DashboardSampleDataHint)]" />
             <BitToggleButton @bind-Checked="isEditing"
                              Variant="BitVariant.Text"
                              Text="@Localizer[nameof(AppStrings.Edit)]"
@@ -50,14 +56,20 @@
                 {
                     @switch (widget.Id)
                     {
-                        case nameof(OverallStatsWidget):
-                            <OverallStatsWidget />
+                        case nameof(KpisWidget):
+                            <KpisWidget />
                             break;
-                        case nameof(ProductsCountPerCategoryWidget):
-                            <ProductsCountPerCategoryWidget />
+                        case nameof(RevenueWidget):
+                            <RevenueWidget />
                             break;
-                        case nameof(ProductsPercentageWidget):
-                            <ProductsPercentageWidget />
+                        case nameof(BrandsWidget):
+                            <BrandsWidget />
+                            break;
+                        case nameof(TopModelsWidget):
+                            <TopModelsWidget />
+                            break;
+                        case nameof(RecentOrdersWidget):
+                            <RecentOrdersWidget />
                             break;
                     }
                 }

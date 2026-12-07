@@ -1,5 +1,6 @@
 //+:cnd:noEmit
 @import '../../../Styles/abstracts/_media-queries.scss';
+@import '../../../Styles/abstracts/_bit-css-variables.scss';
 
 section {
     width: 100%;
@@ -56,3 +57,175 @@ section {
     }
     //#endif
 }
+
+//#if(module != "Sales")
+.hero {
+    gap: 1.25rem;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 3.5rem 1.5rem;
+    border-radius: $bit-shape-radius-surface;
+    border: 1px solid $bit-color-border-secondary;
+    background:
+        radial-gradient(circle at 15% 0%, $bit-color-primary-tint, transparent 55%),
+        radial-gradient(circle at 85% 100%, $bit-color-info-tint, transparent 55%),
+        $bit-color-background-primary;
+
+    @include lt-sm {
+        padding: 2.5rem 1rem;
+    }
+}
+
+::deep .hero-badge {
+    gap: 0.4rem;
+    display: inline-flex;
+    font-size: 0.85rem;
+    font-weight: 600;
+    align-items: center;
+    padding: 0.35rem 0.85rem;
+    color: $bit-color-primary;
+    border-radius: $bit-shape-radius-full;
+    border: 1px solid $bit-color-border-primary;
+    background-color: $bit-color-background-primary;
+}
+
+::deep .hero-title {
+    max-width: 40rem;
+    text-wrap: balance;
+}
+
+.hero-title-accent {
+    display: block;
+    color: $bit-color-primary;
+}
+
+::deep .hero-message {
+    max-width: 36rem;
+}
+
+.numbers {
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    display: grid;
+    list-style: none;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+
+.number {
+    gap: 0.15rem;
+    display: flex;
+    padding: 1.25rem;
+    text-align: center;
+    flex-direction: column;
+    border-radius: $bit-shape-radius-surface;
+    border: 1px solid $bit-color-border-secondary;
+    background-color: $bit-color-background-primary;
+}
+
+.number-value {
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: $bit-color-primary;
+}
+
+.number-label {
+    color: $bit-color-foreground-secondary;
+}
+
+.features {
+    gap: 0.75rem;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+::deep .features-lead {
+    max-width: 40rem;
+    margin-bottom: 0.75rem;
+}
+
+.feature-grid {
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    display: grid;
+    list-style: none;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+
+.feature-card {
+    gap: 0.5rem;
+    display: flex;
+    padding: 1.5rem;
+    flex-direction: column;
+    border-radius: $bit-shape-radius-surface;
+    border: 1px solid $bit-color-border-secondary;
+    background-color: $bit-color-background-primary;
+    transition: transform $bit-motion-duration $bit-motion-easing, box-shadow $bit-motion-duration $bit-motion-easing, border-color $bit-motion-duration $bit-motion-easing;
+
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: $bit-box-shadow-card-hover;
+    }
+
+    --feature-color: #{$bit-color-primary};
+    --feature-tint: #{$bit-color-primary-tint};
+
+    &.info {
+        --feature-color: #{$bit-color-info};
+        --feature-tint: #{$bit-color-info-tint};
+    }
+
+    &.success {
+        --feature-color: #{$bit-color-success};
+        --feature-tint: #{$bit-color-success-tint};
+    }
+
+    &.warning {
+        --feature-color: #{$bit-color-warning};
+        --feature-tint: #{$bit-color-warning-tint};
+    }
+
+    &:hover {
+        border-color: var(--feature-color);
+    }
+}
+
+.feature-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    display: flex;
+    font-size: 1.25rem;
+    margin-bottom: 0.25rem;
+    align-items: center;
+    justify-content: center;
+    color: var(--feature-color);
+    border-radius: $bit-shape-radius-md;
+    background-color: var(--feature-tint);
+}
+
+.cta {
+    gap: 1rem;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 3rem 1.5rem;
+    border-radius: $bit-shape-radius-surface;
+    border: 1px solid $bit-color-border-primary;
+    background: linear-gradient(135deg, $bit-color-primary-tint, $bit-color-info-tint);
+}
+
+::deep .cta-message {
+    max-width: 34rem;
+}
+//#endif

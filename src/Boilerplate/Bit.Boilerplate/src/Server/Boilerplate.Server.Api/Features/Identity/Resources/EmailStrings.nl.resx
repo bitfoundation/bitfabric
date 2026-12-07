@@ -118,117 +118,165 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="ConfirmationEmailSubject" xml:space="preserve">
-    <value>Boilerplate {0} - Bevestig je e-mailadres</value>
-  </data>
-  <data name="EmailConfirmationMessageSubtitle" xml:space="preserve">
-    <value>Je ontvangt deze e-mail omdat je onlangs {0} hebt geregistreerd aan je Boilerplate-account.</value>
-  </data>
-  <data name="EmailConfirmationMessageBodyToken" xml:space="preserve">
-    <value>Bevestig je e-mailadres door het onderstaande nummer in de app in te voeren.</value>
-  </data>
-  <data name="EmailConfirmationMessageBodyLink" xml:space="preserve">
-    <value>Of klik op de volgende link om dit e-mailadres te bevestigen.</value>
-  </data>
-  <data name="ResetPasswordEmailSubject" xml:space="preserve">
-    <value>Boilerplate {0} - Herstel je wachtwoord</value>
-  </data>
-  <data name="ResetPasswordTitle" xml:space="preserve">
-    <value>Hallo {0}</value>
-  </data>
-  <data name="ResetPasswordSubtitle" xml:space="preserve">
-    <value>Iemand heeft een token aangevraagd om je wachtwoord te wijzigen.</value>
-  </data>
-  <data name="ResetPasswordBody" xml:space="preserve">
-    <value>Als je niet degene bent die het wachtwoordherstel heeft aangevraagd, kun je deze e-mail negeren.</value>
-  </data>
-  <data name="ResetPasswordTokenMessage" xml:space="preserve">
-    <value>Je kunt de onderstaande token kopiëren en invoeren op de pagina voor wachtwoordherstel.</value>
-  </data>
-  <data name="ResetPasswordLinkMessage" xml:space="preserve">
-    <value>Of je kunt op de volgende link klikken om je wachtwoord te herstellen.</value>
-  </data>
-  <data name="OtpEmailSubject" xml:space="preserve">
-    <value>Boilerplate {0} - OTP</value>
-  </data>
-  <data name="OtpTitle" xml:space="preserve">
-    <value>Hallo {0}</value>
-  </data>
-  <data name="OtpSubtitle" xml:space="preserve">
-    <value>Iemand heeft een OTP aangevraagd om in te loggen in de app.</value>
-  </data>
-  <data name="OtpBody" xml:space="preserve">
-    <value>Als je de OTP niet hebt aangevraagd, kun je deze e-mail negeren.</value>
-  </data>
-  <data name="OtpMessage" xml:space="preserve">
-    <value>Je kunt de onderstaande OTP kopiëren en invoeren op de inlogpagina.</value>
-  </data>
-  <data name="OtpLinkMessage" xml:space="preserve">
-    <value>Of je kunt op de volgende link klikken om in te loggen.</value>
-  </data>
   <data name="AppName" xml:space="preserve">
     <value>Boilerplate</value>
-  </data>
-  <data name="WelcomeToApp" xml:space="preserve">
-    <value>Welkom bij Boilerplate!</value>
-  </data>
-  <data name="TfaTokenEmailSubject" xml:space="preserve">
-    <value>Boilerplate {0} - 2FA-token</value>
-  </data>
-  <data name="TfaTokenHello" xml:space="preserve">
-    <value>Hallo beste {0}</value>
-  </data>
-  <data name="TfaTokenMessage" xml:space="preserve">
-    <value>Hier is je nieuwe 2FA-token om in te loggen:</value>
-  </data>
-  <data name="ElevatedAccessTokenEmailSubject" xml:space="preserve">
-    <value>Boilerplate {0} - Token voor verhoogde toegang</value>
-  </data>
-  <data name="ElevatedAccessTokenHello" xml:space="preserve">
-    <value>Hallo beste {0}</value>
-  </data>
-  <data name="ElevatedAccessTokenMessage" xml:space="preserve">
-    <value>Hier is je nieuwe token voor verhoogde toegang:</value>
-  </data>
-  <data name="CopyTokenNote" xml:space="preserve">
-    <value>Kopieer deze code en gebruik hem in de app.</value>
   </data>
   <data name="DefaultFromName" xml:space="preserve">
     <value>Boilerplate-app</value>
   </data>
-  <data name="AccountAlreadyExistsEmailSubject" xml:space="preserve">
-    <value>Boilerplate - Je hebt al een account</value>
+  <data name="EmailGreeting" xml:space="preserve">
+    <value>Hallo {0},</value>
   </data>
-  <data name="AccountAlreadyExistsTitle" xml:space="preserve">
-    <value>Hallo {0}</value>
+  <data name="EmailGreetingNoName" xml:space="preserve">
+    <value>Hallo,</value>
   </data>
-  <data name="AccountAlreadyExistsSubtitle" xml:space="preserve">
-    <value>Iemand heeft net geprobeerd zich te registreren met je e-mailadres, maar dat hoort al bij je account.</value>
+  <data name="EmailButtonFallbackLead" xml:space="preserve">
+    <value>Werkt de knop niet?</value>
   </data>
-  <data name="AccountAlreadyExistsBody" xml:space="preserve">
-    <value>Was jij dit niet? Dan kun je deze e-mail negeren.</value>
+  <data name="EmailButtonFallbackLink" xml:space="preserve">
+    <value>Open deze link</value>
   </data>
-  <data name="AccountAlreadyExistsSignInLinkMessage" xml:space="preserve">
-    <value>Was jij het wel? Dan kun je inloggen met de volgende link.</value>
+  <data name="EmailCodeValidOneMinute" xml:space="preserve">
+    <value>De code is één minuut geldig.</value>
   </data>
-  <data name="AccountAlreadyExistsForgotPasswordLinkMessage" xml:space="preserve">
-    <value>Ben je je wachtwoord vergeten? Dan kun je het herstellen met de volgende link.</value>
+  <data name="EmailCodeValidMinutes" xml:space="preserve">
+    <value>De code is {0} minuten geldig.</value>
+  </data>
+  <data name="EmailCodeValidHours" xml:space="preserve">
+    <value>De code is {0} uur geldig.</value>
+  </data>
+  <data name="SignInButton" xml:space="preserve">
+    <value>Aanmelden</value>
+  </data>
+  <data name="ConfirmEmailSubject" xml:space="preserve">
+    <value>{0} is je bevestigingscode voor Boilerplate</value>
+  </data>
+  <data name="ConfirmEmailHeading" xml:space="preserve">
+    <value>Bevestig je e-mailadres</value>
+  </data>
+  <data name="ConfirmEmailPreheader" xml:space="preserve">
+    <value>Voer de code in Boilerplate in of bevestig met één klik.</value>
+  </data>
+  <data name="ConfirmEmailCodeIntro" xml:space="preserve">
+    <value>Voer deze code in Boilerplate in om {0} te bevestigen:</value>
+  </data>
+  <data name="ConfirmEmailButtonIntro" xml:space="preserve">
+    <value>Of bevestig het met één klik:</value>
+  </data>
+  <data name="ConfirmEmailButton" xml:space="preserve">
+    <value>E-mailadres bevestigen</value>
+  </data>
+  <data name="ConfirmEmailWhy" xml:space="preserve">
+    <value>Je krijgt deze e-mail omdat {0} zojuist is toegevoegd aan een Boilerplate-account. Als jij dit niet was, kun je deze e-mail negeren.</value>
+  </data>
+  <data name="ResetPasswordCodeSubject" xml:space="preserve">
+    <value>{0} is je code om je Boilerplate-wachtwoord te resetten</value>
+  </data>
+  <data name="ResetPasswordHeading" xml:space="preserve">
+    <value>Reset je wachtwoord</value>
+  </data>
+  <data name="ResetPasswordPreheader" xml:space="preserve">
+    <value>Voer de code in op de resetpagina of reset je wachtwoord met één klik.</value>
+  </data>
+  <data name="ResetPasswordCodeIntro" xml:space="preserve">
+    <value>We hebben een verzoek ontvangen om je wachtwoord te resetten. Voer deze code in op de resetpagina:</value>
+  </data>
+  <data name="ResetPasswordButtonIntro" xml:space="preserve">
+    <value>Of reset het met één klik:</value>
+  </data>
+  <data name="ResetPasswordButton" xml:space="preserve">
+    <value>Wachtwoord resetten</value>
+  </data>
+  <data name="ResetPasswordWhy" xml:space="preserve">
+    <value>Als je dit niet hebt aangevraagd, kun je deze e-mail negeren. Je wachtwoord blijft ongewijzigd.</value>
+  </data>
+  <data name="OtpCodeSubject" xml:space="preserve">
+    <value>{0} is je aanmeldcode voor Boilerplate</value>
+  </data>
+  <data name="OtpHeading" xml:space="preserve">
+    <value>Je aanmeldcode</value>
+  </data>
+  <data name="OtpPreheader" xml:space="preserve">
+    <value>Voer de code in op de aanmeldpagina of meld je aan met één klik.</value>
+  </data>
+  <data name="OtpCodeIntro" xml:space="preserve">
+    <value>Voer deze code in op de aanmeldpagina:</value>
+  </data>
+  <data name="OtpButtonIntro" xml:space="preserve">
+    <value>Of meld je aan met één klik:</value>
+  </data>
+  <data name="OtpWhy" xml:space="preserve">
+    <value>Iemand heeft gevraagd om zich met dit e-mailadres aan te melden bij Boilerplate. Als jij dit niet was, kun je deze e-mail negeren.</value>
+  </data>
+  <data name="TwoFactorCodeSubject" xml:space="preserve">
+    <value>{0} is je 2FA-code voor Boilerplate</value>
+  </data>
+  <data name="TwoFactorHeading" xml:space="preserve">
+    <value>Rond het aanmelden af</value>
+  </data>
+  <data name="TwoFactorPreheader" xml:space="preserve">
+    <value>Voer deze code in om het aanmelden af te ronden.</value>
+  </data>
+  <data name="TwoFactorCodeIntro" xml:space="preserve">
+    <value>Voer deze code in om het aanmelden af te ronden:</value>
+  </data>
+  <data name="TwoFactorWhy" xml:space="preserve">
+    <value>Als je je nu niet aanmeldt, heeft iemand misschien je aanmeldgegevens. Wijzig je wachtwoord in je accountinstellingen.</value>
+  </data>
+  <data name="ElevatedAccessCodeSubject" xml:space="preserve">
+    <value>{0} is je verificatiecode voor Boilerplate</value>
+  </data>
+  <data name="ElevatedAccessHeading" xml:space="preserve">
+    <value>Bevestig dat jij het bent</value>
+  </data>
+  <data name="ElevatedAccessPreheader" xml:space="preserve">
+    <value>Voer deze code in om door te gaan met een belangrijke wijziging in je account.</value>
+  </data>
+  <data name="ElevatedAccessCodeIntro" xml:space="preserve">
+    <value>Om je account te beschermen, vraagt Boilerplate om deze code vóór een belangrijke wijziging. Voer hem in Boilerplate in:</value>
+  </data>
+  <data name="ElevatedAccessWhy" xml:space="preserve">
+    <value>Als je deze code niet hebt aangevraagd, kun je deze e-mail negeren.</value>
+  </data>
+  <data name="AccountExistsSubject" xml:space="preserve">
+    <value>Je hebt al een Boilerplate-account</value>
+  </data>
+  <data name="AccountExistsHeading" xml:space="preserve">
+    <value>Je hebt al een account</value>
+  </data>
+  <data name="AccountExistsPreheader" xml:space="preserve">
+    <value>Iemand probeerde zich met dit e-mailadres te registreren. Meld je in plaats daarvan aan.</value>
+  </data>
+  <data name="AccountExistsBody" xml:space="preserve">
+    <value>Iemand probeerde zich zojuist te registreren met dit e-mailadres, dat al een Boilerplate-account heeft. Als jij dat was, meld je dan in plaats daarvan aan:</value>
+  </data>
+  <data name="AccountExistsForgotLead" xml:space="preserve">
+    <value>Wachtwoord vergeten?</value>
+  </data>
+  <data name="AccountExistsForgotLink" xml:space="preserve">
+    <value>Reset het</value>
+  </data>
+  <data name="AccountExistsWhy" xml:space="preserve">
+    <value>Als jij dit niet was, kun je deze e-mail negeren. Er is niets gewijzigd aan je account.</value>
   </data>
   <!--#if (multitenant == true) -->
-  <data name="TenantInvitationEmailSubject" xml:space="preserve">
-    <value>Je bent uitgenodigd om deel te nemen aan {0}</value>
+  <data name="TenantInvitationSubject" xml:space="preserve">
+    <value>{0} heeft je uitgenodigd om lid te worden van {1} op Boilerplate</value>
   </data>
-  <data name="TenantInvitationHello" xml:space="preserve">
-    <value>Hallo beste {0}</value>
+  <data name="TenantInvitationHeading" xml:space="preserve">
+    <value>Word lid van {0} op Boilerplate</value>
   </data>
-  <data name="TenantInvitationMessage" xml:space="preserve">
-    <value>{0} heeft je uitgenodigd om deel te nemen aan de tenant {1}.</value>
+  <data name="TenantInvitationPreheader" xml:space="preserve">
+    <value>Open de uitnodiging en meld je aan om lid te worden.</value>
   </data>
-  <data name="TenantInvitationLinkMessage" xml:space="preserve">
-    <value>Door de onderstaande link te openen en je aan te melden, kun je in die tenant zijn.</value>
+  <data name="TenantInvitationBody" xml:space="preserve">
+    <value>{0} heeft je uitgenodigd om lid te worden van {1}. Open de uitnodiging en meld je aan om lid te worden.</value>
   </data>
-  <data name="TenantInvitationOpenApp" xml:space="preserve">
-    <value>Open de app</value>
+  <data name="TenantInvitationButton" xml:space="preserve">
+    <value>Uitnodiging accepteren</value>
+  </data>
+  <data name="TenantInvitationWhy" xml:space="preserve">
+    <value>Je krijgt deze e-mail omdat {0} je e-mailadres heeft ingevoerd. Als je deze persoon niet kent, kun je deze e-mail negeren.</value>
   </data>
   <!--#endif-->
 </root>

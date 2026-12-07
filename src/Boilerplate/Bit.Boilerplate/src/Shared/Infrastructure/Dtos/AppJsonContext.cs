@@ -2,9 +2,6 @@
 //#if (sample == true || offlineDb == true)
 using Boilerplate.Shared.Features.Todo;
 //#endif
-//#if (module == "Admin")
-using Boilerplate.Shared.Features.Dashboard;
-//#endif
 //#if (module == "Admin" || module == "Sales")
 using Boilerplate.Shared.Features.Products;
 using Boilerplate.Shared.Features.Categories;
@@ -88,11 +85,6 @@ namespace Boilerplate.Shared.Infrastructure.Dtos;
 [JsonSerializable(typeof(List<ProductRecommendationDto>))]
 [JsonSerializable(typeof(ShownProductsDto))]
 //#endif
-//#endif
-//#if (module == "Admin")
-[JsonSerializable(typeof(List<ProductsCountPerCategoryResponseDto>))]
-[JsonSerializable(typeof(OverallAnalyticsStatsDataResponseDto))]
-[JsonSerializable(typeof(List<ProductPercentagePerCategoryResponseDto>))]
 //#endif
 
 //#if (multitenant == true)

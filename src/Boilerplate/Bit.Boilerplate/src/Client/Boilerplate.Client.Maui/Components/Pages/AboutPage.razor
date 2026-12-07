@@ -19,6 +19,8 @@
                          Oem="@oem"
                          WebView="@(AppPlatform.IsIos is false && AppPlatform.IsMacOS is false ? webView : null)" />
 
+            <BuiltWithCard />
+
             <BitCard FullSize>
                 <Acknowledgements />
             </BitCard>

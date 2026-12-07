@@ -1,51 +1,42 @@
-@import '../../../Styles/abstracts/_media-queries.scss';
-@import '../../../Styles/abstracts/_bit-css-variables.scss';
+@import '_master-detail.scss';
 
-section {
-    width: 100%;
-    height: 100%;
-    overflow: auto;
+@include master-detail(roles-page);
 
-    @include lt-md {
-        height: calc(#{$bit-env-height-available} - 10.5rem);
+::deep {
+    .list-persona,
+    .list-persona-details {
+        min-width: 0;
+        max-width: 100%;
     }
 
-    @include lt-sm {
-        height: calc(#{$bit-env-height-available} - 9.5rem);
+    .role-text {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    .details-persona {
+        min-width: 0;
+    }
+
+    .tab-list {
+        height: 32rem;
+        padding-top: 1rem;
+        max-height: calc(#{$bit-env-height-available} - 18rem);
+    }
+
+    .tab-content {
+        max-width: 40rem;
+        padding-top: 1rem;
+    }
+
+    .member-row {
+        padding: 0.375rem 0.5rem;
+        border-bottom: 1px solid $bit-color-border-secondary;
     }
 }
 
-::deep {
-    .roles-card {
-        min-width: 15rem;
-        max-width: 15rem;
-        overflow: hidden auto;
-    }
-
-    .feat-card {
-        overflow: auto;
-        min-width: 36rem;
-        position: relative;
-    }
-
-    .page-card {
-        @include gt-sm {
-            height: calc(#{$bit-env-height-available} - 10rem);
-        }
-    }
-
-    .refresh-selected-btn {
-        top: 1rem;
-        inset-inline-end: 1rem;
-        position: absolute;
-    }
-
-    .user-row {
-        padding: 0.25rem;
-        margin-bottom: 0.25rem;
-
-        &:hover {
-            background-color: $bit-color-background-secondary-hover;
-        }
-    }
+.dialog-list {
+    height: 100%;
+    min-height: 20rem;
 }

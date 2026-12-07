@@ -64,7 +64,7 @@ public abstract class TenantInvitationJourneyTestBase : AppTestBase
             var body = invitation.DecodedArguments();
             Assert.Contains(AppStrings.ResourceManager.GetString(nameof(AppStrings.Invite), faCulture)!, body, "The Hangfire job for the invitation must carry the Persian copy.");
             Assert.Contains("lang=\"fa-IR\"", body, "The invitation must declare fa-IR.");
-            Assert.Contains(EmailStrings.ResourceManager.GetString(nameof(EmailStrings.TenantInvitationLinkMessage), faCulture)!, body,
+            Assert.Contains(EmailStrings.ResourceManager.GetString(nameof(EmailStrings.TenantInvitationButton), faCulture)!, body,
                 "The invitation body must be rendered in the recipient's Persian session culture.");
 
             var invitationLink = invitation.HttpLinksInArguments().First();
@@ -182,14 +182,15 @@ public abstract class TenantInvitationJourneyTestBase : AppTestBase
 
         await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Refresh, Exact = true }).ClickAsync();
 
-        var userItem = page.GetByText(email);
+        // The list's rows, not its empty text, which names the search.
+        var userItem = page.GetByRole(AriaRole.Option).Filter(new() { HasText = email });
         if (shouldExist)
         {
             await Expect(userItem.First).ToBeVisibleAsync();
         }
         else
         {
-            await Expect(page.GetByText(AppStrings.NoUserMessage)).ToBeVisibleAsync();
+            await Expect(page.GetByText(string.Format(AppStrings.NothingMatchesSearch, email))).ToBeVisibleAsync();
             await Expect(userItem).ToHaveCountAsync(0);
         }
     }

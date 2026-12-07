@@ -6,7 +6,7 @@ namespace Boilerplate.Shared.Features.Identity;
 public interface IUserManagementController : IAppController
 {
     [HttpGet]
-    Task<List<UserDto>> GetAllUsers(CancellationToken cancellationToken) => default!;
+    Task<PagedResponse<UserDto>> GetUsers(CancellationToken cancellationToken) => default!;
 
     [HttpGet]
     Task<int> GetOnlineUsersCount(CancellationToken cancellationToken);

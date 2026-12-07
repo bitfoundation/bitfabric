@@ -8,117 +8,142 @@
 <AppPageData Title="@Localizer[nameof(AppStrings.Users)]"
              PageTitle="@Localizer[nameof(AppStrings.UsersPageTitle)]" />
 
-<section>
-    <BitStack Style="min-width:fit-content">
-        <BitStack Horizontal FitHeight VerticalAlign="BitAlignment.Center">
-            @if (isLoadingOnlineUsersCount)
-            {
-                <BitRollingSquareLoading CustomSize="30" />
-            }
-            else
-            {
-                <BitText>@(onlineUsersCount is null ? "" : Localizer[nameof(AppStrings.OnlineUsers), onlineUsersCount])</BitText>
-            }
-            <BitButton AutoLoading IconOnly
-                       IconName="@BitIconName.Refresh"
-                       OnClick="WrapHandled(RefreshData)"
-                       Disabled="isLoadingUsers"
-                       Title="@Localizer[nameof(AppStrings.Refresh)]"
-                       AriaLabel="@Localizer[nameof(AppStrings.Refresh)]" />
-        </BitStack>
-        <BitStack Horizontal Style="height:calc(100% - 49px)">
-            <BitCard Class="users-card page-card" NoShadow FullHeight>
-                @if (isLoadingUsers)
-                {
-                    <BitRollingSquareLoading Size="BitSize.Small" />
-                }
-                else
-                {
-                    <BitSearchBox @bind-Value="@userSearchText"
-                                  Underlined
-                                  OnChange="SearchUsers"
-                                  Immediate DebounceTime="300"
-                                  Placeholder="@Localizer[nameof(AppStrings.SearchUsersPlaceholder)]" />
-                    <br />
-                    @if (userNavItems.Count == 0)
+<section class="users-page @(selectedUser is null ? null : "has-selection")">
+    <BitCard Class="list-pane" NoShadow>
+        <AppPagedList @ref="usersList"
+                      TItem="UserDto"
+                      Selectable SearchShortcut
+                      Load="LoadUsers"
+                      KeySelector="u => u.Id.ToString()"
+                      SelectedItem="selectedUser"
+                      SelectedItemChanged="WrapHandled(async (UserDto? user) => await SelectUser(user))"
+                      AriaLabel="@Localizer[nameof(AppStrings.Users)]"
+                      EmptyText="@Localizer[nameof(AppStrings.NoUserMessage)]"
+                      SearchPlaceholder="@Localizer[nameof(AppStrings.SearchUsersPlaceholder)]">
+            <ToolbarContent>
+                <BitButton AutoLoading IconOnly
+                           Variant="BitVariant.Text"
+                           IconName="@BitIconName.Refresh"
+                           OnClick="WrapHandled(RefreshData)"
+                           Title="@Localizer[nameof(AppStrings.Refresh)]"
+                           AriaLabel="@Localizer[nameof(AppStrings.Refresh)]" />
+            </ToolbarContent>
+            <CountTemplate Context="count">
+                <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">
+                    @(count == 1 ? Localizer[nameof(AppStrings.OneUser)] : Localizer[nameof(AppStrings.UsersCount), count])
+                    @if (onlineUsersCount > 0)
                     {
-                        <BitText>@Localizer[nameof(AppStrings.NoUserMessage)]</BitText>
+                        <span class="online-count">@Localizer[nameof(AppStrings.OnlineCount), onlineUsersCount]</span>
                     }
-                    else
-                    {
-                        <BitNav NoCollapse
-                                Reselectable
-                                Items="userNavItems"
-                                Mode="BitNavMode.Manual"
-                                OnSelectItem="WrapHandled(async (BitNavItem item) => await HandleOnSelectUser(item))">
-                            <ItemSuffixTemplate Context="item">
-                                @if (loadingUserKey == item.Key)
-                                {
-                                    <BitBouncingDotsLoading Size="BitSize.Small" />
-                                }
-                            </ItemSuffixTemplate>
-                        </BitNav>
-                    }
-                }
-            </BitCard>
-            <BitCard Class="feat-card page-card" NoShadow FullSize>
-                <BitPivot>
-                    <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.General)]">
-                        <BitStack>
-                            <BitStack>
-                                @{
-                                    var isUserSelected = selectedUserItem is not null;
-                                }
-                                <BitStack Horizontal VerticalAlign="BitAlignment.End">
-                                    <BitText Typography="BitTypography.H6">@Localizer[nameof(AppStrings.Id)]:</BitText>
-                                    @if (isUserSelected)
-                                    {
-                                        <BitTag Color="BitColor.TertiaryBackground" Size="BitSize.Large" Class="selectable">
-                                            @selectedUserItem?.Key
-                                        </BitTag>
-                                    }
+                </BitText>
+            </CountTemplate>
+            <RowTemplate Context="user">
+                <BitPersona Size="BitPersonaSize.Size40"
+                            PrimaryText="@user.DisplayName"
+                            SecondaryText="@(user.DisplayUserName != user.DisplayName ? user.DisplayUserName : null)"
+                            ImageUrl="@user.GetProfileImageUrl(AbsoluteServerAddress)"
+                            Presence="@user.GetPresence(TimeProvider.GetUtcNow())"
+                            Classes="@(new() { Root = "list-persona", DetailsContainer = "list-persona-details", PrimaryTextContainer = "user-text", SecondaryTextContainer = "user-text" })" />
+            </RowTemplate>
+        </AppPagedList>
+    </BitCard>
+
+    <BitCard Class="details-pane" NoShadow>
+        @if (selectedUser is null)
+        {
+            <BitStack Alignment="BitAlignment.Center" Gap="0.75rem" Class="no-selection">
+                <BitIcon IconName="@BitIconName.Contact" Size="BitSize.Large" Color="BitColor.TertiaryForeground" />
+                <BitText Typography="BitTypography.Body1" Color="BitColor.SecondaryForeground" Align="BitTextAlign.Center">
+                    @Localizer[nameof(AppStrings.PickAUser)]
+                </BitText>
+            </BitStack>
+        }
+        else
+        {
+            <BitStack Gap="1rem" Class="details">
+                <BitStack Horizontal Wrap AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.75rem" Class="details-header">
+                    <BitButton IconOnly
+                               Class="back-button"
+                               Variant="BitVariant.Text"
+                               IconName="@BitIconName.Back"
+                               OnClick="WrapHandled(() => SelectUser(null))"
+                               Title="@Localizer[nameof(AppStrings.Users)]"
+                               AriaLabel="@Localizer[nameof(AppStrings.Users)]" />
+                    <BitPersona Size="BitPersonaSize.Size72"
+                                Class="details-persona"
+                                PrimaryText="@selectedUser.DisplayName"
+                                SecondaryText="@(selectedUser.DisplayUserName != selectedUser.DisplayName ? selectedUser.DisplayUserName : null)"
+                                TertiaryText="@selectedUser.GetLastSeenOn(TimeProvider.GetUtcNow(), Localizer, TimeZoneService)"
+                                ImageUrl="@selectedUser.GetProfileImageUrl(AbsoluteServerAddress)"
+                                Presence="@selectedUser.GetPresence(TimeProvider.GetUtcNow())" />
+                    <BitSpacer />
+                    <BitStack Horizontal FitWidth Wrap Gap="0.5rem" VerticalAlign="BitAlignment.Center">
+                        <BitButton AutoLoading IconOnly
+                                   Variant="BitVariant.Text"
+                                   IconName="@BitIconName.Refresh"
+                                   OnClick="WrapHandled(() => LoadSessions(selectedUser))"
+                                   Title="@Localizer[nameof(AppStrings.RefreshSelectedUserTitle)]"
+                                   AriaLabel="@Localizer[nameof(AppStrings.RefreshSelectedUserTitle)]" />
+                        <BitButton AutoLoading
+                                   Variant="BitVariant.Outline"
+                                   IconName="@BitIconName.Download"
+                                   OnClick="WrapHandled(ExportUserPersonalData)"
+                                   Title="@Localizer[nameof(AppStrings.ExportUserDataTitle)]">
+                            @Localizer[nameof(AppStrings.ExportUserData)]
+                        </BitButton>
+                        <BitButton Variant="BitVariant.Outline"
+                                   Color="BitColor.Error"
+                                   IconName="@BitIconName.Delete"
+                                   OnClick="WrapHandled(() => { isDeleteUserDialogOpen = true; })">
+                            @Localizer[nameof(AppStrings.DeleteUser)]
+                        </BitButton>
+                    </BitStack>
+                </BitStack>
+
+                <BitPivot @key="selectedUser.Id">
+                    <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.ProfileTitle)]" Key="profile">
+                        <div class="facts">
+                            <div class="fact">
+                                <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.FullName)]</BitText>
+                                <BitText>@(selectedUser.FullName ?? "—")</BitText>
+                            </div>
+                            <div class="fact">
+                                <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.UserName)]</BitText>
+                                <BitText Class="app-latin-digits">@(selectedUser.UserName ?? "—")</BitText>
+                            </div>
+                            <div class="fact">
+                                <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.Email)]</BitText>
+                                <BitText Class="ltr-value">@(selectedUser.Email ?? "—")</BitText>
+                            </div>
+                            <div class="fact">
+                                <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.PhoneNumber)]</BitText>
+                                <BitText Class="ltr-value app-latin-digits">@(selectedUser.PhoneNumber ?? "—")</BitText>
+                            </div>
+                            <div class="fact">
+                                <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.Gender)]</BitText>
+                                <BitText>@GenderText(selectedUser.Gender)</BitText>
+                            </div>
+                            <div class="fact">
+                                <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.BirthDate)]</BitText>
+                                <BitText>@(selectedUser.BirthDate is { } birthDate ? birthDate.ToString("d") : "—")</BitText>
+                            </div>
+                            <div class="fact wide">
+                                <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.Id)]</BitText>
+                                <BitStack Horizontal Gap="0.25rem" VerticalAlign="BitAlignment.Center">
+                                    <BitText Class="ltr-value user-id selectable">@selectedUser.Id</BitText>
+                                    <BitButton IconOnly
+                                               Size="BitSize.Small"
+                                               Variant="BitVariant.Text"
+                                               IconName="@(isIdCopied ? BitIconName.CheckMark : BitIconName.Copy)"
+                                               OnClick="WrapHandled(CopyUserId)"
+                                               Title="@Localizer[nameof(AppStrings.Copy)]"
+                                               AriaLabel="@Localizer[nameof(AppStrings.Copy)]" />
                                 </BitStack>
-                                <BitStack Horizontal VerticalAlign="BitAlignment.End">
-                                    <BitTextField ReadOnly NoValidate
-                                                  Value="@selectedUserDto.UserName"
-                                                  Label="@Localizer[nameof(AppStrings.UserName)]" />
-                                    <BitTextField ReadOnly NoValidate
-                                                  Value="@selectedUserDto.Email"
-                                                  Label="@Localizer[nameof(AppStrings.Email)]" />
-                                    <BitTextField ReadOnly NoValidate
-                                                  Value="@selectedUserDto.PhoneNumber"
-                                                  Label="@Localizer[nameof(AppStrings.PhoneNumber)]" />
-                                </BitStack>
-                                <BitStack Horizontal VerticalAlign="BitAlignment.End">
-                                    <BitTextField ReadOnly NoValidate
-                                                  Value="@selectedUserDto.FullName"
-                                                  Label="@Localizer[nameof(AppStrings.FullName)]" />
-                                    <BitSpacer />
-                                    <BitButton AutoLoading
-                                               Disabled="isUserSelected is false"
-                                               Variant="BitVariant.Outline"
-                                               IconName="@BitIconName.Download"
-                                               OnClick="WrapHandled(ExportUserPersonalData)"
-                                               Title="@Localizer[nameof(AppStrings.ExportUserDataTitle)]">
-                                        @Localizer[nameof(AppStrings.ExportUserData)]
-                                    </BitButton>
-                                    <BitButton AutoLoading
-                                               Disabled="isUserSelected is false"
-                                               Color="BitColor.Error"
-                                               IconName="@BitIconName.Delete"
-                                               OnClick="WrapHandled(() => { isDeleteUserDialogOpen = true; })">
-                                        @Localizer[nameof(AppStrings.DeleteUser)]
-                                    </BitButton>
-                                </BitStack>
-                            </BitStack>
-                        </BitStack>
+                            </div>
+                        </div>
                     </BitPivotItem>
-                    <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.SessionsTitle)]" ItemCount="@(allUserSessions.Count == 0 ? null : allUserSessions.Count)">
-                        @if (selectedUserItem is null)
-                        {
-                            @Localizer[nameof(AppStrings.NoUserSelectedMessage)]
-                        }
-                        else if (loadingUserKey is not null)
+                    <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.SessionsTitle)]" ItemCount="@(allUserSessions.Count == 0 ? null : allUserSessions.Count)" Key="sessions">
+                        @if (isLoadingSessions)
                         {
                             <BitRollingSquareLoading Size="BitSize.Small" />
                         }
@@ -130,7 +155,7 @@
                         {
                             <BitStack>
                                 <BitStack Horizontal FitHeight>
-                                    <BitButton Disabled="selectedUserItem is null"
+                                    <BitButton Disabled="selectedUser is null"
                                                OnClick="() => { isRevokeAllUserSessionsDialogOpen = true; }">
                                         @Localizer[nameof(AppStrings.RevokeAllSessions)]
                                     </BitButton>
@@ -177,7 +202,7 @@
                                                            Color="BitColor.Error"
                                                            Variant="BitVariant.Text"
                                                            IconName="@BitIconName.Delete"
-                                                           Disabled="selectedUserItem is null"
+                                                           Disabled="selectedUser is null"
                                                            OnClick="WrapHandled(() => RevokeUserSession(session))"
                                                            Title="@Localizer[nameof(AppStrings.DeleteSession)]"
                                                            AriaLabel="@Localizer[nameof(AppStrings.DeleteSession)]" />
@@ -244,7 +269,7 @@
                                                                Color="BitColor.Error"
                                                                Variant="BitVariant.Text"
                                                                IconName="@BitIconName.PlugDisconnected"
-                                                               Disabled="selectedUserItem is null"
+                                                               Disabled="selectedUser is null"
                                                                OnClick="WrapHandled(() => AskToRevokeApplication(session))"
                                                                Title="@Localizer[nameof(AppStrings.OAuthClientRevokeAccess)]"
                                                                AriaLabel="@Localizer[nameof(AppStrings.OAuthClientRevokeAccess)]" />
@@ -276,34 +301,21 @@
                             </BitStack>
                         }
                     </BitPivotItem>
-                    <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.Features)]">
-                        Similar to the user group's feature, but tailored for individual users
-                    </BitPivotItem>
-                    <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.Quota)]">
-                        Similar to the user group's quota, but tailored for individual users
-                    </BitPivotItem>
                 </BitPivot>
-                <BitButton AutoLoading IconOnly
-                           Class="refresh-selected-btn"
-                           IconName="@BitIconName.Refresh"
-                           Disabled="selectedUserItem is null"
-                           Title="@Localizer[nameof(AppStrings.RefreshSelectedUserTitle)]"
-                           AriaLabel="@Localizer[nameof(AppStrings.RefreshSelectedUserTitle)]"
-                           OnClick="WrapHandled(() => HandleOnSelectUser(selectedUserItem))" />
-            </BitCard>
-        </BitStack>
-    </BitStack>
+            </BitStack>
+        }
+    </BitCard>
 </section>
 
 <BitDialog OnOk="WrapHandled(DeleteUser)"
            @bind-IsOpen="isDeleteUserDialogOpen"
            Title="@Localizer[nameof(AppStrings.DeleteUser)]"
-           Message="@Localizer.GetString(nameof(AppStrings.AreYouSureWannaDelete), selectedUserItem?.Text ?? "")" />
+           Message="@Localizer.GetString(nameof(AppStrings.AreYouSureWannaDelete), selectedUser?.DisplayName ?? "")" />
 
 <BitDialog OnOk="WrapHandled(RevokeAllSessions)"
            @bind-IsOpen="isRevokeAllUserSessionsDialogOpen"
            Title="@Localizer[nameof(AppStrings.RevokeAllSessions)]"
-           Message="@Localizer.GetString(nameof(AppStrings.RevokeAllSessionsConfrimMessage), selectedUserItem?.Text ?? "")" />
+           Message="@Localizer.GetString(nameof(AppStrings.RevokeAllSessionsConfrimMessage), selectedUser?.DisplayName ?? "")" />
 
 <BitDialog OnOk="WrapHandled(RevokeApplication)"
            @bind-IsOpen="isRevokeApplicationDialogOpen"

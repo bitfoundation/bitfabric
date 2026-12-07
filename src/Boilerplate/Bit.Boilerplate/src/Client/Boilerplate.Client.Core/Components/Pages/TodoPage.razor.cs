@@ -6,8 +6,10 @@ public partial class TodoPage
 {
     [AutoInject] ITodoItemController todoItemController = default!;
 
-    // From ScopedServices, the page's own scope, so it's disposed with the page, and its shortcut with it.
-    Keyboard keyboard => field ??= ScopedServices.GetRequiredService<Keyboard>();
+    // The circuit's own Keyboard: on Blazor Server one from the page's ScopedServices never reaches the browser.
+    // Its shortcut is released with the page (See DisposeAsync).
+    [AutoInject] private Keyboard keyboard = default!;
+    private ButilSubscription? searchShortcut;
 
     private bool isLoading;
     private string? searchText;
@@ -35,7 +37,7 @@ public partial class TodoPage
 
     protected override async Task OnAfterFirstRenderAsync()
     {
-        await keyboard.Add(ButilKeyCodes.KeyF, () => searchBox.FocusAsync(), ButilModifiers.Ctrl);
+        searchShortcut = await keyboard.Subscribe(ButilKeyCodes.KeyF, () => searchBox.FocusAsync(), ButilModifiers.Ctrl);
 
         await base.OnAfterFirstRenderAsync();
     }
@@ -194,5 +196,19 @@ public partial class TodoPage
         todoItem.IsInEditMode = false;
 
         FilterViewTodoItems();
+    }
+
+    protected override async ValueTask DisposeAsync(bool disposing)
+    {
+        try
+        {
+            if (searchShortcut is not null)
+            {
+                await searchShortcut.DisposeAsync();
+            }
+        }
+        catch (JSDisconnectedException) { } // The tab is gone, and its listeners with it.
+
+        await base.DisposeAsync(disposing);
     }
 }

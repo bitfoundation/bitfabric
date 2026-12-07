@@ -1,5 +1,6 @@
 //+:cnd:noEmit
 using Hangfire;
+using Boilerplate.Server.Api;
 using Microsoft.Extensions.Logging;
 using Microsoft.AspNetCore.Components.Web;
 using Boilerplate.Server.Api.Features.Identity.Services;
@@ -24,6 +25,7 @@ public partial class TestIdentityEmailService : IdentityEmailService
     // dependencies change, this constructor is where the compiler will point.
     public TestIdentityEmailService(
         EmailCaptureStore captureStore,
+        ServerApiSettings appSettings,
         IBackgroundJobClient backgroundJobClient,
         AppDbContext dbContext,
         IStringLocalizer<EmailStrings> emailLocalizer,
@@ -31,7 +33,7 @@ public partial class TestIdentityEmailService : IdentityEmailService
         HtmlRenderer htmlRenderer,
         IHttpContextAccessor httpContextAccessor,
         ILogger<IdentityEmailService> logger)
-        : base(backgroundJobClient, dbContext, emailLocalizer, hostEnvironment, htmlRenderer, httpContextAccessor, logger)
+        : base(appSettings, backgroundJobClient, dbContext, emailLocalizer, hostEnvironment, htmlRenderer, httpContextAccessor, logger)
     {
         this.captureStore = captureStore;
     }

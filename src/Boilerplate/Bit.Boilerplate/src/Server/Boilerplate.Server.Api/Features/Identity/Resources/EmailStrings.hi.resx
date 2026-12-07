@@ -118,117 +118,165 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="ConfirmationEmailSubject" xml:space="preserve">
-    <value>Boilerplate {0} - अपना ईमेल पता सत्यापित करें</value>
-  </data>
-  <data name="EmailConfirmationMessageSubtitle" xml:space="preserve">
-    <value>आपको यह ईमेल इसलिए प्राप्त हो रहा है क्योंकि हाल ही में आपने अपने Boilerplate खाते में {0} रजिस्टर किया है।</value>
-  </data>
-  <data name="EmailConfirmationMessageBodyToken" xml:space="preserve">
-    <value>ऐप में नीचे दिए गए नंबर को दर्ज करके अपना ईमेल पता सत्यापित करें।</value>
-  </data>
-  <data name="EmailConfirmationMessageBodyLink" xml:space="preserve">
-    <value>या इस ईमेल पते की पुष्टि करने के लिए नीचे दिए गए लिंक पर क्लिक करें।</value>
-  </data>
-  <data name="ResetPasswordEmailSubject" xml:space="preserve">
-    <value>Boilerplate {0} - अपना पासवर्ड रीसेट करें</value>
-  </data>
-  <data name="ResetPasswordTitle" xml:space="preserve">
-    <value>नमस्ते {0}</value>
-  </data>
-  <data name="ResetPasswordSubtitle" xml:space="preserve">
-    <value>किसी ने आपके पासवर्ड को बदलने के लिए एक टोकन का अनुरोध किया है।</value>
-  </data>
-  <data name="ResetPasswordBody" xml:space="preserve">
-    <value>यदि आपने पासवर्ड रीसेट का अनुरोध नहीं किया है, तो आप इस ईमेल को नजरअंदाज कर सकते हैं।</value>
-  </data>
-  <data name="ResetPasswordTokenMessage" xml:space="preserve">
-    <value>आप नीचे दिए गए टोकन को कॉपी कर सकते हैं और पासवर्ड रीसेट पेज में दर्ज कर सकते हैं।</value>
-  </data>
-  <data name="ResetPasswordLinkMessage" xml:space="preserve">
-    <value>या आप पासवर्ड रीसेट करने का प्रयास करने के लिए नीचे दिए गए लिंक पर क्लिक कर सकते हैं।</value>
-  </data>
-  <data name="OtpEmailSubject" xml:space="preserve">
-    <value>Boilerplate {0} - OTP</value>
-  </data>
-  <data name="OtpTitle" xml:space="preserve">
-    <value>नमस्ते {0}</value>
-  </data>
-  <data name="OtpSubtitle" xml:space="preserve">
-    <value>किसी ने ऐप में साइन इन करने के लिए OTP का अनुरोध किया है।</value>
-  </data>
-  <data name="OtpBody" xml:space="preserve">
-    <value>यदि आपने OTP का अनुरोध नहीं किया है, तो आप इस ईमेल को नजरअंदाज कर सकते हैं।</value>
-  </data>
-  <data name="OtpMessage" xml:space="preserve">
-    <value>आप नीचे दिए गए OTP को कॉपी कर सकते हैं और साइन-इन पेज में दर्ज कर सकते हैं।</value>
-  </data>
-  <data name="OtpLinkMessage" xml:space="preserve">
-    <value>या आप साइन इन करने के लिए नीचे दिए गए लिंक पर क्लिक कर सकते हैं।</value>
-  </data>
   <data name="AppName" xml:space="preserve">
     <value>Boilerplate</value>
-  </data>
-  <data name="WelcomeToApp" xml:space="preserve">
-    <value>Boilerplate में आपका स्वागत है!</value>
-  </data>
-  <data name="TfaTokenEmailSubject" xml:space="preserve">
-    <value>Boilerplate {0} - 2FA टोकन</value>
-  </data>
-  <data name="TfaTokenHello" xml:space="preserve">
-    <value>नमस्ते प्रिय {0}</value>
-  </data>
-  <data name="TfaTokenMessage" xml:space="preserve">
-    <value>यहाँ आपका नया 2FA साइन-इन टोकन है:</value>
-  </data>
-  <data name="ElevatedAccessTokenEmailSubject" xml:space="preserve">
-    <value>Boilerplate {0} - उन्नत पहुँच टोकन</value>
-  </data>
-  <data name="ElevatedAccessTokenHello" xml:space="preserve">
-    <value>नमस्ते प्रिय {0}</value>
-  </data>
-  <data name="ElevatedAccessTokenMessage" xml:space="preserve">
-    <value>यहाँ आपका नया उन्नत पहुँच टोकन है:</value>
-  </data>
-  <data name="CopyTokenNote" xml:space="preserve">
-    <value>इस कोड को कॉपी करें और ऐप में उपयोग करें।</value>
   </data>
   <data name="DefaultFromName" xml:space="preserve">
     <value>Boilerplate ऐप</value>
   </data>
-  <data name="AccountAlreadyExistsEmailSubject" xml:space="preserve">
-    <value>Boilerplate - आपका खाता पहले से मौजूद है</value>
+  <data name="EmailGreeting" xml:space="preserve">
+    <value>नमस्ते {0},</value>
   </data>
-  <data name="AccountAlreadyExistsTitle" xml:space="preserve">
-    <value>नमस्ते {0}</value>
+  <data name="EmailGreetingNoName" xml:space="preserve">
+    <value>नमस्ते,</value>
   </data>
-  <data name="AccountAlreadyExistsSubtitle" xml:space="preserve">
-    <value>किसी ने अभी आपके ईमेल पते से साइन अप करने की कोशिश की, लेकिन यह पहले से आपके खाते से जुड़ा है।</value>
+  <data name="EmailButtonFallbackLead" xml:space="preserve">
+    <value>बटन काम नहीं कर रहा?</value>
   </data>
-  <data name="AccountAlreadyExistsBody" xml:space="preserve">
-    <value>यदि यह आप नहीं थे, तो आप इस ईमेल को नज़रअंदाज़ कर सकते हैं।</value>
+  <data name="EmailButtonFallbackLink" xml:space="preserve">
+    <value>यह लिंक खोलें</value>
   </data>
-  <data name="AccountAlreadyExistsSignInLinkMessage" xml:space="preserve">
-    <value>यदि यह आप थे, तो आप नीचे दिए गए लिंक से साइन इन कर सकते हैं।</value>
+  <data name="EmailCodeValidOneMinute" xml:space="preserve">
+    <value>यह कोड एक मिनट तक मान्य है।</value>
   </data>
-  <data name="AccountAlreadyExistsForgotPasswordLinkMessage" xml:space="preserve">
-    <value>यदि आप अपना पासवर्ड भूल गए हैं, तो आप नीचे दिए गए लिंक से उसे रीसेट कर सकते हैं।</value>
+  <data name="EmailCodeValidMinutes" xml:space="preserve">
+    <value>यह कोड {0} मिनट तक मान्य है।</value>
+  </data>
+  <data name="EmailCodeValidHours" xml:space="preserve">
+    <value>यह कोड {0} घंटे तक मान्य है।</value>
+  </data>
+  <data name="SignInButton" xml:space="preserve">
+    <value>साइन इन करें</value>
+  </data>
+  <data name="ConfirmEmailSubject" xml:space="preserve">
+    <value>{0} आपका Boilerplate पुष्टि कोड है</value>
+  </data>
+  <data name="ConfirmEmailHeading" xml:space="preserve">
+    <value>अपने ईमेल पते की पुष्टि करें</value>
+  </data>
+  <data name="ConfirmEmailPreheader" xml:space="preserve">
+    <value>Boilerplate में कोड दर्ज करें, या एक क्लिक में पुष्टि करें।</value>
+  </data>
+  <data name="ConfirmEmailCodeIntro" xml:space="preserve">
+    <value>{0} की पुष्टि करने के लिए Boilerplate में यह कोड दर्ज करें:</value>
+  </data>
+  <data name="ConfirmEmailButtonIntro" xml:space="preserve">
+    <value>या एक क्लिक में पुष्टि करें:</value>
+  </data>
+  <data name="ConfirmEmailButton" xml:space="preserve">
+    <value>ईमेल पते की पुष्टि करें</value>
+  </data>
+  <data name="ConfirmEmailWhy" xml:space="preserve">
+    <value>आपको यह ईमेल इसलिए मिला है क्योंकि {0} अभी-अभी एक Boilerplate खाते में जोड़ा गया है। अगर यह आपने नहीं किया, तो आप इसे अनदेखा कर सकते हैं।</value>
+  </data>
+  <data name="ResetPasswordCodeSubject" xml:space="preserve">
+    <value>{0} आपका Boilerplate पासवर्ड रीसेट कोड है</value>
+  </data>
+  <data name="ResetPasswordHeading" xml:space="preserve">
+    <value>अपना पासवर्ड रीसेट करें</value>
+  </data>
+  <data name="ResetPasswordPreheader" xml:space="preserve">
+    <value>रीसेट पेज पर कोड दर्ज करें, या एक क्लिक में पासवर्ड रीसेट करें।</value>
+  </data>
+  <data name="ResetPasswordCodeIntro" xml:space="preserve">
+    <value>हमें आपका पासवर्ड रीसेट करने का अनुरोध मिला है। रीसेट पेज पर यह कोड दर्ज करें:</value>
+  </data>
+  <data name="ResetPasswordButtonIntro" xml:space="preserve">
+    <value>या एक क्लिक में रीसेट करें:</value>
+  </data>
+  <data name="ResetPasswordButton" xml:space="preserve">
+    <value>पासवर्ड रीसेट करें</value>
+  </data>
+  <data name="ResetPasswordWhy" xml:space="preserve">
+    <value>अगर आपने यह अनुरोध नहीं किया, तो आप इस ईमेल को अनदेखा कर सकते हैं। आपका पासवर्ड जैसा है वैसा ही रहेगा।</value>
+  </data>
+  <data name="OtpCodeSubject" xml:space="preserve">
+    <value>{0} आपका Boilerplate साइन-इन कोड है</value>
+  </data>
+  <data name="OtpHeading" xml:space="preserve">
+    <value>आपका साइन-इन कोड</value>
+  </data>
+  <data name="OtpPreheader" xml:space="preserve">
+    <value>साइन-इन पेज पर कोड दर्ज करें, या एक क्लिक में साइन इन करें।</value>
+  </data>
+  <data name="OtpCodeIntro" xml:space="preserve">
+    <value>साइन-इन पेज पर यह कोड दर्ज करें:</value>
+  </data>
+  <data name="OtpButtonIntro" xml:space="preserve">
+    <value>या एक क्लिक में साइन इन करें:</value>
+  </data>
+  <data name="OtpWhy" xml:space="preserve">
+    <value>किसी ने इस ईमेल पते से Boilerplate में साइन इन करने का अनुरोध किया है। अगर यह आप नहीं थे, तो आप इस ईमेल को अनदेखा कर सकते हैं।</value>
+  </data>
+  <data name="TwoFactorCodeSubject" xml:space="preserve">
+    <value>{0} आपका Boilerplate 2FA कोड है</value>
+  </data>
+  <data name="TwoFactorHeading" xml:space="preserve">
+    <value>साइन इन पूरा करें</value>
+  </data>
+  <data name="TwoFactorPreheader" xml:space="preserve">
+    <value>साइन इन पूरा करने के लिए यह कोड दर्ज करें।</value>
+  </data>
+  <data name="TwoFactorCodeIntro" xml:space="preserve">
+    <value>साइन इन पूरा करने के लिए यह कोड दर्ज करें:</value>
+  </data>
+  <data name="TwoFactorWhy" xml:space="preserve">
+    <value>अगर आप अभी साइन इन नहीं कर रहे हैं, तो हो सकता है किसी के पास आपकी साइन-इन जानकारी हो। अपने खाते की सेटिंग्स में अपना पासवर्ड बदलें।</value>
+  </data>
+  <data name="ElevatedAccessCodeSubject" xml:space="preserve">
+    <value>{0} आपका Boilerplate सत्यापन कोड है</value>
+  </data>
+  <data name="ElevatedAccessHeading" xml:space="preserve">
+    <value>पुष्टि करें कि यह आप ही हैं</value>
+  </data>
+  <data name="ElevatedAccessPreheader" xml:space="preserve">
+    <value>अपने खाते में एक महत्वपूर्ण बदलाव जारी रखने के लिए यह कोड दर्ज करें।</value>
+  </data>
+  <data name="ElevatedAccessCodeIntro" xml:space="preserve">
+    <value>आपके खाते को सुरक्षित रखने के लिए, Boilerplate किसी महत्वपूर्ण बदलाव से पहले यह कोड मांगता है। इसे Boilerplate में दर्ज करें:</value>
+  </data>
+  <data name="ElevatedAccessWhy" xml:space="preserve">
+    <value>अगर आपने यह कोड नहीं मांगा था, तो आप इस ईमेल को अनदेखा कर सकते हैं।</value>
+  </data>
+  <data name="AccountExistsSubject" xml:space="preserve">
+    <value>आपके पास पहले से एक Boilerplate खाता है</value>
+  </data>
+  <data name="AccountExistsHeading" xml:space="preserve">
+    <value>आपके पास पहले से एक खाता है</value>
+  </data>
+  <data name="AccountExistsPreheader" xml:space="preserve">
+    <value>किसी ने इस ईमेल पते से साइन अप करने की कोशिश की। इसके बजाय साइन इन करें।</value>
+  </data>
+  <data name="AccountExistsBody" xml:space="preserve">
+    <value>किसी ने अभी इस ईमेल पते से साइन अप करने की कोशिश की, जिससे पहले से एक Boilerplate खाता जुड़ा है। अगर यह आप थे, तो इसके बजाय साइन इन करें:</value>
+  </data>
+  <data name="AccountExistsForgotLead" xml:space="preserve">
+    <value>पासवर्ड भूल गए?</value>
+  </data>
+  <data name="AccountExistsForgotLink" xml:space="preserve">
+    <value>इसे रीसेट करें</value>
+  </data>
+  <data name="AccountExistsWhy" xml:space="preserve">
+    <value>अगर यह आप नहीं थे, तो आप इस ईमेल को अनदेखा कर सकते हैं। आपके खाते में कुछ नहीं बदला है।</value>
   </data>
   <!--#if (multitenant == true) -->
-  <data name="TenantInvitationEmailSubject" xml:space="preserve">
-    <value>आपको {0} में शामिल होने के लिए आमंत्रित किया गया है</value>
+  <data name="TenantInvitationSubject" xml:space="preserve">
+    <value>{0} ने आपको Boilerplate पर {1} से जुड़ने के लिए आमंत्रित किया है</value>
   </data>
-  <data name="TenantInvitationHello" xml:space="preserve">
-    <value>नमस्ते प्रिय {0}</value>
+  <data name="TenantInvitationHeading" xml:space="preserve">
+    <value>Boilerplate पर {0} से जुड़ें</value>
   </data>
-  <data name="TenantInvitationMessage" xml:space="preserve">
-    <value>{0} ने आपको {1} टेनेंट में शामिल होने के लिए आमंत्रित किया है।</value>
+  <data name="TenantInvitationPreheader" xml:space="preserve">
+    <value>आमंत्रण खोलें और जुड़ने के लिए साइन इन करें।</value>
   </data>
-  <data name="TenantInvitationLinkMessage" xml:space="preserve">
-    <value>नीचे दिए गए लिंक को खोलकर और साइन इन करके, आप उस टेनेंट में रह पाएंगे।</value>
+  <data name="TenantInvitationBody" xml:space="preserve">
+    <value>{0} ने आपको {1} से जुड़ने के लिए आमंत्रित किया है। आमंत्रण खोलें और जुड़ने के लिए साइन इन करें।</value>
   </data>
-  <data name="TenantInvitationOpenApp" xml:space="preserve">
-    <value>ऐप खोलें</value>
+  <data name="TenantInvitationButton" xml:space="preserve">
+    <value>आमंत्रण स्वीकार करें</value>
+  </data>
+  <data name="TenantInvitationWhy" xml:space="preserve">
+    <value>आपको यह ईमेल इसलिए मिला है क्योंकि {0} ने आपका ईमेल पता दर्ज किया है। अगर आप उन्हें नहीं जानते, तो आप इस ईमेल को अनदेखा कर सकते हैं।</value>
   </data>
   <!--#endif-->
 </root>

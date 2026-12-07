@@ -33,6 +33,8 @@ public static class ApiODataFacts
     public const string RoleManagementControllerFile = "src/Server/Boilerplate.Server.Api/Features/Identity/RoleManagementController.cs";
     public const string TenantManagementControllerFile = "src/Server/Boilerplate.Server.Api/Features/Tenants/TenantManagementController.cs";
     public const string ManageAllTenantsPageFile = "src/Client/Boilerplate.Client.Core/Components/Pages/Tenants/ManageAllTenantsPage.razor.cs";
+    public const string UsersPageFile = "src/Client/Boilerplate.Client.Core/Components/Pages/Management/UsersPage.razor.cs";
+    public const string AppPagedListFile = "src/Client/Boilerplate.Client.Core/Components/Common/AppPagedList.razor.cs";
 
     //#if (multitenant == true)
     private const string TenantProviderLine = "\n\n    [AutoInject] protected TenantProvider TenantProvider = default!;";
@@ -185,8 +187,8 @@ public static class ApiODataFacts
             [HttpGet("{packageId}")]
             Task<NugetStatsDto> GetNugetStats(string packageId, CancellationToken cancellationToken);
 
-            [HttpGet, Route("https://api.github.com/repos/bitfoundation/bitfabric"), ExternalApi]
-            Task<GitHubStats> GetGitHubStats(CancellationToken cancellationToken) => default!;
+            [HttpGet, Route("https://api.github.com/repos/bitfoundation/{repository}"), ExternalApi]
+            Task<GitHubStats> GetGitHubStats(string repository, CancellationToken cancellationToken) => default!;
         }
         """, [7, 8]);
 
@@ -362,6 +364,14 @@ public static class ApiODataFacts
         }
         """, [5, 16, 22, 24, 27]);
 
+    public static readonly GuidePart[] ClientParts =
+    [
+        new GuideList(
+            "The grid gives the page as `Take` and `Skip` and its sorts and filters by column; they become `$top`, `$skip`, `$orderby` and `$filter`.",
+            "`Top` is null when the grid exports to CSV or Excel, so the server returns every matching row.",
+            "The answer is a `PagedResponse`: its `Items` fill the page and its `TotalCount` tells the grid how many there are.")
+    ];
+
     public static readonly GuideExcerpt Policies = new(ControllerFile, $$"""
         [ApiVersion(1)]
         [ApiController, Route("api/v{v:apiVersion}/[controller]/[action]"),{{TenantSelectedLine}}
@@ -488,7 +498,7 @@ public static class ApiODataFacts
     //#endif
     public const string ControllerFile = UserManagementControllerFile;
     public const string InterfaceFile = IUserManagementControllerFile;
-    public const string ListName = "users";
+    public const string ListName = "sessions";
 
     public static readonly GuideExcerpt Header = new(ControllerFile, """
         [ApiVersion(1)]
@@ -534,33 +544,38 @@ public static class ApiODataFacts
 
     //#if (multitenant == true)
     public static readonly GuideExcerpt Get = new(ControllerFile, """
-        [HttpGet, EnableQuery]
-        public IQueryable<UserDto> GetAllUsers()
+        [HttpGet("{userId}"), EnableQuery]
+        public IQueryable<UserSessionDto> GetUserSessions(Guid userId)
         {
+            var query = DbContext.UserSessions.Where(us => us.UserId == userId);
+
             if (User.HasFeature(AppFeatures.Management.Tenants_Manage_Global) is false)
             {
-                // Non Global admins may only see the users of the current tenant that have accepted their invitation.
                 var tenantId = User.GetTenantId();
-                return userManager.Users.Where(u => u.TenantMemberships.Any(tm => tm.TenantId == tenantId && tm.AcceptedOn != null)).Project();
+                query = query.Where(us => us.TenantId == tenantId &&
+                                          us.User!.TenantMemberships.Any(tm => tm.TenantId == tenantId && tm.AcceptedOn != null));
             }
-            return userManager.Users.Project();
+
+            return query.Project();
         }
-        """, [1, 2, 10]);
+        """, [1, 2, 13]);
     //#else
     public static readonly GuideExcerpt Get = new(ControllerFile, """
-        [HttpGet, EnableQuery]
-        public IQueryable<UserDto> GetAllUsers()
+        [HttpGet("{userId}"), EnableQuery]
+        public IQueryable<UserSessionDto> GetUserSessions(Guid userId)
         {
-            return userManager.Users.Project();
+            var query = DbContext.UserSessions.Where(us => us.UserId == userId);
+
+            return query.Project();
         }
-        """, [1, 2, 4]);
+        """, [1, 2, 6]);
     //#endif
 
-    public static readonly GuideExcerpt Sql = new("GET /api/v1/UserManagement/GetAllUsers?$top=10&$skip=20&$orderby=FullName&$filter=contains(tolower(FullName),'sara'), as SQL, roughly", """
-        SELECT u.Id, u.UserName, u.Email, u.PhoneNumber, u.FullName, ...
-        FROM Users AS u
-        WHERE lower(u.FullName) LIKE '%sara%'
-        ORDER BY u.FullName
+    public static readonly GuideExcerpt Sql = new("GET /api/v1/UserManagement/GetUserSessions/{userId}?$top=10&$skip=20&$orderby=RenewedOn desc&$filter=contains(tolower(DeviceInfo),'android'), as SQL, roughly", """
+        SELECT us.Id, us.IP, us.Address, us.DeviceInfo, ...
+        FROM UserSessions AS us
+        WHERE us.UserId = @userId AND lower(us.DeviceInfo) LIKE '%android%'
+        ORDER BY COALESCE(us.RenewedOn, us.StartedOn) DESC
         LIMIT 10 OFFSET 20
         """, [3, 4, 5]);
 
@@ -583,7 +598,7 @@ public static class ApiODataFacts
         }
         """, [9, 11]);
 
-    public const string PagedNote = "The all-tenants page of a global admin reads tenants this way; it is the project's paged list.";
+    public const string PagedNote = "The all-tenants page of a global admin reads tenants this way. The users and roles pages read their lists a page at a time too, with `GetUsers`, `GetRoles`, `GetMembers` and `GetNonMembers`.";
 
     public static readonly GuideExcerpt ClientLoad = new(ClientPageFile, """
         var query = new ODataQuery
@@ -608,33 +623,71 @@ public static class ApiODataFacts
 
         return new BitDataGridReadResult<TenantDto>(data!.Items!, (int)data!.TotalCount);
         """, [1, 12, 18, 21]);
+
+    public static readonly GuidePart[] ClientParts =
+    [
+        new GuideList(
+            "The grid gives the page as `Take` and `Skip` and its sorts and filters by column; they become `$top`, `$skip`, `$orderby` and `$filter`.",
+            "`Top` is null when the grid exports to CSV or Excel, so the server returns every matching row.",
+            "The answer is a `PagedResponse`: its `Items` fill the page and its `TotalCount` tells the grid how many there are.")
+    ];
     //#else
-    public static readonly GuideExcerpt Paged = new("A paged list of users, as you'd add it to UserManagementController", """
+    public static readonly GuideExcerpt Paged = new(ControllerFile, """
         [HttpGet]
         public async Task<PagedResponse<UserDto>> GetUsers(ODataQueryOptions<UserDto> odataQuery, CancellationToken cancellationToken)
         {
-            return await GetAllUsers().ToPagedResponse(odataQuery, cancellationToken);
+            var query = userManager.Users.AsQueryable();
+
+            var page = await query.Project().ToPagedResponse(odataQuery, cancellationToken);
+
+            await DbContext.SetLastSeenOn(page.Items, User, cancellationToken);
+
+            return page;
         }
-        """, [2, 4]);
+        """, [2, 6, 8]);
 
-    public const string PagedNote = "This project has neither the Admin module's categories and products nor a multi-tenant project's tenants, whose lists page this way, so this is the shape your first paged list takes. The Todo sample's `GetTodoItems`, in a project created with it, is written the same way.";
+    public const string PagedNote = "The users page reads its users this way. `LastSeenOn` has no column of its own, so `SetLastSeenOn` fills it in for the page's users only, with one more query. The roles page's `GetRoles`, `GetMembers` and `GetNonMembers` page the same way.";
 
-    public static readonly GuideExcerpt ClientLoad = new("Reading users a page at a time, with GetAllUsers as it is", """
+    public static readonly GuideExcerpt ClientLoad = new(UsersPageFile, """
         [AutoInject] IUserManagementController userManagementController = default!;
 
-        var query = new ODataQuery
+        private async Task<PagedResponse<UserDto>> LoadUsers(AppPagedListRequest request)
         {
-            Top = 10,
-            Skip = 20,
-            OrderBy = $"{nameof(UserDto.FullName)} asc"
-        };
+            // Ordered by Id last, so users that tie on the name and email, such as phone-only ones, keep one order from page to page.
+            var query = request.ToODataQuery($"{nameof(UserDto.FullName)} asc, {nameof(UserDto.Email)} asc, {nameof(UserDto.Id)} asc",
+                                             nameof(UserDto.FullName), nameof(UserDto.Email), nameof(UserDto.PhoneNumber), nameof(UserDto.UserName));
 
-        var search = searchText.ToLower().Replace("'", "''");
-        query.Filter = $"contains(tolower({nameof(UserDto.FullName)}),'{search}')";
+            return await userManagementController.WithQuery(query).GetUsers(request.CancellationToken);
+        }
+        """, [6, 9]);
 
-        var users = await userManagementController.WithQuery(query.ToString())
-                                                  .GetAllUsers(CurrentCancellationToken);
-        """, [3, 10, 13]);
+    public static readonly GuideExcerpt ClientQuery = new(AppPagedListFile, """
+        public record AppPagedListRequest(string? Search, int Skip, int Take, CancellationToken CancellationToken)
+        {
+            public string ToODataQuery(string orderBy, params string[] searchFields)
+            {
+                var query = new ODataQuery { Top = Take, Skip = Skip, OrderBy = orderBy };
+
+                if (string.IsNullOrWhiteSpace(Search) is false)
+                {
+                    var text = Search.ToLowerInvariant().Replace("'", "''");
+                    query.Filter = string.Join(" or ", searchFields.Select(f => $"contains(tolower({f}),'{text}')"));
+                }
+
+                return query.ToString()!;
+            }
+        }
+        """, [5, 9, 10, 13]);
+
+    public static readonly GuidePart[] ClientParts =
+    [
+        new GuideText("`AppPagedList`, the list the users and roles pages share, hands `LoadUsers` the rows it needs next and the text in its search box. `ToODataQuery` turns them into the options:"),
+        new GuideCode(ClientQuery),
+        new GuideList(
+            "The list asks for 30 rows at a time as it scrolls; `Skip` and `Take` become `$skip` and `$top`.",
+            "The search text becomes one `$filter` that looks for it in each field the page names, joined with `or`, so the server searches every user, not only the ones loaded.",
+            "The answer is a `PagedResponse`: its `Items` join the list and its `TotalCount` tells it when there is nothing more to load.")
+    ];
     //#endif
 
     public static readonly GuideExcerpt Interface = new(InterfaceFile, """
@@ -642,7 +695,7 @@ public static class ApiODataFacts
         public interface IUserManagementController : IAppController
         {
             [HttpGet]
-            Task<List<UserDto>> GetAllUsers(CancellationToken cancellationToken) => default!;
+            Task<PagedResponse<UserDto>> GetUsers(CancellationToken cancellationToken) => default!;
 
             [HttpGet]
             Task<int> GetOnlineUsersCount(CancellationToken cancellationToken);
@@ -659,16 +712,19 @@ public static class ApiODataFacts
     public static readonly GuideExcerpt Implementation = new(ControllerFile, """
         public partial class UserManagementController : AppControllerBase, IUserManagementController
         {
-            [HttpGet, EnableQuery]
-            public IQueryable<UserDto> GetAllUsers() { ... }
+            [HttpGet]
+            public async Task<PagedResponse<UserDto>> GetUsers(ODataQueryOptions<UserDto> odataQuery, CancellationToken cancellationToken) { ... }
 
             [HttpGet]
             public async Task<int> GetOnlineUsersCount(CancellationToken cancellationToken) { ... }
+
+            [HttpGet("{userId}"), EnableQuery]
+            public IQueryable<UserSessionDto> GetUserSessions(Guid userId) { ... }
             // ...
         }
-        """, [1, 4, 7]);
+        """, [1, 4, 7, 10]);
 
-    public const string InterfaceNote = "`GetAllUsers` and `GetUserSessions` return an `IQueryable` without a `CancellationToken` on the server, which differs from what the client calls, so the interface gives them `=> default!`; `GetOnlineUsersCount` matches, so it needs none.";
+    public const string InterfaceNote = "`GetUsers`, which takes `ODataQueryOptions`, and `GetUserSessions`, which returns an `IQueryable` without a `CancellationToken`, differ from what the client calls, so the interface gives them `=> default!`; `GetOnlineUsersCount` matches, so it needs none.";
 
     public static readonly GuideExcerpt Policies = new(ControllerFile, $$"""
         [ApiVersion(1)]
@@ -719,22 +775,22 @@ public static class ApiODataFacts
     public const string WritesNote = "The role management controller writes this way: Identity's `RoleManager` saves the role, and its errors become a `ResourceValidationException` with no member name, so the form shows them above its fields. `GetRoleById` throws `ResourceNotFoundException` for a role that isn't there.";
 
     public static readonly (string Client, string Interface, string Server, string Call, string Request) Proxy =
-        ("RolesPage", "IRoleManagementController", "RoleManagementController", ".GetAllRoles(cancellationToken)", "GET api/v1/RoleManagement/GetAllRoles");
+        ("RolesPage", "IRoleManagementController", "RoleManagementController", ".GetRoles(cancellationToken)", "GET api/v1/RoleManagement/GetRoles?$top=30&$skip=0&$orderby=Name asc, Id asc");
 
-    public static readonly ApiODataQueryFacts Query = new("/api/v1/UserManagement/GetAllUsers", "contains(tolower(FullName),'sara')", "WHERE lower(u.FullName) LIKE '%sara%'",
-        "FullName", "ORDER BY u.FullName", "FullName,Email", "SELECT u.FullName, u.Email", "SELECT u.Id, u.UserName, u.Email, u.FullName, ...",
-        "FROM Users AS u", "users");
+    public static readonly ApiODataQueryFacts Query = new("/api/v1/UserManagement/GetUserSessions/{userId}", "contains(tolower(DeviceInfo),'android')", "AND lower(us.DeviceInfo) LIKE '%android%'",
+        "RenewedOn desc", "ORDER BY COALESCE(us.RenewedOn, us.StartedOn) DESC", "DeviceInfo,IP", "SELECT us.DeviceInfo, us.IP", "SELECT us.Id, us.IP, us.Address, us.DeviceInfo, ...",
+        "FROM UserSessions AS us WHERE us.UserId = @userId", "sessions");
 
     public static readonly (string Request, string Means)[] Examples =
     [
-        ("/api/v1/UserManagement/GetAllUsers?$top=5", "the first 5 users"),
-        ("/api/v1/UserManagement/GetAllUsers?$skip=10&$top=10", "users 11 to 20: page 2 of 10 a page"),
-        ("/api/v1/UserManagement/GetAllUsers?$filter=Email ne null", "users who have an email address"),
-        ("/api/v1/UserManagement/GetAllUsers?$filter=contains(tolower(FullName),'sara') and HasProfileImage eq true", "\"sara\" in the name, with a photo"),
-        ("/api/v1/UserManagement/GetAllUsers?$orderby=FullName desc", "by name, Z to A"),
-        ("/api/v1/UserManagement/GetAllUsers?$orderby=FullName asc, Email desc", "by name, then by email"),
-        ("/api/v1/UserManagement/GetAllUsers?$filter=Email ne null&$orderby=FullName&$top=20&$skip=0", "the first 20 with an email, by name"),
-        ("/api/v1/UserManagement/GetAllUsers?$select=FullName,Email", "only those two members of each user")
+        ("/api/v1/UserManagement/GetUsers?$top=5", "the first 5 users"),
+        ("/api/v1/UserManagement/GetUsers?$skip=10&$top=10", "users 11 to 20: page 2 of 10 a page"),
+        ("/api/v1/UserManagement/GetUsers?$filter=Email ne null", "users who have an email address"),
+        ("/api/v1/UserManagement/GetUsers?$filter=contains(tolower(FullName),'sara') and HasProfileImage eq true", "\"sara\" in the name, with a photo"),
+        ("/api/v1/UserManagement/GetUsers?$orderby=FullName desc", "by name, Z to A"),
+        ("/api/v1/UserManagement/GetUsers?$orderby=FullName asc, Email desc", "by name, then by email"),
+        ("/api/v1/UserManagement/GetUsers?$filter=Email ne null&$orderby=FullName&$top=20&$skip=0", "the first 20 with an email, by name"),
+        ("/api/v1/UserManagement/GetUsers?$filter=contains(tolower(FullName),'sara') or contains(tolower(Email),'sara')", "\"sara\" in the name or the email")
     ];
     //#if (IsInsideProjectTemplate == true)
     */
@@ -766,6 +822,9 @@ public static class ApiODataFacts
         new(ClientPageFile),
         //#elseif (multitenant == true)
         new(ManageAllTenantsPageFile),
+        //#else
+        new(UsersPageFile),
+        new(AppPagedListFile),
         //#endif
         new(ServicesFile),
         new(MiddlewaresFile),

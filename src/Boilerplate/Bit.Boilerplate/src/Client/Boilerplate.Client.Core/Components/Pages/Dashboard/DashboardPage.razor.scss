@@ -1,8 +1,15 @@
 @import '../../../Styles/abstracts/_media-queries.scss';
+@import '../../../Styles/abstracts/_bit-css-variables.scss';
 
 section {
     width: 100%;
     height: 100%;
+    // The charts' series in the theme's colors, so they follow light and dark mode and the accent the user picked.
+    --bit-Chart-series-color-1: #{$bit-color-primary};
+    --bit-Chart-series-color-2: #{$bit-color-info};
+    --bit-Chart-series-color-3: #{$bit-color-success};
+    --bit-Chart-series-color-4: #{$bit-color-warning};
+    --bit-Chart-series-color-5: #{$bit-color-severe-warning};
 }
 
 ::deep .widgets {

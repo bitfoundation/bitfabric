@@ -1,0 +1,40 @@
+@inherits DashboardWidgetBase<DashboardOrder[]>
+
+<DashboardCard Title="@Localizer[nameof(AppStrings.DashboardRecentOrders)]"
+               Subtitle="@Localizer[nameof(AppStrings.DashboardRecentOrdersSubtitle)]"
+               IsLoading="Data is null">
+    <Placeholder>
+        <BitStack Gap="1rem">
+            @for (var i = 0; i < 6; i++)
+            {
+                <BitStack Horizontal AutoHeight VerticalAlign="BitAlignment.Center" aria-hidden="true">
+                    <BitShimmer Circle Height="2rem" Width="2rem" />
+                    <BitStack Gap="0.375rem">
+                        <BitShimmer Height="0.75rem" Width="50%" />
+                        <BitShimmer Height="0.625rem" Width="35%" />
+                    </BitStack>
+                </BitStack>
+            }
+        </BitStack>
+    </Placeholder>
+    <ChildContent>
+        <ul class="orders">
+            @foreach (var order in Data!)
+            {
+                <li @key="order.Number" class="order">
+                    <BitPersona Text="@order.Customer"
+                                SecondaryText="@order.Model"
+                                Size="BitPersonaSize.Size32"
+                                Classes="@(new() { Root = "customer" })" />
+                    <BitStack Gap="0.125rem" AutoSize HorizontalAlign="BitAlignment.End">
+                        <BitText Typography="BitTypography.Body2" Class="amount"><bdi dir="ltr">@order.Amount.ToString("C0", DashboardSampleData.Currency)</bdi></BitText>
+                        <BitTag Size="BitSize.Small" Variant="BitVariant.Outline" Color="@StatusColor(order.Status)" Text="@StatusText(order.Status)" />
+                    </BitStack>
+                    <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground" Class="placed-on">
+                        <bdi dir="ltr">@order.Number</bdi> · @TimeZoneService.ToLocalTime(order.PlacedOn).ToString("g", CultureInfo.CurrentCulture)
+                    </BitText>
+                </li>
+            }
+        </ul>
+    </ChildContent>
+</DashboardCard>

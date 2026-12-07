@@ -1033,9 +1033,6 @@
     <data name="AdminPanel" xml:space="preserve">
     <value>پنل ادمین</value>
   </data>
-    <data name="Last30DaysProductCount" xml:space="preserve">
-    <value>تعداد محصولات ۳۰ روز گذشته</value>
-  </data>
     <data name="AddProduct" xml:space="preserve">
     <value>افزودن محصول</value>
   </data>
@@ -1044,12 +1041,6 @@
   </data>
     <data name="SelectCategory" xml:space="preserve">
     <value>انتخاب دسته</value>
-  </data>
-    <data name="TotalCategories" xml:space="preserve">
-    <value>تعداد دسته بندی ها</value>
-  </data>
-    <data name="TotalProducts" xml:space="preserve">
-    <value>تعداد محصولات</value>
   </data>
     <data name="EditCategory" xml:space="preserve">
     <value>ویرایش دسته</value>
@@ -1066,23 +1057,8 @@
     <data name="EnterProductName" xml:space="preserve">
     <value>نام محصول را وارد کنید</value>
   </data>
-    <data name="CategoriesWithProductCount" xml:space="preserve">
-    <value>تعداد دسته های دارای محصول</value>
-  </data>
-    <data name="ProductsCountPerCategoryChart" xml:space="preserve">
-    <value>چارت تعداد محصولات در هر دسته</value>
-  </data>
-    <data name="ProductsCountPerCategoryChartText" xml:space="preserve">
-    <value>این نمودار تعداد محصولات در هر دسته را نشان می دهد.</value>
-  </data>
     <data name="ProductsPageTitle" xml:space="preserve">
     <value>محصولات</value>
-  </data>
-    <data name="ProductsPercentagePerCategory" xml:space="preserve">
-    <value>درصد محصولات هر دسته</value>
-  </data>
-    <data name="ProductsPercentagePerCategoryText" xml:space="preserve">
-    <value>این نمودار درصد محصولات هر دسته را نشان می دهد.</value>
   </data>
     <data name="Categories" xml:space="preserve">
     <value>دسته ها</value>
@@ -2353,4 +2329,209 @@
   <data name="ReconnectResume" xml:space="preserve">
     <value>ادامه</value>
   </data>
+    <data name="AddMembers" xml:space="preserve">
+    <value>افزودن اعضا</value>
+  </data>
+    <data name="MemberAdded" xml:space="preserve">
+    <value>افزوده شد</value>
+  </data>
+    <data name="BuiltInUserGroup" xml:space="preserve">
+    <value>پیش‌ساخته</value>
+  </data>
+    <data name="BuiltInUserGroupHint" xml:space="preserve">
+    <value>پیش‌ساخته: نمی‌توان نامش را تغییر داد یا حذفش کرد.</value>
+  </data>
+    <data name="Create" xml:space="preserve">
+    <value>ایجاد</value>
+  </data>
+    <data name="Done" xml:space="preserve">
+    <value>تمام</value>
+  </data>
+    <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
+    <value>همه از قبل در این گروه کاربری هستند.</value>
+  </data>
+    <data name="Members" xml:space="preserve">
+    <value>اعضا</value>
+  </data>
+    <data name="NoOneIsInThisUserGroup" xml:space="preserve">
+    <value>هنوز کسی در این گروه کاربری نیست.</value>
+  </data>
+    <data name="NothingMatchesSearch" xml:space="preserve">
+    <value>چیزی با «{0}» پیدا نشد.</value>
+  </data>
+    <data name="Notify" xml:space="preserve">
+    <value>ارسال اعلان</value>
+  </data>
+    <data name="PickAUserGroup" xml:space="preserve">
+    <value>یک گروه کاربری انتخاب کنید تا اعضا، امکانات و ظرفیت آن را ببینید.</value>
+  </data>
+    <data name="PickAUser" xml:space="preserve">
+    <value>یک کاربر انتخاب کنید تا پروفایل و نشست‌هایش را ببینید.</value>
+  </data>
+    <data name="Rename" xml:space="preserve">
+    <value>تغییر نام</value>
+  </data>
+    <data name="NotifyUserGroupHint" xml:space="preserve">
+    <value>برای همهٔ اعضای این گروه کاربری اعلان می‌فرستد.</value>
+  </data>
+    <data name="MembersCount" xml:space="preserve">
+    <value>{0} عضو</value>
+  </data>
+    <data name="OnlineCount" xml:space="preserve">
+    <value>{0} آنلاین</value>
+  </data>
+    <data name="UserGroupsCount" xml:space="preserve">
+    <value>{0} گروه کاربری</value>
+  </data>
+    <data name="UsersCount" xml:space="preserve">
+    <value>{0} کاربر</value>
+  </data>
+    <data name="OneUser" xml:space="preserve">
+    <value>1 کاربر</value>
+  </data>
+    <data name="OneMember" xml:space="preserve">
+    <value>1 عضو</value>
+  </data>
+    <data name="OneUserGroup" xml:space="preserve">
+    <value>1 گروه کاربری</value>
+  </data>
+    <data name="Loading" xml:space="preserve">
+    <value>در حال بارگذاری</value>
+  </data>
+    <data name="NoActiveSession" xml:space="preserve">
+    <value>نشست فعالی ندارد</value>
+  </data>
+    <data name="LastSeenAt" xml:space="preserve">
+    <value>آخرین بازدید {0}</value>
+  </data>
+    <!--#if (module == "Admin") -->
+    <data name="DashboardKeyFigures" xml:space="preserve">
+    <value>شاخص‌های کلیدی</value>
+  </data>
+    <data name="DashboardRevenue" xml:space="preserve">
+    <value>درآمد</value>
+  </data>
+    <data name="DashboardCarsSold" xml:space="preserve">
+    <value>خودروهای فروخته‌شده</value>
+  </data>
+    <data name="DashboardTestDrives" xml:space="preserve">
+    <value>تست درایوها</value>
+  </data>
+    <data name="DashboardTestDriveToSale" xml:space="preserve">
+    <value>تبدیل تست درایو به فروش</value>
+  </data>
+    <data name="DashboardPoints" xml:space="preserve">
+    <value>{0} واحد درصد</value>
+  </data>
+    <data name="DashboardVsThe30DaysBefore" xml:space="preserve">
+    <value>در مقایسه با ۳۰ روز پیش از آن</value>
+  </data>
+    <data name="DashboardRevenueByMonth" xml:space="preserve">
+    <value>درآمد ماهانه</value>
+  </data>
+    <data name="DashboardRevenueByMonthSubtitle" xml:space="preserve">
+    <value>۱۲ ماه گذشته، در کنار سال پیش از آن</value>
+  </data>
+    <data name="DashboardLast12Months" xml:space="preserve">
+    <value>۱۲ ماه گذشته</value>
+  </data>
+    <data name="DashboardTheYearBefore" xml:space="preserve">
+    <value>سال پیش از آن</value>
+  </data>
+    <data name="DashboardRevenueSummary" xml:space="preserve">
+    <value>{0} در ۱۲ ماه گذشته، {1} بیشتر از سال پیش از آن.</value>
+  </data>
+    <data name="DashboardSalesByBrand" xml:space="preserve">
+    <value>فروش به تفکیک برند</value>
+  </data>
+    <data name="DashboardCarsSoldInTheLast30Days" xml:space="preserve">
+    <value>خودروهای فروخته‌شده در ۳۰ روز گذشته</value>
+  </data>
+    <data name="DashboardSalesByBrandSummary" xml:space="preserve">
+    <value>{0} خودرو فروخته شد که {1} تا از آن‌ها {2} بود.</value>
+  </data>
+    <data name="DashboardTopModels" xml:space="preserve">
+    <value>پرفروش‌ترین مدل‌ها</value>
+  </data>
+    <data name="DashboardTopModelsSubtitle" xml:space="preserve">
+    <value>بر اساس خودروهای فروخته‌شده در ۳۰ روز گذشته</value>
+  </data>
+    <data name="DashboardSold" xml:space="preserve">
+    <value>{0} فروش</value>
+  </data>
+    <data name="DashboardRecentOrders" xml:space="preserve">
+    <value>سفارش‌های اخیر</value>
+  </data>
+    <data name="DashboardRecentOrdersSubtitle" xml:space="preserve">
+    <value>آخرین سفارش‌ها و وضعیت هر کدام</value>
+  </data>
+    <data name="DashboardOrderPending" xml:space="preserve">
+    <value>در انتظار</value>
+  </data>
+    <data name="DashboardOrderPaid" xml:space="preserve">
+    <value>پرداخت‌شده</value>
+  </data>
+    <data name="DashboardOrderDelivered" xml:space="preserve">
+    <value>تحویل‌شده</value>
+  </data>
+    <data name="DashboardOrderCancelled" xml:space="preserve">
+    <value>لغو شده</value>
+  </data>
+    <data name="DashboardSampleData" xml:space="preserve">
+    <value>داده‌های نمونه</value>
+  </data>
+    <data name="DashboardSampleDataHint" xml:space="preserve">
+    <value>این ارقام نمونه‌اند تا وقتی که اپ ارقام خودش را داشته باشد.</value>
+  </data>
+    <!--#endif -->
+    <!--#if (module != "Sales") -->
+    <data name="HomeFeatureIdentity" xml:space="preserve">
+    <value>یک راهکار کامل احراز هویت</value>
+  </data>
+    <data name="HomeFeatureIdentityText" xml:space="preserve">
+    <value>رمز عبور، کد یک‌بارمصرف، کلید عبور، ورود دو مرحله‌ای و ورود با شبکه‌های اجتماعی، و کاربرانتان هر نشست را می‌بینند و می‌توانند آن را ببندند.</value>
+  </data>
+    <data name="HomeFeaturePrivacy" xml:space="preserve">
+    <value>اول حریم خصوصی</value>
+  </data>
+    <data name="HomeFeaturePrivacyText" xml:space="preserve">
+    <value>داده‌های کاربرانتان در پایگاه دادهٔ خودتان و روی سرور خودتان می‌ماند، و آن‌ها می‌توانند آنچه از آن‌ها نگه می‌دارید را ببینند، دانلود کنند و پاک کنند؛ همان‌طور که GDPR می‌خواهد.</value>
+  </data>
+    <data name="HomeFeatureReadyToShip" xml:space="preserve">
+    <value>آماده‌ی انتشار</value>
+  </data>
+    <data name="HomeFeatureReadyToShipText" xml:space="preserve">
+    <value>پایپ‌لاین‌های build و deploy، health check و لاگ‌ها از قبل آماده‌اند، پس اپ روی سرور خودتان منتشر می‌شود.</value>
+  </data>
+    <data name="HomeFeatureFast" xml:space="preserve">
+    <value>سریع و آسان برای یافتن</value>
+  </data>
+    <data name="HomeFeatureFastText" xml:space="preserve">
+    <value>صفحه‌ها از پیش رندر می‌شوند، پس فوراً نمایش داده می‌شوند و موتورهای جست‌وجو آن‌ها را می‌خوانند، و وب‌اپ مثل یک اپ نیتیو نصب می‌شود.</value>
+  </data>
+    <data name="HomeFeatureSecure" xml:space="preserve">
+    <value>امن از همان ابتدا</value>
+  </data>
+    <data name="HomeFeatureSecureText" xml:space="preserve">
+    <value>کارهای حساس از کاربران می‌خواهند دوباره ثابت کنند خودشان هستند، و هدرهای امنیتی سخت‌گیرانه از هر صفحه محافظت می‌کنند.</value>
+  </data>
+    <data name="MadeWithBitFabric" xml:space="preserve">
+    <value>ساخته‌شده با bit Fabric</value>
+  </data>
+    <data name="HomeFeaturesTitle" xml:space="preserve">
+    <value>آنچه از روز اول دارد</value>
+  </data>
+    <data name="HomeNumbersLabel" xml:space="preserve">
+    <value>bit Fabric به زبان اعداد</value>
+  </data>
+    <data name="HomeNumberFeatures" xml:space="preserve">
+    <value>امکان، آماده از روز اول</value>
+  </data>
+    <data name="HomeNumberPlatforms" xml:space="preserve">
+    <value>پلتفرم با یک کد مشترک</value>
+  </data>
+    <data name="HomeNumberYours" xml:space="preserve">
+    <value>مال شما: کد، داده‌ها و سرور</value>
+  </data>
+    <!--#endif -->
 </root>

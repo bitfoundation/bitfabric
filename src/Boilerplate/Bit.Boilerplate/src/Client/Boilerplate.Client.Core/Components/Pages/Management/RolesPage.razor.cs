@@ -6,26 +6,23 @@ namespace Boilerplate.Client.Core.Components.Pages.Management;
 
 public partial class RolesPage
 {
+    private RoleDto? selectedRole;
+    private Guid? loadedRoleId;
     private string? newRoleName;
     private string? editRoleName;
-    private string? roleSearchText;
-    private string? loadingRoleKey;
-    private string? loadedRoleKey;
-    private string? userSearchText;
     private bool isDeleteDialogOpen;
-    private bool isLoadingRoles = true;
-    private bool isLoadingUsers = true;
+    private bool isNewRoleDialogOpen;
+    private bool isRenameDialogOpen;
+    private bool isAddMembersDialogOpen;
     private int? maxPrivilegedSessions;
-    private List<RoleDto> allRoles = [];
-    private List<UserDto> allUsers = [];
-    private BitNavItem? selectedRoleItem;
-    private List<UserDto> filteredUsers = [];
-    private List<BitNavItem> roleNavItems = [];
-    private List<UserDto> selectedRoleUsers = [];
     private List<BitNavItem> featureNavItems = [];
     private List<ClaimDto> selectedRoleClaims = [];
+    private readonly HashSet<Guid> addedUserIds = [];
     private bool isRemoveRoleFromAllUsersDialogOpen;
     private CancellationTokenSource? loadRoleDataCts;
+    private AppPagedList<RoleDto> rolesList = default!;
+    private AppPagedList<UserDto>? membersList;
+    private AppPagedList<UserDto>? nonMembersList;
 
 
     [AutoInject] IRoleManagementController roleManagementController = default!;
@@ -49,112 +46,85 @@ public partial class RolesPage
                 Title = p.Group.GetField(p.Name)!.GetCustomAttribute<DescriptionAttribute>()?.Description
             })]
         })];
-
-        await RefreshData();
     }
 
+
+    private async Task<PagedResponse<RoleDto>> LoadRoles(AppPagedListRequest request)
+    {
+        // Ordered by Id last, so rows that tie on the name keep one order from page to page.
+        var query = request.ToODataQuery($"{nameof(RoleDto.Name)} asc, {nameof(RoleDto.Id)} asc", nameof(RoleDto.Name));
+
+        return await roleManagementController.WithQuery(query).GetRoles(request.CancellationToken);
+    }
+
+    private async Task<PagedResponse<UserDto>> LoadMembers(AppPagedListRequest request)
+    {
+        if (selectedRole is null) return new([], 0);
+
+        return await roleManagementController.WithQuery(UsersQuery(request)).GetMembers(selectedRole.Id, request.CancellationToken);
+    }
+
+    private async Task<PagedResponse<UserDto>> LoadNonMembers(AppPagedListRequest request)
+    {
+        if (selectedRole is null) return new([], 0);
+
+        // A new search starts over, and the users added so far are members now, out of its results.
+        if (request.Skip == 0) addedUserIds.Clear();
+
+        // An added user's row stays on screen while the server's list no longer has it, so the next page starts that many
+        // rows earlier, and the total still counts the rows on screen.
+        var page = await roleManagementController.WithQuery(UsersQuery(request with { Skip = Math.Max(0, request.Skip - addedUserIds.Count) }))
+                                                 .GetNonMembers(selectedRole.Id, request.CancellationToken);
+
+        return new(page.Items, page.TotalCount + addedUserIds.Count);
+    }
+
+    private static string UsersQuery(AppPagedListRequest request)
+    {
+        return request.ToODataQuery($"{nameof(UserDto.FullName)} asc, {nameof(UserDto.Email)} asc, {nameof(UserDto.Id)} asc",
+                                    nameof(UserDto.FullName), nameof(UserDto.Email), nameof(UserDto.PhoneNumber), nameof(UserDto.UserName));
+    }
 
     private async Task RefreshData()
     {
-        await Task.WhenAll(LoadAllRoles(), LoadAllUsers());
+        await SelectRole(null);
+
+        await rolesList.RefreshAsync();
     }
 
-    private async Task LoadAllRoles()
+    private async Task SelectRole(RoleDto? role)
     {
-        try
-        {
-            allRoles = await roleManagementController.GetAllRoles(CurrentCancellationToken);
-
-            SearchRoles();
-
-            editRoleName = null;
-            selectedRoleItem = null;
-        }
-        finally
-        {
-            isLoadingRoles = false;
-        }
-    }
-
-    private async Task LoadAllUsers()
-    {
-        try
-        {
-            isLoadingUsers = true;
-
-            allUsers = await roleManagementController.GetAllUsers(CurrentCancellationToken);
-
-            SearchUsers();
-        }
-        finally
-        {
-            isLoadingUsers = false;
-        }
-    }
-
-    private async Task HandleOnSelectRole(BitNavItem? item)
-    {
-        if (item is null) return;
-
         CancellationTokenSource? loadCts = null;
 
-        try
+        if (loadRoleDataCts is not null)
         {
-            if (loadRoleDataCts is not null)
-            {
-                using var currentCts = loadRoleDataCts;
-                loadRoleDataCts = null;
+            using var currentCts = loadRoleDataCts;
+            loadRoleDataCts = null;
 
-                await currentCts.TryCancel();
-            }
-
-            loadCts = loadRoleDataCts = new();
-
-            selectedRoleItem = item;
-            loadingRoleKey = item.Key;
-            loadedRoleKey = null;
-            editRoleName = selectedRoleItem.Text;
-
-            var id = Guid.Parse(item.Key!);
-            await Task.WhenAll(LoadRoleUsers(id, loadCts),
-                               LoadRoleClaims(id, loadCts));
-
-            if (ReferenceEquals(loadRoleDataCts, loadCts))
-            {
-                loadedRoleKey = item.Key;
-            }
+            await currentCts.TryCancel();
         }
-        finally
+
+        // A different user group gets a fresh set of tabs (the pivot is keyed by it), so only a refresh of the same one reloads its members here.
+        var isSameRole = role is not null && role.Id == selectedRole?.Id;
+
+        selectedRole = role;
+        loadedRoleId = null;
+        selectedRoleClaims = [];
+        addedUserIds.Clear();
+        SetClaimsToFeatureNavItems();
+
+        if (role is null) return;
+
+        loadCts = loadRoleDataCts = new();
+
+        if (isSameRole && membersList is not null)
         {
-            // Click the Sales group, then click it again before it loads (the nav is Reselectable, and the card's
-            // refresh button re-enters the same way). Comparing keys, the first (now superseded) call would find its
-            // own key and null the flag while the second is still fetching, so Sales stops spinning mid-load.
-            if (loadCts is not null && ReferenceEquals(loadRoleDataCts, loadCts))
-            {
-                loadingRoleKey = null;
-            }
+            await membersList.RefreshAsync();
         }
-    }
 
-    /// <summary>
-    /// True only while the users/claims/quota on screen provably belong to the role on screen.
-    /// </summary>
-    private bool IsSelectedRoleLoaded => loadedRoleKey is not null && loadedRoleKey == selectedRoleItem?.Key;
+        var roleClaims = await roleManagementController.GetClaims(role.Id, loadCts.Token);
 
-    private async Task LoadRoleUsers(Guid roleId, CancellationTokenSource cancellationToken)
-    {
-        var roleUsers = await roleManagementController.GetUsers(roleId, cancellationToken.Token);
-
-        if (ReferenceEquals(loadRoleDataCts, cancellationToken) is false) return; // User tapped on another role while this one was loading, so ignore the results
-
-        selectedRoleUsers = roleUsers;
-    }
-
-    private async Task LoadRoleClaims(Guid roleId, CancellationTokenSource cancellationToken)
-    {
-        var roleClaims = await roleManagementController.GetClaims(roleId, cancellationToken.Token);
-
-        if (ReferenceEquals(loadRoleDataCts, cancellationToken) is false) return; // User tapped on another role while this one was loading, so ignore the results
+        if (ReferenceEquals(loadRoleDataCts, loadCts) is false) return; // Another user group was selected meanwhile, so these claims aren't its.
 
         selectedRoleClaims = roleClaims;
 
@@ -164,7 +134,14 @@ public partial class RolesPage
                                 : int.Parse(maxPrivilegedSessionsValue, CultureInfo.InvariantCulture);
 
         SetClaimsToFeatureNavItems();
+
+        loadedRoleId = role.Id;
     }
+
+    /// <summary>
+    /// True only while the claims and quota on screen provably belong to the user group on screen.
+    /// </summary>
+    private bool IsSelectedRoleLoaded => loadedRoleId is not null && loadedRoleId == selectedRole?.Id;
 
     private async Task AddRole()
     {
@@ -172,40 +149,42 @@ public partial class RolesPage
 
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
-        await roleManagementController.Create(new RoleDto { Name = newRoleName }, CurrentCancellationToken);
+        var role = await roleManagementController.Create(new RoleDto { Name = newRoleName.Trim() }, CurrentCancellationToken);
 
         newRoleName = null;
 
-        await LoadAllRoles();
+        await rolesList.RefreshAsync();
+        await SelectRole(role);
     }
 
     private async Task EditRole()
     {
-        if (string.IsNullOrWhiteSpace(editRoleName) || selectedRoleItem is null) return;
+        if (string.IsNullOrWhiteSpace(editRoleName) || selectedRole is null) return;
 
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
-        var role = ((RoleDto)selectedRoleItem.Data!);
-        await roleManagementController.Update(new RoleDto { Id = role.Id, Name = editRoleName }, CurrentCancellationToken);
+        var role = await roleManagementController.Update(new RoleDto { Id = selectedRole.Id, Name = editRoleName.Trim() }, CurrentCancellationToken);
 
-        await LoadAllRoles();
+        selectedRole.Name = role.Name;
+
+        await rolesList.RefreshAsync();
     }
 
     private async Task DeleteRole()
     {
-        if (selectedRoleItem is null) return;
-        if (AppRoles.IsBuiltInRole(selectedRoleItem.Text)) return;
+        if (selectedRole is null) return;
+        if (AppRoles.IsBuiltInRole(selectedRole.Name)) return;
 
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
-        var roleId = Guid.Parse(selectedRoleItem.Key!);
-        await roleManagementController.Delete(roleId, CurrentCancellationToken);
 
-        await LoadAllRoles();
+        await roleManagementController.Delete(selectedRole.Id, CurrentCancellationToken);
+
+        await RefreshData();
     }
 
     private async Task AddFeatures(BitNavItem parent)
     {
-        if (selectedRoleItem is null) return;
+        if (selectedRole is null) return;
 
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
@@ -219,7 +198,7 @@ public partial class RolesPage
 
         if (dtos.Count == 0) return;
 
-        await roleManagementController.AddClaims(Guid.Parse(selectedRoleItem.Key!), dtos, CurrentCancellationToken);
+        await roleManagementController.AddClaims(selectedRole.Id, dtos, CurrentCancellationToken);
 
         selectedRoleClaims.AddRange(dtos);
 
@@ -228,7 +207,7 @@ public partial class RolesPage
 
     private async Task DeleteFeatures(BitNavItem parent)
     {
-        if (selectedRoleItem is null) return;
+        if (selectedRole is null) return;
 
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
@@ -240,7 +219,7 @@ public partial class RolesPage
 
         if (itemsToDelete.Count == 0) return;
 
-        await roleManagementController.DeleteClaims(Guid.Parse(selectedRoleItem.Key!), itemsToDelete, CurrentCancellationToken);
+        await roleManagementController.DeleteClaims(selectedRole.Id, itemsToDelete, CurrentCancellationToken);
 
         foreach (var claim in itemsToDelete)
         {
@@ -252,11 +231,11 @@ public partial class RolesPage
 
     private async Task ToggleFeature(BitNavItem item)
     {
-        if (selectedRoleItem is null) return;
+        if (selectedRole is null) return;
 
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
-        var roleId = Guid.Parse(selectedRoleItem.Key!);
+        var roleId = selectedRole.Id;
 
         if (IsFeatureAssigned(item))
         {
@@ -282,33 +261,39 @@ public partial class RolesPage
         SetClaimsToFeatureNavItems();
     }
 
-    private async Task ToggleUser(UserDto user)
+    private async Task AddMember(UserDto user)
     {
-        if (selectedRoleItem is null) return;
+        if (selectedRole is null) return;
 
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
-        UserRoleDto dto = new()
-        {
-            UserId = user.Id,
-            RoleId = Guid.Parse(selectedRoleItem.Key!)
-        };
+        await roleManagementController.ToggleUserRole(new() { UserId = user.Id, RoleId = selectedRole.Id }, CurrentCancellationToken);
 
-        await roleManagementController.ToggleUserRole(dto, CurrentCancellationToken);
+        // The row stays where it is, marked as added, rather than the list jumping under the pointer.
+        addedUserIds.Add(user.Id);
+    }
 
-        if (IsUserAssigned(user) is false)
-        {
-            selectedRoleUsers.Add(user);
-        }
-        else
-        {
-            selectedRoleUsers.RemoveAll(u => u.Id == user.Id);
-        }
+    private async Task CloseAddMembers()
+    {
+        addedUserIds.Clear();
+
+        await (membersList?.RefreshAsync() ?? Task.CompletedTask);
+    }
+
+    private async Task RemoveMember(UserDto user)
+    {
+        if (selectedRole is null) return;
+
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
+
+        await roleManagementController.ToggleUserRole(new() { UserId = user.Id, RoleId = selectedRole.Id }, CurrentCancellationToken);
+
+        await (membersList?.RefreshAsync() ?? Task.CompletedTask);
     }
 
     private async Task SaveMaxPrivilegedSessions()
     {
-        if (selectedRoleItem is null) return;
+        if (selectedRole is null) return;
 
         var claim = selectedRoleClaims.SingleOrDefault(c => c.ClaimType == AppClaimTypes.MAX_PRIVILEGED_SESSIONS);
 
@@ -320,7 +305,7 @@ public partial class RolesPage
 
             if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
-            await roleManagementController.DeleteClaims(Guid.Parse(selectedRoleItem.Key!),
+            await roleManagementController.DeleteClaims(selectedRole.Id,
                                                         [new ClaimDto { ClaimType = claim.ClaimType, ClaimValue = claim.ClaimValue }],
                                                         CurrentCancellationToken);
 
@@ -331,7 +316,7 @@ public partial class RolesPage
 
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
-        var roleId = Guid.Parse(selectedRoleItem.Key!);
+        var roleId = selectedRole.Id;
 
         ClaimDto dto = new()
         {
@@ -358,13 +343,13 @@ public partial class RolesPage
     private string? notificationPageUrl;
     private async Task SendNotification()
     {
-        if (selectedRoleItem is null) return;
+        if (selectedRole is null) return;
 
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
         await roleManagementController.SendNotification(new()
         {
-            RoleId = Guid.Parse(selectedRoleItem.Key!),
+            RoleId = selectedRole.Id,
             Message = notificationMessage,
             PageUrl = string.IsNullOrWhiteSpace(notificationPageUrl) ? null : notificationPageUrl
         }, CurrentCancellationToken);
@@ -384,11 +369,6 @@ public partial class RolesPage
         return item.ChildItems.Any(IsFeatureAssigned);
     }
 
-    private bool IsUserAssigned(UserDto user)
-    {
-        return IsSelectedRoleLoaded && selectedRoleUsers.Any(u => user.Id == u.Id);
-    }
-
     private void SetClaimsToFeatureNavItems()
     {
         foreach (var item in featureNavItems.SelectMany(i => i.ChildItems))
@@ -397,40 +377,11 @@ public partial class RolesPage
         }
     }
 
-    private void SearchRoles()
-    {
-        var filteredRoles = allRoles;
-
-        if (string.IsNullOrWhiteSpace(roleSearchText) is false)
-        {
-            var t = roleSearchText.Trim();
-            filteredRoles = [.. allRoles.Where(u => string.Join('|', u.Name, u.NormalizedName).Contains(t, StringComparison.InvariantCultureIgnoreCase))];
-        }
-
-        roleNavItems = [.. filteredRoles.Select(r => new BitNavItem
-        {
-            Key = r.Id.ToString(),
-            Text = r.Name ?? string.Empty,
-            Data = r
-        })];
-    }
-
-    private void SearchUsers()
-    {
-        filteredUsers = allUsers;
-
-        if (string.IsNullOrWhiteSpace(userSearchText) is false)
-        {
-            var t = userSearchText.Trim();
-            filteredUsers = [.. allUsers.Where(u => string.Join('|', u.FullName, u.Email, u.PhoneNumber, u.UserName).Contains(t, StringComparison.InvariantCultureIgnoreCase))];
-        }
-    }
-
     private async Task RemoveAllUsersFromRole()
     {
-        if (selectedRoleItem is null) return;
+        if (selectedRole is null) return;
 
-        if (selectedRoleItem.Text == AppRoles.GlobalAdmin)
+        if (selectedRole.Name == AppRoles.GlobalAdmin)
         {
             SnackBarService.Error(Localizer[nameof(AppStrings.UserCantUnassignAllGlobalAdminsErrorMessage)]);
             return;
@@ -438,9 +389,9 @@ public partial class RolesPage
 
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
-        await roleManagementController.RemoveAllUsersFromRole(Guid.Parse(selectedRoleItem.Key!), CurrentCancellationToken);
+        await roleManagementController.RemoveAllUsersFromRole(selectedRole.Id, CurrentCancellationToken);
 
-        selectedRoleUsers.Clear();
+        await (membersList?.RefreshAsync() ?? Task.CompletedTask);
     }
 
 

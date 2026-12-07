@@ -14,4 +14,7 @@ public partial class TwoFactorTokenTemplateModel
     public required string DisplayName { get; set; }
 
     public required string Token { get; set; }
+
+    /// <summary>How long the code works, from the identity settings, which the email says.</summary>
+    public TimeSpan? ValidFor { get; set; }
 }

@@ -33,6 +33,12 @@ public partial class UserDto : IValidatableObject
 
     public string? Version { get; set; }
 
+    /// <summary>
+    /// When the user's newest session was last renewed, in Unix seconds, for the lists of users that show who is online.
+    /// Only those lists set it.
+    /// </summary>
+    public long? LastSeenOn { get; set; }
+
     public string? DisplayName => FullName ?? DisplayUserName;
     public string? DisplayUserName => Email ?? PhoneNumber ?? UserName;
 

@@ -29,6 +29,7 @@
         }
         @*#endif*@
 
+        @*#if (module == "Sales")*@
         <BitText Typography="BitTypography.H4" Align="BitTextAlign.Center">
             @Localizer[nameof(AppStrings.HomePanelTitle)]
             <br />
@@ -38,6 +39,42 @@
         <BitText Typography="BitTypography.H6" Align="BitTextAlign.Center">
             @Localizer[nameof(AppStrings.HomeMessage)]
         </BitText>
+        @*#else*@
+        @* What every app made with bit Fabric starts with: the page a new project opens on, until it is the app's own. *@
+        <div class="hero">
+            <BitLink Href="https://bitfabric.co" Target="_blank" NoUnderline Class="hero-badge">
+                <BitIcon IconName="@BitIconName.Starburst" Size="BitSize.Small" />
+                @Localizer[nameof(AppStrings.MadeWithBitFabric)]
+            </BitLink>
+            <BitText Typography="BitTypography.H3" Element="h2" Align="BitTextAlign.Center" Class="hero-title">
+                @Localizer[nameof(AppStrings.HomePanelTitle)]
+                <span class="hero-title-accent">@Localizer[nameof(AppStrings.HomePanelSubtitle)]</span>
+            </BitText>
+            <BitText Typography="BitTypography.Subtitle1" Align="BitTextAlign.Center" Color="BitColor.SecondaryForeground" Class="hero-message">
+                @Localizer[nameof(AppStrings.HomeMessage)]
+            </BitText>
+            <BitStack Horizontal Wrap HorizontalAlign="BitAlignment.Center" Gap="0.75rem">
+                <BitButton Href="https://bitfabric.co/new" Target="_blank" IconName="@BitIconName.Rocket">
+                    @Localizer[nameof(AppStrings.CreateProject)]
+                </BitButton>
+                <BitButton Variant="BitVariant.Outline" Href="https://bitfabric.co" Target="_blank"
+                           IconName="@(CurrentDir is BitDir.Rtl ? BitIconName.ChromeBack : BitIconName.ChromeBackMirrored)" IconPlacement="BitPlacement.End">
+                    @Localizer[nameof(AppStrings.LearnMore)]
+                </BitButton>
+            </BitStack>
+        </div>
+
+        <ul class="numbers" aria-label="@Localizer[nameof(AppStrings.HomeNumbersLabel)]">
+            @foreach (var (number, label) in Numbers)
+            {
+                @* Isolated left to right, or a right-to-left page shows 350+ as +350. *@
+                <li class="number">
+                    <span class="number-value"><bdi dir="ltr">@number</bdi></span>
+                    <span class="number-label">@label</span>
+                </li>
+            }
+        </ul>
+        @*#endif*@
 
         @*#if (multitenant == true && module != "Sales")*@
         <AuthorizeView Policy="@AuthPolicies.TENANT_SELECTED">
@@ -75,82 +112,7 @@
         <ProductsSection />
         @*#endif*@
 
-        @*#if (module != "Sales")*@
-        <CascadingValue Value="BitDir.Ltr">
-            <BitCard FullWidth Style="padding:2rem">
-                <BitStack>
-                    <BitText Typography="BitTypography.H5">Statistics</BitText>
-                    <BitPivot Style="width:100%" Styles="@(new() { Body = "overflow:auto" })" OnChange="HandleOnPivotChange">
-                        <BitPivotItem HeaderText="Downloads">
-                            @if (isLoadingNuget)
-                            {
-                                <BitStack HorizontalAlign="BitAlignment.Center">
-                                    <BitRippleLoading />
-                                </BitStack>
-                            }
-                            else if (nugetStats?.Data is { Count: > 0 })
-                            {
-                                var data = nugetStats.Data[0];
-                                <BitStack>
-                                    <BitStack Horizontal>
-                                        <BitText>Version:</BitText>
-                                        <BitText><b>@data.Version</b></BitText>
-                                    </BitStack>
-                                    <BitStack Horizontal>
-                                        <BitText>Total downloads:</BitText>
-                                        <BitText><b>@data.TotalDownloads.ToString("N0")</b></BitText>
-                                    </BitStack>
-                                </BitStack>
-                            }
-                            else
-                            {
-                                <BitText Typography="BitTypography.H4">Download stats could not be loaded.</BitText>
-                            }
-                        </BitPivotItem>
-                        <BitPivotItem HeaderText="GitHub" @ref="gitHubPivotItem">
-                            @if (isLoadingGitHub)
-                            {
-                                <BitStack HorizontalAlign="BitAlignment.Center">
-                                    <BitRippleLoading />
-                                </BitStack>
-                            }
-                            else if (gitHubStats is not null)
-                            {
-                                <BitStack>
-                                    <BitStack Horizontal>
-                                        <BitText>Name:</BitText>
-                                        <BitText><b>@gitHubStats.Name</b></BitText>
-                                    </BitStack>
-                                    <BitStack Horizontal>
-                                        <BitText>Total stars:</BitText>
-                                        <BitText><b>@gitHubStats.StargazersCount.ToString("N0")</b></BitText>
-                                    </BitStack>
-                                    <BitStack Horizontal>
-                                        <BitText>Forks count:</BitText>
-                                        <BitText><b>@gitHubStats.ForksCount.ToString("N0")</b></BitText>
-                                    </BitStack>
-                                    <BitStack Horizontal>
-                                        <BitText>Repo:</BitText>
-                                        <BitLink Target="_blank"
-                                                 Href="https://github.com/bitfoundation/bitfabric">
-                                            <BitImage Alt="bit Fabric GitHub stars"
-                                                      Src="https://img.shields.io/github/stars/bitfoundation/bitfabric?style=social&label=Github%20%E2%9C%A8" />
-                                        </BitLink>
-                                    </BitStack>
-                                </BitStack>
-                            }
-                            else
-                            {
-                                <BitText Typography="BitTypography.H4">GitHub stats could not be loaded.</BitText>
-                            }
-                        </BitPivotItem>
-                    </BitPivot>
-                </BitStack>
-            </BitCard>
-        </CascadingValue>
-        <br />
-        @*#endif*@
-
+        @*#if (module == "Sales")*@
         @* What made this app: bit Fabric, and what it means for whoever builds with it, in every module. *@
         <BitCard FullWidth Style="padding:4rem">
             <BitStack HorizontalAlign="BitAlignment.Center">
@@ -210,5 +172,35 @@
                 </BitStack>
             </BitCard>
         </BitStack>
+        @*#else*@
+        <div class="features">
+            <BitText Typography="BitTypography.H5" Element="h2" Align="BitTextAlign.Center">
+                @Localizer[nameof(AppStrings.HomeFeaturesTitle)]
+            </BitText>
+            <BitText Typography="BitTypography.Body1" Align="BitTextAlign.Center" Color="BitColor.SecondaryForeground" Class="features-lead">
+                @Localizer[nameof(AppStrings.BitFabricMessage)]
+            </BitText>
+            <ul class="feature-grid">
+                @foreach (var feature in Features)
+                {
+                    <li class="feature-card @feature.Tone">
+                        <span class="feature-icon"><BitIcon IconName="@feature.IconName" /></span>
+                        <BitText Typography="BitTypography.Subtitle1" Element="h3" Class="feature-title">@feature.Title</BitText>
+                        <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@feature.Text</BitText>
+                    </li>
+                }
+            </ul>
+        </div>
+
+        <div class="cta">
+            <BitText Typography="BitTypography.H5" Element="h2" Align="BitTextAlign.Center">@Localizer[nameof(AppStrings.StartYourOwn)]</BitText>
+            <BitText Typography="BitTypography.Body1" Align="BitTextAlign.Center" Class="cta-message">
+                @Localizer[nameof(AppStrings.StartYourOwnMessage)]
+            </BitText>
+            <BitButton Href="https://bitfabric.co/new" Target="_blank" IconName="@BitIconName.Rocket">
+                @Localizer[nameof(AppStrings.CreateProject)]
+            </BitButton>
+        </div>
+        @*#endif*@
     </BitStack>
 </section>

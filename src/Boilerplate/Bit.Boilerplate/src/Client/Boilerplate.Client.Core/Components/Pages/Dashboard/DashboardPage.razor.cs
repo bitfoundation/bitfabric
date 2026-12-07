@@ -11,7 +11,14 @@ public partial class DashboardPage
     {
         await base.OnInitAsync();
 
-        DashboardWidget[] defaults = [new(nameof(OverallStatsWidget), 6), new(nameof(ProductsCountPerCategoryWidget), 3), new(nameof(ProductsPercentageWidget), 3)];
+        DashboardWidget[] defaults =
+        [
+            new(nameof(KpisWidget), 6),
+            new(nameof(RevenueWidget), 4),
+            new(nameof(BrandsWidget), 2),
+            new(nameof(TopModelsWidget), 3),
+            new(nameof(RecentOrdersWidget), 3)
+        ];
 
         var saved = InPrerenderSession ? [] : (await StorageService.GetItem(StorageKey))?.Split(',').Select(DashboardWidget.Parse).ToArray() ?? [];
 
