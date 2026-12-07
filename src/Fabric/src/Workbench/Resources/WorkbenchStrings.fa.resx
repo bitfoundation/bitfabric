@@ -4662,26 +4662,14 @@
     <data name="ZoomOut" xml:space="preserve">
         <value>کوچک‌تر</value>
     </data>
-    <data name="GetStartedBoardTitle" xml:space="preserve">
-        <value>از صفحهٔ اصلی تا یک پروژهٔ تازه</value>
+    <data name="DeploymentsBoardTitle" xml:space="preserve">
+        <value>چه چیزهایی را منتشر می‌کنیم، و چطور</value>
     </data>
-    <data name="GetStartedBoardSummary" xml:space="preserve">
-        <value>دو صفحه‌ای که بازدیدکننده برای ساختن پروژه از آن‌ها می‌گذرد، و دکمهٔ میانشان</value>
+    <data name="DeploymentsBoardSummary" xml:space="preserve">
+        <value>هر دمو، سایت، Workbench و اپی که bitfabric و bitplatform منتشر می‌کنند، با آنچه هرکدام رویش اجرا می‌شود؛ ویژگی‌ها را انتخاب کنید تا آن‌هایی که همه را دارند روشن شوند</value>
     </data>
-    <data name="GetStartedBoardLead" xml:space="preserve">
-        <value>آنچه بازدیدکننده از صفحهٔ اصلی bitfabric.co تا اولین پروژه‌اش می‌بیند، روی خود صفحه‌ها.</value>
-    </data>
-    <data name="GetStartedBoardHome" xml:space="preserve">
-        <value>صفحهٔ اصلی bitfabric.co</value>
-    </data>
-    <data name="GetStartedBoardWizard" xml:space="preserve">
-        <value>مراحل ساخت پروژهٔ تازه</value>
-    </data>
-    <data name="GetStartedBoardButton" xml:space="preserve">
-        <value>شروع کنید</value>
-    </data>
-    <data name="GetStartedBoardVersion1" xml:space="preserve">
-        <value>نسخهٔ اول: از صفحهٔ اصلی تا یک پروژهٔ تازه، روی دو صفحه‌اش.</value>
+    <data name="DeploymentsBoardVersion1" xml:space="preserve">
+        <value>نسخهٔ اول: هر چیزی که bitfabric و bitplatform منتشر می‌کنند، با آنچه هرکدام رویش اجرا می‌شود.</value>
     </data>
     <data name="TelemetryTitle" xml:space="preserve">
         <value>تله‌متری</value>

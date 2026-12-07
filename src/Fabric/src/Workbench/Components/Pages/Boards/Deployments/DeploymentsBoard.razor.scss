@@ -1,0 +1,168 @@
+@import '../../../../../Client/Bit.Fabric.Client.Core/Styles/abstracts/_media-queries.scss';
+@import '../../../../../Client/Bit.Fabric.Client.Core/Styles/abstracts/_bit-css-variables.scss';
+
+.factors {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+}
+
+.factor-row {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    align-items: start;
+    gap: 0.75rem;
+
+    @include lt-md {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+}
+
+.factor-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2rem;
+    font-weight: 600;
+    color: $bit-color-foreground-secondary;
+}
+
+.factor-icon {
+    --bit-Icon-padding: 0;
+    --bit-Icon-size: 1rem;
+    --bit-Icon-color: var(--tone);
+    width: 1.75rem;
+    height: 1.75rem;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 0.5rem;
+    background-color: color-mix(in srgb, var(--tone) 12%, transparent);
+}
+
+.factor-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+}
+
+.factor-count {
+    min-width: 1.25rem;
+    text-align: center;
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.7;
+}
+
+.factor-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid $bit-color-border-tertiary;
+}
+
+::deep .match-line {
+    font-variant-numeric: tabular-nums;
+    color: $bit-color-foreground-secondary;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 0.75rem;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+    border-radius: 1rem;
+    border: 1px solid $bit-color-border-tertiary;
+    background-color: $bit-color-background-primary;
+    transition: opacity $bit-motion-duration ease, filter $bit-motion-duration ease, border-color $bit-motion-duration ease, background-color $bit-motion-duration ease;
+
+    &.lit {
+        border-color: var(--tone);
+        background-color: color-mix(in srgb, var(--tone) 6%, $bit-color-background-primary);
+    }
+
+    &.dim {
+        opacity: 0.35;
+        filter: grayscale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+.card-head {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+}
+
+.card-icon {
+    --bit-Icon-padding: 0;
+    --bit-Icon-size: 1.125rem;
+    --bit-Icon-color: var(--tone);
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 0.75rem;
+    background-color: color-mix(in srgb, var(--tone) 12%, transparent);
+}
+
+.card-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.card-name {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.card-address {
+    font-size: 0.8125rem;
+    color: $bit-color-foreground-secondary;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3125rem;
+}
+
+.tag {
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+    color: $bit-color-foreground-secondary;
+    background-color: $bit-color-background-secondary;
+    border: 1px solid transparent;
+
+    &.picked {
+        color: var(--tone);
+        border-color: var(--tone);
+        background-color: color-mix(in srgb, var(--tone) 10%, transparent);
+    }
+}
+
+.card-note {
+    margin-top: auto;
+    font-size: 0.75rem;
+    color: $bit-color-foreground-secondary;
+}

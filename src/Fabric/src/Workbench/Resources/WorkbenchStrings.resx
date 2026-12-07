@@ -4662,26 +4662,14 @@
     <data name="ZoomOut" xml:space="preserve">
         <value>Zoom out</value>
     </data>
-    <data name="GetStartedBoardTitle" xml:space="preserve">
-        <value>From the home page to a new project</value>
+    <data name="DeploymentsBoardTitle" xml:space="preserve">
+        <value>What we deploy, and how</value>
     </data>
-    <data name="GetStartedBoardSummary" xml:space="preserve">
-        <value>The two pages a visitor goes through to create a project, and the button between them</value>
+    <data name="DeploymentsBoardSummary" xml:space="preserve">
+        <value>Every demo, site, Workbench and app bitfabric and bitplatform deploy, with what each runs on; pick factors to light up the ones that have them all</value>
     </data>
-    <data name="GetStartedBoardLead" xml:space="preserve">
-        <value>What a visitor sees on the way from bitfabric.co's home page to their first project, on the pages themselves.</value>
-    </data>
-    <data name="GetStartedBoardHome" xml:space="preserve">
-        <value>bitfabric.co's home page</value>
-    </data>
-    <data name="GetStartedBoardWizard" xml:space="preserve">
-        <value>The Create new project wizard</value>
-    </data>
-    <data name="GetStartedBoardButton" xml:space="preserve">
-        <value>Get started</value>
-    </data>
-    <data name="GetStartedBoardVersion1" xml:space="preserve">
-        <value>First version: from the home page to a new project, on its two pages.</value>
+    <data name="DeploymentsBoardVersion1" xml:space="preserve">
+        <value>First version: everything bitfabric and bitplatform deploy, with what each runs on.</value>
     </data>
     <data name="TelemetryTitle" xml:space="preserve">
         <value>Telemetry</value>

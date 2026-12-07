@@ -1,0 +1,72 @@
+@inherits WorkbenchComponentBase
+
+<BoardFrame Title="What we deploy, and how" Language="en"
+            Lead="Every demo, site, Workbench and app that bitfabric and bitplatform deploy, with what each runs on."
+            IconName="@BitIconName.Server" Tone="primary"
+            Meta="@($"Read on {DeploymentsFacts.ReadOn}")"
+            Sources="DeploymentsFacts.Sources">
+    <Aside>
+        <BoardNumbers Items="Headline" />
+    </Aside>
+    <ChildContent>
+        <BoardBlock Id="factors" Title="Pick what to look for" Kicker="Deployments with every factor you pick light up; the rest turn gray.">
+            <div class="factors">
+                @foreach (var group in DeploymentsFacts.FactorGroups)
+                {
+                    <div class="factor-row">
+                        <span class="factor-head">
+                            <span class="factor-icon" aria-hidden="true"><BitIcon IconName="@group.IconName" /></span>
+                            <span>@group.Title</span>
+                        </span>
+                        <div class="factor-tags">
+                            @foreach (var factor in group.Factors)
+                            {
+                                <BitTag Text="@factor.Label" Size="BitSize.Small" Variant="BitVariant.Outline"
+                                        Selected="@store.On.Contains(factor.Key)" SelectedChanged="@(_ => store.Toggle(factor.Key))">
+                                    <SuffixTemplate>
+                                        <span class="factor-count">@CountOf(factor)</span>
+                                    </SuffixTemplate>
+                                </BitTag>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="factor-foot">
+                <BitText Typography="BitTypography.Body2" Class="match-line">@MatchLine</BitText>
+                <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Cancel"
+                           Disabled="@(Filtering is false)" OnClick="@(() => store.Clear())">Clear</BitButton>
+            </div>
+        </BoardBlock>
+
+        @foreach (var group in DeploymentsFacts.Groups)
+        {
+            <BoardBlock Id="@group.Title.ToLowerInvariant().Replace(' ', '-')" Title="@group.Title" Kicker="@group.Line">
+                <div class="cards">
+                    @foreach (var deployment in group.Items)
+                    {
+                        <article class="card @StateOf(deployment)" aria-label="@deployment.Name">
+                            <header class="card-head">
+                                <span class="card-icon" aria-hidden="true"><BitIcon IconName="@deployment.IconName" /></span>
+                                <span class="card-text">
+                                    <strong class="card-name">@deployment.Name</strong>
+                                    <span class="card-address">@deployment.Address</span>
+                                </span>
+                            </header>
+                            <div class="card-tags">
+                                @foreach (var key in deployment.Factors)
+                                {
+                                    <span class="tag @(store.On.Contains(key) ? "picked" : "")">@LabelOf(key)</span>
+                                }
+                            </div>
+                            @if (deployment.Note is not null)
+                            {
+                                <span class="card-note">@deployment.Note</span>
+                            }
+                        </article>
+                    }
+                </div>
+            </BoardBlock>
+        }
+    </ChildContent>
+</BoardFrame>
