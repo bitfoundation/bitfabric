@@ -50,7 +50,6 @@ jobs:
       uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
       with:
         global-json-file: src/global.json
-        dotnet-version: 10.0.x
 
     - name: Use prerelease packages
       if: inputs.prerelease_packages
@@ -62,7 +61,7 @@ jobs:
       uses: ./.github/actions/setup-bit-cli
 
     - name: Create project with bit new
-      run: bit new Bit.Boilerplate --framework net10.0 --module Admin --multitenant --appInsights --ads --cloudflare --template-package "${{ env.BIT_TEMPLATE_PACKAGE }}" --yes --no-build --no-format --no-migration --no-trust
+      run: bit new Bit.Boilerplate --framework net11.0 --module Admin --multitenant --appInsights --ads --cloudflare --template-package "${{ env.BIT_TEMPLATE_PACKAGE }}" --yes --no-build --no-format --no-migration --no-trust
 
     # bit Fabric's own Application Insights resource, not the demos': the Demos environment holds bit Fabric's connection
     # string under a name of its own, since APPLICATION_INSIGHTS_CONNECTION_STRING there is the demos' resource.
