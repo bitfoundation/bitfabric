@@ -49,6 +49,10 @@ public class ChangeEmailOrPhoneTests : AppPageTest
         await BitOtpInputUtils.FillOtpInputs(Page, await NextTextedCode(server, phoneNumber, textedBefore));
         await Expect(Page).Not.ToHaveURLAsync(SignInPageUrl);
 
+        // That sign-in proved the number, so it starts with the step-up; her password doesn't, and the change below asks again.
+        await SignOut();
+        await user.SignIn(Page, server);
+
         // The e-mail address. Another account's address is refused, and she is told so. The step-up code it asks for first
         // is read from the text message, which only reaches her because the number became one of her identifiers.
         await Page.GoToInApp(AccountSectionUrl);

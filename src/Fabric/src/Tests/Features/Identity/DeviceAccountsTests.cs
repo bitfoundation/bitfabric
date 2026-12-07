@@ -70,7 +70,8 @@ public class DeviceAccountsTests : AppPageTest
             Assert.AreEqual(0, await CountSessions(server, email), $"{email} is still signed in.");
         }
 
-        // Locking an account sets its PIN, after the step-up code, and leaves it signed in but out of reach...
+        // Locking an account sets its PIN, with no step-up code right after a sign-in with a one-time code, and leaves it
+        // signed in but out of reach...
         const string pin = "12ab34cd";
         var lockedEmail = MagicLinkSignInUtils.NewTestEmail();
         await MagicLinkSignInUtils.SignInViaMagicLinkOtp(Page, server, lockedEmail, cancellationToken);
@@ -80,11 +81,10 @@ public class DeviceAccountsTests : AppPageTest
         await BitOtpInputUtils.FillOtpInputs(lockDialog.Locator(".bit-otp", new() { HasText = AppStrings.NewPin }), pin);
         await BitOtpInputUtils.FillOtpInputs(lockDialog.Locator(".bit-otp", new() { HasText = AppStrings.RepeatPin }), pin);
 
-        var stepUpCode = await server.WaitForCapturedEmail(lockedEmail, e => e.Kind is CapturedEmailKind.ElevatedAccess, cancellationToken);
-        await BitOtpInputUtils.FillOtpInputs(Page.Locator(".bit-mdl", new() { HasText = AppStrings.ElevatedAccessTitle }), stepUpCode.Token!);
-
         await Expect(AppMenuUtils.MenuButton(Page)).Not.ToContainTextAsync(lockedEmail);
         Assert.AreEqual(1, await CountSessions(server, lockedEmail), "Locking isn't signing out.");
+        Assert.DoesNotContain(e => e.IsTo(lockedEmail) && e.Kind is CapturedEmailKind.ElevatedAccess, server.ApiApp.Services.GetRequiredService<EmailCaptureStore>().Captured,
+            "Locking asked for a step-up code right after a sign-in with a one-time code.");
 
         // ...until the PIN opens it from the menu: a wrong one doesn't, the right one does.
         await AppMenuUtils.ClickItem(Page, callout => callout.Locator(".account-button", new() { HasText = lockedEmail }));
