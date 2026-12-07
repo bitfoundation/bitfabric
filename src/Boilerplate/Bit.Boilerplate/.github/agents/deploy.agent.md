@@ -210,14 +210,7 @@ domain and the services of section 5. Then go through the steps with them.
 
 Settle this with the user before the pipeline, since it decides what gets built and deployed. Ask in terms of their
 business, and only what the project doesn't answer by itself. It decides prerendering, the response cache and the
-service worker's `self.mode` (`src/Client/Boilerplate.Client.Web/wwwroot/service-worker.published.js`), never the Blazor
-mode: `WebAppRender:BlazorMode` in `appsettings.json` runs
-<!--#if (offlineDb == true)-->
-Blazor WebAssembly, which the offline database needs,
-<!--#else-->
-Blazor Auto, the first visit on the server and the next ones in the browser,
-<!--#endif-->
-and the CD compiles the WebAssembly app ahead of time (`bit aot-profile`).
+service worker's `self.mode` (`src/Client/Boilerplate.Client.Web/wwwroot/service-worker.published.js`).
 
 - **Should search engines find this app's pages?** Look at the project first. An app whose pages all sit behind
   sign-in, such as an admin panel or an internal tool, doesn't need them, and that takes no question. Ask only when
