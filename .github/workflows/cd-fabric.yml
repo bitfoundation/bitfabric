@@ -226,20 +226,24 @@ jobs:
           dotnet tool install Aspire.Cli --version "$version" --tool-path "$RUNNER_TEMP/aspire-cli"
           echo "$RUNNER_TEMP/aspire-cli" >> "$GITHUB_PATH"
 
-      # The web app's WebAssembly part is compiled ahead of time, its methods that run at least: bit aot-profile publishes
-      # Client.Web on the interpreter, uses it in the runner's Chrome at the site's own address, so the api accepts its
-      # requests, and writes the methods that ran. Every dotnet build and publish from here on reads Directory.Build.rsp -
-      # the ones Aspire runs to build the images included - which gives them the environment and the commit the other jobs
-      # pass with -p, the profile's publish too, and then the profile, which only Client.Web compiles with. The commit
-      # replaces GITHUB_SHA, which Directory.Build.props puts on the About page, so the page names the commit CODE_REF
-      # resolved to.
-      - name: Collect the AOT profile
-        timeout-minutes: 20
+      # Every dotnet build and publish from here on reads Directory.Build.rsp - the ones Aspire runs to build the images
+      # included - which gives them the environment and the commit the other jobs pass with -p. The commit replaces
+      # GITHUB_SHA, which Directory.Build.props puts on the About page, so the page names the commit CODE_REF resolved to.
+      - name: Pass the environment and the commit to the builds
         env:
           ENV_NAME: ${{ inputs.ENV_NAME }}
+        run: printf '%s\n' "-p:Environment=$ENV_NAME" "-p:GITHUB_SHA=$CODE_SHA" > Directory.Build.rsp
+
+      # On Test, the web app's WebAssembly part is compiled ahead of time, its methods that run at least; Production runs it
+      # on the interpreter, for a smaller download. bit aot-profile publishes Client.Web on the interpreter, uses it in the
+      # runner's Chrome at the site's own address, so the api accepts its requests, and writes the methods that ran. Its
+      # publish reads Directory.Build.rsp too, and the profile it adds there only Client.Web compiles with.
+      - name: Collect the AOT profile
+        if: inputs.ENV_NAME == 'Test'
+        timeout-minutes: 20
+        env:
           SERVER_ADDRESS: ${{ vars.SERVER_ADDRESS }}
         run: |
-          printf '%s\n' "-p:Environment=$ENV_NAME" "-p:GITHUB_SHA=$CODE_SHA" > Directory.Build.rsp
           # The AI chat's components first render after the profile is collected, so its assembly is compiled whole.
           bit aot-profile src/Client/Bit.Fabric.Client.Web/Bit.Fabric.Client.Web.csproj -o "$RUNNER_TEMP/app.aotprofile" --origin "$SERVER_ADDRESS" \
             --step "click:.menu-chevron" --step "click:button[role=switch][aria-label*=theme i]" \
@@ -253,7 +257,7 @@ jobs:
 
       # The apps' images and the Lighthouse service's, which Aspire builds from src/Server/Bit.Fabric.Server.Lighthouse/Dockerfile:
       # every image the Compose project's .env lists, as the deployment names them (<repository>/<name>:<environment>-<commit>).
-      # The AOT compilation of the web app's WebAssembly part takes most of this step's time.
+      # On Test, the AOT compilation of the web app's WebAssembly part takes most of this step's time.
       - name: Build and push the images
         timeout-minutes: 45
         env:
