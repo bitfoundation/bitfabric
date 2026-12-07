@@ -64,7 +64,7 @@ public class DeploymentConfigurationDto
 
     public TimeSpan RefreshTokenLifetime { get; set; }
 
-    /// <summary>Hangfire keeps its jobs in a SQLite file in App_Data instead of the shared storage: they survive a restart, and only an instance that shares that folder sees them.</summary>
+    /// <summary>Hangfire keeps its jobs in a SQLite file in App_Data instead of the shared storage, so only an instance that shares that folder sees them, and they outlive a restart only as long as that folder does: a container needs it on a volume.</summary>
     public bool BackgroundJobsUseIsolatedStorage { get; set; }
 
     public TimeSpan BackgroundJobExpiration { get; set; }
