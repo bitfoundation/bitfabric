@@ -1,0 +1,78 @@
+using System.Buffers.Text;
+using System.Collections.Concurrent;
+using System.Security.Cryptography;
+using System.Web;
+
+namespace Boilerplate.Tests.Features.ServerWeb;
+
+/// <summary>
+/// Blazor Auto runs a first visit on a circuit and downloads the WebAssembly app meanwhile, all but the files only starting
+/// WebAssembly fetches. The page prefetches those (See App.razor) under the ?v= the service worker asks for them with, its
+/// content hash, so the next visit, on WebAssembly, finds every file of the runtime in the browser's cache.
+/// </summary>
+[TestClass, TestCategory("UITest"), Retry(2)]
+public class AutoFirstVisitFetchesTheRuntimeTheNextVisitNeedsTests : AppPageTest
+{
+    [TestMethod]
+    public async Task AutoFirstVisitFetchesTheRuntimeTheNextVisitNeeds()
+    {
+        await using var server = new AppTestServer(Context);
+        await server.Build(configureTestConfiguration: configuration =>
+        {
+            configuration["WebAppRender:BlazorMode"] = nameof(BlazorWebAppMode.BlazorAuto);
+            configuration["WebAppRender:PrerenderEnabled"] = "true";
+        }).Start(TestContext.CancellationToken);
+
+        var url = new Uri(server.WebAppAddress, PageUrls.Terms);
+
+        var visit = 1;
+        ConcurrentBag<(int Visit, string Path)> runtimeFiles = [];
+        ConcurrentDictionary<string, bool> fetched = new();
+        ConcurrentBag<int> circuits = [];
+        Context.Request += (_, request) =>
+        {
+            var path = new Uri(request.Url).AbsolutePath;
+            if (path.StartsWith("/_framework/dotnet.", StringComparison.Ordinal))
+                runtimeFiles.Add((visit, path));
+        };
+        Context.RequestFinished += (_, request) => fetched[new Uri(request.Url).PathAndQuery] = true;
+        Page.WebSocket += (_, webSocket) =>
+        {
+            if (webSocket.Url.Contains("/_blazor", StringComparison.Ordinal))
+                circuits.Add(visit);
+        };
+
+        await Page.GotoAsync(url.ToString());
+        var prefetched = await Page.EvaluateAsync<string[]>("() => [...document.querySelectorAll('link[rel=prefetch]')].map(l => l.getAttribute('href'))");
+        Assert.IsNotEmpty(prefetched, "The page prefetches the files only starting WebAssembly fetches.");
+        // Blazor keeps the hash of the WebAssembly app it downloaded under keys starting with blazor-resource-hash, which tell the next visit to start WebAssembly.
+        await Page.WaitForFunctionAsync("() => Object.keys(localStorage).some(k => k.startsWith('blazor-resource-hash'))", null, new() { Timeout = (float)TimeSpan.FromMinutes(2).TotalMilliseconds });
+        using (var timeout = new CancellationTokenSource(TimeSpan.FromMinutes(1)))
+        {
+            while (prefetched.All(href => fetched.ContainsKey(new Uri(url, href).PathAndQuery)) is false)
+                await Task.Delay(100, timeout.Token);
+        }
+
+        visit = 2;
+        await Page.GotoAsync(url.ToString());
+        await Page.WaitForBlazorInteractive();
+
+        Assert.Contains(1, circuits, "The first visit runs on a circuit.");
+        Assert.DoesNotContain(2, circuits, "The second visit runs on WebAssembly.");
+
+        var firstVisit = runtimeFiles.Where(f => f.Visit == 1).Select(f => f.Path).Distinct().ToList();
+        var secondVisit = runtimeFiles.Where(f => f.Visit == 2).Select(f => f.Path).Distinct().ToList();
+        Assert.Contains("/_framework/dotnet.native.wasm", secondVisit, "The second visit started WebAssembly.");
+        CollectionAssert.IsSubsetOf(secondVisit, firstVisit,
+            $"The second visit asks for no file of the runtime the first didn't fetch: {string.Join(", ", secondVisit.Except(firstVisit))}");
+
+        // The service worker asks for each file with its content hash in its ?v=, so the prefetch is of that same address.
+        foreach (var href in prefetched)
+        {
+            var address = new Uri(url, href);
+            var content = await (await Page.APIRequest.GetAsync(address.GetLeftPart(UriPartial.Path))).BodyAsync();
+            Assert.AreEqual($"sha256-{Base64Url.EncodeToString(SHA256.HashData(content))}", HttpUtility.ParseQueryString(address.Query)["v"],
+                $"{href} carries its content hash as the service worker writes it.");
+        }
+    }
+}
