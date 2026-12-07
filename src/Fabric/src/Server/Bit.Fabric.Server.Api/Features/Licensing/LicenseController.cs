@@ -39,7 +39,13 @@ public partial class LicenseController : AppControllerBase, ILicenseController
         // A codebase gets one trial, by its first commit, whatever id its bit.json names.
         if (await DbContext.ProjectTrials.AnyAsync(trial => trial.FirstCommit == commit, cancellationToken)
             || await DbContext.IssuedLicenses.IgnoreQueryFilters().AnyAsync(license => license.FirstCommit == commit, cancellationToken))
+        {
+            // The same project asked twice at once, as a CI matrix's first run does, and the other request saved first.
+            if (await DbContext.ProjectTrials.AsNoTracking().FirstOrDefaultAsync(trial => trial.Id == request.Project, cancellationToken) is { } saved)
+                return new() { License = saved.Document };
+
             throw new ConflictException(Localizer[nameof(AppStrings.LicenseProjectAlreadyLicensed)]);
+        }
 
         var now = LicenseSigner.ToSeconds(TimeProvider.GetUtcNow());
         var expires = now.AddDays(AppSettings.Licensing.TrialDays);

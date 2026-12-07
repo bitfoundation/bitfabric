@@ -30,4 +30,21 @@ public class OAuthClientMetadataStaysOffTheServersNetworkTests
 
         Assert.IsFalse(listener.Pending(), "The metadata client connected to an address of the server's own network.");
     }
+
+    /// <summary>Through a proxy, the check would see the proxy's address instead of the metadata host's.</summary>
+    [TestMethod]
+    public async Task TheMetadataClient_Should_ConnectWithoutAProxy()
+    {
+        var services = new ServiceCollection();
+        services.AddOAuth();
+        await using var provider = services.BuildServiceProvider();
+
+        var handler = provider.GetRequiredService<IHttpMessageHandlerFactory>().CreateHandler(OAuthClientResolver.HttpClientName);
+        while (handler is DelegatingHandler delegating)
+        {
+            handler = delegating.InnerHandler!;
+        }
+
+        Assert.IsFalse(((SocketsHttpHandler)handler).UseProxy);
+    }
 }

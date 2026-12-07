@@ -105,6 +105,22 @@ public class LicenseTests
         await Assert.ThrowsExactlyAsync<ConflictException>(() => licenses.Trial(new() { Project = Guid.NewGuid(), Name = "Contoso", Commit = licensedCommit }, TestContext.CancellationToken));
     }
 
+    /// <summary>A CI matrix's first run asks for the same project's trial from every job at once, and each gets that one trial.</summary>
+    [TestMethod]
+    public async Task TheSameProjectAskingAtOnce_Should_GetOneTrialBack_InEveryAnswer()
+    {
+        await using var server = await StartServer();
+        await using var client = server.CreateAppClient();
+        var licenses = client.GetController<ILicenseController>();
+        var project = Guid.NewGuid();
+        var commit = NewCommit();
+
+        var answers = await Task.WhenAll(Enumerable.Range(0, 8).Select(_ => licenses.Trial(new() { Project = project, Name = "Contoso", Commit = commit, Ci = "github-actions" }, TestContext.CancellationToken)));
+
+        Assert.HasCount(1, answers.Select(answer => answer.License).Distinct());
+        Assert.AreEqual(answers[0].License, (await TrialOf(server, project)).Document);
+    }
+
     /// <summary>
     /// The template options someone who shares what they pick sends are kept with the trial, as JSON the database can query;
     /// more of them than any template has are left out rather than refused, and the trial is the same either way.

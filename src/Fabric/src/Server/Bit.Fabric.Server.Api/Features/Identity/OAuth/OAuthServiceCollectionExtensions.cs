@@ -23,6 +23,8 @@ public static class OAuthServiceCollectionExtensions
         .UseSocketsHttpHandler((handler, _) =>
         {
             handler.AllowAutoRedirect = false;
+            // Through a proxy, the connect check would see the proxy's address instead of the metadata host's.
+            handler.UseProxy = false;
             handler.ConnectCallback = (context, cancellationToken) => OAuthClientResolver.ConnectToPublicAddress(context.DnsEndPoint.Host, context.DnsEndPoint.Port, cancellationToken);
         });
 
