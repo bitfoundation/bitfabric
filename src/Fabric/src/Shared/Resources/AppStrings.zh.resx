@@ -7657,101 +7657,8 @@
   <data name="OAuthScopeBitFabricSettings" xml:space="preserve">
     <value>读取此部署的哪些功能和设置已开启或关闭，绝不读取任何机密。</value>
   </data>
-  <data name="OAuthErrorAccountChanged" xml:space="preserve">
-    <value>此请求显示后您切换了账户。请重新查看后再授权。</value>
-  </data>
   <data name="NewProjectReleaseNew" xml:space="preserve">
     <value>新</value>
-  </data>
-  <data name="NewProjectReleaseTitle" xml:space="preserve">
-    <value>bit Fabric 11 已发布</value>
-  </data>
-  <data name="NewProjectReleaseLead" xml:space="preserve">
-    <value>简要介绍此版本为你带来的新内容。</value>
-  </data>
-  <data name="NewProjectReleaseGroupBuild" xml:space="preserve">
-    <value>开始与构建</value>
-  </data>
-  <data name="NewProjectReleaseGroupLive" xml:space="preserve">
-    <value>上线并保持健康</value>
-  </data>
-  <data name="NewProjectReleaseGroupApp" xml:space="preserve">
-    <value>在你的应用中</value>
-  </data>
-  <data name="NewProjectReleaseWorkbench" xml:space="preserve">
-    <value>在构建之前就看到每个页面</value>
-  </data>
-  <data name="NewProjectReleaseWorkbenchText" xml:space="preserve">
-    <value>项目的 Workbench 会在手机、平板和桌面上，用示例数据，以每种主题和语言展示应用的每个页面。在屏幕上留下评论，你的 AI 就会接手处理。</value>
-  </data>
-  <data name="NewProjectReleaseProgress" xml:space="preserve">
-    <value>你的 AI 随时向你汇报</value>
-  </data>
-  <data name="NewProjectReleaseProgressText" xml:space="preserve">
-    <value>在“进度”页面跟进它的长任务，点一下或用语音回答它的问题。当答案看比读更直观时，它会给你展示一个看板。</value>
-  </data>
-  <data name="NewProjectReleaseBring" xml:space="preserve">
-    <value>带上你已有的东西</value>
-  </data>
-  <data name="NewProjectReleaseBringText" xml:space="preserve">
-    <value>你的 AI 可以迁移你现有的应用，并从线上网站或 Figma 设计中获取它的外观。</value>
-  </data>
-  <data name="NewProjectReleaseSetup" xml:space="preserve">
-    <value>设置已为你完成</value>
-  </data>
-  <data name="NewProjectReleaseSetupText" xml:space="preserve">
-    <value>推送通知、Android 和 Apple 所需的密钥和证书（无需 Mac），以及你的 GitHub 设置，都会为你准备好。在另一台电脑上，一行命令就能重新设置好你的项目。</value>
-  </data>
-  <data name="NewProjectReleaseLive" xml:space="preserve">
-    <value>低成本上线</value>
-  </data>
-  <data name="NewProjectReleaseLiveText" xml:space="preserve">
-    <value>让你的 AI 访问一台低成本的 Linux 服务器，它就会把应用安全、零停机地交付到那里，也可以交付到 Azure、AWS 或其他主机。</value>
-  </data>
-  <data name="NewProjectReleaseProduction" xml:space="preserve">
-    <value>生产环境只在你同意时才会改变</value>
-  </data>
-  <data name="NewProjectReleaseProductionText" xml:space="preserve">
-    <value>合并更改不会发布任何内容。当你要求发布时，你的 AI 会先测试，然后发布的正是那个版本；回退到之前的版本只需一条命令。</value>
-  </data>
-  <data name="NewProjectReleaseScans" xml:space="preserve">
-    <value>每次部署后都会检查</value>
-  </data>
-  <data name="NewProjectReleaseScansText" xml:space="preserve">
-    <value>开启后，bit Fabric 会在每次部署后检查应用的安全、速度、SEO 和无障碍，并为每个发现的问题提供由你的 AI 应用的修复方案。</value>
-  </data>
-  <data name="NewProjectReleaseUp" xml:space="preserve">
-    <value>始终在线，而且你最先知道</value>
-  </data>
-  <data name="NewProjectReleaseUpText" xml:space="preserve">
-    <value>bit Fabric 每分钟检查线上应用的每个部分，从访客所在的地方测量首页的加载时间，并通过推送、电子邮件、短信、Slack、Teams 或 Discord 第一时间通知你。你的客户会在你自己的域名上获得一个状态页面，而你的应用也会亲自告诉他们。</value>
-  </data>
-  <data name="NewProjectReleaseWebsite" xml:space="preserve">
-    <value>为你的应用准备的网站</value>
-  </data>
-  <data name="NewProjectReleaseWebsiteText" xml:space="preserve">
-    <value>一个着陆页，附带九个示例，每类业务一个；上线前有候补名单，上线后有应用商店徽章。它在无障碍、SEO 和性能方面都获得 100 分（满分 100）。</value>
-  </data>
-  <data name="NewProjectReleaseChat" xml:space="preserve">
-    <value>功能齐全的 AI 聊天</value>
-  </data>
-  <data name="NewProjectReleaseChatText" xml:space="preserve">
-    <value>应用的 AI 聊天会流式输出回答，行动前先询问，支持语音输入，还能朗读回复。</value>
-  </data>
-  <data name="NewProjectReleaseBetter" xml:space="preserve">
-    <value>它会越来越好</value>
-  </data>
-  <data name="NewProjectReleaseBetterText" xml:space="preserve">
-    <value>新版本通过一个 skill 进入你的项目，带来安全、速度和功能方面的改进；你的 AI 也始终会阅读应用所用技术的文档。</value>
-  </data>
-  <data name="NewProjectReleaseSafe" xml:space="preserve">
-    <value>更快、更安全</value>
-  </data>
-  <data name="NewProjectReleaseSafeText" xml:space="preserve">
-    <value>应用启动更快，上传的图片处理得更安全；会话、退出登录和 UI 组件都经过了安全审查，发现的问题均已修复。</value>
-  </data>
-  <data name="NewProjectReleaseStart" xml:space="preserve">
-    <value>开始我的项目</value>
   </data>
   <data name="NewProjectPrivacy" xml:space="preserve">
     <value>无需账户。按照设计，你项目的代码、数据、用户和提示词绝不会到达 bit Fabric。</value>
@@ -11842,27 +11749,6 @@
   <data name="MonitoringNoEnvironmentYet" xml:space="preserve">
     <value>还没有环境</value>
   </data>
-  <data name="MonitoringItsPeople" xml:space="preserve">
-    <value>项目成员</value>
-  </data>
-  <data name="MonitoringItsPeopleHelp" xml:space="preserve">
-    <value>参与此项目的人。整个团队仍能看到它；移除某人后，他在这里将不再收到提醒。</value>
-  </data>
-  <data name="MonitoringLoadingItsPeople" xml:space="preserve">
-    <value>正在加载项目成员</value>
-  </data>
-  <data name="MonitoringGetsItsAlerts" xml:space="preserve">
-    <value>接收提醒</value>
-  </data>
-  <data name="MonitoringWorksOnIt" xml:space="preserve">
-    <value>参与项目</value>
-  </data>
-  <data name="MonitoringInTheTeam" xml:space="preserve">
-    <value>团队成员</value>
-  </data>
-  <data name="MonitoringTakeOff" xml:space="preserve">
-    <value>移除</value>
-  </data>
   <data name="MonitoringEnvironments" xml:space="preserve">
     <value>环境</value>
   </data>
@@ -11919,9 +11805,6 @@
   </data>
   <data name="MonitoringEnvironmentTaken" xml:space="preserve">
     <value>此项目已有名为 {0} 的环境。</value>
-  </data>
-  <data name="ProjectsOnlyTeamMembers" xml:space="preserve">
-    <value>只有已加入团队的人才能处理其项目。</value>
   </data>
   <data name="GrowthTitle" xml:space="preserve">
     <value>增长</value>

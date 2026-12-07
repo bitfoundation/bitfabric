@@ -1,6 +1,6 @@
 using Aspire.Hosting;
-using Aspire.Hosting.ApplicationModel;
 using Aspire.Hosting.Testing;
+using Aspire.Hosting.ApplicationModel;
 
 namespace Bit.Fabric.Tests.Infrastructure;
 
@@ -29,9 +29,17 @@ public partial class TestsAssemblyInitializer
     }
 
     /// <summary>
+    /// The connection strings the database was migrated with, for a server built outside Development (See
+    /// <see cref="AppTestServer.EnvironmentName"/>), whose configuration has no appsettings.Development.json. All of them
+    /// but smtp, whose sample there the app refuses outside Development.
+    /// </summary>
+    internal static IReadOnlyDictionary<string, string?> ConnectionStrings { get; private set; } = new Dictionary<string, string?>();
+
+    /// <summary>
     /// Runs the start once, whichever test server asks first, and holds the others until it is done: the suite runs its
     /// tests in parallel, and <see cref="AppTestServer.Build"/>, which is synchronous, reads the connection strings it puts
-    /// in the environment. A start that failed fails every server after it with the same exception.
+    /// in the environment. A start that failed fails every server after it with the same exception. A test assembly that
+    /// references this one gets the same start through its own servers.
     /// </summary>
     internal static void EnsureStarted() => start.Value.GetAwaiter().GetResult();
 
@@ -44,6 +52,10 @@ public partial class TestsAssemblyInitializer
         await testServer.Build().Start(CancellationToken.None);
 
         await InitializeDatabase(testServer);
+
+        ConnectionStrings = testServer.ApiApp.Configuration.GetSection("ConnectionStrings").GetChildren()
+            .Where(connectionString => connectionString.Key is not "smtp" && connectionString.Value is not null)
+            .ToDictionary(connectionString => connectionString.Path, connectionString => connectionString.Value);
     }
 
     /// <summary>
@@ -118,7 +130,10 @@ public partial class TestsAssemblyInitializer
         }
     }
 
-    /// <summary>Stops the Aspire host, if a test server started it.</summary>
+    /// <summary>
+    /// Stops the Aspire host, if a test server started it. A test assembly that references this one calls it from its own
+    /// [AssemblyCleanup], since MSTest runs only the test assembly's.
+    /// </summary>
     [AssemblyCleanup]
     public static async Task Cleanup()
     {

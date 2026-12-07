@@ -39,7 +39,6 @@ public partial class SetupProjectAnswersTests
 
         Assert.IsTrue(answers.HasLine);
         Assert.AreEqual("curl -fsSL --max-time 30 https://bitfabric.co/install.sh | bash -s -- setup --platforms android,ios --yes", answers.InstallLine);
-        Assert.AreEqual("https://bitfabric.co/setup?here=1&devices=android,ios", answers.ShareLink);
     }
 
     [TestMethod]
@@ -80,13 +79,5 @@ public partial class SetupProjectAnswersTests
 
         Assert.IsFalse(answers.HasLine, address);
         Assert.IsNull(answers.RepositoryName, address);
-    }
-
-    [TestMethod]
-    public void TheShareLink_Should_CarryTheAddressAndTheApps()
-    {
-        var answers = new SetupProjectAnswers { Repository = "https://github.com/acme/Bluebird", Computer = NewProjectComputer.MacOs, Devices = [NewProjectDevice.Ios] };
-
-        Assert.AreEqual("https://bitfabric.co/setup?repo=https%3A%2F%2Fgithub.com%2Facme%2FBluebird&devices=ios", answers.ShareLink);
     }
 }

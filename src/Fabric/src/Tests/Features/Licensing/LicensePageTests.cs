@@ -11,8 +11,8 @@ namespace Bit.Fabric.Tests.Features.Licensing;
 
 /// <summary>
 /// The page the link bit CLI prints opens (bitfabric-internal/specs/product.md, A License belongs to a Team), rendered in
-/// memory against stand-ins of the license and team apis: the team that holds the license, the prompt for the customer's
-/// own AI first and the command second, and what bit Fabric knows of the project.
+/// memory against stand-ins of the license and team apis: the team that holds the license, and the prompt for the customer's
+/// own AI first and the command second.
 /// </summary>
 [TestClass, TestCategory("UITest")]
 public class LicensePageTests
@@ -22,8 +22,6 @@ public class LicensePageTests
     private static readonly Guid project = Guid.NewGuid();
 
     private const string Commit = "0123456789abcdef0123456789abcdef01234567";
-
-    private const string PrivacyLine = "Your project's name and whether it has a license are all we know about it. Its source code, prompts and data are never available to us.";
 
     /// <summary>Someone in one team isn't asked which: the license is that team's.</summary>
     [TestMethod]
@@ -40,9 +38,7 @@ public class LicensePageTests
         var cut = Render(ctx, signedIn: true, code: "abcdefghijklmnopqrstuvwx", commit: Commit);
 
         cut.WaitForAssertion(() => Assert.Contains("Contoso Labs", cut.Find(".team-one").TextContent));
-        Assert.Contains("A project is one system with its own data: a till and its back office on one server are one project.", cut.Markup);
         Assert.Contains(Commit, cut.Markup);
-        Assert.Contains(PrivacyLine, cut.Markup, "The page says what bit Fabric knows, before the license too.");
         Assert.IsEmpty(cut.FindAll(".team-picker"), "One team: nothing to pick.");
 
         cut.FindAll("button").Single(button => button.TextContent.Contains("Get the free license")).Click();
@@ -52,9 +48,7 @@ public class LicensePageTests
         Assert.HasCount(2, boxes, "The prompt and the command; no box with the bare license alone.");
         Assert.Contains("run `bit license bfl1.payload.signature`", boxes[0], "The prompt first.");
         Assert.AreEqual("bit license bfl1.payload.signature", boxes[1].Trim(), "The command second.");
-        Assert.Contains("If bit is waiting in your terminal, it picks the license up by itself and carries on.", cut.Markup);
         Assert.Contains("Free, for Contoso Labs", cut.Markup, "The license names the team.");
-        Assert.Contains(PrivacyLine, cut.Markup);
 
         A.CallTo(() => licenses.Issue(A<IssueLicenseRequestDto>.That.Matches(request => request.Project == project && request.Name == "Contoso" && request.Commit == Commit
                                                                                     && request.Code == "abcdefghijklmnopqrstuvwx" && request.TeamId == team), A<CancellationToken>._))

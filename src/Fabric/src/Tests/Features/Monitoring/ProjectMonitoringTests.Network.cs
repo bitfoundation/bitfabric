@@ -94,26 +94,6 @@ public partial class ProjectMonitoringTests
     }
 
     [TestMethod]
-    public async Task AStaticFrontEnd_Should_HaveItsServerTimedByTheNetwork_WithNoCacheCheck()
-    {
-        var customerApp = new FakeCustomerApp { Server = "https://api.customer.example", HasStaticFrontEnd = true };
-        await using var server = await StartServer(customerApp, NetworkSecret);
-        await using var client = await SignInWithATeamOfTheirOwn(server);
-        var projects = client.GetController<IMonitoringsController>();
-        var project = await Connect(projects, customerApp, "customer.example");
-
-        var target = (await Targets(server, "enam")).Single(target => target.MonitoringId == project.Id);
-        Assert.AreEqual("https://api.customer.example/health", target.Url);
-        Assert.IsTrue(target.IsServerHealth);
-
-        await PostResults(server, new() { Location = "enam", Colo = "IAD", Results = [new() { MonitoringId = project.Id, At = DateTimeOffset.UtcNow, ResponseMs = 40, CacheHit = true }] });
-
-        // A server's /health says nothing of a cache in front of the pages (bitfabric-internal/specs/monitoring.md, Response
-        // time).
-        Assert.IsFalse((await projects.GetMonitorings(null, TestContext.CancellationToken)).Single().HasCacheWarning);
-    }
-
-    [TestMethod]
     public async Task TheNetworksReadings_Should_BecomeRoundsAndRollupsOfTheirRegion_WithTheirDataCenter()
     {
         var customerApp = new FakeCustomerApp();

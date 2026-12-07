@@ -153,6 +153,9 @@
     <data name="NoChrome" xml:space="preserve">
         <value>无应用外壳</value>
     </data>
+    <data name="ThemeLight" xml:space="preserve">
+        <value>浅色</value>
+    </data>
     <data name="ThemeDark" xml:space="preserve">
         <value>深色</value>
     </data>
@@ -161,6 +164,12 @@
     </data>
     <data name="DataLive" xml:space="preserve">
         <value>有数据</value>
+    </data>
+    <data name="DataLoading" xml:space="preserve">
+        <value>加载中</value>
+    </data>
+    <data name="DataEmpty" xml:space="preserve">
+        <value>无数据</value>
     </data>
     <data name="DataError" xml:space="preserve">
         <value>错误</value>
@@ -888,6 +897,9 @@
     <data name="CalendarPreviousButtonTitle" xml:space="preserve">
         <value>上一个</value>
     </data>
+    <data name="CalendarNextButtonTitle" xml:space="preserve">
+        <value>下一个</value>
+    </data>
     <data name="CalendarPreviousMonthAriaLabel" xml:space="preserve">
         <value>上个月</value>
     </data>
@@ -1256,6 +1268,9 @@
     </data>
     <data name="CalendarResourceLabel" xml:space="preserve">
         <value>资源</value>
+    </data>
+    <data name="CalendarResourceColumnHeader" xml:space="preserve">
+        <value>员工</value>
     </data>
     <data name="CalendarNoResourceLabel" xml:space="preserve">
         <value>未分配</value>
@@ -4397,6 +4412,63 @@
     </data>
     <data name="ProgressReport" xml:space="preserve">
         <value>报告</value>
+    </data>
+    <data name="Boards" xml:space="preserve">
+        <value>展板</value>
+    </data>
+    <data name="BoardsLead" xml:space="preserve">
+        <value>您的智能体不再给出长篇回答，而是用页面展示给您：画出来的流程、并排的选项、可以试算的数字。</value>
+    </data>
+    <data name="BoardsEmpty" xml:space="preserve">
+        <value>还没有展板。请您的智能体做一个，它就会出现在这里。</value>
+    </data>
+    <data name="BoardNotFound" xml:space="preserve">
+        <value>这个地址没有展板。</value>
+    </data>
+    <data name="BoardSubmitRegion" xml:space="preserve">
+        <value>你的选择</value>
+    </data>
+    <data name="BoardSubmit" xml:space="preserve">
+        <value>提交</value>
+    </data>
+    <data name="BoardSubmitAgain" xml:space="preserve">
+        <value>再次提交</value>
+    </data>
+    <data name="BoardSubmitted" xml:space="preserve">
+        <value>已提交</value>
+    </data>
+    <data name="BoardPicksSaved" xml:space="preserve">
+        <value>你的选择会随时保存。完成后提交即可。</value>
+    </data>
+    <data name="BoardPicksSubmittedAt" xml:space="preserve">
+        <value>已于 {0} 提交。</value>
+    </data>
+    <data name="BoardPicksChangedSince" xml:space="preserve">
+        <value>自 {0} 提交后已更改。</value>
+    </data>
+    <data name="BoardPicksSent" xml:space="preserve">
+        <value>已发送给 {0}。</value>
+    </data>
+    <data name="BoardPicksNobodyTold" xml:space="preserve">
+        <value>没有人在等待它们。</value>
+    </data>
+    <data name="BoardSubmitFailed" xml:space="preserve">
+        <value>提交失败，请重试。</value>
+    </data>
+    <data name="HomeBoardsTitle" xml:space="preserve">
+        <value>用展板，而不是大段文字</value>
+    </data>
+    <data name="HomeBoardsPointDiagram" xml:space="preserve">
+        <value>流程或架构，画出来并动起来</value>
+    </data>
+    <data name="HomeBoardsPointCompare" xml:space="preserve">
+        <value>选项并排，一目了然</value>
+    </data>
+    <data name="HomeBoardsPointTry" xml:space="preserve">
+        <value>可以试算的数字，就像计算器</value>
+    </data>
+    <data name="HomeBoardsOpen" xml:space="preserve">
+        <value>打开展板</value>
     </data>
     <data name="PosNoDataYet" xml:space="preserve">
         <value>暂无内容</value>

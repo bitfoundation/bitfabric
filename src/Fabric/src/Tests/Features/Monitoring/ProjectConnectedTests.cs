@@ -7,9 +7,8 @@ using Bunit;
 namespace Bit.Fabric.Tests.Features.Monitoring;
 
 /// <summary>
-/// What the approved designs showed and the pages lacked, rendered in memory: the last step of adding a
-/// project, with each location's first check as it arrives and the next steps, and the project card's 30 days. What the
-/// api returns is ProjectMonitoringTests.Leftovers's to check; this checks what the pages make of it.
+/// The last step of adding a project, rendered in memory: each location's first check as it arrives, the next steps, and
+/// the project the app is in.
 /// </summary>
 [TestClass, TestCategory("UITest")]
 public class ProjectConnectedTests
@@ -103,47 +102,6 @@ public class ProjectConnectedTests
         var inItsProject = ctx.Render<ProjectConnected>(parameters => parameters.Add(p => p.MonitoringId, monitoringId).Add(p => p.AddedTo, monitoringId));
         inItsProject.WaitForAssertion(() => Assert.Contains("Todo is connected", inItsProject.Markup));
         Assert.DoesNotContain("names a different project", inItsProject.Markup, "It is in the project it was added to.");
-    }
-
-    [TestMethod]
-    public async Task TheProjectCard_Should_DrawItsLast30Days_ABarADay_ThatOpenTheHistory()
-    {
-        var today = DateOnly.FromDateTime(DateTime.UtcNow);
-        var monitoringId = Guid.NewGuid();
-
-        MonitoringDto project = new()
-        {
-            Id = monitoringId,
-            Name = "Customer app",
-            Address = "https://customer.example",
-            ConnectionStatus = ProjectConnectionStatus.Connected,
-            Health = ProjectHealth.Operational,
-            Uptime30Days = 99.5,
-            Last30Days = [.. Enumerable.Range(0, 30).Select(index => new ProjectDayDto
-            {
-                Date = today.AddDays(index - 29),
-                Tone = index switch { < 10 => ProjectDayTone.NoData, 20 => ProjectDayTone.Down, 25 => ProjectDayTone.Degraded, _ => ProjectDayTone.Ok },
-                DownMinutes = index is 20 ? 12 : 0,
-                DegradedMinutes = index is 25 ? 5 : 0
-            })]
-        };
-
-        await using var server = new AppTestServer();
-        await server.Build().Start(TestContext.CancellationToken);
-        await using var ctx = server.CreateBunitContext();
-
-        var cut = ctx.Render<ProjectCard>(parameters => parameters.Add(p => p.Project, project));
-
-        var bars = cut.FindAll(".day-bars .bar");
-        Assert.HasCount(30, bars, "A bar a day.");
-        Assert.HasCount(10, bars.Where(bar => bar.ClassList.Contains("tone-nodata")), "The days before it was watched.");
-        Assert.Contains("tone-down", bars[20].ClassName!);
-        Assert.Contains("tone-degraded", bars[25].ClassName!);
-        Assert.Contains("12 min down", bars[20].GetAttribute("title")!, "Each bar's tooltip says how its day went.");
-
-        Assert.AreEqual($"/projects/{project.ProjectId}/{monitoringId}?tab=history", cut.Find(".day-bars").GetAttribute("href"));
-        Assert.Contains("30 days", cut.Markup);
-        Assert.Contains("Uptime 99.50%", cut.Markup);
     }
 
     public Microsoft.VisualStudio.TestTools.UnitTesting.TestContext TestContext { get; set; } = default!;

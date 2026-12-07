@@ -61,7 +61,7 @@
 
     RenderFragment<AgentPage> cardLink = target => @<BitLink Href="@UrlOf(target.Url)" Class="for-card-link">
         @Localizer[nameof(AppStrings.ForSeePage)]
-        <BitIcon IconName="@BitIconName.Forward" Class="for-forward-icon" />
+        <BitIcon IconName="@BitIconName.Forward" FlipRtl Class="for-forward-icon" />
     </BitLink>;
 
     RenderFragment<ForHub.MatrixCell> cell = value => @<div class="for-cell">
@@ -88,7 +88,7 @@
     {
         <nav class="for-crumbs" aria-label="@Localizer[nameof(AppStrings.ForHubName)]">
             <BitLink Href="@UrlOf(PageUrls.For)">
-                <BitIcon IconName="@BitIconName.Back" Class="for-back-icon" />
+                <BitIcon IconName="@BitIconName.Back" FlipRtl Class="for-back-icon" />
                 @Localizer[nameof(AppStrings.ForAllAgents)]
             </BitLink>
         </nav>

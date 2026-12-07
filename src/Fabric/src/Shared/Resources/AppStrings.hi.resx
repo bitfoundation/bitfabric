@@ -7657,101 +7657,8 @@
   <data name="OAuthScopeBitFabricSettings" xml:space="preserve">
     <value>पढ़ें कि इस डिप्लॉयमेंट की कौन-सी सुविधाएँ और सेटिंग्स चालू हैं और कौन-सी बंद, कोई भी सीक्रेट कभी नहीं।</value>
   </data>
-  <data name="OAuthErrorAccountChanged" xml:space="preserve">
-    <value>यह अनुरोध दिखाए जाने के बाद आपने खाता बदल दिया। इसे अधिकृत करने से पहले फिर से देखें।</value>
-  </data>
   <data name="NewProjectReleaseNew" xml:space="preserve">
     <value>नया</value>
-  </data>
-  <data name="NewProjectReleaseTitle" xml:space="preserve">
-    <value>bit Fabric 11 जारी हो गया है</value>
-  </data>
-  <data name="NewProjectReleaseLead" xml:space="preserve">
-    <value>इस रिलीज़ में आपके लिए क्या नया है, संक्षेप में।</value>
-  </data>
-  <data name="NewProjectReleaseGroupBuild" xml:space="preserve">
-    <value>शुरुआत और निर्माण</value>
-  </data>
-  <data name="NewProjectReleaseGroupLive" xml:space="preserve">
-    <value>लाइव होना और ठीक चलते रहना</value>
-  </data>
-  <data name="NewProjectReleaseGroupApp" xml:space="preserve">
-    <value>आपके ऐप में</value>
-  </data>
-  <data name="NewProjectReleaseWorkbench" xml:space="preserve">
-    <value>हर पेज को बनने से पहले देखें</value>
-  </data>
-  <data name="NewProjectReleaseWorkbenchText" xml:space="preserve">
-    <value>आपके प्रोजेक्ट का Workbench आपके ऐप का हर पेज फ़ोन, टैबलेट और डेस्कटॉप पर, नमूना डेटा के साथ, हर थीम और भाषा में दिखाता है। स्क्रीन पर टिप्पणी करें और आपका AI उसे उठा लेता है।</value>
-  </data>
-  <data name="NewProjectReleaseProgress" xml:space="preserve">
-    <value>आपका AI आपको अपडेट देता रहता है</value>
-  </data>
-  <data name="NewProjectReleaseProgressText" xml:space="preserve">
-    <value>उसके लंबे कामों को Progress पेज पर देखें और उसके सवालों का जवाब एक क्लिक से या बोलकर दें। जब कोई जवाब पढ़ने से ज़्यादा देखने में आसान हो, तो वह आपको एक बोर्ड दिखाता है।</value>
-  </data>
-  <data name="NewProjectReleaseBring" xml:space="preserve">
-    <value>जो आपके पास पहले से है, उसे लाएँ</value>
-  </data>
-  <data name="NewProjectReleaseBringText" xml:space="preserve">
-    <value>आपका AI आपके मौजूदा ऐप को पोर्ट कर सकता है, और उसका लुक किसी लाइव वेबसाइट या Figma डिज़ाइन से ले सकता है।</value>
-  </data>
-  <data name="NewProjectReleaseSetup" xml:space="preserve">
-    <value>सेटअप आपके लिए हो जाता है</value>
-  </data>
-  <data name="NewProjectReleaseSetupText" xml:space="preserve">
-    <value>पुश सूचनाओं, Android और Apple के लिए keys और सर्टिफ़िकेट, बिना Mac के, और आपकी GitHub सेटिंग्स आपके लिए बना दी जाती हैं। दूसरे कंप्यूटर पर, एक पंक्ति आपका प्रोजेक्ट फिर से सेट अप कर देती है।</value>
-  </data>
-  <data name="NewProjectReleaseLive" xml:space="preserve">
-    <value>कम लागत में लाइव हों</value>
-  </data>
-  <data name="NewProjectReleaseLiveText" xml:space="preserve">
-    <value>अपने AI को एक सस्ते Linux सर्वर का एक्सेस दें और वह आपका ऐप वहाँ सुरक्षित रूप से, बिना किसी डाउनटाइम के पहुँचा देता है, या Azure, AWS या किसी अन्य होस्ट पर।</value>
-  </data>
-  <data name="NewProjectReleaseProduction" xml:space="preserve">
-    <value>प्रोडक्शन तभी बदलता है जब आप कहें</value>
-  </data>
-  <data name="NewProjectReleaseProductionText" xml:space="preserve">
-    <value>किसी बदलाव को merge करने से कुछ भी प्रकाशित नहीं होता। जब आप रिलीज़ माँगते हैं, तो आपका AI ठीक वही वर्शन पहले टेस्ट करके प्रकाशित करता है, और पिछले वर्शन पर लौटना एक कमांड का काम है।</value>
-  </data>
-  <data name="NewProjectReleaseScans" xml:space="preserve">
-    <value>हर डिप्लॉयमेंट के बाद जाँच</value>
-  </data>
-  <data name="NewProjectReleaseScansText" xml:space="preserve">
-    <value>इसे चालू करें, और bit Fabric हर डिप्लॉयमेंट के बाद आपके ऐप की सुरक्षा, गति, SEO और एक्सेसिबिलिटी जाँचता है, और हर खोज के लिए एक समाधान देता है जिसे आपका AI लागू करता है।</value>
-  </data>
-  <data name="NewProjectReleaseUp" xml:space="preserve">
-    <value>हमेशा चालू, और खबर सबसे पहले आपको</value>
-  </data>
-  <data name="NewProjectReleaseUpText" xml:space="preserve">
-    <value>bit Fabric हर मिनट आपके लाइव ऐप के हर हिस्से की जाँच करता है, उन जगहों से उसके होम पेज का समय मापता है जहाँ आपके विज़िटर हैं, और सबसे पहले आपको पुश, ईमेल, SMS, Slack, Teams या Discord से बताता है। आपके ग्राहकों को आपके अपने डोमेन पर एक स्टेटस पेज मिलता है, और आपका ऐप उन्हें खुद बताता है।</value>
-  </data>
-  <data name="NewProjectReleaseWebsite" xml:space="preserve">
-    <value>आपके ऐप के लिए एक वेबसाइट</value>
-  </data>
-  <data name="NewProjectReleaseWebsiteText" xml:space="preserve">
-    <value>नौ नमूनों वाला एक लैंडिंग पेज, हर तरह के व्यवसाय के लिए एक, लॉन्च से पहले वेटलिस्ट और उसके बाद स्टोर बैज। यह एक्सेसिबिलिटी, SEO और परफ़ॉर्मेंस में 100 में से 100 अंक पाता है।</value>
-  </data>
-  <data name="NewProjectReleaseChat" xml:space="preserve">
-    <value>वह सब कुछ वाला AI चैट जिसकी आप उम्मीद करते हैं</value>
-  </data>
-  <data name="NewProjectReleaseChatText" xml:space="preserve">
-    <value>आपके ऐप का AI चैट अपने जवाब स्ट्रीम करता है, कुछ करने से पहले पूछता है, बोलकर लिखवाना लेता है और अपने जवाब ज़ोर से पढ़कर सुनाता है।</value>
-  </data>
-  <data name="NewProjectReleaseBetter" xml:space="preserve">
-    <value>यह लगातार बेहतर होता जाता है</value>
-  </data>
-  <data name="NewProjectReleaseBetterText" xml:space="preserve">
-    <value>नई रिलीज़ एक skill से आपके प्रोजेक्ट में आ जाती हैं, अपने सुरक्षा, गति और सुविधा सुधारों के साथ, और आपका AI हमेशा उन चीज़ों के docs पढ़ता है जिन पर आपका ऐप चलता है।</value>
-  </data>
-  <data name="NewProjectReleaseSafe" xml:space="preserve">
-    <value>ज़्यादा तेज़ और ज़्यादा सुरक्षित</value>
-  </data>
-  <data name="NewProjectReleaseSafeText" xml:space="preserve">
-    <value>ऐप तेज़ी से शुरू होते हैं, अपलोड की गई इमेज ज़्यादा सुरक्षित तरीके से संभाली जाती हैं, और सेशन, साइन-आउट और UI कंपोनेंट की सुरक्षा समीक्षा हुई, और उसमें मिली हर चीज़ ठीक कर दी गई।</value>
-  </data>
-  <data name="NewProjectReleaseStart" xml:space="preserve">
-    <value>मेरा प्रोजेक्ट शुरू करें</value>
   </data>
   <data name="NewProjectPrivacy" xml:space="preserve">
     <value>किसी खाते की ज़रूरत नहीं। डिज़ाइन के अनुसार, आपके प्रोजेक्ट का कोड, उसका डेटा, उसके उपयोगकर्ता और उसके प्रॉम्प्ट कभी bit Fabric तक नहीं पहुँचते।</value>
@@ -11842,27 +11749,6 @@
   <data name="MonitoringNoEnvironmentYet" xml:space="preserve">
     <value>अभी तक कोई environment नहीं</value>
   </data>
-  <data name="MonitoringItsPeople" xml:space="preserve">
-    <value>इसके लोग</value>
-  </data>
-  <data name="MonitoringItsPeopleHelp" xml:space="preserve">
-    <value>इस प्रोजेक्ट पर कौन काम करता है। पूरी टीम अब भी इसे देखती है; किसी को हटाने से यहाँ उसके अलर्ट बंद हो जाते हैं।</value>
-  </data>
-  <data name="MonitoringLoadingItsPeople" xml:space="preserve">
-    <value>इसके लोग लोड हो रहे हैं</value>
-  </data>
-  <data name="MonitoringGetsItsAlerts" xml:space="preserve">
-    <value>इसके अलर्ट पाता है</value>
-  </data>
-  <data name="MonitoringWorksOnIt" xml:space="preserve">
-    <value>इस पर काम करता है</value>
-  </data>
-  <data name="MonitoringInTheTeam" xml:space="preserve">
-    <value>टीम में</value>
-  </data>
-  <data name="MonitoringTakeOff" xml:space="preserve">
-    <value>हटाएँ</value>
-  </data>
   <data name="MonitoringEnvironments" xml:space="preserve">
     <value>Environments</value>
   </data>
@@ -11919,9 +11805,6 @@
   </data>
   <data name="MonitoringEnvironmentTaken" xml:space="preserve">
     <value>इस प्रोजेक्ट में पहले से {0} नाम का एक environment है।</value>
-  </data>
-  <data name="ProjectsOnlyTeamMembers" xml:space="preserve">
-    <value>सिर्फ़ टीम में शामिल हुआ व्यक्ति ही उसके प्रोजेक्ट पर काम कर सकता है।</value>
   </data>
   <data name="GrowthTitle" xml:space="preserve">
     <value>वृद्धि</value>

@@ -115,7 +115,7 @@
             </div>
             <BitSortable TItem="DashboardCard" Items="BoardCards" ItemsChanged="Reorder"
                          ItemKey="card => card.Key" Disabled="store.IsEditing is false" Handle=".card"
-                         Class="grid" Classes="@(new() { Item = "cell" })" ItemClass="@(card => $"span-{SizeOf(card)}")"
+                         Class="card-grid" Classes="@(new() { Item = "cell" })" ItemClass="@(card => $"span-{SizeOf(card)}")"
                          AriaLabel="@Localizer[nameof(WorkbenchStrings.TelemetryTitle)]" ItemLabel="card => Localizer[card.TitleKey]">
                 <ItemTemplate Context="card">
                     <TelemetryCardView Card="card" Size="SizeOf(card)" IsEditing="store.IsEditing" OnResize="size => store.SetSize(card.Key, size)"
@@ -165,7 +165,7 @@
                         {
                             <BitSortable TItem="DashboardCard" Items="groupCards" ItemsChanged="Reorder"
                                          ItemKey="card => card.Key" Disabled="store.IsEditing is false" Handle=".card"
-                                         Class="grid" Classes="@(new() { Item = "cell" })" ItemClass="@(card => $"span-{SizeOf(card)}")"
+                                         Class="card-grid" Classes="@(new() { Item = "cell" })" ItemClass="@(card => $"span-{SizeOf(card)}")"
                                          AriaLabel="@Localizer[group.TitleKey]" ItemLabel="card => Localizer[card.TitleKey]">
                                 <ItemTemplate Context="card">
                                     <TelemetryCardView Card="card" Size="SizeOf(card)" IsEditing="store.IsEditing" OnResize="size => store.SetSize(card.Key, size)"

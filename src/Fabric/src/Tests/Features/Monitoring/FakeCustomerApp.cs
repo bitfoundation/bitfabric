@@ -83,9 +83,6 @@ public sealed class FakeCustomerApp
         Security = new() { RateLimitPolicies = ["identity"], PasskeysEnabled = true, SignUpOpen = true }
     };
 
-    /// <summary>How many times its settings were read.</summary>
-    public int SettingsReadCount { get; private set; }
-
     /// <summary>What the public <c>/health</c> answers instead, as a proxy in front of a server that is down does.</summary>
     public HttpStatusCode? HealthFailsWith { get; set; }
 
@@ -437,11 +434,7 @@ public sealed class FakeCustomerApp
     }
 
     private HttpResponseMessage SettingsDocument()
-    {
-        SettingsReadCount++;
-
-        return new(HttpStatusCode.OK) { Content = JsonContent.Create(Settings, AppJsonContext.Default.BitFabricSettingsDto) };
-    }
+        => new(HttpStatusCode.OK) { Content = JsonContent.Create(Settings, AppJsonContext.Default.BitFabricSettingsDto) };
 
     /// <summary>One of the template's endpoints, answering as it does when its authorization is gone.</summary>
     private HttpResponseMessage OpenEndpoint(string path) => path switch

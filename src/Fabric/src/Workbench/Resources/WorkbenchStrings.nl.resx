@@ -153,6 +153,9 @@
     <data name="NoChrome" xml:space="preserve">
         <value>Zonder app-kader</value>
     </data>
+    <data name="ThemeLight" xml:space="preserve">
+        <value>Licht</value>
+    </data>
     <data name="ThemeDark" xml:space="preserve">
         <value>Donker</value>
     </data>
@@ -161,6 +164,12 @@
     </data>
     <data name="DataLive" xml:space="preserve">
         <value>Gegevens</value>
+    </data>
+    <data name="DataLoading" xml:space="preserve">
+        <value>Laden</value>
+    </data>
+    <data name="DataEmpty" xml:space="preserve">
+        <value>Leeg</value>
     </data>
     <data name="DataError" xml:space="preserve">
         <value>Fout</value>
@@ -888,6 +897,9 @@
     <data name="CalendarPreviousButtonTitle" xml:space="preserve">
         <value>Vorige</value>
     </data>
+    <data name="CalendarNextButtonTitle" xml:space="preserve">
+        <value>Volgende</value>
+    </data>
     <data name="CalendarPreviousMonthAriaLabel" xml:space="preserve">
         <value>Vorige maand</value>
     </data>
@@ -1256,6 +1268,9 @@
     </data>
     <data name="CalendarResourceLabel" xml:space="preserve">
         <value>Resource</value>
+    </data>
+    <data name="CalendarResourceColumnHeader" xml:space="preserve">
+        <value>Team</value>
     </data>
     <data name="CalendarNoResourceLabel" xml:space="preserve">
         <value>Niet toegewezen</value>
@@ -4397,6 +4412,63 @@
     </data>
     <data name="ProgressReport" xml:space="preserve">
         <value>Verslag</value>
+    </data>
+    <data name="Boards" xml:space="preserve">
+        <value>Borden</value>
+    </data>
+    <data name="BoardsLead" xml:space="preserve">
+        <value>Wat je agent je laat zien als pagina in plaats van een lang antwoord: een getekende flow, opties naast elkaar, getallen om te proberen.</value>
+    </data>
+    <data name="BoardsEmpty" xml:space="preserve">
+        <value>Nog geen borden. Vraag je agent om een bord, en het verschijnt hier.</value>
+    </data>
+    <data name="BoardNotFound" xml:space="preserve">
+        <value>Op dit adres staat geen bord.</value>
+    </data>
+    <data name="BoardSubmitRegion" xml:space="preserve">
+        <value>Je keuzes</value>
+    </data>
+    <data name="BoardSubmit" xml:space="preserve">
+        <value>Versturen</value>
+    </data>
+    <data name="BoardSubmitAgain" xml:space="preserve">
+        <value>Opnieuw versturen</value>
+    </data>
+    <data name="BoardSubmitted" xml:space="preserve">
+        <value>Verstuurd</value>
+    </data>
+    <data name="BoardPicksSaved" xml:space="preserve">
+        <value>Je keuzes worden onderweg bewaard. Verstuur ze als je klaar bent.</value>
+    </data>
+    <data name="BoardPicksSubmittedAt" xml:space="preserve">
+        <value>Verstuurd om {0}.</value>
+    </data>
+    <data name="BoardPicksChangedSince" xml:space="preserve">
+        <value>Gewijzigd sinds je om {0} verstuurde.</value>
+    </data>
+    <data name="BoardPicksSent" xml:space="preserve">
+        <value>Verstuurd naar {0}.</value>
+    </data>
+    <data name="BoardPicksNobodyTold" xml:space="preserve">
+        <value>Niemand wachtte erop.</value>
+    </data>
+    <data name="BoardSubmitFailed" xml:space="preserve">
+        <value>Versturen is mislukt. Probeer het opnieuw.</value>
+    </data>
+    <data name="HomeBoardsTitle" xml:space="preserve">
+        <value>Borden, geen muren van tekst</value>
+    </data>
+    <data name="HomeBoardsPointDiagram" xml:space="preserve">
+        <value>Een flow of een architectuur, getekend en in beweging</value>
+    </data>
+    <data name="HomeBoardsPointCompare" xml:space="preserve">
+        <value>Opties naast elkaar, in één oogopslag</value>
+    </data>
+    <data name="HomeBoardsPointTry" xml:space="preserve">
+        <value>Getallen om te proberen, zoals een rekenmachine</value>
+    </data>
+    <data name="HomeBoardsOpen" xml:space="preserve">
+        <value>De borden openen</value>
     </data>
     <data name="PosNoDataYet" xml:space="preserve">
         <value>Nog niets te zien</value>

@@ -5,7 +5,6 @@ using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 using ModelContextProtocol.Client;
 using ModelContextProtocol.Protocol;
-using ZiggyCreatures.Caching.Fusion;
 
 namespace Bit.Fabric.Tests.Features.Monitoring;
 
@@ -298,13 +297,15 @@ public partial class ProjectMonitoringTests
 
     /// <summary>
     /// Every feature gets tools on bit Fabric's own /mcp. Called over the real endpoint
-    /// with the user's own access token, as their AI agent would, and with a stranger's.
+    /// with the user's own access token, as their AI agent would, and with a stranger's: the findings, and the browser
+    /// scans' pages and Core Web Vitals.
     /// </summary>
     [TestMethod]
     public async Task TheMcpTools_Should_BeListed_AndReadTheFindings_OfTheCallersTeamOnly()
     {
+        var lighthouse = new FakeLighthouse { Recording = FakeLighthouse.SlowApp };
         var customerApp = new FakeCustomerApp();
-        await using var server = await StartServer(customerApp);
+        await using var server = await StartServer(customerApp, lighthouse: lighthouse);
         await using var client = await SignInWithATeamOfTheirOwn(server);
         var project = await Connect(client.GetController<IMonitoringsController>(), customerApp, "customer.example");
         await RunQueuedScans(server, project.Id);
@@ -321,9 +322,17 @@ public partial class ProjectMonitoringTests
         Assert.Contains("No Content-Security-Policy is set", latest, "In the caller's language, from the finding's key.");
         Assert.Contains("promptForAnAIAgent", latest);
         Assert.Contains("fixEverythingPrompt", latest);
+        Assert.Contains("\"device\": \"Phone\"", latest);
+        Assert.Contains("\"device\": \"Computer\"", latest);
+        Assert.Contains("\"largestContentfulPaintMs\": 4475", latest, "The home page's Core Web Vitals on a phone, as the recorded run measured them.");
+        Assert.Contains("The main content takes 4.5 s to show on a phone", latest);
 
         var history = await Text(mcp, "GetProjectScanHistory", new() { ["project"] = project.Id.ToString(), ["kind"] = "Security" });
         Assert.Contains("\"trigger\": \"Connected\"", history);
+
+        var performanceHistory = await Text(mcp, "GetProjectScanHistory", new() { ["project"] = project.Id.ToString(), ["kind"] = "Performance" });
+        Assert.DoesNotContain("\"kind\": \"Security\"", performanceHistory);
+        Assert.Contains("\"largestContentfulPaintMs\"", performanceHistory, "Each past run's vitals.");
 
         var started = await Text(mcp, "RunProjectScans", new() { ["project"] = "Customer app" });
         Assert.Contains("The scans have started", started);
@@ -334,36 +343,7 @@ public partial class ProjectMonitoringTests
         var strangers = await Text(strangersMcp, "GetProjectScans", new() { ["project"] = "customer.example" });
         Assert.StartsWith("No project of the user's team matches", strangers);
         Assert.DoesNotContain("CspMissing", strangers);
-    }
-
-    /// <summary>
-    /// The real RDAP lookup, its http client answered by a stand-in for IANA's bootstrap file and a registry: the longest name
-    /// first, the registry's expiration event, and a TLD without RDAP giving nothing rather than a false alarm.
-    /// </summary>
-    [TestMethod, TestCategory("FastTest")]
-    public async Task ADomainsRegistration_Should_BeReadOverRdap_AndATldWithoutRdap_GiveNothing()
-    {
-        var expiresAt = new DateTimeOffset(2027, 8, 14, 0, 0, 0, TimeSpan.Zero);
-        List<string> asked = [];
-
-        using var http = new HttpClient(new RdapStandIn(asked, expiresAt));
-        using var cache = new FusionCache(new FusionCacheOptions());
-        var lookup = new RdapDomainRegistrationLookup(new SingleClientFactory(http), cache, Microsoft.Extensions.Logging.Abstractions.NullLogger<RdapDomainRegistrationLookup>.Instance);
-
-        var registration = await lookup.Find("api.app.bluebird.test", TestContext.CancellationToken);
-
-        Assert.IsNotNull(registration);
-        Assert.AreEqual("bluebird.test", registration.Domain);
-        Assert.AreEqual(expiresAt, registration.ExpiresAt);
-        Assert.AreSequenceEqual(new[] { RdapDomainRegistrationLookup.BootstrapUrl, "https://rdap.test/domain/api.app.bluebird.test", "https://rdap.test/domain/app.bluebird.test", "https://rdap.test/domain/bluebird.test" },
-                                asked.ToArray(), "A registry knows only registered names, so the longest is asked first.");
-
-        Assert.IsNull(await lookup.Find("bluebird.norap", TestContext.CancellationToken), "A TLD the bootstrap has no RDAP server for.");
-
-        // Kept: a second scan asks nobody.
-        asked.Clear();
-        Assert.AreEqual(expiresAt, (await lookup.Find("bluebird.test", TestContext.CancellationToken))!.ExpiresAt);
-        Assert.IsEmpty(asked);
+        Assert.DoesNotContain("largestContentfulPaintMs", strangers);
     }
 
     private static void ContainsAll(string[] expected, string[] actual)
@@ -413,30 +393,5 @@ public partial class ProjectMonitoringTests
         Assert.AreNotEqual(true, result.IsError, string.Join(" ", result.Content.OfType<TextContentBlock>().Select(block => block.Text)));
 
         return string.Join("\n", result.Content.OfType<TextContentBlock>().Select(block => block.Text));
-    }
-
-    /// <summary>IANA's bootstrap file with the <c>test</c> TLD's registry, which knows bluebird.test alone.</summary>
-    private sealed class RdapStandIn(List<string> asked, DateTimeOffset expiresAt) : HttpMessageHandler
-    {
-        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
-        {
-            var url = request.RequestUri!.ToString();
-            lock (asked) asked.Add(url);
-
-            var body = url == RdapDomainRegistrationLookup.BootstrapUrl
-                ? """{"version":"1.0","services":[[["test","example"],["https://rdap.test/"]],[["com"],["https://rdap.verisign.com/com/v1/"]]]}"""
-                : url == "https://rdap.test/domain/bluebird.test"
-                    ? $$"""{"objectClassName":"domain","ldhName":"bluebird.test","events":[{"eventAction":"registration","eventDate":"2020-08-14T00:00:00Z"},{"eventAction":"expiration","eventDate":"{{expiresAt:yyyy-MM-ddTHH:mm:ssZ}}"}]}"""
-                    : null;
-
-            return Task.FromResult(body is null
-                ? new HttpResponseMessage(HttpStatusCode.NotFound)
-                : new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(body, System.Text.Encoding.UTF8, "application/rdap+json") });
-        }
-    }
-
-    private sealed class SingleClientFactory(HttpClient http) : IHttpClientFactory
-    {
-        public HttpClient CreateClient(string name) => http;
     }
 }

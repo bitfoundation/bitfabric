@@ -897,6 +897,9 @@
     <data name="CalendarPreviousButtonTitle" xml:space="preserve">
         <value>Previous</value>
     </data>
+    <data name="CalendarNextButtonTitle" xml:space="preserve">
+        <value>Next</value>
+    </data>
     <data name="CalendarPreviousMonthAriaLabel" xml:space="preserve">
         <value>Previous month</value>
     </data>
@@ -1265,6 +1268,9 @@
     </data>
     <data name="CalendarResourceLabel" xml:space="preserve">
         <value>Resource</value>
+    </data>
+    <data name="CalendarResourceColumnHeader" xml:space="preserve">
+        <value>Staff</value>
     </data>
     <data name="CalendarNoResourceLabel" xml:space="preserve">
         <value>Unassigned</value>

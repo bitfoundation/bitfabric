@@ -153,6 +153,9 @@
     <data name="NoChrome" xml:space="preserve">
         <value>Sin marco de la app</value>
     </data>
+    <data name="ThemeLight" xml:space="preserve">
+        <value>Claro</value>
+    </data>
     <data name="ThemeDark" xml:space="preserve">
         <value>Oscuro</value>
     </data>
@@ -161,6 +164,12 @@
     </data>
     <data name="DataLive" xml:space="preserve">
         <value>Datos</value>
+    </data>
+    <data name="DataLoading" xml:space="preserve">
+        <value>Cargando</value>
+    </data>
+    <data name="DataEmpty" xml:space="preserve">
+        <value>Vacío</value>
     </data>
     <data name="DataError" xml:space="preserve">
         <value>Error</value>
@@ -888,6 +897,9 @@
     <data name="CalendarPreviousButtonTitle" xml:space="preserve">
         <value>Anterior</value>
     </data>
+    <data name="CalendarNextButtonTitle" xml:space="preserve">
+        <value>Siguiente</value>
+    </data>
     <data name="CalendarPreviousMonthAriaLabel" xml:space="preserve">
         <value>Mes anterior</value>
     </data>
@@ -1256,6 +1268,9 @@
     </data>
     <data name="CalendarResourceLabel" xml:space="preserve">
         <value>Recurso</value>
+    </data>
+    <data name="CalendarResourceColumnHeader" xml:space="preserve">
+        <value>Equipo</value>
     </data>
     <data name="CalendarNoResourceLabel" xml:space="preserve">
         <value>Sin asignar</value>
@@ -4397,6 +4412,63 @@
     </data>
     <data name="ProgressReport" xml:space="preserve">
         <value>Informe</value>
+    </data>
+    <data name="Boards" xml:space="preserve">
+        <value>Tableros</value>
+    </data>
+    <data name="BoardsLead" xml:space="preserve">
+        <value>Lo que tu agente te muestra como página en lugar de una respuesta larga: un flujo dibujado, opciones lado a lado, números para probar.</value>
+    </data>
+    <data name="BoardsEmpty" xml:space="preserve">
+        <value>Aún no hay tableros. Pídele uno a tu agente y aparecerá aquí.</value>
+    </data>
+    <data name="BoardNotFound" xml:space="preserve">
+        <value>No hay ningún tablero en esta dirección.</value>
+    </data>
+    <data name="BoardSubmitRegion" xml:space="preserve">
+        <value>Tu selección</value>
+    </data>
+    <data name="BoardSubmit" xml:space="preserve">
+        <value>Enviar</value>
+    </data>
+    <data name="BoardSubmitAgain" xml:space="preserve">
+        <value>Enviar de nuevo</value>
+    </data>
+    <data name="BoardSubmitted" xml:space="preserve">
+        <value>Enviado</value>
+    </data>
+    <data name="BoardPicksSaved" xml:space="preserve">
+        <value>Tu selección se guarda sobre la marcha. Envíala cuando termines.</value>
+    </data>
+    <data name="BoardPicksSubmittedAt" xml:space="preserve">
+        <value>Enviado a las {0}.</value>
+    </data>
+    <data name="BoardPicksChangedSince" xml:space="preserve">
+        <value>Ha cambiado desde que lo enviaste a las {0}.</value>
+    </data>
+    <data name="BoardPicksSent" xml:space="preserve">
+        <value>Enviado a {0}.</value>
+    </data>
+    <data name="BoardPicksNobodyTold" xml:space="preserve">
+        <value>Nadie las estaba esperando.</value>
+    </data>
+    <data name="BoardSubmitFailed" xml:space="preserve">
+        <value>No se pudo enviar. Inténtalo de nuevo.</value>
+    </data>
+    <data name="HomeBoardsTitle" xml:space="preserve">
+        <value>Tableros, no muros de texto</value>
+    </data>
+    <data name="HomeBoardsPointDiagram" xml:space="preserve">
+        <value>Un flujo o una arquitectura, dibujados y en movimiento</value>
+    </data>
+    <data name="HomeBoardsPointCompare" xml:space="preserve">
+        <value>Opciones lado a lado, de un vistazo</value>
+    </data>
+    <data name="HomeBoardsPointTry" xml:space="preserve">
+        <value>Números que puedes probar, como una calculadora</value>
+    </data>
+    <data name="HomeBoardsOpen" xml:space="preserve">
+        <value>Abrir los tableros</value>
     </data>
     <data name="PosNoDataYet" xml:space="preserve">
         <value>Aún no hay nada</value>

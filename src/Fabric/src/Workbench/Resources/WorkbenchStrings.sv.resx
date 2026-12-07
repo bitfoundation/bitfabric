@@ -153,6 +153,9 @@
     <data name="NoChrome" xml:space="preserve">
         <value>Utan appram</value>
     </data>
+    <data name="ThemeLight" xml:space="preserve">
+        <value>Ljus</value>
+    </data>
     <data name="ThemeDark" xml:space="preserve">
         <value>Mörk</value>
     </data>
@@ -161,6 +164,12 @@
     </data>
     <data name="DataLive" xml:space="preserve">
         <value>Data</value>
+    </data>
+    <data name="DataLoading" xml:space="preserve">
+        <value>Laddar</value>
+    </data>
+    <data name="DataEmpty" xml:space="preserve">
+        <value>Tomt</value>
     </data>
     <data name="DataError" xml:space="preserve">
         <value>Fel</value>
@@ -888,6 +897,9 @@
     <data name="CalendarPreviousButtonTitle" xml:space="preserve">
         <value>Föregående</value>
     </data>
+    <data name="CalendarNextButtonTitle" xml:space="preserve">
+        <value>Nästa</value>
+    </data>
     <data name="CalendarPreviousMonthAriaLabel" xml:space="preserve">
         <value>Föregående månad</value>
     </data>
@@ -1256,6 +1268,9 @@
     </data>
     <data name="CalendarResourceLabel" xml:space="preserve">
         <value>Resurs</value>
+    </data>
+    <data name="CalendarResourceColumnHeader" xml:space="preserve">
+        <value>Personal</value>
     </data>
     <data name="CalendarNoResourceLabel" xml:space="preserve">
         <value>Ej tilldelad</value>
@@ -4397,6 +4412,63 @@
     </data>
     <data name="ProgressReport" xml:space="preserve">
         <value>Rapport</value>
+    </data>
+    <data name="Boards" xml:space="preserve">
+        <value>Tavlor</value>
+    </data>
+    <data name="BoardsLead" xml:space="preserve">
+        <value>Det din agent visar dig som en sida i stället för ett långt svar: ett ritat flöde, alternativ sida vid sida, siffror att pröva.</value>
+    </data>
+    <data name="BoardsEmpty" xml:space="preserve">
+        <value>Inga tavlor än. Be din agent om en, så dyker den upp här.</value>
+    </data>
+    <data name="BoardNotFound" xml:space="preserve">
+        <value>Det finns ingen tavla på den här adressen.</value>
+    </data>
+    <data name="BoardSubmitRegion" xml:space="preserve">
+        <value>Dina val</value>
+    </data>
+    <data name="BoardSubmit" xml:space="preserve">
+        <value>Skicka</value>
+    </data>
+    <data name="BoardSubmitAgain" xml:space="preserve">
+        <value>Skicka igen</value>
+    </data>
+    <data name="BoardSubmitted" xml:space="preserve">
+        <value>Skickat</value>
+    </data>
+    <data name="BoardPicksSaved" xml:space="preserve">
+        <value>Dina val sparas medan du väljer. Skicka dem när du är klar.</value>
+    </data>
+    <data name="BoardPicksSubmittedAt" xml:space="preserve">
+        <value>Skickat kl. {0}.</value>
+    </data>
+    <data name="BoardPicksChangedSince" xml:space="preserve">
+        <value>Ändrat sedan du skickade kl. {0}.</value>
+    </data>
+    <data name="BoardPicksSent" xml:space="preserve">
+        <value>Skickat till {0}.</value>
+    </data>
+    <data name="BoardPicksNobodyTold" xml:space="preserve">
+        <value>Ingen väntade på dem.</value>
+    </data>
+    <data name="BoardSubmitFailed" xml:space="preserve">
+        <value>Det gick inte att skicka. Försök igen.</value>
+    </data>
+    <data name="HomeBoardsTitle" xml:space="preserve">
+        <value>Tavlor, inte textväggar</value>
+    </data>
+    <data name="HomeBoardsPointDiagram" xml:space="preserve">
+        <value>Ett flöde eller en arkitektur, ritat och i rörelse</value>
+    </data>
+    <data name="HomeBoardsPointCompare" xml:space="preserve">
+        <value>Alternativ sida vid sida, med en blick</value>
+    </data>
+    <data name="HomeBoardsPointTry" xml:space="preserve">
+        <value>Siffror att pröva, som en kalkylator</value>
+    </data>
+    <data name="HomeBoardsOpen" xml:space="preserve">
+        <value>Öppna tavlorna</value>
     </data>
     <data name="PosNoDataYet" xml:space="preserve">
         <value>Inget här än</value>

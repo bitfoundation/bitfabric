@@ -7657,101 +7657,8 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="OAuthScopeBitFabricSettings" xml:space="preserve">
     <value>Leer qué funciones y ajustes de este despliegue están activados y desactivados, nunca un secreto.</value>
   </data>
-  <data name="OAuthErrorAccountChanged" xml:space="preserve">
-    <value>Cambiaste de cuenta después de que se mostrara esta solicitud. Revísala de nuevo antes de autorizarla.</value>
-  </data>
   <data name="NewProjectReleaseNew" xml:space="preserve">
     <value>Nuevo</value>
-  </data>
-  <data name="NewProjectReleaseTitle" xml:space="preserve">
-    <value>Ya está disponible bit Fabric 11</value>
-  </data>
-  <data name="NewProjectReleaseLead" xml:space="preserve">
-    <value>Lo nuevo para ti en esta versión, en resumen.</value>
-  </data>
-  <data name="NewProjectReleaseGroupBuild" xml:space="preserve">
-    <value>Empezar y construir</value>
-  </data>
-  <data name="NewProjectReleaseGroupLive" xml:space="preserve">
-    <value>Publicar y mantenerla en buen estado</value>
-  </data>
-  <data name="NewProjectReleaseGroupApp" xml:space="preserve">
-    <value>En tu aplicación</value>
-  </data>
-  <data name="NewProjectReleaseWorkbench" xml:space="preserve">
-    <value>Ve cada página antes de construirla</value>
-  </data>
-  <data name="NewProjectReleaseWorkbenchText" xml:space="preserve">
-    <value>El Workbench de tu proyecto muestra cada página de tu aplicación en teléfonos, tabletas y ordenadores, con datos de ejemplo, en todos los temas e idiomas. Comenta sobre la pantalla y tu IA lo recoge.</value>
-  </data>
-  <data name="NewProjectReleaseProgress" xml:space="preserve">
-    <value>Tu IA te mantiene al tanto</value>
-  </data>
-  <data name="NewProjectReleaseProgressText" xml:space="preserve">
-    <value>Sigue sus tareas largas en la página de Progreso y responde a sus preguntas con un clic o por voz. Cuando una respuesta es más fácil de ver que de leer, te muestra un tablero.</value>
-  </data>
-  <data name="NewProjectReleaseBring" xml:space="preserve">
-    <value>Trae lo que ya tienes</value>
-  </data>
-  <data name="NewProjectReleaseBringText" xml:space="preserve">
-    <value>Tu IA puede portar tu aplicación existente y tomar su aspecto de un sitio web publicado o de un diseño de Figma.</value>
-  </data>
-  <data name="NewProjectReleaseSetup" xml:space="preserve">
-    <value>La configuración se hace por ti</value>
-  </data>
-  <data name="NewProjectReleaseSetupText" xml:space="preserve">
-    <value>Las claves y certificados para notificaciones push, Android y Apple, sin necesidad de un Mac, y tus ajustes de GitHub se crean por ti. En otro ordenador, una sola línea vuelve a configurar tu proyecto.</value>
-  </data>
-  <data name="NewProjectReleaseLive" xml:space="preserve">
-    <value>Publica a bajo coste</value>
-  </data>
-  <data name="NewProjectReleaseLiveText" xml:space="preserve">
-    <value>Da a tu IA acceso a un servidor Linux de bajo coste y entrega allí tu aplicación, segura y sin tiempo de inactividad, o en Azure, AWS u otro alojamiento.</value>
-  </data>
-  <data name="NewProjectReleaseProduction" xml:space="preserve">
-    <value>Producción cambia solo cuando tú lo dices</value>
-  </data>
-  <data name="NewProjectReleaseProductionText" xml:space="preserve">
-    <value>Fusionar un cambio no publica nada. Cuando pides una versión, tu IA publica exactamente esa versión, probada primero, y volver a una anterior es un solo comando.</value>
-  </data>
-  <data name="NewProjectReleaseScans" xml:space="preserve">
-    <value>Revisada tras cada despliegue</value>
-  </data>
-  <data name="NewProjectReleaseScansText" xml:space="preserve">
-    <value>Actívalo y bit Fabric revisa la seguridad, la velocidad, el SEO y la accesibilidad de tu aplicación después de cada despliegue, con una solución que tu IA aplica para cada hallazgo.</value>
-  </data>
-  <data name="NewProjectReleaseUp" xml:space="preserve">
-    <value>Siempre en marcha, y te enteras primero</value>
-  </data>
-  <data name="NewProjectReleaseUpText" xml:space="preserve">
-    <value>bit Fabric revisa cada parte de tu aplicación en producción cada minuto, mide el tiempo de su página de inicio desde los lugares donde están tus visitantes y te avisa primero a ti, por push, correo, SMS, Slack, Teams o Discord. Tus clientes tienen una página de estado en tu propio dominio, y tu aplicación se lo dice ella misma.</value>
-  </data>
-  <data name="NewProjectReleaseWebsite" xml:space="preserve">
-    <value>Un sitio web para tu aplicación</value>
-  </data>
-  <data name="NewProjectReleaseWebsiteText" xml:space="preserve">
-    <value>Una página de inicio con nueve ejemplos, uno por tipo de negocio, una lista de espera antes del lanzamiento e insignias de las tiendas después. Obtiene 100 sobre 100 en accesibilidad, SEO y rendimiento.</value>
-  </data>
-  <data name="NewProjectReleaseChat" xml:space="preserve">
-    <value>Un chat de IA con todo lo que esperarías</value>
-  </data>
-  <data name="NewProjectReleaseChatText" xml:space="preserve">
-    <value>El chat de IA de tu aplicación transmite sus respuestas en tiempo real, pregunta antes de actuar, acepta dictado y lee sus respuestas en voz alta.</value>
-  </data>
-  <data name="NewProjectReleaseBetter" xml:space="preserve">
-    <value>Sigue mejorando</value>
-  </data>
-  <data name="NewProjectReleaseBetterText" xml:space="preserve">
-    <value>Las nuevas versiones llegan a tu proyecto con una sola skill, con sus mejoras de seguridad, velocidad y funciones, y tu IA siempre lee la documentación de lo que ejecuta tu aplicación.</value>
-  </data>
-  <data name="NewProjectReleaseSafe" xml:space="preserve">
-    <value>Más rápida y más segura</value>
-  </data>
-  <data name="NewProjectReleaseSafeText" xml:space="preserve">
-    <value>Las aplicaciones arrancan más rápido, las imágenes subidas se gestionan de forma más segura, y las sesiones, el cierre de sesión y los componentes de la interfaz pasaron por revisiones de seguridad, con todo lo que encontraron corregido.</value>
-  </data>
-  <data name="NewProjectReleaseStart" xml:space="preserve">
-    <value>Empezar mi proyecto</value>
   </data>
   <data name="NewProjectPrivacy" xml:space="preserve">
     <value>No necesitas una cuenta. Por diseño, el código de tu proyecto, sus datos, sus usuarios y sus prompts nunca llegan a bit Fabric.</value>
@@ -11842,27 +11749,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="MonitoringNoEnvironmentYet" xml:space="preserve">
     <value>Aún no hay ningún entorno</value>
   </data>
-  <data name="MonitoringItsPeople" xml:space="preserve">
-    <value>Sus personas</value>
-  </data>
-  <data name="MonitoringItsPeopleHelp" xml:space="preserve">
-    <value>Quién trabaja en este proyecto. Todo el equipo sigue viéndolo; quitar a alguien termina sus alertas aquí.</value>
-  </data>
-  <data name="MonitoringLoadingItsPeople" xml:space="preserve">
-    <value>Cargando sus personas</value>
-  </data>
-  <data name="MonitoringGetsItsAlerts" xml:space="preserve">
-    <value>Recibe sus alertas</value>
-  </data>
-  <data name="MonitoringWorksOnIt" xml:space="preserve">
-    <value>Trabaja en él</value>
-  </data>
-  <data name="MonitoringInTheTeam" xml:space="preserve">
-    <value>En el equipo</value>
-  </data>
-  <data name="MonitoringTakeOff" xml:space="preserve">
-    <value>Quitar</value>
-  </data>
   <data name="MonitoringEnvironments" xml:space="preserve">
     <value>Entornos</value>
   </data>
@@ -11919,9 +11805,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   </data>
   <data name="MonitoringEnvironmentTaken" xml:space="preserve">
     <value>Este proyecto ya tiene un entorno llamado {0}.</value>
-  </data>
-  <data name="ProjectsOnlyTeamMembers" xml:space="preserve">
-    <value>Solo alguien que se ha unido al equipo puede trabajar en sus proyectos.</value>
   </data>
   <data name="GrowthTitle" xml:space="preserve">
     <value>Crecimiento</value>

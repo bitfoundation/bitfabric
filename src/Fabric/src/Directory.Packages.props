@@ -102,6 +102,7 @@
         <PackageVersion Include="Microsoft.Playwright" Version="1.65.2" />
         <PackageVersion Include="Microsoft.Playwright.MSTest.v4" Version="1.65.2" />
         <PackageVersion Include="bunit" Version="2.15.2" />
+        <PackageVersion Include="Otp.NET" Version="1.4.1" />
         <PackageVersion Include="ZiggyCreatures.FusionCache.AspNetCore.OutputCaching" Version="2.10.0" />
         <PackageVersion Include="ZiggyCreatures.FusionCache.Serialization.SystemTextJson" Version="2.10.0" />
     </ItemGroup>

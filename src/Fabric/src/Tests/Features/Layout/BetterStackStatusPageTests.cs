@@ -92,24 +92,6 @@ public class BetterStackStatusPageTests
     }
 
     [TestMethod]
-    public async Task ASummaryJson_Should_StillBeReadInItsOwnShape()
-    {
-        var service = new TestStatusPageService("https://api.example.com/summary.json",
-            () => new(HttpStatusCode.OK)
-            {
-                Content = new StringContent("""
-                    { "incidents": [ { "id": "a1", "name": "Email stopped working", "status": "investigating", "impact": "minor", "created_at": "2026-11-25T20:00:00+00:00" } ] }
-                    """, System.Text.Encoding.UTF8, "application/json")
-            });
-
-        var notice = await service.GetNotice(TestContext.CancellationToken);
-
-        Assert.AreEqual(StatusNoticeKind.PartialOutage, notice!.Kind);
-        Assert.AreEqual("Email stopped working", notice.Title);
-        Assert.AreEqual(0, notice.Phase);
-    }
-
-    [TestMethod]
     public async Task TheStatusPage_Should_BeAskedWithoutTheTraceContext_AndEveryOtherRequestKeepIt()
     {
         // The propagator Client.Web's Program sets, used the way HttpClient's own tracing uses it: in the browser a

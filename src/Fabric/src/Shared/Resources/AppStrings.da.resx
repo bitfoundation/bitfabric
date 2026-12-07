@@ -548,10 +548,10 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
     <value>bit Fabric: Byg med AI. Ej det hele.</value>
   </data>
     <data name="HomePanelTitle" xml:space="preserve">
-    <value>Byg alle dine apps</value>
+    <value>Din app starter fuldt udstyret</value>
   </data>
     <data name="HomePanelSubtitle" xml:space="preserve">
-    <value>med det, du allerede kender og elsker</value>
+    <value>og den er din fra første dag</value>
   </data>
     <data name="LearnMore" xml:space="preserve">
     <value>Læs mere</value>
@@ -1881,96 +1881,6 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
   </data>
     <data name="NewProjectReleaseNew" xml:space="preserve">
       <value>Nyt</value>
-    </data>
-    <data name="NewProjectReleaseTitle" xml:space="preserve">
-      <value>bit Fabric 11 er udkommet</value>
-    </data>
-    <data name="NewProjectReleaseLead" xml:space="preserve">
-      <value>Hvad der er nyt for dig i denne version, kort fortalt.</value>
-    </data>
-    <data name="NewProjectReleaseGroupBuild" xml:space="preserve">
-      <value>Kom i gang og byg</value>
-    </data>
-    <data name="NewProjectReleaseGroupLive" xml:space="preserve">
-      <value>Gå live, og hold det kørende</value>
-    </data>
-    <data name="NewProjectReleaseGroupApp" xml:space="preserve">
-      <value>I din app</value>
-    </data>
-    <data name="NewProjectReleaseWorkbench" xml:space="preserve">
-      <value>Se hver side, før den er bygget</value>
-    </data>
-    <data name="NewProjectReleaseWorkbenchText" xml:space="preserve">
-      <value>Dit projekts Workbench viser hver side i din app på telefoner, tablets og computere, med eksempeldata, i alle temaer og sprog. Kommentér på skærmen, så tager din AI det op.</value>
-    </data>
-    <data name="NewProjectReleaseProgress" xml:space="preserve">
-      <value>Din AI holder dig opdateret</value>
-    </data>
-    <data name="NewProjectReleaseProgressText" xml:space="preserve">
-      <value>Følg dens lange opgaver på siden Fremskridt, og besvar dens spørgsmål med et klik eller med stemmen. Når et svar er lettere at se end at læse, viser den dig en tavle.</value>
-    </data>
-    <data name="NewProjectReleaseBring" xml:space="preserve">
-      <value>Tag det med, du allerede har</value>
-    </data>
-    <data name="NewProjectReleaseBringText" xml:space="preserve">
-      <value>Din AI kan overføre din eksisterende app og hente dens udseende fra et live website eller et Figma-design.</value>
-    </data>
-    <data name="NewProjectReleaseSetup" xml:space="preserve">
-      <value>Opsætningen bliver klaret for dig</value>
-    </data>
-    <data name="NewProjectReleaseSetupText" xml:space="preserve">
-      <value>Nøglerne og certifikaterne til pushnotifikationer, Android og Apple, uden at du behøver en Mac, og dine GitHub-indstillinger bliver lavet for dig. På en anden computer sætter én linje dit projekt op igen.</value>
-    </data>
-    <data name="NewProjectReleaseLive" xml:space="preserve">
-      <value>Gå live til en lav pris</value>
-    </data>
-    <data name="NewProjectReleaseLiveText" xml:space="preserve">
-      <value>Giv din AI adgang til en billig Linux-server, så leverer den din app dertil, sikkert og uden nedetid, eller til Azure, AWS eller en anden udbyder.</value>
-    </data>
-    <data name="NewProjectReleaseProduction" xml:space="preserve">
-      <value>Produktion ændres kun, når du siger til</value>
-    </data>
-    <data name="NewProjectReleaseProductionText" xml:space="preserve">
-      <value>Det udgiver ingenting at merge en ændring. Når du beder om en udgivelse, udgiver din AI præcis den version, testet først, og at gå tilbage til en tidligere er én kommando.</value>
-    </data>
-    <data name="NewProjectReleaseScans" xml:space="preserve">
-      <value>Tjekket efter hver udrulning</value>
-    </data>
-    <data name="NewProjectReleaseScansText" xml:space="preserve">
-      <value>Slå det til, så tjekker bit Fabric din apps sikkerhed, hastighed, SEO og tilgængelighed efter hver udrulning, med en rettelse, som din AI anvender for hvert fund.</value>
-    </data>
-    <data name="NewProjectReleaseUp" xml:space="preserve">
-      <value>Altid oppe, og du hører det først</value>
-    </data>
-    <data name="NewProjectReleaseUpText" xml:space="preserve">
-      <value>bit Fabric tjekker hver del af din live app hvert minut, tager tid på forsiden fra de steder, dine besøgende er, og fortæller dig det først, via push, e-mail, SMS, Slack, Teams eller Discord. Dine kunder får en statusside på dit eget domæne, og din app fortæller dem det selv.</value>
-    </data>
-    <data name="NewProjectReleaseWebsite" xml:space="preserve">
-      <value>Et website til din app</value>
-    </data>
-    <data name="NewProjectReleaseWebsiteText" xml:space="preserve">
-      <value>En landingsside med ni eksempler, ét pr. type virksomhed, en venteliste før lanceringen og butiksbadges efter den. Den scorer 100 ud af 100 for tilgængelighed, SEO og ydeevne.</value>
-    </data>
-    <data name="NewProjectReleaseChat" xml:space="preserve">
-      <value>En AI-chat med alt, hvad du kan forvente</value>
-    </data>
-    <data name="NewProjectReleaseChatText" xml:space="preserve">
-      <value>Din apps AI-chat streamer sine svar, spørger, før den handler, tager imod diktat og læser sine svar højt.</value>
-    </data>
-    <data name="NewProjectReleaseBetter" xml:space="preserve">
-      <value>Den bliver ved med at blive bedre</value>
-    </data>
-    <data name="NewProjectReleaseBetterText" xml:space="preserve">
-      <value>Nye versioner kommer ind i dit projekt med én skill, med deres forbedringer af sikkerhed, hastighed og funktioner, og din AI læser altid dokumentationen til det, din app kører på.</value>
-    </data>
-    <data name="NewProjectReleaseSafe" xml:space="preserve">
-      <value>Hurtigere og sikrere</value>
-    </data>
-    <data name="NewProjectReleaseSafeText" xml:space="preserve">
-      <value>Apps starter hurtigere, uploadede billeder håndteres mere sikkert, og sessioner, log ud og UI-komponenterne har gennemgået sikkerhedsgennemgange, hvor alt, hvad de fandt, er rettet.</value>
-    </data>
-    <data name="NewProjectReleaseStart" xml:space="preserve">
-      <value>Start mit projekt</value>
     </data>
     <data name="NewProjectSetUpTitle" xml:space="preserve">
     <value>Sæt dit produkt op</value>
@@ -11839,27 +11749,6 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
   <data name="MonitoringNoEnvironmentYet" xml:space="preserve">
     <value>Intet miljø endnu</value>
   </data>
-  <data name="MonitoringItsPeople" xml:space="preserve">
-    <value>Dets folk</value>
-  </data>
-  <data name="MonitoringItsPeopleHelp" xml:space="preserve">
-    <value>Hvem der arbejder på dette projekt. Hele teamet ser det stadig; fjerner du nogen, stopper deres alarmer her.</value>
-  </data>
-  <data name="MonitoringLoadingItsPeople" xml:space="preserve">
-    <value>Indlæser dets folk</value>
-  </data>
-  <data name="MonitoringGetsItsAlerts" xml:space="preserve">
-    <value>Får dets alarmer</value>
-  </data>
-  <data name="MonitoringWorksOnIt" xml:space="preserve">
-    <value>Arbejder på det</value>
-  </data>
-  <data name="MonitoringInTheTeam" xml:space="preserve">
-    <value>I teamet</value>
-  </data>
-  <data name="MonitoringTakeOff" xml:space="preserve">
-    <value>Fjern</value>
-  </data>
   <data name="MonitoringEnvironments" xml:space="preserve">
     <value>Miljøer</value>
   </data>
@@ -11916,9 +11805,6 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
   </data>
   <data name="MonitoringEnvironmentTaken" xml:space="preserve">
     <value>Dette projekt har allerede et miljø ved navn {0}.</value>
-  </data>
-  <data name="ProjectsOnlyTeamMembers" xml:space="preserve">
-    <value>Kun nogen, der er blevet medlem af teamet, kan arbejde på dets projekter.</value>
   </data>
   <data name="GrowthTitle" xml:space="preserve">
     <value>Vækst</value>

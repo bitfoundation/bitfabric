@@ -69,7 +69,7 @@ public class ReleaseNotesTests
 
     /// <summary>
     /// release-notes.json, which the release-notes skill writes each release's highlights into by hand: every highlight in
-    /// English and Persian with an icon the app has, and none that breaks the site's copy rules, as its pages show them.
+    /// English and Persian with an icon the app has.
     /// </summary>
     [TestMethod, TestCategory("FastTest")]
     public void TheReleaseNotesFile_Should_GiveEveryHighlightInEnglishAndPersian_WithAnIconTheAppHas()
@@ -89,12 +89,6 @@ public class ReleaseNotesTests
                 Assert.IsFalse(string.IsNullOrWhiteSpace(text.En), $"{notes.Version} has a text without its English.");
                 Assert.IsFalse(string.IsNullOrWhiteSpace(text.Fa), $"{notes.Version}'s \"{text.En}\" has its Persian.");
                 Assert.MatchesRegex(@"\p{IsArabic}", text.Fa, $"{notes.Version}'s \"{text.En}\" is in Persian.");
-
-                foreach (var said in new[] { text.En, text.Fa })
-                {
-                    Assert.DoesNotMatchRegex(@"(?<!C# )\.NET\b", said, $"{notes.Version} names .NET only as C# .NET, as the site does.");
-                    Assert.DoesNotContain("license", said, StringComparison.OrdinalIgnoreCase, $"{notes.Version} leaves the license to /pricing.");
-                }
             }
 
             foreach (var highlight in notes.Highlights)

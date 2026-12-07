@@ -1,0 +1,105 @@
+using Bit.Fabric.Shared.Features.Chatbot;
+using static Bit.Fabric.Tests.Features.Chatbot.TestVoiceCall;
+
+namespace Bit.Fabric.Tests.Features.Chatbot;
+
+[TestClass]
+public class VoiceCallTests
+{
+    public TestContext TestContext { get; set; } = default!;
+
+    /// <summary>
+    /// A voice call is opened by the server, with the server's instructions and tools, and only for a signed-in user. The
+    /// server runs the tools the model calls and hands their results back into the call - only tools it has, none of a
+    /// response the user talked over, nothing destructive without a tap on the screen, and to the tab even after it
+    /// reconnected. A call that ends, or is still open when the app stops, is hung up, so the provider stops billing it.
+    /// </summary>
+    [TestMethod]
+    public async Task VoiceCall()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+        var realtime = new TestRealtimeCallClient();
+
+        await using var server = new AppTestServer();
+        await server.Build(configureTestApiAppServices: services => ReplaceTheProvider(services, realtime)).Start(cancellationToken);
+
+        await using var client = server.CreateAppClient();
+
+        // ---- An anonymous caller opens no paid call ----
+        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => Start(client, cancellationToken));
+        Assert.IsEmpty(realtime.Calls, "Nothing may reach the provider for an anonymous caller.");
+
+        await TestAccountUtils.CreateAndSignIn(client, cancellationToken);
+
+        // ---- The call opens with the server's instructions and tools; the user's tab is open as it starts ----
+        StartVoiceCallResponseDto answer;
+
+        await using (await ConnectTab(client, cancellationToken))
+        {
+            answer = await Start(client, cancellationToken);
+        }
+
+        var call = realtime.Calls.Single();
+
+        Assert.AreEqual(TestRealtimeCallClient.AnswerSdp, answer.Sdp);
+        Assert.IsGreaterThan(TimeSpan.Zero, answer.MaxDuration, "The panel counts down from it.");
+        Assert.AreEqual(OfferSdp, call.OfferSdp);
+        Assert.IsFalse(string.IsNullOrWhiteSpace((string?)call.Session["instructions"]), "The call gets the store's system prompt, which never leaves the server.");
+
+        CollectionAssert.IsSubsetOf(new[] { "SetApplicationTheme", "SetApplicationCulture", "GetCurrentDateTime", "NavigateToPage", "ClearAppFiles", "RequestHumanFollowUp", "ShowFollowUpSuggestions" },
+            call.Session["tools"]!.AsArray().Select(tool => (string?)tool!["name"]).ToArray(),
+            "The call offers the text chat's tools, the ones that show cards and suggestions on the screen included.");
+
+        // ---- A tool the model calls runs on the server, and its result goes back into the call, which the model then speaks ----
+        await call.Sideband.Receive(ResponseDone(FunctionCall("call-1", "GetCurrentDateTime", """{"timeZoneId":"UTC"}""")));
+
+        var result = await call.Sideband.NextToolResult(cancellationToken);
+        Assert.AreEqual("call-1", (string?)result["item"]!["call_id"]);
+        Assert.IsFalse(string.IsNullOrWhiteSpace((string?)result["item"]!["output"]));
+        Assert.AreEqual("response.create", (string?)(await call.Sideband.NextSent(cancellationToken))["type"], "Without a new response the model never speaks the result.");
+
+        // ---- A tool the browser declared, which the server doesn't have, isn't run ----
+        await call.Sideband.Receive(ResponseDone(FunctionCall("call-2", "DeleteEveryUser", "{}")));
+
+        result = await call.Sideband.NextToolResult(cancellationToken);
+        Assert.AreEqual("call-2", (string?)result["item"]!["call_id"], "The model is answered, rather than left waiting on a tool.");
+        Assert.Contains("DeleteEveryUser", (string?)result["item"]!["output"] ?? "", "The model is told the tool it named doesn't exist.");
+
+        // ---- Clearing the app's files takes a tap on the approval card, and no app is open to show one ----
+        await call.Sideband.Receive(ResponseDone(FunctionCall("call-3", "ClearAppFiles", "{}")));
+
+        result = await call.Sideband.NextToolResult(cancellationToken);
+        Assert.AreEqual("call-3", (string?)result["item"]!["call_id"]);
+        Assert.Contains("nothing was cleared", (string?)result["item"]!["output"] ?? "", StringComparison.OrdinalIgnoreCase);
+
+        // ---- A response the user talked over runs none of its half-formed calls ----
+        var cancelled = ResponseDone(FunctionCall("call-4", "SetApplicationTheme", """{"theme":"da"""));
+        cancelled["response"]!["status"] = "cancelled";
+
+        await call.Sideband.Receive(cancelled);
+        await call.Sideband.Receive(ResponseDone(FunctionCall("call-5", "GetCurrentDateTime", """{"timeZoneId":"UTC"}""")));
+
+        Assert.AreEqual("call-5", (string?)(await call.Sideband.NextToolResult(cancellationToken))["item"]!["call_id"], "The cancelled response's call was run.");
+
+        // ---- An app-side tool reaches the tab that reconnected during the call, under its new connection ----
+        await using (await ConnectTab(client, cancellationToken))
+        {
+            await call.Sideband.Receive(ResponseDone(FunctionCall("call-6", "SetApplicationTheme", """{"theme":"dark"}""")));
+
+            result = await call.Sideband.NextToolResult(cancellationToken);
+            Assert.AreEqual("call-6", (string?)result["item"]!["call_id"]);
+            Assert.Contains("changed", (string?)result["item"]!["output"] ?? "", StringComparison.OrdinalIgnoreCase, $"The tool went to the connection the call started with: {result}");
+        }
+
+        // ---- The call the provider ends is hung up ----
+        call.Sideband.End();
+        await call.HungUp.Task.WaitAsync(TimeSpan.FromSeconds(10), cancellationToken);
+
+        // ---- So is one still open when the app stops ----
+        await Start(client, cancellationToken);
+        var openCall = realtime.Calls.Last();
+
+        await server.ApiApp.StopAsync(cancellationToken);
+        await openCall.HungUp.Task.WaitAsync(TimeSpan.FromSeconds(10), cancellationToken);
+    }
+}

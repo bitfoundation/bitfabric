@@ -23,8 +23,10 @@ public partial class UserSessionsRetentionJobRunner
         var maxAge = (long)serverApiSettings.Identity.RefreshTokenExpiration.TotalSeconds;
         var oauthMaxAge = (long)serverApiSettings.OAuth.RefreshTokenExpiration.TotalSeconds;
 
+        // A subquery rather than us.OAuthGrant: the navigation becomes a join, EF then deletes by ids selected from
+        // UserSessions itself, and MySQL refuses a delete that reads its own table (error 1093).
         var deletedCount = await dbContext.UserSessions
-            .Where(us => (now - (us.RenewedOn ?? us.StartedOn)) > (us.OAuthGrant == null ? maxAge : oauthMaxAge))
+            .Where(us => (now - (us.RenewedOn ?? us.StartedOn)) > (dbContext.OAuthGrants.Any(grant => grant.UserSessionId == us.Id) ? oauthMaxAge : maxAge))
             .ExecuteDeleteAsync(cancellationToken);
 
         if (deletedCount > 0)

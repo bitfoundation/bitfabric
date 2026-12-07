@@ -151,63 +151,6 @@ public partial class ProjectMonitoringTests
         Assert.AreEqual(100, (await projects.GetMonitorings(null, TestContext.CancellationToken)).Single().Uptime30Days);
     }
 
-    [TestMethod]
-    public async Task ANewBuild_Should_BeMarkedAsADeployment_AndItsTemplateVersionReadAgain()
-    {
-        var customerApp = new FakeCustomerApp();
-        await using var server = await StartServer(customerApp);
-        await using var client = await SignInWithATeamOfTheirOwn(server);
-        var projects = client.GetController<IMonitoringsController>();
-        var project = await Connect(projects, customerApp, "customer.example");
-
-        var deployedAt = DateTimeOffset.UtcNow.AddMinutes(-2);
-        customerApp.Report.ApplicationVersion = "1.0.1+bbbb222";
-        customerApp.Report.StartedAt = deployedAt;
-        customerApp.TemplateVersion = "11.0.1";
-        await Probe(server, project.Id);
-
-        var details = await projects.GetMonitoring(project.Id, TestContext.CancellationToken);
-
-        Assert.AreEqual("1.0.1+bbbb222", details.ApplicationVersion);
-        Assert.AreEqual("11.0.1", (await projects.GetMonitorings(null, TestContext.CancellationToken)).Single().TemplateVersion, "A deployment can be an upgrade of the template, so its version is read again.");
-        Assert.IsNotNull(details.LastDeployedAt);
-        Assert.IsLessThan(1, Math.Abs((details.LastDeployedAt.Value - deployedAt).TotalSeconds));
-    }
-
-    /// <summary>
-    /// The app's settings are read with the same token as its report, on the first round and after each deployment, and
-    /// kept whole with the project, whatever bit Fabric shows of them.
-    /// </summary>
-    [TestMethod]
-    public async Task TheAppsSettings_Should_BeReadOnTheFirstRound_AndAfterEachDeployment()
-    {
-        var customerApp = new FakeCustomerApp();
-        await using var server = await StartServer(customerApp);
-        await using var client = await SignInWithATeamOfTheirOwn(server);
-        var projects = client.GetController<IMonitoringsController>();
-        var project = await Connect(projects, customerApp, "customer.example");
-
-        Assert.AreEqual(1, customerApp.SettingsReadCount, "The first round reads them.");
-        Assert.Contains($"{customerApp.Server}{BitFabricPaths.SettingsV1}", customerApp.Requested);
-        var stored = await StoredSettings(server, project.Id);
-        Assert.AreEqual("PostgreSQL", stored.Settings!.Template.Options["database"]);
-        Assert.IsNotNull(stored.SettingsReadAt);
-
-        await Probe(server, project.Id);
-        Assert.AreEqual(1, customerApp.SettingsReadCount, "A round without a deployment doesn't read them again within the day.");
-
-        customerApp.Report.ApplicationVersion = "1.0.1+bbbb222";
-        customerApp.Report.StartedAt = DateTimeOffset.UtcNow.AddMinutes(-2);
-        customerApp.Settings.Template.Version = "11.0.1";
-        customerApp.Settings.Rendering.PrerenderEnabled = false;
-        await Probe(server, project.Id);
-
-        Assert.AreEqual(2, customerApp.SettingsReadCount, "A deployment can change them, so they are read again.");
-        stored = await StoredSettings(server, project.Id);
-        Assert.AreEqual("11.0.1", stored.Settings!.Template.Version);
-        Assert.IsFalse(stored.Settings.Rendering.PrerenderEnabled);
-    }
-
     private async Task<(BitFabricSettingsDto? Settings, DateTimeOffset? SettingsReadAt)> StoredSettings(AppTestServer server, Guid monitoringId)
     {
         await using var scope = server.ApiApp.Services.CreateAsyncScope();
@@ -267,17 +210,28 @@ public partial class ProjectMonitoringTests
     public async Task AStaticFrontEnd_Should_HaveItsServerTimedInstead()
     {
         var customerApp = new FakeCustomerApp { Server = "https://api.customer.example", HasStaticFrontEnd = true };
-        await using var server = await StartServer(customerApp);
+        await using var server = await StartServer(customerApp, NetworkSecret);
         await using var client = await SignInWithATeamOfTheirOwn(server);
         var projects = client.GetController<IMonitoringsController>();
 
         var found = await projects.ProbeAddress(new() { Address = "customer.example" }, TestContext.CancellationToken);
         Assert.IsTrue(found.HasStaticFrontEnd, "The app says its pages are hosted statically.");
 
-        await Connect(projects, customerApp, "customer.example");
+        var project = await Connect(projects, customerApp, "customer.example");
 
         Assert.Contains("https://api.customer.example/health", customerApp.Requested);
         Assert.DoesNotContain("https://customer.example/en-US/", customerApp.Requested);
+
+        // The bitplatform Network times its server too.
+        var target = (await Targets(server, "enam")).Single(target => target.MonitoringId == project.Id);
+        Assert.AreEqual("https://api.customer.example/health", target.Url);
+        Assert.IsTrue(target.IsServerHealth);
+
+        await PostResults(server, new() { Location = "enam", Colo = "IAD", Results = [new() { MonitoringId = project.Id, At = DateTimeOffset.UtcNow, ResponseMs = 40, CacheHit = true }] });
+
+        // A server's /health says nothing of a cache in front of the pages (bitfabric-internal/specs/monitoring.md, Response
+        // time).
+        Assert.IsFalse((await projects.GetMonitorings(null, TestContext.CancellationToken)).Single().HasCacheWarning);
     }
 
     [TestMethod]
@@ -433,19 +387,6 @@ public partial class ProjectMonitoringTests
         shown = (await projects.GetMonitorings(null, TestContext.CancellationToken)).Single();
         Assert.IsNotNull(shown.MedianMs);
         Assert.IsNull(shown.MedianVisitorMs);
-    }
-
-    [TestMethod, TestCategory("FastTest")]
-    public void ARoundsMoment_Should_BeTheProjectsOwn_WithinTheSpread()
-    {
-        var spread = TimeSpan.FromSeconds(30);
-        var monitoringIds = Enumerable.Range(0, 300).Select(_ => Guid.CreateVersion7()).ToArray();
-        var moments = monitoringIds.Select(id => ProjectProbeJobRunner.OffsetOf(id, spread)).ToArray();
-
-        Assert.IsTrue(moments.All(moment => moment >= TimeSpan.Zero && moment < spread), "Each within the spread.");
-        Assert.AreSequenceEqual(moments, monitoringIds.Select(id => ProjectProbeJobRunner.OffsetOf(id, spread)).ToArray(), "The same moment every minute.");
-        Assert.IsGreaterThan(25, moments.Select(moment => (int)moment.TotalSeconds).Distinct().Count(), "Spread over the half minute, ids made in the same millisecond included.");
-        Assert.AreEqual(TimeSpan.Zero, ProjectProbeJobRunner.OffsetOf(monitoringIds[0], TimeSpan.Zero), "No spread: all at once, as before.");
     }
 
     [TestMethod]

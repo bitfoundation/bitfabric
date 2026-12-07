@@ -6,21 +6,17 @@
     font-size: $bit-typography-fs-sm;
 }
 
-// The arrows point the way the text reads, in either direction
-::deep .for-back-icon,
-::deep .for-forward-icon {
+// The arrows point the way the text reads, in either direction, by their FlipRtl
+.for ::deep .for-back-icon,
+.for ::deep .for-forward-icon {
     vertical-align: -.125em;
-
-    &:dir(rtl) {
-        transform: scaleX(-1);
-    }
 }
 
-::deep .for-back-icon {
+.for ::deep .for-back-icon {
     margin-inline-end: .375rem;
 }
 
-::deep .for-forward-icon {
+.for ::deep .for-forward-icon {
     margin-inline-start: .25rem;
 }
 
@@ -97,7 +93,7 @@
     min-width: 0;
 }
 
-.for-line-label {
+::deep .for-line-label {
     font-weight: $bit-typography-fw-semibold;
 }
 
@@ -250,7 +246,7 @@
     text-wrap: pretty;
 }
 
-::deep .for-card-link {
+.for ::deep .for-card-link {
     margin-top: .25rem;
     font-weight: $bit-typography-fw-medium;
 }

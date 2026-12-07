@@ -1,0 +1,183 @@
+using FluentStorage.Storage;
+using System.IO.Compression;
+using System.Text.Json.Nodes;
+using Bit.Fabric.Server.Api.Features.PersonalData;
+using Bit.Fabric.Server.Api.Features.Identity.OAuth.Models;
+using Bit.Fabric.Shared.Features.PushNotification;
+using Bit.Fabric.Server.Api.Features.Tenants;
+
+namespace Bit.Fabric.Tests.Features.Identity;
+
+/// <summary>
+/// A user downloads everything the app holds about her, after the step-up code: every store the app keeps her data in,
+/// each saying why it is kept and for how long, her picture itself, the apps she gave access, and no credential. Deleting
+/// her account then leaves none of it behind.
+/// </summary>
+[TestClass]
+public class PersonalDataExportAndErasureTests
+{
+    public TestContext TestContext { get; set; } = default!;
+
+    [TestMethod]
+    public async Task PersonalDataExportAndErasure()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        await server.Build().Start(cancellationToken);
+
+        await using var client = server.CreateAppClient();
+        var (email, userId) = await TestAccountUtils.CreateAndSignIn(client, cancellationToken);
+        var httpClient = client.HttpClient;
+
+        // A stolen token can't download a copy of her whole identity: the export asks for the step-up code.
+        await Assert.ThrowsExactlyAsync<ForbiddenException>(() => httpClient.GetAsync(IUserController.ExportPersonalDataUri, cancellationToken));
+
+        // Something in every store: her picture, an app she authorized, and what the project's options add.
+        using (var uploaded = await Upload(httpClient, "UploadUserProfileImage")) { }
+
+        var authorizedClientId = $"https://export-test.example/{Guid.NewGuid():N}";
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            await dbContext.UserSessions.AddAsync(new UserSession
+            {
+                Id = Guid.CreateSequentialGuid(),
+                UserId = userId,
+                StartedOn = DateTimeOffset.UtcNow.ToUnixTimeSeconds(),
+                OAuthGrant = new OAuthGrant
+                {
+                    ClientId = authorizedClientId,
+                    ClientName = "Some MCP client",
+                    Scope = "dev-mcp",
+                    Resource = "https://export-test.example/dev-mcp",
+                    RefreshTokenId = Guid.CreateVersion7()
+                }
+            }, cancellationToken);
+
+            var tenant = new Tenant { Id = Guid.NewGuid(), Name = $"t-{Guid.NewGuid():N}"[..12], Title = "Export test" };
+            await dbContext.Tenants.AddAsync(tenant, cancellationToken);
+            await dbContext.TenantMemberships.AddAsync(new TenantMembership { Id = Guid.NewGuid(), TenantId = tenant.Id, UserId = userId, AcceptedOn = DateTimeOffset.UtcNow }, cancellationToken);
+
+            await dbContext.SaveChangesAsync(cancellationToken);
+        }
+
+        // No column records who sent a picture to the chatbot, so it is outside her stores: the export names it as the
+        // exception, and only the retention job deletes it.
+        Guid aiChatImageId;
+        using (var uploaded = await Upload(httpClient, "UploadAiChatImage"))
+        {
+            aiChatImageId = Guid.Parse((await uploaded.Content.ReadAsStringAsync(cancellationToken)).Trim('"'));
+        }
+
+        // Two-factor on, so there is an authenticator key to withhold and to erase. Signing in with both factors is the
+        // step-up the export asks for.
+        var authenticatorKey = await TestAccountUtils.EnableTwoFactorAndSignInWithIt(client, email, userId, cancellationToken);
+
+        // Her phone, subscribed from the session it is signed in with now: signing in again signed the earlier one out,
+        // and the app subscribes a device again for the session that replaces it.
+        var pushDeviceId = Guid.CreateVersion7().ToString();
+        await client.GetController<IPushNotificationController>().Subscribe(new() { DeviceId = pushDeviceId, Platform = "fcmV1", PushChannel = Guid.CreateVersion7().ToString() }, cancellationToken);
+
+        using var export = await httpClient.GetAsync(IUserController.ExportPersonalDataUri, cancellationToken);
+        export.EnsureSuccessStatusCode();
+
+        Assert.IsNotNull(export.Content.Headers.ContentType);
+        Assert.AreEqual("application/zip", export.Content.Headers.ContentType.MediaType);
+        Assert.IsNotNull(export.Headers.CacheControl);
+        Assert.IsTrue(export.Headers.CacheControl.NoStore, "Something on the way back may keep a copy of her identity.");
+
+        using var archive = new ZipArchive(new MemoryStream(await export.Content.ReadAsByteArrayAsync(cancellationToken)), ZipArchiveMode.Read);
+        using var dataReader = new StreamReader(archive.GetEntry("data.json")!.Open());
+        var dataJson = await dataReader.ReadToEndAsync(cancellationToken);
+        var sections = JsonNode.Parse(dataJson)!["sections"]!.AsObject();
+
+        // A section for every store the project keeps personal data in, each saying why, for how long, who else gets it,
+        // and how a deletion reaches it.
+        string[] sources;
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            sources = scope.ServiceProvider.GetServices<IPersonalDataSource>().OrderBy(source => source.Order).Select(source => source.Key).ToArray();
+        }
+
+        Assert.AreSequenceEqual(sources, sections.Select(section => section.Key));
+
+        foreach (var (key, section) in sections)
+        {
+            Assert.IsFalse(string.IsNullOrWhiteSpace(section!["purpose"]?.GetValue<string>()), $"'{key}' doesn't say why it is kept.");
+            Assert.IsFalse(string.IsNullOrWhiteSpace(section["retention"]?.GetValue<string>()), $"'{key}' doesn't say how long it is kept.");
+            Assert.IsNotNull(section["recipients"]?.AsArray(), $"'{key}' doesn't say who else receives it.");
+            Assert.IsNotNull(section["erasurePath"], $"'{key}' doesn't say how a deletion reaches it.");
+        }
+
+        Assert.AreEqual(email, sections["account"]!["data"]!["email"]!.GetValue<string>(), ignoreCase: true);
+
+        // Her picture itself, in both sizes, in the format it is stored in, not only a row describing it.
+        foreach (var file in (string[])["files/attachments/UserProfileImageSmall.webp", "files/attachments/UserProfileImageOriginal.webp"])
+        {
+            Assert.IsGreaterThan(0, archive.GetEntry(file)?.Length ?? 0, $"{file} isn't in the export.");
+        }
+
+        // The app she authorized, by name and what it may do, apart from her own devices.
+        var authorizedApp = sections["sessions"]!["data"]!.AsArray().SingleOrDefault(session => session!["authorizedApplication"]?.GetValue<string>() == authorizedClientId);
+        Assert.IsNotNull(authorizedApp, "The app she authorized isn't in the export.");
+        Assert.AreEqual("Some MCP client", authorizedApp["authorizedApplicationName"]!.GetValue<string>());
+        Assert.AreEqual("dev-mcp", authorizedApp["authorizedScope"]!.GetValue<string>());
+
+        // Nothing she signs in with leaves in the export.
+        foreach (var credential in (string[])["passwordHash", "securityStamp", "concurrencyStamp", "p256dh", authenticatorKey.Replace(" ", "")])
+        {
+            Assert.DoesNotContain(credential, dataJson, StringComparison.OrdinalIgnoreCase);
+        }
+
+        Assert.DoesNotContain(aiChatImageId.ToString(), dataJson);
+
+        // Deleting the account leaves nothing of it behind: no row, no session, no picture anyone could fetch by her id,
+        // no authenticator key, and no device that still receives pushes.
+        string[] pictureBlobs;
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            pictureBlobs = await scope.ServiceProvider.GetRequiredService<AppDbContext>().Attachments
+                .Where(attachment => attachment.Id == userId && attachment.Path != null).Select(attachment => attachment.Path!).ToArrayAsync(cancellationToken);
+        }
+
+        Assert.IsNotEmpty(pictureBlobs);
+
+        await client.GetController<IUserController>().Delete(cancellationToken);
+
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            var store = scope.ServiceProvider.GetRequiredService<IStore>();
+
+            Assert.IsFalse(await dbContext.Users.IgnoreQueryFilters().AnyAsync(user => user.Id == userId, cancellationToken), "The account survived its deletion.");
+            Assert.IsFalse(await dbContext.UserSessions.IgnoreQueryFilters().AnyAsync(session => session.UserId == userId, cancellationToken), "A session survived the deletion.");
+            Assert.IsFalse(await dbContext.UserTokens.IgnoreQueryFilters().AnyAsync(token => token.UserId == userId, cancellationToken), "The authenticator key survived the deletion.");
+            Assert.IsFalse(await dbContext.Attachments.IgnoreQueryFilters().AnyAsync(attachment => attachment.Id == userId, cancellationToken), "Her picture's rows survived the deletion.");
+
+            foreach (var blob in pictureBlobs)
+            {
+                Assert.IsFalse(await store.ObjectExists(blob, cancellationToken), $"{blob} is still served to anyone who knows her id.");
+            }
+
+            Assert.IsFalse(await dbContext.PushNotificationSubscriptions.IgnoreQueryFilters().AnyAsync(subscription => subscription.DeviceId == pushDeviceId, cancellationToken), "Her phone still receives pushes.");
+
+            Assert.IsFalse(await dbContext.TenantMemberships.IgnoreQueryFilters().AnyAsync(membership => membership.UserId == userId, cancellationToken), "Her tenant membership survived the deletion.");
+
+            Assert.IsTrue(await dbContext.Attachments.IgnoreQueryFilters().AnyAsync(attachment => attachment.Id == aiChatImageId, cancellationToken), "The chatbot picture, which nothing ties to her, was deleted with her.");
+        }
+    }
+
+    private async Task<HttpResponseMessage> Upload(HttpClient httpClient, string action)
+    {
+        using var form = new MultipartFormDataContent();
+        using var picture = new ByteArrayContent(TestImageFactory.Solid(TestImageFactory.Red, 512, 512));
+        picture.Headers.ContentType = new("image/png");
+        form.Add(picture, "file", "picture.png");
+
+        var response = await httpClient.PostAsync($"api/v1/Attachment/{action}", form, TestContext.CancellationToken);
+        response.EnsureSuccessStatusCode();
+
+        return response;
+    }
+}

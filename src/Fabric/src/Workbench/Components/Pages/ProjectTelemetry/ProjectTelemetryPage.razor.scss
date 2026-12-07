@@ -229,7 +229,7 @@
 }
 
 // ---- The cards: four columns on a desktop, two on a tablet and a phone; a card spans 1, 2 or all of them.
-::deep .grid,
+::deep .card-grid,
 .grid {
     gap: 0.875rem;
     display: grid;
@@ -340,7 +340,7 @@
 }
 
 // ---- Arranging: the cards wait to be dragged, and the hidden ones wait at the end.
-.editing ::deep .grid {
+.editing ::deep .card-grid {
     padding: 0.5rem;
     border-radius: $bit-shape-radius-surface;
     background-color: color-mix(in srgb, #{$bit-color-primary} 4%, transparent);
