@@ -38,7 +38,7 @@
 
     RenderFragment<CompareSubject> cardLink = page => @<BitLink Href="@CultureInfoManager.GetCurrentCultureUrl(page.Url)" Class="cmp-card-link">
         @Localizer[nameof(AppStrings.CompareSeeComparison)]
-        <BitIcon IconName="@BitIconName.Forward" Class="cmp-forward-icon" />
+        <BitIcon IconName="@BitIconName.Forward" FlipRtl Class="cmp-forward-icon" />
     </BitLink>;
 }
 
@@ -53,7 +53,7 @@
     {
         <nav class="cmp-crumbs" aria-label="@Localizer[nameof(AppStrings.Compare)]">
             <BitLink Href="@HubUrl">
-                <BitIcon IconName="@BitIconName.Back" Class="cmp-back-icon" />
+                <BitIcon IconName="@BitIconName.Back" FlipRtl Class="cmp-back-icon" />
                 @Localizer[nameof(AppStrings.CompareAllComparisons)]
             </BitLink>
         </nav>

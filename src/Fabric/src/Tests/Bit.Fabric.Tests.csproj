@@ -12,6 +12,8 @@
         <PackageReference Include="Aspire.Hosting.Testing" />
         <PackageReference Include="Bit.BlazorES2019" />
         <PackageReference Include="FakeItEasy" />
+        <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
+        <PackageReference Include="Otp.NET" />
         <PackageReference Include="Microsoft.Playwright.MSTest.v4" />
         <PackageReference Include="bunit" />
         <PackageReference Include="MSTest" />
@@ -55,6 +57,7 @@
         <Using Include="Microsoft.Playwright" />
         <Using Include="Microsoft.Playwright.MSTest" />
         <Using Include="FakeItEasy" />
+        <Using Include="Bit.Fabric.Tests.Infrastructure.Components" />
     </ItemGroup>
 
 </Project>

@@ -33,6 +33,14 @@ public partial class ProjectMonitoringTests
         customerApp.Settings.Rendering.BlazorMode = "BlazorServer";
         await Probe(server, project.Id);
 
+        // The project's page names the build that runs and when it went out, and its card the template it upgraded to,
+        // which is read again on each deployment (Sales read "made with —" after its upgrade, 2026-11-13).
+        var details = await projects.GetMonitoring(project.Id, TestContext.CancellationToken);
+        Assert.AreEqual("1.0.1+bbbb222", details.ApplicationVersion);
+        Assert.IsNotNull(details.LastDeployedAt);
+        Assert.IsLessThan(1, Math.Abs((details.LastDeployedAt.Value - deployedAt).TotalSeconds));
+        Assert.AreEqual("11.0.1", (await projects.GetMonitorings(null, TestContext.CancellationToken)).Single().TemplateVersion);
+
         // A restart of the same build is no deployment.
         customerApp.Report.StartedAt = DateTimeOffset.UtcNow.AddMinutes(-1);
         await Probe(server, project.Id);

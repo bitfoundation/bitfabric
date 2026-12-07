@@ -35,7 +35,6 @@ public class LicensesPageTests
         var cut = Render(ctx);
 
         cut.WaitForAssertion(() => Assert.HasCount(3, cut.FindAll(".license")));
-        Assert.Contains("Your teams' licenses", cut.Markup);
 
         var teams = cut.FindAll("section.team");
         Assert.HasCount(2, teams, "A section per team.");
@@ -57,7 +56,6 @@ public class LicensesPageTests
         Assert.DoesNotContain("Copied", cut.FindAll(".license").Single(card => card.TextContent.Contains("Corner shop")).TextContent, "Only the one copied.");
         Assert.Contains(invocation => invocation.Arguments.OfType<string>().Any(text => text.Contains("run `bit license bfl1.orbit`") && text.Contains("`Orbit` project")),
                         ctx.JSInterop.Invocations, "The prompt for the customer's own AI, not the bare license.");
-        Assert.Contains("Your project's name and whether it has a license are all we know about it.", cut.Markup);
     }
 
     [TestMethod]

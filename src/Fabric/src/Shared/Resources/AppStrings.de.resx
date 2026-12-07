@@ -7657,101 +7657,8 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="OAuthScopeBitFabricSettings" xml:space="preserve">
     <value>Lesen, welche Funktionen und Einstellungen dieser Bereitstellung aktiviert und deaktiviert sind, niemals ein Geheimnis.</value>
   </data>
-  <data name="OAuthErrorAccountChanged" xml:space="preserve">
-    <value>Sie haben das Konto gewechselt, nachdem diese Anfrage angezeigt wurde. Prüfen Sie sie erneut, bevor Sie sie autorisieren.</value>
-  </data>
   <data name="NewProjectReleaseNew" xml:space="preserve">
     <value>Neu</value>
-  </data>
-  <data name="NewProjectReleaseTitle" xml:space="preserve">
-    <value>bit Fabric 11 ist erschienen</value>
-  </data>
-  <data name="NewProjectReleaseLead" xml:space="preserve">
-    <value>Was diese Version Neues für dich bringt, in Kürze.</value>
-  </data>
-  <data name="NewProjectReleaseGroupBuild" xml:space="preserve">
-    <value>Starten und Bauen</value>
-  </data>
-  <data name="NewProjectReleaseGroupLive" xml:space="preserve">
-    <value>Live gehen und gesund bleiben</value>
-  </data>
-  <data name="NewProjectReleaseGroupApp" xml:space="preserve">
-    <value>In deiner App</value>
-  </data>
-  <data name="NewProjectReleaseWorkbench" xml:space="preserve">
-    <value>Jede Seite sehen, bevor sie gebaut wird</value>
-  </data>
-  <data name="NewProjectReleaseWorkbenchText" xml:space="preserve">
-    <value>Die Workbench deines Projekts zeigt jede Seite deiner App auf Telefonen, Tablets und Desktops, mit Beispieldaten, in jedem Design und jeder Sprache. Kommentiere direkt auf dem Bildschirm, und deine KI greift es auf.</value>
-  </data>
-  <data name="NewProjectReleaseProgress" xml:space="preserve">
-    <value>Deine KI hält dich auf dem Laufenden</value>
-  </data>
-  <data name="NewProjectReleaseProgressText" xml:space="preserve">
-    <value>Verfolge ihre langen Aufgaben auf der Fortschrittsseite und beantworte ihre Fragen mit einem Klick oder per Sprache. Wenn sich eine Antwort leichter zeigen als lesen lässt, zeigt sie dir ein Board.</value>
-  </data>
-  <data name="NewProjectReleaseBring" xml:space="preserve">
-    <value>Bring mit, was du schon hast</value>
-  </data>
-  <data name="NewProjectReleaseBringText" xml:space="preserve">
-    <value>Deine KI kann deine bestehende App übernehmen und ihr Aussehen von einer Live-Website oder einem Figma-Design übernehmen.</value>
-  </data>
-  <data name="NewProjectReleaseSetup" xml:space="preserve">
-    <value>Die Einrichtung wird für dich erledigt</value>
-  </data>
-  <data name="NewProjectReleaseSetupText" xml:space="preserve">
-    <value>Die Schlüssel und Zertifikate für Push-Benachrichtigungen, Android und Apple, ganz ohne Mac, und deine GitHub-Einstellungen werden für dich erstellt. Auf einem anderen Computer richtet eine Zeile dein Projekt erneut ein.</value>
-  </data>
-  <data name="NewProjectReleaseLive" xml:space="preserve">
-    <value>Günstig live gehen</value>
-  </data>
-  <data name="NewProjectReleaseLiveText" xml:space="preserve">
-    <value>Gib deiner KI Zugriff auf einen günstigen Linux-Server, und sie liefert deine App dorthin aus, sicher und ohne Ausfallzeit, oder zu Azure, AWS oder einem anderen Hoster.</value>
-  </data>
-  <data name="NewProjectReleaseProduction" xml:space="preserve">
-    <value>Die Produktion ändert sich nur, wenn du es sagst</value>
-  </data>
-  <data name="NewProjectReleaseProductionText" xml:space="preserve">
-    <value>Das Mergen einer Änderung veröffentlicht nichts. Wenn du um ein Release bittest, veröffentlicht deine KI genau diese Version, vorher getestet, und die Rückkehr zu einer früheren Version ist ein einziger Befehl.</value>
-  </data>
-  <data name="NewProjectReleaseScans" xml:space="preserve">
-    <value>Nach jedem Deployment geprüft</value>
-  </data>
-  <data name="NewProjectReleaseScansText" xml:space="preserve">
-    <value>Schalte es ein, und bit Fabric prüft nach jedem Deployment Sicherheit, Geschwindigkeit, SEO und Barrierefreiheit deiner App, mit einer Lösung, die deine KI für jeden Fund anwendet.</value>
-  </data>
-  <data name="NewProjectReleaseUp" xml:space="preserve">
-    <value>Immer erreichbar, und du erfährst es zuerst</value>
-  </data>
-  <data name="NewProjectReleaseUpText" xml:space="preserve">
-    <value>bit Fabric prüft jede Minute jeden Teil deiner Live-App, misst die Ladezeit ihrer Startseite von den Orten aus, an denen deine Besucher sind, und sagt es dir zuerst, per Push, E-Mail, SMS, Slack, Teams oder Discord. Deine Kunden bekommen eine Statusseite unter deiner eigenen Domain, und deine App sagt es ihnen selbst.</value>
-  </data>
-  <data name="NewProjectReleaseWebsite" xml:space="preserve">
-    <value>Eine Website für deine App</value>
-  </data>
-  <data name="NewProjectReleaseWebsiteText" xml:space="preserve">
-    <value>Eine Landingpage mit neun Beispielen, eines pro Branche, einer Warteliste vor dem Start und Store-Badges danach. Sie erreicht 100 von 100 Punkten bei Barrierefreiheit, SEO und Performance.</value>
-  </data>
-  <data name="NewProjectReleaseChat" xml:space="preserve">
-    <value>Ein KI-Chat mit allem, was du erwartest</value>
-  </data>
-  <data name="NewProjectReleaseChatText" xml:space="preserve">
-    <value>Der KI-Chat deiner App streamt seine Antworten, fragt nach, bevor er handelt, nimmt Diktate an und liest seine Antworten vor.</value>
-  </data>
-  <data name="NewProjectReleaseBetter" xml:space="preserve">
-    <value>Es wird immer besser</value>
-  </data>
-  <data name="NewProjectReleaseBetterText" xml:space="preserve">
-    <value>Neue Releases kommen mit einem Skill in dein Projekt, samt ihren Verbesserungen bei Sicherheit, Geschwindigkeit und Funktionen, und deine KI liest immer die Dokumentation dessen, worauf deine App läuft.</value>
-  </data>
-  <data name="NewProjectReleaseSafe" xml:space="preserve">
-    <value>Schneller und sicherer</value>
-  </data>
-  <data name="NewProjectReleaseSafeText" xml:space="preserve">
-    <value>Apps starten schneller, hochgeladene Bilder werden sicherer verarbeitet, und Sitzungen, Abmeldung und die UI-Komponenten wurden Sicherheitsprüfungen unterzogen, wobei alles Gefundene behoben wurde.</value>
-  </data>
-  <data name="NewProjectReleaseStart" xml:space="preserve">
-    <value>Mein Projekt starten</value>
   </data>
   <data name="NewProjectPrivacy" xml:space="preserve">
     <value>Kein Konto erforderlich. Der Code deines Projekts, seine Daten, seine Benutzer und seine Prompts erreichen bit Fabric grundsätzlich nie.</value>
@@ -11842,27 +11749,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="MonitoringNoEnvironmentYet" xml:space="preserve">
     <value>Noch keine Umgebung</value>
   </data>
-  <data name="MonitoringItsPeople" xml:space="preserve">
-    <value>Seine Personen</value>
-  </data>
-  <data name="MonitoringItsPeopleHelp" xml:space="preserve">
-    <value>Wer an diesem Projekt arbeitet. Das ganze Team sieht es weiterhin; wenn du jemanden entfernst, enden hier seine Alarme.</value>
-  </data>
-  <data name="MonitoringLoadingItsPeople" xml:space="preserve">
-    <value>Seine Personen werden geladen</value>
-  </data>
-  <data name="MonitoringGetsItsAlerts" xml:space="preserve">
-    <value>Bekommt seine Alarme</value>
-  </data>
-  <data name="MonitoringWorksOnIt" xml:space="preserve">
-    <value>Arbeitet daran</value>
-  </data>
-  <data name="MonitoringInTheTeam" xml:space="preserve">
-    <value>Im Team</value>
-  </data>
-  <data name="MonitoringTakeOff" xml:space="preserve">
-    <value>Entfernen</value>
-  </data>
   <data name="MonitoringEnvironments" xml:space="preserve">
     <value>Umgebungen</value>
   </data>
@@ -11919,9 +11805,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   </data>
   <data name="MonitoringEnvironmentTaken" xml:space="preserve">
     <value>Dieses Projekt hat bereits eine Umgebung namens {0}.</value>
-  </data>
-  <data name="ProjectsOnlyTeamMembers" xml:space="preserve">
-    <value>Nur wer dem Team beigetreten ist, kann an seinen Projekten arbeiten.</value>
   </data>
   <data name="GrowthTitle" xml:space="preserve">
     <value>Wachstum</value>

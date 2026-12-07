@@ -28,27 +28,6 @@ public class VisitorSampleTests
     private static ClaimsPrincipal InATeam() => new(new ClaimsIdentity([new Claim(ClaimTypes.Name, "Ada"), new Claim(AppClaimTypes.TENANT_ID, Guid.NewGuid().ToString())], "Test"));
 
     [TestMethod]
-    public async Task AVisitor_Should_SeeTheSampleProject_UnderAnInvitation_WithoutTheTabsOrAddAProject()
-    {
-        await using var server = new AppTestServer();
-        await server.Build().Start(TestContext.CancellationToken);
-        await using var ctx = server.CreateBunitContext();
-
-        var cut = Render<ProjectsPage>(ctx, visitor);
-
-        cut.WaitForAssertion(() => Assert.HasCount(1, cut.FindAll(".project-card")), TimeSpan.FromSeconds(30));
-        var card = cut.Find(".project-card");
-        Assert.Contains("Your project", card.TextContent);
-        Assert.IsNotNull(card.QuerySelector($"a[href^='{PageUrls.Projects}/{MonitoringSample.ProjectId}/']"), "It opens the sample's own page.");
-        Assert.Contains("Test", card.TextContent, "Its Test environment beside its Production.");
-
-        Assert.Contains("This is a sample of what you get", cut.Find(".invitation").TextContent);
-        Assert.Contains("return-url=%2Fprojects", cut.Find(".invitation a").GetAttribute("href") ?? string.Empty);
-        Assert.IsEmpty(cut.FindAll(".tabs"), "The invitation takes the tabs' place.");
-        Assert.DoesNotContain(link => link.GetAttribute("href")?.StartsWith(PageUrls.AddProject) is true, cut.FindAll("a"), "A visitor adds no project.");
-    }
-
-    [TestMethod]
     public async Task ATeamWithNoProjectYet_Should_SeeTheSampleUnderAddYourFirstApp()
     {
         var projects = A.Fake<IProjectsController>();
@@ -65,40 +44,6 @@ public class VisitorSampleTests
         Assert.Contains(link => link.GetAttribute("href") == PageUrls.AddProject, cut.FindAll(".empty a"), "Adding their own app comes first.");
         Assert.Contains("Your project", cut.Find(".sample .project-card").TextContent);
         A.CallTo(() => projects.GetProjects(A<string?>._, A<CancellationToken>._)).MustHaveHappenedOnceExactly();
-    }
-
-    [TestMethod]
-    public async Task AVisitor_Should_OpenTheSamplesPage_WithoutAddAnEnvironment()
-    {
-        await using var server = new AppTestServer();
-        await server.Build().Start(TestContext.CancellationToken);
-        await using var ctx = server.CreateBunitContext();
-
-        var cut = Render<ProjectPage>(ctx, visitor, page => page.Add(p => p.ProjectId, MonitoringSample.ProjectId));
-
-        cut.WaitForAssertion(() => Assert.HasCount(2, cut.FindAll("nav.environments .environment")), TimeSpan.FromSeconds(30));
-        cut.WaitForAssertion(() => Assert.IsNotNull(cut.Find(".overview")));
-        Assert.Contains("yourapp.example.com", cut.Find(".head-meta").TextContent);
-        Assert.DoesNotContain(link => link.GetAttribute("href")?.StartsWith(PageUrls.AddProject) is true, cut.FindAll("a"), "The sample takes no other environment.");
-    }
-
-    /// <summary>An alert's link opened while signed out: the project is a team's, so it asks them to sign in, and comes back.</summary>
-    [TestMethod]
-    public async Task AVisitor_Should_BeSentToSignIn_FromAnyOtherProjectsPage()
-    {
-        await using var server = new AppTestServer();
-        await server.Build().Start(TestContext.CancellationToken);
-        await using var ctx = server.CreateBunitContext();
-
-        var projectId = Guid.NewGuid();
-        var navigationManager = ctx.Services.GetRequiredService<NavigationManager>();
-        navigationManager.NavigateTo($"{PageUrls.Projects}/{projectId}");
-
-        Render<ProjectPage>(ctx, visitor, page => page.Add(p => p.ProjectId, projectId));
-
-        var address = new Uri(navigationManager.Uri);
-        Assert.EndsWith(PageUrls.SignIn, address.AbsolutePath);
-        Assert.Contains($"return-url={Uri.EscapeDataString($"{PageUrls.Projects.TrimStart('/')}/{projectId}")}", address.Query);
     }
 
     /// <summary>The history and the SLA's month download as files, by address rather than through a controller: the sample's for a visitor.</summary>

@@ -33,10 +33,9 @@ public partial class ShowMessageNotificationUITests : AppPageTest
             };
             """);
 
-        // A user of its own, so its session's connection is the only one the message can reach. A new user has no full
-        // name, so the header shows the e-mail.
-        var email = await TestUsers.SignUp(server, TestContext.CancellationToken);
-        await SignInPanelUtils.SignIn(Page, server, email, TestUsers.Password, email);
+        // A per-test account, so its session's connection is the only one the message can reach.
+        var email = MagicLinkSignInUtils.NewTestEmail();
+        await MagicLinkSignInUtils.SignInViaMagicLinkOtp(Page, server, email, TestContext.CancellationToken);
 
         var connectionId = await WaitForSignalRConnection(server, email, TestContext.CancellationToken);
 
@@ -51,7 +50,7 @@ public partial class ShowMessageNotificationUITests : AppPageTest
     }
 
     /// <summary>
-    /// The user's session gets its connection id once its hub has connected and signed in (See
+    /// The account's session gets its connection id once its hub has connected and signed in (See
     /// AppHub.ChangeAuthenticationStateImplementation). SignalR traffic is invisible to Playwright, so the database is
     /// read until it's there.
     /// </summary>

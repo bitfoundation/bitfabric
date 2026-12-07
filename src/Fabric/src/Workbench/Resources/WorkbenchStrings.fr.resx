@@ -153,6 +153,9 @@
     <data name="NoChrome" xml:space="preserve">
         <value>Sans cadre d’application</value>
     </data>
+    <data name="ThemeLight" xml:space="preserve">
+        <value>Clair</value>
+    </data>
     <data name="ThemeDark" xml:space="preserve">
         <value>Sombre</value>
     </data>
@@ -161,6 +164,12 @@
     </data>
     <data name="DataLive" xml:space="preserve">
         <value>Données</value>
+    </data>
+    <data name="DataLoading" xml:space="preserve">
+        <value>Chargement</value>
+    </data>
+    <data name="DataEmpty" xml:space="preserve">
+        <value>Vide</value>
     </data>
     <data name="DataError" xml:space="preserve">
         <value>Erreur</value>
@@ -888,6 +897,9 @@
     <data name="CalendarPreviousButtonTitle" xml:space="preserve">
         <value>Précédent</value>
     </data>
+    <data name="CalendarNextButtonTitle" xml:space="preserve">
+        <value>Suivant</value>
+    </data>
     <data name="CalendarPreviousMonthAriaLabel" xml:space="preserve">
         <value>Mois précédent</value>
     </data>
@@ -1256,6 +1268,9 @@
     </data>
     <data name="CalendarResourceLabel" xml:space="preserve">
         <value>Ressource</value>
+    </data>
+    <data name="CalendarResourceColumnHeader" xml:space="preserve">
+        <value>Équipe</value>
     </data>
     <data name="CalendarNoResourceLabel" xml:space="preserve">
         <value>Non attribué</value>
@@ -4397,6 +4412,63 @@
     </data>
     <data name="ProgressReport" xml:space="preserve">
         <value>Rapport</value>
+    </data>
+    <data name="Boards" xml:space="preserve">
+        <value>Tableaux</value>
+    </data>
+    <data name="BoardsLead" xml:space="preserve">
+        <value>Ce que votre agent vous montre en page plutôt qu’en longue réponse : un parcours dessiné, des options côte à côte, des chiffres à essayer.</value>
+    </data>
+    <data name="BoardsEmpty" xml:space="preserve">
+        <value>Pas encore de tableau. Demandez-en un à votre agent, et il apparaîtra ici.</value>
+    </data>
+    <data name="BoardNotFound" xml:space="preserve">
+        <value>Aucun tableau à cette adresse.</value>
+    </data>
+    <data name="BoardSubmitRegion" xml:space="preserve">
+        <value>Vos choix</value>
+    </data>
+    <data name="BoardSubmit" xml:space="preserve">
+        <value>Envoyer</value>
+    </data>
+    <data name="BoardSubmitAgain" xml:space="preserve">
+        <value>Envoyer à nouveau</value>
+    </data>
+    <data name="BoardSubmitted" xml:space="preserve">
+        <value>Envoyé</value>
+    </data>
+    <data name="BoardPicksSaved" xml:space="preserve">
+        <value>Vos choix sont enregistrés au fur et à mesure. Envoyez-les quand vous avez terminé.</value>
+    </data>
+    <data name="BoardPicksSubmittedAt" xml:space="preserve">
+        <value>Envoyé à {0}.</value>
+    </data>
+    <data name="BoardPicksChangedSince" xml:space="preserve">
+        <value>Modifié depuis votre envoi à {0}.</value>
+    </data>
+    <data name="BoardPicksSent" xml:space="preserve">
+        <value>Transmis à {0}.</value>
+    </data>
+    <data name="BoardPicksNobodyTold" xml:space="preserve">
+        <value>Personne ne les attendait.</value>
+    </data>
+    <data name="BoardSubmitFailed" xml:space="preserve">
+        <value>Échec de l’envoi. Réessayez.</value>
+    </data>
+    <data name="HomeBoardsTitle" xml:space="preserve">
+        <value>Des tableaux, pas des murs de texte</value>
+    </data>
+    <data name="HomeBoardsPointDiagram" xml:space="preserve">
+        <value>Un parcours ou une architecture, dessinés et animés</value>
+    </data>
+    <data name="HomeBoardsPointCompare" xml:space="preserve">
+        <value>Des options côte à côte, d’un coup d’œil</value>
+    </data>
+    <data name="HomeBoardsPointTry" xml:space="preserve">
+        <value>Des chiffres à essayer, comme une calculatrice</value>
+    </data>
+    <data name="HomeBoardsOpen" xml:space="preserve">
+        <value>Ouvrir les tableaux</value>
     </data>
     <data name="PosNoDataYet" xml:space="preserve">
         <value>Rien pour l’instant</value>

@@ -153,6 +153,9 @@
     <data name="NoChrome" xml:space="preserve">
         <value>بدون إطار التطبيق</value>
     </data>
+    <data name="ThemeLight" xml:space="preserve">
+        <value>فاتح</value>
+    </data>
     <data name="ThemeDark" xml:space="preserve">
         <value>داكن</value>
     </data>
@@ -161,6 +164,12 @@
     </data>
     <data name="DataLive" xml:space="preserve">
         <value>بيانات</value>
+    </data>
+    <data name="DataLoading" xml:space="preserve">
+        <value>قيد التحميل</value>
+    </data>
+    <data name="DataEmpty" xml:space="preserve">
+        <value>فارغ</value>
     </data>
     <data name="DataError" xml:space="preserve">
         <value>خطأ</value>
@@ -888,6 +897,9 @@
     <data name="CalendarPreviousButtonTitle" xml:space="preserve">
         <value>السابق</value>
     </data>
+    <data name="CalendarNextButtonTitle" xml:space="preserve">
+        <value>التالي</value>
+    </data>
     <data name="CalendarPreviousMonthAriaLabel" xml:space="preserve">
         <value>الشهر السابق</value>
     </data>
@@ -1256,6 +1268,9 @@
     </data>
     <data name="CalendarResourceLabel" xml:space="preserve">
         <value>المورد</value>
+    </data>
+    <data name="CalendarResourceColumnHeader" xml:space="preserve">
+        <value>الفريق</value>
     </data>
     <data name="CalendarNoResourceLabel" xml:space="preserve">
         <value>غير مُعيَّن</value>
@@ -4397,6 +4412,63 @@
     </data>
     <data name="ProgressReport" xml:space="preserve">
         <value>التقرير</value>
+    </data>
+    <data name="Boards" xml:space="preserve">
+        <value>اللوحات</value>
+    </data>
+    <data name="BoardsLead" xml:space="preserve">
+        <value>ما يعرضه عليك وكيلك في صفحة بدل جواب طويل: مسار مرسوم، وخيارات جنبًا إلى جنب، وأرقام تجرّبها.</value>
+    </data>
+    <data name="BoardsEmpty" xml:space="preserve">
+        <value>لا توجد لوحات بعد. اطلب واحدة من وكيلك، وستظهر هنا.</value>
+    </data>
+    <data name="BoardNotFound" xml:space="preserve">
+        <value>لا توجد لوحة على هذا العنوان.</value>
+    </data>
+    <data name="BoardSubmitRegion" xml:space="preserve">
+        <value>اختياراتك</value>
+    </data>
+    <data name="BoardSubmit" xml:space="preserve">
+        <value>إرسال</value>
+    </data>
+    <data name="BoardSubmitAgain" xml:space="preserve">
+        <value>إرسال مجددًا</value>
+    </data>
+    <data name="BoardSubmitted" xml:space="preserve">
+        <value>تم الإرسال</value>
+    </data>
+    <data name="BoardPicksSaved" xml:space="preserve">
+        <value>تُحفظ اختياراتك أولًا بأول. أرسلها عندما تنتهي.</value>
+    </data>
+    <data name="BoardPicksSubmittedAt" xml:space="preserve">
+        <value>أُرسلت في {0}.</value>
+    </data>
+    <data name="BoardPicksChangedSince" xml:space="preserve">
+        <value>تغيّرت منذ أن أرسلتها في {0}.</value>
+    </data>
+    <data name="BoardPicksSent" xml:space="preserve">
+        <value>أُرسلت إلى {0}.</value>
+    </data>
+    <data name="BoardPicksNobodyTold" xml:space="preserve">
+        <value>لم يكن أحد بانتظارها.</value>
+    </data>
+    <data name="BoardSubmitFailed" xml:space="preserve">
+        <value>تعذّر الإرسال. حاول مرة أخرى.</value>
+    </data>
+    <data name="HomeBoardsTitle" xml:space="preserve">
+        <value>لوحات بدل جدران من النص</value>
+    </data>
+    <data name="HomeBoardsPointDiagram" xml:space="preserve">
+        <value>مسار أو بنية، مرسومة ومتحركة</value>
+    </data>
+    <data name="HomeBoardsPointCompare" xml:space="preserve">
+        <value>خيارات جنبًا إلى جنب، بنظرة واحدة</value>
+    </data>
+    <data name="HomeBoardsPointTry" xml:space="preserve">
+        <value>أرقام تجرّبها، مثل آلة حاسبة</value>
+    </data>
+    <data name="HomeBoardsOpen" xml:space="preserve">
+        <value>افتح اللوحات</value>
     </data>
     <data name="PosNoDataYet" xml:space="preserve">
         <value>لا يوجد شيء بعد</value>

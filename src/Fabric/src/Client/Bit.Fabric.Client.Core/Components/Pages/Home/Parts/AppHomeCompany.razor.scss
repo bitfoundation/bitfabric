@@ -70,7 +70,7 @@
 }
 
 // The co-founders as numbered lines of links, under a line set apart from the numbers above
-.ahco-founders-title {
+::deep .ahco-founders-title {
     margin: 0;
     padding-top: 1rem;
     border-top: 1px solid $bit-color-border-secondary;

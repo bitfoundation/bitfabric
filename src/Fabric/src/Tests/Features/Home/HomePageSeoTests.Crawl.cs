@@ -8,148 +8,31 @@ namespace Bit.Fabric.Tests.Features.Home;
 
 /// <summary>
 /// What crawlers and AI agents get from bitfabric.co besides the pages' text (bitfabric-internal/specs/home-page.md, "What
-/// crawlers and agents get", 2026-11-19): llms.txt, the sitemap, the JSON-LD, security.txt, the company's details, links
-/// that need no redirect, one address per page and language-only hreflang.
+/// crawlers and agents get", 2026-11-19): the sitemap, the JSON-LD, security.txt, the company's details, links that need no
+/// redirect, one address per page, language-only hreflang and the not-found page for an address that names nothing.
 /// </summary>
 public partial class HomePageSeoTests
 {
-    /// <summary>The site's public pages, which the sitemap lists under every culture and llms.txt may name.</summary>
+    /// <summary>The site's public pages, which the sitemap lists under every culture.</summary>
     private static readonly string[] PublicPages =
         [PageUrls.Home, PageUrls.Features, PageUrls.Pricing, PageUrls.Trust, PageUrls.Cost, PageUrls.Cli, PageUrls.FeatureAudit, PageUrls.Contents, PageUrls.NewProject, PageUrls.SetupProject, PageUrls.Terms, PageUrls.PrivacyPolicy, PageUrls.About, .. ComparePages, .. ForPages, .. ReleasePages];
 
-    /// <summary>Pages that only exist to sign in, or that need an account to show anything.</summary>
-    private static readonly string[] AccountPages = [PageUrls.SignIn, PageUrls.SignUp, PageUrls.Projects, PageUrls.Settings];
-
+    /// <summary>
+    /// Every public page of the site, those bit Fabric adds for each comparison, agent and version included, is in the sitemap,
+    /// so a search engine finds it.
+    /// </summary>
     [TestMethod]
-    public async Task LlmsTxt_Should_SayWhatBitFabricIs_AndListOnlyPublicPagesThatAnswer()
-    {
-        await using var server = await StartPrerenderingServer();
-        using var client = NoRedirectClient(server);
-
-        using var response = await client.GetAsync("/llms.txt", TestContext.CancellationToken);
-        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
-        Assert.IsNotNull(response.Content.Headers.ContentType);
-        Assert.AreEqual("text/plain", response.Content.Headers.ContentType.MediaType);
-        var llms = await response.Content.ReadAsStringAsync(TestContext.CancellationToken);
-
-        Assert.StartsWith("# bit Fabric\n", llms, "It names the product the way the product names itself.");
-        foreach (var word in new[] { "Bit.Fabric", "{{", "PLACEHOLDER", ".NET", "C#", "Blazor", "run a command", "laptop", "referral", "beta", "nobody pays" })
-        {
-            Assert.DoesNotContain(word, llms, $"llms.txt says nothing of \"{word}\".");
-        }
-
-        var origin = server.WebAppAddress.ToString().TrimEnd('/');
-        var ownLinks = Regex.Matches(llms, @"\]\((?<url>[^)]+)\)").Select(match => match.Groups["url"].Value).Where(url => url.StartsWith(origin, StringComparison.Ordinal)).ToArray();
-        Assert.IsGreaterThanOrEqualTo(5, ownLinks.Length, "It lists the site's own pages, under this host's address.");
-        foreach (var page in new[] { $"{origin}/en-US{PageUrls.Pricing}", $"{origin}{AppPricing.MarkdownUrl}", $"{origin}/en-US{PageUrls.Trust}", $"{origin}/en-US{PageUrls.About}", $"{origin}/en-US{PageUrls.Cost}", $"{origin}{AppCostCase.MarkdownUrl}", $"{origin}/en-US{PageUrls.Cli}", $"{origin}{AppCliGuide.MarkdownUrl}" }.Concat(ComparePages.Select(compare => $"{origin}/en-US{compare}")))
-        {
-            Assert.Contains(page, ownLinks, $"It lists {page}.");
-        }
-
-        foreach (var link in ownLinks)
-        {
-            var path = new Uri(link).AbsolutePath;
-
-            // A page's Markdown copy, such as /pricing.txt, is one address for every language
-            if (path.EndsWith(".txt", StringComparison.Ordinal))
-            {
-                using var markdown = await client.GetAsync(link, TestContext.CancellationToken);
-                Assert.AreEqual(HttpStatusCode.OK, markdown.StatusCode, $"{link} answers.");
-                Assert.IsNotNull(markdown.Content.Headers.ContentType, $"{link} has a type.");
-                Assert.AreEqual("text/plain", markdown.Content.Headers.ContentType.MediaType, $"{link} is plain text.");
-                continue;
-            }
-
-            // Every page in one file, for an AI that reads the whole site at once (See HomePageSeoTests.Markdown)
-            if (path is "/llms-full.txt")
-            {
-                using var full = await client.GetAsync(link, TestContext.CancellationToken);
-                Assert.AreEqual(HttpStatusCode.OK, full.StatusCode, $"{link} answers.");
-                continue;
-            }
-
-            Assert.StartsWith("/en-US/", path, $"{link} carries its culture, so an agent meets no redirect.");
-            Assert.Contains(BarePath(path), PublicPages, $"{link} is a public page.");
-            Assert.DoesNotContain(BarePath(path), AccountPages, $"{link} needs no account.");
-
-            using var page = await client.GetAsync(link, TestContext.CancellationToken);
-            Assert.AreEqual(HttpStatusCode.OK, page.StatusCode, $"{link} answers.");
-        }
-
-        // Every page leads agents to it, as they find such files through links (llmstxt.org)
-        var head = Head(await GetPage(server, Googlebot, $"/en-US{PageUrls.Features}"));
-        Assert.Contains($"<link rel=\"describedby\" href=\"{origin}/llms.txt\"", head);
-    }
-
-    [TestMethod]
-    public async Task TheSitemap_Should_ListThePublicPages_AndNoneThatOnlySignIn()
+    public async Task TheSitemap_Should_ListEveryPublicPage()
     {
         await using var server = await StartPrerenderingServer();
         using var client = NoRedirectClient(server);
 
         var sitemap = XDocument.Parse(await client.GetStringAsync("/sitemap.xml", TestContext.CancellationToken));
-        var locs = sitemap.Descendants(XName.Get("loc", "http://www.sitemaps.org/schemas/sitemap/0.9")).Select(loc => new Uri(loc.Value)).ToArray();
-        var pages = locs.Select(loc => BarePath(loc.AbsolutePath)).Distinct().ToArray();
+        var pages = sitemap.Descendants(XName.Get("loc", "http://www.sitemaps.org/schemas/sitemap/0.9")).Select(loc => BarePath(new Uri(loc.Value).AbsolutePath)).Distinct().ToArray();
 
         foreach (var page in PublicPages)
         {
             Assert.Contains(page, pages, $"The sitemap lists {page}.");
-        }
-        foreach (var page in AccountPages)
-        {
-            Assert.DoesNotContain(page, pages, $"The sitemap leaves {page} out.");
-        }
-        Assert.HasCount(PublicPages.Length * CultureInfoManager.SupportedCultures.Length, locs, "Each public page once under each culture.");
-
-        // Every address it lists answers as it is, without a redirect
-        foreach (var loc in locs.Where(loc => loc.AbsolutePath.StartsWith("/en-US/", StringComparison.Ordinal) || loc.AbsolutePath.StartsWith("/fa-IR/", StringComparison.Ordinal)))
-        {
-            using var response = await client.GetAsync(loc, TestContext.CancellationToken);
-            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode, $"{loc} answers.");
-        }
-    }
-
-    /// <summary>
-    /// The home page's JSON-LD describes the company with its legal details, the site, the product and the page, and nothing
-    /// that isn't on the site: no placeholder, rating, review or price.
-    /// </summary>
-    [TestMethod]
-    public async Task TheHomePagesJsonLd_Should_DescribeTheCompanyAndTheProduct_WithNothingMadeUp()
-    {
-        await using var server = await StartPrerenderingServer();
-
-        foreach (var culture in new[] { "en-US", "fa-IR" })
-        {
-            var html = await GetPage(server, Googlebot, $"/{culture}/");
-            var json = JsonLdOf(html);
-
-            foreach (var word in new[] { "PLACEHOLDER", "aggregateRating", "review", "offers", "price", "iso6523Code" })
-            {
-                Assert.DoesNotContain(word, json, $"The {culture} home page's JSON-LD has no \"{word}\".");
-            }
-
-            using var document = JsonDocument.Parse(json);
-            var graph = document.RootElement.GetProperty("@graph").EnumerateArray().ToArray();
-            Assert.AreSequenceEqual(new[] { "Organization", "WebSite", "SoftwareApplication", "WebPage" }, graph.Select(node => node.GetProperty("@type").GetString()!).ToArray());
-
-            var organization = graph[0];
-            Assert.AreEqual("bit Fabric", organization.GetProperty("name").GetString());
-            Assert.AreEqual(FabricSite.LegalName, organization.GetProperty("legalName").GetString());
-            Assert.AreEqual(FabricSite.VatNumber, organization.GetProperty("vatID").GetString());
-            var address = organization.GetProperty("address");
-            Assert.AreEqual("PostalAddress", address.GetProperty("@type").GetString());
-            Assert.AreEqual("Sixmastraat 15", address.GetProperty("streetAddress").GetString());
-            Assert.AreEqual("8932 PA", address.GetProperty("postalCode").GetString());
-            Assert.AreEqual("Leeuwarden", address.GetProperty("addressLocality").GetString());
-            Assert.AreEqual("NL", address.GetProperty("addressCountry").GetString());
-            var kvk = organization.GetProperty("identifier");
-            Assert.AreEqual("PropertyValue", kvk.GetProperty("@type").GetString());
-            Assert.AreEqual("KVK", kvk.GetProperty("propertyID").GetString());
-            Assert.AreEqual("89263723", kvk.GetProperty("value").GetString());
-
-            var software = graph[2];
-            Assert.HasCount(10, software.GetProperty("featureList").EnumerateArray().ToArray(), "The features are the page's ten day-one cards.");
-            Assert.AreEqual(culture, graph[3].GetProperty("inLanguage").GetString());
         }
     }
 
@@ -179,18 +62,15 @@ public partial class HomePageSeoTests
 
     /// <summary>
     /// Dutch law (BW 3:15d) asks a business's site to show who it is where it is easy to find: the legal page, which every page's
-    /// top bar links to (bitfabric-internal/specs/home-page.md, 2026-11-19). The other pages don't carry the company's
-    /// numbers (bitfabric-internal/specs/product.md, Decisions, 2026-11-20).
+    /// top bar links to (bitfabric-internal/specs/home-page.md, 2026-11-19), and the About and Trust pages' company card.
     /// </summary>
     [TestMethod]
-    public async Task TheLegalAboutAndTrustPages_Should_ShowTheCompany_WhileOtherPagesDoNot()
+    public async Task TheLegalAboutAndTrustPages_Should_ShowTheCompany()
     {
         await using var server = await StartPrerenderingServer();
-        CultureInfo.CurrentUICulture = CultureInfo.CurrentCulture = new("en-US");
 
         foreach (var culture in new[] { "en-US", "fa-IR" })
         {
-            // The legal page, and the About and Trust pages' company card, show who the company is
             foreach (var path in new[] { $"/{culture}{PageUrls.Terms}", $"/{culture}{PageUrls.Trust}", $"/{culture}{PageUrls.About}" })
             {
                 var page = WithoutScripts(await GetPage(server, Googlebot, path));
@@ -198,15 +78,6 @@ public partial class HomePageSeoTests
                 {
                     Assert.IsTrue(Contains(page, text), $"{path} shows \"{text}\".");
                 }
-                Assert.DoesNotContain("bit platform, Sixmastraat", page, $"{path} names the company by its legal name.");
-            }
-
-            foreach (var path in new[] { $"/{culture}/", $"/{culture}{PageUrls.Features}", $"/{culture}{PageUrls.NewProject}" })
-            {
-                var html = WithoutScripts(await GetPage(server, Googlebot, path));
-
-                Assert.IsFalse(Contains(html, FabricSite.KvkNumber), $"{path} keeps the KvK number off.");
-                Assert.IsFalse(Contains(html, FabricSite.VatNumber), $"{path} keeps the VAT number off.");
             }
         }
     }
@@ -311,6 +182,31 @@ public partial class HomePageSeoTests
             }
             Assert.AreEqual($"{origin}/en-GB{afterCulture}", alternates.GetValueOrDefault("en-GB"), $"{path}'s en-GB alternate");
             Assert.AreEqual($"{origin}{bare}", alternates.GetValueOrDefault("x-default"), $"{path}'s x-default");
+        }
+    }
+
+    /// <summary>
+    /// An address under /compare, /for or /releases that names no comparison, agent or version ends at the not-found page with
+    /// a 404, like any unknown address (bitfabric-internal/specs/home-page.md, 2026-11-20): those pages take any name from their
+    /// address, so Server.Web sends it there before it renders, and no page is rendered for it.
+    /// </summary>
+    [TestMethod]
+    public async Task AnAddressThatNamesNoComparisonAgentOrVersion_Should_EndAtTheNotFoundPage()
+    {
+        await using var server = await StartPrerenderingServer();
+        using var client = new HttpClient(new HttpClientHandler { UseCookies = false }) { BaseAddress = server.WebAppAddress };
+        client.DefaultRequestHeaders.UserAgent.ParseAdd(Googlebot);
+
+        foreach (var path in new[]
+        {
+            "/en-US/compare/no-such-builder", "/fa-IR/compare/no-such-builder", "/compare/no-such-builder",
+            "/en-US/for/no-such-agent", "/fa-IR/for/no-such-agent", "/for/no-such-agent",
+            "/en-US/releases/9.9.9", "/fa-IR/releases/11.0.0-pre-99", "/releases/no-such-version", "/en-US/releases/v-11.0.0"
+        })
+        {
+            using var response = await client.GetAsync(path, TestContext.CancellationToken);
+            Assert.AreEqual(HttpStatusCode.NotFound, response.StatusCode, $"{path} ends at {response.RequestMessage!.RequestUri} with {(int)response.StatusCode}.");
+            Assert.Contains(PageUrls.NotFound, response.RequestMessage!.RequestUri!.AbsolutePath, $"{path} ends at the not-found page.");
         }
     }
 

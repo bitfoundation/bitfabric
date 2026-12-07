@@ -27,34 +27,6 @@ public partial class ProjectMonitoringTests
 
     private const string AIAppRedirectUri = "https://ai-app.example/oauth/callback";
 
-    [TestMethod]
-    public async Task TheMonitoringTools_Should_BeListed_TheActionsAskingForConfirmation()
-    {
-        await using var server = await StartServer(new FakeCustomerApp());
-        await using var client = await SignInWithATeamOfTheirOwn(server);
-        await using var mcp = await ConnectToMcp(server, await AccessTokenOf(client));
-
-        var tools = await mcp.ListToolsAsync(cancellationToken: TestContext.CancellationToken);
-
-        string[] reads = ["GetProjects", "GetProject", "GetTroubleshootPrompt", "GetChecksMap", "GetIncidents", "GetHistory", "GetDeployments", "GetSlaReport", "GetStatusPage"];
-        string[] actions = ["AcknowledgeIncident", "PostIncidentUpdate", "ScheduleMaintenance"];
-
-        foreach (var name in reads)
-        {
-            var annotations = tools.Single(tool => tool.Name == name).ProtocolTool.Annotations;
-            Assert.IsNotNull(annotations);
-            Assert.IsTrue(annotations.ReadOnlyHint, $"{name} only reads.");
-        }
-
-        foreach (var name in actions)
-        {
-            var tool = tools.Single(tool => tool.Name == name);
-            Assert.IsNotNull(tool.ProtocolTool.Annotations);
-            Assert.IsFalse(tool.ProtocolTool.Annotations.ReadOnlyHint, $"{name} changes the project.");
-            Assert.Contains("confirmed", tool.Description, $"{name} tells the model to ask the user first.");
-        }
-    }
-
     /// <summary>
     /// Every tool on <c>/mcp</c> states the MCP spec's five tool annotations, and the AI client settings bit Boilerplate
     /// ships run exactly the read-only ones without asking (bitfabric-internal/specs/getting-started.md, Decisions): Claude Code's

@@ -27,10 +27,20 @@ public partial class ProjectsUITests : AppPageTest
         await Expect(invitation.GetByRole(AriaRole.Heading, new() { Name = "This is a sample of what you get" })).ToBeVisibleAsync();
         await Expect(invitation.GetByRole(AriaRole.Link, new() { Name = "Sign in" })).ToHaveAttributeAsync("href", new Regex("return-url=%2Fprojects"));
         await Expect(Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.MonitoringAddAProject })).ToHaveCountAsync(0);
+        // The invitation takes the tabs' place.
+        await Expect(Page.Locator(".tabs")).ToHaveCountAsync(0);
+
+        // One sample card, "Your project", its Test environment beside its Production.
+        var card = Page.Locator(".project-card");
+        await Expect(card).ToHaveCountAsync(1);
+        await Expect(card).ToContainTextAsync("Your project");
+        await Expect(card).ToContainTextAsync("Test");
 
         await Page.Locator(".project-card .card-link").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.Projects}/{MonitoringSample.ProjectId}/"));
         await Expect(Page.Locator(".overview")).ToBeVisibleAsync();
+        await Expect(Page.Locator("nav.environments .environment")).ToHaveCountAsync(2);
+        await Expect(Page.Locator(".head-meta").First).ToContainTextAsync("yourapp.example.com");
 
         (string Tab, string Shows)[] tabs =
         [

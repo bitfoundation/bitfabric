@@ -54,7 +54,7 @@ public static class PlaywrightPageExtensions
             try
             {
                 await page.WaitForFunctionAsync(
-                    "() => [...document.querySelectorAll('*')].some(e => e.getAttributeNames().some(n => n.startsWith('_bl_')))",
+                    isBlazorInteractiveScript,
                     null,
                     // Long enough for a cold WebAssembly boot: a shorter wait would expire on a loaded runner exactly
                     // when it is needed most.
@@ -64,7 +64,15 @@ public static class PlaywrightPageExtensions
             {
             }
         }
+
+        /// <summary>
+        /// Whether Blazor's interactive renderer has attached to the document (See <see cref="WaitForBlazorInteractive"/>), for
+        /// a test whose last step only holds if the app started, such as one that finds nothing wrong in what the app did.
+        /// </summary>
+        public Task<bool> IsBlazorInteractive() => page.EvaluateAsync<bool>(isBlazorInteractiveScript);
     }
+
+    private const string isBlazorInteractiveScript = "() => [...document.querySelectorAll('*')].some(e => e.getAttributeNames().some(n => n.startsWith('_bl_')))";
 
     // The exact message shape events.ts listens for; it hands anything with this key to App.publishMessage.
     private const string publishNavigateToScript = $$"""

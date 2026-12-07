@@ -91,6 +91,8 @@ public partial class Acknowledgements
         new("FakeItEasy", "https://fakeiteasy.github.io", "https://github.com/FakeItEasy/FakeItEasy", "MIT"),
         new("bUnit", "https://bunit.dev", "https://github.com/bUnit-dev/bUnit", "MIT"),
         new("EF Core Tools (dotnet-ef)", "https://learn.microsoft.com/ef/core/cli/dotnet", "https://github.com/dotnet/efcore", "MIT"),
+        new("Microsoft.Extensions.TimeProvider.Testing", "https://github.com/dotnet/extensions", "https://github.com/dotnet/extensions", "MIT"),
+        new("Otp.NET", "https://github.com/kspearrin/Otp.NET", "https://github.com/kspearrin/Otp.NET", "MIT"),
     ];
 
     /// <summary>

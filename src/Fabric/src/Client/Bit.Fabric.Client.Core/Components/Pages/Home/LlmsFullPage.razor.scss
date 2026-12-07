@@ -45,7 +45,7 @@
     flex-direction: column;
 }
 
-.lf-none {
+::deep .lf-none {
     padding: 1rem;
     border-radius: $bit-shape-radius-surface;
     background-color: $bit-color-background-primary;

@@ -23,7 +23,7 @@ public static partial class SitemapPages
         // only exists to sign in or needs an account to show anything (See NotInSitemapAttribute).
         .Where(url => PageUrls.NotInSitemapUrls.Contains(url) is false)
         .Concat(ReleaseNotesCatalog.All.Select(notes => PageUrls.Release(notes.Version)))
-        .Distinct()];
+        .Distinct(StringComparer.OrdinalIgnoreCase)];
 
     [GeneratedRegex(@"\{.*?\}")]
     private static partial Regex RouteRegex();

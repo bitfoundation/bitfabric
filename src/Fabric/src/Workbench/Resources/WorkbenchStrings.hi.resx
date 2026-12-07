@@ -153,6 +153,9 @@
     <data name="NoChrome" xml:space="preserve">
         <value>ऐप फ़्रेम के बिना</value>
     </data>
+    <data name="ThemeLight" xml:space="preserve">
+        <value>लाइट</value>
+    </data>
     <data name="ThemeDark" xml:space="preserve">
         <value>डार्क</value>
     </data>
@@ -161,6 +164,12 @@
     </data>
     <data name="DataLive" xml:space="preserve">
         <value>डेटा</value>
+    </data>
+    <data name="DataLoading" xml:space="preserve">
+        <value>लोड हो रहा है</value>
+    </data>
+    <data name="DataEmpty" xml:space="preserve">
+        <value>खाली</value>
     </data>
     <data name="DataError" xml:space="preserve">
         <value>त्रुटि</value>
@@ -888,6 +897,9 @@
     <data name="CalendarPreviousButtonTitle" xml:space="preserve">
         <value>पिछला</value>
     </data>
+    <data name="CalendarNextButtonTitle" xml:space="preserve">
+        <value>अगला</value>
+    </data>
     <data name="CalendarPreviousMonthAriaLabel" xml:space="preserve">
         <value>पिछला महीना</value>
     </data>
@@ -1256,6 +1268,9 @@
     </data>
     <data name="CalendarResourceLabel" xml:space="preserve">
         <value>रिसोर्स</value>
+    </data>
+    <data name="CalendarResourceColumnHeader" xml:space="preserve">
+        <value>स्टाफ़</value>
     </data>
     <data name="CalendarNoResourceLabel" xml:space="preserve">
         <value>असाइन नहीं</value>
@@ -4397,6 +4412,63 @@
     </data>
     <data name="ProgressReport" xml:space="preserve">
         <value>रिपोर्ट</value>
+    </data>
+    <data name="Boards" xml:space="preserve">
+        <value>बोर्ड</value>
+    </data>
+    <data name="BoardsLead" xml:space="preserve">
+        <value>आपका एजेंट लंबे जवाब के बजाय पेज के रूप में जो दिखाता है: खींचा हुआ फ़्लो, आमने-सामने विकल्प, आज़माने के लिए आँकड़े।</value>
+    </data>
+    <data name="BoardsEmpty" xml:space="preserve">
+        <value>अभी कोई बोर्ड नहीं है। अपने एजेंट से एक माँगें, और वह यहाँ दिखेगा।</value>
+    </data>
+    <data name="BoardNotFound" xml:space="preserve">
+        <value>इस पते पर कोई बोर्ड नहीं है।</value>
+    </data>
+    <data name="BoardSubmitRegion" xml:space="preserve">
+        <value>आपके चुनाव</value>
+    </data>
+    <data name="BoardSubmit" xml:space="preserve">
+        <value>भेजें</value>
+    </data>
+    <data name="BoardSubmitAgain" xml:space="preserve">
+        <value>फिर से भेजें</value>
+    </data>
+    <data name="BoardSubmitted" xml:space="preserve">
+        <value>भेज दिया</value>
+    </data>
+    <data name="BoardPicksSaved" xml:space="preserve">
+        <value>आपके चुनाव साथ-साथ सहेजे जाते हैं। पूरा होने पर उन्हें भेजें।</value>
+    </data>
+    <data name="BoardPicksSubmittedAt" xml:space="preserve">
+        <value>{0} पर भेजा गया।</value>
+    </data>
+    <data name="BoardPicksChangedSince" xml:space="preserve">
+        <value>{0} पर भेजने के बाद बदला गया।</value>
+    </data>
+    <data name="BoardPicksSent" xml:space="preserve">
+        <value>{0} को भेजा गया।</value>
+    </data>
+    <data name="BoardPicksNobodyTold" xml:space="preserve">
+        <value>कोई इनका इंतज़ार नहीं कर रहा था।</value>
+    </data>
+    <data name="BoardSubmitFailed" xml:space="preserve">
+        <value>भेजा नहीं जा सका। फिर से कोशिश करें।</value>
+    </data>
+    <data name="HomeBoardsTitle" xml:space="preserve">
+        <value>टेक्स्ट की दीवार नहीं, बोर्ड</value>
+    </data>
+    <data name="HomeBoardsPointDiagram" xml:space="preserve">
+        <value>खींचा हुआ और चलता हुआ फ़्लो या आर्किटेक्चर</value>
+    </data>
+    <data name="HomeBoardsPointCompare" xml:space="preserve">
+        <value>विकल्प आमने-सामने, एक नज़र में</value>
+    </data>
+    <data name="HomeBoardsPointTry" xml:space="preserve">
+        <value>आज़माने लायक आँकड़े, कैलकुलेटर की तरह</value>
+    </data>
+    <data name="HomeBoardsOpen" xml:space="preserve">
+        <value>बोर्ड खोलें</value>
     </data>
     <data name="PosNoDataYet" xml:space="preserve">
         <value>अभी यहाँ कुछ नहीं है</value>

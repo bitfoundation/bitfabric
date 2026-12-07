@@ -6,9 +6,9 @@ namespace Bit.Fabric.Tests.Features.Monitoring;
 /// <summary>
 /// The browser scans (bitfabric-internal/specs/scanners.md): Performance and Accessibility from bit Fabric's Lighthouse
 /// service, which FakeLighthouse stands in for with runs the real service recorded. A slow, inaccessible app against a good
-/// one, the pages and devices measured and the Core Web Vitals kept, one Chrome run a page for both kinds, an app Lighthouse
-/// can't load and a service that is down, and the tools on /mcp, for the caller's team only. When they run is the other
-/// scans' (ProjectMonitoringTests.Scans), which count these two kinds too.
+/// one, the pages and devices measured and the Core Web Vitals kept, one Chrome run a page for both kinds, and an app
+/// Lighthouse can't load and a service that is down. When they run, and their tools on /mcp, are the other scans'
+/// (ProjectMonitoringTests.Scans), which count these two kinds too.
 /// </summary>
 public partial class ProjectMonitoringTests
 {
@@ -132,46 +132,5 @@ public partial class ProjectMonitoringTests
         Assert.AreEqual(ProjectScanOutcome.Failed, latest.Single(scan => scan.Kind is ProjectScanKind.Performance).Outcome, "bit Fabric's own failure, not the app's.");
         Assert.IsNull(latest.Single(scan => scan.Kind is ProjectScanKind.Performance).Verdict);
         Assert.AreEqual(ProjectScanOutcome.Completed, latest.Single(scan => scan.Kind is ProjectScanKind.Seo).Outcome);
-    }
-
-    /// <summary>The scans' tools on /mcp give the browser scans' pages and Core Web Vitals, to the caller's team alone.</summary>
-    [TestMethod]
-    public async Task TheMcpTools_Should_ReturnTheCoreWebVitals_ToTheCallersTeamOnly()
-    {
-        var lighthouse = new FakeLighthouse { Recording = FakeLighthouse.SlowApp };
-        var customerApp = new FakeCustomerApp();
-        await using var server = await StartServer(customerApp, lighthouse: lighthouse);
-        await using var client = await SignInWithATeamOfTheirOwn(server);
-        var project = await Connect(client.GetController<IMonitoringsController>(), customerApp, "customer.example");
-        await RunQueuedScans(server, project.Id);
-
-        await using var mcp = await McpClientOf(server, client);
-
-        var tools = await mcp.ListToolsAsync(cancellationToken: TestContext.CancellationToken);
-        Assert.Contains("Core Web Vitals", tools.Single(tool => tool.Name == "GetProjectScans").Description!);
-
-        var latest = await Text(mcp, "GetProjectScans", new() { ["project"] = "customer.example" });
-        Assert.Contains("\"kind\": \"Performance\"", latest);
-        Assert.Contains("\"kind\": \"Accessibility\"", latest);
-        Assert.Contains("\"device\": \"Phone\"", latest);
-        Assert.Contains("\"device\": \"Computer\"", latest);
-        Assert.Contains("\"largestContentfulPaintMs\": 4475", latest);
-        Assert.Contains("\"timeToFirstByteMs\": 659", latest);
-        Assert.Contains("The main content takes 4.5 s to show on a phone", latest, "In the caller's language, from the finding's key.");
-        Assert.Contains("Buttons with no name for screen readers: 1", latest);
-
-        var history = await Text(mcp, "GetProjectScanHistory", new() { ["project"] = project.Id.ToString(), ["kind"] = "Performance" });
-        Assert.Contains("\"kind\": \"Performance\"", history);
-        Assert.DoesNotContain("\"kind\": \"Security\"", history);
-        Assert.Contains("\"largestContentfulPaintMs\"", history, "Each past run's vitals.");
-
-        await using var stranger = await SignInWithATeamOfTheirOwn(server);
-        await using var strangersMcp = await McpClientOf(server, stranger);
-        var strangers = await Text(strangersMcp, "GetProjectScans", new() { ["project"] = "customer.example" });
-        Assert.StartsWith("No project of the user's team matches", strangers);
-        Assert.DoesNotContain("largestContentfulPaintMs", strangers);
-
-        var performanceId = (await client.GetController<IProjectScansController>().GetScans(project.Id, TestContext.CancellationToken)).Latest.Single(scan => scan.Kind is ProjectScanKind.Performance).Id;
-        await Assert.ThrowsExactlyAsync<ResourceNotFoundException>(() => stranger.GetController<IProjectScansController>().GetScan(performanceId, TestContext.CancellationToken));
     }
 }

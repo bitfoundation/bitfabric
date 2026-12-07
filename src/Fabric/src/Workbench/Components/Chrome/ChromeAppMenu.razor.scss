@@ -58,6 +58,8 @@
         }
     }
 
+    // A long name, such as an email address, is cut short rather than pushing the bar past the screen
+    .menu-displayname,
     .current-tenant {
         display: block;
         max-width: 10rem;

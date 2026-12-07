@@ -153,6 +153,9 @@
     <data name="NoChrome" xml:space="preserve">
         <value>Ohne App-Rahmen</value>
     </data>
+    <data name="ThemeLight" xml:space="preserve">
+        <value>Hell</value>
+    </data>
     <data name="ThemeDark" xml:space="preserve">
         <value>Dunkel</value>
     </data>
@@ -161,6 +164,12 @@
     </data>
     <data name="DataLive" xml:space="preserve">
         <value>Daten</value>
+    </data>
+    <data name="DataLoading" xml:space="preserve">
+        <value>Lädt</value>
+    </data>
+    <data name="DataEmpty" xml:space="preserve">
+        <value>Leer</value>
     </data>
     <data name="DataError" xml:space="preserve">
         <value>Fehler</value>
@@ -888,6 +897,9 @@
     <data name="CalendarPreviousButtonTitle" xml:space="preserve">
         <value>Zurück</value>
     </data>
+    <data name="CalendarNextButtonTitle" xml:space="preserve">
+        <value>Weiter</value>
+    </data>
     <data name="CalendarPreviousMonthAriaLabel" xml:space="preserve">
         <value>Vorheriger Monat</value>
     </data>
@@ -1256,6 +1268,9 @@
     </data>
     <data name="CalendarResourceLabel" xml:space="preserve">
         <value>Ressource</value>
+    </data>
+    <data name="CalendarResourceColumnHeader" xml:space="preserve">
+        <value>Team</value>
     </data>
     <data name="CalendarNoResourceLabel" xml:space="preserve">
         <value>Nicht zugewiesen</value>
@@ -4397,6 +4412,63 @@
     </data>
     <data name="ProgressReport" xml:space="preserve">
         <value>Bericht</value>
+    </data>
+    <data name="Boards" xml:space="preserve">
+        <value>Boards</value>
+    </data>
+    <data name="BoardsLead" xml:space="preserve">
+        <value>Was Ihr Agent Ihnen als Seite zeigt statt als lange Antwort: ein gezeichneter Ablauf, Optionen nebeneinander, Zahlen zum Ausprobieren.</value>
+    </data>
+    <data name="BoardsEmpty" xml:space="preserve">
+        <value>Noch keine Boards. Fragen Sie Ihren Agenten nach einem, und es erscheint hier.</value>
+    </data>
+    <data name="BoardNotFound" xml:space="preserve">
+        <value>Unter dieser Adresse gibt es kein Board.</value>
+    </data>
+    <data name="BoardSubmitRegion" xml:space="preserve">
+        <value>Ihre Auswahl</value>
+    </data>
+    <data name="BoardSubmit" xml:space="preserve">
+        <value>Absenden</value>
+    </data>
+    <data name="BoardSubmitAgain" xml:space="preserve">
+        <value>Erneut absenden</value>
+    </data>
+    <data name="BoardSubmitted" xml:space="preserve">
+        <value>Abgesendet</value>
+    </data>
+    <data name="BoardPicksSaved" xml:space="preserve">
+        <value>Ihre Auswahl wird laufend gespeichert. Senden Sie sie ab, wenn Sie fertig sind.</value>
+    </data>
+    <data name="BoardPicksSubmittedAt" xml:space="preserve">
+        <value>Abgesendet um {0}.</value>
+    </data>
+    <data name="BoardPicksChangedSince" xml:space="preserve">
+        <value>Geändert, seit Sie um {0} abgesendet haben.</value>
+    </data>
+    <data name="BoardPicksSent" xml:space="preserve">
+        <value>An {0} gesendet.</value>
+    </data>
+    <data name="BoardPicksNobodyTold" xml:space="preserve">
+        <value>Niemand hat darauf gewartet.</value>
+    </data>
+    <data name="BoardSubmitFailed" xml:space="preserve">
+        <value>Absenden fehlgeschlagen. Versuchen Sie es erneut.</value>
+    </data>
+    <data name="HomeBoardsTitle" xml:space="preserve">
+        <value>Boards statt Textwände</value>
+    </data>
+    <data name="HomeBoardsPointDiagram" xml:space="preserve">
+        <value>Ein Ablauf oder eine Architektur, gezeichnet und in Bewegung</value>
+    </data>
+    <data name="HomeBoardsPointCompare" xml:space="preserve">
+        <value>Optionen nebeneinander, auf einen Blick</value>
+    </data>
+    <data name="HomeBoardsPointTry" xml:space="preserve">
+        <value>Zahlen zum Ausprobieren, wie ein Rechner</value>
+    </data>
+    <data name="HomeBoardsOpen" xml:space="preserve">
+        <value>Boards öffnen</value>
     </data>
     <data name="PosNoDataYet" xml:space="preserve">
         <value>Noch nichts vorhanden</value>

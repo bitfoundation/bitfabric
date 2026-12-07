@@ -7657,101 +7657,8 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="OAuthScopeBitFabricSettings" xml:space="preserve">
     <value>Lezen welke functies en instellingen van deze deployment aan en uit staan, nooit een geheim.</value>
   </data>
-  <data name="OAuthErrorAccountChanged" xml:space="preserve">
-    <value>Je bent van account gewisseld nadat dit verzoek werd getoond. Bekijk het opnieuw voordat je het autoriseert.</value>
-  </data>
   <data name="NewProjectReleaseNew" xml:space="preserve">
     <value>Nieuw</value>
-  </data>
-  <data name="NewProjectReleaseTitle" xml:space="preserve">
-    <value>bit Fabric 11 is uitgebracht</value>
-  </data>
-  <data name="NewProjectReleaseLead" xml:space="preserve">
-    <value>Wat er in deze release nieuw is voor jou, in het kort.</value>
-  </data>
-  <data name="NewProjectReleaseGroupBuild" xml:space="preserve">
-    <value>Beginnen en bouwen</value>
-  </data>
-  <data name="NewProjectReleaseGroupLive" xml:space="preserve">
-    <value>Live gaan en gezond blijven</value>
-  </data>
-  <data name="NewProjectReleaseGroupApp" xml:space="preserve">
-    <value>In je app</value>
-  </data>
-  <data name="NewProjectReleaseWorkbench" xml:space="preserve">
-    <value>Zie elke pagina voordat die gebouwd is</value>
-  </data>
-  <data name="NewProjectReleaseWorkbenchText" xml:space="preserve">
-    <value>De Workbench van je project toont elke pagina van je app op telefoons, tablets en desktops, met voorbeeldgegevens, in elk thema en elke taal. Zet een opmerking op het scherm en je AI pakt het op.</value>
-  </data>
-  <data name="NewProjectReleaseProgress" xml:space="preserve">
-    <value>Je AI houdt je op de hoogte</value>
-  </data>
-  <data name="NewProjectReleaseProgressText" xml:space="preserve">
-    <value>Volg de lange taken op de pagina Voortgang en beantwoord de vragen met een klik of met je stem. Als een antwoord makkelijker te zien dan te lezen is, laat je AI je een bord zien.</value>
-  </data>
-  <data name="NewProjectReleaseBring" xml:space="preserve">
-    <value>Neem mee wat je al hebt</value>
-  </data>
-  <data name="NewProjectReleaseBringText" xml:space="preserve">
-    <value>Je AI kan je bestaande app overzetten en de vormgeving overnemen van een live website of een Figma-ontwerp.</value>
-  </data>
-  <data name="NewProjectReleaseSetup" xml:space="preserve">
-    <value>De installatie wordt voor je gedaan</value>
-  </data>
-  <data name="NewProjectReleaseSetupText" xml:space="preserve">
-    <value>De sleutels en certificaten voor pushmeldingen, Android en Apple, zonder dat je een Mac nodig hebt, en je GitHub-instellingen worden voor je gemaakt. Op een andere computer zet één regel je project weer op.</value>
-  </data>
-  <data name="NewProjectReleaseLive" xml:space="preserve">
-    <value>Live gaan tegen lage kosten</value>
-  </data>
-  <data name="NewProjectReleaseLiveText" xml:space="preserve">
-    <value>Geef je AI toegang tot een goedkope Linux-server en hij levert je app daar af, veilig en zonder downtime, of op Azure, AWS of een andere host.</value>
-  </data>
-  <data name="NewProjectReleaseProduction" xml:space="preserve">
-    <value>Productie verandert alleen als jij het zegt</value>
-  </data>
-  <data name="NewProjectReleaseProductionText" xml:space="preserve">
-    <value>Een wijziging samenvoegen publiceert niets. Als je om een release vraagt, publiceert je AI precies die versie, eerst getest, en teruggaan naar een eerdere versie is één opdracht.</value>
-  </data>
-  <data name="NewProjectReleaseScans" xml:space="preserve">
-    <value>Gecontroleerd na elke implementatie</value>
-  </data>
-  <data name="NewProjectReleaseScansText" xml:space="preserve">
-    <value>Zet het aan en bit Fabric controleert na elke implementatie de beveiliging, snelheid, SEO en toegankelijkheid van je app, met een oplossing die je AI voor elke bevinding toepast.</value>
-  </data>
-  <data name="NewProjectReleaseUp" xml:space="preserve">
-    <value>Altijd online, en jij hoort het als eerste</value>
-  </data>
-  <data name="NewProjectReleaseUpText" xml:space="preserve">
-    <value>bit Fabric controleert elke minuut elk onderdeel van je live-app, meet de laadtijd van de startpagina vanaf de plekken waar je bezoekers zijn en waarschuwt jou als eerste, via push, e-mail, sms, Slack, Teams of Discord. Je klanten krijgen een statuspagina op je eigen domein, en je app vertelt het hun zelf.</value>
-  </data>
-  <data name="NewProjectReleaseWebsite" xml:space="preserve">
-    <value>Een website voor je app</value>
-  </data>
-  <data name="NewProjectReleaseWebsiteText" xml:space="preserve">
-    <value>Een landingspagina met negen voorbeelden, één per soort bedrijf, een wachtlijst vóór de lancering en store-badges daarna. Hij scoort 100 van de 100 voor toegankelijkheid, SEO en prestaties.</value>
-  </data>
-  <data name="NewProjectReleaseChat" xml:space="preserve">
-    <value>Een AI-chat met alles wat je verwacht</value>
-  </data>
-  <data name="NewProjectReleaseChatText" xml:space="preserve">
-    <value>De AI-chat van je app streamt zijn antwoorden, vraagt het voordat hij iets doet, neemt dictaat op en leest zijn antwoorden voor.</value>
-  </data>
-  <data name="NewProjectReleaseBetter" xml:space="preserve">
-    <value>Het wordt steeds beter</value>
-  </data>
-  <data name="NewProjectReleaseBetterText" xml:space="preserve">
-    <value>Nieuwe releases komen met één skill in je project, met hun verbeteringen in beveiliging, snelheid en functies, en je AI leest altijd de documentatie van wat je app gebruikt.</value>
-  </data>
-  <data name="NewProjectReleaseSafe" xml:space="preserve">
-    <value>Sneller en veiliger</value>
-  </data>
-  <data name="NewProjectReleaseSafeText" xml:space="preserve">
-    <value>Apps starten sneller, geüploade afbeeldingen worden veiliger verwerkt, en sessies, afmelden en de UI-componenten zijn door beveiligingsreviews gegaan, waarbij alles wat ze vonden is opgelost.</value>
-  </data>
-  <data name="NewProjectReleaseStart" xml:space="preserve">
-    <value>Mijn project starten</value>
   </data>
   <data name="NewProjectPrivacy" xml:space="preserve">
     <value>Geen account nodig. Door het ontwerp bereiken de code, gegevens, gebruikers en prompts van je project bit Fabric nooit.</value>
@@ -11842,27 +11749,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="MonitoringNoEnvironmentYet" xml:space="preserve">
     <value>Nog geen omgeving</value>
   </data>
-  <data name="MonitoringItsPeople" xml:space="preserve">
-    <value>De mensen</value>
-  </data>
-  <data name="MonitoringItsPeopleHelp" xml:space="preserve">
-    <value>Wie aan dit project werkt. Het hele team ziet het nog steeds; als je iemand eraf haalt, stoppen de waarschuwingen hier voor die persoon.</value>
-  </data>
-  <data name="MonitoringLoadingItsPeople" xml:space="preserve">
-    <value>De mensen laden</value>
-  </data>
-  <data name="MonitoringGetsItsAlerts" xml:space="preserve">
-    <value>Krijgt de waarschuwingen</value>
-  </data>
-  <data name="MonitoringWorksOnIt" xml:space="preserve">
-    <value>Werkt eraan</value>
-  </data>
-  <data name="MonitoringInTheTeam" xml:space="preserve">
-    <value>In het team</value>
-  </data>
-  <data name="MonitoringTakeOff" xml:space="preserve">
-    <value>Eraf halen</value>
-  </data>
   <data name="MonitoringEnvironments" xml:space="preserve">
     <value>Omgevingen</value>
   </data>
@@ -11919,9 +11805,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
   <data name="MonitoringEnvironmentTaken" xml:space="preserve">
     <value>Dit project heeft al een omgeving met de naam {0}.</value>
-  </data>
-  <data name="ProjectsOnlyTeamMembers" xml:space="preserve">
-    <value>Alleen iemand die lid is geworden van het team kan aan de projecten werken.</value>
   </data>
   <data name="GrowthTitle" xml:space="preserve">
     <value>Groei</value>

@@ -58,7 +58,7 @@ public partial class StatusPageUITests : AppPageTest
             Health = ProjectHealth.Operational,
             ConnectionStatus = ProjectConnectionStatus.Connected
         };
-        StatusPage page = new()
+        Bit.Fabric.Server.Api.Features.Monitoring.Models.StatusPage page = new()
         {
             Id = Guid.CreateVersion7(),
             MonitoringId = project.Id,

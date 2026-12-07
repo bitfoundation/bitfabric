@@ -161,9 +161,9 @@
     }
 }
 
-.pmv-part-icon {
+::deep .pmv-part-icon {
+    --bit-Icon-color: #{$bit-color-foreground-secondary};
     flex: none;
-    color: $bit-color-foreground-secondary;
 }
 
 .pmv-part-words {

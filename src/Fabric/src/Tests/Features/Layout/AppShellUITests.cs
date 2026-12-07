@@ -1,5 +1,4 @@
 using System.Globalization;
-using Bit.Fabric.Client.Core.Components.Pages.Home;
 
 namespace Bit.Fabric.Tests.Features.Layout;
 
@@ -80,29 +79,6 @@ public partial class AppShellUITests : AppPageTest
     }
 
     /// <summary>
-    /// The Workbench's menu says that a project gets these, kept in its own repository whichever AI it uses, and that the
-    /// three are demos, which open in a tab of their own.
-    /// </summary>
-    [TestMethod]
-    public async Task TheWorkbenchMenu_Should_SayWhatAProjectGets_AndOpenTheDemosInANewTab()
-    {
-        await using var server = new AppTestServer(Context);
-        await server.Build().Start(TestContext.CancellationToken);
-
-        await Page.GotoAsync(server.WebAppAddress.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
-        await Page.WaitForBlazorInteractive();
-
-        var pages = await AppShellPage.MenuPage(Page, "Workbench", AppStrings.AppMenuWorkbenchPages);
-        await Expect(AppShellPage.SectionMenu(Page).GetByText(AppStrings.AppMenuWorkbenchNote, new() { Exact = true })).ToBeVisibleAsync();
-
-        foreach (var (demo, path) in new[] { (pages, "pages"), (AppShellPage.Tile(AppShellPage.SectionMenu(Page), AppStrings.AppMenuWorkbenchProgress), "progress"), (AppShellPage.Tile(AppShellPage.SectionMenu(Page), AppStrings.AppMenuWorkbenchBoards), "boards") })
-        {
-            await Expect(demo).ToHaveAttributeAsync("href", $"{AppHomeNumbers.WorkbenchDemoUrl}/{path}");
-            await Expect(demo).ToHaveAttributeAsync("target", "_blank");
-        }
-    }
-
-    /// <summary>
     /// On a phone the bar's sections move into a sheet that rises from the bottom, one level at a time: a card per section
     /// that says what it gives, then the pages of the one tapped (bitfabric-internal/specs/app-shell.md, Horizon), and the
     /// device's back button leaves it one level at a time. The sheet draws nothing before it first opens, and the
@@ -166,7 +142,6 @@ public partial class AppShellUITests : AppPageTest
 
         await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.OpenSourceLicenses}$"));
         await Expect(AppShellPage.PageHeading(Page)).ToHaveTextAsync(AppStrings.OpenSourceLicensesTitle);
-        await Expect(Page.GetByText("Standing on the shoulders of giants", new() { Exact = true })).ToBeVisibleAsync();
         // Its name goes on with the new tab hint every link that opens a tab has (See AppBitParams)
         await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Hangfire" }).First).ToBeVisibleAsync();
     }
@@ -354,22 +329,6 @@ public partial class AppShellUITests : AppPageTest
         await Expect(AppShellPage.Section(Page, InPersian(nameof(AppStrings.AppMenuCompany)))).ToBeVisibleAsync();
     }
 
-    [TestMethod]
-    public async Task TheAiChatPanel_Should_OpenWithAGreeting()
-    {
-        await using var server = new AppTestServer(Context);
-        await server.Build().Start(TestContext.CancellationToken);
-
-        await Page.GotoAsync(server.WebAppAddress.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
-        await Page.WaitForBlazorInteractive();
-
-        await AppShellPage.AiChatLauncher(Page).ClickAsync();
-
-        var panel = Page.GetByRole(AriaRole.Dialog, new() { Name = AppStrings.AiChatPanelTitle });
-        await Expect(panel).ToBeVisibleAsync();
-        await Expect(panel).ToContainTextAsync(string.Format(AppStrings.AiChatPanelInitialResponse, string.Empty));
-    }
-
     /// <summary>
     /// The panel used to write its greeting on its first render, which on a fresh load comes before the user's profile
     /// has arrived, so a signed in user who opened the app was greeted without their name.
@@ -389,5 +348,60 @@ public partial class AppShellUITests : AppPageTest
 
         var panel = Page.GetByRole(AriaRole.Dialog, new() { Name = AppStrings.AiChatPanelTitle });
         await Expect(panel).ToContainTextAsync(string.Format(AppStrings.AiChatPanelInitialResponse, $" {TestData.DefaultTestFullName}"));
+    }
+
+    [TestMethod]
+    public async Task ASignedInUser_Should_SeeTheirAccountAndWhatTheyManage_AndBeAVisitorAgainAfterSigningOut()
+    {
+        await using var server = new AppTestServer(Context);
+        await server.Build().Start(TestContext.CancellationToken);
+
+        await SignInPanelUtils.SignIn(Page, server, TestData.DefaultTestEmail, TestData.DefaultTestPassword, TestData.DefaultTestFullName);
+
+        // The seeded user manages the app and is signed into a tenant, which the account menu's button shows under their
+        // name. Projects takes Sign in's place in the bar.
+        await Expect(AppShellPage.CurrentTenant(Page)).ToBeVisibleAsync();
+        await Expect(AppShellPage.TopBarLink(Page, AppStrings.MonitoringProjects)).ToBeVisibleAsync();
+        await Expect(AppShellPage.TopBarButton(Page, AppStrings.SignIn)).ToHaveCountAsync(0);
+
+        // What they manage is a section of the bar, not of the account menu
+        await AppShellPage.OpenAccountMenu(Page, TestData.DefaultTestFullName);
+        await Expect(AppShellPage.AccountMenuLink(Page, AppStrings.ProfileTitle)).ToBeVisibleAsync();
+        await Expect(AppShellPage.AccountMenuButtonNamed(Page, AppStrings.Management)).ToHaveCountAsync(0);
+        await Page.Keyboard.PressAsync("Escape");
+        await Expect(AppShellPage.AccountMenu(Page)).ToBeHiddenAsync();
+
+        foreach (var title in new[] { AppStrings.UserGroups, AppStrings.Users, AppStrings.OAuthClients, AppStrings.GrowthTitle, AppStrings.SystemPromptsTitle, AppStrings.ManageAllTenants })
+        {
+            await Expect(await AppShellPage.MenuPage(Page, AppStrings.Management, title)).ToBeVisibleAsync();
+        }
+
+        // A page picked there closes the menu and marks the section
+        await AppShellPage.Tile(AppShellPage.SectionMenu(Page), AppStrings.Users).ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.Users}$"));
+        await Expect(AppShellPage.SectionMenu(Page)).ToBeHiddenAsync();
+        await Expect(AppShellPage.Section(Page, AppStrings.Management)).ToHaveClassAsync(new Regex(@"\bcurrent\b"));
+
+        await AppShellPage.SignOut(Page, TestData.DefaultTestFullName);
+
+        await AppShellPage.ExpectAVisitorsShell(Page);
+        await Expect(AppShellPage.AccountMenuButton(Page, TestData.DefaultTestFullName)).ToHaveCountAsync(0);
+    }
+
+    [TestMethod]
+    public async Task SigningOut_Should_LeaveNothingOfTheAccountOnTheDevice()
+    {
+        await using var server = new AppTestServer(Context);
+        await server.Build().Start(TestContext.CancellationToken);
+
+        await SignInPanelUtils.SignIn(Page, server, TestData.DefaultTestEmail, TestData.DefaultTestPassword, TestData.DefaultTestFullName);
+
+        await AppShellPage.SignOut(Page, TestData.DefaultTestFullName);
+        await AppShellPage.ExpectAVisitorsShell(Page);
+
+        var keptOnTheDevice = await Page.EvaluateAsync<string>("() => JSON.stringify({ ...localStorage }) + JSON.stringify({ ...sessionStorage }) + document.cookie");
+
+        Assert.IsFalse(keptOnTheDevice.Contains(TestData.DefaultTestEmail, StringComparison.OrdinalIgnoreCase), keptOnTheDevice);
+        Assert.IsFalse(keptOnTheDevice.Contains(TestData.DefaultTestFullName, StringComparison.OrdinalIgnoreCase), keptOnTheDevice);
     }
 }

@@ -5,15 +5,19 @@
     scroll-margin-top: 1rem;
 }
 
+.ahb-link {
+    display: contents;
+}
+
 // Always a little visible, as a finger has no hover to find it with
-::deep .ahb-icon {
+.ahb-link ::deep .ahb-icon {
     opacity: .4;
     font-size: .75em;
     transition: opacity $bit-motion-duration $bit-motion-easing;
 }
 
-:hover > ::deep .ahb-icon,
-:focus-visible > ::deep .ahb-icon {
+.ahb-link ::deep :hover > .ahb-icon,
+.ahb-link ::deep :focus-visible > .ahb-icon {
     opacity: 1;
 }
 

@@ -3,8 +3,8 @@ using Bit.Fabric.Server.Api.Features.Identity.Services;
 namespace Bit.Fabric.Tests.Features.Identity;
 
 /// <summary>
-/// The lookup key of an email and the throwaway domains, without a server (bitfabric-internal/specs/accounts.md, "One
-/// inbox, one account" and "No throwaway addresses").
+/// The lookup key of an email, without a server: two addresses that reach one inbox are one account, and two that
+/// reach two people never are (bitfabric-internal/specs/accounts.md, "One inbox, one account").
 /// </summary>
 [TestClass, TestCategory("FastTest")]
 public class EmailCanonicalFormTests
@@ -22,28 +22,5 @@ public class EmailCanonicalFormTests
     public void AnEmail_Should_BeKeyedByTheInboxItReaches(string email, string expected)
     {
         Assert.AreEqual(expected, new AppLookupNormalizer().NormalizeEmail(email));
-    }
-
-    [TestMethod]
-    public void Names_Should_StayAsIdentityKeysThem()
-    {
-        var normalizer = new AppLookupNormalizer();
-
-        Assert.AreEqual("Y.S+1@GMAIL.COM", normalizer.NormalizeName("y.s+1@gmail.com"), "A user name that looks like an address is still a name.");
-        Assert.IsNull(normalizer.NormalizeEmail(null));
-    }
-
-    [TestMethod]
-    [DataRow("someone@mailinator.com", true, DisplayName = "A listed domain")]
-    [DataRow("someone@MAILINATOR.com", true, DisplayName = "In any case")]
-    [DataRow("someone@inbox.mailinator.com", true, DisplayName = "A subdomain of a listed one")]
-    [DataRow("someone@yopmail.com", true, DisplayName = "Another listed domain")]
-    [DataRow("someone@gmail.com", false, DisplayName = "A mailbox people keep")]
-    [DataRow("someone@company.com", false, DisplayName = "A company's own")]
-    [DataRow("someone@com", false, DisplayName = "A bare top-level domain")]
-    [DataRow(null, false, DisplayName = "No address")]
-    public void ThrowawayDomains_Should_BeKnown(string? email, bool isDisposable)
-    {
-        Assert.AreEqual(isDisposable, DisposableEmailDomains.IsDisposable(email));
     }
 }

@@ -7657,101 +7657,8 @@
   <data name="OAuthScopeBitFabricSettings" xml:space="preserve">
     <value>قراءة أي ميزات وإعدادات هذا النشر مفعّلة وأيها معطّلة، من دون أي سر على الإطلاق.</value>
   </data>
-  <data name="OAuthErrorAccountChanged" xml:space="preserve">
-    <value>لقد بدّلت الحساب بعد عرض هذا الطلب. راجعه مرة أخرى قبل أن تأذن به.</value>
-  </data>
   <data name="NewProjectReleaseNew" xml:space="preserve">
     <value>جديد</value>
-  </data>
-  <data name="NewProjectReleaseTitle" xml:space="preserve">
-    <value>صدر bit Fabric 11</value>
-  </data>
-  <data name="NewProjectReleaseLead" xml:space="preserve">
-    <value>ما الجديد لك في هذا الإصدار، باختصار.</value>
-  </data>
-  <data name="NewProjectReleaseGroupBuild" xml:space="preserve">
-    <value>البدء والبناء</value>
-  </data>
-  <data name="NewProjectReleaseGroupLive" xml:space="preserve">
-    <value>الإطلاق والحفاظ على السلامة</value>
-  </data>
-  <data name="NewProjectReleaseGroupApp" xml:space="preserve">
-    <value>في تطبيقك</value>
-  </data>
-  <data name="NewProjectReleaseWorkbench" xml:space="preserve">
-    <value>شاهد كل صفحة قبل أن تُبنى</value>
-  </data>
-  <data name="NewProjectReleaseWorkbenchText" xml:space="preserve">
-    <value>يعرض Workbench الخاص بمشروعك كل صفحة من تطبيقك على الهواتف والأجهزة اللوحية وأجهزة سطح المكتب، مع بيانات نموذجية، بكل مظهر وكل لغة. علّق على الشاشة وسيلتقط الذكاء الاصطناعي لديك تعليقك.</value>
-  </data>
-  <data name="NewProjectReleaseProgress" xml:space="preserve">
-    <value>يُبقيك الذكاء الاصطناعي لديك على اطلاع</value>
-  </data>
-  <data name="NewProjectReleaseProgressText" xml:space="preserve">
-    <value>تابع مهامه الطويلة في صفحة التقدم وأجب عن أسئلته بنقرة أو بصوتك. وعندما تكون الإجابة أسهل في المشاهدة منها في القراءة، يعرض لك لوحة.</value>
-  </data>
-  <data name="NewProjectReleaseBring" xml:space="preserve">
-    <value>أحضر ما لديك بالفعل</value>
-  </data>
-  <data name="NewProjectReleaseBringText" xml:space="preserve">
-    <value>يمكن للذكاء الاصطناعي لديك نقل تطبيقك الحالي، وأخذ مظهره من موقع ويب مباشر أو من تصميم Figma.</value>
-  </data>
-  <data name="NewProjectReleaseSetup" xml:space="preserve">
-    <value>الإعداد يتم نيابةً عنك</value>
-  </data>
-  <data name="NewProjectReleaseSetupText" xml:space="preserve">
-    <value>تُنشأ لك المفاتيح والشهادات للإشعارات الفورية وAndroid وApple، من دون الحاجة إلى جهاز Mac، وكذلك إعدادات GitHub. وعلى كمبيوتر آخر، يعيد سطر واحد إعداد مشروعك.</value>
-  </data>
-  <data name="NewProjectReleaseLive" xml:space="preserve">
-    <value>أطلق تطبيقك بتكلفة منخفضة</value>
-  </data>
-  <data name="NewProjectReleaseLiveText" xml:space="preserve">
-    <value>امنح الذكاء الاصطناعي لديك الوصول إلى خادم Linux منخفض التكلفة، وسيوصل تطبيقك إليه بأمان ومن دون أي توقف، أو إلى Azure أو AWS أو مستضيف آخر.</value>
-  </data>
-  <data name="NewProjectReleaseProduction" xml:space="preserve">
-    <value>لا يتغير الإنتاج إلا عندما تقول ذلك</value>
-  </data>
-  <data name="NewProjectReleaseProductionText" xml:space="preserve">
-    <value>دمج تغيير لا ينشر شيئًا. وعندما تطلب إصدارًا، ينشر الذكاء الاصطناعي لديك تلك النسخة تحديدًا، بعد اختبارها أولًا، والعودة إلى نسخة سابقة أمر واحد.</value>
-  </data>
-  <data name="NewProjectReleaseScans" xml:space="preserve">
-    <value>يُفحص بعد كل نشر</value>
-  </data>
-  <data name="NewProjectReleaseScansText" xml:space="preserve">
-    <value>فعّله، وسيفحص bit Fabric أمان تطبيقك وسرعته وتحسينه لمحركات البحث (SEO) وإمكانية الوصول إليه بعد كل نشر، مع إصلاح يطبقه الذكاء الاصطناعي لديك لكل مشكلة.</value>
-  </data>
-  <data name="NewProjectReleaseUp" xml:space="preserve">
-    <value>يعمل دائمًا، وأنت أول من يعلم</value>
-  </data>
-  <data name="NewProjectReleaseUpText" xml:space="preserve">
-    <value>يفحص bit Fabric كل جزء من تطبيقك المباشر كل دقيقة، ويقيس زمن صفحته الرئيسية من الأماكن التي يوجد فيها زوارك، ويخبرك أولًا، عبر الإشعارات الفورية أو البريد الإلكتروني أو الرسائل النصية أو Slack أو Teams أو Discord. ويحصل عملاؤك على صفحة حالة على نطاقك الخاص، ويخبرهم تطبيقك بنفسه.</value>
-  </data>
-  <data name="NewProjectReleaseWebsite" xml:space="preserve">
-    <value>موقع ويب لتطبيقك</value>
-  </data>
-  <data name="NewProjectReleaseWebsiteText" xml:space="preserve">
-    <value>صفحة هبوط مع تسعة نماذج، واحد لكل نوع من الأعمال، وقائمة انتظار قبل الإطلاق وشارات المتاجر بعده. تحصل على 100 من 100 في إمكانية الوصول وتحسين محركات البحث والأداء.</value>
-  </data>
-  <data name="NewProjectReleaseChat" xml:space="preserve">
-    <value>دردشة ذكاء اصطناعي بكل ما تتوقعه</value>
-  </data>
-  <data name="NewProjectReleaseChatText" xml:space="preserve">
-    <value>تبث دردشة الذكاء الاصطناعي في تطبيقك إجاباتها أولًا بأول، وتسأل قبل أن تتصرف، وتكتب ما تمليه عليها، وتقرأ ردودها بصوت عالٍ.</value>
-  </data>
-  <data name="NewProjectReleaseBetter" xml:space="preserve">
-    <value>يتحسن باستمرار</value>
-  </data>
-  <data name="NewProjectReleaseBetterText" xml:space="preserve">
-    <value>تصل الإصدارات الجديدة إلى مشروعك بمهارة واحدة، مع تحسينات الأمان والسرعة والميزات، ويقرأ الذكاء الاصطناعي لديك دائمًا وثائق ما يعمل عليه تطبيقك.</value>
-  </data>
-  <data name="NewProjectReleaseSafe" xml:space="preserve">
-    <value>أسرع وأكثر أمانًا</value>
-  </data>
-  <data name="NewProjectReleaseSafeText" xml:space="preserve">
-    <value>تبدأ التطبيقات أسرع، وتُعالج الصور المرفوعة بأمان أكبر، وخضعت الجلسات وتسجيل الخروج ومكونات الواجهة لمراجعات أمنية، وأُصلح كل ما وجدته.</value>
-  </data>
-  <data name="NewProjectReleaseStart" xml:space="preserve">
-    <value>ابدأ مشروعي</value>
   </data>
   <data name="NewProjectPrivacy" xml:space="preserve">
     <value>لا حاجة إلى حساب. وبحكم التصميم، لا يصل كود مشروعك ولا بياناته ولا مستخدموه ولا مطالباته إلى bit Fabric أبدًا.</value>
@@ -11842,27 +11749,6 @@
   <data name="MonitoringNoEnvironmentYet" xml:space="preserve">
     <value>لا توجد بيئة بعد</value>
   </data>
-  <data name="MonitoringItsPeople" xml:space="preserve">
-    <value>أفراده</value>
-  </data>
-  <data name="MonitoringItsPeopleHelp" xml:space="preserve">
-    <value>من يعمل على هذا المشروع. يظل الفريق كله يراه؛ وإزالة شخص تُنهي تنبيهاته هنا.</value>
-  </data>
-  <data name="MonitoringLoadingItsPeople" xml:space="preserve">
-    <value>جارٍ تحميل أفراده</value>
-  </data>
-  <data name="MonitoringGetsItsAlerts" xml:space="preserve">
-    <value>يتلقى تنبيهاته</value>
-  </data>
-  <data name="MonitoringWorksOnIt" xml:space="preserve">
-    <value>يعمل عليه</value>
-  </data>
-  <data name="MonitoringInTheTeam" xml:space="preserve">
-    <value>في الفريق</value>
-  </data>
-  <data name="MonitoringTakeOff" xml:space="preserve">
-    <value>إزالة</value>
-  </data>
   <data name="MonitoringEnvironments" xml:space="preserve">
     <value>البيئات</value>
   </data>
@@ -11919,9 +11805,6 @@
   </data>
   <data name="MonitoringEnvironmentTaken" xml:space="preserve">
     <value>يحتوي هذا المشروع بالفعل على بيئة باسم {0}.</value>
-  </data>
-  <data name="ProjectsOnlyTeamMembers" xml:space="preserve">
-    <value>لا يمكن العمل على مشاريع الفريق إلا لمن انضم إليه.</value>
   </data>
   <data name="GrowthTitle" xml:space="preserve">
     <value>النمو</value>
