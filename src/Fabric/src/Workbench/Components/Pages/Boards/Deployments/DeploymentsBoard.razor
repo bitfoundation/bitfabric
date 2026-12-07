@@ -9,7 +9,7 @@
         <BoardNumbers Items="Headline" />
     </Aside>
     <ChildContent>
-        <BoardBlock Id="factors" Title="Pick what to look for" Kicker="Deployments with every factor you pick light up; the rest turn gray.">
+        <BoardBlock Id="factors" Title="Pick what to look for" Kicker="Tap a factor here or on any card. The deployments that have every factor you picked light up, and the rest turn gray.">
             <div class="factors">
                 @foreach (var group in DeploymentsFacts.FactorGroups)
                 {
@@ -34,16 +34,19 @@
             </div>
             <div class="factor-foot">
                 <BitText Typography="BitTypography.Body2" Class="match-line">@MatchLine</BitText>
-                <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Cancel"
-                           Disabled="@(Filtering is false)" OnClick="@(() => store.Clear())">Clear</BitButton>
+                <div class="foot-actions">
+                    <BitCheckbox Label="Hide the rest" Value="@store.HidesTheRest" ValueChanged="@((bool hides) => store.HideTheRest(hides))" />
+                    <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Cancel"
+                               Disabled="@(Filtering is false)" OnClick="@(() => store.Clear())">Clear</BitButton>
+                </div>
             </div>
         </BoardBlock>
 
-        @foreach (var group in DeploymentsFacts.Groups)
+        @foreach (var group in DeploymentsFacts.Groups.Where(group => group.Items.Any(Shows)))
         {
             <BoardBlock Id="@group.Title.ToLowerInvariant().Replace(' ', '-')" Title="@group.Title" Kicker="@group.Line">
                 <div class="cards">
-                    @foreach (var deployment in group.Items)
+                    @foreach (var deployment in group.Items.Where(Shows))
                     {
                         <article class="card @StateOf(deployment)" aria-label="@deployment.Name">
                             <header class="card-head">
@@ -56,7 +59,9 @@
                             <div class="card-tags">
                                 @foreach (var key in deployment.Factors)
                                 {
-                                    <span class="tag @(store.On.Contains(key) ? "picked" : "")">@LabelOf(key)</span>
+                                    <BitTag Text="@LabelOf(key)" Size="BitSize.Small" HideSelectedIcon
+                                            Variant="@(store.On.Contains(key) ? BitVariant.Outline : BitVariant.Text)"
+                                            Selected="@store.On.Contains(key)" SelectedChanged="@(_ => store.Toggle(key))" />
                                 }
                             </div>
                             @if (deployment.Note is not null)

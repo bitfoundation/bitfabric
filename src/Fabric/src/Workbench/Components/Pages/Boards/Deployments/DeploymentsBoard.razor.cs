@@ -25,6 +25,9 @@ public partial class DeploymentsBoard
 
     private static int CountOf(DeployFactor factor) => all.Count(deployment => deployment.Factors.Contains(factor.Key));
 
+    // With "Hide the rest" checked, the deployments that lack a picked factor leave the board instead of turning gray.
+    private bool Shows(Deployment deployment) => store.HidesTheRest is false || Matches(deployment);
+
     private string StateOf(Deployment deployment) => Filtering is false ? "" : Matches(deployment) ? "lit" : "dim";
 
     private static string LabelOf(string key) => labels.TryGetValue(key, out var label) ? label : key;
