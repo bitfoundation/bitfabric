@@ -30,6 +30,8 @@ public partial class DeploymentsBoard
 
     private string StateOf(Deployment deployment) => Filtering is false ? "" : Matches(deployment) ? "lit" : "dim";
 
+    private static string UrlOf(Deployment deployment) => deployment.Link ?? $"https://{deployment.Address}";
+
     private static string LabelOf(string key) => labels.TryGetValue(key, out var label) ? label : key;
 
 

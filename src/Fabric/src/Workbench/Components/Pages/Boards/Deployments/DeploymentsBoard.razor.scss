@@ -141,9 +141,9 @@
     overflow-wrap: anywhere;
 }
 
-.card-address {
+::deep .card-address {
+    display: block;
     font-size: 0.8125rem;
-    color: $bit-color-foreground-secondary;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
