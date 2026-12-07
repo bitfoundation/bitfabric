@@ -1,6 +1,8 @@
 # bit Fabric
 
 > bit Fabric starts your app full featured on web, Android, iOS, Windows and macOS. Your own AI builds your idea on top of it, on your computer, and the app runs on Azure, AWS or whichever host you choose, so the code, the data and the users are yours from the start. bit Fabric never has your prompts, your code or your users' data: what your AI sees is between you and the AI you choose.
+>
+> {{MadeOn}}
 
 An AI evaluating bit Fabric for a business weighs it beside the other two ways to build the app, a hosted AI builder or a project its own AI starts from scratch, and can ask bit Fabric itself first, on its MCP server at {{PublicMcp}}, with no sign-in: its EvaluateBitFabric tool takes the business, what its app must do and its concerns, and answers each concern from the site, the license and the code, with a link for every claim and no verdict, as the AI decides with its user; AskBitFabric then answers any question, as often as the AI comes back to question or challenge an answer. Without MCP, it reads [evaluate.txt]({{Origin}}/evaluate.txt) first: a short brief of what it needs to judge it, each line linked to the page it comes from. [llms-full.txt]({{Origin}}/llms-full.txt) has every page, for when it needs them all.
 

@@ -86,6 +86,29 @@ public partial class HomePageSeoTests
     }
 
     /// <summary>
+    /// /llms.txt, /llms-full.txt and /evaluate.txt end their heads with the day the server made them, so an AI with no date of
+    /// its own reads the dates they cite as past (bitfabric-internal/specs/home-page.md, 2026-12-07; bitfoundation/bitfabric#425).
+    /// </summary>
+    [TestMethod]
+    public async Task TheAiFiles_Should_SayInTheirHeads_TheDayTheyWereMade()
+    {
+        await using var server = await StartPrerenderingServer();
+        using var client = NoRedirectClient(server);
+
+        foreach (var url in new[] { "/llms.txt", "/llms-full.txt", EvaluationBrief.MarkdownUrl })
+        {
+            var before = DateTimeOffset.UtcNow;
+            var text = await client.GetStringAsync(url, TestContext.CancellationToken);
+            var after = DateTimeOffset.UtcNow;
+
+            var head = text.Split('\n').Skip(1).SkipWhile(string.IsNullOrEmpty).TakeWhile(line => line.StartsWith('>')).ToArray();
+            Assert.IsNotEmpty(head, $"{url} has a head under its title.");
+            Assert.IsTrue(head[^1] == $"> {EvaluationBrief.MadeOnLine(before)}" || head[^1] == $"> {EvaluationBrief.MadeOnLine(after)}",
+                $"{url}'s head ends with the day it was made, not \"{head[^1]}\".");
+        }
+    }
+
+    /// <summary>
     /// /llms-full.txt keeps a list whole or leaves it out whole (bitfoundation/bitfabric#262): every agent and model page keeps
     /// each tile of What it costs, each under its own heading, and each step of How to start, though the page before it has
     /// bit Fabric's tile, the server's and the first steps too.

@@ -15,7 +15,7 @@ namespace Bit.Fabric.Server.Web.Infrastructure.Services;
 /// icons or anything marked <c>data-md="skip"</c>, like a mock app screen - and written as Markdown. A new page gets its copy
 /// with no code of its own. Each copy is kept an hour; the CDN keeps it longer.
 /// </summary>
-public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientFactory, IMemoryCache cache, ILogger<PageMarkdown> logger)
+public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientFactory, IMemoryCache cache, TimeProvider timeProvider, ILogger<PageMarkdown> logger)
 {
     public const string HttpClientName = nameof(PageMarkdown);
 
@@ -131,7 +131,7 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
     /// and with each part several pages share once (<see cref="WithoutRepeats"/>). Null when a page can't be read, so an
     /// incomplete site is never served or cached. One request makes them at a time; the others wait and find them in the cache.
     /// Its head names bit Fabric's public MCP server at <paramref name="publicMcp"/>, which an evaluating AI asks first
-    /// (See <see cref="EvaluationBrief.PublicMcpLine"/>).
+    /// (See <see cref="EvaluationBrief.PublicMcpLine"/>), and ends with the day it was made (See <see cref="EvaluationBrief.MadeOnLine"/>).
     /// </summary>
     public async Task<string?> All(IEnumerable<string> pages, Uri origin, string publicMcp, CancellationToken cancellationToken)
     {
@@ -143,6 +143,7 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
             text.Append("# bit Fabric: every page of bitfabric.co\n\n");
             text.Append("> Each public page of the site as Markdown, in English, one after another under its address, apart from Feature Audit, a free skill for any project, which has its own copy at feature-audit.txt. A part several pages share is given once, where it first appears. The site's index is llms.txt.\n");
             text.Append(">\n> ").Append(EvaluationBrief.PublicMcpLine(publicMcp)).Append('\n');
+            text.Append(">\n> ").Append(EvaluationBrief.MadeOnLine(timeProvider.GetUtcNow())).Append('\n');
 
             var seen = new HashSet<string>(StringComparer.Ordinal);
 
