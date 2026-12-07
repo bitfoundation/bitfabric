@@ -123,21 +123,10 @@ jobs:
       run: |
           sed -i 's/IsEmbeddingEnabled = false/IsEmbeddingEnabled = true/' SalesModule/src/Server/SalesModule.Server.Api/Infrastructure/Data/AppDbContext.cs
 
-    # The site runs Blazor Auto, its WebAssembly part compiled ahead of time with the profile of the methods the app ran
-    # at its own address, where its api answers too.
-    # On windows-2025-vs2026, Visual Studio's record lists wasm-tools for SDK 10.0.404 without the WebAssembly SDK pack the
-    # AOT build needs, so bit new finds it installed and the profile's publish fails with NETSDK1147 (#396).
-    - name: Install wasm-tools for the project's SDK
-      working-directory: SalesModule
-      run: dotnet workload install wasm-tools
-
-    - name: Collect the AOT profile
-      working-directory: SalesModule
-      run: bit aot-profile src/Client/SalesModule.Client.Web/SalesModule.Client.Web.csproj -o ../sales-web.aotprofile --origin ${{ env.SERVER_ADDRESS }} --step "click:.menu-chevron" --step "click:button[role=switch][aria-label*=theme i]" --include SalesModule.Client.Core --include SalesModule.Client.Web --include Bit.BlazorUI.AI -p:Version="${{ vars.APP_VERSION}}" -p:BitMinifyAggressive=true
-
+    # The site runs Blazor Auto, its WebAssembly part on the interpreter.
     - name: Publish
       working-directory: SalesModule
-      run: dotnet publish src/Server/SalesModule.Server.Web/SalesModule.Server.Web.csproj -c Release -o ../server -p:Version="${{ vars.APP_VERSION}}" -p:AspNetCoreHostingModel=OutOfProcess -p:BitMinifyAggressive=true -p:BitMinifyMapOutputPath="${{ github.workspace }}/bit-minifier.map" -p:WasmAotProfilePath="${{ github.workspace }}/sales-web.aotprofile"
+      run: dotnet publish src/Server/SalesModule.Server.Web/SalesModule.Server.Web.csproj -c Release -o ../server -p:Version="${{ vars.APP_VERSION}}" -p:AspNetCoreHostingModel=OutOfProcess -p:BitMinifyAggressive=true -p:BitMinifyMapOutputPath="${{ github.workspace }}/bit-minifier.map"
 
     # Every publish renames afresh, so this map reads the stack traces of this release and of no other. It lives in
     # obj, which this checkout throws away - kept here, and never next to the client, which would serve it.

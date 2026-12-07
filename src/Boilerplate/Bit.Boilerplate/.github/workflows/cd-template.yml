@@ -54,7 +54,7 @@ jobs:
     name: build server
     needs: check_environment
     runs-on: ubuntu-26.04
-    timeout-minutes: 75
+    timeout-minutes: 30
     permissions:
       contents: read
       packages: write
@@ -124,35 +124,39 @@ jobs:
           dotnet tool install Aspire.Cli --version "$version" --tool-path "$RUNNER_TEMP/aspire-cli"
           echo "$RUNNER_TEMP/aspire-cli" >> "$GITHUB_PATH"
 
-      # The web app's WebAssembly part is compiled ahead of time, its methods that run at least: bit aot-profile publishes
-      # Client.Web on the interpreter, uses it in the runner's Chrome at the app's own address, so its api answers, and
-      # writes the methods that ran. Every dotnet build and publish from here on reads Directory.Build.rsp - the ones Aspire
-      # runs to build the images included - which gives them the environment the other jobs pass with -p, the profile's
-      # publish too, so both trim and minify alike, and then the profile, which only Client.Web compiles with.
-      - name: Collect the AOT profile
-        timeout-minutes: 20
+      # Every dotnet build and publish from here on reads Directory.Build.rsp - the ones Aspire runs to build the images
+      # included - which gives them the environment the other jobs pass with -p.
+      - name: Pass the environment to the builds
         env:
           ENV_NAME: ${{ inputs.ENV_NAME }}
-          SERVER_ADDRESS: ${{ vars.SERVER_ADDRESS }}
-        run: |
-          echo "-p:Environment=$ENV_NAME" > Directory.Build.rsp
-          include=(--include Boilerplate.Client.Core --include Boilerplate.Client.Web)
+        run: echo "-p:Environment=$ENV_NAME" > Directory.Build.rsp
+
+      # The web app's WebAssembly part runs on the interpreter. To compile it ahead of time, its methods that run at least,
+      # uncomment this step, and raise the job's timeout-minutes to 75 and the images' step's to 45: the app runs faster in
+      # the browser, for a bigger first download. bit aot-profile publishes Client.Web on the interpreter, uses it in the
+      # runner's Chrome at the app's own address, so its api answers, and writes the methods that ran. Its publish reads
+      # Directory.Build.rsp too, so both trim and minify alike, and the profile it adds there only Client.Web compiles with.
+      # - name: Collect the AOT profile
+      #   timeout-minutes: 20
+      #   env:
+      #     SERVER_ADDRESS: ${{ vars.SERVER_ADDRESS }}
+      #   run: |
+      #     include=(--include Boilerplate.Client.Core --include Boilerplate.Client.Web)
           #if (signalR == true)
-          # The AI chat's components first render after the profile is collected, so its assembly is compiled whole.
-          include+=(--include Bit.BlazorUI.AI)
+      #     # The AI chat's components first render after the profile is collected, so its assembly is compiled whole.
+      #     include+=(--include Bit.BlazorUI.AI)
           #endif
-          bit aot-profile src/Client/Boilerplate.Client.Web/Boilerplate.Client.Web.csproj -o "$RUNNER_TEMP/app.aotprofile" ${SERVER_ADDRESS:+--origin "$SERVER_ADDRESS"} \
-            --step "click:.menu-chevron" --step "click:button[role=switch][aria-label*=theme i]" "${include[@]}"
-          echo "-p:WasmAotProfilePath=$RUNNER_TEMP/app.aotprofile" >> Directory.Build.rsp
+      #     bit aot-profile src/Client/Boilerplate.Client.Web/Boilerplate.Client.Web.csproj -o "$RUNNER_TEMP/app.aotprofile" ${SERVER_ADDRESS:+--origin "$SERVER_ADDRESS"} \
+      #       --step "click:.menu-chevron" --step "click:button[role=switch][aria-label*=theme i]" "${include[@]}"
+      #     echo "-p:WasmAotProfilePath=$RUNNER_TEMP/app.aotprofile" >> Directory.Build.rsp
 
       - name: Log in to GitHub Container Registry
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: echo "$GITHUB_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
 
-      # Builds the images with the AOT compilation of the web app's WebAssembly part, which takes most of this step's time.
       - name: Build and push the images
-        timeout-minutes: 45
+        timeout-minutes: 20
         env:
           ENV_NAME: ${{ inputs.ENV_NAME }}
         run: |
