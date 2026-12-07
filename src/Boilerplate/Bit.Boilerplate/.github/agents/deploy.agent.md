@@ -590,7 +590,7 @@ have taken requests, so a failure from then on leaves the database ahead and und
   settle it another way, such as removing the app links of an app the user doesn't ship, so nothing is published with a
   placeholder.
 - Put each environment's dev-mcp address, `https://<its server>/dev-mcp`, into the `dev-mcp-test` and
-  `dev-mcp-production` entries of every MCP file (`.mcp.json`, `.vscode/mcp.json`, `.cursor/mcp.json`,
+  `dev-mcp-production` entries of every MCP file (`.mcp.json`, `.cursor/mcp.json`,
   `.junie/mcp/mcp.json`, `.codex/config.toml`, `.gemini/settings.json`), so the troubleshoot skill reads the environment
   a problem was seen in.
 

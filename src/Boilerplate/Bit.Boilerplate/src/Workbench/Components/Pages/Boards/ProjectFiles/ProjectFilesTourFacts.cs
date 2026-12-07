@@ -198,7 +198,7 @@ public static class ProjectFilesTourFacts
                 ["`playwright`", "a browser the agent drives, to check the running app"]
             ]),
             new GuideText("Every other bit library has an MCP server of its own, which `AGENTS.md` lists and the agent connects to when it needs it. You can add more, such as your company's documentation."),
-            new GuideCallout(true, "One list, six files", "Each tool reads its own file: `.vscode/mcp.json` (VS Code), `.mcp.json` (Claude Code and Visual Studio), `.cursor/mcp.json` (Cursor), `.gemini/settings.json` (Gemini CLI and Gemini Code Assist), `.junie/mcp/mcp.json` (JetBrains Junie) and `.codex/config.toml` (OpenAI Codex, once you trust the folder). Add or change a server in all of them."),
+            new GuideCallout(true, "One list, five files", "Each tool reads its own file: `.mcp.json` (Claude Code, GitHub Copilot and Visual Studio), `.cursor/mcp.json` (Cursor), `.gemini/settings.json` (Gemini CLI and Gemini Code Assist), `.junie/mcp/mcp.json` (JetBrains Junie) and `.codex/config.toml` (OpenAI Codex, once you trust the folder). Add or change a server in all of them."),
             new GuideText("The same files let the agents work without stopping to ask: run the project's everyday commands (`dotnet`, `bit`, `aspire`, `git`, `gh`, `npm` and the container engine's), edit files, read the docs' sites and call the tools that only read. What affects other people or can't be undone still asks: a `bitfabric` tool that changes a project for its whole team (acknowledging an incident, posting an incident update, running or scheduling scans, scheduling maintenance), a force push, `git reset --hard`, `git clean`, deleting the repository, and removing Podman's machine, its data or a volume. Each tool says whether it only reads with the MCP spec's annotations, and the settings follow them."),
             new GuideTable(["Tool", "Its settings"],
             [
@@ -209,11 +209,11 @@ public static class ProjectFilesTourFacts
             ]),
             new GuideText("A tool reads its settings only in a folder it trusts: `bit new` and `bit setup` trust the project's folder for each of them, and `bit trust` does it for a clone. Nothing goes into a tool's settings for every folder on your computer. The Agent skills board, `/boards/agent-skills`, covers `AGENTS.md`, the instructions every agent reads, and the skills.")
         ],
-        new("mirror", "You add a server to .vscode/mcp.json. Copilot uses it, Claude Code doesn't see it. Why?",
+        new("mirror", "You add a server to .mcp.json. Claude Code and Copilot use it, Gemini CLI doesn't see it. Why?",
         [
-            new("mirror", "Claude Code reads .mcp.json, which you didn't change", true, "Each tool reads its own file; the same list is kept in all six."),
-            new("restart", "Claude Code only needs a restart", false, "It never reads .vscode/mcp.json at all."),
-            new("trust", "Claude Code doesn't trust the folder", false, "Then it wouldn't use the project's other servers either.")
+            new("mirror", "Gemini CLI reads .gemini/settings.json, which you didn't change", true, "Each tool reads its own file; the same list is kept in all five."),
+            new("restart", "Gemini CLI only needs a restart", false, "It never reads .mcp.json at all."),
+            new("trust", "Gemini CLI doesn't trust the folder", false, "Then it wouldn't use the project's other servers either.")
         ]));
 
     public static readonly GuideStop Translate = new("translate", "Translations", BitIconName.Translate, "Bit.ResxTranslator.json: bit translate's settings",
