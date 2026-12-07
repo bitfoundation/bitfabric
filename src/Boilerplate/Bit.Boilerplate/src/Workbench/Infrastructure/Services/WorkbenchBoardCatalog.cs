@@ -194,7 +194,8 @@ public static class WorkbenchBoardCatalog
             Versions =
             [
                 new(1, "2026-12-05T20:30:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
-                new(2, "2026-12-06T23:00:00+01:00", "A deployed app runs Blazor Auto, or WebAssembly with the offline database, and the CD compiles its WebAssembly app ahead of time.")
+                new(2, "2026-12-06T23:00:00+01:00", "A deployed app runs Blazor Auto, or WebAssembly with the offline database, and the CD compiles its WebAssembly app ahead of time."),
+                new(3, "2026-12-07T12:00:00+01:00", "The WebAssembly app runs on the interpreter; the CD's ahead-of-time compilation is a commented step to turn on.")
             ]
         },
         new("force-update", "Force update", "How an app too old for the server is made to update on its very next request: the headers, ForceUpdateMiddleware, SupportedAppVersions, the snack bar and each platform's update, stop by stop.", BitIconName.Download, typeof(ForceUpdateBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)

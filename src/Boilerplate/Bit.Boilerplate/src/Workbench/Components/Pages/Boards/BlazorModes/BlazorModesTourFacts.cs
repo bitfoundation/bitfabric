@@ -68,7 +68,7 @@ public static class BlazorModesTourFacts
             new GuideText("The demos run Blazor Auto at [todo.bitfabric.co](https://todo.bitfabric.co/), [adminpanel.bitfabric.co](https://adminpanel.bitfabric.co/) and [sales.bitfabric.co](https://sales.bitfabric.co/)."),
             new GuideCallout(false, "What to run in production", $"`{BlazorModesFacts.DeployedBlazorMode}`, as `appsettings.json` has it, or WebAssembly standalone on a static host; Blazor Hybrid for the native apps."),
             //#if (aspire == true)
-            new GuideText("`cd-template.yml` compiles the WebAssembly app ahead of time for each deployment: `bit aot-profile` runs Client.Web in a headless browser and lists the methods it ran, and the build compiles those (`WasmAotProfilePath`). What runs in the browser then runs compiled, faster than on the interpreter, for a bigger download."),
+            new GuideText("The WebAssembly app runs on the interpreter. `cd-template.yml` carries a commented step that compiles it ahead of time: `bit aot-profile` runs Client.Web in a headless browser and lists the methods it ran, and the build compiles those (`WasmAotProfilePath`). What runs in the browser then runs compiled, faster than on the interpreter, for a bigger download."),
             //#endif
             new GuideText($"Development differs on purpose: `appsettings.Development.json` sets `BlazorServer`, so an edit shows with hot reload and no WebAssembly build, while every other environment runs `{BlazorModesFacts.DeployedBlazorMode}`."),
             new GuideCode(BlazorModesFacts.DevWebAppRender),
