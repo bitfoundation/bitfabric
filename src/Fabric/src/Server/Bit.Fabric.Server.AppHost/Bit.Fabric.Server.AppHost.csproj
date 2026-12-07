@@ -25,12 +25,14 @@
         <PackageReference Include="CommunityToolkit.Aspire.Hosting.RustFs" />
     </ItemGroup>
 
+    <!-- Private="false" keeps each resource's output, its appsettings.json included, out of the app host's output and so
+         out of the tests', which reference the app host and must get Server.Api's appsettings.json alone. -->
     <ItemGroup>
-        <ProjectReference Include="..\..\Client\Bit.Fabric.Client.Web\Bit.Fabric.Client.Web.csproj" IsAspireProjectResource="true" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" />
-        <ProjectReference Include="..\..\Client\Bit.Fabric.Client.Windows\Bit.Fabric.Client.Windows.csproj" IsAspireProjectResource="true" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" />
-        <ProjectReference Include="..\Bit.Fabric.Server.Web\Bit.Fabric.Server.Web.csproj" IsAspireProjectResource="true" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" />
+        <ProjectReference Include="..\..\Client\Bit.Fabric.Client.Web\Bit.Fabric.Client.Web.csproj" IsAspireProjectResource="true" ReferenceOutputAssembly="false" Private="false" SkipGetTargetFrameworkProperties="true" />
+        <ProjectReference Include="..\..\Client\Bit.Fabric.Client.Windows\Bit.Fabric.Client.Windows.csproj" IsAspireProjectResource="true" ReferenceOutputAssembly="false" Private="false" SkipGetTargetFrameworkProperties="true" />
+        <ProjectReference Include="..\Bit.Fabric.Server.Web\Bit.Fabric.Server.Web.csproj" IsAspireProjectResource="true" ReferenceOutputAssembly="false" Private="false" SkipGetTargetFrameworkProperties="true" />
         <ProjectReference Include="..\Bit.Fabric.Server.Shared\Bit.Fabric.Server.Shared.csproj" />
-        <ProjectReference Include="..\Bit.Fabric.Server.Api\Bit.Fabric.Server.Api.csproj" IsAspireProjectResource="true" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" />
+        <ProjectReference Include="..\Bit.Fabric.Server.Api\Bit.Fabric.Server.Api.csproj" IsAspireProjectResource="true" ReferenceOutputAssembly="false" Private="false" SkipGetTargetFrameworkProperties="true" />
     </ItemGroup>
 
 </Project>

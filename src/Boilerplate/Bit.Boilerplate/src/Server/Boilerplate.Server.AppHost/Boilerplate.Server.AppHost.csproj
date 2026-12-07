@@ -32,13 +32,15 @@
         <PackageReference Condition=" '$(filesStorage)' == 'S3' OR '$(filesStorage)' == '' " Include="CommunityToolkit.Aspire.Hosting.RustFs" />
     </ItemGroup>
 
+    <!-- Private="false" keeps each resource's output, its appsettings.json included, out of the app host's output and so
+         out of the tests', which reference the app host and must get Server.Api's appsettings.json alone. -->
     <ItemGroup>
-        <ProjectReference Include="..\..\Client\Boilerplate.Client.Web\Boilerplate.Client.Web.csproj" IsAspireProjectResource="true" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" />
-        <ProjectReference Include="..\..\Client\Boilerplate.Client.Windows\Boilerplate.Client.Windows.csproj" IsAspireProjectResource="true" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" />
-        <ProjectReference Include="..\..\LandingPage\Boilerplate.LandingPage.Server\Boilerplate.LandingPage.Server.csproj" IsAspireProjectResource="true" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" />
-        <ProjectReference Include="..\Boilerplate.Server.Web\Boilerplate.Server.Web.csproj" IsAspireProjectResource="true" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" />
+        <ProjectReference Include="..\..\Client\Boilerplate.Client.Web\Boilerplate.Client.Web.csproj" IsAspireProjectResource="true" ReferenceOutputAssembly="false" Private="false" SkipGetTargetFrameworkProperties="true" />
+        <ProjectReference Include="..\..\Client\Boilerplate.Client.Windows\Boilerplate.Client.Windows.csproj" IsAspireProjectResource="true" ReferenceOutputAssembly="false" Private="false" SkipGetTargetFrameworkProperties="true" />
+        <ProjectReference Include="..\..\LandingPage\Boilerplate.LandingPage.Server\Boilerplate.LandingPage.Server.csproj" IsAspireProjectResource="true" ReferenceOutputAssembly="false" Private="false" SkipGetTargetFrameworkProperties="true" />
+        <ProjectReference Include="..\Boilerplate.Server.Web\Boilerplate.Server.Web.csproj" IsAspireProjectResource="true" ReferenceOutputAssembly="false" Private="false" SkipGetTargetFrameworkProperties="true" />
         <ProjectReference Include="..\Boilerplate.Server.Shared\Boilerplate.Server.Shared.csproj" />
-        <ProjectReference Condition=" '$(api)' == 'Standalone' OR '$(api)' == ''" Include="..\Boilerplate.Server.Api\Boilerplate.Server.Api.csproj" IsAspireProjectResource="true" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" />
+        <ProjectReference Condition=" '$(api)' == 'Standalone' OR '$(api)' == ''" Include="..\Boilerplate.Server.Api\Boilerplate.Server.Api.csproj" IsAspireProjectResource="true" ReferenceOutputAssembly="false" Private="false" SkipGetTargetFrameworkProperties="true" />
     </ItemGroup>
 
 </Project>
