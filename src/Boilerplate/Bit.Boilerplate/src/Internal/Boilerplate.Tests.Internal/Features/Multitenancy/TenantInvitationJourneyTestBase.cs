@@ -64,10 +64,11 @@ public abstract class TenantInvitationJourneyTestBase : AppTestBase
             var body = invitation.DecodedArguments();
             Assert.Contains(AppStrings.ResourceManager.GetString(nameof(AppStrings.Invite), faCulture)!, body, "The Hangfire job for the invitation must carry the Persian copy.");
             Assert.Contains("lang=\"fa-IR\"", body, "The invitation must declare fa-IR.");
-            Assert.Contains(EmailStrings.ResourceManager.GetString(nameof(EmailStrings.TenantInvitationButton), faCulture)!, body,
-                "The invitation body must be rendered in the recipient's Persian session culture.");
+            var invitationButton = EmailStrings.ResourceManager.GetString(nameof(EmailStrings.TenantInvitationButton), faCulture)!;
+            Assert.Contains(invitationButton, body, "The invitation body must be rendered in the recipient's Persian session culture.");
 
-            var invitationLink = invitation.HttpLinksInArguments().First();
+            var invitationLink = invitation.LinkOf(invitationButton);
+            Assert.IsNotNull(invitationLink, "The invitation has no button.");
             Assert.AreEqual(PageUrls.ManageMyTenants, new Uri(invitationLink).AbsolutePath, "The invitation has to lead to the page that accepts it, not to the home page.");
 
             // Parked off the route the link opens, so that the link being what opened the app stays observable.
@@ -140,9 +141,10 @@ public abstract class TenantInvitationJourneyTestBase : AppTestBase
 
         var mailedBefore = await mcp.HangfireJobIds(tenantAdminEmail, TestContext.CancellationToken);
         await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Invite, Exact = true }).ClickAsync();
-        await FillElevatedAccessIfPrompted(page, tenantAdminEmail, mailedBefore, mcp);
+        var invited = BitSnackBarUtils.GetSnackBar(page, AppStrings.UserInvitedSuccessfullyMessage);
+        await FillElevatedAccessIfPrompted(page, tenantAdminEmail, mailedBefore, mcp, invited);
 
-        await Expect(BitSnackBarUtils.GetSnackBar(page, AppStrings.UserInvitedSuccessfullyMessage)).ToBeVisibleAsync();
+        await Expect(invited).ToBeVisibleAsync();
     }
 
     private async Task AcceptInvitation(IPage page, string tenantName, string tenantTitle, CultureInfo faCulture)

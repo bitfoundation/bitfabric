@@ -6,7 +6,6 @@ namespace System.Text.Json.Nodes;
 public static class JsonNodeExtensions
 {
     private static readonly Regex SixDigit = new(@"\b(\d{6})\b", RegexOptions.Compiled);
-    private static readonly Regex Href = new(@"href\s*=\s*[""']([^""']+)[""']", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
     extension(JsonNode? job)
     {
@@ -29,14 +28,11 @@ public static class JsonNodeExtensions
             return match.Success ? match.Groups[1].Value : null;
         }
 
-        /// <summary>The distinct http(s) links in the arguments, in the order the body lists them.</summary>
-        public IReadOnlyList<string> HttpLinksInArguments()
+        /// <summary>Where the link that reads <paramref name="text"/> leads, such as a mail's button.</summary>
+        public string? LinkOf(string text)
         {
-            return [.. Href.Matches(job.DecodedArguments())
-                .Select(item => item.Groups[1].Value)
-                .Where(link => link.StartsWith("http://", StringComparison.OrdinalIgnoreCase)
-                               || link.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
-                .Distinct(StringComparer.OrdinalIgnoreCase)];
+            var match = Regex.Match(job.DecodedArguments(), $@"<a\s[^>]*href\s*=\s*[""']([^""']+)[""'][^>]*>\s*{Regex.Escape(text)}\s*</a>", RegexOptions.IgnoreCase);
+            return match.Success ? match.Groups[1].Value : null;
         }
     }
 }
