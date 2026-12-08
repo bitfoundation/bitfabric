@@ -442,7 +442,7 @@ public partial class ExtrasSection
         ];
     }
 
-    /// <summary>The calendar's texts from the Calendar resources the shift planner uses; a text without one keeps the calendar's own.</summary>
+    /// <summary>The calendar's texts from the Calendar resources; a text without one keeps the calendar's own.</summary>
     private BitFullCalendarStrings CreateCalendarTexts()
     {
         var texts = new BitFullCalendarStrings();

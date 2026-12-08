@@ -1,7 +1,7 @@
-namespace Boilerplate.Workbench.Components.Pages.Showcases.Assistant;
+namespace Boilerplate.Workbench.Components.Pages.Showcases.Theme.Sections;
 
 /// <summary>The AI components' own texts, read from WorkbenchStrings so the chat follows the view's language.</summary>
-public sealed class AssistantAiStrings(IStringLocalizer<WorkbenchStrings> localizer) : BitAiStrings
+public sealed class AiStrings(IStringLocalizer<WorkbenchStrings> localizer) : BitAiStrings
 {
     public override string Send => localizer[nameof(WorkbenchStrings.AssistantSend)];
 

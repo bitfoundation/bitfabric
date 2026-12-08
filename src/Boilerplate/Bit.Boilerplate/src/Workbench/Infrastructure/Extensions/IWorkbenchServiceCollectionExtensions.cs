@@ -27,9 +27,11 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddSingleton(_ => new WorkbenchScreenshotLimiter(configuration));
             services.AddSingleton<WorkbenchSnapshots>();
             services.AddScoped<PosDashboardDataService>();
+            //#if (workbenchSamples == true)
             services.AddScoped<BuildingsService>();
             services.AddScoped<AssistantService>();
             services.AddScoped<ShiftsService>();
+            //#endif
 
             // The app's own pages, on stand-ins of its server: the settings page on the view's sample account, through the
             // user and attachment controllers and the device's passkeys, and the dashboard on a sample product catalog.
@@ -45,14 +47,16 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddScoped<IDashboardController, WorkbenchDashboardController>();
             //#endif
 
-            // The assistant page's chat runs on the sample replies of AssistantService.
             services.AddBitBlazorUIAIServices(ai =>
             {
-                ai.UseTransport(sp => sp.GetRequiredService<AssistantService>());
+                // Each chat on the pages brings a session of its own; the AI services still need a transport registered.
+                ai.UseTransport(sp => new AiSampleTransport(sp.GetRequiredService<IStringLocalizer<WorkbenchStrings>>()[nameof(WorkbenchStrings.ThemeAiThisChatIsASample)]));
                 ai.ConfigureGenerativeUi(components =>
                 {
+                    //#if (workbenchSamples == true)
                     components.Register<AssistantSalesCard>("sales_trend");
                     components.Register<AssistantStockCard>("low_stock");
+                    //#endif
                     // The Theme page's sample of BitAiGenerativeUiView.
                     components.Register<AiWeatherCard>(AiSamples.WeatherCardName);
                 });
@@ -68,13 +72,15 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddBitBlexStore<WorkbenchStore>();
             services.AddBitBlexStore<ChromeStore>();
             services.AddBitBlexStore<MinimalLandingStore>();
-            services.AddBitBlexStore<BuildingsStore>();
             services.AddBitBlexStore<PosDashboardStore>();
+            services.AddBitBlexStore<SettingsStore>();
+            //#if (workbenchSamples == true)
+            services.AddBitBlexStore<BuildingsStore>();
             services.AddBitBlexStore<AssistantStore>();
             services.AddBitBlexStore<ShiftsStore>();
-            services.AddBitBlexStore<SettingsStore>();
             services.AddBitBlexStore<PaymentsBoardStore>();
             services.AddBitBlexStore<PaymentsPicksStore>();
+            //#endif
             services.AddBitBlexStore<GuideStore>();
             services.AddBitBlexStore<ApiODataBoardStore>();
             services.AddBitBlexStore<ForceUpdateBoardStore>();
@@ -92,7 +98,9 @@ public static class IWorkbenchServiceCollectionExtensions
             // What the reader picks on a board goes to a file of the board's too, where the agent that built it reads it.
             services.AddSingleton<WorkbenchBoardFiles>();
             services.AddScoped<IBitAccentColorStore, ChromeAccentStore>();
+            //#if (workbenchSamples == true)
             services.AddAuthorizationCore(options => options.AddPolicy(WorkbenchPolicies.ManageBuildings, policy => policy.RequireRole(WorkbenchPolicies.AdminRoles)));
+            //#endif
 
             // Every localizer records the texts it shows, so Edit text mode can trace a text on the page to its resource entry.
             services.AddSingleton<WorkbenchTextRecorder>();

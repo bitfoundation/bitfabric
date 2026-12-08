@@ -660,12 +660,15 @@
     <data name="PosVsPrevious30Days" xml:space="preserve">
         <value>frente a los 30 días anteriores</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="CategoryDataAndMaps" xml:space="preserve">
         <value>Datos y mapas</value>
     </data>
+    <!--#endif-->
     <data name="BuildingsTitle" xml:space="preserve">
         <value>Edificios</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsDescription" xml:space="preserve">
         <value>Una cuadrícula de datos y un mapa que se mantienen sincronizados. Haz doble clic en el mapa para agregar un edificio, selecciona uno y presiona Supr para eliminarlo. También incluye funciones avanzadas del mapa, como limitar dónde se pueden elegir puntos.</value>
     </data>
@@ -684,9 +687,11 @@
     <data name="BuildingsListView" xml:space="preserve">
         <value>Lista</value>
     </data>
+    <!--#endif-->
     <data name="BuildingsMapView" xml:space="preserve">
         <value>Mapa</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsFailedTitle" xml:space="preserve">
         <value>No se pudieron cargar los edificios</value>
     </data>
@@ -768,12 +773,14 @@
     <data name="BuildingsYearInvalid" xml:space="preserve">
         <value>Escribe un año entre 1000 y el año actual.</value>
     </data>
+    <!--#endif-->
     <data name="Cancel" xml:space="preserve">
         <value>Cancelar</value>
     </data>
     <data name="Save" xml:space="preserve">
         <value>Guardar</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingTypeMuseum" xml:space="preserve">
         <value>Museo</value>
     </data>
@@ -837,6 +844,7 @@
     <data name="ProvinceLimburg" xml:space="preserve">
         <value>Limburgo</value>
     </data>
+    <!--#endif-->
     <data name="HomeEyebrow" xml:space="preserve">
         <value>Parte de tu proyecto</value>
     </data>
@@ -901,7 +909,7 @@
         <value>Una ventaja inicial de bitplatform</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>Viene con páginas listas para usar, como un tablero de punto de venta, un planificador de turnos y la propia página de configuración de tu app. Reutiliza lo que te sirva, aprende del resto y luego agrega tus propias páginas junto a ellas.</value>
+        <value>Viene con páginas listas para usar, como el tema y los componentes de tu app y su propia página de configuración. Reutiliza lo que te sirva, aprende del resto y luego agrega tus propias páginas junto a ellas.</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>Experimenta sin riesgos</value>
@@ -942,9 +950,11 @@
     <data name="PosDashboardCaption" xml:space="preserve">
         <value>Cada venta, en vivo</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsCaption" xml:space="preserve">
         <value>Tus edificios, un mapa</value>
     </data>
+    <!--#endif-->
     <data name="Backdrop" xml:space="preserve">
         <value>Fondo</value>
     </data>
@@ -984,6 +994,7 @@
     <data name="StoreRuleMicrosoftStore" xml:space="preserve">
         <value>Microsoft Store no admite texto ni logotipos añadidos. Agrega las leyendas en Partner Center.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AssistantTitle" xml:space="preserve">
         <value>Asistente de IA</value>
     </data>
@@ -996,18 +1007,21 @@
     <data name="CategoryAi" xml:space="preserve">
         <value>IA</value>
     </data>
+    <!--#endif-->
     <data name="AssistantConversations" xml:space="preserve">
         <value>Conversaciones</value>
     </data>
     <data name="AssistantNewChat" xml:space="preserve">
         <value>Nuevo chat</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AssistantNoHistory" xml:space="preserve">
         <value>Aún no hay conversaciones</value>
     </data>
     <data name="AssistantHistoryFailed" xml:space="preserve">
         <value>No se pudieron cargar las conversaciones.</value>
     </data>
+    <!--#endif-->
     <data name="AssistantRetry" xml:space="preserve">
         <value>Intentar de nuevo</value>
     </data>
@@ -1017,12 +1031,14 @@
     <data name="AssistantWelcomeTitle" xml:space="preserve">
         <value>¿En qué te ayudo hoy?</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AssistantWelcomeText" xml:space="preserve">
         <value>Pregunta por ventas, existencias, promociones o tu equipo.</value>
     </data>
     <data name="AssistantPromptPlaceholder" xml:space="preserve">
         <value>Pregunta sobre tus tiendas</value>
     </data>
+    <!--#endif-->
     <data name="AssistantSend" xml:space="preserve">
         <value>Enviar</value>
     </data>
@@ -1035,12 +1051,14 @@
     <data name="AssistantThinking" xml:space="preserve">
         <value>Pensando</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AssistantDisclaimer" xml:space="preserve">
         <value>Respuestas de ejemplo, preparadas para el diseño.</value>
     </data>
     <data name="AssistantAnswerFailed" xml:space="preserve">
         <value>Esta respuesta no llegó.</value>
     </data>
+    <!--#endif-->
     <data name="AssistantCopy" xml:space="preserve">
         <value>Copiar</value>
     </data>
@@ -1059,15 +1077,18 @@
     <data name="AssistantYesterday" xml:space="preserve">
         <value>Ayer</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AssistantHistoryWeekly" xml:space="preserve">
         <value>Resumen semanal de ventas</value>
     </data>
     <data name="AssistantHistoryRestock" xml:space="preserve">
         <value>Reposición del fin de semana</value>
     </data>
+    <!--#endif-->
     <data name="AssistantHistoryAutumn" xml:space="preserve">
         <value>Promoción de otoño</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AssistantHistoryTeam" xml:space="preserve">
         <value>Mejores vendedores de hoy</value>
     </data>
@@ -1110,6 +1131,7 @@
     <data name="AssistantStockOatMilk" xml:space="preserve">
         <value>Leche de avena</value>
     </data>
+    <!--#endif-->
     <data name="AssistantStockCroissants" xml:space="preserve">
         <value>Croissants</value>
     </data>
@@ -1119,12 +1141,15 @@
     <data name="AssistantModelThorough" xml:space="preserve">
         <value>Minucioso</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AssistantModelThoroughDescription" xml:space="preserve">
         <value>Lo piensa bien antes de responder</value>
     </data>
+    <!--#endif-->
     <data name="AssistantModelQuick" xml:space="preserve">
         <value>Rápido</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AssistantModelQuickDescription" xml:space="preserve">
         <value>Responde al instante</value>
     </data>
@@ -1170,6 +1195,7 @@
     <data name="AssistantPromoTitle" xml:space="preserve">
         <value>Promoción de latte con leche de avena</value>
     </data>
+    <!--#endif-->
     <data name="AssistantSeconds" xml:space="preserve">
         <value>{0} s</value>
     </data>
@@ -1854,6 +1880,7 @@
     <data name="PosStaffJulia" xml:space="preserve">
         <value>Julia</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="CategoryPlanning" xml:space="preserve">
         <value>Planificación</value>
     </data>
@@ -1866,9 +1893,11 @@
     <data name="ShiftsCaption" xml:space="preserve">
         <value>La semana, en minutos</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsHeading" xml:space="preserve">
         <value>Horario del personal</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsSummary" xml:space="preserve">
         <value>{0} turnos y {1} horas esta semana</value>
     </data>
@@ -1878,15 +1907,18 @@
     <data name="ShiftsRoleLead" xml:space="preserve">
         <value>Jefe de turno</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsRoleBarista" xml:space="preserve">
         <value>Barista</value>
     </data>
     <data name="ShiftsRoleBaker" xml:space="preserve">
         <value>Panadero</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsRoleCashier" xml:space="preserve">
         <value>Cajero</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsOpening" xml:space="preserve">
         <value>Apertura</value>
     </data>
@@ -1899,12 +1931,14 @@
     <data name="ShiftsClosing" xml:space="preserve">
         <value>Cierre</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsStocktake" xml:space="preserve">
         <value>Inventario, cafetería cerrada</value>
     </data>
     <data name="ShiftsTimeOff" xml:space="preserve">
         <value>Tiempo libre</value>
     </data>
+    <!--#endif-->
     <data name="HomeCtaTitle" xml:space="preserve">
         <value>Tu próxima página empieza aquí</value>
     </data>
@@ -1944,6 +1978,7 @@
     <data name="NavShowcases" xml:space="preserve">
         <value>Ejemplos</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsAddTitle" xml:space="preserve">
         <value>Nuevo turno</value>
     </data>
@@ -1989,18 +2024,21 @@
     <data name="ShiftsAllRoles" xml:space="preserve">
         <value>Todos los roles</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyCustomizeTitle" xml:space="preserve">
         <value>Personaliza el propio banco de trabajo con IA</value>
     </data>
     <data name="HomeWhyCustomizeText" xml:space="preserve">
         <value>Puedes cambiar la propia herramienta, no solo sus páginas. Pide a tu agente de IA que cambie las funciones del banco de trabajo o que añada las herramientas, los dispositivos y los estados que tu equipo necesita.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsNoStaff" xml:space="preserve">
         <value>Nadie</value>
     </data>
     <data name="ShiftsNoRoles" xml:space="preserve">
         <value>Ningún rol</value>
     </data>
+    <!--#endif-->
     <data name="SignedInAs" xml:space="preserve">
         <value>Sesión iniciada como</value>
     </data>
@@ -2376,6 +2414,7 @@
     <data name="BuildingsVariantTable" xml:space="preserve">
         <value>Tabla</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsVariantCards" xml:space="preserve">
         <value>Tarjetas</value>
     </data>
@@ -2400,6 +2439,7 @@
     <data name="BuildingsNamesLong" xml:space="preserve">
         <value>Muy largos</value>
     </data>
+    <!--#endif-->
     <data name="Width" xml:space="preserve">
         <value>Ancho</value>
     </data>
@@ -2481,6 +2521,7 @@
     <data name="NoCommentsYet" xml:space="preserve">
         <value>Aún no hay comentarios.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleFlowBuildings" xml:space="preserve">
         <value>Agregar un edificio</value>
     </data>
@@ -2493,6 +2534,7 @@
     <data name="SampleFlowBuildingsMap" xml:space="preserve">
         <value>«Mapa» muestra los mismos edificios en un mapa de los Países Bajos.</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyLiveTitle" xml:space="preserve">
         <value>Revisa en vivo con tu agente de IA</value>
     </data>
@@ -2787,9 +2829,11 @@
     <data name="AccentRose" xml:space="preserve">
         <value>Rosa</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsViewSwitch" xml:space="preserve">
         <value>Mostrar los edificios como</value>
     </data>
+    <!--#endif-->
     <data name="CopyFailed" xml:space="preserve">
         <value>El navegador no permitió copiar. Selecciona el texto y cópialo tú.</value>
     </data>
@@ -4797,6 +4841,12 @@
     <data name="ProgressSamplesVisitorText" xml:space="preserve">
         <value>Las tareas de los agentes de este banco de trabajo solo se ven en el ordenador donde se ejecuta. Estos ejemplos muestran lo que verías allí.</value>
     </data>
+    <data name="ProgressEmptyText" xml:space="preserve">
+        <value>Aún no hay tareas. Cuando un agente trabaje en algo largo, como un despliegue o una nueva función, sus pasos y sus preguntas para ti aparecerán aquí.</value>
+    </data>
+    <data name="ProgressVisitorText" xml:space="preserve">
+        <value>Las tareas de los agentes solo se ven en el ordenador donde se ejecuta este banco de trabajo.</value>
+    </data>
     <data name="ProgressGroupNeedsYou" xml:space="preserve">
         <value>Te necesita</value>
     </data>
@@ -5076,6 +5126,7 @@
     <data name="TimeHoursAgo" xml:space="preserve">
         <value>hace {0} h</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleDeployTitle" xml:space="preserve">
         <value>Desplegar en Test y Producción</value>
     </data>
@@ -5262,6 +5313,7 @@
     <data name="SampleFixFeed3" xml:space="preserve">
         <value>Fusionado y publicado. Producción está actualizada.</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyProgressTitle" xml:space="preserve">
         <value>Sigue las tareas largas y responde con un clic</value>
     </data>
@@ -5301,6 +5353,7 @@
     <data name="ProgressReport" xml:space="preserve">
         <value>Informe</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleFixReport" xml:space="preserve">
         <value>**Causa:** el informe agrupaba las ventas por el día del servidor, que usa UTC, así que un reembolso hecho después de medianoche en la tienda contaba en el día anterior.
 
@@ -5312,6 +5365,7 @@
 | Un reembolso después de medianoche en Test | En el día correcto |
 | Production tras el merge | Actualizado |</value>
     </data>
+    <!--#endif-->
     <data name="Boards" xml:space="preserve">
         <value>Tableros</value>
     </data>
@@ -5372,6 +5426,7 @@
     <data name="DeployBoardVersion1" xml:space="preserve">
         <value>Primera versión: de tus cambios a tus usuarios, dibujado para este proyecto.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="PaymentsBoardTitle" xml:space="preserve">
         <value>Cobrar pagos</value>
     </data>
@@ -5384,6 +5439,7 @@
     <data name="PaymentsBoardVersion2" xml:space="preserve">
         <value>Se añadió una casilla en cada proveedor y un botón Enviar, porque pediste elegir qué proveedores configurar.</value>
     </data>
+    <!--#endif-->
     <data name="HomeBoardsTitle" xml:space="preserve">
         <value>Tableros, no muros de texto</value>
     </data>
@@ -5763,7 +5819,7 @@
         <value>Una ventaja inicial</value>
     </data>
     <data name="HomeCardHeadStartText" xml:space="preserve">
-        <value>Páginas listas para reutilizar o aprender de ellas, como un tablero de punto de venta y un planificador de turnos.</value>
+        <value>Páginas listas para reutilizar o aprender de ellas, como el tema y los componentes de tu app y su página de configuración.</value>
     </data>
     <data name="HomeCardSafeTitle" xml:space="preserve">
         <value>Prueba sin riesgos</value>
@@ -5798,6 +5854,7 @@
     <data name="ZoomOut" xml:space="preserve">
         <value>Alejar</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AddBuildingBoardSummary" xml:space="preserve">
         <value>De la lista al formulario y al mapa: la página de edificios, paso a paso.</value>
     </data>
@@ -5807,6 +5864,7 @@
     <data name="AddBuildingBoardLead" xml:space="preserve">
         <value>Cómo alguien agrega un edificio emblemático, contado sobre la propia página.</value>
     </data>
+    <!--#endif-->
     <data name="ShareTitle" xml:space="preserve">
         <value>Compartir el banco de trabajo</value>
     </data>

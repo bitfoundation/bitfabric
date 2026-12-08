@@ -87,6 +87,7 @@ public static class WorkbenchPageCatalog
             nameof(WorkbenchStrings.CategoryDashboards),
             ["BitSortable", "BitChart", "BitShimmer", "bit Bmotion"],
             nameof(WorkbenchStrings.PosDashboardCaption)),
+        //#if (workbenchSamples == true)
         new("buildings",
             nameof(WorkbenchStrings.BuildingsTitle),
             nameof(WorkbenchStrings.BuildingsDescription),
@@ -132,6 +133,7 @@ public static class WorkbenchPageCatalog
             nameof(WorkbenchStrings.CategoryPlanning),
             ["BitFullCalendar", "BitMessage", "bit Blex"],
             nameof(WorkbenchStrings.ShiftsCaption)),
+        //#endif
         //#if (module == "Admin")
         new("dashboard",
             nameof(WorkbenchStrings.AppDashboardTitle),

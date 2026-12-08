@@ -660,12 +660,15 @@
     <data name="PosVsPrevious30Days" xml:space="preserve">
         <value>jämfört med föregående 30 dagar</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="CategoryDataAndMaps" xml:space="preserve">
         <value>Data och kartor</value>
     </data>
+    <!--#endif-->
     <data name="BuildingsTitle" xml:space="preserve">
         <value>Byggnader</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsDescription" xml:space="preserve">
         <value>En datatabell och en karta som hålls synkroniserade. Dubbelklicka på kartan för att lägga till en byggnad, markera en och tryck på Delete för att ta bort den. Avancerade kartfunktioner finns också med, till exempel att begränsa var punkter kan väljas.</value>
     </data>
@@ -684,9 +687,11 @@
     <data name="BuildingsListView" xml:space="preserve">
         <value>Lista</value>
     </data>
+    <!--#endif-->
     <data name="BuildingsMapView" xml:space="preserve">
         <value>Karta</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsFailedTitle" xml:space="preserve">
         <value>Byggnaderna kunde inte laddas</value>
     </data>
@@ -768,12 +773,14 @@
     <data name="BuildingsYearInvalid" xml:space="preserve">
         <value>Ange ett år mellan 1000 och i år.</value>
     </data>
+    <!--#endif-->
     <data name="Cancel" xml:space="preserve">
         <value>Avbryt</value>
     </data>
     <data name="Save" xml:space="preserve">
         <value>Spara</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingTypeMuseum" xml:space="preserve">
         <value>Museum</value>
     </data>
@@ -837,6 +844,7 @@
     <data name="ProvinceLimburg" xml:space="preserve">
         <value>Limburg</value>
     </data>
+    <!--#endif-->
     <data name="HomeEyebrow" xml:space="preserve">
         <value>En del av ditt projekt</value>
     </data>
@@ -901,7 +909,7 @@
         <value>Ett försprång från bitplatform</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>Arbetsbänken börjar med färdiga sidor, till exempel en kassaöversikt, en schemaplanerare och appens egen inställningssida. Återanvänd det som passar, lär dig av resten och lägg sedan till dina egna sidor bredvid dem.</value>
+        <value>Arbetsbänken börjar med färdiga sidor, till exempel appens tema och komponenter och dess egen inställningssida. Återanvänd det som passar, lär dig av resten och lägg sedan till dina egna sidor bredvid dem.</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>Tryggt att experimentera</value>
@@ -942,9 +950,11 @@
     <data name="PosDashboardCaption" xml:space="preserve">
         <value>Varje köp, live</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsCaption" xml:space="preserve">
         <value>Dina byggnader, en karta</value>
     </data>
+    <!--#endif-->
     <data name="Backdrop" xml:space="preserve">
         <value>Bakgrund</value>
     </data>
@@ -984,6 +994,7 @@
     <data name="StoreRuleMicrosoftStore" xml:space="preserve">
         <value>Microsoft Store tillåter inte tillagd text eller logotyper. Lägg i stället till bildtexter i Partner Center.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AssistantTitle" xml:space="preserve">
         <value>AI-assistent</value>
     </data>
@@ -996,18 +1007,21 @@
     <data name="CategoryAi" xml:space="preserve">
         <value>AI</value>
     </data>
+    <!--#endif-->
     <data name="AssistantConversations" xml:space="preserve">
         <value>Konversationer</value>
     </data>
     <data name="AssistantNewChat" xml:space="preserve">
         <value>Ny chatt</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AssistantNoHistory" xml:space="preserve">
         <value>Inga konversationer än</value>
     </data>
     <data name="AssistantHistoryFailed" xml:space="preserve">
         <value>Konversationerna kunde inte laddas.</value>
     </data>
+    <!--#endif-->
     <data name="AssistantRetry" xml:space="preserve">
         <value>Försök igen</value>
     </data>
@@ -1017,12 +1031,14 @@
     <data name="AssistantWelcomeTitle" xml:space="preserve">
         <value>Hur kan jag hjälpa dig i dag?</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AssistantWelcomeText" xml:space="preserve">
         <value>Fråga om försäljning, lager, kampanjer eller ditt team.</value>
     </data>
     <data name="AssistantPromptPlaceholder" xml:space="preserve">
         <value>Fråga om dina butiker</value>
     </data>
+    <!--#endif-->
     <data name="AssistantSend" xml:space="preserve">
         <value>Skicka</value>
     </data>
@@ -1035,12 +1051,14 @@
     <data name="AssistantThinking" xml:space="preserve">
         <value>Tänker</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AssistantDisclaimer" xml:space="preserve">
         <value>Exempelsvar, skrivna i förväg för designen.</value>
     </data>
     <data name="AssistantAnswerFailed" xml:space="preserve">
         <value>Det här svaret kom aldrig fram.</value>
     </data>
+    <!--#endif-->
     <data name="AssistantCopy" xml:space="preserve">
         <value>Kopiera</value>
     </data>
@@ -1059,15 +1077,18 @@
     <data name="AssistantYesterday" xml:space="preserve">
         <value>I går</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AssistantHistoryWeekly" xml:space="preserve">
         <value>Sammanfattning av veckans försäljning</value>
     </data>
     <data name="AssistantHistoryRestock" xml:space="preserve">
         <value>Påfyllning inför helgen</value>
     </data>
+    <!--#endif-->
     <data name="AssistantHistoryAutumn" xml:space="preserve">
         <value>Höstkampanj</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AssistantHistoryTeam" xml:space="preserve">
         <value>Dagens toppsäljare</value>
     </data>
@@ -1110,6 +1131,7 @@
     <data name="AssistantStockOatMilk" xml:space="preserve">
         <value>Havredryck</value>
     </data>
+    <!--#endif-->
     <data name="AssistantStockCroissants" xml:space="preserve">
         <value>Croissanter</value>
     </data>
@@ -1119,12 +1141,15 @@
     <data name="AssistantModelThorough" xml:space="preserve">
         <value>Grundlig</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AssistantModelThoroughDescription" xml:space="preserve">
         <value>Tänker igenom saken innan det svarar</value>
     </data>
+    <!--#endif-->
     <data name="AssistantModelQuick" xml:space="preserve">
         <value>Snabb</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AssistantModelQuickDescription" xml:space="preserve">
         <value>Svarar direkt</value>
     </data>
@@ -1170,6 +1195,7 @@
     <data name="AssistantPromoTitle" xml:space="preserve">
         <value>Kampanj för havrelatte</value>
     </data>
+    <!--#endif-->
     <data name="AssistantSeconds" xml:space="preserve">
         <value>{0} s</value>
     </data>
@@ -1854,6 +1880,7 @@
     <data name="PosStaffJulia" xml:space="preserve">
         <value>Julia</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="CategoryPlanning" xml:space="preserve">
         <value>Planering</value>
     </data>
@@ -1866,9 +1893,11 @@
     <data name="ShiftsCaption" xml:space="preserve">
         <value>Veckan planerad på minuter</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsHeading" xml:space="preserve">
         <value>Personalschema</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsSummary" xml:space="preserve">
         <value>{0} pass och {1} timmar den här veckan</value>
     </data>
@@ -1878,15 +1907,18 @@
     <data name="ShiftsRoleLead" xml:space="preserve">
         <value>Skiftledare</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsRoleBarista" xml:space="preserve">
         <value>Barista</value>
     </data>
     <data name="ShiftsRoleBaker" xml:space="preserve">
         <value>Bagare</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsRoleCashier" xml:space="preserve">
         <value>Kassör</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsOpening" xml:space="preserve">
         <value>Öppning</value>
     </data>
@@ -1899,12 +1931,14 @@
     <data name="ShiftsClosing" xml:space="preserve">
         <value>Stängning</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsStocktake" xml:space="preserve">
         <value>Inventering, kaféet stängt</value>
     </data>
     <data name="ShiftsTimeOff" xml:space="preserve">
         <value>Ledig</value>
     </data>
+    <!--#endif-->
     <data name="HomeCtaTitle" xml:space="preserve">
         <value>Din nästa sida börjar här</value>
     </data>
@@ -1944,6 +1978,7 @@
     <data name="NavShowcases" xml:space="preserve">
         <value>Exempelsidor</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsAddTitle" xml:space="preserve">
         <value>Nytt pass</value>
     </data>
@@ -1989,18 +2024,21 @@
     <data name="ShiftsAllRoles" xml:space="preserve">
         <value>Alla roller</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyCustomizeTitle" xml:space="preserve">
         <value>Anpassa själva arbetsbänken med AI</value>
     </data>
     <data name="HomeWhyCustomizeText" xml:space="preserve">
         <value>Du kan ändra själva verktyget, inte bara sidorna i det. Be din AI-agent att ändra arbetsbänkens funktioner eller lägga till de verktyg, enheter och tillstånd som ditt team behöver.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsNoStaff" xml:space="preserve">
         <value>Ingen</value>
     </data>
     <data name="ShiftsNoRoles" xml:space="preserve">
         <value>Inga roller</value>
     </data>
+    <!--#endif-->
     <data name="SignedInAs" xml:space="preserve">
         <value>Inloggad som</value>
     </data>
@@ -2376,6 +2414,7 @@
     <data name="BuildingsVariantTable" xml:space="preserve">
         <value>Tabell</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsVariantCards" xml:space="preserve">
         <value>Kort</value>
     </data>
@@ -2400,6 +2439,7 @@
     <data name="BuildingsNamesLong" xml:space="preserve">
         <value>Mycket långa</value>
     </data>
+    <!--#endif-->
     <data name="Width" xml:space="preserve">
         <value>Bredd</value>
     </data>
@@ -2481,6 +2521,7 @@
     <data name="NoCommentsYet" xml:space="preserve">
         <value>Inga kommentarer än.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleFlowBuildings" xml:space="preserve">
         <value>Lägga till en byggnad</value>
     </data>
@@ -2493,6 +2534,7 @@
     <data name="SampleFlowBuildingsMap" xml:space="preserve">
         <value>”Karta” visar samma byggnader på en karta över Nederländerna.</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyLiveTitle" xml:space="preserve">
         <value>Granska live med din AI-agent</value>
     </data>
@@ -2787,9 +2829,11 @@
     <data name="AccentRose" xml:space="preserve">
         <value>Rosa</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsViewSwitch" xml:space="preserve">
         <value>Visa byggnaderna som</value>
     </data>
+    <!--#endif-->
     <data name="CopyFailed" xml:space="preserve">
         <value>Webbläsaren tillät inte kopiering. Markera texten och kopiera den själv.</value>
     </data>
@@ -4797,6 +4841,12 @@
     <data name="ProgressSamplesVisitorText" xml:space="preserve">
         <value>Uppgifterna för agenterna på den här arbetsbänken visas bara på datorn den körs på. De här exemplen visar vad du skulle se där.</value>
     </data>
+    <data name="ProgressEmptyText" xml:space="preserve">
+        <value>Inga uppgifter ännu. När en agent arbetar med något långt, till exempel en driftsättning eller en ny funktion, visas dess steg och dess frågor till dig här.</value>
+    </data>
+    <data name="ProgressVisitorText" xml:space="preserve">
+        <value>Agenternas uppgifter visas bara på datorn som den här arbetsbänken körs på.</value>
+    </data>
     <data name="ProgressGroupNeedsYou" xml:space="preserve">
         <value>Väntar på dig</value>
     </data>
@@ -5076,6 +5126,7 @@
     <data name="TimeHoursAgo" xml:space="preserve">
         <value>för {0} tim sedan</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleDeployTitle" xml:space="preserve">
         <value>Driftsätt till Test och Produktion</value>
     </data>
@@ -5262,6 +5313,7 @@
     <data name="SampleFixFeed3" xml:space="preserve">
         <value>Sammanslaget och publicerat. Produktion är uppdaterad.</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyProgressTitle" xml:space="preserve">
         <value>Följ långa uppgifter, svara med ett klick</value>
     </data>
@@ -5301,6 +5353,7 @@
     <data name="ProgressReport" xml:space="preserve">
         <value>Rapport</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleFixReport" xml:space="preserve">
         <value>**Orsak:** rapporten delade upp försäljningen efter serverns dag, som går på UTC, så en återbetalning efter midnatt i butiken räknades på dagen innan.
 
@@ -5312,6 +5365,7 @@
 | Återbetalning efter midnatt på Test | På rätt dag |
 | Production efter merge | Uppdaterad |</value>
     </data>
+    <!--#endif-->
     <data name="Boards" xml:space="preserve">
         <value>Tavlor</value>
     </data>
@@ -5372,6 +5426,7 @@
     <data name="DeployBoardVersion1" xml:space="preserve">
         <value>Första versionen: från dina ändringar till dina användare, ritat för det här projektet.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="PaymentsBoardTitle" xml:space="preserve">
         <value>Ta emot betalningar</value>
     </data>
@@ -5384,6 +5439,7 @@
     <data name="PaymentsBoardVersion2" xml:space="preserve">
         <value>Lade till en bock vid varje leverantör och en Skicka-knapp, eftersom du ville välja vilka leverantörer som ska konfigureras.</value>
     </data>
+    <!--#endif-->
     <data name="HomeBoardsTitle" xml:space="preserve">
         <value>Tavlor, inte textväggar</value>
     </data>
@@ -5763,7 +5819,7 @@
         <value>Ett försprång</value>
     </data>
     <data name="HomeCardHeadStartText" xml:space="preserve">
-        <value>Färdiga sidor att återanvända eller lära av, till exempel en kassaöversikt och en schemaplanerare.</value>
+        <value>Färdiga sidor att återanvända eller lära av, till exempel appens tema och komponenter och dess inställningssida.</value>
     </data>
     <data name="HomeCardSafeTitle" xml:space="preserve">
         <value>Tryggt att prova</value>
@@ -5798,6 +5854,7 @@
     <data name="ZoomOut" xml:space="preserve">
         <value>Zooma ut</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AddBuildingBoardSummary" xml:space="preserve">
         <value>Från listan till formuläret och kartan: byggnadssidan, steg för steg.</value>
     </data>
@@ -5807,6 +5864,7 @@
     <data name="AddBuildingBoardLead" xml:space="preserve">
         <value>Hur någon lägger till en känd byggnad, berättat på själva sidan.</value>
     </data>
+    <!--#endif-->
     <data name="ShareTitle" xml:space="preserve">
         <value>Dela arbetsbänken</value>
     </data>

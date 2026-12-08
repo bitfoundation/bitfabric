@@ -748,9 +748,9 @@ public class TemplateConfigurationTests
     /// <summary>
     /// <c>helpUrl</c> is not part of the project. <c>apiServerUrl</c>, <c>webAppUrl</c> and <c>landingPageUrl</c> are free
     /// text that their <c>replaces</c> already write throughout the project (<c>landingPageUrl</c>'s through
-    /// <c>normalizedLandingPageUrl</c>).
+    /// <c>normalizedLandingPageUrl</c>). <c>workbenchSamples</c> is only ever on in the Workbench demo, which is never diffed.
     /// </summary>
-    private static readonly string[] parametersNotWorthRecording = ["helpUrl", "apiServerUrl", "webAppUrl", "landingPageUrl"];
+    private static readonly string[] parametersNotWorthRecording = ["helpUrl", "apiServerUrl", "webAppUrl", "landingPageUrl", "workbenchSamples"];
 
     /// <summary>
     /// The first conditional directive on a line, in any host syntax, with its keyword captured. Deliberately

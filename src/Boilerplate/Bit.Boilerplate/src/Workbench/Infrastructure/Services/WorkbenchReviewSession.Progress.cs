@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 using Bit.Bcrdt;
 
 namespace Boilerplate.Workbench.Infrastructure.Services;
@@ -5,7 +6,8 @@ namespace Boilerplate.Workbench.Infrastructure.Services;
 /// <summary>
 /// The agents' tasks of the Progress page in this circuit. On this machine, or for a reviewer an invite link was opened
 /// for, the page shows the real tasks and what is done on them reaches the agent. While there are none, and for any other
-/// visitor, it shows sample tasks kept in the circuit, which can be tried but reach nobody.
+/// visitor, the Workbench demo shows sample tasks kept in the circuit, which can be tried but reach nobody; any other
+/// Workbench shows such a visitor none.
 /// </summary>
 public sealed partial class WorkbenchReviewSession
 {
@@ -20,10 +22,10 @@ public sealed partial class WorkbenchReviewSession
     /// <summary>Whether this circuit sees the real tasks and can act on them.</summary>
     public bool CanSeeTasks => SavesComments;
 
-    /// <summary>Whether the page shows the samples: while no task has started, or to a visitor who may not see the real ones.</summary>
-    public bool ShowsSampleTasks => CanSeeTasks is false || Tasks.Count == 0;
+    /// <summary>Whether the page shows the samples, which only the Workbench demo has: while no task has started, or to a visitor who may not see the real ones.</summary>
+    public bool ShowsSampleTasks => SampleTasks.Count > 0 && (CanSeeTasks is false || Tasks.Count == 0);
 
-    public IReadOnlyList<WorkbenchProgressTask> ShownTasks => ShowsSampleTasks ? SampleTasks : Tasks;
+    public IReadOnlyList<WorkbenchProgressTask> ShownTasks => ShowsSampleTasks ? SampleTasks : CanSeeTasks ? Tasks : [];
 
     /// <summary>How many questions and steps of the real tasks wait for the user.</summary>
     public int NeedsYouCount => CanSeeTasks ? Tasks.Sum(t => t.NeedsYouCount) : 0;
@@ -37,10 +39,17 @@ public sealed partial class WorkbenchReviewSession
             if (samples is not null)
                 return samples;
 
+            WorkbenchProgressTask[] tasks =
+            [
+                //#if (workbenchSamples == true)
+                .. WorkbenchSampleTasks.Create(localizer)
+                //#endif
+            ];
+
             samples = new();
             samples.Transact(_ =>
             {
-                foreach (var task in WorkbenchSampleTasks.Create(localizer))
+                foreach (var task in tasks)
                 {
                     WorkbenchProgressDocument.Write(samples.GetMap(WorkbenchProgressDocument.MapName), task);
                 }

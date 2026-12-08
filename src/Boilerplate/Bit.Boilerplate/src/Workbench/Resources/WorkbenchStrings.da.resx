@@ -660,12 +660,15 @@
     <data name="PosVsPrevious30Days" xml:space="preserve">
         <value>ift. de foregående 30 dage</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="CategoryDataAndMaps" xml:space="preserve">
         <value>Data og kort</value>
     </data>
+    <!--#endif-->
     <data name="BuildingsTitle" xml:space="preserve">
         <value>Bygninger</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsDescription" xml:space="preserve">
         <value>Et datagitter og et kort, der holdes synkroniseret. Dobbeltklik på kortet for at tilføje en bygning, og vælg en og tryk på Delete for at fjerne den. Avancerede kortfunktioner er også med, f.eks. at begrænse, hvor man kan vælge punkter.</value>
     </data>
@@ -684,9 +687,11 @@
     <data name="BuildingsListView" xml:space="preserve">
         <value>Liste</value>
     </data>
+    <!--#endif-->
     <data name="BuildingsMapView" xml:space="preserve">
         <value>Kort</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsFailedTitle" xml:space="preserve">
         <value>Kunne ikke indlæse bygningerne</value>
     </data>
@@ -768,12 +773,14 @@
     <data name="BuildingsYearInvalid" xml:space="preserve">
         <value>Indtast et årstal mellem 1000 og i år.</value>
     </data>
+    <!--#endif-->
     <data name="Cancel" xml:space="preserve">
         <value>Annuller</value>
     </data>
     <data name="Save" xml:space="preserve">
         <value>Gem</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingTypeMuseum" xml:space="preserve">
         <value>Museum</value>
     </data>
@@ -837,6 +844,7 @@
     <data name="ProvinceLimburg" xml:space="preserve">
         <value>Limburg</value>
     </data>
+    <!--#endif-->
     <data name="HomeEyebrow" xml:space="preserve">
         <value>En del af dit projekt</value>
     </data>
@@ -901,7 +909,7 @@
         <value>Et forspring fra bitplatform</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>Arbejdsbænken starter med færdige sider, f.eks. et POS-dashboard, en vagtplanlægger og din apps egen indstillingsside. Genbrug det, der passer, lær af resten, og tilføj så dine egne sider ved siden af dem.</value>
+        <value>Arbejdsbænken starter med færdige sider, f.eks. din apps tema og komponenter og dens egen indstillingsside. Genbrug det, der passer, lær af resten, og tilføj så dine egne sider ved siden af dem.</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>Trygt at eksperimentere</value>
@@ -942,9 +950,11 @@
     <data name="PosDashboardCaption" xml:space="preserve">
         <value>Hvert salg, live</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsCaption" xml:space="preserve">
         <value>Dine bygninger, ét kort</value>
     </data>
+    <!--#endif-->
     <data name="Backdrop" xml:space="preserve">
         <value>Baggrund</value>
     </data>
@@ -984,6 +994,7 @@
     <data name="StoreRuleMicrosoftStore" xml:space="preserve">
         <value>Microsoft Store tillader ikke tilføjet tekst eller logoer. Tilføj i stedet billedtekster i Partner Center.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AssistantTitle" xml:space="preserve">
         <value>AI-assistent</value>
     </data>
@@ -996,18 +1007,21 @@
     <data name="CategoryAi" xml:space="preserve">
         <value>AI</value>
     </data>
+    <!--#endif-->
     <data name="AssistantConversations" xml:space="preserve">
         <value>Samtaler</value>
     </data>
     <data name="AssistantNewChat" xml:space="preserve">
         <value>Ny chat</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AssistantNoHistory" xml:space="preserve">
         <value>Ingen samtaler endnu</value>
     </data>
     <data name="AssistantHistoryFailed" xml:space="preserve">
         <value>Samtalerne kunne ikke indlæses.</value>
     </data>
+    <!--#endif-->
     <data name="AssistantRetry" xml:space="preserve">
         <value>Prøv igen</value>
     </data>
@@ -1017,12 +1031,14 @@
     <data name="AssistantWelcomeTitle" xml:space="preserve">
         <value>Hvordan kan jeg hjælpe i dag?</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AssistantWelcomeText" xml:space="preserve">
         <value>Spørg om salg, lager, kampagner eller dit team.</value>
     </data>
     <data name="AssistantPromptPlaceholder" xml:space="preserve">
         <value>Spørg om dine butikker</value>
     </data>
+    <!--#endif-->
     <data name="AssistantSend" xml:space="preserve">
         <value>Send</value>
     </data>
@@ -1035,12 +1051,14 @@
     <data name="AssistantThinking" xml:space="preserve">
         <value>Tænker</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AssistantDisclaimer" xml:space="preserve">
         <value>Eksempelsvar, skrevet på forhånd til design.</value>
     </data>
     <data name="AssistantAnswerFailed" xml:space="preserve">
         <value>Dette svar nåede ikke frem.</value>
     </data>
+    <!--#endif-->
     <data name="AssistantCopy" xml:space="preserve">
         <value>Kopiér</value>
     </data>
@@ -1059,15 +1077,18 @@
     <data name="AssistantYesterday" xml:space="preserve">
         <value>I går</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AssistantHistoryWeekly" xml:space="preserve">
         <value>Ugentlig salgsopsummering</value>
     </data>
     <data name="AssistantHistoryRestock" xml:space="preserve">
         <value>Genopfyldning til weekenden</value>
     </data>
+    <!--#endif-->
     <data name="AssistantHistoryAutumn" xml:space="preserve">
         <value>Efterårskampagne</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AssistantHistoryTeam" xml:space="preserve">
         <value>Dagens topsælgere</value>
     </data>
@@ -1110,6 +1131,7 @@
     <data name="AssistantStockOatMilk" xml:space="preserve">
         <value>Havremælk</value>
     </data>
+    <!--#endif-->
     <data name="AssistantStockCroissants" xml:space="preserve">
         <value>Croissanter</value>
     </data>
@@ -1119,12 +1141,15 @@
     <data name="AssistantModelThorough" xml:space="preserve">
         <value>Grundig</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AssistantModelThoroughDescription" xml:space="preserve">
         <value>Tænker sig om, før den svarer</value>
     </data>
+    <!--#endif-->
     <data name="AssistantModelQuick" xml:space="preserve">
         <value>Hurtig</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AssistantModelQuickDescription" xml:space="preserve">
         <value>Svarer med det samme</value>
     </data>
@@ -1170,6 +1195,7 @@
     <data name="AssistantPromoTitle" xml:space="preserve">
         <value>Kampagne for latte med havremælk</value>
     </data>
+    <!--#endif-->
     <data name="AssistantSeconds" xml:space="preserve">
         <value>{0} s</value>
     </data>
@@ -1854,6 +1880,7 @@
     <data name="PosStaffJulia" xml:space="preserve">
         <value>Julia</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="CategoryPlanning" xml:space="preserve">
         <value>Planlægning</value>
     </data>
@@ -1866,9 +1893,11 @@
     <data name="ShiftsCaption" xml:space="preserve">
         <value>En uge planlagt på få minutter</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsHeading" xml:space="preserve">
         <value>Vagtplan</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsSummary" xml:space="preserve">
         <value>{0} vagter og {1} timer i denne uge</value>
     </data>
@@ -1878,15 +1907,18 @@
     <data name="ShiftsRoleLead" xml:space="preserve">
         <value>Vagtleder</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsRoleBarista" xml:space="preserve">
         <value>Barista</value>
     </data>
     <data name="ShiftsRoleBaker" xml:space="preserve">
         <value>Bager</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsRoleCashier" xml:space="preserve">
         <value>Kasserer</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsOpening" xml:space="preserve">
         <value>Åbning</value>
     </data>
@@ -1899,12 +1931,14 @@
     <data name="ShiftsClosing" xml:space="preserve">
         <value>Lukning</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsStocktake" xml:space="preserve">
         <value>Vareoptælling, caféen er lukket</value>
     </data>
     <data name="ShiftsTimeOff" xml:space="preserve">
         <value>Fri</value>
     </data>
+    <!--#endif-->
     <data name="HomeCtaTitle" xml:space="preserve">
         <value>Din næste side starter her</value>
     </data>
@@ -1944,6 +1978,7 @@
     <data name="NavShowcases" xml:space="preserve">
         <value>Eksempler</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsAddTitle" xml:space="preserve">
         <value>Ny vagt</value>
     </data>
@@ -1989,18 +2024,21 @@
     <data name="ShiftsAllRoles" xml:space="preserve">
         <value>Alle roller</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyCustomizeTitle" xml:space="preserve">
         <value>Tilpas selve arbejdsbænken med AI</value>
     </data>
     <data name="HomeWhyCustomizeText" xml:space="preserve">
         <value>Du kan ændre selve værktøjet, ikke kun siderne i det. Bed din AI-agent om at ændre arbejdsbænkens funktioner eller om at tilføje de værktøjer, enheder og tilstande, dit team har brug for.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsNoStaff" xml:space="preserve">
         <value>Ingen</value>
     </data>
     <data name="ShiftsNoRoles" xml:space="preserve">
         <value>Ingen roller</value>
     </data>
+    <!--#endif-->
     <data name="SignedInAs" xml:space="preserve">
         <value>Logget ind som</value>
     </data>
@@ -2376,6 +2414,7 @@
     <data name="BuildingsVariantTable" xml:space="preserve">
         <value>Tabel</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsVariantCards" xml:space="preserve">
         <value>Fliser</value>
     </data>
@@ -2400,6 +2439,7 @@
     <data name="BuildingsNamesLong" xml:space="preserve">
         <value>Meget lange</value>
     </data>
+    <!--#endif-->
     <data name="Width" xml:space="preserve">
         <value>Bredde</value>
     </data>
@@ -2481,6 +2521,7 @@
     <data name="NoCommentsYet" xml:space="preserve">
         <value>Ingen kommentarer endnu.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleFlowBuildings" xml:space="preserve">
         <value>Tilføjelse af en bygning</value>
     </data>
@@ -2493,6 +2534,7 @@
     <data name="SampleFlowBuildingsMap" xml:space="preserve">
         <value>Kort viser de samme bygninger på et kort over Nederlandene.</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyLiveTitle" xml:space="preserve">
         <value>Gennemgå live med din AI-agent</value>
     </data>
@@ -2787,9 +2829,11 @@
     <data name="AccentRose" xml:space="preserve">
         <value>Rosa</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsViewSwitch" xml:space="preserve">
         <value>Vis bygningerne som</value>
     </data>
+    <!--#endif-->
     <data name="CopyFailed" xml:space="preserve">
         <value>Browseren tillod ikke kopiering. Markér teksten, og kopiér den selv.</value>
     </data>
@@ -4797,6 +4841,12 @@
     <data name="ProgressSamplesVisitorText" xml:space="preserve">
         <value>Opgaverne for de agenter, der arbejder på denne arbejdsbænk, vises kun på den computer, den kører på. Disse eksempler viser, hvad du ville se der.</value>
     </data>
+    <data name="ProgressEmptyText" xml:space="preserve">
+        <value>Ingen opgaver endnu. Når en agent arbejder på noget langvarigt, f.eks. en udrulning eller en ny funktion, vises dens trin og dens spørgsmål til dig her.</value>
+    </data>
+    <data name="ProgressVisitorText" xml:space="preserve">
+        <value>Agenternes opgaver vises kun på den computer, denne arbejdsbænk kører på.</value>
+    </data>
     <data name="ProgressGroupNeedsYou" xml:space="preserve">
         <value>Venter på dig</value>
     </data>
@@ -5076,6 +5126,7 @@
     <data name="TimeHoursAgo" xml:space="preserve">
         <value>for {0} t. siden</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleDeployTitle" xml:space="preserve">
         <value>Udrul til Test og Produktion</value>
     </data>
@@ -5262,6 +5313,7 @@
     <data name="SampleFixFeed3" xml:space="preserve">
         <value>Merget og udgivet. Produktion er opdateret.</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyProgressTitle" xml:space="preserve">
         <value>Følg lange opgaver, svar med et klik</value>
     </data>
@@ -5301,6 +5353,7 @@
     <data name="ProgressReport" xml:space="preserve">
         <value>Rapport</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleFixReport" xml:space="preserve">
         <value>**Årsag:** rapporten grupperede salget efter serverens dag, som kører på UTC, så en refundering foretaget efter midnat i butikken blev talt med på dagen før.
 
@@ -5312,6 +5365,7 @@
 | En refundering efter midnat på Test | På den rigtige dag |
 | Produktion efter merge | Opdateret |</value>
     </data>
+    <!--#endif-->
     <data name="Boards" xml:space="preserve">
         <value>Tavler</value>
     </data>
@@ -5372,6 +5426,7 @@
     <data name="DeployBoardVersion1" xml:space="preserve">
         <value>Første version: fra dine ændringer til dine brugere, tegnet for dette projekt.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="PaymentsBoardTitle" xml:space="preserve">
         <value>Modtag betalinger</value>
     </data>
@@ -5384,6 +5439,7 @@
     <data name="PaymentsBoardVersion2" xml:space="preserve">
         <value>Tilføjede et flueben ved hver udbyder og en Send-knap, fordi du bad om at vælge, hvilke udbydere der skal sættes op.</value>
     </data>
+    <!--#endif-->
     <data name="HomeBoardsTitle" xml:space="preserve">
         <value>Tavler, ikke tekstvægge</value>
     </data>
@@ -5763,7 +5819,7 @@
         <value>Et forspring</value>
     </data>
     <data name="HomeCardHeadStartText" xml:space="preserve">
-        <value>Færdige sider, du kan genbruge eller lære af, f.eks. et POS-dashboard og en vagtplanlægger.</value>
+        <value>Færdige sider, du kan genbruge eller lære af, f.eks. din apps tema og komponenter og dens indstillingsside.</value>
     </data>
     <data name="HomeCardSafeTitle" xml:space="preserve">
         <value>Trygt at prøve</value>
@@ -5798,6 +5854,7 @@
     <data name="ZoomOut" xml:space="preserve">
         <value>Zoom ud</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AddBuildingBoardSummary" xml:space="preserve">
         <value>Fra listen til formularen og kortet: bygningssiden, trin for trin.</value>
     </data>
@@ -5807,6 +5864,7 @@
     <data name="AddBuildingBoardLead" xml:space="preserve">
         <value>Sådan tilføjer man en kendt bygning, fortalt på selve siden.</value>
     </data>
+    <!--#endif-->
     <data name="ShareTitle" xml:space="preserve">
         <value>Del arbejdsbænken</value>
     </data>

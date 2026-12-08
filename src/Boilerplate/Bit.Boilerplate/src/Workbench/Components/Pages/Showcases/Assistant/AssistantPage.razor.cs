@@ -9,7 +9,7 @@ public partial class AssistantPage
     // The sample conversations of the last load; the store's copies and deletions take precedence.
     private List<BitAiConversationSnapshot> seeded = [];
     private BitAiChatSession session = default!;
-    private AssistantAiStrings strings = default!;
+    private AiStrings strings = default!;
     private BitAiUiOptions uiOptions = default!;
     private BitAiError loadError = default!;
     private string[] suggestions = [];

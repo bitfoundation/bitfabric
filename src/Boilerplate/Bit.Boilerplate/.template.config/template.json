@@ -332,6 +332,15 @@
             "defaultValue": "false",
             "description": "Adds todo page sample."
         },
+        // Only cd-demo-workbench.yml turns it on, for the Workbench demo. bit CLI, bitfabric.co/new and the IDEs don't offer it,
+        // and bit.json doesn't record it.
+        "workbenchSamples": {
+            "displayName": "Workbench samples",
+            "type": "parameter",
+            "datatype": "bool",
+            "defaultValue": "false",
+            "description": "Adds the Workbench demo's samples: boards and pages about made-up businesses, and sample Progress tasks."
+        },
         "sentry": {
             "displayName": "Add Sentry logging to project?",
             "type": "parameter",
@@ -913,6 +922,18 @@
                     "condition": "(aspire != true)",
                     "exclude": [
                         "src/Tests/Features/AppHost/**"
+                    ]
+                },
+                {
+                    "condition": "(workbenchSamples != true)",
+                    "exclude": [
+                        "src/Workbench/Components/Pages/Showcases/Assistant/**",
+                        "src/Workbench/Components/Pages/Showcases/Buildings/**",
+                        "src/Workbench/Components/Pages/Showcases/Shifts/**",
+                        "src/Workbench/Components/Pages/Boards/AddBuilding/**",
+                        "src/Workbench/Components/Pages/Boards/Payments/**",
+                        "src/Workbench/Infrastructure/Services/WorkbenchSampleTasks.cs",
+                        "src/Workbench/Infrastructure/Services/WorkbenchPolicies.cs"
                     ]
                 },
                 {
