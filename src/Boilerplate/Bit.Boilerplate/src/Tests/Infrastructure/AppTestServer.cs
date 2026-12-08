@@ -97,6 +97,10 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
         // refuses the template's.
         new("AdsPushVapid:PublicKey", webPushPublicKey.Value),
         //#endif
+        //#if (captcha == "reCaptcha")
+        new("GoogleRecaptchaSecretKey", "test-recaptcha-secret-key"),
+        new("GoogleRecaptchaSiteKey", "test-recaptcha-site-key"),
+        //#endif
     ];
     //#if (notification == true)
 
