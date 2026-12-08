@@ -32,8 +32,11 @@ public partial class TextPanel
     /// <summary>The selected entry as resource/key, the value the key picker uses.</summary>
     private string? SelectedId => selected is null ? null : $"{selected.Resource}/{selected.Key}";
 
-    /// <summary>Whether a change to the texts could go nowhere: neither into the files nor to the agent.</summary>
-    private bool IsReadOnly => CanSave is false && OnAskAgent.HasDelegate is false;
+    /// <summary>
+    /// Whether the fields refuse typing: when a change could go nowhere, neither into the files nor to the agent, and while
+    /// a save runs, whose end reads the files back into them.
+    /// </summary>
+    private bool IsReadOnly => (CanSave is false && OnAskAgent.HasDelegate is false) || isSaving;
 
     private bool IsChanged => translations.Any(t => (values.GetValueOrDefault(t.Culture) ?? string.Empty) != (t.Value ?? string.Empty));
 

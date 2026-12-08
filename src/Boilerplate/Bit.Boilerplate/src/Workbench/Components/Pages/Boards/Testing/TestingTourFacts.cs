@@ -149,7 +149,7 @@ public static class TestingTourFacts
             new GuideText("Signing in through `AuthManager` needs browser storage, and an api test has no browser. So on every server built without one, `AppTestServer` swaps the client services that need a browser for in-memory ones: the test never registers them."),
             new GuideCode(TestingFacts.Browserless),
             new GuideCode(TestingFacts.Storage),
-            new GuideText("`TestStorageService` keeps a persistent and a temporary store, like the real ones, because `AuthManager` asks which of the two a token is in to know whether the user chose to stay signed in. `TestAuthTokenProvider` reads the access token from it."),
+            new GuideText("`TestStorageService` keeps a persistent and a temporary store, like the real ones, because `AuthManager` asks which of the two a token is in to know whether the user chose to stay signed in. `TestAuthTokenProvider` reads the access token from it, and on a page the server renders, from the request's `access_token` cookie, as the app does."),
             new GuideTable(["To resolve", "Take it from"],
             [
                 ["the app's own services: `AuthManager`, `IStorageService`", "an `AppClient`'s `Services`"],

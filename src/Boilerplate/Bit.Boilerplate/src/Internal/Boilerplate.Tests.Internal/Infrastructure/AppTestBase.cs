@@ -285,8 +285,8 @@ public abstract class AppTestBase : AppPageTest
     }
 
     /// <summary>
-    /// Answers the elevated access prompt if one opened, and does nothing if none did - a session that signed in with
-    /// two factor authentication is elevated from the start, so the operation simply goes through.
+    /// Answers the elevated access prompt if one opened, and does nothing if none did - a session that signed in with a
+    /// one-time code or two factor authentication is elevated from the start, so the operation simply goes through.
     /// <para>
     /// The prompt is addressed as the modal that holds an OTP input rather than by its text, for two reasons: the page
     /// under it may render boxes of its own (the settings page has the two factor section's, collapsed but rendered),
@@ -297,19 +297,26 @@ public abstract class AppTestBase : AppPageTest
     /// and <c>sentBefore</c> is what <see cref="McpHangfireExtensions.HangfireJobIds"/> returned before the action -
     /// without it an older code for the same recipient could be read instead of this one.
     /// </para>
+    /// <para>
+    /// <c>outcome</c> is what the operation shows once it went through, which ends the wait for a prompt that isn't
+    /// coming: a snack bar is gone before the wait would be over.
+    /// </para>
     /// </summary>
-    protected async Task FillElevatedAccessIfPrompted(IPage page, string recipient, IReadOnlyCollection<string> sentBefore, McpClient mcp)
+    protected async Task FillElevatedAccessIfPrompted(IPage page, string recipient, IReadOnlyCollection<string> sentBefore, McpClient mcp, ILocator? outcome = null)
     {
         var prompt = page.Locator(".bit-mdl", new() { Has = page.Locator(".bit-otp-inp") });
 
         try
         {
-            await prompt.WaitForAsync(new() { Timeout = 15_000 });
+            await (outcome is null ? prompt : prompt.Or(outcome)).First.WaitForAsync(new() { Timeout = 15_000 });
         }
         catch (TimeoutException)
         {
             return;
         }
+
+        if (await prompt.IsVisibleAsync() is false)
+            return;
 
         var token = await WaitForSixDigit(mcp, recipient, sentBefore);
         await BitOtpInputUtils.FillOtpInputs(prompt, token);

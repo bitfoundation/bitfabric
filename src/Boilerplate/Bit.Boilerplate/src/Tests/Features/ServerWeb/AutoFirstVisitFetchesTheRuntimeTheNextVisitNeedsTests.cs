@@ -8,15 +8,17 @@ namespace Boilerplate.Tests.Features.ServerWeb;
 /// <summary>
 /// Blazor Auto runs a first visit on a circuit and downloads the WebAssembly app meanwhile, all but the files only starting
 /// WebAssembly fetches. The page prefetches those (See App.razor) under the ?v= the service worker asks for them with, its
-/// content hash, so the next visit, on WebAssembly, finds every file of the runtime in the browser's cache.
+/// content hash, so the next visit, on WebAssembly, finds every file of the runtime in the browser's cache. The server runs
+/// as Production, whose cache headers let the browser keep them: Firefox cancels a prefetch of Development's no-cache files.
 /// </summary>
-[TestClass, TestCategory("UITest"), Retry(2)]
+// DoNotParallelize: its server runs as Production, and the environment is one for the whole process.
+[TestClass, TestCategory("UITest"), Retry(2), DoNotParallelize]
 public class AutoFirstVisitFetchesTheRuntimeTheNextVisitNeedsTests : AppPageTest
 {
     [TestMethod]
     public async Task AutoFirstVisitFetchesTheRuntimeTheNextVisitNeeds()
     {
-        await using var server = new AppTestServer(Context);
+        await using var server = new AppTestServer(Context) { EnvironmentName = Environments.Production };
         await server.Build(configureTestConfiguration: configuration =>
         {
             configuration["WebAppRender:BlazorMode"] = nameof(BlazorWebAppMode.BlazorAuto);
