@@ -63,7 +63,7 @@ jobs:
       run: |
         $PSNativeCommandUseErrorActionPreference = $true
         $tools = Join-Path $env:RUNNER_TEMP 'bit-cli'
-        dotnet tool install Bit.Cli --version 11.1.0-pre-01 --tool-path $tools
+        dotnet tool install Bit.Cli --version 11.1.0-pre-02 --tool-path $tools
         Add-Content $env:GITHUB_PATH $tools
         & (Join-Path $tools 'bit') setup --yes --platforms android -p:EnforceCodeStyleInBuild=true
 
