@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Identity;
+
 namespace Bit.Fabric.Tests.Features.Identity;
 
 /// <summary>On Blazor Server, Ctrl+F focuses the Users list's search box, and the arrow keys, Home and End select its rows.</summary>
@@ -13,7 +15,19 @@ public class TheUsersListAnswersItsKeysTests : AppPageTest
         await server.Build(configureTestConfiguration: configuration => configuration["WebAppRender:BlazorMode"] = nameof(BlazorWebAppMode.BlazorServer))
                     .Start(cancellationToken);
 
-        await TestUser.Create(server, cancellationToken);
+        // Other tests add users to the same database meanwhile, so the rows are searched down to users only this test has.
+        var name = $"keys-{Guid.NewGuid():N}";
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+
+            for (var i = 1; i <= 3; i++)
+            {
+                var user = await userManager.FindByIdAsync((await TestUser.Create(server, cancellationToken)).Id.ToString());
+                user!.FullName = $"{name} {i}";
+                Assert.IsTrue((await userManager.UpdateAsync(user)).Succeeded);
+            }
+        }
 
         await new TestUser(Guid.Empty, TestData.DefaultTestEmail, TestData.DefaultTestPassword).SignIn(Page, server);
         await Page.GoToInApp(PageUrls.Users);
@@ -27,6 +41,11 @@ public class TheUsersListAnswersItsKeysTests : AppPageTest
         await Page.Keyboard.PressAsync("Control+F");
 
         await Expect(searchBox).ToBeFocusedAsync();
+
+        await searchBox.FillAsync(name);
+
+        await Expect(rows).ToHaveCountAsync(3);
+        await Expect(rows.Last).ToContainTextAsync($"{name} 3");
 
         await rows.First.FocusAsync();
         await Page.Keyboard.PressAsync("ArrowDown");
