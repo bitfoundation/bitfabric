@@ -38,7 +38,7 @@ public partial class BuildingsPage
     private List<BitMapMarker> markers = [];
     private IReadOnlyList<Building> selectedItems = [];
     private bool canManage;
-    private PosWidgetStatus status = PosWidgetStatus.Loading;
+    private BuildingsStatus status = BuildingsStatus.Loading;
     private bool isRestored;
     private bool isNarrow;
 
@@ -93,17 +93,17 @@ public partial class BuildingsPage
     /// <summary>Loads the buildings through the scenario state and selects the one the store remembers.</summary>
     private async Task Reload()
     {
-        status = PosWidgetStatus.Loading;
+        status = BuildingsStatus.Loading;
 
         try
         {
             buildings = await buildingsService.GetAll(CurrentCancellationToken);
             selectedItems = [.. buildings.Where(b => b.Id == store.SelectedId)];
-            status = buildings.Count == 0 ? PosWidgetStatus.Empty : PosWidgetStatus.Ready;
+            status = buildings.Count == 0 ? BuildingsStatus.Empty : BuildingsStatus.Ready;
         }
         catch (WorkbenchSimulatedException)
         {
-            status = PosWidgetStatus.Failed;
+            status = BuildingsStatus.Failed;
         }
         catch (OperationCanceledException)
         {
@@ -207,14 +207,14 @@ public partial class BuildingsPage
     }
 
     /// <summary>Reloads the grid from its first batch. Only a grid already on screen needs it; one that appears loads its own.</summary>
-    private Task RefreshGrid() => status is PosWidgetStatus.Ready && Scenario.Variant is not "cards" && grid is not null
+    private Task RefreshGrid() => status is BuildingsStatus.Ready && Scenario.Variant is not "cards" && grid is not null
         ? grid.RefreshAsync()
         : Task.CompletedTask;
 
     /// <summary>Opens the editor for a new building where the map was double-clicked, if that is inside the country.</summary>
     private async Task OnMapDoubleClick(BitMapLatLng position)
     {
-        if (canManage is false || status is not PosWidgetStatus.Ready and not PosWidgetStatus.Empty)
+        if (canManage is false || status is not BuildingsStatus.Ready and not BuildingsStatus.Empty)
             return;
 
         if (NetherlandsBoundary.Contains(position.Latitude, position.Longitude) is false)
@@ -313,7 +313,7 @@ public partial class BuildingsPage
         }
 
         await RefreshGrid();
-        status = PosWidgetStatus.Ready;
+        status = BuildingsStatus.Ready;
         await Select(building, flyTo: true);
         SnackBarService.Success(Localizer[nameof(WorkbenchStrings.BuildingsSaved), building.Name]);
     }
@@ -343,7 +343,7 @@ public partial class BuildingsPage
 
         buildings.RemoveAll(b => b.Id == building.Id);
         await RefreshGrid();
-        status = buildings.Count == 0 ? PosWidgetStatus.Empty : PosWidgetStatus.Ready;
+        status = buildings.Count == 0 ? BuildingsStatus.Empty : BuildingsStatus.Ready;
 
         if (store.SelectedId == building.Id)
         {

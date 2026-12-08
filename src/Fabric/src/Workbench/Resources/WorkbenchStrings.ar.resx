@@ -415,7 +415,7 @@
         <value>انطلاقة سريعة مع bitplatform</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>تبدأ بصفحات جاهزة، مثل لوحة تحكم لنقاط البيع ومخطط للمناوبات وصفحة الإعدادات الخاصة بتطبيقك. أعد استخدام ما يناسبك، وتعلّم من الباقي، ثم أضف صفحاتك بجانبها.</value>
+        <value>تبدأ بصفحات جاهزة، مثل مساعد ذكاء اصطناعي وصفحة الإعدادات الخاصة بتطبيقك. أعد استخدام ما يناسبك، وتعلّم من الباقي، ثم أضف صفحاتك بجانبها.</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>جرّب بأمان</value>
@@ -4603,7 +4603,7 @@
         <value>انطلاقة سريعة</value>
     </data>
     <data name="HomeCardHeadStartText" xml:space="preserve">
-        <value>صفحات جاهزة لتعيد استخدامها أو تتعلم منها، مثل لوحة تحكم لنقاط البيع ومخطط للمناوبات.</value>
+        <value>صفحات جاهزة لتعيد استخدامها أو تتعلم منها، مثل مساعد ذكاء اصطناعي وصفحة الإعدادات الخاصة بتطبيقك.</value>
     </data>
     <data name="HomeCardSafeTitle" xml:space="preserve">
         <value>جرّب بأمان</value>

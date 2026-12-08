@@ -415,7 +415,7 @@
         <value>Ein Vorsprung von bitplatform</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>Die Werkbank startet mit fertigen Seiten, etwa einem Kassen-Dashboard, einem Schichtplaner und der Einstellungsseite Ihrer App. Übernehmen Sie, was passt, lernen Sie vom Rest und fügen Sie dann Ihre eigenen Seiten daneben hinzu.</value>
+        <value>Die Werkbank startet mit fertigen Seiten, etwa einem KI-Assistenten und der Einstellungsseite Ihrer App. Übernehmen Sie, was passt, lernen Sie vom Rest und fügen Sie dann Ihre eigenen Seiten daneben hinzu.</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>Gefahrlos experimentieren</value>
@@ -4603,7 +4603,7 @@
         <value>Ein Vorsprung</value>
     </data>
     <data name="HomeCardHeadStartText" xml:space="preserve">
-        <value>Fertige Seiten, die Sie übernehmen oder von denen Sie lernen können, etwa ein Kassen-Dashboard und ein Schichtplaner.</value>
+        <value>Fertige Seiten, die Sie übernehmen oder von denen Sie lernen können, etwa ein KI-Assistent und die Einstellungsseite Ihrer App.</value>
     </data>
     <data name="HomeCardSafeTitle" xml:space="preserve">
         <value>Gefahrlos ausprobieren</value>

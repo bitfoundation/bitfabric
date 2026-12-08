@@ -109,6 +109,33 @@
         </StateSample>
     </ComponentStates>
 
+    @* The last sample floats over a box of its own, and shows once the box is scrolled. *@
+    <ComponentStates Name="BitScrollToTop" Wide>
+        @foreach (var (nameKey, force) in ThemeSamples.InteractionStates)
+        {
+            <StateSample NameKey="@nameKey" Force="@force">
+                <BitScrollToTop />
+            </StateSample>
+        }
+        <StateSample Name="@Localizer[nameof(WorkbenchStrings.ThemeUtilitiesWithText)]">
+            <BitScrollToTop Text="@BackToTopText" IconName="@BitIconName.Up" />
+        </StateSample>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeDisabled)">
+            <BitScrollToTop Text="@BackToTopText" IconName="@BitIconName.Up" Disabled />
+        </StateSample>
+        <StateSample Name="@Localizer[nameof(WorkbenchStrings.ThemeUtilitiesScrollTheBox)]">
+            <div class="scroll-top-stage">
+                <div id="theme-scroll-top-box" class="scroll-top-box" tabindex="0" role="region" aria-label="@Localizer[nameof(WorkbenchStrings.ThemeExtrasTodaySOrders)]">
+                    @foreach (var order in orders)
+                    {
+                        <div class="scroll-top-row">@order</div>
+                    }
+                </div>
+                <BitScrollToTop FloatAbsolute RevealOffset="48" FloatOffset="0.75rem" ScrollTarget="#theme-scroll-top-box" />
+            </div>
+        </StateSample>
+    </ComponentStates>
+
     <ComponentStates Name="BitToggleButton">
         <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateOff)">
             <BitToggleButton IconName="@BitIconName.FavoriteStar" Text="@FavoriteText" />

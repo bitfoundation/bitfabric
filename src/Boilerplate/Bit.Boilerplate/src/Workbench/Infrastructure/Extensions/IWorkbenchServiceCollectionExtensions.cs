@@ -26,7 +26,6 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddSingleton<WorkbenchScreenshotService>();
             services.AddSingleton(_ => new WorkbenchScreenshotLimiter(configuration));
             services.AddSingleton<WorkbenchSnapshots>();
-            services.AddScoped<PosDashboardDataService>();
             services.AddScoped<BuildingsService>();
             services.AddScoped<AssistantService>();
             services.AddScoped<ShiftsService>();
@@ -69,7 +68,6 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddBitBlexStore<ChromeStore>();
             services.AddBitBlexStore<MinimalLandingStore>();
             services.AddBitBlexStore<BuildingsStore>();
-            services.AddBitBlexStore<PosDashboardStore>();
             services.AddBitBlexStore<AssistantStore>();
             services.AddBitBlexStore<ShiftsStore>();
             services.AddBitBlexStore<SettingsStore>();

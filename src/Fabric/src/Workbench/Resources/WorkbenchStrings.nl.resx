@@ -415,7 +415,7 @@
         <value>Een voorsprong van bitplatform</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>De werkbank begint met kant-en-klare pagina's, zoals een kassadashboard, een roosterplanner en de instellingenpagina van je eigen app. Hergebruik wat past, leer van de rest en zet daarna je eigen pagina's ernaast.</value>
+        <value>De werkbank begint met kant-en-klare pagina's, zoals een AI-assistent en de instellingenpagina van je eigen app. Hergebruik wat past, leer van de rest en zet daarna je eigen pagina's ernaast.</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>Veilig om te experimenteren</value>
@@ -4603,7 +4603,7 @@
         <value>Een voorsprong</value>
     </data>
     <data name="HomeCardHeadStartText" xml:space="preserve">
-        <value>Kant-en-klare pagina's om te hergebruiken of van te leren, zoals een kassadashboard en een roosterplanner.</value>
+        <value>Kant-en-klare pagina's om te hergebruiken of van te leren, zoals een AI-assistent en de instellingenpagina van je eigen app.</value>
     </data>
     <data name="HomeCardSafeTitle" xml:space="preserve">
         <value>Veilig om te proberen</value>

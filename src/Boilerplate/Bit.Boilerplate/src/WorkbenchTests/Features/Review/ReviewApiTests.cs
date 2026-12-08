@@ -168,7 +168,7 @@ public class ReviewApiTests
     [TestMethod]
     public async Task Working_Should_ShowTheAgentOnTheCommentAndDoneShouldCloseIt()
     {
-        var id = await reviewer.Comment(server, "pos-dashboard", "Swap the first two widgets");
+        var id = await reviewer.Comment(server, "buildings", "Put the search next to the title");
 
         var working = await client.PostAsJsonAsync($"api/review/{id}/status", new { status = "Working", agent = "Copilot" }, TestContext.CancellationToken);
 
@@ -189,7 +189,7 @@ public class ReviewApiTests
     [TestMethod]
     public async Task AStatusThatIsNotOneOrACommentThatIsGone_Should_BeRefused()
     {
-        var id = await reviewer.Comment(server, "pos-dashboard", "Something");
+        var id = await reviewer.Comment(server, "buildings", "Something");
 
         Assert.AreEqual(HttpStatusCode.BadRequest, (await client.PostAsJsonAsync($"api/review/{id}/status", new { status = "finished" }, TestContext.CancellationToken)).StatusCode);
         Assert.AreEqual(HttpStatusCode.NotFound, (await client.PostAsJsonAsync("api/review/missing/status", new { status = "done" }, TestContext.CancellationToken)).StatusCode);

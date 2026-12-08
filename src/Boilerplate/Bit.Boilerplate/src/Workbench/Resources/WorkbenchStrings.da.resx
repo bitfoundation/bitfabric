@@ -120,15 +120,6 @@
     <data name="WorkbenchTitle" xml:space="preserve">
         <value>Arbejdsbænk</value>
     </data>
-    <data name="CategoryDashboards" xml:space="preserve">
-        <value>Dashboards</value>
-    </data>
-    <data name="PosDashboardTitle" xml:space="preserve">
-        <value>POS-dashboard</value>
-    </data>
-    <data name="PosDashboardDescription" xml:space="preserve">
-        <value>Et POS-dashboard, hvor widgets kan flyttes rundt, ændres i størrelse, skjules og gemmes.</value>
-    </data>
     <data name="DemoUserYas" xml:space="preserve">
         <value>Yas</value>
     </data>
@@ -399,116 +390,23 @@
     <data name="PosStockOatMilk" xml:space="preserve">
         <value>Havremælk</value>
     </data>
-    <data name="PosStockCroissantDough" xml:space="preserve">
-        <value>Croissantdej</value>
-    </data>
-    <data name="PosStockCoffeeBeans" xml:space="preserve">
-        <value>Espressobønner</value>
-    </data>
-    <data name="PosStockCups" xml:space="preserve">
-        <value>Takeaway-kopper</value>
-    </data>
-    <data name="PosNetSales" xml:space="preserve">
-        <value>Nettosalg</value>
-    </data>
-    <data name="PosTransactions" xml:space="preserve">
-        <value>Transaktioner</value>
-    </data>
-    <data name="PosAverageSale" xml:space="preserve">
-        <value>Gennemsnitligt salg</value>
-    </data>
-    <data name="PosRefunds" xml:space="preserve">
-        <value>Refusioner</value>
-    </data>
-    <data name="PosSalesByHour" xml:space="preserve">
-        <value>Salg pr. time</value>
-    </data>
-    <data name="PosPaymentMethods" xml:space="preserve">
-        <value>Betalingsmetoder</value>
-    </data>
-    <data name="PosTopProducts" xml:space="preserve">
-        <value>Topprodukter</value>
-    </data>
-    <data name="PosDailyGoal" xml:space="preserve">
-        <value>Salgsmål</value>
-    </data>
     <data name="PosRecentOrders" xml:space="preserve">
         <value>Seneste ordrer</value>
-    </data>
-    <data name="PosLowStock" xml:space="preserve">
-        <value>Lav beholdning</value>
     </data>
     <data name="PosTeam" xml:space="preserve">
         <value>Team</value>
     </data>
-    <data name="PosPeakHours" xml:space="preserve">
-        <value>Travle timer</value>
+    <data name="BuildingsFailedDescription" xml:space="preserve">
+        <value>Prøv igen om lidt.</value>
     </data>
-    <data name="PosDragWidget" xml:space="preserve">
-        <value>Træk {0}</value>
-    </data>
-    <data name="PosWidgetOptions" xml:space="preserve">
-        <value>Widgetindstillinger</value>
-    </data>
-    <data name="PosLoadingWidget" xml:space="preserve">
-        <value>Indlæser</value>
-    </data>
-    <data name="PosWidgetFailedTitle" xml:space="preserve">
-        <value>Kunne ikke indlæse dette</value>
-    </data>
-    <data name="PosWidgetFailedDescription" xml:space="preserve">
-        <value>Resten af dashboardet virker fint. Prøv igen om lidt.</value>
-    </data>
-    <data name="PosRetry" xml:space="preserve">
+    <data name="ShowcaseRetry" xml:space="preserve">
         <value>Prøv igen</value>
     </data>
     <data name="PosNoDataYet" xml:space="preserve">
         <value>Intet her endnu</value>
     </data>
-    <data name="PosSizeSmall" xml:space="preserve">
-        <value>Lille</value>
-    </data>
-    <data name="PosSizeMedium" xml:space="preserve">
-        <value>Mellem</value>
-    </data>
-    <data name="PosSizeLarge" xml:space="preserve">
-        <value>Stor</value>
-    </data>
-    <data name="PosMoveEarlier" xml:space="preserve">
-        <value>Flyt op</value>
-    </data>
-    <data name="PosMoveLater" xml:space="preserve">
-        <value>Flyt ned</value>
-    </data>
-    <data name="PosHideWidget" xml:space="preserve">
-        <value>Skjul</value>
-    </data>
-    <data name="PosNoSalesYet" xml:space="preserve">
-        <value>Intet salg endnu</value>
-    </data>
-    <data name="PosNoSalesYetDescription" xml:space="preserve">
-        <value>Tallene vises her, så snart den første ordre er betalt.</value>
-    </data>
-    <data name="PosToday" xml:space="preserve">
-        <value>I dag</value>
-    </data>
-    <data name="PosThisPeriod" xml:space="preserve">
-        <value>Denne periode</value>
-    </data>
-    <data name="PosLastWeek" xml:space="preserve">
-        <value>Samme dag sidste uge</value>
-    </data>
-    <data name="PosSalesByHourSubtitle" xml:space="preserve">
-        <value>Sammenlignet med samme dag sidste uge</value>
-    </data>
-    <data name="PosNoPaymentsYet" xml:space="preserve">
-        <value>Ingen betalinger endnu</value>
-    </data>
     <data name="PosTotal" xml:space="preserve">
         <value>I alt</value>
-    </data>
-    <data name="PosUnitsSold" xml:space="preserve">
-        <value>{0} solgt</value>
     </data>
     <data name="PosNoGoalSet" xml:space="preserve">
         <value>Intet mål sat</value>
@@ -516,32 +414,8 @@
     <data name="PosNoGoalSetDescription" xml:space="preserve">
         <value>Sæt et salgsmål for at se, hvor tæt butikken er på det.</value>
     </data>
-    <data name="PosOfTarget" xml:space="preserve">
-        <value>af målet på {0}</value>
-    </data>
-    <data name="PosRemainingToGoal" xml:space="preserve">
-        <value>{0} mere for at nå målet</value>
-    </data>
-    <data name="PosRecentOrdersSubtitle" xml:space="preserve">
-        <value>Seneste ordrer på tværs af kasserne</value>
-    </data>
-    <data name="PosNoOrdersYet" xml:space="preserve">
-        <value>Ingen ordrer endnu</value>
-    </data>
-    <data name="PosNoOrdersYetDescription" xml:space="preserve">
-        <value>Ordrer vises her, i det øjeblik en kasse slår dem ind.</value>
-    </data>
     <data name="PosOrder" xml:space="preserve">
         <value>Ordre</value>
-    </data>
-    <data name="PosTime" xml:space="preserve">
-        <value>Tidspunkt</value>
-    </data>
-    <data name="PosCashier" xml:space="preserve">
-        <value>Kasserer</value>
-    </data>
-    <data name="PosItems" xml:space="preserve">
-        <value>Varer</value>
     </data>
     <data name="PosPayment" xml:space="preserve">
         <value>Betaling</value>
@@ -558,107 +432,17 @@
     <data name="PosOrderStatusPending" xml:space="preserve">
         <value>Afventer</value>
     </data>
-    <data name="PosMinutesAgo" xml:space="preserve">
-        <value>for {0} min. siden</value>
-    </data>
-    <data name="PosLowStockSubtitle" xml:space="preserve">
-        <value>Varer under deres minimum</value>
-    </data>
-    <data name="PosStockAllGood" xml:space="preserve">
-        <value>Alt er på lager</value>
-    </data>
-    <data name="PosStockAllGoodDescription" xml:space="preserve">
-        <value>Intet er under minimum lige nu.</value>
-    </data>
-    <data name="PosInStock" xml:space="preserve">
-        <value>{0} tilbage · minimum {1}</value>
-    </data>
-    <data name="PosOutOfStock" xml:space="preserve">
-        <value>Udsolgt</value>
-    </data>
-    <data name="PosLowStockBadge" xml:space="preserve">
-        <value>Lav</value>
-    </data>
     <data name="PosOrdered" xml:space="preserve">
         <value>Bestilt</value>
-    </data>
-    <data name="PosReorder" xml:space="preserve">
-        <value>Genbestil</value>
-    </data>
-    <data name="PosNoShiftsYet" xml:space="preserve">
-        <value>Ingen er på vagt</value>
-    </data>
-    <data name="PosNoShiftsYetDescription" xml:space="preserve">
-        <value>Teamets resultater vises, så snart nogen stempler ind.</value>
     </data>
     <data name="PosOrdersCount" xml:space="preserve">
         <value>{0} ordrer</value>
     </data>
-    <data name="PosTopSeller" xml:space="preserve">
-        <value>Topsælger</value>
-    </data>
-    <data name="PosPeakHoursSubtitle" xml:space="preserve">
-        <value>Ordrer pr. time over de seneste fire uger</value>
-    </data>
-    <data name="PosQuiet" xml:space="preserve">
-        <value>Stille</value>
-    </data>
     <data name="PosBusy" xml:space="preserve">
         <value>Travlt</value>
     </data>
-    <data name="PosGreeting" xml:space="preserve">
-        <value>God eftermiddag, {0}</value>
-    </data>
     <data name="PosStore" xml:space="preserve">
         <value>Butik</value>
-    </data>
-    <data name="PosPeriod" xml:space="preserve">
-        <value>Periode</value>
-    </data>
-    <data name="Pos7Days" xml:space="preserve">
-        <value>7 dage</value>
-    </data>
-    <data name="Pos30Days" xml:space="preserve">
-        <value>30 dage</value>
-    </data>
-    <data name="PosDone" xml:space="preserve">
-        <value>Færdig</value>
-    </data>
-    <data name="PosCustomize" xml:space="preserve">
-        <value>Tilpas</value>
-    </data>
-    <data name="PosEditHint" xml:space="preserve">
-        <value>Træk widgets i deres håndtag, eller brug deres menu til at ændre størrelse på dem, flytte dem eller skjule dem. Dit layout gemmes på denne enhed.</value>
-    </data>
-    <data name="PosAddWidget" xml:space="preserve">
-        <value>Tilføj widget ({0})</value>
-    </data>
-    <data name="PosResetLayout" xml:space="preserve">
-        <value>Nulstil layout</value>
-    </data>
-    <data name="PosWidgetGallery" xml:space="preserve">
-        <value>Skjulte widgets</value>
-    </data>
-    <data name="PosAdd" xml:space="preserve">
-        <value>Tilføj</value>
-    </data>
-    <data name="PosGalleryEmpty" xml:space="preserve">
-        <value>Alle widgets er allerede på dashboardet.</value>
-    </data>
-    <data name="PosLast7Days" xml:space="preserve">
-        <value>Seneste 7 dage</value>
-    </data>
-    <data name="PosLast30Days" xml:space="preserve">
-        <value>Seneste 30 dage</value>
-    </data>
-    <data name="PosVsYesterday" xml:space="preserve">
-        <value>ift. i går</value>
-    </data>
-    <data name="PosVsPrevious7Days" xml:space="preserve">
-        <value>ift. de foregående 7 dage</value>
-    </data>
-    <data name="PosVsPrevious30Days" xml:space="preserve">
-        <value>ift. de foregående 30 dage</value>
     </data>
     <data name="CategoryDataAndMaps" xml:space="preserve">
         <value>Data og kort</value>
@@ -901,7 +685,7 @@
         <value>Et forspring fra bitplatform</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>Arbejdsbænken starter med færdige sider, f.eks. et POS-dashboard, en vagtplanlægger og din apps egen indstillingsside. Genbrug det, der passer, lær af resten, og tilføj så dine egne sider ved siden af dem.</value>
+        <value>Arbejdsbænken starter med færdige sider, f.eks. et kort over bygninger, en vagtplanlægger og din apps egen indstillingsside. Genbrug det, der passer, lær af resten, og tilføj så dine egne sider ved siden af dem.</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>Trygt at eksperimentere</value>
@@ -938,9 +722,6 @@
     </data>
     <data name="HomeFooter" xml:space="preserve">
         <value>Arbejdsbænken er en del af alle projekter, der er oprettet med bit-projektskabelonen. Den kører kun på din maskine, medmindre du vælger at udgive den.</value>
-    </data>
-    <data name="PosDashboardCaption" xml:space="preserve">
-        <value>Hvert salg, live</value>
     </data>
     <data name="BuildingsCaption" xml:space="preserve">
         <value>Dine bygninger, ét kort</value>
@@ -4593,6 +4374,15 @@
     <data name="ThemeAnyComponentCanBeShown" xml:space="preserve">
         <value>Enhver komponent kan vises i en modal fra kode, uden markup på siden.</value>
     </data>
+    <data name="ThemeSurfacesPanelFromTheService" xml:space="preserve">
+        <value>Panel fra tjenesten</value>
+    </data>
+    <data name="ThemeOpenedByBitPanelService" xml:space="preserve">
+        <value>Åbnet af BitPanelService</value>
+    </data>
+    <data name="ThemeAnyComponentCanBeShownInAPanel" xml:space="preserve">
+        <value>Enhver komponent kan vises i et sidepanel fra kode, uden markup på siden.</value>
+    </data>
     <data name="ThemeTypographyTheTypeRampBitTextDraws" xml:space="preserve">
         <value>Den typografiske skala, som BitText tegner, derefter de skrifttyper, størrelser og vægte, den er bygget af, og til sidst de tokens, der styler teksten i bestemte komponenter.</value>
     </data>
@@ -4667,6 +4457,21 @@
     </data>
     <data name="ThemeUtilitiesScrollTheBox" xml:space="preserve">
         <value>Scroll i boksen</value>
+    </data>
+    <data name="ThemeButtonsBackToTop" xml:space="preserve">
+        <value>Tilbage til toppen</value>
+    </data>
+    <data name="ThemeLayoutsContainerCentered" xml:space="preserve">
+        <value>Centreret, højst 24rem bred</value>
+    </data>
+    <data name="ThemeLayoutsWithoutGutters" xml:space="preserve">
+        <value>Uden sidemargener</value>
+    </data>
+    <data name="ThemeUtilitiesTerminal" xml:space="preserve">
+        <value>Terminal</value>
+    </data>
+    <data name="ThemeUtilitiesMapOf" xml:space="preserve">
+        <value>Kort over {0}</value>
     </data>
     <data name="ThemeUtilitiesSwipeInTheBox" xml:space="preserve">
         <value>Swipe i boksen</value>
@@ -5763,7 +5568,7 @@
         <value>Et forspring</value>
     </data>
     <data name="HomeCardHeadStartText" xml:space="preserve">
-        <value>Færdige sider, du kan genbruge eller lære af, f.eks. et POS-dashboard og en vagtplanlægger.</value>
+        <value>Færdige sider, du kan genbruge eller lære af, f.eks. et kort over bygninger og en vagtplanlægger.</value>
     </data>
     <data name="HomeCardSafeTitle" xml:space="preserve">
         <value>Trygt at prøve</value>

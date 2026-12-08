@@ -415,7 +415,7 @@
         <value>Una ventaja inicial de bitplatform</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>Viene con páginas listas para usar, como un tablero de punto de venta, un planificador de turnos y la propia página de configuración de tu app. Reutiliza lo que te sirva, aprende del resto y luego agrega tus propias páginas junto a ellas.</value>
+        <value>Viene con páginas listas para usar, como un asistente de IA y la propia página de configuración de tu app. Reutiliza lo que te sirva, aprende del resto y luego agrega tus propias páginas junto a ellas.</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>Experimenta sin riesgos</value>
@@ -4603,7 +4603,7 @@
         <value>Una ventaja inicial</value>
     </data>
     <data name="HomeCardHeadStartText" xml:space="preserve">
-        <value>Páginas listas para reutilizar o aprender de ellas, como un tablero de punto de venta y un planificador de turnos.</value>
+        <value>Páginas listas para reutilizar o aprender de ellas, como un asistente de IA y la propia página de configuración de tu app.</value>
     </data>
     <data name="HomeCardSafeTitle" xml:space="preserve">
         <value>Prueba sin riesgos</value>

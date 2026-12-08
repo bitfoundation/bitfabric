@@ -415,7 +415,7 @@
         <value>Ett försprång från bitplatform</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>Arbetsbänken börjar med färdiga sidor, till exempel en kassaöversikt, en schemaplanerare och appens egen inställningssida. Återanvänd det som passar, lär dig av resten och lägg sedan till dina egna sidor bredvid dem.</value>
+        <value>Arbetsbänken börjar med färdiga sidor, till exempel en AI-assistent och appens egen inställningssida. Återanvänd det som passar, lär dig av resten och lägg sedan till dina egna sidor bredvid dem.</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>Tryggt att experimentera</value>
@@ -4603,7 +4603,7 @@
         <value>Ett försprång</value>
     </data>
     <data name="HomeCardHeadStartText" xml:space="preserve">
-        <value>Färdiga sidor att återanvända eller lära av, till exempel en kassaöversikt och en schemaplanerare.</value>
+        <value>Färdiga sidor att återanvända eller lära av, till exempel en AI-assistent och appens egen inställningssida.</value>
     </data>
     <data name="HomeCardSafeTitle" xml:space="preserve">
         <value>Tryggt att prova</value>

@@ -1,6 +1,15 @@
 @inherits WorkbenchComponentBase
 
 <ThemeSection Id="utilities" Title="@Localizer[nameof(WorkbenchStrings.ThemeUtilities)]">
+    <ComponentStates Name="BitCodeBlock" CellWidth="24rem">
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateDefault)">
+            <BitCodeBlock Title="order.json" Language="JSON" Code="@orderJson" />
+        </StateSample>
+        <StateSample Name="@Localizer[nameof(WorkbenchStrings.ThemeUtilitiesTerminal)]">
+            <BitCodeBlock Terminal Code="dotnet run" />
+        </StateSample>
+    </ComponentStates>
+
     <ComponentStates Name="BitElement" Wide>
         <StateSample Name="@Localizer[nameof(WorkbenchStrings.ThemeUtilitiesAnyTagStyledLikeA)]">
             <div class="quote-stage">
@@ -8,6 +17,23 @@
                     “@Localizer[nameof(WorkbenchStrings.ThemeUtilitiesTheBestCroissantIHad)]” — Saleh
                 </BitElement>
             </div>
+        </StateSample>
+    </ComponentStates>
+
+    @* The map comes from OpenStreetMap: the placeholder asks nothing of it until it is pressed, and the other loads as it scrolls in. *@
+    <ComponentStates Name="BitEmbed" Wide>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStatePlaceholder)">
+            <BitEmbed Src="@storeMapUrl" Title="@StoreMapTitle" AspectRatio="4 / 3">
+                <PlaceholderTemplate>
+                    <span class="embed-placeholder">
+                        <BitIcon IconName="@BitIconName.MapPin" Size="BitSize.Large" Color="BitColor.Primary" />
+                        <BitText Typography="BitTypography.Body2" Element="span">@StoreMapTitle</BitText>
+                    </span>
+                </PlaceholderTemplate>
+            </BitEmbed>
+        </StateSample>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeProgressLoaded)">
+            <BitEmbed Src="@storeMapUrl" Title="@StoreMapTitle" AspectRatio="4 / 3" />
         </StateSample>
     </ComponentStates>
 
@@ -202,5 +228,5 @@
         </StateSample>
     </ComponentStates>
 
-    <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(WorkbenchStrings.ThemeAiNoLookOfTheirOwn), "BitCascadingValueProvider, BitParams"]</BitText>
+    <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(WorkbenchStrings.ThemeAiNoLookOfTheirOwn), "BitCascadingValueProvider, BitFocusOnInvalidSubmit, BitParams"]</BitText>
 </ThemeSection>

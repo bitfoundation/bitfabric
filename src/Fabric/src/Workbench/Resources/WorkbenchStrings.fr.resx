@@ -415,7 +415,7 @@
         <value>Une longueur d’avance grâce à bitplatform</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>L’établi est livré avec des pages prêtes à l’emploi, comme un tableau de bord de point de vente, un planning des équipes et la page de paramètres de votre propre application. Réutilisez ce qui vous convient, inspirez-vous du reste, puis ajoutez vos propres pages à côté.</value>
+        <value>L’établi est livré avec des pages prêtes à l’emploi, comme un assistant IA et la page de paramètres de votre propre application. Réutilisez ce qui vous convient, inspirez-vous du reste, puis ajoutez vos propres pages à côté.</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>Expérimentez sans risque</value>
@@ -4603,7 +4603,7 @@
         <value>Une longueur d’avance</value>
     </data>
     <data name="HomeCardHeadStartText" xml:space="preserve">
-        <value>Des pages prêtes à l’emploi, à réutiliser ou pour s’en inspirer, comme un tableau de bord de point de vente et un planning des équipes.</value>
+        <value>Des pages prêtes à l’emploi, à réutiliser ou pour s’en inspirer, comme un assistant IA et la page de paramètres de votre propre application.</value>
     </data>
     <data name="HomeCardSafeTitle" xml:space="preserve">
         <value>Essayez sans risque</value>

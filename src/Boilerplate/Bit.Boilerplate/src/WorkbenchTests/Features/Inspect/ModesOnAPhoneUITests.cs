@@ -9,7 +9,7 @@ public class ModesOnAPhoneUITests : WorkbenchPageTest
 {
     private ILocator Popover => Page.Locator(".bit-bonboarding-popover");
 
-    private ILocator Customize => View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.PosCustomize, Exact = true });
+    private ILocator Add => View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.BuildingsAdd, Exact = true });
 
     private ILocator Mode(string name) => Page.Locator(".modes").GetByRole(AriaRole.Button, new() { Name = name, Exact = true });
 
@@ -19,9 +19,9 @@ public class ModesOnAPhoneUITests : WorkbenchPageTest
         await WaitForViews();
         await Expect(View().Locator("html")).Not.ToHaveAttributeAsync("data-wb-mode", new Regex("."));
 
-        await Press(Customize);
+        await Press(Add);
 
-        await Expect(View().GetByText(WorkbenchStrings.PosEditHint)).ToBeVisibleAsync();
+        await Expect(View().GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true })).ToBeVisibleAsync();
     }
 
     private async Task StartTheTour()
@@ -46,7 +46,7 @@ public class ModesOnAPhoneUITests : WorkbenchPageTest
     {
         var size = Page.ViewportSize!;
 
-        await OpenWorkbench("pos-dashboard");
+        await OpenWorkbench("buildings");
 
         await Page.SetViewportSizeAsync(size.Height, size.Width);
         await Expect(Page.Locator(".modes")).ToBeVisibleAsync();
@@ -90,7 +90,7 @@ public class ModesOnAPhoneUITests : WorkbenchPageTest
     [TestMethod, OnPhones]
     public async Task APress_Should_ActOnThePage(WorkbenchSurface surface)
     {
-        await OpenWorkbench("pos-dashboard");
+        await OpenWorkbench("buildings");
 
         await ExpectThePageInUse();
     }
@@ -98,7 +98,7 @@ public class ModesOnAPhoneUITests : WorkbenchPageTest
     [TestMethod, OnPhones]
     public async Task LeavingTheTourOnItsInspectStep_Should_LeaveNoModeBehind(WorkbenchSurface surface)
     {
-        await OpenWorkbench("pos-dashboard");
+        await OpenWorkbench("buildings");
 
         await StartTheTour();
         await AdvanceTo(WorkbenchStrings.HomeWhyRealTitle);
@@ -115,7 +115,7 @@ public class ModesOnAPhoneUITests : WorkbenchPageTest
     [TestMethod, OnPhones]
     public async Task LeavingTheTourOnItsCommentStep_Should_LeaveNoModeBehind(WorkbenchSurface surface)
     {
-        await OpenWorkbench("pos-dashboard");
+        await OpenWorkbench("buildings");
 
         await StartTheTour();
         await AdvanceTo(WorkbenchStrings.HomeWhyLiveTitle);
@@ -148,7 +148,7 @@ public class ModesOnAPhoneUITests : WorkbenchPageTest
     {
         var size = Page.ViewportSize!;
 
-        await OpenWorkbench("pos-dashboard");
+        await OpenWorkbench("buildings");
 
         await Page.SetViewportSizeAsync(size.Height, size.Width);
         await Expect(Page.Locator(".modes")).ToBeVisibleAsync();
@@ -171,7 +171,7 @@ public class ModesOnAPhoneUITests : WorkbenchPageTest
     [TestMethod, OnDesktops]
     public async Task AWindowNarrowedToAPhonesWidth_Should_LeaveInspect(WorkbenchSurface surface)
     {
-        await OpenWorkbench("pos-dashboard");
+        await OpenWorkbench("buildings");
 
         await Press(Mode(WorkbenchStrings.ModeInspect));
         await Expect(View().Locator("html")).ToHaveAttributeAsync("data-wb-mode", "inspect");

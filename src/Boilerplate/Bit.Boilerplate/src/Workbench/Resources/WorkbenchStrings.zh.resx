@@ -120,15 +120,6 @@
     <data name="WorkbenchTitle" xml:space="preserve">
         <value>工作台</value>
     </data>
-    <data name="CategoryDashboards" xml:space="preserve">
-        <value>仪表板</value>
-    </data>
-    <data name="PosDashboardTitle" xml:space="preserve">
-        <value>POS 仪表板</value>
-    </data>
-    <data name="PosDashboardDescription" xml:space="preserve">
-        <value>一个 POS 仪表板，其中的小组件可以重新排列、调整大小、隐藏和保存。</value>
-    </data>
     <data name="DemoUserYas" xml:space="preserve">
         <value>亚斯</value>
     </data>
@@ -399,116 +390,23 @@
     <data name="PosStockOatMilk" xml:space="preserve">
         <value>燕麦奶</value>
     </data>
-    <data name="PosStockCroissantDough" xml:space="preserve">
-        <value>可颂面团</value>
-    </data>
-    <data name="PosStockCoffeeBeans" xml:space="preserve">
-        <value>意式咖啡豆</value>
-    </data>
-    <data name="PosStockCups" xml:space="preserve">
-        <value>外带杯</value>
-    </data>
-    <data name="PosNetSales" xml:space="preserve">
-        <value>净销售额</value>
-    </data>
-    <data name="PosTransactions" xml:space="preserve">
-        <value>交易笔数</value>
-    </data>
-    <data name="PosAverageSale" xml:space="preserve">
-        <value>平均客单价</value>
-    </data>
-    <data name="PosRefunds" xml:space="preserve">
-        <value>退款</value>
-    </data>
-    <data name="PosSalesByHour" xml:space="preserve">
-        <value>每小时销售额</value>
-    </data>
-    <data name="PosPaymentMethods" xml:space="preserve">
-        <value>支付方式</value>
-    </data>
-    <data name="PosTopProducts" xml:space="preserve">
-        <value>热销商品</value>
-    </data>
-    <data name="PosDailyGoal" xml:space="preserve">
-        <value>销售目标</value>
-    </data>
     <data name="PosRecentOrders" xml:space="preserve">
         <value>最近订单</value>
-    </data>
-    <data name="PosLowStock" xml:space="preserve">
-        <value>库存不足</value>
     </data>
     <data name="PosTeam" xml:space="preserve">
         <value>团队</value>
     </data>
-    <data name="PosPeakHours" xml:space="preserve">
-        <value>高峰时段</value>
+    <data name="BuildingsFailedDescription" xml:space="preserve">
+        <value>请稍后重试。</value>
     </data>
-    <data name="PosDragWidget" xml:space="preserve">
-        <value>拖动{0}</value>
-    </data>
-    <data name="PosWidgetOptions" xml:space="preserve">
-        <value>小组件选项</value>
-    </data>
-    <data name="PosLoadingWidget" xml:space="preserve">
-        <value>加载中</value>
-    </data>
-    <data name="PosWidgetFailedTitle" xml:space="preserve">
-        <value>无法加载</value>
-    </data>
-    <data name="PosWidgetFailedDescription" xml:space="preserve">
-        <value>仪表板的其余部分正常。请稍后重试。</value>
-    </data>
-    <data name="PosRetry" xml:space="preserve">
+    <data name="ShowcaseRetry" xml:space="preserve">
         <value>重试</value>
     </data>
     <data name="PosNoDataYet" xml:space="preserve">
         <value>暂无内容</value>
     </data>
-    <data name="PosSizeSmall" xml:space="preserve">
-        <value>小</value>
-    </data>
-    <data name="PosSizeMedium" xml:space="preserve">
-        <value>中</value>
-    </data>
-    <data name="PosSizeLarge" xml:space="preserve">
-        <value>大</value>
-    </data>
-    <data name="PosMoveEarlier" xml:space="preserve">
-        <value>前移</value>
-    </data>
-    <data name="PosMoveLater" xml:space="preserve">
-        <value>后移</value>
-    </data>
-    <data name="PosHideWidget" xml:space="preserve">
-        <value>隐藏</value>
-    </data>
-    <data name="PosNoSalesYet" xml:space="preserve">
-        <value>暂无销售</value>
-    </data>
-    <data name="PosNoSalesYetDescription" xml:space="preserve">
-        <value>第一笔订单付款后，数据就会显示在这里。</value>
-    </data>
-    <data name="PosToday" xml:space="preserve">
-        <value>今天</value>
-    </data>
-    <data name="PosThisPeriod" xml:space="preserve">
-        <value>本期</value>
-    </data>
-    <data name="PosLastWeek" xml:space="preserve">
-        <value>上周同日</value>
-    </data>
-    <data name="PosSalesByHourSubtitle" xml:space="preserve">
-        <value>与上周同日相比</value>
-    </data>
-    <data name="PosNoPaymentsYet" xml:space="preserve">
-        <value>暂无付款</value>
-    </data>
     <data name="PosTotal" xml:space="preserve">
         <value>合计</value>
-    </data>
-    <data name="PosUnitsSold" xml:space="preserve">
-        <value>已售 {0}</value>
     </data>
     <data name="PosNoGoalSet" xml:space="preserve">
         <value>未设定目标</value>
@@ -516,32 +414,8 @@
     <data name="PosNoGoalSetDescription" xml:space="preserve">
         <value>设定销售目标，即可查看门店离目标还有多远。</value>
     </data>
-    <data name="PosOfTarget" xml:space="preserve">
-        <value>目标 {0}</value>
-    </data>
-    <data name="PosRemainingToGoal" xml:space="preserve">
-        <value>距离目标还差 {0}</value>
-    </data>
-    <data name="PosRecentOrdersSubtitle" xml:space="preserve">
-        <value>各收银台的最新订单</value>
-    </data>
-    <data name="PosNoOrdersYet" xml:space="preserve">
-        <value>暂无订单</value>
-    </data>
-    <data name="PosNoOrdersYetDescription" xml:space="preserve">
-        <value>收银台一结账，订单就会立即显示在这里。</value>
-    </data>
     <data name="PosOrder" xml:space="preserve">
         <value>订单</value>
-    </data>
-    <data name="PosTime" xml:space="preserve">
-        <value>时间</value>
-    </data>
-    <data name="PosCashier" xml:space="preserve">
-        <value>收银员</value>
-    </data>
-    <data name="PosItems" xml:space="preserve">
-        <value>商品</value>
     </data>
     <data name="PosPayment" xml:space="preserve">
         <value>支付方式</value>
@@ -558,107 +432,17 @@
     <data name="PosOrderStatusPending" xml:space="preserve">
         <value>待处理</value>
     </data>
-    <data name="PosMinutesAgo" xml:space="preserve">
-        <value>{0} 分钟前</value>
-    </data>
-    <data name="PosLowStockSubtitle" xml:space="preserve">
-        <value>低于最低库存的商品</value>
-    </data>
-    <data name="PosStockAllGood" xml:space="preserve">
-        <value>库存充足</value>
-    </data>
-    <data name="PosStockAllGoodDescription" xml:space="preserve">
-        <value>目前没有商品低于最低库存。</value>
-    </data>
-    <data name="PosInStock" xml:space="preserve">
-        <value>剩余 {0} · 最低 {1}</value>
-    </data>
-    <data name="PosOutOfStock" xml:space="preserve">
-        <value>缺货</value>
-    </data>
-    <data name="PosLowStockBadge" xml:space="preserve">
-        <value>偏低</value>
-    </data>
     <data name="PosOrdered" xml:space="preserve">
         <value>已订购</value>
-    </data>
-    <data name="PosReorder" xml:space="preserve">
-        <value>补货</value>
-    </data>
-    <data name="PosNoShiftsYet" xml:space="preserve">
-        <value>当前无人当班</value>
-    </data>
-    <data name="PosNoShiftsYetDescription" xml:space="preserve">
-        <value>有人打卡上班后，团队业绩就会显示在这里。</value>
     </data>
     <data name="PosOrdersCount" xml:space="preserve">
         <value>{0} 笔订单</value>
     </data>
-    <data name="PosTopSeller" xml:space="preserve">
-        <value>销售冠军</value>
-    </data>
-    <data name="PosPeakHoursSubtitle" xml:space="preserve">
-        <value>过去四周每小时的订单数</value>
-    </data>
-    <data name="PosQuiet" xml:space="preserve">
-        <value>清闲</value>
-    </data>
     <data name="PosBusy" xml:space="preserve">
         <value>繁忙</value>
     </data>
-    <data name="PosGreeting" xml:space="preserve">
-        <value>下午好，{0}</value>
-    </data>
     <data name="PosStore" xml:space="preserve">
         <value>门店</value>
-    </data>
-    <data name="PosPeriod" xml:space="preserve">
-        <value>时间段</value>
-    </data>
-    <data name="Pos7Days" xml:space="preserve">
-        <value>7 天</value>
-    </data>
-    <data name="Pos30Days" xml:space="preserve">
-        <value>30 天</value>
-    </data>
-    <data name="PosDone" xml:space="preserve">
-        <value>完成</value>
-    </data>
-    <data name="PosCustomize" xml:space="preserve">
-        <value>自定义</value>
-    </data>
-    <data name="PosEditHint" xml:space="preserve">
-        <value>拖动小组件的手柄即可移动它们，也可以通过其菜单调整大小、移动或隐藏。您的布局会保存在此设备上。</value>
-    </data>
-    <data name="PosAddWidget" xml:space="preserve">
-        <value>添加小组件（{0}）</value>
-    </data>
-    <data name="PosResetLayout" xml:space="preserve">
-        <value>重置布局</value>
-    </data>
-    <data name="PosWidgetGallery" xml:space="preserve">
-        <value>已隐藏的小组件</value>
-    </data>
-    <data name="PosAdd" xml:space="preserve">
-        <value>添加</value>
-    </data>
-    <data name="PosGalleryEmpty" xml:space="preserve">
-        <value>所有小组件都已在仪表板上。</value>
-    </data>
-    <data name="PosLast7Days" xml:space="preserve">
-        <value>最近 7 天</value>
-    </data>
-    <data name="PosLast30Days" xml:space="preserve">
-        <value>最近 30 天</value>
-    </data>
-    <data name="PosVsYesterday" xml:space="preserve">
-        <value>较昨日</value>
-    </data>
-    <data name="PosVsPrevious7Days" xml:space="preserve">
-        <value>较之前 7 天</value>
-    </data>
-    <data name="PosVsPrevious30Days" xml:space="preserve">
-        <value>较之前 30 天</value>
     </data>
     <data name="CategoryDataAndMaps" xml:space="preserve">
         <value>数据与地图</value>
@@ -901,7 +685,7 @@
         <value>bitplatform 助您快人一步</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>工作台自带现成的页面，例如 POS 仪表板、排班表和您应用自己的设置页面。合适的直接复用，其余的用来借鉴，然后在旁边添加您自己的页面。</value>
+        <value>工作台自带现成的页面，例如建筑地图、排班表和您应用自己的设置页面。合适的直接复用，其余的用来借鉴，然后在旁边添加您自己的页面。</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>放心尝试</value>
@@ -938,9 +722,6 @@
     </data>
     <data name="HomeFooter" xml:space="preserve">
         <value>工作台是每个用 bit 项目模板创建的项目的一部分。除非您选择发布，否则它只会在您的电脑上运行。</value>
-    </data>
-    <data name="PosDashboardCaption" xml:space="preserve">
-        <value>每笔销售，实时可见</value>
     </data>
     <data name="BuildingsCaption" xml:space="preserve">
         <value>建筑一图尽览</value>
@@ -4593,6 +4374,15 @@
     <data name="ThemeAnyComponentCanBeShown" xml:space="preserve">
         <value>任何组件都可以通过代码显示在模态框中，无需在页面上编写标记。</value>
     </data>
+    <data name="ThemeSurfacesPanelFromTheService" xml:space="preserve">
+        <value>由服务打开的侧边面板</value>
+    </data>
+    <data name="ThemeOpenedByBitPanelService" xml:space="preserve">
+        <value>由 BitPanelService 打开</value>
+    </data>
+    <data name="ThemeAnyComponentCanBeShownInAPanel" xml:space="preserve">
+        <value>任何组件都可以通过代码显示在侧边面板中，无需在页面上编写标记。</value>
+    </data>
     <data name="ThemeTypographyTheTypeRampBitTextDraws" xml:space="preserve">
         <value>BitText 绘制的字体层级，然后是构成它的字体、字号和字重，最后是为某些组件内文字设置样式的设计令牌。</value>
     </data>
@@ -4667,6 +4457,21 @@
     </data>
     <data name="ThemeUtilitiesScrollTheBox" xml:space="preserve">
         <value>滚动方框</value>
+    </data>
+    <data name="ThemeButtonsBackToTop" xml:space="preserve">
+        <value>返回顶部</value>
+    </data>
+    <data name="ThemeLayoutsContainerCentered" xml:space="preserve">
+        <value>居中，最宽 24rem</value>
+    </data>
+    <data name="ThemeLayoutsWithoutGutters" xml:space="preserve">
+        <value>无边距</value>
+    </data>
+    <data name="ThemeUtilitiesTerminal" xml:space="preserve">
+        <value>终端</value>
+    </data>
+    <data name="ThemeUtilitiesMapOf" xml:space="preserve">
+        <value>{0}地图</value>
     </data>
     <data name="ThemeUtilitiesSwipeInTheBox" xml:space="preserve">
         <value>在方框内滑动</value>
@@ -5763,7 +5568,7 @@
         <value>快人一步</value>
     </data>
     <data name="HomeCardHeadStartText" xml:space="preserve">
-        <value>可直接复用或借鉴的现成页面，例如 POS 仪表板和排班表。</value>
+        <value>可直接复用或借鉴的现成页面，例如建筑地图和排班表。</value>
     </data>
     <data name="HomeCardSafeTitle" xml:space="preserve">
         <value>放心尝试</value>

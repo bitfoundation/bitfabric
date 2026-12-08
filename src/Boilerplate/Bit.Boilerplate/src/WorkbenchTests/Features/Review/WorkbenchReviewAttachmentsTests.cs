@@ -14,8 +14,8 @@ public class WorkbenchReviewAttachmentsTests
     {
         var id = Guid.NewGuid().ToString("N")[..16];
 
-        Assert.IsTrue(await attachments.SaveState(id, """{"pos-dashboard":{"isEditing":true}}"""));
-        Assert.AreEqual("""{"pos-dashboard":{"isEditing":true}}""", await attachments.ReadState(id));
+        Assert.IsTrue(await attachments.SaveState(id, """{"buildings":{"isMapShown":true}}"""));
+        Assert.AreEqual("""{"buildings":{"isMapShown":true}}""", await attachments.ReadState(id));
 
         attachments.DeleteState(id);
 

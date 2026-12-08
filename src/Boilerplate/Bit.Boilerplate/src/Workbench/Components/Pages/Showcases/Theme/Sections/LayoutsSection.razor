@@ -1,6 +1,31 @@
 @inherits WorkbenchComponentBase
 
 <ThemeSection Id="layouts" Title="@Localizer[nameof(WorkbenchStrings.ThemeLayouts)]">
+    @* The dashed box is the space the container is given, so its gutters and its width show. *@
+    <ComponentStates Name="BitContainer" Full>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateDefault)">
+            <div class="container-stage">
+                <BitContainer>
+                    <div class="cell">@Localizer[nameof(WorkbenchStrings.ThemeSampleText)]</div>
+                </BitContainer>
+            </div>
+        </StateSample>
+        <StateSample Name="@Localizer[nameof(WorkbenchStrings.ThemeLayoutsContainerCentered)]">
+            <div class="container-stage">
+                <BitContainer MaxWidth="24rem">
+                    <div class="cell">@Localizer[nameof(WorkbenchStrings.ThemeSampleText)]</div>
+                </BitContainer>
+            </div>
+        </StateSample>
+        <StateSample Name="@Localizer[nameof(WorkbenchStrings.ThemeLayoutsWithoutGutters)]">
+            <div class="container-stage">
+                <BitContainer MaxWidth="24rem" NoGutter>
+                    <div class="cell">@Localizer[nameof(WorkbenchStrings.ThemeSampleText)]</div>
+                </BitContainer>
+            </div>
+        </StateSample>
+    </ComponentStates>
+
     <ComponentStates Name="BitFooter" Full>
         <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateDefault)">
             <BitFooter>

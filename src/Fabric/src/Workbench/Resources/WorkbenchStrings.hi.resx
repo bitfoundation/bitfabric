@@ -415,7 +415,7 @@
         <value>bitplatform से शुरुआती बढ़त</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>इसमें शुरू से ही तैयार पेज होते हैं, जैसे POS डैशबोर्ड, शिफ़्ट प्लानर और आपके ऐप का अपना सेटिंग्स पेज। जो काम का हो उसे दोबारा इस्तेमाल करें, बाकी से सीखें, फिर उनके साथ अपने पेज जोड़ें।</value>
+        <value>इसमें शुरू से ही तैयार पेज होते हैं, जैसे AI असिस्टेंट और आपके ऐप का अपना सेटिंग्स पेज। जो काम का हो उसे दोबारा इस्तेमाल करें, बाकी से सीखें, फिर उनके साथ अपने पेज जोड़ें।</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>बेझिझक प्रयोग करें</value>
@@ -4603,7 +4603,7 @@
         <value>शुरुआती बढ़त</value>
     </data>
     <data name="HomeCardHeadStartText" xml:space="preserve">
-        <value>दोबारा इस्तेमाल करने या सीखने के लिए तैयार पेज, जैसे POS डैशबोर्ड और शिफ़्ट प्लानर।</value>
+        <value>दोबारा इस्तेमाल करने या सीखने के लिए तैयार पेज, जैसे AI असिस्टेंट और आपके ऐप का अपना सेटिंग्स पेज।</value>
     </data>
     <data name="HomeCardSafeTitle" xml:space="preserve">
         <value>बेझिझक आज़माएँ</value>
