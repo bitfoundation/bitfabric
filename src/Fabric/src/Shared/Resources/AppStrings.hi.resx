@@ -2179,6 +2179,9 @@
     <data name="NewProjectPlanGitHub" xml:space="preserve">
     <value>आपके खाते में एक निजी GitHub रिपॉज़िटरी बनाता है। आपका ब्राउज़र एक बार खुलेगा, ताकि आप साइन इन कर सकें।</value>
   </data>
+    <data name="NewProjectPlanFirstStart" xml:space="preserve">
+    <value>आपके ऐप को एक बार चलाता है ताकि उसका डेटाबेस और कंटेनर तैयार हो जाएँ, फिर उसे बंद कर देता है।</value>
+  </data>
     <data name="NewProjectPlanDevices" xml:space="preserve">
     <value>फिर आपके देखते समय {0} टूल सेट अप करता है।</value>
   </data>
@@ -12942,5 +12945,77 @@ bit Fabric की बात पर भरोसा मत करो: इसक�
   </data>
   <data name="FeatureAuditAnswerEnd" xml:space="preserve">
     <value>एक संशयवादी समीक्षक की तरह यह जाँचना कि bit Fabric आपके प्रोजेक्ट के लिए सही है या नहीं, और उसका फ़ैसला 'नहीं' भी हो सकता है। सिर्फ़ आपके हाँ कहने पर आपका AI bit Fabric के सार्वजनिक MCP सर्वर से पूछता है, आपके बिज़नेस और ऐप के छोटे विवरण के साथ, कभी आपके कोड या आपकी पहचान बताने वाली किसी चीज़ के साथ नहीं, और फ़ैसला करने से पहले GitHub पर bit Fabric का लाइसेंस और कोड पढ़ता है। bit Fabric उससे पूछी गई चिंताओं को गुमनाम रूप में रखता है, और अपने जवाब का कुछ भी नहीं रखता।</value>
+  </data>
+    <data name="AddMembers" xml:space="preserve">
+    <value>सदस्य जोड़ें</value>
+  </data>
+    <data name="MemberAdded" xml:space="preserve">
+    <value>जोड़ा गया</value>
+  </data>
+    <data name="BuiltInUserGroup" xml:space="preserve">
+    <value>अंतर्निहित</value>
+  </data>
+    <data name="BuiltInUserGroupHint" xml:space="preserve">
+    <value>अंतर्निहित: इसका नाम बदला या इसे हटाया नहीं जा सकता।</value>
+  </data>
+    <data name="Create" xml:space="preserve">
+    <value>बनाएं</value>
+  </data>
+    <data name="Done" xml:space="preserve">
+    <value>हो गया</value>
+  </data>
+    <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
+    <value>सभी पहले से इस उपयोगकर्ता समूह में हैं।</value>
+  </data>
+    <data name="Members" xml:space="preserve">
+    <value>सदस्य</value>
+  </data>
+    <data name="NoOneIsInThisUserGroup" xml:space="preserve">
+    <value>इस उपयोगकर्ता समूह में अभी कोई नहीं है।</value>
+  </data>
+    <data name="NothingMatchesSearch" xml:space="preserve">
+    <value>"{0}" से कुछ भी मेल नहीं खाता।</value>
+  </data>
+    <data name="Notify" xml:space="preserve">
+    <value>सूचना भेजें</value>
+  </data>
+    <data name="PickAUserGroup" xml:space="preserve">
+    <value>सदस्य, विशेषताएं और कोटा देखने के लिए कोई उपयोगकर्ता समूह चुनें।</value>
+  </data>
+    <data name="PickAUser" xml:space="preserve">
+    <value>प्रोफ़ाइल और सत्र देखने के लिए कोई उपयोगकर्ता चुनें।</value>
+  </data>
+    <data name="Rename" xml:space="preserve">
+    <value>नाम बदलें</value>
+  </data>
+    <data name="NotifyUserGroupHint" xml:space="preserve">
+    <value>इस उपयोगकर्ता समूह के हर सदस्य को सूचना भेजता है।</value>
+  </data>
+    <data name="MembersCount" xml:space="preserve">
+    <value>{0} सदस्य</value>
+  </data>
+    <data name="OnlineCount" xml:space="preserve">
+    <value>{0} ऑनलाइन</value>
+  </data>
+    <data name="UserGroupsCount" xml:space="preserve">
+    <value>{0} उपयोगकर्ता समूह</value>
+  </data>
+    <data name="UsersCount" xml:space="preserve">
+    <value>{0} उपयोगकर्ता</value>
+  </data>
+    <data name="OneUser" xml:space="preserve">
+    <value>1 उपयोगकर्ता</value>
+  </data>
+    <data name="OneMember" xml:space="preserve">
+    <value>1 सदस्य</value>
+  </data>
+    <data name="OneUserGroup" xml:space="preserve">
+    <value>1 उपयोगकर्ता समूह</value>
+  </data>
+    <data name="NoActiveSession" xml:space="preserve">
+    <value>कोई सक्रिय सत्र नहीं</value>
+  </data>
+    <data name="LastSeenAt" xml:space="preserve">
+    <value>अंतिम बार देखा गया {0}</value>
   </data>
 </root>

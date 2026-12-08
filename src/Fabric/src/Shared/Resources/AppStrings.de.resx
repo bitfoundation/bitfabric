@@ -2179,6 +2179,9 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <data name="NewProjectPlanGitHub" xml:space="preserve">
     <value>Erstellt ein privates GitHub-Repository in deinem Konto. Dein Browser wird einmal geöffnet, damit du dich anmelden kannst.</value>
   </data>
+    <data name="NewProjectPlanFirstStart" xml:space="preserve">
+    <value>Startet deine App einmal, damit ihre Datenbank und Container bereit sind, und beendet sie dann.</value>
+  </data>
     <data name="NewProjectPlanDevices" xml:space="preserve">
     <value>Richtet anschließend die {0}-Tools ein, während du dich umsiehst.</value>
   </data>
@@ -12942,5 +12945,77 @@ In unter 250 Wörtern: was bei jeder der drei zutrifft und was nicht, und deine 
   </data>
   <data name="FeatureAuditAnswerEnd" xml:space="preserve">
     <value>Als skeptischer Prüfer zu prüfen, ob bit Fabric zu Ihrem Projekt passt, und sein Urteil kann Nein lauten. Nur wenn Sie zustimmen, fragt Ihre KI den öffentlichen MCP-Server von bit Fabric, mit einer kurzen Beschreibung Ihres Geschäfts und Ihrer App, nie mit Ihrem Code oder etwas, das Sie identifiziert, und liest die Lizenz und den Code von bit Fabric auf GitHub, bevor sie urteilt. bit Fabric speichert die Bedenken, nach denen gefragt wurde, anonymisiert, und nichts von seiner Antwort.</value>
+  </data>
+    <data name="AddMembers" xml:space="preserve">
+    <value>Mitglieder hinzufügen</value>
+  </data>
+    <data name="MemberAdded" xml:space="preserve">
+    <value>Hinzugefügt</value>
+  </data>
+    <data name="BuiltInUserGroup" xml:space="preserve">
+    <value>Integriert</value>
+  </data>
+    <data name="BuiltInUserGroupHint" xml:space="preserve">
+    <value>Integriert: kann weder umbenannt noch gelöscht werden.</value>
+  </data>
+    <data name="Create" xml:space="preserve">
+    <value>Erstellen</value>
+  </data>
+    <data name="Done" xml:space="preserve">
+    <value>Fertig</value>
+  </data>
+    <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
+    <value>Alle sind bereits in dieser Benutzergruppe.</value>
+  </data>
+    <data name="Members" xml:space="preserve">
+    <value>Mitglieder</value>
+  </data>
+    <data name="NoOneIsInThisUserGroup" xml:space="preserve">
+    <value>In dieser Benutzergruppe ist noch niemand.</value>
+  </data>
+    <data name="NothingMatchesSearch" xml:space="preserve">
+    <value>Keine Treffer für „{0}“.</value>
+  </data>
+    <data name="Notify" xml:space="preserve">
+    <value>Benachrichtigen</value>
+  </data>
+    <data name="PickAUserGroup" xml:space="preserve">
+    <value>Wählen Sie eine Benutzergruppe, um ihre Mitglieder, Funktionen und Quote zu sehen.</value>
+  </data>
+    <data name="PickAUser" xml:space="preserve">
+    <value>Wählen Sie einen Benutzer, um sein Profil und seine Sitzungen zu sehen.</value>
+  </data>
+    <data name="Rename" xml:space="preserve">
+    <value>Umbenennen</value>
+  </data>
+    <data name="NotifyUserGroupHint" xml:space="preserve">
+    <value>Sendet eine Benachrichtigung an jedes Mitglied dieser Benutzergruppe.</value>
+  </data>
+    <data name="MembersCount" xml:space="preserve">
+    <value>{0} Mitglieder</value>
+  </data>
+    <data name="OnlineCount" xml:space="preserve">
+    <value>{0} online</value>
+  </data>
+    <data name="UserGroupsCount" xml:space="preserve">
+    <value>{0} Benutzergruppen</value>
+  </data>
+    <data name="UsersCount" xml:space="preserve">
+    <value>{0} Benutzer</value>
+  </data>
+    <data name="OneUser" xml:space="preserve">
+    <value>1 Benutzer</value>
+  </data>
+    <data name="OneMember" xml:space="preserve">
+    <value>1 Mitglied</value>
+  </data>
+    <data name="OneUserGroup" xml:space="preserve">
+    <value>1 Benutzergruppe</value>
+  </data>
+    <data name="NoActiveSession" xml:space="preserve">
+    <value>Keine aktive Sitzung</value>
+  </data>
+    <data name="LastSeenAt" xml:space="preserve">
+    <value>Zuletzt gesehen am {0}</value>
   </data>
 </root>

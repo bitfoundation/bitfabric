@@ -2179,6 +2179,9 @@
     <data name="NewProjectPlanGitHub" xml:space="preserve">
     <value>ينشئ مستودع GitHub خاصًا في حسابك. سيفتح المتصفح مرة واحدة لتتمكن من تسجيل الدخول.</value>
   </data>
+    <data name="NewProjectPlanFirstStart" xml:space="preserve">
+    <value>يشغّل تطبيقك مرة واحدة لتجهيز قاعدة بياناته وحاوياته، ثم يوقفه.</value>
+  </data>
     <data name="NewProjectPlanDevices" xml:space="preserve">
     <value>ثم يُعد أدوات {0} بينما تلقي نظرة حولك.</value>
   </data>
@@ -12942,5 +12945,77 @@
   </data>
   <data name="FeatureAuditAnswerEnd" xml:space="preserve">
     <value>أن تتحقق، كمراجع متشكك، مما إذا كان bit Fabric يناسب مشروعك، وقد يكون حكمها بالرفض. وفقط إن وافقت، يسأل ذكاؤك الاصطناعي خادم MCP العام لـ bit Fabric، مع وصف قصير لعملك وتطبيقك، دون كودك أبدًا أو أي شيء يدلّ عليك، ويقرأ ترخيص bit Fabric وكوده على GitHub قبل أن يحكم. ويحتفظ bit Fabric بالمخاوف التي سُئل عنها، دون ما يدلّ على أصحابها، ولا يحتفظ بشيء من إجابته.</value>
+  </data>
+    <data name="AddMembers" xml:space="preserve">
+    <value>إضافة أعضاء</value>
+  </data>
+    <data name="MemberAdded" xml:space="preserve">
+    <value>تمت الإضافة</value>
+  </data>
+    <data name="BuiltInUserGroup" xml:space="preserve">
+    <value>مدمجة</value>
+  </data>
+    <data name="BuiltInUserGroupHint" xml:space="preserve">
+    <value>مدمجة: لا يمكن إعادة تسميتها أو حذفها.</value>
+  </data>
+    <data name="Create" xml:space="preserve">
+    <value>إنشاء</value>
+  </data>
+    <data name="Done" xml:space="preserve">
+    <value>تم</value>
+  </data>
+    <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
+    <value>الجميع في مجموعة المستخدمين هذه بالفعل.</value>
+  </data>
+    <data name="Members" xml:space="preserve">
+    <value>الأعضاء</value>
+  </data>
+    <data name="NoOneIsInThisUserGroup" xml:space="preserve">
+    <value>لا يوجد أحد في مجموعة المستخدمين هذه بعد.</value>
+  </data>
+    <data name="NothingMatchesSearch" xml:space="preserve">
+    <value>لا شيء يطابق «{0}».</value>
+  </data>
+    <data name="Notify" xml:space="preserve">
+    <value>إرسال إشعار</value>
+  </data>
+    <data name="PickAUserGroup" xml:space="preserve">
+    <value>اختر مجموعة مستخدمين لعرض أعضائها وميزاتها وحصتها.</value>
+  </data>
+    <data name="PickAUser" xml:space="preserve">
+    <value>اختر مستخدمًا لعرض ملفه الشخصي وجلساته.</value>
+  </data>
+    <data name="Rename" xml:space="preserve">
+    <value>إعادة تسمية</value>
+  </data>
+    <data name="NotifyUserGroupHint" xml:space="preserve">
+    <value>يرسل إشعارًا إلى كل عضو في مجموعة المستخدمين هذه.</value>
+  </data>
+    <data name="MembersCount" xml:space="preserve">
+    <value>{0} عضو</value>
+  </data>
+    <data name="OnlineCount" xml:space="preserve">
+    <value>{0} متصل</value>
+  </data>
+    <data name="UserGroupsCount" xml:space="preserve">
+    <value>{0} مجموعة مستخدمين</value>
+  </data>
+    <data name="UsersCount" xml:space="preserve">
+    <value>{0} مستخدم</value>
+  </data>
+    <data name="OneUser" xml:space="preserve">
+    <value>1 مستخدم</value>
+  </data>
+    <data name="OneMember" xml:space="preserve">
+    <value>1 عضو</value>
+  </data>
+    <data name="OneUserGroup" xml:space="preserve">
+    <value>1 مجموعة مستخدمين</value>
+  </data>
+    <data name="NoActiveSession" xml:space="preserve">
+    <value>لا توجد جلسة نشطة</value>
+  </data>
+    <data name="LastSeenAt" xml:space="preserve">
+    <value>آخر ظهور {0}</value>
   </data>
 </root>

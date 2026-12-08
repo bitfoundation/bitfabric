@@ -2179,6 +2179,9 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <data name="NewProjectPlanGitHub" xml:space="preserve">
     <value>Maakt een privé-GitHub-repository in je account. Je browser wordt één keer geopend zodat je kunt inloggen.</value>
   </data>
+    <data name="NewProjectPlanFirstStart" xml:space="preserve">
+    <value>Start je app één keer om de database en containers ervan klaar te zetten, en stopt hem daarna.</value>
+  </data>
     <data name="NewProjectPlanDevices" xml:space="preserve">
     <value>Stelt daarna de {0}-tools in terwijl je rondkijkt.</value>
   </data>
@@ -12942,5 +12945,77 @@ In minder dan 250 woorden: wat klopt en wat niet voor elk van de drie, en jouw k
   </data>
   <data name="FeatureAuditAnswerEnd" xml:space="preserve">
     <value>Om als kritische reviewer na te gaan of bit Fabric bij je project past, en het oordeel kan nee zijn. Alleen als je ja zegt, vraagt je AI het aan de openbare MCP-server van bit Fabric, met een korte beschrijving van je bedrijf en je app, nooit je code of iets wat naar jou verwijst, en leest hij de licentie en code van bit Fabric op GitHub voordat hij oordeelt. bit Fabric bewaart de zorgen waarnaar gevraagd werd, geanonimiseerd, en niets van zijn antwoord.</value>
+  </data>
+    <data name="AddMembers" xml:space="preserve">
+    <value>Leden toevoegen</value>
+  </data>
+    <data name="MemberAdded" xml:space="preserve">
+    <value>Toegevoegd</value>
+  </data>
+    <data name="BuiltInUserGroup" xml:space="preserve">
+    <value>Ingebouwd</value>
+  </data>
+    <data name="BuiltInUserGroupHint" xml:space="preserve">
+    <value>Ingebouwd: kan niet worden hernoemd of verwijderd.</value>
+  </data>
+    <data name="Create" xml:space="preserve">
+    <value>Aanmaken</value>
+  </data>
+    <data name="Done" xml:space="preserve">
+    <value>Klaar</value>
+  </data>
+    <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
+    <value>Iedereen zit al in deze gebruikersgroep.</value>
+  </data>
+    <data name="Members" xml:space="preserve">
+    <value>Leden</value>
+  </data>
+    <data name="NoOneIsInThisUserGroup" xml:space="preserve">
+    <value>Er zit nog niemand in deze gebruikersgroep.</value>
+  </data>
+    <data name="NothingMatchesSearch" xml:space="preserve">
+    <value>Niets komt overeen met "{0}".</value>
+  </data>
+    <data name="Notify" xml:space="preserve">
+    <value>Melding sturen</value>
+  </data>
+    <data name="PickAUserGroup" xml:space="preserve">
+    <value>Kies een gebruikersgroep om de leden, functies en quota te zien.</value>
+  </data>
+    <data name="PickAUser" xml:space="preserve">
+    <value>Kies een gebruiker om het profiel en de sessies te zien.</value>
+  </data>
+    <data name="Rename" xml:space="preserve">
+    <value>Naam wijzigen</value>
+  </data>
+    <data name="NotifyUserGroupHint" xml:space="preserve">
+    <value>Stuurt een melding naar elk lid van deze gebruikersgroep.</value>
+  </data>
+    <data name="MembersCount" xml:space="preserve">
+    <value>{0} leden</value>
+  </data>
+    <data name="OnlineCount" xml:space="preserve">
+    <value>{0} online</value>
+  </data>
+    <data name="UserGroupsCount" xml:space="preserve">
+    <value>{0} gebruikersgroepen</value>
+  </data>
+    <data name="UsersCount" xml:space="preserve">
+    <value>{0} gebruikers</value>
+  </data>
+    <data name="OneUser" xml:space="preserve">
+    <value>1 gebruiker</value>
+  </data>
+    <data name="OneMember" xml:space="preserve">
+    <value>1 lid</value>
+  </data>
+    <data name="OneUserGroup" xml:space="preserve">
+    <value>1 gebruikersgroep</value>
+  </data>
+    <data name="NoActiveSession" xml:space="preserve">
+    <value>Geen actieve sessie</value>
+  </data>
+    <data name="LastSeenAt" xml:space="preserve">
+    <value>Laatst gezien op {0}</value>
   </data>
 </root>
