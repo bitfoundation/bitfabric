@@ -39,7 +39,9 @@
         }
     },
     "activationEvents": [
-        "workspaceContains:**/bit.json"
+        "workspaceContains:bit.json",
+        "workspaceContains:*/bit.json",
+        "workspaceContains:*/*/bit.json"
     ],
     "main": "./out/extension.js",
     "contributes": {

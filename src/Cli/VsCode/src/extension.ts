@@ -1,3 +1,4 @@
+import * as fs from 'fs';
 import * as path from 'path';
 import * as vscode from 'vscode';
 import * as ai from './ai';
@@ -9,18 +10,22 @@ import { BitRequest, BitServer } from './server';
  * (vscode-extension.md, What the extension itself does).
  */
 export async function activate(context: vscode.ExtensionContext): Promise<void> {
-    const folder = await findProject();
+    const folder = findProject();
 
     if (!folder) {
         return;
     }
 
-    await vscode.commands.executeCommand('setContext', 'bit.isProject', true);
-
     const log = vscode.window.createOutputChannel('bit', { log: true });
+    log.info(`The project is in ${folder}`);
+
     let pages: Pages | undefined;
     const server = new BitServer(folder, request => handle(request, pages!), log);
     pages = new Pages(server, context.extensionUri);
+
+    // bit starts first, since its pages are what the window waits for.
+    server.url().catch(() => undefined);
+    void vscode.commands.executeCommand('setContext', 'bit.isProject', true);
 
     const sendState = () => server.send(state());
 
@@ -42,7 +47,6 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     );
 
     context.subscriptions.push(server.onReady(sendState));
-    server.url().catch(() => undefined);
 
     // The bit tab opens by itself once per project, the first time the window that has it is in front, and never again on its own.
     const opened = `opened:${folder.toLowerCase()}`;
@@ -68,13 +72,44 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
 
 export function deactivate(): void { }
 
-/** The folder of the project's bit.json: the window's own folder, or one below it, such as bitfabric's src/Fabric. */
-async function findProject(): Promise<string | undefined> {
-    const found = await vscode.workspace.findFiles('**/bit.json', '**/{node_modules,bin,obj,.git}/**', 10);
+/**
+ * The folder of the project's bit.json: the window's own folder, or one up to two levels below it, such as bitfabric's
+ * src/Fabric. Read from the disk at once, without a workspace search or a wait on the extension host, which other
+ * extensions keep busy while a window opens, so bit starts as early as it can.
+ */
+function findProject(): string | undefined {
+    const skipped = new Set(['node_modules', 'bin', 'obj', 'artifacts', 'aspire-output']);
 
-    return found
-        .map(uri => path.dirname(uri.fsPath))
-        .sort((a, b) => a.length - b.length)[0];
+    const find = (folder: string, depth: number): string | undefined => {
+        if (fs.existsSync(path.join(folder, 'bit.json'))) {
+            return folder;
+        }
+
+        if (depth === 0) {
+            return undefined;
+        }
+
+        try {
+            for (const entry of fs.readdirSync(folder, { withFileTypes: true })) {
+                if (entry.isDirectory() && !skipped.has(entry.name) && !entry.name.startsWith('.')) {
+                    const found = find(path.join(folder, entry.name), depth - 1);
+
+                    if (found) {
+                        return found;
+                    }
+                }
+            }
+        } catch {
+            // A folder that can't be read holds no project.
+        }
+
+        return undefined;
+    };
+
+    return (vscode.workspace.workspaceFolders ?? [])
+        .filter(folder => folder.uri.scheme === 'file')
+        .map(folder => find(folder.uri.fsPath, 2))
+        .find(found => found !== undefined);
 }
 
 /** What bit needs to know about this VS Code to show the pages right: the AI extensions installed, its telemetry and its language. */
