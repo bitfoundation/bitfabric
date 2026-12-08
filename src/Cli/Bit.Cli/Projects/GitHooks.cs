@@ -109,7 +109,7 @@ public sealed class GitHooks(CliServices cli)
         {
             Say(visibility is true
                 ? $"{place} is public, and its commits add lines marked bit:private:"
-                : $"{place} may be public, as bit can't tell (git config remote.{remote}.public false says it isn't), and its commits add lines marked bit:private:");
+                : $"{place} may be public, as bit can't tell (git config remote.{(remote != url ? remote : "<name>")}.public false says it isn't), and its commits add lines marked bit:private:");
             List(marked);
         }
 
@@ -312,7 +312,7 @@ public sealed class GitHooks(CliServices cli)
         var sizes = new Dictionary<string, long>(StringComparer.Ordinal);
         var result = await GitAsync(root, ["cat-file", "--batch-check=%(objectname) %(objectsize)"], line =>
         {
-            if (line.Split(' ') is [var blob, var size] && long.TryParse(size, out var bytes))
+            if (line.Split(' ') is [var blob, var size] && long.TryParse(size, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var bytes))
             {
                 sizes[blob] = bytes;
             }
@@ -367,6 +367,8 @@ public sealed class GitHooks(CliServices cli)
             Arguments = ["-c", "core.quotePath=false", .. arguments],
             WorkingDirectory = root,
             OnOutputLine = onLine,
+            // git's warnings on standard error would otherwise come between the lines of a patch
+            OnErrorLine = onLine is null ? null : _ => { },
             StandardInput = input,
             Environment = new Dictionary<string, string?> { ["GIT_PAGER"] = "cat", ["LC_ALL"] = "C" }
         }, cancellationToken);
@@ -469,7 +471,7 @@ internal sealed class HookScan(IReadOnlyList<Regex> allowlist)
         keyHeader = null;
         parents = Math.Max(1, text.TakeWhile(c => c is '@').Count() - 1);
         var range = text.Split(' ').Skip(1).FirstOrDefault(part => part.StartsWith('+'));
-        line = range is not null && int.TryParse(range[1..].Split(',')[0], out var start) ? start : 0;
+        line = range is not null && int.TryParse(range[1..].Split(',')[0], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var start) ? start : 0;
     }
 
     private void ReadContent(string text)

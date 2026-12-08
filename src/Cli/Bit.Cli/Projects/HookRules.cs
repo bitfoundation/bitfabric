@@ -60,7 +60,7 @@ public static partial class HookRules
         };
     }
 
-    public static string TooLarge(long size) => $"{size / (1024d * 1024):0.0} MB, over the {MaxFileSize / (1024 * 1024)} MB limit";
+    public static string TooLarge(long size) => string.Create(System.Globalization.CultureInfo.InvariantCulture, $"{size / (1024d * 1024):0.0} MB, over the {MaxFileSize / (1024 * 1024)} MB limit");
 
     /// <summary>The kind of secret a line holds, such as "a GitHub token"; null when it holds none, or says gitleaks:allow.</summary>
     public static string? Secret(string line)
