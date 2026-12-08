@@ -215,7 +215,7 @@ public sealed class GitHooks(CliServices cli)
         {
             var cache = File.Exists(RemotesCache) ? JsonNode.Parse(File.ReadAllText(RemotesCache)) as JsonObject ?? [] : [];
             cache[key] = new JsonObject { ["public"] = isPublic, ["checked"] = DateTimeOffset.UtcNow };
-            AtomicFile.WriteAllText(RemotesCache, cache.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
+            AtomicFile.WriteAllText(RemotesCache, cache.ToJsonString(new JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
         }
         catch (Exception exp) when (exp is IOException or UnauthorizedAccessException or JsonException)
         {
