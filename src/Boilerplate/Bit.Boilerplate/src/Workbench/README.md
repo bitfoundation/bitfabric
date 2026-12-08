@@ -105,7 +105,9 @@ and shared by every worktree of the same clone. So the review outlives rebuilds,
 or branch, and stays on your machine; the review sheet is the way to send it around. A copy outside git, like a published
 one, keeps it in `App_Data/Reviews` next to it instead. One Workbench runs at a time, and every chat working on the project
 uses that one, whichever worktree or window it works in: `GET /api/workbench` tells an agent which working tree and branch
-it shows. Every browser that has the page open holds a copy and sees changes as they happen, whether
+it shows. While it runs, it lists itself in `~/.bitplatform/workbenches/<port>.json`, where bit CLI finds every Workbench
+running from the project for bit's VS Code extension, which reads their boards, pages and tasks from `/api/boards`,
+`/api/pages` and `/api/progress`. Every browser that has the page open holds a copy and sees changes as they happen, whether
 they come from you or from your agent. The agent reaches the same document through the Workbench's HTTP endpoints under
 `/api/review`. Once you ask it to go through the review, it keeps listening: a new comment reaches it as you send it, it
 changes the page, hot reload shows the change in your view, and it replies and ticks the comment. Each reply plays a short sound, and with "Notify me"

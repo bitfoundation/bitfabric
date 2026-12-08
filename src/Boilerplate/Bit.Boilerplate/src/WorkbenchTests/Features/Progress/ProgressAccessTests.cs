@@ -19,6 +19,8 @@ public class ProgressAccessTests
     [DataRow("DELETE", "api/progress/abc")]
     [DataRow("GET", "api/progress/abc/wait?cursor=0")]
     [DataRow("GET", "api/workbench")]
+    [DataRow("GET", "api/boards")]
+    [DataRow("GET", "api/pages")]
     public async Task TheAgentsEndpoints_Should_NotExistForARemoteRequestOrOutsideDevMode(string method, string url)
     {
         var server = await WorkbenchTestsInitializer.SharedServer;

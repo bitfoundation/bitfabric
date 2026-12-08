@@ -65,7 +65,8 @@ public static partial class Program
             });
 
             // The agent's endpoints answer only in dev mode, for requests made on this machine; anyone else gets a 404.
-            app.UseWhen(context => context.Request.Path.StartsWithSegments("/api/review") || context.Request.Path.StartsWithSegments("/api/progress") || context.Request.Path.StartsWithSegments("/api/share") || context.Request.Path.StartsWithSegments("/api/workbench"), local => local.Use(async (context, next) =>
+            app.UseWhen(context => context.Request.Path.StartsWithSegments("/api/review") || context.Request.Path.StartsWithSegments("/api/progress") || context.Request.Path.StartsWithSegments("/api/share") || context.Request.Path.StartsWithSegments("/api/workbench")
+                                   || context.Request.Path.StartsWithSegments("/api/boards") || context.Request.Path.StartsWithSegments("/api/pages"), local => local.Use(async (context, next) =>
             {
                 if (WorkbenchLocalRequests.CanChange(context, app.Configuration) is false)
                 {
