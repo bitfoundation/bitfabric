@@ -75,9 +75,7 @@ public class ChangeEmailOrPhoneTests : AppPageTest
         await BitOtpInputUtils.FillOtpInputs(FormOf(passwordPage, AppStrings.EmailTokenConfirmButtonText), changeEmailCode.Token == "000000" ? "111111" : "000000");
         await Eventually(async () => (await ReadUser(server, user.Id)).AccessFailedCount == before.AccessFailedCount + 1, "A wrong code wasn't counted.");
 
-        // The right code moves the account onto the new address and signs her devices out at their next refresh. It's pasted,
-        // as from the e-mail: written over the rejected code, BitOtpInput drops a character of a code that starts or ends with
-        // the one its box held (https://github.com/bitfoundation/bitplatform/issues/15691).
+        // Pasted, as typing over the rejected code drops a digit (https://github.com/bitfoundation/bitplatform/issues/15691).
         await PasteCode(FormOf(passwordPage, AppStrings.EmailTokenConfirmButtonText), changeEmailCode.Token!);
         await Eventually(async () => (await ReadUser(server, user.Id)) is { EmailConfirmed: true } after
             && string.Equals(after.Email, newEmail, StringComparison.OrdinalIgnoreCase)

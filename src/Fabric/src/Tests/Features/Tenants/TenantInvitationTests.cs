@@ -317,10 +317,7 @@ public partial class TenantInvitationTests : AppPageTest
         await Expect(AcceptButton(page)).ToBeVisibleAsync();
     }
 
-    /// <summary>
-    /// Answers the step-up prompt when it comes: a session elevated a moment ago - by the previous step - is still
-    /// elevated, and then the change goes through with no prompt at all.
-    /// </summary>
+    /// <summary>Answers the step-up prompt if it comes: the magic link sign-in started elevated, but only for minutes.</summary>
     private async Task ElevateIfAsked(IPage page, AppTestServer server, string email)
     {
         var otpPrompt = page.Locator(".bit-otp-inp").First;
