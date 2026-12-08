@@ -1,5 +1,7 @@
 @import '../../../Styles/abstracts/_bit-css-variables.scss';
 
+$mark-size: 2rem;
+
 .tile-wrap {
     min-width: 0;
     --bit-Button-text-color: #{$bit-color-foreground-primary};
@@ -38,6 +40,12 @@
     align-items: flex-start;
 }
 
+// As tall as the mark beside it, so a name with no line under it sits level with the mark's middle
+::deep .tile:not(.card) .tile-text {
+    min-height: $mark-size;
+    justify-content: center;
+}
+
 ::deep .tile-line {
     display: -webkit-box;
     overflow: hidden;
@@ -54,8 +62,8 @@
 .mark {
     display: flex;
     flex: 0 0 auto;
-    width: 2rem;
-    height: 2rem;
+    width: $mark-size;
+    height: $mark-size;
     font-weight: $bit-typography-fw-bold;
     align-items: center;
     justify-content: center;
