@@ -35,8 +35,14 @@ public static class IdeLocator
         _ => null
     };
 
+    /// <summary>The VS Code command line tool to use instead of the one bit finds, such as VS Code Insiders' or a wrapper of it.</summary>
+    public const string VsCodeVariable = "BIT_CLI_VSCODE";
+
     public static Ide? FindVsCode(CliEnvironment environment, IProcessRunner runner)
     {
+        if (environment.GetVariable(VsCodeVariable) is { Length: > 0 } chosen && File.Exists(chosen))
+            return new Ide(VsCode, chosen.Contains("insiders", StringComparison.OrdinalIgnoreCase) ? "VS Code Insiders" : "VS Code", chosen);
+
         var local = environment.GetVariable("LOCALAPPDATA") ?? "";
         var programFiles = environment.GetVariable("ProgramFiles") ?? @"C:\Program Files";
 

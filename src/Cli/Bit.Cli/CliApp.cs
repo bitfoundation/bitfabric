@@ -14,7 +14,7 @@ public static class CliApp
     public const int ExitUsage = 2;
     public const int ExitCheckFailed = 3;
 
-    private static readonly string[] longRunningCommands = ["new", "setup", "run", "diff", "translate", "doctor", "clean", "aot-profile", "migration", "pipeline", "api", "codespace", "check", "outdated", "db"];
+    private static readonly string[] longRunningCommands = ["new", "setup", "run", "diff", "translate", "doctor", "clean", "aot-profile", "migration", "pipeline", "api", "codespace", "check", "outdated", "db", "extension"];
 
     private static readonly Dictionary<string, string> projectFolders = new() { ["setup"] = "folder-or-repository", ["clean"] = "path", ["rename"] = "path" };
 
@@ -44,6 +44,7 @@ public static class CliApp
             KeysCommand.Create(services),
             PipelineCommand.Create(services),
             AotProfileCommand.Create(services),
+            ExtensionCommand.Create(services),
             TelemetryCommand.Create(services),
             UpdateCommand.Create(services),
             LicenseCommand.Create(services),
@@ -149,7 +150,8 @@ public static class CliApp
 
         if (isMeta is false && commandName is not "telemetry" && TelemetryNotice.ShouldShow(decision, services.Settings))
         {
-            TelemetryNotice.Show(commandName is "decode" ? console.Error : console.Out, services.Settings);
+            // Standard output is what decode prints and what bit's VS Code extension reads.
+            TelemetryNotice.Show(commandName is "decode" || topCommandName is ExtensionCommand.Name ? console.Error : console.Out, services.Settings);
         }
 
         services.Telemetry = isMeta

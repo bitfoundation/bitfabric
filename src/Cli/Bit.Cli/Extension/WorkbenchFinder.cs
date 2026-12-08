@@ -1,0 +1,188 @@
+using System.Diagnostics;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using Bit.Cli.Infrastructure;
+
+namespace Bit.Cli.Extension;
+
+public sealed record WorkbenchRegistration(int Port, string Url, int ProcessId, DateTimeOffset? StartedAt, string? GitCommonDir, string? WorkingTree, string? Project);
+
+public sealed record RunningWorkbench(string Url, string? WorkingTree, string? Branch, bool IsThisFolder, IReadOnlyList<WorkbenchBoard> Boards, IReadOnlyList<WorkbenchPage> Pages, IReadOnlyList<WorkbenchTask> Tasks)
+{
+    public string Name => WorkingTree is null ? Url : Path.GetFileName(Path.TrimEndingDirectorySeparator(WorkingTree));
+
+    public string Address => Url.Replace("http://", "", StringComparison.Ordinal);
+}
+
+public sealed record WorkbenchBoard(string Id, string Title, string? Summary, string? Kind, string? Icon, WorkbenchBoardVersion? LatestVersion);
+
+public sealed record WorkbenchBoardVersion(int Number, DateTimeOffset? At, string? Note);
+
+public sealed record WorkbenchPage(string Key, string Title, string? Group, string? Status);
+
+public sealed record WorkbenchTask(string Id, string Title, string Status, string Page, int NeedsYou, WorkbenchTaskSteps? Steps, string? WorkingTree, DateTimeOffset? UpdatedAt)
+{
+    public bool IsOpen => Status is not ("done" or "failed" or "stopped");
+}
+
+public sealed record WorkbenchTaskSteps(int Done, int Total);
+
+/// <summary>
+/// The Workbenches running from the window's project, the main clone's and each worktree's: each writes
+/// <c>~/.bitplatform/workbenches/&lt;port&gt;.json</c> while it runs (vscode-extension.md, Finding the Workbenches). One that
+/// runs code from before that file, on the port of the project's own launch settings, is found there too.
+/// </summary>
+public sealed class WorkbenchFinder(CliServices cli, ExtensionProject project, HttpClient http)
+{
+    private static readonly JsonSerializerOptions json = new(JsonSerializerDefaults.Web) { NumberHandling = JsonNumberHandling.AllowReadingFromString };
+
+    public string Folder => Path.Combine(cli.Environment.BitDirectory, "workbenches");
+
+    public async Task<IReadOnlyList<RunningWorkbench>> FindAsync(CancellationToken cancellationToken)
+    {
+        var candidates = new Dictionary<string, WorkbenchRegistration>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var registration in ReadRegistrations())
+        {
+            if (IsAlive(registration.ProcessId) is false)
+            {
+                TryDelete(Path.Combine(Folder, $"{registration.Port}.json"));
+                continue;
+            }
+
+            if (SameFolder(registration.GitCommonDir, project.GitCommonDirectory))
+            {
+                candidates[registration.Url] = registration;
+            }
+        }
+
+        if (SharedPort() is { } port && candidates.Values.Any(c => c.Port == port) is false)
+        {
+            candidates[$"http://localhost:{port}"] = new(port, $"http://localhost:{port}", 0, null, project.GitCommonDirectory, null, null);
+        }
+
+        var found = await Task.WhenAll(candidates.Values.Select(c => ReadAsync(c, cancellationToken)));
+
+        return [.. found.OfType<RunningWorkbench>()
+            .OrderByDescending(w => w.IsThisFolder)
+            .ThenBy(w => w.Name, StringComparer.OrdinalIgnoreCase)];
+    }
+
+    private IEnumerable<WorkbenchRegistration> ReadRegistrations()
+    {
+        if (Directory.Exists(Folder) is false)
+            yield break;
+
+        foreach (var file in Directory.EnumerateFiles(Folder, "*.json"))
+        {
+            WorkbenchRegistration? registration = null;
+
+            try
+            {
+                registration = JsonSerializer.Deserialize<WorkbenchRegistration>(File.ReadAllText(file), json);
+            }
+            catch (Exception exp) when (exp is IOException or UnauthorizedAccessException or JsonException)
+            {
+            }
+
+            if (registration is { Port: > 0, Url.Length: > 0 })
+                yield return registration;
+        }
+    }
+
+    /// <summary>The port the project's Workbench runs on from its launch settings, the one every chat of the main clone shares.</summary>
+    private int? SharedPort()
+    {
+        var settings = Path.Combine(project.Directory, "src", "Workbench", "Properties", "launchSettings.json");
+
+        try
+        {
+            if (File.Exists(settings) is false)
+                return null;
+
+            var text = File.ReadAllText(settings);
+            var match = System.Text.RegularExpressions.Regex.Match(text, @"""applicationUrl""\s*:\s*""https?://localhost:(\d+)");
+            return match.Success ? int.Parse(match.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture) : null;
+        }
+        catch (Exception exp) when (exp is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
+    }
+
+    private async Task<RunningWorkbench?> ReadAsync(WorkbenchRegistration registration, CancellationToken cancellationToken)
+    {
+        var info = await GetAsync<JsonElement?>(registration.Url, "api/workbench", cancellationToken);
+
+        if (info is not { ValueKind: JsonValueKind.Object } workbench)
+            return null;
+
+        var workingTree = registration.WorkingTree ?? (workbench.TryGetProperty("workingTree", out var tree) ? tree.GetString() : null);
+
+        // A Workbench of another clone on the shared port isn't this project's.
+        if (registration.ProcessId == 0 && workingTree is not null && SameFolder(ProjectFolderOf(workingTree), project.GitCommonDirectory) is false)
+            return null;
+
+        var boards = GetAsync<WorkbenchBoard[]>(registration.Url, "api/boards", cancellationToken);
+        var pages = GetAsync<WorkbenchPage[]>(registration.Url, "api/pages", cancellationToken);
+        var tasks = GetAsync<WorkbenchTask[]>(registration.Url, "api/progress", cancellationToken);
+        await Task.WhenAll(boards, pages, tasks);
+
+        var isThisFolder = workingTree is not null && project.WorkingTree is not null && SameFolder(workingTree, project.WorkingTree);
+
+        return new RunningWorkbench(registration.Url.TrimEnd('/'), workingTree, workingTree is null ? null : ExtensionProject.ReadBranch(workingTree), isThisFolder,
+            boards.Result ?? [], pages.Result ?? [], tasks.Result ?? []);
+    }
+
+    private static string? ProjectFolderOf(string workingTree) => Projects.ProjectKey.GitCommonDirectory(workingTree);
+
+    private async Task<T?> GetAsync<T>(string url, string path, CancellationToken cancellationToken)
+    {
+        try
+        {
+            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            timeout.CancelAfter(TimeSpan.FromSeconds(3));
+            using var response = await http.GetAsync($"{url.TrimEnd('/')}/{path}", timeout.Token);
+
+            return response.IsSuccessStatusCode ? await response.Content.ReadFromJsonAsync<T>(json, timeout.Token) : default;
+        }
+        catch (Exception exp) when (exp is HttpRequestException or TaskCanceledException or JsonException or NotSupportedException)
+        {
+            return default;
+        }
+    }
+
+    private static bool IsAlive(int processId)
+    {
+        try
+        {
+            using var process = Process.GetProcessById(processId);
+            return process.HasExited is false;
+        }
+        catch (Exception exp) when (exp is ArgumentException or InvalidOperationException)
+        {
+            return false;
+        }
+    }
+
+    private static void TryDelete(string file)
+    {
+        try
+        {
+            File.Delete(file);
+        }
+        catch (Exception exp) when (exp is IOException or UnauthorizedAccessException)
+        {
+        }
+    }
+
+    public static bool SameFolder(string? a, string? b)
+    {
+        if (a is null || b is null)
+            return false;
+
+        static string Normalize(string path) => Path.TrimEndingDirectorySeparator(Path.GetFullPath(path).Replace('\\', '/'));
+
+        return string.Equals(Normalize(a), Normalize(b), OperatingSystem.IsLinux() ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase);
+    }
+}

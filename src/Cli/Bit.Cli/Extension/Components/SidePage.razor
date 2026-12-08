@@ -1,0 +1,13 @@
+@page "/side"
+@inherits ExtensionPart
+
+<PageTitle>bit</PageTitle>
+
+<main class="side">
+    <AiPicker Compact />
+    <PromptList Compact />
+    <WorkbenchPanel Compact />
+    <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.OpenInNewWindow" OnClick="Actions.OpenTabAsync">Open the bit tab</BitButton>
+</main>
+
+<Notices />

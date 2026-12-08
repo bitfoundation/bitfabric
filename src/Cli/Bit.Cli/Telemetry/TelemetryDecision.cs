@@ -47,6 +47,19 @@ public sealed record TelemetryDecision(TelemetryLevel Level, bool LogOnly, strin
     /// <param name="folder">The folder the command works in; null for none, which leaves any project's setting out.</param>
     public static TelemetryDecision Resolve(CliEnvironment environment, CliSettings settings, bool canSend, string? folder = null)
     {
+        var decision = Decide(environment, settings, canSend, folder);
+
+        // A tool that runs bit on the user's behalf, such as bit's VS Code extension with VS Code's own telemetry setting, caps what bit sends.
+        return ParseLevel(environment.GetVariable(MaxVariable)) is { } max && max < decision.Level
+            ? decision with { Level = max, Reason = MaxVariable }
+            : decision;
+    }
+
+    /// <summary>The most a run may send, whatever else decides: off, errors or all.</summary>
+    public const string MaxVariable = "BIT_CLI_TELEMETRY_MAX";
+
+    private static TelemetryDecision Decide(CliEnvironment environment, CliSettings settings, bool canSend, string? folder)
+    {
         if (environment.IsVariableTrue("DO_NOT_TRACK"))
             return new(TelemetryLevel.Off, false, "DO_NOT_TRACK", canSend);
 

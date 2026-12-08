@@ -1,0 +1,53 @@
+@inherits ExtensionPart
+
+<section class="prompts @(Compact ? "compact" : "wide")" aria-labelledby="prompts-title">
+    <header>
+        <h2 id="prompts-title">@(Compact ? "Ask your AI" : "2. Ask your AI")</h2>
+        @if (Compact is false)
+        {
+            <p>
+                @if (Ai is { } ai)
+                {
+                    <text>Ask puts the words in a new @ai.Name chat; nothing is sent until you press Enter. The ones marked Example are there to change.</text>
+                }
+                else
+                {
+                    <text>Pick your AI above, and Ask puts the words in its chat for you. Until then, copy one.</text>
+                }
+            </p>
+        }
+    </header>
+
+    <div class="groups" role="tablist" aria-label="What it's for">
+        @foreach (var group in Groups)
+        {
+            <button type="button" role="tab" aria-selected="@(group == selected)" class="group @(group == selected ? "selected" : null)" @onclick="() => selected = group">@group</button>
+        }
+    </div>
+
+    <div class="list">
+        @foreach (var prompt in Shown)
+        {
+            <article class="prompt @(prompt.Key == PromptCatalog.Run.Key ? "first" : null)">
+                <div class="title">
+                    <BitIcon IconName="@prompt.Icon" Size="BitSize.Small" />
+                    <span>@prompt.Title</span>
+                    @if (prompt.IsExample)
+                    {
+                        <span class="example">Example</span>
+                    }
+                </div>
+                <p class="words">@prompt.Text</p>
+                <div class="actions">
+                    @if (Ai is { } ai)
+                    {
+                        <BitButton Size="BitSize.Small" Variant="@(prompt.Key == PromptCatalog.Run.Key ? BitVariant.Fill : BitVariant.Outline)" IconName="@BitIconName.Send"
+                                   AutoLoading OnClick="() => Actions.AskAsync(prompt.Text, prompt.IsExample)">Ask @ai.Name</BitButton>
+                    }
+                    <BitButton Size="BitSize.Small" Variant="BitVariant.Text" IconName="@BitIconName.Copy" IconOnly="Compact || Ai is not null" Title="Copy"
+                               OnClick="() => Actions.CopyAsync(prompt.Text)">Copy</BitButton>
+                </div>
+            </article>
+        }
+    </div>
+</section>

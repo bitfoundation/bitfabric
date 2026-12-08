@@ -46,6 +46,23 @@ public sealed class CliSettings
         }
     }
 
+    /// <summary>The AI the user works with, picked in bit's VS Code extension: its key in the extension's list, such as claude.</summary>
+    public string? Ai
+    {
+        get => GetString("ai");
+        set
+        {
+            if (value is null)
+            {
+                root.Remove("ai");
+            }
+            else
+            {
+                root["ai"] = value;
+            }
+        }
+    }
+
     public int TelemetryNoticeVersion
     {
         get => root["telemetryNoticeVersion"]?.GetValueKind() is JsonValueKind.Number ? root["telemetryNoticeVersion"]!.GetValue<int>() : 0;

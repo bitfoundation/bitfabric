@@ -1,0 +1,11 @@
+h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.note {
+    margin: 0.25rem 0 0;
+    color: var(--bit-clr-fg-sec);
+    max-width: 48rem;
+}

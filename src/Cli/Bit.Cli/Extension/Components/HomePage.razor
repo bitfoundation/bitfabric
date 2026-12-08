@@ -1,0 +1,31 @@
+@page "/home"
+@inherits ExtensionPart
+
+<PageTitle>bit</PageTitle>
+
+<main class="home">
+    <header class="project">
+        <img src="images/bit.svg" alt="bit" class="mark" />
+        <div>
+            <h1>@Project.Name</h1>
+            <span class="facts">
+                @if (Project.TemplateVersion is { } version)
+                {
+                    <span>bit Boilerplate @version</span>
+                }
+                @if (Project.Branch is { } branch)
+                {
+                    <span><BitIcon IconName="@BitIconName.BranchFork2" Size="BitSize.Small" />@branch</span>
+                }
+            </span>
+        </div>
+    </header>
+
+    <IntroSlides />
+    <AiPicker />
+    <PromptList />
+    <WorkbenchPanel />
+    <SettingsPanel />
+</main>
+
+<Notices />

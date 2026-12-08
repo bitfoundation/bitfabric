@@ -1,0 +1,21 @@
+@* The document both of the extension's webviews frame: the bit tab (/home) and the view in the sidebar (/side). *@
+<!DOCTYPE html>
+<html lang="en" bit-theme="@(Host.Theme.IsDark ? "dark" : "light")" data-vscode class="@Host.Theme.Kind @Surface">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="@Navigation.BaseUri" />
+    <style>@ThemeStyle</style>
+    <link rel="stylesheet" href="@Assets["_content/Bit.BlazorUI/styles/bit.blazorui.css"]" />
+    <link rel="stylesheet" href="@Assets["_content/Bit.BlazorUI.Icons/styles/bit.blazorui.icons.css"]" />
+    <link rel="stylesheet" href="@Assets["extension/extension.css"]" />
+    <link rel="stylesheet" href="@Assets["Bit.Cli.styles.css"]" />
+    <HeadOutlet @rendermode="InteractiveServer" />
+</head>
+<body>
+    <Routes @rendermode="InteractiveServer" />
+    <script src="@Assets["extension/extension.js"]"></script>
+    <script src="@Assets["_content/Bit.BlazorUI/scripts/bit.blazorui.js"]"></script>
+    <script src="_framework/blazor.web.js"></script>
+</body>
+</html>

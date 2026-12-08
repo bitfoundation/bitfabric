@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Globalization;
 using System.Security.Cryptography;
 using Bit.Cli.Infrastructure;
@@ -21,7 +21,7 @@ public sealed record LicenseStatus(ProjectLicense? License, bool Stops, IReadOnl
 public sealed class LicenseCheck(CliServices cli)
 {
     /// <summary>The commands that don't work on a project, and <c>bit license</c> itself.</summary>
-    public static readonly IReadOnlySet<string> CommandsWithoutACheck = new HashSet<string>(Infrastructure.SelfUpdate.CommandsWithoutAProject) { "license" };
+    public static readonly IReadOnlySet<string> CommandsWithoutACheck = new HashSet<string>(Infrastructure.SelfUpdate.CommandsWithoutAProject) { "license", Commands.ExtensionCommand.Name };
 
     public static readonly TimeSpan QuietTrial = TimeSpan.FromDays(14);
 

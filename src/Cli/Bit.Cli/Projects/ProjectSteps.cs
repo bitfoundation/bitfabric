@@ -1044,7 +1044,26 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         return null;
     }
 
+    /// <summary>The extensions the project recommends, Claude Code and Codex among them, and bit's own from bit's package.</summary>
     public async Task<StepResult> VsCodeExtensionsAsync(Action<string> progress, CancellationToken cancellationToken)
+    {
+        var recommended = await RecommendedExtensionsAsync(progress, cancellationToken);
+
+        if (IdeLocator.FindVsCode(cli.Environment, Runner) is not { } code || await new Extension.ExtensionInstaller(cli).InstallAsync(code, cancellationToken) is not { } bit)
+            return recommended;
+
+        // A warning of either is what the user needs to see; with none, what was installed.
+        return (recommended.Status, bit.Status) switch
+        {
+            (StepStatus.Warning, StepStatus.Warning) => recommended with { Detail = $"{recommended.Detail}; {bit.Title}" },
+            (StepStatus.Warning, _) => recommended,
+            (_, StepStatus.Warning) => bit,
+            _ when recommended.Title.StartsWith("Installed ", StringComparison.Ordinal) => recommended with { Detail = $"{recommended.Detail}, bit" },
+            _ => bit
+        };
+    }
+
+    private async Task<StepResult> RecommendedExtensionsAsync(Action<string> progress, CancellationToken cancellationToken)
     {
         var recommended = ReadRecommendedExtensions(project.Directory);
 
