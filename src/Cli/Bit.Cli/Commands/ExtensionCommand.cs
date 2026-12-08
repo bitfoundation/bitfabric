@@ -1,4 +1,5 @@
-using System.CommandLine;
+﻿using System.CommandLine;
+using System.Globalization;
 using System.Text;
 using Bit.Cli.Extension;
 
@@ -12,11 +13,13 @@ public static class ExtensionCommand
     {
         var serveProject = new Option<string?>(ProjectOptions.ProjectName) { Description = "The folder the VS Code window has open. Default: the current folder.", HelpName = "folder" };
         var hostOption = new Option<int?>("--host-pid") { Description = "The VS Code extension host's process: the pages stop when it ends.", HelpName = "pid" };
+        var languageOption = new Option<string?>("--language") { Description = "VS Code's display language, such as fa or zh-cn. The pages show in it when bit has it and the user picked none.", HelpName = "language" };
 
         var serve = new Command("serve", "Serve the pages of bit's VS Code extension, on this computer only, for one VS Code window. The extension starts it; its first line is the pages' address.")
         {
             serveProject,
-            hostOption
+            hostOption,
+            languageOption
         };
 
         serve.SetAction(async (parseResult, cancellationToken) =>
@@ -29,6 +32,8 @@ public static class ExtensionCommand
 
             var output = new StreamWriter(Console.OpenStandardOutput(), new UTF8Encoding(false)) { AutoFlush = true };
             var input = new StreamReader(Console.OpenStandardInput(), new UTF8Encoding(false));
+
+            ExtensionLanguage.Apply(ExtensionLanguage.Resolve(ExtensionLanguage.Picked(cli.Environment), parseResult.GetValue(languageOption), CultureInfo.InstalledUICulture));
 
             return await ExtensionServer.RunAsync(cli, folder, parseResult.GetValue(hostOption), input, output, cancellationToken);
         });

@@ -1759,7 +1759,7 @@ public class ToolTests
     }
 
     [TestMethod]
-    public async Task VsCodeBitInstalls_Should_StartWithItsTelemetryOff()
+    public async Task VsCodeBitInstalls_Should_KeepItsOwnTelemetry()
     {
         using var host = new TestHost(HostOs.Windows);
         AllInstalled(host.Runner);
@@ -1771,21 +1771,12 @@ public class ToolTests
             host.Runner.Executables["code"] = typeof(ToolTests).Assembly.Location;
             return new ProcessResult { ExitCode = 0 };
         });
-        var settings = Path.Combine(host.Root, "AppData", "Code", "User", "settings.json");
 
         var steps = new StepRunner(host.Services);
         await new ToolInstaller(host.Services, steps).InstallAsync([vscode], new ToolContext(host.Environment, host.Runner, new ToolNeeds(), PackageManagers.Detect(host.Environment, host.Runner)), CancellationToken.None);
 
-        Assert.AreEqual("off", System.Text.Json.JsonDocument.Parse(File.ReadAllText(settings)).RootElement.GetProperty("telemetry.telemetryLevel").GetString());
-
-        const string earlier = "{ \"editor.fontSize\": 15 }";
-        File.WriteAllText(settings, earlier);
-        host.Runner.Executables.Remove("code");
-        steps = new StepRunner(host.Services);
-        await new ToolInstaller(host.Services, steps).InstallAsync([vscode], new ToolContext(host.Environment, host.Runner, new ToolNeeds(), PackageManagers.Detect(host.Environment, host.Runner)), CancellationToken.None);
-
-        Assert.AreEqual(earlier, File.ReadAllText(settings), "The settings a VS Code installed before left behind stay as its user made them.");
-        Assert.AreEqual(StepStatus.Skipped, steps.Reports.Single(r => r.Id == "vscode-telemetry").Result.Status);
+        Assert.IsFalse(File.Exists(Path.Combine(host.Root, "AppData", "Code", "User", "settings.json")), "VS Code's telemetry setting caps bit's own in its extension, so it stays as VS Code ships it.");
+        Assert.IsFalse(steps.Reports.Any(r => r.Id == "vscode-telemetry"));
     }
 
     [TestMethod]

@@ -7,23 +7,23 @@
             <img src="@current.Icon" alt="" class="icon" />
             <div class="text">
                 <span class="name">@current.Name</span>
-                <span class="meta">Your AI</span>
+                <span class="meta">@L["Your AI"]</span>
             </div>
-            <BitButton Variant="BitVariant.Text" OnClick="() => Actions.OpenChatAsync(current)">Open</BitButton>
-            <BitButton Variant="BitVariant.Text" OnClick="() => isChanging = true">Change</BitButton>
+            <BitButton Variant="BitVariant.Text" OnClick="() => Actions.OpenChatAsync(current)">@L["Open"]</BitButton>
+            <BitButton Variant="BitVariant.Text" OnClick="() => isChanging = true">@L["Change"]</BitButton>
         </div>
     }
     else
     {
         <header>
-            <h2 id="ai-title">@(Compact ? "Pick your AI" : "1. Pick your AI")</h2>
+            <h2 id="ai-title">@(Compact ? L["Pick your AI"] : L["1. Pick your AI"])</h2>
             @if (Compact is false)
             {
                 <p>
-                    Each is the official extension, made by the company behind the AI. Pick the one you have an account with; you can switch any time.
+                    @L["Each is the official extension, made by the company behind the AI. Pick the one you have an account with; you can switch any time."]
                     @if (Project.PickedAi is null && Ai is { } ai)
                     {
-                        <text> Until you pick, Ask uses @ai.Name.</text>
+                        <text> @L["Until you pick, Ask uses {0}.", ai.Name]</text>
                     }
                 </p>
             }
@@ -38,32 +38,34 @@
                 <article class="option @(picked ? "picked" : null)" aria-label="@ai.Name">
                     <img src="@ai.Icon" alt="" class="icon" />
                     <div class="text">
-                        <span class="name">@ai.Name</span>
+                        <button type="button" class="name" title="@L["How {0} works in VS Code, on {1}'s site", ai.Name, ai.Maker]" @onclick="() => Actions.OpenAsync(ai.AboutUrl)">
+                            @ai.Name<BitIcon IconName="@BitIconName.OpenInNewWindow" Size="BitSize.Small" Class="out" />
+                        </button>
                         <span class="maker">
                             <BitIcon IconName="@BitIconName.VerifiedBrandSolid" Class="verified" />
-                            Official, by @ai.Maker
+                            @L["Official, by {0}", ai.Maker]
                         </span>
                         @if (Compact is false)
                         {
-                            <span class="account">@ai.Account</span>
+                            <span class="account">@L[ai.Account]</span>
                         }
                     </div>
                     <div class="actions">
                         @if (picked)
                         {
-                            <span class="chip"><BitIcon IconName="@BitIconName.CheckMark" />Your AI</span>
+                            <span class="chip"><BitIcon IconName="@BitIconName.CheckMark" />@L["Your AI"]</span>
                             @if (Compact is false)
                             {
-                                <BitButton Variant="BitVariant.Outline" OnClick="() => Actions.OpenChatAsync(ai)">Open its chat</BitButton>
+                                <BitButton Variant="BitVariant.Outline" OnClick="() => Actions.OpenChatAsync(ai)">@L["Open its chat"]</BitButton>
                             }
                         }
                         else if (installed)
                         {
-                            <BitButton Variant="BitVariant.Outline" OnClick="() => Pick(ai)">Use @ai.Name</BitButton>
+                            <BitButton Variant="BitVariant.Outline" OnClick="() => Pick(ai)">@L["Use {0}", ai.Name]</BitButton>
                         }
                         else
                         {
-                            <BitButton IconName="@BitIconName.Download" Loading="Actions.IsInstalling(ai)" LoadingLabel="Installing" OnClick="() => Install(ai)">Install</BitButton>
+                            <BitButton IconName="@BitIconName.Download" Loading="Actions.IsInstalling(ai)" LoadingLabel="@L["Installing"]" OnClick="() => Install(ai)">@L["Install"]</BitButton>
                         }
                     </div>
                 </article>
@@ -72,11 +74,11 @@
 
         <div class="more">
             <BitButton Variant="BitVariant.Text" IconName="@(showMore ? BitIconName.ChevronUp : BitIconName.ChevronDown)" OnClick="() => showMore = !showMore">
-                @(showMore ? "Fewer" : $"{AiCatalog.All.Count(a => a.IsMore)} more AIs")
+                @(showMore ? L["Show fewer"] : L["Show more"])
             </BitButton>
-            @if (Compact is false)
+            @if (Compact is false && showMore is false)
             {
-                <span class="note">Prefer an AI's own desktop app, such as Claude's or ChatGPT's? It works on this same folder. Staying here keeps your AI, your app and this page together.</span>
+                <span class="note">@MoreNote</span>
             }
         </div>
     }

@@ -1,4 +1,4 @@
-namespace Bit.Cli.Extension;
+﻿namespace Bit.Cli.Extension;
 
 /// <param name="Key">The name bit keeps the pick by, in ~/.bitplatform/settings.json.</param>
 /// <param name="ExtensionId">Its id on the VS Code Marketplace, lower case.</param>
@@ -6,7 +6,8 @@ namespace Bit.Cli.Extension;
 /// <param name="BuiltIn">Part of VS Code itself, so never installed.</param>
 /// <param name="IsMore">Behind "More", after the three most people pick from.</param>
 /// <param name="CanFill">Another extension can open its chat with a prompt in it; the others get it copied for the user to paste.</param>
-public sealed record AiOption(string Key, string ExtensionId, string Name, string Maker, string Account, bool BuiltIn = false, bool IsMore = false, bool CanFill = false)
+/// <param name="AboutUrl">Its maker's page on using it in VS Code.</param>
+public sealed record AiOption(string Key, string ExtensionId, string Name, string Maker, string Account, string AboutUrl, bool BuiltIn = false, bool IsMore = false, bool CanFill = false)
 {
     public string Icon => $"images/ai/{Key}.png";
 
@@ -18,13 +19,13 @@ public static class AiCatalog
 {
     public static IReadOnlyList<AiOption> All { get; } =
     [
-        new("copilot", "github.copilot-chat", "GitHub Copilot", "GitHub", "Built into VS Code: it's the sign-in VS Code offered when it opened. Signs in with GitHub, which has a free plan with monthly limits.", BuiltIn: true, CanFill: true),
-        new("claude", "anthropic.claude-code", "Claude Code", "Anthropic", "Signs in with a paid Claude plan, Pro or higher.", CanFill: true),
-        new("codex", "openai.chatgpt", "Codex", "OpenAI", "Signs in with your ChatGPT account. The free plan has limits."),
-        new("gemini", "google.geminicodeassist", "Gemini Code Assist", "Google", "Signs in with your Google account.", IsMore: true),
-        new("kiro", "kiro.kiro-for-vscode", "Kiro", "AWS", "Signs in with your Kiro account.", IsMore: true, CanFill: true),
-        new("cline", "saoudrizwan.claude-dev", "Cline", "Cline", "Signs in with your Cline account, or an AI provider's key.", IsMore: true),
-        new("vibe", "mistralai.mistral-vibe-code", "Mistral Vibe", "Mistral AI", "Signs in with your Mistral account.", IsMore: true)
+        new("copilot", "github.copilot-chat", "GitHub Copilot", "GitHub", "Built into VS Code: it's the sign-in VS Code offered when it opened. Signs in with GitHub, which has a free plan with monthly limits.", "https://code.visualstudio.com/docs/copilot/overview", BuiltIn: true, CanFill: true),
+        new("claude", "anthropic.claude-code", "Claude Code", "Anthropic", "Signs in with a paid Claude plan, Pro or higher.", "https://code.claude.com/docs/en/vs-code", CanFill: true),
+        new("codex", "openai.chatgpt", "Codex", "OpenAI", "Signs in with your ChatGPT account. The free plan has limits.", "https://developers.openai.com/codex/ide"),
+        new("gemini", "google.geminicodeassist", "Gemini Code Assist", "Google", "Signs in with your Google account.", "https://developers.google.com/gemini-code-assist/docs/set-up-gemini", IsMore: true),
+        new("kiro", "kiro.kiro-for-vscode", "Kiro", "AWS", "Signs in with your Kiro account.", "https://kiro.dev/docs/extensions/vscode/", IsMore: true, CanFill: true),
+        new("cline", "saoudrizwan.claude-dev", "Cline", "Cline", "Signs in with your Cline account, or an AI provider's key.", "https://docs.cline.bot/getting-started/installing-cline", IsMore: true),
+        new("vibe", "mistralai.mistral-vibe-code", "Mistral Vibe", "Mistral AI", "Signs in with your Mistral account.", "https://docs.mistral.ai/vibe/code/vs-code-extension", IsMore: true)
     ];
 
     public static AiOption? Find(string? key) => All.FirstOrDefault(ai => string.Equals(ai.Key, key, StringComparison.OrdinalIgnoreCase));

@@ -1,4 +1,4 @@
-using Bit.Cli.Infrastructure;
+﻿using Bit.Cli.Infrastructure;
 using Bit.Cli.Licensing;
 using Bit.Cli.Projects;
 using Bit.Cli.Telemetry;
@@ -22,7 +22,6 @@ public sealed class ExtensionProject
         Key = ProjectKey.Find(folder);
         GitCommonDirectory = ProjectKey.GitCommonDirectory(folder);
         WorkingTree = FindWorkingTree(folder);
-        Prompts = PromptCatalog.For(Directory);
     }
 
     /// <summary>The folder VS Code has open.</summary>
@@ -43,8 +42,6 @@ public sealed class ExtensionProject
 
     public string? WorkingTree { get; }
 
-    public IReadOnlyList<Prompt> Prompts { get; }
-
     public string? Branch => WorkingTree is null ? null : ReadBranch(WorkingTree);
 
     /// <summary>The AI the user picked, kept on this computer for every project.</summary>
@@ -57,6 +54,22 @@ public sealed class ExtensionProject
             settings.Ai = value;
             settings.Save();
         }
+    }
+
+    /// <summary>Raised when the user picks another language, so every page loads again in it.</summary>
+    public event Action? LanguageChanged;
+
+    /// <summary>Makes <paramref name="code"/> the pages' language on this computer, for every project.</summary>
+    public void SetLanguage(string code)
+    {
+        if (ExtensionLanguage.Find(code) is not { } language)
+            return;
+
+        var settings = CliSettings.Load(cli.Environment);
+        settings.Language = language;
+        settings.Save();
+        ExtensionLanguage.Apply(language);
+        LanguageChanged?.Invoke();
     }
 
     public TelemetryDecision Telemetry => TelemetryDecision.Resolve(cli.Environment, CliSettings.Load(cli.Environment), BuildInfo.CanSendTelemetry, Folder);

@@ -1,6 +1,6 @@
 @* The document both of the extension's webviews frame: the bit tab (/home) and the view in the sidebar (/side). *@
 <!DOCTYPE html>
-<html lang="en" bit-theme="@(Host.Theme.IsDark ? "dark" : "light")" data-vscode class="@Host.Theme.Kind @Surface">
+<html lang="@ExtensionLanguage.Current" dir="@(ExtensionLanguage.IsRightToLeft ? "rtl" : "ltr")" bit-theme="@(Host.Theme.IsDark ? "dark" : "light")" data-vscode class="@Host.Theme.Kind @Surface">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

@@ -266,7 +266,7 @@ bit extension install
 bit extension serve
 ```
 
-bit's VS Code extension greets a project in VS Code: it says what VS Code is, lets you pick your AI and install its official extension, hands that AI the project's first prompts, and lists the Workbenches running from the project with their boards, pages and progress. bit carries it, and `bit new`, `bit setup` and `bit extension install` put it into VS Code with the extensions the project recommends, Claude Code and Codex among them.
+bit's VS Code extension greets a project in VS Code: it says what VS Code is, lets you pick your AI and install its official extension, lists the Workbenches running from the project with their progress, pages and boards, hands that AI examples to get started, the same ones bit shows while it works, and offers VS Code's language, theme and size. Its pages come in every language bit Boilerplate ships: the one you pick on them, or else VS Code's, or else your computer's. bit carries it, and `bit new`, `bit setup` and `bit extension install` put it into VS Code with the extensions the project recommends, Claude Code and Codex among them.
 
 Its pages are served by `bit extension serve`, which the extension starts once per VS Code window: Blazor Server on `127.0.0.1` at a free port, at an address with a random token that only the extension gets, on its first line. They are the bit of the project's own version, like every other command in a project (The bit a project works with). Set `BIT_CLI_VSCODE` to the VS Code command line tool to use instead of the one bit finds, such as VS Code Insiders' `code-insiders`.
 
@@ -643,7 +643,7 @@ BIT_CLI_VERSION=11.3.0 bit run
 ## What it changes on your machine
 
 - **Tools** you tick, with `winget` on Windows, Homebrew on macOS and the distribution's package manager on Linux. Each command is shown before it runs.
-- **The telemetry of a tool bit installs**, turned off, never that of a tool you already had: `gh config set telemetry disabled` for the GitHub CLI, `brew analytics off` for Homebrew, before it installs anything else, `"telemetry.telemetryLevel": "off"` in a new VS Code's `settings.json`, unless one is already there, `ASPIRE_CLI_TELEMETRY_OPTOUT=true` for the Aspire CLI and `DOTNET_CLI_TELEMETRY_OPTOUT=1` for a .NET SDK: among your user's environment variables on Windows, and on macOS and Linux in your shell's profile, the one Aspire's installer has just added its `PATH` line to, once, however often bit installs it. The .NET SDK's variable covers the SDKs you already had too.
+- **The telemetry of a tool bit installs**, turned off, never that of a tool you already had: `gh config set telemetry disabled` for the GitHub CLI, `brew analytics off` for Homebrew, before it installs anything else, `ASPIRE_CLI_TELEMETRY_OPTOUT=true` for the Aspire CLI and `DOTNET_CLI_TELEMETRY_OPTOUT=1` for a .NET SDK: among your user's environment variables on Windows, and on macOS and Linux in your shell's profile, the one Aspire's installer has just added its `PATH` line to, once, however often bit installs it. The .NET SDK's variable covers the SDKs you already had too.
 - **The .NET SDK** a project pins, next to the SDKs you already have: with `winget` on Windows (Microsoft's `dotnet-install.ps1` when winget doesn't list that build yet), Microsoft's installer package on macOS after checking it's signed by Microsoft, and Microsoft's `dotnet-install.sh` on Linux.
 - **VS Code extensions** the project's `.vscode/extensions.json` recommends, only the missing ones, with `code --install-extension`.
 - **Playwright's Chromium**, in Playwright's own browser folder, with the driver the project's tests were built with.
@@ -696,7 +696,7 @@ The data goes to Azure Monitor (Application Insights) and to bit Fabric's own Op
 
 ### A project's own setting
 
-`bit telemetry --project` keeps it in `~/.bitplatform/projects.json`, not in the project, so every clone and worktree of the project shares it and nothing is committed. The "Help improve bit" switch on bit's VS Code extension's page changes the same setting:
+`bit telemetry --project` keeps it in `~/.bitplatform/projects.json`, not in the project, so every clone and worktree of the project shares it and nothing is committed. The "Send bit's error reports" switch on bit's VS Code extension's page changes the same setting:
 
 ```json
 {

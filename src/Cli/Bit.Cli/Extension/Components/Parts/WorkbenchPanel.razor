@@ -2,10 +2,10 @@
 
 <section class="workbenches @(Compact ? "compact" : "wide")" aria-labelledby="workbench-title">
     <header>
-        <h2 id="workbench-title">@(Compact ? "Your Workbench" : "3. Your Workbench")</h2>
+        <h2 id="workbench-title">@(Compact ? L["Your Workbench"] : L["2. Your Workbench"])</h2>
         @if (Compact is false)
         {
-            <p>Where your AI shows you the pages it designs, the boards it makes and how a task is going. It runs on your computer while you use it.</p>
+            <p>@L["Where your AI shows you the pages it designs, the boards it makes and how a task is going. It runs on your computer while you use it."]</p>
         }
     </header>
 
@@ -16,10 +16,10 @@
     else if (workbenches.Count == 0)
     {
         <div class="empty">
-            <p>It isn't running. Your AI starts it when there's a page to design or a board to show you.</p>
+            <p>@L["It isn't running. Your AI starts it when there's a page to design or a board to show you."]</p>
             @if (Ai is { } ai)
             {
-                <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.Send" AutoLoading OnClick="() => Actions.AskAsync(PromptCatalog.Workbench.Text)">Ask @ai.Name to start it</BitButton>
+                <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.Send" AutoLoading OnClick="() => Actions.AskAsync(L[AskIdeas.StartWorkbench])">@L["Ask {0} to start it", ai.Name]</BitButton>
             }
         </div>
     }
@@ -34,33 +34,33 @@
             <article class="workbench @(workbench.IsThisFolder || workbenches.Count == 1 ? null : "other")">
                 <div class="head" title="@workbench.Address">
                     <BitIcon IconName="@BitIconName.ViewDashboard" />
-                    <span class="name">@workbench.Name</span>
+                    <span class="name" dir="auto">@workbench.Name</span>
                     @if (workbenches.Count > 1 && workbench.Branch is { } branch)
                     {
-                        <span class="branch"><BitIcon IconName="@BitIconName.BranchFork2" />@branch</span>
+                        <span class="branch"><BitIcon IconName="@BitIconName.BranchFork2" /><span dir="ltr">@branch</span></span>
                     }
                     @if (workbenches.Count > 1 && workbench.IsThisFolder)
                     {
-                        <span class="tag">This folder</span>
+                        <span class="tag">@L["This folder"]</span>
                     }
-                    <span class="state">Running</span>
+                    <span class="state">@L["Running"]</span>
                 </div>
-                <div class="links">
-                    <BitButton Variant="BitVariant.Text" OnClick="() => Open(workbench, PagesPath)">Pages</BitButton>
-                    <BitButton Variant="BitVariant.Text" OnClick="() => Open(workbench, BoardsPath)">Boards</BitButton>
-                    <BitButton Variant="BitVariant.Text" OnClick="() => Open(workbench, ProgressPath)">Progress</BitButton>
-                </div>
+                <nav class="links" aria-label="@L["Open in your browser"]">
+                    <button type="button" class="link" @onclick="() => Open(workbench, ProgressPath)">@L["Progress"]<BitIcon IconName="@BitIconName.OpenInNewWindow" Size="BitSize.Small" /></button>
+                    <button type="button" class="link" @onclick="() => Open(workbench, PagesPath)">@L["Pages"]<BitIcon IconName="@BitIconName.OpenInNewWindow" Size="BitSize.Small" /></button>
+                    <button type="button" class="link" @onclick="() => Open(workbench, BoardsPath)">@L["Boards"]<BitIcon IconName="@BitIconName.OpenInNewWindow" Size="BitSize.Small" /></button>
+                </nav>
 
                 @if (tasks.Count > 0)
                 {
-                    <h3>Progress</h3>
+                    <h3>@L["Progress"]</h3>
                     <ul class="rows">
                         @foreach (var task in tasks)
                         {
                             <li>
                                 <button type="button" class="row" @onclick="() => Open(workbench, task.Page)">
                                     <BitIcon IconName="@(task.NeedsYou > 0 ? BitIconName.Ringer : task.IsOpen ? BitIconName.Sync : BitIconName.CheckMark)" Class="@(task.NeedsYou > 0 ? "waits" : null)" />
-                                    <span class="row-title">@task.Title</span>
+                                    <span class="row-title" dir="auto">@task.Title</span>
                                     <span class="row-meta">@TaskState(task)</span>
                                 </button>
                             </li>
@@ -68,17 +68,16 @@
                     </ul>
                 }
 
-
                 @if (boards.Count > 0)
                 {
-                    <h3>Boards <span class="count">@boards.Count</span></h3>
+                    <h3>@L["Boards"] <span class="count">@boards.Count</span></h3>
                     <ul class="rows">
                         @foreach (var board in boards.Take(Compact ? 5 : 8))
                         {
                             <li>
                                 <button type="button" class="row" @onclick="() => Open(workbench, BoardsPath + board.Id)">
                                     <BitIcon IconName="@BitIconName.BulletedList" />
-                                    <span class="row-title">@board.Title</span>
+                                    <span class="row-title" dir="auto">@board.Title</span>
                                     @if (board.Version is { } version)
                                     {
                                         <span class="row-meta">v@(version.Number)</span>
@@ -89,24 +88,16 @@
                     </ul>
                 }
 
-                @if (guides > 0)
-                {
-                    <BitButton Variant="BitVariant.Text" IconName="@BitIconName.Library" OnClick="() => Open(workbench, BoardsPath)">
-                        @guides guides to how your project works, made by bit
-                    </BitButton>
-                }
-
                 @if (workbench.Pages.Count > 0)
                 {
-                    <h3>Pages <span class="count">@workbench.Pages.Count</span></h3>
-                    <p class="hint">Samples came with your project to show what it can do, and your AI removes them when you ask. The pages it designs for you show up here too.</p>
+                    <h3>@L["Pages"] <span class="count">@workbench.Pages.Count</span></h3>
                     <ul class="rows">
                         @foreach (var item in workbench.Pages.Take(Compact ? 5 : 8))
                         {
                             <li>
                                 <button type="button" class="row" @onclick="() => Open(workbench, PagesPath + item.Key)">
                                     <BitIcon IconName="@BitIconName.Page" />
-                                    <span class="row-title">@item.Title</span>
+                                    <span class="row-title" dir="auto">@item.Title</span>
                                     @if (item.StatusText is { } status)
                                     {
                                         <span class="row-meta">@status</span>
@@ -115,6 +106,13 @@
                             </li>
                         }
                     </ul>
+                }
+
+                @if (guides > 0)
+                {
+                    <button type="button" class="link guides" @onclick="() => Open(workbench, BoardsPath)">
+                        <BitIcon IconName="@BitIconName.Library" Size="BitSize.Small" />@L["{0} guides to how your project works, made by bit", guides]
+                    </button>
                 }
             </article>
         }

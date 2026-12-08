@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Net;
 using System.Security.Cryptography;
 using Bit.BlazorUI;
@@ -52,6 +52,7 @@ public static class ExtensionServer
 
         builder.Services.AddRazorComponents().AddInteractiveServerComponents();
         builder.Services.AddBitBlazorUIServices();
+        builder.Services.AddLocalization();
         builder.Services.AddAntiforgery(antiforgery => antiforgery.SuppressXFrameOptionsHeader = true);
         builder.Services.AddDataProtection().UseEphemeralDataProtectionProvider();
         builder.Services.AddSingleton(cli);

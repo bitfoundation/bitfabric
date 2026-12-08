@@ -1,7 +1,7 @@
 {
     "name": "bit",
     "displayName": "bit",
-    "description": "Pick your AI, hand it your project's first prompts, and find the pages, boards and progress of your Workbench, for projects made with bit Boilerplate.",
+    "description": "%description%",
     "publisher": "bitfoundation",
     "version": "0.1.0",
     "license": "SEE LICENSE IN LICENSE.md",
@@ -24,7 +24,7 @@
     ],
     "keywords": [
         "bit",
-        "bit Boilerplate",
+        "bit Fabric",
         "Blazor",
         "AI",
         "Workbench"
@@ -35,7 +35,7 @@
     "capabilities": {
         "untrustedWorkspaces": {
             "supported": false,
-            "description": "bit runs the project's own commands, which a folder you don't trust shouldn't get to."
+            "description": "%untrusted%"
         }
     },
     "activationEvents": [
@@ -44,6 +44,7 @@
         "workspaceContains:*/*/bit.json"
     ],
     "main": "./out/extension.js",
+    "l10n": "./l10n",
     "contributes": {
         "viewsContainers": {
             "activitybar": [
@@ -67,13 +68,13 @@
         "commands": [
             {
                 "command": "bit.openTab",
-                "title": "Open the bit tab",
+                "title": "%command.openTab%",
                 "category": "bit",
                 "icon": "$(preview)"
             },
             {
                 "command": "bit.restart",
-                "title": "Restart bit's pages",
+                "title": "%command.restart%",
                 "category": "bit",
                 "icon": "$(refresh)"
             }
@@ -108,7 +109,7 @@
                 "bit.cliPath": {
                     "type": "string",
                     "default": "",
-                    "markdownDescription": "The bit CLI to run, for working on bit itself: an executable, or a `bit.dll` that `dotnet` runs. Leave it empty for the `bit` that `dotnet tool install --global Bit.Cli` installs.",
+                    "markdownDescription": "%config.cliPath%",
                     "scope": "machine"
                 }
             }

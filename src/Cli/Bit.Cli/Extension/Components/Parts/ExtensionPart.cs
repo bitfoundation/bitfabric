@@ -1,4 +1,5 @@
-using Microsoft.AspNetCore.Components;
+﻿using Microsoft.AspNetCore.Components;
+using Microsoft.Extensions.Localization;
 
 namespace Bit.Cli.Extension.Components.Parts;
 
@@ -10,6 +11,8 @@ public abstract class ExtensionPart : ComponentBase, IDisposable
     [Inject] protected ExtensionProject Project { get; set; } = default!;
 
     [Inject] protected ExtensionActions Actions { get; set; } = default!;
+
+    [Inject] protected IStringLocalizer<ExtensionStrings> L { get; set; } = default!;
 
     /// <summary>The compact form of the view in the side bar, rather than the bit tab's.</summary>
     [Parameter] public bool Compact { get; set; }

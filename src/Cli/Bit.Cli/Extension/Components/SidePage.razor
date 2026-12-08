@@ -5,9 +5,10 @@
 
 <main class="side">
     <AiPicker Compact />
-    <PromptList Compact />
     <WorkbenchPanel Compact />
-    <BitButton Variant="BitVariant.Text" IconName="@BitIconName.OpenInNewWindow" OnClick="Actions.OpenTabAsync">Open the bit tab</BitButton>
+    <AskPanel Compact />
+    <BitButton Variant="BitVariant.Text" IconName="@BitIconName.OpenInNewWindow" OnClick="Actions.OpenTabAsync">@L["Open the bit tab"]</BitButton>
 </main>
 
 <Notices />
+<LanguageReload />

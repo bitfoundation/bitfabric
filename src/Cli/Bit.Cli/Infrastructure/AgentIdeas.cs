@@ -13,13 +13,13 @@ public sealed class AgentIdeas
 
     internal static IReadOnlyList<AgentIdea> All { get; } =
     [
-        new("Run", "#A3E635",
+        new("Run", "Run your app", "#A3E635",
         [
             new YouSay("Run the web app"),
             new AgentWorks("starting the web app", "the app is running at localhost:5030", 2.4),
             new AgentSays("Want a link that opens on your phone too?"),
             new YouSay("Yes"),
-            new AgentSays("Open calm-river-42.trycloudflare.com on any device you like"),
+            new AgentSays("Open calm-river-42.trycloudflare.com on your phone. Only your email gets in"),
             new YouSay("Now run the Android app on my mobile"),
             new AgentWorks("building it for Android and installing it on your phone", "it's open on your phone", 2.6),
             new YouSay("Bring up the Workbench, I want to give feedback on the UI"),
@@ -28,7 +28,7 @@ public sealed class AgentIdeas
             new YouSay("Now run the landing page"),
             new AgentWorks("starting the landing page", "the landing page is open in your browser", 1.8),
         ]),
-        new("Rebrand", "#E879F9",
+        new("Rebrand", "Give it your look", "#E879F9",
         [
             new YouSay("Give my app a look inspired by grok.com, with my own logo"),
             new AgentWorks("reading grok.com's colors, fonts, spacing and motion", "read grok.com's colors, fonts, spacing and motion", 2.4),
@@ -37,7 +37,7 @@ public sealed class AgentIdeas
             new AgentSays("It's open in your browser. Anything to change?"),
             new IdeaNote("This is how bitfabric.co got its look"),
         ]),
-        new("Port", "#38BDF8",
+        new("Port", "Bring an old app over", "#38BDF8",
         [
             new YouSay("Port my old shop in ./legacy into this project, same features"),
             new AgentWorks("reading ./legacy", "read ./legacy: 18 screens, 9 tables, 4 reports", 2.4),
@@ -48,7 +48,7 @@ public sealed class AgentIdeas
             new AgentWorks("building the other 17 screens", "all 18 screens work like the old ones", 2.4),
             new AgentSays("Want me to bring your old data over too?"),
         ]),
-        new("Deploy", "#60A5FA",
+        new("Deploy", "Put it online", "#60A5FA",
         [
             new YouSay("Deploy it to my server, ssh root@203.0.113.7, on shop.example.com"),
             new AgentWorks("setting up the server: Docker, a GitHub runner, key-only SSH", "server ready: Docker, a GitHub runner, key-only SSH", 2.4),
@@ -59,7 +59,7 @@ public sealed class AgentIdeas
             new AgentSays("Your dashboard, with logs and traces: dashboard.shop.example.com"),
             new AgentSays("You can delete the Cloudflare token now", Done: true),
         ]),
-        new("Feature", "#34D399",
+        new("Feature", "Add a feature", "#34D399",
         [
             new YouSay("Add a bookings page where customers pick a time slot"),
             new AgentSays("A few questions first: how long is a slot? Can people cancel?"),
@@ -75,7 +75,7 @@ public sealed class AgentIdeas
             new AgentWorks("reviewing its own work against the project's rules", "reviewed against the project's rules", 1.6),
             new AgentSays("Ready to try on your Test site", Done: true),
         ]),
-        new("Board", "#FB7185",
+        new("Board", "Compare options on a board", "#FB7185",
         [
             new YouSay("Which payment provider should my shop use? Show me on a board"),
             new AgentWorks("reading each provider's prices and terms on its own site", "read 4 providers' prices and terms, each dated", 2.4),
@@ -85,7 +85,7 @@ public sealed class AgentIdeas
             new AgentWorks("setting up Stripe and PayPal in test mode", "Stripe and PayPal work in test mode", 2.2),
             new AgentSays("The board stays in your Workbench to come back to", Done: true),
         ]),
-        new("Fix", "#F59E0B",
+        new("Fix", "Fix what broke", "#F59E0B",
         [
             new YouSay("Checkout fails since this morning. Find out why and fix it"),
             new AgentWorks("reading Production's errors, logs and traces", "read Production's errors, logs and traces", 2.4),
@@ -206,7 +206,8 @@ public sealed class AgentIdeas
     }
 }
 
-internal sealed record AgentIdea(string Kind, string Color, IReadOnlyList<IdeaBeat> Beats);
+/// <param name="Title">What it does, in the words bit's VS Code extension shows above its conversation.</param>
+internal sealed record AgentIdea(string Kind, string Title, string Color, IReadOnlyList<IdeaBeat> Beats);
 
 internal abstract record IdeaBeat
 {

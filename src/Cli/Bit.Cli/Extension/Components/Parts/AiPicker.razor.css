@@ -70,6 +70,38 @@
     font-weight: 600;
 }
 
+button.name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    align-self: flex-start;
+    padding: 0;
+    font: inherit;
+    font-weight: 600;
+    color: inherit;
+    text-align: start;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+button.name:hover {
+    color: var(--x-accent-text);
+    text-decoration: underline;
+}
+
+button.name:focus-visible {
+    outline: 1px solid var(--bit-clr-pri-focus);
+}
+
+.name ::deep .out {
+    color: var(--bit-clr-fg-sec);
+}
+
+.note ::deep b {
+    color: var(--bit-clr-fg-pri);
+}
+
 .maker,
 .account,
 .meta {

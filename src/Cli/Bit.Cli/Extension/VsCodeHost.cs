@@ -1,4 +1,4 @@
-using System.Collections.Concurrent;
+﻿using System.Collections.Concurrent;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -145,6 +145,18 @@ public sealed record VsCodeState
 
     /// <summary>The ids of the extensions installed in this VS Code, lower case.</summary>
     public IReadOnlyList<string> Extensions { get; init; } = [];
+
+    /// <summary>VS Code's <c>window.zoomLevel</c>: 0 is 100%, and each level a fifth larger or smaller.</summary>
+    public double ZoomLevel { get; init; }
+
+    /// <summary>The name of the color theme, VS Code's <c>workbench.colorTheme</c>.</summary>
+    public string? ColorTheme { get; init; }
+
+    /// <summary>VS Code's <c>files.autoSave</c>: off, afterDelay, onFocusChange or onWindowChange.</summary>
+    public string AutoSave { get; init; } = "off";
+
+    /// <summary>VS Code's <c>editor.wordWrap</c>: off, on, wordWrapColumn or bounded.</summary>
+    public string WordWrap { get; init; } = "off";
 
     /// <summary>Whether the state came from the extension, rather than being the defaults before its first message.</summary>
     public bool IsKnown { get; init; }

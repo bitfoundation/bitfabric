@@ -4,13 +4,71 @@ h2 {
     font-weight: 600;
 }
 
+h3 {
+    margin: 0 0 0.25rem;
+    font-size: 0.85em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--bit-clr-fg-sec);
+}
+
+.groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    gap: 1rem;
+}
+
+.group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.625rem;
+    padding: 0.875rem 1rem;
+    border-radius: 6px;
+    background-color: var(--x-surface);
+}
+
+.setting {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+}
+
+.what {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.value {
+    color: var(--bit-clr-fg-sec);
+    font-size: 0.9em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.zoom {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
 .about {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.25rem;
     margin: 1.5rem 0 0;
     color: var(--bit-clr-fg-sec);
     font-size: 0.9em;
+}
+
+.version {
+    margin-inline-start: auto;
 }
 
 .note {

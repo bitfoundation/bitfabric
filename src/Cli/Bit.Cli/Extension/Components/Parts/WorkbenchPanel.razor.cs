@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Components;
+﻿using Microsoft.AspNetCore.Components;
 
 namespace Bit.Cli.Extension.Components.Parts;
 
@@ -56,13 +56,13 @@ public partial class WorkbenchPanel
 
     private Task Open(RunningWorkbench workbench, string path) => Actions.OpenAsync(workbench.Url + (path.StartsWith('/') ? path : "/" + path));
 
-    private static string TaskState(WorkbenchTask task) => task switch
+    private string TaskState(WorkbenchTask task) => task switch
     {
-        { NeedsYou: 1 } => "A question waits for you",
-        { NeedsYou: > 1 } => $"{task.NeedsYou} questions wait for you",
-        { IsOpen: true, Steps: { Total: > 0 } steps } => $"Step {Math.Min(steps.Done + 1, steps.Total)} of {steps.Total}",
-        { IsOpen: true } => "Working",
-        { Status: "done" } => "Done",
+        { NeedsYou: 1 } => L["A question waits for you"],
+        { NeedsYou: > 1 } => L["{0} questions wait for you", task.NeedsYou],
+        { IsOpen: true, Steps: { Total: > 0 } steps } => L["Step {0} of {1}", Math.Min(steps.Done + 1, steps.Total), steps.Total],
+        { IsOpen: true } => L["Working"],
+        { Status: "done" } => L["Done"],
         _ => task.Status
     };
 

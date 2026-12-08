@@ -63,6 +63,23 @@ public sealed class CliSettings
         }
     }
 
+    /// <summary>The language the user picked for bit's VS Code extension, such as fa; unset, it follows VS Code and the computer (ExtensionLanguage).</summary>
+    public string? Language
+    {
+        get => GetString("language");
+        set
+        {
+            if (value is null)
+            {
+                root.Remove("language");
+            }
+            else
+            {
+                root["language"] = value;
+            }
+        }
+    }
+
     public int TelemetryNoticeVersion
     {
         get => root["telemetryNoticeVersion"]?.GetValueKind() is JsonValueKind.Number ? root["telemetryNoticeVersion"]!.GetValue<int>() : 0;

@@ -17,11 +17,11 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     }
 
     const log = vscode.window.createOutputChannel('bit', { log: true });
-    log.info(`The project is in ${folder}`);
+    log.info(`The project is in ${folder}; VS Code started this extension ${process.uptime().toFixed(1)} s after its extension host`);
 
     let pages: Pages | undefined;
     const server = new BitServer(folder, request => handle(request, pages!), log);
-    pages = new Pages(server, context.extensionUri);
+    pages = new Pages(server, context.extensionUri, log);
 
     // bit starts first, since its pages are what the window waits for.
     server.url().catch(() => undefined);
@@ -40,7 +40,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
         vscode.extensions.onDidChange(sendState),
         vscode.env.onDidChangeTelemetryEnabled(sendState),
         vscode.workspace.onDidChangeConfiguration(e => {
-            if (e.affectsConfiguration('chat') || e.affectsConfiguration('telemetry')) {
+            if (['chat', 'telemetry', ...watchedSettings].some(section => e.affectsConfiguration(section))) {
                 sendState();
             }
         })
@@ -112,7 +112,19 @@ function findProject(): string | undefined {
         .find(found => found !== undefined);
 }
 
-/** What bit needs to know about this VS Code to show the pages right: the AI extensions installed, its telemetry and its language. */
+/** The commands bit's pages may run: the pickers VS Code has for its own language, theme and settings. */
+const allowedCommands = new Set(['workbench.action.configureLocale', 'workbench.action.selectTheme', 'workbench.action.openSettings']);
+
+/** The settings bit's pages may change, each with the values it takes. */
+const allowedSettings: Record<string, (value: unknown) => boolean> = {
+    'window.zoomLevel': value => typeof value === 'number' && value >= -8 && value <= 8,
+    'files.autoSave': value => value === 'off' || value === 'afterDelay',
+    'editor.wordWrap': value => value === 'off' || value === 'on'
+};
+
+const watchedSettings = [...Object.keys(allowedSettings), 'workbench.colorTheme'];
+
+/** What bit needs to know about this VS Code to show the pages right: the AI extensions installed, its telemetry, its language and the settings the pages change. */
 function state(): object {
     return {
         bit: 'state',
@@ -125,7 +137,11 @@ function state(): object {
         chatDisabled: vscode.workspace.getConfiguration('chat').get<boolean>('disableAIFeatures') ?? false,
         platform: process.platform,
         remoteName: vscode.env.remoteName ?? null,
-        extensions: vscode.extensions.all.map(e => e.id.toLowerCase())
+        extensions: vscode.extensions.all.map(e => e.id.toLowerCase()),
+        zoomLevel: vscode.workspace.getConfiguration().get<number>('window.zoomLevel') ?? 0,
+        colorTheme: vscode.workspace.getConfiguration().get<string>('workbench.colorTheme') ?? null,
+        autoSave: vscode.workspace.getConfiguration().get<string>('files.autoSave') ?? 'off',
+        wordWrap: vscode.workspace.getConfiguration().get<string>('editor.wordWrap') ?? 'off'
     };
 }
 
@@ -151,6 +167,20 @@ async function handle(request: BitRequest, pages: Pages): Promise<unknown> {
         case 'openTab':
             pages.openTab();
             return { opened: true };
+        case 'command':
+            if (!allowedCommands.has(text('command'))) {
+                return { error: `bit's pages can't run ${text('command')}` };
+            }
+
+            await vscode.commands.executeCommand(text('command'));
+            return { ran: true };
+        case 'setting':
+            if (!allowedSettings[text('section')]?.(params.value)) {
+                return { error: `bit's pages can't set ${text('section')} to ${String(params.value)}` };
+            }
+
+            await vscode.workspace.getConfiguration().update(text('section'), params.value, vscode.ConfigurationTarget.Global);
+            return { changed: true };
         default:
             return { error: `Unknown request ${request.method}` };
     }

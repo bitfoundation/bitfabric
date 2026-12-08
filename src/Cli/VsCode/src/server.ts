@@ -55,18 +55,19 @@ export class BitServer implements vscode.Disposable {
         this.log.info(`Starting ${[command, ...args].join(' ')} extension serve --project ${this.folder}`);
 
         return new Promise<string>((resolve, reject) => {
-            const child = cp.spawn(command, [...args, 'extension', 'serve', '--project', this.folder, '--host-pid', String(process.pid)], {
+            const child = cp.spawn(command, [...args, 'extension', 'serve', '--project', this.folder, '--host-pid', String(process.pid), '--language', vscode.env.language], {
                 cwd: this.folder,
                 env: { ...process.env, BIT_CLI_TELEMETRY_MAX: telemetryCap() },
                 windowsHide: true
             });
 
             this.process = child;
+            const started = Date.now();
             let ready = false;
             const waiting = setTimeout(() => {
                 if (!ready && this.process === child) {
                     this.stop();
-                    this.fail({ missing: false, detail: `${this.stderr.trim()}\nbit didn't start within a minute.`.trim() }, reject);
+                    this.fail({ missing: false, detail: `${this.stderr.trim()}\n${vscode.l10n.t("bit didn't start within a minute.")}`.trim() }, reject);
                 }
             }, 60000);
             let buffer = '';
@@ -82,7 +83,7 @@ export class BitServer implements vscode.Disposable {
                     const message = parse(line);
 
                     if (message?.bit === 'ready' && typeof message.url === 'string') {
-                        this.log.info('bit is serving the pages');
+                        this.log.info(`bit is serving the pages, ${((Date.now() - started) / 1000).toFixed(1)} s after it started`);
                         ready = true;
                         clearTimeout(waiting);
                         resolve(message.url);

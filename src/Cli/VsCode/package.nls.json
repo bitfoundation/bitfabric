@@ -1,0 +1,7 @@
+{
+    "description": "Pick your AI, see your Workbench, and get started with examples of what to ask, for projects made with bit Fabric.",
+    "command.openTab": "Open the bit tab",
+    "command.restart": "Restart bit's pages",
+    "config.cliPath": "The bit CLI to run, for working on bit itself: an executable, or a `bit.dll` that `dotnet` runs. Leave it empty for the `bit` that `dotnet tool install --global Bit.Cli` installs.",
+    "untrusted": "bit runs the project's own commands, which a folder you don't trust shouldn't get to."
+}

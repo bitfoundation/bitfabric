@@ -1,5 +1,6 @@
-using System.Text.Json;
+﻿using System.Text.Json;
 using Bit.BlazorUI;
+using Microsoft.Extensions.Localization;
 
 namespace Bit.Cli.Extension;
 
@@ -11,7 +12,7 @@ public sealed record ExtensionNotice(string Title, string? Body, BitColor Color)
 /// What the pages ask VS Code to do through the extension (See <see cref="VsCodeHost"/>), and what each one tells the user
 /// it did. One per page, so each page's notices show on it.
 /// </summary>
-public sealed class ExtensionActions(VsCodeHost host, ExtensionProject project)
+public sealed class ExtensionActions(VsCodeHost host, ExtensionProject project, IStringLocalizer<ExtensionStrings> localizer)
 {
     private readonly HashSet<string> installing = new(StringComparer.OrdinalIgnoreCase);
 
@@ -41,11 +42,11 @@ public sealed class ExtensionActions(VsCodeHost host, ExtensionProject project)
             if (Read(result, "installed") is true)
             {
                 project.PickedAi = ai.Key;
-                Notify(new($"{ai.Name} is installed", "Sign in to it when it asks.", BitColor.Success));
+                Notify(new(localizer["{0} is installed", ai.Name], localizer["Sign in to it when it asks."], BitColor.Success));
             }
             else
             {
-                Notify(new($"{ai.Name} wasn't installed", "VS Code's Extensions view says why. Install it there, or try again.", BitColor.Warning));
+                Notify(new(localizer["{0} wasn't installed", ai.Name], localizer["VS Code's Extensions view says why. Install it there, or try again."], BitColor.Warning));
             }
         }
         finally
@@ -75,18 +76,18 @@ public sealed class ExtensionActions(VsCodeHost host, ExtensionProject project)
         }
 
         var result = await host.RequestAsync("ask", new { ai = ai.Key, id = ai.ExtensionId, name = ai.Name, prompt });
-        var change = isExample ? " Change it to what you need, then" : "";
-
         switch (ReadString(result, "how"))
         {
             case "filled":
-                Notify(new($"It's in a new {ai.Name} chat", $"Read it.{change} Press Enter to send it.", BitColor.Info));
+                Notify(new(localizer["It's in a new {0} chat", ai.Name], isExample ? localizer["Read it, change it to what you need, then press Enter to send it."] : localizer["Read it, then press Enter to send it."], BitColor.Info));
                 break;
             case "copied":
-                Notify(new($"Copied for {ai.Name}", $"Paste it into its chat with {host.State.PasteKeys}.{change} Press Enter to send it.", BitColor.Info));
+                Notify(new(localizer["Copied for {0}", ai.Name], isExample
+                    ? localizer["Paste it into its chat with {0}, change it to what you need, then press Enter to send it.", host.State.PasteKeys]
+                    : localizer["Paste it into its chat with {0}, then press Enter to send it.", host.State.PasteKeys], BitColor.Info));
                 break;
             case "missing":
-                Notify(new($"{ai.Name} isn't installed", "Install it under Pick your AI, or pick another.", BitColor.Warning));
+                Notify(new(localizer["{0} isn't installed", ai.Name], localizer["Install it under Pick your AI, or pick another."], BitColor.Warning));
                 break;
             default:
                 await CopyAsync(prompt);
@@ -97,7 +98,19 @@ public sealed class ExtensionActions(VsCodeHost host, ExtensionProject project)
     public async Task CopyAsync(string text)
     {
         await host.RequestAsync("copy", new { text });
-        Notify(new("Copied", $"Paste it into your AI's chat with {host.State.PasteKeys}.", BitColor.Info));
+        Notify(new(localizer["Copied"], localizer["Paste it into your AI's chat with {0}.", host.State.PasteKeys], BitColor.Info));
+    }
+
+    /// <summary>Runs one of the VS Code commands the extension lets the pages run, such as picking a theme.</summary>
+    public async Task RunCommandAsync(string command)
+    {
+        await host.RequestAsync("command", new { command });
+    }
+
+    /// <summary>Changes one of the VS Code settings the extension lets the pages change, for every window.</summary>
+    public async Task ChangeSettingAsync(string section, object value)
+    {
+        await host.RequestAsync("setting", new { section, value });
     }
 
     public async Task OpenAsync(string url)

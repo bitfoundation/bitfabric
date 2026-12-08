@@ -1,4 +1,4 @@
-using System.IO.Compression;
+﻿using System.IO.Compression;
 using System.Net;
 using System.Text;
 using System.Text.Json;
@@ -38,15 +38,24 @@ public class ExtensionTests
     }
 
     [TestMethod]
-    public void Prompts_Should_BeOnlyTheOnesWhoseSkillTheProjectHas()
+    public void TheExamples_Should_BeTheConversationsBitShowsWhileItWorks()
     {
-        using var host = new TestHost();
-        var skills = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, ".github", "agents")).FullName;
-        File.WriteAllText(Path.Combine(skills, "run-app.agent.md"), "");
-        File.WriteAllText(Path.Combine(skills, "deploy.agent.md"), "");
+        CollectionAssert.AreEqual(AgentIdeas.All.Select(i => i.Kind).ToArray(), AskIdeas.All.Select(i => i.Kind).ToArray());
+        Assert.AreEqual("Run the web app", AskIdeas.PromptOf(AskIdeas.Run));
+        Assert.AreEqual("Add a bookings page where customers pick a time slot", AskIdeas.PromptOf(AskIdeas.All.Single(i => i.Kind == "Feature")));
+        CollectionAssert.AreEqual(AskIdeas.All.Skip(1).ToArray(), AskIdeas.All.Where(AskIdeas.IsExample).ToArray(), "Only running the app asks nothing made up.");
+    }
 
-        CollectionAssert.AreEqual(new[] { "run", "deploy" }, PromptCatalog.For(host.WorkingDirectory).Select(p => p.Key).ToArray());
-        Assert.AreEqual(PromptCatalog.All.Count, PromptCatalog.For(Path.Combine(host.WorkingDirectory, "elsewhere")).Count, "A project with no skills folder gets them all.");
+    [TestMethod]
+    [DataRow(null, "en", "fa-IR", "fa")]
+    [DataRow(null, "zh-cn", "en-US", "zh")]
+    [DataRow(null, "ja", "en-US", "en")]
+    [DataRow("sv", "de", "fa-IR", "sv")]
+    [DataRow(null, "de", "fa-IR", "de")]
+    [DataRow("pt", "pt-br", "it-IT", "en")]
+    public void ThePagesLanguage_Should_BeThePickOrVsCodesOrTheComputers(string? picked, string vsCode, string computer, string expected)
+    {
+        Assert.AreEqual(expected, ExtensionLanguage.Resolve(picked, vsCode, System.Globalization.CultureInfo.GetCultureInfo(computer)));
     }
 
     [TestMethod]

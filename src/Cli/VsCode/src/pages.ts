@@ -14,7 +14,7 @@ export class Pages implements vscode.WebviewViewProvider, vscode.WebviewPanelSer
     private readonly disposables: vscode.Disposable[] = [];
     private problem: ServerProblem | undefined;
 
-    constructor(private readonly server: BitServer, private readonly extensionUri: vscode.Uri) {
+    constructor(private readonly server: BitServer, private readonly extensionUri: vscode.Uri, private readonly log: vscode.LogOutputChannel) {
         this.disposables.push(server.onProblem(problem => {
             this.problem = problem;
 
@@ -80,7 +80,9 @@ export class Pages implements vscode.WebviewViewProvider, vscode.WebviewPanelSer
                 }
             } else if (message?.bit === 'copy' && typeof message.text === 'string') {
                 await vscode.env.clipboard.writeText(message.text);
-                vscode.window.showInformationMessage("Copied. Paste it into your AI's chat and press Enter.");
+                vscode.window.showInformationMessage(vscode.l10n.t("Copied. Paste it into your AI's chat and press Enter."));
+            } else if (message?.bit === 'loaded') {
+                this.log.info(`The ${page} page showed`);
             } else if (message?.bit === 'retry') {
                 await this.restart();
             } else if (message?.bit === 'terminal' && typeof message.command === 'string') {
@@ -111,7 +113,7 @@ function shell(webview: vscode.Webview, page: string): string {
     const nonce = crypto.randomBytes(16).toString('base64');
 
     return `<!DOCTYPE html>
-<html lang="en">
+<html lang="${escape(vscode.env.language)}">
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src http://127.0.0.1:* http://localhost:* https:; style-src 'unsafe-inline'; script-src 'nonce-${nonce}';">
@@ -124,7 +126,7 @@ iframe.loaded { visibility: visible; }
 </style>
 </head>
 <body>
-<div id="starting" role="status">Starting bit…</div>
+<div id="starting" role="status">${escape(vscode.l10n.t('Starting bit…'))}</div>
 <iframe id="page" title="bit" allow="clipboard-write"></iframe>
 <script nonce="${nonce}">
 const vscode = acquireVsCodeApi();
@@ -157,6 +159,7 @@ frame.addEventListener('load', () => {
     if (!frame.src) return;
     frame.classList.add('loaded');
     document.getElementById('starting').classList.add('gone');
+    vscode.postMessage({ bit: 'loaded' });
     post(false);
 });
 new MutationObserver(() => post(false)).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'class'] });
@@ -170,28 +173,29 @@ if (page) post(true);
 /** What shows when bit can't serve the pages: no bit on this computer, or one that failed to start. */
 function fallback(webview: vscode.Webview, problem: ServerProblem): string {
     const nonce = crypto.randomBytes(16).toString('base64');
-    const escape = (text: string) => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
     const install = 'dotnet tool install --global Bit.Cli --prerelease; bit setup';
 
-    const upgrade = 'Upgrade this project to the newest bit Boilerplate, keeping our own changes.';
+    const t = (text: string) => escape(vscode.l10n.t(text));
+    const upgrade = vscode.l10n.t('Upgrade this project to the newest version of its template, keeping our own changes.');
+    const retry = `<button data-retry>${t('Try again')}</button>`;
     const body = problem.old
-        ? `<h2>This page needs a newer bit</h2>
-<p>The page comes from bit, the command line tool that made this project, and the bit this project runs is older than this extension.</p>
-<p>Update bit on this computer. If that isn't enough, the project itself is on an older bit Boilerplate: ask your AI to upgrade it.</p>
-<button data-terminal="bit update">Update bit</button> <button data-copy="${escape(upgrade)}">Copy the upgrade prompt</button> <button data-retry>Try again</button>`
+        ? `<h2>${t('This page needs a newer bit')}</h2>
+<p>${t('The page comes from bit, the command line tool that made this project, and the bit this project runs is older than this extension.')}</p>
+<p>${t("Update bit on this computer. If that isn't enough, the project itself is on an older version of its template: ask your AI to upgrade it.")}</p>
+<button data-terminal="bit update">${t('Update bit')}</button> <button data-copy="${escape(upgrade)}">${t('Copy the upgrade prompt')}</button> ${retry}`
         : problem.missing
-        ? `<h2>bit isn't installed on this computer yet</h2>
-<p>This folder is a project made with bit Boilerplate. bit, the command line tool that made it, also gets it ready on a new computer and runs these pages.</p>
-<p>Setting it up installs what the project needs, such as .NET, and can take a few minutes.</p>
-<button data-terminal="${escape(install)}">Set up bit and this project</button> <button data-retry>Try again</button>
-<p class="small">It runs <code>${escape(install)}</code> in a terminal. Once it's done, press Try again.</p>`
-        : `<h2>bit couldn't open this page</h2>
-<p>Your AI can find out why: copy what bit said below into its chat, or try again.</p>
+        ? `<h2>${t("bit isn't installed on this computer yet")}</h2>
+<p>${t('This folder is a project made with bit Fabric. bit, the command line tool that made it, also gets it ready on a new computer and runs these pages.')}</p>
+<p>${t('Setting it up installs what the project needs, such as .NET, and can take a few minutes.')}</p>
+<button data-terminal="${escape(install)}">${t('Set up bit and this project')}</button> ${retry}
+<p class="small">${escape(vscode.l10n.t("It runs {0} in a terminal. Once it's done, press Try again.", "{0}")).replace("{0}", `<code>${escape(install)}</code>`)}</p>`
+        : `<h2>${t("bit couldn't open this page")}</h2>
+<p>${t('Your AI can find out why: copy what bit said below into its chat, or try again.')}</p>
 <pre>${escape(problem.detail)}</pre>
-<button data-retry>Try again</button>`;
+${retry}`;
 
     return `<!DOCTYPE html>
-<html lang="en">
+<html lang="${escape(vscode.env.language)}">
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${nonce}';">
@@ -215,6 +219,10 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
 </script>
 </body>
 </html>`;
+}
+
+function escape(text: string): string {
+    return text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 }
 
 export const tabViewType = tabType;
