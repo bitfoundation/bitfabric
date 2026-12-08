@@ -552,7 +552,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Ir a hoy</value>
   </data>
   <data name="HomeMessage" xml:space="preserve">
-    <value>Todo lo que ves ya funciona, en web, Android, iOS, Windows y macOS. Hazlo tuyo y publícalo.</value>
+    <value>Todo lo que ves ya funciona, en web, Android, iOS, Windows, macOS y Linux. Hazlo tuyo y publícalo.</value>
   </data>
   <data name="HomePageTitle" xml:space="preserve">
     <value>Inicio</value>
@@ -591,7 +591,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
       <value>El código, la base de datos y el servidor son tuyos desde el principio, así que no hay nada que exportar.</value>
     </data>
   <data name="DescriptionMetaTagValue" xml:space="preserve">
-    <value>Boilerplate, en web, Android, iOS, Windows y macOS, con todo funcionando ya.</value>
+    <value>Boilerplate, en web, Android, iOS, Windows, macOS y Linux, con todo funcionando ya.</value>
   </data>
   <data name="NewPassword" xml:space="preserve">
     <value>Nueva contraseña</value>

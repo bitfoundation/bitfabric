@@ -5372,6 +5372,9 @@
     <data name="DeployBoardVersion1" xml:space="preserve">
         <value>الإصدار الأول: من تغييراتك إلى مستخدميك، مرسومة لهذا المشروع.</value>
     </data>
+    <data name="DeployBoardVersion2" xml:space="preserve">
+        <value>يضيف تطبيق Linux، وهو ملف AppImage يحدّث نفسه.</value>
+    </data>
     <data name="PaymentsBoardTitle" xml:space="preserve">
         <value>استلام المدفوعات</value>
     </data>
@@ -5569,6 +5572,9 @@
     </data>
     <data name="DeployAppWindows" xml:space="preserve">
         <value>مثبّت يحدّث نفسه</value>
+    </data>
+    <data name="DeployAppLinux" xml:space="preserve">
+        <value>ملف AppImage يحدّث نفسه</value>
     </data>
     <data name="DeployAppAndroid" xml:space="preserve">
         <value>جاهز لـ Google Play</value>

@@ -14,7 +14,7 @@ public static partial class MauiProgram
     {
         public void ConfigureServices()
         {
-            // Services being registered here can get injected in Maui (Android, iOS, macOS, Windows)
+            // Services being registered here can get injected in Maui (Android, iOS, macOS, Windows) and in Client.Linux
             var services = builder.Services;
             var configuration = builder.Configuration;
             services.AddClientCoreProjectServices(builder.Configuration);
@@ -28,7 +28,11 @@ public static partial class MauiProgram
             services.AddScoped<ClientExceptionHandlerBase, MauiExceptionHandler>();
             services.AddScoped<SharedExceptionHandler>(sp => sp.GetRequiredService<ClientExceptionHandlerBase>());
 
+            //-:cnd:noEmit
+#if !Linux
             services.AddScoped<IAppUpdateService, MauiAppUpdateService>();
+#endif
+            //+:cnd:noEmit
             services.AddScoped<IPermissionService, MauiPermissionService>();
             services.AddScoped<IBitDeviceCoordinator, MauiDeviceCoordinator>();
             services.AddScoped<IExternalNavigationService, MauiExternalNavigationService>();
@@ -54,7 +58,11 @@ public static partial class MauiProgram
             services.AddSingleton(ITelemetryContext.Current!);
             services.AddSingleton<ILocalHttpServer, MauiLocalHttpServer>();
 
+            //-:cnd:noEmit
+#if !Linux
             services.AddMauiBlazorWebView();
+#endif
+            //+:cnd:noEmit
             services.AddBlazorWebViewDeveloperTools();
 
             builder.Logging.ConfigureLoggers(configuration);
@@ -80,6 +88,8 @@ public static partial class MauiProgram
             services.AddClientMauiProjectMacCatalystServices(builder.Configuration);
 #elif Windows
             services.AddClientMauiProjectWindowsServices(builder.Configuration);
+#elif Linux
+            services.AddClientLinuxProjectServices(builder.Configuration);
 #endif
             //+:cnd:noEmit
         }

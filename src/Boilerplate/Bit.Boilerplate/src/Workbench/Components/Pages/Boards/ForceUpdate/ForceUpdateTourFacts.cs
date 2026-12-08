@@ -10,7 +10,7 @@ public static class ForceUpdateTourFacts
     public static readonly GuideStop Idea = new("idea", "The idea", BitIconName.Lightbulb, "Checked on every request",
         "After a breaking change, apps older than the minimum stop working and ask the user to update, even ones already open.",
         [
-            new GuideText("Your server and the apps that call it ship separately: the web app, the Windows app and the store apps can each be a version behind the api you just deployed. When a change breaks older apps, the server has to stop serving them and get them updated, instead of letting them send requests it no longer understands."),
+            new GuideText("Your server and the apps that call it ship separately: the web app, the Windows and Linux apps and the store apps can each be a version behind the api you just deployed. When a change breaks older apps, the server has to stop serving them and get them updated, instead of letting them send requests it no longer understands."),
             new GuideText("Most apps check their version once, when they start. This project checks it on every request the app sends to its server, so an app that has been open for hours is caught on its very next call. Five parts do it, one after the other:"),
             new GuideVisual(ForceUpdateVisuals.Chain),
             new GuideText("Here is why checking every request matters. A user opens the web app at 9:00; at 10:00 you deploy a breaking change and raise the minimum; at 10:05 they're still in the app:"),
@@ -86,7 +86,6 @@ public static class ForceUpdateTourFacts
             ]),
             new GuideList(
                 "The server's version is its build's own, the same `<Version>` in `src/Directory.Build.props`. At `0.0.1` the major is 0, so no app is behind until you reach `1.0.0`.",
-                "Linux has no setting of its own, so a Linux app always follows the major-version rule.",
                 "Raise a minimum when you deploy a change that breaks older apps, to make users take a security fix, or to stop supporting old versions."),
             new GuideCallout(true, "Keep them in appsettings.json", "The deployment refuses a GitHub variable or secret that would set `SupportedAppVersions` (or `APP_VERSION`): `bit api check` (stop 8) reads the minimums from Server.Api's appsettings files and the version from `src/Directory.Build.props`, so they must stay there.")
         ],
@@ -146,19 +145,19 @@ public static class ForceUpdateTourFacts
         ]));
 
     public static readonly GuideStop Update = new("update", "Updating", BitIconName.Download, "Each platform updates its own way",
-        "IAppUpdateService has one method, ForceUpdate; the web, Windows and the store apps each implement it.",
+        "IAppUpdateService has one method, ForceUpdate; the web, Windows and Linux apps and the store apps each implement it.",
         [
             new GuideCode(ForceUpdateFacts.UpdateService),
             new GuideVisual(ForceUpdateVisuals.Platforms),
             new GuideText("The web app asks the service worker, bit Bswup, for the new version. With `autoReload`, a version already downloaded is activated at once and the page reloads; otherwise it checks for one and reloads once it's in:"),
             new GuideCode(ForceUpdateFacts.WebUpdate),
             new GuideCode(ForceUpdateFacts.TryUpdatePwa),
-            new GuideText("The Windows app uses Velopack: it looks for a newer release where `WindowsUpdate:FilesUrl` points, downloads it, and, since a force update sets `AutoReload`, applies it and restarts. Without `FilesUrl`, `ForceUpdate()` returns at once and nothing happens; the update check the app runs each time it starts logs a warning then. It runs one update at a time."),
+            new GuideText("The Windows app uses Velopack: it looks for a newer release where `WindowsUpdate:FilesUrl` points, downloads it, and, since a force update sets `AutoReload`, applies it and restarts. Without `FilesUrl`, `ForceUpdate()` returns at once and nothing happens; the update check the app runs each time it starts logs a warning then. It runs one update at a time. The Linux app does the same with `LinuxAppUpdateService`, a `[mirror]` of it, and `LinuxUpdate:FilesUrl` in Client.Linux's `appsettings.json`."),
             new GuideCode(ForceUpdateFacts.WindowsUpdate),
             new GuideCode(ForceUpdateFacts.WindowsSettings),
             new GuideText("The Android, iOS and macOS apps can't replace themselves: they open the app's page in its store, and the user installs the update there."),
             new GuideCode(ForceUpdateFacts.MauiUpdate),
-            new GuideText("The same `ForceUpdate()` runs when the user clicks the app's version in the app's shell, and from the in-app dev tools. Apps also update without being forced: the Windows app checks for a release each time it starts, and the web app looks for one when the user comes back after more than two minutes away."),
+            new GuideText("The same `ForceUpdate()` runs when the user clicks the app's version in the app's shell, and from the in-app dev tools. Apps also update without being forced: the Windows and Linux apps check for a release each time they start, and the web app looks for one when the user comes back after more than two minutes away."),
             new GuideCode(ForceUpdateFacts.VersionButton)
         ],
         new("windows", "Windows users click Update and nothing happens; each start logs that no update feed is configured. What do you do?",
@@ -216,7 +215,7 @@ public static class ForceUpdateTourFacts
         new(BitIconName.Settings, "SupportedAppVersions sets a minimum per platform; empty, an app is refused when its major version is behind the server's."),
         new(BitIconName.Megaphone, "The app publishes FORCE_UPDATE, kept until someone listens, and never logs the exception."),
         new(BitIconName.Warning, "ForceUpdateSnackBar can't be closed; its Update button calls IAppUpdateService.ForceUpdate()."),
-        new(BitIconName.Download, "The web app reloads, the Windows app restarts through Velopack, the store apps open their store page."),
+        new(BitIconName.Download, "The web app reloads, the Windows and Linux apps restart through Velopack, the store apps open their store page."),
         new(BitIconName.Calendar, "Raise a minimum only for a breaking change; bit api check says which apps a change breaks.")
     ];
 }

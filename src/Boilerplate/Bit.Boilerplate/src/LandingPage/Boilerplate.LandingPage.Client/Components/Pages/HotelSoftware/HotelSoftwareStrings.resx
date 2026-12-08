@@ -601,7 +601,7 @@
         <value>See the prices</value>
     </data>
     <data name="AppsBody" xml:space="preserve">
-        <value>In the browser, on the front desk PC with the Windows app, and on iPad for housekeeping and check-in at the door.</value>
+        <value>In the browser, on the front desk PC with the Windows or Linux app, and on iPad for housekeeping and check-in at the door.</value>
     </data>
     <data name="PricingPageTitle" xml:space="preserve">
         <value>Pricing | Lodgeboard</value>
@@ -1009,7 +1009,7 @@
         <value>Hotel software</value>
     </data>
     <data name="CardSummary" xml:space="preserve">
-        <value>A property management system for independent hotels, live on the web, Windows and iPad: a front desk you can work, a price-per-room calculator and a press kit.</value>
+        <value>A property management system for independent hotels, live on the web, Windows, Linux and iPad: a front desk you can work, a price-per-room calculator and a press kit.</value>
     </data>
     <data name="CardTag1" xml:space="preserve">
         <value>Front desk in the hero</value>

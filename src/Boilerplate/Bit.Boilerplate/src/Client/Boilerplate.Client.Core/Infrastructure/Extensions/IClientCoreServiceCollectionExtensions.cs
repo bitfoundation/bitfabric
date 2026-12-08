@@ -18,7 +18,7 @@ public static partial class IClientCoreServiceCollectionExtensions
     {
         public IServiceCollection AddClientCoreProjectServices(IConfiguration configuration)
         {
-            // Services being registered here can get injected in client side (WebAssembly, Android, iOS, Windows and macOS) + server side (during pre-rendering and Blazor Server)
+            // Services being registered here can get injected in client side (WebAssembly, Android, iOS, Windows, macOS and Linux) + server side (during pre-rendering and Blazor Server)
             services.AddSharedProjectServices(configuration);
 
             services.AddTransient<IPrerenderStateService, NoOpPrerenderStateService>();

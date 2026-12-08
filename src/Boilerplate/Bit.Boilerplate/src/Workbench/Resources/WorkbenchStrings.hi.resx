@@ -5372,6 +5372,9 @@
     <data name="DeployBoardVersion1" xml:space="preserve">
         <value>पहला संस्करण: आपके बदलावों से आपके यूज़र्स तक, इसी प्रोजेक्ट के लिए बनाया गया।</value>
     </data>
+    <data name="DeployBoardVersion2" xml:space="preserve">
+        <value>Linux ऐप जोड़ता है, एक AppImage जो खुद अपडेट होता है।</value>
+    </data>
     <data name="PaymentsBoardTitle" xml:space="preserve">
         <value>भुगतान लेना</value>
     </data>
@@ -5569,6 +5572,9 @@
     </data>
     <data name="DeployAppWindows" xml:space="preserve">
         <value>एक इंस्टॉलर जो खुद अपडेट होता है</value>
+    </data>
+    <data name="DeployAppLinux" xml:space="preserve">
+        <value>एक AppImage जो खुद अपडेट होता है</value>
     </data>
     <data name="DeployAppAndroid" xml:space="preserve">
         <value>Google Play के लिए तैयार</value>

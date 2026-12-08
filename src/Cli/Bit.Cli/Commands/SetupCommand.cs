@@ -30,7 +30,7 @@ public static class SetupCommand
         shared.AddTo(command);
 
         var projectOptions = new ProjectOptions();
-        projectOptions.AddTo(command, projectOptions.ServerApi, projectOptions.ServerWeb, projectOptions.AppHost, projectOptions.ClientCore, projectOptions.Web, projectOptions.Maui, projectOptions.Windows);
+        projectOptions.AddTo(command, projectOptions.ServerApi, projectOptions.ServerWeb, projectOptions.AppHost, projectOptions.ClientCore, projectOptions.Web, projectOptions.Maui, projectOptions.Windows, projectOptions.Linux);
 
         command.SetAction(async (parseResult, cancellationToken) =>
         {
@@ -162,9 +162,11 @@ public static class SetupCommand
 
             var context = new ProjectContext { Name = name!, Directory = directory, Platforms = platforms, BuildProperties = properties, Parts = parts };
 
-            if (Platforms.BuildsSolution(platforms) && context.AppId is { } appId && ProjectName.IsValidAppId(appId) is false)
+            var appIdProject = Platforms.BuildsSolution(platforms) ? context.MauiProject : context.LinuxProject;
+
+            if (Platforms.HasNativeApp(platforms) && context.AppIdOf(appIdProject) is { } appId && ProjectName.IsValidAppId(appId) is false)
             {
-                return cli.UsageError("app-id-invalid", $"{context.MauiProject} gives the native apps the app id {appId}, and each part of an app id must start with a Latin letter and have only Latin letters, digits and underscores. Set a valid <ApplicationId> there, or leave the native apps out of --platforms.");
+                return cli.UsageError("app-id-invalid", $"{appIdProject} gives the native apps the app id {appId}, and each part of an app id must start with a Latin letter and have only Latin letters, digits and underscores. Set a valid <ApplicationId> there, or leave the native apps out of --platforms.");
             }
 
             var aspire = Directory.Exists(context.AppHostDirectory);

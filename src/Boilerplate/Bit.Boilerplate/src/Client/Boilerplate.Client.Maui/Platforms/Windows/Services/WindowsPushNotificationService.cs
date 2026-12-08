@@ -1,5 +1,6 @@
-// [mirror] not implemented push notification service of the windows targets - keep in sync with:
+// [mirror] not implemented push notification service of the windows and linux targets - keep in sync with:
 // - src/Client/Boilerplate.Client.Windows/Infrastructure/Services/WindowsPushNotificationService.cs
+// - src/Client/Boilerplate.Client.Linux/Infrastructure/Services/LinuxPushNotificationService.cs
 
 using Boilerplate.Shared.Features.PushNotification;
 

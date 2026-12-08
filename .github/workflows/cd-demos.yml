@@ -2,7 +2,7 @@ name: cd-demos
 
 # Builds every demo in one run, from the branch it runs on: the demos part of bitfoundation/bitplatform's all.apps.cd.yml. Only the
 # builds run here, on GitHub's own runners, which cost nothing in this public repository; each one also publishes what
-# isn't a server site (the static sites, the Windows apps' updates, the Android and iOS apps to their stores' test
+# isn't a server site (the static sites, the Windows and Linux apps' updates, the Android and iOS apps to their stores' test
 # tracks). When the run ends, cd-fabric-dispatch.yml starts bitfabric-internal's cd-demos, whose jobs on the demos' own
 # server put each site this run built in place. The Demos environment, which holds the builds' keys, lets any branch of
 # this repository use it; a pull request from a fork gets none of its secrets.
@@ -20,6 +20,10 @@ on:
         default: true
       windows:
         description: Windows apps
+        type: boolean
+        default: true
+      linux:
+        description: Linux app
         type: boolean
         default: true
       android:
@@ -43,6 +47,9 @@ on:
         type: boolean
         default: true
       windows:
+        type: boolean
+        default: true
+      linux:
         type: boolean
         default: true
       android:
@@ -88,6 +95,7 @@ jobs:
       server: ${{ inputs.server }}
       wasm: ${{ inputs.wasm }}
       windows: ${{ inputs.windows }}
+      linux: ${{ inputs.linux }}
       android: ${{ inputs.android }}
       ios: ${{ inputs.ios }}
       prerelease_packages: ${{ inputs.prerelease_packages }}

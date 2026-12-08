@@ -552,7 +552,7 @@
     <value>转到今天</value>
   </data>
   <data name="HomeMessage" xml:space="preserve">
-    <value>你看到的一切都已经能用了 - 网页、Android、iOS、Windows 和 macOS。让它成为你的，然后发布。</value>
+    <value>你看到的一切都已经能用了 - 网页、Android、iOS、Windows、macOS 和 Linux。让它成为你的，然后发布。</value>
   </data>
   <data name="HomePageTitle" xml:space="preserve">
     <value>首页</value>
@@ -591,7 +591,7 @@
       <value>代码、数据库和服务器从一开始就属于您，所以没有什么需要导出。</value>
     </data>
   <data name="DescriptionMetaTagValue" xml:space="preserve">
-    <value>Boilerplate，覆盖网页、Android、iOS、Windows 和 macOS，一切都已可用。</value>
+    <value>Boilerplate，覆盖网页、Android、iOS、Windows、macOS 和 Linux，一切都已可用。</value>
   </data>
   <data name="NewPassword" xml:space="preserve">
     <value>新密码</value>

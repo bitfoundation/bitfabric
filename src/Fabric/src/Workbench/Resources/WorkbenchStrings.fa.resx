@@ -4671,6 +4671,9 @@
     <data name="DeploymentsBoardVersion1" xml:space="preserve">
         <value>نسخهٔ اول: هر چیزی که bitfabric و bitplatform منتشر می‌کنند، با آنچه هرکدام رویش اجرا می‌شود.</value>
     </data>
+    <data name="DeploymentsBoardVersion2" xml:space="preserve">
+        <value>AdminPanel برای Linux را اضافه می‌کند، یک AppImage که خودش به‌روز می‌شود.</value>
+    </data>
     <data name="TelemetryTitle" xml:space="preserve">
         <value>تله‌متری</value>
     </data>

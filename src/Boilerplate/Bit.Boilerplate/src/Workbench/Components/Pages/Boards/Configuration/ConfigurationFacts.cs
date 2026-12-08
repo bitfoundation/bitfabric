@@ -78,6 +78,7 @@ public static class ConfigurationFacts
         ["`Client.Web`", "the browser app, and Server.Web for Blazor Server and pre-rendering"],
         ["`Client.Maui`", "the Android, iOS and Mac app, and the MAUI app on Windows"],
         ["`Client.Windows`", "the Windows app"],
+        ["`Client.Linux`", "the Linux app, which builds Client.Maui's code but reads these instead of Client.Maui's files"],
         //#if (api == "Integrated")
         ["`Server.Api`", "Server.Web, which hosts the api"],
         ["`Server.Web`", "nobody: it has no files of its own and reads Server.Api's"],
@@ -166,6 +167,14 @@ public static class ConfigurationFacts
             new("Client.Windows/appsettings.json", "the Windows app's own: WebAppUrl, updates"),
             new("Client.Windows/appsettings.{environment}.json", EnvironmentAdds, ConfigurationLayerKind.EnvironmentFile),
             new("Environment variables", "of the PC it runs on", ConfigurationLayerKind.Runtime)
+        ]),
+        new("client-linux", "Client.Linux", "the Linux app", [
+            new("Shared/appsettings.json", SharedAdds),
+            new("Shared/appsettings.{environment}.json", EnvironmentAdds, ConfigurationLayerKind.EnvironmentFile),
+            new("Client.Core/appsettings.json", ClientCoreAdds),
+            new("Client.Core/appsettings.{environment}.json", EnvironmentAdds, ConfigurationLayerKind.EnvironmentFile),
+            new("Client.Linux/appsettings.json", "the Linux app's own: WebAppUrl, updates; Client.Maui's files aren't read"),
+            new("Client.Linux/appsettings.{environment}.json", EnvironmentAdds, ConfigurationLayerKind.EnvironmentFile)
         ])
     ];
 
@@ -188,7 +197,7 @@ public static class ConfigurationFacts
         new("ClientCoreSettings", "Client.Core", 1, "+ ServerAddress, WebAppUrl, StatusPageSummaryUrl"),
         new("ClientWebSettings", "Client.Web", 2, "+ the web client's own"),
         new("ServerWebSettings", "Server.Web", 3, "+ WebAppRender, TrustedOrigins, llms.txt, security.txt"),
-        new("ClientMauiSettings", "Client.Maui", 2, "nothing of its own yet"),
+        new("ClientMauiSettings", "Client.Maui", 2, "nothing of its own yet; in the Linux app, + LinuxUpdate, from Client.Linux's ClientMauiSettings.Linux.cs"),
         new("ClientWindowsSettings", "Client.Windows", 2, "+ WindowsUpdate"),
         new("ServerSharedSettings", "Server.Shared", 1, "+ TrustedOrigins, ResponseCaching, AppStores"),
         new("ServerApiSettings", "Server.Api", 2, "+ Identity, Email, Sms, Hangfire, OAuth and the rest")
@@ -206,7 +215,7 @@ public static class ConfigurationFacts
                 configBuilder.AddJsonStream(envSharedAppSettings);
             }
 
-            // ... the same for Client.Core, then for the entry project: Client.Web, Client.Maui or Client.Windows
+            // ... the same for Client.Core, then for the entry project: Client.Web, Client.Maui, Client.Windows or Client.Linux
 
             // On a server, ASP.NET Core's own sources go after these, so they win:
             foreach (var source in configBuilder.Sources.Union(originalSources))

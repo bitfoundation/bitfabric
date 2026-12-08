@@ -46,6 +46,7 @@ public class ForceUpdateTests
             {
                 configuration["ServerVersion"] = "2.5.1";
                 configuration["SupportedAppVersions:MinimumSupportedWebAppVersion"] = "1.5.0";
+                configuration["SupportedAppVersions:MinimumSupportedLinuxAppVersion"] = "2.3.0";
             }).Start(TestContext.CancellationToken);
 
             Assert.AreEqual(HttpStatusCode.OK, await StatusOf(server, "alive", "2.5.1", nameof(AppPlatformType.Android)), "The current app is refused.");
@@ -53,6 +54,8 @@ public class ForceUpdateTests
             Assert.AreEqual(HttpStatusCode.BadRequest, await StatusOf(server, "alive", "1.9.9", nameof(AppPlatformType.Android)), "An app a major version behind isn't refused.");
 
             Assert.AreEqual(HttpStatusCode.OK, await StatusOf(server, "alive", "1.9.9", nameof(AppPlatformType.Web)), "The platform's minimum doesn't win over the major version rule.");
+            Assert.AreEqual(HttpStatusCode.BadRequest, await StatusOf(server, "alive", "2.2.0", nameof(AppPlatformType.Linux)), "A Linux app below the Linux minimum isn't refused.");
+            Assert.AreEqual(HttpStatusCode.OK, await StatusOf(server, "alive", "2.3.0", nameof(AppPlatformType.Linux)), "A Linux app at the Linux minimum is refused.");
 
             using var httpClient = server.CreateRawHttpClient();
             using var request = new HttpRequestMessage(HttpMethod.Get, "alive");

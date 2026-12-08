@@ -1,3 +1,6 @@
+// [mirror] Velopack updates of the desktop apps - keep in sync with:
+// - src/Client/Boilerplate.Client.Linux/Infrastructure/Services/LinuxAppUpdateService.cs
+
 using Velopack;
 
 using Microsoft.Extensions.Logging;

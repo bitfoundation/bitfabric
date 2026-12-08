@@ -57,7 +57,7 @@ public static class WebAuthnFacts
 
     public static readonly WebAuthnMapPart[] HybridParts =
     [
-        new("MauiWebAuthnService, WindowsWebAuthnService", "Client.Maui, Client.Windows", "can't call WebAuthn in the WebView, so they hand it off"),
+        new("MauiWebAuthnService, WindowsWebAuthnService", "Client.Maui and Client.Linux, Client.Windows", "can't call WebAuthn in the WebView, so they hand it off"),
         new("ILocalHttpServer", "EmbedIO, on localhost", "serves the page and takes its answer"),
         new("IExternalNavigationService", "a browser outside the WebView", "opens the page"),
         new("web-interop-app.html", "with app.js only", "runs the ceremony on http://localhost:<port>")
@@ -176,7 +176,7 @@ public static class WebAuthnFacts
     public static readonly string[][] Implementations =
     [
         ["Web (`Client.Web`)", "`WebAuthnService`", "the browser's WebAuthn api, through bit Butil", "`webAuthn.IsAvailable()`, the browser's answer"],
-        ["Android, iOS, macOS, Windows (`Client.Maui`)", "`MauiWebAuthnService`", "the local HTTP server and a browser page", "always, except on Windows before build 18362 (Windows 10 version 1903)"],
+        ["Android, iOS, macOS, Windows (`Client.Maui`), Linux (`Client.Linux`)", "`MauiWebAuthnService`", "the local HTTP server and a browser page", "always, except on Windows before build 18362 (Windows 10 version 1903)"],
         ["Windows (`Client.Windows`)", "`WindowsWebAuthnService`", "the local HTTP server and a browser page", "Windows 10 build 18362 or newer, for Windows Hello"]
     ];
 
@@ -253,7 +253,7 @@ public static class WebAuthnFacts
     [
         ["Android (`Client.Maui`)", "Custom Tabs, in the app", "the app's main activity is started again"],
         ["iOS (`Client.Maui`)", "`SFSafariViewController`, in the app", "the app dismisses it, since `window.close()` doesn't work there"],
-        ["Windows, macOS (`Client.Maui`)", "the default browser", "the page closes itself"],
+        ["Windows, macOS (`Client.Maui`), Linux (`Client.Linux`)", "the default browser", "the page closes itself"],
         ["Windows (`Client.Windows`)", "the default browser, by `Process.Start`", "the app's window is activated"]
     ];
 

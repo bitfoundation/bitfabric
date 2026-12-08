@@ -9,14 +9,14 @@ public static class ServiceRegistrationTourFacts
     public static readonly GuideStop Layers = new("layers", "Layers", BitIconName.Stack, "Layers: where a service is registered",
         "Where you register a service decides which apps can inject it.",
         [
-            new GuideText("The project builds several apps from one codebase: the web app in the browser and on the server, the MAUI app on Android, iOS, macOS and Windows, the Windows Forms app, and the api server. None of them lists all its services itself. Registrations live in extension methods, one per layer, and each app calls its own layer, which calls the layer below it. A service registered low down reaches every app above it; one registered in an app's own file reaches that app only."),
+            new GuideText("The project builds several apps from one codebase: the web app in the browser and on the server, the MAUI app on Android, iOS, macOS and Windows, the Linux app, which builds the MAUI app's code, the Windows Forms app, and the api server. None of them lists all its services itself. Registrations live in extension methods, one per layer, and each app calls its own layer, which calls the layer below it. A service registered low down reaches every app above it; one registered in an app's own file reaches that app only."),
             new GuideTable(["Layer", "Method", "In", "Reaches"],
             [
                 ["Shared", "`AddSharedProjectServices`", "`ISharedServiceCollectionExtensions.cs`", "every app and both servers"],
-                ["Client.Core", "`AddClientCoreProjectServices`", "`IClientCoreServiceCollectionExtensions.cs`", "every client app: the browser, the server while it prerenders or runs Blazor Server, MAUI and Windows Forms"],
+                ["Client.Core", "`AddClientCoreProjectServices`", "`IClientCoreServiceCollectionExtensions.cs`", "every client app: the browser, the server while it prerenders or runs Blazor Server, MAUI, Linux and Windows Forms"],
                 ["Server.Shared", "`builder.AddServerSharedServices`", "`WebApplicationBuilderExtensions.cs`", "both servers, Server.Api and Server.Web"],
                 ["Each app", "its own", "`Program.Services.cs`; MAUI's is `MauiProgram.Services.cs`", "that app only"],
-                ["MAUI's platforms", "`AddClientMauiProject<Platform>Services`", "`Platforms/<Platform>/Extensions`", "one platform's build of the MAUI app"]
+                ["MAUI's platforms", "`AddClientMauiProject<Platform>Services`", "`Platforms/<Platform>/Extensions`; Linux's is Client.Linux's `AddClientLinuxProjectServices`", "one platform's build of the MAUI app"]
             ]),
             new GuideText("Each layer's file sits in its project's `Infrastructure/Extensions` folder; the full paths are at the foot of the board."),
             new GuideList(
@@ -27,7 +27,7 @@ public static class ServiceRegistrationTourFacts
         ],
         new("theme", "A new service reads the user's theme preference. Every client app needs it, prerendering too. Where do you register it?",
         [
-            new("core", "In AddClientCoreProjectServices", true, "It reaches the browser, the server's prerendering and Blazor Server, MAUI and Windows Forms, and not the api."),
+            new("core", "In AddClientCoreProjectServices", true, "It reaches the browser, the server's prerendering and Blazor Server, MAUI, Linux and Windows Forms, and not the api."),
             new("shared", "In AddSharedProjectServices", false, "That reaches the api server too, which has no use for it. Shared is for what both sides need, like the authorization policies."),
             new("web", "In Client.Web's Program.Services.cs", false, "MAUI and Windows Forms never call it, so their pages couldn't inject it."),
             new("each", "In each app's Program.Services.cs", false, "It would work, as copies in Client.Web, MAUI and Windows Forms to keep in step; Client.Core is the one place they all call.")
@@ -79,13 +79,13 @@ public static class ServiceRegistrationTourFacts
             new GuideText("Often Client.Core registers a default that most apps keep, and an app that needs another replaces it. When one service is injected, the container gives its last registration; each app's file calls `AddClientCoreProjectServices` first and registers its own after, so its own wins."),
             new GuideCode(ServiceRegistrationFacts.CoreDefault),
             new GuideCode(ServiceRegistrationFacts.MauiOverride),
-            new GuideText("MAUI's per platform method is the last call of its `ConfigureServices`, so a platform's registration wins over MAUI's own and Client.Core's."),
+            new GuideText("MAUI's per platform method is the last call of its `ConfigureServices`, so a platform's registration wins over MAUI's own and Client.Core's. In the Linux app, `AddClientLinuxProjectServices` takes that place."),
             new GuideText("Server.Web's `AddBlazor` runs after everything else, so on the server the HttpClient, the exception handler and `IAuthTokenProvider` are the server's own:"),
             new GuideCode(ServiceRegistrationFacts.ServerWebOverride),
             new GuideText("The tests replace services the same way, registering their own after the app's:"),
             new GuideCode(ServiceRegistrationFacts.TestOverride),
             new GuideList(
-                "The lifetime can differ per app too: `IStorageService` is scoped on the web and a singleton in MAUI and Windows Forms.",
+                "The lifetime can differ per app too: `IStorageService` is scoped on the web and a singleton in MAUI, Linux and Windows Forms.",
                 "`TryAdd...` is the opposite: it keeps the first registration and adds nothing.",
                 "To have every registration instead of the last, inject `IEnumerable<T>`: the api registers several `IPersonalDataSource` and `UserErasureService` reads them all.")
         ],
@@ -103,9 +103,9 @@ public static class ServiceRegistrationTourFacts
             new GuideList(
                 "Blazor Server, and prerendering, run every user's app on one server, with a scope for each. A singleton there is shared by every user, so these services must be scoped.",
                 "Blazor WebAssembly has one scope for the app, so scoped or singleton makes no difference.",
-                "MAUI and Windows Forms have two: the native app's and the WebView's. A scoped service there gives each its own copy, so they must be singletons, shared by both."),
+                "MAUI, Linux and Windows Forms have two: the native app's and the WebView's. A scoped service there gives each its own copy, so they must be singletons, shared by both."),
             new GuideVisual(ServiceRegistrationVisuals.Scopes),
-            new GuideText("`AddSessioned` picks for you: a singleton in Blazor Hybrid (`AppPlatform.IsBlazorHybrid` is true in MAUI and Windows Forms), scoped everywhere else."),
+            new GuideText("`AddSessioned` picks for you: a singleton in Blazor Hybrid (`AppPlatform.IsBlazorHybrid` is true in MAUI, Linux and Windows Forms), scoped everywhere else."),
             new GuideCode(ServiceRegistrationFacts.AddSessioned),
             new GuideText("Here is why the hybrid apps need one copy. The MAUI app's native code subscribes to the pages' messages to put the page's title on the window; it resolves `PubSubService` from the app's container, while the pages resolve it from the WebView's scope. As a singleton, both get the same one. Windows Forms does the same in its `Program.cs`."),
             new GuideCode(ServiceRegistrationFacts.NativeListens),
@@ -181,7 +181,7 @@ public static class ServiceRegistrationTourFacts
         new(BitIconName.Flow, "Each app calls its own layer, which calls the one below; Client.Web's ConfigureServices is the browser's alone."),
         new(BitIconName.Database, "Shared holds what both sides agree on, the authorization policies included; Client.Core what every client needs."),
         new(BitIconName.Devices3, "Pages inject an interface; each app registers its implementation after Client.Core, and the last registration wins."),
-        new(BitIconName.People, "One user's state is AddSessioned: a singleton in MAUI and Windows Forms, scoped on the web; never AddSingleton."),
+        new(BitIconName.People, "One user's state is AddSessioned: a singleton in MAUI, Linux and Windows Forms, scoped on the web; never AddSingleton."),
         new(BitIconName.Add, "A new service: which apps need it, whether it holds one user's state, then AddSessioned, AddScoped or AddSingleton."),
         new(BitIconName.Delete, "A service that holds a page's resources comes from ScopedServices, and goes with the page.")
     ];

@@ -101,5 +101,7 @@ public class DeploymentConfigurationDto
 
     public string? MinimumSupportedWindowsAppVersion { get; set; }
 
+    public string? MinimumSupportedLinuxAppVersion { get; set; }
+
     public string? MinimumSupportedWebAppVersion { get; set; }
 }

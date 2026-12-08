@@ -181,7 +181,7 @@ public static class LocalizationTourFacts
         [
             new GuideText("You don't have to translate or commit every language. Translate by hand the keys and languages that matter to you, and leave the others missing, or leave a language out of the repository altogether. Every build that publishes runs `bit translate` first, so what ships is complete, and the source stays small."),
             new GuideCode(LocalizationFacts.CdStep),
-            new GuideText("The server, Windows, Android and iOS builds of `.github/workflows/cd-template.yml` each run it, after bit platform's `bit-setup` action installs bit CLI."),
+            new GuideText("The server, Windows, Linux, Android and iOS builds of `.github/workflows/cd-template.yml` each run it, after bit platform's `bit-setup` action installs bit CLI."),
             new GuideCallout(true, "The names must match", "The secret is `OPENAI_APIKEY` (no underscore between API and KEY), and the endpoint is the repository variable `OPENAI_ENDPOINT`. Without a key, `bit translate` only checks, like `--check`, and fails the deploy whenever a `.resx` key is untranslated; leave the secret blank only when every translation is committed.")
         ],
         new("nokey", "You commit only English and Persian and leave OPENAI_APIKEY blank. What does the next deploy do?",
@@ -229,16 +229,16 @@ public static class LocalizationTourFacts
     public static readonly GuideStop Switch = new("switch", "Switching", BitIconName.LocaleLanguage, "Changing the language, and adding one",
         "CultureService.ChangeCulture saves the choice and switches in place where it can; a new language goes in four lists.",
         [
-            new GuideText("The language picker, in the app's menu and in the header of the sign-in pages, calls `CultureService.ChangeCulture`; so does a link the app follows to a URL in another culture. It saves the choice, in the `.AspNetCore.Culture` cookie on the web and in `IStorageService` in the MAUI and Windows apps, then switches:"),
+            new GuideText("The language picker, in the app's menu and in the header of the sign-in pages, calls `CultureService.ChangeCulture`; so does a link the app follows to a URL in another culture. It saves the choice, in the `.AspNetCore.Culture` cookie on the web and in `IStorageService` in the MAUI, Windows and Linux apps, then switches:"),
             new GuideCode(LocalizationFacts.ChangeCulture),
             new GuideTable(["Where", "How it switches"],
             [
                 ["Blazor WebAssembly", "in place, once it has downloaded the language's resources (`_framework/<language>/Boilerplate.Shared.resources`): only the start-up language's are loaded at first. If the download fails, a full reload. A language outside the ICU data the app started with (`icudt_EFIGS`, `icudt_CJK` or `icudt_no_CJK`) is a full reload too, which starts with its data."],
-                ["MAUI and Windows", "in place: the resources ship inside the app."],
+                ["MAUI, Windows and Linux", "in place: the resources ship inside the app."],
                 ["Blazor Server", "a full reload of the page."]
             ]),
             new GuideText("The URL stays truthful: a URL that carries a culture gets the new one (`UriExtensions.GetUrlWithCulture`), and a culture-less URL is left alone, for the next full load to localize, through the redirect on Server.Web, or the stored choice and the system's language elsewhere."),
-            new GuideText("Blazor WebAssembly standalone, MAUI and Windows have no server to redirect them, so they pick their culture as they start: from the URL first, then the stored choice, then the browser's or the system's language (`AppClientCoordinator.ConfigureUISetup` for the in-app part)."),
+            new GuideText("Blazor WebAssembly standalone, MAUI, Windows and Linux have no server to redirect them, so they pick their culture as they start: from the URL first, then the stored choice, then the browser's or the system's language (`AppClientCoordinator.ConfigureUISetup` for the in-app part)."),
             new GuideCode(LocalizationFacts.StartupCulture),
             new GuideText("A new language goes in four places, which can't share code:"),
             new GuideCode(LocalizationFacts.SupportedCultures),

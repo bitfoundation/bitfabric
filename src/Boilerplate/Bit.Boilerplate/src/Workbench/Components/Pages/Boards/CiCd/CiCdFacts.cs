@@ -91,6 +91,7 @@ public static class CiCdFacts
             new("deploy_server", "your server's own runner", "pulls the images, migrates, swaps the containers"),
             //#endif
             new("build_blazor_hybrid_windows", "Windows runner", "an installer that updates itself", IsOff: true),
+            new("build_blazor_hybrid_linux", "Linux runner", "an AppImage that updates itself", IsOff: true),
             new("build_blazor_hybrid_android", "Linux runner", "an .aab for Google Play", IsOff: true),
             new("build_blazor_hybrid_iOS", "macOS runner", "an .ipa for the App Store", IsOff: true)
         ])
@@ -398,7 +399,8 @@ public static class CiCdFacts
         ["`APPLICATION_INSIGHTS_CONNECTION_STRING`", "secret", "The Application Insights resource's connection string. Every app is built with it as `ApplicationInsights:ConnectionString`, the server and the clients alike. Environments can share a resource: each shows as a cloud role of its own, such as `[Production]/serverapi` and `[Test]/serverapi`"],
         //#endif
         ["`ANDROID_RELEASE_*`, `APPSTORE_*`, `IOS_CODE_SIGN_PROVISION`", "secret, variable", "Signing the Android and iOS apps"],
-        ["`CODE_SIGNING_*`, `WINDOWS_UPDATE_FILES_URL`", "secret, variable", "Signing the Windows app, and where it looks for updates"]
+        ["`CODE_SIGNING_*`, `WINDOWS_UPDATE_FILES_URL`", "secret, variable", "Signing the Windows app, and where it looks for updates"],
+        ["`LINUX_UPDATE_FILES_URL`", "variable", "Where the Linux app looks for updates"]
     ];
 
     public static readonly BoardSource[] Sources =

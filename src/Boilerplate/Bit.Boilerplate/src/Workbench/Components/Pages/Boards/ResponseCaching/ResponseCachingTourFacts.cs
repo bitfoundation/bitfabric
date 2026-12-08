@@ -220,7 +220,7 @@ public static class ResponseCachingTourFacts
             new GuideText("`CacheDelegatingHandler` sits in the client's `HttpClient` pipeline. A GET answered with a `max-age` is kept in the app's memory whole: its bytes, status and headers. The next identical request is answered from there synchronously, so no spinner, shimmer or skeleton ever shows: open a page, move on, come back, and it's there at once."),
             new GuideCode(ResponseCachingFacts.Handler),
             new GuideList(
-                "Only outside Development, and only where the client runs in the browser or a Blazor Hybrid app: the web app, Android, iOS and Windows alike, not Blazor Server or pre-rendering.",
+                "Only outside Development, and only where the client runs in the browser or a Blazor Hybrid app: the web app, Android, iOS, macOS, Windows and Linux alike, not Blazor Server or pre-rendering.",
                 "It lives as long as the app runs and is gone when it closes. The browser's own cache keeps going across restarts, but it is asynchronous, so a loading state flashes.",
                 "Each entry is charged its length against the memory budget (stop 10)."),
             new GuideCode(ResponseCachingFacts.CacheKey),

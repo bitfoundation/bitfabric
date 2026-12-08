@@ -50,6 +50,16 @@ public sealed class NativeRun(CliServices cli, ProjectContext project)
             return;
         }
 
+        if (platform is Platform.Linux)
+        {
+            if (await StepAsync(steps, "linux-libraries", "Checking GTK 4 and WebKitGTK 6.0", LinuxLibrariesAsync, cancellationToken))
+            {
+                await steps.RunAsync("run", "Building and starting the Linux app", LinuxAppAsync, cancellationToken);
+            }
+
+            return;
+        }
+
         if (await StepAsync(steps, "build-support", $"Checking {title} build support", (progress, ct) => BuildSupportAsync(platform, progress, ct), cancellationToken) is false)
             return;
 
@@ -284,26 +294,47 @@ public sealed class NativeRun(CliServices cli, ProjectContext project)
             $"cd {ProcessSpec.Quote(project.Directory)} && dotnet {string.Join(' ', arguments.Select(ProcessSpec.Quote))}", serial is null ? null : $"on {serial}");
     }
 
-    public async Task<StepResult> WindowsAppAsync(Action<string> progress, CancellationToken cancellationToken)
+    public Task<StepResult> WindowsAppAsync(Action<string> progress, CancellationToken cancellationToken) => DesktopAppAsync(Platform.Windows, project.WindowsProject, progress, cancellationToken);
+
+    public Task<StepResult> LinuxAppAsync(Action<string> progress, CancellationToken cancellationToken) => DesktopAppAsync(Platform.Linux, project.LinuxProject, progress, cancellationToken);
+
+    private async Task<StepResult> DesktopAppAsync(Platform platform, string app, Action<string> progress, CancellationToken cancellationToken)
     {
-        var windowsProject = project.WindowsProject;
-        string[] arguments = ["build", windowsProject, .. project.BuildProperties.Select(p => $"-p:{p}")];
+        var title = Platforms.Title(platform);
+        string[] arguments = ["build", app, .. project.BuildProperties.Select(p => $"-p:{p}")];
         var built = await Dotnet(arguments, progress, TimeSpan.FromMinutes(60), cancellationToken);
 
         if (built.Succeeded is false)
-            return StepResult.FromProcess(built, "", "Couldn't build the Windows app", $"cd {ProcessSpec.Quote(project.Directory)} && dotnet {string.Join(' ', arguments.Select(ProcessSpec.Quote))}");
+            return StepResult.FromProcess(built, "", $"Couldn't build the {title} app", $"cd {ProcessSpec.Quote(project.Directory)} && dotnet {string.Join(' ', arguments.Select(ProcessSpec.Quote))}");
 
-        var run = new ProcessSpec
-        {
-            FileName = "dotnet",
-            Arguments = ["run", "--project", windowsProject, "--no-build", .. project.BuildProperties.Select(p => $"--property:{p}")],
-            WorkingDirectory = project.Directory,
-            Environment = new Dictionary<string, string?> { ["DOTNET_NOLOGO"] = "1" }
-        };
+        string[] run = ["run", "--project", app, "--no-build", .. project.BuildProperties.Select(p => $"--property:{p}")];
+        var environment = new Dictionary<string, string?> { ["DOTNET_NOLOGO"] = "1" };
+        var followUp = $"cd {ProcessSpec.Quote(project.Directory)} && dotnet {string.Join(' ', run.Select(ProcessSpec.Quote))}";
 
-        return Runner.StartDetached(run)
-            ? StepResult.Succeeded("Started the Windows app")
-            : StepResult.Failed("Couldn't start the Windows app", "dotnet didn't start", $"cd {ProcessSpec.Quote(project.Directory)} && {run.CommandLine}");
+        // Off the terminal, as the Android emulator is, so the app's output doesn't run into the shell and it outlives the terminal
+        var start = cli.Environment.IsWindows
+            ? new ProcessSpec { FileName = "dotnet", Arguments = run, WorkingDirectory = project.Directory, Environment = environment }
+            : new ProcessSpec { FileName = "/bin/sh", Arguments = ["-c", "nohup \"$0\" \"$@\" >/dev/null 2>&1 &", "dotnet", .. run], WorkingDirectory = project.Directory, Environment = environment };
+
+        return Runner.StartDetached(start)
+            ? StepResult.Succeeded($"Started the {title} app")
+            : StepResult.Failed($"Couldn't start the {title} app", "dotnet didn't start", followUp);
+    }
+
+    public async Task<StepResult> LinuxLibrariesAsync(Action<string> progress, CancellationToken cancellationToken)
+    {
+        if (cli.Environment.GetVariable("WAYLAND_DISPLAY") is null && cli.Environment.GetVariable("DISPLAY") is null)
+            return StepResult.Failed("There's no desktop to show the Linux app on", "neither WAYLAND_DISPLAY nor DISPLAY is set", hint: "Run bit run linux in a terminal of your Linux desktop.", resultCode: "linux-display.missing");
+
+        var followUp = $"cd {ProcessSpec.Quote(project.Directory)} && bit setup --platforms linux";
+        var (libraries, commands) = await ToolCatalog.MissingForLinuxAppAsync(Runner, cancellationToken);
+
+        if (libraries.Count > 0)
+            return StepResult.Failed("This machine can't run the Linux app yet", $"{string.Join(" and ", libraries)} {(libraries.Count == 1 ? "isn't" : "aren't")} installed", followUp, resultCode: "linux-libraries.missing");
+
+        return commands.Count > 0
+            ? StepResult.Warning("GTK 4 and WebKitGTK 6.0 are installed", $"{string.Join(" and ", commands)} {(commands.Count == 1 ? "isn't" : "aren't")}: the app keeps its secure storage with secret-tool and opens links with xdg-open", followUp)
+            : StepResult.Succeeded("GTK 4 and WebKitGTK 6.0 are installed");
     }
 
     private string TargetFramework(Platform platform) => $"{project.TargetFrameworkVersion}-{Platforms.MauiTarget(platform)}";

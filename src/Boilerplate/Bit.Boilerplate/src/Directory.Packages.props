@@ -50,6 +50,9 @@
         <PackageVersion Include="Xamarin.GooglePlayServices.Auth.Api.Phone" Version="118.3.1" />
         <PackageVersion Include="Scalar.AspNetCore" Version="3.4.3" />
         <PackageVersion Include="Velopack" Version="1.3.39-g8d2844f" />
+        <PackageVersion Include="Microsoft.Maui.Platforms.Linux.Gtk4" Version="0.1.0-preview.16.26607.2" />
+        <PackageVersion Include="Microsoft.Maui.Platforms.Linux.Gtk4.Essentials" Version="0.1.0-preview.16.26607.2" />
+        <PackageVersion Include="Microsoft.Maui.Platforms.Linux.Gtk4.BlazorWebView" Version="0.1.0-preview.16.26607.2" />
 <!--/+:msbuild-conditional:noEmit -->
         <PackageVersion Include="ModelContextProtocol" Version="2.4.1" />
         <PackageVersion Include="ModelContextProtocol.AspNetCore" Version="2.4.1" />

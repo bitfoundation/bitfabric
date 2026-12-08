@@ -129,7 +129,11 @@ public static class WorkbenchBoardCatalog
         },
         new("deploy", nameof(WorkbenchStrings.DeployBoardTitle), nameof(WorkbenchStrings.DeployBoardSummary), BitIconName.Rocket, typeof(DeployBoard), new(2026, 11, 25), "primary", WorkbenchBoardKind.HowItWorks)
         {
-            Versions = [new(1, "2026-11-26T01:49:26+01:00", nameof(WorkbenchStrings.DeployBoardVersion1))]
+            Versions =
+            [
+                new(1, "2026-11-26T01:49:26+01:00", nameof(WorkbenchStrings.DeployBoardVersion1)),
+                new(2, "2026-12-08T20:00:00+01:00", nameof(WorkbenchStrings.DeployBoardVersion2))
+            ]
         },
         new("add-building", nameof(WorkbenchStrings.SampleFlowBuildings), nameof(WorkbenchStrings.AddBuildingBoardSummary), BitIconName.Flow, typeof(AddBuildingBoard), new(2026, 11, 25), "info", WorkbenchBoardKind.HowItWorks)
         {
@@ -159,11 +163,19 @@ public static class WorkbenchBoardCatalog
         },
         new("localization", "Localization", "How texts, rules and messages reach the user in their language: resx files, the localizer, DTOs, bit translate and the culture in the URL, stop by stop.", BitIconName.Translate, typeof(LocalizationBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
-            Versions = [new(1, "2026-12-05T17:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+            Versions =
+            [
+                new(1, "2026-12-05T17:30:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
+                new(2, "2026-12-08T20:00:00+01:00", "Names the Linux app beside the other native apps.")
+            ]
         },
         new("error-handling", "Exceptions and error handling", "Known and unknown exceptions, what the user sees, WithData and WithExtensionData, WrapHandled and each app's handler, stop by stop.", BitIconName.ErrorBadge, typeof(ErrorHandlingBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
-            Versions = [new(1, "2026-12-05T19:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+            Versions =
+            [
+                new(1, "2026-12-05T19:00:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
+                new(2, "2026-12-08T20:00:00+01:00", "Adds the Linux app, which builds MauiExceptionHandler too.")
+            ]
         },
         new("identity", "ASP.NET Core Identity", "How users sign in and what they may do: the two ways in, JWTs and sessions, roles, features and policies, one-time codes, external providers, Keycloak and OAuth, stop by stop.", BitIconName.Permissions, typeof(IdentityBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
@@ -171,23 +183,36 @@ public static class WorkbenchBoardCatalog
         },
         new("blazor-pages", "Blazor pages, components, styling and navigation", "How a page is built, routed, titled, put in the menus and styled to the theme: the three files, the base classes, PageUrls, AppPageData, scoped SCSS and bit BlazorUI, stop by stop.", BitIconName.Page, typeof(BlazorPagesBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
-            Versions = [new(1, "2026-12-05T19:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+            Versions =
+            [
+                new(1, "2026-12-05T19:30:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
+                new(2, "2026-12-08T20:00:00+01:00", "Names the Linux app beside the other native apps.")
+            ]
         },
         new("dependency-injection", "Dependency injection", "Where each app registers its services: the layers, each app's chain, an implementation per app, AddSessioned and owned services, stop by stop.", BitIconName.Stack, typeof(ServiceRegistrationBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
-            Versions = [new(1, "2026-12-05T20:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+            Versions =
+            [
+                new(1, "2026-12-05T20:00:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
+                new(2, "2026-12-08T20:00:00+01:00", "Adds the Linux app's chain, AddClientLinuxProjectServices, and its column in the table.")
+            ]
         },
         new("configuration", "Configuration (appsettings.json)", "Where each setting lives and which file wins on each app and server: the appsettings files, environments, Development values, settings classes and their validation, stop by stop.", BitIconName.Settings, typeof(ConfigurationBoard), new(2026, 12, 6), "primary", WorkbenchBoardKind.Guide)
         {
             Versions =
             [
                 new(1, "2026-12-05T20:00:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
-                new(2, "2026-12-06T23:00:00+01:00", "The deployed environments' render mode is Blazor Auto, or WebAssembly with the offline database.")
+                new(2, "2026-12-06T23:00:00+01:00", "The deployed environments' render mode is Blazor Auto, or WebAssembly with the offline database."),
+                new(3, "2026-12-08T20:00:00+01:00", "Adds the Linux app, which reads appsettings files of its own.")
             ]
         },
         new("typescript-interop", "TypeScript, the build and JavaScript interop", "How TypeScript and SCSS become app.js and app.css on every build with tsc, esbuild and sass, and how C# and JavaScript call each other, stop by stop.", BitIconName.TypeScriptLanguage, typeof(TypeScriptBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
-            Versions = [new(1, "2026-12-05T20:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+            Versions =
+            [
+                new(1, "2026-12-05T20:30:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
+                new(2, "2026-12-08T20:00:00+01:00", "Names the Linux app, which loads Client.Maui's index.html.")
+            ]
         },
         new("blazor-modes-pwa", "Blazor modes, pre-rendering and PWA", "How the app starts and loads on each platform: the host pages, the Blazor mode, pre-rendering, the service worker's modes and what it caches, stop by stop.", BitIconName.Devices3, typeof(BlazorModesBoard), new(2026, 12, 6), "primary", WorkbenchBoardKind.Guide)
         {
@@ -195,24 +220,41 @@ public static class WorkbenchBoardCatalog
             [
                 new(1, "2026-12-05T20:30:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
                 new(2, "2026-12-06T23:00:00+01:00", "A deployed app runs Blazor Auto, or WebAssembly with the offline database, and the CD compiles its WebAssembly app ahead of time."),
-                new(3, "2026-12-07T12:00:00+01:00", "The WebAssembly app runs on the interpreter; the CD's ahead-of-time compilation is a commented step to turn on.")
+                new(3, "2026-12-07T12:00:00+01:00", "The WebAssembly app runs on the interpreter; the CD's ahead-of-time compilation is a commented step to turn on."),
+                new(4, "2026-12-08T20:00:00+01:00", "Names the Linux app beside the other native apps.")
             ]
         },
         new("force-update", "Force update", "How an app too old for the server is made to update on its very next request: the headers, ForceUpdateMiddleware, SupportedAppVersions, the snack bar and each platform's update, stop by stop.", BitIconName.Download, typeof(ForceUpdateBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
-            Versions = [new(1, "2026-12-05T21:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+            Versions =
+            [
+                new(1, "2026-12-05T21:00:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
+                new(2, "2026-12-08T20:00:00+01:00", "Adds the Linux app: MinimumSupportedLinuxAppVersion and its update through Velopack.")
+            ]
         },
         new("response-caching", "Response caching", "How a page or an api answer is cached in the app's memory, the browser, the CDN edge and the output cache, who may share it, and how a change purges it, stop by stop.", BitIconName.SpeedHigh, typeof(ResponseCachingBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
-            Versions = [new(1, "2026-12-05T21:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+            Versions =
+            [
+                new(1, "2026-12-05T21:00:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
+                new(2, "2026-12-08T20:00:00+01:00", "Names the Linux app beside the other native apps.")
+            ]
         },
         new("logging-telemetry-health", "Logging, OpenTelemetry and health checks", "How the app logs, traces and measures, where its telemetry goes and what is sampled, and how its health checks tell a load balancer and bit Fabric how it is, stop by stop.", BitIconName.Health, typeof(LoggingBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
-            Versions = [new(1, "2026-12-05T21:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+            Versions =
+            [
+                new(1, "2026-12-05T21:00:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
+                new(2, "2026-12-08T20:00:00+01:00", "Adds the Linux app's loggers and its Sentry.")
+            ]
         },
         new("ci-cd", "CI/CD pipeline and environments", "How a change reaches Test and Production: AppEnvironment, the workflows and their tags, CI inside each deployment, the server's and the apps' builds, and each environment's secrets, stop by stop.", BitIconName.BuildQueue, typeof(CiCdBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
-            Versions = [new(1, "2026-12-05T21:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+            Versions =
+            [
+                new(1, "2026-12-05T21:30:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
+                new(2, "2026-12-08T20:00:00+01:00", "Adds the Linux app's job and LINUX_UPDATE_FILES_URL.")
+            ]
         },
         new("automated-testing", "Automated testing (Unitigration tests)", "How the tests run the real app and fake only what they must: the test server, AppClient, Playwright, bUnit, unit tests, running them and CI, stop by stop.", BitIconName.TestBeaker, typeof(TestingBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
@@ -220,31 +262,55 @@ public static class WorkbenchBoardCatalog
         },
         new("agent-skills", "Available Agent Skills", "Which of the project's skills fits a task, how the agent picks one, ai-dlc and the skills its phases call, and where a skill lives, stop by stop.", BitIconName.Robot, typeof(AgentSkillsBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
-            Versions = [new(1, "2026-12-05T21:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+            Versions =
+            [
+                new(1, "2026-12-05T21:30:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
+                new(2, "2026-12-08T20:00:00+01:00", "run-app runs the Linux app too.")
+            ]
         },
         new("project-files", "The project's root files", "What each file at the root does: .editorconfig, global.json, the solutions, Directory.Build.props and Directory.Packages.props, bit clean, git, the IDEs, the AI tools, bit.json, the workflows and the dev container, stop by stop.", BitIconName.FabricFolder, typeof(ProjectFilesBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
-            Versions = [new(1, "2026-12-05T22:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+            Versions =
+            [
+                new(1, "2026-12-05T22:00:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
+                new(2, "2026-12-08T20:00:00+01:00", "Adds Client.Linux to the solution, and the Linux constant it defines.")
+            ]
         },
         new("aspire", ".NET Aspire", "How the app host runs and wires everything the app needs: its resources, WithReference and WaitFor, run and publish modes, the dashboard, the database tools, containers between runs and publishing, stop by stop.", BitIconName.Org, typeof(AspireBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
             Versions = [new(1, "2026-12-05T22:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
         },
-        new("maui-blazor-hybrid", ".NET MAUI and Blazor Hybrid", "How the project's pages become Android, iOS, macOS and Windows apps: running them, MauiProgram, BlazorWebView and its version, each app's services, app links, the store version and Client.Windows, stop by stop.", BitIconName.Devices3, typeof(BlazorHybridBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        new("maui-blazor-hybrid", ".NET MAUI and Blazor Hybrid", "How the project's pages become Android, iOS, macOS, Windows and Linux apps: running them, MauiProgram, BlazorWebView and its version, each app's services, app links, the store version, Client.Windows and Client.Linux, stop by stop.", BitIconName.Devices3, typeof(BlazorHybridBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
-            Versions = [new(1, "2026-12-05T22:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+            Versions =
+            [
+                new(1, "2026-12-05T22:30:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
+                new(2, "2026-12-08T20:00:00+01:00", "Adds the Linux app, Client.Linux: how it builds Client.Maui's files on GTK 4, running it, and what it doesn't have yet.")
+            ]
         },
         new("messaging", MessagingFacts.Title, MessagingFacts.Summary, BitIconName.Message, typeof(MessagingBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
-            Versions = [new(1, "2026-12-05T23:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+            Versions =
+            [
+                new(1, "2026-12-05T23:00:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
+                new(2, "2026-12-08T20:00:00+01:00", "Adds the Linux app, which has no push notifications yet.")
+            ]
         },
         new("in-app-dev-tools", "In-app dev tools (bit BevTools)", "How to open the app's own developer tools on any device and what they show: the ways in, where it runs, its panels, the App tab's report and buttons, and a tab of your own, stop by stop.", BitIconName.Bug, typeof(DevToolsBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
-            Versions = [new(1, "2026-12-05T23:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+            Versions =
+            [
+                new(1, "2026-12-05T23:00:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
+                new(2, "2026-12-08T20:00:00+01:00", "Names the Linux app beside the other native apps.")
+            ]
         },
         new("webauthn", "WebAuthn and passwordless sign-in", "How users sign in with a passkey on the web and in the apps: the credential table, IWebAuthnService, Blazor Hybrid's local server, enrolling, signing in, elevated access, Fido2NetLib and the relying party, stop by stop.", BitIconName.Fingerprint, typeof(WebAuthnBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
-            Versions = [new(1, "2026-12-05T23:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+            Versions =
+            [
+                new(1, "2026-12-05T23:00:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
+                new(2, "2026-12-08T20:00:00+01:00", "Adds the Linux app, which hands a passkey to the default browser, as on Windows and macOS.")
+            ]
         },
         //#if (database == "PostgreSQL" || database == "SqlServer")
         //#if (module == "Admin" || module == "Sales")

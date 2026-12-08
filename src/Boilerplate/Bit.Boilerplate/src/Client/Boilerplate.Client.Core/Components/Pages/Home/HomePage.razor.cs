@@ -61,7 +61,7 @@ public partial class HomePage
     private (string Number, string Label)[] Numbers =>
     [
         ("350+", Localizer[nameof(AppStrings.HomeNumberFeatures)]),
-        ("5", Localizer[nameof(AppStrings.HomeNumberPlatforms)]),
+        ("6", Localizer[nameof(AppStrings.HomeNumberPlatforms)]),
         ("100%", Localizer[nameof(AppStrings.HomeNumberYours)])
     ];
 

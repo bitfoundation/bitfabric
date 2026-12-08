@@ -99,6 +99,7 @@ public partial class DevMcpDiagnosticTools
                 MinimumSupportedIosAppVersion = settings.GetEnforcedMinimumAppVersion(AppPlatformType.Ios),
                 MinimumSupportedMacOSAppVersion = settings.GetEnforcedMinimumAppVersion(AppPlatformType.MacOS),
                 MinimumSupportedWindowsAppVersion = settings.GetEnforcedMinimumAppVersion(AppPlatformType.Windows),
+                MinimumSupportedLinuxAppVersion = settings.GetEnforcedMinimumAppVersion(AppPlatformType.Linux),
                 MinimumSupportedWebAppVersion = settings.GetEnforcedMinimumAppVersion(AppPlatformType.Web)
             }
         });

@@ -17,11 +17,12 @@ public static class WebAuthnTourFacts
                 ["Android", "fingerprint, face unlock, PIN"],
                 ["iOS", "Touch ID, Face ID, passcode"],
                 ["Windows", "Windows Hello: fingerprint, face recognition, PIN"],
-                ["macOS", "Touch ID, password"]
+                ["macOS", "Touch ID, password"],
+                ["Linux", "what the browser offers: a phone nearby, a security key"]
             ]),
             new GuideText("Face ID is Apple's: it isn't there on Android."),
             new GuideVisual(WebAuthnVisuals.Map),
-            new GuideText("The pages never call WebAuthn themselves: they ask `IWebAuthnService`, which each app implements its own way. In the browser that's one call. In the Android, iOS, macOS and Windows apps (Blazor Hybrid), WebAuthn won't run inside the WebView, so the ceremony is handed to a small page in a real browser (stops 4 and 5). Either way the server's side is the same two controllers, Fido2NetLib and one table."),
+            new GuideText("The pages never call WebAuthn themselves: they ask `IWebAuthnService`, which each app implements its own way. In the browser that's one call. In the Android, iOS, macOS, Windows and Linux apps (Blazor Hybrid), WebAuthn won't run inside the WebView, so the ceremony is handed to a small page in a real browser (stops 4 and 5). Either way the server's side is the same two controllers, Fido2NetLib and one table."),
             new GuideList(
                 "To make a passkey is a registration, or attestation: the device answers with its new public key.",
                 "To use one is an assertion: the device answers with a signature over the server's challenge.")
@@ -71,7 +72,7 @@ public static class WebAuthnTourFacts
             new GuideTable(["App", "Implementation", "Reaches WebAuthn through", "Available when"], WebAuthnFacts.Implementations),
             new GuideText("The web app's is three one-line calls to bit Butil, which wraps `navigator.credentials.create()` and `get()`:"),
             new GuideCode(WebAuthnFacts.WebService),
-            new GuideText("Each app registers its own in its `Program.Services.cs` (`MauiProgram.Services.cs` on MAUI), as `IWebAuthnService`, so the pages and `AuthManager` never know which one they got. `MauiWebAuthnService` and `WindowsWebAuthnService` carry a `[mirror]` comment: a change to one goes to the other.")
+            new GuideText("Each app registers its own in its `Program.Services.cs` (`MauiProgram.Services.cs` on MAUI, which the Linux app runs too), as `IWebAuthnService`, so the pages and `AuthManager` never know which one they got. `MauiWebAuthnService` and `WindowsWebAuthnService` carry a `[mirror]` comment: a change to one goes to the other.")
         ],
         new("cleared", "A user cleared the browser's site data. The sign-in page no longer shows the passkey button, though their passkey is still on the server and the device. Why?",
         [
@@ -84,7 +85,7 @@ public static class WebAuthnTourFacts
         "WebAuthn needs a domain-like origin; the WebView has an IP, so the ceremony runs on localhost in a browser.",
         [
             new GuideText("WebAuthn ties every passkey to the origin's host, its relying party id, and browsers refuse an IP address as one. Blazor Hybrid's WebView serves the app from an IP-based origin (`0.0.0.1`), so `navigator.credentials` fails there. External sign-in has the same problem."),
-            new GuideText("So the Android, iOS, macOS and Windows apps start a small HTTP server inside the app, on `http://localhost:<a free port>`, and open a lightweight page from it in a browser outside the WebView. That page has a proper origin, runs the ceremony and posts the answer back to the app, which has been awaiting a `TaskCompletionSource` all along."),
+            new GuideText("So the Android, iOS, macOS, Windows and Linux apps start a small HTTP server inside the app, on `http://localhost:<a free port>`, and open a lightweight page from it in a browser outside the WebView. That page has a proper origin, runs the ceremony and posts the answer back to the app, which has been awaiting a `TaskCompletionSource` all along."),
             new GuideVisual(WebAuthnVisuals.Hybrid),
             new GuideCode(WebAuthnFacts.MauiCreate),
             new GuideText("The server works out the relying party from the caller's origin (stop 9), and on Blazor Hybrid that has to be the local server's, not the WebView's. So every WebAuthn call there carries `?origin=http://localhost:<port>`: getting the options, sending the answer, signing in, elevating."),
@@ -101,10 +102,10 @@ public static class WebAuthnTourFacts
     public static readonly GuideStop LocalServer = new("local-server", "Local server", BitIconName.Server, "The local server and web-interop-app.html",
         "A loopback server, a one-time token, a page with only app.js, and a browser that comes and goes.",
         [
-            new GuideText("`ILocalHttpServer` is the loopback server: `EnsureStarted()` picks a free port with a `TcpListener` and starts EmbedIO, a small HTTP server embedded in the app, and gives back the port. `MauiLocalHttpServer` and `WindowsLocalHttpServer` implement it (another `[mirror]` pair); the web app's `NoOpLocalHttpServer` does nothing."),
+            new GuideText("`ILocalHttpServer` is the loopback server: `EnsureStarted()` picks a free port with a `TcpListener` and starts EmbedIO, a small HTTP server embedded in the app, and gives back the port. `MauiLocalHttpServer`, which the Linux app builds too, and `WindowsLocalHttpServer` implement it (another `[mirror]` pair); the web app's `NoOpLocalHttpServer` does nothing."),
             new GuideTable(["Endpoint", "Carries", "Guarded by"], WebAuthnFacts.LocalEndpoints),
             new GuideCallout(true, "Why the token", "A POST with no custom headers needs no CORS preflight, so any page the user has open could call these endpoints once it guessed the port. The local server's `WithCors` only limits which pages may read its answers. So each process makes a random `SessionToken`, the app puts it in the page's address, and the WebAuthn endpoints answer 403 without it."),
-            new GuideText("`web-interop-app.html` lives in `Client.Web/wwwroot`, and `Client.Maui` and `Client.Windows` link that same file. It loads only `bit-butil.js` and `app.js`, not Blazor, and runs `WebInteropApp` (`Scripts/WebInteropApp.ts`), which reads `actionName` from its address:"),
+            new GuideText("`web-interop-app.html` lives in `Client.Web/wwwroot`, and `Client.Maui`, `Client.Windows` and `Client.Linux` link that same file. It loads only `bit-butil.js` and `app.js`, not Blazor, and runs `WebInteropApp` (`Scripts/WebInteropApp.ts`), which reads `actionName` from its address:"),
             new GuideCode(WebAuthnFacts.InteropScript),
             new GuideList(
                 "`GetWebAuthnCredential` does the same with `GetWebAuthnCredentialOptions` and `WebAuthnCredential`.",

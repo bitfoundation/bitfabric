@@ -197,7 +197,7 @@ public static class LoggingFacts
     public static readonly string[][] ExporterSettings =
     [
         ["`OTEL_EXPORTER_OTLP_ENDPOINT`", "Logs, traces and metrics over OTLP: the Aspire dashboard, Datadog, New Relic and the like. `OTEL_EXPORTER_OTLP_PROTOCOL` is `grpc`, `http/protobuf` (the default) or `http/json`; `OTEL_EXPORTER_OTLP_HEADERS` carries an API key."],
-        ["`Belemetry:OtlpEndpoint`", "Where the page and the Windows, Android and iOS apps post over OTLP/HTTP when the servers' endpoint is out of their reach. Only an absolute http(s) address without user info, since every visitor's browser can read it."],
+        ["`Belemetry:OtlpEndpoint`", "Where the page and the native apps post over OTLP/HTTP when the servers' endpoint is out of their reach. Only an absolute http(s) address without user info, since every visitor's browser can read it."],
         //#if (appInsights == true)
         ["`ApplicationInsights:ConnectionString`", "Logs, traces and metrics to Azure Application Insights."],
         //#endif

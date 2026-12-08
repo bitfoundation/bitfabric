@@ -3,7 +3,7 @@ namespace Boilerplate.Shared.Infrastructure.Services;
 
 /// <summary>
 /// Unlike ASP.NET Core, which allows environment configuration via environment variables, 
-/// Android, iOS, Windows, and macOS do not support the exact same concept. 
+/// Android, iOS, Windows, macOS and Linux apps do not support the exact same concept. 
 /// To maintain consistency, we introduced <see cref="AppEnvironment"/>.
 /// The environment name is synchronized with ASP.NET Core environment's name in the API, Blazor Server, and Blazor WebAssembly (WASM).
 /// Additionally, in Blazor Hybrid, it stays in sync with the build configuration (Debug, Release).

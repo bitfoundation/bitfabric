@@ -37,6 +37,8 @@ public static class ForceUpdateFacts
     public const string WindowsUpdateServiceFile = "src/Client/Boilerplate.Client.Windows/Infrastructure/Services/WindowsAppUpdateService.cs";
     public const string WindowsSettingsFile = "src/Client/Boilerplate.Client.Windows/appsettings.json";
     public const string WindowsProgramFile = "src/Client/Boilerplate.Client.Windows/Program.cs";
+    public const string LinuxUpdateServiceFile = "src/Client/Boilerplate.Client.Linux/Infrastructure/Services/LinuxAppUpdateService.cs";
+    public const string LinuxSettingsFile = "src/Client/Boilerplate.Client.Linux/appsettings.json";
     public const string MauiUpdateServiceFile = "src/Client/Boilerplate.Client.Maui/Infrastructure/Services/MauiAppUpdateService.cs";
     public const string CiFile = ".github/workflows/ci.yml";
     public const string CdFile = ".github/workflows/cd-template.yml";
@@ -93,6 +95,9 @@ public static class ForceUpdateFacts
             "The app does it all."),
         new(BitIconName.WindowsLogo, "Windows", "WindowsAppUpdateService",
             ["asks Velopack for a release at WindowsUpdate:FilesUrl", "downloads it", "applies it and restarts the app"],
+            "The app does it all, once FilesUrl is set."),
+        new(BitIconName.TVMonitor, "Linux", "LinuxAppUpdateService",
+            ["asks Velopack for a release at LinuxUpdate:FilesUrl", "downloads it", "applies it and restarts the app"],
             "The app does it all, once FilesUrl is set."),
         new(BitIconName.CellPhone, "Android, iOS and macOS", "MauiAppUpdateService",
             ["opens the app's page in Google Play, the App Store or the Mac App Store"],
@@ -177,10 +182,11 @@ public static class ForceUpdateFacts
             "MinimumSupportedIosAppVersion": null,
             "MinimumSupportedMacOSAppVersion": null,
             "MinimumSupportedWindowsAppVersion": null,
+            "MinimumSupportedLinuxAppVersion": null,
             "MinimumSupportedWebAppVersion": null,
             "MinimumSupportedAppVersion_Comment": "A value wins. Empty: a client is supported unless its major version is behind the server's."
         },
-        """, [2, 3, 4, 5, 6]);
+        """, [2, 3, 4, 5, 6, 7]);
 
     public static readonly GuideExcerpt SettingsClass = new(ServerApiSettingsFile, """
         public Version ServerVersion { get; set; } = typeof(ServerApiSettings).Assembly.GetName().Version!;
@@ -200,11 +206,11 @@ public static class ForceUpdateFacts
                 AppPlatformType.MacOS => MinimumSupportedMacOSAppVersion,
                 AppPlatformType.Windows => MinimumSupportedWindowsAppVersion,
                 AppPlatformType.Web => MinimumSupportedWebAppVersion,
-                AppPlatformType.Linux => null, // No Linux client ships a minimum version.
+                AppPlatformType.Linux => MinimumSupportedLinuxAppVersion,
                 _ => throw new ArgumentOutOfRangeException(nameof(platformType), platformType, null)
             };
         }
-        """, [1, 5, 18]);
+        """, [1, 5, 11]);
 
     public static readonly GuideExcerpt NotSupported = new(ExceptionFile, """
         public partial class ClientNotSupportedException : BadRequestException
@@ -405,6 +411,8 @@ public static class ForceUpdateFacts
         new(WindowsUpdateServiceFile),
         new(WindowsSettingsFile),
         new(WindowsProgramFile),
+        new(LinuxUpdateServiceFile),
+        new(LinuxSettingsFile),
         new(MauiUpdateServiceFile),
         new(CiFile),
         new(CdFile),

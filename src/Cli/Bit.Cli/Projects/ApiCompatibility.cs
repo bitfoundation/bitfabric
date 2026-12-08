@@ -20,7 +20,7 @@ public sealed partial class ApiCompatibility(CliServices cli, ProjectContext pro
 
     public const string VersionOption = "--version";
 
-    public static readonly (string Key, string Title)[] Platforms = [("Android", "Android"), ("Ios", "iOS"), ("MacOS", "macOS"), ("Windows", "Windows"), ("Web", "web")];
+    public static readonly (string Key, string Title)[] Platforms = [("Android", "Android"), ("Ios", "iOS"), ("MacOS", "macOS"), ("Windows", "Windows"), ("Linux", "Linux"), ("Web", "web")];
 
     // A property declared in one allOf branch and required in another is reported as a required one, at warning level.
     public const string SeverityLevels = "response-optional-property-removed ERR\nresponse-required-property-removed ERR\n";
@@ -84,6 +84,7 @@ public sealed partial class ApiCompatibility(CliServices cli, ProjectContext pro
     public (SupportedAppVersions? Supported, string? Problem) ReadSupportedAppVersions(Version serverVersion)
     {
         var minimums = Platforms.ToDictionary(p => p.Key, _ => (string?)null);
+        var named = new HashSet<string>();
 
         foreach (var file in new[] { SettingsFile, Path.Combine(ServerApiDirectory, "appsettings.Production.json") })
         {
@@ -101,6 +102,7 @@ public sealed partial class ApiCompatibility(CliServices cli, ProjectContext pro
                 {
                     if (Property(section, $"MinimumSupported{key}AppVersion") is { } value)
                     {
+                        named.Add(key);
                         minimums[key] = value.ValueKind is JsonValueKind.String ? value.GetString() : null;
                     }
                 }
@@ -113,7 +115,8 @@ public sealed partial class ApiCompatibility(CliServices cli, ProjectContext pro
 
         var platforms = new List<(string, Version)>();
 
-        foreach (var (key, title) in Platforms)
+        // A platform the settings don't name is one the project ships no app for, such as a project without the Linux app.
+        foreach (var (key, title) in Platforms.Where(p => named.Contains(p.Key)))
         {
             if (string.IsNullOrWhiteSpace(minimums[key]))
             {
@@ -129,7 +132,7 @@ public sealed partial class ApiCompatibility(CliServices cli, ProjectContext pro
             }
         }
 
-        return (new SupportedAppVersions(platforms.Min(p => p.Item2)!, platforms), null);
+        return (new SupportedAppVersions(platforms.Count > 0 ? platforms.Min(p => p.Item2)! : new Version(serverVersion.Major, 0, 0), platforms), null);
     }
 
     private static JsonElement? Property(JsonElement element, string name) => element.ValueKind is JsonValueKind.Object

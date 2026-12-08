@@ -552,7 +552,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Ga naar vandaag</value>
   </data>
   <data name="HomeMessage" xml:space="preserve">
-    <value>Alles wat u ziet werkt al, op web, Android, iOS, Windows en macOS. Maak het van uzelf en publiceer het.</value>
+    <value>Alles wat u ziet werkt al, op web, Android, iOS, Windows, macOS en Linux. Maak het van uzelf en publiceer het.</value>
   </data>
   <data name="HomePageTitle" xml:space="preserve">
     <value>Home</value>
@@ -591,7 +591,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
       <value>De code, de database en de server zijn van begin af aan van u, dus er valt niets te exporteren.</value>
     </data>
   <data name="DescriptionMetaTagValue" xml:space="preserve">
-    <value>Boilerplate, op web, Android, iOS, Windows en macOS, waarin alles al werkt.</value>
+    <value>Boilerplate, op web, Android, iOS, Windows, macOS en Linux, waarin alles al werkt.</value>
   </data>
   <data name="NewPassword" xml:space="preserve">
     <value>Nieuw wachtwoord</value>

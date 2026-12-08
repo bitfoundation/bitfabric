@@ -57,13 +57,13 @@ public static class AgentSkillsTourFacts
             [
                 ["`scaffold-entity`", "a new CRUD entity whose fields, rules and screens are settled. Example: `/scaffold-entity Product with Name, Price and CategoryId`"],
                 ["`write-tests`", "a change needs a test, or a test fails and the reason isn't obvious. Example: `/write-tests cover the order cancellation rules`"],
-                ["`run-app`", "you want to see a change in the running app, on the web, Windows or Android. Example: `/run-app and show me the orders page on a phone`"],
+                ["`run-app`", "you want to see a change in the running app, on the web, Windows, Android or Linux. Example: `/run-app and show me the orders page on a phone`"],
                 ["`review`", "before a pull request: the branch's changes against the project's conventions. Example: `/review`"]
             ]),
             new GuideList(
                 "`scaffold-entity` builds every layer at once: the entity, its EF Core configuration and migration, the DTO, the Mapperly mapper, the controller and its shared interface, the pages, the navigation, the permission and the tests. It is a recipe, not a lifecycle: under ai-dlc its steps become tasks of the plan.",
                 "`write-tests` picks the kind of test a change needs - an integration test through the app's api clients, a UI test in a real browser, a bUnit test or a plain unit test - and first runs the tests once, so a failure that was already there isn't blamed on the change.",
-                "`run-app` waits until the app is ready, signs in with the seeded account, drives the web app, and the Windows and Android apps through their WebView's remote debugging, and reads the browser console, the server's logs and the emails the app sends. The Workbench is `workbench`'s.",
+                "`run-app` waits until the app is ready, signs in with the seeded account, drives the web app, and the Windows and Android apps through their WebView's remote debugging, runs the Linux app, and reads the browser console, the server's logs and the emails the app sends. The Workbench is `workbench`'s.",
                 "`review` compares the branch with `main` (`git diff origin/main...HEAD`), or a pull request's diff, and reports findings with their file and line. It never changes code. In Claude Code it runs in a context of its own (`context: fork` in its stub).")
         ],
         new("fields", "You need a Product entity, but its fields and screens aren't decided yet. Where do you start?",

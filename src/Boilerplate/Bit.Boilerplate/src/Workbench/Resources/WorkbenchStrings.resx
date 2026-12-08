@@ -5372,6 +5372,9 @@
     <data name="DeployBoardVersion1" xml:space="preserve">
         <value>First version: from your changes to your users, drawn for this project.</value>
     </data>
+    <data name="DeployBoardVersion2" xml:space="preserve">
+        <value>Adds the Linux app, an AppImage that updates itself.</value>
+    </data>
     <data name="PaymentsBoardTitle" xml:space="preserve">
         <value>Taking payments</value>
     </data>
@@ -5569,6 +5572,9 @@
     </data>
     <data name="DeployAppWindows" xml:space="preserve">
         <value>An installer that updates itself</value>
+    </data>
+    <data name="DeployAppLinux" xml:space="preserve">
+        <value>An AppImage that updates itself</value>
     </data>
     <data name="DeployAppAndroid" xml:space="preserve">
         <value>Ready for Google Play</value>

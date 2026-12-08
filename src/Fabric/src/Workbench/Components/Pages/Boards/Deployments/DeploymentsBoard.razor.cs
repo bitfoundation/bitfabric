@@ -41,7 +41,7 @@ public partial class DeploymentsBoard
     [
         new($"{all.Length}", "deployments"),
         new($"{all.Where(d => d.Factors.Contains("serverSide") || d.Factors.Contains("clientSide")).Select(d => d.Address).Distinct().Count()}", "web sites"),
-        new($"{all.Count(d => d.Factors.Contains("windows") || d.Factors.Contains("android") || d.Factors.Contains("ios"))}", "native apps"),
+        new($"{all.Count(d => d.Factors.Contains("windows") || d.Factors.Contains("linux") || d.Factors.Contains("android") || d.Factors.Contains("ios"))}", "native apps"),
         new($"{all.Count(d => d.Factors.Contains("net11"))}", "on .NET 11"),
     ];
 

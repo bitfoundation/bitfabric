@@ -31,6 +31,8 @@ public static class ServiceRegistrationFacts
     public const string IosFile = "src/Client/Boilerplate.Client.Maui/Platforms/iOS/Extensions/IIosServiceCollectionExtensions.cs";
     public const string MacFile = "src/Client/Boilerplate.Client.Maui/Platforms/MacCatalyst/Extensions/IMacServiceCollectionExtensions.cs";
     public const string MauiWindowsFile = "src/Client/Boilerplate.Client.Maui/Platforms/Windows/Extensions/IWindowsServiceCollectionExtensions.cs";
+    public const string LinuxFile = "src/Client/Boilerplate.Client.Linux/Infrastructure/Extensions/ILinuxServiceCollectionExtensions.cs";
+    public const string LinuxProgramFile = "src/Client/Boilerplate.Client.Linux/Program.cs";
     public const string StatusPageServiceFile = "src/Client/Boilerplate.Client.Core/Infrastructure/Services/StatusPageService.cs";
     public const string StatusPageNoticeFile = "src/Client/Boilerplate.Client.Core/Components/Layout/StatusPageNotice.razor.cs";
     public const string TodoPageFile = "src/Client/Boilerplate.Client.Core/Components/Pages/TodoPage.razor.cs";
@@ -104,7 +106,7 @@ public static class ServiceRegistrationFacts
     public static readonly GuideExcerpt ClientCoreServices = new(ClientCoreFile, """
         public IServiceCollection AddClientCoreProjectServices(IConfiguration configuration)
         {
-            // Services being registered here can get injected in client side (WebAssembly, Android, iOS, Windows and macOS) + server side (during pre-rendering and Blazor Server)
+            // Services being registered here can get injected in client side (WebAssembly, Android, iOS, Windows, macOS and Linux) + server side (during pre-rendering and Blazor Server)
             services.AddSharedProjectServices(configuration);
 
             services.AddTransient<IPrerenderStateService, NoOpPrerenderStateService>();
@@ -351,7 +353,8 @@ public static class ServiceRegistrationFacts
         ["iOS", "`iOSPushNotificationService`", "`IIosServiceCollectionExtensions.cs`"],
         ["macOS", "`MacCatalystPushNotificationService`", "`IMacServiceCollectionExtensions.cs`"],
         ["Windows (MAUI)", "`WindowsPushNotificationService`, in Client.Maui", "`IWindowsServiceCollectionExtensions.cs`"],
-        ["Windows Forms", "`WindowsPushNotificationService`, in Client.Windows", "Client.Windows' `Program.Services.cs`"]
+        ["Windows Forms", "`WindowsPushNotificationService`, in Client.Windows", "Client.Windows' `Program.Services.cs`"],
+        ["Linux", "`LinuxPushNotificationService`, in Client.Linux", "Client.Linux's `ILinuxServiceCollectionExtensions.cs`"]
     ];
     //#else
     //#if (IsInsideProjectTemplate == true)
@@ -364,7 +367,7 @@ public static class ServiceRegistrationFacts
     public static readonly string[][] PlatformExample =
     [
         ["Web (the browser, and the server while it prerenders)", "`WebStorageService`", "`AddClientWebProjectServices`, Client.Web's `Program.Services.cs`"],
-        ["Android, iOS, macOS and Windows (MAUI)", "`MauiStorageService`", "`MauiProgram.Services.cs`"],
+        ["Android, iOS, macOS and Windows (MAUI), and Linux", "`MauiStorageService`", "`MauiProgram.Services.cs`"],
         ["Windows Forms", "`WindowsStorageService`", "Client.Windows' `Program.Services.cs`"]
     ];
     //#if (IsInsideProjectTemplate == true)
@@ -424,6 +427,14 @@ public static class ServiceRegistrationFacts
             new(2, "AddClientMauiProjectMacCatalystServices()", MacFile, "only in the macOS build, last: " + PlatformAdds, PlatformLayer),
             new(2, "AddClientMauiProjectWindowsServices()", MauiWindowsFile, "only in the Windows build, last: " + PlatformAdds, PlatformLayer)
         ]),
+        new("linux", "Linux", "the Linux app, Client.Linux, which builds the MAUI app's code",
+        [
+            new(0, "Program.CreateMauiApp", LinuxProgramFile, "calls MauiProgram.CreateMauiApp(), the MAUI app's own, which calls builder.ConfigureServices()", AppLayer),
+            new(1, "ConfigureServices()", MauiFile, "MAUI's own, without the store updates and MAUI's web view, which Linux registers its own way", AppLayer),
+            new(2, "AddClientCoreProjectServices()", ClientCoreFile, "every client's: theme, culture, the sessioned services and the typed api clients", ClientLayer),
+            new(3, "AddSharedProjectServices()", SharedFile, "everyone's: settings, TimeProvider, the authorization policies, localization and the memory cache", SharedLayer),
+            new(2, "AddClientLinuxProjectServices()", LinuxFile, "last, in place of a platform's: " + LinuxAdds, PlatformLayer)
+        ]),
         new("windows", "Windows Forms", "the Windows app, Client.Windows",
         [
             new(0, "Program.Main", WindowsProgramFile, "calls services.AddClientWindowsProjectServices(configuration)", AppLayer),
@@ -446,6 +457,7 @@ public static class ServiceRegistrationFacts
     private const string PushOnServer = " and push notifications";
     private const string AndroidAdds = "its WebOTP service and push notifications";
     private const string PlatformAdds = "push notifications";
+    private const string LinuxAdds = "the GTK web view, Velopack's updates, and a push notification service not written yet";
     //#else
     //#if (IsInsideProjectTemplate == true)
     /*
@@ -453,36 +465,38 @@ public static class ServiceRegistrationFacts
     private const string PushOnServer = "";
     private const string AndroidAdds = "its WebOTP service";
     private const string PlatformAdds = "nothing yet, the place for what only this platform needs";
+    private const string LinuxAdds = "the GTK web view and Velopack's updates";
     //#if (IsInsideProjectTemplate == true)
     */
     //#endif
     //#endif
 
     // ---- Which registrations each app runs, the guide's matrix.
-    public static readonly string[] MatrixHead = ["Registered in", "Web, browser", "Web, server", "MAUI", "Windows Forms", "Server.Api"];
+    public static readonly string[] MatrixHead = ["Registered in", "Web, browser", "Web, server", "MAUI", "Linux", "Windows Forms", "Server.Api"];
 
     public static readonly string[][] Matrix =
     [
-        ["`AddSharedProjectServices`", "✓", "✓", "✓", "✓", "✓"],
-        ["`AddClientCoreProjectServices`", "✓", "✓", "✓", "✓", "–"],
-        ["Client.Web's `AddClientWebProjectServices`", "✓", "✓", "–", "–", "–"],
-        ["Client.Web's `ConfigureServices`", "✓", "–", "–", "–", "–"],
-        ["`MauiProgram.Services.cs`", "–", "–", "✓", "–", "–"],
-        ["MAUI's per platform files", "–", "–", "its platform's", "–", "–"],
-        ["Client.Windows' `Program.Services.cs`", "–", "–", "–", "✓", "–"],
-        ["`AddServerSharedServices`", "–", "✓", "–", "–", "✓"],
+        ["`AddSharedProjectServices`", "✓", "✓", "✓", "✓", "✓", "✓"],
+        ["`AddClientCoreProjectServices`", "✓", "✓", "✓", "✓", "✓", "–"],
+        ["Client.Web's `AddClientWebProjectServices`", "✓", "✓", "–", "–", "–", "–"],
+        ["Client.Web's `ConfigureServices`", "✓", "–", "–", "–", "–", "–"],
+        ["`MauiProgram.Services.cs`", "–", "–", "✓", "✓", "–", "–"],
+        ["MAUI's per platform files", "–", "–", "its platform's", "–", "–", "–"],
+        ["Client.Linux's `AddClientLinuxProjectServices`", "–", "–", "–", "✓", "–", "–"],
+        ["Client.Windows' `Program.Services.cs`", "–", "–", "–", "–", "✓", "–"],
+        ["`AddServerSharedServices`", "–", "✓", "–", "–", "–", "✓"],
         //#if (api == "Integrated")
-        ["Server.Api's `Program.Services.cs`", "–", "✓", "–", "–", "✓"],
+        ["Server.Api's `Program.Services.cs`", "–", "✓", "–", "–", "–", "✓"],
         //#else
         //#if (IsInsideProjectTemplate == true)
         /*
         //#endif
-        ["Server.Api's `Program.Services.cs`", "–", "–", "–", "–", "✓"],
+        ["Server.Api's `Program.Services.cs`", "–", "–", "–", "–", "–", "✓"],
         //#if (IsInsideProjectTemplate == true)
         */
         //#endif
         //#endif
-        ["Server.Web's `Program.Services.cs`", "–", "✓", "–", "–", "–"]
+        ["Server.Web's `Program.Services.cs`", "–", "✓", "–", "–", "–", "–"]
     ];
 
     //#if (api == "Integrated")
@@ -511,6 +525,8 @@ public static class ServiceRegistrationFacts
         new(IosFile),
         new(MacFile),
         new(MauiWindowsFile),
+        new(LinuxProgramFile),
+        new(LinuxFile),
         new(WindowsFile),
         new(StatusPageServiceFile),
         new(StatusPageNoticeFile),

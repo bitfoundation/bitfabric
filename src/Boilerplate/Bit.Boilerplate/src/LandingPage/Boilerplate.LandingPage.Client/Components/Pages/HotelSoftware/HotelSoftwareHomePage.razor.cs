@@ -80,7 +80,7 @@ public partial class HotelSoftwareHomePage
                 {
                     ["@type"] = "SoftwareApplication",
                     ["name"] = site.Name,
-                    ["operatingSystem"] = "Web, Windows, iPadOS",
+                    ["operatingSystem"] = "Web, Windows, Linux, iPadOS",
                     ["applicationCategory"] = "BusinessApplication",
                     ["description"] = H[nameof(HotelSoftwareStrings.HomeDescription)].Value,
                     ["url"] = url

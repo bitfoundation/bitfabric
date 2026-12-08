@@ -50,7 +50,7 @@ public static class MessagingTourFacts
         "Publish a message with a payload; every handler subscribed to its name runs.",
         [
             new GuideText("`PubSubService` passes a message from whoever publishes it to every handler subscribed to its name. A snack bar shows a message any service asks for, and a component refreshes on news from anywhere, without either holding a reference to the other."),
-            new GuideText("There is one per user session: one per browser tab or Blazor Server circuit on the web, one for the whole app in MAUI and Windows. A message never reaches another tab by itself."),
+            new GuideText("There is one per user session: one per browser tab or Blazor Server circuit on the web, one for the whole app in MAUI, Windows and Linux. A message never reaches another tab by itself."),
             new GuideCode(MessagingFacts.Publish),
             new GuideCode(MessagingFacts.Subscribe),
             new GuideList(
@@ -284,12 +284,13 @@ public static class MessagingTourFacts
                 ["Android", "Firebase Cloud Messaging"],
                 ["iOS", "Apple Push Notification service (APNs)"],
                 ["macOS (the Mac Catalyst app)", "APNs, with the same settings as iOS"],
-                ["Windows", "nothing yet: both Windows apps' `WindowsPushNotificationService` throws `NotImplementedException`, and `IsAvailable` is false, so the device never subscribes"]
+                ["Windows", "nothing yet: both Windows apps' `WindowsPushNotificationService` throws `NotImplementedException`, and `IsAvailable` is false, so the device never subscribes"],
+                ["Linux", "nothing yet: `LinuxPushNotificationService` throws `NotImplementedException` the same way, so the device never subscribes"]
             ]),
             new GuideVisual(MessagingVisuals.PushFlow),
             new GuideText("Notifications are off on a device until the user turns them on with the switch in the app menu. The choice is kept on the device and covers push and the server's in-app messages alike; turning it on asks for the platform's permission, subscribes, and the server answers with a welcome notification that proves the setup works."),
             new GuideCode(MessagingFacts.NotificationSwitch),
-            new GuideText("`IPushNotificationService` has an implementation per platform: `WebPushNotificationService`, `AndroidPushNotificationService`, `iOSPushNotificationService`, `MacCatalystPushNotificationService` and `WindowsPushNotificationService`. Their base subscribes on every change of user, and only while the device has opted in:"),
+            new GuideText("`IPushNotificationService` has an implementation per platform: `WebPushNotificationService`, `AndroidPushNotificationService`, `iOSPushNotificationService`, `MacCatalystPushNotificationService`, `WindowsPushNotificationService` and `LinuxPushNotificationService`. Their base subscribes on every change of user, and only while the device has opted in:"),
             new GuideCode(MessagingFacts.ClientSubscribe),
             new GuideList(
                 "The push endpoints take anonymous calls, and are rate limited.",
@@ -415,7 +416,7 @@ public static class MessagingTourFacts
         new(BitIconName.Org, "AppClientCoordinator starts the channels and moves them to each new user in PropagateAuthState."),
         new(BitIconName.Ringer, "Butil's Notification shows one from the running app; act on its click with ShowTracked."),
         //#if (notification == true)
-        new(BitIconName.Send, "RequestPush with a filter, an app-relative PageUrl, to devices that opted in; Windows has none."),
+        new(BitIconName.Send, "RequestPush with a filter, an app-relative PageUrl, to devices that opted in; Windows and Linux have none."),
         new(BitIconName.Settings, "bit pipeline stores each platform's credentials; development uses user secrets."),
         new(BitIconName.TestBeaker, "Test all four states of the app, on every platform."),
         //#endif
