@@ -163,6 +163,69 @@
   <data name="It ships as approved. Writing its automated tests now." xml:space="preserve">
     <value>It ships as approved. Writing its automated tests now.</value>
   </data>
+  <data name="Waiting for the license from bitfabric.co. bit saves it in the project as soon as it's made." xml:space="preserve">
+    <value>Waiting for the license from bitfabric.co. bit saves it in the project as soon as it's made.</value>
+  </data>
+  <data name="Open the page again" xml:space="preserve">
+    <value>Open the page again</value>
+  </data>
+  <data name="The project has its license" xml:space="preserve">
+    <value>The project has its license</value>
+  </data>
+  <data name="bit saved it in the project's bit.json." xml:space="preserve">
+    <value>bit saved it in the project's bit.json.</value>
+  </data>
+  <data name="That license doesn't check out" xml:space="preserve">
+    <value>That license doesn't check out</value>
+  </data>
+  <data name="Get a new one on the same page." xml:space="preserve">
+    <value>Get a new one on the same page.</value>
+  </data>
+  <data name="No license came in 10 minutes" xml:space="preserve">
+    <value>No license came in 10 minutes</value>
+  </data>
+  <data name="Press the button again once bitfabric.co has made it." xml:space="preserve">
+    <value>Press the button again once bitfabric.co has made it.</value>
+  </data>
+  <data name="Your project's free trial ends on {0}." xml:space="preserve">
+    <value>Your project's free trial ends on {0}.</value>
+  </data>
+  <data name="Your project's free trial has ended." xml:space="preserve">
+    <value>Your project's free trial has ended.</value>
+  </data>
+  <data name="Your project's license ends on {0}." xml:space="preserve">
+    <value>Your project's license ends on {0}.</value>
+  </data>
+  <data name="Your project's license ended on {0}." xml:space="preserve">
+    <value>Your project's license ended on {0}.</value>
+  </data>
+  <data name="Your project's license has ended." xml:space="preserve">
+    <value>Your project's license has ended.</value>
+  </data>
+  <data name="This project has no license yet." xml:space="preserve">
+    <value>This project has no license yet.</value>
+  </data>
+  <data name="Get its license before then: sign in on bitfabric.co, and it's made for this project." xml:space="preserve">
+    <value>Get its license before then: sign in on bitfabric.co, and it's made for this project.</value>
+  </data>
+  <data name="Renew it before then on bitfabric.co." xml:space="preserve">
+    <value>Renew it before then on bitfabric.co.</value>
+  </data>
+  <data name="bit keeps working until {0}. Renew it on bitfabric.co." xml:space="preserve">
+    <value>bit keeps working until {0}. Renew it on bitfabric.co.</value>
+  </data>
+  <data name="bit's commands stop until it's renewed. Renew it on bitfabric.co." xml:space="preserve">
+    <value>bit's commands stop until it's renewed. Renew it on bitfabric.co.</value>
+  </data>
+  <data name="bit's commands stop until it has its license. Sign in on bitfabric.co, and it's made for this project." xml:space="preserve">
+    <value>bit's commands stop until it has its license. Sign in on bitfabric.co, and it's made for this project.</value>
+  </data>
+  <data name="Renew it, free" xml:space="preserve">
+    <value>Renew it, free</value>
+  </data>
+  <data name="Get its free license" xml:space="preserve">
+    <value>Get its free license</value>
+  </data>
   <data name="Settings" xml:space="preserve">
     <value>Settings</value>
   </data>
@@ -316,8 +379,8 @@
   <data name="Paste it into your AI's chat with {0}." xml:space="preserve">
     <value>Paste it into your AI's chat with {0}.</value>
   </data>
-  <data name="Built into VS Code: it's the sign-in VS Code offered when it opened. Signs in with GitHub, which has a free plan with monthly limits." xml:space="preserve">
-    <value>Built into VS Code: it's the sign-in VS Code offered when it opened. Signs in with GitHub, which has a free plan with monthly limits.</value>
+  <data name="Built into VS Code. Signs in with GitHub, which has a free plan with monthly limits." xml:space="preserve">
+    <value>Built into VS Code. Signs in with GitHub, which has a free plan with monthly limits.</value>
   </data>
   <data name="Signs in with a paid Claude plan, Pro or higher." xml:space="preserve">
     <value>Signs in with a paid Claude plan, Pro or higher.</value>

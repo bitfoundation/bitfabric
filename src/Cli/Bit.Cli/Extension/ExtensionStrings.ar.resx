@@ -163,6 +163,69 @@
   <data name="It ships as approved. Writing its automated tests now." xml:space="preserve">
     <value>سيُنفَّذ كما وافقت عليه. أكتب اختباراته الآلية الآن.</value>
   </data>
+  <data name="Waiting for the license from bitfabric.co. bit saves it in the project as soon as it's made." xml:space="preserve">
+    <value>في انتظار الترخيص من bitfabric.co. يحفظه bit في المشروع فور إصداره.</value>
+  </data>
+  <data name="Open the page again" xml:space="preserve">
+    <value>افتح الصفحة مرة أخرى</value>
+  </data>
+  <data name="The project has its license" xml:space="preserve">
+    <value>حصل المشروع على ترخيصه</value>
+  </data>
+  <data name="bit saved it in the project's bit.json." xml:space="preserve">
+    <value>حفظه bit في ملف bit.json الخاص بالمشروع.</value>
+  </data>
+  <data name="That license doesn't check out" xml:space="preserve">
+    <value>هذا الترخيص غير صالح</value>
+  </data>
+  <data name="Get a new one on the same page." xml:space="preserve">
+    <value>احصل على ترخيص جديد من الصفحة نفسها.</value>
+  </data>
+  <data name="No license came in 10 minutes" xml:space="preserve">
+    <value>لم يصل أي ترخيص خلال 10 دقائق</value>
+  </data>
+  <data name="Press the button again once bitfabric.co has made it." xml:space="preserve">
+    <value>اضغط الزر مرة أخرى بعد أن يُصدره bitfabric.co.</value>
+  </data>
+  <data name="Your project's free trial ends on {0}." xml:space="preserve">
+    <value>تنتهي الفترة التجريبية المجانية لمشروعك في {0}.</value>
+  </data>
+  <data name="Your project's free trial has ended." xml:space="preserve">
+    <value>انتهت الفترة التجريبية المجانية لمشروعك.</value>
+  </data>
+  <data name="Your project's license ends on {0}." xml:space="preserve">
+    <value>ينتهي ترخيص مشروعك في {0}.</value>
+  </data>
+  <data name="Your project's license ended on {0}." xml:space="preserve">
+    <value>انتهى ترخيص مشروعك في {0}.</value>
+  </data>
+  <data name="Your project's license has ended." xml:space="preserve">
+    <value>انتهى ترخيص مشروعك.</value>
+  </data>
+  <data name="This project has no license yet." xml:space="preserve">
+    <value>لا يملك هذا المشروع ترخيصًا بعد.</value>
+  </data>
+  <data name="Get its license before then: sign in on bitfabric.co, and it's made for this project." xml:space="preserve">
+    <value>احصل على ترخيصه قبل ذلك: سجّل الدخول في bitfabric.co، ويُصدر الترخيص لهذا المشروع.</value>
+  </data>
+  <data name="Renew it before then on bitfabric.co." xml:space="preserve">
+    <value>جدّده قبل ذلك في bitfabric.co.</value>
+  </data>
+  <data name="bit keeps working until {0}. Renew it on bitfabric.co." xml:space="preserve">
+    <value>يستمر bit في العمل حتى {0}. جدّده في bitfabric.co.</value>
+  </data>
+  <data name="bit's commands stop until it's renewed. Renew it on bitfabric.co." xml:space="preserve">
+    <value>تتوقف أوامر bit حتى يتم تجديده. جدّده في bitfabric.co.</value>
+  </data>
+  <data name="bit's commands stop until it has its license. Sign in on bitfabric.co, and it's made for this project." xml:space="preserve">
+    <value>تتوقف أوامر bit حتى يحصل المشروع على ترخيصه. سجّل الدخول في bitfabric.co، ويُصدر الترخيص لهذا المشروع.</value>
+  </data>
+  <data name="Renew it, free" xml:space="preserve">
+    <value>جدّده مجانًا</value>
+  </data>
+  <data name="Get its free license" xml:space="preserve">
+    <value>احصل على ترخيصه المجاني</value>
+  </data>
   <data name="Settings" xml:space="preserve">
     <value>الإعدادات</value>
   </data>
@@ -316,8 +379,8 @@
   <data name="Paste it into your AI's chat with {0}." xml:space="preserve">
     <value>الصقه في محادثة ذكائك الاصطناعي باستخدام {0}.</value>
   </data>
-  <data name="Built into VS Code: it's the sign-in VS Code offered when it opened. Signs in with GitHub, which has a free plan with monthly limits." xml:space="preserve">
-    <value>مدمج في VS Code: إنه تسجيل الدخول الذي عرضه عليك VS Code عند فتحه. تسجّل الدخول عبر GitHub، الذي لديه خطة مجانية بحدود شهرية.</value>
+  <data name="Built into VS Code. Signs in with GitHub, which has a free plan with monthly limits." xml:space="preserve">
+    <value>مدمج في VS Code. يسجّل الدخول عبر GitHub، الذي يقدّم خطة مجانية بحدود شهرية.</value>
   </data>
   <data name="Signs in with a paid Claude plan, Pro or higher." xml:space="preserve">
     <value>تسجّل الدخول بخطة Claude مدفوعة، Pro أو أعلى.</value>

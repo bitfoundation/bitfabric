@@ -83,6 +83,18 @@ public class ExtensionTests
     }
 
     [TestMethod]
+    public void CopilotsChat_Should_BeHiddenUnlessTheUserPickedItOrChoseThemselves()
+    {
+        var fresh = new VsCodeState { IsKnown = true };
+
+        Assert.IsTrue(AiCatalog.HidesCopilot(null, fresh));
+        Assert.IsTrue(AiCatalog.HidesCopilot("claude", fresh));
+        Assert.IsFalse(AiCatalog.HidesCopilot("copilot", fresh));
+        Assert.IsFalse(AiCatalog.HidesCopilot(null, fresh with { ChatDisabledSet = true }), "The user's own setting stays.");
+        Assert.IsFalse(AiCatalog.HidesCopilot(null, new VsCodeState()), "Not before VS Code says what it has.");
+    }
+
+    [TestMethod]
     public void TheAi_Should_BeThePickOrElseTheFirstInstalled()
     {
         var unknown = new VsCodeState();

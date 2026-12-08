@@ -1,5 +1,6 @@
 ﻿using System.Text.Json;
 using Bit.BlazorUI;
+using Bit.Cli.Trust;
 using Microsoft.Extensions.Localization;
 
 namespace Bit.Cli.Extension;
@@ -12,7 +13,7 @@ public sealed record ExtensionNotice(string Title, string? Body, BitColor Color)
 /// What the pages ask VS Code to do through the extension (See <see cref="VsCodeHost"/>), and what each one tells the user
 /// it did. One per page, so each page's notices show on it.
 /// </summary>
-public sealed class ExtensionActions(VsCodeHost host, ExtensionProject project, IStringLocalizer<ExtensionStrings> localizer)
+public sealed class ExtensionActions(CliServices cli, VsCodeHost host, ExtensionProject project, IStringLocalizer<ExtensionStrings> localizer)
 {
     private readonly HashSet<string> installing = new(StringComparer.OrdinalIgnoreCase);
 
@@ -22,8 +23,14 @@ public sealed class ExtensionActions(VsCodeHost host, ExtensionProject project, 
 
     public bool IsInstalling(AiOption ai) => installing.Contains(ai.Key);
 
-    public void Pick(AiOption ai)
+    /// <summary>Makes <paramref name="ai"/> the user's AI; Copilot's chat comes back into VS Code when it was hidden.</summary>
+    public async Task PickAsync(AiOption ai)
     {
+        if (ai.BuiltIn && host.State.ChatDisabled)
+        {
+            await ChangeSettingAsync(AiCatalog.DisableAiFeatures, false);
+        }
+
         project.PickedAi = ai.Key;
         Changed?.Invoke();
     }
@@ -42,6 +49,7 @@ public sealed class ExtensionActions(VsCodeHost host, ExtensionProject project, 
             if (Read(result, "installed") is true)
             {
                 project.PickedAi = ai.Key;
+                TrustTheProject(ai);
                 Notify(new(localizer["{0} is installed", ai.Name], localizer["Sign in to it when it asks."], BitColor.Success));
             }
             else
@@ -53,6 +61,25 @@ public sealed class ExtensionActions(VsCodeHost host, ExtensionProject project, 
         {
             installing.Remove(ai.Key);
             Changed?.Invoke();
+        }
+    }
+
+    /// <summary>
+    /// Trusts the project's folder for an AI just installed, as <c>bit new</c> does for those already on the computer, so
+    /// its first chat doesn't ask whether to trust it. It runs nowhere yet, so its settings file may not exist.
+    /// </summary>
+    private void TrustTheProject(AiOption ai)
+    {
+        TrustWriter? writer = ai.Key switch
+        {
+            "claude" => new ClaudeCodeTrust(),
+            "codex" => new CodexTrust(),
+            _ => null
+        };
+
+        if (writer?.Trust(new TrustContext(cli.Environment, cli.Runner), project.WorkingTree ?? project.Folder, beforeItsFirstRun: true) is { } outcome)
+        {
+            cli.Log.Write($"{outcome.Tool}: {outcome.Kind} {outcome.Detail}");
         }
     }
 

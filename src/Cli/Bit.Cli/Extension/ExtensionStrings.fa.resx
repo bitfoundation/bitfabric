@@ -163,6 +163,69 @@
   <data name="It ships as approved. Writing its automated tests now." xml:space="preserve">
     <value>همون‌طور که تأیید شد ساخته می‌شه. الان دارم تست‌های خودکارش رو می‌نویسم.</value>
   </data>
+  <data name="Waiting for the license from bitfabric.co. bit saves it in the project as soon as it's made." xml:space="preserve">
+    <value>منتظر لایسنس از bitfabric.co هستیم. bit به محض ساخته شدن، آن را در پروژه ذخیره می‌کند.</value>
+  </data>
+  <data name="Open the page again" xml:space="preserve">
+    <value>باز کردن دوباره‌ی صفحه</value>
+  </data>
+  <data name="The project has its license" xml:space="preserve">
+    <value>پروژه لایسنسش را گرفت</value>
+  </data>
+  <data name="bit saved it in the project's bit.json." xml:space="preserve">
+    <value>bit آن را در bit.json پروژه ذخیره کرد.</value>
+  </data>
+  <data name="That license doesn't check out" xml:space="preserve">
+    <value>این لایسنس معتبر نیست</value>
+  </data>
+  <data name="Get a new one on the same page." xml:space="preserve">
+    <value>از همان صفحه یک لایسنس تازه بگیرید.</value>
+  </data>
+  <data name="No license came in 10 minutes" xml:space="preserve">
+    <value>در ۱۰ دقیقه هیچ لایسنسی نرسید</value>
+  </data>
+  <data name="Press the button again once bitfabric.co has made it." xml:space="preserve">
+    <value>وقتی bitfabric.co آن را ساخت، دوباره دکمه را بزنید.</value>
+  </data>
+  <data name="Your project's free trial ends on {0}." xml:space="preserve">
+    <value>دوره‌ی آزمایشی رایگان پروژه‌تان {0} تمام می‌شود.</value>
+  </data>
+  <data name="Your project's free trial has ended." xml:space="preserve">
+    <value>دوره‌ی آزمایشی رایگان پروژه‌تان تمام شده است.</value>
+  </data>
+  <data name="Your project's license ends on {0}." xml:space="preserve">
+    <value>لایسنس پروژه‌تان {0} تمام می‌شود.</value>
+  </data>
+  <data name="Your project's license ended on {0}." xml:space="preserve">
+    <value>لایسنس پروژه‌تان {0} تمام شد.</value>
+  </data>
+  <data name="Your project's license has ended." xml:space="preserve">
+    <value>لایسنس پروژه‌تان تمام شده است.</value>
+  </data>
+  <data name="This project has no license yet." xml:space="preserve">
+    <value>این پروژه هنوز لایسنس ندارد.</value>
+  </data>
+  <data name="Get its license before then: sign in on bitfabric.co, and it's made for this project." xml:space="preserve">
+    <value>پیش از آن لایسنسش را بگیرید: در bitfabric.co وارد شوید تا برای همین پروژه ساخته شود.</value>
+  </data>
+  <data name="Renew it before then on bitfabric.co." xml:space="preserve">
+    <value>پیش از آن، در bitfabric.co تمدیدش کنید.</value>
+  </data>
+  <data name="bit keeps working until {0}. Renew it on bitfabric.co." xml:space="preserve">
+    <value>bit تا {0} کار می‌کند. در bitfabric.co تمدیدش کنید.</value>
+  </data>
+  <data name="bit's commands stop until it's renewed. Renew it on bitfabric.co." xml:space="preserve">
+    <value>تا تمدید نشود، دستورهای bit کار نمی‌کنند. در bitfabric.co تمدیدش کنید.</value>
+  </data>
+  <data name="bit's commands stop until it has its license. Sign in on bitfabric.co, and it's made for this project." xml:space="preserve">
+    <value>تا پروژه لایسنسش را نگیرد، دستورهای bit کار نمی‌کنند. در bitfabric.co وارد شوید تا برای همین پروژه ساخته شود.</value>
+  </data>
+  <data name="Renew it, free" xml:space="preserve">
+    <value>تمدید رایگان</value>
+  </data>
+  <data name="Get its free license" xml:space="preserve">
+    <value>گرفتن لایسنس رایگان</value>
+  </data>
   <data name="Settings" xml:space="preserve">
     <value>تنظیمات</value>
   </data>
@@ -316,8 +379,8 @@
   <data name="Paste it into your AI's chat with {0}." xml:space="preserve">
     <value>آن را با {0} در چت AI خود بچسبانید.</value>
   </data>
-  <data name="Built into VS Code: it's the sign-in VS Code offered when it opened. Signs in with GitHub, which has a free plan with monthly limits." xml:space="preserve">
-    <value>داخل خود VS Code است: همان ورودی است که VS Code موقع باز شدن پیشنهاد داد. با GitHub وارد می‌شوید که یک پلن رایگان با سقف ماهانه دارد.</value>
+  <data name="Built into VS Code. Signs in with GitHub, which has a free plan with monthly limits." xml:space="preserve">
+    <value>داخل خود VS Code است. با GitHub وارد می‌شوید که یک پلن رایگان با سقف ماهانه دارد.</value>
   </data>
   <data name="Signs in with a paid Claude plan, Pro or higher." xml:space="preserve">
     <value>با یک پلن پولی Claude وارد می‌شوید، Pro یا بالاتر.</value>

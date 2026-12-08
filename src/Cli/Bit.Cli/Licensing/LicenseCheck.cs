@@ -192,17 +192,14 @@ public sealed class LicenseCheck(CliServices cli)
 
         cli.Console.Error.MarkupLine("[grey]bit waits here for the license, and goes on once it's issued. Ctrl+C stops it.[/]");
 
-        var server = new LicenseServer(Options, cli.Log);
         var waited = Stopwatch.StartNew();
 
         while (waited.Elapsed < Options.WaitLimit)
         {
             await Task.Delay(Options.PollInterval, cancellationToken);
 
-            if (await server.ClaimAsync(code, cancellationToken) is not { } document)
+            if (await ClaimAsync(bitJson, cancellationToken) is not { } status)
                 continue;
-
-            var status = await EvaluateAsync(bitJson, document, cancellationToken, given: true);
 
             if (status.Stops)
             {
@@ -210,7 +207,6 @@ public sealed class LicenseCheck(CliServices cli)
                 return false;
             }
 
-            bitJson.SetLicense(document);
             cli.Console.Error.MarkupLine($"[green]{cli.Console.OkSymbol}[/] {Markup.Escape($"Got the project's license and saved it in bit.json. {Describe(status)}")}");
 
             return true;
@@ -219,6 +215,25 @@ public sealed class LicenseCheck(CliServices cli)
         cli.Console.Error.MarkupLine(Markup.Escape($"No license came in {(int)Options.WaitLimit.TotalMinutes} minutes. Run the command again once it's issued, or save it with: bit license <license>"));
 
         return false;
+    }
+
+    /// <summary>
+    /// Asks bit Fabric once for the license issued with this bit's code: null while there is none yet. One that checks out
+    /// is saved in bit.json.
+    /// </summary>
+    public async Task<LicenseStatus?> ClaimAsync(BitJsonFile bitJson, CancellationToken cancellationToken)
+    {
+        if (await new LicenseServer(Options, cli.Log).ClaimAsync(code, cancellationToken) is not { } document)
+            return null;
+
+        var status = await EvaluateAsync(bitJson, document, cancellationToken, given: true);
+
+        if (status.Stops is false)
+        {
+            bitJson.SetLicense(document);
+        }
+
+        return status;
     }
 
     private enum CommitPlace

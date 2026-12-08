@@ -137,6 +137,9 @@ public sealed record VsCodeState
     /// <summary>VS Code's <c>chat.disableAIFeatures</c>, which turns its built-in chat, Copilot's, off.</summary>
     public bool ChatDisabled { get; init; }
 
+    /// <summary>Whether the user's settings set <c>chat.disableAIFeatures</c> either way, rather than leaving VS Code's default.</summary>
+    public bool ChatDisabledSet { get; init; }
+
     /// <summary>win32, darwin or linux.</summary>
     public string Platform { get; init; } = OperatingSystem.IsWindows() ? "win32" : OperatingSystem.IsMacOS() ? "darwin" : "linux";
 

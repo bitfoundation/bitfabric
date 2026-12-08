@@ -40,7 +40,7 @@ public static class ExtensionCommand
 
         var installProject = new Option<string?>(ProjectOptions.ProjectName) { Description = "The project whose recommended extensions to install too. Default: the current folder.", HelpName = "folder" };
 
-        var install = new Command("install", "Install bit's VS Code extension into VS Code, with the extensions the project recommends, Claude Code and Codex among them.")
+        var install = new Command("install", "Install bit's VS Code extension into VS Code, with the extensions the project recommends, Codex among them.")
         {
             installProject
         };

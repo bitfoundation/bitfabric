@@ -3,6 +3,7 @@ using System.Net;
 using System.Security.Cryptography;
 using Bit.BlazorUI;
 using Bit.Cli.Extension.Components;
+using Bit.Cli.Infrastructure;
 using Microsoft.AspNetCore.DataProtection;
 
 namespace Bit.Cli.Extension;
@@ -23,11 +24,18 @@ public static class ExtensionServer
         var host = new VsCodeHost(output);
         var project = new ExtensionProject(cli, folder);
 
+        var hidingCopilot = 0;
+
         host.Changed += () =>
         {
             if (host.State.TelemetryLevel is "off")
             {
                 cli.Telemetry.Mute();
+            }
+
+            if (host.State.IsKnown && Interlocked.Exchange(ref hidingCopilot, 1) == 0)
+            {
+                _ = HideCopilotOnceAsync(cli, host);
             }
         };
 
@@ -60,6 +68,7 @@ public static class ExtensionServer
         builder.Services.AddSingleton(project);
         builder.Services.AddSingleton(new HttpClient());
         builder.Services.AddSingleton<WorkbenchFinder>();
+        builder.Services.AddSingleton<ExtensionLicense>();
         builder.Services.AddScoped<ExtensionActions>();
 
         await using var app = builder.Build();
@@ -96,6 +105,18 @@ public static class ExtensionServer
         await app.StopAsync(CancellationToken.None);
 
         return CliApp.ExitOk;
+    }
+
+    /// <summary>The first time bit's extension runs in a VS Code, which the extension keeps for it, as VS Code has its own Copilot.</summary>
+    private static async Task HideCopilotOnceAsync(CliServices cli, VsCodeHost host)
+    {
+        var first = await host.RequestAsync("firstTime", new { key = "copilotHidden" });
+
+        if (first is { ValueKind: System.Text.Json.JsonValueKind.Object } answer && answer.TryGetProperty("first", out var value) && value.ValueKind is System.Text.Json.JsonValueKind.True
+            && AiCatalog.HidesCopilot(CliSettings.Load(cli.Environment).Ai, host.State))
+        {
+            await host.RequestAsync("setting", new { section = AiCatalog.DisableAiFeatures, value = true });
+        }
     }
 
     /// <summary>Ends with the extension host's process, in case standard input stays open after it.</summary>

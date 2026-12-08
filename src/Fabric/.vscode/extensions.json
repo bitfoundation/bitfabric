@@ -1,7 +1,6 @@
 {
     "recommendations": [
         "ms-dotnettools.csharp",
-        "Anthropic.claude-code",
         "openai.chatgpt",
         "EditorConfig.EditorConfig",
         "microsoft-aspire.aspire-vscode",

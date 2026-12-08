@@ -59,7 +59,7 @@
                                 <BitButton Variant="BitVariant.Outline" OnClick="() => Actions.OpenChatAsync(ai)">@L["Open its chat"]</BitButton>
                             }
                         }
-                        else if (installed)
+                        else if (installed || ai.BuiltIn)
                         {
                             <BitButton Variant="BitVariant.Outline" OnClick="() => Pick(ai)">@L["Use {0}", ai.Name]</BitButton>
                         }

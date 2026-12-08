@@ -1,0 +1,7 @@
+::deep .license {
+    margin-bottom: 1rem;
+}
+
+.waiting {
+    color: var(--bit-clr-fg-sec);
+}

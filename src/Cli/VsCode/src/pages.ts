@@ -121,12 +121,25 @@ function shell(webview: vscode.Webview, page: string): string {
 html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: transparent; }
 iframe { display: block; width: 100%; height: 100vh; border: 0; visibility: hidden; }
 iframe.loaded { visibility: visible; }
-#starting { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-family: var(--vscode-font-family); font-size: var(--vscode-font-size); color: var(--vscode-descriptionForeground); }
+#starting { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
 #starting.gone { display: none; }
+.grid { position: relative; width: 80px; height: 80px; }
+.grid i { position: absolute; width: 16px; height: 16px; border-radius: 50%; background: var(--vscode-progressBar-background, var(--vscode-textLink-foreground, #1276c6)); animation: blink 1.2s linear infinite; }
+.grid i:nth-child(1) { top: 8px; left: 8px; animation-delay: 0s; }
+.grid i:nth-child(2) { top: 8px; left: 32px; animation-delay: -0.4s; }
+.grid i:nth-child(3) { top: 8px; left: 56px; animation-delay: -0.8s; }
+.grid i:nth-child(4) { top: 32px; left: 8px; animation-delay: -0.4s; }
+.grid i:nth-child(5) { top: 32px; left: 32px; animation-delay: -0.8s; }
+.grid i:nth-child(6) { top: 32px; left: 56px; animation-delay: -1.2s; }
+.grid i:nth-child(7) { top: 56px; left: 8px; animation-delay: -0.8s; }
+.grid i:nth-child(8) { top: 56px; left: 32px; animation-delay: -1.2s; }
+.grid i:nth-child(9) { top: 56px; left: 56px; animation-delay: -1.6s; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+@media (prefers-reduced-motion: reduce) { .grid i { animation: none; } }
 </style>
 </head>
 <body>
-<div id="starting" role="status">${escape(vscode.l10n.t('Starting bit…'))}</div>
+<div id="starting" role="status" aria-label="${escape(vscode.l10n.t('Starting bit…'))}"><div class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 <iframe id="page" title="bit" allow="clipboard-write"></iframe>
 <script nonce="${nonce}">
 const vscode = acquireVsCodeApi();

@@ -20,7 +20,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     log.info(`The project is in ${folder}; VS Code started this extension ${process.uptime().toFixed(1)} s after its extension host`);
 
     let pages: Pages | undefined;
-    const server = new BitServer(folder, request => handle(request, pages!), log);
+    const server = new BitServer(folder, request => handle(request, pages!, context), log);
     pages = new Pages(server, context.extensionUri, log);
 
     // bit starts first, since its pages are what the window waits for.
@@ -119,7 +119,8 @@ const allowedCommands = new Set(['workbench.action.configureLocale', 'workbench.
 const allowedSettings: Record<string, (value: unknown) => boolean> = {
     'window.zoomLevel': value => typeof value === 'number' && value >= -8 && value <= 8,
     'files.autoSave': value => value === 'off' || value === 'afterDelay',
-    'editor.wordWrap': value => value === 'off' || value === 'on'
+    'editor.wordWrap': value => value === 'off' || value === 'on',
+    'chat.disableAIFeatures': value => typeof value === 'boolean'
 };
 
 const watchedSettings = [...Object.keys(allowedSettings), 'workbench.colorTheme'];
@@ -135,6 +136,7 @@ function state(): object {
         language: vscode.env.language,
         telemetryLevel: vscode.env.isTelemetryEnabled ? vscode.workspace.getConfiguration('telemetry').get<string>('telemetryLevel') ?? 'all' : 'off',
         chatDisabled: vscode.workspace.getConfiguration('chat').get<boolean>('disableAIFeatures') ?? false,
+        chatDisabledSet: vscode.workspace.getConfiguration().inspect('chat.disableAIFeatures')?.globalValue !== undefined,
         platform: process.platform,
         remoteName: vscode.env.remoteName ?? null,
         extensions: vscode.extensions.all.map(e => e.id.toLowerCase()),
@@ -145,7 +147,7 @@ function state(): object {
     };
 }
 
-async function handle(request: BitRequest, pages: Pages): Promise<unknown> {
+async function handle(request: BitRequest, pages: Pages, context: vscode.ExtensionContext): Promise<unknown> {
     const params = request.params ?? {};
     const text = (name: string) => typeof params[name] === 'string' ? params[name] as string : '';
 
@@ -167,6 +169,12 @@ async function handle(request: BitRequest, pages: Pages): Promise<unknown> {
         case 'openTab':
             pages.openTab();
             return { opened: true };
+        case 'firstTime': {
+            const key = `firstTime:${text('key')}`;
+            const first = !context.globalState.get<boolean>(key);
+            await context.globalState.update(key, true);
+            return { first };
+        }
         case 'command':
             if (!allowedCommands.has(text('command'))) {
                 return { error: `bit's pages can't run ${text('command')}` };

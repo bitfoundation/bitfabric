@@ -1047,7 +1047,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
     /// <summary>Whether bit's own VS Code extension is in VS Code, so its bit tab opens in place of README.md.</summary>
     private bool hasBitExtension;
 
-    /// <summary>The extensions the project recommends, Claude Code and Codex among them, and bit's own from bit's package.</summary>
+    /// <summary>The extensions the project recommends, Codex among them, and bit's own from bit's package.</summary>
     public async Task<StepResult> VsCodeExtensionsAsync(Action<string> progress, CancellationToken cancellationToken)
     {
         var recommended = await RecommendedExtensionsAsync(progress, cancellationToken);

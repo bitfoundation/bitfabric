@@ -20,9 +20,9 @@ public partial class AiPicker
         }
     }
 
-    private void Pick(AiOption ai)
+    private async Task Pick(AiOption ai)
     {
-        Actions.Pick(ai);
+        await Actions.PickAsync(ai);
         isChanging = false;
     }
 

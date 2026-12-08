@@ -26,6 +26,20 @@ public class TrustTests
     }
 
     [TestMethod]
+    public void AnAiJustInstalled_Should_BeTrustedBeforeItsFirstRun()
+    {
+        using var host = new TestHost();
+        var context = new TrustContext(host.Environment, host.Runner);
+        var folder = ProjectFolder(host);
+
+        Assert.AreEqual(TrustResultKind.Trusted, new ClaudeCodeTrust().Trust(context, folder, beforeItsFirstRun: true).Kind);
+        Assert.AreEqual(TrustResultKind.Trusted, new CodexTrust().Trust(context, folder, beforeItsFirstRun: true).Kind);
+
+        Assert.AreEqual(TrustResultKind.AlreadyTrusted, new ClaudeCodeTrust().Trust(context, folder).Kind, "Its settings file is there now, so it counts as installed.");
+        Assert.AreEqual(TrustResultKind.AlreadyTrusted, new CodexTrust().Trust(context, folder).Kind);
+    }
+
+    [TestMethod]
     public void ClaudeCode_Should_TrustEveryKeyItLooksUpAndKeepEverythingElse()
     {
         using var host = new TestHost();

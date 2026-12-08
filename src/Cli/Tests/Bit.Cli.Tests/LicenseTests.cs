@@ -40,6 +40,31 @@ public class LicenseTests
     }
 
     [TestMethod]
+    public async Task TheVsCodePagesNotice_Should_StayQuietForTwoWeeks_ThenSayWhenTheTrialEnds()
+    {
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var project = await LicensedProject.CreateAsync(now: issued.AddDays(13));
+        project.SaveLicense(project.Sign("trial", issued, issued.AddDays(30)));
+        var cli = project.Host.Services;
+        using var license = new Extension.ExtensionLicense(cli, new Extension.ExtensionProject(cli, project.Directory));
+
+        await license.RefreshAsync();
+        Assert.IsNull(license.Notice, "A trial says nothing for its first two weeks.");
+
+        cli.License.Clock = new Clock(issued.AddDays(15));
+        await license.RefreshAsync();
+        Assert.AreEqual(Extension.LicenseNoticeKind.TrialEnding, license.Notice?.Kind);
+        Assert.AreEqual(issued.AddDays(30), license.Notice!.Ends);
+        StringAssert.StartsWith(license.Notice.Link, $"https://bitfabric.co/license?project=Contoso&id={project.Id:D}&commit={project.FirstCommit}&code=");
+
+        cli.License.Clock = new Clock(issued.AddDays(31));
+        await license.RefreshAsync();
+        Assert.AreEqual(Extension.LicenseNoticeKind.TrialEnded, license.Notice?.Kind);
+    }
+
+    [TestMethod]
     public async Task AProjectWithoutALicense_Should_Stop_WithTheLinkThatGetsItOne()
     {
         if (await GitIdentity.GitAvailableAsync() is false)

@@ -44,9 +44,10 @@ public abstract class TrustWriter
 
     public abstract bool IsInstalled(TrustContext context);
 
-    public TrustOutcome Trust(TrustContext context, string folder)
+    /// <param name="beforeItsFirstRun">For a tool just installed, such as from bit's VS Code extension, that hasn't written its own settings yet.</param>
+    public TrustOutcome Trust(TrustContext context, string folder, bool beforeItsFirstRun = false)
     {
-        if (IsInstalled(context) is false)
+        if (beforeItsFirstRun is false && IsInstalled(context) is false)
             return new TrustOutcome(Name, TrustResultKind.NotInstalled);
 
         try
@@ -214,6 +215,7 @@ public sealed class CodexTrust : TrustWriter
         var updated = $"{text}{separator}{(text.Length == 0 ? "" : System.Environment.NewLine)}[projects.{tableKey}]{System.Environment.NewLine}trust_level = \"trusted\"{System.Environment.NewLine}";
 
         TomlSerializer.Deserialize<TomlTable>(updated);
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         AtomicFile.WriteAllText(path, updated, followLinks: true);
         return new TrustOutcome(Name, TrustResultKind.Trusted, path);
     }

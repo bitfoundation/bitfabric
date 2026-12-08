@@ -163,6 +163,69 @@
   <data name="It ships as approved. Writing its automated tests now." xml:space="preserve">
     <value>Den byggs precis som godkänd. Jag skriver de automatiska testerna nu.</value>
   </data>
+  <data name="Waiting for the license from bitfabric.co. bit saves it in the project as soon as it's made." xml:space="preserve">
+    <value>Väntar på licensen från bitfabric.co. bit sparar den i projektet så snart den är skapad.</value>
+  </data>
+  <data name="Open the page again" xml:space="preserve">
+    <value>Öppna sidan igen</value>
+  </data>
+  <data name="The project has its license" xml:space="preserve">
+    <value>Projektet har fått sin licens</value>
+  </data>
+  <data name="bit saved it in the project's bit.json." xml:space="preserve">
+    <value>bit har sparat den i projektets bit.json.</value>
+  </data>
+  <data name="That license doesn't check out" xml:space="preserve">
+    <value>Den licensen stämmer inte</value>
+  </data>
+  <data name="Get a new one on the same page." xml:space="preserve">
+    <value>Hämta en ny på samma sida.</value>
+  </data>
+  <data name="No license came in 10 minutes" xml:space="preserve">
+    <value>Ingen licens kom inom 10 minuter</value>
+  </data>
+  <data name="Press the button again once bitfabric.co has made it." xml:space="preserve">
+    <value>Tryck på knappen igen när bitfabric.co har skapat den.</value>
+  </data>
+  <data name="Your project's free trial ends on {0}." xml:space="preserve">
+    <value>Ditt projekts kostnadsfria provperiod slutar {0}.</value>
+  </data>
+  <data name="Your project's free trial has ended." xml:space="preserve">
+    <value>Ditt projekts kostnadsfria provperiod är slut.</value>
+  </data>
+  <data name="Your project's license ends on {0}." xml:space="preserve">
+    <value>Ditt projekts licens upphör {0}.</value>
+  </data>
+  <data name="Your project's license ended on {0}." xml:space="preserve">
+    <value>Ditt projekts licens upphörde {0}.</value>
+  </data>
+  <data name="Your project's license has ended." xml:space="preserve">
+    <value>Ditt projekts licens har upphört.</value>
+  </data>
+  <data name="This project has no license yet." xml:space="preserve">
+    <value>Projektet har ingen licens än.</value>
+  </data>
+  <data name="Get its license before then: sign in on bitfabric.co, and it's made for this project." xml:space="preserve">
+    <value>Skaffa licensen innan dess: logga in på bitfabric.co, så skapas den för projektet.</value>
+  </data>
+  <data name="Renew it before then on bitfabric.co." xml:space="preserve">
+    <value>Förnya den innan dess på bitfabric.co.</value>
+  </data>
+  <data name="bit keeps working until {0}. Renew it on bitfabric.co." xml:space="preserve">
+    <value>bit fortsätter att fungera till {0}. Förnya den på bitfabric.co.</value>
+  </data>
+  <data name="bit's commands stop until it's renewed. Renew it on bitfabric.co." xml:space="preserve">
+    <value>bits kommandon stannar tills den är förnyad. Förnya den på bitfabric.co.</value>
+  </data>
+  <data name="bit's commands stop until it has its license. Sign in on bitfabric.co, and it's made for this project." xml:space="preserve">
+    <value>bits kommandon stannar tills projektet har sin licens. Logga in på bitfabric.co, så skapas den för projektet.</value>
+  </data>
+  <data name="Renew it, free" xml:space="preserve">
+    <value>Förnya den gratis</value>
+  </data>
+  <data name="Get its free license" xml:space="preserve">
+    <value>Skaffa den kostnadsfria licensen</value>
+  </data>
   <data name="Settings" xml:space="preserve">
     <value>Inställningar</value>
   </data>
@@ -316,8 +379,8 @@
   <data name="Paste it into your AI's chat with {0}." xml:space="preserve">
     <value>Klistra in den i din AI:s chatt med {0}.</value>
   </data>
-  <data name="Built into VS Code: it's the sign-in VS Code offered when it opened. Signs in with GitHub, which has a free plan with monthly limits." xml:space="preserve">
-    <value>Inbyggt i VS Code: det är inloggningen som VS Code erbjöd när det öppnades. Du loggar in med GitHub, som har en gratisplan med månatliga gränser.</value>
+  <data name="Built into VS Code. Signs in with GitHub, which has a free plan with monthly limits." xml:space="preserve">
+    <value>Inbyggt i VS Code. Loggar in med GitHub, som har en kostnadsfri plan med månadsgränser.</value>
   </data>
   <data name="Signs in with a paid Claude plan, Pro or higher." xml:space="preserve">
     <value>Du loggar in med en betald Claude-plan, Pro eller högre.</value>

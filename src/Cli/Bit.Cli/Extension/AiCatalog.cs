@@ -19,7 +19,7 @@ public static class AiCatalog
 {
     public static IReadOnlyList<AiOption> All { get; } =
     [
-        new("copilot", "github.copilot-chat", "GitHub Copilot", "GitHub", "Built into VS Code: it's the sign-in VS Code offered when it opened. Signs in with GitHub, which has a free plan with monthly limits.", "https://code.visualstudio.com/docs/copilot/overview", BuiltIn: true, CanFill: true),
+        new("copilot", "github.copilot-chat", "GitHub Copilot", "GitHub", "Built into VS Code. Signs in with GitHub, which has a free plan with monthly limits.", "https://code.visualstudio.com/docs/copilot/overview", BuiltIn: true, CanFill: true),
         new("claude", "anthropic.claude-code", "Claude Code", "Anthropic", "Signs in with a paid Claude plan, Pro or higher.", "https://code.claude.com/docs/en/vs-code", CanFill: true),
         new("codex", "openai.chatgpt", "Codex", "OpenAI", "Signs in with your ChatGPT account. The free plan has limits.", "https://developers.openai.com/codex/ide"),
         new("gemini", "google.geminicodeassist", "Gemini Code Assist", "Google", "Signs in with your Google account.", "https://developers.google.com/gemini-code-assist/docs/set-up-gemini", IsMore: true),
@@ -27,6 +27,16 @@ public static class AiCatalog
         new("cline", "saoudrizwan.claude-dev", "Cline", "Cline", "Signs in with your Cline account, or an AI provider's key.", "https://docs.cline.bot/getting-started/installing-cline", IsMore: true),
         new("vibe", "mistralai.mistral-vibe-code", "Mistral Vibe", "Mistral AI", "Signs in with your Mistral account.", "https://docs.mistral.ai/vibe/code/vs-code-extension", IsMore: true)
     ];
+
+    public const string DisableAiFeatures = "chat.disableAIFeatures";
+
+    /// <summary>
+    /// Whether to hide VS Code's built-in AI, Copilot's, the first time bit's extension runs in a VS Code: unless the user
+    /// picked Copilot or set it either way themselves, so the AI the user picks on bit's tab is the one in front of them
+    /// (the founder, 2026-12-09). Picking Copilot brings it back.
+    /// </summary>
+    public static bool HidesCopilot(string? picked, VsCodeState state)
+        => state.IsKnown && state.ChatDisabled is false && state.ChatDisabledSet is false && Find(picked)?.BuiltIn is not true;
 
     public static AiOption? Find(string? key) => All.FirstOrDefault(ai => string.Equals(ai.Key, key, StringComparison.OrdinalIgnoreCase));
 

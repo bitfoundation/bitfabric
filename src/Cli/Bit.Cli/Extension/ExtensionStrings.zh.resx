@@ -163,6 +163,69 @@
   <data name="It ships as approved. Writing its automated tests now." xml:space="preserve">
     <value>会完全按批准的样子发布。现在开始写自动化测试。</value>
   </data>
+  <data name="Waiting for the license from bitfabric.co. bit saves it in the project as soon as it's made." xml:space="preserve">
+    <value>正在等待来自 bitfabric.co 的许可证。许可证一生成，bit 就会把它保存到项目中。</value>
+  </data>
+  <data name="Open the page again" xml:space="preserve">
+    <value>再次打开页面</value>
+  </data>
+  <data name="The project has its license" xml:space="preserve">
+    <value>项目已获得许可证</value>
+  </data>
+  <data name="bit saved it in the project's bit.json." xml:space="preserve">
+    <value>bit 已将它保存到项目的 bit.json 中。</value>
+  </data>
+  <data name="That license doesn't check out" xml:space="preserve">
+    <value>该许可证无效</value>
+  </data>
+  <data name="Get a new one on the same page." xml:space="preserve">
+    <value>请在同一页面获取新的许可证。</value>
+  </data>
+  <data name="No license came in 10 minutes" xml:space="preserve">
+    <value>10 分钟内没有收到许可证</value>
+  </data>
+  <data name="Press the button again once bitfabric.co has made it." xml:space="preserve">
+    <value>等 bitfabric.co 生成许可证后，再按一次按钮。</value>
+  </data>
+  <data name="Your project's free trial ends on {0}." xml:space="preserve">
+    <value>你的项目的免费试用将于 {0} 结束。</value>
+  </data>
+  <data name="Your project's free trial has ended." xml:space="preserve">
+    <value>你的项目的免费试用已结束。</value>
+  </data>
+  <data name="Your project's license ends on {0}." xml:space="preserve">
+    <value>你的项目的许可证将于 {0} 到期。</value>
+  </data>
+  <data name="Your project's license ended on {0}." xml:space="preserve">
+    <value>你的项目的许可证已于 {0} 到期。</value>
+  </data>
+  <data name="Your project's license has ended." xml:space="preserve">
+    <value>你的项目的许可证已到期。</value>
+  </data>
+  <data name="This project has no license yet." xml:space="preserve">
+    <value>这个项目还没有许可证。</value>
+  </data>
+  <data name="Get its license before then: sign in on bitfabric.co, and it's made for this project." xml:space="preserve">
+    <value>请在此之前获取许可证：在 bitfabric.co 登录，即可为这个项目生成许可证。</value>
+  </data>
+  <data name="Renew it before then on bitfabric.co." xml:space="preserve">
+    <value>请在此之前到 bitfabric.co 续期。</value>
+  </data>
+  <data name="bit keeps working until {0}. Renew it on bitfabric.co." xml:space="preserve">
+    <value>bit 会继续运行到 {0}。请到 bitfabric.co 续期。</value>
+  </data>
+  <data name="bit's commands stop until it's renewed. Renew it on bitfabric.co." xml:space="preserve">
+    <value>续期之前，bit 的命令会停止运行。请到 bitfabric.co 续期。</value>
+  </data>
+  <data name="bit's commands stop until it has its license. Sign in on bitfabric.co, and it's made for this project." xml:space="preserve">
+    <value>在项目获得许可证之前，bit 的命令会停止运行。在 bitfabric.co 登录，即可为这个项目生成许可证。</value>
+  </data>
+  <data name="Renew it, free" xml:space="preserve">
+    <value>免费续期</value>
+  </data>
+  <data name="Get its free license" xml:space="preserve">
+    <value>获取免费许可证</value>
+  </data>
   <data name="Settings" xml:space="preserve">
     <value>设置</value>
   </data>
@@ -316,8 +379,8 @@
   <data name="Paste it into your AI's chat with {0}." xml:space="preserve">
     <value>用 {0} 粘贴到你的 AI 聊天中。</value>
   </data>
-  <data name="Built into VS Code: it's the sign-in VS Code offered when it opened. Signs in with GitHub, which has a free plan with monthly limits." xml:space="preserve">
-    <value>VS Code 内置：就是 VS Code 打开时提示你登录的那个。使用 GitHub 登录，GitHub 有带每月额度的免费套餐。</value>
+  <data name="Built into VS Code. Signs in with GitHub, which has a free plan with monthly limits." xml:space="preserve">
+    <value>VS Code 内置。使用 GitHub 登录，GitHub 提供有每月额度的免费套餐。</value>
   </data>
   <data name="Signs in with a paid Claude plan, Pro or higher." xml:space="preserve">
     <value>使用付费的 Claude 套餐登录，Pro 或更高。</value>

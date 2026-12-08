@@ -62,7 +62,7 @@ public sealed class ExtensionProject
     /// <summary>Makes <paramref name="code"/> the pages' language on this computer, for every project.</summary>
     public void SetLanguage(string code)
     {
-        if (ExtensionLanguage.Find(code) is not { } language)
+        if (ExtensionLanguage.Find(code) is not { } language || language == ExtensionLanguage.Current)
             return;
 
         var settings = CliSettings.Load(cli.Environment);

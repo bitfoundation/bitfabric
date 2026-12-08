@@ -163,6 +163,69 @@
   <data name="It ships as approved. Writing its automated tests now." xml:space="preserve">
     <value>Het komt er precies zo in als goedgekeurd. Ik schrijf nu de geautomatiseerde tests.</value>
   </data>
+  <data name="Waiting for the license from bitfabric.co. bit saves it in the project as soon as it's made." xml:space="preserve">
+    <value>Wachten op de licentie van bitfabric.co. bit slaat die in het project op zodra hij gemaakt is.</value>
+  </data>
+  <data name="Open the page again" xml:space="preserve">
+    <value>Pagina opnieuw openen</value>
+  </data>
+  <data name="The project has its license" xml:space="preserve">
+    <value>Het project heeft zijn licentie</value>
+  </data>
+  <data name="bit saved it in the project's bit.json." xml:space="preserve">
+    <value>bit heeft hem opgeslagen in de bit.json van het project.</value>
+  </data>
+  <data name="That license doesn't check out" xml:space="preserve">
+    <value>Die licentie klopt niet</value>
+  </data>
+  <data name="Get a new one on the same page." xml:space="preserve">
+    <value>Haal op dezelfde pagina een nieuwe.</value>
+  </data>
+  <data name="No license came in 10 minutes" xml:space="preserve">
+    <value>Er kwam binnen 10 minuten geen licentie</value>
+  </data>
+  <data name="Press the button again once bitfabric.co has made it." xml:space="preserve">
+    <value>Druk opnieuw op de knop zodra bitfabric.co hem heeft gemaakt.</value>
+  </data>
+  <data name="Your project's free trial ends on {0}." xml:space="preserve">
+    <value>De gratis proefperiode van uw project eindigt op {0}.</value>
+  </data>
+  <data name="Your project's free trial has ended." xml:space="preserve">
+    <value>De gratis proefperiode van uw project is afgelopen.</value>
+  </data>
+  <data name="Your project's license ends on {0}." xml:space="preserve">
+    <value>De licentie van uw project eindigt op {0}.</value>
+  </data>
+  <data name="Your project's license ended on {0}." xml:space="preserve">
+    <value>De licentie van uw project is op {0} afgelopen.</value>
+  </data>
+  <data name="Your project's license has ended." xml:space="preserve">
+    <value>De licentie van uw project is afgelopen.</value>
+  </data>
+  <data name="This project has no license yet." xml:space="preserve">
+    <value>Dit project heeft nog geen licentie.</value>
+  </data>
+  <data name="Get its license before then: sign in on bitfabric.co, and it's made for this project." xml:space="preserve">
+    <value>Haal de licentie vóór die tijd: meld u aan op bitfabric.co, dan wordt hij voor dit project gemaakt.</value>
+  </data>
+  <data name="Renew it before then on bitfabric.co." xml:space="preserve">
+    <value>Verleng hem vóór die tijd op bitfabric.co.</value>
+  </data>
+  <data name="bit keeps working until {0}. Renew it on bitfabric.co." xml:space="preserve">
+    <value>bit blijft werken tot {0}. Verleng hem op bitfabric.co.</value>
+  </data>
+  <data name="bit's commands stop until it's renewed. Renew it on bitfabric.co." xml:space="preserve">
+    <value>De opdrachten van bit stoppen tot hij verlengd is. Verleng hem op bitfabric.co.</value>
+  </data>
+  <data name="bit's commands stop until it has its license. Sign in on bitfabric.co, and it's made for this project." xml:space="preserve">
+    <value>De opdrachten van bit stoppen tot het project zijn licentie heeft. Meld u aan op bitfabric.co, dan wordt hij voor dit project gemaakt.</value>
+  </data>
+  <data name="Renew it, free" xml:space="preserve">
+    <value>Gratis verlengen</value>
+  </data>
+  <data name="Get its free license" xml:space="preserve">
+    <value>Gratis licentie halen</value>
+  </data>
   <data name="Settings" xml:space="preserve">
     <value>Instellingen</value>
   </data>
@@ -316,8 +379,8 @@
   <data name="Paste it into your AI's chat with {0}." xml:space="preserve">
     <value>Plak het met {0} in de chat van uw AI.</value>
   </data>
-  <data name="Built into VS Code: it's the sign-in VS Code offered when it opened. Signs in with GitHub, which has a free plan with monthly limits." xml:space="preserve">
-    <value>Ingebouwd in VS Code: het is de aanmelding die VS Code aanbood toen het openging. Inloggen met GitHub, dat een gratis abonnement met maandelijkse limieten heeft.</value>
+  <data name="Built into VS Code. Signs in with GitHub, which has a free plan with monthly limits." xml:space="preserve">
+    <value>Ingebouwd in VS Code. Meldt zich aan met GitHub, dat een gratis abonnement met maandelijkse limieten heeft.</value>
   </data>
   <data name="Signs in with a paid Claude plan, Pro or higher." xml:space="preserve">
     <value>Inloggen met een betaald Claude-abonnement, Pro of hoger.</value>
