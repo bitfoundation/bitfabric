@@ -76,7 +76,8 @@ public sealed class GitHooks(CliServices cli)
 
         var scan = new HookScan(HookRules.Allowlist(root));
         var log = await GitAsync(root, ["log", "--format=%x01%H", "--cc", "--root", "--no-show-signature", .. diffOptions, .. tips, .. pushedBefore.Select(sha => $"^{sha}"), .. (tracking is null ? Array.Empty<string>() : ["--not", $"--remotes={tracking}"]), "--"], scan.Read, cancellationToken);
-        var guardsPrivate = await isPublic;
+        var visibility = await isPublic;
+        var guardsPrivate = visibility is not false;
 
         if (log.Succeeded is false)
         {
@@ -106,7 +107,9 @@ public sealed class GitHooks(CliServices cli)
 
         if (marked.Count > 0)
         {
-            Say($"{place} is public, and its commits add lines marked bit:private:");
+            Say(visibility is true
+                ? $"{place} is public, and its commits add lines marked bit:private:"
+                : $"{place} may be public, as bit can't tell (git config remote.{remote}.public false says it isn't), and its commits add lines marked bit:private:");
             List(marked);
         }
 
@@ -122,10 +125,10 @@ public sealed class GitHooks(CliServices cli)
 
     /// <summary>
     /// Whether anyone can read the remote, so private content must not reach it: git config remote.&lt;name&gt;.public says so
-    /// when set, else github.com or gitlab.com, asked without a sign-in, with the answer kept for a while. Any other host, and
-    /// no answer, count as public.
+    /// when set, else github.com or gitlab.com, asked without a sign-in, with the answer kept for a while. Null for any other
+    /// host and for no answer, which the private guard takes as public.
     /// </summary>
-    public async Task<bool> IsPublicAsync(string root, string remote, string url, CancellationToken cancellationToken)
+    public async Task<bool?> IsPublicAsync(string root, string remote, string url, CancellationToken cancellationToken)
     {
         if (remote != url)
         {
@@ -136,7 +139,7 @@ public sealed class GitHooks(CliServices cli)
         }
 
         if (RepositoryAddress.HostAndPath(url) is not var (host, path))
-            return true;
+            return null;
 
         var key = $"{host.ToLowerInvariant()}/{(host.Equals("github.com", StringComparison.OrdinalIgnoreCase) ? path.ToLowerInvariant() : path)}";
 
@@ -150,7 +153,7 @@ public sealed class GitHooks(CliServices cli)
             WriteCache(key, known);
         }
 
-        return answer ?? true;
+        return answer;
     }
 
     private async Task<bool?> AskHostAsync(string host, string path, CancellationToken cancellationToken)

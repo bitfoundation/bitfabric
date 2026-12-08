@@ -81,6 +81,7 @@ public class HookTests
         using var identity = new GitIdentity(host.Root);
         var repository = await CreateRepositoryAsync(host);
         var remote = await CreateRemoteAsync(host, repository);
+        await GitAsync(repository, "config", "remote.origin.public", "true");
 
         Write(repository, "src/Workbench/Boards/Pricing/PricingBoard.razor", $"@* {marker} *@\n<h1>Next year's prices</h1>\n");
         Write(repository, "notes.md", $"# Notes\n\n<!-- {marker} -->\nWhat the investor said.\n");
@@ -209,6 +210,7 @@ public class HookTests
         // The tests' own handler answers nothing, as when github.com can't be reached
         Assert.AreEqual(CliApp.ExitCheckFailed, await PrePushAsync(host, repository, "origin", "https://github.com/contoso/app.git"), host.Output);
         Assert.AreEqual(CliApp.ExitCheckFailed, await PrePushAsync(host, repository, "origin", "https://git.contoso.com/contoso/app.git"), host.Output);
+        StringAssert.Contains(host.FlatOutput, "git.contoso.com/contoso/app may be public, as bit can't tell");
         Assert.IsFalse(File.Exists(Path.Combine(host.Home, ".bitplatform", "git-remotes.json")), "No answer is kept.");
     }
 
@@ -241,7 +243,7 @@ public class HookTests
         var push = await GitWithAsync(host, repository, path, "push", "origin", "main");
 
         Assert.AreNotEqual(0, push.ExitCode, push.Output);
-        StringAssert.Contains(push.Output, "is public, and its commits add lines marked");
+        StringAssert.Contains(push.Output, $"may be public, as bit can't tell (git config remote.origin.public false says it isn't), and its commits add lines marked {marker}:");
         StringAssert.Contains(push.Output, "Board.razor:1");
         Assert.AreEqual("", (await GitAsync(remote, "branch", "--list", "main")).Trim(), "Nothing reached the remote.");
 
