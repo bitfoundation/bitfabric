@@ -27,6 +27,9 @@ public sealed record WorkbenchProgressTask(string Id,
     /// <summary>The language the agent writes the task in, like <c>fa</c> or <c>en</c>, which sets the way its texts read; null when it gave none.</summary>
     public string? Language { get; init; }
 
+    /// <summary>The full path, with / separators, of the working tree the agent works in, like <c>D:/src/your-app.Worktrees/bookings</c>; null when it gave none.</summary>
+    public string? WorkingTree { get; init; }
+
     /// <summary>The notes and lines of the activity the user took off the task, which its agent learns of and doesn't add again.</summary>
     public WorkbenchProgressEntry[] Removed { get; init; } = [];
 

@@ -19,6 +19,7 @@ public static partial class WorkbenchProgressDocument
     public const int MaxTextLength = 2000;
     public const int MaxReportLength = 30000;
     public const int MaxPlanLength = 60000;
+    public const int MaxWorkingTreeLength = 1000;
     public const int MaxIdLength = 40;
     public const int MaxSteps = 60;
     public const int MaxNotes = 30;
@@ -69,6 +70,7 @@ public static partial class WorkbenchProgressDocument
             Report = ReadString(task, "report"),
             Plan = ReadString(task, "plan"),
             Language = ReadString(task, "language"),
+            WorkingTree = ReadString(task, "workingTree"),
             Removed = [.. ReadMaps(task.GetArray("removed")).Select(ReadEntry)]
         };
     }
@@ -128,6 +130,9 @@ public static partial class WorkbenchProgressDocument
 
         if (update.Language is { Length: > 0 } language && LanguageTag().IsMatch(language.Trim()) is false)
             return $"The language \"{language}\" isn't a language tag, like fa or en.";
+
+        if (update.WorkingTree is { } workingTree && string.IsNullOrWhiteSpace(workingTree) is false && (workingTree.Length > MaxWorkingTreeLength || Path.IsPathFullyQualified(workingTree.Trim()) is false))
+            return $"The working tree \"{workingTree}\" isn't a full path of up to {MaxWorkingTreeLength} characters, like D:/src/your-app or /home/you/your-app.";
 
         foreach (var step in update.Steps ?? [])
         {
@@ -294,6 +299,7 @@ public static partial class WorkbenchProgressDocument
         if (update.Report is not null) task.Set("report", Blank(Trim(update.Report, MaxReportLength)));
         if (update.Plan is not null) task.Set("plan", string.IsNullOrWhiteSpace(update.Plan) ? null : update.Plan[..Math.Min(update.Plan.Length, MaxPlanLength)]); // Not trimmed: a plan may start with an indented block
         if (update.Language is not null) task.Set("language", Blank(update.Language.Trim()));
+        if (update.WorkingTree is not null) task.Set("workingTree", string.IsNullOrWhiteSpace(update.WorkingTree) ? null : WorkbenchFolders.Portable(update.WorkingTree.Trim()));
 
         if (task.GetArray("steps") is { } steps)
         {
@@ -556,6 +562,7 @@ public static partial class WorkbenchProgressDocument
         map.Set("report", task.Report);
         map.Set("plan", task.Plan);
         map.Set("language", task.Language);
+        map.Set("workingTree", task.WorkingTree);
         map.Set("steps", steps);
         map.Set("notes", notes);
         map.Set("links", links);

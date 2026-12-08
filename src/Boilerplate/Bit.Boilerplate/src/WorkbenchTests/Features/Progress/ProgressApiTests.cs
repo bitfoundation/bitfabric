@@ -237,6 +237,24 @@ public class ProgressApiTests
     }
 
     [TestMethod]
+    public async Task ATask_Should_NameTheWorkingTreeItsAgentWorksIn()
+    {
+        var workingTree = Path.Combine(Path.GetTempPath(), "your-app.Worktrees", "bookings") + Path.DirectorySeparatorChar;
+        var id = await Start(new { agent = "Claude Code", title = "Bookings", workingTree });
+        var expected = workingTree.TrimEnd(Path.DirectorySeparatorChar).Replace('\\', '/');
+
+        Assert.AreEqual(expected, (string?)(await Read(id))["workingTree"]);
+
+        var list = JsonNode.Parse(await client.GetStringAsync("api/progress", TestContext.CancellationToken))!.AsArray();
+
+        Assert.AreEqual(expected, (string?)list.Single(t => (string?)t!["id"] == id)!["workingTree"]);
+
+        var relative = await client.PostAsJsonAsync("api/progress", new { title = "Somewhere", workingTree = "src/Workbench" }, TestContext.CancellationToken);
+
+        Assert.AreEqual(HttpStatusCode.BadRequest, relative.StatusCode);
+    }
+
+    [TestMethod]
     public async Task DeletingATask_Should_TakeItAwayFromTheUser()
     {
         var id = await Start(new { title = "Short-lived" });

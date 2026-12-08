@@ -1,3 +1,5 @@
+using Microsoft.Extensions.DependencyInjection;
+
 namespace Boilerplate.WorkbenchTests.Features.Hosting;
 
 [TestClass, TestCategory("IntegrationTest")]
@@ -40,6 +42,14 @@ public class WorkbenchHostingTests
         var response = await client.GetAsync(url, TestContext.CancellationToken);
 
         Assert.AreEqual(HttpStatusCode.OK, response.StatusCode, $"{url} isn't served.");
+    }
+
+    [TestMethod]
+    public async Task TheWorkbench_Should_RegisterItselfForBitCli()
+    {
+        var server = await WorkbenchTestsInitializer.SharedServer;
+
+        Assert.HasCount(1, server.Services.GetServices<IHostedService>().OfType<WorkbenchRegistration>());
     }
 
     [TestMethod]
