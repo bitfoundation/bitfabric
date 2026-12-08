@@ -28,3 +28,7 @@
 :root:lang(fa) .lp-tour ::deep .bit-bonboarding-root[data-bonboarding-theme] {
     @include stacks-fa;
 }
+
+:root:lang(ar) .lp-tour ::deep .bit-bonboarding-root[data-bonboarding-theme] {
+    @include stacks-ar;
+}

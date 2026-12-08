@@ -101,7 +101,7 @@
         text-transform: uppercase;
         letter-spacing: .04em;
 
-        &:lang(fa) {
+        &:is(:lang(fa), :lang(ar)) {
             letter-spacing: 0;
         }
     }
@@ -247,7 +247,7 @@
         letter-spacing: .06em;
         text-transform: uppercase;
 
-        &:lang(fa) {
+        &:is(:lang(fa), :lang(ar)) {
             letter-spacing: 0;
         }
     }
@@ -260,7 +260,7 @@
         line-height: 1;
         font-variant-numeric: tabular-nums;
 
-        &:lang(fa) {
+        &:is(:lang(fa), :lang(ar)) {
             letter-spacing: 0;
         }
     }

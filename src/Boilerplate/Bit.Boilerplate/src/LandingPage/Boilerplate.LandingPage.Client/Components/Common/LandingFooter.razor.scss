@@ -59,7 +59,7 @@
         text-transform: uppercase;
         color: var(--lp-fg-muted);
 
-        &:lang(fa) {
+        &:is(:lang(fa), :lang(ar)) {
             letter-spacing: 0;
         }
     }

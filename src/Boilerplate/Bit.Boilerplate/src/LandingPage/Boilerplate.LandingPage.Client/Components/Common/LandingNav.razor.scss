@@ -76,16 +76,7 @@
 }
 
 ::deep .lp-lang {
-    padding: 8px 10px;
-    border-radius: var(--lp-radius-control);
-    color: var(--lp-fg-muted);
-    font-size: .875rem;
-    text-decoration: none;
-
-    &:hover {
-        color: var(--lp-fg);
-        background: var(--lp-bg-alt);
-    }
+    --bit-MenuButton-font-size: .875rem;
 }
 
 ::deep .lp-nav-menu {

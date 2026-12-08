@@ -1,0 +1,1023 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Lodgeboard: hotelsoftware voor zelfstandige hotels, kleine groepen en B&amp;B's</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>Een hotelbeheersysteem voor de receptie, housekeeping, prijzen en boekingskanalen. 2.300 accommodaties in 31 landen, vanaf €4 per kamer per maand.</value>
+    </data>
+    <data name="NavDesk" xml:space="preserve">
+        <value>Receptie</value>
+    </data>
+    <data name="NavAudiences" xml:space="preserve">
+        <value>Voor wie</value>
+    </data>
+    <data name="NavPricing" xml:space="preserve">
+        <value>Prijzen</value>
+    </data>
+    <data name="NavPress" xml:space="preserve">
+        <value>Pers</value>
+    </data>
+    <data name="NavTrial" xml:space="preserve">
+        <value>Gratis proberen</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>Hotelbeheer voor zelfstandige hotels, kleine groepen en B&amp;B's. Vanuit Porto en Ljubljana sinds 2017.</value>
+    </data>
+    <data name="FooterReviews" xml:space="preserve">
+        <value>Reviews en onderscheidingen</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>Is het gekoppeld aan de boekingssites?</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>Wat kost het voor 24 kamers?</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>Kan het de toeristenbelasting berekenen?</value>
+    </data>
+    <data name="HeroEyebrow" xml:space="preserve">
+        <value>Hotelbeheer voor zelfstandige hotels</value>
+    </data>
+    <data name="HeroTitle" xml:space="preserve">
+        <value>Run de receptie, niet de software.</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>Lodgeboard zet aankomsten, kamers, housekeeping en de boekingskanalen op één bord, zodat wie er ook achter de balie staat naar de gast kan kijken.</value>
+    </data>
+    <data name="HeroTrial" xml:space="preserve">
+        <value>Start een proefperiode van 30 dagen</value>
+    </data>
+    <data name="HeroDemo" xml:space="preserve">
+        <value>Plan een demo van 20 minuten</value>
+    </data>
+    <data name="HeroFine" xml:space="preserve">
+        <value>Geen opstartkosten. We zetten je boekingen, gasten en prijzen gratis over uit je huidige systeem.</value>
+    </data>
+    <data name="DeskCaption" xml:space="preserve">
+        <value>De receptie van vandaag in een hotel met 12 kamers. Check een gast in of uit, of meld een kamer schoon, en zie het bord veranderen.</value>
+    </data>
+    <data name="DeskRooms" xml:space="preserve">
+        <value>12 kamers</value>
+    </data>
+    <data name="DeskToday" xml:space="preserve">
+        <value>Vandaag in één oogopslag</value>
+    </data>
+    <data name="DeskInHouse" xml:space="preserve">
+        <value>in huis</value>
+    </data>
+    <data name="DeskArriving" xml:space="preserve">
+        <value>aankomend</value>
+    </data>
+    <data name="DeskDeparting" xml:space="preserve">
+        <value>vertrekkend</value>
+    </data>
+    <data name="DeskToClean" xml:space="preserve">
+        <value>schoon te maken</value>
+    </data>
+    <data name="DeskArrivals" xml:space="preserve">
+        <value>Aankomsten vandaag</value>
+    </data>
+    <data name="DeskDepartures" xml:space="preserve">
+        <value>Vertrekken vandaag</value>
+    </data>
+    <data name="DeskArrival1" xml:space="preserve">
+        <value>2 nachten · verwacht om 14:30</value>
+    </data>
+    <data name="DeskArrival2" xml:space="preserve">
+        <value>1 nacht · verwacht om 16:00</value>
+    </data>
+    <data name="DeskArrival3" xml:space="preserve">
+        <value>3 nachten · gezin van 4 · 17:15</value>
+    </data>
+    <data name="DeskArrival4" xml:space="preserve">
+        <value>2 nachten · late aankomst, 21:00</value>
+    </data>
+    <data name="DeskDeparture1" xml:space="preserve">
+        <value>Volledig betaald</value>
+    </data>
+    <data name="DeskDeparture2" xml:space="preserve">
+        <value>Nog €84 te betalen: minibar en toeristenbelasting</value>
+    </data>
+    <data name="DeskCheckIn" xml:space="preserve">
+        <value>Inchecken</value>
+    </data>
+    <data name="DeskCheckInLabel" xml:space="preserve">
+        <value>{0} inchecken in kamer {1}</value>
+    </data>
+    <data name="DeskCheckedIn" xml:space="preserve">
+        <value>Ingecheckt</value>
+    </data>
+    <data name="DeskCheckOut" xml:space="preserve">
+        <value>Uitchecken</value>
+    </data>
+    <data name="DeskCheckOutLabel" xml:space="preserve">
+        <value>{0} uitchecken uit kamer {1}</value>
+    </data>
+    <data name="DeskCheckedOut" xml:space="preserve">
+        <value>Uitgecheckt</value>
+    </data>
+    <data name="DeskRoomsLabel" xml:space="preserve">
+        <value>Kamers</value>
+    </data>
+    <data name="DeskFloor" xml:space="preserve">
+        <value>Verdieping {0}</value>
+    </data>
+    <data name="DeskKindDouble" xml:space="preserve">
+        <value>Tweepersoons</value>
+    </data>
+    <data name="DeskKindTwin" xml:space="preserve">
+        <value>Twin</value>
+    </data>
+    <data name="DeskKindSuite" xml:space="preserve">
+        <value>Suite</value>
+    </data>
+    <data name="DeskKindSingle" xml:space="preserve">
+        <value>Eenpersoons</value>
+    </data>
+    <data name="DeskKindFamily" xml:space="preserve">
+        <value>Familie</value>
+    </data>
+    <data name="DeskStatusClean" xml:space="preserve">
+        <value>Schoon, klaar</value>
+    </data>
+    <data name="DeskStatusDirty" xml:space="preserve">
+        <value>Schoon te maken</value>
+    </data>
+    <data name="DeskStatusOccupied" xml:space="preserve">
+        <value>Bezet</value>
+    </data>
+    <data name="DeskStatusArriving" xml:space="preserve">
+        <value>Aankomst</value>
+    </data>
+    <data name="DeskStatusDeparting" xml:space="preserve">
+        <value>Vertrekt vandaag</value>
+    </data>
+    <data name="DeskStatusOutOfOrder" xml:space="preserve">
+        <value>Buiten gebruik</value>
+    </data>
+    <data name="DeskMarkClean" xml:space="preserve">
+        <value>Schoon melden</value>
+    </data>
+    <data name="DeskMarkCleanLabel" xml:space="preserve">
+        <value>Kamer {0} schoon melden</value>
+    </data>
+    <data name="DeskMessageIn" xml:space="preserve">
+        <value>{0} is ingecheckt in kamer {1}. De deurcode is per e-mail verstuurd.</value>
+    </data>
+    <data name="DeskMessageOut" xml:space="preserve">
+        <value>{0} is uitgecheckt uit kamer {1}. De kamer staat op de lijst van housekeeping.</value>
+    </data>
+    <data name="DeskMessageClean" xml:space="preserve">
+        <value>Kamer {0} is schoon en klaar om te verkopen.</value>
+    </data>
+    <data name="DeskTonight" xml:space="preserve">
+        <value>Vannacht: {0} van de {1} kamers verkocht. Kamer 204 is tot donderdag buiten gebruik.</value>
+    </data>
+    <data name="StatsTitle" xml:space="preserve">
+        <value>Lodgeboard in cijfers</value>
+    </data>
+    <data name="Stat1Value" xml:space="preserve">
+        <value>2.300</value>
+    </data>
+    <data name="Stat1Label" xml:space="preserve">
+        <value>hotels, groepen en B&amp;B's</value>
+    </data>
+    <data name="Stat2Value" xml:space="preserve">
+        <value>31</value>
+    </data>
+    <data name="Stat2Label" xml:space="preserve">
+        <value>landen, van IJsland tot Portugal</value>
+    </data>
+    <data name="Stat3Value" xml:space="preserve">
+        <value>4,1 mln.</value>
+    </data>
+    <data name="Stat3Label" xml:space="preserve">
+        <value>nachten geboekt via Lodgeboard in 2025</value>
+    </data>
+    <data name="Stat4Value" xml:space="preserve">
+        <value>4 min</value>
+    </data>
+    <data name="Stat4Label" xml:space="preserve">
+        <value>mediane eerste reactie van support, dag en nacht</value>
+    </data>
+    <data name="AudiencesEyebrow" xml:space="preserve">
+        <value>Voor wie</value>
+    </data>
+    <data name="AudiencesTitle" xml:space="preserve">
+        <value>Gemaakt voor accommodaties die door mensen worden gerund, niet door afdelingen</value>
+    </data>
+    <data name="AudienceHotelsTab" xml:space="preserve">
+        <value>Zelfstandige hotels</value>
+    </data>
+    <data name="AudienceHotelsWho" xml:space="preserve">
+        <value>15 tot 120 kamers, één accommodatie</value>
+    </data>
+    <data name="AudienceHotelsTitle" xml:space="preserve">
+        <value>Een receptie die een vol huis bijhoudt</value>
+    </data>
+    <data name="AudienceHotelsBody" xml:space="preserve">
+        <value>Inchecken, betalingen, housekeeping en de boekingskanalen op één plek, zodat wie achter de balie staat naar gasten kijkt in plaats van naar schermen.</value>
+    </data>
+    <data name="AudienceHotelsPoint1" xml:space="preserve">
+        <value>Synchronisatie in twee richtingen met meer dan 40 boekingskanalen</value>
+    </data>
+    <data name="AudienceHotelsPoint2" xml:space="preserve">
+        <value>Online inchecken met deurcodes</value>
+    </data>
+    <data name="AudienceHotelsPoint3" xml:space="preserve">
+        <value>Een boekingsmodule op je eigen site, zonder commissie</value>
+    </data>
+    <data name="AudienceHotelsPoint4" xml:space="preserve">
+        <value>Omzetrapporten per kamertype en kanaal</value>
+    </data>
+    <data name="AudienceHotelsFigure" xml:space="preserve">
+        <value>2 min</value>
+    </data>
+    <data name="AudienceHotelsFigureLabel" xml:space="preserve">
+        <value>gemiddelde incheck bij Hotel Marlowe, voorheen 6</value>
+    </data>
+    <data name="AudienceHotelsPlan" xml:space="preserve">
+        <value>De meesten kiezen Professional, €7 per kamer per maand</value>
+    </data>
+    <data name="AudienceGroupsTab" xml:space="preserve">
+        <value>Kleine groepen</value>
+    </data>
+    <data name="AudienceGroupsWho" xml:space="preserve">
+        <value>2 tot 10 accommodaties</value>
+    </data>
+    <data name="AudienceGroupsTitle" xml:space="preserve">
+        <value>Eén overzicht van elke accommodatie, zonder project op het hoofdkantoor</value>
+    </data>
+    <data name="AudienceGroupsBody" xml:space="preserve">
+        <value>Bekijk bezetting, omzet en gastgeschiedenis over al je hotels heen, stel groepsprijzen één keer in, en laat medewerkers met één login tussen accommodaties wisselen.</value>
+    </data>
+    <data name="AudienceGroupsPoint1" xml:space="preserve">
+        <value>Centrale rapporten en prijzen</value>
+    </data>
+    <data name="AudienceGroupsPoint2" xml:space="preserve">
+        <value>Gastprofielen gedeeld tussen accommodaties</value>
+    </data>
+    <data name="AudienceGroupsPoint3" xml:space="preserve">
+        <value>Eén login, met rollen per accommodatie</value>
+    </data>
+    <data name="AudienceGroupsPoint4" xml:space="preserve">
+        <value>Verplaats een boeking in twee klikken naar een andere accommodatie</value>
+    </data>
+    <data name="AudienceGroupsFigure" xml:space="preserve">
+        <value>1 login</value>
+    </data>
+    <data name="AudienceGroupsFigureLabel" xml:space="preserve">
+        <value>voor elke accommodatie en elke rol</value>
+    </data>
+    <data name="AudienceGroupsPlan" xml:space="preserve">
+        <value>Groups, €6 per kamer per maand</value>
+    </data>
+    <data name="AudienceBnbTab" xml:space="preserve">
+        <value>B&amp;B's en pensions</value>
+    </data>
+    <data name="AudienceBnbWho" xml:space="preserve">
+        <value>Tot 15 kamers, vaak gerund door de eigenaren</value>
+    </data>
+    <data name="AudienceBnbTitle" xml:space="preserve">
+        <value>Alles wat een pension nodig heeft, op één iPad</value>
+    </data>
+    <data name="AudienceBnbBody" xml:space="preserve">
+        <value>Neem boekingen aan, verstuur de welkomstmail, print de factuur met toeristenbelasting en zie wie er komt ontbijten, desnoods vanaf de keukentafel.</value>
+    </data>
+    <data name="AudienceBnbPoint1" xml:space="preserve">
+        <value>Een kalender met boekingen die je kunt verslepen</value>
+    </data>
+    <data name="AudienceBnbPoint2" xml:space="preserve">
+        <value>Facturen met toeristenbelasting erop berekend</value>
+    </data>
+    <data name="AudienceBnbPoint3" xml:space="preserve">
+        <value>Welkomstmails en routebeschrijvingen</value>
+    </data>
+    <data name="AudienceBnbPoint4" xml:space="preserve">
+        <value>Werkt op een iPad, en een tijdje offline</value>
+    </data>
+    <data name="AudienceBnbFigure" xml:space="preserve">
+        <value>€39</value>
+    </data>
+    <data name="AudienceBnbFigureLabel" xml:space="preserve">
+        <value>per maand bij Essentials, voor tot 9 kamers</value>
+    </data>
+    <data name="AudienceBnbPlan" xml:space="preserve">
+        <value>Essentials, €4 per kamer met een minimum van €39</value>
+    </data>
+    <data name="DayEyebrow" xml:space="preserve">
+        <value>Een dag achter de balie</value>
+    </data>
+    <data name="DayTitle" xml:space="preserve">
+        <value>Van de ontbijtlijst tot de nachtaudit</value>
+    </data>
+    <data name="DayLede" xml:space="preserve">
+        <value>Dezelfde vijf momenten, elke dag van het jaar. Lodgeboard heeft het volgende al klaar voordat het komt.</value>
+    </data>
+    <data name="Day1Time" xml:space="preserve">
+        <value>06:30</value>
+    </data>
+    <data name="Day1Title" xml:space="preserve">
+        <value>De ontbijtlijst</value>
+    </data>
+    <data name="Day1Body" xml:space="preserve">
+        <value>De keuken ziet hoeveel ontbijten er klaargemaakt moeten worden, met allergieën en vroege vertrekken gemarkeerd.</value>
+    </data>
+    <data name="Day2Time" xml:space="preserve">
+        <value>10:00</value>
+    </data>
+    <data name="Day2Title" xml:space="preserve">
+        <value>Vertrekken en housekeeping</value>
+    </data>
+    <data name="Day2Body" xml:space="preserve">
+        <value>Gasten rekenen af bij de balie of op de iPad, en elke kamer gaat naar housekeeping in de volgorde waarin hij nodig is.</value>
+    </data>
+    <data name="Day3Time" xml:space="preserve">
+        <value>14:00</value>
+    </data>
+    <data name="Day3Title" xml:space="preserve">
+        <value>Aankomsten</value>
+    </data>
+    <data name="Day3Body" xml:space="preserve">
+        <value>Gasten die online hebben ingecheckt, krijgen een deurcode per e-mail. Voor de rest ligt de registratiekaart ingevuld klaar.</value>
+    </data>
+    <data name="Day4Time" xml:space="preserve">
+        <value>18:00</value>
+    </data>
+    <data name="Day4Title" xml:space="preserve">
+        <value>Prijzen en kanalen</value>
+    </data>
+    <data name="Day4Body" xml:space="preserve">
+        <value>Wijzig de prijs van morgen één keer, en elk boekingskanaal en je eigen website volgen binnen een minuut.</value>
+    </data>
+    <data name="Day5Time" xml:space="preserve">
+        <value>23:30</value>
+    </data>
+    <data name="Day5Title" xml:space="preserve">
+        <value>De nachtaudit</value>
+    </data>
+    <data name="Day5Body" xml:space="preserve">
+        <value>De dag sluit zichzelf af: betalingen afgestemd, toeristenbelasting geteld, en het rapport 's ochtends in de inbox van de manager.</value>
+    </data>
+    <data name="CasePlate" xml:space="preserve">
+        <value>42 kamers · Ljubljana</value>
+    </data>
+    <data name="CaseEyebrow" xml:space="preserve">
+        <value>Klantverhaal</value>
+    </data>
+    <data name="CaseTitle" xml:space="preserve">
+        <value>Hotel Marlowe bracht het inchecken terug van zes minuten naar twee</value>
+    </data>
+    <data name="CaseBody" xml:space="preserve">
+        <value>Marlowe is een hotel met 42 kamers in de oude binnenstad van Ljubljana, gerund door een team van 14. In 2025 stapte het over van een desktopsysteem en de extranets van twee boekingssites naar Lodgeboard, in één rustige week in februari.</value>
+    </data>
+    <data name="CaseNumber1Value" xml:space="preserve">
+        <value>6 → 2 min</value>
+    </data>
+    <data name="CaseNumber1Label" xml:space="preserve">
+        <value>gemiddelde incheck, met online inchecken en deurcodes</value>
+    </data>
+    <data name="CaseNumber2Value" xml:space="preserve">
+        <value>18% → 31%</value>
+    </data>
+    <data name="CaseNumber2Label" xml:space="preserve">
+        <value>van de nachten direct geboekt, in het eerste jaar</value>
+    </data>
+    <data name="CaseNumber3Value" xml:space="preserve">
+        <value>11 uur</value>
+    </data>
+    <data name="CaseNumber3Label" xml:space="preserve">
+        <value>per week die niet meer opgaan aan het afstemmen van kanalen</value>
+    </data>
+    <data name="CaseQuote" xml:space="preserve">
+        <value>Op een vrijdag in augustus hebben we 40 aankomsten. Nu praat de receptie met de gasten en doet het bord de rest.</value>
+    </data>
+    <data name="CaseQuoteBy" xml:space="preserve">
+        <value>Nika Zupan, algemeen directeur, Hotel Marlowe</value>
+    </data>
+    <data name="ReviewsEyebrow" xml:space="preserve">
+        <value>Reviews en onderscheidingen</value>
+    </data>
+    <data name="ReviewsTitle" xml:space="preserve">
+        <value>Wat hoteliers zeggen als niemand het ze vraagt</value>
+    </data>
+    <data name="TrustWord" xml:space="preserve">
+        <value>Uitstekend</value>
+    </data>
+    <data name="TrustStars" xml:space="preserve">
+        <value>4,7 van de 5 sterren</value>
+    </data>
+    <data name="TrustScore" xml:space="preserve">
+        <value>TrustScore 4,7 van de 5</value>
+    </data>
+    <data name="TrustCount" xml:space="preserve">
+        <value>Op basis van 1.284 reviews op Trustpilot</value>
+    </data>
+    <data name="TrustLink" xml:space="preserve">
+        <value>Lees de reviews</value>
+    </data>
+    <data name="TrustSample" xml:space="preserve">
+        <value>Voorbeeldcijfers. Vervang ze door je eigen TrustScore, aantal reviews en profiellink, en houd ze actueel.</value>
+    </data>
+    <data name="ReviewFiveStars" xml:space="preserve">
+        <value>5 van de 5 sterren</value>
+    </data>
+    <data name="Review1Quote" xml:space="preserve">
+        <value>We stapten midden in het seizoen over en zijn geen enkele boeking kwijtgeraakt. De import kostte een weekend, de training een middag.</value>
+    </data>
+    <data name="Review1Name" xml:space="preserve">
+        <value>Henrik Aalto</value>
+    </data>
+    <data name="Review1Place" xml:space="preserve">
+        <value>Villa Saaristo, 18 kamers, Turku</value>
+    </data>
+    <data name="Review2Quote" xml:space="preserve">
+        <value>Support nam om twee uur 's nachts op toen onze betaalterminal vastliep. Alleen dat al is de prijs waard.</value>
+    </data>
+    <data name="Review2Name" xml:space="preserve">
+        <value>Giulia Ferri</value>
+    </data>
+    <data name="Review2Place" xml:space="preserve">
+        <value>Casa Ferri B&amp;B, 6 kamers, Lucca</value>
+    </data>
+    <data name="AwardsTitle" xml:space="preserve">
+        <value>Onderscheidingen</value>
+    </data>
+    <data name="Award1Year" xml:space="preserve">
+        <value>2025</value>
+    </data>
+    <data name="Award1Name" xml:space="preserve">
+        <value>Beste PMS voor zelfstandige hotels</value>
+    </data>
+    <data name="Award1By" xml:space="preserve">
+        <value>Independent Hoteliers' Forum</value>
+    </data>
+    <data name="Award2Year" xml:space="preserve">
+        <value>2024</value>
+    </data>
+    <data name="Award2Name" xml:space="preserve">
+        <value>Receptiesoftware van het jaar</value>
+    </data>
+    <data name="Award2By" xml:space="preserve">
+        <value>Alpine Hospitality Awards</value>
+    </data>
+    <data name="Award3Year" xml:space="preserve">
+        <value>2023</value>
+    </data>
+    <data name="Award3Name" xml:space="preserve">
+        <value>Technologieprijs voor kleine hotels</value>
+    </data>
+    <data name="Award3By" xml:space="preserve">
+        <value>Atlantic Hotel Show</value>
+    </data>
+    <data name="AwardsSample" xml:space="preserve">
+        <value>Voorbeeldonderscheidingen, verzonnen voor deze pagina. Noem alleen de onderscheidingen die je echt hebt gewonnen, met een link naar elk ervan.</value>
+    </data>
+    <data name="CtaTitle" xml:space="preserve">
+        <value>Probeer het op een echte dag achter je balie</value>
+    </data>
+    <data name="CtaBody" xml:space="preserve">
+        <value>30 dagen met alle functies van Professional en je eigen gegevens, die we voor je importeren. Geen creditcard, en geen contract totdat je beslist.</value>
+    </data>
+    <data name="CtaPricing" xml:space="preserve">
+        <value>Bekijk de prijzen</value>
+    </data>
+    <data name="AppsBody" xml:space="preserve">
+        <value>In de browser, op de pc van de receptie met de Windows-app, en op de iPad voor housekeeping en inchecken bij de deur.</value>
+    </data>
+    <data name="PricingPageTitle" xml:space="preserve">
+        <value>Prijzen | Lodgeboard</value>
+    </data>
+    <data name="PricingDescription" xml:space="preserve">
+        <value>Lodgeboard kost €4 tot €7 per kamer per maand, zonder opstartkosten en met een gratis import. Bereken je prijs met de kamercalculator, of neem contact op voor grotere groepen.</value>
+    </data>
+    <data name="PricingTitle" xml:space="preserve">
+        <value>Een prijs per kamer, en niets dat erachter verstopt zit</value>
+    </data>
+    <data name="PricingLede" xml:space="preserve">
+        <value>Betaal voor de kamers die je hebt, niet voor functies die je niet gebruikt. Geen opstartkosten, geen commissie op boekingen, en een gratis overstap vanuit je huidige systeem.</value>
+    </data>
+    <data name="CalcTitle" xml:space="preserve">
+        <value>Bereken je prijs</value>
+    </data>
+    <data name="CalcRooms" xml:space="preserve">
+        <value>Kamers in je accommodatie, of in alle accommodaties bij Groups</value>
+    </data>
+    <data name="CalcRoomsValue" xml:space="preserve">
+        <value>{0} kamers</value>
+    </data>
+    <data name="CalcPlan" xml:space="preserve">
+        <value>Abonnement</value>
+    </data>
+    <data name="CalcMonthly" xml:space="preserve">
+        <value>Je prijs per maand, zonder btw</value>
+    </data>
+    <data name="CalcMath" xml:space="preserve">
+        <value>{0} kamers × {1} = {2}</value>
+    </data>
+    <data name="CalcMinimum" xml:space="preserve">
+        <value>Het minimum voor {1} van {0} per maand is van toepassing.</value>
+    </data>
+    <data name="CalcYearly" xml:space="preserve">
+        <value>Of {0} per jaar als je jaarlijks betaalt, {1}% minder.</value>
+    </data>
+    <data name="CalcNote" xml:space="preserve">
+        <value>Geen opstartkosten. Opzeggen met 30 dagen opzegtermijn.</value>
+    </data>
+    <data name="MoneyEur" xml:space="preserve">
+        <value>€{0}</value>
+    </data>
+    <data name="PlansEyebrow" xml:space="preserve">
+        <value>Abonnementen</value>
+    </data>
+    <data name="PlansTitle" xml:space="preserve">
+        <value>Drie abonnementen, en een gesprek voor de rest</value>
+    </data>
+    <data name="PerRoomMonth" xml:space="preserve">
+        <value>per kamer per maand</value>
+    </data>
+    <data name="PlanMinimum" xml:space="preserve">
+        <value>Minimaal {0} per maand</value>
+    </data>
+    <data name="PlanEssentials" xml:space="preserve">
+        <value>Essentials</value>
+    </data>
+    <data name="PlanEssentialsSummary" xml:space="preserve">
+        <value>Voor B&amp;B's, pensions en kleine hotels.</value>
+    </data>
+    <data name="PlanEssentialsFeature1" xml:space="preserve">
+        <value>Receptie en boekingskalender</value>
+    </data>
+    <data name="PlanEssentialsFeature2" xml:space="preserve">
+        <value>Housekeeping op de iPad</value>
+    </data>
+    <data name="PlanEssentialsFeature3" xml:space="preserve">
+        <value>Facturen met toeristenbelasting</value>
+    </data>
+    <data name="PlanEssentialsFeature4" xml:space="preserve">
+        <value>Welkomstmails en routebeschrijvingen</value>
+    </data>
+    <data name="PlanProfessional" xml:space="preserve">
+        <value>Professional</value>
+    </data>
+    <data name="PlanProfessionalSummary" xml:space="preserve">
+        <value>Voor zelfstandige hotels die via veel kanalen verkopen.</value>
+    </data>
+    <data name="PlanProfessionalFeature1" xml:space="preserve">
+        <value>Alles uit Essentials</value>
+    </data>
+    <data name="PlanProfessionalFeature2" xml:space="preserve">
+        <value>Synchronisatie in twee richtingen met meer dan 40 boekingskanalen</value>
+    </data>
+    <data name="PlanProfessionalFeature3" xml:space="preserve">
+        <value>Een boekingsmodule voor je site, zonder commissie</value>
+    </data>
+    <data name="PlanProfessionalFeature4" xml:space="preserve">
+        <value>Online inchecken, deurcodes en omzetrapporten</value>
+    </data>
+    <data name="PlanGroups" xml:space="preserve">
+        <value>Groups</value>
+    </data>
+    <data name="PlanGroupsSummary" xml:space="preserve">
+        <value>Voor 2 tot 10 accommodaties onder één account.</value>
+    </data>
+    <data name="PlanGroupsFeature1" xml:space="preserve">
+        <value>Alles uit Professional</value>
+    </data>
+    <data name="PlanGroupsFeature2" xml:space="preserve">
+        <value>Centrale rapporten en groepsprijzen</value>
+    </data>
+    <data name="PlanGroupsFeature3" xml:space="preserve">
+        <value>Gastprofielen gedeeld tussen accommodaties</value>
+    </data>
+    <data name="PlanGroupsFeature4" xml:space="preserve">
+        <value>Eén login met rollen per accommodatie</value>
+    </data>
+    <data name="PlanEnterprise" xml:space="preserve">
+        <value>Enterprise</value>
+    </data>
+    <data name="PlanEnterpriseSummary" xml:space="preserve">
+        <value>Voor meer dan 10 accommodaties of 500 kamers.</value>
+    </data>
+    <data name="PlanEnterprisePrice" xml:space="preserve">
+        <value>Laten we praten</value>
+    </data>
+    <data name="Enterprise1" xml:space="preserve">
+        <value>Koppelingen met je deursloten, kassasysteem en boekhouding</value>
+    </data>
+    <data name="Enterprise2" xml:space="preserve">
+        <value>Een toezegging van 99,9% uptime</value>
+    </data>
+    <data name="Enterprise3" xml:space="preserve">
+        <value>Een vaste accountmanager en training op locatie</value>
+    </data>
+    <data name="Enterprise4" xml:space="preserve">
+        <value>Elke nacht een export naar je datawarehouse</value>
+    </data>
+    <data name="TalkToUs" xml:space="preserve">
+        <value>Neem contact op</value>
+    </data>
+    <data name="PricingFaqEyebrow" xml:space="preserve">
+        <value>Vragen</value>
+    </data>
+    <data name="PricingFaqTitle" xml:space="preserve">
+        <value>Voordat je de bank belt</value>
+    </data>
+    <data name="PricingFaq1Question" xml:space="preserve">
+        <value>Zijn er opstartkosten?</value>
+    </data>
+    <data name="PricingFaq1Answer" xml:space="preserve">
+        <value>Nee. We importeren je boekingen, gasten en prijzen gratis uit je huidige systeem, en de eerste training is inbegrepen.</value>
+    </data>
+    <data name="PricingFaq2Question" xml:space="preserve">
+        <value>Wat telt als een kamer?</value>
+    </data>
+    <data name="PricingFaq2Answer" xml:space="preserve">
+        <value>Elke eenheid die je per nacht verkoopt: kamers, appartementen of slaapzaalbedden die als één eenheid worden verkocht. Kamers die buiten gebruik zijn, tellen ook mee.</value>
+    </data>
+    <data name="PricingFaq3Question" xml:space="preserve">
+        <value>Rekenen jullie commissie op boekingen?</value>
+    </data>
+    <data name="PricingFaq3Answer" xml:space="preserve">
+        <value>Nooit. De boekingsmodule en de channelmanager zitten in de prijs van het abonnement, hoeveel nachten je ook verkoopt.</value>
+    </data>
+    <data name="PricingFaq4Question" xml:space="preserve">
+        <value>Kunnen we later van abonnement of aantal kamers wisselen?</value>
+    </data>
+    <data name="PricingFaq4Answer" xml:space="preserve">
+        <value>Ja, van de ene maand op de andere. Kamers toevoegen gaat direct in; overstappen naar een kleiner abonnement gaat in bij de volgende factuur.</value>
+    </data>
+    <data name="PricingFaq5Question" xml:space="preserve">
+        <value>Hoe werkt de proefperiode?</value>
+    </data>
+    <data name="PricingFaq5Answer" xml:space="preserve">
+        <value>30 dagen Professional met je eigen gegevens, zonder creditcard. Aan het eind kies je een abonnement, of verwijderen we het account en de gegevens.</value>
+    </data>
+    <data name="PressPageTitle" xml:space="preserve">
+        <value>Perskit | Lodgeboard</value>
+    </data>
+    <data name="PressDescription" xml:space="preserve">
+        <value>Feiten, logo's, kleuren en contactgegevens om over Lodgeboard te schrijven, het hotelbeheersysteem voor zelfstandige hotels.</value>
+    </data>
+    <data name="PressTitle" xml:space="preserve">
+        <value>Perskit</value>
+    </data>
+    <data name="PressLede" xml:space="preserve">
+        <value>Alles wat je nodig hebt om over Lodgeboard te schrijven. Gebruik het vrij, en vraag ons om alles wat hier niet staat.</value>
+    </data>
+    <data name="PressAboutTitle" xml:space="preserve">
+        <value>Lodgeboard in 60 woorden</value>
+    </data>
+    <data name="PressAboutText" xml:space="preserve">
+        <value>Lodgeboard maakt een hotelbeheersysteem (PMS) voor zelfstandige hotels, kleine hotelgroepen en B&amp;B's. Meer dan 2.300 accommodaties in 31 landen runnen er hun receptie, housekeeping, prijzen en boekingskanalen mee. Het bedrijf werd in 2017 in Porto opgericht door een voormalig hotelmanager en een engineer, en heeft 85 medewerkers in Porto en Ljubljana.</value>
+    </data>
+    <data name="PressCopy" xml:space="preserve">
+        <value>Tekst kopiëren</value>
+    </data>
+    <data name="PressCopied" xml:space="preserve">
+        <value>Gekopieerd</value>
+    </data>
+    <data name="Fact1Label" xml:space="preserve">
+        <value>Opgericht</value>
+    </data>
+    <data name="Fact1Value" xml:space="preserve">
+        <value>2017, in Porto</value>
+    </data>
+    <data name="Fact2Label" xml:space="preserve">
+        <value>Kantoren</value>
+    </data>
+    <data name="Fact2Value" xml:space="preserve">
+        <value>Porto en Ljubljana</value>
+    </data>
+    <data name="Fact3Label" xml:space="preserve">
+        <value>Medewerkers</value>
+    </data>
+    <data name="Fact3Value" xml:space="preserve">
+        <value>85</value>
+    </data>
+    <data name="Fact4Label" xml:space="preserve">
+        <value>Accommodaties</value>
+    </data>
+    <data name="Fact4Value" xml:space="preserve">
+        <value>2.300 in 31 landen</value>
+    </data>
+    <data name="Fact5Label" xml:space="preserve">
+        <value>Nachten in 2025</value>
+    </data>
+    <data name="Fact5Value" xml:space="preserve">
+        <value>4,1 miljoen</value>
+    </data>
+    <data name="Fact6Label" xml:space="preserve">
+        <value>Financiering</value>
+    </data>
+    <data name="Fact6Value" xml:space="preserve">
+        <value>Winstgevend sinds 2021, zonder externe investeerders</value>
+    </data>
+    <data name="PressLogosTitle" xml:space="preserve">
+        <value>Logo's en kleuren</value>
+    </data>
+    <data name="PressLogosLede" xml:space="preserve">
+        <value>Vectorbestanden, klaar voor print en scherm. Teken ze niet opnieuw, geef ze geen andere kleur en rek ze niet uit.</value>
+    </data>
+    <data name="LogoFull" xml:space="preserve">
+        <value>Logo, voor lichte achtergronden</value>
+    </data>
+    <data name="LogoFullNote" xml:space="preserve">
+        <value>SVG, antraciet en messing</value>
+    </data>
+    <data name="LogoLight" xml:space="preserve">
+        <value>Logo, voor donkere achtergronden</value>
+    </data>
+    <data name="LogoLightNote" xml:space="preserve">
+        <value>SVG, steen en messing</value>
+    </data>
+    <data name="LogoMark" xml:space="preserve">
+        <value>Sleutellabel-beeldmerk</value>
+    </data>
+    <data name="LogoMarkNote" xml:space="preserve">
+        <value>SVG, voor kleine ruimtes en app-iconen</value>
+    </data>
+    <data name="PressDownloadSvg" xml:space="preserve">
+        <value>SVG downloaden</value>
+    </data>
+    <data name="PressColorsTitle" xml:space="preserve">
+        <value>Kleuren</value>
+    </data>
+    <data name="ColorCharcoal" xml:space="preserve">
+        <value>Antraciet</value>
+    </data>
+    <data name="ColorBrass" xml:space="preserve">
+        <value>Messing</value>
+    </data>
+    <data name="ColorStone" xml:space="preserve">
+        <value>Steen</value>
+    </data>
+    <data name="PressUsage" xml:space="preserve">
+        <value>Schrijf de naam als Lodgeboard, één woord met een hoofdletter L. Het sleutellabel staat alleen op zichzelf waar het volledige logo niet past.</value>
+    </data>
+    <data name="PressFoundersTitle" xml:space="preserve">
+        <value>Oprichters</value>
+    </data>
+    <data name="Founder1Name" xml:space="preserve">
+        <value>Teresa Lobo</value>
+    </data>
+    <data name="Founder1Role" xml:space="preserve">
+        <value>Medeoprichter en CEO</value>
+    </data>
+    <data name="Founder1Bio" xml:space="preserve">
+        <value>Runde negen jaar een hotel met 40 kamers aan de Douro voordat ze Lodgeboard begon. Draait nog steeds eens per kwartaal een dienst achter de balie bij het hotel van een klant.</value>
+    </data>
+    <data name="Founder2Name" xml:space="preserve">
+        <value>Luka Horvat</value>
+    </data>
+    <data name="Founder2Role" xml:space="preserve">
+        <value>Medeoprichter en CTO</value>
+    </data>
+    <data name="Founder2Bio" xml:space="preserve">
+        <value>Bouwde boekingssystemen voor een groep skioorden in de Alpen in Kranjska Gora, en leidde daarna de engineering van Lodgeboard vanaf de eerste regel code.</value>
+    </data>
+    <data name="PressContactTitle" xml:space="preserve">
+        <value>Perscontact</value>
+    </data>
+    <data name="PressContactName" xml:space="preserve">
+        <value>Ana Ribeiro</value>
+    </data>
+    <data name="PressContactRole" xml:space="preserve">
+        <value>Communicatie, Porto</value>
+    </data>
+    <data name="PressContactNote" xml:space="preserve">
+        <value>We beantwoorden persvragen binnen een werkdag, en kunnen interviews en een bezoek aan het hotel van een klant regelen.</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>Over Lodgeboard</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Lodgeboard werd in 2017 in Porto opgericht door een hotelmanager en een engineer. Nu bouwen 85 mensen in Porto en Ljubljana eraan, voor 2.300 accommodaties.</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>We maken software voor de mensen achter de balie: eigenaren, receptionisten, huishoudelijke medewerkers en nachtportiers. Met z'n 85'en, in Porto en Ljubljana.</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>Begonnen achter een receptiebalie</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>Teresa Lobo runde negen jaar een hotel met 40 kamers aan de Douro, met drie systemen die niet met elkaar praatten en een whiteboard dat het echte werk deed.</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>In 2017 bouwden zij en Luka Horvat dat whiteboard als software: één bord voor aankomsten, kamers en housekeeping, gekoppeld aan de boekingssites. Haar eigen hotel was de eerste klant.</value>
+    </data>
+    <data name="StoryBody3" xml:space="preserve">
+        <value>Lodgeboard is sinds 2021 winstgevend, zonder externe investeerders, dus de roadmap wordt geschreven door hoteliers, niet door een raad van bestuur.</value>
+    </data>
+    <data name="PrinciplesTitle" xml:space="preserve">
+        <value>Hoe we werken</value>
+    </data>
+    <data name="Principle1Title" xml:space="preserve">
+        <value>Antwoord als een nachtportier</value>
+    </data>
+    <data name="Principle1Body" xml:space="preserve">
+        <value>Hotels gaan niet dicht, dus support ook niet. Dag en nacht antwoordt er een echt mens per chat of telefoon, met een mediaan van vier minuten.</value>
+    </data>
+    <data name="Principle2Title" xml:space="preserve">
+        <value>Elk kwartaal een dienst draaien</value>
+    </data>
+    <data name="Principle2Body" xml:space="preserve">
+        <value>Iedereen bij Lodgeboard, engineers inbegrepen, draait elke drie maanden een dienst achter de receptie van een klant.</value>
+    </data>
+    <data name="Principle3Title" xml:space="preserve">
+        <value>Je gegevens nooit gegijzeld</value>
+    </data>
+    <data name="Principle3Body" xml:space="preserve">
+        <value>Boekingen, gasten en facturen kun je op elk moment exporteren, in open formaten, en overstappen kost niets.</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>Een paar van de mensen erachter</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Sofia Marques</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>Hoofd Support</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Ana Ribeiro</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>Communicatie</value>
+    </data>
+    <data name="OfficesTitle" xml:space="preserve">
+        <value>Kantoren</value>
+    </data>
+    <data name="OfficePorto" xml:space="preserve">
+        <value>Porto</value>
+    </data>
+    <data name="OfficePortoNote" xml:space="preserve">
+        <value>Hoofdkantoor, support en sales.</value>
+    </data>
+    <data name="OfficeLjubljana" xml:space="preserve">
+        <value>Ljubljana</value>
+    </data>
+    <data name="OfficeLjubljanaAddress" xml:space="preserve">
+        <value>Trubarjeva cesta 42, 1000 Ljubljana, Slovenië</value>
+    </data>
+    <data name="OfficeLjubljanaNote" xml:space="preserve">
+        <value>Engineering en nachtsupport.</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>Praat met ons</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>Vragen over het product, een proefperiode of overstappen vanuit je huidige systeem: schrijf ons en binnen een werkdag antwoordt een echt mens.</value>
+    </data>
+    <data name="ContactHours" xml:space="preserve">
+        <value>Klanten bereiken support de klok rond, per chat in de app of per telefoon.</value>
+    </data>
+    <data name="CompanyTitle" xml:space="preserve">
+        <value>Bedrijfsgegevens</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>Deze kamer staat niet op het bord</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>De pagina die je zocht bestaat niet, of de sleutel is ingeleverd. De receptie staat nog precies waar je hem liet.</value>
+    </data>
+    <data name="NotFoundKey" xml:space="preserve">
+        <value>Sleutel hangt niet aan het haakje</value>
+    </data>
+    <data name="NotFoundPricing" xml:space="preserve">
+        <value>Bekijk de prijzen</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>Hotelsoftware</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>Een hotelbeheersysteem voor zelfstandige hotels, live op het web, Windows en iPad: een receptie waarmee je kunt werken, een calculator voor de prijs per kamer en een perskit.</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>Receptie in de hero</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>Kamercalculator</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>Perskit</value>
+    </data>
+</root>

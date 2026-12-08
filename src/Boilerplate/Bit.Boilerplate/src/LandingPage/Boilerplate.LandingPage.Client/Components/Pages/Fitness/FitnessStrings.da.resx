@@ -1,0 +1,900 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="NavGetApp" xml:space="preserve">
+        <value>Hent appen</value>
+    </data>
+    <data name="NavScreens" xml:space="preserve">
+        <value>Skærme</value>
+    </data>
+    <data name="NavWhatsNew" xml:space="preserve">
+        <value>Nyheder</value>
+    </data>
+    <data name="NavDevices" xml:space="preserve">
+        <value>Enheder</value>
+    </data>
+    <data name="NavFaq" xml:space="preserve">
+        <value>Spørgsmål</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>Ti minutters træning og vanerne omkring den, til folk med fyldte kalendere. Lavet i København.</value>
+    </data>
+    <data name="FooterNext" xml:space="preserve">
+        <value>Det kommer snart</value>
+    </data>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Pulsepath: ti minutters træning og vanerne, der får den til at holde</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>En træningscoach og vanecoach til travle mennesker. Træningspas på ti minutter, planlagt efter din dag, og en stime med indbyggede hviledage. På iPhone og web nu, Android planlagt til januar 2027.</value>
+    </data>
+    <data name="HeroNewTag" xml:space="preserve">
+        <value>Nyt i 2.4</value>
+    </data>
+    <data name="HeroNewText" xml:space="preserve">
+        <value>Hviledage, der bevarer din stime</value>
+    </data>
+    <data name="HeroTitleStart" xml:space="preserve">
+        <value>Ti minutter,</value>
+    </data>
+    <data name="HeroTitleMark" xml:space="preserve">
+        <value>de fleste dage.</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>Pulsepath finder plads til en kort træning i din dag og holder fast i de små vaner, der får den til at holde: vand, en gåtur, en fornuftig sengetid. Springer du en dag over, venter din stime på dig.</value>
+    </data>
+    <data name="HeroTry" xml:space="preserve">
+        <value>Prøv dagens træningspas på telefonen: Start det, spring en øvelse over, og se ringen lukke sig.</value>
+    </data>
+    <data name="HeroGetTitle" xml:space="preserve">
+        <value>Hent Pulsepath</value>
+    </data>
+    <data name="HeroGetNote" xml:space="preserve">
+        <value>Til iPhone med iOS 16 eller nyere. Webappen kører i alle nyere browsere.</value>
+    </data>
+    <data name="HeroAndroid" xml:space="preserve">
+        <value>Android er i test og planlagt til januar 2027.</value>
+    </data>
+    <data name="HeroAndroidLink" xml:space="preserve">
+        <value>Skriv dig op på Android-ventelisten</value>
+    </data>
+    <data name="HeroPrice" xml:space="preserve">
+        <value>Gratis for 3 træningspas om ugen. Plus giver alle træningspas for {0} om måneden eller {1} om året, og de første 14 dage er gratis.</value>
+    </data>
+    <data name="SessionToday" xml:space="preserve">
+        <value>I dag</value>
+    </data>
+    <data name="SessionStreakDays" xml:space="preserve">
+        <value>dage i træk</value>
+    </data>
+    <data name="SessionWeek" xml:space="preserve">
+        <value>Denne uge</value>
+    </data>
+    <data name="SessionName" xml:space="preserve">
+        <value>Styrke i skrivebordspausen</value>
+    </data>
+    <data name="SessionMeta" xml:space="preserve">
+        <value>10 min · 6 øvelser · intet udstyr</value>
+    </data>
+    <data name="SessionRingDone" xml:space="preserve">
+        <value>færdig</value>
+    </data>
+    <data name="SessionRingLeft" xml:space="preserve">
+        <value>tilbage</value>
+    </data>
+    <data name="SessionRingPaused" xml:space="preserve">
+        <value>på pause</value>
+    </data>
+    <data name="SessionRingReady" xml:space="preserve">
+        <value>klar, når du er</value>
+    </data>
+    <data name="SessionDoneTitle" xml:space="preserve">
+        <value>Ti minutter, klaret.</value>
+    </data>
+    <data name="SessionDoneBody" xml:space="preserve">
+        <value>Det er {0} dage i træk. Samme tid i morgen?</value>
+    </data>
+    <data name="SessionDoneAgain" xml:space="preserve">
+        <value>I dag tæller allerede. Din stime står stadig på {0} dage.</value>
+    </data>
+    <data name="SessionAgain" xml:space="preserve">
+        <value>Tag det igen</value>
+    </data>
+    <data name="SessionNow" xml:space="preserve">
+        <value>Nu</value>
+    </data>
+    <data name="SessionFirst" xml:space="preserve">
+        <value>Først</value>
+    </data>
+    <data name="SessionNext" xml:space="preserve">
+        <value>Næste:</value>
+    </data>
+    <data name="SessionLastMove" xml:space="preserve">
+        <value>Sidste øvelse. Du er der næsten.</value>
+    </data>
+    <data name="SessionPause" xml:space="preserve">
+        <value>Pause</value>
+    </data>
+    <data name="SessionResume" xml:space="preserve">
+        <value>Fortsæt</value>
+    </data>
+    <data name="SessionStart" xml:space="preserve">
+        <value>Start træningspasset</value>
+    </data>
+    <data name="SessionSkip" xml:space="preserve">
+        <value>Næste øvelse</value>
+    </data>
+    <data name="SessionAnnounceMove" xml:space="preserve">
+        <value>{0}, {1}</value>
+    </data>
+    <data name="SessionAnnouncePaused" xml:space="preserve">
+        <value>På pause</value>
+    </data>
+    <data name="Move1" xml:space="preserve">
+        <value>Squats til stol</value>
+    </data>
+    <data name="Move1Cue" xml:space="preserve">
+        <value>Sæt dig bagud, til du rører sædet, og rejs dig så helt op.</value>
+    </data>
+    <data name="Move2" xml:space="preserve">
+        <value>Armstrækninger mod væg</value>
+    </data>
+    <data name="Move2Cue" xml:space="preserve">
+        <value>Hænderne i skulderhøjde, kroppen i én lige linje.</value>
+    </data>
+    <data name="Move3" xml:space="preserve">
+        <value>Planke på underarmene</value>
+    </data>
+    <data name="Move3Cue" xml:space="preserve">
+        <value>Det er fint at have knæene i gulvet. Bliv ved med at trække vejret.</value>
+    </data>
+    <data name="Move4" xml:space="preserve">
+        <value>Baglæns udfald</value>
+    </data>
+    <data name="Move4Cue" xml:space="preserve">
+        <value>Træd tilbage, sænk dig langsomt, og skift ben hver gang.</value>
+    </data>
+    <data name="Move5" xml:space="preserve">
+        <value>Skulderklap</value>
+    </data>
+    <data name="Move5Cue" xml:space="preserve">
+        <value>Fra høj planke rører du hver skulder uden at vippe.</value>
+    </data>
+    <data name="Move6" xml:space="preserve">
+        <value>Brystudstræk i en døråbning</value>
+    </data>
+    <data name="Move6Cue" xml:space="preserve">
+        <value>Underarmene mod karmen, og læn dig frem, til du mærker det.</value>
+    </data>
+    <data name="DayRest" xml:space="preserve">
+        <value>Hviledag</value>
+    </data>
+    <data name="DayDone" xml:space="preserve">
+        <value>Træningspas klaret</value>
+    </data>
+    <data name="DayToday" xml:space="preserve">
+        <value>I dag</value>
+    </data>
+    <data name="DayUpcoming" xml:space="preserve">
+        <value>Kommende</value>
+    </data>
+    <data name="InstallStandalone" xml:space="preserve">
+        <value>Du bruger den installerede app.</value>
+    </data>
+    <data name="InstallDone" xml:space="preserve">
+        <value>Installeret. Pulsepath ligger nu sammen med dine andre apps.</value>
+    </data>
+    <data name="InstallPromptHint" xml:space="preserve">
+        <value>Din browser kan installere den i ét trin.</value>
+    </data>
+    <data name="InstallDismissed" xml:space="preserve">
+        <value>Intet problem. Du kan installere den senere fra browsermenuen.</value>
+    </data>
+    <data name="InstallHowTitle" xml:space="preserve">
+        <value>Sådan installerer du den</value>
+    </data>
+    <data name="InstallIphone" xml:space="preserve">
+        <value>iPhone og iPad</value>
+    </data>
+    <data name="InstallIphoneSteps" xml:space="preserve">
+        <value>I Safari skal du trykke på Del og derefter på Føj til hjemmeskærm. På iPhone kan appen fra App Store mere: Den læser dine skridt fra Apple Health.</value>
+    </data>
+    <data name="InstallAndroid" xml:space="preserve">
+        <value>Android</value>
+    </data>
+    <data name="InstallAndroidSteps" xml:space="preserve">
+        <value>I Chrome skal du åbne menuen (de tre prikker) og trykke på Installer app eller Føj til startskærm. Indtil Android-appen er ude, er det sådan, du bruger Pulsepath på Android.</value>
+    </data>
+    <data name="InstallComputer" xml:space="preserve">
+        <value>Windows, Linux og ChromeOS</value>
+    </data>
+    <data name="InstallComputerSteps" xml:space="preserve">
+        <value>I Chrome eller Edge skal du klikke på installationsikonet i enden af adresselinjen eller finde Installer i browsermenuen.</value>
+    </data>
+    <data name="InstallMac" xml:space="preserve">
+        <value>Mac</value>
+    </data>
+    <data name="InstallMacSteps" xml:space="preserve">
+        <value>I Safari skal du vælge Arkiv og derefter Føj til Dock. I Chrome eller Edge skal du bruge installationsikonet i adresselinjen.</value>
+    </data>
+    <data name="InstallFallback" xml:space="preserve">
+        <value>Ingen mulighed for at installere i din browser? Gem Pulsepath som et bogmærke. Den virker på samme måde i en fane.</value>
+    </data>
+    <data name="ScreensKicker" xml:space="preserve">
+        <value>Appen</value>
+    </data>
+    <data name="ScreensTitle" xml:space="preserve">
+        <value>Tre skærme klarer det meste af arbejdet</value>
+    </data>
+    <data name="ScreensLede" xml:space="preserve">
+        <value>Pulsepath er bevidst holdt lille. Det her er de rigtige skærme, og de virker: Sæt flueben ved en vane, planlæg en hviledag, skift visning.</value>
+    </data>
+    <data name="ScreenTodayTitle" xml:space="preserve">
+        <value>I dag</value>
+    </data>
+    <data name="ScreenTodayProgress" xml:space="preserve">
+        <value>{0} af {1} klaret</value>
+    </data>
+    <data name="ScreenWater" xml:space="preserve">
+        <value>Vand</value>
+    </data>
+    <data name="ScreenWaterCount" xml:space="preserve">
+        <value>{0} af {1} glas</value>
+    </data>
+    <data name="ScreenWaterAdd" xml:space="preserve">
+        <value>Tilføj et glas vand</value>
+    </data>
+    <data name="ScreenTodayReminder" xml:space="preserve">
+        <value>Næste påmindelse: udstrækning kl. 22:30</value>
+    </data>
+    <data name="ScreenTodayCaption" xml:space="preserve">
+        <value>I dag</value>
+    </data>
+    <data name="ScreenTodayBody" xml:space="preserve">
+        <value>Dit træningspas og de få vaner omkring det på én liste. Sæt flueben, efterhånden som dagen går.</value>
+    </data>
+    <data name="ScreenStreakKicker" xml:space="preserve">
+        <value>Din stime</value>
+    </data>
+    <data name="ScreenStreakTitle" xml:space="preserve">
+        <value>Stime</value>
+    </data>
+    <data name="ScreenStreakDays" xml:space="preserve">
+        <value>{0} dage</value>
+    </data>
+    <data name="ScreenStreakLongest" xml:space="preserve">
+        <value>Længste indtil nu: {0} dage</value>
+    </data>
+    <data name="ScreenStreakSummary" xml:space="preserve">
+        <value>Kalender over de sidste fire uger: et træningspas hver dag undtagen én hviledag om ugen.</value>
+    </data>
+    <data name="ScreenStreakToggle" xml:space="preserve">
+        <value>Hviledag i morgen</value>
+    </data>
+    <data name="ScreenStreakPlanned" xml:space="preserve">
+        <value>I morgen er en hviledag. Din stime venter på dig.</value>
+    </data>
+    <data name="ScreenStreakHint" xml:space="preserve">
+        <value>To hviledage om ugen holder stimen i live. Planlæg en, eller lad Pulsepath bruge en, når du springer en dag over.</value>
+    </data>
+    <data name="ScreenStreakCaption" xml:space="preserve">
+        <value>Stime</value>
+    </data>
+    <data name="ScreenStreakBody" xml:space="preserve">
+        <value>Hviledage er en del af planen. En glemt tirsdag sletter ikke en hel måned.</value>
+    </data>
+    <data name="ScreenProgressKicker" xml:space="preserve">
+        <value>Minutter, ikke kalorier</value>
+    </data>
+    <data name="ScreenProgressTitle" xml:space="preserve">
+        <value>Fremskridt</value>
+    </data>
+    <data name="ScreenProgressWeek" xml:space="preserve">
+        <value>Sidste 7 dage</value>
+    </data>
+    <data name="ScreenProgressWeeks" xml:space="preserve">
+        <value>8 uger</value>
+    </data>
+    <data name="ScreenProgressMinutes" xml:space="preserve">
+        <value>{0} min</value>
+    </data>
+    <data name="ScreenProgressGoal" xml:space="preserve">
+        <value>Dit mål: {0} minutter om ugen</value>
+    </data>
+    <data name="ScreenProgressAverage" xml:space="preserve">
+        <value>{0} min om ugen</value>
+    </data>
+    <data name="ScreenProgressTrend" xml:space="preserve">
+        <value>Gennemsnit for de sidste 8 uger</value>
+    </data>
+    <data name="ScreenProgressNote" xml:space="preserve">
+        <value>Pulsepath tæller de minutter, du dukkede op. Intet om din vægt, medmindre du beder om det.</value>
+    </data>
+    <data name="ScreenProgressCaption" xml:space="preserve">
+        <value>Fremskridt</value>
+    </data>
+    <data name="ScreenProgressBody" xml:space="preserve">
+        <value>Se ugerne lægge sig sammen. Korte træningspas bliver til timer, du kan se.</value>
+    </data>
+    <data name="HabitSession" xml:space="preserve">
+        <value>Træningspas på ti minutter</value>
+    </data>
+    <data name="HabitSessionDetail" xml:space="preserve">
+        <value>Klaret kl. 07:40</value>
+    </data>
+    <data name="HabitWalk" xml:space="preserve">
+        <value>Gåtur efter frokost</value>
+    </data>
+    <data name="HabitWalkDetail" xml:space="preserve">
+        <value>15 minutter</value>
+    </data>
+    <data name="HabitStretch" xml:space="preserve">
+        <value>Udstrækning før sengetid</value>
+    </data>
+    <data name="HabitStretchDetail" xml:space="preserve">
+        <value>4 minutter, guidet</value>
+    </data>
+    <data name="HabitSleep" xml:space="preserve">
+        <value>Lyset slukket senest kl. 23:30</value>
+    </data>
+    <data name="HabitSleepDetail" xml:space="preserve">
+        <value>En påmindelse kl. 23:00</value>
+    </data>
+    <data name="NewsKicker" xml:space="preserve">
+        <value>Udgivelsesnoter</value>
+    </data>
+    <data name="NewsTitle" xml:space="preserve">
+        <value>Nyheder</value>
+    </data>
+    <data name="NewsLede" xml:space="preserve">
+        <value>Vi udgiver en opdatering hver tredje til fjerde uge. Her er de to seneste, sagt med almindelige ord.</value>
+    </data>
+    <data name="NewsVersion" xml:space="preserve">
+        <value>Version {0}</value>
+    </data>
+    <data name="NewsKindNew" xml:space="preserve">
+        <value>Nyt</value>
+    </data>
+    <data name="NewsKindBetter" xml:space="preserve">
+        <value>Bedre</value>
+    </data>
+    <data name="NewsKindFixed" xml:space="preserve">
+        <value>Rettet</value>
+    </data>
+    <data name="News24Title" xml:space="preserve">
+        <value>Hviledage, der bevarer din stime</value>
+    </data>
+    <data name="News24Note1" xml:space="preserve">
+        <value>Planlæg op til to hviledage om ugen, eller lad Pulsepath bruge en, når du springer en dag over. Din stime venter.</value>
+    </data>
+    <data name="News24Note2" xml:space="preserve">
+        <value>Har du travlt? Alle træningspas har nu en version på fem minutter.</value>
+    </data>
+    <data name="News24Note3" xml:space="preserve">
+        <value>Et blødt tik i de sidste tre sekunder af hver øvelse, så du kan holde øjnene væk fra skærmen.</value>
+    </data>
+    <data name="News24Note4" xml:space="preserve">
+        <value>Et telefonopkald stopper ikke længere timeren for altid. Træningspasset fortsætter, hvor du slap.</value>
+    </data>
+    <data name="News23Title" xml:space="preserve">
+        <value>Vaner, der følger med</value>
+    </data>
+    <data name="News23Note1" xml:space="preserve">
+        <value>Vanestabling: Knyt en vane til dit træningspas, f.eks. et glas vand lige bagefter.</value>
+    </data>
+    <data name="News23Note2" xml:space="preserve">
+        <value>En ugentlig opsummering den sidste aften i din uge: minutter, overholdte vaner og ét forslag til den kommende uge.</value>
+    </data>
+    <data name="News23Note3" xml:space="preserve">
+        <value>Teksten kan stadig læses ved de største tekststørrelser for tilgængelighed.</value>
+    </data>
+    <data name="News23Note4" xml:space="preserve">
+        <value>Stimer mister ikke længere en dag, når du rejser på tværs af tidszoner.</value>
+    </data>
+    <data name="DevicesKicker" xml:space="preserve">
+        <value>Hent den</value>
+    </data>
+    <data name="DevicesTitle" xml:space="preserve">
+        <value>På alle dine enheder</value>
+    </data>
+    <data name="DevicesLede" xml:space="preserve">
+        <value>Én konto, én stime. Start et træningspas på web ved skrivebordet, og sæt flueben ved vanerne på din telefon senere.</value>
+    </data>
+    <data name="DeviceIphone" xml:space="preserve">
+        <value>iPhone</value>
+    </data>
+    <data name="DeviceIphoneBody" xml:space="preserve">
+        <value>Den fulde app: alle træningspas, vaner, påmindelser og dine skridt fra Apple Health. iOS 16 eller nyere.</value>
+    </data>
+    <data name="DeviceWeb" xml:space="preserve">
+        <value>Webapp</value>
+    </data>
+    <data name="DeviceWebBody" xml:space="preserve">
+        <value>Alle træningspas og vaner i browseren, synkroniseret med din telefon. Installér den, så åbner den som en app.</value>
+    </data>
+    <data name="DeviceAndroid" xml:space="preserve">
+        <value>Android</value>
+    </data>
+    <data name="DeviceAndroidStatus" xml:space="preserve">
+        <value>Kommer snart · januar 2027</value>
+    </data>
+    <data name="DeviceAndroidBody" xml:space="preserve">
+        <value>Android-appen er i lukket test. Skriv din e-mail, så skriver vi én gang, på udgivelsesdagen. Indtil da virker webappen i Chrome på Android.</value>
+    </data>
+    <data name="DeviceAndroidSubmit" xml:space="preserve">
+        <value>Skriv dig op på Android-ventelisten</value>
+    </data>
+    <data name="DeviceWatch" xml:space="preserve">
+        <value>Apple Watch</value>
+    </data>
+    <data name="DeviceWatchStatus" xml:space="preserve">
+        <value>Senere</value>
+    </data>
+    <data name="DeviceWatchBody" xml:space="preserve">
+        <value>Følg timeren fra dit håndled. Vi bygger den efter Android og giver en dato, når den er i test.</value>
+    </data>
+    <data name="NextKicker" xml:space="preserve">
+        <value>Køreplan</value>
+    </data>
+    <data name="NextTitle" xml:space="preserve">
+        <value>Det kommer snart</value>
+    </data>
+    <data name="NextLede" xml:space="preserve">
+        <value>Datoer, hvor vi er sikre, og ærlige ord, hvor vi ikke er.</value>
+    </data>
+    <data name="NextStateTesting" xml:space="preserve">
+        <value>I test</value>
+    </data>
+    <data name="NextStateBuilding" xml:space="preserve">
+        <value>Under udvikling</value>
+    </data>
+    <data name="NextStateExploring" xml:space="preserve">
+        <value>Undersøges</value>
+    </data>
+    <data name="Next1Title" xml:space="preserve">
+        <value>Android-app</value>
+    </data>
+    <data name="Next1When" xml:space="preserve">
+        <value>Planlagt til januar 2027</value>
+    </data>
+    <data name="Next1Body" xml:space="preserve">
+        <value>400 personer tester den lige nu. Hvis datoen flytter sig, hører ventelisten det først.</value>
+    </data>
+    <data name="Next2Title" xml:space="preserve">
+        <value>Apple Watch</value>
+    </data>
+    <data name="Next2When" xml:space="preserve">
+        <value>Ingen dato endnu</value>
+    </data>
+    <data name="Next2Body" xml:space="preserve">
+        <value>Start et træningspas, og følg timeren fra dit håndled. Vi sætter en dato på, når den er i test.</value>
+    </data>
+    <data name="Next3Title" xml:space="preserve">
+        <value>Træn med en ven</value>
+    </data>
+    <data name="Next3When" xml:space="preserve">
+        <value>Måske i 2027</value>
+    </data>
+    <data name="Next3Body" xml:space="preserve">
+        <value>En fælles stime for to personer. Vi bygger den kun, hvis testerne bliver ved med at efterspørge den.</value>
+    </data>
+    <data name="VoicesKicker" xml:space="preserve">
+        <value>Fra folk, der bruger den</value>
+    </data>
+    <data name="VoicesTitle" xml:space="preserve">
+        <value>Fyldte kalendere, bevarede stimer</value>
+    </data>
+    <data name="VoicesNote" xml:space="preserve">
+        <value>Bedømmelsen ovenfor kommer direkte fra siden i App Store.</value>
+    </data>
+    <data name="Voice1Quote" xml:space="preserve">
+        <value>Jeg gør det mellem skoleturen og mit første opkald. Ti minutter kan jeg forsvare. En time, aldrig.</value>
+    </data>
+    <data name="Voice1Name" xml:space="preserve">
+        <value>Mateus Carvalho</value>
+    </data>
+    <data name="Voice1Who" xml:space="preserve">
+        <value>Far til to, Braga</value>
+    </data>
+    <data name="Voice2Quote" xml:space="preserve">
+        <value>Nattevagter ødelagde hver eneste stime, jeg nogensinde startede. Hviledagene er grunden til, at den her stadig kører.</value>
+    </data>
+    <data name="Voice2Name" xml:space="preserve">
+        <value>Adaeze Nwosu</value>
+    </data>
+    <data name="Voice2Who" xml:space="preserve">
+        <value>Intensivsygeplejerske, Manchester</value>
+    </data>
+    <data name="Voice3Quote" xml:space="preserve">
+        <value>Mine knæ kan ikke lide udfald. Jeg trykkede på Lettere én gang, og det huskede den.</value>
+    </data>
+    <data name="Voice3Name" xml:space="preserve">
+        <value>Hana Kobayashi</value>
+    </data>
+    <data name="Voice3Who" xml:space="preserve">
+        <value>Oversætter, Osaka</value>
+    </data>
+    <data name="FaqKicker" xml:space="preserve">
+        <value>Spørgsmål</value>
+    </data>
+    <data name="FaqTitle" xml:space="preserve">
+        <value>Det spørger folk om, før de starter</value>
+    </data>
+    <data name="Faq1Q" xml:space="preserve">
+        <value>Skal jeg bruge noget udstyr?</value>
+    </data>
+    <data name="Faq1A" xml:space="preserve">
+        <value>Nej. En stol og en væg er nok til alle træningspas. Har du et træningselastik, bruger nogle få træningspas det, og hvert af dem siger det, før du starter.</value>
+    </data>
+    <data name="Faq2Q" xml:space="preserve">
+        <value>Hvad sker der med min stime, hvis jeg springer en dag over?</value>
+    </data>
+    <data name="Faq2A" xml:space="preserve">
+        <value>Ingenting, de første to gange på en uge. Du får to hviledage om ugen: Planlæg dem, eller lad Pulsepath bruge en, når du springer en dag over. Stimen starter først forfra efter en tredje glemt dag i samme uge.</value>
+    </data>
+    <data name="Faq3Q" xml:space="preserve">
+        <value>Hvornår kommer Android-appen?</value>
+    </data>
+    <data name="Faq3A" xml:space="preserve">
+        <value>Vi planlægger at udgive den i januar 2027. Den er i lukket test med 400 personer nu. Skriv dig op på Android-ventelisten, så sender vi én e-mail på udgivelsesdagen. Indtil da virker webappen i Chrome på Android, og du kan installere den på din startskærm.</value>
+    </data>
+    <data name="Faq4Q" xml:space="preserve">
+        <value>Hvad koster det?</value>
+    </data>
+    <data name="Faq4A" xml:space="preserve">
+        <value>Pulsepath er gratis for 3 træningspas om ugen med al vaneregistrering. Plus giver alle træningspas, planlægning af hviledage og den ugentlige opsummering for {0} om måneden eller {1} om året. De første 14 dage med Plus er gratis: Opsig før dag 14, så betaler du ingenting. Uden for euroområdet fastsætter App Store prisen i din valuta.</value>
+    </data>
+    <data name="Faq5Q" xml:space="preserve">
+        <value>Er webappen den samme som iPhone-appen?</value>
+    </data>
+    <data name="Faq5A" xml:space="preserve">
+        <value>Samme træningspas, vaner og stime, synkroniseret via din konto. Webappen kan ikke læse skridt fra Apple Health, så skridtvanen findes kun på iPhone. Påmindelser kommer som notifikationer i browseren.</value>
+    </data>
+    <data name="Faq6Q" xml:space="preserve">
+        <value>Hvad sker der med mine helbredsdata?</value>
+    </data>
+    <data name="Faq6A" xml:space="preserve">
+        <value>Dine træningspas og vaner gemmes i EU, i Frankfurt, og bliver aldrig solgt eller delt med annoncører. Der er ingen annoncer i Pulsepath. Skridt fra Apple Health bliver på din iPhone; kun det daglige antal vises under I dag. Du kan eksportere eller slette alt under Indstillinger.</value>
+    </data>
+    <data name="Faq7Q" xml:space="preserve">
+        <value>Kan jeg bruge den med en skade?</value>
+    </data>
+    <data name="Faq7A" xml:space="preserve">
+        <value>Hver øvelse har en lettere version, og du kan markere knæ, ryg eller skuldre, så træningspassene skåner dem. Pulsepath er ikke medicinsk rådgivning: Er du ved at komme dig over en skade, så tal først med en læge eller fysioterapeut.</value>
+    </data>
+    <data name="AskTitle" xml:space="preserve">
+        <value>Spørg om Pulsepath</value>
+    </data>
+    <data name="AskBody" xml:space="preserve">
+        <value>Assistenten svarer ud fra fakta på denne side. Den kan ikke give medicinsk rådgivning, og den siger til, når den ikke ved det.</value>
+    </data>
+    <data name="AskPlaceholder" xml:space="preserve">
+        <value>For eksempel: Kan jeg træne, når jeg har nattevagter?</value>
+    </data>
+    <data name="AskMail" xml:space="preserve">
+        <value>Vil du hellere skrive til et menneske?</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>Hvornår kommer Android?</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>Hvad koster Plus?</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>Kan jeg bruge den med dårlige knæ?</value>
+    </data>
+    <data name="ChatSuggestion4" xml:space="preserve">
+        <value>Hvem står bag Pulsepath?</value>
+    </data>
+    <data name="MoneyEUR" xml:space="preserve">
+        <value>{0} €</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>Tiden løb ud for denne side</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>Linket er måske gammelt eller stavet forkert. Din stime er i sikkerhed, og dagens træningspas er ét tryk væk.</value>
+    </data>
+    <data name="NotFoundTimer" xml:space="preserve">
+        <value>tiden er gået</value>
+    </data>
+    <data name="NotFoundNews" xml:space="preserve">
+        <value>Se nyhederne</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>Trænings- og vanecoach</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>iPhone live, Android på venteliste og en webapp, der kan installeres, med en fungerende timer på ti minutter på den første skærm.</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>Android-venteliste</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>Installér på denne enhed</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>Udgivelsesnoter</value>
+    </data>
+    <data name="AboutPageTitle" xml:space="preserve">
+        <value>Om Pulsepath</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Pulsepath er et team på 14 i København, startet af en fysioterapeut og en appudvikler i 2023. Hvorfor ti minutter, hvorfor hviledage, og hvorfor iPhone først.</value>
+    </data>
+    <data name="AboutKicker" xml:space="preserve">
+        <value>Om os</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>Vi får ti minutter til at tælle.</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>Pulsepath begyndte i en fysioterapiklinik i København, med patienter, der vidste præcis, hvad de skulle gøre, og aldrig havde en time til at gøre det.</value>
+    </data>
+    <data name="AboutStoryTitle" xml:space="preserve">
+        <value>Sådan begyndte det</value>
+    </data>
+    <data name="AboutStory1" xml:space="preserve">
+        <value>Freja Holm arbejdede i ni år som fysioterapeut på Nørrebro. Hendes patienter gik derfra med et ark øvelser og kom tilbage en måned senere efter at have lavet dem to gange. Dem, der fik det bedre, havde én ting til fælles: De gjorde lidt, de fleste dage.</value>
+    </data>
+    <data name="AboutStory2" xml:space="preserve">
+        <value>I 2023 begyndte hun at skrive træningspas på ti minutter på bagsiden af aftalekort, og Kofi Mensah, en patient med en dårlig skulder og en karriere inden for bankapps, tilbød at lægge dem på en telefon. Den første version havde 40 træningspas og en timer.</value>
+    </data>
+    <data name="AboutStory3" xml:space="preserve">
+        <value>Inés Navarro kom med et år senere efter at have studeret, hvorfor folk giver op. Hendes svar var stimen, der straffer én dårlig tirsdag, så Pulsepath har hviledage i stedet.</value>
+    </data>
+    <data name="AboutNumbersTitle" xml:space="preserve">
+        <value>Pulsepath i tal</value>
+    </data>
+    <data name="AboutNumber1Value" xml:space="preserve">
+        <value>2,4 millioner</value>
+    </data>
+    <data name="AboutNumber1Label" xml:space="preserve">
+        <value>gennemførte træningspas siden marts 2025</value>
+    </data>
+    <data name="AboutNumber2Value" xml:space="preserve">
+        <value>61 %</value>
+    </data>
+    <data name="AboutNumber2Label" xml:space="preserve">
+        <value>af dem, der starter, træner stadig otte uger senere</value>
+    </data>
+    <data name="AboutNumber3Value" xml:space="preserve">
+        <value>14</value>
+    </data>
+    <data name="AboutNumber3Label" xml:space="preserve">
+        <value>personer i teamet plus 3 fysioterapeuter, der gennemgår hvert træningspas</value>
+    </data>
+    <data name="AboutNumber4Value" xml:space="preserve">
+        <value>0</value>
+    </data>
+    <data name="AboutNumber4Label" xml:space="preserve">
+        <value>annoncer, nu eller senere. Plus betaler for det hele.</value>
+    </data>
+    <data name="AboutPrinciplesTitle" xml:space="preserve">
+        <value>Det holder vi fast i</value>
+    </data>
+    <data name="Principle1Title" xml:space="preserve">
+        <value>Kort slår perfekt</value>
+    </data>
+    <data name="Principle1Body" xml:space="preserve">
+        <value>Et træningspas, du gennemfører, er mere værd end det, du planlægger. Alle træningspas har en version på fem minutter til de dårlige dage.</value>
+    </data>
+    <data name="Principle2Title" xml:space="preserve">
+        <value>Hvile er en del af planen</value>
+    </data>
+    <data name="Principle2Body" xml:space="preserve">
+        <value>To hviledage om ugen og ingen røde krydser. En glemt dag sletter ikke en hel måned.</value>
+    </data>
+    <data name="Principle3Title" xml:space="preserve">
+        <value>Ingen annoncer, intet datasalg</value>
+    </data>
+    <data name="Principle3Body" xml:space="preserve">
+        <value>Plus betaler for Pulsepath. Dine data gemmes i EU og bliver aldrig solgt, og du kan til enhver tid tage dem med dig.</value>
+    </data>
+    <data name="Principle4Title" xml:space="preserve">
+        <value>Fysioterapeuter tjekker hver øvelse</value>
+    </data>
+    <data name="Principle4Body" xml:space="preserve">
+        <value>Tre fysioterapeuter gennemgår hvert træningspas, før det udgives, og hver øvelse har en lettere version.</value>
+    </data>
+    <data name="AboutLaunchTitle" xml:space="preserve">
+        <value>Hvorfor iPhone først</value>
+    </data>
+    <data name="AboutLaunchBody" xml:space="preserve">
+        <value>Vi er et lille team, og vi vil hellere udgive én app, der er gjort godt, end to, der er gjort halvt. Webappen kom bagefter, fordi folk bad om at kunne træne ved skrivebordet. Android er den, vi bliver spurgt mest om, og den er tæt på.</value>
+    </data>
+    <data name="Launch1When" xml:space="preserve">
+        <value>Marts 2025</value>
+    </data>
+    <data name="Launch1What" xml:space="preserve">
+        <value>iPhone-appen i App Store med 40 træningspas</value>
+    </data>
+    <data name="Launch2When" xml:space="preserve">
+        <value>Juni 2026</value>
+    </data>
+    <data name="Launch2What" xml:space="preserve">
+        <value>Webappen, til folk, der træner ved skrivebordet</value>
+    </data>
+    <data name="Launch3When" xml:space="preserve">
+        <value>Oktober 2026</value>
+    </data>
+    <data name="Launch3What" xml:space="preserve">
+        <value>Android i lukket test med 400 personer</value>
+    </data>
+    <data name="Launch4When" xml:space="preserve">
+        <value>Januar 2027, planlagt</value>
+    </data>
+    <data name="Launch4What" xml:space="preserve">
+        <value>Android på Google Play</value>
+    </data>
+    <data name="Launch5When" xml:space="preserve">
+        <value>Senere</value>
+    </data>
+    <data name="Launch5What" xml:space="preserve">
+        <value>Apple Watch. Ingen dato, før den er i test.</value>
+    </data>
+    <data name="AboutTeamTitle" xml:space="preserve">
+        <value>Folkene bag</value>
+    </data>
+    <data name="Team1Name" xml:space="preserve">
+        <value>Freja Holm</value>
+    </data>
+    <data name="Team1Role" xml:space="preserve">
+        <value>Medstifter og CEO</value>
+    </data>
+    <data name="Team1Bio" xml:space="preserve">
+        <value>Fysioterapeut i ni år. Skriver stadig det første udkast til hvert nyt træningspas.</value>
+    </data>
+    <data name="Team2Name" xml:space="preserve">
+        <value>Kofi Mensah</value>
+    </data>
+    <data name="Team2Role" xml:space="preserve">
+        <value>Medstifter og CTO</value>
+    </data>
+    <data name="Team2Bio" xml:space="preserve">
+        <value>Har bygget bankapps i Accra og København. Står for timeren, som han siger er sværere, end den ser ud.</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Inés Navarro</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>Leder af coaching</value>
+    </data>
+    <data name="Team3Bio" xml:space="preserve">
+        <value>Adfærdsforsker. Designede hviledagene efter at have studeret 3.000 brudte stimer.</value>
+    </data>
+    <data name="AboutContactTitle" xml:space="preserve">
+        <value>Tal med os</value>
+    </data>
+    <data name="AboutContactBody" xml:space="preserve">
+        <value>Et menneske svarer på hver e-mail inden for to hverdage, som regel hurtigere.</value>
+    </data>
+    <data name="AboutContactGeneral" xml:space="preserve">
+        <value>Spørgsmål og feedback</value>
+    </data>
+    <data name="AboutContactPress" xml:space="preserve">
+        <value>Presse</value>
+    </data>
+    <data name="AboutContactAddress" xml:space="preserve">
+        <value>Kontor</value>
+    </data>
+    <data name="AboutAddress" xml:space="preserve">
+        <value>Vesterbrogade 41, 1620 Copenhagen V, Denmark</value>
+    </data>
+</root>

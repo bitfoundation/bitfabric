@@ -1,0 +1,1023 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Lodgeboard: hotelsoftware til uafhængige hoteller, små hotelgrupper og B&amp;B'er</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>Et PMS til reception, rengøring, priser og bookingkanaler. 2.300 hoteller i 31 lande, fra 4 € pr. værelse om måneden.</value>
+    </data>
+    <data name="NavDesk" xml:space="preserve">
+        <value>Reception</value>
+    </data>
+    <data name="NavAudiences" xml:space="preserve">
+        <value>Hvem er det til</value>
+    </data>
+    <data name="NavPricing" xml:space="preserve">
+        <value>Priser</value>
+    </data>
+    <data name="NavPress" xml:space="preserve">
+        <value>Presse</value>
+    </data>
+    <data name="NavTrial" xml:space="preserve">
+        <value>Prøv gratis</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>Hoteldrift for uafhængige hoteller, små hotelgrupper og B&amp;B'er. Fra Porto og Ljubljana siden 2017.</value>
+    </data>
+    <data name="FooterReviews" xml:space="preserve">
+        <value>Anmeldelser og priser</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>Kan det kobles til bookingsiderne?</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>Hvad ville 24 værelser koste?</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>Kan det beregne turistskat?</value>
+    </data>
+    <data name="HeroEyebrow" xml:space="preserve">
+        <value>Hoteldrift for uafhængige hoteller</value>
+    </data>
+    <data name="HeroTitle" xml:space="preserve">
+        <value>Pas receptionen, ikke softwaren.</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>Lodgeboard samler ankomster, værelser, rengøring og bookingkanaler på én tavle, så den, der står i receptionen, kan se gæsten i øjnene.</value>
+    </data>
+    <data name="HeroTrial" xml:space="preserve">
+        <value>Start en prøveperiode på 30 dage</value>
+    </data>
+    <data name="HeroDemo" xml:space="preserve">
+        <value>Book en demo på 20 minutter</value>
+    </data>
+    <data name="HeroFine" xml:space="preserve">
+        <value>Intet oprettelsesgebyr. Vi flytter gratis dine bookinger, gæster og priser fra dit nuværende system.</value>
+    </data>
+    <data name="DeskCaption" xml:space="preserve">
+        <value>Dagens reception på et hotel med 12 værelser. Tjek en gæst ind eller ud, eller markér et værelse som rent, og se tavlen ændre sig.</value>
+    </data>
+    <data name="DeskRooms" xml:space="preserve">
+        <value>12 værelser</value>
+    </data>
+    <data name="DeskToday" xml:space="preserve">
+        <value>Dagen i dag på et øjeblik</value>
+    </data>
+    <data name="DeskInHouse" xml:space="preserve">
+        <value>indlogeret</value>
+    </data>
+    <data name="DeskArriving" xml:space="preserve">
+        <value>ankommer</value>
+    </data>
+    <data name="DeskDeparting" xml:space="preserve">
+        <value>rejser</value>
+    </data>
+    <data name="DeskToClean" xml:space="preserve">
+        <value>skal gøres rent</value>
+    </data>
+    <data name="DeskArrivals" xml:space="preserve">
+        <value>Ankomster i dag</value>
+    </data>
+    <data name="DeskDepartures" xml:space="preserve">
+        <value>Afrejser i dag</value>
+    </data>
+    <data name="DeskArrival1" xml:space="preserve">
+        <value>2 nætter · ventes kl. 14:30</value>
+    </data>
+    <data name="DeskArrival2" xml:space="preserve">
+        <value>1 nat · ventes kl. 16:00</value>
+    </data>
+    <data name="DeskArrival3" xml:space="preserve">
+        <value>3 nætter · familie på 4 · kl. 17:15</value>
+    </data>
+    <data name="DeskArrival4" xml:space="preserve">
+        <value>2 nætter · sen ankomst, kl. 21:00</value>
+    </data>
+    <data name="DeskDeparture1" xml:space="preserve">
+        <value>Betalt fuldt ud</value>
+    </data>
+    <data name="DeskDeparture2" xml:space="preserve">
+        <value>84 € at betale: minibar og turistskat</value>
+    </data>
+    <data name="DeskCheckIn" xml:space="preserve">
+        <value>Tjek ind</value>
+    </data>
+    <data name="DeskCheckInLabel" xml:space="preserve">
+        <value>Tjek {0} ind på værelse {1}</value>
+    </data>
+    <data name="DeskCheckedIn" xml:space="preserve">
+        <value>Tjekket ind</value>
+    </data>
+    <data name="DeskCheckOut" xml:space="preserve">
+        <value>Tjek ud</value>
+    </data>
+    <data name="DeskCheckOutLabel" xml:space="preserve">
+        <value>Tjek {0} ud fra værelse {1}</value>
+    </data>
+    <data name="DeskCheckedOut" xml:space="preserve">
+        <value>Tjekket ud</value>
+    </data>
+    <data name="DeskRoomsLabel" xml:space="preserve">
+        <value>Værelser</value>
+    </data>
+    <data name="DeskFloor" xml:space="preserve">
+        <value>{0}. sal</value>
+    </data>
+    <data name="DeskKindDouble" xml:space="preserve">
+        <value>Dobbelt</value>
+    </data>
+    <data name="DeskKindTwin" xml:space="preserve">
+        <value>Twin</value>
+    </data>
+    <data name="DeskKindSuite" xml:space="preserve">
+        <value>Suite</value>
+    </data>
+    <data name="DeskKindSingle" xml:space="preserve">
+        <value>Enkelt</value>
+    </data>
+    <data name="DeskKindFamily" xml:space="preserve">
+        <value>Familie</value>
+    </data>
+    <data name="DeskStatusClean" xml:space="preserve">
+        <value>Rent, klar</value>
+    </data>
+    <data name="DeskStatusDirty" xml:space="preserve">
+        <value>Skal gøres rent</value>
+    </data>
+    <data name="DeskStatusOccupied" xml:space="preserve">
+        <value>Optaget</value>
+    </data>
+    <data name="DeskStatusArriving" xml:space="preserve">
+        <value>Ankommer</value>
+    </data>
+    <data name="DeskStatusDeparting" xml:space="preserve">
+        <value>Rejser i dag</value>
+    </data>
+    <data name="DeskStatusOutOfOrder" xml:space="preserve">
+        <value>Ude af drift</value>
+    </data>
+    <data name="DeskMarkClean" xml:space="preserve">
+        <value>Markér som rent</value>
+    </data>
+    <data name="DeskMarkCleanLabel" xml:space="preserve">
+        <value>Markér værelse {0} som rent</value>
+    </data>
+    <data name="DeskMessageIn" xml:space="preserve">
+        <value>{0} er tjekket ind på værelse {1}. Dørkoden er sendt på e-mail.</value>
+    </data>
+    <data name="DeskMessageOut" xml:space="preserve">
+        <value>{0} er tjekket ud af værelse {1}. Værelset står nu på rengøringslisten.</value>
+    </data>
+    <data name="DeskMessageClean" xml:space="preserve">
+        <value>Værelse {0} er rent og klar til salg.</value>
+    </data>
+    <data name="DeskTonight" xml:space="preserve">
+        <value>I aften: {0} af {1} værelser solgt. Værelse 204 er ude af drift indtil torsdag.</value>
+    </data>
+    <data name="StatsTitle" xml:space="preserve">
+        <value>Lodgeboard i tal</value>
+    </data>
+    <data name="Stat1Value" xml:space="preserve">
+        <value>2.300</value>
+    </data>
+    <data name="Stat1Label" xml:space="preserve">
+        <value>hoteller, hotelgrupper og B&amp;B'er</value>
+    </data>
+    <data name="Stat2Value" xml:space="preserve">
+        <value>31</value>
+    </data>
+    <data name="Stat2Label" xml:space="preserve">
+        <value>lande, fra Island til Portugal</value>
+    </data>
+    <data name="Stat3Value" xml:space="preserve">
+        <value>4,1 mio.</value>
+    </data>
+    <data name="Stat3Label" xml:space="preserve">
+        <value>overnatninger booket via Lodgeboard i 2025</value>
+    </data>
+    <data name="Stat4Value" xml:space="preserve">
+        <value>4 min</value>
+    </data>
+    <data name="Stat4Label" xml:space="preserve">
+        <value>mediantid til første svar fra support, døgnet rundt</value>
+    </data>
+    <data name="AudiencesEyebrow" xml:space="preserve">
+        <value>Hvem er det til</value>
+    </data>
+    <data name="AudiencesTitle" xml:space="preserve">
+        <value>Bygget til steder, der drives af mennesker, ikke af afdelinger</value>
+    </data>
+    <data name="AudienceHotelsTab" xml:space="preserve">
+        <value>Uafhængige hoteller</value>
+    </data>
+    <data name="AudienceHotelsWho" xml:space="preserve">
+        <value>15 til 120 værelser, ét hotel</value>
+    </data>
+    <data name="AudienceHotelsTitle" xml:space="preserve">
+        <value>En reception, der kan følge med, når huset er fuldt</value>
+    </data>
+    <data name="AudienceHotelsBody" xml:space="preserve">
+        <value>Indtjekninger, betalinger, rengøring og bookingkanaler samlet ét sted, så personen i receptionen ser på gæsterne, ikke på skærme.</value>
+    </data>
+    <data name="AudienceHotelsPoint1" xml:space="preserve">
+        <value>Tovejssynkronisering med mere end 40 bookingkanaler</value>
+    </data>
+    <data name="AudienceHotelsPoint2" xml:space="preserve">
+        <value>Online indtjekning med dørkoder</value>
+    </data>
+    <data name="AudienceHotelsPoint3" xml:space="preserve">
+        <value>En bookingmotor på dit website, uden provision</value>
+    </data>
+    <data name="AudienceHotelsPoint4" xml:space="preserve">
+        <value>Omsætningsrapporter pr. værelsestype og kanal</value>
+    </data>
+    <data name="AudienceHotelsFigure" xml:space="preserve">
+        <value>2 min</value>
+    </data>
+    <data name="AudienceHotelsFigureLabel" xml:space="preserve">
+        <value>gennemsnitlig indtjekning på Hotel Marlowe, før 6</value>
+    </data>
+    <data name="AudienceHotelsPlan" xml:space="preserve">
+        <value>De fleste vælger Professional, 7 € pr. værelse om måneden</value>
+    </data>
+    <data name="AudienceGroupsTab" xml:space="preserve">
+        <value>Små hotelgrupper</value>
+    </data>
+    <data name="AudienceGroupsWho" xml:space="preserve">
+        <value>2 til 10 hoteller</value>
+    </data>
+    <data name="AudienceGroupsTitle" xml:space="preserve">
+        <value>Overblik over alle hoteller, uden et projekt på hovedkontoret</value>
+    </data>
+    <data name="AudienceGroupsBody" xml:space="preserve">
+        <value>Se belægning, omsætning og gæstehistorik på tværs af dine hoteller, sæt fælles priser for hele gruppen på én gang, og lad personalet skifte mellem hotellerne med ét login.</value>
+    </data>
+    <data name="AudienceGroupsPoint1" xml:space="preserve">
+        <value>Fælles rapporter og priser</value>
+    </data>
+    <data name="AudienceGroupsPoint2" xml:space="preserve">
+        <value>Gæsteprofiler delt på tværs af hotellerne</value>
+    </data>
+    <data name="AudienceGroupsPoint3" xml:space="preserve">
+        <value>Ét login med roller pr. hotel</value>
+    </data>
+    <data name="AudienceGroupsPoint4" xml:space="preserve">
+        <value>Flyt en booking til et andet hotel med to klik</value>
+    </data>
+    <data name="AudienceGroupsFigure" xml:space="preserve">
+        <value>1 login</value>
+    </data>
+    <data name="AudienceGroupsFigureLabel" xml:space="preserve">
+        <value>til alle hoteller og alle roller</value>
+    </data>
+    <data name="AudienceGroupsPlan" xml:space="preserve">
+        <value>Groups, 6 € pr. værelse om måneden</value>
+    </data>
+    <data name="AudienceBnbTab" xml:space="preserve">
+        <value>B&amp;B'er og pensionater</value>
+    </data>
+    <data name="AudienceBnbWho" xml:space="preserve">
+        <value>Op til 15 værelser, ofte drevet af ejerne</value>
+    </data>
+    <data name="AudienceBnbTitle" xml:space="preserve">
+        <value>Alt, hvad et pensionat har brug for, på én iPad</value>
+    </data>
+    <data name="AudienceBnbBody" xml:space="preserve">
+        <value>Tag imod bookinger, send velkomstmailen, udskriv fakturaen med turistskat, og se, hvem der skal have morgenmad, gerne fra køkkenbordet.</value>
+    </data>
+    <data name="AudienceBnbPoint1" xml:space="preserve">
+        <value>En kalender med bookinger, du kan trække og slippe</value>
+    </data>
+    <data name="AudienceBnbPoint2" xml:space="preserve">
+        <value>Fakturaer med turistskatten regnet ud</value>
+    </data>
+    <data name="AudienceBnbPoint3" xml:space="preserve">
+        <value>Velkomstmails og vejvisning på e-mail</value>
+    </data>
+    <data name="AudienceBnbPoint4" xml:space="preserve">
+        <value>Virker på en iPad og offline i et stykke tid</value>
+    </data>
+    <data name="AudienceBnbFigure" xml:space="preserve">
+        <value>39 €</value>
+    </data>
+    <data name="AudienceBnbFigureLabel" xml:space="preserve">
+        <value>om måneden med Essentials, for op til 9 værelser</value>
+    </data>
+    <data name="AudienceBnbPlan" xml:space="preserve">
+        <value>Essentials, 4 € pr. værelse, minimum 39 €</value>
+    </data>
+    <data name="DayEyebrow" xml:space="preserve">
+        <value>En dag i receptionen</value>
+    </data>
+    <data name="DayTitle" xml:space="preserve">
+        <value>Fra morgenmadslisten til natafslutningen</value>
+    </data>
+    <data name="DayLede" xml:space="preserve">
+        <value>De samme fem øjeblikke, hver dag året rundt. Lodgeboard har det næste klar, før det kommer.</value>
+    </data>
+    <data name="Day1Time" xml:space="preserve">
+        <value>06:30</value>
+    </data>
+    <data name="Day1Title" xml:space="preserve">
+        <value>Morgenmadslisten</value>
+    </data>
+    <data name="Day1Body" xml:space="preserve">
+        <value>Køkkenet kan se, hvor mange morgenmåltider der skal laves, med allergier og tidlige afrejser markeret.</value>
+    </data>
+    <data name="Day2Time" xml:space="preserve">
+        <value>10:00</value>
+    </data>
+    <data name="Day2Title" xml:space="preserve">
+        <value>Afrejser og rengøring</value>
+    </data>
+    <data name="Day2Body" xml:space="preserve">
+        <value>Gæsterne betaler i receptionen eller på iPad'en, og hvert værelse går videre til rengøring i den rækkefølge, der er brug for det.</value>
+    </data>
+    <data name="Day3Time" xml:space="preserve">
+        <value>14:00</value>
+    </data>
+    <data name="Day3Title" xml:space="preserve">
+        <value>Ankomster</value>
+    </data>
+    <data name="Day3Body" xml:space="preserve">
+        <value>Gæster, der har tjekket ind online, får en dørkode på e-mail. For resten ligger indskrivningskortet udfyldt og klar.</value>
+    </data>
+    <data name="Day4Time" xml:space="preserve">
+        <value>18:00</value>
+    </data>
+    <data name="Day4Title" xml:space="preserve">
+        <value>Priser og kanaler</value>
+    </data>
+    <data name="Day4Body" xml:space="preserve">
+        <value>Ret morgendagens pris én gang, så følger alle bookingkanaler og dit eget website med inden for et minut.</value>
+    </data>
+    <data name="Day5Time" xml:space="preserve">
+        <value>23:30</value>
+    </data>
+    <data name="Day5Title" xml:space="preserve">
+        <value>Natafslutningen</value>
+    </data>
+    <data name="Day5Body" xml:space="preserve">
+        <value>Dagen lukker sig selv: betalinger afstemt, turistskat talt op og rapporten i direktørens indbakke inden morgen.</value>
+    </data>
+    <data name="CasePlate" xml:space="preserve">
+        <value>42 værelser · Ljubljana</value>
+    </data>
+    <data name="CaseEyebrow" xml:space="preserve">
+        <value>Kundehistorie</value>
+    </data>
+    <data name="CaseTitle" xml:space="preserve">
+        <value>Hotel Marlowe fik indtjekningen ned fra seks minutter til to</value>
+    </data>
+    <data name="CaseBody" xml:space="preserve">
+        <value>Marlowe er et hotel med 42 værelser i Ljubljanas gamle bydel, drevet af et team på 14. I 2025 skiftede det fra et desktopsystem og to bookingsiders extranet til Lodgeboard i løbet af en stille uge i februar.</value>
+    </data>
+    <data name="CaseNumber1Value" xml:space="preserve">
+        <value>6 → 2 min</value>
+    </data>
+    <data name="CaseNumber1Label" xml:space="preserve">
+        <value>gennemsnitlig indtjekning, med online indtjekning og dørkoder</value>
+    </data>
+    <data name="CaseNumber2Value" xml:space="preserve">
+        <value>18 % → 31 %</value>
+    </data>
+    <data name="CaseNumber2Label" xml:space="preserve">
+        <value>af overnatningerne booket direkte, det første år</value>
+    </data>
+    <data name="CaseNumber3Value" xml:space="preserve">
+        <value>11 t</value>
+    </data>
+    <data name="CaseNumber3Label" xml:space="preserve">
+        <value>om ugen, der ikke længere går med at afstemme kanaler</value>
+    </data>
+    <data name="CaseQuote" xml:space="preserve">
+        <value>En fredag i august har vi 40 ankomster. Nu taler receptionen med gæsterne, og tavlen klarer resten.</value>
+    </data>
+    <data name="CaseQuoteBy" xml:space="preserve">
+        <value>Nika Zupan, direktør, Hotel Marlowe</value>
+    </data>
+    <data name="ReviewsEyebrow" xml:space="preserve">
+        <value>Anmeldelser og priser</value>
+    </data>
+    <data name="ReviewsTitle" xml:space="preserve">
+        <value>Det siger hotelfolk, når ingen har bedt dem om det</value>
+    </data>
+    <data name="TrustWord" xml:space="preserve">
+        <value>Fremragende</value>
+    </data>
+    <data name="TrustStars" xml:space="preserve">
+        <value>4,7 ud af 5 stjerner</value>
+    </data>
+    <data name="TrustScore" xml:space="preserve">
+        <value>TrustScore 4,7 ud af 5</value>
+    </data>
+    <data name="TrustCount" xml:space="preserve">
+        <value>Baseret på 1.284 anmeldelser på Trustpilot</value>
+    </data>
+    <data name="TrustLink" xml:space="preserve">
+        <value>Læs anmeldelserne</value>
+    </data>
+    <data name="TrustSample" xml:space="preserve">
+        <value>Eksempeltal. Erstat dem med din egen TrustScore, dit antal anmeldelser og et link til din profil, og hold dem opdaterede.</value>
+    </data>
+    <data name="ReviewFiveStars" xml:space="preserve">
+        <value>5 ud af 5 stjerner</value>
+    </data>
+    <data name="Review1Quote" xml:space="preserve">
+        <value>Vi skiftede midt i sæsonen og mistede ikke en eneste booking. Importen tog en weekend, oplæringen en eftermiddag.</value>
+    </data>
+    <data name="Review1Name" xml:space="preserve">
+        <value>Henrik Aalto</value>
+    </data>
+    <data name="Review1Place" xml:space="preserve">
+        <value>Villa Saaristo, 18 værelser, Turku</value>
+    </data>
+    <data name="Review2Quote" xml:space="preserve">
+        <value>Supporten svarede klokken to om natten, da vores kortterminal frøs. Alene det er prisen værd.</value>
+    </data>
+    <data name="Review2Name" xml:space="preserve">
+        <value>Giulia Ferri</value>
+    </data>
+    <data name="Review2Place" xml:space="preserve">
+        <value>Casa Ferri B&amp;B, 6 værelser, Lucca</value>
+    </data>
+    <data name="AwardsTitle" xml:space="preserve">
+        <value>Priser</value>
+    </data>
+    <data name="Award1Year" xml:space="preserve">
+        <value>2025</value>
+    </data>
+    <data name="Award1Name" xml:space="preserve">
+        <value>Bedste PMS til uafhængige hoteller</value>
+    </data>
+    <data name="Award1By" xml:space="preserve">
+        <value>Independent Hoteliers' Forum</value>
+    </data>
+    <data name="Award2Year" xml:space="preserve">
+        <value>2024</value>
+    </data>
+    <data name="Award2Name" xml:space="preserve">
+        <value>Årets receptionssoftware</value>
+    </data>
+    <data name="Award2By" xml:space="preserve">
+        <value>Alpine Hospitality Awards</value>
+    </data>
+    <data name="Award3Year" xml:space="preserve">
+        <value>2023</value>
+    </data>
+    <data name="Award3Name" xml:space="preserve">
+        <value>Pris for teknologi til små hoteller</value>
+    </data>
+    <data name="Award3By" xml:space="preserve">
+        <value>Atlantic Hotel Show</value>
+    </data>
+    <data name="AwardsSample" xml:space="preserve">
+        <value>Eksempler på priser, opfundet til denne side. Vis kun de priser, du har vundet, med et link til hver.</value>
+    </data>
+    <data name="CtaTitle" xml:space="preserve">
+        <value>Prøv det på en helt almindelig dag i receptionen</value>
+    </data>
+    <data name="CtaBody" xml:space="preserve">
+        <value>30 dage med alle Professional-funktioner og dine egne data, som vi importerer for dig. Intet betalingskort og ingen kontrakt, før du har besluttet dig.</value>
+    </data>
+    <data name="CtaPricing" xml:space="preserve">
+        <value>Se priserne</value>
+    </data>
+    <data name="AppsBody" xml:space="preserve">
+        <value>I browseren, på receptionens pc med Windows-appen og på iPad til rengøringen og indtjekning ved døren.</value>
+    </data>
+    <data name="PricingPageTitle" xml:space="preserve">
+        <value>Priser | Lodgeboard</value>
+    </data>
+    <data name="PricingDescription" xml:space="preserve">
+        <value>Lodgeboard koster 4 € til 7 € pr. værelse om måneden, uden oprettelsesgebyr og med gratis import. Beregn din pris med værelsesberegneren, eller tal med os om større hotelgrupper.</value>
+    </data>
+    <data name="PricingTitle" xml:space="preserve">
+        <value>En pris pr. værelse, og intet skjult bag den</value>
+    </data>
+    <data name="PricingLede" xml:space="preserve">
+        <value>Betal for de værelser, du har, ikke for funktioner, du ikke bruger. Intet oprettelsesgebyr, ingen provision på bookinger og gratis flytning fra dit nuværende system.</value>
+    </data>
+    <data name="CalcTitle" xml:space="preserve">
+        <value>Beregn din pris</value>
+    </data>
+    <data name="CalcRooms" xml:space="preserve">
+        <value>Værelser på dit hotel, eller på dem alle med Groups</value>
+    </data>
+    <data name="CalcRoomsValue" xml:space="preserve">
+        <value>{0} værelser</value>
+    </data>
+    <data name="CalcPlan" xml:space="preserve">
+        <value>Abonnement</value>
+    </data>
+    <data name="CalcMonthly" xml:space="preserve">
+        <value>Din pris om måneden, ekskl. moms</value>
+    </data>
+    <data name="CalcMath" xml:space="preserve">
+        <value>{0} værelser × {1} = {2}</value>
+    </data>
+    <data name="CalcMinimum" xml:space="preserve">
+        <value>Minimumsprisen for {1} på {0} om måneden gælder.</value>
+    </data>
+    <data name="CalcYearly" xml:space="preserve">
+        <value>Eller {0} om året, hvis du betaler årligt, {1} % mindre.</value>
+    </data>
+    <data name="CalcNote" xml:space="preserve">
+        <value>Intet oprettelsesgebyr. Opsig med 30 dages varsel.</value>
+    </data>
+    <data name="MoneyEur" xml:space="preserve">
+        <value>{0} €</value>
+    </data>
+    <data name="PlansEyebrow" xml:space="preserve">
+        <value>Abonnementer</value>
+    </data>
+    <data name="PlansTitle" xml:space="preserve">
+        <value>Tre abonnementer, og en snak om resten</value>
+    </data>
+    <data name="PerRoomMonth" xml:space="preserve">
+        <value>pr. værelse om måneden</value>
+    </data>
+    <data name="PlanMinimum" xml:space="preserve">
+        <value>Minimum {0} om måneden</value>
+    </data>
+    <data name="PlanEssentials" xml:space="preserve">
+        <value>Essentials</value>
+    </data>
+    <data name="PlanEssentialsSummary" xml:space="preserve">
+        <value>Til B&amp;B'er, pensionater og små hoteller.</value>
+    </data>
+    <data name="PlanEssentialsFeature1" xml:space="preserve">
+        <value>Reception og bookingkalender</value>
+    </data>
+    <data name="PlanEssentialsFeature2" xml:space="preserve">
+        <value>Rengøring på iPad</value>
+    </data>
+    <data name="PlanEssentialsFeature3" xml:space="preserve">
+        <value>Fakturaer med turistskat</value>
+    </data>
+    <data name="PlanEssentialsFeature4" xml:space="preserve">
+        <value>Velkomstmails og vejvisning på e-mail</value>
+    </data>
+    <data name="PlanProfessional" xml:space="preserve">
+        <value>Professional</value>
+    </data>
+    <data name="PlanProfessionalSummary" xml:space="preserve">
+        <value>Til uafhængige hoteller, der sælger på mange kanaler.</value>
+    </data>
+    <data name="PlanProfessionalFeature1" xml:space="preserve">
+        <value>Alt i Essentials</value>
+    </data>
+    <data name="PlanProfessionalFeature2" xml:space="preserve">
+        <value>Tovejssynkronisering med mere end 40 bookingkanaler</value>
+    </data>
+    <data name="PlanProfessionalFeature3" xml:space="preserve">
+        <value>En bookingmotor til dit website, uden provision</value>
+    </data>
+    <data name="PlanProfessionalFeature4" xml:space="preserve">
+        <value>Online indtjekning, dørkoder og omsætningsrapporter</value>
+    </data>
+    <data name="PlanGroups" xml:space="preserve">
+        <value>Groups</value>
+    </data>
+    <data name="PlanGroupsSummary" xml:space="preserve">
+        <value>Til 2 til 10 hoteller under én konto.</value>
+    </data>
+    <data name="PlanGroupsFeature1" xml:space="preserve">
+        <value>Alt i Professional</value>
+    </data>
+    <data name="PlanGroupsFeature2" xml:space="preserve">
+        <value>Fælles rapporter og gruppepriser</value>
+    </data>
+    <data name="PlanGroupsFeature3" xml:space="preserve">
+        <value>Gæsteprofiler delt på tværs af hotellerne</value>
+    </data>
+    <data name="PlanGroupsFeature4" xml:space="preserve">
+        <value>Ét login med roller pr. hotel</value>
+    </data>
+    <data name="PlanEnterprise" xml:space="preserve">
+        <value>Enterprise</value>
+    </data>
+    <data name="PlanEnterpriseSummary" xml:space="preserve">
+        <value>Til mere end 10 hoteller eller 500 værelser.</value>
+    </data>
+    <data name="PlanEnterprisePrice" xml:space="preserve">
+        <value>Lad os tale sammen</value>
+    </data>
+    <data name="Enterprise1" xml:space="preserve">
+        <value>Integrationer med dine dørlåse, dit kassesystem og dit regnskab</value>
+    </data>
+    <data name="Enterprise2" xml:space="preserve">
+        <value>En oppetidsgaranti på 99,9 %</value>
+    </data>
+    <data name="Enterprise3" xml:space="preserve">
+        <value>En fast kundeansvarlig og oplæring på stedet</value>
+    </data>
+    <data name="Enterprise4" xml:space="preserve">
+        <value>Natlig eksport til dit data warehouse</value>
+    </data>
+    <data name="TalkToUs" xml:space="preserve">
+        <value>Tal med os</value>
+    </data>
+    <data name="PricingFaqEyebrow" xml:space="preserve">
+        <value>Spørgsmål</value>
+    </data>
+    <data name="PricingFaqTitle" xml:space="preserve">
+        <value>Før du spørger banken</value>
+    </data>
+    <data name="PricingFaq1Question" xml:space="preserve">
+        <value>Er der et oprettelsesgebyr?</value>
+    </data>
+    <data name="PricingFaq1Answer" xml:space="preserve">
+        <value>Nej. Vi importerer gratis dine bookinger, gæster og priser fra dit nuværende system, og den første oplæring er inkluderet.</value>
+    </data>
+    <data name="PricingFaq2Question" xml:space="preserve">
+        <value>Hvad tæller som et værelse?</value>
+    </data>
+    <data name="PricingFaq2Answer" xml:space="preserve">
+        <value>Alt, hvad du sælger pr. nat: værelser, lejligheder eller sovesalssenge, der sælges som én enhed. Værelser, der er ude af drift, tæller også med.</value>
+    </data>
+    <data name="PricingFaq3Question" xml:space="preserve">
+        <value>Tager I provision på bookinger?</value>
+    </data>
+    <data name="PricingFaq3Answer" xml:space="preserve">
+        <value>Aldrig. Bookingmotoren og channel manageren er en del af abonnementsprisen, uanset hvor mange overnatninger du sælger.</value>
+    </data>
+    <data name="PricingFaq4Question" xml:space="preserve">
+        <value>Kan vi skifte abonnement eller antal værelser senere?</value>
+    </data>
+    <data name="PricingFaq4Answer" xml:space="preserve">
+        <value>Ja, fra den ene måned til den næste. Flere værelser træder i kraft med det samme; et skift til et mindre abonnement træder i kraft ved næste regning.</value>
+    </data>
+    <data name="PricingFaq5Question" xml:space="preserve">
+        <value>Hvordan fungerer prøveperioden?</value>
+    </data>
+    <data name="PricingFaq5Answer" xml:space="preserve">
+        <value>30 dage med Professional og dine egne data, uden betalingskort. Til sidst vælger du et abonnement, eller vi sletter kontoen og dens data.</value>
+    </data>
+    <data name="PressPageTitle" xml:space="preserve">
+        <value>Pressekit | Lodgeboard</value>
+    </data>
+    <data name="PressDescription" xml:space="preserve">
+        <value>Fakta, logoer, farver og kontakter til dig, der skriver om Lodgeboard, PMS'et til uafhængige hoteller.</value>
+    </data>
+    <data name="PressTitle" xml:space="preserve">
+        <value>Pressekit</value>
+    </data>
+    <data name="PressLede" xml:space="preserve">
+        <value>Alt, hvad du skal bruge for at skrive om Lodgeboard. Brug det frit, og spørg os om alt, hvad der ikke står her.</value>
+    </data>
+    <data name="PressAboutTitle" xml:space="preserve">
+        <value>Lodgeboard på 60 ord</value>
+    </data>
+    <data name="PressAboutText" xml:space="preserve">
+        <value>Lodgeboard laver et PMS til uafhængige hoteller, små hotelgrupper og B&amp;B'er. Mere end 2.300 hoteller i 31 lande styrer deres reception, rengøring, priser og bookingkanaler med det. Virksomheden blev grundlagt i Porto i 2017 af en tidligere hoteldirektør og en ingeniør og har 85 ansatte i Porto og Ljubljana.</value>
+    </data>
+    <data name="PressCopy" xml:space="preserve">
+        <value>Kopiér teksten</value>
+    </data>
+    <data name="PressCopied" xml:space="preserve">
+        <value>Kopieret</value>
+    </data>
+    <data name="Fact1Label" xml:space="preserve">
+        <value>Grundlagt</value>
+    </data>
+    <data name="Fact1Value" xml:space="preserve">
+        <value>2017, i Porto</value>
+    </data>
+    <data name="Fact2Label" xml:space="preserve">
+        <value>Kontorer</value>
+    </data>
+    <data name="Fact2Value" xml:space="preserve">
+        <value>Porto og Ljubljana</value>
+    </data>
+    <data name="Fact3Label" xml:space="preserve">
+        <value>Medarbejdere</value>
+    </data>
+    <data name="Fact3Value" xml:space="preserve">
+        <value>85</value>
+    </data>
+    <data name="Fact4Label" xml:space="preserve">
+        <value>Hoteller</value>
+    </data>
+    <data name="Fact4Value" xml:space="preserve">
+        <value>2.300 i 31 lande</value>
+    </data>
+    <data name="Fact5Label" xml:space="preserve">
+        <value>Overnatninger i 2025</value>
+    </data>
+    <data name="Fact5Value" xml:space="preserve">
+        <value>4,1 millioner</value>
+    </data>
+    <data name="Fact6Label" xml:space="preserve">
+        <value>Finansiering</value>
+    </data>
+    <data name="Fact6Value" xml:space="preserve">
+        <value>Rentabel siden 2021, ingen eksterne investorer</value>
+    </data>
+    <data name="PressLogosTitle" xml:space="preserve">
+        <value>Logoer og farver</value>
+    </data>
+    <data name="PressLogosLede" xml:space="preserve">
+        <value>Vektorfiler, klar til tryk og skærm. Tegn dem ikke om, giv dem ikke nye farver, og stræk dem ikke.</value>
+    </data>
+    <data name="LogoFull" xml:space="preserve">
+        <value>Logo til lyse baggrunde</value>
+    </data>
+    <data name="LogoFullNote" xml:space="preserve">
+        <value>SVG, kul og messing</value>
+    </data>
+    <data name="LogoLight" xml:space="preserve">
+        <value>Logo til mørke baggrunde</value>
+    </data>
+    <data name="LogoLightNote" xml:space="preserve">
+        <value>SVG, sten og messing</value>
+    </data>
+    <data name="LogoMark" xml:space="preserve">
+        <value>Nøglebrik-ikon</value>
+    </data>
+    <data name="LogoMarkNote" xml:space="preserve">
+        <value>SVG, til små pladser og app-ikoner</value>
+    </data>
+    <data name="PressDownloadSvg" xml:space="preserve">
+        <value>Download SVG</value>
+    </data>
+    <data name="PressColorsTitle" xml:space="preserve">
+        <value>Farver</value>
+    </data>
+    <data name="ColorCharcoal" xml:space="preserve">
+        <value>Kul</value>
+    </data>
+    <data name="ColorBrass" xml:space="preserve">
+        <value>Messing</value>
+    </data>
+    <data name="ColorStone" xml:space="preserve">
+        <value>Sten</value>
+    </data>
+    <data name="PressUsage" xml:space="preserve">
+        <value>Skriv navnet som Lodgeboard, ét ord med stort L. Nøglebrikken står kun alene, hvor der ikke er plads til hele logoet.</value>
+    </data>
+    <data name="PressFoundersTitle" xml:space="preserve">
+        <value>Grundlæggere</value>
+    </data>
+    <data name="Founder1Name" xml:space="preserve">
+        <value>Teresa Lobo</value>
+    </data>
+    <data name="Founder1Role" xml:space="preserve">
+        <value>Medstifter og CEO</value>
+    </data>
+    <data name="Founder1Bio" xml:space="preserve">
+        <value>Drev et hotel med 40 værelser ved Douro i ni år, før hun startede Lodgeboard. Tager stadig en vagt i receptionen på et kundehotel en gang i kvartalet.</value>
+    </data>
+    <data name="Founder2Name" xml:space="preserve">
+        <value>Luka Horvat</value>
+    </data>
+    <data name="Founder2Role" xml:space="preserve">
+        <value>Medstifter og CTO</value>
+    </data>
+    <data name="Founder2Bio" xml:space="preserve">
+        <value>Byggede bookingsystemer til en gruppe af alpine skisportssteder i Kranjska Gora og har siden ledet udviklingen af Lodgeboard fra første kodelinje.</value>
+    </data>
+    <data name="PressContactTitle" xml:space="preserve">
+        <value>Pressekontakt</value>
+    </data>
+    <data name="PressContactName" xml:space="preserve">
+        <value>Ana Ribeiro</value>
+    </data>
+    <data name="PressContactRole" xml:space="preserve">
+        <value>Kommunikation, Porto</value>
+    </data>
+    <data name="PressContactNote" xml:space="preserve">
+        <value>Vi svarer på presseforespørgsler inden for en arbejdsdag og kan arrangere interviews og et besøg på et kundehotel.</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>Om Lodgeboard</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Lodgeboard blev startet i Porto i 2017 af en hoteldirektør og en ingeniør. I dag bygger 85 mennesker i Porto og Ljubljana det til 2.300 hoteller.</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>Vi laver software til folkene bag skranken: ejere, receptionister, stuepiger og natportierer. Vi er 85, i Porto og Ljubljana.</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>Startet i en reception</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>Teresa Lobo drev et hotel med 40 værelser ved Douro i ni år, med tre systemer, der ikke talte sammen, og en whiteboardtavle, der gjorde det egentlige arbejde.</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>I 2017 byggede hun og Luka Horvat den whiteboardtavle som software: én tavle til ankomster, værelser og rengøring, koblet til bookingsiderne. Hendes eget hotel var den første kunde.</value>
+    </data>
+    <data name="StoryBody3" xml:space="preserve">
+        <value>Lodgeboard har været rentabel siden 2021 uden eksterne investorer, så køreplanen skrives af hotelfolk, ikke af en bestyrelse.</value>
+    </data>
+    <data name="PrinciplesTitle" xml:space="preserve">
+        <value>Sådan arbejder vi</value>
+    </data>
+    <data name="Principle1Title" xml:space="preserve">
+        <value>Svar som en natportier</value>
+    </data>
+    <data name="Principle1Body" xml:space="preserve">
+        <value>Hoteller lukker aldrig, og det gør supporten heller ikke. Et menneske svarer på chat eller telefon døgnet rundt, med en mediantid på fire minutter.</value>
+    </data>
+    <data name="Principle2Title" xml:space="preserve">
+        <value>Tag en vagt hvert kvartal</value>
+    </data>
+    <data name="Principle2Body" xml:space="preserve">
+        <value>Alle hos Lodgeboard, også udviklerne, tager en vagt i en kundes reception hver tredje måned.</value>
+    </data>
+    <data name="Principle3Title" xml:space="preserve">
+        <value>Hold aldrig dine data som gidsel</value>
+    </data>
+    <data name="Principle3Body" xml:space="preserve">
+        <value>Bookinger, gæster og fakturaer kan eksporteres når som helst i åbne formater, og det koster intet at flytte væk.</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>Nogle af folkene bag</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Sofia Marques</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>Supportchef</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Ana Ribeiro</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>Kommunikation</value>
+    </data>
+    <data name="OfficesTitle" xml:space="preserve">
+        <value>Kontorer</value>
+    </data>
+    <data name="OfficePorto" xml:space="preserve">
+        <value>Porto</value>
+    </data>
+    <data name="OfficePortoNote" xml:space="preserve">
+        <value>Hovedkontor, support og salg.</value>
+    </data>
+    <data name="OfficeLjubljana" xml:space="preserve">
+        <value>Ljubljana</value>
+    </data>
+    <data name="OfficeLjubljanaAddress" xml:space="preserve">
+        <value>Trubarjeva cesta 42, 1000 Ljubljana, Slovenien</value>
+    </data>
+    <data name="OfficeLjubljanaNote" xml:space="preserve">
+        <value>Udvikling og natsupport.</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>Tal med os</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>Spørgsmål om produktet, en prøveperiode eller flytning fra dit nuværende system: Skriv til os, så svarer et menneske inden for en arbejdsdag.</value>
+    </data>
+    <data name="ContactHours" xml:space="preserve">
+        <value>Kunder kan få fat i supporten døgnet rundt, via chat i appen eller på telefon.</value>
+    </data>
+    <data name="CompanyTitle" xml:space="preserve">
+        <value>Virksomhedsoplysninger</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>Dette værelse er ikke på tavlen</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>Siden, du bad om, findes ikke, eller dens nøgle er blevet afleveret. Receptionen er lige der, hvor du forlod den.</value>
+    </data>
+    <data name="NotFoundKey" xml:space="preserve">
+        <value>Nøglen hænger ikke på krogen</value>
+    </data>
+    <data name="NotFoundPricing" xml:space="preserve">
+        <value>Se priserne</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>Hotelsoftware</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>Et PMS til uafhængige hoteller, live på web, Windows og iPad: en reception, du kan betjene, en prisberegner pr. værelse og et pressekit.</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>Reception øverst på siden</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>Værelsesberegner</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>Pressekit</value>
+    </data>
+</root>

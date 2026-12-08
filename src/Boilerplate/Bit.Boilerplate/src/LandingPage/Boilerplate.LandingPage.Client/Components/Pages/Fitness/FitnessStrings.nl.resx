@@ -1,0 +1,900 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="NavGetApp" xml:space="preserve">
+        <value>Download de app</value>
+    </data>
+    <data name="NavScreens" xml:space="preserve">
+        <value>Schermen</value>
+    </data>
+    <data name="NavWhatsNew" xml:space="preserve">
+        <value>Wat is er nieuw</value>
+    </data>
+    <data name="NavDevices" xml:space="preserve">
+        <value>Apparaten</value>
+    </data>
+    <data name="NavFaq" xml:space="preserve">
+        <value>Vragen</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>Workouts van tien minuten en de gewoontes eromheen, voor mensen met een volle agenda. Gemaakt in Kopenhagen.</value>
+    </data>
+    <data name="FooterNext" xml:space="preserve">
+        <value>Binnenkort</value>
+    </data>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Pulsepath: workouts van tien minuten en de gewoontes die ervoor zorgen dat je ze volhoudt</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>Een workout- en gewoontecoach voor drukke mensen. Sessies van tien minuten, gepland rond je dag, en een reeks met ingebouwde rustdagen. Nu op iPhone en het web, Android gepland voor januari 2027.</value>
+    </data>
+    <data name="HeroNewTag" xml:space="preserve">
+        <value>Nieuw in 2.4</value>
+    </data>
+    <data name="HeroNewText" xml:space="preserve">
+        <value>Rustdagen die je reeks intact laten</value>
+    </data>
+    <data name="HeroTitleStart" xml:space="preserve">
+        <value>Tien minuten,</value>
+    </data>
+    <data name="HeroTitleMark" xml:space="preserve">
+        <value>bijna elke dag.</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>Pulsepath past een korte workout in je dag en houdt de kleine gewoontes bij die ervoor zorgen dat je het volhoudt: water, een wandeling, op tijd naar bed. Mis je een dag, dan wacht je reeks op je.</value>
+    </data>
+    <data name="HeroTry" xml:space="preserve">
+        <value>Probeer de sessie van vandaag op de telefoon: start hem, sla een oefening over en zie de ring zich sluiten.</value>
+    </data>
+    <data name="HeroGetTitle" xml:space="preserve">
+        <value>Download Pulsepath</value>
+    </data>
+    <data name="HeroGetNote" xml:space="preserve">
+        <value>Voor iPhone met iOS 16 of nieuwer. De web-app werkt in elke actuele browser.</value>
+    </data>
+    <data name="HeroAndroid" xml:space="preserve">
+        <value>Android wordt getest en staat gepland voor januari 2027.</value>
+    </data>
+    <data name="HeroAndroidLink" xml:space="preserve">
+        <value>Op de Android-wachtlijst</value>
+    </data>
+    <data name="HeroPrice" xml:space="preserve">
+        <value>Gratis voor 3 sessies per week. Plus heeft alle sessies voor {0} per maand of {1} per jaar, en de eerste 14 dagen zijn gratis.</value>
+    </data>
+    <data name="SessionToday" xml:space="preserve">
+        <value>Vandaag</value>
+    </data>
+    <data name="SessionStreakDays" xml:space="preserve">
+        <value>dagen op rij</value>
+    </data>
+    <data name="SessionWeek" xml:space="preserve">
+        <value>Deze week</value>
+    </data>
+    <data name="SessionName" xml:space="preserve">
+        <value>Kracht in je bureaupauze</value>
+    </data>
+    <data name="SessionMeta" xml:space="preserve">
+        <value>10 min · 6 oefeningen · geen materiaal</value>
+    </data>
+    <data name="SessionRingDone" xml:space="preserve">
+        <value>klaar</value>
+    </data>
+    <data name="SessionRingLeft" xml:space="preserve">
+        <value>te gaan</value>
+    </data>
+    <data name="SessionRingPaused" xml:space="preserve">
+        <value>gepauzeerd</value>
+    </data>
+    <data name="SessionRingReady" xml:space="preserve">
+        <value>klaar wanneer jij het bent</value>
+    </data>
+    <data name="SessionDoneTitle" xml:space="preserve">
+        <value>Tien minuten, klaar.</value>
+    </data>
+    <data name="SessionDoneBody" xml:space="preserve">
+        <value>Dat is {0} dagen op rij. Morgen zelfde tijd?</value>
+    </data>
+    <data name="SessionDoneAgain" xml:space="preserve">
+        <value>Vandaag telt al. Je reeks blijft op {0} dagen.</value>
+    </data>
+    <data name="SessionAgain" xml:space="preserve">
+        <value>Nog een keer</value>
+    </data>
+    <data name="SessionNow" xml:space="preserve">
+        <value>Nu</value>
+    </data>
+    <data name="SessionFirst" xml:space="preserve">
+        <value>Eerst</value>
+    </data>
+    <data name="SessionNext" xml:space="preserve">
+        <value>Volgende:</value>
+    </data>
+    <data name="SessionLastMove" xml:space="preserve">
+        <value>Laatste oefening. Bijna klaar.</value>
+    </data>
+    <data name="SessionPause" xml:space="preserve">
+        <value>Pauzeren</value>
+    </data>
+    <data name="SessionResume" xml:space="preserve">
+        <value>Hervatten</value>
+    </data>
+    <data name="SessionStart" xml:space="preserve">
+        <value>Sessie starten</value>
+    </data>
+    <data name="SessionSkip" xml:space="preserve">
+        <value>Volgende oefening</value>
+    </data>
+    <data name="SessionAnnounceMove" xml:space="preserve">
+        <value>{0}, {1}</value>
+    </data>
+    <data name="SessionAnnouncePaused" xml:space="preserve">
+        <value>Gepauzeerd</value>
+    </data>
+    <data name="Move1" xml:space="preserve">
+        <value>Squats op een stoel</value>
+    </data>
+    <data name="Move1Cue" xml:space="preserve">
+        <value>Zak naar achteren tot je de zitting raakt en kom dan rechtop.</value>
+    </data>
+    <data name="Move2" xml:space="preserve">
+        <value>Push-ups tegen de muur</value>
+    </data>
+    <data name="Move2Cue" xml:space="preserve">
+        <value>Handen op schouderhoogte, lichaam in één lijn.</value>
+    </data>
+    <data name="Move3" xml:space="preserve">
+        <value>Onderarmplank</value>
+    </data>
+    <data name="Move3Cue" xml:space="preserve">
+        <value>Knieën op de grond mag. Blijf ademen.</value>
+    </data>
+    <data name="Move4" xml:space="preserve">
+        <value>Achterwaartse lunges</value>
+    </data>
+    <data name="Move4Cue" xml:space="preserve">
+        <value>Stap naar achteren, zak langzaam en wissel elke keer van been.</value>
+    </data>
+    <data name="Move5" xml:space="preserve">
+        <value>Schoudertikken</value>
+    </data>
+    <data name="Move5Cue" xml:space="preserve">
+        <value>Tik vanuit een hoge plank om de beurt je schouders aan zonder te wiebelen.</value>
+    </data>
+    <data name="Move6" xml:space="preserve">
+        <value>Borststretch in een deuropening</value>
+    </data>
+    <data name="Move6Cue" xml:space="preserve">
+        <value>Onderarmen tegen de deurpost, leun naar voren tot je het voelt.</value>
+    </data>
+    <data name="DayRest" xml:space="preserve">
+        <value>Rustdag</value>
+    </data>
+    <data name="DayDone" xml:space="preserve">
+        <value>Sessie gedaan</value>
+    </data>
+    <data name="DayToday" xml:space="preserve">
+        <value>Vandaag</value>
+    </data>
+    <data name="DayUpcoming" xml:space="preserve">
+        <value>Komt eraan</value>
+    </data>
+    <data name="InstallStandalone" xml:space="preserve">
+        <value>Je gebruikt de geïnstalleerde app.</value>
+    </data>
+    <data name="InstallDone" xml:space="preserve">
+        <value>Geïnstalleerd. Pulsepath staat nu tussen je andere apps.</value>
+    </data>
+    <data name="InstallPromptHint" xml:space="preserve">
+        <value>Je browser kan hem in één stap installeren.</value>
+    </data>
+    <data name="InstallDismissed" xml:space="preserve">
+        <value>Geen probleem. Je kunt hem later installeren via het browsermenu.</value>
+    </data>
+    <data name="InstallHowTitle" xml:space="preserve">
+        <value>Zo installeer je hem</value>
+    </data>
+    <data name="InstallIphone" xml:space="preserve">
+        <value>iPhone en iPad</value>
+    </data>
+    <data name="InstallIphoneSteps" xml:space="preserve">
+        <value>Tik in Safari op Deel en daarna op Zet op beginscherm. Op de iPhone kan de app uit de App Store meer: die leest je stappen uit Apple Gezondheid.</value>
+    </data>
+    <data name="InstallAndroid" xml:space="preserve">
+        <value>Android</value>
+    </data>
+    <data name="InstallAndroidSteps" xml:space="preserve">
+        <value>Open in Chrome het menu (de drie puntjes) en tik op App installeren of Toevoegen aan startscherm. Zolang de Android-app er nog niet is, gebruik je Pulsepath zo op Android.</value>
+    </data>
+    <data name="InstallComputer" xml:space="preserve">
+        <value>Windows, Linux en ChromeOS</value>
+    </data>
+    <data name="InstallComputerSteps" xml:space="preserve">
+        <value>Klik in Chrome of Edge op het installatie-icoon aan het eind van de adresbalk, of zoek Installeren in het browsermenu.</value>
+    </data>
+    <data name="InstallMac" xml:space="preserve">
+        <value>Mac</value>
+    </data>
+    <data name="InstallMacSteps" xml:space="preserve">
+        <value>Kies in Safari Archief en daarna Voeg toe aan Dock. Gebruik in Chrome of Edge het installatie-icoon in de adresbalk.</value>
+    </data>
+    <data name="InstallFallback" xml:space="preserve">
+        <value>Geen installatieoptie in je browser? Bewaar Pulsepath als bladwijzer. In een tabblad werkt het precies hetzelfde.</value>
+    </data>
+    <data name="ScreensKicker" xml:space="preserve">
+        <value>De app</value>
+    </data>
+    <data name="ScreensTitle" xml:space="preserve">
+        <value>Drie schermen doen het meeste werk</value>
+    </data>
+    <data name="ScreensLede" xml:space="preserve">
+        <value>Pulsepath blijft bewust klein. Dit zijn de echte schermen, en ze werken: vink een gewoonte af, plan een rustdag, wissel van weergave.</value>
+    </data>
+    <data name="ScreenTodayTitle" xml:space="preserve">
+        <value>Vandaag</value>
+    </data>
+    <data name="ScreenTodayProgress" xml:space="preserve">
+        <value>{0} van {1} gedaan</value>
+    </data>
+    <data name="ScreenWater" xml:space="preserve">
+        <value>Water</value>
+    </data>
+    <data name="ScreenWaterCount" xml:space="preserve">
+        <value>{0} van {1} glazen</value>
+    </data>
+    <data name="ScreenWaterAdd" xml:space="preserve">
+        <value>Een glas water toevoegen</value>
+    </data>
+    <data name="ScreenTodayReminder" xml:space="preserve">
+        <value>Volgende herinnering: stretchen om 22:30</value>
+    </data>
+    <data name="ScreenTodayCaption" xml:space="preserve">
+        <value>Vandaag</value>
+    </data>
+    <data name="ScreenTodayBody" xml:space="preserve">
+        <value>Je sessie en de paar gewoontes eromheen, in één lijst. Vink ze af naarmate de dag vordert.</value>
+    </data>
+    <data name="ScreenStreakKicker" xml:space="preserve">
+        <value>Je reeks</value>
+    </data>
+    <data name="ScreenStreakTitle" xml:space="preserve">
+        <value>Reeks</value>
+    </data>
+    <data name="ScreenStreakDays" xml:space="preserve">
+        <value>{0} dagen</value>
+    </data>
+    <data name="ScreenStreakLongest" xml:space="preserve">
+        <value>Langste tot nu toe: {0} dagen</value>
+    </data>
+    <data name="ScreenStreakSummary" xml:space="preserve">
+        <value>Kalender van de afgelopen vier weken: elke dag een sessie, behalve één rustdag per week.</value>
+    </data>
+    <data name="ScreenStreakToggle" xml:space="preserve">
+        <value>Morgen een rustdag</value>
+    </data>
+    <data name="ScreenStreakPlanned" xml:space="preserve">
+        <value>Morgen is een rustdag. Je reeks wacht op je.</value>
+    </data>
+    <data name="ScreenStreakHint" xml:space="preserve">
+        <value>Met twee rustdagen per week blijft je reeks in leven. Plan er een, of Pulsepath gebruikt er een als je een dag mist.</value>
+    </data>
+    <data name="ScreenStreakCaption" xml:space="preserve">
+        <value>Reeks</value>
+    </data>
+    <data name="ScreenStreakBody" xml:space="preserve">
+        <value>Rustdagen horen bij het plan. Een gemiste dinsdag gooit geen hele maand weg.</value>
+    </data>
+    <data name="ScreenProgressKicker" xml:space="preserve">
+        <value>Minuten, geen calorieën</value>
+    </data>
+    <data name="ScreenProgressTitle" xml:space="preserve">
+        <value>Voortgang</value>
+    </data>
+    <data name="ScreenProgressWeek" xml:space="preserve">
+        <value>Afgelopen 7 dagen</value>
+    </data>
+    <data name="ScreenProgressWeeks" xml:space="preserve">
+        <value>8 weken</value>
+    </data>
+    <data name="ScreenProgressMinutes" xml:space="preserve">
+        <value>{0} min</value>
+    </data>
+    <data name="ScreenProgressGoal" xml:space="preserve">
+        <value>Je doel: {0} minuten per week</value>
+    </data>
+    <data name="ScreenProgressAverage" xml:space="preserve">
+        <value>{0} min per week</value>
+    </data>
+    <data name="ScreenProgressTrend" xml:space="preserve">
+        <value>Gemiddelde van de afgelopen 8 weken</value>
+    </data>
+    <data name="ScreenProgressNote" xml:space="preserve">
+        <value>Pulsepath telt de minuten dat je bent komen opdagen. Niets over je gewicht, tenzij je erom vraagt.</value>
+    </data>
+    <data name="ScreenProgressCaption" xml:space="preserve">
+        <value>Voortgang</value>
+    </data>
+    <data name="ScreenProgressBody" xml:space="preserve">
+        <value>Zie de weken optellen. Korte sessies worden uren die je kunt zien.</value>
+    </data>
+    <data name="HabitSession" xml:space="preserve">
+        <value>Sessie van tien minuten</value>
+    </data>
+    <data name="HabitSessionDetail" xml:space="preserve">
+        <value>Gedaan om 07:40</value>
+    </data>
+    <data name="HabitWalk" xml:space="preserve">
+        <value>Wandelen na de lunch</value>
+    </data>
+    <data name="HabitWalkDetail" xml:space="preserve">
+        <value>15 minuten</value>
+    </data>
+    <data name="HabitStretch" xml:space="preserve">
+        <value>Stretchen voor het slapengaan</value>
+    </data>
+    <data name="HabitStretchDetail" xml:space="preserve">
+        <value>4 minuten, begeleid</value>
+    </data>
+    <data name="HabitSleep" xml:space="preserve">
+        <value>Licht uit om 23:30</value>
+    </data>
+    <data name="HabitSleepDetail" xml:space="preserve">
+        <value>Een herinnering om 23:00</value>
+    </data>
+    <data name="NewsKicker" xml:space="preserve">
+        <value>Releasenotes</value>
+    </data>
+    <data name="NewsTitle" xml:space="preserve">
+        <value>Wat is er nieuw</value>
+    </data>
+    <data name="NewsLede" xml:space="preserve">
+        <value>We brengen elke drie tot vier weken een update uit. Hier zijn de laatste twee, in gewone woorden.</value>
+    </data>
+    <data name="NewsVersion" xml:space="preserve">
+        <value>Versie {0}</value>
+    </data>
+    <data name="NewsKindNew" xml:space="preserve">
+        <value>Nieuw</value>
+    </data>
+    <data name="NewsKindBetter" xml:space="preserve">
+        <value>Beter</value>
+    </data>
+    <data name="NewsKindFixed" xml:space="preserve">
+        <value>Opgelost</value>
+    </data>
+    <data name="News24Title" xml:space="preserve">
+        <value>Rustdagen die je reeks intact laten</value>
+    </data>
+    <data name="News24Note1" xml:space="preserve">
+        <value>Plan tot twee rustdagen per week, of laat Pulsepath er een gebruiken als je een dag mist. Je reeks wacht op je.</value>
+    </data>
+    <data name="News24Note2" xml:space="preserve">
+        <value>Weinig tijd? Elke sessie heeft nu een versie van vijf minuten.</value>
+    </data>
+    <data name="News24Note3" xml:space="preserve">
+        <value>Een zachte tik in de laatste drie seconden van elke oefening, zodat je niet naar het scherm hoeft te kijken.</value>
+    </data>
+    <data name="News24Note4" xml:space="preserve">
+        <value>Een telefoontje stopt de timer niet meer voorgoed. De sessie gaat verder waar je was gebleven.</value>
+    </data>
+    <data name="News23Title" xml:space="preserve">
+        <value>Gewoontes die meeliften</value>
+    </data>
+    <data name="News23Note1" xml:space="preserve">
+        <value>Gewoontes stapelen: koppel een gewoonte aan je sessie, zoals een glas water direct erna.</value>
+    </data>
+    <data name="News23Note2" xml:space="preserve">
+        <value>Een weekoverzicht op de laatste avond van je week: minuten, volgehouden gewoontes en één suggestie voor de week die komt.</value>
+    </data>
+    <data name="News23Note3" xml:space="preserve">
+        <value>Tekst blijft leesbaar bij de grootste tekstgroottes voor toegankelijkheid.</value>
+    </data>
+    <data name="News23Note4" xml:space="preserve">
+        <value>Reeksen verliezen geen dag meer als je door tijdzones reist.</value>
+    </data>
+    <data name="DevicesKicker" xml:space="preserve">
+        <value>Download</value>
+    </data>
+    <data name="DevicesTitle" xml:space="preserve">
+        <value>Op al je apparaten</value>
+    </data>
+    <data name="DevicesLede" xml:space="preserve">
+        <value>Eén account, één reeks. Start een sessie op het web aan je bureau en vink de gewoontes later af op je telefoon.</value>
+    </data>
+    <data name="DeviceIphone" xml:space="preserve">
+        <value>iPhone</value>
+    </data>
+    <data name="DeviceIphoneBody" xml:space="preserve">
+        <value>De volledige app: alle sessies, gewoontes, herinneringen en je stappen uit Apple Gezondheid. iOS 16 of nieuwer.</value>
+    </data>
+    <data name="DeviceWeb" xml:space="preserve">
+        <value>Web-app</value>
+    </data>
+    <data name="DeviceWebBody" xml:space="preserve">
+        <value>Alle sessies en gewoontes in de browser, gesynchroniseerd met je telefoon. Installeer hem en hij opent als een app.</value>
+    </data>
+    <data name="DeviceAndroid" xml:space="preserve">
+        <value>Android</value>
+    </data>
+    <data name="DeviceAndroidStatus" xml:space="preserve">
+        <value>Binnenkort · januari 2027</value>
+    </data>
+    <data name="DeviceAndroidBody" xml:space="preserve">
+        <value>De Android-app zit in een besloten test. Laat je e-mailadres achter en we schrijven één keer, op de dag van de release. Tot die tijd werkt de web-app in Chrome op Android.</value>
+    </data>
+    <data name="DeviceAndroidSubmit" xml:space="preserve">
+        <value>Op de Android-wachtlijst</value>
+    </data>
+    <data name="DeviceWatch" xml:space="preserve">
+        <value>Apple Watch</value>
+    </data>
+    <data name="DeviceWatchStatus" xml:space="preserve">
+        <value>Later</value>
+    </data>
+    <data name="DeviceWatchBody" xml:space="preserve">
+        <value>Volg de timer vanaf je pols. We bouwen hem na Android, en we noemen een datum zodra hij getest wordt.</value>
+    </data>
+    <data name="NextKicker" xml:space="preserve">
+        <value>Roadmap</value>
+    </data>
+    <data name="NextTitle" xml:space="preserve">
+        <value>Binnenkort</value>
+    </data>
+    <data name="NextLede" xml:space="preserve">
+        <value>Data waar we zeker zijn, en gewone woorden waar we dat niet zijn.</value>
+    </data>
+    <data name="NextStateTesting" xml:space="preserve">
+        <value>Wordt getest</value>
+    </data>
+    <data name="NextStateBuilding" xml:space="preserve">
+        <value>In ontwikkeling</value>
+    </data>
+    <data name="NextStateExploring" xml:space="preserve">
+        <value>Wordt onderzocht</value>
+    </data>
+    <data name="Next1Title" xml:space="preserve">
+        <value>Android-app</value>
+    </data>
+    <data name="Next1When" xml:space="preserve">
+        <value>Gepland voor januari 2027</value>
+    </data>
+    <data name="Next1Body" xml:space="preserve">
+        <value>400 mensen testen hem nu. Als de datum verschuift, hoort de wachtlijst het als eerste.</value>
+    </data>
+    <data name="Next2Title" xml:space="preserve">
+        <value>Apple Watch</value>
+    </data>
+    <data name="Next2When" xml:space="preserve">
+        <value>Nog geen datum</value>
+    </data>
+    <data name="Next2Body" xml:space="preserve">
+        <value>Start een sessie en volg de timer vanaf je pols. We noemen een datum zodra hij getest wordt.</value>
+    </data>
+    <data name="Next3Title" xml:space="preserve">
+        <value>Trainen met een vriend</value>
+    </data>
+    <data name="Next3When" xml:space="preserve">
+        <value>Misschien, in 2027</value>
+    </data>
+    <data name="Next3Body" xml:space="preserve">
+        <value>Een gedeelde reeks voor twee mensen. We bouwen hem alleen als testers erom blijven vragen.</value>
+    </data>
+    <data name="VoicesKicker" xml:space="preserve">
+        <value>Van mensen die het gebruiken</value>
+    </data>
+    <data name="VoicesTitle" xml:space="preserve">
+        <value>Volle agenda's, volgehouden reeksen</value>
+    </data>
+    <data name="VoicesNote" xml:space="preserve">
+        <value>De beoordeling hierboven komt rechtstreeks van de pagina in de App Store.</value>
+    </data>
+    <data name="Voice1Quote" xml:space="preserve">
+        <value>Ik doe het tussen het naar school brengen en mijn eerste call. Tien minuten kan ik verdedigen. Een uur nooit.</value>
+    </data>
+    <data name="Voice1Name" xml:space="preserve">
+        <value>Mateus Carvalho</value>
+    </data>
+    <data name="Voice1Who" xml:space="preserve">
+        <value>Vader van twee, Braga</value>
+    </data>
+    <data name="Voice2Quote" xml:space="preserve">
+        <value>Nachtdiensten maakten elke reeks die ik ooit begon kapot. Dankzij de rustdagen loopt deze nog steeds.</value>
+    </data>
+    <data name="Voice2Name" xml:space="preserve">
+        <value>Adaeze Nwosu</value>
+    </data>
+    <data name="Voice2Who" xml:space="preserve">
+        <value>IC-verpleegkundige, Manchester</value>
+    </data>
+    <data name="Voice3Quote" xml:space="preserve">
+        <value>Mijn knieën houden niet van lunges. Ik tikte één keer op Makkelijker, en dat onthield hij.</value>
+    </data>
+    <data name="Voice3Name" xml:space="preserve">
+        <value>Hana Kobayashi</value>
+    </data>
+    <data name="Voice3Who" xml:space="preserve">
+        <value>Vertaler, Osaka</value>
+    </data>
+    <data name="FaqKicker" xml:space="preserve">
+        <value>Vragen</value>
+    </data>
+    <data name="FaqTitle" xml:space="preserve">
+        <value>Wat mensen vragen voordat ze beginnen</value>
+    </data>
+    <data name="Faq1Q" xml:space="preserve">
+        <value>Heb ik materiaal nodig?</value>
+    </data>
+    <data name="Faq1A" xml:space="preserve">
+        <value>Nee. Een stoel en een muur zijn genoeg voor elke sessie. Heb je een weerstandsband, dan gebruiken een paar sessies die, en dat staat er dan voor de start bij.</value>
+    </data>
+    <data name="Faq2Q" xml:space="preserve">
+        <value>Wat gebeurt er met mijn reeks als ik een dag mis?</value>
+    </data>
+    <data name="Faq2A" xml:space="preserve">
+        <value>Niets, de eerste twee keer in een week. Je krijgt twee rustdagen per week: plan ze, of Pulsepath gebruikt er een als je een dag mist. De reeks begint pas opnieuw na een derde gemiste dag in dezelfde week.</value>
+    </data>
+    <data name="Faq3Q" xml:space="preserve">
+        <value>Wanneer komt de Android-app?</value>
+    </data>
+    <data name="Faq3A" xml:space="preserve">
+        <value>We willen hem in januari 2027 uitbrengen. Hij zit nu in een besloten test met 400 mensen. Zet je op de Android-wachtlijst, dan sturen we op de dag van de release één e-mail. Tot die tijd werkt de web-app in Chrome op Android, en kun je hem op je startscherm installeren.</value>
+    </data>
+    <data name="Faq4Q" xml:space="preserve">
+        <value>Wat kost het?</value>
+    </data>
+    <data name="Faq4A" xml:space="preserve">
+        <value>Pulsepath is gratis voor 3 sessies per week, inclusief het bijhouden van al je gewoontes. Plus heeft alle sessies, rustdagen plannen en het weekoverzicht voor {0} per maand of {1} per jaar. De eerste 14 dagen van Plus zijn gratis: zeg je op vóór dag 14, dan betaal je niets. Buiten de eurozone bepaalt de App Store de prijs in jouw valuta.</value>
+    </data>
+    <data name="Faq5Q" xml:space="preserve">
+        <value>Is de web-app hetzelfde als de iPhone-app?</value>
+    </data>
+    <data name="Faq5A" xml:space="preserve">
+        <value>Dezelfde sessies, gewoontes en reeks, gesynchroniseerd via je account. De web-app kan geen stappen uit Apple Gezondheid lezen, dus de stappengewoonte is alleen voor iPhone. Herinneringen komen binnen als browsermeldingen.</value>
+    </data>
+    <data name="Faq6Q" xml:space="preserve">
+        <value>Wat gebeurt er met mijn gezondheidsgegevens?</value>
+    </data>
+    <data name="Faq6A" xml:space="preserve">
+        <value>Je sessies en gewoontes worden opgeslagen in de EU, in Frankfurt, en worden nooit verkocht of gedeeld met adverteerders. Er staan geen advertenties in Pulsepath. Stappen uit Apple Gezondheid blijven op je iPhone; alleen het dagtotaal verschijnt bij Vandaag. Je kunt alles exporteren of verwijderen via Instellingen.</value>
+    </data>
+    <data name="Faq7Q" xml:space="preserve">
+        <value>Kan ik het gebruiken met een blessure?</value>
+    </data>
+    <data name="Faq7A" xml:space="preserve">
+        <value>Elke oefening heeft een makkelijkere versie, en je kunt knieën, rug of schouders aanvinken zodat de sessies die ontzien. Pulsepath is geen medisch advies: herstel je van een blessure, overleg dan eerst met een arts of fysiotherapeut.</value>
+    </data>
+    <data name="AskTitle" xml:space="preserve">
+        <value>Vraag het over Pulsepath</value>
+    </data>
+    <data name="AskBody" xml:space="preserve">
+        <value>De assistent antwoordt op basis van de feiten op deze site. Hij kan geen medisch advies geven, en zegt het als hij iets niet weet.</value>
+    </data>
+    <data name="AskPlaceholder" xml:space="preserve">
+        <value>Bijvoorbeeld: kan ik trainen als ik nachtdiensten draai?</value>
+    </data>
+    <data name="AskMail" xml:space="preserve">
+        <value>Schrijf je liever naar een mens?</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>Wanneer komt Android?</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>Wat kost Plus?</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>Kan ik het doen met slechte knieën?</value>
+    </data>
+    <data name="ChatSuggestion4" xml:space="preserve">
+        <value>Wie zit er achter Pulsepath?</value>
+    </data>
+    <data name="MoneyEUR" xml:space="preserve">
+        <value>€{0}</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>Deze pagina is door haar tijd heen</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>De link is misschien oud of verkeerd getypt. Je reeks is veilig, en de sessie van vandaag is één tik verwijderd.</value>
+    </data>
+    <data name="NotFoundTimer" xml:space="preserve">
+        <value>tijd is om</value>
+    </data>
+    <data name="NotFoundNews" xml:space="preserve">
+        <value>Bekijk wat er nieuw is</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>Workout- en gewoontecoach</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>Live op iPhone, Android met een wachtlijst en een installeerbare web-app, met een werkende timer van tien minuten op het eerste scherm.</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>Android-wachtlijst</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>Installeren op dit apparaat</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>Releasenotes</value>
+    </data>
+    <data name="AboutPageTitle" xml:space="preserve">
+        <value>Over Pulsepath</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Pulsepath is een team van 14 mensen in Kopenhagen, in 2023 opgericht door een fysiotherapeut en een app-ontwikkelaar. Waarom tien minuten, waarom rustdagen, en waarom eerst de iPhone.</value>
+    </data>
+    <data name="AboutKicker" xml:space="preserve">
+        <value>Over ons</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>Wij laten tien minuten tellen.</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>Pulsepath begon in een fysiotherapiepraktijk in Kopenhagen, met patiënten die precies wisten wat ze moesten doen en nooit een uur hadden om het te doen.</value>
+    </data>
+    <data name="AboutStoryTitle" xml:space="preserve">
+        <value>Hoe het begon</value>
+    </data>
+    <data name="AboutStory1" xml:space="preserve">
+        <value>Freja Holm werkte negen jaar als fysiotherapeut in Nørrebro. Haar patiënten gingen naar huis met een vel oefeningen en kwamen een maand later terug terwijl ze die twee keer hadden gedaan. Wie wel vooruitging, had één ding gemeen: ze deden bijna elke dag een beetje.</value>
+    </data>
+    <data name="AboutStory2" xml:space="preserve">
+        <value>In 2023 begon ze sessies van tien minuten te schrijven op de achterkant van afsprakenkaartjes, en Kofi Mensah, een patiënt met een slechte schouder en een carrière in bankapps, bood aan ze op een telefoon te zetten. De eerste versie had 40 sessies en een timer.</value>
+    </data>
+    <data name="AboutStory3" xml:space="preserve">
+        <value>Inés Navarro kwam een jaar later bij het team, nadat ze had onderzocht waarom mensen afhaken. Haar antwoord: de reeks die één slechte dinsdag bestraft. Daarom heeft Pulsepath rustdagen.</value>
+    </data>
+    <data name="AboutNumbersTitle" xml:space="preserve">
+        <value>Pulsepath in cijfers</value>
+    </data>
+    <data name="AboutNumber1Value" xml:space="preserve">
+        <value>2,4 miljoen</value>
+    </data>
+    <data name="AboutNumber1Label" xml:space="preserve">
+        <value>sessies afgerond sinds maart 2025</value>
+    </data>
+    <data name="AboutNumber2Value" xml:space="preserve">
+        <value>61%</value>
+    </data>
+    <data name="AboutNumber2Label" xml:space="preserve">
+        <value>van de mensen die beginnen, traint acht weken later nog steeds</value>
+    </data>
+    <data name="AboutNumber3Value" xml:space="preserve">
+        <value>14</value>
+    </data>
+    <data name="AboutNumber3Label" xml:space="preserve">
+        <value>mensen in het team, plus 3 fysiotherapeuten die elke sessie beoordelen</value>
+    </data>
+    <data name="AboutNumber4Value" xml:space="preserve">
+        <value>0</value>
+    </data>
+    <data name="AboutNumber4Label" xml:space="preserve">
+        <value>advertenties, nu of later. Plus betaalt alles.</value>
+    </data>
+    <data name="AboutPrinciplesTitle" xml:space="preserve">
+        <value>Waar we aan vasthouden</value>
+    </data>
+    <data name="Principle1Title" xml:space="preserve">
+        <value>Kort wint van perfect</value>
+    </data>
+    <data name="Principle1Body" xml:space="preserve">
+        <value>Een sessie die je doet, is meer waard dan de sessie die je plant. Elke sessie heeft een versie van vijf minuten voor de slechte dagen.</value>
+    </data>
+    <data name="Principle2Title" xml:space="preserve">
+        <value>Rust hoort bij het plan</value>
+    </data>
+    <data name="Principle2Body" xml:space="preserve">
+        <value>Twee rustdagen per week, en geen rode kruisjes. Een gemiste dag gooit geen hele maand weg.</value>
+    </data>
+    <data name="Principle3Title" xml:space="preserve">
+        <value>Geen advertenties, geen verkoop van gegevens</value>
+    </data>
+    <data name="Principle3Body" xml:space="preserve">
+        <value>Plus betaalt voor Pulsepath. Je gegevens worden opgeslagen in de EU en nooit verkocht, en je kunt ze altijd meenemen.</value>
+    </data>
+    <data name="Principle4Title" xml:space="preserve">
+        <value>Fysio's controleren elke oefening</value>
+    </data>
+    <data name="Principle4Body" xml:space="preserve">
+        <value>Drie fysiotherapeuten beoordelen elke sessie voordat die live gaat, en elke oefening heeft een makkelijkere versie.</value>
+    </data>
+    <data name="AboutLaunchTitle" xml:space="preserve">
+        <value>Waarom eerst de iPhone</value>
+    </data>
+    <data name="AboutLaunchBody" xml:space="preserve">
+        <value>We zijn een klein team, en we brengen liever één app goed uit dan twee half. De web-app kwam daarna, omdat mensen aan hun bureau wilden trainen. Naar Android wordt ons het vaakst gevraagd, en die is bijna klaar.</value>
+    </data>
+    <data name="Launch1When" xml:space="preserve">
+        <value>Maart 2025</value>
+    </data>
+    <data name="Launch1What" xml:space="preserve">
+        <value>De iPhone-app in de App Store, met 40 sessies</value>
+    </data>
+    <data name="Launch2When" xml:space="preserve">
+        <value>Juni 2026</value>
+    </data>
+    <data name="Launch2What" xml:space="preserve">
+        <value>De web-app, voor mensen die aan hun bureau trainen</value>
+    </data>
+    <data name="Launch3When" xml:space="preserve">
+        <value>Oktober 2026</value>
+    </data>
+    <data name="Launch3What" xml:space="preserve">
+        <value>Android in een besloten test met 400 mensen</value>
+    </data>
+    <data name="Launch4When" xml:space="preserve">
+        <value>Januari 2027, gepland</value>
+    </data>
+    <data name="Launch4What" xml:space="preserve">
+        <value>Android op Google Play</value>
+    </data>
+    <data name="Launch5When" xml:space="preserve">
+        <value>Later</value>
+    </data>
+    <data name="Launch5What" xml:space="preserve">
+        <value>Apple Watch. Geen datum totdat hij getest wordt.</value>
+    </data>
+    <data name="AboutTeamTitle" xml:space="preserve">
+        <value>De mensen erachter</value>
+    </data>
+    <data name="Team1Name" xml:space="preserve">
+        <value>Freja Holm</value>
+    </data>
+    <data name="Team1Role" xml:space="preserve">
+        <value>Medeoprichter en CEO</value>
+    </data>
+    <data name="Team1Bio" xml:space="preserve">
+        <value>Negen jaar fysiotherapeut. Schrijft nog steeds de eerste versie van elke nieuwe sessie.</value>
+    </data>
+    <data name="Team2Name" xml:space="preserve">
+        <value>Kofi Mensah</value>
+    </data>
+    <data name="Team2Role" xml:space="preserve">
+        <value>Medeoprichter en CTO</value>
+    </data>
+    <data name="Team2Bio" xml:space="preserve">
+        <value>Bouwde bankapps in Accra en Kopenhagen. Is verantwoordelijk voor de timer, die volgens hem lastiger is dan hij lijkt.</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Inés Navarro</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>Hoofd coaching</value>
+    </data>
+    <data name="Team3Bio" xml:space="preserve">
+        <value>Gedragswetenschapper. Ontwierp de rustdagen na onderzoek naar 3.000 verbroken reeksen.</value>
+    </data>
+    <data name="AboutContactTitle" xml:space="preserve">
+        <value>Praat met ons</value>
+    </data>
+    <data name="AboutContactBody" xml:space="preserve">
+        <value>Elke e-mail wordt binnen twee werkdagen door een echt mens beantwoord, meestal sneller.</value>
+    </data>
+    <data name="AboutContactGeneral" xml:space="preserve">
+        <value>Vragen en feedback</value>
+    </data>
+    <data name="AboutContactPress" xml:space="preserve">
+        <value>Pers</value>
+    </data>
+    <data name="AboutContactAddress" xml:space="preserve">
+        <value>Kantoor</value>
+    </data>
+    <data name="AboutAddress" xml:space="preserve">
+        <value>Vesterbrogade 41, 1620 Kopenhagen V, Denemarken</value>
+    </data>
+</root>

@@ -13,10 +13,15 @@
             <a class="lp-nav-brand" href="@SectionUrl("main")"><MinimalLogo /><span>Notch</span></a>
 
             <div class="lp-nav-actions">
-                @foreach (var (name, culture) in OtherCultures)
-                {
-                    <button type="button" class="lp-lang lp-nav-tool" lang="@culture" title="@AppLocalizer[nameof(AppStrings.Language)]" @onclick="() => ChangeCulture(culture)">@name</button>
-                }
+                <BitMenuButton Class="lp-lang lp-nav-tool"
+                               Items="languages"
+                               Text="@CurrentLanguage"
+                               IconName="@BitIconName.Globe"
+                               Variant="BitVariant.Text"
+                               Color="BitColor.PrimaryForeground"
+                               Title="@AppLocalizer[nameof(AppStrings.Language)]"
+                               AriaDescription="@AppLocalizer[nameof(AppStrings.Language)]"
+                               OnClick="(BitMenuButtonItem? item) => ChangeCulture(item?.Key)" />
                 <BitButton Variant="BitVariant.Text"
                            Color="BitColor.PrimaryForeground"
                            Class="lp-nav-tool"
@@ -42,10 +47,15 @@
               ShowCloseButton
               CloseButtonTitle="@AppLocalizer[nameof(AppStrings.Close)]">
         <div class="lp-nav-panel-tools">
-            @foreach (var (name, culture) in OtherCultures)
-            {
-                <button type="button" class="lp-lang" lang="@culture" title="@AppLocalizer[nameof(AppStrings.Language)]" @onclick="() => ChangeCulture(culture)">@name</button>
-            }
+            <BitMenuButton Class="lp-lang"
+                           Items="languages"
+                           Text="@CurrentLanguage"
+                           IconName="@BitIconName.Globe"
+                           Variant="BitVariant.Text"
+                           Color="BitColor.PrimaryForeground"
+                           Title="@AppLocalizer[nameof(AppStrings.Language)]"
+                           AriaDescription="@AppLocalizer[nameof(AppStrings.Language)]"
+                           OnClick="(BitMenuButtonItem? item) => ChangeCulture(item?.Key)" />
             <BitButton Variant="BitVariant.Text"
                        Color="BitColor.PrimaryForeground"
                        IconName="@(isDark ? BitIconName.Sunny : BitIconName.ClearNight)"

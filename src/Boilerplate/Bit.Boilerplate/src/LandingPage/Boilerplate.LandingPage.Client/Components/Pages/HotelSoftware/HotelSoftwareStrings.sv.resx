@@ -1,0 +1,1023 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Lodgeboard: hotellprogram för fristående hotell, små hotellgrupper och B&amp;B</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>Ett hotellsystem (PMS) för receptionen, städningen, priserna och bokningskanalerna. 2 300 anläggningar i 31 länder, från 4 € per rum och månad.</value>
+    </data>
+    <data name="NavDesk" xml:space="preserve">
+        <value>Reception</value>
+    </data>
+    <data name="NavAudiences" xml:space="preserve">
+        <value>För vem</value>
+    </data>
+    <data name="NavPricing" xml:space="preserve">
+        <value>Priser</value>
+    </data>
+    <data name="NavPress" xml:space="preserve">
+        <value>Press</value>
+    </data>
+    <data name="NavTrial" xml:space="preserve">
+        <value>Prova gratis</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>Hotellsystem för fristående hotell, små hotellgrupper och B&amp;B. Från Porto och Ljubljana sedan 2017.</value>
+    </data>
+    <data name="FooterReviews" xml:space="preserve">
+        <value>Omdömen och utmärkelser</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>Kan det kopplas till bokningssajterna?</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>Vad skulle 24 rum kosta?</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>Kan det räkna ut turistskatten?</value>
+    </data>
+    <data name="HeroEyebrow" xml:space="preserve">
+        <value>Hotellsystem för fristående hotell</value>
+    </data>
+    <data name="HeroTitle" xml:space="preserve">
+        <value>Sköt receptionen, inte programvaran.</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>Lodgeboard samlar ankomster, rum, städning och bokningskanaler på en enda tavla, så att den som står i receptionen kan titta på gästen.</value>
+    </data>
+    <data name="HeroTrial" xml:space="preserve">
+        <value>Starta en provperiod på 30 dagar</value>
+    </data>
+    <data name="HeroDemo" xml:space="preserve">
+        <value>Boka en demo på 20 minuter</value>
+    </data>
+    <data name="HeroFine" xml:space="preserve">
+        <value>Ingen startavgift. Vi flyttar dina bokningar, gäster och priser från ditt nuvarande system gratis.</value>
+    </data>
+    <data name="DeskCaption" xml:space="preserve">
+        <value>Dagens reception på ett hotell med 12 rum. Checka in eller ut en gäst, eller markera ett rum som städat, och se tavlan ändras.</value>
+    </data>
+    <data name="DeskRooms" xml:space="preserve">
+        <value>12 rum</value>
+    </data>
+    <data name="DeskToday" xml:space="preserve">
+        <value>Dagen i korthet</value>
+    </data>
+    <data name="DeskInHouse" xml:space="preserve">
+        <value>i huset</value>
+    </data>
+    <data name="DeskArriving" xml:space="preserve">
+        <value>anländer</value>
+    </data>
+    <data name="DeskDeparting" xml:space="preserve">
+        <value>reser</value>
+    </data>
+    <data name="DeskToClean" xml:space="preserve">
+        <value>att städa</value>
+    </data>
+    <data name="DeskArrivals" xml:space="preserve">
+        <value>Ankomster i dag</value>
+    </data>
+    <data name="DeskDepartures" xml:space="preserve">
+        <value>Avresor i dag</value>
+    </data>
+    <data name="DeskArrival1" xml:space="preserve">
+        <value>2 nätter · väntas 14:30</value>
+    </data>
+    <data name="DeskArrival2" xml:space="preserve">
+        <value>1 natt · väntas 16:00</value>
+    </data>
+    <data name="DeskArrival3" xml:space="preserve">
+        <value>3 nätter · familj på 4 · 17:15</value>
+    </data>
+    <data name="DeskArrival4" xml:space="preserve">
+        <value>2 nätter · sen ankomst, 21:00</value>
+    </data>
+    <data name="DeskDeparture1" xml:space="preserve">
+        <value>Fullt betald</value>
+    </data>
+    <data name="DeskDeparture2" xml:space="preserve">
+        <value>84 € att betala: minibar och turistskatt</value>
+    </data>
+    <data name="DeskCheckIn" xml:space="preserve">
+        <value>Checka in</value>
+    </data>
+    <data name="DeskCheckInLabel" xml:space="preserve">
+        <value>Checka in {0} i rum {1}</value>
+    </data>
+    <data name="DeskCheckedIn" xml:space="preserve">
+        <value>Incheckad</value>
+    </data>
+    <data name="DeskCheckOut" xml:space="preserve">
+        <value>Checka ut</value>
+    </data>
+    <data name="DeskCheckOutLabel" xml:space="preserve">
+        <value>Checka ut {0} från rum {1}</value>
+    </data>
+    <data name="DeskCheckedOut" xml:space="preserve">
+        <value>Utcheckad</value>
+    </data>
+    <data name="DeskRoomsLabel" xml:space="preserve">
+        <value>Rum</value>
+    </data>
+    <data name="DeskFloor" xml:space="preserve">
+        <value>Våning {0}</value>
+    </data>
+    <data name="DeskKindDouble" xml:space="preserve">
+        <value>Dubbelrum</value>
+    </data>
+    <data name="DeskKindTwin" xml:space="preserve">
+        <value>Tvåbäddsrum</value>
+    </data>
+    <data name="DeskKindSuite" xml:space="preserve">
+        <value>Svit</value>
+    </data>
+    <data name="DeskKindSingle" xml:space="preserve">
+        <value>Enkelrum</value>
+    </data>
+    <data name="DeskKindFamily" xml:space="preserve">
+        <value>Familjerum</value>
+    </data>
+    <data name="DeskStatusClean" xml:space="preserve">
+        <value>Städat, klart</value>
+    </data>
+    <data name="DeskStatusDirty" xml:space="preserve">
+        <value>Att städa</value>
+    </data>
+    <data name="DeskStatusOccupied" xml:space="preserve">
+        <value>Upptaget</value>
+    </data>
+    <data name="DeskStatusArriving" xml:space="preserve">
+        <value>Ankomst</value>
+    </data>
+    <data name="DeskStatusDeparting" xml:space="preserve">
+        <value>Avresa</value>
+    </data>
+    <data name="DeskStatusOutOfOrder" xml:space="preserve">
+        <value>Ur drift</value>
+    </data>
+    <data name="DeskMarkClean" xml:space="preserve">
+        <value>Markera som städat</value>
+    </data>
+    <data name="DeskMarkCleanLabel" xml:space="preserve">
+        <value>Markera rum {0} som städat</value>
+    </data>
+    <data name="DeskMessageIn" xml:space="preserve">
+        <value>{0} har checkat in i rum {1}. Dörrkoden skickades via e-post.</value>
+    </data>
+    <data name="DeskMessageOut" xml:space="preserve">
+        <value>{0} har checkat ut från rum {1}. Rummet står på städlistan.</value>
+    </data>
+    <data name="DeskMessageClean" xml:space="preserve">
+        <value>Rum {0} är städat och klart att säljas.</value>
+    </data>
+    <data name="DeskTonight" xml:space="preserve">
+        <value>I kväll: {0} av {1} rum sålda. Rum 204 är ur drift till torsdag.</value>
+    </data>
+    <data name="StatsTitle" xml:space="preserve">
+        <value>Lodgeboard i siffror</value>
+    </data>
+    <data name="Stat1Value" xml:space="preserve">
+        <value>2 300</value>
+    </data>
+    <data name="Stat1Label" xml:space="preserve">
+        <value>hotell, hotellgrupper och B&amp;B</value>
+    </data>
+    <data name="Stat2Value" xml:space="preserve">
+        <value>31</value>
+    </data>
+    <data name="Stat2Label" xml:space="preserve">
+        <value>länder, från Island till Portugal</value>
+    </data>
+    <data name="Stat3Value" xml:space="preserve">
+        <value>4,1 milj.</value>
+    </data>
+    <data name="Stat3Label" xml:space="preserve">
+        <value>nätter bokade via Lodgeboard 2025</value>
+    </data>
+    <data name="Stat4Value" xml:space="preserve">
+        <value>4 min</value>
+    </data>
+    <data name="Stat4Label" xml:space="preserve">
+        <value>mediantid till första svar från supporten, dag som natt</value>
+    </data>
+    <data name="AudiencesEyebrow" xml:space="preserve">
+        <value>För vem</value>
+    </data>
+    <data name="AudiencesTitle" xml:space="preserve">
+        <value>Byggt för anläggningar som drivs av människor, inte av avdelningar</value>
+    </data>
+    <data name="AudienceHotelsTab" xml:space="preserve">
+        <value>Fristående hotell</value>
+    </data>
+    <data name="AudienceHotelsWho" xml:space="preserve">
+        <value>15 till 120 rum, en anläggning</value>
+    </data>
+    <data name="AudienceHotelsTitle" xml:space="preserve">
+        <value>En reception som hänger med när huset är fullt</value>
+    </data>
+    <data name="AudienceHotelsBody" xml:space="preserve">
+        <value>Incheckningar, betalningar, städning och bokningskanaler på ett ställe, så att personen i receptionen tittar på gästerna, inte på skärmarna.</value>
+    </data>
+    <data name="AudienceHotelsPoint1" xml:space="preserve">
+        <value>Tvåvägssynk med över 40 bokningskanaler</value>
+    </data>
+    <data name="AudienceHotelsPoint2" xml:space="preserve">
+        <value>Onlineincheckning med dörrkoder</value>
+    </data>
+    <data name="AudienceHotelsPoint3" xml:space="preserve">
+        <value>En bokningsmotor på din webbplats, utan provision</value>
+    </data>
+    <data name="AudienceHotelsPoint4" xml:space="preserve">
+        <value>Intäktsrapporter per rumstyp och kanal</value>
+    </data>
+    <data name="AudienceHotelsFigure" xml:space="preserve">
+        <value>2 min</value>
+    </data>
+    <data name="AudienceHotelsFigureLabel" xml:space="preserve">
+        <value>genomsnittlig incheckning på Hotel Marlowe, ned från 6</value>
+    </data>
+    <data name="AudienceHotelsPlan" xml:space="preserve">
+        <value>De flesta väljer Professional, 7 € per rum och månad</value>
+    </data>
+    <data name="AudienceGroupsTab" xml:space="preserve">
+        <value>Små hotellgrupper</value>
+    </data>
+    <data name="AudienceGroupsWho" xml:space="preserve">
+        <value>2 till 10 anläggningar</value>
+    </data>
+    <data name="AudienceGroupsTitle" xml:space="preserve">
+        <value>En överblick över alla anläggningar, utan något huvudkontorsprojekt</value>
+    </data>
+    <data name="AudienceGroupsBody" xml:space="preserve">
+        <value>Se beläggning, intäkter och gästhistorik för alla dina hotell, sätt gruppriser en gång och låt personalen röra sig mellan anläggningarna med en och samma inloggning.</value>
+    </data>
+    <data name="AudienceGroupsPoint1" xml:space="preserve">
+        <value>Centrala rapporter och priser</value>
+    </data>
+    <data name="AudienceGroupsPoint2" xml:space="preserve">
+        <value>Gästprofiler som delas mellan anläggningarna</value>
+    </data>
+    <data name="AudienceGroupsPoint3" xml:space="preserve">
+        <value>En inloggning, med roller per anläggning</value>
+    </data>
+    <data name="AudienceGroupsPoint4" xml:space="preserve">
+        <value>Flytta en bokning till en annan anläggning med två klick</value>
+    </data>
+    <data name="AudienceGroupsFigure" xml:space="preserve">
+        <value>1 inloggning</value>
+    </data>
+    <data name="AudienceGroupsFigureLabel" xml:space="preserve">
+        <value>för alla anläggningar och alla roller</value>
+    </data>
+    <data name="AudienceGroupsPlan" xml:space="preserve">
+        <value>Groups, 6 € per rum och månad</value>
+    </data>
+    <data name="AudienceBnbTab" xml:space="preserve">
+        <value>B&amp;B och pensionat</value>
+    </data>
+    <data name="AudienceBnbWho" xml:space="preserve">
+        <value>Upp till 15 rum, ofta drivna av ägarna</value>
+    </data>
+    <data name="AudienceBnbTitle" xml:space="preserve">
+        <value>Allt ett pensionat behöver, på en iPad</value>
+    </data>
+    <data name="AudienceBnbBody" xml:space="preserve">
+        <value>Ta emot bokningar, skicka välkomstmejlet, skriv ut fakturan med turistskatt och se vem som äter frukost, från köksbordet om du vill.</value>
+    </data>
+    <data name="AudienceBnbPoint1" xml:space="preserve">
+        <value>En kalender där du drar och släpper bokningar</value>
+    </data>
+    <data name="AudienceBnbPoint2" xml:space="preserve">
+        <value>Fakturor med uträknad turistskatt</value>
+    </data>
+    <data name="AudienceBnbPoint3" xml:space="preserve">
+        <value>Mejl med välkomsthälsning och vägbeskrivning</value>
+    </data>
+    <data name="AudienceBnbPoint4" xml:space="preserve">
+        <value>Fungerar på iPad, och offline en stund</value>
+    </data>
+    <data name="AudienceBnbFigure" xml:space="preserve">
+        <value>39 €</value>
+    </data>
+    <data name="AudienceBnbFigureLabel" xml:space="preserve">
+        <value>i månaden med Essentials, för upp till 9 rum</value>
+    </data>
+    <data name="AudienceBnbPlan" xml:space="preserve">
+        <value>Essentials, 4 € per rum med ett minimum på 39 €</value>
+    </data>
+    <data name="DayEyebrow" xml:space="preserve">
+        <value>En dag i receptionen</value>
+    </data>
+    <data name="DayTitle" xml:space="preserve">
+        <value>Från frukostlistan till nattrevisionen</value>
+    </data>
+    <data name="DayLede" xml:space="preserve">
+        <value>Samma fem moment, årets alla dagar. Lodgeboard har nästa redo innan det kommer.</value>
+    </data>
+    <data name="Day1Time" xml:space="preserve">
+        <value>06:30</value>
+    </data>
+    <data name="Day1Title" xml:space="preserve">
+        <value>Frukostlistan</value>
+    </data>
+    <data name="Day1Body" xml:space="preserve">
+        <value>Köket ser hur många frukostar som ska förberedas, med allergier och tidiga avresor markerade.</value>
+    </data>
+    <data name="Day2Time" xml:space="preserve">
+        <value>10:00</value>
+    </data>
+    <data name="Day2Title" xml:space="preserve">
+        <value>Avresor och städning</value>
+    </data>
+    <data name="Day2Body" xml:space="preserve">
+        <value>Gästerna gör upp i receptionen eller på iPaden, och varje rum går till städningen i den ordning det behövs.</value>
+    </data>
+    <data name="Day3Time" xml:space="preserve">
+        <value>14:00</value>
+    </data>
+    <data name="Day3Title" xml:space="preserve">
+        <value>Ankomster</value>
+    </data>
+    <data name="Day3Body" xml:space="preserve">
+        <value>Gäster som har checkat in online får en dörrkod via e-post. För övriga är inskrivningskortet ifyllt och väntar.</value>
+    </data>
+    <data name="Day4Time" xml:space="preserve">
+        <value>18:00</value>
+    </data>
+    <data name="Day4Title" xml:space="preserve">
+        <value>Priser och kanaler</value>
+    </data>
+    <data name="Day4Body" xml:space="preserve">
+        <value>Ändra morgondagens pris en gång, så följer alla bokningskanaler och din egen webbplats efter inom en minut.</value>
+    </data>
+    <data name="Day5Time" xml:space="preserve">
+        <value>23:30</value>
+    </data>
+    <data name="Day5Title" xml:space="preserve">
+        <value>Nattrevisionen</value>
+    </data>
+    <data name="Day5Body" xml:space="preserve">
+        <value>Dagen stänger sig själv: betalningarna stäms av, turistskatten räknas och rapporten ligger i chefens inkorg på morgonen.</value>
+    </data>
+    <data name="CasePlate" xml:space="preserve">
+        <value>42 rum · Ljubljana</value>
+    </data>
+    <data name="CaseEyebrow" xml:space="preserve">
+        <value>Kundberättelse</value>
+    </data>
+    <data name="CaseTitle" xml:space="preserve">
+        <value>Hotel Marlowe kortade incheckningen från sex minuter till två</value>
+    </data>
+    <data name="CaseBody" xml:space="preserve">
+        <value>Marlowe är ett hotell med 42 rum i Ljubljanas gamla stad, som drivs av ett team på 14 personer. 2025 bytte hotellet från ett skrivbordssystem och två bokningssajters extranät till Lodgeboard, under en lugn vecka i februari.</value>
+    </data>
+    <data name="CaseNumber1Value" xml:space="preserve">
+        <value>6 → 2 min</value>
+    </data>
+    <data name="CaseNumber1Label" xml:space="preserve">
+        <value>genomsnittlig incheckning, med onlineincheckning och dörrkoder</value>
+    </data>
+    <data name="CaseNumber2Value" xml:space="preserve">
+        <value>18 % → 31 %</value>
+    </data>
+    <data name="CaseNumber2Label" xml:space="preserve">
+        <value>av nätterna bokade direkt, under det första året</value>
+    </data>
+    <data name="CaseNumber3Value" xml:space="preserve">
+        <value>11 h</value>
+    </data>
+    <data name="CaseNumber3Label" xml:space="preserve">
+        <value>i veckan som inte längre går åt till att stämma av kanaler</value>
+    </data>
+    <data name="CaseQuote" xml:space="preserve">
+        <value>En fredag i augusti har vi 40 ankomster. Nu pratar receptionen med gästerna och tavlan sköter resten.</value>
+    </data>
+    <data name="CaseQuoteBy" xml:space="preserve">
+        <value>Nika Zupan, hotellchef, Hotel Marlowe</value>
+    </data>
+    <data name="ReviewsEyebrow" xml:space="preserve">
+        <value>Omdömen och utmärkelser</value>
+    </data>
+    <data name="ReviewsTitle" xml:space="preserve">
+        <value>Vad hotellfolk säger när ingen har bett dem</value>
+    </data>
+    <data name="TrustWord" xml:space="preserve">
+        <value>Utmärkt</value>
+    </data>
+    <data name="TrustStars" xml:space="preserve">
+        <value>4,7 av 5 stjärnor</value>
+    </data>
+    <data name="TrustScore" xml:space="preserve">
+        <value>TrustScore 4,7 av 5</value>
+    </data>
+    <data name="TrustCount" xml:space="preserve">
+        <value>Baserat på 1 284 omdömen på Trustpilot</value>
+    </data>
+    <data name="TrustLink" xml:space="preserve">
+        <value>Läs omdömena</value>
+    </data>
+    <data name="TrustSample" xml:space="preserve">
+        <value>Exempelsiffror. Ersätt dem med ditt eget TrustScore, antal omdömen och länk till din profil, och håll dem aktuella.</value>
+    </data>
+    <data name="ReviewFiveStars" xml:space="preserve">
+        <value>5 av 5 stjärnor</value>
+    </data>
+    <data name="Review1Quote" xml:space="preserve">
+        <value>Vi bytte mitt i säsongen och förlorade inte en enda bokning. Importen tog en helg, utbildningen en eftermiddag.</value>
+    </data>
+    <data name="Review1Name" xml:space="preserve">
+        <value>Henrik Aalto</value>
+    </data>
+    <data name="Review1Place" xml:space="preserve">
+        <value>Villa Saaristo, 18 rum, Turku</value>
+    </data>
+    <data name="Review2Quote" xml:space="preserve">
+        <value>Supporten svarade klockan två på natten när vår kortterminal hängde sig. Bara det är värt priset.</value>
+    </data>
+    <data name="Review2Name" xml:space="preserve">
+        <value>Giulia Ferri</value>
+    </data>
+    <data name="Review2Place" xml:space="preserve">
+        <value>Casa Ferri B&amp;B, 6 rum, Lucca</value>
+    </data>
+    <data name="AwardsTitle" xml:space="preserve">
+        <value>Utmärkelser</value>
+    </data>
+    <data name="Award1Year" xml:space="preserve">
+        <value>2025</value>
+    </data>
+    <data name="Award1Name" xml:space="preserve">
+        <value>Bästa PMS för fristående hotell</value>
+    </data>
+    <data name="Award1By" xml:space="preserve">
+        <value>Independent Hoteliers' Forum</value>
+    </data>
+    <data name="Award2Year" xml:space="preserve">
+        <value>2024</value>
+    </data>
+    <data name="Award2Name" xml:space="preserve">
+        <value>Årets receptionsprogram</value>
+    </data>
+    <data name="Award2By" xml:space="preserve">
+        <value>Alpine Hospitality Awards</value>
+    </data>
+    <data name="Award3Year" xml:space="preserve">
+        <value>2023</value>
+    </data>
+    <data name="Award3Name" xml:space="preserve">
+        <value>Teknikpris för små hotell</value>
+    </data>
+    <data name="Award3By" xml:space="preserve">
+        <value>Atlantic Hotel Show</value>
+    </data>
+    <data name="AwardsSample" xml:space="preserve">
+        <value>Exempel på utmärkelser, påhittade för den här sidan. Lista bara de utmärkelser du faktiskt har vunnit, med en länk till var och en.</value>
+    </data>
+    <data name="CtaTitle" xml:space="preserve">
+        <value>Prova det en vanlig dag i din reception</value>
+    </data>
+    <data name="CtaBody" xml:space="preserve">
+        <value>30 dagar med alla funktioner i Professional och dina egna data, som vi importerar åt dig. Inget kort och inget avtal förrän du har bestämt dig.</value>
+    </data>
+    <data name="CtaPricing" xml:space="preserve">
+        <value>Se priserna</value>
+    </data>
+    <data name="AppsBody" xml:space="preserve">
+        <value>I webbläsaren, på receptionsdatorn med Windows-appen och på iPad för städningen och incheckning vid dörren.</value>
+    </data>
+    <data name="PricingPageTitle" xml:space="preserve">
+        <value>Priser | Lodgeboard</value>
+    </data>
+    <data name="PricingDescription" xml:space="preserve">
+        <value>Lodgeboard kostar 4–7 € per rum och månad, utan startavgift och med gratis import. Räkna ut ditt pris med rumskalkylatorn, eller prata med oss om större grupper.</value>
+    </data>
+    <data name="PricingTitle" xml:space="preserve">
+        <value>Ett pris per rum, och inget dolt bakom det</value>
+    </data>
+    <data name="PricingLede" xml:space="preserve">
+        <value>Betala för rummen du har, inte för funktioner du inte använder. Ingen startavgift, ingen provision på bokningar och en gratis flytt från ditt nuvarande system.</value>
+    </data>
+    <data name="CalcTitle" xml:space="preserve">
+        <value>Räkna ut ditt pris</value>
+    </data>
+    <data name="CalcRooms" xml:space="preserve">
+        <value>Rum på din anläggning, eller på alla anläggningar med Groups</value>
+    </data>
+    <data name="CalcRoomsValue" xml:space="preserve">
+        <value>{0} rum</value>
+    </data>
+    <data name="CalcPlan" xml:space="preserve">
+        <value>Plan</value>
+    </data>
+    <data name="CalcMonthly" xml:space="preserve">
+        <value>Ditt pris per månad, exkl. moms</value>
+    </data>
+    <data name="CalcMath" xml:space="preserve">
+        <value>{0} rum × {1} = {2}</value>
+    </data>
+    <data name="CalcMinimum" xml:space="preserve">
+        <value>Minimibeloppet för {1} på {0} i månaden gäller.</value>
+    </data>
+    <data name="CalcYearly" xml:space="preserve">
+        <value>Eller {0} om året om du betalar årsvis, {1} % mindre.</value>
+    </data>
+    <data name="CalcNote" xml:space="preserve">
+        <value>Ingen startavgift. Uppsägningstid 30 dagar.</value>
+    </data>
+    <data name="MoneyEur" xml:space="preserve">
+        <value>{0} €</value>
+    </data>
+    <data name="PlansEyebrow" xml:space="preserve">
+        <value>Planer</value>
+    </data>
+    <data name="PlansTitle" xml:space="preserve">
+        <value>Tre planer, och ett samtal för resten</value>
+    </data>
+    <data name="PerRoomMonth" xml:space="preserve">
+        <value>per rum och månad</value>
+    </data>
+    <data name="PlanMinimum" xml:space="preserve">
+        <value>Minst {0} i månaden</value>
+    </data>
+    <data name="PlanEssentials" xml:space="preserve">
+        <value>Essentials</value>
+    </data>
+    <data name="PlanEssentialsSummary" xml:space="preserve">
+        <value>För B&amp;B, pensionat och små hotell.</value>
+    </data>
+    <data name="PlanEssentialsFeature1" xml:space="preserve">
+        <value>Reception och bokningskalender</value>
+    </data>
+    <data name="PlanEssentialsFeature2" xml:space="preserve">
+        <value>Städning på iPad</value>
+    </data>
+    <data name="PlanEssentialsFeature3" xml:space="preserve">
+        <value>Fakturor med turistskatt</value>
+    </data>
+    <data name="PlanEssentialsFeature4" xml:space="preserve">
+        <value>Mejl med välkomsthälsning och vägbeskrivning</value>
+    </data>
+    <data name="PlanProfessional" xml:space="preserve">
+        <value>Professional</value>
+    </data>
+    <data name="PlanProfessionalSummary" xml:space="preserve">
+        <value>För fristående hotell som säljer i många kanaler.</value>
+    </data>
+    <data name="PlanProfessionalFeature1" xml:space="preserve">
+        <value>Allt i Essentials</value>
+    </data>
+    <data name="PlanProfessionalFeature2" xml:space="preserve">
+        <value>Tvåvägssynk med över 40 bokningskanaler</value>
+    </data>
+    <data name="PlanProfessionalFeature3" xml:space="preserve">
+        <value>En bokningsmotor för din webbplats, utan provision</value>
+    </data>
+    <data name="PlanProfessionalFeature4" xml:space="preserve">
+        <value>Onlineincheckning, dörrkoder och intäktsrapporter</value>
+    </data>
+    <data name="PlanGroups" xml:space="preserve">
+        <value>Groups</value>
+    </data>
+    <data name="PlanGroupsSummary" xml:space="preserve">
+        <value>För 2 till 10 anläggningar under ett konto.</value>
+    </data>
+    <data name="PlanGroupsFeature1" xml:space="preserve">
+        <value>Allt i Professional</value>
+    </data>
+    <data name="PlanGroupsFeature2" xml:space="preserve">
+        <value>Centrala rapporter och gruppriser</value>
+    </data>
+    <data name="PlanGroupsFeature3" xml:space="preserve">
+        <value>Gästprofiler som delas mellan anläggningarna</value>
+    </data>
+    <data name="PlanGroupsFeature4" xml:space="preserve">
+        <value>En inloggning med roller per anläggning</value>
+    </data>
+    <data name="PlanEnterprise" xml:space="preserve">
+        <value>Enterprise</value>
+    </data>
+    <data name="PlanEnterpriseSummary" xml:space="preserve">
+        <value>För fler än 10 anläggningar eller 500 rum.</value>
+    </data>
+    <data name="PlanEnterprisePrice" xml:space="preserve">
+        <value>Låt oss prata</value>
+    </data>
+    <data name="Enterprise1" xml:space="preserve">
+        <value>Integrationer med dina dörrlås, ditt kassasystem och din bokföring</value>
+    </data>
+    <data name="Enterprise2" xml:space="preserve">
+        <value>Ett åtagande om 99,9 % drifttid</value>
+    </data>
+    <data name="Enterprise3" xml:space="preserve">
+        <value>En namngiven kundansvarig och utbildning på plats</value>
+    </data>
+    <data name="Enterprise4" xml:space="preserve">
+        <value>Nattlig export till ditt datalager</value>
+    </data>
+    <data name="TalkToUs" xml:space="preserve">
+        <value>Prata med oss</value>
+    </data>
+    <data name="PricingFaqEyebrow" xml:space="preserve">
+        <value>Frågor</value>
+    </data>
+    <data name="PricingFaqTitle" xml:space="preserve">
+        <value>Innan du frågar banken</value>
+    </data>
+    <data name="PricingFaq1Question" xml:space="preserve">
+        <value>Finns det någon startavgift?</value>
+    </data>
+    <data name="PricingFaq1Answer" xml:space="preserve">
+        <value>Nej. Vi importerar dina bokningar, gäster och priser från ditt nuvarande system gratis, och det första utbildningstillfället ingår.</value>
+    </data>
+    <data name="PricingFaq2Question" xml:space="preserve">
+        <value>Vad räknas som ett rum?</value>
+    </data>
+    <data name="PricingFaq2Answer" xml:space="preserve">
+        <value>Varje enhet du säljer per natt: rum, lägenheter eller sovsalssängar som säljs som en enhet. Rum som är ur drift räknas också.</value>
+    </data>
+    <data name="PricingFaq3Question" xml:space="preserve">
+        <value>Tar ni provision på bokningar?</value>
+    </data>
+    <data name="PricingFaq3Answer" xml:space="preserve">
+        <value>Aldrig. Bokningsmotorn och kanalhanteraren ingår i planens pris, oavsett hur många nätter du säljer.</value>
+    </data>
+    <data name="PricingFaq4Question" xml:space="preserve">
+        <value>Kan vi byta plan eller antal rum senare?</value>
+    </data>
+    <data name="PricingFaq4Answer" xml:space="preserve">
+        <value>Ja, från en månad till nästa. Fler rum gäller direkt; en mindre plan gäller från nästa faktura.</value>
+    </data>
+    <data name="PricingFaq5Question" xml:space="preserve">
+        <value>Hur fungerar provperioden?</value>
+    </data>
+    <data name="PricingFaq5Answer" xml:space="preserve">
+        <value>30 dagar med Professional och dina egna data, inget kort behövs. Efteråt väljer du en plan, eller så raderar vi kontot och dess data.</value>
+    </data>
+    <data name="PressPageTitle" xml:space="preserve">
+        <value>Pressmaterial | Lodgeboard</value>
+    </data>
+    <data name="PressDescription" xml:space="preserve">
+        <value>Fakta, logotyper, färger och kontakter för dig som skriver om Lodgeboard, hotellsystemet för fristående hotell.</value>
+    </data>
+    <data name="PressTitle" xml:space="preserve">
+        <value>Pressmaterial</value>
+    </data>
+    <data name="PressLede" xml:space="preserve">
+        <value>Allt du behöver för att skriva om Lodgeboard. Använd det fritt, och fråga oss om allt som inte finns här.</value>
+    </data>
+    <data name="PressAboutTitle" xml:space="preserve">
+        <value>Lodgeboard med 60 ord</value>
+    </data>
+    <data name="PressAboutText" xml:space="preserve">
+        <value>Lodgeboard utvecklar ett hotellsystem (PMS) för fristående hotell, små hotellgrupper och B&amp;B. Över 2 300 anläggningar i 31 länder sköter sin reception, städning, prissättning och sina bokningskanaler med det. Företaget grundades i Porto 2017 av en tidigare hotellchef och en ingenjör och har 85 anställda i Porto och Ljubljana.</value>
+    </data>
+    <data name="PressCopy" xml:space="preserve">
+        <value>Kopiera texten</value>
+    </data>
+    <data name="PressCopied" xml:space="preserve">
+        <value>Kopierad</value>
+    </data>
+    <data name="Fact1Label" xml:space="preserve">
+        <value>Grundat</value>
+    </data>
+    <data name="Fact1Value" xml:space="preserve">
+        <value>2017, i Porto</value>
+    </data>
+    <data name="Fact2Label" xml:space="preserve">
+        <value>Kontor</value>
+    </data>
+    <data name="Fact2Value" xml:space="preserve">
+        <value>Porto och Ljubljana</value>
+    </data>
+    <data name="Fact3Label" xml:space="preserve">
+        <value>Anställda</value>
+    </data>
+    <data name="Fact3Value" xml:space="preserve">
+        <value>85</value>
+    </data>
+    <data name="Fact4Label" xml:space="preserve">
+        <value>Anläggningar</value>
+    </data>
+    <data name="Fact4Value" xml:space="preserve">
+        <value>2 300 i 31 länder</value>
+    </data>
+    <data name="Fact5Label" xml:space="preserve">
+        <value>Nätter 2025</value>
+    </data>
+    <data name="Fact5Value" xml:space="preserve">
+        <value>4,1 miljoner</value>
+    </data>
+    <data name="Fact6Label" xml:space="preserve">
+        <value>Finansiering</value>
+    </data>
+    <data name="Fact6Value" xml:space="preserve">
+        <value>Lönsamt sedan 2021, inga externa investerare</value>
+    </data>
+    <data name="PressLogosTitle" xml:space="preserve">
+        <value>Logotyper och färger</value>
+    </data>
+    <data name="PressLogosLede" xml:space="preserve">
+        <value>Vektorfiler, redo för tryck och skärm. Rita inte om dem, ändra inte färgerna och töj inte ut dem.</value>
+    </data>
+    <data name="LogoFull" xml:space="preserve">
+        <value>Logotyp för ljusa bakgrunder</value>
+    </data>
+    <data name="LogoFullNote" xml:space="preserve">
+        <value>SVG, kolgrå och mässing</value>
+    </data>
+    <data name="LogoLight" xml:space="preserve">
+        <value>Logotyp för mörka bakgrunder</value>
+    </data>
+    <data name="LogoLightNote" xml:space="preserve">
+        <value>SVG, sten och mässing</value>
+    </data>
+    <data name="LogoMark" xml:space="preserve">
+        <value>Symbolen nyckelbricka</value>
+    </data>
+    <data name="LogoMarkNote" xml:space="preserve">
+        <value>SVG, för små ytor och appikoner</value>
+    </data>
+    <data name="PressDownloadSvg" xml:space="preserve">
+        <value>Ladda ned SVG</value>
+    </data>
+    <data name="PressColorsTitle" xml:space="preserve">
+        <value>Färger</value>
+    </data>
+    <data name="ColorCharcoal" xml:space="preserve">
+        <value>Kolgrå</value>
+    </data>
+    <data name="ColorBrass" xml:space="preserve">
+        <value>Mässing</value>
+    </data>
+    <data name="ColorStone" xml:space="preserve">
+        <value>Sten</value>
+    </data>
+    <data name="PressUsage" xml:space="preserve">
+        <value>Skriv namnet som Lodgeboard, ett ord med stort L. Nyckelbrickan står ensam bara där hela logotypen inte får plats.</value>
+    </data>
+    <data name="PressFoundersTitle" xml:space="preserve">
+        <value>Grundare</value>
+    </data>
+    <data name="Founder1Name" xml:space="preserve">
+        <value>Teresa Lobo</value>
+    </data>
+    <data name="Founder1Role" xml:space="preserve">
+        <value>Medgrundare och vd</value>
+    </data>
+    <data name="Founder1Bio" xml:space="preserve">
+        <value>Drev ett hotell med 40 rum vid Douro i nio år innan hon startade Lodgeboard. Tar fortfarande ett pass i receptionen på ett kundhotell en gång per kvartal.</value>
+    </data>
+    <data name="Founder2Name" xml:space="preserve">
+        <value>Luka Horvat</value>
+    </data>
+    <data name="Founder2Role" xml:space="preserve">
+        <value>Medgrundare och CTO</value>
+    </data>
+    <data name="Founder2Bio" xml:space="preserve">
+        <value>Byggde bokningssystem för en koncern med skidorter i Alperna, i Kranjska Gora, och har sedan lett Lodgeboards utveckling från första kodraden.</value>
+    </data>
+    <data name="PressContactTitle" xml:space="preserve">
+        <value>Presskontakt</value>
+    </data>
+    <data name="PressContactName" xml:space="preserve">
+        <value>Ana Ribeiro</value>
+    </data>
+    <data name="PressContactRole" xml:space="preserve">
+        <value>Kommunikation, Porto</value>
+    </data>
+    <data name="PressContactNote" xml:space="preserve">
+        <value>Vi svarar på pressförfrågningar inom en arbetsdag och kan ordna intervjuer och besök på ett kundhotell.</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>Om Lodgeboard</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Lodgeboard startades i Porto 2017 av en hotellchef och en ingenjör. I dag bygger 85 personer i Porto och Ljubljana systemet för 2 300 anläggningar.</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>Vi gör programvara för människorna bakom disken: ägare, receptionister, städpersonal och nattportierer. Vi är 85 personer, i Porto och Ljubljana.</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>Det började i en reception</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>Teresa Lobo drev ett hotell med 40 rum vid Douro i nio år, med tre system som inte pratade med varandra och en whiteboardtavla som gjorde det verkliga jobbet.</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>2017 byggde hon och Luka Horvat den whiteboardtavlan som programvara: en tavla för ankomster, rum och städning, kopplad till bokningssajterna. Hennes eget hotell blev den första kunden.</value>
+    </data>
+    <data name="StoryBody3" xml:space="preserve">
+        <value>Lodgeboard har varit lönsamt sedan 2021, utan externa investerare, så färdplanen skrivs av hotellfolk, inte av en styrelse.</value>
+    </data>
+    <data name="PrinciplesTitle" xml:space="preserve">
+        <value>Så arbetar vi</value>
+    </data>
+    <data name="Principle1Title" xml:space="preserve">
+        <value>Svara som en nattportier</value>
+    </data>
+    <data name="Principle1Body" xml:space="preserve">
+        <value>Hotell stänger aldrig, och det gör inte supporten heller. En person svarar i chatt eller telefon dygnet runt, med en mediantid på fyra minuter.</value>
+    </data>
+    <data name="Principle2Title" xml:space="preserve">
+        <value>Jobba ett pass varje kvartal</value>
+    </data>
+    <data name="Principle2Body" xml:space="preserve">
+        <value>Alla på Lodgeboard, även utvecklarna, jobbar ett pass i en kunds reception var tredje månad.</value>
+    </data>
+    <data name="Principle3Title" xml:space="preserve">
+        <value>Håll aldrig dina data som gisslan</value>
+    </data>
+    <data name="Principle3Body" xml:space="preserve">
+        <value>Bokningar, gäster och fakturor kan exporteras när som helst, i öppna format, och det kostar ingenting att flytta.</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>Några av människorna bakom Lodgeboard</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Sofia Marques</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>Supportchef</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Ana Ribeiro</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>Kommunikation</value>
+    </data>
+    <data name="OfficesTitle" xml:space="preserve">
+        <value>Kontor</value>
+    </data>
+    <data name="OfficePorto" xml:space="preserve">
+        <value>Porto</value>
+    </data>
+    <data name="OfficePortoNote" xml:space="preserve">
+        <value>Huvudkontor, support och försäljning.</value>
+    </data>
+    <data name="OfficeLjubljana" xml:space="preserve">
+        <value>Ljubljana</value>
+    </data>
+    <data name="OfficeLjubljanaAddress" xml:space="preserve">
+        <value>Trubarjeva cesta 42, 1000 Ljubljana, Slovenia</value>
+    </data>
+    <data name="OfficeLjubljanaNote" xml:space="preserve">
+        <value>Utveckling och nattsupport.</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>Prata med oss</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>Frågor om produkten, en provperiod eller flytt från ditt nuvarande system: skriv till oss så svarar en person inom en arbetsdag.</value>
+    </data>
+    <data name="ContactHours" xml:space="preserve">
+        <value>Kunder når supporten dygnet runt, via chatt i appen eller per telefon.</value>
+    </data>
+    <data name="CompanyTitle" xml:space="preserve">
+        <value>Företagsuppgifter</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>Det här rummet finns inte på tavlan</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>Sidan du bad om finns inte, eller så har dess nyckel lämnats tillbaka. Receptionen finns kvar där du lämnade den.</value>
+    </data>
+    <data name="NotFoundKey" xml:space="preserve">
+        <value>Nyckeln hänger inte på kroken</value>
+    </data>
+    <data name="NotFoundPricing" xml:space="preserve">
+        <value>Se priserna</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>Hotellprogram</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>Ett hotellsystem för fristående hotell, live på webben, Windows och iPad: en reception som du kan använda, en kalkylator för pris per rum och pressmaterial.</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>Reception i hero-ytan</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>Rumskalkylator</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>Pressmaterial</value>
+    </data>
+</root>

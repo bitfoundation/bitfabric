@@ -62,8 +62,8 @@ public class PageTests
 
             failures.AddRange(headTags.Where(tag => html.Contains(tag, StringComparison.Ordinal) is false).Select(tag => $"{url} has no {tag}"));
 
-            var persian = new Uri(url).AbsolutePath.StartsWith("/fa-IR", StringComparison.Ordinal);
-            if (html.Contains(persian ? "<html lang=\"fa-IR\" dir=\"rtl\"" : "<html lang=\"en-US\" dir=\"ltr\"", StringComparison.Ordinal) is false)
+            var (culture, _) = LandingCultures.Split(new Uri(url).AbsolutePath);
+            if (html.Contains($"<html lang=\"{culture.Name}\" dir=\"{(culture.TextInfo.IsRightToLeft ? "rtl" : "ltr")}\"", StringComparison.Ordinal) is false)
                 failures.Add($"{url} has the wrong language or direction");
 
             if (html.Contains(noIndexTag, StringComparison.Ordinal))

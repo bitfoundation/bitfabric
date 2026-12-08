@@ -1,0 +1,921 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Sumwise: facturatie en boekhouding voor freelancers in Europa</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>Verstuur een factuur in een minuut, laat je betalen per kaart of betaal-QR-code, en laat Sumwise betalingen koppelen, bonnetjes archiveren en je btw-aangifte voorbereiden. Gratis voor 3 facturen per maand.</value>
+    </data>
+    <data name="NavMonth" xml:space="preserve">
+        <value>Hoe het werkt</value>
+    </data>
+    <data name="NavSavings" xml:space="preserve">
+        <value>Tijdwinst</value>
+    </data>
+    <data name="NavSecurity" xml:space="preserve">
+        <value>Beveiliging</value>
+    </data>
+    <data name="NavPricing" xml:space="preserve">
+        <value>Prijzen</value>
+    </data>
+    <data name="NavStart" xml:space="preserve">
+        <value>Gratis beginnen</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>Facturatie en boekhouding voor freelancers en kleine bedrijven in Europa. Gemaakt in Wenen sinds 2021.</value>
+    </data>
+    <data name="FooterSavings" xml:space="preserve">
+        <value>Besparingscalculator</value>
+    </data>
+    <data name="FooterGuarantee" xml:space="preserve">
+        <value>30 dagen geld-terug-garantie</value>
+    </data>
+    <data name="ChatLabel" xml:space="preserve">
+        <value>Vraag het Sumwise</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>Ik ben freelancer in Duitsland. Werkt het voor mij?</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>Kan mijn boekhouder mijn administratie inzien?</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>Hoe werkt de geld-terug-garantie?</value>
+    </data>
+    <data name="HeroEyebrow" xml:space="preserve">
+        <value>Facturatie en boekhouding voor freelancers</value>
+    </data>
+    <data name="HeroTitle" xml:space="preserve">
+        <value>Jij verstuurt de factuur. Sumwise doet de boekhouding.</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>Schrijf een factuur in een minuut, laat je betalen per kaart of overschrijving, en laat Sumwise de betaling koppelen, het bonnetje archiveren en je btw-aangifte voorbereiden. Voor freelancers en kleine bedrijven in de hele EU, het Verenigd Koninkrijk en Zwitserland.</value>
+    </data>
+    <data name="HeroStart" xml:space="preserve">
+        <value>Gratis beginnen</value>
+    </data>
+    <data name="HeroPricing" xml:space="preserve">
+        <value>Bekijk de prijzen</value>
+    </data>
+    <data name="HeroFine" xml:space="preserve">
+        <value>Gratis voor 3 facturen per maand, zonder creditcard. Betaalde abonnementen vanaf €9 per maand, excl. btw.</value>
+    </data>
+    <data name="DemoCaption" xml:space="preserve">
+        <value>Een factuur uit de app. Pas de uren, het tarief of de btw aan, en verstuur hem.</value>
+    </data>
+    <data name="DemoFromTrade" xml:space="preserve">
+        <value>Illustratie · Wenen</value>
+    </data>
+    <data name="DemoInvoice" xml:space="preserve">
+        <value>Factuur</value>
+    </data>
+    <data name="DemoBilledTo" xml:space="preserve">
+        <value>Gefactureerd aan</value>
+    </data>
+    <data name="DemoClientCity" xml:space="preserve">
+        <value>Graz, Oostenrijk</value>
+    </data>
+    <data name="DemoIssued" xml:space="preserve">
+        <value>Factuurdatum</value>
+    </data>
+    <data name="DemoDue" xml:space="preserve">
+        <value>Vervaldatum</value>
+    </data>
+    <data name="DemoDescription" xml:space="preserve">
+        <value>Omschrijving</value>
+    </data>
+    <data name="DemoHours" xml:space="preserve">
+        <value>Uren</value>
+    </data>
+    <data name="DemoRateShort" xml:space="preserve">
+        <value>Tarief</value>
+    </data>
+    <data name="DemoAmount" xml:space="preserve">
+        <value>Bedrag</value>
+    </data>
+    <data name="DemoItem" xml:space="preserve">
+        <value>Illustraties voor de herfstcatalogus</value>
+    </data>
+    <data name="DemoSubtotal" xml:space="preserve">
+        <value>Subtotaal</value>
+    </data>
+    <data name="DemoVatLine" xml:space="preserve">
+        <value>Btw 20%</value>
+    </data>
+    <data name="DemoVatExempt" xml:space="preserve">
+        <value>Vrijgesteld van btw, kleineondernemersregeling</value>
+    </data>
+    <data name="DemoVatExemptShort" xml:space="preserve">
+        <value>Geen btw (kleine ondernemer)</value>
+    </data>
+    <data name="DemoTotal" xml:space="preserve">
+        <value>Totaal</value>
+    </data>
+    <data name="DemoPayWithin" xml:space="preserve">
+        <value>Te betalen binnen 14 dagen</value>
+    </data>
+    <data name="DemoStamp" xml:space="preserve">
+        <value>Verstuurd</value>
+    </data>
+    <data name="DemoInvoices" xml:space="preserve">
+        <value>Facturen</value>
+    </data>
+    <data name="DemoNewInvoice" xml:space="preserve">
+        <value>Nieuwe factuur</value>
+    </data>
+    <data name="DemoRate" xml:space="preserve">
+        <value>Tarief (€ per uur)</value>
+    </data>
+    <data name="DemoAddVat" xml:space="preserve">
+        <value>Btw toevoegen (20%)</value>
+    </data>
+    <data name="DemoSend" xml:space="preserve">
+        <value>Factuur versturen</value>
+    </data>
+    <data name="DemoSentTitle" xml:space="preserve">
+        <value>Factuur verstuurd</value>
+    </data>
+    <data name="DemoSentTo" xml:space="preserve">
+        <value>Aan</value>
+    </data>
+    <data name="DemoSentDue" xml:space="preserve">
+        <value>Te betalen op {0}. Is de betaling te laat, dan krijgt de klant drie dagen later een vriendelijke herinnering.</value>
+    </data>
+    <data name="DemoStepSent" xml:space="preserve">
+        <value>Zojuist verstuurd</value>
+    </data>
+    <data name="DemoStepOpened" xml:space="preserve">
+        <value>Geopend door de klant</value>
+    </data>
+    <data name="DemoStepPaid" xml:space="preserve">
+        <value>Betaald en gekoppeld</value>
+    </data>
+    <data name="DemoSentNote" xml:space="preserve">
+        <value>Zodra de betaling op je bankrekening staat, koppelt Sumwise hem zelf aan deze factuur.</value>
+    </data>
+    <data name="DemoAnother" xml:space="preserve">
+        <value>Nog een factuur maken</value>
+    </data>
+    <data name="MoneyEUR" xml:space="preserve">
+        <value>€{0}</value>
+    </data>
+    <data name="MoneyGBP" xml:space="preserve">
+        <value>£{0}</value>
+    </data>
+    <data name="MoneyCHF" xml:space="preserve">
+        <value>CHF {0}</value>
+    </data>
+    <data name="MoneyPLN" xml:space="preserve">
+        <value>{0} zł</value>
+    </data>
+    <data name="MoneySEK" xml:space="preserve">
+        <value>{0} kr</value>
+    </data>
+    <data name="MonthEyebrow" xml:space="preserve">
+        <value>Hoe het werkt</value>
+    </data>
+    <data name="MonthTitle" xml:space="preserve">
+        <value>Een maand in Sumwise</value>
+    </data>
+    <data name="MonthLede" xml:space="preserve">
+        <value>Elke maand komen dezelfde vijf momenten terug. Sumwise heeft het meeste ervan al gedaan voordat jij kijkt.</value>
+    </data>
+    <data name="Month1When" xml:space="preserve">
+        <value>Dag 1</value>
+    </data>
+    <data name="Month1Title" xml:space="preserve">
+        <value>Facturen gaan de deur uit</value>
+    </data>
+    <data name="Month1Body" xml:space="preserve">
+        <value>Periodieke facturen versturen zichzelf om 08:00. Een losse factuur maak je in een minuut op je telefoon.</value>
+    </data>
+    <data name="Month2When" xml:space="preserve">
+        <value>Dag 2 tot 10</value>
+    </data>
+    <data name="Month2Title" xml:space="preserve">
+        <value>Betalingen koppelen zichzelf</value>
+    </data>
+    <data name="Month2Body" xml:space="preserve">
+        <value>Je bankkoppeling synchroniseert elke dag, en elke betaling vindt haar factuur, ook als een klant er twee tegelijk betaalt.</value>
+    </data>
+    <data name="Month3When" xml:space="preserve">
+        <value>Elke dag</value>
+    </data>
+    <data name="Month3Title" xml:space="preserve">
+        <value>Bonnetjes met een foto</value>
+    </data>
+    <data name="Month3Body" xml:space="preserve">
+        <value>Fotografeer een bonnetje aan de kassa. Sumwise leest de datum, het totaal en de btw, en zet het klaar zodat jij het kunt controleren.</value>
+    </data>
+    <data name="Month4When" xml:space="preserve">
+        <value>Einde van het btw-tijdvak</value>
+    </data>
+    <data name="Month4Title" xml:space="preserve">
+        <value>Een btw-concept om te controleren</value>
+    </data>
+    <data name="Month4Body" xml:space="preserve">
+        <value>De conceptaangifte staat klaar, met de factuur of het bonnetje achter elk bedrag. Jij of je boekhouder dient hem in.</value>
+    </data>
+    <data name="Month5When" xml:space="preserve">
+        <value>Jaareinde</value>
+    </data>
+    <data name="Month5Title" xml:space="preserve">
+        <value>Een administratie die je boekhouder kan openen</value>
+    </data>
+    <data name="Month5Body" xml:space="preserve">
+        <value>Exporteer het hele jaar in één bestand, of geef je boekhouder gratis leestoegang.</value>
+    </data>
+    <data name="SavingsEyebrow" xml:space="preserve">
+        <value>De tijd die je terugkrijgt</value>
+    </data>
+    <data name="SavingsTitle" xml:space="preserve">
+        <value>Wat een maand administratie je echt kost</value>
+    </data>
+    <data name="SavingsHoursLabel" xml:space="preserve">
+        <value>Uren per maand die je nu kwijt bent aan facturen, bonnetjes en btw</value>
+    </data>
+    <data name="SavingsRateLabel" xml:space="preserve">
+        <value>Wat een uur van jouw werk waard is</value>
+    </data>
+    <data name="SavingsHoursValue" xml:space="preserve">
+        <value>{0} uur per maand</value>
+    </data>
+    <data name="SavingsRateValue" xml:space="preserve">
+        <value>€{0} per uur</value>
+    </data>
+    <data name="SavingsBasis" xml:space="preserve">
+        <value>Gebaseerd op ons onderzoek uit 2026 onder 1.120 klanten, die na drie maanden met Sumwise 70% minder tijd aan administratie besteden.</value>
+    </data>
+    <data name="SavingsLead" xml:space="preserve">
+        <value>Met Sumwise komt dat neer op ongeveer</value>
+    </data>
+    <data name="SavingsHoursBack" xml:space="preserve">
+        <value>uur per jaar terug</value>
+    </data>
+    <data name="SavingsMoneyBack" xml:space="preserve">
+        <value>aan tijd per jaar, na betaling van Solo</value>
+    </data>
+    <data name="SavingsMath" xml:space="preserve">
+        <value>{0} uur per maand, 70% minder, over 12 maanden: {1} uur. {1} uur tegen {2}, min {3} voor Solo: {4}.</value>
+    </data>
+    <data name="FeaturesEyebrow" xml:space="preserve">
+        <value>Wat erin zit</value>
+    </data>
+    <data name="FeaturesTitle" xml:space="preserve">
+        <value>Alles wat de boekhouding van een freelancer nodig heeft, gespecificeerd</value>
+    </data>
+    <data name="FeaturesLede" xml:space="preserve">
+        <value>Elke regel zit in elk betaald abonnement. Het gratis abonnement dekt de eerste, voor drie facturen per maand.</value>
+    </data>
+    <data name="ReceiptHead" xml:space="preserve">
+        <value>Bon 0412</value>
+    </data>
+    <data name="Feature1Title" xml:space="preserve">
+        <value>Facturen en offertes</value>
+    </data>
+    <data name="Feature1Body" xml:space="preserve">
+        <value>Je eigen logo en nummering, een betaal-QR-code die Europese bankapps kunnen scannen, en een link om per kaart te betalen op elke factuur.</value>
+    </data>
+    <data name="Feature1Tag" xml:space="preserve">
+        <value>1 min</value>
+    </data>
+    <data name="Feature2Title" xml:space="preserve">
+        <value>Een bankkoppeling die zelf koppelt</value>
+    </data>
+    <data name="Feature2Body" xml:space="preserve">
+        <value>Maakt via open banking verbinding met meer dan 2.500 Europese banken, en koppelt elke betaling aan haar factuur.</value>
+    </data>
+    <data name="Feature2Tag" xml:space="preserve">
+        <value>dagelijks</value>
+    </data>
+    <data name="Feature3Title" xml:space="preserve">
+        <value>Bonnetjes met een foto</value>
+    </data>
+    <data name="Feature3Body" xml:space="preserve">
+        <value>Leest de datum, het totaal en de btw van een bonnetje in ongeveer twee seconden, en bewaart de afbeelding bij de boeking.</value>
+    </data>
+    <data name="Feature3Tag" xml:space="preserve">
+        <value>2 s</value>
+    </data>
+    <data name="Feature4Title" xml:space="preserve">
+        <value>Btw, voorbereid</value>
+    </data>
+    <data name="Feature4Body" xml:space="preserve">
+        <value>Een conceptaangifte voor elk btw-tijdvak, met de factuur of het bonnetje achter elk bedrag. Jij of je boekhouder dient hem in.</value>
+    </data>
+    <data name="Feature4Tag" xml:space="preserve">
+        <value>elk tijdvak</value>
+    </data>
+    <data name="Feature5Title" xml:space="preserve">
+        <value>Beleefde herinneringen</value>
+    </data>
+    <data name="Feature5Body" xml:space="preserve">
+        <value>Een vriendelijke herinnering drie dagen na de vervaldatum en een strengere na veertien. Of geen, als je dat liever hebt.</value>
+    </data>
+    <data name="Feature5Tag" xml:space="preserve">
+        <value>automatisch</value>
+    </data>
+    <data name="Feature6Title" xml:space="preserve">
+        <value>Je boekhouder, uitgenodigd</value>
+    </data>
+    <data name="Feature6Body" xml:space="preserve">
+        <value>Leestoegang voor je boekhouder, gratis bij elk betaald abonnement, met exports in de formaten die hij of zij al gebruikt.</value>
+    </data>
+    <data name="Feature6Tag" xml:space="preserve">
+        <value>gratis</value>
+    </data>
+    <data name="ReceiptTotal" xml:space="preserve">
+        <value>Administratie die je elke maand zelf overhoudt</value>
+    </data>
+    <data name="ReceiptTotalValue" xml:space="preserve">
+        <value>ongeveer 1 uur</value>
+    </data>
+    <data name="VoicesEyebrow" xml:space="preserve">
+        <value>Freelancers over Sumwise</value>
+    </data>
+    <data name="VoicesTitle" xml:space="preserve">
+        <value>Minder zondagen aan papierwerk</value>
+    </data>
+    <data name="Voice1Trade" xml:space="preserve">
+        <value>Vertaler · Porto</value>
+    </data>
+    <data name="Voice1Quote" xml:space="preserve">
+        <value>Mijn btw-aangifte kostte me vroeger een hele zondag. Nu staat het concept klaar als het kwartaal voorbij is, en mijn boekhouder controleert het in tien minuten.</value>
+    </data>
+    <data name="Voice1Name" xml:space="preserve">
+        <value>Inês Carvalho</value>
+    </data>
+    <data name="Voice2Trade" xml:space="preserve">
+        <value>Fotograaf · Krakau</value>
+    </data>
+    <data name="Voice2Quote" xml:space="preserve">
+        <value>Klanten betalen sneller sinds er op elke factuur een betaal-QR-code staat. De meesten betalen nu binnen een week.</value>
+    </data>
+    <data name="Voice2Name" xml:space="preserve">
+        <value>Tomasz Wójcik</value>
+    </data>
+    <data name="Voice3Trade" xml:space="preserve">
+        <value>UX-designer · Gent</value>
+    </data>
+    <data name="Voice3Quote" xml:space="preserve">
+        <value>Ik fotografeer bonnetjes aan de kassa en vergeet ze. Aan het eind van het jaar was er voor het eerst in negen jaar geen schoenendoos om uit te zoeken.</value>
+    </data>
+    <data name="Voice3Name" xml:space="preserve">
+        <value>Lotte Peeters</value>
+    </data>
+    <data name="SecurityEyebrow" xml:space="preserve">
+        <value>Beveiliging</value>
+    </data>
+    <data name="SecurityTitle" xml:space="preserve">
+        <value>Beveiliging die je aan je boekhouder kunt uitleggen</value>
+    </data>
+    <data name="SecurityLede" xml:space="preserve">
+        <value>Waar je gegevens staan, wie ze kan openen en hoe lang ze bewaard blijven, in gewone woorden.</value>
+    </data>
+    <data name="SecurityResidency" xml:space="preserve">
+        <value>Opgeslagen in Wenen en Frankfurt</value>
+    </data>
+    <data name="Security1Title" xml:space="preserve">
+        <value>Versleuteld onderweg en in opslag</value>
+    </data>
+    <data name="Security1Body" xml:space="preserve">
+        <value>TLS 1.3 tussen je apparaat en ons, AES-256 voor alles wat we opslaan, en back-ups die op dezelfde manier zijn versleuteld.</value>
+    </data>
+    <data name="Security2Title" xml:space="preserve">
+        <value>Het blijft in de EU</value>
+    </data>
+    <data name="Security2Body" xml:space="preserve">
+        <value>Je administratie staat in datacenters in Wenen en Frankfurt en verlaat de Europese Unie nooit.</value>
+    </data>
+    <data name="Security3Title" xml:space="preserve">
+        <value>Aanmelden in twee stappen</value>
+    </data>
+    <data name="Security3Body" xml:space="preserve">
+        <value>Met een authenticator-app of een passkey. Jij bepaalt welke apparaten aangemeld blijven.</value>
+    </data>
+    <data name="Security4Title" xml:space="preserve">
+        <value>Bewaard zo lang als de wet vraagt</value>
+    </data>
+    <data name="Security4Body" xml:space="preserve">
+        <value>Standaard tien jaar, de langste termijn die een van onze landen eist. Exporteer alles wanneer je maar wilt.</value>
+    </data>
+    <data name="SecuritySample" xml:space="preserve">
+        <value>Voorbeeldtekst. Beschrijf hier je eigen opzet, en alleen wat je een auditor zou kunnen laten zien.</value>
+    </data>
+    <data name="PlansTeaserTitle" xml:space="preserve">
+        <value>Gratis om te beginnen, €9 als je alles nodig hebt</value>
+    </data>
+    <data name="PlansTeaserBody" xml:space="preserve">
+        <value>Prijzen per maand, zonder btw. Elk betaald abonnement heeft een geld-terug-garantie van 30 dagen, en je kunt elke maand opzeggen.</value>
+    </data>
+    <data name="PlansTeaserCta" xml:space="preserve">
+        <value>Vergelijk de abonnementen</value>
+    </data>
+    <data name="PlanFree" xml:space="preserve">
+        <value>Gratis</value>
+    </data>
+    <data name="PlanSolo" xml:space="preserve">
+        <value>Solo</value>
+    </data>
+    <data name="PlanStudio" xml:space="preserve">
+        <value>Studio</value>
+    </data>
+    <data name="PlanCompany" xml:space="preserve">
+        <value>Company</value>
+    </data>
+    <data name="TeaserFreePrice" xml:space="preserve">
+        <value>€0</value>
+    </data>
+    <data name="TeaserFreeNote" xml:space="preserve">
+        <value>3 facturen per maand</value>
+    </data>
+    <data name="TeaserSoloPrice" xml:space="preserve">
+        <value>€9</value>
+    </data>
+    <data name="TeaserSoloNote" xml:space="preserve">
+        <value>Voor één freelancer</value>
+    </data>
+    <data name="TeaserStudioPrice" xml:space="preserve">
+        <value>€19</value>
+    </data>
+    <data name="TeaserStudioNote" xml:space="preserve">
+        <value>Tot 3 personen</value>
+    </data>
+    <data name="TeaserCompanyPrice" xml:space="preserve">
+        <value>€39</value>
+    </data>
+    <data name="TeaserCompanyNote" xml:space="preserve">
+        <value>Tot 10 personen</value>
+    </data>
+    <data name="PricingPageTitle" xml:space="preserve">
+        <value>Prijzen | Sumwise</value>
+    </data>
+    <data name="PricingDescription" xml:space="preserve">
+        <value>Sumwise is gratis voor 3 facturen per maand. Solo kost €9, Studio €19 en Company €39 per maand, getoond met of zonder de btw van jouw land, met een geld-terug-garantie van 30 dagen.</value>
+    </data>
+    <data name="PricingTitle" xml:space="preserve">
+        <value>Abonnementen voor één persoon of een klein team, met of zonder btw</value>
+    </data>
+    <data name="PricingLede" xml:space="preserve">
+        <value>Begin gratis met drie facturen per maand. Betaalde abonnementen worden maandelijks gefactureerd, zijn elke maand opzegbaar en hebben een geld-terug-garantie van 30 dagen.</value>
+    </data>
+    <data name="PlansTitle" xml:space="preserve">
+        <value>Abonnementen</value>
+    </data>
+    <data name="CountryLabel" xml:space="preserve">
+        <value>Waar is je bedrijf gevestigd?</value>
+    </data>
+    <data name="VatToggle" xml:space="preserve">
+        <value>Prijzen met btw tonen</value>
+    </data>
+    <data name="VatRateNote" xml:space="preserve">
+        <value>{0}: btw {1}%, prijzen in {2}.</value>
+    </data>
+    <data name="CountryAT" xml:space="preserve">
+        <value>Oostenrijk</value>
+    </data>
+    <data name="CountryBE" xml:space="preserve">
+        <value>België</value>
+    </data>
+    <data name="CountryFR" xml:space="preserve">
+        <value>Frankrijk</value>
+    </data>
+    <data name="CountryDE" xml:space="preserve">
+        <value>Duitsland</value>
+    </data>
+    <data name="CountryIE" xml:space="preserve">
+        <value>Ierland</value>
+    </data>
+    <data name="CountryIT" xml:space="preserve">
+        <value>Italië</value>
+    </data>
+    <data name="CountryNL" xml:space="preserve">
+        <value>Nederland</value>
+    </data>
+    <data name="CountryPL" xml:space="preserve">
+        <value>Polen</value>
+    </data>
+    <data name="CountryPT" xml:space="preserve">
+        <value>Portugal</value>
+    </data>
+    <data name="CountryES" xml:space="preserve">
+        <value>Spanje</value>
+    </data>
+    <data name="CountrySE" xml:space="preserve">
+        <value>Zweden</value>
+    </data>
+    <data name="CountryCH" xml:space="preserve">
+        <value>Zwitserland</value>
+    </data>
+    <data name="CountryGB" xml:space="preserve">
+        <value>Verenigd Koninkrijk</value>
+    </data>
+    <data name="CurrencyEUR" xml:space="preserve">
+        <value>euro</value>
+    </data>
+    <data name="CurrencyGBP" xml:space="preserve">
+        <value>Britse ponden</value>
+    </data>
+    <data name="CurrencyCHF" xml:space="preserve">
+        <value>Zwitserse franken</value>
+    </data>
+    <data name="CurrencyPLN" xml:space="preserve">
+        <value>złoty</value>
+    </data>
+    <data name="CurrencySEK" xml:space="preserve">
+        <value>Zweedse kronen</value>
+    </data>
+    <data name="PlanPopular" xml:space="preserve">
+        <value>De meeste freelancers kiezen dit</value>
+    </data>
+    <data name="PerMonth" xml:space="preserve">
+        <value>per maand</value>
+    </data>
+    <data name="PlanFreeForever" xml:space="preserve">
+        <value>Geen creditcard, en geen tijdslimiet.</value>
+    </data>
+    <data name="PriceWithVat" xml:space="preserve">
+        <value>Inclusief {0}% btw. {1} zonder btw.</value>
+    </data>
+    <data name="PriceWithoutVat" xml:space="preserve">
+        <value>Zonder btw. {0} met {1}% btw.</value>
+    </data>
+    <data name="PlanChoose" xml:space="preserve">
+        <value>Kies {0}</value>
+    </data>
+    <data name="PlanFreeSummary" xml:space="preserve">
+        <value>Om Sumwise uit te proberen, of voor een bijproject met een paar klanten.</value>
+    </data>
+    <data name="PlanFreeFeature1" xml:space="preserve">
+        <value>3 facturen per maand</value>
+    </data>
+    <data name="PlanFreeFeature2" xml:space="preserve">
+        <value>Offertes en betalingsherinneringen</value>
+    </data>
+    <data name="PlanFreeFeature3" xml:space="preserve">
+        <value>Betaal-QR-code en betaallink voor kaarten</value>
+    </data>
+    <data name="PlanFreeFeature4" xml:space="preserve">
+        <value>Web- en telefoonapps, 1 persoon</value>
+    </data>
+    <data name="PlanSoloSummary" xml:space="preserve">
+        <value>Alles wat één freelancer nodig heeft voor de boekhouding.</value>
+    </data>
+    <data name="PlanSoloFeature1" xml:space="preserve">
+        <value>Onbeperkt facturen en offertes</value>
+    </data>
+    <data name="PlanSoloFeature2" xml:space="preserve">
+        <value>1 bankrekening, dagelijks gesynchroniseerd</value>
+    </data>
+    <data name="PlanSoloFeature3" xml:space="preserve">
+        <value>Bonnetjes met een foto</value>
+    </data>
+    <data name="PlanSoloFeature4" xml:space="preserve">
+        <value>Een concept-btw-aangifte per tijdvak</value>
+    </data>
+    <data name="PlanSoloFeature5" xml:space="preserve">
+        <value>Gratis toegang voor je boekhouder</value>
+    </data>
+    <data name="PlanStudioSummary" xml:space="preserve">
+        <value>Voor een kleine studio die het werk en het papierwerk deelt.</value>
+    </data>
+    <data name="PlanStudioFeature1" xml:space="preserve">
+        <value>Alles uit Solo</value>
+    </data>
+    <data name="PlanStudioFeature2" xml:space="preserve">
+        <value>Tot 3 personen</value>
+    </data>
+    <data name="PlanStudioFeature3" xml:space="preserve">
+        <value>3 bankrekeningen</value>
+    </data>
+    <data name="PlanStudioFeature4" xml:space="preserve">
+        <value>Periodieke facturen</value>
+    </data>
+    <data name="PlanStudioFeature5" xml:space="preserve">
+        <value>Facturen in elke valuta</value>
+    </data>
+    <data name="PlanCompanySummary" xml:space="preserve">
+        <value>Voor een klein bedrijf met personeel, meerdere rekeningen en een salarisadministratie.</value>
+    </data>
+    <data name="PlanCompanyFeature1" xml:space="preserve">
+        <value>Alles uit Studio</value>
+    </data>
+    <data name="PlanCompanyFeature2" xml:space="preserve">
+        <value>Tot 10 personen</value>
+    </data>
+    <data name="PlanCompanyFeature3" xml:space="preserve">
+        <value>Onbeperkt bankrekeningen</value>
+    </data>
+    <data name="PlanCompanyFeature4" xml:space="preserve">
+        <value>Salarisexport voor je boekhouder</value>
+    </data>
+    <data name="PlanCompanyFeature5" xml:space="preserve">
+        <value>Telefonische support</value>
+    </data>
+    <data name="PricingNote" xml:space="preserve">
+        <value>We stellen per valuta een prijs vast, zodat die niet meebeweegt met de wisselkoers. De getoonde btw is het standaardtarief van jouw land. Heeft je bedrijf een btw-nummer in een ander EU-land dan Oostenrijk, dan betaal je ons geen btw: de btw wordt verlegd.</value>
+    </data>
+    <data name="GuaranteeSealDays" xml:space="preserve">
+        <value>dagen geld-terug-garantie</value>
+    </data>
+    <data name="GuaranteeTitle" xml:space="preserve">
+        <value>30 dagen om je te bedenken</value>
+    </data>
+    <data name="GuaranteeBody" xml:space="preserve">
+        <value>Past Sumwise niet bij je, schrijf ons dan binnen 30 dagen na je eerste betaling en we betalen alles terug.</value>
+    </data>
+    <data name="Guarantee1" xml:space="preserve">
+        <value>Geen formulier om in te vullen, en geen vragen over waarom.</value>
+    </data>
+    <data name="Guarantee2" xml:space="preserve">
+        <value>De terugbetaling staat binnen 5 werkdagen op je kaart of rekening.</value>
+    </data>
+    <data name="Guarantee3" xml:space="preserve">
+        <value>Je administratie blijft van jou: exporteer haar voordat je vertrekt.</value>
+    </data>
+    <data name="BillingEyebrow" xml:space="preserve">
+        <value>Facturatie</value>
+    </data>
+    <data name="BillingTitle" xml:space="preserve">
+        <value>Vragen over betalen</value>
+    </data>
+    <data name="BillingLede" xml:space="preserve">
+        <value>De assistent op deze pagina beantwoordt de rest. Hij kan je vertellen hoe Sumwise werkt, maar geeft geen belastingadvies.</value>
+    </data>
+    <data name="BillingFaq1Question" xml:space="preserve">
+        <value>Is het gratis abonnement echt gratis?</value>
+    </data>
+    <data name="BillingFaq1Answer" xml:space="preserve">
+        <value>Ja. Drie facturen per maand, offertes en betalingsherinneringen, zonder creditcard en zonder tijdslimiet. Stap over op een betaald abonnement als je meer nodig hebt.</value>
+    </data>
+    <data name="BillingFaq2Question" xml:space="preserve">
+        <value>Rekenen jullie btw bovenop de prijs?</value>
+    </data>
+    <data name="BillingFaq2Answer" xml:space="preserve">
+        <value>Prijzen worden zonder btw getoond, tenzij je die aanzet. We rekenen btw tegen het standaardtarief van jouw land. Bedrijven met een btw-nummer in een ander EU-land betalen geen btw, omdat die wordt verlegd; Oostenrijkse bedrijven betalen 20%.</value>
+    </data>
+    <data name="BillingFaq3Question" xml:space="preserve">
+        <value>Kan ik mijn abonnement wijzigen of opzeggen?</value>
+    </data>
+    <data name="BillingFaq3Answer" xml:space="preserve">
+        <value>Op elk moment, in Instellingen. Een upgrade gaat direct in en je betaalt alleen het verschil voor de rest van de maand. Een downgrade of opzegging gaat in aan het eind van de maand.</value>
+    </data>
+    <data name="BillingFaq4Question" xml:space="preserve">
+        <value>Hoe werkt de geld-terug-garantie?</value>
+    </data>
+    <data name="BillingFaq4Answer" xml:space="preserve">
+        <value>Schrijf binnen 30 dagen na je eerste betaling naar hello@sumwise.example. We betalen het volledige bedrag binnen 5 werkdagen terug op de kaart of rekening waarmee je hebt betaald.</value>
+    </data>
+    <data name="BillingFaq5Question" xml:space="preserve">
+        <value>Wat gebeurt er met mijn administratie als ik vertrek?</value>
+    </data>
+    <data name="BillingFaq5Answer" xml:space="preserve">
+        <value>Die is van jou. Exporteer alles op elk moment als PDF en CSV. Na je opzegging blijft je account nog 12 maanden leesbaar, en daarna verwijderen we het.</value>
+    </data>
+    <data name="BillingFaq6Question" xml:space="preserve">
+        <value>Krijg ik een factuur voor mijn abonnement?</value>
+    </data>
+    <data name="BillingFaq6Answer" xml:space="preserve">
+        <value>Elke maand, per e-mail en in Instellingen. Gemaakt in Sumwise, natuurlijk.</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>Over Sumwise</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Sumwise werd in 2021 in Wenen opgericht door een belastingadviseur en een freelance ontwikkelaar. Er werken nu 31 mensen aan, voor ongeveer 48.000 freelancers en kleine bedrijven.</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>We maken software voor facturatie en boekhouding voor mensen die liever met hun eigenlijke werk bezig zijn. Met z'n 31'en, in Wenen, voor ongeveer 48.000 freelancers en kleine bedrijven.</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>Een belastingadviseur en een freelancer</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>Clara Weninger werkte elf jaar als belastingadviseur in Wenen. Elk voorjaar kwamen haar freelance klanten binnen met dezelfde schoenendoos vol bonnetjes en dezelfde verontschuldiging.</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>In 2021 begon ze Sumwise met Jonas Petrović, freelance ontwikkelaar en een van die klanten. Hun idee was eenvoudig: als de facturen, de betalingen en de bonnetjes al op één plek stonden, zou de boekhouding zichzelf grotendeels schrijven, en kon een boekhouder controleren in plaats van typen.</value>
+    </data>
+    <data name="StoryQuote" xml:space="preserve">
+        <value>We geven geen belastingadvies, en dat zullen we ook nooit doen. Wij doen het typewerk, zodat jij en je boekhouder het denkwerk kunnen doen.</value>
+    </data>
+    <data name="StoryQuoteBy" xml:space="preserve">
+        <value>Clara Weninger, medeoprichter</value>
+    </data>
+    <data name="PromisesTitle" xml:space="preserve">
+        <value>Drie dingen die we beloven</value>
+    </data>
+    <data name="Promise1Title" xml:space="preserve">
+        <value>Je administratie is van jou</value>
+    </data>
+    <data name="Promise1Body" xml:space="preserve">
+        <value>Exporteer alles, op elk moment, in formaten die elke boekhouder kan openen. Bij ons weggaan kost vijf minuten.</value>
+    </data>
+    <data name="Promise2Title" xml:space="preserve">
+        <value>Geen verkapt belastingadvies</value>
+    </data>
+    <data name="Promise2Body" xml:space="preserve">
+        <value>Sumwise zet de cijfers klaar en laat zien waar elk cijfer vandaan komt. De beslissingen blijven bij jou en je boekhouder.</value>
+    </data>
+    <data name="Promise3Title" xml:space="preserve">
+        <value>Prijzen die niet stiekem stijgen</value>
+    </data>
+    <data name="Promise3Body" xml:space="preserve">
+        <value>We kondigen elke prijswijziging 60 dagen van tevoren per e-mail aan, en veranderen nooit de prijs van een maand die je al hebt betaald.</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>Een paar van de mensen erachter</value>
+    </data>
+    <data name="Team1Name" xml:space="preserve">
+        <value>Clara Weninger</value>
+    </data>
+    <data name="Team1Role" xml:space="preserve">
+        <value>Medeoprichter en CEO, voormalig belastingadviseur</value>
+    </data>
+    <data name="Team2Name" xml:space="preserve">
+        <value>Jonas Petrović</value>
+    </data>
+    <data name="Team2Role" xml:space="preserve">
+        <value>Medeoprichter en CTO</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Aylin Demir</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>Hoofd Support</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Mattias Lund</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>Productontwerper</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>Schrijf ons</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>Vragen over je account, de abonnementen of samenwerken met je boekhouder: binnen een werkdag antwoordt een echt mens.</value>
+    </data>
+    <data name="ContactHours" xml:space="preserve">
+        <value>Maandag tot en met vrijdag, 08:00 tot 18:00 Weense tijd, per e-mail en chat. Telefonische support bij het Company-abonnement.</value>
+    </data>
+    <data name="CompanyTitle" xml:space="preserve">
+        <value>Bedrijfsgegevens</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>Deze pagina staat niet in de boeken</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>We hebben elk grootboek doorgespit en konden haar niet vinden. Misschien is ze verplaatst, of zit er een typfout in het adres.</value>
+    </data>
+    <data name="NotFoundStamp" xml:space="preserve">
+        <value>VERMIST</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>Financiële software</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>Facturatie en boekhouding voor Europese freelancers, live op het web, iPhone, Android en Windows: een factuur die je kunt opstellen en versturen, een besparingscalculator en prijzen met of zonder btw.</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>Factuurmaker in de hero</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>Besparingscalculator</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>Prijzen met of zonder btw</value>
+    </data>
+    <data name="DemoIncludes" xml:space="preserve">
+        <value>Te betalen binnen 14 dagen, met een betaal-QR-code en een link om per kaart te betalen.</value>
+    </data>
+    <data name="DemoHoursUp" xml:space="preserve">
+        <value>Eén uur meer</value>
+    </data>
+    <data name="DemoHoursDown" xml:space="preserve">
+        <value>Eén uur minder</value>
+    </data>
+    <data name="DemoRateUp" xml:space="preserve">
+        <value>Tarief verhogen</value>
+    </data>
+    <data name="DemoRateDown" xml:space="preserve">
+        <value>Tarief verlagen</value>
+    </data>
+</root>

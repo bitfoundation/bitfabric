@@ -40,7 +40,7 @@ public static class CrmPricing
     public static CrmCurrency FromCulture(CultureInfo culture) => culture.Name switch
     {
         "en-GB" => CrmCurrency.GBP,
-        "en-US" or "fa-IR" => CrmCurrency.USD,
+        "en-US" or "fa-IR" or "ar-SA" or "hi-IN" or "zh-CN" => CrmCurrency.USD,
         _ => CrmCurrency.EUR
     };
 

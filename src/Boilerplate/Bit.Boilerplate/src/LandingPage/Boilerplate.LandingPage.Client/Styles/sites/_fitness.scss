@@ -54,6 +54,6 @@
     @include palette(dark, #FF9DBF, #1A0A12, #16121D, #1C1724, #211B2A, #F1EEF5, #A9A3B5, #332C3E);
 }
 
-:root:lang(fa):has(.lp-fitness) {
+:root:is(:lang(fa), :lang(ar)):has(.lp-fitness) {
     --lp-font-mono: var(--lp-stack-body);
 }

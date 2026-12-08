@@ -1,0 +1,768 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Alder &amp; Salt: فندق من 32 غرفة بين كثبان أمروم</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>احجز مباشرة مع Alder &amp; Salt، فندق صغير في الطرف الشمالي الهادئ من أمروم: أقل سعر لتواريخك، والإفطار مشمول، وتسجيل الوصول على العبّارة، ومفتاح غرفتك على هاتفك.</value>
+    </data>
+    <data name="NavRooms" xml:space="preserve">
+        <value>الغرف</value>
+    </data>
+    <data name="NavDirect" xml:space="preserve">
+        <value>احجز مباشرة</value>
+    </data>
+    <data name="NavApp" xml:space="preserve">
+        <value>التطبيق</value>
+    </data>
+    <data name="NavReviews" xml:space="preserve">
+        <value>المراجعات</value>
+    </data>
+    <data name="NavBook" xml:space="preserve">
+        <value>احجز غرفة</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>فندق من 32 غرفة بين الكثبان في Norddorf، على جزيرة أمروم في بحر الشمال.</value>
+    </data>
+    <data name="FooterStay" xml:space="preserve">
+        <value>إقامتك</value>
+    </data>
+    <data name="FooterRooms" xml:space="preserve">
+        <value>الغرف والأسعار</value>
+    </data>
+    <data name="FooterDirect" xml:space="preserve">
+        <value>الحجز المباشر</value>
+    </data>
+    <data name="FooterGettingHere" xml:space="preserve">
+        <value>كيف تصل إلينا</value>
+    </data>
+    <data name="FooterVouchers" xml:space="preserve">
+        <value>قسائم الهدايا</value>
+    </data>
+    <data name="ChatLabel" xml:space="preserve">
+        <value>اسأل مكتب الاستقبال</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>متى يبدأ تسجيل الوصول؟</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>هل يمكنني إحضار كلبي؟</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>كيف أصل إلى أمروم؟</value>
+    </data>
+    <data name="Money" xml:space="preserve">
+        <value>€{0}</value>
+    </data>
+    <data name="HeroPlace" xml:space="preserve">
+        <value>Norddorf، أمروم، على بحر الشمال</value>
+    </data>
+    <data name="HeroTitle" xml:space="preserve">
+        <value>اثنتان وثلاثون غرفة في الطرف الهادئ من أمروم</value>
+    </data>
+    <data name="HeroSceneAlt" xml:space="preserve">
+        <value>بيت الفندق ذو السقف القشّي بين الكثبان، والبحر والمنارة خلفه</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>فندق بين الكثبان خلف واحد من أعرض شواطئ بحر الشمال. احجز في تطبيقنا بأقل سعر، وسجّل وصولك على العبّارة، ودع هاتفك يفتح لك الباب.</value>
+    </data>
+    <data name="HeroPromise" xml:space="preserve">
+        <value>وعد أفضل سعر: احجز مباشرة وادفع أقل سعر لتواريخك، مع إفطار لشخصين مشمول.</value>
+    </data>
+    <data name="DemoCaption" xml:space="preserve">
+        <value>مخطِّط الإقامة من التطبيق. جرّب تواريخك.</value>
+    </data>
+    <data name="DemoBadge" xml:space="preserve">
+        <value>سعر الحجز المباشر</value>
+    </data>
+    <data name="DemoTitle" xml:space="preserve">
+        <value>خطّط لإقامتك</value>
+    </data>
+    <data name="DemoDates" xml:space="preserve">
+        <value>تواريخك</value>
+    </data>
+    <data name="DemoDatesPlaceholder" xml:space="preserve">
+        <value>الوصول والمغادرة</value>
+    </data>
+    <data name="DemoDateFormat" xml:space="preserve">
+        <value>ddd d MMM</value>
+    </data>
+    <data name="DemoRangeFormat" xml:space="preserve">
+        <value>من {0} إلى {1}</value>
+    </data>
+    <data name="DemoCalendar" xml:space="preserve">
+        <value>اختر تواريخك</value>
+    </data>
+    <data name="DemoPrevMonth" xml:space="preserve">
+        <value>الشهر السابق</value>
+    </data>
+    <data name="DemoNextMonth" xml:space="preserve">
+        <value>الشهر التالي</value>
+    </data>
+    <data name="DemoChangeMonth" xml:space="preserve">
+        <value>{0}، غيّر الشهر</value>
+    </data>
+    <data name="DemoSelectedDates" xml:space="preserve">
+        <value>تواريخك: {0}</value>
+    </data>
+    <data name="DemoRoom" xml:space="preserve">
+        <value>الغرفة</value>
+    </data>
+    <data name="DemoFrom" xml:space="preserve">
+        <value>من {0}</value>
+    </data>
+    <data name="DemoNights" xml:space="preserve">
+        <value>{0} ليالٍ، {1}</value>
+    </data>
+    <data name="DemoOneNight" xml:space="preserve">
+        <value>ليلة واحدة، {0}</value>
+    </data>
+    <data name="DemoPerNight" xml:space="preserve">
+        <value>{0} لليلة، مع إفطار لشخصين</value>
+    </data>
+    <data name="DemoPickDates" xml:space="preserve">
+        <value>اختر تاريخَي الوصول والمغادرة.</value>
+    </data>
+    <data name="DemoPerk1" xml:space="preserve">
+        <value>إفطار لشخصين، كل صباح</value>
+    </data>
+    <data name="DemoPerk2" xml:space="preserve">
+        <value>مغادرة متأخرة حتى 13:00</value>
+    </data>
+    <data name="DemoPerk3" xml:space="preserve">
+        <value>إلغاء مجاني حتى 3 أيام قبل الوصول</value>
+    </data>
+    <data name="DemoCheck" xml:space="preserve">
+        <value>تحقق من التوفر</value>
+    </data>
+    <data name="DemoAvailable" xml:space="preserve">
+        <value>{0}: {1} متاحة لتواريخك. سنحجز لك واحدة لمدة 15 دقيقة ريثما تُتمّ الحجز في التطبيق.</value>
+    </data>
+    <data name="RoomDuneName" xml:space="preserve">
+        <value>غرفة الكثبان</value>
+    </data>
+    <data name="RoomSeaName" xml:space="preserve">
+        <value>غرفة البحر</value>
+    </data>
+    <data name="RoomLoftName" xml:space="preserve">
+        <value>علّية الفانوس</value>
+    </data>
+    <data name="RoomSuiteName" xml:space="preserve">
+        <value>جناح الملح</value>
+    </data>
+    <data name="RoomDuneBody" xml:space="preserve">
+        <value>أهدأ غرفنا، على جانب الكثبان. مقعد عند النافذة للقراءة، وسرير من خشب جار الماء، وصوت الريح بين أعشاب الكثبان.</value>
+    </data>
+    <data name="RoomSeaBody" xml:space="preserve">
+        <value>شرفة تطل غربًا فوق الكثبان على البحر، والمنارة في آخر الشاطئ. أفضل مقعد في الجزيرة لمشاهدة الغروب.</value>
+    </data>
+    <data name="RoomLoftBody" xml:space="preserve">
+        <value>طابقان تحت السقف القشّي: أريكة وسرير مزدوج في الأسفل، وعلّية نوم بسريرين مفردين في الأعلى، ونافذة سقفية للنجوم. للعائلات والأصدقاء.</value>
+    </data>
+    <data name="RoomSuiteBody" xml:space="preserve">
+        <value>جناحانا الركنيان: حوض استحمام عند النافذة، وساونا خاصة، والبحر من جهتين.</value>
+    </data>
+    <data name="RoomDuneBed" xml:space="preserve">
+        <value>سرير كوين</value>
+    </data>
+    <data name="RoomSeaBed" xml:space="preserve">
+        <value>سرير كينغ</value>
+    </data>
+    <data name="RoomLoftBed" xml:space="preserve">
+        <value>سرير مزدوج وسريران مفردان</value>
+    </data>
+    <data name="RoomSuiteBed" xml:space="preserve">
+        <value>سرير كينغ</value>
+    </data>
+    <data name="RoomDuneView" xml:space="preserve">
+        <value>إطلالة على الكثبان</value>
+    </data>
+    <data name="RoomSeaView" xml:space="preserve">
+        <value>إطلالة على البحر وشرفة</value>
+    </data>
+    <data name="RoomLoftView" xml:space="preserve">
+        <value>نافذة سقفية وإطلالة على الكثبان</value>
+    </data>
+    <data name="RoomSuiteView" xml:space="preserve">
+        <value>إطلالة على البحر من جهتين</value>
+    </data>
+    <data name="RoomSize" xml:space="preserve">
+        <value>{0} م²</value>
+    </data>
+    <data name="RoomCount" xml:space="preserve">
+        <value>{0} غرف من هذا النوع</value>
+    </data>
+    <data name="RoomFactSize" xml:space="preserve">
+        <value>المساحة</value>
+    </data>
+    <data name="RoomFactBed" xml:space="preserve">
+        <value>الأسرّة</value>
+    </data>
+    <data name="RoomFactView" xml:space="preserve">
+        <value>الإطلالة</value>
+    </data>
+    <data name="RoomFactSleeps" xml:space="preserve">
+        <value>السعة</value>
+    </data>
+    <data name="RoomRate" xml:space="preserve">
+        <value>من {0} لليلة، مع إفطار لشخصين</value>
+    </data>
+    <data name="RoomBook" xml:space="preserve">
+        <value>تحقق من تواريخك</value>
+    </data>
+    <data name="RoomSceneAlt" xml:space="preserve">
+        <value>رسم لـ{0}</value>
+    </data>
+    <data name="DirectKicker" xml:space="preserve">
+        <value>احجز مباشرة</value>
+    </data>
+    <data name="DirectTitle" xml:space="preserve">
+        <value>احجز معنا، لا عبر موقع حجوزات</value>
+    </data>
+    <data name="DirectLede" xml:space="preserve">
+        <value>تحتفظ مواقع الحجوزات بما يصل إلى خُمس سعر كل غرفة. وحين تحجز معنا، يذهب هذا المال إلى إقامتك بدلًا من ذلك.</value>
+    </data>
+    <data name="DirectColUs" xml:space="preserve">
+        <value>الحجز المباشر</value>
+    </data>
+    <data name="DirectColThem" xml:space="preserve">
+        <value>مواقع الحجوزات</value>
+    </data>
+    <data name="DirectRow1" xml:space="preserve">
+        <value>السعر</value>
+    </data>
+    <data name="DirectRow1Us" xml:space="preserve">
+        <value>أقل سعر لتواريخك</value>
+    </data>
+    <data name="DirectRow1Them" xml:space="preserve">
+        <value>أعلى عادةً</value>
+    </data>
+    <data name="DirectRow2" xml:space="preserve">
+        <value>إفطار لشخصين</value>
+    </data>
+    <data name="DirectRow2Us" xml:space="preserve">
+        <value>مشمول</value>
+    </data>
+    <data name="DirectRow2Them" xml:space="preserve">
+        <value>€24 للشخص</value>
+    </data>
+    <data name="DirectRow3" xml:space="preserve">
+        <value>المغادرة</value>
+    </data>
+    <data name="DirectRow3Us" xml:space="preserve">
+        <value>13:00</value>
+    </data>
+    <data name="DirectRow3Them" xml:space="preserve">
+        <value>11:00</value>
+    </data>
+    <data name="DirectRow4" xml:space="preserve">
+        <value>الإلغاء المجاني</value>
+    </data>
+    <data name="DirectRow4Us" xml:space="preserve">
+        <value>حتى 3 أيام قبل الوصول</value>
+    </data>
+    <data name="DirectRow4Them" xml:space="preserve">
+        <value>يتوقف على الموقع</value>
+    </data>
+    <data name="DirectRow5" xml:space="preserve">
+        <value>غرفتك</value>
+    </data>
+    <data name="DirectRow5Us" xml:space="preserve">
+        <value>تختارها في التطبيق</value>
+    </data>
+    <data name="DirectRow5Them" xml:space="preserve">
+        <value>تُحدَّد لك عند الوصول</value>
+    </data>
+    <data name="DirectRow6" xml:space="preserve">
+        <value>عند الوصول</value>
+    </data>
+    <data name="DirectRow6Us" xml:space="preserve">
+        <value>زجاجة عصير نبق البحر من أمروم</value>
+    </data>
+    <data name="DirectRow6Them" xml:space="preserve">
+        <value>لا شيء إضافي</value>
+    </data>
+    <data name="PromiseTitle" xml:space="preserve">
+        <value>وعدنا بأفضل سعر</value>
+    </data>
+    <data name="PromiseBody" xml:space="preserve">
+        <value>وجدت الغرفة نفسها للتواريخ نفسها بسعر أقل خلال 24 ساعة من حجزك معنا؟ أرسل لنا الرابط. نطابق السعر ونخصم 10% إضافية.</value>
+    </data>
+    <data name="RoomsKicker" xml:space="preserve">
+        <value>الغرف</value>
+    </data>
+    <data name="RoomsTitle" xml:space="preserve">
+        <value>أربعة أنواع من الغرف، كلها تطل على الكثبان أو البحر</value>
+    </data>
+    <data name="RoomsCta" xml:space="preserve">
+        <value>الغرف والأسعار</value>
+    </data>
+    <data name="AppKicker" xml:space="preserve">
+        <value>التطبيق</value>
+    </data>
+    <data name="AppTitle" xml:space="preserve">
+        <value>إقامتك، من العبّارة حتى آخر إفطار</value>
+    </data>
+    <data name="App1Title" xml:space="preserve">
+        <value>سجّل وصولك على العبّارة</value>
+    </data>
+    <data name="App1Body" xml:space="preserve">
+        <value>املأ النموذج وأنت في الطريق. وحين ترسو العبّارة في Wittdün، يكون رقم غرفتك على هاتفك، وسائقنا عند الرصيف.</value>
+    </data>
+    <data name="App2Title" xml:space="preserve">
+        <value>هاتفك هو المفتاح</value>
+    </data>
+    <data name="App2Body" xml:space="preserve">
+        <value>يفتح التطبيق غرفتك والساونا ومخزن الدراجات. يعمل دون إشارة، ويمكن لرفيق سفرك أن يحصل على مفتاح أيضًا.</value>
+    </data>
+    <data name="App3Title" xml:space="preserve">
+        <value>مكتب الاستقبال، برسالة</value>
+    </data>
+    <data name="App3Body" xml:space="preserve">
+        <value>طاولة للعشاء، أو عبّارة لاحقة، أو مزيد من المناشف: راسلنا في التطبيق بين 7:00 و23:00 ويجيبك شخص حقيقي.</value>
+    </data>
+    <data name="App4Title" xml:space="preserve">
+        <value>الجزيرة، من أناس يعيشون هنا</value>
+    </data>
+    <data name="App4Body" xml:space="preserve">
+        <value>دليلنا إلى أمروم: مواعيد المد والجزر لجولة المشي المصحوبة بمرشد على المسطحات الطينية إلى Föhr، وساعات فتح المنارة، والمخبز في Nebel، وأماكن الفقمات.</value>
+    </data>
+    <data name="StoriesKicker" xml:space="preserve">
+        <value>الضيوف</value>
+    </data>
+    <data name="StoriesTitle" xml:space="preserve">
+        <value>ما كتبه لنا الضيوف بعد رحيلهم</value>
+    </data>
+    <data name="Story1Quote" xml:space="preserve">
+        <value>جئنا لثلاث ليالٍ وبقينا ستًّا. شرفة غرفة البحر تطل على الغروب، وخبز الإفطار ما زال دافئًا، ولم يطلب منا أحد أن نستعجل قط.</value>
+    </data>
+    <data name="Story1Name" xml:space="preserve">
+        <value>Lena وTom</value>
+    </data>
+    <data name="Story1Detail" xml:space="preserve">
+        <value>هامبورغ، غرفة البحر في سبتمبر</value>
+    </data>
+    <data name="Story2Quote" xml:space="preserve">
+        <value>مع طفلين وكلب، كانت علّية الفانوس مثالية: نام الطفلان في العلّية، وكانت لنا الأريكة والنافذة السقفية. وكان في التطبيق مواعيد المد والجزر للمشي على المسطحات الطينية.</value>
+    </data>
+    <data name="Story2Name" xml:space="preserve">
+        <value>Aylin K.</value>
+    </data>
+    <data name="Story2Detail" xml:space="preserve">
+        <value>كولونيا، علّية الفانوس في يوليو</value>
+    </data>
+    <data name="Story3Quote" xml:space="preserve">
+        <value>سجّلت وصولي على العبّارة ومشيت مباشرة إلى غرفتي. الساونا بين الكثبان عند الغسق أجمل ساعة في عامي.</value>
+    </data>
+    <data name="Story3Name" xml:space="preserve">
+        <value>Mikkel S.</value>
+    </data>
+    <data name="Story3Detail" xml:space="preserve">
+        <value>كوبنهاغن، غرفة الكثبان في فبراير</value>
+    </data>
+    <data name="ReviewsKicker" xml:space="preserve">
+        <value>المراجعات</value>
+    </data>
+    <data name="ReviewsTitle" xml:space="preserve">
+        <value>بتقييم من أقاموا هنا</value>
+    </data>
+    <data name="TripLabel" xml:space="preserve">
+        <value>ممتاز على Tripadvisor</value>
+    </data>
+    <data name="TripCount" xml:space="preserve">
+        <value>{0} مراجعة</value>
+    </data>
+    <data name="TripStarsAlt" xml:space="preserve">
+        <value>التقييم {0} من 5 على Tripadvisor</value>
+    </data>
+    <data name="TripLink" xml:space="preserve">
+        <value>اقرأ المراجعات على Tripadvisor</value>
+    </data>
+    <data name="TripLocation" xml:space="preserve">
+        <value>الموقع</value>
+    </data>
+    <data name="TripRooms" xml:space="preserve">
+        <value>الغرف</value>
+    </data>
+    <data name="TripService" xml:space="preserve">
+        <value>الخدمة</value>
+    </data>
+    <data name="TripValue" xml:space="preserve">
+        <value>القيمة مقابل السعر</value>
+    </data>
+    <data name="TripCleanliness" xml:space="preserve">
+        <value>النظافة</value>
+    </data>
+    <data name="TripSleep" xml:space="preserve">
+        <value>جودة النوم</value>
+    </data>
+    <data name="AwardsTitle" xml:space="preserve">
+        <value>التقدير</value>
+    </data>
+    <data name="Award1" xml:space="preserve">
+        <value>فندق العام الصغير، ساحل بحر الشمال</value>
+    </data>
+    <data name="Award1By" xml:space="preserve">
+        <value>Coast &amp; Quiet Guide</value>
+    </data>
+    <data name="Award2" xml:space="preserve">
+        <value>إفطار العام</value>
+    </data>
+    <data name="Award2By" xml:space="preserve">
+        <value>Nordic Table Awards</value>
+    </data>
+    <data name="Award3" xml:space="preserve">
+        <value>واحد من اثني عشر فندقًا في الجزر يستحق أن تعرفه</value>
+    </data>
+    <data name="Award3By" xml:space="preserve">
+        <value>Slow Stay List</value>
+    </data>
+    <data name="AwardsNote" xml:space="preserve">
+        <value>جوائز نموذجية. استبدلها بجوائزك.</value>
+    </data>
+    <data name="FaqKicker" xml:space="preserve">
+        <value>الأسئلة</value>
+    </data>
+    <data name="FaqTitle" xml:space="preserve">
+        <value>قبل أن تسافر</value>
+    </data>
+    <data name="Faq1Question" xml:space="preserve">
+        <value>كيف أصل إلى أمروم؟</value>
+    </data>
+    <data name="Faq1Answer" xml:space="preserve">
+        <value>استقل العبّارة من Dagebüll إلى Wittdün، نحو 90 دقيقة. تستقبل سيارتنا كل عبّارة وتوصلك إلى Norddorf في 15 دقيقة، فيمكنك ترك سيارتك في Dagebüll.</value>
+    </data>
+    <data name="Faq2Question" xml:space="preserve">
+        <value>متى يمكنني تسجيل الوصول والمغادرة؟</value>
+    </data>
+    <data name="Faq2Answer" xml:space="preserve">
+        <value>الغرف جاهزة من 15:00 والمغادرة الساعة 11:00. احجز مباشرة ويمكنك البقاء حتى 13:00. ومع تسجيل الوصول عبر الهاتف، يخبرك التطبيق لحظة جاهزية غرفتك.</value>
+    </data>
+    <data name="Faq3Question" xml:space="preserve">
+        <value>هل يمكنني إحضار كلبي؟</value>
+    </data>
+    <data name="Faq3Answer" xml:space="preserve">
+        <value>نعم، في غرف الكثبان وعلّيات الفانوس، مقابل €15 لليلة. الكلاب مرحّب بها على ممرات الكثبان وعلى الشاطئ شمال المنارة، مع الرَّسَن.</value>
+    </data>
+    <data name="Faq4Question" xml:space="preserve">
+        <value>هل الإفطار مشمول؟</value>
+    </data>
+    <data name="Faq4Answer" xml:space="preserve">
+        <value>دائمًا، حين تحجز مباشرة. وإن حجزت من أي مكان آخر، فيكلّف €24 للشخص. يُقدَّم في Salt Kitchen من 7:30 إلى 10:30.</value>
+    </data>
+    <data name="Faq5Question" xml:space="preserve">
+        <value>كيف يعمل وعد أفضل سعر؟</value>
+    </data>
+    <data name="Faq5Answer" xml:space="preserve">
+        <value>إذا وجدت الغرفة نفسها للتواريخ نفسها بسعر أقل خلال 24 ساعة من حجزك معنا، فأرسل لنا الرابط. نطابق السعر ونخصم 10% إضافية.</value>
+    </data>
+    <data name="DownloadTitle" xml:space="preserve">
+        <value>احجز مباشرة في التطبيق</value>
+    </data>
+    <data name="DownloadBody" xml:space="preserve">
+        <value>أقل سعر لتواريخك، والإفطار مشمول، ومفتاحك على هاتفك قبل أن ترسو العبّارة.</value>
+    </data>
+    <data name="RoomsPageTitle" xml:space="preserve">
+        <value>الغرف والأسعار</value>
+    </data>
+    <data name="RoomsPageHeading" xml:space="preserve">
+        <value>أربعة أنواع من الغرف، اثنتان وثلاثون غرفة في المجموع</value>
+    </data>
+    <data name="RoomsPageDescription" xml:space="preserve">
+        <value>غرف الكثبان وغرف البحر وعلّيات الفانوس وأجنحة الملح في Alder &amp; Salt على أمروم، بمساحاتها وأسرّتها وإطلالاتها وأسعارها في كل موسم.</value>
+    </data>
+    <data name="RoomsPageLede" xml:space="preserve">
+        <value>في كل غرفة سرير من خشب جار الماء، وملاءات من الكتان، ونافذة تطل على الكثبان أو البحر. وحين تحجز مباشرة، يشمل السعر الإفطار لشخصين.</value>
+    </data>
+    <data name="RatesTitle" xml:space="preserve">
+        <value>الأسعار لليلة</value>
+    </data>
+    <data name="RatesLede" xml:space="preserve">
+        <value>تشمل الأسعار الإفطار لشخصين حين تحجز مباشرة. وترتفع €30 لليلة في أبريل ومايو وسبتمبر وأكتوبر، و€60 لليلة من يونيو إلى أغسطس.</value>
+    </data>
+    <data name="RatesRoom" xml:space="preserve">
+        <value>الغرفة</value>
+    </data>
+    <data name="RatesWinter" xml:space="preserve">
+        <value>من نوفمبر إلى مارس</value>
+    </data>
+    <data name="RatesMid" xml:space="preserve">
+        <value>أبريل، مايو، سبتمبر، أكتوبر</value>
+    </data>
+    <data name="RatesSummer" xml:space="preserve">
+        <value>من يونيو إلى أغسطس</value>
+    </data>
+    <data name="GalleryTitle" xml:space="preserve">
+        <value>في أرجاء البيت</value>
+    </data>
+    <data name="GalleryLede" xml:space="preserve">
+        <value>الإفطار في Salt Kitchen، والساونا بين الكثبان، والشاطئ في نهاية الممشى الخشبي.</value>
+    </data>
+    <data name="GalleryDining" xml:space="preserve">
+        <value>Salt Kitchen، حيث يُقدَّم الإفطار من 7:30 إلى 10:30</value>
+    </data>
+    <data name="GallerySauna" xml:space="preserve">
+        <value>الساونا بين الكثبان، مفتوحة من 16:00 إلى 22:00</value>
+    </data>
+    <data name="GalleryBeach" xml:space="preserve">
+        <value>شاطئ Kniepsand، في نهاية ممشانا الخشبي</value>
+    </data>
+    <data name="GalleryPrevious" xml:space="preserve">
+        <value>الصورة السابقة</value>
+    </data>
+    <data name="GalleryNext" xml:space="preserve">
+        <value>الصورة التالية</value>
+    </data>
+    <data name="GalleryDots" xml:space="preserve">
+        <value>اختر صورة</value>
+    </data>
+    <data name="GalleryDot" xml:space="preserve">
+        <value>صورة</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>عن Alder &amp; Salt</value>
+    </data>
+    <data name="AboutHeading" xml:space="preserve">
+        <value>دار ضيافة قديمة، أُعيد بناؤها بخشب جار الماء</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>قصة Alder &amp; Salt، فندق من 32 غرفة في دار ضيافة من عام 1934 أُعيد بناؤها في Norddorf على أمروم، والأشخاص الذين يديرونه، وكيف تصل إليه.</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>نشأت Freya Nielsen في أمروم، وطهى Jonas Brodersen في كوبنهاغن اثني عشر عامًا. في 2019 اشتريا Haus Seeblick القديم في Norddorf وأعادا بناءه، غرفةً غرفة، بخشب جار الماء.</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>لماذا جار الماء، ولماذا الملح</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>جار الماء هو شجرة الغابة الوحيدة في الجزيرة، خلف الكثبان في Norddorf. خشبه ليّن ودافئ ويصير ذهبيًا مع السنين، لذا صنعنا منه كل سرير وباب وطاولة.</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>والملح هو كل ما عدا ذلك: الريح، والبحر من ثلاث جهات، والخبز الذي يخبزه Jonas كل صباح بملح البحر من ساحل وادن. أبقينا السقف القشّي والباب الأمامي من عام 1934، وأضفنا ساونا بين الكثبان.</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>من يعتنون بك</value>
+    </data>
+    <data name="Team1Name" xml:space="preserve">
+        <value>Freya Nielsen</value>
+    </data>
+    <data name="Team1Role" xml:space="preserve">
+        <value>المالكة والمضيفة</value>
+    </data>
+    <data name="Team2Name" xml:space="preserve">
+        <value>Jonas Brodersen</value>
+    </data>
+    <data name="Team2Role" xml:space="preserve">
+        <value>المالك ورئيس المطبخ</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Malin Andersson</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>مكتب الاستقبال والتطبيق</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Kofi Mensah</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>التدبير الفندقي والساونا</value>
+    </data>
+    <data name="GettingTitle" xml:space="preserve">
+        <value>كيف تصل إلينا</value>
+    </data>
+    <data name="GettingBody" xml:space="preserve">
+        <value>أمروم واحدة من جزر فريزيا الشمالية، قرب الحدود الدنماركية. اترك السيارة على البر الرئيسي: فالجزيرة صغيرة، وسيارتنا تستقبل كل عبّارة.</value>
+    </data>
+    <data name="Journey1Time" xml:space="preserve">
+        <value>نحو 3 ساعات</value>
+    </data>
+    <data name="Journey1" xml:space="preserve">
+        <value>بالقطار من هامبورغ إلى Dagebüll Mole، عند رصيف العبّارة</value>
+    </data>
+    <data name="Journey2Time" xml:space="preserve">
+        <value>نحو 90 دقيقة</value>
+    </data>
+    <data name="Journey2" xml:space="preserve">
+        <value>بالعبّارة من Dagebüll إلى Wittdün، في الطرف الجنوبي من أمروم</value>
+    </data>
+    <data name="Journey3Time" xml:space="preserve">
+        <value>15 دقيقة</value>
+    </data>
+    <data name="Journey3" xml:space="preserve">
+        <value>بسيارتنا من الرصيف إلى Norddorf وإلى غرفتك</value>
+    </data>
+    <data name="MapAlt" xml:space="preserve">
+        <value>خريطة أمروم، مع Alder &amp; Salt في Norddorf والعبّارة من Dagebüll إلى Wittdün</value>
+    </data>
+    <data name="MapNorddorf" xml:space="preserve">
+        <value>Norddorf</value>
+    </data>
+    <data name="MapNebel" xml:space="preserve">
+        <value>Nebel</value>
+    </data>
+    <data name="MapWittdun" xml:space="preserve">
+        <value>Wittdün</value>
+    </data>
+    <data name="MapDagebull" xml:space="preserve">
+        <value>Dagebüll</value>
+    </data>
+    <data name="MapFohr" xml:space="preserve">
+        <value>Föhr</value>
+    </data>
+    <data name="MapAmrum" xml:space="preserve">
+        <value>أمروم</value>
+    </data>
+    <data name="MapFerry" xml:space="preserve">
+        <value>العبّارة، نحو 90 دقيقة</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>راسلنا أو اتصل بنا</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>مكتب الاستقبال مفتوح من 7:00 إلى 23:00 ويرد على الهاتف والبريد الإلكتروني والرسائل في التطبيق.</value>
+    </data>
+    <data name="CompanyTitle" xml:space="preserve">
+        <value>الشركة</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>جرف المدّ هذه الصفحة معه</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>ربما كُتب العنوان بشكل خاطئ، أو نُقلت الصفحة. أما الشاطئ فما زال في مكانه.</value>
+    </data>
+    <data name="NotFoundRooms" xml:space="preserve">
+        <value>شاهد الغرف</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>فندق بوتيك</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>تطبيق فندق من 32 غرفة، متاح على iPhone وAndroid والويب: مخطِّط إقامة يمكنك تجربته بتواريخ حقيقية، وأسباب الحجز المباشر، وغرف مرسومة كمعرض صور، ومراجعات على طريقة Tripadvisor.</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>مخطِّط الإقامة في القسم الرئيسي</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>مزايا الحجز المباشر</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>محادثة جانبية</value>
+    </data>
+</root>

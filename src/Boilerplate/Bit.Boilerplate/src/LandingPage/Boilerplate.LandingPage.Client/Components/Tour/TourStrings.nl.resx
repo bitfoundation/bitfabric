@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="Offer" xml:space="preserve">
+        <value>Volg de rondleiding</value>
+    </data>
+    <data name="OfferNote" xml:space="preserve">
+        <value>De voorbeelden en wat erin zit, stap voor stap.</value>
+    </data>
+    <data name="Next" xml:space="preserve">
+        <value>Volgende</value>
+    </data>
+    <data name="Back" xml:space="preserve">
+        <value>Terug</value>
+    </data>
+    <data name="Skip" xml:space="preserve">
+        <value>Rondleiding overslaan</value>
+    </data>
+    <data name="Done" xml:space="preserve">
+        <value>Klaar</value>
+    </data>
+    <data name="Close" xml:space="preserve">
+        <value>Sluiten</value>
+    </data>
+    <data name="DialogLabel" xml:space="preserve">
+        <value>Rondleiding langs de voorbeelden</value>
+    </data>
+    <data name="ProgressFormat" xml:space="preserve">
+        <value>{0} van {1}</value>
+    </data>
+    <data name="StepAnnouncementFormat" xml:space="preserve">
+        <value>Stap {0} van {1}. {2}</value>
+    </data>
+    <data name="WaitingAnnouncement" xml:space="preserve">
+        <value>Wachten op het volgende deel van de pagina.</value>
+    </data>
+    <data name="ProgressLabel" xml:space="preserve">
+        <value>Voortgang van de rondleiding</value>
+    </data>
+    <data name="IntroTitle" xml:space="preserve">
+        <value>Een rondleiding langs de voorbeelden</value>
+    </data>
+    <data name="IntroBody" xml:space="preserve">
+        <value>{0} voorbeeldsites en wat erin zit, stap voor stap. Druk zo snel als je wilt op Volgende, of op Esc om te stoppen.</value>
+    </data>
+    <data name="ModesTitle" xml:space="preserve">
+        <value>Gelanceerd, of nog niet</value>
+    </data>
+    <data name="ModesBody" xml:space="preserve">
+        <value>Een voorbeeld telt als gelanceerd zodra een van zijn apps live is, en linkt dan naar de stores. Tot die tijd verzamelt het een wachtlijst.</value>
+    </data>
+    <data name="ShopOfferTitle" xml:space="preserve">
+        <value>{0}, een winkel die live is</value>
+    </data>
+    <data name="ShopOfferBody" xml:space="preserve">
+        <value>Hij opent met een aankondigingsbalk voor zijn kortingscode in de app. Sluit je die, dan blijft hij gesloten.</value>
+    </data>
+    <data name="DemoTitle" xml:space="preserve">
+        <value>Probeer de app op de pagina</value>
+    </data>
+    <data name="DemoBody" xml:space="preserve">
+        <value>De hero bevat een werkende productpagina uit de app: kies een pot en een maat, en doe hem in je tas. Elk voorbeeld heeft zo'n stukje van zijn app.</value>
+    </data>
+    <data name="StoresTitle" xml:space="preserve">
+        <value>Eén link voor elk apparaat</value>
+    </data>
+    <data name="StoresBody" xml:space="preserve">
+        <value>De badges tonen alleen de stores waarin de app staat, en markeren het eigen apparaat van de bezoeker. De QR-code opent de juiste store op de telefoon die hem scant.</value>
+    </data>
+    <data name="RatingTitle" xml:space="preserve">
+        <value>Beoordelingen uit de App Store</value>
+    </data>
+    <data name="RatingBody" xml:space="preserve">
+        <value>De beoordeling in de App Store wordt live bij Apple opgehaald en een tijdje op de server bewaard.</value>
+    </data>
+    <data name="FaqTitle" xml:space="preserve">
+        <value>Antwoorden die zoekmachines kunnen lezen</value>
+    </data>
+    <data name="FaqBody" xml:space="preserve">
+        <value>De vragen openen één antwoord tegelijk, en ze zijn zo opgemaakt dat de antwoorden in zoekresultaten kunnen verschijnen.</value>
+    </data>
+    <data name="ChatTitle" xml:space="preserve">
+        <value>Een assistent die het bedrijf kent</value>
+    </data>
+    <data name="ChatBody" xml:space="preserve">
+        <value>De rondleiding heeft hem voor je geopend. Hij antwoordt op basis van de eigen feiten van {0}, in de taal van de bezoeker, met een echt AI-model, en zijn code wordt pas gedownload als iemand hem opent.</value>
+    </data>
+    <data name="WaitlistTitle" xml:space="preserve">
+        <value>Een wachtlijst die schoon blijft</value>
+    </data>
+    <data name="WaitlistBody" xml:space="preserve">
+        <value>Bezoekers kiezen de platforms die ze willen. Elke aanmelding wordt per e-mail bevestigd en bots worden zonder een woord geweerd. Aanmelden eindigt met deelknoppen, en elke e-mail heeft een link om van de lijst af te gaan.</value>
+    </data>
+    <data name="PagesTitle" xml:space="preserve">
+        <value>Meer dan één pagina</value>
+    </data>
+    <data name="PagesBody" xml:space="preserve">
+        <value>Elk voorbeeld heeft de pagina's die zijn bedrijf nodig heeft, zoals de winkels van {0} op een kaart, met hun openingstijden en of ze nu open zijn. Elke pagina heeft een eigen titel, beschrijving en voorbeeldafbeelding.</value>
+    </data>
+    <data name="ConciergeTitle" xml:space="preserve">
+        <value>De chat als zijtabblad</value>
+    </data>
+    <data name="ConciergeBody" xml:space="preserve">
+        <value>Dezelfde assistent, dit keer als tabblad aan de rand van de pagina: één klik opent hem in een zijpaneel.</value>
+    </data>
+    <data name="LanguagesTitle" xml:space="preserve">
+        <value>Twee talen, beide richtingen</value>
+    </data>
+    <data name="LanguagesBody" xml:space="preserve">
+        <value>Elke pagina is er in het Engels en het Perzisch, van rechts naar links inbegrepen, elk op een eigen adres, en een bezoeker van wie de browser de andere taal verkiest, krijgt die één keer aangeboden. Zet lokalisatie uit, en de site is alleen Engels.</value>
+    </data>
+    <data name="ThemeTitle" xml:space="preserve">
+        <value>Licht en donker</value>
+    </data>
+    <data name="ThemeBody" xml:space="preserve">
+        <value>Elk voorbeeld heeft een lichte en een donkere look. Die volgt het apparaat totdat de bezoeker er een kiest, en onthoudt die keuze daarna.</value>
+    </data>
+    <data name="SearchTitle" xml:space="preserve">
+        <value>Klaar voor zoekmachines</value>
+    </data>
+    <data name="SearchBody" xml:space="preserve">
+        <value>Elke pagina wordt vooraf gerenderd, zodat zoekmachines en bezoekers de tekst krijgen voordat er code draait, samen met de canonieke link, structured data en een plek in de sitemap.</value>
+    </data>
+    <data name="InvoiceTitle" xml:space="preserve">
+        <value>{0}, een factuur om te versturen</value>
+    </data>
+    <data name="InvoiceBody" xml:space="preserve">
+        <value>Pas de uren, het tarief of de btw aan, en de factuur telt zichzelf op, klaar om te versturen.</value>
+    </data>
+    <data name="VatTitle" xml:space="preserve">
+        <value>Met of zonder btw, in de valuta van de bezoeker</value>
+    </data>
+    <data name="VatBody" xml:space="preserve">
+        <value>Prijzen staan in de valuta van het land van de bezoeker, afgeleid uit de taal van de browser en makkelijk te wijzigen, en met één schakelaar zie je ze met of zonder de btw van dat land.</value>
+    </data>
+    <data name="DeskTitle" xml:space="preserve">
+        <value>{0}, een receptie die werkt</value>
+    </data>
+    <data name="DeskBody" xml:space="preserve">
+        <value>Deze previews zijn geen plaatjes, maar werkende onderdelen van de app, genoeg om te laten zien wat hij doet. Kijk hoe twee gasten worden ingecheckt, en markeer dan zelf een kamer als schoon.</value>
+    </data>
+    <data name="PressTitle" xml:space="preserve">
+        <value>Een perskit</value>
+    </data>
+    <data name="PressBody" xml:space="preserve">
+        <value>Logo's en foto's die journalisten kunnen downloaden, met de feiten en de mensen om te citeren.</value>
+    </data>
+    <data name="RouteTitle" xml:space="preserve">
+        <value>Waar de gegevens naartoe gaan</value>
+    </data>
+    <data name="RouteBody" xml:space="preserve">
+        <value>Een privacybelofte getekend als route: de telefoon, een optionele back-up, de server, en wie nooit iets krijgt.</value>
+    </data>
+    <data name="PrivacyTitle" xml:space="preserve">
+        <value>Privacykeuzes</value>
+    </data>
+    <data name="PrivacyBody" xml:space="preserve">
+        <value>Fouten worden vanaf het eerste moment gemeld; snelheid en gebruiksstatistieken alleen met toestemming, en zonder cookies. Bezoekers passen hun keuze hier op elk moment aan.</value>
+    </data>
+    <data name="LegalTitle" xml:space="preserve">
+        <value>Juridische pagina's, ingevuld</value>
+    </data>
+    <data name="LegalBody" xml:space="preserve">
+        <value>Privacy, voorwaarden, cookies, colofon en toegankelijkheid, geschreven voor het bedrijf van elk voorbeeld. Het zijn voorbeelden: laat de jouwe controleren door een jurist.</value>
+    </data>
+    <data name="MissingTitle" xml:space="preserve">
+        <value>Zelfs de 404</value>
+    </data>
+    <data name="MissingBody" xml:space="preserve">
+        <value>Een adres dat niet bestaat, krijgt een echte 404 in de eigen stijl en taal van het voorbeeld, met een weg terug.</value>
+    </data>
+    <data name="OfflineTitle" xml:space="preserve">
+        <value>Installeert, en opent snel</value>
+    </data>
+    <data name="OfflineBody" xml:space="preserve">
+        <value>Elk voorbeeld installeert als een eigen app, en de bestanden worden bewaard voor het volgende bezoek, terwijl elke pagina nog steeds vers van de server komt.</value>
+    </data>
+    <data name="LightTitle" xml:space="preserve">
+        <value>Alleen wat nodig is, wanneer het nodig is</value>
+    </data>
+    <data name="LightBody" xml:space="preserve">
+        <value>Lettertypen, de chat en deze rondleiding worden alleen gedownload op de pagina's en op de momenten waarop ze worden gebruikt.</value>
+    </data>
+    <data name="YoursTitle" xml:space="preserve">
+        <value>Maak het van jou</value>
+    </data>
+    <data name="YoursBody" xml:space="preserve">
+        <value>bit new maakt een project met alle {0} voorbeelden. Vertel je agent wat hij eruit moet overnemen, samen met de feiten en het merk van je product, en hij zet je landingspagina in elkaar.</value>
+    </data>
+</root>
