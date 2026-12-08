@@ -126,6 +126,10 @@
     margin-top: -0.125rem;
 }
 
+.pager ::deep .flip:dir(rtl) {
+    transform: scaleX(-1);
+}
+
 .pager {
     display: flex;
     align-items: center;

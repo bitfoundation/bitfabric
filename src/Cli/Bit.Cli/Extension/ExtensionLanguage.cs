@@ -46,14 +46,16 @@ public static class ExtensionLanguage
         return Supported.Any(language => language.Code == code) ? code : null;
     }
 
-    /// <summary>Makes <paramref name="code"/> the language of every page the process serves from now on.</summary>
+    /// <summary>
+    /// Makes <paramref name="code"/> the language of every page the process serves from now on. Only the default changes:
+    /// a culture set on one flow would stay with it, and a page drawn again from that flow, such as when VS Code's theme
+    /// changes, would come back in the old language.
+    /// </summary>
     public static void Apply(string code)
     {
         var culture = CultureInfo.GetCultureInfo(code is "zh" ? "zh-Hans" : code);
         CultureInfo.DefaultThreadCurrentCulture = culture;
         CultureInfo.DefaultThreadCurrentUICulture = culture;
-        CultureInfo.CurrentCulture = culture;
-        CultureInfo.CurrentUICulture = culture;
     }
 
     public static bool IsRightToLeft => CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;

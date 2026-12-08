@@ -64,9 +64,9 @@
                     <p class="hint">@L["An example: change its details to yours before you send it."]</p>
                 }
                 <div class="pager">
-                    <BitButton Variant="BitVariant.Text" IconName="@BitIconName.ChevronLeft" IconOnly Title="@L["Previous example"]" OnClick="() => Move(-1)">@L["Previous example"]</BitButton>
+                    <BitButton Variant="BitVariant.Text" IconName="@BitIconName.ChevronLeft" IconOnly Classes="@(new() { Icon = "flip" })" Title="@L["Previous example"]" OnClick="() => Move(-1)">@L["Previous example"]</BitButton>
                     <span>@L["{0} of {1}", index + 1, AskIdeas.All.Count]</span>
-                    <BitButton Variant="BitVariant.Text" IconName="@BitIconName.ChevronRight" IconOnly Title="@L["Next example"]" OnClick="() => Move(1)">@L["Next example"]</BitButton>
+                    <BitButton Variant="BitVariant.Text" IconName="@BitIconName.ChevronRight" IconOnly Classes="@(new() { Icon = "flip" })" Title="@L["Next example"]" OnClick="() => Move(1)">@L["Next example"]</BitButton>
                 </div>
             </div>
             <ol class="talk" aria-label="@L["What happens next"]">
