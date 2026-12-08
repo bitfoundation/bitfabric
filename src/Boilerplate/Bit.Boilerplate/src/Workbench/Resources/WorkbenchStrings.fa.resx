@@ -994,7 +994,6 @@
     <data name="StoreRuleMicrosoftStore" xml:space="preserve">
         <value>Microsoft Store متن یا لوگوی اضافه را نمی‌پذیرد. عنوان‌ها را در Partner Center وارد کنید.</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantTitle" xml:space="preserve">
         <value>دستیار هوش مصنوعی</value>
     </data>
@@ -1007,21 +1006,18 @@
     <data name="CategoryAi" xml:space="preserve">
         <value>هوش مصنوعی</value>
     </data>
-    <!--#endif-->
     <data name="AssistantConversations" xml:space="preserve">
         <value>گفتگوها</value>
     </data>
     <data name="AssistantNewChat" xml:space="preserve">
         <value>گفتگوی تازه</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantNoHistory" xml:space="preserve">
         <value>هنوز گفتگویی نیست</value>
     </data>
     <data name="AssistantHistoryFailed" xml:space="preserve">
         <value>گفتگوها بارگذاری نشدند.</value>
     </data>
-    <!--#endif-->
     <data name="AssistantRetry" xml:space="preserve">
         <value>دوباره امتحان کنید</value>
     </data>
@@ -1031,14 +1027,12 @@
     <data name="AssistantWelcomeTitle" xml:space="preserve">
         <value>امروز چه کمکی از دستم برمی‌آید؟</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantWelcomeText" xml:space="preserve">
         <value>درباره فروش، موجودی، تخفیف‌ها یا همکارانتان بپرسید.</value>
     </data>
     <data name="AssistantPromptPlaceholder" xml:space="preserve">
         <value>درباره فروشگاه‌هایتان بپرسید</value>
     </data>
-    <!--#endif-->
     <data name="AssistantSend" xml:space="preserve">
         <value>ارسال</value>
     </data>
@@ -1051,14 +1045,12 @@
     <data name="AssistantThinking" xml:space="preserve">
         <value>در حال فکر کردن</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantDisclaimer" xml:space="preserve">
         <value>پاسخ‌های نمونه، نوشته‌شده برای طراحی.</value>
     </data>
     <data name="AssistantAnswerFailed" xml:space="preserve">
         <value>این پاسخ نرسید.</value>
     </data>
-    <!--#endif-->
     <data name="AssistantCopy" xml:space="preserve">
         <value>کپی</value>
     </data>
@@ -1077,18 +1069,15 @@
     <data name="AssistantYesterday" xml:space="preserve">
         <value>دیروز</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantHistoryWeekly" xml:space="preserve">
         <value>خلاصه فروش هفته</value>
     </data>
     <data name="AssistantHistoryRestock" xml:space="preserve">
         <value>تأمین موجودی آخر هفته</value>
     </data>
-    <!--#endif-->
     <data name="AssistantHistoryAutumn" xml:space="preserve">
         <value>تخفیف پاییزی</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantHistoryTeam" xml:space="preserve">
         <value>پرفروش‌ترین‌های امروز</value>
     </data>
@@ -1131,7 +1120,6 @@
     <data name="AssistantStockOatMilk" xml:space="preserve">
         <value>شیر جو دوسر</value>
     </data>
-    <!--#endif-->
     <data name="AssistantStockCroissants" xml:space="preserve">
         <value>کروسان</value>
     </data>
@@ -1141,15 +1129,12 @@
     <data name="AssistantModelThorough" xml:space="preserve">
         <value>دقیق</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantModelThoroughDescription" xml:space="preserve">
         <value>پیش از پاسخ دادن خوب فکر می‌کند</value>
     </data>
-    <!--#endif-->
     <data name="AssistantModelQuick" xml:space="preserve">
         <value>سریع</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantModelQuickDescription" xml:space="preserve">
         <value>بی‌درنگ پاسخ می‌دهد</value>
     </data>
@@ -1195,7 +1180,6 @@
     <data name="AssistantPromoTitle" xml:space="preserve">
         <value>تبلیغ لاته با شیر جو دوسر</value>
     </data>
-    <!--#endif-->
     <data name="AssistantSeconds" xml:space="preserve">
         <value>{0} ثانیه</value>
     </data>

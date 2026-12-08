@@ -32,8 +32,8 @@ public partial class AiSection
 
     protected override void OnInitialized()
     {
-        // The AI components' own texts in the view's language, with the usage of each reply shown.
-        var strings = new AiStrings(Localizer);
+        // The AI components' own texts in the view's language, as the assistant page has them, with the usage of each reply shown.
+        var strings = new AssistantAiStrings(Localizer);
 
         uiOptions = BitAiUiOptions.Default with { Strings = strings, ShowUsage = true };
         openToolCallsOptions = uiOptions with { CollapseToolCalls = false };

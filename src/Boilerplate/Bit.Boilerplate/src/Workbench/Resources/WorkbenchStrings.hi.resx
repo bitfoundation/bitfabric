@@ -994,7 +994,6 @@
     <data name="StoreRuleMicrosoftStore" xml:space="preserve">
         <value>Microsoft Store अलग से जोड़े गए टेक्स्ट या लोगो की अनुमति नहीं देता। इसके बजाय कैप्शन Partner Center में जोड़ें।</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantTitle" xml:space="preserve">
         <value>AI असिस्टेंट</value>
     </data>
@@ -1007,21 +1006,18 @@
     <data name="CategoryAi" xml:space="preserve">
         <value>AI</value>
     </data>
-    <!--#endif-->
     <data name="AssistantConversations" xml:space="preserve">
         <value>बातचीत</value>
     </data>
     <data name="AssistantNewChat" xml:space="preserve">
         <value>नई चैट</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantNoHistory" xml:space="preserve">
         <value>अभी कोई बातचीत नहीं</value>
     </data>
     <data name="AssistantHistoryFailed" xml:space="preserve">
         <value>बातचीत लोड नहीं हो सकी।</value>
     </data>
-    <!--#endif-->
     <data name="AssistantRetry" xml:space="preserve">
         <value>फिर से कोशिश करें</value>
     </data>
@@ -1031,14 +1027,12 @@
     <data name="AssistantWelcomeTitle" xml:space="preserve">
         <value>आज मैं कैसे मदद करूँ?</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantWelcomeText" xml:space="preserve">
         <value>बिक्री, स्टॉक, प्रमोशन या अपनी टीम के बारे में पूछें।</value>
     </data>
     <data name="AssistantPromptPlaceholder" xml:space="preserve">
         <value>अपने स्टोर के बारे में पूछें</value>
     </data>
-    <!--#endif-->
     <data name="AssistantSend" xml:space="preserve">
         <value>भेजें</value>
     </data>
@@ -1051,14 +1045,12 @@
     <data name="AssistantThinking" xml:space="preserve">
         <value>सोच रहा है</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantDisclaimer" xml:space="preserve">
         <value>सैंपल जवाब, डिज़ाइन के लिए पहले से लिखे गए।</value>
     </data>
     <data name="AssistantAnswerFailed" xml:space="preserve">
         <value>यह जवाब नहीं पहुँचा।</value>
     </data>
-    <!--#endif-->
     <data name="AssistantCopy" xml:space="preserve">
         <value>कॉपी करें</value>
     </data>
@@ -1077,18 +1069,15 @@
     <data name="AssistantYesterday" xml:space="preserve">
         <value>कल</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantHistoryWeekly" xml:space="preserve">
         <value>हफ़्ते की बिक्री का सारांश</value>
     </data>
     <data name="AssistantHistoryRestock" xml:space="preserve">
         <value>सप्ताहांत का स्टॉक</value>
     </data>
-    <!--#endif-->
     <data name="AssistantHistoryAutumn" xml:space="preserve">
         <value>पतझड़ ऑफ़र</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantHistoryTeam" xml:space="preserve">
         <value>आज के टॉप सेलर</value>
     </data>
@@ -1131,7 +1120,6 @@
     <data name="AssistantStockOatMilk" xml:space="preserve">
         <value>ओट मिल्क</value>
     </data>
-    <!--#endif-->
     <data name="AssistantStockCroissants" xml:space="preserve">
         <value>क्रोइसैंट</value>
     </data>
@@ -1141,15 +1129,12 @@
     <data name="AssistantModelThorough" xml:space="preserve">
         <value>गहन</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantModelThoroughDescription" xml:space="preserve">
         <value>जवाब देने से पहले अच्छी तरह सोचता है</value>
     </data>
-    <!--#endif-->
     <data name="AssistantModelQuick" xml:space="preserve">
         <value>तेज़</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantModelQuickDescription" xml:space="preserve">
         <value>तुरंत जवाब देता है</value>
     </data>
@@ -1195,7 +1180,6 @@
     <data name="AssistantPromoTitle" xml:space="preserve">
         <value>ओट मिल्क लाटे प्रमोशन</value>
     </data>
-    <!--#endif-->
     <data name="AssistantSeconds" xml:space="preserve">
         <value>{0} सेकंड</value>
     </data>

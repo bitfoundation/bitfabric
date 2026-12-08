@@ -117,6 +117,7 @@ public static class WorkbenchPageCatalog
                 ])
             ]
         },
+        //#endif
         new("assistant",
             nameof(WorkbenchStrings.AssistantTitle),
             nameof(WorkbenchStrings.AssistantDescription),
@@ -125,6 +126,7 @@ public static class WorkbenchPageCatalog
             nameof(WorkbenchStrings.CategoryAi),
             ["BitAiChat", "BitAiConversationList", "BitAiToolCallView", "BitAiGenerativeUiView", "BitAiArtifactView"],
             nameof(WorkbenchStrings.AssistantCaption)),
+        //#if (workbenchSamples == true)
         new("shifts",
             nameof(WorkbenchStrings.ShiftsTitle),
             nameof(WorkbenchStrings.ShiftsDescription),

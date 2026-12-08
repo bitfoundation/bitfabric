@@ -994,7 +994,6 @@
     <data name="StoreRuleMicrosoftStore" xml:space="preserve">
         <value>Microsoft Store no admite texto ni logotipos añadidos. Agrega las leyendas en Partner Center.</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantTitle" xml:space="preserve">
         <value>Asistente de IA</value>
     </data>
@@ -1007,21 +1006,18 @@
     <data name="CategoryAi" xml:space="preserve">
         <value>IA</value>
     </data>
-    <!--#endif-->
     <data name="AssistantConversations" xml:space="preserve">
         <value>Conversaciones</value>
     </data>
     <data name="AssistantNewChat" xml:space="preserve">
         <value>Nuevo chat</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantNoHistory" xml:space="preserve">
         <value>Aún no hay conversaciones</value>
     </data>
     <data name="AssistantHistoryFailed" xml:space="preserve">
         <value>No se pudieron cargar las conversaciones.</value>
     </data>
-    <!--#endif-->
     <data name="AssistantRetry" xml:space="preserve">
         <value>Intentar de nuevo</value>
     </data>
@@ -1031,14 +1027,12 @@
     <data name="AssistantWelcomeTitle" xml:space="preserve">
         <value>¿En qué te ayudo hoy?</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantWelcomeText" xml:space="preserve">
         <value>Pregunta por ventas, existencias, promociones o tu equipo.</value>
     </data>
     <data name="AssistantPromptPlaceholder" xml:space="preserve">
         <value>Pregunta sobre tus tiendas</value>
     </data>
-    <!--#endif-->
     <data name="AssistantSend" xml:space="preserve">
         <value>Enviar</value>
     </data>
@@ -1051,14 +1045,12 @@
     <data name="AssistantThinking" xml:space="preserve">
         <value>Pensando</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantDisclaimer" xml:space="preserve">
         <value>Respuestas de ejemplo, preparadas para el diseño.</value>
     </data>
     <data name="AssistantAnswerFailed" xml:space="preserve">
         <value>Esta respuesta no llegó.</value>
     </data>
-    <!--#endif-->
     <data name="AssistantCopy" xml:space="preserve">
         <value>Copiar</value>
     </data>
@@ -1077,18 +1069,15 @@
     <data name="AssistantYesterday" xml:space="preserve">
         <value>Ayer</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantHistoryWeekly" xml:space="preserve">
         <value>Resumen semanal de ventas</value>
     </data>
     <data name="AssistantHistoryRestock" xml:space="preserve">
         <value>Reposición del fin de semana</value>
     </data>
-    <!--#endif-->
     <data name="AssistantHistoryAutumn" xml:space="preserve">
         <value>Promoción de otoño</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantHistoryTeam" xml:space="preserve">
         <value>Mejores vendedores de hoy</value>
     </data>
@@ -1131,7 +1120,6 @@
     <data name="AssistantStockOatMilk" xml:space="preserve">
         <value>Leche de avena</value>
     </data>
-    <!--#endif-->
     <data name="AssistantStockCroissants" xml:space="preserve">
         <value>Croissants</value>
     </data>
@@ -1141,15 +1129,12 @@
     <data name="AssistantModelThorough" xml:space="preserve">
         <value>Minucioso</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantModelThoroughDescription" xml:space="preserve">
         <value>Lo piensa bien antes de responder</value>
     </data>
-    <!--#endif-->
     <data name="AssistantModelQuick" xml:space="preserve">
         <value>Rápido</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantModelQuickDescription" xml:space="preserve">
         <value>Responde al instante</value>
     </data>
@@ -1195,7 +1180,6 @@
     <data name="AssistantPromoTitle" xml:space="preserve">
         <value>Promoción de latte con leche de avena</value>
     </data>
-    <!--#endif-->
     <data name="AssistantSeconds" xml:space="preserve">
         <value>{0} s</value>
     </data>

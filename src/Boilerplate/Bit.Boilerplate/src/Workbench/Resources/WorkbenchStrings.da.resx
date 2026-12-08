@@ -994,7 +994,6 @@
     <data name="StoreRuleMicrosoftStore" xml:space="preserve">
         <value>Microsoft Store tillader ikke tilføjet tekst eller logoer. Tilføj i stedet billedtekster i Partner Center.</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantTitle" xml:space="preserve">
         <value>AI-assistent</value>
     </data>
@@ -1007,21 +1006,18 @@
     <data name="CategoryAi" xml:space="preserve">
         <value>AI</value>
     </data>
-    <!--#endif-->
     <data name="AssistantConversations" xml:space="preserve">
         <value>Samtaler</value>
     </data>
     <data name="AssistantNewChat" xml:space="preserve">
         <value>Ny chat</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantNoHistory" xml:space="preserve">
         <value>Ingen samtaler endnu</value>
     </data>
     <data name="AssistantHistoryFailed" xml:space="preserve">
         <value>Samtalerne kunne ikke indlæses.</value>
     </data>
-    <!--#endif-->
     <data name="AssistantRetry" xml:space="preserve">
         <value>Prøv igen</value>
     </data>
@@ -1031,14 +1027,12 @@
     <data name="AssistantWelcomeTitle" xml:space="preserve">
         <value>Hvordan kan jeg hjælpe i dag?</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantWelcomeText" xml:space="preserve">
         <value>Spørg om salg, lager, kampagner eller dit team.</value>
     </data>
     <data name="AssistantPromptPlaceholder" xml:space="preserve">
         <value>Spørg om dine butikker</value>
     </data>
-    <!--#endif-->
     <data name="AssistantSend" xml:space="preserve">
         <value>Send</value>
     </data>
@@ -1051,14 +1045,12 @@
     <data name="AssistantThinking" xml:space="preserve">
         <value>Tænker</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantDisclaimer" xml:space="preserve">
         <value>Eksempelsvar, skrevet på forhånd til design.</value>
     </data>
     <data name="AssistantAnswerFailed" xml:space="preserve">
         <value>Dette svar nåede ikke frem.</value>
     </data>
-    <!--#endif-->
     <data name="AssistantCopy" xml:space="preserve">
         <value>Kopiér</value>
     </data>
@@ -1077,18 +1069,15 @@
     <data name="AssistantYesterday" xml:space="preserve">
         <value>I går</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantHistoryWeekly" xml:space="preserve">
         <value>Ugentlig salgsopsummering</value>
     </data>
     <data name="AssistantHistoryRestock" xml:space="preserve">
         <value>Genopfyldning til weekenden</value>
     </data>
-    <!--#endif-->
     <data name="AssistantHistoryAutumn" xml:space="preserve">
         <value>Efterårskampagne</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantHistoryTeam" xml:space="preserve">
         <value>Dagens topsælgere</value>
     </data>
@@ -1131,7 +1120,6 @@
     <data name="AssistantStockOatMilk" xml:space="preserve">
         <value>Havremælk</value>
     </data>
-    <!--#endif-->
     <data name="AssistantStockCroissants" xml:space="preserve">
         <value>Croissanter</value>
     </data>
@@ -1141,15 +1129,12 @@
     <data name="AssistantModelThorough" xml:space="preserve">
         <value>Grundig</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantModelThoroughDescription" xml:space="preserve">
         <value>Tænker sig om, før den svarer</value>
     </data>
-    <!--#endif-->
     <data name="AssistantModelQuick" xml:space="preserve">
         <value>Hurtig</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantModelQuickDescription" xml:space="preserve">
         <value>Svarer med det samme</value>
     </data>
@@ -1195,7 +1180,6 @@
     <data name="AssistantPromoTitle" xml:space="preserve">
         <value>Kampagne for latte med havremælk</value>
     </data>
-    <!--#endif-->
     <data name="AssistantSeconds" xml:space="preserve">
         <value>{0} s</value>
     </data>

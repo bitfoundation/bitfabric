@@ -339,7 +339,7 @@
             "type": "parameter",
             "datatype": "bool",
             "defaultValue": "false",
-            "description": "Adds the Workbench demo's samples: boards and pages about made-up businesses, and sample Progress tasks."
+            "description": "Adds the Workbench demo's samples: the buildings and shift planner pages, the payments and add-building boards, and sample Progress tasks."
         },
         "sentry": {
             "displayName": "Add Sentry logging to project?",
@@ -927,7 +927,6 @@
                 {
                     "condition": "(workbenchSamples != true)",
                     "exclude": [
-                        "src/Workbench/Components/Pages/Showcases/Assistant/**",
                         "src/Workbench/Components/Pages/Showcases/Buildings/**",
                         "src/Workbench/Components/Pages/Showcases/Shifts/**",
                         "src/Workbench/Components/Pages/Boards/AddBuilding/**",

@@ -27,9 +27,9 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddSingleton(_ => new WorkbenchScreenshotLimiter(configuration));
             services.AddSingleton<WorkbenchSnapshots>();
             services.AddScoped<PosDashboardDataService>();
+            services.AddScoped<AssistantService>();
             //#if (workbenchSamples == true)
             services.AddScoped<BuildingsService>();
-            services.AddScoped<AssistantService>();
             services.AddScoped<ShiftsService>();
             //#endif
 
@@ -47,16 +47,14 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddScoped<IDashboardController, WorkbenchDashboardController>();
             //#endif
 
+            // The assistant page's chat runs on the sample replies of AssistantService.
             services.AddBitBlazorUIAIServices(ai =>
             {
-                // Each chat on the pages brings a session of its own; the AI services still need a transport registered.
-                ai.UseTransport(sp => new AiSampleTransport(sp.GetRequiredService<IStringLocalizer<WorkbenchStrings>>()[nameof(WorkbenchStrings.ThemeAiThisChatIsASample)]));
+                ai.UseTransport(sp => sp.GetRequiredService<AssistantService>());
                 ai.ConfigureGenerativeUi(components =>
                 {
-                    //#if (workbenchSamples == true)
                     components.Register<AssistantSalesCard>("sales_trend");
                     components.Register<AssistantStockCard>("low_stock");
-                    //#endif
                     // The Theme page's sample of BitAiGenerativeUiView.
                     components.Register<AiWeatherCard>(AiSamples.WeatherCardName);
                 });
@@ -73,10 +71,10 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddBitBlexStore<ChromeStore>();
             services.AddBitBlexStore<MinimalLandingStore>();
             services.AddBitBlexStore<PosDashboardStore>();
+            services.AddBitBlexStore<AssistantStore>();
             services.AddBitBlexStore<SettingsStore>();
             //#if (workbenchSamples == true)
             services.AddBitBlexStore<BuildingsStore>();
-            services.AddBitBlexStore<AssistantStore>();
             services.AddBitBlexStore<ShiftsStore>();
             services.AddBitBlexStore<PaymentsBoardStore>();
             services.AddBitBlexStore<PaymentsPicksStore>();

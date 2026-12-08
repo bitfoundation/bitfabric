@@ -95,9 +95,9 @@
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Testing" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.TypeScript" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.WebAuthn" />
-        <!--#if (workbenchSamples == true)-->
         <Using Include="Boilerplate.Workbench.Components.Pages.Showcases.Assistant" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Showcases.Assistant.Data" />
+        <!--#if (workbenchSamples == true)-->
         <Using Include="Boilerplate.Workbench.Components.Pages.Showcases.Buildings" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Showcases.Buildings.Data" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Showcases.Shifts" />

@@ -994,7 +994,6 @@
     <data name="StoreRuleMicrosoftStore" xml:space="preserve">
         <value>Microsoft Store 不允许额外添加文字或徽标。请改在 Partner Center 中添加说明文字。</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantTitle" xml:space="preserve">
         <value>AI 助手</value>
     </data>
@@ -1007,21 +1006,18 @@
     <data name="CategoryAi" xml:space="preserve">
         <value>AI</value>
     </data>
-    <!--#endif-->
     <data name="AssistantConversations" xml:space="preserve">
         <value>对话</value>
     </data>
     <data name="AssistantNewChat" xml:space="preserve">
         <value>新对话</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantNoHistory" xml:space="preserve">
         <value>暂无对话</value>
     </data>
     <data name="AssistantHistoryFailed" xml:space="preserve">
         <value>无法加载对话。</value>
     </data>
-    <!--#endif-->
     <data name="AssistantRetry" xml:space="preserve">
         <value>重试</value>
     </data>
@@ -1031,14 +1027,12 @@
     <data name="AssistantWelcomeTitle" xml:space="preserve">
         <value>今天需要什么帮助？</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantWelcomeText" xml:space="preserve">
         <value>可以问销售、库存、促销或团队的情况。</value>
     </data>
     <data name="AssistantPromptPlaceholder" xml:space="preserve">
         <value>问问你的门店情况</value>
     </data>
-    <!--#endif-->
     <data name="AssistantSend" xml:space="preserve">
         <value>发送</value>
     </data>
@@ -1051,14 +1045,12 @@
     <data name="AssistantThinking" xml:space="preserve">
         <value>思考中</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantDisclaimer" xml:space="preserve">
         <value>示例回答，为设计而预先编写。</value>
     </data>
     <data name="AssistantAnswerFailed" xml:space="preserve">
         <value>这条回答没有送达。</value>
     </data>
-    <!--#endif-->
     <data name="AssistantCopy" xml:space="preserve">
         <value>复制</value>
     </data>
@@ -1077,18 +1069,15 @@
     <data name="AssistantYesterday" xml:space="preserve">
         <value>昨天</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantHistoryWeekly" xml:space="preserve">
         <value>每周销售回顾</value>
     </data>
     <data name="AssistantHistoryRestock" xml:space="preserve">
         <value>周末补货</value>
     </data>
-    <!--#endif-->
     <data name="AssistantHistoryAutumn" xml:space="preserve">
         <value>秋季促销</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantHistoryTeam" xml:space="preserve">
         <value>今日销售冠军</value>
     </data>
@@ -1131,7 +1120,6 @@
     <data name="AssistantStockOatMilk" xml:space="preserve">
         <value>燕麦奶</value>
     </data>
-    <!--#endif-->
     <data name="AssistantStockCroissants" xml:space="preserve">
         <value>可颂</value>
     </data>
@@ -1141,15 +1129,12 @@
     <data name="AssistantModelThorough" xml:space="preserve">
         <value>深入</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantModelThoroughDescription" xml:space="preserve">
         <value>先充分思考，再给出回答</value>
     </data>
-    <!--#endif-->
     <data name="AssistantModelQuick" xml:space="preserve">
         <value>快速</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
     <data name="AssistantModelQuickDescription" xml:space="preserve">
         <value>立即回答</value>
     </data>
@@ -1195,7 +1180,6 @@
     <data name="AssistantPromoTitle" xml:space="preserve">
         <value>燕麦拿铁促销文案</value>
     </data>
-    <!--#endif-->
     <data name="AssistantSeconds" xml:space="preserve">
         <value>{0} 秒</value>
     </data>
