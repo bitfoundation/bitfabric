@@ -69,7 +69,7 @@
     </PropertyGroup>
 
     <ItemGroup Condition=" '$(BuildVsCodeExtension)' == 'true' ">
-        <Content Include="$(VsCodeExtensionDirectory)bit.vsix" Link="vscode/bit.vsix" CopyToPublishDirectory="PreserveNewest" CopyToOutputDirectory="Never" />
+        <Content Include="$(VsCodeExtensionDirectory)bit.vsix" Link="vscode/bit.vsix" CopyToPublishDirectory="PreserveNewest" CopyToOutputDirectory="Never" Pack="false" />
     </ItemGroup>
 
     <Target Name="BuildVsCodeExtension" BeforeTargets="AssignTargetPaths" Condition=" '$(BuildVsCodeExtension)' == 'true' ">

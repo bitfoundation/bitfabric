@@ -259,6 +259,17 @@ bit trust
 
 Marks the git repository around the current folder as trusted for VS Code, Claude Code, Copilot CLI, Codex and Gemini CLI, e.g. after cloning a project.
 
+## bit extension
+
+```bash
+bit extension install
+bit extension serve
+```
+
+bit's VS Code extension greets a project in VS Code: it says what VS Code is, lets you pick your AI and install its official extension, hands that AI the project's first prompts, and lists the Workbenches running from the project with their boards, pages and progress. bit carries it, and `bit new`, `bit setup` and `bit extension install` put it into VS Code with the extensions the project recommends, Claude Code and Codex among them.
+
+Its pages are served by `bit extension serve`, which the extension starts once per VS Code window: Blazor Server on `127.0.0.1` at a free port, at an address with a random token that only the extension gets, on its first line. They are the bit of the project's own version, like every other command in a project (The bit a project works with). Set `BIT_CLI_VSCODE` to the VS Code command line tool to use instead of the one bit finds, such as VS Code Insiders' `code-insiders`.
+
 ## bit clean
 
 ```bash
@@ -677,14 +688,15 @@ Every run that fails, or has a step fail, is sent whole. Of the runs that go fin
 | drop a setting and follow the one above it | `bit telemetry default`, or `bit telemetry default --project` |
 | turn it off in CI or a container | `BIT_CLI_TELEMETRY=off`, or `DO_NOT_TRACK=1`, or `DOTNET_CLI_TELEMETRY_OPTOUT=1`, unless bit set that one itself for a .NET SDK it installed |
 | see exactly what would be sent | `BIT_CLI_TELEMETRY=log` prints every item to stderr and sends nothing |
+| cap it for a tool that runs bit for you | `BIT_CLI_TELEMETRY_MAX=off`, `errors` or `all`: bit's VS Code extension sets it from VS Code's own telemetry setting |
 
-When more than one is set, this order decides: `DO_NOT_TRACK` or `DOTNET_CLI_TELEMETRY_OPTOUT`, then `BIT_CLI_TELEMETRY`, then the project's own setting, then yours, then the default, error reports. A run that turns telemetry off sends nothing, not even itself.
+When more than one is set, this order decides: `DO_NOT_TRACK` or `DOTNET_CLI_TELEMETRY_OPTOUT`, then `BIT_CLI_TELEMETRY`, then the project's own setting, then yours, then the default, error reports, and `BIT_CLI_TELEMETRY_MAX` caps whichever decides. A run that turns telemetry off sends nothing, not even itself.
 
 The data goes to Azure Monitor (Application Insights) and to bit Fabric's own OpenTelemetry endpoint (`https://bitfabric.co/v1/traces` and `/v1/metrics`), both the bit platform team's. A run waits a second at most for it to leave, two for a long command, a run in CI or one that failed, and nothing is kept on disk to send later. bit reads none of the `OTEL_*` or `APPLICATIONINSIGHTS_*` variables you set for your own app. A build without a telemetry endpoint, like a local one, sends nothing there; a new project's trial request still carries its template options to bit Fabric, as above.
 
 ### A project's own setting
 
-`bit telemetry --project` keeps it in `~/.bitplatform/projects.json`, not in the project, so every clone and worktree of the project shares it and nothing is committed. bit's VS Code extension writes the same file:
+`bit telemetry --project` keeps it in `~/.bitplatform/projects.json`, not in the project, so every clone and worktree of the project shares it and nothing is committed. The "Help improve bit" switch on bit's VS Code extension's page changes the same setting:
 
 ```json
 {
