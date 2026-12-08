@@ -14,11 +14,22 @@ public sealed record RunningWorkbench(string Url, string? WorkingTree, string? B
     public string Address => Url.Replace("http://", "", StringComparison.Ordinal);
 }
 
-public sealed record WorkbenchBoard(string Id, string Title, string? Summary, string? Kind, string? Icon, WorkbenchBoardVersion? LatestVersion);
+public sealed record WorkbenchBoard(string Id, string Title, string? Summary, string? Kind, string? IconName, WorkbenchBoardVersion? Version);
 
 public sealed record WorkbenchBoardVersion(int Number, DateTimeOffset? At, string? Note);
 
-public sealed record WorkbenchPage(string Key, string Title, string? Group, string? Status);
+public sealed record WorkbenchPage(string Key, string Title, string? Group, string? Status)
+{
+    /// <summary>Its review status as the Workbench names it: Draft, In review, Approved or Built.</summary>
+    public string? StatusText => Status switch
+    {
+        "draft" => "Draft",
+        "inreview" => "In review",
+        "approved" => "Approved",
+        "built" => "Built",
+        _ => null
+    };
+}
 
 public sealed record WorkbenchTask(string Id, string Title, string Status, string Page, int NeedsYou, WorkbenchTaskSteps? Steps, string? WorkingTree, DateTimeOffset? UpdatedAt)
 {

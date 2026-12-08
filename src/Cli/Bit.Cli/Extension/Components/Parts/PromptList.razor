@@ -8,11 +8,11 @@
             <p>
                 @if (Ai is { } ai)
                 {
-                    <text>Ask puts the words in a new @ai.Name chat; nothing is sent until you press Enter. The ones marked Example are there to change.</text>
+                    <text>Ask puts the words in a new @ai.Name chat, and nothing is sent until you press Enter. Change the ones marked Example to what you need.</text>
                 }
                 else
                 {
-                    <text>Pick your AI above, and Ask puts the words in its chat for you. Until then, copy one.</text>
+                    <text>Pick your AI above, and Ask puts the words in its chat for you. Until then, copy one into your AI's chat.</text>
                 }
             </p>
         }
@@ -28,26 +28,46 @@
     <div class="list">
         @foreach (var prompt in Shown)
         {
-            <article class="prompt @(prompt.Key == PromptCatalog.Run.Key ? "first" : null)">
-                <div class="title">
-                    <BitIcon IconName="@prompt.Icon" Size="BitSize.Small" />
-                    <span>@prompt.Title</span>
-                    @if (prompt.IsExample)
-                    {
-                        <span class="example">Example</span>
-                    }
-                </div>
-                <p class="words">@prompt.Text</p>
-                <div class="actions">
+            var first = prompt.Key == PromptCatalog.Run.Key;
+
+            @if (Compact)
+            {
+                <article class="row" title="@prompt.Text">
+                    <BitIcon IconName="@prompt.Icon" Size="BitSize.Small" Class="row-icon" />
+                    <div class="row-text">
+                        <span class="row-title">@prompt.Title</span>
+                        <span class="row-words">@prompt.Text</span>
+                    </div>
                     @if (Ai is { } ai)
                     {
-                        <BitButton Size="BitSize.Small" Variant="@(prompt.Key == PromptCatalog.Run.Key ? BitVariant.Fill : BitVariant.Outline)" IconName="@BitIconName.Send"
-                                   AutoLoading OnClick="() => Actions.AskAsync(prompt.Text, prompt.IsExample)">Ask @ai.Name</BitButton>
+                        <BitButton Variant="@(first ? BitVariant.Fill : BitVariant.Text)" IconName="@BitIconName.Send" IconOnly AutoLoading
+                                   Title="@($"Ask {ai.Name}")" OnClick="() => Actions.AskAsync(prompt.Text, prompt.IsExample)">Ask @ai.Name</BitButton>
                     }
-                    <BitButton Size="BitSize.Small" Variant="BitVariant.Text" IconName="@BitIconName.Copy" IconOnly="Compact || Ai is not null" Title="Copy"
-                               OnClick="() => Actions.CopyAsync(prompt.Text)">Copy</BitButton>
-                </div>
-            </article>
+                    <BitButton Variant="BitVariant.Text" IconName="@BitIconName.Copy" IconOnly Title="Copy" OnClick="() => Actions.CopyAsync(prompt.Text)">Copy</BitButton>
+                </article>
+            }
+            else
+            {
+                <article class="card @(first ? "first" : null)">
+                    <div class="title">
+                        <BitIcon IconName="@prompt.Icon" Size="BitSize.Small" />
+                        <span>@prompt.Title</span>
+                        @if (prompt.IsExample)
+                        {
+                            <span class="example">Example</span>
+                        }
+                    </div>
+                    <p class="words">@prompt.Text</p>
+                    <div class="actions">
+                        @if (Ai is { } ai)
+                        {
+                            <BitButton Variant="@(first ? BitVariant.Fill : BitVariant.Outline)" IconName="@BitIconName.Send" AutoLoading
+                                       OnClick="() => Actions.AskAsync(prompt.Text, prompt.IsExample)">Ask @ai.Name</BitButton>
+                        }
+                        <BitButton Variant="BitVariant.Text" IconName="@BitIconName.Copy" IconOnly="Ai is not null" Title="Copy" OnClick="() => Actions.CopyAsync(prompt.Text)">Copy</BitButton>
+                    </div>
+                </article>
+            }
         }
     </div>
 </section>

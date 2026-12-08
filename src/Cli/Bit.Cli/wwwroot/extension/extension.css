@@ -47,6 +47,12 @@
     --bit-tpg-font-family: var(--vscode-font-family, system-ui, sans-serif);
     --bit-shp-brd-radius: 4px;
     --bit-Button-text-transform: none;
+    --bit-Button-letter-spacing: normal;
+    --bit-Button-font-size: var(--vscode-font-size, 13px);
+    --bit-Button-min-height: 26px;
+    --bit-Button-padding: 4px 12px;
+    --bit-Button-icon-size: 14px;
+    --bit-Button-gap: 6px;
 }
 
 :root[data-vscode].vscode-high-contrast,

@@ -54,6 +54,9 @@ public sealed class CliServices : IDisposable
         }
     };
 
+    /// <summary>bit's VS Code extension, which bit's package carries (See <see cref="Extension.ExtensionInstaller"/>). The tests set it.</summary>
+    public string VsCodeExtension { get; set; } = Path.Combine(AppContext.BaseDirectory, "vscode", "bit.vsix");
+
     public IReadOnlyList<string> Arguments { get; set; } = [];
 
     public Tools.AdministratorSession? Administrator { get; set; }

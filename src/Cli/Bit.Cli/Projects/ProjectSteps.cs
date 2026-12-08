@@ -1150,7 +1150,8 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
 
     /// <summary>
     /// Opens the project in an IDE. VS Code skips its Workspace Trust prompt for the folder bit trusted itself; a folder left
-    /// untrusted, such as with bit setup --no-trust, keeps VS Code's own checks.
+    /// untrusted, such as with bit setup --no-trust, keeps VS Code's own checks. VS Code opens the folder alone when bit carries
+    /// its own extension, whose bit tab opens itself in place of README.md.
     /// </summary>
     public async Task<StepResult> OpenIdeAsync(string ide, Action<string> progress, CancellationToken cancellationToken, bool isTrusted = true)
     {
@@ -1164,9 +1165,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
             IdeLocator.VsCode => new ProcessSpec
             {
                 FileName = found.Executable,
-                Arguments = isTrusted
-                    ? ["--disable-workspace-trust", project.Directory, Path.Combine(project.Directory, "README.md")]
-                    : [project.Directory, Path.Combine(project.Directory, "README.md")]
+                Arguments = [.. (isTrusted ? new[] { "--disable-workspace-trust" } : []), project.Directory, .. (new Extension.ExtensionInstaller(cli).HasVsix ? Array.Empty<string>() : [Path.Combine(project.Directory, "README.md")])]
             },
             IdeLocator.VisualStudio => new ProcessSpec { FileName = found.Executable, Arguments = [File.Exists(project.Solution) ? project.Solution : project.WebSolutionFilter] },
             _ => new ProcessSpec { FileName = found.Executable, Arguments = [File.Exists(project.Solution) ? project.Solution : project.Directory] }

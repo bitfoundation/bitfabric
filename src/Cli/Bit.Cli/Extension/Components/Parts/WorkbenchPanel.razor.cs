@@ -12,6 +12,8 @@ public partial class WorkbenchPanel
 
     [Inject] private WorkbenchFinder Finder { get; set; } = default!;
 
+    [Inject] private CliServices Cli { get; set; } = default!;
+
     private IReadOnlyList<RunningWorkbench>? workbenches;
     private readonly CancellationTokenSource stopping = new();
 
@@ -29,7 +31,16 @@ public partial class WorkbenchPanel
 
         do
         {
-            workbenches = await Finder.FindAsync(stopping.Token);
+            try
+            {
+                workbenches = await Finder.FindAsync(stopping.Token);
+            }
+            catch (Exception exp) when (exp is not OperationCanceledException)
+            {
+                Cli.Log.Write($"Couldn't read the running Workbenches: {exp}");
+                workbenches ??= [];
+            }
+
             await InvokeAsync(StateHasChanged);
         }
         while (await timer.WaitForNextTickAsync(stopping.Token).AsTask().ContinueWith(t => t.IsCompletedSuccessfully && t.Result, TaskScheduler.Default));

@@ -19,7 +19,7 @@
             <p>It isn't running. Your AI starts it when there's a page to design or a board to show you.</p>
             @if (Ai is { } ai)
             {
-                <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" IconName="@BitIconName.Send" AutoLoading OnClick="() => Actions.AskAsync(PromptCatalog.Workbench.Text)">Ask @ai.Name to start it</BitButton>
+                <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.Send" AutoLoading OnClick="() => Actions.AskAsync(PromptCatalog.Workbench.Text)">Ask @ai.Name to start it</BitButton>
             }
         </div>
     }
@@ -31,11 +31,11 @@
 
             <article class="workbench @(workbench.IsThisFolder || workbenches.Count == 1 ? null : "other")">
                 <div class="head">
-                    <BitIcon IconName="@BitIconName.ViewDashboard" Size="BitSize.Small" />
+                    <BitIcon IconName="@BitIconName.ViewDashboard" />
                     <span class="name">@workbench.Name</span>
                     @if (workbench.Branch is { } branch)
                     {
-                        <span class="branch"><BitIcon IconName="@BitIconName.BranchFork2" Size="BitSize.Small" />@branch</span>
+                        <span class="branch"><BitIcon IconName="@BitIconName.BranchFork2" />@branch</span>
                     }
                     @if (workbench.IsThisFolder)
                     {
@@ -44,9 +44,9 @@
                     <span class="address">@workbench.Address</span>
                 </div>
                 <div class="links">
-                    <BitButton Variant="BitVariant.Text" Size="BitSize.Small" OnClick="() => Open(workbench, PagesPath)">Pages</BitButton>
-                    <BitButton Variant="BitVariant.Text" Size="BitSize.Small" OnClick="() => Open(workbench, BoardsPath)">Boards</BitButton>
-                    <BitButton Variant="BitVariant.Text" Size="BitSize.Small" OnClick="() => Open(workbench, ProgressPath)">Progress</BitButton>
+                    <BitButton Variant="BitVariant.Text" OnClick="() => Open(workbench, PagesPath)">Pages</BitButton>
+                    <BitButton Variant="BitVariant.Text" OnClick="() => Open(workbench, BoardsPath)">Boards</BitButton>
+                    <BitButton Variant="BitVariant.Text" OnClick="() => Open(workbench, ProgressPath)">Progress</BitButton>
                 </div>
 
                 @if (tasks.Count > 0)
@@ -57,7 +57,7 @@
                         {
                             <li>
                                 <button type="button" class="row" @onclick="() => Open(workbench, task.Page)">
-                                    <BitIcon IconName="@(task.NeedsYou > 0 ? BitIconName.Ringer : task.IsOpen ? BitIconName.Sync : BitIconName.CheckMark)" Size="BitSize.Small" Class="@(task.NeedsYou > 0 ? "waits" : null)" />
+                                    <BitIcon IconName="@(task.NeedsYou > 0 ? BitIconName.Ringer : task.IsOpen ? BitIconName.Sync : BitIconName.CheckMark)" Class="@(task.NeedsYou > 0 ? "waits" : null)" />
                                     <span class="row-title">@task.Title</span>
                                     <span class="row-meta">@TaskState(task)</span>
                                 </button>
@@ -74,9 +74,9 @@
                         {
                             <li>
                                 <button type="button" class="row" @onclick="() => Open(workbench, BoardsPath + board.Id)">
-                                    <BitIcon IconName="@BitIconName.BulletedList" Size="BitSize.Small" />
+                                    <BitIcon IconName="@BitIconName.BulletedList" />
                                     <span class="row-title">@board.Title</span>
-                                    @if (board.LatestVersion is { } version)
+                                    @if (board.Version is { } version)
                                     {
                                         <span class="row-meta">v@(version.Number)</span>
                                     }
@@ -94,9 +94,9 @@
                         {
                             <li>
                                 <button type="button" class="row" @onclick="() => Open(workbench, PagesPath + item.Key)">
-                                    <BitIcon IconName="@BitIconName.Page" Size="BitSize.Small" />
+                                    <BitIcon IconName="@BitIconName.Page" />
                                     <span class="row-title">@item.Title</span>
-                                    @if (item.Status is { Length: > 0 } status)
+                                    @if (item.StatusText is { } status)
                                     {
                                         <span class="row-meta">@status</span>
                                     }

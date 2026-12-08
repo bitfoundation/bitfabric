@@ -23,6 +23,14 @@ public static class ExtensionServer
         var host = new VsCodeHost(output);
         var project = new ExtensionProject(cli, folder);
 
+        host.Changed += () =>
+        {
+            if (host.State.TelemetryLevel is "off")
+            {
+                cli.Telemetry.Mute();
+            }
+        };
+
         var builder = WebApplication.CreateBuilder(new WebApplicationOptions
         {
             ApplicationName = typeof(ExtensionServer).Assembly.GetName().Name,

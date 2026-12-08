@@ -11,8 +11,7 @@ public sealed class ExtensionInstaller(CliServices cli)
 {
     public const string ExtensionId = "bitfoundation.bit";
 
-    /// <summary>The extension bit's package carries; the tests point it elsewhere.</summary>
-    public string Vsix { get; init; } = Path.Combine(AppContext.BaseDirectory, "vscode", "bit.vsix");
+    public string Vsix => cli.VsCodeExtension;
 
     public bool HasVsix => File.Exists(Vsix);
 
