@@ -15,47 +15,53 @@ public sealed class ExtensionInstaller(CliServices cli)
 
     public bool HasVsix => File.Exists(Vsix);
 
-    /// <summary>The version of the bundled extension, read from the package.json inside it.</summary>
-    public string? BundledVersion
-    {
-        get
-        {
-            try
-            {
-                using var vsix = System.IO.Compression.ZipFile.OpenRead(Vsix);
-                using var manifest = vsix.GetEntry("extension/package.json")?.Open();
-
-                return manifest is null ? null : System.Text.Json.JsonDocument.Parse(manifest).RootElement.GetProperty("version").GetString();
-            }
-            catch (Exception exp) when (exp is IOException or InvalidDataException or System.Text.Json.JsonException or KeyNotFoundException or UnauthorizedAccessException)
-            {
-                return null;
-            }
-        }
-    }
-
-    /// <summary>Null when it was installed and current already; otherwise what happened.</summary>
+    /// <summary>
+    /// Null when VS Code has the build bit carries already; otherwise what happened. bit remembers, per VS Code, the build it
+    /// last installed there (<c>~/.bitplatform/vscode-extension.json</c>), since the extension's own version doesn't change
+    /// with every build of bit.
+    /// </summary>
     public async Task<StepResult?> InstallAsync(Ide code, CancellationToken cancellationToken)
     {
         if (HasVsix is false)
             return null;
 
-        var listed = await cli.Runner.RunAsync(new ProcessSpec { FileName = code.Executable, Arguments = ["--list-extensions", "--show-versions"], Timeout = TimeSpan.FromMinutes(2) }, cancellationToken);
-        var installed = listed.OutputLines.Select(l => l.Trim()).FirstOrDefault(l => l.StartsWith(ExtensionId + "@", StringComparison.OrdinalIgnoreCase))?[(ExtensionId.Length + 1)..];
+        var build = Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(await File.ReadAllBytesAsync(Vsix, cancellationToken)));
+        var listed = await cli.Runner.RunAsync(new ProcessSpec { FileName = code.Executable, Arguments = ["--list-extensions"], Timeout = TimeSpan.FromMinutes(2) }, cancellationToken);
+        var installed = listed.OutputLines.Any(l => l.Trim().Equals(ExtensionId, StringComparison.OrdinalIgnoreCase));
+        var builds = InstalledBuilds();
 
-        if (installed is not null && (BundledVersion is null || IsAtLeast(installed, BundledVersion)))
+        if (installed && builds[code.Executable.ToLowerInvariant()]?.GetValue<string>() == build)
             return null;
 
         var spec = new ProcessSpec { FileName = code.Executable, Arguments = ["--install-extension", Vsix, "--force"], Timeout = TimeSpan.FromMinutes(5) };
         var result = await cli.Runner.RunAsync(spec, cancellationToken);
 
-        return result.Succeeded
-            ? StepResult.Succeeded($"Installed bit's VS Code extension", installed is null ? null : $"{installed} → {BundledVersion}")
-            : StepResult.Warning("Couldn't install bit's VS Code extension", DiagnosticCodesLine(result.Output), spec.CommandLine);
+        if (result.Succeeded is false)
+            return StepResult.Warning("Couldn't install bit's VS Code extension", DiagnosticCodesLine(result.Output), spec.CommandLine);
+
+        builds[code.Executable.ToLowerInvariant()] = build;
+        Directory.CreateDirectory(cli.Environment.BitDirectory);
+        AtomicFile.WriteAllText(BuildsFile, builds.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true }));
+
+        return StepResult.Succeeded(installed ? "Updated bit's VS Code extension" : "Installed bit's VS Code extension");
+    }
+
+    private string BuildsFile => Path.Combine(cli.Environment.BitDirectory, "vscode-extension.json");
+
+    private System.Text.Json.Nodes.JsonObject InstalledBuilds()
+    {
+        try
+        {
+            if (File.Exists(BuildsFile) && System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(BuildsFile)) is System.Text.Json.Nodes.JsonObject builds)
+                return builds;
+        }
+        catch (Exception exp) when (exp is IOException or UnauthorizedAccessException or System.Text.Json.JsonException)
+        {
+        }
+
+        return [];
     }
 
     private static string? DiagnosticCodesLine(string output) => Telemetry.DiagnosticCodes.FirstErrorLine(output);
 
-    public static bool IsAtLeast(string installed, string bundled)
-        => Version.TryParse(installed.Split('-')[0], out var a) && Version.TryParse(bundled.Split('-')[0], out var b) && a >= b;
 }

@@ -148,10 +148,10 @@ public static class CliApp
         var folder = isMeta ? null : ProjectFolder(root, parseResult, services, args) ?? environment.CurrentDirectory;
         var decision = TelemetryDecision.Resolve(environment, services.Settings, BuildInfo.CanSendTelemetry, folder);
 
-        if (isMeta is false && commandName is not "telemetry" && TelemetryNotice.ShouldShow(decision, services.Settings))
+        // The pages bit serves to its VS Code extension aren't a run anyone reads: their notice would be marked seen unseen.
+        if (isMeta is false && commandName is not "telemetry" && topCommandName is not ExtensionCommand.Name && TelemetryNotice.ShouldShow(decision, services.Settings))
         {
-            // Standard output is what decode prints and what bit's VS Code extension reads.
-            TelemetryNotice.Show(commandName is "decode" || topCommandName is ExtensionCommand.Name ? console.Error : console.Out, services.Settings);
+            TelemetryNotice.Show(commandName is "decode" ? console.Error : console.Out, services.Settings);
         }
 
         services.Telemetry = isMeta

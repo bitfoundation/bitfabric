@@ -13,7 +13,7 @@ public sealed class VsCodeHost
 {
     public static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web) { DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull };
 
-    public static readonly TimeSpan RequestTimeout = TimeSpan.FromMinutes(5);
+    public static readonly TimeSpan RequestTimeout = TimeSpan.FromSeconds(30);
 
     private readonly TextWriter output;
     private readonly Lock writing = new();
@@ -46,7 +46,7 @@ public sealed class VsCodeHost
     public void SendReady(string url) => Send(new { bit = "ready", url });
 
     /// <summary>Asks the extension to do something only VS Code can; null when it doesn't answer, as when the window closes meanwhile.</summary>
-    public async Task<JsonElement?> RequestAsync(string method, object? parameters = null, CancellationToken cancellationToken = default)
+    public async Task<JsonElement?> RequestAsync(string method, object? parameters = null, CancellationToken cancellationToken = default, TimeSpan? timeout = null)
     {
         var id = Interlocked.Increment(ref lastId);
         var answer = new TaskCompletionSource<JsonElement>(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -55,9 +55,9 @@ public sealed class VsCodeHost
         try
         {
             Send(new { bit = "request", id, method, @params = parameters });
-            return await answer.Task.WaitAsync(RequestTimeout, cancellationToken);
+            return await answer.Task.WaitAsync(timeout ?? RequestTimeout, cancellationToken);
         }
-        catch (TimeoutException)
+        catch (Exception exp) when (exp is TimeoutException or OperationCanceledException)
         {
             return null;
         }

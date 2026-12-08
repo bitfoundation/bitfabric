@@ -69,7 +69,6 @@ public partial class WorkbenchPanel
     public override void Dispose()
     {
         stopping.Cancel();
-        stopping.Dispose();
         base.Dispose();
     }
 }

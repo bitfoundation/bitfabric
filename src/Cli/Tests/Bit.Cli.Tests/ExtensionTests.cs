@@ -176,41 +176,39 @@ public class ExtensionTests
     }
 
     [TestMethod]
-    public async Task BitsOwnExtension_Should_BeInstalledFromItsPackageWhenVsCodeHasAnOlderOne()
+    public async Task BitsOwnExtension_Should_BeInstalledWhenBitCarriesAnotherBuildOfIt()
     {
         using var host = new TestHost(HostOs.Linux);
         var project = ProjectContext.At(Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "Shop")).FullName, "Shop");
-        host.Services.VsCodeExtension = Vsix(host, "0.2.0");
+        host.Services.VsCodeExtension = Vsix(host, "0.1.0");
         var code = typeof(ExtensionTests).Assembly.Location;
         var name = Path.GetFileNameWithoutExtension(code);
         host.Runner.Executables["code"] = code;
-        var installed = "bitfoundation.bit@0.1.0";
-        host.Runner.On(name, "--list-extensions", _ => new ProcessResult { ExitCode = 0, Output = installed });
-        host.Runner.On(name, "--install-extension", _ =>
-        {
-            installed = "bitfoundation.bit@0.2.0";
-            return new ProcessResult { ExitCode = 0 };
-        });
+        host.Runner.On(name, "--list-extensions", _ => new ProcessResult { ExitCode = 0, Output = "ms-dotnettools.csharp\nbitfoundation.bit" });
+        host.Runner.On(name, "--install-extension", _ => new ProcessResult { ExitCode = 0 });
+        int Installs() => host.Runner.Calls.Count(c => c.Arguments.FirstOrDefault() is "--install-extension");
 
-        var result = await new ProjectSteps(host.Services, project).VsCodeExtensionsAsync(_ => { }, TestContext.CancellationToken);
+        var first = await new ProjectSteps(host.Services, project).VsCodeExtensionsAsync(_ => { }, TestContext.CancellationToken);
 
-        Assert.AreEqual(StepStatus.Succeeded, result.Status, result.Detail);
-        Assert.AreEqual("Installed bit's VS Code extension", result.Title);
+        Assert.AreEqual("Updated bit's VS Code extension", first.Title, "VS Code has one bit didn't install, so it may be of another build.");
         CollectionAssert.AreEqual(new[] { "--install-extension", host.Services.VsCodeExtension, "--force" }, host.Runner.Calls.Single(c => c.Arguments.FirstOrDefault() is "--install-extension").Arguments.ToArray());
 
-        var again = await new ProjectSteps(host.Services, project).VsCodeExtensionsAsync(_ => { }, TestContext.CancellationToken);
+        await new ProjectSteps(host.Services, project).VsCodeExtensionsAsync(_ => { }, TestContext.CancellationToken);
+        Assert.AreEqual(1, Installs(), "The build VS Code has already isn't installed again.");
 
-        Assert.AreEqual(1, host.Runner.Calls.Count(c => c.Arguments.FirstOrDefault() is "--install-extension"), "A current one isn't installed again.");
-        Assert.AreEqual(StepStatus.Skipped, again.Status);
+        File.Delete(host.Services.VsCodeExtension);
+        host.Services.VsCodeExtension = Vsix(host, "0.1.0", build: "a newer build");
+        await new ProjectSteps(host.Services, project).VsCodeExtensionsAsync(_ => { }, TestContext.CancellationToken);
+        Assert.AreEqual(2, Installs(), "A newer bit carries another build of the same version, which VS Code gets.");
     }
 
-    private static string Vsix(TestHost host, string version)
+    private static string Vsix(TestHost host, string version, string build = "")
     {
         var path = Path.Combine(host.Root, "bit.vsix");
 
         using var zip = ZipFile.Open(path, ZipArchiveMode.Create);
         using var writer = new StreamWriter(zip.CreateEntry("extension/package.json").Open());
-        writer.Write($$"""{ "name": "bit", "publisher": "bitfoundation", "version": "{{version}}" }""");
+        writer.Write($$"""{ "name": "bit", "publisher": "bitfoundation", "version": "{{version}}", "description": "{{build}}" }""");
 
         return path;
     }

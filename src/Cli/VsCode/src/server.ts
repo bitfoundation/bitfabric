@@ -30,8 +30,12 @@ export class BitServer implements vscode.Disposable {
     private starting: Promise<string> | undefined;
     private stderr = '';
     private readonly problemEmitter = new vscode.EventEmitter<ServerProblem>();
+    private readonly readyEmitter = new vscode.EventEmitter<string>();
 
     readonly onProblem = this.problemEmitter.event;
+
+    /** Each time bit starts serving, a restart included, with its address. */
+    readonly onReady = this.readyEmitter.event;
 
     constructor(private readonly folder: string, private readonly handle: RequestHandler, private readonly log: vscode.LogOutputChannel) { }
 
@@ -59,6 +63,12 @@ export class BitServer implements vscode.Disposable {
 
             this.process = child;
             let ready = false;
+            const waiting = setTimeout(() => {
+                if (!ready && this.process === child) {
+                    this.stop();
+                    this.fail({ missing: false, detail: `${this.stderr.trim()}\nbit didn't start within a minute.`.trim() }, reject);
+                }
+            }, 60000);
             let buffer = '';
 
             child.stdout?.setEncoding('utf8');
@@ -74,7 +84,9 @@ export class BitServer implements vscode.Disposable {
                     if (message?.bit === 'ready' && typeof message.url === 'string') {
                         this.log.info('bit is serving the pages');
                         ready = true;
+                        clearTimeout(waiting);
                         resolve(message.url);
+                        this.readyEmitter.fire(message.url);
                     } else if (message?.bit === 'request') {
                         this.answer(message as unknown as BitRequest);
                     } else if (line) {
@@ -95,6 +107,8 @@ export class BitServer implements vscode.Disposable {
             });
 
             child.on('exit', code => {
+                clearTimeout(waiting);
+
                 if (this.process !== child) {
                     return;
                 }
@@ -140,6 +154,7 @@ export class BitServer implements vscode.Disposable {
     dispose(): void {
         this.stop();
         this.problemEmitter.dispose();
+        this.readyEmitter.dispose();
     }
 }
 

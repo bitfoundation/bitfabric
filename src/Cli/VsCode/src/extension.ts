@@ -41,14 +41,28 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
         })
     );
 
-    server.url().then(sendState, () => undefined);
+    context.subscriptions.push(server.onReady(sendState));
+    server.url().catch(() => undefined);
 
-    // The bit tab opens by itself once per project, the first time it is opened in a window, and never again on its own.
+    // The bit tab opens by itself once per project, the first time the window that has it is in front, and never again on its own.
     const opened = `opened:${folder.toLowerCase()}`;
+    const openOnce = async () => {
+        if (!context.globalState.get<boolean>(opened)) {
+            await context.globalState.update(opened, true);
+            pages!.openTab();
+        }
+    };
 
-    if (!context.globalState.get<boolean>(opened) && vscode.window.state.focused) {
-        await context.globalState.update(opened, true);
-        pages.openTab();
+    if (vscode.window.state.focused) {
+        await openOnce();
+    } else {
+        const waiting = vscode.window.onDidChangeWindowState(async state => {
+            if (state.focused) {
+                waiting.dispose();
+                await openOnce();
+            }
+        });
+        context.subscriptions.push(waiting);
     }
 }
 

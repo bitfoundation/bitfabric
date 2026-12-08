@@ -36,7 +36,7 @@ public sealed class ExtensionActions(VsCodeHost host, ExtensionProject project)
 
         try
         {
-            var result = await host.RequestAsync("install", new { id = ai.ExtensionId });
+            var result = await host.RequestAsync("install", new { id = ai.ExtensionId }, timeout: TimeSpan.FromMinutes(5));
 
             if (Read(result, "installed") is true)
             {
@@ -83,7 +83,7 @@ public sealed class ExtensionActions(VsCodeHost host, ExtensionProject project)
                 Notify(new($"It's in a new {ai.Name} chat", $"Read it.{change} Press Enter to send it.", BitColor.Info));
                 break;
             case "copied":
-                Notify(new($"Copied, and {ai.Name} is open", $"Paste it into the chat with {host.State.PasteKeys}.{change} Press Enter to send it.", BitColor.Info));
+                Notify(new($"Copied for {ai.Name}", $"Paste it into its chat with {host.State.PasteKeys}.{change} Press Enter to send it.", BitColor.Info));
                 break;
             case "missing":
                 Notify(new($"{ai.Name} isn't installed", "Install it under Pick your AI, or pick another.", BitColor.Warning));

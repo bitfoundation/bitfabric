@@ -107,7 +107,7 @@
                     "type": "string",
                     "default": "",
                     "markdownDescription": "The bit CLI to run, for working on bit itself: an executable, or a `bit.dll` that `dotnet` runs. Leave it empty for the `bit` that `dotnet tool install --global Bit.Cli` installs.",
-                    "scope": "machine-overridable"
+                    "scope": "machine"
                 }
             }
         }

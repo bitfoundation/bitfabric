@@ -71,6 +71,7 @@ export class Pages implements vscode.WebviewViewProvider, vscode.WebviewPanelSer
                 if (message.first) {
                     try {
                         const url = await this.server.url();
+                        this.server.send({ bit: 'theme', kind: message.kind, vars: message.vars });
                         const external = await vscode.env.asExternalUri(vscode.Uri.parse(url + page));
                         await webview.postMessage({ bit: 'src', url: external.toString(true) });
                     } catch {
@@ -182,8 +183,8 @@ function fallback(webview: vscode.Webview, problem: ServerProblem): string {
         ? `<h2>bit isn't installed on this computer yet</h2>
 <p>This folder is a project made with bit Boilerplate. bit, the command line tool that made it, also gets it ready on a new computer and runs these pages.</p>
 <p>Setting it up installs what the project needs, such as .NET, and can take a few minutes.</p>
-<button data-terminal="${escape(install)}">Set up bit and this project</button>
-<p class="small">It runs <code>${escape(install)}</code> in a terminal.</p>`
+<button data-terminal="${escape(install)}">Set up bit and this project</button> <button data-retry>Try again</button>
+<p class="small">It runs <code>${escape(install)}</code> in a terminal. Once it's done, press Try again.</p>`
         : `<h2>bit couldn't open this page</h2>
 <p>Your AI can find out why: copy what bit said below into its chat, or try again.</p>
 <pre>${escape(problem.detail)}</pre>

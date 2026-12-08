@@ -84,11 +84,13 @@ export async function ask(id: string, name: string, prompt: string): Promise<Han
     }
 
     await vscode.env.clipboard.writeText(prompt);
-    await openChat(id);
+    const opened = await openChat(id);
 
     // The AI's chat may cover the bit tab, so VS Code itself says what to do next.
     const paste = process.platform === 'darwin' ? '⌘V' : 'Ctrl+V';
-    vscode.window.showInformationMessage(`The prompt is copied. Paste it into ${name || 'the chat'} with ${paste} and press Enter.`);
+    vscode.window.showInformationMessage(opened
+        ? `The prompt is copied. Paste it into ${name || 'the chat'} with ${paste} and press Enter.`
+        : `The prompt is copied. Open ${name || 'your AI'}'s chat, paste it with ${paste} and press Enter.`);
     return 'copied';
 }
 
