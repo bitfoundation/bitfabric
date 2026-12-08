@@ -4829,7 +4829,7 @@
         <value>Noch keine Aufgabe. Wenn ein Agent an etwas Längerem arbeitet, etwa einer Bereitstellung oder einer neuen Funktion, erscheinen hier seine Schritte und seine Fragen an Sie.</value>
     </data>
     <data name="ProgressVisitorText" xml:space="preserve">
-        <value>Die Aufgaben der Agenten erscheinen nur auf dem Computer, auf dem diese Werkbank läuft.</value>
+        <value>Die Aufgaben der Agenten erscheinen nur auf dem Computer, auf dem diese Werkbank läuft, und bei den Reviewern, die sie einlädt.</value>
     </data>
     <data name="ProgressGroupNeedsYou" xml:space="preserve">
         <value>Wartet auf Sie</value>

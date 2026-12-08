@@ -4829,7 +4829,7 @@
         <value>Aún no hay tareas. Cuando un agente trabaje en algo largo, como un despliegue o una nueva función, sus pasos y sus preguntas para ti aparecerán aquí.</value>
     </data>
     <data name="ProgressVisitorText" xml:space="preserve">
-        <value>Las tareas de los agentes solo se ven en el ordenador donde se ejecuta este banco de trabajo.</value>
+        <value>Las tareas de los agentes solo se ven en el ordenador donde se ejecuta este banco de trabajo y para los revisores que invita.</value>
     </data>
     <data name="ProgressGroupNeedsYou" xml:space="preserve">
         <value>Te necesita</value>

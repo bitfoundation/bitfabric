@@ -4829,7 +4829,7 @@
         <value>还没有任务。当智能体处理较长的工作（例如部署或新功能）时，它的步骤和需要您回答的问题会显示在这里。</value>
     </data>
     <data name="ProgressVisitorText" xml:space="preserve">
-        <value>智能体的任务只在运行此工作台的电脑上显示。</value>
+        <value>智能体的任务只在运行此工作台的电脑上显示，并向它邀请的评审人显示。</value>
     </data>
     <data name="ProgressGroupNeedsYou" xml:space="preserve">
         <value>等您处理</value>

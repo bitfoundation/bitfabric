@@ -4829,7 +4829,7 @@
         <value>No task yet. When an agent works on something long, like a deployment or a new feature, its steps and its questions for you show up here.</value>
     </data>
     <data name="ProgressVisitorText" xml:space="preserve">
-        <value>The agents' tasks show only on the computer this Workbench runs on.</value>
+        <value>The agents' tasks show only on the computer this Workbench runs on, and to the reviewers it invites.</value>
     </data>
     <data name="ProgressGroupNeedsYou" xml:space="preserve">
         <value>Needs you</value>

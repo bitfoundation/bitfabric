@@ -4829,7 +4829,7 @@
         <value>Nog geen taak. Als een agent aan iets langs werkt, zoals een uitrol of een nieuwe functie, verschijnen hier de stappen en de vragen voor jou.</value>
     </data>
     <data name="ProgressVisitorText" xml:space="preserve">
-        <value>De taken van de agents zie je alleen op de computer waarop deze werkbank draait.</value>
+        <value>De taken van de agents zie je alleen op de computer waarop deze werkbank draait, en als beoordelaar die hij uitnodigt.</value>
     </data>
     <data name="ProgressGroupNeedsYou" xml:space="preserve">
         <value>Wacht op jou</value>

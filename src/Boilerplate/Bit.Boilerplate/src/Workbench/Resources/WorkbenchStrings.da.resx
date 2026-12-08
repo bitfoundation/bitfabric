@@ -4829,7 +4829,7 @@
         <value>Ingen opgaver endnu. Når en agent arbejder på noget langvarigt, f.eks. en udrulning eller en ny funktion, vises dens trin og dens spørgsmål til dig her.</value>
     </data>
     <data name="ProgressVisitorText" xml:space="preserve">
-        <value>Agenternes opgaver vises kun på den computer, denne arbejdsbænk kører på.</value>
+        <value>Agenternes opgaver vises kun på den computer, denne arbejdsbænk kører på, og for de anmeldere, den inviterer.</value>
     </data>
     <data name="ProgressGroupNeedsYou" xml:space="preserve">
         <value>Venter på dig</value>

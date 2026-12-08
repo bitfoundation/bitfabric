@@ -4829,7 +4829,7 @@
         <value>Inga uppgifter ännu. När en agent arbetar med något långt, till exempel en driftsättning eller en ny funktion, visas dess steg och dess frågor till dig här.</value>
     </data>
     <data name="ProgressVisitorText" xml:space="preserve">
-        <value>Agenternas uppgifter visas bara på datorn som den här arbetsbänken körs på.</value>
+        <value>Agenternas uppgifter visas bara på datorn som den här arbetsbänken körs på, och för de granskare den bjuder in.</value>
     </data>
     <data name="ProgressGroupNeedsYou" xml:space="preserve">
         <value>Väntar på dig</value>

@@ -4829,7 +4829,7 @@
         <value>Aucune tâche pour l’instant. Quand un agent travaille sur quelque chose de long, comme un déploiement ou une nouvelle fonctionnalité, ses étapes et ses questions pour vous s’affichent ici.</value>
     </data>
     <data name="ProgressVisitorText" xml:space="preserve">
-        <value>Les tâches des agents ne s’affichent que sur l’ordinateur où tourne cet établi.</value>
+        <value>Les tâches des agents ne s’affichent que sur l’ordinateur où tourne cet établi, et pour les réviseurs qu’il invite.</value>
     </data>
     <data name="ProgressGroupNeedsYou" xml:space="preserve">
         <value>Attend votre réponse</value>

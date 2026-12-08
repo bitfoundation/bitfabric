@@ -4829,7 +4829,7 @@
         <value>لا توجد مهمة بعد. عندما يعمل وكيل على شيء طويل، مثل نشر أو ميزة جديدة، تظهر هنا خطواته وأسئلته لك.</value>
     </data>
     <data name="ProgressVisitorText" xml:space="preserve">
-        <value>لا تظهر مهام الوكلاء إلا على الحاسوب الذي تعمل عليه منضدة العمل هذه.</value>
+        <value>لا تظهر مهام الوكلاء إلا على الحاسوب الذي تعمل عليه منضدة العمل هذه، وللمراجعين المدعوين إليها.</value>
     </data>
     <data name="ProgressGroupNeedsYou" xml:space="preserve">
         <value>بحاجة إليك</value>
