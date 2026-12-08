@@ -3,7 +3,12 @@
 <section class="settings" aria-labelledby="settings-title">
     <h2 id="settings-title">Settings</h2>
     <div class="row">
-        <BitToggle Label="Help improve bit" Value="IsOn" ValueChanged="Toggle" Disabled="CanChange is false" />
+        <BitToggle Label="Send bit's error reports" Value="IsOn" ValueChanged="Toggle" Disabled="CanChange is false" />
         <p class="note">@Note</p>
     </div>
+    <p class="about">
+        @(Project.TemplateVersion is { } version ? $"bit Boilerplate {version}" : "bit Boilerplate"), made by the bit platform team.
+        <BitButton Variant="BitVariant.Text" OnClick="@(() => Actions.OpenAsync("https://bitfabric.co"))">bitfabric.co</BitButton>
+        <BitButton Variant="BitVariant.Text" OnClick="@(() => Actions.OpenAsync("https://github.com/bitfoundation/bitfabric/tree/main/src/Cli#what-it-changes-on-your-machine"))">What bit set up on this computer</BitButton>
+    </p>
 </section>

@@ -41,7 +41,8 @@ public sealed record TelemetryDecision(TelemetryLevel Level, bool LogOnly, strin
     /// What a run sends, from the most specific choice to the least: the variables that turn every tool's telemetry off (but not
     /// DOTNET_CLI_TELEMETRY_OPTOUT when bit set it for a .NET SDK it installed),
     /// then <c>BIT_CLI_TELEMETRY</c>, then the setting of the project <paramref name="folder"/> belongs to (See
-    /// <see cref="ProjectSettings"/>), then the user's own (<c>bit telemetry</c>), then the default, error reports.
+    /// <see cref="ProjectSettings"/>), then the user's own (<c>bit telemetry</c>), then the default, error reports; and
+    /// <see cref="MaxVariable"/> caps whichever decides.
     /// </summary>
     /// <param name="canSend">Whether this build has anywhere to send telemetry (See <see cref="BuildInfo.CanSendTelemetry"/>).</param>
     /// <param name="folder">The folder the command works in; null for none, which leaves any project's setting out.</param>

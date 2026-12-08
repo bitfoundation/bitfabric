@@ -4,6 +4,15 @@ h2 {
     font-weight: 600;
 }
 
+.about {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin: 1.5rem 0 0;
+    color: var(--bit-clr-fg-sec);
+    font-size: 0.9em;
+}
+
 .note {
     margin: 0.25rem 0 0;
     color: var(--bit-clr-fg-sec);

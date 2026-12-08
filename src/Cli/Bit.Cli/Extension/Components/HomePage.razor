@@ -8,16 +8,7 @@
         <img src="images/bit.svg" alt="bit" class="mark" />
         <div>
             <h1>@Project.Name</h1>
-            <span class="facts">
-                @if (Project.TemplateVersion is { } version)
-                {
-                    <span>bit Boilerplate @version</span>
-                }
-                @if (Project.Branch is { } branch)
-                {
-                    <span><BitIcon IconName="@BitIconName.BranchFork2" Size="BitSize.Small" />@branch</span>
-                }
-            </span>
+            <span class="facts">Made with bit Boilerplate</span>
         </div>
     </header>
 

@@ -8,7 +8,14 @@
             <p>
                 @if (Ai is { } ai)
                 {
-                    <text>Ask puts the words in a new @ai.Name chat, and nothing is sent until you press Enter. Change the ones marked Example to what you need.</text>
+                    @if (ai.CanFill)
+                    {
+                        <text>Ask puts the words in a new @ai.Name chat, and nothing is sent until you press Enter. Change the ones marked Example to what you need.</text>
+                    }
+                    else
+                    {
+                        <text>Ask copies the words and opens @ai.Name: paste them with @State.PasteKeys and press Enter. Change the ones marked Example to what you need.</text>
+                    }
                 }
                 else
                 {

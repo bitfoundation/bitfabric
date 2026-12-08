@@ -16,6 +16,8 @@ export type RequestHandler = (request: BitRequest) => Promise<unknown>;
 export interface ServerProblem {
     /** No bit on this computer, as opposed to a bit that couldn't serve the pages. */
     missing: boolean;
+    /** A bit from before it served these pages: the installed one, or the older one a project's template version runs. */
+    old?: boolean;
     detail: string;
 }
 
@@ -37,11 +39,6 @@ export class BitServer implements vscode.Disposable {
     url(): Promise<string> {
         this.starting ??= this.start();
         return this.starting;
-    }
-
-    restart(): Promise<string> {
-        this.stop();
-        return this.url();
     }
 
     send(message: object): void {
@@ -104,7 +101,8 @@ export class BitServer implements vscode.Disposable {
 
                 this.process = undefined;
                 this.starting = undefined;
-                this.fail({ missing: false, detail: (this.stderr.trim() || `bit ended with exit code ${code}`) }, ready ? undefined : reject);
+                const detail = this.stderr.trim() || `bit ended with exit code ${code}`;
+                this.fail({ missing: false, old: /Unrecognized command or argument 'extension'/.test(detail), detail }, ready ? undefined : reject);
             });
         });
     }
@@ -128,7 +126,7 @@ export class BitServer implements vscode.Disposable {
         this.send({ bit: 'response', id: request.id, result: result ?? null });
     }
 
-    private stop(): void {
+    stop(): void {
         const child = this.process;
         this.process = undefined;
         this.starting = undefined;

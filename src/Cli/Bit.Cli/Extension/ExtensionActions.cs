@@ -41,7 +41,7 @@ public sealed class ExtensionActions(VsCodeHost host, ExtensionProject project)
             if (Read(result, "installed") is true)
             {
                 project.PickedAi = ai.Key;
-                Notify(new($"{ai.Name} is installed", $"Sign in to it with {ai.Account} when it asks.", BitColor.Success));
+                Notify(new($"{ai.Name} is installed", "Sign in to it when it asks.", BitColor.Success));
             }
             else
             {
@@ -74,7 +74,7 @@ public sealed class ExtensionActions(VsCodeHost host, ExtensionProject project)
             return;
         }
 
-        var result = await host.RequestAsync("ask", new { ai = ai.Key, id = ai.ExtensionId, prompt });
+        var result = await host.RequestAsync("ask", new { ai = ai.Key, id = ai.ExtensionId, name = ai.Name, prompt });
         var change = isExample ? " Change it to what you need, then" : "";
 
         switch (ReadString(result, "how"))

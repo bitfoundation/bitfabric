@@ -86,7 +86,7 @@ async function handle(request: BitRequest, pages: Pages): Promise<unknown> {
 
     switch (request.method) {
         case 'ask':
-            return { how: await ai.ask(text('id'), text('prompt')) };
+            return { how: await ai.ask(text('id'), text('name'), text('prompt')) };
         case 'openChat':
             return { opened: await ai.openChat(text('id')) };
         case 'install':

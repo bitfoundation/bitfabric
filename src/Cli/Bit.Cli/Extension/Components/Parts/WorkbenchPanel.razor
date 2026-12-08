@@ -28,20 +28,22 @@
         @foreach (var workbench in workbenches)
         {
             var tasks = TasksOf(workbench);
+            var boards = workbench.Boards.Where(b => b.Kind is not "guide").ToList();
+            var guides = workbench.Boards.Count - boards.Count;
 
             <article class="workbench @(workbench.IsThisFolder || workbenches.Count == 1 ? null : "other")">
-                <div class="head">
+                <div class="head" title="@workbench.Address">
                     <BitIcon IconName="@BitIconName.ViewDashboard" />
                     <span class="name">@workbench.Name</span>
-                    @if (workbench.Branch is { } branch)
+                    @if (workbenches.Count > 1 && workbench.Branch is { } branch)
                     {
                         <span class="branch"><BitIcon IconName="@BitIconName.BranchFork2" />@branch</span>
                     }
-                    @if (workbench.IsThisFolder)
+                    @if (workbenches.Count > 1 && workbench.IsThisFolder)
                     {
                         <span class="tag">This folder</span>
                     }
-                    <span class="address">@workbench.Address</span>
+                    <span class="state">Running</span>
                 </div>
                 <div class="links">
                     <BitButton Variant="BitVariant.Text" OnClick="() => Open(workbench, PagesPath)">Pages</BitButton>
@@ -66,11 +68,12 @@
                     </ul>
                 }
 
-                @if (workbench.Boards.Count > 0)
+
+                @if (boards.Count > 0)
                 {
-                    <h3>Boards <span class="count">@workbench.Boards.Count</span></h3>
+                    <h3>Boards <span class="count">@boards.Count</span></h3>
                     <ul class="rows">
-                        @foreach (var board in workbench.Boards.Take(Compact ? 5 : 8))
+                        @foreach (var board in boards.Take(Compact ? 5 : 8))
                         {
                             <li>
                                 <button type="button" class="row" @onclick="() => Open(workbench, BoardsPath + board.Id)">
@@ -86,9 +89,17 @@
                     </ul>
                 }
 
+                @if (guides > 0)
+                {
+                    <BitButton Variant="BitVariant.Text" IconName="@BitIconName.Library" OnClick="() => Open(workbench, BoardsPath)">
+                        @guides guides to how your project works, made by bit
+                    </BitButton>
+                }
+
                 @if (workbench.Pages.Count > 0)
                 {
                     <h3>Pages <span class="count">@workbench.Pages.Count</span></h3>
+                    <p class="hint">Samples came with your project to show what it can do, and your AI removes them when you ask. The pages it designs for you show up here too.</p>
                     <ul class="rows">
                         @foreach (var item in workbench.Pages.Take(Compact ? 5 : 8))
                         {

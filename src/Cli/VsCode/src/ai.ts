@@ -16,8 +16,14 @@ interface AiWay {
  */
 const ways: Record<string, AiWay> = {
     'anthropic.claude-code': {
+        // Its documented command, which VS Code runs without the confirmation its own link asks for.
         fill: async prompt => {
-            await vscode.env.openExternal(vscode.Uri.parse(`${vscode.env.uriScheme}://anthropic.claude-code/open?prompt=${encodeURIComponent(prompt)}`));
+            if (await has('claude-vscode.sidebar.open')) {
+                await vscode.commands.executeCommand('claude-vscode.sidebar.open', { prompt });
+            } else {
+                await vscode.env.openExternal(vscode.Uri.parse(`${vscode.env.uriScheme}://anthropic.claude-code/open?prompt=${encodeURIComponent(prompt)}`));
+            }
+
             return true;
         },
         open: ['claude-vscode.sidebar.open', 'claude-vscode.editor.open']
@@ -61,7 +67,7 @@ export function isInstalled(id: string): boolean {
     return vscode.extensions.getExtension(id) !== undefined;
 }
 
-export async function ask(id: string, prompt: string): Promise<Handed> {
+export async function ask(id: string, name: string, prompt: string): Promise<Handed> {
     if (!isInstalled(id)) {
         return 'missing';
     }
@@ -79,6 +85,10 @@ export async function ask(id: string, prompt: string): Promise<Handed> {
 
     await vscode.env.clipboard.writeText(prompt);
     await openChat(id);
+
+    // The AI's chat may cover the bit tab, so VS Code itself says what to do next.
+    const paste = process.platform === 'darwin' ? '⌘V' : 'Ctrl+V';
+    vscode.window.showInformationMessage(`The prompt is copied. Paste it into ${name || 'the chat'} with ${paste} and press Enter.`);
     return 'copied';
 }
 
@@ -88,7 +98,8 @@ export async function openChat(id: string): Promise<boolean> {
     for (const command of ways[id]?.open ?? []) {
         if (await has(command)) {
             try {
-                await vscode.commands.executeCommand(command);
+                // An AI that is still starting can take long to open its chat; the user sees it open either way.
+                await Promise.race([vscode.commands.executeCommand(command), new Promise(resolve => setTimeout(resolve, 3000))]);
                 return true;
             } catch {
                 // The next one.

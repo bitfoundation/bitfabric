@@ -55,9 +55,17 @@
     --bit-Button-gap: 6px;
 }
 
-:root[data-vscode].vscode-high-contrast,
-:root[data-vscode].vscode-high-contrast-light {
+/* High contrast themes leave buttons without a fill of their own, so the accent is the theme's own contrasting border color. */
+:root[data-vscode][bit-theme].vscode-high-contrast,
+:root[data-vscode][bit-theme].vscode-high-contrast-light {
     --x-surface: transparent;
+    --x-accent: var(--vscode-contrastActiveBorder, var(--vscode-focusBorder, var(--x-fg)));
+    --x-accent-text: var(--vscode-textLink-foreground, var(--x-fg));
+    --x-accent-soft: transparent;
+    --bit-clr-pri: var(--x-accent);
+    --bit-clr-pri-hover: var(--x-accent);
+    --bit-clr-pri-active: var(--x-accent);
+    --bit-clr-pri-text: var(--x-bg);
     --bit-clr-brd-sec: var(--vscode-contrastBorder, var(--x-fg));
 }
 

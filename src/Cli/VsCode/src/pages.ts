@@ -10,7 +10,7 @@ const tabType = 'bit.tab';
  */
 export class Pages implements vscode.WebviewViewProvider, vscode.WebviewPanelSerializer, vscode.Disposable {
     private tab: vscode.WebviewPanel | undefined;
-    private readonly webviews = new Set<vscode.Webview>();
+    private readonly webviews = new Map<vscode.Webview, 'home' | 'side'>();
     private readonly disposables: vscode.Disposable[] = [];
     private problem: ServerProblem | undefined;
 
@@ -18,7 +18,7 @@ export class Pages implements vscode.WebviewViewProvider, vscode.WebviewPanelSer
         this.disposables.push(server.onProblem(problem => {
             this.problem = problem;
 
-            for (const webview of this.webviews) {
+            for (const webview of this.webviews.keys()) {
                 webview.html = fallback(webview, problem);
             }
         }));
@@ -44,11 +44,11 @@ export class Pages implements vscode.WebviewViewProvider, vscode.WebviewPanelSer
     async restart(): Promise<void> {
         this.problem = undefined;
 
-        for (const webview of this.webviews) {
-            webview.html = shell(webview, '');
-        }
+        this.server.stop();
 
-        await this.server.restart().catch(() => undefined);
+        for (const [webview, page] of this.webviews) {
+            webview.html = shell(webview, page);
+        }
     }
 
     private adoptTab(panel: vscode.WebviewPanel): void {
@@ -60,7 +60,7 @@ export class Pages implements vscode.WebviewViewProvider, vscode.WebviewPanelSer
 
     private show(webview: vscode.Webview, page: 'home' | 'side', onDidDispose: vscode.Event<void>): void {
         webview.options = options(this.extensionUri);
-        this.webviews.add(webview);
+        this.webviews.set(webview, page);
         webview.html = this.problem ? fallback(webview, this.problem) : shell(webview, page);
 
         const listening = webview.onDidReceiveMessage(async message => {
@@ -77,6 +77,9 @@ export class Pages implements vscode.WebviewViewProvider, vscode.WebviewPanelSer
                         // onProblem shows why.
                     }
                 }
+            } else if (message?.bit === 'copy' && typeof message.text === 'string') {
+                await vscode.env.clipboard.writeText(message.text);
+                vscode.window.showInformationMessage("Copied. Paste it into your AI's chat and press Enter.");
             } else if (message?.bit === 'retry') {
                 await this.restart();
             } else if (message?.bit === 'terminal' && typeof message.command === 'string') {
@@ -169,7 +172,13 @@ function fallback(webview: vscode.Webview, problem: ServerProblem): string {
     const escape = (text: string) => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
     const install = 'dotnet tool install --global Bit.Cli --prerelease; bit setup';
 
-    const body = problem.missing
+    const upgrade = 'Upgrade this project to the newest bit Boilerplate, keeping our own changes.';
+    const body = problem.old
+        ? `<h2>This page needs a newer bit</h2>
+<p>The page comes from bit, the command line tool that made this project, and the bit this project runs is older than this extension.</p>
+<p>Update bit on this computer. If that isn't enough, the project itself is on an older bit Boilerplate: ask your AI to upgrade it.</p>
+<button data-terminal="bit update">Update bit</button> <button data-copy="${escape(upgrade)}">Copy the upgrade prompt</button> <button data-retry>Try again</button>`
+        : problem.missing
         ? `<h2>bit isn't installed on this computer yet</h2>
 <p>This folder is a project made with bit Boilerplate. bit, the command line tool that made it, also gets it ready on a new computer and runs these pages.</p>
 <p>Setting it up installs what the project needs, such as .NET, and can take a few minutes.</p>
@@ -201,6 +210,7 @@ ${body}
 const vscode = acquireVsCodeApi();
 document.querySelectorAll('[data-terminal]').forEach(b => b.addEventListener('click', () => vscode.postMessage({ bit: 'terminal', command: b.dataset.terminal })));
 document.querySelectorAll('[data-retry]').forEach(b => b.addEventListener('click', () => vscode.postMessage({ bit: 'retry' })));
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => vscode.postMessage({ bit: 'copy', text: b.dataset.copy })));
 </script>
 </body>
 </html>`;

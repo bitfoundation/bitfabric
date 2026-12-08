@@ -16,7 +16,7 @@ public partial class SettingsPanel
         : CanChange is false
             ? $"Off: {Decision.Reason} turns it off on this computer."
             : IsOn
-                ? "Sends bit's error reports from this project: which step failed and why, never names, paths or file contents. Off, nothing is sent from this project, by these pages or by any bit command run in it."
+                ? "When something in bit fails, bit tells the people who make it which step failed and why: error codes and versions, never your code, your data, names or paths. Off, nothing is sent from this project, by these pages or by any bit command run in it."
                 : "Off: nothing is sent from this project, by these pages or by any bit command run in it.";
 
     private void Toggle(bool on)
