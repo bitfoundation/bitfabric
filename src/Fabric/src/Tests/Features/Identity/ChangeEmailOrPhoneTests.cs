@@ -75,8 +75,10 @@ public class ChangeEmailOrPhoneTests : AppPageTest
         await BitOtpInputUtils.FillOtpInputs(FormOf(passwordPage, AppStrings.EmailTokenConfirmButtonText), changeEmailCode.Token == "000000" ? "111111" : "000000");
         await Eventually(async () => (await ReadUser(server, user.Id)).AccessFailedCount == before.AccessFailedCount + 1, "A wrong code wasn't counted.");
 
-        // The right code moves the account onto the new address and signs her devices out at their next refresh.
-        await BitOtpInputUtils.FillOtpInputs(FormOf(passwordPage, AppStrings.EmailTokenConfirmButtonText), changeEmailCode.Token!);
+        // The right code moves the account onto the new address and signs her devices out at their next refresh. It's pasted,
+        // as from the e-mail: written over the rejected code, BitOtpInput drops a character of a code that starts or ends with
+        // the one its box held (https://github.com/bitfoundation/bitplatform/issues/15691).
+        await PasteCode(FormOf(passwordPage, AppStrings.EmailTokenConfirmButtonText), changeEmailCode.Token!);
         await Eventually(async () => (await ReadUser(server, user.Id)) is { EmailConfirmed: true } after
             && string.Equals(after.Email, newEmail, StringComparison.OrdinalIgnoreCase)
             && after.SecurityStamp != before.SecurityStamp, "The account didn't move onto the new address, or her devices stay signed in.");
@@ -114,6 +116,26 @@ public class ChangeEmailOrPhoneTests : AppPageTest
 
     /// <summary>The form whose button reads <paramref name="submitButtonText"/>: every code box on the page looks alike.</summary>
     private static ILocator FormOf(IPage page, string submitButtonText) => page.Locator("form", new() { Has = page.GetByRole(AriaRole.Button, new() { Name = submitButtonText }) });
+
+    /// <summary>Pastes <paramref name="code"/> into the first code box in <paramref name="scope"/>.</summary>
+    private async Task PasteCode(ILocator scope, string code)
+    {
+        var firstInput = scope.Locator(".bit-otp-inp").First;
+
+        // While the code before it is checked, the boxes are read-only and drop a paste.
+        await Expect(firstInput).ToBeEditableAsync();
+
+        await firstInput.EvaluateAsync("""
+            (input, code) => {
+                const data = new DataTransfer();
+                data.setData('text/plain', code);
+                const paste = new ClipboardEvent('paste', { bubbles: true, cancelable: true });
+                // Firefox gives an event constructed with clipboardData an empty one of its own.
+                Object.defineProperty(paste, 'clipboardData', { value: data });
+                input.dispatchEvent(paste);
+            }
+            """, code);
+    }
 
     private static async Task FillPhoneNumber(ILocator phoneInput, string phoneNumber)
     {
