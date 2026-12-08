@@ -4,7 +4,8 @@ namespace Bit.Fabric.Tests.Features.Identity;
 /// A user moves her account onto a phone number, then onto another e-mail address, from the account section, and signs in
 /// through each. Each move takes two proofs: a step-up code sent to what she already holds, and a code sent to what she
 /// claims. A wrong code counts against her like a wrong password, another account's address is refused, and the move
-/// signs her other devices out.
+/// signs her out of every device. Each sign-in after a move is on another device, as the app signs the one that made it
+/// out at a moment of its own choosing.
 /// </summary>
 [TestClass, TestCategory("UITest"), Retry(2)]
 public class ChangeEmailOrPhoneTests : AppPageTest
@@ -31,72 +32,108 @@ public class ChangeEmailOrPhoneTests : AppPageTest
         await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Submit }).ClickAsync();
 
         var stepUpByEmail = await server.WaitForCapturedEmail(user.Email, e => e.Kind is CapturedEmailKind.ElevatedAccess, cancellationToken);
-        await BitOtpInputUtils.FillOtpInputs(StepUpPrompt, stepUpByEmail.Token!);
+        await BitOtpInputUtils.FillOtpInputs(StepUpPrompt(Page), stepUpByEmail.Token!);
 
         // ...and the code texted to the number goes in the Phone tab's own form.
         var changePhoneCode = await NextTextedCode(server, phoneNumber, textedBefore);
-        await BitOtpInputUtils.FillOtpInputs(FormOf(AppStrings.PhoneTokenConfirmButtonText), changePhoneCode);
+        await BitOtpInputUtils.FillOtpInputs(FormOf(Page, AppStrings.PhoneTokenConfirmButtonText), changePhoneCode);
         await Eventually(async () => (await ReadUser(server, user.Id)).PhoneNumberConfirmed, "The number never became the account's.");
 
         // The number signs her in now, with the code texted to it.
-        await SignOut();
-        await Page.GoToInApp(PageUrls.SignIn);
-        await Page.GetByRole(AriaRole.Tab, new() { Name = AppStrings.Phone, Exact = true }).ClickAsync();
-        await FillPhoneNumber(Page.GetByPlaceholder(AppStrings.PhoneNumberPlaceholder), phoneNumber);
+        await using var phoneDevice = await NewBrowserContext(server);
+        var phonePage = await OpenSignInPage(phoneDevice, server);
+        await phonePage.GetByRole(AriaRole.Tab, new() { Name = AppStrings.Phone, Exact = true }).ClickAsync();
+        await FillPhoneNumber(phonePage.GetByPlaceholder(AppStrings.PhoneNumberPlaceholder), phoneNumber);
 
         textedBefore = TextedCount(server);
-        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.SendOtpButtonText }).ClickAsync();
-        await BitOtpInputUtils.FillOtpInputs(Page, await NextTextedCode(server, phoneNumber, textedBefore));
-        await Expect(Page).Not.ToHaveURLAsync(SignInPageUrl);
+        await phonePage.GetByRole(AriaRole.Button, new() { Name = AppStrings.SendOtpButtonText }).ClickAsync();
+        await BitOtpInputUtils.FillOtpInputs(phonePage, await NextTextedCode(server, phoneNumber, textedBefore));
+        await Expect(phonePage).Not.ToHaveURLAsync(SignInPageUrl);
+
+        // That sign-in proved the number, so it starts with the step-up; her password doesn't, and the change below asks again.
+        await using var passwordDevice = await NewBrowserContext(server);
+        var passwordPage = await passwordDevice.NewPageAsync();
+        await user.SignIn(passwordPage, server);
 
         // The e-mail address. Another account's address is refused, and she is told so. The step-up code it asks for first
         // is read from the text message, which only reaches her because the number became one of her identifiers.
-        await Page.GoToInApp(AccountSectionUrl);
-        await Page.GetByRole(AriaRole.Tab, new() { Name = AppStrings.Email, Exact = true }).ClickAsync();
-        await Page.GetByPlaceholder(AppStrings.NewEmailPlaceholder).FillEnsuringStable(someoneElse.Email);
+        await passwordPage.GoToInApp(AccountSectionUrl);
+        await passwordPage.GetByRole(AriaRole.Tab, new() { Name = AppStrings.Email, Exact = true }).ClickAsync();
+        await passwordPage.GetByPlaceholder(AppStrings.NewEmailPlaceholder).FillEnsuringStable(someoneElse.Email);
 
         textedBefore = TextedCount(server);
-        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Submit }).ClickAsync();
-        await BitOtpInputUtils.FillOtpInputs(StepUpPrompt, await NextTextedCode(server, phoneNumber, textedBefore));
-        await Expect(BitSnackBarUtils.GetSnackBar(Page, AppStrings.DuplicateEmailOrPhoneNumber)).ToBeVisibleAsync();
+        await passwordPage.GetByRole(AriaRole.Button, new() { Name = AppStrings.Submit }).ClickAsync();
+        await BitOtpInputUtils.FillOtpInputs(StepUpPrompt(passwordPage), await NextTextedCode(server, phoneNumber, textedBefore));
+        await Expect(BitSnackBarUtils.GetSnackBar(passwordPage, AppStrings.DuplicateEmailOrPhoneNumber)).ToBeVisibleAsync();
 
         // Her own new address gets a code; a wrong one counts against her like a wrong password, so it can't be guessed.
-        await Page.GetByPlaceholder(AppStrings.NewEmailPlaceholder).FillEnsuringStable(newEmail);
-        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Submit }).ClickAsync();
+        await passwordPage.GetByPlaceholder(AppStrings.NewEmailPlaceholder).FillEnsuringStable(newEmail);
+        await passwordPage.GetByRole(AriaRole.Button, new() { Name = AppStrings.Submit }).ClickAsync();
         var changeEmailCode = await server.WaitForCapturedEmail(newEmail, e => e.Kind is CapturedEmailKind.EmailToken, cancellationToken);
 
         var before = await ReadUser(server, user.Id);
-        await BitOtpInputUtils.FillOtpInputs(FormOf(AppStrings.EmailTokenConfirmButtonText), changeEmailCode.Token == "000000" ? "111111" : "000000");
+        await BitOtpInputUtils.FillOtpInputs(FormOf(passwordPage, AppStrings.EmailTokenConfirmButtonText), changeEmailCode.Token == "000000" ? "111111" : "000000");
         await Eventually(async () => (await ReadUser(server, user.Id)).AccessFailedCount == before.AccessFailedCount + 1, "A wrong code wasn't counted.");
 
-        // The right code moves the account onto the new address and signs her other devices out at their next refresh.
-        await BitOtpInputUtils.FillOtpInputs(FormOf(AppStrings.EmailTokenConfirmButtonText), changeEmailCode.Token!);
+        // Pasted, as typing over the rejected code drops a digit (https://github.com/bitfoundation/bitplatform/issues/15691).
+        await PasteCode(FormOf(passwordPage, AppStrings.EmailTokenConfirmButtonText), changeEmailCode.Token!);
         await Eventually(async () => (await ReadUser(server, user.Id)) is { EmailConfirmed: true } after
             && string.Equals(after.Email, newEmail, StringComparison.OrdinalIgnoreCase)
-            && after.SecurityStamp != before.SecurityStamp, "The account didn't move onto the new address, or her other devices stay signed in.");
+            && after.SecurityStamp != before.SecurityStamp, "The account didn't move onto the new address, or her devices stay signed in.");
 
         // The magic link mailed to the new address signs her in.
-        await SignOut();
-        await Page.GoToInApp(PageUrls.SignIn);
+        await using var magicLinkDevice = await NewBrowserContext(server);
+        var magicLinkPage = await OpenSignInPage(magicLinkDevice, server);
 
-        var emailAccepted = Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.SendMagicLinkButtonText });
-        await Page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(newEmail, until: () => emailAccepted.IsEnabledAsync());
+        var emailAccepted = magicLinkPage.GetByRole(AriaRole.Button, new() { Name = AppStrings.SendMagicLinkButtonText });
+        await magicLinkPage.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(newEmail, until: () => emailAccepted.IsEnabledAsync());
         await emailAccepted.ClickAsync();
 
         var magicLink = await server.WaitForCapturedEmail(newEmail, e => e.Kind is CapturedEmailKind.Otp, cancellationToken);
-        await Page.GotoAsync(new Uri(server.WebAppAddress, magicLink.Link!.PathAndQuery).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
-        await Expect(Page).Not.ToHaveURLAsync(SignInPageUrl);
+        await magicLinkPage.GotoAsync(new Uri(server.WebAppAddress, magicLink.Link!.PathAndQuery).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Expect(magicLinkPage).Not.ToHaveURLAsync(SignInPageUrl);
     }
 
     private static string AccountSectionUrl => $"{PageUrls.Settings}/{PageUrls.SettingsSections.Account}";
 
     private static Regex SignInPageUrl => new(Regex.Escape(PageUrls.SignIn), RegexOptions.IgnoreCase);
 
+    private static async Task<IPage> OpenSignInPage(IBrowserContext device, AppTestServer server)
+    {
+        var page = await device.NewPageAsync();
+        await page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.SignIn).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+
+        // Pre-rendered, the form is on screen before the app listens to it.
+        await page.WaitForBlazorInteractive();
+
+        return page;
+    }
+
     /// <summary>The dialog that asks for the step-up code.</summary>
-    private ILocator StepUpPrompt => Page.Locator(".bit-mdl", new() { Has = Page.Locator(".bit-otp-inp") });
+    private static ILocator StepUpPrompt(IPage page) => page.Locator(".bit-mdl", new() { Has = page.Locator(".bit-otp-inp") });
 
     /// <summary>The form whose button reads <paramref name="submitButtonText"/>: every code box on the page looks alike.</summary>
-    private ILocator FormOf(string submitButtonText) => Page.Locator("form", new() { Has = Page.GetByRole(AriaRole.Button, new() { Name = submitButtonText }) });
+    private static ILocator FormOf(IPage page, string submitButtonText) => page.Locator("form", new() { Has = page.GetByRole(AriaRole.Button, new() { Name = submitButtonText }) });
+
+    /// <summary>Pastes <paramref name="code"/> into the first code box in <paramref name="scope"/>.</summary>
+    private async Task PasteCode(ILocator scope, string code)
+    {
+        var firstInput = scope.Locator(".bit-otp-inp").First;
+
+        // While the code before it is checked, the boxes are read-only and drop a paste.
+        await Expect(firstInput).ToBeEditableAsync();
+
+        await firstInput.EvaluateAsync("""
+            (input, code) => {
+                const data = new DataTransfer();
+                data.setData('text/plain', code);
+                const paste = new ClipboardEvent('paste', { bubbles: true, cancelable: true });
+                // Firefox gives an event constructed with clipboardData an empty one of its own.
+                Object.defineProperty(paste, 'clipboardData', { value: data });
+                input.dispatchEvent(paste);
+            }
+            """, code);
+    }
 
     private static async Task FillPhoneNumber(ILocator phoneInput, string phoneNumber)
     {
@@ -164,15 +201,5 @@ public class ChangeEmailOrPhoneTests : AppPageTest
 
             await Task.Delay(TimeSpan.FromMilliseconds(250));
         }
-    }
-
-    private async Task SignOut()
-    {
-        await AppMenuUtils.ClickItem(Page, AppStrings.SignOut);
-
-        // The confirmation's button has the menu item's name, so it is looked for in the confirmation.
-        await Page.GetByRole(AriaRole.Alertdialog, new() { Name = AppStrings.SignOut }).GetByRole(AriaRole.Button, new() { Name = AppStrings.SignOut, Exact = true }).ClickAsync();
-
-        await Expect(Page.Locator("header").GetByRole(AriaRole.Button, new() { Name = AppStrings.SignIn, Exact = true }).First).ToBeVisibleAsync();
     }
 }

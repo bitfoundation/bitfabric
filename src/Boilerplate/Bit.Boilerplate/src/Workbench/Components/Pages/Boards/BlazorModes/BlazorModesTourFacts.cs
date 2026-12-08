@@ -65,7 +65,7 @@ public static class BlazorModesTourFacts
                 ["WebAssembly standalone", "in the browser, from Client.Web's `index.html` on any static host", "yes, with the service worker", "production on the web, with no .NET web server"],
                 ["Blazor Hybrid", "in the app, drawn in a WebView", "its files are on the device", "the Android, iOS, Windows and macOS apps"]
             ]),
-            new GuideText("The demos run Blazor Auto at [todo.bitfabric.co](https://todo.bitfabric.co/), [adminpanel.bitfabric.co](https://adminpanel.bitfabric.co/) and [sales.bitfabric.co](https://sales.bitfabric.co/)."),
+            new GuideText("The demos run Blazor Auto at [todo.bitfabric.co](https://todo.bitfabric.co/), [adminpanel.bitfabric.co](https://adminpanel.bitfabric.co/dashboard) and [sales.bitfabric.co](https://sales.bitfabric.co/)."),
             new GuideCallout(false, "What to run in production", $"`{BlazorModesFacts.DeployedBlazorMode}`, as `appsettings.json` has it, or WebAssembly standalone on a static host; Blazor Hybrid for the native apps."),
             //#if (aspire == true)
             new GuideText("The WebAssembly app runs on the interpreter. `cd-template.yml` carries a commented step that compiles it ahead of time: `bit aot-profile` runs Client.Web in a headless browser and lists the methods it ran, and the build compiles those (`WasmAotProfilePath`). What runs in the browser then runs compiled, faster than on the interpreter, for a bigger download."),
@@ -157,7 +157,7 @@ public static class BlazorModesTourFacts
                 "`AlwaysPrerender` fetches the pre-rendered page on every load: the WebAssembly runtime can take a while on low-end phones, so a refresh or a new page shows the server's HTML meanwhile. It costs a pre-render on every load, which response caching cuts down."),
             new GuideCallout(true, "Match it to PrerenderEnabled", "`NoPrerender` goes with pre-rendering off. With `PrerenderEnabled: true`, choose `InitialPrerender` or `AlwaysPrerender`, or an installed user gets the shell without the pre-rendered page."),
             new GuideCallout(false, "Under Blazor Server and Auto", "The mode holds there too. A page with a Server or Auto component holds the ticket its circuit starts with, which ASP.NET Core lets live 5 minutes after the page is rendered. The app's tickets never expire (`NonExpiringCircuitTickets` in Server.Web), so a page the worker kept starts its circuit however old it is."),
-            new GuideText("Try each on its demo: [FullOffline](https://todo-offline.bitfabric.co/offline-todo), [NoPrerender](https://adminpanel.bitfabric.co/), [InitialPrerender](https://todo.bitfabric.co/), [AlwaysPrerender](https://sales.bitfabric.co/).")
+            new GuideText("Try each on its demo: [FullOffline](https://todo-offline.bitfabric.co/offline-todo), [NoPrerender](https://adminpanel.bitfabric.co/dashboard), [InitialPrerender](https://todo.bitfabric.co/), [AlwaysPrerender](https://sales.bitfabric.co/).")
         ],
         new("switch", "You turn PrerenderEnabled on for SEO. What else do you change?",
         [

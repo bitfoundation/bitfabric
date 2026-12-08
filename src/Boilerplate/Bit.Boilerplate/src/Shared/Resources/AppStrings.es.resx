@@ -827,6 +827,9 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="TfaConfigureAutAppVerifyButtonText" xml:space="preserve">
     <value>Verificar</value>
   </data>
+  <data name="TfaConfigureAutAppShowKeyButtonText" xml:space="preserve">
+    <value>Mostrar el código QR y la clave</value>
+  </data>
   <data name="TfaRecoveryCodesHeader" xml:space="preserve">
     <value>Recuperación</value>
   </data>
@@ -1033,9 +1036,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="AdminPanel" xml:space="preserve">
     <value>Panel de administración</value>
   </data>
-  <data name="Last30DaysProductCount" xml:space="preserve">
-    <value>Conteo de productos de los últimos 30 días</value>
-  </data>
   <data name="AddProduct" xml:space="preserve">
     <value>Agregar producto</value>
   </data>
@@ -1044,12 +1044,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   </data>
   <data name="SelectCategory" xml:space="preserve">
     <value>Seleccionar categoría</value>
-  </data>
-  <data name="TotalCategories" xml:space="preserve">
-    <value>Total de categorías</value>
-  </data>
-  <data name="TotalProducts" xml:space="preserve">
-    <value>Total de productos</value>
   </data>
   <data name="EditCategory" xml:space="preserve">
     <value>Editar categoría</value>
@@ -1066,23 +1060,8 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="EnterProductName" xml:space="preserve">
     <value>Ingresar nombre de producto</value>
   </data>
-  <data name="CategoriesWithProductCount" xml:space="preserve">
-    <value>Categorías con conteo de productos</value>
-  </data>
-  <data name="ProductsCountPerCategoryChart" xml:space="preserve">
-    <value>Gráfico de conteo de productos por categoría</value>
-  </data>
-  <data name="ProductsCountPerCategoryChartText" xml:space="preserve">
-    <value>Este gráfico muestra el número de productos en cada categoría.</value>
-  </data>
   <data name="ProductsPageTitle" xml:space="preserve">
     <value>Productos</value>
-  </data>
-  <data name="ProductsPercentagePerCategory" xml:space="preserve">
-    <value>Porcentaje de productos por categoría</value>
-  </data>
-  <data name="ProductsPercentagePerCategoryText" xml:space="preserve">
-    <value>Este gráfico muestra el porcentaje de productos en cada categoría.</value>
   </data>
   <data name="Categories" xml:space="preserve">
     <value>Categorías</value>
@@ -2353,4 +2332,220 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="ReconnectResume" xml:space="preserve">
     <value>Reanudar</value>
   </data>
+    <data name="AddMembers" xml:space="preserve">
+    <value>Agregar miembros</value>
+  </data>
+    <data name="MemberAdded" xml:space="preserve">
+    <value>Agregado</value>
+  </data>
+    <data name="BuiltInUserGroup" xml:space="preserve">
+    <value>Integrado</value>
+  </data>
+    <data name="BuiltInUserGroupHint" xml:space="preserve">
+    <value>Integrado: no se puede renombrar ni eliminar.</value>
+  </data>
+    <data name="Create" xml:space="preserve">
+    <value>Crear</value>
+  </data>
+    <data name="Done" xml:space="preserve">
+    <value>Listo</value>
+  </data>
+    <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
+    <value>Todos ya están en este grupo de usuarios.</value>
+  </data>
+    <data name="Members" xml:space="preserve">
+    <value>Miembros</value>
+  </data>
+    <data name="NoOneIsInThisUserGroup" xml:space="preserve">
+    <value>Todavía no hay nadie en este grupo de usuarios.</value>
+  </data>
+    <data name="NothingMatchesSearch" xml:space="preserve">
+    <value>Nada coincide con "{0}".</value>
+  </data>
+    <data name="Notify" xml:space="preserve">
+    <value>Notificar</value>
+  </data>
+    <data name="PickAUserGroup" xml:space="preserve">
+    <value>Elige un grupo de usuarios para ver sus miembros, características y cuota.</value>
+  </data>
+    <data name="PickAUser" xml:space="preserve">
+    <value>Elige un usuario para ver su perfil y sus sesiones.</value>
+  </data>
+    <data name="Rename" xml:space="preserve">
+    <value>Renombrar</value>
+  </data>
+    <data name="NotifyUserGroupHint" xml:space="preserve">
+    <value>Envía una notificación a cada miembro de este grupo de usuarios.</value>
+  </data>
+    <data name="MembersCount" xml:space="preserve">
+    <value>{0} miembros</value>
+  </data>
+    <data name="OnlineCount" xml:space="preserve">
+    <value>{0} en línea</value>
+  </data>
+    <data name="UserGroupsCount" xml:space="preserve">
+    <value>{0} grupos de usuarios</value>
+  </data>
+    <data name="UsersCount" xml:space="preserve">
+    <value>{0} usuarios</value>
+  </data>
+    <data name="OneUser" xml:space="preserve">
+    <value>1 usuario</value>
+  </data>
+    <data name="OneMember" xml:space="preserve">
+    <value>1 miembro</value>
+  </data>
+    <data name="OneUserGroup" xml:space="preserve">
+    <value>1 grupo de usuarios</value>
+  </data>
+    <data name="Loading" xml:space="preserve">
+    <value>Cargando</value>
+  </data>
+    <data name="NoActiveSession" xml:space="preserve">
+    <value>Sin sesión activa</value>
+  </data>
+    <data name="LastSeenAt" xml:space="preserve">
+    <value>Visto por última vez el {0}</value>
+  </data>
+    <!--#if (module == "Admin") -->
+    <data name="DashboardKeyFigures" xml:space="preserve">
+    <value>Cifras clave</value>
+  </data>
+    <data name="DashboardRevenue" xml:space="preserve">
+    <value>Ingresos</value>
+  </data>
+    <data name="DashboardCarsSold" xml:space="preserve">
+    <value>Autos vendidos</value>
+  </data>
+    <data name="DashboardTestDrives" xml:space="preserve">
+    <value>Pruebas de manejo</value>
+  </data>
+    <data name="DashboardTestDriveToSale" xml:space="preserve">
+    <value>De prueba de manejo a venta</value>
+  </data>
+    <data name="DashboardPoints" xml:space="preserve">
+    <value>{0} pp</value>
+  </data>
+    <data name="DashboardVsThe30DaysBefore" xml:space="preserve">
+    <value>vs. los 30 días anteriores</value>
+  </data>
+    <data name="DashboardRevenueByMonth" xml:space="preserve">
+    <value>Ingresos por mes</value>
+  </data>
+    <data name="DashboardRevenueByMonthSubtitle" xml:space="preserve">
+    <value>Los últimos 12 meses, junto al año anterior</value>
+  </data>
+    <data name="DashboardLast12Months" xml:space="preserve">
+    <value>Últimos 12 meses</value>
+  </data>
+    <data name="DashboardTheYearBefore" xml:space="preserve">
+    <value>El año anterior</value>
+  </data>
+    <data name="DashboardRevenueSummary" xml:space="preserve">
+    <value>{0} en los últimos 12 meses, {1} más que el año anterior.</value>
+  </data>
+    <data name="DashboardProductsPerCategory" xml:space="preserve">
+    <value>Productos por categoría</value>
+  </data>
+    <data name="DashboardProductsPerCategorySubtitle" xml:space="preserve">
+    <value>Cuántos productos tiene cada categoría</value>
+  </data>
+    <data name="DashboardProductsPerCategorySummary" xml:space="preserve">
+    <value>{0} productos en {1} categorías, la mayoría en {2}.</value>
+  </data>
+    <data name="DashboardNoProductsYet" xml:space="preserve">
+    <value>Aún no hay productos</value>
+  </data>
+    <data name="DashboardNoProductsYetHint" xml:space="preserve">
+    <value>Añade una categoría y sus productos para verlos aquí.</value>
+  </data>
+    <data name="DashboardProductsPerCategoryFromDatabase" xml:space="preserve">
+    <value>Productos por categoría viene de tu base de datos.</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="DashboardProductsPerCategoryUpdatesLive" xml:space="preserve">
+    <value>Se actualiza en directo cuando añades o cambias un producto o una categoría.</value>
+  </data>
+    <!--#endif -->
+    <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
+    <value>Las demás cifras son datos de ejemplo.</value>
+  </data>
+    <data name="DashboardTopModels" xml:space="preserve">
+    <value>Modelos más vendidos</value>
+  </data>
+    <data name="DashboardTopModelsSubtitle" xml:space="preserve">
+    <value>Por autos vendidos en los últimos 30 días</value>
+  </data>
+    <data name="DashboardSold" xml:space="preserve">
+    <value>{0} vendidos</value>
+  </data>
+    <data name="DashboardRecentOrders" xml:space="preserve">
+    <value>Pedidos recientes</value>
+  </data>
+    <data name="DashboardRecentOrdersSubtitle" xml:space="preserve">
+    <value>Los últimos pedidos y en qué estado está cada uno</value>
+  </data>
+    <data name="DashboardOrderPending" xml:space="preserve">
+    <value>Pendiente</value>
+  </data>
+    <data name="DashboardOrderPaid" xml:space="preserve">
+    <value>Pagado</value>
+  </data>
+    <data name="DashboardOrderDelivered" xml:space="preserve">
+    <value>Entregado</value>
+  </data>
+    <data name="DashboardOrderCancelled" xml:space="preserve">
+    <value>Cancelado</value>
+  </data>
+    <!--#endif -->
+    <!--#if (module != "Sales") -->
+    <data name="HomeFeatureIdentity" xml:space="preserve">
+    <value>Una solución de identidad completa</value>
+  </data>
+    <data name="HomeFeatureIdentityText" xml:space="preserve">
+    <value>Contraseñas, códigos de un solo uso, claves de acceso, autenticación en dos pasos e inicio de sesión con redes sociales, y tus usuarios pueden ver y cerrar cada sesión.</value>
+  </data>
+    <data name="HomeFeaturePrivacy" xml:space="preserve">
+    <value>La privacidad primero</value>
+  </data>
+    <data name="HomeFeaturePrivacyText" xml:space="preserve">
+    <value>Los datos de tus usuarios se quedan en tu propia base de datos, en tu propio servidor, y ellos pueden ver, descargar y eliminar lo que guardas sobre ellos, como exige el GDPR.</value>
+  </data>
+    <data name="HomeFeatureReadyToShip" xml:space="preserve">
+    <value>Lista para publicar</value>
+  </data>
+    <data name="HomeFeatureReadyToShipText" xml:space="preserve">
+    <value>Las canalizaciones de compilación y despliegue, las comprobaciones de estado y los registros vienen configurados, así que se publica en tu propio servidor.</value>
+  </data>
+    <data name="HomeFeatureFast" xml:space="preserve">
+    <value>Rápida y fácil de encontrar</value>
+  </data>
+    <data name="HomeFeatureFastText" xml:space="preserve">
+    <value>Las páginas se prerenderizan, así que aparecen al instante y los buscadores las leen, y la app web se instala como una nativa.</value>
+  </data>
+    <data name="HomeFeatureSecure" xml:space="preserve">
+    <value>Segura por defecto</value>
+  </data>
+    <data name="HomeFeatureSecureText" xml:space="preserve">
+    <value>Las acciones delicadas piden a los usuarios que confirmen de nuevo que son ellos, y encabezados de seguridad estrictos protegen cada página.</value>
+  </data>
+    <data name="MadeWithBitFabric" xml:space="preserve">
+    <value>Hecho con bit Fabric</value>
+  </data>
+    <data name="HomeFeaturesTitle" xml:space="preserve">
+    <value>Lo que trae desde el inicio</value>
+  </data>
+    <data name="HomeNumbersLabel" xml:space="preserve">
+    <value>bit Fabric en números</value>
+  </data>
+    <data name="HomeNumberFeatures" xml:space="preserve">
+    <value>características, listas desde el primer día</value>
+  </data>
+    <data name="HomeNumberPlatforms" xml:space="preserve">
+    <value>plataformas con un solo código base</value>
+  </data>
+    <data name="HomeNumberYours" xml:space="preserve">
+    <value>tuyo: el código, los datos y el servidor</value>
+  </data>
+    <!--#endif -->
 </root>

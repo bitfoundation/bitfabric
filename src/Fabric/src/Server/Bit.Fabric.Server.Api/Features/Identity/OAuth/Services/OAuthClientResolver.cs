@@ -79,22 +79,49 @@ public partial class OAuthClientResolver(IFusionCache cache,
 
     /// <summary>
     /// A client id is a url this server fetches, chosen by whoever started the request, so it is an SSRF reach into
-    /// whatever this host can see. Redirects are off, and a literal address in one of these ranges is never a client.
-    /// Names that resolve to a private address still pass - a check on one lookup does not bind the request's own
-    /// (DNS rebinding); network egress rules close that.
+    /// whatever this host can see. Redirects are off, a literal address in one of these ranges is never a client, and a
+    /// name that resolves to one is refused when the request connects (<see cref="ConnectToPublicAddress"/>).
     /// </summary>
     private static bool IsInternalHost(Uri uri)
     {
         if (uri.IsLoopback)
             return true;
 
-        if (IPAddress.TryParse(uri.Host.Trim('[', ']'), out var address) is false)
-            return false;
+        return IPAddress.TryParse(uri.Host.Trim('[', ']'), out var address) && IsInternalAddress(address);
+    }
 
+    /// <summary>
+    /// The metadata client's connection step: the name is resolved as the request connects, and only an address outside
+    /// <see cref="IsInternalAddress"/>'s ranges is connected to, so a name that points into this host's network, at that
+    /// lookup or any other, is never fetched.
+    /// </summary>
+    public static async ValueTask<Stream> ConnectToPublicAddress(string host, int port, CancellationToken cancellationToken)
+    {
+        var addresses = (await Dns.GetHostAddressesAsync(host, cancellationToken)).Where(address => IsInternalAddress(address) is false).ToArray();
+
+        if (addresses.Length is 0)
+            throw new HttpRequestException(HttpRequestError.ConnectionError, $"{host} doesn't resolve to a public address.");
+
+        var socket = new Socket(SocketType.Stream, ProtocolType.Tcp) { NoDelay = true };
+
+        try
+        {
+            await socket.ConnectAsync(addresses, port, cancellationToken);
+            return new NetworkStream(socket, ownsSocket: true);
+        }
+        catch
+        {
+            socket.Dispose();
+            throw;
+        }
+    }
+
+    private static bool IsInternalAddress(IPAddress address)
+    {
         if (address.IsIPv4MappedToIPv6)
             address = address.MapToIPv4();
 
-        if (IPAddress.IsLoopback(address) || address.IsIPv6LinkLocal || address.IsIPv6SiteLocal || address.IsIPv6UniqueLocal)
+        if (IPAddress.IsLoopback(address) || address.Equals(IPAddress.IPv6Any) || address.IsIPv6LinkLocal || address.IsIPv6SiteLocal || address.IsIPv6UniqueLocal)
             return true;
 
         if (address.AddressFamily is not AddressFamily.InterNetwork)

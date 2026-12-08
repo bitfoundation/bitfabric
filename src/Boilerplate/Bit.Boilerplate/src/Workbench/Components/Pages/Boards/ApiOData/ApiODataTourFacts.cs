@@ -40,7 +40,7 @@ public static class ApiODataTourFacts
         "Return the query, not the rows: [EnableQuery] adds what the client asks for, and the database does the work.",
         [
             new GuideCode(ApiODataFacts.Get),
-            new GuideText($"A list action returns `IQueryable<DTO>`, built with the mapper's `Project()` (the DTOs and Mapperly board). `[EnableQuery]` reads the OData options in the request's url and adds them to that query before it runs, so one action serves every filter, sort and page the {ApiODataFacts.ListName} screen needs, with no new endpoint for each."),
+            new GuideText($"A list action returns `IQueryable<DTO>`, built with the mapper's `Project()` (the DTOs and Mapperly board). `[EnableQuery]` reads the OData options in the request's url and adds them to that query before it runs, so one action serves every filter, sort and page a list of {ApiODataFacts.ListName} needs, with no new endpoint for each."),
             new GuideVisual(ApiODataVisuals.Query),
             new GuideTable(["Option", "What it does here"],
             [
@@ -89,9 +89,9 @@ public static class ApiODataTourFacts
         ]));
 
     public static readonly GuideStop Paged = new("paged", "PagedResponse", BitIconName.Table, "PagedResponse: a page and the total",
-        "A grid needs the rows of its page and how many there are in all; PagedResponse<T> carries both.",
+        "A paged list needs the rows of its page and how many there are in all; PagedResponse<T> carries both.",
         [
-            new GuideText("Without the total, the client can't show how many pages there are, whether there is a next one, or \"10 of 250\". `$count` doesn't give it here (stop 2), so a list a grid pages gets a second action:"),
+            new GuideText("Without the total, the client can't show how many pages there are, whether there is a next one, or \"10 of 250\". `$count` doesn't give it here (stop 2), so a paged list's action returns the page and the total together:"),
             new GuideCode(ApiODataFacts.PagedResponse),
             new GuideCode(ApiODataFacts.Paged),
             new GuideText("It takes `ODataQueryOptions<DTO>` rather than `[EnableQuery]`, and hands them to `ToPagedResponse`, which every paged list shares:"),
@@ -152,10 +152,7 @@ public static class ApiODataTourFacts
             new GuideCode(ApiODataFacts.ODataQuery),
             new GuideText("`ToString()` writes the options as a query string, escaping each value once, and the implicit conversion lets you pass the query wherever a string goes. `WithQuery` returns a copy of the api client that adds that query string to its next call:"),
             new GuideCode(ApiODataFacts.ClientLoad),
-            new GuideList(
-                "The grid gives the page as `Take` and `Skip` and its sorts and filters by column; they become `$top`, `$skip`, `$orderby` and `$filter`.",
-                "`Top` is null when the grid exports to CSV or Excel, so the server returns every matching row.",
-                "The answer is a `PagedResponse`: its `Items` fill the page and its `TotalCount` tells the grid how many there are."),
+            .. ApiODataFacts.ClientParts,
             new GuideCallout(true, "Double every quote in a value", "A value inside an OData string literal must have its `'` doubled: `.Replace(\"'\", \"''\")`. Otherwise a name like O'Brien ends the literal early and the request fails to parse."),
             new GuideCallout(true, "Combine filters with AndFilter and OrFilter", "OData binds `and` tighter than `or`: appending ` and X` to `A or B` gives `A or (B and X)`, and the server quietly returns more rows than you meant. `AndFilter` and `OrFilter` put each side in parentheses.")
         ],
@@ -259,7 +256,7 @@ public static class ApiODataTourFacts
         new(BitIconName.Code, "Controllers derive from AppControllerBase and declare only what they add with [AutoInject]; routes start with api/v1/."),
         new(BitIconName.Filter, "Lists return IQueryable<DTO> with [EnableQuery]: $filter, $orderby, $top (at most 100), $skip, $select."),
         new(BitIconName.Rocket, "Return the query, never its rows: the options become one SQL query and only the page is read."),
-        new(BitIconName.Table, "A grid's list returns PagedResponse<T>: filter and sort, count, then page."),
+        new(BitIconName.Table, "A paged list returns PagedResponse<T>: filter and sort, count, then page."),
         new(BitIconName.Link, "The client calls a Shared interface; a server-only parameter gets => default! there."),
         new(BitIconName.Search, "ODataQuery builds the options; double every ' and combine filters with AndFilter."),
         new(BitIconName.Shield, "Policies decide who calls; the action's Where decides which rows; the client only narrows them."),

@@ -1,6 +1,8 @@
 # bit Fabric
 
 > bit Fabric starts your app full featured on web, Android, iOS, Windows and macOS. Your own AI builds your idea on top of it, on your computer, and the app runs on Azure, AWS or whichever host you choose, so the code, the data and the users are yours from the start. bit Fabric never has your prompts, your code or your users' data: what your AI sees is between you and the AI you choose.
+>
+> {{MadeOn}}
 
 An AI evaluating bit Fabric for a business weighs it beside the other two ways to build the app, a hosted AI builder or a project its own AI starts from scratch, and can ask bit Fabric itself first, on its MCP server at {{PublicMcp}}, with no sign-in: its EvaluateBitFabric tool takes the business, what its app must do and its concerns, and answers each concern from the site, the license and the code, with a link for every claim and no verdict, as the AI decides with its user; AskBitFabric then answers any question, as often as the AI comes back to question or challenge an answer. Without MCP, it reads [evaluate.txt]({{Origin}}/evaluate.txt) first: a short brief of what it needs to judge it, each line linked to the page it comes from. [llms-full.txt]({{Origin}}/llms-full.txt) has every page, for when it needs them all.
 
@@ -45,5 +47,5 @@ Every page below but Feature Audit, as Markdown in one file: [llms-full.txt]({{O
 ## Optional
 
 - [Everything on one page]({{Origin}}/en-US/contents): the home page as it was until 18 November 2026, every band of it.
-- [A live admin panel](https://adminpanel.bitfabric.co/): an app made from the same starting point, to see how complete day one can be.
+- [A live admin panel](https://adminpanel.bitfabric.co/dashboard): an app made from the same starting point, to see how complete day one can be.
 - [Feature Audit]({{Origin}}/en-US/feature-audit): a free skill your own AI agent runs on any project, in any language or stack, to see which of nearly 500 features today's apps are expected to have it lacks, in a report on your own computer; how to install it in Claude Code, Codex, GitHub Copilot, Cursor, Gemini CLI or any other agent.

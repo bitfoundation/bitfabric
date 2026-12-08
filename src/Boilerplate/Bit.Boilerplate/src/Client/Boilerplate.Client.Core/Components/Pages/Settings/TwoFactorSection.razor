@@ -25,23 +25,32 @@
                 <li>
                     <BitStack FillContent>
                         @Localizer[nameof(AppStrings.TfaConfigureAutAppStep2)]
-                        <a href="@authenticatorUri" aria-label="@Localizer[nameof(AppStrings.TfaOpenInAuthenticatorAppTitle)]">
-                            <img src="data:image/png;base64,@qrCode"
-                                 style="width:256px"
-                                 alt="@Localizer[nameof(AppStrings.TfaQrCodeAlt)]" />
-                        </a>
-                        <BitCard FullWidth>
-                            <BitStack Horizontal VerticalAlign="BitAlignment.Center">
-                                <BitText Typography="BitTypography.Button" Class="app-latin-digits">@sharedKey</BitText>
-                                <BitSpacer />
-                                <BitButton IconOnly
-                                           Variant="BitVariant.Text"
-                                           OnClick="WrapHandled(CopySharedKeyToClipboard)"
-                                           IconName="@(isKeyCopiedShown ? BitIconName.Clipboard : BitIconName.Copy)"
-                                           Title="@Localizer[isKeyCopiedShown ? nameof(AppStrings.Copied) : nameof(AppStrings.Copy)]"
-                                           AriaLabel="@Localizer[isKeyCopiedShown ? nameof(AppStrings.Copied) : nameof(AppStrings.Copy)]" />
-                            </BitStack>
-                        </BitCard>
+                        @if (string.IsNullOrEmpty(sharedKey))
+                        {
+                            <BitButton AutoLoading OnClick="WrapHandled(ShowSharedKey)">
+                                @Localizer[nameof(AppStrings.TfaConfigureAutAppShowKeyButtonText)]
+                            </BitButton>
+                        }
+                        else
+                        {
+                            <a href="@authenticatorUri" aria-label="@Localizer[nameof(AppStrings.TfaOpenInAuthenticatorAppTitle)]">
+                                <img src="data:image/png;base64,@qrCode"
+                                     style="width:256px"
+                                     alt="@Localizer[nameof(AppStrings.TfaQrCodeAlt)]" />
+                            </a>
+                            <BitCard FullWidth>
+                                <BitStack Horizontal VerticalAlign="BitAlignment.Center">
+                                    <BitText Typography="BitTypography.Button" Class="app-latin-digits">@sharedKey</BitText>
+                                    <BitSpacer />
+                                    <BitButton IconOnly
+                                               Variant="BitVariant.Text"
+                                               OnClick="WrapHandled(CopySharedKeyToClipboard)"
+                                               IconName="@(isKeyCopiedShown ? BitIconName.Clipboard : BitIconName.Copy)"
+                                               Title="@Localizer[isKeyCopiedShown ? nameof(AppStrings.Copied) : nameof(AppStrings.Copy)]"
+                                               AriaLabel="@Localizer[isKeyCopiedShown ? nameof(AppStrings.Copied) : nameof(AppStrings.Copy)]" />
+                                </BitStack>
+                            </BitCard>
+                        }
                     </BitStack>
                 </li>
                 <li>

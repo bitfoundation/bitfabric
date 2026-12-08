@@ -14,7 +14,17 @@
 
 <section>
     <BitStack Gap="1rem">
-        <BitStack Horizontal AutoHeight HorizontalAlign="BitAlignment.End">
+        <BitStack Horizontal AutoHeight VerticalAlign="BitAlignment.Center" HorizontalAlign="BitAlignment.SpaceBetween">
+            <BitStack Horizontal AutoHeight Gap="0.5rem" VerticalAlign="BitAlignment.Center" Class="data-source">
+                <BitIcon IconName="@BitIconName.Info" Color="BitColor.Info" Size="BitSize.Small" />
+                <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">
+                    @Localizer[nameof(AppStrings.DashboardProductsPerCategoryFromDatabase)]
+                    @*#if (signalR == true)*@
+                    @Localizer[nameof(AppStrings.DashboardProductsPerCategoryUpdatesLive)]
+                    @*#endif*@
+                        @Localizer[nameof(AppStrings.DashboardOtherFiguresAreSamples)]
+                </BitText>
+            </BitStack>
             <BitToggleButton @bind-Checked="isEditing"
                              Variant="BitVariant.Text"
                              Text="@Localizer[nameof(AppStrings.Edit)]"
@@ -50,14 +60,20 @@
                 {
                     @switch (widget.Id)
                     {
-                        case nameof(OverallStatsWidget):
-                            <OverallStatsWidget />
+                        case nameof(KpisWidget):
+                            <KpisWidget />
                             break;
-                        case nameof(ProductsCountPerCategoryWidget):
-                            <ProductsCountPerCategoryWidget />
+                        case nameof(RevenueWidget):
+                            <RevenueWidget />
                             break;
-                        case nameof(ProductsPercentageWidget):
-                            <ProductsPercentageWidget />
+                        case nameof(ProductsPerCategoryWidget):
+                            <ProductsPerCategoryWidget />
+                            break;
+                        case nameof(TopModelsWidget):
+                            <TopModelsWidget />
+                            break;
+                        case nameof(RecentOrdersWidget):
+                            <RecentOrdersWidget />
                             break;
                     }
                 }

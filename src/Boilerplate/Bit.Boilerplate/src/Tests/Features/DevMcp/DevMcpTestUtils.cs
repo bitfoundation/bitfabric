@@ -39,6 +39,8 @@ internal static class DevMcpTestUtils
             await dbContext.SaveChangesAsync(cancellationToken);
         }
 
+        await TestAccountUtils.Elevate(client, email, cancellationToken);
+
         var userController = client.GetController<IUserController>();
         var enrolment = await userController.TwoFactorAuth(new(), cancellationToken);
         var sharedKey = enrolment.SharedKey!.Replace(" ", "");

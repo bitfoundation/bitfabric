@@ -2,6 +2,7 @@ using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Logging;
+using Bit.Fabric.Tests.Features.Identity;
 
 namespace Bit.Fabric.Tests.Features.Seo;
 
@@ -63,11 +64,14 @@ public partial class CrawlersGetAWorkingDescribedPageTests
 
             var benchmarkHome = await GetPage(httpClient, PageUrls.Home, LighthouseUserAgent);
             Assert.DoesNotContain(BlazorBootScript, benchmarkHome, "A benchmark measures the scripts rather than the page.");
-            Assert.DoesNotContain("<blazor-ssr", benchmarkHome, "A benchmark is streamed blocks it has no script to apply, and measures half a page.");
 
             var browserHome = await GetPage(httpClient, PageUrls.Home, BrowserUserAgent);
             Assert.Contains(BlazorBootScript, browserHome, "An ordinary browser gets a page that never boots.");
-            Assert.Contains("<blazor-ssr", browserHome, "An ordinary visitor isn't streamed to, so the benchmark's assertion above means nothing.");
+
+            // A signed-in visitor's page awaits her profile, so it streams in every configuration.
+            var signedIn = await SignedInCookie(server);
+            Assert.DoesNotContain("<blazor-ssr", await GetPage(httpClient, PageUrls.Home, LighthouseUserAgent, signedIn), "A benchmark is streamed blocks it has no script to apply, and measures half a page.");
+            Assert.Contains("<blazor-ssr", await GetPage(httpClient, PageUrls.Home, BrowserUserAgent, signedIn), "An ordinary visitor isn't streamed to, so the benchmark's assertion above means nothing.");
 
             // The site's identity as structured data.
             var jsonLd = JsonLdScript().Match(browserHome);
@@ -235,6 +239,15 @@ public partial class CrawlersGetAWorkingDescribedPageTests
         return server;
     }
 
+    /// <summary>The cookie a browser holds once signed in, here to a new account.</summary>
+    private async Task<string> SignedInCookie(AppTestServer server)
+    {
+        await using var client = server.CreateAppClient();
+        await TestAccountUtils.CreateAndSignIn(client, TestContext.CancellationToken);
+
+        return $"access_token={await client.Services.GetRequiredService<IStorageService>().GetItem("access_token")}";
+    }
+
     /// <summary>A bare client that follows no redirect: what a crawler reads is what the server wrote.</summary>
     private static HttpClient NoRedirectClient(AppTestServer server) =>
         new(new HttpClientHandler { AllowAutoRedirect = false, UseCookies = false }) { BaseAddress = server.WebAppAddress };
@@ -244,16 +257,18 @@ public partial class CrawlersGetAWorkingDescribedPageTests
 
     private static string HomeMessage(CultureInfo culture) => AppStrings.ResourceManager.GetString(nameof(AppStrings.AppHomeHeroLead), culture)!;
 
-    private async Task<string> GetPage(HttpClient httpClient, string path, string userAgent)
+    private async Task<string> GetPage(HttpClient httpClient, string path, string userAgent, string? cookie = null)
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, path);
         request.Headers.TryAddWithoutValidation("User-Agent", userAgent);
+        if (cookie is not null)
+            request.Headers.Add("Cookie", cookie);
 
         using var response = await httpClient.SendAsync(request, TestContext.CancellationToken);
 
         // The bare home page redirects to its culture's on a culture-prefixed build.
         if (response.StatusCode is HttpStatusCode.Found && response.Headers.Location is { } location)
-            return await GetPage(httpClient, location.ToString(), userAgent);
+            return await GetPage(httpClient, location.ToString(), userAgent, cookie);
 
         Assert.AreEqual(HttpStatusCode.OK, response.StatusCode, $"{path} answered {(int)response.StatusCode}.");
 

@@ -1,5 +1,7 @@
 //+:cnd:noEmit
 //#if (aspire == true)
+using System.Text;
+using System.Security.Cryptography;
 using Aspire.Hosting;
 using Aspire.Hosting.Testing;
 using Aspire.Hosting.ApplicationModel;
@@ -78,8 +80,11 @@ public partial class TestsAssemblyInitializer
     /// </summary>
     private static async Task RunAspireHost(CancellationToken cancellationToken)
     {
+        // A hash of their own names the tests' containers and volumes apart from those of the app aspire start runs from this folder.
+        var appHostSha = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(AppContext.BaseDirectory.ToLowerInvariant())));
+
         var aspireAppBuilder = await DistributedApplicationTestingBuilder
-            .CreateAsync<Program>(cancellationToken);
+            .CreateAsync<Program>([$"--AppHostSha={appHostSha}"], cancellationToken);
 
         foreach (var res in aspireAppBuilder.Resources.Where(r => r is ProjectResource or IResourceWithParent<ProjectResource>).ToList())
             aspireAppBuilder.Resources.Remove(res);

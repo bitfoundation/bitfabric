@@ -784,6 +784,9 @@
   <data name="TfaConfigureAutAppVerifyButtonText" xml:space="preserve">
     <value>验证</value>
   </data>
+  <data name="TfaConfigureAutAppShowKeyButtonText" xml:space="preserve">
+    <value>显示二维码和密钥</value>
+  </data>
   <data name="TfaRecoveryCodesHeader" xml:space="preserve">
     <value>恢复</value>
   </data>

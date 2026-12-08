@@ -15,16 +15,23 @@ public partial class UserManagementController : AppControllerBase, IUserManageme
     [AutoInject] private UserErasureService userErasureService = default!;
 
 
-    [HttpGet, EnableQuery]
-    public IQueryable<UserDto> GetAllUsers()
+    [HttpGet]
+    public async Task<PagedResponse<UserDto>> GetUsers(ODataQueryOptions<UserDto> odataQuery, CancellationToken cancellationToken)
     {
+        var query = userManager.Users.AsQueryable();
+
         if (User.HasFeature(AppFeatures.Management.Tenants_Manage_Global) is false)
         {
             // Non Global admins may only see the users of the current tenant that have accepted their invitation.
             var tenantId = User.GetTenantId();
-            return userManager.Users.Where(u => u.TenantMemberships.Any(tm => tm.TenantId == tenantId && tm.AcceptedOn != null)).Project();
+            query = query.Where(u => u.TenantMemberships.Any(tm => tm.TenantId == tenantId && tm.AcceptedOn != null));
         }
-        return userManager.Users.Project();
+
+        var page = await query.Project().ToPagedResponse(odataQuery, cancellationToken);
+
+        await DbContext.SetLastSeenOn(page.Items, User, cancellationToken);
+
+        return page;
     }
 
     [HttpGet]

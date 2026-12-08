@@ -827,6 +827,9 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="TfaConfigureAutAppVerifyButtonText" xml:space="preserve">
     <value>Verifiëren</value>
   </data>
+  <data name="TfaConfigureAutAppShowKeyButtonText" xml:space="preserve">
+    <value>QR-code en sleutel tonen</value>
+  </data>
   <data name="TfaRecoveryCodesHeader" xml:space="preserve">
     <value>Herstel</value>
   </data>
@@ -1033,9 +1036,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="AdminPanel" xml:space="preserve">
     <value>Admin-paneel</value>
   </data>
-  <data name="Last30DaysProductCount" xml:space="preserve">
-    <value>Aantal producten laatste 30 dagen</value>
-  </data>
   <data name="AddProduct" xml:space="preserve">
     <value>Product toevoegen</value>
   </data>
@@ -1044,12 +1044,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
   <data name="SelectCategory" xml:space="preserve">
     <value>Categorie selecteren</value>
-  </data>
-  <data name="TotalCategories" xml:space="preserve">
-    <value>Totaal categorieën</value>
-  </data>
-  <data name="TotalProducts" xml:space="preserve">
-    <value>Totaal producten</value>
   </data>
   <data name="EditCategory" xml:space="preserve">
     <value>Categorie bewerken</value>
@@ -1066,23 +1060,8 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="EnterProductName" xml:space="preserve">
     <value>Voer productnaam in</value>
   </data>
-  <data name="CategoriesWithProductCount" xml:space="preserve">
-    <value>Categorieën met productenaantal</value>
-  </data>
-  <data name="ProductsCountPerCategoryChart" xml:space="preserve">
-    <value>Grafiek producten per categorie</value>
-  </data>
-  <data name="ProductsCountPerCategoryChartText" xml:space="preserve">
-    <value>Deze grafiek toont het aantal producten in elke categorie.</value>
-  </data>
   <data name="ProductsPageTitle" xml:space="preserve">
     <value>Producten</value>
-  </data>
-  <data name="ProductsPercentagePerCategory" xml:space="preserve">
-    <value>Productenpercentage per categorie</value>
-  </data>
-  <data name="ProductsPercentagePerCategoryText" xml:space="preserve">
-    <value>Deze grafiek toont het percentage producten in elke categorie.</value>
   </data>
   <data name="Categories" xml:space="preserve">
     <value>Categorieën</value>
@@ -2353,4 +2332,220 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="ReconnectResume" xml:space="preserve">
     <value>Hervatten</value>
   </data>
+    <data name="AddMembers" xml:space="preserve">
+    <value>Leden toevoegen</value>
+  </data>
+    <data name="MemberAdded" xml:space="preserve">
+    <value>Toegevoegd</value>
+  </data>
+    <data name="BuiltInUserGroup" xml:space="preserve">
+    <value>Ingebouwd</value>
+  </data>
+    <data name="BuiltInUserGroupHint" xml:space="preserve">
+    <value>Ingebouwd: kan niet worden hernoemd of verwijderd.</value>
+  </data>
+    <data name="Create" xml:space="preserve">
+    <value>Aanmaken</value>
+  </data>
+    <data name="Done" xml:space="preserve">
+    <value>Klaar</value>
+  </data>
+    <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
+    <value>Iedereen zit al in deze gebruikersgroep.</value>
+  </data>
+    <data name="Members" xml:space="preserve">
+    <value>Leden</value>
+  </data>
+    <data name="NoOneIsInThisUserGroup" xml:space="preserve">
+    <value>Er zit nog niemand in deze gebruikersgroep.</value>
+  </data>
+    <data name="NothingMatchesSearch" xml:space="preserve">
+    <value>Niets komt overeen met "{0}".</value>
+  </data>
+    <data name="Notify" xml:space="preserve">
+    <value>Melding sturen</value>
+  </data>
+    <data name="PickAUserGroup" xml:space="preserve">
+    <value>Kies een gebruikersgroep om de leden, functies en quota te zien.</value>
+  </data>
+    <data name="PickAUser" xml:space="preserve">
+    <value>Kies een gebruiker om het profiel en de sessies te zien.</value>
+  </data>
+    <data name="Rename" xml:space="preserve">
+    <value>Naam wijzigen</value>
+  </data>
+    <data name="NotifyUserGroupHint" xml:space="preserve">
+    <value>Stuurt een melding naar elk lid van deze gebruikersgroep.</value>
+  </data>
+    <data name="MembersCount" xml:space="preserve">
+    <value>{0} leden</value>
+  </data>
+    <data name="OnlineCount" xml:space="preserve">
+    <value>{0} online</value>
+  </data>
+    <data name="UserGroupsCount" xml:space="preserve">
+    <value>{0} gebruikersgroepen</value>
+  </data>
+    <data name="UsersCount" xml:space="preserve">
+    <value>{0} gebruikers</value>
+  </data>
+    <data name="OneUser" xml:space="preserve">
+    <value>1 gebruiker</value>
+  </data>
+    <data name="OneMember" xml:space="preserve">
+    <value>1 lid</value>
+  </data>
+    <data name="OneUserGroup" xml:space="preserve">
+    <value>1 gebruikersgroep</value>
+  </data>
+    <data name="Loading" xml:space="preserve">
+    <value>Laden</value>
+  </data>
+    <data name="NoActiveSession" xml:space="preserve">
+    <value>Geen actieve sessie</value>
+  </data>
+    <data name="LastSeenAt" xml:space="preserve">
+    <value>Laatst gezien op {0}</value>
+  </data>
+    <!--#if (module == "Admin") -->
+    <data name="DashboardKeyFigures" xml:space="preserve">
+    <value>Kerncijfers</value>
+  </data>
+    <data name="DashboardRevenue" xml:space="preserve">
+    <value>Omzet</value>
+  </data>
+    <data name="DashboardCarsSold" xml:space="preserve">
+    <value>Verkochte auto's</value>
+  </data>
+    <data name="DashboardTestDrives" xml:space="preserve">
+    <value>Proefritten</value>
+  </data>
+    <data name="DashboardTestDriveToSale" xml:space="preserve">
+    <value>Van proefrit naar verkoop</value>
+  </data>
+    <data name="DashboardPoints" xml:space="preserve">
+    <value>{0} %-punt</value>
+  </data>
+    <data name="DashboardVsThe30DaysBefore" xml:space="preserve">
+    <value>t.o.v. de 30 dagen ervoor</value>
+  </data>
+    <data name="DashboardRevenueByMonth" xml:space="preserve">
+    <value>Omzet per maand</value>
+  </data>
+    <data name="DashboardRevenueByMonthSubtitle" xml:space="preserve">
+    <value>De afgelopen 12 maanden, naast het jaar ervoor</value>
+  </data>
+    <data name="DashboardLast12Months" xml:space="preserve">
+    <value>Afgelopen 12 maanden</value>
+  </data>
+    <data name="DashboardTheYearBefore" xml:space="preserve">
+    <value>Het jaar ervoor</value>
+  </data>
+    <data name="DashboardRevenueSummary" xml:space="preserve">
+    <value>{0} in de afgelopen 12 maanden, {1} meer dan het jaar ervoor.</value>
+  </data>
+    <data name="DashboardProductsPerCategory" xml:space="preserve">
+    <value>Producten per categorie</value>
+  </data>
+    <data name="DashboardProductsPerCategorySubtitle" xml:space="preserve">
+    <value>Hoeveel producten elke categorie heeft</value>
+  </data>
+    <data name="DashboardProductsPerCategorySummary" xml:space="preserve">
+    <value>{0} producten in {1} categorieën, de meeste in {2}.</value>
+  </data>
+    <data name="DashboardNoProductsYet" xml:space="preserve">
+    <value>Nog geen producten</value>
+  </data>
+    <data name="DashboardNoProductsYetHint" xml:space="preserve">
+    <value>Voeg een categorie en de producten ervan toe om ze hier te zien.</value>
+  </data>
+    <data name="DashboardProductsPerCategoryFromDatabase" xml:space="preserve">
+    <value>Producten per categorie komt uit uw database.</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="DashboardProductsPerCategoryUpdatesLive" xml:space="preserve">
+    <value>Het wordt live bijgewerkt zodra u een product of categorie toevoegt of wijzigt.</value>
+  </data>
+    <!--#endif -->
+    <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
+    <value>De overige cijfers zijn voorbeeldgegevens.</value>
+  </data>
+    <data name="DashboardTopModels" xml:space="preserve">
+    <value>Topmodellen</value>
+  </data>
+    <data name="DashboardTopModelsSubtitle" xml:space="preserve">
+    <value>Op verkochte auto's in de afgelopen 30 dagen</value>
+  </data>
+    <data name="DashboardSold" xml:space="preserve">
+    <value>{0} verkocht</value>
+  </data>
+    <data name="DashboardRecentOrders" xml:space="preserve">
+    <value>Recente bestellingen</value>
+  </data>
+    <data name="DashboardRecentOrdersSubtitle" xml:space="preserve">
+    <value>De nieuwste bestellingen en hoe ver elke bestelling is</value>
+  </data>
+    <data name="DashboardOrderPending" xml:space="preserve">
+    <value>In behandeling</value>
+  </data>
+    <data name="DashboardOrderPaid" xml:space="preserve">
+    <value>Betaald</value>
+  </data>
+    <data name="DashboardOrderDelivered" xml:space="preserve">
+    <value>Geleverd</value>
+  </data>
+    <data name="DashboardOrderCancelled" xml:space="preserve">
+    <value>Geannuleerd</value>
+  </data>
+    <!--#endif -->
+    <!--#if (module != "Sales") -->
+    <data name="HomeFeatureIdentity" xml:space="preserve">
+    <value>Een complete identiteitsoplossing</value>
+  </data>
+    <data name="HomeFeatureIdentityText" xml:space="preserve">
+    <value>Wachtwoorden, eenmalige codes, passkeys, tweefactorauthenticatie en aanmelden via sociale media, en uw gebruikers zien elke sessie en kunnen die beëindigen.</value>
+  </data>
+    <data name="HomeFeaturePrivacy" xml:space="preserve">
+    <value>Privacy voorop</value>
+  </data>
+    <data name="HomeFeaturePrivacyText" xml:space="preserve">
+    <value>De gegevens van uw gebruikers blijven in uw eigen database, op uw eigen server, en zij kunnen inzien, downloaden en verwijderen wat u over hen bewaart, zoals de GDPR vraagt.</value>
+  </data>
+    <data name="HomeFeatureReadyToShip" xml:space="preserve">
+    <value>Klaar om te publiceren</value>
+  </data>
+    <data name="HomeFeatureReadyToShipText" xml:space="preserve">
+    <value>Build- en deploymentpipelines, health checks en logs zijn ingericht, zodat de app live gaat op uw eigen server.</value>
+  </data>
+    <data name="HomeFeatureFast" xml:space="preserve">
+    <value>Snel en goed vindbaar</value>
+  </data>
+    <data name="HomeFeatureFastText" xml:space="preserve">
+    <value>Pagina's worden vooraf gerenderd, zodat ze meteen verschijnen en zoekmachines ze lezen, en de web-app installeert zich als een native app.</value>
+  </data>
+    <data name="HomeFeatureSecure" xml:space="preserve">
+    <value>Standaard veilig</value>
+  </data>
+    <data name="HomeFeatureSecureText" xml:space="preserve">
+    <value>Bij gevoelige acties bevestigen gebruikers opnieuw dat zij het zijn, en strikte beveiligingsheaders beschermen elke pagina.</value>
+  </data>
+    <data name="MadeWithBitFabric" xml:space="preserve">
+    <value>Gemaakt met bit Fabric</value>
+  </data>
+    <data name="HomeFeaturesTitle" xml:space="preserve">
+    <value>Wat er vanaf het begin in zit</value>
+  </data>
+    <data name="HomeNumbersLabel" xml:space="preserve">
+    <value>bit Fabric in cijfers</value>
+  </data>
+    <data name="HomeNumberFeatures" xml:space="preserve">
+    <value>functies, klaar vanaf dag één</value>
+  </data>
+    <data name="HomeNumberPlatforms" xml:space="preserve">
+    <value>platforms uit één codebase</value>
+  </data>
+    <data name="HomeNumberYours" xml:space="preserve">
+    <value>van u: de code, de data en de server</value>
+  </data>
+    <!--#endif -->
 </root>

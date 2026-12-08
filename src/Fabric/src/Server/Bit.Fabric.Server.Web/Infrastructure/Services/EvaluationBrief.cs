@@ -31,7 +31,15 @@ public static class EvaluationBrief
            "with a link for every claim and no verdict: the AI decides with its user. " +
            $"{PublicMcp.AskToolName} then answers any question, as often as the AI comes back to question or challenge an answer.";
 
-    public static string Markdown(IStringLocalizer<AppStrings> l, Uri origin, string publicMcp)
+    /// <summary>
+    /// What the heads of /evaluate.txt, /llms-full.txt and llms.txt end with: the day the server made the file, so an AI with no
+    /// date of its own reads the dates they cite, such as a source read on 21 November 2026, as past
+    /// (bitfabric-internal/specs/home-page.md, 2026-12-07).
+    /// </summary>
+    public static string MadeOnLine(DateTimeOffset now)
+        => $"This file was made on {now.UtcDateTime.ToString("d MMMM yyyy", CultureInfo.InvariantCulture)}.";
+
+    public static string Markdown(IStringLocalizer<AppStrings> l, Uri origin, string publicMcp, DateTimeOffset now)
     {
         var site = origin.ToString().TrimEnd('/');
         var md = new StringBuilder();
@@ -53,6 +61,7 @@ public static class EvaluationBrief
           .Append("and what never reaches bit Fabric. Each line links to the Markdown copy of the page it comes from. ")
           .Append("Every page in full: [llms-full.txt](").Append(site).AppendLine("/llms-full.txt).");
         md.AppendLine(">").Append("> ").AppendLine(PublicMcpLine(publicMcp));
+        md.AppendLine(">").Append("> ").AppendLine(MadeOnLine(now));
 
         Section("What it is");
         Line($"{l[nameof(AppStrings.HomePageTitle)]} {l[nameof(AppStrings.DescriptionMetaTagValue)]}", PageUrls.Home);

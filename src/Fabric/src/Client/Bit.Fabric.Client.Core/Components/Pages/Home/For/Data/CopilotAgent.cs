@@ -33,7 +33,7 @@ public static class CopilotAgent
                 new(AgentLineKind.Instructions, ".github/copilot-instructions.md", l[nameof(AppStrings.ForLineCopilotInstructions)], ["VSC-INSTR"]),
                 SkillsLine(l, ".agents/skills/", "GH-SKILLS"),
                 new(AgentLineKind.Skills, ".github/agents/", l[nameof(AppStrings.ForLineCopilotAgents)], ["VSC-AGENTS"]),
-                ToolsLine(l, ".vscode/mcp.json", "VSC-MCP")
+                ToolsLine(l, ".mcp.json", "VSC-MCP")
             ],
             SkillCall = call,
             SkillLine = F(l[nameof(AppStrings.ForCopilotSkillLine)], "VSC-SKILLS"),

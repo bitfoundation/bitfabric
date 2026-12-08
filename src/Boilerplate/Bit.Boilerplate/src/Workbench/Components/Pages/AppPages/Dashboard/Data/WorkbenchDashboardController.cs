@@ -19,18 +19,6 @@ public sealed class WorkbenchDashboardController(WorkbenchScenarioState scenario
         ("Tesla", "#2B88D8", 7)
     ];
 
-    /// <summary>How many of the products were added in the last 30 days.</summary>
-    private const int Last30DaysProductCount = 12;
-
-    public Task<OverallAnalyticsStatsDataResponseDto> GetOverallAnalyticsStatsData(CancellationToken cancellationToken)
-        => Load("overall", () => new OverallAnalyticsStatsDataResponseDto
-        {
-            TotalCategories = categories.Length,
-            CategoriesWithProductCount = categories.Count(category => category.ProductCount > 0),
-            TotalProducts = categories.Sum(category => category.ProductCount),
-            Last30DaysProductCount = Last30DaysProductCount
-        }, () => new OverallAnalyticsStatsDataResponseDto(), cancellationToken);
-
     public Task<List<ProductsCountPerCategoryResponseDto>> GetProductsCountPerCategoryStats(CancellationToken cancellationToken)
         => Load("count-per-category", () => categories.Select(category => new ProductsCountPerCategoryResponseDto
         {
@@ -38,17 +26,4 @@ public sealed class WorkbenchDashboardController(WorkbenchScenarioState scenario
             CategoryColor = category.Color,
             ProductCount = category.ProductCount
         }).ToList(), () => [], cancellationToken);
-
-    public Task<List<ProductPercentagePerCategoryResponseDto>> GetProductsPercentagePerCategoryStats(CancellationToken cancellationToken)
-        => Load("percentage-per-category", () =>
-        {
-            var total = (float)categories.Sum(category => category.ProductCount);
-
-            return categories.Select(category => new ProductPercentagePerCategoryResponseDto
-            {
-                CategoryName = category.Name,
-                CategoryColor = category.Color,
-                ProductPercentage = category.ProductCount / total * 100
-            }).ToList();
-        }, () => [], cancellationToken);
 }

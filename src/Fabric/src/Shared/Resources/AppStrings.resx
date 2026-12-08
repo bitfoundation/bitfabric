@@ -787,6 +787,9 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="TfaConfigureAutAppVerifyButtonText" xml:space="preserve">
     <value>Verify</value>
   </data>
+    <data name="TfaConfigureAutAppShowKeyButtonText" xml:space="preserve">
+    <value>Show QR code and key</value>
+  </data>
     <data name="TfaRecoveryCodesHeader" xml:space="preserve">
     <value>Recovery</value>
   </data>
@@ -12963,4 +12966,76 @@ In under 250 words, in words a fairly non-technical person can follow: what hold
     <data name="FeatureAuditAnswerEnd" xml:space="preserve">
         <value>To check, as a skeptical reviewer, whether bit Fabric fits your project, and its verdict can be no. Only if you say yes, your AI asks bit Fabric's public MCP server, with a short description of your business and your app, never your code or anything that names you, and reads bit Fabric's license and code on GitHub before it judges. bit Fabric keeps the concerns it was asked about, anonymized, and nothing of its answer.</value>
     </data>
+    <data name="AddMembers" xml:space="preserve">
+    <value>Add members</value>
+  </data>
+    <data name="MemberAdded" xml:space="preserve">
+    <value>Added</value>
+  </data>
+    <data name="BuiltInUserGroup" xml:space="preserve">
+    <value>Built-in</value>
+  </data>
+    <data name="BuiltInUserGroupHint" xml:space="preserve">
+    <value>Built-in: it can't be renamed or deleted.</value>
+  </data>
+    <data name="Create" xml:space="preserve">
+    <value>Create</value>
+  </data>
+    <data name="Done" xml:space="preserve">
+    <value>Done</value>
+  </data>
+    <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
+    <value>Everyone is in this user group already.</value>
+  </data>
+    <data name="Members" xml:space="preserve">
+    <value>Members</value>
+  </data>
+    <data name="NoOneIsInThisUserGroup" xml:space="preserve">
+    <value>No one is in this user group yet.</value>
+  </data>
+    <data name="NothingMatchesSearch" xml:space="preserve">
+    <value>Nothing matches "{0}".</value>
+  </data>
+    <data name="Notify" xml:space="preserve">
+    <value>Notify</value>
+  </data>
+    <data name="PickAUserGroup" xml:space="preserve">
+    <value>Pick a user group to see its members, features and quota.</value>
+  </data>
+    <data name="PickAUser" xml:space="preserve">
+    <value>Pick a user to see their profile and sessions.</value>
+  </data>
+    <data name="Rename" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+    <data name="NotifyUserGroupHint" xml:space="preserve">
+    <value>Sends a notification to every member of this user group.</value>
+  </data>
+    <data name="MembersCount" xml:space="preserve">
+    <value>{0} members</value>
+  </data>
+    <data name="OnlineCount" xml:space="preserve">
+    <value>{0} online</value>
+  </data>
+    <data name="UserGroupsCount" xml:space="preserve">
+    <value>{0} user groups</value>
+  </data>
+    <data name="UsersCount" xml:space="preserve">
+    <value>{0} users</value>
+  </data>
+    <data name="OneUser" xml:space="preserve">
+    <value>1 user</value>
+  </data>
+    <data name="OneMember" xml:space="preserve">
+    <value>1 member</value>
+  </data>
+    <data name="OneUserGroup" xml:space="preserve">
+    <value>1 user group</value>
+  </data>
+    <data name="NoActiveSession" xml:space="preserve">
+    <value>No active session</value>
+  </data>
+    <data name="LastSeenAt" xml:space="preserve">
+    <value>Last seen {0}</value>
+  </data>
 </root>

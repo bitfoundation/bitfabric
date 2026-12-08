@@ -118,117 +118,165 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="ConfirmationEmailSubject" xml:space="preserve">
-    <value>Boilerplate {0} - Bekräfta din e-postadress</value>
-  </data>
-  <data name="EmailConfirmationMessageSubtitle" xml:space="preserve">
-    <value>Du mottar detta e-postmeddelande eftersom du nyligen har registrerat {0} på ditt Boilerplate-konto.</value>
-  </data>
-  <data name="EmailConfirmationMessageBodyToken" xml:space="preserve">
-    <value>Bekräfta din e-postadress genom att ange numret nedan i appen.</value>
-  </data>
-  <data name="EmailConfirmationMessageBodyLink" xml:space="preserve">
-    <value>Eller klicka på länken nedan för att bekräfta denna e-postadress.</value>
-  </data>
-  <data name="ResetPasswordEmailSubject" xml:space="preserve">
-    <value>Boilerplate {0} - Återställ ditt lösenord</value>
-  </data>
-  <data name="ResetPasswordTitle" xml:space="preserve">
-    <value>Hej {0}</value>
-  </data>
-  <data name="ResetPasswordSubtitle" xml:space="preserve">
-    <value>Någon har begärt en token för att ändra ditt lösenord.</value>
-  </data>
-  <data name="ResetPasswordBody" xml:space="preserve">
-    <value>Om det inte var du som begärde återställning av lösenordet kan du ignorera detta e-postmeddelande.</value>
-  </data>
-  <data name="ResetPasswordTokenMessage" xml:space="preserve">
-    <value>Du kan kopiera token nedan och ange den på sidan för lösenordsåterställning.</value>
-  </data>
-  <data name="ResetPasswordLinkMessage" xml:space="preserve">
-    <value>Eller klicka på länken nedan för att försöka återställa ditt lösenord.</value>
-  </data>
-  <data name="OtpEmailSubject" xml:space="preserve">
-    <value>Boilerplate {0} - OTP</value>
-  </data>
-  <data name="OtpTitle" xml:space="preserve">
-    <value>Hej {0}</value>
-  </data>
-  <data name="OtpSubtitle" xml:space="preserve">
-    <value>Någon har begärt en OTP för att logga in i appen.</value>
-  </data>
-  <data name="OtpBody" xml:space="preserve">
-    <value>Om du inte begärde OTP:n kan du ignorera detta e-postmeddelande.</value>
-  </data>
-  <data name="OtpMessage" xml:space="preserve">
-    <value>Du kan kopiera OTP:n nedan och ange den på inloggningssidan.</value>
-  </data>
-  <data name="OtpLinkMessage" xml:space="preserve">
-    <value>Eller klicka på länken nedan för att logga in.</value>
-  </data>
   <data name="AppName" xml:space="preserve">
     <value>Boilerplate</value>
-  </data>
-  <data name="WelcomeToApp" xml:space="preserve">
-    <value>Välkommen till Boilerplate!</value>
-  </data>
-  <data name="TfaTokenEmailSubject" xml:space="preserve">
-    <value>Boilerplate {0} - 2FA-token</value>
-  </data>
-  <data name="TfaTokenHello" xml:space="preserve">
-    <value>Hej {0}</value>
-  </data>
-  <data name="TfaTokenMessage" xml:space="preserve">
-    <value>Här är din nya 2FA-token för inloggning:</value>
-  </data>
-  <data name="ElevatedAccessTokenEmailSubject" xml:space="preserve">
-    <value>Boilerplate {0} - Token för förhöjd åtkomst</value>
-  </data>
-  <data name="ElevatedAccessTokenHello" xml:space="preserve">
-    <value>Hej {0}</value>
-  </data>
-  <data name="ElevatedAccessTokenMessage" xml:space="preserve">
-    <value>Här är din nya token för förhöjd åtkomst:</value>
-  </data>
-  <data name="CopyTokenNote" xml:space="preserve">
-    <value>Kopiera denna kod och använd den i appen.</value>
   </data>
   <data name="DefaultFromName" xml:space="preserve">
     <value>Boilerplate-app</value>
   </data>
-  <data name="AccountAlreadyExistsEmailSubject" xml:space="preserve">
-    <value>Boilerplate - Du har redan ett konto</value>
+  <data name="EmailGreeting" xml:space="preserve">
+    <value>Hej {0},</value>
   </data>
-  <data name="AccountAlreadyExistsTitle" xml:space="preserve">
-    <value>Hej {0}</value>
+  <data name="EmailGreetingNoName" xml:space="preserve">
+    <value>Hej,</value>
   </data>
-  <data name="AccountAlreadyExistsSubtitle" xml:space="preserve">
-    <value>Någon försökte nyss registrera sig med din e-postadress, men den hör redan till ditt konto.</value>
+  <data name="EmailButtonFallbackLead" xml:space="preserve">
+    <value>Fungerar inte knappen?</value>
   </data>
-  <data name="AccountAlreadyExistsBody" xml:space="preserve">
-    <value>Om det inte var du kan du ignorera det här e-postmeddelandet.</value>
+  <data name="EmailButtonFallbackLink" xml:space="preserve">
+    <value>Öppna den här länken</value>
   </data>
-  <data name="AccountAlreadyExistsSignInLinkMessage" xml:space="preserve">
-    <value>Om det var du kan du logga in med följande länk.</value>
+  <data name="EmailCodeValidOneMinute" xml:space="preserve">
+    <value>Koden gäller i en minut.</value>
   </data>
-  <data name="AccountAlreadyExistsForgotPasswordLinkMessage" xml:space="preserve">
-    <value>Om du har glömt ditt lösenord kan du återställa det med följande länk.</value>
+  <data name="EmailCodeValidMinutes" xml:space="preserve">
+    <value>Koden gäller i {0} minuter.</value>
+  </data>
+  <data name="EmailCodeValidHours" xml:space="preserve">
+    <value>Koden gäller i {0} timmar.</value>
+  </data>
+  <data name="SignInButton" xml:space="preserve">
+    <value>Logga in</value>
+  </data>
+  <data name="ConfirmEmailSubject" xml:space="preserve">
+    <value>{0} är din bekräftelsekod för Boilerplate</value>
+  </data>
+  <data name="ConfirmEmailHeading" xml:space="preserve">
+    <value>Bekräfta din e-postadress</value>
+  </data>
+  <data name="ConfirmEmailPreheader" xml:space="preserve">
+    <value>Ange koden i Boilerplate eller bekräfta med ett klick.</value>
+  </data>
+  <data name="ConfirmEmailCodeIntro" xml:space="preserve">
+    <value>Ange den här koden i Boilerplate för att bekräfta {0}:</value>
+  </data>
+  <data name="ConfirmEmailButtonIntro" xml:space="preserve">
+    <value>Eller bekräfta den med ett klick:</value>
+  </data>
+  <data name="ConfirmEmailButton" xml:space="preserve">
+    <value>Bekräfta e-postadress</value>
+  </data>
+  <data name="ConfirmEmailWhy" xml:space="preserve">
+    <value>Du får det här mejlet eftersom {0} precis lades till i ett Boilerplate-konto. Om det inte var du kan du ignorera det.</value>
+  </data>
+  <data name="ResetPasswordCodeSubject" xml:space="preserve">
+    <value>{0} är din kod för att återställa ditt lösenord i Boilerplate</value>
+  </data>
+  <data name="ResetPasswordHeading" xml:space="preserve">
+    <value>Återställ ditt lösenord</value>
+  </data>
+  <data name="ResetPasswordPreheader" xml:space="preserve">
+    <value>Ange koden på återställningssidan eller återställ lösenordet med ett klick.</value>
+  </data>
+  <data name="ResetPasswordCodeIntro" xml:space="preserve">
+    <value>Vi har fått en begäran om att återställa ditt lösenord. Ange den här koden på återställningssidan:</value>
+  </data>
+  <data name="ResetPasswordButtonIntro" xml:space="preserve">
+    <value>Eller återställ det med ett klick:</value>
+  </data>
+  <data name="ResetPasswordButton" xml:space="preserve">
+    <value>Återställ lösenord</value>
+  </data>
+  <data name="ResetPasswordWhy" xml:space="preserve">
+    <value>Om du inte har bett om detta kan du ignorera det här mejlet. Ditt lösenord förblir oförändrat.</value>
+  </data>
+  <data name="OtpCodeSubject" xml:space="preserve">
+    <value>{0} är din inloggningskod för Boilerplate</value>
+  </data>
+  <data name="OtpHeading" xml:space="preserve">
+    <value>Din inloggningskod</value>
+  </data>
+  <data name="OtpPreheader" xml:space="preserve">
+    <value>Ange koden på inloggningssidan eller logga in med ett klick.</value>
+  </data>
+  <data name="OtpCodeIntro" xml:space="preserve">
+    <value>Ange den här koden på inloggningssidan:</value>
+  </data>
+  <data name="OtpButtonIntro" xml:space="preserve">
+    <value>Eller logga in med ett klick:</value>
+  </data>
+  <data name="OtpWhy" xml:space="preserve">
+    <value>Någon har bett om att logga in på Boilerplate med den här e-postadressen. Om det inte var du kan du ignorera det här mejlet.</value>
+  </data>
+  <data name="TwoFactorCodeSubject" xml:space="preserve">
+    <value>{0} är din 2FA-kod för Boilerplate</value>
+  </data>
+  <data name="TwoFactorHeading" xml:space="preserve">
+    <value>Slutför inloggningen</value>
+  </data>
+  <data name="TwoFactorPreheader" xml:space="preserve">
+    <value>Ange den här koden för att slutföra inloggningen.</value>
+  </data>
+  <data name="TwoFactorCodeIntro" xml:space="preserve">
+    <value>Ange den här koden för att slutföra inloggningen:</value>
+  </data>
+  <data name="TwoFactorWhy" xml:space="preserve">
+    <value>Om du inte håller på att logga in just nu kan någon ha dina inloggningsuppgifter. Byt lösenord i dina kontoinställningar.</value>
+  </data>
+  <data name="ElevatedAccessCodeSubject" xml:space="preserve">
+    <value>{0} är din verifieringskod för Boilerplate</value>
+  </data>
+  <data name="ElevatedAccessHeading" xml:space="preserve">
+    <value>Bekräfta att det är du</value>
+  </data>
+  <data name="ElevatedAccessPreheader" xml:space="preserve">
+    <value>Ange den här koden för att fortsätta med en viktig ändring av ditt konto.</value>
+  </data>
+  <data name="ElevatedAccessCodeIntro" xml:space="preserve">
+    <value>För att skydda ditt konto ber Boilerplate om den här koden före en viktig ändring. Ange den i Boilerplate:</value>
+  </data>
+  <data name="ElevatedAccessWhy" xml:space="preserve">
+    <value>Om du inte har bett om den här koden kan du ignorera det här mejlet.</value>
+  </data>
+  <data name="AccountExistsSubject" xml:space="preserve">
+    <value>Du har redan ett Boilerplate-konto</value>
+  </data>
+  <data name="AccountExistsHeading" xml:space="preserve">
+    <value>Du har redan ett konto</value>
+  </data>
+  <data name="AccountExistsPreheader" xml:space="preserve">
+    <value>Någon försökte registrera sig med den här e-postadressen. Logga in i stället.</value>
+  </data>
+  <data name="AccountExistsBody" xml:space="preserve">
+    <value>Någon försökte precis registrera sig med den här e-postadressen, som redan har ett Boilerplate-konto. Om det var du, logga in i stället:</value>
+  </data>
+  <data name="AccountExistsForgotLead" xml:space="preserve">
+    <value>Glömt ditt lösenord?</value>
+  </data>
+  <data name="AccountExistsForgotLink" xml:space="preserve">
+    <value>Återställ det</value>
+  </data>
+  <data name="AccountExistsWhy" xml:space="preserve">
+    <value>Om det inte var du kan du ignorera det här mejlet. Inget har ändrats i ditt konto.</value>
   </data>
   <!--#if (multitenant == true) -->
-  <data name="TenantInvitationEmailSubject" xml:space="preserve">
-    <value>Du har blivit inbjuden att gå med i {0}</value>
+  <data name="TenantInvitationSubject" xml:space="preserve">
+    <value>{0} har bjudit in dig att gå med i {1} på Boilerplate</value>
   </data>
-  <data name="TenantInvitationHello" xml:space="preserve">
-    <value>Hej {0}</value>
+  <data name="TenantInvitationHeading" xml:space="preserve">
+    <value>Gå med i {0} på Boilerplate</value>
   </data>
-  <data name="TenantInvitationMessage" xml:space="preserve">
-    <value>{0} har bjudit in dig att gå med i tenanten {1}.</value>
+  <data name="TenantInvitationPreheader" xml:space="preserve">
+    <value>Öppna inbjudan och logga in för att gå med.</value>
   </data>
-  <data name="TenantInvitationLinkMessage" xml:space="preserve">
-    <value>Genom att öppna länken nedan och logga in kan du vara i den tenanten.</value>
+  <data name="TenantInvitationBody" xml:space="preserve">
+    <value>{0} har bjudit in dig att gå med i {1}. Öppna inbjudan och logga in för att gå med.</value>
   </data>
-  <data name="TenantInvitationOpenApp" xml:space="preserve">
-    <value>Öppna appen</value>
+  <data name="TenantInvitationButton" xml:space="preserve">
+    <value>Acceptera inbjudan</value>
+  </data>
+  <data name="TenantInvitationWhy" xml:space="preserve">
+    <value>Du får det här mejlet eftersom {0} angav din e-postadress. Om du inte känner personen kan du ignorera det här mejlet.</value>
   </data>
   <!--#endif-->
 </root>

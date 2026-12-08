@@ -18,3 +18,5 @@ dependency-update skill adds a row when a version fails, with what failed, and d
 | Xamarin.Firebase.Messaging | 125.1.2 | src/Fabric | Through Play Services Basement 118.11.0 it brings `Fragment` 1.9.0, as 125.1.3 does. |
 | Xamarin.Firebase.Messaging | 125.1.1.1 | src/Fabric | Through Play Services Basement 118.10.0.3 it brings `Fragment` 1.9.0, as `Xamarin.GooglePlayServices.Auth.Api.Phone` 118.3.1.1 does. |
 | Xamarin.GooglePlayServices.Auth.Api.Phone | 118.3.1.1 | src/Fabric | Through Play Services Basement 118.10.0.3 it brings `Fragment` 1.9.0, as `Xamarin.Firebase.Messaging` 126.0.1 does. |
+| Microsoft.Maui.Controls | 11.0.20 | src/Fabric | It asks for `Microsoft.Extensions.*` 11.0.1, which nuget.org doesn't have before .NET 11.0.1 ships, and the restore fails with NU1102. |
+| Microsoft.AspNetCore.Components.WebView.* | 11.0.20 | src/Fabric | They ask for `Microsoft.AspNetCore.Components.WebView` 11.0.1, which nuget.org doesn't have before .NET 11.0.1 ships, and the restore fails with NU1102. |

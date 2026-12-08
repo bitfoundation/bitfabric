@@ -1,0 +1,45 @@
+@inherits DashboardWidgetBase<DashboardKpis>
+
+<div class="kpis" role="list" aria-label="@Localizer[nameof(AppStrings.DashboardKeyFigures)]">
+    @if (Data is null)
+    {
+        @for (var i = 0; i < 4; i++)
+        {
+            <div role="listitem" aria-hidden="true">
+                <BitCard FullSize Class="kpi">
+                    <BitStack Gap="0.75rem">
+                        <BitShimmer Circle Height="2.5rem" Width="2.5rem" />
+                        <BitShimmer Height="0.75rem" Width="50%" />
+                        <BitShimmer Height="1.75rem" Width="70%" />
+                    </BitStack>
+                </BitCard>
+            </div>
+        }
+    }
+    else
+    {
+        @foreach (var tile in Tiles(Data))
+        {
+            <div role="listitem">
+                <BitCard FullSize Class="kpi">
+                    <BitStack Gap="0.5rem">
+                        <BitStack Horizontal AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.75rem">
+                            <span class="kpi-icon @tile.Tone" aria-hidden="true"><BitIcon IconName="@tile.IconName" /></span>
+                            <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@tile.Label</BitText>
+                        </BitStack>
+                        <BitText Typography="BitTypography.H4" Element="p" Class="kpi-value"><bdi dir="ltr">@tile.Value</bdi></BitText>
+                        <BitStack Horizontal AutoHeight Wrap VerticalAlign="BitAlignment.Center" Gap="0.5rem">
+                            <BitTag Size="BitSize.Small"
+                                    Variant="BitVariant.Outline"
+                                    Color="@(tile.IsUp ? BitColor.Success : BitColor.Error)"
+                                    IconName="@(tile.IsUp ? BitIconName.StockUp : BitIconName.StockDown)">
+                                <bdi dir="ltr">@tile.Change</bdi>
+                            </BitTag>
+                            <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.DashboardVsThe30DaysBefore)]</BitText>
+                        </BitStack>
+                    </BitStack>
+                </BitCard>
+            </div>
+        }
+    }
+</div>

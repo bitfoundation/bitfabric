@@ -103,14 +103,16 @@ public partial class IdentityController : AppControllerBase, IIdentityController
 
         userSession.TenantId = tenantId;
 
-        if (user.TwoFactorEnabled)
+        bool isOtpSignIn = string.IsNullOrWhiteSpace(request.Otp) is false;
+
+        // A one-time code, whether mailed, texted, pushed or issued after an external or passkey sign-in, or the second
+        // factor proves what the step-up code would ask for; a password alone doesn't.
+        if (user.TwoFactorEnabled || isOtpSignIn)
         {
             userClaimsPrincipalFactory.SessionClaims.Add(new(AppClaimTypes.ELEVATED_SESSION, NewElevatedSessionExpiresOn().ToUnixTimeSeconds().ToString(CultureInfo.InvariantCulture)));
         }
 
         userClaimsPrincipalFactory.SessionClaims.Add(new(AppClaimTypes.SESSION_ID, userSession.Id.ToString()));
-
-        bool isOtpSignIn = string.IsNullOrWhiteSpace(request.Otp) is false;
 
         var (signInResult, firstStepAuthenticationMethod) = isOtpSignIn
             ? await signInManager.OtpSignIn(user, request.Otp!)

@@ -827,6 +827,9 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
   <data name="TfaConfigureAutAppVerifyButtonText" xml:space="preserve">
     <value>Bekræft</value>
   </data>
+  <data name="TfaConfigureAutAppShowKeyButtonText" xml:space="preserve">
+    <value>Vis QR-kode og nøgle</value>
+  </data>
   <data name="TfaRecoveryCodesHeader" xml:space="preserve">
     <value>Gendannelse</value>
   </data>
@@ -1033,9 +1036,6 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
   <data name="AdminPanel" xml:space="preserve">
     <value>Adminpanel</value>
   </data>
-  <data name="Last30DaysProductCount" xml:space="preserve">
-    <value>Antal produkter de seneste 30 dage</value>
-  </data>
   <data name="AddProduct" xml:space="preserve">
     <value>Tilføj produkt</value>
   </data>
@@ -1044,12 +1044,6 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
   </data>
   <data name="SelectCategory" xml:space="preserve">
     <value>Vælg kategori</value>
-  </data>
-  <data name="TotalCategories" xml:space="preserve">
-    <value>Kategorier i alt</value>
-  </data>
-  <data name="TotalProducts" xml:space="preserve">
-    <value>Produkter i alt</value>
   </data>
   <data name="EditCategory" xml:space="preserve">
     <value>Rediger kategori</value>
@@ -1066,23 +1060,8 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
   <data name="EnterProductName" xml:space="preserve">
     <value>Indtast produktnavn</value>
   </data>
-  <data name="CategoriesWithProductCount" xml:space="preserve">
-    <value>Kategorier med antal produkter</value>
-  </data>
-  <data name="ProductsCountPerCategoryChart" xml:space="preserve">
-    <value>Diagram over antal produkter pr. kategori</value>
-  </data>
-  <data name="ProductsCountPerCategoryChartText" xml:space="preserve">
-    <value>Dette diagram viser antallet af produkter i hver kategori.</value>
-  </data>
   <data name="ProductsPageTitle" xml:space="preserve">
     <value>Produkter</value>
-  </data>
-  <data name="ProductsPercentagePerCategory" xml:space="preserve">
-    <value>Procentdel af produkter pr. kategori</value>
-  </data>
-  <data name="ProductsPercentagePerCategoryText" xml:space="preserve">
-    <value>Dette diagram viser procentdelen af produkter i hver kategori.</value>
   </data>
   <data name="Categories" xml:space="preserve">
     <value>Kategorier</value>
@@ -2353,4 +2332,220 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
   <data name="ReconnectResume" xml:space="preserve">
     <value>Genoptag</value>
   </data>
+    <data name="AddMembers" xml:space="preserve">
+    <value>Tilføj medlemmer</value>
+  </data>
+    <data name="MemberAdded" xml:space="preserve">
+    <value>Tilføjet</value>
+  </data>
+    <data name="BuiltInUserGroup" xml:space="preserve">
+    <value>Indbygget</value>
+  </data>
+    <data name="BuiltInUserGroupHint" xml:space="preserve">
+    <value>Indbygget: den kan ikke omdøbes eller slettes.</value>
+  </data>
+    <data name="Create" xml:space="preserve">
+    <value>Opret</value>
+  </data>
+    <data name="Done" xml:space="preserve">
+    <value>Færdig</value>
+  </data>
+    <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
+    <value>Alle er allerede i denne brugergruppe.</value>
+  </data>
+    <data name="Members" xml:space="preserve">
+    <value>Medlemmer</value>
+  </data>
+    <data name="NoOneIsInThisUserGroup" xml:space="preserve">
+    <value>Der er endnu ingen i denne brugergruppe.</value>
+  </data>
+    <data name="NothingMatchesSearch" xml:space="preserve">
+    <value>Intet matcher "{0}".</value>
+  </data>
+    <data name="Notify" xml:space="preserve">
+    <value>Send notifikation</value>
+  </data>
+    <data name="PickAUserGroup" xml:space="preserve">
+    <value>Vælg en brugergruppe for at se dens medlemmer, funktioner og kvote.</value>
+  </data>
+    <data name="PickAUser" xml:space="preserve">
+    <value>Vælg en bruger for at se profilen og sessionerne.</value>
+  </data>
+    <data name="Rename" xml:space="preserve">
+    <value>Omdøb</value>
+  </data>
+    <data name="NotifyUserGroupHint" xml:space="preserve">
+    <value>Sender en notifikation til hvert medlem af denne brugergruppe.</value>
+  </data>
+    <data name="MembersCount" xml:space="preserve">
+    <value>{0} medlemmer</value>
+  </data>
+    <data name="OnlineCount" xml:space="preserve">
+    <value>{0} online</value>
+  </data>
+    <data name="UserGroupsCount" xml:space="preserve">
+    <value>{0} brugergrupper</value>
+  </data>
+    <data name="UsersCount" xml:space="preserve">
+    <value>{0} brugere</value>
+  </data>
+    <data name="OneUser" xml:space="preserve">
+    <value>1 bruger</value>
+  </data>
+    <data name="OneMember" xml:space="preserve">
+    <value>1 medlem</value>
+  </data>
+    <data name="OneUserGroup" xml:space="preserve">
+    <value>1 brugergruppe</value>
+  </data>
+    <data name="Loading" xml:space="preserve">
+    <value>Indlæser</value>
+  </data>
+    <data name="NoActiveSession" xml:space="preserve">
+    <value>Ingen aktiv session</value>
+  </data>
+    <data name="LastSeenAt" xml:space="preserve">
+    <value>Sidst set {0}</value>
+  </data>
+    <!--#if (module == "Admin") -->
+    <data name="DashboardKeyFigures" xml:space="preserve">
+    <value>Nøgletal</value>
+  </data>
+    <data name="DashboardRevenue" xml:space="preserve">
+    <value>Omsætning</value>
+  </data>
+    <data name="DashboardCarsSold" xml:space="preserve">
+    <value>Solgte biler</value>
+  </data>
+    <data name="DashboardTestDrives" xml:space="preserve">
+    <value>Prøveture</value>
+  </data>
+    <data name="DashboardTestDriveToSale" xml:space="preserve">
+    <value>Fra prøvetur til salg</value>
+  </data>
+    <data name="DashboardPoints" xml:space="preserve">
+    <value>{0} pct.-point</value>
+  </data>
+    <data name="DashboardVsThe30DaysBefore" xml:space="preserve">
+    <value>mod de 30 dage før</value>
+  </data>
+    <data name="DashboardRevenueByMonth" xml:space="preserve">
+    <value>Omsætning pr. måned</value>
+  </data>
+    <data name="DashboardRevenueByMonthSubtitle" xml:space="preserve">
+    <value>De seneste 12 måneder ved siden af året før</value>
+  </data>
+    <data name="DashboardLast12Months" xml:space="preserve">
+    <value>Seneste 12 måneder</value>
+  </data>
+    <data name="DashboardTheYearBefore" xml:space="preserve">
+    <value>Året før</value>
+  </data>
+    <data name="DashboardRevenueSummary" xml:space="preserve">
+    <value>{0} de seneste 12 måneder, {1} mere end året før.</value>
+  </data>
+    <data name="DashboardProductsPerCategory" xml:space="preserve">
+    <value>Produkter pr. kategori</value>
+  </data>
+    <data name="DashboardProductsPerCategorySubtitle" xml:space="preserve">
+    <value>Hvor mange produkter hver kategori har</value>
+  </data>
+    <data name="DashboardProductsPerCategorySummary" xml:space="preserve">
+    <value>{0} produkter i {1} kategorier, flest i {2}.</value>
+  </data>
+    <data name="DashboardNoProductsYet" xml:space="preserve">
+    <value>Ingen produkter endnu</value>
+  </data>
+    <data name="DashboardNoProductsYetHint" xml:space="preserve">
+    <value>Tilføj en kategori og dens produkter for at se dem her.</value>
+  </data>
+    <data name="DashboardProductsPerCategoryFromDatabase" xml:space="preserve">
+    <value>Produkter pr. kategori kommer fra din database.</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="DashboardProductsPerCategoryUpdatesLive" xml:space="preserve">
+    <value>Den opdateres live, når du tilføjer eller ændrer et produkt eller en kategori.</value>
+  </data>
+    <!--#endif -->
+    <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
+    <value>De øvrige tal er eksempeldata.</value>
+  </data>
+    <data name="DashboardTopModels" xml:space="preserve">
+    <value>Topmodeller</value>
+  </data>
+    <data name="DashboardTopModelsSubtitle" xml:space="preserve">
+    <value>Efter solgte biler de seneste 30 dage</value>
+  </data>
+    <data name="DashboardSold" xml:space="preserve">
+    <value>{0} solgt</value>
+  </data>
+    <data name="DashboardRecentOrders" xml:space="preserve">
+    <value>Seneste ordrer</value>
+  </data>
+    <data name="DashboardRecentOrdersSubtitle" xml:space="preserve">
+    <value>De nyeste ordrer, og hvor langt hver enkelt er</value>
+  </data>
+    <data name="DashboardOrderPending" xml:space="preserve">
+    <value>Afventer</value>
+  </data>
+    <data name="DashboardOrderPaid" xml:space="preserve">
+    <value>Betalt</value>
+  </data>
+    <data name="DashboardOrderDelivered" xml:space="preserve">
+    <value>Leveret</value>
+  </data>
+    <data name="DashboardOrderCancelled" xml:space="preserve">
+    <value>Annulleret</value>
+  </data>
+    <!--#endif -->
+    <!--#if (module != "Sales") -->
+    <data name="HomeFeatureIdentity" xml:space="preserve">
+    <value>En komplet identitetsløsning</value>
+  </data>
+    <data name="HomeFeatureIdentityText" xml:space="preserve">
+    <value>Adgangskoder, engangskoder, adgangsnøgler, totrinsbekræftelse og log ind med sociale medier, og dine brugere kan se og afslutte hver session.</value>
+  </data>
+    <data name="HomeFeaturePrivacy" xml:space="preserve">
+    <value>Privatliv først</value>
+  </data>
+    <data name="HomeFeaturePrivacyText" xml:space="preserve">
+    <value>Dine brugeres data bliver i din egen database, på din egen server, og de kan se, downloade og slette det, du har om dem, som GDPR kræver.</value>
+  </data>
+    <data name="HomeFeatureReadyToShip" xml:space="preserve">
+    <value>Klar til udgivelse</value>
+  </data>
+    <data name="HomeFeatureReadyToShipText" xml:space="preserve">
+    <value>Bygge- og udrulningspipelines, sundhedstjek og logs er sat op, så den går live på din egen server.</value>
+  </data>
+    <data name="HomeFeatureFast" xml:space="preserve">
+    <value>Hurtig og nem at finde</value>
+  </data>
+    <data name="HomeFeatureFastText" xml:space="preserve">
+    <value>Siderne er forudrenderede, så de vises med det samme, og søgemaskiner kan læse dem, og webappen kan installeres som en native app.</value>
+  </data>
+    <data name="HomeFeatureSecure" xml:space="preserve">
+    <value>Sikker som standard</value>
+  </data>
+    <data name="HomeFeatureSecureText" xml:space="preserve">
+    <value>Følsomme handlinger beder brugerne bekræfte igen, at det er dem, og strenge sikkerhedsheadere beskytter hver side.</value>
+  </data>
+    <data name="MadeWithBitFabric" xml:space="preserve">
+    <value>Lavet med bit Fabric</value>
+  </data>
+    <data name="HomeFeaturesTitle" xml:space="preserve">
+    <value>Det får den med fra start</value>
+  </data>
+    <data name="HomeNumbersLabel" xml:space="preserve">
+    <value>bit Fabric i tal</value>
+  </data>
+    <data name="HomeNumberFeatures" xml:space="preserve">
+    <value>funktioner, klar fra dag ét</value>
+  </data>
+    <data name="HomeNumberPlatforms" xml:space="preserve">
+    <value>platforme fra én kodebase</value>
+  </data>
+    <data name="HomeNumberYours" xml:space="preserve">
+    <value>dit: koden, dataene og serveren</value>
+  </data>
+    <!--#endif -->
 </root>

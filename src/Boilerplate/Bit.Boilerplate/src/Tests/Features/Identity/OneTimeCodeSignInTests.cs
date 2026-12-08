@@ -105,7 +105,7 @@ public class OneTimeCodeSignInTests
         await using (var twoFactorClient = server.CreateAppClient())
         {
             var (twoFactorEmail, _) = await TestAccountUtils.CreateAndSignIn(twoFactorClient, cancellationToken);
-            var (_, recoveryCodes) = await TestAccountUtils.EnableTwoFactor(twoFactorClient, cancellationToken);
+            var (_, recoveryCodes) = await TestAccountUtils.EnableTwoFactor(twoFactorClient, twoFactorEmail, cancellationToken);
 
             await identityController.SendOtp(new() { Email = twoFactorEmail }, null, cancellationToken);
             var link = await server.WaitForCapturedEmail(twoFactorEmail, e => e.Kind is CapturedEmailKind.Otp, cancellationToken);

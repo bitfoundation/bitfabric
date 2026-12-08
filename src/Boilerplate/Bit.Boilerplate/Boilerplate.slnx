@@ -13,7 +13,7 @@
     <File Path="Clean.sh" />
     <File Path="global.json" />
     <File Path="vs-spell.dic" />
-    <File Path=".vscode/mcp.json" />
+    <File Path=".mcp.json" />
     <File Path="README.md" />
     <File Path="settings.VisualStudio.json" />
     <File Path="Bit.ResxTranslator.json" />

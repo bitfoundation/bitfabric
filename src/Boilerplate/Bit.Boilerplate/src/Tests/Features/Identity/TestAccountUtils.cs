@@ -195,10 +195,17 @@ public static class TestAccountUtils
 
     /// <summary>
     /// Turns two-factor on for the signed-in account the way the settings page does, the test playing the authenticator
-    /// app: it reads the shared key and enables two-factor with a code computed from it. Returns the key and the recovery codes.
+    /// app: it steps up unless the session already is, reads the shared key and enables two-factor with a code computed
+    /// from it. Returns the key and the recovery codes.
     /// </summary>
-    public static async Task<(string SharedKey, string[] RecoveryCodes)> EnableTwoFactor(AppClient client, CancellationToken cancellationToken)
+    public static async Task<(string SharedKey, string[] RecoveryCodes)> EnableTwoFactor(AppClient client, string email, CancellationToken cancellationToken)
     {
+        var accessToken = await client.Services.GetRequiredService<IStorageService>().GetItem("access_token");
+        var elevatedUntil = IAuthTokenProvider.ParseAccessToken(accessToken, validateExpiry: false).GetElevatedSessionExpiresOn();
+
+        if (elevatedUntil is null || elevatedUntil <= DateTimeOffset.UtcNow)
+            await Elevate(client, email, cancellationToken);
+
         var userController = client.GetController<IUserController>();
 
         var enrolment = await userController.TwoFactorAuth(new(), cancellationToken);
@@ -218,7 +225,7 @@ public static class TestAccountUtils
     {
         await SetPassword(client.Server, userId, cancellationToken);
 
-        var (sharedKey, _) = await EnableTwoFactor(client, cancellationToken);
+        var (sharedKey, _) = await EnableTwoFactor(client, email, cancellationToken);
 
         await SignInWithTwoFactor(client, email, sharedKey, cancellationToken);
 

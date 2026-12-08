@@ -118,117 +118,165 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="ConfirmationEmailSubject" xml:space="preserve">
-    <value>Boilerplate {0} - آدرس ایمیل خود را تایید کنید</value>
-  </data>
-  <data name="EmailConfirmationMessageSubtitle" xml:space="preserve">
-    <value>شما این ایمیل را دریافت می کنید زیرا اخیرا ایمیل {0} را به اکانت Boilerplate خود اختصاص داده اید.</value>
-  </data>
-  <data name="EmailConfirmationMessageBodyToken" xml:space="preserve">
-    <value>آدرس ایمیل خود را با وارد کردن عدد زیر در برنامه تایید کنید.</value>
-  </data>
-  <data name="EmailConfirmationMessageBodyLink" xml:space="preserve">
-    <value>یا برای تایید این آدرس ایمیل روی لینک زیر کلیک کنید.</value>
-  </data>
-  <data name="ResetPasswordEmailSubject" xml:space="preserve">
-    <value>Boilerplate {0} - رمز عبور خود را ریست کنید</value>
-  </data>
-  <data name="ResetPasswordTitle" xml:space="preserve">
-    <value>سلام {0}</value>
-  </data>
-  <data name="ResetPasswordSubtitle" xml:space="preserve">
-    <value>شخصی برای تغییر رمز عبور شما یک توکن درخواست کرده است.</value>
-  </data>
-  <data name="ResetPasswordBody" xml:space="preserve">
-    <value>اگر شما درخواست توکن بازنشانی رمزعبور را نداده اید، می توانید این ایمیل را نادیده بگیرید.</value>
-  </data>
-  <data name="ResetPasswordTokenMessage" xml:space="preserve">
-    <value>می توانید کد زیر را کپی کرده و در صفحه بازنشانی رمز عبور وارد کنید.</value>
-  </data>
-  <data name="ResetPasswordLinkMessage" xml:space="preserve">
-    <value>یا می توانید روی لینک زیر کلیک کنید تا رمز عبور خود را بازنشانی کنید.</value>
-  </data>
-  <data name="OtpEmailSubject" xml:space="preserve">
-    <value>Boilerplate {0} - رمز یک‌بار مصرف</value>
-  </data>
-  <data name="OtpTitle" xml:space="preserve">
-    <value>سلام {0}</value>
-  </data>
-  <data name="OtpSubtitle" xml:space="preserve">
-    <value>فردی برای ورود به برنامه رمز یک‌بار مصرف درخواست کرده است</value>
-  </data>
-  <data name="OtpBody" xml:space="preserve">
-    <value>اگر شما آن فرد نیستید، میتوانید این ایمیل را نادیده بگیرید</value>
-  </data>
-  <data name="OtpMessage" xml:space="preserve">
-    <value>شما میتوانید رمز زیر را کپی کرده و در صفحه لاگین استفاده کنید</value>
-  </data>
-  <data name="OtpLinkMessage" xml:space="preserve">
-    <value>یا بر روی لینک زیر کلیک کنید</value>
-  </data>
   <data name="AppName" xml:space="preserve">
     <value>Boilerplate</value>
-  </data>
-  <data name="WelcomeToApp" xml:space="preserve">
-    <value>به Boilerplate خوش آمدید!</value>
-  </data>
-  <data name="TfaTokenEmailSubject" xml:space="preserve">
-    <value>Boilerplate {0} - توکن 2FA</value>
-  </data>
-  <data name="TfaTokenHello" xml:space="preserve">
-    <value>سلام {0} عزیز</value>
-  </data>
-  <data name="TfaTokenMessage" xml:space="preserve">
-    <value>توکن 2FA جدید شما برای ورود:</value>
-  </data>
-  <data name="ElevatedAccessTokenEmailSubject" xml:space="preserve">
-    <value>Boilerplate {0} - کد دسترسی ویژه</value>
-  </data>
-  <data name="ElevatedAccessTokenHello" xml:space="preserve">
-    <value>سلام {0} عزیز</value>
-  </data>
-  <data name="ElevatedAccessTokenMessage" xml:space="preserve">
-    <value>کد دسترسی ویژه شما:</value>
-  </data>
-  <data name="CopyTokenNote" xml:space="preserve">
-    <value>این کد را کپی و در برنامه استفاده کنید.</value>
   </data>
   <data name="DefaultFromName" xml:space="preserve">
     <value>برنامه Boilerplate</value>
   </data>
-  <data name="AccountAlreadyExistsEmailSubject" xml:space="preserve">
-    <value>Boilerplate - شما از قبل حساب کاربری دارید</value>
+  <data name="EmailGreeting" xml:space="preserve">
+    <value>سلام {0}،</value>
   </data>
-  <data name="AccountAlreadyExistsTitle" xml:space="preserve">
-    <value>سلام {0}</value>
+  <data name="EmailGreetingNoName" xml:space="preserve">
+    <value>سلام،</value>
   </data>
-  <data name="AccountAlreadyExistsSubtitle" xml:space="preserve">
-    <value>شخصی همین حالا تلاش کرد با آدرس ایمیل شما ثبت‌نام کند، اما این ایمیل از قبل متعلق به حساب شماست.</value>
+  <data name="EmailButtonFallbackLead" xml:space="preserve">
+    <value>دکمه کار نمی‌کند؟</value>
   </data>
-  <data name="AccountAlreadyExistsBody" xml:space="preserve">
-    <value>اگر این کار شما نبوده است، می‌توانید این ایمیل را نادیده بگیرید.</value>
+  <data name="EmailButtonFallbackLink" xml:space="preserve">
+    <value>این لینک را باز کنید</value>
   </data>
-  <data name="AccountAlreadyExistsSignInLinkMessage" xml:space="preserve">
-    <value>اگر خودتان بودید، می‌توانید با لینک زیر وارد شوید.</value>
+  <data name="EmailCodeValidOneMinute" xml:space="preserve">
+    <value>این کد یک دقیقه اعتبار دارد.</value>
   </data>
-  <data name="AccountAlreadyExistsForgotPasswordLinkMessage" xml:space="preserve">
-    <value>اگر رمز عبور خود را فراموش کرده‌اید، می‌توانید با لینک زیر آن را بازنشانی کنید.</value>
+  <data name="EmailCodeValidMinutes" xml:space="preserve">
+    <value>این کد {0} دقیقه اعتبار دارد.</value>
+  </data>
+  <data name="EmailCodeValidHours" xml:space="preserve">
+    <value>این کد {0} ساعت اعتبار دارد.</value>
+  </data>
+  <data name="SignInButton" xml:space="preserve">
+    <value>ورود</value>
+  </data>
+  <data name="ConfirmEmailSubject" xml:space="preserve">
+    <value>کد تایید ایمیل شما در Boilerplate: {0}</value>
+  </data>
+  <data name="ConfirmEmailHeading" xml:space="preserve">
+    <value>ایمیل خود را تایید کنید</value>
+  </data>
+  <data name="ConfirmEmailPreheader" xml:space="preserve">
+    <value>کد را در Boilerplate وارد کنید یا با یک کلیک تایید کنید.</value>
+  </data>
+  <data name="ConfirmEmailCodeIntro" xml:space="preserve">
+    <value>برای تایید {0}، این کد را در Boilerplate وارد کنید:</value>
+  </data>
+  <data name="ConfirmEmailButtonIntro" xml:space="preserve">
+    <value>یا با یک کلیک تایید کنید:</value>
+  </data>
+  <data name="ConfirmEmailButton" xml:space="preserve">
+    <value>تایید ایمیل</value>
+  </data>
+  <data name="ConfirmEmailWhy" xml:space="preserve">
+    <value>این ایمیل را دریافت کرده‌اید چون {0} همین حالا به یک حساب Boilerplate اضافه شد. اگر کار شما نبوده، می‌توانید آن را نادیده بگیرید.</value>
+  </data>
+  <data name="ResetPasswordCodeSubject" xml:space="preserve">
+    <value>کد بازنشانی رمز عبور شما در Boilerplate: {0}</value>
+  </data>
+  <data name="ResetPasswordHeading" xml:space="preserve">
+    <value>بازنشانی رمز عبور</value>
+  </data>
+  <data name="ResetPasswordPreheader" xml:space="preserve">
+    <value>کد را در صفحه بازنشانی وارد کنید یا با یک کلیک رمز عبور را بازنشانی کنید.</value>
+  </data>
+  <data name="ResetPasswordCodeIntro" xml:space="preserve">
+    <value>درخواستی برای بازنشانی رمز عبور شما دریافت کردیم. این کد را در صفحه بازنشانی وارد کنید:</value>
+  </data>
+  <data name="ResetPasswordButtonIntro" xml:space="preserve">
+    <value>یا با یک کلیک بازنشانی کنید:</value>
+  </data>
+  <data name="ResetPasswordButton" xml:space="preserve">
+    <value>بازنشانی رمز عبور</value>
+  </data>
+  <data name="ResetPasswordWhy" xml:space="preserve">
+    <value>اگر این درخواست از طرف شما نبوده، می‌توانید این ایمیل را نادیده بگیرید. رمز عبور شما تغییری نمی‌کند.</value>
+  </data>
+  <data name="OtpCodeSubject" xml:space="preserve">
+    <value>کد ورود شما به Boilerplate: {0}</value>
+  </data>
+  <data name="OtpHeading" xml:space="preserve">
+    <value>کد ورود شما</value>
+  </data>
+  <data name="OtpPreheader" xml:space="preserve">
+    <value>کد را در صفحه ورود وارد کنید یا با یک کلیک وارد شوید.</value>
+  </data>
+  <data name="OtpCodeIntro" xml:space="preserve">
+    <value>این کد را در صفحه ورود وارد کنید:</value>
+  </data>
+  <data name="OtpButtonIntro" xml:space="preserve">
+    <value>یا با یک کلیک وارد شوید:</value>
+  </data>
+  <data name="OtpWhy" xml:space="preserve">
+    <value>کسی خواسته است با این آدرس ایمیل وارد Boilerplate شود. اگر شما نبوده‌اید، می‌توانید این ایمیل را نادیده بگیرید.</value>
+  </data>
+  <data name="TwoFactorCodeSubject" xml:space="preserve">
+    <value>کد 2FA شما در Boilerplate: {0}</value>
+  </data>
+  <data name="TwoFactorHeading" xml:space="preserve">
+    <value>ورود را کامل کنید</value>
+  </data>
+  <data name="TwoFactorPreheader" xml:space="preserve">
+    <value>برای کامل کردن ورود، این کد را وارد کنید.</value>
+  </data>
+  <data name="TwoFactorCodeIntro" xml:space="preserve">
+    <value>برای کامل کردن ورود، این کد را وارد کنید:</value>
+  </data>
+  <data name="TwoFactorWhy" xml:space="preserve">
+    <value>اگر همین حالا در حال ورود نیستید، ممکن است کسی اطلاعات ورود شما را داشته باشد. رمز عبور خود را در تنظیمات حساب تغییر دهید.</value>
+  </data>
+  <data name="ElevatedAccessCodeSubject" xml:space="preserve">
+    <value>کد تایید شما در Boilerplate: {0}</value>
+  </data>
+  <data name="ElevatedAccessHeading" xml:space="preserve">
+    <value>تایید هویت</value>
+  </data>
+  <data name="ElevatedAccessPreheader" xml:space="preserve">
+    <value>برای ادامه یک تغییر مهم در حساب خود، این کد را وارد کنید.</value>
+  </data>
+  <data name="ElevatedAccessCodeIntro" xml:space="preserve">
+    <value>برای امنیت حساب شما، Boilerplate پیش از یک تغییر مهم این کد را می‌خواهد. آن را در Boilerplate وارد کنید:</value>
+  </data>
+  <data name="ElevatedAccessWhy" xml:space="preserve">
+    <value>اگر این کد را درخواست نکرده‌اید، می‌توانید این ایمیل را نادیده بگیرید.</value>
+  </data>
+  <data name="AccountExistsSubject" xml:space="preserve">
+    <value>شما از قبل حساب Boilerplate دارید</value>
+  </data>
+  <data name="AccountExistsHeading" xml:space="preserve">
+    <value>شما از قبل حساب دارید</value>
+  </data>
+  <data name="AccountExistsPreheader" xml:space="preserve">
+    <value>کسی با این آدرس ایمیل اقدام به ثبت‌نام کرد. به جای آن وارد شوید.</value>
+  </data>
+  <data name="AccountExistsBody" xml:space="preserve">
+    <value>کسی همین حالا با این آدرس ایمیل اقدام به ثبت‌نام کرد، اما این ایمیل از قبل یک حساب Boilerplate دارد. اگر خودتان بودید، به جای ثبت‌نام وارد شوید:</value>
+  </data>
+  <data name="AccountExistsForgotLead" xml:space="preserve">
+    <value>رمز عبور خود را فراموش کرده‌اید؟</value>
+  </data>
+  <data name="AccountExistsForgotLink" xml:space="preserve">
+    <value>آن را بازنشانی کنید</value>
+  </data>
+  <data name="AccountExistsWhy" xml:space="preserve">
+    <value>اگر شما نبوده‌اید، می‌توانید این ایمیل را نادیده بگیرید. چیزی در حساب شما تغییر نکرده است.</value>
   </data>
   <!--#if (multitenant == true) -->
-  <data name="TenantInvitationEmailSubject" xml:space="preserve">
-    <value>شما برای پیوستن به {0} دعوت شده اید</value>
+  <data name="TenantInvitationSubject" xml:space="preserve">
+    <value>{0} شما را به {1} در Boilerplate دعوت کرده است</value>
   </data>
-  <data name="TenantInvitationHello" xml:space="preserve">
-    <value>سلام {0} عزیز</value>
+  <data name="TenantInvitationHeading" xml:space="preserve">
+    <value>به {0} در Boilerplate بپیوندید</value>
   </data>
-  <data name="TenantInvitationMessage" xml:space="preserve">
-    <value>{0} شما را برای پیوستن به مستأجر {1} دعوت کرده است.</value>
+  <data name="TenantInvitationPreheader" xml:space="preserve">
+    <value>دعوت را باز کنید و برای پیوستن وارد شوید.</value>
   </data>
-  <data name="TenantInvitationLinkMessage" xml:space="preserve">
-    <value>با باز کردن لینک زیر و ورود به سیستم، می توانید در آن مستأجر باشید.</value>
+  <data name="TenantInvitationBody" xml:space="preserve">
+    <value>{0} شما را به پیوستن به {1} دعوت کرده است. دعوت را باز کنید و برای پیوستن وارد شوید.</value>
   </data>
-  <data name="TenantInvitationOpenApp" xml:space="preserve">
-    <value>باز کردن برنامه</value>
+  <data name="TenantInvitationButton" xml:space="preserve">
+    <value>پذیرفتن دعوت</value>
+  </data>
+  <data name="TenantInvitationWhy" xml:space="preserve">
+    <value>این ایمیل را دریافت کرده‌اید چون {0} آدرس ایمیل شما را وارد کرده است. اگر ایشان را نمی‌شناسید، می‌توانید این ایمیل را نادیده بگیرید.</value>
   </data>
   <!--#endif-->
 </root>

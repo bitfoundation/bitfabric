@@ -140,7 +140,7 @@ public static class WorkbenchPageCatalog
             // The app's own page, on a sample product catalog (See DashboardHost).
             typeof(DashboardHost),
             nameof(WorkbenchStrings.CategoryAppPages),
-            ["BitChart", "BitCard", "BitEllipsisLoading"],
+            ["BitChart", "BitCard", "BitPersona", "BitProgress", "BitShimmer", "BitSortable"],
             nameof(WorkbenchStrings.AppDashboardCaption)),
         //#endif
         new("settings",

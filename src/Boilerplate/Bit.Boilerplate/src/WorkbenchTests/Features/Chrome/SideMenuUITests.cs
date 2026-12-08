@@ -257,7 +257,7 @@ public class SideMenuUITests : AppViewPageTest
         await Press(SideMenuLink(AppStrings.Dashboard));
 
         await Expect(PageTitle).ToHaveTextAsync(WorkbenchStrings.AppDashboardTitle);
-        await Expect(View().GetByText(AppStrings.TotalProducts, new() { Exact = true })).ToBeVisibleAsync();
+        await Expect(View().GetByRole(AriaRole.Heading, new() { Name = AppStrings.DashboardRevenueByMonth, Exact = true })).ToBeVisibleAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/pages/dashboard"));
     }
     //#endif

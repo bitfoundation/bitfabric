@@ -1,0 +1,10 @@
+@inherits DashboardWidgetBase<DashboardMonthlyRevenue[]>
+
+<DashboardCard Title="@Localizer[nameof(AppStrings.DashboardRevenueByMonth)]"
+               Subtitle="@Localizer[nameof(AppStrings.DashboardRevenueByMonthSubtitle)]"
+               IsLoading="Data is null">
+    <BitChart Config="config"
+              Height="18rem"
+              AriaLabel="@Localizer[nameof(AppStrings.DashboardRevenueByMonth)]"
+              Description="@Description" />
+</DashboardCard>

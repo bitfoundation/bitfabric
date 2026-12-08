@@ -784,6 +784,9 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="TfaConfigureAutAppVerifyButtonText" xml:space="preserve">
     <value>Verifiëren</value>
   </data>
+  <data name="TfaConfigureAutAppShowKeyButtonText" xml:space="preserve">
+    <value>QR-code en sleutel tonen</value>
+  </data>
   <data name="TfaRecoveryCodesHeader" xml:space="preserve">
     <value>Herstel</value>
   </data>

@@ -827,6 +827,9 @@
   <data name="TfaConfigureAutAppVerifyButtonText" xml:space="preserve">
     <value>验证</value>
   </data>
+  <data name="TfaConfigureAutAppShowKeyButtonText" xml:space="preserve">
+    <value>显示二维码和密钥</value>
+  </data>
   <data name="TfaRecoveryCodesHeader" xml:space="preserve">
     <value>恢复</value>
   </data>
@@ -1033,9 +1036,6 @@
   <data name="AdminPanel" xml:space="preserve">
     <value>管理面板</value>
   </data>
-  <data name="Last30DaysProductCount" xml:space="preserve">
-    <value>过去 30 天产品数量</value>
-  </data>
   <data name="AddProduct" xml:space="preserve">
     <value>添加产品</value>
   </data>
@@ -1044,12 +1044,6 @@
   </data>
   <data name="SelectCategory" xml:space="preserve">
     <value>选择类别</value>
-  </data>
-  <data name="TotalCategories" xml:space="preserve">
-    <value>总类别数</value>
-  </data>
-  <data name="TotalProducts" xml:space="preserve">
-    <value>总产品数</value>
   </data>
   <data name="EditCategory" xml:space="preserve">
     <value>编辑类别</value>
@@ -1066,23 +1060,8 @@
   <data name="EnterProductName" xml:space="preserve">
     <value>输入产品名称</value>
   </data>
-  <data name="CategoriesWithProductCount" xml:space="preserve">
-    <value>带产品数量的类别</value>
-  </data>
-  <data name="ProductsCountPerCategoryChart" xml:space="preserve">
-    <value>每个类别的产品数量图表</value>
-  </data>
-  <data name="ProductsCountPerCategoryChartText" xml:space="preserve">
-    <value>此图表显示每个类别的产品数量。</value>
-  </data>
   <data name="ProductsPageTitle" xml:space="preserve">
     <value>产品</value>
-  </data>
-  <data name="ProductsPercentagePerCategory" xml:space="preserve">
-    <value>每个类别的产品百分比</value>
-  </data>
-  <data name="ProductsPercentagePerCategoryText" xml:space="preserve">
-    <value>此图表显示每个类别的产品百分比。</value>
   </data>
   <data name="Categories" xml:space="preserve">
     <value>类别</value>
@@ -2353,4 +2332,220 @@
   <data name="ReconnectResume" xml:space="preserve">
     <value>继续</value>
   </data>
+    <data name="AddMembers" xml:space="preserve">
+    <value>添加成员</value>
+  </data>
+    <data name="MemberAdded" xml:space="preserve">
+    <value>已添加</value>
+  </data>
+    <data name="BuiltInUserGroup" xml:space="preserve">
+    <value>内置</value>
+  </data>
+    <data name="BuiltInUserGroupHint" xml:space="preserve">
+    <value>内置：不能重命名或删除。</value>
+  </data>
+    <data name="Create" xml:space="preserve">
+    <value>创建</value>
+  </data>
+    <data name="Done" xml:space="preserve">
+    <value>完成</value>
+  </data>
+    <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
+    <value>所有人都已在此用户组中。</value>
+  </data>
+    <data name="Members" xml:space="preserve">
+    <value>成员</value>
+  </data>
+    <data name="NoOneIsInThisUserGroup" xml:space="preserve">
+    <value>此用户组中还没有任何人。</value>
+  </data>
+    <data name="NothingMatchesSearch" xml:space="preserve">
+    <value>没有与“{0}”匹配的结果。</value>
+  </data>
+    <data name="Notify" xml:space="preserve">
+    <value>通知</value>
+  </data>
+    <data name="PickAUserGroup" xml:space="preserve">
+    <value>选择一个用户组，查看其成员、功能和配额。</value>
+  </data>
+    <data name="PickAUser" xml:space="preserve">
+    <value>选择一个用户，查看其个人资料和会话。</value>
+  </data>
+    <data name="Rename" xml:space="preserve">
+    <value>重命名</value>
+  </data>
+    <data name="NotifyUserGroupHint" xml:space="preserve">
+    <value>向此用户组的每位成员发送通知。</value>
+  </data>
+    <data name="MembersCount" xml:space="preserve">
+    <value>{0} 位成员</value>
+  </data>
+    <data name="OnlineCount" xml:space="preserve">
+    <value>{0} 人在线</value>
+  </data>
+    <data name="UserGroupsCount" xml:space="preserve">
+    <value>{0} 个用户组</value>
+  </data>
+    <data name="UsersCount" xml:space="preserve">
+    <value>{0} 位用户</value>
+  </data>
+    <data name="OneUser" xml:space="preserve">
+    <value>1 个用户</value>
+  </data>
+    <data name="OneMember" xml:space="preserve">
+    <value>1 名成员</value>
+  </data>
+    <data name="OneUserGroup" xml:space="preserve">
+    <value>1 个用户组</value>
+  </data>
+    <data name="Loading" xml:space="preserve">
+    <value>加载中</value>
+  </data>
+    <data name="NoActiveSession" xml:space="preserve">
+    <value>没有活动会话</value>
+  </data>
+    <data name="LastSeenAt" xml:space="preserve">
+    <value>上次在线 {0}</value>
+  </data>
+    <!--#if (module == "Admin") -->
+    <data name="DashboardKeyFigures" xml:space="preserve">
+    <value>关键指标</value>
+  </data>
+    <data name="DashboardRevenue" xml:space="preserve">
+    <value>营收</value>
+  </data>
+    <data name="DashboardCarsSold" xml:space="preserve">
+    <value>售出车辆</value>
+  </data>
+    <data name="DashboardTestDrives" xml:space="preserve">
+    <value>试驾</value>
+  </data>
+    <data name="DashboardTestDriveToSale" xml:space="preserve">
+    <value>试驾成交率</value>
+  </data>
+    <data name="DashboardPoints" xml:space="preserve">
+    <value>{0} 个百分点</value>
+  </data>
+    <data name="DashboardVsThe30DaysBefore" xml:space="preserve">
+    <value>较之前 30 天</value>
+  </data>
+    <data name="DashboardRevenueByMonth" xml:space="preserve">
+    <value>月度营收</value>
+  </data>
+    <data name="DashboardRevenueByMonthSubtitle" xml:space="preserve">
+    <value>最近 12 个月，与上一年对照</value>
+  </data>
+    <data name="DashboardLast12Months" xml:space="preserve">
+    <value>最近 12 个月</value>
+  </data>
+    <data name="DashboardTheYearBefore" xml:space="preserve">
+    <value>上一年</value>
+  </data>
+    <data name="DashboardRevenueSummary" xml:space="preserve">
+    <value>最近 12 个月营收 {0}，比上一年多 {1}。</value>
+  </data>
+    <data name="DashboardProductsPerCategory" xml:space="preserve">
+    <value>各类别产品数</value>
+  </data>
+    <data name="DashboardProductsPerCategorySubtitle" xml:space="preserve">
+    <value>每个类别有多少产品</value>
+  </data>
+    <data name="DashboardProductsPerCategorySummary" xml:space="preserve">
+    <value>{1} 个类别共 {0} 个产品，最多的是 {2}。</value>
+  </data>
+    <data name="DashboardNoProductsYet" xml:space="preserve">
+    <value>还没有产品</value>
+  </data>
+    <data name="DashboardNoProductsYetHint" xml:space="preserve">
+    <value>添加一个类别及其产品即可在此看到。</value>
+  </data>
+    <data name="DashboardProductsPerCategoryFromDatabase" xml:space="preserve">
+    <value>各类别产品数来自你的数据库。</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="DashboardProductsPerCategoryUpdatesLive" xml:space="preserve">
+    <value>添加或修改产品或类别时，它会实时更新。</value>
+  </data>
+    <!--#endif -->
+    <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
+    <value>其他数字是示例数据。</value>
+  </data>
+    <data name="DashboardTopModels" xml:space="preserve">
+    <value>热门车型</value>
+  </data>
+    <data name="DashboardTopModelsSubtitle" xml:space="preserve">
+    <value>按最近 30 天的销量排序</value>
+  </data>
+    <data name="DashboardSold" xml:space="preserve">
+    <value>已售 {0} 辆</value>
+  </data>
+    <data name="DashboardRecentOrders" xml:space="preserve">
+    <value>最近订单</value>
+  </data>
+    <data name="DashboardRecentOrdersSubtitle" xml:space="preserve">
+    <value>最新订单及各自的进度</value>
+  </data>
+    <data name="DashboardOrderPending" xml:space="preserve">
+    <value>待处理</value>
+  </data>
+    <data name="DashboardOrderPaid" xml:space="preserve">
+    <value>已付款</value>
+  </data>
+    <data name="DashboardOrderDelivered" xml:space="preserve">
+    <value>已交付</value>
+  </data>
+    <data name="DashboardOrderCancelled" xml:space="preserve">
+    <value>已取消</value>
+  </data>
+    <!--#endif -->
+    <!--#if (module != "Sales") -->
+    <data name="HomeFeatureIdentity" xml:space="preserve">
+    <value>完整的身份认证方案</value>
+  </data>
+    <data name="HomeFeatureIdentityText" xml:space="preserve">
+    <value>密码、一次性验证码、通行密钥、双重验证和社交账号登录，您的用户可以查看并结束每个会话。</value>
+  </data>
+    <data name="HomeFeaturePrivacy" xml:space="preserve">
+    <value>隐私优先</value>
+  </data>
+    <data name="HomeFeaturePrivacyText" xml:space="preserve">
+    <value>您用户的数据保存在您自己的数据库和服务器中，他们可以按照 GDPR 的要求查看、下载和删除您保存的有关他们的数据。</value>
+  </data>
+    <data name="HomeFeatureReadyToShip" xml:space="preserve">
+    <value>随时可以上线</value>
+  </data>
+    <data name="HomeFeatureReadyToShipText" xml:space="preserve">
+    <value>构建和部署流水线、健康检查和日志均已配置好，可直接在你自己的服务器上线。</value>
+  </data>
+    <data name="HomeFeatureFast" xml:space="preserve">
+    <value>快速且易于被找到</value>
+  </data>
+    <data name="HomeFeatureFastText" xml:space="preserve">
+    <value>页面经过预渲染，打开即显示，搜索引擎也能读取；Web 应用还能像原生应用一样安装。</value>
+  </data>
+    <data name="HomeFeatureSecure" xml:space="preserve">
+    <value>默认安全</value>
+  </data>
+    <data name="HomeFeatureSecureText" xml:space="preserve">
+    <value>敏感操作会要求用户再次确认身份，严格的安全标头保护每个页面。</value>
+  </data>
+    <data name="MadeWithBitFabric" xml:space="preserve">
+    <value>使用 bit Fabric 构建</value>
+  </data>
+    <data name="HomeFeaturesTitle" xml:space="preserve">
+    <value>开箱即有</value>
+  </data>
+    <data name="HomeNumbersLabel" xml:space="preserve">
+    <value>bit Fabric 数据一览</value>
+  </data>
+    <data name="HomeNumberFeatures" xml:space="preserve">
+    <value>项功能，第一天即可使用</value>
+  </data>
+    <data name="HomeNumberPlatforms" xml:space="preserve">
+    <value>个平台，共用一套代码</value>
+  </data>
+    <data name="HomeNumberYours" xml:space="preserve">
+    <value>归你所有：代码、数据和服务器</value>
+  </data>
+    <!--#endif -->
 </root>

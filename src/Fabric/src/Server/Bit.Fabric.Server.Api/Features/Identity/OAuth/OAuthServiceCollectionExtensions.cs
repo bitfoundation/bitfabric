@@ -20,7 +20,13 @@ public static class OAuthServiceCollectionExtensions
         })
         // Redirects off: the destination is checked before the request, and following one arrives somewhere unchecked.
         // Configuring the shared handler rather than replacing it keeps ConfigureHttpClientDefaults' TLS floor here.
-        .UseSocketsHttpHandler((handler, _) => handler.AllowAutoRedirect = false);
+        .UseSocketsHttpHandler((handler, _) =>
+        {
+            handler.AllowAutoRedirect = false;
+            // Through a proxy, the connect check would see the proxy's address instead of the metadata host's.
+            handler.UseProxy = false;
+            handler.ConnectCallback = (context, cancellationToken) => OAuthClientResolver.ConnectToPublicAddress(context.DnsEndPoint.Host, context.DnsEndPoint.Port, cancellationToken);
+        });
 
         return services;
     }

@@ -118,117 +118,165 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="ConfirmationEmailSubject" xml:space="preserve">
-    <value>Boilerplate {0} - 确认您的邮箱地址</value>
-  </data>
-  <data name="EmailConfirmationMessageSubtitle" xml:space="preserve">
-    <value>您收到此邮件是因为您最近将 {0} 注册到您的 Boilerplate 账户。</value>
-  </data>
-  <data name="EmailConfirmationMessageBodyToken" xml:space="preserve">
-    <value>通过在应用中输入以下数字确认您的邮箱地址。</value>
-  </data>
-  <data name="EmailConfirmationMessageBodyLink" xml:space="preserve">
-    <value>或点击以下链接确认此邮箱地址。</value>
-  </data>
-  <data name="ResetPasswordEmailSubject" xml:space="preserve">
-    <value>Boilerplate {0} - 重置您的密码</value>
-  </data>
-  <data name="ResetPasswordTitle" xml:space="preserve">
-    <value>您好 {0}</value>
-  </data>
-  <data name="ResetPasswordSubtitle" xml:space="preserve">
-    <value>有人请求了一个用于更改密码的令牌。</value>
-  </data>
-  <data name="ResetPasswordBody" xml:space="preserve">
-    <value>如果不是您请求重置密码，请忽略此邮件。</value>
-  </data>
-  <data name="ResetPasswordTokenMessage" xml:space="preserve">
-    <value>您可以复制下方令牌并在重置密码页面输入。</value>
-  </data>
-  <data name="ResetPasswordLinkMessage" xml:space="preserve">
-    <value>或点击以下链接重置密码。</value>
-  </data>
-  <data name="OtpEmailSubject" xml:space="preserve">
-    <value>Boilerplate {0} - 验证码</value>
-  </data>
-  <data name="OtpTitle" xml:space="preserve">
-    <value>您好 {0}</value>
-  </data>
-  <data name="OtpSubtitle" xml:space="preserve">
-    <value>有人请求了一个用于登录应用的验证码。</value>
-  </data>
-  <data name="OtpBody" xml:space="preserve">
-    <value>如果您未请求验证码，请忽略此邮件。</value>
-  </data>
-  <data name="OtpMessage" xml:space="preserve">
-    <value>您可以复制下方验证码并在登录页面输入。</value>
-  </data>
-  <data name="OtpLinkMessage" xml:space="preserve">
-    <value>或点击以下链接登录。</value>
-  </data>
   <data name="AppName" xml:space="preserve">
     <value>Boilerplate</value>
-  </data>
-  <data name="WelcomeToApp" xml:space="preserve">
-    <value>欢迎使用 Boilerplate！</value>
-  </data>
-  <data name="TfaTokenEmailSubject" xml:space="preserve">
-    <value>Boilerplate {0} - 2FA 令牌</value>
-  </data>
-  <data name="TfaTokenHello" xml:space="preserve">
-    <value>亲爱的 {0}，您好</value>
-  </data>
-  <data name="TfaTokenMessage" xml:space="preserve">
-    <value>这是您的新 2FA 登录令牌：</value>
-  </data>
-  <data name="ElevatedAccessTokenEmailSubject" xml:space="preserve">
-    <value>Boilerplate {0} - 高级访问令牌</value>
-  </data>
-  <data name="ElevatedAccessTokenHello" xml:space="preserve">
-    <value>亲爱的 {0}，您好</value>
-  </data>
-  <data name="ElevatedAccessTokenMessage" xml:space="preserve">
-    <value>这是您的新高级访问令牌：</value>
-  </data>
-  <data name="CopyTokenNote" xml:space="preserve">
-    <value>复制此代码并在应用中使用。</value>
   </data>
   <data name="DefaultFromName" xml:space="preserve">
     <value>Boilerplate 应用</value>
   </data>
-  <data name="AccountAlreadyExistsEmailSubject" xml:space="preserve">
-    <value>Boilerplate - 您已有账户</value>
+  <data name="EmailGreeting" xml:space="preserve">
+    <value>{0}，您好！</value>
   </data>
-  <data name="AccountAlreadyExistsTitle" xml:space="preserve">
-    <value>您好 {0}</value>
+  <data name="EmailGreetingNoName" xml:space="preserve">
+    <value>您好！</value>
   </data>
-  <data name="AccountAlreadyExistsSubtitle" xml:space="preserve">
-    <value>有人刚刚尝试使用您的电子邮件地址注册，但该地址已属于您的账户。</value>
+  <data name="EmailButtonFallbackLead" xml:space="preserve">
+    <value>按钮无法使用？</value>
   </data>
-  <data name="AccountAlreadyExistsBody" xml:space="preserve">
-    <value>如果不是您本人操作，请忽略此邮件。</value>
+  <data name="EmailButtonFallbackLink" xml:space="preserve">
+    <value>打开此链接</value>
   </data>
-  <data name="AccountAlreadyExistsSignInLinkMessage" xml:space="preserve">
-    <value>如果是您本人，可以通过以下链接登录。</value>
+  <data name="EmailCodeValidOneMinute" xml:space="preserve">
+    <value>验证码 1 分钟内有效。</value>
   </data>
-  <data name="AccountAlreadyExistsForgotPasswordLinkMessage" xml:space="preserve">
-    <value>如果您忘记了密码，可以通过以下链接重置。</value>
+  <data name="EmailCodeValidMinutes" xml:space="preserve">
+    <value>验证码 {0} 分钟内有效。</value>
+  </data>
+  <data name="EmailCodeValidHours" xml:space="preserve">
+    <value>验证码 {0} 小时内有效。</value>
+  </data>
+  <data name="SignInButton" xml:space="preserve">
+    <value>登录</value>
+  </data>
+  <data name="ConfirmEmailSubject" xml:space="preserve">
+    <value>{0} 是您的 Boilerplate 邮箱确认码</value>
+  </data>
+  <data name="ConfirmEmailHeading" xml:space="preserve">
+    <value>确认您的邮箱地址</value>
+  </data>
+  <data name="ConfirmEmailPreheader" xml:space="preserve">
+    <value>在 Boilerplate 中输入确认码，或一键确认。</value>
+  </data>
+  <data name="ConfirmEmailCodeIntro" xml:space="preserve">
+    <value>请在 Boilerplate 中输入以下确认码，以确认 {0}：</value>
+  </data>
+  <data name="ConfirmEmailButtonIntro" xml:space="preserve">
+    <value>或者一键确认：</value>
+  </data>
+  <data name="ConfirmEmailButton" xml:space="preserve">
+    <value>确认邮箱地址</value>
+  </data>
+  <data name="ConfirmEmailWhy" xml:space="preserve">
+    <value>您收到这封邮件，是因为 {0} 刚刚被添加到一个 Boilerplate 账户。如果这不是您本人的操作，可以忽略此邮件。</value>
+  </data>
+  <data name="ResetPasswordCodeSubject" xml:space="preserve">
+    <value>{0} 是您的 Boilerplate 密码重置验证码</value>
+  </data>
+  <data name="ResetPasswordHeading" xml:space="preserve">
+    <value>重置您的密码</value>
+  </data>
+  <data name="ResetPasswordPreheader" xml:space="preserve">
+    <value>在重置页面输入验证码，或一键重置密码。</value>
+  </data>
+  <data name="ResetPasswordCodeIntro" xml:space="preserve">
+    <value>我们收到了重置您密码的请求。请在重置页面输入以下验证码：</value>
+  </data>
+  <data name="ResetPasswordButtonIntro" xml:space="preserve">
+    <value>或者一键重置：</value>
+  </data>
+  <data name="ResetPasswordButton" xml:space="preserve">
+    <value>重置密码</value>
+  </data>
+  <data name="ResetPasswordWhy" xml:space="preserve">
+    <value>如果这不是您发起的请求，可以忽略此邮件。您的密码将保持不变。</value>
+  </data>
+  <data name="OtpCodeSubject" xml:space="preserve">
+    <value>{0} 是您的 Boilerplate 登录验证码</value>
+  </data>
+  <data name="OtpHeading" xml:space="preserve">
+    <value>您的登录验证码</value>
+  </data>
+  <data name="OtpPreheader" xml:space="preserve">
+    <value>在登录页面输入验证码，或一键登录。</value>
+  </data>
+  <data name="OtpCodeIntro" xml:space="preserve">
+    <value>请在登录页面输入以下验证码：</value>
+  </data>
+  <data name="OtpButtonIntro" xml:space="preserve">
+    <value>或者一键登录：</value>
+  </data>
+  <data name="OtpWhy" xml:space="preserve">
+    <value>有人请求使用此邮箱地址登录 Boilerplate。如果不是您本人，可以忽略此邮件。</value>
+  </data>
+  <data name="TwoFactorCodeSubject" xml:space="preserve">
+    <value>{0} 是您的 Boilerplate 2FA 验证码</value>
+  </data>
+  <data name="TwoFactorHeading" xml:space="preserve">
+    <value>完成登录</value>
+  </data>
+  <data name="TwoFactorPreheader" xml:space="preserve">
+    <value>输入此验证码以完成登录。</value>
+  </data>
+  <data name="TwoFactorCodeIntro" xml:space="preserve">
+    <value>请输入以下验证码以完成登录：</value>
+  </data>
+  <data name="TwoFactorWhy" xml:space="preserve">
+    <value>如果您当前没有在登录，可能有人掌握了您的登录信息。请在账户设置中更改密码。</value>
+  </data>
+  <data name="ElevatedAccessCodeSubject" xml:space="preserve">
+    <value>{0} 是您的 Boilerplate 身份验证码</value>
+  </data>
+  <data name="ElevatedAccessHeading" xml:space="preserve">
+    <value>确认是您本人</value>
+  </data>
+  <data name="ElevatedAccessPreheader" xml:space="preserve">
+    <value>输入此验证码，以继续对您的账户进行重要更改。</value>
+  </data>
+  <data name="ElevatedAccessCodeIntro" xml:space="preserve">
+    <value>为保护您的账户安全，Boilerplate 会在重要更改前要求输入此验证码。请在 Boilerplate 中输入：</value>
+  </data>
+  <data name="ElevatedAccessWhy" xml:space="preserve">
+    <value>如果您没有请求此验证码，可以忽略此邮件。</value>
+  </data>
+  <data name="AccountExistsSubject" xml:space="preserve">
+    <value>您已有 Boilerplate 账户</value>
+  </data>
+  <data name="AccountExistsHeading" xml:space="preserve">
+    <value>您已有账户</value>
+  </data>
+  <data name="AccountExistsPreheader" xml:space="preserve">
+    <value>有人尝试使用此邮箱地址注册。请直接登录。</value>
+  </data>
+  <data name="AccountExistsBody" xml:space="preserve">
+    <value>有人刚刚尝试使用此邮箱地址注册，但该邮箱已有 Boilerplate 账户。如果是您本人，请直接登录：</value>
+  </data>
+  <data name="AccountExistsForgotLead" xml:space="preserve">
+    <value>忘记密码？</value>
+  </data>
+  <data name="AccountExistsForgotLink" xml:space="preserve">
+    <value>重置密码</value>
+  </data>
+  <data name="AccountExistsWhy" xml:space="preserve">
+    <value>如果不是您本人，可以忽略此邮件。您的账户没有任何变化。</value>
   </data>
   <!--#if (multitenant == true) -->
-  <data name="TenantInvitationEmailSubject" xml:space="preserve">
-    <value>您已被邀请加入 {0}</value>
+  <data name="TenantInvitationSubject" xml:space="preserve">
+    <value>{0} 邀请您加入 Boilerplate 上的 {1}</value>
   </data>
-  <data name="TenantInvitationHello" xml:space="preserve">
-    <value>亲爱的 {0}，您好</value>
+  <data name="TenantInvitationHeading" xml:space="preserve">
+    <value>加入 Boilerplate 上的 {0}</value>
   </data>
-  <data name="TenantInvitationMessage" xml:space="preserve">
-    <value>{0} 邀请您加入 {1} 租户。</value>
+  <data name="TenantInvitationPreheader" xml:space="preserve">
+    <value>打开邀请并登录即可加入。</value>
   </data>
-  <data name="TenantInvitationLinkMessage" xml:space="preserve">
-    <value>打开下面的链接并登录后，您即可进入该租户。</value>
+  <data name="TenantInvitationBody" xml:space="preserve">
+    <value>{0} 邀请您加入 {1}。打开邀请并登录即可加入。</value>
   </data>
-  <data name="TenantInvitationOpenApp" xml:space="preserve">
-    <value>打开应用</value>
+  <data name="TenantInvitationButton" xml:space="preserve">
+    <value>接受邀请</value>
+  </data>
+  <data name="TenantInvitationWhy" xml:space="preserve">
+    <value>您收到此邮件，是因为 {0} 输入了您的邮箱地址。如果您不认识对方，可以忽略此邮件。</value>
   </data>
   <!--#endif-->
 </root>

@@ -37,7 +37,7 @@ public static class ProjectFilesFacts
     public const string VsCodeExtensionsFile = ".vscode/extensions.json";
     public const string VsCodeLaunchFile = ".vscode/launch.json";
     public const string VsCodeTasksFile = ".vscode/tasks.json";
-    public const string VsCodeMcpFile = ".vscode/mcp.json";
+    public const string McpFile = ".mcp.json";
     public const string ClaudeSettingsFile = ".claude/settings.json";
     public const string ReadmeFile = "README.md";
     public const string BitJsonFile = "bit.json";
@@ -242,8 +242,8 @@ public static class ProjectFilesFacts
         }
         """, [2, 8]);
 
-    public static readonly GuideExcerpt Mcp = new(VsCodeMcpFile, """
-        "servers": {
+    public static readonly GuideExcerpt Mcp = new(McpFile, """
+        "mcpServers": {
             "bitfabric-public": {
                 "type": "http",
                 "url": "https://api.bitfabric.co/public-mcp"
@@ -352,7 +352,7 @@ public static class ProjectFilesFacts
         new(VsCodeExtensionsFile),
         new(VsCodeLaunchFile),
         new(VsCodeTasksFile),
-        new(VsCodeMcpFile),
+        new(McpFile),
         new(ClaudeSettingsFile),
         new(GitIgnoreFile),
         new(GitLeaksFile),

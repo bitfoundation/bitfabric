@@ -6,13 +6,13 @@ namespace Boilerplate.Shared.Features.Identity;
 public interface IRoleManagementController : IAppController
 {
     [HttpGet]
-    Task<List<RoleDto>> GetAllRoles(CancellationToken cancellationToken) => default!;
-
-    [HttpGet]
-    Task<List<UserDto>> GetAllUsers(CancellationToken cancellationToken) => default!;
+    Task<PagedResponse<RoleDto>> GetRoles(CancellationToken cancellationToken) => default!;
 
     [HttpGet("{roleId}")]
-    Task<List<UserDto>> GetUsers(Guid roleId, CancellationToken cancellationToken) => default!;
+    Task<PagedResponse<UserDto>> GetMembers(Guid roleId, CancellationToken cancellationToken) => default!;
+
+    [HttpGet("{roleId}")]
+    Task<PagedResponse<UserDto>> GetNonMembers(Guid roleId, CancellationToken cancellationToken) => default!;
 
     [HttpGet("{roleId}")]
     Task<List<ClaimDto>> GetClaims(Guid roleId, CancellationToken cancellationToken) => default!;

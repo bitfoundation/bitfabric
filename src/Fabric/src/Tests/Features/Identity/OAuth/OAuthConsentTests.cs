@@ -46,7 +46,8 @@ public partial class OAuthConsentTests : AppPageTest
 
         await Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.OAuthConsentTurnOnTwoFactor }).ClickAsync();
 
-        // The settings' two-factor section, where the test plays the authenticator app.
+        // The settings' two-factor section, which shows the key at once, as the code she just signed in with confirmed it
+        // is her, and where the test plays the authenticator app.
         var qrLink = Page.Locator("a[href^='otpauth']").First;
         await qrLink.WaitForAsync();
         var authenticatorUri = await qrLink.GetAttributeAsync("href") ?? throw new InvalidOperationException("The otpauth link has no href.");

@@ -193,8 +193,7 @@ public partial class FeatureGrantsTests : AppPageTest
     {
         await page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.Roles).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
 
-        // Within the user groups card: a long list of groups can end up under the page's own side menu.
-        var userGroupsCard = page.Locator(".roles-card");
+        var userGroupsCard = page.Locator(".list-pane");
 
         // A group that is always there leaving the list is what says the search ran; seeing it first is what makes its
         // absence mean anything, and a value typed before hydration is discarded.

@@ -47,7 +47,7 @@ public partial class ProjectMonitoringTests
         await ProbeAt(server, project.Id, connectedAt.AddDays(3));
 
         var now = connectedAt.AddDays(3).AddMinutes(1);
-        var days = ProjectHistoryDays.Last(4, TimeZoneInfo.Utc, now);
+        var days = ProjectHistoryDays.Last(4, TimeZoneInfo.Utc, connectedAt.AddDays(3));
         var history = await incidents.GetHistory(new() { MonitoringId = project.Id, From = days[0].Start, To = now }, TestContext.CancellationToken);
 
         Assert.AreSequenceEqual(new[] { "AppDbContext", "paymentGateway", "search", "smtp" }, history.Parts.Select(part => part.Key).Order(StringComparer.Ordinal).ToArray(),

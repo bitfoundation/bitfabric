@@ -36,7 +36,7 @@ public partial class TenantInvitationTests : AppPageTest
 
         // Sub-domain rules apply to the name; a lowercase Guid qualifies.
         var tenantName = Guid.NewGuid().ToString();
-        await CreateTenant(Page, server, adminEmail, tenantName);
+        await CreateTenant(Page, tenantName);
 
         // ---- She invites an address nobody owns yet, which the invitation itself registers as a pending member ----
         var invitedEmail = MagicLinkSignInUtils.NewTestEmail();
@@ -219,9 +219,9 @@ public partial class TenantInvitationTests : AppPageTest
 
         var persian = CultureInfoManager.GetCultureInfo("fa-IR")!;
 
-        Assert.AreEqual(string.Format(EmailStrings.ResourceManager.GetString(nameof(EmailStrings.TenantInvitationEmailSubject), persian)!, "Contoso"), (string?)enqueuedJob.Args[2]);
+        Assert.AreEqual(string.Format(EmailStrings.ResourceManager.GetString(nameof(EmailStrings.TenantInvitationSubject), persian)!, "Inviter Adminsson", "Contoso"), (string?)enqueuedJob.Args[2]);
         Assert.IsNotNull(body);
-        Assert.Contains(EmailStrings.ResourceManager.GetString(nameof(EmailStrings.TenantInvitationLinkMessage), persian)!, body);
+        Assert.Contains(EmailStrings.ResourceManager.GetString(nameof(EmailStrings.TenantInvitationButton), persian)!, body);
         Assert.Contains("lang=\"fa-IR\"", body, "The e-mail has to declare the language it is written in.");
     }
 
@@ -230,16 +230,16 @@ public partial class TenantInvitationTests : AppPageTest
     private static Task<string> ReadAccessToken(IPage page) =>
         page.EvaluateAsync<string>("() => localStorage.getItem('access_token') ?? sessionStorage.getItem('access_token')");
 
-    private async Task<List<UserDto>> RoleUsers(AppTestServer server, string accessToken, Guid roleId)
+    private async Task<UserDto[]> RoleUsers(AppTestServer server, string accessToken, Guid roleId)
     {
         using var httpClient = server.CreateRawHttpClient();
-        using var request = new HttpRequestMessage(HttpMethod.Get, $"api/v1/RoleManagement/GetUsers/{roleId}");
+        using var request = new HttpRequestMessage(HttpMethod.Get, $"api/v1/RoleManagement/GetMembers/{roleId}");
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
 
         using var response = await httpClient.SendAsync(request, TestContext.CancellationToken);
         response.EnsureSuccessStatusCode();
 
-        return (await response.Content.ReadFromJsonAsync(server.WebApp.Services.GetRequiredService<JsonSerializerOptions>().GetTypeInfo<List<UserDto>>(), TestContext.CancellationToken))!;
+        return (await response.Content.ReadFromJsonAsync(server.WebApp.Services.GetRequiredService<JsonSerializerOptions>().GetTypeInfo<PagedResponse<UserDto>>(), TestContext.CancellationToken))!.Items;
     }
 
     private async Task<Guid> ReadTenantDemoRoleId(AppTestServer server, string tenantName)
@@ -253,7 +253,7 @@ public partial class TenantInvitationTests : AppPageTest
             .SingleAsync(TestContext.CancellationToken);
     }
 
-    private async Task CreateTenant(IPage page, AppTestServer server, string adminEmail, string tenantName)
+    private async Task CreateTenant(IPage page, string tenantName)
     {
         await page.GoToInApp(PageUrls.ManageMyTenants);
 
@@ -265,12 +265,7 @@ public partial class TenantInvitationTests : AppPageTest
         await page.GetByPlaceholder(AppStrings.EnterTenantName).First.FillEnsuringStable(tenantName);
         await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Save, Exact = true }).First.ClickAsync();
 
-        // Creating a store needs the step-up code.
-        await page.Locator(".bit-otp-inp").First.WaitForAsync();
-        var captured = await server.WaitForCapturedEmail(adminEmail, capturedEmail => capturedEmail.Kind is CapturedEmailKind.ElevatedAccess, TestContext.CancellationToken);
-        await BitOtpInputUtils.FillOtpInputs(page, captured.Token!);
-
-        // Created, and she is switched into it.
+        // No step-up code, as her magic link sign-in started elevated. Created, and she is switched into it.
         await Expect(page.GetByText(tenantName).First).ToBeVisibleAsync();
     }
 
@@ -287,7 +282,7 @@ public partial class TenantInvitationTests : AppPageTest
         await page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(email);
         await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Invite, Exact = true }).ClickAsync();
 
-        // Still elevated from creating the store, so no new prompt.
+        // Still elevated from her magic link sign-in, so no step-up prompt.
         await Expect(BitSnackBarUtils.GetSnackBar(page, AppStrings.UserInvitedSuccessfullyMessage)).ToBeVisibleAsync();
         await server.WaitForBackgroundJobsToComplete(TestContext.CancellationToken);
     }
@@ -300,10 +295,10 @@ public partial class TenantInvitationTests : AppPageTest
         await page.GetByPlaceholder(AppStrings.SearchUsersPlaceholder).FillEnsuringStable(email);
 
         // A repeat visit changes neither the route nor the search text, so nothing re-queries on its own. Exact, or it
-        // also matches the grid's "Refresh the selected user".
+        // also matches the profile's "Refresh the selected user".
         await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Refresh, Exact = true }).ClickAsync();
 
-        var userItem = page.GetByText(email);
+        var userItem = page.GetByRole(AriaRole.Option).Filter(new() { HasText = email });
 
         if (shouldExist)
         {
@@ -311,7 +306,7 @@ public partial class TenantInvitationTests : AppPageTest
         }
         else
         {
-            await Expect(page.GetByText(AppStrings.NoUserMessage)).ToBeVisibleAsync();
+            await Expect(page.GetByText(string.Format(AppStrings.NothingMatchesSearch, email))).ToBeVisibleAsync();
             await Expect(userItem).ToHaveCountAsync(0);
         }
     }
@@ -333,10 +328,7 @@ public partial class TenantInvitationTests : AppPageTest
         await Expect(AcceptButton(page)).ToBeVisibleAsync();
     }
 
-    /// <summary>
-    /// Answers the step-up prompt when it comes: a session elevated a moment ago - by the previous step - is still
-    /// elevated, and then the change goes through with no prompt at all.
-    /// </summary>
+    /// <summary>Answers the step-up prompt if it comes: the magic link sign-in started elevated, but only for minutes.</summary>
     private async Task ElevateIfAsked(IPage page, AppTestServer server, string email)
     {
         var otpPrompt = page.Locator(".bit-otp-inp").First;
