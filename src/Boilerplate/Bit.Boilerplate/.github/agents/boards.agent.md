@@ -129,6 +129,8 @@ building, told on the buildings page itself with a `BoardFlow`.
   `WorkbenchStrings.resx` in every language the Workbench has, which its tests check, and commit it with the work it
   explains.
 - Otherwise delete its folder and its catalog entry once the user is done with it, and its file in the `Boards` folder.
+- A board that holds what must not be public, like figures not announced yet or a customer's data, starts with the line
+  `@* bit:private *@`: the project's pre-push hook then stops a push that would take it to a public repository.
 - What the user decides from it is a product decision: write it into the feature's spec (`AGENTS.md` section 6).
 
 ## Done when

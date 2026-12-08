@@ -208,6 +208,8 @@ public static class SetupCommand
                     await new ToolInstaller(cli, steps).InstallAsync(tools, NewWorkflow.CreateToolContext(cli, needs), cancellationToken);
                 }
 
+                await NewWorkflow.RunProjectStepAsync(steps, context, "git-hooks", "Setting up the git hooks", projectSteps.GitHooksAsync, cancellationToken);
+
                 var sdkReady = await NewWorkflow.RunSetupStepsAsync(cli, steps, context, projectSteps, parseResult.GetValue(shared.NoWorkloads), parseResult.GetValue(shared.NoRestore), parseResult.GetValue(shared.NoBuild), parseResult.GetValue(shared.NoBrowsers), cancellationToken);
 
                 if (sdkReady && parseResult.GetValue(shared.NoRestore) is false && projectSteps.LacksInitialMigration)

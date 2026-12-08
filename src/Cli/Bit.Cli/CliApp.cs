@@ -34,6 +34,7 @@ public static class CliApp
             RenameCommand.Create(services),
             RemoveCommand.Create(services),
             WorktreeCommand.Create(services),
+            HookCommand.Create(services),
             MigrationCommand.Create(services),
             ApiCommand.Create(services),
             CheckCommand.Create(services),
@@ -138,11 +139,13 @@ public static class CliApp
         var commandName = commandPath.Count == 0 ? "bit" : string.Join('-', commandPath);
         var topCommandName = commandPath.Count == 0 ? "bit" : commandPath[0];
 
-        using var log = new CliLog(environment.LogsDirectory, commandName);
+        // A git hook runs on every commit and push, so it keeps no log, which would push the other commands' logs out
+        var isHook = topCommandName is HookCommand.Name;
+        using var log = new CliLog(isHook ? null : environment.LogsDirectory, commandName);
         services = new CliServices(environment, console, log: log);
         log.Write($"bit {BuildInfo.Version} ({BuildInfo.Commit ?? "local build"}) on {environment.Os} {environment.Architecture}: {string.Join(' ', args.Select(ProcessSpec.Quote))}");
 
-        var isMeta = parseResult.Errors.Count > 0 || command == root || commandName is Tools.AdministratorSession.CommandName || AsksAboutBit(parseResult, args);
+        var isMeta = parseResult.Errors.Count > 0 || command == root || commandName is Tools.AdministratorSession.CommandName || isHook || AsksAboutBit(parseResult, args);
         // A project's own setting applies to every command that works in it, or on it.
         var folder = isMeta ? null : ProjectFolder(root, parseResult, services, args) ?? environment.CurrentDirectory;
         var decision = TelemetryDecision.Resolve(environment, services.Settings, BuildInfo.CanSendTelemetry, folder);
