@@ -452,7 +452,7 @@ jobs:
     - name: Publish
       run: |
           cd AdminPanel/src/Client/AdminPanel.Client.Linux
-          dotnet publish AdminPanel.Client.Linux.csproj -c Release -o ./publish-result -r linux-x64 -p:Version="${{ vars.APP_VERSION }}" -p:ApplicationId=${{ env.APP_BUNDLE_ID }} -p:PublishReadyToRun=true --self-contained
+          dotnet publish AdminPanel.Client.Linux.csproj -c Release -o ./publish-result -r linux-x64 -p:Version="${{ vars.APP_VERSION }}" -p:ApplicationId=${{ env.APP_BUNDLE_ID }} -p:PublishReadyToRun=true -p:PublishReadyToRunComposite=true --self-contained
           vpk pack -u AdminPanel.Client.Linux -v "${{ vars.APP_VERSION }}" -p ./publish-result -e AdminPanel.Client.Linux -r linux-x64 --icon ./publish-result/appicon-256x256.png --packTitle 'AdminPanel'
 
     # An AppImage carries no signature Linux checks, so this attestation is how a user checks where it came from.
