@@ -1,0 +1,544 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Made with bit Fabric" xml:space="preserve">
+    <value>ساخته‌شده با bit Fabric</value>
+  </data>
+  <data name="Your AI" xml:space="preserve">
+    <value>AI شما</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>باز کردن</value>
+  </data>
+  <data name="Change" xml:space="preserve">
+    <value>تغییر</value>
+  </data>
+  <data name="Pick your AI" xml:space="preserve">
+    <value>AI خود را انتخاب کنید</value>
+  </data>
+  <data name="1. Pick your AI" xml:space="preserve">
+    <value>1. AI خود را انتخاب کنید</value>
+  </data>
+  <data name="Each is the official extension, made by the company behind the AI. Pick the one you have an account with; you can switch any time." xml:space="preserve">
+    <value>هرکدام افزونه‌ی رسمی است که همان شرکت سازنده‌ی آن AI ساخته. همانی را انتخاب کنید که در آن حساب دارید؛ هر وقت خواستید می‌توانید عوضش کنید.</value>
+  </data>
+  <data name="Until you pick, Ask uses {0}." xml:space="preserve">
+    <value>تا وقتی انتخاب نکرده‌اید، «پرسیدن» از {0} استفاده می‌کند.</value>
+  </data>
+  <data name="How {0} works in VS Code, on {1}'s site" xml:space="preserve">
+    <value>{0} در VS Code چطور کار می‌کند، در سایت {1}</value>
+  </data>
+  <data name="Official, by {0}" xml:space="preserve">
+    <value>رسمی، از {0}</value>
+  </data>
+  <data name="Open its chat" xml:space="preserve">
+    <value>باز کردن چتش</value>
+  </data>
+  <data name="Use {0}" xml:space="preserve">
+    <value>استفاده از {0}</value>
+  </data>
+  <data name="Installing" xml:space="preserve">
+    <value>در حال نصب</value>
+  </data>
+  <data name="Install" xml:space="preserve">
+    <value>نصب</value>
+  </data>
+  <data name="Show fewer" xml:space="preserve">
+    <value>نمایش کمتر</value>
+  </data>
+  <data name="Show more" xml:space="preserve">
+    <value>نمایش بیشتر</value>
+  </data>
+  <data name="To install {0}, {1}, {2} or {3}, press Show more." xml:space="preserve">
+    <value>برای نصب {0}، {1}، {2} یا {3}، روی «نمایش بیشتر» بزنید.</value>
+  </data>
+  <data name="Ask your AI" xml:space="preserve">
+    <value>از AI خود بپرسید</value>
+  </data>
+  <data name="3. Ask your AI" xml:space="preserve">
+    <value>3. از AI خود بپرسید</value>
+  </data>
+  <data name="(Getting started examples only, write whatever you want!)" xml:space="preserve">
+    <value>(فقط چند مثال برای شروع، هرچه می‌خواهید بنویسید!)</value>
+  </data>
+  <data name="Ask {0}" xml:space="preserve">
+    <value>پرسیدن از {0}</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>کپی</value>
+  </data>
+  <data name="An example: change its details to yours before you send it." xml:space="preserve">
+    <value>این یک مثال است: پیش از فرستادن، جزئیاتش را با مال خودتان عوض کنید.</value>
+  </data>
+  <data name="Previous example" xml:space="preserve">
+    <value>مثال قبلی</value>
+  </data>
+  <data name="{0} of {1}" xml:space="preserve">
+    <value>{0} از {1}</value>
+  </data>
+  <data name="Next example" xml:space="preserve">
+    <value>مثال بعدی</value>
+  </data>
+  <data name="What happens next" xml:space="preserve">
+    <value>بعدش چه می‌شود</value>
+  </data>
+  <data name="You" xml:space="preserve">
+    <value>شما</value>
+  </data>
+  <data name="Ask puts the words in a new {0} chat, and nothing is sent until you press Enter." xml:space="preserve">
+    <value>«پرسیدن» متن را در یک چت تازه‌ی {0} می‌گذارد و تا Enter را نزنید چیزی فرستاده نمی‌شود.</value>
+  </data>
+  <data name="Ask copies the words and opens {0}: paste them with {1} and press Enter." xml:space="preserve">
+    <value>«پرسیدن» متن را کپی می‌کند و {0} را باز می‌کند: آن را با {1} بچسبانید و Enter را بزنید.</value>
+  </data>
+  <data name="Pick your AI above, and Ask puts the words in its chat for you. Until then, Copy puts them on the clipboard for your AI's chat." xml:space="preserve">
+    <value>AI خود را در بالا انتخاب کنید تا «پرسیدن» متن را برایتان در چت آن بگذارد. تا آن موقع، «کپی» متن را برای چت AI شما در کلیپ‌بورد می‌گذارد.</value>
+  </data>
+  <data name="Where you are" xml:space="preserve">
+    <value>کجا هستید</value>
+  </data>
+  <data name="Previous slide" xml:space="preserve">
+    <value>اسلاید قبلی</value>
+  </data>
+  <data name="Next slide" xml:space="preserve">
+    <value>اسلاید بعدی</value>
+  </data>
+  <data name="This is VS Code, where you'll build {0} with AI" xml:space="preserve">
+    <value>اینجا VS Code است، جایی که {0} را با AI می‌سازید</value>
+  </data>
+  <data name="VS Code is the free editor most software teams use every day, and the one AI tools are made for: Anthropic, OpenAI and GitHub each publish an official extension for it. bit set up what your project needs and opened it here, so your AI works right next to your app." xml:space="preserve">
+    <value>VS Code ویرایشگر رایگانی است که بیشتر تیم‌های نرم‌افزاری هر روز با آن کار می‌کنند، و ابزارهای AI هم برای همین ساخته می‌شوند: Anthropic، OpenAI و GitHub هرکدام یک افزونه‌ی رسمی برایش منتشر کرده‌اند. bit هرچه پروژه‌تان لازم داشت آماده کرد و آن را اینجا باز کرد تا AI شما درست کنار اپتان کار کند.</value>
+  </data>
+  <data name="Your app's files" xml:space="preserve">
+    <value>فایل‌های اپ شما</value>
+  </data>
+  <data name="This page" xml:space="preserve">
+    <value>همین صفحه</value>
+  </data>
+  <data name="Your AI's chat" xml:space="preserve">
+    <value>چت AI شما</value>
+  </data>
+  <data name="Run my app" xml:space="preserve">
+    <value>اپم رو اجرا کن</value>
+  </data>
+  <data name="It's running. Here's a link for your phone." xml:space="preserve">
+    <value>اجرا شد. این هم یه لینک برای گوشی‌تون.</value>
+  </data>
+  <data name="Your app lives on your computer, not on our servers" xml:space="preserve">
+    <value>اپ شما روی کامپیوتر خودتان است، نه روی سرورهای ما</value>
+  </data>
+  <data name="Your code, your data and your designs stay in this folder and in your own GitHub account. Your AI works here with your own account, and bit Fabric never sees your code, your data or your designs." xml:space="preserve">
+    <value>کد، داده‌ها و طراحی‌های شما در همین پوشه و در حساب GitHub خودتان می‌مانند. AI شما اینجا با حساب خودتان کار می‌کند و bit Fabric هیچ‌وقت کد، داده‌ها یا طراحی‌های شما را نمی‌بیند.</value>
+  </data>
+  <data name="Your computer" xml:space="preserve">
+    <value>کامپیوتر شما</value>
+  </data>
+  <data name="Your AI, signed in as you" xml:space="preserve">
+    <value>AI شما، با حساب خودتان</value>
+  </data>
+  <data name="Your GitHub" xml:space="preserve">
+    <value>GitHub شما</value>
+  </data>
+  <data name="Ask in plain words, like you'd ask a teammate in your own language" xml:space="preserve">
+    <value>با زبان ساده بپرسید، همان‌طور که از یک هم‌تیمی به زبان خودتان می‌پرسید</value>
+  </data>
+  <data name="Your AI asks what it needs to know, then designs the pages in your Workbench for you to check. What you approve ships as approved, with automated tests. Nothing goes online until you say so." xml:space="preserve">
+    <value>AI شما هرچه لازم دارد می‌پرسد، بعد صفحه‌ها را در Workbench شما طراحی می‌کند تا بررسی کنید. هرچه تأیید کنید، همان‌طور که تأیید کرده‌اید ساخته می‌شود، با تست‌های خودکار. تا شما نگویید، چیزی آنلاین نمی‌شود.</value>
+  </data>
+  <data name="Add a bookings page with a reminder a day before" xml:space="preserve">
+    <value>یه صفحه‌ی رزرو اضافه کن که یه روز قبلش یادآوری بفرسته</value>
+  </data>
+  <data name="A few questions first: how long is a slot? Can people cancel?" xml:space="preserve">
+    <value>اول چند تا سؤال: هر نوبت چقدر طول می‌کشه؟ می‌شه لغوش کرد؟</value>
+  </data>
+  <data name="The design is in your Workbench. Check it and approve it?" xml:space="preserve">
+    <value>طراحی توی Workbench شماست. بررسی و تأییدش می‌کنید؟</value>
+  </data>
+  <data name="Approved" xml:space="preserve">
+    <value>تأیید شد</value>
+  </data>
+  <data name="It ships as approved. Writing its automated tests now." xml:space="preserve">
+    <value>همون‌طور که تأیید شد ساخته می‌شه. الان دارم تست‌های خودکارش رو می‌نویسم.</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>تنظیمات</value>
+  </data>
+  <data name="VS Code" xml:space="preserve">
+    <value>VS Code</value>
+  </data>
+  <data name="VS Code's language" xml:space="preserve">
+    <value>زبان VS Code</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>پوسته</value>
+  </data>
+  <data name="Size of everything" xml:space="preserve">
+    <value>اندازه‌ی همه‌چیز</value>
+  </data>
+  <data name="Smaller" xml:space="preserve">
+    <value>کوچک‌تر</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>بازنشانی</value>
+  </data>
+  <data name="Larger" xml:space="preserve">
+    <value>بزرگ‌تر</value>
+  </data>
+  <data name="Save files as they change" xml:space="preserve">
+    <value>ذخیره‌ی فایل‌ها همزمان با تغییرشان</value>
+  </data>
+  <data name="Wrap long lines, so files read without scrolling sideways" xml:space="preserve">
+    <value>شکستن خط‌های بلند، تا فایل‌ها بدون اسکرول افقی خوانده شوند</value>
+  </data>
+  <data name="All of VS Code's settings" xml:space="preserve">
+    <value>همه‌ی تنظیمات VS Code</value>
+  </data>
+  <data name="Language of these pages" xml:space="preserve">
+    <value>زبان این صفحه‌ها</value>
+  </data>
+  <data name="Send bit's error reports" xml:space="preserve">
+    <value>فرستادن گزارش خطاهای bit</value>
+  </data>
+  <data name="Made with bit Fabric, free for your first project." xml:space="preserve">
+    <value>ساخته‌شده با bit Fabric، رایگان برای اولین پروژه‌تان.</value>
+  </data>
+  <data name="What bit set up on this computer" xml:space="preserve">
+    <value>bit چه چیزهایی روی این کامپیوتر نصب کرد</value>
+  </data>
+  <data name="Off: VS Code's own telemetry setting is off, so bit sends nothing from here." xml:space="preserve">
+    <value>خاموش: تنظیم تله‌متری خود VS Code خاموش است، پس bit از اینجا چیزی نمی‌فرستد.</value>
+  </data>
+  <data name="Off: {0} turns it off on this computer." xml:space="preserve">
+    <value>خاموش: {0} آن را روی این کامپیوتر خاموش کرده است.</value>
+  </data>
+  <data name="When something in bit fails, bit tells the people who make it which step failed and why: error codes and versions, never your code, your data, names or paths. Off, nothing is sent from this project, by these pages or by any bit command run in it." xml:space="preserve">
+    <value>وقتی چیزی در bit خراب می‌شود، bit به سازندگانش می‌گوید کدام مرحله شکست خورد و چرا: کدهای خطا و نسخه‌ها، هیچ‌وقت کد، داده‌ها، نام‌ها یا مسیرهای شما. اگر خاموش باشد، هیچ چیزی از این پروژه فرستاده نمی‌شود؛ نه از این صفحه‌ها و نه از هیچ دستور bit که در آن اجرا شود.</value>
+  </data>
+  <data name="Off: nothing is sent from this project, by these pages or by any bit command run in it." xml:space="preserve">
+    <value>خاموش: هیچ چیزی از این پروژه فرستاده نمی‌شود؛ نه از این صفحه‌ها و نه از هیچ دستور bit که در آن اجرا شود.</value>
+  </data>
+  <data name="Your Workbench" xml:space="preserve">
+    <value>Workbench شما</value>
+  </data>
+  <data name="2. Your Workbench" xml:space="preserve">
+    <value>2. Workbench شما</value>
+  </data>
+  <data name="Where your AI shows you the pages it designs, the boards it makes and how a task is going. It runs on your computer while you use it." xml:space="preserve">
+    <value>جایی که AI شما صفحه‌هایی را که طراحی می‌کند، بوردهایی را که می‌سازد و پیشرفت هر کار را نشانتان می‌دهد. تا وقتی از آن استفاده می‌کنید، روی کامپیوتر شما اجرا می‌شود.</value>
+  </data>
+  <data name="It isn't running. Your AI starts it when there's a page to design or a board to show you." xml:space="preserve">
+    <value>الان در حال اجرا نیست. هر وقت صفحه‌ای برای طراحی یا بوردی برای نشان دادن باشد، AI شما اجرایش می‌کند.</value>
+  </data>
+  <data name="Ask {0} to start it" xml:space="preserve">
+    <value>از {0} بخواهید اجرایش کند</value>
+  </data>
+  <data name="This folder" xml:space="preserve">
+    <value>همین پوشه</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>در حال اجرا</value>
+  </data>
+  <data name="Open in your browser" xml:space="preserve">
+    <value>باز کردن در مرورگر</value>
+  </data>
+  <data name="Progress" xml:space="preserve">
+    <value>پیشرفت</value>
+  </data>
+  <data name="Pages" xml:space="preserve">
+    <value>صفحه‌ها</value>
+  </data>
+  <data name="Boards" xml:space="preserve">
+    <value>بوردها</value>
+  </data>
+  <data name="{0} guides to how your project works, made by bit" xml:space="preserve">
+    <value>{0} راهنما از bit درباره‌ی اینکه پروژه‌تان چطور کار می‌کند</value>
+  </data>
+  <data name="A question waits for you" xml:space="preserve">
+    <value>یک سؤال منتظر شماست</value>
+  </data>
+  <data name="{0} questions wait for you" xml:space="preserve">
+    <value>{0} سؤال منتظر شماست</value>
+  </data>
+  <data name="Step {0} of {1}" xml:space="preserve">
+    <value>مرحله‌ی {0} از {1}</value>
+  </data>
+  <data name="Working" xml:space="preserve">
+    <value>در حال انجام</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>انجام شد</value>
+  </data>
+  <data name="Open the bit tab" xml:space="preserve">
+    <value>باز کردن تب bit</value>
+  </data>
+  <data name="{0} is installed" xml:space="preserve">
+    <value>{0} نصب شد</value>
+  </data>
+  <data name="Sign in to it when it asks." xml:space="preserve">
+    <value>هر وقت درخواست کرد، واردش شوید.</value>
+  </data>
+  <data name="{0} wasn't installed" xml:space="preserve">
+    <value>{0} نصب نشد</value>
+  </data>
+  <data name="VS Code's Extensions view says why. Install it there, or try again." xml:space="preserve">
+    <value>نمای Extensions در VS Code دلیلش را می‌گوید. از همان‌جا نصبش کنید یا دوباره امتحان کنید.</value>
+  </data>
+  <data name="It's in a new {0} chat" xml:space="preserve">
+    <value>در یک چت تازه‌ی {0} است</value>
+  </data>
+  <data name="Read it, change it to what you need, then press Enter to send it." xml:space="preserve">
+    <value>بخوانیدش، آن را به چیزی که لازم دارید تغییر دهید، بعد Enter را بزنید تا فرستاده شود.</value>
+  </data>
+  <data name="Read it, then press Enter to send it." xml:space="preserve">
+    <value>بخوانیدش، بعد Enter را بزنید تا فرستاده شود.</value>
+  </data>
+  <data name="Copied for {0}" xml:space="preserve">
+    <value>برای {0} کپی شد</value>
+  </data>
+  <data name="Paste it into its chat with {0}, change it to what you need, then press Enter to send it." xml:space="preserve">
+    <value>آن را با {0} در چتش بچسبانید، به چیزی که لازم دارید تغییرش دهید، بعد Enter را بزنید تا فرستاده شود.</value>
+  </data>
+  <data name="Paste it into its chat with {0}, then press Enter to send it." xml:space="preserve">
+    <value>آن را با {0} در چتش بچسبانید، بعد Enter را بزنید تا فرستاده شود.</value>
+  </data>
+  <data name="{0} isn't installed" xml:space="preserve">
+    <value>{0} نصب نیست</value>
+  </data>
+  <data name="Install it under Pick your AI, or pick another." xml:space="preserve">
+    <value>از بخش «AI خود را انتخاب کنید» نصبش کنید، یا یکی دیگر را انتخاب کنید.</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>کپی شد</value>
+  </data>
+  <data name="Paste it into your AI's chat with {0}." xml:space="preserve">
+    <value>آن را با {0} در چت AI خود بچسبانید.</value>
+  </data>
+  <data name="Built into VS Code: it's the sign-in VS Code offered when it opened. Signs in with GitHub, which has a free plan with monthly limits." xml:space="preserve">
+    <value>داخل خود VS Code است: همان ورودی است که VS Code موقع باز شدن پیشنهاد داد. با GitHub وارد می‌شوید که یک پلن رایگان با سقف ماهانه دارد.</value>
+  </data>
+  <data name="Signs in with a paid Claude plan, Pro or higher." xml:space="preserve">
+    <value>با یک پلن پولی Claude وارد می‌شوید، Pro یا بالاتر.</value>
+  </data>
+  <data name="Signs in with your ChatGPT account. The free plan has limits." xml:space="preserve">
+    <value>با حساب ChatGPT خود وارد می‌شوید. پلن رایگانش محدودیت دارد.</value>
+  </data>
+  <data name="Signs in with your Google account." xml:space="preserve">
+    <value>با حساب Google خود وارد می‌شوید.</value>
+  </data>
+  <data name="Signs in with your Kiro account." xml:space="preserve">
+    <value>با حساب Kiro خود وارد می‌شوید.</value>
+  </data>
+  <data name="Signs in with your Cline account, or an AI provider's key." xml:space="preserve">
+    <value>با حساب Cline خود یا کلید یک سرویس‌دهنده‌ی AI وارد می‌شوید.</value>
+  </data>
+  <data name="Signs in with your Mistral account." xml:space="preserve">
+    <value>با حساب Mistral خود وارد می‌شوید.</value>
+  </data>
+  <data name="Bring up the Workbench" xml:space="preserve">
+    <value>Workbench رو اجرا کن</value>
+  </data>
+  <data name="Run your app" xml:space="preserve">
+    <value>اجرای اپ</value>
+  </data>
+  <data name="Give it your look" xml:space="preserve">
+    <value>ظاهرش را مال خودتان کنید</value>
+  </data>
+  <data name="Bring an old app over" xml:space="preserve">
+    <value>آوردن یک اپ قدیمی</value>
+  </data>
+  <data name="Put it online" xml:space="preserve">
+    <value>آنلاین کردن</value>
+  </data>
+  <data name="Add a feature" xml:space="preserve">
+    <value>اضافه کردن یک قابلیت</value>
+  </data>
+  <data name="Compare options on a board" xml:space="preserve">
+    <value>مقایسه‌ی گزینه‌ها روی بورد</value>
+  </data>
+  <data name="Fix what broke" xml:space="preserve">
+    <value>درست کردن چیزی که خراب شده</value>
+  </data>
+  <data name="Run the web app" xml:space="preserve">
+    <value>وب‌اپ رو اجرا کن</value>
+  </data>
+  <data name="Want a link that opens on your phone too?" xml:space="preserve">
+    <value>یه لینک هم می‌خواید که روی گوشی‌تون باز بشه؟</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>آره</value>
+  </data>
+  <data name="Open calm-river-42.trycloudflare.com on your phone. Only your email gets in" xml:space="preserve">
+    <value>calm-river-42.trycloudflare.com رو روی گوشی‌تون باز کنید. فقط با ایمیل خودتون می‌شه واردش شد</value>
+  </data>
+  <data name="Now run the Android app on my mobile" xml:space="preserve">
+    <value>حالا اپ Android رو روی گوشیم اجرا کن</value>
+  </data>
+  <data name="Bring up the Workbench, I want to give feedback on the UI" xml:space="preserve">
+    <value>Workbench رو اجرا کن، می‌خوام درباره‌ی UI نظر بدم</value>
+  </data>
+  <data name="Pin a comment on anything you want changed, I'm listening" xml:space="preserve">
+    <value>روی هر چیزی که می‌خواید عوض بشه یه کامنت بذارید، گوشم با شماست</value>
+  </data>
+  <data name="Now run the landing page" xml:space="preserve">
+    <value>حالا لندینگ پیج رو اجرا کن</value>
+  </data>
+  <data name="Give my app a look inspired by grok.com, with my own logo" xml:space="preserve">
+    <value>یه ظاهر با الهام از grok.com به اپم بده، با لوگوی خودم</value>
+  </data>
+  <data name="It's open in your browser. Anything to change?" xml:space="preserve">
+    <value>توی مرورگرتون باز شده. چیزی رو عوض کنم؟</value>
+  </data>
+  <data name="This is how bitfabric.co got its look" xml:space="preserve">
+    <value>bitfabric.co هم ظاهرش رو همین‌طوری گرفت</value>
+  </data>
+  <data name="Port my old shop in ./legacy into this project, same features" xml:space="preserve">
+    <value>فروشگاه قدیمیم توی ./legacy رو با همون قابلیت‌ها بیار توی این پروژه</value>
+  </data>
+  <data name="I suggest a shop app for customers and an admin app for staff" xml:space="preserve">
+    <value>پیشنهادم یه اپ فروشگاه برای مشتری‌ها و یه اپ مدیریت برای کارمندهاست</value>
+  </data>
+  <data name="The plan has 24 small steps, screen by screen. Shall I start?" xml:space="preserve">
+    <value>برنامه ۲۴ قدم کوچیک داره، صفحه به صفحه. شروع کنم؟</value>
+  </data>
+  <data name="Yes, start" xml:space="preserve">
+    <value>آره، شروع کن</value>
+  </data>
+  <data name="Want me to bring your old data over too?" xml:space="preserve">
+    <value>داده‌های قدیمی‌تون رو هم بیارم؟</value>
+  </data>
+  <data name="Deploy it to my server, ssh root@203.0.113.7, on shop.example.com" xml:space="preserve">
+    <value>روی سرورم دیپلویش کن، ssh root@203.0.113.7، روی shop.example.com</value>
+  </data>
+  <data name="One thing I need from you: a Cloudflare token for a few days" xml:space="preserve">
+    <value>یه چیز ازتون لازم دارم: یه توکن Cloudflare برای چند روز</value>
+  </data>
+  <data name="Here's which permissions to give it, step by step" xml:space="preserve">
+    <value>این هم قدم به قدم، که چه دسترسی‌هایی بهش بدید</value>
+  </data>
+  <data name="Done, here it is" xml:space="preserve">
+    <value>انجام شد، بفرما</value>
+  </data>
+  <data name="Your dashboard, with logs and traces: dashboard.shop.example.com" xml:space="preserve">
+    <value>داشبوردتون، با لاگ‌ها و traceها: dashboard.shop.example.com</value>
+  </data>
+  <data name="You can delete the Cloudflare token now" xml:space="preserve">
+    <value>حالا می‌تونید توکن Cloudflare رو پاک کنید</value>
+  </data>
+  <data name="Add a bookings page where customers pick a time slot" xml:space="preserve">
+    <value>یه صفحه‌ی رزرو اضافه کن که مشتری‌ها توش یه نوبت انتخاب کنن</value>
+  </data>
+  <data name="And the reminder: email, SMS or both?" xml:space="preserve">
+    <value>یادآوری هم: ایمیل، SMS یا هر دو؟</value>
+  </data>
+  <data name="30 minutes, cancel up to a day before, email" xml:space="preserve">
+    <value>۳۰ دقیقه، لغو تا یه روز قبل، ایمیل</value>
+  </data>
+  <data name="Here's the plan: 7 small steps, in order. Shall I go ahead?" xml:space="preserve">
+    <value>برنامه اینه: ۷ قدم کوچیک، به ترتیب. برم جلو؟</value>
+  </data>
+  <data name="Go ahead" xml:space="preserve">
+    <value>برو جلو</value>
+  </data>
+  <data name="It's open in your browser. What do you think?" xml:space="preserve">
+    <value>توی مرورگرتون باز شده. نظرتون چیه؟</value>
+  </data>
+  <data name="Looks great, approved" xml:space="preserve">
+    <value>عالیه، تأیید</value>
+  </data>
+  <data name="Ready to try on your Test site" xml:space="preserve">
+    <value>آماده‌ی امتحان روی سایت Test شما</value>
+  </data>
+  <data name="Which payment provider should my shop use? Show me on a board" xml:space="preserve">
+    <value>فروشگاهم از کدوم درگاه پرداخت استفاده کنه؟ روی یه بورد نشونم بده</value>
+  </data>
+  <data name="It's open in your browser. Which ones shall I set up?" xml:space="preserve">
+    <value>توی مرورگرتون باز شده. کدوم‌ها رو راه بندازم؟</value>
+  </data>
+  <data name="Stripe, and PayPal for the rest" xml:space="preserve">
+    <value>Stripe، و PayPal برای بقیه</value>
+  </data>
+  <data name="The board stays in your Workbench to come back to" xml:space="preserve">
+    <value>بورد توی Workbench شما می‌مونه تا هر وقت خواستید برگردید سراغش</value>
+  </data>
+  <data name="Checkout fails since this morning. Find out why and fix it" xml:space="preserve">
+    <value>پرداخت از امروز صبح خطا می‌ده. ببین چرا و درستش کن</value>
+  </data>
+  <data name="Found it: the shipping company changed its rates API today" xml:space="preserve">
+    <value>پیداش کردم: شرکت حمل‌ونقل امروز API نرخ‌هاش رو عوض کرده</value>
+  </data>
+  <data name="Their rates now come in a new format our code doesn't read" xml:space="preserve">
+    <value>نرخ‌هاشون الان با یه فرمت جدید میاد که کد ما نمی‌خونه</value>
+  </data>
+  <data name="Fixed on your Test site, ready to go to Production" xml:space="preserve">
+    <value>روی سایت Test شما درست شد، آماده‌ی رفتن به Production</value>
+  </data>
+  <data name="the app is running at localhost:5030" xml:space="preserve">
+    <value>اپ روی localhost:5030 در حال اجراست</value>
+  </data>
+  <data name="it's open on your phone" xml:space="preserve">
+    <value>روی گوشی‌تون باز شده</value>
+  </data>
+  <data name="the Workbench is open in your browser" xml:space="preserve">
+    <value>Workbench توی مرورگرتون باز شده</value>
+  </data>
+  <data name="the landing page is open in your browser" xml:space="preserve">
+    <value>لندینگ پیج توی مرورگرتون باز شده</value>
+  </data>
+  <data name="read grok.com's colors, fonts, spacing and motion" xml:space="preserve">
+    <value>رنگ‌ها، فونت‌ها، فاصله‌ها و انیمیشن‌های grok.com خوانده شد</value>
+  </data>
+  <data name="new theme in light and dark, home page and menu too" xml:space="preserve">
+    <value>پوسته‌ی جدید در حالت روشن و تیره، صفحه‌ی اصلی و منو هم</value>
+  </data>
+  <data name="checked every state, contrast measured" xml:space="preserve">
+    <value>همه‌ی حالت‌ها بررسی شد، کنتراست اندازه‌گیری شد</value>
+  </data>
+  <data name="read ./legacy: 18 screens, 9 tables, 4 reports" xml:space="preserve">
+    <value>./legacy خوانده شد: 18 صفحه، 9 جدول، 4 گزارش</value>
+  </data>
+  <data name="Products works like the old one, shown side by side" xml:space="preserve">
+    <value>«محصولات» مثل نسخه‌ی قدیمی کار می‌کند، کنار هم نشان داده شد</value>
+  </data>
+  <data name="all 18 screens work like the old ones" xml:space="preserve">
+    <value>هر ۱۸ صفحه مثل قبلی‌ها کار می‌کنند</value>
+  </data>
+  <data name="server ready: Docker, a GitHub runner, key-only SSH" xml:space="preserve">
+    <value>سرور آماده است: Docker، یک GitHub runner، SSH فقط با کلید</value>
+  </data>
+  <data name="Test and Production are live on shop.example.com" xml:space="preserve">
+    <value>Test و Production روی shop.example.com بالا آمدند</value>
+  </data>
+  <data name="designed: every device, every state, light and dark" xml:space="preserve">
+    <value>طراحی شد: همه‌ی دستگاه‌ها، همه‌ی حالت‌ها، روشن و تیره</value>
+  </data>
+  <data name="built into your app" xml:space="preserve">
+    <value>در اپ شما ساخته شد</value>
+  </data>
+  <data name="tests pass on the web and on phones" xml:space="preserve">
+    <value>تست‌ها روی وب و گوشی‌ها پاس می‌شوند</value>
+  </data>
+  <data name="reviewed against the project's rules" xml:space="preserve">
+    <value>با قواعد پروژه بازبینی شد</value>
+  </data>
+  <data name="read 4 providers' prices and terms, each dated" xml:space="preserve">
+    <value>قیمت‌ها و شرایط ۴ سرویس‌دهنده خوانده شد، هرکدام با تاریخ</value>
+  </data>
+  <data name="cards side by side, and a calculator for your sales" xml:space="preserve">
+    <value>کارت‌ها کنار هم، و یک ماشین‌حساب برای فروش شما</value>
+  </data>
+  <data name="Stripe and PayPal work in test mode" xml:space="preserve">
+    <value>Stripe و PayPal در حالت تست کار می‌کنند</value>
+  </data>
+  <data name="read Production's errors, logs and traces" xml:space="preserve">
+    <value>خطاها، لاگ‌ها و traceهای Production خوانده شد</value>
+  </data>
+  <data name="the test fails the same way checkout did" xml:space="preserve">
+    <value>تست همان‌طور شکست می‌خورد که پرداخت خورده بود</value>
+  </data>
+  <data name="fixed, and the test passes now" xml:space="preserve">
+    <value>درست شد، و تست حالا پاس می‌شود</value>
+  </data>
+</root>

@@ -1,0 +1,7 @@
+{
+    "description": "Välj din AI, se din Workbench och kom igång med exempel på vad du kan fråga, för projekt gjorda med bit Fabric.",
+    "command.openTab": "Öppna bit-fliken",
+    "command.restart": "Starta om sidorna från bit",
+    "config.cliPath": "Den bit CLI som ska köras, för arbete med bit självt: en körbar fil, eller en `bit.dll` som `dotnet` kör. Lämna tomt för den `bit` som `dotnet tool install --global Bit.Cli` installerar.",
+    "untrusted": "bit kör projektets egna kommandon, och det ska en mapp du inte litar på inte få göra."
+}

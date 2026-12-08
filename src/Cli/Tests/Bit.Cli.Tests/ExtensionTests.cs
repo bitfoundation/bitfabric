@@ -59,6 +59,30 @@ public class ExtensionTests
     }
 
     [TestMethod]
+    public void ThePagesTexts_Should_BeInEveryLanguageWithTheirPlaceholders()
+    {
+        var resources = new System.Resources.ResourceManager(typeof(ExtensionStrings).FullName!, typeof(ExtensionStrings).Assembly);
+        var english = resources.GetResourceSet(System.Globalization.CultureInfo.InvariantCulture, true, false)!.Cast<System.Collections.DictionaryEntry>().ToDictionary(e => (string)e.Key, e => (string)e.Value!);
+        var placeholders = new System.Text.RegularExpressions.Regex(@"\{\d+\}");
+
+        Assert.IsNotEmpty(english);
+
+        foreach (var (code, _) in ExtensionLanguage.Supported.Where(l => l.Code is not "en"))
+        {
+            var translated = resources.GetResourceSet(System.Globalization.CultureInfo.GetCultureInfo(code), true, false)?.Cast<System.Collections.DictionaryEntry>().ToDictionary(e => (string)e.Key, e => (string)e.Value!);
+
+            Assert.IsNotNull(translated, code);
+            CollectionAssert.AreEquivalent(english.Keys.ToArray(), translated.Keys.ToArray(), code);
+
+            foreach (var (key, text) in translated)
+            {
+                Assert.IsFalse(string.IsNullOrWhiteSpace(text), $"{code}: {key}");
+                CollectionAssert.AreEquivalent(placeholders.Matches(key).Select(m => m.Value).ToArray(), placeholders.Matches(text).Select(m => m.Value).ToArray(), $"{code}: {key}");
+            }
+        }
+    }
+
+    [TestMethod]
     public void TheAi_Should_BeThePickOrElseTheFirstInstalled()
     {
         var unknown = new VsCodeState();

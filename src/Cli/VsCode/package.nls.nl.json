@@ -1,0 +1,7 @@
+{
+    "description": "Kies uw AI, bekijk uw Workbench en begin met voorbeelden van wat u kunt vragen, voor projecten gemaakt met bit Fabric.",
+    "command.openTab": "Het bit-tabblad openen",
+    "command.restart": "De pagina's van bit opnieuw starten",
+    "config.cliPath": "De bit CLI om uit te voeren, voor werk aan bit zelf: een uitvoerbaar bestand, of een `bit.dll` die `dotnet` uitvoert. Laat leeg voor de `bit` die `dotnet tool install --global Bit.Cli` installeert.",
+    "untrusted": "bit voert de eigen opdrachten van het project uit, en dat hoort een map die u niet vertrouwt niet te mogen."
+}

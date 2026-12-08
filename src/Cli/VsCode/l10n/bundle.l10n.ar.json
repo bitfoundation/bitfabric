@@ -1,0 +1,19 @@
+{
+    "Copied. Paste it into your AI's chat and press Enter.": "تم النسخ. الصقه في محادثة ذكائك الاصطناعي واضغط Enter.",
+    "Starting bit…": "جارٍ تشغيل bit…",
+    "Upgrade this project to the newest version of its template, keeping our own changes.": "حدّث هذا المشروع إلى أحدث إصدار من قالبه، مع الإبقاء على تغييراتنا الخاصة.",
+    "Try again": "حاول مرة أخرى",
+    "This page needs a newer bit": "تحتاج هذه الصفحة إلى إصدار أحدث من bit",
+    "The page comes from bit, the command line tool that made this project, and the bit this project runs is older than this extension.": "تأتي هذه الصفحة من bit، أداة سطر الأوامر التي أنشأت هذا المشروع، وإصدار bit الذي يستخدمه هذا المشروع أقدم من هذه الإضافة.",
+    "Update bit on this computer. If that isn't enough, the project itself is on an older version of its template: ask your AI to upgrade it.": "حدّث bit على هذا الحاسوب. وإن لم يكفِ ذلك، فالمشروع نفسه على إصدار أقدم من قالبه: اطلب من ذكائك الاصطناعي تحديثه.",
+    "Update bit": "تحديث bit",
+    "Copy the upgrade prompt": "نسخ طلب التحديث",
+    "bit isn't installed on this computer yet": "bit غير مثبّت على هذا الحاسوب بعد",
+    "This folder is a project made with bit Fabric. bit, the command line tool that made it, also gets it ready on a new computer and runs these pages.": "هذا المجلد مشروع صُنع باستخدام bit Fabric. و bit، أداة سطر الأوامر التي صنعته، تجهّزه أيضًا على أي حاسوب جديد وتشغّل هذه الصفحات.",
+    "Setting it up installs what the project needs, such as .NET, and can take a few minutes.": "يثبّت الإعداد ما يحتاجه المشروع، مثل .NET، وقد يستغرق بضع دقائق.",
+    "Set up bit and this project": "إعداد bit وهذا المشروع",
+    "It runs {0} in a terminal. Once it's done, press Try again.": "يشغّل هذا {0} في الطرفية. عند انتهائه، اضغط «حاول مرة أخرى».",
+    "bit couldn't open this page": "تعذّر على bit فتح هذه الصفحة",
+    "Your AI can find out why: copy what bit said below into its chat, or try again.": "يمكن لذكائك الاصطناعي معرفة السبب: انسخ ما قاله bit أدناه إلى محادثته، أو حاول مرة أخرى.",
+    "bit didn't start within a minute.": "لم يبدأ bit خلال دقيقة."
+}

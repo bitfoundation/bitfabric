@@ -1,0 +1,19 @@
+{
+    "Copied. Paste it into your AI's chat and press Enter.": "已复制。粘贴到你的 AI 聊天中，然后按 Enter。",
+    "Starting bit…": "正在启动 bit…",
+    "Upgrade this project to the newest version of its template, keeping our own changes.": "把这个项目升级到它的模板的最新版本，保留我们自己的改动。",
+    "Try again": "重试",
+    "This page needs a newer bit": "此页面需要更新版本的 bit",
+    "The page comes from bit, the command line tool that made this project, and the bit this project runs is older than this extension.": "此页面来自 bit，也就是创建这个项目的命令行工具，而这个项目使用的 bit 比这个扩展旧。",
+    "Update bit on this computer. If that isn't enough, the project itself is on an older version of its template: ask your AI to upgrade it.": "在这台电脑上更新 bit。如果还不行，说明项目本身用的是旧版模板：请让你的 AI 升级它。",
+    "Update bit": "更新 bit",
+    "Copy the upgrade prompt": "复制升级提示词",
+    "bit isn't installed on this computer yet": "这台电脑上还没有安装 bit",
+    "This folder is a project made with bit Fabric. bit, the command line tool that made it, also gets it ready on a new computer and runs these pages.": "这个文件夹是用 bit Fabric 创建的项目。创建它的命令行工具 bit，也负责在新电脑上把它准备好，并运行这些页面。",
+    "Setting it up installs what the project needs, such as .NET, and can take a few minutes.": "安装会装好项目需要的东西，比如 .NET，可能需要几分钟。",
+    "Set up bit and this project": "安装 bit 并准备这个项目",
+    "It runs {0} in a terminal. Once it's done, press Try again.": "它会在终端中运行 {0}。完成后，请点“重试”。",
+    "bit couldn't open this page": "bit 无法打开此页面",
+    "Your AI can find out why: copy what bit said below into its chat, or try again.": "你的 AI 可以查出原因：把下面 bit 的输出复制到它的聊天中，或者重试。",
+    "bit didn't start within a minute.": "bit 在一分钟内没有启动。"
+}

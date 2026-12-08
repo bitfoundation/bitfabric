@@ -1,0 +1,19 @@
+{
+    "Copied. Paste it into your AI's chat and press Enter.": "कॉपी हो गया। इसे अपने AI की चैट में पेस्ट करें और Enter दबाएँ।",
+    "Starting bit…": "bit शुरू हो रहा है…",
+    "Upgrade this project to the newest version of its template, keeping our own changes.": "इस प्रोजेक्ट को इसके टेम्पलेट के सबसे नए वर्ज़न पर अपग्रेड करो, हमारे अपने बदलाव रखते हुए।",
+    "Try again": "फिर से कोशिश करें",
+    "This page needs a newer bit": "इस पेज के लिए bit का नया वर्ज़न चाहिए",
+    "The page comes from bit, the command line tool that made this project, and the bit this project runs is older than this extension.": "यह पेज bit से आता है, वह कमांड लाइन टूल जिसने यह प्रोजेक्ट बनाया, और यह प्रोजेक्ट जो bit चलाता है वह इस एक्सटेंशन से पुराना है।",
+    "Update bit on this computer. If that isn't enough, the project itself is on an older version of its template: ask your AI to upgrade it.": "इस कंप्यूटर पर bit अपडेट करें। अगर इतना काफ़ी न हो, तो प्रोजेक्ट खुद अपने टेम्पलेट के पुराने वर्ज़न पर है: अपने AI से इसे अपग्रेड करने को कहें।",
+    "Update bit": "bit अपडेट करें",
+    "Copy the upgrade prompt": "अपग्रेड प्रॉम्प्ट कॉपी करें",
+    "bit isn't installed on this computer yet": "इस कंप्यूटर पर अभी bit इंस्टॉल नहीं है",
+    "This folder is a project made with bit Fabric. bit, the command line tool that made it, also gets it ready on a new computer and runs these pages.": "यह फ़ोल्डर bit Fabric से बना एक प्रोजेक्ट है। bit, वह कमांड लाइन टूल जिसने इसे बनाया, इसे नए कंप्यूटर पर तैयार भी करता है और ये पेज चलाता है।",
+    "Setting it up installs what the project needs, such as .NET, and can take a few minutes.": "सेटअप वह सब इंस्टॉल करता है जो प्रोजेक्ट को चाहिए, जैसे .NET, और इसमें कुछ मिनट लग सकते हैं।",
+    "Set up bit and this project": "bit और यह प्रोजेक्ट सेट अप करें",
+    "It runs {0} in a terminal. Once it's done, press Try again.": "यह एक टर्मिनल में {0} चलाता है। पूरा होने पर \"फिर से कोशिश करें\" दबाएँ।",
+    "bit couldn't open this page": "bit यह पेज नहीं खोल सका",
+    "Your AI can find out why: copy what bit said below into its chat, or try again.": "आपका AI वजह पता कर सकता है: नीचे bit ने जो कहा उसे उसकी चैट में कॉपी करें, या फिर से कोशिश करें।",
+    "bit didn't start within a minute.": "bit एक मिनट के अंदर शुरू नहीं हुआ।"
+}

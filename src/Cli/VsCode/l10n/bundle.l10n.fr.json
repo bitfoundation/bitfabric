@@ -1,0 +1,19 @@
+{
+    "Copied. Paste it into your AI's chat and press Enter.": "Copié. Collez-le dans le chat de votre IA et appuyez sur Enter.",
+    "Starting bit…": "Démarrage de bit…",
+    "Upgrade this project to the newest version of its template, keeping our own changes.": "Mets ce projet à jour vers la dernière version de son modèle, en gardant nos propres modifications.",
+    "Try again": "Réessayer",
+    "This page needs a newer bit": "Cette page a besoin d'un bit plus récent",
+    "The page comes from bit, the command line tool that made this project, and the bit this project runs is older than this extension.": "La page vient de bit, l'outil en ligne de commande qui a créé ce projet, et le bit utilisé par ce projet est plus ancien que cette extension.",
+    "Update bit on this computer. If that isn't enough, the project itself is on an older version of its template: ask your AI to upgrade it.": "Mettez bit à jour sur cet ordinateur. Si cela ne suffit pas, c'est le projet lui-même qui est sur une ancienne version de son modèle : demandez à votre IA de le mettre à jour.",
+    "Update bit": "Mettre bit à jour",
+    "Copy the upgrade prompt": "Copier la demande de mise à jour",
+    "bit isn't installed on this computer yet": "bit n'est pas encore installé sur cet ordinateur",
+    "This folder is a project made with bit Fabric. bit, the command line tool that made it, also gets it ready on a new computer and runs these pages.": "Ce dossier est un projet créé avec bit Fabric. bit, l'outil en ligne de commande qui l'a créé, le prépare aussi sur un nouvel ordinateur et fait tourner ces pages.",
+    "Setting it up installs what the project needs, such as .NET, and can take a few minutes.": "L'installation ajoute ce dont le projet a besoin, comme .NET, et peut prendre quelques minutes.",
+    "Set up bit and this project": "Installer bit et ce projet",
+    "It runs {0} in a terminal. Once it's done, press Try again.": "Cela lance {0} dans un terminal. Une fois terminé, cliquez sur « Réessayer ».",
+    "bit couldn't open this page": "bit n'a pas pu ouvrir cette page",
+    "Your AI can find out why: copy what bit said below into its chat, or try again.": "Votre IA peut trouver pourquoi : copiez ce que bit a affiché ci-dessous dans son chat, ou réessayez.",
+    "bit didn't start within a minute.": "bit n'a pas démarré en moins d'une minute."
+}

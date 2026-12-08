@@ -1,0 +1,544 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Made with bit Fabric" xml:space="preserve">
+    <value>Hecho con bit Fabric</value>
+  </data>
+  <data name="Your AI" xml:space="preserve">
+    <value>Tu IA</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Abrir</value>
+  </data>
+  <data name="Change" xml:space="preserve">
+    <value>Cambiar</value>
+  </data>
+  <data name="Pick your AI" xml:space="preserve">
+    <value>Elige tu IA</value>
+  </data>
+  <data name="1. Pick your AI" xml:space="preserve">
+    <value>1. Elige tu IA</value>
+  </data>
+  <data name="Each is the official extension, made by the company behind the AI. Pick the one you have an account with; you can switch any time." xml:space="preserve">
+    <value>Cada una es la extensión oficial, hecha por la empresa que está detrás de la IA. Elige aquella en la que tengas cuenta; puedes cambiarla cuando quieras.</value>
+  </data>
+  <data name="Until you pick, Ask uses {0}." xml:space="preserve">
+    <value>Hasta que elijas, «Preguntar» usa {0}.</value>
+  </data>
+  <data name="How {0} works in VS Code, on {1}'s site" xml:space="preserve">
+    <value>Cómo funciona {0} en VS Code, en el sitio de {1}</value>
+  </data>
+  <data name="Official, by {0}" xml:space="preserve">
+    <value>Oficial, de {0}</value>
+  </data>
+  <data name="Open its chat" xml:space="preserve">
+    <value>Abrir su chat</value>
+  </data>
+  <data name="Use {0}" xml:space="preserve">
+    <value>Usar {0}</value>
+  </data>
+  <data name="Installing" xml:space="preserve">
+    <value>Instalando</value>
+  </data>
+  <data name="Install" xml:space="preserve">
+    <value>Instalar</value>
+  </data>
+  <data name="Show fewer" xml:space="preserve">
+    <value>Mostrar menos</value>
+  </data>
+  <data name="Show more" xml:space="preserve">
+    <value>Mostrar más</value>
+  </data>
+  <data name="To install {0}, {1}, {2} or {3}, press Show more." xml:space="preserve">
+    <value>Para instalar {0}, {1}, {2} o {3}, pulsa «Mostrar más».</value>
+  </data>
+  <data name="Ask your AI" xml:space="preserve">
+    <value>Pregúntale a tu IA</value>
+  </data>
+  <data name="3. Ask your AI" xml:space="preserve">
+    <value>3. Pregúntale a tu IA</value>
+  </data>
+  <data name="(Getting started examples only, write whatever you want!)" xml:space="preserve">
+    <value>(Solo son ejemplos para empezar, ¡escribe lo que quieras!)</value>
+  </data>
+  <data name="Ask {0}" xml:space="preserve">
+    <value>Preguntar a {0}</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Copiar</value>
+  </data>
+  <data name="An example: change its details to yours before you send it." xml:space="preserve">
+    <value>Es un ejemplo: cambia sus datos por los tuyos antes de enviarlo.</value>
+  </data>
+  <data name="Previous example" xml:space="preserve">
+    <value>Ejemplo anterior</value>
+  </data>
+  <data name="{0} of {1}" xml:space="preserve">
+    <value>{0} de {1}</value>
+  </data>
+  <data name="Next example" xml:space="preserve">
+    <value>Ejemplo siguiente</value>
+  </data>
+  <data name="What happens next" xml:space="preserve">
+    <value>Qué pasa después</value>
+  </data>
+  <data name="You" xml:space="preserve">
+    <value>Tú</value>
+  </data>
+  <data name="Ask puts the words in a new {0} chat, and nothing is sent until you press Enter." xml:space="preserve">
+    <value>«Preguntar» pone el texto en un chat nuevo de {0}, y no se envía nada hasta que pulses Enter.</value>
+  </data>
+  <data name="Ask copies the words and opens {0}: paste them with {1} and press Enter." xml:space="preserve">
+    <value>«Preguntar» copia el texto y abre {0}: pégalo con {1} y pulsa Enter.</value>
+  </data>
+  <data name="Pick your AI above, and Ask puts the words in its chat for you. Until then, Copy puts them on the clipboard for your AI's chat." xml:space="preserve">
+    <value>Elige tu IA arriba y «Preguntar» pondrá el texto en su chat por ti. Mientras tanto, «Copiar» lo deja en el portapapeles para el chat de tu IA.</value>
+  </data>
+  <data name="Where you are" xml:space="preserve">
+    <value>Dónde estás</value>
+  </data>
+  <data name="Previous slide" xml:space="preserve">
+    <value>Diapositiva anterior</value>
+  </data>
+  <data name="Next slide" xml:space="preserve">
+    <value>Diapositiva siguiente</value>
+  </data>
+  <data name="This is VS Code, where you'll build {0} with AI" xml:space="preserve">
+    <value>Esto es VS Code, donde vas a crear {0} con IA</value>
+  </data>
+  <data name="VS Code is the free editor most software teams use every day, and the one AI tools are made for: Anthropic, OpenAI and GitHub each publish an official extension for it. bit set up what your project needs and opened it here, so your AI works right next to your app." xml:space="preserve">
+    <value>VS Code es el editor gratuito que la mayoría de los equipos de software usan a diario, y para el que están hechas las herramientas de IA: Anthropic, OpenAI y GitHub publican cada una una extensión oficial para él. bit preparó lo que tu proyecto necesita y lo abrió aquí, para que tu IA trabaje justo al lado de tu app.</value>
+  </data>
+  <data name="Your app's files" xml:space="preserve">
+    <value>Los archivos de tu app</value>
+  </data>
+  <data name="This page" xml:space="preserve">
+    <value>Esta página</value>
+  </data>
+  <data name="Your AI's chat" xml:space="preserve">
+    <value>El chat de tu IA</value>
+  </data>
+  <data name="Run my app" xml:space="preserve">
+    <value>Arranca mi app</value>
+  </data>
+  <data name="It's running. Here's a link for your phone." xml:space="preserve">
+    <value>Ya está funcionando. Aquí tienes un enlace para tu teléfono.</value>
+  </data>
+  <data name="Your app lives on your computer, not on our servers" xml:space="preserve">
+    <value>Tu app vive en tu computadora, no en nuestros servidores</value>
+  </data>
+  <data name="Your code, your data and your designs stay in this folder and in your own GitHub account. Your AI works here with your own account, and bit Fabric never sees your code, your data or your designs." xml:space="preserve">
+    <value>Tu código, tus datos y tus diseños se quedan en esta carpeta y en tu propia cuenta de GitHub. Tu IA trabaja aquí con tu propia cuenta, y bit Fabric nunca ve tu código, tus datos ni tus diseños.</value>
+  </data>
+  <data name="Your computer" xml:space="preserve">
+    <value>Tu computadora</value>
+  </data>
+  <data name="Your AI, signed in as you" xml:space="preserve">
+    <value>Tu IA, con tu propia cuenta</value>
+  </data>
+  <data name="Your GitHub" xml:space="preserve">
+    <value>Tu GitHub</value>
+  </data>
+  <data name="Ask in plain words, like you'd ask a teammate in your own language" xml:space="preserve">
+    <value>Pide las cosas con palabras sencillas, como se lo pedirías a un compañero, en tu propio idioma</value>
+  </data>
+  <data name="Your AI asks what it needs to know, then designs the pages in your Workbench for you to check. What you approve ships as approved, with automated tests. Nothing goes online until you say so." xml:space="preserve">
+    <value>Tu IA pregunta lo que necesita saber y luego diseña las páginas en tu Workbench para que las revises. Lo que apruebas sale tal como lo aprobaste, con pruebas automatizadas. Nada se publica hasta que tú lo digas.</value>
+  </data>
+  <data name="Add a bookings page with a reminder a day before" xml:space="preserve">
+    <value>Añade una página de reservas con un recordatorio un día antes</value>
+  </data>
+  <data name="A few questions first: how long is a slot? Can people cancel?" xml:space="preserve">
+    <value>Primero unas preguntas: ¿cuánto dura cada turno? ¿Se puede cancelar?</value>
+  </data>
+  <data name="The design is in your Workbench. Check it and approve it?" xml:space="preserve">
+    <value>El diseño está en tu Workbench. ¿Lo revisas y lo apruebas?</value>
+  </data>
+  <data name="Approved" xml:space="preserve">
+    <value>Aprobado</value>
+  </data>
+  <data name="It ships as approved. Writing its automated tests now." xml:space="preserve">
+    <value>Saldrá tal como lo aprobaste. Ahora escribo sus pruebas automatizadas.</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Configuración</value>
+  </data>
+  <data name="VS Code" xml:space="preserve">
+    <value>VS Code</value>
+  </data>
+  <data name="VS Code's language" xml:space="preserve">
+    <value>Idioma de VS Code</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Size of everything" xml:space="preserve">
+    <value>Tamaño de todo</value>
+  </data>
+  <data name="Smaller" xml:space="preserve">
+    <value>Más pequeño</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>Restablecer</value>
+  </data>
+  <data name="Larger" xml:space="preserve">
+    <value>Más grande</value>
+  </data>
+  <data name="Save files as they change" xml:space="preserve">
+    <value>Guardar los archivos a medida que cambian</value>
+  </data>
+  <data name="Wrap long lines, so files read without scrolling sideways" xml:space="preserve">
+    <value>Ajustar las líneas largas, para leer los archivos sin desplazarte hacia los lados</value>
+  </data>
+  <data name="All of VS Code's settings" xml:space="preserve">
+    <value>Toda la configuración de VS Code</value>
+  </data>
+  <data name="Language of these pages" xml:space="preserve">
+    <value>Idioma de estas páginas</value>
+  </data>
+  <data name="Send bit's error reports" xml:space="preserve">
+    <value>Enviar los informes de errores de bit</value>
+  </data>
+  <data name="Made with bit Fabric, free for your first project." xml:space="preserve">
+    <value>Hecho con bit Fabric, gratis para tu primer proyecto.</value>
+  </data>
+  <data name="What bit set up on this computer" xml:space="preserve">
+    <value>Qué instaló bit en esta computadora</value>
+  </data>
+  <data name="Off: VS Code's own telemetry setting is off, so bit sends nothing from here." xml:space="preserve">
+    <value>Desactivado: la propia opción de telemetría de VS Code está desactivada, así que bit no envía nada desde aquí.</value>
+  </data>
+  <data name="Off: {0} turns it off on this computer." xml:space="preserve">
+    <value>Desactivado: {0} lo desactiva en esta computadora.</value>
+  </data>
+  <data name="When something in bit fails, bit tells the people who make it which step failed and why: error codes and versions, never your code, your data, names or paths. Off, nothing is sent from this project, by these pages or by any bit command run in it." xml:space="preserve">
+    <value>Cuando algo falla en bit, bit les dice a quienes lo hacen qué paso falló y por qué: códigos de error y versiones, nunca tu código, tus datos, nombres ni rutas. Desactivado, no se envía nada desde este proyecto, ni desde estas páginas ni desde ningún comando de bit que se ejecute en él.</value>
+  </data>
+  <data name="Off: nothing is sent from this project, by these pages or by any bit command run in it." xml:space="preserve">
+    <value>Desactivado: no se envía nada desde este proyecto, ni desde estas páginas ni desde ningún comando de bit que se ejecute en él.</value>
+  </data>
+  <data name="Your Workbench" xml:space="preserve">
+    <value>Tu Workbench</value>
+  </data>
+  <data name="2. Your Workbench" xml:space="preserve">
+    <value>2. Tu Workbench</value>
+  </data>
+  <data name="Where your AI shows you the pages it designs, the boards it makes and how a task is going. It runs on your computer while you use it." xml:space="preserve">
+    <value>Donde tu IA te muestra las páginas que diseña, los tableros que crea y cómo va cada tarea. Funciona en tu computadora mientras lo usas.</value>
+  </data>
+  <data name="It isn't running. Your AI starts it when there's a page to design or a board to show you." xml:space="preserve">
+    <value>No está en marcha. Tu IA lo inicia cuando hay una página que diseñar o un tablero que mostrarte.</value>
+  </data>
+  <data name="Ask {0} to start it" xml:space="preserve">
+    <value>Pedir a {0} que lo inicie</value>
+  </data>
+  <data name="This folder" xml:space="preserve">
+    <value>Esta carpeta</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>En marcha</value>
+  </data>
+  <data name="Open in your browser" xml:space="preserve">
+    <value>Abrir en tu navegador</value>
+  </data>
+  <data name="Progress" xml:space="preserve">
+    <value>Progreso</value>
+  </data>
+  <data name="Pages" xml:space="preserve">
+    <value>Páginas</value>
+  </data>
+  <data name="Boards" xml:space="preserve">
+    <value>Tableros</value>
+  </data>
+  <data name="{0} guides to how your project works, made by bit" xml:space="preserve">
+    <value>{0} guías de bit sobre cómo funciona tu proyecto</value>
+  </data>
+  <data name="A question waits for you" xml:space="preserve">
+    <value>Una pregunta te espera</value>
+  </data>
+  <data name="{0} questions wait for you" xml:space="preserve">
+    <value>{0} preguntas te esperan</value>
+  </data>
+  <data name="Step {0} of {1}" xml:space="preserve">
+    <value>Paso {0} de {1}</value>
+  </data>
+  <data name="Working" xml:space="preserve">
+    <value>Trabajando</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>Hecho</value>
+  </data>
+  <data name="Open the bit tab" xml:space="preserve">
+    <value>Abrir la pestaña de bit</value>
+  </data>
+  <data name="{0} is installed" xml:space="preserve">
+    <value>{0} está instalado</value>
+  </data>
+  <data name="Sign in to it when it asks." xml:space="preserve">
+    <value>Inicia sesión cuando te lo pida.</value>
+  </data>
+  <data name="{0} wasn't installed" xml:space="preserve">
+    <value>{0} no se instaló</value>
+  </data>
+  <data name="VS Code's Extensions view says why. Install it there, or try again." xml:space="preserve">
+    <value>La vista Extensiones de VS Code dice por qué. Instálalo desde allí o vuelve a intentarlo.</value>
+  </data>
+  <data name="It's in a new {0} chat" xml:space="preserve">
+    <value>Está en un chat nuevo de {0}</value>
+  </data>
+  <data name="Read it, change it to what you need, then press Enter to send it." xml:space="preserve">
+    <value>Léelo, cámbialo a lo que necesites y pulsa Enter para enviarlo.</value>
+  </data>
+  <data name="Read it, then press Enter to send it." xml:space="preserve">
+    <value>Léelo y pulsa Enter para enviarlo.</value>
+  </data>
+  <data name="Copied for {0}" xml:space="preserve">
+    <value>Copiado para {0}</value>
+  </data>
+  <data name="Paste it into its chat with {0}, change it to what you need, then press Enter to send it." xml:space="preserve">
+    <value>Pégalo en su chat con {0}, cámbialo a lo que necesites y pulsa Enter para enviarlo.</value>
+  </data>
+  <data name="Paste it into its chat with {0}, then press Enter to send it." xml:space="preserve">
+    <value>Pégalo en su chat con {0} y pulsa Enter para enviarlo.</value>
+  </data>
+  <data name="{0} isn't installed" xml:space="preserve">
+    <value>{0} no está instalado</value>
+  </data>
+  <data name="Install it under Pick your AI, or pick another." xml:space="preserve">
+    <value>Instálalo en «Elige tu IA» o elige otra.</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>Copiado</value>
+  </data>
+  <data name="Paste it into your AI's chat with {0}." xml:space="preserve">
+    <value>Pégalo en el chat de tu IA con {0}.</value>
+  </data>
+  <data name="Built into VS Code: it's the sign-in VS Code offered when it opened. Signs in with GitHub, which has a free plan with monthly limits." xml:space="preserve">
+    <value>Integrado en VS Code: es el inicio de sesión que VS Code te ofreció al abrirse. Inicias sesión con GitHub, que tiene un plan gratuito con límites mensuales.</value>
+  </data>
+  <data name="Signs in with a paid Claude plan, Pro or higher." xml:space="preserve">
+    <value>Inicias sesión con un plan de pago de Claude, Pro o superior.</value>
+  </data>
+  <data name="Signs in with your ChatGPT account. The free plan has limits." xml:space="preserve">
+    <value>Inicias sesión con tu cuenta de ChatGPT. El plan gratuito tiene límites.</value>
+  </data>
+  <data name="Signs in with your Google account." xml:space="preserve">
+    <value>Inicias sesión con tu cuenta de Google.</value>
+  </data>
+  <data name="Signs in with your Kiro account." xml:space="preserve">
+    <value>Inicias sesión con tu cuenta de Kiro.</value>
+  </data>
+  <data name="Signs in with your Cline account, or an AI provider's key." xml:space="preserve">
+    <value>Inicias sesión con tu cuenta de Cline o con la clave de un proveedor de IA.</value>
+  </data>
+  <data name="Signs in with your Mistral account." xml:space="preserve">
+    <value>Inicias sesión con tu cuenta de Mistral.</value>
+  </data>
+  <data name="Bring up the Workbench" xml:space="preserve">
+    <value>Abre el Workbench</value>
+  </data>
+  <data name="Run your app" xml:space="preserve">
+    <value>Arranca tu app</value>
+  </data>
+  <data name="Give it your look" xml:space="preserve">
+    <value>Dale tu estilo</value>
+  </data>
+  <data name="Bring an old app over" xml:space="preserve">
+    <value>Trae una app antigua</value>
+  </data>
+  <data name="Put it online" xml:space="preserve">
+    <value>Publícala</value>
+  </data>
+  <data name="Add a feature" xml:space="preserve">
+    <value>Añade una función</value>
+  </data>
+  <data name="Compare options on a board" xml:space="preserve">
+    <value>Compara opciones en un tablero</value>
+  </data>
+  <data name="Fix what broke" xml:space="preserve">
+    <value>Arregla lo que se rompió</value>
+  </data>
+  <data name="Run the web app" xml:space="preserve">
+    <value>Arranca la app web</value>
+  </data>
+  <data name="Want a link that opens on your phone too?" xml:space="preserve">
+    <value>¿Quieres también un enlace que se abra en tu teléfono?</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Sí</value>
+  </data>
+  <data name="Open calm-river-42.trycloudflare.com on your phone. Only your email gets in" xml:space="preserve">
+    <value>Abre calm-river-42.trycloudflare.com en tu teléfono. Solo entra tu correo</value>
+  </data>
+  <data name="Now run the Android app on my mobile" xml:space="preserve">
+    <value>Ahora arranca la app de Android en mi teléfono</value>
+  </data>
+  <data name="Bring up the Workbench, I want to give feedback on the UI" xml:space="preserve">
+    <value>Abre el Workbench, quiero dar mi opinión sobre la interfaz</value>
+  </data>
+  <data name="Pin a comment on anything you want changed, I'm listening" xml:space="preserve">
+    <value>Fija un comentario en todo lo que quieras cambiar, te escucho</value>
+  </data>
+  <data name="Now run the landing page" xml:space="preserve">
+    <value>Ahora arranca la landing page</value>
+  </data>
+  <data name="Give my app a look inspired by grok.com, with my own logo" xml:space="preserve">
+    <value>Dale a mi app un estilo inspirado en grok.com, con mi propio logo</value>
+  </data>
+  <data name="It's open in your browser. Anything to change?" xml:space="preserve">
+    <value>Está abierto en tu navegador. ¿Algo que cambiar?</value>
+  </data>
+  <data name="This is how bitfabric.co got its look" xml:space="preserve">
+    <value>Así consiguió bitfabric.co su estilo</value>
+  </data>
+  <data name="Port my old shop in ./legacy into this project, same features" xml:space="preserve">
+    <value>Pasa mi tienda antigua de ./legacy a este proyecto, con las mismas funciones</value>
+  </data>
+  <data name="I suggest a shop app for customers and an admin app for staff" xml:space="preserve">
+    <value>Te propongo una app de tienda para los clientes y una app de administración para el personal</value>
+  </data>
+  <data name="The plan has 24 small steps, screen by screen. Shall I start?" xml:space="preserve">
+    <value>El plan tiene 24 pasos pequeños, pantalla por pantalla. ¿Empiezo?</value>
+  </data>
+  <data name="Yes, start" xml:space="preserve">
+    <value>Sí, empieza</value>
+  </data>
+  <data name="Want me to bring your old data over too?" xml:space="preserve">
+    <value>¿Quieres que traiga también tus datos antiguos?</value>
+  </data>
+  <data name="Deploy it to my server, ssh root@203.0.113.7, on shop.example.com" xml:space="preserve">
+    <value>Publícala en mi servidor, ssh root@203.0.113.7, en shop.example.com</value>
+  </data>
+  <data name="One thing I need from you: a Cloudflare token for a few days" xml:space="preserve">
+    <value>Necesito una cosa de ti: un token de Cloudflare durante unos días</value>
+  </data>
+  <data name="Here's which permissions to give it, step by step" xml:space="preserve">
+    <value>Aquí tienes qué permisos darle, paso a paso</value>
+  </data>
+  <data name="Done, here it is" xml:space="preserve">
+    <value>Listo, aquí lo tienes</value>
+  </data>
+  <data name="Your dashboard, with logs and traces: dashboard.shop.example.com" xml:space="preserve">
+    <value>Tu panel, con logs y trazas: dashboard.shop.example.com</value>
+  </data>
+  <data name="You can delete the Cloudflare token now" xml:space="preserve">
+    <value>Ya puedes borrar el token de Cloudflare</value>
+  </data>
+  <data name="Add a bookings page where customers pick a time slot" xml:space="preserve">
+    <value>Añade una página de reservas donde los clientes elijan un horario</value>
+  </data>
+  <data name="And the reminder: email, SMS or both?" xml:space="preserve">
+    <value>Y el recordatorio: ¿correo, SMS o ambos?</value>
+  </data>
+  <data name="30 minutes, cancel up to a day before, email" xml:space="preserve">
+    <value>30 minutos, cancelar hasta un día antes, correo</value>
+  </data>
+  <data name="Here's the plan: 7 small steps, in order. Shall I go ahead?" xml:space="preserve">
+    <value>Este es el plan: 7 pasos pequeños, en orden. ¿Sigo adelante?</value>
+  </data>
+  <data name="Go ahead" xml:space="preserve">
+    <value>Adelante</value>
+  </data>
+  <data name="It's open in your browser. What do you think?" xml:space="preserve">
+    <value>Está abierto en tu navegador. ¿Qué te parece?</value>
+  </data>
+  <data name="Looks great, approved" xml:space="preserve">
+    <value>Queda genial, aprobado</value>
+  </data>
+  <data name="Ready to try on your Test site" xml:space="preserve">
+    <value>Listo para probar en tu sitio de Test</value>
+  </data>
+  <data name="Which payment provider should my shop use? Show me on a board" xml:space="preserve">
+    <value>¿Qué proveedor de pagos debería usar mi tienda? Muéstramelo en un tablero</value>
+  </data>
+  <data name="It's open in your browser. Which ones shall I set up?" xml:space="preserve">
+    <value>Está abierto en tu navegador. ¿Cuáles configuro?</value>
+  </data>
+  <data name="Stripe, and PayPal for the rest" xml:space="preserve">
+    <value>Stripe, y PayPal para el resto</value>
+  </data>
+  <data name="The board stays in your Workbench to come back to" xml:space="preserve">
+    <value>El tablero se queda en tu Workbench para que vuelvas a él cuando quieras</value>
+  </data>
+  <data name="Checkout fails since this morning. Find out why and fix it" xml:space="preserve">
+    <value>El pago falla desde esta mañana. Averigua por qué y arréglalo</value>
+  </data>
+  <data name="Found it: the shipping company changed its rates API today" xml:space="preserve">
+    <value>Lo encontré: la empresa de envíos cambió hoy su API de tarifas</value>
+  </data>
+  <data name="Their rates now come in a new format our code doesn't read" xml:space="preserve">
+    <value>Sus tarifas ahora llegan en un formato nuevo que nuestro código no lee</value>
+  </data>
+  <data name="Fixed on your Test site, ready to go to Production" xml:space="preserve">
+    <value>Arreglado en tu sitio de Test, listo para pasar a Production</value>
+  </data>
+  <data name="the app is running at localhost:5030" xml:space="preserve">
+    <value>la app está funcionando en localhost:5030</value>
+  </data>
+  <data name="it's open on your phone" xml:space="preserve">
+    <value>está abierta en tu teléfono</value>
+  </data>
+  <data name="the Workbench is open in your browser" xml:space="preserve">
+    <value>el Workbench está abierto en tu navegador</value>
+  </data>
+  <data name="the landing page is open in your browser" xml:space="preserve">
+    <value>la landing page está abierta en tu navegador</value>
+  </data>
+  <data name="read grok.com's colors, fonts, spacing and motion" xml:space="preserve">
+    <value>leídos los colores, fuentes, espaciados y animaciones de grok.com</value>
+  </data>
+  <data name="new theme in light and dark, home page and menu too" xml:space="preserve">
+    <value>tema nuevo en claro y oscuro, también la página de inicio y el menú</value>
+  </data>
+  <data name="checked every state, contrast measured" xml:space="preserve">
+    <value>revisados todos los estados, contraste medido</value>
+  </data>
+  <data name="read ./legacy: 18 screens, 9 tables, 4 reports" xml:space="preserve">
+    <value>leído ./legacy: 18 pantallas, 9 tablas, 4 informes</value>
+  </data>
+  <data name="Products works like the old one, shown side by side" xml:space="preserve">
+    <value>Productos funciona como la antigua, una al lado de la otra</value>
+  </data>
+  <data name="all 18 screens work like the old ones" xml:space="preserve">
+    <value>las 18 pantallas funcionan como las antiguas</value>
+  </data>
+  <data name="server ready: Docker, a GitHub runner, key-only SSH" xml:space="preserve">
+    <value>servidor listo: Docker, un runner de GitHub, SSH solo con clave</value>
+  </data>
+  <data name="Test and Production are live on shop.example.com" xml:space="preserve">
+    <value>Test y Production están en línea en shop.example.com</value>
+  </data>
+  <data name="designed: every device, every state, light and dark" xml:space="preserve">
+    <value>diseñado: cada dispositivo, cada estado, claro y oscuro</value>
+  </data>
+  <data name="built into your app" xml:space="preserve">
+    <value>integrado en tu app</value>
+  </data>
+  <data name="tests pass on the web and on phones" xml:space="preserve">
+    <value>las pruebas pasan en la web y en teléfonos</value>
+  </data>
+  <data name="reviewed against the project's rules" xml:space="preserve">
+    <value>revisado según las reglas del proyecto</value>
+  </data>
+  <data name="read 4 providers' prices and terms, each dated" xml:space="preserve">
+    <value>leídos los precios y condiciones de 4 proveedores, cada uno con fecha</value>
+  </data>
+  <data name="cards side by side, and a calculator for your sales" xml:space="preserve">
+    <value>tarjetas lado a lado y una calculadora para tus ventas</value>
+  </data>
+  <data name="Stripe and PayPal work in test mode" xml:space="preserve">
+    <value>Stripe y PayPal funcionan en modo de prueba</value>
+  </data>
+  <data name="read Production's errors, logs and traces" xml:space="preserve">
+    <value>leídos los errores, logs y trazas de Production</value>
+  </data>
+  <data name="the test fails the same way checkout did" xml:space="preserve">
+    <value>la prueba falla igual que falló el pago</value>
+  </data>
+  <data name="fixed, and the test passes now" xml:space="preserve">
+    <value>arreglado, y la prueba ya pasa</value>
+  </data>
+</root>
