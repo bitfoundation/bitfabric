@@ -1,4 +1,6 @@
 using System.Text.RegularExpressions;
+using Tomlyn;
+using Tomlyn.Model;
 
 namespace Bit.Cli.Projects;
 
@@ -77,8 +79,11 @@ public static partial class HookRules
     /// <summary>A line of a private key's base64, as the line after its header.</summary>
     public static bool IsPrivateKeyBody(string line) => PrivateKeyBodyRegex().IsMatch(line);
 
+    /// <summary>A line that may come between a private key's header and its base64: an encrypted key's Proc-Type and DEK-Info, and the empty line after them.</summary>
+    public static bool IsPrivateKeyMetadata(string line) => PrivateKeyMetadataRegex().IsMatch(line);
+
     /// <summary>A line that starts with the private marker, alone or after a comment opener, such as @* bit:private *@.</summary>
-    public static bool IsPrivateMarker(string line) => line.Contains("bit:private", StringComparison.Ordinal) && PrivateMarkerRegex().IsMatch(line);
+    public static bool IsPrivateMarker(string line) => line.Contains("bit:private", StringComparison.Ordinal) && PrivateMarkerRegex().IsMatch(line.TrimStart('\uFEFF'));
 
     /// <summary>
     /// The paths of the repository's .gitleaks.toml allowlist, which gitleaks reads too and .github/secret_scanning.yml
@@ -91,36 +96,33 @@ public static partial class HookRules
         if (File.Exists(file) is false)
             return [];
 
-        string text;
+        TomlTable? config;
 
         try
         {
-            text = File.ReadAllText(file);
+            config = TomlSerializer.Deserialize<TomlTable>(File.ReadAllText(file));
         }
-        catch (Exception exp) when (exp is IOException or UnauthorizedAccessException)
+        catch (Exception exp) when (exp is IOException or UnauthorizedAccessException or TomlException)
         {
             return [];
         }
 
-        var tables = TomlTableRegex().Matches(text).Select(match => (match.Index, Name: match.Groups["name"].Value)).ToList();
+        IEnumerable<TomlTable> tables = config is null ? [] :
+        [
+            .. config.TryGetValue("allowlist", out var one) && one is TomlTable table ? [table] : Array.Empty<TomlTable>(),
+            .. config.TryGetValue("allowlists", out var many) && many is TomlTableArray array ? array : []
+        ];
+
         var allowed = new List<Regex>();
 
-        foreach (Match paths in TomlPathsRegex().Matches(text))
+        foreach (var pattern in tables.SelectMany(t => t.TryGetValue("paths", out var paths) && paths is TomlArray list ? list.OfType<string>() : []))
         {
-            var table = tables.LastOrDefault(t => t.Index < paths.Index).Name;
-
-            if (table is not ("allowlist" or "allowlists"))
-                continue;
-
-            foreach (var pattern in TomlStrings(text, paths.Index + paths.Length))
+            try
             {
-                try
-                {
-                    allowed.Add(new Regex(pattern, RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(200)));
-                }
-                catch (ArgumentException)
-                {
-                }
+                allowed.Add(new Regex(pattern, RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(200)));
+            }
+            catch (ArgumentException)
+            {
             }
         }
 
@@ -138,73 +140,6 @@ public static partial class HookRules
             return false;
         }
     });
-
-    /// <summary>The strings of a TOML array that starts at <paramref name="start"/>, until its closing bracket.</summary>
-    private static IEnumerable<string> TomlStrings(string text, int start)
-    {
-        var position = start;
-
-        while (position < text.Length)
-        {
-            var c = text[position];
-
-            if (c is ']')
-                yield break;
-
-            if (c is '#')
-            {
-                var end = text.IndexOf('\n', position);
-                position = end < 0 ? text.Length : end + 1;
-                continue;
-            }
-
-            if (text.AsSpan(position).StartsWith("'''"))
-            {
-                var end = text.IndexOf("'''", position + 3, StringComparison.Ordinal);
-
-                if (end < 0)
-                    yield break;
-
-                yield return text[(position + 3)..end];
-                position = end + 3;
-                continue;
-            }
-
-            if (c is '\'')
-            {
-                var end = text.IndexOf('\'', position + 1);
-
-                if (end < 0)
-                    yield break;
-
-                yield return text[(position + 1)..end];
-                position = end + 1;
-                continue;
-            }
-
-            if (c is '"')
-            {
-                var value = new System.Text.StringBuilder();
-                position++;
-
-                while (position < text.Length && text[position] is not '"')
-                {
-                    if (text[position] is '\\' && position + 1 < text.Length)
-                    {
-                        position++;
-                    }
-
-                    value.Append(text[position++]);
-                }
-
-                yield return value.ToString();
-                position++;
-                continue;
-            }
-
-            position++;
-        }
-    }
 
     // One pass for every kind, each a token with a prefix of its own that leaves little room for a false alarm
     [GeneratedRegex(
@@ -232,12 +167,9 @@ public static partial class HookRules
     [GeneratedRegex(@"^[\s""'`]*[A-Za-z0-9+/]{40,}={0,2}[\s""'`,]*$")]
     private static partial Regex PrivateKeyBodyRegex();
 
+    [GeneratedRegex(@"^[\s""'`]*(?:(?:Proc-Type|DEK-Info):.*)?$")]
+    private static partial Regex PrivateKeyMetadataRegex();
+
     [GeneratedRegex(@"^\s*(?:(?:@\*|<!--|/[/*]+|#+|--|;+|'|::|[Rr][Ee][Mm]\b)\s*)?bit:private\b")]
     private static partial Regex PrivateMarkerRegex();
-
-    [GeneratedRegex(@"^\s*\[\[?\s*(?<name>[A-Za-z0-9_.-]+)\s*\]\]?", RegexOptions.Multiline)]
-    private static partial Regex TomlTableRegex();
-
-    [GeneratedRegex(@"^\s*paths\s*=\s*\[", RegexOptions.Multiline)]
-    private static partial Regex TomlPathsRegex();
 }

@@ -29,6 +29,7 @@ public class HookTests
         Write(repository, "deploy/production.env", "DB_PASSWORD=local");
         Write(repository, "src/Server/Settings.cs", $"namespace Contoso;\n\npublic static class Settings\n{{\n    public const string Token = \"{gitHubToken}\";\n}}\n");
         Write(repository, "deploy/signing.pem", privateKey);
+        Write(repository, "deploy/legacy.pem", $"-----BEGIN RSA {"PRIVATE"} KEY-----\nProc-Type: 4,ENCRYPTED\nDEK-Info: AES-128-CBC,{new string('0', 32)}\n\n{new string('A', 64)}\n-----END RSA {"PRIVATE"} KEY-----\n");
         Write(repository, "src/Client/Platforms/Android/release.keystore", "keystore");
         Write(repository, ".playwright-mcp/page-2026-12-08.png", "png");
         Write(repository, "media/demo.mp4", new string('x', 11 * 1024 * 1024));
@@ -42,6 +43,7 @@ public class HookTests
         StringAssert.Contains(output, "deploy/production.env an environment file");
         StringAssert.Contains(output, "src/Server/Settings.cs:5 a GitHub token");
         StringAssert.Contains(output, "deploy/signing.pem:1 a private key");
+        StringAssert.Contains(output, "deploy/legacy.pem:1 a private key");
         StringAssert.Contains(output, "src/Client/Platforms/Android/release.keystore a key store");
         StringAssert.Contains(output, ".playwright-mcp/page-2026-12-08.png a Playwright MCP screenshot");
         StringAssert.Contains(output, "media/demo.mp4 11.0 MB, over the 10 MB limit");
@@ -84,6 +86,7 @@ public class HookTests
         await GitAsync(repository, "config", "remote.origin.public", "true");
 
         Write(repository, "src/Workbench/Boards/Pricing/PricingBoard.razor", $"@* {marker} *@\n<h1>Next year's prices</h1>\n");
+        Write(repository, "src/Workbench/Boards/Roadmap/RoadmapBoard.razor", $"\uFEFF@* {marker} *@\n<h1>Next year's plan</h1>\n");
         Write(repository, "notes.md", $"# Notes\n\n<!-- {marker} -->\nWhat the investor said.\n");
         Write(repository, "docs/boards.md", $"A private board starts with `@* {marker} *@`, which the pre-push hook looks for.\n");
         await GitAsync(repository, "add", "-A");
@@ -98,6 +101,7 @@ public class HookTests
         StringAssert.Contains(output, $"bit stopped this push to {remote}.");
         StringAssert.Contains(output, $"{remote} is public, and its commits add lines marked {marker}:");
         StringAssert.Contains(output, $"{withPrices[..8]} src/Workbench/Boards/Pricing/PricingBoard.razor:1 marked {marker}");
+        StringAssert.Contains(output, $"{withPrices[..8]} src/Workbench/Boards/Roadmap/RoadmapBoard.razor:1 marked {marker}");
         StringAssert.Contains(output, $"{withPrices[..8]} notes.md:3 marked {marker}");
         Assert.IsFalse(output.Contains("docs/boards.md", StringComparison.Ordinal), "Only a line that starts with the marker counts, not one that names it.");
     }
@@ -152,6 +156,47 @@ public class HookTests
         Assert.AreEqual(CliApp.ExitCheckFailed, await PrePushAsync(host, repository, "origin", remote), host.Output);
         StringAssert.Contains(host.FlatOutput, $"Its commits add what must not be committed: {withToken[..8]} src/Settings.cs:1 a GitHub token");
         Assert.IsFalse(host.FlatOutput.Contains("old.env", StringComparison.Ordinal), "What the remote has already isn't checked again.");
+    }
+
+    [TestMethod]
+    public async Task PrePush_Should_CheckWhatTheRemoteHasNot_WhenItsTrackingRefsAreAnotherRepositorys()
+    {
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var host = new TestHost(variables: GitIdentity.RealPath(), realProcesses: true);
+        using var identity = new GitIdentity(host.Root);
+        var repository = await CreateRepositoryAsync(host);
+        await CreateRemoteAsync(host, repository);
+        await GitAsync(repository, "config", "remote.origin.public", "true");
+        var publicRemote = Path.Combine(host.Root, "public.git").Replace('\\', '/');
+        await GitAsync(host.Root, "init", "-q", "--bare", "-b", "main", publicRemote);
+        var none = new string('0', 40);
+
+        Write(repository, "Board.razor", $"@* {marker} *@\n");
+        await GitAsync(repository, "add", "-A");
+        await GitAsync(repository, "commit", "-q", "-m", "Board");
+        await GitAsync(repository, "push", "-q", "origin", "main");
+
+        // origin fetches from the private repository and pushes to a public one
+        await GitAsync(repository, "config", "remote.origin.pushurl", publicRemote);
+        await GitAsync(repository, "checkout", "-q", "-b", "cart");
+        Write(repository, "README.md", "# Contoso\n\nCart.\n");
+        await GitAsync(repository, "commit", "-qam", "Cart");
+        var cart = (await GitAsync(repository, "rev-parse", "HEAD")).Trim();
+        host.Services.ReadStandardInput = () => $"refs/heads/cart {cart} refs/heads/cart {none}\n";
+
+        Assert.AreEqual(CliApp.ExitCheckFailed, await host.RunAsync("hook", "pre-push", "origin", publicRemote), host.Output);
+        StringAssert.Contains(host.FlatOutput, "Board.razor:1 marked");
+
+        // origin's address changed to the public repository since its tracking refs were fetched
+        await GitAsync(repository, "config", "--unset", "remote.origin.pushurl");
+        await GitAsync(repository, "remote", "set-url", "origin", publicRemote);
+        await GitAsync(repository, "checkout", "-q", "main");
+        var main = (await GitAsync(repository, "rev-parse", "HEAD")).Trim();
+        host.Services.ReadStandardInput = () => $"refs/heads/main {main} refs/heads/main {none}\n";
+
+        Assert.AreEqual(CliApp.ExitCheckFailed, await host.RunAsync("hook", "pre-push", "origin", publicRemote), host.Output);
     }
 
     [TestMethod]
@@ -377,7 +422,7 @@ public class HookTests
     public void Allowlist_Should_ReadThePathsOfGitleaksAllowlists()
     {
         using var host = new TestHost();
-        Write(host.WorkingDirectory, ".gitleaks.toml", """
+        Write(host.WorkingDirectory, ".gitleaks.toml", """"
             [extend]
             useDefault = true
 
@@ -392,14 +437,16 @@ public class HookTests
                 '''(^|/)appsettings\.Development\.json$''', # the local containers' passwords
                 "(^|/)AppCertificate\\.key$",
                 '''(^|/)fixtures/[a-z]+\.json$''',
+                """(^|/)samples/.*\\.txt$""",
             ]
-            """);
+            """");
 
         var allowlist = HookRules.Allowlist(host.WorkingDirectory);
 
         Assert.IsTrue(HookRules.IsAllowed(allowlist, "src/Server/Contoso.Server.Api/appsettings.Development.json"));
         Assert.IsTrue(HookRules.IsAllowed(allowlist, "src/Server/Contoso.Server.Api/AppCertificate.key"));
         Assert.IsTrue(HookRules.IsAllowed(allowlist, "tests/fixtures/keys.json"));
+        Assert.IsTrue(HookRules.IsAllowed(allowlist, "docs/samples/token.txt"));
         Assert.IsFalse(HookRules.IsAllowed(allowlist, "src/Server/Contoso.Server.Api/appsettings.json"));
         Assert.IsFalse(HookRules.IsAllowed(allowlist, "docs/rules-only.txt"), "A rule's own allowlist is that rule's alone.");
         Assert.IsEmpty(HookRules.Allowlist(Path.Combine(host.Root, "home")));

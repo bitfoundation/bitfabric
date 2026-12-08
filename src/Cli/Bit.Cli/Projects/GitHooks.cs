@@ -61,7 +61,7 @@ public sealed class GitHooks(CliServices cli)
         var updates = refs.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
             .Select(line => line.Split(' ', StringSplitOptions.RemoveEmptyEntries))
             .Where(parts => parts.Length == 4)
-            .Select(parts => (Local: parts[1], Remote: parts[3]))
+            .Select(parts => (Local: parts[1], RemoteRef: parts[2], Remote: parts[3]))
             .ToList();
 
         var tips = updates.Select(update => update.Local).Where(sha => IsZero(sha) is false).Distinct().ToList();
@@ -72,10 +72,10 @@ public sealed class GitHooks(CliServices cli)
         var place = Describe(url);
         var isPublic = IsPublicAsync(root, remote, url, cancellationToken);
         var pushedBefore = await ExistingAsync(root, updates.Select(update => update.Remote).Where(sha => IsZero(sha) is false).Distinct(), cancellationToken);
-        var tracking = remote != url ? remote : await RemoteNamedAsync(root, url, cancellationToken);
+        var (tracking, listed) = await RemoteHasAsync(root, remote, url, updates, cancellationToken);
 
         var scan = new HookScan(HookRules.Allowlist(root));
-        var log = await GitAsync(root, ["log", "--format=%x01%H", "--cc", "--root", "--no-show-signature", .. diffOptions, .. tips, .. pushedBefore.Select(sha => $"^{sha}"), .. (tracking is null ? Array.Empty<string>() : ["--not", $"--remotes={tracking}"]), "--"], scan.Read, cancellationToken);
+        var log = await GitAsync(root, ["log", "--format=%x01%H", "--cc", "--root", "--no-show-signature", .. diffOptions, .. tips, .. (tracking is null ? Array.Empty<string>() : ["--not", $"--remotes={tracking}"]), "--stdin", "--"], scan.Read, cancellationToken, string.Concat(pushedBefore.Concat(listed).Select(sha => $"^{sha}\n")));
         var visibility = await isPublic;
         var guardsPrivate = visibility is not false;
 
@@ -341,7 +341,48 @@ public sealed class GitHooks(CliServices cli)
         return present;
     }
 
-    /// <summary>The name of a configured remote at the address git pushes to, whose tracking refs tell what it has already.</summary>
+    /// <summary>
+    /// What the remote has already, which git log leaves out: its tracking refs when they describe where git pushes, else
+    /// the branches it lists that the repository has. They describe another repository when the remote fetches from one
+    /// address and pushes to another, or when its address changed since they were fetched, which shows in a branch the
+    /// push names whose tracking ref isn't where the remote has it.
+    /// </summary>
+    private async Task<(string? Tracking, IReadOnlyList<string> Listed)> RemoteHasAsync(string root, string remote, string url, IReadOnlyList<(string Local, string RemoteRef, string Remote)> updates, CancellationToken cancellationToken)
+    {
+        var name = remote != url ? remote : await RemoteNamedAsync(root, url, cancellationToken);
+
+        if (name is null || await GitAsync(root, ["remote", "get-url", name], null, cancellationToken) is not { Succeeded: true } fetchUrl)
+            return (null, []);
+
+        var tracked = new Dictionary<string, string>(StringComparer.Ordinal);
+        await GitAsync(root, ["for-each-ref", "--format=%(objectname) %(refname)", $"refs/remotes/{name}"], line =>
+        {
+            if (line.Split(' ', 2) is [var sha, var trackingRef])
+            {
+                tracked[trackingRef] = sha;
+            }
+        }, cancellationToken);
+
+        var agrees = IsSameRepository(fetchUrl.Output.Trim(), url) && updates
+            .Where(update => update.RemoteRef.StartsWith("refs/heads/", StringComparison.Ordinal))
+            .All(update => tracked.TryGetValue($"refs/remotes/{name}/{update.RemoteRef["refs/heads/".Length..]}", out var sha) ? sha == update.Remote : IsZero(update.Remote));
+
+        if (agrees)
+            return (name, []);
+
+        var listed = new List<string>();
+        var branches = await GitAsync(root, ["ls-remote", "--heads", url], line =>
+        {
+            if (line.Split('\t') is [var sha, _])
+            {
+                listed.Add(sha);
+            }
+        }, cancellationToken, timeout: TimeSpan.FromSeconds(30));
+
+        return (null, branches.Succeeded ? await ExistingAsync(root, listed, cancellationToken) : []);
+    }
+
+    /// <summary>The name of a configured remote at the address git pushes to.</summary>
     private async Task<string?> RemoteNamedAsync(string root, string url, CancellationToken cancellationToken)
     {
         var remotes = await GitAsync(root, ["config", "--get-regexp", @"^remote\..*\.url$"], null, cancellationToken);
@@ -359,7 +400,7 @@ public sealed class GitHooks(CliServices cli)
         return top.Succeeded && top.Output.Trim() is { Length: > 0 } root ? Path.GetFullPath(root) : null;
     }
 
-    private Task<ProcessResult> GitAsync(string root, IReadOnlyList<string> arguments, Action<string>? onLine, CancellationToken cancellationToken, string? input = null)
+    private Task<ProcessResult> GitAsync(string root, IReadOnlyList<string> arguments, Action<string>? onLine, CancellationToken cancellationToken, string? input = null, TimeSpan? timeout = null)
     {
         return cli.Runner.RunAsync(new ProcessSpec
         {
@@ -370,7 +411,8 @@ public sealed class GitHooks(CliServices cli)
             // git's warnings on standard error would otherwise come between the lines of a patch
             OnErrorLine = onLine is null ? null : _ => { },
             StandardInput = input,
-            Environment = new Dictionary<string, string?> { ["GIT_PAGER"] = "cat", ["LC_ALL"] = "C" }
+            Timeout = timeout,
+            Environment = new Dictionary<string, string?> { ["GIT_PAGER"] = "cat", ["LC_ALL"] = "C", ["GIT_TERMINAL_PROMPT"] = "0" }
         }, cancellationToken);
     }
 
@@ -378,6 +420,10 @@ public sealed class GitHooks(CliServices cli)
     private static string Describe(string url) => RepositoryAddress.HostAndPath(url) is var (host, path) ? $"{host}/{path}" : url.Contains('@', StringComparison.Ordinal) ? "the remote" : url;
 
     private static bool IsZero(string sha) => sha.Length > 0 && sha.All(c => c is '0');
+
+    private static bool IsSameRepository(string address, string other) => RepositoryAddress.HostAndPath(address) is var (host, path) && RepositoryAddress.HostAndPath(other) is var (otherHost, otherPath)
+        ? string.Equals($"{host}/{path}", $"{otherHost}/{otherPath}", StringComparison.OrdinalIgnoreCase)
+        : address == other;
 
     private static string GitError(ProcessResult result) => result.OutputLines.LastOrDefault(line => line.StartsWith("fatal:", StringComparison.Ordinal) || line.StartsWith("error:", StringComparison.Ordinal))
         ?? $"exit code {result.ExitCode}";
@@ -502,6 +548,9 @@ internal sealed class HookScan(IReadOnlyList<Regex> allowlist)
 
         if (keyHeader is { } header)
         {
+            if (HookRules.IsPrivateKeyMetadata(content))
+                return;
+
             keyHeader = null;
 
             if (HookRules.IsPrivateKeyBody(content) && content.Contains("gitleaks:allow", StringComparison.Ordinal) is false)
