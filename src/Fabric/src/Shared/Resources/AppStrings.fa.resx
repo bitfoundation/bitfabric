@@ -11859,6 +11859,21 @@
   <data name="LicenseProjectAlreadyLicensed" xml:space="preserve">
     <value>این پروژه License خود را دارد.</value>
   </data>
+  <data name="FreeLicenses" xml:space="preserve">
+    <value>License‌های رایگان</value>
+  </data>
+  <data name="FreeLicensesUsedOfDefault" xml:space="preserve">
+    <value>{0} تا استفاده شده؛ هر حساب {1} تا می‌گیرد</value>
+  </data>
+  <data name="LicenseFreeLicenseUsed" xml:space="preserve">
+    <value>License رایگان حسابتان را پروژه‌ی دیگری گرفته است. License این پروژه با پلن Pro می‌آید.</value>
+  </data>
+  <data name="LicenseFreeLicensesUsed" xml:space="preserve">
+    <value>{0} License رایگان حسابتان را پروژه‌های دیگری گرفته‌اند. License این پروژه با پلن Pro می‌آید.</value>
+  </data>
+  <data name="LicenseSeeThePlans" xml:space="preserve">
+    <value>دیدن پلن‌ها</value>
+  </data>
   <data name="LicenseCodeNotFromBit" xml:space="preserve">
     <value>کد این لینک از نوعی نیست که bit CLI می‌سازد. برای لینک تازه، فرمان bit را دوباره اجرا کنید.</value>
   </data>

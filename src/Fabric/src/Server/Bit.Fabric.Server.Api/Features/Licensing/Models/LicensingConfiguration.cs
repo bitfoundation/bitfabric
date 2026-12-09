@@ -13,6 +13,19 @@ public partial class ProjectTrialConfiguration : IEntityTypeConfiguration<Projec
     }
 }
 
+public partial class FreeLicenseGrantConfiguration : IEntityTypeConfiguration<FreeLicenseGrant>
+{
+    public void Configure(EntityTypeBuilder<FreeLicenseGrant> builder)
+    {
+        builder.HasKey(grant => grant.UserId);
+
+        builder.HasOne(grant => grant.User)
+               .WithOne()
+               .HasForeignKey<FreeLicenseGrant>(grant => grant.UserId)
+               .OnDelete(DeleteBehavior.Cascade);
+    }
+}
+
 public partial class IssuedLicenseConfiguration : IEntityTypeConfiguration<IssuedLicense>
 {
     public void Configure(EntityTypeBuilder<IssuedLicense> builder)

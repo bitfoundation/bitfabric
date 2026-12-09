@@ -24,6 +24,8 @@ public partial class LicenseController : AppControllerBase, ILicenseController
 
     [AutoInject] private ProjectLicenses projectLicenses = default!;
 
+    [AutoInject] private FreeLicenses freeLicenses = default!;
+
     [HttpPost, AllowAnonymous, EnableRateLimiting(RateLimitOptionsExtensions.LICENSE_TRIAL)]
     public async Task<LicenseResponseDto> Trial(TrialLicenseRequestDto request, CancellationToken cancellationToken)
     {
@@ -116,6 +118,18 @@ public partial class LicenseController : AppControllerBase, ILicenseController
         var newProject = project is null;
         var licensedBefore = project is { } known && await DbContext.IssuedLicenses.IgnoreQueryFilters().AnyAsync(license => license.ProjectId == known.Id, cancellationToken);
         var trial = await DbContext.ProjectTrials.AsNoTracking().FirstOrDefaultAsync(row => row.Id == request.Project, cancellationToken);
+
+        // Every license is free today, so a project licensed before takes none of the account's free licenses.
+        if (licensedBefore is false)
+        {
+            var free = await freeLicenses.Of(userId, cancellationToken);
+            var licenses = free.Licenses ?? free.Default;
+
+            if (free.Used >= licenses)
+                throw new ConflictException(licenses is 1
+                    ? Localizer[nameof(AppStrings.LicenseFreeLicenseUsed)]
+                    : Localizer[nameof(AppStrings.LicenseFreeLicensesUsed), licenses]);
+        }
 
         if (project is null)
         {

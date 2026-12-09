@@ -11797,6 +11797,21 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="LicenseProjectAlreadyLicensed" xml:space="preserve">
     <value>Dit project heeft zijn licentie al.</value>
   </data>
+  <data name="FreeLicenses" xml:space="preserve">
+    <value>Gratis licenties</value>
+  </data>
+  <data name="FreeLicensesUsedOfDefault" xml:space="preserve">
+    <value>{0} gebruikt; elk account krijgt er {1}</value>
+  </data>
+  <data name="LicenseFreeLicenseUsed" xml:space="preserve">
+    <value>De gratis licentie van uw account wordt al door een ander project gebruikt. Een licentie voor dit project hoort bij het Pro-abonnement.</value>
+  </data>
+  <data name="LicenseFreeLicensesUsed" xml:space="preserve">
+    <value>De {0} gratis licenties van uw account worden al door andere projecten gebruikt. Een licentie voor dit project hoort bij het Pro-abonnement.</value>
+  </data>
+  <data name="LicenseSeeThePlans" xml:space="preserve">
+    <value>Bekijk de abonnementen</value>
+  </data>
   <data name="LicenseCodeNotFromBit" xml:space="preserve">
     <value>De code van deze link is er geen die bit CLI maakt. Voer de bit-opdracht opnieuw uit voor een nieuwe link.</value>
   </data>

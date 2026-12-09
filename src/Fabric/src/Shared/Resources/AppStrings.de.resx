@@ -11797,6 +11797,21 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="LicenseProjectAlreadyLicensed" xml:space="preserve">
     <value>Dieses Projekt hat bereits seine Lizenz.</value>
   </data>
+  <data name="FreeLicenses" xml:space="preserve">
+    <value>Kostenlose Lizenzen</value>
+  </data>
+  <data name="FreeLicensesUsedOfDefault" xml:space="preserve">
+    <value>{0} genutzt; jedes Konto erhält {1}</value>
+  </data>
+  <data name="LicenseFreeLicenseUsed" xml:space="preserve">
+    <value>Die kostenlose Lizenz Ihres Kontos wird bereits von einem anderen Projekt genutzt. Eine Lizenz für dieses Projekt gibt es mit dem Pro-Tarif.</value>
+  </data>
+  <data name="LicenseFreeLicensesUsed" xml:space="preserve">
+    <value>Die {0} kostenlosen Lizenzen Ihres Kontos werden bereits von anderen Projekten genutzt. Eine Lizenz für dieses Projekt gibt es mit dem Pro-Tarif.</value>
+  </data>
+  <data name="LicenseSeeThePlans" xml:space="preserve">
+    <value>Tarife ansehen</value>
+  </data>
   <data name="LicenseCodeNotFromBit" xml:space="preserve">
     <value>Der Code dieses Links stammt nicht von bit CLI. Führe den bit-Befehl erneut aus, um einen neuen Link zu bekommen.</value>
   </data>

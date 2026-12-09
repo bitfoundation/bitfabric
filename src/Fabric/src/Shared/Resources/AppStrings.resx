@@ -11859,6 +11859,21 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="LicenseProjectAlreadyLicensed" xml:space="preserve">
     <value>This project already has its license.</value>
   </data>
+  <data name="FreeLicenses" xml:space="preserve">
+    <value>Free licenses</value>
+  </data>
+  <data name="FreeLicensesUsedOfDefault" xml:space="preserve">
+    <value>{0} used; every account gets {1}</value>
+  </data>
+  <data name="LicenseFreeLicenseUsed" xml:space="preserve">
+    <value>Your account's free license is already in use by another project. A license for this project comes with the Pro plan.</value>
+  </data>
+  <data name="LicenseFreeLicensesUsed" xml:space="preserve">
+    <value>Your account's {0} free licenses are already in use by other projects. A license for this project comes with the Pro plan.</value>
+  </data>
+  <data name="LicenseSeeThePlans" xml:space="preserve">
+    <value>See the plans</value>
+  </data>
   <data name="LicenseCodeNotFromBit" xml:space="preserve">
     <value>This link's code isn't one bit CLI makes. Run the bit command again for a new link.</value>
   </data>

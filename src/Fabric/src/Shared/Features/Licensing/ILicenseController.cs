@@ -17,9 +17,10 @@ public interface ILicenseController : IAppController
 
     /// <summary>
     /// A free license held by one of the signed-in account's teams, for that team's project of the id the link names,
-    /// which is made when the team has none (bitfabric-internal/specs/product.md, A License belongs to a Team). Any team
-    /// gets one for any id while every license is free; asked again, for the same project in a new repository, it issues
-    /// one for the new first commit.
+    /// which is made when the team has none (bitfabric-internal/specs/product.md, A License belongs to a Team). A project
+    /// the team never licensed takes one of the account's free licenses, and is refused with a conflict once they are all
+    /// taken (See IFreeLicenseController); asked again, for the same project in a new repository, it issues one for the new
+    /// first commit, taking none.
     /// </summary>
     [HttpPost, AuthorizedApi]
     Task<IssuedLicenseDto> Issue(IssueLicenseRequestDto request, CancellationToken cancellationToken);

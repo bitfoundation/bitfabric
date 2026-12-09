@@ -857,6 +857,7 @@ public static partial class Program
         services.AddScoped<IPersonalDataSource, PushNotificationsPersonalDataSource>();
         services.AddScoped<IPersonalDataSource, TenantsPersonalDataSource>();
         services.AddScoped<IPersonalDataSource, LicensingPersonalDataSource>();
+        services.AddScoped<IPersonalDataSource, FreeLicensesPersonalDataSource>();
 
         return services;
     }

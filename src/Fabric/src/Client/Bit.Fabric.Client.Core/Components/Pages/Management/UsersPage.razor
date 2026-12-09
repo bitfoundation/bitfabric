@@ -4,6 +4,7 @@
 @attribute [Authorize(Policy = AuthPolicies.TENANT_SELECTED)]
 @attribute [Authorize(Policy = AppFeatures.Management.Users_Manage)]
 @inherits AppPageBase
+@using Bit.Fabric.Client.Core.Components.Pages.Licensing
 
 <AppPageData Title="@Localizer[nameof(AppStrings.Users)]"
              PageTitle="@Localizer[nameof(AppStrings.UsersPageTitle)]" />
@@ -144,6 +145,12 @@
                                 <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.BirthDate)]</BitText>
                                 <BitText>@(selectedUser.BirthDate is { } birthDate ? birthDate.ToString("d") : "—")</BitText>
                             </div>
+                            <AuthorizeView Policy="@AppFeatures.System.FreeLicenses_Manage" Context="authorization">
+                                <div class="fact">
+                                    <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.FreeLicenses)]</BitText>
+                                    <FreeLicensesField UserId="selectedUser.Id" />
+                                </div>
+                            </AuthorizeView>
                             <div class="fact wide">
                                 <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.Id)]</BitText>
                                 <BitStack Horizontal Gap="0.25rem" VerticalAlign="BitAlignment.Center">

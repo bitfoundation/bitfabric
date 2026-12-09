@@ -18,6 +18,10 @@ public partial class LicensingOptions
     [Range(1, 3650)]
     public int FreeDays { get; set; } = 365;
 
+    /// <summary>How many projects an account gets a free license for, unless a global admin gives it another number (See FreeLicenses).</summary>
+    [Range(0, 1000)]
+    public int FreeLicenses { get; set; } = 1;
+
     /// <summary>How long the trial of a project that never got a license is kept, from the day it was asked for (See ProjectTrialsRetentionJobRunner).</summary>
     [Range(1, 120)]
     public int TrialRetentionMonths { get; set; } = 6;

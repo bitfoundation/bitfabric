@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261207183419_FirstCommitIndexes";
+    public override string LastMigrationId => "20261209132625_FreeLicenseGrants";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -773,6 +773,30 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("ClientId");
 
                 b.ToTable("OAuthGrants");
+            });
+
+        modelBuilder.Entity("Bit.Fabric.Server.Api.Features.Licensing.Models.FreeLicenseGrant", b =>
+            {
+                b.Property<Guid>("UserId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid")
+                    .HasDefaultValueSql("uuidv7()");
+
+                b.Property<DateTimeOffset>("GrantedOn")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<int>("Licenses")
+                    .HasColumnType("integer");
+
+                b.Property<uint>("Version")
+                    .IsConcurrencyToken()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("xid")
+                    .HasColumnName("xmin");
+
+                b.HasKey("UserId");
+
+                b.ToTable("FreeLicenseGrants");
             });
 
         modelBuilder.Entity("Bit.Fabric.Server.Api.Features.Licensing.Models.IssuedLicense", b =>
@@ -2538,6 +2562,17 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .IsRequired();
 
                 b.Navigation("UserSession");
+            });
+
+        modelBuilder.Entity("Bit.Fabric.Server.Api.Features.Licensing.Models.FreeLicenseGrant", b =>
+            {
+                b.HasOne("Bit.Fabric.Server.Api.Features.Identity.Models.User", "User")
+                    .WithOne()
+                    .HasForeignKey("Bit.Fabric.Server.Api.Features.Licensing.Models.FreeLicenseGrant", "UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("User");
             });
 
         modelBuilder.Entity("Bit.Fabric.Server.Api.Features.Licensing.Models.IssuedLicense", b =>

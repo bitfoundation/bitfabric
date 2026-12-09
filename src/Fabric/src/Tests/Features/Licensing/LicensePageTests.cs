@@ -6,6 +6,7 @@ using Bit.Fabric.Shared.Features.Tenants;
 using Bit.Fabric.Shared.Features.Tenants.Dtos;
 using Bunit;
 using Microsoft.AspNetCore.Components.Authorization;
+using Microsoft.Extensions.Localization;
 
 namespace Bit.Fabric.Tests.Features.Licensing;
 
@@ -149,6 +150,33 @@ public class LicensePageTests
         cut.WaitForAssertion(() => Assert.Contains("The project name in this link isn't one bit gives a project", cut.Markup));
         Assert.IsEmpty(cut.FindAll("button").Where(button => button.TextContent.Contains("Get the free license")));
         A.CallTo(() => licenses.Issue(A<IssueLicenseRequestDto>._, A<CancellationToken>._)).MustNotHaveHappened();
+    }
+
+    /// <summary>
+    /// An account whose free licenses other projects have is told a license for this one comes with the Pro plan, and shown
+    /// the way to the plans (bitfabric-internal/specs/product.md, Some accounts get more free licenses).
+    /// </summary>
+    [TestMethod]
+    public async Task AnAccountWithNoFreeLicenseLeft_Should_BeShownThePlans()
+    {
+        var licenses = A.Fake<ILicenseController>();
+        A.CallTo(() => licenses.GetTeams(A<CancellationToken>._)).Returns([new LicenseTeamDto { Id = Guid.NewGuid(), Title = "Contoso Labs" }]);
+        A.CallTo(() => licenses.Issue(A<IssueLicenseRequestDto>._, A<CancellationToken>._))
+            .ThrowsAsync(new ConflictException(new LocalizedString(nameof(AppStrings.LicenseFreeLicenseUsed), "Your account's free license is already in use by another project. A license for this project comes with the Pro plan.")));
+
+        await using var server = await StartServer(licenses, A.Fake<ITenantController>());
+        await using var ctx = server.CreateBunitContext();
+
+        var cut = Render(ctx, signedIn: true, code: null, commit: Commit);
+
+        cut.WaitForAssertion(() => Assert.Contains("Contoso Labs", cut.Find(".team-one").TextContent));
+        Assert.IsEmpty(cut.FindAll("a").Where(link => link.TextContent.Contains("See the plans")), "Not before it is refused.");
+
+        cut.FindAll("button").Single(button => button.TextContent.Contains("Get the free license")).Click();
+
+        cut.WaitForAssertion(() => Assert.Contains("comes with the Pro plan", cut.Markup));
+        var plans = cut.FindAll("a").Single(link => link.TextContent.Contains("See the plans"));
+        Assert.EndsWith(PageUrls.Pricing, plans.GetAttribute("href"));
     }
 
     private static IssuedLicenseDto Issued(string holder) => new()

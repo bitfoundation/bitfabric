@@ -66,11 +66,15 @@
             <BitMessage Color="BitColor.Error" Variant="BitVariant.Outline" Tinted Multiline>@error</BitMessage>
         }
 
-        <div>
+        <BitStack Horizontal Wrap AutoHeight Gap="0.5rem">
             <BitButton IconName="@BitIconName.Certificate" Loading="isIssuing" Disabled="@(CanIssue is false)" OnClick="WrapHandled(Issue)">
                 @(teams.Count is 0 ? Localizer[nameof(AppStrings.LicenseCreateTeamAndGetLicense)] : Localizer[nameof(AppStrings.LicenseGetTheFreeLicense)])
             </BitButton>
-        </div>
+            @if (freeLicensesUsed)
+            {
+                <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.Tag" Href="@PageUrls.Pricing">@Localizer[nameof(AppStrings.LicenseSeeThePlans)]</BitButton>
+            }
+        </BitStack>
 
         <PrivacyLine />
     }
