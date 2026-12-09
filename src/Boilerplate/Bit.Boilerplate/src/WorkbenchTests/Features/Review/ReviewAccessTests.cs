@@ -1,5 +1,9 @@
+using System.Net.Sockets;
 using System.Net.WebSockets;
 using Bit.Bcrdt;
+using Microsoft.AspNetCore.Hosting.Server;
+using Microsoft.AspNetCore.Hosting.Server.Features;
+using Microsoft.AspNetCore.Http.Features;
 
 namespace Boilerplate.WorkbenchTests.Features.Review;
 
@@ -124,6 +128,46 @@ public class ReviewAccessTests
         await workbench.ConnectAsync(address, TestContext.CancellationToken);
 
         Assert.AreEqual(WebSocketState.Open, workbench.State);
+    }
+
+    /// <summary>
+    /// IIS, running the Workbench out of process, answers 400 to a request to the Workbench's own port that lacks the token it
+    /// pairs its requests with, and the relay's requests go to that port.
+    /// </summary>
+    [TestMethod]
+    public async Task TheRelay_Should_CarryIisPairingToken()
+    {
+        using var listener = new TcpListener(IPAddress.Loopback, 0);
+        listener.Start();
+
+        var addresses = new ServerAddressesFeature();
+        addresses.Addresses.Add($"http://127.0.0.1:{((IPEndPoint)listener.LocalEndpoint).Port}");
+        var features = new FeatureCollection();
+        features.Set<IServerAddressesFeature>(addresses);
+        var server = A.Fake<IServer>();
+        A.CallTo(() => server.Features).Returns(features);
+
+        await using var services = new ServiceCollection()
+            .AddSingleton(server)
+            .AddSingleton<IConfiguration>(new ConfigurationBuilder().AddInMemoryCollection([new("TOKEN", "pairing-token")]).Build())
+            .AddSingleton<WorkbenchReviewRelay>()
+            .BuildServiceProvider();
+
+        await using var transport = services.GetRequiredService<WorkbenchReviewRelay>().Create(WorkbenchReviewDocument.Id);
+        var connecting = transport.ConnectAsync(TestContext.CancellationToken).AsTask();
+
+        var request = new List<string>();
+        using (var iis = await listener.AcceptTcpClientAsync(TestContext.CancellationToken))
+        using (var reader = new StreamReader(iis.GetStream()))
+        {
+            for (var line = await reader.ReadLineAsync(TestContext.CancellationToken); string.IsNullOrEmpty(line) is false; line = await reader.ReadLineAsync(TestContext.CancellationToken))
+            {
+                request.Add(line);
+            }
+        }
+
+        await Assert.ThrowsAsync<Exception>(() => connecting);
+        Assert.Contains($"{WorkbenchReviewRelay.IisPairingTokenHeader}: pairing-token", request);
     }
 
     private async Task AssertRefused(ClientWebSocket socket, Uri address)

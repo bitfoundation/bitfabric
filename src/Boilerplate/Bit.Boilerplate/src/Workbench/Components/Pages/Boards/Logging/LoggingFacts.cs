@@ -210,7 +210,7 @@ public static class LoggingFacts
         public const double SamplingRatio = 0.05;
 
         bool isFailed = span.Status == BelemetryStatusCode.Error;
-        var wasSlow = span.Duration > TimeSpan.FromSeconds(1);
+        var wasSlow = span.Duration > TimeSpan.FromSeconds(1) && span.Attributes.GetString("job.type") is null;
 
         // 5% of everything but unexpected errors and slow spans
         if ((isFailed is false || IsKnownOrTransient(span.Attributes)) && wasSlow is false)
@@ -220,7 +220,7 @@ public static class LoggingFacts
 
             span.SamplingRatio = Math.Min(span.SamplingRatio, SamplingRatio);
         }
-        """, [1, 7, 9, 12]);
+        """, [1, 4, 7, 9, 12]);
 
     public static readonly GuideExcerpt Endpoints = new(EndpointsFile, """
         // All health checks must pass for app to be considered ready to accept traffic after starting

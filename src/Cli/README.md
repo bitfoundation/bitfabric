@@ -682,7 +682,7 @@ With `bit telemetry all`, or a yes to the question the first `bit new` asks, it 
 
 A new project's trial request to bit Fabric carries the project's name, which its license names. While telemetry isn't off, unless you said no to that question, it also carries the template options, the choices and yes/no options but never an address you typed, and bit Fabric keeps them with the trial, with the country the request came from, so they show which parts of bit Boilerplate projects use, and where.
 
-Every run that fails, or has a step fail, is sent whole. Of the runs that go fine, one in ten is sent, the same one to both endpoints below, and counts for ten; the two metrics count every run.
+Every run that fails, or has a step fail, is sent whole. Of the runs that go fine, one in twenty is sent, the same one to both endpoints below, and counts for twenty; the two metrics count every run.
 
 | To | Do |
 |---|---|

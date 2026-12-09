@@ -12,7 +12,18 @@ public static class BelemetryOptionsExtensions
             options.AddTraceSources(ActivitySource.Current.Name);
             options.AddMeters(Meter.Current.Name);
 
+            // Blazor's own meters but Microsoft.AspNetCore.Components.Lifecycle, which measures every component's parameter
+            // updates and renders, one series per component.
+            options.Metrics.Meters.Remove("Microsoft.AspNetCore.Components*");
+            options.AddMeters("Microsoft.AspNetCore.Components", "Microsoft.AspNetCore.Components.Server.Circuits");
+
             options.Browser.TrackPageVisitTime = true;
+            // The page load's navigation timings (domInteractive, loadEventEnd and the rest): the web vitals measure what a visitor waits for.
+            options.Browser.DocumentLoad = false;
+            // The page samples its records the way AppBelemetryProcessor samples the apps', on the trace id, so a kept
+            // request keeps its page's span and its server's together.
+            options.Browser.RecordSampleRatio = AppEnvironment.IsDevelopment() ? 1 : AppBelemetryProcessor.SamplingRatio;
+            options.Browser.SlowSpanThreshold = TimeSpan.FromSeconds(1);
 
             // deployment.environment.name, which OTLP backends filter on. Test builds pass -p:Environment=Test (See AppEnvironment).
             options.Environment ??= AppEnvironment.Current;

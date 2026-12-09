@@ -141,18 +141,18 @@ public static class LoggingTourFacts
     public static readonly GuideStop Sampling = new("sampling", "Sampling", BitIconName.CalculatorPercentage, "Sampling: every surprise, a few of the rest",
         "Outside Development, unexpected errors and slow spans are all kept, the rest at 5%.",
         [
-            new GuideText("Sending everything a busy app logs and traces costs money and storage, and most of it says the same thing. So outside Development, every unexpected error and every span slower than a second is kept, while known and transient exceptions, warnings, information and the other spans are kept at 5%. In Development everything is exported, for debugging."),
+            new GuideText("Sending everything a busy app logs and traces costs money and storage, and most of it says the same thing. So outside Development, every unexpected error and every span slower than a second is kept, but a background job's, whose minutes are its normal pace, while known and transient exceptions, warnings, information and the other spans are kept at 5%. In Development everything is exported, for debugging."),
             new GuideVisual(LoggingVisuals.Sampling),
             new GuideCode(LoggingFacts.Sampling),
             new GuideList(
                 "It's decided on the trace id, so a kept request keeps its client and server spans and its logs together.",
                 "Each kept item carries its ratio, so OTLP backends and Application Insights count it for the ones dropped.",
                 "Sampling comes after the levels: an entry `Belemetry`'s level lets through is then kept at 5%, unless it's an unexpected error.",
-                "Metrics aren't sampled, and health check calls are never exported.",
+                "Metrics aren't sampled, but the ones nothing reads aren't exported: a component's renders and parameter updates, an event handler's duration, the router's match attempts and the HTTP client's connection pool. Health check calls aren't either, nor the WebSockets of Blazor Server and SignalR, which last as long as a tab, though what fails within them is.",
                 "The servers sample their logs with `AppLoggingSampler` before any logger provider sees them, the console included; outside a trace, it keeps every 20th entry of each category.",
                 "The clients sample theirs in `AppBelemetryProcessor`, where they run on the device. Their in-app log viewers keep every entry.",
                 "A known or transient exception is marked so it's sampled: `ClientExceptionHandlerBase` marks the entry it logs, `ApiServerExceptionHandler` the request's span."),
-            new GuideCallout(false, "The page itself isn't sampled", "In the browser, the page's own telemetry (page views, clicks, web vitals, JavaScript errors, fetch calls) goes to the exporters whole. Belemetry could sample it only by whole sessions, which would drop their errors too, so it isn't ([bitplatform#15573](https://github.com/bitfoundation/bitplatform/issues/15573) asks for a sampler there that keeps errors). In the Windows, Android and iOS apps it passes through the processor like the rest.")
+            new GuideCallout(false, "The page samples its own", "In the browser, the page's own telemetry (page views, clicks, fetch calls) is kept at 5% too, by `Browser.RecordSampleRatio` in `ConfigureAppTelemetry`, decided on the trace id so a kept request keeps its page's span with its server's, while JavaScript errors, failed or slow calls and poor web vitals are always kept. The page load's navigation timings aren't recorded: the web vitals measure what a visitor waits for. In the Windows, Android and iOS apps it all passes through the processor like the rest.")
         ],
         new("sampling", "In Production, a user saw \"Product not found\", a known exception. You can't find it in the dashboard. Why?",
         [

@@ -12,7 +12,8 @@ public class TelemetryKeepsErrorsAndNoSecretsTests
     /// <summary>
     /// Sampling keeps the telemetry bill bounded, and must never cost the operator an error: every unexpected failure and
     /// every slow span goes out, ordinary traffic goes out for the share of the traces kept, each kept item standing for the
-    /// ones dropped so the counts stay right. And a page's address leaves the device with its parameter names only, since
+    /// ones dropped so the counts stay right. A background job is kept for failing, not for its minutes, and health checks and
+    /// the metrics nothing reads don't go out at all. And a page's address leaves the device with its parameter names only, since
     /// the app's own sign-in and reset links carry single-use credentials in their query.
     /// </summary>
     [TestMethod, TestCategory("FastTest")]
@@ -35,6 +36,30 @@ public class TelemetryKeepsErrorsAndNoSecretsTests
             var known = Span(Trace(kept: false), status: BelemetryStatusCode.Error);
             known.Attributes.Set("HasKnownException", "true");
             Assert.IsFalse(processor.OnSpan(known), "A known exception, part of the app's normal work, is always exported.");
+
+            var job = Span(Trace(kept: false), duration: TimeSpan.FromMinutes(3));
+            job.Attributes.Set("job.type", "Bit.Fabric.Server.Api.Jobs.SomeJob");
+            Assert.IsFalse(processor.OnSpan(job), "Every run of a background job that takes minutes is exported.");
+            job.Status = BelemetryStatusCode.Error;
+            Assert.IsTrue(processor.OnSpan(job), "A failed background job is sampled away.");
+
+            var sampledInBrowser = Span(Trace(kept: false));
+            sampledInBrowser.SamplingRatio = AppBelemetryProcessor.SamplingRatio;
+            Assert.IsTrue(processor.OnSpan(sampledInBrowser), "A span the browser kept is sampled twice.");
+
+            foreach (var healthCheck in new[] { "/alive", "/health", "GETHTTPSLOCALHOST/ALIVE" })
+            {
+                var probe = Span(Trace(kept: true));
+                probe.Attributes.Set("url.path", healthCheck);
+                Assert.IsFalse(processor.OnSpan(probe), $"A health check ({healthCheck}) is exported.");
+            }
+
+            var page = Span(Trace(kept: true));
+            page.Attributes.Set("url.path", "/healthcare-plans");
+            Assert.IsTrue(processor.OnSpan(page), "A page whose address starts like a health check is never exported.");
+
+            Assert.IsFalse(processor.OnMetric(new() { Name = "aspnetcore.routing.match_attempts" }), "A metric nothing reads is exported every minute.");
+            Assert.IsTrue(processor.OnMetric(new() { Name = "http.server.request.duration" }));
         }
 
         // A client samples its own logs; a server's were sampled before any logger provider saw them, and pass as they are.

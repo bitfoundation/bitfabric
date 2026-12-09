@@ -314,7 +314,8 @@ public class TelemetryTests
             }
         }
 
-        Assert.IsTrue(kept is > 800 and < 1_200, $"{kept} of 10000");
+        var expected = 10_000 * CliTelemetry.SamplingRatio;
+        Assert.IsTrue(Math.Abs(kept - expected) < expected / 5, $"{kept} of 10000");
     }
 
     [TestMethod]

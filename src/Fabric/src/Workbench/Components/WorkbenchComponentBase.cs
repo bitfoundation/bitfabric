@@ -71,7 +71,14 @@ public partial class WorkbenchComponentBase : BlexComponentBase, IAsyncDisposabl
 
         var pageKey = new Uri(NavigationManager.Uri).Segments[^1].Trim('/');
 
-        await JSRuntime.InvokeVoidAsync("workbench.reportScenario", WorkbenchUrls.Preview(pageKey, scenario, PaneId), scenario.ToQueryString(), isApplied);
+        try
+        {
+            await JSRuntime.InvokeVoidAsync("workbench.reportScenario", WorkbenchUrls.Preview(pageKey, scenario, PaneId), scenario.ToQueryString(), isApplied);
+        }
+        catch (JSDisconnectedException)
+        {
+            // The tab was closed or reloaded, so there is no shell left to tell.
+        }
     }
 
     public virtual async ValueTask DisposeAsync()

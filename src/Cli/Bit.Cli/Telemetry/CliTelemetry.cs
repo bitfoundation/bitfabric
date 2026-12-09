@@ -31,7 +31,7 @@ public sealed class CliTelemetry
     /// The share of the runs that went fine whose trace is kept; every run that failed is kept whole (See
     /// <see cref="RunSampler"/>). A <c>1 / N</c> ratio, so Application Insights counts each kept run as exactly N.
     /// </summary>
-    public const double SamplingRatio = 0.1;
+    public const double SamplingRatio = 0.05;
 
     /// <summary>How long the end of a run waits for its telemetry to leave, at most (See <see cref="CompleteAsync"/>).</summary>
     public static readonly TimeSpan FlushCap = TimeSpan.FromSeconds(1);
