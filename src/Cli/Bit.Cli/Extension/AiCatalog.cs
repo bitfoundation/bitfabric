@@ -15,8 +15,8 @@ public sealed record AiOption(string Key, string ExtensionId, string Name, strin
 }
 
 /// <summary>
-/// The official AI coding extensions for VS Code, each published by its own maker, the ones behind More by their Marketplace
-/// installs (vscode-extension.md, The AI extensions).
+/// The official AI coding extensions for VS Code, each published by its own maker. Behind More, Gemini Code Assist and Mistral
+/// Vibe by their Marketplace installs, then Cline, Kiro and Kilo Code (vscode-extension.md, The AI extensions).
 /// </summary>
 public static class AiCatalog
 {
@@ -25,11 +25,11 @@ public static class AiCatalog
         new("copilot", "github.copilot-chat", "GitHub Copilot", "GitHub", "Built into VS Code. Signs in with GitHub, which has a free plan with monthly limits.", "https://code.visualstudio.com/docs/copilot/overview", BuiltIn: true, CanFill: true),
         new("claude", "anthropic.claude-code", "Claude Code", "Anthropic", "Signs in with a paid Claude plan, Pro or higher.", "https://code.claude.com/docs/en/vs-code", CanFill: true),
         new("codex", "openai.chatgpt", "Codex", "OpenAI", "Signs in with your ChatGPT account. The free plan has limits.", "https://developers.openai.com/codex/ide"),
-        new("cline", "saoudrizwan.claude-dev", "Cline", "Cline", "Signs in with your Cline account, or an AI provider's key.", "https://docs.cline.bot/getting-started/installing-cline", IsMore: true),
         new("gemini", "google.geminicodeassist", "Gemini Code Assist", "Google", "Signs in with your Google account.", "https://developers.google.com/gemini-code-assist/docs/set-up-gemini", IsMore: true),
-        new("kilo", "kilocode.kilo-code", "Kilo Code", "Kilo Code", "Signs in with your Kilo account, or an AI provider's key.", "https://kilo.ai/docs/code-with-ai/platforms/vscode", IsMore: true),
         new("vibe", "mistralai.mistral-vibe-code", "Mistral Vibe", "Mistral AI", "Signs in with your Mistral account.", "https://docs.mistral.ai/vibe/code/vs-code-extension", IsMore: true),
-        new("kiro", "kiro.kiro-for-vscode", "Kiro", "AWS", "Signs in with your Kiro account.", "https://kiro.dev/docs/extensions/vscode/", IsMore: true, CanFill: true)
+        new("cline", "saoudrizwan.claude-dev", "Cline", "Cline", "Signs in with your Cline account, or an AI provider's key.", "https://docs.cline.bot/getting-started/installing-cline", IsMore: true),
+        new("kiro", "kiro.kiro-for-vscode", "Kiro", "AWS", "Signs in with your Kiro account.", "https://kiro.dev/docs/extensions/vscode/", IsMore: true, CanFill: true),
+        new("kilo", "kilocode.kilo-code", "Kilo Code", "Kilo Code", "Signs in with your Kilo account, or an AI provider's key.", "https://kilo.ai/docs/code-with-ai/platforms/vscode", IsMore: true)
     ];
 
     public const string DisableAiFeatures = "chat.disableAIFeatures";

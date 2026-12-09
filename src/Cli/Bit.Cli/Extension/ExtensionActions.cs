@@ -65,7 +65,7 @@ public sealed class ExtensionActions(CliServices cli, VsCodeHost host, Extension
     }
 
     /// <summary>
-    /// Trusts the project's folder for an AI just installed, as <c>bit new</c> does for those already on the computer, so
+    /// Trusts the project's folder for an AI just installed, as <c>bit new</c> does for those in VS Code or on the computer, so
     /// its first chat doesn't ask whether to trust it. It runs nowhere yet, so its settings file may not exist.
     /// </summary>
     private void TrustTheProject(AiOption ai)
