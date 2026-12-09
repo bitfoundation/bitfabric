@@ -48,8 +48,8 @@ Where a user is signed in, and how much each of those places may do. Every sign-
 <!--#endif-->
   - Acceptance: after a password sign-in, changing the email, any change to two-factor, adding a passkey and deleting the account are refused until the user steps up, while the two-factor settings still load without the authenticator key. A code from the authenticator app doesn't step up while two-factor is off, and a passkey that matches none of the account's fails the refresh.
 <!--#if (signalR == true || notification == true)-->
-- **Trusted sessions**: a session opened with two-factor, a provider or a passkey is trusted; one opened with a password, a one-time code or an OAuth grant isn't. The sign-in, step-up, second-factor and reset codes are pushed only to trusted sessions.
-  - Acceptance: a session opened with a password isn't trusted, and one that passed the second factor is.
+- **Trusted sessions**: a session opened with two-factor, a provider or a passkey is trusted; one opened with a password or a one-time code alone, or with an OAuth grant, isn't. The sign-in, step-up, second-factor and reset codes are pushed only to trusted sessions.
+  - Acceptance: a session opened with a password alone isn't trusted, and one that passed the second factor is.
 <!--#endif-->
 <!--#if (signalR == true)-->
   - Acceptance: online and allowed to notify, a trusted phone gets the code a laptop asks for, and the answer says so; the session kept from before two-factor, opened with a mailed code, never gets it; muted or offline, the phone isn't named.

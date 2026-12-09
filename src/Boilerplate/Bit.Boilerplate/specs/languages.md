@@ -38,6 +38,6 @@ The app speaks to each user in their own language, in its direction, with dates 
 - **The server doesn't set the language cookie on a pre-rendered page**: a `Set-Cookie` keeps the page out of the CDN's cache. The app saves the language once it runs, so a visitor who landed on a language's link keeps it on their next visit.
 - **In the browser, WebAssembly downloads one language's data as the app starts**, megabytes less on a first visit. Switching to a language outside that data reloads the app, which then starts in it.
 - **The time zone is kept on the device, not the account**, so it works the same signed in or out. Dates go through `TimeZoneService`, never the machine's zone: on Blazor Server that is the server's, shared by every visitor.
-- **Missing translations are filled in as the app deploys.** Commit only what you translate by hand; what ships is complete and the source stays small. Without the `OPENAI_APIKEY` secret, the deploy fails rather than ship English to a language.
+- **Missing translations are filled in as the app deploys.** Commit only what you translate by hand; what ships is complete and the source stays small. Without the `OPENAI_APIKEY` secret, a deploy with translations missing fails rather than ship English to a language.
 
 ## Open questions

@@ -28,3 +28,6 @@ A user watches an ad to earn something. The Upgrade account section of Settings 
 ## Open questions
 
 - The reward changes nothing on the account, and the server never learns of it: what a reward grants is the project's to decide.
+<!--#if (signalR == true)-->
+- An ad that fails to load right after the user agrees to advertising in the section itself gets no trouble button: `GrantAdvertisingConsent` loads it again without setting one.
+<!--#endif-->

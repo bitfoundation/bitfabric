@@ -11,8 +11,8 @@ Several companies or stores share one app and one database, each seeing only its
   - It also gets the AI chat's default system prompts (`ai-chat.md`).
 <!--#endif-->
   - Acceptance: a new user creates a tenant, is switched into it and sees the invite section only its admin gets.
-- **Names and domains.** A name is a sub-domain label: lowercase letters, digits and hyphens, up to 63, unique. A custom domain is a host such as `myapp.com`, stored lowercase and unique. Neither may take a host the app answers on: the names in `ReservedTenantNames.Names`, the first label of the app's own hosts and `TrustedOrigins`, those hosts' zones, or a wildcard origin's zone.
-  - Acceptance: every listed name and the first label of a trusted origin are refused, as are domains equal to or under the app's own zones; an ordinary name with a look-alike domain of another zone is saved.
+- **Names and domains.** A name is a sub-domain label: lowercase letters, digits and hyphens, up to 63, unique. A custom domain is a host such as `myapp.com`, stored lowercase and unique. Neither may take a host the app answers on: the names in `ReservedTenantNames.Names`, the first label of those of the app's own hosts and `TrustedOrigins` that are sub-domains, those hosts' zones, or a wildcard origin's zone.
+  - Acceptance: every listed name, `app` of a trusted `app.example.com`, and domains equal to or under the app's own zones are refused; `example` of a trusted `example.com` isn't, as no tenant is picked by the first label of a two-label host. An ordinary name with a look-alike domain of another zone is saved.
 - **Inviting** (`Tenant_Manage`, elevated access) takes an email or a phone number. An address with no account gets one, a real account its owner signs into with a code or link (`sign-in.md`). The invitee joins the tenant's `demo` group and gets an email, written in their language (`languages.md`), or an SMS, whose link opens Manage my tenants. Inviting someone already invited or a member is refused.
 - **Accepting is switching in.** An invitation stays pending until the invitee switches into the tenant, from the app menu's Tenant panel, from Manage my tenants or from the not-authorized page; signing in accepts nothing. Until then the tenant's Users page and group members don't list the invitee.
   - Acceptance: an invitee signed in for the first time sees Accept on Manage my tenants and is refused the tenant's pages; after accepting they are listed on its Users page and open them.
@@ -25,8 +25,11 @@ Several companies or stores share one app and one database, each seeing only its
   - Acceptance: a tenant admin deleting or revoking the sessions of a user outside their tenant gets not found, whether that user is a global admin or not.
 - **A global admin** (`Tenants_Manage_Global`) sees every active tenant and switches into any of them without joining; no invitation is offered to them. The Manage all tenants page (`/manage-all-tenants`, privileged session) lists every tenant, adds one and edits any one's name, title, domain and Active state.
   - Acceptance: a global admin's tenant list offers every tenant to switch into and none to accept.
-- **Deactivating a tenant** signs out every session signed into it at once, stops its sub-domain and domain from serving it, and keeps anyone from signing or switching into it. The seeded tenant `store` can't be deactivated.
-- **Which tenant a request sees**: a signed-in user's is the one in their token. An anonymous request gets the tenant whose custom domain is the request's host, else whose name is its sub-domain, else `store`, which holds the sample data.
+- **Deactivating a tenant** ends every session signed into it, each out at its next refresh, within 5 minutes (`sessions.md`), stops its sub-domain and domain from serving it, and keeps anyone from signing or switching into it. The seeded tenant `store` can't be deactivated.
+<!--#if (signalR == true)-->
+  - A session that is online signs out at once.
+<!--#endif-->
+- **Which tenant a request sees**: a signed-in user's is the one in their token. A request without one, anonymous or from a user with no tenant yet, gets the tenant whose custom domain is the request's host, else whose name is its sub-domain, else `store`, which holds the sample data.
 <!--#if (module == "Admin" || module == "Sales")-->
   - Acceptance: a product can't be linked to another tenant's category.
 <!--#endif-->
@@ -38,7 +41,7 @@ Several companies or stores share one app and one database, each seeing only its
 
 ## Decisions
 
-- **A signed-in user's tenant comes from their token, never from the address.** The server issues the claim, so it can be trusted; the host only picks a tenant for anonymous visitors. Requiring `TENANT_SELECTED` keeps a signed-in user without a tenant from falling through to the host's.
+- **A signed-in user's tenant comes from their token, not from the address.** The server issues the claim, so it can be trusted; the host picks a tenant only for a request without one. A signed-in user without a tenant falls through to the host's, so tenant data requires `TENANT_SELECTED`.
 - **Switching drops the session's privileged status**, to be earned again in the new tenant. The cap is a quota of a tenant's groups, so carrying the status over would let a higher cap in one tenant lift it in all of them.
 - **Leaving keeps the membership; declining deletes it.** A tenant admin can't remove a pending invitation, so without that, anyone who can invite could pin a tenant card with text of their choosing in a stranger's list for good.
 - **Names and domains can't take the app's own hosts.** A name is the sub-domain a tenant answers on and creating one is open to everyone, so a tenant named after the app's own host would take every anonymous request to it, and with them the group new sign-ups join.

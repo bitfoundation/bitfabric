@@ -11,9 +11,10 @@ The product's public site: the one people find in search results, open from an a
 - **The home page is one sample.** A sample with an empty `Path` and the gallery's routes (`/` and `/{culture:nonfile}`) is the site's home, with its other pages at `/about` and so on. The Notch sample's home page also has a Workbench view without the app shell, `/pages/landing-minimal`.
 - **Links to the app.** A sample's `WebAppUrl` is where its Sign in link goes, and its platforms' links are where its store badges and its Open in your browser button go.
 - **The launch state follows the platforms.** Each platform (iOS, Android, Windows, macOS, Web) in `<Sample>Site.cs` is `ComingSoon`, `PreOrder` or `Live` with its store link:
-  - none `Live`: before launch, the page collects a waitlist, with a pre-order badge for a `PreOrder` link;
-  - some `Live`: the badges of those, and a waitlist for the rest;
+  - none `Live`: before launch, with a pre-order badge for a `PreOrder` link;
+  - some `Live`: the badges of those;
   - all `Live`: the store badges, the visitor's own device first, a QR code (`/<sample>/download.svg`), one link (`/<sample>/download`) that sends each phone to its own store with the campaign it came from, and the App Store rating of the sample's `AppleAppId`.
+  - The waitlist is a form on the page (`WaitlistForm`), offering the platforms still `ComingSoon`. The Notch, Fitness and Restaurant home pages have one; another sample collects a waitlist once its page gets the form, not by a change of status.
   - Acceptance: `/<sample>/download` sends a phone whose platform is `ComingSoon` or has no link to the sample's download section; the rating is looked up only for the samples' own apps, and an app without ratings shows none.
 - **The waitlist.** A visitor leaves an email address, confirms it from an email, and leaves with the unsubscribe link every email carries. At launch, the confirmed entries get the launch announcement once (`WaitlistService.SendLaunchAnnouncementAsync`), sent from wherever the list is kept: nothing calls it on its own.
   - Acceptance: a visitor joins, confirms and leaves; joining again resends the confirmation at most every ten minutes; a bot that fills the hidden field or sends the form within two seconds sees a success and gets no email; an invalid address gets a 400, an unknown token a 404, and one visitor gets five tries in ten minutes. `/pages/landing-minimal?data=error` shows a failed join, which works on the next try.

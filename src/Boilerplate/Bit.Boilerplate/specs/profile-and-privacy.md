@@ -16,7 +16,7 @@ What users keep about themselves, and what they control about their data. In Set
 - **Changing the password** takes the current one, and a wrong one counts toward lockout. A user with no password yet, such as one who signed up with a code, sets one through Forgot password (`sign-in.md`), which the Password tab links to. A new password signs every session out at its next refresh.
   - Acceptance: after a change, the old password is refused at sign-in and the new one signs in.
 - **Deleting the account** (Account section) asks for confirmation and elevated access, then erases the account and everything held under it, and signs out this device and every other one. An admin deleting a user on the Users page goes through the same erasure (`users-and-groups.md`). Messages already queued for delivery and technical logs outlive it until they age out.
-  - Acceptance: nothing of the account is left: no account row, session, authenticator key or picture, its stored files included, and none of the rows the other personal data sources hold.
+  - Acceptance: nothing of the account is left: no account row, session, authenticator key or picture, its stored files included, and none of the rows the other personal data sources hold. A stored file that can't be removed once the rows are gone is logged as critical with its path, to be deleted by hand.
 - **Exporting personal data** (Privacy section) asks for elevated access, then downloads a zip: a `data.json` with one section per store the app keeps the user's data in, each saying why it is kept, for how long, who else receives it and whether deleting the account removes it, and the user's files beside it. No credential is in it: no password hash, security stamp, two-factor secret, passkey key or push encryption key. An admin downloads the same file for a user from the Users page.
   - Acceptance: without the step-up code the download is refused. With it, the zip is marked not to be cached, holds the user's picture and the apps they authorized (`connected-apps.md`), and none of their credentials.
 - **Every store of personal data is an `IPersonalDataSource`.** A feature that stores something about a user registers one, saying what it holds, why, for how long and how account deletion reaches it. The export and the erasure both read that list, so a store missing from it is missing from both. The terms page's lists of what is held and who receives it change with it.
@@ -42,6 +42,7 @@ What users keep about themselves, and what they control about their data. In Set
 <!--#if (multitenant == true)-->
 - **Only a global admin exports another user's data.** The file spans every tenant the account belongs to, which would tell a tenant admin about tenants that are none of their business.
 <!--#endif-->
+- **Stored files go after the rows.** The other way round, a deletion that fails would leave a live account whose picture is gone.
 - **No credentials in the export.** Handing them out weakens the account and tells the reader nothing about themselves.
 - **The picture keeps only its color profile.** EXIF carries the GPS location and the camera's serial, and the picture is public to whoever has the user's id; without the color profile, a wide-gamut photo looks washed out.
 <!--#if (appInsights == true || ads == true)-->
