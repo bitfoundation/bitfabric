@@ -14,6 +14,7 @@ A user watches an ad to earn something. The Upgrade account section of Settings 
   - Acceptance: once advertising is agreed to, `/pages/settings?sw-section=upgradeaccount&data=empty` shows that message instead of Upgrade, and `&data=loading` the spinner.
 <!--#if (signalR == true)-->
 - **Trouble with an ad gets help.** When the ad hasn't loaded after 5 seconds or failed to, or a watch has no result 3 seconds after Upgrade, the section offers "Having trouble watching ad?". It opens the AI chat with that question, and the chat gives fixes for the user's device, ad blockers and tracking prevention first (`ai-chat.md`).
+  - Acceptance: an ad that fails to load right after the user agrees to advertising in the section itself offers it too.
 <!--#endif-->
 - **The ad unit** comes from Google Ad Manager, as `AdUnitPath` in the client's `appsettings.json`. The terms page names Google advertising and its identifiers, and the app's content security policy lets Google's ad servers through.
 
@@ -28,6 +29,3 @@ A user watches an ad to earn something. The Upgrade account section of Settings 
 ## Open questions
 
 - The reward changes nothing on the account, and the server never learns of it: what a reward grants is the project's to decide.
-<!--#if (signalR == true)-->
-- An ad that fails to load right after the user agrees to advertising in the section itself gets no trouble button: `GrantAdvertisingConsent` loads it again without setting one.
-<!--#endif-->
