@@ -11382,6 +11382,9 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="CliRefCheck" xml:space="preserve">
     <value>Checks a change before its pull request: the formatting, whether the api still works with the app versions your users run, and the tests that cover the change.</value>
   </data>
+  <data name="CliRefHook" xml:space="preserve">
+    <value>Runs the checks of the project's git hooks, which stop a commit or a push that carries a .env file, a key, a token or a file over 10 MB.</value>
+  </data>
   <data name="CliRefDb" xml:space="preserve">
     <value>Resets the development database, so the app's next start creates and seeds it again, or opens it in DbGate.</value>
   </data>

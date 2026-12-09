@@ -11382,6 +11382,9 @@
   <data name="CliRefCheck" xml:space="preserve">
     <value>یک تغییر را پیش از pull request آن بررسی می‌کند: formatting، این‌که api هنوز با نسخه‌های اپ که کاربرانتان دارند کار می‌کند، و testهایی که آن تغییر را پوشش می‌دهند.</value>
   </data>
+  <data name="CliRefHook" xml:space="preserve">
+    <value>بررسی‌های git hookهای پروژه را اجرا می‌کند، که جلوی commit یا pushی را می‌گیرند که فایل .env، کلید، token یا فایلی بزرگ‌تر از 10 MB دارد.</value>
+  </data>
   <data name="CliRefDb" xml:space="preserve">
     <value>database توسعه را از نو می‌سازد، تا اجرای بعدی اپ آن را دوباره بسازد و داده‌های اولیه را بریزد، یا آن را در DbGate باز می‌کند.</value>
   </data>

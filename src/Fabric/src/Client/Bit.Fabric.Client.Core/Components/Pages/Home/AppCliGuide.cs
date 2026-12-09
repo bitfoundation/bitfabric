@@ -117,6 +117,7 @@ public static class AppCliGuide
         new("bit migration", l[nameof(AppStrings.CliRefMigration)]),
         new("bit api", l[nameof(AppStrings.CliRefApi)]),
         new("bit check", l[nameof(AppStrings.CliRefCheck)]),
+        new("bit hook", l[nameof(AppStrings.CliRefHook)]),
         new("bit db", l[nameof(AppStrings.CliRefDb)]),
         new("bit outdated", l[nameof(AppStrings.CliRefOutdated)]),
         new("bit translate", l[nameof(AppStrings.CliRefTranslate)]),

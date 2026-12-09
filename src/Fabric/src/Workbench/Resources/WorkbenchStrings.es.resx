@@ -3636,6 +3636,15 @@
     <data name="ThemeAnyComponentCanBeShown" xml:space="preserve">
         <value>Cualquier componente se puede mostrar en una ventana modal desde el código, sin marcado en la página.</value>
     </data>
+    <data name="ThemeSurfacesPanelFromTheService" xml:space="preserve">
+        <value>Panel desde el servicio</value>
+    </data>
+    <data name="ThemeOpenedByBitPanelService" xml:space="preserve">
+        <value>Abierto con BitPanelService</value>
+    </data>
+    <data name="ThemeAnyComponentCanBeShownInAPanel" xml:space="preserve">
+        <value>Cualquier componente puede mostrarse en un panel lateral desde el código, sin marcado en la página.</value>
+    </data>
     <data name="ThemeTypographyTheTypeRampBitTextDraws" xml:space="preserve">
         <value>La escala tipográfica que dibuja BitText; luego, las fuentes, los tamaños y los pesos con los que se construye, y por último los tokens que dan estilo al texto dentro de ciertos componentes.</value>
     </data>
@@ -3710,6 +3719,21 @@
     </data>
     <data name="ThemeUtilitiesScrollTheBox" xml:space="preserve">
         <value>Desplaza el cuadro</value>
+    </data>
+    <data name="ThemeButtonsBackToTop" xml:space="preserve">
+        <value>Volver arriba</value>
+    </data>
+    <data name="ThemeLayoutsContainerCentered" xml:space="preserve">
+        <value>Centrado, de 24rem de ancho como máximo</value>
+    </data>
+    <data name="ThemeLayoutsWithoutGutters" xml:space="preserve">
+        <value>Sin márgenes laterales</value>
+    </data>
+    <data name="ThemeUtilitiesTerminal" xml:space="preserve">
+        <value>Terminal</value>
+    </data>
+    <data name="ThemeUtilitiesMapOf" xml:space="preserve">
+        <value>Mapa de {0}</value>
     </data>
     <data name="ThemeUtilitiesSwipeInTheBox" xml:space="preserve">
         <value>Desliza en el cuadro</value>

@@ -3636,6 +3636,15 @@
     <data name="ThemeAnyComponentCanBeShown" xml:space="preserve">
         <value>कोई भी कंपोनेंट पेज पर मार्कअप के बिना, कोड से मोडल में दिखाया जा सकता है।</value>
     </data>
+    <data name="ThemeSurfacesPanelFromTheService" xml:space="preserve">
+        <value>सर्विस से पैनल</value>
+    </data>
+    <data name="ThemeOpenedByBitPanelService" xml:space="preserve">
+        <value>BitPanelService से खोला गया</value>
+    </data>
+    <data name="ThemeAnyComponentCanBeShownInAPanel" xml:space="preserve">
+        <value>कोई भी कंपोनेंट कोड से साइड पैनल में दिखाया जा सकता है, पेज पर मार्कअप के बिना।</value>
+    </data>
     <data name="ThemeTypographyTheTypeRampBitTextDraws" xml:space="preserve">
         <value>BitText जो टाइप रैंप बनाता है, फिर वे फ़ॉन्ट, आकार और वज़न जिनसे वह बना है, और आख़िर में वे टोकन जो कुछ कंपोनेंट के अंदर के टेक्स्ट को स्टाइल करते हैं।</value>
     </data>
@@ -3710,6 +3719,21 @@
     </data>
     <data name="ThemeUtilitiesScrollTheBox" xml:space="preserve">
         <value>बॉक्स को स्क्रॉल करें</value>
+    </data>
+    <data name="ThemeButtonsBackToTop" xml:space="preserve">
+        <value>ऊपर जाएँ</value>
+    </data>
+    <data name="ThemeLayoutsContainerCentered" xml:space="preserve">
+        <value>बीच में, अधिकतम 24rem चौड़ा</value>
+    </data>
+    <data name="ThemeLayoutsWithoutGutters" xml:space="preserve">
+        <value>किनारे की जगह के बिना</value>
+    </data>
+    <data name="ThemeUtilitiesTerminal" xml:space="preserve">
+        <value>टर्मिनल</value>
+    </data>
+    <data name="ThemeUtilitiesMapOf" xml:space="preserve">
+        <value>{0} का नक्शा</value>
     </data>
     <data name="ThemeUtilitiesSwipeInTheBox" xml:space="preserve">
         <value>बॉक्स में स्वाइप करें</value>

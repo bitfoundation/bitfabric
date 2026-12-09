@@ -12457,6 +12457,9 @@ En moins de 250 mots : ce qui tient et ce qui ne tient pas pour chacune des troi
   <data name="CliRefCheck" xml:space="preserve">
     <value>Vérifie une modification avant sa pull request : la mise en forme, si l’api fonctionne toujours avec les versions de l’application qu’utilisent vos utilisateurs, et les tests qui couvrent la modification.</value>
   </data>
+  <data name="CliRefHook" xml:space="preserve">
+    <value>Exécute les vérifications des git hooks du projet, qui arrêtent un commit ou un push contenant un fichier .env, une clé, un jeton ou un fichier de plus de 10 Mo.</value>
+  </data>
   <data name="CliRefDb" xml:space="preserve">
     <value>Réinitialise la base de données de développement, pour que l’application la recrée et y remette ses données initiales à son prochain démarrage, ou l’ouvre dans DbGate.</value>
   </data>
