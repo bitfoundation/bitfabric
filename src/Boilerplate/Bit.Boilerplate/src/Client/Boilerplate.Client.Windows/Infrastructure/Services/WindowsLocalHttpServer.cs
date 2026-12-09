@@ -2,7 +2,6 @@
 // - src/Client/Boilerplate.Client.Maui/Infrastructure/Services/MauiLocalHttpServer.cs
 
 using System.Net;
-using System.Text;
 using System.Net.Sockets;
 using EmbedIO;
 using EmbedIO.Actions;
@@ -17,16 +16,10 @@ public partial class WindowsLocalHttpServer : ILocalHttpServer
     [AutoInject] private ClientWindowsSettings clientWindowsSettings;
     [AutoInject] private AbsoluteServerAddressProvider absoluteServerAddressProvider;
 
-    public WindowsWebAuthnService? WebAuthnService { get; set; }
-
     private int port = -1;
     private WebServer? localHttpServer;
 
     public int Port => port;
-
-    public string Origin => $"http://localhost:{port}";
-
-    public string SessionToken { get; } = Guid.NewGuid().ToString("N");
 
     private string? externalSignInNonce;
 
@@ -91,80 +84,9 @@ public partial class WindowsLocalHttpServer : ILocalHttpServer
                     await GoBackToApp();
                 }
             }))
-            .WithModule(new ActionModule("/api/GetWebAuthnCredentialOptions", HttpVerbs.Get, async ctx =>
-            {
-                if (EnsureIsAuthorized(ctx) is false) return;
-                if (WebAuthnService?.GetWebAuthnCredentialOptions is null) { ctx.Response.StatusCode = (int)HttpStatusCode.Conflict; return; }
-
-                await ctx.SendStringAsync(JsonSerializer.Serialize(WebAuthnService.GetWebAuthnCredentialOptions), "application/json", Encoding.UTF8);
-            }))
-            .WithModule(new ActionModule("/api/WebAuthnCredential", HttpVerbs.Post, async ctx =>
-            {
-                if (EnsureIsAuthorized(ctx) is false) return;
-                if (WebAuthnService?.GetWebAuthnCredentialTcs is null) { ctx.Response.StatusCode = (int)HttpStatusCode.Conflict; return; }
-
-                try
-                {
-                    // The `error` branch mirrors the MAUI server: without it a JavaScript-side WebAuthn failure had
-                    // no way to reach the app on Windows. TrySetResult so a replayed POST is a no-op rather than an
-                    // InvalidOperationException.
-                    var error = ctx.Request.QueryString["error"];
-                    if (string.IsNullOrWhiteSpace(error) is false)
-                    {
-                        WebAuthnService.GetWebAuthnCredentialTcs.TrySetException(new UnknownException(error));
-                    }
-                    else
-                    {
-                        WebAuthnService.GetWebAuthnCredentialTcs.TrySetResult(JsonSerializer.Deserialize<JsonElement>(await ctx.GetRequestBodyAsStringAsync())!);
-                    }
-                }
-                finally
-                {
-                    await GoBackToApp();
-                }
-            }))
-            .WithModule(new ActionModule("/api/GetCreateWebAuthnCredentialOptions", HttpVerbs.Get, async ctx =>
-            {
-                if (EnsureIsAuthorized(ctx) is false) return;
-                if (WebAuthnService?.CreateWebAuthnCredentialOptions is null) { ctx.Response.StatusCode = (int)HttpStatusCode.Conflict; return; }
-
-                await ctx.SendStringAsync(JsonSerializer.Serialize(WebAuthnService.CreateWebAuthnCredentialOptions), "application/json", Encoding.UTF8);
-            }))
-            .WithModule(new ActionModule("/api/CreateWebAuthnCredential", HttpVerbs.Post, async ctx =>
-            {
-                if (EnsureIsAuthorized(ctx) is false) return;
-                if (WebAuthnService?.CreateWebAuthnCredentialTcs is null) { ctx.Response.StatusCode = (int)HttpStatusCode.Conflict; return; }
-
-                try
-                {
-                    var error = ctx.Request.QueryString["error"];
-                    if (string.IsNullOrWhiteSpace(error) is false)
-                    {
-                        WebAuthnService.CreateWebAuthnCredentialTcs.TrySetException(new UnknownException(error));
-                    }
-                    else
-                    {
-                        WebAuthnService.CreateWebAuthnCredentialTcs.TrySetResult(JsonSerializer.Deserialize<JsonElement>(await ctx.GetRequestBodyAsStringAsync())!);
-                    }
-                }
-                finally
-                {
-                    await GoBackToApp();
-                }
-            }))
             .WithModule(new ActionModule("/api/LogError", HttpVerbs.Post, async ctx =>
             {
-                // No token: this has to be reachable from the external-sign-in page too, which has none.
-                var exception = new UnknownException(await ctx.GetRequestBodyAsStringAsync());
-
-                // Both sources are offered the exception - see the MAUI server for why `??` was wrong here.
-                var getHandled = WebAuthnService?.GetWebAuthnCredentialTcs?.TrySetException(exception) is true;
-                var createHandled = WebAuthnService?.CreateWebAuthnCredentialTcs?.TrySetException(exception) is true;
-
-                if (getHandled is false && createHandled is false)
-                {
-                    exceptionHandler.Handle(exception, displayKind: ExceptionDisplayKind.NonInterrupting);
-                }
+                exceptionHandler.Handle(new UnknownException(await ctx.GetRequestBodyAsStringAsync()), displayKind: ExceptionDisplayKind.NonInterrupting);
 
                 await GoBackToApp();
             }))
@@ -213,19 +135,6 @@ public partial class WindowsLocalHttpServer : ILocalHttpServer
             });
 
         return port;
-    }
-
-    /// <summary>
-    /// The WebAuthn endpoints must carry the per-process token that only the app itself puts in the interop URL.
-    /// See the MAUI server for the full rationale.
-    /// </summary>
-    private bool EnsureIsAuthorized(IHttpContext ctx)
-    {
-        if (string.Equals(ctx.Request.QueryString["token"], SessionToken, StringComparison.Ordinal))
-            return true;
-
-        ctx.Response.StatusCode = (int)HttpStatusCode.Forbidden;
-        return false;
     }
 
     private static bool IsRelativeUrl(string? url) => Uri.IsAppRelativeUrl(url);

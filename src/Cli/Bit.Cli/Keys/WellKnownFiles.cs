@@ -65,7 +65,7 @@ public static class WellKnownFiles
         if (target is null)
         {
             target = new JsonObject { ["namespace"] = "android_app", ["package_name"] = packageName, ["sha256_cert_fingerprints"] = new JsonArray() };
-            statements.Add(new JsonObject { ["relation"] = new JsonArray("delegate_permission/common.handle_all_urls"), ["target"] = target });
+            statements.Add(new JsonObject { ["relation"] = new JsonArray("delegate_permission/common.handle_all_urls", "delegate_permission/common.get_login_creds"), ["target"] = target });
         }
 
         if (target["sha256_cert_fingerprints"] is not JsonArray fingerprints)

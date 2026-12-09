@@ -30,7 +30,8 @@ public partial class UserController
 
         var authenticatorSelection = new AuthenticatorSelection
         {
-            ResidentKey = ResidentKeyRequirement.Discouraged,
+            // A passkey Android's and Apple's credential managers keep, and offer without a user name.
+            ResidentKey = ResidentKeyRequirement.Required,
             UserVerification = UserVerificationRequirement.Required,
             AuthenticatorAttachment = AuthenticatorAttachment.Platform
         };

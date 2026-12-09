@@ -141,6 +141,9 @@
             <PublicClass>true</PublicClass>
         </EmbeddedResource>
 
+        <!-- The Android apps the web app's domain lets use its passkeys, read by WebAuthnOrigins. -->
+        <EmbeddedResource Include="..\..\Client\Boilerplate.Client.Web\wwwroot\.well-known\assetlinks.json" LogicalName="assetlinks.json" />
+
         <None Update="AppCertificate.*">
             <DependentUpon>AppCertificate.md</DependentUpon>
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
