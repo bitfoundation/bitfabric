@@ -11,6 +11,8 @@
         <MauiXamlInflator>SourceGen</MauiXamlInflator>
         <EnableDefaultCssItems>false</EnableDefaultCssItems>
         <ApplicationTitle>Boilerplate</ApplicationTitle>
+        <!-- The name the app's launcher in the desktop's menu shows. -->
+        <AssemblyTitle>$(ApplicationTitle)</AssemblyTitle>
         <ApplicationId>com.bitplatform.template</ApplicationId>
         <NoWarn>$(NoWarn);ClassWithoutModifierAnalyzer</NoWarn>
         <CompressionEnabled>false</CompressionEnabled>
