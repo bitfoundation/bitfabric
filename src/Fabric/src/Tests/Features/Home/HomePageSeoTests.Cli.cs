@@ -40,10 +40,13 @@ public partial class HomePageSeoTests
     private static string PlainText(string html) =>
         Regex.Replace(WebUtility.HtmlDecode(Regex.Replace(WithoutScripts(html), "<[^>]+>", string.Empty)), @"\s+", " ");
 
-    /// <summary>Every command and subcommand bit CLI declares, read from its source in this repository (src/Cli/Bit.Cli/Commands).</summary>
+    /// <summary>
+    /// Every command and subcommand bit CLI declares, read from its source in this repository (src/Cli/Bit.Cli/Commands): by
+    /// its name, or by the Name constant a command other code refers to declares it with.
+    /// </summary>
     private static string[] BitCliCommands() =>
         [.. Directory.GetFiles(Path.Combine(BitCliSource(), "Commands"), "*.cs")
-            .SelectMany(file => Regex.Matches(File.ReadAllText(file), "new Command\\(\"(?<name>[a-z-]+)\"").Select(match => match.Groups["name"].Value))
+            .SelectMany(file => Regex.Matches(File.ReadAllText(file), "new Command\\(\"(?<name>[a-z-]+)\"|const string Name = \"(?<name>[a-z-]+)\"").Select(match => match.Groups["name"].Value))
             .Distinct()];
 
     /// <summary>The commands bit's root command has, as CliApp registers them, without the one Windows' elevated process runs for bit itself.</summary>

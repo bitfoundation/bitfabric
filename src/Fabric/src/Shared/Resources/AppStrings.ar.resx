@@ -12469,6 +12469,9 @@
   <data name="CliRefCheck" xml:space="preserve">
     <value>يفحص التغيير قبل طلب السحب (pull request) الخاص به: التنسيق، وما إذا كانت الـ api لا تزال تعمل مع إصدارات التطبيق التي يشغّلها مستخدموك، والاختبارات التي تغطي التغيير.</value>
   </data>
+  <data name="CliRefHook" xml:space="preserve">
+    <value>يشغّل فحوص git hooks الخاصة بالمشروع، التي توقف أي commit أو push يحمل ملف .env أو مفتاحًا أو token أو ملفًا أكبر من 10 MB.</value>
+  </data>
   <data name="CliRefDb" xml:space="preserve">
     <value>يعيد تعيين قاعدة بيانات التطوير، فيُنشئها التطبيق ويملؤها بالبيانات الأولية من جديد عند تشغيله التالي، أو يفتحها في DbGate.</value>
   </data>
