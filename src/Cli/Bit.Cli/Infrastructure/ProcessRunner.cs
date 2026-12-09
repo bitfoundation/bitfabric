@@ -23,6 +23,9 @@ public sealed record ProcessSpec
 
     public Action<string>? OnOutputLine { get; init; }
 
+    /// <summary>Takes the lines of standard error apart from <see cref="OnOutputLine"/>, which otherwise gets both, in no set order.</summary>
+    public Action<string>? OnErrorLine { get; init; }
+
     public string? StandardInput { get; init; }
 
     /// <summary>Ends the process when bit ends, even when bit is stopped by its process id, such as a public link that mustn't outlive bit share.</summary>
@@ -167,7 +170,7 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
         var output = new StringBuilder();
         var outputLock = new object();
 
-        void OnData(string? line)
+        void OnData(string? line, bool isError)
         {
             if (line is null)
                 return;
@@ -181,11 +184,11 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
             }
 
             log.Write(line);
-            spec.OnOutputLine?.Invoke(line);
+            (isError && spec.OnErrorLine is not null ? spec.OnErrorLine : spec.OnOutputLine)?.Invoke(line);
         }
 
-        process.OutputDataReceived += (_, e) => OnData(e.Data);
-        process.ErrorDataReceived += (_, e) => OnData(e.Data);
+        process.OutputDataReceived += (_, e) => OnData(e.Data, isError: false);
+        process.ErrorDataReceived += (_, e) => OnData(e.Data, isError: true);
 
         try
         {

@@ -181,6 +181,12 @@ public sealed partial class NewWorkflow(CliServices cli)
                 await RunProjectStepAsync(steps, context, "github-repo", "Creating a private GitHub repo", projectSteps.GitHubRepositoryAsync, cancellationToken);
             }
 
+            // After bit's own commits and first push, which carry only the template
+            if (request.NoGit is false)
+            {
+                await RunProjectStepAsync(steps, context, "git-hooks", "Setting up the git hooks", projectSteps.GitHooksAsync, cancellationToken);
+            }
+
             if (request.NoTrust is false)
             {
                 await RunProjectStepAsync(steps, context, "trust", "Trusting the folder", projectSteps.TrustAsync, cancellationToken);
