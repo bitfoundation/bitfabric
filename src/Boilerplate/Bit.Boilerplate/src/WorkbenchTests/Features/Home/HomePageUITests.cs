@@ -187,7 +187,7 @@ public class HomePageUITests : WorkbenchPageTest
 
         await Press(Page.GetByRole(AriaRole.Link, new() { Name = WorkbenchStrings.HomeStartHere, Exact = true }));
 
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/pos-dashboard"));
+        await Expect(Page).ToHaveURLAsync(new Regex("/pages/assistant"));
         await Expect(Page.Locator(".bit-bonboarding-popover").GetByText(WorkbenchStrings.HomeWhyAgentsTitle, new() { Exact = true })).ToBeVisibleAsync();
     }
 

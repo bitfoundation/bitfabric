@@ -14,7 +14,7 @@
                           Placeholder="@Localizer[nameof(WorkbenchStrings.BuildingsSearch)]"
                           AriaLabel="@Localizer[nameof(WorkbenchStrings.BuildingsSearch)]" />
             <AuthorizeView Policy="@WorkbenchPolicies.ManageBuildings">
-                <BitButton IconName="@BitIconName.Add" OnClick="OpenAdd" Disabled="status is not (PosWidgetStatus.Ready or PosWidgetStatus.Empty)">
+                <BitButton IconName="@BitIconName.Add" OnClick="OpenAdd" Disabled="status is not (BuildingsStatus.Ready or BuildingsStatus.Empty)">
                     @Localizer[nameof(WorkbenchStrings.BuildingsAdd)]
                 </BitButton>
             </AuthorizeView>
@@ -34,7 +34,7 @@
         <section class="list-pane" aria-label="@Localizer[nameof(WorkbenchStrings.BuildingsListView)]">
             @switch (status)
             {
-                case PosWidgetStatus.Loading:
+                case BuildingsStatus.Loading:
                     <div class="state">
                         @for (var i = 0; i < 8; i++)
                         {
@@ -42,15 +42,15 @@
                         }
                     </div>
                     break;
-                case PosWidgetStatus.Failed:
+                case BuildingsStatus.Failed:
                     <div class="state center" role="alert">
                         <span class="state-icon warning"><BitIcon IconName="@BitIconName.Warning" /></span>
                         <BitText Typography="BitTypography.Subtitle2">@Localizer[nameof(WorkbenchStrings.BuildingsFailedTitle)]</BitText>
-                        <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(WorkbenchStrings.PosWidgetFailedDescription)]</BitText>
-                        <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" IconName="@BitIconName.Refresh" OnClick="Reload">@Localizer[nameof(WorkbenchStrings.PosRetry)]</BitButton>
+                        <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(WorkbenchStrings.BuildingsFailedDescription)]</BitText>
+                        <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" IconName="@BitIconName.Refresh" OnClick="Reload">@Localizer[nameof(WorkbenchStrings.ShowcaseRetry)]</BitButton>
                     </div>
                     break;
-                case PosWidgetStatus.Empty:
+                case BuildingsStatus.Empty:
                     <div class="state center">
                         <span class="state-icon"><BitIcon IconName="@BitIconName.MapPin" /></span>
                         <BitText Typography="BitTypography.Subtitle2">@Localizer[nameof(WorkbenchStrings.BuildingsEmptyTitle)]</BitText>

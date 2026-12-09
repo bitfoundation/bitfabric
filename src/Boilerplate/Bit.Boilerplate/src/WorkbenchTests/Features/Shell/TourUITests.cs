@@ -63,7 +63,7 @@ public class TourUITests : WorkbenchPageTest
 
         await Advance(WorkbenchStrings.HomeWhyLiveTitle);
         await Expect(Page.Locator("#wb-tab-review")).ToHaveAttributeAsync("aria-selected", "true");
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/pos-dashboard"));
+        await Expect(Page).ToHaveURLAsync(new Regex("/pages/assistant"));
 
         await Advance(WorkbenchStrings.HomeWhyProgressTitle);
         await Expect(Page).ToHaveURLAsync(new Regex($"{WorkbenchUrls.Progress}$"));
@@ -77,7 +77,7 @@ public class TourUITests : WorkbenchPageTest
         await Expect(View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.NotchHeroTitle, Level = 1, Exact = true })).ToBeVisibleAsync();
 
         await Advance(WorkbenchStrings.HomeWhySafeTitle);
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/pos-dashboard"));
+        await Expect(Page).ToHaveURLAsync(new Regex("/pages/assistant"));
 
         await Advance(WorkbenchStrings.HomeWhyCustomizeTitle);
 
@@ -125,7 +125,7 @@ public class TourUITests : WorkbenchPageTest
     [TestMethod, OnDesktops]
     public async Task LeavingTheTourOnTheShiftPlanner_Should_GoBackToThePageItStartedFrom(WorkbenchSurface surface)
     {
-        await OpenWorkbench("pos-dashboard", "?device=desktop-1536");
+        await OpenWorkbench("buildings", "?device=desktop-1536");
 
         await Press(Page.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.TourStart, Exact = true }));
 
@@ -139,14 +139,14 @@ public class TourUITests : WorkbenchPageTest
         await Press(Page.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.TourSkip, Exact = true }));
 
         await Expect(Popover).ToHaveCountAsync(0);
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/pos-dashboard.*device=desktop-1536"));
+        await Expect(Page).ToHaveURLAsync(new Regex("/pages/buildings.*device=desktop-1536"));
         await Expect(Mode(WorkbenchStrings.ModeBrowse)).ToHaveAttributeAsync("aria-pressed", "true");
     }
 
     [TestMethod, OnDesktops]
     public async Task TheLandingPageStep_Should_GoBackAStepAndLeaveForThePageItStartedFrom(WorkbenchSurface surface)
     {
-        await OpenWorkbench("pos-dashboard", "?device=desktop-1536");
+        await OpenWorkbench("buildings", "?device=desktop-1536");
 
         await Press(Page.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.TourStart, Exact = true }));
 
@@ -169,7 +169,7 @@ public class TourUITests : WorkbenchPageTest
         await Press(Page.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.TourSkip, Exact = true }));
 
         await Expect(Popover).ToHaveCountAsync(0);
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/pos-dashboard.*device=desktop-1536"));
+        await Expect(Page).ToHaveURLAsync(new Regex("/pages/buildings.*device=desktop-1536"));
     }
 
     [TestMethod, OnDesktops]
@@ -270,7 +270,7 @@ public class TourUITests : WorkbenchPageTest
         await ExpectAboveTheCard(Views.First);
 
         await Advance(WorkbenchStrings.HomeWhySafeTitle);
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/pos-dashboard"));
+        await Expect(Page).ToHaveURLAsync(new Regex("/pages/assistant"));
 
         await Advance(WorkbenchStrings.HomeWhyCustomizeTitle);
 
@@ -284,7 +284,7 @@ public class TourUITests : WorkbenchPageTest
     [TestMethod, OnPhones]
     public async Task TheBackButtonOnAPhonesBoardsStep_Should_GoBackAStepAndKeepTheViewsDrawn(WorkbenchSurface surface)
     {
-        await Page.GotoAsync(new Uri(Server.Address, "pages/pos-dashboard?tour=true").ToString());
+        await Page.GotoAsync(new Uri(Server.Address, "pages/assistant?tour=true").ToString());
         await Expect(Popover.GetByText(WorkbenchStrings.HomeWhyAgentsTitle, new() { Exact = true })).ToBeVisibleAsync();
 
         foreach (var title in stepsToBoards)
@@ -332,7 +332,7 @@ public class TourUITests : WorkbenchPageTest
     public async Task TheTourOnASidewaysPhone_Should_ShowTheCardBesideTheViews(WorkbenchSurface surface)
     {
         await Page.SetViewportSizeAsync(844, 390);
-        await Page.GotoAsync(new Uri(Server.Address, "pages/pos-dashboard?tour=true").ToString());
+        await Page.GotoAsync(new Uri(Server.Address, "pages/assistant?tour=true").ToString());
         await Expect(Popover.GetByText(WorkbenchStrings.HomeWhyAgentsTitle, new() { Exact = true })).ToBeVisibleAsync();
         await Advance(WorkbenchStrings.HomeWhyHeadStartTitle);
         await Advance(WorkbenchStrings.HomeWhyDevicesTitle);

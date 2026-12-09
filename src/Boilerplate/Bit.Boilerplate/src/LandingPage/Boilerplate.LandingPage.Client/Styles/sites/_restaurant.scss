@@ -36,7 +36,7 @@
 .lp-restaurant :is(h1, h2, h3) {
     font-weight: 650;
 
-    &:lang(fa) {
+    &:is(:lang(fa), :lang(ar)) {
         font-weight: 800;
     }
 
@@ -45,8 +45,8 @@
         font-style: italic;
         color: var(--lp-accent);
 
-        // Vazirmatn has no italic, so Persian stays upright rather than slanted by the browser
-        &:lang(fa) {
+        // Vazirmatn has no italic, so Persian and Arabic stay upright rather than slanted by the browser
+        &:is(:lang(fa), :lang(ar)) {
             font-style: normal;
         }
     }

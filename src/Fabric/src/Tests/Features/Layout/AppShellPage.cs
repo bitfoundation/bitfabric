@@ -32,6 +32,15 @@ public static class AppShellPage
     /// </summary>
     public static ILocator Tile(ILocator scope, string text) => scope.GetByRole(AriaRole.Link).Filter(new() { Has = scope.Page.GetByText(text, new() { Exact = true }) });
 
+    /// <summary>The middle of a page's name is level with the middle of its icon.</summary>
+    public static async Task ExpectTheNameLevelWithItsIcon(ILocator tile, string text)
+    {
+        var icon = (await tile.Locator(".mark").BoundingBoxAsync())!;
+        var name = (await tile.GetByText(text, new() { Exact = true }).BoundingBoxAsync())!;
+
+        Assert.AreEqual(icon.Y + icon.Height / 2, name.Y + name.Height / 2, 1, $"{text} is off its icon's middle.");
+    }
+
     /// <summary>Opens a section's menu the way a mouse does, by pointing at it, and gives the page in it.</summary>
     public static async Task<ILocator> MenuPage(IPage page, string section, string text)
     {

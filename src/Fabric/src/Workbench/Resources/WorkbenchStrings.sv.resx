@@ -415,7 +415,7 @@
         <value>Ett försprång från bitplatform</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>Arbetsbänken börjar med färdiga sidor, till exempel en kassaöversikt, en schemaplanerare och appens egen inställningssida. Återanvänd det som passar, lär dig av resten och lägg sedan till dina egna sidor bredvid dem.</value>
+        <value>Arbetsbänken börjar med färdiga sidor, till exempel en AI-assistent och appens egen inställningssida. Återanvänd det som passar, lär dig av resten och lägg sedan till dina egna sidor bredvid dem.</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>Tryggt att experimentera</value>
@@ -1373,6 +1373,9 @@
     </data>
     <data name="NavShowcases" xml:space="preserve">
         <value>Exempelsidor</value>
+    </data>
+    <data name="NavShowcasesGives" xml:space="preserve">
+        <value>Arbetsbänkens egna sidor</value>
     </data>
     <data name="ShiftsAddTitle" xml:space="preserve">
         <value>Nytt pass</value>
@@ -4419,6 +4422,15 @@
     <data name="BoardsLead" xml:space="preserve">
         <value>Det din agent visar dig som en sida i stället för ett långt svar: ett ritat flöde, alternativ sida vid sida, siffror att pröva.</value>
     </data>
+    <data name="BoardsPromptFlow" xml:space="preserve">
+        <value>Rita hur en licens tar sig från kassan in i en kunds projekt.</value>
+    </data>
+    <data name="BoardsPromptCompare" xml:space="preserve">
+        <value>Jämför tre betalningsleverantörer för våra planer, sida vid sida.</value>
+    </data>
+    <data name="BoardsPromptNumbers" xml:space="preserve">
+        <value>Gör en tavla där jag kan prova planpriser och se vad ett år drar in.</value>
+    </data>
     <data name="BoardsEmpty" xml:space="preserve">
         <value>Inga tavlor än. Be din agent om en, så dyker den upp här.</value>
     </data>
@@ -4457,6 +4469,9 @@
     </data>
     <data name="HomeBoardsTitle" xml:space="preserve">
         <value>Tavlor, inte textväggar</value>
+    </data>
+    <data name="HomeBoardsSubtitle" xml:space="preserve">
+        <value>Be din agent förklara något, så bygger den en tavla här i stället för ett långt svar, med appens egna komponenter och tema.</value>
     </data>
     <data name="HomeBoardsPointDiagram" xml:space="preserve">
         <value>Ett flöde eller en arkitektur, ritat och i rörelse</value>
@@ -4603,7 +4618,7 @@
         <value>Ett försprång</value>
     </data>
     <data name="HomeCardHeadStartText" xml:space="preserve">
-        <value>Färdiga sidor att återanvända eller lära av, till exempel en kassaöversikt och en schemaplanerare.</value>
+        <value>Färdiga sidor att återanvända eller lära av, till exempel en AI-assistent och appens egen inställningssida.</value>
     </data>
     <data name="HomeCardSafeTitle" xml:space="preserve">
         <value>Tryggt att prova</value>
@@ -4629,6 +4644,12 @@
     <data name="HomeCardCustomizeText" xml:space="preserve">
         <value>Be din agent lägga till de verktyg, enheter och tillstånd som ditt team behöver.</value>
     </data>
+    <data name="ProgressEmptyText" xml:space="preserve">
+        <value>Ingen uppgift än. När en agent arbetar med något långt, som en driftsättning eller en ny funktion, visas dess steg och dess frågor till dig här.</value>
+    </data>
+    <data name="ProgressVisitorText" xml:space="preserve">
+        <value>Agenternas uppgifter visas bara på datorn som den här arbetsbänken körs på.</value>
+    </data>
     <data name="HomeBoardsPointPages" xml:space="preserve">
         <value>En process på appens egna sidor, sammanbundna med pilar</value>
     </data>
@@ -4637,6 +4658,654 @@
     </data>
     <data name="ZoomOut" xml:space="preserve">
         <value>Zooma ut</value>
+    </data>
+    <data name="DeploymentsBoardTitle" xml:space="preserve">
+        <value>Vad vi driftsätter, och hur</value>
+    </data>
+    <data name="DeploymentsBoardSummary" xml:space="preserve">
+        <value>Varje demo, webbplats, arbetsbänk och app som bitfabric och bitplatform driftsätter, med vad var och en körs på; välj faktorer för att lysa upp dem som har alla</value>
+    </data>
+    <data name="DeploymentsBoardVersion1" xml:space="preserve">
+        <value>Första versionen: allt som bitfabric och bitplatform driftsätter, med vad var och en körs på.</value>
+    </data>
+    <data name="TelemetryTitle" xml:space="preserve">
+        <value>Telemetri</value>
+    </data>
+    <data name="TelemetryLead" xml:space="preserve">
+        <value>Det din app skickar från sin server, sina sidor och sina appar, som kort som alla kan läsa.</value>
+    </data>
+    <data name="TelemetryEnvironment" xml:space="preserve">
+        <value>Miljö</value>
+    </data>
+    <data name="TelemetryPeriod" xml:space="preserve">
+        <value>Period</value>
+    </data>
+    <data name="TelemetryRange1Hour" xml:space="preserve">
+        <value>1 timme</value>
+    </data>
+    <data name="TelemetryRange24Hours" xml:space="preserve">
+        <value>24 timmar</value>
+    </data>
+    <data name="TelemetryRange7Days" xml:space="preserve">
+        <value>7 dagar</value>
+    </data>
+    <data name="TelemetryRange30Days" xml:space="preserve">
+        <value>30 dagar</value>
+    </data>
+    <data name="TelemetryArrange" xml:space="preserve">
+        <value>Ordna</value>
+    </data>
+    <data name="TelemetryDone" xml:space="preserve">
+        <value>Klar</value>
+    </data>
+    <data name="TelemetryAddWithAi" xml:space="preserve">
+        <value>Lägg till med din AI</value>
+    </data>
+    <data name="TelemetryAreas" xml:space="preserve">
+        <value>Områden</value>
+    </data>
+    <data name="TelemetryAll" xml:space="preserve">
+        <value>Alla</value>
+    </data>
+    <data name="TelemetryAskTitle" xml:space="preserve">
+        <value>Vill du ha ett kort till, eller ett larm? Fråga din AI.</value>
+    </data>
+    <data name="TelemetryAskLead" xml:space="preserve">
+        <value>Din AI-agent når bit Fabric via MCP. Säg med egna ord vad du vill se eller få veta, så lägger den till det här.</value>
+    </data>
+    <data name="TelemetryExamples" xml:space="preserve">
+        <value>Saker att fråga</value>
+    </data>
+    <data name="TelemetryExampleCard" xml:space="preserve">
+        <value>Lägg till ett kort med veckans fem mest besökta sidor.</value>
+    </data>
+    <data name="TelemetryExampleCostAlert" xml:space="preserve">
+        <value>Säg till när AI kostar mer än 10 dollar på 15 minuter.</value>
+    </data>
+    <data name="TelemetryExampleJobsAlert" xml:space="preserve">
+        <value>Larma mig när fler än 5 bakgrundsjobb misslyckas på en timme.</value>
+    </data>
+    <data name="TelemetryConnect" xml:space="preserve">
+        <value>Anslut din AI</value>
+    </data>
+    <data name="TelemetryConnectNote" xml:space="preserve">
+        <value>I appen öppnar det här en guide för att ansluta din AI-agent till bit Fabrics MCP.</value>
+    </data>
+    <data name="TelemetryAskRemoveNote" xml:space="preserve">
+        <value>Allt den lägger till kan du ta bort direkt här.</value>
+    </data>
+    <data name="TelemetryClose" xml:space="preserve">
+        <value>Stäng</value>
+    </data>
+    <data name="TelemetryAllGood" xml:space="preserve">
+        <value>Allt ser bra ut</value>
+    </data>
+    <data name="TelemetryAllGoodLine" xml:space="preserve">
+        <value>Varje siffra ligger där den ska, och inget larm är utlöst.</value>
+    </data>
+    <data name="TelemetrySummaryWatch" xml:space="preserve">
+        <value>Allt fungerar; {0} värda att bevaka</value>
+    </data>
+    <data name="TelemetrySummaryBad" xml:space="preserve">
+        <value>{0} behöver ses över</value>
+    </data>
+    <data name="TelemetrySummaryBoth" xml:space="preserve">
+        <value>{0} behöver ses över, {1} värda att bevaka</value>
+    </data>
+    <data name="TelemetryNeedsLook" xml:space="preserve">
+        <value>Behöver ses över</value>
+    </data>
+    <data name="TelemetryWorthWatching" xml:space="preserve">
+        <value>Värt att bevaka</value>
+    </data>
+    <data name="TelemetryGood" xml:space="preserve">
+        <value>Bra</value>
+    </data>
+    <data name="TelemetryGroupYours" xml:space="preserve">
+        <value>Dina kort</value>
+    </data>
+    <data name="TelemetryGroupSpeed" xml:space="preserve">
+        <value>Hastighet</value>
+    </data>
+    <data name="TelemetryGroupPeople" xml:space="preserve">
+        <value>Personer och inloggningar</value>
+    </data>
+    <data name="TelemetryGroupAi" xml:space="preserve">
+        <value>AI</value>
+    </data>
+    <data name="TelemetryGroupJobs" xml:space="preserve">
+        <value>Bakgrundsjobb</value>
+    </data>
+    <data name="TelemetryGroupFiles" xml:space="preserve">
+        <value>Filer och bilder</value>
+    </data>
+    <data name="TelemetryGroupServer" xml:space="preserve">
+        <value>Server</value>
+    </data>
+    <data name="TelemetryMadeByAi" xml:space="preserve">
+        <value>Skapat av din AI</value>
+    </data>
+    <data name="TelemetryYoursEmptyTitle" xml:space="preserve">
+        <value>Inga egna kort än</value>
+    </data>
+    <data name="TelemetryYoursEmptyLine" xml:space="preserve">
+        <value>Be din AI om ett, med egna ord.</value>
+    </data>
+    <data name="TelemetryAskedAs" xml:space="preserve">
+        <value>Du frågade: ”{0}”</value>
+    </data>
+    <data name="TelemetryAskedCostPerUser" xml:space="preserve">
+        <value>Visa vad AI kostar per aktiv användare och dag.</value>
+    </data>
+    <data name="TelemetryAskedSignUps" xml:space="preserve">
+        <value>Säg till om ingen registrerar sig på 6 timmar.</value>
+    </data>
+    <data name="TelemetryCardTopPages" xml:space="preserve">
+        <value>Mest besökta sidor</value>
+    </data>
+    <data name="TelemetryCardTopPagesLine" xml:space="preserve">
+        <value>Sidvisningar i veckan, från besökare som tillät analys.</value>
+    </data>
+    <data name="TelemetryCardCostPerUser" xml:space="preserve">
+        <value>AI-kostnad per aktiv användare</value>
+    </data>
+    <data name="TelemetryCardCostPerUserLine" xml:space="preserve">
+        <value>Dagens AI-kostnad delad med antalet personer som loggade in i dag.</value>
+    </data>
+    <data name="TelemetryCardAnswerTime" xml:space="preserve">
+        <value>Svarstid</value>
+    </data>
+    <data name="TelemetryCardAnswerTimeLine" xml:space="preserve">
+        <value>95 av 100 förfrågningar besvaras inom den här tiden.</value>
+    </data>
+    <data name="TelemetryCardTypicalTime" xml:space="preserve">
+        <value>Typisk svarstid</value>
+    </data>
+    <data name="TelemetryCardTypicalTimeLine" xml:space="preserve">
+        <value>Hälften av förfrågningarna besvaras inom den här tiden.</value>
+    </data>
+    <data name="TelemetryCardFailedRequests" xml:space="preserve">
+        <value>Misslyckade förfrågningar</value>
+    </data>
+    <data name="TelemetryCardFailedRequestsLine" xml:space="preserve">
+        <value>Förfrågningar som servern inte kunde besvara.</value>
+    </data>
+    <data name="TelemetryCardRequests" xml:space="preserve">
+        <value>Förfrågningar</value>
+    </data>
+    <data name="TelemetryCardRequestsLine" xml:space="preserve">
+        <value>Hur hårt belastad appen är.</value>
+    </data>
+    <data name="TelemetryUnitPerMinute" xml:space="preserve">
+        <value>i minuten</value>
+    </data>
+    <data name="TelemetryCardSlowestPages" xml:space="preserve">
+        <value>Långsammaste sidorna</value>
+    </data>
+    <data name="TelemetryCardSlowestPagesLine" xml:space="preserve">
+        <value>De fem som låter folk vänta längst.</value>
+    </data>
+    <data name="TelemetryCardPageLoad" xml:space="preserve">
+        <value>Sidladdning i webbläsaren</value>
+    </data>
+    <data name="TelemetryCardPageLoadLine" xml:space="preserve">
+        <value>Mätt i dina besökares egna webbläsare (Web Vitals).</value>
+    </data>
+    <data name="TelemetryCardOutside" xml:space="preserve">
+        <value>Externa tjänster</value>
+    </data>
+    <data name="TelemetryCardOutsideLine" xml:space="preserve">
+        <value>Hur länge din app väntar på var och en, per värd.</value>
+    </data>
+    <data name="TelemetryCardSlowQueries" xml:space="preserve">
+        <value>Långsammaste databasfrågorna</value>
+    </data>
+    <data name="TelemetryCardSlowQueriesLine" xml:space="preserve">
+        <value>Frågorna som tar längst tid, och hur lång.</value>
+    </data>
+    <data name="TelemetryCardCache" xml:space="preserve">
+        <value>Läst från cachen</value>
+    </data>
+    <data name="TelemetryCardCacheLine" xml:space="preserve">
+        <value>Läsningar som besvarades utan att gå till databasen.</value>
+    </data>
+    <data name="TelemetryCardOnline" xml:space="preserve">
+        <value>Online nu</value>
+    </data>
+    <data name="TelemetryCardOnlineLine" xml:space="preserve">
+        <value>Aktiva anslutningar; en person med två flikar öppna räknas två gånger.</value>
+    </data>
+    <data name="TelemetryCardSignIns" xml:space="preserve">
+        <value>Inloggningar</value>
+    </data>
+    <data name="TelemetryCardSignInsLine" xml:space="preserve">
+        <value>Personer som loggade in under perioden.</value>
+    </data>
+    <data name="TelemetryCardFailedSignIns" xml:space="preserve">
+        <value>Misslyckade inloggningar</value>
+    </data>
+    <data name="TelemetryCardFailedSignInsLine" xml:space="preserve">
+        <value>Fel lösenord och koder. En plötslig ökning kan betyda att någon gissar.</value>
+    </data>
+    <data name="TelemetryCardSignUps" xml:space="preserve">
+        <value>Nya konton</value>
+    </data>
+    <data name="TelemetryCardSignUpsLine" xml:space="preserve">
+        <value>Personer som registrerade sig.</value>
+    </data>
+    <data name="TelemetryCardDenied" xml:space="preserve">
+        <value>Nekad åtkomst</value>
+    </data>
+    <data name="TelemetryCardDeniedLine" xml:space="preserve">
+        <value>Förfrågningar om något som användaren inte får öppna.</value>
+    </data>
+    <data name="TelemetryCardAiCost" xml:space="preserve">
+        <value>AI-kostnad</value>
+    </data>
+    <data name="TelemetryCardAiCostLine" xml:space="preserve">
+        <value>Beräknad utifrån de tokens som varje modell använde.</value>
+    </data>
+    <data name="TelemetryCardTokens" xml:space="preserve">
+        <value>Tokens per modell</value>
+    </data>
+    <data name="TelemetryCardTokensLine" xml:space="preserve">
+        <value>Vad varje modell läste och skrev.</value>
+    </data>
+    <data name="TelemetryCardAiTime" xml:space="preserve">
+        <value>AI-svarstid</value>
+    </data>
+    <data name="TelemetryCardAiTimeLine" xml:space="preserve">
+        <value>95 av 100 svar börjar inom den här tiden.</value>
+    </data>
+    <data name="TelemetryCardChats" xml:space="preserve">
+        <value>Chattar just nu</value>
+    </data>
+    <data name="TelemetryCardChatsLine" xml:space="preserve">
+        <value>Svar som AI:n skriver i detta ögonblick.</value>
+    </data>
+    <data name="TelemetryCardFailedJobs" xml:space="preserve">
+        <value>Misslyckade jobb</value>
+    </data>
+    <data name="TelemetryCardFailedJobsLine" xml:space="preserve">
+        <value>Jobb som gav upp efter sina nya försök.</value>
+    </data>
+    <data name="TelemetryCardJobsDone" xml:space="preserve">
+        <value>Slutförda jobb</value>
+    </data>
+    <data name="TelemetryCardJobsDoneLine" xml:space="preserve">
+        <value>Bakgrundsjobb som slutfördes under perioden.</value>
+    </data>
+    <data name="TelemetryCardJobTimes" xml:space="preserve">
+        <value>Tid per jobb</value>
+    </data>
+    <data name="TelemetryCardJobTimesLine" xml:space="preserve">
+        <value>En typisk körning, sedan den längsta, per jobb.</value>
+    </data>
+    <data name="TelemetryCardResize" xml:space="preserve">
+        <value>Tid för bildskalning</value>
+    </data>
+    <data name="TelemetryCardResizeLine" xml:space="preserve">
+        <value>95 av 100 bilder är klara inom den här tiden.</value>
+    </data>
+    <data name="TelemetryCardUploads" xml:space="preserve">
+        <value>Uppladdningar</value>
+    </data>
+    <data name="TelemetryCardUploadsLine" xml:space="preserve">
+        <value>Bilder och filer som folk laddade upp.</value>
+    </data>
+    <data name="TelemetryCardCpu" xml:space="preserve">
+        <value>CPU</value>
+    </data>
+    <data name="TelemetryCardCpuLine" xml:space="preserve">
+        <value>Hur hårt servern arbetar.</value>
+    </data>
+    <data name="TelemetryCardMemory" xml:space="preserve">
+        <value>Minne</value>
+    </data>
+    <data name="TelemetryCardMemoryLine" xml:space="preserve">
+        <value>Vad appen håller i minnet.</value>
+    </data>
+    <data name="TelemetryCardErrors" xml:space="preserve">
+        <value>Oväntade fel</value>
+    </data>
+    <data name="TelemetryCardErrorsLine" xml:space="preserve">
+        <value>Fel som koden inte väntade sig, värda en närmare titt.</value>
+    </data>
+    <data name="TelemetryCardInstances" xml:space="preserve">
+        <value>Kopior som körs</value>
+    </data>
+    <data name="TelemetryCardInstancesLine" xml:space="preserve">
+        <value>Varje kopia av servern, och versionen den kör.</value>
+    </data>
+    <data name="TelemetryNow" xml:space="preserve">
+        <value>Nu</value>
+    </data>
+    <data name="TelemetryEstimate" xml:space="preserve">
+        <value>Uppskattning</value>
+    </data>
+    <data name="TelemetryEstimateTip" xml:space="preserve">
+        <value>Beräknad från ett urval av spårningarna, så den är nära men inte exakt.</value>
+    </data>
+    <data name="TelemetryMore" xml:space="preserve">
+        <value>Mer</value>
+    </data>
+    <data name="TelemetryAskWhy" xml:space="preserve">
+        <value>Fråga din AI varför</value>
+    </data>
+    <data name="TelemetryWhyPrompt" xml:space="preserve">
+        <value>Titta på kortet ”{0}” i min apps {1}-telemetri i bit Fabric och berätta varför det har ändrats under de senaste {2}.</value>
+    </data>
+    <data name="TelemetryWhyCopied" xml:space="preserve">
+        <value>Frågan har kopierats</value>
+    </data>
+    <data name="TelemetryWhyCopiedLine" xml:space="preserve">
+        <value>Klistra in den hos din AI-agent.</value>
+    </data>
+    <data name="TelemetryHide" xml:space="preserve">
+        <value>Dölj</value>
+    </data>
+    <data name="TelemetryDelete" xml:space="preserve">
+        <value>Ta bort</value>
+    </data>
+    <data name="TelemetryCancel" xml:space="preserve">
+        <value>Avbryt</value>
+    </data>
+    <data name="TelemetryDeleteCardTitle" xml:space="preserve">
+        <value>Ta bort det här kortet?</value>
+    </data>
+    <data name="TelemetryDeleteCardMessage" xml:space="preserve">
+        <value>Din AI kan lägga till det igen när som helst.</value>
+    </data>
+    <data name="TelemetryDragToMove" xml:space="preserve">
+        <value>Dra för att flytta</value>
+    </data>
+    <data name="TelemetrySize" xml:space="preserve">
+        <value>Storlek</value>
+    </data>
+    <data name="TelemetrySizeSmall" xml:space="preserve">
+        <value>Liten</value>
+    </data>
+    <data name="TelemetrySizeWide" xml:space="preserve">
+        <value>Bred</value>
+    </data>
+    <data name="TelemetrySizeFull" xml:space="preserve">
+        <value>Full bredd</value>
+    </data>
+    <data name="TelemetryComparedWithBefore" xml:space="preserve">
+        <value>Jämfört med perioden innan</value>
+    </data>
+    <data name="TelemetryOverThePeriod" xml:space="preserve">
+        <value>Under perioden</value>
+    </data>
+    <data name="TelemetryNotMeasured" xml:space="preserve">
+        <value>Inte mätt än: inget kom in under den här perioden.</value>
+    </data>
+    <data name="TelemetryHiddenCards" xml:space="preserve">
+        <value>Dolda kort</value>
+    </data>
+    <data name="TelemetryPutBack" xml:space="preserve">
+        <value>Återställ allt</value>
+    </data>
+    <data name="TelemetryNoneHidden" xml:space="preserve">
+        <value>Inga. Dölj ett kort från dess meny, så väntar det här.</value>
+    </data>
+    <data name="TelemetryErrorTitle" xml:space="preserve">
+        <value>Siffrorna kunde inte läsas</value>
+    </data>
+    <data name="TelemetryErrorLine" xml:space="preserve">
+        <value>bit Fabric fortsätter att ta emot dem; försök igen om en stund.</value>
+    </data>
+    <data name="TelemetryTryAgain" xml:space="preserve">
+        <value>Försök igen</value>
+    </data>
+    <data name="TelemetryEmptyTitle" xml:space="preserve">
+        <value>Inget från {0} än</value>
+    </data>
+    <data name="TelemetryEmptyLine" xml:space="preserve">
+        <value>Din app börjar skicka när den här miljön har sin telemetrinyckel. Be din AI att ställa in den:</value>
+    </data>
+    <data name="TelemetryEmptyPrompt" xml:space="preserve">
+        <value>Skicka min apps telemetri till bit Fabric.</value>
+    </data>
+    <data name="TelemetryAlertsTitle" xml:space="preserve">
+        <value>Larm</value>
+    </data>
+    <data name="TelemetryAlertsLead" xml:space="preserve">
+        <value>Din AI ställer in dem; bit Fabric kontrollerar dem varje minut och meddelar dig i projektets kanaler.</value>
+    </data>
+    <data name="TelemetryAlertsEmptyTitle" xml:space="preserve">
+        <value>Inga larm än</value>
+    </data>
+    <data name="TelemetryAlertsEmptyLine" xml:space="preserve">
+        <value>Be din AI om ett, till exempel:</value>
+    </data>
+    <data name="TelemetryAlertJobs" xml:space="preserve">
+        <value>Fler än 5 bakgrundsjobb misslyckas på en timme</value>
+    </data>
+    <data name="TelemetryAlertCost" xml:space="preserve">
+        <value>AI kostar mer än 10 dollar på 15 minuter</value>
+    </data>
+    <data name="TelemetryAlertSignUps" xml:space="preserve">
+        <value>Ingen registrerar sig på 6 timmar</value>
+    </data>
+    <data name="TelemetryAlertFiring" xml:space="preserve">
+        <value>Larmar</value>
+    </data>
+    <data name="TelemetryAlertQuiet" xml:space="preserve">
+        <value>Tyst</value>
+    </data>
+    <data name="TelemetryAlertPaused" xml:space="preserve">
+        <value>Pausat</value>
+    </data>
+    <data name="TelemetryAlertFiringFor" xml:space="preserve">
+        <value>Sedan {0} minuter: {1} jobb har misslyckats</value>
+    </data>
+    <data name="TelemetryAlertLastFired" xml:space="preserve">
+        <value>Larmade senast för {0} dagar sedan</value>
+    </data>
+    <data name="TelemetryAlertNeverFired" xml:space="preserve">
+        <value>Har aldrig larmat än</value>
+    </data>
+    <data name="TelemetryAlertWatching" xml:space="preserve">
+        <value>Kontrollera det här larmet</value>
+    </data>
+    <data name="TelemetryChannelsEmailPush" xml:space="preserve">
+        <value>Via e-post och push</value>
+    </data>
+    <data name="TelemetryChannelsEmail" xml:space="preserve">
+        <value>Via e-post</value>
+    </data>
+    <data name="TelemetryDeleteAlertTitle" xml:space="preserve">
+        <value>Ta bort det här larmet?</value>
+    </data>
+    <data name="TelemetryDeleteAlertMessage" xml:space="preserve">
+        <value>Din AI kan ställa in det igen när som helst.</value>
+    </data>
+    <data name="TelemetryGroupVisitors" xml:space="preserve">
+        <value>Från besök till kund</value>
+    </data>
+    <data name="TelemetryGroupMonitoringUse" xml:space="preserve">
+        <value>Övervakning i bruk</value>
+    </data>
+    <data name="TelemetryGroupCli" xml:space="preserve">
+        <value>bit CLI</value>
+    </data>
+    <data name="TelemetryNew" xml:space="preserve">
+        <value>Ny</value>
+    </data>
+    <data name="TelemetryNewTip" xml:space="preserve">
+        <value>Ett kort som appens nyaste mätvärden har gjort möjligt.</value>
+    </data>
+    <data name="TelemetryCardSignUpWays" xml:space="preserve">
+        <value>Nya konton per sätt</value>
+    </data>
+    <data name="TelemetryCardSignUpWaysLine" xml:space="preserve">
+        <value>Hur varje nytt konto skapades.</value>
+    </data>
+    <data name="TelemetryCardSignInMethods" xml:space="preserve">
+        <value>Inloggningar per metod</value>
+    </data>
+    <data name="TelemetryCardSignInMethodsLine" xml:space="preserve">
+        <value>Hur folk loggade in, efter deras första steg.</value>
+    </data>
+    <data name="TelemetryCardCallsToAction" xml:space="preserve">
+        <value>Uppmaningar till handling</value>
+    </data>
+    <data name="TelemetryCardCallsToActionLine" xml:space="preserve">
+        <value>Klick på startsidans knappar.</value>
+    </data>
+    <data name="TelemetryCardNewProject" xml:space="preserve">
+        <value>Sidan Nytt projekt</value>
+    </data>
+    <data name="TelemetryCardNewProjectLine" xml:space="preserve">
+        <value>Besök som nådde varje steg, och raderna som kopierades.</value>
+    </data>
+    <data name="TelemetryCardTrials" xml:space="preserve">
+        <value>Påbörjade provperioder</value>
+    </data>
+    <data name="TelemetryCardTrialsLine" xml:space="preserve">
+        <value>Projekt som bit new begärde en provperiod för, utan körningarna från CI.</value>
+    </data>
+    <data name="TelemetryCardLicenses" xml:space="preserve">
+        <value>Utfärdade licenser</value>
+    </data>
+    <data name="TelemetryCardLicensesLine" xml:space="preserve">
+        <value>Licenser som team fick, efter om projektet hade en provperiod först.</value>
+    </data>
+    <data name="TelemetryCardEvaluations" xml:space="preserve">
+        <value>AI-utvärderingar</value>
+    </data>
+    <data name="TelemetryCardEvaluationsLine" xml:space="preserve">
+        <value>Besökarnas AI-utvärderingar av bit Fabric, efter om de övertygade.</value>
+    </data>
+    <data name="TelemetryCardMcpTools" xml:space="preserve">
+        <value>Anrop till MCP-verktyg</value>
+    </data>
+    <data name="TelemetryCardMcpToolsLine" xml:space="preserve">
+        <value>Verktygen som AI-agenter anropade mest.</value>
+    </data>
+    <data name="TelemetryCardStatusViews" xml:space="preserve">
+        <value>Visningar av statussidor</value>
+    </data>
+    <data name="TelemetryCardStatusViewsLine" xml:space="preserve">
+        <value>Publika statussidor som visats.</value>
+    </data>
+    <data name="TelemetryCardAppsConnected" xml:space="preserve">
+        <value>Anslutna appar</value>
+    </data>
+    <data name="TelemetryCardAppsConnectedLine" xml:space="preserve">
+        <value>Slutförda godkännanden: nya projekt, nya miljöer och återanslutningar.</value>
+    </data>
+    <data name="TelemetryCardConnectionsLost" xml:space="preserve">
+        <value>Förlorade anslutningar</value>
+    </data>
+    <data name="TelemetryCardConnectionsLostLine" xml:space="preserve">
+        <value>Miljöer som bit Fabric slutade läsa, efter orsak.</value>
+    </data>
+    <data name="TelemetryCardScansRun" xml:space="preserve">
+        <value>Körda skanningar</value>
+    </data>
+    <data name="TelemetryCardScansRunLine" xml:space="preserve">
+        <value>Skanningar av säkerhet, SEO, domän och prestanda som har avslutats.</value>
+    </data>
+    <data name="TelemetryCardIncidents" xml:space="preserve">
+        <value>Öppnade incidenter</value>
+    </data>
+    <data name="TelemetryCardIncidentsLine" xml:space="preserve">
+        <value>Incidenter som öppnades utanför underhåll.</value>
+    </data>
+    <data name="TelemetryCardCliCommands" xml:space="preserve">
+        <value>Körda kommandon</value>
+    </data>
+    <data name="TelemetryCardCliCommandsLine" xml:space="preserve">
+        <value>Körningar av varje kommando utanför CI, och andelen som lyckades.</value>
+    </data>
+    <data name="TelemetryCardCliNew" xml:space="preserve">
+        <value>bit new lyckades</value>
+    </data>
+    <data name="TelemetryCardCliNewLine" xml:space="preserve">
+        <value>Andelen körningar av bit new utanför CI som skapade projektet.</value>
+    </data>
+    <data name="TelemetryCardCliFailing" xml:space="preserve">
+        <value>Där körningar misslyckas</value>
+    </data>
+    <data name="TelemetryCardCliFailingLine" xml:space="preserve">
+        <value>Stegen som misslyckades oftast.</value>
+    </data>
+    <data name="TelemetryWayCode" xml:space="preserve">
+        <value>Kod vid inloggning</value>
+    </data>
+    <data name="TelemetryWayForm" xml:space="preserve">
+        <value>Registreringsformulär</value>
+    </data>
+    <data name="TelemetryWayInvitation" xml:space="preserve">
+        <value>Inbjudan</value>
+    </data>
+    <data name="TelemetryMethodEmail" xml:space="preserve">
+        <value>Kod via e-post</value>
+    </data>
+    <data name="TelemetryMethodExternal" xml:space="preserve">
+        <value>Google eller GitHub</value>
+    </data>
+    <data name="TelemetryMethodPasskey" xml:space="preserve">
+        <value>Lösenordsnyckel</value>
+    </data>
+    <data name="TelemetryMethodPassword" xml:space="preserve">
+        <value>Lösenord</value>
+    </data>
+    <data name="TelemetryCtaGetStarted" xml:space="preserve">
+        <value>Kom igång</value>
+    </data>
+    <data name="TelemetryCtaSeeItRunning" xml:space="preserve">
+        <value>Se den i drift</value>
+    </data>
+    <data name="TelemetryCtaPricing" xml:space="preserve">
+        <value>Priser</value>
+    </data>
+    <data name="TelemetryCtaCompare" xml:space="preserve">
+        <value>Jämför</value>
+    </data>
+    <data name="TelemetryStepProduct" xml:space="preserve">
+        <value>Produkt</value>
+    </data>
+    <data name="TelemetryStepWhatItDoes" xml:space="preserve">
+        <value>Vad den gör</value>
+    </data>
+    <data name="TelemetryStepDevices" xml:space="preserve">
+        <value>Enheter</value>
+    </data>
+    <data name="TelemetryStepGetIt" xml:space="preserve">
+        <value>Hämta det</value>
+    </data>
+    <data name="TelemetryStepLineCopied" xml:space="preserve">
+        <value>Raden kopierad</value>
+    </data>
+    <data name="TelemetryLicenseAfterTrial" xml:space="preserve">
+        <value>Efter en provperiod</value>
+    </data>
+    <data name="TelemetryLicenseWithoutTrial" xml:space="preserve">
+        <value>Utan provperiod</value>
+    </data>
+    <data name="TelemetryLicenseAgain" xml:space="preserve">
+        <value>Förnyad eller flyttad</value>
+    </data>
+    <data name="TelemetryConvinced" xml:space="preserve">
+        <value>Övertygad</value>
+    </data>
+    <data name="TelemetryNotConvinced" xml:space="preserve">
+        <value>Inte övertygad</value>
+    </data>
+    <data name="TelemetryDidNotSay" xml:space="preserve">
+        <value>Sa inget</value>
+    </data>
+    <data name="TelemetryLostWithdrawn" xml:space="preserve">
+        <value>Godkännandet återkallat</value>
+    </data>
+    <data name="TelemetryLostByTeam" xml:space="preserve">
+        <value>Frånkopplad av teamet</value>
+    </data>
+    <data name="TelemetryLostReportGone" xml:space="preserve">
+        <value>Rapporten borta</value>
     </data>
     <data name="HomeWhyLiveText" xml:space="preserve">
         <value>Fäst en kommentar var som helst på en sida, skriven eller talad. På din egen dator får din kodagent den medan du skriver, ändrar sidan, svarar på kommentaren och bockar av den. Fungerar med Claude Code, Codex, Copilot, Gemini, Junie och Cursor.</value>

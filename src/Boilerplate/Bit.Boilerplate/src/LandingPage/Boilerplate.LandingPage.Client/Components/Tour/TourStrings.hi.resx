@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="Offer" xml:space="preserve">
+        <value>टूर शुरू करें</value>
+    </data>
+    <data name="OfferNote" xml:space="preserve">
+        <value>सैंपल और उनमें पहले से मौजूद चीज़ें, एक-एक कदम करके।</value>
+    </data>
+    <data name="Next" xml:space="preserve">
+        <value>आगे</value>
+    </data>
+    <data name="Back" xml:space="preserve">
+        <value>पीछे</value>
+    </data>
+    <data name="Skip" xml:space="preserve">
+        <value>टूर छोड़ें</value>
+    </data>
+    <data name="Done" xml:space="preserve">
+        <value>हो गया</value>
+    </data>
+    <data name="Close" xml:space="preserve">
+        <value>बंद करें</value>
+    </data>
+    <data name="DialogLabel" xml:space="preserve">
+        <value>सैंपल का टूर</value>
+    </data>
+    <data name="ProgressFormat" xml:space="preserve">
+        <value>{1} में से {0}</value>
+    </data>
+    <data name="StepAnnouncementFormat" xml:space="preserve">
+        <value>{1} में से कदम {0}। {2}</value>
+    </data>
+    <data name="WaitingAnnouncement" xml:space="preserve">
+        <value>पेज के अगले हिस्से का इंतज़ार हो रहा है।</value>
+    </data>
+    <data name="ProgressLabel" xml:space="preserve">
+        <value>टूर की प्रगति</value>
+    </data>
+    <data name="IntroTitle" xml:space="preserve">
+        <value>सैंपल का एक टूर</value>
+    </data>
+    <data name="IntroBody" xml:space="preserve">
+        <value>{0} सैंपल साइटें और उनमें पहले से मौजूद चीज़ें, कदम दर कदम। जितनी तेज़ी से चाहें आगे दबाएँ, या बाहर निकलने के लिए Esc दबाएँ।</value>
+    </data>
+    <data name="ModesTitle" xml:space="preserve">
+        <value>लॉन्च हो चुका, या अभी नहीं</value>
+    </data>
+    <data name="ModesBody" xml:space="preserve">
+        <value>कोई सैंपल तब लॉन्च हुआ माना जाता है जब उसका कोई ऐप लाइव हो जाए, और तब वह स्टोर के लिंक देता है। तब तक, वह वेटलिस्ट इकट्ठा करता है।</value>
+    </data>
+    <data name="ShopOfferTitle" xml:space="preserve">
+        <value>{0}, एक दुकान जो लाइव है</value>
+    </data>
+    <data name="ShopOfferBody" xml:space="preserve">
+        <value>यह अपने इन-ऐप कोड की घोषणा वाली पट्टी के साथ खुलती है। उसे बंद करें, तो वह बंद ही रहती है।</value>
+    </data>
+    <data name="DemoTitle" xml:space="preserve">
+        <value>पेज पर ही ऐप आज़माएँ</value>
+    </data>
+    <data name="DemoBody" xml:space="preserve">
+        <value>हीरो सेक्शन में ऐप का एक काम करता प्रोडक्ट पेज है: एक गमला और साइज़ चुनें, और उसे बैग में डालें। हर सैंपल में उसके ऐप का ऐसा ही एक हिस्सा है।</value>
+    </data>
+    <data name="StoresTitle" xml:space="preserve">
+        <value>हर डिवाइस के लिए एक लिंक</value>
+    </data>
+    <data name="StoresBody" xml:space="preserve">
+        <value>बैज सिर्फ़ उन्हीं स्टोर को दिखाते हैं जिनमें ऐप है, और विज़िटर के अपने डिवाइस को चिह्नित करते हैं। QR कोड उसे स्कैन करने वाले फ़ोन पर सही स्टोर खोलता है।</value>
+    </data>
+    <data name="RatingTitle" xml:space="preserve">
+        <value>App Store से रेटिंग</value>
+    </data>
+    <data name="RatingBody" xml:space="preserve">
+        <value>इसकी App Store रेटिंग Apple से लाइव पढ़ी जाती है और कुछ समय के लिए सर्वर पर रखी जाती है।</value>
+    </data>
+    <data name="FaqTitle" xml:space="preserve">
+        <value>ऐसे जवाब जिन्हें सर्च इंजन पढ़ सकें</value>
+    </data>
+    <data name="FaqBody" xml:space="preserve">
+        <value>सवाल एक बार में एक जवाब खोलते हैं, और उन्हें इस तरह मार्क किया गया है कि जवाब सर्च नतीजों में दिख सकें।</value>
+    </data>
+    <data name="ChatTitle" xml:space="preserve">
+        <value>एक सहायक जो व्यवसाय को जानता है</value>
+    </data>
+    <data name="ChatBody" xml:space="preserve">
+        <value>टूर ने इसे आपके लिए खोल दिया है। यह {0} के अपने तथ्यों से, विज़िटर की भाषा में, एक असली AI मॉडल के साथ जवाब देता है, और इसका कोड तभी डाउनलोड होता है जब कोई इसे खोलता है।</value>
+    </data>
+    <data name="WaitlistTitle" xml:space="preserve">
+        <value>एक वेटलिस्ट जो साफ़ रहती है</value>
+    </data>
+    <data name="WaitlistBody" xml:space="preserve">
+        <value>विज़िटर अपने मनचाहे प्लेटफ़ॉर्म चुनते हैं। हर साइन-अप की ईमेल से पुष्टि होती है और बॉट्स को चुपचाप लौटा दिया जाता है। शामिल होने के बाद शेयर बटन आते हैं, और हर ईमेल में सूची छोड़ने का लिंक होता है।</value>
+    </data>
+    <data name="PagesTitle" xml:space="preserve">
+        <value>एक से ज़्यादा पेज</value>
+    </data>
+    <data name="PagesBody" xml:space="preserve">
+        <value>हर सैंपल में वे पेज हैं जिनकी उसके व्यवसाय को ज़रूरत है, जैसे नक्शे पर {0} की दुकानें, उनके खुलने के समय और यह कि वे अभी खुली हैं या नहीं। हर पेज का अपना शीर्षक, विवरण और प्रीव्यू इमेज है।</value>
+    </data>
+    <data name="ConciergeTitle" xml:space="preserve">
+        <value>साइड टैब के रूप में चैट</value>
+    </data>
+    <data name="ConciergeBody" xml:space="preserve">
+        <value>वही सहायक, इस बार पेज के किनारे एक टैब के रूप में: एक क्लिक से यह साइड पैनल में खुल जाता है।</value>
+    </data>
+    <data name="LanguagesTitle" xml:space="preserve">
+        <value>दो भाषाएँ, दोनों दिशाएँ</value>
+    </data>
+    <data name="LanguagesBody" xml:space="preserve">
+        <value>हर पेज अंग्रेज़ी और फ़ारसी में आता है, दाएँ से बाएँ सहित, हर एक अपने पते पर, और जिस विज़िटर का ब्राउज़र दूसरी भाषा पसंद करता है उसे एक बार वह भाषा सुझाई जाती है। लोकलाइज़ेशन बंद करें, तो साइट सिर्फ़ अंग्रेज़ी में रहती है।</value>
+    </data>
+    <data name="ThemeTitle" xml:space="preserve">
+        <value>लाइट और डार्क</value>
+    </data>
+    <data name="ThemeBody" xml:space="preserve">
+        <value>हर सैंपल का एक लाइट और एक डार्क रूप है। जब तक विज़िटर कोई एक न चुने, यह डिवाइस के हिसाब से चलता है, और फिर उसकी पसंद याद रखता है।</value>
+    </data>
+    <data name="SearchTitle" xml:space="preserve">
+        <value>सर्च इंजन के लिए तैयार</value>
+    </data>
+    <data name="SearchBody" xml:space="preserve">
+        <value>हर पेज प्री-रेंडर होता है, इसलिए सर्च इंजन और विज़िटरों को कोई भी कोड चलने से पहले उसका टेक्स्ट मिल जाता है, साथ में उसका canonical लिंक, स्ट्रक्चर्ड डेटा और sitemap में जगह।</value>
+    </data>
+    <data name="InvoiceTitle" xml:space="preserve">
+        <value>{0}, भेजने के लिए एक इनवॉइस</value>
+    </data>
+    <data name="InvoiceBody" xml:space="preserve">
+        <value>घंटे, रेट या VAT बदलें, और इनवॉइस खुद जोड़ लगा लेता है, भेजने के लिए तैयार।</value>
+    </data>
+    <data name="VatTitle" xml:space="preserve">
+        <value>VAT के साथ या बिना, विज़िटर की मुद्रा में</value>
+    </data>
+    <data name="VatBody" xml:space="preserve">
+        <value>कीमतें विज़िटर के देश की मुद्रा में आती हैं, जिसका अनुमान ब्राउज़र की भाषा से लगाया जाता है और जिसे आसानी से बदला जा सकता है, और एक स्विच उन्हें उस देश के VAT के साथ या बिना दिखाता है।</value>
+    </data>
+    <data name="DeskTitle" xml:space="preserve">
+        <value>{0}, एक फ़्रंट डेस्क जो काम करता है</value>
+    </data>
+    <data name="DeskBody" xml:space="preserve">
+        <value>ये प्रीव्यू तस्वीरें नहीं, बल्कि ऐप के काम करते हिस्से हैं, यह दिखाने के लिए काफ़ी कि वह क्या करता है। दो मेहमानों का चेक-इन होते देखें, फिर खुद किसी कमरे को साफ़ चिह्नित करें।</value>
+    </data>
+    <data name="PressTitle" xml:space="preserve">
+        <value>एक प्रेस किट</value>
+    </data>
+    <data name="PressBody" xml:space="preserve">
+        <value>पत्रकारों के डाउनलोड करने के लिए लोगो और तस्वीरें, साथ में तथ्य और वे लोग जिन्हें कोट किया जा सके।</value>
+    </data>
+    <data name="RouteTitle" xml:space="preserve">
+        <value>डेटा कहाँ जाता है</value>
+    </data>
+    <data name="RouteBody" xml:space="preserve">
+        <value>एक रास्ते के रूप में बनाया गया गोपनीयता का वादा: फ़ोन, एक वैकल्पिक बैकअप, सर्वर, और वे जिन्हें कभी कुछ नहीं मिलता।</value>
+    </data>
+    <data name="PrivacyTitle" xml:space="preserve">
+        <value>गोपनीयता के विकल्प</value>
+    </data>
+    <data name="PrivacyBody" xml:space="preserve">
+        <value>त्रुटियाँ पहले पल से रिपोर्ट होती हैं; गति और उपयोग के आँकड़े सिर्फ़ सहमति से, और बिना कुकीज़ के। विज़िटर यहाँ कभी भी अपना विकल्प बदल सकते हैं।</value>
+    </data>
+    <data name="LegalTitle" xml:space="preserve">
+        <value>कानूनी पेज, भरे हुए</value>
+    </data>
+    <data name="LegalBody" xml:space="preserve">
+        <value>गोपनीयता, शर्तें, कुकीज़, इम्प्रिंट और सुलभता, हर सैंपल की कंपनी के लिए लिखे हुए। ये सैंपल हैं: अपने पेज किसी वकील से जँचवाएँ।</value>
+    </data>
+    <data name="MissingTitle" xml:space="preserve">
+        <value>404 भी</value>
+    </data>
+    <data name="MissingBody" xml:space="preserve">
+        <value>गायब पते पर सैंपल की अपनी स्टाइल और भाषा में एक असली 404 मिलता है, वापस जाने के रास्ते के साथ।</value>
+    </data>
+    <data name="OfflineTitle" xml:space="preserve">
+        <value>इंस्टॉल होता है, और तेज़ी से खुलता है</value>
+    </data>
+    <data name="OfflineBody" xml:space="preserve">
+        <value>हर सैंपल अपने अलग ऐप के रूप में इंस्टॉल होता है, और उसकी फ़ाइलें अगली विज़िट के लिए रखी जाती हैं, जबकि हर पेज फिर भी सर्वर से ताज़ा आता है।</value>
+    </data>
+    <data name="LightTitle" xml:space="preserve">
+        <value>सिर्फ़ वही जो ज़रूरी है, जब ज़रूरी है</value>
+    </data>
+    <data name="LightBody" xml:space="preserve">
+        <value>फ़ॉन्ट, चैट और यह टूर सिर्फ़ उन्हीं पेजों पर और उसी पल डाउनलोड होते हैं जब उनका इस्तेमाल होता है।</value>
+    </data>
+    <data name="YoursTitle" xml:space="preserve">
+        <value>इसे अपना बनाएँ</value>
+    </data>
+    <data name="YoursBody" xml:space="preserve">
+        <value>bit new सभी {0} सैंपल के साथ एक प्रोजेक्ट बनाता है। अपने एजेंट को बताएँ कि उनसे क्या लेना है, साथ में अपने प्रोडक्ट के तथ्य और ब्रांड, और वह आपका लैंडिंग पेज तैयार कर देता है।</value>
+    </data>
+</root>

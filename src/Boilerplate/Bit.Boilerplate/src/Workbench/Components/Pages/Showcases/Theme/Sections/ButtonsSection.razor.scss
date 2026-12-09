@@ -1,0 +1,19 @@
+@import '../../../../../../Client/Boilerplate.Client.Core/Styles/abstracts/_bit-css-variables.scss';
+
+// The floating button is pinned to the stage, which doesn't scroll, rather than to the box that does.
+.scroll-top-stage {
+    position: relative;
+}
+
+.scroll-top-box {
+    height: 9rem;
+    overflow: auto;
+    border-radius: $bit-shape-radius-surface;
+    border: 1px solid $bit-color-border-tertiary;
+}
+
+.scroll-top-row {
+    padding: 0.5rem 0.75rem;
+    font-size: $bit-typography-fs-sm;
+    border-bottom: 1px solid $bit-color-border-tertiary;
+}

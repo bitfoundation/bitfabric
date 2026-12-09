@@ -1,0 +1,1023 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Lodgeboard: स्वतंत्र होटलों, छोटे ग्रुप और B&amp;B के लिए होटल सॉफ़्टवेयर</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>फ़्रंट डेस्क, हाउसकीपिंग, रेट और बुकिंग चैनलों के लिए एक प्रॉपर्टी मैनेजमेंट सिस्टम। 31 देशों में 2,300 प्रॉपर्टी, €4 प्रति कमरा प्रति माह से।</value>
+    </data>
+    <data name="NavDesk" xml:space="preserve">
+        <value>फ़्रंट डेस्क</value>
+    </data>
+    <data name="NavAudiences" xml:space="preserve">
+        <value>यह किनके लिए है</value>
+    </data>
+    <data name="NavPricing" xml:space="preserve">
+        <value>कीमतें</value>
+    </data>
+    <data name="NavPress" xml:space="preserve">
+        <value>प्रेस</value>
+    </data>
+    <data name="NavTrial" xml:space="preserve">
+        <value>मुफ़्त आज़माएँ</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>स्वतंत्र होटलों, छोटे ग्रुप और B&amp;B के लिए प्रॉपर्टी मैनेजमेंट। 2017 से पोर्टो और ल्यूब्लियाना से।</value>
+    </data>
+    <data name="FooterReviews" xml:space="preserve">
+        <value>रिव्यू और पुरस्कार</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>क्या यह बुकिंग साइटों से जुड़ता है?</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>24 कमरों का ख़र्च कितना होगा?</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>क्या यह सिटी टैक्स का हिसाब लगा सकता है?</value>
+    </data>
+    <data name="HeroEyebrow" xml:space="preserve">
+        <value>स्वतंत्र होटलों के लिए प्रॉपर्टी मैनेजमेंट</value>
+    </data>
+    <data name="HeroTitle" xml:space="preserve">
+        <value>फ़्रंट डेस्क चलाइए, सॉफ़्टवेयर नहीं।</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>Lodgeboard आगमन, कमरे, हाउसकीपिंग और बुकिंग चैनलों को एक ही बोर्ड पर रखता है, ताकि डेस्क पर जो भी हो, वह मेहमान की ओर देख सके।</value>
+    </data>
+    <data name="HeroTrial" xml:space="preserve">
+        <value>30 दिन का ट्रायल शुरू करें</value>
+    </data>
+    <data name="HeroDemo" xml:space="preserve">
+        <value>20 मिनट का डेमो बुक करें</value>
+    </data>
+    <data name="HeroFine" xml:space="preserve">
+        <value>कोई सेटअप फ़ीस नहीं। हम आपकी बुकिंग, मेहमान और रेट आपके मौजूदा सिस्टम से मुफ़्त में ले आते हैं।</value>
+    </data>
+    <data name="DeskCaption" xml:space="preserve">
+        <value>12 कमरों वाले एक होटल का आज का फ़्रंट डेस्क। किसी मेहमान का चेक-इन या चेक-आउट करें, या किसी कमरे को साफ़ मार्क करें, और बोर्ड को बदलते देखें।</value>
+    </data>
+    <data name="DeskRooms" xml:space="preserve">
+        <value>12 कमरे</value>
+    </data>
+    <data name="DeskToday" xml:space="preserve">
+        <value>आज एक नज़र में</value>
+    </data>
+    <data name="DeskInHouse" xml:space="preserve">
+        <value>होटल में</value>
+    </data>
+    <data name="DeskArriving" xml:space="preserve">
+        <value>आ रहे हैं</value>
+    </data>
+    <data name="DeskDeparting" xml:space="preserve">
+        <value>जा रहे हैं</value>
+    </data>
+    <data name="DeskToClean" xml:space="preserve">
+        <value>साफ़ करने हैं</value>
+    </data>
+    <data name="DeskArrivals" xml:space="preserve">
+        <value>आज के आगमन</value>
+    </data>
+    <data name="DeskDepartures" xml:space="preserve">
+        <value>आज के प्रस्थान</value>
+    </data>
+    <data name="DeskArrival1" xml:space="preserve">
+        <value>2 रातें · 14:30 बजे अपेक्षित</value>
+    </data>
+    <data name="DeskArrival2" xml:space="preserve">
+        <value>1 रात · 16:00 बजे अपेक्षित</value>
+    </data>
+    <data name="DeskArrival3" xml:space="preserve">
+        <value>3 रातें · 4 लोगों का परिवार · 17:15</value>
+    </data>
+    <data name="DeskArrival4" xml:space="preserve">
+        <value>2 रातें · देर से आगमन, 21:00</value>
+    </data>
+    <data name="DeskDeparture1" xml:space="preserve">
+        <value>पूरा भुगतान हो चुका</value>
+    </data>
+    <data name="DeskDeparture2" xml:space="preserve">
+        <value>€84 भुगतान बाकी: मिनीबार और सिटी टैक्स</value>
+    </data>
+    <data name="DeskCheckIn" xml:space="preserve">
+        <value>चेक-इन करें</value>
+    </data>
+    <data name="DeskCheckInLabel" xml:space="preserve">
+        <value>{0} को कमरा {1} में चेक-इन करें</value>
+    </data>
+    <data name="DeskCheckedIn" xml:space="preserve">
+        <value>चेक-इन हो गया</value>
+    </data>
+    <data name="DeskCheckOut" xml:space="preserve">
+        <value>चेक-आउट करें</value>
+    </data>
+    <data name="DeskCheckOutLabel" xml:space="preserve">
+        <value>{0} को कमरा {1} से चेक-आउट करें</value>
+    </data>
+    <data name="DeskCheckedOut" xml:space="preserve">
+        <value>चेक-आउट हो गया</value>
+    </data>
+    <data name="DeskRoomsLabel" xml:space="preserve">
+        <value>कमरे</value>
+    </data>
+    <data name="DeskFloor" xml:space="preserve">
+        <value>मंज़िल {0}</value>
+    </data>
+    <data name="DeskKindDouble" xml:space="preserve">
+        <value>डबल</value>
+    </data>
+    <data name="DeskKindTwin" xml:space="preserve">
+        <value>ट्विन</value>
+    </data>
+    <data name="DeskKindSuite" xml:space="preserve">
+        <value>सुइट</value>
+    </data>
+    <data name="DeskKindSingle" xml:space="preserve">
+        <value>सिंगल</value>
+    </data>
+    <data name="DeskKindFamily" xml:space="preserve">
+        <value>फ़ैमिली</value>
+    </data>
+    <data name="DeskStatusClean" xml:space="preserve">
+        <value>साफ़, तैयार</value>
+    </data>
+    <data name="DeskStatusDirty" xml:space="preserve">
+        <value>साफ़ करना है</value>
+    </data>
+    <data name="DeskStatusOccupied" xml:space="preserve">
+        <value>भरा हुआ</value>
+    </data>
+    <data name="DeskStatusArriving" xml:space="preserve">
+        <value>आगमन</value>
+    </data>
+    <data name="DeskStatusDeparting" xml:space="preserve">
+        <value>आज जाना है</value>
+    </data>
+    <data name="DeskStatusOutOfOrder" xml:space="preserve">
+        <value>ख़राब</value>
+    </data>
+    <data name="DeskMarkClean" xml:space="preserve">
+        <value>साफ़ मार्क करें</value>
+    </data>
+    <data name="DeskMarkCleanLabel" xml:space="preserve">
+        <value>कमरा {0} को साफ़ मार्क करें</value>
+    </data>
+    <data name="DeskMessageIn" xml:space="preserve">
+        <value>{0} का कमरा {1} में चेक-इन हो गया। दरवाज़े का कोड ईमेल से भेज दिया गया।</value>
+    </data>
+    <data name="DeskMessageOut" xml:space="preserve">
+        <value>{0} का कमरा {1} से चेक-आउट हो गया। कमरा हाउसकीपिंग की सूची में है।</value>
+    </data>
+    <data name="DeskMessageClean" xml:space="preserve">
+        <value>कमरा {0} साफ़ है और बेचने के लिए तैयार है।</value>
+    </data>
+    <data name="DeskTonight" xml:space="preserve">
+        <value>आज रात: {1} में से {0} कमरे बिक गए। कमरा 204 गुरुवार तक ख़राब है।</value>
+    </data>
+    <data name="StatsTitle" xml:space="preserve">
+        <value>आँकड़ों में Lodgeboard</value>
+    </data>
+    <data name="Stat1Value" xml:space="preserve">
+        <value>2,300</value>
+    </data>
+    <data name="Stat1Label" xml:space="preserve">
+        <value>होटल, ग्रुप और B&amp;B</value>
+    </data>
+    <data name="Stat2Value" xml:space="preserve">
+        <value>31</value>
+    </data>
+    <data name="Stat2Label" xml:space="preserve">
+        <value>देश, आइसलैंड से पुर्तगाल तक</value>
+    </data>
+    <data name="Stat3Value" xml:space="preserve">
+        <value>4.1 मिलियन</value>
+    </data>
+    <data name="Stat3Label" xml:space="preserve">
+        <value>2025 में Lodgeboard के ज़रिए बुक की गई रातें</value>
+    </data>
+    <data name="Stat4Value" xml:space="preserve">
+        <value>4 मिनट</value>
+    </data>
+    <data name="Stat4Label" xml:space="preserve">
+        <value>सपोर्ट से पहला जवाब मिलने का औसत समय (मीडियन), दिन हो या रात</value>
+    </data>
+    <data name="AudiencesEyebrow" xml:space="preserve">
+        <value>यह किनके लिए है</value>
+    </data>
+    <data name="AudiencesTitle" xml:space="preserve">
+        <value>उन प्रॉपर्टी के लिए बना, जिन्हें विभाग नहीं, लोग चलाते हैं</value>
+    </data>
+    <data name="AudienceHotelsTab" xml:space="preserve">
+        <value>स्वतंत्र होटल</value>
+    </data>
+    <data name="AudienceHotelsWho" xml:space="preserve">
+        <value>15 से 120 कमरे, एक प्रॉपर्टी</value>
+    </data>
+    <data name="AudienceHotelsTitle" xml:space="preserve">
+        <value>एक फ़्रंट डेस्क, जो भरे हुए होटल के साथ क़दम मिलाकर चले</value>
+    </data>
+    <data name="AudienceHotelsBody" xml:space="preserve">
+        <value>चेक-इन, पेमेंट, हाउसकीपिंग और बुकिंग चैनल एक ही जगह, ताकि डेस्क पर बैठा व्यक्ति स्क्रीन को नहीं, मेहमानों को देखे।</value>
+    </data>
+    <data name="AudienceHotelsPoint1" xml:space="preserve">
+        <value>40 से ज़्यादा बुकिंग चैनलों के साथ दोतरफ़ा सिंक</value>
+    </data>
+    <data name="AudienceHotelsPoint2" xml:space="preserve">
+        <value>दरवाज़े के कोड के साथ ऑनलाइन चेक-इन</value>
+    </data>
+    <data name="AudienceHotelsPoint3" xml:space="preserve">
+        <value>आपकी साइट पर एक बुकिंग इंजन, बिना कमीशन</value>
+    </data>
+    <data name="AudienceHotelsPoint4" xml:space="preserve">
+        <value>कमरे के प्रकार और चैनल के अनुसार रेवेन्यू रिपोर्ट</value>
+    </data>
+    <data name="AudienceHotelsFigure" xml:space="preserve">
+        <value>2 मिनट</value>
+    </data>
+    <data name="AudienceHotelsFigureLabel" xml:space="preserve">
+        <value>Hotel Marlowe में औसत चेक-इन, पहले 6 मिनट लगते थे</value>
+    </data>
+    <data name="AudienceHotelsPlan" xml:space="preserve">
+        <value>ज़्यादातर Professional चुनते हैं, €7 प्रति कमरा प्रति माह</value>
+    </data>
+    <data name="AudienceGroupsTab" xml:space="preserve">
+        <value>छोटे ग्रुप</value>
+    </data>
+    <data name="AudienceGroupsWho" xml:space="preserve">
+        <value>2 से 10 प्रॉपर्टी</value>
+    </data>
+    <data name="AudienceGroupsTitle" xml:space="preserve">
+        <value>हर प्रॉपर्टी का एक ही नज़ारा, हेड ऑफ़िस के किसी प्रोजेक्ट के बिना</value>
+    </data>
+    <data name="AudienceGroupsBody" xml:space="preserve">
+        <value>अपने सभी होटलों की ऑक्यूपेंसी, रेवेन्यू और मेहमानों का इतिहास देखें, ग्रुप रेट एक बार सेट करें, और स्टाफ़ को एक ही लॉगिन से प्रॉपर्टी के बीच आने-जाने दें।</value>
+    </data>
+    <data name="AudienceGroupsPoint1" xml:space="preserve">
+        <value>केंद्रीय रिपोर्ट और रेट</value>
+    </data>
+    <data name="AudienceGroupsPoint2" xml:space="preserve">
+        <value>सभी प्रॉपर्टी में साझा मेहमान प्रोफ़ाइल</value>
+    </data>
+    <data name="AudienceGroupsPoint3" xml:space="preserve">
+        <value>एक लॉगिन, हर प्रॉपर्टी के लिए अलग भूमिकाएँ</value>
+    </data>
+    <data name="AudienceGroupsPoint4" xml:space="preserve">
+        <value>दो क्लिक में बुकिंग को दूसरी प्रॉपर्टी में ले जाएँ</value>
+    </data>
+    <data name="AudienceGroupsFigure" xml:space="preserve">
+        <value>1 लॉगिन</value>
+    </data>
+    <data name="AudienceGroupsFigureLabel" xml:space="preserve">
+        <value>हर प्रॉपर्टी और हर भूमिका के लिए</value>
+    </data>
+    <data name="AudienceGroupsPlan" xml:space="preserve">
+        <value>Groups, €6 प्रति कमरा प्रति माह</value>
+    </data>
+    <data name="AudienceBnbTab" xml:space="preserve">
+        <value>B&amp;B और गेस्टहाउस</value>
+    </data>
+    <data name="AudienceBnbWho" xml:space="preserve">
+        <value>15 कमरों तक, अक्सर मालिक ख़ुद चलाते हैं</value>
+    </data>
+    <data name="AudienceBnbTitle" xml:space="preserve">
+        <value>एक गेस्टहाउस को जो कुछ चाहिए, सब एक iPad पर</value>
+    </data>
+    <data name="AudienceBnbBody" xml:space="preserve">
+        <value>बुकिंग लें, स्वागत ईमेल भेजें, सिटी टैक्स के साथ इनवॉइस प्रिंट करें और देखें कि नाश्ता कौन कर रहा है, चाहें तो रसोई की मेज़ से ही।</value>
+    </data>
+    <data name="AudienceBnbPoint1" xml:space="preserve">
+        <value>ड्रैग-एंड-ड्रॉप बुकिंग वाला कैलेंडर</value>
+    </data>
+    <data name="AudienceBnbPoint2" xml:space="preserve">
+        <value>सिटी टैक्स के हिसाब के साथ इनवॉइस</value>
+    </data>
+    <data name="AudienceBnbPoint3" xml:space="preserve">
+        <value>स्वागत और रास्ता बताने वाले ईमेल</value>
+    </data>
+    <data name="AudienceBnbPoint4" xml:space="preserve">
+        <value>iPad पर चलता है, और कुछ समय के लिए ऑफ़लाइन भी</value>
+    </data>
+    <data name="AudienceBnbFigure" xml:space="preserve">
+        <value>€39</value>
+    </data>
+    <data name="AudienceBnbFigureLabel" xml:space="preserve">
+        <value>प्रति माह Essentials पर, 9 कमरों तक</value>
+    </data>
+    <data name="AudienceBnbPlan" xml:space="preserve">
+        <value>Essentials, €4 प्रति कमरा, न्यूनतम €39</value>
+    </data>
+    <data name="DayEyebrow" xml:space="preserve">
+        <value>डेस्क पर एक दिन</value>
+    </data>
+    <data name="DayTitle" xml:space="preserve">
+        <value>नाश्ते की सूची से नाइट ऑडिट तक</value>
+    </data>
+    <data name="DayLede" xml:space="preserve">
+        <value>साल के हर दिन वही पाँच पल। Lodgeboard अगला पल आने से पहले ही उसे तैयार रखता है।</value>
+    </data>
+    <data name="Day1Time" xml:space="preserve">
+        <value>06:30</value>
+    </data>
+    <data name="Day1Title" xml:space="preserve">
+        <value>नाश्ते की सूची</value>
+    </data>
+    <data name="Day1Body" xml:space="preserve">
+        <value>रसोई देखती है कि कितने नाश्ते तैयार करने हैं, और एलर्जी और जल्दी निकलने वाले मेहमान अलग से चिह्नित रहते हैं।</value>
+    </data>
+    <data name="Day2Time" xml:space="preserve">
+        <value>10:00</value>
+    </data>
+    <data name="Day2Title" xml:space="preserve">
+        <value>प्रस्थान और हाउसकीपिंग</value>
+    </data>
+    <data name="Day2Body" xml:space="preserve">
+        <value>मेहमान डेस्क पर या iPad पर हिसाब चुकाते हैं, और हर कमरा उसी क्रम में हाउसकीपिंग को जाता है जिसमें उसकी ज़रूरत है।</value>
+    </data>
+    <data name="Day3Time" xml:space="preserve">
+        <value>14:00</value>
+    </data>
+    <data name="Day3Title" xml:space="preserve">
+        <value>आगमन</value>
+    </data>
+    <data name="Day3Body" xml:space="preserve">
+        <value>जिन मेहमानों ने ऑनलाइन चेक-इन किया, उन्हें ईमेल से दरवाज़े का कोड मिलता है। बाकी के लिए रजिस्ट्रेशन कार्ड भरा हुआ तैयार रहता है।</value>
+    </data>
+    <data name="Day4Time" xml:space="preserve">
+        <value>18:00</value>
+    </data>
+    <data name="Day4Title" xml:space="preserve">
+        <value>रेट और चैनल</value>
+    </data>
+    <data name="Day4Body" xml:space="preserve">
+        <value>कल की कीमत एक बार बदलें, और हर बुकिंग चैनल और आपकी अपनी वेबसाइट एक मिनट के भीतर उसे अपना लेते हैं।</value>
+    </data>
+    <data name="Day5Time" xml:space="preserve">
+        <value>23:30</value>
+    </data>
+    <data name="Day5Title" xml:space="preserve">
+        <value>नाइट ऑडिट</value>
+    </data>
+    <data name="Day5Body" xml:space="preserve">
+        <value>दिन अपने आप बंद हो जाता है: पेमेंट का मिलान, सिटी टैक्स की गिनती, और सुबह तक रिपोर्ट मैनेजर के इनबॉक्स में।</value>
+    </data>
+    <data name="CasePlate" xml:space="preserve">
+        <value>42 कमरे · ल्यूब्लियाना</value>
+    </data>
+    <data name="CaseEyebrow" xml:space="preserve">
+        <value>ग्राहक की कहानी</value>
+    </data>
+    <data name="CaseTitle" xml:space="preserve">
+        <value>Hotel Marlowe ने चेक-इन छह मिनट से घटाकर दो मिनट कर दिया</value>
+    </data>
+    <data name="CaseBody" xml:space="preserve">
+        <value>Marlowe, ल्यूब्लियाना के पुराने शहर में 42 कमरों वाला होटल है, जिसे 14 लोगों की टीम चलाती है। 2025 में, फ़रवरी के एक शांत हफ़्ते में, यह एक डेस्कटॉप सिस्टम और दो बुकिंग साइटों के एक्स्ट्रानेट छोड़कर Lodgeboard पर आ गया।</value>
+    </data>
+    <data name="CaseNumber1Value" xml:space="preserve">
+        <value>6 → 2 मिनट</value>
+    </data>
+    <data name="CaseNumber1Label" xml:space="preserve">
+        <value>औसत चेक-इन, ऑनलाइन चेक-इन और दरवाज़े के कोड के साथ</value>
+    </data>
+    <data name="CaseNumber2Value" xml:space="preserve">
+        <value>18% → 31%</value>
+    </data>
+    <data name="CaseNumber2Label" xml:space="preserve">
+        <value>रातें सीधे बुक हुईं, पहले ही साल में</value>
+    </data>
+    <data name="CaseNumber3Value" xml:space="preserve">
+        <value>11 घंटे</value>
+    </data>
+    <data name="CaseNumber3Label" xml:space="preserve">
+        <value>हर हफ़्ते, जो अब चैनलों के मिलान में नहीं लगते</value>
+    </data>
+    <data name="CaseQuote" xml:space="preserve">
+        <value>अगस्त के किसी शुक्रवार को हमारे यहाँ 40 मेहमान आते हैं। अब डेस्क मेहमानों से बात करता है और बाकी काम बोर्ड करता है।</value>
+    </data>
+    <data name="CaseQuoteBy" xml:space="preserve">
+        <value>Nika Zupan, जनरल मैनेजर, Hotel Marlowe</value>
+    </data>
+    <data name="ReviewsEyebrow" xml:space="preserve">
+        <value>रिव्यू और पुरस्कार</value>
+    </data>
+    <data name="ReviewsTitle" xml:space="preserve">
+        <value>होटल वाले बिना पूछे क्या कहते हैं</value>
+    </data>
+    <data name="TrustWord" xml:space="preserve">
+        <value>बेहतरीन</value>
+    </data>
+    <data name="TrustStars" xml:space="preserve">
+        <value>5 में से 4.7 स्टार</value>
+    </data>
+    <data name="TrustScore" xml:space="preserve">
+        <value>TrustScore 5 में से 4.7</value>
+    </data>
+    <data name="TrustCount" xml:space="preserve">
+        <value>Trustpilot पर 1,284 रिव्यू के आधार पर</value>
+    </data>
+    <data name="TrustLink" xml:space="preserve">
+        <value>रिव्यू पढ़ें</value>
+    </data>
+    <data name="TrustSample" xml:space="preserve">
+        <value>सैंपल आँकड़े। इन्हें अपने TrustScore, रिव्यू की संख्या और प्रोफ़ाइल लिंक से बदलें, और इन्हें अपडेट रखें।</value>
+    </data>
+    <data name="ReviewFiveStars" xml:space="preserve">
+        <value>5 में से 5 स्टार</value>
+    </data>
+    <data name="Review1Quote" xml:space="preserve">
+        <value>हमने सीज़न के बीच में स्विच किया और एक भी बुकिंग नहीं गँवाई। इंपोर्ट में एक वीकेंड लगा, ट्रेनिंग में एक दोपहर।</value>
+    </data>
+    <data name="Review1Name" xml:space="preserve">
+        <value>Henrik Aalto</value>
+    </data>
+    <data name="Review1Place" xml:space="preserve">
+        <value>Villa Saaristo, 18 कमरे, Turku</value>
+    </data>
+    <data name="Review2Quote" xml:space="preserve">
+        <value>जब हमारा कार्ड टर्मिनल अटक गया, तो सपोर्ट ने रात के दो बजे जवाब दिया। सिर्फ़ इसी बात के लिए कीमत वसूल है।</value>
+    </data>
+    <data name="Review2Name" xml:space="preserve">
+        <value>Giulia Ferri</value>
+    </data>
+    <data name="Review2Place" xml:space="preserve">
+        <value>Casa Ferri B&amp;B, 6 कमरे, Lucca</value>
+    </data>
+    <data name="AwardsTitle" xml:space="preserve">
+        <value>पुरस्कार</value>
+    </data>
+    <data name="Award1Year" xml:space="preserve">
+        <value>2025</value>
+    </data>
+    <data name="Award1Name" xml:space="preserve">
+        <value>स्वतंत्र होटलों के लिए सबसे अच्छा PMS</value>
+    </data>
+    <data name="Award1By" xml:space="preserve">
+        <value>Independent Hoteliers' Forum</value>
+    </data>
+    <data name="Award2Year" xml:space="preserve">
+        <value>2024</value>
+    </data>
+    <data name="Award2Name" xml:space="preserve">
+        <value>साल का फ़्रंट डेस्क सॉफ़्टवेयर</value>
+    </data>
+    <data name="Award2By" xml:space="preserve">
+        <value>Alpine Hospitality Awards</value>
+    </data>
+    <data name="Award3Year" xml:space="preserve">
+        <value>2023</value>
+    </data>
+    <data name="Award3Name" xml:space="preserve">
+        <value>छोटे होटलों के लिए टेक्नोलॉजी पुरस्कार</value>
+    </data>
+    <data name="Award3By" xml:space="preserve">
+        <value>Atlantic Hotel Show</value>
+    </data>
+    <data name="AwardsSample" xml:space="preserve">
+        <value>सैंपल पुरस्कार, इस पेज के लिए गढ़े गए। सिर्फ़ वही पुरस्कार दिखाएँ जो आपने जीते हैं, हर एक के लिंक के साथ।</value>
+    </data>
+    <data name="CtaTitle" xml:space="preserve">
+        <value>इसे अपने डेस्क पर किसी असली दिन आज़माएँ</value>
+    </data>
+    <data name="CtaBody" xml:space="preserve">
+        <value>Professional के हर फ़ीचर और आपके अपने डेटा के साथ 30 दिन, जिसे हम आपके लिए इंपोर्ट करते हैं। न कार्ड, न कोई अनुबंध, जब तक आप फ़ैसला न कर लें।</value>
+    </data>
+    <data name="CtaPricing" xml:space="preserve">
+        <value>कीमतें देखें</value>
+    </data>
+    <data name="AppsBody" xml:space="preserve">
+        <value>ब्राउज़र में, फ़्रंट डेस्क के PC पर Windows ऐप के साथ, और हाउसकीपिंग और दरवाज़े पर चेक-इन के लिए iPad पर।</value>
+    </data>
+    <data name="PricingPageTitle" xml:space="preserve">
+        <value>कीमतें | Lodgeboard</value>
+    </data>
+    <data name="PricingDescription" xml:space="preserve">
+        <value>Lodgeboard की कीमत €4 से €7 प्रति कमरा प्रति माह है, बिना सेटअप फ़ीस और मुफ़्त इंपोर्ट के साथ। कमरा कैलकुलेटर से अपनी कीमत निकालें, या बड़े ग्रुप के लिए हमसे बात करें।</value>
+    </data>
+    <data name="PricingTitle" xml:space="preserve">
+        <value>प्रति कमरा एक कीमत, और उसके पीछे कुछ छिपा नहीं</value>
+    </data>
+    <data name="PricingLede" xml:space="preserve">
+        <value>जितने कमरे आपके पास हैं उनके लिए भुगतान करें, उन फ़ीचर के लिए नहीं जिनका आप उपयोग नहीं करते। कोई सेटअप फ़ीस नहीं, बुकिंग पर कोई कमीशन नहीं, और आपके मौजूदा सिस्टम से मुफ़्त में ट्रांसफ़र।</value>
+    </data>
+    <data name="CalcTitle" xml:space="preserve">
+        <value>अपनी कीमत निकालें</value>
+    </data>
+    <data name="CalcRooms" xml:space="preserve">
+        <value>आपकी प्रॉपर्टी के कमरे, या Groups के लिए सभी प्रॉपर्टी के कमरे</value>
+    </data>
+    <data name="CalcRoomsValue" xml:space="preserve">
+        <value>{0} कमरे</value>
+    </data>
+    <data name="CalcPlan" xml:space="preserve">
+        <value>प्लान</value>
+    </data>
+    <data name="CalcMonthly" xml:space="preserve">
+        <value>आपकी मासिक कीमत, VAT के बिना</value>
+    </data>
+    <data name="CalcMath" xml:space="preserve">
+        <value>{0} कमरे × {1} = {2}</value>
+    </data>
+    <data name="CalcMinimum" xml:space="preserve">
+        <value>{1} का न्यूनतम शुल्क {0} प्रति माह लागू होता है।</value>
+    </data>
+    <data name="CalcYearly" xml:space="preserve">
+        <value>या सालाना भुगतान पर {0} प्रति वर्ष, {1}% कम।</value>
+    </data>
+    <data name="CalcNote" xml:space="preserve">
+        <value>कोई सेटअप फ़ीस नहीं। 30 दिन के नोटिस पर रद्द करें।</value>
+    </data>
+    <data name="MoneyEur" xml:space="preserve">
+        <value>€{0}</value>
+    </data>
+    <data name="PlansEyebrow" xml:space="preserve">
+        <value>प्लान</value>
+    </data>
+    <data name="PlansTitle" xml:space="preserve">
+        <value>तीन प्लान, और बाकी के लिए एक बातचीत</value>
+    </data>
+    <data name="PerRoomMonth" xml:space="preserve">
+        <value>प्रति कमरा प्रति माह</value>
+    </data>
+    <data name="PlanMinimum" xml:space="preserve">
+        <value>न्यूनतम {0} प्रति माह</value>
+    </data>
+    <data name="PlanEssentials" xml:space="preserve">
+        <value>Essentials</value>
+    </data>
+    <data name="PlanEssentialsSummary" xml:space="preserve">
+        <value>B&amp;B, गेस्टहाउस और छोटे होटलों के लिए।</value>
+    </data>
+    <data name="PlanEssentialsFeature1" xml:space="preserve">
+        <value>फ़्रंट डेस्क और बुकिंग कैलेंडर</value>
+    </data>
+    <data name="PlanEssentialsFeature2" xml:space="preserve">
+        <value>iPad पर हाउसकीपिंग</value>
+    </data>
+    <data name="PlanEssentialsFeature3" xml:space="preserve">
+        <value>सिटी टैक्स के साथ इनवॉइस</value>
+    </data>
+    <data name="PlanEssentialsFeature4" xml:space="preserve">
+        <value>स्वागत और रास्ता बताने वाले ईमेल</value>
+    </data>
+    <data name="PlanProfessional" xml:space="preserve">
+        <value>Professional</value>
+    </data>
+    <data name="PlanProfessionalSummary" xml:space="preserve">
+        <value>उन स्वतंत्र होटलों के लिए जो कई चैनलों पर बेचते हैं।</value>
+    </data>
+    <data name="PlanProfessionalFeature1" xml:space="preserve">
+        <value>Essentials में सब कुछ</value>
+    </data>
+    <data name="PlanProfessionalFeature2" xml:space="preserve">
+        <value>40 से ज़्यादा बुकिंग चैनलों के साथ दोतरफ़ा सिंक</value>
+    </data>
+    <data name="PlanProfessionalFeature3" xml:space="preserve">
+        <value>आपकी साइट के लिए एक बुकिंग इंजन, बिना कमीशन</value>
+    </data>
+    <data name="PlanProfessionalFeature4" xml:space="preserve">
+        <value>ऑनलाइन चेक-इन, दरवाज़े के कोड और रेवेन्यू रिपोर्ट</value>
+    </data>
+    <data name="PlanGroups" xml:space="preserve">
+        <value>Groups</value>
+    </data>
+    <data name="PlanGroupsSummary" xml:space="preserve">
+        <value>एक खाते में 2 से 10 प्रॉपर्टी के लिए।</value>
+    </data>
+    <data name="PlanGroupsFeature1" xml:space="preserve">
+        <value>Professional में सब कुछ</value>
+    </data>
+    <data name="PlanGroupsFeature2" xml:space="preserve">
+        <value>केंद्रीय रिपोर्ट और ग्रुप रेट</value>
+    </data>
+    <data name="PlanGroupsFeature3" xml:space="preserve">
+        <value>सभी प्रॉपर्टी में साझा मेहमान प्रोफ़ाइल</value>
+    </data>
+    <data name="PlanGroupsFeature4" xml:space="preserve">
+        <value>एक लॉगिन, हर प्रॉपर्टी के लिए अलग भूमिकाएँ</value>
+    </data>
+    <data name="PlanEnterprise" xml:space="preserve">
+        <value>Enterprise</value>
+    </data>
+    <data name="PlanEnterpriseSummary" xml:space="preserve">
+        <value>10 से ज़्यादा प्रॉपर्टी या 500 से ज़्यादा कमरों के लिए।</value>
+    </data>
+    <data name="PlanEnterprisePrice" xml:space="preserve">
+        <value>आइए बात करें</value>
+    </data>
+    <data name="Enterprise1" xml:space="preserve">
+        <value>आपके डोर लॉक, POS और अकाउंटिंग के साथ इंटीग्रेशन</value>
+    </data>
+    <data name="Enterprise2" xml:space="preserve">
+        <value>99.9% अपटाइम की प्रतिबद्धता</value>
+    </data>
+    <data name="Enterprise3" xml:space="preserve">
+        <value>एक तय अकाउंट मैनेजर और ऑन-साइट ट्रेनिंग</value>
+    </data>
+    <data name="Enterprise4" xml:space="preserve">
+        <value>आपके डेटा वेयरहाउस में हर रात एक्सपोर्ट</value>
+    </data>
+    <data name="TalkToUs" xml:space="preserve">
+        <value>हमसे बात करें</value>
+    </data>
+    <data name="PricingFaqEyebrow" xml:space="preserve">
+        <value>सवाल</value>
+    </data>
+    <data name="PricingFaqTitle" xml:space="preserve">
+        <value>बैंक से पूछने से पहले</value>
+    </data>
+    <data name="PricingFaq1Question" xml:space="preserve">
+        <value>क्या कोई सेटअप फ़ीस है?</value>
+    </data>
+    <data name="PricingFaq1Answer" xml:space="preserve">
+        <value>नहीं। हम आपकी बुकिंग, मेहमान और रेट आपके मौजूदा सिस्टम से मुफ़्त में इंपोर्ट करते हैं, और पहला ट्रेनिंग सेशन शामिल है।</value>
+    </data>
+    <data name="PricingFaq2Question" xml:space="preserve">
+        <value>कमरा किसे माना जाता है?</value>
+    </data>
+    <data name="PricingFaq2Answer" xml:space="preserve">
+        <value>हर वह यूनिट जिसे आप प्रति रात बेचते हैं: कमरे, अपार्टमेंट या एक यूनिट के रूप में बेचे जाने वाले डॉर्म बेड। ख़राब पड़े कमरे भी गिने जाते हैं।</value>
+    </data>
+    <data name="PricingFaq3Question" xml:space="preserve">
+        <value>क्या आप बुकिंग पर कमीशन लेते हैं?</value>
+    </data>
+    <data name="PricingFaq3Answer" xml:space="preserve">
+        <value>कभी नहीं। बुकिंग इंजन और चैनल मैनेजर प्लान की कीमत में शामिल हैं, चाहे आप कितनी भी रातें बेचें।</value>
+    </data>
+    <data name="PricingFaq4Question" xml:space="preserve">
+        <value>क्या हम बाद में प्लान या कमरों की संख्या बदल सकते हैं?</value>
+    </data>
+    <data name="PricingFaq4Answer" xml:space="preserve">
+        <value>हाँ, एक महीने से अगले महीने तक। कमरे जोड़ना तुरंत लागू होता है; छोटे प्लान पर जाना अगले बिल से लागू होता है।</value>
+    </data>
+    <data name="PricingFaq5Question" xml:space="preserve">
+        <value>ट्रायल कैसे काम करता है?</value>
+    </data>
+    <data name="PricingFaq5Answer" xml:space="preserve">
+        <value>आपके अपने डेटा के साथ Professional के 30 दिन, कार्ड की ज़रूरत नहीं। आख़िर में आप एक प्लान चुनते हैं, या हम खाता और उसका डेटा हटा देते हैं।</value>
+    </data>
+    <data name="PressPageTitle" xml:space="preserve">
+        <value>प्रेस किट | Lodgeboard</value>
+    </data>
+    <data name="PressDescription" xml:space="preserve">
+        <value>स्वतंत्र होटलों के प्रॉपर्टी मैनेजमेंट सिस्टम Lodgeboard के बारे में लिखने के लिए तथ्य, लोगो, रंग और संपर्क।</value>
+    </data>
+    <data name="PressTitle" xml:space="preserve">
+        <value>प्रेस किट</value>
+    </data>
+    <data name="PressLede" xml:space="preserve">
+        <value>Lodgeboard के बारे में लिखने के लिए जो कुछ चाहिए, सब यहाँ है। इनमें से कुछ भी बेझिझक इस्तेमाल करें, और जो यहाँ नहीं है वह हमसे माँगें।</value>
+    </data>
+    <data name="PressAboutTitle" xml:space="preserve">
+        <value>60 शब्दों में Lodgeboard</value>
+    </data>
+    <data name="PressAboutText" xml:space="preserve">
+        <value>Lodgeboard स्वतंत्र होटलों, छोटे होटल ग्रुप और B&amp;B के लिए एक प्रॉपर्टी मैनेजमेंट सिस्टम बनाता है। 31 देशों में 2,300 से ज़्यादा प्रॉपर्टी अपना फ़्रंट डेस्क, हाउसकीपिंग, रेट और बुकिंग चैनल इसी पर चलाती हैं। कंपनी की स्थापना 2017 में पोर्टो में एक पूर्व होटल मैनेजर और एक इंजीनियर ने की थी, और पोर्टो और ल्यूब्लियाना में इसमें 85 लोग काम करते हैं।</value>
+    </data>
+    <data name="PressCopy" xml:space="preserve">
+        <value>टेक्स्ट कॉपी करें</value>
+    </data>
+    <data name="PressCopied" xml:space="preserve">
+        <value>कॉपी हो गया</value>
+    </data>
+    <data name="Fact1Label" xml:space="preserve">
+        <value>स्थापना</value>
+    </data>
+    <data name="Fact1Value" xml:space="preserve">
+        <value>2017, पोर्टो में</value>
+    </data>
+    <data name="Fact2Label" xml:space="preserve">
+        <value>ऑफ़िस</value>
+    </data>
+    <data name="Fact2Value" xml:space="preserve">
+        <value>पोर्टो और ल्यूब्लियाना</value>
+    </data>
+    <data name="Fact3Label" xml:space="preserve">
+        <value>लोग</value>
+    </data>
+    <data name="Fact3Value" xml:space="preserve">
+        <value>85</value>
+    </data>
+    <data name="Fact4Label" xml:space="preserve">
+        <value>प्रॉपर्टी</value>
+    </data>
+    <data name="Fact4Value" xml:space="preserve">
+        <value>31 देशों में 2,300</value>
+    </data>
+    <data name="Fact5Label" xml:space="preserve">
+        <value>2025 में रातें</value>
+    </data>
+    <data name="Fact5Value" xml:space="preserve">
+        <value>4.1 मिलियन</value>
+    </data>
+    <data name="Fact6Label" xml:space="preserve">
+        <value>फ़ंडिंग</value>
+    </data>
+    <data name="Fact6Value" xml:space="preserve">
+        <value>2021 से मुनाफ़े में, कोई बाहरी निवेशक नहीं</value>
+    </data>
+    <data name="PressLogosTitle" xml:space="preserve">
+        <value>लोगो और रंग</value>
+    </data>
+    <data name="PressLogosLede" xml:space="preserve">
+        <value>वेक्टर फ़ाइलें, प्रिंट और स्क्रीन के लिए तैयार। कृपया इन्हें दोबारा न बनाएँ, इनके रंग न बदलें और इन्हें खींचें नहीं।</value>
+    </data>
+    <data name="LogoFull" xml:space="preserve">
+        <value>लोगो, हल्की पृष्ठभूमि के लिए</value>
+    </data>
+    <data name="LogoFullNote" xml:space="preserve">
+        <value>SVG, चारकोल और पीतल</value>
+    </data>
+    <data name="LogoLight" xml:space="preserve">
+        <value>लोगो, गहरी पृष्ठभूमि के लिए</value>
+    </data>
+    <data name="LogoLightNote" xml:space="preserve">
+        <value>SVG, स्टोन और पीतल</value>
+    </data>
+    <data name="LogoMark" xml:space="preserve">
+        <value>की-टैग चिह्न</value>
+    </data>
+    <data name="LogoMarkNote" xml:space="preserve">
+        <value>SVG, छोटी जगहों और ऐप आइकन के लिए</value>
+    </data>
+    <data name="PressDownloadSvg" xml:space="preserve">
+        <value>SVG डाउनलोड करें</value>
+    </data>
+    <data name="PressColorsTitle" xml:space="preserve">
+        <value>रंग</value>
+    </data>
+    <data name="ColorCharcoal" xml:space="preserve">
+        <value>चारकोल</value>
+    </data>
+    <data name="ColorBrass" xml:space="preserve">
+        <value>पीतल</value>
+    </data>
+    <data name="ColorStone" xml:space="preserve">
+        <value>स्टोन</value>
+    </data>
+    <data name="PressUsage" xml:space="preserve">
+        <value>नाम Lodgeboard लिखें, एक ही शब्द में, बड़े L के साथ। की-टैग अकेले सिर्फ़ वहीं इस्तेमाल करें जहाँ पूरा लोगो न समाए।</value>
+    </data>
+    <data name="PressFoundersTitle" xml:space="preserve">
+        <value>संस्थापक</value>
+    </data>
+    <data name="Founder1Name" xml:space="preserve">
+        <value>Teresa Lobo</value>
+    </data>
+    <data name="Founder1Role" xml:space="preserve">
+        <value>सह-संस्थापक और CEO</value>
+    </data>
+    <data name="Founder1Bio" xml:space="preserve">
+        <value>Lodgeboard शुरू करने से पहले नौ साल तक Douro पर 40 कमरों का एक होटल चलाया। आज भी हर तिमाही में एक बार किसी ग्राहक के होटल में डेस्क पर एक शिफ़्ट करती हैं।</value>
+    </data>
+    <data name="Founder2Name" xml:space="preserve">
+        <value>Luka Horvat</value>
+    </data>
+    <data name="Founder2Role" xml:space="preserve">
+        <value>सह-संस्थापक और CTO</value>
+    </data>
+    <data name="Founder2Bio" xml:space="preserve">
+        <value>Kranjska Gora में एक अल्पाइन स्की रिज़ॉर्ट ग्रुप के लिए बुकिंग सिस्टम बनाए, फिर कोड की पहली पंक्ति से Lodgeboard की इंजीनियरिंग का नेतृत्व किया।</value>
+    </data>
+    <data name="PressContactTitle" xml:space="preserve">
+        <value>प्रेस संपर्क</value>
+    </data>
+    <data name="PressContactName" xml:space="preserve">
+        <value>Ana Ribeiro</value>
+    </data>
+    <data name="PressContactRole" xml:space="preserve">
+        <value>कम्युनिकेशंस, पोर्टो</value>
+    </data>
+    <data name="PressContactNote" xml:space="preserve">
+        <value>हम प्रेस के अनुरोधों का जवाब एक कार्यदिवस के भीतर देते हैं, और इंटरव्यू और किसी ग्राहक के होटल का दौरा भी तय कर सकते हैं।</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>Lodgeboard के बारे में</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Lodgeboard की शुरुआत 2017 में पोर्टो में एक होटल मैनेजर और एक इंजीनियर ने की थी। आज पोर्टो और ल्यूब्लियाना में 85 लोग इसे 2,300 प्रॉपर्टी के लिए बनाते हैं।</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>हम डेस्क के पीछे काम करने वाले लोगों के लिए सॉफ़्टवेयर बनाते हैं: मालिक, रिसेप्शनिस्ट, हाउसकीपर और नाइट पोर्टर। हम 85 लोग हैं, पोर्टो और ल्यूब्लियाना में।</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>एक फ़्रंट डेस्क से शुरुआत</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>Teresa Lobo ने नौ साल तक Douro पर 40 कमरों का एक होटल चलाया, तीन ऐसे सिस्टम के साथ जो आपस में बात नहीं करते थे, और एक व्हाइटबोर्ड के साथ जो असली काम करता था।</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>2017 में उन्होंने और Luka Horvat ने उसी व्हाइटबोर्ड को सॉफ़्टवेयर के रूप में बनाया: आगमन, कमरों और हाउसकीपिंग के लिए एक बोर्ड, जो बुकिंग साइटों से जुड़ा था। उनका अपना होटल पहला ग्राहक बना।</value>
+    </data>
+    <data name="StoryBody3" xml:space="preserve">
+        <value>Lodgeboard 2021 से बिना किसी बाहरी निवेशक के मुनाफ़े में है, इसलिए रोडमैप होटल वाले लिखते हैं, कोई बोर्ड नहीं।</value>
+    </data>
+    <data name="PrinciplesTitle" xml:space="preserve">
+        <value>हम कैसे काम करते हैं</value>
+    </data>
+    <data name="Principle1Title" xml:space="preserve">
+        <value>नाइट पोर्टर की तरह जवाब दें</value>
+    </data>
+    <data name="Principle1Body" xml:space="preserve">
+        <value>होटल कभी बंद नहीं होते, इसलिए सपोर्ट भी नहीं। दिन हो या रात, चैट या फ़ोन पर एक व्यक्ति जवाब देता है, औसतन (मीडियन) चार मिनट में।</value>
+    </data>
+    <data name="Principle2Title" xml:space="preserve">
+        <value>हर तिमाही एक शिफ़्ट करें</value>
+    </data>
+    <data name="Principle2Body" xml:space="preserve">
+        <value>Lodgeboard में हर कोई, इंजीनियर भी, हर तीन महीने में किसी ग्राहक के फ़्रंट डेस्क पर एक शिफ़्ट करता है।</value>
+    </data>
+    <data name="Principle3Title" xml:space="preserve">
+        <value>आपके डेटा को कभी बंधक न बनाएँ</value>
+    </data>
+    <data name="Principle3Body" xml:space="preserve">
+        <value>बुकिंग, मेहमान और इनवॉइस किसी भी समय ओपन फ़ॉर्मेट में एक्सपोर्ट किए जा सकते हैं, और छोड़कर जाने का कोई ख़र्च नहीं है।</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>इसके पीछे के कुछ लोग</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Sofia Marques</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>सपोर्ट प्रमुख</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Ana Ribeiro</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>कम्युनिकेशंस</value>
+    </data>
+    <data name="OfficesTitle" xml:space="preserve">
+        <value>ऑफ़िस</value>
+    </data>
+    <data name="OfficePorto" xml:space="preserve">
+        <value>पोर्टो</value>
+    </data>
+    <data name="OfficePortoNote" xml:space="preserve">
+        <value>हेड ऑफ़िस, सपोर्ट और सेल्स।</value>
+    </data>
+    <data name="OfficeLjubljana" xml:space="preserve">
+        <value>ल्यूब्लियाना</value>
+    </data>
+    <data name="OfficeLjubljanaAddress" xml:space="preserve">
+        <value>Trubarjeva cesta 42, 1000 Ljubljana, Slovenia</value>
+    </data>
+    <data name="OfficeLjubljanaNote" xml:space="preserve">
+        <value>इंजीनियरिंग और रात का सपोर्ट।</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>हमसे बात करें</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>प्रोडक्ट, ट्रायल या आपके मौजूदा सिस्टम से आने के बारे में सवाल: हमें लिखें, और एक व्यक्ति एक कार्यदिवस के भीतर जवाब देगा।</value>
+    </data>
+    <data name="ContactHours" xml:space="preserve">
+        <value>ग्राहक चौबीसों घंटे सपोर्ट से संपर्क कर सकते हैं, ऐप में चैट से या फ़ोन से।</value>
+    </data>
+    <data name="CompanyTitle" xml:space="preserve">
+        <value>कंपनी का विवरण</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>यह कमरा बोर्ड पर नहीं है</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>आपने जो पेज माँगा वह मौजूद नहीं है, या उसकी चाबी लौटा दी गई है। फ़्रंट डेस्क वहीं है जहाँ आपने उसे छोड़ा था।</value>
+    </data>
+    <data name="NotFoundKey" xml:space="preserve">
+        <value>चाबी हुक पर नहीं है</value>
+    </data>
+    <data name="NotFoundPricing" xml:space="preserve">
+        <value>कीमतें देखें</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>होटल सॉफ़्टवेयर</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>स्वतंत्र होटलों के लिए एक प्रॉपर्टी मैनेजमेंट सिस्टम, वेब, Windows और iPad पर लाइव: एक फ़्रंट डेस्क जिस पर आप काम कर सकें, प्रति कमरा कीमत का कैलकुलेटर और एक प्रेस किट।</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>हीरो में फ़्रंट डेस्क</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>कमरा कैलकुलेटर</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>प्रेस किट</value>
+    </data>
+</root>

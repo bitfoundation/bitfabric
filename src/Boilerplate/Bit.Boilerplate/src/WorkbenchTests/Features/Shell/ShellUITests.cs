@@ -231,9 +231,9 @@ public class ShellUITests : ShellPageTest
     [TestMethod, EverySurface]
     public async Task TheMixedButton_Should_GiveEachOfThePagesSourcesAStateOfItsOwn(WorkbenchSurface surface)
     {
-        await OpenWorkbench("pos-dashboard");
+        await OpenWorkbench("buildings");
 
-        await Expect(View().GetByText(WorkbenchStrings.PosWidgetFailedTitle)).ToHaveCountAsync(0);
+        await Expect(View().GetByText(WorkbenchStrings.BuildingsFailedTitle)).ToHaveCountAsync(0);
 
         await OpenTools();
         await Press(ToolsButton(WorkbenchStrings.DataMixed));
@@ -244,8 +244,7 @@ public class ShellUITests : ShellPageTest
 
         await Expect(Page).ToHaveURLAsync(new Regex(@"\?data=mixed$"));
         await WaitForViews();
-        await Expect(View().GetByText(WorkbenchStrings.PosWidgetFailedTitle).First).ToBeVisibleAsync();
-        await Expect(View().GetByText(WorkbenchStrings.PosNoSalesYet).First).ToBeVisibleAsync();
+        await Expect(View().GetByText(WorkbenchStrings.BuildingsFailedTitle)).ToBeVisibleAsync();
 
         if (IsPhone is false)
         {
@@ -354,7 +353,7 @@ public class ShellUITests : ShellPageTest
 
         await Expect(View().GetByText(WorkbenchStrings.BuildingsFailedTitle)).ToBeVisibleAsync();
 
-        await Press(View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.PosRetry, Exact = true }));
+        await Press(View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ShowcaseRetry, Exact = true }));
         await BuildingsSearch().FillAsync("Rotterdam");
 
         await Expect(BuildingRows()).ToHaveCountAsync(4);

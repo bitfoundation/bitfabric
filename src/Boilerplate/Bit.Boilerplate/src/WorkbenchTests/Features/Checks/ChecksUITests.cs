@@ -24,7 +24,7 @@ public class ChecksUITests : WorkbenchPageTest
 
     private Task AddToTheView(string html, string paneId = "1") => View(paneId).Locator("section").Last.EvaluateAsync("(section, html) => section.insertAdjacentHTML('afterend', html)", html);
 
-    private async Task OpenChecks(string pageKey = "pos-dashboard", string query = "")
+    private async Task OpenChecks(string pageKey = "assistant", string query = "")
     {
         await OpenWorkbench(pageKey, query);
         await OpenTab(WorkbenchModes.ChecksColumn);
@@ -39,7 +39,7 @@ public class ChecksUITests : WorkbenchPageTest
     [TestMethod, OnDesktops]
     public async Task TheChecksTab_Should_CheckTheSelectedView(WorkbenchSurface surface)
     {
-        await OpenChecks("pos-dashboard", "?device=iphone-se");
+        await OpenChecks("assistant", "?device=iphone-se");
 
         await Expect(Panel.GetByText(WorkbenchStrings.ChecksTitle, new() { Exact = true })).ToBeVisibleAsync();
         await Expect(Panel.GetByText(WorkbenchStrings.ChecksHint)).ToBeVisibleAsync();
@@ -229,7 +229,7 @@ public class ChecksUITests : WorkbenchPageTest
     [TestMethod, OnDesktops]
     public async Task TheChecks_Should_RunOnTheSelectedViewOnly(WorkbenchSurface surface)
     {
-        await OpenChecks("pos-dashboard", $"?panes={WorkbenchUrls.EncodePanes([new() { Device = "iphone-se" }, new() { Device = "iphone-se", Theme = WorkbenchThemeMode.Dark }])}");
+        await OpenChecks("assistant", $"?panes={WorkbenchUrls.EncodePanes([new() { Device = "iphone-se" }, new() { Device = "iphone-se", Theme = WorkbenchThemeMode.Dark }])}");
 
         var panes = await Page.Locator("iframe[data-pane-id]").EvaluateAllAsync<string[]>("frames => frames.map(f => f.dataset.paneId)");
 
@@ -253,7 +253,7 @@ public class ChecksUITests : WorkbenchPageTest
     [TestMethod, OnDesktops]
     public async Task AStoreViewsChecks_Should_CoverThePageInItsScreen(WorkbenchSurface surface)
     {
-        await OpenChecks("pos-dashboard", "?device=store-play-phone&backdrop=ocean");
+        await OpenChecks("assistant", "?device=store-play-phone&backdrop=ocean");
 
         var screen = View().FrameLocator("iframe.screen-frame");
 
@@ -372,7 +372,7 @@ public class ChecksUITests : WorkbenchPageTest
 
         await Expect(finding.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ChecksAsked })).ToBeDisabledAsync();
 
-        static bool IsAsked(WorkbenchReviewThread thread) => thread.PageKey == "pos-dashboard" && thread.Messages[0].Text.StartsWith(WorkbenchStrings.ChecksAskAccessibility, StringComparison.Ordinal);
+        static bool IsAsked(WorkbenchReviewThread thread) => thread.PageKey == "assistant" && thread.Messages[0].Text.StartsWith(WorkbenchStrings.ChecksAskAccessibility, StringComparison.Ordinal);
 
         var threads = await WorkbenchTestReviewer.WaitFor(() => Server.Agent.GetThreads(CancellationToken.None), all => all.Any(IsAsked));
         var thread = threads.Last(IsAsked);
@@ -416,11 +416,11 @@ public class ChecksUITests : WorkbenchPageTest
 
         await Expect(Panel.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ChecksExported })).ToBeVisibleAsync();
 
-        var title = WorkbenchStrings.ResourceManager.GetString(WorkbenchPageCatalog.Find("pos-dashboard")!.TitleKey, CultureInfo.InvariantCulture)!;
+        var title = WorkbenchStrings.ResourceManager.GetString(WorkbenchPageCatalog.Find("assistant")!.TitleKey, CultureInfo.InvariantCulture)!;
         var prompt = await WorkbenchTestReviewer.WaitFor(() => Page.EvaluateAsync<string>("() => navigator.clipboard.readText()"), text => text.StartsWith("# ", StringComparison.Ordinal));
 
         Assert.StartsWith($"# {string.Format(CultureInfo.InvariantCulture, WorkbenchStrings.ChecksPromptTitle, title)}", prompt);
-        Assert.Contains("`/api/checks/pos-dashboard", prompt);
+        Assert.Contains("`/api/checks/assistant", prompt);
         Assert.Contains("(`button-name`)", prompt);
         Assert.Contains("`<button id=\"nameless\"></button>`", prompt);
         Assert.Contains("`color: rgb(255, 0, 255)` × 1", prompt);
@@ -439,7 +439,7 @@ public class ChecksUITests : WorkbenchPageTest
 
         var download = await Page.RunAndWaitForDownloadAsync(() => Press(Panel.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ChecksExportAll })));
 
-        Assert.AreEqual("pos-dashboard-checks.md", download.SuggestedFilename);
+        Assert.AreEqual("assistant-checks.md", download.SuggestedFilename);
         Assert.Contains("(`button-name`)", await File.ReadAllTextAsync(await download.PathAsync()));
     }
 

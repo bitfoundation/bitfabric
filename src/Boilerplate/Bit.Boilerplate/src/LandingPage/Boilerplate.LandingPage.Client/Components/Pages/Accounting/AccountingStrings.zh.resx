@@ -1,0 +1,921 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Sumwise：面向欧洲自由职业者的开票与记账工具</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>一分钟发出发票，通过银行卡或银行二维码收款，让 Sumwise 帮你匹配付款、归档收据并起草增值税申报表。每月 3 张发票以内免费。</value>
+    </data>
+    <data name="NavMonth" xml:space="preserve">
+        <value>运作方式</value>
+    </data>
+    <data name="NavSavings" xml:space="preserve">
+        <value>节省的时间</value>
+    </data>
+    <data name="NavSecurity" xml:space="preserve">
+        <value>安全</value>
+    </data>
+    <data name="NavPricing" xml:space="preserve">
+        <value>价格</value>
+    </data>
+    <data name="NavStart" xml:space="preserve">
+        <value>免费开始</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>面向欧洲自由职业者和小企业的开票与记账工具。2021 年起在维也纳打造。</value>
+    </data>
+    <data name="FooterSavings" xml:space="preserve">
+        <value>节省计算器</value>
+    </data>
+    <data name="FooterGuarantee" xml:space="preserve">
+        <value>30 天退款保证</value>
+    </data>
+    <data name="ChatLabel" xml:space="preserve">
+        <value>询问 Sumwise</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>我是德国的自由职业者，适合我用吗？</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>我的会计师能查看我的账目吗？</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>退款保证是怎么回事？</value>
+    </data>
+    <data name="HeroEyebrow" xml:space="preserve">
+        <value>面向自由职业者的开票与记账工具</value>
+    </data>
+    <data name="HeroTitle" xml:space="preserve">
+        <value>你只管开发票，账交给 Sumwise。</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>一分钟写好一张发票，通过银行卡或银行转账收款，让 Sumwise 匹配付款、归档收据并准备增值税申报表。适用于欧盟、英国和瑞士的自由职业者和小企业。</value>
+    </data>
+    <data name="HeroStart" xml:space="preserve">
+        <value>免费开始</value>
+    </data>
+    <data name="HeroPricing" xml:space="preserve">
+        <value>查看价格</value>
+    </data>
+    <data name="HeroFine" xml:space="preserve">
+        <value>每月 3 张发票以内免费，无需银行卡。付费方案每月 €9 起，不含增值税。</value>
+    </data>
+    <data name="DemoCaption" xml:space="preserve">
+        <value>应用中的一张发票。修改工时、费率或增值税，然后发送。</value>
+    </data>
+    <data name="DemoFromTrade" xml:space="preserve">
+        <value>插画 · 维也纳</value>
+    </data>
+    <data name="DemoInvoice" xml:space="preserve">
+        <value>发票</value>
+    </data>
+    <data name="DemoBilledTo" xml:space="preserve">
+        <value>收票方</value>
+    </data>
+    <data name="DemoClientCity" xml:space="preserve">
+        <value>格拉茨，奥地利</value>
+    </data>
+    <data name="DemoIssued" xml:space="preserve">
+        <value>开票日期</value>
+    </data>
+    <data name="DemoDue" xml:space="preserve">
+        <value>到期日</value>
+    </data>
+    <data name="DemoDescription" xml:space="preserve">
+        <value>项目</value>
+    </data>
+    <data name="DemoHours" xml:space="preserve">
+        <value>工时</value>
+    </data>
+    <data name="DemoRateShort" xml:space="preserve">
+        <value>费率</value>
+    </data>
+    <data name="DemoAmount" xml:space="preserve">
+        <value>金额</value>
+    </data>
+    <data name="DemoItem" xml:space="preserve">
+        <value>秋季产品目录插画</value>
+    </data>
+    <data name="DemoSubtotal" xml:space="preserve">
+        <value>小计</value>
+    </data>
+    <data name="DemoVatLine" xml:space="preserve">
+        <value>增值税 20%</value>
+    </data>
+    <data name="DemoVatExempt" xml:space="preserve">
+        <value>免征增值税（小企业规定）</value>
+    </data>
+    <data name="DemoVatExemptShort" xml:space="preserve">
+        <value>无增值税（小企业）</value>
+    </data>
+    <data name="DemoTotal" xml:space="preserve">
+        <value>合计</value>
+    </data>
+    <data name="DemoPayWithin" xml:space="preserve">
+        <value>14 天内付款</value>
+    </data>
+    <data name="DemoStamp" xml:space="preserve">
+        <value>已发送</value>
+    </data>
+    <data name="DemoInvoices" xml:space="preserve">
+        <value>发票</value>
+    </data>
+    <data name="DemoNewInvoice" xml:space="preserve">
+        <value>新建发票</value>
+    </data>
+    <data name="DemoRate" xml:space="preserve">
+        <value>费率（€/小时）</value>
+    </data>
+    <data name="DemoAddVat" xml:space="preserve">
+        <value>加收增值税（20%）</value>
+    </data>
+    <data name="DemoSend" xml:space="preserve">
+        <value>发送发票</value>
+    </data>
+    <data name="DemoSentTitle" xml:space="preserve">
+        <value>发票已发送</value>
+    </data>
+    <data name="DemoSentTo" xml:space="preserve">
+        <value>收件人</value>
+    </data>
+    <data name="DemoSentDue" xml:space="preserve">
+        <value>到期日为 {0}。如果逾期，客户会在三天后收到一封友好的提醒。</value>
+    </data>
+    <data name="DemoStepSent" xml:space="preserve">
+        <value>刚刚发送</value>
+    </data>
+    <data name="DemoStepOpened" xml:space="preserve">
+        <value>客户已打开</value>
+    </data>
+    <data name="DemoStepPaid" xml:space="preserve">
+        <value>已付款并匹配</value>
+    </data>
+    <data name="DemoSentNote" xml:space="preserve">
+        <value>款项到达你的银行账户后，Sumwise 会自动将它与这张发票匹配。</value>
+    </data>
+    <data name="DemoAnother" xml:space="preserve">
+        <value>再开一张发票</value>
+    </data>
+    <data name="MoneyEUR" xml:space="preserve">
+        <value>€{0}</value>
+    </data>
+    <data name="MoneyGBP" xml:space="preserve">
+        <value>£{0}</value>
+    </data>
+    <data name="MoneyCHF" xml:space="preserve">
+        <value>CHF {0}</value>
+    </data>
+    <data name="MoneyPLN" xml:space="preserve">
+        <value>{0} zł</value>
+    </data>
+    <data name="MoneySEK" xml:space="preserve">
+        <value>{0} kr</value>
+    </data>
+    <data name="MonthEyebrow" xml:space="preserve">
+        <value>运作方式</value>
+    </data>
+    <data name="MonthTitle" xml:space="preserve">
+        <value>Sumwise 里的一个月</value>
+    </data>
+    <data name="MonthLede" xml:space="preserve">
+        <value>每个月都会迎来同样的五个时刻。在你查看之前，Sumwise 已经把每一项的大部分工作做好了。</value>
+    </data>
+    <data name="Month1When" xml:space="preserve">
+        <value>第 1 天</value>
+    </data>
+    <data name="Month1Title" xml:space="preserve">
+        <value>发票发出</value>
+    </data>
+    <data name="Month1Body" xml:space="preserve">
+        <value>定期发票会在 08:00 自动发送。单次发票在手机上一分钟就能搞定。</value>
+    </data>
+    <data name="Month2When" xml:space="preserve">
+        <value>第 2 至 10 天</value>
+    </data>
+    <data name="Month2Title" xml:space="preserve">
+        <value>付款自动匹配</value>
+    </data>
+    <data name="Month2Body" xml:space="preserve">
+        <value>你的银行流水每天同步，每笔付款都会找到对应的发票，即使客户一次付了两张。</value>
+    </data>
+    <data name="Month3When" xml:space="preserve">
+        <value>任何一天</value>
+    </data>
+    <data name="Month3Title" xml:space="preserve">
+        <value>拍照即可记录收据</value>
+    </data>
+    <data name="Month3Body" xml:space="preserve">
+        <value>在柜台前给收据拍张照。Sumwise 会读取日期、总额和增值税，归档后等你核对。</value>
+    </data>
+    <data name="Month4When" xml:space="preserve">
+        <value>增值税申报期末</value>
+    </data>
+    <data name="Month4Title" xml:space="preserve">
+        <value>一份待核对的增值税草稿</value>
+    </data>
+    <data name="Month4Body" xml:space="preserve">
+        <value>申报表草稿已经备好，每个数字背后都有对应的发票或收据。由你或你的会计师提交。</value>
+    </data>
+    <data name="Month5When" xml:space="preserve">
+        <value>年底</value>
+    </data>
+    <data name="Month5Title" xml:space="preserve">
+        <value>会计师能直接打开的账目</value>
+    </data>
+    <data name="Month5Body" xml:space="preserve">
+        <value>把全年数据导出为一个文件，或免费给你的会计师开通只读权限。</value>
+    </data>
+    <data name="SavingsEyebrow" xml:space="preserve">
+        <value>它帮你省回的时间</value>
+    </data>
+    <data name="SavingsTitle" xml:space="preserve">
+        <value>一个月的行政杂务，到底让你付出多少</value>
+    </data>
+    <data name="SavingsHoursLabel" xml:space="preserve">
+        <value>你目前每月花在发票、收据和增值税上的小时数</value>
+    </data>
+    <data name="SavingsRateLabel" xml:space="preserve">
+        <value>你一小时的工作价值</value>
+    </data>
+    <data name="SavingsHoursValue" xml:space="preserve">
+        <value>每月 {0} 小时</value>
+    </data>
+    <data name="SavingsRateValue" xml:space="preserve">
+        <value>每小时 €{0}</value>
+    </data>
+    <data name="SavingsBasis" xml:space="preserve">
+        <value>依据我们 2026 年对 1,120 位客户的调查：使用 Sumwise 三个月后，他们花在行政杂务上的时间减少了 70%。</value>
+    </data>
+    <data name="SavingsLead" xml:space="preserve">
+        <value>使用 Sumwise，算下来大约是</value>
+    </data>
+    <data name="SavingsHoursBack" xml:space="preserve">
+        <value>每年省回的小时数</value>
+    </data>
+    <data name="SavingsMoneyBack" xml:space="preserve">
+        <value>每年省回的时间价值（已扣除 Solo 费用）</value>
+    </data>
+    <data name="SavingsMath" xml:space="preserve">
+        <value>每月 {0} 小时，减少 70%，按 12 个月计：{1} 小时。{1} 小时 × 每小时 {2}，减去 Solo 的 {3}：{4}。</value>
+    </data>
+    <data name="FeaturesEyebrow" xml:space="preserve">
+        <value>功能一览</value>
+    </data>
+    <data name="FeaturesTitle" xml:space="preserve">
+        <value>自由职业者记账所需的一切，逐项列明</value>
+    </data>
+    <data name="FeaturesLede" xml:space="preserve">
+        <value>每一项都包含在所有付费方案中。免费版包含第一项，每月三张发票。</value>
+    </data>
+    <data name="ReceiptHead" xml:space="preserve">
+        <value>收据 0412</value>
+    </data>
+    <data name="Feature1Title" xml:space="preserve">
+        <value>发票和报价单</value>
+    </data>
+    <data name="Feature1Body" xml:space="preserve">
+        <value>你的标志和编号、欧洲银行应用可以扫描的银行二维码，每张发票上还有银行卡支付链接。</value>
+    </data>
+    <data name="Feature1Tag" xml:space="preserve">
+        <value>1 分钟</value>
+    </data>
+    <data name="Feature2Title" xml:space="preserve">
+        <value>会自动匹配的银行流水</value>
+    </data>
+    <data name="Feature2Body" xml:space="preserve">
+        <value>通过开放银行连接 2,500 多家欧洲银行，并将每笔付款与对应的发票匹配。</value>
+    </data>
+    <data name="Feature2Tag" xml:space="preserve">
+        <value>每天</value>
+    </data>
+    <data name="Feature3Title" xml:space="preserve">
+        <value>拍照记录收据</value>
+    </data>
+    <data name="Feature3Body" xml:space="preserve">
+        <value>大约两秒即可读取收据的日期、总额和增值税，并将图片与记录一起保存。</value>
+    </data>
+    <data name="Feature3Tag" xml:space="preserve">
+        <value>2 秒</value>
+    </data>
+    <data name="Feature4Title" xml:space="preserve">
+        <value>增值税，已备好</value>
+    </data>
+    <data name="Feature4Body" xml:space="preserve">
+        <value>每个增值税申报期一份申报表草稿，每个数字背后都有对应的发票或收据。由你或你的会计师提交。</value>
+    </data>
+    <data name="Feature4Tag" xml:space="preserve">
+        <value>每期</value>
+    </data>
+    <data name="Feature5Title" xml:space="preserve">
+        <value>礼貌的提醒</value>
+    </data>
+    <data name="Feature5Body" xml:space="preserve">
+        <value>到期三天后发一封友好的提醒，十四天后再发一封措辞更坚定的。你也可以选择不发。</value>
+    </data>
+    <data name="Feature5Tag" xml:space="preserve">
+        <value>自动</value>
+    </data>
+    <data name="Feature6Title" xml:space="preserve">
+        <value>邀请你的会计师</value>
+    </data>
+    <data name="Feature6Body" xml:space="preserve">
+        <value>所有付费方案都免费为你的会计师提供只读权限，并可导出为他们常用的格式。</value>
+    </data>
+    <data name="Feature6Tag" xml:space="preserve">
+        <value>免费</value>
+    </data>
+    <data name="ReceiptTotal" xml:space="preserve">
+        <value>每月留给你的行政杂务</value>
+    </data>
+    <data name="ReceiptTotalValue" xml:space="preserve">
+        <value>约 1 小时</value>
+    </data>
+    <data name="VoicesEyebrow" xml:space="preserve">
+        <value>使用 Sumwise 的自由职业者</value>
+    </data>
+    <data name="VoicesTitle" xml:space="preserve">
+        <value>不再把周日耗在文书工作上</value>
+    </data>
+    <data name="Voice1Trade" xml:space="preserve">
+        <value>翻译 · 波尔图</value>
+    </data>
+    <data name="Voice1Quote" xml:space="preserve">
+        <value>以前做增值税申报要花掉整整一个周日。现在季度一结束草稿就准备好了，我的会计师十分钟就能核对完。</value>
+    </data>
+    <data name="Voice1Name" xml:space="preserve">
+        <value>Inês Carvalho</value>
+    </data>
+    <data name="Voice2Trade" xml:space="preserve">
+        <value>摄影师 · Kraków</value>
+    </data>
+    <data name="Voice2Quote" xml:space="preserve">
+        <value>自从每张发票都带上银行二维码，客户付款快多了。现在大多数人一周内就会付款。</value>
+    </data>
+    <data name="Voice2Name" xml:space="preserve">
+        <value>Tomasz Wójcik</value>
+    </data>
+    <data name="Voice3Trade" xml:space="preserve">
+        <value>UX 设计师 · 根特</value>
+    </data>
+    <data name="Voice3Quote" xml:space="preserve">
+        <value>我在柜台前给收据拍完照就不用管了。九年来第一次，年底不用再整理一鞋盒的单据。</value>
+    </data>
+    <data name="Voice3Name" xml:space="preserve">
+        <value>Lotte Peeters</value>
+    </data>
+    <data name="SecurityEyebrow" xml:space="preserve">
+        <value>安全</value>
+    </data>
+    <data name="SecurityTitle" xml:space="preserve">
+        <value>能向你的会计师讲清楚的安全措施</value>
+    </data>
+    <data name="SecurityLede" xml:space="preserve">
+        <value>你的数据存放在哪里、谁能打开、保存多久，用大白话说清楚。</value>
+    </data>
+    <data name="SecurityResidency" xml:space="preserve">
+        <value>存储于维也纳和法兰克福</value>
+    </data>
+    <data name="Security1Title" xml:space="preserve">
+        <value>传输中和存储时均加密</value>
+    </data>
+    <data name="Security1Body" xml:space="preserve">
+        <value>你的设备与我们之间使用 TLS 1.3，我们存储的所有数据使用 AES-256 加密，备份也以同样方式加密。</value>
+    </data>
+    <data name="Security2Title" xml:space="preserve">
+        <value>数据留在欧盟境内</value>
+    </data>
+    <data name="Security2Body" xml:space="preserve">
+        <value>你的账目存储在维也纳和法兰克福的数据中心，绝不会离开欧盟。</value>
+    </data>
+    <data name="Security3Title" xml:space="preserve">
+        <value>两步登录</value>
+    </data>
+    <data name="Security3Body" xml:space="preserve">
+        <value>使用认证器应用或通行密钥。由你决定哪些设备保持登录状态。</value>
+    </data>
+    <data name="Security4Title" xml:space="preserve">
+        <value>按法律要求的期限保存</value>
+    </data>
+    <data name="Security4Body" xml:space="preserve">
+        <value>默认保存十年，这是我们所服务的各国中要求最长的期限。你可以随时导出全部数据。</value>
+    </data>
+    <data name="SecuritySample" xml:space="preserve">
+        <value>示例文字。请在这里描述你自己的配置，并且只写你能向审计师展示的内容。</value>
+    </data>
+    <data name="PlansTeaserTitle" xml:space="preserve">
+        <value>免费起步，需要全部功能时每月 €9</value>
+    </data>
+    <data name="PlansTeaserBody" xml:space="preserve">
+        <value>价格按月计，不含增值税。每个付费方案都提供 30 天退款保证，并且可以在任意月份取消。</value>
+    </data>
+    <data name="PlansTeaserCta" xml:space="preserve">
+        <value>比较方案</value>
+    </data>
+    <data name="PlanFree" xml:space="preserve">
+        <value>免费版</value>
+    </data>
+    <data name="PlanSolo" xml:space="preserve">
+        <value>Solo</value>
+    </data>
+    <data name="PlanStudio" xml:space="preserve">
+        <value>Studio</value>
+    </data>
+    <data name="PlanCompany" xml:space="preserve">
+        <value>Company</value>
+    </data>
+    <data name="TeaserFreePrice" xml:space="preserve">
+        <value>€0</value>
+    </data>
+    <data name="TeaserFreeNote" xml:space="preserve">
+        <value>每月 3 张发票</value>
+    </data>
+    <data name="TeaserSoloPrice" xml:space="preserve">
+        <value>€9</value>
+    </data>
+    <data name="TeaserSoloNote" xml:space="preserve">
+        <value>适合一位自由职业者</value>
+    </data>
+    <data name="TeaserStudioPrice" xml:space="preserve">
+        <value>€19</value>
+    </data>
+    <data name="TeaserStudioNote" xml:space="preserve">
+        <value>最多 3 人</value>
+    </data>
+    <data name="TeaserCompanyPrice" xml:space="preserve">
+        <value>€39</value>
+    </data>
+    <data name="TeaserCompanyNote" xml:space="preserve">
+        <value>最多 10 人</value>
+    </data>
+    <data name="PricingPageTitle" xml:space="preserve">
+        <value>价格 | Sumwise</value>
+    </data>
+    <data name="PricingDescription" xml:space="preserve">
+        <value>Sumwise 每月 3 张发票以内免费。Solo 每月 €9，Studio 每月 €19，Company 每月 €39，可按你所在的国家显示含税或不含税价格，并提供 30 天退款保证。</value>
+    </data>
+    <data name="PricingTitle" xml:space="preserve">
+        <value>适合个人或小团队的方案，含税或不含税</value>
+    </data>
+    <data name="PricingLede" xml:space="preserve">
+        <value>每月三张发票，免费起步。付费方案按月计费，可在任意月份取消，并提供 30 天退款保证。</value>
+    </data>
+    <data name="PlansTitle" xml:space="preserve">
+        <value>方案</value>
+    </data>
+    <data name="CountryLabel" xml:space="preserve">
+        <value>你的企业在哪里？</value>
+    </data>
+    <data name="VatToggle" xml:space="preserve">
+        <value>显示含增值税价格</value>
+    </data>
+    <data name="VatRateNote" xml:space="preserve">
+        <value>{0}：增值税 {1}%，以{2}计价。</value>
+    </data>
+    <data name="CountryAT" xml:space="preserve">
+        <value>奥地利</value>
+    </data>
+    <data name="CountryBE" xml:space="preserve">
+        <value>比利时</value>
+    </data>
+    <data name="CountryFR" xml:space="preserve">
+        <value>法国</value>
+    </data>
+    <data name="CountryDE" xml:space="preserve">
+        <value>德国</value>
+    </data>
+    <data name="CountryIE" xml:space="preserve">
+        <value>爱尔兰</value>
+    </data>
+    <data name="CountryIT" xml:space="preserve">
+        <value>意大利</value>
+    </data>
+    <data name="CountryNL" xml:space="preserve">
+        <value>荷兰</value>
+    </data>
+    <data name="CountryPL" xml:space="preserve">
+        <value>波兰</value>
+    </data>
+    <data name="CountryPT" xml:space="preserve">
+        <value>葡萄牙</value>
+    </data>
+    <data name="CountryES" xml:space="preserve">
+        <value>西班牙</value>
+    </data>
+    <data name="CountrySE" xml:space="preserve">
+        <value>瑞典</value>
+    </data>
+    <data name="CountryCH" xml:space="preserve">
+        <value>瑞士</value>
+    </data>
+    <data name="CountryGB" xml:space="preserve">
+        <value>英国</value>
+    </data>
+    <data name="CurrencyEUR" xml:space="preserve">
+        <value>欧元</value>
+    </data>
+    <data name="CurrencyGBP" xml:space="preserve">
+        <value>英镑</value>
+    </data>
+    <data name="CurrencyCHF" xml:space="preserve">
+        <value>瑞士法郎</value>
+    </data>
+    <data name="CurrencyPLN" xml:space="preserve">
+        <value>兹罗提</value>
+    </data>
+    <data name="CurrencySEK" xml:space="preserve">
+        <value>瑞典克朗</value>
+    </data>
+    <data name="PlanPopular" xml:space="preserve">
+        <value>大多数自由职业者的选择</value>
+    </data>
+    <data name="PerMonth" xml:space="preserve">
+        <value>/月</value>
+    </data>
+    <data name="PlanFreeForever" xml:space="preserve">
+        <value>无需银行卡，也没有时间限制。</value>
+    </data>
+    <data name="PriceWithVat" xml:space="preserve">
+        <value>含 {0}% 增值税。不含增值税为 {1}。</value>
+    </data>
+    <data name="PriceWithoutVat" xml:space="preserve">
+        <value>不含增值税。含 {1}% 增值税为 {0}。</value>
+    </data>
+    <data name="PlanChoose" xml:space="preserve">
+        <value>选择 {0}</value>
+    </data>
+    <data name="PlanFreeSummary" xml:space="preserve">
+        <value>适合试用 Sumwise，或只有几位客户的副业。</value>
+    </data>
+    <data name="PlanFreeFeature1" xml:space="preserve">
+        <value>每月 3 张发票</value>
+    </data>
+    <data name="PlanFreeFeature2" xml:space="preserve">
+        <value>报价单和付款提醒</value>
+    </data>
+    <data name="PlanFreeFeature3" xml:space="preserve">
+        <value>银行二维码和银行卡支付链接</value>
+    </data>
+    <data name="PlanFreeFeature4" xml:space="preserve">
+        <value>网页版和手机应用，1 人</value>
+    </data>
+    <data name="PlanSoloSummary" xml:space="preserve">
+        <value>一位自由职业者记账所需的一切。</value>
+    </data>
+    <data name="PlanSoloFeature1" xml:space="preserve">
+        <value>无限量发票和报价单</value>
+    </data>
+    <data name="PlanSoloFeature2" xml:space="preserve">
+        <value>1 个银行账户，每日同步</value>
+    </data>
+    <data name="PlanSoloFeature3" xml:space="preserve">
+        <value>拍照记录收据</value>
+    </data>
+    <data name="PlanSoloFeature4" xml:space="preserve">
+        <value>每期一份增值税申报表草稿</value>
+    </data>
+    <data name="PlanSoloFeature5" xml:space="preserve">
+        <value>会计师免费访问</value>
+    </data>
+    <data name="PlanStudioSummary" xml:space="preserve">
+        <value>适合共同分担工作和文书事务的小型工作室。</value>
+    </data>
+    <data name="PlanStudioFeature1" xml:space="preserve">
+        <value>包含 Solo 的全部功能</value>
+    </data>
+    <data name="PlanStudioFeature2" xml:space="preserve">
+        <value>最多 3 人</value>
+    </data>
+    <data name="PlanStudioFeature3" xml:space="preserve">
+        <value>3 个银行账户</value>
+    </data>
+    <data name="PlanStudioFeature4" xml:space="preserve">
+        <value>定期发票</value>
+    </data>
+    <data name="PlanStudioFeature5" xml:space="preserve">
+        <value>任意币种开票</value>
+    </data>
+    <data name="PlanCompanySummary" xml:space="preserve">
+        <value>适合有员工、多个账户和工资发放的小企业。</value>
+    </data>
+    <data name="PlanCompanyFeature1" xml:space="preserve">
+        <value>包含 Studio 的全部功能</value>
+    </data>
+    <data name="PlanCompanyFeature2" xml:space="preserve">
+        <value>最多 10 人</value>
+    </data>
+    <data name="PlanCompanyFeature3" xml:space="preserve">
+        <value>不限数量的银行账户</value>
+    </data>
+    <data name="PlanCompanyFeature4" xml:space="preserve">
+        <value>为会计师导出工资数据</value>
+    </data>
+    <data name="PlanCompanyFeature5" xml:space="preserve">
+        <value>电话支持</value>
+    </data>
+    <data name="PricingNote" xml:space="preserve">
+        <value>我们为每种货币单独定价，因此价格不会随汇率浮动。显示的增值税为你所在国家的标准税率。如果你的企业在奥地利以外的欧盟国家拥有增值税号，则无需向我们缴纳增值税：适用反向征收。</value>
+    </data>
+    <data name="GuaranteeSealDays" xml:space="preserve">
+        <value>天退款保证</value>
+    </data>
+    <data name="GuaranteeTitle" xml:space="preserve">
+        <value>30 天，让你改变主意</value>
+    </data>
+    <data name="GuaranteeBody" xml:space="preserve">
+        <value>如果 Sumwise 不适合你，请在首次付款后 30 天内写信给我们，我们会全额退款。</value>
+    </data>
+    <data name="Guarantee1" xml:space="preserve">
+        <value>无需填写表格，也不会问你原因。</value>
+    </data>
+    <data name="Guarantee2" xml:space="preserve">
+        <value>退款会在 5 个工作日内退回你的银行卡或账户。</value>
+    </data>
+    <data name="Guarantee3" xml:space="preserve">
+        <value>你的账目仍归你所有：离开前可以导出。</value>
+    </data>
+    <data name="BillingEyebrow" xml:space="preserve">
+        <value>账单</value>
+    </data>
+    <data name="BillingTitle" xml:space="preserve">
+        <value>关于付款的问题</value>
+    </data>
+    <data name="BillingLede" xml:space="preserve">
+        <value>其他问题由本页的助手解答。它可以告诉你 Sumwise 如何运作，但不提供税务建议。</value>
+    </data>
+    <data name="BillingFaq1Question" xml:space="preserve">
+        <value>免费版真的免费吗？</value>
+    </data>
+    <data name="BillingFaq1Answer" xml:space="preserve">
+        <value>是的。每月三张发票、报价单和付款提醒，无需银行卡，也没有时间限制。需要更多功能时，再升级到付费方案。</value>
+    </data>
+    <data name="BillingFaq2Question" xml:space="preserve">
+        <value>价格会加收增值税吗？</value>
+    </data>
+    <data name="BillingFaq2Answer" xml:space="preserve">
+        <value>除非你打开开关，否则价格均以不含增值税显示。我们按你所在国家的标准税率收取增值税。在其他欧盟国家拥有增值税号的企业适用反向征收，无需缴纳；奥地利企业缴纳 20%。</value>
+    </data>
+    <data name="BillingFaq3Question" xml:space="preserve">
+        <value>我可以更改或取消方案吗？</value>
+    </data>
+    <data name="BillingFaq3Answer" xml:space="preserve">
+        <value>随时都可以，在“设置”中操作。升级立即生效，你只需支付当月剩余时间的差价。降级或取消在月底生效。</value>
+    </data>
+    <data name="BillingFaq4Question" xml:space="preserve">
+        <value>退款保证是怎么回事？</value>
+    </data>
+    <data name="BillingFaq4Answer" xml:space="preserve">
+        <value>在首次付款后 30 天内写信至 hello@sumwise.example。我们会在 5 个工作日内将全部金额退回你付款时使用的银行卡或账户。</value>
+    </data>
+    <data name="BillingFaq5Question" xml:space="preserve">
+        <value>如果我不用了，我的账目会怎样？</value>
+    </data>
+    <data name="BillingFaq5Answer" xml:space="preserve">
+        <value>账目归你所有。你可以随时将全部数据导出为 PDF 和 CSV。取消后，你的账户在 12 个月内仍可查看，之后我们会将其删除。</value>
+    </data>
+    <data name="BillingFaq6Question" xml:space="preserve">
+        <value>我的订阅会开具发票吗？</value>
+    </data>
+    <data name="BillingFaq6Answer" xml:space="preserve">
+        <value>每月都会，通过电子邮件发送，也可以在“设置”中查看。当然，发票是用 Sumwise 开的。</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>关于 Sumwise</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Sumwise 由一位税务会计师和一位自由职业开发者于 2021 年在维也纳创立。如今有 31 人为约 48,000 名自由职业者和小企业打造它。</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>我们为宁愿把时间花在本职工作上的人打造开票和记账软件。我们 31 人在维也纳，服务约 48,000 名自由职业者和小企业。</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>一位税务会计师和一位自由职业者</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>Clara Weninger 在维也纳当了十一年税务会计师。每年春天，她的自由职业客户都会带着同样一鞋盒的收据、说着同样的抱歉找上门来。</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>2021 年，她和 Jonas Petrović 一起创办了 Sumwise。Jonas 是一位自由职业开发者，也是那些客户中的一员。他们的想法很简单：如果发票、付款和收据都已经放在同一个地方，账目大部分就能自己写好，会计师只需核对，而不必录入。</value>
+    </data>
+    <data name="StoryQuote" xml:space="preserve">
+        <value>我们不提供税务建议，以后也不会。录入的活儿我们来干，思考就交给你和你的会计师。</value>
+    </data>
+    <data name="StoryQuoteBy" xml:space="preserve">
+        <value>Clara Weninger，联合创始人</value>
+    </data>
+    <data name="PromisesTitle" xml:space="preserve">
+        <value>我们的三个承诺</value>
+    </data>
+    <data name="Promise1Title" xml:space="preserve">
+        <value>你的账目归你所有</value>
+    </data>
+    <data name="Promise1Body" xml:space="preserve">
+        <value>随时导出全部数据，格式任何会计师都能打开。离开我们只需五分钟。</value>
+    </data>
+    <data name="Promise2Title" xml:space="preserve">
+        <value>不做变相的税务建议</value>
+    </data>
+    <data name="Promise2Body" xml:space="preserve">
+        <value>Sumwise 准备好数字，并标明每个数字的来源。决定权始终在你和你的会计师手里。</value>
+    </data>
+    <data name="Promise3Title" xml:space="preserve">
+        <value>价格不会悄悄上涨</value>
+    </data>
+    <data name="Promise3Body" xml:space="preserve">
+        <value>任何价格调整我们都会提前 60 天通过电子邮件通知，已经付过款的月份绝不改价。</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>背后的部分成员</value>
+    </data>
+    <data name="Team1Name" xml:space="preserve">
+        <value>Clara Weninger</value>
+    </data>
+    <data name="Team1Role" xml:space="preserve">
+        <value>联合创始人兼 CEO，前税务会计师</value>
+    </data>
+    <data name="Team2Name" xml:space="preserve">
+        <value>Jonas Petrović</value>
+    </data>
+    <data name="Team2Role" xml:space="preserve">
+        <value>联合创始人兼 CTO</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Aylin Demir</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>支持主管</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Mattias Lund</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>产品设计师</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>给我们写信</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>关于你的账户、方案或与会计师协作的问题：会有真人在一个工作日内回复。</value>
+    </data>
+    <data name="ContactHours" xml:space="preserve">
+        <value>周一至周五，维也纳时间 08:00 至 18:00，通过电子邮件和聊天。Company 方案提供电话支持。</value>
+    </data>
+    <data name="CompanyTitle" xml:space="preserve">
+        <value>公司信息</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>账本里没有这一页</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>我们翻遍了每一本账簿，也没找到它。它可能已经移动，或者地址有拼写错误。</value>
+    </data>
+    <data name="NotFoundStamp" xml:space="preserve">
+        <value>查无此页</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>财务软件</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>面向欧洲自由职业者的开票与记账工具，已在网页、iPhone、Android 和 Windows 上线：可以制作并发送的发票、节省计算器，以及含税或不含税的价格。</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>首屏发票制作工具</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>节省计算器</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>含税或不含税价格</value>
+    </data>
+    <data name="DemoIncludes" xml:space="preserve">
+        <value>14 天内付款，附银行二维码和银行卡支付链接。</value>
+    </data>
+    <data name="DemoHoursUp" xml:space="preserve">
+        <value>增加一小时</value>
+    </data>
+    <data name="DemoHoursDown" xml:space="preserve">
+        <value>减少一小时</value>
+    </data>
+    <data name="DemoRateUp" xml:space="preserve">
+        <value>提高费率</value>
+    </data>
+    <data name="DemoRateDown" xml:space="preserve">
+        <value>降低费率</value>
+    </data>
+</root>

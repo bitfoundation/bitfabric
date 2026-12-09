@@ -1,0 +1,768 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Alder &amp; Salt：阿姆鲁姆沙丘中一家只有 32 间客房的酒店</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>直接向 Alder &amp; Salt 预订，这是一家位于阿姆鲁姆安静北端的小酒店：你所选日期的最低房价、含早餐、在渡轮上办理入住，手机就是房卡。</value>
+    </data>
+    <data name="NavRooms" xml:space="preserve">
+        <value>客房</value>
+    </data>
+    <data name="NavDirect" xml:space="preserve">
+        <value>直接预订</value>
+    </data>
+    <data name="NavApp" xml:space="preserve">
+        <value>应用</value>
+    </data>
+    <data name="NavReviews" xml:space="preserve">
+        <value>评价</value>
+    </data>
+    <data name="NavBook" xml:space="preserve">
+        <value>预订客房</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>位于北海阿姆鲁姆岛 Norddorf 沙丘中的一家酒店，共 32 间客房。</value>
+    </data>
+    <data name="FooterStay" xml:space="preserve">
+        <value>你的住宿</value>
+    </data>
+    <data name="FooterRooms" xml:space="preserve">
+        <value>客房与房价</value>
+    </data>
+    <data name="FooterDirect" xml:space="preserve">
+        <value>直接预订</value>
+    </data>
+    <data name="FooterGettingHere" xml:space="preserve">
+        <value>交通指南</value>
+    </data>
+    <data name="FooterVouchers" xml:space="preserve">
+        <value>礼品券</value>
+    </data>
+    <data name="ChatLabel" xml:space="preserve">
+        <value>询问前台</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>几点可以办理入住？</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>可以带狗吗？</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>怎么去阿姆鲁姆？</value>
+    </data>
+    <data name="Money" xml:space="preserve">
+        <value>€{0}</value>
+    </data>
+    <data name="HeroPlace" xml:space="preserve">
+        <value>北海之滨，阿姆鲁姆，Norddorf</value>
+    </data>
+    <data name="HeroTitle" xml:space="preserve">
+        <value>阿姆鲁姆安静一端的三十二间客房</value>
+    </data>
+    <data name="HeroSceneAlt" xml:space="preserve">
+        <value>沙丘中酒店的茅草屋顶房子，背后是大海和灯塔</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>一家藏在沙丘后面的酒店，前方是北海最宽阔的海滩之一。在我们的应用中预订即可享受最低房价，在渡轮上办理入住，让手机为你开门。</value>
+    </data>
+    <data name="HeroPromise" xml:space="preserve">
+        <value>最低价承诺：直接预订，即可按你所选日期的最低价入住，并含两人早餐。</value>
+    </data>
+    <data name="DemoCaption" xml:space="preserve">
+        <value>应用中的住宿规划工具。试试你的日期。</value>
+    </data>
+    <data name="DemoBadge" xml:space="preserve">
+        <value>直订价</value>
+    </data>
+    <data name="DemoTitle" xml:space="preserve">
+        <value>规划你的住宿</value>
+    </data>
+    <data name="DemoDates" xml:space="preserve">
+        <value>你的日期</value>
+    </data>
+    <data name="DemoDatesPlaceholder" xml:space="preserve">
+        <value>入住和离店</value>
+    </data>
+    <data name="DemoDateFormat" xml:space="preserve">
+        <value>M月d日 ddd</value>
+    </data>
+    <data name="DemoRangeFormat" xml:space="preserve">
+        <value>{0} 至 {1}</value>
+    </data>
+    <data name="DemoCalendar" xml:space="preserve">
+        <value>选择你的日期</value>
+    </data>
+    <data name="DemoPrevMonth" xml:space="preserve">
+        <value>上个月</value>
+    </data>
+    <data name="DemoNextMonth" xml:space="preserve">
+        <value>下个月</value>
+    </data>
+    <data name="DemoChangeMonth" xml:space="preserve">
+        <value>{0}，切换月份</value>
+    </data>
+    <data name="DemoSelectedDates" xml:space="preserve">
+        <value>你的日期：{0}</value>
+    </data>
+    <data name="DemoRoom" xml:space="preserve">
+        <value>客房</value>
+    </data>
+    <data name="DemoFrom" xml:space="preserve">
+        <value>{0} 起</value>
+    </data>
+    <data name="DemoNights" xml:space="preserve">
+        <value>{0} 晚，{1}</value>
+    </data>
+    <data name="DemoOneNight" xml:space="preserve">
+        <value>一晚，{0}</value>
+    </data>
+    <data name="DemoPerNight" xml:space="preserve">
+        <value>每晚 {0}，含两人早餐</value>
+    </data>
+    <data name="DemoPickDates" xml:space="preserve">
+        <value>请选择入住和离店日期。</value>
+    </data>
+    <data name="DemoPerk1" xml:space="preserve">
+        <value>每天早上提供两人早餐</value>
+    </data>
+    <data name="DemoPerk2" xml:space="preserve">
+        <value>延迟退房至 13:00</value>
+    </data>
+    <data name="DemoPerk3" xml:space="preserve">
+        <value>入住前 3 天可免费取消</value>
+    </data>
+    <data name="DemoCheck" xml:space="preserve">
+        <value>查询空房</value>
+    </data>
+    <data name="DemoAvailable" xml:space="preserve">
+        <value>{0}：你所选的日期有 {1} 间空房。我们会为你保留一间 15 分钟，方便你在应用中完成预订。</value>
+    </data>
+    <data name="RoomDuneName" xml:space="preserve">
+        <value>沙丘房</value>
+    </data>
+    <data name="RoomSeaName" xml:space="preserve">
+        <value>海景房</value>
+    </data>
+    <data name="RoomLoftName" xml:space="preserve">
+        <value>灯塔阁楼</value>
+    </data>
+    <data name="RoomSuiteName" xml:space="preserve">
+        <value>盐之套房</value>
+    </data>
+    <data name="RoomDuneBody" xml:space="preserve">
+        <value>我们最安静的客房，位于沙丘一侧。有一个可以读书的窗边座位，一张桤木床，还能听到风吹过滨草的声音。</value>
+    </data>
+    <data name="RoomSeaBody" xml:space="preserve">
+        <value>朝西的阳台越过沙丘直面大海，海滩尽头就是灯塔。这是岛上看日落的最佳位置。</value>
+    </data>
+    <data name="RoomLoftBody" xml:space="preserve">
+        <value>茅草屋顶下的两层空间：楼下有沙发和一张双人床，楼上的睡眠阁楼有两张单人床，还有一扇可以看星星的天窗。适合家庭和朋友。</value>
+    </data>
+    <data name="RoomSuiteBody" xml:space="preserve">
+        <value>我们的两间转角套房：窗边浴缸、私人桑拿，两面都能看到大海。</value>
+    </data>
+    <data name="RoomDuneBed" xml:space="preserve">
+        <value>大号双人床</value>
+    </data>
+    <data name="RoomSeaBed" xml:space="preserve">
+        <value>特大号双人床</value>
+    </data>
+    <data name="RoomLoftBed" xml:space="preserve">
+        <value>一张双人床和两张单人床</value>
+    </data>
+    <data name="RoomSuiteBed" xml:space="preserve">
+        <value>特大号双人床</value>
+    </data>
+    <data name="RoomDuneView" xml:space="preserve">
+        <value>沙丘景观</value>
+    </data>
+    <data name="RoomSeaView" xml:space="preserve">
+        <value>海景和阳台</value>
+    </data>
+    <data name="RoomLoftView" xml:space="preserve">
+        <value>天窗和沙丘景观</value>
+    </data>
+    <data name="RoomSuiteView" xml:space="preserve">
+        <value>两面海景</value>
+    </data>
+    <data name="RoomSize" xml:space="preserve">
+        <value>{0} 平方米</value>
+    </data>
+    <data name="RoomCount" xml:space="preserve">
+        <value>此类客房共 {0} 间</value>
+    </data>
+    <data name="RoomFactSize" xml:space="preserve">
+        <value>面积</value>
+    </data>
+    <data name="RoomFactBed" xml:space="preserve">
+        <value>床型</value>
+    </data>
+    <data name="RoomFactView" xml:space="preserve">
+        <value>景观</value>
+    </data>
+    <data name="RoomFactSleeps" xml:space="preserve">
+        <value>可住人数</value>
+    </data>
+    <data name="RoomRate" xml:space="preserve">
+        <value>每晚 {0} 起，含两人早餐</value>
+    </data>
+    <data name="RoomBook" xml:space="preserve">
+        <value>查询你的日期</value>
+    </data>
+    <data name="RoomSceneAlt" xml:space="preserve">
+        <value>{0}的手绘图</value>
+    </data>
+    <data name="DirectKicker" xml:space="preserve">
+        <value>直接预订</value>
+    </data>
+    <data name="DirectTitle" xml:space="preserve">
+        <value>向我们预订，而不是通过预订网站</value>
+    </data>
+    <data name="DirectLede" xml:space="preserve">
+        <value>预订网站会从每间客房的房价中抽走最多五分之一。直接向我们预订，这笔钱就会用在你的住宿上。</value>
+    </data>
+    <data name="DirectColUs" xml:space="preserve">
+        <value>直接预订</value>
+    </data>
+    <data name="DirectColThem" xml:space="preserve">
+        <value>预订网站</value>
+    </data>
+    <data name="DirectRow1" xml:space="preserve">
+        <value>价格</value>
+    </data>
+    <data name="DirectRow1Us" xml:space="preserve">
+        <value>你所选日期的最低房价</value>
+    </data>
+    <data name="DirectRow1Them" xml:space="preserve">
+        <value>通常更高</value>
+    </data>
+    <data name="DirectRow2" xml:space="preserve">
+        <value>两人早餐</value>
+    </data>
+    <data name="DirectRow2Us" xml:space="preserve">
+        <value>已包含</value>
+    </data>
+    <data name="DirectRow2Them" xml:space="preserve">
+        <value>每人 €24</value>
+    </data>
+    <data name="DirectRow3" xml:space="preserve">
+        <value>退房</value>
+    </data>
+    <data name="DirectRow3Us" xml:space="preserve">
+        <value>13:00</value>
+    </data>
+    <data name="DirectRow3Them" xml:space="preserve">
+        <value>11:00</value>
+    </data>
+    <data name="DirectRow4" xml:space="preserve">
+        <value>免费取消</value>
+    </data>
+    <data name="DirectRow4Us" xml:space="preserve">
+        <value>入住前 3 天</value>
+    </data>
+    <data name="DirectRow4Them" xml:space="preserve">
+        <value>视网站而定</value>
+    </data>
+    <data name="DirectRow5" xml:space="preserve">
+        <value>你的客房</value>
+    </data>
+    <data name="DirectRow5Us" xml:space="preserve">
+        <value>在应用中自选</value>
+    </data>
+    <data name="DirectRow5Them" xml:space="preserve">
+        <value>到店时分配</value>
+    </data>
+    <data name="DirectRow6" xml:space="preserve">
+        <value>抵达时</value>
+    </data>
+    <data name="DirectRow6Us" xml:space="preserve">
+        <value>一瓶阿姆鲁姆沙棘汁</value>
+    </data>
+    <data name="DirectRow6Them" xml:space="preserve">
+        <value>无额外礼遇</value>
+    </data>
+    <data name="PromiseTitle" xml:space="preserve">
+        <value>我们的最低价承诺</value>
+    </data>
+    <data name="PromiseBody" xml:space="preserve">
+        <value>向我们预订后 24 小时内，发现同一日期的同一客房有更低价格？把链接发给我们。我们不仅会按该价格调整，还会再减 10%。</value>
+    </data>
+    <data name="RoomsKicker" xml:space="preserve">
+        <value>客房</value>
+    </data>
+    <data name="RoomsTitle" xml:space="preserve">
+        <value>四种客房，全部面向沙丘或大海</value>
+    </data>
+    <data name="RoomsCta" xml:space="preserve">
+        <value>客房与房价</value>
+    </data>
+    <data name="AppKicker" xml:space="preserve">
+        <value>应用</value>
+    </data>
+    <data name="AppTitle" xml:space="preserve">
+        <value>你的住宿，从渡轮到最后一顿早餐</value>
+    </data>
+    <data name="App1Title" xml:space="preserve">
+        <value>在渡轮上办理入住</value>
+    </data>
+    <data name="App1Body" xml:space="preserve">
+        <value>在来的路上填好表格。渡轮停靠 Wittdün 时，你的房间号已经在手机上，我们的司机也已在码头等候。</value>
+    </data>
+    <data name="App2Title" xml:space="preserve">
+        <value>手机就是钥匙</value>
+    </data>
+    <data name="App2Body" xml:space="preserve">
+        <value>应用可以打开你的房间、桑拿房和自行车棚。没有信号也能用，同行的人也可以拥有一把钥匙。</value>
+    </data>
+    <data name="App3Title" xml:space="preserve">
+        <value>发消息给前台</value>
+    </data>
+    <data name="App3Body" xml:space="preserve">
+        <value>预订晚餐座位、改乘晚一班渡轮、多要几条毛巾：7:00 至 23:00 之间在应用中给我们留言，会有真人回复。</value>
+    </data>
+    <data name="App4Title" xml:space="preserve">
+        <value>岛上的事，听岛上的人说</value>
+    </data>
+    <data name="App4Body" xml:space="preserve">
+        <value>我们的阿姆鲁姆指南：前往 Föhr 的导览滩涂徒步的潮汐时间、灯塔开放时间、Nebel 的面包店，以及在哪里能看到海豹。</value>
+    </data>
+    <data name="StoriesKicker" xml:space="preserve">
+        <value>住客</value>
+    </data>
+    <data name="StoriesTitle" xml:space="preserve">
+        <value>住客离开后写给我们的话</value>
+    </data>
+    <data name="Story1Quote" xml:space="preserve">
+        <value>我们原本只打算住三晚，结果住了六晚。海景房的阳台正对日落，早餐的面包还是热的，而且从来没有人催过我们。</value>
+    </data>
+    <data name="Story1Name" xml:space="preserve">
+        <value>Lena 和 Tom</value>
+    </data>
+    <data name="Story1Detail" xml:space="preserve">
+        <value>汉堡，九月入住海景房</value>
+    </data>
+    <data name="Story2Quote" xml:space="preserve">
+        <value>带着两个孩子和一条狗，灯塔阁楼再合适不过：孩子们睡在楼上的阁楼，我们有沙发和天窗。应用里还有滩涂徒步的潮汐时间。</value>
+    </data>
+    <data name="Story2Name" xml:space="preserve">
+        <value>Aylin K.</value>
+    </data>
+    <data name="Story2Detail" xml:space="preserve">
+        <value>科隆，七月入住灯塔阁楼</value>
+    </data>
+    <data name="Story3Quote" xml:space="preserve">
+        <value>我在渡轮上办好入住，下船就直接走进了房间。黄昏时分在沙丘里蒸桑拿，是我一年中最美好的一小时。</value>
+    </data>
+    <data name="Story3Name" xml:space="preserve">
+        <value>Mikkel S.</value>
+    </data>
+    <data name="Story3Detail" xml:space="preserve">
+        <value>哥本哈根，二月入住沙丘房</value>
+    </data>
+    <data name="ReviewsKicker" xml:space="preserve">
+        <value>评价</value>
+    </data>
+    <data name="ReviewsTitle" xml:space="preserve">
+        <value>来自真正住过的人的评分</value>
+    </data>
+    <data name="TripLabel" xml:space="preserve">
+        <value>Tripadvisor 上评为“很棒”</value>
+    </data>
+    <data name="TripCount" xml:space="preserve">
+        <value>{0} 条评价</value>
+    </data>
+    <data name="TripStarsAlt" xml:space="preserve">
+        <value>Tripadvisor 评分 {0} 分（满分 5 分）</value>
+    </data>
+    <data name="TripLink" xml:space="preserve">
+        <value>在 Tripadvisor 上阅读评价</value>
+    </data>
+    <data name="TripLocation" xml:space="preserve">
+        <value>位置</value>
+    </data>
+    <data name="TripRooms" xml:space="preserve">
+        <value>客房</value>
+    </data>
+    <data name="TripService" xml:space="preserve">
+        <value>服务</value>
+    </data>
+    <data name="TripValue" xml:space="preserve">
+        <value>性价比</value>
+    </data>
+    <data name="TripCleanliness" xml:space="preserve">
+        <value>清洁度</value>
+    </data>
+    <data name="TripSleep" xml:space="preserve">
+        <value>睡眠质量</value>
+    </data>
+    <data name="AwardsTitle" xml:space="preserve">
+        <value>所获荣誉</value>
+    </data>
+    <data name="Award1" xml:space="preserve">
+        <value>北海沿岸年度小型酒店</value>
+    </data>
+    <data name="Award1By" xml:space="preserve">
+        <value>Coast &amp; Quiet Guide</value>
+    </data>
+    <data name="Award2" xml:space="preserve">
+        <value>年度最佳早餐</value>
+    </data>
+    <data name="Award2By" xml:space="preserve">
+        <value>Nordic Table Awards</value>
+    </data>
+    <data name="Award3" xml:space="preserve">
+        <value>值得了解的十二家海岛酒店之一</value>
+    </data>
+    <data name="Award3By" xml:space="preserve">
+        <value>Slow Stay List</value>
+    </data>
+    <data name="AwardsNote" xml:space="preserve">
+        <value>示例奖项。请替换为你自己的奖项。</value>
+    </data>
+    <data name="FaqKicker" xml:space="preserve">
+        <value>常见问题</value>
+    </data>
+    <data name="FaqTitle" xml:space="preserve">
+        <value>出发之前</value>
+    </data>
+    <data name="Faq1Question" xml:space="preserve">
+        <value>怎么去阿姆鲁姆？</value>
+    </data>
+    <data name="Faq1Answer" xml:space="preserve">
+        <value>从 Dagebüll 乘渡轮到 Wittdün，大约 90 分钟。我们的车会迎接每一班渡轮，15 分钟就能把你送到 Norddorf，所以你可以把车留在 Dagebüll。</value>
+    </data>
+    <data name="Faq2Question" xml:space="preserve">
+        <value>什么时候可以入住和退房？</value>
+    </data>
+    <data name="Faq2Answer" xml:space="preserve">
+        <value>客房从 15:00 起可入住，退房时间为 11:00。直接预订可以住到 13:00。使用手机入住，房间一准备好，应用就会通知你。</value>
+    </data>
+    <data name="Faq3Question" xml:space="preserve">
+        <value>可以带狗吗？</value>
+    </data>
+    <data name="Faq3Answer" xml:space="preserve">
+        <value>可以，限沙丘房和灯塔阁楼，每晚 €15。狗狗可以在沙丘小径和灯塔以北的海滩上活动，但需拴绳。</value>
+    </data>
+    <data name="Faq4Question" xml:space="preserve">
+        <value>含早餐吗？</value>
+    </data>
+    <data name="Faq4Answer" xml:space="preserve">
+        <value>直接预订一律包含。通过其他渠道预订，每人需付 €24。早餐在 Salt Kitchen 供应，时间为 7:30 至 10:30。</value>
+    </data>
+    <data name="Faq5Question" xml:space="preserve">
+        <value>最低价承诺是怎么回事？</value>
+    </data>
+    <data name="Faq5Answer" xml:space="preserve">
+        <value>如果你在向我们预订后 24 小时内，发现同一日期的同一客房有更低价格，请把链接发给我们。我们不仅会按该价格调整，还会再减 10%。</value>
+    </data>
+    <data name="DownloadTitle" xml:space="preserve">
+        <value>在应用中直接预订</value>
+    </data>
+    <data name="DownloadBody" xml:space="preserve">
+        <value>你所选日期的最低房价，含早餐，渡轮靠岸前钥匙就已在你的手机上。</value>
+    </data>
+    <data name="RoomsPageTitle" xml:space="preserve">
+        <value>客房与房价</value>
+    </data>
+    <data name="RoomsPageHeading" xml:space="preserve">
+        <value>四种客房，共三十二间</value>
+    </data>
+    <data name="RoomsPageDescription" xml:space="preserve">
+        <value>阿姆鲁姆岛 Alder &amp; Salt 的沙丘房、海景房、灯塔阁楼和盐之套房，以及它们的面积、床型、景观和各季房价。</value>
+    </data>
+    <data name="RoomsPageLede" xml:space="preserve">
+        <value>每间客房都有一张桤木床、亚麻床单，以及一扇面向沙丘或大海的窗户。直接预订时，房价包含两人早餐。</value>
+    </data>
+    <data name="RatesTitle" xml:space="preserve">
+        <value>每晚房价</value>
+    </data>
+    <data name="RatesLede" xml:space="preserve">
+        <value>直接预订的房价包含两人早餐。4 月、5 月、9 月和 10 月每晚加价 €30，6 月至 8 月每晚加价 €60。</value>
+    </data>
+    <data name="RatesRoom" xml:space="preserve">
+        <value>客房</value>
+    </data>
+    <data name="RatesWinter" xml:space="preserve">
+        <value>11 月至 3 月</value>
+    </data>
+    <data name="RatesMid" xml:space="preserve">
+        <value>4 月、5 月、9 月、10 月</value>
+    </data>
+    <data name="RatesSummer" xml:space="preserve">
+        <value>6 月至 8 月</value>
+    </data>
+    <data name="GalleryTitle" xml:space="preserve">
+        <value>酒店周边</value>
+    </data>
+    <data name="GalleryLede" xml:space="preserve">
+        <value>在 Salt Kitchen 享用早餐，在沙丘里蒸桑拿，沿着木栈道走到尽头便是海滩。</value>
+    </data>
+    <data name="GalleryDining" xml:space="preserve">
+        <value>Salt Kitchen，早餐供应时间为 7:30 至 10:30</value>
+    </data>
+    <data name="GallerySauna" xml:space="preserve">
+        <value>沙丘中的桑拿房，开放时间为 16:00 至 22:00</value>
+    </data>
+    <data name="GalleryBeach" xml:space="preserve">
+        <value>Kniepsand 海滩，就在我们木栈道的尽头</value>
+    </data>
+    <data name="GalleryPrevious" xml:space="preserve">
+        <value>上一张图片</value>
+    </data>
+    <data name="GalleryNext" xml:space="preserve">
+        <value>下一张图片</value>
+    </data>
+    <data name="GalleryDots" xml:space="preserve">
+        <value>选择图片</value>
+    </data>
+    <data name="GalleryDot" xml:space="preserve">
+        <value>图片</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>关于 Alder &amp; Salt</value>
+    </data>
+    <data name="AboutHeading" xml:space="preserve">
+        <value>一座老旅馆，用桤木重建</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Alder &amp; Salt 的故事：一家由 1934 年老旅馆改建而成、位于阿姆鲁姆岛 Norddorf 的 32 间客房酒店，经营它的人，以及如何前往。</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>Freya Nielsen 在阿姆鲁姆长大，Jonas Brodersen 在哥本哈根做了十二年厨师。2019 年，他们买下了 Norddorf 的老 Haus Seeblick，并用桤木一间一间地把它重建起来。</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>为什么是桤木，为什么是盐</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>桤木是岛上唯一一片树林里的树，那片树林就在 Norddorf 的沙丘后面。它柔软、温暖，随着岁月会变成金色，所以每一张床、每一扇门、每一张桌子我们都用了它。</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>盐则是其余的一切：海风、三面环绕的大海，还有 Jonas 每天早上用瓦登海沿岸海盐烤的面包。我们保留了 1934 年的茅草屋顶和前门，又在沙丘里添了一间桑拿房。</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>照顾你的人</value>
+    </data>
+    <data name="Team1Name" xml:space="preserve">
+        <value>Freya Nielsen</value>
+    </data>
+    <data name="Team1Role" xml:space="preserve">
+        <value>店主兼接待</value>
+    </data>
+    <data name="Team2Name" xml:space="preserve">
+        <value>Jonas Brodersen</value>
+    </data>
+    <data name="Team2Role" xml:space="preserve">
+        <value>店主兼主厨</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Malin Andersson</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>前台与应用</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Kofi Mensah</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>客房清洁与桑拿</value>
+    </data>
+    <data name="GettingTitle" xml:space="preserve">
+        <value>交通指南</value>
+    </data>
+    <data name="GettingBody" xml:space="preserve">
+        <value>阿姆鲁姆是北弗里西亚群岛之一，靠近丹麦边境。把车留在大陆吧：岛很小，而且我们的车会迎接每一班渡轮。</value>
+    </data>
+    <data name="Journey1Time" xml:space="preserve">
+        <value>约 3 小时</value>
+    </data>
+    <data name="Journey1" xml:space="preserve">
+        <value>从汉堡乘火车到渡轮码头旁的 Dagebüll Mole</value>
+    </data>
+    <data name="Journey2Time" xml:space="preserve">
+        <value>约 90 分钟</value>
+    </data>
+    <data name="Journey2" xml:space="preserve">
+        <value>从 Dagebüll 乘渡轮到阿姆鲁姆南端的 Wittdün</value>
+    </data>
+    <data name="Journey3Time" xml:space="preserve">
+        <value>15 分钟</value>
+    </data>
+    <data name="Journey3" xml:space="preserve">
+        <value>乘我们的车从码头到 Norddorf，直达你的房间</value>
+    </data>
+    <data name="MapAlt" xml:space="preserve">
+        <value>阿姆鲁姆地图，标出位于 Norddorf 的 Alder &amp; Salt，以及从 Dagebüll 到 Wittdün 的渡轮航线</value>
+    </data>
+    <data name="MapNorddorf" xml:space="preserve">
+        <value>Norddorf</value>
+    </data>
+    <data name="MapNebel" xml:space="preserve">
+        <value>Nebel</value>
+    </data>
+    <data name="MapWittdun" xml:space="preserve">
+        <value>Wittdün</value>
+    </data>
+    <data name="MapDagebull" xml:space="preserve">
+        <value>Dagebüll</value>
+    </data>
+    <data name="MapFohr" xml:space="preserve">
+        <value>Föhr</value>
+    </data>
+    <data name="MapAmrum" xml:space="preserve">
+        <value>阿姆鲁姆</value>
+    </data>
+    <data name="MapFerry" xml:space="preserve">
+        <value>渡轮，约 90 分钟</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>写信或致电我们</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>前台开放时间为 7:00 至 23:00，接听电话，回复电子邮件和应用内消息。</value>
+    </data>
+    <data name="CompanyTitle" xml:space="preserve">
+        <value>公司信息</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>这一页被潮水带走了</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>地址可能输错了，或者页面已经移动。海滩还在原来的地方。</value>
+    </data>
+    <data name="NotFoundRooms" xml:space="preserve">
+        <value>查看客房</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>精品酒店</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>一家 32 间客房酒店的应用，已在 iPhone、Android 和网页上线：可以用真实日期试用的住宿规划工具、直接预订的理由、以画廊形式呈现的手绘客房，以及 Tripadvisor 风格的评价。</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>首屏住宿规划工具</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>直接预订的优惠</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>礼宾聊天</value>
+    </data>
+</root>

@@ -22,10 +22,7 @@
     gap: 4px;
 
     ::deep .lp-lang {
-        padding: 8px 10px;
-        color: var(--lp-fg-muted);
-        font-size: .875rem;
-        text-decoration: none;
+        --bit-MenuButton-font-size: .875rem;
     }
 }
 

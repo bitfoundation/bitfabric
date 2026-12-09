@@ -1,0 +1,843 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="SkipToContent" xml:space="preserve">
+        <value>Hoppa till innehållet</value>
+    </data>
+    <data name="Menu" xml:space="preserve">
+        <value>Meny</value>
+    </data>
+    <data name="CloseMenu" xml:space="preserve">
+        <value>Stäng menyn</value>
+    </data>
+    <data name="SignIn" xml:space="preserve">
+        <value>Logga in</value>
+    </data>
+    <data name="Language" xml:space="preserve">
+        <value>Språk</value>
+    </data>
+    <data name="SwitchToDark" xml:space="preserve">
+        <value>Byt till mörkt läge</value>
+    </data>
+    <data name="SwitchToLight" xml:space="preserve">
+        <value>Byt till ljust läge</value>
+    </data>
+    <data name="Dismiss" xml:space="preserve">
+        <value>Stäng</value>
+    </data>
+    <data name="FooterProduct" xml:space="preserve">
+        <value>Produkt</value>
+    </data>
+    <data name="FooterCompany" xml:space="preserve">
+        <value>Företag</value>
+    </data>
+    <data name="FooterLegal" xml:space="preserve">
+        <value>Juridiskt</value>
+    </data>
+    <data name="About" xml:space="preserve">
+        <value>Om oss</value>
+    </data>
+    <data name="Contact" xml:space="preserve">
+        <value>Kontakt</value>
+    </data>
+    <data name="Privacy" xml:space="preserve">
+        <value>Integritet</value>
+    </data>
+    <data name="Terms" xml:space="preserve">
+        <value>Villkor</value>
+    </data>
+    <data name="Cookies" xml:space="preserve">
+        <value>Cookies</value>
+    </data>
+    <data name="Imprint" xml:space="preserve">
+        <value>Företagsuppgifter</value>
+    </data>
+    <data name="AccessibilityStatement" xml:space="preserve">
+        <value>Tillgänglighet</value>
+    </data>
+    <data name="ServiceStatus" xml:space="preserve">
+        <value>Driftstatus</value>
+    </data>
+    <data name="PrivacySettings" xml:space="preserve">
+        <value>Integritetsinställningar</value>
+    </data>
+    <data name="Copyright" xml:space="preserve">
+        <value>© {0} {1}. Alla rättigheter förbehållna.</value>
+    </data>
+    <data name="SampleSite" xml:space="preserve">
+        <value>Det här är en exempelwebbplats. Företaget, personerna och siffrorna på den är påhittade.</value>
+    </data>
+    <data name="ConsentTitle" xml:space="preserve">
+        <value>Din integritet</value>
+    </data>
+    <data name="ConsentBody" xml:space="preserve">
+        <value>Vi vill gärna mäta hur snabb webbplatsen är och hur den används, så att vi kan göra den bättre. Inget av det samlas in förrän du godkänner det, och vi använder inga cookies. Fel rapporteras i vilket fall som helst, utan att avslöja vem du är.</value>
+    </data>
+    <data name="ConsentAccept" xml:space="preserve">
+        <value>Godkänn</value>
+    </data>
+    <data name="ConsentReject" xml:space="preserve">
+        <value>Nej tack</value>
+    </data>
+    <data name="ConsentChoose" xml:space="preserve">
+        <value>Låt mig välja</value>
+    </data>
+    <data name="ConsentSave" xml:space="preserve">
+        <value>Spara mina val</value>
+    </data>
+    <data name="ConsentPerformance" xml:space="preserve">
+        <value>Prestanda och diagnostik</value>
+    </data>
+    <data name="ConsentPerformanceHint" xml:space="preserve">
+        <value>Hur snabbt sidor laddas och svarar, och detaljerna som hjälper oss att rätta felen som besökare stöter på.</value>
+    </data>
+    <data name="ConsentAnalytics" xml:space="preserve">
+        <value>Användningsstatistik</value>
+    </data>
+    <data name="ConsentAnalyticsHint" xml:space="preserve">
+        <value>Vilka sidor som läses och vilka knappar som trycks på, utan att avslöja vem du är.</value>
+    </data>
+    <data name="PlatformiOS" xml:space="preserve">
+        <value>iPhone och iPad</value>
+    </data>
+    <data name="PlatformAndroid" xml:space="preserve">
+        <value>Android</value>
+    </data>
+    <data name="PlatformWindows" xml:space="preserve">
+        <value>Windows</value>
+    </data>
+    <data name="PlatformmacOS" xml:space="preserve">
+        <value>Mac</value>
+    </data>
+    <data name="PlatformWeb" xml:space="preserve">
+        <value>Webb</value>
+    </data>
+    <data name="StatusLive" xml:space="preserve">
+        <value>Tillgänglig nu</value>
+    </data>
+    <data name="StatusPreOrder" xml:space="preserve">
+        <value>Förbeställ</value>
+    </data>
+    <data name="StatusComingSoon" xml:space="preserve">
+        <value>Kommer snart</value>
+    </data>
+    <data name="BadgeAppStore" xml:space="preserve">
+        <value>Hämta i App Store</value>
+    </data>
+    <data name="BadgeGooglePlay" xml:space="preserve">
+        <value>Ladda ned på Google Play</value>
+    </data>
+    <data name="BadgeMicrosoft" xml:space="preserve">
+        <value>Hämta från Microsoft</value>
+    </data>
+    <data name="DownloadForWindows" xml:space="preserve">
+        <value>Ladda ned för Windows</value>
+    </data>
+    <data name="DownloadForMac" xml:space="preserve">
+        <value>Ladda ned för Mac</value>
+    </data>
+    <data name="OpenWebApp" xml:space="preserve">
+        <value>Öppna i webbläsaren</value>
+    </data>
+    <data name="InstallWebApp" xml:space="preserve">
+        <value>Installera på den här enheten</value>
+    </data>
+    <data name="ScanToGetApp" xml:space="preserve">
+        <value>Rikta telefonens kamera hit för att hämta appen.</value>
+    </data>
+    <data name="QrAlt" xml:space="preserve">
+        <value>QR-kod som öppnar appens sida i telefonens appbutik</value>
+    </data>
+    <data name="YourDevice" xml:space="preserve">
+        <value>För din enhet</value>
+    </data>
+    <data name="AppStoreRating" xml:space="preserve">
+        <value>{0} i App Store</value>
+    </data>
+    <data name="RatingsCount" xml:space="preserve">
+        <value>{0} betyg</value>
+    </data>
+    <data name="RatingsCountOne" xml:space="preserve">
+        <value>{0} betyg</value>
+    </data>
+    <data name="WaitlistEmailLabel" xml:space="preserve">
+        <value>E-post</value>
+    </data>
+    <data name="WaitlistNameLabel" xml:space="preserve">
+        <value>Förnamn (valfritt)</value>
+    </data>
+    <data name="WaitlistPlatformsLabel" xml:space="preserve">
+        <value>Meddela mig när den finns för</value>
+    </data>
+    <data name="WaitlistUpdatesLabel" xml:space="preserve">
+        <value>Skicka mig också en och annan produktnyhet</value>
+    </data>
+    <data name="WaitlistSubmit" xml:space="preserve">
+        <value>Gå med i väntelistan</value>
+    </data>
+    <data name="WaitlistSubmitting" xml:space="preserve">
+        <value>Lägger till dig…</value>
+    </data>
+    <data name="WaitlistPromise" xml:space="preserve">
+        <value>Ett mejl när den lanseras. Ingen spam, och du kan lämna när du vill.</value>
+    </data>
+    <data name="WaitlistDoneTitle" xml:space="preserve">
+        <value>Kolla din inkorg</value>
+    </data>
+    <data name="WaitlistDoneBody" xml:space="preserve">
+        <value>Vi har skickat en bekräftelselänk till {0}. Öppna den för att behålla din plats: nummer {1}.</value>
+    </data>
+    <data name="WaitlistAlreadyJoined" xml:space="preserve">
+        <value>Du står redan på listan, som nummer {0}.</value>
+    </data>
+    <data name="WaitlistSharePrompt" xml:space="preserve">
+        <value>Känner du någon som också skulle vilja ha den här?</value>
+    </data>
+    <data name="WaitlistConfirmTitle" xml:space="preserve">
+        <value>Ett sista steg</value>
+    </data>
+    <data name="WaitlistConfirmBody" xml:space="preserve">
+        <value>Bekräfta att den här e-postadressen är din för att behålla din plats på listan.</value>
+    </data>
+    <data name="WaitlistConfirmButton" xml:space="preserve">
+        <value>Bekräfta min e-post</value>
+    </data>
+    <data name="WaitlistConfirmedTitle" xml:space="preserve">
+        <value>Du står på listan</value>
+    </data>
+    <data name="WaitlistConfirmedBody" xml:space="preserve">
+        <value>Tack för att du bekräftade. Du är nummer {0}, och du hör från oss på lanseringsdagen.</value>
+    </data>
+    <data name="WaitlistUnsubscribeTitle" xml:space="preserve">
+        <value>Lämna väntelistan?</value>
+    </data>
+    <data name="WaitlistUnsubscribeBody" xml:space="preserve">
+        <value>Du kommer inte att få fler mejl från oss om det här.</value>
+    </data>
+    <data name="WaitlistUnsubscribeButton" xml:space="preserve">
+        <value>Avregistrera mig</value>
+    </data>
+    <data name="WaitlistUnsubscribedTitle" xml:space="preserve">
+        <value>Du är borttagen från listan</value>
+    </data>
+    <data name="WaitlistOffline" xml:space="preserve">
+        <value>Du verkar vara offline. Kontrollera anslutningen och försök igen.</value>
+    </data>
+    <data name="WaitlistTooManyRequests" xml:space="preserve">
+        <value>Det var många försök. Försök igen om några minuter.</value>
+    </data>
+    <data name="WaitlistInvalidEmail" xml:space="preserve">
+        <value>Den e-postadressen ser inte rätt ut.</value>
+    </data>
+    <data name="WaitlistLinkExpired" xml:space="preserve">
+        <value>Den här länken är inte längre giltig.</value>
+    </data>
+    <data name="WaitlistFailed" xml:space="preserve">
+        <value>Något gick fel hos oss. Försök igen.</value>
+    </data>
+    <data name="ShareCopyLink" xml:space="preserve">
+        <value>Kopiera länk</value>
+    </data>
+    <data name="ShareLinkCopied" xml:space="preserve">
+        <value>Länken kopierad</value>
+    </data>
+    <data name="ShareOn" xml:space="preserve">
+        <value>Dela på {0}</value>
+    </data>
+    <data name="ShareByEmail" xml:space="preserve">
+        <value>Dela via e-post</value>
+    </data>
+    <data name="BackToHome" xml:space="preserve">
+        <value>Tillbaka till startsidan</value>
+    </data>
+    <data name="WaitlistEmailSubject" xml:space="preserve">
+        <value>Bekräfta din plats på väntelistan för {0}</value>
+    </data>
+    <data name="WaitlistEmailPreview" xml:space="preserve">
+        <value>Ett klick, så står du på listan för {0}.</value>
+    </data>
+    <data name="WaitlistEmailTitle" xml:space="preserve">
+        <value>Bekräfta din e-post</value>
+    </data>
+    <data name="WaitlistEmailBody" xml:space="preserve">
+        <value>Du bad att få höra från {0} när den lanseras. Bekräfta att den här adressen är din, så står du på listan.</value>
+    </data>
+    <data name="WaitlistEmailButton" xml:space="preserve">
+        <value>Bekräfta min e-post</value>
+    </data>
+    <data name="WaitlistEmailPosition" xml:space="preserve">
+        <value>Du är nummer {0} på listan.</value>
+    </data>
+    <data name="WaitlistEmailIgnore" xml:space="preserve">
+        <value>Har du inte anmält dig? Ignorera det här mejlet, så händer ingenting.</value>
+    </data>
+    <data name="LaunchEmailSubject" xml:space="preserve">
+        <value>{0} är här</value>
+    </data>
+    <data name="LaunchEmailPreview" xml:space="preserve">
+        <value>Väntan är över: {0} är redo att installeras.</value>
+    </data>
+    <data name="LaunchEmailTitle" xml:space="preserve">
+        <value>{0} är ute</value>
+    </data>
+    <data name="LaunchEmailBody" xml:space="preserve">
+        <value>Tack för att du väntade. Du stod på listan, så du är bland de första att få veta: appen är klar.</value>
+    </data>
+    <data name="EmailFooter" xml:space="preserve">
+        <value>Du får det här mejlet eftersom du gick med i väntelistan för {0}.</value>
+    </data>
+    <data name="EmailUnsubscribe" xml:space="preserve">
+        <value>Avregistrera dig</value>
+    </data>
+    <data name="ChatOpen" xml:space="preserve">
+        <value>Ställ en fråga</value>
+    </data>
+    <data name="ChatClose" xml:space="preserve">
+        <value>Stäng chatten</value>
+    </data>
+    <data name="ChatTitle" xml:space="preserve">
+        <value>Fråga {0}</value>
+    </data>
+    <data name="ChatAiNotice" xml:space="preserve">
+        <value>En AI-assistent svarar här. Den kan göra misstag, så kontrollera allt viktigt med teamet.</value>
+    </data>
+    <data name="ChatPlaceholder" xml:space="preserve">
+        <value>Skriv din fråga</value>
+    </data>
+    <data name="ChatLoading" xml:space="preserve">
+        <value>Öppnar chatten…</value>
+    </data>
+    <data name="ChatHandoff" xml:space="preserve">
+        <value>Prata med en person</value>
+    </data>
+    <data name="ChatSend" xml:space="preserve">
+        <value>Fråga</value>
+    </data>
+    <data name="ChatInvalidQuestion" xml:space="preserve">
+        <value>Den frågan är för lång för att besvaras här. Ställ den lite kortare.</value>
+    </data>
+    <data name="ChatFailed" xml:space="preserve">
+        <value>Assistenten kunde inte svara just nu. Försök igen om en stund.</value>
+    </data>
+    <data name="ChatTooManyQuestions" xml:space="preserve">
+        <value>Det var många frågor på kort tid. Vänta några minuter eller kontakta teamet direkt.</value>
+    </data>
+    <data name="ChatNoModelAnswer" xml:space="preserve">
+        <value>Tack för frågan. Ingen AI-modell är ansluten till den här chatten än, så det här är ett exempelsvar. När servern har en (AI:OpenAI:ChatApiKey i dess inställningar) svarar jag på frågor om {0} utifrån de fakta som teamet har skrivit. Tills dess besvarar sidan de viktigaste frågorna.</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>Den här sidan finns inte</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>Adressen kan vara felskriven, eller så har sidan flyttats.</value>
+    </data>
+    <data name="LegalSampleNotice" xml:space="preserve">
+        <value>Exempeltext. Ersätt den med din egen, granskad av en jurist.</value>
+    </data>
+    <data name="LastUpdated" xml:space="preserve">
+        <value>Senast uppdaterad {0}</value>
+    </data>
+    <data name="Share" xml:space="preserve">
+        <value>Dela</value>
+    </data>
+    <data name="ChatStop" xml:space="preserve">
+        <value>Stoppa</value>
+    </data>
+    <data name="ChatRetry" xml:space="preserve">
+        <value>Försök igen</value>
+    </data>
+    <data name="ChatCopy" xml:space="preserve">
+        <value>Kopiera</value>
+    </data>
+    <data name="ChatScrollToLatest" xml:space="preserve">
+        <value>Gå till det senaste meddelandet</value>
+    </data>
+    <data name="ChatThinking" xml:space="preserve">
+        <value>Tänker…</value>
+    </data>
+    <data name="ChatReasoning" xml:space="preserve">
+        <value>Resonemang</value>
+    </data>
+    <data name="ChatReasonedFor" xml:space="preserve">
+        <value>Tänkte i {0}</value>
+    </data>
+    <data name="ChatDurationSeconds" xml:space="preserve">
+        <value>{0} s</value>
+    </data>
+    <data name="ChatDurationMinutes" xml:space="preserve">
+        <value>{0} min</value>
+    </data>
+    <data name="ChatStopped" xml:space="preserve">
+        <value>Stoppat</value>
+    </data>
+    <data name="ChatEmptyTitle" xml:space="preserve">
+        <value>Hur kan jag hjälpa dig?</value>
+    </data>
+    <data name="ChatEmptyBody" xml:space="preserve">
+        <value>Fråga vad som helst om {0}: vad den gör, vad den kostar eller hur du får tag på den.</value>
+    </data>
+    <data name="ChatGalleryTitle" xml:space="preserve">
+        <value>Fråga om exemplen</value>
+    </data>
+    <data name="ChatGalleryEmptyBody" xml:space="preserve">
+        <value>Berätta vad din produkt gör, så visar jag dig de exempel som ligger närmast.</value>
+    </data>
+    <data name="ChatGallerySuggestion1" xml:space="preserve">
+        <value>Vilket exempel passar ett kafé eller en restaurang?</value>
+    </data>
+    <data name="ChatGallerySuggestion2" xml:space="preserve">
+        <value>Vilka exempel har en väntelista före lanseringen?</value>
+    </data>
+    <data name="ChatGallerySuggestion3" xml:space="preserve">
+        <value>Hur gör jag ett exempel till min produkts startsida?</value>
+    </data>
+    <data name="ChatOpenSample" xml:space="preserve">
+        <value>Öppna exemplet {0}</value>
+    </data>
+    <data name="ChatOpenSampleShort" xml:space="preserve">
+        <value>Öppna</value>
+    </data>
+    <data name="ChatRegenerate" xml:space="preserve">
+        <value>Svara igen</value>
+    </data>
+    <data name="ChatCopied" xml:space="preserve">
+        <value>Kopierat</value>
+    </data>
+    <data name="ChatEdit" xml:space="preserve">
+        <value>Redigera</value>
+    </data>
+    <data name="ChatSave" xml:space="preserve">
+        <value>Fråga igen</value>
+    </data>
+    <data name="ChatCancel" xml:space="preserve">
+        <value>Avbryt</value>
+    </data>
+    <data name="ChatFollowUps" xml:space="preserve">
+        <value>Frågor att ställa härnäst</value>
+    </data>
+    <data name="ChatStartDictation" xml:space="preserve">
+        <value>Fråga med rösten</value>
+    </data>
+    <data name="ChatStopDictation" xml:space="preserve">
+        <value>Sluta lyssna</value>
+    </data>
+    <data name="ChatListening" xml:space="preserve">
+        <value>Lyssnar</value>
+    </data>
+    <data name="ChatDictationStopped" xml:space="preserve">
+        <value>Slutade lyssna</value>
+    </data>
+    <data name="ChatDictationFailed" xml:space="preserve">
+        <value>Webbläsaren kunde inte höra dig. Kontrollera att sidan får använda mikrofonen och försök sedan igen.</value>
+    </data>
+    <data name="LegalPrivacyTitle" xml:space="preserve">
+        <value>Integritetspolicy</value>
+    </data>
+    <data name="LegalPrivacyLede" xml:space="preserve">
+        <value>Vad {3} samlar in när du använder den här webbplatsen, varför, och vad du kan göra åt det.</value>
+    </data>
+    <data name="LegalPrivacy1Title" xml:space="preserve">
+        <value>Vilka vi är</value>
+    </data>
+    <data name="LegalPrivacy1Body" xml:space="preserve">
+        <value>{0} ({2}) driver den här webbplatsen och bestämmer hur de uppgifter som samlas in på den används. Skriv till {1} om allt som rör den här policyn.</value>
+    </data>
+    <data name="LegalPrivacy2Title" xml:space="preserve">
+        <value>Vad vi samlar in</value>
+    </data>
+    <data name="LegalPrivacy2Body" xml:space="preserve">
+        <value>När du går med i väntelistan: din e-postadress, ditt förnamn om du anger det, plattformarna du valde, ditt språk och sidan som ledde dig hit. När du använder chatten: dina frågor, som skickas till en AI-leverantör för att besvaras och inte sparas hos oss. Din webbläsare behåller konversationen tills du stänger fliken. Endast med ditt samtycke: hur sidor laddas och vilka som läses, utan cookies och utan att avslöja vem du är. Alltid: felen som webbplatsen stöter på i din webbläsare, utan att avslöja vem du är, och serverns loggar över förfrågningar, inklusive IP-adresser, som sparas en kort tid av säkerhetsskäl.</value>
+    </data>
+    <data name="LegalPrivacy3Title" xml:space="preserve">
+        <value>Varför vi får använda dem</value>
+    </data>
+    <data name="LegalPrivacy3Body" xml:space="preserve">
+        <value>Ditt samtycke, för väntelistan och användningsstatistiken. Vårt berättigade intresse av att hålla webbplatsen säker och fungerande, för serverns loggar och felrapporterna.</value>
+    </data>
+    <data name="LegalPrivacy4Title" xml:space="preserve">
+        <value>Vilka andra som hanterar dem</value>
+    </data>
+    <data name="LegalPrivacy4Body" xml:space="preserve">
+        <value>Företagen som driftar webbplatsen, skickar våra mejl, besvarar chatten och lagrar användningsstatistiken, enbart enligt våra instruktioner. Vi säljer inga uppgifter till någon.</value>
+    </data>
+    <data name="LegalPrivacy5Title" xml:space="preserve">
+        <value>Hur länge vi sparar dem</value>
+    </data>
+    <data name="LegalPrivacy5Body" xml:space="preserve">
+        <value>Uppgifter i väntelistan tills du avregistrerar dig eller vi lanserar och skickar det sista mejlet. Serverloggar och felrapporter i 30 dagar. Chattfrågor inte alls: bara din webbläsare behåller konversationen, tills du stänger fliken.</value>
+    </data>
+    <data name="LegalPrivacy6Title" xml:space="preserve">
+        <value>Dina rättigheter</value>
+    </data>
+    <data name="LegalPrivacy6Body" xml:space="preserve">
+        <value>Du kan begära en kopia av dina uppgifter, få dem rättade eller raderade, invända mot hur de används och när som helst återkalla ditt samtycke via integritetsinställningarna i sidfoten. Du kan också klaga hos din dataskyddsmyndighet.</value>
+    </data>
+    <data name="LegalTermsTitle" xml:space="preserve">
+        <value>Användarvillkor</value>
+    </data>
+    <data name="LegalTermsLede" xml:space="preserve">
+        <value>Reglerna för att använda den här webbplatsen. Appen har egna villkor, som visas när du installerar den.</value>
+    </data>
+    <data name="LegalTerms1Title" xml:space="preserve">
+        <value>Att använda webbplatsen</value>
+    </data>
+    <data name="LegalTerms1Body" xml:space="preserve">
+        <value>Du får läsa, dela och länka till den här webbplatsen. Försök inte att få den att krascha, överbelasta den eller kringgå dess begränsningar, och använd inte chatten eller väntelistan för att skicka något olagligt.</value>
+    </data>
+    <data name="LegalTerms2Title" xml:space="preserve">
+        <value>Vad som finns på den</value>
+    </data>
+    <data name="LegalTerms2Body" xml:space="preserve">
+        <value>Vi arbetar för att hålla den korrekt, men priser, datum och funktioner kan ändras före lanseringen, och chattens svar kan vara fel. Det är appens sida i appbutiken och dess egna villkor som gäller.</value>
+    </data>
+    <data name="LegalTerms3Title" xml:space="preserve">
+        <value>Vårt namn och vårt arbete</value>
+    </data>
+    <data name="LegalTerms3Body" xml:space="preserve">
+        <value>Namnet, logotypen, texterna och bilderna för {3} tillhör {0}. Appbutikernas märken tillhör sina ägare och används för att hänvisa till appen.</value>
+    </data>
+    <data name="LegalTerms4Title" xml:space="preserve">
+        <value>Ansvar</value>
+    </data>
+    <data name="LegalTerms4Body" xml:space="preserve">
+        <value>Den här webbplatsen tillhandahålls i befintligt skick. I den mån lagen tillåter ansvarar {0} inte för förluster som uppstår genom att den används, eller genom webbplatser som den länkar till.</value>
+    </data>
+    <data name="LegalTerms5Title" xml:space="preserve">
+        <value>Ändringar och tillämplig lag</value>
+    </data>
+    <data name="LegalTerms5Body" xml:space="preserve">
+        <value>Vi kan uppdatera de här villkoren, och datumet högst upp visar när. Lagen i landet där {2} ligger gäller.</value>
+    </data>
+    <data name="LegalCookiesTitle" xml:space="preserve">
+        <value>Cookies och lokal lagring</value>
+    </data>
+    <data name="LegalCookiesLede" xml:space="preserve">
+        <value>Den här webbplatsen sätter inga cookies. Här är vad den sparar i din webbläsare i stället.</value>
+    </data>
+    <data name="LegalCookies1Title" xml:space="preserve">
+        <value>Dina val</value>
+    </data>
+    <data name="LegalCookies1Body" xml:space="preserve">
+        <value>Ljust eller mörkt läge, ditt svar på integritetsfrågan och meddelandena du har stängt, så att de inte frågas eller visas igen. De stannar på din enhet och skickas aldrig till oss.</value>
+    </data>
+    <data name="LegalCookies2Title" xml:space="preserve">
+        <value>Användningsstatistik</value>
+    </data>
+    <data name="LegalCookies2Body" xml:space="preserve">
+        <value>Bara om du godkänner det: en identifierare för det aktuella besöket, som sparas tills du stänger fliken, så att sidvisningar under ett besök kan räknas ihop.</value>
+    </data>
+    <data name="LegalCookies3Title" xml:space="preserve">
+        <value>Offlinefiler</value>
+    </data>
+    <data name="LegalCookies3Body" xml:space="preserve">
+        <value>Filerna som sidan körs på sparas till ditt nästa besök, så att den öppnas snabbare. Rensa dem i webbläsarens webbplatsinställningar när du vill.</value>
+    </data>
+    <data name="LegalCookies4Title" xml:space="preserve">
+        <value>Din chatt</value>
+    </data>
+    <data name="LegalCookies4Body" xml:space="preserve">
+        <value>Din konversation med chatten, så att den fortsätter efter en omladdning eller på en annan sida i samma exempel. Den sparas bara i den här fliken, försvinner när du stänger den och når oss bara som en del av din nästa fråga.</value>
+    </data>
+    <data name="LegalImprintTitle" xml:space="preserve">
+        <value>Företagsuppgifter</value>
+    </data>
+    <data name="LegalImprintLede" xml:space="preserve">
+        <value>De juridiska uppgifterna om företaget bakom den här webbplatsen.</value>
+    </data>
+    <data name="LegalImprintCompany" xml:space="preserve">
+        <value>Företag</value>
+    </data>
+    <data name="LegalImprintAddress" xml:space="preserve">
+        <value>Adress</value>
+    </data>
+    <data name="LegalImprintRepresentative" xml:space="preserve">
+        <value>Företräds av</value>
+    </data>
+    <data name="LegalImprintRegistration" xml:space="preserve">
+        <value>Registrering</value>
+    </data>
+    <data name="LegalImprintVat" xml:space="preserve">
+        <value>Momsregistreringsnummer</value>
+    </data>
+    <data name="LegalImprintEmail" xml:space="preserve">
+        <value>E-post</value>
+    </data>
+    <data name="LegalImprintPhone" xml:space="preserve">
+        <value>Telefon</value>
+    </data>
+    <data name="LegalAccessibilityTitle" xml:space="preserve">
+        <value>Tillgänglighetsredogörelse</value>
+    </data>
+    <data name="LegalAccessibilityLede" xml:space="preserve">
+        <value>Vi vill att alla ska kunna använda {3}, även personer som använder skärmläsare, tangentbord eller zoom.</value>
+    </data>
+    <data name="LegalAccessibility1Title" xml:space="preserve">
+        <value>Vårt mål</value>
+    </data>
+    <data name="LegalAccessibility1Body" xml:space="preserve">
+        <value>Den här webbplatsen strävar efter att uppfylla riktlinjerna för tillgängligt webbinnehåll (WCAG) 2.2 på nivå AA: tillräcklig kontrast, varje åtgärd nåbar från tangentbordet, textalternativ för bilder och sidor som fungerar vid 400 % zoom och på språk som skrivs från höger till vänster.</value>
+    </data>
+    <data name="LegalAccessibility2Title" xml:space="preserve">
+        <value>Kända brister</value>
+    </data>
+    <data name="LegalAccessibility2Body" xml:space="preserve">
+        <value>De interaktiva förhandsvisningarna av appen är förenklade kopior, och en skärmläsare beskriver dem mindre detaljerat än själva appen.</value>
+    </data>
+    <data name="LegalAccessibility3Title" xml:space="preserve">
+        <value>Hör av dig</value>
+    </data>
+    <data name="LegalAccessibility3Body" xml:space="preserve">
+        <value>Om något här är svårt att använda, skriv till {1}. Vi svarar inom fem arbetsdagar.</value>
+    </data>
+    <data name="GalleryTitle" xml:space="preserve">
+        <value>Landningssidor, redo att bli dina</value>
+    </data>
+    <data name="GalleryDescription" xml:space="preserve">
+        <value>Exempel på landningssidor för nio sorters produkter: väntelistor och länkar till appbutiker, AI-chatt, två språk, mörkt läge och sidor som en sökmotor kan läsa.</value>
+    </data>
+    <data name="GalleryEyebrow" xml:space="preserve">
+        <value>Exempel på landningssidor</value>
+    </data>
+    <data name="GalleryLede" xml:space="preserve">
+        <value>Varje exempel är en komplett webbplats för en annan sorts produkt, före eller efter lanseringen. Öppna dem som ligger närmast din och ta det du behöver från vart och ett.</value>
+    </data>
+    <data name="GalleryFilterAll" xml:space="preserve">
+        <value>Alla exempel</value>
+    </data>
+    <data name="GalleryFilterLaunched" xml:space="preserve">
+        <value>Efter lansering</value>
+    </data>
+    <data name="GalleryFilterPreLaunch" xml:space="preserve">
+        <value>Före lansering</value>
+    </data>
+    <data name="GalleryModeLaunched" xml:space="preserve">
+        <value>Lanserad</value>
+    </data>
+    <data name="GalleryModePreLaunch" xml:space="preserve">
+        <value>Väntelista</value>
+    </data>
+    <data name="GalleryModeStaged" xml:space="preserve">
+        <value>Stegvis lansering</value>
+    </data>
+    <data name="GalleryHowTitle" xml:space="preserve">
+        <value>Ta det du gillar, varifrån som helst</value>
+    </data>
+    <data name="GalleryHowSamplesTitle" xml:space="preserve">
+        <value>Från exemplen</value>
+    </data>
+    <data name="GalleryHowSamples1" xml:space="preserve">
+        <value>Sidor: priser, butiker, press, juridik</value>
+    </data>
+    <data name="GalleryHowSamples2" xml:space="preserve">
+        <value>Utseende: nio paletter, typsnitt och former</value>
+    </data>
+    <data name="GalleryHowSamples3" xml:space="preserve">
+        <value>Funktioner: nedräkning, väntelista, chatt, kalkylatorer</value>
+    </data>
+    <data name="GalleryHowYouTitle" xml:space="preserve">
+        <value>Från dig</value>
+    </data>
+    <data name="GalleryHowYou1" xml:space="preserve">
+        <value>Fakta om din produkt och länkar till appbutikerna</value>
+    </data>
+    <data name="GalleryHowYou2" xml:space="preserve">
+        <value>Ditt varumärke, eller en webbplats vars stil du gillar</value>
+    </data>
+    <data name="GalleryHowYou3" xml:space="preserve">
+        <value>Funktionerna som bara din produkt har</value>
+    </data>
+    <data name="GalleryHowResultTitle" xml:space="preserve">
+        <value>Din landningssida</value>
+    </data>
+    <data name="GalleryHowResultBody" xml:space="preserve">
+        <value>Din agent sätter ihop den med projektets agent skills, på båda språken, och den driftsätts med resten av projektet.</value>
+    </data>
+    <data name="GalleryScoresTitle" xml:space="preserve">
+        <value>Fullt betyg, på en telefon</value>
+    </data>
+    <data name="GalleryScoreMobile" xml:space="preserve">
+        <value>Mobil</value>
+    </data>
+    <data name="GalleryScorePerformance" xml:space="preserve">
+        <value>Prestanda</value>
+    </data>
+    <data name="GalleryScoreAccessibility" xml:space="preserve">
+        <value>Tillgänglighet</value>
+    </data>
+    <data name="GalleryScoreBestPractices" xml:space="preserve">
+        <value>Bästa praxis</value>
+    </data>
+    <data name="GalleryScoreSeo" xml:space="preserve">
+        <value>SEO</value>
+    </data>
+    <data name="GalleryScoreAgentic" xml:space="preserve">
+        <value>Agentisk surfning</value>
+    </data>
+    <data name="GalleryScoreSource" xml:space="preserve">
+        <value>Källa:</value>
+    </data>
+    <data name="GalleryScoreTestYourself" xml:space="preserve">
+        <value>Testa själv</value>
+    </data>
+    <data name="GalleryScoreTested" xml:space="preserve">
+        <value>, mobil, testat {0}</value>
+    </data>
+    <data name="ErrorPageTitle" xml:space="preserve">
+        <value>Något gick fel hos oss</value>
+    </data>
+    <data name="ErrorPageBody" xml:space="preserve">
+        <value>Det brukar hjälpa att ladda om sidan.</value>
+    </data>
+    <data name="ErrorPageReload" xml:space="preserve">
+        <value>Ladda om</value>
+    </data>
+    <data name="GalleryFooter" xml:space="preserve">
+        <value>Varje företag, person och siffra i de här exemplen är påhittad.</value>
+    </data>
+    <data name="ReconnectConnectionLost" xml:space="preserve">
+        <value>Anslutningen bröts</value>
+    </data>
+    <data name="ReconnectReconnecting" xml:space="preserve">
+        <value>Ansluter igen...</value>
+    </data>
+    <data name="ReconnectReconnectingAttempt" xml:space="preserve">
+        <value>Ansluter igen, försök {0}...</value>
+    </data>
+    <data name="ReconnectFailed" xml:space="preserve">
+        <value>Kan inte nå servern</value>
+    </data>
+    <data name="ReconnectRejected" xml:space="preserve">
+        <value>Servern avslutade den här sidans session</value>
+    </data>
+    <data name="ReconnectPaused" xml:space="preserve">
+        <value>Anslutningen är pausad</value>
+    </data>
+    <data name="ReconnectResumeFailed" xml:space="preserve">
+        <value>Anslutningen kunde inte återupptas</value>
+    </data>
+    <data name="ReconnectTryAgain" xml:space="preserve">
+        <value>Försök igen</value>
+    </data>
+    <data name="ReconnectReload" xml:space="preserve">
+        <value>Ladda om</value>
+    </data>
+    <data name="ReconnectResume" xml:space="preserve">
+        <value>Återuppta</value>
+    </data>
+</root>

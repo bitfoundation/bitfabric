@@ -2179,6 +2179,9 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <data name="NewProjectPlanGitHub" xml:space="preserve">
     <value>Crea un repositorio privado de GitHub en tu cuenta. El navegador se abre una vez para que puedas iniciar sesión.</value>
   </data>
+    <data name="NewProjectPlanFirstStart" xml:space="preserve">
+    <value>Inicia tu aplicación una vez para dejar listos su base de datos y sus contenedores, y luego la detiene.</value>
+  </data>
     <data name="NewProjectPlanDevices" xml:space="preserve">
     <value>Después configura las herramientas de {0} mientras echas un vistazo.</value>
   </data>
@@ -12942,5 +12945,77 @@ En menos de 250 palabras: qué se sostiene y qué no en cada una de las tres, y 
   </data>
   <data name="FeatureAuditAnswerEnd" xml:space="preserve">
     <value>Comprobar, como un revisor escéptico, si bit Fabric encaja con tu proyecto, y su veredicto puede ser que no. Solo si dices que sí, tu IA consulta el servidor MCP público de bit Fabric, con una breve descripción de tu negocio y de tu app, nunca tu código ni nada que te identifique, y lee la licencia y el código de bit Fabric en GitHub antes de juzgar. bit Fabric guarda, anonimizadas, las dudas sobre las que se le preguntó, y nada de su respuesta.</value>
+  </data>
+    <data name="AddMembers" xml:space="preserve">
+    <value>Agregar miembros</value>
+  </data>
+    <data name="MemberAdded" xml:space="preserve">
+    <value>Agregado</value>
+  </data>
+    <data name="BuiltInUserGroup" xml:space="preserve">
+    <value>Integrado</value>
+  </data>
+    <data name="BuiltInUserGroupHint" xml:space="preserve">
+    <value>Integrado: no se puede renombrar ni eliminar.</value>
+  </data>
+    <data name="Create" xml:space="preserve">
+    <value>Crear</value>
+  </data>
+    <data name="Done" xml:space="preserve">
+    <value>Listo</value>
+  </data>
+    <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
+    <value>Todos ya están en este grupo de usuarios.</value>
+  </data>
+    <data name="Members" xml:space="preserve">
+    <value>Miembros</value>
+  </data>
+    <data name="NoOneIsInThisUserGroup" xml:space="preserve">
+    <value>Todavía no hay nadie en este grupo de usuarios.</value>
+  </data>
+    <data name="NothingMatchesSearch" xml:space="preserve">
+    <value>Nada coincide con "{0}".</value>
+  </data>
+    <data name="Notify" xml:space="preserve">
+    <value>Notificar</value>
+  </data>
+    <data name="PickAUserGroup" xml:space="preserve">
+    <value>Elige un grupo de usuarios para ver sus miembros, características y cuota.</value>
+  </data>
+    <data name="PickAUser" xml:space="preserve">
+    <value>Elige un usuario para ver su perfil y sus sesiones.</value>
+  </data>
+    <data name="Rename" xml:space="preserve">
+    <value>Renombrar</value>
+  </data>
+    <data name="NotifyUserGroupHint" xml:space="preserve">
+    <value>Envía una notificación a cada miembro de este grupo de usuarios.</value>
+  </data>
+    <data name="MembersCount" xml:space="preserve">
+    <value>{0} miembros</value>
+  </data>
+    <data name="OnlineCount" xml:space="preserve">
+    <value>{0} en línea</value>
+  </data>
+    <data name="UserGroupsCount" xml:space="preserve">
+    <value>{0} grupos de usuarios</value>
+  </data>
+    <data name="UsersCount" xml:space="preserve">
+    <value>{0} usuarios</value>
+  </data>
+    <data name="OneUser" xml:space="preserve">
+    <value>1 usuario</value>
+  </data>
+    <data name="OneMember" xml:space="preserve">
+    <value>1 miembro</value>
+  </data>
+    <data name="OneUserGroup" xml:space="preserve">
+    <value>1 grupo de usuarios</value>
+  </data>
+    <data name="NoActiveSession" xml:space="preserve">
+    <value>Sin sesión activa</value>
+  </data>
+    <data name="LastSeenAt" xml:space="preserve">
+    <value>Visto por última vez el {0}</value>
   </data>
 </root>

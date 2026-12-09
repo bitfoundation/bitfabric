@@ -1,0 +1,768 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Alder &amp; Salt: ett hotell med 32 rum i dynerna på Amrum</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>Boka direkt hos Alder &amp; Salt, ett litet hotell på Amrums lugna norra udde: lägsta pris för dina datum, frukost ingår, incheckning på färjan och rumsnyckeln i telefonen.</value>
+    </data>
+    <data name="NavRooms" xml:space="preserve">
+        <value>Rum</value>
+    </data>
+    <data name="NavDirect" xml:space="preserve">
+        <value>Boka direkt</value>
+    </data>
+    <data name="NavApp" xml:space="preserve">
+        <value>Appen</value>
+    </data>
+    <data name="NavReviews" xml:space="preserve">
+        <value>Omdömen</value>
+    </data>
+    <data name="NavBook" xml:space="preserve">
+        <value>Boka ett rum</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>Ett hotell med 32 rum i dynerna vid Norddorf, på Nordsjöön Amrum.</value>
+    </data>
+    <data name="FooterStay" xml:space="preserve">
+        <value>Din vistelse</value>
+    </data>
+    <data name="FooterRooms" xml:space="preserve">
+        <value>Rum och priser</value>
+    </data>
+    <data name="FooterDirect" xml:space="preserve">
+        <value>Boka direkt</value>
+    </data>
+    <data name="FooterGettingHere" xml:space="preserve">
+        <value>Hitta hit</value>
+    </data>
+    <data name="FooterVouchers" xml:space="preserve">
+        <value>Presentkort</value>
+    </data>
+    <data name="ChatLabel" xml:space="preserve">
+        <value>Fråga receptionen</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>När kan man checka in?</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>Får jag ta med min hund?</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>Hur tar jag mig till Amrum?</value>
+    </data>
+    <data name="Money" xml:space="preserve">
+        <value>{0} €</value>
+    </data>
+    <data name="HeroPlace" xml:space="preserve">
+        <value>Norddorf, Amrum, vid Nordsjön</value>
+    </data>
+    <data name="HeroTitle" xml:space="preserve">
+        <value>Trettiotvå rum på Amrums lugna sida</value>
+    </data>
+    <data name="HeroSceneAlt" xml:space="preserve">
+        <value>Hotellets halmtäckta hus i dynerna, med havet och fyren bakom</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>Ett hotell i dynerna bakom en av Nordsjöns bredaste stränder. Boka i vår app för lägsta pris, checka in på färjan och låt telefonen öppna dörren.</value>
+    </data>
+    <data name="HeroPromise" xml:space="preserve">
+        <value>Bästa pris-löftet: boka direkt så betalar du det lägsta priset för dina datum, med frukost för två inräknad.</value>
+    </data>
+    <data name="DemoCaption" xml:space="preserve">
+        <value>Vistelseplaneraren från appen. Prova dina datum.</value>
+    </data>
+    <data name="DemoBadge" xml:space="preserve">
+        <value>Direktpris</value>
+    </data>
+    <data name="DemoTitle" xml:space="preserve">
+        <value>Planera din vistelse</value>
+    </data>
+    <data name="DemoDates" xml:space="preserve">
+        <value>Dina datum</value>
+    </data>
+    <data name="DemoDatesPlaceholder" xml:space="preserve">
+        <value>Ankomst och avresa</value>
+    </data>
+    <data name="DemoDateFormat" xml:space="preserve">
+        <value>ddd d MMM</value>
+    </data>
+    <data name="DemoRangeFormat" xml:space="preserve">
+        <value>{0} till {1}</value>
+    </data>
+    <data name="DemoCalendar" xml:space="preserve">
+        <value>Välj dina datum</value>
+    </data>
+    <data name="DemoPrevMonth" xml:space="preserve">
+        <value>Föregående månad</value>
+    </data>
+    <data name="DemoNextMonth" xml:space="preserve">
+        <value>Nästa månad</value>
+    </data>
+    <data name="DemoChangeMonth" xml:space="preserve">
+        <value>{0}, byt månad</value>
+    </data>
+    <data name="DemoSelectedDates" xml:space="preserve">
+        <value>Dina datum: {0}</value>
+    </data>
+    <data name="DemoRoom" xml:space="preserve">
+        <value>Rum</value>
+    </data>
+    <data name="DemoFrom" xml:space="preserve">
+        <value>från {0}</value>
+    </data>
+    <data name="DemoNights" xml:space="preserve">
+        <value>{0} nätter, {1}</value>
+    </data>
+    <data name="DemoOneNight" xml:space="preserve">
+        <value>En natt, {0}</value>
+    </data>
+    <data name="DemoPerNight" xml:space="preserve">
+        <value>{0} per natt, frukost för två ingår</value>
+    </data>
+    <data name="DemoPickDates" xml:space="preserve">
+        <value>Välj ankomst- och avresedatum.</value>
+    </data>
+    <data name="DemoPerk1" xml:space="preserve">
+        <value>Frukost för två, varje morgon</value>
+    </data>
+    <data name="DemoPerk2" xml:space="preserve">
+        <value>Sen utcheckning till kl. 13:00</value>
+    </data>
+    <data name="DemoPerk3" xml:space="preserve">
+        <value>Fri avbokning till 3 dagar före</value>
+    </data>
+    <data name="DemoCheck" xml:space="preserve">
+        <value>Kontrollera tillgänglighet</value>
+    </data>
+    <data name="DemoAvailable" xml:space="preserve">
+        <value>{0}: {1} lediga för dina datum. Vi håller ett åt dig i 15 minuter medan du slutför bokningen i appen.</value>
+    </data>
+    <data name="RoomDuneName" xml:space="preserve">
+        <value>Dynrum</value>
+    </data>
+    <data name="RoomSeaName" xml:space="preserve">
+        <value>Havsrum</value>
+    </data>
+    <data name="RoomLoftName" xml:space="preserve">
+        <value>Lyktloft</value>
+    </data>
+    <data name="RoomSuiteName" xml:space="preserve">
+        <value>Saltsvit</value>
+    </data>
+    <data name="RoomDuneBody" xml:space="preserve">
+        <value>Våra tystaste rum, på dynsidan. En fönsterplats för läsning, en säng av al och ljudet av vinden i sandrören.</value>
+    </data>
+    <data name="RoomSeaBody" xml:space="preserve">
+        <value>En balkong mot väster över dynerna mot havet, med fyren i slutet av stranden. Öns bästa plats för solnedgången.</value>
+    </data>
+    <data name="RoomLoftBody" xml:space="preserve">
+        <value>Två våningar under halmtaket: en soffa och en dubbelsäng nere, ett sovloft med två enkelsängar uppe och ett takfönster för stjärnorna. För familjer och vänner.</value>
+    </data>
+    <data name="RoomSuiteBody" xml:space="preserve">
+        <value>Våra två hörnsviter: ett badkar vid fönstret, en egen bastu och havet på två sidor.</value>
+    </data>
+    <data name="RoomDuneBed" xml:space="preserve">
+        <value>Queen size-säng</value>
+    </data>
+    <data name="RoomSeaBed" xml:space="preserve">
+        <value>King size-säng</value>
+    </data>
+    <data name="RoomLoftBed" xml:space="preserve">
+        <value>En dubbelsäng och två enkelsängar</value>
+    </data>
+    <data name="RoomSuiteBed" xml:space="preserve">
+        <value>King size-säng</value>
+    </data>
+    <data name="RoomDuneView" xml:space="preserve">
+        <value>Utsikt mot dynerna</value>
+    </data>
+    <data name="RoomSeaView" xml:space="preserve">
+        <value>Havsutsikt och balkong</value>
+    </data>
+    <data name="RoomLoftView" xml:space="preserve">
+        <value>Takfönster och utsikt mot dynerna</value>
+    </data>
+    <data name="RoomSuiteView" xml:space="preserve">
+        <value>Havsutsikt åt två håll</value>
+    </data>
+    <data name="RoomSize" xml:space="preserve">
+        <value>{0} m²</value>
+    </data>
+    <data name="RoomCount" xml:space="preserve">
+        <value>{0} rum av den här typen</value>
+    </data>
+    <data name="RoomFactSize" xml:space="preserve">
+        <value>Storlek</value>
+    </data>
+    <data name="RoomFactBed" xml:space="preserve">
+        <value>Sängar</value>
+    </data>
+    <data name="RoomFactView" xml:space="preserve">
+        <value>Utsikt</value>
+    </data>
+    <data name="RoomFactSleeps" xml:space="preserve">
+        <value>Bäddar</value>
+    </data>
+    <data name="RoomRate" xml:space="preserve">
+        <value>Från {0} per natt, frukost för två ingår</value>
+    </data>
+    <data name="RoomBook" xml:space="preserve">
+        <value>Kontrollera dina datum</value>
+    </data>
+    <data name="RoomSceneAlt" xml:space="preserve">
+        <value>Teckning av {0}</value>
+    </data>
+    <data name="DirectKicker" xml:space="preserve">
+        <value>Boka direkt</value>
+    </data>
+    <data name="DirectTitle" xml:space="preserve">
+        <value>Boka hos oss, inte via en bokningssajt</value>
+    </data>
+    <data name="DirectLede" xml:space="preserve">
+        <value>Bokningssajter behåller upp till en femtedel av priset för varje rum. När du bokar hos oss går de pengarna i stället till din vistelse.</value>
+    </data>
+    <data name="DirectColUs" xml:space="preserve">
+        <value>Boka direkt</value>
+    </data>
+    <data name="DirectColThem" xml:space="preserve">
+        <value>Bokningssajter</value>
+    </data>
+    <data name="DirectRow1" xml:space="preserve">
+        <value>Pris</value>
+    </data>
+    <data name="DirectRow1Us" xml:space="preserve">
+        <value>Lägsta pris för dina datum</value>
+    </data>
+    <data name="DirectRow1Them" xml:space="preserve">
+        <value>Oftast högre</value>
+    </data>
+    <data name="DirectRow2" xml:space="preserve">
+        <value>Frukost för två</value>
+    </data>
+    <data name="DirectRow2Us" xml:space="preserve">
+        <value>Ingår</value>
+    </data>
+    <data name="DirectRow2Them" xml:space="preserve">
+        <value>24 € per person</value>
+    </data>
+    <data name="DirectRow3" xml:space="preserve">
+        <value>Utcheckning</value>
+    </data>
+    <data name="DirectRow3Us" xml:space="preserve">
+        <value>13:00</value>
+    </data>
+    <data name="DirectRow3Them" xml:space="preserve">
+        <value>11:00</value>
+    </data>
+    <data name="DirectRow4" xml:space="preserve">
+        <value>Fri avbokning</value>
+    </data>
+    <data name="DirectRow4Us" xml:space="preserve">
+        <value>Till 3 dagar före</value>
+    </data>
+    <data name="DirectRow4Them" xml:space="preserve">
+        <value>Beror på sajten</value>
+    </data>
+    <data name="DirectRow5" xml:space="preserve">
+        <value>Ditt rum</value>
+    </data>
+    <data name="DirectRow5Us" xml:space="preserve">
+        <value>Välj det i appen</value>
+    </data>
+    <data name="DirectRow5Them" xml:space="preserve">
+        <value>Tilldelas vid ankomst</value>
+    </data>
+    <data name="DirectRow6" xml:space="preserve">
+        <value>Vid ankomst</value>
+    </data>
+    <data name="DirectRow6Us" xml:space="preserve">
+        <value>En flaska havtornsjuice från Amrum</value>
+    </data>
+    <data name="DirectRow6Them" xml:space="preserve">
+        <value>Inget extra</value>
+    </data>
+    <data name="PromiseTitle" xml:space="preserve">
+        <value>Vårt bästa pris-löfte</value>
+    </data>
+    <data name="PromiseBody" xml:space="preserve">
+        <value>Har du hittat samma rum för samma datum billigare inom 24 timmar efter att du bokade hos oss? Skicka länken till oss. Vi matchar priset och drar av ytterligare 10 %.</value>
+    </data>
+    <data name="RoomsKicker" xml:space="preserve">
+        <value>Rum</value>
+    </data>
+    <data name="RoomsTitle" xml:space="preserve">
+        <value>Fyra sorters rum, alla mot dynerna eller havet</value>
+    </data>
+    <data name="RoomsCta" xml:space="preserve">
+        <value>Rum och priser</value>
+    </data>
+    <data name="AppKicker" xml:space="preserve">
+        <value>Appen</value>
+    </data>
+    <data name="AppTitle" xml:space="preserve">
+        <value>Din vistelse, från färjan till den sista frukosten</value>
+    </data>
+    <data name="App1Title" xml:space="preserve">
+        <value>Checka in på färjan</value>
+    </data>
+    <data name="App1Body" xml:space="preserve">
+        <value>Fyll i formuläret på vägen över. När färjan lägger till i Wittdün har du rumsnumret i telefonen, och vår chaufför väntar på piren.</value>
+    </data>
+    <data name="App2Title" xml:space="preserve">
+        <value>Telefonen är nyckeln</value>
+    </data>
+    <data name="App2Body" xml:space="preserve">
+        <value>Appen öppnar ditt rum, bastun och cykelboden. Den fungerar utan täckning, och den du reser med kan också få en nyckel.</value>
+    </data>
+    <data name="App3Title" xml:space="preserve">
+        <value>Receptionen, via meddelande</value>
+    </data>
+    <data name="App3Body" xml:space="preserve">
+        <value>Ett bord till middagen, en senare färja, fler handdukar: skriv till oss i appen mellan 7:00 och 23:00, så svarar en person.</value>
+    </data>
+    <data name="App4Title" xml:space="preserve">
+        <value>Ön, från människor som bor här</value>
+    </data>
+    <data name="App4Body" xml:space="preserve">
+        <value>Vår guide till Amrum: tidvattentider för den guidade vadehavsvandringen till Föhr, fyrens öppettider, bageriet i Nebel och var sälarna finns.</value>
+    </data>
+    <data name="StoriesKicker" xml:space="preserve">
+        <value>Gäster</value>
+    </data>
+    <data name="StoriesTitle" xml:space="preserve">
+        <value>Vad gästerna skrev till oss efter att de rest hem</value>
+    </data>
+    <data name="Story1Quote" xml:space="preserve">
+        <value>Vi kom för tre nätter och stannade sex. Balkongen i Havsrummet vetter mot solnedgången, brödet till frukost är fortfarande varmt, och ingen bad oss någonsin att skynda oss.</value>
+    </data>
+    <data name="Story1Name" xml:space="preserve">
+        <value>Lena och Tom</value>
+    </data>
+    <data name="Story1Detail" xml:space="preserve">
+        <value>Hamburg, Havsrum i september</value>
+    </data>
+    <data name="Story2Quote" xml:space="preserve">
+        <value>Med två barn och en hund var Lyktloftet perfekt: barnen sov uppe på loftet, vi hade soffan och takfönstret. Appen hade tidvattentiderna för vadehavsvandringen.</value>
+    </data>
+    <data name="Story2Name" xml:space="preserve">
+        <value>Aylin K.</value>
+    </data>
+    <data name="Story2Detail" xml:space="preserve">
+        <value>Köln, Lyktloft i juli</value>
+    </data>
+    <data name="Story3Quote" xml:space="preserve">
+        <value>Jag checkade in på färjan och gick direkt till mitt rum. Bastun i dynerna i skymningen är årets bästa timme för mig.</value>
+    </data>
+    <data name="Story3Name" xml:space="preserve">
+        <value>Mikkel S.</value>
+    </data>
+    <data name="Story3Detail" xml:space="preserve">
+        <value>Köpenhamn, Dynrum i februari</value>
+    </data>
+    <data name="ReviewsKicker" xml:space="preserve">
+        <value>Omdömen</value>
+    </data>
+    <data name="ReviewsTitle" xml:space="preserve">
+        <value>Betygsatt av dem som bott här</value>
+    </data>
+    <data name="TripLabel" xml:space="preserve">
+        <value>Utmärkt på Tripadvisor</value>
+    </data>
+    <data name="TripCount" xml:space="preserve">
+        <value>{0} omdömen</value>
+    </data>
+    <data name="TripStarsAlt" xml:space="preserve">
+        <value>Betyg {0} av 5 på Tripadvisor</value>
+    </data>
+    <data name="TripLink" xml:space="preserve">
+        <value>Läs omdömena på Tripadvisor</value>
+    </data>
+    <data name="TripLocation" xml:space="preserve">
+        <value>Läge</value>
+    </data>
+    <data name="TripRooms" xml:space="preserve">
+        <value>Rum</value>
+    </data>
+    <data name="TripService" xml:space="preserve">
+        <value>Service</value>
+    </data>
+    <data name="TripValue" xml:space="preserve">
+        <value>Prisvärdhet</value>
+    </data>
+    <data name="TripCleanliness" xml:space="preserve">
+        <value>Renlighet</value>
+    </data>
+    <data name="TripSleep" xml:space="preserve">
+        <value>Sömnkvalitet</value>
+    </data>
+    <data name="AwardsTitle" xml:space="preserve">
+        <value>Utmärkelser</value>
+    </data>
+    <data name="Award1" xml:space="preserve">
+        <value>Årets lilla hotell, Nordsjökusten</value>
+    </data>
+    <data name="Award1By" xml:space="preserve">
+        <value>Coast &amp; Quiet Guide</value>
+    </data>
+    <data name="Award2" xml:space="preserve">
+        <value>Årets frukost</value>
+    </data>
+    <data name="Award2By" xml:space="preserve">
+        <value>Nordic Table Awards</value>
+    </data>
+    <data name="Award3" xml:space="preserve">
+        <value>Ett av tolv öhotell värda att känna till</value>
+    </data>
+    <data name="Award3By" xml:space="preserve">
+        <value>Slow Stay List</value>
+    </data>
+    <data name="AwardsNote" xml:space="preserve">
+        <value>Exempel på utmärkelser. Ersätt dem med dina egna.</value>
+    </data>
+    <data name="FaqKicker" xml:space="preserve">
+        <value>Frågor</value>
+    </data>
+    <data name="FaqTitle" xml:space="preserve">
+        <value>Innan du reser</value>
+    </data>
+    <data name="Faq1Question" xml:space="preserve">
+        <value>Hur tar jag mig till Amrum?</value>
+    </data>
+    <data name="Faq1Answer" xml:space="preserve">
+        <value>Ta färjan från Dagebüll till Wittdün, ungefär 90 minuter. Vår bil möter varje färja och kör dig till Norddorf på 15 minuter, så du kan lämna bilen i Dagebüll.</value>
+    </data>
+    <data name="Faq2Question" xml:space="preserve">
+        <value>När kan jag checka in och ut?</value>
+    </data>
+    <data name="Faq2Answer" xml:space="preserve">
+        <value>Rummen är klara från kl. 15:00 och utcheckning sker kl. 11:00. Bokar du direkt kan du stanna till kl. 13:00. Med mobil incheckning meddelar appen dig så fort ditt rum är klart.</value>
+    </data>
+    <data name="Faq3Question" xml:space="preserve">
+        <value>Får jag ta med min hund?</value>
+    </data>
+    <data name="Faq3Answer" xml:space="preserve">
+        <value>Ja, i dynrummen och lyktloften, för 15 € per natt. Hundar är välkomna i koppel på dynstigarna och på stranden norr om fyren.</value>
+    </data>
+    <data name="Faq4Question" xml:space="preserve">
+        <value>Ingår frukost?</value>
+    </data>
+    <data name="Faq4Answer" xml:space="preserve">
+        <value>Alltid, när du bokar direkt. Bokar du någon annanstans kostar den 24 € per person. Den serveras i Salt Kitchen kl. 7:30–10:30.</value>
+    </data>
+    <data name="Faq5Question" xml:space="preserve">
+        <value>Hur fungerar bästa pris-löftet?</value>
+    </data>
+    <data name="Faq5Answer" xml:space="preserve">
+        <value>Om du hittar samma rum för samma datum billigare inom 24 timmar efter att du bokade hos oss skickar du länken till oss. Vi matchar priset och drar av ytterligare 10 %.</value>
+    </data>
+    <data name="DownloadTitle" xml:space="preserve">
+        <value>Boka direkt i appen</value>
+    </data>
+    <data name="DownloadBody" xml:space="preserve">
+        <value>Lägsta pris för dina datum, frukost ingår, och nyckeln i telefonen innan färjan lägger till.</value>
+    </data>
+    <data name="RoomsPageTitle" xml:space="preserve">
+        <value>Rum och priser</value>
+    </data>
+    <data name="RoomsPageHeading" xml:space="preserve">
+        <value>Fyra sorters rum, trettiotvå totalt</value>
+    </data>
+    <data name="RoomsPageDescription" xml:space="preserve">
+        <value>Dynrummen, havsrummen, lyktloften och saltsviterna på Alder &amp; Salt på Amrum, med storlek, sängar, utsikt och priser för varje säsong.</value>
+    </data>
+    <data name="RoomsPageLede" xml:space="preserve">
+        <value>Varje rum har en säng av al, lakan i linne och ett fönster mot dynerna eller havet. När du bokar direkt ingår frukost för två i priset.</value>
+    </data>
+    <data name="RatesTitle" xml:space="preserve">
+        <value>Priser per natt</value>
+    </data>
+    <data name="RatesLede" xml:space="preserve">
+        <value>Priserna inkluderar frukost för två när du bokar direkt. De höjs med 30 € per natt i april, maj, september och oktober, och med 60 € per natt från juni till augusti.</value>
+    </data>
+    <data name="RatesRoom" xml:space="preserve">
+        <value>Rum</value>
+    </data>
+    <data name="RatesWinter" xml:space="preserve">
+        <value>November till mars</value>
+    </data>
+    <data name="RatesMid" xml:space="preserve">
+        <value>April, maj, september, oktober</value>
+    </data>
+    <data name="RatesSummer" xml:space="preserve">
+        <value>Juni till augusti</value>
+    </data>
+    <data name="GalleryTitle" xml:space="preserve">
+        <value>Runt huset</value>
+    </data>
+    <data name="GalleryLede" xml:space="preserve">
+        <value>Frukost i Salt Kitchen, bastun i dynerna och stranden vid slutet av spången.</value>
+    </data>
+    <data name="GalleryDining" xml:space="preserve">
+        <value>Salt Kitchen, där frukost serveras kl. 7:30–10:30</value>
+    </data>
+    <data name="GallerySauna" xml:space="preserve">
+        <value>Bastun i dynerna, öppen kl. 16:00–22:00</value>
+    </data>
+    <data name="GalleryBeach" xml:space="preserve">
+        <value>Kniepsand-stranden, vid slutet av vår spång</value>
+    </data>
+    <data name="GalleryPrevious" xml:space="preserve">
+        <value>Föregående bild</value>
+    </data>
+    <data name="GalleryNext" xml:space="preserve">
+        <value>Nästa bild</value>
+    </data>
+    <data name="GalleryDots" xml:space="preserve">
+        <value>Välj en bild</value>
+    </data>
+    <data name="GalleryDot" xml:space="preserve">
+        <value>Bild</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>Om Alder &amp; Salt</value>
+    </data>
+    <data name="AboutHeading" xml:space="preserve">
+        <value>Ett gammalt pensionat, ombyggt i al</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Historien om Alder &amp; Salt, ett hotell med 32 rum i ett ombyggt pensionat från 1934 i Norddorf på Amrum, om människorna som driver det och om hur du hittar hit.</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>Freya Nielsen växte upp på Amrum, och Jonas Brodersen lagade mat i Köpenhamn i tolv år. 2019 köpte de det gamla Haus Seeblick i Norddorf och byggde om det, rum för rum, i alträ.</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>Varför al, och varför salt</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>Al är trädet i öns enda skog, bakom dynerna vid Norddorf. Det är mjukt och varmt och blir gyllene med åren, så vi använde det till varje säng, dörr och bord.</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>Salt är allt annat: vinden, havet på tre sidor och brödet som Jonas bakar varje morgon med havssalt från Vadehavskusten. Vi behöll halmtaket och ytterdörren från 1934 och lade till en bastu i dynerna.</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>Människorna som tar hand om dig</value>
+    </data>
+    <data name="Team1Name" xml:space="preserve">
+        <value>Freya Nielsen</value>
+    </data>
+    <data name="Team1Role" xml:space="preserve">
+        <value>Ägare och värd</value>
+    </data>
+    <data name="Team2Name" xml:space="preserve">
+        <value>Jonas Brodersen</value>
+    </data>
+    <data name="Team2Role" xml:space="preserve">
+        <value>Ägare och kökschef</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Malin Andersson</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>Receptionen och appen</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Kofi Mensah</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>Städning och bastun</value>
+    </data>
+    <data name="GettingTitle" xml:space="preserve">
+        <value>Hitta hit</value>
+    </data>
+    <data name="GettingBody" xml:space="preserve">
+        <value>Amrum är en av de nordfrisiska öarna, nära den danska gränsen. Lämna bilen på fastlandet: ön är liten, och vår bil möter varje färja.</value>
+    </data>
+    <data name="Journey1Time" xml:space="preserve">
+        <value>Ungefär 3 timmar</value>
+    </data>
+    <data name="Journey1" xml:space="preserve">
+        <value>Med tåg från Hamburg till Dagebüll Mole, vid färjepiren</value>
+    </data>
+    <data name="Journey2Time" xml:space="preserve">
+        <value>Ungefär 90 minuter</value>
+    </data>
+    <data name="Journey2" xml:space="preserve">
+        <value>Med färja från Dagebüll till Wittdün, på Amrums södra udde</value>
+    </data>
+    <data name="Journey3Time" xml:space="preserve">
+        <value>15 minuter</value>
+    </data>
+    <data name="Journey3" xml:space="preserve">
+        <value>Med vår bil från piren till Norddorf och ditt rum</value>
+    </data>
+    <data name="MapAlt" xml:space="preserve">
+        <value>Karta över Amrum, med Alder &amp; Salt i Norddorf och färjan från Dagebüll till Wittdün</value>
+    </data>
+    <data name="MapNorddorf" xml:space="preserve">
+        <value>Norddorf</value>
+    </data>
+    <data name="MapNebel" xml:space="preserve">
+        <value>Nebel</value>
+    </data>
+    <data name="MapWittdun" xml:space="preserve">
+        <value>Wittdün</value>
+    </data>
+    <data name="MapDagebull" xml:space="preserve">
+        <value>Dagebüll</value>
+    </data>
+    <data name="MapFohr" xml:space="preserve">
+        <value>Föhr</value>
+    </data>
+    <data name="MapAmrum" xml:space="preserve">
+        <value>Amrum</value>
+    </data>
+    <data name="MapFerry" xml:space="preserve">
+        <value>Färja, ungefär 90 minuter</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>Skriv till oss eller ring</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>Receptionen har öppet kl. 7:00–23:00 och svarar i telefon, på e-post och på meddelanden i appen.</value>
+    </data>
+    <data name="CompanyTitle" xml:space="preserve">
+        <value>Företaget</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>Den här sidan försvann med tidvattnet</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>Adressen kan vara felskriven, eller så har sidan flyttats. Stranden finns kvar där den var.</value>
+    </data>
+    <data name="NotFoundRooms" xml:space="preserve">
+        <value>Se rummen</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>Boutiquehotell</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>Appen för ett hotell med 32 rum, live på iPhone, Android och webben: en vistelseplanerare som du kan prova med riktiga datum, argumenten för att boka direkt, rum tecknade som ett galleri och omdömen i Tripadvisor-stil.</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>Vistelseplanerare i hero-ytan</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>Fördelar med att boka direkt</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>Concierge-chatt</value>
+    </data>
+</root>

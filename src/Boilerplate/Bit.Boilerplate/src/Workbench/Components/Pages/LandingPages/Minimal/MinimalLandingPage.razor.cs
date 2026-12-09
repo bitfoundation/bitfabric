@@ -30,17 +30,23 @@ public partial class MinimalLandingPage
         ? AppLocalizer[nameof(AppStrings.SwitchToLightThemeTitle)]
         : AppLocalizer[nameof(AppStrings.SwitchToDarkThemeTitle)];
 
-    /// <summary>The languages the landing page ships, other than the one on the screen.</summary>
-    private static IEnumerable<(string Name, string Culture)> OtherCultures =>
-        CultureInfoManager.SupportedCultures
-            .Where(sc => sc.Culture.Name is "en-US" or "fa-IR" && sc.Culture.Name != CultureInfo.CurrentUICulture.Name)
-            .Select(sc => (sc.DisplayName, sc.Culture.Name));
+    /// <summary>The languages the landing page ships: the app's, except English UK.</summary>
+    private static IEnumerable<(string DisplayName, CultureInfo Culture)> LandingLanguages =>
+        CultureInfoManager.SupportedCultures.Where(sc => sc.Culture.Name is not "en-GB");
+
+    private static string CurrentLanguage =>
+        LandingLanguages.FirstOrDefault(sc => sc.Culture.Name == CultureInfo.CurrentUICulture.Name).DisplayName ?? LandingLanguages.First().DisplayName;
+
+    private BitMenuButtonItem[] languages = [];
 
     protected override void OnInitialized()
     {
         Subscribe(store);
 
         isDark = Scenario.Theme is WorkbenchThemeMode.Dark;
+        languages = [.. LandingLanguages
+            .Where(sc => sc.Culture.Name != CultureInfo.CurrentUICulture.Name)
+            .Select(sc => new BitMenuButtonItem { Key = sc.Culture.Name, Text = sc.DisplayName })];
 
         base.OnInitialized();
     }
@@ -70,5 +76,7 @@ public partial class MinimalLandingPage
         await ReportScenario(Scenario with { Theme = isDark ? WorkbenchThemeMode.Dark : WorkbenchThemeMode.Light });
     }
 
-    private Task ChangeCulture(string culture) => ReportScenario(Scenario with { Culture = culture == CultureInfoManager.DefaultCulture.Name ? null : culture }, isApplied: false);
+    private Task ChangeCulture(string? culture) => culture is null
+        ? Task.CompletedTask
+        : ReportScenario(Scenario with { Culture = culture == CultureInfoManager.DefaultCulture.Name ? null : culture }, isApplied: false);
 }

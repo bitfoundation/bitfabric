@@ -14,7 +14,7 @@ light and dark, on a phone and right to left.
 Look at the boards that ship with the Workbench before you build your first:
 `src/Workbench/Components/Pages/Boards/Deploy`, how this project gets from a change to its users, drawn for the options
 it was created with, and the guides next to it. The Workbench demo, workbench.bitfabric.co, has two more, whose code is
-[on GitHub](https://github.com/bitfoundation/bitfabric/tree/main/src/Boilerplate/Bit.Boilerplate/src/Workbench/Components/Pages/Boards):
+[on GitHub](https://github.com/bitfoundation/bitfabric/tree/main/src/Boiler%70late/Bit.Boiler%70late/src/Workbench/Components/Pages/Boards):
 `Payments`, a dated comparison of payment providers and of the stores' terms with a calculator, which asks which providers
 to set up, and `AddBuilding`, how someone adds a building, told on the demo's buildings page with a `BoardFlow`.
 
@@ -130,6 +130,8 @@ to set up, and `AddBuilding`, how someone adds a building, told on the demo's bu
   `WorkbenchStrings.resx` in every language the Workbench has, which its tests check, and commit it with the work it
   explains.
 - Otherwise delete its folder and its catalog entry once the user is done with it, and its file in the `Boards` folder.
+- A board that holds what must not be public, like figures not announced yet or a customer's data, starts with the line
+  `@* bit:private *@`: the project's pre-push hook then stops a push that would take it to a public repository.
 - What the user decides from it is a product decision: write it into the feature's spec (`AGENTS.md` section 6).
 
 ## Done when

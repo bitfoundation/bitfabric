@@ -60,6 +60,20 @@ public class CheckTests
     }
 
     [TestMethod]
+    public async Task Check_Should_SkipATestProjectWhoseTestsTheFilterLeavesOut()
+    {
+        using var host = new TestHost();
+        var project = CreateProject(host);
+        host.Runner.On("dotnet", "test", 8, "Test run summary: Zero tests ran\n  total: 0\n  failed: 0\n  succeeded: 0\n  skipped: 0\nTest run completed with non-success exit code: 8. No tests ran. See: https://aka.ms/testingplatform/exitcodes\n");
+
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("check", "--project", project, "--no-api", "--filter", "TestCategory=UITest"), host.Output);
+
+        StringAssert.Contains(host.FlatOutput, "Contoso.Tests has no test to run");
+        StringAssert.Contains(host.FlatOutput, "Ready for a pull request");
+        Assert.IsFalse(host.FlatOutput.Contains("failing tests", StringComparison.Ordinal), host.Output);
+    }
+
+    [TestMethod]
     public void RelatedTests_Should_FindTheTestClassesThatNameAChangedTypeOrComponent()
     {
         using var host = new TestHost();

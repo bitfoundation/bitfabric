@@ -35,7 +35,7 @@
     @include palette(dark, #8FB4F0, #0B1A33, #111418, #171B21, #1C2128, #ECEAE4, #A7ADB8, #2A3039);
 }
 
-:root:lang(fa):has(.lp-accounting) {
+:root:is(:lang(fa), :lang(ar)):has(.lp-accounting) {
     --lp-font-mono: var(--lp-stack-body);
     --acc-figures: var(--lp-stack-body);
 }

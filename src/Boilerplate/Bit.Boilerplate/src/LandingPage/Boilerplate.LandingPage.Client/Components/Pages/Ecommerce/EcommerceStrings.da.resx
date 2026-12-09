@@ -1,0 +1,507 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Fernhouse: stueplanter, leveret og passet</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>Shop blandt 600 stueplanter og de potter, der passer til, i Fernhouse-appen. Hver levering kan følges ned til timen, og plejepåmindelserne er skrevet til lyset i dit hjem.</value>
+    </data>
+    <data name="Announcement" xml:space="preserve">
+        <value>Kun i appen: 15 % rabat på din første ordre med koden FERN15.</value>
+    </data>
+    <data name="AnnouncementLink" xml:space="preserve">
+        <value>Hent appen</value>
+    </data>
+    <data name="NavFeatures" xml:space="preserve">
+        <value>Hvorfor Fernhouse</value>
+    </data>
+    <data name="NavCare" xml:space="preserve">
+        <value>Plantepleje</value>
+    </data>
+    <data name="NavReviews" xml:space="preserve">
+        <value>Anmeldelser</value>
+    </data>
+    <data name="NavFaq" xml:space="preserve">
+        <value>Spørgsmål</value>
+    </data>
+    <data name="NavGetApp" xml:space="preserve">
+        <value>Hent appen</value>
+    </data>
+    <data name="HeroEyebrow" xml:space="preserve">
+        <value>Fernhouse-appen</value>
+    </data>
+    <data name="HeroTitle" xml:space="preserve">
+        <value>Planter, der kommer glade frem og bliver ved med at være det.</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>Shop blandt 600 stueplanter og de potter, der passer til, følg hver levering ned til timen, og få plejepåmindelser skrevet til lyset i dit hjem.</value>
+    </data>
+    <data name="HeroDelivery" xml:space="preserve">
+        <value>Gratis levering over 45 €. Næste dag i hele Nederlandene og Belgien.</value>
+    </data>
+    <data name="DemoLabel" xml:space="preserve">
+        <value>En produktside fra appen. Prøv den.</value>
+    </data>
+    <data name="DemoProduct" xml:space="preserve">
+        <value>Monstera deliciosa</value>
+    </data>
+    <data name="DemoProductNote" xml:space="preserve">
+        <value>Fingerfilodendron · Nem at passe</value>
+    </data>
+    <data name="DemoLight" xml:space="preserve">
+        <value>Passer til dit nordvendte vindue</value>
+    </data>
+    <data name="DemoPot" xml:space="preserve">
+        <value>Potte</value>
+    </data>
+    <data name="DemoPotClay" xml:space="preserve">
+        <value>Ler</value>
+    </data>
+    <data name="DemoPotSage" xml:space="preserve">
+        <value>Salviegrøn</value>
+    </data>
+    <data name="DemoPotCharcoal" xml:space="preserve">
+        <value>Koksgrå</value>
+    </data>
+    <data name="DemoSize" xml:space="preserve">
+        <value>Størrelse</value>
+    </data>
+    <data name="DemoSizeS" xml:space="preserve">
+        <value>40 cm</value>
+    </data>
+    <data name="DemoSizeM" xml:space="preserve">
+        <value>70 cm</value>
+    </data>
+    <data name="DemoSizeL" xml:space="preserve">
+        <value>110 cm</value>
+    </data>
+    <data name="DemoPrice" xml:space="preserve">
+        <value>{0} €</value>
+    </data>
+    <data name="DemoAdd" xml:space="preserve">
+        <value>Læg i kurven</value>
+    </data>
+    <data name="DemoAdded" xml:space="preserve">
+        <value>Lagt i kurven. Kommer torsdag kl. 9:00 til 13:00.</value>
+    </data>
+    <data name="DemoBag" xml:space="preserve">
+        <value>Kurv, {0} varer</value>
+    </data>
+    <data name="DemoGuarantee" xml:space="preserve">
+        <value>30 dages plantegaranti</value>
+    </data>
+    <data name="PressLabel" xml:space="preserve">
+        <value>Omtalt i</value>
+    </data>
+    <data name="FeaturesEyebrow" xml:space="preserve">
+        <value>Hvorfor Fernhouse</value>
+    </data>
+    <data name="FeaturesTitle" xml:space="preserve">
+        <value>Alt, hvad en plante har brug for, før den har brug for det</value>
+    </data>
+    <data name="FeaturesLede" xml:space="preserve">
+        <value>Appen kender dine planter, dine vinduer og din uge. Den husker tingene, så du kan nøjes med at nyde dem.</value>
+    </data>
+    <data name="Feature1Title" xml:space="preserve">
+        <value>Tilpasset dit lys</value>
+    </data>
+    <data name="Feature1Body" xml:space="preserve">
+        <value>Fortæl os, hvilken vej dine vinduer vender, så viser butikken først de planter, der vil trives der.</value>
+    </data>
+    <data name="Feature2Title" xml:space="preserve">
+        <value>Påmindelser, der tilpasser sig</value>
+    </data>
+    <data name="Feature2Body" xml:space="preserve">
+        <value>Påmindelser om vanding, gødning og omplantning, der følger årstiden og vejret der, hvor du bor.</value>
+    </data>
+    <data name="Feature3Title" xml:space="preserve">
+        <value>Levering ned til timen</value>
+    </data>
+    <data name="Feature3Body" xml:space="preserve">
+        <value>Et tidsvindue på to timer dagen før og live-sporing på dagen. Planterne rejser oprejst i komposterbar emballage.</value>
+    </data>
+    <data name="Feature4Title" xml:space="preserve">
+        <value>30 dages garanti</value>
+    </data>
+    <data name="Feature4Body" xml:space="preserve">
+        <value>Hvis en plante har det svært i den første måned, så send et billede fra appen. Vi erstatter den, og ingen spørger, hvem der glemte at vande den.</value>
+    </data>
+    <data name="Feature5Title" xml:space="preserve">
+        <value>Potter, der passer</value>
+    </data>
+    <data name="Feature5Body" xml:space="preserve">
+        <value>Hver plante viser de potter, den passer i, så du aldrig kommer hjem med en smuk potte, der er to centimeter for lille.</value>
+    </data>
+    <data name="Feature6Title" xml:space="preserve">
+        <value>En plantelæge</value>
+    </data>
+    <data name="Feature6Body" xml:space="preserve">
+        <value>Gule blade? Tag et billede, så svarer en planteekspert i appen inden for en arbejdsdag.</value>
+    </data>
+    <data name="CareEyebrow" xml:space="preserve">
+        <value>Plantepleje</value>
+    </data>
+    <data name="CareTitle" xml:space="preserve">
+        <value>En plejeplan for denne uge, ikke for en plante i en bog</value>
+    </data>
+    <data name="CareBody" xml:space="preserve">
+        <value>Fernhouse lægger hver plantes plan ud fra dens art, dens potte og det rum, den står i. Når der kommer en hedebølge, ændrer planen sig, før din plante opdager det.</value>
+    </data>
+    <data name="CareWeek" xml:space="preserve">
+        <value>Denne uge</value>
+    </data>
+    <data name="CareItem1" xml:space="preserve">
+        <value>Vand monsteraen</value>
+    </data>
+    <data name="CareItem1When" xml:space="preserve">
+        <value>I morgen</value>
+    </data>
+    <data name="CareItem2" xml:space="preserve">
+        <value>Giv efeututen gødning</value>
+    </data>
+    <data name="CareItem2When" xml:space="preserve">
+        <value>Lørdag</value>
+    </data>
+    <data name="CareItem3" xml:space="preserve">
+        <value>Drej violinfigenen mod lyset</value>
+    </data>
+    <data name="CareItem3When" xml:space="preserve">
+        <value>Søndag</value>
+    </data>
+    <data name="CareNote" xml:space="preserve">
+        <value>Hedebølge fredag, så vandingen er rykket en dag frem.</value>
+    </data>
+    <data name="StepsEyebrow" xml:space="preserve">
+        <value>Sådan virker det</value>
+    </data>
+    <data name="StepsTitle" xml:space="preserve">
+        <value>Fra vores drivhus til din vindueskarm</value>
+    </data>
+    <data name="Step1Title" xml:space="preserve">
+        <value>Vælg</value>
+    </data>
+    <data name="Step1Body" xml:space="preserve">
+        <value>Vælg en plante og en potte, der passer. Appen tjekker lyset for dig.</value>
+    </data>
+    <data name="Step2Title" xml:space="preserve">
+        <value>Vi pakker</value>
+    </data>
+    <data name="Step2Body" xml:space="preserve">
+        <value>Hver plante tjekkes i hånden og pakkes derefter oprejst i komposterbare materialer.</value>
+    </data>
+    <data name="Step3Title" xml:space="preserve">
+        <value>Den kommer frem</value>
+    </data>
+    <data name="Step3Body" xml:space="preserve">
+        <value>Inden for dit tidsvindue på to timer, med et plejekort og den første påmindelse allerede sat op.</value>
+    </data>
+    <data name="ReviewsEyebrow" xml:space="preserve">
+        <value>Anmeldelser</value>
+    </data>
+    <data name="ReviewsTitle" xml:space="preserve">
+        <value>Fra folk, der før fik selv kaktusser til at gå ud</value>
+    </data>
+    <data name="Review1Quote" xml:space="preserve">
+        <value>Påmindelserne tilpasser sig faktisk. Min calathea overlevede sin første hollandske vinter, og det kan jeg ikke sige om de sidste tre.</value>
+    </data>
+    <data name="Review1Name" xml:space="preserve">
+        <value>Lotte B.</value>
+    </data>
+    <data name="Review1Place" xml:space="preserve">
+        <value>Utrecht</value>
+    </data>
+    <data name="Review2Quote" xml:space="preserve">
+        <value>Den kom i det tidsvindue, der var lovet, stående oprejst i en kasse, jeg kunne smide direkte i komposten.</value>
+    </data>
+    <data name="Review2Name" xml:space="preserve">
+        <value>Samir K.</value>
+    </data>
+    <data name="Review2Place" xml:space="preserve">
+        <value>Antwerpen</value>
+    </data>
+    <data name="Review3Quote" xml:space="preserve">
+        <value>Jeg sendte et billede af en trist violinfigen om mandagen og havde et svar, og en plan, inden frokost.</value>
+    </data>
+    <data name="Review3Name" xml:space="preserve">
+        <value>Emma de V.</value>
+    </data>
+    <data name="Review3Place" xml:space="preserve">
+        <value>Haarlem</value>
+    </data>
+    <data name="FaqEyebrow" xml:space="preserve">
+        <value>Spørgsmål</value>
+    </data>
+    <data name="FaqTitle" xml:space="preserve">
+        <value>Før du bestiller</value>
+    </data>
+    <data name="Faq1Question" xml:space="preserve">
+        <value>Hvor leverer I?</value>
+    </data>
+    <data name="Faq1Answer" xml:space="preserve">
+        <value>Næste dag i hele Nederlandene og Belgien og inden for tre dage til Tyskland, Frankrig og Luxembourg.</value>
+    </data>
+    <data name="Faq2Question" xml:space="preserve">
+        <value>Hvilke planter er sikre for katte og hunde?</value>
+    </data>
+    <data name="Faq2Answer" xml:space="preserve">
+        <value>Hver planteside fortæller, om planten er sikker for kæledyr, og appen kan skjule dem, der ikke er. Calathea, grønlilje og sværdbregne er populære og sikre valg.</value>
+    </data>
+    <data name="Faq3Question" xml:space="preserve">
+        <value>Hvordan fungerer garantien på 30 dage?</value>
+    </data>
+    <data name="Faq3Answer" xml:space="preserve">
+        <value>Hvis en plante har det svært i de første 30 dage, så send et billede fra ordresiden. Vi sender en ny plante, eller du får pengene tilbage, hvis du hellere vil det.</value>
+    </data>
+    <data name="Faq4Question" xml:space="preserve">
+        <value>Skal jeg have appen for at bestille?</value>
+    </data>
+    <data name="Faq4Answer" xml:space="preserve">
+        <value>Nej, du kan også bestille på nettet. Appen giver dig desuden plejepåmindelser, plantelægen og rabatten på første ordre.</value>
+    </data>
+    <data name="Faq5Question" xml:space="preserve">
+        <value>Hvordan bruger jeg koden FERN15?</value>
+    </data>
+    <data name="Faq5Answer" xml:space="preserve">
+        <value>Installér appen, læg planter i kurven, og indtast FERN15 ved betalingen. Den giver 15 % rabat på din første ordre.</value>
+    </data>
+    <data name="DownloadTitle" xml:space="preserve">
+        <value>Dine planter vil takke dig</value>
+    </data>
+    <data name="DownloadBody" xml:space="preserve">
+        <value>Hent appen, og få plejepåmindelser, plantelægen og 15 % rabat på din første ordre.</value>
+    </data>
+    <data name="CouponLabel" xml:space="preserve">
+        <value>Din kode til første ordre</value>
+    </data>
+    <data name="CouponCopy" xml:space="preserve">
+        <value>Kopiér kode</value>
+    </data>
+    <data name="CouponCopied" xml:space="preserve">
+        <value>Kopieret</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>Leverer I til Tyskland?</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>Hvilke planter er sikre for katte?</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>Hvordan fungerer plantegarantien?</value>
+    </data>
+    <data name="StickyCta" xml:space="preserve">
+        <value>Hent appen · 15 % rabat</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>Stueplanter og de potter, der passer til, leveret i hele Benelux siden 2019.</value>
+    </data>
+    <data name="FooterShop" xml:space="preserve">
+        <value>Butik</value>
+    </data>
+    <data name="FooterLowLight" xml:space="preserve">
+        <value>Planter til lidt lys</value>
+    </data>
+    <data name="FooterPetSafe" xml:space="preserve">
+        <value>Kæledyrsvenlige planter</value>
+    </data>
+    <data name="FooterPots" xml:space="preserve">
+        <value>Potter og krukker</value>
+    </data>
+    <data name="FooterGiftCards" xml:space="preserve">
+        <value>Gavekort</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>Om Fernhouse</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Hvordan et lejet drivhus uden for Aalsmeer blev til en plantebutik, der først spørger til dit lys.</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>Vi startede Fernhouse i et lejet drivhus uden for Aalsmeer, fordi det ikke skal føles som et lotteri at købe en plante.</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>Hvorfor vi startede</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>Noor havde mistet fire planter på et år og spurgte en gartner hvorfor. Svaret var enkelt: Det var de forkerte planter til hendes lejlighed, og ingen havde spurgt hende om lyset.</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>Fernhouse spørger først. Hver plante, vi sender, er dyrket til hjem som dit, er tjekket i hånden og kommer med en plan for, hvordan du holder den i live.</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>Folkene bag planterne</value>
+    </data>
+    <data name="Team1Name" xml:space="preserve">
+        <value>Noor van Dijk</value>
+    </data>
+    <data name="Team1Role" xml:space="preserve">
+        <value>Stifter</value>
+    </data>
+    <data name="Team2Name" xml:space="preserve">
+        <value>Jesse Okafor</value>
+    </data>
+    <data name="Team2Role" xml:space="preserve">
+        <value>Chefgartner</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Mina Rahimi</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>Plantelæge</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Tom Visser</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>Levering og emballage</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>Tal med os</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>Har du et spørgsmål om en ordre eller en plante? Skriv til os, så svarer et menneske inden for en arbejdsdag.</value>
+    </data>
+    <data name="VisitTitle" xml:space="preserve">
+        <value>Besøg drivhuset</value>
+    </data>
+    <data name="VisitBody" xml:space="preserve">
+        <value>Åbent om lørdagen kl. 10:00 til 16:00. Legmeerdijk 313, Aalsmeer.</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>Denne side er blevet omplantet</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>Vi kunne ikke finde den, hvor den plejede at være. Butikken er lige der, hvor du forlod den.</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>Netbutik</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>En plantebutiks app, lanceret på iPhone, Android og web: en produktside, du kan prøve, en kode til første ordre og live-oplysninger fra App Store.</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>Produktside øverst på siden</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>Rabatkode</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>Chatboble</value>
+    </data>
+</root>

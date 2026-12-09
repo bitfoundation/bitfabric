@@ -1,0 +1,678 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Northside Market: पहले से ऑर्डर करें, अपने नज़दीकी स्टोर से पिकअप करें</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>Northside Market ऐप में अपना किराना ऑर्डर करें और उसे डबलिन के छह स्टोर में से किसी एक से, अपने चुने हुए घंटे में पिकअप करें। इस हफ़्ते के ऑफ़र और Northside Card भी ऐप में ही हैं।</value>
+    </data>
+    <data name="NavOffers" xml:space="preserve">
+        <value>ऑफ़र</value>
+    </data>
+    <data name="NavCollect" xml:space="preserve">
+        <value>पिकअप</value>
+    </data>
+    <data name="NavCard" xml:space="preserve">
+        <value>Northside Card</value>
+    </data>
+    <data name="NavStores" xml:space="preserve">
+        <value>स्टोर</value>
+    </data>
+    <data name="NavGetApp" xml:space="preserve">
+        <value>ऐप पाएँ</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>डबलिन के Northside में छह स्टोर वाली एक पारिवारिक किराना दुकान, 1998 से।</value>
+    </data>
+    <data name="FooterShop" xml:space="preserve">
+        <value>शॉपिंग</value>
+    </data>
+    <data name="FooterOffers" xml:space="preserve">
+        <value>इस हफ़्ते के ऑफ़र</value>
+    </data>
+    <data name="FooterCollect" xml:space="preserve">
+        <value>पिकअप</value>
+    </data>
+    <data name="FooterCard" xml:space="preserve">
+        <value>Northside Card</value>
+    </data>
+    <data name="FooterStores" xml:space="preserve">
+        <value>स्टोर खोजें</value>
+    </data>
+    <data name="ChatLabel" xml:space="preserve">
+        <value>स्टोर से पूछें</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>कौन-सा स्टोर सबसे देर तक खुला रहता है?</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>पिकअप स्लॉट कैसे काम करते हैं?</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>Northside Card के पॉइंट कैसे काम करते हैं?</value>
+    </data>
+    <data name="Money" xml:space="preserve">
+        <value>€{0}</value>
+    </data>
+    <data name="TimeRange" xml:space="preserve">
+        <value>{0}–{1}</value>
+    </data>
+    <data name="ShopPhibsborough" xml:space="preserve">
+        <value>Phibsborough</value>
+    </data>
+    <data name="ShopStoneybatter" xml:space="preserve">
+        <value>Stoneybatter</value>
+    </data>
+    <data name="ShopDrumcondra" xml:space="preserve">
+        <value>Drumcondra</value>
+    </data>
+    <data name="ShopGlasnevin" xml:space="preserve">
+        <value>Glasnevin</value>
+    </data>
+    <data name="ShopFairview" xml:space="preserve">
+        <value>Fairview</value>
+    </data>
+    <data name="ShopClontarf" xml:space="preserve">
+        <value>Clontarf</value>
+    </data>
+    <data name="ServiceCollect" xml:space="preserve">
+        <value>पिकअप</value>
+    </data>
+    <data name="ServiceBakery" xml:space="preserve">
+        <value>बेकरी</value>
+    </data>
+    <data name="ServiceDeli" xml:space="preserve">
+        <value>डेली काउंटर</value>
+    </data>
+    <data name="ServiceFish" xml:space="preserve">
+        <value>मछली काउंटर</value>
+    </data>
+    <data name="ServiceParking" xml:space="preserve">
+        <value>पार्किंग</value>
+    </data>
+    <data name="ServiceFlowers" xml:space="preserve">
+        <value>फूल</value>
+    </data>
+    <data name="OpenUntil" xml:space="preserve">
+        <value>{0} तक खुला</value>
+    </data>
+    <data name="ClosesSoon" xml:space="preserve">
+        <value>जल्द बंद होगा, {0} बजे</value>
+    </data>
+    <data name="OpensAt" xml:space="preserve">
+        <value>{0} बजे खुलेगा</value>
+    </data>
+    <data name="OpensTomorrow" xml:space="preserve">
+        <value>कल {0} बजे खुलेगा</value>
+    </data>
+    <data name="HeroEyebrow" xml:space="preserve">
+        <value>छह स्टोर पर पिकअप</value>
+    </data>
+    <data name="HeroTitle" xml:space="preserve">
+        <value>लंच में शॉपिंग करें। घर लौटते हुए पिकअप करें।</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>Northside Market ऐप में अपना कार्ट भरें, हमारे छह स्टोर में से एक और अपनी सुविधा का कोई घंटा चुनें, और आपका सामान पैक होकर काउंटर पर आपका इंतज़ार करेगा। इस हफ़्ते के ऑफ़र और आपका Northside Card भी ऐप में ही हैं।</value>
+    </data>
+    <data name="HeroFactSlots" xml:space="preserve">
+        <value>हर घंटे के स्लॉट, 10:00 से 21:00 तक</value>
+    </data>
+    <data name="HeroFactFree" xml:space="preserve">
+        <value>€40 से ज़्यादा पर पिकअप मुफ़्त</value>
+    </data>
+    <data name="HeroFactRating" xml:space="preserve">
+        <value>Google पर {0}, {1} रिव्यू के आधार पर</value>
+    </data>
+    <data name="DemoCaption" xml:space="preserve">
+        <value>ऐप का स्लॉट पिकर। इसे आज़माएँ।</value>
+    </data>
+    <data name="DemoTitle" xml:space="preserve">
+        <value>पिकअप</value>
+    </data>
+    <data name="DemoBasket" xml:space="preserve">
+        <value>कार्ट: {0} आइटम, {1}</value>
+    </data>
+    <data name="DemoShop" xml:space="preserve">
+        <value>कहाँ से पिकअप करें</value>
+    </data>
+    <data name="DemoDay" xml:space="preserve">
+        <value>दिन</value>
+    </data>
+    <data name="DemoTime" xml:space="preserve">
+        <value>पिकअप का घंटा</value>
+    </data>
+    <data name="DemoToday" xml:space="preserve">
+        <value>आज</value>
+    </data>
+    <data name="DemoTomorrow" xml:space="preserve">
+        <value>कल</value>
+    </data>
+    <data name="DemoFull" xml:space="preserve">
+        <value>भरा हुआ</value>
+    </data>
+    <data name="DemoSlotSummary" xml:space="preserve">
+        <value>{0}, {1} से {2}</value>
+    </data>
+    <data name="DemoPickSlot" xml:space="preserve">
+        <value>पिकअप का घंटा चुनें</value>
+    </data>
+    <data name="DemoFree" xml:space="preserve">
+        <value>पिकअप मुफ़्त है: आपका कार्ट €40 से ज़्यादा का है।</value>
+    </data>
+    <data name="DemoBook" xml:space="preserve">
+        <value>यह स्लॉट बुक करें</value>
+    </data>
+    <data name="DemoBooked" xml:space="preserve">
+        <value>स्लॉट बुक हो गया</value>
+    </data>
+    <data name="DemoCode" xml:space="preserve">
+        <value>पिकअप कोड</value>
+    </data>
+    <data name="DemoTextYou" xml:space="preserve">
+        <value>पैक होते ही हम आपको SMS भेजेंगे। काउंटर पर अपना कोड बताएँ।</value>
+    </data>
+    <data name="DemoChange" xml:space="preserve">
+        <value>स्लॉट बदलें</value>
+    </data>
+    <data name="DemoStepBooked" xml:space="preserve">
+        <value>स्लॉट आपके लिए रख लिया गया</value>
+    </data>
+    <data name="DemoStepPick" xml:space="preserve">
+        <value>सामान चुनना {0} बजे शुरू होगा</value>
+    </data>
+    <data name="DemoStepReady" xml:space="preserve">
+        <value>{0} बजे से काउंटर पर तैयार</value>
+    </data>
+    <data name="OffersKicker" xml:space="preserve">
+        <value>गुरुवार से बुधवार</value>
+    </data>
+    <data name="OffersTitle" xml:space="preserve">
+        <value>इस हफ़्ते के ऑफ़र</value>
+    </data>
+    <data name="OffersLede" xml:space="preserve">
+        <value>सभी छह स्टोर और ऐप में एक जैसी कीमतें। कार्ड वाली कीमतें Northside Card रखने वालों के लिए हैं, और कार्ड मुफ़्त है।</value>
+    </data>
+    <data name="OfferKindOffer" xml:space="preserve">
+        <value>ऑफ़र</value>
+    </data>
+    <data name="OfferKindCard" xml:space="preserve">
+        <value>कार्ड कीमत</value>
+    </data>
+    <data name="OfferKindLocal" xml:space="preserve">
+        <value>स्थानीय</value>
+    </data>
+    <data name="OfferPotatoes" xml:space="preserve">
+        <value>Rooster आलू</value>
+    </data>
+    <data name="OfferPotatoesPack" xml:space="preserve">
+        <value>2.5 किलो का बैग, Co. Meath</value>
+    </data>
+    <data name="OfferHake" xml:space="preserve">
+        <value>हेक मछली के फ़िलेट</value>
+    </data>
+    <data name="OfferHakePack" xml:space="preserve">
+        <value>300 ग्राम, Howth बंदरगाह से</value>
+    </data>
+    <data name="OfferSourdough" xml:space="preserve">
+        <value>सावरडो ब्रेड</value>
+    </data>
+    <data name="OfferSourdoughPack" xml:space="preserve">
+        <value>800 ग्राम, आज सुबह Phibsborough में बेक की गई</value>
+    </data>
+    <data name="OfferEggs" xml:space="preserve">
+        <value>फ़्री-रेंज अंडे</value>
+    </data>
+    <data name="OfferEggsPack" xml:space="preserve">
+        <value>12 अंडों का डिब्बा, Co. Wicklow</value>
+    </data>
+    <data name="OfferApples" xml:space="preserve">
+        <value>पकाने वाले Bramley सेब</value>
+    </data>
+    <data name="OfferApplesPack" xml:space="preserve">
+        <value>1 किलो, Co. Armagh</value>
+    </data>
+    <data name="OfferCoffee" xml:space="preserve">
+        <value>हमारी अपनी रोस्ट की हुई कॉफ़ी बीन्स</value>
+    </data>
+    <data name="OfferCoffeePack" xml:space="preserve">
+        <value>250 ग्राम, Smithfield में रोस्ट की गई</value>
+    </data>
+    <data name="OfferPerKg" xml:space="preserve">
+        <value>{0} प्रति किलो</value>
+    </data>
+    <data name="OfferEach" xml:space="preserve">
+        <value>{0} प्रति पीस</value>
+    </data>
+    <data name="OfferWas" xml:space="preserve">
+        <value>पहले {0}</value>
+    </data>
+    <data name="CollectKicker" xml:space="preserve">
+        <value>पिकअप</value>
+    </data>
+    <data name="CollectTitle" xml:space="preserve">
+        <value>आपके स्टोर में पैक, उसे अच्छी तरह जानने वाले लोगों के हाथों</value>
+    </data>
+    <data name="CollectLede" xml:space="preserve">
+        <value>आपका ऑर्डर उसी स्टोर में चुना जाता है जहाँ से आप पिकअप करते हैं, ऐसे कर्मचारियों द्वारा जो जानते हैं कि हर चीज़ कहाँ रखी है। ठंडा और फ़्रोज़न सामान आपके आने तक कोल्ड रूम में रहता है, और आप सिर्फ़ उसी के पैसे देते हैं जो थैलों में है।</value>
+    </data>
+    <data name="CollectRule1" xml:space="preserve">
+        <value>हर घंटे के पिकअप स्लॉट, हर दिन, सभी छह स्टोर पर</value>
+    </data>
+    <data name="CollectRule2Key" xml:space="preserve">
+        <value>2 घंटे पहले</value>
+    </data>
+    <data name="CollectRule2" xml:space="preserve">
+        <value>आज के किसी स्लॉट के लिए ऑर्डर करने का आख़िरी समय</value>
+    </data>
+    <data name="CollectRule3Key" xml:space="preserve">
+        <value>6 दिन</value>
+    </data>
+    <data name="CollectRule3" xml:space="preserve">
+        <value>आप कितने दिन पहले तक स्लॉट बुक कर सकते हैं</value>
+    </data>
+    <data name="CollectRule4" xml:space="preserve">
+        <value>इससे ज़्यादा पर पिकअप मुफ़्त है, और इससे कम पर €2</value>
+    </data>
+    <data name="TicketTitle" xml:space="preserve">
+        <value>गुरुवार का ऑर्डर</value>
+    </data>
+    <data name="Ticket1" xml:space="preserve">
+        <value>आप लंच ब्रेक में ऑर्डर करते हैं: 23 आइटम, €64.80, जिनमें से दो के लिए आपने विकल्प रखने की अनुमति दी है।</value>
+    </data>
+    <data name="Ticket2" xml:space="preserve">
+        <value>Kasia इसे Phibsborough स्टोर में चुनती हैं और ख़त्म हो चुके ओट ड्रिंक की जगह वह ड्रिंक रखती हैं जिसकी आपने अनुमति दी थी।</value>
+    </data>
+    <data name="Ticket3" xml:space="preserve">
+        <value>पैक हो गया। ठंडे और फ़्रोज़न सामान के थैले कोल्ड रूम में चले जाते हैं, और आपको SMS मिल जाता है।</value>
+    </data>
+    <data name="Ticket4" xml:space="preserve">
+        <value>आप काउंटर पर अपना कोड बताते हैं और दो मिनट में बाहर होते हैं।</value>
+    </data>
+    <data name="CardKicker" xml:space="preserve">
+        <value>Northside Card</value>
+    </data>
+    <data name="CardTitle" xml:space="preserve">
+        <value>हर यूरो पर एक पॉइंट। हर 500 पॉइंट पर €5 वापस।</value>
+    </data>
+    <data name="CardLede" xml:space="preserve">
+        <value>कार्ड ऐप में रहता है, इसलिए यह कभी दूसरी जैकेट में नहीं छूटता। इसे किसी भी बिलिंग काउंटर पर स्कैन करें या पिकअप ऑर्डर में इसे अपने आप जुड़ने दें, और आपके वाउचर अगली ख़रीदारी में अपने आप घट जाते हैं।</value>
+    </data>
+    <data name="CardSliderLabel" xml:space="preserve">
+        <value>आपकी हफ़्ते भर की ख़रीदारी</value>
+    </data>
+    <data name="CardResultPoints" xml:space="preserve">
+        <value>साल भर के पॉइंट</value>
+    </data>
+    <data name="CardResultVouchers" xml:space="preserve">
+        <value>€5 के वाउचर</value>
+    </data>
+    <data name="CardResultBack" xml:space="preserve">
+        <value>हर साल वापस</value>
+    </data>
+    <data name="CardTuesday" xml:space="preserve">
+        <value>हर मंगलवार फल और सब्ज़ियों पर दोगुने पॉइंट।</value>
+    </data>
+    <data name="CardVisualAlt" xml:space="preserve">
+        <value>ऐप में एक Northside Card, {0} पॉइंट के साथ</value>
+    </data>
+    <data name="CardPoints" xml:space="preserve">
+        <value>पॉइंट</value>
+    </data>
+    <data name="CardNext" xml:space="preserve">
+        <value>अगले {1} वाउचर के लिए {0} पॉइंट और</value>
+    </data>
+    <data name="ShopsKicker" xml:space="preserve">
+        <value>छह स्टोर</value>
+    </data>
+    <data name="ShopsTitle" xml:space="preserve">
+        <value>सभी Liffey के उत्तर में, सभी में पिकअप</value>
+    </data>
+    <data name="ShopsCta" xml:space="preserve">
+        <value>खुलने का समय और रास्ता</value>
+    </data>
+    <data name="MapAlt" xml:space="preserve">
+        <value>डबलिन के Northside का नक्शा, हमारे छह स्टोर के साथ: Stoneybatter, Phibsborough, Glasnevin, Drumcondra, Fairview और Clontarf</value>
+    </data>
+    <data name="ReviewsKicker" xml:space="preserve">
+        <value>रिव्यू</value>
+    </data>
+    <data name="ReviewsTitle" xml:space="preserve">
+        <value>पड़ोसी क्या कहते हैं</value>
+    </data>
+    <data name="ReviewsCount" xml:space="preserve">
+        <value>Google पर {0} रिव्यू</value>
+    </data>
+    <data name="ReviewsStarsAlt" xml:space="preserve">
+        <value>5 में से {0} रेटिंग</value>
+    </data>
+    <data name="ReviewsBarAlt" xml:space="preserve">
+        <value>{0} स्टार: {1}% रिव्यू</value>
+    </data>
+    <data name="ReviewsLink" xml:space="preserve">
+        <value>सभी रिव्यू Google पर पढ़ें</value>
+    </data>
+    <data name="Review1Name" xml:space="preserve">
+        <value>Darragh O.</value>
+    </data>
+    <data name="Review1When" xml:space="preserve">
+        <value>2 हफ़्ते पहले</value>
+    </data>
+    <data name="Review1Text" xml:space="preserve">
+        <value>मैं लगभग एक बजे अपनी डेस्क से ऑर्डर करता हूँ और काम से लौटते हुए Drumcondra से पिकअप कर लेता हूँ। हर गुरुवार बीस मिनट बचते हैं, और उन्होंने एक बार भी अंडे नहीं भूले।</value>
+    </data>
+    <data name="Review2Name" xml:space="preserve">
+        <value>Ewa K.</value>
+    </data>
+    <data name="Review2When" xml:space="preserve">
+        <value>एक महीना पहले</value>
+    </data>
+    <data name="Review2Text" xml:space="preserve">
+        <value>सिर्फ़ सावरडो के लिए ही Phibsborough तक पैदल जाना बनता है। स्टाफ़ मेरा नाम जानता है, और ऐप आने से यह नहीं बदला।</value>
+    </data>
+    <data name="Review3Name" xml:space="preserve">
+        <value>Nkechi A.</value>
+    </data>
+    <data name="Review3When" xml:space="preserve">
+        <value>3 दिन पहले</value>
+    </data>
+    <data name="Review3Text" xml:space="preserve">
+        <value>Clontarf मेरा नज़दीकी स्टोर है और स्लॉट हमेशा समय पर चलते हैं। एक स्टार कम, क्योंकि शुक्रवार को 18:00 का स्लॉट जल्दी भर जाता है।</value>
+    </data>
+    <data name="FaqKicker" xml:space="preserve">
+        <value>सवाल</value>
+    </data>
+    <data name="FaqTitle" xml:space="preserve">
+        <value>आपके पहले ऑर्डर से पहले</value>
+    </data>
+    <data name="Faq1Question" xml:space="preserve">
+        <value>पिकअप के लिए कितना देना होता है?</value>
+    </data>
+    <data name="Faq1Answer" xml:space="preserve">
+        <value>€40 से ज़्यादा के ऑर्डर पर कुछ नहीं। उससे कम पर €2 लगते हैं। कीमतें वही हैं जो शेल्फ़ पर हैं।</value>
+    </data>
+    <data name="Faq2Question" xml:space="preserve">
+        <value>आज के लिए मैं कितनी देर तक ऑर्डर कर सकता हूँ?</value>
+    </data>
+    <data name="Faq2Answer" xml:space="preserve">
+        <value>आपके स्लॉट से दो घंटे पहले तक। स्लॉट 10:00 से हर घंटे शुरू होते हैं, और आख़िरी स्लॉट 20:00 से 21:00 का है।</value>
+    </data>
+    <data name="Faq3Question" xml:space="preserve">
+        <value>अगर कोई चीज़ स्टॉक में न हो तो?</value>
+    </data>
+    <data name="Faq3Answer" xml:space="preserve">
+        <value>हर आइटम के लिए आप तय करते हैं: उसी या कम कीमत का मिलता-जुलता प्रोडक्ट, या कुछ भी नहीं। आप सिर्फ़ उसी के पैसे देते हैं जो आख़िर में आपके थैलों में आता है।</value>
+    </data>
+    <data name="Faq4Question" xml:space="preserve">
+        <value>क्या मैं स्टोर में Northside Card इस्तेमाल कर सकता हूँ?</value>
+    </data>
+    <data name="Faq4Answer" xml:space="preserve">
+        <value>हाँ। ऐप में कार्ड खोलें और किसी भी बिलिंग काउंटर पर स्कैन करें। पॉइंट और वाउचर स्टोर में और पिकअप में एक जैसे काम करते हैं।</value>
+    </data>
+    <data name="Faq5Question" xml:space="preserve">
+        <value>क्या मुझे ऐप की ज़रूरत है?</value>
+    </data>
+    <data name="Faq5Answer" xml:space="preserve">
+        <value>आप वेब पर भी ऑर्डर कर सकते हैं, उन्हीं स्लॉट और ऑफ़र के साथ। Northside Card ऐप में है।</value>
+    </data>
+    <data name="DownloadTitle" xml:space="preserve">
+        <value>आपका स्टोर पहले से ऐप में है</value>
+    </data>
+    <data name="DownloadBody" xml:space="preserve">
+        <value>एक बार अपना स्टोर चुनें, फिर उसके ऑफ़र, उसके स्लॉट और आपका Northside Card अपने आप साथ आ जाते हैं। iPhone और Android पर मुफ़्त।</value>
+    </data>
+    <data name="StoresTitle" xml:space="preserve">
+        <value>अपना स्टोर खोजें</value>
+    </data>
+    <data name="StoresDescription" xml:space="preserve">
+        <value>डबलिन में Northside Market के छह स्टोर के पते, खुलने का समय और रास्ता, सभी में पिकअप की सुविधा के साथ।</value>
+    </data>
+    <data name="StoresKicker" xml:space="preserve">
+        <value>छह स्टोर, डबलिन का Northside</value>
+    </data>
+    <data name="StoresLede" xml:space="preserve">
+        <value>हर स्टोर में पिकअप, ऐप जैसी ही कीमतें और इस हफ़्ते के ऑफ़र मिलते हैं। ब्रेड हर सुबह Phibsborough की हमारी बेकरी से आती है।</value>
+    </data>
+    <data name="StoresMapTitle" xml:space="preserve">
+        <value>नक्शा: Northside Market {0}</value>
+    </data>
+    <data name="StoresMapLoading" xml:space="preserve">
+        <value>नक्शा कुछ ही पल में दिखेगा।</value>
+    </data>
+    <data name="StoresDirections" xml:space="preserve">
+        <value>रास्ता देखें</value>
+    </data>
+    <data name="StoresHoursCaption" xml:space="preserve">
+        <value>{0} के खुलने का समय</value>
+    </data>
+    <data name="StoresToday" xml:space="preserve">
+        <value>आज</value>
+    </data>
+    <data name="StoresEveryDay" xml:space="preserve">
+        <value>हर दिन</value>
+    </data>
+    <data name="StoresDayRange" xml:space="preserve">
+        <value>{0} से {1}</value>
+    </data>
+    <data name="StoresShowOnMap" xml:space="preserve">
+        <value>नक्शे पर दिखाएँ</value>
+    </data>
+    <data name="StoresHolidayTitle" xml:space="preserve">
+        <value>सार्वजनिक छुट्टियाँ और क्रिसमस</value>
+    </data>
+    <data name="StoresHolidayBody" xml:space="preserve">
+        <value>सार्वजनिक छुट्टियों और क्रिसमस के दौरान समय बदल जाता है। ऐप हर स्टोर का नया समय दो हफ़्ते पहले दिखा देता है, और यह पेज भी।</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>एक किराना दुकान, जिसने कभी Northside नहीं छोड़ा</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Phibsborough Road की एक दुकान कैसे छह स्टोर बनी, 1998 से उसी बेकरी और उन्हीं किसानों के साथ।</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>Northside Market 1998 में Phibsborough Road पर एक दुकान के रूप में शुरू हुआ था। आज इसके छह स्टोर हैं, सभी Liffey के उत्तर में, और यह अब भी एक पारिवारिक कारोबार है।</value>
+    </data>
+    <data name="FrontsTitle" xml:space="preserve">
+        <value>हमारे छह स्टोर और हर एक के खुलने का साल</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>एक ओवन, वही किसान</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>Siobhán Byrne ने अपने भाई Ciarán के साथ पहला स्टोर खोला था: पीछे के कमरे में ब्रेड का एक ओवन, और तट के किनारे आधे घंटे की दूरी पर Rush और Lusk के किसानों की सब्ज़ियाँ।</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>वह ओवन आज भी हर सुबह सात बजे से पहले सभी छह स्टोर के लिए बेक करता है, और ज़्यादातर किसान वही परिवार हैं। नया स्टोर सिर्फ़ वहीं खुलता है जहाँ बेकरी का सामान दरवाज़े खुलने से पहले पहुँच सके।</value>
+    </data>
+    <data name="StoryBody3" xml:space="preserve">
+        <value>जो बदला है, वह है कतार। 2024 में ऐप आने के बाद से हमारे लगभग एक तिहाई ग्राहक पहले से ऑर्डर करते हैं और घर लौटते हुए पिकअप करते हैं, और बाकी सबके लिए बिलिंग काउंटर पर भीड़ कम रहती है।</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>जिन लोगों से आप मिलेंगे</value>
+    </data>
+    <data name="Team1Name" xml:space="preserve">
+        <value>Siobhán Byrne</value>
+    </data>
+    <data name="Team1Role" xml:space="preserve">
+        <value>संस्थापक और मैनेजिंग डायरेक्टर</value>
+    </data>
+    <data name="Team1Note" xml:space="preserve">
+        <value>आज भी शनिवार सुबह Phibsborough में बिलिंग काउंटर संभालती हैं।</value>
+    </data>
+    <data name="Team2Name" xml:space="preserve">
+        <value>Tomasz Wójcik</value>
+    </data>
+    <data name="Team2Role" xml:space="preserve">
+        <value>हेड बेकर</value>
+    </data>
+    <data name="Team2Note" xml:space="preserve">
+        <value>सुबह चार बजे काम शुरू करते हैं। सावरडो की रेसिपी उनकी दादी की है।</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Adaeze Nwankwo</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>पिकअप</value>
+    </data>
+    <data name="Team3Note" xml:space="preserve">
+        <value>सभी छह स्टोर में सामान चुनने वाली टीम और स्लॉट का समय संभालती हैं।</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Rui Costa</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>ऐप और Northside Card</value>
+    </data>
+    <data name="Team4Note" xml:space="preserve">
+        <value>ऐप का हर रिव्यू पढ़ते हैं, एक स्टार वाले भी।</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>हमसे बात करें</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>किसी ऑर्डर, स्टोर या अपने कार्ड के बारे में सवाल है? Phibsborough स्टोर के ऊपर वाले ऑफ़िस को ईमेल करें या फ़ोन करें, सोमवार से शुक्रवार 9:00 से 17:00 तक। जवाब कोई इंसान देता है।</value>
+    </data>
+    <data name="CompanyTitle" xml:space="preserve">
+        <value>कंपनी</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>यह गलियारा मौजूद नहीं है</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>हो सकता है पेज कहीं और चला गया हो, या लिंक में टाइपो हो। स्टोर अब भी वहीं हैं जहाँ थे।</value>
+    </data>
+    <data name="NotFoundStores" xml:space="preserve">
+        <value>स्टोर खोजें</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>पड़ोस की किराना दुकान</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>एक किराना चेन का ऐप, जो iPhone, Android और वेब पर लाइव है: पिकअप स्लॉट पिकर जिसे आप आज़मा सकते हैं, नक्शे और खुलने के समय के साथ स्टोर फ़ाइंडर, और एक लॉयल्टी कार्ड।</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>हीरो में पिकअप स्लॉट</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>स्टोर फ़ाइंडर और नक्शा</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>कंसीयर्ज चैट</value>
+    </data>
+</root>

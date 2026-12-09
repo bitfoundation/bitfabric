@@ -1,0 +1,507 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Fernhouse: نباتات منزلية، تصلك ونعتني بها</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>تسوّق 600 نبتة منزلية وأصص تناسبها في تطبيق Fernhouse. كل توصيلة تُتابَع حتى الساعة، وتذكيرات عناية مكتوبة لضوء منزلك.</value>
+    </data>
+    <data name="Announcement" xml:space="preserve">
+        <value>في التطبيق فقط: خصم 15% على طلبك الأول بالرمز FERN15.</value>
+    </data>
+    <data name="AnnouncementLink" xml:space="preserve">
+        <value>احصل على التطبيق</value>
+    </data>
+    <data name="NavFeatures" xml:space="preserve">
+        <value>لماذا Fernhouse</value>
+    </data>
+    <data name="NavCare" xml:space="preserve">
+        <value>العناية بالنباتات</value>
+    </data>
+    <data name="NavReviews" xml:space="preserve">
+        <value>الآراء</value>
+    </data>
+    <data name="NavFaq" xml:space="preserve">
+        <value>الأسئلة</value>
+    </data>
+    <data name="NavGetApp" xml:space="preserve">
+        <value>احصل على التطبيق</value>
+    </data>
+    <data name="HeroEyebrow" xml:space="preserve">
+        <value>تطبيق Fernhouse</value>
+    </data>
+    <data name="HeroTitle" xml:space="preserve">
+        <value>نباتات تصل بحال جيدة، وتبقى كذلك.</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>تسوّق 600 نبتة منزلية وأصص تناسبها، وتابع كل توصيلة حتى الساعة، واحصل على تذكيرات عناية مكتوبة لضوء منزلك.</value>
+    </data>
+    <data name="HeroDelivery" xml:space="preserve">
+        <value>توصيل مجاني للطلبات فوق €45. في اليوم التالي في كل أنحاء هولندا وبلجيكا.</value>
+    </data>
+    <data name="DemoLabel" xml:space="preserve">
+        <value>صفحة منتج من التطبيق. جرّبها.</value>
+    </data>
+    <data name="DemoProduct" xml:space="preserve">
+        <value>مونستيرا ديليسيوزا</value>
+    </data>
+    <data name="DemoProductNote" xml:space="preserve">
+        <value>نبتة الجبن السويسري · عناية سهلة</value>
+    </data>
+    <data name="DemoLight" xml:space="preserve">
+        <value>مناسبة لنافذتك المطلة على الشمال</value>
+    </data>
+    <data name="DemoPot" xml:space="preserve">
+        <value>الأصيص</value>
+    </data>
+    <data name="DemoPotClay" xml:space="preserve">
+        <value>فخّاري</value>
+    </data>
+    <data name="DemoPotSage" xml:space="preserve">
+        <value>أخضر مريمي</value>
+    </data>
+    <data name="DemoPotCharcoal" xml:space="preserve">
+        <value>فحمي</value>
+    </data>
+    <data name="DemoSize" xml:space="preserve">
+        <value>المقاس</value>
+    </data>
+    <data name="DemoSizeS" xml:space="preserve">
+        <value>40 سم</value>
+    </data>
+    <data name="DemoSizeM" xml:space="preserve">
+        <value>70 سم</value>
+    </data>
+    <data name="DemoSizeL" xml:space="preserve">
+        <value>110 سم</value>
+    </data>
+    <data name="DemoPrice" xml:space="preserve">
+        <value>€{0}</value>
+    </data>
+    <data name="DemoAdd" xml:space="preserve">
+        <value>أضف إلى الحقيبة</value>
+    </data>
+    <data name="DemoAdded" xml:space="preserve">
+        <value>في حقيبتك. تصل الخميس، من 9:00 إلى 13:00.</value>
+    </data>
+    <data name="DemoBag" xml:space="preserve">
+        <value>الحقيبة، {0} منتجات</value>
+    </data>
+    <data name="DemoGuarantee" xml:space="preserve">
+        <value>ضمان النبتة 30 يومًا</value>
+    </data>
+    <data name="PressLabel" xml:space="preserve">
+        <value>كتبوا عنا في</value>
+    </data>
+    <data name="FeaturesEyebrow" xml:space="preserve">
+        <value>لماذا Fernhouse</value>
+    </data>
+    <data name="FeaturesTitle" xml:space="preserve">
+        <value>كل ما تحتاجه النبتة، قبل أن تحتاجه</value>
+    </data>
+    <data name="FeaturesLede" xml:space="preserve">
+        <value>يعرف التطبيق نباتاتك ونوافذك وأسبوعك. يتولى التذكّر عنك، لتتفرغ أنت للاستمتاع.</value>
+    </data>
+    <data name="Feature1Title" xml:space="preserve">
+        <value>مناسبة لضوء منزلك</value>
+    </data>
+    <data name="Feature1Body" xml:space="preserve">
+        <value>أخبرنا إلى أي اتجاه تطل نوافذك، فيعرض لك المتجر أولًا النباتات التي ستزدهر هناك.</value>
+    </data>
+    <data name="Feature2Title" xml:space="preserve">
+        <value>تذكيرات تتكيّف</value>
+    </data>
+    <data name="Feature2Body" xml:space="preserve">
+        <value>تذكيرات بالسقي والتسميد وتغيير الأصيص تتغير مع الموسم والطقس حيث تعيش.</value>
+    </data>
+    <data name="Feature3Title" xml:space="preserve">
+        <value>توصيل في الساعة المحددة</value>
+    </data>
+    <data name="Feature3Body" xml:space="preserve">
+        <value>نافذة من ساعتين تُحدَّد في اليوم السابق، وتتبّع مباشر يوم التوصيل. تُنقل النباتات واقفة، في تغليف قابل للتحلل.</value>
+    </data>
+    <data name="Feature4Title" xml:space="preserve">
+        <value>ضمان 30 يومًا</value>
+    </data>
+    <data name="Feature4Body" xml:space="preserve">
+        <value>إذا تعثّرت نبتة في شهرها الأول، فأرسل صورة من التطبيق. نستبدلها، ولا أحد يسأل من نسي سقيها.</value>
+    </data>
+    <data name="Feature5Title" xml:space="preserve">
+        <value>أصص بالمقاس الصحيح</value>
+    </data>
+    <data name="Feature5Body" xml:space="preserve">
+        <value>تُدرج كل نبتة الأصص التي تناسبها، فلا تعود إلى المنزل أبدًا بأصيص جميل أصغر بسنتيمترين.</value>
+    </data>
+    <data name="Feature6Title" xml:space="preserve">
+        <value>طبيب النباتات</value>
+    </data>
+    <data name="Feature6Body" xml:space="preserve">
+        <value>أوراق صفراء؟ التقط صورة، ويجيبك أخصائي نباتات في التطبيق خلال يوم عمل.</value>
+    </data>
+    <data name="CareEyebrow" xml:space="preserve">
+        <value>العناية بالنباتات</value>
+    </data>
+    <data name="CareTitle" xml:space="preserve">
+        <value>خطة عناية لهذا الأسبوع، لا لنبتة في كتاب</value>
+    </data>
+    <data name="CareBody" xml:space="preserve">
+        <value>يبني Fernhouse خطة كل نبتة من نوعها وأصيصها والغرفة التي تعيش فيها. وعندما تأتي موجة حر، تتغير الخطة قبل أن تشعر بها نبتتك.</value>
+    </data>
+    <data name="CareWeek" xml:space="preserve">
+        <value>هذا الأسبوع</value>
+    </data>
+    <data name="CareItem1" xml:space="preserve">
+        <value>اسقِ المونستيرا</value>
+    </data>
+    <data name="CareItem1When" xml:space="preserve">
+        <value>غدًا</value>
+    </data>
+    <data name="CareItem2" xml:space="preserve">
+        <value>سمّد البوتس</value>
+    </data>
+    <data name="CareItem2When" xml:space="preserve">
+        <value>السبت</value>
+    </data>
+    <data name="CareItem3" xml:space="preserve">
+        <value>أدِر تين الكمان نحو الضوء</value>
+    </data>
+    <data name="CareItem3When" xml:space="preserve">
+        <value>الأحد</value>
+    </data>
+    <data name="CareNote" xml:space="preserve">
+        <value>موجة حر يوم الجمعة، لذا قُدّم السقي يومًا.</value>
+    </data>
+    <data name="StepsEyebrow" xml:space="preserve">
+        <value>كيف يعمل</value>
+    </data>
+    <data name="StepsTitle" xml:space="preserve">
+        <value>من دفيئتنا إلى حافة نافذتك</value>
+    </data>
+    <data name="Step1Title" xml:space="preserve">
+        <value>اختر</value>
+    </data>
+    <data name="Step1Body" xml:space="preserve">
+        <value>اختر نبتة وأصيصًا يناسبها. يتحقق التطبيق من الضوء نيابة عنك.</value>
+    </data>
+    <data name="Step2Title" xml:space="preserve">
+        <value>نغلّف</value>
+    </data>
+    <data name="Step2Body" xml:space="preserve">
+        <value>تُفحص كل نبتة يدويًا، ثم تُغلَّف واقفة بمواد قابلة للتحلل.</value>
+    </data>
+    <data name="Step3Title" xml:space="preserve">
+        <value>تصل</value>
+    </data>
+    <data name="Step3Body" xml:space="preserve">
+        <value>خلال نافذة الساعتين التي اخترتها، مع بطاقة عناية وأول تذكير مضبوط مسبقًا.</value>
+    </data>
+    <data name="ReviewsEyebrow" xml:space="preserve">
+        <value>الآراء</value>
+    </data>
+    <data name="ReviewsTitle" xml:space="preserve">
+        <value>من أناس كانوا يخسرون حتى الصبّار</value>
+    </data>
+    <data name="Review1Quote" xml:space="preserve">
+        <value>التذكيرات تتكيّف فعلًا. نجت نبتة الكالاثيا لديّ من أول شتاء هولندي لها، وهذا أكثر مما أستطيع قوله عن الثلاث السابقة.</value>
+    </data>
+    <data name="Review1Name" xml:space="preserve">
+        <value>Lotte B.</value>
+    </data>
+    <data name="Review1Place" xml:space="preserve">
+        <value>أوتريخت</value>
+    </data>
+    <data name="Review2Quote" xml:space="preserve">
+        <value>وصلت في النافذة الزمنية التي وُعدت بها، واقفة في صندوق استطعت وضعه مباشرة في السماد.</value>
+    </data>
+    <data name="Review2Name" xml:space="preserve">
+        <value>Samir K.</value>
+    </data>
+    <data name="Review2Place" xml:space="preserve">
+        <value>أنتويرب</value>
+    </data>
+    <data name="Review3Quote" xml:space="preserve">
+        <value>أرسلت صورة تين كمان ذابل يوم الاثنين، وكان لديّ رد وخطة قبل الغداء.</value>
+    </data>
+    <data name="Review3Name" xml:space="preserve">
+        <value>Emma de V.</value>
+    </data>
+    <data name="Review3Place" xml:space="preserve">
+        <value>هارلم</value>
+    </data>
+    <data name="FaqEyebrow" xml:space="preserve">
+        <value>الأسئلة</value>
+    </data>
+    <data name="FaqTitle" xml:space="preserve">
+        <value>قبل أن تطلب</value>
+    </data>
+    <data name="Faq1Question" xml:space="preserve">
+        <value>إلى أين توصلون؟</value>
+    </data>
+    <data name="Faq1Answer" xml:space="preserve">
+        <value>في اليوم التالي في كل أنحاء هولندا وبلجيكا، وخلال ثلاثة أيام إلى ألمانيا وفرنسا ولوكسمبورغ.</value>
+    </data>
+    <data name="Faq2Question" xml:space="preserve">
+        <value>أي النباتات آمنة للقطط والكلاب؟</value>
+    </data>
+    <data name="Faq2Answer" xml:space="preserve">
+        <value>تذكر صفحة كل نبتة إن كانت آمنة للحيوانات الأليفة، ويمكن للتطبيق إخفاء غير الآمنة. الكالاثيا ونبتة العنكبوت وسرخس بوسطن خيارات آمنة رائجة.</value>
+    </data>
+    <data name="Faq3Question" xml:space="preserve">
+        <value>كيف يعمل ضمان الـ30 يومًا؟</value>
+    </data>
+    <data name="Faq3Answer" xml:space="preserve">
+        <value>إذا تعثّرت نبتة في أول 30 يومًا، فأرسل صورة من صفحة الطلب. نرسل لك بديلًا، أو نردّ المبلغ إن فضّلت.</value>
+    </data>
+    <data name="Faq4Question" xml:space="preserve">
+        <value>هل أحتاج إلى التطبيق لأطلب؟</value>
+    </data>
+    <data name="Faq4Answer" xml:space="preserve">
+        <value>لا، يمكنك الطلب عبر الويب أيضًا. ويضيف التطبيق تذكيرات العناية وطبيب النباتات وخصم الطلب الأول.</value>
+    </data>
+    <data name="Faq5Question" xml:space="preserve">
+        <value>كيف أستخدم الرمز FERN15؟</value>
+    </data>
+    <data name="Faq5Answer" xml:space="preserve">
+        <value>ثبّت التطبيق، وأضف النباتات إلى حقيبتك، وأدخل FERN15 عند الدفع. يخصم 15% من طلبك الأول.</value>
+    </data>
+    <data name="DownloadTitle" xml:space="preserve">
+        <value>نباتاتك ستشكرك</value>
+    </data>
+    <data name="DownloadBody" xml:space="preserve">
+        <value>احصل على التطبيق لتذكيرات العناية وطبيب النباتات وخصم 15% على طلبك الأول.</value>
+    </data>
+    <data name="CouponLabel" xml:space="preserve">
+        <value>رمز طلبك الأول</value>
+    </data>
+    <data name="CouponCopy" xml:space="preserve">
+        <value>نسخ الرمز</value>
+    </data>
+    <data name="CouponCopied" xml:space="preserve">
+        <value>تم النسخ</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>هل توصلون إلى ألمانيا؟</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>أي النباتات آمنة للقطط؟</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>كيف يعمل ضمان النباتات؟</value>
+    </data>
+    <data name="StickyCta" xml:space="preserve">
+        <value>احصل على التطبيق · خصم 15%</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>نباتات منزلية وأصص تناسبها، نوصلها في كل أنحاء البنلوكس منذ 2019.</value>
+    </data>
+    <data name="FooterShop" xml:space="preserve">
+        <value>المتجر</value>
+    </data>
+    <data name="FooterLowLight" xml:space="preserve">
+        <value>نباتات للضوء الخافت</value>
+    </data>
+    <data name="FooterPetSafe" xml:space="preserve">
+        <value>نباتات آمنة للحيوانات الأليفة</value>
+    </data>
+    <data name="FooterPots" xml:space="preserve">
+        <value>أصص وأحواض</value>
+    </data>
+    <data name="FooterGiftCards" xml:space="preserve">
+        <value>بطاقات الهدايا</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>عن Fernhouse</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>كيف أصبحت دفيئة مستأجرة خارج Aalsmeer متجر نباتات يسأل عن ضوء منزلك أولًا.</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>بدأنا Fernhouse في دفيئة مستأجرة خارج Aalsmeer، لأن شراء نبتة لا ينبغي أن يكون مقامرة.</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>لماذا بدأنا</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>خسرت Noor أربع نباتات في عام واحد، فسألت أحد المزارعين عن السبب. كان الجواب بسيطًا: كانت نباتات غير مناسبة لشقتها، ولم يسألها أحد عن الضوء.</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>Fernhouse يسأل أولًا. كل نبتة نرسلها زُرعت لبيوت مثل بيتك، وفُحصت يدويًا، وتأتي مع خطة لإبقائها حية.</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>الأشخاص وراء النباتات</value>
+    </data>
+    <data name="Team1Name" xml:space="preserve">
+        <value>Noor van Dijk</value>
+    </data>
+    <data name="Team1Role" xml:space="preserve">
+        <value>المؤسِّسة</value>
+    </data>
+    <data name="Team2Name" xml:space="preserve">
+        <value>Jesse Okafor</value>
+    </data>
+    <data name="Team2Role" xml:space="preserve">
+        <value>رئيس المزارعين</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Mina Rahimi</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>طبيبة النباتات</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Tom Visser</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>التوصيل والتغليف</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>تحدّث إلينا</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>لديك سؤال عن طلب أو عن نبتة؟ راسلنا ويجيبك شخص حقيقي خلال يوم عمل.</value>
+    </data>
+    <data name="VisitTitle" xml:space="preserve">
+        <value>زر الدفيئة</value>
+    </data>
+    <data name="VisitBody" xml:space="preserve">
+        <value>مفتوحة أيام السبت، من 10:00 إلى 16:00. Legmeerdijk 313، Aalsmeer.</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>نُقلت هذه الصفحة إلى أصيص آخر</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>لم نجدها حيث كانت. أما المتجر فهو حيث تركته تمامًا.</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>متجر إلكتروني</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>تطبيق متجر نباتات، مُطلَق على iPhone وAndroid والويب: صفحة منتج يمكنك تجربتها، ورمز خصم للطلب الأول، وبيانات App Store مباشرة.</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>صفحة منتج في القسم الرئيسي</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>رمز خصم</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>فقاعة محادثة</value>
+    </data>
+</root>

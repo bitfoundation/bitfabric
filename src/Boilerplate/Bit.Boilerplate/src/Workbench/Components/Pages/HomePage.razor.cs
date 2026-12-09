@@ -64,8 +64,8 @@ public partial class HomePage
     [AutoInject] private WorkbenchReviewSession reviewSession = default!;
     [AutoInject] private ILogger<HomePage> logger = default!;
 
-    /// <summary>The page the hero opens and shows on the laptop: the POS dashboard, or the catalog's first page when a project removed it.</summary>
-    private static WorkbenchPageInfo? HeroPage => WorkbenchPageCatalog.Find("pos-dashboard") ?? WorkbenchPageCatalog.Pages.FirstOrDefault();
+    /// <summary>The page the hero opens and shows on the laptop: the assistant, or the catalog's first page when a project removed it.</summary>
+    private static WorkbenchPageInfo? HeroPage => WorkbenchPageCatalog.Find("assistant") ?? WorkbenchPageCatalog.Pages.FirstOrDefault();
 
     /// <summary>The page the hero shows on the phone: the buildings map, or another page of the catalog.</summary>
     private static WorkbenchPageInfo? PhonePage => WorkbenchPageCatalog.Find("buildings") ?? WorkbenchPageCatalog.Pages.FirstOrDefault(p => p.Key != HeroPage?.Key) ?? HeroPage;

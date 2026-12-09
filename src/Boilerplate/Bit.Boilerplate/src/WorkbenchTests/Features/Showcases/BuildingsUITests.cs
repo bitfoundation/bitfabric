@@ -1119,7 +1119,7 @@ public class BuildingsUITests : ShowcaseUITest
         await Expect(ListPane.GetByRole(AriaRole.Alert)).ToContainTextAsync(WorkbenchStrings.BuildingsFailedTitle);
         await Expect(AddBuilding).ToBeDisabledAsync();
 
-        await Press(ListPane.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.PosRetry, Exact = true }));
+        await Press(ListPane.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ShowcaseRetry, Exact = true }));
 
         await Expect(Names).ToHaveCountAsync(20);
         await Expect(ListPane.GetByRole(AriaRole.Alert)).ToHaveCountAsync(0);
@@ -1134,7 +1134,7 @@ public class BuildingsUITests : ShowcaseUITest
 
         await Expect(ListPane.GetByRole(AriaRole.Alert)).ToContainTextAsync(WorkbenchStrings.BuildingsFailedTitle);
 
-        await Press(ListPane.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.PosRetry, Exact = true }));
+        await Press(ListPane.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ShowcaseRetry, Exact = true }));
 
         await Expect(ListPane.GetByRole(AriaRole.Alert)).ToHaveCountAsync(0);
     }

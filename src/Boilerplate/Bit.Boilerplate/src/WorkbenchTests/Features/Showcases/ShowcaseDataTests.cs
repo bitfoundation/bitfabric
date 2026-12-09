@@ -104,40 +104,6 @@ public class ShowcaseDataTests
         }
     }
 
-    [TestMethod]
-    public async Task TheDashboardsNumbers_Should_BeTheSameOnEveryRunAndFollowTheFilter()
-    {
-        var today = PosDashboardFilter.Default;
-        var month = today with { Days = 30 };
-        var utrecht = today with { StoreKey = nameof(WorkbenchStrings.PosStoreUtrecht) };
-
-        var first = await GetNetSales(today);
-        var second = await GetNetSales(today);
-
-        Assert.AreEqual(first.Value, second.Value);
-        Assert.AreSequenceEqual(first.Trend, second.Trend);
-        Assert.HasCount(12, first.Trend);
-        Assert.IsGreaterThan(first.Value, (await GetNetSales(month)).Value);
-        Assert.IsLessThan(first.Value, (await GetNetSales(utrecht)).Value, "One store sells less than all of them.");
-        Assert.IsGreaterThan(0m, first.Change);
-    }
-
-    [TestMethod]
-    public async Task TheDashboard_Should_HaveNothingToShowWhenEmpty()
-    {
-        var (scope, data) = Resolve<PosDashboardDataService>(new() { Data = WorkbenchDataState.Empty });
-
-        await using (scope)
-        {
-            var filter = PosDashboardFilter.Default;
-
-            Assert.AreEqual(0m, (await data.GetNetSales(filter, TestContext.CancellationToken)).Value);
-            Assert.IsEmpty(await data.GetSalesByHour(filter, TestContext.CancellationToken));
-            Assert.IsEmpty(await data.GetTopProducts(filter, TestContext.CancellationToken));
-            Assert.IsEmpty(await data.GetRecentOrders(filter, TestContext.CancellationToken));
-        }
-    }
-
     private async Task<List<Building>> GetBuildings(WorkbenchScenario scenario)
     {
         var (scope, buildings) = Resolve<BuildingsService>(scenario);
@@ -145,16 +111,6 @@ public class ShowcaseDataTests
         await using (scope)
         {
             return await buildings.GetAll(TestContext.CancellationToken);
-        }
-    }
-
-    private async Task<PosKpi> GetNetSales(PosDashboardFilter filter)
-    {
-        var (scope, data) = Resolve<PosDashboardDataService>(new());
-
-        await using (scope)
-        {
-            return await data.GetNetSales(filter, TestContext.CancellationToken);
         }
     }
 }

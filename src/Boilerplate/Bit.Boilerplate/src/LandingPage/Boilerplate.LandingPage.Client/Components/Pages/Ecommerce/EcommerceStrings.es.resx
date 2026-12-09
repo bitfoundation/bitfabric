@@ -1,0 +1,507 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Fernhouse: plantas de interior, entregadas y cuidadas</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>Compra 600 plantas de interior y las macetas a juego en la app de Fernhouse. Cada entrega con seguimiento a la hora, y recordatorios de cuidado pensados para la luz de tu casa.</value>
+    </data>
+    <data name="Announcement" xml:space="preserve">
+        <value>Solo en la app: un 15 % de descuento en tu primer pedido con el código FERN15.</value>
+    </data>
+    <data name="AnnouncementLink" xml:space="preserve">
+        <value>Descarga la app</value>
+    </data>
+    <data name="NavFeatures" xml:space="preserve">
+        <value>Por qué Fernhouse</value>
+    </data>
+    <data name="NavCare" xml:space="preserve">
+        <value>Cuidado de plantas</value>
+    </data>
+    <data name="NavReviews" xml:space="preserve">
+        <value>Opiniones</value>
+    </data>
+    <data name="NavFaq" xml:space="preserve">
+        <value>Preguntas</value>
+    </data>
+    <data name="NavGetApp" xml:space="preserve">
+        <value>Descarga la app</value>
+    </data>
+    <data name="HeroEyebrow" xml:space="preserve">
+        <value>La app de Fernhouse</value>
+    </data>
+    <data name="HeroTitle" xml:space="preserve">
+        <value>Plantas que llegan felices, y siguen así.</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>Compra 600 plantas de interior y las macetas a juego, sigue cada entrega a la hora y recibe recordatorios de cuidado pensados para la luz de tu casa.</value>
+    </data>
+    <data name="HeroDelivery" xml:space="preserve">
+        <value>Envío gratis a partir de 45 €. Al día siguiente en Países Bajos y Bélgica.</value>
+    </data>
+    <data name="DemoLabel" xml:space="preserve">
+        <value>Una página de producto de la app. Pruébala.</value>
+    </data>
+    <data name="DemoProduct" xml:space="preserve">
+        <value>Monstera deliciosa</value>
+    </data>
+    <data name="DemoProductNote" xml:space="preserve">
+        <value>Costilla de Adán · Cuidado fácil</value>
+    </data>
+    <data name="DemoLight" xml:space="preserve">
+        <value>Ideal para tu ventana orientada al norte</value>
+    </data>
+    <data name="DemoPot" xml:space="preserve">
+        <value>Maceta</value>
+    </data>
+    <data name="DemoPotClay" xml:space="preserve">
+        <value>Barro</value>
+    </data>
+    <data name="DemoPotSage" xml:space="preserve">
+        <value>Salvia</value>
+    </data>
+    <data name="DemoPotCharcoal" xml:space="preserve">
+        <value>Carbón</value>
+    </data>
+    <data name="DemoSize" xml:space="preserve">
+        <value>Tamaño</value>
+    </data>
+    <data name="DemoSizeS" xml:space="preserve">
+        <value>40 cm</value>
+    </data>
+    <data name="DemoSizeM" xml:space="preserve">
+        <value>70 cm</value>
+    </data>
+    <data name="DemoSizeL" xml:space="preserve">
+        <value>110 cm</value>
+    </data>
+    <data name="DemoPrice" xml:space="preserve">
+        <value>{0} €</value>
+    </data>
+    <data name="DemoAdd" xml:space="preserve">
+        <value>Añadir a la bolsa</value>
+    </data>
+    <data name="DemoAdded" xml:space="preserve">
+        <value>En tu bolsa. Llega el jueves, de 9:00 a 13:00.</value>
+    </data>
+    <data name="DemoBag" xml:space="preserve">
+        <value>Bolsa, {0} artículos</value>
+    </data>
+    <data name="DemoGuarantee" xml:space="preserve">
+        <value>Garantía de 30 días para la planta</value>
+    </data>
+    <data name="PressLabel" xml:space="preserve">
+        <value>Han hablado de nosotros</value>
+    </data>
+    <data name="FeaturesEyebrow" xml:space="preserve">
+        <value>Por qué Fernhouse</value>
+    </data>
+    <data name="FeaturesTitle" xml:space="preserve">
+        <value>Todo lo que una planta necesita, antes de que lo necesite</value>
+    </data>
+    <data name="FeaturesLede" xml:space="preserve">
+        <value>La app conoce tus plantas, tus ventanas y tu semana. Ella se encarga de acordarse, y tú de disfrutar.</value>
+    </data>
+    <data name="Feature1Title" xml:space="preserve">
+        <value>Según tu luz</value>
+    </data>
+    <data name="Feature1Body" xml:space="preserve">
+        <value>Dinos hacia dónde dan tus ventanas y la tienda te mostrará primero las plantas que crecerán bien allí.</value>
+    </data>
+    <data name="Feature2Title" xml:space="preserve">
+        <value>Recordatorios que se adaptan</value>
+    </data>
+    <data name="Feature2Body" xml:space="preserve">
+        <value>Recordatorios de riego, abono y trasplante que cambian con la estación y con el tiempo que hace donde vives.</value>
+    </data>
+    <data name="Feature3Title" xml:space="preserve">
+        <value>Entrega a la hora</value>
+    </data>
+    <data name="Feature3Body" xml:space="preserve">
+        <value>Una franja de dos horas el día anterior y seguimiento en directo el día de la entrega. Las plantas viajan de pie, en embalaje compostable.</value>
+    </data>
+    <data name="Feature4Title" xml:space="preserve">
+        <value>Una garantía de 30 días</value>
+    </data>
+    <data name="Feature4Body" xml:space="preserve">
+        <value>Si a una planta le cuesta salir adelante en su primer mes, envíanos una foto desde la app. La reemplazamos, y nadie pregunta quién se olvidó de regarla.</value>
+    </data>
+    <data name="Feature5Title" xml:space="preserve">
+        <value>Macetas que encajan</value>
+    </data>
+    <data name="Feature5Body" xml:space="preserve">
+        <value>Cada planta indica las macetas en las que cabe, para que nunca vuelvas a casa con una maceta preciosa a la que le faltan dos centímetros.</value>
+    </data>
+    <data name="Feature6Title" xml:space="preserve">
+        <value>Un médico de plantas</value>
+    </data>
+    <data name="Feature6Body" xml:space="preserve">
+        <value>¿Hojas amarillas? Haz una foto y un especialista en plantas te responde en la app en un día laborable.</value>
+    </data>
+    <data name="CareEyebrow" xml:space="preserve">
+        <value>Cuidado de plantas</value>
+    </data>
+    <data name="CareTitle" xml:space="preserve">
+        <value>Un plan de cuidados para esta semana, no para una planta de libro</value>
+    </data>
+    <data name="CareBody" xml:space="preserve">
+        <value>Fernhouse crea el plan de cada planta a partir de su especie, su maceta y la habitación en la que vive. Cuando llega una ola de calor, el plan cambia antes de que tu planta lo note.</value>
+    </data>
+    <data name="CareWeek" xml:space="preserve">
+        <value>Esta semana</value>
+    </data>
+    <data name="CareItem1" xml:space="preserve">
+        <value>Regar la monstera</value>
+    </data>
+    <data name="CareItem1When" xml:space="preserve">
+        <value>Mañana</value>
+    </data>
+    <data name="CareItem2" xml:space="preserve">
+        <value>Abonar el potos</value>
+    </data>
+    <data name="CareItem2When" xml:space="preserve">
+        <value>Sábado</value>
+    </data>
+    <data name="CareItem3" xml:space="preserve">
+        <value>Girar el ficus lira hacia la luz</value>
+    </data>
+    <data name="CareItem3When" xml:space="preserve">
+        <value>Domingo</value>
+    </data>
+    <data name="CareNote" xml:space="preserve">
+        <value>Ola de calor el viernes, así que el riego se adelanta un día.</value>
+    </data>
+    <data name="StepsEyebrow" xml:space="preserve">
+        <value>Cómo funciona</value>
+    </data>
+    <data name="StepsTitle" xml:space="preserve">
+        <value>De nuestro invernadero al alféizar de tu ventana</value>
+    </data>
+    <data name="Step1Title" xml:space="preserve">
+        <value>Eliges</value>
+    </data>
+    <data name="Step1Body" xml:space="preserve">
+        <value>Elige una planta y una maceta que encaje. La app comprueba la luz por ti.</value>
+    </data>
+    <data name="Step2Title" xml:space="preserve">
+        <value>Empaquetamos</value>
+    </data>
+    <data name="Step2Body" xml:space="preserve">
+        <value>Revisamos cada planta a mano y la empaquetamos de pie con materiales compostables.</value>
+    </data>
+    <data name="Step3Title" xml:space="preserve">
+        <value>Llega</value>
+    </data>
+    <data name="Step3Body" xml:space="preserve">
+        <value>Dentro de tu franja de dos horas, con una tarjeta de cuidados y su primer recordatorio ya programado.</value>
+    </data>
+    <data name="ReviewsEyebrow" xml:space="preserve">
+        <value>Opiniones</value>
+    </data>
+    <data name="ReviewsTitle" xml:space="preserve">
+        <value>De gente a la que antes se le morían hasta los cactus</value>
+    </data>
+    <data name="Review1Quote" xml:space="preserve">
+        <value>Los recordatorios se adaptan de verdad. Mi calathea ha sobrevivido a su primer invierno neerlandés, cosa que no puedo decir de las tres anteriores.</value>
+    </data>
+    <data name="Review1Name" xml:space="preserve">
+        <value>Lotte B.</value>
+    </data>
+    <data name="Review1Place" xml:space="preserve">
+        <value>Utrecht</value>
+    </data>
+    <data name="Review2Quote" xml:space="preserve">
+        <value>Llegó en la franja prometida, de pie, en una caja que pude echar directamente al compost.</value>
+    </data>
+    <data name="Review2Name" xml:space="preserve">
+        <value>Samir K.</value>
+    </data>
+    <data name="Review2Place" xml:space="preserve">
+        <value>Amberes</value>
+    </data>
+    <data name="Review3Quote" xml:space="preserve">
+        <value>El lunes envié una foto de un ficus lira tristón y antes de comer ya tenía una respuesta, y un plan.</value>
+    </data>
+    <data name="Review3Name" xml:space="preserve">
+        <value>Emma de V.</value>
+    </data>
+    <data name="Review3Place" xml:space="preserve">
+        <value>Haarlem</value>
+    </data>
+    <data name="FaqEyebrow" xml:space="preserve">
+        <value>Preguntas</value>
+    </data>
+    <data name="FaqTitle" xml:space="preserve">
+        <value>Antes de hacer tu pedido</value>
+    </data>
+    <data name="Faq1Question" xml:space="preserve">
+        <value>¿Dónde hacéis entregas?</value>
+    </data>
+    <data name="Faq1Answer" xml:space="preserve">
+        <value>Al día siguiente en Países Bajos y Bélgica, y en un plazo de tres días en Alemania, Francia y Luxemburgo.</value>
+    </data>
+    <data name="Faq2Question" xml:space="preserve">
+        <value>¿Qué plantas son seguras para gatos y perros?</value>
+    </data>
+    <data name="Faq2Answer" xml:space="preserve">
+        <value>La página de cada planta indica si es segura para mascotas, y la app puede ocultar las que no lo son. Las calatheas, las cintas y los helechos de Boston son opciones seguras muy populares.</value>
+    </data>
+    <data name="Faq3Question" xml:space="preserve">
+        <value>¿Cómo funciona la garantía de 30 días?</value>
+    </data>
+    <data name="Faq3Answer" xml:space="preserve">
+        <value>Si a una planta le cuesta salir adelante en sus primeros 30 días, envía una foto desde la página del pedido. Te enviamos otra o, si lo prefieres, te devolvemos el dinero.</value>
+    </data>
+    <data name="Faq4Question" xml:space="preserve">
+        <value>¿Necesito la app para hacer un pedido?</value>
+    </data>
+    <data name="Faq4Answer" xml:space="preserve">
+        <value>No, también puedes pedir en la web. La app añade los recordatorios de cuidado, el médico de plantas y el descuento del primer pedido.</value>
+    </data>
+    <data name="Faq5Question" xml:space="preserve">
+        <value>¿Cómo uso el código FERN15?</value>
+    </data>
+    <data name="Faq5Answer" xml:space="preserve">
+        <value>Instala la app, añade plantas a tu bolsa e introduce FERN15 al pagar. Te descuenta un 15 % de tu primer pedido.</value>
+    </data>
+    <data name="DownloadTitle" xml:space="preserve">
+        <value>Tus plantas te lo agradecerán</value>
+    </data>
+    <data name="DownloadBody" xml:space="preserve">
+        <value>Descarga la app para tener recordatorios de cuidado, el médico de plantas y un 15 % de descuento en tu primer pedido.</value>
+    </data>
+    <data name="CouponLabel" xml:space="preserve">
+        <value>Tu código para el primer pedido</value>
+    </data>
+    <data name="CouponCopy" xml:space="preserve">
+        <value>Copiar código</value>
+    </data>
+    <data name="CouponCopied" xml:space="preserve">
+        <value>Copiado</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>¿Hacéis entregas en Alemania?</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>¿Qué plantas son seguras para gatos?</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>¿Cómo funciona la garantía de las plantas?</value>
+    </data>
+    <data name="StickyCta" xml:space="preserve">
+        <value>Descarga la app · 15 % de descuento</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>Plantas de interior y macetas a juego, con entregas en todo el Benelux desde 2019.</value>
+    </data>
+    <data name="FooterShop" xml:space="preserve">
+        <value>Tienda</value>
+    </data>
+    <data name="FooterLowLight" xml:space="preserve">
+        <value>Plantas para poca luz</value>
+    </data>
+    <data name="FooterPetSafe" xml:space="preserve">
+        <value>Plantas seguras para mascotas</value>
+    </data>
+    <data name="FooterPots" xml:space="preserve">
+        <value>Macetas y jardineras</value>
+    </data>
+    <data name="FooterGiftCards" xml:space="preserve">
+        <value>Tarjetas regalo</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>Acerca de Fernhouse</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Cómo un invernadero alquilado a las afueras de Aalsmeer se convirtió en una tienda de plantas que primero te pregunta por tu luz.</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>Empezamos Fernhouse en un invernadero alquilado a las afueras de Aalsmeer, porque comprar una planta no debería ser una apuesta.</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>Por qué empezamos</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>A Noor se le habían muerto cuatro plantas en un año y le preguntó a un cultivador por qué. La respuesta era sencilla: no eran las plantas adecuadas para su piso, y nadie le había preguntado por la luz.</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>Fernhouse pregunta primero. Cada planta que enviamos se ha cultivado para hogares como el tuyo, se revisa a mano y llega con un plan para mantenerla con vida.</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>Las personas detrás de las plantas</value>
+    </data>
+    <data name="Team1Name" xml:space="preserve">
+        <value>Noor van Dijk</value>
+    </data>
+    <data name="Team1Role" xml:space="preserve">
+        <value>Fundadora</value>
+    </data>
+    <data name="Team2Name" xml:space="preserve">
+        <value>Jesse Okafor</value>
+    </data>
+    <data name="Team2Role" xml:space="preserve">
+        <value>Jefe de cultivo</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Mina Rahimi</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>Médica de plantas</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Tom Visser</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>Entregas y embalaje</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>Habla con nosotros</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>¿Una pregunta sobre un pedido o una planta? Escríbenos y una persona te responderá en un día laborable.</value>
+    </data>
+    <data name="VisitTitle" xml:space="preserve">
+        <value>Visita el invernadero</value>
+    </data>
+    <data name="VisitBody" xml:space="preserve">
+        <value>Abierto los sábados, de 10:00 a 16:00. Legmeerdijk 313, Aalsmeer.</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>Esta página ha cambiado de maceta</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>No la hemos encontrado donde estaba. La tienda sigue justo donde la dejaste.</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>Tienda online</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>La app de una tienda de plantas, lanzada en iPhone, Android y la web: una página de producto que puedes probar, un código para el primer pedido y los datos del App Store en directo.</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>Página de producto en la portada</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>Código de descuento</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>Burbuja de chat</value>
+    </data>
+</root>

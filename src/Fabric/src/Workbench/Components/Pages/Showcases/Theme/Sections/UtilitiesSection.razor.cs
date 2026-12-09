@@ -1,10 +1,25 @@
 namespace Bit.Fabric.Workbench.Components.Pages.Showcases.Theme.Sections;
 
-/// <summary>The Utilities category: elements, icons, images, links, long presses, media queries, overlays, pull to refresh, separators, sticky parts, swipes and text.</summary>
+/// <summary>The Utilities category: code blocks, elements, embeds, icons, images, links, long presses, media queries, overlays, pull to refresh, separators, sticky parts, swipes and text.</summary>
 public partial class UtilitiesSection
 {
     /// <summary>The demo people whose avatars the circular images show, by their name's resource key.</summary>
     private static readonly string[] imagePeople = [nameof(WorkbenchStrings.DemoUserSaleh), nameof(WorkbenchStrings.DemoUserZahra), nameof(WorkbenchStrings.DemoUserYas)];
+
+    /// <summary>OpenStreetMap's embeddable map around the Amsterdam store, with a marker on it.</summary>
+    private static readonly string storeMapUrl = string.Create(CultureInfo.InvariantCulture,
+        $"https://www.openstreetmap.org/export/embed.html?bbox={ExtrasSamples.Stores[0].Longitude - 0.01}%2C{ExtrasSamples.Stores[0].Latitude - 0.005}%2C{ExtrasSamples.Stores[0].Longitude + 0.01}%2C{ExtrasSamples.Stores[0].Latitude + 0.005}&layer=mapnik&marker={ExtrasSamples.Stores[0].Latitude}%2C{ExtrasSamples.Stores[0].Longitude}");
+
+    private static readonly string orderJson = """
+        {
+          "order": "PO-1042",
+          "items": [
+            { "product": "Butter croissant", "quantity": 2 },
+            { "product": "Flat white", "quantity": 1 }
+          ],
+          "total": 10.00
+        }
+        """;
 
     private string[] orders = [];
 
@@ -14,6 +29,8 @@ public partial class UtilitiesSection
     private string pressKey = nameof(WorkbenchStrings.ThemeUtilitiesPressAndHoldHere);
 
     private string PressLabel => Localizer[nameof(WorkbenchStrings.ThemeUtilitiesPressAndHoldTheBox)];
+
+    private string StoreMapTitle => Localizer[nameof(WorkbenchStrings.ThemeUtilitiesMapOf), Localizer[ExtrasSamples.Stores[0].NameKey]];
 
     protected override void OnInitialized()
     {
