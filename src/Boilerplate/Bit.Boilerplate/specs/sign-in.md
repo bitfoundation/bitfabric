@@ -56,7 +56,8 @@ How people get an account and into it on every platform the app runs on: a passw
 
 - **Every way in but a password ends in the one-time-code sign-in.** A provider or a passkey only gets the user to a code the server makes and signs in with, so two-factor is asked whichever way they came, sessions, lockout and claims behave the same, and there is one pipeline to reason about instead of one per provider.
 - **One identifier at sign-up.** An unconfirmed second identifier would let its owner take over the account once the first is confirmed; the second one is added later in Settings. Sign-up has no user name tab, since most apps want an email or phone.
-- **A sign-up leaves no password for the owner to confirm**, so a stranger who signs up first with someone's address can't sign in once its owner confirms it.
+- **A sign-up leaves no password for the owner to confirm**, so a stranger who signs up with someone's address can't sign in once its owner signs up too or asks for a code.
+- **A stranger's sign-up that the owner only confirms from the email keeps the stranger's password, by choice.** It takes an owner who clicks, within the link's 2 minutes, an email from an app they never signed up to, then uses the account it signs them into: unlikely, and otherwise the stranger holds an empty account. A password sign-in isn't elevated either (`sessions.md`), so the stranger can't revoke the owner's sessions, change the email or phone, add a passkey, turn on two-factor or delete the account: the step-up code goes to the owner. Clearing the password on confirmation would close it, but would also take the password from everyone who signs up and confirms by the email's link.
 - **The account-exists notice goes once an hour**, so trying again doesn't turn sign-up into a way to flood someone's inbox. Codes are resent only once the last expired for the same reason.
 - **The second step never goes through the first step's channel**: a two-step sign-in takes two different methods.
 - **A reset with two-factor on takes the app's code or a recovery code.** A code by email or SMS alone would hand the account to whoever controls that inbox or number.
@@ -67,6 +68,5 @@ How people get an account and into it on every platform the app runs on: a passw
 
 ## Open questions
 
-- A stranger's sign-up that nobody else follows keeps the stranger's password once the address's owner confirms it from the email: `ConfirmEmail` doesn't clear the password the first sign-up set, so the guarantee holds only when the owner signs up too.
 - The Android, iOS, macOS and Windows apps make their passkeys on `localhost`, so any local page whose prompt the user approves can use them. Binding them to the app's own domain is not built.
 - On Android, turning a passkey on for a second account on the phone replaces the first account's there, while its row stays on the server; `PasswordlessTab` has a commented-out place to warn first.
