@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The product catalog: categories and the products in them. A project has one of two modules on it. With the Admin module, the people who run the business manage the catalog on the Categories and Products pages and follow it on the Dashboard. With the Sales module, shoppers browse it on the store's home page and each product's page, signed in or not. The sample catalog is cars: the categories are car makers, the products their models.
+The product catalog: categories and the products in them. A project has one of two modules on it. With the Admin module, the people who run the business manage the catalog on the Categories and Products pages and follow it on the Dashboard. With the Sales module, shoppers browse it on the store's home page and each product's page, signed in or not. The catalog is a sample of cars, with car makers as the categories and their models as the products. A project reshapes it, its pages and this spec to its own business.
 
 ## Requirements
 
@@ -22,7 +22,7 @@ The product catalog: categories and the products in them. A project has one of t
   - Acceptance: deleting a category that still has products is refused with a message saying why, and the database refuses it too, so its products never go with it. A name typed in the dialog stays when the admin clicks outside it or presses back. After an edit the list shows the real product count.
 - **The Products page** lists the products by name with their category and price, sorts and filters by column, and deletes a product after confirmation.
 <!--#if (database == "PostgreSQL" || database == "SqlServer")-->
-  - Its search box finds products by meaning (below).
+  - Its search box finds products by meaning (`search.md`).
 <!--#else-->
   - Its search box finds products whose name holds the words.
 <!--#endif-->
@@ -53,17 +53,6 @@ The product catalog: categories and the products in them. A project has one of t
 - **The store follows the address.** A shopper who isn't signed in sees the store of the address they opened, by its domain or sub domain, or else the default tenant's (`tenants.md`).
 <!--#endif-->
 <!--#endif-->
-<!--#if (database == "PostgreSQL" || database == "SqlServer")-->
-- **Search by meaning** (`ProductEmbeddingService`) is off as shipped, and `AppDbContext.IsEmbeddingEnabled` with a migration turns it on. Each product saved then gets a vector blended from its short number, name, description, picture's alt text and category. A search returns the products closer than 0.65 in cosine distance, closest first, whatever order the list asks for.
-<!--#if (module == "Admin")-->
-  - The Products page's search box uses it.
-<!--#elif (module == "Sales" && signalR == true)-->
-  - The AI chat's product recommendations use it (`ai-chat.md`).
-<!--#endif-->
-  - It needs an embedding generator: OpenAI-compatible once `AI:OpenAI:EmbeddingApiKey` is set, else the Hugging Face endpoint `AI:HuggingFace:EmbeddingEndpoint`. The vector column's size matches the model: 384 for the local `BAAI/bge-small-en-v1.5`, 1536 for `text-embedding-3-small`.
-  - With it off, a search in Development matches names holding the words, and anywhere else fails.
-  - Acceptance: with it on, a product saved is found by a search in other words than its name, and a save fails while the generator doesn't answer. The sample products, seeded without vectors, are found only once saved again.
-<!--#endif-->
 
 ## Decisions
 
@@ -79,10 +68,6 @@ The product catalog: categories and the products in them. A project has one of t
 <!--#if (module == "Sales")-->
 - **A product's address uses its short number**, a friendlier address than its id.
 - **A shared product always has a picture.** Several link previews draw a broken image rather than fall back, so a product without one shares the placeholder.
-<!--#endif-->
-<!--#if (database == "PostgreSQL" || database == "SqlServer")-->
-- **Search by meaning is more than a product list needs.** Of the four ways the code lists, plain matching, the database's full-text search, vectors and a hybrid of the two, it implements vectors, as a working example for data that needs them: long texts, several languages, synonyms.
-- **With embeddings off, search outside Development fails loudly.** A server with them off or with no generator is misconfigured, and quietly worse results are what nobody notices.
 <!--#endif-->
 
 ## Open questions
