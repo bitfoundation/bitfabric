@@ -165,6 +165,58 @@ public class TrustTests
     }
 
     [TestMethod]
+    public void VsCode_Should_TrustBitfabricCo_KeepingTheDomainsTheUserTrusted()
+    {
+        using var host = new TestHost();
+        host.Runner.Executables["code"] = typeof(TrustTests).Assembly.Location;
+        var context = new TrustContext(host.Environment, host.Runner) { IsVsCodeRunning = () => false };
+        var stable = VsCodeTrust.LegacyStores(host.Environment)[0];
+        var insiders = VsCodeTrust.LegacyStores(host.Environment)[1];
+
+        new VsCodeTrust().Trust(context, ProjectFolder(host));
+
+        CollectionAssert.AreEqual(new[] { VsCodeTrust.TrustedSite }, TrustedDomains(stable));
+        Assert.IsFalse(File.Exists(insiders));
+
+        Directory.CreateDirectory(Path.GetDirectoryName(insiders)!);
+        File.Copy(stable, insiders);
+        SetItem(insiders, VsCodeTrust.TrustedDomainsKey, """["*.trycloudflare.com"]""");
+        SetItem(insiders, "http.linkProtectionTrustedDomainsContent", "// the user's own list");
+
+        new VsCodeTrust().Trust(context, ProjectFolder(host));
+        new VsCodeTrust().Trust(context, ProjectFolder(host));
+
+        CollectionAssert.AreEqual(new[] { "*.trycloudflare.com", VsCodeTrust.TrustedSite }, TrustedDomains(insiders));
+        CollectionAssert.AreEqual(new[] { VsCodeTrust.TrustedSite }, TrustedDomains(stable));
+        Assert.IsNull(Item(insiders, "http.linkProtectionTrustedDomainsContent"));
+        Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+    }
+
+    private static string[] TrustedDomains(string store)
+        => [.. System.Text.Json.Nodes.JsonNode.Parse(Item(store, VsCodeTrust.TrustedDomainsKey)!)!.AsArray().Select(d => d!.GetValue<string>())];
+
+    private static string? Item(string store, string key)
+    {
+        using var connection = new Microsoft.Data.Sqlite.SqliteConnection($"Data Source={store};Pooling=False");
+        connection.Open();
+        using var command = connection.CreateCommand();
+        command.CommandText = "SELECT value FROM ItemTable WHERE key = $key";
+        command.Parameters.AddWithValue("$key", key);
+        return command.ExecuteScalar() as string;
+    }
+
+    private static void SetItem(string store, string key, string value)
+    {
+        using var connection = new Microsoft.Data.Sqlite.SqliteConnection($"Data Source={store};Pooling=False");
+        connection.Open();
+        using var command = connection.CreateCommand();
+        command.CommandText = "INSERT OR REPLACE INTO ItemTable (key, value) VALUES ($key, $value)";
+        command.Parameters.AddWithValue("$key", key);
+        command.Parameters.AddWithValue("$value", value);
+        command.ExecuteNonQuery();
+    }
+
+    [TestMethod]
     public void CopilotCli_Should_AddTheFolderOnceAndRespectTrustedParents()
     {
         using var host = new TestHost();

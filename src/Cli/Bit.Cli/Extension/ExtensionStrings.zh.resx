@@ -52,9 +52,6 @@
   <data name="Show more" xml:space="preserve">
     <value>显示更多</value>
   </data>
-  <data name="To install {0}, {1}, {2} or {3}, press Show more." xml:space="preserve">
-    <value>要安装 {0}、{1}、{2} 或 {3}，请点“显示更多”。</value>
-  </data>
   <data name="Ask your AI" xml:space="preserve">
     <value>问问你的 AI</value>
   </data>
@@ -105,12 +102,6 @@
   </data>
   <data name="Next slide" xml:space="preserve">
     <value>下一张</value>
-  </data>
-  <data name="This is VS Code, where you'll build {0} with AI" xml:space="preserve">
-    <value>这是 VS Code，你将在这里用 AI 构建 {0}</value>
-  </data>
-  <data name="VS Code is the free editor most software teams use every day, and the one AI tools are made for: Anthropic, OpenAI and GitHub each publish an official extension for it. bit set up what your project needs and opened it here, so your AI works right next to your app." xml:space="preserve">
-    <value>VS Code 是大多数软件团队每天都在用的免费编辑器，也是 AI 工具专门支持的编辑器：Anthropic、OpenAI 和 GitHub 都为它发布了官方扩展。bit 已经装好了你的项目需要的一切，并在这里打开了它，让你的 AI 就在你的应用旁边工作。</value>
   </data>
   <data name="Your app's files" xml:space="preserve">
     <value>你的应用文件</value>
@@ -205,9 +196,6 @@
   <data name="This project has no license yet." xml:space="preserve">
     <value>这个项目还没有许可证。</value>
   </data>
-  <data name="Get its license before then: sign in on bitfabric.co, and it's made for this project." xml:space="preserve">
-    <value>请在此之前获取许可证：在 bitfabric.co 登录，即可为这个项目生成许可证。</value>
-  </data>
   <data name="Renew it before then on bitfabric.co." xml:space="preserve">
     <value>请在此之前到 bitfabric.co 续期。</value>
   </data>
@@ -216,15 +204,6 @@
   </data>
   <data name="bit's commands stop until it's renewed. Renew it on bitfabric.co." xml:space="preserve">
     <value>续期之前，bit 的命令会停止运行。请到 bitfabric.co 续期。</value>
-  </data>
-  <data name="bit's commands stop until it has its license. Sign in on bitfabric.co, and it's made for this project." xml:space="preserve">
-    <value>在项目获得许可证之前，bit 的命令会停止运行。在 bitfabric.co 登录，即可为这个项目生成许可证。</value>
-  </data>
-  <data name="Renew it, free" xml:space="preserve">
-    <value>免费续期</value>
-  </data>
-  <data name="Get its free license" xml:space="preserve">
-    <value>获取免费许可证</value>
   </data>
   <data name="Settings" xml:space="preserve">
     <value>设置</value>
@@ -249,15 +228,6 @@
   </data>
   <data name="Larger" xml:space="preserve">
     <value>放大</value>
-  </data>
-  <data name="Save files as they change" xml:space="preserve">
-    <value>文件改动时自动保存</value>
-  </data>
-  <data name="Wrap long lines, so files read without scrolling sideways" xml:space="preserve">
-    <value>长行自动换行，看文件不用左右滚动</value>
-  </data>
-  <data name="All of VS Code's settings" xml:space="preserve">
-    <value>VS Code 的全部设置</value>
   </data>
   <data name="Language of these pages" xml:space="preserve">
     <value>这些页面的语言</value>
@@ -603,5 +573,35 @@
   </data>
   <data name="fixed, and the test passes now" xml:space="preserve">
     <value>已修复，测试现在通过了</value>
+  </data>
+  <data name="To install {0}, {1}, {2}, {3} or {4}, press Show more." xml:space="preserve">
+    <value>要安装 {0}、{1}、{2}、{3} 或 {4}，请点“显示更多”。</value>
+  </data>
+  <data name="Signs in with your Kilo account, or an AI provider's key." xml:space="preserve">
+    <value>使用你的 Kilo 账号或某个 AI 服务商的密钥登录。</value>
+  </data>
+  <data name="From bit Fabric" xml:space="preserve">
+    <value>来自 bit Fabric</value>
+  </data>
+  <data name="Get its license" xml:space="preserve">
+    <value>获取许可证</value>
+  </data>
+  <data name="Renew its license" xml:space="preserve">
+    <value>续期许可证</value>
+  </data>
+  <data name="After that, {0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it before then by signing in on bitfabric.co." xml:space="preserve">
+    <value>之后 {0} 仍会继续运行，但添加功能、修复错误或发布新版本都需要它的许可证。请在此之前登录 bitfabric.co 获取。</value>
+  </data>
+  <data name="{0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it by signing in on bitfabric.co." xml:space="preserve">
+    <value>{0} 仍会继续运行，但添加功能、修复错误或发布新版本都需要它的许可证。登录 bitfabric.co 即可获取。</value>
+  </data>
+  <data name="It's free if {0} is your first project with bit Fabric." xml:space="preserve">
+    <value>如果 {0} 是你用 bit Fabric 做的第一个项目，许可证就是免费的。</value>
+  </data>
+  <data name="Why {0} opened in VS Code" xml:space="preserve">
+    <value>为什么 {0} 在 VS Code 中打开</value>
+  </data>
+  <data name="Microsoft Visual Studio Code, known as VS Code, is where every AI agent has its official, dedicated extension. bit set up what your project needs and opened it here, so your AI works right next to your app." xml:space="preserve">
+    <value>Microsoft Visual Studio Code（简称 VS Code）是每个 AI 智能体都推出了官方专属扩展的地方。bit 已为你的项目准备好所需的一切并在这里打开，让你的 AI 就在你的应用旁边工作。</value>
   </data>
 </root>

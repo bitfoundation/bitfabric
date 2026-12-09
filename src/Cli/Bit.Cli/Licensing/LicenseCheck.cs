@@ -114,24 +114,24 @@ public sealed class LicenseCheck(CliServices cli)
         if (license.IsTrial)
         {
             if (Now >= license.Expires)
-                return new(license, true, [.. lines, new("The project's trial has ended. Get its free license:", Link: true)]);
+                return new(license, true, [.. lines, new("The project's trial has ended. Get its license (free for your first project with bit Fabric):", Link: true)]);
 
             if (Now - license.Issued >= QuietTrial)
             {
-                lines.Add(new($"The project's trial ends {In(license.Expires)}, on {expires}. Get its free license:", Link: true));
+                lines.Add(new($"The project's trial ends {In(license.Expires)}, on {expires}. Get its license (free for your first project with bit Fabric):", Link: true));
             }
         }
         else if (Now >= license.Expires + Grace)
         {
-            return new(license, true, [.. lines, new($"The project's license ended on {expires}. Renew it, free:", Link: true)]);
+            return new(license, true, [.. lines, new($"The project's license ended on {expires}. Renew it (free for your first project with bit Fabric):", Link: true)]);
         }
         else if (Now >= license.Expires)
         {
-            lines.Add(new($"The project's license ended on {expires}, and bit keeps working until {Day(license.Expires + Grace)}. Renew it, free:", Link: true));
+            lines.Add(new($"The project's license ended on {expires}, and bit keeps working until {Day(license.Expires + Grace)}. Renew it (free for your first project with bit Fabric):", Link: true));
         }
         else if (Now >= license.Expires - RenewalNotice)
         {
-            lines.Add(new($"The project's license ends {In(license.Expires)}, on {expires}. Renew it, free:", Link: true));
+            lines.Add(new($"The project's license ends {In(license.Expires)}, on {expires}. Renew it (free for your first project with bit Fabric):", Link: true));
         }
 
         return new(license, false, lines);

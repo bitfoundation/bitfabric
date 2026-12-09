@@ -45,6 +45,7 @@
         <PackageReference Include="Bit.Belemetry" Version="11.1.0-pre-02" />
         <PackageReference Include="Bit.BlazorUI" Version="11.1.0-pre-02" />
         <PackageReference Include="Bit.BlazorUI.Icons" Version="11.1.0-pre-02" />
+        <PackageReference Include="Bit.BlazorUI.Extras" Version="11.1.0-pre-02" />
     </ItemGroup>
 
     <ItemGroup>

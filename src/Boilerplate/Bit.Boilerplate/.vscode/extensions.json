@@ -3,7 +3,6 @@
         "ms-dotnettools.csharp",
         "openai.chatgpt",
         "EditorConfig.EditorConfig",
-        "microsoft-aspire.aspire-vscode",
         "ms-vscode-remote.remote-containers",
         "ms-dotnettools.blazorwasm-companion",
         "ms-dotnettools.vscode-dotnet-runtime"

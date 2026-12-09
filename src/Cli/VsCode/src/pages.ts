@@ -121,30 +121,38 @@ function shell(webview: vscode.Webview, page: string): string {
 html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: transparent; }
 iframe { display: block; width: 100%; height: 100vh; border: 0; visibility: hidden; }
 iframe.loaded { visibility: visible; }
-#starting { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+#starting { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 24px; box-sizing: border-box;
+    font-family: var(--vscode-font-family, system-ui, sans-serif); color: var(--vscode-foreground); text-align: center; opacity: 0; animation: appear 0.3s ease-out 0.2s forwards; }
 #starting.gone { display: none; }
-.grid { position: relative; width: 80px; height: 80px; }
-.grid i { position: absolute; width: 16px; height: 16px; border-radius: 50%; background: var(--vscode-progressBar-background, var(--vscode-textLink-foreground, #1276c6)); animation: blink 1.2s linear infinite; }
-.grid i:nth-child(1) { top: 8px; left: 8px; animation-delay: 0s; }
-.grid i:nth-child(2) { top: 8px; left: 32px; animation-delay: -0.4s; }
-.grid i:nth-child(3) { top: 8px; left: 56px; animation-delay: -0.8s; }
-.grid i:nth-child(4) { top: 32px; left: 8px; animation-delay: -0.4s; }
-.grid i:nth-child(5) { top: 32px; left: 32px; animation-delay: -0.8s; }
-.grid i:nth-child(6) { top: 32px; left: 56px; animation-delay: -1.2s; }
-.grid i:nth-child(7) { top: 56px; left: 8px; animation-delay: -0.8s; }
-.grid i:nth-child(8) { top: 56px; left: 32px; animation-delay: -1.2s; }
-.grid i:nth-child(9) { top: 56px; left: 56px; animation-delay: -1.6s; }
-@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
-@media (prefers-reduced-motion: reduce) { .grid i { animation: none; } }
+.grid { position: relative; width: 56px; height: 56px; flex: none; }
+.grid i { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--vscode-progressBar-background, var(--vscode-textLink-foreground, #1276c6)); animation: blink 1.2s linear infinite; }
+.grid i:nth-child(1) { top: 4px; left: 4px; animation-delay: 0s; }
+.grid i:nth-child(2) { top: 4px; left: 22px; animation-delay: -0.4s; }
+.grid i:nth-child(3) { top: 4px; left: 40px; animation-delay: -0.8s; }
+.grid i:nth-child(4) { top: 22px; left: 4px; animation-delay: -0.4s; }
+.grid i:nth-child(5) { top: 22px; left: 22px; animation-delay: -0.8s; }
+.grid i:nth-child(6) { top: 22px; left: 40px; animation-delay: -1.2s; }
+.grid i:nth-child(7) { top: 40px; left: 4px; animation-delay: -0.8s; }
+.grid i:nth-child(8) { top: 40px; left: 22px; animation-delay: -1.2s; }
+.grid i:nth-child(9) { top: 40px; left: 40px; animation-delay: -1.6s; }
+.words { display: flex; flex-direction: column; gap: 6px; max-width: 300px; }
+.title { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.01em; }
+.hint { margin: 0; font-size: 12px; line-height: 1.5; color: var(--vscode-descriptionForeground); text-wrap: balance; opacity: 0; transition: opacity 0.4s ease-out; }
+.hint.shown { opacity: 1; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes appear { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .grid i, #starting { animation: none; opacity: 1; } .hint { transition: none; } }
 </style>
 </head>
 <body>
-<div id="starting" role="status" aria-label="${escape(vscode.l10n.t('Starting bit…'))}"><div class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div id="starting" role="status"><div class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="words"><p class="title">${escape(vscode.l10n.t('bit is loading…'))}</p><p class="hint" id="hint">${escape(vscode.l10n.t('The first start after installing or updating bit takes a little longer.'))}</p></div></div>
 <iframe id="page" title="bit" allow="clipboard-write"></iframe>
 <script nonce="${nonce}">
 const vscode = acquireVsCodeApi();
 const frame = document.getElementById('page');
 const page = ${JSON.stringify(page)};
+setTimeout(() => document.getElementById('hint').classList.add('shown'), 6000);
 
 function theme() {
     const vars = {};

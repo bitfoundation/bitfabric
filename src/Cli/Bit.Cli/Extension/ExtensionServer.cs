@@ -60,6 +60,7 @@ public static class ExtensionServer
 
         builder.Services.AddRazorComponents().AddInteractiveServerComponents();
         builder.Services.AddBitBlazorUIServices();
+        builder.Services.AddBitBlazorUIExtrasServices();
         builder.Services.AddLocalization();
         builder.Services.AddAntiforgery(antiforgery => antiforgery.SuppressXFrameOptionsHeader = true);
         builder.Services.AddDataProtection().UseEphemeralDataProtectionProvider();
@@ -69,6 +70,7 @@ public static class ExtensionServer
         builder.Services.AddSingleton(new HttpClient());
         builder.Services.AddSingleton<WorkbenchFinder>();
         builder.Services.AddSingleton<ExtensionLicense>();
+        builder.Services.AddSingleton<ExtensionAnnouncement>();
         builder.Services.AddScoped<ExtensionActions>();
 
         await using var app = builder.Build();

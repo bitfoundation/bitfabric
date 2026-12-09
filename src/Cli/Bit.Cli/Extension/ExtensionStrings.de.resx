@@ -52,9 +52,6 @@
   <data name="Show more" xml:space="preserve">
     <value>Mehr anzeigen</value>
   </data>
-  <data name="To install {0}, {1}, {2} or {3}, press Show more." xml:space="preserve">
-    <value>Um {0}, {1}, {2} oder {3} zu installieren, klicken Sie auf „Mehr anzeigen“.</value>
-  </data>
   <data name="Ask your AI" xml:space="preserve">
     <value>Fragen Sie Ihre KI</value>
   </data>
@@ -105,12 +102,6 @@
   </data>
   <data name="Next slide" xml:space="preserve">
     <value>Nächste Folie</value>
-  </data>
-  <data name="This is VS Code, where you'll build {0} with AI" xml:space="preserve">
-    <value>Das ist VS Code, wo Sie {0} mit KI bauen</value>
-  </data>
-  <data name="VS Code is the free editor most software teams use every day, and the one AI tools are made for: Anthropic, OpenAI and GitHub each publish an official extension for it. bit set up what your project needs and opened it here, so your AI works right next to your app." xml:space="preserve">
-    <value>VS Code ist der kostenlose Editor, den die meisten Softwareteams jeden Tag nutzen, und der, für den KI-Tools gemacht sind: Anthropic, OpenAI und GitHub veröffentlichen jeweils eine offizielle Erweiterung dafür. bit hat eingerichtet, was Ihr Projekt braucht, und es hier geöffnet, damit Ihre KI direkt neben Ihrer App arbeitet.</value>
   </data>
   <data name="Your app's files" xml:space="preserve">
     <value>Die Dateien Ihrer App</value>
@@ -205,9 +196,6 @@
   <data name="This project has no license yet." xml:space="preserve">
     <value>Dieses Projekt hat noch keine Lizenz.</value>
   </data>
-  <data name="Get its license before then: sign in on bitfabric.co, and it's made for this project." xml:space="preserve">
-    <value>Holen Sie sich die Lizenz vorher: Melden Sie sich bei bitfabric.co an, dann wird sie für dieses Projekt erstellt.</value>
-  </data>
   <data name="Renew it before then on bitfabric.co." xml:space="preserve">
     <value>Verlängern Sie sie vorher auf bitfabric.co.</value>
   </data>
@@ -216,15 +204,6 @@
   </data>
   <data name="bit's commands stop until it's renewed. Renew it on bitfabric.co." xml:space="preserve">
     <value>Die Befehle von bit stoppen, bis sie verlängert ist. Verlängern Sie sie auf bitfabric.co.</value>
-  </data>
-  <data name="bit's commands stop until it has its license. Sign in on bitfabric.co, and it's made for this project." xml:space="preserve">
-    <value>Die Befehle von bit stoppen, bis das Projekt seine Lizenz hat. Melden Sie sich bei bitfabric.co an, dann wird sie für dieses Projekt erstellt.</value>
-  </data>
-  <data name="Renew it, free" xml:space="preserve">
-    <value>Kostenlos verlängern</value>
-  </data>
-  <data name="Get its free license" xml:space="preserve">
-    <value>Kostenlose Lizenz holen</value>
   </data>
   <data name="Settings" xml:space="preserve">
     <value>Einstellungen</value>
@@ -249,15 +228,6 @@
   </data>
   <data name="Larger" xml:space="preserve">
     <value>Größer</value>
-  </data>
-  <data name="Save files as they change" xml:space="preserve">
-    <value>Dateien speichern, sobald sie sich ändern</value>
-  </data>
-  <data name="Wrap long lines, so files read without scrolling sideways" xml:space="preserve">
-    <value>Lange Zeilen umbrechen, damit sich Dateien ohne seitliches Scrollen lesen lassen</value>
-  </data>
-  <data name="All of VS Code's settings" xml:space="preserve">
-    <value>Alle Einstellungen von VS Code</value>
   </data>
   <data name="Language of these pages" xml:space="preserve">
     <value>Sprache dieser Seiten</value>
@@ -603,5 +573,35 @@
   </data>
   <data name="fixed, and the test passes now" xml:space="preserve">
     <value>behoben, und der Test läuft jetzt durch</value>
+  </data>
+  <data name="To install {0}, {1}, {2}, {3} or {4}, press Show more." xml:space="preserve">
+    <value>Um {0}, {1}, {2}, {3} oder {4} zu installieren, klicken Sie auf „Mehr anzeigen“.</value>
+  </data>
+  <data name="Signs in with your Kilo account, or an AI provider's key." xml:space="preserve">
+    <value>Anmeldung mit Ihrem Kilo-Konto oder dem Schlüssel eines KI-Anbieters.</value>
+  </data>
+  <data name="From bit Fabric" xml:space="preserve">
+    <value>Von bit Fabric</value>
+  </data>
+  <data name="Get its license" xml:space="preserve">
+    <value>Lizenz holen</value>
+  </data>
+  <data name="Renew its license" xml:space="preserve">
+    <value>Lizenz verlängern</value>
+  </data>
+  <data name="After that, {0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it before then by signing in on bitfabric.co." xml:space="preserve">
+    <value>Danach läuft {0} weiter, aber um eine Funktion hinzuzufügen, einen Fehler zu beheben oder eine neue Version zu veröffentlichen, braucht es seine Lizenz. Holen Sie sie vorher, indem Sie sich bei bitfabric.co anmelden.</value>
+  </data>
+  <data name="{0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it by signing in on bitfabric.co." xml:space="preserve">
+    <value>{0} läuft weiter, aber um eine Funktion hinzuzufügen, einen Fehler zu beheben oder eine neue Version zu veröffentlichen, braucht es seine Lizenz. Holen Sie sie, indem Sie sich bei bitfabric.co anmelden.</value>
+  </data>
+  <data name="It's free if {0} is your first project with bit Fabric." xml:space="preserve">
+    <value>Sie ist kostenlos, wenn {0} Ihr erstes Projekt mit bit Fabric ist.</value>
+  </data>
+  <data name="Why {0} opened in VS Code" xml:space="preserve">
+    <value>Warum sich {0} in VS Code geöffnet hat</value>
+  </data>
+  <data name="Microsoft Visual Studio Code, known as VS Code, is where every AI agent has its official, dedicated extension. bit set up what your project needs and opened it here, so your AI works right next to your app." xml:space="preserve">
+    <value>Microsoft Visual Studio Code, bekannt als VS Code, ist der Ort, für den jeder KI-Agent seine offizielle, eigene Erweiterung hat. bit hat eingerichtet, was Ihr Projekt braucht, und es hier geöffnet, damit Ihre KI direkt neben Ihrer App arbeitet.</value>
   </data>
 </root>

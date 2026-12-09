@@ -56,16 +56,16 @@ public partial class LicenseBanner
 
     private string BodyOf(LicenseNotice notice) => notice.Kind switch
     {
-        LicenseNoticeKind.TrialEnding => L["Get its license before then: sign in on bitfabric.co, and it's made for this project."],
+        LicenseNoticeKind.TrialEnding => L["After that, {0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it before then by signing in on bitfabric.co.", Project.Name],
         LicenseNoticeKind.LicenseEnding => L["Renew it before then on bitfabric.co."],
         LicenseNoticeKind.LicenseInGrace => L["bit keeps working until {0}. Renew it on bitfabric.co.", Day(notice.WorksUntil)],
         LicenseNoticeKind.LicenseEnded => L["bit's commands stop until it's renewed. Renew it on bitfabric.co."],
-        _ => L["bit's commands stop until it has its license. Sign in on bitfabric.co, and it's made for this project."]
+        _ => L["{0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it by signing in on bitfabric.co.", Project.Name]
     };
 
     private string ButtonOf(LicenseNotice notice) => notice.Kind is LicenseNoticeKind.LicenseEnding or LicenseNoticeKind.LicenseInGrace or LicenseNoticeKind.LicenseEnded
-        ? L["Renew it, free"]
-        : L["Get its free license"];
+        ? L["Renew its license"]
+        : L["Get its license"];
 
     public override void Dispose()
     {

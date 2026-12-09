@@ -1,6 +1,7 @@
 {
     "Copied. Paste it into your AI's chat and press Enter.": "已複製。貼到你的 AI 聊天中，然後按 Enter。",
-    "Starting bit…": "正在啟動 bit…",
+    "bit is loading…": "bit 正在載入…",
+    "The first start after installing or updating bit takes a little longer.": "安裝或更新 bit 後的首次啟動會稍慢一些。",
     "Upgrade this project to the newest version of its template, keeping our own changes.": "把這個專案升級到它的範本的最新版本，保留我們自己的修改。",
     "Try again": "重試",
     "This page needs a newer bit": "此頁面需要較新版本的 bit",

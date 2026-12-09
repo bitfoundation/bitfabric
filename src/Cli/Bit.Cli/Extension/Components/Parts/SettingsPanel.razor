@@ -34,11 +34,6 @@
                     <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.ZoomIn" IconOnly Title="@L["Larger"]" Disabled="State.ZoomLevel >= MaxZoom" OnClick="() => ZoomAsync(1)">@L["Larger"]</BitButton>
                 </div>
             </div>
-
-            <BitToggle Label="@L["Save files as they change"]" Value="IsAutoSaving" ValueChanged="SetAutoSave" />
-            <BitToggle Label="@L["Wrap long lines, so files read without scrolling sideways"]" Value="IsWrapping" ValueChanged="SetWordWrap" />
-
-            <BitButton Variant="BitVariant.Text" IconName="@BitIconName.Settings" OnClick="() => Actions.RunCommandAsync(OpenSettings)">@L["All of VS Code's settings"]</BitButton>
         </div>
 
         <div class="group">

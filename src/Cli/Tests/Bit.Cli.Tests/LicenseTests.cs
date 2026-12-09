@@ -192,9 +192,9 @@ public class LicenseTests
     [TestMethod]
     [DataRow(1, CommandRan, null)]
     [DataRow(13, CommandRan, null)]
-    [DataRow(20, CommandRan, "The project's trial ends in 11 days, on 1 December 2026. Get its free license: https://bitfabric.co/license?")]
-    [DataRow(29, CommandRan, "The project's trial ends in 2 days, on 1 December 2026. Get its free license: https://bitfabric.co/license?")]
-    [DataRow(31, CliApp.ExitFailed, "The project's trial has ended. Get its free license: https://bitfabric.co/license?")]
+    [DataRow(20, CommandRan, "The project's trial ends in 11 days, on 1 December 2026. Get its license (free for your first project with bit Fabric): https://bitfabric.co/license?")]
+    [DataRow(29, CommandRan, "The project's trial ends in 2 days, on 1 December 2026. Get its license (free for your first project with bit Fabric): https://bitfabric.co/license?")]
+    [DataRow(31, CliApp.ExitFailed, "The project's trial has ended. Get its license (free for your first project with bit Fabric): https://bitfabric.co/license?")]
     public async Task ATrial_Should_BeSilentForTwoWeeks_ThenSayWhenItEnds_ThenStop(int day, int exitCode, string? said)
     {
         if (await GitIdentity.GitAvailableAsync() is false)
@@ -217,9 +217,9 @@ public class LicenseTests
 
     [TestMethod]
     [DataRow(300, CommandRan, null)]
-    [DataRow(340, CommandRan, "The project's license ends in 26 days, on 1 November 2027. Renew it, free: https://bitfabric.co/license?")]
-    [DataRow(370, CommandRan, "The project's license ended on 1 November 2027, and bit keeps working until 15 November 2027. Renew it, free: https://bitfabric.co/license?")]
-    [DataRow(380, CliApp.ExitFailed, "The project's license ended on 1 November 2027. Renew it, free: https://bitfabric.co/license?")]
+    [DataRow(340, CommandRan, "The project's license ends in 26 days, on 1 November 2027. Renew it (free for your first project with bit Fabric): https://bitfabric.co/license?")]
+    [DataRow(370, CommandRan, "The project's license ended on 1 November 2027, and bit keeps working until 15 November 2027. Renew it (free for your first project with bit Fabric): https://bitfabric.co/license?")]
+    [DataRow(380, CliApp.ExitFailed, "The project's license ended on 1 November 2027. Renew it (free for your first project with bit Fabric): https://bitfabric.co/license?")]
     public async Task AFreeLicense_Should_SayWhenItEnds_AndKeepWorkingTwoWeeksAfter(int day, int exitCode, string? said)
     {
         if (await GitIdentity.GitAvailableAsync() is false)
@@ -628,7 +628,7 @@ public class LicenseTests
 
         Assert.AreEqual(variable is not null, project.Host.Environment.IsCI);
         Assert.AreEqual(CliApp.ExitFailed, await project.Host.RunAsync(aCommand), project.Host.Output);
-        StringAssert.Contains(project.Host.Output, "The project's trial has ended. Get its free license: https://bitfabric.co/license?");
+        StringAssert.Contains(project.Host.Output, "The project's trial has ended. Get its license (free for your first project with bit Fabric): https://bitfabric.co/license?");
     }
 
     /// <summary>

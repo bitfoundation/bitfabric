@@ -16,7 +16,7 @@ public partial class AiPicker
         get
         {
             var names = AiCatalog.All.Where(ai => ai.IsMore).Select(ai => (object)$"<b>{WebUtility.HtmlEncode(ai.Name)}</b>").ToArray();
-            return new MarkupString(string.Format(WebUtility.HtmlEncode(L["To install {0}, {1}, {2} or {3}, press Show more."]), names));
+            return new MarkupString(string.Format(WebUtility.HtmlEncode(L["To install {0}, {1}, {2}, {3} or {4}, press Show more."]), names));
         }
     }
 

@@ -155,12 +155,6 @@ public sealed record VsCodeState
     /// <summary>The name of the color theme, VS Code's <c>workbench.colorTheme</c>.</summary>
     public string? ColorTheme { get; init; }
 
-    /// <summary>VS Code's <c>files.autoSave</c>: off, afterDelay, onFocusChange or onWindowChange.</summary>
-    public string AutoSave { get; init; } = "off";
-
-    /// <summary>VS Code's <c>editor.wordWrap</c>: off, on, wordWrapColumn or bounded.</summary>
-    public string WordWrap { get; init; } = "off";
-
     /// <summary>Whether the state came from the extension, rather than being the defaults before its first message.</summary>
     public bool IsKnown { get; init; }
 

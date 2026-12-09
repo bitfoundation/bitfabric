@@ -23,7 +23,7 @@
                     @L["Each is the official extension, made by the company behind the AI. Pick the one you have an account with; you can switch any time."]
                     @if (Project.PickedAi is null && Ai is { } ai)
                     {
-                        <text> @L["Until you pick, Ask uses {0}.", ai.Name]</text>
+                        @(" ")@L["Until you pick, Ask uses {0}.", ai.Name]
                     }
                 </p>
             }

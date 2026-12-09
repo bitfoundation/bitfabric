@@ -112,14 +112,12 @@ function findProject(): string | undefined {
         .find(found => found !== undefined);
 }
 
-/** The commands bit's pages may run: the pickers VS Code has for its own language, theme and settings. */
-const allowedCommands = new Set(['workbench.action.configureLocale', 'workbench.action.selectTheme', 'workbench.action.openSettings']);
+/** The commands bit's pages may run: the pickers VS Code has for its own language and theme. */
+const allowedCommands = new Set(['workbench.action.configureLocale', 'workbench.action.selectTheme']);
 
 /** The settings bit's pages may change, each with the values it takes. */
 const allowedSettings: Record<string, (value: unknown) => boolean> = {
     'window.zoomLevel': value => typeof value === 'number' && value >= -8 && value <= 8,
-    'files.autoSave': value => value === 'off' || value === 'afterDelay',
-    'editor.wordWrap': value => value === 'off' || value === 'on',
     'chat.disableAIFeatures': value => typeof value === 'boolean'
 };
 
@@ -141,9 +139,7 @@ function state(): object {
         remoteName: vscode.env.remoteName ?? null,
         extensions: vscode.extensions.all.map(e => e.id.toLowerCase()),
         zoomLevel: vscode.workspace.getConfiguration().get<number>('window.zoomLevel') ?? 0,
-        colorTheme: vscode.workspace.getConfiguration().get<string>('workbench.colorTheme') ?? null,
-        autoSave: vscode.workspace.getConfiguration().get<string>('files.autoSave') ?? 'off',
-        wordWrap: vscode.workspace.getConfiguration().get<string>('editor.wordWrap') ?? 'off'
+        colorTheme: vscode.workspace.getConfiguration().get<string>('workbench.colorTheme') ?? null
     };
 }
 

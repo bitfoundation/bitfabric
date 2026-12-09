@@ -8,9 +8,6 @@ public partial class SettingsPanel
 {
     private const string ConfigureLocale = "workbench.action.configureLocale";
     private const string SelectTheme = "workbench.action.selectTheme";
-    private const string OpenSettings = "workbench.action.openSettings";
-    private const string AutoSave = "files.autoSave";
-    private const string WordWrap = "editor.wordWrap";
     private const string ZoomLevel = "window.zoomLevel";
     private const double MinZoom = -3;
     private const double MaxZoom = 5;
@@ -54,14 +51,6 @@ public partial class SettingsPanel
     private string ZoomPercent => (Math.Pow(1.2, State.ZoomLevel)).ToString("P0", CultureInfo.CurrentCulture);
 
     private Task ZoomAsync(int step) => Actions.ChangeSettingAsync(ZoomLevel, step == 0 ? 0 : Math.Clamp(Math.Round(State.ZoomLevel) + step, MinZoom, MaxZoom));
-
-    private bool IsAutoSaving => State.AutoSave is not "off";
-
-    private bool IsWrapping => State.WordWrap is not "off";
-
-    private Task SetAutoSave(bool on) => Actions.ChangeSettingAsync(AutoSave, on ? "afterDelay" : "off");
-
-    private Task SetWordWrap(bool on) => Actions.ChangeSettingAsync(WordWrap, on ? "on" : "off");
 
     private void Toggle(bool on)
     {

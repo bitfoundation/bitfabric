@@ -56,6 +56,8 @@ const ways: Record<string, AiWay> = {
     'openai.chatgpt': { open: ['chatgpt.newCodexPanel', 'chatgpt.newChat', 'chatgpt.openSidebar'] },
     'google.geminicodeassist': { open: ['geminicodeassist.chat.new'] },
     'saoudrizwan.claude-dev': { open: ['cline.plusButtonClicked', 'cline.focusChatInput'] },
+    // Its commands take no prompt; the one that does wraps it as terminal output (read in 7.8.40 on 2026-12-09).
+    'kilocode.kilo-code': { open: ['kilo-code.new.plusButtonClicked', 'kilo-code.SidebarProvider.focus'] },
     'mistralai.mistral-vibe-code': { open: ['mistral-vibe-code.open'] }
 };
 

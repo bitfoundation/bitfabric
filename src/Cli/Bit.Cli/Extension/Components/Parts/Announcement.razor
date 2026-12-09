@@ -1,0 +1,14 @@
+@inherits ExtensionPart
+
+@if (markdown is not null)
+{
+    <section class="announcement" aria-labelledby="announcement-title">
+        <h2 id="announcement-title" class="from"><img src="images/bit.svg" alt="" />@L["From bit Fabric"]</h2>
+        <BitMarkdownViewer Markdown="@markdown" Pipeline="BitMarkdownPipelines.GitHub" HeadingLevelOffset="2" HeadingIdPrefix="announcement-"
+                           ImageRendering="BitMarkdownViewerImageRendering.None" StripBidiControlCharacters Class="markdown">
+            <LinkTemplate>
+                <a href="@context.Url" title="@context.Url" @onclick="() => Actions.OpenAsync(context.Url)" @onclick:preventDefault>@BitMarkdownInlineHelpers.PlainText(context.Children)</a>
+            </LinkTemplate>
+        </BitMarkdownViewer>
+    </section>
+}

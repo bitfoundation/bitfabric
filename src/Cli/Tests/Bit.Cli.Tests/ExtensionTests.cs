@@ -83,6 +83,47 @@ public class ExtensionTests
     }
 
     [TestMethod]
+    public void EveryTextThePagesWrite_Should_BeInTheirResources()
+    {
+        var resources = new System.Resources.ResourceManager(typeof(ExtensionStrings).FullName!, typeof(ExtensionStrings).Assembly);
+        var english = resources.GetResourceSet(System.Globalization.CultureInfo.InvariantCulture, true, false)!.Cast<System.Collections.DictionaryEntry>().Select(e => (string)e.Key).ToHashSet();
+        var written = new System.Text.RegularExpressions.Regex(@"\bL\[""([^""]+)""");
+        var missing = Directory.EnumerateFiles(Path.Combine(CliSources(), "Bit.Cli", "Extension"), "*.*", SearchOption.AllDirectories)
+            .Where(file => file.EndsWith(".razor", StringComparison.Ordinal) || file.EndsWith(".cs", StringComparison.Ordinal))
+            .SelectMany(file => written.Matches(File.ReadAllText(file)).Select(m => $"{Path.GetFileName(file)}: {m.Groups[1].Value}"))
+            .Concat(AiCatalog.All.Select(ai => $"AiCatalog.cs: {ai.Account}"))
+            .Where(found => english.Contains(found[(found.IndexOf(": ", StringComparison.Ordinal) + 2)..]) is false)
+            .ToArray();
+
+        Assert.IsEmpty(missing, string.Join(Environment.NewLine, missing));
+    }
+
+    [TestMethod]
+    public void EveryAi_Should_HaveItsIconAndAWayIntoItsChat()
+    {
+        var ways = File.ReadAllText(Path.Combine(CliSources(), "VsCode", "src", "ai.ts"));
+
+        foreach (var ai in AiCatalog.All)
+        {
+            Assert.IsTrue(File.Exists(Path.Combine(CliSources(), "Bit.Cli", "wwwroot", ai.Icon)), ai.Icon);
+            Assert.Contains($"'{ai.ExtensionId}'", ways, ai.ExtensionId);
+        }
+
+        Assert.AreEqual(AiCatalog.All.Count, AiCatalog.All.Select(ai => ai.Key).Distinct().Count());
+    }
+
+    private static string CliSources()
+    {
+        for (var folder = new DirectoryInfo(AppContext.BaseDirectory); folder is not null; folder = folder.Parent)
+        {
+            if (Directory.Exists(Path.Combine(folder.FullName, "Bit.Cli", "Extension")) && Directory.Exists(Path.Combine(folder.FullName, "VsCode")))
+                return folder.FullName;
+        }
+
+        throw new DirectoryNotFoundException("bit CLI's sources");
+    }
+
+    [TestMethod]
     public void CopilotsChat_Should_BeHiddenUnlessTheUserPickedItOrChoseThemselves()
     {
         var fresh = new VsCodeState { IsKnown = true };
@@ -256,6 +297,57 @@ public class ExtensionTests
         writer.Write($$"""{ "name": "bit", "publisher": "bitfoundation", "version": "{{version}}", "description": "{{build}}" }""");
 
         return path;
+    }
+
+    [TestMethod]
+    public async Task TheAnnouncement_Should_ComeInThePagesLanguage_AndShowNothingWhenThereIsNone()
+    {
+        var asked = new List<string>();
+        var clock = new Clock(DateTimeOffset.Parse("2026-12-09T10:00:00Z"));
+        var bodies = new Dictionary<string, (HttpStatusCode Status, string Body)>
+        {
+            ["fa"] = (HttpStatusCode.OK, """{ "markdown": "### پیشنهاد", "culture": "fa", "updatedAt": "2026-12-09T09:00:00Z" }"""),
+            ["de"] = (HttpStatusCode.NoContent, ""),
+            ["sv"] = (HttpStatusCode.OK, "not json")
+        };
+        var announcement = new ExtensionAnnouncement
+        {
+            Clock = clock,
+            Http = new Respond(request =>
+            {
+                asked.Add(request.RequestUri!.PathAndQuery);
+                var culture = request.RequestUri.Query.Split('=')[1];
+                return bodies.TryGetValue(culture, out var answer)
+                    ? new HttpResponseMessage(answer.Status) { Content = new StringContent(answer.Body, Encoding.UTF8, "application/json") }
+                    : throw new HttpRequestException("offline");
+            })
+        };
+
+        Assert.AreEqual("### پیشنهاد", await announcement.GetAsync("fa"));
+        Assert.IsNull(await announcement.GetAsync("de"));
+        Assert.IsNull(await announcement.GetAsync("sv"));
+        Assert.IsNull(await announcement.GetAsync("en"));
+        Assert.AreEqual("/api/v1/Announcement/Current?culture=fa", asked[0]);
+
+        bodies["fa"] = (HttpStatusCode.OK, """{ "markdown": "### دیگری" }""");
+        Assert.AreEqual("### پیشنهاد", await announcement.GetAsync("fa"));
+
+        clock.Advance(ExtensionAnnouncement.Fresh);
+        Assert.AreEqual("### دیگری", await announcement.GetAsync("fa"));
+        Assert.AreEqual(5, asked.Count);
+    }
+
+    private sealed class Clock(DateTimeOffset now) : TimeProvider
+    {
+        public override DateTimeOffset GetUtcNow() => now;
+
+        public void Advance(TimeSpan by) => now += by;
+    }
+
+    private sealed class Respond(Func<HttpRequestMessage, HttpResponseMessage> answer) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+            => Task.FromResult(answer(request));
     }
 
     private sealed class Answers(Dictionary<string, string> answers) : HttpMessageHandler

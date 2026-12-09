@@ -52,9 +52,6 @@
   <data name="Show more" xml:space="preserve">
     <value>Vis flere</value>
   </data>
-  <data name="To install {0}, {1}, {2} or {3}, press Show more." xml:space="preserve">
-    <value>Klik på »Vis flere« for at installere {0}, {1}, {2} eller {3}.</value>
-  </data>
   <data name="Ask your AI" xml:space="preserve">
     <value>Spørg din AI</value>
   </data>
@@ -105,12 +102,6 @@
   </data>
   <data name="Next slide" xml:space="preserve">
     <value>Næste dias</value>
-  </data>
-  <data name="This is VS Code, where you'll build {0} with AI" xml:space="preserve">
-    <value>Det her er VS Code, hvor du bygger {0} med AI</value>
-  </data>
-  <data name="VS Code is the free editor most software teams use every day, and the one AI tools are made for: Anthropic, OpenAI and GitHub each publish an official extension for it. bit set up what your project needs and opened it here, so your AI works right next to your app." xml:space="preserve">
-    <value>VS Code er den gratis editor, som de fleste softwareteams bruger hver dag, og den, AI-værktøjer er lavet til: Anthropic, OpenAI og GitHub udgiver hver en officiel udvidelse til den. bit har sat det op, dit projekt har brug for, og åbnet det her, så din AI arbejder lige ved siden af din app.</value>
   </data>
   <data name="Your app's files" xml:space="preserve">
     <value>Din apps filer</value>
@@ -205,9 +196,6 @@
   <data name="This project has no license yet." xml:space="preserve">
     <value>Projektet har ingen licens endnu.</value>
   </data>
-  <data name="Get its license before then: sign in on bitfabric.co, and it's made for this project." xml:space="preserve">
-    <value>Få licensen inden da: log ind på bitfabric.co, så bliver den lavet til projektet.</value>
-  </data>
   <data name="Renew it before then on bitfabric.co." xml:space="preserve">
     <value>Forny den inden da på bitfabric.co.</value>
   </data>
@@ -216,15 +204,6 @@
   </data>
   <data name="bit's commands stop until it's renewed. Renew it on bitfabric.co." xml:space="preserve">
     <value>bit-kommandoerne stopper, indtil den er fornyet. Forny den på bitfabric.co.</value>
-  </data>
-  <data name="bit's commands stop until it has its license. Sign in on bitfabric.co, and it's made for this project." xml:space="preserve">
-    <value>bit-kommandoerne stopper, indtil projektet har sin licens. Log ind på bitfabric.co, så bliver den lavet til projektet.</value>
-  </data>
-  <data name="Renew it, free" xml:space="preserve">
-    <value>Forny den gratis</value>
-  </data>
-  <data name="Get its free license" xml:space="preserve">
-    <value>Få den gratis licens</value>
   </data>
   <data name="Settings" xml:space="preserve">
     <value>Indstillinger</value>
@@ -249,15 +228,6 @@
   </data>
   <data name="Larger" xml:space="preserve">
     <value>Større</value>
-  </data>
-  <data name="Save files as they change" xml:space="preserve">
-    <value>Gem filer, mens de ændres</value>
-  </data>
-  <data name="Wrap long lines, so files read without scrolling sideways" xml:space="preserve">
-    <value>Ombryd lange linjer, så filer kan læses uden at rulle sidelæns</value>
-  </data>
-  <data name="All of VS Code's settings" xml:space="preserve">
-    <value>Alle indstillinger i VS Code</value>
   </data>
   <data name="Language of these pages" xml:space="preserve">
     <value>Sprog på disse sider</value>
@@ -603,5 +573,35 @@
   </data>
   <data name="fixed, and the test passes now" xml:space="preserve">
     <value>rettet, og testen består nu</value>
+  </data>
+  <data name="To install {0}, {1}, {2}, {3} or {4}, press Show more." xml:space="preserve">
+    <value>Klik på »Vis flere« for at installere {0}, {1}, {2}, {3} eller {4}.</value>
+  </data>
+  <data name="Signs in with your Kilo account, or an AI provider's key." xml:space="preserve">
+    <value>Du logger ind med din Kilo-konto eller en AI-udbyders nøgle.</value>
+  </data>
+  <data name="From bit Fabric" xml:space="preserve">
+    <value>Fra bit Fabric</value>
+  </data>
+  <data name="Get its license" xml:space="preserve">
+    <value>Få dens licens</value>
+  </data>
+  <data name="Renew its license" xml:space="preserve">
+    <value>Forny dens licens</value>
+  </data>
+  <data name="After that, {0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it before then by signing in on bitfabric.co." xml:space="preserve">
+    <value>Derefter kører {0} videre, men at tilføje en funktion, rette en fejl eller udgive en ny version kræver dens licens. Få den inden da ved at logge ind på bitfabric.co.</value>
+  </data>
+  <data name="{0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it by signing in on bitfabric.co." xml:space="preserve">
+    <value>{0} kører videre, men at tilføje en funktion, rette en fejl eller udgive en ny version kræver dens licens. Få den ved at logge ind på bitfabric.co.</value>
+  </data>
+  <data name="It's free if {0} is your first project with bit Fabric." xml:space="preserve">
+    <value>Den er gratis, hvis {0} er dit første projekt med bit Fabric.</value>
+  </data>
+  <data name="Why {0} opened in VS Code" xml:space="preserve">
+    <value>Hvorfor {0} åbnede i VS Code</value>
+  </data>
+  <data name="Microsoft Visual Studio Code, known as VS Code, is where every AI agent has its official, dedicated extension. bit set up what your project needs and opened it here, so your AI works right next to your app." xml:space="preserve">
+    <value>Microsoft Visual Studio Code, kendt som VS Code, er der, hvor hver AI-agent har sin officielle, dedikerede udvidelse. bit har sat det op, dit projekt har brug for, og åbnet det her, så din AI arbejder lige ved siden af din app.</value>
   </data>
 </root>

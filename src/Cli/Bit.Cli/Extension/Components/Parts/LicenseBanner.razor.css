@@ -2,6 +2,12 @@
     margin-bottom: 1rem;
 }
 
+.price {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--bit-clr-fg-sec);
+}
+
 .waiting {
     color: var(--bit-clr-fg-sec);
 }
