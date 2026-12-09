@@ -300,6 +300,26 @@ public class ExtensionTests
     }
 
     [TestMethod]
+    public void TheLog_Should_BeNamedWithTheGregorianDate_WhenThePagesAreInPersian()
+    {
+        var folder = Directory.CreateTempSubdirectory("bit-cli-log-").FullName;
+        var culture = System.Globalization.CultureInfo.CurrentCulture;
+        try
+        {
+            System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.GetCultureInfo("fa-IR");
+            using (var log = new CliLog(folder, "extension-serve"))
+                log.Write("started");
+
+            StringAssert.StartsWith(Path.GetFileName(Directory.GetFiles(folder).Single()), $"extension-serve-{DateTime.Now.ToString("yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture)}-");
+        }
+        finally
+        {
+            System.Globalization.CultureInfo.CurrentCulture = culture;
+            Directory.Delete(folder, true);
+        }
+    }
+
+    [TestMethod]
     public async Task TheAnnouncement_Should_ComeInThePagesLanguage_AndShowNothingWhenThereIsNone()
     {
         var asked = new List<string>();

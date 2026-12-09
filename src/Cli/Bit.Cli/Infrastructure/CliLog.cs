@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.Globalization;
+using System.Text;
 
 namespace Bit.Cli.Infrastructure;
 
@@ -56,7 +57,7 @@ public sealed class CliLog : IDisposable
         Directory.CreateDirectory(directory!);
         RemoveOldLogs();
 
-        FilePath = Path.Combine(directory!, $"{name}-{DateTime.Now:yyyyMMdd-HHmmss}-{Environment.ProcessId}.log");
+        FilePath = Path.Combine(directory!, string.Create(CultureInfo.InvariantCulture, $"{name}-{DateTime.Now:yyyyMMdd-HHmmss}-{Environment.ProcessId}.log"));
         return new StreamWriter(new FileStream(FilePath, FileMode.Create, FileAccess.Write, FileShare.Read), new UTF8Encoding(false)) { AutoFlush = true };
     }
 

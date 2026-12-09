@@ -16,5 +16,8 @@
     "It runs {0} in a terminal. Once it's done, press Try again.": "يشغّل هذا {0} في الطرفية. عند انتهائه، اضغط «حاول مرة أخرى».",
     "bit couldn't open this page": "تعذّر على bit فتح هذه الصفحة",
     "Your AI can find out why: copy what bit said below into its chat, or try again.": "يمكن لذكائك الاصطناعي معرفة السبب: انسخ ما قاله bit أدناه إلى محادثته، أو حاول مرة أخرى.",
-    "bit didn't start within a minute.": "لم يبدأ bit خلال دقيقة."
+    "bit didn't start within a minute.": "لم يبدأ bit خلال دقيقة.",
+    "The prompt is copied. Paste it into the chat with {0} and press Enter.": "تم نسخ الطلب. الصقه في المحادثة بـ {0} واضغط Enter.",
+    "The prompt is copied. Open {0}'s chat, paste it with {1} and press Enter.": "تم نسخ الطلب. افتح محادثة {0}، والصقه بـ {1} واضغط Enter.",
+    "The prompt is copied. Open your AI's chat, paste it with {0} and press Enter.": "تم نسخ الطلب. افتح محادثة ذكائك الاصطناعي، والصقه بـ {0} واضغط Enter."
 }

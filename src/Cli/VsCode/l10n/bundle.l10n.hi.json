@@ -16,5 +16,8 @@
     "It runs {0} in a terminal. Once it's done, press Try again.": "यह एक टर्मिनल में {0} चलाता है। पूरा होने पर \"फिर से कोशिश करें\" दबाएँ।",
     "bit couldn't open this page": "bit यह पेज नहीं खोल सका",
     "Your AI can find out why: copy what bit said below into its chat, or try again.": "आपका AI वजह पता कर सकता है: नीचे bit ने जो कहा उसे उसकी चैट में कॉपी करें, या फिर से कोशिश करें।",
-    "bit didn't start within a minute.": "bit एक मिनट के अंदर शुरू नहीं हुआ।"
+    "bit didn't start within a minute.": "bit एक मिनट के अंदर शुरू नहीं हुआ।",
+    "The prompt is copied. Paste it into the chat with {0} and press Enter.": "प्रॉम्प्ट कॉपी हो गया। इसे {0} से चैट में पेस्ट करें और Enter दबाएँ।",
+    "The prompt is copied. Open {0}'s chat, paste it with {1} and press Enter.": "प्रॉम्प्ट कॉपी हो गया। {0} की चैट खोलें, इसे {1} से पेस्ट करें और Enter दबाएँ।",
+    "The prompt is copied. Open your AI's chat, paste it with {0} and press Enter.": "प्रॉम्प्ट कॉपी हो गया। अपने AI की चैट खोलें, इसे {0} से पेस्ट करें और Enter दबाएँ।"
 }

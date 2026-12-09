@@ -16,5 +16,8 @@
     "It runs {0} in a terminal. Once it's done, press Try again.": "它会在终端中运行 {0}。完成后，请点“重试”。",
     "bit couldn't open this page": "bit 无法打开此页面",
     "Your AI can find out why: copy what bit said below into its chat, or try again.": "你的 AI 可以查出原因：把下面 bit 的输出复制到它的聊天中，或者重试。",
-    "bit didn't start within a minute.": "bit 在一分钟内没有启动。"
+    "bit didn't start within a minute.": "bit 在一分钟内没有启动。",
+    "The prompt is copied. Paste it into the chat with {0} and press Enter.": "提示词已复制。用 {0} 粘贴到聊天中，然后按 Enter。",
+    "The prompt is copied. Open {0}'s chat, paste it with {1} and press Enter.": "提示词已复制。打开 {0} 的聊天，用 {1} 粘贴，然后按 Enter。",
+    "The prompt is copied. Open your AI's chat, paste it with {0} and press Enter.": "提示词已复制。打开你的 AI 聊天，用 {0} 粘贴，然后按 Enter。"
 }

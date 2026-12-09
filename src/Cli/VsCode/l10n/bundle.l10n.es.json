@@ -16,5 +16,8 @@
     "It runs {0} in a terminal. Once it's done, press Try again.": "Ejecuta {0} en una terminal. Cuando termine, pulsa «Intentar de nuevo».",
     "bit couldn't open this page": "bit no pudo abrir esta página",
     "Your AI can find out why: copy what bit said below into its chat, or try again.": "Tu IA puede averiguar por qué: copia en su chat lo que bit dijo abajo, o vuelve a intentarlo.",
-    "bit didn't start within a minute.": "bit no arrancó en un minuto."
+    "bit didn't start within a minute.": "bit no arrancó en un minuto.",
+    "The prompt is copied. Paste it into the chat with {0} and press Enter.": "El prompt está copiado. Pégalo en el chat con {0} y pulsa Enter.",
+    "The prompt is copied. Open {0}'s chat, paste it with {1} and press Enter.": "El prompt está copiado. Abre el chat de {0}, pégalo con {1} y pulsa Enter.",
+    "The prompt is copied. Open your AI's chat, paste it with {0} and press Enter.": "El prompt está copiado. Abre el chat de tu IA, pégalo con {0} y pulsa Enter."
 }

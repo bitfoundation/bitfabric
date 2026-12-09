@@ -160,8 +160,10 @@ async function handle(request: BitRequest, pages: Pages, context: vscode.Extensi
         case 'copy':
             await vscode.env.clipboard.writeText(text('text'));
             return { copied: true };
-        case 'openExternal':
-            return { opened: await vscode.env.openExternal(vscode.Uri.parse(text('url'))) };
+        case 'openExternal': {
+            const url = vscode.Uri.parse(text('url'));
+            return { opened: (url.scheme === 'https' || url.scheme === 'http') && await vscode.env.openExternal(url) };
+        }
         case 'openTab':
             pages.openTab();
             return { opened: true };
