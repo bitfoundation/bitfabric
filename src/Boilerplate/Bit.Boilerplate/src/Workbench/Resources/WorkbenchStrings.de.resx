@@ -444,12 +444,15 @@
     <data name="PosStore" xml:space="preserve">
         <value>Filiale</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="CategoryDataAndMaps" xml:space="preserve">
         <value>Daten und Karten</value>
     </data>
+    <!--#endif-->
     <data name="BuildingsTitle" xml:space="preserve">
         <value>Gebäude</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsDescription" xml:space="preserve">
         <value>Eine Datentabelle und eine Karte, die synchron bleiben. Doppelklicken Sie auf die Karte, um ein Gebäude hinzuzufügen, wählen Sie eines aus und drücken Sie Entf, um es zu entfernen. Auch erweiterte Kartenfunktionen sind dabei, etwa die Einschränkung, wo Punkte gewählt werden können.</value>
     </data>
@@ -468,9 +471,11 @@
     <data name="BuildingsListView" xml:space="preserve">
         <value>Liste</value>
     </data>
+    <!--#endif-->
     <data name="BuildingsMapView" xml:space="preserve">
         <value>Karte</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsFailedTitle" xml:space="preserve">
         <value>Die Gebäude konnten nicht geladen werden</value>
     </data>
@@ -552,12 +557,14 @@
     <data name="BuildingsYearInvalid" xml:space="preserve">
         <value>Geben Sie ein Jahr zwischen 1000 und dem aktuellen Jahr ein.</value>
     </data>
+    <!--#endif-->
     <data name="Cancel" xml:space="preserve">
         <value>Abbrechen</value>
     </data>
     <data name="Save" xml:space="preserve">
         <value>Speichern</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingTypeMuseum" xml:space="preserve">
         <value>Museum</value>
     </data>
@@ -621,6 +628,7 @@
     <data name="ProvinceLimburg" xml:space="preserve">
         <value>Limburg</value>
     </data>
+    <!--#endif-->
     <data name="HomeEyebrow" xml:space="preserve">
         <value>Teil Ihres Projekts</value>
     </data>
@@ -685,7 +693,7 @@
         <value>Ein Vorsprung von bitplatform</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>Die Werkbank startet mit fertigen Seiten, etwa einer Gebäudekarte, einem Schichtplaner und der Einstellungsseite Ihrer App. Übernehmen Sie, was passt, lernen Sie vom Rest und fügen Sie dann Ihre eigenen Seiten daneben hinzu.</value>
+        <value>Die Werkbank startet mit fertigen Seiten, etwa dem Design und den Komponenten Ihrer App und ihrer eigenen Einstellungsseite. Übernehmen Sie, was passt, lernen Sie vom Rest und fügen Sie dann Ihre eigenen Seiten daneben hinzu.</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>Gefahrlos experimentieren</value>
@@ -723,9 +731,11 @@
     <data name="HomeFooter" xml:space="preserve">
         <value>Die Werkbank gehört zu jedem Projekt, das aus der bit-Projektvorlage erstellt wird. Sie läuft nur auf Ihrem Rechner, sofern Sie sie nicht veröffentlichen.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsCaption" xml:space="preserve">
         <value>Alle Gebäude, eine Karte</value>
     </data>
+    <!--#endif-->
     <data name="Backdrop" xml:space="preserve">
         <value>Hintergrund</value>
     </data>
@@ -1635,6 +1645,7 @@
     <data name="PosStaffJulia" xml:space="preserve">
         <value>Julia</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="CategoryPlanning" xml:space="preserve">
         <value>Planung</value>
     </data>
@@ -1647,9 +1658,11 @@
     <data name="ShiftsCaption" xml:space="preserve">
         <value>Die Woche in Minuten geplant</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsHeading" xml:space="preserve">
         <value>Dienstplan</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsSummary" xml:space="preserve">
         <value>{0} Schichten und {1} Stunden diese Woche</value>
     </data>
@@ -1659,15 +1672,18 @@
     <data name="ShiftsRoleLead" xml:space="preserve">
         <value>Schichtleitung</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsRoleBarista" xml:space="preserve">
         <value>Barista</value>
     </data>
     <data name="ShiftsRoleBaker" xml:space="preserve">
         <value>Bäcker</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsRoleCashier" xml:space="preserve">
         <value>Kassierer</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsOpening" xml:space="preserve">
         <value>Frühschicht</value>
     </data>
@@ -1680,12 +1696,14 @@
     <data name="ShiftsClosing" xml:space="preserve">
         <value>Spätschicht</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsStocktake" xml:space="preserve">
         <value>Inventur, Café geschlossen</value>
     </data>
     <data name="ShiftsTimeOff" xml:space="preserve">
         <value>Frei</value>
     </data>
+    <!--#endif-->
     <data name="HomeCtaTitle" xml:space="preserve">
         <value>Ihre nächste Seite beginnt hier</value>
     </data>
@@ -1725,6 +1743,7 @@
     <data name="NavShowcases" xml:space="preserve">
         <value>Beispielseiten</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsAddTitle" xml:space="preserve">
         <value>Neue Schicht</value>
     </data>
@@ -1770,18 +1789,21 @@
     <data name="ShiftsAllRoles" xml:space="preserve">
         <value>Alle Rollen</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyCustomizeTitle" xml:space="preserve">
         <value>Die Werkbank selbst mit KI anpassen</value>
     </data>
     <data name="HomeWhyCustomizeText" xml:space="preserve">
         <value>Sie können das Werkzeug selbst ändern, nicht nur die Seiten darin. Bitten Sie Ihren KI-Agenten, die Funktionen der Werkbank zu ändern oder die Werkzeuge, Geräte und Zustände hinzuzufügen, die Ihr Team braucht.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsNoStaff" xml:space="preserve">
         <value>Niemand</value>
     </data>
     <data name="ShiftsNoRoles" xml:space="preserve">
         <value>Keine Rollen</value>
     </data>
+    <!--#endif-->
     <data name="SignedInAs" xml:space="preserve">
         <value>Angemeldet als</value>
     </data>
@@ -2157,6 +2179,7 @@
     <data name="BuildingsVariantTable" xml:space="preserve">
         <value>Tabelle</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsVariantCards" xml:space="preserve">
         <value>Kacheln</value>
     </data>
@@ -2181,6 +2204,7 @@
     <data name="BuildingsNamesLong" xml:space="preserve">
         <value>Sehr lang</value>
     </data>
+    <!--#endif-->
     <data name="Width" xml:space="preserve">
         <value>Breite</value>
     </data>
@@ -2262,6 +2286,7 @@
     <data name="NoCommentsYet" xml:space="preserve">
         <value>Noch keine Kommentare.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleFlowBuildings" xml:space="preserve">
         <value>Ein Gebäude hinzufügen</value>
     </data>
@@ -2274,6 +2299,7 @@
     <data name="SampleFlowBuildingsMap" xml:space="preserve">
         <value>„Karte“ zeigt dieselben Gebäude auf einer Karte der Niederlande.</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyLiveTitle" xml:space="preserve">
         <value>Live mit Ihrem KI-Agenten prüfen</value>
     </data>
@@ -2568,9 +2594,11 @@
     <data name="AccentRose" xml:space="preserve">
         <value>Rosé</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsViewSwitch" xml:space="preserve">
         <value>Gebäude anzeigen als</value>
     </data>
+    <!--#endif-->
     <data name="CopyFailed" xml:space="preserve">
         <value>Der Browser hat das Kopieren nicht erlaubt. Markieren Sie den Text und kopieren Sie ihn selbst.</value>
     </data>
@@ -4602,6 +4630,12 @@
     <data name="ProgressSamplesVisitorText" xml:space="preserve">
         <value>Die Aufgaben der Agenten dieser Werkbank erscheinen nur auf dem Computer, auf dem sie läuft. Diese Beispiele zeigen, was Sie dort sehen würden.</value>
     </data>
+    <data name="ProgressEmptyText" xml:space="preserve">
+        <value>Noch keine Aufgabe. Wenn ein Agent an etwas Längerem arbeitet, etwa einer Bereitstellung oder einer neuen Funktion, erscheinen hier seine Schritte und seine Fragen an Sie.</value>
+    </data>
+    <data name="ProgressVisitorText" xml:space="preserve">
+        <value>Die Aufgaben der Agenten erscheinen nur auf dem Computer, auf dem diese Werkbank läuft, und bei den Reviewern, die sie einlädt.</value>
+    </data>
     <data name="ProgressGroupNeedsYou" xml:space="preserve">
         <value>Wartet auf Sie</value>
     </data>
@@ -4881,6 +4915,7 @@
     <data name="TimeHoursAgo" xml:space="preserve">
         <value>vor {0} Std.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleDeployTitle" xml:space="preserve">
         <value>Auf Test und Produktion bereitstellen</value>
     </data>
@@ -5067,6 +5102,7 @@
     <data name="SampleFixFeed3" xml:space="preserve">
         <value>Gemergt und veröffentlicht. Die Produktion ist aktualisiert.</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyProgressTitle" xml:space="preserve">
         <value>Lange Aufgaben verfolgen, mit einem Klick antworten</value>
     </data>
@@ -5106,6 +5142,7 @@
     <data name="ProgressReport" xml:space="preserve">
         <value>Bericht</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleFixReport" xml:space="preserve">
         <value>**Ursache:** Der Bericht ordnete Verkäufe nach dem Tag des Servers, der in UTC läuft, sodass eine Rückerstattung nach Mitternacht im Laden auf den Vortag fiel.
 
@@ -5117,6 +5154,7 @@
 | Rückerstattung nach Mitternacht auf Test | Am richtigen Tag |
 | Production nach dem Merge | Aktualisiert |</value>
     </data>
+    <!--#endif-->
     <data name="Boards" xml:space="preserve">
         <value>Boards</value>
     </data>
@@ -5177,6 +5215,7 @@
     <data name="DeployBoardVersion1" xml:space="preserve">
         <value>Erste Version: von Ihren Änderungen bis zu Ihren Nutzern, gezeichnet für dieses Projekt.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="PaymentsBoardTitle" xml:space="preserve">
         <value>Zahlungen annehmen</value>
     </data>
@@ -5189,6 +5228,7 @@
     <data name="PaymentsBoardVersion2" xml:space="preserve">
         <value>Ein Häkchen an jedem Anbieter und eine Absenden-Schaltfläche hinzugefügt, weil Sie auswählen wollten, welche Anbieter eingerichtet werden.</value>
     </data>
+    <!--#endif-->
     <data name="HomeBoardsTitle" xml:space="preserve">
         <value>Boards statt Textwände</value>
     </data>
@@ -5568,7 +5608,7 @@
         <value>Ein Vorsprung</value>
     </data>
     <data name="HomeCardHeadStartText" xml:space="preserve">
-        <value>Fertige Seiten, die Sie übernehmen oder von denen Sie lernen können, etwa eine Gebäudekarte und ein Schichtplaner.</value>
+        <value>Fertige Seiten, die Sie übernehmen oder von denen Sie lernen können, etwa das Design und die Komponenten Ihrer App und ihre Einstellungsseite.</value>
     </data>
     <data name="HomeCardSafeTitle" xml:space="preserve">
         <value>Gefahrlos ausprobieren</value>
@@ -5603,6 +5643,7 @@
     <data name="ZoomOut" xml:space="preserve">
         <value>Verkleinern</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AddBuildingBoardSummary" xml:space="preserve">
         <value>Von der Liste über das Formular zur Karte: die Gebäudeseite, Schritt für Schritt.</value>
     </data>
@@ -5612,6 +5653,7 @@
     <data name="AddBuildingBoardLead" xml:space="preserve">
         <value>Wie jemand ein markantes Gebäude hinzufügt, erklärt auf der Seite selbst.</value>
     </data>
+    <!--#endif-->
     <data name="ShareTitle" xml:space="preserve">
         <value>Werkbank teilen</value>
     </data>

@@ -170,7 +170,7 @@
         </div>
     </section>
 
-    @* The agents' long tasks as the Progress page lists them, or its samples until one starts. *@
+    @* The agents' long tasks as the Progress page lists them, or until one starts, its samples or a line on what shows here. *@
     <section id="progress" class="section agents">
         <div class="agents-grid">
             <div class="agents-text">
@@ -204,6 +204,13 @@
                 else if (reviewSession.ShowsSampleTasks)
                 {
                     <span class="samples-badge"><BitIcon IconName="@BitIconName.Lightbulb" Size="BitSize.Small" /> @Localizer[nameof(WorkbenchStrings.ProgressSamplesTitle)]</span>
+                }
+                else if (reviewSession.ShownTasks.Count == 0)
+                {
+                    <div class="agents-empty">
+                        <BitIcon IconName="@BitIconName.TimelineProgress" Color="BitColor.Primary" />
+                        <span>@Localizer[reviewSession.CanSeeTasks ? nameof(WorkbenchStrings.ProgressEmptyText) : nameof(WorkbenchStrings.ProgressVisitorText)]</span>
+                    </div>
                 }
                 @foreach (var task in reviewSession.IsOpen || reviewSession.CanSeeTasks is false ? reviewSession.ShownTasks.OrderByDescending(t => t.NeedsYouCount > 0).ThenBy(t => t.IsFinished).ThenByDescending(t => t.UpdatedAt).Take(3) : [])
                 {

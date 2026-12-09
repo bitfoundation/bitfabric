@@ -444,12 +444,15 @@
     <data name="PosStore" xml:space="preserve">
         <value>Winkel</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="CategoryDataAndMaps" xml:space="preserve">
         <value>Gegevens en kaarten</value>
     </data>
+    <!--#endif-->
     <data name="BuildingsTitle" xml:space="preserve">
         <value>Gebouwen</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsDescription" xml:space="preserve">
         <value>Een gegevenstabel en een kaart die synchroon blijven. Dubbelklik op de kaart om een gebouw toe te voegen, selecteer er een en druk op Delete om het te verwijderen. Ook geavanceerde kaartfuncties zitten erin, zoals beperken waar punten gekozen kunnen worden.</value>
     </data>
@@ -468,9 +471,11 @@
     <data name="BuildingsListView" xml:space="preserve">
         <value>Lijst</value>
     </data>
+    <!--#endif-->
     <data name="BuildingsMapView" xml:space="preserve">
         <value>Kaart</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsFailedTitle" xml:space="preserve">
         <value>Kon de gebouwen niet laden</value>
     </data>
@@ -552,12 +557,14 @@
     <data name="BuildingsYearInvalid" xml:space="preserve">
         <value>Vul een jaar in tussen 1000 en dit jaar.</value>
     </data>
+    <!--#endif-->
     <data name="Cancel" xml:space="preserve">
         <value>Annuleren</value>
     </data>
     <data name="Save" xml:space="preserve">
         <value>Opslaan</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingTypeMuseum" xml:space="preserve">
         <value>Museum</value>
     </data>
@@ -621,6 +628,7 @@
     <data name="ProvinceLimburg" xml:space="preserve">
         <value>Limburg</value>
     </data>
+    <!--#endif-->
     <data name="HomeEyebrow" xml:space="preserve">
         <value>Onderdeel van je project</value>
     </data>
@@ -685,7 +693,7 @@
         <value>Een voorsprong van bitplatform</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>De werkbank begint met kant-en-klare pagina's, zoals een kaart met gebouwen, een roosterplanner en de instellingenpagina van je eigen app. Hergebruik wat past, leer van de rest en zet daarna je eigen pagina's ernaast.</value>
+        <value>De werkbank begint met kant-en-klare pagina's, zoals het thema en de componenten van je app en de eigen instellingenpagina ervan. Hergebruik wat past, leer van de rest en zet daarna je eigen pagina's ernaast.</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>Veilig om te experimenteren</value>
@@ -723,9 +731,11 @@
     <data name="HomeFooter" xml:space="preserve">
         <value>De werkbank hoort bij elk project dat met de bit-projectsjabloon is gemaakt. Hij draait alleen op je eigen computer, tenzij je hem publiceert.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsCaption" xml:space="preserve">
         <value>Je gebouwen, één kaart</value>
     </data>
+    <!--#endif-->
     <data name="Backdrop" xml:space="preserve">
         <value>Achtergrond</value>
     </data>
@@ -1635,6 +1645,7 @@
     <data name="PosStaffJulia" xml:space="preserve">
         <value>Julia</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="CategoryPlanning" xml:space="preserve">
         <value>Planning</value>
     </data>
@@ -1647,9 +1658,11 @@
     <data name="ShiftsCaption" xml:space="preserve">
         <value>De week in minuten gepland</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsHeading" xml:space="preserve">
         <value>Personeelsrooster</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsSummary" xml:space="preserve">
         <value>{0} diensten en {1} uur deze week</value>
     </data>
@@ -1659,15 +1672,18 @@
     <data name="ShiftsRoleLead" xml:space="preserve">
         <value>Shiftleider</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsRoleBarista" xml:space="preserve">
         <value>Barista</value>
     </data>
     <data name="ShiftsRoleBaker" xml:space="preserve">
         <value>Bakker</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsRoleCashier" xml:space="preserve">
         <value>Kassamedewerker</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsOpening" xml:space="preserve">
         <value>Openingsdienst</value>
     </data>
@@ -1680,12 +1696,14 @@
     <data name="ShiftsClosing" xml:space="preserve">
         <value>Sluitdienst</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsStocktake" xml:space="preserve">
         <value>Inventarisatie, café gesloten</value>
     </data>
     <data name="ShiftsTimeOff" xml:space="preserve">
         <value>Vrij</value>
     </data>
+    <!--#endif-->
     <data name="HomeCtaTitle" xml:space="preserve">
         <value>Je volgende pagina begint hier</value>
     </data>
@@ -1725,6 +1743,7 @@
     <data name="NavShowcases" xml:space="preserve">
         <value>Voorbeelden</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsAddTitle" xml:space="preserve">
         <value>Nieuwe dienst</value>
     </data>
@@ -1770,18 +1789,21 @@
     <data name="ShiftsAllRoles" xml:space="preserve">
         <value>Alle rollen</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyCustomizeTitle" xml:space="preserve">
         <value>Pas de werkbank zelf aan met AI</value>
     </data>
     <data name="HomeWhyCustomizeText" xml:space="preserve">
         <value>Je kunt de tool zelf veranderen, niet alleen de pagina's erin. Vraag je AI-agent om de functies van de werkbank te veranderen of de tools, apparaten en toestanden toe te voegen die je team nodig heeft.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsNoStaff" xml:space="preserve">
         <value>Niemand</value>
     </data>
     <data name="ShiftsNoRoles" xml:space="preserve">
         <value>Geen rollen</value>
     </data>
+    <!--#endif-->
     <data name="SignedInAs" xml:space="preserve">
         <value>Ingelogd als</value>
     </data>
@@ -2157,6 +2179,7 @@
     <data name="BuildingsVariantTable" xml:space="preserve">
         <value>Tabel</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsVariantCards" xml:space="preserve">
         <value>Tegels</value>
     </data>
@@ -2181,6 +2204,7 @@
     <data name="BuildingsNamesLong" xml:space="preserve">
         <value>Heel lang</value>
     </data>
+    <!--#endif-->
     <data name="Width" xml:space="preserve">
         <value>Breedte</value>
     </data>
@@ -2262,6 +2286,7 @@
     <data name="NoCommentsYet" xml:space="preserve">
         <value>Nog geen opmerkingen.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleFlowBuildings" xml:space="preserve">
         <value>Een gebouw toevoegen</value>
     </data>
@@ -2274,6 +2299,7 @@
     <data name="SampleFlowBuildingsMap" xml:space="preserve">
         <value>‘Kaart’ toont dezelfde gebouwen op een kaart van Nederland.</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyLiveTitle" xml:space="preserve">
         <value>Live beoordelen met je AI-agent</value>
     </data>
@@ -2568,9 +2594,11 @@
     <data name="AccentRose" xml:space="preserve">
         <value>Roze</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsViewSwitch" xml:space="preserve">
         <value>Gebouwen tonen als</value>
     </data>
+    <!--#endif-->
     <data name="CopyFailed" xml:space="preserve">
         <value>De browser stond kopiëren niet toe. Selecteer de tekst en kopieer hem zelf.</value>
     </data>
@@ -4602,6 +4630,12 @@
     <data name="ProgressSamplesVisitorText" xml:space="preserve">
         <value>De taken van de agents op deze werkbank zie je alleen op de computer waarop hij draait. Deze voorbeelden laten zien wat je daar zou zien.</value>
     </data>
+    <data name="ProgressEmptyText" xml:space="preserve">
+        <value>Nog geen taak. Als een agent aan iets langs werkt, zoals een uitrol of een nieuwe functie, verschijnen hier de stappen en de vragen voor jou.</value>
+    </data>
+    <data name="ProgressVisitorText" xml:space="preserve">
+        <value>De taken van de agents zie je alleen op de computer waarop deze werkbank draait, en als beoordelaar die hij uitnodigt.</value>
+    </data>
     <data name="ProgressGroupNeedsYou" xml:space="preserve">
         <value>Wacht op jou</value>
     </data>
@@ -4881,6 +4915,7 @@
     <data name="TimeHoursAgo" xml:space="preserve">
         <value>{0} uur geleden</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleDeployTitle" xml:space="preserve">
         <value>Uitrollen naar Test en Productie</value>
     </data>
@@ -5067,6 +5102,7 @@
     <data name="SampleFixFeed3" xml:space="preserve">
         <value>Samengevoegd en gepubliceerd. Productie is bijgewerkt.</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyProgressTitle" xml:space="preserve">
         <value>Volg lange taken, antwoord met één klik</value>
     </data>
@@ -5106,6 +5142,7 @@
     <data name="ProgressReport" xml:space="preserve">
         <value>Verslag</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleFixReport" xml:space="preserve">
         <value>**Oorzaak:** het rapport deelde verkopen in op de dag van de server, die in UTC draait, dus een terugbetaling na middernacht in de winkel telde mee voor de dag ervoor.
 
@@ -5117,6 +5154,7 @@
 | Terugbetaling na middernacht op Test | Op de juiste dag |
 | Production na de merge | Bijgewerkt |</value>
     </data>
+    <!--#endif-->
     <data name="Boards" xml:space="preserve">
         <value>Borden</value>
     </data>
@@ -5177,6 +5215,7 @@
     <data name="DeployBoardVersion1" xml:space="preserve">
         <value>Eerste versie: van je wijzigingen tot je gebruikers, getekend voor dit project.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="PaymentsBoardTitle" xml:space="preserve">
         <value>Betalingen ontvangen</value>
     </data>
@@ -5189,6 +5228,7 @@
     <data name="PaymentsBoardVersion2" xml:space="preserve">
         <value>Een vinkje bij elke aanbieder en een knop Versturen toegevoegd, omdat je wilde kiezen welke aanbieders worden ingesteld.</value>
     </data>
+    <!--#endif-->
     <data name="HomeBoardsTitle" xml:space="preserve">
         <value>Borden, geen muren van tekst</value>
     </data>
@@ -5568,7 +5608,7 @@
         <value>Een voorsprong</value>
     </data>
     <data name="HomeCardHeadStartText" xml:space="preserve">
-        <value>Kant-en-klare pagina's om te hergebruiken of van te leren, zoals een kaart met gebouwen en een roosterplanner.</value>
+        <value>Kant-en-klare pagina's om te hergebruiken of van te leren, zoals het thema en de componenten van je app en de instellingenpagina ervan.</value>
     </data>
     <data name="HomeCardSafeTitle" xml:space="preserve">
         <value>Veilig om te proberen</value>
@@ -5603,6 +5643,7 @@
     <data name="ZoomOut" xml:space="preserve">
         <value>Uitzoomen</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AddBuildingBoardSummary" xml:space="preserve">
         <value>Van de lijst naar het formulier en de kaart: de gebouwenpagina, stap voor stap.</value>
     </data>
@@ -5612,6 +5653,7 @@
     <data name="AddBuildingBoardLead" xml:space="preserve">
         <value>Hoe iemand een bijzonder gebouw toevoegt, verteld op de pagina zelf.</value>
     </data>
+    <!--#endif-->
     <data name="ShareTitle" xml:space="preserve">
         <value>De werkbank delen</value>
     </data>

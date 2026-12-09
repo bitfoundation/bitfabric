@@ -20,8 +20,8 @@ public sealed record NewProjectTemplateOption(string Name, NewProjectOptionKind 
 {
     /// <summary>
     /// Every option of the template (bit-bp's template.json) that the questions leave out, in the order the sections show them
-    /// and bit new takes them. Left out on purpose: helpUrl, which bit CLI hides, the generated symbols, and the addresses
-    /// (apiServerUrl, webAppUrl, landingPageUrl), which the deploy skill fills in once the app has a domain.
+    /// and bit new takes them. Left out on purpose: helpUrl and workbenchSamples, which bit CLI hides, the generated symbols,
+    /// and the addresses (apiServerUrl, webAppUrl, landingPageUrl), which the deploy skill fills in once the app has a domain.
     /// </summary>
     public static IReadOnlyList<NewProjectTemplateOption> All { get; } =
     [

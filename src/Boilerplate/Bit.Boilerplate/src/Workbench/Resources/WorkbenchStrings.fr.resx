@@ -444,12 +444,15 @@
     <data name="PosStore" xml:space="preserve">
         <value>Magasin</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="CategoryDataAndMaps" xml:space="preserve">
         <value>Données et cartes</value>
     </data>
+    <!--#endif-->
     <data name="BuildingsTitle" xml:space="preserve">
         <value>Bâtiments</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsDescription" xml:space="preserve">
         <value>Une grille de données et une carte qui restent synchronisées. Double-cliquez sur la carte pour ajouter un bâtiment, sélectionnez-en un et appuyez sur Suppr pour le supprimer. La carte offre aussi des fonctions avancées, comme limiter les zones où l’on peut choisir des points.</value>
     </data>
@@ -468,9 +471,11 @@
     <data name="BuildingsListView" xml:space="preserve">
         <value>Liste</value>
     </data>
+    <!--#endif-->
     <data name="BuildingsMapView" xml:space="preserve">
         <value>Carte</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsFailedTitle" xml:space="preserve">
         <value>Impossible de charger les bâtiments</value>
     </data>
@@ -552,12 +557,14 @@
     <data name="BuildingsYearInvalid" xml:space="preserve">
         <value>Saisissez une année comprise entre 1000 et l’année en cours.</value>
     </data>
+    <!--#endif-->
     <data name="Cancel" xml:space="preserve">
         <value>Annuler</value>
     </data>
     <data name="Save" xml:space="preserve">
         <value>Enregistrer</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingTypeMuseum" xml:space="preserve">
         <value>Musée</value>
     </data>
@@ -621,6 +628,7 @@
     <data name="ProvinceLimburg" xml:space="preserve">
         <value>Limbourg</value>
     </data>
+    <!--#endif-->
     <data name="HomeEyebrow" xml:space="preserve">
         <value>Fait partie de votre projet</value>
     </data>
@@ -685,7 +693,7 @@
         <value>Une longueur d’avance grâce à bitplatform</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>L’établi est livré avec des pages prêtes à l’emploi, comme une carte des bâtiments, un planning des équipes et la page de paramètres de votre propre application. Réutilisez ce qui vous convient, inspirez-vous du reste, puis ajoutez vos propres pages à côté.</value>
+        <value>L’établi est livré avec des pages prêtes à l’emploi, comme le thème et les composants de votre application et sa propre page de paramètres. Réutilisez ce qui vous convient, inspirez-vous du reste, puis ajoutez vos propres pages à côté.</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>Expérimentez sans risque</value>
@@ -723,9 +731,11 @@
     <data name="HomeFooter" xml:space="preserve">
         <value>L’établi fait partie de chaque projet créé à partir du modèle de projet bit. Il ne s’exécute que sur votre machine, sauf si vous choisissez de le publier.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsCaption" xml:space="preserve">
         <value>Vos bâtiments, une carte</value>
     </data>
+    <!--#endif-->
     <data name="Backdrop" xml:space="preserve">
         <value>Arrière-plan</value>
     </data>
@@ -1635,6 +1645,7 @@
     <data name="PosStaffJulia" xml:space="preserve">
         <value>Julia</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="CategoryPlanning" xml:space="preserve">
         <value>Planification</value>
     </data>
@@ -1647,9 +1658,11 @@
     <data name="ShiftsCaption" xml:space="preserve">
         <value>La semaine en quelques minutes</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsHeading" xml:space="preserve">
         <value>Planning du personnel</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsSummary" xml:space="preserve">
         <value>{0} créneaux et {1} heures cette semaine</value>
     </data>
@@ -1659,15 +1672,18 @@
     <data name="ShiftsRoleLead" xml:space="preserve">
         <value>Chef d’équipe</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsRoleBarista" xml:space="preserve">
         <value>Barista</value>
     </data>
     <data name="ShiftsRoleBaker" xml:space="preserve">
         <value>Boulanger</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsRoleCashier" xml:space="preserve">
         <value>Caissier</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsOpening" xml:space="preserve">
         <value>Ouverture</value>
     </data>
@@ -1680,12 +1696,14 @@
     <data name="ShiftsClosing" xml:space="preserve">
         <value>Fermeture</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsStocktake" xml:space="preserve">
         <value>Inventaire, café fermé</value>
     </data>
     <data name="ShiftsTimeOff" xml:space="preserve">
         <value>Congé</value>
     </data>
+    <!--#endif-->
     <data name="HomeCtaTitle" xml:space="preserve">
         <value>Votre prochaine page commence ici</value>
     </data>
@@ -1725,6 +1743,7 @@
     <data name="NavShowcases" xml:space="preserve">
         <value>Vitrines</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsAddTitle" xml:space="preserve">
         <value>Nouveau créneau</value>
     </data>
@@ -1770,18 +1789,21 @@
     <data name="ShiftsAllRoles" xml:space="preserve">
         <value>Tous les rôles</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyCustomizeTitle" xml:space="preserve">
         <value>Personnalisez l’établi lui-même avec l’IA</value>
     </data>
     <data name="HomeWhyCustomizeText" xml:space="preserve">
         <value>Vous pouvez modifier l’outil lui-même, pas seulement ses pages. Demandez à votre agent IA de changer les fonctions de l’établi ou d’ajouter les outils, appareils et états dont votre équipe a besoin.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsNoStaff" xml:space="preserve">
         <value>Personne</value>
     </data>
     <data name="ShiftsNoRoles" xml:space="preserve">
         <value>Aucun rôle</value>
     </data>
+    <!--#endif-->
     <data name="SignedInAs" xml:space="preserve">
         <value>Connecté en tant que</value>
     </data>
@@ -2157,6 +2179,7 @@
     <data name="BuildingsVariantTable" xml:space="preserve">
         <value>Tableau</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsVariantCards" xml:space="preserve">
         <value>Vignettes</value>
     </data>
@@ -2181,6 +2204,7 @@
     <data name="BuildingsNamesLong" xml:space="preserve">
         <value>Très longs</value>
     </data>
+    <!--#endif-->
     <data name="Width" xml:space="preserve">
         <value>Largeur</value>
     </data>
@@ -2262,6 +2286,7 @@
     <data name="NoCommentsYet" xml:space="preserve">
         <value>Aucun commentaire pour l’instant.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleFlowBuildings" xml:space="preserve">
         <value>Ajouter un bâtiment</value>
     </data>
@@ -2274,6 +2299,7 @@
     <data name="SampleFlowBuildingsMap" xml:space="preserve">
         <value>« Carte » montre les mêmes bâtiments sur une carte des Pays-Bas.</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyLiveTitle" xml:space="preserve">
         <value>Révisez en direct avec votre agent IA</value>
     </data>
@@ -2568,9 +2594,11 @@
     <data name="AccentRose" xml:space="preserve">
         <value>Rose</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsViewSwitch" xml:space="preserve">
         <value>Afficher les bâtiments en</value>
     </data>
+    <!--#endif-->
     <data name="CopyFailed" xml:space="preserve">
         <value>Le navigateur n’a pas autorisé la copie. Sélectionnez le texte et copiez-le vous-même.</value>
     </data>
@@ -4602,6 +4630,12 @@
     <data name="ProgressSamplesVisitorText" xml:space="preserve">
         <value>Les tâches des agents de cet établi ne s’affichent que sur l’ordinateur où il tourne. Ces exemples montrent ce que vous y verriez.</value>
     </data>
+    <data name="ProgressEmptyText" xml:space="preserve">
+        <value>Aucune tâche pour l’instant. Quand un agent travaille sur quelque chose de long, comme un déploiement ou une nouvelle fonctionnalité, ses étapes et ses questions pour vous s’affichent ici.</value>
+    </data>
+    <data name="ProgressVisitorText" xml:space="preserve">
+        <value>Les tâches des agents ne s’affichent que sur l’ordinateur où tourne cet établi, et pour les réviseurs qu’il invite.</value>
+    </data>
     <data name="ProgressGroupNeedsYou" xml:space="preserve">
         <value>Attend votre réponse</value>
     </data>
@@ -4881,6 +4915,7 @@
     <data name="TimeHoursAgo" xml:space="preserve">
         <value>il y a {0} h</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleDeployTitle" xml:space="preserve">
         <value>Déployer en Test et en Production</value>
     </data>
@@ -5067,6 +5102,7 @@
     <data name="SampleFixFeed3" xml:space="preserve">
         <value>Fusionné et publié. La Production est à jour.</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyProgressTitle" xml:space="preserve">
         <value>Suivez les longues tâches, répondez d’un clic</value>
     </data>
@@ -5106,6 +5142,7 @@
     <data name="ProgressReport" xml:space="preserve">
         <value>Rapport</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleFixReport" xml:space="preserve">
         <value>**Cause :** le rapport regroupait les ventes selon le jour du serveur, qui tourne en UTC, si bien qu'un remboursement fait après minuit en magasin comptait pour la veille.
 
@@ -5117,6 +5154,7 @@
 | Un remboursement après minuit sur Test | Le bon jour |
 | Production après le merge | À jour |</value>
     </data>
+    <!--#endif-->
     <data name="Boards" xml:space="preserve">
         <value>Tableaux</value>
     </data>
@@ -5177,6 +5215,7 @@
     <data name="DeployBoardVersion1" xml:space="preserve">
         <value>Première version : de vos changements à vos utilisateurs, dessiné pour ce projet.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="PaymentsBoardTitle" xml:space="preserve">
         <value>Encaisser des paiements</value>
     </data>
@@ -5189,6 +5228,7 @@
     <data name="PaymentsBoardVersion2" xml:space="preserve">
         <value>Ajout d’une case à cocher sur chaque fournisseur et d’un bouton Envoyer, parce que vous avez demandé à choisir les fournisseurs à configurer.</value>
     </data>
+    <!--#endif-->
     <data name="HomeBoardsTitle" xml:space="preserve">
         <value>Des tableaux, pas des murs de texte</value>
     </data>
@@ -5568,7 +5608,7 @@
         <value>Une longueur d’avance</value>
     </data>
     <data name="HomeCardHeadStartText" xml:space="preserve">
-        <value>Des pages prêtes à l’emploi, à réutiliser ou pour s’en inspirer, comme une carte des bâtiments et un planning des équipes.</value>
+        <value>Des pages prêtes à l’emploi, à réutiliser ou pour s’en inspirer, comme le thème et les composants de votre application et sa page de paramètres.</value>
     </data>
     <data name="HomeCardSafeTitle" xml:space="preserve">
         <value>Essayez sans risque</value>
@@ -5603,6 +5643,7 @@
     <data name="ZoomOut" xml:space="preserve">
         <value>Zoom arrière</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AddBuildingBoardSummary" xml:space="preserve">
         <value>De la liste au formulaire et à la carte : la page des bâtiments, étape par étape.</value>
     </data>
@@ -5612,6 +5653,7 @@
     <data name="AddBuildingBoardLead" xml:space="preserve">
         <value>Comment ajouter un bâtiment emblématique, raconté sur la page elle-même.</value>
     </data>
+    <!--#endif-->
     <data name="ShareTitle" xml:space="preserve">
         <value>Partager l’établi</value>
     </data>
