@@ -141,7 +141,7 @@ public static class LoggingTourFacts
     public static readonly GuideStop Sampling = new("sampling", "Sampling", BitIconName.CalculatorPercentage, "Sampling: every surprise, a few of the rest",
         "Outside Development, unexpected errors and slow spans are all kept, the rest at 5%.",
         [
-            new GuideText("Sending everything a busy app logs and traces costs money and storage, and most of it says the same thing. So outside Development, every unexpected error and every span slower than a second is kept, but a background job's, whose minutes are its normal pace, while known and transient exceptions, warnings, information and the other spans are kept at 5%. In Development everything is exported, for debugging."),
+            new GuideText("Sending everything a busy app logs and traces costs money and storage, and most of it says the same thing. So outside Development, every unexpected error and every span slower than a second is kept (a background job only when it fails, as minutes are its normal pace), while known and transient exceptions, warnings, information and the other spans are kept at 5%. In Development everything is exported, for debugging."),
             new GuideVisual(LoggingVisuals.Sampling),
             new GuideCode(LoggingFacts.Sampling),
             new GuideList(

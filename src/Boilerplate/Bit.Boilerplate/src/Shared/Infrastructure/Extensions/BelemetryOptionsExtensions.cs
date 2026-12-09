@@ -12,8 +12,8 @@ public static class BelemetryOptionsExtensions
             options.AddTraceSources(ActivitySource.Current.Name);
             options.AddMeters(Meter.Current.Name);
 
-            // Blazor's own meters but Microsoft.AspNetCore.Components.Lifecycle, which measures every component's parameter
-            // updates and renders, one series per component.
+            // Belemetry's default, Microsoft.AspNetCore.Components*, takes Blazor's three meters. Two of them come back by name, so
+            // the third, Microsoft.AspNetCore.Components.Lifecycle, stays out: a series a minute for each component type.
             options.Metrics.Meters.Remove("Microsoft.AspNetCore.Components*");
             options.AddMeters("Microsoft.AspNetCore.Components", "Microsoft.AspNetCore.Components.Server.Circuits");
 

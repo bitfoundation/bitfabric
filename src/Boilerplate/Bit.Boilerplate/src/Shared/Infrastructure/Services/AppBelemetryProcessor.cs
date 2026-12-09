@@ -7,8 +7,8 @@ namespace Boilerplate.Shared.Infrastructure.Services;
 // - src/LandingPage/Boilerplate.LandingPage.Client/Infrastructure/Services/LandingTelemetrySampler.cs
 /// <summary>
 /// Thins out what Belemetry exports, the same way on the servers and on the clients (WebAssembly, Windows, Android and
-/// iOS): every unexpected error and every span slower than a second, a background job's aside, is kept, and of the rest
-/// only <see cref="SamplingRatio"/> - whole traces, decided on the trace id, so a kept request keeps its client and server
+/// iOS): every unexpected error and every span slower than a second is kept, a background job only when it fails, and of
+/// the rest only <see cref="SamplingRatio"/> - whole traces, decided on the trace id, so a kept request keeps its client and server
 /// spans together. What is kept carries the ratio it was kept at, so OTLP backends and Application Insights count each
 /// kept item for the ones dropped. Metrics are not sampled, but the ones <see cref="OnMetric"/> names are dropped.
 /// </summary>

@@ -7,7 +7,7 @@ public partial class LoggingVisualView
     private static readonly (string What, int Percent, string Kept)[] Rules =
     [
         ("An unexpected error", 100, "always"),
-        ("A span slower than a second, but a job's", 100, "always"),
+        ("A span slower than a second, unless it's a job", 100, "always"),
         ("A known or transient exception", 5, "5%"),
         ("Warnings, information, other spans", 5, "5%"),
         ("Most metrics, and anything in Development", 100, "all of it")

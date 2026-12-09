@@ -29,6 +29,7 @@ public static class IServiceCollectionExtensions
 
             // The server's and the browser's records, sampled the way the app's are.
             options.AddProcessor(new LandingTelemetrySampler());
+            // Blazor's meters but Microsoft.AspNetCore.Components.Lifecycle, a series a minute for each component type.
             options.Metrics.Meters.Remove("Microsoft.AspNetCore.Components*");
             options.Metrics.Meters.AddRange(["Microsoft.AspNetCore.Components", "Microsoft.AspNetCore.Components.Server.Circuits"]);
             options.Browser.DocumentLoad = false;
