@@ -1,3 +1,4 @@
+using System.Collections.Frozen;
 using System.Text.RegularExpressions;
 using Bit.Belemetry;
 
@@ -19,6 +20,9 @@ namespace Bit.Fabric.Shared.Infrastructure.Services;
 public partial class AppBelemetryProcessor(bool exportEverything, bool sampleLogs) : IBelemetryProcessor
 {
     public const double SamplingRatio = 0.05;
+
+    /// <summary>A measurement tagged with it is never exported.</summary>
+    public const string NotExportedAttribute = "app.not_exported";
 
     public bool OnSpan(BelemetrySpan span)
     {
@@ -81,15 +85,37 @@ public partial class AppBelemetryProcessor(bool exportEverything, bool sampleLog
     }
 
     /// <summary>
-    /// Drops the metrics that come out every minute for each route, host or component and that tell nothing the requests'
-    /// own durations (http.server.request.duration, http.client.request.duration) don't: a Blazor event handler's
-    /// duration, whose spans are dropped too, the router's match attempts and the HTTP client's connection pool.
+    /// Drops the metrics no chart or alert reads, which come out on every export for each route, host, component or heap
+    /// generation: a Blazor event handler's duration, whose spans are dropped too, the router's match attempts, the HTTP
+    /// client's connection pool, the GC heap's size by generation (the working set and the committed memory stay), and
+    /// the counters that help only while watching a problem live, which the Aspire dashboard shows: the JIT, Kestrel's
+    /// connections, the requests in flight, SignalR, FusionCache, Hangfire's queues, Belemetry's own exports, and
+    /// authentication and authorization (a failed sign-in is logged).
     /// </summary>
     public bool OnMetric(BelemetryMetric metric)
     {
-        return exportEverything || metric.Name is not ("aspnetcore.components.handle_event.duration" or "aspnetcore.routing.match_attempts"
-            or "http.client.open_connections" or "http.client.connection.duration" or "http.client.request.time_in_queue");
+        if (exportEverything) return true;
+
+        if (DroppedMetrics.Contains(metric.Name) || DroppedMetricPrefixes.Any(prefix => metric.Name.StartsWith(prefix, StringComparison.Ordinal)))
+            return false;
+
+        // A request bit Fabric's monitoring makes to a customer's app: each round's timings are kept in the database
+        // (See MonitoringMetricsHandler).
+        if (metric.Points.RemoveAll(point => point.Attributes.Any(attribute => attribute.Key is NotExportedAttribute)) > 0 && metric.Points.Count is 0)
+            return false;
+        return true;
     }
+
+    private static readonly FrozenSet<string> DroppedMetrics = FrozenSet.Create(StringComparer.Ordinal,
+        "aspnetcore.components.handle_event.duration", "aspnetcore.routing.match_attempts",
+        "http.client.open_connections", "http.client.connection.duration", "http.client.request.time_in_queue",
+        "dotnet.gc.last_collection.heap.size", "dotnet.gc.last_collection.heap.fragmentation.size",
+        "dotnet.jit.compiled_methods", "dotnet.jit.compiled_il.size", "dotnet.jit.compilation.time",
+        "dotnet.assembly.count", "dotnet.timer.count", "dotnet.process.cpu.count",
+        "http.server.active_requests", "http.client.active_requests");
+
+    private static readonly string[] DroppedMetricPrefixes =
+        ["kestrel.", "signalr.", "fusioncache.", "belemetry.", "hangfire.jobs.", "aspnetcore.authentication.", "aspnetcore.authorization."];
 
     /// <summary>
     /// The server's exception handler tags the request's span, and the client's tags the entry it logs (a logging scope,

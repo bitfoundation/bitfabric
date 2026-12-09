@@ -58,8 +58,10 @@ public class TelemetryKeepsErrorsAndNoSecretsTests
             page.Attributes.Set("url.path", "/healthcare-plans");
             Assert.IsTrue(processor.OnSpan(page), "A page whose address starts like a health check is never exported.");
 
-            Assert.IsFalse(processor.OnMetric(new() { Name = "aspnetcore.routing.match_attempts" }), "A metric nothing reads is exported every minute.");
-            Assert.IsTrue(processor.OnMetric(new() { Name = "http.server.request.duration" }));
+            foreach (var unread in new[] { "aspnetcore.routing.match_attempts", "dotnet.gc.last_collection.heap.size", "kestrel.active_connections", "aspnetcore.authorization.attempts" })
+                Assert.IsFalse(processor.OnMetric(new() { Name = unread }), $"{unread}, which nothing reads, is exported.");
+            foreach (var read in new[] { "http.server.request.duration", "dotnet.process.memory.working_set", "hangfire.job.duration" })
+                Assert.IsTrue(processor.OnMetric(new() { Name = read }), $"{read} is dropped.");
         }
 
         // A client samples its own logs; a server's were sampled before any logger provider saw them, and pass as they are.

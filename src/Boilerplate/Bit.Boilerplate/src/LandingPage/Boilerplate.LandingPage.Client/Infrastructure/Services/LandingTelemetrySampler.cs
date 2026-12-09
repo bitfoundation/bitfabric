@@ -1,4 +1,5 @@
 //-:cnd:noEmit
+using System.Collections.Frozen;
 using System.Text.RegularExpressions;
 using Bit.Belemetry;
 
@@ -57,9 +58,20 @@ public sealed partial class LandingTelemetrySampler : IBelemetryProcessor
 
     public bool OnMetric(BelemetryMetric metric)
     {
-        return ExportEverything || metric.Name is not ("aspnetcore.components.handle_event.duration" or "aspnetcore.routing.match_attempts"
-            or "http.client.open_connections" or "http.client.connection.duration" or "http.client.request.time_in_queue");
+        return ExportEverything || (DroppedMetrics.Contains(metric.Name) is false
+            && DroppedMetricPrefixes.Any(prefix => metric.Name.StartsWith(prefix, StringComparison.Ordinal)) is false);
     }
+
+    private static readonly FrozenSet<string> DroppedMetrics = FrozenSet.Create(StringComparer.Ordinal,
+        "aspnetcore.components.handle_event.duration", "aspnetcore.routing.match_attempts",
+        "http.client.open_connections", "http.client.connection.duration", "http.client.request.time_in_queue",
+        "dotnet.gc.last_collection.heap.size", "dotnet.gc.last_collection.heap.fragmentation.size",
+        "dotnet.jit.compiled_methods", "dotnet.jit.compiled_il.size", "dotnet.jit.compilation.time",
+        "dotnet.assembly.count", "dotnet.timer.count", "dotnet.process.cpu.count",
+        "http.server.active_requests", "http.client.active_requests");
+
+    private static readonly string[] DroppedMetricPrefixes =
+        ["kestrel.", "signalr.", "fusioncache.", "belemetry.", "hangfire.jobs.", "aspnetcore.authentication.", "aspnetcore.authorization."];
 
     [GeneratedRegex(@"/(alive|health)(?![\w-])", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex HealthCheckPath();
