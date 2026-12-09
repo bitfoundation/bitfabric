@@ -11800,9 +11800,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="FreeLicenses" xml:space="preserve">
     <value>Kostenlose Lizenzen</value>
   </data>
-  <data name="FreeLicensesUsedOfDefault" xml:space="preserve">
-    <value>{0} genutzt; jedes Konto erhält {1}</value>
-  </data>
   <data name="LicenseFreeLicenseUsed" xml:space="preserve">
     <value>Die kostenlose Lizenz Ihres Kontos wird bereits von einem anderen Projekt genutzt. Eine Lizenz für dieses Projekt gibt es mit dem Pro-Tarif.</value>
   </data>

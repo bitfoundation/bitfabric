@@ -74,7 +74,6 @@ public partial class AppDbContext
     /// <summary>The trials bit CLI asked for, and the licenses teams hold for their projects (See LicenseController).</summary>
     public DbSet<ProjectTrial> ProjectTrials { get; set; } = default!;
     public DbSet<IssuedLicense> IssuedLicenses { get; set; } = default!;
-    public DbSet<FreeLicenseGrant> FreeLicenseGrants { get; set; } = default!;
 
     /// <summary>The anonymous concerns of the AI evaluations of bit Fabric and the questions asked about it (See EvaluationRecorder).</summary>
     public DbSet<Features.Evaluation.Models.EvaluationConcern> EvaluationConcerns { get; set; } = default!;

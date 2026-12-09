@@ -107,7 +107,6 @@ namespace Bit.Fabric.Shared.Infrastructure.Dtos;
 [JsonSerializable(typeof(LicenseDto))]
 [JsonSerializable(typeof(List<LicenseDto>))]
 [JsonSerializable(typeof(ProjectLicenseDto))]
-[JsonSerializable(typeof(FreeLicensesDto))]
 [JsonSerializable(typeof(ProjectDto))]
 [JsonSerializable(typeof(List<ProjectDto>))]
 [JsonSerializable(typeof(RenameProjectRequestDto))]

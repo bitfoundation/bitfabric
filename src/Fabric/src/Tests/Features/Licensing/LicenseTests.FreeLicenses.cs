@@ -1,11 +1,14 @@
 using Bit.Fabric.Server.Api.Features.Tenants;
+using Bit.Fabric.Shared.Features.Identity;
+using Bit.Fabric.Shared.Features.Identity.Dtos;
 using Bit.Fabric.Shared.Features.Licensing;
+using Bit.Fabric.Tests.Features.Identity;
 
 namespace Bit.Fabric.Tests.Features.Licensing;
 
 /// <summary>
 /// How many projects an account gets a free license for (bitfabric-internal/specs/product.md, Some accounts get more free
-/// licenses): one, unless a global admin gives it another number on the Users page.
+/// licenses): one, unless a global admin gives one of its User groups another number, or no limit, on the group's Quota tab.
 /// </summary>
 public partial class LicenseTests
 {
@@ -39,32 +42,31 @@ public partial class LicenseTests
     }
 
     /// <summary>
-    /// A global admin gives an account three free licenses, which take the projects it licenses next up to the third, and
-    /// takes the number back to the default, which leaves the licenses it got in place and renewable.
+    /// A global admin gives a User group of their own team three free licenses and adds a customer, who is in another team,
+    /// to it: the projects the customer licenses next take them up to the third. Unlimited, the fourth gets one too; taken
+    /// back to the default, the licenses the customer got stay and renew, and another project is refused.
     /// </summary>
     [TestMethod]
-    public async Task AGlobalAdmin_Should_GiveAnAccountMoreFreeLicenses_AndTakeThemBack()
+    public async Task AGlobalAdmin_Should_GiveAUserGroupsMembersMoreFreeLicenses_OrNoLimit()
     {
         await using var server = await StartServer(configuration => configuration["Licensing:FreeLicenses"] = "1");
-        await using var admin = await SignInAsGlobalAdmin(server);
+        await using var admin = server.CreateAppClient();
+        var (adminEmail, adminId) = await TestAccountUtils.CreateAndSignIn(admin, TestContext.CancellationToken);
+        await using var globalAdminGrant = await TestAccountUtils.MakeGlobalAdmin(admin, adminId, TestContext.CancellationToken);
+        await TestAccountUtils.Elevate(admin, adminEmail, TestContext.CancellationToken);
+        var roles = admin.GetController<IRoleManagementController>();
+
         var customerEmail = await TestUsers.SignUp(server, TestContext.CancellationToken);
-        var customerId = await UserIdOf(server, customerEmail);
         await using var customer = await SignIn(server, customerEmail);
         var licenses = customer.GetController<ILicenseController>();
         var team = await CreateTeam(customer, "Northwind");
-        var projects = new[] { Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid() };
-        var freeLicenses = admin.GetController<IFreeLicenseController>();
+        var projects = new[] { Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid() };
 
         await licenses.Issue(new() { Project = projects[0], Name = "Northwind", Commit = NewCommit(), TeamId = team }, TestContext.CancellationToken);
 
-        var before = await freeLicenses.Get(customerId, TestContext.CancellationToken);
-        Assert.IsNull(before.Licenses, "No number of its own: the default.");
-        Assert.AreEqual(1, before.Default);
-        Assert.AreEqual(1, before.Used);
-
-        var given = await freeLicenses.Set(new() { UserId = customerId, Licenses = 3, Version = before.Version }, TestContext.CancellationToken);
-        Assert.AreEqual(3, given.Licenses);
-        Assert.AreEqual(1, given.Used);
+        var group = await roles.Create(new() { Id = Guid.CreateVersion7(), Name = $"partners-{Guid.NewGuid():N}" }, TestContext.CancellationToken);
+        await roles.AddClaims(group.Id, [FreeLicensesClaim("3")], TestContext.CancellationToken);
+        await roles.ToggleUserRole(new() { RoleId = group.Id, UserId = await UserIdOf(server, customerEmail) }, TestContext.CancellationToken);
 
         await licenses.Issue(new() { Project = projects[1], Name = "Northwind", Commit = NewCommit(), TeamId = team }, TestContext.CancellationToken);
         await licenses.Issue(new() { Project = projects[2], Name = "Northwind", Commit = NewCommit(), TeamId = team }, TestContext.CancellationToken);
@@ -73,56 +75,54 @@ public partial class LicenseTests
         Assert.AreEqual(nameof(AppStrings.LicenseFreeLicensesUsed), refused.Key);
         Assert.Contains("3", refused.Message);
 
-        var used = await freeLicenses.Get(customerId, TestContext.CancellationToken);
-        Assert.AreEqual(3, used.Used);
+        await roles.UpdateClaims(group.Id, [FreeLicensesClaim("-1")], TestContext.CancellationToken);
+        await licenses.Issue(new() { Project = projects[3], Name = "Northwind", Commit = NewCommit(), TeamId = team }, TestContext.CancellationToken);
 
-        var again = await freeLicenses.Set(new() { UserId = customerId, Licenses = 3, Version = used.Version }, TestContext.CancellationToken);
-        await Assert.ThrowsExactlyAsync<ConflictException>(() => freeLicenses.Set(new() { UserId = customerId, Licenses = 5, Version = used.Version }, TestContext.CancellationToken), "A number read before someone else changed it.");
+        await roles.DeleteClaims(group.Id, [FreeLicensesClaim("-1")], TestContext.CancellationToken);
+        await licenses.Issue(new() { Project = projects[3], Name = "Northwind", Commit = NewCommit(), TeamId = team }, TestContext.CancellationToken);
+        await Assert.ThrowsExactlyAsync<ConflictException>(() => licenses.Issue(new() { Project = projects[4], Name = "Northwind", Commit = NewCommit(), TeamId = team }, TestContext.CancellationToken));
 
-        var back = await freeLicenses.Set(new() { UserId = customerId, Licenses = null, Version = again.Version }, TestContext.CancellationToken);
-        Assert.IsNull(back.Licenses);
-        Assert.AreEqual(3, back.Used, "The licenses it got stay.");
-
-        await licenses.Issue(new() { Project = projects[2], Name = "Northwind", Commit = NewCommit(), TeamId = team }, TestContext.CancellationToken);
-        await Assert.ThrowsExactlyAsync<ConflictException>(() => licenses.Issue(new() { Project = projects[3], Name = "Northwind", Commit = NewCommit(), TeamId = team }, TestContext.CancellationToken));
+        await Assert.ThrowsExactlyAsync<BadRequestException>(() => roles.AddClaims(group.Id, [FreeLicensesClaim("-2")], TestContext.CancellationToken));
     }
 
-    /// <summary>Only a global admin sees or changes an account's free licenses: the account itself and a team's admin don't.</summary>
+    /// <summary>
+    /// Only a global admin gives free licenses: a team's admin can neither set the number on a group of their team nor add
+    /// anyone to a group a global admin set it on, since the number holds in every team.
+    /// </summary>
     [TestMethod]
-    public async Task FreeLicenses_Should_BeOnlyAGlobalAdminsToChange()
+    public async Task FreeLicenses_Should_BeOnlyAGlobalAdminsToGive()
     {
         await using var server = await StartServer();
-        var email = await TestUsers.SignUp(server, TestContext.CancellationToken);
-        var userId = await UserIdOf(server, email);
-        await using var client = await SignIn(server, email);
-        await CreateTeam(client, "Contoso Labs");
-        var freeLicenses = client.GetController<IFreeLicenseController>();
+        var ownerEmail = await TestUsers.SignUp(server, TestContext.CancellationToken);
+        await using var owner = await SignIn(server, ownerEmail);
+        var team = await CreateTeam(owner, "Contoso Labs");
+        Assert.IsTrue(await owner.AuthManager.SwitchTenant(team, TestContext.CancellationToken));
+        await TestAccountUtils.Elevate(owner, ownerEmail, TestContext.CancellationToken);
+        var ownersRoles = owner.GetController<IRoleManagementController>();
 
-        await Assert.ThrowsExactlyAsync<ForbiddenException>(() => freeLicenses.Get(userId, TestContext.CancellationToken));
-        await Assert.ThrowsExactlyAsync<ForbiddenException>(() => freeLicenses.Set(new() { UserId = userId, Licenses = 10 }, TestContext.CancellationToken));
+        var ownGroup = await ownersRoles.Create(new() { Id = Guid.CreateVersion7(), Name = $"friends-{Guid.NewGuid():N}" }, TestContext.CancellationToken);
+        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => ownersRoles.AddClaims(ownGroup.Id, [FreeLicensesClaim("10")], TestContext.CancellationToken));
+        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => ownersRoles.UpdateClaims(ownGroup.Id, [FreeLicensesClaim("10")], TestContext.CancellationToken));
+
+        await using var admin = server.CreateAppClient();
+        var (adminEmail, adminId) = await TestAccountUtils.CreateAndSignIn(admin, TestContext.CancellationToken);
+        await using var globalAdminGrant = await TestAccountUtils.MakeGlobalAdmin(admin, adminId, TestContext.CancellationToken);
+        Assert.IsTrue(await admin.AuthManager.SwitchTenant(team, TestContext.CancellationToken));
+        await TestAccountUtils.Elevate(admin, adminEmail, TestContext.CancellationToken);
+        var adminsRoles = admin.GetController<IRoleManagementController>();
+
+        var partners = await adminsRoles.Create(new() { Id = Guid.CreateVersion7(), Name = $"partners-{Guid.NewGuid():N}" }, TestContext.CancellationToken);
+        await adminsRoles.AddClaims(partners.Id, [FreeLicensesClaim("10")], TestContext.CancellationToken);
+
+        var ownerId = await UserIdOf(server, ownerEmail);
+        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => ownersRoles.ToggleUserRole(new() { RoleId = partners.Id, UserId = ownerId }, TestContext.CancellationToken));
 
         Assert.Contains(AppFeatures.System.FreeLicenses_Manage, AppFeatures.GetGlobalAdminFeatures().Select(feature => feature.Value).ToArray());
         Assert.DoesNotContain(AppFeatures.System.FreeLicenses_Manage, AppFeatures.GetTenantAdminFeatures().Select(feature => feature.Value).ToArray());
         Assert.DoesNotContain(AppFeatures.System.FreeLicenses_Manage, AppFeatures.GetDemoFeatures().Select(feature => feature.Value).ToArray());
     }
 
-    /// <summary>An account of its own in the seeded g-admin role, signed in after it joined, so its token carries the role.</summary>
-    private async Task<AppClient> SignInAsGlobalAdmin(AppTestServer server)
-    {
-        var email = await TestUsers.SignUp(server, TestContext.CancellationToken);
-
-        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
-        {
-            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-            var userId = await dbContext.Users.Where(user => user.Email == email).Select(user => user.Id).SingleAsync(TestContext.CancellationToken);
-            var roleId = await dbContext.Roles.Where(role => role.Name == AppRoles.GlobalAdmin).Select(role => role.Id).SingleAsync(TestContext.CancellationToken);
-
-            await dbContext.UserRoles.AddAsync(new UserRole { UserId = userId, RoleId = roleId }, TestContext.CancellationToken);
-            await dbContext.SaveChangesAsync(TestContext.CancellationToken);
-        }
-
-        return await SignIn(server, email);
-    }
+    private static ClaimDto FreeLicensesClaim(string value) => new() { ClaimType = AppClaimTypes.MAX_FREE_LICENSES, ClaimValue = value };
 
     /// <summary>Makes the account a member of the team, as an accepted invitation does.</summary>
     private async Task Join(AppTestServer server, Guid team, string email)

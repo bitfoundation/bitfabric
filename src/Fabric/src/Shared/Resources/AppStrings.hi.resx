@@ -11800,9 +11800,6 @@
   <data name="FreeLicenses" xml:space="preserve">
     <value>मुफ़्त लाइसेंस</value>
   </data>
-  <data name="FreeLicensesUsedOfDefault" xml:space="preserve">
-    <value>{0} इस्तेमाल हुए; हर खाते को {1} मिलते हैं</value>
-  </data>
   <data name="LicenseFreeLicenseUsed" xml:space="preserve">
     <value>आपके खाते का मुफ़्त लाइसेंस पहले से किसी दूसरे प्रोजेक्ट में इस्तेमाल हो रहा है। इस प्रोजेक्ट का लाइसेंस Pro प्लान के साथ मिलता है।</value>
   </data>

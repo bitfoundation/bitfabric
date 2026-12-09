@@ -122,10 +122,9 @@ public partial class LicenseController : AppControllerBase, ILicenseController
         // Every license is free today, so a project licensed before takes none of the account's free licenses.
         if (licensedBefore is false)
         {
-            var free = await freeLicenses.Of(userId, cancellationToken);
-            var licenses = free.Licenses ?? free.Default;
+            var licenses = await freeLicenses.Allowed(userId, cancellationToken);
 
-            if (free.Used >= licenses)
+            if (licenses is not AppClaimTypes.UNLIMITED_FREE_LICENSES && await freeLicenses.Used(userId, cancellationToken) >= licenses)
                 throw new ConflictException(licenses is 1
                     ? Localizer[nameof(AppStrings.LicenseFreeLicenseUsed)]
                     : Localizer[nameof(AppStrings.LicenseFreeLicensesUsed), licenses]);

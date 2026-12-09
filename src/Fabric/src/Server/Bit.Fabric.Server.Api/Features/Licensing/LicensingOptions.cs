@@ -18,7 +18,7 @@ public partial class LicensingOptions
     [Range(1, 3650)]
     public int FreeDays { get; set; } = 365;
 
-    /// <summary>How many projects an account gets a free license for, unless a global admin gives it another number (See FreeLicenses).</summary>
+    /// <summary>How many projects an account gets a free license for, unless one of its User groups gives another number (See FreeLicenses).</summary>
     [Range(0, 1000)]
     public int FreeLicenses { get; set; } = 1;
 

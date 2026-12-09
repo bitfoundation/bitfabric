@@ -11800,9 +11800,6 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
   <data name="FreeLicenses" xml:space="preserve">
     <value>Gratis licenser</value>
   </data>
-  <data name="FreeLicensesUsedOfDefault" xml:space="preserve">
-    <value>{0} brugt; hver konto får {1}</value>
-  </data>
   <data name="LicenseFreeLicenseUsed" xml:space="preserve">
     <value>Din kontos gratis licens bruges allerede af et andet projekt. En licens til dette projekt følger med Pro-abonnementet.</value>
   </data>

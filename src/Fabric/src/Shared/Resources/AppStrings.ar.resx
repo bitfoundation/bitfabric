@@ -11800,9 +11800,6 @@
   <data name="FreeLicenses" xml:space="preserve">
     <value>التراخيص المجانية</value>
   </data>
-  <data name="FreeLicensesUsedOfDefault" xml:space="preserve">
-    <value>المستخدَم: {0}؛ يحصل كل حساب على {1}</value>
-  </data>
   <data name="LicenseFreeLicenseUsed" xml:space="preserve">
     <value>الترخيص المجاني لحسابك مستخدم بالفعل لمشروع آخر. يأتي ترخيص هذا المشروع مع خطة Pro.</value>
   </data>

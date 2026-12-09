@@ -11800,9 +11800,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="FreeLicenses" xml:space="preserve">
     <value>Licencias gratuitas</value>
   </data>
-  <data name="FreeLicensesUsedOfDefault" xml:space="preserve">
-    <value>En uso: {0}; cada cuenta recibe {1}</value>
-  </data>
   <data name="LicenseFreeLicenseUsed" xml:space="preserve">
     <value>La licencia gratuita de su cuenta ya la usa otro proyecto. La licencia de este proyecto viene con el plan Pro.</value>
   </data>

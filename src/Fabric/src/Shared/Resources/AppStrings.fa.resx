@@ -11862,9 +11862,6 @@
   <data name="FreeLicenses" xml:space="preserve">
     <value>License‌های رایگان</value>
   </data>
-  <data name="FreeLicensesUsedOfDefault" xml:space="preserve">
-    <value>{0} تا استفاده شده؛ هر حساب {1} تا می‌گیرد</value>
-  </data>
   <data name="LicenseFreeLicenseUsed" xml:space="preserve">
     <value>License رایگان حسابتان را پروژه‌ی دیگری گرفته است. License این پروژه با پلن Pro می‌آید.</value>
   </data>

@@ -1,13 +1,10 @@
-using Bit.Fabric.Server.Api.Features.Licensing.Models;
-using Bit.Fabric.Shared.Features.Licensing.Dtos;
-
 namespace Bit.Fabric.Server.Api.Features.Licensing;
 
 /// <summary>
 /// How many projects an account gets a free license for (bitfabric-internal/specs/product.md, Some accounts get more free
-/// licenses): <see cref="LicensingOptions.FreeLicenses"/>, or the number a global admin gave it. A project counts for the
-/// account that got its first free license, in whichever team; a renewal, or a license for its new repository, counts
-/// nothing again, whoever gets it.
+/// licenses): the highest <see cref="AppClaimTypes.MAX_FREE_LICENSES"/> of its User groups, in whichever team, or
+/// <see cref="LicensingOptions.FreeLicenses"/> when none of them sets one. A project counts for the account that got its
+/// first free license, in whichever team; a renewal, or a license for its new repository, counts nothing again, whoever gets it.
 /// </summary>
 public partial class FreeLicenses
 {
@@ -15,22 +12,24 @@ public partial class FreeLicenses
 
     [AutoInject] private ServerApiSettings settings = default!;
 
-    public async Task<FreeLicensesDto> Of(Guid userId, CancellationToken cancellationToken)
+    /// <summary>The number <paramref name="userId"/> gets, or <see cref="AppClaimTypes.UNLIMITED_FREE_LICENSES"/>.</summary>
+    public async Task<int> Allowed(Guid userId, CancellationToken cancellationToken)
     {
-        var grant = await dbContext.FreeLicenseGrants.AsNoTracking().FirstOrDefaultAsync(grant => grant.UserId == userId, cancellationToken);
+        var values = (await dbContext.RoleClaims
+            .Where(claim => claim.ClaimType == AppClaimTypes.MAX_FREE_LICENSES && dbContext.UserRoles.Any(member => member.RoleId == claim.RoleId && member.UserId == userId))
+            .Select(claim => claim.ClaimValue)
+            .ToArrayAsync(cancellationToken))
+            .Select(value => int.Parse(value!, CultureInfo.InvariantCulture))
+            .ToArray();
 
-        return new()
-        {
-            UserId = userId,
-            Licenses = grant?.Licenses,
-            Default = settings.Licensing.FreeLicenses,
-            Used = await Used(userId, cancellationToken),
-            Version = grant?.Version ?? 0
-        };
+        if (values.Contains(AppClaimTypes.UNLIMITED_FREE_LICENSES))
+            return AppClaimTypes.UNLIMITED_FREE_LICENSES;
+
+        return values.Length is 0 ? settings.Licensing.FreeLicenses : values.Max();
     }
 
     /// <summary>The projects whose first free license <paramref name="userId"/> got.</summary>
-    private Task<int> Used(Guid userId, CancellationToken cancellationToken)
+    public Task<int> Used(Guid userId, CancellationToken cancellationToken)
     {
         var free = dbContext.IssuedLicenses.IgnoreQueryFilters().Where(license => license.Plan == LicenseSigner.FreePlan);
 

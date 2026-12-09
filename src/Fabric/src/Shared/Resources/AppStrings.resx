@@ -11862,9 +11862,6 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="FreeLicenses" xml:space="preserve">
     <value>Free licenses</value>
   </data>
-  <data name="FreeLicensesUsedOfDefault" xml:space="preserve">
-    <value>{0} used; every account gets {1}</value>
-  </data>
   <data name="LicenseFreeLicenseUsed" xml:space="preserve">
     <value>Your account's free license is already in use by another project. A license for this project comes with the Pro plan.</value>
   </data>

@@ -178,26 +178,3 @@ public partial class ProjectLicenseDto
 
     public string? FirstCommit { get; set; }
 }
-
-/// <summary>
-/// How many projects an account gets a free license for, and how many of them it has, as a global admin sees and sets
-/// them on the Users page (bitfabric-internal/specs/product.md, Some accounts get more free licenses).
-/// </summary>
-[DtoResourceType(typeof(AppStrings))]
-public partial class FreeLicensesDto
-{
-    public Guid UserId { get; set; }
-
-    /// <summary>The number a global admin gave the account; null for <see cref="Default"/>.</summary>
-    [Range(0, 1000, ErrorMessage = nameof(AppStrings.RangeAttribute_ValidationError))]
-    [Display(Name = nameof(AppStrings.FreeLicenses))]
-    public int? Licenses { get; set; }
-
-    /// <summary>The number every account gets unless a global admin gives it another. Not read back.</summary>
-    public int Default { get; set; }
-
-    /// <summary>The projects whose first free license the account got, which count against its number. Not read back.</summary>
-    public int Used { get; set; }
-
-    public long Version { get; set; }
-}

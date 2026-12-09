@@ -60,9 +60,10 @@ public class AppFeatures
         public const string Growth_View = "2.5";
 
         /// <summary>
-        /// A System feature, so global admins only: the number holds for every team the account is in.
+        /// A System feature, so global admins only: the number holds for every team the account is in, so a team's admin
+        /// who could set it would give their team's members more than their team.
         /// </summary>
-        [Description("Give an account free licenses for more projects, or fewer, than the default every account gets.")]
+        [Description("Give a User group's members free licenses for more projects than the default every account gets, or for any number.")]
         public const string FreeLicenses_Manage = "2.6";
     }
 

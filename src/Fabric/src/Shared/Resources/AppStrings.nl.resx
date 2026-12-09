@@ -11800,9 +11800,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="FreeLicenses" xml:space="preserve">
     <value>Gratis licenties</value>
   </data>
-  <data name="FreeLicensesUsedOfDefault" xml:space="preserve">
-    <value>{0} gebruikt; elk account krijgt er {1}</value>
-  </data>
   <data name="LicenseFreeLicenseUsed" xml:space="preserve">
     <value>De gratis licentie van uw account wordt al door een ander project gebruikt. Een licentie voor dit project hoort bij het Pro-abonnement.</value>
   </data>

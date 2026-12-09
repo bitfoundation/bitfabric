@@ -11800,9 +11800,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   <data name="FreeLicenses" xml:space="preserve">
     <value>Licences gratuites</value>
   </data>
-  <data name="FreeLicensesUsedOfDefault" xml:space="preserve">
-    <value>Utilisées : {0} ; chaque compte en reçoit {1}</value>
-  </data>
   <data name="LicenseFreeLicenseUsed" xml:space="preserve">
     <value>La licence gratuite de votre compte est déjà utilisée par un autre projet. La licence de ce projet est incluse dans le forfait Pro.</value>
   </data>
