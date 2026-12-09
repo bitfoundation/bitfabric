@@ -1,0 +1,60 @@
+# AI chat
+
+## Purpose
+
+An assistant on every page of the app, behind a floating button, that answers questions about the app and acts on it for the user: opens a page, changes the theme or language, signs them in, looks into an error on their device. Users type, attach pictures, dictate, have answers read aloud and talk to it in voice calls. Admins shape what it says on the System prompts page. Something new the assistant should know is an edit to its system prompt, and something new it should do is a tool in `AppChatbot` (`GetAIFunctions`), not a second chatbot.
+
+## Requirements
+
+- **It answers about the app and nothing else.** The Support system prompt keeps it to the app's features, how to use them and support for them, and anything else gets one polite sentence saying what it does help with. It answers in the language of the question, falling back to the user's culture, tailors device answers to the user's device and time zone, never names its tools and never asks for a password or a code. Under each answer it offers up to 3 next questions to tap.
+  - Acceptance: a tapped suggestion is sent as the user's own next question and answered.
+- **It acts on the app.** Its tools open a page of the app (an address within the app only, and it learns the pages from the `PageUrls` constants that carry a `[Description]`), change the theme or language, show the sign-in modal and wait for it, read the last error on the device, show a contact form and clear the app's files. The server runs every tool and the panel only shows them, each as a line in the user's language. An answer that did two or more such things shows them as steps, in the order they ran.
+  - Acceptance: asked for dark mode, the app turns dark, and what the assistant wrote before and after the change shows in that order as one answer.
+- **Clearing the app's files waits for the user's tap, every time.** An approval card lists what follows: signed out, this conversation deleted, the app restarted, and, during a call, the call ended. The floating button shows that a question is waiting while the panel is closed.
+  - Acceptance: declined, or passed over for another question, nothing is cleared and the model is told so. Approved, the conversation is gone from the device and the app restarts.
+- **It hands over to a person.** When it can't resolve an issue, it shows a contact form drafted with its summary of the conversation. A signed-in user is reached at their account; a signed-out one leaves an email or a phone number.
+  - Acceptance: a form nobody sent comes back after a reload still to be sent, and once sent it stays sent.
+- **Anyone may chat; pictures and voice need an account.** Attaching an image, dictating, reading aloud or calling while signed out opens the sign-in modal, with a message saying why, and the conversation stays where it was.
+- **Pictures.** Up to 3 images a message, 10 MB each, uploaded as they are picked and stored at most 512 pixels a side, without their EXIF data. The model sees the newest 3 pictures of the conversation, while the panel shows them all. An hourly job deletes images older than `AiChatImagesRetention` (3 hours); a deleted one is left out of later questions rather than failing them.
+- **Dictation and read aloud.** A recording of up to 2 MB becomes text in the message box, unsent. Read aloud speaks an answer's words without markup, links, code or emoji, a long answer whole and in order, and only answers the assistant wrote.
+  - Acceptance: neither serves a signed-out caller, text the assistant never wrote or edited since, or a burst of requests.
+- **Voice calls.** A phone button, where the device has WebRTC and a microphone, starts a call for a signed-in user that carries the conversation on, with the same prompt and tools. Both sides' words land in the conversation as they are spoken, and a message typed during the call goes into it and cuts the model short. Attaching, dictation and read aloud are off during a call. A user has one call at a time, a new one hangs up the old, and the server hangs up at `AI:OpenAI:RealtimeMaxCallDuration` (2 minutes), with a countdown on screen. Closing the panel doesn't end the call: the floating button leads back to it.
+  - Acceptance: only the server's own tools run, none from a response the user talked over and nothing destructive without a tap on the screen. A call that ends, or is still open when the app stops, is hung up at the provider.
+<!--#if (module == "Sales")-->
+<!--#if (database == "PostgreSQL" || database == "SqlServer")-->
+- **Product cards.** It helps the user choose among the cars the app sells: it searches them by meaning (`products.md`), with an optional make and price range, and shows the best matches as numbered cards with picture, name, make, price and a link, at most 6, the best match first, with up to 3 highlights each. The model only picks and orders them; names, prices and pictures come from the catalog. Ask on a card asks about that car, and a car photo the user attaches is identified, with an offer to find similar cars the app sells.
+  - Acceptance: only cars that exist show, once each, in the model's order; after a reload the model still reads the cards as its own words; on a phone, opening one closes the panel over it.
+<!--#endif-->
+<!--#endif-->
+<!--#if (ads == true)-->
+- A user who has trouble watching an ad is taken to the chat with that problem, and the prompt gives device-specific fixes for ad blockers and tracking prevention (`ads.md`).
+<!--#endif-->
+- **Bounded cost.** A question over 10,000 characters is refused, and not offered again. A user, or a signed-out address, gets 20 questions a minute; past that the panel says how long to wait and offers the question again then. Only the newest 40 messages go up and reach the model, an over-long one among them is dropped, and answers are capped at `AI:ChatOptions:MaxOutputTokens` (2000). Dictation, read aloud and starting a call are limited to 10 a minute per user and 100 per address.
+- **The conversation stays on the device**, its newest 40 messages under the user's id, so a reload or a change of language doesn't start it over. Signing in part way through carries it on; signing out or another account starts a fresh one. Clear, the panel's button or `/clear`, stops the answer, the reading and the call, and deletes it from the device. A browser that refuses to store it still chats. A stopped or failed answer stays on screen but never reaches the model again, a message sent while an answer streams stops that answer, `/regenerate` answers again, and each answer can be rated good or bad.
+- **The System prompts page** (`SystemPrompts_Write`, a privileged session, elevated access to save) edits each prompt as markdown, a tab per `PromptKind`. A saved Support prompt is used from the next question on, in voice calls too.
+  - Acceptance: the seeded prompts name only tools the chatbot has and variables it fills in.
+<!--#if (module == "Sales" || module == "Admin")-->
+  - Besides Support, it holds the prompt that checks product images (`products.md`).
+<!--#endif-->
+<!--#if (multitenant == true)-->
+- **Each tenant has its own prompts** (`tenants.md`), and a new tenant starts from the defaults.
+<!--#endif-->
+- **External AI clients** the user authorized (`connected-apps.md`) reach the tools that stay on the server, such as the app's pages, through `/mcp`. The tools that act on the user's app or show something in the chat are the panel's alone.
+- **Settings.** The chat needs `AI:OpenAI:ChatApiKey`, and `ChatEndpoint` takes any OpenAI compatible provider. Dictation, read aloud and voice calls each need their own key: `SpeechToTextApiKey`, `TextToSpeechApiKey` and `RealtimeApiKey`. `AI:ChatOptions` holds the model's options, including reasoning effort and whether the panel shows a summary of the reasoning.
+
+## Decisions
+
+- **The server keeps nothing of a conversation between answers.** The panel sends it with every question and keeps it on the device, and the model's provider stores nothing either. Storing it on the server instead means new bodies for `RestoreHistory`, `SaveHistory` and `ForgetHistory` only.
+- **Answers are signed.** The conversation comes back from the device, so an assistant message counts as the assistant's only where the server's signature over its words checks out; anything else reaches the model as the user's words, never as the assistant's rules, prices or promises. Read aloud speaks only signed answers, so its speech, billed to whoever runs the app, can't be spent on whatever a caller sends. A voice call's spoken answers are not signed: the caller controls the call's instructions, so a signature would vouch for whatever they made the model say.
+- **What the client sends is context, never authority.** The device, time zone and address reach the prompt as one cleaned, quoted value each, and a tool that needs to know whether the user is signed in checks it when it's called: the user can change any of these through prompt injection.
+- **History and pictures are capped.** The whole conversation goes up with every question, so an unbounded one grows the prompt and the bill until the provider rejects it, and a picture costs orders of magnitude more tokens than the sentence around it.
+- **What can't be taken back runs only on the user's tap.** The model can only ask, an approval left unanswered or cancelled counts as no, and the card's words are the app's, fixed per tool, never the model's.
+- **Speech runs on the server**, not on the browser's Web Speech, which is missing or crippled in a phone's web view, a home-screen PWA and the MAUI app, so all of them behave the same.
+- **In a voice call the audio goes straight between the device and the provider**, while the key, the prompt and the tools stay on the server: the server relays and records no audio. The caller can change their own call's instructions, but only the server's tools run, and each user has one call at a time, because every open call is billed by the minute.
+- **Speech has the tightest limit, counted per user.** It spends money at a third party on a button press. Counting users rather than addresses keeps a shared network from throttling a whole office as one caller, and the looser per-address limit catches many accounts driven from one host. Every limit counts per server instance and bounds the rate, not the bill: a spend limit on the provider's keys does that.
+
+## Open questions
+
+- A sent contact form and an answer's rating are only logged: delivering the request, to a CRM say, and storing the ratings are left to the project.
+- One agent answers everything, with one long prompt and every tool; separate agents for search, support and app guidance, with a coordinator picking one, aren't built.
+- In a voice call, a tool that acts on the app reaches the session's most recently connected tab, which may not be the tab on the call.

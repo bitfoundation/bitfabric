@@ -1,0 +1,43 @@
+# Languages and time zones
+
+## Purpose
+
+The app speaks to each user in their own language, in its direction, with dates in their calendar and time zone. Users pick a language and a time zone in the app menu; the server answers in the same language. Every text a user reads is a key in a `.resx` file with a value per language, so a new text is a key, never a hard-coded string or a table of translations.
+
+## Requirements
+
+- **The languages**, in `CultureInfoManager.SupportedCultures`: English (US, the default, and UK), Dutch, Persian, Swedish, Hindi, Chinese, Spanish, French, Arabic, German and Danish. Each text family ships English and the ten translations (`ar`, `da`, `de`, `es`, `fa`, `fr`, `hi`, `nl`, `sv`, `zh`): `AppStrings`, `IdentityStrings` and `BitBlazorUIStrings` in `src/Shared/Resources`, and `EmailStrings` for the emails. A text missing from a language shows its English.
+  - Acceptance: every language file has every key of its English file, with the same placeholders, and none blank.
+- **Right to left.** Arabic and Persian lay the whole app out right to left: the page's `lang` and `dir`, the components and the arrows follow the language.
+- **Calendars and formats** follow the language. Persian shows dates in the Persian calendar with its own month and day names; `CultureInfoManager.CreateCultureInfo` is where a language's formats are adjusted.
+<!--#if (module == "Admin" || module == "Sales")-->
+  - Acceptance: a price keeps its amount and currency in every language; the language formats only the number.
+<!--#endif-->
+- **Picking a language**, in the app menu and in the header of the sign-in pages, switches the app in place where it can and is kept: in a cookie on the web, in the app's storage in the Android, iOS, macOS and Windows apps, which start in it, else in the device's language.
+- **Which language a web page opens in.** Every page is served at `/{culture}/...`. An address without one is redirected to the language picked before, else the browser's (a bare `fa` included), else English (US). An address that names a supported language is served in it for everyone; one that names something else is the not found page.
+  - Acceptance: a picked right-to-left language shows at once, with its `lang` and `dir`, survives a reload and outranks the browser's on an address that names none; the redirect is never cached; files, the app shell and api calls are never redirected.
+  - Acceptance: a Blazor Server page keeps the language it was served in when it turns interactive.
+- **The time zone** is picked in the app menu, searchable, and kept on the device. Until one is picked, the device's zone is used. Every date and time on screen is shown in it through `TimeZoneService.ToLocalTime`, and picking another rebuilds the screen.
+  - Acceptance: a first visit shows the browser's zone; a zone picked in the menu shows at once and is still picked after a reload.
+- **The server answers in the user's language.** The app sends its language with every call, and the server's messages, validation errors, sign-in errors and wait times ("try again in ...") come back translated.
+- **Emails** are written in the language of the request that sends them and declare their `lang` and `dir`; the links of the sign-in emails open the app in the same language.
+  - Acceptance: every email renders in the reader's language, right to left in Persian.
+<!--#if (multitenant == true)-->
+  - A tenant invitation is written in the invitee's language, the one their latest session reported, else the inviter's (`tenants.md`).
+<!--#endif-->
+- **Search engines** index each language's own pages: each page names its address in every language (`hreflang`), with the address without a language as the default, and the sitemap lists the language-prefixed addresses. Each language also gets an entry of its own, so a reader of it in another region, Spanish in Mexico say, gets their language rather than the default.
+- **Adding a language** takes four lists that can't share code: `CultureInfoManager.SupportedCultures`, the language paths of the Android app's links (`MainActivity`'s `DataPathPrefixes`, in both casings), the cultures in the web app's `index.html`, and `SupportedLanguages` in `Bit.ResxTranslator.json`.
+  - Acceptance: a language in `SupportedCultures` but missing from any of the other three fails a test.
+- **Translations.** `bit translate` asks an AI model for every key a language lacks and keeps every translation already there, so a person's wording stays. The deploy runs it before it publishes.
+- **One language only.** `InvariantGlobalization` set to true in `src/Directory.Build.props` builds the app in English only: no language picker, no redirect, and a language in an address is the not found page.
+
+## Decisions
+
+- **The language is in the address.** The address alone then tells the languages apart, so pre-rendered pages are cached by the CDN and the browser, one purge of a page clears it in every language, and search engines index each language. No cache varies on a cookie or the browser's language.
+- **A link that names a language wins over the visitor's own choice**, so a shared link opens in its language for everyone. The redirect of an address without one is per visitor and never cached, or every later visitor would get the first one's language.
+- **The server doesn't set the language cookie on a pre-rendered page**: a `Set-Cookie` keeps the page out of the CDN's cache. The app saves the language once it runs, so a visitor who landed on a language's link keeps it on their next visit.
+- **In the browser, WebAssembly downloads one language's data as the app starts**, megabytes less on a first visit. Switching to a language outside that data reloads the app, which then starts in it.
+- **The time zone is kept on the device, not the account**, so it works the same signed in or out. Dates go through `TimeZoneService`, never the machine's zone: on Blazor Server that is the server's, shared by every visitor.
+- **Missing translations are filled in as the app deploys.** Commit only what you translate by hand; what ships is complete and the source stays small. Without the `OPENAI_APIKEY` secret, the deploy fails rather than ship English to a language.
+
+## Open questions

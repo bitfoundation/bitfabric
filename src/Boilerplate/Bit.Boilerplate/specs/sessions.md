@@ -1,0 +1,77 @@
+# Sessions
+
+## Purpose
+
+Where a user is signed in, and how much each of those places may do. Every sign-in (`sign-in.md`) is a session on one device, which the user sees and ends in the Sessions section of Settings. Privileged sessions cap how many devices reach the app's high-value pages at once, and elevated access asks the user to prove it's them again right before an action that decides who can get back into an account. A new high-value page takes `PRIVILEGED_ACCESS` and a new dangerous action takes `ELEVATED_ACCESS` (`AuthPolicies`); neither gets a mechanism of its own.
+
+## Requirements
+
+- **Every sign-in is a session**, kept with its device and platform, IP, app version, language, how it signed in, and when it started and was last used. The access token lives 5 minutes (`Identity:BearerTokenExpiration`) and is refreshed in the background, and a device stays signed in while it is used within `Identity:RefreshTokenExpiration` (14 days). With Remember me unchecked at sign-in, the tokens last only until the tab or the app closes, so nothing stays on a shared computer.
+<!--#if (cloudflare == true)-->
+  - It also keeps the city and country Cloudflare reports for it.
+<!--#endif-->
+  - Acceptance: a refresh replaces the refresh token and records when the session was last used, and Remember me holds after it. A replaced refresh token used again is refused and ends the session, unless it is the one just replaced, retried within seconds after its answer was lost. Signing out ends the session on the server. A refresh token can't call the api, and an access token can't refresh.
+- **The Sessions section of Settings** shows the current session, then the others by last use: where it is, when it was last seen (Online within 5 minutes, Recently within 15), the device, and whether it is privileged. Apps signed in over OAuth are listed apart (`connected-apps.md`). Revoking a session takes elevated access; the current one ends by signing out instead. A revoked device is out at its next refresh, within 5 minutes.
+<!--#if (signalR == true || notification == true)-->
+  - Each session also shows whether its device lets the app notify it.
+<!--#endif-->
+<!--#if (signalR == true)-->
+  - A revoked device that is online signs out at once, and its realtime connection is dropped.
+<!--#endif-->
+  - Acceptance: `/pages/settings?sw-section=sessions` shows the list, and `&sw-confirm=ask` the prompt that revoking opens first.
+- **A new password, a reset, turning two-factor on or off, a new authenticator key or a new email or phone number signs out every device**, this one too, at its next refresh.
+- **Privileged sessions.** A user's first sessions up to their cap are privileged; any more stay signed in without the pages and actions behind `PRIVILEGED_ACCESS`:
+  - Users, User groups and OAuth clients.
+<!--#if (module == "Admin")-->
+  - The dashboard, categories and products.
+<!--#endif-->
+<!--#if (sample == true || offlineDb == true)-->
+  - The todo list.
+<!--#endif-->
+<!--#if (signalR == true)-->
+  - The AI chat's system prompts.
+<!--#endif-->
+<!--#if (multitenant == true)-->
+  - Managing every tenant.
+<!--#endif-->
+  - The cap is the highest Max privileged sessions among the user's groups (`users-and-groups.md`), else `Identity:MaxPrivilegedSessionsCount` (3); `-1` is no limit, which global admins have. A session that got privileged keeps it until it ends. One past the cap earns it at its next refresh once a privileged one has ended, and a page that refuses it refreshes first. The Sessions section says how many of the allowed devices are in use, and the refusing page links to it with Try removing other sessions. Settings is never behind it.
+  - Acceptance: at a cap of 3, three devices are privileged and a fourth isn't, and its privileged page shows `/pages/not-authorized?sw-case=privilege`; once one of the three signs out, the fourth gets it back on opening such a page.
+<!--#if (multitenant == true)-->
+  - Switching tenant clears it, and it is earned again under that tenant's groups (`tenants.md`). Acceptance: a user at their cap in one tenant who creates their own tenant and lifts their cap there is still capped back in the first.
+<!--#endif-->
+- **Elevated access**, the step-up: before an action that decides who can get back into the account, the app asks the user to prove it's them, unless they did in the last 5 minutes (`Identity:BearerTokenExpiration`). It guards revoking a session, changing the user name, email or phone, adding a passkey, any change to two-factor, deleting the account, exporting personal data, setting a device PIN, and admins' actions like those in `users-and-groups.md`. The prompt offers a passkey this device has, a code from the authenticator app when two-factor is on, or a 6-digit code sent to every confirmed email and phone, and says where it went; a code lasts 5 minutes, and a new one is sent once it is used or expired. A sign-in with a one-time code, a provider, a passkey or two-factor starts elevated; a password sign-in doesn't.
+<!--#if (signalR == true || notification == true)-->
+  - The code also goes to the user's other trusted sessions that allow notifications and can be reached, and only then does the prompt name other devices.
+<!--#endif-->
+<!--#if (multitenant == true)-->
+  - Leaving a tenant takes it too (`tenants.md`).
+<!--#endif-->
+  - Acceptance: after a password sign-in, changing the email, any change to two-factor, adding a passkey and deleting the account are refused until the user steps up, while the two-factor settings still load without the authenticator key. A code from the authenticator app doesn't step up while two-factor is off, and a passkey that matches none of the account's fails the refresh.
+<!--#if (signalR == true || notification == true)-->
+- **Trusted sessions**: a session opened with two-factor, a provider or a passkey is trusted; one opened with a password, a one-time code or an OAuth grant isn't. The sign-in, step-up, second-factor and reset codes are pushed only to trusted sessions.
+  - Acceptance: a session opened with a password isn't trusted, and one that passed the second factor is.
+<!--#endif-->
+<!--#if (signalR == true)-->
+  - Acceptance: online and allowed to notify, a trusted phone gets the code a laptop asks for, and the answer says so; the session kept from before two-factor, opened with a mailed code, never gets it; muted or offline, the phone isn't named.
+<!--#endif-->
+- **Two-factor sessions** (`TFA_ENABLED`) are the ones that signed in with the second factor, and stay so across refreshes; turning two-factor on doesn't make the current session one. Paired with a feature, it keeps a long-held capability, like an OAuth grant to `/dev-mcp`, from users without two-factor (`connected-apps.md`).
+- **Pages render on the server for the signed-in user** from a cookie that script on the page can't read. Signing out removes it, so the next person at the computer gets no pages rendered for the previous one.
+- **Sessions not used** within `Identity:RefreshTokenExpiration` are deleted by a daily job; an app's OAuth grant follows `OAuth:RefreshTokenExpiration` instead (`connected-apps.md`).
+
+## Decisions
+
+- **A session row beside stateless tokens.** A request is authorized from its token alone, with no database read, and the row is what makes revoking a device possible: deleted, its device can no longer refresh.
+- **The cap limits full access, not signing in**, and a new session never takes an older one's slot. Settings stays outside it, or a user over the cap could never reach the screen that frees a slot.
+<!--#if (multitenant == true)-->
+- **Switching tenant clears privilege.** The cap lives on a group and groups belong to a tenant, so a session that kept privilege earned under one tenant's cap would carry it into every tenant, and a higher cap in one tenant would lift it everywhere, once per device.
+<!--#endif-->
+- **Elevation is a deadline, not a flag.** The token holds when it ends, so carrying it across a refresh, a tenant switch included, can't extend it.
+- **A one-time code proves what the step-up asks for; a password doesn't.** So a code sign-in, whether mailed, texted, pushed or made after a provider or a passkey, starts elevated, and a password sign-in doesn't.
+<!--#if (signalR == true || notification == true)-->
+- **Codes go only to trusted sessions.** Anyone may ask for a reset code and it resets the password outright, so a session opened with a leaked password must not pull one in: sign in with it, allow notifications, ask for a reset, and the account is taken. It doesn't defend a signed-in device somebody else is sitting at.
+<!--#endif-->
+- **Elevated access for one action, a two-factor session for what stays open.** Elevation expires in minutes; a capability held for long would outlive it.
+- **A reused refresh token ends the session**, as only a stolen copy is used twice. The seconds of grace cover a device whose answer was lost and which retries with the token it still holds.
+- **Old sessions go after the refresh token's lifetime**, when they could no longer produce a working token anyway. Nothing else removes one but the user, so every device simply closed would keep its IP, place and device name forever.
+
+## Open questions

@@ -925,6 +925,43 @@
                         "src/Tests/Features/AppHost/**"
                     ]
                 },
+                // The spec of a feature goes with the feature.
+                {
+                    "condition": "(multitenant != true)",
+                    "exclude": [
+                        "specs/tenants.md"
+                    ]
+                },
+                {
+                    "condition": "(signalR != true)",
+                    "exclude": [
+                        "specs/ai-chat.md"
+                    ]
+                },
+                {
+                    "condition": "(signalR != true && notification != true)",
+                    "exclude": [
+                        "specs/push-notifications.md"
+                    ]
+                },
+                {
+                    "condition": "(module != Admin && module != Sales)",
+                    "exclude": [
+                        "specs/products.md"
+                    ]
+                },
+                {
+                    "condition": "(sample != true && offlineDb != true)",
+                    "exclude": [
+                        "specs/todo.md"
+                    ]
+                },
+                {
+                    "condition": "(ads != true)",
+                    "exclude": [
+                        "specs/ads.md"
+                    ]
+                },
                 {
                     "condition": "(workbenchSamples != true)",
                     "exclude": [
