@@ -11,14 +11,17 @@ public static class BelemetryOptionsExtensions
             options.AddTraceSources(ActivitySource.Current.Name);
             options.AddMeters(Meter.Current.Name);
 
-            // Belemetry's default, Microsoft.AspNetCore.Components*, takes Blazor's three meters. Two of them come back by name, so
-            // the third, Microsoft.AspNetCore.Components.Lifecycle, stays out: a series a minute for each component type.
-            options.Metrics.Meters.Remove("Microsoft.AspNetCore.Components*");
-            options.AddMeters("Microsoft.AspNetCore.Components", "Microsoft.AspNetCore.Components.Server.Circuits");
+            // Belemetry's default, Microsoft.AspNetCore.Components*, takes Blazor's three meters. Outside Development two of them come
+            // back by name, so the third, Microsoft.AspNetCore.Components.Lifecycle, stays out: a series a minute for each component type.
+            if (AppEnvironment.IsDevelopment() is false)
+            {
+                options.Metrics.Meters.Remove("Microsoft.AspNetCore.Components*");
+                options.AddMeters("Microsoft.AspNetCore.Components", "Microsoft.AspNetCore.Components.Server.Circuits");
+            }
 
             options.Browser.TrackPageVisitTime = true;
-            // The page load's navigation timings (domInteractive, loadEventEnd and the rest): the web vitals measure what a visitor waits for.
-            options.Browser.DocumentLoad = false;
+            // Outside Development the page load's navigation timings (domInteractive, loadEventEnd and the rest) stay out: the web vitals measure what a visitor waits for.
+            options.Browser.DocumentLoad = AppEnvironment.IsDevelopment();
 
             // deployment.environment.name, which OTLP backends filter on. Test builds pass -p:Environment=Test (See AppEnvironment).
             options.Environment ??= AppEnvironment.Current;
