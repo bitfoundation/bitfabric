@@ -213,8 +213,8 @@ jobs:
           ServerAddress: ${{ vars.SERVER_API_ADDRESS || vars.SERVER_ADDRESS }}
           # The pages and the apps post their telemetry to the web app's own address, whose /v1/ paths go to the dashboard.
           Belemetry.OtlpEndpoint: ${{ vars.SERVER_ADDRESS }}
-          # Every app, the server and the clients alike: the clients read no setting at run time. Test and Production share
-          # one resource, and each shows as a cloud role of its own, such as [Production]/serverapi.
+          # Every app, the server and the clients alike: the clients read no setting at run time. Only the Production
+          # environment has this secret, so Test's apps send to its dashboard alone.
           ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
           AdsPushVapid.PublicKey: ${{ secrets.PUBLIC_VAPIDKEY }}
 

@@ -979,11 +979,17 @@ public static partial class Program
         healthChecksBuilder.TalksTo("cloudflare", "Cloudflare", "api.cloudflare.com");
 
 
-        AddCachedCheckIfConfigured("appInsights", HealthCheckCategories.Integrations, string.IsNullOrWhiteSpace(configuration["ApplicationInsights:ConnectionString"]) is false, "ApplicationInsights:ConnectionString",
-            sp => ActivatorUtilities.CreateInstance<AppInsightsHealthCheck>(sp), cacheDuration: TimeSpan.FromMinutes(5), timeout: TimeSpan.FromSeconds(10), degradedWhenNotConfigured: true);
-        // The ingestion endpoint's host only: the connection string's instrumentation key stays out.
-        healthChecksBuilder.TalksTo("appInsights", "Azure Application Insights",
-            configuration["ApplicationInsights:ConnectionString"] is { Length: > 0 } appInsights ? HealthCheckDependency.HostOf(GetConnectionStringValue(appInsights, "IngestionEndpoint", "")) : null);
+        var appInsightsConnectionString = configuration["ApplicationInsights:ConnectionString"];
+
+        // Only Production sends to Application Insights, so elsewhere the entry is left out rather than reported as not configured.
+        if (string.IsNullOrWhiteSpace(appInsightsConnectionString) is false || builder.Environment.IsProduction())
+        {
+            AddCachedCheckIfConfigured("appInsights", HealthCheckCategories.Integrations, string.IsNullOrWhiteSpace(appInsightsConnectionString) is false, "ApplicationInsights:ConnectionString",
+                sp => ActivatorUtilities.CreateInstance<AppInsightsHealthCheck>(sp), cacheDuration: TimeSpan.FromMinutes(5), timeout: TimeSpan.FromSeconds(10), degradedWhenNotConfigured: true);
+            // The ingestion endpoint's host only: the connection string's instrumentation key stays out.
+            healthChecksBuilder.TalksTo("appInsights", "Azure Application Insights",
+                appInsightsConnectionString is { Length: > 0 } ? HealthCheckDependency.HostOf(GetConnectionStringValue(appInsightsConnectionString, "IngestionEndpoint", "")) : null);
+        }
 
         if (string.IsNullOrWhiteSpace(configuration["OTEL_EXPORTER_OTLP_ENDPOINT"]) is false || string.IsNullOrWhiteSpace(configuration["OTEL_EXPORTER_OTLP_LOGS_ENDPOINT"]) is false
             || configuration.GetBelemetryOtlpEndpoint() is not null)
