@@ -14,15 +14,38 @@ public static class LandingCultures
 
     public static CultureInfo Default => field ??= new CultureInfo("en-US");
 
+    // The app's languages, named and ordered as its language picker has them (See CultureInfoManager.SupportedCultures)
     public static (string DisplayName, CultureInfo Culture)[] Supported => field ??= InvariantGlobalization
         ? [("English", Default)]
-        : [("English", Default), ("فارسی", CreatePersian())];
+        :
+        [
+            ("English", Default),
+            ("Nederlands", Create("nl-NL")),
+            ("فارسی", CreatePersian()),
+            ("svenska", Create("sv-SE")),
+            ("हिन्दी", Create("hi-IN")),
+            ("中文", Create("zh-CN")),
+            ("español", Create("es-ES")),
+            ("français", Create("fr-FR")),
+            ("العربية", Create("ar-SA")),
+            ("Deutsch", Create("de-DE")),
+            ("dansk", Create("da-DK"))
+        ];
 
     // Written here, not in resx: each one shows in the other language, whose resources the visitor hasn't downloaded
     public static IReadOnlyDictionary<string, (string Suggestion, string Switch)> Suggestions { get; } = new Dictionary<string, (string, string)>
     {
         ["en-US"] = ("This page is also available in English.", "Read it in English"),
-        ["fa-IR"] = ("این صفحه به فارسی هم هست.", "خواندن به فارسی")
+        ["nl-NL"] = ("Deze pagina is er ook in het Nederlands.", "Lees in het Nederlands"),
+        ["fa-IR"] = ("این صفحه به فارسی هم هست.", "خواندن به فارسی"),
+        ["sv-SE"] = ("Den här sidan finns även på svenska.", "Läs den på svenska"),
+        ["hi-IN"] = ("यह पेज हिन्दी में भी उपलब्ध है।", "हिन्दी में पढ़ें"),
+        ["zh-CN"] = ("此页面也有中文版。", "阅读中文版"),
+        ["es-ES"] = ("Esta página también está disponible en español.", "Leerla en español"),
+        ["fr-FR"] = ("Cette page existe aussi en français.", "La lire en français"),
+        ["ar-SA"] = ("هذه الصفحة متاحة أيضًا باللغة العربية.", "اقرأها بالعربية"),
+        ["de-DE"] = ("Diese Seite gibt es auch auf Deutsch.", "Auf Deutsch lesen"),
+        ["da-DK"] = ("Denne side findes også på dansk.", "Læs den på dansk")
     };
 
     public static CultureInfo? Find(string? name)
@@ -58,11 +81,13 @@ public static class LandingCultures
         return path == "/" ? $"/{culture.Name}" : $"/{culture.Name}{path}";
     }
 
+    private static CultureInfo Create(string name) => OperatingSystem.IsBrowser() ? CultureInfo.CreateSpecificCulture(name) : new CultureInfo(name);
+
     // [mirror] the fa-IR culture customization - keep in sync with:
     // - src/Shared/Infrastructure/Services/CultureInfoManager.cs (CustomizeCultureInfoForFaCulture)
     private static CultureInfo CreatePersian()
     {
-        var culture = OperatingSystem.IsBrowser() ? CultureInfo.CreateSpecificCulture("fa-IR") : new CultureInfo("fa-IR");
+        var culture = Create("fa-IR");
 
         Get_CalendarField(culture) = new PersianCalendar();
 

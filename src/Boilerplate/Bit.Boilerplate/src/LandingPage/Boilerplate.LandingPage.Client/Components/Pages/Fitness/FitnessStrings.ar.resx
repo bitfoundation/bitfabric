@@ -1,0 +1,900 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="NavGetApp" xml:space="preserve">
+        <value>احصل على التطبيق</value>
+    </data>
+    <data name="NavScreens" xml:space="preserve">
+        <value>الشاشات</value>
+    </data>
+    <data name="NavWhatsNew" xml:space="preserve">
+        <value>ما الجديد</value>
+    </data>
+    <data name="NavDevices" xml:space="preserve">
+        <value>الأجهزة</value>
+    </data>
+    <data name="NavFaq" xml:space="preserve">
+        <value>الأسئلة</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>تمارين من عشر دقائق والعادات المحيطة بها، لأصحاب الجداول المزدحمة. صُنع في كوبنهاغن.</value>
+    </data>
+    <data name="FooterNext" xml:space="preserve">
+        <value>القادم</value>
+    </data>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Pulsepath: تمارين من عشر دقائق والعادات التي تجعلها تدوم</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>مدرّب للتمارين والعادات لأصحاب الانشغالات. جلسات من عشر دقائق تُخطَّط حول يومك، وسلسلة أيام فيها أيام راحة. متاح الآن على iPhone والويب، وAndroid مخطط له في يناير 2027.</value>
+    </data>
+    <data name="HeroNewTag" xml:space="preserve">
+        <value>جديد في 2.4</value>
+    </data>
+    <data name="HeroNewText" xml:space="preserve">
+        <value>أيام راحة تحافظ على سلسلتك</value>
+    </data>
+    <data name="HeroTitleStart" xml:space="preserve">
+        <value>عشر دقائق،</value>
+    </data>
+    <data name="HeroTitleMark" xml:space="preserve">
+        <value>في معظم الأيام.</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>يُدخل Pulsepath تمرينًا قصيرًا في يومك ويحافظ على العادات الصغيرة التي تجعله يدوم: الماء، والمشي، وموعد نوم معقول. وإن فاتك يوم، تنتظرك سلسلتك.</value>
+    </data>
+    <data name="HeroTry" xml:space="preserve">
+        <value>جرّب جلسة اليوم على الهاتف: ابدأها، وتخطَّ حركة، وشاهد الدائرة تكتمل.</value>
+    </data>
+    <data name="HeroGetTitle" xml:space="preserve">
+        <value>احصل على Pulsepath</value>
+    </data>
+    <data name="HeroGetNote" xml:space="preserve">
+        <value>لأجهزة iPhone بنظام iOS 16 أو أحدث. ويعمل تطبيق الويب في أي متصفح حديث.</value>
+    </data>
+    <data name="HeroAndroid" xml:space="preserve">
+        <value>إصدار Android قيد الاختبار، ومخطط له في يناير 2027.</value>
+    </data>
+    <data name="HeroAndroidLink" xml:space="preserve">
+        <value>انضم إلى قائمة انتظار Android</value>
+    </data>
+    <data name="HeroPrice" xml:space="preserve">
+        <value>مجاني لـ 3 جلسات في الأسبوع. وخطة Plus تضم كل الجلسات مقابل {0} شهريًا أو {1} سنويًا، وأول 14 يومًا مجانية.</value>
+    </data>
+    <data name="SessionToday" xml:space="preserve">
+        <value>اليوم</value>
+    </data>
+    <data name="SessionStreakDays" xml:space="preserve">
+        <value>أيام متتالية</value>
+    </data>
+    <data name="SessionWeek" xml:space="preserve">
+        <value>هذا الأسبوع</value>
+    </data>
+    <data name="SessionName" xml:space="preserve">
+        <value>تمارين قوة لاستراحة المكتب</value>
+    </data>
+    <data name="SessionMeta" xml:space="preserve">
+        <value>10 دقائق · 6 حركات · دون معدات</value>
+    </data>
+    <data name="SessionRingDone" xml:space="preserve">
+        <value>تم</value>
+    </data>
+    <data name="SessionRingLeft" xml:space="preserve">
+        <value>متبقية</value>
+    </data>
+    <data name="SessionRingPaused" xml:space="preserve">
+        <value>متوقفة مؤقتًا</value>
+    </data>
+    <data name="SessionRingReady" xml:space="preserve">
+        <value>جاهزة متى كنت جاهزًا</value>
+    </data>
+    <data name="SessionDoneTitle" xml:space="preserve">
+        <value>عشر دقائق، تمّت.</value>
+    </data>
+    <data name="SessionDoneBody" xml:space="preserve">
+        <value>هذه {0} أيام متتالية. في الموعد نفسه غدًا؟</value>
+    </data>
+    <data name="SessionDoneAgain" xml:space="preserve">
+        <value>اليوم محسوب بالفعل. تبقى سلسلتك عند {0} أيام.</value>
+    </data>
+    <data name="SessionAgain" xml:space="preserve">
+        <value>أعِدها</value>
+    </data>
+    <data name="SessionNow" xml:space="preserve">
+        <value>الآن</value>
+    </data>
+    <data name="SessionFirst" xml:space="preserve">
+        <value>أولًا</value>
+    </data>
+    <data name="SessionNext" xml:space="preserve">
+        <value>التالي:</value>
+    </data>
+    <data name="SessionLastMove" xml:space="preserve">
+        <value>الحركة الأخيرة. اقتربت.</value>
+    </data>
+    <data name="SessionPause" xml:space="preserve">
+        <value>إيقاف مؤقت</value>
+    </data>
+    <data name="SessionResume" xml:space="preserve">
+        <value>استئناف</value>
+    </data>
+    <data name="SessionStart" xml:space="preserve">
+        <value>ابدأ الجلسة</value>
+    </data>
+    <data name="SessionSkip" xml:space="preserve">
+        <value>الحركة التالية</value>
+    </data>
+    <data name="SessionAnnounceMove" xml:space="preserve">
+        <value>{0}، {1}</value>
+    </data>
+    <data name="SessionAnnouncePaused" xml:space="preserve">
+        <value>متوقفة مؤقتًا</value>
+    </data>
+    <data name="Move1" xml:space="preserve">
+        <value>قرفصاء بالكرسي</value>
+    </data>
+    <data name="Move1Cue" xml:space="preserve">
+        <value>اجلس إلى الخلف حتى تلمس المقعد، ثم قف مستقيمًا.</value>
+    </data>
+    <data name="Move2" xml:space="preserve">
+        <value>ضغط على الحائط</value>
+    </data>
+    <data name="Move2Cue" xml:space="preserve">
+        <value>اليدان بمستوى الكتفين، والجسم على خط واحد.</value>
+    </data>
+    <data name="Move3" xml:space="preserve">
+        <value>بلانك على الساعدين</value>
+    </data>
+    <data name="Move3Cue" xml:space="preserve">
+        <value>لا بأس بإنزال الركبتين. واصل التنفس.</value>
+    </data>
+    <data name="Move4" xml:space="preserve">
+        <value>طعنات إلى الخلف</value>
+    </data>
+    <data name="Move4Cue" xml:space="preserve">
+        <value>تراجع خطوة، وانزل ببطء، وبدّل الساقين في كل مرة.</value>
+    </data>
+    <data name="Move5" xml:space="preserve">
+        <value>لمس الكتفين</value>
+    </data>
+    <data name="Move5Cue" xml:space="preserve">
+        <value>من وضعية البلانك العالي، المس كل كتف دون أن تتمايل.</value>
+    </data>
+    <data name="Move6" xml:space="preserve">
+        <value>إطالة الصدر عند الباب</value>
+    </data>
+    <data name="Move6Cue" xml:space="preserve">
+        <value>الساعدان على إطار الباب، ومِل إلى الأمام حتى تشعر بالشد.</value>
+    </data>
+    <data name="DayRest" xml:space="preserve">
+        <value>يوم راحة</value>
+    </data>
+    <data name="DayDone" xml:space="preserve">
+        <value>تمّت الجلسة</value>
+    </data>
+    <data name="DayToday" xml:space="preserve">
+        <value>اليوم</value>
+    </data>
+    <data name="DayUpcoming" xml:space="preserve">
+        <value>قادم</value>
+    </data>
+    <data name="InstallStandalone" xml:space="preserve">
+        <value>أنت تستخدم التطبيق المثبّت.</value>
+    </data>
+    <data name="InstallDone" xml:space="preserve">
+        <value>تم التثبيت. أصبح Pulsepath الآن مع تطبيقاتك الأخرى.</value>
+    </data>
+    <data name="InstallPromptHint" xml:space="preserve">
+        <value>يستطيع متصفحك تثبيته بخطوة واحدة.</value>
+    </data>
+    <data name="InstallDismissed" xml:space="preserve">
+        <value>لا مشكلة. يمكنك تثبيته لاحقًا من قائمة المتصفح.</value>
+    </data>
+    <data name="InstallHowTitle" xml:space="preserve">
+        <value>طريقة التثبيت</value>
+    </data>
+    <data name="InstallIphone" xml:space="preserve">
+        <value>iPhone وiPad</value>
+    </data>
+    <data name="InstallIphoneSteps" xml:space="preserve">
+        <value>في Safari، اضغط «مشاركة»، ثم «إضافة إلى الشاشة الرئيسية». وعلى iPhone، يقدّم تطبيق App Store أكثر: فهو يقرأ خطواتك من Apple Health.</value>
+    </data>
+    <data name="InstallAndroid" xml:space="preserve">
+        <value>Android</value>
+    </data>
+    <data name="InstallAndroidSteps" xml:space="preserve">
+        <value>في Chrome، افتح القائمة (النقاط الثلاث) واضغط «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». وإلى أن يصدر تطبيق Android، هذه هي طريقة استخدام Pulsepath على Android.</value>
+    </data>
+    <data name="InstallComputer" xml:space="preserve">
+        <value>Windows وLinux وChromeOS</value>
+    </data>
+    <data name="InstallComputerSteps" xml:space="preserve">
+        <value>في Chrome أو Edge، انقر أيقونة التثبيت في نهاية شريط العنوان، أو ابحث عن «تثبيت» في قائمة المتصفح.</value>
+    </data>
+    <data name="InstallMac" xml:space="preserve">
+        <value>Mac</value>
+    </data>
+    <data name="InstallMacSteps" xml:space="preserve">
+        <value>في Safari، اختر «ملف» ثم «إضافة إلى Dock». وفي Chrome أو Edge، استخدم أيقونة التثبيت في شريط العنوان.</value>
+    </data>
+    <data name="InstallFallback" xml:space="preserve">
+        <value>لا يوجد خيار للتثبيت في متصفحك؟ احفظ Pulsepath في الإشارات المرجعية. فهو يعمل بالطريقة نفسها في علامة تبويب.</value>
+    </data>
+    <data name="ScreensKicker" xml:space="preserve">
+        <value>التطبيق</value>
+    </data>
+    <data name="ScreensTitle" xml:space="preserve">
+        <value>ثلاث شاشات تؤدي معظم العمل</value>
+    </data>
+    <data name="ScreensLede" xml:space="preserve">
+        <value>يبقى Pulsepath صغيرًا عن قصد. هذه هي الشاشات الحقيقية، وهي تعمل: علّم عادة، وخطّط ليوم راحة، وبدّل العرض.</value>
+    </data>
+    <data name="ScreenTodayTitle" xml:space="preserve">
+        <value>اليوم</value>
+    </data>
+    <data name="ScreenTodayProgress" xml:space="preserve">
+        <value>تم {0} من {1}</value>
+    </data>
+    <data name="ScreenWater" xml:space="preserve">
+        <value>الماء</value>
+    </data>
+    <data name="ScreenWaterCount" xml:space="preserve">
+        <value>{0} من {1} أكواب</value>
+    </data>
+    <data name="ScreenWaterAdd" xml:space="preserve">
+        <value>أضف كوب ماء</value>
+    </data>
+    <data name="ScreenTodayReminder" xml:space="preserve">
+        <value>التذكير التالي: إطالة الساعة 22:30</value>
+    </data>
+    <data name="ScreenTodayCaption" xml:space="preserve">
+        <value>اليوم</value>
+    </data>
+    <data name="ScreenTodayBody" xml:space="preserve">
+        <value>جلستك والعادات القليلة المحيطة بها، في قائمة واحدة. علّمها كلما مضى اليوم.</value>
+    </data>
+    <data name="ScreenStreakKicker" xml:space="preserve">
+        <value>سلسلتك</value>
+    </data>
+    <data name="ScreenStreakTitle" xml:space="preserve">
+        <value>السلسلة</value>
+    </data>
+    <data name="ScreenStreakDays" xml:space="preserve">
+        <value>{0} أيام</value>
+    </data>
+    <data name="ScreenStreakLongest" xml:space="preserve">
+        <value>الأطول حتى الآن: {0} أيام</value>
+    </data>
+    <data name="ScreenStreakSummary" xml:space="preserve">
+        <value>تقويم آخر أربعة أسابيع: جلسة كل يوم باستثناء يوم راحة واحد في الأسبوع.</value>
+    </data>
+    <data name="ScreenStreakToggle" xml:space="preserve">
+        <value>غدًا يوم راحة</value>
+    </data>
+    <data name="ScreenStreakPlanned" xml:space="preserve">
+        <value>غدًا يوم راحة. تنتظرك سلسلتك.</value>
+    </data>
+    <data name="ScreenStreakHint" xml:space="preserve">
+        <value>يومان للراحة في الأسبوع يُبقيان السلسلة حية. خطّط لأحدهما، أو يستخدم Pulsepath واحدًا حين يفوتك يوم.</value>
+    </data>
+    <data name="ScreenStreakCaption" xml:space="preserve">
+        <value>السلسلة</value>
+    </data>
+    <data name="ScreenStreakBody" xml:space="preserve">
+        <value>أيام الراحة جزء من الخطة. وتفويت يوم ثلاثاء لا يمحو شهرًا كاملًا.</value>
+    </data>
+    <data name="ScreenProgressKicker" xml:space="preserve">
+        <value>دقائق، لا سعرات</value>
+    </data>
+    <data name="ScreenProgressTitle" xml:space="preserve">
+        <value>التقدّم</value>
+    </data>
+    <data name="ScreenProgressWeek" xml:space="preserve">
+        <value>آخر 7 أيام</value>
+    </data>
+    <data name="ScreenProgressWeeks" xml:space="preserve">
+        <value>8 أسابيع</value>
+    </data>
+    <data name="ScreenProgressMinutes" xml:space="preserve">
+        <value>{0} دقيقة</value>
+    </data>
+    <data name="ScreenProgressGoal" xml:space="preserve">
+        <value>هدفك: {0} دقيقة في الأسبوع</value>
+    </data>
+    <data name="ScreenProgressAverage" xml:space="preserve">
+        <value>{0} دقيقة في الأسبوع</value>
+    </data>
+    <data name="ScreenProgressTrend" xml:space="preserve">
+        <value>متوسط آخر 8 أسابيع</value>
+    </data>
+    <data name="ScreenProgressNote" xml:space="preserve">
+        <value>يحسب Pulsepath الدقائق التي حضرت فيها. ولا شيء عن وزنك ما لم تطلب.</value>
+    </data>
+    <data name="ScreenProgressCaption" xml:space="preserve">
+        <value>التقدّم</value>
+    </data>
+    <data name="ScreenProgressBody" xml:space="preserve">
+        <value>شاهد الأسابيع تتراكم. فالجلسات القصيرة تتحول إلى ساعات تراها.</value>
+    </data>
+    <data name="HabitSession" xml:space="preserve">
+        <value>جلسة من عشر دقائق</value>
+    </data>
+    <data name="HabitSessionDetail" xml:space="preserve">
+        <value>تمّت الساعة 07:40</value>
+    </data>
+    <data name="HabitWalk" xml:space="preserve">
+        <value>المشي بعد الغداء</value>
+    </data>
+    <data name="HabitWalkDetail" xml:space="preserve">
+        <value>15 دقيقة</value>
+    </data>
+    <data name="HabitStretch" xml:space="preserve">
+        <value>الإطالة قبل النوم</value>
+    </data>
+    <data name="HabitStretchDetail" xml:space="preserve">
+        <value>4 دقائق، بإرشاد</value>
+    </data>
+    <data name="HabitSleep" xml:space="preserve">
+        <value>إطفاء الأنوار قبل 23:30</value>
+    </data>
+    <data name="HabitSleepDetail" xml:space="preserve">
+        <value>تذكير الساعة 23:00</value>
+    </data>
+    <data name="NewsKicker" xml:space="preserve">
+        <value>ملاحظات الإصدار</value>
+    </data>
+    <data name="NewsTitle" xml:space="preserve">
+        <value>ما الجديد</value>
+    </data>
+    <data name="NewsLede" xml:space="preserve">
+        <value>نُصدر تحديثًا كل ثلاثة إلى أربعة أسابيع. إليك آخر تحديثين، بكلمات بسيطة.</value>
+    </data>
+    <data name="NewsVersion" xml:space="preserve">
+        <value>الإصدار {0}</value>
+    </data>
+    <data name="NewsKindNew" xml:space="preserve">
+        <value>جديد</value>
+    </data>
+    <data name="NewsKindBetter" xml:space="preserve">
+        <value>أفضل</value>
+    </data>
+    <data name="NewsKindFixed" xml:space="preserve">
+        <value>تم الإصلاح</value>
+    </data>
+    <data name="News24Title" xml:space="preserve">
+        <value>أيام راحة تحافظ على سلسلتك</value>
+    </data>
+    <data name="News24Note1" xml:space="preserve">
+        <value>خطّط لما يصل إلى يومَي راحة في الأسبوع، أو دع Pulsepath يستخدم واحدًا حين يفوتك يوم. سلسلتك تنتظر.</value>
+    </data>
+    <data name="News24Note2" xml:space="preserve">
+        <value>وقتك ضيق؟ صار لكل جلسة الآن إصدار من خمس دقائق.</value>
+    </data>
+    <data name="News24Note3" xml:space="preserve">
+        <value>نقرة خفيفة في آخر ثلاث ثوانٍ من كل حركة، لتبقي عينيك بعيدًا عن الشاشة.</value>
+    </data>
+    <data name="News24Note4" xml:space="preserve">
+        <value>لم تعد المكالمة الهاتفية توقف المؤقّت نهائيًا. تستأنف الجلسة من حيث توقفت.</value>
+    </data>
+    <data name="News23Title" xml:space="preserve">
+        <value>عادات ترافق جلستك</value>
+    </data>
+    <data name="News23Note1" xml:space="preserve">
+        <value>ربط العادات: اربط عادة بجلستك، مثل كوب ماء بعدها مباشرة.</value>
+    </data>
+    <data name="News23Note2" xml:space="preserve">
+        <value>مراجعة أسبوعية في آخر مساء من أسبوعك: الدقائق، والعادات التي حافظت عليها، واقتراح واحد للأسبوع القادم.</value>
+    </data>
+    <data name="News23Note3" xml:space="preserve">
+        <value>يبقى النص مقروءًا بأكبر أحجام النص في إعدادات إمكانية الوصول.</value>
+    </data>
+    <data name="News23Note4" xml:space="preserve">
+        <value>لم تعد السلاسل تخسر يومًا حين تسافر عبر المناطق الزمنية.</value>
+    </data>
+    <data name="DevicesKicker" xml:space="preserve">
+        <value>احصل عليه</value>
+    </data>
+    <data name="DevicesTitle" xml:space="preserve">
+        <value>على كل أجهزتك</value>
+    </data>
+    <data name="DevicesLede" xml:space="preserve">
+        <value>حساب واحد، وسلسلة واحدة. ابدأ جلسة على الويب عند مكتبك، وعلّم العادات على هاتفك لاحقًا.</value>
+    </data>
+    <data name="DeviceIphone" xml:space="preserve">
+        <value>iPhone</value>
+    </data>
+    <data name="DeviceIphoneBody" xml:space="preserve">
+        <value>التطبيق الكامل: كل الجلسات، والعادات، والتذكيرات، وخطواتك من Apple Health. iOS 16 أو أحدث.</value>
+    </data>
+    <data name="DeviceWeb" xml:space="preserve">
+        <value>تطبيق الويب</value>
+    </data>
+    <data name="DeviceWebBody" xml:space="preserve">
+        <value>كل جلسة وعادة في المتصفح، متزامنة مع هاتفك. ثبّته فيُفتح كأنه تطبيق.</value>
+    </data>
+    <data name="DeviceAndroid" xml:space="preserve">
+        <value>Android</value>
+    </data>
+    <data name="DeviceAndroidStatus" xml:space="preserve">
+        <value>قريبًا · يناير 2027</value>
+    </data>
+    <data name="DeviceAndroidBody" xml:space="preserve">
+        <value>تطبيق Android في مرحلة اختبار مغلق. اترك بريدك الإلكتروني وسنراسلك مرة واحدة، يوم الإصدار. وحتى ذلك الحين، يعمل تطبيق الويب في Chrome على Android.</value>
+    </data>
+    <data name="DeviceAndroidSubmit" xml:space="preserve">
+        <value>انضم إلى قائمة انتظار Android</value>
+    </data>
+    <data name="DeviceWatch" xml:space="preserve">
+        <value>Apple Watch</value>
+    </data>
+    <data name="DeviceWatchStatus" xml:space="preserve">
+        <value>لاحقًا</value>
+    </data>
+    <data name="DeviceWatchBody" xml:space="preserve">
+        <value>تابع المؤقّت من معصمك. سنبنيه بعد Android، وسنعلن موعده حين يصل إلى مرحلة الاختبار.</value>
+    </data>
+    <data name="NextKicker" xml:space="preserve">
+        <value>خارطة الطريق</value>
+    </data>
+    <data name="NextTitle" xml:space="preserve">
+        <value>القادم</value>
+    </data>
+    <data name="NextLede" xml:space="preserve">
+        <value>مواعيد حيث نحن متأكدون، وكلام صريح حيث لسنا كذلك.</value>
+    </data>
+    <data name="NextStateTesting" xml:space="preserve">
+        <value>قيد الاختبار</value>
+    </data>
+    <data name="NextStateBuilding" xml:space="preserve">
+        <value>قيد البناء</value>
+    </data>
+    <data name="NextStateExploring" xml:space="preserve">
+        <value>قيد الدراسة</value>
+    </data>
+    <data name="Next1Title" xml:space="preserve">
+        <value>تطبيق Android</value>
+    </data>
+    <data name="Next1When" xml:space="preserve">
+        <value>مخطط له في يناير 2027</value>
+    </data>
+    <data name="Next1Body" xml:space="preserve">
+        <value>يختبره 400 شخص الآن. وإن تغيّر الموعد، فقائمة الانتظار أول من يعلم.</value>
+    </data>
+    <data name="Next2Title" xml:space="preserve">
+        <value>Apple Watch</value>
+    </data>
+    <data name="Next2When" xml:space="preserve">
+        <value>لا موعد بعد</value>
+    </data>
+    <data name="Next2Body" xml:space="preserve">
+        <value>ابدأ جلسة وتابع المؤقّت من معصمك. سنعلن موعدًا حين يصل إلى مرحلة الاختبار.</value>
+    </data>
+    <data name="Next3Title" xml:space="preserve">
+        <value>تمرّن مع صديق</value>
+    </data>
+    <data name="Next3When" xml:space="preserve">
+        <value>ربما، في 2027</value>
+    </data>
+    <data name="Next3Body" xml:space="preserve">
+        <value>سلسلة مشتركة لشخصين. لن نبنيها إلا إذا ظل المختبِرون يطلبونها.</value>
+    </data>
+    <data name="VoicesKicker" xml:space="preserve">
+        <value>من مستخدميه</value>
+    </data>
+    <data name="VoicesTitle" xml:space="preserve">
+        <value>جداول مزدحمة، وسلاسل صامدة</value>
+    </data>
+    <data name="VoicesNote" xml:space="preserve">
+        <value>التقييم أعلاه مأخوذ مباشرة من صفحة التطبيق على App Store.</value>
+    </data>
+    <data name="Voice1Quote" xml:space="preserve">
+        <value>أتمرّن بين توصيل الأطفال إلى المدرسة وأول مكالمة عمل. عشر دقائق أستطيع الدفاع عنها. أما ساعة، فأبدًا.</value>
+    </data>
+    <data name="Voice1Name" xml:space="preserve">
+        <value>Mateus Carvalho</value>
+    </data>
+    <data name="Voice1Who" xml:space="preserve">
+        <value>أب لطفلين، Braga</value>
+    </data>
+    <data name="Voice2Quote" xml:space="preserve">
+        <value>المناوبات الليلية أفسدت كل سلسلة بدأتها. وأيام الراحة هي السبب في أن هذه السلسلة ما زالت مستمرة.</value>
+    </data>
+    <data name="Voice2Name" xml:space="preserve">
+        <value>Adaeze Nwosu</value>
+    </data>
+    <data name="Voice2Who" xml:space="preserve">
+        <value>ممرضة في العناية المركزة، مانشستر</value>
+    </data>
+    <data name="Voice3Quote" xml:space="preserve">
+        <value>ركبتاي لا تحبان الطعنات. ضغطت «أسهل» مرة واحدة، فتذكّر ذلك.</value>
+    </data>
+    <data name="Voice3Name" xml:space="preserve">
+        <value>Hana Kobayashi</value>
+    </data>
+    <data name="Voice3Who" xml:space="preserve">
+        <value>مترجمة، Osaka</value>
+    </data>
+    <data name="FaqKicker" xml:space="preserve">
+        <value>الأسئلة</value>
+    </data>
+    <data name="FaqTitle" xml:space="preserve">
+        <value>ما يسأله الناس قبل أن يبدؤوا</value>
+    </data>
+    <data name="Faq1Q" xml:space="preserve">
+        <value>هل أحتاج إلى أي معدات؟</value>
+    </data>
+    <data name="Faq1A" xml:space="preserve">
+        <value>لا. يكفي كرسي وحائط لكل الجلسات. وإن كان لديك شريط مقاومة، فبعض الجلسات تستخدمه، وكل منها تخبرك بذلك قبل أن تبدأ.</value>
+    </data>
+    <data name="Faq2Q" xml:space="preserve">
+        <value>ماذا يحدث لسلسلتي إذا فاتني يوم؟</value>
+    </data>
+    <data name="Faq2A" xml:space="preserve">
+        <value>لا شيء، في أول مرتين خلال الأسبوع. لديك يومان للراحة في الأسبوع: خطّط لهما، أو يستخدم Pulsepath واحدًا حين يفوتك يوم. ولا تبدأ السلسلة من جديد إلا بعد يوم ثالث فائت في الأسبوع نفسه.</value>
+    </data>
+    <data name="Faq3Q" xml:space="preserve">
+        <value>متى يصدر تطبيق Android؟</value>
+    </data>
+    <data name="Faq3A" xml:space="preserve">
+        <value>نخطط لإصداره في يناير 2027. وهو الآن في مرحلة اختبار مغلق مع 400 شخص. انضم إلى قائمة انتظار Android وسنرسل إليك رسالة واحدة يوم الإصدار. وحتى ذلك الحين، يعمل تطبيق الويب في Chrome على Android، ويمكنك تثبيته على شاشتك الرئيسية.</value>
+    </data>
+    <data name="Faq4Q" xml:space="preserve">
+        <value>كم يكلّف؟</value>
+    </data>
+    <data name="Faq4A" xml:space="preserve">
+        <value>Pulsepath مجاني لـ 3 جلسات في الأسبوع، مع كل ميزات تتبّع العادات. وخطة Plus تضم كل الجلسات، وتخطيط أيام الراحة، والمراجعة الأسبوعية مقابل {0} شهريًا أو {1} سنويًا. وأول 14 يومًا من Plus مجانية: ألغِ قبل اليوم 14 ولن تدفع شيئًا. وخارج منطقة اليورو، يحدد App Store السعر بعملتك.</value>
+    </data>
+    <data name="Faq5Q" xml:space="preserve">
+        <value>هل تطبيق الويب مثل تطبيق iPhone؟</value>
+    </data>
+    <data name="Faq5A" xml:space="preserve">
+        <value>الجلسات والعادات والسلسلة نفسها، متزامنة عبر حسابك. لا يستطيع تطبيق الويب قراءة الخطوات من Apple Health، لذا فعادة الخطوات متاحة على iPhone فقط. وتصل التذكيرات كإشعارات من المتصفح.</value>
+    </data>
+    <data name="Faq6Q" xml:space="preserve">
+        <value>ماذا يحدث لبياناتي الصحية؟</value>
+    </data>
+    <data name="Faq6A" xml:space="preserve">
+        <value>تُحفظ جلساتك وعاداتك في الاتحاد الأوروبي، في فرانكفورت، ولا تُباع أبدًا ولا تُشارَك مع المعلنين. ولا إعلانات في Pulsepath. وتبقى الخطوات من Apple Health على جهاز iPhone الخاص بك؛ ولا يظهر في شاشة «اليوم» إلا مجموعها اليومي. ويمكنك تصدير كل شيء أو حذفه من الإعدادات.</value>
+    </data>
+    <data name="Faq7Q" xml:space="preserve">
+        <value>هل يمكنني استخدامه مع إصابة؟</value>
+    </data>
+    <data name="Faq7A" xml:space="preserve">
+        <value>لكل حركة إصدار أسهل، ويمكنك تحديد الركبتين أو الظهر أو الكتفين لتبقى الجلسات لطيفة عليها. Pulsepath ليس استشارة طبية: إن كنت تتعافى من إصابة، فاستشر طبيبًا أو معالجًا فيزيائيًا أولًا.</value>
+    </data>
+    <data name="AskTitle" xml:space="preserve">
+        <value>اسأل عن Pulsepath</value>
+    </data>
+    <data name="AskBody" xml:space="preserve">
+        <value>يجيب المساعد من الحقائق الواردة في هذا الموقع. لا يستطيع تقديم استشارة طبية، ويقول ذلك حين لا يعرف.</value>
+    </data>
+    <data name="AskPlaceholder" xml:space="preserve">
+        <value>مثلًا: هل يمكنني التمرّن مع المناوبات الليلية؟</value>
+    </data>
+    <data name="AskMail" xml:space="preserve">
+        <value>تفضّل مراسلة شخص حقيقي؟</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>متى يصدر إصدار Android؟</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>كم تكلّف خطة Plus؟</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>هل يمكنني التمرّن بركبتين متعبتين؟</value>
+    </data>
+    <data name="ChatSuggestion4" xml:space="preserve">
+        <value>من يقف وراء Pulsepath؟</value>
+    </data>
+    <data name="MoneyEUR" xml:space="preserve">
+        <value>€{0}</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>نفد وقت هذه الصفحة</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>ربما يكون الرابط قديمًا أو فيه خطأ مطبعي. سلسلتك بأمان، وجلسة اليوم على بُعد نقرة.</value>
+    </data>
+    <data name="NotFoundTimer" xml:space="preserve">
+        <value>انتهى الوقت</value>
+    </data>
+    <data name="NotFoundNews" xml:space="preserve">
+        <value>اطّلع على الجديد</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>مدرّب للتمارين والعادات</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>iPhone متاح، وAndroid بقائمة انتظار، وتطبيق ويب قابل للتثبيت، مع مؤقّت يعمل فعلًا لعشر دقائق في الشاشة الأولى.</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>قائمة انتظار Android</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>التثبيت على هذا الجهاز</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>ملاحظات الإصدار</value>
+    </data>
+    <data name="AboutPageTitle" xml:space="preserve">
+        <value>عن Pulsepath</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Pulsepath فريق من 14 شخصًا في كوبنهاغن، أسسته معالجة فيزيائية ومطوّر تطبيقات في 2023. لماذا عشر دقائق، ولماذا أيام الراحة، ولماذا iPhone أولًا.</value>
+    </data>
+    <data name="AboutKicker" xml:space="preserve">
+        <value>من نحن</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>نجعل العشر دقائق ذات قيمة.</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>بدأ Pulsepath في عيادة علاج فيزيائي في كوبنهاغن، مع مرضى يعرفون تمامًا ما عليهم فعله ولم تكن لديهم ساعة قط ليفعلوه.</value>
+    </data>
+    <data name="AboutStoryTitle" xml:space="preserve">
+        <value>كيف بدأ</value>
+    </data>
+    <data name="AboutStory1" xml:space="preserve">
+        <value>أمضت Freja Holm تسع سنوات معالجةً فيزيائية في Nørrebro. كان مرضاها يغادرون بورقة تمارين ويعودون بعد شهر وقد أدّوها مرتين. ومن تحسّنوا منهم جمعهم أمر واحد: كانوا يفعلون القليل، في معظم الأيام.</value>
+    </data>
+    <data name="AboutStory2" xml:space="preserve">
+        <value>في 2023 بدأت تكتب جلسات من عشر دقائق على ظهر بطاقات المواعيد، فعرض Kofi Mensah، وهو مريض يعاني من كتف متعبة وصاحب مسيرة في تطبيقات البنوك، أن ينقلها إلى الهاتف. كان في الإصدار الأول 40 جلسة ومؤقّت.</value>
+    </data>
+    <data name="AboutStory3" xml:space="preserve">
+        <value>انضمت Inés Navarro بعد عام، بعد أن درست أسباب انقطاع الناس عن التمرين. وكان جوابها: السلسلة التي تعاقبك على يوم ثلاثاء سيئ واحد، ولهذا في Pulsepath أيام راحة بدلًا من ذلك.</value>
+    </data>
+    <data name="AboutNumbersTitle" xml:space="preserve">
+        <value>Pulsepath بالأرقام</value>
+    </data>
+    <data name="AboutNumber1Value" xml:space="preserve">
+        <value>2.4 مليون</value>
+    </data>
+    <data name="AboutNumber1Label" xml:space="preserve">
+        <value>جلسة مكتملة منذ مارس 2025</value>
+    </data>
+    <data name="AboutNumber2Value" xml:space="preserve">
+        <value>61%</value>
+    </data>
+    <data name="AboutNumber2Label" xml:space="preserve">
+        <value>ممن يبدؤون ما زالوا يتمرّنون بعد ثمانية أسابيع</value>
+    </data>
+    <data name="AboutNumber3Value" xml:space="preserve">
+        <value>14</value>
+    </data>
+    <data name="AboutNumber3Label" xml:space="preserve">
+        <value>شخصًا في الفريق، إضافة إلى 3 معالجين فيزيائيين يراجعون كل جلسة</value>
+    </data>
+    <data name="AboutNumber4Value" xml:space="preserve">
+        <value>0</value>
+    </data>
+    <data name="AboutNumber4Label" xml:space="preserve">
+        <value>إعلانات، لا الآن ولا لاحقًا. خطة Plus تغطي كل شيء.</value>
+    </data>
+    <data name="AboutPrinciplesTitle" xml:space="preserve">
+        <value>ما نلتزم به</value>
+    </data>
+    <data name="Principle1Title" xml:space="preserve">
+        <value>القصير يتفوق على المثالي</value>
+    </data>
+    <data name="Principle1Body" xml:space="preserve">
+        <value>الجلسة التي تؤديها أثمن من تلك التي تخطط لها. ولكل جلسة إصدار من خمس دقائق للأيام الصعبة.</value>
+    </data>
+    <data name="Principle2Title" xml:space="preserve">
+        <value>الراحة جزء من الخطة</value>
+    </data>
+    <data name="Principle2Body" xml:space="preserve">
+        <value>يومان للراحة في الأسبوع، ولا علامات حمراء. وتفويت يوم لا يمحو شهرًا كاملًا.</value>
+    </data>
+    <data name="Principle3Title" xml:space="preserve">
+        <value>لا إعلانات، ولا بيع للبيانات</value>
+    </data>
+    <data name="Principle3Body" xml:space="preserve">
+        <value>خطة Plus تموّل Pulsepath. تُحفظ بياناتك في الاتحاد الأوروبي ولا تُباع أبدًا، ويمكنك أخذها معك في أي وقت.</value>
+    </data>
+    <data name="Principle4Title" xml:space="preserve">
+        <value>معالجون فيزيائيون يفحصون كل حركة</value>
+    </data>
+    <data name="Principle4Body" xml:space="preserve">
+        <value>يراجع ثلاثة معالجين فيزيائيين كل جلسة قبل إصدارها، ولكل حركة إصدار أسهل.</value>
+    </data>
+    <data name="AboutLaunchTitle" xml:space="preserve">
+        <value>لماذا iPhone أولًا</value>
+    </data>
+    <data name="AboutLaunchBody" xml:space="preserve">
+        <value>نحن فريق صغير، ونفضّل إصدار تطبيق واحد متقن على تطبيقين نصف مكتملين. وجاء تطبيق الويب بعده لأن الناس طلبوا التمرّن عند مكاتبهم. أما Android فهو الأكثر سؤالًا عنه، وقد اقترب.</value>
+    </data>
+    <data name="Launch1When" xml:space="preserve">
+        <value>مارس 2025</value>
+    </data>
+    <data name="Launch1What" xml:space="preserve">
+        <value>تطبيق iPhone على App Store، مع 40 جلسة</value>
+    </data>
+    <data name="Launch2When" xml:space="preserve">
+        <value>يونيو 2026</value>
+    </data>
+    <data name="Launch2What" xml:space="preserve">
+        <value>تطبيق الويب، لمن يتمرّنون عند مكاتبهم</value>
+    </data>
+    <data name="Launch3When" xml:space="preserve">
+        <value>أكتوبر 2026</value>
+    </data>
+    <data name="Launch3What" xml:space="preserve">
+        <value>Android في اختبار مغلق مع 400 شخص</value>
+    </data>
+    <data name="Launch4When" xml:space="preserve">
+        <value>يناير 2027، مخطط له</value>
+    </data>
+    <data name="Launch4What" xml:space="preserve">
+        <value>Android على Google Play</value>
+    </data>
+    <data name="Launch5When" xml:space="preserve">
+        <value>لاحقًا</value>
+    </data>
+    <data name="Launch5What" xml:space="preserve">
+        <value>Apple Watch. لا موعد قبل أن يصل إلى مرحلة الاختبار.</value>
+    </data>
+    <data name="AboutTeamTitle" xml:space="preserve">
+        <value>الأشخاص الذين يقفون وراءه</value>
+    </data>
+    <data name="Team1Name" xml:space="preserve">
+        <value>Freja Holm</value>
+    </data>
+    <data name="Team1Role" xml:space="preserve">
+        <value>شريكة مؤسسة ومديرة تنفيذية</value>
+    </data>
+    <data name="Team1Bio" xml:space="preserve">
+        <value>معالجة فيزيائية منذ تسع سنوات. وما زالت تكتب المسودة الأولى لكل جلسة جديدة.</value>
+    </data>
+    <data name="Team2Name" xml:space="preserve">
+        <value>Kofi Mensah</value>
+    </data>
+    <data name="Team2Role" xml:space="preserve">
+        <value>شريك مؤسس ومدير التكنولوجيا</value>
+    </data>
+    <data name="Team2Bio" xml:space="preserve">
+        <value>بنى تطبيقات بنوك في أكرا وكوبنهاغن. مسؤول عن المؤقّت، الذي يقول إنه أصعب مما يبدو.</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Inés Navarro</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>رئيسة قسم التدريب</value>
+    </data>
+    <data name="Team3Bio" xml:space="preserve">
+        <value>عالمة سلوك. صمّمت أيام الراحة بعد دراسة 3,000 سلسلة منقطعة.</value>
+    </data>
+    <data name="AboutContactTitle" xml:space="preserve">
+        <value>تحدّث إلينا</value>
+    </data>
+    <data name="AboutContactBody" xml:space="preserve">
+        <value>يجيب شخص حقيقي عن كل رسالة بريد إلكتروني خلال يومَي عمل، وغالبًا أسرع.</value>
+    </data>
+    <data name="AboutContactGeneral" xml:space="preserve">
+        <value>الأسئلة والملاحظات</value>
+    </data>
+    <data name="AboutContactPress" xml:space="preserve">
+        <value>الصحافة</value>
+    </data>
+    <data name="AboutContactAddress" xml:space="preserve">
+        <value>المكتب</value>
+    </data>
+    <data name="AboutAddress" xml:space="preserve">
+        <value>Vesterbrogade 41، 1620 Copenhagen V، الدنمارك</value>
+    </data>
+</root>

@@ -2179,6 +2179,9 @@
     <data name="NewProjectPlanGitHub" xml:space="preserve">
     <value>在您的账户中创建一个私有 GitHub 仓库。浏览器会打开一次，以便您登录。</value>
   </data>
+    <data name="NewProjectPlanFirstStart" xml:space="preserve">
+    <value>先启动一次您的应用，准备好它的数据库和容器，然后将其停止。</value>
+  </data>
     <data name="NewProjectPlanDevices" xml:space="preserve">
     <value>然后在您浏览时设置 {0} 工具。</value>
   </data>
@@ -12942,5 +12945,77 @@
   </data>
   <data name="FeatureAuditAnswerEnd" xml:space="preserve">
     <value>以持怀疑态度的审查者身份，检查 bit Fabric 是否适合你的项目，而它的结论可能是否定的。只有在你同意后，你的 AI 才会向 bit Fabric 的公开 MCP 服务器提问，附上对你的业务和应用的简短描述，绝不包含你的代码或任何能识别你身份的内容，并在做出判断前阅读 bit Fabric 在 GitHub 上的许可证和代码。bit Fabric 会以匿名方式保留被问到的顾虑，而不会保留其回答的任何内容。</value>
+  </data>
+    <data name="AddMembers" xml:space="preserve">
+    <value>添加成员</value>
+  </data>
+    <data name="MemberAdded" xml:space="preserve">
+    <value>已添加</value>
+  </data>
+    <data name="BuiltInUserGroup" xml:space="preserve">
+    <value>内置</value>
+  </data>
+    <data name="BuiltInUserGroupHint" xml:space="preserve">
+    <value>内置：不能重命名或删除。</value>
+  </data>
+    <data name="Create" xml:space="preserve">
+    <value>创建</value>
+  </data>
+    <data name="Done" xml:space="preserve">
+    <value>完成</value>
+  </data>
+    <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
+    <value>所有人都已在此用户组中。</value>
+  </data>
+    <data name="Members" xml:space="preserve">
+    <value>成员</value>
+  </data>
+    <data name="NoOneIsInThisUserGroup" xml:space="preserve">
+    <value>此用户组中还没有任何人。</value>
+  </data>
+    <data name="NothingMatchesSearch" xml:space="preserve">
+    <value>没有与“{0}”匹配的结果。</value>
+  </data>
+    <data name="Notify" xml:space="preserve">
+    <value>通知</value>
+  </data>
+    <data name="PickAUserGroup" xml:space="preserve">
+    <value>选择一个用户组，查看其成员、功能和配额。</value>
+  </data>
+    <data name="PickAUser" xml:space="preserve">
+    <value>选择一个用户，查看其个人资料和会话。</value>
+  </data>
+    <data name="Rename" xml:space="preserve">
+    <value>重命名</value>
+  </data>
+    <data name="NotifyUserGroupHint" xml:space="preserve">
+    <value>向此用户组的每位成员发送通知。</value>
+  </data>
+    <data name="MembersCount" xml:space="preserve">
+    <value>{0} 位成员</value>
+  </data>
+    <data name="OnlineCount" xml:space="preserve">
+    <value>{0} 人在线</value>
+  </data>
+    <data name="UserGroupsCount" xml:space="preserve">
+    <value>{0} 个用户组</value>
+  </data>
+    <data name="UsersCount" xml:space="preserve">
+    <value>{0} 位用户</value>
+  </data>
+    <data name="OneUser" xml:space="preserve">
+    <value>1 个用户</value>
+  </data>
+    <data name="OneMember" xml:space="preserve">
+    <value>1 名成员</value>
+  </data>
+    <data name="OneUserGroup" xml:space="preserve">
+    <value>1 个用户组</value>
+  </data>
+    <data name="NoActiveSession" xml:space="preserve">
+    <value>没有活动会话</value>
+  </data>
+    <data name="LastSeenAt" xml:space="preserve">
+    <value>上次在线 {0}</value>
   </data>
 </root>

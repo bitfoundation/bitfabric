@@ -1,0 +1,768 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Alder &amp; Salt: अमरुम के टीलों में 32 कमरों वाला होटल</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>Alder &amp; Salt के साथ सीधे बुक करें, अमरुम के शांत उत्तरी छोर पर एक छोटा होटल: आपकी तारीख़ों के लिए सबसे कम रेट, नाश्ता शामिल, फ़ेरी पर ही चेक-इन और आपके फ़ोन पर आपके कमरे की चाबी।</value>
+    </data>
+    <data name="NavRooms" xml:space="preserve">
+        <value>कमरे</value>
+    </data>
+    <data name="NavDirect" xml:space="preserve">
+        <value>सीधे बुक करें</value>
+    </data>
+    <data name="NavApp" xml:space="preserve">
+        <value>ऐप</value>
+    </data>
+    <data name="NavReviews" xml:space="preserve">
+        <value>रिव्यू</value>
+    </data>
+    <data name="NavBook" xml:space="preserve">
+        <value>कमरा बुक करें</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>उत्तरी सागर के द्वीप अमरुम पर, Norddorf के टीलों में 32 कमरों वाला होटल।</value>
+    </data>
+    <data name="FooterStay" xml:space="preserve">
+        <value>आपका ठहराव</value>
+    </data>
+    <data name="FooterRooms" xml:space="preserve">
+        <value>कमरे और रेट</value>
+    </data>
+    <data name="FooterDirect" xml:space="preserve">
+        <value>सीधी बुकिंग</value>
+    </data>
+    <data name="FooterGettingHere" xml:space="preserve">
+        <value>यहाँ कैसे पहुँचें</value>
+    </data>
+    <data name="FooterVouchers" xml:space="preserve">
+        <value>गिफ़्ट वाउचर</value>
+    </data>
+    <data name="ChatLabel" xml:space="preserve">
+        <value>फ़्रंट डेस्क से पूछें</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>चेक-इन कितने बजे होता है?</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>क्या मैं अपना कुत्ता साथ ला सकता हूँ?</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>मैं अमरुम कैसे पहुँचूँ?</value>
+    </data>
+    <data name="Money" xml:space="preserve">
+        <value>€{0}</value>
+    </data>
+    <data name="HeroPlace" xml:space="preserve">
+        <value>Norddorf, अमरुम, उत्तरी सागर के किनारे</value>
+    </data>
+    <data name="HeroTitle" xml:space="preserve">
+        <value>अमरुम के शांत छोर पर बत्तीस कमरे</value>
+    </data>
+    <data name="HeroSceneAlt" xml:space="preserve">
+        <value>टीलों में होटल का फूस की छत वाला घर, पीछे समुद्र और लाइटहाउस</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>उत्तरी सागर के सबसे चौड़े बीचों में से एक के पीछे, टीलों में बसा एक होटल। सबसे कम रेट के लिए हमारे ऐप में बुक करें, फ़ेरी पर ही चेक-इन करें, और दरवाज़ा अपने फ़ोन से खोलें।</value>
+    </data>
+    <data name="HeroPromise" xml:space="preserve">
+        <value>बेस्ट-रेट का वादा: सीधे बुक करें और अपनी तारीख़ों के लिए सबसे कम कीमत चुकाएँ, दो लोगों का नाश्ता शामिल।</value>
+    </data>
+    <data name="DemoCaption" xml:space="preserve">
+        <value>ऐप का ठहराव प्लानर। अपनी तारीख़ें डालकर देखें।</value>
+    </data>
+    <data name="DemoBadge" xml:space="preserve">
+        <value>डायरेक्ट रेट</value>
+    </data>
+    <data name="DemoTitle" xml:space="preserve">
+        <value>अपने ठहराव की योजना बनाएँ</value>
+    </data>
+    <data name="DemoDates" xml:space="preserve">
+        <value>आपकी तारीख़ें</value>
+    </data>
+    <data name="DemoDatesPlaceholder" xml:space="preserve">
+        <value>आगमन और प्रस्थान</value>
+    </data>
+    <data name="DemoDateFormat" xml:space="preserve">
+        <value>ddd d MMM</value>
+    </data>
+    <data name="DemoRangeFormat" xml:space="preserve">
+        <value>{0} से {1} तक</value>
+    </data>
+    <data name="DemoCalendar" xml:space="preserve">
+        <value>अपनी तारीख़ें चुनें</value>
+    </data>
+    <data name="DemoPrevMonth" xml:space="preserve">
+        <value>पिछला महीना</value>
+    </data>
+    <data name="DemoNextMonth" xml:space="preserve">
+        <value>अगला महीना</value>
+    </data>
+    <data name="DemoChangeMonth" xml:space="preserve">
+        <value>{0}, महीना बदलें</value>
+    </data>
+    <data name="DemoSelectedDates" xml:space="preserve">
+        <value>आपकी तारीख़ें: {0}</value>
+    </data>
+    <data name="DemoRoom" xml:space="preserve">
+        <value>कमरा</value>
+    </data>
+    <data name="DemoFrom" xml:space="preserve">
+        <value>{0} से शुरू</value>
+    </data>
+    <data name="DemoNights" xml:space="preserve">
+        <value>{0} रातें, {1}</value>
+    </data>
+    <data name="DemoOneNight" xml:space="preserve">
+        <value>एक रात, {0}</value>
+    </data>
+    <data name="DemoPerNight" xml:space="preserve">
+        <value>{0} प्रति रात, दो लोगों का नाश्ता शामिल</value>
+    </data>
+    <data name="DemoPickDates" xml:space="preserve">
+        <value>अपने आगमन और प्रस्थान की तारीख़ें चुनें।</value>
+    </data>
+    <data name="DemoPerk1" xml:space="preserve">
+        <value>हर सुबह दो लोगों का नाश्ता</value>
+    </data>
+    <data name="DemoPerk2" xml:space="preserve">
+        <value>13:00 बजे तक लेट चेक-आउट</value>
+    </data>
+    <data name="DemoPerk3" xml:space="preserve">
+        <value>3 दिन पहले तक मुफ़्त कैंसिलेशन</value>
+    </data>
+    <data name="DemoCheck" xml:space="preserve">
+        <value>उपलब्धता देखें</value>
+    </data>
+    <data name="DemoAvailable" xml:space="preserve">
+        <value>{0}: आपकी तारीख़ों के लिए {1} खाली हैं। जब तक आप ऐप में बुकिंग पूरी करते हैं, हम एक कमरा 15 मिनट तक आपके लिए रोककर रखेंगे।</value>
+    </data>
+    <data name="RoomDuneName" xml:space="preserve">
+        <value>ड्यून रूम</value>
+    </data>
+    <data name="RoomSeaName" xml:space="preserve">
+        <value>सी रूम</value>
+    </data>
+    <data name="RoomLoftName" xml:space="preserve">
+        <value>लैंटर्न लॉफ़्ट</value>
+    </data>
+    <data name="RoomSuiteName" xml:space="preserve">
+        <value>सॉल्ट सुइट</value>
+    </data>
+    <data name="RoomDuneBody" xml:space="preserve">
+        <value>टीलों की तरफ़ हमारे सबसे शांत कमरे। पढ़ने के लिए खिड़की के पास बैठने की जगह, एल्डर की लकड़ी से बना बेड, और टीलों की घास में बहती हवा की आवाज़।</value>
+    </data>
+    <data name="RoomSeaBody" xml:space="preserve">
+        <value>पश्चिम की ओर खुलती बालकनी, टीलों के पार समुद्र तक, और बीच के आख़िरी छोर पर लाइटहाउस। सूर्यास्त देखने के लिए द्वीप की सबसे अच्छी जगह।</value>
+    </data>
+    <data name="RoomLoftBody" xml:space="preserve">
+        <value>फूस की छत के नीचे दो मंज़िलें: नीचे एक सोफ़ा और डबल बेड, ऊपर दो सिंगल बेड वाला स्लीपिंग लॉफ़्ट, और तारे देखने के लिए छत में एक खिड़की। परिवारों और दोस्तों के लिए।</value>
+    </data>
+    <data name="RoomSuiteBody" xml:space="preserve">
+        <value>हमारे दो कोने वाले सुइट: खिड़की के पास बाथटब, निजी सॉना और दो तरफ़ समुद्र।</value>
+    </data>
+    <data name="RoomDuneBed" xml:space="preserve">
+        <value>क्वीन बेड</value>
+    </data>
+    <data name="RoomSeaBed" xml:space="preserve">
+        <value>किंग बेड</value>
+    </data>
+    <data name="RoomLoftBed" xml:space="preserve">
+        <value>एक डबल और दो सिंगल बेड</value>
+    </data>
+    <data name="RoomSuiteBed" xml:space="preserve">
+        <value>किंग बेड</value>
+    </data>
+    <data name="RoomDuneView" xml:space="preserve">
+        <value>टीलों का नज़ारा</value>
+    </data>
+    <data name="RoomSeaView" xml:space="preserve">
+        <value>समुद्र का नज़ारा और बालकनी</value>
+    </data>
+    <data name="RoomLoftView" xml:space="preserve">
+        <value>छत की खिड़की और टीलों का नज़ारा</value>
+    </data>
+    <data name="RoomSuiteView" xml:space="preserve">
+        <value>दो तरफ़ समुद्र का नज़ारा</value>
+    </data>
+    <data name="RoomSize" xml:space="preserve">
+        <value>{0} वर्ग मीटर</value>
+    </data>
+    <data name="RoomCount" xml:space="preserve">
+        <value>ऐसे {0} कमरे</value>
+    </data>
+    <data name="RoomFactSize" xml:space="preserve">
+        <value>आकार</value>
+    </data>
+    <data name="RoomFactBed" xml:space="preserve">
+        <value>बेड</value>
+    </data>
+    <data name="RoomFactView" xml:space="preserve">
+        <value>नज़ारा</value>
+    </data>
+    <data name="RoomFactSleeps" xml:space="preserve">
+        <value>कितने लोग</value>
+    </data>
+    <data name="RoomRate" xml:space="preserve">
+        <value>{0} प्रति रात से, दो लोगों का नाश्ता शामिल</value>
+    </data>
+    <data name="RoomBook" xml:space="preserve">
+        <value>अपनी तारीख़ें जाँचें</value>
+    </data>
+    <data name="RoomSceneAlt" xml:space="preserve">
+        <value>{0} का चित्र</value>
+    </data>
+    <data name="DirectKicker" xml:space="preserve">
+        <value>सीधे बुक करें</value>
+    </data>
+    <data name="DirectTitle" xml:space="preserve">
+        <value>बुकिंग साइट से नहीं, हमारे साथ बुक करें</value>
+    </data>
+    <data name="DirectLede" xml:space="preserve">
+        <value>बुकिंग साइटें हर कमरे की कीमत का पाँचवाँ हिस्सा तक रख लेती हैं। जब आप हमारे साथ बुक करते हैं, तो वह पैसा आपके ठहराव में लगता है।</value>
+    </data>
+    <data name="DirectColUs" xml:space="preserve">
+        <value>सीधी बुकिंग</value>
+    </data>
+    <data name="DirectColThem" xml:space="preserve">
+        <value>बुकिंग साइटें</value>
+    </data>
+    <data name="DirectRow1" xml:space="preserve">
+        <value>कीमत</value>
+    </data>
+    <data name="DirectRow1Us" xml:space="preserve">
+        <value>आपकी तारीख़ों के लिए सबसे कम रेट</value>
+    </data>
+    <data name="DirectRow1Them" xml:space="preserve">
+        <value>आमतौर पर ज़्यादा</value>
+    </data>
+    <data name="DirectRow2" xml:space="preserve">
+        <value>दो लोगों का नाश्ता</value>
+    </data>
+    <data name="DirectRow2Us" xml:space="preserve">
+        <value>शामिल</value>
+    </data>
+    <data name="DirectRow2Them" xml:space="preserve">
+        <value>€24 प्रति व्यक्ति</value>
+    </data>
+    <data name="DirectRow3" xml:space="preserve">
+        <value>चेक-आउट</value>
+    </data>
+    <data name="DirectRow3Us" xml:space="preserve">
+        <value>13:00</value>
+    </data>
+    <data name="DirectRow3Them" xml:space="preserve">
+        <value>11:00</value>
+    </data>
+    <data name="DirectRow4" xml:space="preserve">
+        <value>मुफ़्त कैंसिलेशन</value>
+    </data>
+    <data name="DirectRow4Us" xml:space="preserve">
+        <value>3 दिन पहले तक</value>
+    </data>
+    <data name="DirectRow4Them" xml:space="preserve">
+        <value>साइट पर निर्भर</value>
+    </data>
+    <data name="DirectRow5" xml:space="preserve">
+        <value>आपका कमरा</value>
+    </data>
+    <data name="DirectRow5Us" xml:space="preserve">
+        <value>ऐप में खुद चुनें</value>
+    </data>
+    <data name="DirectRow5Them" xml:space="preserve">
+        <value>पहुँचने पर दिया जाता है</value>
+    </data>
+    <data name="DirectRow6" xml:space="preserve">
+        <value>पहुँचने पर</value>
+    </data>
+    <data name="DirectRow6Us" xml:space="preserve">
+        <value>अमरुम के सी बकथॉर्न जूस की एक बोतल</value>
+    </data>
+    <data name="DirectRow6Them" xml:space="preserve">
+        <value>कुछ भी अतिरिक्त नहीं</value>
+    </data>
+    <data name="PromiseTitle" xml:space="preserve">
+        <value>बेस्ट-रेट का हमारा वादा</value>
+    </data>
+    <data name="PromiseBody" xml:space="preserve">
+        <value>हमारे साथ बुक करने के 24 घंटे के भीतर वही कमरा उन्हीं तारीख़ों के लिए कहीं सस्ता मिला? हमें लिंक भेजें। हम वही कीमत देंगे और उस पर 10% की और छूट भी।</value>
+    </data>
+    <data name="RoomsKicker" xml:space="preserve">
+        <value>कमरे</value>
+    </data>
+    <data name="RoomsTitle" xml:space="preserve">
+        <value>चार तरह के कमरे, सभी टीलों या समुद्र की ओर</value>
+    </data>
+    <data name="RoomsCta" xml:space="preserve">
+        <value>कमरे और रेट</value>
+    </data>
+    <data name="AppKicker" xml:space="preserve">
+        <value>ऐप</value>
+    </data>
+    <data name="AppTitle" xml:space="preserve">
+        <value>आपका ठहराव, फ़ेरी से लेकर आख़िरी नाश्ते तक</value>
+    </data>
+    <data name="App1Title" xml:space="preserve">
+        <value>फ़ेरी पर ही चेक-इन करें</value>
+    </data>
+    <data name="App1Body" xml:space="preserve">
+        <value>रास्ते में ही फ़ॉर्म भर दें। जब फ़ेरी Wittdün पहुँचती है, तब तक आपके कमरे का नंबर आपके फ़ोन पर होता है, और हमारा ड्राइवर घाट पर आपका इंतज़ार कर रहा होता है।</value>
+    </data>
+    <data name="App2Title" xml:space="preserve">
+        <value>आपका फ़ोन ही चाबी है</value>
+    </data>
+    <data name="App2Body" xml:space="preserve">
+        <value>ऐप से आपका कमरा, सॉना और साइकिल शेड खुलते हैं। यह बिना सिग्नल के भी काम करता है, और आपके साथ सफ़र करने वाले को भी चाबी मिल सकती है।</value>
+    </data>
+    <data name="App3Title" xml:space="preserve">
+        <value>मैसेज पर फ़्रंट डेस्क</value>
+    </data>
+    <data name="App3Body" xml:space="preserve">
+        <value>डिनर के लिए टेबल, बाद वाली फ़ेरी, और तौलिये: 7:00 से 23:00 के बीच ऐप में हमें लिखें, और कोई इंसान जवाब देगा।</value>
+    </data>
+    <data name="App4Title" xml:space="preserve">
+        <value>यहीं रहने वालों की नज़र से द्वीप</value>
+    </data>
+    <data name="App4Body" xml:space="preserve">
+        <value>अमरुम के लिए हमारी गाइड: Föhr तक गाइड के साथ मडफ़्लैट वॉक के लिए ज्वार-भाटे का समय, लाइटहाउस के खुलने का समय, Nebel की बेकरी और सील कहाँ दिखती हैं।</value>
+    </data>
+    <data name="StoriesKicker" xml:space="preserve">
+        <value>मेहमान</value>
+    </data>
+    <data name="StoriesTitle" xml:space="preserve">
+        <value>जाने के बाद मेहमानों ने हमें क्या लिखा</value>
+    </data>
+    <data name="Story1Quote" xml:space="preserve">
+        <value>हम तीन रातों के लिए आए थे और छह रातें रुके। सी रूम की बालकनी सूर्यास्त की ओर है, नाश्ते की ब्रेड अब भी गरम होती है, और किसी ने कभी हमसे जल्दी करने को नहीं कहा।</value>
+    </data>
+    <data name="Story1Name" xml:space="preserve">
+        <value>Lena और Tom</value>
+    </data>
+    <data name="Story1Detail" xml:space="preserve">
+        <value>हैम्बर्ग, सितंबर में सी रूम</value>
+    </data>
+    <data name="Story2Quote" xml:space="preserve">
+        <value>दो बच्चों और एक कुत्ते के साथ लैंटर्न लॉफ़्ट एकदम सही था: बच्चे ऊपर लॉफ़्ट में सोए, सोफ़ा और छत की खिड़की हमारे हिस्से में। ऐप में मडफ़्लैट वॉक के लिए ज्वार-भाटे का समय भी था।</value>
+    </data>
+    <data name="Story2Name" xml:space="preserve">
+        <value>Aylin K.</value>
+    </data>
+    <data name="Story2Detail" xml:space="preserve">
+        <value>कोलोन, जुलाई में लैंटर्न लॉफ़्ट</value>
+    </data>
+    <data name="Story3Quote" xml:space="preserve">
+        <value>मैंने फ़ेरी पर ही चेक-इन किया और सीधे अपने कमरे में चला गया। शाम ढले टीलों में सॉना मेरे पूरे साल का सबसे अच्छा घंटा होता है।</value>
+    </data>
+    <data name="Story3Name" xml:space="preserve">
+        <value>Mikkel S.</value>
+    </data>
+    <data name="Story3Detail" xml:space="preserve">
+        <value>कोपेनहेगन, फ़रवरी में ड्यून रूम</value>
+    </data>
+    <data name="ReviewsKicker" xml:space="preserve">
+        <value>रिव्यू</value>
+    </data>
+    <data name="ReviewsTitle" xml:space="preserve">
+        <value>यहाँ ठहरने वालों की रेटिंग</value>
+    </data>
+    <data name="TripLabel" xml:space="preserve">
+        <value>Tripadvisor पर बेहतरीन</value>
+    </data>
+    <data name="TripCount" xml:space="preserve">
+        <value>{0} रिव्यू</value>
+    </data>
+    <data name="TripStarsAlt" xml:space="preserve">
+        <value>Tripadvisor पर 5 में से {0} रेटिंग</value>
+    </data>
+    <data name="TripLink" xml:space="preserve">
+        <value>Tripadvisor पर रिव्यू पढ़ें</value>
+    </data>
+    <data name="TripLocation" xml:space="preserve">
+        <value>लोकेशन</value>
+    </data>
+    <data name="TripRooms" xml:space="preserve">
+        <value>कमरे</value>
+    </data>
+    <data name="TripService" xml:space="preserve">
+        <value>सर्विस</value>
+    </data>
+    <data name="TripValue" xml:space="preserve">
+        <value>कीमत के हिसाब से</value>
+    </data>
+    <data name="TripCleanliness" xml:space="preserve">
+        <value>साफ़-सफ़ाई</value>
+    </data>
+    <data name="TripSleep" xml:space="preserve">
+        <value>नींद की गुणवत्ता</value>
+    </data>
+    <data name="AwardsTitle" xml:space="preserve">
+        <value>सम्मान</value>
+    </data>
+    <data name="Award1" xml:space="preserve">
+        <value>साल का सबसे अच्छा छोटा होटल, उत्तरी सागर तट</value>
+    </data>
+    <data name="Award1By" xml:space="preserve">
+        <value>Coast &amp; Quiet Guide</value>
+    </data>
+    <data name="Award2" xml:space="preserve">
+        <value>साल का सबसे अच्छा नाश्ता</value>
+    </data>
+    <data name="Award2By" xml:space="preserve">
+        <value>Nordic Table Awards</value>
+    </data>
+    <data name="Award3" xml:space="preserve">
+        <value>जानने लायक बारह द्वीप होटलों में से एक</value>
+    </data>
+    <data name="Award3By" xml:space="preserve">
+        <value>Slow Stay List</value>
+    </data>
+    <data name="AwardsNote" xml:space="preserve">
+        <value>सैंपल पुरस्कार। इन्हें अपने पुरस्कारों से बदलें।</value>
+    </data>
+    <data name="FaqKicker" xml:space="preserve">
+        <value>सवाल</value>
+    </data>
+    <data name="FaqTitle" xml:space="preserve">
+        <value>यात्रा से पहले</value>
+    </data>
+    <data name="Faq1Question" xml:space="preserve">
+        <value>मैं अमरुम कैसे पहुँचूँ?</value>
+    </data>
+    <data name="Faq1Answer" xml:space="preserve">
+        <value>Dagebüll से Wittdün के लिए फ़ेरी लें, लगभग 90 मिनट का सफ़र है। हमारी कार हर फ़ेरी पर आती है और आपको 15 मिनट में Norddorf पहुँचा देती है, इसलिए आप अपनी कार Dagebüll में छोड़ सकते हैं।</value>
+    </data>
+    <data name="Faq2Question" xml:space="preserve">
+        <value>मैं कब चेक-इन और चेक-आउट कर सकता हूँ?</value>
+    </data>
+    <data name="Faq2Answer" xml:space="preserve">
+        <value>कमरे 15:00 बजे से तैयार होते हैं और चेक-आउट 11:00 बजे होता है। सीधे बुक करें, तो आप 13:00 बजे तक रुक सकते हैं। मोबाइल चेक-इन के साथ, आपका कमरा तैयार होते ही ऐप आपको बता देता है।</value>
+    </data>
+    <data name="Faq3Question" xml:space="preserve">
+        <value>क्या मैं अपना कुत्ता साथ ला सकता हूँ?</value>
+    </data>
+    <data name="Faq3Answer" xml:space="preserve">
+        <value>हाँ, ड्यून रूम और लैंटर्न लॉफ़्ट में, €15 प्रति रात पर। टीलों के रास्तों पर और लाइटहाउस के उत्तर वाले बीच पर कुत्तों का स्वागत है, पट्टे में।</value>
+    </data>
+    <data name="Faq4Question" xml:space="preserve">
+        <value>क्या नाश्ता शामिल है?</value>
+    </data>
+    <data name="Faq4Answer" xml:space="preserve">
+        <value>हमेशा, जब आप सीधे बुक करते हैं। कहीं और से बुक करने पर इसकी कीमत €24 प्रति व्यक्ति है। यह Salt Kitchen में 7:30 से 10:30 तक परोसा जाता है।</value>
+    </data>
+    <data name="Faq5Question" xml:space="preserve">
+        <value>बेस्ट-रेट का वादा कैसे काम करता है?</value>
+    </data>
+    <data name="Faq5Answer" xml:space="preserve">
+        <value>अगर हमारे साथ बुक करने के 24 घंटे के भीतर आपको वही कमरा उन्हीं तारीख़ों के लिए कहीं सस्ता मिलता है, तो हमें लिंक भेजें। हम वही कीमत देंगे और उस पर 10% की और छूट भी।</value>
+    </data>
+    <data name="DownloadTitle" xml:space="preserve">
+        <value>ऐप में सीधे बुक करें</value>
+    </data>
+    <data name="DownloadBody" xml:space="preserve">
+        <value>आपकी तारीख़ों के लिए सबसे कम रेट, नाश्ता शामिल, और फ़ेरी के पहुँचने से पहले ही चाबी आपके फ़ोन पर।</value>
+    </data>
+    <data name="RoomsPageTitle" xml:space="preserve">
+        <value>कमरे और रेट</value>
+    </data>
+    <data name="RoomsPageHeading" xml:space="preserve">
+        <value>चार तरह के कमरे, कुल बत्तीस</value>
+    </data>
+    <data name="RoomsPageDescription" xml:space="preserve">
+        <value>अमरुम पर Alder &amp; Salt के ड्यून रूम, सी रूम, लैंटर्न लॉफ़्ट और सॉल्ट सुइट, उनके आकार, बेड, नज़ारे और हर मौसम के रेट के साथ।</value>
+    </data>
+    <data name="RoomsPageLede" xml:space="preserve">
+        <value>हर कमरे में एल्डर की लकड़ी का बेड, लिनन की चादरें और टीलों या समुद्र की ओर खुलती खिड़की है। सीधे बुक करने पर रेट में दो लोगों का नाश्ता शामिल होता है।</value>
+    </data>
+    <data name="RatesTitle" xml:space="preserve">
+        <value>प्रति रात रेट</value>
+    </data>
+    <data name="RatesLede" xml:space="preserve">
+        <value>सीधे बुक करने पर रेट में दो लोगों का नाश्ता शामिल है। अप्रैल, मई, सितंबर और अक्टूबर में रेट €30 प्रति रात और जून से अगस्त तक €60 प्रति रात बढ़ जाते हैं।</value>
+    </data>
+    <data name="RatesRoom" xml:space="preserve">
+        <value>कमरा</value>
+    </data>
+    <data name="RatesWinter" xml:space="preserve">
+        <value>नवंबर से मार्च</value>
+    </data>
+    <data name="RatesMid" xml:space="preserve">
+        <value>अप्रैल, मई, सितंबर, अक्टूबर</value>
+    </data>
+    <data name="RatesSummer" xml:space="preserve">
+        <value>जून से अगस्त</value>
+    </data>
+    <data name="GalleryTitle" xml:space="preserve">
+        <value>घर के आस-पास</value>
+    </data>
+    <data name="GalleryLede" xml:space="preserve">
+        <value>Salt Kitchen में नाश्ता, टीलों में सॉना, और लकड़ी के रास्ते के आख़िर में बीच।</value>
+    </data>
+    <data name="GalleryDining" xml:space="preserve">
+        <value>Salt Kitchen, जहाँ 7:30 से 10:30 तक नाश्ता परोसा जाता है</value>
+    </data>
+    <data name="GallerySauna" xml:space="preserve">
+        <value>टीलों में सॉना, 16:00 से 22:00 तक खुला</value>
+    </data>
+    <data name="GalleryBeach" xml:space="preserve">
+        <value>Kniepsand बीच, हमारे लकड़ी के रास्ते के आख़िर में</value>
+    </data>
+    <data name="GalleryPrevious" xml:space="preserve">
+        <value>पिछली तस्वीर</value>
+    </data>
+    <data name="GalleryNext" xml:space="preserve">
+        <value>अगली तस्वीर</value>
+    </data>
+    <data name="GalleryDots" xml:space="preserve">
+        <value>तस्वीर चुनें</value>
+    </data>
+    <data name="GalleryDot" xml:space="preserve">
+        <value>तस्वीर</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>Alder &amp; Salt के बारे में</value>
+    </data>
+    <data name="AboutHeading" xml:space="preserve">
+        <value>एक पुराना गेस्टहाउस, एल्डर की लकड़ी से नया बना</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Alder &amp; Salt की कहानी: अमरुम के Norddorf में 1934 के एक गेस्टहाउस को नए सिरे से बनाकर तैयार 32 कमरों वाला होटल, इसे चलाने वाले लोग और यहाँ पहुँचने का तरीका।</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>Freya Nielsen अमरुम पर पली-बढ़ीं, और Jonas Brodersen ने बारह साल कोपेनहेगन में खाना बनाया। 2019 में उन्होंने Norddorf का पुराना Haus Seeblick ख़रीदा और उसे कमरा-दर-कमरा एल्डर की लकड़ी से फिर से बनाया।</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>एल्डर क्यों, और नमक क्यों</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>एल्डर द्वीप के इकलौते जंगल का पेड़ है, जो Norddorf में टीलों के पीछे है। इसकी लकड़ी मुलायम और गर्म होती है और सालों के साथ सुनहरी हो जाती है, इसलिए हमने हर बेड, दरवाज़े और टेबल में इसी का इस्तेमाल किया।</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>बाकी सब कुछ नमक है: हवा, तीन तरफ़ से समुद्र, और वह ब्रेड जो Jonas हर सुबह वाडेन तट के समुद्री नमक से बनाते हैं। हमने 1934 की फूस की छत और सामने का दरवाज़ा वैसे ही रखा, और टीलों में एक सॉना जोड़ा।</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>वे लोग जो आपका ख़याल रखते हैं</value>
+    </data>
+    <data name="Team1Name" xml:space="preserve">
+        <value>Freya Nielsen</value>
+    </data>
+    <data name="Team1Role" xml:space="preserve">
+        <value>मालिक और मेज़बान</value>
+    </data>
+    <data name="Team2Name" xml:space="preserve">
+        <value>Jonas Brodersen</value>
+    </data>
+    <data name="Team2Role" xml:space="preserve">
+        <value>मालिक और हेड शेफ़</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Malin Andersson</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>फ़्रंट डेस्क और ऐप</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Kofi Mensah</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>हाउसकीपिंग और सॉना</value>
+    </data>
+    <data name="GettingTitle" xml:space="preserve">
+        <value>यहाँ कैसे पहुँचें</value>
+    </data>
+    <data name="GettingBody" xml:space="preserve">
+        <value>अमरुम, डेनमार्क की सीमा के पास उत्तरी फ़्रीज़ियाई द्वीपों में से एक है। कार मुख्य भूमि पर ही छोड़ दें: द्वीप छोटा है, और हमारी कार हर फ़ेरी पर आती है।</value>
+    </data>
+    <data name="Journey1Time" xml:space="preserve">
+        <value>लगभग 3 घंटे</value>
+    </data>
+    <data name="Journey1" xml:space="preserve">
+        <value>हैम्बर्ग से ट्रेन द्वारा Dagebüll Mole तक, फ़ेरी घाट पर</value>
+    </data>
+    <data name="Journey2Time" xml:space="preserve">
+        <value>लगभग 90 मिनट</value>
+    </data>
+    <data name="Journey2" xml:space="preserve">
+        <value>Dagebüll से फ़ेरी द्वारा Wittdün तक, अमरुम के दक्षिणी छोर पर</value>
+    </data>
+    <data name="Journey3Time" xml:space="preserve">
+        <value>15 मिनट</value>
+    </data>
+    <data name="Journey3" xml:space="preserve">
+        <value>हमारी कार से घाट से Norddorf और आपके कमरे तक</value>
+    </data>
+    <data name="MapAlt" xml:space="preserve">
+        <value>अमरुम का नक्शा, जिसमें Norddorf में Alder &amp; Salt और Dagebüll से Wittdün तक की फ़ेरी दिखाई गई है</value>
+    </data>
+    <data name="MapNorddorf" xml:space="preserve">
+        <value>Norddorf</value>
+    </data>
+    <data name="MapNebel" xml:space="preserve">
+        <value>Nebel</value>
+    </data>
+    <data name="MapWittdun" xml:space="preserve">
+        <value>Wittdün</value>
+    </data>
+    <data name="MapDagebull" xml:space="preserve">
+        <value>Dagebüll</value>
+    </data>
+    <data name="MapFohr" xml:space="preserve">
+        <value>Föhr</value>
+    </data>
+    <data name="MapAmrum" xml:space="preserve">
+        <value>अमरुम</value>
+    </data>
+    <data name="MapFerry" xml:space="preserve">
+        <value>फ़ेरी, लगभग 90 मिनट</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>हमें लिखें या कॉल करें</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>फ़्रंट डेस्क 7:00 से 23:00 तक खुला रहता है और फ़ोन, ईमेल और ऐप के मैसेज का जवाब देता है।</value>
+    </data>
+    <data name="CompanyTitle" xml:space="preserve">
+        <value>कंपनी</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>यह पेज ज्वार के साथ बह गया</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>हो सकता है पता गलत टाइप हुआ हो, या पेज कहीं और चला गया हो। बीच अब भी वहीं है जहाँ था।</value>
+    </data>
+    <data name="NotFoundRooms" xml:space="preserve">
+        <value>कमरे देखें</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>बुटीक होटल</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>32 कमरों वाले होटल का ऐप, iPhone, Android और वेब पर लाइव: असली तारीख़ों के साथ आज़माया जा सकने वाला ठहराव प्लानर, सीधे बुक करने के फ़ायदे, गैलरी के रूप में बने कमरों के चित्र और Tripadvisor जैसे रिव्यू।</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>हीरो में ठहराव प्लानर</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>सीधी बुकिंग के फ़ायदे</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>कंसीयर्ज चैट</value>
+    </data>
+</root>

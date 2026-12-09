@@ -1,0 +1,678 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Northside Market: beställ i förväg, hämta i din närbutik</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>Beställ dina matvaror i Northside Market-appen och hämta dem i någon av sex butiker i Dublin, under den timme du väljer. Veckans erbjudanden och Northside Card finns också i appen.</value>
+    </data>
+    <data name="NavOffers" xml:space="preserve">
+        <value>Erbjudanden</value>
+    </data>
+    <data name="NavCollect" xml:space="preserve">
+        <value>Klicka och hämta</value>
+    </data>
+    <data name="NavCard" xml:space="preserve">
+        <value>Northside Card</value>
+    </data>
+    <data name="NavStores" xml:space="preserve">
+        <value>Butiker</value>
+    </data>
+    <data name="NavGetApp" xml:space="preserve">
+        <value>Hämta appen</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>En familjeägd matbutik med sex butiker på Dublins Northside, sedan 1998.</value>
+    </data>
+    <data name="FooterShop" xml:space="preserve">
+        <value>Handla</value>
+    </data>
+    <data name="FooterOffers" xml:space="preserve">
+        <value>Veckans erbjudanden</value>
+    </data>
+    <data name="FooterCollect" xml:space="preserve">
+        <value>Klicka och hämta</value>
+    </data>
+    <data name="FooterCard" xml:space="preserve">
+        <value>Northside Card</value>
+    </data>
+    <data name="FooterStores" xml:space="preserve">
+        <value>Hitta en butik</value>
+    </data>
+    <data name="ChatLabel" xml:space="preserve">
+        <value>Fråga butiken</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>Vilken butik har öppet längst?</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>Hur fungerar tiderna för upphämtning?</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>Hur fungerar poängen på Northside Card?</value>
+    </data>
+    <data name="Money" xml:space="preserve">
+        <value>{0} €</value>
+    </data>
+    <data name="TimeRange" xml:space="preserve">
+        <value>{0}–{1}</value>
+    </data>
+    <data name="ShopPhibsborough" xml:space="preserve">
+        <value>Phibsborough</value>
+    </data>
+    <data name="ShopStoneybatter" xml:space="preserve">
+        <value>Stoneybatter</value>
+    </data>
+    <data name="ShopDrumcondra" xml:space="preserve">
+        <value>Drumcondra</value>
+    </data>
+    <data name="ShopGlasnevin" xml:space="preserve">
+        <value>Glasnevin</value>
+    </data>
+    <data name="ShopFairview" xml:space="preserve">
+        <value>Fairview</value>
+    </data>
+    <data name="ShopClontarf" xml:space="preserve">
+        <value>Clontarf</value>
+    </data>
+    <data name="ServiceCollect" xml:space="preserve">
+        <value>Klicka och hämta</value>
+    </data>
+    <data name="ServiceBakery" xml:space="preserve">
+        <value>Bageri</value>
+    </data>
+    <data name="ServiceDeli" xml:space="preserve">
+        <value>Delikatessdisk</value>
+    </data>
+    <data name="ServiceFish" xml:space="preserve">
+        <value>Fiskdisk</value>
+    </data>
+    <data name="ServiceParking" xml:space="preserve">
+        <value>Parkering</value>
+    </data>
+    <data name="ServiceFlowers" xml:space="preserve">
+        <value>Blommor</value>
+    </data>
+    <data name="OpenUntil" xml:space="preserve">
+        <value>Öppet till {0}</value>
+    </data>
+    <data name="ClosesSoon" xml:space="preserve">
+        <value>Stänger snart, kl. {0}</value>
+    </data>
+    <data name="OpensAt" xml:space="preserve">
+        <value>Öppnar kl. {0}</value>
+    </data>
+    <data name="OpensTomorrow" xml:space="preserve">
+        <value>Öppnar i morgon kl. {0}</value>
+    </data>
+    <data name="HeroEyebrow" xml:space="preserve">
+        <value>Klicka och hämta i sex butiker</value>
+    </data>
+    <data name="HeroTitle" xml:space="preserve">
+        <value>Handla på lunchen. Hämta på vägen hem.</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>Fyll din korg i Northside Market-appen, välj en av våra sex butiker och en timme som passar dig, så är dina varor packade och väntar vid disken. Veckans erbjudanden och ditt Northside Card finns också där.</value>
+    </data>
+    <data name="HeroFactSlots" xml:space="preserve">
+        <value>Tider varje timme, 10:00–21:00</value>
+    </data>
+    <data name="HeroFactFree" xml:space="preserve">
+        <value>Gratis upphämtning över 40 €</value>
+    </data>
+    <data name="HeroFactRating" xml:space="preserve">
+        <value>{0} på Google, från {1} omdömen</value>
+    </data>
+    <data name="DemoCaption" xml:space="preserve">
+        <value>Tidsväljaren från appen. Prova den.</value>
+    </data>
+    <data name="DemoTitle" xml:space="preserve">
+        <value>Klicka och hämta</value>
+    </data>
+    <data name="DemoBasket" xml:space="preserve">
+        <value>Korg: {0} varor, {1}</value>
+    </data>
+    <data name="DemoShop" xml:space="preserve">
+        <value>Hämta i</value>
+    </data>
+    <data name="DemoDay" xml:space="preserve">
+        <value>Dag</value>
+    </data>
+    <data name="DemoTime" xml:space="preserve">
+        <value>Upphämtningstimme</value>
+    </data>
+    <data name="DemoToday" xml:space="preserve">
+        <value>I dag</value>
+    </data>
+    <data name="DemoTomorrow" xml:space="preserve">
+        <value>I morgon</value>
+    </data>
+    <data name="DemoFull" xml:space="preserve">
+        <value>Fullt</value>
+    </data>
+    <data name="DemoSlotSummary" xml:space="preserve">
+        <value>{0}, {1}–{2}</value>
+    </data>
+    <data name="DemoPickSlot" xml:space="preserve">
+        <value>Välj en upphämtningstimme</value>
+    </data>
+    <data name="DemoFree" xml:space="preserve">
+        <value>Upphämtningen är gratis: din korg är på över 40 €.</value>
+    </data>
+    <data name="DemoBook" xml:space="preserve">
+        <value>Boka den här tiden</value>
+    </data>
+    <data name="DemoBooked" xml:space="preserve">
+        <value>Tiden är bokad</value>
+    </data>
+    <data name="DemoCode" xml:space="preserve">
+        <value>Upphämtningskod</value>
+    </data>
+    <data name="DemoTextYou" xml:space="preserve">
+        <value>Vi sms:ar dig när det är packat. Uppge koden vid disken.</value>
+    </data>
+    <data name="DemoChange" xml:space="preserve">
+        <value>Ändra tiden</value>
+    </data>
+    <data name="DemoStepBooked" xml:space="preserve">
+        <value>Tiden är reserverad åt dig</value>
+    </data>
+    <data name="DemoStepPick" xml:space="preserve">
+        <value>Plockningen börjar kl. {0}</value>
+    </data>
+    <data name="DemoStepReady" xml:space="preserve">
+        <value>Klart vid disken från kl. {0}</value>
+    </data>
+    <data name="OffersKicker" xml:space="preserve">
+        <value>Torsdag till onsdag</value>
+    </data>
+    <data name="OffersTitle" xml:space="preserve">
+        <value>Veckans erbjudanden</value>
+    </data>
+    <data name="OffersLede" xml:space="preserve">
+        <value>Samma priser i alla sex butiker och i appen. Kortpriser gäller för innehavare av Northside Card, och kortet är gratis.</value>
+    </data>
+    <data name="OfferKindOffer" xml:space="preserve">
+        <value>Erbjudande</value>
+    </data>
+    <data name="OfferKindCard" xml:space="preserve">
+        <value>Kortpris</value>
+    </data>
+    <data name="OfferKindLocal" xml:space="preserve">
+        <value>Lokalt</value>
+    </data>
+    <data name="OfferPotatoes" xml:space="preserve">
+        <value>Rooster-potatis</value>
+    </data>
+    <data name="OfferPotatoesPack" xml:space="preserve">
+        <value>Påse 2,5 kg, Co. Meath</value>
+    </data>
+    <data name="OfferHake" xml:space="preserve">
+        <value>Kummelfiléer</value>
+    </data>
+    <data name="OfferHakePack" xml:space="preserve">
+        <value>300 g, landad i Howth</value>
+    </data>
+    <data name="OfferSourdough" xml:space="preserve">
+        <value>Surdegsbröd</value>
+    </data>
+    <data name="OfferSourdoughPack" xml:space="preserve">
+        <value>800 g, bakat i Phibsborough i morse</value>
+    </data>
+    <data name="OfferEggs" xml:space="preserve">
+        <value>Ägg från frigående höns</value>
+    </data>
+    <data name="OfferEggsPack" xml:space="preserve">
+        <value>Kartong med 12, Co. Wicklow</value>
+    </data>
+    <data name="OfferApples" xml:space="preserve">
+        <value>Bramley-matäpplen</value>
+    </data>
+    <data name="OfferApplesPack" xml:space="preserve">
+        <value>1 kg, Co. Armagh</value>
+    </data>
+    <data name="OfferCoffee" xml:space="preserve">
+        <value>Kaffebönor, husets rostning</value>
+    </data>
+    <data name="OfferCoffeePack" xml:space="preserve">
+        <value>250 g, rostade i Smithfield</value>
+    </data>
+    <data name="OfferPerKg" xml:space="preserve">
+        <value>{0} per kg</value>
+    </data>
+    <data name="OfferEach" xml:space="preserve">
+        <value>{0} styck</value>
+    </data>
+    <data name="OfferWas" xml:space="preserve">
+        <value>Förr {0}</value>
+    </data>
+    <data name="CollectKicker" xml:space="preserve">
+        <value>Klicka och hämta</value>
+    </data>
+    <data name="CollectTitle" xml:space="preserve">
+        <value>Packat i din butik, av folk som känner den</value>
+    </data>
+    <data name="CollectLede" xml:space="preserve">
+        <value>Din beställning plockas i butiken där du hämtar den, av personal som vet var allt finns. Kylvaror och frysvaror väntar i kylrummet tills du kommer, och du betalar bara för det som ligger i kassarna.</value>
+    </data>
+    <data name="CollectRule1" xml:space="preserve">
+        <value>Upphämtningstider varje timme, varje dag, i alla sex butiker</value>
+    </data>
+    <data name="CollectRule2Key" xml:space="preserve">
+        <value>2 timmar före</value>
+    </data>
+    <data name="CollectRule2" xml:space="preserve">
+        <value>Senast du kan beställa för en tid i dag</value>
+    </data>
+    <data name="CollectRule3Key" xml:space="preserve">
+        <value>6 dagar</value>
+    </data>
+    <data name="CollectRule3" xml:space="preserve">
+        <value>Hur långt i förväg du kan boka en tid</value>
+    </data>
+    <data name="CollectRule4" xml:space="preserve">
+        <value>Upphämtningen är gratis över det här beloppet och kostar 2 € under det</value>
+    </data>
+    <data name="TicketTitle" xml:space="preserve">
+        <value>Torsdagens beställning</value>
+    </data>
+    <data name="Ticket1" xml:space="preserve">
+        <value>Du beställer på lunchrasten: 23 varor, 64,80 €, med ersättningsvaror tillåtna för två av dem.</value>
+    </data>
+    <data name="Ticket2" xml:space="preserve">
+        <value>Kasia plockar den i butiken i Phibsborough och byter ut den slutsålda havredrycken mot den du godkände.</value>
+    </data>
+    <data name="Ticket3" xml:space="preserve">
+        <value>Packat. Kassar med kylvaror och frysvaror ställs i kylrummet, och du får ett sms.</value>
+    </data>
+    <data name="Ticket4" xml:space="preserve">
+        <value>Du uppger din kod vid disken och är ute på två minuter.</value>
+    </data>
+    <data name="CardKicker" xml:space="preserve">
+        <value>Northside Card</value>
+    </data>
+    <data name="CardTitle" xml:space="preserve">
+        <value>En poäng för varje euro. 5 € tillbaka för varje 500.</value>
+    </data>
+    <data name="CardLede" xml:space="preserve">
+        <value>Kortet finns i appen, så det ligger aldrig kvar i den andra jackan. Skanna det i valfri kassa eller låt klicka och hämta lägga till det åt dig, så dras dina värdecheckar av från nästa köp av sig själva.</value>
+    </data>
+    <data name="CardSliderLabel" xml:space="preserve">
+        <value>Din veckohandling</value>
+    </data>
+    <data name="CardResultPoints" xml:space="preserve">
+        <value>Poäng per år</value>
+    </data>
+    <data name="CardResultVouchers" xml:space="preserve">
+        <value>Värdecheckar på 5 €</value>
+    </data>
+    <data name="CardResultBack" xml:space="preserve">
+        <value>Tillbaka varje år</value>
+    </data>
+    <data name="CardTuesday" xml:space="preserve">
+        <value>Dubbla poäng på frukt och grönt varje tisdag.</value>
+    </data>
+    <data name="CardVisualAlt" xml:space="preserve">
+        <value>Ett Northside Card i appen, med {0} poäng</value>
+    </data>
+    <data name="CardPoints" xml:space="preserve">
+        <value>poäng</value>
+    </data>
+    <data name="CardNext" xml:space="preserve">
+        <value>{0} poäng kvar till din nästa värdecheck på {1}</value>
+    </data>
+    <data name="ShopsKicker" xml:space="preserve">
+        <value>Sex butiker</value>
+    </data>
+    <data name="ShopsTitle" xml:space="preserve">
+        <value>Alla norr om Liffey, alla med klicka och hämta</value>
+    </data>
+    <data name="ShopsCta" xml:space="preserve">
+        <value>Öppettider och vägbeskrivning</value>
+    </data>
+    <data name="MapAlt" xml:space="preserve">
+        <value>Karta över Dublins Northside med våra sex butiker: Stoneybatter, Phibsborough, Glasnevin, Drumcondra, Fairview och Clontarf</value>
+    </data>
+    <data name="ReviewsKicker" xml:space="preserve">
+        <value>Omdömen</value>
+    </data>
+    <data name="ReviewsTitle" xml:space="preserve">
+        <value>Vad grannarna säger</value>
+    </data>
+    <data name="ReviewsCount" xml:space="preserve">
+        <value>{0} omdömen på Google</value>
+    </data>
+    <data name="ReviewsStarsAlt" xml:space="preserve">
+        <value>Betyg {0} av 5</value>
+    </data>
+    <data name="ReviewsBarAlt" xml:space="preserve">
+        <value>{0} stjärnor: {1} % av omdömena</value>
+    </data>
+    <data name="ReviewsLink" xml:space="preserve">
+        <value>Läs alla på Google</value>
+    </data>
+    <data name="Review1Name" xml:space="preserve">
+        <value>Darragh O.</value>
+    </data>
+    <data name="Review1When" xml:space="preserve">
+        <value>för 2 veckor sedan</value>
+    </data>
+    <data name="Review1Text" xml:space="preserve">
+        <value>Jag beställer vid skrivbordet runt ett och hämtar i Drumcondra på vägen hem från jobbet. Tjugo minuter sparade varje torsdag, och de har inte glömt äggen en enda gång.</value>
+    </data>
+    <data name="Review2Name" xml:space="preserve">
+        <value>Ewa K.</value>
+    </data>
+    <data name="Review2When" xml:space="preserve">
+        <value>för en månad sedan</value>
+    </data>
+    <data name="Review2Text" xml:space="preserve">
+        <value>Bara surdegsbrödet är värt promenaden till Phibsborough. Personalen kan mitt namn, och det har appen inte ändrat på.</value>
+    </data>
+    <data name="Review3Name" xml:space="preserve">
+        <value>Nkechi A.</value>
+    </data>
+    <data name="Review3When" xml:space="preserve">
+        <value>för 3 dagar sedan</value>
+    </data>
+    <data name="Review3Text" xml:space="preserve">
+        <value>Clontarf är min närbutik, och tiderna håller alltid. En stjärna avdrag eftersom tiden kl. 18:00 blir fullbokad snabbt på fredagar.</value>
+    </data>
+    <data name="FaqKicker" xml:space="preserve">
+        <value>Frågor</value>
+    </data>
+    <data name="FaqTitle" xml:space="preserve">
+        <value>Inför din första beställning</value>
+    </data>
+    <data name="Faq1Question" xml:space="preserve">
+        <value>Vad kostar klicka och hämta?</value>
+    </data>
+    <data name="Faq1Answer" xml:space="preserve">
+        <value>Ingenting för beställningar över 40 €. Under det kostar det 2 €. Priserna är desamma som på hyllan.</value>
+    </data>
+    <data name="Faq2Question" xml:space="preserve">
+        <value>Hur sent kan jag beställa för i dag?</value>
+    </data>
+    <data name="Faq2Answer" xml:space="preserve">
+        <value>Upp till två timmar före din tid. Tiderna börjar varje timme från kl. 10:00, och den sista är 20:00–21:00.</value>
+    </data>
+    <data name="Faq3Question" xml:space="preserve">
+        <value>Vad händer om något är slut?</value>
+    </data>
+    <data name="Faq3Answer" xml:space="preserve">
+        <value>Du bestämmer för varje vara: en liknande produkt till samma pris eller lägre, eller ingenting alls. Du betalar bara för det som hamnar i dina kassar.</value>
+    </data>
+    <data name="Faq4Question" xml:space="preserve">
+        <value>Kan jag använda Northside Card i butiken?</value>
+    </data>
+    <data name="Faq4Answer" xml:space="preserve">
+        <value>Ja. Öppna kortet i appen och skanna det i valfri kassa. Poäng och värdecheckar fungerar likadant i butiken och med klicka och hämta.</value>
+    </data>
+    <data name="Faq5Question" xml:space="preserve">
+        <value>Behöver jag appen?</value>
+    </data>
+    <data name="Faq5Answer" xml:space="preserve">
+        <value>Du kan också beställa på webben, med samma tider och erbjudanden. Northside Card finns i appen.</value>
+    </data>
+    <data name="DownloadTitle" xml:space="preserve">
+        <value>Din butik finns redan i appen</value>
+    </data>
+    <data name="DownloadBody" xml:space="preserve">
+        <value>Välj din butik en gång, så följer dess erbjudanden, dess tider och ditt Northside Card med. Gratis på iPhone och Android.</value>
+    </data>
+    <data name="StoresTitle" xml:space="preserve">
+        <value>Hitta din butik</value>
+    </data>
+    <data name="StoresDescription" xml:space="preserve">
+        <value>Adresser, öppettider och vägbeskrivningar för de sex Northside Market-butikerna i Dublin, alla med klicka och hämta.</value>
+    </data>
+    <data name="StoresKicker" xml:space="preserve">
+        <value>Sex butiker, Dublins Northside</value>
+    </data>
+    <data name="StoresLede" xml:space="preserve">
+        <value>Varje butik har klicka och hämta, samma priser som appen och veckans erbjudanden. Brödet kommer från vårt bageri i Phibsborough varje morgon.</value>
+    </data>
+    <data name="StoresMapTitle" xml:space="preserve">
+        <value>Karta: Northside Market {0}</value>
+    </data>
+    <data name="StoresMapLoading" xml:space="preserve">
+        <value>Kartan visas om en stund.</value>
+    </data>
+    <data name="StoresDirections" xml:space="preserve">
+        <value>Vägbeskrivning</value>
+    </data>
+    <data name="StoresHoursCaption" xml:space="preserve">
+        <value>Öppettider för {0}</value>
+    </data>
+    <data name="StoresToday" xml:space="preserve">
+        <value>I dag</value>
+    </data>
+    <data name="StoresEveryDay" xml:space="preserve">
+        <value>Varje dag</value>
+    </data>
+    <data name="StoresDayRange" xml:space="preserve">
+        <value>{0} till {1}</value>
+    </data>
+    <data name="StoresShowOnMap" xml:space="preserve">
+        <value>Visa på kartan</value>
+    </data>
+    <data name="StoresHolidayTitle" xml:space="preserve">
+        <value>Helgdagar och jul</value>
+    </data>
+    <data name="StoresHolidayBody" xml:space="preserve">
+        <value>Öppettiderna ändras på helgdagar och över julen. Appen visar varje butiks nya öppettider två veckor i förväg, och det gör den här sidan också.</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>En matbutik som aldrig lämnade Northside</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Hur en butik på Phibsborough Road blev sex, med samma bageri och samma odlare sedan 1998.</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>Northside Market började som en butik på Phibsborough Road 1998. I dag är det sex butiker, alla norr om Liffey, och fortfarande ett familjeföretag.</value>
+    </data>
+    <data name="FrontsTitle" xml:space="preserve">
+        <value>Våra sex butiker och året då var och en öppnade</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>En ugn, samma odlare</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>Siobhán Byrne öppnade den första butiken med sin bror Ciarán, en brödugn i det bakre rummet och grönsaker från odlare i Rush och Lusk, en halvtimme upp längs kusten.</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>Ugnen bakar fortfarande för alla sex butiker före sju varje morgon, och de flesta odlarna är samma familjer. En ny butik öppnar bara där bageriet hinner fram innan dörrarna öppnas.</value>
+    </data>
+    <data name="StoryBody3" xml:space="preserve">
+        <value>Det som har ändrats är kön. Sedan appen kom 2024 beställer ungefär en tredjedel av våra kunder i förväg och hämtar på vägen hem, och det är lugnare vid kassorna för alla andra.</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>Människorna du kommer att möta</value>
+    </data>
+    <data name="Team1Name" xml:space="preserve">
+        <value>Siobhán Byrne</value>
+    </data>
+    <data name="Team1Role" xml:space="preserve">
+        <value>Grundare och vd</value>
+    </data>
+    <data name="Team1Note" xml:space="preserve">
+        <value>Står fortfarande i kassan på lördagsmorgnarna i Phibsborough.</value>
+    </data>
+    <data name="Team2Name" xml:space="preserve">
+        <value>Tomasz Wójcik</value>
+    </data>
+    <data name="Team2Role" xml:space="preserve">
+        <value>Chefsbagare</value>
+    </data>
+    <data name="Team2Note" xml:space="preserve">
+        <value>Börjar klockan fyra. Surdegsreceptet är hans mormors.</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Adaeze Nwankwo</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>Klicka och hämta</value>
+    </data>
+    <data name="Team3Note" xml:space="preserve">
+        <value>Leder plockarna i alla sex butiker, och upphämtningstiderna.</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Rui Costa</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>Appen och Northside Card</value>
+    </data>
+    <data name="Team4Note" xml:space="preserve">
+        <value>Läser varje omdöme om appen, även de med en stjärna.</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>Prata med oss</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>En fråga om en beställning, en butik eller ditt kort? Mejla eller ring kontoret ovanför butiken i Phibsborough, måndag till fredag kl. 9:00–17:00. En person svarar.</value>
+    </data>
+    <data name="CompanyTitle" xml:space="preserve">
+        <value>Företaget</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>Den här gången finns inte</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>Sidan kan ha flyttats, eller så har länken ett stavfel. Butikerna finns kvar där de var.</value>
+    </data>
+    <data name="NotFoundStores" xml:space="preserve">
+        <value>Hitta en butik</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>Kvartersbutik</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>En matbutikskedjas app, live på iPhone, Android och webben: en väljare för upphämtningstider som du kan prova, en butikssökare med karta och öppettider, och ett kundkort.</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>Upphämtningstider i hero-ytan</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>Butikssökare och karta</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>Concierge-chatt</value>
+    </data>
+</root>

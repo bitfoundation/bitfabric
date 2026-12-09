@@ -1,0 +1,1023 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Lodgeboard: software hotelero para hoteles independientes, pequeños grupos y B&amp;B</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>Un sistema de gestión hotelera para la recepción, la limpieza, las tarifas y los canales de reserva. 2.300 establecimientos en 31 países, desde 4 € por habitación al mes.</value>
+    </data>
+    <data name="NavDesk" xml:space="preserve">
+        <value>Recepción</value>
+    </data>
+    <data name="NavAudiences" xml:space="preserve">
+        <value>Para quién es</value>
+    </data>
+    <data name="NavPricing" xml:space="preserve">
+        <value>Precios</value>
+    </data>
+    <data name="NavPress" xml:space="preserve">
+        <value>Prensa</value>
+    </data>
+    <data name="NavTrial" xml:space="preserve">
+        <value>Pruébalo gratis</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>Gestión hotelera para hoteles independientes, pequeños grupos y B&amp;B. Desde Oporto y Liubliana desde 2017.</value>
+    </data>
+    <data name="FooterReviews" xml:space="preserve">
+        <value>Opiniones y premios</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>¿Se conecta con las webs de reservas?</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>¿Cuánto costaría para 24 habitaciones?</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>¿Puede calcular la tasa turística?</value>
+    </data>
+    <data name="HeroEyebrow" xml:space="preserve">
+        <value>Gestión hotelera para hoteles independientes</value>
+    </data>
+    <data name="HeroTitle" xml:space="preserve">
+        <value>Ocúpate de la recepción, no del software.</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>Lodgeboard reúne las llegadas, las habitaciones, la limpieza y los canales de reserva en un solo tablero, para que quien esté en recepción pueda mirar al huésped.</value>
+    </data>
+    <data name="HeroTrial" xml:space="preserve">
+        <value>Empieza una prueba de 30 días</value>
+    </data>
+    <data name="HeroDemo" xml:space="preserve">
+        <value>Reserva una demo de 20 minutos</value>
+    </data>
+    <data name="HeroFine" xml:space="preserve">
+        <value>Sin cuota de alta. Traspasamos gratis tus reservas, huéspedes y tarifas desde tu sistema actual.</value>
+    </data>
+    <data name="DeskCaption" xml:space="preserve">
+        <value>La recepción de hoy en un hotel de 12 habitaciones. Haz el check-in o el check-out de un huésped, o marca una habitación como limpia, y mira cómo cambia el tablero.</value>
+    </data>
+    <data name="DeskRooms" xml:space="preserve">
+        <value>12 habitaciones</value>
+    </data>
+    <data name="DeskToday" xml:space="preserve">
+        <value>Hoy de un vistazo</value>
+    </data>
+    <data name="DeskInHouse" xml:space="preserve">
+        <value>alojados</value>
+    </data>
+    <data name="DeskArriving" xml:space="preserve">
+        <value>llegan</value>
+    </data>
+    <data name="DeskDeparting" xml:space="preserve">
+        <value>salen</value>
+    </data>
+    <data name="DeskToClean" xml:space="preserve">
+        <value>por limpiar</value>
+    </data>
+    <data name="DeskArrivals" xml:space="preserve">
+        <value>Llegadas de hoy</value>
+    </data>
+    <data name="DeskDepartures" xml:space="preserve">
+        <value>Salidas de hoy</value>
+    </data>
+    <data name="DeskArrival1" xml:space="preserve">
+        <value>2 noches · llegada prevista 14:30</value>
+    </data>
+    <data name="DeskArrival2" xml:space="preserve">
+        <value>1 noche · llegada prevista 16:00</value>
+    </data>
+    <data name="DeskArrival3" xml:space="preserve">
+        <value>3 noches · familia de 4 · 17:15</value>
+    </data>
+    <data name="DeskArrival4" xml:space="preserve">
+        <value>2 noches · llegada tardía, 21:00</value>
+    </data>
+    <data name="DeskDeparture1" xml:space="preserve">
+        <value>Pagado por completo</value>
+    </data>
+    <data name="DeskDeparture2" xml:space="preserve">
+        <value>84 € por pagar: minibar y tasa turística</value>
+    </data>
+    <data name="DeskCheckIn" xml:space="preserve">
+        <value>Hacer check-in</value>
+    </data>
+    <data name="DeskCheckInLabel" xml:space="preserve">
+        <value>Hacer el check-in de {0} en la habitación {1}</value>
+    </data>
+    <data name="DeskCheckedIn" xml:space="preserve">
+        <value>Check-in hecho</value>
+    </data>
+    <data name="DeskCheckOut" xml:space="preserve">
+        <value>Hacer check-out</value>
+    </data>
+    <data name="DeskCheckOutLabel" xml:space="preserve">
+        <value>Hacer el check-out de {0} de la habitación {1}</value>
+    </data>
+    <data name="DeskCheckedOut" xml:space="preserve">
+        <value>Check-out hecho</value>
+    </data>
+    <data name="DeskRoomsLabel" xml:space="preserve">
+        <value>Habitaciones</value>
+    </data>
+    <data name="DeskFloor" xml:space="preserve">
+        <value>Planta {0}</value>
+    </data>
+    <data name="DeskKindDouble" xml:space="preserve">
+        <value>Doble</value>
+    </data>
+    <data name="DeskKindTwin" xml:space="preserve">
+        <value>Doble con dos camas</value>
+    </data>
+    <data name="DeskKindSuite" xml:space="preserve">
+        <value>Suite</value>
+    </data>
+    <data name="DeskKindSingle" xml:space="preserve">
+        <value>Individual</value>
+    </data>
+    <data name="DeskKindFamily" xml:space="preserve">
+        <value>Familiar</value>
+    </data>
+    <data name="DeskStatusClean" xml:space="preserve">
+        <value>Limpia, lista</value>
+    </data>
+    <data name="DeskStatusDirty" xml:space="preserve">
+        <value>Por limpiar</value>
+    </data>
+    <data name="DeskStatusOccupied" xml:space="preserve">
+        <value>Ocupada</value>
+    </data>
+    <data name="DeskStatusArriving" xml:space="preserve">
+        <value>Llegada</value>
+    </data>
+    <data name="DeskStatusDeparting" xml:space="preserve">
+        <value>Salida hoy</value>
+    </data>
+    <data name="DeskStatusOutOfOrder" xml:space="preserve">
+        <value>Fuera de servicio</value>
+    </data>
+    <data name="DeskMarkClean" xml:space="preserve">
+        <value>Marcar como limpia</value>
+    </data>
+    <data name="DeskMarkCleanLabel" xml:space="preserve">
+        <value>Marcar la habitación {0} como limpia</value>
+    </data>
+    <data name="DeskMessageIn" xml:space="preserve">
+        <value>{0} ha hecho el check-in en la habitación {1}. El código de la puerta se ha enviado por correo.</value>
+    </data>
+    <data name="DeskMessageOut" xml:space="preserve">
+        <value>{0} ha hecho el check-out de la habitación {1}. La habitación está en la lista de limpieza.</value>
+    </data>
+    <data name="DeskMessageClean" xml:space="preserve">
+        <value>La habitación {0} está limpia y lista para vender.</value>
+    </data>
+    <data name="DeskTonight" xml:space="preserve">
+        <value>Esta noche: {0} de {1} habitaciones vendidas. La habitación 204 está fuera de servicio hasta el jueves.</value>
+    </data>
+    <data name="StatsTitle" xml:space="preserve">
+        <value>Lodgeboard en cifras</value>
+    </data>
+    <data name="Stat1Value" xml:space="preserve">
+        <value>2.300</value>
+    </data>
+    <data name="Stat1Label" xml:space="preserve">
+        <value>hoteles, grupos y B&amp;B</value>
+    </data>
+    <data name="Stat2Value" xml:space="preserve">
+        <value>31</value>
+    </data>
+    <data name="Stat2Label" xml:space="preserve">
+        <value>países, de Islandia a Portugal</value>
+    </data>
+    <data name="Stat3Value" xml:space="preserve">
+        <value>4,1 M</value>
+    </data>
+    <data name="Stat3Label" xml:space="preserve">
+        <value>noches reservadas a través de Lodgeboard en 2025</value>
+    </data>
+    <data name="Stat4Value" xml:space="preserve">
+        <value>4 min</value>
+    </data>
+    <data name="Stat4Label" xml:space="preserve">
+        <value>mediana de la primera respuesta del soporte, de día y de noche</value>
+    </data>
+    <data name="AudiencesEyebrow" xml:space="preserve">
+        <value>Para quién es</value>
+    </data>
+    <data name="AudiencesTitle" xml:space="preserve">
+        <value>Hecho para establecimientos que llevan personas, no departamentos</value>
+    </data>
+    <data name="AudienceHotelsTab" xml:space="preserve">
+        <value>Hoteles independientes</value>
+    </data>
+    <data name="AudienceHotelsWho" xml:space="preserve">
+        <value>De 15 a 120 habitaciones, un solo establecimiento</value>
+    </data>
+    <data name="AudienceHotelsTitle" xml:space="preserve">
+        <value>Una recepción que aguanta el ritmo con el hotel lleno</value>
+    </data>
+    <data name="AudienceHotelsBody" xml:space="preserve">
+        <value>Check-ins, pagos, limpieza y canales de reserva en un solo sitio, para que la persona de recepción mire a los huéspedes, no a las pantallas.</value>
+    </data>
+    <data name="AudienceHotelsPoint1" xml:space="preserve">
+        <value>Sincronización bidireccional con más de 40 canales de reserva</value>
+    </data>
+    <data name="AudienceHotelsPoint2" xml:space="preserve">
+        <value>Check-in online con códigos de puerta</value>
+    </data>
+    <data name="AudienceHotelsPoint3" xml:space="preserve">
+        <value>Un motor de reservas en tu web, sin comisiones</value>
+    </data>
+    <data name="AudienceHotelsPoint4" xml:space="preserve">
+        <value>Informes de ingresos por tipo de habitación y canal</value>
+    </data>
+    <data name="AudienceHotelsFigure" xml:space="preserve">
+        <value>2 min</value>
+    </data>
+    <data name="AudienceHotelsFigureLabel" xml:space="preserve">
+        <value>de check-in medio en el Hotel Marlowe, frente a los 6 de antes</value>
+    </data>
+    <data name="AudienceHotelsPlan" xml:space="preserve">
+        <value>La mayoría elige Professional, 7 € por habitación al mes</value>
+    </data>
+    <data name="AudienceGroupsTab" xml:space="preserve">
+        <value>Pequeños grupos</value>
+    </data>
+    <data name="AudienceGroupsWho" xml:space="preserve">
+        <value>De 2 a 10 establecimientos</value>
+    </data>
+    <data name="AudienceGroupsTitle" xml:space="preserve">
+        <value>Una vista de todos tus establecimientos, sin un proyecto de la central</value>
+    </data>
+    <data name="AudienceGroupsBody" xml:space="preserve">
+        <value>Consulta la ocupación, los ingresos y el historial de huéspedes de todos tus hoteles, fija las tarifas del grupo una sola vez y deja que el personal pase de un establecimiento a otro con un único inicio de sesión.</value>
+    </data>
+    <data name="AudienceGroupsPoint1" xml:space="preserve">
+        <value>Informes y tarifas centralizados</value>
+    </data>
+    <data name="AudienceGroupsPoint2" xml:space="preserve">
+        <value>Perfiles de huéspedes compartidos entre establecimientos</value>
+    </data>
+    <data name="AudienceGroupsPoint3" xml:space="preserve">
+        <value>Un único inicio de sesión, con roles por establecimiento</value>
+    </data>
+    <data name="AudienceGroupsPoint4" xml:space="preserve">
+        <value>Mueve una reserva a otro establecimiento en dos clics</value>
+    </data>
+    <data name="AudienceGroupsFigure" xml:space="preserve">
+        <value>1 inicio de sesión</value>
+    </data>
+    <data name="AudienceGroupsFigureLabel" xml:space="preserve">
+        <value>para cada establecimiento y cada rol</value>
+    </data>
+    <data name="AudienceGroupsPlan" xml:space="preserve">
+        <value>Groups, 6 € por habitación al mes</value>
+    </data>
+    <data name="AudienceBnbTab" xml:space="preserve">
+        <value>B&amp;B y casas de huéspedes</value>
+    </data>
+    <data name="AudienceBnbWho" xml:space="preserve">
+        <value>Hasta 15 habitaciones, a menudo gestionadas por los propietarios</value>
+    </data>
+    <data name="AudienceBnbTitle" xml:space="preserve">
+        <value>Todo lo que necesita una casa de huéspedes, en un iPad</value>
+    </data>
+    <data name="AudienceBnbBody" xml:space="preserve">
+        <value>Acepta reservas, envía el correo de bienvenida, imprime la factura con la tasa turística y mira quién desayuna, desde la mesa de la cocina si quieres.</value>
+    </data>
+    <data name="AudienceBnbPoint1" xml:space="preserve">
+        <value>Un calendario con reservas que se arrastran y se sueltan</value>
+    </data>
+    <data name="AudienceBnbPoint2" xml:space="preserve">
+        <value>Facturas con la tasa turística calculada</value>
+    </data>
+    <data name="AudienceBnbPoint3" xml:space="preserve">
+        <value>Correos de bienvenida y de cómo llegar</value>
+    </data>
+    <data name="AudienceBnbPoint4" xml:space="preserve">
+        <value>Funciona en iPad, y sin conexión durante un rato</value>
+    </data>
+    <data name="AudienceBnbFigure" xml:space="preserve">
+        <value>39 €</value>
+    </data>
+    <data name="AudienceBnbFigureLabel" xml:space="preserve">
+        <value>al mes con Essentials, para hasta 9 habitaciones</value>
+    </data>
+    <data name="AudienceBnbPlan" xml:space="preserve">
+        <value>Essentials, 4 € por habitación con un mínimo de 39 €</value>
+    </data>
+    <data name="DayEyebrow" xml:space="preserve">
+        <value>Un día en recepción</value>
+    </data>
+    <data name="DayTitle" xml:space="preserve">
+        <value>De la lista de desayunos a la auditoría nocturna</value>
+    </data>
+    <data name="DayLede" xml:space="preserve">
+        <value>Los mismos cinco momentos, todos los días del año. Lodgeboard tiene listo el siguiente antes de que llegue.</value>
+    </data>
+    <data name="Day1Time" xml:space="preserve">
+        <value>06:30</value>
+    </data>
+    <data name="Day1Title" xml:space="preserve">
+        <value>La lista de desayunos</value>
+    </data>
+    <data name="Day1Body" xml:space="preserve">
+        <value>La cocina ve cuántos desayunos tiene que preparar, con las alergias y las salidas tempranas señaladas.</value>
+    </data>
+    <data name="Day2Time" xml:space="preserve">
+        <value>10:00</value>
+    </data>
+    <data name="Day2Title" xml:space="preserve">
+        <value>Salidas y limpieza</value>
+    </data>
+    <data name="Day2Body" xml:space="preserve">
+        <value>Los huéspedes pagan en recepción o en el iPad, y cada habitación pasa a limpieza en el orden en que se necesita.</value>
+    </data>
+    <data name="Day3Time" xml:space="preserve">
+        <value>14:00</value>
+    </data>
+    <data name="Day3Title" xml:space="preserve">
+        <value>Llegadas</value>
+    </data>
+    <data name="Day3Body" xml:space="preserve">
+        <value>Los huéspedes que hicieron el check-in online reciben un código de puerta por correo. Para el resto, la ficha de registro está rellenada y esperando.</value>
+    </data>
+    <data name="Day4Time" xml:space="preserve">
+        <value>18:00</value>
+    </data>
+    <data name="Day4Title" xml:space="preserve">
+        <value>Tarifas y canales</value>
+    </data>
+    <data name="Day4Body" xml:space="preserve">
+        <value>Cambia el precio de mañana una sola vez, y todos los canales de reserva y tu propia web lo siguen en menos de un minuto.</value>
+    </data>
+    <data name="Day5Time" xml:space="preserve">
+        <value>23:30</value>
+    </data>
+    <data name="Day5Title" xml:space="preserve">
+        <value>La auditoría nocturna</value>
+    </data>
+    <data name="Day5Body" xml:space="preserve">
+        <value>El día se cierra solo: pagos conciliados, tasa turística contabilizada y el informe en la bandeja de entrada del director por la mañana.</value>
+    </data>
+    <data name="CasePlate" xml:space="preserve">
+        <value>42 habitaciones · Liubliana</value>
+    </data>
+    <data name="CaseEyebrow" xml:space="preserve">
+        <value>Caso de cliente</value>
+    </data>
+    <data name="CaseTitle" xml:space="preserve">
+        <value>El Hotel Marlowe redujo el check-in de seis minutos a dos</value>
+    </data>
+    <data name="CaseBody" xml:space="preserve">
+        <value>Marlowe es un hotel de 42 habitaciones en el casco antiguo de Liubliana, con un equipo de 14 personas. En 2025 pasó de un sistema de escritorio y dos extranets de webs de reservas a Lodgeboard, en una semana tranquila de febrero.</value>
+    </data>
+    <data name="CaseNumber1Value" xml:space="preserve">
+        <value>6 → 2 min</value>
+    </data>
+    <data name="CaseNumber1Label" xml:space="preserve">
+        <value>de check-in medio, con check-in online y códigos de puerta</value>
+    </data>
+    <data name="CaseNumber2Value" xml:space="preserve">
+        <value>18 % → 31 %</value>
+    </data>
+    <data name="CaseNumber2Label" xml:space="preserve">
+        <value>de noches reservadas directamente, en el primer año</value>
+    </data>
+    <data name="CaseNumber3Value" xml:space="preserve">
+        <value>11 h</value>
+    </data>
+    <data name="CaseNumber3Label" xml:space="preserve">
+        <value>a la semana que ya no se dedican a cuadrar canales</value>
+    </data>
+    <data name="CaseQuote" xml:space="preserve">
+        <value>Un viernes de agosto tenemos 40 llegadas. Ahora la recepción habla con los huéspedes y el tablero hace el resto.</value>
+    </data>
+    <data name="CaseQuoteBy" xml:space="preserve">
+        <value>Nika Zupan, directora general, Hotel Marlowe</value>
+    </data>
+    <data name="ReviewsEyebrow" xml:space="preserve">
+        <value>Opiniones y premios</value>
+    </data>
+    <data name="ReviewsTitle" xml:space="preserve">
+        <value>Lo que dicen los hoteleros cuando nadie se lo ha pedido</value>
+    </data>
+    <data name="TrustWord" xml:space="preserve">
+        <value>Excelente</value>
+    </data>
+    <data name="TrustStars" xml:space="preserve">
+        <value>4,7 de 5 estrellas</value>
+    </data>
+    <data name="TrustScore" xml:space="preserve">
+        <value>TrustScore 4,7 de 5</value>
+    </data>
+    <data name="TrustCount" xml:space="preserve">
+        <value>Basado en 1.284 opiniones en Trustpilot</value>
+    </data>
+    <data name="TrustLink" xml:space="preserve">
+        <value>Leer las opiniones</value>
+    </data>
+    <data name="TrustSample" xml:space="preserve">
+        <value>Cifras de ejemplo. Sustitúyelas por tu propio TrustScore, tu número de opiniones y el enlace a tu perfil, y mantenlas al día.</value>
+    </data>
+    <data name="ReviewFiveStars" xml:space="preserve">
+        <value>5 de 5 estrellas</value>
+    </data>
+    <data name="Review1Quote" xml:space="preserve">
+        <value>Cambiamos en plena temporada y no perdimos ni una sola reserva. La importación llevó un fin de semana; la formación, una tarde.</value>
+    </data>
+    <data name="Review1Name" xml:space="preserve">
+        <value>Henrik Aalto</value>
+    </data>
+    <data name="Review1Place" xml:space="preserve">
+        <value>Villa Saaristo, 18 habitaciones, Turku</value>
+    </data>
+    <data name="Review2Quote" xml:space="preserve">
+        <value>El soporte respondió a las dos de la madrugada cuando se nos colgó el datáfono. Solo por eso ya vale lo que cuesta.</value>
+    </data>
+    <data name="Review2Name" xml:space="preserve">
+        <value>Giulia Ferri</value>
+    </data>
+    <data name="Review2Place" xml:space="preserve">
+        <value>Casa Ferri B&amp;B, 6 habitaciones, Lucca</value>
+    </data>
+    <data name="AwardsTitle" xml:space="preserve">
+        <value>Premios</value>
+    </data>
+    <data name="Award1Year" xml:space="preserve">
+        <value>2025</value>
+    </data>
+    <data name="Award1Name" xml:space="preserve">
+        <value>Mejor PMS para hoteles independientes</value>
+    </data>
+    <data name="Award1By" xml:space="preserve">
+        <value>Independent Hoteliers' Forum</value>
+    </data>
+    <data name="Award2Year" xml:space="preserve">
+        <value>2024</value>
+    </data>
+    <data name="Award2Name" xml:space="preserve">
+        <value>Software de recepción del año</value>
+    </data>
+    <data name="Award2By" xml:space="preserve">
+        <value>Alpine Hospitality Awards</value>
+    </data>
+    <data name="Award3Year" xml:space="preserve">
+        <value>2023</value>
+    </data>
+    <data name="Award3Name" xml:space="preserve">
+        <value>Premio a la tecnología para pequeños hoteles</value>
+    </data>
+    <data name="Award3By" xml:space="preserve">
+        <value>Atlantic Hotel Show</value>
+    </data>
+    <data name="AwardsSample" xml:space="preserve">
+        <value>Premios de ejemplo, inventados para esta página. Incluye solo los premios que hayas ganado, con un enlace a cada uno.</value>
+    </data>
+    <data name="CtaTitle" xml:space="preserve">
+        <value>Pruébalo en un día de verdad en tu recepción</value>
+    </data>
+    <data name="CtaBody" xml:space="preserve">
+        <value>30 días con todas las funciones de Professional y tus propios datos, que importamos por ti. Sin tarjeta y sin contrato hasta que lo decidas.</value>
+    </data>
+    <data name="CtaPricing" xml:space="preserve">
+        <value>Ver los precios</value>
+    </data>
+    <data name="AppsBody" xml:space="preserve">
+        <value>En el navegador, en el PC de recepción con la app de Windows, y en iPad para la limpieza y el check-in en la puerta.</value>
+    </data>
+    <data name="PricingPageTitle" xml:space="preserve">
+        <value>Precios | Lodgeboard</value>
+    </data>
+    <data name="PricingDescription" xml:space="preserve">
+        <value>Lodgeboard cuesta de 4 € a 7 € por habitación al mes, sin cuota de alta y con importación gratuita. Calcula tu precio con la calculadora de habitaciones, o habla con nosotros si eres un grupo más grande.</value>
+    </data>
+    <data name="PricingTitle" xml:space="preserve">
+        <value>Un precio por habitación, y nada escondido detrás</value>
+    </data>
+    <data name="PricingLede" xml:space="preserve">
+        <value>Paga por las habitaciones que tienes, no por funciones que no usas. Sin cuota de alta, sin comisiones por reserva y con un traspaso gratuito desde tu sistema actual.</value>
+    </data>
+    <data name="CalcTitle" xml:space="preserve">
+        <value>Calcula tu precio</value>
+    </data>
+    <data name="CalcRooms" xml:space="preserve">
+        <value>Habitaciones de tu establecimiento, o de todos ellos con Groups</value>
+    </data>
+    <data name="CalcRoomsValue" xml:space="preserve">
+        <value>{0} habitaciones</value>
+    </data>
+    <data name="CalcPlan" xml:space="preserve">
+        <value>Plan</value>
+    </data>
+    <data name="CalcMonthly" xml:space="preserve">
+        <value>Tu precio al mes, sin IVA</value>
+    </data>
+    <data name="CalcMath" xml:space="preserve">
+        <value>{0} habitaciones × {1} = {2}</value>
+    </data>
+    <data name="CalcMinimum" xml:space="preserve">
+        <value>Se aplica el mínimo de {0} al mes del plan {1}.</value>
+    </data>
+    <data name="CalcYearly" xml:space="preserve">
+        <value>O {0} al año si pagas anualmente, un {1} % menos.</value>
+    </data>
+    <data name="CalcNote" xml:space="preserve">
+        <value>Sin cuota de alta. Cancela con 30 días de preaviso.</value>
+    </data>
+    <data name="MoneyEur" xml:space="preserve">
+        <value>{0} €</value>
+    </data>
+    <data name="PlansEyebrow" xml:space="preserve">
+        <value>Planes</value>
+    </data>
+    <data name="PlansTitle" xml:space="preserve">
+        <value>Tres planes, y una conversación para todo lo demás</value>
+    </data>
+    <data name="PerRoomMonth" xml:space="preserve">
+        <value>por habitación al mes</value>
+    </data>
+    <data name="PlanMinimum" xml:space="preserve">
+        <value>Mínimo de {0} al mes</value>
+    </data>
+    <data name="PlanEssentials" xml:space="preserve">
+        <value>Essentials</value>
+    </data>
+    <data name="PlanEssentialsSummary" xml:space="preserve">
+        <value>Para B&amp;B, casas de huéspedes y hoteles pequeños.</value>
+    </data>
+    <data name="PlanEssentialsFeature1" xml:space="preserve">
+        <value>Recepción y calendario de reservas</value>
+    </data>
+    <data name="PlanEssentialsFeature2" xml:space="preserve">
+        <value>Limpieza en iPad</value>
+    </data>
+    <data name="PlanEssentialsFeature3" xml:space="preserve">
+        <value>Facturas con tasa turística</value>
+    </data>
+    <data name="PlanEssentialsFeature4" xml:space="preserve">
+        <value>Correos de bienvenida y de cómo llegar</value>
+    </data>
+    <data name="PlanProfessional" xml:space="preserve">
+        <value>Professional</value>
+    </data>
+    <data name="PlanProfessionalSummary" xml:space="preserve">
+        <value>Para hoteles independientes que venden en muchos canales.</value>
+    </data>
+    <data name="PlanProfessionalFeature1" xml:space="preserve">
+        <value>Todo lo de Essentials</value>
+    </data>
+    <data name="PlanProfessionalFeature2" xml:space="preserve">
+        <value>Sincronización bidireccional con más de 40 canales de reserva</value>
+    </data>
+    <data name="PlanProfessionalFeature3" xml:space="preserve">
+        <value>Un motor de reservas para tu web, sin comisiones</value>
+    </data>
+    <data name="PlanProfessionalFeature4" xml:space="preserve">
+        <value>Check-in online, códigos de puerta e informes de ingresos</value>
+    </data>
+    <data name="PlanGroups" xml:space="preserve">
+        <value>Groups</value>
+    </data>
+    <data name="PlanGroupsSummary" xml:space="preserve">
+        <value>Para 2 a 10 establecimientos en una sola cuenta.</value>
+    </data>
+    <data name="PlanGroupsFeature1" xml:space="preserve">
+        <value>Todo lo de Professional</value>
+    </data>
+    <data name="PlanGroupsFeature2" xml:space="preserve">
+        <value>Informes centralizados y tarifas de grupo</value>
+    </data>
+    <data name="PlanGroupsFeature3" xml:space="preserve">
+        <value>Perfiles de huéspedes compartidos entre establecimientos</value>
+    </data>
+    <data name="PlanGroupsFeature4" xml:space="preserve">
+        <value>Un único inicio de sesión con roles por establecimiento</value>
+    </data>
+    <data name="PlanEnterprise" xml:space="preserve">
+        <value>Enterprise</value>
+    </data>
+    <data name="PlanEnterpriseSummary" xml:space="preserve">
+        <value>Para más de 10 establecimientos o 500 habitaciones.</value>
+    </data>
+    <data name="PlanEnterprisePrice" xml:space="preserve">
+        <value>Hablemos</value>
+    </data>
+    <data name="Enterprise1" xml:space="preserve">
+        <value>Integraciones con tus cerraduras, tu TPV y tu contabilidad</value>
+    </data>
+    <data name="Enterprise2" xml:space="preserve">
+        <value>Un compromiso de disponibilidad del 99,9 %</value>
+    </data>
+    <data name="Enterprise3" xml:space="preserve">
+        <value>Un gestor de cuenta asignado y formación presencial</value>
+    </data>
+    <data name="Enterprise4" xml:space="preserve">
+        <value>Exportación nocturna a tu almacén de datos</value>
+    </data>
+    <data name="TalkToUs" xml:space="preserve">
+        <value>Habla con nosotros</value>
+    </data>
+    <data name="PricingFaqEyebrow" xml:space="preserve">
+        <value>Preguntas</value>
+    </data>
+    <data name="PricingFaqTitle" xml:space="preserve">
+        <value>Antes de hablar con el banco</value>
+    </data>
+    <data name="PricingFaq1Question" xml:space="preserve">
+        <value>¿Hay cuota de alta?</value>
+    </data>
+    <data name="PricingFaq1Answer" xml:space="preserve">
+        <value>No. Importamos gratis tus reservas, huéspedes y tarifas desde tu sistema actual, y la primera sesión de formación está incluida.</value>
+    </data>
+    <data name="PricingFaq2Question" xml:space="preserve">
+        <value>¿Qué cuenta como habitación?</value>
+    </data>
+    <data name="PricingFaq2Answer" xml:space="preserve">
+        <value>Cada unidad que vendes por noches: habitaciones, apartamentos o camas de dormitorio compartido vendidas como una unidad. Las habitaciones fuera de servicio también cuentan.</value>
+    </data>
+    <data name="PricingFaq3Question" xml:space="preserve">
+        <value>¿Cobráis comisión por las reservas?</value>
+    </data>
+    <data name="PricingFaq3Answer" xml:space="preserve">
+        <value>Nunca. El motor de reservas y el gestor de canales forman parte del precio del plan, vendas las noches que vendas.</value>
+    </data>
+    <data name="PricingFaq4Question" xml:space="preserve">
+        <value>¿Podemos cambiar de plan o de número de habitaciones más adelante?</value>
+    </data>
+    <data name="PricingFaq4Answer" xml:space="preserve">
+        <value>Sí, de un mes para otro. Añadir habitaciones se aplica al momento; pasar a un plan inferior se aplica en la siguiente factura.</value>
+    </data>
+    <data name="PricingFaq5Question" xml:space="preserve">
+        <value>¿Cómo funciona la prueba?</value>
+    </data>
+    <data name="PricingFaq5Answer" xml:space="preserve">
+        <value>30 días de Professional con tus propios datos, sin necesidad de tarjeta. Al final eliges un plan, o eliminamos la cuenta y sus datos.</value>
+    </data>
+    <data name="PressPageTitle" xml:space="preserve">
+        <value>Kit de prensa | Lodgeboard</value>
+    </data>
+    <data name="PressDescription" xml:space="preserve">
+        <value>Datos, logotipos, colores y contactos para escribir sobre Lodgeboard, el sistema de gestión hotelera para hoteles independientes.</value>
+    </data>
+    <data name="PressTitle" xml:space="preserve">
+        <value>Kit de prensa</value>
+    </data>
+    <data name="PressLede" xml:space="preserve">
+        <value>Todo lo que necesitas para escribir sobre Lodgeboard. Úsalo libremente, y pídenos lo que no esté aquí.</value>
+    </data>
+    <data name="PressAboutTitle" xml:space="preserve">
+        <value>Lodgeboard en 60 palabras</value>
+    </data>
+    <data name="PressAboutText" xml:space="preserve">
+        <value>Lodgeboard desarrolla un sistema de gestión hotelera para hoteles independientes, pequeños grupos hoteleros y B&amp;B. Más de 2.300 establecimientos en 31 países gestionan con él su recepción, la limpieza, las tarifas y los canales de reserva. La empresa fue fundada en Oporto en 2017 por una antigua directora de hotel y un ingeniero, y emplea a 85 personas en Oporto y Liubliana.</value>
+    </data>
+    <data name="PressCopy" xml:space="preserve">
+        <value>Copiar el texto</value>
+    </data>
+    <data name="PressCopied" xml:space="preserve">
+        <value>Copiado</value>
+    </data>
+    <data name="Fact1Label" xml:space="preserve">
+        <value>Fundación</value>
+    </data>
+    <data name="Fact1Value" xml:space="preserve">
+        <value>2017, en Oporto</value>
+    </data>
+    <data name="Fact2Label" xml:space="preserve">
+        <value>Oficinas</value>
+    </data>
+    <data name="Fact2Value" xml:space="preserve">
+        <value>Oporto y Liubliana</value>
+    </data>
+    <data name="Fact3Label" xml:space="preserve">
+        <value>Personas</value>
+    </data>
+    <data name="Fact3Value" xml:space="preserve">
+        <value>85</value>
+    </data>
+    <data name="Fact4Label" xml:space="preserve">
+        <value>Establecimientos</value>
+    </data>
+    <data name="Fact4Value" xml:space="preserve">
+        <value>2.300 en 31 países</value>
+    </data>
+    <data name="Fact5Label" xml:space="preserve">
+        <value>Noches en 2025</value>
+    </data>
+    <data name="Fact5Value" xml:space="preserve">
+        <value>4,1 millones</value>
+    </data>
+    <data name="Fact6Label" xml:space="preserve">
+        <value>Financiación</value>
+    </data>
+    <data name="Fact6Value" xml:space="preserve">
+        <value>Rentable desde 2021, sin inversores externos</value>
+    </data>
+    <data name="PressLogosTitle" xml:space="preserve">
+        <value>Logotipos y colores</value>
+    </data>
+    <data name="PressLogosLede" xml:space="preserve">
+        <value>Archivos vectoriales, listos para impresión y pantalla. Por favor, no los redibujes, no les cambies el color ni los deformes.</value>
+    </data>
+    <data name="LogoFull" xml:space="preserve">
+        <value>Logotipo, para fondos claros</value>
+    </data>
+    <data name="LogoFullNote" xml:space="preserve">
+        <value>SVG, carbón y latón</value>
+    </data>
+    <data name="LogoLight" xml:space="preserve">
+        <value>Logotipo, para fondos oscuros</value>
+    </data>
+    <data name="LogoLightNote" xml:space="preserve">
+        <value>SVG, piedra y latón</value>
+    </data>
+    <data name="LogoMark" xml:space="preserve">
+        <value>Símbolo del llavero</value>
+    </data>
+    <data name="LogoMarkNote" xml:space="preserve">
+        <value>SVG, para espacios pequeños e iconos de apps</value>
+    </data>
+    <data name="PressDownloadSvg" xml:space="preserve">
+        <value>Descargar SVG</value>
+    </data>
+    <data name="PressColorsTitle" xml:space="preserve">
+        <value>Colores</value>
+    </data>
+    <data name="ColorCharcoal" xml:space="preserve">
+        <value>Carbón</value>
+    </data>
+    <data name="ColorBrass" xml:space="preserve">
+        <value>Latón</value>
+    </data>
+    <data name="ColorStone" xml:space="preserve">
+        <value>Piedra</value>
+    </data>
+    <data name="PressUsage" xml:space="preserve">
+        <value>Escribe el nombre como Lodgeboard, en una sola palabra y con L mayúscula. El símbolo del llavero solo se usa suelto donde no cabe el logotipo completo.</value>
+    </data>
+    <data name="PressFoundersTitle" xml:space="preserve">
+        <value>Fundadores</value>
+    </data>
+    <data name="Founder1Name" xml:space="preserve">
+        <value>Teresa Lobo</value>
+    </data>
+    <data name="Founder1Role" xml:space="preserve">
+        <value>Cofundadora y CEO</value>
+    </data>
+    <data name="Founder1Bio" xml:space="preserve">
+        <value>Dirigió un hotel de 40 habitaciones junto al Duero durante nueve años antes de fundar Lodgeboard. Todavía hace un turno de recepción en el hotel de un cliente una vez por trimestre.</value>
+    </data>
+    <data name="Founder2Name" xml:space="preserve">
+        <value>Luka Horvat</value>
+    </data>
+    <data name="Founder2Role" xml:space="preserve">
+        <value>Cofundador y CTO</value>
+    </data>
+    <data name="Founder2Bio" xml:space="preserve">
+        <value>Creó sistemas de reservas para un grupo de estaciones de esquí alpinas en Kranjska Gora y después dirigió la ingeniería de Lodgeboard desde la primera línea de código.</value>
+    </data>
+    <data name="PressContactTitle" xml:space="preserve">
+        <value>Contacto de prensa</value>
+    </data>
+    <data name="PressContactName" xml:space="preserve">
+        <value>Ana Ribeiro</value>
+    </data>
+    <data name="PressContactRole" xml:space="preserve">
+        <value>Comunicación, Oporto</value>
+    </data>
+    <data name="PressContactNote" xml:space="preserve">
+        <value>Respondemos a las solicitudes de prensa en un día laborable, y podemos organizar entrevistas y una visita al hotel de un cliente.</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>Acerca de Lodgeboard</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Lodgeboard nació en Oporto en 2017 de la mano de una directora de hotel y un ingeniero. Hoy lo desarrollan 85 personas en Oporto y Liubliana para 2.300 establecimientos.</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>Creamos software para las personas que están detrás del mostrador: propietarios, recepcionistas, camareras de piso y conserjes de noche. Somos 85, en Oporto y Liubliana.</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>Nació en una recepción</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>Teresa Lobo dirigió un hotel de 40 habitaciones junto al Duero durante nueve años, con tres sistemas que no se hablaban entre sí y una pizarra blanca que hacía el trabajo de verdad.</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>En 2017, ella y Luka Horvat convirtieron esa pizarra en software: un solo tablero para llegadas, habitaciones y limpieza, conectado con las webs de reservas. Su propio hotel fue el primer cliente.</value>
+    </data>
+    <data name="StoryBody3" xml:space="preserve">
+        <value>Lodgeboard es rentable desde 2021, sin inversores externos, así que la hoja de ruta la escriben los hoteleros, no un consejo de administración.</value>
+    </data>
+    <data name="PrinciplesTitle" xml:space="preserve">
+        <value>Cómo trabajamos</value>
+    </data>
+    <data name="Principle1Title" xml:space="preserve">
+        <value>Responder como un conserje de noche</value>
+    </data>
+    <data name="Principle1Body" xml:space="preserve">
+        <value>Los hoteles no cierran, así que el soporte tampoco. Una persona responde por chat o por teléfono de día y de noche, con una mediana de cuatro minutos.</value>
+    </data>
+    <data name="Principle2Title" xml:space="preserve">
+        <value>Hacer un turno cada trimestre</value>
+    </data>
+    <data name="Principle2Body" xml:space="preserve">
+        <value>Todo el equipo de Lodgeboard, ingenieros incluidos, pasa un turno en la recepción de un cliente cada tres meses.</value>
+    </data>
+    <data name="Principle3Title" xml:space="preserve">
+        <value>Nunca secuestrar tus datos</value>
+    </data>
+    <data name="Principle3Body" xml:space="preserve">
+        <value>Las reservas, los huéspedes y las facturas se pueden exportar en cualquier momento, en formatos abiertos, e irse no cuesta nada.</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>Algunas de las personas que hay detrás</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Sofia Marques</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>Responsable de soporte</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Ana Ribeiro</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>Comunicación</value>
+    </data>
+    <data name="OfficesTitle" xml:space="preserve">
+        <value>Oficinas</value>
+    </data>
+    <data name="OfficePorto" xml:space="preserve">
+        <value>Oporto</value>
+    </data>
+    <data name="OfficePortoNote" xml:space="preserve">
+        <value>Sede central, soporte y ventas.</value>
+    </data>
+    <data name="OfficeLjubljana" xml:space="preserve">
+        <value>Liubliana</value>
+    </data>
+    <data name="OfficeLjubljanaAddress" xml:space="preserve">
+        <value>Trubarjeva cesta 42, 1000 Ljubljana, Slovenia</value>
+    </data>
+    <data name="OfficeLjubljanaNote" xml:space="preserve">
+        <value>Ingeniería y soporte nocturno.</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>Habla con nosotros</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>Preguntas sobre el producto, una prueba o el traspaso desde tu sistema actual: escríbenos y te responderá una persona en un día laborable.</value>
+    </data>
+    <data name="ContactHours" xml:space="preserve">
+        <value>Los clientes pueden contactar con el soporte a cualquier hora, por chat en la app o por teléfono.</value>
+    </data>
+    <data name="CompanyTitle" xml:space="preserve">
+        <value>Datos de la empresa</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>Esta habitación no está en el tablero</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>La página que buscas no existe, o ya devolvieron su llave. La recepción sigue justo donde la dejaste.</value>
+    </data>
+    <data name="NotFoundKey" xml:space="preserve">
+        <value>La llave no está en su gancho</value>
+    </data>
+    <data name="NotFoundPricing" xml:space="preserve">
+        <value>Ver los precios</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>Software hotelero</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>Un sistema de gestión hotelera para hoteles independientes, publicado en la web, Windows y iPad: una recepción con la que puedes trabajar, una calculadora de precio por habitación y un kit de prensa.</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>Recepción en la portada</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>Calculadora de habitaciones</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>Kit de prensa</value>
+    </data>
+</root>

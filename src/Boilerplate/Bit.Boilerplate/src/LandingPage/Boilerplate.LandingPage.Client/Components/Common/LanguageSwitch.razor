@@ -2,8 +2,12 @@
 
 @if (LandingCultures.InvariantGlobalization is false)
 {
-    @foreach (var (name, culture) in LandingCultures.Supported.Where(s => s.Culture.Name != CurrentCulture.Name))
-    {
-        <a class="lp-lang @Class" href="@Localized(culture)" hreflang="@culture.Name" lang="@culture.Name" title="@Localizer[nameof(LandingStrings.Language)]">@name</a>
-    }
+    <BitMenuButton Class="@($"lp-lang {Class}")"
+                   Items="items"
+                   Text="@currentName"
+                   IconName="@BitIconName.Globe"
+                   Variant="BitVariant.Text"
+                   Color="BitColor.PrimaryForeground"
+                   Title="@Localizer[nameof(LandingStrings.Language)]"
+                   AriaDescription="@Localizer[nameof(LandingStrings.Language)]" />
 }

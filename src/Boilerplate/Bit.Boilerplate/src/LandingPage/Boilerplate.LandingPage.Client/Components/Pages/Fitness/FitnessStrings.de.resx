@@ -1,0 +1,900 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="NavGetApp" xml:space="preserve">
+        <value>App holen</value>
+    </data>
+    <data name="NavScreens" xml:space="preserve">
+        <value>Screens</value>
+    </data>
+    <data name="NavWhatsNew" xml:space="preserve">
+        <value>Neuigkeiten</value>
+    </data>
+    <data name="NavDevices" xml:space="preserve">
+        <value>Geräte</value>
+    </data>
+    <data name="NavFaq" xml:space="preserve">
+        <value>Fragen</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>Zehn-Minuten-Workouts und die Gewohnheiten drumherum, für Menschen mit vollem Kalender. Entwickelt in Kopenhagen.</value>
+    </data>
+    <data name="FooterNext" xml:space="preserve">
+        <value>Als Nächstes</value>
+    </data>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Pulsepath: Zehn-Minuten-Workouts und die Gewohnheiten, die sie zur Routine machen</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>Ein Coach für Workouts und Gewohnheiten für vielbeschäftigte Menschen. Zehn-Minuten-Einheiten, um Ihren Tag herum geplant, und eine Serie mit eingebauten Ruhetagen. Jetzt für iPhone und im Web, Android geplant für Januar 2027.</value>
+    </data>
+    <data name="HeroNewTag" xml:space="preserve">
+        <value>Neu in 2.4</value>
+    </data>
+    <data name="HeroNewText" xml:space="preserve">
+        <value>Ruhetage, die Ihre Serie erhalten</value>
+    </data>
+    <data name="HeroTitleStart" xml:space="preserve">
+        <value>Zehn Minuten,</value>
+    </data>
+    <data name="HeroTitleMark" xml:space="preserve">
+        <value>an den meisten Tagen.</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>Pulsepath baut ein kurzes Workout in Ihren Tag ein und pflegt die kleinen Gewohnheiten, die es zur Routine machen: Wasser, ein Spaziergang, eine vernünftige Schlafenszeit. Lassen Sie einen Tag aus, wartet Ihre Serie auf Sie.</value>
+    </data>
+    <data name="HeroTry" xml:space="preserve">
+        <value>Probieren Sie die heutige Einheit auf dem Smartphone aus: Starten Sie sie, überspringen Sie eine Übung und sehen Sie zu, wie sich der Ring schließt.</value>
+    </data>
+    <data name="HeroGetTitle" xml:space="preserve">
+        <value>Pulsepath holen</value>
+    </data>
+    <data name="HeroGetNote" xml:space="preserve">
+        <value>Für iPhone mit iOS 16 oder neuer. Die Web-App läuft in jedem aktuellen Browser.</value>
+    </data>
+    <data name="HeroAndroid" xml:space="preserve">
+        <value>Android ist im Test und für Januar 2027 geplant.</value>
+    </data>
+    <data name="HeroAndroidLink" xml:space="preserve">
+        <value>Auf die Android-Warteliste</value>
+    </data>
+    <data name="HeroPrice" xml:space="preserve">
+        <value>Kostenlos für 3 Einheiten pro Woche. Plus enthält alle Einheiten für {0} im Monat oder {1} im Jahr, und die ersten 14 Tage sind kostenlos.</value>
+    </data>
+    <data name="SessionToday" xml:space="preserve">
+        <value>Heute</value>
+    </data>
+    <data name="SessionStreakDays" xml:space="preserve">
+        <value>Tage in Folge</value>
+    </data>
+    <data name="SessionWeek" xml:space="preserve">
+        <value>Diese Woche</value>
+    </data>
+    <data name="SessionName" xml:space="preserve">
+        <value>Kraft für die Schreibtischpause</value>
+    </data>
+    <data name="SessionMeta" xml:space="preserve">
+        <value>10 Min. · 6 Übungen · ohne Geräte</value>
+    </data>
+    <data name="SessionRingDone" xml:space="preserve">
+        <value>geschafft</value>
+    </data>
+    <data name="SessionRingLeft" xml:space="preserve">
+        <value>übrig</value>
+    </data>
+    <data name="SessionRingPaused" xml:space="preserve">
+        <value>pausiert</value>
+    </data>
+    <data name="SessionRingReady" xml:space="preserve">
+        <value>bereit, wenn Sie es sind</value>
+    </data>
+    <data name="SessionDoneTitle" xml:space="preserve">
+        <value>Zehn Minuten, geschafft.</value>
+    </data>
+    <data name="SessionDoneBody" xml:space="preserve">
+        <value>Das sind {0} Tage in Folge. Morgen zur gleichen Zeit?</value>
+    </data>
+    <data name="SessionDoneAgain" xml:space="preserve">
+        <value>Heute zählt bereits. Ihre Serie bleibt bei {0} Tagen.</value>
+    </data>
+    <data name="SessionAgain" xml:space="preserve">
+        <value>Noch einmal</value>
+    </data>
+    <data name="SessionNow" xml:space="preserve">
+        <value>Jetzt</value>
+    </data>
+    <data name="SessionFirst" xml:space="preserve">
+        <value>Zuerst</value>
+    </data>
+    <data name="SessionNext" xml:space="preserve">
+        <value>Als Nächstes:</value>
+    </data>
+    <data name="SessionLastMove" xml:space="preserve">
+        <value>Letzte Übung. Fast geschafft.</value>
+    </data>
+    <data name="SessionPause" xml:space="preserve">
+        <value>Pause</value>
+    </data>
+    <data name="SessionResume" xml:space="preserve">
+        <value>Fortsetzen</value>
+    </data>
+    <data name="SessionStart" xml:space="preserve">
+        <value>Einheit starten</value>
+    </data>
+    <data name="SessionSkip" xml:space="preserve">
+        <value>Nächste Übung</value>
+    </data>
+    <data name="SessionAnnounceMove" xml:space="preserve">
+        <value>{0}, {1}</value>
+    </data>
+    <data name="SessionAnnouncePaused" xml:space="preserve">
+        <value>Pausiert</value>
+    </data>
+    <data name="Move1" xml:space="preserve">
+        <value>Kniebeugen am Stuhl</value>
+    </data>
+    <data name="Move1Cue" xml:space="preserve">
+        <value>Setzen Sie sich nach hinten, bis Sie den Sitz berühren, dann richten Sie sich ganz auf.</value>
+    </data>
+    <data name="Move2" xml:space="preserve">
+        <value>Liegestütze an der Wand</value>
+    </data>
+    <data name="Move2Cue" xml:space="preserve">
+        <value>Hände auf Schulterhöhe, Körper in einer Linie.</value>
+    </data>
+    <data name="Move3" xml:space="preserve">
+        <value>Unterarmstütz</value>
+    </data>
+    <data name="Move3Cue" xml:space="preserve">
+        <value>Knie am Boden ist in Ordnung. Atmen Sie weiter.</value>
+    </data>
+    <data name="Move4" xml:space="preserve">
+        <value>Ausfallschritte nach hinten</value>
+    </data>
+    <data name="Move4Cue" xml:space="preserve">
+        <value>Schritt zurück, langsam absenken, jedes Mal das Bein wechseln.</value>
+    </data>
+    <data name="Move5" xml:space="preserve">
+        <value>Shoulder Taps</value>
+    </data>
+    <data name="Move5Cue" xml:space="preserve">
+        <value>Tippen Sie aus dem hohen Stütz abwechselnd auf jede Schulter, ohne zu schaukeln.</value>
+    </data>
+    <data name="Move6" xml:space="preserve">
+        <value>Brustdehnung im Türrahmen</value>
+    </data>
+    <data name="Move6Cue" xml:space="preserve">
+        <value>Unterarme an den Rahmen, nach vorne lehnen, bis Sie die Dehnung spüren.</value>
+    </data>
+    <data name="DayRest" xml:space="preserve">
+        <value>Ruhetag</value>
+    </data>
+    <data name="DayDone" xml:space="preserve">
+        <value>Einheit geschafft</value>
+    </data>
+    <data name="DayToday" xml:space="preserve">
+        <value>Heute</value>
+    </data>
+    <data name="DayUpcoming" xml:space="preserve">
+        <value>Demnächst</value>
+    </data>
+    <data name="InstallStandalone" xml:space="preserve">
+        <value>Sie nutzen die installierte App.</value>
+    </data>
+    <data name="InstallDone" xml:space="preserve">
+        <value>Installiert. Pulsepath ist jetzt bei Ihren anderen Apps.</value>
+    </data>
+    <data name="InstallPromptHint" xml:space="preserve">
+        <value>Ihr Browser kann sie in einem Schritt installieren.</value>
+    </data>
+    <data name="InstallDismissed" xml:space="preserve">
+        <value>Kein Problem. Sie können sie später über das Browsermenü installieren.</value>
+    </data>
+    <data name="InstallHowTitle" xml:space="preserve">
+        <value>So installieren Sie sie</value>
+    </data>
+    <data name="InstallIphone" xml:space="preserve">
+        <value>iPhone und iPad</value>
+    </data>
+    <data name="InstallIphoneSteps" xml:space="preserve">
+        <value>Tippen Sie in Safari auf Teilen und dann auf Zum Home-Bildschirm. Auf dem iPhone kann die App aus dem App Store mehr: Sie liest Ihre Schritte aus Apple Health.</value>
+    </data>
+    <data name="InstallAndroid" xml:space="preserve">
+        <value>Android</value>
+    </data>
+    <data name="InstallAndroidSteps" xml:space="preserve">
+        <value>Öffnen Sie in Chrome das Menü (die drei Punkte) und tippen Sie auf App installieren oder Zum Startbildschirm hinzufügen. Bis die Android-App erscheint, nutzen Sie Pulsepath auf Android auf diese Weise.</value>
+    </data>
+    <data name="InstallComputer" xml:space="preserve">
+        <value>Windows, Linux und ChromeOS</value>
+    </data>
+    <data name="InstallComputerSteps" xml:space="preserve">
+        <value>Klicken Sie in Chrome oder Edge auf das Installationssymbol am Ende der Adressleiste, oder suchen Sie Installieren im Browsermenü.</value>
+    </data>
+    <data name="InstallMac" xml:space="preserve">
+        <value>Mac</value>
+    </data>
+    <data name="InstallMacSteps" xml:space="preserve">
+        <value>Wählen Sie in Safari Ablage und dann Zum Dock hinzufügen. In Chrome oder Edge nutzen Sie das Installationssymbol in der Adressleiste.</value>
+    </data>
+    <data name="InstallFallback" xml:space="preserve">
+        <value>Keine Installationsoption in Ihrem Browser? Speichern Sie Pulsepath als Lesezeichen. In einem Tab funktioniert es genauso.</value>
+    </data>
+    <data name="ScreensKicker" xml:space="preserve">
+        <value>Die App</value>
+    </data>
+    <data name="ScreensTitle" xml:space="preserve">
+        <value>Drei Screens erledigen das meiste</value>
+    </data>
+    <data name="ScreensLede" xml:space="preserve">
+        <value>Pulsepath bleibt bewusst klein. Das sind die echten Screens, und sie funktionieren: Haken Sie eine Gewohnheit ab, planen Sie einen Ruhetag, wechseln Sie die Ansicht.</value>
+    </data>
+    <data name="ScreenTodayTitle" xml:space="preserve">
+        <value>Heute</value>
+    </data>
+    <data name="ScreenTodayProgress" xml:space="preserve">
+        <value>{0} von {1} erledigt</value>
+    </data>
+    <data name="ScreenWater" xml:space="preserve">
+        <value>Wasser</value>
+    </data>
+    <data name="ScreenWaterCount" xml:space="preserve">
+        <value>{0} von {1} Gläsern</value>
+    </data>
+    <data name="ScreenWaterAdd" xml:space="preserve">
+        <value>Ein Glas Wasser hinzufügen</value>
+    </data>
+    <data name="ScreenTodayReminder" xml:space="preserve">
+        <value>Nächste Erinnerung: Dehnen um 22:30 Uhr</value>
+    </data>
+    <data name="ScreenTodayCaption" xml:space="preserve">
+        <value>Heute</value>
+    </data>
+    <data name="ScreenTodayBody" xml:space="preserve">
+        <value>Ihre Einheit und die paar Gewohnheiten drumherum, auf einer Liste. Haken Sie sie im Laufe des Tages ab.</value>
+    </data>
+    <data name="ScreenStreakKicker" xml:space="preserve">
+        <value>Ihre Serie</value>
+    </data>
+    <data name="ScreenStreakTitle" xml:space="preserve">
+        <value>Serie</value>
+    </data>
+    <data name="ScreenStreakDays" xml:space="preserve">
+        <value>{0} Tage</value>
+    </data>
+    <data name="ScreenStreakLongest" xml:space="preserve">
+        <value>Bisher am längsten: {0} Tage</value>
+    </data>
+    <data name="ScreenStreakSummary" xml:space="preserve">
+        <value>Kalender der letzten vier Wochen: jeden Tag eine Einheit, bis auf einen Ruhetag pro Woche.</value>
+    </data>
+    <data name="ScreenStreakToggle" xml:space="preserve">
+        <value>Morgen Ruhetag</value>
+    </data>
+    <data name="ScreenStreakPlanned" xml:space="preserve">
+        <value>Morgen ist Ruhetag. Ihre Serie wartet auf Sie.</value>
+    </data>
+    <data name="ScreenStreakHint" xml:space="preserve">
+        <value>Zwei Ruhetage pro Woche halten die Serie am Leben. Planen Sie einen, oder Pulsepath nutzt einen, wenn Sie einen Tag auslassen.</value>
+    </data>
+    <data name="ScreenStreakCaption" xml:space="preserve">
+        <value>Serie</value>
+    </data>
+    <data name="ScreenStreakBody" xml:space="preserve">
+        <value>Ruhetage gehören zum Plan. Ein verpasster Dienstag macht keinen ganzen Monat zunichte.</value>
+    </data>
+    <data name="ScreenProgressKicker" xml:space="preserve">
+        <value>Minuten, nicht Kalorien</value>
+    </data>
+    <data name="ScreenProgressTitle" xml:space="preserve">
+        <value>Fortschritt</value>
+    </data>
+    <data name="ScreenProgressWeek" xml:space="preserve">
+        <value>Letzte 7 Tage</value>
+    </data>
+    <data name="ScreenProgressWeeks" xml:space="preserve">
+        <value>8 Wochen</value>
+    </data>
+    <data name="ScreenProgressMinutes" xml:space="preserve">
+        <value>{0} Min.</value>
+    </data>
+    <data name="ScreenProgressGoal" xml:space="preserve">
+        <value>Ihr Ziel: {0} Minuten pro Woche</value>
+    </data>
+    <data name="ScreenProgressAverage" xml:space="preserve">
+        <value>{0} Min. pro Woche</value>
+    </data>
+    <data name="ScreenProgressTrend" xml:space="preserve">
+        <value>Durchschnitt der letzten 8 Wochen</value>
+    </data>
+    <data name="ScreenProgressNote" xml:space="preserve">
+        <value>Pulsepath zählt die Minuten, in denen Sie dabei waren. Nichts über Ihr Gewicht, außer Sie möchten es.</value>
+    </data>
+    <data name="ScreenProgressCaption" xml:space="preserve">
+        <value>Fortschritt</value>
+    </data>
+    <data name="ScreenProgressBody" xml:space="preserve">
+        <value>Sehen Sie zu, wie sich die Wochen summieren. Aus kurzen Einheiten werden Stunden, die Sie sehen können.</value>
+    </data>
+    <data name="HabitSession" xml:space="preserve">
+        <value>Zehn-Minuten-Einheit</value>
+    </data>
+    <data name="HabitSessionDetail" xml:space="preserve">
+        <value>Erledigt um 07:40 Uhr</value>
+    </data>
+    <data name="HabitWalk" xml:space="preserve">
+        <value>Spaziergang nach dem Mittagessen</value>
+    </data>
+    <data name="HabitWalkDetail" xml:space="preserve">
+        <value>15 Minuten</value>
+    </data>
+    <data name="HabitStretch" xml:space="preserve">
+        <value>Dehnen vor dem Schlafengehen</value>
+    </data>
+    <data name="HabitStretchDetail" xml:space="preserve">
+        <value>4 Minuten, angeleitet</value>
+    </data>
+    <data name="HabitSleep" xml:space="preserve">
+        <value>Licht aus bis 23:30 Uhr</value>
+    </data>
+    <data name="HabitSleepDetail" xml:space="preserve">
+        <value>Eine Erinnerung um 23:00 Uhr</value>
+    </data>
+    <data name="NewsKicker" xml:space="preserve">
+        <value>Versionshinweise</value>
+    </data>
+    <data name="NewsTitle" xml:space="preserve">
+        <value>Neuigkeiten</value>
+    </data>
+    <data name="NewsLede" xml:space="preserve">
+        <value>Wir veröffentlichen alle drei bis vier Wochen ein Update. Hier sind die letzten beiden, in einfachen Worten.</value>
+    </data>
+    <data name="NewsVersion" xml:space="preserve">
+        <value>Version {0}</value>
+    </data>
+    <data name="NewsKindNew" xml:space="preserve">
+        <value>Neu</value>
+    </data>
+    <data name="NewsKindBetter" xml:space="preserve">
+        <value>Besser</value>
+    </data>
+    <data name="NewsKindFixed" xml:space="preserve">
+        <value>Behoben</value>
+    </data>
+    <data name="News24Title" xml:space="preserve">
+        <value>Ruhetage, die Ihre Serie erhalten</value>
+    </data>
+    <data name="News24Note1" xml:space="preserve">
+        <value>Planen Sie bis zu zwei Ruhetage pro Woche, oder lassen Sie Pulsepath einen nutzen, wenn Sie einen Tag auslassen. Ihre Serie wartet.</value>
+    </data>
+    <data name="News24Note2" xml:space="preserve">
+        <value>Wenig Zeit? Jede Einheit gibt es jetzt auch in einer Fünf-Minuten-Version.</value>
+    </data>
+    <data name="News24Note3" xml:space="preserve">
+        <value>Ein leises Ticken in den letzten drei Sekunden jeder Übung, damit Sie nicht auf den Bildschirm schauen müssen.</value>
+    </data>
+    <data name="News24Note4" xml:space="preserve">
+        <value>Ein Anruf stoppt den Timer nicht mehr endgültig. Die Einheit macht dort weiter, wo Sie aufgehört haben.</value>
+    </data>
+    <data name="News23Title" xml:space="preserve">
+        <value>Gewohnheiten, die mitlaufen</value>
+    </data>
+    <data name="News23Note1" xml:space="preserve">
+        <value>Habit Stacking: Verknüpfen Sie eine Gewohnheit mit Ihrer Einheit, etwa ein Glas Wasser direkt danach.</value>
+    </data>
+    <data name="News23Note2" xml:space="preserve">
+        <value>Ein Wochenrückblick am letzten Abend Ihrer Woche: Minuten, eingehaltene Gewohnheiten und ein Vorschlag für die kommende Woche.</value>
+    </data>
+    <data name="News23Note3" xml:space="preserve">
+        <value>Text bleibt auch bei den größten Textgrößen der Bedienungshilfen lesbar.</value>
+    </data>
+    <data name="News23Note4" xml:space="preserve">
+        <value>Serien verlieren keinen Tag mehr, wenn Sie über Zeitzonen hinweg reisen.</value>
+    </data>
+    <data name="DevicesKicker" xml:space="preserve">
+        <value>Holen Sie sie sich</value>
+    </data>
+    <data name="DevicesTitle" xml:space="preserve">
+        <value>Auf all Ihren Geräten</value>
+    </data>
+    <data name="DevicesLede" xml:space="preserve">
+        <value>Ein Konto, eine Serie. Starten Sie eine Einheit im Web am Schreibtisch und haken Sie die Gewohnheiten später auf dem Smartphone ab.</value>
+    </data>
+    <data name="DeviceIphone" xml:space="preserve">
+        <value>iPhone</value>
+    </data>
+    <data name="DeviceIphoneBody" xml:space="preserve">
+        <value>Die vollständige App: alle Einheiten, Gewohnheiten, Erinnerungen und Ihre Schritte aus Apple Health. iOS 16 oder neuer.</value>
+    </data>
+    <data name="DeviceWeb" xml:space="preserve">
+        <value>Web-App</value>
+    </data>
+    <data name="DeviceWebBody" xml:space="preserve">
+        <value>Alle Einheiten und Gewohnheiten im Browser, synchronisiert mit Ihrem Smartphone. Installieren Sie sie, und sie öffnet sich wie eine App.</value>
+    </data>
+    <data name="DeviceAndroid" xml:space="preserve">
+        <value>Android</value>
+    </data>
+    <data name="DeviceAndroidStatus" xml:space="preserve">
+        <value>Demnächst · Januar 2027</value>
+    </data>
+    <data name="DeviceAndroidBody" xml:space="preserve">
+        <value>Die Android-App ist im geschlossenen Test. Hinterlassen Sie Ihre E-Mail-Adresse, und wir schreiben Ihnen einmal, am Erscheinungstag. Bis dahin funktioniert die Web-App in Chrome auf Android.</value>
+    </data>
+    <data name="DeviceAndroidSubmit" xml:space="preserve">
+        <value>Auf die Android-Warteliste</value>
+    </data>
+    <data name="DeviceWatch" xml:space="preserve">
+        <value>Apple Watch</value>
+    </data>
+    <data name="DeviceWatchStatus" xml:space="preserve">
+        <value>Später</value>
+    </data>
+    <data name="DeviceWatchBody" xml:space="preserve">
+        <value>Verfolgen Sie den Timer an Ihrem Handgelenk. Wir entwickeln sie nach Android und nennen ein Datum, sobald sie im Test ist.</value>
+    </data>
+    <data name="NextKicker" xml:space="preserve">
+        <value>Roadmap</value>
+    </data>
+    <data name="NextTitle" xml:space="preserve">
+        <value>Als Nächstes</value>
+    </data>
+    <data name="NextLede" xml:space="preserve">
+        <value>Termine, wo wir sicher sind, und klare Worte, wo nicht.</value>
+    </data>
+    <data name="NextStateTesting" xml:space="preserve">
+        <value>Im Test</value>
+    </data>
+    <data name="NextStateBuilding" xml:space="preserve">
+        <value>In Entwicklung</value>
+    </data>
+    <data name="NextStateExploring" xml:space="preserve">
+        <value>In Prüfung</value>
+    </data>
+    <data name="Next1Title" xml:space="preserve">
+        <value>Android-App</value>
+    </data>
+    <data name="Next1When" xml:space="preserve">
+        <value>Geplant für Januar 2027</value>
+    </data>
+    <data name="Next1Body" xml:space="preserve">
+        <value>400 Personen testen sie gerade. Wenn sich der Termin verschiebt, erfährt es die Warteliste zuerst.</value>
+    </data>
+    <data name="Next2Title" xml:space="preserve">
+        <value>Apple Watch</value>
+    </data>
+    <data name="Next2When" xml:space="preserve">
+        <value>Noch kein Termin</value>
+    </data>
+    <data name="Next2Body" xml:space="preserve">
+        <value>Starten Sie eine Einheit und verfolgen Sie den Timer an Ihrem Handgelenk. Wir nennen einen Termin, sobald sie im Test ist.</value>
+    </data>
+    <data name="Next3Title" xml:space="preserve">
+        <value>Mit einem Freund trainieren</value>
+    </data>
+    <data name="Next3When" xml:space="preserve">
+        <value>Vielleicht, 2027</value>
+    </data>
+    <data name="Next3Body" xml:space="preserve">
+        <value>Eine gemeinsame Serie für zwei Personen. Wir entwickeln sie nur, wenn die Tester weiter danach fragen.</value>
+    </data>
+    <data name="VoicesKicker" xml:space="preserve">
+        <value>Von Menschen, die sie nutzen</value>
+    </data>
+    <data name="VoicesTitle" xml:space="preserve">
+        <value>Volle Kalender, gehaltene Serien</value>
+    </data>
+    <data name="VoicesNote" xml:space="preserve">
+        <value>Die Bewertung oben stammt direkt aus dem Eintrag im App Store.</value>
+    </data>
+    <data name="Voice1Quote" xml:space="preserve">
+        <value>Ich mache es zwischen der Fahrt zur Schule und meinem ersten Call. Zehn Minuten kann ich mir freihalten. Eine Stunde nie.</value>
+    </data>
+    <data name="Voice1Name" xml:space="preserve">
+        <value>Mateus Carvalho</value>
+    </data>
+    <data name="Voice1Who" xml:space="preserve">
+        <value>Vater von zwei Kindern, Braga</value>
+    </data>
+    <data name="Voice2Quote" xml:space="preserve">
+        <value>Nachtschichten haben jede Serie zerstört, die ich je angefangen habe. Die Ruhetage sind der Grund, warum diese noch läuft.</value>
+    </data>
+    <data name="Voice2Name" xml:space="preserve">
+        <value>Adaeze Nwosu</value>
+    </data>
+    <data name="Voice2Who" xml:space="preserve">
+        <value>Intensivpflegerin, Manchester</value>
+    </data>
+    <data name="Voice3Quote" xml:space="preserve">
+        <value>Meine Knie mögen keine Ausfallschritte. Ich habe einmal auf Leichter getippt, und die App hat es sich gemerkt.</value>
+    </data>
+    <data name="Voice3Name" xml:space="preserve">
+        <value>Hana Kobayashi</value>
+    </data>
+    <data name="Voice3Who" xml:space="preserve">
+        <value>Übersetzerin, Osaka</value>
+    </data>
+    <data name="FaqKicker" xml:space="preserve">
+        <value>Fragen</value>
+    </data>
+    <data name="FaqTitle" xml:space="preserve">
+        <value>Was Menschen fragen, bevor sie anfangen</value>
+    </data>
+    <data name="Faq1Q" xml:space="preserve">
+        <value>Brauche ich Geräte?</value>
+    </data>
+    <data name="Faq1A" xml:space="preserve">
+        <value>Nein. Ein Stuhl und eine Wand reichen für jede Einheit. Wenn Sie ein Widerstandsband haben, nutzen ein paar Einheiten es, und jede sagt es Ihnen vor dem Start.</value>
+    </data>
+    <data name="Faq2Q" xml:space="preserve">
+        <value>Was passiert mit meiner Serie, wenn ich einen Tag auslasse?</value>
+    </data>
+    <data name="Faq2A" xml:space="preserve">
+        <value>Die ersten zwei Male in einer Woche nichts. Sie haben zwei Ruhetage pro Woche: Planen Sie sie, oder Pulsepath nutzt einen, wenn Sie einen Tag auslassen. Die Serie beginnt erst nach einem dritten ausgelassenen Tag in derselben Woche von vorn.</value>
+    </data>
+    <data name="Faq3Q" xml:space="preserve">
+        <value>Wann kommt die Android-App?</value>
+    </data>
+    <data name="Faq3A" xml:space="preserve">
+        <value>Wir planen, sie im Januar 2027 zu veröffentlichen. Sie ist gerade mit 400 Personen im geschlossenen Test. Tragen Sie sich auf die Android-Warteliste ein, und wir senden am Erscheinungstag eine E-Mail. Bis dahin funktioniert die Web-App in Chrome auf Android, und Sie können sie auf Ihrem Startbildschirm installieren.</value>
+    </data>
+    <data name="Faq4Q" xml:space="preserve">
+        <value>Was kostet es?</value>
+    </data>
+    <data name="Faq4A" xml:space="preserve">
+        <value>Pulsepath ist kostenlos für 3 Einheiten pro Woche, mit dem gesamten Gewohnheits-Tracking. Plus enthält alle Einheiten, die Planung von Ruhetagen und den Wochenrückblick für {0} im Monat oder {1} im Jahr. Die ersten 14 Tage von Plus sind kostenlos: Kündigen Sie vor Tag 14, und Sie zahlen nichts. Außerhalb des Euroraums legt der App Store den Preis in Ihrer Währung fest.</value>
+    </data>
+    <data name="Faq5Q" xml:space="preserve">
+        <value>Ist die Web-App dieselbe wie die iPhone-App?</value>
+    </data>
+    <data name="Faq5A" xml:space="preserve">
+        <value>Dieselben Einheiten, Gewohnheiten und dieselbe Serie, synchronisiert über Ihr Konto. Die Web-App kann keine Schritte aus Apple Health lesen, deshalb gibt es die Schritte-Gewohnheit nur auf dem iPhone. Erinnerungen kommen als Browser-Benachrichtigungen.</value>
+    </data>
+    <data name="Faq6Q" xml:space="preserve">
+        <value>Was passiert mit meinen Gesundheitsdaten?</value>
+    </data>
+    <data name="Faq6A" xml:space="preserve">
+        <value>Ihre Einheiten und Gewohnheiten werden in der EU gespeichert, in Frankfurt, und nie verkauft oder an Werbetreibende weitergegeben. In Pulsepath gibt es keine Werbung. Schritte aus Apple Health bleiben auf Ihrem iPhone; nur die Tagessumme erscheint unter Heute. Sie können alles in den Einstellungen exportieren oder löschen.</value>
+    </data>
+    <data name="Faq7Q" xml:space="preserve">
+        <value>Kann ich sie mit einer Verletzung nutzen?</value>
+    </data>
+    <data name="Faq7A" xml:space="preserve">
+        <value>Jede Übung hat eine leichtere Variante, und Sie können Knie, Rücken oder Schultern markieren, damit die Einheiten sie schonen. Pulsepath ist keine medizinische Beratung: Wenn Sie sich von einer Verletzung erholen, sprechen Sie zuerst mit einer Ärztin, einem Arzt oder einer Physiotherapeutin.</value>
+    </data>
+    <data name="AskTitle" xml:space="preserve">
+        <value>Fragen zu Pulsepath</value>
+    </data>
+    <data name="AskBody" xml:space="preserve">
+        <value>Der Assistent antwortet anhand der Fakten auf dieser Website. Er kann keine medizinische Beratung geben und sagt es, wenn er etwas nicht weiß.</value>
+    </data>
+    <data name="AskPlaceholder" xml:space="preserve">
+        <value>Zum Beispiel: Kann ich bei Nachtschichten trainieren?</value>
+    </data>
+    <data name="AskMail" xml:space="preserve">
+        <value>Lieber einem Menschen schreiben?</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>Wann kommt Android?</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>Was kostet Plus?</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>Geht das auch mit kaputten Knien?</value>
+    </data>
+    <data name="ChatSuggestion4" xml:space="preserve">
+        <value>Wer steckt hinter Pulsepath?</value>
+    </data>
+    <data name="MoneyEUR" xml:space="preserve">
+        <value>{0} €</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>Dieser Seite ist die Zeit ausgegangen</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>Der Link ist vielleicht alt oder falsch geschrieben. Ihre Serie ist sicher, und die heutige Einheit ist nur einen Fingertipp entfernt.</value>
+    </data>
+    <data name="NotFoundTimer" xml:space="preserve">
+        <value>Zeit abgelaufen</value>
+    </data>
+    <data name="NotFoundNews" xml:space="preserve">
+        <value>Neuigkeiten ansehen</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>Coach für Workouts und Gewohnheiten</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>iPhone live, Android auf der Warteliste und eine installierbare Web-App, mit einem funktionierenden Zehn-Minuten-Timer auf dem ersten Screen.</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>Android-Warteliste</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>Auf diesem Gerät installieren</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>Versionshinweise</value>
+    </data>
+    <data name="AboutPageTitle" xml:space="preserve">
+        <value>Über Pulsepath</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Pulsepath ist ein 14-köpfiges Team in Kopenhagen, 2023 gegründet von einer Physiotherapeutin und einem App-Entwickler. Warum zehn Minuten, warum Ruhetage und warum zuerst das iPhone.</value>
+    </data>
+    <data name="AboutKicker" xml:space="preserve">
+        <value>Über uns</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>Wir sorgen dafür, dass zehn Minuten zählen.</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>Pulsepath begann in einer Physiotherapiepraxis in Kopenhagen, mit Patienten, die genau wussten, was zu tun war, und nie eine Stunde Zeit dafür hatten.</value>
+    </data>
+    <data name="AboutStoryTitle" xml:space="preserve">
+        <value>Wie alles begann</value>
+    </data>
+    <data name="AboutStory1" xml:space="preserve">
+        <value>Freja Holm war neun Jahre lang Physiotherapeutin in Nørrebro. Ihre Patienten gingen mit einem Blatt voller Übungen und kamen einen Monat später wieder, nachdem sie sie zweimal gemacht hatten. Wer Fortschritte machte, hatte eines gemeinsam: ein bisschen, an den meisten Tagen.</value>
+    </data>
+    <data name="AboutStory2" xml:space="preserve">
+        <value>2023 begann sie, Zehn-Minuten-Einheiten auf die Rückseite von Terminkarten zu schreiben, und Kofi Mensah, ein Patient mit lädierter Schulter und einer Laufbahn bei Banking-Apps, bot an, sie aufs Smartphone zu bringen. Die erste Version hatte 40 Einheiten und einen Timer.</value>
+    </data>
+    <data name="AboutStory3" xml:space="preserve">
+        <value>Inés Navarro kam ein Jahr später dazu, nachdem sie erforscht hatte, warum Menschen aufgeben. Ihre Antwort war die Serie, die einen einzigen schlechten Dienstag bestraft, deshalb hat Pulsepath stattdessen Ruhetage.</value>
+    </data>
+    <data name="AboutNumbersTitle" xml:space="preserve">
+        <value>Pulsepath in Zahlen</value>
+    </data>
+    <data name="AboutNumber1Value" xml:space="preserve">
+        <value>2,4 Millionen</value>
+    </data>
+    <data name="AboutNumber1Label" xml:space="preserve">
+        <value>abgeschlossene Einheiten seit März 2025</value>
+    </data>
+    <data name="AboutNumber2Value" xml:space="preserve">
+        <value>61 %</value>
+    </data>
+    <data name="AboutNumber2Label" xml:space="preserve">
+        <value>derer, die anfangen, trainieren acht Wochen später noch</value>
+    </data>
+    <data name="AboutNumber3Value" xml:space="preserve">
+        <value>14</value>
+    </data>
+    <data name="AboutNumber3Label" xml:space="preserve">
+        <value>Menschen im Team, plus 3 Physiotherapeuten, die jede Einheit prüfen</value>
+    </data>
+    <data name="AboutNumber4Value" xml:space="preserve">
+        <value>0</value>
+    </data>
+    <data name="AboutNumber4Label" xml:space="preserve">
+        <value>Werbung, jetzt und auch später. Plus bezahlt alles.</value>
+    </data>
+    <data name="AboutPrinciplesTitle" xml:space="preserve">
+        <value>Woran wir festhalten</value>
+    </data>
+    <data name="Principle1Title" xml:space="preserve">
+        <value>Kurz schlägt perfekt</value>
+    </data>
+    <data name="Principle1Body" xml:space="preserve">
+        <value>Eine Einheit, die Sie machen, ist mehr wert als eine, die Sie planen. Jede Einheit hat eine Fünf-Minuten-Version für schlechte Tage.</value>
+    </data>
+    <data name="Principle2Title" xml:space="preserve">
+        <value>Ruhe gehört zum Plan</value>
+    </data>
+    <data name="Principle2Body" xml:space="preserve">
+        <value>Zwei Ruhetage pro Woche und keine roten Kreuze. Ein verpasster Tag macht keinen ganzen Monat zunichte.</value>
+    </data>
+    <data name="Principle3Title" xml:space="preserve">
+        <value>Keine Werbung, kein Datenverkauf</value>
+    </data>
+    <data name="Principle3Body" xml:space="preserve">
+        <value>Plus finanziert Pulsepath. Ihre Daten werden in der EU gespeichert und nie verkauft, und Sie können sie jederzeit mitnehmen.</value>
+    </data>
+    <data name="Principle4Title" xml:space="preserve">
+        <value>Physios prüfen jede Übung</value>
+    </data>
+    <data name="Principle4Body" xml:space="preserve">
+        <value>Drei Physiotherapeuten prüfen jede Einheit, bevor sie erscheint, und jede Übung hat eine leichtere Variante.</value>
+    </data>
+    <data name="AboutLaunchTitle" xml:space="preserve">
+        <value>Warum zuerst das iPhone</value>
+    </data>
+    <data name="AboutLaunchBody" xml:space="preserve">
+        <value>Wir sind ein kleines Team und bringen lieber eine App gut heraus als zwei halb. Die Web-App kam als Nächstes, weil Menschen am Schreibtisch trainieren wollten. Nach Android werden wir am häufigsten gefragt, und es ist bald so weit.</value>
+    </data>
+    <data name="Launch1When" xml:space="preserve">
+        <value>März 2025</value>
+    </data>
+    <data name="Launch1What" xml:space="preserve">
+        <value>Die iPhone-App im App Store, mit 40 Einheiten</value>
+    </data>
+    <data name="Launch2When" xml:space="preserve">
+        <value>Juni 2026</value>
+    </data>
+    <data name="Launch2What" xml:space="preserve">
+        <value>Die Web-App, für alle, die am Schreibtisch trainieren</value>
+    </data>
+    <data name="Launch3When" xml:space="preserve">
+        <value>Oktober 2026</value>
+    </data>
+    <data name="Launch3What" xml:space="preserve">
+        <value>Android im geschlossenen Test mit 400 Personen</value>
+    </data>
+    <data name="Launch4When" xml:space="preserve">
+        <value>Januar 2027, geplant</value>
+    </data>
+    <data name="Launch4What" xml:space="preserve">
+        <value>Android bei Google Play</value>
+    </data>
+    <data name="Launch5When" xml:space="preserve">
+        <value>Später</value>
+    </data>
+    <data name="Launch5What" xml:space="preserve">
+        <value>Apple Watch. Kein Termin, bevor sie im Test ist.</value>
+    </data>
+    <data name="AboutTeamTitle" xml:space="preserve">
+        <value>Die Menschen dahinter</value>
+    </data>
+    <data name="Team1Name" xml:space="preserve">
+        <value>Freja Holm</value>
+    </data>
+    <data name="Team1Role" xml:space="preserve">
+        <value>Mitgründerin und CEO</value>
+    </data>
+    <data name="Team1Bio" xml:space="preserve">
+        <value>Neun Jahre lang Physiotherapeutin. Schreibt noch immer den ersten Entwurf jeder neuen Einheit.</value>
+    </data>
+    <data name="Team2Name" xml:space="preserve">
+        <value>Kofi Mensah</value>
+    </data>
+    <data name="Team2Role" xml:space="preserve">
+        <value>Mitgründer und CTO</value>
+    </data>
+    <data name="Team2Bio" xml:space="preserve">
+        <value>Hat in Accra und Kopenhagen Banking-Apps gebaut. Verantwortet den Timer, der laut ihm schwieriger ist, als er aussieht.</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Inés Navarro</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>Leiterin Coaching</value>
+    </data>
+    <data name="Team3Bio" xml:space="preserve">
+        <value>Verhaltenswissenschaftlerin. Hat die Ruhetage entworfen, nachdem sie 3.000 abgebrochene Serien untersucht hatte.</value>
+    </data>
+    <data name="AboutContactTitle" xml:space="preserve">
+        <value>Sprechen Sie mit uns</value>
+    </data>
+    <data name="AboutContactBody" xml:space="preserve">
+        <value>Auf jede E-Mail antwortet innerhalb von zwei Werktagen ein Mensch, meist schneller.</value>
+    </data>
+    <data name="AboutContactGeneral" xml:space="preserve">
+        <value>Fragen und Feedback</value>
+    </data>
+    <data name="AboutContactPress" xml:space="preserve">
+        <value>Presse</value>
+    </data>
+    <data name="AboutContactAddress" xml:space="preserve">
+        <value>Büro</value>
+    </data>
+    <data name="AboutAddress" xml:space="preserve">
+        <value>Vesterbrogade 41, 1620 Copenhagen V, Denmark</value>
+    </data>
+</root>

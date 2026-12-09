@@ -1,0 +1,1461 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Brightlane: CRM til B2B-salgsteams på 5 til 50</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>Pipeline, e-mail, kalender og en prognose, der opdateres i samme øjeblik, en handel flytter sig. Sat op fra dit regneark på en eftermiddag og gratis i 14 dage.</value>
+    </data>
+    <data name="NavProduct" xml:space="preserve">
+        <value>Produkt</value>
+    </data>
+    <data name="NavCustomers" xml:space="preserve">
+        <value>Kunder</value>
+    </data>
+    <data name="NavPricing" xml:space="preserve">
+        <value>Priser</value>
+    </data>
+    <data name="NavSpreadsheets" xml:space="preserve">
+        <value>vs. regneark</value>
+    </data>
+    <data name="NavTrial" xml:space="preserve">
+        <value>Start gratis prøveperiode</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>CRM til B2B-salgsteams på 5 til 50. Lavet i Dublin og Lissabon siden 2019.</value>
+    </data>
+    <data name="FooterHours" xml:space="preserve">
+        <value>Supporten svarer mandag til fredag fra 08:00 til 18:00 irsk tid.</value>
+    </data>
+    <data name="FooterSpreadsheets" xml:space="preserve">
+        <value>Brightlane vs. regneark</value>
+    </data>
+    <data name="FooterSecurity" xml:space="preserve">
+        <value>Sikkerhed og privatliv</value>
+    </data>
+    <data name="FooterApps" xml:space="preserve">
+        <value>Desktop- og mobilapps</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>Hvad koster det for 12 personer?</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>Kan vi importere vores regneark?</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>Hvor bliver vores data opbevaret?</value>
+    </data>
+    <data name="ChatTrial" xml:space="preserve">
+        <value>Start en gratis prøveperiode</value>
+    </data>
+    <data name="ChatPerson" xml:space="preserve">
+        <value>Vil du hellere tale med et menneske? Skriv til</value>
+    </data>
+    <data name="HeroEyebrow" xml:space="preserve">
+        <value>CRM til B2B-teams på 5 til 50</value>
+    </data>
+    <data name="HeroTitle" xml:space="preserve">
+        <value>Flyt en handel. Prognosen følger med.</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>Brightlane samler dit teams handler, e-mails og møder på én tavle og regner prognosen ud for dig, så du kan stå inde for den mandag morgen. Importér dit regneark efter frokost, og sælg fra det samme eftermiddag.</value>
+    </data>
+    <data name="HeroTrial" xml:space="preserve">
+        <value>Start 14 dages gratis prøveperiode</value>
+    </data>
+    <data name="HeroPricing" xml:space="preserve">
+        <value>Se priser</value>
+    </data>
+    <data name="HeroFine" xml:space="preserve">
+        <value>Intet betalingskort. Eksportér alt som CSV når som helst.</value>
+    </data>
+    <data name="DemoCaption" xml:space="preserve">
+        <value>En pipeline fra appen. Flyt en handel med pilene, eller sæt fokus på et kort, og brug piletasterne.</value>
+    </data>
+    <data name="DemoBoardTitle" xml:space="preserve">
+        <value>Pipeline, dette kvartal</value>
+    </data>
+    <data name="DemoOpenDeals" xml:space="preserve">
+        <value>{0} åbne handler · Salgsteam Benelux</value>
+    </data>
+    <data name="DemoForecast" xml:space="preserve">
+        <value>Vægtet prognose</value>
+    </data>
+    <data name="DemoTarget" xml:space="preserve">
+        <value>{0} af kvartalsmålet på {1}</value>
+    </data>
+    <data name="DemoMoney" xml:space="preserve">
+        <value>{0} €</value>
+    </data>
+    <data name="DemoStageQualified" xml:space="preserve">
+        <value>Kvalificeret</value>
+    </data>
+    <data name="DemoStageDemo" xml:space="preserve">
+        <value>Demo</value>
+    </data>
+    <data name="DemoStageProposal" xml:space="preserve">
+        <value>Tilbud</value>
+    </data>
+    <data name="DemoStageNegotiation" xml:space="preserve">
+        <value>Forhandling</value>
+    </data>
+    <data name="DemoStageWon" xml:space="preserve">
+        <value>Vundet</value>
+    </data>
+    <data name="DemoProbability" xml:space="preserve">
+        <value>Tæller {0} % med i prognosen</value>
+    </data>
+    <data name="DemoNext1" xml:space="preserve">
+        <value>Afklaringsmøde, torsdag</value>
+    </data>
+    <data name="DemoNext2" xml:space="preserve">
+        <value>Demo booket, mandag kl. 14:00</value>
+    </data>
+    <data name="DemoNext3" xml:space="preserve">
+        <value>Send restaurant-casen</value>
+    </data>
+    <data name="DemoNext4" xml:space="preserve">
+        <value>Tilbuddet blev åbnet to gange i går</value>
+    </data>
+    <data name="DemoNext5" xml:space="preserve">
+        <value>Følg op fredag</value>
+    </data>
+    <data name="DemoNext6" xml:space="preserve">
+        <value>Kontrakten ligger hos deres advokat</value>
+    </data>
+    <data name="DemoNext7" xml:space="preserve">
+        <value>Underskrevet 28. oktober</value>
+    </data>
+    <data name="DemoMoveBack" xml:space="preserve">
+        <value>Flyt {0} tilbage til {1}</value>
+    </data>
+    <data name="DemoMoveForward" xml:space="preserve">
+        <value>Flyt {0} til {1}</value>
+    </data>
+    <data name="DemoEmptyStage" xml:space="preserve">
+        <value>Ingen handler her endnu</value>
+    </data>
+    <data name="DemoKeyboardHint" xml:space="preserve">
+        <value>Tip: Sæt fokus på et kort, og tryk på ← eller → for at flytte det.</value>
+    </data>
+    <data name="DemoWonSoFar" xml:space="preserve">
+        <value>{0} vundet indtil nu i dette kvartal</value>
+    </data>
+    <data name="DemoStatusMoved" xml:space="preserve">
+        <value>{0} flyttet til {1}. Prognose: {2}.</value>
+    </data>
+    <data name="DemoStatusWon" xml:space="preserve">
+        <value>{0} er vundet: {1} lagt til kvartalet.</value>
+    </data>
+    <data name="LogosTitle" xml:space="preserve">
+        <value>1.400 salgsteams styrer deres pipeline i Brightlane</value>
+    </data>
+    <data name="StatsTitle" xml:space="preserve">
+        <value>Brightlane i tal</value>
+    </data>
+    <data name="Stat1Value" xml:space="preserve">
+        <value>11</value>
+    </data>
+    <data name="Stat1Unit" xml:space="preserve">
+        <value>min</value>
+    </data>
+    <data name="Stat1Label" xml:space="preserve">
+        <value>mediantid for at importere et teams regneark</value>
+    </data>
+    <data name="Stat2Value" xml:space="preserve">
+        <value>4,6</value>
+    </data>
+    <data name="Stat2Unit" xml:space="preserve">
+        <value>t</value>
+    </data>
+    <data name="Stat2Label" xml:space="preserve">
+        <value>sparet om ugen for hver sælger ifølge vores kundeundersøgelse</value>
+    </data>
+    <data name="Stat3Value" xml:space="preserve">
+        <value>38</value>
+    </data>
+    <data name="Stat3Label" xml:space="preserve">
+        <value>lande, hvor Brightlane-teams sælger</value>
+    </data>
+    <data name="Stat4Value" xml:space="preserve">
+        <value>99,95 %</value>
+    </data>
+    <data name="Stat4Label" xml:space="preserve">
+        <value>oppetid de seneste 12 måneder</value>
+    </data>
+    <data name="StatsNote" xml:space="preserve">
+        <value>Den sparede tid stammer fra en undersøgelse blandt 312 kundeteams i september 2026. Oppetiden måles hvert minut af en ekstern overvågningstjeneste.</value>
+    </data>
+    <data name="ProductEyebrow" xml:space="preserve">
+        <value>Det får du</value>
+    </data>
+    <data name="ProductTitle" xml:space="preserve">
+        <value>Seks ting, dine sælgere gør hele dagen, og hver af dem er blevet et par klik kortere</value>
+    </data>
+    <data name="ProductLede" xml:space="preserve">
+        <value>Ingen moduler at købe og ingen konsulent til at sætte dem op. Alt nedenfor er med i alle abonnementer, medmindre prissiden siger andet.</value>
+    </data>
+    <data name="Cap1Tag" xml:space="preserve">
+        <value>Pipeline</value>
+    </data>
+    <data name="Cap1Title" xml:space="preserve">
+        <value>Tavler, der passer til den måde, du sælger på</value>
+    </data>
+    <data name="Cap1Body" xml:space="preserve">
+        <value>Dine faser, dine sandsynligheder, en tavle for hver produktlinje. Træk en handel, eller flyt den med tastaturet.</value>
+    </data>
+    <data name="Cap1Detail" xml:space="preserve">
+        <value>Op til 20 pipelines på Business</value>
+    </data>
+    <data name="Cap2Tag" xml:space="preserve">
+        <value>Indbakke</value>
+    </data>
+    <data name="Cap2Title" xml:space="preserve">
+        <value>E-mails og møder, arkiveret på handlen</value>
+    </data>
+    <data name="Cap2Body" xml:space="preserve">
+        <value>Forbind din arbejdsmail og -kalender. Hver tråd og hvert møde med en kontakt lander på den rigtige handel, uden BCC-tricks.</value>
+    </data>
+    <data name="Cap2Detail" xml:space="preserve">
+        <value>Google Workspace, Microsoft 365 eller enhver IMAP-server</value>
+    </data>
+    <data name="Cap3Tag" xml:space="preserve">
+        <value>Prognose</value>
+    </data>
+    <data name="Cap3Title" xml:space="preserve">
+        <value>En prognose, ingen skal bygge om</value>
+    </data>
+    <data name="Cap3Body" xml:space="preserve">
+        <value>Vægtet efter fase, justeret af den sælger, der ejer handlen, og sammenlignet med sidste kvartal hver mandag kl. 08:00.</value>
+    </data>
+    <data name="Cap3Detail" xml:space="preserve">
+        <value>Opdateres, når handler flytter sig, aldrig fra en formel</value>
+    </data>
+    <data name="Cap4Tag" xml:space="preserve">
+        <value>Opfølgning</value>
+    </data>
+    <data name="Cap4Title" xml:space="preserve">
+        <value>Intet venter i nogens hoved</value>
+    </data>
+    <data name="Cap4Body" xml:space="preserve">
+        <value>Hver handel har et næste skridt med en dato. Handler uden et kommer øverst på mandagens liste, så de får et før morgenmødet.</value>
+    </data>
+    <data name="Cap4Detail" xml:space="preserve">
+        <value>Påmindelser via e-mail, telefon og computer</value>
+    </data>
+    <data name="Cap5Tag" xml:space="preserve">
+        <value>Rapporter</value>
+    </data>
+    <data name="Cap5Title" xml:space="preserve">
+        <value>Rapporter, din bestyrelse rent faktisk læser</value>
+    </data>
+    <data name="Cap5Body" xml:space="preserve">
+        <value>Hitrate, salgscyklussens længde og omsætning pr. sælger, filtreret på kvartal eller team og sendt som PDF eller CSV.</value>
+    </data>
+    <data name="Cap5Detail" xml:space="preserve">
+        <value>Planlagte rapportmails på Business</value>
+    </data>
+    <data name="Cap6Tag" xml:space="preserve">
+        <value>Mobil</value>
+    </data>
+    <data name="Cap6Title" xml:space="preserve">
+        <value>Registrér mødet, før du når hen til bilen</value>
+    </data>
+    <data name="Cap6Body" xml:space="preserve">
+        <value>Mobilappene gemmer en opkaldsnote med to tryk, virker også i en parkeringskælder og synkroniserer, når der er signal igen.</value>
+    </data>
+    <data name="Cap6Detail" xml:space="preserve">
+        <value>iPhone, iPad og Android, også offline</value>
+    </data>
+    <data name="CaseEyebrow" xml:space="preserve">
+        <value>Kundehistorie</value>
+    </data>
+    <data name="CaseTitle" xml:space="preserve">
+        <value>Nordviks prognose plejede at være et gæt. Sidste kvartal ramte den kun 6 % ved siden af.</value>
+    </data>
+    <data name="CaseBody1" xml:space="preserve">
+        <value>Nordvik Industrial sælger pumper og ventiler til skibsværfter fra Göteborg og Oslo. Virksomhedens 22 sælgere havde deres pipeline i et delt regneark med 14 faner, og fredag eftermiddag gik med at opdatere det.</value>
+    </data>
+    <data name="CaseBody2" xml:space="preserve">
+        <value>De skiftede til Brightlane på én uge i marts 2026 og startede med netop det regneark. Seks måneder senere bruger salgslederne i stedet fredagene hos kunderne.</value>
+    </data>
+    <data name="CaseQuote" xml:space="preserve">
+        <value>Mandagsmødet gik fra at skændes om tallene til at tale om handlerne.</value>
+    </data>
+    <data name="CaseQuoteName" xml:space="preserve">
+        <value>Ingrid Saether</value>
+    </data>
+    <data name="CaseQuoteRole" xml:space="preserve">
+        <value>Salgschef, Nordvik Industrial</value>
+    </data>
+    <data name="CaseCompany" xml:space="preserve">
+        <value>Industripumper og -ventiler · 22 sælgere</value>
+    </data>
+    <data name="CaseNumber1Value" xml:space="preserve">
+        <value>±6 %</value>
+    </data>
+    <data name="CaseNumber1Label" xml:space="preserve">
+        <value>afvigelse i prognosen i 3. kvartal 2026; før var den ±27 %</value>
+    </data>
+    <data name="CaseNumber2Value" xml:space="preserve">
+        <value>5</value>
+    </data>
+    <data name="CaseNumber2Unit" xml:space="preserve">
+        <value>t</value>
+    </data>
+    <data name="CaseNumber2Label" xml:space="preserve">
+        <value>sparet om ugen for hver salgsleder</value>
+    </data>
+    <data name="CaseNumber3Value" xml:space="preserve">
+        <value>21 % → 30 %</value>
+    </data>
+    <data name="CaseNumber3Label" xml:space="preserve">
+        <value>hitrate, kvartalet før og kvartalet efter</value>
+    </data>
+    <data name="CasePeriod" xml:space="preserve">
+        <value>Tal fra Nordviks egne rapporter, 1. og 3. kvartal 2026.</value>
+    </data>
+    <data name="CompareEyebrow" xml:space="preserve">
+        <value>Valg af CRM</value>
+    </data>
+    <data name="CompareTitle" xml:space="preserve">
+        <value>Et regneark, Brightlane eller en enterprise-suite?</value>
+    </data>
+    <data name="CompareSpreadsheet" xml:space="preserve">
+        <value>Regneark</value>
+    </data>
+    <data name="CompareSuite" xml:space="preserve">
+        <value>Enterprise-suite</value>
+    </data>
+    <data name="CompareRow1" xml:space="preserve">
+        <value>Klar til brug</value>
+    </data>
+    <data name="CompareRow1Sheet" xml:space="preserve">
+        <value>I dag, men du bygger hver del selv</value>
+    </data>
+    <data name="CompareRow1Us" xml:space="preserve">
+        <value>I eftermiddag, med dine egne data</value>
+    </data>
+    <data name="CompareRow1Suite" xml:space="preserve">
+        <value>Efter et projekt på to til seks måneder</value>
+    </data>
+    <data name="CompareRow2" xml:space="preserve">
+        <value>Hvem holder det opdateret</value>
+    </data>
+    <data name="CompareRow2Sheet" xml:space="preserve">
+        <value>Den, der lige husker det</value>
+    </data>
+    <data name="CompareRow2Us" xml:space="preserve">
+        <value>Sælgerne, med to klik fra e-mail eller telefon</value>
+    </data>
+    <data name="CompareRow2Suite" xml:space="preserve">
+        <value>Sælgerne, via lange formularer</value>
+    </data>
+    <data name="CompareRow3" xml:space="preserve">
+        <value>Prognose</value>
+    </data>
+    <data name="CompareRow3Sheet" xml:space="preserve">
+        <value>En formel, som nogen skal vedligeholde</value>
+    </data>
+    <data name="CompareRow3Us" xml:space="preserve">
+        <value>Vægtet og opdateret, når handler flytter sig</value>
+    </data>
+    <data name="CompareRow3Suite" xml:space="preserve">
+        <value>Kan konfigureres, når nogen har konfigureret den</value>
+    </data>
+    <data name="CompareRow4" xml:space="preserve">
+        <value>E-mailhistorik</value>
+    </data>
+    <data name="CompareRow4Sheet" xml:space="preserve">
+        <value>Indsat i hånden, hvis overhovedet</value>
+    </data>
+    <data name="CompareRow4Us" xml:space="preserve">
+        <value>Arkiveret automatisk på handlen</value>
+    </data>
+    <data name="CompareRow4Suite" xml:space="preserve">
+        <value>Via et tilkøbsmodul</value>
+    </data>
+    <data name="CompareRow5" xml:space="preserve">
+        <value>Administrator nødvendig</value>
+    </data>
+    <data name="CompareRow5Sheet" xml:space="preserve">
+        <value>Ingen, indtil det går i stykker</value>
+    </data>
+    <data name="CompareRow5Us" xml:space="preserve">
+        <value>Ingen for teams under 50</value>
+    </data>
+    <data name="CompareRow5Suite" xml:space="preserve">
+        <value>Ofte en på fuld tid</value>
+    </data>
+    <data name="CompareMore" xml:space="preserve">
+        <value>Læs hele sammenligningen med regneark, også hvor de vinder</value>
+    </data>
+    <data name="ReviewsEyebrow" xml:space="preserve">
+        <value>Fra salgsledere</value>
+    </data>
+    <data name="ReviewsTitle" xml:space="preserve">
+        <value>Teams åbner det uden at blive bedt om det</value>
+    </data>
+    <data name="Review1Quote" xml:space="preserve">
+        <value>Vi har haft tre CRM-systemer på fire år. Brightlane er det første, vores sælgere åbner, før nogen beder dem om det.</value>
+    </data>
+    <data name="Review1Name" xml:space="preserve">
+        <value>Priya Raman</value>
+    </data>
+    <data name="Review1Role" xml:space="preserve">
+        <value>Salgsdirektør, Tessera Labs, 14 sælgere</value>
+    </data>
+    <data name="Review2Quote" xml:space="preserve">
+        <value>Det tog tyve minutter at importere vores ark med 6.000 rækker, og det fandt 340 dubletter, vi havde ringet til to gange.</value>
+    </data>
+    <data name="Review2Name" xml:space="preserve">
+        <value>Mateus Oliveira</value>
+    </data>
+    <data name="Review2Role" xml:space="preserve">
+        <value>Stifter, Okapi Freight, Lissabon</value>
+    </data>
+    <data name="Review3Quote" xml:space="preserve">
+        <value>Jeg tjekker prognosen på telefonen mellem kundebesøgene, og det er det samme tal, som mit team ser.</value>
+    </data>
+    <data name="Review3Name" xml:space="preserve">
+        <value>Hannah Becker</value>
+    </data>
+    <data name="Review3Role" xml:space="preserve">
+        <value>Salgschef, Vireo Solar, Freiburg</value>
+    </data>
+    <data name="SecurityEyebrow" xml:space="preserve">
+        <value>Sikkerhed og privatliv</value>
+    </data>
+    <data name="SecurityTitle" xml:space="preserve">
+        <value>Hvor dine data ligger, og hvem der kan se dem</value>
+    </data>
+    <data name="SecurityLede" xml:space="preserve">
+        <value>De detaljer, din IT-ansvarlige vil spørge om, forklaret i et klart sprog.</value>
+    </data>
+    <data name="Security1Title" xml:space="preserve">
+        <value>Hostet i EU</value>
+    </data>
+    <data name="Security1Body" xml:space="preserve">
+        <value>Data opbevares i datacentre i Frankfurt og Dublin og bliver i EU, medmindre du forbinder et værktøj, der sender dem andre steder hen.</value>
+    </data>
+    <data name="Security2Title" xml:space="preserve">
+        <value>Krypteret og sikkerhedskopieret</value>
+    </data>
+    <data name="Security2Body" xml:space="preserve">
+        <value>TLS 1.3 under overførsel, AES-256 ved lagring og en sikkerhedskopi hver dag, som gemmes i 35 dage.</value>
+    </data>
+    <data name="Security3Title" xml:space="preserve">
+        <value>Log-ind, du har styr på</value>
+    </data>
+    <data name="Security3Body" xml:space="preserve">
+        <value>Totrinsbekræftelse på alle abonnementer. SAML single sign-on og SCIM-provisionering på Business og Enterprise.</value>
+    </data>
+    <data name="Security4Title" xml:space="preserve">
+        <value>GDPR, sort på hvidt</value>
+    </data>
+    <data name="Security4Body" xml:space="preserve">
+        <value>En databehandleraftale, du kan underskrive online, og en offentlig liste over alle de underdatabehandlere, vi bruger.</value>
+    </data>
+    <data name="SealSample" xml:space="preserve">
+        <value>Eksempel</value>
+    </data>
+    <data name="Seal1Name" xml:space="preserve">
+        <value>ISO/IEC 27001</value>
+    </data>
+    <data name="Seal1Detail" xml:space="preserve">
+        <value>Informationssikkerhed</value>
+    </data>
+    <data name="Seal2Name" xml:space="preserve">
+        <value>SOC 2 Type II</value>
+    </data>
+    <data name="Seal2Detail" xml:space="preserve">
+        <value>Revisionsrapport</value>
+    </data>
+    <data name="Seal3Name" xml:space="preserve">
+        <value>GDPR-DBA</value>
+    </data>
+    <data name="Seal3Detail" xml:space="preserve">
+        <value>Underskrevet online</value>
+    </data>
+    <data name="SealsNote" xml:space="preserve">
+        <value>Disse mærker er pladsholdere. Vis kun de certificeringer, din virksomhed har, hver med et link til certifikatet eller rapporten.</value>
+    </data>
+    <data name="AppsEyebrow" xml:space="preserve">
+        <value>Apps</value>
+    </data>
+    <data name="AppsTitle" xml:space="preserve">
+        <value>På skrivebordet og i lommen</value>
+    </data>
+    <data name="AppsLede" xml:space="preserve">
+        <value>Én konto og den samme pipeline i browseren, på Windows og Mac og på iPhone, iPad og Android.</value>
+    </data>
+    <data name="AppsWebDetail" xml:space="preserve">
+        <value>Enhver opdateret browser. Intet at installere.</value>
+    </data>
+    <data name="AppsWindowsDetail" xml:space="preserve">
+        <value>Windows 10 og 11, med skrivebordsnotifikationer</value>
+    </data>
+    <data name="AppsMacDetail" xml:space="preserve">
+        <value>macOS 13 eller nyere, fra App Store</value>
+    </data>
+    <data name="AppsIosDetail" xml:space="preserve">
+        <value>iOS 17 eller nyere, virker offline</value>
+    </data>
+    <data name="AppsAndroidDetail" xml:space="preserve">
+        <value>Android 10 eller nyere, virker offline</value>
+    </data>
+    <data name="CtaTitle" xml:space="preserve">
+        <value>Din pipeline, klar i eftermiddag</value>
+    </data>
+    <data name="CtaBody" xml:space="preserve">
+        <value>Start en prøveperiode på 14 dage med alle Business-funktioner, importér dit regneark, og invitér dit team. Intet betalingskort og intet at installere.</value>
+    </data>
+    <data name="TalkToSales" xml:space="preserve">
+        <value>Tal med salg</value>
+    </data>
+    <data name="PricingPageTitle" xml:space="preserve">
+        <value>Priser | Brightlane</value>
+    </data>
+    <data name="PricingDescription" xml:space="preserve">
+        <value>Brightlane-abonnementer fra 12 € pr. bruger om måneden ved årlig fakturering. Priser i euro, dollars eller pund, 14 dages gratis prøveperiode og alle abonnementer sammenlignet side om side.</value>
+    </data>
+    <data name="PricingTitle" xml:space="preserve">
+        <value>Én pris pr. bruger. Betal månedligt, eller spar 20 % årligt.</value>
+    </data>
+    <data name="PricingLede" xml:space="preserve">
+        <value>Alle abonnementer har et ubegrænset antal kontakter og handler, desktop- og mobilappene og synkronisering af e-mail og kalender. Prøv Business gratis i 14 dage, før du vælger.</value>
+    </data>
+    <data name="PlansTitle" xml:space="preserve">
+        <value>Abonnementer</value>
+    </data>
+    <data name="BillingLabel" xml:space="preserve">
+        <value>Fakturering</value>
+    </data>
+    <data name="BillingMonthly" xml:space="preserve">
+        <value>Månedligt</value>
+    </data>
+    <data name="BillingYearly" xml:space="preserve">
+        <value>Årligt</value>
+    </data>
+    <data name="BillingSave" xml:space="preserve">
+        <value>spar {0} %</value>
+    </data>
+    <data name="CurrencyLabel" xml:space="preserve">
+        <value>Valuta</value>
+    </data>
+    <data name="CurrencyEUR" xml:space="preserve">
+        <value>Euro</value>
+    </data>
+    <data name="CurrencyUSD" xml:space="preserve">
+        <value>Amerikanske dollars</value>
+    </data>
+    <data name="CurrencyGBP" xml:space="preserve">
+        <value>Britiske pund</value>
+    </data>
+    <data name="PriceEUR" xml:space="preserve">
+        <value>{0} €</value>
+    </data>
+    <data name="PriceUSD" xml:space="preserve">
+        <value>{0} $</value>
+    </data>
+    <data name="PriceGBP" xml:space="preserve">
+        <value>{0} £</value>
+    </data>
+    <data name="PlanPopular" xml:space="preserve">
+        <value>De fleste teams vælger dette</value>
+    </data>
+    <data name="PlanCustom" xml:space="preserve">
+        <value>Efter aftale</value>
+    </data>
+    <data name="PlanEnterpriseBilling" xml:space="preserve">
+        <value>Fra 50 brugere, på en årlig kontrakt med fakturering</value>
+    </data>
+    <data name="PerSeatMonth" xml:space="preserve">
+        <value>pr. bruger om måneden</value>
+    </data>
+    <data name="BilledYearly" xml:space="preserve">
+        <value>{0} pr. bruger, faktureres én gang om året.</value>
+    </data>
+    <data name="YearSaving" xml:space="preserve">
+        <value>Du sparer {0} pr. bruger ({1} %).</value>
+    </data>
+    <data name="BilledMonthly" xml:space="preserve">
+        <value>Faktureres hver måned. Opsig når som helst.</value>
+    </data>
+    <data name="PlanTrial" xml:space="preserve">
+        <value>Start gratis prøveperiode</value>
+    </data>
+    <data name="CurrencyNote" xml:space="preserve">
+        <value>Priserne fastsættes i euro. Priser i dollars og pund følger en fast kurs (1 EUR = 1,16 USD = 0,84 GBP, som gennemgås hver januar) og afrundes til nærmeste 50 cent eller pence. Årsprisen er månedsprisen minus 20 % i alle valutaer. Priserne er ekskl. moms og sales tax, som lægges til, hvor det er relevant.</value>
+    </data>
+    <data name="PlanStarter" xml:space="preserve">
+        <value>Starter</value>
+    </data>
+    <data name="PlanStarterSummary" xml:space="preserve">
+        <value>Til et første salgsteam på op til 10 personer.</value>
+    </data>
+    <data name="PlanStarterFeature1" xml:space="preserve">
+        <value>1 pipeline, ubegrænset antal handler</value>
+    </data>
+    <data name="PlanStarterFeature2" xml:space="preserve">
+        <value>Synkronisering af e-mail og kalender</value>
+    </data>
+    <data name="PlanStarterFeature3" xml:space="preserve">
+        <value>Vægtet prognose</value>
+    </data>
+    <data name="PlanStarterFeature4" xml:space="preserve">
+        <value>Desktop- og mobilapps</value>
+    </data>
+    <data name="PlanTeam" xml:space="preserve">
+        <value>Team</value>
+    </data>
+    <data name="PlanTeamSummary" xml:space="preserve">
+        <value>Til et salgsteam på op til 50, der sælger mere end én ting.</value>
+    </data>
+    <data name="PlanTeamFeature1" xml:space="preserve">
+        <value>5 pipelines, produkter og prislister</value>
+    </data>
+    <data name="PlanTeamFeature2" xml:space="preserve">
+        <value>Prognose pr. sælger, med justeringer</value>
+    </data>
+    <data name="PlanTeamFeature3" xml:space="preserve">
+        <value>20 workflow-automatiseringer</value>
+    </data>
+    <data name="PlanTeamFeature4" xml:space="preserve">
+        <value>E-mailskabeloner og links til mødebooking</value>
+    </data>
+    <data name="PlanBusiness" xml:space="preserve">
+        <value>Business</value>
+    </data>
+    <data name="PlanBusinessSummary" xml:space="preserve">
+        <value>Til flere teams under én konto, op til 50 brugere.</value>
+    </data>
+    <data name="PlanBusinessFeature1" xml:space="preserve">
+        <value>20 pipelines, rettigheder pr. team</value>
+    </data>
+    <data name="PlanBusinessFeature2" xml:space="preserve">
+        <value>SAML single sign-on og SCIM</value>
+    </data>
+    <data name="PlanBusinessFeature3" xml:space="preserve">
+        <value>Planlagte rapporter og en sandbox</value>
+    </data>
+    <data name="PlanBusinessFeature4" xml:space="preserve">
+        <value>Svar inden for 4 arbejdstimer</value>
+    </data>
+    <data name="PlanEnterprise" xml:space="preserve">
+        <value>Enterprise</value>
+    </data>
+    <data name="PlanEnterpriseSummary" xml:space="preserve">
+        <value>Til 50 brugere eller flere, eller til en kontrakt, jeres advokater har skrevet.</value>
+    </data>
+    <data name="PlanEnterpriseFeature1" xml:space="preserve">
+        <value>Alt i Business</value>
+    </data>
+    <data name="PlanEnterpriseFeature2" xml:space="preserve">
+        <value>Revisionslog og en SLA på 99,9 % oppetid</value>
+    </data>
+    <data name="PlanEnterpriseFeature3" xml:space="preserve">
+        <value>En fast kundeansvarlig</value>
+    </data>
+    <data name="PlanEnterpriseFeature4" xml:space="preserve">
+        <value>Svar inden for en time, døgnet rundt</value>
+    </data>
+    <data name="TrialEyebrow" xml:space="preserve">
+        <value>Den gratis prøveperiode</value>
+    </data>
+    <data name="TrialTitle" xml:space="preserve">
+        <value>14 dage med Business, og hvad der sker bagefter</value>
+    </data>
+    <data name="TrialLede" xml:space="preserve">
+        <value>Hele teamet kan prøve alt med jeres rigtige data. Intet betalingskort, intet salgsopkald og ingen overraskelser, når den slutter.</value>
+    </data>
+    <data name="Trial1Day" xml:space="preserve">
+        <value>Dag 1</value>
+    </data>
+    <data name="Trial1Title" xml:space="preserve">
+        <value>Alt i Business, for op til 50 personer</value>
+    </data>
+    <data name="Trial1Body" xml:space="preserve">
+        <value>Importér dit regneark, forbind mailbokse, og invitér teamet. Intet beder om et betalingskort.</value>
+    </data>
+    <data name="Trial2Day" xml:space="preserve">
+        <value>Dag 10</value>
+    </data>
+    <data name="Trial2Title" xml:space="preserve">
+        <value>En påmindelse om det, I har bygget</value>
+    </data>
+    <data name="Trial2Body" xml:space="preserve">
+        <value>Kontoejeren får én e-mail: hvor mange handler, personer og pipelines der er sat op, og hvilket abonnement der passer til dem.</value>
+    </data>
+    <data name="Trial3Day" xml:space="preserve">
+        <value>Dag 14</value>
+    </data>
+    <data name="Trial3Title" xml:space="preserve">
+        <value>Vælg et abonnement, og behold alt</value>
+    </data>
+    <data name="Trial3Body" xml:space="preserve">
+        <value>Vælg et abonnement, og betal med betalingskort, eller bed om en faktura. Dine data, indstillinger og historik forbliver præcis, som de er.</value>
+    </data>
+    <data name="Trial4Day" xml:space="preserve">
+        <value>Dag 15</value>
+    </data>
+    <data name="Trial4Title" xml:space="preserve">
+        <value>Intet abonnement endnu? Kun læseadgang</value>
+    </data>
+    <data name="Trial4Body" xml:space="preserve">
+        <value>Kontoen sættes på pause: Alle kan stadig se og eksportere, men ingen kan redigere. Når du vælger et abonnement, er kontoen aktiv igen med det samme.</value>
+    </data>
+    <data name="Trial5Day" xml:space="preserve">
+        <value>Dag 75</value>
+    </data>
+    <data name="Trial5Title" xml:space="preserve">
+        <value>Slettet, efter en advarsel</value>
+    </data>
+    <data name="Trial5Body" xml:space="preserve">
+        <value>Tres dage senere sletter vi kontoen og dens data. Ejeren får en e-mail en uge før med et link til at eksportere det hele.</value>
+    </data>
+    <data name="MatrixEyebrow" xml:space="preserve">
+        <value>Sammenligning af abonnementer</value>
+    </data>
+    <data name="MatrixTitle" xml:space="preserve">
+        <value>Alle abonnementer, alle funktioner</value>
+    </data>
+    <data name="MatrixPick" xml:space="preserve">
+        <value>Vis abonnementet</value>
+    </data>
+    <data name="MatrixIncluded" xml:space="preserve">
+        <value>Inkluderet</value>
+    </data>
+    <data name="MatrixExcluded" xml:space="preserve">
+        <value>Ikke inkluderet</value>
+    </data>
+    <data name="MatrixUnlimited" xml:space="preserve">
+        <value>Ubegrænset</value>
+    </data>
+    <data name="MatrixGroupPipeline" xml:space="preserve">
+        <value>Pipeline og handler</value>
+    </data>
+    <data name="MatrixPipelines" xml:space="preserve">
+        <value>Pipelines</value>
+    </data>
+    <data name="MatrixContacts" xml:space="preserve">
+        <value>Kontakter og handler</value>
+    </data>
+    <data name="MatrixCustomFields" xml:space="preserve">
+        <value>Brugerdefinerede felter</value>
+    </data>
+    <data name="MatrixProducts" xml:space="preserve">
+        <value>Produkter og prislister</value>
+    </data>
+    <data name="MatrixGroupEmail" xml:space="preserve">
+        <value>E-mail og kalender</value>
+    </data>
+    <data name="MatrixSync" xml:space="preserve">
+        <value>Tovejssynkronisering af e-mail og kalender</value>
+    </data>
+    <data name="MatrixTemplates" xml:space="preserve">
+        <value>E-mailskabeloner</value>
+    </data>
+    <data name="MatrixScheduling" xml:space="preserve">
+        <value>Links til mødebooking</value>
+    </data>
+    <data name="MatrixGroupForecast" xml:space="preserve">
+        <value>Prognose og rapporter</value>
+    </data>
+    <data name="MatrixWeighted" xml:space="preserve">
+        <value>Vægtet prognose</value>
+    </data>
+    <data name="MatrixAdjust" xml:space="preserve">
+        <value>Prognose pr. sælger, med justeringer</value>
+    </data>
+    <data name="MatrixReports" xml:space="preserve">
+        <value>Gemte rapporter</value>
+    </data>
+    <data name="MatrixScheduled" xml:space="preserve">
+        <value>Planlagte rapportmails</value>
+    </data>
+    <data name="MatrixGroupAutomation" xml:space="preserve">
+        <value>Automatisering</value>
+    </data>
+    <data name="MatrixReminders" xml:space="preserve">
+        <value>Påmindelser om opfølgning</value>
+    </data>
+    <data name="MatrixWorkflows" xml:space="preserve">
+        <value>Workflow-automatiseringer</value>
+    </data>
+    <data name="MatrixApi" xml:space="preserve">
+        <value>API og webhooks</value>
+    </data>
+    <data name="MatrixGroupAdmin" xml:space="preserve">
+        <value>Administration og sikkerhed</value>
+    </data>
+    <data name="MatrixTwoFactor" xml:space="preserve">
+        <value>Totrinsbekræftelse</value>
+    </data>
+    <data name="MatrixTeams" xml:space="preserve">
+        <value>Rettigheder pr. team</value>
+    </data>
+    <data name="MatrixSso" xml:space="preserve">
+        <value>SAML single sign-on og SCIM</value>
+    </data>
+    <data name="MatrixSandbox" xml:space="preserve">
+        <value>Sandbox-konto</value>
+    </data>
+    <data name="MatrixAudit" xml:space="preserve">
+        <value>Revisionslog</value>
+    </data>
+    <data name="MatrixGroupSupport" xml:space="preserve">
+        <value>Support</value>
+    </data>
+    <data name="MatrixResponse" xml:space="preserve">
+        <value>Svar inden for</value>
+    </data>
+    <data name="MatrixResponseStarter" xml:space="preserve">
+        <value>2 arbejdsdage</value>
+    </data>
+    <data name="MatrixResponseTeam" xml:space="preserve">
+        <value>1 arbejdsdag</value>
+    </data>
+    <data name="MatrixResponseBusiness" xml:space="preserve">
+        <value>4 arbejdstimer</value>
+    </data>
+    <data name="MatrixResponseEnterprise" xml:space="preserve">
+        <value>1 time, døgnet rundt</value>
+    </data>
+    <data name="MatrixOnboarding" xml:space="preserve">
+        <value>Onboarding</value>
+    </data>
+    <data name="MatrixOnboardingSelf" xml:space="preserve">
+        <value>Guides og videoer</value>
+    </data>
+    <data name="MatrixOnboardingSessions" xml:space="preserve">
+        <value>To live-sessioner</value>
+    </data>
+    <data name="MatrixOnboardingManager" xml:space="preserve">
+        <value>Fast kundeansvarlig</value>
+    </data>
+    <data name="MatrixSla" xml:space="preserve">
+        <value>Oppetidsgaranti (SLA)</value>
+    </data>
+    <data name="EnterpriseTitle" xml:space="preserve">
+        <value>Mere end 50 brugere, eller en lang liste fra IT?</value>
+    </data>
+    <data name="EnterpriseBody" xml:space="preserve">
+        <value>Enterprise er Business med det papirarbejde, store virksomheder har brug for: en kontrakt, I kan forhandle, fakturaer i stedet for betalingskort og en person hos Brightlane, der kender jeres konto ved navn.</value>
+    </data>
+    <data name="Enterprise1" xml:space="preserve">
+        <value>SAML single sign-on, SCIM og rettigheder helt ned til det enkelte felt</value>
+    </data>
+    <data name="Enterprise2" xml:space="preserve">
+        <value>En revisionslog over hver ændring, som gemmes i syv år</value>
+    </data>
+    <data name="Enterprise3" xml:space="preserve">
+        <value>Jeres egne kontraktvilkår, gennemgang af databehandleraftalen og årlig fakturering</value>
+    </data>
+    <data name="Enterprise4" xml:space="preserve">
+        <value>En SLA på 99,9 % oppetid med servicekreditter</value>
+    </data>
+    <data name="Enterprise5" xml:space="preserve">
+        <value>En fast kundeansvarlig og svar inden for en time, dag og nat</value>
+    </data>
+    <data name="BillingFaqEyebrow" xml:space="preserve">
+        <value>Fakturering</value>
+    </data>
+    <data name="BillingFaqTitle" xml:space="preserve">
+        <value>Spørgsmål om betaling</value>
+    </data>
+    <data name="BillingFaqLede" xml:space="preserve">
+        <value>Har du andre spørgsmål, så spørg chatten, eller skriv til salg.</value>
+    </data>
+    <data name="BillingFaq1Question" xml:space="preserve">
+        <value>Hvad tæller som en bruger?</value>
+    </data>
+    <data name="BillingFaq1Answer" xml:space="preserve">
+        <value>Alle, der logger ind for at redigere: sælgere, ledere og administratorer. Brugere med kun læseadgang er gratis, op til det dobbelte af dit antal brugere.</value>
+    </data>
+    <data name="BillingFaq2Question" xml:space="preserve">
+        <value>Kan vi tilføje eller fjerne brugere senere?</value>
+    </data>
+    <data name="BillingFaq2Answer" xml:space="preserve">
+        <value>Tilføj brugere når som helst, og betal kun for resten af den aktuelle måned eller det aktuelle år. Fjern brugere ved din næste fornyelse.</value>
+    </data>
+    <data name="BillingFaq3Question" xml:space="preserve">
+        <value>Hvordan kan vi betale?</value>
+    </data>
+    <data name="BillingFaq3Answer" xml:space="preserve">
+        <value>Med betalingskort på alle abonnementer og med SEPA-direkte debitering i euroområdet. Årsabonnementer med 20 brugere eller flere kan betale via bankoverførsel mod faktura.</value>
+    </data>
+    <data name="BillingFaq4Question" xml:space="preserve">
+        <value>Er moms inkluderet i jeres priser?</value>
+    </data>
+    <data name="BillingFaq4Answer" xml:space="preserve">
+        <value>Nej. Moms eller sales tax lægges til ved betalingen, hvor det er relevant. Virksomheder i EU, der giver os et gyldigt momsnummer, faktureres uden moms efter reglerne om omvendt betalingspligt.</value>
+    </data>
+    <data name="BillingFaq5Question" xml:space="preserve">
+        <value>Hvad sker der, hvis vi opsiger?</value>
+    </data>
+    <data name="BillingFaq5Answer" xml:space="preserve">
+        <value>Månedsabonnementer stopper ved udgangen af den måned, du opsiger i. Årsabonnementer løber til udgangen af det år, du har betalt for. Du kan eksportere alt når som helst, både før og efter.</value>
+    </data>
+    <data name="BillingFaq6Question" xml:space="preserve">
+        <value>Har I rabat til nonprofitorganisationer?</value>
+    </data>
+    <data name="BillingFaq6Answer" xml:space="preserve">
+        <value>Ja: 30 % rabat på alle abonnementer for registrerede nonprofitorganisationer og skoler. Skriv til sales@brightlane.example med jeres registrering.</value>
+    </data>
+    <data name="SheetsPageTitle" xml:space="preserve">
+        <value>Brightlane eller et regneark? En ærlig sammenligning | Brightlane</value>
+    </data>
+    <data name="SheetsDescription" xml:space="preserve">
+        <value>Hvor et regneark stadig er det bedste værktøj til din pipeline, hvor det begynder at koste dig handler, og fire tegn på, at dit team har nået vendepunktet.</value>
+    </data>
+    <data name="SheetsEyebrow" xml:space="preserve">
+        <value>Brightlane vs. regneark</value>
+    </data>
+    <data name="SheetsTitle" xml:space="preserve">
+        <value>Brightlane eller et regneark? En ærlig sammenligning.</value>
+    </data>
+    <data name="SheetsLede" xml:space="preserve">
+        <value>De fleste teams starter deres pipeline i et regneark, og i en periode er det det rigtige værktøj. Her kan du se, hvor det fortsat er det bedste valg, hvor det begynder at koste dig handler, og hvordan du finder ud af, hvilken side af grænsen dit team er på.</value>
+    </data>
+    <data name="SheetsArtNote" xml:space="preserve">
+        <value>To personer redigerede række 3 samtidig. Den ene vandt.</value>
+    </data>
+    <data name="SheetsArtFriday" xml:space="preserve">
+        <value>Fre?</value>
+    </data>
+    <data name="SheetsWinsTitle" xml:space="preserve">
+        <value>Hvor et regneark vinder</value>
+    </data>
+    <data name="Win1Title" xml:space="preserve">
+        <value>Det er allerede betalt</value>
+    </data>
+    <data name="Win1Body" xml:space="preserve">
+        <value>Det følger med din kontorpakke, og ingen har brug for et nyt login.</value>
+    </data>
+    <data name="Win2Title" xml:space="preserve">
+        <value>Lige den form, du vil have</value>
+    </data>
+    <data name="Win2Body" xml:space="preserve">
+        <value>En ny kolonne tager fem sekunder. I Brightlane tager et brugerdefineret felt et minut og en administrator.</value>
+    </data>
+    <data name="Win3Title" xml:space="preserve">
+        <value>Alle kender det</value>
+    </data>
+    <data name="Win3Body" xml:space="preserve">
+        <value>Ingen oplæring overhovedet. De fleste sælgere skal bruge omkring en time på at finde rundt i Brightlane.</value>
+    </data>
+    <data name="Win4Title" xml:space="preserve">
+        <value>Formler til alt</value>
+    </data>
+    <data name="Win4Body" xml:space="preserve">
+        <value>Hvis din provisionsmodel er en formel, kan et regneark klare den. Brightlanes rapporter kan ikke lave vilkårlige beregninger.</value>
+    </data>
+    <data name="SheetsCostsTitle" xml:space="preserve">
+        <value>Hvor det begynder at koste dig</value>
+    </data>
+    <data name="Cost1Title" xml:space="preserve">
+        <value>To personer, én række</value>
+    </data>
+    <data name="Cost1Body" xml:space="preserve">
+        <value>Når to sælgere redigerer den samme handel, vinder den, der gemmer sidst. Brightlane gemmer hver ændring med navn og tidspunkt.</value>
+    </data>
+    <data name="Cost2Title" xml:space="preserve">
+        <value>Opfølgning lever i folks hoveder</value>
+    </data>
+    <data name="Cost2Body" xml:space="preserve">
+        <value>Et regneark minder ingen om noget. Brightlane giver hver handel et næste skridt og viser de handler, der ikke har et.</value>
+    </data>
+    <data name="Cost3Title" xml:space="preserve">
+        <value>Prognosen er en formel</value>
+    </data>
+    <data name="Cost3Body" xml:space="preserve">
+        <value>Den virker, indtil nogen sorterer én kolonne og ikke de andre, og ingen opdager det, før kvartalet er slut.</value>
+    </data>
+    <data name="Cost4Title" xml:space="preserve">
+        <value>E-mails bliver i indbakkerne</value>
+    </data>
+    <data name="Cost4Body" xml:space="preserve">
+        <value>Historikken for en handel ligger i én sælgers mailboks. Når vedkommende stopper, forsvinder den med.</value>
+    </data>
+    <data name="Cost5Title" xml:space="preserve">
+        <value>På en telefon er det besværligt</value>
+    </data>
+    <data name="Cost5Body" xml:space="preserve">
+        <value>At opdatere et ark med 30 kolonner på en telefon efter et møde er den opdatering, der sjældent bliver til noget.</value>
+    </data>
+    <data name="SheetsTableEyebrow" xml:space="preserve">
+        <value>Side om side</value>
+    </data>
+    <data name="SheetsTableTitle" xml:space="preserve">
+        <value>Ti spørgsmål, besvaret for begge</value>
+    </data>
+    <data name="SheetsBetter" xml:space="preserve">
+        <value>Bedst her</value>
+    </data>
+    <data name="Side1" xml:space="preserve">
+        <value>Pris</value>
+    </data>
+    <data name="Side1Sheet" xml:space="preserve">
+        <value>Intet ekstra</value>
+    </data>
+    <data name="Side1Us" xml:space="preserve">
+        <value>Fra 12 € pr. bruger om måneden ved årlig fakturering</value>
+    </data>
+    <data name="Side2" xml:space="preserve">
+        <value>Opsætning</value>
+    </data>
+    <data name="Side2Sheet" xml:space="preserve">
+        <value>Åbn en fil</value>
+    </data>
+    <data name="Side2Us" xml:space="preserve">
+        <value>En eftermiddag: importér, invitér, forbind e-mail</value>
+    </data>
+    <data name="Side3" xml:space="preserve">
+        <value>At lære det</value>
+    </data>
+    <data name="Side3Sheet" xml:space="preserve">
+        <value>Alle kender det allerede</value>
+    </data>
+    <data name="Side3Us" xml:space="preserve">
+        <value>Omkring en time pr. sælger</value>
+    </data>
+    <data name="Side4" xml:space="preserve">
+        <value>Flere, der redigerer</value>
+    </data>
+    <data name="Side4Sheet" xml:space="preserve">
+        <value>Den sidste, der gemmer, vinder</value>
+    </data>
+    <data name="Side4Us" xml:space="preserve">
+        <value>Hver ændring gemmes, med hvem og hvornår</value>
+    </data>
+    <data name="Side5" xml:space="preserve">
+        <value>Påmindelser</value>
+    </data>
+    <data name="Side5Sheet" xml:space="preserve">
+        <value>Ingen</value>
+    </data>
+    <data name="Side5Us" xml:space="preserve">
+        <value>Et næste skridt på hver handel, via e-mail og telefon</value>
+    </data>
+    <data name="Side6" xml:space="preserve">
+        <value>E-mails og møder</value>
+    </data>
+    <data name="Side6Sheet" xml:space="preserve">
+        <value>Kopieret ind i hånden</value>
+    </data>
+    <data name="Side6Us" xml:space="preserve">
+        <value>Arkiveret automatisk på handlen</value>
+    </data>
+    <data name="Side7" xml:space="preserve">
+        <value>Prognose</value>
+    </data>
+    <data name="Side7Sheet" xml:space="preserve">
+        <value>En formel, du vedligeholder</value>
+    </data>
+    <data name="Side7Us" xml:space="preserve">
+        <value>Vægtet, opdateret når handler flytter sig</value>
+    </data>
+    <data name="Side8" xml:space="preserve">
+        <value>Hvem ser hvad</value>
+    </data>
+    <data name="Side8Sheet" xml:space="preserve">
+        <value>Alt eller intet</value>
+    </data>
+    <data name="Side8Us" xml:space="preserve">
+        <value>Rettigheder pr. team på Business</value>
+    </data>
+    <data name="Side9" xml:space="preserve">
+        <value>Uden forbindelse</value>
+    </data>
+    <data name="Side9Sheet" xml:space="preserve">
+        <value>Virker offline i et skrivebordsprogram</value>
+    </data>
+    <data name="Side9Us" xml:space="preserve">
+        <value>Mobilappene virker offline og synkroniserer senere</value>
+    </data>
+    <data name="Side10" xml:space="preserve">
+        <value>Egne kolonner</value>
+    </data>
+    <data name="Side10Sheet" xml:space="preserve">
+        <value>Enhver kolonne, på få sekunder</value>
+    </data>
+    <data name="Side10Us" xml:space="preserve">
+        <value>Brugerdefinerede felter, sat op af en administrator</value>
+    </data>
+    <data name="TippingEyebrow" xml:space="preserve">
+        <value>Vendepunktet</value>
+    </data>
+    <data name="TippingTitle" xml:space="preserve">
+        <value>Fire tegn på, at det er tid til at skifte</value>
+    </data>
+    <data name="TippingLede" xml:space="preserve">
+        <value>Sæt kryds ved dem, der passer på dit team. Ét alene er normalt. Ved to eller flere koster regnearket dig mere, end det sparer.</value>
+    </data>
+    <data name="TippingLegend" xml:space="preserve">
+        <value>I vores team</value>
+    </data>
+    <data name="Sign1" xml:space="preserve">
+        <value>Mere end tre personer opdaterer pipelinen</value>
+    </data>
+    <data name="Sign2" xml:space="preserve">
+        <value>Vi har mere end 50 åbne handler ad gangen</value>
+    </data>
+    <data name="Sign3" xml:space="preserve">
+        <value>En handel kølede af, fordi ingen fulgte op</value>
+    </data>
+    <data name="Sign4" xml:space="preserve">
+        <value>Nogen bruger en eftermiddag om ugen på at rette i arket</value>
+    </data>
+    <data name="TippingCount" xml:space="preserve">
+        <value>{0} af {1}</value>
+    </data>
+    <data name="TippingStay" xml:space="preserve">
+        <value>Dit regneark er fint indtil videre. Kom tilbage, når det ikke er.</value>
+    </data>
+    <data name="TippingTime" xml:space="preserve">
+        <value>Det er nok på tide. Prøveperioden er gratis, og dit regneark kommer med.</value>
+    </data>
+    <data name="MoveEyebrow" xml:space="preserve">
+        <value>Når du skifter</value>
+    </data>
+    <data name="MoveTitle" xml:space="preserve">
+        <value>Dit regneark bliver til din pipeline på omkring ti minutter</value>
+    </data>
+    <data name="MoveLede" xml:space="preserve">
+        <value>Det gælder et ark med 5.000 rækker. Selve filen forbliver præcis, som den var, så intet går tabt, hvis du skifter mening.</value>
+    </data>
+    <data name="Move1Title" xml:space="preserve">
+        <value>Upload filen</value>
+    </data>
+    <data name="Move1Body" xml:space="preserve">
+        <value>CSV eller XLSX, direkte fra dit drev eller eksporteret fra dit ark.</value>
+    </data>
+    <data name="Move2Title" xml:space="preserve">
+        <value>Tjek kolonnerne</value>
+    </data>
+    <data name="Move2Body" xml:space="preserve">
+        <value>Brightlane gætter, hvilken kolonne der er hvilken. Du retter de få, den tager fejl af.</value>
+    </data>
+    <data name="Move3Title" xml:space="preserve">
+        <value>Gennemgå dubletterne, og importér</value>
+    </data>
+    <data name="Move3Body" xml:space="preserve">
+        <value>Virksomheder og personer, der optræder to gange, vises side om side, så du kan vælge, hvad der skal beholdes.</value>
+    </data>
+    <data name="MappingLabel" xml:space="preserve">
+        <value>Matchning af kolonner under en import: fem kolonner fra regnearket matchet med felter i Brightlane, fire af dem gættet automatisk.</value>
+    </data>
+    <data name="MappingFrom" xml:space="preserve">
+        <value>Din kolonne</value>
+    </data>
+    <data name="MappingTo" xml:space="preserve">
+        <value>Felt i Brightlane</value>
+    </data>
+    <data name="MapFrom1" xml:space="preserve">
+        <value>Virksomhed</value>
+    </data>
+    <data name="MapTo1" xml:space="preserve">
+        <value>Organisation</value>
+    </data>
+    <data name="MapFrom2" xml:space="preserve">
+        <value>Beløb (€)</value>
+    </data>
+    <data name="MapTo2" xml:space="preserve">
+        <value>Handelsværdi</value>
+    </data>
+    <data name="MapFrom3" xml:space="preserve">
+        <value>Fase</value>
+    </data>
+    <data name="MapTo3" xml:space="preserve">
+        <value>Pipelinefase</value>
+    </data>
+    <data name="MapFrom4" xml:space="preserve">
+        <value>Ring tilbage?</value>
+    </data>
+    <data name="MapTo4" xml:space="preserve">
+        <value>Dato for næste skridt</value>
+    </data>
+    <data name="MapFrom5" xml:space="preserve">
+        <value>Ejer</value>
+    </data>
+    <data name="MapTo5" xml:space="preserve">
+        <value>Ejer af handlen</value>
+    </data>
+    <data name="MappingGuessed" xml:space="preserve">
+        <value>gættet</value>
+    </data>
+    <data name="MappingDuplicates" xml:space="preserve">
+        <value>12 mulige dubletter fundet. Gennemgå dem, før du importerer.</value>
+    </data>
+    <data name="SheetsCtaTitle" xml:space="preserve">
+        <value>Tag regnearket med. Og behold det.</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>Om Brightlane</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Brightlane laver et CRM til salgsteams, der er for store til et regneark og for små til et CRM-projekt. 46 personer i Dublin og Lissabon.</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>Vi laver et CRM til salgsteams, der er for store til et regneark og for små til et CRM-projekt. Vi er 46 i Dublin og Lissabon og arbejder for 1.400 af den slags teams.</value>
+    </data>
+    <data name="AboutFactsLabel" xml:space="preserve">
+        <value>Brightlane kort fortalt</value>
+    </data>
+    <data name="Fact1Value" xml:space="preserve">
+        <value>2019</value>
+    </data>
+    <data name="Fact1Label" xml:space="preserve">
+        <value>grundlagt i Dublin</value>
+    </data>
+    <data name="Fact2Value" xml:space="preserve">
+        <value>46</value>
+    </data>
+    <data name="Fact2Label" xml:space="preserve">
+        <value>personer i Dublin og Lissabon</value>
+    </data>
+    <data name="Fact3Value" xml:space="preserve">
+        <value>1.400</value>
+    </data>
+    <data name="Fact3Label" xml:space="preserve">
+        <value>kundeteams i 38 lande</value>
+    </data>
+    <data name="Fact4Value" xml:space="preserve">
+        <value>2023</value>
+    </data>
+    <data name="Fact4Label" xml:space="preserve">
+        <value>med overskud siden da, finansieret af kunderne</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>Hvorfor vi byggede det</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>Aoife Brennan stod for salget i en logistiksoftwarevirksomhed med 11 sælgere. Deres CRM var købt til en salgsafdeling på 400 personer. Det krævede en administrator på fuld tid at holde det kørende, og teamet havde alligevel deres rigtige pipeline i et regneark.</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>I 2019 byggede hun og Tomás Ferreira, en ingeniør fra samme virksomhed, det værktøj, de selv havde ønsket sig: én tavle, en prognose, der selv regner, og intet, der kræver en administrator. Seks teams blandt Aoifes tidligere kunder prøvede det først.</value>
+    </data>
+    <data name="StoryBody3" xml:space="preserve">
+        <value>Vi stiller stadig hvert nyt team det spørgsmål, vi stillede de seks: Hvad kunne jeres regneark, som vi ikke kan? Svarene står på vores roadmap og på vores sammenligningsside.</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>Nogle af folkene bag</value>
+    </data>
+    <data name="Team1Name" xml:space="preserve">
+        <value>Aoife Brennan</value>
+    </data>
+    <data name="Team1Role" xml:space="preserve">
+        <value>Medstifter og CEO</value>
+    </data>
+    <data name="Team1Place" xml:space="preserve">
+        <value>Dublin</value>
+    </data>
+    <data name="Team2Name" xml:space="preserve">
+        <value>Tomás Ferreira</value>
+    </data>
+    <data name="Team2Role" xml:space="preserve">
+        <value>Medstifter og CTO</value>
+    </data>
+    <data name="Team2Place" xml:space="preserve">
+        <value>Lissabon</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Funmi Adeyemi</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>Leder af Customer Success</value>
+    </data>
+    <data name="Team3Place" xml:space="preserve">
+        <value>Dublin</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Kenji Watanabe</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>Ledende designer</value>
+    </data>
+    <data name="Team4Place" xml:space="preserve">
+        <value>Lissabon</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>Tal med os</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>Spørgsmål om abonnementer, en prøveperiode eller en kontrakt går til salg. Alt andet går til den generelle adresse, og et menneske svarer inden for en arbejdsdag.</value>
+    </data>
+    <data name="CompanyTitle" xml:space="preserve">
+        <value>Virksomhedsoplysninger</value>
+    </data>
+    <data name="CompanyLisbon" xml:space="preserve">
+        <value>Kontoret i Lissabon</value>
+    </data>
+    <data name="CompanyLisbonAddress" xml:space="preserve">
+        <value>Rua da Prata 80, 1100-420 Lisbon, Portugal</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>Denne handel faldt ud af pipelinen</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>Siden er ikke der, hvor linket sagde, den ville være. Den kan være flyttet, eller der er en tastefejl i adressen. Din pipeline har det fint.</value>
+    </data>
+    <data name="NotFoundPricing" xml:space="preserve">
+        <value>Se priser</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>B2B-software</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>Et CRM til små salgsteams, live på web, Windows, Mac, iPhone og Android: en pipeline, du kan flytte rundt i, abonnementer i tre valutaer og en ærlig sammenligning med regneark.</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>Pipeline øverst på siden</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>Priser i 3 valutaer</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>Sammenligningsside</value>
+    </data>
+    <data name="Milestone1Year" xml:space="preserve">
+        <value>2019</value>
+    </data>
+    <data name="Milestone1" xml:space="preserve">
+        <value>Seks teams prøver den første version</value>
+    </data>
+    <data name="Milestone2Year" xml:space="preserve">
+        <value>2021</value>
+    </data>
+    <data name="Milestone2" xml:space="preserve">
+        <value>Kontoret i Lissabon åbner</value>
+    </data>
+    <data name="Milestone3Year" xml:space="preserve">
+        <value>2023</value>
+    </data>
+    <data name="Milestone3" xml:space="preserve">
+        <value>Overskud uden eksterne investorer</value>
+    </data>
+    <data name="Milestone4Year" xml:space="preserve">
+        <value>2026</value>
+    </data>
+    <data name="Milestone4" xml:space="preserve">
+        <value>1.400 teams i 38 lande</value>
+    </data>
+</root>

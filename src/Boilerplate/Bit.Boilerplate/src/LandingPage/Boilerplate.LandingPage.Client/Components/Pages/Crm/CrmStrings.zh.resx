@@ -1,0 +1,1461 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Brightlane：为 5 到 50 人的 B2B 销售团队打造的 CRM</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>销售管道、电子邮件、日历，以及在商机变动的那一刻就更新的销售预测。一个下午就能从你的电子表格完成设置，并可免费试用 14 天。</value>
+    </data>
+    <data name="NavProduct" xml:space="preserve">
+        <value>产品</value>
+    </data>
+    <data name="NavCustomers" xml:space="preserve">
+        <value>客户</value>
+    </data>
+    <data name="NavPricing" xml:space="preserve">
+        <value>价格</value>
+    </data>
+    <data name="NavSpreadsheets" xml:space="preserve">
+        <value>对比电子表格</value>
+    </data>
+    <data name="NavTrial" xml:space="preserve">
+        <value>开始免费试用</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>为 5 到 50 人的 B2B 销售团队打造的 CRM。2019 年起在都柏林和里斯本打造。</value>
+    </data>
+    <data name="FooterHours" xml:space="preserve">
+        <value>支持团队服务时间为周一至周五，爱尔兰时间 08:00 至 18:00。</value>
+    </data>
+    <data name="FooterSpreadsheets" xml:space="preserve">
+        <value>Brightlane 对比电子表格</value>
+    </data>
+    <data name="FooterSecurity" xml:space="preserve">
+        <value>安全与隐私</value>
+    </data>
+    <data name="FooterApps" xml:space="preserve">
+        <value>桌面和手机应用</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>12 个人用要多少钱？</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>可以导入我们的电子表格吗？</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>我们的数据存放在哪里？</value>
+    </data>
+    <data name="ChatTrial" xml:space="preserve">
+        <value>开始免费试用</value>
+    </data>
+    <data name="ChatPerson" xml:space="preserve">
+        <value>更想和真人沟通？发邮件至</value>
+    </data>
+    <data name="HeroEyebrow" xml:space="preserve">
+        <value>为 5 到 50 人的 B2B 团队打造的 CRM</value>
+    </data>
+    <data name="HeroTitle" xml:space="preserve">
+        <value>推进一笔商机，预测随之更新。</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>Brightlane 把团队的商机、邮件和会议放在一块看板上，并帮你算好一份周一早上经得起推敲的销售预测。午饭后导入电子表格，当天下午就能用它开展销售。</value>
+    </data>
+    <data name="HeroTrial" xml:space="preserve">
+        <value>开始 14 天免费试用</value>
+    </data>
+    <data name="HeroPricing" xml:space="preserve">
+        <value>查看价格</value>
+    </data>
+    <data name="HeroFine" xml:space="preserve">
+        <value>无需银行卡。随时可将全部数据导出为 CSV。</value>
+    </data>
+    <data name="DemoCaption" xml:space="preserve">
+        <value>应用中的一条销售管道。用箭头移动商机，或者选中一张卡片后使用方向键。</value>
+    </data>
+    <data name="DemoBoardTitle" xml:space="preserve">
+        <value>本季度销售管道</value>
+    </data>
+    <data name="DemoOpenDeals" xml:space="preserve">
+        <value>{0} 个进行中的商机 · 比荷卢销售团队</value>
+    </data>
+    <data name="DemoForecast" xml:space="preserve">
+        <value>加权预测</value>
+    </data>
+    <data name="DemoTarget" xml:space="preserve">
+        <value>季度目标 {1} 的 {0}</value>
+    </data>
+    <data name="DemoMoney" xml:space="preserve">
+        <value>€{0}</value>
+    </data>
+    <data name="DemoStageQualified" xml:space="preserve">
+        <value>已确认</value>
+    </data>
+    <data name="DemoStageDemo" xml:space="preserve">
+        <value>演示</value>
+    </data>
+    <data name="DemoStageProposal" xml:space="preserve">
+        <value>提案</value>
+    </data>
+    <data name="DemoStageNegotiation" xml:space="preserve">
+        <value>谈判</value>
+    </data>
+    <data name="DemoStageWon" xml:space="preserve">
+        <value>赢单</value>
+    </data>
+    <data name="DemoProbability" xml:space="preserve">
+        <value>按 {0}% 计入预测</value>
+    </data>
+    <data name="DemoNext1" xml:space="preserve">
+        <value>需求探讨电话，周四</value>
+    </data>
+    <data name="DemoNext2" xml:space="preserve">
+        <value>已约演示，周一 14:00</value>
+    </data>
+    <data name="DemoNext3" xml:space="preserve">
+        <value>发送餐厅案例研究</value>
+    </data>
+    <data name="DemoNext4" xml:space="preserve">
+        <value>提案昨天被打开了两次</value>
+    </data>
+    <data name="DemoNext5" xml:space="preserve">
+        <value>周五跟进</value>
+    </data>
+    <data name="DemoNext6" xml:space="preserve">
+        <value>合同在对方律师手里</value>
+    </data>
+    <data name="DemoNext7" xml:space="preserve">
+        <value>10 月 28 日签约</value>
+    </data>
+    <data name="DemoMoveBack" xml:space="preserve">
+        <value>将 {0} 移回 {1}</value>
+    </data>
+    <data name="DemoMoveForward" xml:space="preserve">
+        <value>将 {0} 移到 {1}</value>
+    </data>
+    <data name="DemoEmptyStage" xml:space="preserve">
+        <value>这里还没有商机</value>
+    </data>
+    <data name="DemoKeyboardHint" xml:space="preserve">
+        <value>提示：选中一张卡片，按 ← 或 → 即可移动。</value>
+    </data>
+    <data name="DemoWonSoFar" xml:space="preserve">
+        <value>本季度迄今赢单 {0}</value>
+    </data>
+    <data name="DemoStatusMoved" xml:space="preserve">
+        <value>{0} 已移到 {1}。预测 {2}。</value>
+    </data>
+    <data name="DemoStatusWon" xml:space="preserve">
+        <value>{0} 已赢单：本季度增加 {1}。</value>
+    </data>
+    <data name="LogosTitle" xml:space="preserve">
+        <value>1,400 个销售团队在 Brightlane 上管理销售管道</value>
+    </data>
+    <data name="StatsTitle" xml:space="preserve">
+        <value>数字里的 Brightlane</value>
+    </data>
+    <data name="Stat1Value" xml:space="preserve">
+        <value>11</value>
+    </data>
+    <data name="Stat1Unit" xml:space="preserve">
+        <value>分钟</value>
+    </data>
+    <data name="Stat1Label" xml:space="preserve">
+        <value>导入一个团队电子表格的中位时间</value>
+    </data>
+    <data name="Stat2Value" xml:space="preserve">
+        <value>4.6</value>
+    </data>
+    <data name="Stat2Unit" xml:space="preserve">
+        <value>小时</value>
+    </data>
+    <data name="Stat2Label" xml:space="preserve">
+        <value>每位销售每周省回的时间，来自我们的客户调查</value>
+    </data>
+    <data name="Stat3Value" xml:space="preserve">
+        <value>38</value>
+    </data>
+    <data name="Stat3Label" xml:space="preserve">
+        <value>个国家有 Brightlane 团队在开展销售</value>
+    </data>
+    <data name="Stat4Value" xml:space="preserve">
+        <value>99.95%</value>
+    </data>
+    <data name="Stat4Label" xml:space="preserve">
+        <value>过去 12 个月的正常运行时间</value>
+    </data>
+    <data name="StatsNote" xml:space="preserve">
+        <value>节省的时间来自 2026 年 9 月对 312 个客户团队的调查。正常运行时间由外部监测服务每分钟测量一次。</value>
+    </data>
+    <data name="ProductEyebrow" xml:space="preserve">
+        <value>功能一览</value>
+    </data>
+    <data name="ProductTitle" xml:space="preserve">
+        <value>销售人员每天都在做的六件事，每件都少点几下</value>
+    </data>
+    <data name="ProductLede" xml:space="preserve">
+        <value>没有要单独购买的模块，也不需要顾问来配置。除非价格页面另有说明，以下所有功能在每个方案中都有。</value>
+    </data>
+    <data name="Cap1Tag" xml:space="preserve">
+        <value>销售管道</value>
+    </data>
+    <data name="Cap1Title" xml:space="preserve">
+        <value>贴合你销售方式的看板</value>
+    </data>
+    <data name="Cap1Body" xml:space="preserve">
+        <value>你的阶段、你的成交概率，每条产品线一块看板。拖动商机，或者用键盘移动它。</value>
+    </data>
+    <data name="Cap1Detail" xml:space="preserve">
+        <value>Business 方案最多 20 条销售管道</value>
+    </data>
+    <data name="Cap2Tag" xml:space="preserve">
+        <value>收件箱</value>
+    </data>
+    <data name="Cap2Title" xml:space="preserve">
+        <value>邮件和会议，自动归档到商机</value>
+    </data>
+    <data name="Cap2Body" xml:space="preserve">
+        <value>连接你的工作邮箱和日历。与联系人的每一封邮件和每一次会议都会归到正确的商机下，无需密送小技巧。</value>
+    </data>
+    <data name="Cap2Detail" xml:space="preserve">
+        <value>Google Workspace、Microsoft 365 或任意 IMAP 服务器</value>
+    </data>
+    <data name="Cap3Tag" xml:space="preserve">
+        <value>预测</value>
+    </data>
+    <data name="Cap3Title" xml:space="preserve">
+        <value>无需任何人重做的预测</value>
+    </data>
+    <data name="Cap3Body" xml:space="preserve">
+        <value>按阶段加权，由负责商机的销售调整，并在每周一 08:00 与上季度进行比较。</value>
+    </data>
+    <data name="Cap3Detail" xml:space="preserve">
+        <value>随商机变动更新，绝不依赖公式</value>
+    </data>
+    <data name="Cap4Tag" xml:space="preserve">
+        <value>跟进</value>
+    </data>
+    <data name="Cap4Title" xml:space="preserve">
+        <value>没有事情只存在某个人的脑子里</value>
+    </data>
+    <data name="Cap4Body" xml:space="preserve">
+        <value>每个商机都有一个带日期的下一步。没有下一步的商机排在周一清单的最前面，确保在站会前补上。</value>
+    </data>
+    <data name="Cap4Detail" xml:space="preserve">
+        <value>通过邮件、手机和桌面提醒</value>
+    </data>
+    <data name="Cap5Tag" xml:space="preserve">
+        <value>报表</value>
+    </data>
+    <data name="Cap5Title" xml:space="preserve">
+        <value>董事会真的会看的报表</value>
+    </data>
+    <data name="Cap5Body" xml:space="preserve">
+        <value>赢单率、销售周期长度和每位销售的收入，可按季度或团队筛选，并以 PDF 或 CSV 发送。</value>
+    </data>
+    <data name="Cap5Detail" xml:space="preserve">
+        <value>Business 方案支持定时发送报表邮件</value>
+    </data>
+    <data name="Cap6Tag" xml:space="preserve">
+        <value>移动端</value>
+    </data>
+    <data name="Cap6Title" xml:space="preserve">
+        <value>走到车旁之前就记好会议</value>
+    </data>
+    <data name="Cap6Body" xml:space="preserve">
+        <value>手机应用点两下就能保存通话记录，在地下停车场也能照常使用，信号恢复后自动同步。</value>
+    </data>
+    <data name="Cap6Detail" xml:space="preserve">
+        <value>iPhone、iPad 和 Android，支持离线</value>
+    </data>
+    <data name="CaseEyebrow" xml:space="preserve">
+        <value>客户故事</value>
+    </data>
+    <data name="CaseTitle" xml:space="preserve">
+        <value>Nordvik 的预测过去全靠猜。上季度误差只有 6%。</value>
+    </data>
+    <data name="CaseBody1" xml:space="preserve">
+        <value>Nordvik Industrial 从哥德堡和奥斯陆向造船厂销售泵和阀门。公司的 22 名销售把销售管道放在一个有 14 个工作表的共享电子表格里，每周五下午都花在更新它上面。</value>
+    </data>
+    <data name="CaseBody2" xml:space="preserve">
+        <value>2026 年 3 月，他们用一周时间迁移到了 Brightlane，起点就是那个电子表格。六个月后，销售主管们的周五改为拜访客户。</value>
+    </data>
+    <data name="CaseQuote" xml:space="preserve">
+        <value>周一例会从争论数字，变成了讨论商机。</value>
+    </data>
+    <data name="CaseQuoteName" xml:space="preserve">
+        <value>Ingrid Saether</value>
+    </data>
+    <data name="CaseQuoteRole" xml:space="preserve">
+        <value>Nordvik Industrial 销售主管</value>
+    </data>
+    <data name="CaseCompany" xml:space="preserve">
+        <value>工业泵和阀门 · 22 名销售</value>
+    </data>
+    <data name="CaseNumber1Value" xml:space="preserve">
+        <value>±6%</value>
+    </data>
+    <data name="CaseNumber1Label" xml:space="preserve">
+        <value>2026 年第三季度的预测误差；之前为 ±27%</value>
+    </data>
+    <data name="CaseNumber2Value" xml:space="preserve">
+        <value>5</value>
+    </data>
+    <data name="CaseNumber2Unit" xml:space="preserve">
+        <value>小时</value>
+    </data>
+    <data name="CaseNumber2Label" xml:space="preserve">
+        <value>每位销售主管每周省回的时间</value>
+    </data>
+    <data name="CaseNumber3Value" xml:space="preserve">
+        <value>21% → 30%</value>
+    </data>
+    <data name="CaseNumber3Label" xml:space="preserve">
+        <value>赢单率，迁移前一个季度与后一个季度对比</value>
+    </data>
+    <data name="CasePeriod" xml:space="preserve">
+        <value>数据来自 Nordvik 自己的报表，2026 年第一季度和第三季度。</value>
+    </data>
+    <data name="CompareEyebrow" xml:space="preserve">
+        <value>选择 CRM</value>
+    </data>
+    <data name="CompareTitle" xml:space="preserve">
+        <value>电子表格、Brightlane，还是企业级套件？</value>
+    </data>
+    <data name="CompareSpreadsheet" xml:space="preserve">
+        <value>电子表格</value>
+    </data>
+    <data name="CompareSuite" xml:space="preserve">
+        <value>企业级套件</value>
+    </data>
+    <data name="CompareRow1" xml:space="preserve">
+        <value>可用时间</value>
+    </data>
+    <data name="CompareRow1Sheet" xml:space="preserve">
+        <value>今天就能用，但每个部分都得自己搭</value>
+    </data>
+    <data name="CompareRow1Us" xml:space="preserve">
+        <value>今天下午，用你自己的数据</value>
+    </data>
+    <data name="CompareRow1Suite" xml:space="preserve">
+        <value>经过两到六个月的项目之后</value>
+    </data>
+    <data name="CompareRow2" xml:space="preserve">
+        <value>谁来保持更新</value>
+    </data>
+    <data name="CompareRow2Sheet" xml:space="preserve">
+        <value>谁记得谁来</value>
+    </data>
+    <data name="CompareRow2Us" xml:space="preserve">
+        <value>销售人员，从邮件或手机点两下即可</value>
+    </data>
+    <data name="CompareRow2Suite" xml:space="preserve">
+        <value>销售人员，通过冗长的表单</value>
+    </data>
+    <data name="CompareRow3" xml:space="preserve">
+        <value>预测</value>
+    </data>
+    <data name="CompareRow3Sheet" xml:space="preserve">
+        <value>需要有人维护的公式</value>
+    </data>
+    <data name="CompareRow3Us" xml:space="preserve">
+        <value>加权计算，随商机变动更新</value>
+    </data>
+    <data name="CompareRow3Suite" xml:space="preserve">
+        <value>可以配置，前提是有人去配置</value>
+    </data>
+    <data name="CompareRow4" xml:space="preserve">
+        <value>邮件历史</value>
+    </data>
+    <data name="CompareRow4Sheet" xml:space="preserve">
+        <value>手动粘贴，如果有人贴的话</value>
+    </data>
+    <data name="CompareRow4Us" xml:space="preserve">
+        <value>自动归档到商机</value>
+    </data>
+    <data name="CompareRow4Suite" xml:space="preserve">
+        <value>通过附加组件</value>
+    </data>
+    <data name="CompareRow5" xml:space="preserve">
+        <value>所需管理员</value>
+    </data>
+    <data name="CompareRow5Sheet" xml:space="preserve">
+        <value>不需要，直到它出问题</value>
+    </data>
+    <data name="CompareRow5Us" xml:space="preserve">
+        <value>50 人以下的团队不需要</value>
+    </data>
+    <data name="CompareRow5Suite" xml:space="preserve">
+        <value>往往需要一名全职管理员</value>
+    </data>
+    <data name="CompareMore" xml:space="preserve">
+        <value>阅读与电子表格的完整对比，包括电子表格胜出的地方</value>
+    </data>
+    <data name="ReviewsEyebrow" xml:space="preserve">
+        <value>来自销售主管</value>
+    </data>
+    <data name="ReviewsTitle" xml:space="preserve">
+        <value>团队不用催就会打开它</value>
+    </data>
+    <data name="Review1Quote" xml:space="preserve">
+        <value>四年里我们换了三个 CRM。Brightlane 是第一个销售们不用别人催就主动打开的。</value>
+    </data>
+    <data name="Review1Name" xml:space="preserve">
+        <value>Priya Raman</value>
+    </data>
+    <data name="Review1Role" xml:space="preserve">
+        <value>Tessera Labs 销售总监，14 名销售</value>
+    </data>
+    <data name="Review2Quote" xml:space="preserve">
+        <value>导入我们 6,000 行的表格只用了二十分钟，还找出了 340 条我们一直重复拨打的重复记录。</value>
+    </data>
+    <data name="Review2Name" xml:space="preserve">
+        <value>Mateus Oliveira</value>
+    </data>
+    <data name="Review2Role" xml:space="preserve">
+        <value>Okapi Freight 创始人，里斯本</value>
+    </data>
+    <data name="Review3Quote" xml:space="preserve">
+        <value>我在两次现场拜访之间用手机查看预测，看到的数字和我的团队看到的一模一样。</value>
+    </data>
+    <data name="Review3Name" xml:space="preserve">
+        <value>Hannah Becker</value>
+    </data>
+    <data name="Review3Role" xml:space="preserve">
+        <value>Vireo Solar 销售主管，弗赖堡</value>
+    </data>
+    <data name="SecurityEyebrow" xml:space="preserve">
+        <value>安全与隐私</value>
+    </data>
+    <data name="SecurityTitle" xml:space="preserve">
+        <value>你的数据存放在哪里，谁能看到</value>
+    </data>
+    <data name="SecurityLede" xml:space="preserve">
+        <value>你的 IT 负责人会问到的细节，用大白话说清楚。</value>
+    </data>
+    <data name="Security1Title" xml:space="preserve">
+        <value>托管在欧盟</value>
+    </data>
+    <data name="Security1Body" xml:space="preserve">
+        <value>数据存储在法兰克福和都柏林的数据中心，除非你连接了会把数据带到别处的工具，否则数据始终留在欧盟境内。</value>
+    </data>
+    <data name="Security2Title" xml:space="preserve">
+        <value>加密并备份</value>
+    </data>
+    <data name="Security2Body" xml:space="preserve">
+        <value>传输中使用 TLS 1.3，存储时使用 AES-256，每天备份一次，保留 35 天。</value>
+    </data>
+    <data name="Security3Title" xml:space="preserve">
+        <value>由你掌控的登录</value>
+    </data>
+    <data name="Security3Body" xml:space="preserve">
+        <value>每个方案都支持双重身份验证登录。Business 和 Enterprise 方案支持 SAML 单点登录和 SCIM 预配。</value>
+    </data>
+    <data name="Security4Title" xml:space="preserve">
+        <value>GDPR，白纸黑字</value>
+    </data>
+    <data name="Security4Body" xml:space="preserve">
+        <value>一份可以在线签署的数据处理协议，以及我们使用的每个子处理者的公开名单。</value>
+    </data>
+    <data name="SealSample" xml:space="preserve">
+        <value>示例</value>
+    </data>
+    <data name="Seal1Name" xml:space="preserve">
+        <value>ISO/IEC 27001</value>
+    </data>
+    <data name="Seal1Detail" xml:space="preserve">
+        <value>信息安全</value>
+    </data>
+    <data name="Seal2Name" xml:space="preserve">
+        <value>SOC 2 Type II</value>
+    </data>
+    <data name="Seal2Detail" xml:space="preserve">
+        <value>审计报告</value>
+    </data>
+    <data name="Seal3Name" xml:space="preserve">
+        <value>GDPR DPA</value>
+    </data>
+    <data name="Seal3Detail" xml:space="preserve">
+        <value>在线签署</value>
+    </data>
+    <data name="SealsNote" xml:space="preserve">
+        <value>这些徽章只是占位符。只展示你公司真正持有的认证，并为每一项附上证书或报告的链接。</value>
+    </data>
+    <data name="AppsEyebrow" xml:space="preserve">
+        <value>应用</value>
+    </data>
+    <data name="AppsTitle" xml:space="preserve">
+        <value>桌上用，口袋里也能用</value>
+    </data>
+    <data name="AppsLede" xml:space="preserve">
+        <value>同一个账户、同一条销售管道，可在浏览器、Windows 和 Mac，以及 iPhone、iPad 和 Android 上使用。</value>
+    </data>
+    <data name="AppsWebDetail" xml:space="preserve">
+        <value>任何主流浏览器。无需安装。</value>
+    </data>
+    <data name="AppsWindowsDetail" xml:space="preserve">
+        <value>Windows 10 和 11，支持桌面通知</value>
+    </data>
+    <data name="AppsMacDetail" xml:space="preserve">
+        <value>macOS 13 或更高版本，从 App Store 获取</value>
+    </data>
+    <data name="AppsIosDetail" xml:space="preserve">
+        <value>iOS 17 或更高版本，支持离线</value>
+    </data>
+    <data name="AppsAndroidDetail" xml:space="preserve">
+        <value>Android 10 或更高版本，支持离线</value>
+    </data>
+    <data name="CtaTitle" xml:space="preserve">
+        <value>你的销售管道，今天下午就能就绪</value>
+    </data>
+    <data name="CtaBody" xml:space="preserve">
+        <value>开始 14 天试用，使用 Business 的全部功能，导入你的电子表格并邀请团队成员。无需银行卡，也无需安装任何东西。</value>
+    </data>
+    <data name="TalkToSales" xml:space="preserve">
+        <value>联系销售</value>
+    </data>
+    <data name="PricingPageTitle" xml:space="preserve">
+        <value>价格 | Brightlane</value>
+    </data>
+    <data name="PricingDescription" xml:space="preserve">
+        <value>Brightlane 方案每个席位每月 €12 起，按年计费。价格以欧元、美元或英镑显示，提供 14 天免费试用，所有方案并排对比。</value>
+    </data>
+    <data name="PricingTitle" xml:space="preserve">
+        <value>每个席位一个价格。按月付费，或按年付费省 20%。</value>
+    </data>
+    <data name="PricingLede" xml:space="preserve">
+        <value>每个方案都包含无限量的联系人和商机、桌面和手机应用，以及邮件和日历同步。选择之前，可以免费试用 Business 14 天。</value>
+    </data>
+    <data name="PlansTitle" xml:space="preserve">
+        <value>方案</value>
+    </data>
+    <data name="BillingLabel" xml:space="preserve">
+        <value>计费方式</value>
+    </data>
+    <data name="BillingMonthly" xml:space="preserve">
+        <value>按月</value>
+    </data>
+    <data name="BillingYearly" xml:space="preserve">
+        <value>按年</value>
+    </data>
+    <data name="BillingSave" xml:space="preserve">
+        <value>省 {0}%</value>
+    </data>
+    <data name="CurrencyLabel" xml:space="preserve">
+        <value>货币</value>
+    </data>
+    <data name="CurrencyEUR" xml:space="preserve">
+        <value>欧元</value>
+    </data>
+    <data name="CurrencyUSD" xml:space="preserve">
+        <value>美元</value>
+    </data>
+    <data name="CurrencyGBP" xml:space="preserve">
+        <value>英镑</value>
+    </data>
+    <data name="PriceEUR" xml:space="preserve">
+        <value>€{0}</value>
+    </data>
+    <data name="PriceUSD" xml:space="preserve">
+        <value>${0}</value>
+    </data>
+    <data name="PriceGBP" xml:space="preserve">
+        <value>£{0}</value>
+    </data>
+    <data name="PlanPopular" xml:space="preserve">
+        <value>大多数团队的选择</value>
+    </data>
+    <data name="PlanCustom" xml:space="preserve">
+        <value>定制</value>
+    </data>
+    <data name="PlanEnterpriseBilling" xml:space="preserve">
+        <value>50 个席位起，按年签约并开具发票</value>
+    </data>
+    <data name="PerSeatMonth" xml:space="preserve">
+        <value>/席位/月</value>
+    </data>
+    <data name="BilledYearly" xml:space="preserve">
+        <value>每个席位 {0}，每年计费一次。</value>
+    </data>
+    <data name="YearSaving" xml:space="preserve">
+        <value>每个席位节省 {0}（{1}%）。</value>
+    </data>
+    <data name="BilledMonthly" xml:space="preserve">
+        <value>每月计费。可随时取消。</value>
+    </data>
+    <data name="PlanTrial" xml:space="preserve">
+        <value>开始免费试用</value>
+    </data>
+    <data name="CurrencyNote" xml:space="preserve">
+        <value>价格以欧元设定。美元和英镑价格按固定汇率换算（1 EUR = 1.16 USD = 0.84 GBP，每年一月复核），并四舍五入到最接近的 50 美分或 50 便士。在每种货币下，年付价格都是月付价格减去 20%。价格不含增值税和销售税，适用时另行加收。</value>
+    </data>
+    <data name="PlanStarter" xml:space="preserve">
+        <value>Starter</value>
+    </data>
+    <data name="PlanStarterSummary" xml:space="preserve">
+        <value>适合最多 10 人的首支销售团队。</value>
+    </data>
+    <data name="PlanStarterFeature1" xml:space="preserve">
+        <value>1 条销售管道，商机数量不限</value>
+    </data>
+    <data name="PlanStarterFeature2" xml:space="preserve">
+        <value>邮件和日历同步</value>
+    </data>
+    <data name="PlanStarterFeature3" xml:space="preserve">
+        <value>加权预测</value>
+    </data>
+    <data name="PlanStarterFeature4" xml:space="preserve">
+        <value>桌面和手机应用</value>
+    </data>
+    <data name="PlanTeam" xml:space="preserve">
+        <value>Team</value>
+    </data>
+    <data name="PlanTeamSummary" xml:space="preserve">
+        <value>适合销售不止一种产品、最多 50 人的销售团队。</value>
+    </data>
+    <data name="PlanTeamFeature1" xml:space="preserve">
+        <value>5 条销售管道、产品和价目表</value>
+    </data>
+    <data name="PlanTeamFeature2" xml:space="preserve">
+        <value>按销售人员预测，可调整</value>
+    </data>
+    <data name="PlanTeamFeature3" xml:space="preserve">
+        <value>20 个工作流自动化</value>
+    </data>
+    <data name="PlanTeamFeature4" xml:space="preserve">
+        <value>邮件模板和日程预约链接</value>
+    </data>
+    <data name="PlanBusiness" xml:space="preserve">
+        <value>Business</value>
+    </data>
+    <data name="PlanBusinessSummary" xml:space="preserve">
+        <value>适合一个账户下的多个团队，最多 50 个席位。</value>
+    </data>
+    <data name="PlanBusinessFeature1" xml:space="preserve">
+        <value>20 条销售管道，按团队设置权限</value>
+    </data>
+    <data name="PlanBusinessFeature2" xml:space="preserve">
+        <value>SAML 单点登录和 SCIM</value>
+    </data>
+    <data name="PlanBusinessFeature3" xml:space="preserve">
+        <value>定时报表和沙盒环境</value>
+    </data>
+    <data name="PlanBusinessFeature4" xml:space="preserve">
+        <value>4 个工作小时内回复</value>
+    </data>
+    <data name="PlanEnterprise" xml:space="preserve">
+        <value>Enterprise</value>
+    </data>
+    <data name="PlanEnterpriseSummary" xml:space="preserve">
+        <value>适合 50 个及以上席位，或需要由你们律师起草合同的情况。</value>
+    </data>
+    <data name="PlanEnterpriseFeature1" xml:space="preserve">
+        <value>包含 Business 的全部功能</value>
+    </data>
+    <data name="PlanEnterpriseFeature2" xml:space="preserve">
+        <value>审计日志和 99.9% 正常运行时间 SLA</value>
+    </data>
+    <data name="PlanEnterpriseFeature3" xml:space="preserve">
+        <value>专属客户成功经理</value>
+    </data>
+    <data name="PlanEnterpriseFeature4" xml:space="preserve">
+        <value>全天候一小时内回复</value>
+    </data>
+    <data name="TrialEyebrow" xml:space="preserve">
+        <value>免费试用</value>
+    </data>
+    <data name="TrialTitle" xml:space="preserve">
+        <value>14 天 Business 试用，以及之后会发生什么</value>
+    </data>
+    <data name="TrialLede" xml:space="preserve">
+        <value>整个团队都可以用真实数据试用所有功能。无需银行卡，没有销售电话，结束时也没有意外。</value>
+    </data>
+    <data name="Trial1Day" xml:space="preserve">
+        <value>第 1 天</value>
+    </data>
+    <data name="Trial1Title" xml:space="preserve">
+        <value>Business 的全部功能，最多 50 人</value>
+    </data>
+    <data name="Trial1Body" xml:space="preserve">
+        <value>导入你的电子表格，连接邮箱，邀请团队成员。全程不会要求提供银行卡。</value>
+    </data>
+    <data name="Trial2Day" xml:space="preserve">
+        <value>第 10 天</value>
+    </data>
+    <data name="Trial2Title" xml:space="preserve">
+        <value>一封提醒邮件，附上你已搭建的内容</value>
+    </data>
+    <data name="Trial2Body" xml:space="preserve">
+        <value>账户所有者会收到一封邮件：已设置了多少商机、人员和销售管道，以及哪个方案适合他们。</value>
+    </data>
+    <data name="Trial3Day" xml:space="preserve">
+        <value>第 14 天</value>
+    </data>
+    <data name="Trial3Title" xml:space="preserve">
+        <value>选择方案，一切都保留</value>
+    </data>
+    <data name="Trial3Body" xml:space="preserve">
+        <value>选择一个方案，用银行卡付款或申请开具发票。你的数据、设置和历史记录都原封不动。</value>
+    </data>
+    <data name="Trial4Day" xml:space="preserve">
+        <value>第 15 天</value>
+    </data>
+    <data name="Trial4Title" xml:space="preserve">
+        <value>还没选方案？进入只读状态</value>
+    </data>
+    <data name="Trial4Body" xml:space="preserve">
+        <value>账户暂停：每个人仍然可以查看和导出，但无法编辑。选择方案后立即恢复。</value>
+    </data>
+    <data name="Trial5Day" xml:space="preserve">
+        <value>第 75 天</value>
+    </data>
+    <data name="Trial5Title" xml:space="preserve">
+        <value>提前通知后删除</value>
+    </data>
+    <data name="Trial5Body" xml:space="preserve">
+        <value>六十天后，我们会删除账户及其数据。账户所有者会提前一周收到一封邮件，附有导出全部数据的链接。</value>
+    </data>
+    <data name="MatrixEyebrow" xml:space="preserve">
+        <value>方案对比</value>
+    </data>
+    <data name="MatrixTitle" xml:space="preserve">
+        <value>每个方案，每项功能</value>
+    </data>
+    <data name="MatrixPick" xml:space="preserve">
+        <value>显示方案</value>
+    </data>
+    <data name="MatrixIncluded" xml:space="preserve">
+        <value>包含</value>
+    </data>
+    <data name="MatrixExcluded" xml:space="preserve">
+        <value>不包含</value>
+    </data>
+    <data name="MatrixUnlimited" xml:space="preserve">
+        <value>不限</value>
+    </data>
+    <data name="MatrixGroupPipeline" xml:space="preserve">
+        <value>销售管道与商机</value>
+    </data>
+    <data name="MatrixPipelines" xml:space="preserve">
+        <value>销售管道</value>
+    </data>
+    <data name="MatrixContacts" xml:space="preserve">
+        <value>联系人和商机</value>
+    </data>
+    <data name="MatrixCustomFields" xml:space="preserve">
+        <value>自定义字段</value>
+    </data>
+    <data name="MatrixProducts" xml:space="preserve">
+        <value>产品和价目表</value>
+    </data>
+    <data name="MatrixGroupEmail" xml:space="preserve">
+        <value>邮件与日历</value>
+    </data>
+    <data name="MatrixSync" xml:space="preserve">
+        <value>邮件和日历双向同步</value>
+    </data>
+    <data name="MatrixTemplates" xml:space="preserve">
+        <value>邮件模板</value>
+    </data>
+    <data name="MatrixScheduling" xml:space="preserve">
+        <value>日程预约链接</value>
+    </data>
+    <data name="MatrixGroupForecast" xml:space="preserve">
+        <value>预测与报表</value>
+    </data>
+    <data name="MatrixWeighted" xml:space="preserve">
+        <value>加权预测</value>
+    </data>
+    <data name="MatrixAdjust" xml:space="preserve">
+        <value>按销售人员预测，可调整</value>
+    </data>
+    <data name="MatrixReports" xml:space="preserve">
+        <value>已保存的报表</value>
+    </data>
+    <data name="MatrixScheduled" xml:space="preserve">
+        <value>定时报表邮件</value>
+    </data>
+    <data name="MatrixGroupAutomation" xml:space="preserve">
+        <value>自动化</value>
+    </data>
+    <data name="MatrixReminders" xml:space="preserve">
+        <value>跟进提醒</value>
+    </data>
+    <data name="MatrixWorkflows" xml:space="preserve">
+        <value>工作流自动化</value>
+    </data>
+    <data name="MatrixApi" xml:space="preserve">
+        <value>API 和 Webhook</value>
+    </data>
+    <data name="MatrixGroupAdmin" xml:space="preserve">
+        <value>管理与安全</value>
+    </data>
+    <data name="MatrixTwoFactor" xml:space="preserve">
+        <value>双重身份验证登录</value>
+    </data>
+    <data name="MatrixTeams" xml:space="preserve">
+        <value>按团队设置权限</value>
+    </data>
+    <data name="MatrixSso" xml:space="preserve">
+        <value>SAML 单点登录和 SCIM</value>
+    </data>
+    <data name="MatrixSandbox" xml:space="preserve">
+        <value>沙盒账户</value>
+    </data>
+    <data name="MatrixAudit" xml:space="preserve">
+        <value>审计日志</value>
+    </data>
+    <data name="MatrixGroupSupport" xml:space="preserve">
+        <value>支持</value>
+    </data>
+    <data name="MatrixResponse" xml:space="preserve">
+        <value>回复时间</value>
+    </data>
+    <data name="MatrixResponseStarter" xml:space="preserve">
+        <value>2 个工作日</value>
+    </data>
+    <data name="MatrixResponseTeam" xml:space="preserve">
+        <value>1 个工作日</value>
+    </data>
+    <data name="MatrixResponseBusiness" xml:space="preserve">
+        <value>4 个工作小时</value>
+    </data>
+    <data name="MatrixResponseEnterprise" xml:space="preserve">
+        <value>1 小时，全天候</value>
+    </data>
+    <data name="MatrixOnboarding" xml:space="preserve">
+        <value>上手引导</value>
+    </data>
+    <data name="MatrixOnboardingSelf" xml:space="preserve">
+        <value>指南和视频</value>
+    </data>
+    <data name="MatrixOnboardingSessions" xml:space="preserve">
+        <value>两次在线指导</value>
+    </data>
+    <data name="MatrixOnboardingManager" xml:space="preserve">
+        <value>专属客户成功经理</value>
+    </data>
+    <data name="MatrixSla" xml:space="preserve">
+        <value>正常运行时间承诺（SLA）</value>
+    </data>
+    <data name="EnterpriseTitle" xml:space="preserve">
+        <value>超过 50 个席位，或者 IT 部门有一长串要求？</value>
+    </data>
+    <data name="EnterpriseBody" xml:space="preserve">
+        <value>Enterprise 就是 Business 加上大公司需要的手续：可以协商的合同、用发票代替银行卡付款，以及 Brightlane 有专人熟悉你的账户。</value>
+    </data>
+    <data name="Enterprise1" xml:space="preserve">
+        <value>SAML 单点登录、SCIM，以及细化到单个字段的权限</value>
+    </data>
+    <data name="Enterprise2" xml:space="preserve">
+        <value>记录每一次更改的审计日志，保留七年</value>
+    </data>
+    <data name="Enterprise3" xml:space="preserve">
+        <value>按你的合同条款、DPA 审核和按年开票</value>
+    </data>
+    <data name="Enterprise4" xml:space="preserve">
+        <value>99.9% 正常运行时间 SLA，附服务补偿</value>
+    </data>
+    <data name="Enterprise5" xml:space="preserve">
+        <value>专属客户成功经理，不分昼夜一小时内回复</value>
+    </data>
+    <data name="BillingFaqEyebrow" xml:space="preserve">
+        <value>账单</value>
+    </data>
+    <data name="BillingFaqTitle" xml:space="preserve">
+        <value>关于付款的问题</value>
+    </data>
+    <data name="BillingFaqLede" xml:space="preserve">
+        <value>其他问题，可以问聊天助手或写信给销售团队。</value>
+    </data>
+    <data name="BillingFaq1Question" xml:space="preserve">
+        <value>什么算一个席位？</value>
+    </data>
+    <data name="BillingFaq1Answer" xml:space="preserve">
+        <value>任何登录后进行编辑的人：销售人员、经理和管理员。只读查看者免费，最多为你席位数的两倍。</value>
+    </data>
+    <data name="BillingFaq2Question" xml:space="preserve">
+        <value>以后可以增加或减少席位吗？</value>
+    </data>
+    <data name="BillingFaq2Answer" xml:space="preserve">
+        <value>随时可以增加席位，只需支付当前月份或年度剩余时间的费用。减少席位在下次续订时生效。</value>
+    </data>
+    <data name="BillingFaq3Question" xml:space="preserve">
+        <value>我们可以怎样付款？</value>
+    </data>
+    <data name="BillingFaq3Answer" xml:space="preserve">
+        <value>所有方案都可以用银行卡付款，欧元区还可以使用 SEPA 直接扣款。20 个席位及以上的年付方案可以凭发票银行转账付款。</value>
+    </data>
+    <data name="BillingFaq4Question" xml:space="preserve">
+        <value>你们的价格含增值税吗？</value>
+    </data>
+    <data name="BillingFaq4Answer" xml:space="preserve">
+        <value>不含。增值税或销售税会在结账时按适用情况加收。向我们提供有效增值税号的欧盟企业，按反向征收开具不含增值税的账单。</value>
+    </data>
+    <data name="BillingFaq5Question" xml:space="preserve">
+        <value>如果我们取消会怎样？</value>
+    </data>
+    <data name="BillingFaq5Answer" xml:space="preserve">
+        <value>月付方案在你取消的当月月底停止。年付方案持续到已付费年度结束。取消前后，你都可以随时导出全部数据。</value>
+    </data>
+    <data name="BillingFaq6Question" xml:space="preserve">
+        <value>非营利组织有折扣吗？</value>
+    </data>
+    <data name="BillingFaq6Answer" xml:space="preserve">
+        <value>有：注册的非营利组织和学校可享受任意方案 7 折优惠。请将注册信息发送至 sales@brightlane.example。</value>
+    </data>
+    <data name="SheetsPageTitle" xml:space="preserve">
+        <value>Brightlane 还是电子表格？一份坦诚的对比 | Brightlane</value>
+    </data>
+    <data name="SheetsDescription" xml:space="preserve">
+        <value>电子表格在哪些地方仍然是管理销售管道的更好工具，在哪些地方开始让你丢单，以及团队已到临界点的四个信号。</value>
+    </data>
+    <data name="SheetsEyebrow" xml:space="preserve">
+        <value>Brightlane 对比电子表格</value>
+    </data>
+    <data name="SheetsTitle" xml:space="preserve">
+        <value>Brightlane 还是电子表格？一份坦诚的对比。</value>
+    </data>
+    <data name="SheetsLede" xml:space="preserve">
+        <value>大多数团队都是从电子表格开始管理销售管道的，在一段时间里它确实是合适的工具。下面说说它在哪些地方仍是更好的选择，在哪些地方开始让你丢单，以及如何判断你的团队处在这条线的哪一边。</value>
+    </data>
+    <data name="SheetsArtNote" xml:space="preserve">
+        <value>两个人同时编辑了第 3 行。其中一个人的修改留了下来。</value>
+    </data>
+    <data name="SheetsArtFriday" xml:space="preserve">
+        <value>周五？</value>
+    </data>
+    <data name="SheetsWinsTitle" xml:space="preserve">
+        <value>电子表格胜出的地方</value>
+    </data>
+    <data name="Win1Title" xml:space="preserve">
+        <value>已经付过钱了</value>
+    </data>
+    <data name="Win1Body" xml:space="preserve">
+        <value>它随办公软件一起提供，没有人需要新账号。</value>
+    </data>
+    <data name="Win2Title" xml:space="preserve">
+        <value>想怎么排就怎么排</value>
+    </data>
+    <data name="Win2Body" xml:space="preserve">
+        <value>新加一列只要五秒钟。在 Brightlane 中添加自定义字段需要一分钟，还需要一位管理员。</value>
+    </data>
+    <data name="Win3Title" xml:space="preserve">
+        <value>人人都会用</value>
+    </data>
+    <data name="Win3Body" xml:space="preserve">
+        <value>完全不需要培训。大多数销售人员需要大约一小时来熟悉 Brightlane。</value>
+    </data>
+    <data name="Win4Title" xml:space="preserve">
+        <value>什么公式都能写</value>
+    </data>
+    <data name="Win4Body" xml:space="preserve">
+        <value>如果你的佣金方案是一个公式，电子表格就能算。Brightlane 的报表不支持任意运算。</value>
+    </data>
+    <data name="SheetsCostsTitle" xml:space="preserve">
+        <value>开始让你付出代价的地方</value>
+    </data>
+    <data name="Cost1Title" xml:space="preserve">
+        <value>两个人，同一行</value>
+    </data>
+    <data name="Cost1Body" xml:space="preserve">
+        <value>两个销售编辑同一个商机时，最后保存的人说了算。Brightlane 会保留每一次更改，记录是谁、在什么时候改的。</value>
+    </data>
+    <data name="Cost2Title" xml:space="preserve">
+        <value>跟进全靠脑子记</value>
+    </data>
+    <data name="Cost2Body" xml:space="preserve">
+        <value>电子表格不会提醒任何人。Brightlane 为每个商机设定下一步，并列出没有下一步的商机。</value>
+    </data>
+    <data name="Cost3Title" xml:space="preserve">
+        <value>预测只是一个公式</value>
+    </data>
+    <data name="Cost3Body" xml:space="preserve">
+        <value>它一直好用，直到有人只对一列排序而没动其他列，而且直到季度结束都没人发现。</value>
+    </data>
+    <data name="Cost4Title" xml:space="preserve">
+        <value>邮件留在各自的收件箱里</value>
+    </data>
+    <data name="Cost4Body" xml:space="preserve">
+        <value>一个商机的往来记录都在某位销售的邮箱里。他一离职，这些记录也跟着走了。</value>
+    </data>
+    <data name="Cost5Title" xml:space="preserve">
+        <value>在手机上很吃力</value>
+    </data>
+    <data name="Cost5Body" xml:space="preserve">
+        <value>会后在手机上更新一张 30 列的表格，这种更新几乎从来不会发生。</value>
+    </data>
+    <data name="SheetsTableEyebrow" xml:space="preserve">
+        <value>并排对比</value>
+    </data>
+    <data name="SheetsTableTitle" xml:space="preserve">
+        <value>十个问题，两边都作答</value>
+    </data>
+    <data name="SheetsBetter" xml:space="preserve">
+        <value>这一项更好</value>
+    </data>
+    <data name="Side1" xml:space="preserve">
+        <value>费用</value>
+    </data>
+    <data name="Side1Sheet" xml:space="preserve">
+        <value>无额外费用</value>
+    </data>
+    <data name="Side1Us" xml:space="preserve">
+        <value>每个席位每月 €12 起，按年计费</value>
+    </data>
+    <data name="Side2" xml:space="preserve">
+        <value>设置</value>
+    </data>
+    <data name="Side2Sheet" xml:space="preserve">
+        <value>打开一个文件</value>
+    </data>
+    <data name="Side2Us" xml:space="preserve">
+        <value>一个下午：导入、邀请、连接邮箱</value>
+    </data>
+    <data name="Side3" xml:space="preserve">
+        <value>学习</value>
+    </data>
+    <data name="Side3Sheet" xml:space="preserve">
+        <value>人人都已经会用</value>
+    </data>
+    <data name="Side3Us" xml:space="preserve">
+        <value>每位销售大约一小时</value>
+    </data>
+    <data name="Side4" xml:space="preserve">
+        <value>多人编辑</value>
+    </data>
+    <data name="Side4Sheet" xml:space="preserve">
+        <value>最后保存的人说了算</value>
+    </data>
+    <data name="Side4Us" xml:space="preserve">
+        <value>保留每次更改，记录修改人和时间</value>
+    </data>
+    <data name="Side5" xml:space="preserve">
+        <value>提醒</value>
+    </data>
+    <data name="Side5Sheet" xml:space="preserve">
+        <value>无</value>
+    </data>
+    <data name="Side5Us" xml:space="preserve">
+        <value>每个商机都有下一步，通过邮件和手机提醒</value>
+    </data>
+    <data name="Side6" xml:space="preserve">
+        <value>邮件和会议</value>
+    </data>
+    <data name="Side6Sheet" xml:space="preserve">
+        <value>手动复制进去</value>
+    </data>
+    <data name="Side6Us" xml:space="preserve">
+        <value>自动归档到商机</value>
+    </data>
+    <data name="Side7" xml:space="preserve">
+        <value>预测</value>
+    </data>
+    <data name="Side7Sheet" xml:space="preserve">
+        <value>需要你维护的公式</value>
+    </data>
+    <data name="Side7Us" xml:space="preserve">
+        <value>加权计算，随商机变动更新</value>
+    </data>
+    <data name="Side8" xml:space="preserve">
+        <value>谁能看到什么</value>
+    </data>
+    <data name="Side8Sheet" xml:space="preserve">
+        <value>要么全部，要么全无</value>
+    </data>
+    <data name="Side8Us" xml:space="preserve">
+        <value>Business 方案可按团队设置权限</value>
+    </data>
+    <data name="Side9" xml:space="preserve">
+        <value>离线时</value>
+    </data>
+    <data name="Side9Sheet" xml:space="preserve">
+        <value>在桌面应用中可离线使用</value>
+    </data>
+    <data name="Side9Us" xml:space="preserve">
+        <value>手机应用可离线使用，稍后同步</value>
+    </data>
+    <data name="Side10" xml:space="preserve">
+        <value>自定义列</value>
+    </data>
+    <data name="Side10Sheet" xml:space="preserve">
+        <value>任意列，几秒钟搞定</value>
+    </data>
+    <data name="Side10Us" xml:space="preserve">
+        <value>自定义字段，由管理员设置</value>
+    </data>
+    <data name="TippingEyebrow" xml:space="preserve">
+        <value>临界点</value>
+    </data>
+    <data name="TippingTitle" xml:space="preserve">
+        <value>该迁移的四个信号</value>
+    </data>
+    <data name="TippingLede" xml:space="preserve">
+        <value>勾选符合你团队情况的项。只有一项很正常。两项或以上，电子表格让你付出的就比它帮你省下的多了。</value>
+    </data>
+    <data name="TippingLegend" xml:space="preserve">
+        <value>在我们团队</value>
+    </data>
+    <data name="Sign1" xml:space="preserve">
+        <value>超过三个人在更新销售管道</value>
+    </data>
+    <data name="Sign2" xml:space="preserve">
+        <value>我们同时有超过 50 个进行中的商机</value>
+    </data>
+    <data name="Sign3" xml:space="preserve">
+        <value>有商机因为没人跟进而冷掉了</value>
+    </data>
+    <data name="Sign4" xml:space="preserve">
+        <value>有人每周要花一个下午修表格</value>
+    </data>
+    <data name="TippingCount" xml:space="preserve">
+        <value>{0}/{1}</value>
+    </data>
+    <data name="TippingStay" xml:space="preserve">
+        <value>目前你的电子表格还够用。等它不够用时再回来。</value>
+    </data>
+    <data name="TippingTime" xml:space="preserve">
+        <value>可能是时候了。试用免费，你的电子表格也能一起带过来。</value>
+    </data>
+    <data name="MoveEyebrow" xml:space="preserve">
+        <value>迁移过来</value>
+    </data>
+    <data name="MoveTitle" xml:space="preserve">
+        <value>大约十分钟，你的电子表格就变成你的销售管道</value>
+    </data>
+    <data name="MoveLede" xml:space="preserve">
+        <value>这是针对一张 5,000 行的表格而言。原文件本身保持原样，所以即使你改变主意，也不会丢失任何东西。</value>
+    </data>
+    <data name="Move1Title" xml:space="preserve">
+        <value>上传文件</value>
+    </data>
+    <data name="Move1Body" xml:space="preserve">
+        <value>CSV 或 XLSX，直接从你的云盘上传，或从表格中导出。</value>
+    </data>
+    <data name="Move2Title" xml:space="preserve">
+        <value>检查列</value>
+    </data>
+    <data name="Move2Body" xml:space="preserve">
+        <value>Brightlane 会猜测每一列对应什么。你只需修正它猜错的那几个。</value>
+    </data>
+    <data name="Move3Title" xml:space="preserve">
+        <value>检查重复项，然后导入</value>
+    </data>
+    <data name="Move3Body" xml:space="preserve">
+        <value>出现两次的公司和人员会并排显示，由你决定保留哪一个。</value>
+    </data>
+    <data name="MappingLabel" xml:space="preserve">
+        <value>导入时的列匹配：五个电子表格列匹配到 Brightlane 字段，其中四个是自动猜测的。</value>
+    </data>
+    <data name="MappingFrom" xml:space="preserve">
+        <value>你的列</value>
+    </data>
+    <data name="MappingTo" xml:space="preserve">
+        <value>Brightlane 字段</value>
+    </data>
+    <data name="MapFrom1" xml:space="preserve">
+        <value>公司</value>
+    </data>
+    <data name="MapTo1" xml:space="preserve">
+        <value>组织</value>
+    </data>
+    <data name="MapFrom2" xml:space="preserve">
+        <value>金额 (€)</value>
+    </data>
+    <data name="MapTo2" xml:space="preserve">
+        <value>商机金额</value>
+    </data>
+    <data name="MapFrom3" xml:space="preserve">
+        <value>阶段</value>
+    </data>
+    <data name="MapTo3" xml:space="preserve">
+        <value>销售管道阶段</value>
+    </data>
+    <data name="MapFrom4" xml:space="preserve">
+        <value>回电？</value>
+    </data>
+    <data name="MapTo4" xml:space="preserve">
+        <value>下一步日期</value>
+    </data>
+    <data name="MapFrom5" xml:space="preserve">
+        <value>负责人</value>
+    </data>
+    <data name="MapTo5" xml:space="preserve">
+        <value>商机负责人</value>
+    </data>
+    <data name="MappingGuessed" xml:space="preserve">
+        <value>自动猜测</value>
+    </data>
+    <data name="MappingDuplicates" xml:space="preserve">
+        <value>发现 12 条可能的重复项。导入前请先检查。</value>
+    </data>
+    <data name="SheetsCtaTitle" xml:space="preserve">
+        <value>把电子表格带过来，它也照样留给你。</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>关于 Brightlane</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Brightlane 为那些用电子表格嫌太大、上 CRM 项目又嫌太小的销售团队打造 CRM。46 人，分布在都柏林和里斯本。</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>我们为那些用电子表格嫌太大、上 CRM 项目又嫌太小的销售团队打造 CRM。我们 46 人在都柏林和里斯本，为 1,400 个这样的团队工作。</value>
+    </data>
+    <data name="AboutFactsLabel" xml:space="preserve">
+        <value>Brightlane 一览</value>
+    </data>
+    <data name="Fact1Value" xml:space="preserve">
+        <value>2019</value>
+    </data>
+    <data name="Fact1Label" xml:space="preserve">
+        <value>在都柏林创立</value>
+    </data>
+    <data name="Fact2Value" xml:space="preserve">
+        <value>46</value>
+    </data>
+    <data name="Fact2Label" xml:space="preserve">
+        <value>名员工，分布在都柏林和里斯本</value>
+    </data>
+    <data name="Fact3Value" xml:space="preserve">
+        <value>1,400</value>
+    </data>
+    <data name="Fact3Label" xml:space="preserve">
+        <value>个客户团队，遍布 38 个国家</value>
+    </data>
+    <data name="Fact4Value" xml:space="preserve">
+        <value>2023</value>
+    </data>
+    <data name="Fact4Label" xml:space="preserve">
+        <value>年起盈利，靠客户收入发展</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>我们为什么打造它</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>Aoife Brennan 曾在一家物流软件公司负责销售，手下有 11 名销售。他们的 CRM 是为一个 400 人的销售大厅采购的，需要一名全职管理员来维持运转，而团队真正的销售管道仍然放在电子表格里。</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>2019 年，她和同一家公司的工程师 Tomás Ferreira 一起打造了他们一直想要的工具：一块看板，一个会自己算账的预测，没有任何需要管理员的东西。最先试用的是 Aoife 老客户中的六个团队。</value>
+    </data>
+    <data name="StoryBody3" xml:space="preserve">
+        <value>我们至今仍会问每个新团队当初问那六个团队的问题：你们的电子表格能做而我们做不到的是什么？答案都写在我们的路线图上，也写在我们的对比页面上。</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>背后的部分成员</value>
+    </data>
+    <data name="Team1Name" xml:space="preserve">
+        <value>Aoife Brennan</value>
+    </data>
+    <data name="Team1Role" xml:space="preserve">
+        <value>联合创始人兼 CEO</value>
+    </data>
+    <data name="Team1Place" xml:space="preserve">
+        <value>都柏林</value>
+    </data>
+    <data name="Team2Name" xml:space="preserve">
+        <value>Tomás Ferreira</value>
+    </data>
+    <data name="Team2Role" xml:space="preserve">
+        <value>联合创始人兼 CTO</value>
+    </data>
+    <data name="Team2Place" xml:space="preserve">
+        <value>里斯本</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Funmi Adeyemi</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>客户成功主管</value>
+    </data>
+    <data name="Team3Place" xml:space="preserve">
+        <value>都柏林</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Kenji Watanabe</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>首席设计师</value>
+    </data>
+    <data name="Team4Place" xml:space="preserve">
+        <value>里斯本</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>联系我们</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>关于方案、试用或合同的问题请联系销售团队。其他问题请发送到通用邮箱，会有真人在一个工作日内回复。</value>
+    </data>
+    <data name="CompanyTitle" xml:space="preserve">
+        <value>公司信息</value>
+    </data>
+    <data name="CompanyLisbon" xml:space="preserve">
+        <value>里斯本办公室</value>
+    </data>
+    <data name="CompanyLisbonAddress" xml:space="preserve">
+        <value>Rua da Prata 80, 1100-420 Lisbon, Portugal</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>这个商机从销售管道里掉出去了</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>页面不在链接所指的位置。它可能已经移动，或者地址有拼写错误。你的销售管道一切正常。</value>
+    </data>
+    <data name="NotFoundPricing" xml:space="preserve">
+        <value>查看价格</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>B2B 软件</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>一款面向小型销售团队的 CRM，已在网页、Windows、Mac、iPhone 和 Android 上线：可以拖动的销售管道、三种货币的方案价格，以及与电子表格的坦诚对比。</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>首屏销售管道</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>3 种货币定价</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>对比页面</value>
+    </data>
+    <data name="Milestone1Year" xml:space="preserve">
+        <value>2019</value>
+    </data>
+    <data name="Milestone1" xml:space="preserve">
+        <value>六个团队试用第一个版本</value>
+    </data>
+    <data name="Milestone2Year" xml:space="preserve">
+        <value>2021</value>
+    </data>
+    <data name="Milestone2" xml:space="preserve">
+        <value>里斯本办公室开业</value>
+    </data>
+    <data name="Milestone3Year" xml:space="preserve">
+        <value>2023</value>
+    </data>
+    <data name="Milestone3" xml:space="preserve">
+        <value>实现盈利，没有外部投资者</value>
+    </data>
+    <data name="Milestone4Year" xml:space="preserve">
+        <value>2026</value>
+    </data>
+    <data name="Milestone4" xml:space="preserve">
+        <value>38 个国家的 1,400 个团队</value>
+    </data>
+</root>

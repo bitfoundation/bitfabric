@@ -41,13 +41,7 @@ public class TranslationsMatchTheirNeutralFileTests
                 var locale = ValuesOf(localeFile);
                 var name = Path.GetFileName(localeFile);
 
-                // bit Fabric's new texts come in English and Persian only, and the other languages show them in English until
-                // they are translated all at once (bitfabric-internal/specs/build-and-ship.md, 2026-11-13), so only Persian
-                // has to have every text.
-                if (name.Contains(".fa.", StringComparison.OrdinalIgnoreCase))
-                {
-                    failures.AddRange(neutral.Keys.Except(locale.Keys).Order().Select(key => $"{name} misses {key}"));
-                }
+                failures.AddRange(neutral.Keys.Except(locale.Keys).Order().Select(key => $"{name} misses {key}"));
                 failures.AddRange(locale.Keys.Except(neutral.Keys).Order().Select(key => $"{name} declares {key}, which its neutral file doesn't"));
 
                 foreach (var (key, localeValues) in locale)

@@ -1,0 +1,678 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Northside Market：提前下单，到家门口的门店自提</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>在 Northside Market 应用中订购日常食品杂货，在你选定的时段到都柏林六家门店之一自提。本周优惠和 Northside 会员卡也都在应用里。</value>
+    </data>
+    <data name="NavOffers" xml:space="preserve">
+        <value>优惠</value>
+    </data>
+    <data name="NavCollect" xml:space="preserve">
+        <value>到店自提</value>
+    </data>
+    <data name="NavCard" xml:space="preserve">
+        <value>Northside 会员卡</value>
+    </data>
+    <data name="NavStores" xml:space="preserve">
+        <value>门店</value>
+    </data>
+    <data name="NavGetApp" xml:space="preserve">
+        <value>获取应用</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>一家家族经营的食品杂货店，自 1998 年起在都柏林 Northside 开有六家门店。</value>
+    </data>
+    <data name="FooterShop" xml:space="preserve">
+        <value>购物</value>
+    </data>
+    <data name="FooterOffers" xml:space="preserve">
+        <value>本周优惠</value>
+    </data>
+    <data name="FooterCollect" xml:space="preserve">
+        <value>到店自提</value>
+    </data>
+    <data name="FooterCard" xml:space="preserve">
+        <value>Northside 会员卡</value>
+    </data>
+    <data name="FooterStores" xml:space="preserve">
+        <value>查找门店</value>
+    </data>
+    <data name="ChatLabel" xml:space="preserve">
+        <value>询问门店</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>哪家门店关门最晚？</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>自提时段是怎么安排的？</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>Northside 会员卡积分怎么用？</value>
+    </data>
+    <data name="Money" xml:space="preserve">
+        <value>€{0}</value>
+    </data>
+    <data name="TimeRange" xml:space="preserve">
+        <value>{0}–{1}</value>
+    </data>
+    <data name="ShopPhibsborough" xml:space="preserve">
+        <value>Phibsborough</value>
+    </data>
+    <data name="ShopStoneybatter" xml:space="preserve">
+        <value>Stoneybatter</value>
+    </data>
+    <data name="ShopDrumcondra" xml:space="preserve">
+        <value>Drumcondra</value>
+    </data>
+    <data name="ShopGlasnevin" xml:space="preserve">
+        <value>Glasnevin</value>
+    </data>
+    <data name="ShopFairview" xml:space="preserve">
+        <value>Fairview</value>
+    </data>
+    <data name="ShopClontarf" xml:space="preserve">
+        <value>Clontarf</value>
+    </data>
+    <data name="ServiceCollect" xml:space="preserve">
+        <value>到店自提</value>
+    </data>
+    <data name="ServiceBakery" xml:space="preserve">
+        <value>烘焙坊</value>
+    </data>
+    <data name="ServiceDeli" xml:space="preserve">
+        <value>熟食柜台</value>
+    </data>
+    <data name="ServiceFish" xml:space="preserve">
+        <value>鲜鱼柜台</value>
+    </data>
+    <data name="ServiceParking" xml:space="preserve">
+        <value>停车场</value>
+    </data>
+    <data name="ServiceFlowers" xml:space="preserve">
+        <value>鲜花</value>
+    </data>
+    <data name="OpenUntil" xml:space="preserve">
+        <value>营业至 {0}</value>
+    </data>
+    <data name="ClosesSoon" xml:space="preserve">
+        <value>即将打烊，{0} 关门</value>
+    </data>
+    <data name="OpensAt" xml:space="preserve">
+        <value>{0} 开门</value>
+    </data>
+    <data name="OpensTomorrow" xml:space="preserve">
+        <value>明天 {0} 开门</value>
+    </data>
+    <data name="HeroEyebrow" xml:space="preserve">
+        <value>六家门店均可到店自提</value>
+    </data>
+    <data name="HeroTitle" xml:space="preserve">
+        <value>午休时下单，下班路上取货。</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>在 Northside Market 应用中装满购物篮，选一家门店和一个合适的时段，你买的东西就会打包好在柜台等你。本周优惠和你的 Northside 会员卡也都在里面。</value>
+    </data>
+    <data name="HeroFactSlots" xml:space="preserve">
+        <value>每小时一个时段，10:00 至 21:00</value>
+    </data>
+    <data name="HeroFactFree" xml:space="preserve">
+        <value>满 €40 免费自提</value>
+    </data>
+    <data name="HeroFactRating" xml:space="preserve">
+        <value>Google 评分 {0}，共 {1} 条评价</value>
+    </data>
+    <data name="DemoCaption" xml:space="preserve">
+        <value>应用中的时段选择工具。试试看。</value>
+    </data>
+    <data name="DemoTitle" xml:space="preserve">
+        <value>到店自提</value>
+    </data>
+    <data name="DemoBasket" xml:space="preserve">
+        <value>购物篮：{0} 件商品，{1}</value>
+    </data>
+    <data name="DemoShop" xml:space="preserve">
+        <value>自提门店</value>
+    </data>
+    <data name="DemoDay" xml:space="preserve">
+        <value>日期</value>
+    </data>
+    <data name="DemoTime" xml:space="preserve">
+        <value>自提时段</value>
+    </data>
+    <data name="DemoToday" xml:space="preserve">
+        <value>今天</value>
+    </data>
+    <data name="DemoTomorrow" xml:space="preserve">
+        <value>明天</value>
+    </data>
+    <data name="DemoFull" xml:space="preserve">
+        <value>已满</value>
+    </data>
+    <data name="DemoSlotSummary" xml:space="preserve">
+        <value>{0}，{1} 至 {2}</value>
+    </data>
+    <data name="DemoPickSlot" xml:space="preserve">
+        <value>选择自提时段</value>
+    </data>
+    <data name="DemoFree" xml:space="preserve">
+        <value>自提免费：你的购物篮已满 €40。</value>
+    </data>
+    <data name="DemoBook" xml:space="preserve">
+        <value>预约这个时段</value>
+    </data>
+    <data name="DemoBooked" xml:space="preserve">
+        <value>时段已预约</value>
+    </data>
+    <data name="DemoCode" xml:space="preserve">
+        <value>取货码</value>
+    </data>
+    <data name="DemoTextYou" xml:space="preserve">
+        <value>打包好后我们会发短信通知你。在柜台报出取货码即可。</value>
+    </data>
+    <data name="DemoChange" xml:space="preserve">
+        <value>更改时段</value>
+    </data>
+    <data name="DemoStepBooked" xml:space="preserve">
+        <value>时段已为你保留</value>
+    </data>
+    <data name="DemoStepPick" xml:space="preserve">
+        <value>{0} 开始拣货</value>
+    </data>
+    <data name="DemoStepReady" xml:space="preserve">
+        <value>{0} 起可在柜台取货</value>
+    </data>
+    <data name="OffersKicker" xml:space="preserve">
+        <value>周四至下周三</value>
+    </data>
+    <data name="OffersTitle" xml:space="preserve">
+        <value>本周优惠</value>
+    </data>
+    <data name="OffersLede" xml:space="preserve">
+        <value>六家门店和应用价格一致。会员价仅限 Northside 会员卡持卡人，而办卡是免费的。</value>
+    </data>
+    <data name="OfferKindOffer" xml:space="preserve">
+        <value>优惠</value>
+    </data>
+    <data name="OfferKindCard" xml:space="preserve">
+        <value>会员价</value>
+    </data>
+    <data name="OfferKindLocal" xml:space="preserve">
+        <value>本地出产</value>
+    </data>
+    <data name="OfferPotatoes" xml:space="preserve">
+        <value>Rooster 土豆</value>
+    </data>
+    <data name="OfferPotatoesPack" xml:space="preserve">
+        <value>2.5 千克一袋，产自 Co. Meath</value>
+    </data>
+    <data name="OfferHake" xml:space="preserve">
+        <value>无须鳕鱼柳</value>
+    </data>
+    <data name="OfferHakePack" xml:space="preserve">
+        <value>300 克，Howth 港上岸</value>
+    </data>
+    <data name="OfferSourdough" xml:space="preserve">
+        <value>酸种面包</value>
+    </data>
+    <data name="OfferSourdoughPack" xml:space="preserve">
+        <value>800 克，今早在 Phibsborough 烘焙</value>
+    </data>
+    <data name="OfferEggs" xml:space="preserve">
+        <value>散养鸡蛋</value>
+    </data>
+    <data name="OfferEggsPack" xml:space="preserve">
+        <value>12 枚一盒，产自 Co. Wicklow</value>
+    </data>
+    <data name="OfferApples" xml:space="preserve">
+        <value>Bramley 烹饪苹果</value>
+    </data>
+    <data name="OfferApplesPack" xml:space="preserve">
+        <value>1 千克，产自 Co. Armagh</value>
+    </data>
+    <data name="OfferCoffee" xml:space="preserve">
+        <value>自家烘焙咖啡豆</value>
+    </data>
+    <data name="OfferCoffeePack" xml:space="preserve">
+        <value>250 克，在 Smithfield 烘焙</value>
+    </data>
+    <data name="OfferPerKg" xml:space="preserve">
+        <value>每千克 {0}</value>
+    </data>
+    <data name="OfferEach" xml:space="preserve">
+        <value>每件 {0}</value>
+    </data>
+    <data name="OfferWas" xml:space="preserve">
+        <value>原价 {0}</value>
+    </data>
+    <data name="CollectKicker" xml:space="preserve">
+        <value>到店自提</value>
+    </data>
+    <data name="CollectTitle" xml:space="preserve">
+        <value>在你的门店打包，由熟悉门店的人完成</value>
+    </data>
+    <data name="CollectLede" xml:space="preserve">
+        <value>你的订单会在你自提的门店拣货，由熟悉每件商品位置的店员完成。冷藏和冷冻食品会放在冷库里等你到来，而且你只需为袋子里的东西付款。</value>
+    </data>
+    <data name="CollectRule1" xml:space="preserve">
+        <value>六家门店每天都提供每小时一个的自提时段</value>
+    </data>
+    <data name="CollectRule2Key" xml:space="preserve">
+        <value>提前 2 小时</value>
+    </data>
+    <data name="CollectRule2" xml:space="preserve">
+        <value>当天时段的最晚下单时间</value>
+    </data>
+    <data name="CollectRule3Key" xml:space="preserve">
+        <value>6 天</value>
+    </data>
+    <data name="CollectRule3" xml:space="preserve">
+        <value>最多可提前多久预约时段</value>
+    </data>
+    <data name="CollectRule4" xml:space="preserve">
+        <value>满此金额免费自提，不满收取 €2</value>
+    </data>
+    <data name="TicketTitle" xml:space="preserve">
+        <value>周四的订单</value>
+    </data>
+    <data name="Ticket1" xml:space="preserve">
+        <value>你在午休时下单：23 件商品，€64.80，其中两件允许替换。</value>
+    </data>
+    <data name="Ticket2" xml:space="preserve">
+        <value>Kasia 在 Phibsborough 门店为你拣货，把售罄的燕麦饮换成了你允许的那一款。</value>
+    </data>
+    <data name="Ticket3" xml:space="preserve">
+        <value>打包完成。冷藏和冷冻的袋子放进冷库，你会收到一条短信。</value>
+    </data>
+    <data name="Ticket4" xml:space="preserve">
+        <value>你在柜台报出取货码，两分钟就能离开。</value>
+    </data>
+    <data name="CardKicker" xml:space="preserve">
+        <value>Northside 会员卡</value>
+    </data>
+    <data name="CardTitle" xml:space="preserve">
+        <value>每消费 1 欧元得 1 积分。每 500 积分返 €5。</value>
+    </data>
+    <data name="CardLede" xml:space="preserve">
+        <value>会员卡就在应用里，再也不会落在另一件外套的口袋中。在任意收银台扫码，或让到店自提自动为你累积，你的代金券会在下次购物时自动抵扣。</value>
+    </data>
+    <data name="CardSliderLabel" xml:space="preserve">
+        <value>你每周的购物金额</value>
+    </data>
+    <data name="CardResultPoints" xml:space="preserve">
+        <value>每年积分</value>
+    </data>
+    <data name="CardResultVouchers" xml:space="preserve">
+        <value>€5 代金券</value>
+    </data>
+    <data name="CardResultBack" xml:space="preserve">
+        <value>每年返还</value>
+    </data>
+    <data name="CardTuesday" xml:space="preserve">
+        <value>每周二购买蔬菜水果可获双倍积分。</value>
+    </data>
+    <data name="CardVisualAlt" xml:space="preserve">
+        <value>应用中的一张 Northside 会员卡，积分 {0}</value>
+    </data>
+    <data name="CardPoints" xml:space="preserve">
+        <value>积分</value>
+    </data>
+    <data name="CardNext" xml:space="preserve">
+        <value>再积 {0} 分可得下一张 {1} 代金券</value>
+    </data>
+    <data name="ShopsKicker" xml:space="preserve">
+        <value>六家门店</value>
+    </data>
+    <data name="ShopsTitle" xml:space="preserve">
+        <value>全部位于 Liffey 河以北，全部支持到店自提</value>
+    </data>
+    <data name="ShopsCta" xml:space="preserve">
+        <value>营业时间和路线</value>
+    </data>
+    <data name="MapAlt" xml:space="preserve">
+        <value>都柏林 Northside 地图，标出我们的六家门店：Stoneybatter、Phibsborough、Glasnevin、Drumcondra、Fairview 和 Clontarf</value>
+    </data>
+    <data name="ReviewsKicker" xml:space="preserve">
+        <value>评价</value>
+    </data>
+    <data name="ReviewsTitle" xml:space="preserve">
+        <value>街坊邻居怎么说</value>
+    </data>
+    <data name="ReviewsCount" xml:space="preserve">
+        <value>Google 上的 {0} 条评价</value>
+    </data>
+    <data name="ReviewsStarsAlt" xml:space="preserve">
+        <value>评分 {0} 分（满分 5 分）</value>
+    </data>
+    <data name="ReviewsBarAlt" xml:space="preserve">
+        <value>{0} 星：占评价的 {1}%</value>
+    </data>
+    <data name="ReviewsLink" xml:space="preserve">
+        <value>在 Google 上阅读全部评价</value>
+    </data>
+    <data name="Review1Name" xml:space="preserve">
+        <value>Darragh O.</value>
+    </data>
+    <data name="Review1When" xml:space="preserve">
+        <value>2 周前</value>
+    </data>
+    <data name="Review1Text" xml:space="preserve">
+        <value>我一点左右在办公桌前下单，下班回家路上在 Drumcondra 取货。每周四都能省下二十分钟，而且他们一次都没忘过鸡蛋。</value>
+    </data>
+    <data name="Review2Name" xml:space="preserve">
+        <value>Ewa K.</value>
+    </data>
+    <data name="Review2When" xml:space="preserve">
+        <value>1 个月前</value>
+    </data>
+    <data name="Review2Text" xml:space="preserve">
+        <value>光是那个酸种面包就值得走一趟 Phibsborough。店员都知道我的名字，有了应用也没改变这一点。</value>
+    </data>
+    <data name="Review3Name" xml:space="preserve">
+        <value>Nkechi A.</value>
+    </data>
+    <data name="Review3When" xml:space="preserve">
+        <value>3 天前</value>
+    </data>
+    <data name="Review3Text" xml:space="preserve">
+        <value>Clontarf 是我家附近的店，自提时段总是准时。扣一星是因为周五 18:00 的时段很快就满了。</value>
+    </data>
+    <data name="FaqKicker" xml:space="preserve">
+        <value>常见问题</value>
+    </data>
+    <data name="FaqTitle" xml:space="preserve">
+        <value>第一次下单之前</value>
+    </data>
+    <data name="Faq1Question" xml:space="preserve">
+        <value>到店自提要多少钱？</value>
+    </data>
+    <data name="Faq1Answer" xml:space="preserve">
+        <value>订单满 €40 免费，不满则收取 €2。价格与货架上的相同。</value>
+    </data>
+    <data name="Faq2Question" xml:space="preserve">
+        <value>当天最晚什么时候可以下单？</value>
+    </data>
+    <data name="Faq2Answer" xml:space="preserve">
+        <value>最晚在你所选时段开始前两小时。时段从 10:00 起每小时一个，最后一个是 20:00 至 21:00。</value>
+    </data>
+    <data name="Faq3Question" xml:space="preserve">
+        <value>如果有商品缺货怎么办？</value>
+    </data>
+    <data name="Faq3Answer" xml:space="preserve">
+        <value>每件商品都由你决定：换成同价或更便宜的类似商品，或者干脆不要。你只需为最终装进袋子的东西付款。</value>
+    </data>
+    <data name="Faq4Question" xml:space="preserve">
+        <value>在门店里能用 Northside 会员卡吗？</value>
+    </data>
+    <data name="Faq4Answer" xml:space="preserve">
+        <value>能。在应用中打开会员卡，在任意收银台扫码即可。积分和代金券在门店购物和到店自提中的用法完全相同。</value>
+    </data>
+    <data name="Faq5Question" xml:space="preserve">
+        <value>一定要用应用吗？</value>
+    </data>
+    <data name="Faq5Answer" xml:space="preserve">
+        <value>你也可以在网页上下单，时段和优惠都一样。Northside 会员卡在应用里。</value>
+    </data>
+    <data name="DownloadTitle" xml:space="preserve">
+        <value>你的门店已经在应用里了</value>
+    </data>
+    <data name="DownloadBody" xml:space="preserve">
+        <value>选一次门店，它的优惠、时段和你的 Northside 会员卡就都跟着来了。iPhone 和 Android 免费下载。</value>
+    </data>
+    <data name="StoresTitle" xml:space="preserve">
+        <value>查找你的门店</value>
+    </data>
+    <data name="StoresDescription" xml:space="preserve">
+        <value>Northside Market 在都柏林的六家门店的地址、营业时间和路线，全部支持到店自提。</value>
+    </data>
+    <data name="StoresKicker" xml:space="preserve">
+        <value>六家门店，都柏林 Northside</value>
+    </data>
+    <data name="StoresLede" xml:space="preserve">
+        <value>每家门店都支持到店自提，价格与应用一致，也有本周优惠。面包每天早上来自我们在 Phibsborough 的烘焙坊。</value>
+    </data>
+    <data name="StoresMapTitle" xml:space="preserve">
+        <value>地图：Northside Market {0}</value>
+    </data>
+    <data name="StoresMapLoading" xml:space="preserve">
+        <value>地图马上就会出现。</value>
+    </data>
+    <data name="StoresDirections" xml:space="preserve">
+        <value>路线</value>
+    </data>
+    <data name="StoresHoursCaption" xml:space="preserve">
+        <value>{0} 的营业时间</value>
+    </data>
+    <data name="StoresToday" xml:space="preserve">
+        <value>今天</value>
+    </data>
+    <data name="StoresEveryDay" xml:space="preserve">
+        <value>每天</value>
+    </data>
+    <data name="StoresDayRange" xml:space="preserve">
+        <value>{0}至{1}</value>
+    </data>
+    <data name="StoresShowOnMap" xml:space="preserve">
+        <value>在地图上显示</value>
+    </data>
+    <data name="StoresHolidayTitle" xml:space="preserve">
+        <value>公共假日和圣诞节</value>
+    </data>
+    <data name="StoresHolidayBody" xml:space="preserve">
+        <value>公共假日和圣诞期间营业时间会有变动。应用会提前两周显示每家门店的新营业时间，本页也会。</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>一家从未离开 Northside 的食品杂货店</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Phibsborough Road 上的一家店如何变成了六家，自 1998 年起始终是同一个烘焙坊、同一批种植户。</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>Northside Market 于 1998 年从 Phibsborough Road 上的一家店起步。如今已有六家门店，全部位于 Liffey 河以北，仍然是家族企业。</value>
+    </data>
+    <data name="FrontsTitle" xml:space="preserve">
+        <value>我们的六家门店及各自的开业年份</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>一座烤炉，同一批种植户</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>Siobhán Byrne 和弟弟 Ciarán 开了第一家店，后屋里有一座面包烤炉，蔬菜来自沿海岸往北半小时车程的 Rush 和 Lusk 的种植户。</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>那座烤炉至今仍在每天早上七点前为六家门店烤面包，大部分种植户也还是那几户人家。只有烘焙坊能在开门前把面包送到的地方，我们才会开新店。</value>
+    </data>
+    <data name="StoryBody3" xml:space="preserve">
+        <value>变了的是排队。自从 2024 年推出应用以来，大约三分之一的顾客会提前下单、回家路上取货，收银台也为其他顾客清静了不少。</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>你会遇到的人</value>
+    </data>
+    <data name="Team1Name" xml:space="preserve">
+        <value>Siobhán Byrne</value>
+    </data>
+    <data name="Team1Role" xml:space="preserve">
+        <value>创始人兼总经理</value>
+    </data>
+    <data name="Team1Note" xml:space="preserve">
+        <value>至今仍在 Phibsborough 门店站周六上午的收银台。</value>
+    </data>
+    <data name="Team2Name" xml:space="preserve">
+        <value>Tomasz Wójcik</value>
+    </data>
+    <data name="Team2Role" xml:space="preserve">
+        <value>首席面包师</value>
+    </data>
+    <data name="Team2Note" xml:space="preserve">
+        <value>凌晨四点开工。酸种面包的配方来自他的祖母。</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Adaeze Nwankwo</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>到店自提</value>
+    </data>
+    <data name="Team3Note" xml:space="preserve">
+        <value>负责六家门店的拣货员和自提时段安排。</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Rui Costa</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>应用与 Northside 会员卡</value>
+    </data>
+    <data name="Team4Note" xml:space="preserve">
+        <value>每一条应用评价都会读，包括一星的。</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>联系我们</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>关于订单、门店或会员卡有问题？周一至周五 9:00 至 17:00，给 Phibsborough 门店楼上的办公室发邮件或打电话。会有真人接听。</value>
+    </data>
+    <data name="CompanyTitle" xml:space="preserve">
+        <value>公司信息</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>这条货架通道不存在</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>页面可能已经移动，或者链接有拼写错误。门店还在原来的地方。</value>
+    </data>
+    <data name="NotFoundStores" xml:space="preserve">
+        <value>查找门店</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>社区食品杂货店</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>一家连锁食品杂货店的应用，已在 iPhone、Android 和网页上线：可以试用的自提时段选择工具、带地图和营业时间的门店查找，以及会员卡。</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>首屏自提时段选择</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>门店查找与地图</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>礼宾聊天</value>
+    </data>
+</root>

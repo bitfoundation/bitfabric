@@ -150,7 +150,7 @@ public static class LocalizationTourFacts
             new GuideList(
                 "`DefaultLanguage`: the language of the default files, `en`.",
                 "`SupportedLanguages`: the languages to translate into, as ISO 639-1 codes.",
-                "`ResxPaths`: where the default `.resx` files are, as globs relative to the file's folder; the Workbench's own `WorkbenchStrings` are among them. `src/LandingPage` is left out on purpose: the landing page ships English and Persian, both kept in the repository. Add its folder when you give it the app's other languages.",
+                "`ResxPaths`: where the default `.resx` files are, as globs relative to the file's folder; the Workbench's own `WorkbenchStrings` and the landing page's texts are among them.",
                 "`OpenAI`: `Model`, `Endpoint` and `ApiKey`. Any OpenAI-compatible endpoint works: OpenAI, Azure AI Foundry (`https://YOUR_AZURE_FOUNDRY.services.ai.azure.com/openai/v1`), Google AI Studio, xAI.",
                 "`ChatOptions`, optional: the model's options, such as `\"Temperature\": \"0\"` for steadier wording. A model that refuses a temperature is asked again without it."),
             new GuideCallout(true, "Never commit the API key", "Leave `ApiKey` null and set the `OpenAI__ApiKey` environment variable: `$env:OpenAI__ApiKey = \"...\"` in PowerShell, `set OpenAI__ApiKey=...` in CMD, `export OpenAI__ApiKey=\"...\"` on Linux and macOS. `OpenAI__Endpoint` and `OpenAI__Model` work the same way."),

@@ -1374,6 +1374,9 @@
     <data name="NavShowcases" xml:space="preserve">
         <value>Vitrines</value>
     </data>
+    <data name="NavShowcasesGives" xml:space="preserve">
+        <value>Les pages propres à l’établi</value>
+    </data>
     <data name="ShiftsAddTitle" xml:space="preserve">
         <value>Nouveau créneau</value>
     </data>
@@ -4419,6 +4422,15 @@
     <data name="BoardsLead" xml:space="preserve">
         <value>Ce que votre agent vous montre en page plutôt qu’en longue réponse : un parcours dessiné, des options côte à côte, des chiffres à essayer.</value>
     </data>
+    <data name="BoardsPromptFlow" xml:space="preserve">
+        <value>Dessine comment une licence passe du paiement au projet d’un client.</value>
+    </data>
+    <data name="BoardsPromptCompare" xml:space="preserve">
+        <value>Compare trois prestataires de paiement pour nos forfaits, côte à côte.</value>
+    </data>
+    <data name="BoardsPromptNumbers" xml:space="preserve">
+        <value>Fais un tableau où je peux essayer des prix de forfaits et voir ce qu’ils rapportent sur un an.</value>
+    </data>
     <data name="BoardsEmpty" xml:space="preserve">
         <value>Pas encore de tableau. Demandez-en un à votre agent, et il apparaîtra ici.</value>
     </data>
@@ -4457,6 +4469,9 @@
     </data>
     <data name="HomeBoardsTitle" xml:space="preserve">
         <value>Des tableaux, pas des murs de texte</value>
+    </data>
+    <data name="HomeBoardsSubtitle" xml:space="preserve">
+        <value>Demandez à votre agent de vous expliquer quelque chose : au lieu d’une longue réponse, il construit ici un tableau, avec les composants et le thème de l’application.</value>
     </data>
     <data name="HomeBoardsPointDiagram" xml:space="preserve">
         <value>Un parcours ou une architecture, dessinés et animés</value>
@@ -4629,6 +4644,12 @@
     <data name="HomeCardCustomizeText" xml:space="preserve">
         <value>Demandez à votre agent d’ajouter les outils, appareils et états dont votre équipe a besoin.</value>
     </data>
+    <data name="ProgressEmptyText" xml:space="preserve">
+        <value>Aucune tâche pour l’instant. Quand un agent travaille sur quelque chose de long, comme un déploiement ou une nouvelle fonctionnalité, ses étapes et ses questions pour vous s’affichent ici.</value>
+    </data>
+    <data name="ProgressVisitorText" xml:space="preserve">
+        <value>Les tâches des agents ne s’affichent que sur l’ordinateur où tourne cet établi.</value>
+    </data>
     <data name="HomeBoardsPointPages" xml:space="preserve">
         <value>Un processus sur les pages mêmes de votre application, reliées par des flèches</value>
     </data>
@@ -4637,6 +4658,654 @@
     </data>
     <data name="ZoomOut" xml:space="preserve">
         <value>Zoom arrière</value>
+    </data>
+    <data name="DeploymentsBoardTitle" xml:space="preserve">
+        <value>Ce que nous déployons, et comment</value>
+    </data>
+    <data name="DeploymentsBoardSummary" xml:space="preserve">
+        <value>Chaque démo, site, établi et application que bitfabric et bitplatform déploient, avec ce sur quoi chacun tourne ; choisissez des critères pour faire ressortir ceux qui les réunissent tous</value>
+    </data>
+    <data name="DeploymentsBoardVersion1" xml:space="preserve">
+        <value>Première version : tout ce que bitfabric et bitplatform déploient, avec ce sur quoi chacun tourne.</value>
+    </data>
+    <data name="TelemetryTitle" xml:space="preserve">
+        <value>Télémétrie</value>
+    </data>
+    <data name="TelemetryLead" xml:space="preserve">
+        <value>Ce que votre application envoie depuis son serveur, ses pages et ses applications, sous forme de cartes que tout le monde peut lire.</value>
+    </data>
+    <data name="TelemetryEnvironment" xml:space="preserve">
+        <value>Environnement</value>
+    </data>
+    <data name="TelemetryPeriod" xml:space="preserve">
+        <value>Période</value>
+    </data>
+    <data name="TelemetryRange1Hour" xml:space="preserve">
+        <value>1 heure</value>
+    </data>
+    <data name="TelemetryRange24Hours" xml:space="preserve">
+        <value>24 heures</value>
+    </data>
+    <data name="TelemetryRange7Days" xml:space="preserve">
+        <value>7 jours</value>
+    </data>
+    <data name="TelemetryRange30Days" xml:space="preserve">
+        <value>30 jours</value>
+    </data>
+    <data name="TelemetryArrange" xml:space="preserve">
+        <value>Organiser</value>
+    </data>
+    <data name="TelemetryDone" xml:space="preserve">
+        <value>Terminé</value>
+    </data>
+    <data name="TelemetryAddWithAi" xml:space="preserve">
+        <value>Ajouter avec votre IA</value>
+    </data>
+    <data name="TelemetryAreas" xml:space="preserve">
+        <value>Domaines</value>
+    </data>
+    <data name="TelemetryAll" xml:space="preserve">
+        <value>Tout</value>
+    </data>
+    <data name="TelemetryAskTitle" xml:space="preserve">
+        <value>Une autre carte, ou une alerte ? Demandez à votre IA.</value>
+    </data>
+    <data name="TelemetryAskLead" xml:space="preserve">
+        <value>Votre agent IA accède à bit Fabric via MCP. Dites avec vos propres mots ce que vous voulez voir ou ce dont vous voulez être averti, et il l’ajoute ici.</value>
+    </data>
+    <data name="TelemetryExamples" xml:space="preserve">
+        <value>Idées de demandes</value>
+    </data>
+    <data name="TelemetryExampleCard" xml:space="preserve">
+        <value>Ajoute une carte avec les cinq pages les plus visitées cette semaine.</value>
+    </data>
+    <data name="TelemetryExampleCostAlert" xml:space="preserve">
+        <value>Préviens-moi quand l’IA coûte plus de 10 $ en 15 minutes.</value>
+    </data>
+    <data name="TelemetryExampleJobsAlert" xml:space="preserve">
+        <value>Alerte-moi quand plus de 5 tâches en arrière-plan échouent en une heure.</value>
+    </data>
+    <data name="TelemetryConnect" xml:space="preserve">
+        <value>Connecter votre IA</value>
+    </data>
+    <data name="TelemetryConnectNote" xml:space="preserve">
+        <value>Dans l’application, ce bouton explique comment connecter votre agent IA au MCP de bit Fabric.</value>
+    </data>
+    <data name="TelemetryAskRemoveNote" xml:space="preserve">
+        <value>Tout ce qu’elle ajoute, vous pouvez le supprimer ici même.</value>
+    </data>
+    <data name="TelemetryClose" xml:space="preserve">
+        <value>Fermer</value>
+    </data>
+    <data name="TelemetryAllGood" xml:space="preserve">
+        <value>Tout va bien</value>
+    </data>
+    <data name="TelemetryAllGoodLine" xml:space="preserve">
+        <value>Chaque chiffre est là où il doit être, et aucune alerte n’est déclenchée.</value>
+    </data>
+    <data name="TelemetrySummaryWatch" xml:space="preserve">
+        <value>Tout fonctionne ; {0} à surveiller</value>
+    </data>
+    <data name="TelemetrySummaryBad" xml:space="preserve">
+        <value>{0} à examiner</value>
+    </data>
+    <data name="TelemetrySummaryBoth" xml:space="preserve">
+        <value>{0} à examiner, {1} à surveiller</value>
+    </data>
+    <data name="TelemetryNeedsLook" xml:space="preserve">
+        <value>À examiner</value>
+    </data>
+    <data name="TelemetryWorthWatching" xml:space="preserve">
+        <value>À surveiller</value>
+    </data>
+    <data name="TelemetryGood" xml:space="preserve">
+        <value>Bon</value>
+    </data>
+    <data name="TelemetryGroupYours" xml:space="preserve">
+        <value>Vos cartes</value>
+    </data>
+    <data name="TelemetryGroupSpeed" xml:space="preserve">
+        <value>Vitesse</value>
+    </data>
+    <data name="TelemetryGroupPeople" xml:space="preserve">
+        <value>Utilisateurs et connexions</value>
+    </data>
+    <data name="TelemetryGroupAi" xml:space="preserve">
+        <value>IA</value>
+    </data>
+    <data name="TelemetryGroupJobs" xml:space="preserve">
+        <value>Tâches en arrière-plan</value>
+    </data>
+    <data name="TelemetryGroupFiles" xml:space="preserve">
+        <value>Fichiers et images</value>
+    </data>
+    <data name="TelemetryGroupServer" xml:space="preserve">
+        <value>Serveur</value>
+    </data>
+    <data name="TelemetryMadeByAi" xml:space="preserve">
+        <value>Créée par votre IA</value>
+    </data>
+    <data name="TelemetryYoursEmptyTitle" xml:space="preserve">
+        <value>Pas encore de carte à vous</value>
+    </data>
+    <data name="TelemetryYoursEmptyLine" xml:space="preserve">
+        <value>Demandez-en une à votre IA, avec vos propres mots.</value>
+    </data>
+    <data name="TelemetryAskedAs" xml:space="preserve">
+        <value>Vous avez demandé : « {0} »</value>
+    </data>
+    <data name="TelemetryAskedCostPerUser" xml:space="preserve">
+        <value>Montre-moi ce que coûte l’IA par utilisateur actif chaque jour.</value>
+    </data>
+    <data name="TelemetryAskedSignUps" xml:space="preserve">
+        <value>Préviens-moi si personne ne s’inscrit pendant 6 heures.</value>
+    </data>
+    <data name="TelemetryCardTopPages" xml:space="preserve">
+        <value>Pages les plus visitées</value>
+    </data>
+    <data name="TelemetryCardTopPagesLine" xml:space="preserve">
+        <value>Pages vues cette semaine, par les visiteurs qui ont accepté les statistiques.</value>
+    </data>
+    <data name="TelemetryCardCostPerUser" xml:space="preserve">
+        <value>Coût de l’IA par utilisateur actif</value>
+    </data>
+    <data name="TelemetryCardCostPerUserLine" xml:space="preserve">
+        <value>Le coût de l’IA du jour, divisé par le nombre de personnes connectées aujourd’hui.</value>
+    </data>
+    <data name="TelemetryCardAnswerTime" xml:space="preserve">
+        <value>Temps de réponse</value>
+    </data>
+    <data name="TelemetryCardAnswerTimeLine" xml:space="preserve">
+        <value>95 requêtes sur 100 reçoivent une réponse dans ce délai.</value>
+    </data>
+    <data name="TelemetryCardTypicalTime" xml:space="preserve">
+        <value>Temps de réponse habituel</value>
+    </data>
+    <data name="TelemetryCardTypicalTimeLine" xml:space="preserve">
+        <value>La moitié des requêtes reçoivent une réponse dans ce délai.</value>
+    </data>
+    <data name="TelemetryCardFailedRequests" xml:space="preserve">
+        <value>Requêtes en échec</value>
+    </data>
+    <data name="TelemetryCardFailedRequestsLine" xml:space="preserve">
+        <value>Les requêtes auxquelles le serveur n’a pas pu répondre.</value>
+    </data>
+    <data name="TelemetryCardRequests" xml:space="preserve">
+        <value>Requêtes</value>
+    </data>
+    <data name="TelemetryCardRequestsLine" xml:space="preserve">
+        <value>Le niveau d’activité de l’application.</value>
+    </data>
+    <data name="TelemetryUnitPerMinute" xml:space="preserve">
+        <value>par minute</value>
+    </data>
+    <data name="TelemetryCardSlowestPages" xml:space="preserve">
+        <value>Pages les plus lentes</value>
+    </data>
+    <data name="TelemetryCardSlowestPagesLine" xml:space="preserve">
+        <value>Les cinq qui font attendre le plus longtemps.</value>
+    </data>
+    <data name="TelemetryCardPageLoad" xml:space="preserve">
+        <value>Chargement des pages dans le navigateur</value>
+    </data>
+    <data name="TelemetryCardPageLoadLine" xml:space="preserve">
+        <value>Mesuré dans les navigateurs de vos visiteurs (Web Vitals).</value>
+    </data>
+    <data name="TelemetryCardOutside" xml:space="preserve">
+        <value>Services externes</value>
+    </data>
+    <data name="TelemetryCardOutsideLine" xml:space="preserve">
+        <value>Le temps que votre application passe à attendre chacun, par hôte.</value>
+    </data>
+    <data name="TelemetryCardSlowQueries" xml:space="preserve">
+        <value>Requêtes de base de données les plus lentes</value>
+    </data>
+    <data name="TelemetryCardSlowQueriesLine" xml:space="preserve">
+        <value>Les requêtes les plus longues, et leur durée.</value>
+    </data>
+    <data name="TelemetryCardCache" xml:space="preserve">
+        <value>Lu depuis le cache</value>
+    </data>
+    <data name="TelemetryCardCacheLine" xml:space="preserve">
+        <value>Les lectures servies sans passer par la base de données.</value>
+    </data>
+    <data name="TelemetryCardOnline" xml:space="preserve">
+        <value>En ligne maintenant</value>
+    </data>
+    <data name="TelemetryCardOnlineLine" xml:space="preserve">
+        <value>Connexions en temps réel ; une personne avec deux onglets ouverts compte deux fois.</value>
+    </data>
+    <data name="TelemetryCardSignIns" xml:space="preserve">
+        <value>Connexions</value>
+    </data>
+    <data name="TelemetryCardSignInsLine" xml:space="preserve">
+        <value>Les personnes qui se sont connectées pendant cette période.</value>
+    </data>
+    <data name="TelemetryCardFailedSignIns" xml:space="preserve">
+        <value>Connexions échouées</value>
+    </data>
+    <data name="TelemetryCardFailedSignInsLine" xml:space="preserve">
+        <value>Mots de passe et codes erronés. Un pic peut signifier que quelqu’un essaie de deviner.</value>
+    </data>
+    <data name="TelemetryCardSignUps" xml:space="preserve">
+        <value>Nouveaux comptes</value>
+    </data>
+    <data name="TelemetryCardSignUpsLine" xml:space="preserve">
+        <value>Les personnes qui se sont inscrites.</value>
+    </data>
+    <data name="TelemetryCardDenied" xml:space="preserve">
+        <value>Accès refusés</value>
+    </data>
+    <data name="TelemetryCardDeniedLine" xml:space="preserve">
+        <value>Les demandes portant sur quelque chose que l’utilisateur n’a pas le droit d’ouvrir.</value>
+    </data>
+    <data name="TelemetryCardAiCost" xml:space="preserve">
+        <value>Coût de l’IA</value>
+    </data>
+    <data name="TelemetryCardAiCostLine" xml:space="preserve">
+        <value>Calculé à partir des jetons utilisés par chaque modèle.</value>
+    </data>
+    <data name="TelemetryCardTokens" xml:space="preserve">
+        <value>Jetons par modèle</value>
+    </data>
+    <data name="TelemetryCardTokensLine" xml:space="preserve">
+        <value>Ce que chaque modèle a lu et écrit.</value>
+    </data>
+    <data name="TelemetryCardAiTime" xml:space="preserve">
+        <value>Temps de réponse de l’IA</value>
+    </data>
+    <data name="TelemetryCardAiTimeLine" xml:space="preserve">
+        <value>95 réponses sur 100 commencent dans ce délai.</value>
+    </data>
+    <data name="TelemetryCardChats" xml:space="preserve">
+        <value>Conversations en cours</value>
+    </data>
+    <data name="TelemetryCardChatsLine" xml:space="preserve">
+        <value>Les réponses que l’IA est en train d’écrire.</value>
+    </data>
+    <data name="TelemetryCardFailedJobs" xml:space="preserve">
+        <value>Tâches en échec</value>
+    </data>
+    <data name="TelemetryCardFailedJobsLine" xml:space="preserve">
+        <value>Les tâches abandonnées après leurs nouvelles tentatives.</value>
+    </data>
+    <data name="TelemetryCardJobsDone" xml:space="preserve">
+        <value>Tâches terminées</value>
+    </data>
+    <data name="TelemetryCardJobsDoneLine" xml:space="preserve">
+        <value>Les tâches en arrière-plan terminées pendant cette période.</value>
+    </data>
+    <data name="TelemetryCardJobTimes" xml:space="preserve">
+        <value>Durée de chaque tâche</value>
+    </data>
+    <data name="TelemetryCardJobTimesLine" xml:space="preserve">
+        <value>Une exécution typique, puis la plus longue, par tâche.</value>
+    </data>
+    <data name="TelemetryCardResize" xml:space="preserve">
+        <value>Temps de redimensionnement des images</value>
+    </data>
+    <data name="TelemetryCardResizeLine" xml:space="preserve">
+        <value>95 images sur 100 sont prêtes dans ce délai.</value>
+    </data>
+    <data name="TelemetryCardUploads" xml:space="preserve">
+        <value>Fichiers envoyés</value>
+    </data>
+    <data name="TelemetryCardUploadsLine" xml:space="preserve">
+        <value>Les images et fichiers envoyés par les utilisateurs.</value>
+    </data>
+    <data name="TelemetryCardCpu" xml:space="preserve">
+        <value>CPU</value>
+    </data>
+    <data name="TelemetryCardCpuLine" xml:space="preserve">
+        <value>La charge de travail du serveur.</value>
+    </data>
+    <data name="TelemetryCardMemory" xml:space="preserve">
+        <value>Mémoire</value>
+    </data>
+    <data name="TelemetryCardMemoryLine" xml:space="preserve">
+        <value>Ce que l’application garde en mémoire.</value>
+    </data>
+    <data name="TelemetryCardErrors" xml:space="preserve">
+        <value>Erreurs inattendues</value>
+    </data>
+    <data name="TelemetryCardErrorsLine" xml:space="preserve">
+        <value>Les erreurs que le code n’avait pas prévues, à examiner.</value>
+    </data>
+    <data name="TelemetryCardInstances" xml:space="preserve">
+        <value>Instances en cours d’exécution</value>
+    </data>
+    <data name="TelemetryCardInstancesLine" xml:space="preserve">
+        <value>Chaque instance du serveur, et la version qu’elle exécute.</value>
+    </data>
+    <data name="TelemetryNow" xml:space="preserve">
+        <value>Maintenant</value>
+    </data>
+    <data name="TelemetryEstimate" xml:space="preserve">
+        <value>Estimation</value>
+    </data>
+    <data name="TelemetryEstimateTip" xml:space="preserve">
+        <value>Calculé à partir d’un échantillon des traces : c’est proche, mais pas exact.</value>
+    </data>
+    <data name="TelemetryMore" xml:space="preserve">
+        <value>Plus</value>
+    </data>
+    <data name="TelemetryAskWhy" xml:space="preserve">
+        <value>Demander pourquoi à votre IA</value>
+    </data>
+    <data name="TelemetryWhyPrompt" xml:space="preserve">
+        <value>Regarde la carte « {0} » dans la télémétrie de mon application ({1}) sur bit Fabric et dis-moi pourquoi elle a changé sur la période écoulée ({2}).</value>
+    </data>
+    <data name="TelemetryWhyCopied" xml:space="preserve">
+        <value>Question copiée</value>
+    </data>
+    <data name="TelemetryWhyCopiedLine" xml:space="preserve">
+        <value>Collez-la dans le chat de votre agent IA.</value>
+    </data>
+    <data name="TelemetryHide" xml:space="preserve">
+        <value>Masquer</value>
+    </data>
+    <data name="TelemetryDelete" xml:space="preserve">
+        <value>Supprimer</value>
+    </data>
+    <data name="TelemetryCancel" xml:space="preserve">
+        <value>Annuler</value>
+    </data>
+    <data name="TelemetryDeleteCardTitle" xml:space="preserve">
+        <value>Supprimer cette carte ?</value>
+    </data>
+    <data name="TelemetryDeleteCardMessage" xml:space="preserve">
+        <value>Votre IA peut la rajouter à tout moment.</value>
+    </data>
+    <data name="TelemetryDragToMove" xml:space="preserve">
+        <value>Faire glisser pour déplacer</value>
+    </data>
+    <data name="TelemetrySize" xml:space="preserve">
+        <value>Taille</value>
+    </data>
+    <data name="TelemetrySizeSmall" xml:space="preserve">
+        <value>Petite</value>
+    </data>
+    <data name="TelemetrySizeWide" xml:space="preserve">
+        <value>Large</value>
+    </data>
+    <data name="TelemetrySizeFull" xml:space="preserve">
+        <value>Pleine largeur</value>
+    </data>
+    <data name="TelemetryComparedWithBefore" xml:space="preserve">
+        <value>Par rapport à la période précédente</value>
+    </data>
+    <data name="TelemetryOverThePeriod" xml:space="preserve">
+        <value>Sur la période</value>
+    </data>
+    <data name="TelemetryNotMeasured" xml:space="preserve">
+        <value>Pas encore mesuré : rien n’est arrivé pendant cette période.</value>
+    </data>
+    <data name="TelemetryHiddenCards" xml:space="preserve">
+        <value>Cartes masquées</value>
+    </data>
+    <data name="TelemetryPutBack" xml:space="preserve">
+        <value>Tout réafficher</value>
+    </data>
+    <data name="TelemetryNoneHidden" xml:space="preserve">
+        <value>Aucune. Masquez une carte depuis son menu, et elle vous attendra ici.</value>
+    </data>
+    <data name="TelemetryErrorTitle" xml:space="preserve">
+        <value>Impossible de lire les chiffres</value>
+    </data>
+    <data name="TelemetryErrorLine" xml:space="preserve">
+        <value>bit Fabric continue de les recevoir ; réessayez dans un instant.</value>
+    </data>
+    <data name="TelemetryTryAgain" xml:space="preserve">
+        <value>Réessayer</value>
+    </data>
+    <data name="TelemetryEmptyTitle" xml:space="preserve">
+        <value>Rien reçu de {0} pour l’instant</value>
+    </data>
+    <data name="TelemetryEmptyLine" xml:space="preserve">
+        <value>Votre application commence à envoyer ses données dès que cet environnement a sa clé de télémétrie. Demandez à votre IA de la configurer :</value>
+    </data>
+    <data name="TelemetryEmptyPrompt" xml:space="preserve">
+        <value>Envoie la télémétrie de mon application à bit Fabric.</value>
+    </data>
+    <data name="TelemetryAlertsTitle" xml:space="preserve">
+        <value>Alertes</value>
+    </data>
+    <data name="TelemetryAlertsLead" xml:space="preserve">
+        <value>Votre IA les configure ; bit Fabric les vérifie chaque minute et vous prévient sur les canaux de votre projet.</value>
+    </data>
+    <data name="TelemetryAlertsEmptyTitle" xml:space="preserve">
+        <value>Pas encore d’alerte</value>
+    </data>
+    <data name="TelemetryAlertsEmptyLine" xml:space="preserve">
+        <value>Demandez-en une à votre IA, par exemple :</value>
+    </data>
+    <data name="TelemetryAlertJobs" xml:space="preserve">
+        <value>Plus de 5 tâches en arrière-plan échouent en une heure</value>
+    </data>
+    <data name="TelemetryAlertCost" xml:space="preserve">
+        <value>L’IA coûte plus de 10 $ en 15 minutes</value>
+    </data>
+    <data name="TelemetryAlertSignUps" xml:space="preserve">
+        <value>Personne ne s’inscrit pendant 6 heures</value>
+    </data>
+    <data name="TelemetryAlertFiring" xml:space="preserve">
+        <value>Déclenchée</value>
+    </data>
+    <data name="TelemetryAlertQuiet" xml:space="preserve">
+        <value>Calme</value>
+    </data>
+    <data name="TelemetryAlertPaused" xml:space="preserve">
+        <value>En pause</value>
+    </data>
+    <data name="TelemetryAlertFiringFor" xml:space="preserve">
+        <value>Depuis {0} minutes : {1} tâches ont échoué</value>
+    </data>
+    <data name="TelemetryAlertLastFired" xml:space="preserve">
+        <value>Dernier déclenchement il y a {0} jours</value>
+    </data>
+    <data name="TelemetryAlertNeverFired" xml:space="preserve">
+        <value>Jamais déclenchée</value>
+    </data>
+    <data name="TelemetryAlertWatching" xml:space="preserve">
+        <value>Vérifier cette alerte</value>
+    </data>
+    <data name="TelemetryChannelsEmailPush" xml:space="preserve">
+        <value>Par e-mail et notification push</value>
+    </data>
+    <data name="TelemetryChannelsEmail" xml:space="preserve">
+        <value>Par e-mail</value>
+    </data>
+    <data name="TelemetryDeleteAlertTitle" xml:space="preserve">
+        <value>Supprimer cette alerte ?</value>
+    </data>
+    <data name="TelemetryDeleteAlertMessage" xml:space="preserve">
+        <value>Votre IA peut la reconfigurer à tout moment.</value>
+    </data>
+    <data name="TelemetryGroupVisitors" xml:space="preserve">
+        <value>De la visite au client</value>
+    </data>
+    <data name="TelemetryGroupMonitoringUse" xml:space="preserve">
+        <value>Utilisation de la surveillance</value>
+    </data>
+    <data name="TelemetryGroupCli" xml:space="preserve">
+        <value>bit CLI</value>
+    </data>
+    <data name="TelemetryNew" xml:space="preserve">
+        <value>Nouveau</value>
+    </data>
+    <data name="TelemetryNewTip" xml:space="preserve">
+        <value>Une carte rendue possible par les métriques les plus récentes de l’application.</value>
+    </data>
+    <data name="TelemetryCardSignUpWays" xml:space="preserve">
+        <value>Nouveaux comptes par origine</value>
+    </data>
+    <data name="TelemetryCardSignUpWaysLine" xml:space="preserve">
+        <value>Comment chaque nouveau compte a été créé.</value>
+    </data>
+    <data name="TelemetryCardSignInMethods" xml:space="preserve">
+        <value>Connexions par méthode</value>
+    </data>
+    <data name="TelemetryCardSignInMethodsLine" xml:space="preserve">
+        <value>Comment les utilisateurs se sont connectés, selon leur première étape.</value>
+    </data>
+    <data name="TelemetryCardCallsToAction" xml:space="preserve">
+        <value>Appels à l’action</value>
+    </data>
+    <data name="TelemetryCardCallsToActionLine" xml:space="preserve">
+        <value>Les clics sur les boutons de la page d’accueil.</value>
+    </data>
+    <data name="TelemetryCardNewProject" xml:space="preserve">
+        <value>Page Nouveau projet</value>
+    </data>
+    <data name="TelemetryCardNewProjectLine" xml:space="preserve">
+        <value>Les visites arrivées à chaque étape, et les lignes copiées.</value>
+    </data>
+    <data name="TelemetryCardTrials" xml:space="preserve">
+        <value>Essais démarrés</value>
+    </data>
+    <data name="TelemetryCardTrialsLine" xml:space="preserve">
+        <value>Les projets pour lesquels bit new a demandé un Essai, hors exécutions de CI.</value>
+    </data>
+    <data name="TelemetryCardLicenses" xml:space="preserve">
+        <value>Licences émises</value>
+    </data>
+    <data name="TelemetryCardLicensesLine" xml:space="preserve">
+        <value>Les licences obtenues par les équipes, selon que le projet a d’abord eu un Essai ou non.</value>
+    </data>
+    <data name="TelemetryCardEvaluations" xml:space="preserve">
+        <value>Évaluations par IA</value>
+    </data>
+    <data name="TelemetryCardEvaluationsLine" xml:space="preserve">
+        <value>Les évaluations de bit Fabric faites par l’IA des visiteurs, selon qu’elles les ont convaincus ou non.</value>
+    </data>
+    <data name="TelemetryCardMcpTools" xml:space="preserve">
+        <value>Appels d’outils MCP</value>
+    </data>
+    <data name="TelemetryCardMcpToolsLine" xml:space="preserve">
+        <value>Les outils les plus appelés par les agents IA.</value>
+    </data>
+    <data name="TelemetryCardStatusViews" xml:space="preserve">
+        <value>Vues des pages d’état</value>
+    </data>
+    <data name="TelemetryCardStatusViewsLine" xml:space="preserve">
+        <value>Pages d’état publiques affichées.</value>
+    </data>
+    <data name="TelemetryCardAppsConnected" xml:space="preserve">
+        <value>Applications connectées</value>
+    </data>
+    <data name="TelemetryCardAppsConnectedLine" xml:space="preserve">
+        <value>Approbations finalisées : nouveaux projets, nouveaux environnements et reconnexions.</value>
+    </data>
+    <data name="TelemetryCardConnectionsLost" xml:space="preserve">
+        <value>Connexions perdues</value>
+    </data>
+    <data name="TelemetryCardConnectionsLostLine" xml:space="preserve">
+        <value>Les environnements que bit Fabric a cessé de lire, par motif.</value>
+    </data>
+    <data name="TelemetryCardScansRun" xml:space="preserve">
+        <value>Scans effectués</value>
+    </data>
+    <data name="TelemetryCardScansRunLine" xml:space="preserve">
+        <value>Scans de sécurité, SEO, domaine et performances terminés.</value>
+    </data>
+    <data name="TelemetryCardIncidents" xml:space="preserve">
+        <value>Incidents ouverts</value>
+    </data>
+    <data name="TelemetryCardIncidentsLine" xml:space="preserve">
+        <value>Incidents ouverts en dehors des maintenances.</value>
+    </data>
+    <data name="TelemetryCardCliCommands" xml:space="preserve">
+        <value>Commandes exécutées</value>
+    </data>
+    <data name="TelemetryCardCliCommandsLine" xml:space="preserve">
+        <value>Les exécutions de chaque commande hors CI, et la part qui a réussi.</value>
+    </data>
+    <data name="TelemetryCardCliNew" xml:space="preserve">
+        <value>Réussite de bit new</value>
+    </data>
+    <data name="TelemetryCardCliNewLine" xml:space="preserve">
+        <value>Part des exécutions de bit new hors CI qui ont créé le projet.</value>
+    </data>
+    <data name="TelemetryCardCliFailing" xml:space="preserve">
+        <value>Où les exécutions échouent</value>
+    </data>
+    <data name="TelemetryCardCliFailingLine" xml:space="preserve">
+        <value>Les étapes qui ont le plus échoué.</value>
+    </data>
+    <data name="TelemetryWayCode" xml:space="preserve">
+        <value>Code à la connexion</value>
+    </data>
+    <data name="TelemetryWayForm" xml:space="preserve">
+        <value>Formulaire d’inscription</value>
+    </data>
+    <data name="TelemetryWayInvitation" xml:space="preserve">
+        <value>Invitation</value>
+    </data>
+    <data name="TelemetryMethodEmail" xml:space="preserve">
+        <value>Code par e-mail</value>
+    </data>
+    <data name="TelemetryMethodExternal" xml:space="preserve">
+        <value>Google ou GitHub</value>
+    </data>
+    <data name="TelemetryMethodPasskey" xml:space="preserve">
+        <value>Clé d’accès</value>
+    </data>
+    <data name="TelemetryMethodPassword" xml:space="preserve">
+        <value>Mot de passe</value>
+    </data>
+    <data name="TelemetryCtaGetStarted" xml:space="preserve">
+        <value>Commencer</value>
+    </data>
+    <data name="TelemetryCtaSeeItRunning" xml:space="preserve">
+        <value>Le voir en action</value>
+    </data>
+    <data name="TelemetryCtaPricing" xml:space="preserve">
+        <value>Tarifs</value>
+    </data>
+    <data name="TelemetryCtaCompare" xml:space="preserve">
+        <value>Comparer</value>
+    </data>
+    <data name="TelemetryStepProduct" xml:space="preserve">
+        <value>Votre produit</value>
+    </data>
+    <data name="TelemetryStepWhatItDoes" xml:space="preserve">
+        <value>Ce qu’il fait</value>
+    </data>
+    <data name="TelemetryStepDevices" xml:space="preserve">
+        <value>Vos appareils</value>
+    </data>
+    <data name="TelemetryStepGetIt" xml:space="preserve">
+        <value>L’obtenir</value>
+    </data>
+    <data name="TelemetryStepLineCopied" xml:space="preserve">
+        <value>Ligne copiée</value>
+    </data>
+    <data name="TelemetryLicenseAfterTrial" xml:space="preserve">
+        <value>Après un Essai</value>
+    </data>
+    <data name="TelemetryLicenseWithoutTrial" xml:space="preserve">
+        <value>Sans Essai</value>
+    </data>
+    <data name="TelemetryLicenseAgain" xml:space="preserve">
+        <value>Renouvelée ou transférée</value>
+    </data>
+    <data name="TelemetryConvinced" xml:space="preserve">
+        <value>Convaincu</value>
+    </data>
+    <data name="TelemetryNotConvinced" xml:space="preserve">
+        <value>Pas convaincu</value>
+    </data>
+    <data name="TelemetryDidNotSay" xml:space="preserve">
+        <value>Sans avis</value>
+    </data>
+    <data name="TelemetryLostWithdrawn" xml:space="preserve">
+        <value>Approbation retirée</value>
+    </data>
+    <data name="TelemetryLostByTeam" xml:space="preserve">
+        <value>Déconnecté par l’équipe</value>
+    </data>
+    <data name="TelemetryLostReportGone" xml:space="preserve">
+        <value>Rapport disparu</value>
     </data>
     <data name="HomeWhyLiveText" xml:space="preserve">
         <value>Épinglez un commentaire n’importe où sur une page, tapé ou dicté. Sur votre propre ordinateur, votre agent de code le reçoit pendant que vous écrivez, modifie la page, répond sur le commentaire et le coche. Fonctionne avec Claude Code, Codex, Copilot, Gemini, Junie et Cursor.</value>

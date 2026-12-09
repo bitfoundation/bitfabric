@@ -1,0 +1,843 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="SkipToContent" xml:space="preserve">
+        <value>Saltar al contenido</value>
+    </data>
+    <data name="Menu" xml:space="preserve">
+        <value>Menú</value>
+    </data>
+    <data name="CloseMenu" xml:space="preserve">
+        <value>Cerrar el menú</value>
+    </data>
+    <data name="SignIn" xml:space="preserve">
+        <value>Iniciar sesión</value>
+    </data>
+    <data name="Language" xml:space="preserve">
+        <value>Idioma</value>
+    </data>
+    <data name="SwitchToDark" xml:space="preserve">
+        <value>Cambiar al modo oscuro</value>
+    </data>
+    <data name="SwitchToLight" xml:space="preserve">
+        <value>Cambiar al modo claro</value>
+    </data>
+    <data name="Dismiss" xml:space="preserve">
+        <value>Descartar</value>
+    </data>
+    <data name="FooterProduct" xml:space="preserve">
+        <value>Producto</value>
+    </data>
+    <data name="FooterCompany" xml:space="preserve">
+        <value>Empresa</value>
+    </data>
+    <data name="FooterLegal" xml:space="preserve">
+        <value>Legal</value>
+    </data>
+    <data name="About" xml:space="preserve">
+        <value>Acerca de</value>
+    </data>
+    <data name="Contact" xml:space="preserve">
+        <value>Contacto</value>
+    </data>
+    <data name="Privacy" xml:space="preserve">
+        <value>Privacidad</value>
+    </data>
+    <data name="Terms" xml:space="preserve">
+        <value>Términos</value>
+    </data>
+    <data name="Cookies" xml:space="preserve">
+        <value>Cookies</value>
+    </data>
+    <data name="Imprint" xml:space="preserve">
+        <value>Aviso legal</value>
+    </data>
+    <data name="AccessibilityStatement" xml:space="preserve">
+        <value>Accesibilidad</value>
+    </data>
+    <data name="ServiceStatus" xml:space="preserve">
+        <value>Estado del servicio</value>
+    </data>
+    <data name="PrivacySettings" xml:space="preserve">
+        <value>Configuración de privacidad</value>
+    </data>
+    <data name="Copyright" xml:space="preserve">
+        <value>© {0} {1}. Todos los derechos reservados.</value>
+    </data>
+    <data name="SampleSite" xml:space="preserve">
+        <value>Este es un sitio de ejemplo. La empresa, las personas y las cifras que aparecen en él son ficticias.</value>
+    </data>
+    <data name="ConsentTitle" xml:space="preserve">
+        <value>Tu privacidad</value>
+    </data>
+    <data name="ConsentBody" xml:space="preserve">
+        <value>Nos gustaría medir lo rápido que va este sitio y cómo se usa, para poder mejorarlo. No se recoge nada de eso hasta que aceptes, y no usamos cookies. Los errores se notifican en cualquier caso, sin revelar quién eres.</value>
+    </data>
+    <data name="ConsentAccept" xml:space="preserve">
+        <value>Aceptar</value>
+    </data>
+    <data name="ConsentReject" xml:space="preserve">
+        <value>No, gracias</value>
+    </data>
+    <data name="ConsentChoose" xml:space="preserve">
+        <value>Quiero elegir</value>
+    </data>
+    <data name="ConsentSave" xml:space="preserve">
+        <value>Guardar mis preferencias</value>
+    </data>
+    <data name="ConsentPerformance" xml:space="preserve">
+        <value>Rendimiento y diagnóstico</value>
+    </data>
+    <data name="ConsentPerformanceHint" xml:space="preserve">
+        <value>Lo rápido que cargan y responden las páginas, y los detalles que ayudan a corregir los errores con los que se encuentran los visitantes.</value>
+    </data>
+    <data name="ConsentAnalytics" xml:space="preserve">
+        <value>Estadísticas de uso</value>
+    </data>
+    <data name="ConsentAnalyticsHint" xml:space="preserve">
+        <value>Qué páginas se leen y qué botones se pulsan, sin revelar quién eres.</value>
+    </data>
+    <data name="PlatformiOS" xml:space="preserve">
+        <value>iPhone y iPad</value>
+    </data>
+    <data name="PlatformAndroid" xml:space="preserve">
+        <value>Android</value>
+    </data>
+    <data name="PlatformWindows" xml:space="preserve">
+        <value>Windows</value>
+    </data>
+    <data name="PlatformmacOS" xml:space="preserve">
+        <value>Mac</value>
+    </data>
+    <data name="PlatformWeb" xml:space="preserve">
+        <value>Web</value>
+    </data>
+    <data name="StatusLive" xml:space="preserve">
+        <value>Ya disponible</value>
+    </data>
+    <data name="StatusPreOrder" xml:space="preserve">
+        <value>Preventa</value>
+    </data>
+    <data name="StatusComingSoon" xml:space="preserve">
+        <value>Próximamente</value>
+    </data>
+    <data name="BadgeAppStore" xml:space="preserve">
+        <value>Descárgalo en el App Store</value>
+    </data>
+    <data name="BadgeGooglePlay" xml:space="preserve">
+        <value>Disponible en Google Play</value>
+    </data>
+    <data name="BadgeMicrosoft" xml:space="preserve">
+        <value>Obtenlo de Microsoft</value>
+    </data>
+    <data name="DownloadForWindows" xml:space="preserve">
+        <value>Descargar para Windows</value>
+    </data>
+    <data name="DownloadForMac" xml:space="preserve">
+        <value>Descargar para Mac</value>
+    </data>
+    <data name="OpenWebApp" xml:space="preserve">
+        <value>Abrir en tu navegador</value>
+    </data>
+    <data name="InstallWebApp" xml:space="preserve">
+        <value>Instalar en este dispositivo</value>
+    </data>
+    <data name="ScanToGetApp" xml:space="preserve">
+        <value>Apunta aquí con la cámara de tu teléfono para obtener la app.</value>
+    </data>
+    <data name="QrAlt" xml:space="preserve">
+        <value>Código QR que abre la página de la app en la tienda de tu teléfono</value>
+    </data>
+    <data name="YourDevice" xml:space="preserve">
+        <value>Para tu dispositivo</value>
+    </data>
+    <data name="AppStoreRating" xml:space="preserve">
+        <value>{0} en el App Store</value>
+    </data>
+    <data name="RatingsCount" xml:space="preserve">
+        <value>{0} valoraciones</value>
+    </data>
+    <data name="RatingsCountOne" xml:space="preserve">
+        <value>{0} valoración</value>
+    </data>
+    <data name="WaitlistEmailLabel" xml:space="preserve">
+        <value>Correo electrónico</value>
+    </data>
+    <data name="WaitlistNameLabel" xml:space="preserve">
+        <value>Nombre (opcional)</value>
+    </data>
+    <data name="WaitlistPlatformsLabel" xml:space="preserve">
+        <value>Avísame cuando salga para</value>
+    </data>
+    <data name="WaitlistUpdatesLabel" xml:space="preserve">
+        <value>Envíame también alguna novedad del producto de vez en cuando</value>
+    </data>
+    <data name="WaitlistSubmit" xml:space="preserve">
+        <value>Unirme a la lista de espera</value>
+    </data>
+    <data name="WaitlistSubmitting" xml:space="preserve">
+        <value>Añadiéndote…</value>
+    </data>
+    <data name="WaitlistPromise" xml:space="preserve">
+        <value>Un solo correo cuando se lance. Sin spam, y puedes darte de baja cuando quieras.</value>
+    </data>
+    <data name="WaitlistDoneTitle" xml:space="preserve">
+        <value>Revisa tu bandeja de entrada</value>
+    </data>
+    <data name="WaitlistDoneBody" xml:space="preserve">
+        <value>Hemos enviado un enlace de confirmación a {0}. Ábrelo para conservar tu puesto: el número {1}.</value>
+    </data>
+    <data name="WaitlistAlreadyJoined" xml:space="preserve">
+        <value>Ya estás en la lista, con el número {0}.</value>
+    </data>
+    <data name="WaitlistSharePrompt" xml:space="preserve">
+        <value>¿Conoces a alguien a quien también le interese?</value>
+    </data>
+    <data name="WaitlistConfirmTitle" xml:space="preserve">
+        <value>Un último paso</value>
+    </data>
+    <data name="WaitlistConfirmBody" xml:space="preserve">
+        <value>Confirma que esta dirección de correo es tuya para conservar tu puesto en la lista.</value>
+    </data>
+    <data name="WaitlistConfirmButton" xml:space="preserve">
+        <value>Confirmar mi correo</value>
+    </data>
+    <data name="WaitlistConfirmedTitle" xml:space="preserve">
+        <value>Ya estás en la lista</value>
+    </data>
+    <data name="WaitlistConfirmedBody" xml:space="preserve">
+        <value>Gracias por confirmar. Tienes el número {0} y tendrás noticias nuestras el día del lanzamiento.</value>
+    </data>
+    <data name="WaitlistUnsubscribeTitle" xml:space="preserve">
+        <value>¿Salir de la lista de espera?</value>
+    </data>
+    <data name="WaitlistUnsubscribeBody" xml:space="preserve">
+        <value>No recibirás más correos nuestros sobre esto.</value>
+    </data>
+    <data name="WaitlistUnsubscribeButton" xml:space="preserve">
+        <value>Darme de baja</value>
+    </data>
+    <data name="WaitlistUnsubscribedTitle" xml:space="preserve">
+        <value>Ya no estás en la lista</value>
+    </data>
+    <data name="WaitlistOffline" xml:space="preserve">
+        <value>Parece que no tienes conexión. Compruébala e inténtalo de nuevo.</value>
+    </data>
+    <data name="WaitlistTooManyRequests" xml:space="preserve">
+        <value>Son muchos intentos. Vuelve a intentarlo dentro de unos minutos.</value>
+    </data>
+    <data name="WaitlistInvalidEmail" xml:space="preserve">
+        <value>Esa dirección de correo no parece correcta.</value>
+    </data>
+    <data name="WaitlistLinkExpired" xml:space="preserve">
+        <value>Este enlace ya no es válido.</value>
+    </data>
+    <data name="WaitlistFailed" xml:space="preserve">
+        <value>Algo ha fallado por nuestra parte. Inténtalo de nuevo.</value>
+    </data>
+    <data name="ShareCopyLink" xml:space="preserve">
+        <value>Copiar enlace</value>
+    </data>
+    <data name="ShareLinkCopied" xml:space="preserve">
+        <value>Enlace copiado</value>
+    </data>
+    <data name="ShareOn" xml:space="preserve">
+        <value>Compartir en {0}</value>
+    </data>
+    <data name="ShareByEmail" xml:space="preserve">
+        <value>Compartir por correo</value>
+    </data>
+    <data name="BackToHome" xml:space="preserve">
+        <value>Volver a la página de inicio</value>
+    </data>
+    <data name="WaitlistEmailSubject" xml:space="preserve">
+        <value>Confirma tu puesto en la lista de espera de {0}</value>
+    </data>
+    <data name="WaitlistEmailPreview" xml:space="preserve">
+        <value>Un clic y estarás en la lista de {0}.</value>
+    </data>
+    <data name="WaitlistEmailTitle" xml:space="preserve">
+        <value>Confirma tu correo</value>
+    </data>
+    <data name="WaitlistEmailBody" xml:space="preserve">
+        <value>Pediste que {0} te avisara cuando saliera. Confirma que esta dirección es tuya y estarás en la lista.</value>
+    </data>
+    <data name="WaitlistEmailButton" xml:space="preserve">
+        <value>Confirmar mi correo</value>
+    </data>
+    <data name="WaitlistEmailPosition" xml:space="preserve">
+        <value>Tienes el número {0} de la lista.</value>
+    </data>
+    <data name="WaitlistEmailIgnore" xml:space="preserve">
+        <value>¿No te has apuntado? Ignora este correo y no pasará nada.</value>
+    </data>
+    <data name="LaunchEmailSubject" xml:space="preserve">
+        <value>{0} ya está aquí</value>
+    </data>
+    <data name="LaunchEmailPreview" xml:space="preserve">
+        <value>Se acabó la espera: {0} ya se puede instalar.</value>
+    </data>
+    <data name="LaunchEmailTitle" xml:space="preserve">
+        <value>{0} ya está disponible</value>
+    </data>
+    <data name="LaunchEmailBody" xml:space="preserve">
+        <value>Gracias por esperar. Estabas en la lista, así que eres de los primeros en saberlo: la app ya está lista.</value>
+    </data>
+    <data name="EmailFooter" xml:space="preserve">
+        <value>Recibes este correo porque te uniste a la lista de espera de {0}.</value>
+    </data>
+    <data name="EmailUnsubscribe" xml:space="preserve">
+        <value>Darme de baja</value>
+    </data>
+    <data name="ChatOpen" xml:space="preserve">
+        <value>Hacer una pregunta</value>
+    </data>
+    <data name="ChatClose" xml:space="preserve">
+        <value>Cerrar el chat</value>
+    </data>
+    <data name="ChatTitle" xml:space="preserve">
+        <value>Pregunta a {0}</value>
+    </data>
+    <data name="ChatAiNotice" xml:space="preserve">
+        <value>Aquí responde un asistente de IA. Puede equivocarse, así que confirma con el equipo cualquier cosa importante.</value>
+    </data>
+    <data name="ChatPlaceholder" xml:space="preserve">
+        <value>Escribe tu pregunta</value>
+    </data>
+    <data name="ChatLoading" xml:space="preserve">
+        <value>Abriendo el chat…</value>
+    </data>
+    <data name="ChatHandoff" xml:space="preserve">
+        <value>Hablar con una persona</value>
+    </data>
+    <data name="ChatSend" xml:space="preserve">
+        <value>Preguntar</value>
+    </data>
+    <data name="ChatInvalidQuestion" xml:space="preserve">
+        <value>Esa pregunta es demasiado larga para responderla aquí. Hazla de forma más breve.</value>
+    </data>
+    <data name="ChatFailed" xml:space="preserve">
+        <value>El asistente no ha podido responder ahora mismo. Inténtalo de nuevo en un momento.</value>
+    </data>
+    <data name="ChatTooManyQuestions" xml:space="preserve">
+        <value>Son muchas preguntas en poco tiempo. Espera unos minutos o contacta directamente con el equipo.</value>
+    </data>
+    <data name="ChatNoModelAnswer" xml:space="preserve">
+        <value>Gracias por preguntar. Este chat aún no tiene ningún modelo de IA conectado, así que esta es una respuesta de ejemplo. Cuando el servidor tenga uno (AI:OpenAI:ChatApiKey en su configuración), responderé a las preguntas sobre {0} a partir de los datos que escribió su equipo. Hasta entonces, la página responde a las preguntas principales.</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>Esta página no existe</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>Puede que la dirección esté mal escrita o que la página se haya movido.</value>
+    </data>
+    <data name="LegalSampleNotice" xml:space="preserve">
+        <value>Texto de ejemplo. Sustitúyelo por el tuyo, revisado por un abogado.</value>
+    </data>
+    <data name="LastUpdated" xml:space="preserve">
+        <value>Última actualización: {0}</value>
+    </data>
+    <data name="Share" xml:space="preserve">
+        <value>Compartir</value>
+    </data>
+    <data name="ChatStop" xml:space="preserve">
+        <value>Detener</value>
+    </data>
+    <data name="ChatRetry" xml:space="preserve">
+        <value>Intentar de nuevo</value>
+    </data>
+    <data name="ChatCopy" xml:space="preserve">
+        <value>Copiar</value>
+    </data>
+    <data name="ChatScrollToLatest" xml:space="preserve">
+        <value>Ir al último mensaje</value>
+    </data>
+    <data name="ChatThinking" xml:space="preserve">
+        <value>Pensando…</value>
+    </data>
+    <data name="ChatReasoning" xml:space="preserve">
+        <value>Razonamiento</value>
+    </data>
+    <data name="ChatReasonedFor" xml:space="preserve">
+        <value>Pensó durante {0}</value>
+    </data>
+    <data name="ChatDurationSeconds" xml:space="preserve">
+        <value>{0} s</value>
+    </data>
+    <data name="ChatDurationMinutes" xml:space="preserve">
+        <value>{0} min</value>
+    </data>
+    <data name="ChatStopped" xml:space="preserve">
+        <value>Detenido</value>
+    </data>
+    <data name="ChatEmptyTitle" xml:space="preserve">
+        <value>¿En qué puedo ayudarte?</value>
+    </data>
+    <data name="ChatEmptyBody" xml:space="preserve">
+        <value>Pregunta lo que quieras sobre {0}: qué hace, cuánto cuesta o cómo conseguirlo.</value>
+    </data>
+    <data name="ChatGalleryTitle" xml:space="preserve">
+        <value>Pregunta por los ejemplos</value>
+    </data>
+    <data name="ChatGalleryEmptyBody" xml:space="preserve">
+        <value>Cuéntame qué hace tu producto y te indicaré los ejemplos que más se le parecen.</value>
+    </data>
+    <data name="ChatGallerySuggestion1" xml:space="preserve">
+        <value>¿Qué ejemplo le va bien a una cafetería o un restaurante?</value>
+    </data>
+    <data name="ChatGallerySuggestion2" xml:space="preserve">
+        <value>¿Qué ejemplos tienen lista de espera antes del lanzamiento?</value>
+    </data>
+    <data name="ChatGallerySuggestion3" xml:space="preserve">
+        <value>¿Cómo convierto un ejemplo en la página de inicio de mi producto?</value>
+    </data>
+    <data name="ChatOpenSample" xml:space="preserve">
+        <value>Abrir el ejemplo de {0}</value>
+    </data>
+    <data name="ChatOpenSampleShort" xml:space="preserve">
+        <value>Abrir</value>
+    </data>
+    <data name="ChatRegenerate" xml:space="preserve">
+        <value>Responder de nuevo</value>
+    </data>
+    <data name="ChatCopied" xml:space="preserve">
+        <value>Copiado</value>
+    </data>
+    <data name="ChatEdit" xml:space="preserve">
+        <value>Editar</value>
+    </data>
+    <data name="ChatSave" xml:space="preserve">
+        <value>Preguntar de nuevo</value>
+    </data>
+    <data name="ChatCancel" xml:space="preserve">
+        <value>Cancelar</value>
+    </data>
+    <data name="ChatFollowUps" xml:space="preserve">
+        <value>Preguntas que puedes hacer a continuación</value>
+    </data>
+    <data name="ChatStartDictation" xml:space="preserve">
+        <value>Preguntar por voz</value>
+    </data>
+    <data name="ChatStopDictation" xml:space="preserve">
+        <value>Dejar de escuchar</value>
+    </data>
+    <data name="ChatListening" xml:space="preserve">
+        <value>Escuchando</value>
+    </data>
+    <data name="ChatDictationStopped" xml:space="preserve">
+        <value>Escucha detenida</value>
+    </data>
+    <data name="ChatDictationFailed" xml:space="preserve">
+        <value>El navegador no ha podido oírte. Comprueba que la página tenga permiso para usar el micrófono e inténtalo de nuevo.</value>
+    </data>
+    <data name="LegalPrivacyTitle" xml:space="preserve">
+        <value>Política de privacidad</value>
+    </data>
+    <data name="LegalPrivacyLede" xml:space="preserve">
+        <value>Qué recoge {3} cuando usas este sitio, por qué y qué puedes hacer al respecto.</value>
+    </data>
+    <data name="LegalPrivacy1Title" xml:space="preserve">
+        <value>Quiénes somos</value>
+    </data>
+    <data name="LegalPrivacy1Body" xml:space="preserve">
+        <value>{0} ({2}) gestiona este sitio y decide cómo se usan los datos que se recogen en él. Escribe a {1} sobre cualquier cuestión de esta política.</value>
+    </data>
+    <data name="LegalPrivacy2Title" xml:space="preserve">
+        <value>Qué recogemos</value>
+    </data>
+    <data name="LegalPrivacy2Body" xml:space="preserve">
+        <value>Cuando te unes a la lista de espera: tu dirección de correo, tu nombre si nos lo das, las plataformas que elegiste, tu idioma y la página que te trajo aquí. Cuando usas el chat: tus preguntas, que se envían a un proveedor de IA para que las responda y no se guardan por nuestra parte. Tu navegador conserva la conversación hasta que cierras la pestaña. Solo con tu consentimiento: cómo cargan las páginas y cuáles se leen, sin cookies y sin revelar quién eres. Siempre: los errores que el sitio encuentra en tu navegador, sin revelar quién eres, y los registros de solicitudes del servidor, incluidas las direcciones IP, que se conservan poco tiempo por seguridad.</value>
+    </data>
+    <data name="LegalPrivacy3Title" xml:space="preserve">
+        <value>Por qué podemos usarlos</value>
+    </data>
+    <data name="LegalPrivacy3Body" xml:space="preserve">
+        <value>Tu consentimiento, para la lista de espera y las estadísticas de uso. Nuestro interés legítimo en mantener el sitio seguro y en funcionamiento, para los registros del servidor y los informes de errores.</value>
+    </data>
+    <data name="LegalPrivacy4Title" xml:space="preserve">
+        <value>Quién más los trata</value>
+    </data>
+    <data name="LegalPrivacy4Body" xml:space="preserve">
+        <value>Las empresas que alojan el sitio, envían nuestros correos, responden en el chat y almacenan las estadísticas de uso, siempre siguiendo nuestras instrucciones. No vendemos datos a nadie.</value>
+    </data>
+    <data name="LegalPrivacy5Title" xml:space="preserve">
+        <value>Cuánto tiempo los conservamos</value>
+    </data>
+    <data name="LegalPrivacy5Body" xml:space="preserve">
+        <value>Los datos de la lista de espera, hasta que te des de baja o lancemos y enviemos el último correo. Los registros del servidor y los informes de errores, 30 días. Las preguntas del chat, nada en absoluto: solo tu navegador conserva la conversación, hasta que cierras la pestaña.</value>
+    </data>
+    <data name="LegalPrivacy6Title" xml:space="preserve">
+        <value>Tus derechos</value>
+    </data>
+    <data name="LegalPrivacy6Body" xml:space="preserve">
+        <value>Puedes pedir una copia de tus datos, que se corrijan o se eliminen, oponerte a su uso y retirar tu consentimiento en cualquier momento desde la configuración de privacidad del pie de página. También puedes presentar una reclamación ante tu autoridad de protección de datos.</value>
+    </data>
+    <data name="LegalTermsTitle" xml:space="preserve">
+        <value>Términos de uso</value>
+    </data>
+    <data name="LegalTermsLede" xml:space="preserve">
+        <value>Las normas para usar este sitio web. La app tiene sus propios términos, que se muestran al instalarla.</value>
+    </data>
+    <data name="LegalTerms1Title" xml:space="preserve">
+        <value>Uso de este sitio</value>
+    </data>
+    <data name="LegalTerms1Body" xml:space="preserve">
+        <value>Puedes leer, compartir y enlazar este sitio. No intentes romperlo, sobrecargarlo ni saltarte sus límites, y no uses el chat ni la lista de espera para enviar nada ilícito.</value>
+    </data>
+    <data name="LegalTerms2Title" xml:space="preserve">
+        <value>Lo que contiene</value>
+    </data>
+    <data name="LegalTerms2Body" xml:space="preserve">
+        <value>Nos esforzamos por que sea exacto, pero los precios, las fechas y las funciones pueden cambiar antes del lanzamiento, y las respuestas del chat pueden ser erróneas. Lo que cuenta es la página de la app en la tienda y sus propios términos.</value>
+    </data>
+    <data name="LegalTerms3Title" xml:space="preserve">
+        <value>Nuestro nombre y nuestro trabajo</value>
+    </data>
+    <data name="LegalTerms3Body" xml:space="preserve">
+        <value>El nombre, el logotipo, los textos y las imágenes de {3} pertenecen a {0}. Las insignias de las tiendas pertenecen a sus propietarios y se usan para enlazar a la app.</value>
+    </data>
+    <data name="LegalTerms4Title" xml:space="preserve">
+        <value>Responsabilidad</value>
+    </data>
+    <data name="LegalTerms4Body" xml:space="preserve">
+        <value>Este sitio se ofrece tal cual. En la medida en que lo permita la ley, {0} no se hace responsable de las pérdidas derivadas de su uso ni de los sitios a los que enlaza.</value>
+    </data>
+    <data name="LegalTerms5Title" xml:space="preserve">
+        <value>Cambios y legislación aplicable</value>
+    </data>
+    <data name="LegalTerms5Body" xml:space="preserve">
+        <value>Podemos actualizar estos términos, y la fecha de arriba indica cuándo. Se aplica la legislación del país en el que se encuentra {2}.</value>
+    </data>
+    <data name="LegalCookiesTitle" xml:space="preserve">
+        <value>Cookies y almacenamiento local</value>
+    </data>
+    <data name="LegalCookiesLede" xml:space="preserve">
+        <value>Este sitio no usa cookies. Esto es lo que guarda en tu navegador en su lugar.</value>
+    </data>
+    <data name="LegalCookies1Title" xml:space="preserve">
+        <value>Tus preferencias</value>
+    </data>
+    <data name="LegalCookies1Body" xml:space="preserve">
+        <value>El modo claro u oscuro, tu respuesta a la pregunta de privacidad y los avisos que cerraste, para no volver a preguntarlos ni mostrarlos. Se quedan en tu dispositivo y nunca se nos envían.</value>
+    </data>
+    <data name="LegalCookies2Title" xml:space="preserve">
+        <value>Estadísticas de uso</value>
+    </data>
+    <data name="LegalCookies2Body" xml:space="preserve">
+        <value>Solo si aceptas: un identificador de la visita actual, que se guarda hasta que cierras la pestaña, para poder contar juntas las páginas vistas en una misma visita.</value>
+    </data>
+    <data name="LegalCookies3Title" xml:space="preserve">
+        <value>Archivos sin conexión</value>
+    </data>
+    <data name="LegalCookies3Body" xml:space="preserve">
+        <value>Los archivos con los que funciona la página se guardan para tu próxima visita, para que se abra más rápido. Bórralos cuando quieras desde la configuración del sitio de tu navegador.</value>
+    </data>
+    <data name="LegalCookies4Title" xml:space="preserve">
+        <value>Tu chat</value>
+    </data>
+    <data name="LegalCookies4Body" xml:space="preserve">
+        <value>Tu conversación con el chat, para que continúe si recargas o pasas a otra página del mismo ejemplo. Se guarda solo en esta pestaña, desaparece al cerrarla y solo nos llega como parte de tu siguiente pregunta.</value>
+    </data>
+    <data name="LegalImprintTitle" xml:space="preserve">
+        <value>Aviso legal</value>
+    </data>
+    <data name="LegalImprintLede" xml:space="preserve">
+        <value>Los datos legales de la empresa que está detrás de este sitio.</value>
+    </data>
+    <data name="LegalImprintCompany" xml:space="preserve">
+        <value>Empresa</value>
+    </data>
+    <data name="LegalImprintAddress" xml:space="preserve">
+        <value>Dirección</value>
+    </data>
+    <data name="LegalImprintRepresentative" xml:space="preserve">
+        <value>Representada por</value>
+    </data>
+    <data name="LegalImprintRegistration" xml:space="preserve">
+        <value>Registro</value>
+    </data>
+    <data name="LegalImprintVat" xml:space="preserve">
+        <value>NIF-IVA</value>
+    </data>
+    <data name="LegalImprintEmail" xml:space="preserve">
+        <value>Correo electrónico</value>
+    </data>
+    <data name="LegalImprintPhone" xml:space="preserve">
+        <value>Teléfono</value>
+    </data>
+    <data name="LegalAccessibilityTitle" xml:space="preserve">
+        <value>Declaración de accesibilidad</value>
+    </data>
+    <data name="LegalAccessibilityLede" xml:space="preserve">
+        <value>Queremos que todo el mundo pueda usar {3}, incluidas las personas que usan un lector de pantalla, un teclado o el zoom.</value>
+    </data>
+    <data name="LegalAccessibility1Title" xml:space="preserve">
+        <value>Nuestro objetivo</value>
+    </data>
+    <data name="LegalAccessibility1Body" xml:space="preserve">
+        <value>Este sitio aspira a cumplir las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2 en el nivel AA: contraste suficiente, todas las acciones accesibles desde el teclado, alternativas de texto para las imágenes y páginas que funcionan con un zoom del 400 % y en idiomas de derecha a izquierda.</value>
+    </data>
+    <data name="LegalAccessibility2Title" xml:space="preserve">
+        <value>Carencias conocidas</value>
+    </data>
+    <data name="LegalAccessibility2Body" xml:space="preserve">
+        <value>Las vistas previas interactivas de la app son copias simplificadas, y un lector de pantalla las describe con menos detalle que la propia app.</value>
+    </data>
+    <data name="LegalAccessibility3Title" xml:space="preserve">
+        <value>Cuéntanoslo</value>
+    </data>
+    <data name="LegalAccessibility3Body" xml:space="preserve">
+        <value>Si algo de aquí te resulta difícil de usar, escribe a {1}. Respondemos en un plazo de cinco días laborables.</value>
+    </data>
+    <data name="GalleryTitle" xml:space="preserve">
+        <value>Páginas de destino listas para ser tuyas</value>
+    </data>
+    <data name="GalleryDescription" xml:space="preserve">
+        <value>Páginas de destino de ejemplo para nueve tipos de producto: listas de espera y enlaces a tiendas, chat con IA, dos idiomas, modo oscuro y páginas que un buscador puede leer.</value>
+    </data>
+    <data name="GalleryEyebrow" xml:space="preserve">
+        <value>Ejemplos de páginas de destino</value>
+    </data>
+    <data name="GalleryLede" xml:space="preserve">
+        <value>Cada ejemplo es un sitio completo para un tipo de producto distinto, antes o después de su lanzamiento. Abre los que más se parezcan al tuyo y toma de cada uno lo que necesites.</value>
+    </data>
+    <data name="GalleryFilterAll" xml:space="preserve">
+        <value>Todos los ejemplos</value>
+    </data>
+    <data name="GalleryFilterLaunched" xml:space="preserve">
+        <value>Después del lanzamiento</value>
+    </data>
+    <data name="GalleryFilterPreLaunch" xml:space="preserve">
+        <value>Antes del lanzamiento</value>
+    </data>
+    <data name="GalleryModeLaunched" xml:space="preserve">
+        <value>Lanzado</value>
+    </data>
+    <data name="GalleryModePreLaunch" xml:space="preserve">
+        <value>Lista de espera</value>
+    </data>
+    <data name="GalleryModeStaged" xml:space="preserve">
+        <value>Lanzamiento por fases</value>
+    </data>
+    <data name="GalleryHowTitle" xml:space="preserve">
+        <value>Toma lo que te guste, de donde sea</value>
+    </data>
+    <data name="GalleryHowSamplesTitle" xml:space="preserve">
+        <value>De los ejemplos</value>
+    </data>
+    <data name="GalleryHowSamples1" xml:space="preserve">
+        <value>Páginas: precios, tiendas, prensa, legales</value>
+    </data>
+    <data name="GalleryHowSamples2" xml:space="preserve">
+        <value>Estilos: nueve paletas, fuentes y formas</value>
+    </data>
+    <data name="GalleryHowSamples3" xml:space="preserve">
+        <value>Funciones: cuenta atrás, lista de espera, chat, calculadoras</value>
+    </data>
+    <data name="GalleryHowYouTitle" xml:space="preserve">
+        <value>De ti</value>
+    </data>
+    <data name="GalleryHowYou1" xml:space="preserve">
+        <value>Los datos de tu producto y sus enlaces a las tiendas</value>
+    </data>
+    <data name="GalleryHowYou2" xml:space="preserve">
+        <value>Tu marca, o un sitio cuyo estilo te guste</value>
+    </data>
+    <data name="GalleryHowYou3" xml:space="preserve">
+        <value>Las funciones que solo tiene tu producto</value>
+    </data>
+    <data name="GalleryHowResultTitle" xml:space="preserve">
+        <value>Tu página de destino</value>
+    </data>
+    <data name="GalleryHowResultBody" xml:space="preserve">
+        <value>Tu agente la monta con las skills de agente del proyecto, en ambos idiomas, y se despliega con el resto del proyecto.</value>
+    </data>
+    <data name="GalleryScoresTitle" xml:space="preserve">
+        <value>Una puntuación perfecta, en un teléfono</value>
+    </data>
+    <data name="GalleryScoreMobile" xml:space="preserve">
+        <value>Móvil</value>
+    </data>
+    <data name="GalleryScorePerformance" xml:space="preserve">
+        <value>Rendimiento</value>
+    </data>
+    <data name="GalleryScoreAccessibility" xml:space="preserve">
+        <value>Accesibilidad</value>
+    </data>
+    <data name="GalleryScoreBestPractices" xml:space="preserve">
+        <value>Prácticas recomendadas</value>
+    </data>
+    <data name="GalleryScoreSeo" xml:space="preserve">
+        <value>SEO</value>
+    </data>
+    <data name="GalleryScoreAgentic" xml:space="preserve">
+        <value>Navegación agéntica</value>
+    </data>
+    <data name="GalleryScoreSource" xml:space="preserve">
+        <value>Fuente:</value>
+    </data>
+    <data name="GalleryScoreTestYourself" xml:space="preserve">
+        <value>Pruébalo tú mismo</value>
+    </data>
+    <data name="GalleryScoreTested" xml:space="preserve">
+        <value>, móvil, probado el {0}</value>
+    </data>
+    <data name="ErrorPageTitle" xml:space="preserve">
+        <value>Algo ha fallado por nuestra parte</value>
+    </data>
+    <data name="ErrorPageBody" xml:space="preserve">
+        <value>Normalmente se soluciona recargando la página.</value>
+    </data>
+    <data name="ErrorPageReload" xml:space="preserve">
+        <value>Recargar</value>
+    </data>
+    <data name="GalleryFooter" xml:space="preserve">
+        <value>Todas las empresas, personas y cifras de estos ejemplos son ficticias.</value>
+    </data>
+    <data name="ReconnectConnectionLost" xml:space="preserve">
+        <value>Conexión perdida</value>
+    </data>
+    <data name="ReconnectReconnecting" xml:space="preserve">
+        <value>Reconectando...</value>
+    </data>
+    <data name="ReconnectReconnectingAttempt" xml:space="preserve">
+        <value>Reconectando, intento {0}...</value>
+    </data>
+    <data name="ReconnectFailed" xml:space="preserve">
+        <value>No se puede conectar con el servidor</value>
+    </data>
+    <data name="ReconnectRejected" xml:space="preserve">
+        <value>El servidor ha cerrado la sesión de esta página</value>
+    </data>
+    <data name="ReconnectPaused" xml:space="preserve">
+        <value>La conexión está en pausa</value>
+    </data>
+    <data name="ReconnectResumeFailed" xml:space="preserve">
+        <value>No se pudo reanudar la conexión</value>
+    </data>
+    <data name="ReconnectTryAgain" xml:space="preserve">
+        <value>Intentar de nuevo</value>
+    </data>
+    <data name="ReconnectReload" xml:space="preserve">
+        <value>Recargar</value>
+    </data>
+    <data name="ReconnectResume" xml:space="preserve">
+        <value>Reanudar</value>
+    </data>
+</root>

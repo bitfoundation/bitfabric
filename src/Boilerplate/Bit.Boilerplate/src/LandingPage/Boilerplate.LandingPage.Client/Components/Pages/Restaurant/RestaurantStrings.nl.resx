@@ -1,0 +1,540 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Little Copper: bestel vooruit in onze drie cafés in Kopenhagen</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>De Little Copper-app opent op 15 januari 2027: bestel je koffie onderweg en sla de rij over, spaar stempels zonder papieren kaart en reserveer een tafel voor de brunch. Zet je op de wachtlijst, en je eerste koffie is van ons.</value>
+    </data>
+    <data name="NavApp" xml:space="preserve">
+        <value>De app</value>
+    </data>
+    <data name="NavWaitlist" xml:space="preserve">
+        <value>Wachtlijst</value>
+    </data>
+    <data name="NavCafes" xml:space="preserve">
+        <value>Cafés</value>
+    </data>
+    <data name="NavJoin" xml:space="preserve">
+        <value>Op de wachtlijst</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>Koffie, brood en lunch in Nørrebro, Vesterbro en Christianshavn sinds 2016.</value>
+    </data>
+    <data name="FooterCafes" xml:space="preserve">
+        <value>Onze cafés</value>
+    </data>
+    <data name="CafeNorrebro" xml:space="preserve">
+        <value>Nørrebro</value>
+    </data>
+    <data name="CafeVesterbro" xml:space="preserve">
+        <value>Vesterbro</value>
+    </data>
+    <data name="CafeChristianshavn" xml:space="preserve">
+        <value>Christianshavn</value>
+    </data>
+    <data name="CafeNorrebroNote" xml:space="preserve">
+        <value>Het eerste, sinds 2016, met de koperen machine</value>
+    </data>
+    <data name="CafeVesterbroNote" xml:space="preserve">
+        <value>Het grootste, met brunch in het weekend</value>
+    </data>
+    <data name="CafeChristianshavnNote" xml:space="preserve">
+        <value>Het kleinste, aan de gracht</value>
+    </data>
+    <data name="Money" xml:space="preserve">
+        <value>{0} kr.</value>
+    </data>
+    <data name="TimeRange" xml:space="preserve">
+        <value>{0}–{1}</value>
+    </data>
+    <data name="HeroEyebrow" xml:space="preserve">
+        <value>De app opent op {0}</value>
+    </data>
+    <data name="HeroTitleStart" xml:space="preserve">
+        <value>Je koffie staat</value>
+    </data>
+    <data name="HeroTitleEm" xml:space="preserve">
+        <value>klaar</value>
+    </data>
+    <data name="HeroTitleEnd" xml:space="preserve">
+        <value>als je binnenkomt.</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>Bestel onderweg naar Nørrebro, Vesterbro of Christianshavn, en je kopje staat op de koperen toonbank als je aankomt. Geen rij, geen papieren stempelkaart, en een tafel voor de brunch wanneer je er een wilt.</value>
+    </data>
+    <data name="CountdownTitle" xml:space="preserve">
+        <value>Tot de app opent</value>
+    </data>
+    <data name="CountdownLabel" xml:space="preserve">
+        <value>Resterende tijd tot de app opent op {0}</value>
+    </data>
+    <data name="CountdownDays" xml:space="preserve">
+        <value>dagen</value>
+    </data>
+    <data name="CountdownHours" xml:space="preserve">
+        <value>uur</value>
+    </data>
+    <data name="CountdownMinutes" xml:space="preserve">
+        <value>min</value>
+    </data>
+    <data name="CountdownSeconds" xml:space="preserve">
+        <value>sec</value>
+    </data>
+    <data name="HeroCta" xml:space="preserve">
+        <value>Op de wachtlijst</value>
+    </data>
+    <data name="HeroPerk" xml:space="preserve">
+        <value>Je eerste koffie in de app is van ons</value>
+    </data>
+    <data name="DemoCaption" xml:space="preserve">
+        <value>Een preview van bestellen in de app. Probeer het.</value>
+    </data>
+    <data name="DemoTitle" xml:space="preserve">
+        <value>Vooruit bestellen</value>
+    </data>
+    <data name="DemoStampCount" xml:space="preserve">
+        <value>{0}/10 stempels</value>
+    </data>
+    <data name="DemoDrink" xml:space="preserve">
+        <value>Drankje</value>
+    </data>
+    <data name="DrinkFlatWhite" xml:space="preserve">
+        <value>Flat white</value>
+    </data>
+    <data name="DrinkCortado" xml:space="preserve">
+        <value>Cortado</value>
+    </data>
+    <data name="DrinkLatte" xml:space="preserve">
+        <value>Latte</value>
+    </data>
+    <data name="DrinkFilter" xml:space="preserve">
+        <value>Filterkoffie</value>
+    </data>
+    <data name="DrinkChai" xml:space="preserve">
+        <value>Chai latte</value>
+    </data>
+    <data name="DemoSize" xml:space="preserve">
+        <value>Formaat</value>
+    </data>
+    <data name="SizeSmall" xml:space="preserve">
+        <value>Klein</value>
+    </data>
+    <data name="SizeRegular" xml:space="preserve">
+        <value>Normaal</value>
+    </data>
+    <data name="DemoMilk" xml:space="preserve">
+        <value>Melk</value>
+    </data>
+    <data name="MilkWhole" xml:space="preserve">
+        <value>Volle melk</value>
+    </data>
+    <data name="MilkOat" xml:space="preserve">
+        <value>Haver</value>
+    </data>
+    <data name="MilkNone" xml:space="preserve">
+        <value>Geen</value>
+    </data>
+    <data name="DemoShot" xml:space="preserve">
+        <value>Extra shot (+{0})</value>
+    </data>
+    <data name="DemoShotShort" xml:space="preserve">
+        <value>extra shot</value>
+    </data>
+    <data name="DemoCafe" xml:space="preserve">
+        <value>Ophalen bij</value>
+    </data>
+    <data name="DemoReadyAt" xml:space="preserve">
+        <value>Klaar om {0}</value>
+    </data>
+    <data name="DemoReadyIn" xml:space="preserve">
+        <value>over ongeveer {0} minuten</value>
+    </data>
+    <data name="DemoReadyTomorrow" xml:space="preserve">
+        <value>Morgen klaar om {0}</value>
+    </data>
+    <data name="DemoAtOpening" xml:space="preserve">
+        <value>meteen bij opening van het café</value>
+    </data>
+    <data name="DemoClosedNow" xml:space="preserve">
+        <value>het café is voor vandaag gesloten</value>
+    </data>
+    <data name="DemoReadyLabelTomorrow" xml:space="preserve">
+        <value>Staat morgen klaar op de koperen toonbank om</value>
+    </data>
+    <data name="DemoPlace" xml:space="preserve">
+        <value>Bestellen om af te halen</value>
+    </data>
+    <data name="DemoReadyLabel" xml:space="preserve">
+        <value>Staat klaar op de koperen toonbank om</value>
+    </data>
+    <data name="DemoReadyWhere" xml:space="preserve">
+        <value>Little Copper {0}, bestelling {1}</value>
+    </data>
+    <data name="DemoStampsNow" xml:space="preserve">
+        <value>{0} van de 10 stempels. De tiende koffie is van ons.</value>
+    </data>
+    <data name="DemoAgain" xml:space="preserve">
+        <value>Nog een bestellen</value>
+    </data>
+    <data name="AskTitle" xml:space="preserve">
+        <value>Vragen vóór januari?</value>
+    </data>
+    <data name="AskBody" xml:space="preserve">
+        <value>Vraag naar de app, de cafés of het voordeel van de wachtlijst. Een AI-assistent antwoordt op basis van wat op deze pagina staat.</value>
+    </data>
+    <data name="AskPlaceholder" xml:space="preserve">
+        <value>Vraag naar de app of de cafés</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>Wanneer komt de app uit?</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>Hoe werkt de stempelkaart?</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>Welk café gaat op zondag als eerste open?</value>
+    </data>
+    <data name="AppKicker" xml:space="preserve">
+        <value>Binnenkort in de app</value>
+    </data>
+    <data name="AppTitle" xml:space="preserve">
+        <value>Alles wat je aan de toonbank doet, voordat je er bent</value>
+    </data>
+    <data name="AppLede" xml:space="preserve">
+        <value>We bouwden de app samen met de mensen die elke ochtend om 8:15 in de rij staan. Hij doet vier dingen, en die doet hij snel.</value>
+    </data>
+    <data name="MenuHead" xml:space="preserve">
+        <value>Op het menu van de app</value>
+    </data>
+    <data name="FeatureAtLaunch" xml:space="preserve">
+        <value>Vanaf dag één</value>
+    </data>
+    <data name="FeatureSpring" xml:space="preserve">
+        <value>Voorjaar 2027</value>
+    </data>
+    <data name="Feature1Title" xml:space="preserve">
+        <value>Vooruit bestellen</value>
+    </data>
+    <data name="Feature1Body" xml:space="preserve">
+        <value>Kies onderweg je drankje en je café. We beginnen ermee als je in de buurt bent, en het wacht op de koperen toonbank, met je naam op de beker.</value>
+    </data>
+    <data name="Feature2Title" xml:space="preserve">
+        <value>Stempelkaart</value>
+    </data>
+    <data name="Feature2Body" xml:space="preserve">
+        <value>Elke koffie levert een stempel op, aan de toonbank of in de app, en de tiende is van ons. Neem je papieren kaart mee, dan zetten we de stempels over.</value>
+    </data>
+    <data name="Feature3Title" xml:space="preserve">
+        <value>Je vaste bestelling, in twee tikken</value>
+    </data>
+    <data name="Feature3Body" xml:space="preserve">
+        <value>Bewaar de bestelling die je elke ochtend neemt en verstuur hem met twee tikken vanaf je beginscherm.</value>
+    </data>
+    <data name="Feature4Title" xml:space="preserve">
+        <value>Tafel reserveren</value>
+    </data>
+    <data name="Feature4Body" xml:space="preserve">
+        <value>Reserveer een tafel voor de weekendbrunch in Vesterbro, op zaterdag en zondag van 9:00 tot 14:00.</value>
+    </data>
+    <data name="TicketKicker" xml:space="preserve">
+        <value>Voor iedereen op de wachtlijst</value>
+    </data>
+    <data name="TicketTitle" xml:space="preserve">
+        <value>Je eerste koffie is van ons</value>
+    </data>
+    <data name="TicketBody" xml:space="preserve">
+        <value>Elk drankje, elk formaat, elke melk, in elk van onze drie cafés.</value>
+    </data>
+    <data name="TicketSmall" xml:space="preserve">
+        <value>Hij verschijnt op {0} in je app en is geldig tot {1}.</value>
+    </data>
+    <data name="WaitlistTitle" xml:space="preserve">
+        <value>Als eerste in de rij, zonder de rij</value>
+    </data>
+    <data name="WaitlistBody" xml:space="preserve">
+        <value>Laat je e-mailadres achter, dan schrijven we je één keer, op {0}, als de app uit is. Vertel ons op welke telefoon je hem gaat gebruiken.</value>
+    </data>
+    <data name="CafesKicker" xml:space="preserve">
+        <value>Drie cafés</value>
+    </data>
+    <data name="CafesTitle" xml:space="preserve">
+        <value>Elke dag open, al vroeg</value>
+    </data>
+    <data name="CafesCta" xml:space="preserve">
+        <value>Over ons en de cafés</value>
+    </data>
+    <data name="HoursWeekdays" xml:space="preserve">
+        <value>Maandag tot en met vrijdag</value>
+    </data>
+    <data name="HoursWeekends" xml:space="preserve">
+        <value>Zaterdag en zondag</value>
+    </data>
+    <data name="HoursCaption" xml:space="preserve">
+        <value>Openingstijden van {0}</value>
+    </data>
+    <data name="HoursHolidays" xml:space="preserve">
+        <value>Op feestdagen houden de cafés hun weekendtijden aan. Alle drie zijn gesloten op 24, 25 en 31 december en op 1 januari.</value>
+    </data>
+    <data name="FaqKicker" xml:space="preserve">
+        <value>Vragen</value>
+    </data>
+    <data name="FaqTitle" xml:space="preserve">
+        <value>Voordat de app opent</value>
+    </data>
+    <data name="Faq1Question" xml:space="preserve">
+        <value>Wanneer kan ik de app krijgen?</value>
+    </data>
+    <data name="Faq1Answer" xml:space="preserve">
+        <value>Op {0}, vanaf 8:00, voor iPhone, Android en het web. Op iPhone kun je hem nu al vooraf bestellen, en die ochtend downloadt hij vanzelf.</value>
+    </data>
+    <data name="Faq2Question" xml:space="preserve">
+        <value>Kost het iets?</value>
+    </data>
+    <data name="Faq2Answer" xml:space="preserve">
+        <value>Nee. De app is gratis, en de eerste koffie ook, voor iedereen op de wachtlijst. De prijzen in de app zijn dezelfde als aan de toonbank.</value>
+    </data>
+    <data name="Faq3Question" xml:space="preserve">
+        <value>Wat gebeurt er met mijn papieren stempelkaart?</value>
+    </data>
+    <data name="Faq3Answer" xml:space="preserve">
+        <value>Neem hem vanaf {0} mee naar een van onze cafés, dan zetten we de stempels over naar de app. Papieren kaarten blijven geldig tot {1}.</value>
+    </data>
+    <data name="Faq4Question" xml:space="preserve">
+        <value>Kan ik voor een groep bestellen?</value>
+    </data>
+    <data name="Faq4Answer" xml:space="preserve">
+        <value>Ja, tot acht drankjes in één bestelling. Voor iets groters, zoals een ontbijt op kantoor, mail ons een dag van tevoren.</value>
+    </data>
+    <data name="Faq5Question" xml:space="preserve">
+        <value>Wat doen jullie met mijn e-mailadres?</value>
+    </data>
+    <data name="Faq5Answer" xml:space="preserve">
+        <value>We sturen één e-mail op de dag van de lancering, en productnieuws alleen als je het vakje hebt aangevinkt. Elke e-mail heeft een link om van de lijst af te gaan.</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>Over Little Copper</value>
+    </data>
+    <data name="AboutHeadingStart" xml:space="preserve">
+        <value>Drie cafés, en een machine genaamd</value>
+    </data>
+    <data name="AboutHeadingEm" xml:space="preserve">
+        <value>Little Copper</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Hoe een koperen espressomachine met hendel uit 1961 drie cafés in Kopenhagen hun naam gaf, de mensen erachter, en hun openingstijden.</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>Ida Mørch en Omar Haddad openden in 2016 het eerste café aan de Elmegade in Nørrebro, rond een koperen hendelmachine uit 1961 die de opa van Ida in zijn garage had bewaard.</value>
+    </data>
+    <data name="MachineAlt" xml:space="preserve">
+        <value>De koperen espressomachine met hendel uit 1961 op de toonbank in Nørrebro</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>Van één toonbank naar drie</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>De machine had zes maanden reparatie nodig en vraagt nog steeds om een zachte hand. Op een drukke zaterdag zet hij zo'n 400 koffies, en elke nieuwe barista leert er als eerste op.</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>Vesterbro volgde in 2019, met een keuken voor de brunch, en Christianshavn in 2022, klein genoeg om elke vaste klant bij naam te kennen. De rijen groeiden mee, en daarom bouwen we de app.</value>
+    </data>
+    <data name="AboutCafesTitle" xml:space="preserve">
+        <value>Onze drie cafés</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>De mensen achter de toonbank</value>
+    </data>
+    <data name="Team1Name" xml:space="preserve">
+        <value>Ida Mørch</value>
+    </data>
+    <data name="Team1Role" xml:space="preserve">
+        <value>Medeoprichter, brandt de koffie</value>
+    </data>
+    <data name="Team1Note" xml:space="preserve">
+        <value>Brandt twee keer per week in een schuur in Valby, en repareert de machine nog altijd zelf.</value>
+    </data>
+    <data name="Team2Name" xml:space="preserve">
+        <value>Omar Haddad</value>
+    </data>
+    <data name="Team2Role" xml:space="preserve">
+        <value>Medeoprichter, runt de cafés</value>
+    </data>
+    <data name="Team2Note" xml:space="preserve">
+        <value>Opent Nørrebro de meeste ochtenden om zeven uur en kent de bestellingen van de vaste klanten eerder dan zijzelf.</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Nanami Sato</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>Hoofdbarista</value>
+    </data>
+    <data name="Team3Note" xml:space="preserve">
+        <value>Leert elke nieuwe barista werken met de machine uit 1961.</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Lukas Berg</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>Bouwt de app</value>
+    </data>
+    <data name="Team4Note" xml:space="preserve">
+        <value>Klokte een maand lang de ochtendrij voordat hij een regel code schreef.</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>Zeg hej</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>Een vraag over de app, een ontbijt voor je kantoor, of een sjaal die je hebt laten liggen? Schrijf of bel, van maandag tot en met vrijdag van 9:00 tot 16:00.</value>
+    </data>
+    <data name="CompanyTitle" xml:space="preserve">
+        <value>Het bedrijf</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>Dit kopje is leeg</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>We konden die pagina niet vinden. De cafés zijn wel open, en de koffie is heet.</value>
+    </data>
+    <data name="NotFoundCafes" xml:space="preserve">
+        <value>Vind een café</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>Café en keuken</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>De app van een caféketen vóór de lancering: een aftelklok naar de openingsdag, een pre-order in de App Store, een wachtlijst met de eerste koffie van het huis, een bestelmodule om uit te proberen, en de chat direct onder de hero.</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>Aftelklok en pre-order</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>Bestelmodule in de hero</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>Chat in de pagina</value>
+    </data>
+    <data name="ListSeparator" xml:space="preserve">
+        <value>, </value>
+    </data>
+    <data name="CardDate" xml:space="preserve">
+        <value>App opent op {0}</value>
+    </data>
+</root>

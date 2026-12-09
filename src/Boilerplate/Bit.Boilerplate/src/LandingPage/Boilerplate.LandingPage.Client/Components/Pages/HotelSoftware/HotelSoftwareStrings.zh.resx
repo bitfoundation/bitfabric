@@ -1,0 +1,1023 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Lodgeboard：面向独立酒店、小型酒店集团和民宿的酒店软件</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>一套管理前台、客房清洁、房价和预订渠道的酒店管理系统。服务 31 个国家的 2,300 家住宿业者，每间客房每月 €4 起。</value>
+    </data>
+    <data name="NavDesk" xml:space="preserve">
+        <value>前台</value>
+    </data>
+    <data name="NavAudiences" xml:space="preserve">
+        <value>适用对象</value>
+    </data>
+    <data name="NavPricing" xml:space="preserve">
+        <value>价格</value>
+    </data>
+    <data name="NavPress" xml:space="preserve">
+        <value>媒体</value>
+    </data>
+    <data name="NavTrial" xml:space="preserve">
+        <value>免费试用</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>为独立酒店、小型酒店集团和民宿打造的酒店管理系统。2017 年起来自波尔图和卢布尔雅那。</value>
+    </data>
+    <data name="FooterReviews" xml:space="preserve">
+        <value>评价与奖项</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>能连接各大预订网站吗？</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>24 间客房要多少钱？</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>能自动计算城市税吗？</value>
+    </data>
+    <data name="HeroEyebrow" xml:space="preserve">
+        <value>面向独立酒店的酒店管理系统</value>
+    </data>
+    <data name="HeroTitle" xml:space="preserve">
+        <value>你只管经营前台，不必伺候软件。</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>Lodgeboard 把抵达、客房、客房清洁和预订渠道都放在一块看板上，这样无论谁在前台值班，都能把目光放在客人身上。</value>
+    </data>
+    <data name="HeroTrial" xml:space="preserve">
+        <value>开始 30 天试用</value>
+    </data>
+    <data name="HeroDemo" xml:space="preserve">
+        <value>预约 20 分钟演示</value>
+    </data>
+    <data name="HeroFine" xml:space="preserve">
+        <value>无安装费。我们免费把你的预订、客人和房价从现有系统迁移过来。</value>
+    </data>
+    <data name="DeskCaption" xml:space="preserve">
+        <value>一家 12 间客房酒店今天的前台。为客人办理入住或退房，或把一间客房标记为已清洁，看看看板如何变化。</value>
+    </data>
+    <data name="DeskRooms" xml:space="preserve">
+        <value>12 间客房</value>
+    </data>
+    <data name="DeskToday" xml:space="preserve">
+        <value>今日概览</value>
+    </data>
+    <data name="DeskInHouse" xml:space="preserve">
+        <value>在住</value>
+    </data>
+    <data name="DeskArriving" xml:space="preserve">
+        <value>待抵达</value>
+    </data>
+    <data name="DeskDeparting" xml:space="preserve">
+        <value>待离店</value>
+    </data>
+    <data name="DeskToClean" xml:space="preserve">
+        <value>待清洁</value>
+    </data>
+    <data name="DeskArrivals" xml:space="preserve">
+        <value>今日抵达</value>
+    </data>
+    <data name="DeskDepartures" xml:space="preserve">
+        <value>今日离店</value>
+    </data>
+    <data name="DeskArrival1" xml:space="preserve">
+        <value>2 晚 · 预计 14:30</value>
+    </data>
+    <data name="DeskArrival2" xml:space="preserve">
+        <value>1 晚 · 预计 16:00</value>
+    </data>
+    <data name="DeskArrival3" xml:space="preserve">
+        <value>3 晚 · 一家 4 口 · 17:15</value>
+    </data>
+    <data name="DeskArrival4" xml:space="preserve">
+        <value>2 晚 · 晚到，21:00</value>
+    </data>
+    <data name="DeskDeparture1" xml:space="preserve">
+        <value>已全额付款</value>
+    </data>
+    <data name="DeskDeparture2" xml:space="preserve">
+        <value>待付 €84：迷你吧和城市税</value>
+    </data>
+    <data name="DeskCheckIn" xml:space="preserve">
+        <value>入住</value>
+    </data>
+    <data name="DeskCheckInLabel" xml:space="preserve">
+        <value>为 {0} 办理入住 {1} 号房</value>
+    </data>
+    <data name="DeskCheckedIn" xml:space="preserve">
+        <value>已入住</value>
+    </data>
+    <data name="DeskCheckOut" xml:space="preserve">
+        <value>退房</value>
+    </data>
+    <data name="DeskCheckOutLabel" xml:space="preserve">
+        <value>为 {0} 办理 {1} 号房退房</value>
+    </data>
+    <data name="DeskCheckedOut" xml:space="preserve">
+        <value>已退房</value>
+    </data>
+    <data name="DeskRoomsLabel" xml:space="preserve">
+        <value>客房</value>
+    </data>
+    <data name="DeskFloor" xml:space="preserve">
+        <value>{0} 楼</value>
+    </data>
+    <data name="DeskKindDouble" xml:space="preserve">
+        <value>大床房</value>
+    </data>
+    <data name="DeskKindTwin" xml:space="preserve">
+        <value>双床房</value>
+    </data>
+    <data name="DeskKindSuite" xml:space="preserve">
+        <value>套房</value>
+    </data>
+    <data name="DeskKindSingle" xml:space="preserve">
+        <value>单人房</value>
+    </data>
+    <data name="DeskKindFamily" xml:space="preserve">
+        <value>家庭房</value>
+    </data>
+    <data name="DeskStatusClean" xml:space="preserve">
+        <value>已清洁，可入住</value>
+    </data>
+    <data name="DeskStatusDirty" xml:space="preserve">
+        <value>待清洁</value>
+    </data>
+    <data name="DeskStatusOccupied" xml:space="preserve">
+        <value>在住</value>
+    </data>
+    <data name="DeskStatusArriving" xml:space="preserve">
+        <value>待抵达</value>
+    </data>
+    <data name="DeskStatusDeparting" xml:space="preserve">
+        <value>今日离店</value>
+    </data>
+    <data name="DeskStatusOutOfOrder" xml:space="preserve">
+        <value>停用</value>
+    </data>
+    <data name="DeskMarkClean" xml:space="preserve">
+        <value>标记为已清洁</value>
+    </data>
+    <data name="DeskMarkCleanLabel" xml:space="preserve">
+        <value>将 {0} 号房标记为已清洁</value>
+    </data>
+    <data name="DeskMessageIn" xml:space="preserve">
+        <value>{0} 已入住 {1} 号房。门锁密码已通过电子邮件发送。</value>
+    </data>
+    <data name="DeskMessageOut" xml:space="preserve">
+        <value>{0} 已从 {1} 号房退房。该房间已加入清洁清单。</value>
+    </data>
+    <data name="DeskMessageClean" xml:space="preserve">
+        <value>{0} 号房已清洁，可以出售。</value>
+    </data>
+    <data name="DeskTonight" xml:space="preserve">
+        <value>今晚：{1} 间客房已售出 {0} 间。204 号房停用至周四。</value>
+    </data>
+    <data name="StatsTitle" xml:space="preserve">
+        <value>数字里的 Lodgeboard</value>
+    </data>
+    <data name="Stat1Value" xml:space="preserve">
+        <value>2,300</value>
+    </data>
+    <data name="Stat1Label" xml:space="preserve">
+        <value>家酒店、酒店集团和民宿</value>
+    </data>
+    <data name="Stat2Value" xml:space="preserve">
+        <value>31</value>
+    </data>
+    <data name="Stat2Label" xml:space="preserve">
+        <value>个国家，从冰岛到葡萄牙</value>
+    </data>
+    <data name="Stat3Value" xml:space="preserve">
+        <value>410 万</value>
+    </data>
+    <data name="Stat3Label" xml:space="preserve">
+        <value>间夜，2025 年通过 Lodgeboard 预订</value>
+    </data>
+    <data name="Stat4Value" xml:space="preserve">
+        <value>4 分钟</value>
+    </data>
+    <data name="Stat4Label" xml:space="preserve">
+        <value>支持团队首次回复的中位时间，不分昼夜</value>
+    </data>
+    <data name="AudiencesEyebrow" xml:space="preserve">
+        <value>适用对象</value>
+    </data>
+    <data name="AudiencesTitle" xml:space="preserve">
+        <value>为由人而不是由部门经营的住宿业者打造</value>
+    </data>
+    <data name="AudienceHotelsTab" xml:space="preserve">
+        <value>独立酒店</value>
+    </data>
+    <data name="AudienceHotelsWho" xml:space="preserve">
+        <value>15 至 120 间客房，单一物业</value>
+    </data>
+    <data name="AudienceHotelsTitle" xml:space="preserve">
+        <value>满房也跟得上节奏的前台</value>
+    </data>
+    <data name="AudienceHotelsBody" xml:space="preserve">
+        <value>入住、付款、客房清洁和预订渠道集中在一处，前台人员看的是客人，而不是屏幕。</value>
+    </data>
+    <data name="AudienceHotelsPoint1" xml:space="preserve">
+        <value>与 40 多个预订渠道双向同步</value>
+    </data>
+    <data name="AudienceHotelsPoint2" xml:space="preserve">
+        <value>在线入住，附门锁密码</value>
+    </data>
+    <data name="AudienceHotelsPoint3" xml:space="preserve">
+        <value>你网站上的预订引擎，零佣金</value>
+    </data>
+    <data name="AudienceHotelsPoint4" xml:space="preserve">
+        <value>按房型和渠道统计的收益报表</value>
+    </data>
+    <data name="AudienceHotelsFigure" xml:space="preserve">
+        <value>2 分钟</value>
+    </data>
+    <data name="AudienceHotelsFigureLabel" xml:space="preserve">
+        <value>Hotel Marlowe 的平均入住时间，原先为 6 分钟</value>
+    </data>
+    <data name="AudienceHotelsPlan" xml:space="preserve">
+        <value>大多数选择 Professional，每间客房每月 €7</value>
+    </data>
+    <data name="AudienceGroupsTab" xml:space="preserve">
+        <value>小型酒店集团</value>
+    </data>
+    <data name="AudienceGroupsWho" xml:space="preserve">
+        <value>2 至 10 家物业</value>
+    </data>
+    <data name="AudienceGroupsTitle" xml:space="preserve">
+        <value>一眼看遍每家物业，无需总部立项</value>
+    </data>
+    <data name="AudienceGroupsBody" xml:space="preserve">
+        <value>查看各酒店的入住率、收益和客人历史，集团房价只需设置一次，员工用一个账号就能在各物业之间切换。</value>
+    </data>
+    <data name="AudienceGroupsPoint1" xml:space="preserve">
+        <value>集中的报表和房价</value>
+    </data>
+    <data name="AudienceGroupsPoint2" xml:space="preserve">
+        <value>各物业共享客人档案</value>
+    </data>
+    <data name="AudienceGroupsPoint3" xml:space="preserve">
+        <value>一个账号，按物业分配角色</value>
+    </data>
+    <data name="AudienceGroupsPoint4" xml:space="preserve">
+        <value>点两下就能把预订转到另一家物业</value>
+    </data>
+    <data name="AudienceGroupsFigure" xml:space="preserve">
+        <value>1 个账号</value>
+    </data>
+    <data name="AudienceGroupsFigureLabel" xml:space="preserve">
+        <value>适用于每家物业、每个角色</value>
+    </data>
+    <data name="AudienceGroupsPlan" xml:space="preserve">
+        <value>Groups，每间客房每月 €6</value>
+    </data>
+    <data name="AudienceBnbTab" xml:space="preserve">
+        <value>民宿和家庭旅馆</value>
+    </data>
+    <data name="AudienceBnbWho" xml:space="preserve">
+        <value>最多 15 间客房，通常由业主亲自经营</value>
+    </data>
+    <data name="AudienceBnbTitle" xml:space="preserve">
+        <value>家庭旅馆所需的一切，一台 iPad 搞定</value>
+    </data>
+    <data name="AudienceBnbBody" xml:space="preserve">
+        <value>接受预订、发送欢迎邮件、打印含城市税的发票、查看谁要吃早餐，坐在厨房餐桌旁也能完成。</value>
+    </data>
+    <data name="AudienceBnbPoint1" xml:space="preserve">
+        <value>支持拖放预订的日历</value>
+    </data>
+    <data name="AudienceBnbPoint2" xml:space="preserve">
+        <value>自动计算城市税的发票</value>
+    </data>
+    <data name="AudienceBnbPoint3" xml:space="preserve">
+        <value>欢迎邮件和路线指引邮件</value>
+    </data>
+    <data name="AudienceBnbPoint4" xml:space="preserve">
+        <value>可在 iPad 上使用，断网一段时间也不受影响</value>
+    </data>
+    <data name="AudienceBnbFigure" xml:space="preserve">
+        <value>€39</value>
+    </data>
+    <data name="AudienceBnbFigureLabel" xml:space="preserve">
+        <value>Essentials 每月价格，最多 9 间客房</value>
+    </data>
+    <data name="AudienceBnbPlan" xml:space="preserve">
+        <value>Essentials，每间客房 €4，每月最低 €39</value>
+    </data>
+    <data name="DayEyebrow" xml:space="preserve">
+        <value>前台的一天</value>
+    </data>
+    <data name="DayTitle" xml:space="preserve">
+        <value>从早餐清单到夜审</value>
+    </data>
+    <data name="DayLede" xml:space="preserve">
+        <value>一年中的每一天，都是同样的五个时刻。下一个时刻到来之前，Lodgeboard 已经为你准备好了。</value>
+    </data>
+    <data name="Day1Time" xml:space="preserve">
+        <value>06:30</value>
+    </data>
+    <data name="Day1Title" xml:space="preserve">
+        <value>早餐清单</value>
+    </data>
+    <data name="Day1Body" xml:space="preserve">
+        <value>厨房能看到要准备多少份早餐，过敏信息和提前离店都有标注。</value>
+    </data>
+    <data name="Day2Time" xml:space="preserve">
+        <value>10:00</value>
+    </data>
+    <data name="Day2Title" xml:space="preserve">
+        <value>离店与客房清洁</value>
+    </data>
+    <data name="Day2Body" xml:space="preserve">
+        <value>客人在前台或 iPad 上结账，每间客房按需要的先后顺序交给客房清洁。</value>
+    </data>
+    <data name="Day3Time" xml:space="preserve">
+        <value>14:00</value>
+    </data>
+    <data name="Day3Title" xml:space="preserve">
+        <value>抵达</value>
+    </data>
+    <data name="Day3Body" xml:space="preserve">
+        <value>在线办理入住的客人会通过电子邮件收到门锁密码。其他客人的入住登记卡已经填好，等着他们。</value>
+    </data>
+    <data name="Day4Time" xml:space="preserve">
+        <value>18:00</value>
+    </data>
+    <data name="Day4Title" xml:space="preserve">
+        <value>房价与渠道</value>
+    </data>
+    <data name="Day4Body" xml:space="preserve">
+        <value>只需修改一次明天的价格，每个预订渠道和你自己的网站都会在一分钟内同步。</value>
+    </data>
+    <data name="Day5Time" xml:space="preserve">
+        <value>23:30</value>
+    </data>
+    <data name="Day5Title" xml:space="preserve">
+        <value>夜审</value>
+    </data>
+    <data name="Day5Body" xml:space="preserve">
+        <value>这一天会自动结账：付款已对账，城市税已统计，报表在早上之前送到经理的收件箱。</value>
+    </data>
+    <data name="CasePlate" xml:space="preserve">
+        <value>42 间客房 · 卢布尔雅那</value>
+    </data>
+    <data name="CaseEyebrow" xml:space="preserve">
+        <value>客户故事</value>
+    </data>
+    <data name="CaseTitle" xml:space="preserve">
+        <value>Hotel Marlowe 把入住时间从六分钟缩短到两分钟</value>
+    </data>
+    <data name="CaseBody" xml:space="preserve">
+        <value>Marlowe 是卢布尔雅那老城区一家拥有 42 间客房的酒店，由 14 人的团队经营。2025 年 2 月一个清闲的星期里，它从一套桌面系统和两个预订网站的外联网迁移到了 Lodgeboard。</value>
+    </data>
+    <data name="CaseNumber1Value" xml:space="preserve">
+        <value>6 → 2 分钟</value>
+    </data>
+    <data name="CaseNumber1Label" xml:space="preserve">
+        <value>平均入住时间，借助在线入住和门锁密码</value>
+    </data>
+    <data name="CaseNumber2Value" xml:space="preserve">
+        <value>18% → 31%</value>
+    </data>
+    <data name="CaseNumber2Label" xml:space="preserve">
+        <value>直接预订的间夜占比，第一年</value>
+    </data>
+    <data name="CaseNumber3Value" xml:space="preserve">
+        <value>11 小时</value>
+    </data>
+    <data name="CaseNumber3Label" xml:space="preserve">
+        <value>每周不再花在渠道对账上的时间</value>
+    </data>
+    <data name="CaseQuote" xml:space="preserve">
+        <value>八月的一个周五，我们有 40 位客人抵达。现在前台负责和客人交流，其余的交给看板。</value>
+    </data>
+    <data name="CaseQuoteBy" xml:space="preserve">
+        <value>Nika Zupan，Hotel Marlowe 总经理</value>
+    </data>
+    <data name="ReviewsEyebrow" xml:space="preserve">
+        <value>评价与奖项</value>
+    </data>
+    <data name="ReviewsTitle" xml:space="preserve">
+        <value>酒店人在没人请他们开口时说的话</value>
+    </data>
+    <data name="TrustWord" xml:space="preserve">
+        <value>极好</value>
+    </data>
+    <data name="TrustStars" xml:space="preserve">
+        <value>4.7 星（满分 5 星）</value>
+    </data>
+    <data name="TrustScore" xml:space="preserve">
+        <value>TrustScore 4.7 分（满分 5 分）</value>
+    </data>
+    <data name="TrustCount" xml:space="preserve">
+        <value>基于 Trustpilot 上的 1,284 条评价</value>
+    </data>
+    <data name="TrustLink" xml:space="preserve">
+        <value>阅读评价</value>
+    </data>
+    <data name="TrustSample" xml:space="preserve">
+        <value>示例数据。请替换为你自己的 TrustScore、评价数和主页链接，并保持更新。</value>
+    </data>
+    <data name="ReviewFiveStars" xml:space="preserve">
+        <value>5 星（满分 5 星）</value>
+    </data>
+    <data name="Review1Quote" xml:space="preserve">
+        <value>我们在旺季中途切换系统，一笔预订都没丢。导入花了一个周末，培训只用了一个下午。</value>
+    </data>
+    <data name="Review1Name" xml:space="preserve">
+        <value>Henrik Aalto</value>
+    </data>
+    <data name="Review1Place" xml:space="preserve">
+        <value>Villa Saaristo，18 间客房，Turku</value>
+    </data>
+    <data name="Review2Quote" xml:space="preserve">
+        <value>凌晨两点我们的刷卡机死机了，支持团队照样回复。光这一点就值回票价。</value>
+    </data>
+    <data name="Review2Name" xml:space="preserve">
+        <value>Giulia Ferri</value>
+    </data>
+    <data name="Review2Place" xml:space="preserve">
+        <value>Casa Ferri B&amp;B，6 间客房，Lucca</value>
+    </data>
+    <data name="AwardsTitle" xml:space="preserve">
+        <value>奖项</value>
+    </data>
+    <data name="Award1Year" xml:space="preserve">
+        <value>2025</value>
+    </data>
+    <data name="Award1Name" xml:space="preserve">
+        <value>最佳独立酒店 PMS</value>
+    </data>
+    <data name="Award1By" xml:space="preserve">
+        <value>Independent Hoteliers' Forum</value>
+    </data>
+    <data name="Award2Year" xml:space="preserve">
+        <value>2024</value>
+    </data>
+    <data name="Award2Name" xml:space="preserve">
+        <value>年度前台软件</value>
+    </data>
+    <data name="Award2By" xml:space="preserve">
+        <value>Alpine Hospitality Awards</value>
+    </data>
+    <data name="Award3Year" xml:space="preserve">
+        <value>2023</value>
+    </data>
+    <data name="Award3Name" xml:space="preserve">
+        <value>小型酒店技术奖</value>
+    </data>
+    <data name="Award3By" xml:space="preserve">
+        <value>Atlantic Hotel Show</value>
+    </data>
+    <data name="AwardsSample" xml:space="preserve">
+        <value>示例奖项，为本页面虚构。只列出你真正获得的奖项，并为每一项附上链接。</value>
+    </data>
+    <data name="CtaTitle" xml:space="preserve">
+        <value>在你前台真实的一天里试用它</value>
+    </data>
+    <data name="CtaBody" xml:space="preserve">
+        <value>30 天内使用 Professional 的全部功能和你自己的数据，数据由我们为你导入。无需银行卡，在你做出决定之前也无需签约。</value>
+    </data>
+    <data name="CtaPricing" xml:space="preserve">
+        <value>查看价格</value>
+    </data>
+    <data name="AppsBody" xml:space="preserve">
+        <value>可在浏览器中使用，可在前台电脑上使用 Windows 应用，也可在 iPad 上用于客房清洁和门口办理入住。</value>
+    </data>
+    <data name="PricingPageTitle" xml:space="preserve">
+        <value>价格 | Lodgeboard</value>
+    </data>
+    <data name="PricingDescription" xml:space="preserve">
+        <value>Lodgeboard 每间客房每月 €4 至 €7，无安装费，免费导入。用客房计算器算出你的价格，或者就大型集团与我们洽谈。</value>
+    </data>
+    <data name="PricingTitle" xml:space="preserve">
+        <value>按客房计价，没有任何隐藏费用</value>
+    </data>
+    <data name="PricingLede" xml:space="preserve">
+        <value>按你拥有的客房付费，而不是为用不到的功能买单。无安装费，预订不抽佣金，还能免费从现有系统迁移过来。</value>
+    </data>
+    <data name="CalcTitle" xml:space="preserve">
+        <value>算出你的价格</value>
+    </data>
+    <data name="CalcRooms" xml:space="preserve">
+        <value>你物业的客房数，Groups 方案则为所有物业的总数</value>
+    </data>
+    <data name="CalcRoomsValue" xml:space="preserve">
+        <value>{0} 间客房</value>
+    </data>
+    <data name="CalcPlan" xml:space="preserve">
+        <value>方案</value>
+    </data>
+    <data name="CalcMonthly" xml:space="preserve">
+        <value>你的每月价格，不含增值税</value>
+    </data>
+    <data name="CalcMath" xml:space="preserve">
+        <value>{0} 间客房 × {1} = {2}</value>
+    </data>
+    <data name="CalcMinimum" xml:space="preserve">
+        <value>适用 {1} 每月 {0} 的最低收费。</value>
+    </data>
+    <data name="CalcYearly" xml:space="preserve">
+        <value>如果按年付费，则为每年 {0}，节省 {1}%。</value>
+    </data>
+    <data name="CalcNote" xml:space="preserve">
+        <value>无安装费。提前 30 天通知即可取消。</value>
+    </data>
+    <data name="MoneyEur" xml:space="preserve">
+        <value>€{0}</value>
+    </data>
+    <data name="PlansEyebrow" xml:space="preserve">
+        <value>方案</value>
+    </data>
+    <data name="PlansTitle" xml:space="preserve">
+        <value>三个方案，其余的我们谈谈</value>
+    </data>
+    <data name="PerRoomMonth" xml:space="preserve">
+        <value>/间/月</value>
+    </data>
+    <data name="PlanMinimum" xml:space="preserve">
+        <value>每月最低 {0}</value>
+    </data>
+    <data name="PlanEssentials" xml:space="preserve">
+        <value>Essentials</value>
+    </data>
+    <data name="PlanEssentialsSummary" xml:space="preserve">
+        <value>适合民宿、家庭旅馆和小型酒店。</value>
+    </data>
+    <data name="PlanEssentialsFeature1" xml:space="preserve">
+        <value>前台和预订日历</value>
+    </data>
+    <data name="PlanEssentialsFeature2" xml:space="preserve">
+        <value>iPad 上的客房清洁管理</value>
+    </data>
+    <data name="PlanEssentialsFeature3" xml:space="preserve">
+        <value>含城市税的发票</value>
+    </data>
+    <data name="PlanEssentialsFeature4" xml:space="preserve">
+        <value>欢迎邮件和路线指引邮件</value>
+    </data>
+    <data name="PlanProfessional" xml:space="preserve">
+        <value>Professional</value>
+    </data>
+    <data name="PlanProfessionalSummary" xml:space="preserve">
+        <value>适合在多个渠道销售的独立酒店。</value>
+    </data>
+    <data name="PlanProfessionalFeature1" xml:space="preserve">
+        <value>包含 Essentials 的全部功能</value>
+    </data>
+    <data name="PlanProfessionalFeature2" xml:space="preserve">
+        <value>与 40 多个预订渠道双向同步</value>
+    </data>
+    <data name="PlanProfessionalFeature3" xml:space="preserve">
+        <value>用于你网站的预订引擎，零佣金</value>
+    </data>
+    <data name="PlanProfessionalFeature4" xml:space="preserve">
+        <value>在线入住、门锁密码和收益报表</value>
+    </data>
+    <data name="PlanGroups" xml:space="preserve">
+        <value>Groups</value>
+    </data>
+    <data name="PlanGroupsSummary" xml:space="preserve">
+        <value>适合一个账户下的 2 至 10 家物业。</value>
+    </data>
+    <data name="PlanGroupsFeature1" xml:space="preserve">
+        <value>包含 Professional 的全部功能</value>
+    </data>
+    <data name="PlanGroupsFeature2" xml:space="preserve">
+        <value>集中的报表和集团房价</value>
+    </data>
+    <data name="PlanGroupsFeature3" xml:space="preserve">
+        <value>各物业共享客人档案</value>
+    </data>
+    <data name="PlanGroupsFeature4" xml:space="preserve">
+        <value>一个账号，按物业分配角色</value>
+    </data>
+    <data name="PlanEnterprise" xml:space="preserve">
+        <value>Enterprise</value>
+    </data>
+    <data name="PlanEnterpriseSummary" xml:space="preserve">
+        <value>适合超过 10 家物业或 500 间客房的规模。</value>
+    </data>
+    <data name="PlanEnterprisePrice" xml:space="preserve">
+        <value>我们谈谈</value>
+    </data>
+    <data name="Enterprise1" xml:space="preserve">
+        <value>与你的门锁、POS 和会计系统集成</value>
+    </data>
+    <data name="Enterprise2" xml:space="preserve">
+        <value>99.9% 正常运行时间承诺</value>
+    </data>
+    <data name="Enterprise3" xml:space="preserve">
+        <value>专属客户经理和现场培训</value>
+    </data>
+    <data name="Enterprise4" xml:space="preserve">
+        <value>每晚导出到你的数据仓库</value>
+    </data>
+    <data name="TalkToUs" xml:space="preserve">
+        <value>联系我们</value>
+    </data>
+    <data name="PricingFaqEyebrow" xml:space="preserve">
+        <value>常见问题</value>
+    </data>
+    <data name="PricingFaqTitle" xml:space="preserve">
+        <value>找银行之前，先看看这些</value>
+    </data>
+    <data name="PricingFaq1Question" xml:space="preserve">
+        <value>有安装费吗？</value>
+    </data>
+    <data name="PricingFaq1Answer" xml:space="preserve">
+        <value>没有。我们免费从你现有的系统导入预订、客人和房价，并包含第一次培训。</value>
+    </data>
+    <data name="PricingFaq2Question" xml:space="preserve">
+        <value>什么算一间客房？</value>
+    </data>
+    <data name="PricingFaq2Answer" xml:space="preserve">
+        <value>按晚出售的每个单位：客房、公寓，或作为一个单位出售的宿舍床位。停用的客房也计算在内。</value>
+    </data>
+    <data name="PricingFaq3Question" xml:space="preserve">
+        <value>你们会从预订中抽佣金吗？</value>
+    </data>
+    <data name="PricingFaq3Answer" xml:space="preserve">
+        <value>绝不。无论你卖出多少间夜，预订引擎和渠道管理器都包含在方案价格中。</value>
+    </data>
+    <data name="PricingFaq4Question" xml:space="preserve">
+        <value>以后可以更换方案或客房数吗？</value>
+    </data>
+    <data name="PricingFaq4Answer" xml:space="preserve">
+        <value>可以，按月调整。增加客房立即生效；降级到较小的方案从下一期账单开始生效。</value>
+    </data>
+    <data name="PricingFaq5Question" xml:space="preserve">
+        <value>试用是怎么运作的？</value>
+    </data>
+    <data name="PricingFaq5Answer" xml:space="preserve">
+        <value>用你自己的数据试用 Professional 30 天，无需银行卡。试用结束时，你可以选择一个方案，或者由我们删除账户及其数据。</value>
+    </data>
+    <data name="PressPageTitle" xml:space="preserve">
+        <value>媒体资料包 | Lodgeboard</value>
+    </data>
+    <data name="PressDescription" xml:space="preserve">
+        <value>报道 Lodgeboard（面向独立酒店的酒店管理系统）所需的事实、标志、颜色和联系人。</value>
+    </data>
+    <data name="PressTitle" xml:space="preserve">
+        <value>媒体资料包</value>
+    </data>
+    <data name="PressLede" xml:space="preserve">
+        <value>报道 Lodgeboard 所需的一切。这里的内容都可以自由使用，没有的内容也可以向我们索取。</value>
+    </data>
+    <data name="PressAboutTitle" xml:space="preserve">
+        <value>60 词介绍 Lodgeboard</value>
+    </data>
+    <data name="PressAboutText" xml:space="preserve">
+        <value>Lodgeboard 为独立酒店、小型酒店集团和民宿打造酒店管理系统。31 个国家的 2,300 多家住宿业者用它管理前台、客房清洁、房价和预订渠道。公司由一位前酒店经理和一位工程师于 2017 年在波尔图创立，在波尔图和卢布尔雅那共有 85 名员工。</value>
+    </data>
+    <data name="PressCopy" xml:space="preserve">
+        <value>复制文字</value>
+    </data>
+    <data name="PressCopied" xml:space="preserve">
+        <value>已复制</value>
+    </data>
+    <data name="Fact1Label" xml:space="preserve">
+        <value>创立</value>
+    </data>
+    <data name="Fact1Value" xml:space="preserve">
+        <value>2017 年，波尔图</value>
+    </data>
+    <data name="Fact2Label" xml:space="preserve">
+        <value>办公室</value>
+    </data>
+    <data name="Fact2Value" xml:space="preserve">
+        <value>波尔图和卢布尔雅那</value>
+    </data>
+    <data name="Fact3Label" xml:space="preserve">
+        <value>员工</value>
+    </data>
+    <data name="Fact3Value" xml:space="preserve">
+        <value>85</value>
+    </data>
+    <data name="Fact4Label" xml:space="preserve">
+        <value>住宿业者</value>
+    </data>
+    <data name="Fact4Value" xml:space="preserve">
+        <value>31 个国家的 2,300 家</value>
+    </data>
+    <data name="Fact5Label" xml:space="preserve">
+        <value>2025 年间夜数</value>
+    </data>
+    <data name="Fact5Value" xml:space="preserve">
+        <value>410 万</value>
+    </data>
+    <data name="Fact6Label" xml:space="preserve">
+        <value>融资</value>
+    </data>
+    <data name="Fact6Value" xml:space="preserve">
+        <value>自 2021 年起盈利，无外部投资者</value>
+    </data>
+    <data name="PressLogosTitle" xml:space="preserve">
+        <value>标志和颜色</value>
+    </data>
+    <data name="PressLogosLede" xml:space="preserve">
+        <value>矢量文件，可直接用于印刷和屏幕。请勿重绘、改色或拉伸。</value>
+    </data>
+    <data name="LogoFull" xml:space="preserve">
+        <value>标志，用于浅色背景</value>
+    </data>
+    <data name="LogoFullNote" xml:space="preserve">
+        <value>SVG，炭黑和黄铜色</value>
+    </data>
+    <data name="LogoLight" xml:space="preserve">
+        <value>标志，用于深色背景</value>
+    </data>
+    <data name="LogoLightNote" xml:space="preserve">
+        <value>SVG，石色和黄铜色</value>
+    </data>
+    <data name="LogoMark" xml:space="preserve">
+        <value>钥匙牌图形标志</value>
+    </data>
+    <data name="LogoMarkNote" xml:space="preserve">
+        <value>SVG，用于狭小空间和应用图标</value>
+    </data>
+    <data name="PressDownloadSvg" xml:space="preserve">
+        <value>下载 SVG</value>
+    </data>
+    <data name="PressColorsTitle" xml:space="preserve">
+        <value>颜色</value>
+    </data>
+    <data name="ColorCharcoal" xml:space="preserve">
+        <value>炭黑</value>
+    </data>
+    <data name="ColorBrass" xml:space="preserve">
+        <value>黄铜</value>
+    </data>
+    <data name="ColorStone" xml:space="preserve">
+        <value>石色</value>
+    </data>
+    <data name="PressUsage" xml:space="preserve">
+        <value>名称请写作 Lodgeboard，一个单词，首字母 L 大写。只有在完整标志放不下时，才单独使用钥匙牌图形。</value>
+    </data>
+    <data name="PressFoundersTitle" xml:space="preserve">
+        <value>创始人</value>
+    </data>
+    <data name="Founder1Name" xml:space="preserve">
+        <value>Teresa Lobo</value>
+    </data>
+    <data name="Founder1Role" xml:space="preserve">
+        <value>联合创始人兼 CEO</value>
+    </data>
+    <data name="Founder1Bio" xml:space="preserve">
+        <value>创办 Lodgeboard 之前，在 Douro 河畔经营一家 40 间客房的酒店长达九年。至今每个季度仍会到一家客户酒店的前台值一次班。</value>
+    </data>
+    <data name="Founder2Name" xml:space="preserve">
+        <value>Luka Horvat</value>
+    </data>
+    <data name="Founder2Role" xml:space="preserve">
+        <value>联合创始人兼 CTO</value>
+    </data>
+    <data name="Founder2Bio" xml:space="preserve">
+        <value>曾为 Kranjska Gora 的一家阿尔卑斯滑雪度假集团开发预订系统，此后从第一行代码起领导 Lodgeboard 的工程团队。</value>
+    </data>
+    <data name="PressContactTitle" xml:space="preserve">
+        <value>媒体联系人</value>
+    </data>
+    <data name="PressContactName" xml:space="preserve">
+        <value>Ana Ribeiro</value>
+    </data>
+    <data name="PressContactRole" xml:space="preserve">
+        <value>传播，波尔图</value>
+    </data>
+    <data name="PressContactNote" xml:space="preserve">
+        <value>我们会在一个工作日内回复媒体请求，并可安排采访和参观客户酒店。</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>关于 Lodgeboard</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Lodgeboard 由一位酒店经理和一位工程师于 2017 年在波尔图创立。如今波尔图和卢布尔雅那的 85 名员工为 2,300 家住宿业者打造它。</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>我们为前台背后的人打造软件：业主、前台接待、客房清洁员和夜班门房。我们共 85 人，在波尔图和卢布尔雅那。</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>始于一个前台</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>Teresa Lobo 在 Douro 河畔经营一家 40 间客房的酒店长达九年，用着三套互不相通的系统，真正干活的却是一块白板。</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>2017 年，她和 Luka Horvat 把那块白板做成了软件：一块看板管理抵达、客房和客房清洁，并与各预订网站连接。她自己的酒店就是第一位客户。</value>
+    </data>
+    <data name="StoryBody3" xml:space="preserve">
+        <value>Lodgeboard 自 2021 年起盈利，没有外部投资者，所以产品路线图由酒店人来写，而不是由董事会来定。</value>
+    </data>
+    <data name="PrinciplesTitle" xml:space="preserve">
+        <value>我们的工作方式</value>
+    </data>
+    <data name="Principle1Title" xml:space="preserve">
+        <value>像夜班门房一样随叫随应</value>
+    </data>
+    <data name="Principle1Body" xml:space="preserve">
+        <value>酒店不打烊，支持也不打烊。不分昼夜，都有真人通过聊天或电话回复，中位时间四分钟。</value>
+    </data>
+    <data name="Principle2Title" xml:space="preserve">
+        <value>每季度值一次班</value>
+    </data>
+    <data name="Principle2Body" xml:space="preserve">
+        <value>Lodgeboard 的每个人，包括工程师，每三个月都要在一家客户酒店的前台值一次班。</value>
+    </data>
+    <data name="Principle3Title" xml:space="preserve">
+        <value>绝不扣押你的数据</value>
+    </data>
+    <data name="Principle3Body" xml:space="preserve">
+        <value>预订、客人和发票可以随时以开放格式导出，迁走不花一分钱。</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>背后的部分成员</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Sofia Marques</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>支持主管</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Ana Ribeiro</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>传播</value>
+    </data>
+    <data name="OfficesTitle" xml:space="preserve">
+        <value>办公室</value>
+    </data>
+    <data name="OfficePorto" xml:space="preserve">
+        <value>波尔图</value>
+    </data>
+    <data name="OfficePortoNote" xml:space="preserve">
+        <value>总部、支持与销售。</value>
+    </data>
+    <data name="OfficeLjubljana" xml:space="preserve">
+        <value>卢布尔雅那</value>
+    </data>
+    <data name="OfficeLjubljanaAddress" xml:space="preserve">
+        <value>Trubarjeva cesta 42, 1000 Ljubljana, Slovenia</value>
+    </data>
+    <data name="OfficeLjubljanaNote" xml:space="preserve">
+        <value>工程与夜间支持。</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>联系我们</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>关于产品、试用或从现有系统迁移的问题：给我们写信，会有真人在一个工作日内回复。</value>
+    </data>
+    <data name="ContactHours" xml:space="preserve">
+        <value>客户可以全天候通过应用内聊天或电话联系支持团队。</value>
+    </data>
+    <data name="CompanyTitle" xml:space="preserve">
+        <value>公司信息</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>这间客房不在看板上</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>你要找的页面不存在，或者它的钥匙已经交还了。前台还在你离开时的地方。</value>
+    </data>
+    <data name="NotFoundKey" xml:space="preserve">
+        <value>钥匙不在挂钩上</value>
+    </data>
+    <data name="NotFoundPricing" xml:space="preserve">
+        <value>查看价格</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>酒店软件</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>一套面向独立酒店的酒店管理系统，已在网页、Windows 和 iPad 上线：可以实际操作的前台、按客房计价的计算器，以及媒体资料包。</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>首屏前台</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>客房计算器</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>媒体资料包</value>
+    </data>
+</root>

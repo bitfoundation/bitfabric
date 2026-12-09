@@ -33,6 +33,12 @@
     @include stacks-fa;
 }
 
+:root:lang(ar):has(.lp-minimal) {
+    --lp-font-mono: var(--lp-stack-body);
+
+    @include stacks-ar;
+}
+
 // The body is what scrolls here, unlike on the real landing page, so a link to a section stops below the navigation there.
 body:has(.lp-minimal) {
     scroll-padding-top: calc(var(--lp-nav-height) + 16px);
@@ -93,7 +99,7 @@ body:has(.lp-minimal) {
     background: color-mix(in oklab, var(--lp-accent) 28%, transparent);
 }
 
-:lang(fa) .lp-site :is(h1, h2, h3, h4) {
+:is(:lang(fa), :lang(ar)) .lp-site :is(h1, h2, h3, h4) {
     letter-spacing: 0;
 }
 

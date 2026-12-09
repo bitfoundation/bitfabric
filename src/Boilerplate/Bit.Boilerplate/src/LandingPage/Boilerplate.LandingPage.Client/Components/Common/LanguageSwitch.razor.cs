@@ -1,14 +1,46 @@
 namespace Boilerplate.LandingPage.Client.Components.Common;
 
-public partial class LanguageSwitch
+public partial class LanguageSwitch : IDisposable
 {
     [Parameter] public string? Class { get; set; }
 
-    private string Localized(CultureInfo culture)
+    private string? currentName;
+    private BitMenuButtonItem[] items = [];
+
+    protected override void OnInitialized()
+    {
+        NavigationManager.LocationChanged += OnLocationChanged;
+
+        base.OnInitialized();
+    }
+
+    protected override void OnParametersSet()
+    {
+        Build();
+
+        base.OnParametersSet();
+    }
+
+    // Each language links to the page the visitor is on, so the links follow every move within the site
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs args)
+    {
+        Build();
+        InvokeAsync(StateHasChanged);
+    }
+
+    private void Build()
     {
         var uri = NavigationManager.ToAbsoluteUri(NavigationManager.Uri);
         var (_, path) = LandingCultures.Split(uri.AbsolutePath);
 
-        return $"{LandingCultures.Localize(path, culture)}{uri.Query}";
+        currentName = LandingCultures.Supported.FirstOrDefault(s => s.Culture.Name == CurrentCulture.Name).DisplayName ?? LandingCultures.Supported[0].DisplayName;
+        items = [.. LandingCultures.Supported
+            .Where(s => s.Culture.Name != CurrentCulture.Name)
+            .Select(s => new BitMenuButtonItem { Key = s.Culture.Name, Text = s.DisplayName, Href = $"{LandingCultures.Localize(path, s.Culture)}{uri.Query}" })];
+    }
+
+    public void Dispose()
+    {
+        NavigationManager.LocationChanged -= OnLocationChanged;
     }
 }
