@@ -11797,6 +11797,18 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   <data name="LicenseProjectAlreadyLicensed" xml:space="preserve">
     <value>Ce projet a déjà sa licence.</value>
   </data>
+  <data name="FreeLicenses" xml:space="preserve">
+    <value>Licences gratuites</value>
+  </data>
+  <data name="LicenseFreeLicenseUsed" xml:space="preserve">
+    <value>La licence gratuite de votre compte est déjà utilisée par un autre projet. La licence de ce projet est incluse dans le forfait Pro.</value>
+  </data>
+  <data name="LicenseFreeLicensesUsed" xml:space="preserve">
+    <value>Les {0} licences gratuites de votre compte sont déjà utilisées par d’autres projets. La licence de ce projet est incluse dans le forfait Pro.</value>
+  </data>
+  <data name="LicenseSeeThePlans" xml:space="preserve">
+    <value>Voir les forfaits</value>
+  </data>
   <data name="LicenseCodeNotFromBit" xml:space="preserve">
     <value>Le code de ce lien n’est pas un code généré par bit CLI. Exécutez de nouveau la commande bit pour obtenir un nouveau lien.</value>
   </data>

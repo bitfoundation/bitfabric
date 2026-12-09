@@ -11797,6 +11797,18 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="LicenseProjectAlreadyLicensed" xml:space="preserve">
     <value>Det här projektet har redan sin licens.</value>
   </data>
+  <data name="FreeLicenses" xml:space="preserve">
+    <value>Kostnadsfria licenser</value>
+  </data>
+  <data name="LicenseFreeLicenseUsed" xml:space="preserve">
+    <value>Ditt kontos kostnadsfria licens används redan av ett annat projekt. En licens för det här projektet ingår i Pro-planen.</value>
+  </data>
+  <data name="LicenseFreeLicensesUsed" xml:space="preserve">
+    <value>Ditt kontos {0} kostnadsfria licenser används redan av andra projekt. En licens för det här projektet ingår i Pro-planen.</value>
+  </data>
+  <data name="LicenseSeeThePlans" xml:space="preserve">
+    <value>Se planerna</value>
+  </data>
   <data name="LicenseCodeNotFromBit" xml:space="preserve">
     <value>Den här länkens kod är inte en som bit CLI skapar. Kör bit-kommandot igen för en ny länk.</value>
   </data>

@@ -58,6 +58,13 @@ public class AppFeatures
         /// </summary>
         [Description("Open the growth page: projects, Trials and Licenses over time, every team's together, as totals only.")]
         public const string Growth_View = "2.5";
+
+        /// <summary>
+        /// A System feature, so global admins only: the number holds for every team the account is in, so a team's admin
+        /// who could set it would give their team's members more than their team.
+        /// </summary>
+        [Description("Give a User group's members free licenses for more projects than the default every account gets, or for any number.")]
+        public const string FreeLicenses_Manage = "2.6";
     }
 
     public class AdminPanel

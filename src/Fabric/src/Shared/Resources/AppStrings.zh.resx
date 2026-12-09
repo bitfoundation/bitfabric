@@ -11797,6 +11797,18 @@
   <data name="LicenseProjectAlreadyLicensed" xml:space="preserve">
     <value>此项目已经有许可证。</value>
   </data>
+  <data name="FreeLicenses" xml:space="preserve">
+    <value>免费许可证</value>
+  </data>
+  <data name="LicenseFreeLicenseUsed" xml:space="preserve">
+    <value>您账户的免费许可证已被另一个项目使用。此项目的许可证包含在专业版套餐中。</value>
+  </data>
+  <data name="LicenseFreeLicensesUsed" xml:space="preserve">
+    <value>您账户的 {0} 个免费许可证已被其他项目使用。此项目的许可证包含在专业版套餐中。</value>
+  </data>
+  <data name="LicenseSeeThePlans" xml:space="preserve">
+    <value>查看套餐</value>
+  </data>
   <data name="LicenseCodeNotFromBit" xml:space="preserve">
     <value>此链接中的代码不是 bit CLI 生成的。请再次运行 bit 命令获取新链接。</value>
   </data>

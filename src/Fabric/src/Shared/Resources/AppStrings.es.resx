@@ -11797,6 +11797,18 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="LicenseProjectAlreadyLicensed" xml:space="preserve">
     <value>Este proyecto ya tiene su licencia.</value>
   </data>
+  <data name="FreeLicenses" xml:space="preserve">
+    <value>Licencias gratuitas</value>
+  </data>
+  <data name="LicenseFreeLicenseUsed" xml:space="preserve">
+    <value>La licencia gratuita de su cuenta ya la usa otro proyecto. La licencia de este proyecto viene con el plan Pro.</value>
+  </data>
+  <data name="LicenseFreeLicensesUsed" xml:space="preserve">
+    <value>Las {0} licencias gratuitas de su cuenta ya las usan otros proyectos. La licencia de este proyecto viene con el plan Pro.</value>
+  </data>
+  <data name="LicenseSeeThePlans" xml:space="preserve">
+    <value>Ver los planes</value>
+  </data>
   <data name="LicenseCodeNotFromBit" xml:space="preserve">
     <value>El código de este enlace no es uno que genere bit CLI. Vuelve a ejecutar el comando bit para obtener un enlace nuevo.</value>
   </data>

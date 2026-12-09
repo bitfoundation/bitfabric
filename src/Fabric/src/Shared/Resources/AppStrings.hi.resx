@@ -11797,6 +11797,18 @@
   <data name="LicenseProjectAlreadyLicensed" xml:space="preserve">
     <value>इस प्रोजेक्ट के पास पहले से उसका लाइसेंस है।</value>
   </data>
+  <data name="FreeLicenses" xml:space="preserve">
+    <value>मुफ़्त लाइसेंस</value>
+  </data>
+  <data name="LicenseFreeLicenseUsed" xml:space="preserve">
+    <value>आपके खाते का मुफ़्त लाइसेंस पहले से किसी दूसरे प्रोजेक्ट में इस्तेमाल हो रहा है। इस प्रोजेक्ट का लाइसेंस Pro प्लान के साथ मिलता है।</value>
+  </data>
+  <data name="LicenseFreeLicensesUsed" xml:space="preserve">
+    <value>आपके खाते के {0} मुफ़्त लाइसेंस पहले से दूसरे प्रोजेक्ट में इस्तेमाल हो रहे हैं। इस प्रोजेक्ट का लाइसेंस Pro प्लान के साथ मिलता है।</value>
+  </data>
+  <data name="LicenseSeeThePlans" xml:space="preserve">
+    <value>प्लान देखें</value>
+  </data>
   <data name="LicenseCodeNotFromBit" xml:space="preserve">
     <value>इस लिंक का कोड bit CLI द्वारा बनाया गया नहीं है। नए लिंक के लिए bit कमांड फिर से चलाएँ।</value>
   </data>
