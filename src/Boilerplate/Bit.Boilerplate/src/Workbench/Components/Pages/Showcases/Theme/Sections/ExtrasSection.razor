@@ -32,6 +32,21 @@
         </StateSample>
     </ComponentStates>
 
+    <ComponentStates Name="BitBlockEditor" Full>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStatePlaceholder)">
+            <BitBlockEditor Label="@NotesLabel" Placeholder="@NotesPlaceholder" />
+        </StateSample>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateFilled)">
+            <BitBlockEditor Label="@NotesLabel" Placeholder="@NotesPlaceholder" @bind-Value="blockDocuments[0]" />
+        </StateSample>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateReadOnly)">
+            <BitBlockEditor Label="@NotesLabel" Placeholder="@NotesPlaceholder" Value="blockDocuments[1]" ReadOnly />
+        </StateSample>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeDisabled)">
+            <BitBlockEditor Label="@NotesLabel" Placeholder="@NotesPlaceholder" Value="blockDocuments[2]" Disabled />
+        </StateSample>
+    </ComponentStates>
+
     <ComponentStates Name="BitChart" Full>
         <StateSample Name="@Localizer[nameof(WorkbenchStrings.ThemeExtrasBars)]">
             <BitChart Type="BitChartType.Bar" Data="revenueData" Options="barOptions" Height="14rem" Description="@Localizer[nameof(WorkbenchStrings.ThemeExtrasRevenuePerMonth)]" />
@@ -50,6 +65,25 @@
         </StateSample>
     </ComponentStates>
 
+    @* History is off, so the rows keep their order whatever ran before; the modal palette the trigger opens is at the end. *@
+    <ComponentStates Name="BitCommandPalette" Full>
+        <StateSample Name="@Localizer[nameof(WorkbenchStrings.ThemePickersInline)]">
+            <BitCommandPalette Inline Commands="paletteCommands" IncludeRegisteredCommands="false" EnableHistory="false" Placeholder="@SearchText" />
+        </StateSample>
+    </ComponentStates>
+
+    <ComponentStates Name="BitCommandPaletteTrigger" Flow>
+        @foreach (var (nameKey, force) in ThemeSamples.InteractionStates)
+        {
+            <StateSample NameKey="@nameKey" Force="@force">
+                <BitCommandPaletteTrigger Label="@SearchText" />
+            </StateSample>
+        }
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeDisabled)">
+            <BitCommandPaletteTrigger Label="@SearchText" Disabled />
+        </StateSample>
+    </ComponentStates>
+
     <ComponentStates Name="BitContextMenu" Wide>
         <StateSample Name="@Localizer[nameof(WorkbenchStrings.ThemeExtrasRightClickOrPressAnd)]">
             <BitLongPress OnLongPress="OpenOrderMenu">
@@ -57,6 +91,21 @@
                     <ExtrasOrderRow Index="0" />
                 </BitContextMenu>
             </BitLongPress>
+        </StateSample>
+    </ComponentStates>
+
+    <ComponentStates Name="BitCopyButton">
+        @foreach (var (nameKey, force) in ThemeSamples.InteractionStates)
+        {
+            <StateSample NameKey="@nameKey" Force="@force">
+                <BitCopyButton Value="@OrderNumber" AriaLabel="@CopyText" CopiedText="@CopiedText" />
+            </StateSample>
+        }
+        <StateSample Name="@Localizer[nameof(WorkbenchStrings.ThemeUtilitiesWithText)]">
+            <BitCopyButton Value="@OrderNumber" Text="@CopyText" CopiedText="@CopiedText" Variant="BitVariant.Outline" />
+        </StateSample>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeDisabled)">
+            <BitCopyButton Value="@OrderNumber" Text="@CopyText" CopiedText="@CopiedText" Variant="BitVariant.Outline" Disabled />
         </StateSample>
     </ComponentStates>
 
@@ -395,6 +444,61 @@
         </StateSample>
     </ComponentStates>
 
+    @* Each sample reorders a list of its own. *@
+    <ComponentStates Name="BitSortable" Wide>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateDefault)">
+            <BitSortable @bind-Items="specialLists[0]" ItemLabel="special => special" AriaLabel="@SpecialsLabel">
+                <ItemTemplate Context="special">
+                    <div class="sortable-row">
+                        <BitIcon IconName="@BitIconName.GripperDotsVertical" Size="BitSize.Small" />
+                        <span>@special</span>
+                    </div>
+                </ItemTemplate>
+            </BitSortable>
+        </StateSample>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateFocused)" Force="focus">
+            <BitSortable @bind-Items="specialLists[1]" ItemLabel="special => special" AriaLabel="@SpecialsLabel">
+                <ItemTemplate Context="special">
+                    <div class="sortable-row">
+                        <BitIcon IconName="@BitIconName.GripperDotsVertical" Size="BitSize.Small" />
+                        <span>@special</span>
+                    </div>
+                </ItemTemplate>
+            </BitSortable>
+        </StateSample>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeDisabled)">
+            <BitSortable @bind-Items="specialLists[2]" ItemLabel="special => special" AriaLabel="@SpecialsLabel" Disabled>
+                <ItemTemplate Context="special">
+                    <div class="sortable-row">
+                        <BitIcon IconName="@BitIconName.GripperDotsVertical" Size="BitSize.Small" />
+                        <span>@special</span>
+                    </div>
+                </ItemTemplate>
+            </BitSortable>
+        </StateSample>
+    </ComponentStates>
+
+    <ComponentStates Name="BitTextRotator" Wide>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateDefault)">
+            <div class="rotator">
+                <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@SpecialsLabel</BitText>
+                <BitText Typography="BitTypography.H6" Element="p"><BitTextRotator Items="specialNames" /></BitText>
+            </div>
+        </StateSample>
+        <StateSample Name="@Localizer[nameof(WorkbenchStrings.AssistantStopped)]">
+            <div class="rotator">
+                <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@SpecialsLabel</BitText>
+                <BitText Typography="BitTypography.H6" Element="p"><BitTextRotator Items="specialNames" Paused /></BitText>
+            </div>
+        </StateSample>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeDisabled)">
+            <div class="rotator">
+                <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@SpecialsLabel</BitText>
+                <BitText Typography="BitTypography.H6" Element="p"><BitTextRotator Items="specialNames" Disabled /></BitText>
+            </div>
+        </StateSample>
+    </ComponentStates>
+
     <ComponentStates Name="BitTextShimmer" Wide>
         <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateDefault)">
             <BitTextShimmer Text="@Localizer[nameof(WorkbenchStrings.ThemeExtrasLookingThroughThisWeekS)]" />
@@ -448,5 +552,29 @@
         </StateSample>
     </ComponentStates>
 
+    @* The keyboard types into its own value, which the read-only field above it shows. *@
+    <ComponentStates Name="BitVirtualKeyboard" Full>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateDefault)">
+            <div class="keyboard">
+                <BitTextField Label="@Localizer[nameof(WorkbenchStrings.ThemeName)]" Value="@keyboardText" ReadOnly />
+                <BitVirtualKeyboard @bind-Value="keyboardText" />
+            </div>
+        </StateSample>
+        <StateSample Name="@BitVirtualKeyboardPurpose.Pin.ToString()">
+            <div class="keyboard pad">
+                <BitTextField Label="@Localizer[nameof(WorkbenchStrings.ThemeCode)]" Value="@keyboardPin" ReadOnly />
+                <BitVirtualKeyboard Purpose="BitVirtualKeyboardPurpose.Pin" @bind-Value="keyboardPin" MaxLength="6" />
+            </div>
+        </StateSample>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeDisabled)">
+            <div class="keyboard pad">
+                <BitVirtualKeyboard Purpose="BitVirtualKeyboardPurpose.Pin" Disabled />
+            </div>
+        </StateSample>
+    </ComponentStates>
+
     <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(WorkbenchStrings.ThemeExtrasNotShownHereWhichTakes), "BitAppShell"]</BitText>
 </ThemeSection>
+
+@* The modal palette the trigger samples open, as Ctrl+K (Cmd+K on a Mac) does while this tab is on the screen. *@
+<BitCommandPalette Commands="paletteCommands" IncludeRegisteredCommands="false" EnableHistory="false" Placeholder="@SearchText" />

@@ -9,7 +9,7 @@ namespace Boilerplate.WorkbenchTests.Features.Screenshots;
 [TestClass, TestCategory("UITest"), DoNotParallelize]
 public class ScreenshotsUITests : ReviewPageTest
 {
-    private ILocator Customize(string paneId = "1") => View(paneId).GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.PosCustomize, Exact = true });
+    private ILocator Add(string paneId = "1") => View(paneId).GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.BuildingsAdd, Exact = true });
 
     private async Task<(byte[] Content, IDownload Download)> Download(Func<Task> press, string? expectedFileName = null)
     {
@@ -49,19 +49,19 @@ public class ScreenshotsUITests : ReviewPageTest
 
     private static string? QueryOf(string url, string key) => WorkbenchUrls.ReadQuery(new Uri(new("http://localhost/"), url).ToString(), key);
 
-    /// <summary>Opens the address a snapshot id restores and says whether the dashboard came back in its edit mode.</summary>
-    private async Task ExpectTheSnapshotToShowEditMode(string query, bool isEditing)
+    /// <summary>Opens the address a snapshot id restores and says whether the buildings page came back with its editor open.</summary>
+    private async Task ExpectTheSnapshotToShowTheEditor(string query, bool isOpen)
     {
-        await OpenPreview("pos-dashboard", query);
+        await OpenPreview("buildings", query);
 
-        if (isEditing)
+        if (isOpen)
         {
-            await Expect(Page.GetByText(WorkbenchStrings.PosEditHint)).ToBeVisibleAsync();
+            await Expect(Page.GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true })).ToBeVisibleAsync();
         }
         else
         {
-            await Expect(Page.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.PosCustomize, Exact = true })).ToBeVisibleAsync();
-            await Expect(Page.GetByText(WorkbenchStrings.PosEditHint)).ToHaveCountAsync(0);
+            await Expect(Page.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.BuildingsAdd, Exact = true })).ToBeVisibleAsync();
+            await Expect(Page.GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true })).ToHaveCountAsync(0);
         }
     }
 
@@ -93,22 +93,22 @@ public class ScreenshotsUITests : ReviewPageTest
         using var client = Server.CreateClient();
         client.Timeout = TimeSpan.FromMinutes(2);
 
-        var untouched = await client.GetByteArrayAsync("api/screenshots/pos-dashboard?device=iphone-se");
+        var untouched = await client.GetByteArrayAsync("api/screenshots/buildings?device=iphone-se");
 
-        await OpenWorkbench("pos-dashboard", "?device=iphone-se");
+        await OpenWorkbench("buildings", "?device=iphone-se");
 
-        await Press(Customize());
-        await Expect(View().GetByText(WorkbenchStrings.PosEditHint)).ToBeVisibleAsync();
+        await Press(Add());
+        await Expect(View().GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true })).ToBeVisibleAsync();
 
-        var (customized, download) = await Download(PressScreenshot);
+        var (withTheEditor, download) = await Download(PressScreenshot);
 
-        Assert.AreNotEqual(Convert.ToHexString(untouched), Convert.ToHexString(customized), "The screenshot shows the dashboard in edit mode, as the view did.");
+        Assert.AreNotEqual(Convert.ToHexString(untouched), Convert.ToHexString(withTheEditor), "The screenshot shows the editor open, as the view did.");
 
         var snapshot = QueryOf(download.Url, WorkbenchUrls.SnapshotQueryKey);
 
         Assert.IsNotNull(snapshot);
 
-        await ExpectTheSnapshotToShowEditMode($"?device=iphone-se&{WorkbenchUrls.SnapshotQueryKey}={snapshot}", isEditing: true);
+        await ExpectTheSnapshotToShowTheEditor($"?device=iphone-se&{WorkbenchUrls.SnapshotQueryKey}={snapshot}", isOpen: true);
     }
 
     [TestMethod, EverySurface]
@@ -186,18 +186,18 @@ public class ScreenshotsUITests : ReviewPageTest
     [TestMethod, OnDesktops]
     public async Task ScreenshotsOfAllViews_Should_ComeAsOneArchiveWithEachViewsState(WorkbenchSurface surface)
     {
-        await OpenWorkbench("pos-dashboard", $"?panes={WorkbenchUrls.EncodePanes([new() { Device = "iphone-se" }, new() { Device = "iphone-se", Theme = WorkbenchThemeMode.Dark }])}");
+        await OpenWorkbench("buildings", $"?panes={WorkbenchUrls.EncodePanes([new() { Device = "iphone-se" }, new() { Device = "iphone-se", Theme = WorkbenchThemeMode.Dark }])}");
 
         var panes = await Page.Locator("iframe[data-pane-id]").EvaluateAllAsync<string[]>("frames => frames.map(f => f.dataset.paneId)");
 
-        await Press(Customize(panes[1]));
-        await Expect(View(panes[1]).GetByText(WorkbenchStrings.PosEditHint)).ToBeVisibleAsync();
+        await Press(Add(panes[1]));
+        await Expect(View(panes[1]).GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true })).ToBeVisibleAsync();
 
-        var (zip, download) = await Download(() => PressInTheMenu(WorkbenchStrings.ScreenshotAllViews), "pos-dashboard-screenshots.zip");
+        var (zip, download) = await Download(() => PressInTheMenu(WorkbenchStrings.ScreenshotAllViews), "buildings-screenshots.zip");
 
         using var archive = new ZipArchive(new MemoryStream(zip));
 
-        Assert.AreSequenceEqual(new[] { "01-pos-dashboard-iphone-se-750x1334-en-us-light-live.png", "02-pos-dashboard-iphone-se-750x1334-en-us-dark-live.png" }, archive.Entries.Select(e => e.FullName).ToArray());
+        Assert.AreSequenceEqual(new[] { "01-buildings-iphone-se-750x1334-en-us-light-live.png", "02-buildings-iphone-se-750x1334-en-us-dark-live.png" }, archive.Entries.Select(e => e.FullName).ToArray());
 
         foreach (var entry in archive.Entries)
         {
@@ -215,8 +215,8 @@ public class ScreenshotsUITests : ReviewPageTest
         var first = QueryHelpers.ParseQuery(shots[0].Query)[WorkbenchUrls.SnapshotQueryKey].ToString();
         var second = QueryHelpers.ParseQuery(shots[1].Query)[WorkbenchUrls.SnapshotQueryKey].ToString();
 
-        await ExpectTheSnapshotToShowEditMode($"?device=iphone-se&{WorkbenchUrls.SnapshotQueryKey}={second}", isEditing: true);
-        await ExpectTheSnapshotToShowEditMode($"?device=iphone-se&{WorkbenchUrls.SnapshotQueryKey}={first}", isEditing: false);
+        await ExpectTheSnapshotToShowTheEditor($"?device=iphone-se&{WorkbenchUrls.SnapshotQueryKey}={second}", isOpen: true);
+        await ExpectTheSnapshotToShowTheEditor($"?device=iphone-se&{WorkbenchUrls.SnapshotQueryKey}={first}", isOpen: false);
     }
 
     [TestMethod, OnDesktops]

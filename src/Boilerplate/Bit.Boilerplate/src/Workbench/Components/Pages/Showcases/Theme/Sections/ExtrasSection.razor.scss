@@ -128,3 +128,30 @@
         width: fit-content;
     }
 }
+
+.sortable-row {
+    gap: 0.5rem;
+    display: flex;
+    cursor: grab;
+    align-items: center;
+    padding: 0.5rem 0.75rem;
+    font-size: $bit-typography-fs-sm;
+    border-bottom: 1px solid $bit-color-border-tertiary;
+}
+
+.rotator {
+    gap: 0.25rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.keyboard {
+    gap: 0.75rem;
+    display: flex;
+    flex-direction: column;
+}
+
+// A pad is as wide as a phone's, not the whole row.
+.keyboard.pad {
+    max-width: 20rem;
+}

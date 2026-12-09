@@ -4,13 +4,12 @@ namespace Boilerplate.WorkbenchTests.Features.Showcases;
 [TestClass, TestCategory("UITest")]
 public class EveryShowcaseUITests : ShowcaseUITest
 {
-    private static readonly string[] pagesThatNeedSignIn = ["pos-dashboard", "buildings", "assistant", "shifts"];
+    private static readonly string[] pagesThatNeedSignIn = ["buildings", "assistant", "shifts"];
 
     /// <summary>Each page with the resource key of a text that shows when it has opened.</summary>
     private static readonly (string Key, string TextKey)[] pages =
     [
         ("theme", nameof(WorkbenchStrings.ThemeHeading)),
-        ("pos-dashboard", nameof(WorkbenchStrings.PosCustomize)),
         ("buildings", nameof(WorkbenchStrings.BuildingsHeading)),
         ("assistant", nameof(WorkbenchStrings.AssistantWelcomeTitle)),
         ("shifts", nameof(WorkbenchStrings.ShiftsHeading)),

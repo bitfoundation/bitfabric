@@ -523,7 +523,7 @@
         <value>Et forspring fra bitplatform</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>Arbejdsbænken starter med færdige sider, f.eks. et POS-dashboard, en vagtplanlægger og din apps egen indstillingsside. Genbrug det, der passer, lær af resten, og tilføj så dine egne sider ved siden af dem.</value>
+        <value>Arbejdsbænken starter med færdige sider, f.eks. en AI-assistent og din apps egen indstillingsside. Genbrug det, der passer, lær af resten, og tilføj så dine egne sider ved siden af dem.</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>Trygt at eksperimentere</value>
@@ -4585,7 +4585,7 @@
         <value>Et forspring</value>
     </data>
     <data name="HomeCardHeadStartText" xml:space="preserve">
-        <value>Færdige sider, du kan genbruge eller lære af, f.eks. et POS-dashboard og en vagtplanlægger.</value>
+        <value>Færdige sider, du kan genbruge eller lære af, f.eks. en AI-assistent og din apps egen indstillingsside.</value>
     </data>
     <data name="HomeCardSafeTitle" xml:space="preserve">
         <value>Trygt at prøve</value>

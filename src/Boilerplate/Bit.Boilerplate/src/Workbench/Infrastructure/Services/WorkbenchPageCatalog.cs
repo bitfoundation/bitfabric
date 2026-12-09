@@ -79,14 +79,6 @@ public static class WorkbenchPageCatalog
                 ])
             ]
         },
-        new("pos-dashboard",
-            nameof(WorkbenchStrings.PosDashboardTitle),
-            nameof(WorkbenchStrings.PosDashboardDescription),
-            BitIconName.BarChartVerticalFill,
-            typeof(PosDashboardPage),
-            nameof(WorkbenchStrings.CategoryDashboards),
-            ["BitSortable", "BitChart", "BitShimmer", "bit Bmotion"],
-            nameof(WorkbenchStrings.PosDashboardCaption)),
         new("buildings",
             nameof(WorkbenchStrings.BuildingsTitle),
             nameof(WorkbenchStrings.BuildingsDescription),

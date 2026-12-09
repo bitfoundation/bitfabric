@@ -120,15 +120,6 @@
     <data name="WorkbenchTitle" xml:space="preserve">
         <value>वर्कबेंच</value>
     </data>
-    <data name="CategoryDashboards" xml:space="preserve">
-        <value>डैशबोर्ड</value>
-    </data>
-    <data name="PosDashboardTitle" xml:space="preserve">
-        <value>POS डैशबोर्ड</value>
-    </data>
-    <data name="PosDashboardDescription" xml:space="preserve">
-        <value>एक POS डैशबोर्ड, जिसके विजेट को नए क्रम में लगाया, छोटा-बड़ा किया, छिपाया और सहेजा जा सकता है।</value>
-    </data>
     <data name="DemoUserYas" xml:space="preserve">
         <value>यास</value>
     </data>
@@ -399,116 +390,23 @@
     <data name="PosStockOatMilk" xml:space="preserve">
         <value>ओट मिल्क</value>
     </data>
-    <data name="PosStockCroissantDough" xml:space="preserve">
-        <value>क्रोइसैंट का आटा</value>
-    </data>
-    <data name="PosStockCoffeeBeans" xml:space="preserve">
-        <value>एस्प्रेसो बीन्स</value>
-    </data>
-    <data name="PosStockCups" xml:space="preserve">
-        <value>टेकअवे कप</value>
-    </data>
-    <data name="PosNetSales" xml:space="preserve">
-        <value>शुद्ध बिक्री</value>
-    </data>
-    <data name="PosTransactions" xml:space="preserve">
-        <value>लेन-देन</value>
-    </data>
-    <data name="PosAverageSale" xml:space="preserve">
-        <value>औसत बिक्री</value>
-    </data>
-    <data name="PosRefunds" xml:space="preserve">
-        <value>रिफ़ंड</value>
-    </data>
-    <data name="PosSalesByHour" xml:space="preserve">
-        <value>घंटेवार बिक्री</value>
-    </data>
-    <data name="PosPaymentMethods" xml:space="preserve">
-        <value>भुगतान के तरीके</value>
-    </data>
-    <data name="PosTopProducts" xml:space="preserve">
-        <value>टॉप उत्पाद</value>
-    </data>
-    <data name="PosDailyGoal" xml:space="preserve">
-        <value>बिक्री लक्ष्य</value>
-    </data>
     <data name="PosRecentOrders" xml:space="preserve">
         <value>हाल के ऑर्डर</value>
-    </data>
-    <data name="PosLowStock" xml:space="preserve">
-        <value>कम स्टॉक</value>
     </data>
     <data name="PosTeam" xml:space="preserve">
         <value>टीम</value>
     </data>
-    <data name="PosPeakHours" xml:space="preserve">
-        <value>व्यस्त घंटे</value>
+    <data name="BuildingsFailedDescription" xml:space="preserve">
+        <value>थोड़ी देर में फिर से कोशिश करें।</value>
     </data>
-    <data name="PosDragWidget" xml:space="preserve">
-        <value>{0} को खींचें</value>
-    </data>
-    <data name="PosWidgetOptions" xml:space="preserve">
-        <value>विजेट विकल्प</value>
-    </data>
-    <data name="PosLoadingWidget" xml:space="preserve">
-        <value>लोड हो रहा है</value>
-    </data>
-    <data name="PosWidgetFailedTitle" xml:space="preserve">
-        <value>यह लोड नहीं हो सका</value>
-    </data>
-    <data name="PosWidgetFailedDescription" xml:space="preserve">
-        <value>डैशबोर्ड का बाकी हिस्सा ठीक है। थोड़ी देर में फिर से कोशिश करें।</value>
-    </data>
-    <data name="PosRetry" xml:space="preserve">
+    <data name="ShowcaseRetry" xml:space="preserve">
         <value>फिर से कोशिश करें</value>
     </data>
     <data name="PosNoDataYet" xml:space="preserve">
         <value>अभी यहाँ कुछ नहीं है</value>
     </data>
-    <data name="PosSizeSmall" xml:space="preserve">
-        <value>छोटा</value>
-    </data>
-    <data name="PosSizeMedium" xml:space="preserve">
-        <value>मध्यम</value>
-    </data>
-    <data name="PosSizeLarge" xml:space="preserve">
-        <value>बड़ा</value>
-    </data>
-    <data name="PosMoveEarlier" xml:space="preserve">
-        <value>आगे ले जाएँ</value>
-    </data>
-    <data name="PosMoveLater" xml:space="preserve">
-        <value>पीछे ले जाएँ</value>
-    </data>
-    <data name="PosHideWidget" xml:space="preserve">
-        <value>छिपाएँ</value>
-    </data>
-    <data name="PosNoSalesYet" xml:space="preserve">
-        <value>अभी कोई बिक्री नहीं</value>
-    </data>
-    <data name="PosNoSalesYetDescription" xml:space="preserve">
-        <value>पहले ऑर्डर का भुगतान होते ही आँकड़े यहाँ दिखने लगेंगे।</value>
-    </data>
-    <data name="PosToday" xml:space="preserve">
-        <value>आज</value>
-    </data>
-    <data name="PosThisPeriod" xml:space="preserve">
-        <value>यह अवधि</value>
-    </data>
-    <data name="PosLastWeek" xml:space="preserve">
-        <value>पिछले हफ़्ते का यही दिन</value>
-    </data>
-    <data name="PosSalesByHourSubtitle" xml:space="preserve">
-        <value>पिछले हफ़्ते के इसी दिन की तुलना में</value>
-    </data>
-    <data name="PosNoPaymentsYet" xml:space="preserve">
-        <value>अभी कोई भुगतान नहीं</value>
-    </data>
     <data name="PosTotal" xml:space="preserve">
         <value>कुल</value>
-    </data>
-    <data name="PosUnitsSold" xml:space="preserve">
-        <value>{0} बिके</value>
     </data>
     <data name="PosNoGoalSet" xml:space="preserve">
         <value>कोई लक्ष्य तय नहीं</value>
@@ -516,32 +414,8 @@
     <data name="PosNoGoalSetDescription" xml:space="preserve">
         <value>स्टोर लक्ष्य के कितने करीब है, यह देखने के लिए बिक्री लक्ष्य तय करें।</value>
     </data>
-    <data name="PosOfTarget" xml:space="preserve">
-        <value>{0} के लक्ष्य में से</value>
-    </data>
-    <data name="PosRemainingToGoal" xml:space="preserve">
-        <value>लक्ष्य तक पहुँचने के लिए {0} और</value>
-    </data>
-    <data name="PosRecentOrdersSubtitle" xml:space="preserve">
-        <value>सभी कैश काउंटरों के ताज़ा ऑर्डर</value>
-    </data>
-    <data name="PosNoOrdersYet" xml:space="preserve">
-        <value>अभी कोई ऑर्डर नहीं</value>
-    </data>
-    <data name="PosNoOrdersYetDescription" xml:space="preserve">
-        <value>कैश काउंटर पर बिल बनते ही ऑर्डर यहाँ दिखते हैं।</value>
-    </data>
     <data name="PosOrder" xml:space="preserve">
         <value>ऑर्डर</value>
-    </data>
-    <data name="PosTime" xml:space="preserve">
-        <value>समय</value>
-    </data>
-    <data name="PosCashier" xml:space="preserve">
-        <value>कैशियर</value>
-    </data>
-    <data name="PosItems" xml:space="preserve">
-        <value>आइटम</value>
     </data>
     <data name="PosPayment" xml:space="preserve">
         <value>भुगतान</value>
@@ -558,107 +432,17 @@
     <data name="PosOrderStatusPending" xml:space="preserve">
         <value>लंबित</value>
     </data>
-    <data name="PosMinutesAgo" xml:space="preserve">
-        <value>{0} मिनट पहले</value>
-    </data>
-    <data name="PosLowStockSubtitle" xml:space="preserve">
-        <value>न्यूनतम से कम वाले आइटम</value>
-    </data>
-    <data name="PosStockAllGood" xml:space="preserve">
-        <value>सब कुछ स्टॉक में है</value>
-    </data>
-    <data name="PosStockAllGoodDescription" xml:space="preserve">
-        <value>अभी कोई भी आइटम अपने न्यूनतम से कम नहीं है।</value>
-    </data>
-    <data name="PosInStock" xml:space="preserve">
-        <value>{0} बचे · न्यूनतम {1}</value>
-    </data>
-    <data name="PosOutOfStock" xml:space="preserve">
-        <value>स्टॉक ख़त्म</value>
-    </data>
-    <data name="PosLowStockBadge" xml:space="preserve">
-        <value>कम</value>
-    </data>
     <data name="PosOrdered" xml:space="preserve">
         <value>ऑर्डर हो गया</value>
-    </data>
-    <data name="PosReorder" xml:space="preserve">
-        <value>फिर से ऑर्डर करें</value>
-    </data>
-    <data name="PosNoShiftsYet" xml:space="preserve">
-        <value>अभी कोई शिफ़्ट पर नहीं है</value>
-    </data>
-    <data name="PosNoShiftsYetDescription" xml:space="preserve">
-        <value>किसी के क्लॉक इन करते ही टीम के नतीजे यहाँ दिखेंगे।</value>
     </data>
     <data name="PosOrdersCount" xml:space="preserve">
         <value>{0} ऑर्डर</value>
     </data>
-    <data name="PosTopSeller" xml:space="preserve">
-        <value>टॉप सेलर</value>
-    </data>
-    <data name="PosPeakHoursSubtitle" xml:space="preserve">
-        <value>पिछले चार हफ़्तों में प्रति घंटे ऑर्डर</value>
-    </data>
-    <data name="PosQuiet" xml:space="preserve">
-        <value>शांत</value>
-    </data>
     <data name="PosBusy" xml:space="preserve">
         <value>व्यस्त</value>
     </data>
-    <data name="PosGreeting" xml:space="preserve">
-        <value>शुभ दोपहर, {0}</value>
-    </data>
     <data name="PosStore" xml:space="preserve">
         <value>स्टोर</value>
-    </data>
-    <data name="PosPeriod" xml:space="preserve">
-        <value>अवधि</value>
-    </data>
-    <data name="Pos7Days" xml:space="preserve">
-        <value>7 दिन</value>
-    </data>
-    <data name="Pos30Days" xml:space="preserve">
-        <value>30 दिन</value>
-    </data>
-    <data name="PosDone" xml:space="preserve">
-        <value>हो गया</value>
-    </data>
-    <data name="PosCustomize" xml:space="preserve">
-        <value>कस्टमाइज़ करें</value>
-    </data>
-    <data name="PosEditHint" xml:space="preserve">
-        <value>विजेट को उनके हैंडल से खींचें, या उनके मेनू से उनका आकार बदलें, उन्हें खिसकाएँ या छिपाएँ। आपका लेआउट इसी डिवाइस पर सहेजा जाता है।</value>
-    </data>
-    <data name="PosAddWidget" xml:space="preserve">
-        <value>विजेट जोड़ें ({0})</value>
-    </data>
-    <data name="PosResetLayout" xml:space="preserve">
-        <value>लेआउट रीसेट करें</value>
-    </data>
-    <data name="PosWidgetGallery" xml:space="preserve">
-        <value>छिपे हुए विजेट</value>
-    </data>
-    <data name="PosAdd" xml:space="preserve">
-        <value>जोड़ें</value>
-    </data>
-    <data name="PosGalleryEmpty" xml:space="preserve">
-        <value>सभी विजेट पहले से डैशबोर्ड पर हैं।</value>
-    </data>
-    <data name="PosLast7Days" xml:space="preserve">
-        <value>पिछले 7 दिन</value>
-    </data>
-    <data name="PosLast30Days" xml:space="preserve">
-        <value>पिछले 30 दिन</value>
-    </data>
-    <data name="PosVsYesterday" xml:space="preserve">
-        <value>कल की तुलना में</value>
-    </data>
-    <data name="PosVsPrevious7Days" xml:space="preserve">
-        <value>पहले के 7 दिनों की तुलना में</value>
-    </data>
-    <data name="PosVsPrevious30Days" xml:space="preserve">
-        <value>पहले के 30 दिनों की तुलना में</value>
     </data>
     <data name="CategoryDataAndMaps" xml:space="preserve">
         <value>डेटा और मैप</value>
@@ -901,7 +685,7 @@
         <value>bitplatform से शुरुआती बढ़त</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>इसमें शुरू से ही तैयार पेज होते हैं, जैसे POS डैशबोर्ड, शिफ़्ट प्लानर और आपके ऐप का अपना सेटिंग्स पेज। जो काम का हो उसे दोबारा इस्तेमाल करें, बाकी से सीखें, फिर उनके साथ अपने पेज जोड़ें।</value>
+        <value>इसमें शुरू से ही तैयार पेज होते हैं, जैसे इमारतों का नक्शा, शिफ़्ट प्लानर और आपके ऐप का अपना सेटिंग्स पेज। जो काम का हो उसे दोबारा इस्तेमाल करें, बाकी से सीखें, फिर उनके साथ अपने पेज जोड़ें।</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>बेझिझक प्रयोग करें</value>
@@ -938,9 +722,6 @@
     </data>
     <data name="HomeFooter" xml:space="preserve">
         <value>वर्कबेंच bit प्रोजेक्ट टेम्पलेट से बने हर प्रोजेक्ट का हिस्सा है। यह सिर्फ़ आपकी मशीन पर चलती है, जब तक आप इसे पब्लिश करने का फ़ैसला न करें।</value>
-    </data>
-    <data name="PosDashboardCaption" xml:space="preserve">
-        <value>हर बिक्री, लाइव</value>
     </data>
     <data name="BuildingsCaption" xml:space="preserve">
         <value>सारी इमारतें, एक मैप</value>
@@ -4593,6 +4374,15 @@
     <data name="ThemeAnyComponentCanBeShown" xml:space="preserve">
         <value>कोई भी कंपोनेंट पेज पर मार्कअप के बिना, कोड से मोडल में दिखाया जा सकता है।</value>
     </data>
+    <data name="ThemeSurfacesPanelFromTheService" xml:space="preserve">
+        <value>सर्विस से खुला पैनल</value>
+    </data>
+    <data name="ThemeOpenedByBitPanelService" xml:space="preserve">
+        <value>BitPanelService द्वारा खोला गया</value>
+    </data>
+    <data name="ThemeAnyComponentCanBeShownInAPanel" xml:space="preserve">
+        <value>कोई भी कंपोनेंट पेज पर मार्कअप के बिना, कोड से साइड पैनल में दिखाया जा सकता है।</value>
+    </data>
     <data name="ThemeTypographyTheTypeRampBitTextDraws" xml:space="preserve">
         <value>BitText जो टाइप रैंप बनाता है, फिर वे फ़ॉन्ट, आकार और वज़न जिनसे वह बना है, और आख़िर में वे टोकन जो कुछ कंपोनेंट के अंदर के टेक्स्ट को स्टाइल करते हैं।</value>
     </data>
@@ -4667,6 +4457,21 @@
     </data>
     <data name="ThemeUtilitiesScrollTheBox" xml:space="preserve">
         <value>बॉक्स को स्क्रॉल करें</value>
+    </data>
+    <data name="ThemeButtonsBackToTop" xml:space="preserve">
+        <value>ऊपर जाएँ</value>
+    </data>
+    <data name="ThemeLayoutsContainerCentered" xml:space="preserve">
+        <value>बीच में, अधिकतम 24rem चौड़ा</value>
+    </data>
+    <data name="ThemeLayoutsWithoutGutters" xml:space="preserve">
+        <value>किनारों पर जगह के बिना</value>
+    </data>
+    <data name="ThemeUtilitiesTerminal" xml:space="preserve">
+        <value>टर्मिनल</value>
+    </data>
+    <data name="ThemeUtilitiesMapOf" xml:space="preserve">
+        <value>{0} का नक्शा</value>
     </data>
     <data name="ThemeUtilitiesSwipeInTheBox" xml:space="preserve">
         <value>बॉक्स में स्वाइप करें</value>
@@ -5763,7 +5568,7 @@
         <value>शुरुआती बढ़त</value>
     </data>
     <data name="HomeCardHeadStartText" xml:space="preserve">
-        <value>दोबारा इस्तेमाल करने या सीखने के लिए तैयार पेज, जैसे POS डैशबोर्ड और शिफ़्ट प्लानर।</value>
+        <value>दोबारा इस्तेमाल करने या सीखने के लिए तैयार पेज, जैसे इमारतों का नक्शा और शिफ़्ट प्लानर।</value>
     </data>
     <data name="HomeCardSafeTitle" xml:space="preserve">
         <value>बेझिझक आज़माएँ</value>

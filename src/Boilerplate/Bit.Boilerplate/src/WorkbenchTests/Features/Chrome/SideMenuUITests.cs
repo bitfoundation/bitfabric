@@ -92,7 +92,7 @@ public class SideMenuUITests : AppViewPageTest
             await Expect(SideMenuLink(title)).ToBeVisibleAsync();
         }
 
-        foreach (var title in new[] { WorkbenchStrings.PosDashboardTitle, WorkbenchStrings.BuildingsTitle, WorkbenchStrings.AssistantTitle, WorkbenchStrings.ShiftsTitle, AppStrings.Settings })
+        foreach (var title in new[] { WorkbenchStrings.BuildingsTitle, WorkbenchStrings.AssistantTitle, WorkbenchStrings.ShiftsTitle, AppStrings.Settings })
         {
             await Expect(SideMenuLink(title)).ToHaveCountAsync(0);
         }
@@ -111,7 +111,7 @@ public class SideMenuUITests : AppViewPageTest
 
         await OpenSideMenu();
 
-        foreach (var title in new[] { WorkbenchStrings.PosDashboardTitle, WorkbenchStrings.BuildingsTitle, WorkbenchStrings.AssistantTitle, WorkbenchStrings.ShiftsTitle, AppStrings.Settings })
+        foreach (var title in new[] { WorkbenchStrings.BuildingsTitle, WorkbenchStrings.AssistantTitle, WorkbenchStrings.ShiftsTitle, AppStrings.Settings })
         {
             await Expect(SideMenuLink(title)).ToBeVisibleAsync();
         }
@@ -231,7 +231,6 @@ public class SideMenuUITests : AppViewPageTest
 
         foreach (var (link, title) in new[]
         {
-            (WorkbenchStrings.PosDashboardTitle, WorkbenchStrings.PosDashboardTitle),
             (WorkbenchStrings.AssistantTitle, WorkbenchStrings.AssistantTitle),
             (WorkbenchStrings.ShiftsTitle, WorkbenchStrings.ShiftsTitle),
             (AppStrings.Settings, WorkbenchStrings.SettingsTitle),

@@ -83,8 +83,8 @@ public class AssistantUITests : ShowcaseUITest
         var card = Reply.Locator(".card");
 
         await Expect(card).ToContainTextAsync(WorkbenchStrings.AssistantSalesCardTitle);
-        await Expect(card.Locator(".card-value")).ToHaveTextAsync(PosFormat.Money(34_820m, 0));
-        await Expect(card.Locator(".card-change")).ToContainTextAsync(PosFormat.SignedPercent(0.084m));
+        await Expect(card.Locator(".card-value")).ToHaveTextAsync(AssistantFormat.Money(34_820m, 0));
+        await Expect(card.Locator(".card-change")).ToContainTextAsync(AssistantFormat.SignedPercent(0.084m));
         await Expect(card.Locator(".bit-cht-svg")).ToBeVisibleAsync();
 
         await Expect(Reply.GetByRole(AriaRole.List, new() { Name = WorkbenchStrings.AssistantSources })).ToBeVisibleAsync();
@@ -210,7 +210,7 @@ public class AssistantUITests : ShowcaseUITest
 
         await ExpectTheReplyToFinish();
 
-        await Expect(Reply.Locator(".card .card-value")).ToHaveTextAsync(PosFormat.Money(34_820m, 0));
+        await Expect(Reply.Locator(".card .card-value")).ToHaveTextAsync(AssistantFormat.Money(34_820m, 0));
     }
 
     [TestMethod, OnDesktops]
@@ -409,7 +409,7 @@ public class AssistantUITests : ShowcaseUITest
 
         await Expect(Messages).ToHaveCountAsync(2);
         await Expect(Title).ToHaveTextAsync(WorkbenchStrings.AssistantSalesPrompt);
-        await Expect(Reply.Locator(".card .card-value")).ToHaveTextAsync(PosFormat.Money(34_820m, 0));
+        await Expect(Reply.Locator(".card .card-value")).ToHaveTextAsync(AssistantFormat.Money(34_820m, 0));
     }
 
     [TestMethod, EverySurface]
@@ -449,7 +449,7 @@ public class AssistantUITests : ShowcaseUITest
 
         await Expect(Title).ToHaveTextAsync(WorkbenchStrings.AssistantHistoryWeekly);
         await Expect(Messages.First).ToContainTextAsync(WorkbenchStrings.AssistantSalesPrompt);
-        await Expect(Reply.Locator(".card .card-value")).ToHaveTextAsync(PosFormat.Money(34_820m, 0));
+        await Expect(Reply.Locator(".card .card-value")).ToHaveTextAsync(AssistantFormat.Money(34_820m, 0));
         await Expect(History).ToHaveCountAsync(0);
 
         await ReloadTheView();
@@ -647,6 +647,6 @@ public class AssistantUITests : ShowcaseUITest
 
         await Press(Reply.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.AssistantRetry, Exact = true }));
 
-        await Expect(Reply.Locator(".card .card-value")).ToHaveTextAsync(PosFormat.Money(34_820m, 0));
+        await Expect(Reply.Locator(".card .card-value")).ToHaveTextAsync(AssistantFormat.Money(34_820m, 0));
     }
 }

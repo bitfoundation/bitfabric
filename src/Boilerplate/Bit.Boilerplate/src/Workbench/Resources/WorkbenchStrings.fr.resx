@@ -120,15 +120,6 @@
     <data name="WorkbenchTitle" xml:space="preserve">
         <value>Établi</value>
     </data>
-    <data name="CategoryDashboards" xml:space="preserve">
-        <value>Tableaux de bord</value>
-    </data>
-    <data name="PosDashboardTitle" xml:space="preserve">
-        <value>Tableau de bord des ventes</value>
-    </data>
-    <data name="PosDashboardDescription" xml:space="preserve">
-        <value>Un tableau de bord de point de vente dont les widgets peuvent être réorganisés, redimensionnés, masqués et enregistrés.</value>
-    </data>
     <data name="DemoUserYas" xml:space="preserve">
         <value>Yas</value>
     </data>
@@ -399,116 +390,23 @@
     <data name="PosStockOatMilk" xml:space="preserve">
         <value>Lait d’avoine</value>
     </data>
-    <data name="PosStockCroissantDough" xml:space="preserve">
-        <value>Pâte à croissant</value>
-    </data>
-    <data name="PosStockCoffeeBeans" xml:space="preserve">
-        <value>Grains d’expresso</value>
-    </data>
-    <data name="PosStockCups" xml:space="preserve">
-        <value>Gobelets à emporter</value>
-    </data>
-    <data name="PosNetSales" xml:space="preserve">
-        <value>Ventes nettes</value>
-    </data>
-    <data name="PosTransactions" xml:space="preserve">
-        <value>Transactions</value>
-    </data>
-    <data name="PosAverageSale" xml:space="preserve">
-        <value>Panier moyen</value>
-    </data>
-    <data name="PosRefunds" xml:space="preserve">
-        <value>Remboursements</value>
-    </data>
-    <data name="PosSalesByHour" xml:space="preserve">
-        <value>Ventes par heure</value>
-    </data>
-    <data name="PosPaymentMethods" xml:space="preserve">
-        <value>Moyens de paiement</value>
-    </data>
-    <data name="PosTopProducts" xml:space="preserve">
-        <value>Produits les plus vendus</value>
-    </data>
-    <data name="PosDailyGoal" xml:space="preserve">
-        <value>Objectif de ventes</value>
-    </data>
     <data name="PosRecentOrders" xml:space="preserve">
         <value>Commandes récentes</value>
-    </data>
-    <data name="PosLowStock" xml:space="preserve">
-        <value>Stock faible</value>
     </data>
     <data name="PosTeam" xml:space="preserve">
         <value>Équipe</value>
     </data>
-    <data name="PosPeakHours" xml:space="preserve">
-        <value>Heures d’affluence</value>
+    <data name="BuildingsFailedDescription" xml:space="preserve">
+        <value>Réessayez dans un instant.</value>
     </data>
-    <data name="PosDragWidget" xml:space="preserve">
-        <value>Faire glisser {0}</value>
-    </data>
-    <data name="PosWidgetOptions" xml:space="preserve">
-        <value>Options du widget</value>
-    </data>
-    <data name="PosLoadingWidget" xml:space="preserve">
-        <value>Chargement</value>
-    </data>
-    <data name="PosWidgetFailedTitle" xml:space="preserve">
-        <value>Impossible de charger</value>
-    </data>
-    <data name="PosWidgetFailedDescription" xml:space="preserve">
-        <value>Le reste du tableau de bord fonctionne. Réessayez dans un instant.</value>
-    </data>
-    <data name="PosRetry" xml:space="preserve">
+    <data name="ShowcaseRetry" xml:space="preserve">
         <value>Réessayer</value>
     </data>
     <data name="PosNoDataYet" xml:space="preserve">
         <value>Rien pour l’instant</value>
     </data>
-    <data name="PosSizeSmall" xml:space="preserve">
-        <value>Petit</value>
-    </data>
-    <data name="PosSizeMedium" xml:space="preserve">
-        <value>Moyen</value>
-    </data>
-    <data name="PosSizeLarge" xml:space="preserve">
-        <value>Grand</value>
-    </data>
-    <data name="PosMoveEarlier" xml:space="preserve">
-        <value>Déplacer avant</value>
-    </data>
-    <data name="PosMoveLater" xml:space="preserve">
-        <value>Déplacer après</value>
-    </data>
-    <data name="PosHideWidget" xml:space="preserve">
-        <value>Masquer</value>
-    </data>
-    <data name="PosNoSalesYet" xml:space="preserve">
-        <value>Aucune vente pour l’instant</value>
-    </data>
-    <data name="PosNoSalesYetDescription" xml:space="preserve">
-        <value>Les chiffres s’affichent ici dès que la première commande est payée.</value>
-    </data>
-    <data name="PosToday" xml:space="preserve">
-        <value>Aujourd’hui</value>
-    </data>
-    <data name="PosThisPeriod" xml:space="preserve">
-        <value>Cette période</value>
-    </data>
-    <data name="PosLastWeek" xml:space="preserve">
-        <value>Même jour la semaine dernière</value>
-    </data>
-    <data name="PosSalesByHourSubtitle" xml:space="preserve">
-        <value>Par rapport au même jour la semaine dernière</value>
-    </data>
-    <data name="PosNoPaymentsYet" xml:space="preserve">
-        <value>Aucun paiement pour l’instant</value>
-    </data>
     <data name="PosTotal" xml:space="preserve">
         <value>Total</value>
-    </data>
-    <data name="PosUnitsSold" xml:space="preserve">
-        <value>{0} vendus</value>
     </data>
     <data name="PosNoGoalSet" xml:space="preserve">
         <value>Aucun objectif défini</value>
@@ -516,32 +414,8 @@
     <data name="PosNoGoalSetDescription" xml:space="preserve">
         <value>Définissez un objectif de ventes pour voir où en est le magasin.</value>
     </data>
-    <data name="PosOfTarget" xml:space="preserve">
-        <value>sur un objectif de {0}</value>
-    </data>
-    <data name="PosRemainingToGoal" xml:space="preserve">
-        <value>Encore {0} pour atteindre l’objectif</value>
-    </data>
-    <data name="PosRecentOrdersSubtitle" xml:space="preserve">
-        <value>Dernières commandes de toutes les caisses</value>
-    </data>
-    <data name="PosNoOrdersYet" xml:space="preserve">
-        <value>Aucune commande pour l’instant</value>
-    </data>
-    <data name="PosNoOrdersYetDescription" xml:space="preserve">
-        <value>Les commandes s’affichent ici dès qu’une caisse les enregistre.</value>
-    </data>
     <data name="PosOrder" xml:space="preserve">
         <value>Commande</value>
-    </data>
-    <data name="PosTime" xml:space="preserve">
-        <value>Heure</value>
-    </data>
-    <data name="PosCashier" xml:space="preserve">
-        <value>Caissier</value>
-    </data>
-    <data name="PosItems" xml:space="preserve">
-        <value>Articles</value>
     </data>
     <data name="PosPayment" xml:space="preserve">
         <value>Paiement</value>
@@ -558,107 +432,17 @@
     <data name="PosOrderStatusPending" xml:space="preserve">
         <value>En attente</value>
     </data>
-    <data name="PosMinutesAgo" xml:space="preserve">
-        <value>il y a {0} min</value>
-    </data>
-    <data name="PosLowStockSubtitle" xml:space="preserve">
-        <value>Articles sous leur seuil minimum</value>
-    </data>
-    <data name="PosStockAllGood" xml:space="preserve">
-        <value>Tout est en stock</value>
-    </data>
-    <data name="PosStockAllGoodDescription" xml:space="preserve">
-        <value>Rien n’est sous son seuil minimum pour le moment.</value>
-    </data>
-    <data name="PosInStock" xml:space="preserve">
-        <value>Reste {0} · minimum {1}</value>
-    </data>
-    <data name="PosOutOfStock" xml:space="preserve">
-        <value>Rupture de stock</value>
-    </data>
-    <data name="PosLowStockBadge" xml:space="preserve">
-        <value>Faible</value>
-    </data>
     <data name="PosOrdered" xml:space="preserve">
         <value>Commandé</value>
-    </data>
-    <data name="PosReorder" xml:space="preserve">
-        <value>Commander</value>
-    </data>
-    <data name="PosNoShiftsYet" xml:space="preserve">
-        <value>Personne n’est de service</value>
-    </data>
-    <data name="PosNoShiftsYetDescription" xml:space="preserve">
-        <value>Les résultats de l’équipe s’affichent dès que quelqu’un pointe.</value>
     </data>
     <data name="PosOrdersCount" xml:space="preserve">
         <value>{0} commandes</value>
     </data>
-    <data name="PosTopSeller" xml:space="preserve">
-        <value>Meilleures ventes</value>
-    </data>
-    <data name="PosPeakHoursSubtitle" xml:space="preserve">
-        <value>Commandes par heure sur les quatre dernières semaines</value>
-    </data>
-    <data name="PosQuiet" xml:space="preserve">
-        <value>Calme</value>
-    </data>
     <data name="PosBusy" xml:space="preserve">
         <value>Chargé</value>
     </data>
-    <data name="PosGreeting" xml:space="preserve">
-        <value>Bon après-midi, {0}</value>
-    </data>
     <data name="PosStore" xml:space="preserve">
         <value>Magasin</value>
-    </data>
-    <data name="PosPeriod" xml:space="preserve">
-        <value>Période</value>
-    </data>
-    <data name="Pos7Days" xml:space="preserve">
-        <value>7 jours</value>
-    </data>
-    <data name="Pos30Days" xml:space="preserve">
-        <value>30 jours</value>
-    </data>
-    <data name="PosDone" xml:space="preserve">
-        <value>Terminé</value>
-    </data>
-    <data name="PosCustomize" xml:space="preserve">
-        <value>Personnaliser</value>
-    </data>
-    <data name="PosEditHint" xml:space="preserve">
-        <value>Faites glisser les widgets par leur poignée, ou utilisez leur menu pour les redimensionner, les déplacer ou les masquer. Votre disposition est enregistrée sur cet appareil.</value>
-    </data>
-    <data name="PosAddWidget" xml:space="preserve">
-        <value>Ajouter un widget ({0})</value>
-    </data>
-    <data name="PosResetLayout" xml:space="preserve">
-        <value>Réinitialiser la disposition</value>
-    </data>
-    <data name="PosWidgetGallery" xml:space="preserve">
-        <value>Widgets masqués</value>
-    </data>
-    <data name="PosAdd" xml:space="preserve">
-        <value>Ajouter</value>
-    </data>
-    <data name="PosGalleryEmpty" xml:space="preserve">
-        <value>Tous les widgets sont déjà sur le tableau de bord.</value>
-    </data>
-    <data name="PosLast7Days" xml:space="preserve">
-        <value>7 derniers jours</value>
-    </data>
-    <data name="PosLast30Days" xml:space="preserve">
-        <value>30 derniers jours</value>
-    </data>
-    <data name="PosVsYesterday" xml:space="preserve">
-        <value>par rapport à hier</value>
-    </data>
-    <data name="PosVsPrevious7Days" xml:space="preserve">
-        <value>par rapport aux 7 jours précédents</value>
-    </data>
-    <data name="PosVsPrevious30Days" xml:space="preserve">
-        <value>par rapport aux 30 jours précédents</value>
     </data>
     <data name="CategoryDataAndMaps" xml:space="preserve">
         <value>Données et cartes</value>
@@ -901,7 +685,7 @@
         <value>Une longueur d’avance grâce à bitplatform</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>L’établi est livré avec des pages prêtes à l’emploi, comme un tableau de bord de point de vente, un planning des équipes et la page de paramètres de votre propre application. Réutilisez ce qui vous convient, inspirez-vous du reste, puis ajoutez vos propres pages à côté.</value>
+        <value>L’établi est livré avec des pages prêtes à l’emploi, comme une carte des bâtiments, un planning des équipes et la page de paramètres de votre propre application. Réutilisez ce qui vous convient, inspirez-vous du reste, puis ajoutez vos propres pages à côté.</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>Expérimentez sans risque</value>
@@ -938,9 +722,6 @@
     </data>
     <data name="HomeFooter" xml:space="preserve">
         <value>L’établi fait partie de chaque projet créé à partir du modèle de projet bit. Il ne s’exécute que sur votre machine, sauf si vous choisissez de le publier.</value>
-    </data>
-    <data name="PosDashboardCaption" xml:space="preserve">
-        <value>Chaque vente, en direct</value>
     </data>
     <data name="BuildingsCaption" xml:space="preserve">
         <value>Vos bâtiments, une carte</value>
@@ -4593,6 +4374,15 @@
     <data name="ThemeAnyComponentCanBeShown" xml:space="preserve">
         <value>N’importe quel composant peut s’afficher dans une fenêtre modale depuis le code, sans balisage dans la page.</value>
     </data>
+    <data name="ThemeSurfacesPanelFromTheService" xml:space="preserve">
+        <value>Panneau latéral depuis le service</value>
+    </data>
+    <data name="ThemeOpenedByBitPanelService" xml:space="preserve">
+        <value>Ouvert par BitPanelService</value>
+    </data>
+    <data name="ThemeAnyComponentCanBeShownInAPanel" xml:space="preserve">
+        <value>N’importe quel composant peut s’afficher dans un panneau latéral depuis le code, sans balisage dans la page.</value>
+    </data>
     <data name="ThemeTypographyTheTypeRampBitTextDraws" xml:space="preserve">
         <value>L’échelle typographique que dessine BitText, puis les polices, tailles et graisses qui la composent, et enfin les jetons qui stylent le texte dans certains composants.</value>
     </data>
@@ -4667,6 +4457,21 @@
     </data>
     <data name="ThemeUtilitiesScrollTheBox" xml:space="preserve">
         <value>Faites défiler la zone</value>
+    </data>
+    <data name="ThemeButtonsBackToTop" xml:space="preserve">
+        <value>Retour en haut</value>
+    </data>
+    <data name="ThemeLayoutsContainerCentered" xml:space="preserve">
+        <value>Centré, 24rem de large au plus</value>
+    </data>
+    <data name="ThemeLayoutsWithoutGutters" xml:space="preserve">
+        <value>Sans marges latérales</value>
+    </data>
+    <data name="ThemeUtilitiesTerminal" xml:space="preserve">
+        <value>Terminal</value>
+    </data>
+    <data name="ThemeUtilitiesMapOf" xml:space="preserve">
+        <value>Carte de {0}</value>
     </data>
     <data name="ThemeUtilitiesSwipeInTheBox" xml:space="preserve">
         <value>Balayez dans la zone</value>
@@ -5763,7 +5568,7 @@
         <value>Une longueur d’avance</value>
     </data>
     <data name="HomeCardHeadStartText" xml:space="preserve">
-        <value>Des pages prêtes à l’emploi, à réutiliser ou pour s’en inspirer, comme un tableau de bord de point de vente et un planning des équipes.</value>
+        <value>Des pages prêtes à l’emploi, à réutiliser ou pour s’en inspirer, comme une carte des bâtiments et un planning des équipes.</value>
     </data>
     <data name="HomeCardSafeTitle" xml:space="preserve">
         <value>Essayez sans risque</value>

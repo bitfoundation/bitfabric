@@ -120,15 +120,6 @@
     <data name="WorkbenchTitle" xml:space="preserve">
         <value>منضدة العمل</value>
     </data>
-    <data name="CategoryDashboards" xml:space="preserve">
-        <value>لوحات التحكم</value>
-    </data>
-    <data name="PosDashboardTitle" xml:space="preserve">
-        <value>لوحة تحكم نقاط البيع</value>
-    </data>
-    <data name="PosDashboardDescription" xml:space="preserve">
-        <value>لوحة تحكم لنقاط البيع يمكن إعادة ترتيب أدواتها وتغيير حجمها وإخفاؤها وحفظها.</value>
-    </data>
     <data name="DemoUserYas" xml:space="preserve">
         <value>ياس</value>
     </data>
@@ -399,116 +390,23 @@
     <data name="PosStockOatMilk" xml:space="preserve">
         <value>حليب الشوفان</value>
     </data>
-    <data name="PosStockCroissantDough" xml:space="preserve">
-        <value>عجينة الكرواسون</value>
-    </data>
-    <data name="PosStockCoffeeBeans" xml:space="preserve">
-        <value>حبوب الإسبريسو</value>
-    </data>
-    <data name="PosStockCups" xml:space="preserve">
-        <value>أكواب الطلبات الخارجية</value>
-    </data>
-    <data name="PosNetSales" xml:space="preserve">
-        <value>صافي المبيعات</value>
-    </data>
-    <data name="PosTransactions" xml:space="preserve">
-        <value>المعاملات</value>
-    </data>
-    <data name="PosAverageSale" xml:space="preserve">
-        <value>متوسط البيع</value>
-    </data>
-    <data name="PosRefunds" xml:space="preserve">
-        <value>المبالغ المستردة</value>
-    </data>
-    <data name="PosSalesByHour" xml:space="preserve">
-        <value>المبيعات حسب الساعة</value>
-    </data>
-    <data name="PosPaymentMethods" xml:space="preserve">
-        <value>طرق الدفع</value>
-    </data>
-    <data name="PosTopProducts" xml:space="preserve">
-        <value>المنتجات الأكثر مبيعًا</value>
-    </data>
-    <data name="PosDailyGoal" xml:space="preserve">
-        <value>هدف المبيعات</value>
-    </data>
     <data name="PosRecentOrders" xml:space="preserve">
         <value>الطلبات الأخيرة</value>
-    </data>
-    <data name="PosLowStock" xml:space="preserve">
-        <value>مخزون منخفض</value>
     </data>
     <data name="PosTeam" xml:space="preserve">
         <value>الفريق</value>
     </data>
-    <data name="PosPeakHours" xml:space="preserve">
-        <value>ساعات الذروة</value>
+    <data name="BuildingsFailedDescription" xml:space="preserve">
+        <value>حاول مرة أخرى بعد قليل.</value>
     </data>
-    <data name="PosDragWidget" xml:space="preserve">
-        <value>سحب {0}</value>
-    </data>
-    <data name="PosWidgetOptions" xml:space="preserve">
-        <value>خيارات الأداة</value>
-    </data>
-    <data name="PosLoadingWidget" xml:space="preserve">
-        <value>جارٍ التحميل</value>
-    </data>
-    <data name="PosWidgetFailedTitle" xml:space="preserve">
-        <value>تعذر التحميل</value>
-    </data>
-    <data name="PosWidgetFailedDescription" xml:space="preserve">
-        <value>بقية لوحة التحكم تعمل بشكل سليم. حاول مرة أخرى بعد قليل.</value>
-    </data>
-    <data name="PosRetry" xml:space="preserve">
+    <data name="ShowcaseRetry" xml:space="preserve">
         <value>حاول مرة أخرى</value>
     </data>
     <data name="PosNoDataYet" xml:space="preserve">
         <value>لا يوجد شيء بعد</value>
     </data>
-    <data name="PosSizeSmall" xml:space="preserve">
-        <value>صغير</value>
-    </data>
-    <data name="PosSizeMedium" xml:space="preserve">
-        <value>متوسط</value>
-    </data>
-    <data name="PosSizeLarge" xml:space="preserve">
-        <value>كبير</value>
-    </data>
-    <data name="PosMoveEarlier" xml:space="preserve">
-        <value>تقديم في الترتيب</value>
-    </data>
-    <data name="PosMoveLater" xml:space="preserve">
-        <value>تأخير في الترتيب</value>
-    </data>
-    <data name="PosHideWidget" xml:space="preserve">
-        <value>إخفاء</value>
-    </data>
-    <data name="PosNoSalesYet" xml:space="preserve">
-        <value>لا توجد مبيعات بعد</value>
-    </data>
-    <data name="PosNoSalesYetDescription" xml:space="preserve">
-        <value>تظهر الأرقام هنا فور دفع أول طلب.</value>
-    </data>
-    <data name="PosToday" xml:space="preserve">
-        <value>اليوم</value>
-    </data>
-    <data name="PosThisPeriod" xml:space="preserve">
-        <value>هذه الفترة</value>
-    </data>
-    <data name="PosLastWeek" xml:space="preserve">
-        <value>اليوم نفسه من الأسبوع الماضي</value>
-    </data>
-    <data name="PosSalesByHourSubtitle" xml:space="preserve">
-        <value>مقارنةً باليوم نفسه من الأسبوع الماضي</value>
-    </data>
-    <data name="PosNoPaymentsYet" xml:space="preserve">
-        <value>لا توجد مدفوعات بعد</value>
-    </data>
     <data name="PosTotal" xml:space="preserve">
         <value>الإجمالي</value>
-    </data>
-    <data name="PosUnitsSold" xml:space="preserve">
-        <value>تم بيع {0}</value>
     </data>
     <data name="PosNoGoalSet" xml:space="preserve">
         <value>لا يوجد هدف محدد</value>
@@ -516,32 +414,8 @@
     <data name="PosNoGoalSetDescription" xml:space="preserve">
         <value>حدد هدفًا للمبيعات لترى مدى اقتراب الفرع منه.</value>
     </data>
-    <data name="PosOfTarget" xml:space="preserve">
-        <value>من هدف {0}</value>
-    </data>
-    <data name="PosRemainingToGoal" xml:space="preserve">
-        <value>يتبقى {0} لبلوغ الهدف</value>
-    </data>
-    <data name="PosRecentOrdersSubtitle" xml:space="preserve">
-        <value>أحدث الطلبات من جميع صناديق الدفع</value>
-    </data>
-    <data name="PosNoOrdersYet" xml:space="preserve">
-        <value>لا توجد طلبات بعد</value>
-    </data>
-    <data name="PosNoOrdersYetDescription" xml:space="preserve">
-        <value>تظهر الطلبات هنا لحظة تسجيلها في صندوق الدفع.</value>
-    </data>
     <data name="PosOrder" xml:space="preserve">
         <value>الطلب</value>
-    </data>
-    <data name="PosTime" xml:space="preserve">
-        <value>الوقت</value>
-    </data>
-    <data name="PosCashier" xml:space="preserve">
-        <value>أمين الصندوق</value>
-    </data>
-    <data name="PosItems" xml:space="preserve">
-        <value>الأصناف</value>
     </data>
     <data name="PosPayment" xml:space="preserve">
         <value>الدفع</value>
@@ -558,107 +432,17 @@
     <data name="PosOrderStatusPending" xml:space="preserve">
         <value>قيد الانتظار</value>
     </data>
-    <data name="PosMinutesAgo" xml:space="preserve">
-        <value>منذ {0} دقيقة</value>
-    </data>
-    <data name="PosLowStockSubtitle" xml:space="preserve">
-        <value>أصناف أقل من حدها الأدنى</value>
-    </data>
-    <data name="PosStockAllGood" xml:space="preserve">
-        <value>كل شيء متوفر</value>
-    </data>
-    <data name="PosStockAllGoodDescription" xml:space="preserve">
-        <value>لا شيء أقل من حده الأدنى الآن.</value>
-    </data>
-    <data name="PosInStock" xml:space="preserve">
-        <value>يتبقى {0} · الحد الأدنى {1}</value>
-    </data>
-    <data name="PosOutOfStock" xml:space="preserve">
-        <value>نفد المخزون</value>
-    </data>
-    <data name="PosLowStockBadge" xml:space="preserve">
-        <value>منخفض</value>
-    </data>
     <data name="PosOrdered" xml:space="preserve">
         <value>تم الطلب</value>
-    </data>
-    <data name="PosReorder" xml:space="preserve">
-        <value>إعادة الطلب</value>
-    </data>
-    <data name="PosNoShiftsYet" xml:space="preserve">
-        <value>لا أحد في المناوبة</value>
-    </data>
-    <data name="PosNoShiftsYetDescription" xml:space="preserve">
-        <value>تظهر نتائج الفريق فور تسجيل أحدهم حضوره.</value>
     </data>
     <data name="PosOrdersCount" xml:space="preserve">
         <value>{0} طلب</value>
     </data>
-    <data name="PosTopSeller" xml:space="preserve">
-        <value>الأكثر مبيعًا</value>
-    </data>
-    <data name="PosPeakHoursSubtitle" xml:space="preserve">
-        <value>الطلبات في الساعة خلال الأسابيع الأربعة الماضية</value>
-    </data>
-    <data name="PosQuiet" xml:space="preserve">
-        <value>هادئ</value>
-    </data>
     <data name="PosBusy" xml:space="preserve">
         <value>مزدحم</value>
     </data>
-    <data name="PosGreeting" xml:space="preserve">
-        <value>مساء الخير يا {0}</value>
-    </data>
     <data name="PosStore" xml:space="preserve">
         <value>الفرع</value>
-    </data>
-    <data name="PosPeriod" xml:space="preserve">
-        <value>الفترة</value>
-    </data>
-    <data name="Pos7Days" xml:space="preserve">
-        <value>7 أيام</value>
-    </data>
-    <data name="Pos30Days" xml:space="preserve">
-        <value>30 يومًا</value>
-    </data>
-    <data name="PosDone" xml:space="preserve">
-        <value>تم</value>
-    </data>
-    <data name="PosCustomize" xml:space="preserve">
-        <value>تخصيص</value>
-    </data>
-    <data name="PosEditHint" xml:space="preserve">
-        <value>اسحب الأدوات من مقبضها، أو استخدم قائمتها لتغيير حجمها أو نقلها أو إخفائها. يُحفظ تخطيطك على هذا الجهاز.</value>
-    </data>
-    <data name="PosAddWidget" xml:space="preserve">
-        <value>إضافة أداة ({0})</value>
-    </data>
-    <data name="PosResetLayout" xml:space="preserve">
-        <value>إعادة تعيين التخطيط</value>
-    </data>
-    <data name="PosWidgetGallery" xml:space="preserve">
-        <value>الأدوات المخفية</value>
-    </data>
-    <data name="PosAdd" xml:space="preserve">
-        <value>إضافة</value>
-    </data>
-    <data name="PosGalleryEmpty" xml:space="preserve">
-        <value>كل الأدوات موجودة بالفعل على لوحة التحكم.</value>
-    </data>
-    <data name="PosLast7Days" xml:space="preserve">
-        <value>آخر 7 أيام</value>
-    </data>
-    <data name="PosLast30Days" xml:space="preserve">
-        <value>آخر 30 يومًا</value>
-    </data>
-    <data name="PosVsYesterday" xml:space="preserve">
-        <value>مقارنةً بالأمس</value>
-    </data>
-    <data name="PosVsPrevious7Days" xml:space="preserve">
-        <value>مقارنةً بالأيام الـ7 السابقة</value>
-    </data>
-    <data name="PosVsPrevious30Days" xml:space="preserve">
-        <value>مقارنةً بالأيام الـ30 السابقة</value>
     </data>
     <data name="CategoryDataAndMaps" xml:space="preserve">
         <value>البيانات والخرائط</value>
@@ -901,7 +685,7 @@
         <value>انطلاقة سريعة مع bitplatform</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>تبدأ بصفحات جاهزة، مثل لوحة تحكم لنقاط البيع ومخطط للمناوبات وصفحة الإعدادات الخاصة بتطبيقك. أعد استخدام ما يناسبك، وتعلّم من الباقي، ثم أضف صفحاتك بجانبها.</value>
+        <value>تبدأ بصفحات جاهزة، مثل خريطة للمباني ومخطط للمناوبات وصفحة الإعدادات الخاصة بتطبيقك. أعد استخدام ما يناسبك، وتعلّم من الباقي، ثم أضف صفحاتك بجانبها.</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>جرّب بأمان</value>
@@ -938,9 +722,6 @@
     </data>
     <data name="HomeFooter" xml:space="preserve">
         <value>منضدة العمل جزء من كل مشروع يُنشأ من قالب مشاريع bit. وهي لا تعمل إلا على جهازك ما لم تختر نشرها.</value>
-    </data>
-    <data name="PosDashboardCaption" xml:space="preserve">
-        <value>كل بيع، مباشرةً</value>
     </data>
     <data name="BuildingsCaption" xml:space="preserve">
         <value>مبانيك على خريطة</value>
@@ -4593,6 +4374,15 @@
     <data name="ThemeAnyComponentCanBeShown" xml:space="preserve">
         <value>يمكن عرض أي مكوّن في نافذة مشروطة من الشيفرة، دون ترميز في الصفحة.</value>
     </data>
+    <data name="ThemeSurfacesPanelFromTheService" xml:space="preserve">
+        <value>لوحة جانبية من الخدمة</value>
+    </data>
+    <data name="ThemeOpenedByBitPanelService" xml:space="preserve">
+        <value>فُتحت بواسطة BitPanelService</value>
+    </data>
+    <data name="ThemeAnyComponentCanBeShownInAPanel" xml:space="preserve">
+        <value>يمكن عرض أي مكوّن في لوحة جانبية من الشيفرة، دون ترميز في الصفحة.</value>
+    </data>
     <data name="ThemeTypographyTheTypeRampBitTextDraws" xml:space="preserve">
         <value>سلّم الخطوط الذي يرسمه BitText، ثم الخطوط والأحجام والأوزان التي يُبنى منها، وأخيرًا رموز التصميم التي تنسّق النص داخل بعض المكونات.</value>
     </data>
@@ -4667,6 +4457,21 @@
     </data>
     <data name="ThemeUtilitiesScrollTheBox" xml:space="preserve">
         <value>مرّر المربع</value>
+    </data>
+    <data name="ThemeButtonsBackToTop" xml:space="preserve">
+        <value>العودة إلى الأعلى</value>
+    </data>
+    <data name="ThemeLayoutsContainerCentered" xml:space="preserve">
+        <value>في المنتصف، بعرض 24rem كحد أقصى</value>
+    </data>
+    <data name="ThemeLayoutsWithoutGutters" xml:space="preserve">
+        <value>بدون هوامش جانبية</value>
+    </data>
+    <data name="ThemeUtilitiesTerminal" xml:space="preserve">
+        <value>الطرفية</value>
+    </data>
+    <data name="ThemeUtilitiesMapOf" xml:space="preserve">
+        <value>خريطة {0}</value>
     </data>
     <data name="ThemeUtilitiesSwipeInTheBox" xml:space="preserve">
         <value>اسحب داخل المربع</value>
@@ -5763,7 +5568,7 @@
         <value>انطلاقة سريعة</value>
     </data>
     <data name="HomeCardHeadStartText" xml:space="preserve">
-        <value>صفحات جاهزة لتعيد استخدامها أو تتعلم منها، مثل لوحة تحكم لنقاط البيع ومخطط للمناوبات.</value>
+        <value>صفحات جاهزة لتعيد استخدامها أو تتعلم منها، مثل خريطة للمباني ومخطط للمناوبات.</value>
     </data>
     <data name="HomeCardSafeTitle" xml:space="preserve">
         <value>جرّب بأمان</value>

@@ -89,15 +89,15 @@ public class WorkbenchScenarioStateTests
         var state = In(WorkbenchDataState.Mixed);
         var again = In(WorkbenchDataState.Mixed);
 
-        var resolved = PosWidgetSources.Select(state.ResolveState).ToArray();
+        var resolved = Sources.Select(state.ResolveState).ToArray();
 
-        Assert.AreSequenceEqual(resolved, PosWidgetSources.Select(again.ResolveState).ToArray(), "A page asking for the same sources in the same order gets the same states.");
-        Assert.AreSequenceEqual(resolved, PosWidgetSources.Select(state.ResolveState).ToArray(), "A source keeps its state when it loads again.");
+        Assert.AreSequenceEqual(resolved, Sources.Select(again.ResolveState).ToArray(), "A page asking for the same sources in the same order gets the same states.");
+        Assert.AreSequenceEqual(resolved, Sources.Select(state.ResolveState).ToArray(), "A source keeps its state when it loads again.");
         Assert.AreSequenceEqual(new[] { WorkbenchDataState.Error, WorkbenchDataState.Empty, WorkbenchDataState.Live }, resolved[..3]);
 
         foreach (var kind in new[] { WorkbenchDataState.Error, WorkbenchDataState.Empty, WorkbenchDataState.Live })
         {
-            Assert.AreEqual(PosWidgetSources.Length / 3, resolved.Count(s => s == kind), $"The POS dashboard shows {kind} on a third of its widgets.");
+            Assert.AreEqual(Sources.Length / 3, resolved.Count(s => s == kind), $"A page shows {kind} on a third of its sources.");
         }
     }
 
@@ -111,7 +111,7 @@ public class WorkbenchScenarioStateTests
     {
         var state = In(data);
 
-        foreach (var source in PosWidgetSources)
+        foreach (var source in Sources)
         {
             Assert.AreEqual(data, state.ResolveState(source));
         }
@@ -148,10 +148,6 @@ public class WorkbenchScenarioStateTests
         Assert.IsGreaterThanOrEqualTo(before, state.LastActivity);
     }
 
-    /// <summary>The sources of the POS dashboard's widgets.</summary>
-    private static readonly string[] PosWidgetSources =
-    [
-        "pos.net-sales", "pos.transactions", "pos.average-sale", "pos.refunds", "pos.sales-by-hour", "pos.payment-methods",
-        "pos.top-products", "pos.low-stock", "pos.recent-orders", "pos.staff", "pos.daily-goal", "pos.peak-hours"
-    ];
+    /// <summary>The sources of a page that loads many, such as a dashboard with a widget for each.</summary>
+    private static readonly string[] Sources = [.. Enumerable.Range(1, 12).Select(i => $"dashboard.widget-{i}")];
 }
