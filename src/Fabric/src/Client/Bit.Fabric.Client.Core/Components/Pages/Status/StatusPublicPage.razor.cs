@@ -23,7 +23,6 @@ public partial class StatusPublicPage
     private bool IsSample => MonitoringSample.IsSampleStatusPage(Slug);
 
     private PublicStatusDto? status;
-    private bool notFound;
     private (Guid Id, string Name, StatusDays.Day[] Days, double? Uptime)[] rows = [];
     private StatusDays.Day[] appDays = [];
 
@@ -37,7 +36,7 @@ public partial class StatusPublicPage
         }
         catch (ResourceNotFoundException)
         {
-            notFound = true;
+            NavigationManager.NotFound();
             return;
         }
 

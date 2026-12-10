@@ -6935,12 +6935,6 @@
   <data name="MonitoringStatusPageDescription" xml:space="preserve">
     <value>اینکه {0} همین حالا کار می‌کند یا نه، رخدادهایش و ۹۰ روز گذشته‌اش.</value>
   </data>
-  <data name="MonitoringNoStatusPageHere" xml:space="preserve">
-    <value>اینجا صفحهٔ وضعیتی نیست</value>
-  </data>
-  <data name="MonitoringNoStatusPageHereHelp" xml:space="preserve">
-    <value>نشانی را بررسی کنید، یا از تیم اپ بپرسید صفحهٔ وضعیتشان کجاست.</value>
-  </data>
   <data name="MonitoringFollowing" xml:space="preserve">
     <value>دنبال می‌کنید</value>
   </data>
