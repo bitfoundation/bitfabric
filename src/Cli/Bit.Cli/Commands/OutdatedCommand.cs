@@ -1,4 +1,5 @@
 using System.CommandLine;
+using System.Globalization;
 using Bit.Cli.Infrastructure;
 using Bit.Cli.Projects;
 using Spectre.Console;
@@ -14,7 +15,7 @@ public static class OutdatedCommand
         var checkOption = new Option<bool>("--check") { Description = "Exit with code 3 when a pin that isn't held is outdated, for CI." };
         var newestOption = new Option<bool>("--newest") { Description = "Move the packages bit Boilerplate brought to their newest too, past the versions its release ran with, as bit platform's own repositories do." };
 
-        var command = new Command("outdated", "List the versions the project pins that have a newer one out: NuGet packages and MSBuild SDKs, npm packages, GitHub Actions and the .NET SDK, read from the project's own files, with the file and line of each pin. A stable pin compares with stables, whatever their major, and the Bit.* packages with the versions bit Fabric lists. In a project bit Boilerplate made, the packages it brought move no higher than the versions its release ran with, which bit Fabric keeps; newer ones come with bit diff. A vulnerable version always moves to the nearest one that isn't. A version .github/dependency-holds.md skips shows as held, with why. It changes nothing.")
+        var command = new Command("outdated", "List the versions the project pins that have a newer one out: NuGet packages and MSBuild SDKs, npm packages, GitHub Actions and the .NET SDK, read from the project's own files, with the file and line of each pin. A stable pin compares with stables, whatever their major, and the Bit.* packages with the versions bit Fabric lists. In a project bit Boilerplate made, the packages it brought move no higher than the versions its release ran with, which bit Fabric keeps; newer ones come with bit diff. A vulnerable version always moves to the nearest one that isn't. Any other version is offered once it is 7 days old, like npm's min-release-age and NuGet's minPublishAgeHours, and a newer one shows as too new. A version .github/dependency-holds.md skips shows as held, with why. It changes nothing.")
         {
             prereleaseOption,
             checkOption,
@@ -63,6 +64,7 @@ public static class OutdatedCommand
                 cli.Console.Warn("Couldn't reach bit Fabric, which lists bit platform's versions, so the Bit.* packages weren't checked.");
             }
             var held = found.Where(p => p.HeldBack is not null).ToList();
+            var tooNew = found.Where(p => p.TooNew is not null).ToList();
 
             if (behind.Count > 0)
             {
@@ -79,7 +81,7 @@ public static class OutdatedCommand
             }
             else
             {
-                cli.Console.Out.MarkupLine("  [green bold]Everything is on its newest version[/]");
+                cli.Console.Out.MarkupLine(tooNew.Count > 0 ? $"  [green bold]Everything is on its newest version published {Outdated.MinimumAge.Days} days ago or more[/]" : "  [green bold]Everything is on its newest version[/]");
             }
 
             if (found.Any(p => p.Cap is not null) && outdated.Template is { } capped)
@@ -105,6 +107,19 @@ public static class OutdatedCommand
                 cli.Console.Out.MarkupLine($"[grey]From {Markup.Escape(Path.GetRelativePath(directory, held[0].Hold!.File).Replace('\\', '/'))}. Only that version is skipped: a newer one is tried again.[/]");
             }
 
+            if (tooNew.Count > 0)
+            {
+                var table = new Table().Border(TableBorder.Simple).Title("[bold]Too new[/]").AddColumns("Name", "Pinned", "Newest", "Published", "Offered from");
+
+                foreach (var pin in tooNew)
+                {
+                    table.AddRow(Markup.Escape(pin.Name), Markup.Escape(pin.Current), Markup.Escape(pin.TooNew!.Version), Day(pin.TooNew.Published), Day(pin.TooNew.OfferedFrom));
+                }
+
+                cli.Console.Out.Write(table);
+                cli.Console.Out.MarkupLine($"[grey]A version is offered once it is {Outdated.MinimumAge.Days} days old, as most versions published from a stolen token are removed by then. bit platform's own packages and a move off a vulnerable version don't wait.[/]");
+            }
+
             foreach (var hold in outdated.ObsoleteHolds)
             {
                 cli.Console.Out.MarkupLine($"[grey]{Markup.Escape(hold.Package)} is past {Markup.Escape(hold.Skip)}, so its row can go: {Markup.Escape(Path.GetRelativePath(directory, hold.File).Replace('\\', '/'))}:{hold.Line}[/]");
@@ -122,6 +137,8 @@ public static class OutdatedCommand
         var where = Markup.Escape($"{Path.GetRelativePath(directory, first.File).Replace('\\', '/')}:{first.Line}");
         return pin.Places.Count > 1 ? $"{where} [grey]and {pin.Places.Count - 1} more[/]" : where;
     }
+
+    private static string Day(DateTimeOffset at) => at.UtcDateTime.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
 
     private static string Kind(PinKind kind) => kind switch
     {
