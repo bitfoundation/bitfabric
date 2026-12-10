@@ -1,3 +1,5 @@
+using System.Collections.Concurrent;
+using System.Globalization;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Text.Json;
@@ -27,7 +29,8 @@ public sealed record Pin(PinKind Kind, string Name, string Current, string File,
 /// <summary>
 /// A pin with a newer version out, and the places that pin it. When a hold skips the newest, <paramref name="Newest"/> is the
 /// newest it doesn't skip and <paramref name="HeldBack"/> the skipped one. <see cref="Cap"/> is the package cap of bit
-/// Boilerplate it moved no higher than, and <see cref="Advisory"/> the advisory that moved it past that cap or a hold.
+/// Boilerplate it moved no higher than, <see cref="Advisory"/> the advisory that moved it past that cap, a hold or
+/// <see cref="Outdated.MinimumAge"/>, and <see cref="TooNew"/> the newest version, which isn't that old yet.
 /// </summary>
 public sealed record OutdatedPin(PinKind Kind, string Name, string Current, string Newest, IReadOnlyList<Pin> Places, Hold? Hold = null, string? HeldBack = null)
 {
@@ -36,6 +39,14 @@ public sealed record OutdatedPin(PinKind Kind, string Name, string Current, stri
     public string? Cap { get; init; }
 
     public string? Advisory { get; init; }
+
+    public TooNew? TooNew { get; init; }
+}
+
+/// <summary>A version published less than <see cref="Outdated.MinimumAge"/> ago, which bit outdated offers once it is that old.</summary>
+public sealed record TooNew(string Version, DateTimeOffset Published)
+{
+    public DateTimeOffset OfferedFrom => Published + Outdated.MinimumAge;
 }
 
 /// <summary>
@@ -69,9 +80,20 @@ public sealed record ProjectTemplate(string Version, string Framework);
 /// Fabric lists, a prerelease included (See <see cref="ReleaseCatalog"/>). In a project bit Boilerplate made, the packages it
 /// brought move no higher than its version's package caps (See <see cref="PackageCaps"/>), so a newer one comes with the next
 /// bit Boilerplate; a vulnerable version moves to the nearest one that isn't, even past them (See <see cref="NuGetAudit"/>).
+/// Any other package's version is offered once it is <see cref="MinimumAge"/> old.
 /// </summary>
 public sealed partial class Outdated(CliServices cli, string folder)
 {
+    /// <summary>
+    /// How long ago a version must have been published before bit outdated offers it, the same week as the min-release-age of
+    /// bit Boilerplate's .npmrc files: a version published from a maintainer's stolen token is mostly found and removed within
+    /// days. bit platform's own packages and a move off a vulnerable version don't wait.
+    /// </summary>
+    public static readonly TimeSpan MinimumAge = TimeSpan.FromDays(7);
+
+    /// <summary>How many versions, newest first, bit outdated reads the dates of before it leaves a pin where it is.</summary>
+    private const int AgeLookups = 10;
+
     /// <summary>Whether the last <see cref="FindAsync"/> left bit platform's packages unchecked, as bit Fabric couldn't be reached.</summary>
     public bool MissedBitPlatform { get; private set; }
 
@@ -216,6 +238,7 @@ public sealed partial class Outdated(CliServices cli, string folder)
         http.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("bit-cli", BuildInfo.Version));
 
         holds ??= [];
+        npmTimes.Clear();
         var nuget = pins.Any(p => p.Kind is PinKind.NuGet);
         Template = newest || nuget is false ? null : ReadTemplate();
         CapsAnswer = null;
@@ -254,7 +277,8 @@ public sealed partial class Outdated(CliServices cli, string folder)
                     return null;
                 }
 
-                var versions = await VersionsAsync(http, kind, name, current, gitHubToken, cancellationToken);
+                var releases = await VersionsAsync(http, kind, name, current, gitHubToken, cancellationToken);
+                var versions = releases.Versions;
                 var candidates = cap is not null
                     ? [.. versions.Where(v => VersionOrder.Compare(v, cap) <= 0 && (VersionOrder.IsPrerelease(v) is false || VersionOrder.IsPrerelease(cap) || includePrerelease))]
                     : Candidates(versions, current, includePrerelease, ours ? listed : null);
@@ -270,6 +294,14 @@ public sealed partial class Outdated(CliServices cli, string folder)
                 }
 
                 target = target is null || VersionOrder.Compare(target, current) < 0 ? current : target;
+                TooNew? tooNew = null;
+
+                if (ours is false && releases.SecurityFix is false && VersionOrder.Compare(target, current) > 0)
+                {
+                    var upToTarget = candidates.Where(v => VersionOrder.Compare(v, target) <= 0 && skips.Any(h => VersionOrder.Compare(h.Skip, v) == 0) is false).ToList();
+                    (target, tooNew) = await SettledAsync(http, kind, name, current, upToTarget, releases.Published, cancellationToken);
+                }
+
                 var advisory = kind is PinKind.NuGet ? audit?.AdvisoryFor(name, target) : null;
 
                 // A vulnerable version never stays: the nearest one that isn't, past the cap and any hold.
@@ -290,10 +322,15 @@ public sealed partial class Outdated(CliServices cli, string folder)
 
                 var held = advisory is null && newestOfAll is not null && VersionOrder.Compare(newestOfAll, target) > 0 ? skips.FirstOrDefault(h => VersionOrder.Compare(h.Skip, newestOfAll) == 0) : null;
 
-                if ((VersionOrder.Compare(target, current) <= 0 || VersionOrder.Covers(current, target)) && held is null)
+                if (tooNew is not null && VersionOrder.Compare(target, tooNew.Version) >= 0)
+                {
+                    tooNew = null;
+                }
+
+                if ((VersionOrder.Compare(target, current) <= 0 || VersionOrder.Covers(current, target)) && held is null && tooNew is null)
                     return null;
 
-                return new OutdatedPin(kind, name, current, target, [.. group], held, held is null ? null : newestOfAll) { Cap = cap, Advisory = advisory };
+                return new OutdatedPin(kind, name, current, target, [.. group], held, held is null ? null : newestOfAll) { Cap = cap, Advisory = advisory, TooNew = tooNew };
             }
             catch (Exception exp) when (exp is HttpRequestException or TaskCanceledException or JsonException)
             {
@@ -364,6 +401,68 @@ public sealed partial class Outdated(CliServices cli, string folder)
     }
 
     /// <summary>
+    /// The newest of <paramref name="candidates"/> newer than <paramref name="current"/> published at least <see cref="MinimumAge"/>
+    /// ago, else <paramref name="current"/>, and the newest it passed over as too new. An unlisted version is passed over, and one
+    /// the registry gives no date for counts as old enough.
+    /// </summary>
+    private async Task<(string Target, TooNew? TooNew)> SettledAsync(HttpClient http, PinKind kind, string name, string current, IEnumerable<string> candidates, IReadOnlyDictionary<string, DateTimeOffset> published, CancellationToken cancellationToken)
+    {
+        TooNew? tooNew = null;
+
+        foreach (var version in candidates.Where(v => VersionOrder.Compare(v, current) > 0).OrderDescending(VersionOrder.Comparer).Take(AgeLookups))
+        {
+            var (date, listed) = published.TryGetValue(version, out var known) ? ((DateTimeOffset?)known, true) : await PublishedAsync(http, kind, name, version, cancellationToken);
+
+            if (listed is false)
+                continue;
+
+            if (date is not { } at || DateTimeOffset.UtcNow - at >= MinimumAge)
+                return (version, tooNew);
+
+            tooNew ??= new TooNew(version, at);
+        }
+
+        return (current, tooNew);
+    }
+
+    /// <summary>When a version was published and whether its registry still lists it: NuGet's registration and npm's <c>time</c>.</summary>
+    private async Task<(DateTimeOffset? Published, bool Listed)> PublishedAsync(HttpClient http, PinKind kind, string name, string version, CancellationToken cancellationToken)
+    {
+        switch (kind)
+        {
+            case PinKind.NuGet:
+                {
+                    using var leaf = await GetJsonAsync(http, $"https://api.nuget.org/v3/registration5-gz-semver2/{name.ToLowerInvariant()}/{version.ToLowerInvariant()}.json", null, cancellationToken);
+
+                    if (leaf is null)
+                        return (null, true);
+
+                    var listed = leaf.RootElement.TryGetProperty("listed", out var flag) is false || flag.ValueKind is not JsonValueKind.False;
+                    return (leaf.RootElement.TryGetProperty("published", out var date) && date.ValueKind is JsonValueKind.String && date.TryGetDateTimeOffset(out var at) ? at : null, listed);
+                }
+            case PinKind.Npm:
+                {
+                    var times = await npmTimes.GetOrAdd(name, _ => NpmTimesAsync(http, name, cancellationToken));
+                    return (times.TryGetValue(version, out var at) ? at : null, true);
+                }
+            default:
+                return (null, true);
+        }
+    }
+
+    private readonly ConcurrentDictionary<string, Task<IReadOnlyDictionary<string, DateTimeOffset>>> npmTimes = new(StringComparer.Ordinal);
+
+    /// <summary>The publish time of each version of an npm package, from its full document, as the abbreviated one has none.</summary>
+    private static async Task<IReadOnlyDictionary<string, DateTimeOffset>> NpmTimesAsync(HttpClient http, string name, CancellationToken cancellationToken)
+    {
+        using var document = await GetJsonAsync(http, $"https://registry.npmjs.org/{name.Replace("/", "%2F", StringComparison.Ordinal)}", "application/json", cancellationToken);
+
+        return document?.RootElement.TryGetProperty("time", out var time) is true && time.ValueKind is JsonValueKind.Object
+            ? time.EnumerateObject().Where(t => t.Value.ValueKind is JsonValueKind.String && t.Value.TryGetDateTimeOffset(out _)).ToDictionary(t => t.Name, t => t.Value.GetDateTimeOffset(), StringComparer.Ordinal)
+            : new Dictionary<string, DateTimeOffset>();
+    }
+
+    /// <summary>
     /// Whether a package's nuspec supports a .NET version: false only when it groups its dependencies by .NET versions alone,
     /// every one newer than <paramref name="framework"/>, as EF Core 11, which is for .NET 11 only; null when it can't tell.
     /// </summary>
@@ -399,44 +498,74 @@ public sealed partial class Outdated(CliServices cli, string folder)
         return match.Success && Version.TryParse(match.Groups["version"].Value, out var version) && version.Major >= 5 ? version : null;
     }
 
-    private async Task<IReadOnlyList<string>> VersionsAsync(HttpClient http, PinKind kind, string name, string current, string? gitHubToken, CancellationToken cancellationToken)
+    /// <summary>
+    /// The versions a pin's registry has, the publish dates it gives with them (GitHub's releases and Microsoft's release
+    /// index), and whether the newest .NET SDK is a security release.
+    /// </summary>
+    private sealed record Releases(IReadOnlyList<string> Versions, IReadOnlyDictionary<string, DateTimeOffset> Published, bool SecurityFix = false);
+
+    private static readonly IReadOnlyDictionary<string, DateTimeOffset> noDates = new Dictionary<string, DateTimeOffset>();
+
+    private static async Task<Releases> VersionsAsync(HttpClient http, PinKind kind, string name, string current, string? gitHubToken, CancellationToken cancellationToken)
     {
         switch (kind)
         {
             case PinKind.NuGet:
                 {
                     using var document = await GetJsonAsync(http, $"https://api.nuget.org/v3-flatcontainer/{name.ToLowerInvariant()}/index.json", null, cancellationToken);
-                    return document?.RootElement.TryGetProperty("versions", out var versions) is true ? [.. versions.EnumerateArray().Select(v => v.GetString()).OfType<string>()] : [];
+                    return new(document?.RootElement.TryGetProperty("versions", out var versions) is true ? [.. versions.EnumerateArray().Select(v => v.GetString()).OfType<string>()] : [], noDates);
                 }
             case PinKind.Npm:
                 {
                     using var document = await GetJsonAsync(http, $"https://registry.npmjs.org/{name.Replace("/", "%2F", StringComparison.Ordinal)}", "application/vnd.npm.install-v1+json", cancellationToken);
-                    return document?.RootElement.TryGetProperty("versions", out var versions) is true ? [.. versions.EnumerateObject().Select(v => v.Name)] : [];
+                    return new(document?.RootElement.TryGetProperty("versions", out var versions) is true ? [.. versions.EnumerateObject().Select(v => v.Name)] : [], noDates);
                 }
             case PinKind.Action:
                 {
                     var repository = string.Join('/', name.Split('/').Take(2));
                     using var releases = await GetJsonAsync(http, $"https://api.github.com/repos/{repository}/releases?per_page=100", "application/vnd.github+json", cancellationToken, gitHubToken);
-                    var tags = releases?.RootElement.ValueKind is JsonValueKind.Array
-                        ? releases.RootElement.EnumerateArray().Where(r => r.TryGetProperty("draft", out var draft) is false || draft.GetBoolean() is false).Select(r => r.GetProperty("tag_name").GetString()).OfType<string>().ToList()
-                        : [];
+                    var published = new Dictionary<string, DateTimeOffset>(StringComparer.Ordinal);
+                    var tags = new List<string>();
 
-                    return [.. tags.Where(t => VersionOrder.TryParse(t, out _))];
+                    if (releases?.RootElement.ValueKind is not JsonValueKind.Array)
+                        return new([], noDates);
+
+                    foreach (var release in releases.RootElement.EnumerateArray())
+                    {
+                        if ((release.TryGetProperty("draft", out var draft) && draft.GetBoolean()) || release.GetProperty("tag_name").GetString() is not { } tag || VersionOrder.TryParse(tag, out _) is false)
+                            continue;
+
+                        tags.Add(tag);
+
+                        if (release.TryGetProperty("published_at", out var at) && at.ValueKind is JsonValueKind.String && at.TryGetDateTimeOffset(out var date))
+                        {
+                            published[tag] = date;
+                        }
+                    }
+
+                    return new(tags, published);
                 }
             case PinKind.Sdk:
                 {
                     using var index = await GetJsonAsync(http, "https://builds.dotnet.microsoft.com/dotnet/release-metadata/releases-index.json", null, cancellationToken);
                     // Its own channel only: moving to the next .NET is the template's upgrade, which bit diff shows
                     var channel = string.Join('.', current.Split('.').Take(2));
-                    return index?.RootElement.TryGetProperty("releases-index", out var releases) is true
-                        ? [.. releases.EnumerateArray()
-                        .Where(r => r.TryGetProperty("channel-version", out var version) && version.GetString() == channel)
-                        .Select(r => r.TryGetProperty("latest-sdk", out var sdk) ? sdk.GetString() : null)
-                        .OfType<string>()]
-                        : [];
+
+                    if (index?.RootElement.TryGetProperty("releases-index", out var releases) is not true
+                        || releases.EnumerateArray().FirstOrDefault(r => r.TryGetProperty("channel-version", out var version) && version.GetString() == channel) is not { ValueKind: JsonValueKind.Object } release
+                        || release.TryGetProperty("latest-sdk", out var sdk) is false
+                        || sdk.GetString() is not { } latest)
+                        return new([], noDates);
+
+                    var security = release.TryGetProperty("security", out var fix) && fix.ValueKind is JsonValueKind.True;
+
+                    if (release.TryGetProperty("latest-release-date", out var day) && day.ValueKind is JsonValueKind.String && DateTimeOffset.TryParse(day.GetString(), CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var date))
+                        return new([latest], new Dictionary<string, DateTimeOffset> { [latest] = date }, security);
+
+                    return new([latest], noDates, security);
                 }
             default:
-                return [];
+                return new([], noDates);
         }
     }
 
