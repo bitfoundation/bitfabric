@@ -95,6 +95,7 @@
                                AriaLabel="@Localizer[nameof(AppStrings.UserGroups)]" />
                     <BitPersona Size="BitPersonaSize.Size72"
                                 Class="details-persona"
+                                Classes="@(new() { PrimaryTextContainer = "app-latin-digits" })"
                                 CoinVariant="BitVariant.Outline"
                                 PrimaryText="@selectedRole.Name"
                                 SecondaryText="@(isBuiltIn ? Localizer[nameof(AppStrings.BuiltInUserGroupHint)] : null)" />

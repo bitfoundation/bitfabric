@@ -125,7 +125,7 @@
                         <div class="facts">
                             <div class="fact">
                                 <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.FullName)]</BitText>
-                                <BitText>@(selectedUser.FullName ?? "—")</BitText>
+                                <BitText Class="app-latin-digits">@(selectedUser.FullName ?? "—")</BitText>
                             </div>
                             <div class="fact">
                                 <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.UserName)]</BitText>
