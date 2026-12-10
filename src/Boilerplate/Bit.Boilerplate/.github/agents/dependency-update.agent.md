@@ -24,8 +24,9 @@ on the newest version of everything it uses, as far as each one works.
    - A pin on a prerelease goes to the newest prerelease until a stable newer than it is out, then to the newest stable:
      2.0.0-beta.4, with 2.0.0 and 2.1.0 out, goes to 2.1.0.
    - A version published less than seven days ago waits for a later run: one published from a maintainer's stolen token
-     is mostly found and removed by then. bit outdated lists it as too new, and the project's `.npmrc` files set
-     `min-release-age=7`, so npm picks the same, and `ignore-scripts=true`, so no package runs code while it installs.
+     is mostly found and removed by then. bit outdated lists it as too new, the project's `.npmrc` files set
+     `min-release-age=7`, so npm picks the same, and `ignore-scripts=true`, so no package runs code while it installs,
+     and its `nuget.config` sets `minPublishAgeHours="168"`, so `dotnet package add` and `update` pick the same.
    - A version a row of `.github/dependency-holds.md` names is skipped, and only that one: a newer version than the one
      that failed is tried again.
    - Before trying a version, look at the frameworks it supports (its nuget.org page lists them). One with nothing for

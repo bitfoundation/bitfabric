@@ -86,8 +86,9 @@ public sealed partial class Outdated(CliServices cli, string folder)
 {
     /// <summary>
     /// How long ago a version must have been published before bit outdated offers it, the same week as the min-release-age of
-    /// bit Boilerplate's .npmrc files: a version published from a maintainer's stolen token is mostly found and removed within
-    /// days. bit platform's own packages and a move off a vulnerable version don't wait.
+    /// bit Boilerplate's .npmrc files and the minPublishAgeHours of its nuget.config: a version published from a maintainer's
+    /// stolen token is mostly found and removed within days. bit platform's own packages and a move off a vulnerable version
+    /// don't wait.
     /// </summary>
     public static readonly TimeSpan MinimumAge = TimeSpan.FromDays(7);
 
