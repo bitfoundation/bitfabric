@@ -5,7 +5,7 @@
         <h2 id="workbench-title">@(Compact ? L["Your Workbench"] : L["2. Your Workbench"])</h2>
         @if (Compact is false)
         {
-            <p>@L["Where your AI shows you the pages it designs, the boards it makes and how a task is going. It runs on your computer while you use it."]</p>
+            <p>@L["Where your AI shows you the pages it designs, the boards where it explains or compares things for you, and how a task is going. It runs on your computer while you use it."]</p>
         }
     </header>
 
@@ -36,7 +36,7 @@
                     <span class="name" dir="auto">@stopped.Name</span>
                     <span class="state off">@L["Not running"]</span>
                 </div>
-                <p class="hint">@L["Your AI starts it. Pick a board or a page to copy its name for your AI."]</p>
+                <p class="hint">@L["Your AI starts it when you ask it to open a board or a page. Pick one to copy its name."]</p>
 
                 @if (stoppedBoards.Count > 0)
                 {

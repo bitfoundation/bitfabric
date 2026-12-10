@@ -320,7 +320,7 @@ public class ExtensionTests
         Assert.AreEqual("anthropic.claude-code", request.GetProperty("params").GetProperty("id").GetString());
         Assert.IsFalse(request.GetProperty("params").TryGetProperty("prompt", out _), "bit never hands the AI's chat a prompt.");
         Assert.IsFalse(output.Lines.Reader.TryRead(out var more), $"Nothing else is asked of VS Code, the clipboard included: {more}");
-        Assert.AreEqual(new AskNote(AskNoteKind.Example, "Add a bookings page where customers pick a time slot"), notes.Single());
+        Assert.AreEqual(new AskNote(AskNoteKind.Example, "Add a bookings page where customers pick a time slot", ChatOpened: true), notes.Single());
     }
 
     [TestMethod]

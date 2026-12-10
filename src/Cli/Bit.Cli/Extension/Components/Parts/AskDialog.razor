@@ -9,12 +9,12 @@
                 <p>
                     @(shown.Copied == shown.Text
                         ? L["Your AI starts it. bit copied what to ask: paste it into {0}'s chat and press Enter.", AiName]
-                        : L["Your AI starts it. bit copied “{0}” for you: paste it into {1}'s chat and ask it to open it, like this:", shown.Copied ?? "", AiName])
+                        : L["Ask {1} to open it, and it starts the Workbench. bit copied “{0}”: paste it into {1}'s chat, like this:", shown.Copied ?? "", AiName])
                 </p>
             }
             else
             {
-                <p>@L["bit is privacy-first: VS Code keeps each extension's chat to itself, so bit never sees what you write to {0}, and never types there for you.", AiName]</p>
+                <p>@L["bit is privacy-first: it never reads {0}'s chat, and never puts words there or in your clipboard by itself. bit's code is public, so anyone can check.", AiName]</p>
                 <p>@(shown.Kind is AskNoteKind.Example ? L["This is only an idea. Write something like it there, in your own words:"] : L["Write it there, or copy it from here:"])</p>
             }
 

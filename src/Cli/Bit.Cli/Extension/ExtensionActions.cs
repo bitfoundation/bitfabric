@@ -24,7 +24,8 @@ public enum AskNoteKind
 /// <summary>What the user writes in their AI's chat themselves, which a dialog shows them: bit never types into it.</summary>
 /// <param name="Text">The words to write there, which the dialog can copy.</param>
 /// <param name="Copied">What bit already copied for the user, such as a board's name.</param>
-public sealed record AskNote(AskNoteKind Kind, string Text, string? Copied = null);
+/// <param name="ChatOpened">Whether the AI's chat opened, for the dialog to say so.</param>
+public sealed record AskNote(AskNoteKind Kind, string Text, string? Copied = null, bool ChatOpened = false);
 
 /// <summary>
 /// What the pages ask VS Code to do through the extension (See <see cref="VsCodeHost"/>), and what each one tells the user
@@ -112,9 +113,9 @@ public sealed class ExtensionActions(CliServices cli, VsCodeHost host, Extension
         }
     }
 
-    public async Task OpenChatAsync(AiOption ai)
+    public async Task<bool> OpenChatAsync(AiOption ai)
     {
-        await host.RequestAsync("openChat", new { ai = ai.Key, id = ai.ExtensionId });
+        return Read(await host.RequestAsync("openChat", new { ai = ai.Key, id = ai.ExtensionId }), "opened") is true;
     }
 
     public async Task ShowExtensionAsync(AiOption ai)
@@ -128,12 +129,9 @@ public sealed class ExtensionActions(CliServices cli, VsCodeHost host, Extension
     /// </summary>
     public async Task AskAsync(string prompt, bool isExample = false)
     {
-        if (AiCatalog.Current(project.PickedAi, host.State) is { } ai)
-        {
-            await OpenChatAsync(ai);
-        }
+        var opened = AiCatalog.Current(project.PickedAi, host.State) is { } ai && await OpenChatAsync(ai);
 
-        AskNoteShown?.Invoke(new(isExample ? AskNoteKind.Example : AskNoteKind.Prompt, prompt));
+        AskNoteShown?.Invoke(new(isExample ? AskNoteKind.Example : AskNoteKind.Prompt, prompt, ChatOpened: opened));
     }
 
     /// <summary>

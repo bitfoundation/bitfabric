@@ -250,9 +250,6 @@
   <data name="2. Your Workbench" xml:space="preserve">
     <value>2. Din Workbench</value>
   </data>
-  <data name="Where your AI shows you the pages it designs, the boards it makes and how a task is going. It runs on your computer while you use it." xml:space="preserve">
-    <value>Her viser din AI dig de sider, den designer, de tavler, den laver, og hvordan en opgave går. Den kører på din computer, mens du bruger den.</value>
-  </data>
   <data name="It isn't running. Your AI starts it when there's a page to design or a board to show you." xml:space="preserve">
     <value>Den kører ikke. Din AI starter den, når der er en side at designe eller en tavle at vise dig.</value>
   </data>
@@ -577,9 +574,6 @@
   <data name="Write it in {0}'s chat" xml:space="preserve">
     <value>Skriv det i {0}s chat</value>
   </data>
-  <data name="bit is privacy-first: VS Code keeps each extension's chat to itself, so bit never sees what you write to {0}, and never types there for you." xml:space="preserve">
-    <value>bit sætter privatliv først: VS Code holder hver udvidelses chat for sig selv, så bit ser aldrig, hvad du skriver til {0}, og skriver aldrig der for dig.</value>
-  </data>
   <data name="This is only an idea. Write something like it there, in your own words:" xml:space="preserve">
     <value>Det er kun en idé. Skriv noget lignende der, med dine egne ord:</value>
   </data>
@@ -591,9 +585,6 @@
   </data>
   <data name="Your Workbench isn't running" xml:space="preserve">
     <value>Din Workbench kører ikke</value>
-  </data>
-  <data name="Your AI starts it. bit copied “{0}” for you: paste it into {1}'s chat and ask it to open it, like this:" xml:space="preserve">
-    <value>Din AI starter den. bit har kopieret “{0}” til dig: indsæt det i {1}s chat, og bed den åbne det, sådan her:</value>
   </data>
   <data name="Your AI starts it. bit copied what to ask: paste it into {0}'s chat and press Enter." xml:space="preserve">
     <value>Din AI starter den. bit har kopieret, hvad du skal bede om: indsæt det i {0}s chat, og tryk på Enter.</value>
@@ -607,9 +598,6 @@
   <data name="Not running" xml:space="preserve">
     <value>Kører ikke</value>
   </data>
-  <data name="Your AI starts it. Pick a board or a page to copy its name for your AI." xml:space="preserve">
-    <value>Din AI starter den. Vælg en tavle eller en side for at kopiere dens navn til din AI.</value>
-  </data>
   <data name="Copy its name" xml:space="preserve">
     <value>Kopiér navnet</value>
   </data>
@@ -622,16 +610,31 @@
   <data name="How VS Code takes your own models, on its site" xml:space="preserve">
     <value>Sådan tager VS Code dine egne modeller, på dets websted</value>
   </data>
-  <data name="Through GitHub Copilot" xml:space="preserve">
-    <value>Gennem GitHub Copilot</value>
-  </data>
   <data name="Add your model" xml:space="preserve">
     <value>Tilføj din model</value>
   </data>
   <data name="Your own model" xml:space="preserve">
     <value>Din egen model</value>
   </data>
-  <data name="An API key from any AI provider, models like DeepSeek, Qwen or Kimi, or one that runs on your computer, even offline. No Copilot plan needed." xml:space="preserve">
-    <value>En API-nøgle fra enhver AI-udbyder, modeller som DeepSeek, Qwen eller Kimi, eller en, der kører på din computer, også offline. Ingen Copilot-plan nødvendig.</value>
+  <data name="bit is privacy-first: it never reads {0}'s chat, and never puts words there or in your clipboard by itself. bit's code is public, so anyone can check." xml:space="preserve">
+    <value>bit sætter privatliv først: den læser aldrig {0}s chat og lægger aldrig selv ord dér eller i din udklipsholder. bits kode er offentlig, så alle kan tjekke det.</value>
+  </data>
+  <data name="Inside GitHub Copilot, already in VS Code" xml:space="preserve">
+    <value>I GitHub Copilot, der allerede er i VS Code</value>
+  </data>
+  <data name="An API key from any AI provider, models like DeepSeek, Qwen or Kimi, or one that runs on your computer, even offline. You need no Copilot plan and no GitHub account." xml:space="preserve">
+    <value>En API-nøgle fra enhver AI-udbyder, modeller som DeepSeek, Qwen eller Kimi, eller en, der kører på din computer, også offline. Du behøver hverken en Copilot-plan eller en GitHub-konto.</value>
+  </data>
+  <data name="Your AI starts it when you ask it to open a board or a page. Pick one to copy its name." xml:space="preserve">
+    <value>Din AI starter den, når du beder den åbne en tavle eller en side. Vælg en for at kopiere dens navn.</value>
+  </data>
+  <data name="Ask {1} to open it, and it starts the Workbench. bit copied “{0}”: paste it into {1}'s chat, like this:" xml:space="preserve">
+    <value>Bed {1} om at åbne det, så starter den din Workbench. bit har kopieret “{0}”: indsæt det i {1}s chat, sådan her:</value>
+  </data>
+  <data name="{0}'s chat is open" xml:space="preserve">
+    <value>{0}s chat er åben</value>
+  </data>
+  <data name="Where your AI shows you the pages it designs, the boards where it explains or compares things for you, and how a task is going. It runs on your computer while you use it." xml:space="preserve">
+    <value>Her viser din AI dig de sider, den designer, de tavler, hvor den forklarer eller sammenligner ting for dig, og hvordan en opgave går. Den kører på din computer, mens du bruger den.</value>
   </data>
 </root>

@@ -8,7 +8,12 @@ public partial class AskDialog
 
     private string AiName => Ai?.Name ?? L["your AI, mid-sentence"];
 
-    private string Title => note?.Kind is AskNoteKind.Workbench ? L["Your Workbench isn't running"] : L["Write it in {0}'s chat", AiName];
+    private string Title => note switch
+    {
+        { Kind: AskNoteKind.Workbench } => L["Your Workbench isn't running"],
+        { ChatOpened: true } => L["{0}'s chat is open", AiName],
+        _ => L["Write it in {0}'s chat", AiName]
+    };
 
     protected override void OnInitialized()
     {

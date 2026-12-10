@@ -250,9 +250,6 @@
   <data name="2. Your Workbench" xml:space="preserve">
     <value>2. Votre Workbench</value>
   </data>
-  <data name="Where your AI shows you the pages it designs, the boards it makes and how a task is going. It runs on your computer while you use it." xml:space="preserve">
-    <value>C'est là que votre IA vous montre les pages qu'elle conçoit, les tableaux qu'elle crée et l'avancement d'une tâche. Il tourne sur votre ordinateur pendant que vous l'utilisez.</value>
-  </data>
   <data name="It isn't running. Your AI starts it when there's a page to design or a board to show you." xml:space="preserve">
     <value>Il n'est pas lancé. Votre IA le démarre quand il y a une page à concevoir ou un tableau à vous montrer.</value>
   </data>
@@ -577,9 +574,6 @@
   <data name="Write it in {0}'s chat" xml:space="preserve">
     <value>Écrivez-le dans le chat de {0}</value>
   </data>
-  <data name="bit is privacy-first: VS Code keeps each extension's chat to itself, so bit never sees what you write to {0}, and never types there for you." xml:space="preserve">
-    <value>bit place la confidentialité en premier : VS Code garde le chat de chaque extension pour elle seule, donc bit ne voit jamais ce que vous écrivez à {0} et n'y écrit jamais à votre place.</value>
-  </data>
   <data name="This is only an idea. Write something like it there, in your own words:" xml:space="preserve">
     <value>Ce n'est qu'une idée. Écrivez quelque chose de semblable là-bas, avec vos propres mots :</value>
   </data>
@@ -591,9 +585,6 @@
   </data>
   <data name="Your Workbench isn't running" xml:space="preserve">
     <value>Votre Workbench n'est pas lancé</value>
-  </data>
-  <data name="Your AI starts it. bit copied “{0}” for you: paste it into {1}'s chat and ask it to open it, like this:" xml:space="preserve">
-    <value>Votre IA le démarre. bit a copié « {0} » pour vous : collez-le dans le chat de {1} et demandez-lui de l'ouvrir, comme ceci :</value>
   </data>
   <data name="Your AI starts it. bit copied what to ask: paste it into {0}'s chat and press Enter." xml:space="preserve">
     <value>Votre IA le démarre. bit a copié ce qu'il faut demander : collez-le dans le chat de {0} et appuyez sur Entrée.</value>
@@ -607,9 +598,6 @@
   <data name="Not running" xml:space="preserve">
     <value>Pas lancé</value>
   </data>
-  <data name="Your AI starts it. Pick a board or a page to copy its name for your AI." xml:space="preserve">
-    <value>Votre IA le démarre. Choisissez un tableau ou une page pour copier son nom pour votre IA.</value>
-  </data>
   <data name="Copy its name" xml:space="preserve">
     <value>Copier son nom</value>
   </data>
@@ -622,16 +610,31 @@
   <data name="How VS Code takes your own models, on its site" xml:space="preserve">
     <value>Comment VS Code prend vos propres modèles, sur son site</value>
   </data>
-  <data name="Through GitHub Copilot" xml:space="preserve">
-    <value>Via GitHub Copilot</value>
-  </data>
   <data name="Add your model" xml:space="preserve">
     <value>Ajouter votre modèle</value>
   </data>
   <data name="Your own model" xml:space="preserve">
     <value>Votre propre modèle</value>
   </data>
-  <data name="An API key from any AI provider, models like DeepSeek, Qwen or Kimi, or one that runs on your computer, even offline. No Copilot plan needed." xml:space="preserve">
-    <value>Une clé d'API de n'importe quel fournisseur d'IA, des modèles comme DeepSeek, Qwen ou Kimi, ou un modèle qui tourne sur votre ordinateur, même hors ligne. Aucun forfait Copilot nécessaire.</value>
+  <data name="bit is privacy-first: it never reads {0}'s chat, and never puts words there or in your clipboard by itself. bit's code is public, so anyone can check." xml:space="preserve">
+    <value>bit place la confidentialité en premier : il ne lit jamais le chat de {0} et n'y met jamais rien de lui-même, pas plus que dans votre presse-papiers. Le code de bit est public : chacun peut le vérifier.</value>
+  </data>
+  <data name="Inside GitHub Copilot, already in VS Code" xml:space="preserve">
+    <value>Dans GitHub Copilot, déjà présent dans VS Code</value>
+  </data>
+  <data name="An API key from any AI provider, models like DeepSeek, Qwen or Kimi, or one that runs on your computer, even offline. You need no Copilot plan and no GitHub account." xml:space="preserve">
+    <value>Une clé d'API de n'importe quel fournisseur d'IA, des modèles comme DeepSeek, Qwen ou Kimi, ou un modèle qui tourne sur votre ordinateur, même hors ligne. Il ne vous faut ni forfait Copilot, ni compte GitHub.</value>
+  </data>
+  <data name="Your AI starts it when you ask it to open a board or a page. Pick one to copy its name." xml:space="preserve">
+    <value>Votre IA le démarre quand vous lui demandez d'ouvrir un tableau ou une page. Choisissez-en un pour copier son nom.</value>
+  </data>
+  <data name="Ask {1} to open it, and it starts the Workbench. bit copied “{0}”: paste it into {1}'s chat, like this:" xml:space="preserve">
+    <value>Demandez à {1} de l'ouvrir, et il démarre le Workbench. bit a copié « {0} » : collez-le dans le chat de {1}, comme ceci :</value>
+  </data>
+  <data name="{0}'s chat is open" xml:space="preserve">
+    <value>Le chat de {0} est ouvert</value>
+  </data>
+  <data name="Where your AI shows you the pages it designs, the boards where it explains or compares things for you, and how a task is going. It runs on your computer while you use it." xml:space="preserve">
+    <value>C'est là que votre IA vous montre les pages qu'elle conçoit, les tableaux où elle vous explique ou compare des choses, et l'avancement d'une tâche. Il tourne sur votre ordinateur pendant que vous l'utilisez.</value>
   </data>
 </root>
