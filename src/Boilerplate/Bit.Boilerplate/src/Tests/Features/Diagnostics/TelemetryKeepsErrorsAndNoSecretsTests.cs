@@ -47,16 +47,21 @@ public class TelemetryKeepsErrorsAndNoSecretsTests
             sampledInBrowser.SamplingRatio = AppBelemetryProcessor.SamplingRatio;
             Assert.IsTrue(processor.OnSpan(sampledInBrowser), "A span the browser kept is sampled twice.");
 
-            foreach (var healthCheck in new[] { "/alive", "/health", "GETHTTPSLOCALHOST/ALIVE" })
+            foreach (var (attribute, healthCheck) in new[] { ("url.path", "/alive"), ("url.path", "/health"), ("url.path", "/health/ready"),
+                ("url.full", "https://api.example.com/health"), ("fusioncache.operation.key", "GETHTTPSLOCALHOST/ALIVE") })
             {
                 var probe = Span(Trace(kept: true));
-                probe.Attributes.Set("url.path", healthCheck);
+                probe.Attributes.Set(attribute, healthCheck);
                 Assert.IsFalse(processor.OnSpan(probe), $"A health check ({healthCheck}) is exported.");
             }
 
-            var page = Span(Trace(kept: true));
-            page.Attributes.Set("url.path", "/healthcare-plans");
-            Assert.IsTrue(processor.OnSpan(page), "A page whose address starts like a health check is never exported.");
+            foreach (var (attribute, notHealthCheck) in new[] { ("url.path", "/healthcare-plans"), ("url.full", "https://health.example.com/orders"),
+                ("url.full", "https://example.com/sign-in?returnUrl=/health") })
+            {
+                var call = Span(Trace(kept: true));
+                call.Attributes.Set(attribute, notHealthCheck);
+                Assert.IsTrue(processor.OnSpan(call), $"{notHealthCheck}, which only looks like a health check, is never exported.");
+            }
 
             foreach (var unread in new[] { "aspnetcore.routing.match_attempts", "dotnet.gc.last_collection.heap.size", "kestrel.active_connections", "aspnetcore.authorization.attempts" })
                 Assert.IsFalse(processor.OnMetric(new() { Name = unread }), $"{unread}, which nothing reads, is exported.");

@@ -167,7 +167,8 @@ public static class LoggingFacts
 
         if (options.AzureMonitorExporters.Count is 0 && string.IsNullOrWhiteSpace(configuration["ApplicationInsights:ConnectionString"]) is false)
         {
-            options.AddAzureMonitorExporter(configuration["ApplicationInsights:ConnectionString"]!);
+            // Metrics every five minutes, while the dashboard keeps its minute
+            options.AddAzureMonitorExporter(configuration["ApplicationInsights:ConnectionString"]!, exporter => exporter.MetricsExportInterval = TimeSpan.FromMinutes(5));
             options.ServiceNamespace ??= AppEnvironment.Current; // [Production]/serverapi, [Test]/serverapi
         }
         """;

@@ -294,7 +294,7 @@ public static class LandingFacts
 
             if (string.IsNullOrWhiteSpace(configuration["ApplicationInsights:ConnectionString"]) is false)
             {
-                options.AddAzureMonitorExporter(configuration["ApplicationInsights:ConnectionString"]!);
+                options.AddAzureMonitorExporter(configuration["ApplicationInsights:ConnectionString"]!, exporter => exporter.MetricsExportInterval = TimeSpan.FromMinutes(5));
             }
             // ...
         });

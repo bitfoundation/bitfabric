@@ -25,7 +25,7 @@ public sealed partial class LandingTelemetrySampler : IBelemetryProcessor
 
     public bool OnSpan(BelemetrySpan span)
     {
-        if (span.Attributes.Any(attribute => attribute.Value is string value && HealthCheckPath().IsMatch(value)))
+        if (IsHealthCheck(span))
             return false;
 
         if (ExportEverything || span.Status is BelemetryStatusCode.Error || span.Duration > TimeSpan.FromSeconds(1)) return true;
@@ -73,6 +73,21 @@ public sealed partial class LandingTelemetrySampler : IBelemetryProcessor
     private static readonly string[] DroppedMetricPrefixes =
         ["kestrel.", "signalr.", "fusioncache.", "belemetry.", "hangfire.jobs.", "aspnetcore.authentication.", "aspnetcore.authorization."];
 
-    [GeneratedRegex(@"/(alive|health)(?![\w-])", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    /// <summary>
+    /// A health check: a request, a call or an output cache entry (Fusion ASP.NET Core Output Cache, whose keys are upper
+    /// case) whose path is /alive or /health, or below one. Only the path is read, so a page like /healthcare, a call to
+    /// health.example.com and one carrying ?returnUrl=/health are kept.
+    /// </summary>
+    private static bool IsHealthCheck(BelemetrySpan span)
+    {
+        return IsHealthCheckPath(span.Attributes.GetString(BelemetrySemanticConventions.UrlPath))
+            || IsHealthCheckPath(span.Attributes.GetString(BelemetrySemanticConventions.HttpRoute))
+            || IsHealthCheckPath(span.Attributes.GetString("fusioncache.operation.key"))
+            || (Uri.TryCreate(span.Attributes.GetString(BelemetrySemanticConventions.UrlFull), UriKind.Absolute, out var url) && IsHealthCheckPath(url.AbsolutePath));
+    }
+
+    private static bool IsHealthCheckPath(string? path) => path is not null && HealthCheckPath().IsMatch(path);
+
+    [GeneratedRegex(@"/(alive|health)(/|$)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex HealthCheckPath();
 }

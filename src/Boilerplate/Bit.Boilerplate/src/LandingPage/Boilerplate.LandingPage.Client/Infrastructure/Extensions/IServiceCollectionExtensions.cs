@@ -38,7 +38,8 @@ public static class IServiceCollectionExtensions
 
             if (string.IsNullOrWhiteSpace(configuration["ApplicationInsights:ConnectionString"]) is false)
             {
-                options.AddAzureMonitorExporter(configuration["ApplicationInsights:ConnectionString"]!);
+                // Application Insights stores every metric point it receives: one per series every five minutes keeps a fifth of them.
+                options.AddAzureMonitorExporter(configuration["ApplicationInsights:ConnectionString"]!, exporter => exporter.MetricsExportInterval = TimeSpan.FromMinutes(5));
             }
 
             //#if (sentry == true)

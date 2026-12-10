@@ -22,6 +22,10 @@ public static class BelemetryOptionsExtensions
             options.Browser.TrackPageVisitTime = true;
             // Outside Development the page load's navigation timings (domInteractive, loadEventEnd and the rest) stay out: the web vitals measure what a visitor waits for.
             options.Browser.DocumentLoad = AppEnvironment.IsDevelopment();
+            // The page samples its records the way AppBelemetryProcessor samples the apps', on the trace id, so a kept
+            // request keeps its page's span and its server's together.
+            options.Browser.RecordSampleRatio = AppEnvironment.IsDevelopment() ? 1 : AppBelemetryProcessor.SamplingRatio;
+            options.Browser.SlowSpanThreshold = TimeSpan.FromSeconds(1);
 
             // deployment.environment.name, which OTLP backends filter on. Test builds pass -p:Environment=Test (See AppEnvironment).
             options.Environment ??= AppEnvironment.Current;
@@ -55,7 +59,9 @@ public static class BelemetryOptionsExtensions
 
             if (options.AzureMonitorExporters.Count is 0 && string.IsNullOrWhiteSpace(configuration["ApplicationInsights:ConnectionString"]) is false)
             {
-                options.AddAzureMonitorExporter(configuration["ApplicationInsights:ConnectionString"]!);
+                // Application Insights stores every metric point it receives: one per series every five minutes keeps a fifth
+                // of them, the counts and sums complete, while the dashboard keeps its minute.
+                options.AddAzureMonitorExporter(configuration["ApplicationInsights:ConnectionString"]!, exporter => exporter.MetricsExportInterval = TimeSpan.FromMinutes(5));
 
                 // Application Insights tells apps apart by their cloud role, [service.namespace]/service.name, and reads no
                 // environment: with the environment as the namespace, the environments that share a resource stay apart

@@ -26,8 +26,7 @@ public partial class AppBelemetryProcessor(bool exportEverything, bool sampleLog
 
     public bool OnSpan(BelemetrySpan span)
     {
-        // Prevents health check calls from being exported (Fusion ASP.NET Core Output Cache)
-        if (span.Attributes.Any(attribute => attribute.Value is string value && HealthCheckPath().IsMatch(value)))
+        if (IsHealthCheck(span))
             return false;
 
         if (exportEverything) return true;
@@ -126,7 +125,21 @@ public partial class AppBelemetryProcessor(bool exportEverything, bool sampleLog
         return attributes.GetString("HasKnownException") is "true" || attributes.GetString("HasTransientException") is "true";
     }
 
-    /// <summary>/alive or /health in any case (the output cache's keys are upper case), but not /healthcare.</summary>
-    [GeneratedRegex(@"/(alive|health)(?![\w-])", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    /// <summary>
+    /// A health check: a request, a call or an output cache entry (Fusion ASP.NET Core Output Cache, whose keys are upper
+    /// case) whose path is /alive or /health, or below one. Only the path is read, so a page like /healthcare, a call to
+    /// health.example.com and one carrying ?returnUrl=/health are kept.
+    /// </summary>
+    private static bool IsHealthCheck(BelemetrySpan span)
+    {
+        return IsHealthCheckPath(span.Attributes.GetString(BelemetrySemanticConventions.UrlPath))
+            || IsHealthCheckPath(span.Attributes.GetString(BelemetrySemanticConventions.HttpRoute))
+            || IsHealthCheckPath(span.Attributes.GetString("fusioncache.operation.key"))
+            || (Uri.TryCreate(span.Attributes.GetString(BelemetrySemanticConventions.UrlFull), UriKind.Absolute, out var url) && IsHealthCheckPath(url.AbsolutePath));
+    }
+
+    private static bool IsHealthCheckPath(string? path) => path is not null && HealthCheckPath().IsMatch(path);
+
+    [GeneratedRegex(@"/(alive|health)(/|$)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex HealthCheckPath();
 }
