@@ -6766,12 +6766,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="MonitoringStatusPageDescription" xml:space="preserve">
     <value>Si {0} funciona ahora mismo, sus incidentes y sus últimos 90 días.</value>
   </data>
-  <data name="MonitoringNoStatusPageHere" xml:space="preserve">
-    <value>Aquí no hay ninguna página de estado</value>
-  </data>
-  <data name="MonitoringNoStatusPageHereHelp" xml:space="preserve">
-    <value>Comprueba la dirección o pregunta al equipo de la aplicación dónde está su página de estado.</value>
-  </data>
   <data name="MonitoringFollowing" xml:space="preserve">
     <value>Siguiendo</value>
   </data>

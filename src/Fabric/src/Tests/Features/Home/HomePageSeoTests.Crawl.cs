@@ -210,6 +210,26 @@ public partial class HomePageSeoTests
         }
     }
 
+    /// <summary>
+    /// An address under /status that names no published status page answers 404 with the not-found page, kept out of search
+    /// (bitfabric-internal/specs/monitoring.md, Status page): the page takes any name from its address, and Google indexed
+    /// <c>/status/{Slug}</c>, which answered 200, in every language.
+    /// </summary>
+    [TestMethod]
+    public async Task AnAddressThatNamesNoStatusPage_Should_AnswerNotFound()
+    {
+        await using var server = await StartPrerenderingServer();
+        using var client = new HttpClient(new HttpClientHandler { UseCookies = false }) { BaseAddress = server.WebAppAddress };
+        client.DefaultRequestHeaders.UserAgent.ParseAdd(Googlebot);
+
+        foreach (var path in new[] { "/en-US/status/no-such-page", "/fa-IR/status/no-such-page", "/status/%7BSlug%7D" })
+        {
+            using var response = await client.GetAsync(path, TestContext.CancellationToken);
+            Assert.AreEqual(HttpStatusCode.NotFound, response.StatusCode, $"{path} ends at {response.RequestMessage!.RequestUri} with {(int)response.StatusCode}.");
+            Assert.Contains("""<meta name="robots" content="noindex""", await response.Content.ReadAsStringAsync(TestContext.CancellationToken), $"{path} is kept out of search.");
+        }
+    }
+
     private static HttpClient NoRedirectClient(AppTestServer server) =>
         new(new HttpClientHandler { AllowAutoRedirect = false }) { BaseAddress = server.WebAppAddress };
 

@@ -6766,12 +6766,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="MonitoringStatusPageDescription" xml:space="preserve">
     <value>Ob {0} gerade funktioniert, seine Vorfälle und seine letzten 90 Tage.</value>
   </data>
-  <data name="MonitoringNoStatusPageHere" xml:space="preserve">
-    <value>Hier gibt es keine Statusseite</value>
-  </data>
-  <data name="MonitoringNoStatusPageHereHelp" xml:space="preserve">
-    <value>Prüfe die Adresse oder frag das Team der App, wo seine Statusseite ist.</value>
-  </data>
   <data name="MonitoringFollowing" xml:space="preserve">
     <value>Abonniert</value>
   </data>
