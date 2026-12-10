@@ -619,12 +619,6 @@
   <data name="Search boards, pages and progress" xml:space="preserve">
     <value>ابحث في اللوحات والصفحات والتقدّم</value>
   </data>
-  <data name="Faded ones open through {0}: pick one to copy what to ask it." xml:space="preserve">
-    <value>الباهتة تُفتح عبر {0}: اختر واحدة لتنسخ ما تطلبه منه.</value>
-  </data>
-  <data name="Copied. Paste it into {0}'s chat." xml:space="preserve">
-    <value>تم النسخ. الصقه في محادثة {0}.</value>
-  </data>
   <data name="Show all {0}" xml:space="preserve">
     <value>عرض الكل ({0})</value>
   </data>
@@ -663,5 +657,14 @@
   </data>
   <data name="2. Ask your AI" xml:space="preserve">
     <value>2. اسأل ذكاءك الاصطناعي</value>
+  </data>
+  <data name="Faded ones aren't running right now: pick one to copy the instructions to run it in {0}." xml:space="preserve">
+    <value>الباهتة لا تعمل الآن: اختر واحدة لتنسخ تعليمات تشغيلها في {0}.</value>
+  </data>
+  <data name="Copied! Paste the instructions into {0}'s chat to run it (it isn't running right now)." xml:space="preserve">
+    <value>تم النسخ! الصق التعليمات في محادثة {0} لتشغيلها (لا تعمل الآن).</value>
+  </data>
+  <data name="Copied! Paste the instructions into {0}'s chat to delete it." xml:space="preserve">
+    <value>تم النسخ! الصق التعليمات في محادثة {0} لحذفها.</value>
   </data>
 </root>

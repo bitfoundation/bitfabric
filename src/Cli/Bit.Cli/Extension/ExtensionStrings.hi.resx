@@ -619,12 +619,6 @@
   <data name="Search boards, pages and progress" xml:space="preserve">
     <value>बोर्ड, पेज और प्रगति में खोजें</value>
   </data>
-  <data name="Faded ones open through {0}: pick one to copy what to ask it." xml:space="preserve">
-    <value>फीके वाले {0} से खुलते हैं: एक चुनें, ताकि उससे जो कहना है वह कॉपी हो जाए।</value>
-  </data>
-  <data name="Copied. Paste it into {0}'s chat." xml:space="preserve">
-    <value>कॉपी हो गया। इसे {0} की चैट में पेस्ट करें।</value>
-  </data>
   <data name="Show all {0}" xml:space="preserve">
     <value>सभी {0} दिखाएँ</value>
   </data>
@@ -663,5 +657,14 @@
   </data>
   <data name="2. Ask your AI" xml:space="preserve">
     <value>2. अपने AI से पूछें</value>
+  </data>
+  <data name="Faded ones aren't running right now: pick one to copy the instructions to run it in {0}." xml:space="preserve">
+    <value>फीके वाले अभी नहीं चल रहे: एक चुनें, ताकि {0} में उसे चलाने के निर्देश कॉपी हो जाएँ।</value>
+  </data>
+  <data name="Copied! Paste the instructions into {0}'s chat to run it (it isn't running right now)." xml:space="preserve">
+    <value>कॉपी हो गया! इसे चलाने के लिए निर्देश {0} की चैट में पेस्ट करें (यह अभी नहीं चल रहा)।</value>
+  </data>
+  <data name="Copied! Paste the instructions into {0}'s chat to delete it." xml:space="preserve">
+    <value>कॉपी हो गया! इसे मिटाने के लिए निर्देश {0} की चैट में पेस्ट करें।</value>
   </data>
 </root>

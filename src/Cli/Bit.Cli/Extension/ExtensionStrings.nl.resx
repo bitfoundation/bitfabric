@@ -619,12 +619,6 @@
   <data name="Search boards, pages and progress" xml:space="preserve">
     <value>Zoek in borden, pagina's en voortgang</value>
   </data>
-  <data name="Faded ones open through {0}: pick one to copy what to ask it." xml:space="preserve">
-    <value>Vervaagde opent u via {0}: kies er een om te kopiëren wat u moet vragen.</value>
-  </data>
-  <data name="Copied. Paste it into {0}'s chat." xml:space="preserve">
-    <value>Gekopieerd. Plak het in de chat van {0}.</value>
-  </data>
   <data name="Show all {0}" xml:space="preserve">
     <value>Alle {0} tonen</value>
   </data>
@@ -663,5 +657,14 @@
   </data>
   <data name="2. Ask your AI" xml:space="preserve">
     <value>2. Vraag het uw AI</value>
+  </data>
+  <data name="Faded ones aren't running right now: pick one to copy the instructions to run it in {0}." xml:space="preserve">
+    <value>Vervaagde draaien nu niet: kies er een om de instructies te kopiëren waarmee {0} het start.</value>
+  </data>
+  <data name="Copied! Paste the instructions into {0}'s chat to run it (it isn't running right now)." xml:space="preserve">
+    <value>Gekopieerd! Plak de instructies in de chat van {0} om het te starten (het draait nu niet).</value>
+  </data>
+  <data name="Copied! Paste the instructions into {0}'s chat to delete it." xml:space="preserve">
+    <value>Gekopieerd! Plak de instructies in de chat van {0} om het te verwijderen.</value>
   </data>
 </root>

@@ -619,12 +619,6 @@
   <data name="Search boards, pages and progress" xml:space="preserve">
     <value>Rechercher dans les tableaux, les pages et l'avancement</value>
   </data>
-  <data name="Faded ones open through {0}: pick one to copy what to ask it." xml:space="preserve">
-    <value>Les éléments estompés s'ouvrent via {0} : choisissez-en un pour copier ce qu'il faut lui demander.</value>
-  </data>
-  <data name="Copied. Paste it into {0}'s chat." xml:space="preserve">
-    <value>Copié. Collez-le dans le chat de {0}.</value>
-  </data>
   <data name="Show all {0}" xml:space="preserve">
     <value>Tout afficher ({0})</value>
   </data>
@@ -663,5 +657,14 @@
   </data>
   <data name="2. Ask your AI" xml:space="preserve">
     <value>2. Demandez à votre IA</value>
+  </data>
+  <data name="Faded ones aren't running right now: pick one to copy the instructions to run it in {0}." xml:space="preserve">
+    <value>Les éléments estompés ne tournent pas en ce moment : choisissez-en un pour copier les instructions qui le lancent dans {0}.</value>
+  </data>
+  <data name="Copied! Paste the instructions into {0}'s chat to run it (it isn't running right now)." xml:space="preserve">
+    <value>Copié ! Collez les instructions dans le chat de {0} pour le lancer (il ne tourne pas en ce moment).</value>
+  </data>
+  <data name="Copied! Paste the instructions into {0}'s chat to delete it." xml:space="preserve">
+    <value>Copié ! Collez les instructions dans le chat de {0} pour le supprimer.</value>
   </data>
 </root>

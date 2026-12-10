@@ -16,7 +16,7 @@ public partial class WorkbenchPanel
     private static readonly TimeSpan confirmFor = TimeSpan.FromSeconds(2);
 
     /// <summary>How long a faded row says what was copied, once the dialog no longer shows.</summary>
-    private static readonly TimeSpan noteFor = TimeSpan.FromSeconds(6);
+    private static readonly TimeSpan noteFor = TimeSpan.FromSeconds(8);
 
     private const string PagesPath = "/pages/";
     private const string BoardsPath = "/boards/";
@@ -46,6 +46,7 @@ public partial class WorkbenchPanel
 
     /// <summary>The row or button whose copy is confirmed for a moment.</summary>
     private string? copiedKey;
+    private bool copiedToDelete;
     private CancellationTokenSource? confirming;
 
     private readonly CancellationTokenSource stopping = new();
@@ -66,7 +67,9 @@ public partial class WorkbenchPanel
 
     private string AiName => Ai?.Name ?? L["your AI, mid-sentence"];
 
-    private string CopiedNote => Project.WorkbenchCopyNoteHidden ? L["Copied. Paste it into {0}'s chat.", AiName] : L["Copied"];
+    private string CopiedNote => Project.WorkbenchCopyNoteHidden is false ? L["Copied"]
+        : copiedToDelete ? L["Copied! Paste the instructions into {0}'s chat to delete it.", AiName]
+        : L["Copied! Paste the instructions into {0}'s chat to run it (it isn't running right now).", AiName];
 
     private string Title => Number is 2 && Compact is false ? L["2. Your Workbench"] : L["Your Workbench"];
 
@@ -215,7 +218,7 @@ public partial class WorkbenchPanel
     private async Task DeleteAsync(Entry entry)
     {
         await Actions.CopyForWorkbenchAsync(entry.DeleteAsk!, AskNoteKind.Delete);
-        await ConfirmAsync(entry.Key);
+        await ConfirmAsync(entry.Key, toDelete: true);
     }
 
     private async Task CopyAskAsync(string key, string ask)
@@ -224,11 +227,12 @@ public partial class WorkbenchPanel
         await ConfirmAsync(key);
     }
 
-    private async Task ConfirmAsync(string key)
+    private async Task ConfirmAsync(string key, bool toDelete = false)
     {
         confirming?.Cancel();
         confirming = new();
         copiedKey = key;
+        copiedToDelete = toDelete;
         StateHasChanged();
 
         try

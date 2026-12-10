@@ -619,12 +619,6 @@
   <data name="Search boards, pages and progress" xml:space="preserve">
     <value>Boards, Seiten und Fortschritt durchsuchen</value>
   </data>
-  <data name="Faded ones open through {0}: pick one to copy what to ask it." xml:space="preserve">
-    <value>Verblasste öffnen Sie mit {0}: Wählen Sie eines, um zu kopieren, worum Sie bitten.</value>
-  </data>
-  <data name="Copied. Paste it into {0}'s chat." xml:space="preserve">
-    <value>Kopiert. Fügen Sie es in den Chat von {0} ein.</value>
-  </data>
   <data name="Show all {0}" xml:space="preserve">
     <value>Alle {0} anzeigen</value>
   </data>
@@ -663,5 +657,14 @@
   </data>
   <data name="2. Ask your AI" xml:space="preserve">
     <value>2. Fragen Sie Ihre KI</value>
+  </data>
+  <data name="Faded ones aren't running right now: pick one to copy the instructions to run it in {0}." xml:space="preserve">
+    <value>Verblasste laufen gerade nicht: Wählen Sie eines, um die Anweisung zu kopieren, mit der {0} es startet.</value>
+  </data>
+  <data name="Copied! Paste the instructions into {0}'s chat to run it (it isn't running right now)." xml:space="preserve">
+    <value>Kopiert! Fügen Sie die Anweisung in den Chat von {0} ein, um es zu starten (es läuft gerade nicht).</value>
+  </data>
+  <data name="Copied! Paste the instructions into {0}'s chat to delete it." xml:space="preserve">
+    <value>Kopiert! Fügen Sie die Anweisung in den Chat von {0} ein, um es zu löschen.</value>
   </data>
 </root>

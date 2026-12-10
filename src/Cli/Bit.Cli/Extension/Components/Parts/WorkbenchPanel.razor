@@ -30,7 +30,7 @@
             <BitSearchBox @bind-Value="search" Immediate DebounceTime="150" FullWidth Placeholder="@L["Search boards, pages and progress"]" AriaLabel="@L["Search boards, pages and progress"]" />
             @if (HasFaded)
             {
-                <p class="legend">@L["Faded ones open through {0}: pick one to copy what to ask it.", AiName]</p>
+                <p class="legend">@L["Faded ones aren't running right now: pick one to copy the instructions to run it in {0}.", AiName]</p>
             }
         </div>
 

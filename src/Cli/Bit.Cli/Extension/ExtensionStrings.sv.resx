@@ -619,12 +619,6 @@
   <data name="Search boards, pages and progress" xml:space="preserve">
     <value>Sök bland tavlor, sidor och förlopp</value>
   </data>
-  <data name="Faded ones open through {0}: pick one to copy what to ask it." xml:space="preserve">
-    <value>Bleka öppnar du via {0}: välj en för att kopiera vad du ska be om.</value>
-  </data>
-  <data name="Copied. Paste it into {0}'s chat." xml:space="preserve">
-    <value>Kopierat. Klistra in det i {0}s chatt.</value>
-  </data>
   <data name="Show all {0}" xml:space="preserve">
     <value>Visa alla {0}</value>
   </data>
@@ -663,5 +657,14 @@
   </data>
   <data name="2. Ask your AI" xml:space="preserve">
     <value>2. Fråga din AI</value>
+  </data>
+  <data name="Faded ones aren't running right now: pick one to copy the instructions to run it in {0}." xml:space="preserve">
+    <value>De bleka körs inte just nu: välj en för att kopiera instruktionerna som får {0} att köra den.</value>
+  </data>
+  <data name="Copied! Paste the instructions into {0}'s chat to run it (it isn't running right now)." xml:space="preserve">
+    <value>Kopierat! Klistra in instruktionerna i {0}s chatt för att köra den (den körs inte just nu).</value>
+  </data>
+  <data name="Copied! Paste the instructions into {0}'s chat to delete it." xml:space="preserve">
+    <value>Kopierat! Klistra in instruktionerna i {0}s chatt för att ta bort den.</value>
   </data>
 </root>

@@ -619,12 +619,6 @@
   <data name="Search boards, pages and progress" xml:space="preserve">
     <value>جست‌وجو در بوردها، صفحه‌ها و پیشرفت کارها</value>
   </data>
-  <data name="Faded ones open through {0}: pick one to copy what to ask it." xml:space="preserve">
-    <value>کم‌رنگ‌ها با {0} باز می‌شوند: یکی را انتخاب کنید تا متنی که باید از او بخواهید کپی شود.</value>
-  </data>
-  <data name="Copied. Paste it into {0}'s chat." xml:space="preserve">
-    <value>کپی شد. آن را در چت {0} بچسبانید.</value>
-  </data>
   <data name="Show all {0}" xml:space="preserve">
     <value>نمایش هر {0} مورد</value>
   </data>
@@ -663,5 +657,14 @@
   </data>
   <data name="2. Ask your AI" xml:space="preserve">
     <value>2. از AI خود بپرسید</value>
+  </data>
+  <data name="Faded ones aren't running right now: pick one to copy the instructions to run it in {0}." xml:space="preserve">
+    <value>کم‌رنگ‌ها الان در حال اجرا نیستند: روی یکی بزنید تا دستور اجرایش برای {0} کپی شود.</value>
+  </data>
+  <data name="Copied! Paste the instructions into {0}'s chat to run it (it isn't running right now)." xml:space="preserve">
+    <value>کپی شد! دستور را در چت {0} بچسبانید تا اجرایش کند (الان در حال اجرا نیست).</value>
+  </data>
+  <data name="Copied! Paste the instructions into {0}'s chat to delete it." xml:space="preserve">
+    <value>کپی شد! دستور را در چت {0} بچسبانید تا حذفش کند.</value>
   </data>
 </root>

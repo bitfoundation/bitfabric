@@ -619,12 +619,6 @@
   <data name="Search boards, pages and progress" xml:space="preserve">
     <value>Search boards, pages and progress</value>
   </data>
-  <data name="Faded ones open through {0}: pick one to copy what to ask it." xml:space="preserve">
-    <value>Faded ones open through {0}: pick one to copy what to ask it.</value>
-  </data>
-  <data name="Copied. Paste it into {0}'s chat." xml:space="preserve">
-    <value>Copied. Paste it into {0}'s chat.</value>
-  </data>
   <data name="Show all {0}" xml:space="preserve">
     <value>Show all {0}</value>
   </data>
@@ -663,5 +657,14 @@
   </data>
   <data name="2. Ask your AI" xml:space="preserve">
     <value>2. Ask your AI</value>
+  </data>
+  <data name="Faded ones aren't running right now: pick one to copy the instructions to run it in {0}." xml:space="preserve">
+    <value>Faded ones aren't running right now: pick one to copy the instructions to run it in {0}.</value>
+  </data>
+  <data name="Copied! Paste the instructions into {0}'s chat to run it (it isn't running right now)." xml:space="preserve">
+    <value>Copied! Paste the instructions into {0}'s chat to run it (it isn't running right now).</value>
+  </data>
+  <data name="Copied! Paste the instructions into {0}'s chat to delete it." xml:space="preserve">
+    <value>Copied! Paste the instructions into {0}'s chat to delete it.</value>
   </data>
 </root>

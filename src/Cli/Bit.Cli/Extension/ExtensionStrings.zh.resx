@@ -619,12 +619,6 @@
   <data name="Search boards, pages and progress" xml:space="preserve">
     <value>搜索看板、页面和进度</value>
   </data>
-  <data name="Faded ones open through {0}: pick one to copy what to ask it." xml:space="preserve">
-    <value>灰色的要通过 {0} 打开：选一个，即可复制要对它说的话。</value>
-  </data>
-  <data name="Copied. Paste it into {0}'s chat." xml:space="preserve">
-    <value>已复制。粘贴到 {0} 的聊天里。</value>
-  </data>
   <data name="Show all {0}" xml:space="preserve">
     <value>显示全部 {0} 个</value>
   </data>
@@ -663,5 +657,14 @@
   </data>
   <data name="2. Ask your AI" xml:space="preserve">
     <value>2. 问问你的 AI</value>
+  </data>
+  <data name="Faded ones aren't running right now: pick one to copy the instructions to run it in {0}." xml:space="preserve">
+    <value>灰色的现在没有运行：选一个，即可复制让 {0} 运行它的指令。</value>
+  </data>
+  <data name="Copied! Paste the instructions into {0}'s chat to run it (it isn't running right now)." xml:space="preserve">
+    <value>已复制！把指令粘贴到 {0} 的聊天里来运行它（它现在没有运行）。</value>
+  </data>
+  <data name="Copied! Paste the instructions into {0}'s chat to delete it." xml:space="preserve">
+    <value>已复制！把指令粘贴到 {0} 的聊天里来删除它。</value>
   </data>
 </root>
