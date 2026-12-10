@@ -6,8 +6,16 @@
 <main class="side">
     <LicenseBanner Compact />
     <Announcement Compact />
-    <AiPicker Compact />
-    <WorkbenchPanel Compact />
+    @if (workbenchFirst)
+    {
+        <WorkbenchPanel Compact />
+        <AiPicker Compact />
+    }
+    else
+    {
+        <AiPicker Compact />
+        <WorkbenchPanel Compact />
+    }
     <AskPanel Compact />
     <BitButton Variant="BitVariant.Text" IconName="@BitIconName.OpenInNewWindow" OnClick="Actions.OpenTabAsync">@L["Open the bit tab"]</BitButton>
 </main>

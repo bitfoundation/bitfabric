@@ -227,13 +227,14 @@ public static class IWorkbenchEndpointRouteBuilderExtensions
         /// </summary>
         private void MapCatalogEndpoints()
         {
-            endpoints.MapGet("api/boards", (IStringLocalizer<WorkbenchStrings> localizer) => Results.Json(WorkbenchBoardCatalog.Boards.Select(board => new
+            endpoints.MapGet("api/boards", (IStringLocalizer<WorkbenchStrings> localizer) => Results.Json(WorkbenchBoardCatalog.Groups.SelectMany(group => group.Boards).Select(board => new
             {
                 board.Id,
                 Page = WorkbenchUrls.Board(board.Id),
                 Title = localizer[board.TitleKey].Value,
                 Summary = localizer[board.SummaryKey].Value,
                 Kind = board.Kind.ToString().ToLowerInvariant(),
+                Group = localizer[WorkbenchBoardCatalog.TitleKeyOf(board.Kind)].Value,
                 board.IconName,
                 Date = board.Updated,
                 Version = board.Version is { } version ? new { version.Number, version.At, Note = localizer[version.NoteKey].Value } : null

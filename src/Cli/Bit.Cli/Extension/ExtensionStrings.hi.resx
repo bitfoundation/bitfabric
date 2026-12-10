@@ -256,12 +256,6 @@
   <data name="Ask {0} to start it" xml:space="preserve">
     <value>{0} से इसे शुरू करने को कहें</value>
   </data>
-  <data name="This folder" xml:space="preserve">
-    <value>यह फ़ोल्डर</value>
-  </data>
-  <data name="Running" xml:space="preserve">
-    <value>चल रहा है</value>
-  </data>
   <data name="Open in your browser" xml:space="preserve">
     <value>अपने ब्राउज़र में खोलें</value>
   </data>
@@ -273,9 +267,6 @@
   </data>
   <data name="Boards" xml:space="preserve">
     <value>बोर्ड</value>
-  </data>
-  <data name="{0} guides to how your project works, made by bit" xml:space="preserve">
-    <value>आपका प्रोजेक्ट कैसे काम करता है, इस पर bit की {0} गाइड</value>
   </data>
   <data name="A question waits for you" xml:space="preserve">
     <value>एक सवाल आपका इंतज़ार कर रहा है</value>
@@ -595,12 +586,6 @@
   <data name="your AI, mid-sentence" xml:space="preserve">
     <value>आपके AI</value>
   </data>
-  <data name="Not running" xml:space="preserve">
-    <value>नहीं चल रहा</value>
-  </data>
-  <data name="Copy its name" xml:space="preserve">
-    <value>नाम कॉपी करें</value>
-  </data>
   <data name="Open the board “{0}”" xml:space="preserve">
     <value>बोर्ड “{0}” खोलो</value>
   </data>
@@ -619,12 +604,6 @@
   <data name="Inside GitHub Copilot, already in VS Code" xml:space="preserve">
     <value>GitHub Copilot के अंदर, जो VS Code में पहले से है</value>
   </data>
-  <data name="Your AI starts it when you ask it to open a board or a page. Pick one to copy its name." xml:space="preserve">
-    <value>जब आप अपने AI से कोई बोर्ड या पेज खोलने को कहते हैं, तो वह इसे शुरू करता है। उसका नाम कॉपी करने के लिए कोई एक चुनें।</value>
-  </data>
-  <data name="Ask {1} to open it, and it starts the Workbench. bit copied “{0}”: paste it into {1}'s chat, like this:" xml:space="preserve">
-    <value>{1} से इसे खोलने को कहें, वह Workbench शुरू कर देगा। bit ने “{0}” कॉपी कर दिया है: इसे {1} की चैट में पेस्ट करें, ऐसे:</value>
-  </data>
   <data name="{0}'s chat is open" xml:space="preserve">
     <value>{0} की चैट खुली है</value>
   </data>
@@ -637,10 +616,52 @@
   <data name="An API key from any AI provider, models like DeepSeek, Qwen or Kimi, or one that runs on your computer, even offline. No Copilot plan needed." xml:space="preserve">
     <value>किसी भी AI प्रोवाइडर की API कुंजी, DeepSeek, Qwen या Kimi जैसे मॉडल, या आपके कंप्यूटर पर चलने वाला मॉडल, ऑफ़लाइन भी। Copilot प्लान की ज़रूरत नहीं।</value>
   </data>
-  <data name="Name copied. Ask {0} to open it." xml:space="preserve">
-    <value>नाम कॉपी हो गया। {0} से इसे खोलने को कहें।</value>
+  <data name="Search boards, pages and progress" xml:space="preserve">
+    <value>बोर्ड, पेज और प्रगति में खोजें</value>
   </data>
-  <data name="1 guide to how your project works, made by bit" xml:space="preserve">
-    <value>आपका प्रोजेक्ट कैसे काम करता है, इस पर bit की 1 गाइड</value>
+  <data name="Faded ones open through {0}: pick one to copy what to ask it." xml:space="preserve">
+    <value>फीके वाले {0} से खुलते हैं: एक चुनें, ताकि उससे जो कहना है वह कॉपी हो जाए।</value>
+  </data>
+  <data name="Copied. Paste it into {0}'s chat." xml:space="preserve">
+    <value>कॉपी हो गया। इसे {0} की चैट में पेस्ट करें।</value>
+  </data>
+  <data name="Show all {0}" xml:space="preserve">
+    <value>सभी {0} दिखाएँ</value>
+  </data>
+  <data name="Nothing matches “{0}”." xml:space="preserve">
+    <value>“{0}” से कुछ मेल नहीं खाता।</value>
+  </data>
+  <data name="Nothing here yet. The pages your AI designs and the boards it makes show up here." xml:space="preserve">
+    <value>अभी यहाँ कुछ नहीं है। आपका AI जो पेज डिज़ाइन करता है और जो बोर्ड बनाता है, वे यहाँ दिखते हैं।</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>ड्राफ़्ट</value>
+  </data>
+  <data name="In review" xml:space="preserve">
+    <value>रिव्यू में</value>
+  </data>
+  <data name="Built" xml:space="preserve">
+    <value>बन गया</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>मिटाएँ</value>
+  </data>
+  <data name="Delete “{0}”" xml:space="preserve">
+    <value>“{0}” मिटाएँ</value>
+  </data>
+  <data name="Delete the board “{0}”" xml:space="preserve">
+    <value>बोर्ड “{0}” मिटा दो</value>
+  </data>
+  <data name="Delete the page “{0}”" xml:space="preserve">
+    <value>पेज “{0}” मिटा दो</value>
+  </data>
+  <data name="Your AI deletes it" xml:space="preserve">
+    <value>आपका AI इसे मिटाता है</value>
+  </data>
+  <data name="bit copied what to ask: paste it into {0}'s chat and press Enter." xml:space="preserve">
+    <value>bit ने कॉपी कर दिया है कि क्या कहना है: इसे {0} की चैट में पेस्ट करें और Enter दबाएँ।</value>
+  </data>
+  <data name="2. Ask your AI" xml:space="preserve">
+    <value>2. अपने AI से पूछें</value>
   </data>
 </root>

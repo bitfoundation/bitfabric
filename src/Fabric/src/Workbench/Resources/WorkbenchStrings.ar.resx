@@ -4731,4 +4731,28 @@
     <data name="ShareReady" xml:space="preserve">
         <value>رابط منضدة العمل جاهز</value>
     </data>
+    <data name="SectionShowAll" xml:space="preserve">
+        <value>عرض الكل ({0})</value>
+    </data>
+    <data name="SectionShowFewer" xml:space="preserve">
+        <value>عرض أقل</value>
+    </data>
+    <data name="SearchAlsoIn" xml:space="preserve">
+        <value>أيضًا في {0}</value>
+    </data>
+    <data name="DeleteItem" xml:space="preserve">
+        <value>حذف «{0}»</value>
+    </data>
+    <data name="DeleteBoardPrompt" xml:space="preserve">
+        <value>احذف اللوحة «{0}»</value>
+    </data>
+    <data name="DeletePagePrompt" xml:space="preserve">
+        <value>احذف الصفحة «{0}»</value>
+    </data>
+    <data name="DeleteByAiTitle" xml:space="preserve">
+        <value>وكيلك هو من يحذفها</value>
+    </data>
+    <data name="DeleteByAiBody" xml:space="preserve">
+        <value>انسخ هذا إلى محادثة وكيلك واضغط Enter:</value>
+    </data>
 </root>

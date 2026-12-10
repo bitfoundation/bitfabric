@@ -1,36 +1,81 @@
-﻿using Microsoft.AspNetCore.Components;
+﻿using System.Globalization;
+using Bit.BlazorUI;
+using Microsoft.AspNetCore.Components;
 
 namespace Bit.Cli.Extension.Components.Parts;
 
+/// <summary>
+/// Every task, board and page of the project's Workbenches in one list, grouped as the Workbench groups them, with one search
+/// over all of them. Those of a Workbench that doesn't run look faded, and picking one copies what to ask the AI, which
+/// starts it (vscode-extension.md, Your Workbench).
+/// </summary>
 public partial class WorkbenchPanel
 {
     private static readonly TimeSpan refreshEvery = TimeSpan.FromSeconds(10);
 
+    private static readonly TimeSpan confirmFor = TimeSpan.FromSeconds(2);
+
+    /// <summary>How long a faded row says what was copied, once the dialog no longer shows.</summary>
+    private static readonly TimeSpan noteFor = TimeSpan.FromSeconds(6);
+
     private const string PagesPath = "/pages/";
     private const string BoardsPath = "/boards/";
     private const string ProgressPath = "/progress";
+    private const string StartKey = "start";
 
     [Inject] private WorkbenchFinder Finder { get; set; } = default!;
 
     [Inject] private CliServices Cli { get; set; } = default!;
 
-    private const string StartKey = "start";
-
-    private static readonly TimeSpan confirmFor = TimeSpan.FromSeconds(2);
-
-    /// <summary>How long a stopped Workbench's row says its name was copied, once its dialog no longer shows.</summary>
-    private static readonly TimeSpan noteFor = TimeSpan.FromSeconds(6);
+    /// <summary>Its number among the bit tab's steps; none where it leads the tab.</summary>
+    [Parameter] public int? Number { get; set; }
 
     private IReadOnlyList<RunningWorkbench>? workbenches;
 
     /// <summary>The project's Workbenches that bit saw run and that don't run now, with the boards and pages they had.</summary>
     private IReadOnlyList<KnownWorkbench> stopped = [];
 
+    private Section tasks = Section.Empty;
+    private Section boards = Section.Empty;
+    private Section pages = Section.Empty;
+
+    private string search = "";
+
+    /// <summary>The groups shown whole rather than their first few.</summary>
+    private readonly HashSet<string> opened = [];
+
     /// <summary>The row or button whose copy is confirmed for a moment.</summary>
     private string? copiedKey;
     private CancellationTokenSource? confirming;
 
     private readonly CancellationTokenSource stopping = new();
+
+    /// <summary>How many rows a group shows before "Show all"; a group only a little longer shows whole.</summary>
+    private int Few => Compact ? 3 : 5;
+
+    private bool Folds(Group group) => group.Entries.Count > Few + 2;
+
+    private bool IsSearching => string.IsNullOrWhiteSpace(search) is false;
+
+    /// <summary>The Workbench the section headers open: this folder's when it runs, else another that runs.</summary>
+    private RunningWorkbench? Primary => workbenches?.FirstOrDefault();
+
+    private bool HasFaded => boards.Entries.Concat(pages.Entries).Any(e => e.Running is null);
+
+    private bool IsEmpty => tasks.Count + boards.Count + pages.Count == 0;
+
+    private string AiName => Ai?.Name ?? L["your AI, mid-sentence"];
+
+    private string CopiedNote => Project.WorkbenchCopyNoteHidden ? L["Copied. Paste it into {0}'s chat.", AiName] : L["Copied"];
+
+    private string Title => Number is 2 && Compact is false ? L["2. Your Workbench"] : L["Your Workbench"];
+
+    private IEnumerable<(Section Section, string Kind, string Name, string Path)> Sections =>
+    [
+        (tasks, "tasks", L["Progress"], ProgressPath),
+        (boards, "boards", L["Boards"], BoardsPath),
+        (pages, "pages", L["Pages"], PagesPath)
+    ];
 
     protected override void OnAfterRender(bool firstRender)
     {
@@ -57,6 +102,7 @@ public partial class WorkbenchPanel
         {
             workbenches = await Finder.FindAsync(stopping.Token);
             stopped = Finder.Stopped(workbenches);
+            Build();
         }
         catch (Exception exp) when (exp is not OperationCanceledException)
         {
@@ -68,10 +114,90 @@ public partial class WorkbenchPanel
     }
 
     /// <summary>
-    /// Opens a page of a running Workbench in the browser. One that stopped since the last look gets what a stopped one
-    /// gets: its name copied for the user's AI, which starts it (vscode-extension.md, Your Workbench).
+    /// One list from every Workbench, this folder's first and the running before the stopped, so a board or a page two of them
+    /// have is taken from the first. Groups keep the order the Workbench lists them in.
     /// </summary>
-    private async Task Open(RunningWorkbench workbench, string path, string? name = null, string? ask = null)
+    private void Build()
+    {
+        List<(RunningWorkbench? Running, IReadOnlyList<WorkbenchBoard> Boards, IReadOnlyList<WorkbenchPage> Pages)> sources =
+        [
+            .. workbenches!.Where(w => w.IsThisFolder).Select(w => ((RunningWorkbench?)w, w.Boards, w.Pages)),
+            .. stopped.Where(k => k.IsThisFolder).Select(k => ((RunningWorkbench?)null, k.Boards, k.Pages)),
+            .. workbenches!.Where(w => w.IsThisFolder is false).Select(w => ((RunningWorkbench?)w, w.Boards, w.Pages)),
+            .. stopped.Where(k => k.IsThisFolder is false).Select(k => ((RunningWorkbench?)null, k.Boards, k.Pages))
+        ];
+
+        tasks = Section.Of("tasks", workbenches!
+            .SelectMany(w => TasksOf(w).Select(t => (Workbench: w, Task: t)))
+            .OrderByDescending(x => x.Task.NeedsYou > 0)
+            .ThenByDescending(x => x.Task.IsOpen)
+            .ThenByDescending(x => x.Task.UpdatedAt)
+            .Select(x => new Entry($"task:{x.Workbench.Url}:{x.Task.Id}", x.Task.Title, null, TaskState(x.Task),
+                                   x.Task.NeedsYou > 0 ? BitIconName.Ringer : x.Task.IsOpen ? BitIconName.Sync : BitIconName.CheckMark,
+                                   x.Workbench, x.Task.Page, L[AskIdeas.StartWorkbench], null, null, x.Task.NeedsYou > 0)));
+
+        boards = Section.Of("boards", sources
+            .SelectMany(s => s.Boards.Select(b => (s.Running, Board: b)))
+            .DistinctBy(x => x.Board.Id)
+            .Select(x => new Entry($"board:{x.Board.Id}", x.Board.Title, x.Board.Summary, x.Board.Version is { } version ? $"v{version.Number}" : null,
+                                   BitIconName.BulletedList, x.Running, BoardsPath + x.Board.Id, L["Open the board “{0}”", x.Board.Title], x.Board.Group,
+                                   x.Board.Kind is "guide" ? null : L["Delete the board “{0}”", x.Board.Title])));
+
+        pages = Section.Of("pages", sources
+            .SelectMany(s => s.Pages.Select(p => (s.Running, Page: p)))
+            .DistinctBy(x => x.Page.Key)
+            .Select(x => new Entry($"page:{x.Page.Key}", x.Page.Title, null, x.Page.StatusText is { } status ? L[status].Value : null,
+                                   BitIconName.Page, x.Running, PagesPath + x.Page.Key, L["Open the page “{0}”", x.Page.Title], x.Page.Group,
+                                   L["Delete the page “{0}”", x.Page.Title])));
+    }
+
+    /// <summary>The section's groups as they show: on a search, only what matches, in full; otherwise each group's first few, or all of it once opened.</summary>
+    private IEnumerable<(Group Group, IReadOnlyList<Entry> Shown)> Visible(Section section)
+    {
+        foreach (var group in section.Groups)
+        {
+            if (IsSearching)
+            {
+                var matches = group.Entries.Where(e => Matches(e, group)).ToList();
+
+                if (matches.Count > 0)
+                    yield return (group, matches);
+            }
+            else
+            {
+                yield return (group, Folds(group) is false || opened.Contains(group.Key) ? group.Entries : [.. group.Entries.Take(Few)]);
+            }
+        }
+    }
+
+    private bool Matches(Entry entry, Group group)
+    {
+        var compare = CultureInfo.CurrentCulture.CompareInfo;
+        const CompareOptions options = CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace;
+        var term = search.Trim();
+
+        return compare.IndexOf(entry.Title, term, options) >= 0
+               || (entry.Detail is { } detail && compare.IndexOf(detail, term, options) >= 0)
+               || (group.Title is { } title && compare.IndexOf(title, term, options) >= 0);
+    }
+
+    private bool NothingMatches => IsSearching && new[] { tasks, boards, pages }.All(s => Visible(s).Any() is false);
+
+    private void Toggle(Group group)
+    {
+        if (opened.Remove(group.Key) is false)
+        {
+            opened.Add(group.Key);
+        }
+    }
+
+    private Task Pick(Entry entry) => entry.Running is { } workbench ? Open(workbench, entry.Path, entry.Key, entry.Ask) : CopyAskAsync(entry.Key, entry.Ask);
+
+    /// <summary>
+    /// Opens a page of a running Workbench in the browser. One that stopped since the last look gets what a stopped one
+    /// gets: what to ask the user's AI, copied, since the AI starts it.
+    /// </summary>
+    private async Task Open(RunningWorkbench workbench, string path, string? key = null, string? ask = null)
     {
         if (await Finder.IsUpAsync(workbench.Url, stopping.Token))
         {
@@ -80,58 +206,22 @@ public partial class WorkbenchPanel
         }
 
         await RefreshAsync();
-
-        if (name is not null && ask is not null)
-        {
-            await CopyNameAsync(path, name, ask);
-        }
-        else
-        {
-            await CopyStartAsync();
-        }
+        await CopyAskAsync(key ?? StartKey, ask ?? L[AskIdeas.StartWorkbench]);
     }
 
-    private Task OpenBoard(RunningWorkbench workbench, WorkbenchBoard board) => Open(workbench, BoardsPath + board.Id, board.Title, AskToOpen(board));
+    private Task CopyStartAsync() => CopyAskAsync(StartKey, L[AskIdeas.StartWorkbench]);
 
-    private Task OpenPage(RunningWorkbench workbench, WorkbenchPage page) => Open(workbench, PagesPath + page.Key, page.Title, AskToOpen(page));
-
-    /// <summary>
-    /// The Workbenches in the order they show: this folder's first, running or not, then the others that run, then the
-    /// others that don't, which look dimmed (vscode-extension.md, Your Workbench).
-    /// </summary>
-    private IEnumerable<(RunningWorkbench? Running, KnownWorkbench? Stopped)> Shown =>
-    [
-        .. workbenches!.Where(w => w.IsThisFolder).Select(w => ((RunningWorkbench?)w, (KnownWorkbench?)null)),
-        .. stopped.Where(k => k.IsThisFolder).Select(k => ((RunningWorkbench?)null, (KnownWorkbench?)k)),
-        .. workbenches!.Where(w => w.IsThisFolder is false).Select(w => ((RunningWorkbench?)w, (KnownWorkbench?)null)),
-        .. stopped.Where(k => k.IsThisFolder is false).Select(k => ((RunningWorkbench?)null, (KnownWorkbench?)k))
-    ];
-
-    private static string KeyOf(KnownWorkbench workbench, string path) => workbench.WorkingTree + path;
-
-    private string AiName => Ai?.Name ?? L["your AI, mid-sentence"];
-
-    private string CopiedNote => Project.WorkbenchCopyNoteHidden ? L["Name copied. Ask {0} to open it.", AiName] : L["Copied"];
-
-    private Task CopyBoardAsync(KnownWorkbench workbench, WorkbenchBoard board) => CopyNameAsync(KeyOf(workbench, BoardsPath + board.Id), board.Title, AskToOpen(board));
-
-    private Task CopyPageAsync(KnownWorkbench workbench, WorkbenchPage page) => CopyNameAsync(KeyOf(workbench, PagesPath + page.Key), page.Title, AskToOpen(page));
-
-    private string AskToOpen(WorkbenchBoard board) => L["Open the board “{0}”", board.Title];
-
-    private string AskToOpen(WorkbenchPage page) => L["Open the page “{0}”", page.Title];
-
-    private async Task CopyNameAsync(string key, string name, string ask)
+    /// <summary>Copies what to ask the AI to delete a board or a page: bit changes none of the project's files itself.</summary>
+    private async Task DeleteAsync(Entry entry)
     {
-        await Actions.CopyForWorkbenchAsync(name, ask);
+        await Actions.CopyForWorkbenchAsync(entry.DeleteAsk!, AskNoteKind.Delete);
+        await ConfirmAsync(entry.Key);
+    }
+
+    private async Task CopyAskAsync(string key, string ask)
+    {
+        await Actions.CopyForWorkbenchAsync(ask);
         await ConfirmAsync(key);
-    }
-
-    private async Task CopyStartAsync()
-    {
-        var ask = L[AskIdeas.StartWorkbench].Value;
-        await Actions.CopyForWorkbenchAsync(ask, ask);
-        await ConfirmAsync(StartKey);
     }
 
     private async Task ConfirmAsync(string key)
@@ -152,12 +242,8 @@ public partial class WorkbenchPanel
     }
 
     /// <summary>This folder's tasks: a task is one session's, and a session works in one worktree. One that names no folder shows everywhere.</summary>
-    private List<WorkbenchTask> TasksOf(RunningWorkbench workbench) => [.. workbench.Tasks
-        .Where(t => t.WorkingTree is null ? workbench.IsThisFolder || workbenches!.Count == 1 : WorkbenchFinder.SameFolder(t.WorkingTree, Project.WorkingTree))
-        .OrderByDescending(t => t.NeedsYou > 0)
-        .ThenByDescending(t => t.IsOpen)
-        .ThenByDescending(t => t.UpdatedAt)
-        .Take(Compact ? 4 : 6)];
+    private IEnumerable<WorkbenchTask> TasksOf(RunningWorkbench workbench) => workbench.Tasks
+        .Where(t => t.WorkingTree is null ? workbench.IsThisFolder || workbenches!.Count == 1 : WorkbenchFinder.SameFolder(t.WorkingTree, Project.WorkingTree));
 
     private string TaskState(WorkbenchTask task) => task switch
     {
@@ -174,5 +260,26 @@ public partial class WorkbenchPanel
         stopping.Cancel();
         confirming?.Cancel();
         base.Dispose();
+    }
+
+    /// <summary>
+    /// A task, a board or a page as the list shows it. <see cref="Running"/> is the Workbench it opens on, null when its
+    /// Workbench doesn't run; <see cref="Ask"/> is what to ask the AI then, and <see cref="DeleteAsk"/> what to ask to delete it.
+    /// </summary>
+    private sealed record Entry(string Key, string Title, string? Detail, string? Meta, string IconName, RunningWorkbench? Running, string Path, string Ask, string? GroupTitle, string? DeleteAsk = null, bool Waits = false);
+
+    private sealed record Group(string Key, string? Title, IReadOnlyList<Entry> Entries);
+
+    private sealed record Section(IReadOnlyList<Group> Groups)
+    {
+        public static Section Empty { get; } = new([]);
+
+        public IEnumerable<Entry> Entries => Groups.SelectMany(g => g.Entries);
+
+        public int Count => Groups.Sum(g => g.Entries.Count);
+
+        /// <summary>The entries in their groups, in the order each group first shows up.</summary>
+        public static Section Of(string name, IEnumerable<Entry> entries)
+            => new([.. entries.GroupBy(e => e.GroupTitle ?? "").Select(g => new Group($"{name}:{g.Key}", g.Key.Length > 0 ? g.Key : null, [.. g]))]);
     }
 }

@@ -4731,4 +4731,28 @@
     <data name="ShareReady" xml:space="preserve">
         <value>वर्कबेंच का आपका लिंक तैयार है</value>
     </data>
+    <data name="SectionShowAll" xml:space="preserve">
+        <value>सभी {0} दिखाएँ</value>
+    </data>
+    <data name="SectionShowFewer" xml:space="preserve">
+        <value>कम दिखाएँ</value>
+    </data>
+    <data name="SearchAlsoIn" xml:space="preserve">
+        <value>{0} में भी</value>
+    </data>
+    <data name="DeleteItem" xml:space="preserve">
+        <value>“{0}” मिटाएँ</value>
+    </data>
+    <data name="DeleteBoardPrompt" xml:space="preserve">
+        <value>बोर्ड “{0}” मिटा दो</value>
+    </data>
+    <data name="DeletePagePrompt" xml:space="preserve">
+        <value>पेज “{0}” मिटा दो</value>
+    </data>
+    <data name="DeleteByAiTitle" xml:space="preserve">
+        <value>आपका एजेंट इसे मिटाता है</value>
+    </data>
+    <data name="DeleteByAiBody" xml:space="preserve">
+        <value>इसे कॉपी करके अपने एजेंट की चैट में डालें और Enter दबाएँ:</value>
+    </data>
 </root>

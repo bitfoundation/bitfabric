@@ -36,7 +36,7 @@ public class CatalogApiTests
         var boards = await Read(client, "api/boards");
         var english = CultureInfoManager.DefaultCulture;
 
-        Assert.AreSequenceEqual(WorkbenchBoardCatalog.Boards.Select(board => board.Id).ToArray(), boards.Select(board => (string)board!["id"]!).ToArray(), "Newest first, as /boards lists them.");
+        Assert.AreSequenceEqual(WorkbenchBoardCatalog.Groups.SelectMany(group => group.Boards).Select(board => board.Id).ToArray(), boards.Select(board => (string)board!["id"]!).ToArray(), "In their groups, as /boards lists them.");
 
         foreach (var board in WorkbenchBoardCatalog.Boards)
         {
@@ -47,6 +47,7 @@ public class CatalogApiTests
             Assert.AreEqual(Text(board.TitleKey, english), (string?)listed["title"]);
             Assert.AreEqual(Text(board.SummaryKey, english), (string?)listed["summary"]);
             Assert.AreEqual(board.Kind.ToString().ToLowerInvariant(), (string?)listed["kind"]);
+            Assert.AreEqual(Text(WorkbenchBoardCatalog.TitleKeyOf(board.Kind), english), (string?)listed["group"]);
             Assert.AreEqual(board.IconName, (string?)listed["iconName"]);
             Assert.AreEqual(board.Updated.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), (string?)listed["date"]);
             Assert.AreEqual(version.Number, (int)listed["version"]!["number"]!);

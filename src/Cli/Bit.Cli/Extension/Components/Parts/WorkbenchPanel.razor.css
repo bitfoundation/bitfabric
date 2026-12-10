@@ -1,4 +1,4 @@
-.workbenches header h2 {
+﻿.workbenches header h2 {
     margin: 0 0 0.25rem;
     font-size: 1.125rem;
     font-weight: 600;
@@ -12,106 +12,64 @@
 }
 
 .workbenches header p,
-.empty p {
+.empty p,
+.none {
     margin: 0 0 0.75rem;
     color: var(--bit-clr-fg-sec);
 }
 
-.workbench {
-    padding: 0.75rem 1rem;
-    border-radius: 6px;
-    background-color: var(--x-surface);
+.find {
+    margin-bottom: 1rem;
+}
+
+.compact .find {
     margin-bottom: 0.75rem;
 }
 
-.compact .workbench {
-    padding: 0.25rem 0;
-    background-color: transparent;
-}
-
-.workbench.stopped {
-    --bit-Icon-color: var(--bit-clr-fg-sec);
-}
-
-.workbench.stopped .name,
-.workbench.stopped .row-title,
-.workbench.stopped h3 {
+.legend {
+    margin: 0.375rem 0 0;
+    font-size: 0.9em;
     color: var(--bit-clr-fg-sec);
 }
 
-.workbench.stopped .row-title {
-    opacity: 0.85;
+.lists {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 2.5rem;
+    align-items: start;
 }
 
-.head {
+.wide .tasks,
+.wide .list:only-child {
+    grid-column: 1 / -1;
+}
+
+/* The tasks take the width of both columns, in two columns of their own, so each one's state stays next to it. */
+.wide .tasks .rows {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.5rem;
+}
+
+.compact .lists {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+
+.list {
+    min-width: 0;
+}
+
+.list-head {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    flex-wrap: wrap;
-}
-
-.name {
-    font-weight: 600;
-}
-
-.branch {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    color: var(--bit-clr-fg-sec);
-    font-size: 0.9em;
-}
-
-.state {
-    margin-inline-start: auto;
-    color: var(--bit-clr-suc);
-    font-size: 0.9em;
-}
-
-.tag {
-    font-size: 0.85em;
-    padding: 0 0.375rem;
-    border-radius: 999px;
-    color: var(--x-accent-text);
-    background-color: var(--x-accent-soft);
-}
-
-.links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1rem;
-    margin: 0.375rem 0 0.25rem;
-}
-
-.link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    padding: 0;
-    font: inherit;
-    font-size: 0.95em;
-    color: var(--x-accent-text);
-    background: none;
-    border: 0;
-    cursor: pointer;
-}
-
-.link:hover {
-    text-decoration: underline;
-}
-
-.link:focus-visible {
-    outline: 1px solid var(--bit-clr-pri-focus);
-}
-
-.guides {
-    margin-top: 0.5rem;
-    color: var(--bit-clr-fg-sec);
-    text-align: start;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid var(--bit-clr-brd-sec);
 }
 
 h3 {
-    margin: 0.5rem 0 0.125rem;
+    margin: 0;
     font-size: 0.85em;
     font-weight: 600;
     text-transform: uppercase;
@@ -120,7 +78,41 @@ h3 {
 }
 
 .count {
+    margin-inline-start: 0.25rem;
     font-weight: 400;
+    color: var(--bit-clr-fg-sec);
+}
+
+.open {
+    display: inline-flex;
+    margin-inline-start: auto;
+    padding: 0.125rem;
+    background: none;
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+    --bit-Icon-color: var(--x-accent-text);
+}
+
+.open:hover {
+    background-color: var(--x-hover);
+}
+
+.open:focus-visible,
+.row:focus-visible,
+.more:focus-visible {
+    outline: 1px solid var(--bit-clr-pri-focus);
+}
+
+.group {
+    margin-top: 0.625rem;
+}
+
+h4 {
+    margin: 0 0 0.125rem;
+    padding-inline-start: 0.375rem;
+    font-size: 0.9em;
+    font-weight: 600;
 }
 
 .rows {
@@ -143,15 +135,9 @@ h3 {
     border: 0;
     border-radius: 4px;
     cursor: pointer;
+    --bit-Icon-color: var(--x-accent-text);
 }
 
-.row:hover {
-    background-color: var(--x-hover);
-}
-
-.row:focus-visible {
-    outline: 1px solid var(--bit-clr-pri-focus);
-}
 
 .row-title {
     flex: 1;
@@ -167,18 +153,26 @@ h3 {
     white-space: nowrap;
 }
 
-.row ::deep .waits {
+.row.faded {
+    color: var(--bit-clr-fg-sec);
+    --bit-Icon-color: var(--bit-clr-fg-sec);
+}
+
+.row.faded .row-title,
+.row.faded .row-meta,
+.row.faded ::deep .icon {
+    opacity: 0.6;
+}
+
+.row ::deep .waits,
+.row-meta.waits {
+    --bit-Icon-color: var(--bit-clr-wrn);
     color: var(--bit-clr-wrn);
 }
 
-.state.off {
-    color: var(--bit-clr-fg-sec);
-}
-
-.stopped .hint {
-    margin: 0.375rem 0 0.25rem;
-    color: var(--bit-clr-fg-sec);
-    font-size: 0.95em;
+.row ::deep .copied {
+    --bit-Icon-color: var(--bit-clr-suc);
+    opacity: 1;
 }
 
 .row-note {
@@ -188,7 +182,64 @@ h3 {
     font-size: 0.9em;
 }
 
-.row ::deep .copied {
-    --bit-Icon-color: var(--bit-clr-suc);
-    color: var(--bit-clr-suc);
+.more {
+    padding: 0.125rem 0.375rem;
+    padding-inline-start: 1.875rem;
+    font: inherit;
+    font-size: 0.9em;
+    color: var(--x-accent-text);
+    background: none;
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.more:hover {
+    text-decoration: underline;
+}
+
+.item {
+    display: flex;
+    align-items: flex-start;
+    border-radius: 4px;
+}
+
+.item:hover {
+    background-color: var(--x-hover);
+}
+
+/* As tall as the row's first line with its padding, so the icon centers on the title whether or not a note wraps under it. */
+.delete {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    height: calc(1lh + 0.5rem);
+    padding: 0 0.375rem;
+    font: inherit;
+    line-height: inherit;
+    background: none;
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+    opacity: 0;
+    --bit-Icon-color: var(--bit-clr-fg-sec);
+}
+
+.item:hover .delete,
+.delete:focus-visible {
+    opacity: 1;
+}
+
+.delete:hover {
+    --bit-Icon-color: var(--bit-clr-err);
+}
+
+.delete:focus-visible {
+    outline: 1px solid var(--bit-clr-pri-focus);
+}
+
+/* In the side bar, a task's state goes under its title, which keeps its width. */
+.compact .tasks .row-meta {
+    flex-basis: 100%;
+    padding-inline-start: 1.5rem;
 }

@@ -5897,4 +5897,28 @@
     <data name="ShareReady" xml:space="preserve">
         <value>Din länk till arbetsbänken är klar</value>
     </data>
+    <data name="SectionShowAll" xml:space="preserve">
+        <value>Visa alla {0}</value>
+    </data>
+    <data name="SectionShowFewer" xml:space="preserve">
+        <value>Visa färre</value>
+    </data>
+    <data name="SearchAlsoIn" xml:space="preserve">
+        <value>Även i {0}</value>
+    </data>
+    <data name="DeleteItem" xml:space="preserve">
+        <value>Ta bort ”{0}”</value>
+    </data>
+    <data name="DeleteBoardPrompt" xml:space="preserve">
+        <value>Ta bort tavlan ”{0}”</value>
+    </data>
+    <data name="DeletePagePrompt" xml:space="preserve">
+        <value>Ta bort sidan ”{0}”</value>
+    </data>
+    <data name="DeleteByAiTitle" xml:space="preserve">
+        <value>Din agent tar bort den</value>
+    </data>
+    <data name="DeleteByAiBody" xml:space="preserve">
+        <value>Kopiera det här till din agents chatt och tryck på Enter:</value>
+    </data>
 </root>

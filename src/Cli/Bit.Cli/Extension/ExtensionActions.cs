@@ -17,15 +17,17 @@ public enum AskNoteKind
     /// <summary>A prompt to write as it is, such as running the app.</summary>
     Prompt,
 
-    /// <summary>What to ask for a board or a page of a Workbench that isn't running, whose name was copied.</summary>
-    Workbench
+    /// <summary>What to ask for a board or a page of a Workbench that isn't running, which was copied.</summary>
+    Workbench,
+
+    /// <summary>What to ask to delete a board or a page, which was copied: the AI deletes it.</summary>
+    Delete
 }
 
 /// <summary>What the user writes in their AI's chat themselves, which a dialog shows them: bit never types into it.</summary>
-/// <param name="Text">The words to write there, which the dialog can copy.</param>
-/// <param name="Copied">What bit already copied for the user, such as a board's name.</param>
+/// <param name="Text">The words to write there, which the dialog can copy; for a Workbench, bit copied them already.</param>
 /// <param name="ChatOpened">Whether the AI's chat opened, for the dialog to say so.</param>
-public sealed record AskNote(AskNoteKind Kind, string Text, string? Copied = null, bool ChatOpened = false);
+public sealed record AskNote(AskNoteKind Kind, string Text, bool ChatOpened = false);
 
 /// <summary>
 /// What the pages ask VS Code to do through the extension (See <see cref="VsCodeHost"/>), and what each one tells the user
@@ -135,16 +137,17 @@ public sealed class ExtensionActions(CliServices cli, VsCodeHost host, Extension
     }
 
     /// <summary>
-    /// Copies <paramref name="name"/>, a stopped Workbench's board or page, for the user's AI to open, and says so with
-    /// <paramref name="ask"/> as an example of what to write, until the user turns that note off.
+    /// Copies <paramref name="ask"/>, what to ask the user's AI for a board or a page, such as "Open the board “Payments”" for
+    /// one whose Workbench doesn't run or "Delete the board “Payments”", and says where to paste it, until the user turns that
+    /// note off.
     /// </summary>
-    public async Task CopyForWorkbenchAsync(string name, string ask)
+    public async Task CopyForWorkbenchAsync(string ask, AskNoteKind kind = AskNoteKind.Workbench)
     {
-        await CopyAsync(name);
+        await CopyAsync(ask);
 
         if (project.WorkbenchCopyNoteHidden is false)
         {
-            AskNoteShown?.Invoke(new(AskNoteKind.Workbench, ask, name));
+            AskNoteShown?.Invoke(new(kind, ask));
         }
     }
 

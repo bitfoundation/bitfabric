@@ -1,9 +1,13 @@
 ﻿using Bit.Cli.Infrastructure;
+using Microsoft.AspNetCore.Components;
 
 namespace Bit.Cli.Extension.Components.Parts;
 
 public partial class AskPanel
 {
+    /// <summary>Its number among the bit tab's steps, which is 2 where the Workbench leads the tab.</summary>
+    [Parameter] public int Number { get; set; } = 3;
+
     private int index;
 
     private AgentIdea Shown => AskIdeas.All[index];

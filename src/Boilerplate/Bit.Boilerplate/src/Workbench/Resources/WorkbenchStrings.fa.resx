@@ -5897,4 +5897,28 @@
     <data name="ShareReady" xml:space="preserve">
         <value>لینک میز کارتان آماده است</value>
     </data>
+    <data name="SectionShowAll" xml:space="preserve">
+        <value>نمایش هر {0} مورد</value>
+    </data>
+    <data name="SectionShowFewer" xml:space="preserve">
+        <value>نمایش کمتر</value>
+    </data>
+    <data name="SearchAlsoIn" xml:space="preserve">
+        <value>در {0} هم</value>
+    </data>
+    <data name="DeleteItem" xml:space="preserve">
+        <value>حذف «{0}»</value>
+    </data>
+    <data name="DeleteBoardPrompt" xml:space="preserve">
+        <value>تابلوی «{0}» را پاک کن</value>
+    </data>
+    <data name="DeletePagePrompt" xml:space="preserve">
+        <value>صفحه‌ی «{0}» را پاک کن</value>
+    </data>
+    <data name="DeleteByAiTitle" xml:space="preserve">
+        <value>حذف را عاملتان انجام می‌دهد</value>
+    </data>
+    <data name="DeleteByAiBody" xml:space="preserve">
+        <value>این را کپی کنید، در چت عاملتان بچسبانید و Enter را بزنید:</value>
+    </data>
 </root>

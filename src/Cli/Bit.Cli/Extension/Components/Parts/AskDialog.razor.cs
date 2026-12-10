@@ -1,6 +1,6 @@
 namespace Bit.Cli.Extension.Components.Parts;
 
-/// <summary>What to write in the AI's chat, after Ask opened it or a stopped Workbench's name was copied: bit never types there itself.</summary>
+/// <summary>What to write in the AI's chat, after Ask opened it or bit copied what to ask for a board or a page: bit never types there itself.</summary>
 public partial class AskDialog
 {
     private bool isOpen;
@@ -11,6 +11,7 @@ public partial class AskDialog
     private string Title => note switch
     {
         { Kind: AskNoteKind.Workbench } => L["Your Workbench isn't running"],
+        { Kind: AskNoteKind.Delete } => L["Your AI deletes it"],
         { ChatOpened: true } => L["{0}'s chat is open", AiName],
         _ => L["Write it in {0}'s chat", AiName]
     };

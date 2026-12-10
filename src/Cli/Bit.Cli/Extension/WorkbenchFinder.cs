@@ -14,7 +14,8 @@ public sealed record RunningWorkbench(string Url, string? WorkingTree, string? B
     public string Address => Url.Replace("http://", "", StringComparison.Ordinal);
 }
 
-public sealed record WorkbenchBoard(string Id, string Title, string? Summary, string? Kind, string? IconName, WorkbenchBoardVersion? Version);
+/// <summary>A board as a Workbench lists it, in its group, such as "Comparisons", named in the Workbench's language.</summary>
+public sealed record WorkbenchBoard(string Id, string Title, string? Summary, string? Kind, string? IconName, WorkbenchBoardVersion? Version, string? Group);
 
 public sealed record WorkbenchBoardVersion(int Number, DateTimeOffset? At, string? Note);
 
@@ -92,6 +93,13 @@ public sealed class WorkbenchFinder(CliServices cli, ExtensionProject project, H
             .OrderByDescending(w => w.IsThisFolder)
             .ThenBy(w => w.Name, StringComparer.OrdinalIgnoreCase)];
     }
+
+    /// <summary>
+    /// Whether the project has a Workbench running or one bit saw run, from the files alone, so the bit tab can put the
+    /// section first before it reads them.
+    /// </summary>
+    public bool HasAny()
+        => ReadRegistrations().Any(r => IsAlive(r.ProcessId) && SameFolder(r.GitCommonDir, project.GitCommonDirectory)) || Stopped([]).Count > 0;
 
     /// <summary>Whether the Workbench at <paramref name="url"/> still answers, before a page of it opens in the browser.</summary>
     public async Task<bool> IsUpAsync(string url, CancellationToken cancellationToken)
@@ -239,13 +247,16 @@ public sealed class WorkbenchFinder(CliServices cli, ExtensionProject project, H
 
     private static string? ProjectFolderOf(string workingTree) => Projects.ProjectKey.GitCommonDirectory(workingTree);
 
+    /// <summary>Reads one of the Workbench's answers, its titles and groups in the language of bit's pages.</summary>
     private async Task<T?> GetAsync<T>(string url, string path, CancellationToken cancellationToken)
     {
         try
         {
             using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
             timeout.CancelAfter(TimeSpan.FromSeconds(3));
-            using var response = await http.GetAsync($"{url.TrimEnd('/')}/{path}", timeout.Token);
+            using var request = new HttpRequestMessage(HttpMethod.Get, $"{url.TrimEnd('/')}/{path}");
+            request.Headers.AcceptLanguage.ParseAdd(ExtensionLanguage.Current);
+            using var response = await http.SendAsync(request, timeout.Token);
 
             return response.IsSuccessStatusCode ? await response.Content.ReadFromJsonAsync<T>(json, timeout.Token) : default;
         }

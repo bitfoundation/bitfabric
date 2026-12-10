@@ -4710,4 +4710,28 @@
     <data name="ShareReady" xml:space="preserve">
         <value>Dit link til arbejdsbænken er klar</value>
     </data>
+    <data name="SectionShowAll" xml:space="preserve">
+        <value>Vis alle {0}</value>
+    </data>
+    <data name="SectionShowFewer" xml:space="preserve">
+        <value>Vis færre</value>
+    </data>
+    <data name="SearchAlsoIn" xml:space="preserve">
+        <value>Også i {0}</value>
+    </data>
+    <data name="DeleteItem" xml:space="preserve">
+        <value>Slet “{0}”</value>
+    </data>
+    <data name="DeleteBoardPrompt" xml:space="preserve">
+        <value>Slet tavlen “{0}”</value>
+    </data>
+    <data name="DeletePagePrompt" xml:space="preserve">
+        <value>Slet siden “{0}”</value>
+    </data>
+    <data name="DeleteByAiTitle" xml:space="preserve">
+        <value>Din agent sletter den</value>
+    </data>
+    <data name="DeleteByAiBody" xml:space="preserve">
+        <value>Kopiér dette ind i din agents chat, og tryk på Enter:</value>
+    </data>
 </root>

@@ -14,10 +14,20 @@
 
     <LicenseBanner />
     <Announcement />
-    <IntroSlides />
-    <AiPicker />
-    <WorkbenchPanel />
-    <AskPanel />
+    @if (workbenchFirst)
+    {
+        <WorkbenchPanel />
+        <IntroSlides />
+        <AiPicker />
+        <AskPanel Number="2" />
+    }
+    else
+    {
+        <IntroSlides />
+        <AiPicker />
+        <WorkbenchPanel Number="2" />
+        <AskPanel />
+    }
     <SettingsPanel />
 </main>
 

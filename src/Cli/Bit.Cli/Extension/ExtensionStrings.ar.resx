@@ -256,12 +256,6 @@
   <data name="Ask {0} to start it" xml:space="preserve">
     <value>اطلب من {0} تشغيله</value>
   </data>
-  <data name="This folder" xml:space="preserve">
-    <value>هذا المجلد</value>
-  </data>
-  <data name="Running" xml:space="preserve">
-    <value>يعمل</value>
-  </data>
   <data name="Open in your browser" xml:space="preserve">
     <value>فتح في المتصفح</value>
   </data>
@@ -273,9 +267,6 @@
   </data>
   <data name="Boards" xml:space="preserve">
     <value>اللوحات</value>
-  </data>
-  <data name="{0} guides to how your project works, made by bit" xml:space="preserve">
-    <value>{0} من الأدلة التي كتبها bit عن طريقة عمل مشروعك</value>
   </data>
   <data name="A question waits for you" xml:space="preserve">
     <value>سؤال بانتظارك</value>
@@ -595,12 +586,6 @@
   <data name="your AI, mid-sentence" xml:space="preserve">
     <value>ذكائك الاصطناعي</value>
   </data>
-  <data name="Not running" xml:space="preserve">
-    <value>لا يعمل</value>
-  </data>
-  <data name="Copy its name" xml:space="preserve">
-    <value>انسخ اسمه</value>
-  </data>
   <data name="Open the board “{0}”" xml:space="preserve">
     <value>افتح اللوحة «{0}»</value>
   </data>
@@ -619,12 +604,6 @@
   <data name="Inside GitHub Copilot, already in VS Code" xml:space="preserve">
     <value>داخل GitHub Copilot، الموجود أصلًا في VS Code</value>
   </data>
-  <data name="Your AI starts it when you ask it to open a board or a page. Pick one to copy its name." xml:space="preserve">
-    <value>يشغّله ذكاؤك الاصطناعي حين تطلب منه أن يفتح لوحة أو صفحة. اختر واحدة لتنسخ اسمها.</value>
-  </data>
-  <data name="Ask {1} to open it, and it starts the Workbench. bit copied “{0}”: paste it into {1}'s chat, like this:" xml:space="preserve">
-    <value>اطلب من {1} أن يفتحه، فيشغّل Workbench. نسخ bit «{0}»: الصقه في محادثة {1}، هكذا:</value>
-  </data>
   <data name="{0}'s chat is open" xml:space="preserve">
     <value>محادثة {0} مفتوحة</value>
   </data>
@@ -637,10 +616,52 @@
   <data name="An API key from any AI provider, models like DeepSeek, Qwen or Kimi, or one that runs on your computer, even offline. No Copilot plan needed." xml:space="preserve">
     <value>مفتاح API من أي مزوّد ذكاء اصطناعي، أو نماذج مثل DeepSeek أو Qwen أو Kimi، أو نموذج يعمل على جهازك، حتى دون اتصال. لا حاجة إلى خطة Copilot.</value>
   </data>
-  <data name="Name copied. Ask {0} to open it." xml:space="preserve">
-    <value>نُسخ الاسم. اطلب من {0} أن يفتحه.</value>
+  <data name="Search boards, pages and progress" xml:space="preserve">
+    <value>ابحث في اللوحات والصفحات والتقدّم</value>
   </data>
-  <data name="1 guide to how your project works, made by bit" xml:space="preserve">
-    <value>دليل واحد كتبه bit عن طريقة عمل مشروعك</value>
+  <data name="Faded ones open through {0}: pick one to copy what to ask it." xml:space="preserve">
+    <value>الباهتة تُفتح عبر {0}: اختر واحدة لتنسخ ما تطلبه منه.</value>
+  </data>
+  <data name="Copied. Paste it into {0}'s chat." xml:space="preserve">
+    <value>تم النسخ. الصقه في محادثة {0}.</value>
+  </data>
+  <data name="Show all {0}" xml:space="preserve">
+    <value>عرض الكل ({0})</value>
+  </data>
+  <data name="Nothing matches “{0}”." xml:space="preserve">
+    <value>لا شيء يطابق «{0}».</value>
+  </data>
+  <data name="Nothing here yet. The pages your AI designs and the boards it makes show up here." xml:space="preserve">
+    <value>لا شيء هنا بعد. هنا تظهر الصفحات التي يصمّمها ذكاؤك الاصطناعي واللوحات التي يعدّها.</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>مسودة</value>
+  </data>
+  <data name="In review" xml:space="preserve">
+    <value>قيد المراجعة</value>
+  </data>
+  <data name="Built" xml:space="preserve">
+    <value>منفّذة</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="Delete “{0}”" xml:space="preserve">
+    <value>حذف «{0}»</value>
+  </data>
+  <data name="Delete the board “{0}”" xml:space="preserve">
+    <value>احذف اللوحة «{0}»</value>
+  </data>
+  <data name="Delete the page “{0}”" xml:space="preserve">
+    <value>احذف الصفحة «{0}»</value>
+  </data>
+  <data name="Your AI deletes it" xml:space="preserve">
+    <value>ذكاؤك الاصطناعي يحذفها</value>
+  </data>
+  <data name="bit copied what to ask: paste it into {0}'s chat and press Enter." xml:space="preserve">
+    <value>نسخ bit ما تطلبه: الصقه في محادثة {0} واضغط Enter.</value>
+  </data>
+  <data name="2. Ask your AI" xml:space="preserve">
+    <value>2. اسأل ذكاءك الاصطناعي</value>
   </data>
 </root>

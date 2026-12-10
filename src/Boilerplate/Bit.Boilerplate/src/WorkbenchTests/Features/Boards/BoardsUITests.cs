@@ -162,6 +162,35 @@ public class BoardsUITests : WorkbenchPageTest
     }
 
     [TestMethod, OnDesktops]
+    public async Task TheSidePanel_Should_FoldTheGuides_FindTheOtherSections_AndLeaveDeletingToTheAgent(WorkbenchSurface surface)
+    {
+        await OpenBoards("/payments");
+
+        var rows = SideList.Locator(".item-row");
+        var others = WorkbenchBoardCatalog.Boards.Count - Guides;
+
+        await Expect(rows).ToHaveCountAsync(others + 8, new() { Timeout = 10_000 });
+        await Press(SideList.Locator(".show-all"));
+        await Expect(rows).ToHaveCountAsync(others + Guides);
+        await Expect(SideList.Locator(".show-all")).ToHaveTextAsync(WorkbenchStrings.SectionShowFewer);
+
+        await Expect(SideList.Locator(".item-row:has(a[href='/boards/efcore']) .item-delete")).ToHaveCountAsync(0);
+        await Press(SideList.Locator(".item-row:has(a[href='/boards/payments']) .item-delete"));
+
+        var title = WorkbenchStrings.ResourceManager.GetString(WorkbenchBoardCatalog.Find("payments")!.TitleKey, CultureInfo.InvariantCulture)!;
+        var dialog = Page.GetByRole(AriaRole.Dialog);
+        await Expect(dialog).ToContainTextAsync(WorkbenchStrings.DeleteByAiTitle);
+        await Expect(dialog.Locator(".delete-prompt")).ToContainTextAsync(string.Format(CultureInfo.InvariantCulture, WorkbenchStrings.DeleteBoardPrompt, title));
+        await Press(dialog.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.GotIt }));
+        await Expect(dialog).ToBeHiddenAsync();
+
+        await SideList.GetByRole(AriaRole.Searchbox, new() { Name = WorkbenchStrings.SearchBoards }).FillAsync(WorkbenchStrings.ThemePageTitle);
+
+        await Expect(SideList.Locator(".group-title").Filter(new() { HasText = string.Format(CultureInfo.InvariantCulture, WorkbenchStrings.SearchAlsoIn, WorkbenchStrings.Pages) })).ToBeVisibleAsync();
+        await Expect(SideList.Locator("a.item[href^='/pages/theme']")).ToBeVisibleAsync();
+    }
+
+    [TestMethod, OnDesktops]
     public async Task AnUnknownBoard_Should_SaySoAndLeadBackToTheBoards(WorkbenchSurface surface)
     {
         await OpenBoards("/nothing-here");

@@ -243,11 +243,12 @@ public class ExtensionTests
         var answers = new Dictionary<string, string>
         {
             ["/api/workbench"] = $$"""{"workingTree":{{JsonSerializer.Serialize(clone)}},"processId":{{Environment.ProcessId}}}""",
-            ["/api/boards"] = """[{"id":"payments","title":"Payment providers","kind":"comparison","iconName":"Money","version":{"number":2,"at":"2026-12-08T10:00:00Z","note":"Fees read again"}}]""",
+            ["/api/boards"] = """[{"id":"payments","title":"Payment providers","kind":"comparison","group":"Comparisons","iconName":"Money","version":{"number":2,"at":"2026-12-08T10:00:00Z","note":"Fees read again"}}]""",
             ["/api/pages"] = """[{"key":"orders","title":"Orders","group":"Your app's pages","status":"inreview"}]""",
             ["/api/progress"] = $$"""[{"id":"a1","page":"/progress/a1","title":"Bookings page","status":"working","needsYou":1,"workingTree":{{JsonSerializer.Serialize(clone.Replace('\\', '/'))}}}]"""
         };
-        using var http = new HttpClient(new Answers(answers));
+        var workbenchAnswers = new Answers(answers);
+        using var http = new HttpClient(workbenchAnswers);
         var project = new ExtensionProject(host.Services, clone);
 
         var found = await new WorkbenchFinder(host.Services, project, http).FindAsync(TestContext.CancellationToken);
@@ -257,6 +258,8 @@ public class ExtensionTests
         Assert.IsTrue(workbench.IsThisFolder);
         Assert.AreEqual("main", workbench.Branch);
         Assert.AreEqual(2, workbench.Boards.Single().Version!.Number);
+        Assert.AreEqual("Comparisons", workbench.Boards.Single().Group, "A board comes in the group its Workbench lists it under.");
+        CollectionAssert.AreEqual(new[] { ExtensionLanguage.Current }, workbenchAnswers.Languages.ToArray(), "The Workbench answers in the pages' language.");
         Assert.AreEqual("In review", workbench.Pages.Single().StatusText);
         Assert.AreEqual(1, workbench.Tasks.Single().NeedsYou);
         Assert.IsFalse(File.Exists(Path.Combine(folder, "6032.json")), "The file of a Workbench whose process is gone is deleted.");
@@ -285,6 +288,7 @@ public class ExtensionTests
         var finder = new WorkbenchFinder(host.Services, project, http);
 
         Assert.IsEmpty(finder.Stopped([]), "Nothing is known before bit sees it run.");
+        Assert.IsTrue(finder.HasAny(), "One that runs leads the pages before bit has read it.");
         Assert.IsTrue(await finder.IsUpAsync("http://localhost:6031", TestContext.CancellationToken));
         var running = await finder.FindAsync(TestContext.CancellationToken);
         Assert.IsEmpty(finder.Stopped(running), "A Workbench that runs isn't listed as stopped too.");
@@ -296,6 +300,7 @@ public class ExtensionTests
         Assert.IsEmpty(await stopped.FindAsync(TestContext.CancellationToken));
         Assert.IsFalse(await stopped.IsUpAsync("http://localhost:6031", TestContext.CancellationToken), "A Workbench that stopped since the last look is caught before its page opens.");
         var known = stopped.Stopped([]).Single();
+        Assert.IsTrue(stopped.HasAny(), "One that ran before still leads the pages.");
         Assert.AreEqual("shop", known.Name);
         Assert.IsTrue(known.IsThisFolder);
         Assert.AreEqual("Payment providers", known.Boards.Single().Title);
@@ -306,6 +311,7 @@ public class ExtensionTests
         Assert.IsEmpty(fromTheWorktree.Stopped([]), "Another project's Workbench isn't listed: this folder has no git of the shop's.");
         Directory.Delete(clone, recursive: true);
         Assert.IsEmpty(stopped.Stopped([]), "The Workbench of a folder that's gone, such as a worktree removed after its merge, is forgotten.");
+        Assert.IsFalse(stopped.HasAny());
         Assert.IsEmpty(Directory.GetFiles(Path.Combine(folder, "known")));
     }
 
@@ -356,7 +362,7 @@ public class ExtensionTests
     }
 
     [TestMethod]
-    public async Task AStoppedWorkbenchsName_Should_BeCopiedWithANote_UntilTheUserTurnsTheNoteOff()
+    public async Task WhatToAskForAStoppedWorkbenchsBoard_Should_BeCopiedWithANote_UntilTheUserTurnsTheNoteOff()
     {
         using var host = new TestHost();
         var output = new LineWriter();
@@ -368,20 +374,26 @@ public class ExtensionTests
 
         async Task CopyAsync()
         {
-            var copying = actions.CopyForWorkbenchAsync("Payment providers", "Open the board “Payment providers”");
+            var copying = actions.CopyForWorkbenchAsync("Open the board “Payment providers”");
             var request = await AnswerAsync(output, vsCode, """{"copied":true}""");
             await copying;
 
             Assert.AreEqual("copy", request.GetProperty("method").GetString());
-            Assert.AreEqual("Payment providers", request.GetProperty("params").GetProperty("text").GetString(), "Only the name is copied.");
+            Assert.AreEqual("Open the board “Payment providers”", request.GetProperty("params").GetProperty("text").GetString(), "What to ask the AI is copied, not only the name.");
         }
 
         await CopyAsync();
-        Assert.AreEqual(new AskNote(AskNoteKind.Workbench, "Open the board “Payment providers”", "Payment providers"), notes.Single());
+        Assert.AreEqual(new AskNote(AskNoteKind.Workbench, "Open the board “Payment providers”"), notes.Single());
+
+        var deleting = actions.CopyForWorkbenchAsync("Delete the board “Payment providers”", AskNoteKind.Delete);
+        Assert.AreEqual("Delete the board “Payment providers”", (await AnswerAsync(output, vsCode, """{"copied":true}""")).GetProperty("params").GetProperty("text").GetString());
+        await deleting;
+        Assert.AreEqual(new AskNote(AskNoteKind.Delete, "Delete the board “Payment providers”"), notes[^1], "Deleting is the AI's: bit copies what to ask it.");
+        notes.Clear();
 
         project.WorkbenchCopyNoteHidden = true;
         await CopyAsync();
-        Assert.HasCount(1, notes, "Don't show this again holds.");
+        Assert.IsEmpty(notes, "Don't show this again holds.");
         Assert.IsTrue(CliSettings.Load(host.Environment).WorkbenchCopyNoteHidden, "It is kept on this computer, for every project.");
     }
 
@@ -504,8 +516,12 @@ public class ExtensionTests
 
     private sealed class Answers(Dictionary<string, string> answers) : HttpMessageHandler
     {
+        /// <summary>The languages bit asked the Workbench to answer in.</summary>
+        public HashSet<string> Languages { get; } = [];
+
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
+            Languages.UnionWith(request.Headers.AcceptLanguage.Select(language => language.Value));
             var found = request.RequestUri!.Port == 6031 && answers.TryGetValue(request.RequestUri.AbsolutePath, out var body);
 
             return Task.FromResult(found

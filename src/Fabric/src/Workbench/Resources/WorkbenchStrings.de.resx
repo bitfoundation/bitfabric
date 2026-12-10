@@ -4731,4 +4731,28 @@
     <data name="ShareReady" xml:space="preserve">
         <value>Ihr Link zur Werkbank ist bereit</value>
     </data>
+    <data name="SectionShowAll" xml:space="preserve">
+        <value>Alle {0} anzeigen</value>
+    </data>
+    <data name="SectionShowFewer" xml:space="preserve">
+        <value>Weniger anzeigen</value>
+    </data>
+    <data name="SearchAlsoIn" xml:space="preserve">
+        <value>Auch in {0}</value>
+    </data>
+    <data name="DeleteItem" xml:space="preserve">
+        <value>„{0}“ löschen</value>
+    </data>
+    <data name="DeleteBoardPrompt" xml:space="preserve">
+        <value>Lösche das Board „{0}“</value>
+    </data>
+    <data name="DeletePagePrompt" xml:space="preserve">
+        <value>Lösche die Seite „{0}“</value>
+    </data>
+    <data name="DeleteByAiTitle" xml:space="preserve">
+        <value>Ihr Agent löscht es</value>
+    </data>
+    <data name="DeleteByAiBody" xml:space="preserve">
+        <value>Kopieren Sie dies in den Chat Ihres Agenten und drücken Sie Enter:</value>
+    </data>
 </root>

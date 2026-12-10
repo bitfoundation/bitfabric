@@ -24,6 +24,7 @@ public static class WorkbenchPageCatalog
         new(Components.Pages.VsCodeExtension.VsCodeStandIn.WorkbenchSwitch, "Workbench",
         [
             new(Components.Pages.VsCodeExtension.VsCodeStandIn.WorkbenchRunning, "Running, and a worktree's stopped"),
+            new(Components.Pages.VsCodeExtension.VsCodeStandIn.WorkbenchBusy, "Months in: 20 boards, 50 pages, 5 tasks"),
             new(Components.Pages.VsCodeExtension.VsCodeStandIn.WorkbenchStopped, "Stopped, both seen running before"),
             new(Components.Pages.VsCodeExtension.VsCodeStandIn.WorkbenchNone, "Never ran")
         ]),

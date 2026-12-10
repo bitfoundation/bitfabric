@@ -6,11 +6,11 @@
         <div class="ask-note">
             @if (shown.Kind is AskNoteKind.Workbench)
             {
-                <p>
-                    @(shown.Copied == shown.Text
-                        ? L["Your AI starts it. bit copied what to ask: paste it into {0}'s chat and press Enter.", AiName]
-                        : L["Ask {1} to open it, and it starts the Workbench. bit copied “{0}”: paste it into {1}'s chat, like this:", shown.Copied ?? "", AiName])
-                </p>
+                <p>@L["Your AI starts it. bit copied what to ask: paste it into {0}'s chat and press Enter.", AiName]</p>
+            }
+            else if (shown.Kind is AskNoteKind.Delete)
+            {
+                <p>@L["bit copied what to ask: paste it into {0}'s chat and press Enter.", AiName]</p>
             }
             else
             {
@@ -23,7 +23,7 @@
                 <CopyButton Text="@shown.Text" />
             </div>
 
-            @if (shown.Kind is AskNoteKind.Workbench)
+            @if (shown.Kind is AskNoteKind.Workbench or AskNoteKind.Delete)
             {
                 <BitCheckbox Label="@L["Don't show this again"]" Value="Project.WorkbenchCopyNoteHidden" ValueChanged="HideWorkbenchNote" />
             }

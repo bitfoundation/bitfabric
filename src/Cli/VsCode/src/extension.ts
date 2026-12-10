@@ -48,22 +48,23 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
 
     context.subscriptions.push(server.onReady(sendState));
 
-    // The bit tab opens by itself once per project, the first time the window that has it is in front, and never again on its own.
-    const opened = `opened:${folder.toLowerCase()}`;
-    const openOnce = async () => {
-        if (!context.globalState.get<boolean>(opened)) {
-            await context.globalState.update(opened, true);
+    // The bit tab opens whenever a window of the project opens without it, once that window is in front: the user comes back to
+    // it for their Workbench. One VS Code restores stays as it is.
+    const openUnlessThere = () => {
+        const there = vscode.window.tabGroups.all.some(group => group.tabs.some(tab => tab.input instanceof vscode.TabInputWebview && tab.input.viewType.endsWith(tabViewType)));
+
+        if (!there) {
             pages!.openTab();
         }
     };
 
     if (vscode.window.state.focused) {
-        await openOnce();
+        openUnlessThere();
     } else {
-        const waiting = vscode.window.onDidChangeWindowState(async state => {
+        const waiting = vscode.window.onDidChangeWindowState(state => {
             if (state.focused) {
                 waiting.dispose();
-                await openOnce();
+                openUnlessThere();
             }
         });
         context.subscriptions.push(waiting);

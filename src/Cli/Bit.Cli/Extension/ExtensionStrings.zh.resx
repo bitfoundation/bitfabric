@@ -256,12 +256,6 @@
   <data name="Ask {0} to start it" xml:space="preserve">
     <value>让 {0} 启动它</value>
   </data>
-  <data name="This folder" xml:space="preserve">
-    <value>此文件夹</value>
-  </data>
-  <data name="Running" xml:space="preserve">
-    <value>运行中</value>
-  </data>
   <data name="Open in your browser" xml:space="preserve">
     <value>在浏览器中打开</value>
   </data>
@@ -273,9 +267,6 @@
   </data>
   <data name="Boards" xml:space="preserve">
     <value>看板</value>
-  </data>
-  <data name="{0} guides to how your project works, made by bit" xml:space="preserve">
-    <value>{0} 份 bit 编写的指南，介绍你的项目如何运作</value>
   </data>
   <data name="A question waits for you" xml:space="preserve">
     <value>有一个问题在等你回答</value>
@@ -595,12 +586,6 @@
   <data name="your AI, mid-sentence" xml:space="preserve">
     <value>你的 AI</value>
   </data>
-  <data name="Not running" xml:space="preserve">
-    <value>未运行</value>
-  </data>
-  <data name="Copy its name" xml:space="preserve">
-    <value>复制名称</value>
-  </data>
   <data name="Open the board “{0}”" xml:space="preserve">
     <value>打开看板“{0}”</value>
   </data>
@@ -619,12 +604,6 @@
   <data name="Inside GitHub Copilot, already in VS Code" xml:space="preserve">
     <value>在 GitHub Copilot 里，VS Code 已自带</value>
   </data>
-  <data name="Your AI starts it when you ask it to open a board or a page. Pick one to copy its name." xml:space="preserve">
-    <value>当你请 AI 打开一个看板或页面时，它就会启动它。选一个，复制它的名字。</value>
-  </data>
-  <data name="Ask {1} to open it, and it starts the Workbench. bit copied “{0}”: paste it into {1}'s chat, like this:" xml:space="preserve">
-    <value>请 {1} 打开它，它就会启动 Workbench。bit 已复制“{0}”：把它粘贴到 {1} 的聊天里，比如这样：</value>
-  </data>
   <data name="{0}'s chat is open" xml:space="preserve">
     <value>{0} 的聊天已打开</value>
   </data>
@@ -637,10 +616,52 @@
   <data name="An API key from any AI provider, models like DeepSeek, Qwen or Kimi, or one that runs on your computer, even offline. No Copilot plan needed." xml:space="preserve">
     <value>任意 AI 服务商的 API 密钥、DeepSeek、Qwen 或 Kimi 等模型，或在你电脑上运行的模型，离线也可以。无需 Copilot 套餐。</value>
   </data>
-  <data name="Name copied. Ask {0} to open it." xml:space="preserve">
-    <value>名字已复制。请 {0} 打开它。</value>
+  <data name="Search boards, pages and progress" xml:space="preserve">
+    <value>搜索看板、页面和进度</value>
   </data>
-  <data name="1 guide to how your project works, made by bit" xml:space="preserve">
-    <value>1 份 bit 编写的指南，介绍你的项目如何运作</value>
+  <data name="Faded ones open through {0}: pick one to copy what to ask it." xml:space="preserve">
+    <value>灰色的要通过 {0} 打开：选一个，即可复制要对它说的话。</value>
+  </data>
+  <data name="Copied. Paste it into {0}'s chat." xml:space="preserve">
+    <value>已复制。粘贴到 {0} 的聊天里。</value>
+  </data>
+  <data name="Show all {0}" xml:space="preserve">
+    <value>显示全部 {0} 个</value>
+  </data>
+  <data name="Nothing matches “{0}”." xml:space="preserve">
+    <value>没有与“{0}”匹配的内容。</value>
+  </data>
+  <data name="Nothing here yet. The pages your AI designs and the boards it makes show up here." xml:space="preserve">
+    <value>这里还没有内容。你的 AI 设计的页面和制作的看板会显示在这里。</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>草稿</value>
+  </data>
+  <data name="In review" xml:space="preserve">
+    <value>评审中</value>
+  </data>
+  <data name="Built" xml:space="preserve">
+    <value>已实现</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="Delete “{0}”" xml:space="preserve">
+    <value>删除“{0}”</value>
+  </data>
+  <data name="Delete the board “{0}”" xml:space="preserve">
+    <value>删除看板“{0}”</value>
+  </data>
+  <data name="Delete the page “{0}”" xml:space="preserve">
+    <value>删除页面“{0}”</value>
+  </data>
+  <data name="Your AI deletes it" xml:space="preserve">
+    <value>由你的 AI 删除</value>
+  </data>
+  <data name="bit copied what to ask: paste it into {0}'s chat and press Enter." xml:space="preserve">
+    <value>bit 已复制要说的话：把它粘贴到 {0} 的聊天里，然后按 Enter。</value>
+  </data>
+  <data name="2. Ask your AI" xml:space="preserve">
+    <value>2. 问问你的 AI</value>
   </data>
 </root>

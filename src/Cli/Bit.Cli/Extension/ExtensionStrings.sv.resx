@@ -256,12 +256,6 @@
   <data name="Ask {0} to start it" xml:space="preserve">
     <value>Be {0} att starta den</value>
   </data>
-  <data name="This folder" xml:space="preserve">
-    <value>Den här mappen</value>
-  </data>
-  <data name="Running" xml:space="preserve">
-    <value>Igång</value>
-  </data>
   <data name="Open in your browser" xml:space="preserve">
     <value>Öppna i din webbläsare</value>
   </data>
@@ -273,9 +267,6 @@
   </data>
   <data name="Boards" xml:space="preserve">
     <value>Tavlor</value>
-  </data>
-  <data name="{0} guides to how your project works, made by bit" xml:space="preserve">
-    <value>{0} guider från bit om hur ditt projekt fungerar</value>
   </data>
   <data name="A question waits for you" xml:space="preserve">
     <value>En fråga väntar på dig</value>
@@ -595,12 +586,6 @@
   <data name="your AI, mid-sentence" xml:space="preserve">
     <value>din AI</value>
   </data>
-  <data name="Not running" xml:space="preserve">
-    <value>Inte igång</value>
-  </data>
-  <data name="Copy its name" xml:space="preserve">
-    <value>Kopiera namnet</value>
-  </data>
   <data name="Open the board “{0}”" xml:space="preserve">
     <value>Öppna tavlan ”{0}”</value>
   </data>
@@ -619,12 +604,6 @@
   <data name="Inside GitHub Copilot, already in VS Code" xml:space="preserve">
     <value>I GitHub Copilot, som redan finns i VS Code</value>
   </data>
-  <data name="Your AI starts it when you ask it to open a board or a page. Pick one to copy its name." xml:space="preserve">
-    <value>Din AI startar den när du ber den öppna en tavla eller en sida. Välj en för att kopiera dess namn.</value>
-  </data>
-  <data name="Ask {1} to open it, and it starts the Workbench. bit copied “{0}”: paste it into {1}'s chat, like this:" xml:space="preserve">
-    <value>Be {1} öppna det, så startar den din Workbench. bit har kopierat ”{0}”: klistra in det i {1}s chatt, så här:</value>
-  </data>
   <data name="{0}'s chat is open" xml:space="preserve">
     <value>{0}s chatt är öppen</value>
   </data>
@@ -637,10 +616,52 @@
   <data name="An API key from any AI provider, models like DeepSeek, Qwen or Kimi, or one that runs on your computer, even offline. No Copilot plan needed." xml:space="preserve">
     <value>En API-nyckel från valfri AI-leverantör, modeller som DeepSeek, Qwen eller Kimi, eller en som körs på din dator, även offline. Ingen Copilot-plan behövs.</value>
   </data>
-  <data name="Name copied. Ask {0} to open it." xml:space="preserve">
-    <value>Namnet är kopierat. Be {0} öppna det.</value>
+  <data name="Search boards, pages and progress" xml:space="preserve">
+    <value>Sök bland tavlor, sidor och förlopp</value>
   </data>
-  <data name="1 guide to how your project works, made by bit" xml:space="preserve">
-    <value>1 guide från bit om hur ditt projekt fungerar</value>
+  <data name="Faded ones open through {0}: pick one to copy what to ask it." xml:space="preserve">
+    <value>Bleka öppnar du via {0}: välj en för att kopiera vad du ska be om.</value>
+  </data>
+  <data name="Copied. Paste it into {0}'s chat." xml:space="preserve">
+    <value>Kopierat. Klistra in det i {0}s chatt.</value>
+  </data>
+  <data name="Show all {0}" xml:space="preserve">
+    <value>Visa alla {0}</value>
+  </data>
+  <data name="Nothing matches “{0}”." xml:space="preserve">
+    <value>Inget matchar ”{0}”.</value>
+  </data>
+  <data name="Nothing here yet. The pages your AI designs and the boards it makes show up here." xml:space="preserve">
+    <value>Inget här än. Sidorna din AI designar och tavlorna den gör visas här.</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>Utkast</value>
+  </data>
+  <data name="In review" xml:space="preserve">
+    <value>Under granskning</value>
+  </data>
+  <data name="Built" xml:space="preserve">
+    <value>Inbyggd</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Ta bort</value>
+  </data>
+  <data name="Delete “{0}”" xml:space="preserve">
+    <value>Ta bort ”{0}”</value>
+  </data>
+  <data name="Delete the board “{0}”" xml:space="preserve">
+    <value>Ta bort tavlan ”{0}”</value>
+  </data>
+  <data name="Delete the page “{0}”" xml:space="preserve">
+    <value>Ta bort sidan ”{0}”</value>
+  </data>
+  <data name="Your AI deletes it" xml:space="preserve">
+    <value>Din AI tar bort den</value>
+  </data>
+  <data name="bit copied what to ask: paste it into {0}'s chat and press Enter." xml:space="preserve">
+    <value>bit har kopierat vad du ska be om: klistra in det i {0}s chatt och tryck på Enter.</value>
+  </data>
+  <data name="2. Ask your AI" xml:space="preserve">
+    <value>2. Fråga din AI</value>
   </data>
 </root>

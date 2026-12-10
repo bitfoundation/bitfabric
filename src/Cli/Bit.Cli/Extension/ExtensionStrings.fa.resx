@@ -256,12 +256,6 @@
   <data name="Ask {0} to start it" xml:space="preserve">
     <value>از {0} بخواهید اجرایش کند</value>
   </data>
-  <data name="This folder" xml:space="preserve">
-    <value>همین پوشه</value>
-  </data>
-  <data name="Running" xml:space="preserve">
-    <value>در حال اجرا</value>
-  </data>
   <data name="Open in your browser" xml:space="preserve">
     <value>باز کردن در مرورگر</value>
   </data>
@@ -273,9 +267,6 @@
   </data>
   <data name="Boards" xml:space="preserve">
     <value>بوردها</value>
-  </data>
-  <data name="{0} guides to how your project works, made by bit" xml:space="preserve">
-    <value>{0} راهنما از bit درباره‌ی اینکه پروژه‌تان چطور کار می‌کند</value>
   </data>
   <data name="A question waits for you" xml:space="preserve">
     <value>یک سؤال منتظر شماست</value>
@@ -595,12 +586,6 @@
   <data name="your AI, mid-sentence" xml:space="preserve">
     <value>AI شما</value>
   </data>
-  <data name="Not running" xml:space="preserve">
-    <value>در حال اجرا نیست</value>
-  </data>
-  <data name="Copy its name" xml:space="preserve">
-    <value>کپی اسم</value>
-  </data>
   <data name="Open the board “{0}”" xml:space="preserve">
     <value>بورد «{0}» رو باز کن</value>
   </data>
@@ -619,12 +604,6 @@
   <data name="Inside GitHub Copilot, already in VS Code" xml:space="preserve">
     <value>داخل GitHub Copilot، که از قبل در VS Code هست</value>
   </data>
-  <data name="Your AI starts it when you ask it to open a board or a page. Pick one to copy its name." xml:space="preserve">
-    <value>AI شما وقتی از او بخواهید یک بورد یا صفحه را باز کند، اجرایش می‌کند. یکی را انتخاب کنید تا اسمش کپی شود.</value>
-  </data>
-  <data name="Ask {1} to open it, and it starts the Workbench. bit copied “{0}”: paste it into {1}'s chat, like this:" xml:space="preserve">
-    <value>از {1} بخواهید بازش کند تا Workbench را اجرا کند. bit «{0}» را کپی کرد: آن را در چت {1} بچسبانید، مثلاً این‌طور:</value>
-  </data>
   <data name="{0}'s chat is open" xml:space="preserve">
     <value>چت {0} باز است</value>
   </data>
@@ -637,10 +616,52 @@
   <data name="An API key from any AI provider, models like DeepSeek, Qwen or Kimi, or one that runs on your computer, even offline. No Copilot plan needed." xml:space="preserve">
     <value>کلید API هر سرویس‌دهنده‌ی AI، مدل‌هایی مثل DeepSeek، Qwen یا Kimi، یا مدلی که روی کامپیوتر خودتان اجرا می‌شود، حتی آفلاین. پلن Copilot لازم نیست.</value>
   </data>
-  <data name="Name copied. Ask {0} to open it." xml:space="preserve">
-    <value>اسمش کپی شد. از {0} بخواهید بازش کند.</value>
+  <data name="Search boards, pages and progress" xml:space="preserve">
+    <value>جست‌وجو در بوردها، صفحه‌ها و پیشرفت کارها</value>
   </data>
-  <data name="1 guide to how your project works, made by bit" xml:space="preserve">
-    <value>یک راهنما از bit درباره‌ی اینکه پروژه‌تان چطور کار می‌کند</value>
+  <data name="Faded ones open through {0}: pick one to copy what to ask it." xml:space="preserve">
+    <value>کم‌رنگ‌ها با {0} باز می‌شوند: یکی را انتخاب کنید تا متنی که باید از او بخواهید کپی شود.</value>
+  </data>
+  <data name="Copied. Paste it into {0}'s chat." xml:space="preserve">
+    <value>کپی شد. آن را در چت {0} بچسبانید.</value>
+  </data>
+  <data name="Show all {0}" xml:space="preserve">
+    <value>نمایش هر {0} مورد</value>
+  </data>
+  <data name="Nothing matches “{0}”." xml:space="preserve">
+    <value>چیزی با «{0}» پیدا نشد.</value>
+  </data>
+  <data name="Nothing here yet. The pages your AI designs and the boards it makes show up here." xml:space="preserve">
+    <value>هنوز چیزی اینجا نیست. صفحه‌هایی که AI شما طراحی می‌کند و بوردهایی که می‌سازد اینجا نشان داده می‌شوند.</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>پیش‌نویس</value>
+  </data>
+  <data name="In review" xml:space="preserve">
+    <value>در حال بازبینی</value>
+  </data>
+  <data name="Built" xml:space="preserve">
+    <value>ساخته‌شده</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="Delete “{0}”" xml:space="preserve">
+    <value>حذف «{0}»</value>
+  </data>
+  <data name="Delete the board “{0}”" xml:space="preserve">
+    <value>بورد «{0}» رو پاک کن</value>
+  </data>
+  <data name="Delete the page “{0}”" xml:space="preserve">
+    <value>صفحه‌ی «{0}» رو پاک کن</value>
+  </data>
+  <data name="Your AI deletes it" xml:space="preserve">
+    <value>حذف را AI شما انجام می‌دهد</value>
+  </data>
+  <data name="bit copied what to ask: paste it into {0}'s chat and press Enter." xml:space="preserve">
+    <value>bit متنی را که باید بخواهید کپی کرد: آن را در چت {0} بچسبانید و Enter را بزنید.</value>
+  </data>
+  <data name="2. Ask your AI" xml:space="preserve">
+    <value>2. از AI خود بپرسید</value>
   </data>
 </root>
