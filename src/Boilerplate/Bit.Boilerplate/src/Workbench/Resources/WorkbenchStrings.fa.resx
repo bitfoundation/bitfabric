@@ -444,12 +444,15 @@
     <data name="PosStore" xml:space="preserve">
         <value>شعبه</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="CategoryDataAndMaps" xml:space="preserve">
         <value>داده و نقشه</value>
     </data>
+    <!--#endif-->
     <data name="BuildingsTitle" xml:space="preserve">
         <value>ساختمان‌ها</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsDescription" xml:space="preserve">
         <value>جدول داده و نقشه‌ای که با هم هماهنگ‌اند. روی نقشه دوبار کلیک کنید تا ساختمان اضافه شود، یکی را انتخاب کنید و Delete بزنید تا حذف شود. قابلیت‌های پیشرفته نقشه هم هست، مثل محدود کردن جاهایی که می‌شود نقطه انتخاب کرد.</value>
     </data>
@@ -468,9 +471,11 @@
     <data name="BuildingsListView" xml:space="preserve">
         <value>فهرست</value>
     </data>
+    <!--#endif-->
     <data name="BuildingsMapView" xml:space="preserve">
         <value>نقشه</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsFailedTitle" xml:space="preserve">
         <value>ساختمان‌ها بارگذاری نشدند</value>
     </data>
@@ -552,12 +557,14 @@
     <data name="BuildingsYearInvalid" xml:space="preserve">
         <value>سالی بین ۱۰۰۰ و امسال وارد کنید.</value>
     </data>
+    <!--#endif-->
     <data name="Cancel" xml:space="preserve">
         <value>انصراف</value>
     </data>
     <data name="Save" xml:space="preserve">
         <value>ذخیره</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingTypeMuseum" xml:space="preserve">
         <value>موزه</value>
     </data>
@@ -621,6 +628,7 @@
     <data name="ProvinceLimburg" xml:space="preserve">
         <value>لیمبورخ</value>
     </data>
+    <!--#endif-->
     <data name="HomeEyebrow" xml:space="preserve">
         <value>بخشی از پروژه شما</value>
     </data>
@@ -685,7 +693,7 @@
         <value>یک قدم جلوتر با bitplatform</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>با صفحه‌های آماده‌ای مثل نقشه ساختمان‌ها، برنامه‌ریز شیفت و صفحه تنظیمات خود برنامه‌تان شروع می‌شود. هرچه به کارتان می‌آید را بردارید، از بقیه یاد بگیرید و صفحه‌های خودتان را کنارشان اضافه کنید.</value>
+        <value>با صفحه‌های آماده‌ای مثل پوسته و کامپوننت‌های برنامه‌تان و صفحه تنظیمات خود آن شروع می‌شود. هرچه به کارتان می‌آید را بردارید، از بقیه یاد بگیرید و صفحه‌های خودتان را کنارشان اضافه کنید.</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>بی‌خطر برای آزمودن</value>
@@ -723,9 +731,11 @@
     <data name="HomeFooter" xml:space="preserve">
         <value>میز کار بخشی از هر پروژه‌ای است که از قالب پروژه bit ساخته می‌شود و فقط روی سیستم شما اجرا می‌شود، مگر خودتان بخواهید منتشرش کنید.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsCaption" xml:space="preserve">
         <value>ساختمان‌ها، روی یک نقشه</value>
     </data>
+    <!--#endif-->
     <data name="Backdrop" xml:space="preserve">
         <value>پس‌زمینه</value>
     </data>
@@ -1635,6 +1645,7 @@
     <data name="PosStaffJulia" xml:space="preserve">
         <value>ژیلا</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="CategoryPlanning" xml:space="preserve">
         <value>برنامه‌ریزی</value>
     </data>
@@ -1647,9 +1658,11 @@
     <data name="ShiftsCaption" xml:space="preserve">
         <value>برنامه هفته در چند دقیقه</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsHeading" xml:space="preserve">
         <value>برنامه کاری کارکنان</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsSummary" xml:space="preserve">
         <value>{0} شیفت و {1} ساعت در این هفته</value>
     </data>
@@ -1659,15 +1672,18 @@
     <data name="ShiftsRoleLead" xml:space="preserve">
         <value>سرشیفت</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsRoleBarista" xml:space="preserve">
         <value>باریستا</value>
     </data>
     <data name="ShiftsRoleBaker" xml:space="preserve">
         <value>نانوا</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsRoleCashier" xml:space="preserve">
         <value>صندوق‌دار</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsOpening" xml:space="preserve">
         <value>شروع روز</value>
     </data>
@@ -1680,12 +1696,14 @@
     <data name="ShiftsClosing" xml:space="preserve">
         <value>پایان روز</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsStocktake" xml:space="preserve">
         <value>انبارگردانی، کافه تعطیل</value>
     </data>
     <data name="ShiftsTimeOff" xml:space="preserve">
         <value>مرخصی</value>
     </data>
+    <!--#endif-->
     <data name="HomeCtaTitle" xml:space="preserve">
         <value>صفحه بعدی شما از این‌جا شروع می‌شود</value>
     </data>
@@ -1725,6 +1743,7 @@
     <data name="NavShowcases" xml:space="preserve">
         <value>نمونه‌ها</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsAddTitle" xml:space="preserve">
         <value>شیفت جدید</value>
     </data>
@@ -1770,18 +1789,21 @@
     <data name="ShiftsAllRoles" xml:space="preserve">
         <value>همه نقش‌ها</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyCustomizeTitle" xml:space="preserve">
         <value>خود میز کار را با هوش مصنوعی شخصی کنید</value>
     </data>
     <data name="HomeWhyCustomizeText" xml:space="preserve">
         <value>می‌توانید خود این ابزار را هم تغییر دهید، نه فقط صفحه‌هایش را. از عامل هوش مصنوعی‌تان بخواهید امکانات میز کار را تغییر دهد یا ابزارها، دستگاه‌ها و حالت‌هایی را که تیمتان لازم دارد اضافه کند.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsNoStaff" xml:space="preserve">
         <value>هیچ‌کس</value>
     </data>
     <data name="ShiftsNoRoles" xml:space="preserve">
         <value>هیچ نقشی</value>
     </data>
+    <!--#endif-->
     <data name="SignedInAs" xml:space="preserve">
         <value>واردشده با</value>
     </data>
@@ -2157,6 +2179,7 @@
     <data name="BuildingsVariantTable" xml:space="preserve">
         <value>جدول</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsVariantCards" xml:space="preserve">
         <value>کارت‌ها</value>
     </data>
@@ -2181,6 +2204,7 @@
     <data name="BuildingsNamesLong" xml:space="preserve">
         <value>خیلی بلند</value>
     </data>
+    <!--#endif-->
     <data name="Width" xml:space="preserve">
         <value>عرض</value>
     </data>
@@ -2262,6 +2286,7 @@
     <data name="NoCommentsYet" xml:space="preserve">
         <value>هنوز نظری نیست.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleFlowBuildings" xml:space="preserve">
         <value>افزودن ساختمان</value>
     </data>
@@ -2274,6 +2299,7 @@
     <data name="SampleFlowBuildingsMap" xml:space="preserve">
         <value>«نقشه» همان ساختمان‌ها را روی نقشهٔ هلند نشان می‌دهد.</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyLiveTitle" xml:space="preserve">
         <value>بازبینی زنده با عامل هوش مصنوعی‌تان</value>
     </data>
@@ -2568,9 +2594,11 @@
     <data name="AccentRose" xml:space="preserve">
         <value>صورتی</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsViewSwitch" xml:space="preserve">
         <value>نمایش ساختمان‌ها به صورت</value>
     </data>
+    <!--#endif-->
     <data name="CopyFailed" xml:space="preserve">
         <value>مرورگر اجازهٔ کپی نداد. متن را انتخاب کنید و خودتان کپی کنید.</value>
     </data>
@@ -4602,6 +4630,12 @@
     <data name="ProgressSamplesVisitorText" xml:space="preserve">
         <value>کارهای عامل‌های این میز کار فقط روی همان کامپیوتری دیده می‌شوند که میز کار روی آن اجرا شده. این نمونه‌ها نشان می‌دهند آنجا چه می‌بینید.</value>
     </data>
+    <data name="ProgressEmptyText" xml:space="preserve">
+        <value>هنوز کاری نیست. وقتی عاملی روی کار طولانی‌ای مثل یک استقرار یا یک قابلیت جدید کار کند، مرحله‌ها و سؤال‌هایش از شما اینجا نشان داده می‌شود.</value>
+    </data>
+    <data name="ProgressVisitorText" xml:space="preserve">
+        <value>کارهای عامل‌ها فقط روی کامپیوتری نشان داده می‌شود که این میز کار روی آن اجرا می‌شود، و به بازبین‌هایی که دعوت کرده است.</value>
+    </data>
     <data name="ProgressGroupNeedsYou" xml:space="preserve">
         <value>منتظر شما</value>
     </data>
@@ -4881,6 +4915,7 @@
     <data name="TimeHoursAgo" xml:space="preserve">
         <value>{0} ساعت پیش</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleDeployTitle" xml:space="preserve">
         <value>استقرار روی محیط‌های Test و Production</value>
     </data>
@@ -5067,6 +5102,7 @@
     <data name="SampleFixFeed3" xml:space="preserve">
         <value>merge و منتشر شد. Production به‌روز است.</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyProgressTitle" xml:space="preserve">
         <value>کارهای طولانی را دنبال کنید، با یک کلیک جواب بدهید</value>
     </data>
@@ -5106,6 +5142,7 @@
     <data name="ProgressReport" xml:space="preserve">
         <value>گزارش</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleFixReport" xml:space="preserve">
         <value>**علت:** گزارش، فروش‌ها را بر اساس روزِ سرور دسته می‌کرد که با UTC کار می‌کند، پس بازپرداختی که بعد از نیمه‌شب در فروشگاه انجام می‌شد به روز قبل می‌رفت.
 
@@ -5117,6 +5154,7 @@
 | بازپرداخت بعد از نیمه‌شب روی Test | در روز درست |
 | Production بعد از merge | به‌روز شد |</value>
     </data>
+    <!--#endif-->
     <data name="Boards" xml:space="preserve">
         <value>تابلوها</value>
     </data>
@@ -5177,6 +5215,7 @@
     <data name="DeployBoardVersion1" xml:space="preserve">
         <value>نسخهٔ اول: از تغییرات شما تا کاربرانتان، کشیده‌شده برای همین پروژه.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="PaymentsBoardTitle" xml:space="preserve">
         <value>دریافت پرداخت</value>
     </data>
@@ -5189,6 +5228,7 @@
     <data name="PaymentsBoardVersion2" xml:space="preserve">
         <value>یک Checkbox روی هر سرویس پرداخت و دکمهٔ «ثبت» اضافه شد، چون خواستید انتخاب کنید کدام‌ها راه‌اندازی شوند.</value>
     </data>
+    <!--#endif-->
     <data name="HomeBoardsTitle" xml:space="preserve">
         <value>تابلو، به‌جای دیوار متن</value>
     </data>
@@ -5568,7 +5608,7 @@
         <value>یک قدم جلوتر</value>
     </data>
     <data name="HomeCardHeadStartText" xml:space="preserve">
-        <value>صفحه‌های آماده برای استفاده یا یاد گرفتن، مثل نقشه ساختمان‌ها و برنامه‌ریز شیفت.</value>
+        <value>صفحه‌های آماده برای استفاده یا یاد گرفتن، مثل پوسته و کامپوننت‌های برنامه‌تان و صفحه تنظیماتش.</value>
     </data>
     <data name="HomeCardSafeTitle" xml:space="preserve">
         <value>بی‌خطر برای امتحان</value>
@@ -5603,6 +5643,7 @@
     <data name="ZoomOut" xml:space="preserve">
         <value>کوچک‌تر</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AddBuildingBoardSummary" xml:space="preserve">
         <value>از فهرست تا فرم و نقشه: صفحهٔ ساختمان‌ها، قدم به قدم.</value>
     </data>
@@ -5612,6 +5653,7 @@
     <data name="AddBuildingBoardLead" xml:space="preserve">
         <value>کسی چطور یک ساختمان شاخص اضافه می‌کند، روی خود صفحه.</value>
     </data>
+    <!--#endif-->
     <data name="ShareTitle" xml:space="preserve">
         <value>اشتراک‌گذاری میز کار</value>
     </data>

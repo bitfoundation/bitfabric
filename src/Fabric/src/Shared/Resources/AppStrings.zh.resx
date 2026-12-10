@@ -11797,6 +11797,18 @@
   <data name="LicenseProjectAlreadyLicensed" xml:space="preserve">
     <value>此项目已经有许可证。</value>
   </data>
+  <data name="FreeLicenses" xml:space="preserve">
+    <value>免费许可证</value>
+  </data>
+  <data name="LicenseFreeLicenseUsed" xml:space="preserve">
+    <value>您账户的免费许可证已被另一个项目使用。此项目的许可证包含在专业版套餐中。</value>
+  </data>
+  <data name="LicenseFreeLicensesUsed" xml:space="preserve">
+    <value>您账户的 {0} 个免费许可证已被其他项目使用。此项目的许可证包含在专业版套餐中。</value>
+  </data>
+  <data name="LicenseSeeThePlans" xml:space="preserve">
+    <value>查看套餐</value>
+  </data>
   <data name="LicenseCodeNotFromBit" xml:space="preserve">
     <value>此链接中的代码不是 bit CLI 生成的。请再次运行 bit 命令获取新链接。</value>
   </data>
@@ -12456,6 +12468,9 @@
   </data>
   <data name="CliRefCheck" xml:space="preserve">
     <value>在提交拉取请求前检查更改：格式、api 是否仍适用于用户正在运行的应用版本，以及覆盖此更改的测试。</value>
+  </data>
+  <data name="CliRefHook" xml:space="preserve">
+    <value>运行项目 git hooks 的检查，阻止包含 .env 文件、密钥、令牌或超过 10 MB 文件的 commit 或 push。</value>
   </data>
   <data name="CliRefDb" xml:space="preserve">
     <value>重置开发数据库，让应用下次启动时重新创建并填充数据，或在 DbGate 中打开它。</value>

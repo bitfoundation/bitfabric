@@ -390,20 +390,20 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
     }
 
     /// <summary>
-    /// The only claim types the role management UI (RolesPage) ever sets: a feature, or the max number of privileged
-    /// sessions. There is no reason to accept anything else, so this is an allow-list rather than a block-list.
+    /// The only claim types the role management UI (RolesPage) ever sets: a feature, the max number of privileged
+    /// sessions, or the number of free licenses. There is no reason to accept anything else, so this is an allow-list rather than a block-list.
     /// Accepting an arbitrary claim type would be dangerous: role claims are copied verbatim into the access token
     /// (AppUserClaimsPrincipalFactory.GenerateClaims), so a caller could set ClaimType = ClaimTypes.Role,
     /// ClaimValue = "g-admin" on a role and be granted every feature at token-read time
     /// (See AppJwtSecureDataFormat.Unprotect) - a full privilege escalation.
     /// </summary>
-    private static readonly string[] grantableClaimTypes = [AppClaimTypes.FEATURES, AppClaimTypes.MAX_PRIVILEGED_SESSIONS];
+    private static readonly string[] grantableClaimTypes = [AppClaimTypes.FEATURES, AppClaimTypes.MAX_PRIVILEGED_SESSIONS, AppClaimTypes.MAX_FREE_LICENSES];
 
     /// <summary>
     /// Claim types a role may hold at most one of, so <see cref="UpdateClaims"/> replaces them by type rather than by
     /// (type, value). <see cref="AppClaimTypes.FEATURES"/> is deliberately absent: a role holds one row per feature.
     /// </summary>
-    private static readonly string[] singleValuedClaimTypes = [AppClaimTypes.MAX_PRIVILEGED_SESSIONS];
+    private static readonly string[] singleValuedClaimTypes = [AppClaimTypes.MAX_PRIVILEGED_SESSIONS, AppClaimTypes.MAX_FREE_LICENSES];
 
     private static IEnumerable<string?> SingleValuedClaimTypesIn(List<ClaimDto> claims)
     {
@@ -427,7 +427,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
     private async Task EnsureCallerCanGrantRole(Role role, CancellationToken cancellationToken)
     {
         var roleClaims = await DbContext.RoleClaims
-            .Where(rc => rc.RoleId == role.Id && (rc.ClaimType == AppClaimTypes.FEATURES || rc.ClaimType == AppClaimTypes.MAX_PRIVILEGED_SESSIONS))
+            .Where(rc => rc.RoleId == role.Id && grantableClaimTypes.Contains(rc.ClaimType))
             .Select(rc => new ClaimDto { ClaimType = rc.ClaimType, ClaimValue = rc.ClaimValue })
             .ToListAsync(cancellationToken);
 
@@ -465,6 +465,15 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
                 if (callerMaxPrivilegedSessions is not AppClaimTypes.UNLIMITED_PRIVILEGED_SESSIONS &&
                     (maxPrivilegedSessions is AppClaimTypes.UNLIMITED_PRIVILEGED_SESSIONS || maxPrivilegedSessions > callerMaxPrivilegedSessions))
                     throw new UnauthorizedException().WithData("Reason", $"Caller cannot grant a '{AppClaimTypes.MAX_PRIVILEGED_SESSIONS}' value higher than their own.");
+            }
+
+            if (claim.ClaimType is AppClaimTypes.MAX_FREE_LICENSES)
+            {
+                if (User.HasFeature(AppFeatures.System.FreeLicenses_Manage) is false)
+                    throw new UnauthorizedException().WithData("Reason", $"Caller does not have the feature '{AppFeatures.System.FreeLicenses_Manage}' and cannot grant '{AppClaimTypes.MAX_FREE_LICENSES}'.");
+
+                if (int.TryParse(claim.ClaimValue, CultureInfo.InvariantCulture, out var freeLicenses) is false || (freeLicenses is not AppClaimTypes.UNLIMITED_FREE_LICENSES && freeLicenses < 0))
+                    throw new BadRequestException().WithData("Reason", $"The claim '{AppClaimTypes.MAX_FREE_LICENSES}' must be zero or more, or {AppClaimTypes.UNLIMITED_FREE_LICENSES} (unlimited).");
             }
         }
     }

@@ -79,6 +79,7 @@ public static class WorkbenchPageCatalog
                 ])
             ]
         },
+        //#if (workbenchSamples == true)
         new("buildings",
             nameof(WorkbenchStrings.BuildingsTitle),
             nameof(WorkbenchStrings.BuildingsDescription),
@@ -108,6 +109,7 @@ public static class WorkbenchPageCatalog
                 ])
             ]
         },
+        //#endif
         new("assistant",
             nameof(WorkbenchStrings.AssistantTitle),
             nameof(WorkbenchStrings.AssistantDescription),
@@ -116,6 +118,7 @@ public static class WorkbenchPageCatalog
             nameof(WorkbenchStrings.CategoryAi),
             ["BitAiChat", "BitAiConversationList", "BitAiToolCallView", "BitAiGenerativeUiView", "BitAiArtifactView"],
             nameof(WorkbenchStrings.AssistantCaption)),
+        //#if (workbenchSamples == true)
         new("shifts",
             nameof(WorkbenchStrings.ShiftsTitle),
             nameof(WorkbenchStrings.ShiftsDescription),
@@ -124,6 +127,7 @@ public static class WorkbenchPageCatalog
             nameof(WorkbenchStrings.CategoryPlanning),
             ["BitFullCalendar", "BitMessage", "bit Blex"],
             nameof(WorkbenchStrings.ShiftsCaption)),
+        //#endif
         //#if (module == "Admin")
         new("dashboard",
             nameof(WorkbenchStrings.AppDashboardTitle),

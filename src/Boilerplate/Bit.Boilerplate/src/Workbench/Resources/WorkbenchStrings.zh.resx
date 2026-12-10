@@ -444,12 +444,15 @@
     <data name="PosStore" xml:space="preserve">
         <value>门店</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="CategoryDataAndMaps" xml:space="preserve">
         <value>数据与地图</value>
     </data>
+    <!--#endif-->
     <data name="BuildingsTitle" xml:space="preserve">
         <value>建筑</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsDescription" xml:space="preserve">
         <value>数据表格与地图保持同步。双击地图即可添加建筑，选中一座后按 Delete 键即可删除。还包含高级地图功能，例如限制可选取点的范围。</value>
     </data>
@@ -468,9 +471,11 @@
     <data name="BuildingsListView" xml:space="preserve">
         <value>列表</value>
     </data>
+    <!--#endif-->
     <data name="BuildingsMapView" xml:space="preserve">
         <value>地图</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsFailedTitle" xml:space="preserve">
         <value>无法加载建筑</value>
     </data>
@@ -552,12 +557,14 @@
     <data name="BuildingsYearInvalid" xml:space="preserve">
         <value>请输入 1000 年到今年之间的年份。</value>
     </data>
+    <!--#endif-->
     <data name="Cancel" xml:space="preserve">
         <value>取消</value>
     </data>
     <data name="Save" xml:space="preserve">
         <value>保存</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingTypeMuseum" xml:space="preserve">
         <value>博物馆</value>
     </data>
@@ -621,6 +628,7 @@
     <data name="ProvinceLimburg" xml:space="preserve">
         <value>林堡省</value>
     </data>
+    <!--#endif-->
     <data name="HomeEyebrow" xml:space="preserve">
         <value>您项目的一部分</value>
     </data>
@@ -685,7 +693,7 @@
         <value>bitplatform 助您快人一步</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>工作台自带现成的页面，例如建筑地图、排班表和您应用自己的设置页面。合适的直接复用，其余的用来借鉴，然后在旁边添加您自己的页面。</value>
+        <value>工作台自带现成的页面，例如您应用的主题与组件以及它自己的设置页面。合适的直接复用，其余的用来借鉴，然后在旁边添加您自己的页面。</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>放心尝试</value>
@@ -723,9 +731,11 @@
     <data name="HomeFooter" xml:space="preserve">
         <value>工作台是每个用 bit 项目模板创建的项目的一部分。除非您选择发布，否则它只会在您的电脑上运行。</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsCaption" xml:space="preserve">
         <value>建筑一图尽览</value>
     </data>
+    <!--#endif-->
     <data name="Backdrop" xml:space="preserve">
         <value>背景</value>
     </data>
@@ -1635,6 +1645,7 @@
     <data name="PosStaffJulia" xml:space="preserve">
         <value>尤利娅</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="CategoryPlanning" xml:space="preserve">
         <value>规划</value>
     </data>
@@ -1647,9 +1658,11 @@
     <data name="ShiftsCaption" xml:space="preserve">
         <value>几分钟排好一周</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsHeading" xml:space="preserve">
         <value>员工排班</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsSummary" xml:space="preserve">
         <value>本周 {0} 个班次，共 {1} 小时</value>
     </data>
@@ -1659,15 +1672,18 @@
     <data name="ShiftsRoleLead" xml:space="preserve">
         <value>值班主管</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsRoleBarista" xml:space="preserve">
         <value>咖啡师</value>
     </data>
     <data name="ShiftsRoleBaker" xml:space="preserve">
         <value>烘焙师</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsRoleCashier" xml:space="preserve">
         <value>收银员</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsOpening" xml:space="preserve">
         <value>开店班</value>
     </data>
@@ -1680,12 +1696,14 @@
     <data name="ShiftsClosing" xml:space="preserve">
         <value>打烊班</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsStocktake" xml:space="preserve">
         <value>盘点，咖啡馆暂停营业</value>
     </data>
     <data name="ShiftsTimeOff" xml:space="preserve">
         <value>休假</value>
     </data>
+    <!--#endif-->
     <data name="HomeCtaTitle" xml:space="preserve">
         <value>您的下一个页面，从这里开始</value>
     </data>
@@ -1725,6 +1743,7 @@
     <data name="NavShowcases" xml:space="preserve">
         <value>示例</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsAddTitle" xml:space="preserve">
         <value>新建班次</value>
     </data>
@@ -1770,18 +1789,21 @@
     <data name="ShiftsAllRoles" xml:space="preserve">
         <value>全部角色</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyCustomizeTitle" xml:space="preserve">
         <value>用 AI 定制工作台本身</value>
     </data>
     <data name="HomeWhyCustomizeText" xml:space="preserve">
         <value>可以修改的不只是其中的页面，还有这个工具本身。让你的 AI 智能体修改工作台的功能，或者添加团队需要的工具、设备和状态。</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsNoStaff" xml:space="preserve">
         <value>无人</value>
     </data>
     <data name="ShiftsNoRoles" xml:space="preserve">
         <value>无角色</value>
     </data>
+    <!--#endif-->
     <data name="SignedInAs" xml:space="preserve">
         <value>登录身份</value>
     </data>
@@ -2157,6 +2179,7 @@
     <data name="BuildingsVariantTable" xml:space="preserve">
         <value>表格</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsVariantCards" xml:space="preserve">
         <value>卡片</value>
     </data>
@@ -2181,6 +2204,7 @@
     <data name="BuildingsNamesLong" xml:space="preserve">
         <value>超长</value>
     </data>
+    <!--#endif-->
     <data name="Width" xml:space="preserve">
         <value>宽度</value>
     </data>
@@ -2262,6 +2286,7 @@
     <data name="NoCommentsYet" xml:space="preserve">
         <value>还没有评论。</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleFlowBuildings" xml:space="preserve">
         <value>添加建筑</value>
     </data>
@@ -2274,6 +2299,7 @@
     <data name="SampleFlowBuildingsMap" xml:space="preserve">
         <value>“地图”在荷兰地图上显示相同的建筑。</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyLiveTitle" xml:space="preserve">
         <value>与您的 AI 智能体实时评审</value>
     </data>
@@ -2568,9 +2594,11 @@
     <data name="AccentRose" xml:space="preserve">
         <value>玫红色</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsViewSwitch" xml:space="preserve">
         <value>建筑显示方式</value>
     </data>
+    <!--#endif-->
     <data name="CopyFailed" xml:space="preserve">
         <value>浏览器不允许复制。请选中文字并自行复制。</value>
     </data>
@@ -4602,6 +4630,12 @@
     <data name="ProgressSamplesVisitorText" xml:space="preserve">
         <value>此工作台上智能体的任务只在运行它的电脑上显示。这些示例展示了您在那里会看到的内容。</value>
     </data>
+    <data name="ProgressEmptyText" xml:space="preserve">
+        <value>还没有任务。当智能体处理较长的工作（例如部署或新功能）时，它的步骤和需要您回答的问题会显示在这里。</value>
+    </data>
+    <data name="ProgressVisitorText" xml:space="preserve">
+        <value>智能体的任务只在运行此工作台的电脑上显示，并向它邀请的评审人显示。</value>
+    </data>
     <data name="ProgressGroupNeedsYou" xml:space="preserve">
         <value>等您处理</value>
     </data>
@@ -4881,6 +4915,7 @@
     <data name="TimeHoursAgo" xml:space="preserve">
         <value>{0} 小时前</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleDeployTitle" xml:space="preserve">
         <value>部署到测试和生产环境</value>
     </data>
@@ -5067,6 +5102,7 @@
     <data name="SampleFixFeed3" xml:space="preserve">
         <value>已合并并发布，生产环境已更新。</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyProgressTitle" xml:space="preserve">
         <value>跟进长任务，一键作答</value>
     </data>
@@ -5106,6 +5142,7 @@
     <data name="ProgressReport" xml:space="preserve">
         <value>报告</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleFixReport" xml:space="preserve">
         <value>**原因：** 报表按服务器的日期（UTC）汇总销售，所以门店午夜之后的退款被算到了前一天。
 
@@ -5117,6 +5154,7 @@
 | 在 Test 上午夜之后退款 | 在正确的日期 |
 | 合并后的 Production | 已更新 |</value>
     </data>
+    <!--#endif-->
     <data name="Boards" xml:space="preserve">
         <value>展板</value>
     </data>
@@ -5177,6 +5215,7 @@
     <data name="DeployBoardVersion1" xml:space="preserve">
         <value>第一版：从您的更改到您的用户，为本项目绘制。</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="PaymentsBoardTitle" xml:space="preserve">
         <value>收款</value>
     </data>
@@ -5189,6 +5228,7 @@
     <data name="PaymentsBoardVersion2" xml:space="preserve">
         <value>为每个服务商加了勾选框和一个提交按钮，因为您想选出要设置哪些服务商。</value>
     </data>
+    <!--#endif-->
     <data name="HomeBoardsTitle" xml:space="preserve">
         <value>用展板，而不是大段文字</value>
     </data>
@@ -5568,7 +5608,7 @@
         <value>快人一步</value>
     </data>
     <data name="HomeCardHeadStartText" xml:space="preserve">
-        <value>可直接复用或借鉴的现成页面，例如建筑地图和排班表。</value>
+        <value>可直接复用或借鉴的现成页面，例如您应用的主题与组件及其设置页面。</value>
     </data>
     <data name="HomeCardSafeTitle" xml:space="preserve">
         <value>放心尝试</value>
@@ -5603,6 +5643,7 @@
     <data name="ZoomOut" xml:space="preserve">
         <value>缩小</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AddBuildingBoardSummary" xml:space="preserve">
         <value>从列表到表单再到地图：一步步看懂建筑页面。</value>
     </data>
@@ -5612,6 +5653,7 @@
     <data name="AddBuildingBoardLead" xml:space="preserve">
         <value>演示如何添加一座地标建筑，直接在页面上讲解。</value>
     </data>
+    <!--#endif-->
     <data name="ShareTitle" xml:space="preserve">
         <value>分享工作台</value>
     </data>

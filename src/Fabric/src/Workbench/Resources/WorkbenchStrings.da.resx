@@ -3924,6 +3924,15 @@
     <data name="ThemeAnyComponentCanBeShown" xml:space="preserve">
         <value>Enhver komponent kan vises i en modal fra kode, uden markup på siden.</value>
     </data>
+    <data name="ThemeSurfacesPanelFromTheService" xml:space="preserve">
+        <value>Panel fra tjenesten</value>
+    </data>
+    <data name="ThemeOpenedByBitPanelService" xml:space="preserve">
+        <value>Åbnet af BitPanelService</value>
+    </data>
+    <data name="ThemeAnyComponentCanBeShownInAPanel" xml:space="preserve">
+        <value>Enhver komponent kan vises i et sidepanel fra kode, uden markup på siden.</value>
+    </data>
     <data name="ThemeTypographyTheTypeRampBitTextDraws" xml:space="preserve">
         <value>Den typografiske skala, som BitText tegner, derefter de skrifttyper, størrelser og vægte, den er bygget af, og til sidst de tokens, der styler teksten i bestemte komponenter.</value>
     </data>
@@ -3998,6 +4007,21 @@
     </data>
     <data name="ThemeUtilitiesScrollTheBox" xml:space="preserve">
         <value>Scroll i boksen</value>
+    </data>
+    <data name="ThemeButtonsBackToTop" xml:space="preserve">
+        <value>Til toppen</value>
+    </data>
+    <data name="ThemeLayoutsContainerCentered" xml:space="preserve">
+        <value>Centreret, højst 24rem bred</value>
+    </data>
+    <data name="ThemeLayoutsWithoutGutters" xml:space="preserve">
+        <value>Uden sidemargener</value>
+    </data>
+    <data name="ThemeUtilitiesTerminal" xml:space="preserve">
+        <value>Terminal</value>
+    </data>
+    <data name="ThemeUtilitiesMapOf" xml:space="preserve">
+        <value>Kort over {0}</value>
     </data>
     <data name="ThemeUtilitiesSwipeInTheBox" xml:space="preserve">
         <value>Swipe i boksen</value>

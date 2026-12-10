@@ -6,9 +6,10 @@ on phones, tablets and desktops side by side, in light and dark, in every langua
 data can be in. It also makes the screenshots the App Store, Google Play and the Microsoft Store ask for, and it is
 where an agent shows how its long tasks, like a first deployment or a new feature, are going and asks you what it needs.
 
-It starts with pages made by the bit platform team, such as a buildings map, an AI assistant and a shift
-planner, next to a copy of this app's own Settings page and of one of the landing page's samples, and fills up with this project's own pages as they
-are designed.
+It starts with pages made by the bit platform team, such as an AI assistant and the Theme page with this app's design
+system, next to a copy of this app's own Settings page and of one of the landing page's samples, and fills up with this
+project's own pages as they are designed. Its demo, [workbench.bitfabric.co](https://workbench.bitfabric.co), shows more:
+pages and boards about made-up businesses, and sample Progress tasks.
 
 ## Run it
 
@@ -40,14 +41,14 @@ Chromium when it is installed, otherwise Microsoft Edge or Google Chrome. To ins
   is answered there with a click, a few words or your voice, a step of yours is marked done with a button, you can write
   to it, and remove a note or a line of its activity you don't need; it gets each one at once. A task written in Persian
   or Arabic reads right to left, English terms and all. A new question plays a sound, unless the Workbench is muted, and
-  the tab's title counts what waits for you. With no task yet, and for anyone who isn't at this computer, it shows three
-  samples that can be tried.
+  the tab's title counts what waits for you. With no task yet, it says what will show there, and anyone neither at this
+  computer nor invited to review sees no task.
 - **Boards**: a section of their own, next to Pages and Progress, where your agent shows you something instead of
-  a long answer in the chat, such as payment providers compared side by side or how this project ships, visual first and
-  in few words, with the app's own components and theme, in light and dark and on every device. Three examples come with
-  it, one of them a process told on the buildings page itself, its screens joined by arrows; ask your agent to show you something, and its board shows up under Boards, at an address you can come back to. Its
+  a long answer in the chat, such as options compared side by side or how this project ships, visual first and
+  in few words, with the app's own components and theme, in light and dark and on every device. How this project ships
+  comes with it, next to guides to each part of the project; ask your agent to show you something, and its board shows up under Boards, at an address you can come back to. Its
   `boards` skill builds them. Each board shows its version, which opens what changed in each one, in the board's language; hover a date for its time.
-  A board that asks you to pick, like the payments board's providers to set up, has a Submit button at its foot, «ثبت» on a board in Persian: what
+  A board that asks you to pick, like which providers to set up, has a Submit button at its foot, «ثبت» on a board in Persian: what
   you pick goes into a file of that board's as you go, `Boards/<board>.json` in the Workbench's folder next to the review,
   where your agent reads it, and Submit tells your agent you're done.
 - **Dictation**: the microphone next to a comment, a reply, an answer or a message turns speech into text, with the
@@ -76,7 +77,7 @@ Chromium when it is installed, otherwise Microsoft Edge or Google Chrome. To ins
 - **`/preview/<page>`**: the page alone, with its settings in the query string. This is what each view shows.
 
 The Workbench remembers the views you had open, and each view remembers what was done on its page (a search, an open
-panel, an accent color, a moved shift), so a reload or a restart comes back to the same place. A screenshot carries that
+panel, an accent color), so a reload or a restart comes back to the same place. A screenshot carries that
 too: it shows the view as it was when the button was pressed.
 
 On a phone the view fills the screen, with a floating button for the tools, and every setting reaches it as it does on a wider screen; its tour still shows everything, one part at a time.
@@ -113,7 +114,7 @@ turned on in the Review tab it also shows a notification, on a phone too.
 
 The agents' tasks live in the same document. An agent starts one and keeps it current under `/api/progress`, and waits
 there for your answers. Only this machine, or a browser an invite link was opened in, sees the real tasks and answers
-them; anyone else sees the samples.
+them; anyone else sees none.
 
 Only this machine can talk to the agent, and only in dev mode. The review endpoints answer only those requests, so
 nobody reaches your agent without being at your computer.

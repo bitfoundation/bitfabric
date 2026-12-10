@@ -444,12 +444,15 @@
     <data name="PosStore" xml:space="preserve">
         <value>الفرع</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="CategoryDataAndMaps" xml:space="preserve">
         <value>البيانات والخرائط</value>
     </data>
+    <!--#endif-->
     <data name="BuildingsTitle" xml:space="preserve">
         <value>المباني</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsDescription" xml:space="preserve">
         <value>جدول بيانات وخريطة متزامنان دائمًا. انقر نقرًا مزدوجًا على الخريطة لإضافة مبنى، وحدد مبنى واضغط Delete لإزالته. وتتوفر أيضًا ميزات متقدمة للخريطة، مثل تقييد الأماكن التي يمكن اختيار النقاط فيها.</value>
     </data>
@@ -468,9 +471,11 @@
     <data name="BuildingsListView" xml:space="preserve">
         <value>قائمة</value>
     </data>
+    <!--#endif-->
     <data name="BuildingsMapView" xml:space="preserve">
         <value>خريطة</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsFailedTitle" xml:space="preserve">
         <value>تعذر تحميل المباني</value>
     </data>
@@ -552,12 +557,14 @@
     <data name="BuildingsYearInvalid" xml:space="preserve">
         <value>أدخل سنة بين 1000 والسنة الحالية.</value>
     </data>
+    <!--#endif-->
     <data name="Cancel" xml:space="preserve">
         <value>إلغاء</value>
     </data>
     <data name="Save" xml:space="preserve">
         <value>حفظ</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingTypeMuseum" xml:space="preserve">
         <value>متحف</value>
     </data>
@@ -621,6 +628,7 @@
     <data name="ProvinceLimburg" xml:space="preserve">
         <value>ليمبورخ</value>
     </data>
+    <!--#endif-->
     <data name="HomeEyebrow" xml:space="preserve">
         <value>جزء من مشروعك</value>
     </data>
@@ -685,7 +693,7 @@
         <value>انطلاقة سريعة مع bitplatform</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>تبدأ بصفحات جاهزة، مثل خريطة للمباني ومخطط للمناوبات وصفحة الإعدادات الخاصة بتطبيقك. أعد استخدام ما يناسبك، وتعلّم من الباقي، ثم أضف صفحاتك بجانبها.</value>
+        <value>تبدأ بصفحات جاهزة، مثل المظهر والمكونات الخاصة بتطبيقك وصفحة الإعدادات الخاصة به. أعد استخدام ما يناسبك، وتعلّم من الباقي، ثم أضف صفحاتك بجانبها.</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>جرّب بأمان</value>
@@ -723,9 +731,11 @@
     <data name="HomeFooter" xml:space="preserve">
         <value>منضدة العمل جزء من كل مشروع يُنشأ من قالب مشاريع bit. وهي لا تعمل إلا على جهازك ما لم تختر نشرها.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsCaption" xml:space="preserve">
         <value>مبانيك على خريطة</value>
     </data>
+    <!--#endif-->
     <data name="Backdrop" xml:space="preserve">
         <value>الخلفية</value>
     </data>
@@ -1635,6 +1645,7 @@
     <data name="PosStaffJulia" xml:space="preserve">
         <value>يوليا</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="CategoryPlanning" xml:space="preserve">
         <value>التخطيط</value>
     </data>
@@ -1647,9 +1658,11 @@
     <data name="ShiftsCaption" xml:space="preserve">
         <value>أسبوعك في دقائق</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsHeading" xml:space="preserve">
         <value>جدول الموظفين</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsSummary" xml:space="preserve">
         <value>{0} مناوبة و{1} ساعة هذا الأسبوع</value>
     </data>
@@ -1659,15 +1672,18 @@
     <data name="ShiftsRoleLead" xml:space="preserve">
         <value>مشرف المناوبة</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsRoleBarista" xml:space="preserve">
         <value>باريستا</value>
     </data>
     <data name="ShiftsRoleBaker" xml:space="preserve">
         <value>خبّاز</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsRoleCashier" xml:space="preserve">
         <value>أمين الصندوق</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsOpening" xml:space="preserve">
         <value>الافتتاح</value>
     </data>
@@ -1680,12 +1696,14 @@
     <data name="ShiftsClosing" xml:space="preserve">
         <value>الإغلاق</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsStocktake" xml:space="preserve">
         <value>جرد المخزون، المقهى مغلق</value>
     </data>
     <data name="ShiftsTimeOff" xml:space="preserve">
         <value>إجازة</value>
     </data>
+    <!--#endif-->
     <data name="HomeCtaTitle" xml:space="preserve">
         <value>صفحتك التالية تبدأ من هنا</value>
     </data>
@@ -1725,6 +1743,7 @@
     <data name="NavShowcases" xml:space="preserve">
         <value>نماذج</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsAddTitle" xml:space="preserve">
         <value>مناوبة جديدة</value>
     </data>
@@ -1770,18 +1789,21 @@
     <data name="ShiftsAllRoles" xml:space="preserve">
         <value>كل الأدوار</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyCustomizeTitle" xml:space="preserve">
         <value>خصّص منضدة العمل نفسها بالذكاء الاصطناعي</value>
     </data>
     <data name="HomeWhyCustomizeText" xml:space="preserve">
         <value>يمكنك تغيير الأداة نفسها، لا صفحاتها فقط. اطلب من وكيل الذكاء الاصطناعي تغيير ميزات منضدة العمل أو إضافة الأدوات والأجهزة والحالات التي يحتاجها فريقك.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsNoStaff" xml:space="preserve">
         <value>لا أحد</value>
     </data>
     <data name="ShiftsNoRoles" xml:space="preserve">
         <value>لا أدوار</value>
     </data>
+    <!--#endif-->
     <data name="SignedInAs" xml:space="preserve">
         <value>مسجّل الدخول باسم</value>
     </data>
@@ -2157,6 +2179,7 @@
     <data name="BuildingsVariantTable" xml:space="preserve">
         <value>جدول</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsVariantCards" xml:space="preserve">
         <value>بطاقات</value>
     </data>
@@ -2181,6 +2204,7 @@
     <data name="BuildingsNamesLong" xml:space="preserve">
         <value>طويلة جدًا</value>
     </data>
+    <!--#endif-->
     <data name="Width" xml:space="preserve">
         <value>العرض</value>
     </data>
@@ -2262,6 +2286,7 @@
     <data name="NoCommentsYet" xml:space="preserve">
         <value>لا توجد تعليقات بعد.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleFlowBuildings" xml:space="preserve">
         <value>إضافة مبنى</value>
     </data>
@@ -2274,6 +2299,7 @@
     <data name="SampleFlowBuildingsMap" xml:space="preserve">
         <value>يعرض «خريطة» المباني نفسها على خريطة هولندا.</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyLiveTitle" xml:space="preserve">
         <value>راجع مباشرةً مع وكيل الذكاء الاصطناعي الخاص بك</value>
     </data>
@@ -2568,9 +2594,11 @@
     <data name="AccentRose" xml:space="preserve">
         <value>وردي</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsViewSwitch" xml:space="preserve">
         <value>عرض المباني كـ</value>
     </data>
+    <!--#endif-->
     <data name="CopyFailed" xml:space="preserve">
         <value>لم يسمح المتصفح بالنسخ. حدّد النص وانسخه بنفسك.</value>
     </data>
@@ -4602,6 +4630,12 @@
     <data name="ProgressSamplesVisitorText" xml:space="preserve">
         <value>لا تظهر مهام الوكلاء الذين يعملون على منضدة العمل هذه إلا على الحاسوب الذي تعمل عليه. توضّح هذه الأمثلة ما ستراه هناك.</value>
     </data>
+    <data name="ProgressEmptyText" xml:space="preserve">
+        <value>لا توجد مهمة بعد. عندما يعمل وكيل على شيء طويل، مثل نشر أو ميزة جديدة، تظهر هنا خطواته وأسئلته لك.</value>
+    </data>
+    <data name="ProgressVisitorText" xml:space="preserve">
+        <value>لا تظهر مهام الوكلاء إلا على الحاسوب الذي تعمل عليه منضدة العمل هذه، وللمراجعين المدعوين إليها.</value>
+    </data>
     <data name="ProgressGroupNeedsYou" xml:space="preserve">
         <value>بحاجة إليك</value>
     </data>
@@ -4881,6 +4915,7 @@
     <data name="TimeHoursAgo" xml:space="preserve">
         <value>قبل {0} س</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleDeployTitle" xml:space="preserve">
         <value>النشر إلى بيئتي الاختبار والإنتاج</value>
     </data>
@@ -5067,6 +5102,7 @@
     <data name="SampleFixFeed3" xml:space="preserve">
         <value>تم الدمج والنشر. بيئة الإنتاج محدّثة.</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyProgressTitle" xml:space="preserve">
         <value>تابع المهام الطويلة وأجب بنقرة</value>
     </data>
@@ -5106,6 +5142,7 @@
     <data name="ProgressReport" xml:space="preserve">
         <value>التقرير</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleFixReport" xml:space="preserve">
         <value>**السبب:** كان التقرير يجمع المبيعات حسب يوم الخادم الذي يعمل بتوقيت UTC، فكان الاسترداد الذي يتم بعد منتصف الليل في المتجر يُحسب في اليوم السابق.
 
@@ -5117,6 +5154,7 @@
 | استرداد بعد منتصف الليل على Test | في اليوم الصحيح |
 | Production بعد الدمج | محدَّث |</value>
     </data>
+    <!--#endif-->
     <data name="Boards" xml:space="preserve">
         <value>اللوحات</value>
     </data>
@@ -5177,6 +5215,7 @@
     <data name="DeployBoardVersion1" xml:space="preserve">
         <value>الإصدار الأول: من تغييراتك إلى مستخدميك، مرسومة لهذا المشروع.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="PaymentsBoardTitle" xml:space="preserve">
         <value>استلام المدفوعات</value>
     </data>
@@ -5189,6 +5228,7 @@
     <data name="PaymentsBoardVersion2" xml:space="preserve">
         <value>أُضيفت علامة اختيار على كل مزوّد وزر إرسال، لأنك طلبت أن تختار المزوّدين الذين سيُعدّون.</value>
     </data>
+    <!--#endif-->
     <data name="HomeBoardsTitle" xml:space="preserve">
         <value>لوحات بدل جدران من النص</value>
     </data>
@@ -5568,7 +5608,7 @@
         <value>انطلاقة سريعة</value>
     </data>
     <data name="HomeCardHeadStartText" xml:space="preserve">
-        <value>صفحات جاهزة لتعيد استخدامها أو تتعلم منها، مثل خريطة للمباني ومخطط للمناوبات.</value>
+        <value>صفحات جاهزة لتعيد استخدامها أو تتعلم منها، مثل المظهر والمكونات الخاصة بتطبيقك وصفحة إعداداته.</value>
     </data>
     <data name="HomeCardSafeTitle" xml:space="preserve">
         <value>جرّب بأمان</value>
@@ -5603,6 +5643,7 @@
     <data name="ZoomOut" xml:space="preserve">
         <value>تصغير</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AddBuildingBoardSummary" xml:space="preserve">
         <value>من القائمة إلى النموذج والخريطة: صفحة المباني خطوة بخطوة.</value>
     </data>
@@ -5612,6 +5653,7 @@
     <data name="AddBuildingBoardLead" xml:space="preserve">
         <value>كيف يضيف أحدهم مبنى بارزًا، مشروحًا على الصفحة نفسها.</value>
     </data>
+    <!--#endif-->
     <data name="ShareTitle" xml:space="preserve">
         <value>مشاركة منضدة العمل</value>
     </data>

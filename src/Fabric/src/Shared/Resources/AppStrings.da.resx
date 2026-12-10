@@ -11797,6 +11797,18 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
   <data name="LicenseProjectAlreadyLicensed" xml:space="preserve">
     <value>Dette projekt har allerede sin licens.</value>
   </data>
+  <data name="FreeLicenses" xml:space="preserve">
+    <value>Gratis licenser</value>
+  </data>
+  <data name="LicenseFreeLicenseUsed" xml:space="preserve">
+    <value>Din kontos gratis licens bruges allerede af et andet projekt. En licens til dette projekt følger med Pro-abonnementet.</value>
+  </data>
+  <data name="LicenseFreeLicensesUsed" xml:space="preserve">
+    <value>Din kontos {0} gratis licenser bruges allerede af andre projekter. En licens til dette projekt følger med Pro-abonnementet.</value>
+  </data>
+  <data name="LicenseSeeThePlans" xml:space="preserve">
+    <value>Se abonnementerne</value>
+  </data>
   <data name="LicenseCodeNotFromBit" xml:space="preserve">
     <value>Dette links kode er ikke en, som bit CLI laver. Kør bit-kommandoen igen for at få et nyt link.</value>
   </data>
@@ -12456,6 +12468,9 @@ På under 250 ord: hvad der holder, og hvad der ikke gør, for hver af de tre, o
   </data>
   <data name="CliRefCheck" xml:space="preserve">
     <value>Tjekker en ændring før dens pull request: formateringen, om api'et stadig virker med de appversioner, dine brugere kører, og de tests, der dækker ændringen.</value>
+  </data>
+  <data name="CliRefHook" xml:space="preserve">
+    <value>Kører kontrollerne i projektets git hooks, som stopper et commit eller et push med en .env-fil, en nøgle, et token eller en fil over 10 MB.</value>
   </data>
   <data name="CliRefDb" xml:space="preserve">
     <value>Nulstiller udviklingsdatabasen, så appens næste start opretter den og fylder den med data igen, eller åbner den i DbGate.</value>

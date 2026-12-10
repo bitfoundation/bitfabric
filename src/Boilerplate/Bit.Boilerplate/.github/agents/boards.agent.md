@@ -11,11 +11,12 @@ A board is a page an agent builds when an answer is easier to see than to read. 
 every board in the side panel, whose search finds a board by what it says too, on the app's own components and theme, in
 light and dark, on a phone and right to left.
 
-Three examples ship with the Workbench. Look at them before you build your first:
-`src/Workbench/Components/Pages/Boards/Payments`, a dated comparison of payment providers and of the stores' terms with a
-calculator, which asks which providers to set up, and `src/Workbench/Components/Pages/Boards/Deploy`, how this project gets from a change to its users, drawn
-for the options it was created with, and `src/Workbench/Components/Pages/Boards/AddBuilding`, how someone adds a
-building, told on the buildings page itself with a `BoardFlow`.
+Look at the boards that ship with the Workbench before you build your first:
+`src/Workbench/Components/Pages/Boards/Deploy`, how this project gets from a change to its users, drawn for the options
+it was created with, and the guides next to it. The Workbench demo, workbench.bitfabric.co, has two more, whose code is
+[on GitHub](https://github.com/bitfoundation/bitfabric/tree/main/src/Boiler%70late/Bit.Boiler%70late/src/Workbench/Components/Pages/Boards):
+`Payments`, a dated comparison of payment providers and of the stores' terms with a calculator, which asks which providers
+to set up, and `AddBuilding`, how someone adds a building, told on the demo's buildings page with a `BoardFlow`.
 
 ## 1. When to build one
 
@@ -85,7 +86,7 @@ building, told on the buildings page itself with a `BoardFlow`.
   `src/Workbench/Infrastructure/Extensions/IWorkbenchServiceCollectionExtensions.cs`, startup code that takes one restart.
   A board without controls needs no store.
 - A board that asks the user to pick, like options to tick or one choice among several, hands you the picks without the
-  chat. The payments example asks which providers to set up this way.
+  chat. The demo's payments board asks which providers to set up this way.
   - Keep the picks alone in a store named after the board's catalog id, `[BlexStore(Name = "board-<id>", Persist =
     true)]`, as every change to it counts as a change to the picks; anything else the reader moves, like a slider, goes in
     a store of another name. Call `Subscribe(store)` in the board's `OnInitialized`, so the picks show again after a reload.

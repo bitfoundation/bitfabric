@@ -1,15 +1,15 @@
 # Specs
 
-This folder says what the product does and why, in plain words, next to the code. Everyone on the team and every AI tool works from the same decisions here, instead of from someone's chat history. Write in the language the team works in.
+This folder says what the product does and why, in plain words, next to the code. Everyone on the team and every AI tool works from the same decisions here, instead of from someone's chat history. Write in the language the team works in. Before building something new, look here for a feature that already does part of it, and extend that one and its spec.
 
 ## Feature specs
 
-One file per feature area, named after it, such as `orders.md`, with these sections, leaving out any that would be empty:
+One file per feature area, named after it, such as `orders.md`, with these sections, leaving out any that would be empty but Open questions:
 
 - **Purpose**: what the feature is for, and who uses it.
 - **Requirements**: what the app does, each with acceptance criteria written as outcomes someone can check, such as "When a customer cancels an order that has already shipped, the app refuses and says why". The feature's tests check these. A criterion about how a page with an entry in the Workbench looks in one of its states, such as a failed load or a case of that page's own, names the view that shows it there by its address without the host, such as `/pages/orders?data=error`, so the next change can open that state again.
 - **Decisions**: what was decided and why, with the options that were turned down.
-- **Open questions**: what is not decided yet.
+- **Open questions**: what is not decided yet. The heading stays when nothing is open, so the next change finds where its questions go.
 
 A feature spec describes the product as its branch has it. A change that alters a feature updates its spec in the same pull request, so the review shows the old and the new behavior side by side.
 

@@ -444,12 +444,15 @@
     <data name="PosStore" xml:space="preserve">
         <value>स्टोर</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="CategoryDataAndMaps" xml:space="preserve">
         <value>डेटा और मैप</value>
     </data>
+    <!--#endif-->
     <data name="BuildingsTitle" xml:space="preserve">
         <value>इमारतें</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsDescription" xml:space="preserve">
         <value>एक टेबल और एक मैप, जो हमेशा एक-दूसरे के साथ तालमेल में रहते हैं। इमारत जोड़ने के लिए मैप पर डबल-क्लिक करें, किसी इमारत को चुनें और उसे हटाने के लिए Delete दबाएँ। मैप की एडवांस सुविधाएँ भी मौजूद हैं, जैसे यह सीमित करना कि पॉइंट कहाँ चुने जा सकते हैं।</value>
     </data>
@@ -468,9 +471,11 @@
     <data name="BuildingsListView" xml:space="preserve">
         <value>सूची</value>
     </data>
+    <!--#endif-->
     <data name="BuildingsMapView" xml:space="preserve">
         <value>मैप</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsFailedTitle" xml:space="preserve">
         <value>इमारतें लोड नहीं हो सकीं</value>
     </data>
@@ -552,12 +557,14 @@
     <data name="BuildingsYearInvalid" xml:space="preserve">
         <value>1000 से लेकर इस साल तक का कोई साल दर्ज करें।</value>
     </data>
+    <!--#endif-->
     <data name="Cancel" xml:space="preserve">
         <value>रद्द करें</value>
     </data>
     <data name="Save" xml:space="preserve">
         <value>सहेजें</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingTypeMuseum" xml:space="preserve">
         <value>संग्रहालय</value>
     </data>
@@ -621,6 +628,7 @@
     <data name="ProvinceLimburg" xml:space="preserve">
         <value>लिम्बर्ग</value>
     </data>
+    <!--#endif-->
     <data name="HomeEyebrow" xml:space="preserve">
         <value>आपके प्रोजेक्ट का हिस्सा</value>
     </data>
@@ -685,7 +693,7 @@
         <value>bitplatform से शुरुआती बढ़त</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>इसमें शुरू से ही तैयार पेज होते हैं, जैसे इमारतों का नक्शा, शिफ़्ट प्लानर और आपके ऐप का अपना सेटिंग्स पेज। जो काम का हो उसे दोबारा इस्तेमाल करें, बाकी से सीखें, फिर उनके साथ अपने पेज जोड़ें।</value>
+        <value>इसमें शुरू से ही तैयार पेज होते हैं, जैसे आपके ऐप की थीम और कंपोनेंट और उसका अपना सेटिंग्स पेज। जो काम का हो उसे दोबारा इस्तेमाल करें, बाकी से सीखें, फिर उनके साथ अपने पेज जोड़ें।</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>बेझिझक प्रयोग करें</value>
@@ -723,9 +731,11 @@
     <data name="HomeFooter" xml:space="preserve">
         <value>वर्कबेंच bit प्रोजेक्ट टेम्पलेट से बने हर प्रोजेक्ट का हिस्सा है। यह सिर्फ़ आपकी मशीन पर चलती है, जब तक आप इसे पब्लिश करने का फ़ैसला न करें।</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsCaption" xml:space="preserve">
         <value>सारी इमारतें, एक मैप</value>
     </data>
+    <!--#endif-->
     <data name="Backdrop" xml:space="preserve">
         <value>बैकग्राउंड</value>
     </data>
@@ -1635,6 +1645,7 @@
     <data name="PosStaffJulia" xml:space="preserve">
         <value>जूलिया</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="CategoryPlanning" xml:space="preserve">
         <value>प्लानिंग</value>
     </data>
@@ -1647,9 +1658,11 @@
     <data name="ShiftsCaption" xml:space="preserve">
         <value>हफ़्ते की योजना मिनटों में</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsHeading" xml:space="preserve">
         <value>स्टाफ़ शेड्यूल</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsSummary" xml:space="preserve">
         <value>इस हफ़्ते {0} शिफ़्ट और {1} घंटे</value>
     </data>
@@ -1659,15 +1672,18 @@
     <data name="ShiftsRoleLead" xml:space="preserve">
         <value>शिफ़्ट लीड</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsRoleBarista" xml:space="preserve">
         <value>बरिस्ता</value>
     </data>
     <data name="ShiftsRoleBaker" xml:space="preserve">
         <value>बेकर</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsRoleCashier" xml:space="preserve">
         <value>कैशियर</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsOpening" xml:space="preserve">
         <value>ओपनिंग</value>
     </data>
@@ -1680,12 +1696,14 @@
     <data name="ShiftsClosing" xml:space="preserve">
         <value>क्लोज़िंग</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsStocktake" xml:space="preserve">
         <value>स्टॉक की गिनती, कैफ़े बंद</value>
     </data>
     <data name="ShiftsTimeOff" xml:space="preserve">
         <value>छुट्टी</value>
     </data>
+    <!--#endif-->
     <data name="HomeCtaTitle" xml:space="preserve">
         <value>आपका अगला पेज यहीं से शुरू होता है</value>
     </data>
@@ -1725,6 +1743,7 @@
     <data name="NavShowcases" xml:space="preserve">
         <value>शोकेस</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsAddTitle" xml:space="preserve">
         <value>नई शिफ़्ट</value>
     </data>
@@ -1770,18 +1789,21 @@
     <data name="ShiftsAllRoles" xml:space="preserve">
         <value>सभी भूमिकाएँ</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyCustomizeTitle" xml:space="preserve">
         <value>AI से वर्कबेंच को ही अपने हिसाब से बदलें</value>
     </data>
     <data name="HomeWhyCustomizeText" xml:space="preserve">
         <value>सिर्फ़ इसके पेज ही नहीं, यह टूल भी आप बदल सकते हैं। अपने AI एजेंट से वर्कबेंच की सुविधाएँ बदलने या वे टूल, डिवाइस और स्थितियाँ जोड़ने को कहें जिनकी आपकी टीम को ज़रूरत है।</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsNoStaff" xml:space="preserve">
         <value>कोई नहीं</value>
     </data>
     <data name="ShiftsNoRoles" xml:space="preserve">
         <value>कोई भूमिका नहीं</value>
     </data>
+    <!--#endif-->
     <data name="SignedInAs" xml:space="preserve">
         <value>इस रूप में साइन इन</value>
     </data>
@@ -2157,6 +2179,7 @@
     <data name="BuildingsVariantTable" xml:space="preserve">
         <value>टेबल</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsVariantCards" xml:space="preserve">
         <value>कार्ड</value>
     </data>
@@ -2181,6 +2204,7 @@
     <data name="BuildingsNamesLong" xml:space="preserve">
         <value>बहुत लंबे</value>
     </data>
+    <!--#endif-->
     <data name="Width" xml:space="preserve">
         <value>चौड़ाई</value>
     </data>
@@ -2262,6 +2286,7 @@
     <data name="NoCommentsYet" xml:space="preserve">
         <value>अभी कोई टिप्पणी नहीं।</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleFlowBuildings" xml:space="preserve">
         <value>इमारत जोड़ना</value>
     </data>
@@ -2274,6 +2299,7 @@
     <data name="SampleFlowBuildingsMap" xml:space="preserve">
         <value>“मैप” वही इमारतें नीदरलैंड के मैप पर दिखाता है।</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyLiveTitle" xml:space="preserve">
         <value>अपने AI एजेंट के साथ लाइव रिव्यू करें</value>
     </data>
@@ -2568,9 +2594,11 @@
     <data name="AccentRose" xml:space="preserve">
         <value>गुलाबी</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsViewSwitch" xml:space="preserve">
         <value>इमारतें इस रूप में दिखाएँ</value>
     </data>
+    <!--#endif-->
     <data name="CopyFailed" xml:space="preserve">
         <value>ब्राउज़र ने कॉपी करने की अनुमति नहीं दी। टेक्स्ट चुनें और खुद कॉपी करें।</value>
     </data>
@@ -4602,6 +4630,12 @@
     <data name="ProgressSamplesVisitorText" xml:space="preserve">
         <value>इस वर्कबेंच पर काम कर रहे एजेंटों के काम सिर्फ़ उसी कंप्यूटर पर दिखते हैं जिस पर यह चल रहा है। ये उदाहरण दिखाते हैं कि वहाँ आपको क्या दिखेगा।</value>
     </data>
+    <data name="ProgressEmptyText" xml:space="preserve">
+        <value>अभी कोई काम नहीं है। जब कोई एजेंट किसी लंबे काम पर लगेगा, जैसे डिप्लॉयमेंट या कोई नया फ़ीचर, तो उसके चरण और आपसे उसके सवाल यहाँ दिखेंगे।</value>
+    </data>
+    <data name="ProgressVisitorText" xml:space="preserve">
+        <value>एजेंटों के काम सिर्फ़ उसी कंप्यूटर पर दिखते हैं जिस पर यह वर्कबेंच चल रहा है, और उन रिव्यूअर को जिन्हें यह आमंत्रित करता है।</value>
+    </data>
     <data name="ProgressGroupNeedsYou" xml:space="preserve">
         <value>आपकी ज़रूरत है</value>
     </data>
@@ -4881,6 +4915,7 @@
     <data name="TimeHoursAgo" xml:space="preserve">
         <value>{0} घंटे पहले</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleDeployTitle" xml:space="preserve">
         <value>Test और Production पर डिप्लॉय करें</value>
     </data>
@@ -5067,6 +5102,7 @@
     <data name="SampleFixFeed3" xml:space="preserve">
         <value>मर्ज और प्रकाशित हो गया। Production अपडेट है।</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyProgressTitle" xml:space="preserve">
         <value>लंबे काम देखें, एक क्लिक में जवाब दें</value>
     </data>
@@ -5106,6 +5142,7 @@
     <data name="ProgressReport" xml:space="preserve">
         <value>रिपोर्ट</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleFixReport" xml:space="preserve">
         <value>**कारण:** रिपोर्ट बिक्री को सर्वर के दिन के हिसाब से गिनती थी, जो UTC पर चलता है, इसलिए स्टोर में आधी रात के बाद किया गया रिफ़ंड पिछले दिन में गिना जाता था।
 
@@ -5117,6 +5154,7 @@
 | Test पर आधी रात के बाद रिफ़ंड | सही दिन में |
 | merge के बाद Production | अपडेट हो गया |</value>
     </data>
+    <!--#endif-->
     <data name="Boards" xml:space="preserve">
         <value>बोर्ड</value>
     </data>
@@ -5177,6 +5215,7 @@
     <data name="DeployBoardVersion1" xml:space="preserve">
         <value>पहला संस्करण: आपके बदलावों से आपके यूज़र्स तक, इसी प्रोजेक्ट के लिए बनाया गया।</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="PaymentsBoardTitle" xml:space="preserve">
         <value>भुगतान लेना</value>
     </data>
@@ -5189,6 +5228,7 @@
     <data name="PaymentsBoardVersion2" xml:space="preserve">
         <value>हर प्रदाता पर एक चेकबॉक्स और एक भेजें बटन जोड़ा गया, क्योंकि आपने चुनना चाहा कि कौन-से प्रदाता सेट अप हों।</value>
     </data>
+    <!--#endif-->
     <data name="HomeBoardsTitle" xml:space="preserve">
         <value>टेक्स्ट की दीवार नहीं, बोर्ड</value>
     </data>
@@ -5568,7 +5608,7 @@
         <value>शुरुआती बढ़त</value>
     </data>
     <data name="HomeCardHeadStartText" xml:space="preserve">
-        <value>दोबारा इस्तेमाल करने या सीखने के लिए तैयार पेज, जैसे इमारतों का नक्शा और शिफ़्ट प्लानर।</value>
+        <value>दोबारा इस्तेमाल करने या सीखने के लिए तैयार पेज, जैसे आपके ऐप की थीम और कंपोनेंट और उसका सेटिंग्स पेज।</value>
     </data>
     <data name="HomeCardSafeTitle" xml:space="preserve">
         <value>बेझिझक आज़माएँ</value>
@@ -5603,6 +5643,7 @@
     <data name="ZoomOut" xml:space="preserve">
         <value>ज़ूम आउट</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AddBuildingBoardSummary" xml:space="preserve">
         <value>सूची से फ़ॉर्म और मैप तक: इमारतों वाला पेज, कदम-दर-कदम।</value>
     </data>
@@ -5612,6 +5653,7 @@
     <data name="AddBuildingBoardLead" xml:space="preserve">
         <value>कोई प्रसिद्ध इमारत कैसे जोड़ता है, सीधे पेज पर ही समझाया गया।</value>
     </data>
+    <!--#endif-->
     <data name="ShareTitle" xml:space="preserve">
         <value>वर्कबेंच शेयर करें</value>
     </data>

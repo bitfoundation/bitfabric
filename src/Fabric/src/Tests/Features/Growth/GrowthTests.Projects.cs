@@ -172,7 +172,9 @@ public partial class GrowthTests
     {
         var server = new AppTestServer();
 
-        await server.Build(configureTestApiAppServices: services => services.Replace(ServiceDescriptor.Scoped(provider => ActivatorUtilities.CreateInstance<GrowthService>(provider, new FixedClock(now)))))
+        // The global admin's account licenses several projects of its own.
+        await server.Build(configureTestApiAppServices: services => services.Replace(ServiceDescriptor.Scoped(provider => ActivatorUtilities.CreateInstance<GrowthService>(provider, new FixedClock(now)))),
+                           configureTestConfiguration: configuration => configuration["Licensing:FreeLicenses"] = "10")
                     .Start(TestContext.CancellationToken);
 
         return server;

@@ -30,6 +30,15 @@ public class AppClaimTypes
     public const int UNLIMITED_PRIVILEGED_SESSIONS = -1;
 
     /// <summary>
+    /// Number: how many projects a User group's members get a free license for. Unlike <see cref="MAX_PRIVILEGED_SESSIONS"/>,
+    /// it is the account's in every team, so the highest of all its groups' counts, whichever team holds the group.
+    /// </summary>
+    public const string MAX_FREE_LICENSES = "mx-f-l";
+
+    /// <summary>The <see cref="MAX_FREE_LICENSES"/> value meaning "no limit".</summary>
+    public const int UNLIMITED_FREE_LICENSES = -1;
+
+    /// <summary>
     /// Unix time seconds: the moment until which the session stays elevated (stored like the JWT's exp claim).
     /// The session is considered elevated as long as the current time hasn't passed this value, so a stale
     /// (already-passed) value is harmless and can be safely carried across refresh token calls.

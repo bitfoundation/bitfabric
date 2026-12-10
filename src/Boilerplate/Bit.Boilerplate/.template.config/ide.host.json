@@ -75,6 +75,10 @@
         {
             "id": "webAppUrl",
             "isVisible": false
+        },
+        {
+            "id": "workbenchSamples",
+            "isVisible": false
         }
     ]
 }
