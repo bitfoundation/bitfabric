@@ -1,6 +1,6 @@
 {
     "template": "bit-bp",
-    "version": "11.1.0-pre-02",
+    "version": "11.1.0",
     "name": "Boilerplate",
     "options": {
         "framework": "net11.0",
