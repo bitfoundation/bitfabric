@@ -21,7 +21,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <Content Include="Bit.Boilerplate\**" Exclude="Bit.Boilerplate\.vs\**;Bit.Boilerplate\**\bin\**\*;Bit.Boilerplate\**\obj\**\*; " />
+        <Content Include="Bit.Boilerplate\**" Exclude="Bit.Boilerplate\.vs\**;Bit.Boilerplate\**\bin\**\*;Bit.Boilerplate\**\obj\**\*;Bit.Boilerplate\src\Internal\**" />
         <Compile Remove="**\*" />
     </ItemGroup>
 
