@@ -189,7 +189,7 @@ public class ExtensionTests
         var input = new LineReader();
         var output = new LineWriter();
 
-        var serving = ExtensionServer.RunAsync(host.Services, project, null, input, output, TestContext.CancellationToken);
+        var serving = ExtensionServer.RunAsync(host.Services, project, null, input, output, TestContext.CancellationToken, frameAncestor: "http://localhost:6198");
         var ready = JsonSerializer.Deserialize<JsonElement>(await output.Lines.Reader.ReadAsync(TestContext.CancellationToken));
         var url = new Uri(ready.GetProperty("url").GetString()!);
 
@@ -202,6 +202,8 @@ public class ExtensionTests
         StringAssert.Contains(html, "Shop");
         Assert.IsFalse(home.Headers.Contains("X-Frame-Options"), "VS Code's webviews frame the pages.");
         StringAssert.Contains(string.Join(' ', home.Headers.GetValues("Content-Security-Policy")), "vscode-webview:");
+        StringAssert.Contains(string.Join(' ', home.Headers.GetValues("Content-Security-Policy")), "http://localhost:6198", "The Workbench that shows the pages frames them too.");
+        Assert.IsFalse(ExtensionServer.IsLocalOrigin("https://attacker.example"), "Only a page on this computer may frame them.");
 
         using var withoutToken = await http.GetAsync(new Uri(url, "/home"), TestContext.CancellationToken);
         Assert.AreEqual(HttpStatusCode.NotFound, withoutToken.StatusCode);
@@ -259,6 +261,127 @@ public class ExtensionTests
         Assert.AreEqual(1, workbench.Tasks.Single().NeedsYou);
         Assert.IsFalse(File.Exists(Path.Combine(folder, "6032.json")), "The file of a Workbench whose process is gone is deleted.");
         Assert.IsTrue(File.Exists(Path.Combine(folder, "6033.json")), "Another project's Workbench is left alone.");
+    }
+
+    [TestMethod]
+    public async Task AWorkbench_Should_BeRememberedWithItsBoardsAndPages_ForWhenItDoesntRun()
+    {
+        using var host = new TestHost();
+        var clone = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "shop")).FullName;
+        File.WriteAllText(Path.Combine(Directory.CreateDirectory(Path.Combine(clone, ".git")).FullName, "HEAD"), "ref: refs/heads/main\n");
+        File.WriteAllText(Path.Combine(clone, ProjectBit.FileName), """{ "name": "Shop" }""");
+        var folder = Directory.CreateDirectory(Path.Combine(host.Home, ".bitplatform", "workbenches")).FullName;
+        var registration = Path.Combine(folder, "6031.json");
+        File.WriteAllText(registration, JsonSerializer.Serialize(new { port = 6031, url = "http://localhost:6031", processId = Environment.ProcessId, gitCommonDir = Path.Combine(clone, ".git").Replace('\\', '/'), workingTree = clone.Replace('\\', '/') }));
+        var answers = new Dictionary<string, string>
+        {
+            ["/api/workbench"] = "{}",
+            ["/api/boards"] = """[{"id":"payments","title":"Payment providers","kind":"comparison"}]""",
+            ["/api/pages"] = """[{"key":"orders","title":"Orders","status":"draft"}]""",
+            ["/api/progress"] = "[]"
+        };
+        using var http = new HttpClient(new Answers(answers));
+        var project = new ExtensionProject(host.Services, clone);
+        var finder = new WorkbenchFinder(host.Services, project, http);
+
+        Assert.IsNull(finder.KnownOfThisFolder(), "Nothing is known before bit sees it run.");
+        Assert.IsTrue(await finder.IsUpAsync("http://localhost:6031", TestContext.CancellationToken));
+        await finder.FindAsync(TestContext.CancellationToken);
+
+        File.Delete(registration);
+        answers.Clear();
+        var stopped = new WorkbenchFinder(host.Services, new ExtensionProject(host.Services, clone), http);
+
+        Assert.IsEmpty(await stopped.FindAsync(TestContext.CancellationToken));
+        Assert.IsFalse(await stopped.IsUpAsync("http://localhost:6031", TestContext.CancellationToken), "A Workbench that stopped since the last look is caught before its page opens.");
+        var known = stopped.KnownOfThisFolder()!;
+        Assert.AreEqual("shop", known.Name);
+        Assert.AreEqual("Payment providers", known.Boards.Single().Title);
+        Assert.AreEqual("Orders", known.Pages.Single().Title);
+    }
+
+    [TestMethod]
+    public async Task Ask_Should_OnlyOpenTheAisChat_AndShowWhatToWriteThere()
+    {
+        using var host = new TestHost();
+        var output = new LineWriter();
+        var vsCode = new VsCodeHost(output);
+        vsCode.Receive("""{"bit":"state","isKnown":true,"extensions":["anthropic.claude-code"]}""");
+        var project = new ExtensionProject(host.Services, Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "Shop")).FullName) { PickedAi = "claude" };
+        var actions = new ExtensionActions(host.Services, vsCode, project, null!);
+        var notes = new List<AskNote>();
+        actions.AskNoteShown += notes.Add;
+
+        var asking = actions.AskAsync("Add a bookings page where customers pick a time slot", isExample: true);
+        var request = await AnswerAsync(output, vsCode, """{"opened":true}""");
+        await asking;
+
+        Assert.AreEqual("openChat", request.GetProperty("method").GetString());
+        Assert.AreEqual("anthropic.claude-code", request.GetProperty("params").GetProperty("id").GetString());
+        Assert.IsFalse(request.GetProperty("params").TryGetProperty("prompt", out _), "bit never hands the AI's chat a prompt.");
+        Assert.IsFalse(output.Lines.Reader.TryRead(out var more), $"Nothing else is asked of VS Code, the clipboard included: {more}");
+        Assert.AreEqual(new AskNote(AskNoteKind.Example, "Add a bookings page where customers pick a time slot"), notes.Single());
+    }
+
+    [TestMethod]
+    public async Task YourOwnModel_Should_MakeCopilotYourAi_AndOpenVsCodesLanguageModels()
+    {
+        using var host = new TestHost();
+        var output = new LineWriter();
+        var vsCode = new VsCodeHost(output);
+        vsCode.Receive("""{"bit":"state","isKnown":true,"chatDisabled":true,"extensions":["anthropic.claude-code"]}""");
+        var project = new ExtensionProject(host.Services, Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "Shop")).FullName) { PickedAi = "claude" };
+        var actions = new ExtensionActions(host.Services, vsCode, project, null!);
+
+        var adding = actions.AddOwnModelAsync();
+        var setting = await AnswerAsync(output, vsCode, """{"changed":true}""");
+        var command = await AnswerAsync(output, vsCode, """{"ran":true}""");
+        await adding;
+
+        Assert.AreEqual("setting", setting.GetProperty("method").GetString());
+        Assert.AreEqual("chat.disableAIFeatures", setting.GetProperty("params").GetProperty("section").GetString());
+        Assert.IsFalse(setting.GetProperty("params").GetProperty("value").GetBoolean(), "Copilot's chat comes back.");
+        Assert.AreEqual("command", command.GetProperty("method").GetString());
+        Assert.AreEqual("workbench.action.chat.manage", command.GetProperty("params").GetProperty("command").GetString());
+        Assert.AreEqual("copilot", project.PickedAi);
+    }
+
+    [TestMethod]
+    public async Task AStoppedWorkbenchsName_Should_BeCopiedWithANote_UntilTheUserTurnsTheNoteOff()
+    {
+        using var host = new TestHost();
+        var output = new LineWriter();
+        var vsCode = new VsCodeHost(output);
+        var project = new ExtensionProject(host.Services, Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "Shop")).FullName);
+        var actions = new ExtensionActions(host.Services, vsCode, project, null!);
+        var notes = new List<AskNote>();
+        actions.AskNoteShown += notes.Add;
+
+        async Task CopyAsync()
+        {
+            var copying = actions.CopyForWorkbenchAsync("Payment providers", "Open the board “Payment providers”");
+            var request = await AnswerAsync(output, vsCode, """{"copied":true}""");
+            await copying;
+
+            Assert.AreEqual("copy", request.GetProperty("method").GetString());
+            Assert.AreEqual("Payment providers", request.GetProperty("params").GetProperty("text").GetString(), "Only the name is copied.");
+        }
+
+        await CopyAsync();
+        Assert.AreEqual(new AskNote(AskNoteKind.Workbench, "Open the board “Payment providers”", "Payment providers"), notes.Single());
+
+        project.WorkbenchCopyNoteHidden = true;
+        await CopyAsync();
+        Assert.HasCount(1, notes, "Don't show this again holds.");
+        Assert.IsTrue(CliSettings.Load(host.Environment).WorkbenchCopyNoteHidden, "It is kept on this computer, for every project.");
+    }
+
+    /// <summary>Answers the next request bit sends VS Code with <paramref name="result"/>, and returns that request.</summary>
+    private async Task<JsonElement> AnswerAsync(LineWriter output, VsCodeHost vsCode, string result)
+    {
+        var request = JsonSerializer.Deserialize<JsonElement>(await output.Lines.Reader.ReadAsync(TestContext.CancellationToken));
+        vsCode.Receive($$"""{"bit":"response","id":{{request.GetProperty("id").GetInt32()}},"result":{{result}}}""");
+        return request;
     }
 
     [TestMethod]

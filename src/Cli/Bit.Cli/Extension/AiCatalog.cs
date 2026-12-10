@@ -1,13 +1,12 @@
-﻿namespace Bit.Cli.Extension;
+namespace Bit.Cli.Extension;
 
 /// <param name="Key">The name bit keeps the pick by, in ~/.bitplatform/settings.json.</param>
 /// <param name="ExtensionId">Its id on the VS Code Marketplace, lower case.</param>
 /// <param name="Account">What the user signs in with, and what it costs where its maker says so (read on 2026-12-08).</param>
 /// <param name="BuiltIn">Part of VS Code itself, so never installed.</param>
 /// <param name="IsMore">Behind "More", after the three most people pick from.</param>
-/// <param name="CanFill">Another extension can open its chat with a prompt in it; the others get it copied for the user to paste.</param>
 /// <param name="AboutUrl">Its maker's page on using it in VS Code.</param>
-public sealed record AiOption(string Key, string ExtensionId, string Name, string Maker, string Account, string AboutUrl, bool BuiltIn = false, bool IsMore = false, bool CanFill = false)
+public sealed record AiOption(string Key, string ExtensionId, string Name, string Maker, string Account, string AboutUrl, bool BuiltIn = false, bool IsMore = false)
 {
     public string Icon => $"images/ai/{Key}.png";
 
@@ -22,17 +21,24 @@ public static class AiCatalog
 {
     public static IReadOnlyList<AiOption> All { get; } =
     [
-        new("copilot", "github.copilot-chat", "GitHub Copilot", "GitHub", "Built into VS Code. Signs in with GitHub, which has a free plan with monthly limits.", "https://code.visualstudio.com/docs/copilot/overview", BuiltIn: true, CanFill: true),
-        new("claude", "anthropic.claude-code", "Claude Code", "Anthropic", "Signs in with a paid Claude plan, Pro or higher.", "https://code.claude.com/docs/en/vs-code", CanFill: true),
+        new("copilot", "github.copilot-chat", "GitHub Copilot", "GitHub", "Built into VS Code. Signs in with GitHub, which has a free plan with monthly limits.", "https://code.visualstudio.com/docs/copilot/overview", BuiltIn: true),
+        new("claude", "anthropic.claude-code", "Claude Code", "Anthropic", "Signs in with a paid Claude plan, Pro or higher.", "https://code.claude.com/docs/en/vs-code"),
         new("codex", "openai.chatgpt", "Codex", "OpenAI", "Signs in with your ChatGPT account. The free plan has limits.", "https://developers.openai.com/codex/ide"),
         new("gemini", "google.geminicodeassist", "Gemini Code Assist", "Google", "Signs in with your Google account.", "https://developers.google.com/gemini-code-assist/docs/set-up-gemini", IsMore: true),
         new("vibe", "mistralai.mistral-vibe-code", "Mistral Vibe", "Mistral AI", "Signs in with your Mistral account.", "https://docs.mistral.ai/vibe/code/vs-code-extension", IsMore: true),
         new("cline", "saoudrizwan.claude-dev", "Cline", "Cline", "Signs in with your Cline account, or an AI provider's key.", "https://docs.cline.bot/getting-started/installing-cline", IsMore: true),
-        new("kiro", "kiro.kiro-for-vscode", "Kiro", "AWS", "Signs in with your Kiro account.", "https://kiro.dev/docs/extensions/vscode/", IsMore: true, CanFill: true),
+        new("kiro", "kiro.kiro-for-vscode", "Kiro", "AWS", "Signs in with your Kiro account.", "https://kiro.dev/docs/extensions/vscode/", IsMore: true),
         new("kilo", "kilocode.kilo-code", "Kilo Code", "Kilo Code", "Signs in with your Kilo account, or an AI provider's key.", "https://kilo.ai/docs/code-with-ai/platforms/vscode", IsMore: true)
     ];
 
     public const string DisableAiFeatures = "chat.disableAIFeatures";
+
+    /// <summary>VS Code's Language Models editor, where Copilot takes an API key, any provider's endpoint or a model on this computer.</summary>
+    public const string ManageModels = "workbench.action.chat.manage";
+
+    public const string OwnModelsUrl = "https://code.visualstudio.com/docs/agent-customization/model-providers";
+
+    public static AiOption Copilot => All[0];
 
     /// <summary>
     /// Whether to hide VS Code's built-in AI, Copilot's, the first time bit's extension runs in a VS Code: unless the user

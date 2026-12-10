@@ -14,12 +14,14 @@ public static class ExtensionCommand
         var serveProject = new Option<string?>(ProjectOptions.ProjectName) { Description = "The folder the VS Code window has open. Default: the current folder.", HelpName = "folder" };
         var hostOption = new Option<int?>("--host-pid") { Description = "The VS Code extension host's process: the pages stop when it ends.", HelpName = "pid" };
         var languageOption = new Option<string?>("--language") { Description = "VS Code's display language, such as fa or zh-cn. The pages show in it when bit has it and the user picked none.", HelpName = "language" };
+        var frameOption = new Option<string?>("--frame-ancestor") { Description = "A page on this computer that may frame the pages besides VS Code, such as the Workbench that shows them: its origin, like http://localhost:6198.", HelpName = "origin", Hidden = true };
 
         var serve = new Command("serve", "Serve the pages of bit's VS Code extension, on this computer only, for one VS Code window. The extension starts it; its first line is the pages' address.")
         {
             serveProject,
             hostOption,
-            languageOption
+            languageOption,
+            frameOption
         };
 
         serve.SetAction(async (parseResult, cancellationToken) =>
@@ -30,12 +32,17 @@ public static class ExtensionCommand
             if (Directory.Exists(folder) is false)
                 return cli.UsageError("folder-missing", $"{folder} doesn't exist.");
 
+            var frameAncestor = parseResult.GetValue(frameOption);
+
+            if (frameAncestor is not null && ExtensionServer.IsLocalOrigin(frameAncestor) is false)
+                return cli.UsageError("frame-ancestor", $"{frameAncestor} isn't the origin of a page on this computer, like http://localhost:6198.");
+
             var output = new StreamWriter(Console.OpenStandardOutput(), new UTF8Encoding(false)) { AutoFlush = true };
             var input = new StreamReader(Console.OpenStandardInput(), new UTF8Encoding(false));
 
             ExtensionLanguage.Apply(ExtensionLanguage.Resolve(ExtensionLanguage.Picked(cli.Environment), parseResult.GetValue(languageOption), CultureInfo.InstalledUICulture));
 
-            return await ExtensionServer.RunAsync(cli, folder, parseResult.GetValue(hostOption), input, output, cancellationToken);
+            return await ExtensionServer.RunAsync(cli, folder, parseResult.GetValue(hostOption), input, output, cancellationToken, frameAncestor);
         });
 
         var installProject = new Option<string?>(ProjectOptions.ProjectName) { Description = "The project whose recommended extensions to install too. Default: the current folder.", HelpName = "folder" };

@@ -16,8 +16,5 @@
     "It runs {0} in a terminal. Once it's done, press Try again.": "این کار {0} را در یک ترمینال اجرا می‌کند. وقتی تمام شد، روی «تلاش مجدد» بزنید.",
     "bit couldn't open this page": "bit نتوانست این صفحه را باز کند",
     "Your AI can find out why: copy what bit said below into its chat, or try again.": "AI شما می‌تواند دلیلش را پیدا کند: آنچه bit در پایین گفته را در چتش کپی کنید، یا دوباره تلاش کنید.",
-    "bit didn't start within a minute.": "bit در یک دقیقه اجرا نشد.",
-    "The prompt is copied. Paste it into the chat with {0} and press Enter.": "Prompt کپی شد. با {0} آن را در چت بچسبانید و Enter را بزنید.",
-    "The prompt is copied. Open {0}'s chat, paste it with {1} and press Enter.": "Prompt کپی شد. چت {0} را باز کنید، با {1} آن را بچسبانید و Enter را بزنید.",
-    "The prompt is copied. Open your AI's chat, paste it with {0} and press Enter.": "Prompt کپی شد. چت AI خود را باز کنید، با {0} آن را بچسبانید و Enter را بزنید."
+    "bit didn't start within a minute.": "bit در یک دقیقه اجرا نشد."
 }

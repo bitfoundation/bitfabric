@@ -1,8 +1,0 @@
-@inherits ExtensionPart
-
-@* A pane whose Workbenches couldn't be read: why, and a retry. *@
-<div class="failure" role="alert">
-    <BitIcon IconName="@BitIconName.Warning" Size="BitSize.Small" Class="failure-icon" />
-    <span class="failure-text">@(Message ?? T("Couldn't read the running Workbenches.", "Workbench های در حال اجرا خوانده نشدند."))</span>
-    <BitButton Variant="BitVariant.Text" Class="x-text" IconName="@BitIconName.Refresh" OnClick="OnRetry">@T("Try again", "دوباره")</BitButton>
-</div>

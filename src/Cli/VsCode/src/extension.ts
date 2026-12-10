@@ -112,8 +112,8 @@ function findProject(): string | undefined {
         .find(found => found !== undefined);
 }
 
-/** The commands bit's pages may run: the pickers VS Code has for its own language and theme. */
-const allowedCommands = new Set(['workbench.action.configureLocale', 'workbench.action.selectTheme']);
+/** The commands bit's pages may run: the pickers VS Code has for its own language and theme, and its Language Models editor. */
+const allowedCommands = new Set(['workbench.action.configureLocale', 'workbench.action.selectTheme', 'workbench.action.chat.manage']);
 
 /** The settings bit's pages may change, each with the values it takes. */
 const allowedSettings: Record<string, (value: unknown) => boolean> = {
@@ -148,8 +148,6 @@ async function handle(request: BitRequest, pages: Pages, context: vscode.Extensi
     const text = (name: string) => typeof params[name] === 'string' ? params[name] as string : '';
 
     switch (request.method) {
-        case 'ask':
-            return { how: await ai.ask(text('id'), text('name'), text('prompt')) };
         case 'openChat':
             return { opened: await ai.openChat(text('id')) };
         case 'install':

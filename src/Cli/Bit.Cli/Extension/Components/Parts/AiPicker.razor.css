@@ -58,6 +58,20 @@
     height: 1.5rem;
 }
 
+.glyph {
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background-color: var(--x-accent-soft);
+    --bit-Icon-size: 1.25rem;
+    --bit-Icon-color: var(--x-accent-text);
+}
+
+.compact .glyph {
+    border-radius: 4px;
+    --bit-Icon-size: 0.875rem;
+}
+
 .text {
     display: flex;
     flex-direction: column;

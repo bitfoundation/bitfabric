@@ -1,0 +1,18 @@
+.copy-button {
+    display: inline-flex;
+    flex-shrink: 0;
+}
+
+.copy-button ::deep .copy {
+    opacity: 0.55;
+}
+
+.copy-button ::deep .copy:hover,
+.copy-button ::deep .copy:focus-visible,
+.copy-button ::deep .copied {
+    opacity: 1;
+}
+
+.copy-button ::deep .copied {
+    color: var(--bit-clr-suc);
+}

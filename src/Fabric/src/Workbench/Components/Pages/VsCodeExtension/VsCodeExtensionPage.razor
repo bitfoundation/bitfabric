@@ -1,7 +1,4 @@
-@inherits ExtensionPageBase
+@inherits WorkbenchComponentBase
 
-@* bit's VS Code extension, its sidebar view designed on sample data before the extension is written. Its store lives in a scope of the page. *@
-<BlexScope TStore="VsCodeExtensionStore" Key="sidebar" Context="store">
-    <ExtensionSidebar Store="store" Project="project" Workspace="workspace" IsLoading="isLoading" IsFailed="isFailed"
-                      IsWorkspaceFailed="isWorkspaceFailed" IsTabs="@(Direction == TabsKey)" OnRetry="Load" />
-</BlexScope>
+@* bit's view in VS Code's side bar, as the extension shows it. *@
+<ExtensionFrame Path="side" />

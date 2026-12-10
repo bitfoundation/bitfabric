@@ -16,8 +16,5 @@
     "It runs {0} in a terminal. Once it's done, press Try again.": "Det kör {0} i en terminal. När det är klart klickar du på ”Försök igen”.",
     "bit couldn't open this page": "bit kunde inte öppna den här sidan",
     "Your AI can find out why: copy what bit said below into its chat, or try again.": "Din AI kan ta reda på varför: kopiera det bit skrev nedan till dess chatt, eller försök igen.",
-    "bit didn't start within a minute.": "bit startade inte inom en minut.",
-    "The prompt is copied. Paste it into the chat with {0} and press Enter.": "Prompten är kopierad. Klistra in den i chatten med {0} och tryck på Enter.",
-    "The prompt is copied. Open {0}'s chat, paste it with {1} and press Enter.": "Prompten är kopierad. Öppna chatten i {0}, klistra in den med {1} och tryck på Enter.",
-    "The prompt is copied. Open your AI's chat, paste it with {0} and press Enter.": "Prompten är kopierad. Öppna din AI:s chatt, klistra in den med {0} och tryck på Enter."
+    "bit didn't start within a minute.": "bit startade inte inom en minut."
 }

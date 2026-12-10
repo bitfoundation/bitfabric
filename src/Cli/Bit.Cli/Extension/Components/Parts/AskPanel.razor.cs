@@ -12,12 +12,9 @@ public partial class AskPanel
 
     private string AiName => Ai?.Name ?? L["Your AI"];
 
-    private string HowAskWorks => Ai switch
-    {
-        { CanFill: true } ai => L["Ask puts the words in a new {0} chat, and nothing is sent until you press Enter.", ai.Name],
-        { } ai => L["Ask copies the words and opens {0}: paste them with {1} and press Enter.", ai.Name, State.PasteKeys],
-        _ => L["Pick your AI above, and Ask puts the words in its chat for you. Until then, Copy puts them on the clipboard for your AI's chat."]
-    };
+    private string HowAskWorks => Ai is { } ai
+        ? L["Ask opens {0}'s chat, where you write in your own words: bit never sees or types into it.", ai.Name]
+        : L["Pick your AI above, and Ask opens its chat for you to write in."];
 
     /// <summary>The conversation, with who speaks named only where the speaker changes, as bit CLI shows it.</summary>
     private IEnumerable<(IdeaBeat Beat, string? Speaker, bool IsNewSpeaker)> Conversation

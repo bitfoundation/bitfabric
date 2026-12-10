@@ -85,15 +85,6 @@
   <data name="You" xml:space="preserve">
     <value>Vous</value>
   </data>
-  <data name="Ask puts the words in a new {0} chat, and nothing is sent until you press Enter." xml:space="preserve">
-    <value>« Demander » met le texte dans un nouveau chat {0}, et rien n'est envoyé tant que vous n'appuyez pas sur Enter.</value>
-  </data>
-  <data name="Ask copies the words and opens {0}: paste them with {1} and press Enter." xml:space="preserve">
-    <value>« Demander » copie le texte et ouvre {0} : collez-le avec {1} et appuyez sur Enter.</value>
-  </data>
-  <data name="Pick your AI above, and Ask puts the words in its chat for you. Until then, Copy puts them on the clipboard for your AI's chat." xml:space="preserve">
-    <value>Choisissez votre IA ci-dessus, et « Demander » mettra le texte dans son chat pour vous. En attendant, « Copier » le place dans le presse-papiers pour le chat de votre IA.</value>
-  </data>
   <data name="Where you are" xml:space="preserve">
     <value>Où vous êtes</value>
   </data>
@@ -319,35 +310,8 @@
   <data name="VS Code's Extensions view says why. Install it there, or try again." xml:space="preserve">
     <value>La vue Extensions de VS Code indique pourquoi. Installez-le depuis cette vue, ou réessayez.</value>
   </data>
-  <data name="It's in a new {0} chat" xml:space="preserve">
-    <value>C'est dans un nouveau chat {0}</value>
-  </data>
-  <data name="Read it, change it to what you need, then press Enter to send it." xml:space="preserve">
-    <value>Relisez-le, adaptez-le à ce dont vous avez besoin, puis appuyez sur Enter pour l'envoyer.</value>
-  </data>
-  <data name="Read it, then press Enter to send it." xml:space="preserve">
-    <value>Relisez-le, puis appuyez sur Enter pour l'envoyer.</value>
-  </data>
-  <data name="Copied for {0}" xml:space="preserve">
-    <value>Copié pour {0}</value>
-  </data>
-  <data name="Paste it into its chat with {0}, change it to what you need, then press Enter to send it." xml:space="preserve">
-    <value>Collez-le dans son chat avec {0}, adaptez-le à ce dont vous avez besoin, puis appuyez sur Enter pour l'envoyer.</value>
-  </data>
-  <data name="Paste it into its chat with {0}, then press Enter to send it." xml:space="preserve">
-    <value>Collez-le dans son chat avec {0}, puis appuyez sur Enter pour l'envoyer.</value>
-  </data>
-  <data name="{0} isn't installed" xml:space="preserve">
-    <value>{0} n'est pas installé</value>
-  </data>
-  <data name="Install it under Pick your AI, or pick another." xml:space="preserve">
-    <value>Installez-le sous « Choisissez votre IA », ou choisissez-en une autre.</value>
-  </data>
   <data name="Copied" xml:space="preserve">
     <value>Copié</value>
-  </data>
-  <data name="Paste it into your AI's chat with {0}." xml:space="preserve">
-    <value>Collez-le dans le chat de votre IA avec {0}.</value>
   </data>
   <data name="Built into VS Code. Signs in with GitHub, which has a free plan with monthly limits." xml:space="preserve">
     <value>Intégré à VS Code. Se connecte avec GitHub, qui propose une offre gratuite avec des limites mensuelles.</value>
@@ -603,5 +567,71 @@
   </data>
   <data name="Microsoft Visual Studio Code, known as VS Code, is where every AI agent has its official, dedicated extension. bit set up what your project needs and opened it here, so your AI works right next to your app." xml:space="preserve">
     <value>Microsoft Visual Studio Code, connu sous le nom de VS Code, est l'éditeur pour lequel chaque agent d'IA a son extension officielle et dédiée. bit a préparé ce dont votre projet a besoin et l'a ouvert ici, pour que votre IA travaille juste à côté de votre app.</value>
+  </data>
+  <data name="Ask opens {0}'s chat, where you write in your own words: bit never sees or types into it." xml:space="preserve">
+    <value>Demander ouvre le chat de {0}, où vous écrivez avec vos propres mots : bit ne le voit jamais et n'y écrit jamais.</value>
+  </data>
+  <data name="Pick your AI above, and Ask opens its chat for you to write in." xml:space="preserve">
+    <value>Choisissez votre IA ci-dessus, et Demander ouvrira son chat pour que vous y écriviez.</value>
+  </data>
+  <data name="Write it in {0}'s chat" xml:space="preserve">
+    <value>Écrivez-le dans le chat de {0}</value>
+  </data>
+  <data name="bit is privacy-first: VS Code keeps each extension's chat to itself, so bit never sees what you write to {0}, and never types there for you." xml:space="preserve">
+    <value>bit place la confidentialité en premier : VS Code garde le chat de chaque extension pour elle seule, donc bit ne voit jamais ce que vous écrivez à {0} et n'y écrit jamais à votre place.</value>
+  </data>
+  <data name="This is only an idea. Write something like it there, in your own words:" xml:space="preserve">
+    <value>Ce n'est qu'une idée. Écrivez quelque chose de semblable là-bas, avec vos propres mots :</value>
+  </data>
+  <data name="Write it there, or copy it from here:" xml:space="preserve">
+    <value>Écrivez-le là-bas, ou copiez-le d'ici :</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Your Workbench isn't running" xml:space="preserve">
+    <value>Votre Workbench n'est pas lancé</value>
+  </data>
+  <data name="Your AI starts it. bit copied “{0}” for you: paste it into {1}'s chat and ask it to open it, like this:" xml:space="preserve">
+    <value>Votre IA le démarre. bit a copié « {0} » pour vous : collez-le dans le chat de {1} et demandez-lui de l'ouvrir, comme ceci :</value>
+  </data>
+  <data name="Your AI starts it. bit copied what to ask: paste it into {0}'s chat and press Enter." xml:space="preserve">
+    <value>Votre IA le démarre. bit a copié ce qu'il faut demander : collez-le dans le chat de {0} et appuyez sur Entrée.</value>
+  </data>
+  <data name="Don't show this again" xml:space="preserve">
+    <value>Ne plus afficher</value>
+  </data>
+  <data name="your AI, mid-sentence" xml:space="preserve">
+    <value>votre IA</value>
+  </data>
+  <data name="Not running" xml:space="preserve">
+    <value>Pas lancé</value>
+  </data>
+  <data name="Your AI starts it. Pick a board or a page to copy its name for your AI." xml:space="preserve">
+    <value>Votre IA le démarre. Choisissez un tableau ou une page pour copier son nom pour votre IA.</value>
+  </data>
+  <data name="Copy its name" xml:space="preserve">
+    <value>Copier son nom</value>
+  </data>
+  <data name="Open the board “{0}”" xml:space="preserve">
+    <value>Ouvre le tableau « {0} »</value>
+  </data>
+  <data name="Open the page “{0}”" xml:space="preserve">
+    <value>Ouvre la page « {0} »</value>
+  </data>
+  <data name="How VS Code takes your own models, on its site" xml:space="preserve">
+    <value>Comment VS Code prend vos propres modèles, sur son site</value>
+  </data>
+  <data name="Through GitHub Copilot" xml:space="preserve">
+    <value>Via GitHub Copilot</value>
+  </data>
+  <data name="Add your model" xml:space="preserve">
+    <value>Ajouter votre modèle</value>
+  </data>
+  <data name="Your own model" xml:space="preserve">
+    <value>Votre propre modèle</value>
+  </data>
+  <data name="An API key from any AI provider, models like DeepSeek, Qwen or Kimi, or one that runs on your computer, even offline. No Copilot plan needed." xml:space="preserve">
+    <value>Une clé d'API de n'importe quel fournisseur d'IA, des modèles comme DeepSeek, Qwen ou Kimi, ou un modèle qui tourne sur votre ordinateur, même hors ligne. Aucun forfait Copilot nécessaire.</value>
   </data>
 </root>

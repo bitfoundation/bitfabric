@@ -9,6 +9,23 @@ namespace Bit.Cli.Extension;
 /// <param name="Body">What the user does next, when there is something to do.</param>
 public sealed record ExtensionNotice(string Title, string? Body, BitColor Color);
 
+public enum AskNoteKind
+{
+    /// <summary>One of the examples, to write in the user's own words.</summary>
+    Example,
+
+    /// <summary>A prompt to write as it is, such as running the app.</summary>
+    Prompt,
+
+    /// <summary>What to ask for a board or a page of a Workbench that isn't running, whose name was copied.</summary>
+    Workbench
+}
+
+/// <summary>What the user writes in their AI's chat themselves, which a dialog shows them: bit never types into it.</summary>
+/// <param name="Text">The words to write there, which the dialog can copy.</param>
+/// <param name="Copied">What bit already copied for the user, such as a board's name.</param>
+public sealed record AskNote(AskNoteKind Kind, string Text, string? Copied = null);
+
 /// <summary>
 /// What the pages ask VS Code to do through the extension (See <see cref="VsCodeHost"/>), and what each one tells the user
 /// it did. One per page, so each page's notices show on it.
@@ -20,6 +37,8 @@ public sealed class ExtensionActions(CliServices cli, VsCodeHost host, Extension
     public event Action? Changed;
 
     public event Action<ExtensionNotice>? Notified;
+
+    public event Action<AskNote>? AskNoteShown;
 
     public bool IsInstalling(AiOption ai) => installing.Contains(ai.Key);
 
@@ -33,6 +52,16 @@ public sealed class ExtensionActions(CliServices cli, VsCodeHost host, Extension
 
         project.PickedAi = ai.Key;
         Changed?.Invoke();
+    }
+
+    /// <summary>
+    /// An API key, models like DeepSeek's or one on this computer: GitHub Copilot takes them all with no plan of its own, so
+    /// it becomes the user's AI and VS Code opens where they add the model (the founder, 2026-12-10).
+    /// </summary>
+    public async Task AddOwnModelAsync()
+    {
+        await PickAsync(AiCatalog.Copilot);
+        await RunCommandAsync(AiCatalog.ManageModels);
     }
 
     public async Task InstallAsync(AiOption ai)
@@ -93,39 +122,38 @@ public sealed class ExtensionActions(CliServices cli, VsCodeHost host, Extension
         await host.RequestAsync("showExtension", new { id = ai.ExtensionId });
     }
 
-    /// <summary>Hands <paramref name="prompt"/> to the AI the user works with: a new chat with it filled in, or copied where the AI has no way in.</summary>
+    /// <summary>
+    /// Opens the chat of the AI the user works with and shows them what to write there. bit never types into it, nor copies
+    /// anything unasked: the user writes it, or copies it from the dialog (vscode-extension.md, Opening the AI's chat).
+    /// </summary>
     public async Task AskAsync(string prompt, bool isExample = false)
     {
-        if (AiCatalog.Current(project.PickedAi, host.State) is not { } ai)
+        if (AiCatalog.Current(project.PickedAi, host.State) is { } ai)
         {
-            await CopyAsync(prompt);
-            return;
+            await OpenChatAsync(ai);
         }
 
-        var result = await host.RequestAsync("ask", new { ai = ai.Key, id = ai.ExtensionId, name = ai.Name, prompt });
-        switch (ReadString(result, "how"))
+        AskNoteShown?.Invoke(new(isExample ? AskNoteKind.Example : AskNoteKind.Prompt, prompt));
+    }
+
+    /// <summary>
+    /// Copies <paramref name="name"/>, a stopped Workbench's board or page, for the user's AI to open, and says so with
+    /// <paramref name="ask"/> as an example of what to write, until the user turns that note off.
+    /// </summary>
+    public async Task CopyForWorkbenchAsync(string name, string ask)
+    {
+        await CopyAsync(name);
+
+        if (project.WorkbenchCopyNoteHidden is false)
         {
-            case "filled":
-                Notify(new(localizer["It's in a new {0} chat", ai.Name], isExample ? localizer["Read it, change it to what you need, then press Enter to send it."] : localizer["Read it, then press Enter to send it."], BitColor.Info));
-                break;
-            case "copied":
-                Notify(new(localizer["Copied for {0}", ai.Name], isExample
-                    ? localizer["Paste it into its chat with {0}, change it to what you need, then press Enter to send it.", host.State.PasteKeys]
-                    : localizer["Paste it into its chat with {0}, then press Enter to send it.", host.State.PasteKeys], BitColor.Info));
-                break;
-            case "missing":
-                Notify(new(localizer["{0} isn't installed", ai.Name], localizer["Install it under Pick your AI, or pick another."], BitColor.Warning));
-                break;
-            default:
-                await CopyAsync(prompt);
-                break;
+            AskNoteShown?.Invoke(new(AskNoteKind.Workbench, ask, name));
         }
     }
 
+    /// <summary>Copies <paramref name="text"/> at the user's click; the button that asked says Copied for a moment.</summary>
     public async Task CopyAsync(string text)
     {
         await host.RequestAsync("copy", new { text });
-        Notify(new(localizer["Copied"], localizer["Paste it into your AI's chat with {0}.", host.State.PasteKeys], BitColor.Info));
     }
 
     /// <summary>Runs one of the VS Code commands the extension lets the pages run, such as picking a theme.</summary>
@@ -154,7 +182,4 @@ public sealed class ExtensionActions(CliServices cli, VsCodeHost host, Extension
 
     private static bool? Read(JsonElement? result, string name)
         => result is { ValueKind: JsonValueKind.Object } value && value.TryGetProperty(name, out var property) && property.ValueKind is JsonValueKind.True or JsonValueKind.False ? property.GetBoolean() : null;
-
-    private static string? ReadString(JsonElement? result, string name)
-        => result is { ValueKind: JsonValueKind.Object } value && value.TryGetProperty(name, out var property) && property.ValueKind is JsonValueKind.String ? property.GetString() : null;
 }

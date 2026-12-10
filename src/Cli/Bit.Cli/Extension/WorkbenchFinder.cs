@@ -38,6 +38,12 @@ public sealed record WorkbenchTask(string Id, string Title, string Status, strin
 
 public sealed record WorkbenchTaskSteps(int Done, int Total);
 
+/// <summary>The boards and pages a folder's Workbench had the last time bit saw it run, shown while it doesn't.</summary>
+public sealed record KnownWorkbench(string WorkingTree, IReadOnlyList<WorkbenchBoard> Boards, IReadOnlyList<WorkbenchPage> Pages)
+{
+    public string Name => Path.GetFileName(Path.TrimEndingDirectorySeparator(WorkingTree));
+}
+
 /// <summary>
 /// The Workbenches running from the window's project, the main clone's and each worktree's: each writes
 /// <c>~/.bitplatform/workbenches/&lt;port&gt;.json</c> while it runs (vscode-extension.md, Finding the Workbenches). One that
@@ -74,9 +80,66 @@ public sealed class WorkbenchFinder(CliServices cli, ExtensionProject project, H
 
         var found = await Task.WhenAll(candidates.Values.Select(c => ReadAsync(c, cancellationToken)));
 
+        foreach (var workbench in found.OfType<RunningWorkbench>())
+        {
+            Remember(workbench);
+        }
+
         return [.. found.OfType<RunningWorkbench>()
             .OrderByDescending(w => w.IsThisFolder)
             .ThenBy(w => w.Name, StringComparer.OrdinalIgnoreCase)];
+    }
+
+    /// <summary>Whether the Workbench at <paramref name="url"/> still answers, before a page of it opens in the browser.</summary>
+    public async Task<bool> IsUpAsync(string url, CancellationToken cancellationToken)
+        => await GetAsync<JsonElement?>(url, "api/workbench", cancellationToken) is { ValueKind: JsonValueKind.Object };
+
+    /// <summary>What this folder's Workbench had the last time bit saw it run, on this computer; null when bit never did.</summary>
+    public KnownWorkbench? KnownOfThisFolder()
+    {
+        if (project.WorkingTree is not { } workingTree)
+            return null;
+
+        try
+        {
+            var file = KnownFile(workingTree);
+            return File.Exists(file) ? JsonSerializer.Deserialize<KnownWorkbench>(File.ReadAllText(file), json) : null;
+        }
+        catch (Exception exp) when (exp is IOException or UnauthorizedAccessException or JsonException)
+        {
+            return null;
+        }
+    }
+
+    private void Remember(RunningWorkbench workbench)
+    {
+        if (workbench.WorkingTree is not { } workingTree)
+            return;
+
+        try
+        {
+            var file = KnownFile(workingTree);
+            var text = JsonSerializer.Serialize(new KnownWorkbench(workingTree, workbench.Boards, workbench.Pages), json);
+
+            if (File.Exists(file) && File.ReadAllText(file) == text)
+                return;
+
+            Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+            AtomicFile.WriteAllText(file, text);
+        }
+        catch (Exception exp) when (exp is IOException or UnauthorizedAccessException)
+        {
+            cli.Log.Write($"Couldn't keep what the Workbench of {workingTree} has: {exp.Message}");
+        }
+    }
+
+    /// <summary>One file for each folder a Workbench ran from, named by its path, beside the files of the running ones.</summary>
+    private string KnownFile(string workingTree)
+    {
+        var path = Path.TrimEndingDirectorySeparator(Path.GetFullPath(workingTree).Replace('\\', '/'));
+        var name = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(OperatingSystem.IsLinux() ? path : path.ToUpperInvariant())))[..16];
+
+        return Path.Combine(Folder, "known", $"{name}.json");
     }
 
     private IEnumerable<WorkbenchRegistration> ReadRegistrations()

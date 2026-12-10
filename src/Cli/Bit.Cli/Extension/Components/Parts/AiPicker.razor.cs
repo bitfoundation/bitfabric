@@ -26,6 +26,12 @@ public partial class AiPicker
         isChanging = false;
     }
 
+    private async Task AddOwnModel()
+    {
+        await Actions.AddOwnModelAsync();
+        isChanging = false;
+    }
+
     private async Task Install(AiOption ai)
     {
         await Actions.InstallAsync(ai);

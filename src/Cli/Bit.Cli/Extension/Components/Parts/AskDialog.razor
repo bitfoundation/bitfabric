@@ -1,0 +1,32 @@
+@inherits ExtensionPart
+
+<BitDialog @bind-IsOpen="isOpen" Title="@Title" ShowCancelButton="false" OkText="@L["OK"]" MaxWidth="min(100%, 32rem)">
+    @if (note is { } shown)
+    {
+        <div class="ask-note">
+            @if (shown.Kind is AskNoteKind.Workbench)
+            {
+                <p>
+                    @(shown.Copied == shown.Text
+                        ? L["Your AI starts it. bit copied what to ask: paste it into {0}'s chat and press Enter.", AiName]
+                        : L["Your AI starts it. bit copied “{0}” for you: paste it into {1}'s chat and ask it to open it, like this:", shown.Copied ?? "", AiName])
+                </p>
+            }
+            else
+            {
+                <p>@L["bit is privacy-first: VS Code keeps each extension's chat to itself, so bit never sees what you write to {0}, and never types there for you.", AiName]</p>
+                <p>@(shown.Kind is AskNoteKind.Example ? L["This is only an idea. Write something like it there, in your own words:"] : L["Write it there, or copy it from here:"])</p>
+            }
+
+            <div class="words">
+                <p dir="auto">@shown.Text</p>
+                <CopyButton Text="@shown.Text" />
+            </div>
+
+            @if (shown.Kind is AskNoteKind.Workbench)
+            {
+                <BitCheckbox Label="@L["Don't show this again"]" Value="Project.WorkbenchCopyNoteHidden" ValueChanged="HideWorkbenchNote" />
+            }
+        </div>
+    }
+</BitDialog>

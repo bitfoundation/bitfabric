@@ -85,15 +85,6 @@
   <data name="You" xml:space="preserve">
     <value>أنت</value>
   </data>
-  <data name="Ask puts the words in a new {0} chat, and nothing is sent until you press Enter." xml:space="preserve">
-    <value>يضع «اسأل» النص في محادثة جديدة في {0}، ولا يُرسَل شيء حتى تضغط Enter.</value>
-  </data>
-  <data name="Ask copies the words and opens {0}: paste them with {1} and press Enter." xml:space="preserve">
-    <value>ينسخ «اسأل» النص ويفتح {0}: الصقه باستخدام {1} واضغط Enter.</value>
-  </data>
-  <data name="Pick your AI above, and Ask puts the words in its chat for you. Until then, Copy puts them on the clipboard for your AI's chat." xml:space="preserve">
-    <value>اختر ذكاءك الاصطناعي في الأعلى، وسيضع «اسأل» النص في محادثته نيابةً عنك. وحتى ذلك الحين، يضع «نسخ» النص في الحافظة لتلصقه في محادثة ذكائك الاصطناعي.</value>
-  </data>
   <data name="Where you are" xml:space="preserve">
     <value>أين أنت</value>
   </data>
@@ -319,35 +310,8 @@
   <data name="VS Code's Extensions view says why. Install it there, or try again." xml:space="preserve">
     <value>يوضّح عرض Extensions في VS Code السبب. ثبّته من هناك، أو حاول مرة أخرى.</value>
   </data>
-  <data name="It's in a new {0} chat" xml:space="preserve">
-    <value>إنه في محادثة جديدة في {0}</value>
-  </data>
-  <data name="Read it, change it to what you need, then press Enter to send it." xml:space="preserve">
-    <value>اقرأه، وغيّره إلى ما تحتاجه، ثم اضغط Enter لإرساله.</value>
-  </data>
-  <data name="Read it, then press Enter to send it." xml:space="preserve">
-    <value>اقرأه، ثم اضغط Enter لإرساله.</value>
-  </data>
-  <data name="Copied for {0}" xml:space="preserve">
-    <value>تم النسخ لـ {0}</value>
-  </data>
-  <data name="Paste it into its chat with {0}, change it to what you need, then press Enter to send it." xml:space="preserve">
-    <value>الصقه في محادثته باستخدام {0}، وغيّره إلى ما تحتاجه، ثم اضغط Enter لإرساله.</value>
-  </data>
-  <data name="Paste it into its chat with {0}, then press Enter to send it." xml:space="preserve">
-    <value>الصقه في محادثته باستخدام {0}، ثم اضغط Enter لإرساله.</value>
-  </data>
-  <data name="{0} isn't installed" xml:space="preserve">
-    <value>{0} غير مثبّت</value>
-  </data>
-  <data name="Install it under Pick your AI, or pick another." xml:space="preserve">
-    <value>ثبّته من «اختر ذكاءك الاصطناعي»، أو اختر غيره.</value>
-  </data>
   <data name="Copied" xml:space="preserve">
     <value>تم النسخ</value>
-  </data>
-  <data name="Paste it into your AI's chat with {0}." xml:space="preserve">
-    <value>الصقه في محادثة ذكائك الاصطناعي باستخدام {0}.</value>
   </data>
   <data name="Built into VS Code. Signs in with GitHub, which has a free plan with monthly limits." xml:space="preserve">
     <value>مدمج في VS Code. يسجّل الدخول عبر GitHub، الذي يقدّم خطة مجانية بحدود شهرية.</value>
@@ -603,5 +567,71 @@
   </data>
   <data name="Microsoft Visual Studio Code, known as VS Code, is where every AI agent has its official, dedicated extension. bit set up what your project needs and opened it here, so your AI works right next to your app." xml:space="preserve">
     <value>Microsoft Visual Studio Code، المعروف باسم VS Code، هو المكان الذي صنع له كل وكيل ذكاء اصطناعي إضافته الرسمية المخصّصة. جهّز bit ما يحتاجه مشروعك وفتحه هنا، ليعمل الذكاء الاصطناعي الخاص بك بجوار تطبيقك مباشرة.</value>
+  </data>
+  <data name="Ask opens {0}'s chat, where you write in your own words: bit never sees or types into it." xml:space="preserve">
+    <value>يفتح «اسأل» محادثة {0}، حيث تكتب بكلماتك: لا يرى bit ما فيها ولا يكتب فيها أبدًا.</value>
+  </data>
+  <data name="Pick your AI above, and Ask opens its chat for you to write in." xml:space="preserve">
+    <value>اختر ذكاءك الاصطناعي أعلاه، وسيفتح «اسأل» محادثته لتكتب فيها.</value>
+  </data>
+  <data name="Write it in {0}'s chat" xml:space="preserve">
+    <value>اكتبه في محادثة {0}</value>
+  </data>
+  <data name="bit is privacy-first: VS Code keeps each extension's chat to itself, so bit never sees what you write to {0}, and never types there for you." xml:space="preserve">
+    <value>bit يضع الخصوصية أولًا: يُبقي VS Code محادثة كل إضافة خاصة بها، فلا يرى bit ما تكتبه إلى {0}، ولا يكتب هناك نيابةً عنك.</value>
+  </data>
+  <data name="This is only an idea. Write something like it there, in your own words:" xml:space="preserve">
+    <value>هذه مجرد فكرة. اكتب شيئًا مثلها هناك، بكلماتك أنت:</value>
+  </data>
+  <data name="Write it there, or copy it from here:" xml:space="preserve">
+    <value>اكتبه هناك، أو انسخه من هنا:</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>حسنًا</value>
+  </data>
+  <data name="Your Workbench isn't running" xml:space="preserve">
+    <value>Workbench الخاص بك لا يعمل</value>
+  </data>
+  <data name="Your AI starts it. bit copied “{0}” for you: paste it into {1}'s chat and ask it to open it, like this:" xml:space="preserve">
+    <value>يشغّله ذكاؤك الاصطناعي. نسخ bit «{0}» لك: الصقه في محادثة {1} واطلب منه أن يفتحه، هكذا:</value>
+  </data>
+  <data name="Your AI starts it. bit copied what to ask: paste it into {0}'s chat and press Enter." xml:space="preserve">
+    <value>يشغّله ذكاؤك الاصطناعي. نسخ bit ما تطلبه: الصقه في محادثة {0} واضغط Enter.</value>
+  </data>
+  <data name="Don't show this again" xml:space="preserve">
+    <value>لا تُظهر هذا مرة أخرى</value>
+  </data>
+  <data name="your AI, mid-sentence" xml:space="preserve">
+    <value>ذكائك الاصطناعي</value>
+  </data>
+  <data name="Not running" xml:space="preserve">
+    <value>لا يعمل</value>
+  </data>
+  <data name="Your AI starts it. Pick a board or a page to copy its name for your AI." xml:space="preserve">
+    <value>يشغّله ذكاؤك الاصطناعي. اختر لوحة أو صفحة لتنسخ اسمها لذكائك الاصطناعي.</value>
+  </data>
+  <data name="Copy its name" xml:space="preserve">
+    <value>انسخ اسمه</value>
+  </data>
+  <data name="Open the board “{0}”" xml:space="preserve">
+    <value>افتح اللوحة «{0}»</value>
+  </data>
+  <data name="Open the page “{0}”" xml:space="preserve">
+    <value>افتح الصفحة «{0}»</value>
+  </data>
+  <data name="How VS Code takes your own models, on its site" xml:space="preserve">
+    <value>كيف يأخذ VS Code نماذجك الخاصة، على موقعه</value>
+  </data>
+  <data name="Through GitHub Copilot" xml:space="preserve">
+    <value>عبر GitHub Copilot</value>
+  </data>
+  <data name="Add your model" xml:space="preserve">
+    <value>أضف نموذجك</value>
+  </data>
+  <data name="Your own model" xml:space="preserve">
+    <value>نموذجك الخاص</value>
+  </data>
+  <data name="An API key from any AI provider, models like DeepSeek, Qwen or Kimi, or one that runs on your computer, even offline. No Copilot plan needed." xml:space="preserve">
+    <value>مفتاح API من أي مزوّد ذكاء اصطناعي، أو نماذج مثل DeepSeek أو Qwen أو Kimi، أو نموذج يعمل على جهازك، حتى دون اتصال. لا حاجة إلى خطة Copilot.</value>
   </data>
 </root>

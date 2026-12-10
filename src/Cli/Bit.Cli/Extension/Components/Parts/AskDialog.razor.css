@@ -1,0 +1,28 @@
+.ask-note {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0 1.5rem 1.5rem;
+}
+
+.ask-note p {
+    margin: 0;
+    line-height: 1.45;
+}
+
+.words {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.625rem 0.5rem 0.625rem 0.875rem;
+    border-radius: 6px;
+    background-color: var(--x-surface);
+    border: 1px solid var(--bit-clr-brd-sec);
+}
+
+.words p {
+    flex: 1;
+    min-width: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}

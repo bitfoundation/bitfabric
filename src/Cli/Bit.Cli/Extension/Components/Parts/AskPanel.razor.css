@@ -92,7 +92,15 @@
     color: var(--bit-clr-fg-sec);
 }
 
+.prompt-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.25rem;
+}
+
 .prompt {
+    flex: 1;
+    min-width: 0;
     margin: 0;
     font-size: 1.25rem;
     font-weight: 600;

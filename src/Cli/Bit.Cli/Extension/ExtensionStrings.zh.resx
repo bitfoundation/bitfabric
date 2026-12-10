@@ -85,15 +85,6 @@
   <data name="You" xml:space="preserve">
     <value>你</value>
   </data>
-  <data name="Ask puts the words in a new {0} chat, and nothing is sent until you press Enter." xml:space="preserve">
-    <value>“提问”会把这段话放进一个新的 {0} 聊天，在你按 Enter 之前不会发送任何内容。</value>
-  </data>
-  <data name="Ask copies the words and opens {0}: paste them with {1} and press Enter." xml:space="preserve">
-    <value>“提问”会复制这段话并打开 {0}：用 {1} 粘贴，然后按 Enter。</value>
-  </data>
-  <data name="Pick your AI above, and Ask puts the words in its chat for you. Until then, Copy puts them on the clipboard for your AI's chat." xml:space="preserve">
-    <value>在上方选择你的 AI，“提问”就会帮你把这段话放进它的聊天里。在那之前，“复制”会把它放到剪贴板，方便你粘贴到 AI 的聊天中。</value>
-  </data>
   <data name="Where you are" xml:space="preserve">
     <value>你在哪里</value>
   </data>
@@ -319,35 +310,8 @@
   <data name="VS Code's Extensions view says why. Install it there, or try again." xml:space="preserve">
     <value>VS Code 的扩展视图会显示原因。请在那里安装，或者再试一次。</value>
   </data>
-  <data name="It's in a new {0} chat" xml:space="preserve">
-    <value>已放进新的 {0} 聊天</value>
-  </data>
-  <data name="Read it, change it to what you need, then press Enter to send it." xml:space="preserve">
-    <value>读一读，改成你需要的内容，然后按 Enter 发送。</value>
-  </data>
-  <data name="Read it, then press Enter to send it." xml:space="preserve">
-    <value>读一读，然后按 Enter 发送。</value>
-  </data>
-  <data name="Copied for {0}" xml:space="preserve">
-    <value>已为 {0} 复制</value>
-  </data>
-  <data name="Paste it into its chat with {0}, change it to what you need, then press Enter to send it." xml:space="preserve">
-    <value>用 {0} 粘贴到它的聊天中，改成你需要的内容，然后按 Enter 发送。</value>
-  </data>
-  <data name="Paste it into its chat with {0}, then press Enter to send it." xml:space="preserve">
-    <value>用 {0} 粘贴到它的聊天中，然后按 Enter 发送。</value>
-  </data>
-  <data name="{0} isn't installed" xml:space="preserve">
-    <value>{0} 未安装</value>
-  </data>
-  <data name="Install it under Pick your AI, or pick another." xml:space="preserve">
-    <value>在“选择你的 AI”中安装它，或者换一个。</value>
-  </data>
   <data name="Copied" xml:space="preserve">
     <value>已复制</value>
-  </data>
-  <data name="Paste it into your AI's chat with {0}." xml:space="preserve">
-    <value>用 {0} 粘贴到你的 AI 聊天中。</value>
   </data>
   <data name="Built into VS Code. Signs in with GitHub, which has a free plan with monthly limits." xml:space="preserve">
     <value>VS Code 内置。使用 GitHub 登录，GitHub 提供有每月额度的免费套餐。</value>
@@ -603,5 +567,71 @@
   </data>
   <data name="Microsoft Visual Studio Code, known as VS Code, is where every AI agent has its official, dedicated extension. bit set up what your project needs and opened it here, so your AI works right next to your app." xml:space="preserve">
     <value>Microsoft Visual Studio Code（简称 VS Code）是每个 AI 智能体都推出了官方专属扩展的地方。bit 已为你的项目准备好所需的一切并在这里打开，让你的 AI 就在你的应用旁边工作。</value>
+  </data>
+  <data name="Ask opens {0}'s chat, where you write in your own words: bit never sees or types into it." xml:space="preserve">
+    <value>“提问”会打开 {0} 的聊天，你在那里用自己的话来写：bit 从不查看，也从不在里面输入。</value>
+  </data>
+  <data name="Pick your AI above, and Ask opens its chat for you to write in." xml:space="preserve">
+    <value>先在上面选好你的 AI，“提问”就会打开它的聊天，让你在里面写。</value>
+  </data>
+  <data name="Write it in {0}'s chat" xml:space="preserve">
+    <value>在 {0} 的聊天里写下它</value>
+  </data>
+  <data name="bit is privacy-first: VS Code keeps each extension's chat to itself, so bit never sees what you write to {0}, and never types there for you." xml:space="preserve">
+    <value>bit 隐私优先：VS Code 让每个扩展的聊天只属于它自己，所以 bit 从不看到你写给 {0} 的内容，也从不替你在那里输入。</value>
+  </data>
+  <data name="This is only an idea. Write something like it there, in your own words:" xml:space="preserve">
+    <value>这只是一个思路。请在那里用你自己的话写下类似的内容：</value>
+  </data>
+  <data name="Write it there, or copy it from here:" xml:space="preserve">
+    <value>在那里写下它，或从这里复制：</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>确定</value>
+  </data>
+  <data name="Your Workbench isn't running" xml:space="preserve">
+    <value>你的 Workbench 没有在运行</value>
+  </data>
+  <data name="Your AI starts it. bit copied “{0}” for you: paste it into {1}'s chat and ask it to open it, like this:" xml:space="preserve">
+    <value>你的 AI 会启动它。bit 已为你复制“{0}”：把它粘贴到 {1} 的聊天里，请它打开，比如这样：</value>
+  </data>
+  <data name="Your AI starts it. bit copied what to ask: paste it into {0}'s chat and press Enter." xml:space="preserve">
+    <value>你的 AI 会启动它。bit 已复制要说的话：把它粘贴到 {0} 的聊天里，然后按 Enter。</value>
+  </data>
+  <data name="Don't show this again" xml:space="preserve">
+    <value>不再显示</value>
+  </data>
+  <data name="your AI, mid-sentence" xml:space="preserve">
+    <value>你的 AI</value>
+  </data>
+  <data name="Not running" xml:space="preserve">
+    <value>未运行</value>
+  </data>
+  <data name="Your AI starts it. Pick a board or a page to copy its name for your AI." xml:space="preserve">
+    <value>你的 AI 会启动它。选一个看板或页面，就会为你的 AI 复制它的名字。</value>
+  </data>
+  <data name="Copy its name" xml:space="preserve">
+    <value>复制名称</value>
+  </data>
+  <data name="Open the board “{0}”" xml:space="preserve">
+    <value>打开看板“{0}”</value>
+  </data>
+  <data name="Open the page “{0}”" xml:space="preserve">
+    <value>打开页面“{0}”</value>
+  </data>
+  <data name="How VS Code takes your own models, on its site" xml:space="preserve">
+    <value>VS Code 如何使用你自己的模型（见其网站）</value>
+  </data>
+  <data name="Through GitHub Copilot" xml:space="preserve">
+    <value>通过 GitHub Copilot</value>
+  </data>
+  <data name="Add your model" xml:space="preserve">
+    <value>添加你的模型</value>
+  </data>
+  <data name="Your own model" xml:space="preserve">
+    <value>你自己的模型</value>
+  </data>
+  <data name="An API key from any AI provider, models like DeepSeek, Qwen or Kimi, or one that runs on your computer, even offline. No Copilot plan needed." xml:space="preserve">
+    <value>任意 AI 服务商的 API 密钥、DeepSeek、Qwen 或 Kimi 等模型，或在你电脑上运行的模型，离线也可以。无需 Copilot 套餐。</value>
   </data>
 </root>

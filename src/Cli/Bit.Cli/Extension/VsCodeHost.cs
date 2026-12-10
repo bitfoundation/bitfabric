@@ -159,8 +159,6 @@ public sealed record VsCodeState
     public bool IsKnown { get; init; }
 
     public bool Has(string extensionId) => Extensions.Contains(extensionId, StringComparer.OrdinalIgnoreCase);
-
-    public string PasteKeys => Platform is "darwin" ? "⌘V" : "Ctrl+V";
 }
 
 /// <summary>The theme of the window: its kind and the <c>--vscode-*</c> variables a webview gets.</summary>

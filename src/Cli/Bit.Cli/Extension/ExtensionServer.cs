@@ -17,7 +17,12 @@ public static class ExtensionServer
     /// <summary>Who may frame the pages: VS Code's webviews, on the desktop and in a browser.</summary>
     public const string FrameAncestors = "'self' vscode-webview: vscode-file: https://*.vscode-cdn.net";
 
-    public static async Task<int> RunAsync(CliServices cli, string folder, int? hostProcessId, TextReader input, TextWriter output, CancellationToken cancellationToken)
+    /// <summary>An origin on this computer, such as the Workbench's, which shows the pages to design them (<c>--frame-ancestor</c>).</summary>
+    public static bool IsLocalOrigin(string origin)
+        => Uri.TryCreate(origin, UriKind.Absolute, out var uri) && uri.Scheme is "http" or "https" && uri.IsLoopback
+           && uri.AbsolutePath == "/" && string.IsNullOrEmpty(uri.Query) && string.IsNullOrEmpty(uri.Fragment) && origin.EndsWith('/') is false;
+
+    public static async Task<int> RunAsync(CliServices cli, string folder, int? hostProcessId, TextReader input, TextWriter output, CancellationToken cancellationToken, string? frameAncestor = null)
     {
         var token = Convert.ToHexStringLower(RandomNumberGenerator.GetBytes(16));
         var pathBase = $"/t/{token}";
@@ -92,7 +97,7 @@ public static class ExtensionServer
         app.UseAntiforgery();
         app.MapStaticAssets();
         app.MapRazorComponents<ExtensionApp>()
-            .AddInteractiveServerRenderMode(options => options.ContentSecurityFrameAncestorsPolicy = FrameAncestors);
+            .AddInteractiveServerRenderMode(options => options.ContentSecurityFrameAncestorsPolicy = frameAncestor is null ? FrameAncestors : $"{FrameAncestors} {frameAncestor}");
 
         await app.StartAsync(cancellationToken);
 

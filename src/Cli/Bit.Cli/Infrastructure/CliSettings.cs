@@ -80,6 +80,13 @@ public sealed class CliSettings
         }
     }
 
+    /// <summary>The user ticked "Don't show this again" on the note that a stopped Workbench's board or page name was copied for their AI.</summary>
+    public bool WorkbenchCopyNoteHidden
+    {
+        get => root["workbenchCopyNoteHidden"]?.GetValueKind() is JsonValueKind.True;
+        set => root["workbenchCopyNoteHidden"] = value;
+    }
+
     public int TelemetryNoticeVersion
     {
         get => root["telemetryNoticeVersion"]?.GetValueKind() is JsonValueKind.Number ? root["telemetryNoticeVersion"]!.GetValue<int>() : 0;

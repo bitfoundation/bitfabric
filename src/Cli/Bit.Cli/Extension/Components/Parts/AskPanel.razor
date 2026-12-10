@@ -31,7 +31,7 @@
                         <BitButton Variant="@(idea == AskIdeas.Run ? BitVariant.Fill : BitVariant.Text)" IconName="@BitIconName.Send" IconOnly AutoLoading
                                    Title="@L["Ask {0}", ai.Name]" OnClick="() => Actions.AskAsync(prompt, AskIdeas.IsExample(idea))">@L["Ask {0}", ai.Name]</BitButton>
                     }
-                    <BitButton Variant="BitVariant.Text" IconName="@BitIconName.Copy" IconOnly Title="@L["Copy"]" OnClick="() => Actions.CopyAsync(prompt)">@L["Copy"]</BitButton>
+                    <CopyButton Text="@prompt" />
                 </article>
             }
         </div>
@@ -50,15 +50,17 @@
         <div class="idea" aria-live="polite">
             <div class="start">
                 <h3><span class="dot" style="background-color:@Shown.Color"></span>@L[Shown.Title]</h3>
-                <p class="prompt" dir="auto">@ShownPrompt</p>
-                <div class="actions">
-                    @if (Ai is { } ai)
-                    {
+                <div class="prompt-box">
+                    <p class="prompt" dir="auto">@ShownPrompt</p>
+                    <CopyButton Text="@ShownPrompt" />
+                </div>
+                @if (Ai is { } ai)
+                {
+                    <div class="actions">
                         <BitButton Variant="@(Shown == AskIdeas.Run ? BitVariant.Fill : BitVariant.Outline)" IconName="@BitIconName.Send" AutoLoading
                                    OnClick="() => Actions.AskAsync(ShownPrompt, AskIdeas.IsExample(Shown))">@L["Ask {0}", ai.Name]</BitButton>
-                    }
-                    <BitButton Variant="BitVariant.Text" IconName="@BitIconName.Copy" OnClick="() => Actions.CopyAsync(ShownPrompt)">@L["Copy"]</BitButton>
-                </div>
+                    </div>
+                }
                 @if (AskIdeas.IsExample(Shown))
                 {
                     <p class="hint">@L["An example: change its details to yours before you send it."]</p>

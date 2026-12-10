@@ -56,6 +56,18 @@ public sealed class ExtensionProject
         }
     }
 
+    /// <summary>Whether a copy from a stopped Workbench still says what to do with it, kept on this computer for every project.</summary>
+    public bool WorkbenchCopyNoteHidden
+    {
+        get => CliSettings.Load(cli.Environment).WorkbenchCopyNoteHidden;
+        set
+        {
+            var settings = CliSettings.Load(cli.Environment);
+            settings.WorkbenchCopyNoteHidden = value;
+            settings.Save();
+        }
+    }
+
     /// <summary>Raised when the user picks another language, so every page loads again in it.</summary>
     public event Action? LanguageChanged;
 

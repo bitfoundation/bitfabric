@@ -85,15 +85,6 @@
   <data name="You" xml:space="preserve">
     <value>شما</value>
   </data>
-  <data name="Ask puts the words in a new {0} chat, and nothing is sent until you press Enter." xml:space="preserve">
-    <value>«پرسیدن» متن را در یک چت تازه‌ی {0} می‌گذارد و تا Enter را نزنید چیزی فرستاده نمی‌شود.</value>
-  </data>
-  <data name="Ask copies the words and opens {0}: paste them with {1} and press Enter." xml:space="preserve">
-    <value>«پرسیدن» متن را کپی می‌کند و {0} را باز می‌کند: آن را با {1} بچسبانید و Enter را بزنید.</value>
-  </data>
-  <data name="Pick your AI above, and Ask puts the words in its chat for you. Until then, Copy puts them on the clipboard for your AI's chat." xml:space="preserve">
-    <value>AI خود را در بالا انتخاب کنید تا «پرسیدن» متن را برایتان در چت آن بگذارد. تا آن موقع، «کپی» متن را برای چت AI شما در کلیپ‌بورد می‌گذارد.</value>
-  </data>
   <data name="Where you are" xml:space="preserve">
     <value>کجا هستید</value>
   </data>
@@ -319,35 +310,8 @@
   <data name="VS Code's Extensions view says why. Install it there, or try again." xml:space="preserve">
     <value>نمای Extensions در VS Code دلیلش را می‌گوید. از همان‌جا نصبش کنید یا دوباره امتحان کنید.</value>
   </data>
-  <data name="It's in a new {0} chat" xml:space="preserve">
-    <value>در یک چت تازه‌ی {0} است</value>
-  </data>
-  <data name="Read it, change it to what you need, then press Enter to send it." xml:space="preserve">
-    <value>بخوانیدش، آن را به چیزی که لازم دارید تغییر دهید، بعد Enter را بزنید تا فرستاده شود.</value>
-  </data>
-  <data name="Read it, then press Enter to send it." xml:space="preserve">
-    <value>بخوانیدش، بعد Enter را بزنید تا فرستاده شود.</value>
-  </data>
-  <data name="Copied for {0}" xml:space="preserve">
-    <value>برای {0} کپی شد</value>
-  </data>
-  <data name="Paste it into its chat with {0}, change it to what you need, then press Enter to send it." xml:space="preserve">
-    <value>آن را با {0} در چتش بچسبانید، به چیزی که لازم دارید تغییرش دهید، بعد Enter را بزنید تا فرستاده شود.</value>
-  </data>
-  <data name="Paste it into its chat with {0}, then press Enter to send it." xml:space="preserve">
-    <value>آن را با {0} در چتش بچسبانید، بعد Enter را بزنید تا فرستاده شود.</value>
-  </data>
-  <data name="{0} isn't installed" xml:space="preserve">
-    <value>{0} نصب نیست</value>
-  </data>
-  <data name="Install it under Pick your AI, or pick another." xml:space="preserve">
-    <value>از بخش «AI خود را انتخاب کنید» نصبش کنید، یا یکی دیگر را انتخاب کنید.</value>
-  </data>
   <data name="Copied" xml:space="preserve">
     <value>کپی شد</value>
-  </data>
-  <data name="Paste it into your AI's chat with {0}." xml:space="preserve">
-    <value>آن را با {0} در چت AI خود بچسبانید.</value>
   </data>
   <data name="Built into VS Code. Signs in with GitHub, which has a free plan with monthly limits." xml:space="preserve">
     <value>داخل خود VS Code است. با GitHub وارد می‌شوید که یک پلن رایگان با سقف ماهانه دارد.</value>
@@ -603,5 +567,71 @@
   </data>
   <data name="Microsoft Visual Studio Code, known as VS Code, is where every AI agent has its official, dedicated extension. bit set up what your project needs and opened it here, so your AI works right next to your app." xml:space="preserve">
     <value>Microsoft Visual Studio Code، معروف به VS Code، جایی است که همه‌ی AI Agentها ابزار رسمی و اختصاصی خودشان را برایش ساخته‌اند. bit هر چه پروژه‌ی شما لازم دارد را آماده کرد و آن را اینجا باز کرد، تا AI شما درست کنار اپ شما کار کند.</value>
+  </data>
+  <data name="Ask opens {0}'s chat, where you write in your own words: bit never sees or types into it." xml:space="preserve">
+    <value>«پرسیدن» چت {0} را باز می‌کند تا با کلمات خودتان در آن بنویسید: bit هیچ‌وقت آن را نمی‌بیند و در آن چیزی نمی‌نویسد.</value>
+  </data>
+  <data name="Pick your AI above, and Ask opens its chat for you to write in." xml:space="preserve">
+    <value>AI خود را در بالا انتخاب کنید تا «پرسیدن» چتش را برای نوشتن شما باز کند.</value>
+  </data>
+  <data name="Write it in {0}'s chat" xml:space="preserve">
+    <value>آن را در چت {0} بنویسید</value>
+  </data>
+  <data name="bit is privacy-first: VS Code keeps each extension's chat to itself, so bit never sees what you write to {0}, and never types there for you." xml:space="preserve">
+    <value>bit حریم خصوصی را در اولویت می‌گذارد: VS Code چت هر افزونه را فقط برای خودش نگه می‌دارد، پس bit هیچ‌وقت نمی‌بیند به {0} چه می‌نویسید و به جای شما هم آنجا چیزی نمی‌نویسد.</value>
+  </data>
+  <data name="This is only an idea. Write something like it there, in your own words:" xml:space="preserve">
+    <value>این فقط یک ایده است. چیزی شبیه آن را با کلمات خودتان آنجا بنویسید:</value>
+  </data>
+  <data name="Write it there, or copy it from here:" xml:space="preserve">
+    <value>آن را آنجا بنویسید، یا از اینجا کپی کنید:</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>تأیید</value>
+  </data>
+  <data name="Your Workbench isn't running" xml:space="preserve">
+    <value>Workbench شما در حال اجرا نیست</value>
+  </data>
+  <data name="Your AI starts it. bit copied “{0}” for you: paste it into {1}'s chat and ask it to open it, like this:" xml:space="preserve">
+    <value>AI شما اجرایش می‌کند. bit «{0}» را برایتان کپی کرد: آن را در چت {1} بچسبانید و بخواهید بازش کند، مثلاً این‌طور:</value>
+  </data>
+  <data name="Your AI starts it. bit copied what to ask: paste it into {0}'s chat and press Enter." xml:space="preserve">
+    <value>AI شما اجرایش می‌کند. bit متنی را که باید بخواهید کپی کرد: آن را در چت {0} بچسبانید و Enter را بزنید.</value>
+  </data>
+  <data name="Don't show this again" xml:space="preserve">
+    <value>دیگر نشان نده</value>
+  </data>
+  <data name="your AI, mid-sentence" xml:space="preserve">
+    <value>AI شما</value>
+  </data>
+  <data name="Not running" xml:space="preserve">
+    <value>در حال اجرا نیست</value>
+  </data>
+  <data name="Your AI starts it. Pick a board or a page to copy its name for your AI." xml:space="preserve">
+    <value>AI شما اجرایش می‌کند. یک بورد یا صفحه را انتخاب کنید تا اسمش برای AI شما کپی شود.</value>
+  </data>
+  <data name="Copy its name" xml:space="preserve">
+    <value>کپی اسم</value>
+  </data>
+  <data name="Open the board “{0}”" xml:space="preserve">
+    <value>بورد «{0}» رو باز کن</value>
+  </data>
+  <data name="Open the page “{0}”" xml:space="preserve">
+    <value>صفحه‌ی «{0}» رو باز کن</value>
+  </data>
+  <data name="How VS Code takes your own models, on its site" xml:space="preserve">
+    <value>VS Code مدل‌های خودتان را چطور می‌گیرد، در سایت خودش</value>
+  </data>
+  <data name="Through GitHub Copilot" xml:space="preserve">
+    <value>از راه GitHub Copilot</value>
+  </data>
+  <data name="Add your model" xml:space="preserve">
+    <value>مدل خود را اضافه کنید</value>
+  </data>
+  <data name="Your own model" xml:space="preserve">
+    <value>مدل خودتان</value>
+  </data>
+  <data name="An API key from any AI provider, models like DeepSeek, Qwen or Kimi, or one that runs on your computer, even offline. No Copilot plan needed." xml:space="preserve">
+    <value>کلید API هر سرویس‌دهنده‌ی AI، مدل‌هایی مثل DeepSeek، Qwen یا Kimi، یا مدلی که روی کامپیوتر خودتان اجرا می‌شود، حتی آفلاین. پلن Copilot لازم نیست.</value>
   </data>
 </root>

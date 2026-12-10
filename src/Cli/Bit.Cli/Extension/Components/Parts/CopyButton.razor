@@ -1,0 +1,6 @@
+@inherits ExtensionPart
+
+<span class="copy-button">
+    <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconOnly Class="@(copied ? "copy copied" : "copy")"
+               IconName="@(copied ? BitIconName.CheckMark : BitIconName.Copy)" Title="@Label" OnClick="CopyAsync">@Label</BitButton>
+</span>

@@ -85,15 +85,6 @@
   <data name="You" xml:space="preserve">
     <value>Dig</value>
   </data>
-  <data name="Ask puts the words in a new {0} chat, and nothing is sent until you press Enter." xml:space="preserve">
-    <value>»Spørg« lægger teksten i en ny chat i {0}, og intet bliver sendt, før du trykker på Enter.</value>
-  </data>
-  <data name="Ask copies the words and opens {0}: paste them with {1} and press Enter." xml:space="preserve">
-    <value>»Spørg« kopierer teksten og åbner {0}: indsæt den med {1}, og tryk på Enter.</value>
-  </data>
-  <data name="Pick your AI above, and Ask puts the words in its chat for you. Until then, Copy puts them on the clipboard for your AI's chat." xml:space="preserve">
-    <value>Vælg din AI ovenfor, så lægger »Spørg« teksten i dens chat for dig. Indtil da lægger »Kopiér« den i udklipsholderen til din AI's chat.</value>
-  </data>
   <data name="Where you are" xml:space="preserve">
     <value>Hvor du er</value>
   </data>
@@ -319,35 +310,8 @@
   <data name="VS Code's Extensions view says why. Install it there, or try again." xml:space="preserve">
     <value>Visningen Udvidelser i VS Code fortæller hvorfor. Installer den der, eller prøv igen.</value>
   </data>
-  <data name="It's in a new {0} chat" xml:space="preserve">
-    <value>Den ligger i en ny chat i {0}</value>
-  </data>
-  <data name="Read it, change it to what you need, then press Enter to send it." xml:space="preserve">
-    <value>Læs den, ret den til det, du har brug for, og tryk så på Enter for at sende den.</value>
-  </data>
-  <data name="Read it, then press Enter to send it." xml:space="preserve">
-    <value>Læs den, og tryk så på Enter for at sende den.</value>
-  </data>
-  <data name="Copied for {0}" xml:space="preserve">
-    <value>Kopieret til {0}</value>
-  </data>
-  <data name="Paste it into its chat with {0}, change it to what you need, then press Enter to send it." xml:space="preserve">
-    <value>Indsæt den i dens chat med {0}, ret den til det, du har brug for, og tryk så på Enter for at sende den.</value>
-  </data>
-  <data name="Paste it into its chat with {0}, then press Enter to send it." xml:space="preserve">
-    <value>Indsæt den i dens chat med {0}, og tryk så på Enter for at sende den.</value>
-  </data>
-  <data name="{0} isn't installed" xml:space="preserve">
-    <value>{0} er ikke installeret</value>
-  </data>
-  <data name="Install it under Pick your AI, or pick another." xml:space="preserve">
-    <value>Installer den under »Vælg din AI«, eller vælg en anden.</value>
-  </data>
   <data name="Copied" xml:space="preserve">
     <value>Kopieret</value>
-  </data>
-  <data name="Paste it into your AI's chat with {0}." xml:space="preserve">
-    <value>Indsæt den i din AI's chat med {0}.</value>
   </data>
   <data name="Built into VS Code. Signs in with GitHub, which has a free plan with monthly limits." xml:space="preserve">
     <value>Indbygget i VS Code. Logger ind med GitHub, som har en gratis plan med månedlige grænser.</value>
@@ -603,5 +567,71 @@
   </data>
   <data name="Microsoft Visual Studio Code, known as VS Code, is where every AI agent has its official, dedicated extension. bit set up what your project needs and opened it here, so your AI works right next to your app." xml:space="preserve">
     <value>Microsoft Visual Studio Code, kendt som VS Code, er der, hvor hver AI-agent har sin officielle, dedikerede udvidelse. bit har sat det op, dit projekt har brug for, og åbnet det her, så din AI arbejder lige ved siden af din app.</value>
+  </data>
+  <data name="Ask opens {0}'s chat, where you write in your own words: bit never sees or types into it." xml:space="preserve">
+    <value>Spørg åbner {0}s chat, hvor du skriver med dine egne ord: bit ser den aldrig og skriver aldrig i den.</value>
+  </data>
+  <data name="Pick your AI above, and Ask opens its chat for you to write in." xml:space="preserve">
+    <value>Vælg din AI ovenfor, så åbner Spørg dens chat, så du kan skrive i den.</value>
+  </data>
+  <data name="Write it in {0}'s chat" xml:space="preserve">
+    <value>Skriv det i {0}s chat</value>
+  </data>
+  <data name="bit is privacy-first: VS Code keeps each extension's chat to itself, so bit never sees what you write to {0}, and never types there for you." xml:space="preserve">
+    <value>bit sætter privatliv først: VS Code holder hver udvidelses chat for sig selv, så bit ser aldrig, hvad du skriver til {0}, og skriver aldrig der for dig.</value>
+  </data>
+  <data name="This is only an idea. Write something like it there, in your own words:" xml:space="preserve">
+    <value>Det er kun en idé. Skriv noget lignende der, med dine egne ord:</value>
+  </data>
+  <data name="Write it there, or copy it from here:" xml:space="preserve">
+    <value>Skriv det der, eller kopiér det herfra:</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Your Workbench isn't running" xml:space="preserve">
+    <value>Din Workbench kører ikke</value>
+  </data>
+  <data name="Your AI starts it. bit copied “{0}” for you: paste it into {1}'s chat and ask it to open it, like this:" xml:space="preserve">
+    <value>Din AI starter den. bit har kopieret “{0}” til dig: indsæt det i {1}s chat, og bed den åbne det, sådan her:</value>
+  </data>
+  <data name="Your AI starts it. bit copied what to ask: paste it into {0}'s chat and press Enter." xml:space="preserve">
+    <value>Din AI starter den. bit har kopieret, hvad du skal bede om: indsæt det i {0}s chat, og tryk på Enter.</value>
+  </data>
+  <data name="Don't show this again" xml:space="preserve">
+    <value>Vis ikke dette igen</value>
+  </data>
+  <data name="your AI, mid-sentence" xml:space="preserve">
+    <value>din AI</value>
+  </data>
+  <data name="Not running" xml:space="preserve">
+    <value>Kører ikke</value>
+  </data>
+  <data name="Your AI starts it. Pick a board or a page to copy its name for your AI." xml:space="preserve">
+    <value>Din AI starter den. Vælg en tavle eller en side for at kopiere dens navn til din AI.</value>
+  </data>
+  <data name="Copy its name" xml:space="preserve">
+    <value>Kopiér navnet</value>
+  </data>
+  <data name="Open the board “{0}”" xml:space="preserve">
+    <value>Åbn tavlen “{0}”</value>
+  </data>
+  <data name="Open the page “{0}”" xml:space="preserve">
+    <value>Åbn siden “{0}”</value>
+  </data>
+  <data name="How VS Code takes your own models, on its site" xml:space="preserve">
+    <value>Sådan tager VS Code dine egne modeller, på dets websted</value>
+  </data>
+  <data name="Through GitHub Copilot" xml:space="preserve">
+    <value>Gennem GitHub Copilot</value>
+  </data>
+  <data name="Add your model" xml:space="preserve">
+    <value>Tilføj din model</value>
+  </data>
+  <data name="Your own model" xml:space="preserve">
+    <value>Din egen model</value>
+  </data>
+  <data name="An API key from any AI provider, models like DeepSeek, Qwen or Kimi, or one that runs on your computer, even offline. No Copilot plan needed." xml:space="preserve">
+    <value>En API-nøgle fra enhver AI-udbyder, modeller som DeepSeek, Qwen eller Kimi, eller en, der kører på din computer, også offline. Ingen Copilot-plan nødvendig.</value>
   </data>
 </root>
