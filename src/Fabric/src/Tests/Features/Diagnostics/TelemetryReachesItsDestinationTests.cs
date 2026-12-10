@@ -97,11 +97,15 @@ public class TelemetryReachesItsDestinationTests
 
         var appInsightsConfiguration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
         {
-            ["ApplicationInsights:ConnectionString"] = $"InstrumentationKey={instrumentationKey};IngestionEndpoint=https://westeurope-5.in.applicationinsights.azure.com/"
+            ["ApplicationInsights:ConnectionString"] = $"InstrumentationKey={instrumentationKey};IngestionEndpoint=https://westeurope-5.in.applicationinsights.azure.com/",
+            ["ApplicationInsights:MetricsExportInterval"] = "00:05:00"
         }).Build();
 
         Assert.IsTrue(Allows(ConnectSrc(appInsightsConfiguration), new Uri("https://westeurope-5.in.applicationinsights.azure.com/")),
             "The page's policy blocks its telemetry to Application Insights.");
+
+        var appInsights = new BelemetryOptions().ConfigureAppTelemetry(appInsightsConfiguration).AzureMonitorExporters.Single();
+        Assert.AreEqual(TimeSpan.FromMinutes(5), appInsights.MetricsExportInterval, "The ApplicationInsights section doesn't reach the exporter.");
     }
 
     private static string ConnectSrc(IConfiguration configuration)

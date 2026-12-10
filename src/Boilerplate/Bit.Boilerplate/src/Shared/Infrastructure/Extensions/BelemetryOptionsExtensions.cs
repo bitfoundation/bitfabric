@@ -61,9 +61,7 @@ public static class BelemetryOptionsExtensions
             //#if (appInsights == true)
             if (options.AzureMonitorExporters.Count is 0 && string.IsNullOrWhiteSpace(configuration["ApplicationInsights:ConnectionString"]) is false)
             {
-                // Application Insights stores every metric point it receives: one per series every five minutes keeps a fifth
-                // of them, the counts and sums complete, while the dashboard keeps its minute.
-                options.AddAzureMonitorExporter(configuration["ApplicationInsights:ConnectionString"]!, exporter => exporter.MetricsExportInterval = TimeSpan.FromMinutes(5));
+                options.AddAzureMonitorExporter(exporter => configuration.GetRequiredSection("ApplicationInsights").Bind(exporter));
 
                 // Application Insights tells apps apart by their cloud role, [service.namespace]/service.name, and reads no
                 // environment: with the environment as the namespace, the environments that share a resource stay apart
