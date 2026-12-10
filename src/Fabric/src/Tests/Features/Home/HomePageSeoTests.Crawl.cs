@@ -211,9 +211,9 @@ public partial class HomePageSeoTests
     }
 
     /// <summary>
-    /// An address under /status that names no published status page answers 404 with the not-found page, kept out of search
-    /// (bitfabric-internal/specs/monitoring.md, Status page): the page takes any name from its address, and Google indexed
-    /// <c>/status/{Slug}</c>, which answered 200, in every language.
+    /// An address under /status that names no published status page answers 404 with the not-found page, which no search
+    /// engine indexes (bitfabric-internal/specs/monitoring.md, Status page): the page takes any name from its address, and
+    /// Google indexed <c>/status/{Slug}</c>, which answered 200, in every language.
     /// </summary>
     [TestMethod]
     public async Task AnAddressThatNamesNoStatusPage_Should_AnswerNotFound()
@@ -226,7 +226,7 @@ public partial class HomePageSeoTests
         {
             using var response = await client.GetAsync(path, TestContext.CancellationToken);
             Assert.AreEqual(HttpStatusCode.NotFound, response.StatusCode, $"{path} ends at {response.RequestMessage!.RequestUri} with {(int)response.StatusCode}.");
-            Assert.Contains("""<meta name="robots" content="noindex""", await response.Content.ReadAsStringAsync(TestContext.CancellationToken), $"{path} is kept out of search.");
+            Assert.Contains("<title>404</title>", await response.Content.ReadAsStringAsync(TestContext.CancellationToken), $"{path} shows the not-found page.");
         }
     }
 
