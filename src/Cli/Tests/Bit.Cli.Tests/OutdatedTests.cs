@@ -151,6 +151,7 @@ public class OutdatedTests
                 <PackageVersion Include="Serilog" Version="4.0.0" />
                 <PackageVersion Include="Humanizer" Version="2.14.1" />
                 <PackageVersion Include="Bit.Butil" Version="11.0.0" />
+                <PackageVersion Include="Dapper" Version="2.1.35" />
               </ItemGroup>
             </Project>
             """);
@@ -196,6 +197,8 @@ public class OutdatedTests
             ["https://api.nuget.org/v3-vulnerabilities/base.json"] = """{"serilog":[{"url":"https://github.com/advisories/GHSA-serilog","severity":2,"versions":"[4.0.0, 4.0.1)"}]}""",
             ["https://registry.npmjs.org/typescript"] = $$$"""{"versions":{"5.9.3":{},"6.0.1":{},"6.0.2":{}},"time":{"created":"{{{Ago(900)}}}","5.9.3":"{{{Ago(90)}}}","6.0.1":"{{{Ago(10)}}}","6.0.2":"{{{Ago(1)}}}"}}""",
             ["https://api.github.com/repos/actions/checkout/releases?per_page=100"] = $$"""[{"tag_name":"v6.0.1","draft":false,"published_at":"{{Ago(1)}}"},{"tag_name":"v6.0.0","draft":false,"published_at":"{{Ago(30)}}"},{"tag_name":"v5.0.0","draft":false,"published_at":"{{Ago(200)}}"}]""",
+            ["https://api.nuget.org/v3-flatcontainer/dapper/index.json"] = """{"versions":["2.1.35","2.1.66"]}""",
+            ["https://api.nuget.org/v3/registration5-gz-semver2/dapper/2.1.66.json"] = Registries.Unavailable,
             ["https://api.github.com/repos/actions/setup-node/releases?per_page=100"] = $$"""[{"tag_name":"v5.2.0","draft":false,"published_at":"{{Ago(1)}}"},{"tag_name":"v5.1.0","draft":false,"published_at":"{{Ago(20)}}"}]""",
             ["https://builds.dotnet.microsoft.com/dotnet/release-metadata/releases-index.json"] = $$"""{"releases-index":[{"channel-version":"10.0","latest-sdk":"10.0.203","latest-release-date":"{{Day(1)}}","security":true}]}"""
         });
@@ -215,6 +218,7 @@ public class OutdatedTests
         StringAssert.Contains(output, "Bit.Butil 11.0.0 11.1.0 src/", "bit platform's own packages don't wait.");
         Assert.IsFalse(output.Contains("8.8.1", StringComparison.Ordinal), "An unlisted version is never offered.");
         Assert.IsFalse(output.Contains("actions/setup-node", StringComparison.Ordinal), "v5 already takes v5.1.0 and v5.2.0, however new.");
+        Assert.IsFalse(output.Contains("Dapper", StringComparison.Ordinal), "A version whose date nuget.org failed to give isn't taken for an old one.");
     }
 
     [TestMethod]
@@ -439,9 +443,12 @@ public class OutdatedTests
 
     private sealed class Registries(IReadOnlyDictionary<string, string> answers) : HttpMessageHandler
     {
+        /// <summary>An answer that makes the registry fail with 503.</summary>
+        public const string Unavailable = "<503>";
+
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
             Task.FromResult(answers.TryGetValue(request.RequestUri!.ToString(), out var json)
-                ? new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(json) }
+                ? json is Unavailable ? new HttpResponseMessage(HttpStatusCode.ServiceUnavailable) : new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(json) }
                 : new HttpResponseMessage(HttpStatusCode.NotFound));
     }
 }

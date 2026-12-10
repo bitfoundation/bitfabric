@@ -439,7 +439,7 @@ public sealed partial class Outdated(CliServices cli, string folder)
         {
             case PinKind.NuGet:
                 {
-                    using var leaf = await GetJsonAsync(http, $"https://api.nuget.org/v3/registration5-gz-semver2/{name.ToLowerInvariant()}/{version.ToLowerInvariant()}.json", null, cancellationToken);
+                    using var leaf = await GetJsonAsync(http, $"https://api.nuget.org/v3/registration5-gz-semver2/{name.ToLowerInvariant()}/{version.ToLowerInvariant()}.json", null, cancellationToken, required: true);
 
                     if (leaf is null)
                         return (null, true);
@@ -462,7 +462,7 @@ public sealed partial class Outdated(CliServices cli, string folder)
     /// <summary>The publish time of each version of an npm package, from its full document, as the abbreviated one has none.</summary>
     private static async Task<IReadOnlyDictionary<string, DateTimeOffset>> NpmTimesAsync(HttpClient http, string name, CancellationToken cancellationToken)
     {
-        using var document = await GetJsonAsync(http, $"https://registry.npmjs.org/{name.Replace("/", "%2F", StringComparison.Ordinal)}", "application/json", cancellationToken);
+        using var document = await GetJsonAsync(http, $"https://registry.npmjs.org/{name.Replace("/", "%2F", StringComparison.Ordinal)}", "application/json", cancellationToken, required: true);
 
         return document?.RootElement.TryGetProperty("time", out var time) is true && time.ValueKind is JsonValueKind.Object
             ? time.EnumerateObject().Where(t => t.Value.ValueKind is JsonValueKind.String && t.Value.TryGetDateTimeOffset(out _)).ToDictionary(t => t.Name, t => t.Value.GetDateTimeOffset(), StringComparer.Ordinal)
@@ -576,7 +576,8 @@ public sealed partial class Outdated(CliServices cli, string folder)
         }
     }
 
-    private static async Task<JsonDocument?> GetJsonAsync(HttpClient http, string url, string? accept, CancellationToken cancellationToken, string? bearer = null)
+    /// <param name="required">Throw when the registry fails, so a date it couldn't give never counts as an old one; a 404 still gives null.</param>
+    private static async Task<JsonDocument?> GetJsonAsync(HttpClient http, string url, string? accept, CancellationToken cancellationToken, string? bearer = null, bool required = false)
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, url);
 
@@ -591,6 +592,11 @@ public sealed partial class Outdated(CliServices cli, string folder)
         }
 
         using var response = await http.SendAsync(request, cancellationToken);
+
+        if (required && response.StatusCode is not HttpStatusCode.NotFound)
+        {
+            response.EnsureSuccessStatusCode();
+        }
 
         if (response.IsSuccessStatusCode is false)
             return null;
