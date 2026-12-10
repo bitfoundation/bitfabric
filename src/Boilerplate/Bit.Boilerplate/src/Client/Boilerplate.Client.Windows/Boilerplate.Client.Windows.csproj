@@ -11,6 +11,8 @@
         <StartupObject>Boilerplate.Client.Windows.Program</StartupObject>
         <ApplicationIcon>wwwroot\favicon.ico</ApplicationIcon>
         <NoWarn>$(NoWarn);WFO5001</NoWarn>
+
+        <!-- The P/Invoke CsWin32 generates to call webauthn.dll, for passwordless sign-in with Windows Hello, needs unsafe code. -->
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     </PropertyGroup>
 
