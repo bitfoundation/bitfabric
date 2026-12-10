@@ -122,10 +122,6 @@
         text-overflow: ellipsis;
         unicode-bidi: plaintext;
         text-align: left;
-
-        &:dir(rtl) {
-            text-align: right;
-        }
     }
 
     .details-persona {
@@ -193,4 +189,9 @@
         margin-top: 0.5rem;
         border-top: 1px solid $bit-color-border-secondary;
     }
+}
+
+// The page's dir attribute, not :dir(), which Safari has only from 16.4 and the apps run on iOS 15.
+[dir="rtl"] * ::deep .user-text {
+    text-align: right;
 }
