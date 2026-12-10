@@ -616,14 +616,8 @@
   <data name="Your own model" xml:space="preserve">
     <value>مدل خودتان</value>
   </data>
-  <data name="bit is privacy-first: it never reads {0}'s chat, and never puts words there or in your clipboard by itself. bit's code is public, so anyone can check." xml:space="preserve">
-    <value>bit حریم خصوصی را در اولویت می‌گذارد: هیچ‌وقت چت {0} را نمی‌خواند و خودش هیچ‌وقت چیزی در آن یا در کلیپ‌بورد شما نمی‌گذارد. کد bit عمومی است، پس هر کسی می‌تواند بررسی‌اش کند.</value>
-  </data>
   <data name="Inside GitHub Copilot, already in VS Code" xml:space="preserve">
     <value>داخل GitHub Copilot، که از قبل در VS Code هست</value>
-  </data>
-  <data name="An API key from any AI provider, models like DeepSeek, Qwen or Kimi, or one that runs on your computer, even offline. You need no Copilot plan and no GitHub account." xml:space="preserve">
-    <value>کلید API هر سرویس‌دهنده‌ی AI، مدل‌هایی مثل DeepSeek، Qwen یا Kimi، یا مدلی که روی کامپیوتر خودتان اجرا می‌شود، حتی آفلاین. نه پلن Copilot لازم است، نه حساب GitHub.</value>
   </data>
   <data name="Your AI starts it when you ask it to open a board or a page. Pick one to copy its name." xml:space="preserve">
     <value>AI شما وقتی از او بخواهید یک بورد یا صفحه را باز کند، اجرایش می‌کند. یکی را انتخاب کنید تا اسمش کپی شود.</value>
@@ -636,5 +630,17 @@
   </data>
   <data name="Where your AI shows you the pages it designs, the boards where it explains or compares things for you, and how a task is going. It runs on your computer while you use it." xml:space="preserve">
     <value>جایی که AI شما صفحه‌هایی را که طراحی می‌کند، بوردهایی را که در آن‌ها چیزی را برایتان توضیح می‌دهد یا مقایسه می‌کند و پیشرفت هر کار را نشانتان می‌دهد. تا وقتی از آن استفاده می‌کنید، روی کامپیوتر شما اجرا می‌شود.</value>
+  </data>
+  <data name="Privacy first: we never read or write in {0}'s chat." xml:space="preserve">
+    <value>حریم خصوصی اول: ما هیچ‌وقت چت {0} را نمی‌خوانیم و در آن چیزی نمی‌نویسیم.</value>
+  </data>
+  <data name="An API key from any AI provider, models like DeepSeek, Qwen or Kimi, or one that runs on your computer, even offline. No Copilot plan needed." xml:space="preserve">
+    <value>کلید API هر سرویس‌دهنده‌ی AI، مدل‌هایی مثل DeepSeek، Qwen یا Kimi، یا مدلی که روی کامپیوتر خودتان اجرا می‌شود، حتی آفلاین. پلن Copilot لازم نیست.</value>
+  </data>
+  <data name="Name copied. Ask {0} to open it." xml:space="preserve">
+    <value>اسمش کپی شد. از {0} بخواهید بازش کند.</value>
+  </data>
+  <data name="1 guide to how your project works, made by bit" xml:space="preserve">
+    <value>یک راهنما از bit درباره‌ی اینکه پروژه‌تان چطور کار می‌کند</value>
   </data>
 </root>

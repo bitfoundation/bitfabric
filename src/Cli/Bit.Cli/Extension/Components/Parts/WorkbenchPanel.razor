@@ -13,7 +13,7 @@
     {
         <BitShimmer Width="100%" Height="3rem" />
     }
-    else if (workbenches.Count == 0 && (known is null || known.Boards.Count + known.Pages.Count == 0))
+    else if (workbenches.Count + stopped.Count == 0)
     {
         <div class="empty">
             <p>@L["It isn't running. Your AI starts it when there's a page to design or a board to show you."]</p>
@@ -26,144 +26,162 @@
     }
     else
     {
-        @if (known is { } stopped)
+        var many = workbenches.Count + stopped.Count > 1;
+
+        @foreach (var (running, known) in Shown)
         {
-            var stoppedBoards = stopped.Boards.Where(b => b.Kind is not "guide").ToList();
+            @if (known is { } off)
+            {
+                var offBoards = off.Boards.Where(b => b.Kind is not "guide").ToList();
 
-            <article class="workbench stopped">
-                <div class="head">
-                    <BitIcon IconName="@BitIconName.ViewDashboard" />
-                    <span class="name" dir="auto">@stopped.Name</span>
-                    <span class="state off">@L["Not running"]</span>
-                </div>
-                <p class="hint">@L["Your AI starts it when you ask it to open a board or a page. Pick one to copy its name."]</p>
-
-                @if (stoppedBoards.Count > 0)
-                {
-                    <h3>@L["Boards"] <span class="count">@stoppedBoards.Count</span></h3>
-                    <ul class="rows">
-                        @foreach (var board in stoppedBoards.Take(Compact ? 5 : 8))
+                <article class="workbench stopped">
+                    <div class="head" title="@off.WorkingTree">
+                        <BitIcon IconName="@BitIconName.ViewDashboard" />
+                        <span class="name" dir="auto">@off.Name</span>
+                        @if (many && off.IsThisFolder)
                         {
-                            <li>
-                                <button type="button" class="row" title="@L["Copy its name"]" @onclick="() => CopyBoardAsync(board)">
-                                    <BitIcon IconName="@(copiedKey == BoardsPath + board.Id ? BitIconName.CheckMark : BitIconName.BulletedList)" Class="@(copiedKey == BoardsPath + board.Id ? "copied" : null)" />
-                                    <span class="row-title" dir="auto">@board.Title</span>
-                                    <span class="row-meta">@(copiedKey == BoardsPath + board.Id ? L["Copied"].Value : null)</span>
-                                </button>
-                            </li>
+                            <span class="tag">@L["This folder"]</span>
                         }
-                    </ul>
-                }
+                        <span class="state off">@L["Not running"]</span>
+                    </div>
+                    <p class="hint">@L["Your AI starts it when you ask it to open a board or a page. Pick one to copy its name."]</p>
 
-                @if (stopped.Pages.Count > 0)
-                {
-                    <h3>@L["Pages"] <span class="count">@stopped.Pages.Count</span></h3>
-                    <ul class="rows">
-                        @foreach (var item in stopped.Pages.Take(Compact ? 5 : 8))
-                        {
-                            <li>
-                                <button type="button" class="row" title="@L["Copy its name"]" @onclick="() => CopyPageAsync(item)">
-                                    <BitIcon IconName="@(copiedKey == PagesPath + item.Key ? BitIconName.CheckMark : BitIconName.Page)" Class="@(copiedKey == PagesPath + item.Key ? "copied" : null)" />
-                                    <span class="row-title" dir="auto">@item.Title</span>
-                                    <span class="row-meta">@(copiedKey == PagesPath + item.Key ? L["Copied"].Value : null)</span>
-                                </button>
-                            </li>
-                        }
-                    </ul>
-                }
-            </article>
-        }
-
-        @foreach (var workbench in workbenches)
-        {
-            var tasks = TasksOf(workbench);
-            var boards = workbench.Boards.Where(b => b.Kind is not "guide").ToList();
-            var guides = workbench.Boards.Count - boards.Count;
-
-            <article class="workbench @(workbench.IsThisFolder || workbenches.Count == 1 ? null : "other")">
-                <div class="head" title="@workbench.Address">
-                    <BitIcon IconName="@BitIconName.ViewDashboard" />
-                    <span class="name" dir="auto">@workbench.Name</span>
-                    @if (workbenches.Count > 1 && workbench.Branch is { } branch)
+                    @if (offBoards.Count > 0)
                     {
-                        <span class="branch"><BitIcon IconName="@BitIconName.BranchFork2" /><span dir="ltr">@branch</span></span>
+                        <h3>@L["Boards"] <span class="count">@offBoards.Count</span></h3>
+                        <ul class="rows">
+                            @foreach (var board in offBoards.Take(Compact ? 5 : 8))
+                            {
+                                var key = KeyOf(off, BoardsPath + board.Id);
+
+                                <li>
+                                    <button type="button" class="row" title="@L["Copy its name"]" @onclick="() => CopyBoardAsync(off, board)">
+                                        <BitIcon IconName="@(copiedKey == key ? BitIconName.CheckMark : BitIconName.BulletedList)" Class="@(copiedKey == key ? "copied" : null)" />
+                                        <span class="row-title" dir="auto">@board.Title</span>
+                                        @if (copiedKey == key)
+                                        {
+                                            <span class="row-note">@CopiedNote</span>
+                                        }
+                                    </button>
+                                </li>
+                            }
+                        </ul>
                     }
-                    @if (workbenches.Count > 1 && workbench.IsThisFolder)
+
+                    @if (off.Pages.Count > 0)
                     {
-                        <span class="tag">@L["This folder"]</span>
+                        <h3>@L["Pages"] <span class="count">@off.Pages.Count</span></h3>
+                        <ul class="rows">
+                            @foreach (var item in off.Pages.Take(Compact ? 5 : 8))
+                            {
+                                var key = KeyOf(off, PagesPath + item.Key);
+
+                                <li>
+                                    <button type="button" class="row" title="@L["Copy its name"]" @onclick="() => CopyPageAsync(off, item)">
+                                        <BitIcon IconName="@(copiedKey == key ? BitIconName.CheckMark : BitIconName.Page)" Class="@(copiedKey == key ? "copied" : null)" />
+                                        <span class="row-title" dir="auto">@item.Title</span>
+                                        @if (copiedKey == key)
+                                        {
+                                            <span class="row-note">@CopiedNote</span>
+                                        }
+                                    </button>
+                                </li>
+                            }
+                        </ul>
                     }
-                    <span class="state">@L["Running"]</span>
-                </div>
-                <nav class="links" aria-label="@L["Open in your browser"]">
-                    <button type="button" class="link" @onclick="() => Open(workbench, ProgressPath)">@L["Progress"]<BitIcon IconName="@BitIconName.OpenInNewWindow" Size="BitSize.Small" /></button>
-                    <button type="button" class="link" @onclick="() => Open(workbench, PagesPath)">@L["Pages"]<BitIcon IconName="@BitIconName.OpenInNewWindow" Size="BitSize.Small" /></button>
-                    <button type="button" class="link" @onclick="() => Open(workbench, BoardsPath)">@L["Boards"]<BitIcon IconName="@BitIconName.OpenInNewWindow" Size="BitSize.Small" /></button>
-                </nav>
+                </article>
+            }
+            else if (running is { } workbench)
+            {
+                var tasks = TasksOf(workbench);
+                var boards = workbench.Boards.Where(b => b.Kind is not "guide").ToList();
+                var guides = workbench.Boards.Count - boards.Count;
 
-                @if (tasks.Count > 0)
-                {
-                    <h3>@L["Progress"]</h3>
-                    <ul class="rows">
-                        @foreach (var task in tasks)
+                <article class="workbench">
+                    <div class="head" title="@workbench.Address">
+                        <BitIcon IconName="@BitIconName.ViewDashboard" />
+                        <span class="name" dir="auto">@workbench.Name</span>
+                        @if (many && workbench.Branch is { } branch)
                         {
-                            <li>
-                                <button type="button" class="row" @onclick="() => Open(workbench, task.Page)">
-                                    <BitIcon IconName="@(task.NeedsYou > 0 ? BitIconName.Ringer : task.IsOpen ? BitIconName.Sync : BitIconName.CheckMark)" Class="@(task.NeedsYou > 0 ? "waits" : null)" />
-                                    <span class="row-title" dir="auto">@task.Title</span>
-                                    <span class="row-meta">@TaskState(task)</span>
-                                </button>
-                            </li>
+                            <span class="branch"><BitIcon IconName="@BitIconName.BranchFork2" /><span dir="ltr">@branch</span></span>
                         }
-                    </ul>
-                }
-
-                @if (boards.Count > 0)
-                {
-                    <h3>@L["Boards"] <span class="count">@boards.Count</span></h3>
-                    <ul class="rows">
-                        @foreach (var board in boards.Take(Compact ? 5 : 8))
+                        @if (many && workbench.IsThisFolder)
                         {
-                            <li>
-                                <button type="button" class="row" @onclick="() => OpenBoard(workbench, board)">
-                                    <BitIcon IconName="@BitIconName.BulletedList" />
-                                    <span class="row-title" dir="auto">@board.Title</span>
-                                    @if (board.Version is { } version)
-                                    {
-                                        <span class="row-meta">v@(version.Number)</span>
-                                    }
-                                </button>
-                            </li>
+                            <span class="tag">@L["This folder"]</span>
                         }
-                    </ul>
-                }
+                        <span class="state">@L["Running"]</span>
+                    </div>
+                    <nav class="links" aria-label="@L["Open in your browser"]">
+                        <button type="button" class="link" @onclick="() => Open(workbench, ProgressPath)">@L["Progress"]<BitIcon IconName="@BitIconName.OpenInNewWindow" Size="BitSize.Small" /></button>
+                        <button type="button" class="link" @onclick="() => Open(workbench, PagesPath)">@L["Pages"]<BitIcon IconName="@BitIconName.OpenInNewWindow" Size="BitSize.Small" /></button>
+                        <button type="button" class="link" @onclick="() => Open(workbench, BoardsPath)">@L["Boards"]<BitIcon IconName="@BitIconName.OpenInNewWindow" Size="BitSize.Small" /></button>
+                    </nav>
 
-                @if (workbench.Pages.Count > 0)
-                {
-                    <h3>@L["Pages"] <span class="count">@workbench.Pages.Count</span></h3>
-                    <ul class="rows">
-                        @foreach (var item in workbench.Pages.Take(Compact ? 5 : 8))
-                        {
-                            <li>
-                                <button type="button" class="row" @onclick="() => OpenPage(workbench, item)">
-                                    <BitIcon IconName="@BitIconName.Page" />
-                                    <span class="row-title" dir="auto">@item.Title</span>
-                                    @if (item.StatusText is { } status)
-                                    {
-                                        <span class="row-meta">@status</span>
-                                    }
-                                </button>
-                            </li>
-                        }
-                    </ul>
-                }
+                    @if (tasks.Count > 0)
+                    {
+                        <h3>@L["Progress"]</h3>
+                        <ul class="rows">
+                            @foreach (var task in tasks)
+                            {
+                                <li>
+                                    <button type="button" class="row" @onclick="() => Open(workbench, task.Page)">
+                                        <BitIcon IconName="@(task.NeedsYou > 0 ? BitIconName.Ringer : task.IsOpen ? BitIconName.Sync : BitIconName.CheckMark)" Class="@(task.NeedsYou > 0 ? "waits" : null)" />
+                                        <span class="row-title" dir="auto">@task.Title</span>
+                                        <span class="row-meta">@TaskState(task)</span>
+                                    </button>
+                                </li>
+                            }
+                        </ul>
+                    }
 
-                @if (guides > 0)
-                {
-                    <button type="button" class="link guides" @onclick="() => Open(workbench, BoardsPath)">
-                        <BitIcon IconName="@BitIconName.Library" Size="BitSize.Small" />@L["{0} guides to how your project works, made by bit", guides]
-                    </button>
-                }
-            </article>
+                    @if (boards.Count > 0)
+                    {
+                        <h3>@L["Boards"] <span class="count">@boards.Count</span></h3>
+                        <ul class="rows">
+                            @foreach (var board in boards.Take(Compact ? 5 : 8))
+                            {
+                                <li>
+                                    <button type="button" class="row" @onclick="() => OpenBoard(workbench, board)">
+                                        <BitIcon IconName="@BitIconName.BulletedList" />
+                                        <span class="row-title" dir="auto">@board.Title</span>
+                                        @if (board.Version is { } version)
+                                        {
+                                            <span class="row-meta">v@(version.Number)</span>
+                                        }
+                                    </button>
+                                </li>
+                            }
+                        </ul>
+                    }
+
+                    @if (workbench.Pages.Count > 0)
+                    {
+                        <h3>@L["Pages"] <span class="count">@workbench.Pages.Count</span></h3>
+                        <ul class="rows">
+                            @foreach (var item in workbench.Pages.Take(Compact ? 5 : 8))
+                            {
+                                <li>
+                                    <button type="button" class="row" @onclick="() => OpenPage(workbench, item)">
+                                        <BitIcon IconName="@BitIconName.Page" />
+                                        <span class="row-title" dir="auto">@item.Title</span>
+                                        @if (item.StatusText is { } status)
+                                        {
+                                            <span class="row-meta">@status</span>
+                                        }
+                                    </button>
+                                </li>
+                            }
+                        </ul>
+                    }
+
+                    @if (guides > 0)
+                    {
+                        <button type="button" class="link guides" @onclick="() => Open(workbench, BoardsPath)">
+                            <BitIcon IconName="@BitIconName.Library" Size="BitSize.Small" />@(guides == 1 ? L["1 guide to how your project works, made by bit"] : L["{0} guides to how your project works, made by bit", guides])
+                        </button>
+                    }
+                </article>
+            }
         }
     }
 </section>

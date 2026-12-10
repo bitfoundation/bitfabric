@@ -284,9 +284,10 @@ public class ExtensionTests
         var project = new ExtensionProject(host.Services, clone);
         var finder = new WorkbenchFinder(host.Services, project, http);
 
-        Assert.IsNull(finder.KnownOfThisFolder(), "Nothing is known before bit sees it run.");
+        Assert.IsEmpty(finder.Stopped([]), "Nothing is known before bit sees it run.");
         Assert.IsTrue(await finder.IsUpAsync("http://localhost:6031", TestContext.CancellationToken));
-        await finder.FindAsync(TestContext.CancellationToken);
+        var running = await finder.FindAsync(TestContext.CancellationToken);
+        Assert.IsEmpty(finder.Stopped(running), "A Workbench that runs isn't listed as stopped too.");
 
         File.Delete(registration);
         answers.Clear();
@@ -294,10 +295,18 @@ public class ExtensionTests
 
         Assert.IsEmpty(await stopped.FindAsync(TestContext.CancellationToken));
         Assert.IsFalse(await stopped.IsUpAsync("http://localhost:6031", TestContext.CancellationToken), "A Workbench that stopped since the last look is caught before its page opens.");
-        var known = stopped.KnownOfThisFolder()!;
+        var known = stopped.Stopped([]).Single();
         Assert.AreEqual("shop", known.Name);
+        Assert.IsTrue(known.IsThisFolder);
         Assert.AreEqual("Payment providers", known.Boards.Single().Title);
         Assert.AreEqual("Orders", known.Pages.Single().Title);
+
+        var worktree = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "shop.Worktrees", "reminders")).FullName;
+        var fromTheWorktree = new WorkbenchFinder(host.Services, new ExtensionProject(host.Services, worktree), http);
+        Assert.IsEmpty(fromTheWorktree.Stopped([]), "Another project's Workbench isn't listed: this folder has no git of the shop's.");
+        Directory.Delete(clone, recursive: true);
+        Assert.IsEmpty(stopped.Stopped([]), "The Workbench of a folder that's gone, such as a worktree removed after its merge, is forgotten.");
+        Assert.IsEmpty(Directory.GetFiles(Path.Combine(folder, "known")));
     }
 
     [TestMethod]

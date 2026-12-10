@@ -616,14 +616,8 @@
   <data name="Your own model" xml:space="preserve">
     <value>你自己的模型</value>
   </data>
-  <data name="bit is privacy-first: it never reads {0}'s chat, and never puts words there or in your clipboard by itself. bit's code is public, so anyone can check." xml:space="preserve">
-    <value>bit 隐私优先：它从不读取 {0} 的聊天，也从不自行在那里或你的剪贴板里放入文字。bit 的代码是公开的，任何人都可以核实。</value>
-  </data>
   <data name="Inside GitHub Copilot, already in VS Code" xml:space="preserve">
     <value>在 GitHub Copilot 里，VS Code 已自带</value>
-  </data>
-  <data name="An API key from any AI provider, models like DeepSeek, Qwen or Kimi, or one that runs on your computer, even offline. You need no Copilot plan and no GitHub account." xml:space="preserve">
-    <value>任意 AI 服务商的 API 密钥、DeepSeek、Qwen 或 Kimi 等模型，或在你电脑上运行的模型，离线也可以。不需要 Copilot 套餐，也不需要 GitHub 账号。</value>
   </data>
   <data name="Your AI starts it when you ask it to open a board or a page. Pick one to copy its name." xml:space="preserve">
     <value>当你请 AI 打开一个看板或页面时，它就会启动它。选一个，复制它的名字。</value>
@@ -636,5 +630,17 @@
   </data>
   <data name="Where your AI shows you the pages it designs, the boards where it explains or compares things for you, and how a task is going. It runs on your computer while you use it." xml:space="preserve">
     <value>你的 AI 在这里向你展示它设计的页面、它为你讲解或比较事情的看板，以及任务的进展。你使用时，它在你的电脑上运行。</value>
+  </data>
+  <data name="Privacy first: we never read or write in {0}'s chat." xml:space="preserve">
+    <value>隐私优先：我们从不读取 {0} 的聊天，也从不在其中输入。</value>
+  </data>
+  <data name="An API key from any AI provider, models like DeepSeek, Qwen or Kimi, or one that runs on your computer, even offline. No Copilot plan needed." xml:space="preserve">
+    <value>任意 AI 服务商的 API 密钥、DeepSeek、Qwen 或 Kimi 等模型，或在你电脑上运行的模型，离线也可以。无需 Copilot 套餐。</value>
+  </data>
+  <data name="Name copied. Ask {0} to open it." xml:space="preserve">
+    <value>名字已复制。请 {0} 打开它。</value>
+  </data>
+  <data name="1 guide to how your project works, made by bit" xml:space="preserve">
+    <value>1 份 bit 编写的指南，介绍你的项目如何运作</value>
   </data>
 </root>

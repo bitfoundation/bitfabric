@@ -616,14 +616,8 @@
   <data name="Your own model" xml:space="preserve">
     <value>Votre propre modèle</value>
   </data>
-  <data name="bit is privacy-first: it never reads {0}'s chat, and never puts words there or in your clipboard by itself. bit's code is public, so anyone can check." xml:space="preserve">
-    <value>bit place la confidentialité en premier : il ne lit jamais le chat de {0} et n'y met jamais rien de lui-même, pas plus que dans votre presse-papiers. Le code de bit est public : chacun peut le vérifier.</value>
-  </data>
   <data name="Inside GitHub Copilot, already in VS Code" xml:space="preserve">
     <value>Dans GitHub Copilot, déjà présent dans VS Code</value>
-  </data>
-  <data name="An API key from any AI provider, models like DeepSeek, Qwen or Kimi, or one that runs on your computer, even offline. You need no Copilot plan and no GitHub account." xml:space="preserve">
-    <value>Une clé d'API de n'importe quel fournisseur d'IA, des modèles comme DeepSeek, Qwen ou Kimi, ou un modèle qui tourne sur votre ordinateur, même hors ligne. Il ne vous faut ni forfait Copilot, ni compte GitHub.</value>
   </data>
   <data name="Your AI starts it when you ask it to open a board or a page. Pick one to copy its name." xml:space="preserve">
     <value>Votre IA le démarre quand vous lui demandez d'ouvrir un tableau ou une page. Choisissez-en un pour copier son nom.</value>
@@ -636,5 +630,17 @@
   </data>
   <data name="Where your AI shows you the pages it designs, the boards where it explains or compares things for you, and how a task is going. It runs on your computer while you use it." xml:space="preserve">
     <value>C'est là que votre IA vous montre les pages qu'elle conçoit, les tableaux où elle vous explique ou compare des choses, et l'avancement d'une tâche. Il tourne sur votre ordinateur pendant que vous l'utilisez.</value>
+  </data>
+  <data name="Privacy first: we never read or write in {0}'s chat." xml:space="preserve">
+    <value>La confidentialité d'abord : nous ne lisons ni n'écrivons jamais dans le chat de {0}.</value>
+  </data>
+  <data name="An API key from any AI provider, models like DeepSeek, Qwen or Kimi, or one that runs on your computer, even offline. No Copilot plan needed." xml:space="preserve">
+    <value>Une clé d'API de n'importe quel fournisseur d'IA, des modèles comme DeepSeek, Qwen ou Kimi, ou un modèle qui tourne sur votre ordinateur, même hors ligne. Aucun forfait Copilot nécessaire.</value>
+  </data>
+  <data name="Name copied. Ask {0} to open it." xml:space="preserve">
+    <value>Nom copié. Demandez à {0} de l'ouvrir.</value>
+  </data>
+  <data name="1 guide to how your project works, made by bit" xml:space="preserve">
+    <value>1 guide de bit sur le fonctionnement de votre projet</value>
   </data>
 </root>

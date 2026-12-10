@@ -616,14 +616,8 @@
   <data name="Your own model" xml:space="preserve">
     <value>نموذجك الخاص</value>
   </data>
-  <data name="bit is privacy-first: it never reads {0}'s chat, and never puts words there or in your clipboard by itself. bit's code is public, so anyone can check." xml:space="preserve">
-    <value>bit يضع الخصوصية أولًا: لا يقرأ محادثة {0} أبدًا، ولا يضع فيها أو في الحافظة أي كلمة من تلقاء نفسه. شيفرة bit علنية، فيمكن لأي أحد التحقق من ذلك.</value>
-  </data>
   <data name="Inside GitHub Copilot, already in VS Code" xml:space="preserve">
     <value>داخل GitHub Copilot، الموجود أصلًا في VS Code</value>
-  </data>
-  <data name="An API key from any AI provider, models like DeepSeek, Qwen or Kimi, or one that runs on your computer, even offline. You need no Copilot plan and no GitHub account." xml:space="preserve">
-    <value>مفتاح API من أي مزوّد ذكاء اصطناعي، أو نماذج مثل DeepSeek أو Qwen أو Kimi، أو نموذج يعمل على جهازك، حتى دون اتصال. لا تحتاج إلى خطة Copilot ولا إلى حساب GitHub.</value>
   </data>
   <data name="Your AI starts it when you ask it to open a board or a page. Pick one to copy its name." xml:space="preserve">
     <value>يشغّله ذكاؤك الاصطناعي حين تطلب منه أن يفتح لوحة أو صفحة. اختر واحدة لتنسخ اسمها.</value>
@@ -636,5 +630,17 @@
   </data>
   <data name="Where your AI shows you the pages it designs, the boards where it explains or compares things for you, and how a task is going. It runs on your computer while you use it." xml:space="preserve">
     <value>هنا يعرض لك ذكاؤك الاصطناعي الصفحات التي يصمّمها، واللوحات التي يشرح لك فيها الأمور أو يقارن بينها، وسير كل مهمة. يعمل على حاسوبك ما دمت تستخدمه.</value>
+  </data>
+  <data name="Privacy first: we never read or write in {0}'s chat." xml:space="preserve">
+    <value>الخصوصية أولًا: لا نقرأ محادثة {0} ولا نكتب فيها أبدًا.</value>
+  </data>
+  <data name="An API key from any AI provider, models like DeepSeek, Qwen or Kimi, or one that runs on your computer, even offline. No Copilot plan needed." xml:space="preserve">
+    <value>مفتاح API من أي مزوّد ذكاء اصطناعي، أو نماذج مثل DeepSeek أو Qwen أو Kimi، أو نموذج يعمل على جهازك، حتى دون اتصال. لا حاجة إلى خطة Copilot.</value>
+  </data>
+  <data name="Name copied. Ask {0} to open it." xml:space="preserve">
+    <value>نُسخ الاسم. اطلب من {0} أن يفتحه.</value>
+  </data>
+  <data name="1 guide to how your project works, made by bit" xml:space="preserve">
+    <value>دليل واحد كتبه bit عن طريقة عمل مشروعك</value>
   </data>
 </root>

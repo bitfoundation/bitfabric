@@ -171,6 +171,9 @@ public static class VsCodeStandIn
         await File.WriteAllTextAsync(Path.Combine(project, "bit.json"), """{ "template": "bit-bp", "name": "Shop" }""");
 
         var workbenches = Directory.CreateDirectory(Path.Combine(home, ".bitplatform", "workbenches")).FullName;
+        var gitCommonDir = Path.Combine(project, ".git").Replace('\\', '/');
+        var worktree = Directory.CreateDirectory(Path.Combine(folder, "shop.Worktrees", "reminders")).FullName;
+        await File.WriteAllTextAsync(Path.Combine(worktree, ".git"), $"gitdir: {gitCommonDir}/worktrees/reminders\n");
 
         if (view.Workbench is WorkbenchRunning)
         {
@@ -181,15 +184,22 @@ public static class VsCodeStandIn
                 url = workbench.Url,
                 processId = Environment.ProcessId,
                 startedAt = DateTimeOffset.UtcNow,
-                gitCommonDir = Path.Combine(project, ".git").Replace('\\', '/'),
+                gitCommonDir,
                 workingTree = project.Replace('\\', '/')
             }, json));
         }
-        else if (view.Workbench is WorkbenchStopped)
+
+        if (view.Workbench is WorkbenchRunning or WorkbenchStopped)
         {
             var known = Directory.CreateDirectory(Path.Combine(workbenches, "known")).FullName;
-            await File.WriteAllTextAsync(Path.Combine(known, $"{KnownName(project)}.json"),
-                JsonSerializer.Serialize(new { workingTree = project.Replace('\\', '/'), boards = SampleWorkbench.Boards, pages = SampleWorkbench.Pages }, json));
+            await File.WriteAllTextAsync(Path.Combine(known, $"{KnownName(worktree)}.json"),
+                JsonSerializer.Serialize(new { workingTree = worktree.Replace('\\', '/'), gitCommonDir, boards = SampleWorkbench.WorktreeBoards, pages = SampleWorkbench.WorktreePages }, json));
+
+            if (view.Workbench is WorkbenchStopped)
+            {
+                await File.WriteAllTextAsync(Path.Combine(known, $"{KnownName(project)}.json"),
+                    JsonSerializer.Serialize(new { workingTree = project.Replace('\\', '/'), gitCommonDir, boards = SampleWorkbench.Boards, pages = SampleWorkbench.Pages }, json));
+            }
         }
 
         var start = new ProcessStartInfo("dotnet", [cli.Dll, "extension", "serve", "--project", project, "--language", view.Language,
@@ -333,7 +343,18 @@ public static class VsCodeStandIn
         [
             new { id = "payment-providers", title = "Payment providers", summary = "Stripe, Mollie and Adyen side by side for your shop", kind = "comparison", version = new { number = 2 } },
             new { id = "next-release", title = "What the next release brings", summary = "Bookings, reminders and a faster checkout", kind = "report" },
-            new { id = "how-sign-in-works", title = "How sign-in works", kind = "guide" }
+            .. Enumerable.Range(1, 26).Select(i => new { id = $"guide-{i}", title = $"Guide {i}", kind = "guide" })
+        ];
+
+        /// <summary>What a worktree's Workbench had when it last ran, before it stopped.</summary>
+        public static object[] WorktreeBoards { get; } =
+        [
+            new { id = "reminder-channels", title = "Reminders: email, SMS or push", summary = "What each costs and who reads it", kind = "comparison" }
+        ];
+
+        public static object[] WorktreePages { get; } =
+        [
+            new { key = "reminders", title = "Reminder settings", group = "Shop", status = "draft" }
         ];
 
         public static object[] Pages { get; } =

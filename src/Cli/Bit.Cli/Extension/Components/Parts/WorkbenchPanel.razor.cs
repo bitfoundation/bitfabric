@@ -18,10 +18,13 @@ public partial class WorkbenchPanel
 
     private static readonly TimeSpan confirmFor = TimeSpan.FromSeconds(2);
 
+    /// <summary>How long a stopped Workbench's row says its name was copied, once its dialog no longer shows.</summary>
+    private static readonly TimeSpan noteFor = TimeSpan.FromSeconds(6);
+
     private IReadOnlyList<RunningWorkbench>? workbenches;
 
-    /// <summary>This folder's Workbench as bit last saw it run, while it doesn't run now.</summary>
-    private KnownWorkbench? known;
+    /// <summary>The project's Workbenches that bit saw run and that don't run now, with the boards and pages they had.</summary>
+    private IReadOnlyList<KnownWorkbench> stopped = [];
 
     /// <summary>The row or button whose copy is confirmed for a moment.</summary>
     private string? copiedKey;
@@ -53,7 +56,7 @@ public partial class WorkbenchPanel
         try
         {
             workbenches = await Finder.FindAsync(stopping.Token);
-            known = workbenches.Any(w => w.IsThisFolder) ? null : Finder.KnownOfThisFolder();
+            stopped = Finder.Stopped(workbenches);
         }
         catch (Exception exp) when (exp is not OperationCanceledException)
         {
@@ -92,9 +95,27 @@ public partial class WorkbenchPanel
 
     private Task OpenPage(RunningWorkbench workbench, WorkbenchPage page) => Open(workbench, PagesPath + page.Key, page.Title, AskToOpen(page));
 
-    private Task CopyBoardAsync(WorkbenchBoard board) => CopyNameAsync(BoardsPath + board.Id, board.Title, AskToOpen(board));
+    /// <summary>
+    /// The Workbenches in the order they show: this folder's first, running or not, then the others that run, then the
+    /// others that don't, which look dimmed (vscode-extension.md, Your Workbench).
+    /// </summary>
+    private IEnumerable<(RunningWorkbench? Running, KnownWorkbench? Stopped)> Shown =>
+    [
+        .. workbenches!.Where(w => w.IsThisFolder).Select(w => ((RunningWorkbench?)w, (KnownWorkbench?)null)),
+        .. stopped.Where(k => k.IsThisFolder).Select(k => ((RunningWorkbench?)null, (KnownWorkbench?)k)),
+        .. workbenches!.Where(w => w.IsThisFolder is false).Select(w => ((RunningWorkbench?)w, (KnownWorkbench?)null)),
+        .. stopped.Where(k => k.IsThisFolder is false).Select(k => ((RunningWorkbench?)null, (KnownWorkbench?)k))
+    ];
 
-    private Task CopyPageAsync(WorkbenchPage page) => CopyNameAsync(PagesPath + page.Key, page.Title, AskToOpen(page));
+    private static string KeyOf(KnownWorkbench workbench, string path) => workbench.WorkingTree + path;
+
+    private string AiName => Ai?.Name ?? L["your AI, mid-sentence"];
+
+    private string CopiedNote => Project.WorkbenchCopyNoteHidden ? L["Name copied. Ask {0} to open it.", AiName] : L["Copied"];
+
+    private Task CopyBoardAsync(KnownWorkbench workbench, WorkbenchBoard board) => CopyNameAsync(KeyOf(workbench, BoardsPath + board.Id), board.Title, AskToOpen(board));
+
+    private Task CopyPageAsync(KnownWorkbench workbench, WorkbenchPage page) => CopyNameAsync(KeyOf(workbench, PagesPath + page.Key), page.Title, AskToOpen(page));
 
     private string AskToOpen(WorkbenchBoard board) => L["Open the board “{0}”", board.Title];
 
@@ -122,7 +143,7 @@ public partial class WorkbenchPanel
 
         try
         {
-            await Task.Delay(confirmFor, confirming.Token);
+            await Task.Delay(Project.WorkbenchCopyNoteHidden && key is not StartKey ? noteFor : confirmFor, confirming.Token);
             copiedKey = null;
         }
         catch (TaskCanceledException)

@@ -39,9 +39,12 @@ public sealed record WorkbenchTask(string Id, string Title, string Status, strin
 public sealed record WorkbenchTaskSteps(int Done, int Total);
 
 /// <summary>The boards and pages a folder's Workbench had the last time bit saw it run, shown while it doesn't.</summary>
-public sealed record KnownWorkbench(string WorkingTree, IReadOnlyList<WorkbenchBoard> Boards, IReadOnlyList<WorkbenchPage> Pages)
+public sealed record KnownWorkbench(string WorkingTree, string? GitCommonDir, IReadOnlyList<WorkbenchBoard> Boards, IReadOnlyList<WorkbenchPage> Pages)
 {
     public string Name => Path.GetFileName(Path.TrimEndingDirectorySeparator(WorkingTree));
+
+    [JsonIgnore]
+    public bool IsThisFolder { get; init; }
 }
 
 /// <summary>
@@ -94,21 +97,47 @@ public sealed class WorkbenchFinder(CliServices cli, ExtensionProject project, H
     public async Task<bool> IsUpAsync(string url, CancellationToken cancellationToken)
         => await GetAsync<JsonElement?>(url, "api/workbench", cancellationToken) is { ValueKind: JsonValueKind.Object };
 
-    /// <summary>What this folder's Workbench had the last time bit saw it run, on this computer; null when bit never did.</summary>
-    public KnownWorkbench? KnownOfThisFolder()
+    /// <summary>
+    /// The project's Workbenches that bit saw run on this computer and that don't run now, with what each had then, this
+    /// folder's first. One whose folder is gone, such as a worktree removed after its merge, is forgotten.
+    /// </summary>
+    public IReadOnlyList<KnownWorkbench> Stopped(IReadOnlyList<RunningWorkbench> running)
     {
-        if (project.WorkingTree is not { } workingTree)
-            return null;
+        var folder = Path.Combine(Folder, "known");
 
-        try
+        if (project.GitCommonDirectory is null || Directory.Exists(folder) is false)
+            return [];
+
+        var stopped = new List<KnownWorkbench>();
+
+        foreach (var file in Directory.EnumerateFiles(folder, "*.json"))
         {
-            var file = KnownFile(workingTree);
-            return File.Exists(file) ? JsonSerializer.Deserialize<KnownWorkbench>(File.ReadAllText(file), json) : null;
+            KnownWorkbench? known = null;
+
+            try
+            {
+                known = JsonSerializer.Deserialize<KnownWorkbench>(File.ReadAllText(file), json);
+            }
+            catch (Exception exp) when (exp is IOException or UnauthorizedAccessException or JsonException)
+            {
+            }
+
+            if (known is null || SameFolder(known.GitCommonDir, project.GitCommonDirectory) is false)
+                continue;
+
+            if (Directory.Exists(known.WorkingTree) is false)
+            {
+                TryDelete(file);
+                continue;
+            }
+
+            if (known.Boards.Count + known.Pages.Count > 0 && running.Any(w => SameFolder(w.WorkingTree, known.WorkingTree)) is false)
+            {
+                stopped.Add(known with { IsThisFolder = SameFolder(known.WorkingTree, project.WorkingTree) });
+            }
         }
-        catch (Exception exp) when (exp is IOException or UnauthorizedAccessException or JsonException)
-        {
-            return null;
-        }
+
+        return [.. stopped.OrderByDescending(k => k.IsThisFolder).ThenBy(k => k.Name, StringComparer.OrdinalIgnoreCase)];
     }
 
     private void Remember(RunningWorkbench workbench)
@@ -119,7 +148,7 @@ public sealed class WorkbenchFinder(CliServices cli, ExtensionProject project, H
         try
         {
             var file = KnownFile(workingTree);
-            var text = JsonSerializer.Serialize(new KnownWorkbench(workingTree, workbench.Boards, workbench.Pages), json);
+            var text = JsonSerializer.Serialize(new KnownWorkbench(workingTree, project.GitCommonDirectory, workbench.Boards, workbench.Pages), json);
 
             if (File.Exists(file) && File.ReadAllText(file) == text)
                 return;

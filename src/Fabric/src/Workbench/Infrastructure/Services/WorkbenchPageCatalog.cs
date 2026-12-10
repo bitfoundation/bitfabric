@@ -23,8 +23,8 @@ public static class WorkbenchPageCatalog
     [
         new(Components.Pages.VsCodeExtension.VsCodeStandIn.WorkbenchSwitch, "Workbench",
         [
-            new(Components.Pages.VsCodeExtension.VsCodeStandIn.WorkbenchRunning, "Running"),
-            new(Components.Pages.VsCodeExtension.VsCodeStandIn.WorkbenchStopped, "Stopped, seen running before"),
+            new(Components.Pages.VsCodeExtension.VsCodeStandIn.WorkbenchRunning, "Running, and a worktree's stopped"),
+            new(Components.Pages.VsCodeExtension.VsCodeStandIn.WorkbenchStopped, "Stopped, both seen running before"),
             new(Components.Pages.VsCodeExtension.VsCodeStandIn.WorkbenchNone, "Never ran")
         ]),
         new(Components.Pages.VsCodeExtension.VsCodeStandIn.AisSwitch, "AI extensions",
