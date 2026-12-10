@@ -12,9 +12,6 @@ public static class BelemetryOptionsExtensions
             options.AddMeters(Meter.Current.Name);
 
             options.Browser.TrackPageVisitTime = true;
-            // Sampled on the trace id like AppBelemetryProcessor, so a kept request keeps its page's span and its server's together.
-            options.Browser.RecordSampleRatio = AppEnvironment.IsDevelopment() ? 1 : AppBelemetryProcessor.SamplingRatio;
-            options.Browser.SlowSpanThreshold = TimeSpan.FromSeconds(1);
 
             // deployment.environment.name, which OTLP backends filter on. Test builds pass -p:Environment=Test (See AppEnvironment).
             options.Environment ??= AppEnvironment.Current;
