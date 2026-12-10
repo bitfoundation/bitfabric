@@ -12,6 +12,9 @@ namespace Bit.Fabric.Client.Windows.Infrastructure.Services;
 /// Windows Hello through webauthn.dll, the api browsers call too, which Windows has from Windows 10 1903. The app keeps
 /// running on older Windows without passkeys. A passkey belongs to the web app's domain, so the client data says
 /// <c>https://&lt;rp id&gt;</c>, as Windows writes for an app, and the same passkey signs in to the site.
+/// The other way is MAUI's <c>Passkeys</c>, whose Windows code ships only for a <c>net11.0-windows10.0.19041.0</c> target
+/// framework. That brings the Windows App SDK and its floor of Windows 10 1809, so the app would need a second build to
+/// keep running on Windows 7 SP1 to Windows 10 1803. Calling the dll keeps one <c>net11.0-windows</c> build for all of them.
 /// </summary>
 public partial class WindowsWebAuthnService : WebAuthnServiceBase
 {
