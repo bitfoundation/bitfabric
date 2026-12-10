@@ -105,6 +105,7 @@ public static class MonitoringHttp
             handler.PooledConnectionIdleTimeout = TimeSpan.FromMinutes(5);
             handler.PooledConnectionLifetime = TimeSpan.FromMinutes(15);
         })
+        .AddHttpMessageHandler(() => new MonitoringMetricsHandler())
         .SetHandlerLifetime(Timeout.InfiniteTimeSpan)
         // No retries and no circuit breaker: a round measures one attempt, as a visitor makes it, and one client name
         // serves every customer's app, so a breaker opened by one app that doesn't answer would fail all the others.

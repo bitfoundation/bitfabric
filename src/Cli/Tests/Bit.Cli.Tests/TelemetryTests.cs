@@ -299,6 +299,8 @@ public class TelemetryTests
     [TestMethod]
     public void TheRunsThatWentFine_Should_BeSampled_ByTheirTraceId()
     {
+        Assert.AreEqual(0.05, CliTelemetry.SamplingRatio, "The README and bit Fabric's terms page say one run in twenty.");
+
         var sampler = new RunSampler(CliTelemetry.SamplingRatio);
         var kept = 0;
 
@@ -314,7 +316,8 @@ public class TelemetryTests
             }
         }
 
-        Assert.IsTrue(kept is > 800 and < 1_200, $"{kept} of 10000");
+        var expected = 10_000 * CliTelemetry.SamplingRatio;
+        Assert.IsTrue(Math.Abs(kept - expected) < expected / 5, $"{kept} of 10000");
     }
 
     [TestMethod]
