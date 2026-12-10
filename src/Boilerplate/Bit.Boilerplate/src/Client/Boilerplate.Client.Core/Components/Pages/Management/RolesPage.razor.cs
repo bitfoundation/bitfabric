@@ -167,7 +167,7 @@ public partial class RolesPage
     {
         await SelectRole(null);
 
-        await rolesList.RefreshDataAsync(() => rolesCount);
+        await rolesList.RefreshDataAsync();
     }
 
     private async Task SelectRole(RoleDto? role)
@@ -201,7 +201,7 @@ public partial class RolesPage
 
         if (isSameRole && membersList is not null)
         {
-            await membersList.RefreshDataAsync(() => membersCount);
+            await membersList.RefreshDataAsync();
         }
 
         var roleClaims = await roleManagementController.GetClaims(role.Id, loadCts.Token);
@@ -232,7 +232,7 @@ public partial class RolesPage
 
         newRoleName = null;
 
-        await rolesList.RefreshDataAsync(() => rolesCount);
+        await rolesList.RefreshDataAsync();
         await SelectRole(role);
     }
 
@@ -246,7 +246,7 @@ public partial class RolesPage
 
         selectedRole.Name = role.Name;
 
-        await rolesList.RefreshDataAsync(() => rolesCount);
+        await rolesList.RefreshDataAsync();
     }
 
     private async Task DeleteRole()
@@ -356,7 +356,7 @@ public partial class RolesPage
         addedUsers.Clear();
         nonMembersSearchText = null;
 
-        await (membersList?.RefreshDataAsync(() => membersCount) ?? Task.CompletedTask);
+        await (membersList?.RefreshDataAsync() ?? Task.CompletedTask);
     }
 
     private async Task RemoveMember(UserDto user)
@@ -367,7 +367,7 @@ public partial class RolesPage
 
         await roleManagementController.ToggleUserRole(new() { UserId = user.Id, RoleId = selectedRole.Id }, CurrentCancellationToken);
 
-        await (membersList?.RefreshDataAsync(() => membersCount) ?? Task.CompletedTask);
+        await (membersList?.RefreshDataAsync() ?? Task.CompletedTask);
     }
 
     private async Task SaveMaxPrivilegedSessions()
@@ -470,7 +470,7 @@ public partial class RolesPage
 
         await roleManagementController.RemoveAllUsersFromRole(selectedRole.Id, CurrentCancellationToken);
 
-        await (membersList?.RefreshDataAsync(() => membersCount) ?? Task.CompletedTask);
+        await (membersList?.RefreshDataAsync() ?? Task.CompletedTask);
     }
 
 
