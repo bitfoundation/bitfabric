@@ -4692,6 +4692,9 @@
     <data name="DeploymentsBoardVersion1" xml:space="preserve">
         <value>पहला संस्करण: bitfabric और bitplatform जो कुछ भी डिप्लॉय करते हैं, और हर एक किस पर चलता है।</value>
     </data>
+    <data name="DeploymentsBoardVersion2" xml:space="preserve">
+        <value>Linux के लिए AdminPanel जोड़ता है, एक AppImage जो ख़ुद को अपडेट करता है।</value>
+    </data>
     <data name="TelemetryTitle" xml:space="preserve">
         <value>टेलीमेट्री</value>
     </data>

@@ -225,6 +225,9 @@
     <data name="PlatformmacOS" xml:space="preserve">
         <value>Mac</value>
     </data>
+    <data name="PlatformLinux" xml:space="preserve">
+        <value>Linux</value>
+    </data>
     <data name="PlatformWeb" xml:space="preserve">
         <value>Webb</value>
     </data>
@@ -251,6 +254,9 @@
     </data>
     <data name="DownloadForMac" xml:space="preserve">
         <value>Ladda ned för Mac</value>
+    </data>
+    <data name="DownloadForLinux" xml:space="preserve">
+        <value>Ladda ned för Linux</value>
     </data>
     <data name="OpenWebApp" xml:space="preserve">
         <value>Öppna i webbläsaren</value>

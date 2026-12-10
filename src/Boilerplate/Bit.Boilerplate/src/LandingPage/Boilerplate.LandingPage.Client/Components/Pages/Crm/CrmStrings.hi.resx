@@ -615,6 +615,9 @@
     <data name="AppsMacDetail" xml:space="preserve">
         <value>macOS 13 या उससे नया, App Store से</value>
     </data>
+    <data name="AppsLinuxDetail" xml:space="preserve">
+        <value>64-बिट Linux, एक AppImage जो ख़ुद को अपडेट करता है</value>
+    </data>
     <data name="AppsIosDetail" xml:space="preserve">
         <value>iOS 17 या उससे नया, ऑफ़लाइन काम करता है</value>
     </data>

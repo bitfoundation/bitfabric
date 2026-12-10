@@ -12394,6 +12394,9 @@ En menos de 250 palabras: qué se sostiene y qué no en cada una de las tres, y 
   <data name="MonitoringSettingMinimumWindows" xml:space="preserve">
     <value>Versión mínima de Windows</value>
   </data>
+  <data name="MonitoringSettingMinimumLinux" xml:space="preserve">
+    <value>Versión mínima de Linux</value>
+  </data>
   <data name="MonitoringSettingMinimumWeb" xml:space="preserve">
     <value>Versión mínima de la web</value>
   </data>

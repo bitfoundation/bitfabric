@@ -4692,6 +4692,9 @@
     <data name="DeploymentsBoardVersion1" xml:space="preserve">
         <value>第一版：bitfabric 和 bitplatform 部署的所有内容，以及各自运行在什么之上。</value>
     </data>
+    <data name="DeploymentsBoardVersion2" xml:space="preserve">
+        <value>新增 Linux 版 AdminPanel，一个可自动更新的 AppImage。</value>
+    </data>
     <data name="TelemetryTitle" xml:space="preserve">
         <value>遥测</value>
     </data>

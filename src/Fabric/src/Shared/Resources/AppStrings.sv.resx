@@ -12394,6 +12394,9 @@ På under 250 ord: vad som håller och vad som inte gör det för vart och ett a
   <data name="MonitoringSettingMinimumWindows" xml:space="preserve">
     <value>Lägsta Windows-version</value>
   </data>
+  <data name="MonitoringSettingMinimumLinux" xml:space="preserve">
+    <value>Lägsta Linux-version</value>
+  </data>
   <data name="MonitoringSettingMinimumWeb" xml:space="preserve">
     <value>Lägsta webbversion</value>
   </data>

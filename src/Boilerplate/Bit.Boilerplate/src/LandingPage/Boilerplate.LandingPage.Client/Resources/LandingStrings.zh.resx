@@ -225,6 +225,9 @@
     <data name="PlatformmacOS" xml:space="preserve">
         <value>Mac</value>
     </data>
+    <data name="PlatformLinux" xml:space="preserve">
+        <value>Linux</value>
+    </data>
     <data name="PlatformWeb" xml:space="preserve">
         <value>网页版</value>
     </data>
@@ -251,6 +254,9 @@
     </data>
     <data name="DownloadForMac" xml:space="preserve">
         <value>下载 Mac 版</value>
+    </data>
+    <data name="DownloadForLinux" xml:space="preserve">
+        <value>下载 Linux 版</value>
     </data>
     <data name="OpenWebApp" xml:space="preserve">
         <value>在浏览器中打开</value>
