@@ -54,7 +54,7 @@
                             SecondaryText="@(user.DisplayUserName != user.DisplayName ? user.DisplayUserName : null)"
                             ImageUrl="@user.GetProfileImageUrl(AbsoluteServerAddress)"
                             Presence="@user.GetPresence(TimeProvider.GetUtcNow())"
-                            Classes="@(new() { Root = "list-persona", DetailsContainer = "list-persona-details", PrimaryTextContainer = "user-text", SecondaryTextContainer = "user-text" })" />
+                            Classes="@(new() { Root = "list-persona", DetailsContainer = "list-persona-details", PrimaryTextContainer = "user-text app-latin-digits", SecondaryTextContainer = "user-text app-latin-digits" })" />
             </ItemTemplate>
             <PlaceholderTemplate>
                 <BitStack Horizontal VerticalAlign="BitAlignment.Center" Class="row-placeholder">
@@ -92,7 +92,7 @@
                                 TertiaryText="@selectedUser.GetLastSeenOn(TimeProvider.GetUtcNow(), Localizer, TimeZoneService)"
                                 ImageUrl="@selectedUser.GetProfileImageUrl(AbsoluteServerAddress)"
                                 Presence="@selectedUser.GetPresence(TimeProvider.GetUtcNow())"
-                                Classes="@(new() { PrimaryTextContainer = "user-text", SecondaryTextContainer = "user-text" })" />
+                                Classes="@(new() { PrimaryTextContainer = "user-text app-latin-digits", SecondaryTextContainer = "user-text app-latin-digits" })" />
                     <BitSpacer />
                     <BitStack Horizontal FitWidth AutoHeight Wrap Gap="0.5rem" VerticalAlign="BitAlignment.Center">
                         <BitButton AutoLoading IconOnly
@@ -327,12 +327,14 @@
 <BitDialog OnOk="WrapHandled(DeleteUser)"
            @bind-IsOpen="isDeleteUserDialogOpen"
            Title="@Localizer[nameof(AppStrings.DeleteUser)]"
-           Message="@Localizer.GetString(nameof(AppStrings.AreYouSureWannaDelete), selectedUser?.DisplayName ?? "")" />
+           Message="@Localizer.GetString(nameof(AppStrings.AreYouSureWannaDelete), selectedUser?.DisplayName ?? "")"
+           Classes="@(new() { Message = "app-latin-digits" })" />
 
 <BitDialog OnOk="WrapHandled(RevokeAllSessions)"
            @bind-IsOpen="isRevokeAllUserSessionsDialogOpen"
            Title="@Localizer[nameof(AppStrings.RevokeAllSessions)]"
-           Message="@Localizer.GetString(nameof(AppStrings.RevokeAllSessionsConfrimMessage), selectedUser?.DisplayName ?? "")" />
+           Message="@Localizer.GetString(nameof(AppStrings.RevokeAllSessionsConfrimMessage), selectedUser?.DisplayName ?? "")"
+           Classes="@(new() { Message = "app-latin-digits" })" />
 
 <BitDialog OnOk="WrapHandled(RevokeApplication)"
            @bind-IsOpen="isRevokeApplicationDialogOpen"

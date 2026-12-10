@@ -7,7 +7,7 @@
                         ImageUrl="@UserSession.GetProfileImageUrl(AbsoluteServerAddress)"
                         PrimaryText="@UserSession.DisplayName"
                         SecondaryText="@(UserSession.Email ?? UserSession.PhoneNumber)"
-                        Classes="@(new() { SecondaryTextContainer = "app-latin-digits" })" />
+                        Classes="@(new() { PrimaryTextContainer = "app-latin-digits", SecondaryTextContainer = "app-latin-digits" })" />
 
             <BitSpacer />
 
