@@ -108,12 +108,17 @@
         max-width: 100%;
     }
 
+    // Each name reads in its own direction, yet all line up on the page's edge: under plaintext, start would follow the name's own.
     .role-text {
         overflow: hidden;
         white-space: nowrap;
         text-overflow: ellipsis;
         unicode-bidi: plaintext;
-        text-align: match-parent;
+        text-align: left;
+
+        &:dir(rtl) {
+            text-align: right;
+        }
     }
 
     .details-persona {
