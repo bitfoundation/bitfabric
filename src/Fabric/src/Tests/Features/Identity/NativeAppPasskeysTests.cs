@@ -59,7 +59,7 @@ public class NativeAppPasskeysTests
         Assert.IsFalse(string.IsNullOrEmpty(signIn.AccessToken), "The Windows app's passkey didn't sign in.");
     }
 
-    [TestMethod]
+    [TestMethod, TestCategory("FastTest")]
     public void AndroidOrigins_ComeOnlyFromTheAppsTheDomainSharesItsPasskeysWith()
     {
         var statements = JsonElement.Parse("""
@@ -77,7 +77,7 @@ public class NativeAppPasskeysTests
         Assert.AreSequenceEqual(["android:apk-key-hash:AQID"], WebAuthnOrigins.AndroidOrigins(statements));
     }
 
-    [TestMethod]
+    [TestMethod, TestCategory("FastTest")]
     public void ALoopbackWebApp_HasNoPasskeyOrigins_OutsideDevelopment()
     {
         Assert.IsEmpty(WebAuthnOrigins.For(new("http://localhost:5030/"), isDevelopment: false));
