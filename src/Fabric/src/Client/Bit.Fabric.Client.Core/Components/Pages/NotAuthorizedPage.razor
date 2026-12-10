@@ -25,7 +25,7 @@ else
                         @Localizer[nameof(AppStrings.ForbiddenException)]
                     </BitText>
 
-                    <BitText>@Localizer[nameof(AppStrings.YouAreSignedInAs)] <b>@context.User.GetDisplayName()</b></BitText>
+                    <BitText>@Localizer[nameof(AppStrings.YouAreSignedInAs)] <b class="app-latin-digits">@context.User.GetDisplayName()</b></BitText>
 
                     @if (lacksSelectedTenant)
                     {

@@ -14,7 +14,7 @@
                     @AppLocalizer[nameof(AppStrings.ForbiddenException)]
                 </BitText>
 
-                <BitText>@AppLocalizer[nameof(AppStrings.YouAreSignedInAs)] <b>@context.User.GetDisplayName()</b></BitText>
+                <BitText>@AppLocalizer[nameof(AppStrings.YouAreSignedInAs)] <b class="app-latin-digits">@context.User.GetDisplayName()</b></BitText>
 
                 @*#if (multitenant == true)*@
                 @if (lacksSelectedTenant)

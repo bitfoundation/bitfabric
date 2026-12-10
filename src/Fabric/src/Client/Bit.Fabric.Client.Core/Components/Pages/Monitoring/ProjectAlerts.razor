@@ -48,7 +48,7 @@
                                             }
                                             else
                                             {
-                                                <text> · @(route.UserName ?? MemberOf(route.UserId)?.Name)</text>
+                                                <text> · </text><span class="app-latin-digits">@(route.UserName ?? MemberOf(route.UserId)?.Name)</span>
                                             }
                                         </BitText>
                                         @if (Problem(route) is { } problem)

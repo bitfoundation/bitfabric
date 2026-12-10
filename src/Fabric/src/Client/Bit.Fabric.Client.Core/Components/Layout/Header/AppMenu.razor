@@ -16,10 +16,10 @@
                 <Authorized>
                     @* The team the user is signed into, under their name *@
                     <span class="menu-names">
-                        <BitText Class="menu-displayname">@CurrentUser?.DisplayName</BitText>
+                        <BitText Class="menu-displayname app-latin-digits">@CurrentUser?.DisplayName</BitText>
                         @if (CurrentTenant is not null)
                         {
-                            <BitText Typography="BitTypography.Caption2" Foreground="BitColorKind.Secondary" Class="current-tenant">@CurrentTenantName</BitText>
+                            <BitText Typography="BitTypography.Caption2" Foreground="BitColorKind.Secondary" Class="current-tenant app-latin-digits">@CurrentTenantName</BitText>
                         }
                     </span>
                     <BitPersona Class="persona"
@@ -55,7 +55,7 @@
                                             Size="BitPersonaSize.Size48"
                                             PrimaryText="@CurrentUser?.DisplayName"
                                             SecondaryText="@(CurrentUser?.Email ?? CurrentUser?.PhoneNumber)"
-                                            Classes="@(new() { SecondaryTextContainer = "app-latin-digits" })"
+                                            Classes="@(new() { PrimaryTextContainer = "account-text app-latin-digits", SecondaryTextContainer = "account-text app-latin-digits" })"
                                             ImageOverlayText="@Localizer[nameof(AppStrings.Edit)]"
                                             Presence="@(IsOnline is null ? BitPersonaPresence.None : IsOnline is true ? BitPersonaPresence.Online : BitPersonaPresence.Offline)" />
                             </Authorized>
@@ -81,7 +81,7 @@
                                             ImageUrl="@userSession.GetProfileImageUrl(AbsoluteServerAddress)"
                                             PrimaryText="@userSession.DisplayName"
                                             SecondaryText="@(userSession.Email ?? userSession.PhoneNumber)"
-                                            Classes="@(new() { SecondaryTextContainer = "app-latin-digits" })" />
+                                            Classes="@(new() { PrimaryTextContainer = "account-text app-latin-digits", SecondaryTextContainer = "account-text app-latin-digits" })" />
                                 @if (userSession.HasPin)
                                 {
                                     <BitIcon IconName="@BitIconName.Lock" Size="BitSize.Small" Color="BitColor.SecondaryForeground" />
