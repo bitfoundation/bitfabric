@@ -14,15 +14,15 @@ public static class WebAuthnTourFacts
             new GuideTable(["Where", "Unlocked with"],
             [
                 ["Web browsers", "Chrome, Edge, Firefox and Safari, with whatever the device offers"],
-                ["Android", "fingerprint, face unlock, PIN"],
+                ["Android", "fingerprint; face unlock where the phone counts it a strong (Class 3) biometric; the screen lock's PIN, pattern or password"],
                 ["iOS", "Touch ID, Face ID, passcode"],
                 ["Windows", "Windows Hello: fingerprint, face recognition, PIN"],
                 ["macOS", "Touch ID, password"],
-                ["Linux", "what the browser offers: a phone nearby, a security key"]
+                ["Linux", "in the browser, what it offers: a phone nearby, a security key; the Linux app has no passkey"]
             ]),
-            new GuideText("Face ID is Apple's: it isn't there on Android."),
+            new GuideText("Face ID is Apple's. On many Android phones face unlock is only a camera match, which Android doesn't let unlock a passkey: there the prompt asks for the fingerprint or the screen lock."),
             new GuideVisual(WebAuthnVisuals.Map),
-            new GuideText("The pages never call WebAuthn themselves: they ask `IWebAuthnService`, which each app implements its own way. In the browser that's one call. In the Android, iOS, macOS, Windows and Linux apps (Blazor Hybrid), WebAuthn won't run inside the WebView, so the ceremony is handed to a small page in a real browser (stops 4 and 5). Either way the server's side is the same two controllers, Fido2NetLib and one table."),
+            new GuideText("The pages never call WebAuthn themselves: they ask `IWebAuthnService`, which each app implements its own way. The web app calls the browser's WebAuthn api. The Android, iOS, macOS and Windows apps (Blazor Hybrid) call their platform's own passkey api, which shows the same fingerprint, face or PIN prompt over the app (stops 4 and 5). Linux has no such api, so the Linux app offers no passkey. Either way the server's side is the same two controllers, Fido2NetLib and one table."),
             new GuideList(
                 "To make a passkey is a registration, or attestation: the device answers with its new public key.",
                 "To use one is an assertion: the device answers with a signature over the server's challenge.")
@@ -68,11 +68,11 @@ public static class WebAuthnTourFacts
     public static readonly GuideStop Device = new("device", "One service", BitIconName.Devices3, "One service, one implementation per app",
         "IWebAuthnService hides how each app reaches the device's authenticator.",
         [
-            new GuideText("Windows has two apps: `Client.Maui` builds for Windows too, and `Client.Windows` is a Windows Forms app; each user runs whichever one you ship. `WebAuthnServiceBase`, in `Client.Core`, holds what every app shares: the `bit-webauthn` list. Each app adds three methods of its own: whether WebAuthn is there, make a passkey, use one. Options and answers pass through as `JsonElement`, untouched, from the server to the authenticator and back."),
+            new GuideText("Windows has two apps: `Client.Maui` builds for Windows too, and `Client.Windows` is a Windows Forms app; each user runs whichever one you ship. `WebAuthnServiceBase`, in `Client.Core`, holds what every app shares: the `bit-webauthn` list. Each app adds three methods of its own: whether passkeys are there, make one, use one. Options and answers pass through as `JsonElement`, untouched, from the server to the authenticator and back."),
             new GuideTable(["App", "Implementation", "Reaches WebAuthn through", "Available when"], WebAuthnFacts.Implementations),
             new GuideText("The web app's is three one-line calls to bit Butil, which wraps `navigator.credentials.create()` and `get()`:"),
             new GuideCode(WebAuthnFacts.WebService),
-            new GuideText("Each app registers its own in its `Program.Services.cs` (`MauiProgram.Services.cs` on MAUI, which the Linux app runs too), as `IWebAuthnService`, so the pages and `AuthManager` never know which one they got. `MauiWebAuthnService` and `WindowsWebAuthnService` carry a `[mirror]` comment: a change to one goes to the other.")
+            new GuideText("Each app registers its own in its `Program.Services.cs` (`MauiProgram.Services.cs` on MAUI, which the Linux app runs too), as `IWebAuthnService`, so the pages and `AuthManager` never know which one they got. Where `IsWebAuthnAvailable` says no, the Passwordless tab's button is disabled and the sign-in page shows no passkey button; the rest of the app works as before.")
         ],
         new("cleared", "A user cleared the browser's site data. The sign-in page no longer shows the passkey button, though their passkey is still on the server and the device. Why?",
         [
@@ -81,44 +81,51 @@ public static class WebAuthnTourFacts
             new("server", "The server hides the button for a browser it doesn't recognize", false, "The server isn't asked: SignInPanel decides from IsWebAuthnAvailable and the bit-webauthn list.")
         ]));
 
-    public static readonly GuideStop Hybrid = new("hybrid", "Blazor Hybrid", BitIconName.Phone, "Blazor Hybrid borrows a real origin",
-        "WebAuthn needs a domain-like origin; the WebView has an IP, so the ceremony runs on localhost in a browser.",
+    public static readonly GuideStop Native = new("native", "The apps", BitIconName.Phone, "The apps ask the platform for the passkey",
+        "MAUI's Passkeys on Android, iOS, macOS and Windows; webauthn.dll in the Windows Forms app.",
         [
-            new GuideText("WebAuthn ties every passkey to the origin's host, its relying party id, and browsers refuse an IP address as one. Blazor Hybrid's WebView serves the app from an IP-based origin (`0.0.0.1`), so `navigator.credentials` fails there. External sign-in has the same problem."),
-            new GuideText("So the Android, iOS, macOS, Windows and Linux apps start a small HTTP server inside the app, on `http://localhost:<a free port>`, and open a lightweight page from it in a browser outside the WebView. That page has a proper origin, runs the ceremony and posts the answer back to the app, which has been awaiting a `TaskCompletionSource` all along."),
-            new GuideVisual(WebAuthnVisuals.Hybrid),
-            new GuideCode(WebAuthnFacts.MauiCreate),
-            new GuideText("The server works out the relying party from the caller's origin (stop 9), and on Blazor Hybrid that has to be the local server's, not the WebView's. So every WebAuthn call there carries `?origin=http://localhost:<port>`: getting the options, sending the answer, signing in, elevating."),
-            new GuideCode(WebAuthnFacts.OriginQuery),
-            new GuideCallout(true, "Leave out the origin and the server refuses the answer", "Without `?origin=`, the options name the web app's host as the relying party, and the browser page on `localhost` refuses to make or use a passkey for another host. A new call on Blazor Hybrid copies the `WithQueryIf(AppPlatform.IsBlazorHybrid, \"origin\", localHttpServer.Origin)` line.")
+            new GuideText("WebAuthn can't run inside the apps' WebView: Blazor Hybrid serves the app from an IP-based origin (`0.0.0.1`), and WebAuthn refuses an IP address as a relying party, the domain a passkey belongs to. So the apps don't use the browser's api. Each one asks its platform, as a native app does, and hands it the server's options untouched:"),
+            new GuideVisual(WebAuthnVisuals.Native),
+            new GuideCode(WebAuthnFacts.MauiService),
+            new GuideText("`Passkeys` is .NET MAUI's (`Microsoft.Maui.Authentication`): Android's Credential Manager, Apple's passkeys and Windows Hello behind one call. It takes the options as the server's JSON and gives back the standard WebAuthn answer, so the server can't tell an app's answer from a browser's. Below Android 14, iOS 16 and Windows 10 version 1903, `IsSupported` is false and the app offers no passkey. The macOS app runs only on Mac Catalyst 17 (macOS 14) and later, which all have it."),
+            new GuideText("`Client.Windows` calls `webauthn.dll`, the api every browser on Windows calls too. MAUI's `Passkeys` needs a Windows 10 target framework and the Windows App SDK, and both drop Windows 7, where `Client.Windows` still runs. So the app keeps `net11.0-windows`, and asks Windows first whether the dll is there:"),
+            new GuideCode(WebAuthnFacts.WindowsService),
+            new GuideText("`Microsoft.Windows.CsWin32` writes the P/Invoke for the functions `NativeMethods.txt` lists, at build, from Windows' own metadata, so no signature is written by hand. The service builds the request from the server's options, opens Windows Hello over the app's window, and writes the answer as the same WebAuthn JSON a browser gives."),
+            new GuideCode(WebAuthnFacts.NativeMethods),
+            new GuideText("A browser writes the client data, what the device signs beside the challenge, itself. Through `webauthn.dll` the app writes it, with the origin Windows and Apple use for an app, `https://<the relying party>`:"),
+            new GuideCode(WebAuthnFacts.WindowsClientData)
         ],
-        new("webview", "Why can't the MAUI app just call navigator.credentials inside its WebView, like the web app does?",
+        new("windows7", "Why does Client.Windows call webauthn.dll itself, instead of MAUI's Passkeys?",
         [
-            new("origin", "The WebView's origin is an IP address, which WebAuthn refuses as a relying party", true, "So the ceremony moves to a page served from http://localhost, which is a valid origin."),
-            new("js", "The WebView has no JavaScript access to the device", false, "The WebView runs the whole app's JavaScript; it's the origin WebAuthn rejects, not the script."),
-            new("native", "MAUI apps must use a native passkey api instead", false, "They can, but the project chose one ceremony for every app: the same web page, on localhost.")
+            new("win7", "MAUI's needs a Windows 10 target and the Windows App SDK, which would drop Windows 7, where the app still runs", true, "Calling the dll keeps net11.0-windows: older Windows runs the app, only without passkeys."),
+            new("stronger", "webauthn.dll makes stronger passkeys than MAUI's", false, "Both end in Windows Hello; the passkey is the same."),
+            new("nuget", "A Windows Forms app can't reference MAUI's packages at all", false, "The reason is the target framework and the Windows versions it brings, not the kind of app.")
         ]));
 
-    public static readonly GuideStop LocalServer = new("local-server", "Local server", BitIconName.Server, "The local server and web-interop-app.html",
-        "A loopback server, a one-time token, a page with only app.js, and a browser that comes and goes.",
+    public static readonly GuideStop Domain = new("domain", "Your domain", BitIconName.Globe, "The passkeys belong to your domain",
+        "The relying party is the web app's domain, and the domain says which apps may use its passkeys.",
         [
-            new GuideText("`ILocalHttpServer` is the loopback server: `EnsureStarted()` picks a free port with a `TcpListener` and starts EmbedIO, a small HTTP server embedded in the app, and gives back the port. `MauiLocalHttpServer`, which the Linux app builds too, and `WindowsLocalHttpServer` implement it (another `[mirror]` pair); the web app's `NoOpLocalHttpServer` does nothing."),
-            new GuideTable(["Endpoint", "Carries", "Guarded by"], WebAuthnFacts.LocalEndpoints),
-            new GuideCallout(true, "Why the token", "A POST with no custom headers needs no CORS preflight, so any page the user has open could call these endpoints once it guessed the port. The local server's `WithCors` only limits which pages may read its answers. So each process makes a random `SessionToken`, the app puts it in the page's address, and the WebAuthn endpoints answer 403 without it."),
-            new GuideText("`web-interop-app.html` lives in `Client.Web/wwwroot`, and `Client.Maui`, `Client.Windows` and `Client.Linux` link that same file. It loads only `bit-butil.js` and `app.js`, not Blazor, and runs `WebInteropApp` (`Scripts/WebInteropApp.ts`), which reads `actionName` from its address:"),
-            new GuideCode(WebAuthnFacts.InteropScript),
-            new GuideList(
-                "`GetWebAuthnCredential` does the same with `GetWebAuthnCredentialOptions` and `WebAuthnCredential`.",
-                "Whatever happens, the page closes itself. An error, a cancelled prompt included, goes to `api/LogError`, which fails the task the app awaits, so the sign-in never spins forever.",
-                "In the web app the same page finishes external sign-in in a popup, and tells the main window through `window.opener.postMessage`."),
-            new GuideText("`IExternalNavigationService` opens the page, and the local server brings the app back once the answer arrives:"),
-            new GuideTable(["App", "Opens the page in", "Back to the app"], WebAuthnFacts.Browsers)
+            new GuideText("A passkey belongs to a relying party: a domain. The apps send their `WebAppUrl` in the `X-Origin` header of every call, so the server names the web app's domain as the relying party for the browser and the apps alike (stop 9). The passkey is your domain's, whichever app made it."),
+            new GuideText("Android and Apple make or use a passkey for a domain only in an app the domain vouches for, in files the web app serves under `/.well-known`; Windows checks no such file (stop 10). The answer then carries the app's own origin:"),
+            new GuideTable(["Platform", "The domain vouches for the app in", "The answer's origin"], WebAuthnFacts.AppOrigins),
+            new GuideText("In `assetlinks.json`, `get_login_creds` lets an app use the domain's passkeys, and `handle_all_urls` open its links (the .NET MAUI and Blazor Hybrid board, `/boards/maui-blazor-hybrid`). Of these two statements, from `NativeAppPasskeysTests`, only the first shares the passkeys:"),
+            new GuideCode(WebAuthnFacts.AssetLinks),
+            new GuideText("The template's files name bit's sample apps for their links only, and share the passkeys with no app. `bit keys android` and `bit pipeline` add your Android app with both relations and your signing key's fingerprint, and `bit pipeline` adds your Apple app here:"),
+            new GuideCode(WebAuthnFacts.AppleWebCredentials),
+            new GuideText("On iOS and macOS the app names the domain too, in its entitlements, beside its Universal Links. Put your domain in place of `use-your-web-app-url-here.com`, in the Development and Production entitlements of both `Platforms/iOS` and `Platforms/MacCatalyst`:"),
+            new GuideCode(WebAuthnFacts.Entitlements),
+            new GuideText("The server accepts an answer only when its origin is among those `WebAuthnOrigins` lists: the web app's address, `https://<its host>`, and an Android origin for each fingerprint `assetlinks.json` gives `get_login_creds`. Outside Development a loopback web app address gets none (stop 10):"),
+            new GuideCode(WebAuthnFacts.AcceptedOrigins),
+            new GuideCallout(true, "The server reads assetlinks.json when it's built", "`Server.Api` embeds the file. A new fingerprint takes a deploy of the server, not only of the web app's files: until then the server refuses the new app's answers."),
+            new GuideText("The apps' release builds set `WebAppUrl` to the web app's address, so the relying party is your domain even when the api runs on an address of its own:"),
+            new GuideCode(WebAuthnFacts.CdWebAppUrl),
+            new GuideCallout(false, "Where to try it", "Windows Hello accepts `localhost`, so the Windows apps try passkeys against the app on your PC. Android and Apple read the domain's files first, so their apps try them only against a domain that serves them, such as your Test environment.")
         ],
-        new("token", "You add a /api/Wipe endpoint to the local server to clear the app's data. What must it check?",
+        new("new-key", "You sign the Android app with a new key, and from then on turning passwordless on fails on Android. What's missing?",
         [
-            new("token", "The session token, like the WebAuthn endpoints do", true, "Any page in the user's browser can POST to localhost; only the app knows the token it put in the page's address."),
-            new("cors", "Nothing: WithCors already limits it to the web app's origin", false, "A simple POST skips the preflight, so CORS never stops the request from arriving."),
-            new("loopback", "Nothing: it only listens on localhost", false, "Every web page the user opens runs on that same machine and can reach localhost.")
+            new("fingerprint", "The new key's fingerprint in assetlinks.json, deployed with the server", true, "Android checks the served file before it opens the prompt, and the server accepts only the origins of the fingerprints it was built with."),
+            new("rpname", "A new RPName in Fido2Configuration", false, "RPName is only the name a prompt may show; the app's signing key is checked against assetlinks.json."),
+            new("nothing", "Nothing: Android's passkeys don't depend on the signing key", false, "The app's origin is its signing certificate's hash, and the domain must name it.")
         ]));
 
     public static readonly GuideStop Register = new("register", "Turn it on", BitIconName.Add, "Turning passwordless on, and off",
@@ -134,7 +141,7 @@ public static class WebAuthnTourFacts
             [
                 "`Fido2User.Id` is the user's id as bytes: the passkey carries it back as its user handle at every sign-in.",
                 "`AuthenticatorAttachment.Platform`: the device's own authenticator, not a USB key or another phone; this is the line to change to allow those. `UserVerificationRequirement.Required`: a fingerprint, face or PIN every time, not just a tap.",
-                "`ResidentKeyRequirement.Discouraged`: the passkey isn't discoverable by itself, so the server has to name which credentials may answer, which is why the device keeps `bit-webauthn`.",
+                "`ResidentKeyRequirement.Required`: a discoverable passkey, the kind Android's and Apple's credential managers keep and sync. The project still keeps `bit-webauthn`: the sign-in page shows its passkey button only on a device that lists a user, and the server names those users' passkeys as the ones that may answer.",
                 "`ExcludeCredentials` is left empty on purpose. A user enrols on several devices, and listing their passkeys would make a device that already holds one answer `InvalidStateError`, blocking anyone whose app forgot its flag (a reinstall, cleared storage) from enrolling again.",
                 "`AttestationConveyancePreference.None`: the project doesn't check which make of authenticator it is.",
                 //#if (redis != true)
@@ -151,11 +158,10 @@ public static class WebAuthnTourFacts
             ]),
             new GuideCode(WebAuthnFacts.CreateCredential),
             new GuideText("`MakeNewCredentialAsync` checks the answer against the kept options: the challenge, the origin, the relying party, user verification. `IsCredentialIdUniqueToUser` refuses an id already in the table. Then the row is saved and the options are dropped, so the answer can't be sent twice."),
-            new GuideCallout(false, "On Android, a new passkey replaces the old one", "Android shows no picker when several passkeys of this app are on the phone, so enabling it for a second account replaces the first's on the phone, while the first's row stays on the server. `PasswordlessTab` has a commented-out place to warn the user first."),
             new GuideText("Disabling asks the device for a signature first, to prove the passkey is there and this user's, then verifies it (`VerifyWebAuthAssertion`, which also drops the options) and deletes the row with `DeleteWebAuthnCredential`, which only finds the calling user's passkeys. The `bit-webauthn` entry goes in `finally`: a cancel, a timeout and a passkey that's gone all throw the same error, and clearing it lets the user enable again."),
             new GuideCode(WebAuthnFacts.Disable),
-            new GuideCallout(false, "Try it", "Sign in, open Settings, Account, Passwordless, enable it and sign out: the sign-in page now has a fingerprint button. In the browser, the app has to run on `localhost` or a domain, not an IP address."),
-            new GuideText("`PasskeysTests` does the same in Chromium with a virtual authenticator, as no test can touch a real fingerprint sensor."),
+            new GuideCallout(false, "Try it", "Sign in, open Settings, Account, Passwordless, enable it and sign out: the sign-in page now has a fingerprint button. In the browser, the app has to run on `localhost` or a domain, not an IP address. The Windows apps try it against `localhost` too; the Android and iOS apps need a domain that serves the files of stop 5."),
+            new GuideText("`PasskeysTests` does the same in Chromium with a virtual authenticator, as no test can touch a real fingerprint sensor. `NativeAppPasskeysTests` sends the answers the apps send: an Android app's origin from `assetlinks.json` is accepted, another app's is refused, and a Windows or Apple answer, from `https://<the web app's host>`, signs in."),
         ],
         new("exclude", "You fill ExcludeCredentials with the user's existing passkeys. The user reinstalls the app on a phone that already holds one, and taps Enable. What happens?",
         [
@@ -209,18 +215,18 @@ public static class WebAuthnTourFacts
         ]));
 
     public static readonly GuideStop Fido2 = new("fido2", "Fido2", BitIconName.Settings, "Fido2NetLib and the relying party",
-        "The relying party is worked out from the caller's origin on every request, within what the server trusts.",
+        "The relying party is the web app's domain, worked out on every request within what the server trusts.",
         [
-            new GuideText("Fido2NetLib (the `Fido2.AspNet` package) does the cryptography and the checks. It's registered with an empty setup, and its real settings come from a scoped `Fido2Configuration`, built per request, so one server serves its web app, its subdomains and the apps' local servers:"),
+            new GuideText("Fido2NetLib (the `Fido2.AspNet` package) does the cryptography and the checks. It's registered with an empty setup, and its real settings come from a scoped `Fido2Configuration`, built per request, so one server serves its web app and its subdomains:"),
             new GuideCode(WebAuthnFacts.Fido2Registration),
             new GuideCallout(true, "Setting values in AddFido2 changes nothing", "The scoped `Fido2Configuration` is what `IFido2` gets. Change the relying party, the drift tolerance or the name there."),
             new GuideList(
                 "`RPID` is the host of `GetWebAppUrl()`: a passkey works only on the host it was made for.",
-                "`Origins` is that same address, so an answer signed on another origin is refused.",
+                "`Origins` are where an answer may come from: the web app's address, `https://<its host>` that Windows and Apple write for an app, and the Android apps' origins (stop 5). An answer from anywhere else is refused, and outside Development so is every answer for a loopback address.",
                 "`RPName` is the name some devices show in their prompt; `TimestampDriftTolerance` is in milliseconds."),
             new GuideTable(["Fido2NetLib", "Called by", "Does"], WebAuthnFacts.Fido2Calls),
             new GuideText("`GetWebAppUrl()` decides which origins are allowed, the same check that guards CORS, return urls and links in emails:"),
-            new GuideTable(["When", "The web app's address is"], WebAuthnFacts.Origins),
+            new GuideTable(["When", "The web app's address is"], WebAuthnFacts.WebAppAddressRules),
             new GuideText("So outside Development a remote site can't choose the relying party: a caller can only name the web app, its subdomains, a `TrustedOrigins` entry or a loopback address. List the web app's address in `TrustedOrigins` unless `WebAppUrl` is set.")
         ],
         new("setup", "You add RPName = \"My App\" inside AddFido2(options => ...). What changes in the prompt?",
@@ -230,32 +236,33 @@ public static class WebAuthnTourFacts
             new("prompt", "The prompt shows My App from then on", false, "The scoped registration overrides it on every request; change RPName there.")
         ]));
 
-    public static readonly GuideStop Security = new("security", "Security", BitIconName.Lock, "Blazor Hybrid's passkeys belong to localhost",
-        "A passkey made on http://localhost answers anything served on localhost; bind it to your domain when that matters.",
+    public static readonly GuideStop Security = new("security", "Security", BitIconName.Lock, "Who can use your domain's passkeys",
+        "On Android and Apple, only the apps your domain names; on Windows, any program the user approves, as with every browser.",
         [
-            new GuideText("Blazor Hybrid's passkeys are made on `http://localhost:<port>`, so their relying party is the shared name `localhost`, and the server accepts loopback origins. Any local process or app that serves a page on localhost can run an assertion for those passkeys that this server accepts, as long as the user approves the device's prompt."),
-            new GuideText("The web app's passkeys don't share this: they belong to your domain, which only your server answers for."),
-            new GuideCallout(false, "To bind the apps' passkeys to your domain", "Run the ceremonies under your domain over HTTPS: the platforms' own passkey apis with associated domains (iOS, macOS) or Digital Asset Links (Android), or an HTTPS page on your domain that hands the answer back to the app through a verified app link."),
-            new GuideText("Everything else on the board holds either way: the private key never leaves the device, user verification is required, and the counter, the challenge and the user handle are checked on every answer.")
+            new GuideText("Android's Credential Manager hands your domain's passkeys only to browsers and to the apps whose package and signing key `assetlinks.json` names; Apple's only to the apps `apple-app-site-association` lists. Another app on the phone can't ask for them."),
+            new GuideText("Windows checks nothing of the kind: any program on the PC can ask Windows Hello for your domain's passkey, as every browser there does, and gets an answer once the user approves the prompt, which names your domain. Its answer says `https://<your domain>`, like your Windows app's, so the server can't tell them apart, as it can't tell one browser from another."),
+            new GuideText("Outside Development the server runs no passkey ceremony for `localhost`: any program on a device can serve a page there, so a loopback web app address gets no origins, and every answer for it is refused."),
+            new GuideText("The rest holds everywhere: the private key never leaves the device, user verification is required, and the challenge, the counter and the user handle are checked on every answer.")
         ],
-        new("local", "A user approved a passkey prompt that another program on their laptop opened from a page on localhost. Will this server accept that answer for the user's app passkey?",
+        new("windows", "A program on a user's Windows PC asks Windows Hello for your domain's passkey, and the user approves the prompt. Will the server accept the answer?",
         [
-            new("yes", "Yes: the passkey belongs to localhost, which the server trusts", true, "That's why apps that need more bind their passkeys to their own domain."),
-            new("no", "No: the session token stops it", false, "The token guards the app's local endpoints, not the passkey; the program runs its own page and calls the api itself."),
-            new("prompt", "No: the device refuses a page it didn't open from the app", false, "The device only checks the origin's host, localhost, which every local page shares.")
+            new("yes", "Yes: Windows lets any program ask, and the answer looks like your app's", true, "The same holds for every browser on the PC; the user's approval of a prompt that names your domain is the guard."),
+            new("no-app", "No: the server accepts only Client.Windows's answers", false, "Nothing in the answer says which program asked: Windows writes the same origin for all of them."),
+            new("no-check", "No: Windows refuses a program your domain doesn't name", false, "That's Android's and Apple's check; Windows has no file like assetlinks.json.")
         ]));
 
-    public static readonly GuideStop[] Stops = [Map, Data, Device, Hybrid, LocalServer, Register, SignIn, Elevate, Fido2, Security];
+    public static readonly GuideStop[] Stops = [Map, Data, Device, Native, Domain, Register, SignIn, Elevate, Fido2, Security];
 
     public static readonly GuideRecap[] Recap =
     [
         new(BitIconName.Fingerprint, "The device keeps the private key; the server keeps one WebAuthnCredential row per passkey, with its public key and counter."),
-        new(BitIconName.Devices3, "Pages call IWebAuthnService; the web app calls the browser through bit Butil, the others hand off to a page on localhost."),
-        new(BitIconName.Phone, "Blazor Hybrid runs the ceremony in a browser outside the WebView, through a local server that needs its session token, and sends ?origin= with every WebAuthn call."),
-        new(BitIconName.Add, "Turning it on needs elevated access; options wait 3 minutes, by user id; ExcludeCredentials stays empty on purpose."),
+        new(BitIconName.Devices3, "Pages call IWebAuthnService; the web app calls the browser through bit Butil, the apps their platform's own passkey api."),
+        new(BitIconName.Phone, "Client.Maui uses MAUI's Passkeys, from Android 14, iOS 16, Mac Catalyst 17 and Windows 10 1903; Client.Windows calls webauthn.dll and still runs on Windows 7, without passkeys."),
+        new(BitIconName.Globe, "Passkeys belong to the web app's domain; assetlinks.json and apple-app-site-association name the apps that may use them, and the server accepts those apps' origins."),
+        new(BitIconName.Add, "Turning it on needs elevated access; the passkey is discoverable; options wait 3 minutes, by user id; ExcludeCredentials stays empty on purpose."),
         new(BitIconName.Signin, "Signing in keeps options by challenge, checks signature, counter and user handle, then ends in the same one-time-code sign-in as every other path."),
         new(BitIconName.Shield, "A passkey can stand in for the elevated-access code, only for its own user, once per answer."),
-        new(BitIconName.Settings, "The relying party comes from GetWebAppUrl on every request, in a scoped Fido2Configuration; AddFido2's setup is empty."),
-        new(BitIconName.Lock, "The apps' passkeys belong to localhost; bind them to your domain when that matters.")
+        new(BitIconName.Settings, "The relying party comes from GetWebAppUrl on every request, which the apps' WebAppUrl sets, in a scoped Fido2Configuration; AddFido2's setup is empty."),
+        new(BitIconName.Lock, "On Android and Apple only the apps your domain names use its passkeys; on Windows any program can ask, with the user's approval, as browsers do.")
     ];
 }

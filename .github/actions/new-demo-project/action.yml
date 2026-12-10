@@ -34,12 +34,6 @@ runs:
         set -euo pipefail
         eval "set -- $BIT_NEW_ARGUMENTS"
 
-        if [ -z "$DEMO_LICENSE" ]; then
-          echo "The demo has no License yet, so bit new gives the project a new id and asks for its trial, as for any project."
-          bit new "$@"
-          exit 0
-        fi
-
         # The folder bit new creates: the project's name, unless -o or --output names another.
         folder="$1"
         previous=""
@@ -48,9 +42,29 @@ runs:
           previous="$argument"
         done
 
+        # The template's well-known files let bit's sample apps open a project's links, not use its passkeys. On a demo
+        # they are the demo's own apps, so they get its passkeys too.
+        share_passkeys_with_sample_apps() {
+          find "$folder/src/Client" -path '*/wwwroot/.well-known/*' \( -name assetlinks.json -o -name apple-app-site-association.json \) | while read -r file; do
+            case "$file" in
+              *assetlinks.json) jq '[.[] | .relation += ["delegate_permission/common.get_login_creds"] | .relation |= unique]' "$file" ;;
+              *) jq '.webcredentials.apps = .activitycontinuation.apps' "$file" ;;
+            esac > "$file.tmp"
+            mv "$file.tmp" "$file"
+          done
+        }
+
+        if [ -z "$DEMO_LICENSE" ]; then
+          echo "The demo has no License yet, so bit new gives the project a new id and asks for its trial, as for any project."
+          bit new "$@"
+          share_passkeys_with_sample_apps
+          exit 0
+        fi
+
         # --no-git leaves out bit new's own first commit and its trial: the history starts with the demo's commit below,
         # and the License takes the trial's place.
         bit new "$@" --project-id "$DEMO_PROJECT_ID" --no-git
+        share_passkeys_with_sample_apps
         cd "$folder"
 
         git init -q -b main --object-format=sha1

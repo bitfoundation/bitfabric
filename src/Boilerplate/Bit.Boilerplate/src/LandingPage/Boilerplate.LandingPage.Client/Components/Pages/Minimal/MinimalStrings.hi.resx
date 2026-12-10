@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Notch: रोज़ एक पंक्ति की डायरी</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>हर दिन एक पंक्ति लिखें, ज़्यादा से ज़्यादा 140 अक्षर, और अपना पूरा साल एक मिनट में पढ़ें। 2027 के वसंत में iPhone और Android पर आ रहा है। वेटलिस्ट में शामिल हों।</value>
+    </data>
+    <data name="NavJoin" xml:space="preserve">
+        <value>वेटलिस्ट में शामिल हों</value>
+    </data>
+    <data name="HeroKicker" xml:space="preserve">
+        <value>वसंत 2027, iPhone और Android पर</value>
+    </data>
+    <data name="HeroTitle" xml:space="preserve">
+        <value>रोज़ एक पंक्ति। एक साल, जिसे आप एक मिनट में पढ़ सकें।</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>Notch एक डायरी है जिसका एक ही नियम है: हर दिन सिर्फ़ एक पंक्ति, ज़्यादा से ज़्यादा 140 अक्षर। जवाब देने के लिए कोई सवाल नहीं, बचाने के लिए कोई स्ट्रीक नहीं। बस पंक्ति, और वह तारीख़ जिसकी वह है।</value>
+    </data>
+    <data name="JoinSubmit" xml:space="preserve">
+        <value>मेरे लिए जगह रखें</value>
+    </data>
+    <data name="JoinNote" xml:space="preserve">
+        <value>हम एक बार लिखेंगे, जब Notch तैयार होगा। बस इतना ही।</value>
+    </data>
+    <data name="DemoLabel" xml:space="preserve">
+        <value>Notch ऐप की एक झलक: आज की पंक्ति, यह हफ़्ता, और पिछले सालों का यही दिन</value>
+    </data>
+    <data name="DemoFieldLabel" xml:space="preserve">
+        <value>आज की पंक्ति</value>
+    </data>
+    <data name="DemoPlaceholder" xml:space="preserve">
+        <value>आज को आप किस बात से याद रखेंगे?</value>
+    </data>
+    <data name="DemoLeft" xml:space="preserve">
+        <value>{0} बाकी</value>
+    </data>
+    <data name="DemoSave" xml:space="preserve">
+        <value>Notch करें</value>
+    </data>
+    <data name="DemoSaved" xml:space="preserve">
+        <value>सहेज लिया। कल की पंक्ति आधी रात को खुलेगी।</value>
+    </data>
+    <data name="DemoWeek" xml:space="preserve">
+        <value>यह हफ़्ता</value>
+    </data>
+    <data name="DemoWeekCount" xml:space="preserve">
+        <value>7 में से {0} दिन</value>
+    </data>
+    <data name="DemoThisDay" xml:space="preserve">
+        <value>आज के दिन</value>
+    </data>
+    <data name="DemoPast1" xml:space="preserve">
+        <value>साइकिल चलाते हुए पहला पाला। अब से दस्ताने बैग में ही रहेंगे।</value>
+    </data>
+    <data name="DemoPast2" xml:space="preserve">
+        <value>Mia ने पूरा एक पेज बिना एक बार भी रुके ज़ोर से पढ़ा।</value>
+    </data>
+    <data name="FeaturesTitle" xml:space="preserve">
+        <value>तीन नियम, और यही पूरा ऐप है</value>
+    </data>
+    <data name="Feature1Title" xml:space="preserve">
+        <value>एक पंक्ति, हर दिन</value>
+    </data>
+    <data name="Feature1Body" xml:space="preserve">
+        <value>ज़्यादा से ज़्यादा 140 अक्षर। कॉफ़ी की कतार में लिखने लायक छोटी, और दिन को याद रखने लायक लंबी।</value>
+    </data>
+    <data name="Feature2Title" xml:space="preserve">
+        <value>वही दिन, सालों के फ़ासले पर</value>
+    </data>
+    <data name="Feature2Body" xml:space="preserve">
+        <value>आज का दिन खोलें और पढ़ें कि पिछले साल इसी तारीख़ को आपने क्या लिखा था, और उससे पिछले साल भी। यहीं से रोज़ की एक पंक्ति का फल मिलना शुरू होता है।</value>
+    </data>
+    <data name="Feature3Title" xml:space="preserve">
+        <value>इसे सिर्फ़ आप पढ़ सकते हैं</value>
+    </data>
+    <data name="Feature3Body" xml:space="preserve">
+        <value>पंक्तियाँ आपके फ़ोन से निकलने से पहले ही उस पर एन्क्रिप्ट हो जाती हैं। कोई फ़ीड नहीं, कोई लाइक नहीं, कोई फ़ॉलोअर नहीं, और जब चाहें सादे टेक्स्ट में एक्सपोर्ट।</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>रोज़ एक पंक्ति, हमेशा के लिए सहेजी हुई।</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>Notch कब आएगा?</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>मेरी पंक्तियाँ कौन पढ़ सकता है?</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>क्या मैं एक से ज़्यादा पंक्ति लिख सकता हूँ?</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>कंज़्यूमर ऐप, लॉन्च से पहले</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>सबसे छोटा लैंडिंग पेज जो फिर भी अपना काम करता है: एक साफ़ वादा, तीन फ़ीचर और एक वेटलिस्ट।</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>एक पेज</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>सिस्टम फ़ॉन्ट</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>बबल चैट</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>इस पेज पर कुछ नहीं लिखा गया</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>हो सकता है पता गलत टाइप हुआ हो, या यह पेज यहाँ कभी था ही नहीं। डायरी होम पेज से शुरू होती है।</value>
+    </data>
+    <data name="RouteTitle" xml:space="preserve">
+        <value>आपकी पंक्तियाँ कहाँ जाती हैं</value>
+    </data>
+    <data name="RoutePhoneTitle" xml:space="preserve">
+        <value>आपका फ़ोन</value>
+    </data>
+    <data name="RoutePhoneBody" xml:space="preserve">
+        <value>हर पंक्ति यहीं लिखी और रखी जाती है, एक ऐसी key से एन्क्रिप्ट होकर जो कभी फ़ोन से बाहर नहीं जाती।</value>
+    </data>
+    <data name="RouteBackupTitle" xml:space="preserve">
+        <value>बैकअप</value>
+    </data>
+    <data name="RouteBackupBody" xml:space="preserve">
+        <value>जब तक आप इसे चालू न करें, यह बंद रहता है। चालू करने पर एक एन्क्रिप्टेड कॉपी हर पंक्ति को नए फ़ोन पर वापस ले आती है।</value>
+    </data>
+    <data name="RouteServerTitle" xml:space="preserve">
+        <value>हमारा सर्वर</value>
+    </data>
+    <data name="RouteServerBody" xml:space="preserve">
+        <value>वह कॉपी हेलसिंकी में रखता है। हम उसका आकार और तारीख़ देख सकते हैं, उसके अंदर का कुछ भी नहीं।</value>
+    </data>
+    <data name="RouteNeverTitle" xml:space="preserve">
+        <value>विज्ञापनदाता और डेटा ब्रोकर</value>
+    </data>
+    <data name="RouteNeverBody" xml:space="preserve">
+        <value>उन्हें कुछ नहीं मिलता। उन्हें बेचने के लिए कुछ है ही नहीं।</value>
+    </data>
+    <data name="RouteOptional" xml:space="preserve">
+        <value>अगर आप चाहें</value>
+    </data>
+    <data name="RouteNever" xml:space="preserve">
+        <value>कभी नहीं</value>
+    </data>
+</root>

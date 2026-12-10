@@ -60,8 +60,9 @@ jobs:
     - name: Setup bit CLI
       uses: ./.github/actions/setup-bit-cli
 
+    # --workbenchSamples brings in the sample boards, pages and Progress tasks, which only the demo has.
     - name: Create project with bit new
-      run: bit new Bit.Boilerplate --framework net11.0 --module Admin --multitenant --appInsights --ads --cloudflare --template-package "${{ env.BIT_TEMPLATE_PACKAGE }}" --yes --no-build --no-format --no-migration --no-trust
+      run: bit new Bit.Boilerplate --framework net11.0 --module Admin --multitenant --appInsights --ads --cloudflare --workbenchSamples --template-package "${{ env.BIT_TEMPLATE_PACKAGE }}" --yes --no-build --no-format --no-migration --no-trust
 
     # bit Fabric's own Application Insights resource, not the demos': the Demos environment holds bit Fabric's connection
     # string under a name of its own, since APPLICATION_INSIGHTS_CONNECTION_STRING there is the demos' resource.

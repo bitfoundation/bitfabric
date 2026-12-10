@@ -77,7 +77,7 @@
         text-transform: uppercase;
         letter-spacing: .12em;
 
-        &:lang(fa) {
+        &:is(:lang(fa), :lang(ar)) {
             letter-spacing: 0;
         }
     }
@@ -202,7 +202,7 @@
         letter-spacing: .04em;
     }
 
-    &:lang(fa) {
+    &:is(:lang(fa), :lang(ar)) {
         letter-spacing: 0;
     }
 }

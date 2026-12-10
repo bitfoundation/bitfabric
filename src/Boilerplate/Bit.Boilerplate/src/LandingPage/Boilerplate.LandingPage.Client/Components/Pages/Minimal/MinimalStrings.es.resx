@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Notch: un diario de una línea al día</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>Escribe una línea cada día, de 140 caracteres como máximo, y lee tu año entero en un minuto. Llega a iPhone y Android en la primavera de 2027. Únete a la lista de espera.</value>
+    </data>
+    <data name="NavJoin" xml:space="preserve">
+        <value>Unirme a la lista de espera</value>
+    </data>
+    <data name="HeroKicker" xml:space="preserve">
+        <value>Primavera de 2027, en iPhone y Android</value>
+    </data>
+    <data name="HeroTitle" xml:space="preserve">
+        <value>Una línea al día. Un año que se lee en un minuto.</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>Notch es un diario con una sola regla: una única línea cada día, de 140 caracteres como máximo. Sin preguntas que responder ni rachas que proteger. Solo la línea y la fecha a la que pertenece.</value>
+    </data>
+    <data name="JoinSubmit" xml:space="preserve">
+        <value>Guárdame un sitio</value>
+    </data>
+    <data name="JoinNote" xml:space="preserve">
+        <value>Te escribiremos una sola vez, cuando Notch esté listo. Nada más.</value>
+    </data>
+    <data name="DemoLabel" xml:space="preserve">
+        <value>Una vista previa de la app Notch: la línea de hoy, esta semana y el mismo día en años anteriores</value>
+    </data>
+    <data name="DemoFieldLabel" xml:space="preserve">
+        <value>La línea de hoy</value>
+    </data>
+    <data name="DemoPlaceholder" xml:space="preserve">
+        <value>¿Por qué recordarás el día de hoy?</value>
+    </data>
+    <data name="DemoLeft" xml:space="preserve">
+        <value>Quedan {0}</value>
+    </data>
+    <data name="DemoSave" xml:space="preserve">
+        <value>Guardar en Notch</value>
+    </data>
+    <data name="DemoSaved" xml:space="preserve">
+        <value>Guardada. La línea de mañana se abre a medianoche.</value>
+    </data>
+    <data name="DemoWeek" xml:space="preserve">
+        <value>Esta semana</value>
+    </data>
+    <data name="DemoWeekCount" xml:space="preserve">
+        <value>{0} de 7 días</value>
+    </data>
+    <data name="DemoThisDay" xml:space="preserve">
+        <value>Tal día como hoy</value>
+    </data>
+    <data name="DemoPast1" xml:space="preserve">
+        <value>Primera helada en la bici. A partir de ahora, los guantes se quedan en la mochila.</value>
+    </data>
+    <data name="DemoPast2" xml:space="preserve">
+        <value>Mia leyó una página entera en voz alta sin detenerse ni una vez.</value>
+    </data>
+    <data name="FeaturesTitle" xml:space="preserve">
+        <value>Tres reglas, y eso es la app</value>
+    </data>
+    <data name="Feature1Title" xml:space="preserve">
+        <value>Una línea, cada día</value>
+    </data>
+    <data name="Feature1Body" xml:space="preserve">
+        <value>140 caracteres como máximo. Lo bastante corta para escribirla en la cola del café y lo bastante larga para recordar el día.</value>
+    </data>
+    <data name="Feature2Title" xml:space="preserve">
+        <value>El mismo día, con años de diferencia</value>
+    </data>
+    <data name="Feature2Body" xml:space="preserve">
+        <value>Abre el día de hoy y lee lo que escribiste en esta fecha el año pasado y el anterior. Aquí es donde una línea al día empieza a dar sus frutos.</value>
+    </data>
+    <data name="Feature3Title" xml:space="preserve">
+        <value>Solo tú puedes leerlo</value>
+    </data>
+    <data name="Feature3Body" xml:space="preserve">
+        <value>Las líneas se cifran en tu teléfono antes de salir de él. Sin feed, sin «me gusta», sin seguidores, y con una exportación en texto plano cuando quieras.</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>Una línea al día, guardada para siempre.</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>¿Cuándo sale Notch?</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>¿Quién puede leer mis líneas?</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>¿Puedo escribir más de una línea?</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>App de consumo, antes del lanzamiento</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>La página de destino más pequeña que sigue cumpliendo su función: una promesa clara, tres funciones y una lista de espera.</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>Una sola página</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>Fuentes del sistema</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>Chat en burbuja</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>En esta página no se escribió nada</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>Puede que la dirección esté mal escrita o que la página nunca haya existido. El diario empieza en la página de inicio.</value>
+    </data>
+    <data name="RouteTitle" xml:space="preserve">
+        <value>Adónde van tus líneas</value>
+    </data>
+    <data name="RoutePhoneTitle" xml:space="preserve">
+        <value>Tu teléfono</value>
+    </data>
+    <data name="RoutePhoneBody" xml:space="preserve">
+        <value>Cada línea se escribe y se guarda aquí, cifrada con una clave que nunca sale del teléfono.</value>
+    </data>
+    <data name="RouteBackupTitle" xml:space="preserve">
+        <value>Copia de seguridad</value>
+    </data>
+    <data name="RouteBackupBody" xml:space="preserve">
+        <value>Desactivada hasta que la actives. Entonces, una copia cifrada recupera todas tus líneas en un teléfono nuevo.</value>
+    </data>
+    <data name="RouteServerTitle" xml:space="preserve">
+        <value>Nuestro servidor</value>
+    </data>
+    <data name="RouteServerBody" xml:space="preserve">
+        <value>Guarda esa copia en Helsinki. Podemos ver su tamaño y su fecha, y nada de su contenido.</value>
+    </data>
+    <data name="RouteNeverTitle" xml:space="preserve">
+        <value>Anunciantes y brókeres de datos</value>
+    </data>
+    <data name="RouteNeverBody" xml:space="preserve">
+        <value>No reciben nada. No hay nada que venderles.</value>
+    </data>
+    <data name="RouteOptional" xml:space="preserve">
+        <value>Si quieres</value>
+    </data>
+    <data name="RouteNever" xml:space="preserve">
+        <value>Nunca</value>
+    </data>
+</root>

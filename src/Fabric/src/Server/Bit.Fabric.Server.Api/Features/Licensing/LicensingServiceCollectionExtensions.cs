@@ -13,6 +13,8 @@ public static class LicensingServiceCollectionExtensions
 
         services.AddScoped<Projects.ProjectLicenses>();
 
+        services.AddScoped<FreeLicenses>();
+
         // The growth page's counts, for its controller.
         services.AddScoped<Growth.GrowthService>();
 

@@ -61,6 +61,6 @@
     font-stretch: 66%;
 }
 
-:root:lang(fa):has(.lp-hotel-software) {
+:root:is(:lang(fa), :lang(ar)):has(.lp-hotel-software) {
     --lp-font-mono: var(--lp-stack-body);
 }

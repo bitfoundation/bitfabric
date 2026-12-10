@@ -1,0 +1,540 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Little Copper：在我们哥本哈根的三家咖啡馆提前点单</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>Little Copper 应用将于 2027 年 1 月 15 日上线：路上点好咖啡，免去排队；集章不再需要纸质卡；周末早午餐还能订座。加入候补名单，第一杯咖啡我们请。</value>
+    </data>
+    <data name="NavApp" xml:space="preserve">
+        <value>应用</value>
+    </data>
+    <data name="NavWaitlist" xml:space="preserve">
+        <value>候补名单</value>
+    </data>
+    <data name="NavCafes" xml:space="preserve">
+        <value>咖啡馆</value>
+    </data>
+    <data name="NavJoin" xml:space="preserve">
+        <value>加入候补名单</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>自 2016 年起，在 Nørrebro、Vesterbro 和 Christianshavn 提供咖啡、面包和午餐。</value>
+    </data>
+    <data name="FooterCafes" xml:space="preserve">
+        <value>我们的咖啡馆</value>
+    </data>
+    <data name="CafeNorrebro" xml:space="preserve">
+        <value>Nørrebro</value>
+    </data>
+    <data name="CafeVesterbro" xml:space="preserve">
+        <value>Vesterbro</value>
+    </data>
+    <data name="CafeChristianshavn" xml:space="preserve">
+        <value>Christianshavn</value>
+    </data>
+    <data name="CafeNorrebroNote" xml:space="preserve">
+        <value>第一家店，开于 2016 年，有那台铜制咖啡机</value>
+    </data>
+    <data name="CafeVesterbroNote" xml:space="preserve">
+        <value>最大的一家，周末供应早午餐</value>
+    </data>
+    <data name="CafeChristianshavnNote" xml:space="preserve">
+        <value>最小的一家，就在运河边</value>
+    </data>
+    <data name="Money" xml:space="preserve">
+        <value>{0} 克朗</value>
+    </data>
+    <data name="TimeRange" xml:space="preserve">
+        <value>{0}–{1}</value>
+    </data>
+    <data name="HeroEyebrow" xml:space="preserve">
+        <value>应用将于 {0} 上线</value>
+    </data>
+    <data name="HeroTitleStart" xml:space="preserve">
+        <value>你的咖啡</value>
+    </data>
+    <data name="HeroTitleEm" xml:space="preserve">
+        <value>已备好</value>
+    </data>
+    <data name="HeroTitleEnd" xml:space="preserve">
+        <value>只等你进门</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>在去 Nørrebro、Vesterbro 或 Christianshavn 的路上点单，你一到，杯子已经在铜色吧台上等你了。不用排队，不用纸质集章卡，想吃早午餐时还能订到座位。</value>
+    </data>
+    <data name="CountdownTitle" xml:space="preserve">
+        <value>距离应用上线还有</value>
+    </data>
+    <data name="CountdownLabel" xml:space="preserve">
+        <value>距离应用于 {0} 上线的剩余时间</value>
+    </data>
+    <data name="CountdownDays" xml:space="preserve">
+        <value>天</value>
+    </data>
+    <data name="CountdownHours" xml:space="preserve">
+        <value>小时</value>
+    </data>
+    <data name="CountdownMinutes" xml:space="preserve">
+        <value>分</value>
+    </data>
+    <data name="CountdownSeconds" xml:space="preserve">
+        <value>秒</value>
+    </data>
+    <data name="HeroCta" xml:space="preserve">
+        <value>加入候补名单</value>
+    </data>
+    <data name="HeroPerk" xml:space="preserve">
+        <value>你在应用中的第一杯咖啡，我们请</value>
+    </data>
+    <data name="DemoCaption" xml:space="preserve">
+        <value>应用点单预览。试试看。</value>
+    </data>
+    <data name="DemoTitle" xml:space="preserve">
+        <value>提前点单</value>
+    </data>
+    <data name="DemoStampCount" xml:space="preserve">
+        <value>{0}/10 个章</value>
+    </data>
+    <data name="DemoDrink" xml:space="preserve">
+        <value>饮品</value>
+    </data>
+    <data name="DrinkFlatWhite" xml:space="preserve">
+        <value>馥芮白</value>
+    </data>
+    <data name="DrinkCortado" xml:space="preserve">
+        <value>可塔朵</value>
+    </data>
+    <data name="DrinkLatte" xml:space="preserve">
+        <value>拿铁</value>
+    </data>
+    <data name="DrinkFilter" xml:space="preserve">
+        <value>滤泡咖啡</value>
+    </data>
+    <data name="DrinkChai" xml:space="preserve">
+        <value>印度奶茶拿铁</value>
+    </data>
+    <data name="DemoSize" xml:space="preserve">
+        <value>杯型</value>
+    </data>
+    <data name="SizeSmall" xml:space="preserve">
+        <value>小杯</value>
+    </data>
+    <data name="SizeRegular" xml:space="preserve">
+        <value>中杯</value>
+    </data>
+    <data name="DemoMilk" xml:space="preserve">
+        <value>奶</value>
+    </data>
+    <data name="MilkWhole" xml:space="preserve">
+        <value>全脂奶</value>
+    </data>
+    <data name="MilkOat" xml:space="preserve">
+        <value>燕麦奶</value>
+    </data>
+    <data name="MilkNone" xml:space="preserve">
+        <value>不加奶</value>
+    </data>
+    <data name="DemoShot" xml:space="preserve">
+        <value>加一份浓缩（+{0}）</value>
+    </data>
+    <data name="DemoShotShort" xml:space="preserve">
+        <value>加浓缩</value>
+    </data>
+    <data name="DemoCafe" xml:space="preserve">
+        <value>取餐门店</value>
+    </data>
+    <data name="DemoReadyAt" xml:space="preserve">
+        <value>{0} 可取</value>
+    </data>
+    <data name="DemoReadyIn" xml:space="preserve">
+        <value>大约 {0} 分钟后</value>
+    </data>
+    <data name="DemoReadyTomorrow" xml:space="preserve">
+        <value>明天 {0} 可取</value>
+    </data>
+    <data name="DemoAtOpening" xml:space="preserve">
+        <value>咖啡馆一开门就做</value>
+    </data>
+    <data name="DemoClosedNow" xml:space="preserve">
+        <value>咖啡馆今天已经打烊</value>
+    </data>
+    <data name="DemoReadyLabelTomorrow" xml:space="preserve">
+        <value>明天在铜色吧台上等你，时间</value>
+    </data>
+    <data name="DemoPlace" xml:space="preserve">
+        <value>下单自取</value>
+    </data>
+    <data name="DemoReadyLabel" xml:space="preserve">
+        <value>在铜色吧台上等你，时间</value>
+    </data>
+    <data name="DemoReadyWhere" xml:space="preserve">
+        <value>Little Copper {0}，订单 {1}</value>
+    </data>
+    <data name="DemoStampsNow" xml:space="preserve">
+        <value>已集 {0}/10 个章。第十杯咖啡我们请。</value>
+    </data>
+    <data name="DemoAgain" xml:space="preserve">
+        <value>再点一杯</value>
+    </data>
+    <data name="AskTitle" xml:space="preserve">
+        <value>一月之前有问题？</value>
+    </data>
+    <data name="AskBody" xml:space="preserve">
+        <value>可以问关于应用、咖啡馆或候补名单福利的问题。AI 助手会根据本页的内容回答。</value>
+    </data>
+    <data name="AskPlaceholder" xml:space="preserve">
+        <value>问问应用或咖啡馆的事</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>应用什么时候推出？</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>集章卡怎么用？</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>周日哪家咖啡馆开门最早？</value>
+    </data>
+    <data name="AppKicker" xml:space="preserve">
+        <value>即将登陆应用</value>
+    </data>
+    <data name="AppTitle" xml:space="preserve">
+        <value>你在吧台前做的一切，到店之前就能完成</value>
+    </data>
+    <data name="AppLede" xml:space="preserve">
+        <value>我们和每天早上 8:15 排队的顾客一起打造了这个应用。它只做四件事，而且做得很快。</value>
+    </data>
+    <data name="MenuHead" xml:space="preserve">
+        <value>应用里的菜单</value>
+    </data>
+    <data name="FeatureAtLaunch" xml:space="preserve">
+        <value>首日即有</value>
+    </data>
+    <data name="FeatureSpring" xml:space="preserve">
+        <value>2027 年春季</value>
+    </data>
+    <data name="Feature1Title" xml:space="preserve">
+        <value>提前点单</value>
+    </data>
+    <data name="Feature1Body" xml:space="preserve">
+        <value>在路上选好饮品和咖啡馆。你快到时我们就开始制作，杯子上写着你的名字，在铜色吧台上等你。</value>
+    </data>
+    <data name="Feature2Title" xml:space="preserve">
+        <value>集章卡</value>
+    </data>
+    <data name="Feature2Body" xml:space="preserve">
+        <value>每杯咖啡都能集一个章，无论在吧台还是在应用中，第十杯我们请。带上你的纸质卡，我们会把上面的章转过来。</value>
+    </data>
+    <data name="Feature3Title" xml:space="preserve">
+        <value>你的老样子，点两下就好</value>
+    </data>
+    <data name="Feature3Body" xml:space="preserve">
+        <value>保存你每天早上必点的那一单，在主屏幕上点两下即可下单。</value>
+    </data>
+    <data name="Feature4Title" xml:space="preserve">
+        <value>订座</value>
+    </data>
+    <data name="Feature4Body" xml:space="preserve">
+        <value>预订 Vesterbro 的周末早午餐座位，每周六、周日 9:00 至 14:00 供应。</value>
+    </data>
+    <data name="TicketKicker" xml:space="preserve">
+        <value>献给候补名单上的每个人</value>
+    </data>
+    <data name="TicketTitle" xml:space="preserve">
+        <value>你的第一杯咖啡，我们请</value>
+    </data>
+    <data name="TicketBody" xml:space="preserve">
+        <value>任意饮品、任意杯型、任意奶，三家咖啡馆均可使用。</value>
+    </data>
+    <data name="TicketSmall" xml:space="preserve">
+        <value>它会在 {0} 出现在你的应用中，有效期至 {1}。</value>
+    </data>
+    <data name="WaitlistTitle" xml:space="preserve">
+        <value>排在最前面，却不用排队</value>
+    </data>
+    <data name="WaitlistBody" xml:space="preserve">
+        <value>留下你的电子邮件，我们只会在 {0} 应用推出时写一封信。告诉我们你会在哪种手机上使用它。</value>
+    </data>
+    <data name="CafesKicker" xml:space="preserve">
+        <value>三家咖啡馆</value>
+    </data>
+    <data name="CafesTitle" xml:space="preserve">
+        <value>每天营业，早早开门</value>
+    </data>
+    <data name="CafesCta" xml:space="preserve">
+        <value>关于我们和咖啡馆</value>
+    </data>
+    <data name="HoursWeekdays" xml:space="preserve">
+        <value>周一至周五</value>
+    </data>
+    <data name="HoursWeekends" xml:space="preserve">
+        <value>周六和周日</value>
+    </data>
+    <data name="HoursCaption" xml:space="preserve">
+        <value>{0} 的营业时间</value>
+    </data>
+    <data name="HoursHolidays" xml:space="preserve">
+        <value>公共假日期间，各咖啡馆按周末时间营业。12 月 24 日、25 日、31 日和 1 月 1 日三家店均不营业。</value>
+    </data>
+    <data name="FaqKicker" xml:space="preserve">
+        <value>常见问题</value>
+    </data>
+    <data name="FaqTitle" xml:space="preserve">
+        <value>应用上线之前</value>
+    </data>
+    <data name="Faq1Question" xml:space="preserve">
+        <value>什么时候能用上应用？</value>
+    </data>
+    <data name="Faq1Answer" xml:space="preserve">
+        <value>{0} 8:00 起，支持 iPhone、Android 和网页。iPhone 用户现在就可以预订，当天早上会自动下载。</value>
+    </data>
+    <data name="Faq2Question" xml:space="preserve">
+        <value>需要付费吗？</value>
+    </data>
+    <data name="Faq2Answer" xml:space="preserve">
+        <value>不需要。应用免费，候补名单上的每个人的第一杯咖啡也免费。应用中的价格与吧台价格相同。</value>
+    </data>
+    <data name="Faq3Question" xml:space="preserve">
+        <value>我的纸质集章卡怎么办？</value>
+    </data>
+    <data name="Faq3Answer" xml:space="preserve">
+        <value>从 {0} 起带到我们任何一家咖啡馆，我们会把上面的章转入应用。纸质卡在 {1} 之前仍然有效。</value>
+    </data>
+    <data name="Faq4Question" xml:space="preserve">
+        <value>可以帮一群人点单吗？</value>
+    </data>
+    <data name="Faq4Answer" xml:space="preserve">
+        <value>可以，一单最多八杯饮品。如果需要更多，比如办公室早餐，请提前一天给我们发邮件。</value>
+    </data>
+    <data name="Faq5Question" xml:space="preserve">
+        <value>你们会怎么使用我的电子邮件？</value>
+    </data>
+    <data name="Faq5Answer" xml:space="preserve">
+        <value>我们会在上线当天发一封邮件，只有在你勾选了选项时才会发送产品动态。每封邮件都附有退出名单的链接。</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>关于 Little Copper</value>
+    </data>
+    <data name="AboutHeadingStart" xml:space="preserve">
+        <value>三家咖啡馆，一台咖啡机，名叫</value>
+    </data>
+    <data name="AboutHeadingEm" xml:space="preserve">
+        <value>Little Copper</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>一台 1961 年的铜制拉杆式意式咖啡机，如何给哥本哈根的三家咖啡馆起了名字；还有咖啡馆背后的人，以及营业时间。</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>2016 年，Ida Mørch 和 Omar Haddad 在 Nørrebro 的 Elmegade 开了第一家咖啡馆，围绕的是一台 1961 年的铜制拉杆咖啡机，它曾一直放在 Ida 祖父的车库里。</value>
+    </data>
+    <data name="MachineAlt" xml:space="preserve">
+        <value>Nørrebro 店吧台上那台 1961 年的铜制拉杆式意式咖啡机</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>从一个吧台到三家店</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>这台机器修了六个月，至今仍需要温柔对待。忙碌的周六它能萃取约 400 杯咖啡，每位新咖啡师都先在它上面学艺。</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>2019 年开了 Vesterbro 店，带一个做早午餐的厨房；2022 年开了 Christianshavn 店，小到能叫出每位常客的名字。排队的人越来越多，这就是我们打造这个应用的原因。</value>
+    </data>
+    <data name="AboutCafesTitle" xml:space="preserve">
+        <value>我们的三家咖啡馆</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>吧台后面的人</value>
+    </data>
+    <data name="Team1Name" xml:space="preserve">
+        <value>Ida Mørch</value>
+    </data>
+    <data name="Team1Role" xml:space="preserve">
+        <value>联合创始人，负责烘焙咖啡</value>
+    </data>
+    <data name="Team1Note" xml:space="preserve">
+        <value>每周在 Valby 的一间小棚屋里烘焙两次，至今仍亲自修理那台咖啡机。</value>
+    </data>
+    <data name="Team2Name" xml:space="preserve">
+        <value>Omar Haddad</value>
+    </data>
+    <data name="Team2Role" xml:space="preserve">
+        <value>联合创始人，负责经营咖啡馆</value>
+    </data>
+    <data name="Team2Note" xml:space="preserve">
+        <value>大多数早上七点打开 Nørrebro 店的门，常客还没开口，他就知道他们要点什么。</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Nanami Sato</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>首席咖啡师</value>
+    </data>
+    <data name="Team3Note" xml:space="preserve">
+        <value>在那台 1961 年的咖啡机上培训每一位新咖啡师。</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Lukas Berg</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>负责开发应用</value>
+    </data>
+    <data name="Team4Note" xml:space="preserve">
+        <value>在写下第一行代码之前，他花了一个月给早高峰的队伍计时。</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>跟我们说声 hej</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>关于应用的问题、办公室早餐，还是落下了一条围巾？周一至周五 9:00 至 16:00，欢迎来信或来电。</value>
+    </data>
+    <data name="CompanyTitle" xml:space="preserve">
+        <value>公司信息</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>这杯是空的</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>我们找不到那个页面。不过咖啡馆照常营业，咖啡也是热的。</value>
+    </data>
+    <data name="NotFoundCafes" xml:space="preserve">
+        <value>找一家咖啡馆</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>咖啡馆与厨房</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>一家连锁咖啡馆上线前的应用：开业日倒计时、App Store 预订、首杯免费的候补名单、可以试用的点单工具，以及紧接在首屏下方的聊天。</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>倒计时与预订</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>首屏点单工具</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>内嵌聊天</value>
+    </data>
+    <data name="ListSeparator" xml:space="preserve">
+        <value>、</value>
+    </data>
+    <data name="CardDate" xml:space="preserve">
+        <value>应用 {0} 上线</value>
+    </data>
+</root>

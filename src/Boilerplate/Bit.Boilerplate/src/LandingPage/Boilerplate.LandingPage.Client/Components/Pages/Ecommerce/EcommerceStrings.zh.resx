@@ -1,0 +1,507 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Fernhouse：室内植物，送货上门，悉心照料</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>在 Fernhouse 应用中选购 600 种室内植物和与之相配的花盆。每次配送都精确到小时追踪，养护提醒根据你家中的光照量身定制。</value>
+    </data>
+    <data name="Announcement" xml:space="preserve">
+        <value>仅限应用内：首单使用优惠码 FERN15 立减 15%。</value>
+    </data>
+    <data name="AnnouncementLink" xml:space="preserve">
+        <value>获取应用</value>
+    </data>
+    <data name="NavFeatures" xml:space="preserve">
+        <value>为什么选 Fernhouse</value>
+    </data>
+    <data name="NavCare" xml:space="preserve">
+        <value>植物养护</value>
+    </data>
+    <data name="NavReviews" xml:space="preserve">
+        <value>评价</value>
+    </data>
+    <data name="NavFaq" xml:space="preserve">
+        <value>常见问题</value>
+    </data>
+    <data name="NavGetApp" xml:space="preserve">
+        <value>获取应用</value>
+    </data>
+    <data name="HeroEyebrow" xml:space="preserve">
+        <value>Fernhouse 应用</value>
+    </data>
+    <data name="HeroTitle" xml:space="preserve">
+        <value>植物开开心心地到来，也一直开开心心。</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>选购 600 种室内植物和与之相配的花盆，精确到小时跟踪每次配送，并收到根据你家中光照量身定制的养护提醒。</value>
+    </data>
+    <data name="HeroDelivery" xml:space="preserve">
+        <value>满 45 欧元免运费。荷兰和比利时全境次日达。</value>
+    </data>
+    <data name="DemoLabel" xml:space="preserve">
+        <value>应用中的一个商品页面。试试看。</value>
+    </data>
+    <data name="DemoProduct" xml:space="preserve">
+        <value>Monstera deliciosa</value>
+    </data>
+    <data name="DemoProductNote" xml:space="preserve">
+        <value>龟背竹 · 容易养护</value>
+    </data>
+    <data name="DemoLight" xml:space="preserve">
+        <value>适合你朝北的窗户</value>
+    </data>
+    <data name="DemoPot" xml:space="preserve">
+        <value>花盆</value>
+    </data>
+    <data name="DemoPotClay" xml:space="preserve">
+        <value>陶土色</value>
+    </data>
+    <data name="DemoPotSage" xml:space="preserve">
+        <value>鼠尾草绿</value>
+    </data>
+    <data name="DemoPotCharcoal" xml:space="preserve">
+        <value>炭黑色</value>
+    </data>
+    <data name="DemoSize" xml:space="preserve">
+        <value>尺寸</value>
+    </data>
+    <data name="DemoSizeS" xml:space="preserve">
+        <value>40 厘米</value>
+    </data>
+    <data name="DemoSizeM" xml:space="preserve">
+        <value>70 厘米</value>
+    </data>
+    <data name="DemoSizeL" xml:space="preserve">
+        <value>110 厘米</value>
+    </data>
+    <data name="DemoPrice" xml:space="preserve">
+        <value>€{0}</value>
+    </data>
+    <data name="DemoAdd" xml:space="preserve">
+        <value>加入购物袋</value>
+    </data>
+    <data name="DemoAdded" xml:space="preserve">
+        <value>已加入购物袋。周四 9:00 至 13:00 送达。</value>
+    </data>
+    <data name="DemoBag" xml:space="preserve">
+        <value>购物袋，{0} 件商品</value>
+    </data>
+    <data name="DemoGuarantee" xml:space="preserve">
+        <value>30 天植物保障</value>
+    </data>
+    <data name="PressLabel" xml:space="preserve">
+        <value>媒体报道</value>
+    </data>
+    <data name="FeaturesEyebrow" xml:space="preserve">
+        <value>为什么选 Fernhouse</value>
+    </data>
+    <data name="FeaturesTitle" xml:space="preserve">
+        <value>植物需要的一切，在它需要之前就已备好</value>
+    </data>
+    <data name="FeaturesLede" xml:space="preserve">
+        <value>应用了解你的植物、你的窗户和你的一周。记事的活儿交给它，享受的部分留给你。</value>
+    </data>
+    <data name="Feature1Title" xml:space="preserve">
+        <value>匹配你的光照</value>
+    </data>
+    <data name="Feature1Body" xml:space="preserve">
+        <value>告诉我们你的窗户朝哪个方向，商店会优先展示能在那里茁壮生长的植物。</value>
+    </data>
+    <data name="Feature2Title" xml:space="preserve">
+        <value>会自动调整的提醒</value>
+    </data>
+    <data name="Feature2Body" xml:space="preserve">
+        <value>浇水、施肥和换盆提醒会随季节和你所在地的天气而变化。</value>
+    </data>
+    <data name="Feature3Title" xml:space="preserve">
+        <value>精确到小时的配送</value>
+    </data>
+    <data name="Feature3Body" xml:space="preserve">
+        <value>提前一天告知两小时的送达时段，当天实时追踪。植物直立运输，使用可堆肥包装。</value>
+    </data>
+    <data name="Feature4Title" xml:space="preserve">
+        <value>30 天保障</value>
+    </data>
+    <data name="Feature4Body" xml:space="preserve">
+        <value>如果植物在第一个月里长得不好，就在应用里发张照片。我们会为你更换，也没人会追问是谁忘了浇水。</value>
+    </data>
+    <data name="Feature5Title" xml:space="preserve">
+        <value>尺寸合适的花盆</value>
+    </data>
+    <data name="Feature5Body" xml:space="preserve">
+        <value>每种植物都列出了适合它的花盆，你再也不会带回一个漂亮却小了两厘米的花盆。</value>
+    </data>
+    <data name="Feature6Title" xml:space="preserve">
+        <value>植物医生</value>
+    </data>
+    <data name="Feature6Body" xml:space="preserve">
+        <value>叶子发黄了？拍张照片，植物专家会在一个工作日内在应用中回复你。</value>
+    </data>
+    <data name="CareEyebrow" xml:space="preserve">
+        <value>植物养护</value>
+    </data>
+    <data name="CareTitle" xml:space="preserve">
+        <value>为这一周制定的养护计划，而不是照搬书上的植物</value>
+    </data>
+    <data name="CareBody" xml:space="preserve">
+        <value>Fernhouse 会根据每株植物的品种、花盆和它所在的房间来制定计划。热浪来袭时，计划会在你的植物察觉之前就做出调整。</value>
+    </data>
+    <data name="CareWeek" xml:space="preserve">
+        <value>本周</value>
+    </data>
+    <data name="CareItem1" xml:space="preserve">
+        <value>给龟背竹浇水</value>
+    </data>
+    <data name="CareItem1When" xml:space="preserve">
+        <value>明天</value>
+    </data>
+    <data name="CareItem2" xml:space="preserve">
+        <value>给绿萝施肥</value>
+    </data>
+    <data name="CareItem2When" xml:space="preserve">
+        <value>周六</value>
+    </data>
+    <data name="CareItem3" xml:space="preserve">
+        <value>把琴叶榕转向光照</value>
+    </data>
+    <data name="CareItem3When" xml:space="preserve">
+        <value>周日</value>
+    </data>
+    <data name="CareNote" xml:space="preserve">
+        <value>周五有热浪，所以浇水提前了一天。</value>
+    </data>
+    <data name="StepsEyebrow" xml:space="preserve">
+        <value>如何运作</value>
+    </data>
+    <data name="StepsTitle" xml:space="preserve">
+        <value>从我们的温室到你的窗台</value>
+    </data>
+    <data name="Step1Title" xml:space="preserve">
+        <value>挑选</value>
+    </data>
+    <data name="Step1Body" xml:space="preserve">
+        <value>选一株植物和一个合适的花盆。应用会帮你核对光照。</value>
+    </data>
+    <data name="Step2Title" xml:space="preserve">
+        <value>我们打包</value>
+    </data>
+    <data name="Step2Body" xml:space="preserve">
+        <value>每株植物都经过人工检查，然后用可堆肥材料直立包装。</value>
+    </data>
+    <data name="Step3Title" xml:space="preserve">
+        <value>送达</value>
+    </data>
+    <data name="Step3Body" xml:space="preserve">
+        <value>在你选定的两小时时段内送达，附带一张养护卡片，第一条提醒也已设置好。</value>
+    </data>
+    <data name="ReviewsEyebrow" xml:space="preserve">
+        <value>评价</value>
+    </data>
+    <data name="ReviewsTitle" xml:space="preserve">
+        <value>来自那些曾经连仙人掌都养不活的人</value>
+    </data>
+    <data name="Review1Quote" xml:space="preserve">
+        <value>提醒真的会自动调整。我的竹芋熬过了在荷兰的第一个冬天，之前那三盆可没这么幸运。</value>
+    </data>
+    <data name="Review1Name" xml:space="preserve">
+        <value>Lotte B.</value>
+    </data>
+    <data name="Review1Place" xml:space="preserve">
+        <value>乌得勒支</value>
+    </data>
+    <data name="Review2Quote" xml:space="preserve">
+        <value>它在承诺的时段内送到，直立在一个可以直接扔进堆肥的盒子里。</value>
+    </data>
+    <data name="Review2Name" xml:space="preserve">
+        <value>Samir K.</value>
+    </data>
+    <data name="Review2Place" xml:space="preserve">
+        <value>安特卫普</value>
+    </data>
+    <data name="Review3Quote" xml:space="preserve">
+        <value>周一我发了一张琴叶榕蔫掉的照片，午饭前就收到了回复和一份养护计划。</value>
+    </data>
+    <data name="Review3Name" xml:space="preserve">
+        <value>Emma de V.</value>
+    </data>
+    <data name="Review3Place" xml:space="preserve">
+        <value>哈勒姆</value>
+    </data>
+    <data name="FaqEyebrow" xml:space="preserve">
+        <value>常见问题</value>
+    </data>
+    <data name="FaqTitle" xml:space="preserve">
+        <value>下单之前</value>
+    </data>
+    <data name="Faq1Question" xml:space="preserve">
+        <value>你们配送到哪些地方？</value>
+    </data>
+    <data name="Faq1Answer" xml:space="preserve">
+        <value>荷兰和比利时全境次日达，德国、法国和卢森堡三天内送达。</value>
+    </data>
+    <data name="Faq2Question" xml:space="preserve">
+        <value>哪些植物对猫狗安全？</value>
+    </data>
+    <data name="Faq2Answer" xml:space="preserve">
+        <value>每个植物页面都会注明它是否对宠物安全，应用也可以隐藏不安全的植物。竹芋、吊兰和波士顿蕨都是很受欢迎的安全之选。</value>
+    </data>
+    <data name="Faq3Question" xml:space="preserve">
+        <value>30 天保障是怎么回事？</value>
+    </data>
+    <data name="Faq3Answer" xml:space="preserve">
+        <value>如果植物在前 30 天里长得不好，就从订单页面发一张照片。我们会寄一株替换的，你也可以选择退款。</value>
+    </data>
+    <data name="Faq4Question" xml:space="preserve">
+        <value>必须用应用才能下单吗？</value>
+    </data>
+    <data name="Faq4Answer" xml:space="preserve">
+        <value>不必，你也可以在网页上下单。应用还额外提供养护提醒、植物医生和首单折扣。</value>
+    </data>
+    <data name="Faq5Question" xml:space="preserve">
+        <value>如何使用优惠码 FERN15？</value>
+    </data>
+    <data name="Faq5Answer" xml:space="preserve">
+        <value>安装应用，把植物加入购物袋，结账时输入 FERN15。首单立减 15%。</value>
+    </data>
+    <data name="DownloadTitle" xml:space="preserve">
+        <value>你的植物会感谢你</value>
+    </data>
+    <data name="DownloadBody" xml:space="preserve">
+        <value>获取应用，享受养护提醒、植物医生，以及首单 15% 的折扣。</value>
+    </data>
+    <data name="CouponLabel" xml:space="preserve">
+        <value>你的首单优惠码</value>
+    </data>
+    <data name="CouponCopy" xml:space="preserve">
+        <value>复制优惠码</value>
+    </data>
+    <data name="CouponCopied" xml:space="preserve">
+        <value>已复制</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>你们配送到德国吗？</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>哪些植物对猫安全？</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>植物保障是怎么回事？</value>
+    </data>
+    <data name="StickyCta" xml:space="preserve">
+        <value>获取应用 · 立减 15%</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>室内植物和与之相配的花盆，自 2019 年起配送至比荷卢全境。</value>
+    </data>
+    <data name="FooterShop" xml:space="preserve">
+        <value>商店</value>
+    </data>
+    <data name="FooterLowLight" xml:space="preserve">
+        <value>耐阴植物</value>
+    </data>
+    <data name="FooterPetSafe" xml:space="preserve">
+        <value>宠物友好植物</value>
+    </data>
+    <data name="FooterPots" xml:space="preserve">
+        <value>花盆与花器</value>
+    </data>
+    <data name="FooterGiftCards" xml:space="preserve">
+        <value>礼品卡</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>关于 Fernhouse</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Aalsmeer 郊外一间租来的温室，如何变成一家先问你光照情况的植物商店。</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>我们在 Aalsmeer 郊外一间租来的温室里创办了 Fernhouse，因为买植物不应该像一场赌博。</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>我们为什么开始</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>Noor 一年里养死了四株植物，于是去问一位种植者原因。答案很简单：那些植物并不适合她的公寓，而且从来没人问过她家里的光照情况。</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>Fernhouse 会先问。我们寄出的每一株植物都是为像你家这样的环境培育的，都经过人工检查，并附有一份让它好好活下去的计划。</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>植物背后的人</value>
+    </data>
+    <data name="Team1Name" xml:space="preserve">
+        <value>Noor van Dijk</value>
+    </data>
+    <data name="Team1Role" xml:space="preserve">
+        <value>创始人</value>
+    </data>
+    <data name="Team2Name" xml:space="preserve">
+        <value>Jesse Okafor</value>
+    </data>
+    <data name="Team2Role" xml:space="preserve">
+        <value>首席种植师</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Mina Rahimi</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>植物医生</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Tom Visser</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>配送与包装</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>联系我们</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>关于订单或植物有问题？给我们写信，会有真人在一个工作日内回复。</value>
+    </data>
+    <data name="VisitTitle" xml:space="preserve">
+        <value>参观温室</value>
+    </data>
+    <data name="VisitBody" xml:space="preserve">
+        <value>每周六开放，10:00 至 16:00。Legmeerdijk 313, Aalsmeer。</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>这个页面已经换盆了</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>我们在原来的位置找不到它。商店还在你离开时的地方。</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>网上商店</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>一家植物商店的应用，已在 iPhone、Android 和网页上线：可以试用的商品页面、首单优惠码，以及实时的 App Store 信息。</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>首屏商品页面</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>优惠码</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>聊天气泡</value>
+    </data>
+</root>

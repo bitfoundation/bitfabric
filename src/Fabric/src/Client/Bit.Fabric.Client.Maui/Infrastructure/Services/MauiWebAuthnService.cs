@@ -1,56 +1,27 @@
-// [mirror] webauthn ceremony driven through the loopback server - keep in sync with:
-// - src/Client/Bit.Fabric.Client.Windows/Infrastructure/Services/WindowsWebAuthnService.cs
+using Microsoft.Maui.Authentication;
 
 namespace Bit.Fabric.Client.Maui.Infrastructure.Services;
 
+/// <summary>
+/// The platform's own passkeys: Android's Credential Manager from Android 14, Apple's from iOS 16 and on every Mac the app runs on, and
+/// Windows Hello from Windows 10 1903. A passkey belongs to the web app's domain, which lets the app use it through
+/// its assetlinks.json and apple-app-site-association, so the same passkey signs in to the site and the app.
+/// </summary>
 public partial class MauiWebAuthnService : WebAuthnServiceBase
 {
-    [AutoInject] private ILocalHttpServer localHttpServer = default!;
-    [AutoInject] private IExternalNavigationService externalNavigationService = default!;
+    public override async ValueTask<bool> IsWebAuthnAvailable() => Passkeys.IsSupported;
 
-    public JsonElement? GetWebAuthnCredentialOptions;
-    public TaskCompletionSource<JsonElement>? GetWebAuthnCredentialTcs;
-    public override async ValueTask<JsonElement> GetWebAuthnCredential(JsonElement options)
-    {
-        GetWebAuthnCredentialOptions = options;
-
-        GetWebAuthnCredentialTcs = new();
-
-        ((MauiLocalHttpServer)localHttpServer).WebAuthnService = this;
-
-        var port = localHttpServer.EnsureStarted();
-
-        await externalNavigationService.NavigateTo($"http://localhost:{port}/{PageUrls.WebInteropApp}?actionName=GetWebAuthnCredential&token={Uri.EscapeDataString(localHttpServer.SessionToken)}&localHttpPort={port}");
-
-        return await GetWebAuthnCredentialTcs.Task;
-    }
-
-    public JsonElement? CreateWebAuthnCredentialOptions;
-    public TaskCompletionSource<JsonElement>? CreateWebAuthnCredentialTcs;
     public override async ValueTask<JsonElement> CreateWebAuthnCredential(JsonElement options)
     {
-        CreateWebAuthnCredentialOptions = options;
+        var response = await Passkeys.CreateAsync(options.GetRawText());
 
-        CreateWebAuthnCredentialTcs = new();
-
-        ((MauiLocalHttpServer)localHttpServer).WebAuthnService = this;
-
-        var port = localHttpServer.EnsureStarted();
-
-        await externalNavigationService.NavigateTo($"http://localhost:{port}/{PageUrls.WebInteropApp}?actionName=CreateWebAuthnCredential&token={Uri.EscapeDataString(localHttpServer.SessionToken)}&localHttpPort={port}");
-
-        return await CreateWebAuthnCredentialTcs.Task;
+        return JsonElement.Parse(response.ToString());
     }
 
-    /// <summary>
-    /// Android, iOS and macOS always have it. On Windows the platform authenticator (Windows Hello) needs
-    /// Windows 10 version 1903 / build 18362, and SupportedOSPlatformVersion in Directory.Build.props floors the
-    /// app at 10.0.17763 - lower than that - so the app can run on a Windows where the feature is unavailable
-    /// and the runtime check is doing real work.
-    /// </summary>
-    public override async ValueTask<bool> IsWebAuthnAvailable()
+    public override async ValueTask<JsonElement> GetWebAuthnCredential(JsonElement options)
     {
-        return OperatingSystem.IsWindows() is false
-            || OperatingSystem.IsWindowsVersionAtLeast(10, 0, 18362);
+        var response = await Passkeys.AssertAsync(options.GetRawText());
+
+        return JsonElement.Parse(response.ToString());
     }
 }

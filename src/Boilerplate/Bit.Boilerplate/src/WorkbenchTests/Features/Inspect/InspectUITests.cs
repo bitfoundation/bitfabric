@@ -561,23 +561,23 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
     [TestMethod, OnDesktops]
     public async Task APress_Should_PickInsteadOfActingOnThePage(WorkbenchSurface surface)
     {
-        await Inspect("pos-dashboard", "?device=desktop-1536");
+        await Inspect("buildings", "?device=desktop-1536");
 
-        var customize = View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.PosCustomize, Exact = true });
+        var add = View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.BuildingsAdd, Exact = true });
 
-        await Press(customize);
+        await Press(add);
         await Expect(Panel.Locator(".component-name")).ToHaveTextAsync(nameof(BitButton));
-        await Expect(View().GetByText(WorkbenchStrings.PosEditHint)).ToHaveCountAsync(0);
+        await Expect(View().GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true })).ToHaveCountAsync(0);
 
-        await customize.FocusAsync();
-        await customize.PressAsync("Enter");
-        await customize.PressAsync(" ");
-        await Expect(View().GetByText(WorkbenchStrings.PosEditHint)).ToHaveCountAsync(0);
+        await add.FocusAsync();
+        await add.PressAsync("Enter");
+        await add.PressAsync(" ");
+        await Expect(View().GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true })).ToHaveCountAsync(0);
 
         await SetMode(WorkbenchStrings.ModeBrowse, null);
 
-        await Press(customize);
-        await Expect(View().GetByText(WorkbenchStrings.PosEditHint)).ToBeVisibleAsync();
+        await Press(add);
+        await Expect(View().GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true })).ToBeVisibleAsync();
     }
 
     [TestMethod, OnDesktops]
@@ -618,43 +618,43 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
     [TestMethod, OnDesktops]
     public async Task AStoreView_Should_BeInspectedInTheScreenItShows(WorkbenchSurface surface)
     {
-        await Inspect("pos-dashboard", StoreView);
+        await Inspect("buildings", StoreView);
 
         var screen = View().FrameLocator("iframe.screen-frame");
-        var customize = screen.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.PosCustomize, Exact = true });
+        var add = screen.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.BuildingsAdd, Exact = true });
 
         await Expect(screen.Locator("html")).ToHaveAttributeAsync("data-wb-mode", "inspect");
 
-        await customize.HoverAsync();
+        await add.HoverAsync();
         await Expect(screen.Locator(".wb-info")).ToContainTextAsync(nameof(BitButton), new() { UseInnerText = true });
 
-        await Press(customize);
+        await Press(add);
 
         await Expect(Panel.Locator(".component-name")).ToHaveTextAsync(nameof(BitButton));
         await Expect(Panel.Locator(".parameter").First).ToBeVisibleAsync();
-        await Expect(screen.GetByText(WorkbenchStrings.PosEditHint)).ToHaveCountAsync(0);
+        await Expect(screen.GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true })).ToHaveCountAsync(0);
 
         await SetMode(WorkbenchStrings.ModeBrowse, null);
         await Expect(screen.Locator("html")).Not.ToHaveAttributeAsync("data-wb-mode", new Regex("."));
 
-        await Press(customize);
-        await Expect(screen.GetByText(WorkbenchStrings.PosEditHint)).ToBeVisibleAsync();
+        await Press(add);
+        await Expect(screen.GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true })).ToBeVisibleAsync();
     }
 
     [TestMethod, Surfaces(WorkbenchSurface.DesktopWithAgent)]
     public async Task AStoreView_Should_TakeACommentInTheScreenItShows(WorkbenchSurface surface)
     {
-        await OpenWorkbench("pos-dashboard", StoreView);
+        await OpenWorkbench("buildings", StoreView);
         await SetMode(WorkbenchStrings.ModeComment, "comment");
 
         var screen = View().FrameLocator("iframe.screen-frame");
 
         await Expect(screen.Locator("html")).ToHaveAttributeAsync("data-wb-mode", "comment");
 
-        await Press(screen.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.PosCustomize, Exact = true }));
+        await Press(screen.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.BuildingsAdd, Exact = true }));
 
         await Expect(Page.Locator(".composer")).ToContainTextAsync(nameof(BitButton));
-        await Expect(screen.GetByText(WorkbenchStrings.PosEditHint)).ToHaveCountAsync(0);
+        await Expect(screen.GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true })).ToHaveCountAsync(0);
     }
 
     [TestMethod, OnDesktops]

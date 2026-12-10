@@ -618,8 +618,8 @@ public static partial class Program
 
         });
 
-        // RPID (the WebAuthn RP ID) is resolved PER REQUEST from GetWebAppUrl(), which honours a
-        // caller-supplied origin. Blazor Hybrid's passkeys belong to localhost, so any local page can use one once the user approves the device's prompt.
+        // RPID (the WebAuthn RP ID) is resolved PER REQUEST from GetWebAppUrl(): the web app's domain, for the browser
+        // and the Windows, Android and iOS apps alike, so a passkey made in one signs in to the others.
         services.AddScoped(sp =>
         {
             var webAppUrl = sp.GetRequiredService<IHttpContextAccessor>()
@@ -630,7 +630,7 @@ public static partial class Program
                 RPID = webAppUrl.Host,
                 TimestampDriftTolerance = 1000,
                 RPName = "Boilerplate WebAuthn",
-                Origins = new HashSet<string>([webAppUrl.AbsoluteUri]),
+                Origins = WebAuthnOrigins.For(webAppUrl, env.IsDevelopment()),
                 ServerIcon = new Uri(webAppUrl, "images/icons/bit-logo.png").ToString()
             };
 

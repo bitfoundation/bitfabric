@@ -2179,6 +2179,9 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <data name="NewProjectPlanGitHub" xml:space="preserve">
     <value>Skapar ett privat GitHub-arkiv i ditt konto. Webbläsaren öppnas en gång så att du kan logga in.</value>
   </data>
+    <data name="NewProjectPlanFirstStart" xml:space="preserve">
+    <value>Startar din app en gång för att göra databasen och containrarna redo, och stoppar den sedan.</value>
+  </data>
     <data name="NewProjectPlanDevices" xml:space="preserve">
     <value>Konfigurerar sedan verktygen för {0} medan du tittar runt.</value>
   </data>
@@ -11794,6 +11797,18 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="LicenseProjectAlreadyLicensed" xml:space="preserve">
     <value>Det här projektet har redan sin licens.</value>
   </data>
+  <data name="FreeLicenses" xml:space="preserve">
+    <value>Kostnadsfria licenser</value>
+  </data>
+  <data name="LicenseFreeLicenseUsed" xml:space="preserve">
+    <value>Ditt kontos kostnadsfria licens används redan av ett annat projekt. En licens för det här projektet ingår i Pro-planen.</value>
+  </data>
+  <data name="LicenseFreeLicensesUsed" xml:space="preserve">
+    <value>Ditt kontos {0} kostnadsfria licenser används redan av andra projekt. En licens för det här projektet ingår i Pro-planen.</value>
+  </data>
+  <data name="LicenseSeeThePlans" xml:space="preserve">
+    <value>Se planerna</value>
+  </data>
   <data name="LicenseCodeNotFromBit" xml:space="preserve">
     <value>Den här länkens kod är inte en som bit CLI skapar. Kör bit-kommandot igen för en ny länk.</value>
   </data>
@@ -12454,6 +12469,9 @@ På under 250 ord: vad som håller och vad som inte gör det för vart och ett a
   <data name="CliRefCheck" xml:space="preserve">
     <value>Kontrollerar en ändring före dess pull request: formateringen, om api:et fortfarande fungerar med de appversioner som dina användare kör, och testerna som täcker ändringen.</value>
   </data>
+  <data name="CliRefHook" xml:space="preserve">
+    <value>Kör kontrollerna i projektets git hooks, som stoppar en commit eller en push med en .env-fil, en nyckel, en token eller en fil över 10 MB.</value>
+  </data>
   <data name="CliRefDb" xml:space="preserve">
     <value>Återställer utvecklingsdatabasen, så att appen skapar den och fyller den med startdata igen nästa gång den startar, eller öppnar den i DbGate.</value>
   </data>
@@ -12942,5 +12960,77 @@ På under 250 ord: vad som håller och vad som inte gör det för vart och ett a
   </data>
   <data name="FeatureAuditAnswerEnd" xml:space="preserve">
     <value>Att som en skeptisk granskare kontrollera om bit Fabric passar ditt projekt, och omdömet kan bli nej. Bara om du säger ja frågar din AI bit Fabrics publika MCP-server, med en kort beskrivning av din verksamhet och din app, aldrig din kod eller något som pekar ut dig, och läser bit Fabrics licens och kod på GitHub innan den bedömer. bit Fabric sparar de farhågor den tillfrågades om, anonymiserade, och inget av sitt svar.</value>
+  </data>
+    <data name="AddMembers" xml:space="preserve">
+    <value>Lägg till medlemmar</value>
+  </data>
+    <data name="MemberAdded" xml:space="preserve">
+    <value>Tillagd</value>
+  </data>
+    <data name="BuiltInUserGroup" xml:space="preserve">
+    <value>Inbyggd</value>
+  </data>
+    <data name="BuiltInUserGroupHint" xml:space="preserve">
+    <value>Inbyggd: den kan inte döpas om eller tas bort.</value>
+  </data>
+    <data name="Create" xml:space="preserve">
+    <value>Skapa</value>
+  </data>
+    <data name="Done" xml:space="preserve">
+    <value>Klar</value>
+  </data>
+    <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
+    <value>Alla är redan med i den här användargruppen.</value>
+  </data>
+    <data name="Members" xml:space="preserve">
+    <value>Medlemmar</value>
+  </data>
+    <data name="NoOneIsInThisUserGroup" xml:space="preserve">
+    <value>Ingen är med i den här användargruppen ännu.</value>
+  </data>
+    <data name="NothingMatchesSearch" xml:space="preserve">
+    <value>Inget matchar ”{0}”.</value>
+  </data>
+    <data name="Notify" xml:space="preserve">
+    <value>Skicka notis</value>
+  </data>
+    <data name="PickAUserGroup" xml:space="preserve">
+    <value>Välj en användargrupp för att se dess medlemmar, funktioner och kvot.</value>
+  </data>
+    <data name="PickAUser" xml:space="preserve">
+    <value>Välj en användare för att se profilen och sessionerna.</value>
+  </data>
+    <data name="Rename" xml:space="preserve">
+    <value>Byt namn</value>
+  </data>
+    <data name="NotifyUserGroupHint" xml:space="preserve">
+    <value>Skickar en notis till varje medlem i den här användargruppen.</value>
+  </data>
+    <data name="MembersCount" xml:space="preserve">
+    <value>{0} medlemmar</value>
+  </data>
+    <data name="OnlineCount" xml:space="preserve">
+    <value>{0} online</value>
+  </data>
+    <data name="UserGroupsCount" xml:space="preserve">
+    <value>{0} användargrupper</value>
+  </data>
+    <data name="UsersCount" xml:space="preserve">
+    <value>{0} användare</value>
+  </data>
+    <data name="OneUser" xml:space="preserve">
+    <value>1 användare</value>
+  </data>
+    <data name="OneMember" xml:space="preserve">
+    <value>1 medlem</value>
+  </data>
+    <data name="OneUserGroup" xml:space="preserve">
+    <value>1 användargrupp</value>
+  </data>
+    <data name="NoActiveSession" xml:space="preserve">
+    <value>Ingen aktiv session</value>
+  </data>
+    <data name="LastSeenAt" xml:space="preserve">
+    <value>Senast sedd {0}</value>
   </data>
 </root>

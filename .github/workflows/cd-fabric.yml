@@ -196,7 +196,7 @@ jobs:
         run: bit api check --release
         timeout-minutes: 10
 
-      # English and Persian only for now (bitfabric-internal/specs/build-and-ship.md): the other languages are translated later, not by machine at deploy time.
+      # Every text comes in every language with the change that adds it (bitfabric-internal/specs/build-and-ship.md), so a deploy translates nothing.
       # - name: Translate .resx files
       #   env:
       #     OpenAI__ApiKey: ${{ secrets.OPENAI_APIKEY }}
@@ -335,7 +335,7 @@ jobs:
           Add-Content $env:GITHUB_PATH $tools
           & (Join-Path $tools ($IsWindows ? 'bit.exe' : 'bit')) setup --yes --platforms windows --no-build
 
-      # English and Persian only for now (bitfabric-internal/specs/build-and-ship.md): the other languages are translated later, not by machine at deploy time.
+      # Every text comes in every language with the change that adds it (bitfabric-internal/specs/build-and-ship.md), so a deploy translates nothing.
       # - name: Translate .resx files
       #   env:
       #     OpenAI__ApiKey: ${{ secrets.OPENAI_APIKEY }}
@@ -350,6 +350,7 @@ jobs:
         env:
           StatusPageSummaryUrl: ${{ vars.STATUS_PAGE_SUMMARY_URL }}
           ServerAddress: ${{ vars.SERVER_API_ADDRESS || vars.SERVER_ADDRESS }}
+          WebAppUrl: ${{ vars.SERVER_ADDRESS }}
           Belemetry.OtlpEndpoint: ${{ vars.SERVER_ADDRESS }}
           ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
           WindowsUpdate.FilesUrl: ${{ vars.WINDOWS_UPDATE_FILES_URL }}
@@ -475,7 +476,7 @@ jobs:
         if: env.GOOGLE_SERVICES_JSON_FILE_BASE64 == ''
         run: echo "::warning::GOOGLE_SERVICES_JSON_FILE_BASE64 is not set, so the Android app gets no push notifications."
 
-      # English and Persian only for now (bitfabric-internal/specs/build-and-ship.md): the other languages are translated later, not by machine at deploy time.
+      # Every text comes in every language with the change that adds it (bitfabric-internal/specs/build-and-ship.md), so a deploy translates nothing.
       # - name: Translate .resx files
       #   env:
       #     OpenAI__ApiKey: ${{ secrets.OPENAI_APIKEY }}
@@ -490,6 +491,7 @@ jobs:
         env:
           StatusPageSummaryUrl: ${{ vars.STATUS_PAGE_SUMMARY_URL }}
           ServerAddress: ${{ vars.SERVER_API_ADDRESS || vars.SERVER_ADDRESS }}
+          WebAppUrl: ${{ vars.SERVER_ADDRESS }}
           Belemetry.OtlpEndpoint: ${{ vars.SERVER_ADDRESS }}
           ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
 
@@ -564,7 +566,7 @@ jobs:
           Add-Content $env:GITHUB_PATH $tools
           & (Join-Path $tools ($IsWindows ? 'bit.exe' : 'bit')) setup --yes --platforms ios --no-build
 
-      # English and Persian only for now (bitfabric-internal/specs/build-and-ship.md): the other languages are translated later, not by machine at deploy time.
+      # Every text comes in every language with the change that adds it (bitfabric-internal/specs/build-and-ship.md), so a deploy translates nothing.
       # - name: Translate .resx files
       #   env:
       #     OpenAI__ApiKey: ${{ secrets.OPENAI_APIKEY }}
@@ -579,6 +581,7 @@ jobs:
         env:
           StatusPageSummaryUrl: ${{ vars.STATUS_PAGE_SUMMARY_URL }}
           ServerAddress: ${{ vars.SERVER_API_ADDRESS || vars.SERVER_ADDRESS }}
+          WebAppUrl: ${{ vars.SERVER_ADDRESS }}
           Belemetry.OtlpEndpoint: ${{ vars.SERVER_ADDRESS }}
           ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
 

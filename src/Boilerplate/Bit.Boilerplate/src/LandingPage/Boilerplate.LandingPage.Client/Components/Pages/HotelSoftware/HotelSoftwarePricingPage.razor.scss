@@ -7,7 +7,7 @@
     letter-spacing: .14em;
     text-transform: uppercase;
 
-    &:lang(fa) {
+    &:is(:lang(fa), :lang(ar)) {
         font-size: .8125rem;
         letter-spacing: 0;
     }
@@ -26,7 +26,7 @@
         font-weight: 700;
         line-height: .98;
 
-        &:lang(fa) {
+        &:is(:lang(fa), :lang(ar)) {
             font-size: clamp(1.8rem, 1.4rem + 1.6vw, 2.6rem);
             line-height: 1.35;
         }
@@ -58,7 +58,7 @@
         font-weight: 700;
         line-height: .95;
 
-        &:lang(fa) {
+        &:is(:lang(fa), :lang(ar)) {
             font-size: clamp(2.1rem, 1.6rem + 2.2vw, 3.3rem);
             line-height: 1.3;
         }
@@ -200,7 +200,7 @@
         font-weight: 700;
         line-height: 1;
 
-        &:lang(fa) {
+        &:is(:lang(fa), :lang(ar)) {
             font-size: 1.5rem;
         }
     }

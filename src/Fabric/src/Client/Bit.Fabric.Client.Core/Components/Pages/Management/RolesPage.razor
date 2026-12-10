@@ -247,17 +247,30 @@
                     <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.Quota)]" Key="quota">
                         <BitStack Class="tab-content">
                             <BitText Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.QuotaDescription)]</BitText>
-                            <BitStack Horizontal Wrap VerticalAlign="BitAlignment.End">
+                            <BitStack Horizontal Wrap AutoHeight VerticalAlign="BitAlignment.End">
                                 <BitNumberField @bind-Value="maxPrivilegedSessions"
                                                 ShowClearButton
                                                 Label="@Localizer[nameof(AppStrings.MaxPrevilegedSessions)]"
                                                 Disabled="IsSelectedRoleLoaded is false" />
                                 <BitButton AutoLoading
-                                           OnClick="WrapHandled(SaveMaxPrivilegedSessions)"
+                                           OnClick="WrapHandled(() => SaveQuota(AppClaimTypes.MAX_PRIVILEGED_SESSIONS, maxPrivilegedSessions))"
                                            Disabled="IsSelectedRoleLoaded is false">
                                     @Localizer[nameof(AppStrings.Save)]
                                 </BitButton>
                             </BitStack>
+                            <AuthorizeView Policy="@AppFeatures.System.FreeLicenses_Manage" Context="authorization">
+                                <BitStack Horizontal Wrap AutoHeight VerticalAlign="BitAlignment.End">
+                                    <BitNumberField @bind-Value="maxFreeLicenses"
+                                                    ShowClearButton
+                                                    Label="@Localizer[nameof(AppStrings.FreeLicenses)]"
+                                                    Disabled="IsSelectedRoleLoaded is false" />
+                                    <BitButton AutoLoading
+                                               OnClick="WrapHandled(() => SaveQuota(AppClaimTypes.MAX_FREE_LICENSES, maxFreeLicenses))"
+                                               Disabled="IsSelectedRoleLoaded is false">
+                                        @Localizer[nameof(AppStrings.Save)]
+                                    </BitButton>
+                                </BitStack>
+                            </AuthorizeView>
                         </BitStack>
                     </BitPivotItem>
                     <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.Notify)]" Key="notify">

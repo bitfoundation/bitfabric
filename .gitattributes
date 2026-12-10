@@ -3,6 +3,9 @@
 ###############################################################################
 * text=auto
 
+# The git hooks run under sh, which on macOS and Linux fails on a CRLF line
+.githooks/* text eol=lf
+
 ###############################################################################
 # Set default behavior for command prompt diff.
 #

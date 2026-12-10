@@ -373,7 +373,10 @@ public partial class AppShellUITests : AppPageTest
 
         foreach (var title in new[] { AppStrings.UserGroups, AppStrings.Users, AppStrings.OAuthClients, AppStrings.GrowthTitle, AppStrings.SystemPromptsTitle, AppStrings.ManageAllTenants })
         {
-            await Expect(await AppShellPage.MenuPage(Page, AppStrings.Management, title)).ToBeVisibleAsync();
+            var tile = await AppShellPage.MenuPage(Page, AppStrings.Management, title);
+            await Expect(tile).ToBeVisibleAsync();
+            // No line goes under these names, so each sits level with its icon
+            await AppShellPage.ExpectTheNameLevelWithItsIcon(tile, title);
         }
 
         // A page picked there closes the menu and marks the section

@@ -28,18 +28,18 @@
                         <span class="map-what">@WebAuthnFacts.WebPart.What</span>
                     </div>
                 </div>
-                <div class="map-lane hybrid">
-                    <span class="map-label"><BitIcon IconName="@BitIconName.Phone" />Blazor Hybrid apps</span>
-                    <ol class="map-chain">
-                        @foreach (var part in WebAuthnFacts.HybridParts)
+                <div class="map-lane">
+                    <span class="map-label"><BitIcon IconName="@BitIconName.Phone" />Apps</span>
+                    <div class="map-pair">
+                        @foreach (var part in WebAuthnFacts.AppParts)
                         {
-                            <li class="map-part">
+                            <div class="map-part">
                                 <code class="map-name">@part.Name</code>
                                 <span class="map-where">@part.Where</span>
                                 <span class="map-what">@part.What</span>
-                            </li>
+                            </div>
                         }
-                    </ol>
+                    </div>
                 </div>
             </div>
 

@@ -1,9 +1,10 @@
 <!-- Most web features like animations, videos, or Google reCAPTCHA work fine in Blazor Hybrid.
 However, since Blazor Hybrid uses Web View with an IP-based Origin (http://0.0.0.1)
-more sensitive features like External Sign-in and Face-ID/Fingerprint Sign-in using WebAuthn do not function properly in Web View.
-To address this, within a Blazor Hybrid App, you can use a Local HTTP Server to load a lightweight WebInteropApp component that
-only loads app.js (without Blazor.web.js) on an Origin like localhost.
-Then, using IExternalNavigationService, you can display it via an In-App Browser to bypass Web View limitations.
+External Sign-in doesn't function properly in Web View.
+To address this, a Blazor Hybrid App opens the sign-in page in an In-App Browser (IExternalNavigationService), which redirects
+back to this lightweight page served by a Local HTTP Server on localhost: it only loads app.js (without Blazor.web.js) and hands
+the result over to the app.
+Face-ID/Fingerprint Sign-in doesn't come through here: the apps call the platform's own passkey api (IWebAuthnService).
 
 Additionally, in a Web Browser, if External Sign-in is performed in a Popup or a new Tab to preserve the app's
 state and avoid restarting Blazor upon returning from External Sign-in, the Popup should redirect back to WebInteropApp
@@ -118,7 +119,6 @@ This page is plain static HTML served from the web app's own origin (wwwroot), a
         <div class="inner three"></div>
     </div>
 
-    <script src="_content/Bit.Butil/bit-butil.js"></script>
     <script src="_content/Bit.Fabric.Client.Core/scripts/app.js"></script>
     <script type="text/javascript">
         WebInteropApp.run();

@@ -1,0 +1,1461 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Brightlane: het CRM voor B2B-salesteams van 5 tot 50 mensen</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>Pipeline, e-mail, agenda en een prognose die bijwerkt zodra een deal verschuift. In een middag opgezet vanuit je spreadsheet, en 14 dagen gratis.</value>
+    </data>
+    <data name="NavProduct" xml:space="preserve">
+        <value>Product</value>
+    </data>
+    <data name="NavCustomers" xml:space="preserve">
+        <value>Klanten</value>
+    </data>
+    <data name="NavPricing" xml:space="preserve">
+        <value>Prijzen</value>
+    </data>
+    <data name="NavSpreadsheets" xml:space="preserve">
+        <value>vs. spreadsheets</value>
+    </data>
+    <data name="NavTrial" xml:space="preserve">
+        <value>Start je gratis proefperiode</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>Het CRM voor B2B-salesteams van 5 tot 50 mensen. Gemaakt in Dublin en Lissabon sinds 2019.</value>
+    </data>
+    <data name="FooterHours" xml:space="preserve">
+        <value>Support antwoordt van maandag tot en met vrijdag, 08:00 tot 18:00 Ierse tijd.</value>
+    </data>
+    <data name="FooterSpreadsheets" xml:space="preserve">
+        <value>Brightlane vs. spreadsheets</value>
+    </data>
+    <data name="FooterSecurity" xml:space="preserve">
+        <value>Beveiliging en privacy</value>
+    </data>
+    <data name="FooterApps" xml:space="preserve">
+        <value>Desktop- en telefoonapps</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>Wat kost het voor 12 mensen?</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>Kunnen we onze spreadsheet importeren?</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>Waar worden onze gegevens opgeslagen?</value>
+    </data>
+    <data name="ChatTrial" xml:space="preserve">
+        <value>Start een gratis proefperiode</value>
+    </data>
+    <data name="ChatPerson" xml:space="preserve">
+        <value>Liever met een mens praten? Mail</value>
+    </data>
+    <data name="HeroEyebrow" xml:space="preserve">
+        <value>CRM voor B2B-teams van 5 tot 50 mensen</value>
+    </data>
+    <data name="HeroTitle" xml:space="preserve">
+        <value>Verschuif een deal. De prognose volgt.</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>Brightlane zet de deals, e-mails en afspraken van je team op één bord, en doet het rekenwerk voor een prognose die je op maandagochtend kunt verdedigen. Importeer je spreadsheet na de lunch en verkoop er dezelfde middag nog mee.</value>
+    </data>
+    <data name="HeroTrial" xml:space="preserve">
+        <value>Start een gratis proefperiode van 14 dagen</value>
+    </data>
+    <data name="HeroPricing" xml:space="preserve">
+        <value>Bekijk de prijzen</value>
+    </data>
+    <data name="HeroFine" xml:space="preserve">
+        <value>Geen creditcard nodig. Exporteer alles op elk moment als CSV.</value>
+    </data>
+    <data name="DemoCaption" xml:space="preserve">
+        <value>Een pipeline uit de app. Verschuif een deal met de pijlen, of geef een kaart focus en gebruik de pijltjestoetsen.</value>
+    </data>
+    <data name="DemoBoardTitle" xml:space="preserve">
+        <value>Pipeline, dit kwartaal</value>
+    </data>
+    <data name="DemoOpenDeals" xml:space="preserve">
+        <value>{0} open deals · salesteam Benelux</value>
+    </data>
+    <data name="DemoForecast" xml:space="preserve">
+        <value>Gewogen prognose</value>
+    </data>
+    <data name="DemoTarget" xml:space="preserve">
+        <value>{0} van het kwartaaldoel van {1}</value>
+    </data>
+    <data name="DemoMoney" xml:space="preserve">
+        <value>€{0}</value>
+    </data>
+    <data name="DemoStageQualified" xml:space="preserve">
+        <value>Gekwalificeerd</value>
+    </data>
+    <data name="DemoStageDemo" xml:space="preserve">
+        <value>Demo</value>
+    </data>
+    <data name="DemoStageProposal" xml:space="preserve">
+        <value>Voorstel</value>
+    </data>
+    <data name="DemoStageNegotiation" xml:space="preserve">
+        <value>Onderhandeling</value>
+    </data>
+    <data name="DemoStageWon" xml:space="preserve">
+        <value>Gewonnen</value>
+    </data>
+    <data name="DemoProbability" xml:space="preserve">
+        <value>Telt voor {0}% mee in de prognose</value>
+    </data>
+    <data name="DemoNext1" xml:space="preserve">
+        <value>Verkennend gesprek, donderdag</value>
+    </data>
+    <data name="DemoNext2" xml:space="preserve">
+        <value>Demo gepland, maandag 14:00</value>
+    </data>
+    <data name="DemoNext3" xml:space="preserve">
+        <value>De case study over het restaurant sturen</value>
+    </data>
+    <data name="DemoNext4" xml:space="preserve">
+        <value>Voorstel gisteren twee keer geopend</value>
+    </data>
+    <data name="DemoNext5" xml:space="preserve">
+        <value>Vrijdag opvolgen</value>
+    </data>
+    <data name="DemoNext6" xml:space="preserve">
+        <value>Contract ligt bij hun advocaat</value>
+    </data>
+    <data name="DemoNext7" xml:space="preserve">
+        <value>Getekend op 28 oktober</value>
+    </data>
+    <data name="DemoMoveBack" xml:space="preserve">
+        <value>{0} terugzetten naar {1}</value>
+    </data>
+    <data name="DemoMoveForward" xml:space="preserve">
+        <value>{0} verplaatsen naar {1}</value>
+    </data>
+    <data name="DemoEmptyStage" xml:space="preserve">
+        <value>Hier staan nog geen deals</value>
+    </data>
+    <data name="DemoKeyboardHint" xml:space="preserve">
+        <value>Tip: geef een kaart focus en druk op ← of → om hem te verplaatsen.</value>
+    </data>
+    <data name="DemoWonSoFar" xml:space="preserve">
+        <value>Tot nu toe {0} gewonnen dit kwartaal</value>
+    </data>
+    <data name="DemoStatusMoved" xml:space="preserve">
+        <value>{0} verplaatst naar {1}. Prognose {2}.</value>
+    </data>
+    <data name="DemoStatusWon" xml:space="preserve">
+        <value>{0} is gewonnen: {1} toegevoegd aan het kwartaal.</value>
+    </data>
+    <data name="LogosTitle" xml:space="preserve">
+        <value>1.400 salesteams runnen hun pipeline op Brightlane</value>
+    </data>
+    <data name="StatsTitle" xml:space="preserve">
+        <value>Brightlane in cijfers</value>
+    </data>
+    <data name="Stat1Value" xml:space="preserve">
+        <value>11</value>
+    </data>
+    <data name="Stat1Unit" xml:space="preserve">
+        <value>min</value>
+    </data>
+    <data name="Stat1Label" xml:space="preserve">
+        <value>mediane tijd om de spreadsheet van een team te importeren</value>
+    </data>
+    <data name="Stat2Value" xml:space="preserve">
+        <value>4,6</value>
+    </data>
+    <data name="Stat2Unit" xml:space="preserve">
+        <value>uur</value>
+    </data>
+    <data name="Stat2Label" xml:space="preserve">
+        <value>per week terug voor elke verkoper, volgens ons klantonderzoek</value>
+    </data>
+    <data name="Stat3Value" xml:space="preserve">
+        <value>38</value>
+    </data>
+    <data name="Stat3Label" xml:space="preserve">
+        <value>landen waar teams met Brightlane verkopen</value>
+    </data>
+    <data name="Stat4Value" xml:space="preserve">
+        <value>99,95%</value>
+    </data>
+    <data name="Stat4Label" xml:space="preserve">
+        <value>uptime over de afgelopen 12 maanden</value>
+    </data>
+    <data name="StatsNote" xml:space="preserve">
+        <value>De tijdwinst komt uit een onderzoek onder 312 klantteams in september 2026. De uptime wordt elke minuut gemeten door een externe monitor.</value>
+    </data>
+    <data name="ProductEyebrow" xml:space="preserve">
+        <value>Wat erin zit</value>
+    </data>
+    <data name="ProductTitle" xml:space="preserve">
+        <value>Zes dingen die je verkopers de hele dag doen, elk een paar klikken korter</value>
+    </data>
+    <data name="ProductLede" xml:space="preserve">
+        <value>Geen modules om te kopen en geen consultant om ze in te richten. Alles hieronder zit in elk abonnement, tenzij de prijzenpagina iets anders zegt.</value>
+    </data>
+    <data name="Cap1Tag" xml:space="preserve">
+        <value>Pipeline</value>
+    </data>
+    <data name="Cap1Title" xml:space="preserve">
+        <value>Borden die passen bij hoe jij verkoopt</value>
+    </data>
+    <data name="Cap1Body" xml:space="preserve">
+        <value>Jouw fases, jouw kansen, een bord voor elke productlijn. Sleep een deal, of verplaats hem met het toetsenbord.</value>
+    </data>
+    <data name="Cap1Detail" xml:space="preserve">
+        <value>Tot 20 pipelines bij Business</value>
+    </data>
+    <data name="Cap2Tag" xml:space="preserve">
+        <value>Inbox</value>
+    </data>
+    <data name="Cap2Title" xml:space="preserve">
+        <value>E-mail en afspraken, gekoppeld aan de deal</value>
+    </data>
+    <data name="Cap2Body" xml:space="preserve">
+        <value>Koppel je zakelijke mailbox en agenda. Elke e-mailwisseling en afspraak met een contactpersoon komt bij de juiste deal terecht, zonder BCC-trucs.</value>
+    </data>
+    <data name="Cap2Detail" xml:space="preserve">
+        <value>Google Workspace, Microsoft 365 of elke IMAP-server</value>
+    </data>
+    <data name="Cap3Tag" xml:space="preserve">
+        <value>Prognose</value>
+    </data>
+    <data name="Cap3Title" xml:space="preserve">
+        <value>Een prognose die niemand opnieuw hoeft te bouwen</value>
+    </data>
+    <data name="Cap3Body" xml:space="preserve">
+        <value>Gewogen per fase, bijgesteld door de verkoper die de deal heeft, en elke maandag om 08:00 vergeleken met het vorige kwartaal.</value>
+    </data>
+    <data name="Cap3Detail" xml:space="preserve">
+        <value>Werkt bij als deals verschuiven, nooit via een formule</value>
+    </data>
+    <data name="Cap4Tag" xml:space="preserve">
+        <value>Opvolging</value>
+    </data>
+    <data name="Cap4Title" xml:space="preserve">
+        <value>Niets blijft in iemands hoofd hangen</value>
+    </data>
+    <data name="Cap4Body" xml:space="preserve">
+        <value>Elke deal heeft een volgende stap met een datum. Deals zonder staan bovenaan de lijst van maandag, zodat ze er vóór de stand-up een krijgen.</value>
+    </data>
+    <data name="Cap4Detail" xml:space="preserve">
+        <value>Herinneringen per e-mail, telefoon en desktop</value>
+    </data>
+    <data name="Cap5Tag" xml:space="preserve">
+        <value>Rapporten</value>
+    </data>
+    <data name="Cap5Title" xml:space="preserve">
+        <value>Rapporten die je directie echt leest</value>
+    </data>
+    <data name="Cap5Body" xml:space="preserve">
+        <value>Winratio, lengte van de verkoopcyclus en omzet per verkoper, gefilterd op kwartaal of team, en verstuurd als PDF of CSV.</value>
+    </data>
+    <data name="Cap5Detail" xml:space="preserve">
+        <value>Ingeplande rapportmails bij Business</value>
+    </data>
+    <data name="Cap6Tag" xml:space="preserve">
+        <value>Mobiel</value>
+    </data>
+    <data name="Cap6Title" xml:space="preserve">
+        <value>Leg de afspraak vast voordat je bij de auto bent</value>
+    </data>
+    <data name="Cap6Body" xml:space="preserve">
+        <value>De telefoonapps slaan een gespreksnotitie op in twee tikken, blijven werken in een parkeergarage onder de grond en synchroniseren zodra er weer bereik is.</value>
+    </data>
+    <data name="Cap6Detail" xml:space="preserve">
+        <value>iPhone, iPad en Android, ook offline</value>
+    </data>
+    <data name="CaseEyebrow" xml:space="preserve">
+        <value>Klantverhaal</value>
+    </data>
+    <data name="CaseTitle" xml:space="preserve">
+        <value>De prognose van Nordvik was vroeger een gok. Vorig kwartaal zat hij er 6% naast.</value>
+    </data>
+    <data name="CaseBody1" xml:space="preserve">
+        <value>Nordvik Industrial verkoopt pompen en kleppen aan scheepswerven, vanuit Göteborg en Oslo. De 22 verkopers hielden hun pipeline bij in een gedeelde spreadsheet met 14 tabbladen, en de vrijdagmiddag ging op aan het bijwerken ervan.</value>
+    </data>
+    <data name="CaseBody2" xml:space="preserve">
+        <value>In maart 2026 stapten ze in één week over naar Brightlane, te beginnen met die spreadsheet. Zes maanden later brengen de salesmanagers hun vrijdag door bij klanten.</value>
+    </data>
+    <data name="CaseQuote" xml:space="preserve">
+        <value>Het maandagoverleg ging van ruziën over de cijfers naar praten over de deals.</value>
+    </data>
+    <data name="CaseQuoteName" xml:space="preserve">
+        <value>Ingrid Saether</value>
+    </data>
+    <data name="CaseQuoteRole" xml:space="preserve">
+        <value>Hoofd Sales, Nordvik Industrial</value>
+    </data>
+    <data name="CaseCompany" xml:space="preserve">
+        <value>Industriële pompen en kleppen · 22 verkopers</value>
+    </data>
+    <data name="CaseNumber1Value" xml:space="preserve">
+        <value>±6%</value>
+    </data>
+    <data name="CaseNumber1Label" xml:space="preserve">
+        <value>afwijking van de prognose in Q3 2026; daarvoor was het ±27%</value>
+    </data>
+    <data name="CaseNumber2Value" xml:space="preserve">
+        <value>5</value>
+    </data>
+    <data name="CaseNumber2Unit" xml:space="preserve">
+        <value>uur</value>
+    </data>
+    <data name="CaseNumber2Label" xml:space="preserve">
+        <value>per week terug voor elke salesmanager</value>
+    </data>
+    <data name="CaseNumber3Value" xml:space="preserve">
+        <value>21% → 30%</value>
+    </data>
+    <data name="CaseNumber3Label" xml:space="preserve">
+        <value>winratio, het kwartaal ervoor en het kwartaal erna</value>
+    </data>
+    <data name="CasePeriod" xml:space="preserve">
+        <value>Cijfers uit de eigen rapporten van Nordvik, Q1 en Q3 2026.</value>
+    </data>
+    <data name="CompareEyebrow" xml:space="preserve">
+        <value>Een CRM kiezen</value>
+    </data>
+    <data name="CompareTitle" xml:space="preserve">
+        <value>Een spreadsheet, Brightlane of een enterprise-suite?</value>
+    </data>
+    <data name="CompareSpreadsheet" xml:space="preserve">
+        <value>Spreadsheet</value>
+    </data>
+    <data name="CompareSuite" xml:space="preserve">
+        <value>Enterprise-suite</value>
+    </data>
+    <data name="CompareRow1" xml:space="preserve">
+        <value>Klaar voor gebruik</value>
+    </data>
+    <data name="CompareRow1Sheet" xml:space="preserve">
+        <value>Vandaag, maar je bouwt elk onderdeel zelf</value>
+    </data>
+    <data name="CompareRow1Us" xml:space="preserve">
+        <value>Vanmiddag, met je eigen gegevens</value>
+    </data>
+    <data name="CompareRow1Suite" xml:space="preserve">
+        <value>Na een project van twee tot zes maanden</value>
+    </data>
+    <data name="CompareRow2" xml:space="preserve">
+        <value>Wie houdt het actueel</value>
+    </data>
+    <data name="CompareRow2Sheet" xml:space="preserve">
+        <value>Wie er toevallig aan denkt</value>
+    </data>
+    <data name="CompareRow2Us" xml:space="preserve">
+        <value>Verkopers, in twee klikken vanuit e-mail of telefoon</value>
+    </data>
+    <data name="CompareRow2Suite" xml:space="preserve">
+        <value>Verkopers, via lange formulieren</value>
+    </data>
+    <data name="CompareRow3" xml:space="preserve">
+        <value>Prognose</value>
+    </data>
+    <data name="CompareRow3Sheet" xml:space="preserve">
+        <value>Een formule die iemand moet onderhouden</value>
+    </data>
+    <data name="CompareRow3Us" xml:space="preserve">
+        <value>Gewogen, en bijgewerkt als deals verschuiven</value>
+    </data>
+    <data name="CompareRow3Suite" xml:space="preserve">
+        <value>Configureerbaar, zodra iemand hem configureert</value>
+    </data>
+    <data name="CompareRow4" xml:space="preserve">
+        <value>E-mailgeschiedenis</value>
+    </data>
+    <data name="CompareRow4Sheet" xml:space="preserve">
+        <value>Met de hand erin geplakt, als het al gebeurt</value>
+    </data>
+    <data name="CompareRow4Us" xml:space="preserve">
+        <value>Automatisch gekoppeld aan de deal</value>
+    </data>
+    <data name="CompareRow4Suite" xml:space="preserve">
+        <value>Via een add-on</value>
+    </data>
+    <data name="CompareRow5" xml:space="preserve">
+        <value>Beheerder nodig</value>
+    </data>
+    <data name="CompareRow5Sheet" xml:space="preserve">
+        <value>Nee, totdat het misgaat</value>
+    </data>
+    <data name="CompareRow5Us" xml:space="preserve">
+        <value>Nee, voor teams onder de 50</value>
+    </data>
+    <data name="CompareRow5Suite" xml:space="preserve">
+        <value>Vaak een fulltime beheerder</value>
+    </data>
+    <data name="CompareMore" xml:space="preserve">
+        <value>Lees de volledige vergelijking met spreadsheets, ook waar die winnen</value>
+    </data>
+    <data name="ReviewsEyebrow" xml:space="preserve">
+        <value>Van salesmanagers</value>
+    </data>
+    <data name="ReviewsTitle" xml:space="preserve">
+        <value>Teams openen het zonder dat iemand erom vraagt</value>
+    </data>
+    <data name="Review1Quote" xml:space="preserve">
+        <value>We hadden drie CRM's in vier jaar. Brightlane is het eerste dat onze verkopers openen voordat iemand het ze vraagt.</value>
+    </data>
+    <data name="Review1Name" xml:space="preserve">
+        <value>Priya Raman</value>
+    </data>
+    <data name="Review1Role" xml:space="preserve">
+        <value>Salesdirecteur, Tessera Labs, 14 verkopers</value>
+    </data>
+    <data name="Review2Quote" xml:space="preserve">
+        <value>Het importeren van onze sheet met 6.000 rijen kostte twintig minuten, en het vond 340 dubbele contacten die we twee keer belden.</value>
+    </data>
+    <data name="Review2Name" xml:space="preserve">
+        <value>Mateus Oliveira</value>
+    </data>
+    <data name="Review2Role" xml:space="preserve">
+        <value>Oprichter, Okapi Freight, Lissabon</value>
+    </data>
+    <data name="Review3Quote" xml:space="preserve">
+        <value>Ik check de prognose op mijn telefoon tussen bezoeken op locatie door, en het is hetzelfde getal dat mijn team ziet.</value>
+    </data>
+    <data name="Review3Name" xml:space="preserve">
+        <value>Hannah Becker</value>
+    </data>
+    <data name="Review3Role" xml:space="preserve">
+        <value>Hoofd Sales, Vireo Solar, Freiburg</value>
+    </data>
+    <data name="SecurityEyebrow" xml:space="preserve">
+        <value>Beveiliging en privacy</value>
+    </data>
+    <data name="SecurityTitle" xml:space="preserve">
+        <value>Waar je gegevens staan, en wie ze kan zien</value>
+    </data>
+    <data name="SecurityLede" xml:space="preserve">
+        <value>De details waar je IT-verantwoordelijke naar gaat vragen, in gewone woorden.</value>
+    </data>
+    <data name="Security1Title" xml:space="preserve">
+        <value>Gehost in de EU</value>
+    </data>
+    <data name="Security1Body" xml:space="preserve">
+        <value>Gegevens worden opgeslagen in datacenters in Frankfurt en Dublin, en blijven in de EU, tenzij je een tool koppelt die ze ergens anders heen brengt.</value>
+    </data>
+    <data name="Security2Title" xml:space="preserve">
+        <value>Versleuteld en geback-upt</value>
+    </data>
+    <data name="Security2Body" xml:space="preserve">
+        <value>TLS 1.3 tijdens transport, AES-256 in opslag, en elke dag een back-up die 35 dagen wordt bewaard.</value>
+    </data>
+    <data name="Security3Title" xml:space="preserve">
+        <value>Aanmelden zoals jij het wilt</value>
+    </data>
+    <data name="Security3Body" xml:space="preserve">
+        <value>Tweefactorauthenticatie in elk abonnement. SAML single sign-on en SCIM-provisioning bij Business en Enterprise.</value>
+    </data>
+    <data name="Security4Title" xml:space="preserve">
+        <value>AVG, op papier</value>
+    </data>
+    <data name="Security4Body" xml:space="preserve">
+        <value>Een verwerkersovereenkomst die je online kunt tekenen, en een openbare lijst van elke subverwerker die we gebruiken.</value>
+    </data>
+    <data name="SealSample" xml:space="preserve">
+        <value>Voorbeeld</value>
+    </data>
+    <data name="Seal1Name" xml:space="preserve">
+        <value>ISO/IEC 27001</value>
+    </data>
+    <data name="Seal1Detail" xml:space="preserve">
+        <value>Informatiebeveiliging</value>
+    </data>
+    <data name="Seal2Name" xml:space="preserve">
+        <value>SOC 2 Type II</value>
+    </data>
+    <data name="Seal2Detail" xml:space="preserve">
+        <value>Auditrapport</value>
+    </data>
+    <data name="Seal3Name" xml:space="preserve">
+        <value>AVG-verwerkersovereenkomst</value>
+    </data>
+    <data name="Seal3Detail" xml:space="preserve">
+        <value>Online getekend</value>
+    </data>
+    <data name="SealsNote" xml:space="preserve">
+        <value>Deze badges zijn plaatshouders. Toon alleen de certificeringen die je bedrijf echt heeft, elk met een link naar het certificaat of rapport.</value>
+    </data>
+    <data name="AppsEyebrow" xml:space="preserve">
+        <value>Apps</value>
+    </data>
+    <data name="AppsTitle" xml:space="preserve">
+        <value>Op je bureau en in je broekzak</value>
+    </data>
+    <data name="AppsLede" xml:space="preserve">
+        <value>Eén account en dezelfde pipeline in de browser, op Windows en Mac, en op iPhone, iPad en Android.</value>
+    </data>
+    <data name="AppsWebDetail" xml:space="preserve">
+        <value>Elke actuele browser. Niets te installeren.</value>
+    </data>
+    <data name="AppsWindowsDetail" xml:space="preserve">
+        <value>Windows 10 en 11, met bureaubladmeldingen</value>
+    </data>
+    <data name="AppsMacDetail" xml:space="preserve">
+        <value>macOS 13 of nieuwer, uit de App Store</value>
+    </data>
+    <data name="AppsIosDetail" xml:space="preserve">
+        <value>iOS 17 of nieuwer, werkt offline</value>
+    </data>
+    <data name="AppsAndroidDetail" xml:space="preserve">
+        <value>Android 10 of nieuwer, werkt offline</value>
+    </data>
+    <data name="CtaTitle" xml:space="preserve">
+        <value>Je pipeline, klaar vanmiddag</value>
+    </data>
+    <data name="CtaBody" xml:space="preserve">
+        <value>Start een proefperiode van 14 dagen met alle functies van Business, importeer je spreadsheet en nodig je team uit. Geen creditcard, en niets te installeren.</value>
+    </data>
+    <data name="TalkToSales" xml:space="preserve">
+        <value>Praat met sales</value>
+    </data>
+    <data name="PricingPageTitle" xml:space="preserve">
+        <value>Prijzen | Brightlane</value>
+    </data>
+    <data name="PricingDescription" xml:space="preserve">
+        <value>Abonnementen van Brightlane vanaf €12 per gebruiker per maand, jaarlijks gefactureerd. Prijzen in euro's, dollars of ponden, een gratis proefperiode van 14 dagen, en alle abonnementen naast elkaar vergeleken.</value>
+    </data>
+    <data name="PricingTitle" xml:space="preserve">
+        <value>Eén prijs per gebruiker. Betaal per maand, of bespaar 20% per jaar.</value>
+    </data>
+    <data name="PricingLede" xml:space="preserve">
+        <value>Elk abonnement heeft onbeperkt contacten en deals, de desktop- en telefoonapps, en synchronisatie van e-mail en agenda. Probeer Business 14 dagen gratis voordat je kiest.</value>
+    </data>
+    <data name="PlansTitle" xml:space="preserve">
+        <value>Abonnementen</value>
+    </data>
+    <data name="BillingLabel" xml:space="preserve">
+        <value>Facturering</value>
+    </data>
+    <data name="BillingMonthly" xml:space="preserve">
+        <value>Maandelijks</value>
+    </data>
+    <data name="BillingYearly" xml:space="preserve">
+        <value>Jaarlijks</value>
+    </data>
+    <data name="BillingSave" xml:space="preserve">
+        <value>bespaar {0}%</value>
+    </data>
+    <data name="CurrencyLabel" xml:space="preserve">
+        <value>Valuta</value>
+    </data>
+    <data name="CurrencyEUR" xml:space="preserve">
+        <value>Euro</value>
+    </data>
+    <data name="CurrencyUSD" xml:space="preserve">
+        <value>Amerikaanse dollar</value>
+    </data>
+    <data name="CurrencyGBP" xml:space="preserve">
+        <value>Britse pond</value>
+    </data>
+    <data name="PriceEUR" xml:space="preserve">
+        <value>€{0}</value>
+    </data>
+    <data name="PriceUSD" xml:space="preserve">
+        <value>${0}</value>
+    </data>
+    <data name="PriceGBP" xml:space="preserve">
+        <value>£{0}</value>
+    </data>
+    <data name="PlanPopular" xml:space="preserve">
+        <value>De meeste teams kiezen dit</value>
+    </data>
+    <data name="PlanCustom" xml:space="preserve">
+        <value>Op maat</value>
+    </data>
+    <data name="PlanEnterpriseBilling" xml:space="preserve">
+        <value>Vanaf 50 gebruikers, met een jaarcontract en facturen</value>
+    </data>
+    <data name="PerSeatMonth" xml:space="preserve">
+        <value>per gebruiker per maand</value>
+    </data>
+    <data name="BilledYearly" xml:space="preserve">
+        <value>{0} per gebruiker, één keer per jaar gefactureerd.</value>
+    </data>
+    <data name="YearSaving" xml:space="preserve">
+        <value>Je bespaart {0} per gebruiker ({1}%).</value>
+    </data>
+    <data name="BilledMonthly" xml:space="preserve">
+        <value>Elke maand gefactureerd. Altijd opzegbaar.</value>
+    </data>
+    <data name="PlanTrial" xml:space="preserve">
+        <value>Start je gratis proefperiode</value>
+    </data>
+    <data name="CurrencyNote" xml:space="preserve">
+        <value>Prijzen worden vastgesteld in euro's. Prijzen in dollars en ponden volgen tegen een vaste koers (1 EUR = 1,16 USD = 0,84 GBP, elke januari herzien) en worden afgerond op de dichtstbijzijnde 50 cent of pence. De jaarprijs is de maandprijs min 20%, in elke valuta. Prijzen zijn exclusief btw en sales tax, die worden toegevoegd waar ze van toepassing zijn.</value>
+    </data>
+    <data name="PlanStarter" xml:space="preserve">
+        <value>Starter</value>
+    </data>
+    <data name="PlanStarterSummary" xml:space="preserve">
+        <value>Voor een eerste salesteam van maximaal 10 mensen.</value>
+    </data>
+    <data name="PlanStarterFeature1" xml:space="preserve">
+        <value>1 pipeline, onbeperkt deals</value>
+    </data>
+    <data name="PlanStarterFeature2" xml:space="preserve">
+        <value>Synchronisatie van e-mail en agenda</value>
+    </data>
+    <data name="PlanStarterFeature3" xml:space="preserve">
+        <value>Gewogen prognose</value>
+    </data>
+    <data name="PlanStarterFeature4" xml:space="preserve">
+        <value>Desktop- en telefoonapps</value>
+    </data>
+    <data name="PlanTeam" xml:space="preserve">
+        <value>Team</value>
+    </data>
+    <data name="PlanTeamSummary" xml:space="preserve">
+        <value>Voor een salesteam van maximaal 50 mensen dat meer dan één ding verkoopt.</value>
+    </data>
+    <data name="PlanTeamFeature1" xml:space="preserve">
+        <value>5 pipelines, producten en prijslijsten</value>
+    </data>
+    <data name="PlanTeamFeature2" xml:space="preserve">
+        <value>Prognose per verkoper, met bijstellingen</value>
+    </data>
+    <data name="PlanTeamFeature3" xml:space="preserve">
+        <value>20 workflowautomatiseringen</value>
+    </data>
+    <data name="PlanTeamFeature4" xml:space="preserve">
+        <value>E-mailsjablonen en planningslinks</value>
+    </data>
+    <data name="PlanBusiness" xml:space="preserve">
+        <value>Business</value>
+    </data>
+    <data name="PlanBusinessSummary" xml:space="preserve">
+        <value>Voor meerdere teams onder één account, tot 50 gebruikers.</value>
+    </data>
+    <data name="PlanBusinessFeature1" xml:space="preserve">
+        <value>20 pipelines, rechten per team</value>
+    </data>
+    <data name="PlanBusinessFeature2" xml:space="preserve">
+        <value>SAML single sign-on en SCIM</value>
+    </data>
+    <data name="PlanBusinessFeature3" xml:space="preserve">
+        <value>Ingeplande rapporten en een sandbox</value>
+    </data>
+    <data name="PlanBusinessFeature4" xml:space="preserve">
+        <value>Antwoord binnen 4 werkuren</value>
+    </data>
+    <data name="PlanEnterprise" xml:space="preserve">
+        <value>Enterprise</value>
+    </data>
+    <data name="PlanEnterpriseSummary" xml:space="preserve">
+        <value>Voor 50 gebruikers of meer, of een contract dat je juristen hebben geschreven.</value>
+    </data>
+    <data name="PlanEnterpriseFeature1" xml:space="preserve">
+        <value>Alles uit Business</value>
+    </data>
+    <data name="PlanEnterpriseFeature2" xml:space="preserve">
+        <value>Auditlog en een SLA van 99,9% uptime</value>
+    </data>
+    <data name="PlanEnterpriseFeature3" xml:space="preserve">
+        <value>Een vaste success manager</value>
+    </data>
+    <data name="PlanEnterpriseFeature4" xml:space="preserve">
+        <value>Antwoord binnen een uur, de klok rond</value>
+    </data>
+    <data name="TrialEyebrow" xml:space="preserve">
+        <value>De gratis proefperiode</value>
+    </data>
+    <data name="TrialTitle" xml:space="preserve">
+        <value>14 dagen Business, en wat er daarna gebeurt</value>
+    </data>
+    <data name="TrialLede" xml:space="preserve">
+        <value>Het hele team kan alles uitproberen, met je echte gegevens. Geen creditcard, geen verkoopgesprek en geen verrassing als hij afloopt.</value>
+    </data>
+    <data name="Trial1Day" xml:space="preserve">
+        <value>Dag 1</value>
+    </data>
+    <data name="Trial1Title" xml:space="preserve">
+        <value>Alles uit Business, voor maximaal 50 mensen</value>
+    </data>
+    <data name="Trial1Body" xml:space="preserve">
+        <value>Importeer je spreadsheet, koppel mailboxen en nodig het team uit. Nergens wordt om een creditcard gevraagd.</value>
+    </data>
+    <data name="Trial2Day" xml:space="preserve">
+        <value>Dag 10</value>
+    </data>
+    <data name="Trial2Title" xml:space="preserve">
+        <value>Een herinnering, met wat je hebt opgebouwd</value>
+    </data>
+    <data name="Trial2Body" xml:space="preserve">
+        <value>De eigenaar van het account krijgt één e-mail: hoeveel deals, mensen en pipelines er zijn ingericht, en welk abonnement daarbij past.</value>
+    </data>
+    <data name="Trial3Day" xml:space="preserve">
+        <value>Dag 14</value>
+    </data>
+    <data name="Trial3Title" xml:space="preserve">
+        <value>Kies een abonnement, houd alles</value>
+    </data>
+    <data name="Trial3Body" xml:space="preserve">
+        <value>Kies een abonnement en betaal per creditcard of vraag om een factuur. Je gegevens, instellingen en geschiedenis blijven precies zoals ze zijn.</value>
+    </data>
+    <data name="Trial4Day" xml:space="preserve">
+        <value>Dag 15</value>
+    </data>
+    <data name="Trial4Title" xml:space="preserve">
+        <value>Nog geen abonnement? Alleen lezen</value>
+    </data>
+    <data name="Trial4Body" xml:space="preserve">
+        <value>Het account wordt gepauzeerd: iedereen kan nog kijken en exporteren, niemand kan bewerken. Kies je een abonnement, dan loopt het meteen weer.</value>
+    </data>
+    <data name="Trial5Day" xml:space="preserve">
+        <value>Dag 75</value>
+    </data>
+    <data name="Trial5Title" xml:space="preserve">
+        <value>Verwijderd, na een waarschuwing</value>
+    </data>
+    <data name="Trial5Body" xml:space="preserve">
+        <value>Zestig dagen later verwijderen we het account en de gegevens. De eigenaar krijgt een week van tevoren een e-mail, met een link om alles te exporteren.</value>
+    </data>
+    <data name="MatrixEyebrow" xml:space="preserve">
+        <value>Abonnementen vergelijken</value>
+    </data>
+    <data name="MatrixTitle" xml:space="preserve">
+        <value>Elk abonnement, elke functie</value>
+    </data>
+    <data name="MatrixPick" xml:space="preserve">
+        <value>Toon het abonnement</value>
+    </data>
+    <data name="MatrixIncluded" xml:space="preserve">
+        <value>Inbegrepen</value>
+    </data>
+    <data name="MatrixExcluded" xml:space="preserve">
+        <value>Niet inbegrepen</value>
+    </data>
+    <data name="MatrixUnlimited" xml:space="preserve">
+        <value>Onbeperkt</value>
+    </data>
+    <data name="MatrixGroupPipeline" xml:space="preserve">
+        <value>Pipeline en deals</value>
+    </data>
+    <data name="MatrixPipelines" xml:space="preserve">
+        <value>Pipelines</value>
+    </data>
+    <data name="MatrixContacts" xml:space="preserve">
+        <value>Contacten en deals</value>
+    </data>
+    <data name="MatrixCustomFields" xml:space="preserve">
+        <value>Eigen velden</value>
+    </data>
+    <data name="MatrixProducts" xml:space="preserve">
+        <value>Producten en prijslijsten</value>
+    </data>
+    <data name="MatrixGroupEmail" xml:space="preserve">
+        <value>E-mail en agenda</value>
+    </data>
+    <data name="MatrixSync" xml:space="preserve">
+        <value>Synchronisatie van e-mail en agenda in twee richtingen</value>
+    </data>
+    <data name="MatrixTemplates" xml:space="preserve">
+        <value>E-mailsjablonen</value>
+    </data>
+    <data name="MatrixScheduling" xml:space="preserve">
+        <value>Planningslinks</value>
+    </data>
+    <data name="MatrixGroupForecast" xml:space="preserve">
+        <value>Prognose en rapporten</value>
+    </data>
+    <data name="MatrixWeighted" xml:space="preserve">
+        <value>Gewogen prognose</value>
+    </data>
+    <data name="MatrixAdjust" xml:space="preserve">
+        <value>Prognose per verkoper, met bijstellingen</value>
+    </data>
+    <data name="MatrixReports" xml:space="preserve">
+        <value>Opgeslagen rapporten</value>
+    </data>
+    <data name="MatrixScheduled" xml:space="preserve">
+        <value>Ingeplande rapportmails</value>
+    </data>
+    <data name="MatrixGroupAutomation" xml:space="preserve">
+        <value>Automatisering</value>
+    </data>
+    <data name="MatrixReminders" xml:space="preserve">
+        <value>Herinneringen voor opvolging</value>
+    </data>
+    <data name="MatrixWorkflows" xml:space="preserve">
+        <value>Workflowautomatiseringen</value>
+    </data>
+    <data name="MatrixApi" xml:space="preserve">
+        <value>API en webhooks</value>
+    </data>
+    <data name="MatrixGroupAdmin" xml:space="preserve">
+        <value>Beheer en beveiliging</value>
+    </data>
+    <data name="MatrixTwoFactor" xml:space="preserve">
+        <value>Tweefactorauthenticatie</value>
+    </data>
+    <data name="MatrixTeams" xml:space="preserve">
+        <value>Rechten per team</value>
+    </data>
+    <data name="MatrixSso" xml:space="preserve">
+        <value>SAML single sign-on en SCIM</value>
+    </data>
+    <data name="MatrixSandbox" xml:space="preserve">
+        <value>Sandbox-account</value>
+    </data>
+    <data name="MatrixAudit" xml:space="preserve">
+        <value>Auditlog</value>
+    </data>
+    <data name="MatrixGroupSupport" xml:space="preserve">
+        <value>Support</value>
+    </data>
+    <data name="MatrixResponse" xml:space="preserve">
+        <value>Antwoord binnen</value>
+    </data>
+    <data name="MatrixResponseStarter" xml:space="preserve">
+        <value>2 werkdagen</value>
+    </data>
+    <data name="MatrixResponseTeam" xml:space="preserve">
+        <value>1 werkdag</value>
+    </data>
+    <data name="MatrixResponseBusiness" xml:space="preserve">
+        <value>4 werkuren</value>
+    </data>
+    <data name="MatrixResponseEnterprise" xml:space="preserve">
+        <value>1 uur, de klok rond</value>
+    </data>
+    <data name="MatrixOnboarding" xml:space="preserve">
+        <value>Onboarding</value>
+    </data>
+    <data name="MatrixOnboardingSelf" xml:space="preserve">
+        <value>Handleidingen en video's</value>
+    </data>
+    <data name="MatrixOnboardingSessions" xml:space="preserve">
+        <value>Twee live sessies</value>
+    </data>
+    <data name="MatrixOnboardingManager" xml:space="preserve">
+        <value>Vaste success manager</value>
+    </data>
+    <data name="MatrixSla" xml:space="preserve">
+        <value>Uptimegarantie (SLA)</value>
+    </data>
+    <data name="EnterpriseTitle" xml:space="preserve">
+        <value>Meer dan 50 gebruikers, of een lange lijst van IT?</value>
+    </data>
+    <data name="EnterpriseBody" xml:space="preserve">
+        <value>Enterprise is Business met het papierwerk dat grote bedrijven nodig hebben: een contract waarover je kunt onderhandelen, facturen in plaats van creditcards, en iemand bij Brightlane die je account bij naam kent.</value>
+    </data>
+    <data name="Enterprise1" xml:space="preserve">
+        <value>SAML single sign-on, SCIM en rechten tot op één veld</value>
+    </data>
+    <data name="Enterprise2" xml:space="preserve">
+        <value>Een auditlog van elke wijziging, zeven jaar bewaard</value>
+    </data>
+    <data name="Enterprise3" xml:space="preserve">
+        <value>Jouw contractvoorwaarden, een review van de verwerkersovereenkomst en jaarlijkse facturering</value>
+    </data>
+    <data name="Enterprise4" xml:space="preserve">
+        <value>Een SLA van 99,9% uptime met servicecredits</value>
+    </data>
+    <data name="Enterprise5" xml:space="preserve">
+        <value>Een vaste success manager en antwoord binnen een uur, dag en nacht</value>
+    </data>
+    <data name="BillingFaqEyebrow" xml:space="preserve">
+        <value>Facturering</value>
+    </data>
+    <data name="BillingFaqTitle" xml:space="preserve">
+        <value>Vragen over betalen</value>
+    </data>
+    <data name="BillingFaqLede" xml:space="preserve">
+        <value>Voor al het andere: vraag het de chat of schrijf naar sales.</value>
+    </data>
+    <data name="BillingFaq1Question" xml:space="preserve">
+        <value>Wie telt als gebruiker?</value>
+    </data>
+    <data name="BillingFaq1Answer" xml:space="preserve">
+        <value>Iedereen die zich aanmeldt om te bewerken: verkopers, managers en beheerders. Kijkers met alleen leesrechten zijn gratis, tot twee keer je aantal gebruikers.</value>
+    </data>
+    <data name="BillingFaq2Question" xml:space="preserve">
+        <value>Kunnen we later gebruikers toevoegen of verwijderen?</value>
+    </data>
+    <data name="BillingFaq2Answer" xml:space="preserve">
+        <value>Voeg op elk moment gebruikers toe en betaal alleen voor de rest van de lopende maand of het lopende jaar. Gebruikers verwijderen kan bij je volgende verlenging.</value>
+    </data>
+    <data name="BillingFaq3Question" xml:space="preserve">
+        <value>Hoe kunnen we betalen?</value>
+    </data>
+    <data name="BillingFaq3Answer" xml:space="preserve">
+        <value>Per creditcard bij elk abonnement, en via SEPA-incasso in de eurozone. Jaarabonnementen van 20 gebruikers of meer kunnen per overschrijving op factuur betalen.</value>
+    </data>
+    <data name="BillingFaq4Question" xml:space="preserve">
+        <value>Zijn jullie prijzen inclusief btw?</value>
+    </data>
+    <data name="BillingFaq4Answer" xml:space="preserve">
+        <value>Nee. Btw of sales tax wordt bij het afrekenen toegevoegd waar die van toepassing is. Bedrijven in de EU die ons een geldig btw-nummer geven, worden zonder btw gefactureerd omdat de btw wordt verlegd.</value>
+    </data>
+    <data name="BillingFaq5Question" xml:space="preserve">
+        <value>Wat als we opzeggen?</value>
+    </data>
+    <data name="BillingFaq5Answer" xml:space="preserve">
+        <value>Maandabonnementen stoppen aan het eind van de maand waarin je opzegt. Jaarabonnementen lopen door tot het eind van het jaar waarvoor je hebt betaald. Je kunt op elk moment alles exporteren, ervoor en erna.</value>
+    </data>
+    <data name="BillingFaq6Question" xml:space="preserve">
+        <value>Hebben jullie korting voor non-profitorganisaties?</value>
+    </data>
+    <data name="BillingFaq6Answer" xml:space="preserve">
+        <value>Ja: 30% korting op elk abonnement voor geregistreerde non-profitorganisaties en scholen. Schrijf naar sales@brightlane.example met je inschrijving.</value>
+    </data>
+    <data name="SheetsPageTitle" xml:space="preserve">
+        <value>Brightlane of een spreadsheet? Een eerlijke vergelijking | Brightlane</value>
+    </data>
+    <data name="SheetsDescription" xml:space="preserve">
+        <value>Waar een spreadsheet nog altijd het betere hulpmiddel voor je pipeline is, waar hij je deals begint te kosten, en vier tekenen dat je team het kantelpunt heeft bereikt.</value>
+    </data>
+    <data name="SheetsEyebrow" xml:space="preserve">
+        <value>Brightlane vs. spreadsheets</value>
+    </data>
+    <data name="SheetsTitle" xml:space="preserve">
+        <value>Brightlane of een spreadsheet? Een eerlijke vergelijking.</value>
+    </data>
+    <data name="SheetsLede" xml:space="preserve">
+        <value>De meeste teams beginnen hun pipeline in een spreadsheet, en een tijdlang is dat het juiste hulpmiddel. Hier lees je waar hij de betere keuze blijft, waar hij je deals begint te kosten, en hoe je ziet aan welke kant van die lijn je team staat.</value>
+    </data>
+    <data name="SheetsArtNote" xml:space="preserve">
+        <value>Twee mensen bewerkten rij 3 tegelijk. Eén van hen won.</value>
+    </data>
+    <data name="SheetsArtFriday" xml:space="preserve">
+        <value>Vr?</value>
+    </data>
+    <data name="SheetsWinsTitle" xml:space="preserve">
+        <value>Waar een spreadsheet wint</value>
+    </data>
+    <data name="Win1Title" xml:space="preserve">
+        <value>Hij is al betaald</value>
+    </data>
+    <data name="Win1Body" xml:space="preserve">
+        <value>Hij hoort bij je kantoorsoftware, en niemand heeft een nieuwe login nodig.</value>
+    </data>
+    <data name="Win2Title" xml:space="preserve">
+        <value>Elke vorm die je wilt</value>
+    </data>
+    <data name="Win2Body" xml:space="preserve">
+        <value>Een nieuwe kolom kost vijf seconden. In Brightlane kost een eigen veld een minuut, en een beheerder.</value>
+    </data>
+    <data name="Win3Title" xml:space="preserve">
+        <value>Iedereen kent hem</value>
+    </data>
+    <data name="Win3Body" xml:space="preserve">
+        <value>Helemaal geen training. De meeste verkopers hebben ongeveer een uur nodig om hun weg te vinden in Brightlane.</value>
+    </data>
+    <data name="Win4Title" xml:space="preserve">
+        <value>Formules voor alles</value>
+    </data>
+    <data name="Win4Body" xml:space="preserve">
+        <value>Is je commissieregeling een formule, dan rekent een spreadsheet hem uit. De rapporten van Brightlane doen geen willekeurige berekeningen.</value>
+    </data>
+    <data name="SheetsCostsTitle" xml:space="preserve">
+        <value>Waar hij je geld begint te kosten</value>
+    </data>
+    <data name="Cost1Title" xml:space="preserve">
+        <value>Twee mensen, één rij</value>
+    </data>
+    <data name="Cost1Body" xml:space="preserve">
+        <value>Als twee verkopers dezelfde deal bewerken, wint wie het laatst opslaat. Brightlane bewaart elke wijziging, met naam en tijd.</value>
+    </data>
+    <data name="Cost2Title" xml:space="preserve">
+        <value>Opvolging zit in hoofden</value>
+    </data>
+    <data name="Cost2Body" xml:space="preserve">
+        <value>Een spreadsheet herinnert niemand ergens aan. Brightlane geeft elke deal een volgende stap, en zet de deals zonder volgende stap op een rij.</value>
+    </data>
+    <data name="Cost3Title" xml:space="preserve">
+        <value>De prognose is een formule</value>
+    </data>
+    <data name="Cost3Body" xml:space="preserve">
+        <value>Hij werkt totdat iemand één kolom sorteert en de andere niet, en niemand merkt het tot het kwartaal voorbij is.</value>
+    </data>
+    <data name="Cost4Title" xml:space="preserve">
+        <value>E-mail blijft in inboxen</value>
+    </data>
+    <data name="Cost4Body" xml:space="preserve">
+        <value>De geschiedenis van een deal staat in de mailbox van één verkoper. Als die vertrekt, gaat ze mee.</value>
+    </data>
+    <data name="Cost5Title" xml:space="preserve">
+        <value>Op een telefoon is het worstelen</value>
+    </data>
+    <data name="Cost5Body" xml:space="preserve">
+        <value>Een sheet met 30 kolommen op een telefoon bijwerken na een afspraak: dat is de update die zelden gebeurt.</value>
+    </data>
+    <data name="SheetsTableEyebrow" xml:space="preserve">
+        <value>Naast elkaar</value>
+    </data>
+    <data name="SheetsTableTitle" xml:space="preserve">
+        <value>Tien vragen, voor allebei beantwoord</value>
+    </data>
+    <data name="SheetsBetter" xml:space="preserve">
+        <value>Hier beter</value>
+    </data>
+    <data name="Side1" xml:space="preserve">
+        <value>Kosten</value>
+    </data>
+    <data name="Side1Sheet" xml:space="preserve">
+        <value>Niets extra</value>
+    </data>
+    <data name="Side1Us" xml:space="preserve">
+        <value>Vanaf €12 per gebruiker per maand, jaarlijks gefactureerd</value>
+    </data>
+    <data name="Side2" xml:space="preserve">
+        <value>Opzetten</value>
+    </data>
+    <data name="Side2Sheet" xml:space="preserve">
+        <value>Een bestand openen</value>
+    </data>
+    <data name="Side2Us" xml:space="preserve">
+        <value>Een middag: importeren, uitnodigen, e-mail koppelen</value>
+    </data>
+    <data name="Side3" xml:space="preserve">
+        <value>Leren gebruiken</value>
+    </data>
+    <data name="Side3Sheet" xml:space="preserve">
+        <value>Iedereen kent het al</value>
+    </data>
+    <data name="Side3Us" xml:space="preserve">
+        <value>Ongeveer een uur per verkoper</value>
+    </data>
+    <data name="Side4" xml:space="preserve">
+        <value>Met meerdere mensen bewerken</value>
+    </data>
+    <data name="Side4Sheet" xml:space="preserve">
+        <value>Wie het laatst opslaat, wint</value>
+    </data>
+    <data name="Side4Us" xml:space="preserve">
+        <value>Elke wijziging bewaard, met wie en wanneer</value>
+    </data>
+    <data name="Side5" xml:space="preserve">
+        <value>Herinneringen</value>
+    </data>
+    <data name="Side5Sheet" xml:space="preserve">
+        <value>Geen</value>
+    </data>
+    <data name="Side5Us" xml:space="preserve">
+        <value>Een volgende stap bij elke deal, per e-mail en telefoon</value>
+    </data>
+    <data name="Side6" xml:space="preserve">
+        <value>E-mail en afspraken</value>
+    </data>
+    <data name="Side6Sheet" xml:space="preserve">
+        <value>Met de hand overgenomen</value>
+    </data>
+    <data name="Side6Us" xml:space="preserve">
+        <value>Automatisch gekoppeld aan de deal</value>
+    </data>
+    <data name="Side7" xml:space="preserve">
+        <value>Prognose</value>
+    </data>
+    <data name="Side7Sheet" xml:space="preserve">
+        <value>Een formule die jij onderhoudt</value>
+    </data>
+    <data name="Side7Us" xml:space="preserve">
+        <value>Gewogen, bijgewerkt als deals verschuiven</value>
+    </data>
+    <data name="Side8" xml:space="preserve">
+        <value>Wie ziet wat</value>
+    </data>
+    <data name="Side8Sheet" xml:space="preserve">
+        <value>Alles of niets</value>
+    </data>
+    <data name="Side8Us" xml:space="preserve">
+        <value>Rechten per team bij Business</value>
+    </data>
+    <data name="Side9" xml:space="preserve">
+        <value>Zonder verbinding</value>
+    </data>
+    <data name="Side9Sheet" xml:space="preserve">
+        <value>Werkt offline in een desktopapp</value>
+    </data>
+    <data name="Side9Us" xml:space="preserve">
+        <value>Telefoonapps werken offline en synchroniseren later</value>
+    </data>
+    <data name="Side10" xml:space="preserve">
+        <value>Eigen kolommen</value>
+    </data>
+    <data name="Side10Sheet" xml:space="preserve">
+        <value>Elke kolom, in seconden</value>
+    </data>
+    <data name="Side10Us" xml:space="preserve">
+        <value>Eigen velden, ingesteld door een beheerder</value>
+    </data>
+    <data name="TippingEyebrow" xml:space="preserve">
+        <value>Het kantelpunt</value>
+    </data>
+    <data name="TippingTitle" xml:space="preserve">
+        <value>Vier tekenen dat het tijd is om over te stappen</value>
+    </data>
+    <data name="TippingLede" xml:space="preserve">
+        <value>Vink aan wat voor jouw team klopt. Eén op zich is normaal. Twee of meer, en de spreadsheet kost je meer dan hij oplevert.</value>
+    </data>
+    <data name="TippingLegend" xml:space="preserve">
+        <value>In ons team</value>
+    </data>
+    <data name="Sign1" xml:space="preserve">
+        <value>Meer dan drie mensen werken de pipeline bij</value>
+    </data>
+    <data name="Sign2" xml:space="preserve">
+        <value>We hebben meer dan 50 open deals tegelijk</value>
+    </data>
+    <data name="Sign3" xml:space="preserve">
+        <value>Een deal is bekoeld omdat niemand hem opvolgde</value>
+    </data>
+    <data name="Sign4" xml:space="preserve">
+        <value>Iemand is elke week een middag bezig de sheet te repareren</value>
+    </data>
+    <data name="TippingCount" xml:space="preserve">
+        <value>{0} van {1}</value>
+    </data>
+    <data name="TippingStay" xml:space="preserve">
+        <value>Je spreadsheet volstaat voorlopig. Kom terug als dat niet meer zo is.</value>
+    </data>
+    <data name="TippingTime" xml:space="preserve">
+        <value>Het is waarschijnlijk tijd. De proefperiode is gratis, en je spreadsheet gaat mee.</value>
+    </data>
+    <data name="MoveEyebrow" xml:space="preserve">
+        <value>Overstappen</value>
+    </data>
+    <data name="MoveTitle" xml:space="preserve">
+        <value>Je spreadsheet wordt in ongeveer tien minuten je pipeline</value>
+    </data>
+    <data name="MoveLede" xml:space="preserve">
+        <value>Dat geldt voor een sheet van 5.000 rijen. Het bestand zelf blijft precies zoals het was, dus je raakt niets kwijt als je van gedachten verandert.</value>
+    </data>
+    <data name="Move1Title" xml:space="preserve">
+        <value>Upload het bestand</value>
+    </data>
+    <data name="Move1Body" xml:space="preserve">
+        <value>CSV of XLSX, rechtstreeks van je schijf of geëxporteerd uit je sheet.</value>
+    </data>
+    <data name="Move2Title" xml:space="preserve">
+        <value>Controleer de kolommen</value>
+    </data>
+    <data name="Move2Body" xml:space="preserve">
+        <value>Brightlane raadt welke kolom welke is. Jij verbetert de paar die het fout heeft.</value>
+    </data>
+    <data name="Move3Title" xml:space="preserve">
+        <value>Bekijk de dubbele vermeldingen en importeer dan</value>
+    </data>
+    <data name="Move3Body" xml:space="preserve">
+        <value>Bedrijven en mensen die twee keer voorkomen, worden naast elkaar getoond, zodat jij kiest wat je bewaart.</value>
+    </data>
+    <data name="MappingLabel" xml:space="preserve">
+        <value>Kolommen koppelen tijdens een import: vijf spreadsheetkolommen gekoppeld aan velden in Brightlane, waarvan er vier automatisch zijn geraden.</value>
+    </data>
+    <data name="MappingFrom" xml:space="preserve">
+        <value>Jouw kolom</value>
+    </data>
+    <data name="MappingTo" xml:space="preserve">
+        <value>Veld in Brightlane</value>
+    </data>
+    <data name="MapFrom1" xml:space="preserve">
+        <value>Bedrijf</value>
+    </data>
+    <data name="MapTo1" xml:space="preserve">
+        <value>Organisatie</value>
+    </data>
+    <data name="MapFrom2" xml:space="preserve">
+        <value>Bedrag (€)</value>
+    </data>
+    <data name="MapTo2" xml:space="preserve">
+        <value>Waarde van de deal</value>
+    </data>
+    <data name="MapFrom3" xml:space="preserve">
+        <value>Fase</value>
+    </data>
+    <data name="MapTo3" xml:space="preserve">
+        <value>Pipelinefase</value>
+    </data>
+    <data name="MapFrom4" xml:space="preserve">
+        <value>Terugbellen?</value>
+    </data>
+    <data name="MapTo4" xml:space="preserve">
+        <value>Datum volgende stap</value>
+    </data>
+    <data name="MapFrom5" xml:space="preserve">
+        <value>Eigenaar</value>
+    </data>
+    <data name="MapTo5" xml:space="preserve">
+        <value>Eigenaar van de deal</value>
+    </data>
+    <data name="MappingGuessed" xml:space="preserve">
+        <value>geraden</value>
+    </data>
+    <data name="MappingDuplicates" xml:space="preserve">
+        <value>12 mogelijke dubbele vermeldingen gevonden. Bekijk ze voordat je importeert.</value>
+    </data>
+    <data name="SheetsCtaTitle" xml:space="preserve">
+        <value>Neem de spreadsheet mee. En houd hem ook.</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>Over Brightlane</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Brightlane maakt een CRM voor salesteams die te groot zijn voor een spreadsheet en te klein voor een CRM-project. 46 mensen in Dublin en Lissabon.</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>We maken een CRM voor salesteams die te groot zijn voor een spreadsheet en te klein voor een CRM-project. Met z'n 46'en, in Dublin en Lissabon, werken we voor 1.400 van die teams.</value>
+    </data>
+    <data name="AboutFactsLabel" xml:space="preserve">
+        <value>Brightlane in het kort</value>
+    </data>
+    <data name="Fact1Value" xml:space="preserve">
+        <value>2019</value>
+    </data>
+    <data name="Fact1Label" xml:space="preserve">
+        <value>opgericht in Dublin</value>
+    </data>
+    <data name="Fact2Value" xml:space="preserve">
+        <value>46</value>
+    </data>
+    <data name="Fact2Label" xml:space="preserve">
+        <value>mensen, in Dublin en Lissabon</value>
+    </data>
+    <data name="Fact3Value" xml:space="preserve">
+        <value>1.400</value>
+    </data>
+    <data name="Fact3Label" xml:space="preserve">
+        <value>klantteams in 38 landen</value>
+    </data>
+    <data name="Fact4Value" xml:space="preserve">
+        <value>2023</value>
+    </data>
+    <data name="Fact4Label" xml:space="preserve">
+        <value>sindsdien winstgevend, gefinancierd door klanten</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>Waarom we het bouwden</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>Aoife Brennan leidde de sales van een softwarebedrijf in logistiek met 11 verkopers. Hun CRM was gekocht voor een salesafdeling van 400 mensen. Er was een fulltime beheerder nodig om het draaiende te houden, en het team hield zijn echte pipeline toch bij in een spreadsheet.</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>In 2019 bouwden zij en Tomás Ferreira, een engineer van hetzelfde bedrijf, het hulpmiddel dat ze altijd hadden gewild: één bord, een prognose die zelf rekent, en niets waarvoor een beheerder nodig is. Zes teams van Aoifes oude klanten probeerden het als eerste.</value>
+    </data>
+    <data name="StoryBody3" xml:space="preserve">
+        <value>We stellen elk nieuw team nog steeds de vraag die we die zes stelden: wat deed je spreadsheet dat wij niet doen? De antwoorden staan op onze roadmap, en op onze vergelijkingspagina.</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>Een paar van de mensen erachter</value>
+    </data>
+    <data name="Team1Name" xml:space="preserve">
+        <value>Aoife Brennan</value>
+    </data>
+    <data name="Team1Role" xml:space="preserve">
+        <value>Medeoprichter en CEO</value>
+    </data>
+    <data name="Team1Place" xml:space="preserve">
+        <value>Dublin</value>
+    </data>
+    <data name="Team2Name" xml:space="preserve">
+        <value>Tomás Ferreira</value>
+    </data>
+    <data name="Team2Role" xml:space="preserve">
+        <value>Medeoprichter en CTO</value>
+    </data>
+    <data name="Team2Place" xml:space="preserve">
+        <value>Lissabon</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Funmi Adeyemi</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>Hoofd Customer Success</value>
+    </data>
+    <data name="Team3Place" xml:space="preserve">
+        <value>Dublin</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Kenji Watanabe</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>Hoofdontwerper</value>
+    </data>
+    <data name="Team4Place" xml:space="preserve">
+        <value>Lissabon</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>Praat met ons</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>Vragen over abonnementen, een proefperiode of een contract gaan naar sales. Al het andere gaat naar het algemene adres, en binnen een werkdag antwoordt een echt mens.</value>
+    </data>
+    <data name="CompanyTitle" xml:space="preserve">
+        <value>Bedrijfsgegevens</value>
+    </data>
+    <data name="CompanyLisbon" xml:space="preserve">
+        <value>Kantoor in Lissabon</value>
+    </data>
+    <data name="CompanyLisbonAddress" xml:space="preserve">
+        <value>Rua da Prata 80, 1100-420 Lissabon, Portugal</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>Deze deal is uit de pipeline gevallen</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>De pagina staat niet waar de link zei dat hij zou staan. Misschien is hij verplaatst, of zit er een typfout in het adres. Met je pipeline is niets aan de hand.</value>
+    </data>
+    <data name="NotFoundPricing" xml:space="preserve">
+        <value>Bekijk de prijzen</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>B2B-software</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>Een CRM voor kleine salesteams, live op het web, Windows, Mac, iPhone en Android: een pipeline die je kunt verschuiven, abonnementen in drie valuta en een eerlijke vergelijking met spreadsheets.</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>Pipeline in de hero</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>Prijzen in 3 valuta</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>Vergelijkingspagina</value>
+    </data>
+    <data name="Milestone1Year" xml:space="preserve">
+        <value>2019</value>
+    </data>
+    <data name="Milestone1" xml:space="preserve">
+        <value>Zes teams proberen de eerste versie</value>
+    </data>
+    <data name="Milestone2Year" xml:space="preserve">
+        <value>2021</value>
+    </data>
+    <data name="Milestone2" xml:space="preserve">
+        <value>Het kantoor in Lissabon gaat open</value>
+    </data>
+    <data name="Milestone3Year" xml:space="preserve">
+        <value>2023</value>
+    </data>
+    <data name="Milestone3" xml:space="preserve">
+        <value>Winstgevend, zonder externe investeerders</value>
+    </data>
+    <data name="Milestone4Year" xml:space="preserve">
+        <value>2026</value>
+    </data>
+    <data name="Milestone4" xml:space="preserve">
+        <value>1.400 teams in 38 landen</value>
+    </data>
+</root>

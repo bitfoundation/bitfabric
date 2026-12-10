@@ -10,7 +10,6 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
     [AutoInject] private PubSubService pubSubService = default!;
     [AutoInject] private IStorageService storageService = default!;
     [AutoInject] private IUserController userController = default!;
-    [AutoInject] private ILocalHttpServer localHttpServer = default!;
     [AutoInject] private ILogger<AuthManager> authLogger = default!;
     [AutoInject] private IAuthTokenProvider tokenProvider = default!;
     [AutoInject] private ClientExceptionHandlerBase exceptionHandler = default!;
@@ -220,19 +219,15 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
                     if (string.IsNullOrWhiteSpace(refreshToken))
                         throw new UnauthorizedException(localizer[nameof(AppStrings.YouNeedToSignIn)]);
 
-                    // On Blazor Hybrid the assertion was produced against the local http server's origin, which the
-                    // server derives the relying party from.
-                    var refreshTokenResponse = await identityController
-                        .WithQueryIf(AppPlatform.IsBlazorHybrid && webAuthnClientResponse is not null, "origin", localHttpServer.Origin)
-                        .Refresh(new()
-                        {
-                            RefreshToken = refreshToken,
-                            ElevatedAccessToken = elevatedAccessToken,
-                            WebAuthnClientResponse = webAuthnClientResponse,
-                            //#if (multitenant == true)
-                            RequestedTenantId = requestedTenantId,
-                            //#endif
-                        }, default);
+                    var refreshTokenResponse = await identityController.Refresh(new()
+                    {
+                        RefreshToken = refreshToken,
+                        ElevatedAccessToken = elevatedAccessToken,
+                        WebAuthnClientResponse = webAuthnClientResponse,
+                        //#if (multitenant == true)
+                        RequestedTenantId = requestedTenantId,
+                        //#endif
+                    }, default);
 
                     // A sign-out or another sign-in happened meanwhile: storing this answer would bring the old session back.
                     if (await StoreRefreshedTokens(refreshToken, refreshTokenResponse) is false)

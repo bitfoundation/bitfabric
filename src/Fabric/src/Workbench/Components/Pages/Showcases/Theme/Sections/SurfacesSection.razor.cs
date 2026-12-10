@@ -2,7 +2,7 @@ namespace Bit.Fabric.Workbench.Components.Pages.Showcases.Theme.Sections;
 
 /// <summary>
 /// The Surfaces category: accordions, cards, collapses, panes, splitters and tooltips in their states, and the dialog,
-/// modal and panel that open from their buttons.
+/// modals and panels that open from their buttons, from markup and from the services.
 /// </summary>
 public partial class SurfacesSection
 {
@@ -13,6 +13,8 @@ public partial class SurfacesSection
     private (string Day, string Hours)[] openingHours = [];
 
     [AutoInject] private BitModalService modalService = default!;
+
+    [AutoInject] private BitPanelService panelService = default!;
 
     private string SampleText => Localizer[nameof(WorkbenchStrings.ThemeSampleText)];
 
@@ -38,5 +40,18 @@ public partial class SurfacesSection
         };
 
         modalReference = await modalService.Show<ThemeModalContent>(parameters);
+    }
+
+    /// <summary>Opens a side panel from code, with the same content as the modal's.</summary>
+    private async Task ShowPanelFromService()
+    {
+        string heading = Localizer[nameof(WorkbenchStrings.ThemeOpenedByBitPanelService)];
+
+        await panelService.Show<ThemeModalContent>(panel => new()
+        {
+            { nameof(ThemeModalContent.Heading), heading },
+            { nameof(ThemeModalContent.Text), (string)Localizer[nameof(WorkbenchStrings.ThemeAnyComponentCanBeShownInAPanel)] },
+            { nameof(ThemeModalContent.OnClose), (Action)(() => _ = panel.Close()) }
+        }, new BitPanelParameters { AriaLabel = heading });
     }
 }

@@ -1,0 +1,13 @@
+#!/bin/sh
+# [mirror] keep in sync with: src/Boilerplate/Bit.Boilerplate/.githooks/pre-commit
+# Stops a commit that stages a secret, a .env file, a key or a file over 10 MB (bit hook pre-commit --help).
+# Without a bit that has bit hook, the commit goes on unchecked.
+command -v bit >/dev/null 2>&1 || { echo "bit isn't installed, so this commit wasn't checked for secrets." >&2; exit 0; }
+out=$(bit hook pre-commit "$@" 2>&1)
+code=$?
+case $code in
+    0) [ -z "$out" ] || printf '%s\n' "$out" >&2 ;;
+    3) printf '%s\n' "$out" >&2; exit 1 ;;
+    *) echo "bit didn't check this commit for secrets (bit hook ended with $code); bit update brings a bit that can." >&2 ;;
+esac
+exit 0

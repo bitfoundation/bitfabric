@@ -67,6 +67,12 @@ public sealed partial record RepositoryAddress
             && string.Equals(path, Path, Host.Equals("github.com", StringComparison.OrdinalIgnoreCase) ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal);
     }
 
+    /// <summary>
+    /// The host and the owner/name path of any network address git takes, such as a remote's, without the user name, the
+    /// token or the .git it may carry; null for a local path.
+    /// </summary>
+    public static (string Host, string Path)? HostAndPath(string address) => Comparable(address);
+
     private static RepositoryAddress? Create(string url, string host, string path, bool isHttps)
     {
         if (path.EndsWith(".git", StringComparison.OrdinalIgnoreCase))

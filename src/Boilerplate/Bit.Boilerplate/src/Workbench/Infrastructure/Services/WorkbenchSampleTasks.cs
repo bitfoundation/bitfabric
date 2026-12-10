@@ -20,7 +20,7 @@ public static class WorkbenchSampleTasks
         WorkbenchProgressEntry Update(string key, TimeSpan ago, WorkbenchProgressNoteKind? tone = null) => new(WorkbenchProgressEntryKind.Update, string.Empty, Text(key), now - ago, 0, null) { Tone = tone };
         WorkbenchProgressEntry FromYou(WorkbenchProgressEntryKind kind, string text, TimeSpan ago, long sequence, string? refId = null) => new(kind, you, text, now - ago, sequence, refId);
 
-        var designPage = WorkbenchPageCatalog.Find("pos-dashboard") ?? WorkbenchPageCatalog.Pages.FirstOrDefault();
+        var designPage = WorkbenchPageCatalog.Find("assistant") ?? WorkbenchPageCatalog.Pages.FirstOrDefault();
 
         string[] emailOptions = [Text(nameof(WorkbenchStrings.SampleDeployAskEmailOption1)), Text(nameof(WorkbenchStrings.SampleDeployAskEmailOption2)), Text(nameof(WorkbenchStrings.SampleDeployAskEmailOption3))];
         string[] orderOptions = [Text(nameof(WorkbenchStrings.SampleFeatureAskOrdersOption1)), Text(nameof(WorkbenchStrings.SampleFeatureAskOrdersOption2)), Text(nameof(WorkbenchStrings.SampleFeatureAskOrdersOption3))];

@@ -1,0 +1,921 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Sumwise: facturación y contabilidad para autónomos en Europa</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>Envía una factura en un minuto, cobra con tarjeta o con código QR bancario, y deja que Sumwise concilie los pagos, archive los tickets y prepare el borrador de tu declaración del IVA. Gratis para 3 facturas al mes.</value>
+    </data>
+    <data name="NavMonth" xml:space="preserve">
+        <value>Cómo funciona</value>
+    </data>
+    <data name="NavSavings" xml:space="preserve">
+        <value>Tiempo ahorrado</value>
+    </data>
+    <data name="NavSecurity" xml:space="preserve">
+        <value>Seguridad</value>
+    </data>
+    <data name="NavPricing" xml:space="preserve">
+        <value>Precios</value>
+    </data>
+    <data name="NavStart" xml:space="preserve">
+        <value>Empieza gratis</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>Facturación y contabilidad para autónomos y pequeñas empresas en Europa. Hecho en Viena desde 2021.</value>
+    </data>
+    <data name="FooterSavings" xml:space="preserve">
+        <value>Calculadora de ahorro</value>
+    </data>
+    <data name="FooterGuarantee" xml:space="preserve">
+        <value>Garantía de devolución de 30 días</value>
+    </data>
+    <data name="ChatLabel" xml:space="preserve">
+        <value>Pregunta a Sumwise</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>Soy autónomo en Alemania. ¿Me sirve?</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>¿Puede mi gestor ver mi contabilidad?</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>¿Cómo funciona la garantía de devolución?</value>
+    </data>
+    <data name="HeroEyebrow" xml:space="preserve">
+        <value>Facturación y contabilidad para autónomos</value>
+    </data>
+    <data name="HeroTitle" xml:space="preserve">
+        <value>Tú envías la factura. Sumwise lleva la contabilidad.</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>Haz una factura en un minuto, cobra con tarjeta o por transferencia, y deja que Sumwise concilie el pago, archive el ticket y prepare tu declaración del IVA. Para autónomos y pequeñas empresas de toda la UE, el Reino Unido y Suiza.</value>
+    </data>
+    <data name="HeroStart" xml:space="preserve">
+        <value>Empieza gratis</value>
+    </data>
+    <data name="HeroPricing" xml:space="preserve">
+        <value>Ver precios</value>
+    </data>
+    <data name="HeroFine" xml:space="preserve">
+        <value>Gratis para 3 facturas al mes, sin tarjeta. Planes de pago desde 9 € al mes, IVA no incluido.</value>
+    </data>
+    <data name="DemoCaption" xml:space="preserve">
+        <value>Una factura de la app. Cambia las horas, la tarifa o el IVA y envíala.</value>
+    </data>
+    <data name="DemoFromTrade" xml:space="preserve">
+        <value>Ilustración · Viena</value>
+    </data>
+    <data name="DemoInvoice" xml:space="preserve">
+        <value>Factura</value>
+    </data>
+    <data name="DemoBilledTo" xml:space="preserve">
+        <value>Facturar a</value>
+    </data>
+    <data name="DemoClientCity" xml:space="preserve">
+        <value>Graz, Austria</value>
+    </data>
+    <data name="DemoIssued" xml:space="preserve">
+        <value>Emisión</value>
+    </data>
+    <data name="DemoDue" xml:space="preserve">
+        <value>Vencimiento</value>
+    </data>
+    <data name="DemoDescription" xml:space="preserve">
+        <value>Descripción</value>
+    </data>
+    <data name="DemoHours" xml:space="preserve">
+        <value>Horas</value>
+    </data>
+    <data name="DemoRateShort" xml:space="preserve">
+        <value>Tarifa</value>
+    </data>
+    <data name="DemoAmount" xml:space="preserve">
+        <value>Importe</value>
+    </data>
+    <data name="DemoItem" xml:space="preserve">
+        <value>Ilustraciones para el catálogo de otoño</value>
+    </data>
+    <data name="DemoSubtotal" xml:space="preserve">
+        <value>Subtotal</value>
+    </data>
+    <data name="DemoVatLine" xml:space="preserve">
+        <value>IVA 20 %</value>
+    </data>
+    <data name="DemoVatExempt" xml:space="preserve">
+        <value>Exento de IVA, régimen de pequeñas empresas</value>
+    </data>
+    <data name="DemoVatExemptShort" xml:space="preserve">
+        <value>Sin IVA (pequeña empresa)</value>
+    </data>
+    <data name="DemoTotal" xml:space="preserve">
+        <value>Total</value>
+    </data>
+    <data name="DemoPayWithin" xml:space="preserve">
+        <value>Pago en un plazo de 14 días</value>
+    </data>
+    <data name="DemoStamp" xml:space="preserve">
+        <value>Enviada</value>
+    </data>
+    <data name="DemoInvoices" xml:space="preserve">
+        <value>Facturas</value>
+    </data>
+    <data name="DemoNewInvoice" xml:space="preserve">
+        <value>Nueva factura</value>
+    </data>
+    <data name="DemoRate" xml:space="preserve">
+        <value>Tarifa (€ por hora)</value>
+    </data>
+    <data name="DemoAddVat" xml:space="preserve">
+        <value>Añadir IVA (20 %)</value>
+    </data>
+    <data name="DemoSend" xml:space="preserve">
+        <value>Enviar factura</value>
+    </data>
+    <data name="DemoSentTitle" xml:space="preserve">
+        <value>Factura enviada</value>
+    </data>
+    <data name="DemoSentTo" xml:space="preserve">
+        <value>Para</value>
+    </data>
+    <data name="DemoSentDue" xml:space="preserve">
+        <value>Vence el {0}. Si se retrasa, el cliente recibe un recordatorio amable tres días después.</value>
+    </data>
+    <data name="DemoStepSent" xml:space="preserve">
+        <value>Enviada ahora mismo</value>
+    </data>
+    <data name="DemoStepOpened" xml:space="preserve">
+        <value>Abierta por el cliente</value>
+    </data>
+    <data name="DemoStepPaid" xml:space="preserve">
+        <value>Pagada y conciliada</value>
+    </data>
+    <data name="DemoSentNote" xml:space="preserve">
+        <value>Cuando el pago llegue a tu banco, Sumwise lo concilia con esta factura por sí solo.</value>
+    </data>
+    <data name="DemoAnother" xml:space="preserve">
+        <value>Empezar otra factura</value>
+    </data>
+    <data name="MoneyEUR" xml:space="preserve">
+        <value>{0} €</value>
+    </data>
+    <data name="MoneyGBP" xml:space="preserve">
+        <value>{0} £</value>
+    </data>
+    <data name="MoneyCHF" xml:space="preserve">
+        <value>{0} CHF</value>
+    </data>
+    <data name="MoneyPLN" xml:space="preserve">
+        <value>{0} zł</value>
+    </data>
+    <data name="MoneySEK" xml:space="preserve">
+        <value>{0} kr</value>
+    </data>
+    <data name="MonthEyebrow" xml:space="preserve">
+        <value>Cómo funciona</value>
+    </data>
+    <data name="MonthTitle" xml:space="preserve">
+        <value>Un mes en Sumwise</value>
+    </data>
+    <data name="MonthLede" xml:space="preserve">
+        <value>Cada mes se repiten los mismos cinco momentos. Sumwise ya ha hecho casi todo el trabajo de cada uno antes de que lo mires.</value>
+    </data>
+    <data name="Month1When" xml:space="preserve">
+        <value>Día 1</value>
+    </data>
+    <data name="Month1Title" xml:space="preserve">
+        <value>Salen las facturas</value>
+    </data>
+    <data name="Month1Body" xml:space="preserve">
+        <value>Las facturas periódicas se envían solas a las 08:00. Una puntual te lleva un minuto en el móvil.</value>
+    </data>
+    <data name="Month2When" xml:space="preserve">
+        <value>Días 2 a 10</value>
+    </data>
+    <data name="Month2Title" xml:space="preserve">
+        <value>Los pagos se concilian solos</value>
+    </data>
+    <data name="Month2Body" xml:space="preserve">
+        <value>Tus movimientos bancarios se sincronizan cada día, y cada pago encuentra su factura, incluso cuando un cliente paga dos a la vez.</value>
+    </data>
+    <data name="Month3When" xml:space="preserve">
+        <value>Cualquier día</value>
+    </data>
+    <data name="Month3Title" xml:space="preserve">
+        <value>Tickets en una foto</value>
+    </data>
+    <data name="Month3Body" xml:space="preserve">
+        <value>Haz una foto al ticket en el mostrador. Sumwise lee la fecha, el total y el IVA, y lo archiva para que lo revises.</value>
+    </data>
+    <data name="Month4When" xml:space="preserve">
+        <value>Fin del periodo de IVA</value>
+    </data>
+    <data name="Month4Title" xml:space="preserve">
+        <value>Un borrador de IVA para revisar</value>
+    </data>
+    <data name="Month4Body" xml:space="preserve">
+        <value>El borrador de la declaración está listo, con la factura o el ticket que respalda cada cifra. La presentas tú o tu gestor.</value>
+    </data>
+    <data name="Month5When" xml:space="preserve">
+        <value>Cierre del año</value>
+    </data>
+    <data name="Month5Title" xml:space="preserve">
+        <value>Una contabilidad que tu gestor puede abrir</value>
+    </data>
+    <data name="Month5Body" xml:space="preserve">
+        <value>Exporta todo el año en un solo archivo, o da a tu gestor acceso de solo lectura sin coste.</value>
+    </data>
+    <data name="SavingsEyebrow" xml:space="preserve">
+        <value>El tiempo que te devuelve</value>
+    </data>
+    <data name="SavingsTitle" xml:space="preserve">
+        <value>Lo que te cuesta de verdad un mes de papeleo</value>
+    </data>
+    <data name="SavingsHoursLabel" xml:space="preserve">
+        <value>Horas al mes que dedicas hoy a facturas, tickets e IVA</value>
+    </data>
+    <data name="SavingsRateLabel" xml:space="preserve">
+        <value>Lo que vale una hora de tu trabajo</value>
+    </data>
+    <data name="SavingsHoursValue" xml:space="preserve">
+        <value>{0} h al mes</value>
+    </data>
+    <data name="SavingsRateValue" xml:space="preserve">
+        <value>{0} € la hora</value>
+    </data>
+    <data name="SavingsBasis" xml:space="preserve">
+        <value>Según nuestra encuesta de 2026 a 1.120 clientes, que dedican un 70 % menos de tiempo al papeleo tras tres meses con Sumwise.</value>
+    </data>
+    <data name="SavingsLead" xml:space="preserve">
+        <value>Con Sumwise, eso supone unas</value>
+    </data>
+    <data name="SavingsHoursBack" xml:space="preserve">
+        <value>horas recuperadas cada año</value>
+    </data>
+    <data name="SavingsMoneyBack" xml:space="preserve">
+        <value>de tu tiempo al año, después de pagar Solo</value>
+    </data>
+    <data name="SavingsMath" xml:space="preserve">
+        <value>{0} h al mes, un 70 % menos, durante 12 meses: {1} h. {1} h a {2}, menos {3} de Solo: {4}.</value>
+    </data>
+    <data name="FeaturesEyebrow" xml:space="preserve">
+        <value>Qué incluye</value>
+    </data>
+    <data name="FeaturesTitle" xml:space="preserve">
+        <value>Todo lo que necesita la contabilidad de un autónomo, punto por punto</value>
+    </data>
+    <data name="FeaturesLede" xml:space="preserve">
+        <value>Cada línea está en todos los planes de pago. El plan Gratis cubre la primera, para tres facturas al mes.</value>
+    </data>
+    <data name="ReceiptHead" xml:space="preserve">
+        <value>Ticket 0412</value>
+    </data>
+    <data name="Feature1Title" xml:space="preserve">
+        <value>Facturas y presupuestos</value>
+    </data>
+    <data name="Feature1Body" xml:space="preserve">
+        <value>Tu logotipo y tu numeración, un código QR bancario que las apps de los bancos europeos pueden escanear y un enlace de pago con tarjeta en cada factura.</value>
+    </data>
+    <data name="Feature1Tag" xml:space="preserve">
+        <value>1 min</value>
+    </data>
+    <data name="Feature2Title" xml:space="preserve">
+        <value>Movimientos bancarios que se concilian</value>
+    </data>
+    <data name="Feature2Body" xml:space="preserve">
+        <value>Se conecta a más de 2.500 bancos europeos mediante open banking y concilia cada pago con su factura.</value>
+    </data>
+    <data name="Feature2Tag" xml:space="preserve">
+        <value>a diario</value>
+    </data>
+    <data name="Feature3Title" xml:space="preserve">
+        <value>Tickets con una foto</value>
+    </data>
+    <data name="Feature3Body" xml:space="preserve">
+        <value>Lee la fecha, el total y el IVA de un ticket en unos dos segundos, y guarda la imagen junto con el asiento.</value>
+    </data>
+    <data name="Feature3Tag" xml:space="preserve">
+        <value>2 s</value>
+    </data>
+    <data name="Feature4Title" xml:space="preserve">
+        <value>El IVA, preparado</value>
+    </data>
+    <data name="Feature4Body" xml:space="preserve">
+        <value>Un borrador de declaración para cada periodo de IVA, con la factura o el ticket que respalda cada cifra. La presentas tú o tu gestor.</value>
+    </data>
+    <data name="Feature4Tag" xml:space="preserve">
+        <value>cada periodo</value>
+    </data>
+    <data name="Feature5Title" xml:space="preserve">
+        <value>Recordatorios educados</value>
+    </data>
+    <data name="Feature5Body" xml:space="preserve">
+        <value>Un recordatorio amable tres días después del vencimiento y uno más firme a los catorce. O ninguno, si lo prefieres.</value>
+    </data>
+    <data name="Feature5Tag" xml:space="preserve">
+        <value>automático</value>
+    </data>
+    <data name="Feature6Title" xml:space="preserve">
+        <value>Tu gestor, invitado</value>
+    </data>
+    <data name="Feature6Body" xml:space="preserve">
+        <value>Acceso de solo lectura para tu gestor, gratis en todos los planes de pago, con exportaciones en los formatos que ya usa.</value>
+    </data>
+    <data name="Feature6Tag" xml:space="preserve">
+        <value>gratis</value>
+    </data>
+    <data name="ReceiptTotal" xml:space="preserve">
+        <value>Papeleo que te queda cada mes</value>
+    </data>
+    <data name="ReceiptTotalValue" xml:space="preserve">
+        <value>aprox. 1 h</value>
+    </data>
+    <data name="VoicesEyebrow" xml:space="preserve">
+        <value>Autónomos en Sumwise</value>
+    </data>
+    <data name="VoicesTitle" xml:space="preserve">
+        <value>Menos domingos dedicados al papeleo</value>
+    </data>
+    <data name="Voice1Trade" xml:space="preserve">
+        <value>Traductora · Oporto</value>
+    </data>
+    <data name="Voice1Quote" xml:space="preserve">
+        <value>Antes la declaración del IVA me llevaba un domingo entero. Ahora el borrador está listo cuando acaba el trimestre, y mi gestor lo revisa en diez minutos.</value>
+    </data>
+    <data name="Voice1Name" xml:space="preserve">
+        <value>Inês Carvalho</value>
+    </data>
+    <data name="Voice2Trade" xml:space="preserve">
+        <value>Fotógrafo · Cracovia</value>
+    </data>
+    <data name="Voice2Quote" xml:space="preserve">
+        <value>Los clientes pagan más rápido desde que cada factura lleva el código QR bancario. Ahora casi todos pagan en menos de una semana.</value>
+    </data>
+    <data name="Voice2Name" xml:space="preserve">
+        <value>Tomasz Wójcik</value>
+    </data>
+    <data name="Voice3Trade" xml:space="preserve">
+        <value>Diseñadora UX · Gante</value>
+    </data>
+    <data name="Voice3Quote" xml:space="preserve">
+        <value>Hago una foto a los tickets en el mostrador y me olvido de ellos. Al cerrar el año no había ninguna caja de zapatos que ordenar, por primera vez en nueve años.</value>
+    </data>
+    <data name="Voice3Name" xml:space="preserve">
+        <value>Lotte Peeters</value>
+    </data>
+    <data name="SecurityEyebrow" xml:space="preserve">
+        <value>Seguridad</value>
+    </data>
+    <data name="SecurityTitle" xml:space="preserve">
+        <value>Una seguridad que puedes explicarle a tu gestor</value>
+    </data>
+    <data name="SecurityLede" xml:space="preserve">
+        <value>Dónde están tus datos, quién puede abrirlos y cuánto tiempo se guardan, en palabras sencillas.</value>
+    </data>
+    <data name="SecurityResidency" xml:space="preserve">
+        <value>Almacenados en Viena y Fráncfort</value>
+    </data>
+    <data name="Security1Title" xml:space="preserve">
+        <value>Cifrado en tránsito y en reposo</value>
+    </data>
+    <data name="Security1Body" xml:space="preserve">
+        <value>TLS 1.3 entre tu dispositivo y nosotros, AES-256 para todo lo que almacenamos y copias de seguridad cifradas del mismo modo.</value>
+    </data>
+    <data name="Security2Title" xml:space="preserve">
+        <value>Se queda en la UE</value>
+    </data>
+    <data name="Security2Body" xml:space="preserve">
+        <value>Tu contabilidad se almacena en centros de datos de Viena y Fráncfort y nunca sale de la Unión Europea.</value>
+    </data>
+    <data name="Security3Title" xml:space="preserve">
+        <value>Inicio de sesión en dos pasos</value>
+    </data>
+    <data name="Security3Body" xml:space="preserve">
+        <value>Con una app de autenticación o una clave de acceso. Tú decides qué dispositivos mantienen la sesión iniciada.</value>
+    </data>
+    <data name="Security4Title" xml:space="preserve">
+        <value>Se conserva el tiempo que exige la ley</value>
+    </data>
+    <data name="Security4Body" xml:space="preserve">
+        <value>Diez años por defecto, el plazo más largo que exige cualquiera de nuestros países. Exporta todo cuando quieras.</value>
+    </data>
+    <data name="SecuritySample" xml:space="preserve">
+        <value>Texto de ejemplo. Describe aquí tu propia configuración, y solo lo que podrías demostrar ante un auditor.</value>
+    </data>
+    <data name="PlansTeaserTitle" xml:space="preserve">
+        <value>Gratis para empezar, 9 € cuando lo necesites todo</value>
+    </data>
+    <data name="PlansTeaserBody" xml:space="preserve">
+        <value>Precios al mes, sin IVA. Todos los planes de pago incluyen una garantía de devolución de 30 días, y puedes cancelar cualquier mes.</value>
+    </data>
+    <data name="PlansTeaserCta" xml:space="preserve">
+        <value>Comparar los planes</value>
+    </data>
+    <data name="PlanFree" xml:space="preserve">
+        <value>Gratis</value>
+    </data>
+    <data name="PlanSolo" xml:space="preserve">
+        <value>Solo</value>
+    </data>
+    <data name="PlanStudio" xml:space="preserve">
+        <value>Studio</value>
+    </data>
+    <data name="PlanCompany" xml:space="preserve">
+        <value>Company</value>
+    </data>
+    <data name="TeaserFreePrice" xml:space="preserve">
+        <value>0 €</value>
+    </data>
+    <data name="TeaserFreeNote" xml:space="preserve">
+        <value>3 facturas al mes</value>
+    </data>
+    <data name="TeaserSoloPrice" xml:space="preserve">
+        <value>9 €</value>
+    </data>
+    <data name="TeaserSoloNote" xml:space="preserve">
+        <value>Para un autónomo</value>
+    </data>
+    <data name="TeaserStudioPrice" xml:space="preserve">
+        <value>19 €</value>
+    </data>
+    <data name="TeaserStudioNote" xml:space="preserve">
+        <value>Hasta 3 personas</value>
+    </data>
+    <data name="TeaserCompanyPrice" xml:space="preserve">
+        <value>39 €</value>
+    </data>
+    <data name="TeaserCompanyNote" xml:space="preserve">
+        <value>Hasta 10 personas</value>
+    </data>
+    <data name="PricingPageTitle" xml:space="preserve">
+        <value>Precios | Sumwise</value>
+    </data>
+    <data name="PricingDescription" xml:space="preserve">
+        <value>Sumwise es gratis para 3 facturas al mes. Solo cuesta 9 €, Studio 19 € y Company 39 € al mes, con o sin el IVA de tu país, y con una garantía de devolución de 30 días.</value>
+    </data>
+    <data name="PricingTitle" xml:space="preserve">
+        <value>Planes para una persona o un equipo pequeño, con o sin IVA</value>
+    </data>
+    <data name="PricingLede" xml:space="preserve">
+        <value>Empieza gratis con tres facturas al mes. Los planes de pago se facturan mensualmente, se pueden cancelar cualquier mes e incluyen una garantía de devolución de 30 días.</value>
+    </data>
+    <data name="PlansTitle" xml:space="preserve">
+        <value>Planes</value>
+    </data>
+    <data name="CountryLabel" xml:space="preserve">
+        <value>¿Dónde está tu negocio?</value>
+    </data>
+    <data name="VatToggle" xml:space="preserve">
+        <value>Mostrar precios con IVA</value>
+    </data>
+    <data name="VatRateNote" xml:space="preserve">
+        <value>{0}: IVA del {1} %, precios en {2}.</value>
+    </data>
+    <data name="CountryAT" xml:space="preserve">
+        <value>Austria</value>
+    </data>
+    <data name="CountryBE" xml:space="preserve">
+        <value>Bélgica</value>
+    </data>
+    <data name="CountryFR" xml:space="preserve">
+        <value>Francia</value>
+    </data>
+    <data name="CountryDE" xml:space="preserve">
+        <value>Alemania</value>
+    </data>
+    <data name="CountryIE" xml:space="preserve">
+        <value>Irlanda</value>
+    </data>
+    <data name="CountryIT" xml:space="preserve">
+        <value>Italia</value>
+    </data>
+    <data name="CountryNL" xml:space="preserve">
+        <value>Países Bajos</value>
+    </data>
+    <data name="CountryPL" xml:space="preserve">
+        <value>Polonia</value>
+    </data>
+    <data name="CountryPT" xml:space="preserve">
+        <value>Portugal</value>
+    </data>
+    <data name="CountryES" xml:space="preserve">
+        <value>España</value>
+    </data>
+    <data name="CountrySE" xml:space="preserve">
+        <value>Suecia</value>
+    </data>
+    <data name="CountryCH" xml:space="preserve">
+        <value>Suiza</value>
+    </data>
+    <data name="CountryGB" xml:space="preserve">
+        <value>Reino Unido</value>
+    </data>
+    <data name="CurrencyEUR" xml:space="preserve">
+        <value>euros</value>
+    </data>
+    <data name="CurrencyGBP" xml:space="preserve">
+        <value>libras esterlinas</value>
+    </data>
+    <data name="CurrencyCHF" xml:space="preserve">
+        <value>francos suizos</value>
+    </data>
+    <data name="CurrencyPLN" xml:space="preserve">
+        <value>eslotis</value>
+    </data>
+    <data name="CurrencySEK" xml:space="preserve">
+        <value>coronas suecas</value>
+    </data>
+    <data name="PlanPopular" xml:space="preserve">
+        <value>Lo elige la mayoría de los autónomos</value>
+    </data>
+    <data name="PerMonth" xml:space="preserve">
+        <value>al mes</value>
+    </data>
+    <data name="PlanFreeForever" xml:space="preserve">
+        <value>Sin tarjeta y sin límite de tiempo.</value>
+    </data>
+    <data name="PriceWithVat" xml:space="preserve">
+        <value>IVA del {0} % incluido. {1} sin IVA.</value>
+    </data>
+    <data name="PriceWithoutVat" xml:space="preserve">
+        <value>Sin IVA. {0} con IVA del {1} %.</value>
+    </data>
+    <data name="PlanChoose" xml:space="preserve">
+        <value>Elegir {0}</value>
+    </data>
+    <data name="PlanFreeSummary" xml:space="preserve">
+        <value>Para probar Sumwise, o para un proyecto paralelo con pocos clientes.</value>
+    </data>
+    <data name="PlanFreeFeature1" xml:space="preserve">
+        <value>3 facturas al mes</value>
+    </data>
+    <data name="PlanFreeFeature2" xml:space="preserve">
+        <value>Presupuestos y recordatorios de pago</value>
+    </data>
+    <data name="PlanFreeFeature3" xml:space="preserve">
+        <value>Código QR bancario y enlace de pago con tarjeta</value>
+    </data>
+    <data name="PlanFreeFeature4" xml:space="preserve">
+        <value>Apps web y móvil, 1 persona</value>
+    </data>
+    <data name="PlanSoloSummary" xml:space="preserve">
+        <value>Todo lo que un autónomo necesita para llevar la contabilidad.</value>
+    </data>
+    <data name="PlanSoloFeature1" xml:space="preserve">
+        <value>Facturas y presupuestos ilimitados</value>
+    </data>
+    <data name="PlanSoloFeature2" xml:space="preserve">
+        <value>1 cuenta bancaria, sincronizada a diario</value>
+    </data>
+    <data name="PlanSoloFeature3" xml:space="preserve">
+        <value>Tickets con una foto</value>
+    </data>
+    <data name="PlanSoloFeature4" xml:space="preserve">
+        <value>Un borrador de declaración del IVA en cada periodo</value>
+    </data>
+    <data name="PlanSoloFeature5" xml:space="preserve">
+        <value>Acceso gratuito para tu gestor</value>
+    </data>
+    <data name="PlanStudioSummary" xml:space="preserve">
+        <value>Para un pequeño estudio que comparte el trabajo y el papeleo.</value>
+    </data>
+    <data name="PlanStudioFeature1" xml:space="preserve">
+        <value>Todo lo de Solo</value>
+    </data>
+    <data name="PlanStudioFeature2" xml:space="preserve">
+        <value>Hasta 3 personas</value>
+    </data>
+    <data name="PlanStudioFeature3" xml:space="preserve">
+        <value>3 cuentas bancarias</value>
+    </data>
+    <data name="PlanStudioFeature4" xml:space="preserve">
+        <value>Facturas periódicas</value>
+    </data>
+    <data name="PlanStudioFeature5" xml:space="preserve">
+        <value>Facturas en cualquier moneda</value>
+    </data>
+    <data name="PlanCompanySummary" xml:space="preserve">
+        <value>Para una pequeña empresa con empleados, varias cuentas y nóminas.</value>
+    </data>
+    <data name="PlanCompanyFeature1" xml:space="preserve">
+        <value>Todo lo de Studio</value>
+    </data>
+    <data name="PlanCompanyFeature2" xml:space="preserve">
+        <value>Hasta 10 personas</value>
+    </data>
+    <data name="PlanCompanyFeature3" xml:space="preserve">
+        <value>Cuentas bancarias ilimitadas</value>
+    </data>
+    <data name="PlanCompanyFeature4" xml:space="preserve">
+        <value>Exportación de nóminas para tu gestor</value>
+    </data>
+    <data name="PlanCompanyFeature5" xml:space="preserve">
+        <value>Soporte telefónico</value>
+    </data>
+    <data name="PricingNote" xml:space="preserve">
+        <value>Fijamos un precio para cada moneda, así que no cambia con los tipos de cambio. El IVA que se muestra es el tipo general de tu país. Si tu negocio tiene NIF-IVA en un país de la UE distinto de Austria, no nos pagas IVA: se aplica la inversión del sujeto pasivo.</value>
+    </data>
+    <data name="GuaranteeSealDays" xml:space="preserve">
+        <value>días de garantía de devolución</value>
+    </data>
+    <data name="GuaranteeTitle" xml:space="preserve">
+        <value>30 días para cambiar de opinión</value>
+    </data>
+    <data name="GuaranteeBody" xml:space="preserve">
+        <value>Si Sumwise no es para ti, escríbenos en los 30 días siguientes a tu primer pago y te lo devolvemos íntegro.</value>
+    </data>
+    <data name="Guarantee1" xml:space="preserve">
+        <value>Sin formularios que rellenar y sin preguntas sobre el motivo.</value>
+    </data>
+    <data name="Guarantee2" xml:space="preserve">
+        <value>El reembolso llega a tu tarjeta o a tu cuenta en un plazo de 5 días laborables.</value>
+    </data>
+    <data name="Guarantee3" xml:space="preserve">
+        <value>Tu contabilidad sigue siendo tuya: expórtala antes de irte.</value>
+    </data>
+    <data name="BillingEyebrow" xml:space="preserve">
+        <value>Facturación</value>
+    </data>
+    <data name="BillingTitle" xml:space="preserve">
+        <value>Preguntas sobre el pago</value>
+    </data>
+    <data name="BillingLede" xml:space="preserve">
+        <value>El asistente de esta página responde a todo lo demás. Puede explicarte cómo funciona Sumwise, pero no da asesoramiento fiscal.</value>
+    </data>
+    <data name="BillingFaq1Question" xml:space="preserve">
+        <value>¿El plan Gratis es gratis de verdad?</value>
+    </data>
+    <data name="BillingFaq1Answer" xml:space="preserve">
+        <value>Sí. Tres facturas al mes, presupuestos y recordatorios de pago, sin tarjeta y sin límite de tiempo. Pásate a un plan de pago cuando necesites más.</value>
+    </data>
+    <data name="BillingFaq2Question" xml:space="preserve">
+        <value>¿Añadís el IVA al precio?</value>
+    </data>
+    <data name="BillingFaq2Answer" xml:space="preserve">
+        <value>Los precios se muestran sin IVA a menos que lo actives. Cobramos el IVA al tipo general de tu país. Las empresas con NIF-IVA de otro país de la UE no pagan IVA gracias a la inversión del sujeto pasivo; las empresas austriacas pagan un 20 %.</value>
+    </data>
+    <data name="BillingFaq3Question" xml:space="preserve">
+        <value>¿Puedo cambiar o cancelar mi plan?</value>
+    </data>
+    <data name="BillingFaq3Answer" xml:space="preserve">
+        <value>Cuando quieras, en Ajustes. Una mejora de plan empieza al momento y solo pagas la diferencia del resto del mes. Un cambio a un plan inferior o una cancelación se aplica al final del mes.</value>
+    </data>
+    <data name="BillingFaq4Question" xml:space="preserve">
+        <value>¿Cómo funciona la garantía de devolución?</value>
+    </data>
+    <data name="BillingFaq4Answer" xml:space="preserve">
+        <value>Escribe a hello@sumwise.example en los 30 días siguientes a tu primer pago. Te devolvemos el importe íntegro en la tarjeta o la cuenta con la que pagaste, en un plazo de 5 días laborables.</value>
+    </data>
+    <data name="BillingFaq5Question" xml:space="preserve">
+        <value>¿Qué pasa con mi contabilidad si me voy?</value>
+    </data>
+    <data name="BillingFaq5Answer" xml:space="preserve">
+        <value>Es tuya. Exporta todo en PDF y CSV cuando quieras. Después de cancelar, tu cuenta sigue disponible en modo lectura durante 12 meses, y luego la eliminamos.</value>
+    </data>
+    <data name="BillingFaq6Question" xml:space="preserve">
+        <value>¿Recibo una factura de mi suscripción?</value>
+    </data>
+    <data name="BillingFaq6Answer" xml:space="preserve">
+        <value>Cada mes, por correo y en Ajustes. Hecha con Sumwise, por supuesto.</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>Acerca de Sumwise</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Sumwise nació en Viena en 2021, de la mano de una asesora fiscal y un desarrollador autónomo. Hoy trabajan en él 31 personas, para unos 48.000 autónomos y pequeñas empresas.</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>Creamos software de facturación y contabilidad para quienes prefieren dedicarse a su verdadero trabajo. Somos 31, en Viena, para unos 48.000 autónomos y pequeñas empresas.</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>Una asesora fiscal y un autónomo</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>Clara Weninger trabajó once años como asesora fiscal en Viena. Cada primavera, sus clientes autónomos llegaban con la misma caja de zapatos llena de tickets y la misma disculpa.</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>En 2021 fundó Sumwise con Jonas Petrović, desarrollador autónomo y uno de esos clientes. Su idea era sencilla: si las facturas, los pagos y los tickets ya estuvieran en un mismo sitio, la contabilidad se haría casi sola, y un gestor podría revisar en lugar de teclear.</value>
+    </data>
+    <data name="StoryQuote" xml:space="preserve">
+        <value>No damos asesoramiento fiscal, y nunca lo haremos. Nosotros tecleamos, para que tú y tu gestor podáis pensar.</value>
+    </data>
+    <data name="StoryQuoteBy" xml:space="preserve">
+        <value>Clara Weninger, cofundadora</value>
+    </data>
+    <data name="PromisesTitle" xml:space="preserve">
+        <value>Tres cosas que prometemos</value>
+    </data>
+    <data name="Promise1Title" xml:space="preserve">
+        <value>Tu contabilidad es tuya</value>
+    </data>
+    <data name="Promise1Body" xml:space="preserve">
+        <value>Exporta todo, cuando quieras, en formatos que cualquier gestor puede abrir. Dejarnos lleva cinco minutos.</value>
+    </data>
+    <data name="Promise2Title" xml:space="preserve">
+        <value>Nada de asesoramiento fiscal encubierto</value>
+    </data>
+    <data name="Promise2Body" xml:space="preserve">
+        <value>Sumwise prepara las cifras y muestra de dónde sale cada una. Las decisiones las tomáis tú y tu gestor.</value>
+    </data>
+    <data name="Promise3Title" xml:space="preserve">
+        <value>Precios que no suben a escondidas</value>
+    </data>
+    <data name="Promise3Body" xml:space="preserve">
+        <value>Anunciamos cualquier cambio de precio con 60 días de antelación, por correo, y nunca cambiamos el precio de un mes que ya has pagado.</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>Algunas de las personas que hay detrás</value>
+    </data>
+    <data name="Team1Name" xml:space="preserve">
+        <value>Clara Weninger</value>
+    </data>
+    <data name="Team1Role" xml:space="preserve">
+        <value>Cofundadora y CEO, antes asesora fiscal</value>
+    </data>
+    <data name="Team2Name" xml:space="preserve">
+        <value>Jonas Petrović</value>
+    </data>
+    <data name="Team2Role" xml:space="preserve">
+        <value>Cofundador y CTO</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Aylin Demir</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>Responsable de soporte</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Mattias Lund</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>Diseñador de producto</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>Escríbenos</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>Preguntas sobre tu cuenta, los planes o el trabajo con tu gestor: te responde una persona en un día laborable.</value>
+    </data>
+    <data name="ContactHours" xml:space="preserve">
+        <value>De lunes a viernes, de 08:00 a 18:00 (hora de Viena), por correo y chat. Soporte telefónico en el plan Company.</value>
+    </data>
+    <data name="CompanyTitle" xml:space="preserve">
+        <value>Datos de la empresa</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>Esta página no está en los libros</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>Hemos repasado todos los libros de cuentas y no la encontramos. Puede que se haya movido o que la dirección tenga una errata.</value>
+    </data>
+    <data name="NotFoundStamp" xml:space="preserve">
+        <value>EXTRAVIADA</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>Software financiero</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>Facturación y contabilidad para autónomos europeos, publicada en la web, iPhone, Android y Windows: una factura que puedes crear y enviar, una calculadora de ahorro y precios con o sin IVA.</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>Creador de facturas en la portada</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>Calculadora de ahorro</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>Precios con o sin IVA</value>
+    </data>
+    <data name="DemoIncludes" xml:space="preserve">
+        <value>Pago en un plazo de 14 días, con código QR bancario y enlace de pago con tarjeta.</value>
+    </data>
+    <data name="DemoHoursUp" xml:space="preserve">
+        <value>Una hora más</value>
+    </data>
+    <data name="DemoHoursDown" xml:space="preserve">
+        <value>Una hora menos</value>
+    </data>
+    <data name="DemoRateUp" xml:space="preserve">
+        <value>Subir la tarifa</value>
+    </data>
+    <data name="DemoRateDown" xml:space="preserve">
+        <value>Bajar la tarifa</value>
+    </data>
+</root>

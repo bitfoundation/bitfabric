@@ -19,7 +19,7 @@ public class NotAuthorizedUITests : AppViewPageTest
             //#if (module == "Admin")
             "dashboard",
             //#endif
-            "settings", "pos-dashboard", "buildings", "assistant", "shifts"
+            "settings", "buildings", "assistant", "shifts"
         })
         {
             await OpenWorkbench(page, "?auth=signedout");

@@ -1,0 +1,6 @@
+WebAuthNGetApiVersionNumber
+WebAuthNAuthenticatorMakeCredential
+WebAuthNAuthenticatorGetAssertion
+WebAuthNFreeCredentialAttestation
+WebAuthNFreeAssertion
+WebAuthNGetErrorName

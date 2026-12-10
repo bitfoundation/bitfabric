@@ -123,15 +123,11 @@ public partial class SignInPanel
 
             if (webAuthnAssertion.HasValue)
             {
-                var response = await identityController
-                    .WithQueryIf(AppPlatform.IsBlazorHybrid, "origin", localHttpServer.Origin)
-                    .VerifyWebAuthAndSignIn(
-                        new VerifyWebAuthnAndSignInRequestDto
-                        {
-                            ClientResponse = webAuthnAssertion.Value,
-                            TfaCode = model.TwoFactorCode
-                        },
-                        CurrentCancellationToken);
+                var response = await identityController.VerifyWebAuthAndSignIn(new VerifyWebAuthnAndSignInRequestDto
+                {
+                    ClientResponse = webAuthnAssertion.Value,
+                    TfaCode = model.TwoFactorCode
+                }, CurrentCancellationToken);
 
                 requiresTwoFactor = response.RequiresTwoFactor;
 
@@ -261,14 +257,7 @@ public partial class SignInPanel
         {
             var userIds = await webAuthnService.GetWebAuthnConfiguredUserIds();
 
-            if (AppPlatform.IsBlazorHybrid)
-            {
-                localHttpServer.EnsureStarted();
-            }
-
-            var options = await identityController
-                .WithQueryIf(AppPlatform.IsBlazorHybrid, "origin", localHttpServer.Origin)
-                .GetWebAuthnAssertionOptions(new() { UserIds = userIds }, CurrentCancellationToken);
+            var options = await identityController.GetWebAuthnAssertionOptions(new() { UserIds = userIds }, CurrentCancellationToken);
 
             try
             {
@@ -355,9 +344,7 @@ public partial class SignInPanel
             }
             else
             {
-                await identityController
-                    .WithQueryIf(AppPlatform.IsBlazorHybrid, "origin", localHttpServer.Origin)
-                    .VerifyWebAuthAndSendTwoFactorToken(webAuthnAssertion.Value, CurrentCancellationToken);
+                await identityController.VerifyWebAuthAndSendTwoFactorToken(webAuthnAssertion.Value, CurrentCancellationToken);
             }
 
             SnackBarService.Success(Localizer[nameof(AppStrings.TfaTokenSentMessage)]);

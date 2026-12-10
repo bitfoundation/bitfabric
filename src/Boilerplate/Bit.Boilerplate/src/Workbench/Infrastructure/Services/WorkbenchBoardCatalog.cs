@@ -115,10 +115,11 @@ public static class WorkbenchBoardCatalog
         WorkbenchBoardText.Clear();
     }
 
-    // Three examples come with the project, to show what a board can be; the agents' own boards go next to them. Boards that
-    // changed at the same moment keep the order they are listed in.
+    // How this project ships comes with it, and in the Workbench demo two examples of what a board can be; the agents' own
+    // boards go next to them. Boards that changed at the same moment keep the order they are listed in.
     private static IEnumerable<WorkbenchBoard> Build() =>
     [
+        //#if (workbenchSamples == true)
         new("payments", nameof(WorkbenchStrings.PaymentsBoardTitle), nameof(WorkbenchStrings.PaymentsBoardSummary), BitIconName.PaymentCard, typeof(PaymentsBoard), new(2026, 11, 25), "success", WorkbenchBoardKind.Comparison)
         {
             Versions =
@@ -127,6 +128,7 @@ public static class WorkbenchBoardCatalog
                 new(2, "2026-11-27T23:03:10+01:00", nameof(WorkbenchStrings.PaymentsBoardVersion2))
             ]
         },
+        //#endif
         new("deploy", nameof(WorkbenchStrings.DeployBoardTitle), nameof(WorkbenchStrings.DeployBoardSummary), BitIconName.Rocket, typeof(DeployBoard), new(2026, 11, 25), "primary", WorkbenchBoardKind.HowItWorks)
         {
             Versions =
@@ -135,10 +137,12 @@ public static class WorkbenchBoardCatalog
                 new(2, "2026-12-08T20:00:00+01:00", nameof(WorkbenchStrings.DeployBoardVersion2))
             ]
         },
+        //#if (workbenchSamples == true)
         new("add-building", nameof(WorkbenchStrings.SampleFlowBuildings), nameof(WorkbenchStrings.AddBuildingBoardSummary), BitIconName.Flow, typeof(AddBuildingBoard), new(2026, 11, 25), "info", WorkbenchBoardKind.HowItWorks)
         {
             Versions = [new(1, "2026-11-27T20:46:54+01:00", nameof(WorkbenchStrings.AddBuildingBoardVersion1))]
         },
+        //#endif
         // The guides, in reading order, which their group keeps: what they are and who they are for first, then one per
         // topic, from the data up to the platforms and the public site.
         new(DocsStartBoard.Id, nameof(WorkbenchStrings.DocsStartBoardTitle), nameof(WorkbenchStrings.DocsStartBoardSummary), BitIconName.ReadingMode, typeof(DocsStartBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
@@ -285,7 +289,8 @@ public static class WorkbenchBoardCatalog
             Versions =
             [
                 new(1, "2026-12-05T22:30:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
-                new(2, "2026-12-08T20:00:00+01:00", "Adds the Linux app, Client.Linux: how it builds Client.Maui's files on GTK 4, running it, and what it doesn't have yet.")
+                new(2, "2026-12-10T09:02:00+01:00", "App links: the webcredentials entitlement, and the same files share the domain's passkeys with the apps."),
+                new(3, "2026-12-10T09:12:00+01:00", "Adds the Linux app, Client.Linux: how it builds Client.Maui's files on GTK 4, running it, and what it doesn't have yet.")
             ]
         },
         new("messaging", MessagingFacts.Title, MessagingFacts.Summary, BitIconName.Message, typeof(MessagingBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
@@ -304,12 +309,13 @@ public static class WorkbenchBoardCatalog
                 new(2, "2026-12-08T20:00:00+01:00", "Names the Linux app beside the other native apps.")
             ]
         },
-        new("webauthn", "WebAuthn and passwordless sign-in", "How users sign in with a passkey on the web and in the apps: the credential table, IWebAuthnService, Blazor Hybrid's local server, enrolling, signing in, elevated access, Fido2NetLib and the relying party, stop by stop.", BitIconName.Fingerprint, typeof(WebAuthnBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        new("webauthn", "WebAuthn and passwordless sign-in", "How users sign in with a passkey on the web and in the apps: the credential table, IWebAuthnService, the apps' native passkey apis, your domain's asset links, enrolling, signing in, elevated access, Fido2NetLib and the relying party, stop by stop.", BitIconName.Fingerprint, typeof(WebAuthnBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
             Versions =
             [
                 new(1, "2026-12-05T23:00:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
-                new(2, "2026-12-08T20:00:00+01:00", "Adds the Linux app, which hands a passkey to the default browser, as on Windows and macOS.")
+                new(2, "2026-12-09T22:15:00+01:00", "The apps make passkeys through the platform's own api, for the web app's domain, instead of a browser page on localhost."),
+                new(3, "2026-12-10T09:12:00+01:00", "Adds the Linux app, which offers no passkey: MAUI's Passkeys has no Linux implementation.")
             ]
         },
         //#if (database == "PostgreSQL" || database == "SqlServer")

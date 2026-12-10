@@ -11,6 +11,9 @@
         <StartupObject>Boilerplate.Client.Windows.Program</StartupObject>
         <ApplicationIcon>wwwroot\favicon.ico</ApplicationIcon>
         <NoWarn>$(NoWarn);WFO5001</NoWarn>
+
+        <!-- The P/Invoke CsWin32 generates to call webauthn.dll, for passwordless sign-in with Windows Hello, needs unsafe code. -->
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     </PropertyGroup>
 
     <PropertyGroup Condition="'$(Environment)' != 'Development'">
@@ -40,6 +43,8 @@
         <PackageReference Include="Microsoft.AspNetCore.Components.WebView" />
         <PackageReference Include="Microsoft.Web.WebView2" />
         <PackageReference Include="Velopack" />
+        <!-- Generates the webauthn.dll calls NativeMethods.txt lists, for WindowsWebAuthnService. -->
+        <PackageReference Include="Microsoft.Windows.CsWin32" PrivateAssets="all" />
         <Content Include="..\Boilerplate.Client.Maui\wwwroot\index.html" Link="wwwroot\index.html">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>

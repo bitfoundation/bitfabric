@@ -325,8 +325,9 @@ public static class BlazorHybridFacts
         <key>com.apple.developer.associated-domains</key>
         <array>
             <string>applinks:use-your-web-app-url-here.com</string>
+            <string>webcredentials:use-your-web-app-url-here.com</string>
         </array>
-        """, [3]);
+        """, [3, 4]);
 
     public static readonly GuideExcerpt VersionProps = new(BuildPropsFile, """
         <Version>0.0.1</Version>

@@ -28,6 +28,22 @@ public class NewWorkflowTests
     }
 
     [TestMethod]
+    public async Task TheWorkbenchDemosSamples_Should_ReachDotnetNewWithoutBeingOffered()
+    {
+        var newCommand = CliApp.BuildRootCommand(() => throw new InvalidOperationException()).Subcommands.Single(c => c.Name is "new");
+        Assert.IsFalse(newCommand.Options.Any(o => o.Name is "--workbenchSamples"));
+
+        using var host = new TestHost(HostOs.Linux);
+        GeneratesProjects(host);
+
+        Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--template-package", FakeTemplatePackage(host), "--workbenchSamples", "--yes", "--no-setup", "--no-git", "--no-trust"), host.Output);
+        Assert.DoesNotContain("Workbench samples", host.Output);
+
+        var create = host.Runner.Calls.Single(c => c.Arguments.Take(2).SequenceEqual(["new", "bit-bp"]));
+        Assert.Contains("--workbenchSamples", create.Arguments);
+    }
+
+    [TestMethod]
     public async Task AFolderBitCantWriteTo_Should_GiveWayToSourceReposInTheHomeFolder()
     {
         if (Environment.UserName is "root")

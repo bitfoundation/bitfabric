@@ -1,0 +1,768 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Alder &amp; Salt: ein Hotel mit 32 Zimmern in den Dünen von Amrum</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>Buchen Sie direkt bei Alder &amp; Salt, einem kleinen Hotel am ruhigen Nordende von Amrum: der günstigste Preis für Ihre Reisedaten, Frühstück inklusive, Check-in auf der Fähre und Ihr Zimmerschlüssel auf dem Smartphone.</value>
+    </data>
+    <data name="NavRooms" xml:space="preserve">
+        <value>Zimmer</value>
+    </data>
+    <data name="NavDirect" xml:space="preserve">
+        <value>Direkt buchen</value>
+    </data>
+    <data name="NavApp" xml:space="preserve">
+        <value>Die App</value>
+    </data>
+    <data name="NavReviews" xml:space="preserve">
+        <value>Bewertungen</value>
+    </data>
+    <data name="NavBook" xml:space="preserve">
+        <value>Zimmer buchen</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>Ein Hotel mit 32 Zimmern in den Dünen bei Norddorf, auf der Nordseeinsel Amrum.</value>
+    </data>
+    <data name="FooterStay" xml:space="preserve">
+        <value>Ihr Aufenthalt</value>
+    </data>
+    <data name="FooterRooms" xml:space="preserve">
+        <value>Zimmer und Preise</value>
+    </data>
+    <data name="FooterDirect" xml:space="preserve">
+        <value>Direkt buchen</value>
+    </data>
+    <data name="FooterGettingHere" xml:space="preserve">
+        <value>Anreise</value>
+    </data>
+    <data name="FooterVouchers" xml:space="preserve">
+        <value>Geschenkgutscheine</value>
+    </data>
+    <data name="ChatLabel" xml:space="preserve">
+        <value>Die Rezeption fragen</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>Ab wann ist der Check-in?</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>Darf ich meinen Hund mitbringen?</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>Wie komme ich nach Amrum?</value>
+    </data>
+    <data name="Money" xml:space="preserve">
+        <value>{0} €</value>
+    </data>
+    <data name="HeroPlace" xml:space="preserve">
+        <value>Norddorf, Amrum, an der Nordsee</value>
+    </data>
+    <data name="HeroTitle" xml:space="preserve">
+        <value>Zweiunddreißig Zimmer am ruhigen Ende von Amrum</value>
+    </data>
+    <data name="HeroSceneAlt" xml:space="preserve">
+        <value>Das reetgedeckte Haus des Hotels in den Dünen, dahinter das Meer und der Leuchtturm</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>Ein Hotel in den Dünen hinter einem der breitesten Strände der Nordsee. Buchen Sie in unserer App zum günstigsten Preis, checken Sie auf der Fähre ein und lassen Sie Ihr Smartphone die Tür öffnen.</value>
+    </data>
+    <data name="HeroPromise" xml:space="preserve">
+        <value>Bestpreis-Versprechen: Buchen Sie direkt, und Sie zahlen den günstigsten Preis für Ihre Reisedaten, Frühstück für zwei inklusive.</value>
+    </data>
+    <data name="DemoCaption" xml:space="preserve">
+        <value>Der Aufenthaltsplaner aus der App. Probieren Sie Ihre Reisedaten aus.</value>
+    </data>
+    <data name="DemoBadge" xml:space="preserve">
+        <value>Direktpreis</value>
+    </data>
+    <data name="DemoTitle" xml:space="preserve">
+        <value>Planen Sie Ihren Aufenthalt</value>
+    </data>
+    <data name="DemoDates" xml:space="preserve">
+        <value>Ihre Reisedaten</value>
+    </data>
+    <data name="DemoDatesPlaceholder" xml:space="preserve">
+        <value>Anreise und Abreise</value>
+    </data>
+    <data name="DemoDateFormat" xml:space="preserve">
+        <value>ddd, d. MMM</value>
+    </data>
+    <data name="DemoRangeFormat" xml:space="preserve">
+        <value>{0} bis {1}</value>
+    </data>
+    <data name="DemoCalendar" xml:space="preserve">
+        <value>Reisedaten wählen</value>
+    </data>
+    <data name="DemoPrevMonth" xml:space="preserve">
+        <value>Vorheriger Monat</value>
+    </data>
+    <data name="DemoNextMonth" xml:space="preserve">
+        <value>Nächster Monat</value>
+    </data>
+    <data name="DemoChangeMonth" xml:space="preserve">
+        <value>{0}, Monat ändern</value>
+    </data>
+    <data name="DemoSelectedDates" xml:space="preserve">
+        <value>Ihre Reisedaten: {0}</value>
+    </data>
+    <data name="DemoRoom" xml:space="preserve">
+        <value>Zimmer</value>
+    </data>
+    <data name="DemoFrom" xml:space="preserve">
+        <value>ab {0}</value>
+    </data>
+    <data name="DemoNights" xml:space="preserve">
+        <value>{0} Nächte, {1}</value>
+    </data>
+    <data name="DemoOneNight" xml:space="preserve">
+        <value>Eine Nacht, {0}</value>
+    </data>
+    <data name="DemoPerNight" xml:space="preserve">
+        <value>{0} pro Nacht, Frühstück für zwei inklusive</value>
+    </data>
+    <data name="DemoPickDates" xml:space="preserve">
+        <value>Wählen Sie Ihr An- und Abreisedatum.</value>
+    </data>
+    <data name="DemoPerk1" xml:space="preserve">
+        <value>Frühstück für zwei, jeden Morgen</value>
+    </data>
+    <data name="DemoPerk2" xml:space="preserve">
+        <value>Später Check-out bis 13:00 Uhr</value>
+    </data>
+    <data name="DemoPerk3" xml:space="preserve">
+        <value>Kostenlose Stornierung bis 3 Tage vorher</value>
+    </data>
+    <data name="DemoCheck" xml:space="preserve">
+        <value>Verfügbarkeit prüfen</value>
+    </data>
+    <data name="DemoAvailable" xml:space="preserve">
+        <value>{0}: noch {1} frei für Ihre Reisedaten. Wir reservieren Ihnen 15 Minuten lang ein Zimmer, während Sie die Buchung in der App abschließen.</value>
+    </data>
+    <data name="RoomDuneName" xml:space="preserve">
+        <value>Dünenzimmer</value>
+    </data>
+    <data name="RoomSeaName" xml:space="preserve">
+        <value>Meerzimmer</value>
+    </data>
+    <data name="RoomLoftName" xml:space="preserve">
+        <value>Laternen-Loft</value>
+    </data>
+    <data name="RoomSuiteName" xml:space="preserve">
+        <value>Salz-Suite</value>
+    </data>
+    <data name="RoomDuneBody" xml:space="preserve">
+        <value>Unsere ruhigsten Zimmer, auf der Dünenseite. Ein Fensterplatz zum Lesen, ein Bett aus Erlenholz und das Rauschen des Windes im Strandhafer.</value>
+    </data>
+    <data name="RoomSeaBody" xml:space="preserve">
+        <value>Ein Balkon nach Westen, über die Dünen aufs Meer, mit dem Leuchtturm am Ende des Strandes. Der beste Platz der Insel für den Sonnenuntergang.</value>
+    </data>
+    <data name="RoomLoftBody" xml:space="preserve">
+        <value>Zwei Etagen unter dem Reetdach: unten ein Sofa und ein Doppelbett, oben eine Schlafgalerie mit zwei Einzelbetten und ein Dachfenster für die Sterne. Für Familien und Freunde.</value>
+    </data>
+    <data name="RoomSuiteBody" xml:space="preserve">
+        <value>Unsere beiden Ecksuiten: eine Badewanne am Fenster, eine eigene Sauna und das Meer auf zwei Seiten.</value>
+    </data>
+    <data name="RoomDuneBed" xml:space="preserve">
+        <value>Queensize-Bett</value>
+    </data>
+    <data name="RoomSeaBed" xml:space="preserve">
+        <value>Kingsize-Bett</value>
+    </data>
+    <data name="RoomLoftBed" xml:space="preserve">
+        <value>Ein Doppelbett und zwei Einzelbetten</value>
+    </data>
+    <data name="RoomSuiteBed" xml:space="preserve">
+        <value>Kingsize-Bett</value>
+    </data>
+    <data name="RoomDuneView" xml:space="preserve">
+        <value>Dünenblick</value>
+    </data>
+    <data name="RoomSeaView" xml:space="preserve">
+        <value>Meerblick und Balkon</value>
+    </data>
+    <data name="RoomLoftView" xml:space="preserve">
+        <value>Dachfenster und Dünenblick</value>
+    </data>
+    <data name="RoomSuiteView" xml:space="preserve">
+        <value>Meerblick auf zwei Seiten</value>
+    </data>
+    <data name="RoomSize" xml:space="preserve">
+        <value>{0} m²</value>
+    </data>
+    <data name="RoomCount" xml:space="preserve">
+        <value>{0} Zimmer dieser Art</value>
+    </data>
+    <data name="RoomFactSize" xml:space="preserve">
+        <value>Größe</value>
+    </data>
+    <data name="RoomFactBed" xml:space="preserve">
+        <value>Betten</value>
+    </data>
+    <data name="RoomFactView" xml:space="preserve">
+        <value>Aussicht</value>
+    </data>
+    <data name="RoomFactSleeps" xml:space="preserve">
+        <value>Personen</value>
+    </data>
+    <data name="RoomRate" xml:space="preserve">
+        <value>Ab {0} pro Nacht, Frühstück für zwei inklusive</value>
+    </data>
+    <data name="RoomBook" xml:space="preserve">
+        <value>Reisedaten prüfen</value>
+    </data>
+    <data name="RoomSceneAlt" xml:space="preserve">
+        <value>Zeichnung: {0}</value>
+    </data>
+    <data name="DirectKicker" xml:space="preserve">
+        <value>Direkt buchen</value>
+    </data>
+    <data name="DirectTitle" xml:space="preserve">
+        <value>Buchen Sie bei uns, nicht über ein Buchungsportal</value>
+    </data>
+    <data name="DirectLede" xml:space="preserve">
+        <value>Buchungsportale behalten bis zu einem Fünftel des Preises jedes Zimmers ein. Wenn Sie bei uns buchen, fließt dieses Geld stattdessen in Ihren Aufenthalt.</value>
+    </data>
+    <data name="DirectColUs" xml:space="preserve">
+        <value>Direkt gebucht</value>
+    </data>
+    <data name="DirectColThem" xml:space="preserve">
+        <value>Buchungsportale</value>
+    </data>
+    <data name="DirectRow1" xml:space="preserve">
+        <value>Preis</value>
+    </data>
+    <data name="DirectRow1Us" xml:space="preserve">
+        <value>Der günstigste Preis für Ihre Reisedaten</value>
+    </data>
+    <data name="DirectRow1Them" xml:space="preserve">
+        <value>Meist höher</value>
+    </data>
+    <data name="DirectRow2" xml:space="preserve">
+        <value>Frühstück für zwei</value>
+    </data>
+    <data name="DirectRow2Us" xml:space="preserve">
+        <value>Inklusive</value>
+    </data>
+    <data name="DirectRow2Them" xml:space="preserve">
+        <value>24 € pro Person</value>
+    </data>
+    <data name="DirectRow3" xml:space="preserve">
+        <value>Check-out</value>
+    </data>
+    <data name="DirectRow3Us" xml:space="preserve">
+        <value>13:00 Uhr</value>
+    </data>
+    <data name="DirectRow3Them" xml:space="preserve">
+        <value>11:00 Uhr</value>
+    </data>
+    <data name="DirectRow4" xml:space="preserve">
+        <value>Kostenlose Stornierung</value>
+    </data>
+    <data name="DirectRow4Us" xml:space="preserve">
+        <value>Bis 3 Tage vorher</value>
+    </data>
+    <data name="DirectRow4Them" xml:space="preserve">
+        <value>Je nach Portal</value>
+    </data>
+    <data name="DirectRow5" xml:space="preserve">
+        <value>Ihr Zimmer</value>
+    </data>
+    <data name="DirectRow5Us" xml:space="preserve">
+        <value>In der App selbst wählen</value>
+    </data>
+    <data name="DirectRow5Them" xml:space="preserve">
+        <value>Bei Ankunft zugeteilt</value>
+    </data>
+    <data name="DirectRow6" xml:space="preserve">
+        <value>Bei Ankunft</value>
+    </data>
+    <data name="DirectRow6Us" xml:space="preserve">
+        <value>Eine Flasche Amrumer Sanddornsaft</value>
+    </data>
+    <data name="DirectRow6Them" xml:space="preserve">
+        <value>Nichts extra</value>
+    </data>
+    <data name="PromiseTitle" xml:space="preserve">
+        <value>Unser Bestpreis-Versprechen</value>
+    </data>
+    <data name="PromiseBody" xml:space="preserve">
+        <value>Sie haben innerhalb von 24 Stunden nach Ihrer Buchung bei uns dasselbe Zimmer für dieselben Daten günstiger gefunden? Schicken Sie uns den Link. Wir gleichen den Preis an und ziehen weitere 10 % ab.</value>
+    </data>
+    <data name="RoomsKicker" xml:space="preserve">
+        <value>Zimmer</value>
+    </data>
+    <data name="RoomsTitle" xml:space="preserve">
+        <value>Vier Zimmerarten, alle mit Blick auf die Dünen oder das Meer</value>
+    </data>
+    <data name="RoomsCta" xml:space="preserve">
+        <value>Zimmer und Preise</value>
+    </data>
+    <data name="AppKicker" xml:space="preserve">
+        <value>Die App</value>
+    </data>
+    <data name="AppTitle" xml:space="preserve">
+        <value>Ihr Aufenthalt, von der Fähre bis zum letzten Frühstück</value>
+    </data>
+    <data name="App1Title" xml:space="preserve">
+        <value>Check-in auf der Fähre</value>
+    </data>
+    <data name="App1Body" xml:space="preserve">
+        <value>Füllen Sie das Formular auf der Überfahrt aus. Wenn die Fähre in Wittdün anlegt, steht Ihre Zimmernummer auf Ihrem Smartphone, und unser Fahrer wartet am Anleger.</value>
+    </data>
+    <data name="App2Title" xml:space="preserve">
+        <value>Ihr Smartphone ist der Schlüssel</value>
+    </data>
+    <data name="App2Body" xml:space="preserve">
+        <value>Die App öffnet Ihr Zimmer, die Sauna und den Fahrradschuppen. Sie funktioniert auch ohne Empfang, und Ihre Reisebegleitung kann ebenfalls einen Schlüssel bekommen.</value>
+    </data>
+    <data name="App3Title" xml:space="preserve">
+        <value>Die Rezeption, per Nachricht</value>
+    </data>
+    <data name="App3Body" xml:space="preserve">
+        <value>Ein Tisch zum Abendessen, eine spätere Fähre, mehr Handtücher: Schreiben Sie uns zwischen 7:00 und 23:00 Uhr in der App, und ein Mensch antwortet.</value>
+    </data>
+    <data name="App4Title" xml:space="preserve">
+        <value>Die Insel, von Menschen, die hier leben</value>
+    </data>
+    <data name="App4Body" xml:space="preserve">
+        <value>Unser Amrum-Guide: die Gezeiten für die geführte Wattwanderung nach Föhr, die Öffnungszeiten des Leuchtturms, die Bäckerei in Nebel und wo die Seehunde liegen.</value>
+    </data>
+    <data name="StoriesKicker" xml:space="preserve">
+        <value>Gäste</value>
+    </data>
+    <data name="StoriesTitle" xml:space="preserve">
+        <value>Was Gäste uns nach ihrer Abreise geschrieben haben</value>
+    </data>
+    <data name="Story1Quote" xml:space="preserve">
+        <value>Wir kamen für drei Nächte und blieben sechs. Der Balkon des Meerzimmers zeigt zum Sonnenuntergang, das Brot beim Frühstück ist noch warm, und niemand hat uns je zur Eile gedrängt.</value>
+    </data>
+    <data name="Story1Name" xml:space="preserve">
+        <value>Lena und Tom</value>
+    </data>
+    <data name="Story1Detail" xml:space="preserve">
+        <value>Hamburg, Meerzimmer im September</value>
+    </data>
+    <data name="Story2Quote" xml:space="preserve">
+        <value>Mit zwei Kindern und einem Hund war das Laternen-Loft perfekt: Die Kinder schliefen oben auf der Galerie, wir hatten das Sofa und das Dachfenster. In der App standen die Gezeiten für die Wattwanderung.</value>
+    </data>
+    <data name="Story2Name" xml:space="preserve">
+        <value>Aylin K.</value>
+    </data>
+    <data name="Story2Detail" xml:space="preserve">
+        <value>Köln, Laternen-Loft im Juli</value>
+    </data>
+    <data name="Story3Quote" xml:space="preserve">
+        <value>Ich habe auf der Fähre eingecheckt und bin direkt in mein Zimmer gegangen. Die Sauna in den Dünen in der Abenddämmerung ist die schönste Stunde meines Jahres.</value>
+    </data>
+    <data name="Story3Name" xml:space="preserve">
+        <value>Mikkel S.</value>
+    </data>
+    <data name="Story3Detail" xml:space="preserve">
+        <value>Kopenhagen, Dünenzimmer im Februar</value>
+    </data>
+    <data name="ReviewsKicker" xml:space="preserve">
+        <value>Bewertungen</value>
+    </data>
+    <data name="ReviewsTitle" xml:space="preserve">
+        <value>Bewertet von den Menschen, die hier waren</value>
+    </data>
+    <data name="TripLabel" xml:space="preserve">
+        <value>Ausgezeichnet auf Tripadvisor</value>
+    </data>
+    <data name="TripCount" xml:space="preserve">
+        <value>{0} Bewertungen</value>
+    </data>
+    <data name="TripStarsAlt" xml:space="preserve">
+        <value>Mit {0} von 5 auf Tripadvisor bewertet</value>
+    </data>
+    <data name="TripLink" xml:space="preserve">
+        <value>Die Bewertungen auf Tripadvisor lesen</value>
+    </data>
+    <data name="TripLocation" xml:space="preserve">
+        <value>Lage</value>
+    </data>
+    <data name="TripRooms" xml:space="preserve">
+        <value>Zimmer</value>
+    </data>
+    <data name="TripService" xml:space="preserve">
+        <value>Service</value>
+    </data>
+    <data name="TripValue" xml:space="preserve">
+        <value>Preis-Leistung</value>
+    </data>
+    <data name="TripCleanliness" xml:space="preserve">
+        <value>Sauberkeit</value>
+    </data>
+    <data name="TripSleep" xml:space="preserve">
+        <value>Schlafqualität</value>
+    </data>
+    <data name="AwardsTitle" xml:space="preserve">
+        <value>Auszeichnungen</value>
+    </data>
+    <data name="Award1" xml:space="preserve">
+        <value>Kleines Hotel des Jahres, Nordseeküste</value>
+    </data>
+    <data name="Award1By" xml:space="preserve">
+        <value>Coast &amp; Quiet Guide</value>
+    </data>
+    <data name="Award2" xml:space="preserve">
+        <value>Frühstück des Jahres</value>
+    </data>
+    <data name="Award2By" xml:space="preserve">
+        <value>Nordic Table Awards</value>
+    </data>
+    <data name="Award3" xml:space="preserve">
+        <value>Eines von zwölf Inselhotels, die man kennen sollte</value>
+    </data>
+    <data name="Award3By" xml:space="preserve">
+        <value>Slow Stay List</value>
+    </data>
+    <data name="AwardsNote" xml:space="preserve">
+        <value>Beispielauszeichnungen. Ersetzen Sie sie durch Ihre eigenen.</value>
+    </data>
+    <data name="FaqKicker" xml:space="preserve">
+        <value>Fragen</value>
+    </data>
+    <data name="FaqTitle" xml:space="preserve">
+        <value>Vor Ihrer Reise</value>
+    </data>
+    <data name="Faq1Question" xml:space="preserve">
+        <value>Wie komme ich nach Amrum?</value>
+    </data>
+    <data name="Faq1Answer" xml:space="preserve">
+        <value>Mit der Fähre von Dagebüll nach Wittdün, etwa 90 Minuten. Unser Wagen holt Sie an jeder Fähre ab und bringt Sie in 15 Minuten nach Norddorf, sodass Sie Ihr Auto in Dagebüll stehen lassen können.</value>
+    </data>
+    <data name="Faq2Question" xml:space="preserve">
+        <value>Wann kann ich ein- und auschecken?</value>
+    </data>
+    <data name="Faq2Answer" xml:space="preserve">
+        <value>Die Zimmer sind ab 15:00 Uhr bezugsfertig, der Check-out ist um 11:00 Uhr. Wenn Sie direkt buchen, können Sie bis 13:00 Uhr bleiben. Mit dem mobilen Check-in sagt Ihnen die App, sobald Ihr Zimmer bereit ist.</value>
+    </data>
+    <data name="Faq3Question" xml:space="preserve">
+        <value>Darf ich meinen Hund mitbringen?</value>
+    </data>
+    <data name="Faq3Answer" xml:space="preserve">
+        <value>Ja, in den Dünenzimmern und den Laternen-Lofts, für 15 € pro Nacht. Hunde sind an der Leine auf den Dünenwegen und am Strand nördlich des Leuchtturms willkommen.</value>
+    </data>
+    <data name="Faq4Question" xml:space="preserve">
+        <value>Ist das Frühstück inklusive?</value>
+    </data>
+    <data name="Faq4Answer" xml:space="preserve">
+        <value>Immer, wenn Sie direkt buchen. Bei Buchung anderswo kostet es 24 € pro Person. Serviert wird es in der Salt Kitchen von 7:30 bis 10:30 Uhr.</value>
+    </data>
+    <data name="Faq5Question" xml:space="preserve">
+        <value>Wie funktioniert das Bestpreis-Versprechen?</value>
+    </data>
+    <data name="Faq5Answer" xml:space="preserve">
+        <value>Wenn Sie innerhalb von 24 Stunden nach Ihrer Buchung bei uns dasselbe Zimmer für dieselben Daten günstiger finden, schicken Sie uns den Link. Wir gleichen den Preis an und ziehen weitere 10 % ab.</value>
+    </data>
+    <data name="DownloadTitle" xml:space="preserve">
+        <value>Direkt in der App buchen</value>
+    </data>
+    <data name="DownloadBody" xml:space="preserve">
+        <value>Der günstigste Preis für Ihre Reisedaten, Frühstück inklusive, und Ihr Schlüssel auf dem Smartphone, bevor die Fähre anlegt.</value>
+    </data>
+    <data name="RoomsPageTitle" xml:space="preserve">
+        <value>Zimmer und Preise</value>
+    </data>
+    <data name="RoomsPageHeading" xml:space="preserve">
+        <value>Vier Zimmerarten, zweiunddreißig Zimmer insgesamt</value>
+    </data>
+    <data name="RoomsPageDescription" xml:space="preserve">
+        <value>Die Dünenzimmer, Meerzimmer, Laternen-Lofts und Salz-Suiten von Alder &amp; Salt auf Amrum, mit Größe, Betten, Aussicht und Preisen für jede Saison.</value>
+    </data>
+    <data name="RoomsPageLede" xml:space="preserve">
+        <value>Jedes Zimmer hat ein Bett aus Erlenholz, Leinenbettwäsche und ein Fenster zu den Dünen oder zum Meer. Wenn Sie direkt buchen, ist Frühstück für zwei im Preis inbegriffen.</value>
+    </data>
+    <data name="RatesTitle" xml:space="preserve">
+        <value>Preise pro Nacht</value>
+    </data>
+    <data name="RatesLede" xml:space="preserve">
+        <value>Bei Direktbuchung ist Frühstück für zwei im Preis inbegriffen. Im April, Mai, September und Oktober steigen die Preise um 30 € pro Nacht, von Juni bis August um 60 € pro Nacht.</value>
+    </data>
+    <data name="RatesRoom" xml:space="preserve">
+        <value>Zimmer</value>
+    </data>
+    <data name="RatesWinter" xml:space="preserve">
+        <value>November bis März</value>
+    </data>
+    <data name="RatesMid" xml:space="preserve">
+        <value>April, Mai, September, Oktober</value>
+    </data>
+    <data name="RatesSummer" xml:space="preserve">
+        <value>Juni bis August</value>
+    </data>
+    <data name="GalleryTitle" xml:space="preserve">
+        <value>Rund ums Haus</value>
+    </data>
+    <data name="GalleryLede" xml:space="preserve">
+        <value>Frühstück in der Salt Kitchen, die Sauna in den Dünen und der Strand am Ende des Bohlenwegs.</value>
+    </data>
+    <data name="GalleryDining" xml:space="preserve">
+        <value>Die Salt Kitchen, wo von 7:30 bis 10:30 Uhr Frühstück serviert wird</value>
+    </data>
+    <data name="GallerySauna" xml:space="preserve">
+        <value>Die Sauna in den Dünen, geöffnet von 16:00 bis 22:00 Uhr</value>
+    </data>
+    <data name="GalleryBeach" xml:space="preserve">
+        <value>Der Kniepsand, am Ende unseres Bohlenwegs</value>
+    </data>
+    <data name="GalleryPrevious" xml:space="preserve">
+        <value>Vorheriges Bild</value>
+    </data>
+    <data name="GalleryNext" xml:space="preserve">
+        <value>Nächstes Bild</value>
+    </data>
+    <data name="GalleryDots" xml:space="preserve">
+        <value>Bild auswählen</value>
+    </data>
+    <data name="GalleryDot" xml:space="preserve">
+        <value>Bild</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>Über Alder &amp; Salt</value>
+    </data>
+    <data name="AboutHeading" xml:space="preserve">
+        <value>Ein altes Gästehaus, neu gebaut aus Erlenholz</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Die Geschichte von Alder &amp; Salt, einem Hotel mit 32 Zimmern in einem neu aufgebauten Gästehaus von 1934 in Norddorf auf Amrum, die Menschen, die es führen, und wie Sie hierher kommen.</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>Freya Nielsen ist auf Amrum aufgewachsen, Jonas Brodersen hat zwölf Jahre lang in Kopenhagen gekocht. 2019 kauften sie das alte Haus Seeblick in Norddorf und bauten es Zimmer für Zimmer mit Erlenholz neu auf.</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>Warum Erle, und warum Salz</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>Die Erle ist der Baum des einzigen Waldes der Insel, hinter den Dünen bei Norddorf. Ihr Holz ist weich und warm und wird mit den Jahren golden, deshalb haben wir es für jedes Bett, jede Tür und jeden Tisch verwendet.</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>Salz ist alles andere: der Wind, das Meer auf drei Seiten und das Brot, das Jonas jeden Morgen mit Meersalz von der Wattenmeerküste backt. Wir haben das Reetdach und die Haustür von 1934 erhalten und eine Sauna in den Dünen dazugebaut.</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>Die Menschen, die sich um Sie kümmern</value>
+    </data>
+    <data name="Team1Name" xml:space="preserve">
+        <value>Freya Nielsen</value>
+    </data>
+    <data name="Team1Role" xml:space="preserve">
+        <value>Inhaberin und Gastgeberin</value>
+    </data>
+    <data name="Team2Name" xml:space="preserve">
+        <value>Jonas Brodersen</value>
+    </data>
+    <data name="Team2Role" xml:space="preserve">
+        <value>Inhaber und Küchenchef</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Malin Andersson</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>Rezeption und die App</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Kofi Mensah</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>Housekeeping und die Sauna</value>
+    </data>
+    <data name="GettingTitle" xml:space="preserve">
+        <value>Anreise</value>
+    </data>
+    <data name="GettingBody" xml:space="preserve">
+        <value>Amrum ist eine der Nordfriesischen Inseln, nahe der dänischen Grenze. Lassen Sie das Auto auf dem Festland: Die Insel ist klein, und unser Wagen holt Sie an jeder Fähre ab.</value>
+    </data>
+    <data name="Journey1Time" xml:space="preserve">
+        <value>Etwa 3 Stunden</value>
+    </data>
+    <data name="Journey1" xml:space="preserve">
+        <value>Mit dem Zug von Hamburg nach Dagebüll Mole, direkt am Fähranleger</value>
+    </data>
+    <data name="Journey2Time" xml:space="preserve">
+        <value>Etwa 90 Minuten</value>
+    </data>
+    <data name="Journey2" xml:space="preserve">
+        <value>Mit der Fähre von Dagebüll nach Wittdün, am Südende von Amrum</value>
+    </data>
+    <data name="Journey3Time" xml:space="preserve">
+        <value>15 Minuten</value>
+    </data>
+    <data name="Journey3" xml:space="preserve">
+        <value>Mit unserem Wagen vom Anleger nach Norddorf und zu Ihrem Zimmer</value>
+    </data>
+    <data name="MapAlt" xml:space="preserve">
+        <value>Karte von Amrum, mit Alder &amp; Salt in Norddorf und der Fähre von Dagebüll nach Wittdün</value>
+    </data>
+    <data name="MapNorddorf" xml:space="preserve">
+        <value>Norddorf</value>
+    </data>
+    <data name="MapNebel" xml:space="preserve">
+        <value>Nebel</value>
+    </data>
+    <data name="MapWittdun" xml:space="preserve">
+        <value>Wittdün</value>
+    </data>
+    <data name="MapDagebull" xml:space="preserve">
+        <value>Dagebüll</value>
+    </data>
+    <data name="MapFohr" xml:space="preserve">
+        <value>Föhr</value>
+    </data>
+    <data name="MapAmrum" xml:space="preserve">
+        <value>Amrum</value>
+    </data>
+    <data name="MapFerry" xml:space="preserve">
+        <value>Fähre, etwa 90 Minuten</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>Schreiben Sie uns oder rufen Sie an</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>Die Rezeption ist von 7:00 bis 23:00 Uhr besetzt und beantwortet Anrufe, E-Mails und Nachrichten in der App.</value>
+    </data>
+    <data name="CompanyTitle" xml:space="preserve">
+        <value>Das Unternehmen</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>Diese Seite ist mit der Ebbe hinausgegangen</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>Vielleicht ist die Adresse falsch geschrieben, oder die Seite ist umgezogen. Der Strand ist noch da, wo er war.</value>
+    </data>
+    <data name="NotFoundRooms" xml:space="preserve">
+        <value>Zimmer ansehen</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>Boutique-Hotel</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>Die App eines Hotels mit 32 Zimmern, live auf iPhone, Android und im Web: ein Aufenthaltsplaner zum Ausprobieren mit echten Daten, die Argumente für die Direktbuchung, als Galerie gezeichnete Zimmer und Bewertungen im Stil von Tripadvisor.</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>Aufenthaltsplaner im Hero</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>Vorteile der Direktbuchung</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>Concierge-Chat</value>
+    </data>
+</root>

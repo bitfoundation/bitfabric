@@ -8,7 +8,7 @@
     letter-spacing: .08em;
     text-transform: uppercase;
 
-    &:lang(fa) {
+    &:is(:lang(fa), :lang(ar)) {
         letter-spacing: 0;
         text-transform: none;
     }
@@ -35,7 +35,7 @@
     font-size: clamp(1.0625rem, 1rem + .3vw, 1.1875rem);
 }
 
-:lang(fa) .fit-head h2 {
+:is(:lang(fa), :lang(ar)) .fit-head h2 {
     letter-spacing: 0;
     line-height: 1.3;
 }
@@ -91,7 +91,7 @@
     }
 }
 
-:lang(fa) .fit-hero-text h1 {
+:is(:lang(fa), :lang(ar)) .fit-hero-text h1 {
     letter-spacing: 0;
     line-height: 1.25;
 }
@@ -229,7 +229,7 @@
     letter-spacing: .04em;
     text-transform: uppercase;
 
-    &:lang(fa) {
+    &:is(:lang(fa), :lang(ar)) {
         letter-spacing: 0;
     }
 }
@@ -325,7 +325,7 @@
     letter-spacing: .04em;
     text-transform: uppercase;
 
-    &:lang(fa) {
+    &:is(:lang(fa), :lang(ar)) {
         letter-spacing: 0;
     }
 
@@ -633,7 +633,7 @@
     }
 }
 
-:lang(fa) .fit-voices-head h2 {
+:is(:lang(fa), :lang(ar)) .fit-voices-head h2 {
     letter-spacing: 0;
     line-height: 1.3;
 }
@@ -709,7 +709,7 @@
     }
 }
 
-:lang(fa) .fit-quote.is-lead blockquote {
+:is(:lang(fa), :lang(ar)) .fit-quote.is-lead blockquote {
     letter-spacing: 0;
     line-height: 1.5;
 }
@@ -758,7 +758,7 @@
     }
 }
 
-:lang(fa) .fit-faq-grid h2 {
+:is(:lang(fa), :lang(ar)) .fit-faq-grid h2 {
     letter-spacing: 0;
     line-height: 1.3;
 }

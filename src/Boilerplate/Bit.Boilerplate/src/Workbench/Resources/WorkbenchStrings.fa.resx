@@ -120,15 +120,6 @@
     <data name="WorkbenchTitle" xml:space="preserve">
         <value>میز کار</value>
     </data>
-    <data name="CategoryDashboards" xml:space="preserve">
-        <value>داشبوردها</value>
-    </data>
-    <data name="PosDashboardTitle" xml:space="preserve">
-        <value>داشبورد فروشگاه</value>
-    </data>
-    <data name="PosDashboardDescription" xml:space="preserve">
-        <value>داشبورد صندوق فروش با ویجت‌هایی که می‌شود جابه‌جا، کوچک و بزرگ، پنهان و ذخیره کرد.</value>
-    </data>
     <data name="DemoUserYas" xml:space="preserve">
         <value>یاس</value>
     </data>
@@ -399,116 +390,23 @@
     <data name="PosStockOatMilk" xml:space="preserve">
         <value>شیر جو</value>
     </data>
-    <data name="PosStockCroissantDough" xml:space="preserve">
-        <value>خمیر کروسان</value>
-    </data>
-    <data name="PosStockCoffeeBeans" xml:space="preserve">
-        <value>دانه قهوه اسپرسو</value>
-    </data>
-    <data name="PosStockCups" xml:space="preserve">
-        <value>لیوان بیرون‌بر</value>
-    </data>
-    <data name="PosNetSales" xml:space="preserve">
-        <value>فروش خالص</value>
-    </data>
-    <data name="PosTransactions" xml:space="preserve">
-        <value>تراکنش‌ها</value>
-    </data>
-    <data name="PosAverageSale" xml:space="preserve">
-        <value>میانگین هر فروش</value>
-    </data>
-    <data name="PosRefunds" xml:space="preserve">
-        <value>بازپرداخت‌ها</value>
-    </data>
-    <data name="PosSalesByHour" xml:space="preserve">
-        <value>فروش ساعت‌به‌ساعت</value>
-    </data>
-    <data name="PosPaymentMethods" xml:space="preserve">
-        <value>روش‌های پرداخت</value>
-    </data>
-    <data name="PosTopProducts" xml:space="preserve">
-        <value>پرفروش‌ترین‌ها</value>
-    </data>
-    <data name="PosDailyGoal" xml:space="preserve">
-        <value>هدف فروش</value>
-    </data>
     <data name="PosRecentOrders" xml:space="preserve">
         <value>سفارش‌های اخیر</value>
-    </data>
-    <data name="PosLowStock" xml:space="preserve">
-        <value>موجودی رو به اتمام</value>
     </data>
     <data name="PosTeam" xml:space="preserve">
         <value>تیم</value>
     </data>
-    <data name="PosPeakHours" xml:space="preserve">
-        <value>ساعت‌های شلوغ</value>
+    <data name="BuildingsFailedDescription" xml:space="preserve">
+        <value>کمی بعد دوباره امتحان کنید.</value>
     </data>
-    <data name="PosDragWidget" xml:space="preserve">
-        <value>جابه‌جا کردن {0}</value>
-    </data>
-    <data name="PosWidgetOptions" xml:space="preserve">
-        <value>گزینه‌های ویجت</value>
-    </data>
-    <data name="PosLoadingWidget" xml:space="preserve">
-        <value>در حال بارگذاری</value>
-    </data>
-    <data name="PosWidgetFailedTitle" xml:space="preserve">
-        <value>بارگذاری نشد</value>
-    </data>
-    <data name="PosWidgetFailedDescription" xml:space="preserve">
-        <value>بقیه داشبورد سالم است. کمی بعد دوباره امتحان کنید.</value>
-    </data>
-    <data name="PosRetry" xml:space="preserve">
+    <data name="ShowcaseRetry" xml:space="preserve">
         <value>دوباره امتحان کنید</value>
     </data>
     <data name="PosNoDataYet" xml:space="preserve">
         <value>هنوز چیزی نیست</value>
     </data>
-    <data name="PosSizeSmall" xml:space="preserve">
-        <value>کوچک</value>
-    </data>
-    <data name="PosSizeMedium" xml:space="preserve">
-        <value>متوسط</value>
-    </data>
-    <data name="PosSizeLarge" xml:space="preserve">
-        <value>بزرگ</value>
-    </data>
-    <data name="PosMoveEarlier" xml:space="preserve">
-        <value>جابه‌جایی به عقب</value>
-    </data>
-    <data name="PosMoveLater" xml:space="preserve">
-        <value>جابه‌جایی به جلو</value>
-    </data>
-    <data name="PosHideWidget" xml:space="preserve">
-        <value>پنهان کردن</value>
-    </data>
-    <data name="PosNoSalesYet" xml:space="preserve">
-        <value>هنوز فروشی نیست</value>
-    </data>
-    <data name="PosNoSalesYetDescription" xml:space="preserve">
-        <value>با پرداخت اولین سفارش، عددها این‌جا نمایش داده می‌شوند.</value>
-    </data>
-    <data name="PosToday" xml:space="preserve">
-        <value>امروز</value>
-    </data>
-    <data name="PosThisPeriod" xml:space="preserve">
-        <value>این بازه</value>
-    </data>
-    <data name="PosLastWeek" xml:space="preserve">
-        <value>همین روز هفته قبل</value>
-    </data>
-    <data name="PosSalesByHourSubtitle" xml:space="preserve">
-        <value>در مقایسه با همین روز هفته قبل</value>
-    </data>
-    <data name="PosNoPaymentsYet" xml:space="preserve">
-        <value>هنوز پرداختی نیست</value>
-    </data>
     <data name="PosTotal" xml:space="preserve">
         <value>جمع</value>
-    </data>
-    <data name="PosUnitsSold" xml:space="preserve">
-        <value>{0} فروش</value>
     </data>
     <data name="PosNoGoalSet" xml:space="preserve">
         <value>هدفی تعیین نشده</value>
@@ -516,32 +414,8 @@
     <data name="PosNoGoalSetDescription" xml:space="preserve">
         <value>یک هدف فروش تعیین کنید تا ببینید شعبه چقدر به آن نزدیک است.</value>
     </data>
-    <data name="PosOfTarget" xml:space="preserve">
-        <value>از هدف {0}</value>
-    </data>
-    <data name="PosRemainingToGoal" xml:space="preserve">
-        <value>{0} مانده تا هدف</value>
-    </data>
-    <data name="PosRecentOrdersSubtitle" xml:space="preserve">
-        <value>آخرین سفارش‌های همه صندوق‌ها</value>
-    </data>
-    <data name="PosNoOrdersYet" xml:space="preserve">
-        <value>هنوز سفارشی نیست</value>
-    </data>
-    <data name="PosNoOrdersYetDescription" xml:space="preserve">
-        <value>سفارش‌ها همان لحظه‌ای که صندوق ثبتشان کند این‌جا می‌آیند.</value>
-    </data>
     <data name="PosOrder" xml:space="preserve">
         <value>سفارش</value>
-    </data>
-    <data name="PosTime" xml:space="preserve">
-        <value>زمان</value>
-    </data>
-    <data name="PosCashier" xml:space="preserve">
-        <value>صندوق‌دار</value>
-    </data>
-    <data name="PosItems" xml:space="preserve">
-        <value>اقلام</value>
     </data>
     <data name="PosPayment" xml:space="preserve">
         <value>پرداخت</value>
@@ -558,114 +432,27 @@
     <data name="PosOrderStatusPending" xml:space="preserve">
         <value>در انتظار</value>
     </data>
-    <data name="PosMinutesAgo" xml:space="preserve">
-        <value>{0} دقیقه پیش</value>
-    </data>
-    <data name="PosLowStockSubtitle" xml:space="preserve">
-        <value>اقلام زیر حداقل موجودی</value>
-    </data>
-    <data name="PosStockAllGood" xml:space="preserve">
-        <value>همه‌چیز موجود است</value>
-    </data>
-    <data name="PosStockAllGoodDescription" xml:space="preserve">
-        <value>فعلا هیچ قلمی زیر حداقل نیست.</value>
-    </data>
-    <data name="PosInStock" xml:space="preserve">
-        <value>{0} مانده · حداقل {1}</value>
-    </data>
-    <data name="PosOutOfStock" xml:space="preserve">
-        <value>تمام شده</value>
-    </data>
-    <data name="PosLowStockBadge" xml:space="preserve">
-        <value>کم</value>
-    </data>
     <data name="PosOrdered" xml:space="preserve">
         <value>سفارش داده شد</value>
-    </data>
-    <data name="PosReorder" xml:space="preserve">
-        <value>سفارش مجدد</value>
-    </data>
-    <data name="PosNoShiftsYet" xml:space="preserve">
-        <value>کسی سر شیفت نیست</value>
-    </data>
-    <data name="PosNoShiftsYetDescription" xml:space="preserve">
-        <value>با ورود اولین نفر به شیفت، نتایج تیم این‌جا می‌آید.</value>
     </data>
     <data name="PosOrdersCount" xml:space="preserve">
         <value>{0} سفارش</value>
     </data>
-    <data name="PosTopSeller" xml:space="preserve">
-        <value>بهترین فروشنده</value>
-    </data>
-    <data name="PosPeakHoursSubtitle" xml:space="preserve">
-        <value>سفارش در هر ساعت در چهار هفته اخیر</value>
-    </data>
-    <data name="PosQuiet" xml:space="preserve">
-        <value>خلوت</value>
-    </data>
     <data name="PosBusy" xml:space="preserve">
         <value>شلوغ</value>
-    </data>
-    <data name="PosGreeting" xml:space="preserve">
-        <value>عصر بخیر، {0}</value>
     </data>
     <data name="PosStore" xml:space="preserve">
         <value>شعبه</value>
     </data>
-    <data name="PosPeriod" xml:space="preserve">
-        <value>بازه</value>
-    </data>
-    <data name="Pos7Days" xml:space="preserve">
-        <value>۷ روز</value>
-    </data>
-    <data name="Pos30Days" xml:space="preserve">
-        <value>۳۰ روز</value>
-    </data>
-    <data name="PosDone" xml:space="preserve">
-        <value>تمام</value>
-    </data>
-    <data name="PosCustomize" xml:space="preserve">
-        <value>شخصی‌سازی</value>
-    </data>
-    <data name="PosEditHint" xml:space="preserve">
-        <value>ویجت‌ها را با دستگیره‌شان جابه‌جا کنید، یا با منوی هرکدام اندازه، جا و نمایششان را عوض کنید. چیدمان روی همین دستگاه ذخیره می‌شود.</value>
-    </data>
-    <data name="PosAddWidget" xml:space="preserve">
-        <value>افزودن ویجت ({0})</value>
-    </data>
-    <data name="PosResetLayout" xml:space="preserve">
-        <value>بازگشت به چیدمان پیش‌فرض</value>
-    </data>
-    <data name="PosWidgetGallery" xml:space="preserve">
-        <value>ویجت‌های پنهان</value>
-    </data>
-    <data name="PosAdd" xml:space="preserve">
-        <value>افزودن</value>
-    </data>
-    <data name="PosGalleryEmpty" xml:space="preserve">
-        <value>همه ویجت‌ها روی داشبورد هستند.</value>
-    </data>
-    <data name="PosLast7Days" xml:space="preserve">
-        <value>۷ روز اخیر</value>
-    </data>
-    <data name="PosLast30Days" xml:space="preserve">
-        <value>۳۰ روز اخیر</value>
-    </data>
-    <data name="PosVsYesterday" xml:space="preserve">
-        <value>نسبت به دیروز</value>
-    </data>
-    <data name="PosVsPrevious7Days" xml:space="preserve">
-        <value>نسبت به ۷ روز قبل</value>
-    </data>
-    <data name="PosVsPrevious30Days" xml:space="preserve">
-        <value>نسبت به ۳۰ روز قبل</value>
-    </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="CategoryDataAndMaps" xml:space="preserve">
         <value>داده و نقشه</value>
     </data>
+    <!--#endif-->
     <data name="BuildingsTitle" xml:space="preserve">
         <value>ساختمان‌ها</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsDescription" xml:space="preserve">
         <value>جدول داده و نقشه‌ای که با هم هماهنگ‌اند. روی نقشه دوبار کلیک کنید تا ساختمان اضافه شود، یکی را انتخاب کنید و Delete بزنید تا حذف شود. قابلیت‌های پیشرفته نقشه هم هست، مثل محدود کردن جاهایی که می‌شود نقطه انتخاب کرد.</value>
     </data>
@@ -684,9 +471,11 @@
     <data name="BuildingsListView" xml:space="preserve">
         <value>فهرست</value>
     </data>
+    <!--#endif-->
     <data name="BuildingsMapView" xml:space="preserve">
         <value>نقشه</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsFailedTitle" xml:space="preserve">
         <value>ساختمان‌ها بارگذاری نشدند</value>
     </data>
@@ -768,12 +557,14 @@
     <data name="BuildingsYearInvalid" xml:space="preserve">
         <value>سالی بین ۱۰۰۰ و امسال وارد کنید.</value>
     </data>
+    <!--#endif-->
     <data name="Cancel" xml:space="preserve">
         <value>انصراف</value>
     </data>
     <data name="Save" xml:space="preserve">
         <value>ذخیره</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingTypeMuseum" xml:space="preserve">
         <value>موزه</value>
     </data>
@@ -837,6 +628,7 @@
     <data name="ProvinceLimburg" xml:space="preserve">
         <value>لیمبورخ</value>
     </data>
+    <!--#endif-->
     <data name="HomeEyebrow" xml:space="preserve">
         <value>بخشی از پروژه شما</value>
     </data>
@@ -901,7 +693,7 @@
         <value>یک قدم جلوتر با bitplatform</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>با صفحه‌های آماده‌ای مثل داشبورد فروشگاه، برنامه‌ریز شیفت و صفحه تنظیمات خود برنامه‌تان شروع می‌شود. هرچه به کارتان می‌آید را بردارید، از بقیه یاد بگیرید و صفحه‌های خودتان را کنارشان اضافه کنید.</value>
+        <value>با صفحه‌های آماده‌ای مثل پوسته و کامپوننت‌های برنامه‌تان و صفحه تنظیمات خود آن شروع می‌شود. هرچه به کارتان می‌آید را بردارید، از بقیه یاد بگیرید و صفحه‌های خودتان را کنارشان اضافه کنید.</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>بی‌خطر برای آزمودن</value>
@@ -939,12 +731,11 @@
     <data name="HomeFooter" xml:space="preserve">
         <value>میز کار بخشی از هر پروژه‌ای است که از قالب پروژه bit ساخته می‌شود و فقط روی سیستم شما اجرا می‌شود، مگر خودتان بخواهید منتشرش کنید.</value>
     </data>
-    <data name="PosDashboardCaption" xml:space="preserve">
-        <value>همه فروش‌ها، زنده</value>
-    </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsCaption" xml:space="preserve">
         <value>ساختمان‌ها، روی یک نقشه</value>
     </data>
+    <!--#endif-->
     <data name="Backdrop" xml:space="preserve">
         <value>پس‌زمینه</value>
     </data>
@@ -1854,6 +1645,7 @@
     <data name="PosStaffJulia" xml:space="preserve">
         <value>ژیلا</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="CategoryPlanning" xml:space="preserve">
         <value>برنامه‌ریزی</value>
     </data>
@@ -1866,9 +1658,11 @@
     <data name="ShiftsCaption" xml:space="preserve">
         <value>برنامه هفته در چند دقیقه</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsHeading" xml:space="preserve">
         <value>برنامه کاری کارکنان</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsSummary" xml:space="preserve">
         <value>{0} شیفت و {1} ساعت در این هفته</value>
     </data>
@@ -1878,15 +1672,18 @@
     <data name="ShiftsRoleLead" xml:space="preserve">
         <value>سرشیفت</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsRoleBarista" xml:space="preserve">
         <value>باریستا</value>
     </data>
     <data name="ShiftsRoleBaker" xml:space="preserve">
         <value>نانوا</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsRoleCashier" xml:space="preserve">
         <value>صندوق‌دار</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsOpening" xml:space="preserve">
         <value>شروع روز</value>
     </data>
@@ -1899,12 +1696,14 @@
     <data name="ShiftsClosing" xml:space="preserve">
         <value>پایان روز</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsStocktake" xml:space="preserve">
         <value>انبارگردانی، کافه تعطیل</value>
     </data>
     <data name="ShiftsTimeOff" xml:space="preserve">
         <value>مرخصی</value>
     </data>
+    <!--#endif-->
     <data name="HomeCtaTitle" xml:space="preserve">
         <value>صفحه بعدی شما از این‌جا شروع می‌شود</value>
     </data>
@@ -1944,6 +1743,7 @@
     <data name="NavShowcases" xml:space="preserve">
         <value>نمونه‌ها</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsAddTitle" xml:space="preserve">
         <value>شیفت جدید</value>
     </data>
@@ -1989,18 +1789,21 @@
     <data name="ShiftsAllRoles" xml:space="preserve">
         <value>همه نقش‌ها</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyCustomizeTitle" xml:space="preserve">
         <value>خود میز کار را با هوش مصنوعی شخصی کنید</value>
     </data>
     <data name="HomeWhyCustomizeText" xml:space="preserve">
         <value>می‌توانید خود این ابزار را هم تغییر دهید، نه فقط صفحه‌هایش را. از عامل هوش مصنوعی‌تان بخواهید امکانات میز کار را تغییر دهد یا ابزارها، دستگاه‌ها و حالت‌هایی را که تیمتان لازم دارد اضافه کند.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsNoStaff" xml:space="preserve">
         <value>هیچ‌کس</value>
     </data>
     <data name="ShiftsNoRoles" xml:space="preserve">
         <value>هیچ نقشی</value>
     </data>
+    <!--#endif-->
     <data name="SignedInAs" xml:space="preserve">
         <value>واردشده با</value>
     </data>
@@ -2376,6 +2179,7 @@
     <data name="BuildingsVariantTable" xml:space="preserve">
         <value>جدول</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsVariantCards" xml:space="preserve">
         <value>کارت‌ها</value>
     </data>
@@ -2400,6 +2204,7 @@
     <data name="BuildingsNamesLong" xml:space="preserve">
         <value>خیلی بلند</value>
     </data>
+    <!--#endif-->
     <data name="Width" xml:space="preserve">
         <value>عرض</value>
     </data>
@@ -2481,6 +2286,7 @@
     <data name="NoCommentsYet" xml:space="preserve">
         <value>هنوز نظری نیست.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleFlowBuildings" xml:space="preserve">
         <value>افزودن ساختمان</value>
     </data>
@@ -2493,6 +2299,7 @@
     <data name="SampleFlowBuildingsMap" xml:space="preserve">
         <value>«نقشه» همان ساختمان‌ها را روی نقشهٔ هلند نشان می‌دهد.</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyLiveTitle" xml:space="preserve">
         <value>بازبینی زنده با عامل هوش مصنوعی‌تان</value>
     </data>
@@ -2787,9 +2594,11 @@
     <data name="AccentRose" xml:space="preserve">
         <value>صورتی</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsViewSwitch" xml:space="preserve">
         <value>نمایش ساختمان‌ها به صورت</value>
     </data>
+    <!--#endif-->
     <data name="CopyFailed" xml:space="preserve">
         <value>مرورگر اجازهٔ کپی نداد. متن را انتخاب کنید و خودتان کپی کنید.</value>
     </data>
@@ -4593,6 +4402,15 @@
     <data name="ThemeAnyComponentCanBeShown" xml:space="preserve">
         <value>هر کامپوننتی را می‌شود از کد در یک مودال نشان داد، بدون نشانه‌گذاری در صفحه.</value>
     </data>
+    <data name="ThemeSurfacesPanelFromTheService" xml:space="preserve">
+        <value>پنل از سرویس</value>
+    </data>
+    <data name="ThemeOpenedByBitPanelService" xml:space="preserve">
+        <value>باز شده با BitPanelService</value>
+    </data>
+    <data name="ThemeAnyComponentCanBeShownInAPanel" xml:space="preserve">
+        <value>هر کامپوننتی را می‌شود از کد در یک پنل کناری نشان داد، بدون نشانه‌گذاری در صفحه.</value>
+    </data>
     <data name="ThemeTypographyTheTypeRampBitTextDraws" xml:space="preserve">
         <value>پلکان سبک‌های متنی که BitText می‌کشد، سپس قلم‌ها، اندازه‌ها و وزن‌هایی که از آن‌ها ساخته شده، و در آخر توکن‌هایی که ظاهر متن داخل برخی کامپوننت‌ها را تعیین می‌کنند.</value>
     </data>
@@ -4667,6 +4485,21 @@
     </data>
     <data name="ThemeUtilitiesScrollTheBox" xml:space="preserve">
         <value>کادر را پیمایش کنید</value>
+    </data>
+    <data name="ThemeButtonsBackToTop" xml:space="preserve">
+        <value>بازگشت به بالا</value>
+    </data>
+    <data name="ThemeLayoutsContainerCentered" xml:space="preserve">
+        <value>وسط‌چین، با پهنای حداکثر 24rem</value>
+    </data>
+    <data name="ThemeLayoutsWithoutGutters" xml:space="preserve">
+        <value>بدون فاصله کناری</value>
+    </data>
+    <data name="ThemeUtilitiesTerminal" xml:space="preserve">
+        <value>ترمینال</value>
+    </data>
+    <data name="ThemeUtilitiesMapOf" xml:space="preserve">
+        <value>نقشه {0}</value>
     </data>
     <data name="ThemeUtilitiesSwipeInTheBox" xml:space="preserve">
         <value>در کادر انگشت بکشید</value>
@@ -4796,6 +4629,12 @@
     </data>
     <data name="ProgressSamplesVisitorText" xml:space="preserve">
         <value>کارهای عامل‌های این میز کار فقط روی همان کامپیوتری دیده می‌شوند که میز کار روی آن اجرا شده. این نمونه‌ها نشان می‌دهند آنجا چه می‌بینید.</value>
+    </data>
+    <data name="ProgressEmptyText" xml:space="preserve">
+        <value>هنوز کاری نیست. وقتی عاملی روی کار طولانی‌ای مثل یک استقرار یا یک قابلیت جدید کار کند، مرحله‌ها و سؤال‌هایش از شما اینجا نشان داده می‌شود.</value>
+    </data>
+    <data name="ProgressVisitorText" xml:space="preserve">
+        <value>کارهای عامل‌ها فقط روی کامپیوتری نشان داده می‌شود که این میز کار روی آن اجرا می‌شود، و به بازبین‌هایی که دعوت کرده است.</value>
     </data>
     <data name="ProgressGroupNeedsYou" xml:space="preserve">
         <value>منتظر شما</value>
@@ -5076,6 +4915,7 @@
     <data name="TimeHoursAgo" xml:space="preserve">
         <value>{0} ساعت پیش</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleDeployTitle" xml:space="preserve">
         <value>استقرار روی محیط‌های Test و Production</value>
     </data>
@@ -5262,6 +5102,7 @@
     <data name="SampleFixFeed3" xml:space="preserve">
         <value>merge و منتشر شد. Production به‌روز است.</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyProgressTitle" xml:space="preserve">
         <value>کارهای طولانی را دنبال کنید، با یک کلیک جواب بدهید</value>
     </data>
@@ -5301,6 +5142,7 @@
     <data name="ProgressReport" xml:space="preserve">
         <value>گزارش</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleFixReport" xml:space="preserve">
         <value>**علت:** گزارش، فروش‌ها را بر اساس روزِ سرور دسته می‌کرد که با UTC کار می‌کند، پس بازپرداختی که بعد از نیمه‌شب در فروشگاه انجام می‌شد به روز قبل می‌رفت.
 
@@ -5312,6 +5154,7 @@
 | بازپرداخت بعد از نیمه‌شب روی Test | در روز درست |
 | Production بعد از merge | به‌روز شد |</value>
     </data>
+    <!--#endif-->
     <data name="Boards" xml:space="preserve">
         <value>تابلوها</value>
     </data>
@@ -5375,6 +5218,7 @@
     <data name="DeployBoardVersion2" xml:space="preserve">
         <value>اپ Linux را اضافه می‌کند، یک AppImage که خودش به‌روز می‌شود.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="PaymentsBoardTitle" xml:space="preserve">
         <value>دریافت پرداخت</value>
     </data>
@@ -5387,6 +5231,7 @@
     <data name="PaymentsBoardVersion2" xml:space="preserve">
         <value>یک Checkbox روی هر سرویس پرداخت و دکمهٔ «ثبت» اضافه شد، چون خواستید انتخاب کنید کدام‌ها راه‌اندازی شوند.</value>
     </data>
+    <!--#endif-->
     <data name="HomeBoardsTitle" xml:space="preserve">
         <value>تابلو، به‌جای دیوار متن</value>
     </data>
@@ -5769,7 +5614,7 @@
         <value>یک قدم جلوتر</value>
     </data>
     <data name="HomeCardHeadStartText" xml:space="preserve">
-        <value>صفحه‌های آماده برای استفاده یا یاد گرفتن، مثل داشبورد فروشگاه و برنامه‌ریز شیفت.</value>
+        <value>صفحه‌های آماده برای استفاده یا یاد گرفتن، مثل پوسته و کامپوننت‌های برنامه‌تان و صفحه تنظیماتش.</value>
     </data>
     <data name="HomeCardSafeTitle" xml:space="preserve">
         <value>بی‌خطر برای امتحان</value>
@@ -5804,6 +5649,7 @@
     <data name="ZoomOut" xml:space="preserve">
         <value>کوچک‌تر</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AddBuildingBoardSummary" xml:space="preserve">
         <value>از فهرست تا فرم و نقشه: صفحهٔ ساختمان‌ها، قدم به قدم.</value>
     </data>
@@ -5813,6 +5659,7 @@
     <data name="AddBuildingBoardLead" xml:space="preserve">
         <value>کسی چطور یک ساختمان شاخص اضافه می‌کند، روی خود صفحه.</value>
     </data>
+    <!--#endif-->
     <data name="ShareTitle" xml:space="preserve">
         <value>اشتراک‌گذاری میز کار</value>
     </data>

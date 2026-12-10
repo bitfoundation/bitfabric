@@ -1,0 +1,12 @@
+#!/bin/sh
+# Stops a push whose commits add a secret, a .env file, a key or a file over 10 MB, or, to a public repository, a line
+# marked private (bit hook pre-push --help). Without a bit that has bit hook, the push goes on unchecked.
+command -v bit >/dev/null 2>&1 || { echo "bit isn't installed, so this push wasn't checked for secrets or private content." >&2; exit 0; }
+out=$(bit hook pre-push "$@" 2>&1)
+code=$?
+case $code in
+    0) [ -z "$out" ] || printf '%s\n' "$out" >&2 ;;
+    3) printf '%s\n' "$out" >&2; exit 1 ;;
+    *) echo "bit didn't check this push for secrets or private content (bit hook ended with $code); bit update brings a bit that can." >&2 ;;
+esac
+exit 0

@@ -229,11 +229,11 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
     [TestMethod, OnDesktops]
     public async Task APress_Should_PickInsteadOfActingOnThePage(WorkbenchSurface surface)
     {
-        await EditText("pos-dashboard", "?device=desktop-1536");
+        await EditText("buildings", "?device=desktop-1536");
 
-        await Pick(View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.PosCustomize, Exact = true }), WorkbenchStrings.PosCustomize);
+        await Pick(View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.BuildingsAdd, Exact = true }), WorkbenchStrings.BuildingsAdd);
 
-        await Expect(View().GetByText(WorkbenchStrings.PosEditHint)).ToHaveCountAsync(0);
+        await Expect(View().GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true })).ToHaveCountAsync(0);
     }
 
     [TestMethod, OnDesktops]

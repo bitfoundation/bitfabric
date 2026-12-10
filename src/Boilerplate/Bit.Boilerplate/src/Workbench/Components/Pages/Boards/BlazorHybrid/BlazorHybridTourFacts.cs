@@ -162,7 +162,8 @@ public static class BlazorHybridTourFacts
                 "The two files name your apps, not the template's: they ship with bitplatform's own sample apps (`com.bitplatform.AdminPanel.Template` and `com.bitplatform.Todo.Template`, team `76WD644YU8`), which you replace.",
                 "iOS: the `appID` in `apple-app-site-association.json` is your `<team id>.<bundle id>`. `bit pipeline` adds it when it creates the App Store signing.",
                 "Android: `assetlinks.json` names your package and the SHA-256 fingerprint of the key that signs it. `bit keys android`, and `bit pipeline` when it creates that key, add it.",
-                "The domain in `DataHosts` and in the `applinks:` entitlement is your web app's.",
+                "The domain in `DataHosts` and in the `applinks:` and `webcredentials:` entitlements is your web app's.",
+                "The same files let the apps use the domain's passkeys: `get_login_creds` in `assetlinks.json`, `webcredentials` in `apple-app-site-association.json` (the WebAuthn board, `/boards/webauthn`).",
                 "The apps are published on Google Play and the App Store: until then, the links don't open them.")
         ],
         new("android", "You add an Invoices page. On iPhone its link opens the app; on Android it opens the browser. Why?",
@@ -239,6 +240,7 @@ public static class BlazorHybridTourFacts
             new GuideCode(BlazorHybridFacts.LinuxSettings),
             new GuideList(
                 "No push notifications yet, as on Windows.",
+                "No passkey: MAUI's `Passkeys` has no Linux implementation, so the Passwordless tab's button is disabled (the WebAuthn board, `/boards/webauthn`).",
                 "No store, so no in-app review, and no app links: a link to the web app opens in the browser.",
                 "The server can still make an old Linux app update: `MinimumSupportedLinuxAppVersion`, on the Force update board (`/boards/force-update`).",
                 "The sessions list shows a Linux device with a penguin, read from the distribution's name the app reports."),

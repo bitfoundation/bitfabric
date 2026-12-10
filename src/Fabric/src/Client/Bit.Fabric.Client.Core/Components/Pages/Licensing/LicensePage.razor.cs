@@ -39,6 +39,7 @@ public partial class LicensePage
     private bool isIssuing;
     private string? missing;
     private string? error;
+    private bool freeLicensesUsed;
     private string? copied;
     private IssuedLicenseDto? issued;
 
@@ -132,6 +133,7 @@ public partial class LicensePage
 
         isIssuing = true;
         error = null;
+        freeLicensesUsed = false;
 
         try
         {
@@ -151,6 +153,11 @@ public partial class LicensePage
                 Code = Code,
                 TeamId = Guid.Parse(selectedTeamId!)
             }, CurrentCancellationToken);
+        }
+        catch (ConflictException exception) when (exception.Key is nameof(AppStrings.LicenseFreeLicenseUsed) or nameof(AppStrings.LicenseFreeLicensesUsed))
+        {
+            error = exception.Message;
+            freeLicensesUsed = true;
         }
         catch (ResourceValidationException exception)
         {

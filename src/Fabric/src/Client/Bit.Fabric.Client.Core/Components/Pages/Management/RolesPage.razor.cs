@@ -14,6 +14,7 @@ public partial class RolesPage
     private bool isRenameDialogOpen;
     private bool isAddMembersDialogOpen;
     private int? maxPrivilegedSessions;
+    private int? maxFreeLicenses;
     private List<BitNavItem> featureNavItems = [];
     private List<ClaimDto> selectedRoleClaims = [];
     private readonly SortedList<int, UserDto> addedUsers = new();
@@ -209,10 +210,8 @@ public partial class RolesPage
 
         selectedRoleClaims = roleClaims;
 
-        var maxPrivilegedSessionsValue = selectedRoleClaims.FirstOrDefault(c => c.ClaimType == AppClaimTypes.MAX_PRIVILEGED_SESSIONS)?.ClaimValue;
-        maxPrivilegedSessions = maxPrivilegedSessionsValue is null
-                                ? null
-                                : int.Parse(maxPrivilegedSessionsValue, CultureInfo.InvariantCulture);
+        maxPrivilegedSessions = QuotaOf(AppClaimTypes.MAX_PRIVILEGED_SESSIONS);
+        maxFreeLicenses = QuotaOf(AppClaimTypes.MAX_FREE_LICENSES);
 
         SetClaimsToFeatureNavItems();
 
@@ -369,15 +368,22 @@ public partial class RolesPage
         await (membersList?.RefreshDataAsync(() => membersCount) ?? Task.CompletedTask);
     }
 
-    private async Task SaveMaxPrivilegedSessions()
+    private int? QuotaOf(string claimType)
+    {
+        var value = selectedRoleClaims.FirstOrDefault(c => c.ClaimType == claimType)?.ClaimValue;
+
+        return value is null ? null : int.Parse(value, CultureInfo.InvariantCulture);
+    }
+
+    private async Task SaveQuota(string claimType, int? value)
     {
         if (selectedRole is null) return;
 
-        var claim = selectedRoleClaims.SingleOrDefault(c => c.ClaimType == AppClaimTypes.MAX_PRIVILEGED_SESSIONS);
+        var claim = selectedRoleClaims.SingleOrDefault(c => c.ClaimType == claimType);
 
-        // An empty field means "no quota of its own, fall back to AppSettings.Identity.MaxPrivilegedSessionsCount", which
-        // is expressed by removing the claim. Without this the quota could be set but never taken back off a role.
-        if (maxPrivilegedSessions.HasValue is false)
+        // An empty field means "no quota of its own, fall back to the default" (such as AppSettings.Identity.MaxPrivilegedSessionsCount),
+        // which is expressed by removing the claim. Without this the quota could be set but never taken back off a role.
+        if (value.HasValue is false)
         {
             if (claim is null) return;
 
@@ -398,8 +404,8 @@ public partial class RolesPage
 
         ClaimDto dto = new()
         {
-            ClaimType = AppClaimTypes.MAX_PRIVILEGED_SESSIONS,
-            ClaimValue = maxPrivilegedSessions.Value.ToString(CultureInfo.InvariantCulture),
+            ClaimType = claimType,
+            ClaimValue = value.Value.ToString(CultureInfo.InvariantCulture),
         };
 
         if (claim is not null)

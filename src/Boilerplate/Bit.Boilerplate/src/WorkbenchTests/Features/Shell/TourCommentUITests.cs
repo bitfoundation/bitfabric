@@ -117,12 +117,12 @@ public class TourCommentUITests : ReviewPageTest
             await route.ContinueAsync();
         });
 
-        await ReachTheLiveReviewStep("pos-dashboard");
+        await ReachTheLiveReviewStep("buildings");
 
         await Page.WaitForTimeoutAsync(4000);
 
         await Expect(View().Locator(".shifts")).ToHaveCountAsync(0);
-        await Expect(View().GetByText(WorkbenchStrings.PosCustomize, new() { Exact = true })).ToBeAttachedAsync();
+        await Expect(View().GetByText(WorkbenchStrings.BuildingsAdd, new() { Exact = true })).ToBeAttachedAsync();
     }
 
     [TestMethod, EverySurface]
