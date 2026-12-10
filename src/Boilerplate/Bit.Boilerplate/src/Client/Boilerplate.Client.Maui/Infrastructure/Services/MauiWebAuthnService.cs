@@ -1,3 +1,5 @@
+//+:cnd:noEmit
+//#if (framework == 'net11.0')
 using Microsoft.Maui.Authentication;
 
 namespace Boilerplate.Client.Maui.Infrastructure.Services;
@@ -25,3 +27,24 @@ public partial class MauiWebAuthnService : WebAuthnServiceBase
         return JsonElement.Parse(response.ToString());
     }
 }
+//#else
+//#if (IsInsideProjectTemplate == true)
+/*
+//#endif
+namespace Boilerplate.Client.Maui.Infrastructure.Services;
+
+/// <summary>
+/// MAUI's Passkeys come with .NET 11, so on .NET 10 the app offers no passkey.
+/// </summary>
+public partial class MauiWebAuthnService : WebAuthnServiceBase
+{
+    public override async ValueTask<bool> IsWebAuthnAvailable() => false;
+
+    public override ValueTask<JsonElement> CreateWebAuthnCredential(JsonElement options) => throw new NotSupportedException();
+
+    public override ValueTask<JsonElement> GetWebAuthnCredential(JsonElement options) => throw new NotSupportedException();
+}
+//#if (IsInsideProjectTemplate == true)
+*/
+//#endif
+//#endif
