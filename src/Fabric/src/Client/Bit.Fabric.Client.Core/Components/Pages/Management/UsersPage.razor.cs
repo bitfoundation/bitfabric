@@ -75,7 +75,7 @@ public partial class UsersPage
     {
         await SelectUser(null);
 
-        await Task.WhenAll(usersList.RefreshDataAsync(() => usersCount), LoadOnlineUsersCount());
+        await Task.WhenAll(usersList.RefreshDataAsync(), LoadOnlineUsersCount());
     }
 
     private async Task LoadOnlineUsersCount()

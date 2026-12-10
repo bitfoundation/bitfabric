@@ -189,11 +189,6 @@
 
     --bit-Card-background: var(--bit-clr-bg-pri-light);
 
-    // A date range is selected the way grok selects: a neutral wash under the page's own text. The library's default,
-    // the primary's -light tier under --bit-clr-fg-pri, can't hold contrast with an ink primary
-    // (bitfabric-internal/specs/workarounds.md).
-    --bit-DateRangePicker-range-background: var(--bit-clr-bg-ter);
-
     --bit-TextField-background: var(--bit-clr-bg-pri-light);
     --bit-SearchBox-background: var(--bit-clr-bg-pri-light);
     --bit-SearchBox-icon-color: var(--bit-clr-fg-sec);

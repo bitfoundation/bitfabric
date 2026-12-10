@@ -104,21 +104,13 @@ public partial class BoardFlow
             MarkerHeight = 22,
             LabelStyle = FormattableString.Invariant($"font-size:{LabelFontSize}px;font-weight:600;fill:var(--bit-clr-fg-pri)"),
             LabelBgStyle = "fill:var(--bit-clr-bg-pri);stroke:var(--bit-clr-brd-sec)",
-            LabelBgPaddingX = LabelPlatePadding(link.Label),
-            LabelBgPaddingY = 20,
+            LabelBgPaddingX = 16,
+            LabelBgPaddingY = 8,
             LabelBgBorderRadius = 14,
             Deletable = false,
             Reconnectable = false
         }));
     }
-
-    /// <summary>
-    /// Blow sizes a label's plate for its own 11px labels, whatever font size LabelStyle sets, so the padding makes up the
-    /// difference and the line doesn't run through a larger label (specs/workarounds.md).
-    /// </summary>
-    private static double LabelPlatePadding(string? label) => string.IsNullOrEmpty(label)
-        ? 16
-        : (BlowTextMetrics.EstimateWidth(label, LabelFontSize) * 1.08 - BlowTextMetrics.EstimateWidth(label)) / 2 + 16;
 
     private static WorkbenchScenario ScenarioOf(BoardFlowScreen screen) => screen.Scenario ?? new();
 
