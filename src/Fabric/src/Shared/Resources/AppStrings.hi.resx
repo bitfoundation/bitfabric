@@ -11797,6 +11797,18 @@
   <data name="LicenseProjectAlreadyLicensed" xml:space="preserve">
     <value>इस प्रोजेक्ट के पास पहले से उसका लाइसेंस है।</value>
   </data>
+  <data name="FreeLicenses" xml:space="preserve">
+    <value>मुफ़्त लाइसेंस</value>
+  </data>
+  <data name="LicenseFreeLicenseUsed" xml:space="preserve">
+    <value>आपके खाते का मुफ़्त लाइसेंस पहले से किसी दूसरे प्रोजेक्ट में इस्तेमाल हो रहा है। इस प्रोजेक्ट का लाइसेंस Pro प्लान के साथ मिलता है।</value>
+  </data>
+  <data name="LicenseFreeLicensesUsed" xml:space="preserve">
+    <value>आपके खाते के {0} मुफ़्त लाइसेंस पहले से दूसरे प्रोजेक्ट में इस्तेमाल हो रहे हैं। इस प्रोजेक्ट का लाइसेंस Pro प्लान के साथ मिलता है।</value>
+  </data>
+  <data name="LicenseSeeThePlans" xml:space="preserve">
+    <value>प्लान देखें</value>
+  </data>
   <data name="LicenseCodeNotFromBit" xml:space="preserve">
     <value>इस लिंक का कोड bit CLI द्वारा बनाया गया नहीं है। नए लिंक के लिए bit कमांड फिर से चलाएँ।</value>
   </data>
@@ -12456,6 +12468,9 @@ bit Fabric की बात पर भरोसा मत करो: इसक�
   </data>
   <data name="CliRefCheck" xml:space="preserve">
     <value>किसी बदलाव को उसके pull request से पहले जाँचता है: फ़ॉर्मैटिंग, क्या api अब भी आपके उपयोगकर्ताओं के ऐप वर्शन के साथ काम करता है, और वे टेस्ट जो उस बदलाव को कवर करते हैं।</value>
+  </data>
+  <data name="CliRefHook" xml:space="preserve">
+    <value>प्रोजेक्ट के git hooks की जाँचें चलाता है, जो .env फ़ाइल, कुंजी, टोकन या 10 MB से बड़ी फ़ाइल वाले commit या push को रोकती हैं।</value>
   </data>
   <data name="CliRefDb" xml:space="preserve">
     <value>development डेटाबेस को रीसेट करता है, ताकि ऐप अगली बार शुरू होने पर उसे फिर से बनाए और seed करे, या उसे DbGate में खोलता है।</value>

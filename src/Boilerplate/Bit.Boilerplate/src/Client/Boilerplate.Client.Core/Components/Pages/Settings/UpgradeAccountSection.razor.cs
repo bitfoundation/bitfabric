@@ -33,6 +33,13 @@ public partial class UpgradeAccountSection
         }));
         //#endif
 
+        await InitAd();
+
+        StateHasChanged();
+    }
+
+    private async Task InitAd()
+    {
         adInitResult = await adsService.Init(clientCoreSettings.AdUnitPath);
 
         //#if (signalR == true)
@@ -40,8 +47,6 @@ public partial class UpgradeAccountSection
         // looking for a fault that is not there.
         showTroubleButton = adInitResult is not AdInitResult.Ready and not AdInitResult.ConsentRequired;
         //#endif
-
-        StateHasChanged();
     }
 
     /// <summary>
@@ -52,7 +57,7 @@ public partial class UpgradeAccountSection
     {
         await consentService.Set(ConsentCategory.Advertising, granted: true);
 
-        adInitResult = await adsService.Init(clientCoreSettings.AdUnitPath);
+        await InitAd();
     }
 
 

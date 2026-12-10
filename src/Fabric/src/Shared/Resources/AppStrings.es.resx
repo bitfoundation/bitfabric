@@ -11797,6 +11797,18 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="LicenseProjectAlreadyLicensed" xml:space="preserve">
     <value>Este proyecto ya tiene su licencia.</value>
   </data>
+  <data name="FreeLicenses" xml:space="preserve">
+    <value>Licencias gratuitas</value>
+  </data>
+  <data name="LicenseFreeLicenseUsed" xml:space="preserve">
+    <value>La licencia gratuita de su cuenta ya la usa otro proyecto. La licencia de este proyecto viene con el plan Pro.</value>
+  </data>
+  <data name="LicenseFreeLicensesUsed" xml:space="preserve">
+    <value>Las {0} licencias gratuitas de su cuenta ya las usan otros proyectos. La licencia de este proyecto viene con el plan Pro.</value>
+  </data>
+  <data name="LicenseSeeThePlans" xml:space="preserve">
+    <value>Ver los planes</value>
+  </data>
   <data name="LicenseCodeNotFromBit" xml:space="preserve">
     <value>El código de este enlace no es uno que genere bit CLI. Vuelve a ejecutar el comando bit para obtener un enlace nuevo.</value>
   </data>
@@ -12456,6 +12468,9 @@ En menos de 250 palabras: qué se sostiene y qué no en cada una de las tres, y 
   </data>
   <data name="CliRefCheck" xml:space="preserve">
     <value>Comprueba un cambio antes de su pull request: el formato, si la api sigue funcionando con las versiones de la aplicación que usan tus usuarios y las pruebas que cubren el cambio.</value>
+  </data>
+  <data name="CliRefHook" xml:space="preserve">
+    <value>Ejecuta las comprobaciones de los git hooks del proyecto, que detienen un commit o un push que lleve un archivo .env, una clave, un token o un archivo de más de 10 MB.</value>
   </data>
   <data name="CliRefDb" xml:space="preserve">
     <value>Restablece la base de datos de desarrollo, para que la aplicación la vuelva a crear y a llenar con datos iniciales en su próximo inicio, o la abre en DbGate.</value>

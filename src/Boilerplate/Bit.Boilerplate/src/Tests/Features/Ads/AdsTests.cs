@@ -3,6 +3,14 @@ using Microsoft.JSInterop;
 using Microsoft.Extensions.Logging.Abstractions;
 using Boilerplate.Client.Core.Infrastructure.Services;
 using Microsoft.Extensions.Time.Testing;
+//#if (signalR == true)
+using Bunit;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Components.Authorization;
+using Boilerplate.Client.Web;
+using Boilerplate.Client.Web.Infrastructure.Services;
+using Boilerplate.Client.Core.Components.Pages.Settings;
+//#endif
 
 namespace Boilerplate.Tests.Features.Ads;
 
@@ -80,6 +88,62 @@ public class AdsTests
 
         Assert.AreEqual(AdInitResult.Ready, await withoutConsent.Init("/ad-unit-path"), "Once the user agrees, the ad still doesn't show without a restart.");
     }
+
+    //#if (signalR == true)
+    /// <summary>
+    /// An ad that fails to load offers "Having trouble watching ad?", which takes the user to the AI chat with that
+    /// problem, also when the ad loads only once the user agreed to advertising in the Upgrade section itself.
+    /// </summary>
+    [TestMethod, TestCategory("FastTest")]
+    public async Task UpgradeSectionOffersHelpWhenTheAdFails()
+    {
+        await using var ctx = CreateUpgradeSectionContext(out var adsService);
+        A.CallTo(() => adsService.Init(A<string>._)).ReturnsNextFromSequence(AdInitResult.ConsentRequired, AdInitResult.ScriptFailed);
+
+        var section = ctx.Render<UpgradeAccountSection>();
+
+        var agree = section.WaitForElement("button");
+        Assert.AreEqual("Agree and continue", agree.TextContent.Trim());
+        Assert.IsFalse(HasTroubleButton(), "An unanswered consent question is offered as trouble with the ad.");
+
+        agree.Click();
+
+        section.WaitForAssertion(() => Assert.IsTrue(HasTroubleButton(), "An ad that fails once the user agreed offers no help."));
+
+        bool HasTroubleButton() => section.FindAll("button").Any(b => b.TextContent.Contains("Having trouble watching ad?"));
+    }
+
+    /// <summary>A bUnit context with the services the web app's client registers, and a fake of the ads service.</summary>
+    private static BunitContext CreateUpgradeSectionContext(out IAdsService adsService)
+    {
+        var ctx = new BunitContext();
+
+        ctx.JSInterop.Mode = JSRuntimeMode.Loose;
+
+        var configuration = new ConfigurationManager();
+        configuration.AddClientConfigurations(clientEntryAssemblyName: "Boilerplate.Client.Web");
+        configuration["ServerAddress"] = "http://localhost/";
+
+        ctx.Services.RemoveAll<HttpClient>();
+        ctx.Services.RemoveAll<IAuthorizationService>();
+        ctx.Services.RemoveAll<AuthenticationStateProvider>();
+        ctx.Services.RemoveAll<IAuthorizationPolicyProvider>();
+
+        ctx.Services.AddSingleton<IConfiguration>(configuration);
+        ctx.Services.AddLogging();
+        ctx.Services.AddClientWebProjectServices(configuration);
+        ctx.Services.AddScoped<ClientExceptionHandlerBase, WebClientExceptionHandler>();
+        ctx.Services.AddScoped(_ => new HttpClient { BaseAddress = new Uri("http://localhost/") });
+        ctx.Services.AddBrowserlessClientServices();
+
+        adsService = A.Fake<IAdsService>();
+        ctx.Services.AddSingleton(adsService);
+
+        ctx.SetRendererInfo(new RendererInfo("WebAssembly", isInteractive: true));
+
+        return ctx;
+    }
+    //#endif
 
     private static (AdsService sut, FakeAdsJsRuntime jsRuntime, FakeTimeProvider timeProvider) CreateSut(bool advertisingConsent = true)
     {

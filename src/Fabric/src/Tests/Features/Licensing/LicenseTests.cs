@@ -22,7 +22,7 @@ namespace Bit.Fabric.Tests.Features.Licensing;
 /// public half of the key the server signs with.
 /// </summary>
 [TestClass]
-public class LicenseTests
+public partial class LicenseTests
 {
     public TestContext TestContext { get; set; } = default!;
 
@@ -341,7 +341,7 @@ public class LicenseTests
     {
         using var recorder = new MetricRecorder("licensing.trials", "licensing.licenses");
 
-        await using var server = await StartServer();
+        await using var server = await StartServer(configuration => configuration["Licensing:FreeLicenses"] = "3");
         using var http = server.CreateRawHttpClient();
         var shared = Guid.NewGuid();
         var fromCi = Guid.NewGuid();

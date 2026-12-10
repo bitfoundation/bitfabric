@@ -11797,6 +11797,18 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="LicenseProjectAlreadyLicensed" xml:space="preserve">
     <value>Dit project heeft zijn licentie al.</value>
   </data>
+  <data name="FreeLicenses" xml:space="preserve">
+    <value>Gratis licenties</value>
+  </data>
+  <data name="LicenseFreeLicenseUsed" xml:space="preserve">
+    <value>De gratis licentie van uw account wordt al door een ander project gebruikt. Een licentie voor dit project hoort bij het Pro-abonnement.</value>
+  </data>
+  <data name="LicenseFreeLicensesUsed" xml:space="preserve">
+    <value>De {0} gratis licenties van uw account worden al door andere projecten gebruikt. Een licentie voor dit project hoort bij het Pro-abonnement.</value>
+  </data>
+  <data name="LicenseSeeThePlans" xml:space="preserve">
+    <value>Bekijk de abonnementen</value>
+  </data>
   <data name="LicenseCodeNotFromBit" xml:space="preserve">
     <value>De code van deze link is er geen die bit CLI maakt. Voer de bit-opdracht opnieuw uit voor een nieuwe link.</value>
   </data>
@@ -12456,6 +12468,9 @@ In minder dan 250 woorden: wat klopt en wat niet voor elk van de drie, en jouw k
   </data>
   <data name="CliRefCheck" xml:space="preserve">
     <value>Controleert een wijziging vóór de pull request: de opmaak, of de api nog werkt met de appversies die je gebruikers draaien, en de tests die de wijziging dekken.</value>
+  </data>
+  <data name="CliRefHook" xml:space="preserve">
+    <value>Voert de controles van de git hooks van het project uit, die een commit of push tegenhouden met een .env-bestand, een sleutel, een token of een bestand van meer dan 10 MB.</value>
   </data>
   <data name="CliRefDb" xml:space="preserve">
     <value>Zet de ontwikkeldatabase terug, zodat de volgende start van de app hem opnieuw aanmaakt en vult, of opent hem in DbGate.</value>

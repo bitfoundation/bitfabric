@@ -148,7 +148,8 @@ public partial class GrowthTests
     {
         var server = new AppTestServer();
 
-        await server.Build().Start(TestContext.CancellationToken);
+        // The global admin's account licenses several projects of its own.
+        await server.Build(configureTestConfiguration: configuration => configuration["Licensing:FreeLicenses"] = "10").Start(TestContext.CancellationToken);
 
         return server;
     }

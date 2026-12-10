@@ -3636,6 +3636,15 @@
     <data name="ThemeAnyComponentCanBeShown" xml:space="preserve">
         <value>يمكن عرض أي مكوّن في نافذة مشروطة من الشيفرة، دون ترميز في الصفحة.</value>
     </data>
+    <data name="ThemeSurfacesPanelFromTheService" xml:space="preserve">
+        <value>لوحة من الخدمة</value>
+    </data>
+    <data name="ThemeOpenedByBitPanelService" xml:space="preserve">
+        <value>فُتحت بواسطة BitPanelService</value>
+    </data>
+    <data name="ThemeAnyComponentCanBeShownInAPanel" xml:space="preserve">
+        <value>يمكن عرض أي مكوّن في لوحة جانبية من الكود، دون ترميز في الصفحة.</value>
+    </data>
     <data name="ThemeTypographyTheTypeRampBitTextDraws" xml:space="preserve">
         <value>سلّم الخطوط الذي يرسمه BitText، ثم الخطوط والأحجام والأوزان التي يُبنى منها، وأخيرًا رموز التصميم التي تنسّق النص داخل بعض المكونات.</value>
     </data>
@@ -3710,6 +3719,21 @@
     </data>
     <data name="ThemeUtilitiesScrollTheBox" xml:space="preserve">
         <value>مرّر المربع</value>
+    </data>
+    <data name="ThemeButtonsBackToTop" xml:space="preserve">
+        <value>العودة إلى الأعلى</value>
+    </data>
+    <data name="ThemeLayoutsContainerCentered" xml:space="preserve">
+        <value>في المنتصف، بعرض 24rem على الأكثر</value>
+    </data>
+    <data name="ThemeLayoutsWithoutGutters" xml:space="preserve">
+        <value>بدون هوامش جانبية</value>
+    </data>
+    <data name="ThemeUtilitiesTerminal" xml:space="preserve">
+        <value>الطرفية</value>
+    </data>
+    <data name="ThemeUtilitiesMapOf" xml:space="preserve">
+        <value>خريطة {0}</value>
     </data>
     <data name="ThemeUtilitiesSwipeInTheBox" xml:space="preserve">
         <value>اسحب داخل المربع</value>

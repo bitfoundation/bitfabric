@@ -11797,6 +11797,18 @@
   <data name="LicenseProjectAlreadyLicensed" xml:space="preserve">
     <value>هذا المشروع لديه ترخيصه بالفعل.</value>
   </data>
+  <data name="FreeLicenses" xml:space="preserve">
+    <value>التراخيص المجانية</value>
+  </data>
+  <data name="LicenseFreeLicenseUsed" xml:space="preserve">
+    <value>الترخيص المجاني لحسابك مستخدم بالفعل لمشروع آخر. يأتي ترخيص هذا المشروع مع خطة Pro.</value>
+  </data>
+  <data name="LicenseFreeLicensesUsed" xml:space="preserve">
+    <value>التراخيص المجانية لحسابك وعددها {0} مستخدمة بالفعل لمشاريع أخرى. يأتي ترخيص هذا المشروع مع خطة Pro.</value>
+  </data>
+  <data name="LicenseSeeThePlans" xml:space="preserve">
+    <value>عرض الخطط</value>
+  </data>
   <data name="LicenseCodeNotFromBit" xml:space="preserve">
     <value>رمز هذا الرابط ليس من الرموز التي يصنعها bit CLI. شغّل أمر bit مجددًا للحصول على رابط جديد.</value>
   </data>
@@ -12456,6 +12468,9 @@
   </data>
   <data name="CliRefCheck" xml:space="preserve">
     <value>يفحص التغيير قبل طلب السحب (pull request) الخاص به: التنسيق، وما إذا كانت الـ api لا تزال تعمل مع إصدارات التطبيق التي يشغّلها مستخدموك، والاختبارات التي تغطي التغيير.</value>
+  </data>
+  <data name="CliRefHook" xml:space="preserve">
+    <value>يشغّل فحوص git hooks الخاصة بالمشروع، التي توقف أي commit أو push يحمل ملف .env أو مفتاحًا أو token أو ملفًا أكبر من 10 MB.</value>
   </data>
   <data name="CliRefDb" xml:space="preserve">
     <value>يعيد تعيين قاعدة بيانات التطوير، فيُنشئها التطبيق ويملؤها بالبيانات الأولية من جديد عند تشغيله التالي، أو يفتحها في DbGate.</value>
