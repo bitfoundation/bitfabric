@@ -300,9 +300,8 @@ public static class WebAuthnFacts
 
     public static readonly GuideExcerpt CdWebAppUrl = new(CdFile, """
         ServerAddress: ${{ vars.SERVER_API_ADDRESS || vars.SERVER_ADDRESS }}
-        # The web app's address, whose domain the apps' passkeys belong to.
         WebAppUrl: ${{ vars.SERVER_ADDRESS }}
-        """, [3]);
+        """, [2]);
 
     public static readonly string[][] AppOrigins =
     [

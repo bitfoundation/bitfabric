@@ -350,7 +350,6 @@ jobs:
         env:
           StatusPageSummaryUrl: ${{ vars.STATUS_PAGE_SUMMARY_URL }}
           ServerAddress: ${{ vars.SERVER_API_ADDRESS || vars.SERVER_ADDRESS }}
-          # The web app's address, whose domain the apps' passkeys belong to (bitfabric-internal/specs/accounts.md).
           WebAppUrl: ${{ vars.SERVER_ADDRESS }}
           Belemetry.OtlpEndpoint: ${{ vars.SERVER_ADDRESS }}
           ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
@@ -492,7 +491,6 @@ jobs:
         env:
           StatusPageSummaryUrl: ${{ vars.STATUS_PAGE_SUMMARY_URL }}
           ServerAddress: ${{ vars.SERVER_API_ADDRESS || vars.SERVER_ADDRESS }}
-          # The web app's address, whose domain the apps' passkeys belong to (bitfabric-internal/specs/accounts.md).
           WebAppUrl: ${{ vars.SERVER_ADDRESS }}
           Belemetry.OtlpEndpoint: ${{ vars.SERVER_ADDRESS }}
           ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
@@ -583,7 +581,6 @@ jobs:
         env:
           StatusPageSummaryUrl: ${{ vars.STATUS_PAGE_SUMMARY_URL }}
           ServerAddress: ${{ vars.SERVER_API_ADDRESS || vars.SERVER_ADDRESS }}
-          # The web app's address, whose domain the apps' passkeys belong to (bitfabric-internal/specs/accounts.md).
           WebAppUrl: ${{ vars.SERVER_ADDRESS }}
           Belemetry.OtlpEndpoint: ${{ vars.SERVER_ADDRESS }}
           ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
