@@ -173,6 +173,7 @@ public class OutdatedTests
               build:
                 steps:
                   - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v5.0.0
+                  - uses: actions/setup-node@v5
             """);
         host.BitFabric.Online = true;
         host.BitFabric.Versions = ["11.1.0", "11.0.0"];
@@ -195,6 +196,7 @@ public class OutdatedTests
             ["https://api.nuget.org/v3-vulnerabilities/base.json"] = """{"serilog":[{"url":"https://github.com/advisories/GHSA-serilog","severity":2,"versions":"[4.0.0, 4.0.1)"}]}""",
             ["https://registry.npmjs.org/typescript"] = $$$"""{"versions":{"5.9.3":{},"6.0.1":{},"6.0.2":{}},"time":{"created":"{{{Ago(900)}}}","5.9.3":"{{{Ago(90)}}}","6.0.1":"{{{Ago(10)}}}","6.0.2":"{{{Ago(1)}}}"}}""",
             ["https://api.github.com/repos/actions/checkout/releases?per_page=100"] = $$"""[{"tag_name":"v6.0.1","draft":false,"published_at":"{{Ago(1)}}"},{"tag_name":"v6.0.0","draft":false,"published_at":"{{Ago(30)}}"},{"tag_name":"v5.0.0","draft":false,"published_at":"{{Ago(200)}}"}]""",
+            ["https://api.github.com/repos/actions/setup-node/releases?per_page=100"] = $$"""[{"tag_name":"v5.2.0","draft":false,"published_at":"{{Ago(1)}}"},{"tag_name":"v5.1.0","draft":false,"published_at":"{{Ago(20)}}"}]""",
             ["https://builds.dotnet.microsoft.com/dotnet/release-metadata/releases-index.json"] = $$"""{"releases-index":[{"channel-version":"10.0","latest-sdk":"10.0.203","latest-release-date":"{{Day(1)}}","security":true}]}"""
         });
 
@@ -202,7 +204,7 @@ public class OutdatedTests
 
         var output = host.FlatOutput;
         StringAssert.Contains(output, "Polly 8.6.2 8.7.0 src/", "8.8.0 is two days old and 8.8.1 is unlisted, so the newest a week old.");
-        StringAssert.Contains(output, $"Polly 8.6.2 8.8.0 {Day(2)} {now.AddDays(5):yyyy-MM-dd}");
+        StringAssert.Contains(output, $"Polly 8.6.2 8.8.0 {Day(2)} {Day(-5)}");
         StringAssert.Contains(output, "typescript 5.9.3 6.0.1 src/");
         StringAssert.Contains(output, $"typescript 5.9.3 6.0.2 {Day(1)}");
         StringAssert.Contains(output, "actions/checkout v5.0.0 v6.0.0 .github/");
@@ -212,6 +214,7 @@ public class OutdatedTests
         StringAssert.Contains(output, "dotnet-sdk 10.0.100 10.0.203", "A security release of the SDK doesn't wait.");
         StringAssert.Contains(output, "Bit.Butil 11.0.0 11.1.0 src/", "bit platform's own packages don't wait.");
         Assert.IsFalse(output.Contains("8.8.1", StringComparison.Ordinal), "An unlisted version is never offered.");
+        Assert.IsFalse(output.Contains("actions/setup-node", StringComparison.Ordinal), "v5 already takes v5.1.0 and v5.2.0, however new.");
     }
 
     [TestMethod]

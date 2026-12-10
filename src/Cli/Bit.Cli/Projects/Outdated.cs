@@ -323,12 +323,18 @@ public sealed partial class Outdated(CliServices cli, string folder)
 
                 var held = advisory is null && newestOfAll is not null && VersionOrder.Compare(newestOfAll, target) > 0 ? skips.FirstOrDefault(h => VersionOrder.Compare(h.Skip, newestOfAll) == 0) : null;
 
-                if (tooNew is not null && VersionOrder.Compare(target, tooNew.Version) >= 0)
+                // A floating pin such as v5 already takes every version it covers, the ones too new to offer too.
+                if (VersionOrder.Covers(current, target))
+                {
+                    target = current;
+                }
+
+                if (tooNew is not null && (VersionOrder.Compare(target, tooNew.Version) >= 0 || VersionOrder.Covers(current, tooNew.Version)))
                 {
                     tooNew = null;
                 }
 
-                if ((VersionOrder.Compare(target, current) <= 0 || VersionOrder.Covers(current, target)) && held is null && tooNew is null)
+                if (VersionOrder.Compare(target, current) <= 0 && held is null && tooNew is null)
                     return null;
 
                 return new OutdatedPin(kind, name, current, target, [.. group], held, held is null ? null : newestOfAll) { Cap = cap, Advisory = advisory, TooNew = tooNew };

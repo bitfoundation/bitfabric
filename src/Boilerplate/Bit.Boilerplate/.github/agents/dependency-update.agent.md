@@ -25,16 +25,17 @@ on the newest version of everything it uses, as far as each one works.
      2.0.0-beta.4, with 2.0.0 and 2.1.0 out, goes to 2.1.0.
    - A version published less than seven days ago waits for a later run: one published from a maintainer's stolen token
      is mostly found and removed by then. bit outdated lists it as too new, the project's `.npmrc` files set
-     `min-release-age=7`, so npm picks the same, and `ignore-scripts=true`, so no package runs code while it installs,
-     and its `nuget.config` sets `minPublishAgeHours="168"`, so `dotnet package add` and `update` pick the same.
+     `min-release-age=7`, so npm 11.10 and newer pick the same (`npm install -g npm@latest` first), and
+     `ignore-scripts=true`, so no package runs code while it installs, and its `nuget.config` sets
+     `minPublishAgeHours="168"`, so `dotnet package add` and `update` pick the same from the .NET 11 SDK on.
    - A version a row of `.github/dependency-holds.md` names is skipped, and only that one: a newer version than the one
      that failed is tried again.
    - Before trying a version, look at the frameworks it supports (its nuget.org page lists them). One with nothing for
      the project's .NET version is skipped without a build, and the newest one that has it is tried instead.
 4. A version NuGet reports as vulnerable (NU1901 to NU1904 in a restore, or `dotnet list package --vulnerable
    --include-transitive`) or `npm audit` is moved past even where the cap, a hold or the week would keep it: to the lowest
-   version they don't report, a transitive NuGet one by pinning it directly, and an npm one too new for the `.npmrc` with
-   `--min-release-age=0` on that command. Say it in the report as a security fix. A warning on a package whose
+   version they don't report, a transitive NuGet one by pinning it directly, and an npm one too new for the `.npmrc` by
+   itself, `npm install <package>@<version> --min-release-age=0`, so nothing else younger than a week comes with it. Say it in the report as a security fix. A warning on a package whose
    DLL the .NET shared framework also carries, such as `System.Security.Cryptography.Pkcs`, is noise: the framework's
    copy is the one that runs, so check `bin` before adding a reference.
 5. Run `npm install` where a `package.json` changed, then `bit check --all-tests`.
