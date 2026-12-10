@@ -29,6 +29,7 @@ public class ReleaseNotesTests
         var order = versions.Select(version => version.Version).ToList();
         Assert.IsLessThan(order.IndexOf("11.0.0-pre-26"), order.IndexOf("11.0.0"), "A stable version comes after every prerelease of it.");
         Assert.IsLessThan(order.IndexOf("11.0.0"), order.IndexOf("11.1.0-pre-01"), "A prerelease of the next version comes after the last stable one.");
+        Assert.IsLessThan(order.IndexOf("11.1.0-pre-01"), order.IndexOf("11.1.0"));
         var stable = versions.Single(version => version.Version is "11.0.0");
         Assert.IsFalse(stable.IsPrerelease);
         Assert.AreEqual(new DateOnly(2026, 12, 2), stable.ReleasedOn);
@@ -60,8 +61,8 @@ public class ReleaseNotesTests
         Assert.AreEqual("en", (await releaseNotes.GetNotes("11.0.0", "de-DE", TestContext.CancellationToken)).Language, "A language without notes of its own gets English.");
 
         var latest = await releaseNotes.GetLatest("en-US", TestContext.CancellationToken);
-        Assert.AreEqual("11.0.0", latest.Version, "The newest stable version, as GitHub's Latest is.");
-        Assert.AreEqual(english.Highlights, latest.Highlights);
+        Assert.AreEqual("11.1.0", latest.Version, "The newest stable version, as GitHub's Latest is.");
+        Assert.AreEqual((await releaseNotes.GetNotes("11.1.0", "en-US", TestContext.CancellationToken)).Highlights, latest.Highlights);
 
         await Assert.ThrowsExactlyAsync<ResourceNotFoundException>(() => releaseNotes.GetNotes("9.9.9", "en", TestContext.CancellationToken));
         await Assert.ThrowsExactlyAsync<ResourceNotFoundException>(() => releaseNotes.GetNotes("v-11.0.0", "en", TestContext.CancellationToken), "A version by bit.json's spelling alone: each has one address.");
