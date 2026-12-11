@@ -86,10 +86,21 @@
              which Native AOT turns off unless asked. Building it needs the Android NDK. Set PublishAot to false to run the app
              on CoreCLR again, such as when a page fails with "missing native code or metadata" (the troubleshoot skill). -->
         <PublishAot>true</PublishAot>
-        <TrimMode>partial</TrimMode>
+        <!-- Trims every assembly but the app's own, which the router reads its pages from: the native library comes out a fifth smaller. -->
+        <TrimMode>full</TrimMode>
         <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+        <!-- Keeps the native library compressed in the app bundle: Google Play then shows less than half the size, for the same download and startup, while the app takes more space on the device. -->
+        <AndroidBundleConfigurationFile>Platforms/Android/BundleConfig.json</AndroidBundleConfigurationFile>
         <!--#endif-->
     </PropertyGroup>
+
+    <!--#if (framework != 'net10.0')-->
+    <ItemGroup Condition=" '$(TrimMode)' == 'full' ">
+        <TrimmerRootAssembly Include="Boilerplate.Client.Maui" />
+        <TrimmerRootAssembly Include="Boilerplate.Client.Core" />
+        <TrimmerRootAssembly Include="Boilerplate.Shared" />
+    </ItemGroup>
+    <!--#endif-->
 
     <PropertyGroup Condition="$(TargetFramework.Contains('-ios')) and '$(Environment)' == 'Development'">
 <!--/+:msbuild-conditional:noEmit -->

@@ -122,6 +122,9 @@ without one of them, knowing what it hides.
   struct or a collection of value types. Pass the value as a number or a string, make the struct a class or read it as
   a `JsonElement`, as Bit.CodeAnalyzers' `JSInteropValueTypeAnalyzer` warns at build time. When the cause is outside the
   project's code, or the fix can't wait, set `PublishAot` to `false`, which runs the app on CoreCLR, and tell the user.
+  The same builds trim every assembly but the project's own, so a page, a component or a member reached only through
+  reflection may be gone from them: a `MissingMethodException`, or a part that renders nothing. Name it with
+  `[DynamicDependency]`, or set `TrimMode` to `partial` until it's fixed, and tell the user.
 <!--#endif-->
 - The test that guards the fix is the one ai-dlc's short track writes first, on the fix's branch: an integration test
   under `src/Tests` for what the server does, a UI test for what the user saw, failing the way the environment does.
