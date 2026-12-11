@@ -46,7 +46,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
                           // A global admin sees every tenant's roles only while NO tenant is selected; once one is, the
                           // list narrows to that tenant's roles plus the global ones (g-admin), which is the same
                           // scoping UserClaimsService applies when it builds a token. Otherwise the page grows by one
-                          // t-admin (and one demo, ...) per tenant and stops being usable.
+                          // t-admin (and one members, ...) per tenant and stops being usable.
                           .WhereIf(canManageAllTenants && currentTenantId is not null, r => r.TenantId == null || r.TenantId == currentTenantId)
                           .Project();
         //#endif
@@ -391,7 +391,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
     {
         var role = await GetRoleById(roleId, cancellationToken);
 
-        // Emptying any other role - including demo and t-admin - is a legitimate bulk operation. g-admin is not: this
+        // Emptying any other role - including members and t-admin - is a legitimate bulk operation. g-admin is not: this
         // deletes every assignment at once, so it always removes the LAST global admin, which is exactly what
         // ToggleUserRole refuses to do one row at a time. Afterwards nobody can grant g-admin back either, because
         // doing so itself requires being a global admin - so the deployment is locked out with no in-app way back.

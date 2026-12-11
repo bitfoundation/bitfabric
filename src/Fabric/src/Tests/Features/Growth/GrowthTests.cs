@@ -141,7 +141,7 @@ public partial class GrowthTests
 
         Assert.Contains(AppFeatures.System.Growth_View, AppFeatures.GetGlobalAdminFeatures().Select(feature => feature.Value).ToArray());
         Assert.DoesNotContain(AppFeatures.System.Growth_View, AppFeatures.GetTenantAdminFeatures().Select(feature => feature.Value).ToArray());
-        Assert.DoesNotContain(AppFeatures.System.Growth_View, AppFeatures.GetDemoFeatures().Select(feature => feature.Value).ToArray());
+        Assert.DoesNotContain(AppFeatures.System.Growth_View, AppFeatures.GetMembersFeatures().Select(feature => feature.Value).ToArray());
     }
 
     private async Task<AppTestServer> StartServer()

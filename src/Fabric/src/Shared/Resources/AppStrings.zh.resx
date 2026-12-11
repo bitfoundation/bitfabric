@@ -12952,6 +12952,9 @@
     <data name="BuiltInUserGroupHint" xml:space="preserve">
     <value>内置：不能重命名或删除。</value>
   </data>
+    <data name="MembersUserGroupHint" xml:space="preserve">
+    <value>每位新成员都会加入此组，因此此组提供的内容，每位成员都会获得。</value>
+  </data>
     <data name="Create" xml:space="preserve">
     <value>创建</value>
   </data>

@@ -6,7 +6,7 @@ How people get an account and into it on every platform the app runs on: a passw
 
 ## Requirements
 
-- **Sign-up** takes an email address or a phone number, never both, and a password of at least 8 characters (`Identity:Password`), and offers the outside providers too. A 6-digit code sent there, with a link in the email, confirms the account, signs the user in and takes them back to the page they started from. An account signs in only once its email or phone is confirmed or it has a provider's login (`Identity:SignIn:RequireConfirmedAccount`). Everyone who signs up joins `demo` (`users-and-groups.md`) and agrees to the terms (`profile-and-privacy.md`).
+- **Sign-up** takes an email address or a phone number, never both, and a password of at least 8 characters (`Identity:Password`), and offers the outside providers too. A 6-digit code sent there, with a link in the email, confirms the account, signs the user in and takes them back to the page they started from. An account signs in only once its email or phone is confirmed or it has a provider's login (`Identity:SignIn:RequireConfirmedAccount`). Everyone who signs up joins `members` (`users-and-groups.md`) and agrees to the terms (`profile-and-privacy.md`).
 <!--#if (captcha == "reCaptcha")-->
   - Google reCAPTCHA guards the sign-up form.
 <!--#endif-->
@@ -20,7 +20,7 @@ How people get an account and into it on every platform the app runs on: a passw
   - The code also reaches the user's other trusted devices (`sessions.md`) as a notification.
 <!--#endif-->
   - Acceptance: a used code is refused, counts as no failed attempt and opens no session. A phone number typed with spaces, dots or brackets gets its text.
-- **Outside providers**: Google, Microsoft Entra ID (`AzureAD`), Apple, Facebook, GitHub, X (`Twitter`) and Keycloak, each offered once its settings under `Authentication` in the server's `appsettings.json` are filled in. The app finds the account linked to that login, else the one with the same email or phone, else creates one in `demo`, and marks the email or phone the provider gives as confirmed. A Keycloak user joins no group here: their Keycloak groups and attributes become their groups and features, read again whenever a token is issued, so a user disabled in Keycloak loses the app at a later refresh.
+- **Outside providers**: Google, Microsoft Entra ID (`AzureAD`), Apple, Facebook, GitHub, X (`Twitter`) and Keycloak, each offered once its settings under `Authentication` in the server's `appsettings.json` are filled in. The app finds the account linked to that login, else the one with the same email or phone, else creates one in `members`, and marks the email or phone the provider gives as confirmed. A Keycloak user joins no group here: their Keycloak groups and attributes become their groups and features, read again whenever a token is issued, so a user disabled in Keycloak loses the app at a later refresh.
 <!--#if (aspire == true)-->
   - In development, a Keycloak with demo accounts starts with the app.
 <!--#endif-->

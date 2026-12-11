@@ -12972,6 +12972,9 @@
     <data name="BuiltInUserGroupHint" xml:space="preserve">
     <value>پیش‌ساخته: نمی‌توان نامش را تغییر داد یا حذفش کرد.</value>
   </data>
+    <data name="MembersUserGroupHint" xml:space="preserve">
+    <value>هر عضو تازه به این گروه می‌پیوندد، پس هرچه این گروه بدهد، همه‌ی اعضا می‌گیرند.</value>
+  </data>
     <data name="Create" xml:space="preserve">
     <value>ایجاد</value>
   </data>

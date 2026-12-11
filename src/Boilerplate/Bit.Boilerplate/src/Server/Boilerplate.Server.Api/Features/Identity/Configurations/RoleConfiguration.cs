@@ -30,7 +30,7 @@ public partial class RoleConfiguration : IEntityTypeConfiguration<Role>
         //#if (database != "MySql")
         //#if (IsInsideProjectTemplate == true)
         // MySQL has no filtered indexes: MySqlMigrationsSqlGenerator silently DROPS the filter, which would turn this
-        // into an unconditional UNIQUE(Name) - and since every tenant gets its own t-admin and demo role
+        // into an unconditional UNIQUE(Name) - and since every tenant gets its own t-admin and members role
         // (See TenantController.Create), creating the second tenant would then fail with a duplicate-key error.
         // Under MySql the uniqueness of global role names is therefore left to AppRoleValidator, which already scopes
         // role names by TenantId.
@@ -76,8 +76,8 @@ public partial class RoleConfiguration : IEntityTypeConfiguration<Role>
         builder.HasData(new Role
         {
             Id = Guid.Parse("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8"),
-            Name = AppRoles.Demo,
-            NormalizedName = AppRoles.Demo.ToUpperInvariant(),
+            Name = AppRoles.Members,
+            NormalizedName = AppRoles.Members.ToUpperInvariant(),
             ConcurrencyStamp = "9ff71672-a1d5-4f97-abb7-d87d6b47d5e8",
             //#if (multitenant == true)
             TenantId = TenantConfiguration.FallbackTenantId

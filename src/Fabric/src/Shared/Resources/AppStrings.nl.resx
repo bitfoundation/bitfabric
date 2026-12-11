@@ -12952,6 +12952,9 @@ In minder dan 250 woorden: wat klopt en wat niet voor elk van de drie, en jouw k
     <data name="BuiltInUserGroupHint" xml:space="preserve">
     <value>Ingebouwd: kan niet worden hernoemd of verwijderd.</value>
   </data>
+    <data name="MembersUserGroupHint" xml:space="preserve">
+    <value>Elk nieuw lid komt in deze groep, dus wat de groep geeft, krijgt elk lid.</value>
+  </data>
     <data name="Create" xml:space="preserve">
     <value>Aanmaken</value>
   </data>

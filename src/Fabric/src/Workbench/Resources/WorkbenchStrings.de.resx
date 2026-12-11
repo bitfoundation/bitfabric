@@ -1443,8 +1443,8 @@
     <data name="RoleTenantAdmin" xml:space="preserve">
         <value>T-Admin</value>
     </data>
-    <data name="RoleDemo" xml:space="preserve">
-        <value>Demo</value>
+    <data name="RoleMember" xml:space="preserve">
+        <value>Mitglied</value>
     </data>
     <data name="Width" xml:space="preserve">
         <value>Breite</value>

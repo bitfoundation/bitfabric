@@ -202,7 +202,7 @@ public static class IdentityFacts
         """, [4, 7]);
 
     //#if (multitenant == true)
-    public const string Roles = "`g-admin` (every feature, everywhere), `t-admin` (a tenant's admin; each tenant has its own) and `demo`, which every new account gets";
+    public const string Roles = "`g-admin` (every feature, everywhere), `t-admin` (a tenant's admin; each tenant has its own) and `members`, which every new account gets";
 
     public static readonly GuideExcerpt UsersPage = new(UsersPageFile, """
         @attribute [Route(PageUrls.Users)]
@@ -218,7 +218,7 @@ public static class IdentityFacts
     //#if (IsInsideProjectTemplate == true)
     /*
     //#endif
-    public const string Roles = "`g-admin` (every feature) and `demo`, which every new account gets";
+    public const string Roles = "`g-admin` (every feature) and `members`, which every new account gets";
 
     public static readonly GuideExcerpt UsersPage = new(UsersPageFile, """
         @attribute [Route(PageUrls.Users)]

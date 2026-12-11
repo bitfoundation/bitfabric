@@ -64,21 +64,21 @@ public partial class TenantController : AppControllerBase, ITenantController
 
         await DbContext.UserRoles.AddAsync(new() { UserId = userId, RoleId = tenantAdminRole.Id, TenantId = tenantToAdd.Id }, cancellationToken);
 
-        var demoRole = new Role
+        var membersRole = new Role
         {
             Id = Guid.CreateSequentialGuid(),
-            Name = AppRoles.Demo,
-            NormalizedName = AppRoles.Demo.ToUpperInvariant(),
+            Name = AppRoles.Members,
+            NormalizedName = AppRoles.Members.ToUpperInvariant(),
             TenantId = tenantToAdd.Id,
             ConcurrencyStamp = Guid.NewGuid().ToString()
         };
-        await DbContext.Roles.AddAsync(demoRole, cancellationToken);
+        await DbContext.Roles.AddAsync(membersRole, cancellationToken);
 
-        foreach (var feature in AppFeatures.GetDemoFeatures())
+        foreach (var feature in AppFeatures.GetMembersFeatures())
         {
             await DbContext.RoleClaims.AddAsync(new()
             {
-                RoleId = demoRole.Id,
+                RoleId = membersRole.Id,
                 ClaimType = AppClaimTypes.FEATURES,
                 ClaimValue = feature.Value
             }, cancellationToken);
@@ -152,16 +152,16 @@ public partial class TenantController : AppControllerBase, ITenantController
             ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.TenantCouldNotBeFound)]);
 
         var user = await userManager.FindUser(new() { Email = request.Email, PhoneNumber = request.PhoneNumber })
-            ?? await userManager.CreateUserWithDemoRole(new IdentityRequestDto { Email = request.Email, PhoneNumber = request.PhoneNumber }); // Creates the user with a random password. The user can reset it later.
+            ?? await userManager.CreateUserWithMembersRole(new IdentityRequestDto { Email = request.Email, PhoneNumber = request.PhoneNumber }); // Creates the user with a random password. The user can reset it later.
 
         if (await DbContext.TenantMemberships.AnyAsync(tm => tm.TenantId == tenantId && tm.UserId == user.Id, cancellationToken))
             throw new BadRequestException(Localizer[nameof(AppStrings.UserIsAlreadyInTenantErrorMessage)]);
 
-        // Grant the tenant's demo role so that once she accepts the invitation she actually gets the tenant's demo
-        // features (e.g. the Dashboard). Freshly-created users already got it from CreateUserWithDemoRole above, but an
+        // Grant the tenant's members role so that once she accepts the invitation she actually gets its
+        // features (e.g. the Dashboard). Freshly-created users already got it from CreateUserWithMembersRole above, but an
         // already-existing user (e.g. one who had signed in elsewhere first) would otherwise land in the tenant without
-        // any role. AssignDemoRole is idempotent, so calling it for both is safe (See UserManagerExtensions.AssignDemoRole).
-        await userManager.AssignDemoRole(user.Id, tenantId);
+        // any role. AssignMembersRole is idempotent, so calling it for both is safe (See UserManagerExtensions.AssignMembersRole).
+        await userManager.AssignMembersRole(user.Id, tenantId);
 
         var invitationLink = new Uri(HttpContext.Request.GetWebAppUrl(), PageUrls.ManageMyTenants);
 

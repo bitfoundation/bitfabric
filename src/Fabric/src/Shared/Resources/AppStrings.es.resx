@@ -12952,6 +12952,9 @@ En menos de 250 palabras: qué se sostiene y qué no en cada una de las tres, y 
     <data name="BuiltInUserGroupHint" xml:space="preserve">
     <value>Integrado: no se puede renombrar ni eliminar.</value>
   </data>
+    <data name="MembersUserGroupHint" xml:space="preserve">
+    <value>Cada nuevo miembro se une a este grupo, así que todos los miembros reciben lo que da.</value>
+  </data>
     <data name="Create" xml:space="preserve">
     <value>Crear</value>
   </data>

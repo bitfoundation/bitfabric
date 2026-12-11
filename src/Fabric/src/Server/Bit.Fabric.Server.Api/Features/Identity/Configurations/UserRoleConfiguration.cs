@@ -19,10 +19,10 @@ public partial class UserRoleConfiguration : IEntityTypeConfiguration<UserRole>
         // store-admin@bitfabric.co is the default store tenant's admin.
         builder.HasData(new UserRole { RoleId = tenantAdminRoleId, UserId = storeAdminUserId, TenantId = TenantConfiguration.FallbackTenantId });
 
-        var demoRoleId = Guid.Parse("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8");
+        var membersRoleId = Guid.Parse("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8");
         var storeUserUserId = Guid.Parse("4ff71671-a1d6-4f97-abb9-d87d7b47d6e4");
 
-        // store-user@bitfabric.co is a regular member of the default store tenant's demo user-group.
-        builder.HasData(new UserRole { RoleId = demoRoleId, UserId = storeUserUserId, TenantId = TenantConfiguration.FallbackTenantId });
+        // store-user@bitfabric.co is a regular member of the default store tenant's members user-group.
+        builder.HasData(new UserRole { RoleId = membersRoleId, UserId = storeUserUserId, TenantId = TenantConfiguration.FallbackTenantId });
     }
 }

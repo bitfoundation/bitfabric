@@ -231,8 +231,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     {
                         Id = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8"),
                         ConcurrencyStamp = "9ff71672-a1d5-4f97-abb7-d87d6b47d5e8",
-                        Name = "demo",
-                        NormalizedName = "DEMO",
+                        Name = "members",
+                        NormalizedName = "MEMBERS",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
                     });
             });

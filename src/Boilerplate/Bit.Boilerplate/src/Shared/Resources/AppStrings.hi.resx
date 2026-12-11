@@ -2329,6 +2329,9 @@
     <data name="BuiltInUserGroupHint" xml:space="preserve">
     <value>अंतर्निहित: इसका नाम बदला या इसे हटाया नहीं जा सकता।</value>
   </data>
+    <data name="MembersUserGroupHint" xml:space="preserve">
+    <value>हर नया सदस्य इस समूह में जुड़ता है, इसलिए यह समूह जो देता है, वह हर सदस्य को मिलता है।</value>
+  </data>
     <data name="Create" xml:space="preserve">
     <value>बनाएं</value>
   </data>

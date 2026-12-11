@@ -133,6 +133,11 @@
                     </BitStack>
                 </BitStack>
 
+                @if (selectedRole.Name == AppRoles.Members)
+                {
+                    <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.MembersUserGroupHint)]</BitText>
+                }
+
                 <BitPivot @key="selectedRole.Id" Classes="@(new() { Root = "details-tabs", Body = "details-tabs-body" })">
                     @if (canManageRoles)
                     {

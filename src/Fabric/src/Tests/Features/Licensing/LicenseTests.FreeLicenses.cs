@@ -119,7 +119,7 @@ public partial class LicenseTests
 
         Assert.Contains(AppFeatures.System.FreeLicenses_Manage, AppFeatures.GetGlobalAdminFeatures().Select(feature => feature.Value).ToArray());
         Assert.DoesNotContain(AppFeatures.System.FreeLicenses_Manage, AppFeatures.GetTenantAdminFeatures().Select(feature => feature.Value).ToArray());
-        Assert.DoesNotContain(AppFeatures.System.FreeLicenses_Manage, AppFeatures.GetDemoFeatures().Select(feature => feature.Value).ToArray());
+        Assert.DoesNotContain(AppFeatures.System.FreeLicenses_Manage, AppFeatures.GetMembersFeatures().Select(feature => feature.Value).ToArray());
     }
 
     private static ClaimDto FreeLicensesClaim(string value) => new() { ClaimType = AppClaimTypes.MAX_FREE_LICENSES, ClaimValue = value };

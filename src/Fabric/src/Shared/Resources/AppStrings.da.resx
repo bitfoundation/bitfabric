@@ -12952,6 +12952,9 @@ På under 250 ord: hvad der holder, og hvad der ikke gør, for hver af de tre, o
     <data name="BuiltInUserGroupHint" xml:space="preserve">
     <value>Indbygget: den kan ikke omdøbes eller slettes.</value>
   </data>
+    <data name="MembersUserGroupHint" xml:space="preserve">
+    <value>Hvert nyt medlem kommer med i denne gruppe, så det, den giver, får alle medlemmer.</value>
+  </data>
     <data name="Create" xml:space="preserve">
     <value>Opret</value>
   </data>

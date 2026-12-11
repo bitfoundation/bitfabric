@@ -188,7 +188,7 @@ public static class IdentityTourFacts
                 //#endif
                 + "."),
             new GuideText($"Admins' features aren't stored at all: they're added while the token is read. {IdentityFacts.ImpliedFeatures} So what an admin can do changes in code, not with a data migration."),
-            new GuideText("Everyone who signs up, or arrives from a provider other than Keycloak, gets the `demo` role, which holds the non-admin features as stored role claims.")
+            new GuideText("Everyone who signs up, or arrives from a provider other than Keycloak, gets the `members` role, which holds the non-admin features as stored role claims.")
         ],
         new("claims", "Users of your Support role should keep full access on any number of devices. What do you do?",
         [
@@ -358,7 +358,7 @@ public static class IdentityTourFacts
             new GuideList(
                 "The user goes to the provider and comes back to the callback.",
                 "The app looks for an account already linked to that login; failing that, for one with the same email or phone number.",
-                "If nothing matches, a new user is made. Keycloak users get no role here, since Keycloak manages theirs; everyone else gets the `demo` role.",
+                "If nothing matches, a new user is made. Keycloak users get no role here, since Keycloak manages theirs; everyone else gets the `members` role.",
                 "The email or phone number the provider gave is marked confirmed, and the server makes a magic link and signs in through the one-time code, so 2FA still applies."),
             new GuideCode(IdentityFacts.ExternalMatch),
             new GuideCallout(true, "Before adding a provider, check that it verifies email addresses", "Step 2 attaches an incoming identity to an existing account on the identifier the provider asserts alone. That's what makes \"Sign in with Google\" reach an account made with a password, and it's safe for the providers shipped here, which only hand out addresses their owner proved. It isn't safe for a provider whose users choose an unverified address: a self-hosted Keycloak realm with self-registration, Entra with personal accounts, or any OpenID Connect provider you add. There, anyone could claim someone else's address and take the account. Require the provider's `email_verified` claim before that step, or replace it with an explicit link-your-account flow."),
@@ -409,8 +409,8 @@ public static class IdentityTourFacts
                 */
                 //#endif
                 //#endif
-                ["`bob`", "`bob`", "`demo`"],
-                ["`alice`", "`alice`", "`demo`"]
+                ["`bob`", "`bob`", "`members`"],
+                ["`alice`", "`alice`", "`members`"]
             ]),
             //#else
             //#if (IsInsideProjectTemplate == true)

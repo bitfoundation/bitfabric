@@ -12952,6 +12952,9 @@
     <data name="BuiltInUserGroupHint" xml:space="preserve">
     <value>مدمجة: لا يمكن إعادة تسميتها أو حذفها.</value>
   </data>
+    <data name="MembersUserGroupHint" xml:space="preserve">
+    <value>ينضم كل عضو جديد إلى هذه المجموعة، لذا يحصل كل الأعضاء على ما تمنحه.</value>
+  </data>
     <data name="Create" xml:space="preserve">
     <value>إنشاء</value>
   </data>

@@ -2329,6 +2329,9 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <data name="BuiltInUserGroupHint" xml:space="preserve">
     <value>Integriert: kann weder umbenannt noch gelöscht werden.</value>
   </data>
+    <data name="MembersUserGroupHint" xml:space="preserve">
+    <value>Jedes neue Mitglied tritt dieser Gruppe bei, daher erhalten alle Mitglieder, was sie vergibt.</value>
+  </data>
     <data name="Create" xml:space="preserve">
     <value>Erstellen</value>
   </data>

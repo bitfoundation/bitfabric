@@ -747,7 +747,7 @@ public partial class _20261116101143_Initial : Migration
             values: new object[,]
             {
                 { new Guid("7ff71671-a1d6-5f97-abb9-d87d7b47d6e9"), "7ff71671-a1d6-5f97-abb9-d87d7b47d6e9", "t-admin", "T-ADMIN", new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1") },
-                { new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8"), "9ff71672-a1d5-4f97-abb7-d87d6b47d5e8", "demo", "DEMO", new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1") }
+                { new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8"), "9ff71672-a1d5-4f97-abb7-d87d6b47d5e8", "members", "MEMBERS", new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1") }
             });
 
         migrationBuilder.InsertData(

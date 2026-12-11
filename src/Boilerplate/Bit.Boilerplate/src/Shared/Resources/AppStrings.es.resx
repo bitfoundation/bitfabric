@@ -2329,6 +2329,9 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <data name="BuiltInUserGroupHint" xml:space="preserve">
     <value>Integrado: no se puede renombrar ni eliminar.</value>
   </data>
+    <data name="MembersUserGroupHint" xml:space="preserve">
+    <value>Cada nuevo miembro se une a este grupo, así que todos los miembros reciben lo que da.</value>
+  </data>
     <data name="Create" xml:space="preserve">
     <value>Crear</value>
   </data>

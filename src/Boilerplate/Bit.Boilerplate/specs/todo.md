@@ -9,7 +9,7 @@ It is also the sample of the offline database: the list lives on the device too,
 
 ## Requirements
 
-- **Who**: users with `Todo_Manage_Self`, which the `demo` group gives everyone who signs up (`users-and-groups.md`), in a privileged session (`sessions.md`). The menu shows the page only to them.
+- **Who**: users with `Todo_Manage_Self`, which the `members` group gives everyone who signs up (`users-and-groups.md`), in a privileged session (`sessions.md`). The menu shows the page only to them.
 - **Each user sees only their own items**, and a new item belongs to whoever created it.
 - **The page** adds an item with Enter or Add, checks it off, struck through, edits its title in place (Enter saves, Escape or Cancel leaves), and deletes it after confirmation. It filters All, Active and Completed, searches titles as the user types (Ctrl+F), sorts by title or date either way, and refreshes when pulled down. Each item shows when it last changed, in the user's time zone (`languages.md`).
 <!--#if (offlineDb == true)-->

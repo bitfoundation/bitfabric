@@ -152,10 +152,10 @@ public class AppFeatures
             .Select(t => (t.Name, t.GetRawConstantValue()!.ToString()!, t.DeclaringType!))];
     }
 
-    private static (string Name, string Value, Type Group)[]? demoFeatures;
-    public static (string Name, string Value, Type Group)[] GetDemoFeatures()
+    private static (string Name, string Value, Type Group)[]? membersFeatures;
+    public static (string Name, string Value, Type Group)[] GetMembersFeatures()
     {
-        return demoFeatures ??= [.. GetGlobalAdminFeatures().Where(f => f.Group != typeof(System) && f.Group != typeof(Management))];
+        return membersFeatures ??= [.. GetGlobalAdminFeatures().Where(f => f.Group != typeof(System) && f.Group != typeof(Management))];
     }
 
     //#if (multitenant == true)

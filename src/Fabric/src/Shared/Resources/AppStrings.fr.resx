@@ -12952,6 +12952,9 @@ En moins de 250 mots : ce qui tient et ce qui ne tient pas pour chacune des troi
     <data name="BuiltInUserGroupHint" xml:space="preserve">
     <value>Intégré : il ne peut être ni renommé ni supprimé.</value>
   </data>
+    <data name="MembersUserGroupHint" xml:space="preserve">
+    <value>Chaque nouveau membre rejoint ce groupe : ce qu'il donne, tous les membres le reçoivent.</value>
+  </data>
     <data name="Create" xml:space="preserve">
     <value>Créer</value>
   </data>

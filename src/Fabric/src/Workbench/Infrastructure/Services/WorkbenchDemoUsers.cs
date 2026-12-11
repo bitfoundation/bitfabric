@@ -9,7 +9,7 @@ public static class WorkbenchDemoUsers
     [
         new(nameof(WorkbenchStrings.DemoUserYas), "yas@bitfabric.co", AppRoles.GlobalAdmin),
         new(nameof(WorkbenchStrings.DemoUserSaleh), "saleh@bitfabric.co", StoreManagerRole),
-        new(nameof(WorkbenchStrings.DemoUserZahra), "zahra@bitfabric.co", AppRoles.Demo),
+        new(nameof(WorkbenchStrings.DemoUserZahra), "zahra@bitfabric.co", AppRoles.Members),
     ];
 
     public static IReadOnlyList<string> TenantKeys { get; } =

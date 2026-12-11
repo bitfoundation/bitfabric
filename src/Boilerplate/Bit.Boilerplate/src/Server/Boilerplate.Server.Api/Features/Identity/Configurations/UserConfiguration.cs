@@ -92,7 +92,7 @@ public partial class UserConfiguration : IEntityTypeConfiguration<User>
         const string storeUserUserName = "store-user";
         const string storeUserEmail = "store-user@bitfabric.co";
 
-        // A regular (non-admin) member of the default store tenant, assigned to the demo user-group.
+        // A regular (non-admin) member of the default store tenant, assigned to the members user-group.
         // (See UserRoleConfiguration and TenantMembershipConfiguration).
         builder.HasData([new User
         {

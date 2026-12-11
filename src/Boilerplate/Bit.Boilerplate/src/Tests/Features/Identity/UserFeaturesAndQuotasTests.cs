@@ -46,8 +46,8 @@ public class UserFeaturesAndQuotasTests
         await JoinTheSeededTenant(server, memberClient, memberId);
         //#endif
 
-        // Out of the demo group every new account joins, which manages the product catalog.
-        await LeaveTheDemoUserGroup(server, memberId);
+        // Out of the members group every new account joins, which manages the product catalog.
+        await LeaveTheMembersUserGroup(server, memberId);
 
         // ---- Given to her, features and a quota reach her token at its next refresh ----
         string[] seeingFeatures = [AppFeatures.Management.Users_View, AppFeatures.AdminPanel.ProductCatalog_View];
@@ -193,14 +193,14 @@ public class UserFeaturesAndQuotasTests
         //#endif
     }
 
-    private async Task LeaveTheDemoUserGroup(AppTestServer server, Guid userId)
+    private async Task LeaveTheMembersUserGroup(AppTestServer server, Guid userId)
     {
         await using var scope = server.ApiApp.Services.CreateAsyncScope();
         var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
-        var demoRoleIds = await dbContext.Roles.IgnoreQueryFilters().Where(role => role.Name == AppRoles.Demo).Select(role => role.Id).ToArrayAsync(TestContext.CancellationToken);
+        var membersRoleIds = await dbContext.Roles.IgnoreQueryFilters().Where(role => role.Name == AppRoles.Members).Select(role => role.Id).ToArrayAsync(TestContext.CancellationToken);
 
-        await dbContext.UserRoles.Where(userRole => userRole.UserId == userId && demoRoleIds.Contains(userRole.RoleId)).ExecuteDeleteAsync(TestContext.CancellationToken);
+        await dbContext.UserRoles.Where(userRole => userRole.UserId == userId && membersRoleIds.Contains(userRole.RoleId)).ExecuteDeleteAsync(TestContext.CancellationToken);
     }
 
     private static ClaimDto Feature(string feature) => new() { ClaimType = AppClaimTypes.FEATURES, ClaimValue = feature };

@@ -183,15 +183,21 @@ public partial class FeatureGrantsTests : AppPageTest
 
         // A group that is always there leaving the list is what says the search ran; seeing it first is what makes its
         // absence mean anything, and a value typed before hydration is discarded.
-        var demoUserGroup = userGroupsCard.GetByText(AppRoles.Demo, new() { Exact = true });
+        var membersUserGroup = userGroupsCard.GetByText(AppRoles.Members, new() { Exact = true });
 
         await page.WaitForBlazorInteractive();
-        await Expect(demoUserGroup).ToBeVisibleAsync();
+        await Expect(membersUserGroup).ToBeVisibleAsync();
 
-        await userGroupsCard.GetByPlaceholder(AppStrings.SearchRolesPlaceholder).FillEnsuringStable(userGroupName, until: () => demoUserGroup.IsHiddenAsync());
-        await Expect(demoUserGroup).ToBeHiddenAsync();
+        // Selected, the members group says what it is, and another group doesn't.
+        var membersHint = page.GetByText(AppStrings.MembersUserGroupHint);
+        await membersUserGroup.ClickAsync();
+        await Expect(membersHint).ToBeVisibleAsync();
+
+        await userGroupsCard.GetByPlaceholder(AppStrings.SearchRolesPlaceholder).FillEnsuringStable(userGroupName, until: () => membersUserGroup.IsHiddenAsync());
+        await Expect(membersUserGroup).ToBeHiddenAsync();
 
         await userGroupsCard.GetByText(userGroupName, new() { Exact = true }).ClickAsync();
+        await Expect(membersHint).ToBeHiddenAsync();
         await page.GetByRole(AriaRole.Tab, new() { Name = AppStrings.Features, Exact = true }).ClickAsync();
 
         // The tab's search narrows the list down to the feature, and leaves its group's other features out.

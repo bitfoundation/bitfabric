@@ -92,11 +92,11 @@ public partial class WebOfflineTodoSyncTests : AppTestBase
             .ToArrayAsync(TestContext.CancellationToken);
     }
 
-    /// <summary>A confirmed user in the store's demo user-group, which carries Todo_Manage_Self.</summary>
+    /// <summary>A confirmed user in the store's members user-group, which carries Todo_Manage_Self.</summary>
     private async Task<Guid> CreateTodoUser(AppDbContext dbContext, string email)
     {
-        var demoRoleId = await dbContext.Roles.IgnoreQueryFilters()
-            .Where(role => role.Name == AppRoles.Demo && role.TenantId == TenantConfiguration.FallbackTenantId)
+        var membersRoleId = await dbContext.Roles.IgnoreQueryFilters()
+            .Where(role => role.Name == AppRoles.Members && role.TenantId == TenantConfiguration.FallbackTenantId)
             .Select(role => role.Id)
             .SingleAsync(TestContext.CancellationToken);
 
@@ -118,7 +118,7 @@ public partial class WebOfflineTodoSyncTests : AppTestBase
         RegisterForCleanup(() => DeleteUser(user.Id));
 
         await dbContext.Users.AddAsync(user, TestContext.CancellationToken);
-        await dbContext.UserRoles.AddAsync(new UserRole { UserId = user.Id, RoleId = demoRoleId, TenantId = TenantConfiguration.FallbackTenantId }, TestContext.CancellationToken);
+        await dbContext.UserRoles.AddAsync(new UserRole { UserId = user.Id, RoleId = membersRoleId, TenantId = TenantConfiguration.FallbackTenantId }, TestContext.CancellationToken);
         await dbContext.SaveChangesAsync(TestContext.CancellationToken);
 
         return user.Id;

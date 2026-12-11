@@ -12972,6 +12972,9 @@ In under 250 words, in words a fairly non-technical person can follow: what hold
     <data name="BuiltInUserGroupHint" xml:space="preserve">
     <value>Built-in: it can't be renamed or deleted.</value>
   </data>
+    <data name="MembersUserGroupHint" xml:space="preserve">
+    <value>Every new member joins this group, so what it gives, every member gets.</value>
+  </data>
     <data name="Create" xml:space="preserve">
     <value>Create</value>
   </data>

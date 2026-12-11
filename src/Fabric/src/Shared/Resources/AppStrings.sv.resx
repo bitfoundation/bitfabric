@@ -12952,6 +12952,9 @@ På under 250 ord: vad som håller och vad som inte gör det för vart och ett a
     <data name="BuiltInUserGroupHint" xml:space="preserve">
     <value>Inbyggd: den kan inte döpas om eller tas bort.</value>
   </data>
+    <data name="MembersUserGroupHint" xml:space="preserve">
+    <value>Varje ny medlem går med i den här gruppen, så det gruppen ger får alla medlemmar.</value>
+  </data>
     <data name="Create" xml:space="preserve">
     <value>Skapa</value>
   </data>

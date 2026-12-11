@@ -2329,6 +2329,9 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <data name="BuiltInUserGroupHint" xml:space="preserve">
     <value>Intégré : il ne peut être ni renommé ni supprimé.</value>
   </data>
+    <data name="MembersUserGroupHint" xml:space="preserve">
+    <value>Chaque nouveau membre rejoint ce groupe : ce qu'il donne, tous les membres le reçoivent.</value>
+  </data>
     <data name="Create" xml:space="preserve">
     <value>Créer</value>
   </data>

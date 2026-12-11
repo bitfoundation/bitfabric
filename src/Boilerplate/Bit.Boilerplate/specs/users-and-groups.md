@@ -35,11 +35,11 @@ Who may do what in the app, and how much of it they get. Admins find the app's u
 <!--#if (multitenant == true)-->
   - Each tenant's `t-admin` holds every feature but the `System` ones and managing every tenant.
 <!--#endif-->
-  - `demo` holds the features that are neither `System` nor `Management` ones, and everyone who signs up joins it.
+  - `members` holds the features that are neither `System` nor `Management` ones, and everyone who signs up joins it.
   - Acceptance: renaming or deleting a built-in group, or changing an admin group's features or quota, is refused with a message saying why. Removing the last global admin is refused, whether one member at a time or by emptying the group.
 - **Sample groups**, which an admin renames, changes or deletes like any other, show that a group is more than a level of access:
   - `premium` gets more of each quota, such as 5 privileged sessions.
-  - `early-adopters` gets a new feature before everyone else: `Dashboard_Customize`, which `demo` also has until the feature is meant for some people only.
+  - `early-adopters` gets a new feature before everyone else: `Dashboard_Customize`, which `members` also has until the feature is meant for some people only.
 - **Nobody grants more than they have.** Granting a feature to a group or a user, or adding someone to a group, needs the caller to hold every feature it gives. A quota above the caller's own, or `-1` when theirs is limited, is refused, except a quota that only a feature's holders set: they set it in any amount, and nobody else sets or removes it. Removing a feature or a quota needs the same: the feature itself, and for a quota, since its holder gets the default back, a number of the caller's own at least as high as the default. Only a global admin adds someone to `g-admin`, deletes a global admin or revokes their sessions.
   - Acceptance: someone who manages groups but lacks a feature can neither grant it, to a group or a user, nor add a member to a group that has it, and a user manager's attempt to revoke a global admin's sessions is refused. A group manager limited below the default can't remove that limit, from themselves or anyone.
 - **The Users page** (`Users_View`) lists the users as they scroll, searches them on the server and shows how many are online. A user's profile is read-only there. Their sessions list the device, the IP, the app version and whether each is privileged. With `Users_Manage` the admin revokes one or all of them, or deletes the user, and with `Users_PersonalData_Export` exports the user's data. Revoking and deleting need elevated access (`sessions.md`).

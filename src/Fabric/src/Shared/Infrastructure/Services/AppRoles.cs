@@ -14,18 +14,21 @@ public class AppRoles
     public const string TenantAdmin = "t-admin";
 
 
-    public const string Demo = "demo";
+    /// <summary>
+    /// Every new member joins it, so what it gives, every member gets.
+    /// </summary>
+    public const string Members = "members";
 
     /// <summary>
     /// Roles the system itself depends on, so they may not be renamed or deleted.
-    /// <see cref="Demo"/> is included because new accounts are assigned to it by name during sign-up
-    /// (See UserManagerExtensions.CreateUserWithDemoRole).
+    /// <see cref="Members"/> is included because new accounts are assigned to it by name during sign-up
+    /// (See UserManagerExtensions.CreateUserWithMembersRole).
     /// </summary>
     public static bool IsBuiltInRole(string name)
     {
         return name is GlobalAdmin
             or TenantAdmin
-            or Demo
+            or Members
             ;
     }
 }
