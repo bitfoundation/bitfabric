@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Components.Web;
 
 namespace Bit.Fabric.Client.Core.Infrastructure.Services;
@@ -54,7 +55,7 @@ public partial class AccountSwitchService
         return true;
     }
 
-    private async Task<TResult?> ShowModal<TModal, TResult>(string titleAriaId, Func<Action<TResult?>, Dictionary<string, object>> getParameters)
+    private async Task<TResult?> ShowModal<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] TModal, TResult>(string titleAriaId, Func<Action<TResult?>, Dictionary<string, object>> getParameters)
         where TModal : IComponent
     {
         TaskCompletionSource<TResult?> tcs = new();
