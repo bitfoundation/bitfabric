@@ -1144,9 +1144,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="Quota" xml:space="preserve">
     <value>Cuota</value>
   </data>
-  <data name="QuotaDescription" xml:space="preserve">
-    <value>Para restringir el uso de funciones, puedes definir cuotas en esta pestaña, que pueden variar para cada rol. Por ejemplo, el número de dispositivos en los que un usuario puede iniciar sesión o el número de veces que pueden usar una función específica de la app.</value>
-  </data>
   <data name="MaxPrevilegedSessions" xml:space="preserve">
     <value>Máximo de sesiones privilegiadas</value>
   </data>
@@ -1305,18 +1302,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   </data>
   <data name="RemoveUserFromGroupTitle" xml:space="preserve">
     <value>Quitar a {0} de este grupo de usuarios</value>
-  </data>
-  <data name="GrantFeatureTitle" xml:space="preserve">
-    <value>Conceder {0}</value>
-  </data>
-  <data name="RevokeFeatureTitle" xml:space="preserve">
-    <value>Revocar {0}</value>
-  </data>
-  <data name="GrantAllGroupFeaturesTitle" xml:space="preserve">
-    <value>Conceder todas las funciones de {0}</value>
-  </data>
-  <data name="RevokeAllGroupFeaturesTitle" xml:space="preserve">
-    <value>Revocar todas las funciones de {0}</value>
   </data>
   <data name="RefreshSelectedUserGroupTitle" xml:space="preserve">
     <value>Actualizar el grupo de usuarios seleccionado</value>
@@ -13026,5 +13011,182 @@ En menos de 250 palabras: qué se sostiene y qué no en cada una de las tres, y 
   </data>
     <data name="LastSeenAt" xml:space="preserve">
     <value>Visto por última vez el {0}</value>
+  </data>
+  <data name="FeatureGroupManagement" xml:space="preserve">
+    <value>Gestión</value>
+  </data>
+  <data name="FeatureGroupSystem" xml:space="preserve">
+    <value>Sistema</value>
+  </data>
+  <data name="FeatureGroupAdminPanel" xml:space="preserve">
+    <value>Panel de administración</value>
+  </data>
+  <data name="FeatureGroupTodo" xml:space="preserve">
+    <value>Lista de tareas</value>
+  </data>
+  <data name="FeatureSystemPromptsWrite" xml:space="preserve">
+    <value>Editar las instrucciones del chatbot de IA</value>
+  </data>
+  <data name="FeatureSystemPromptsWriteDescription" xml:space="preserve">
+    <value>Cambiar las instrucciones del sistema que sigue el chatbot de IA en cada conversación.</value>
+  </data>
+  <data name="FeatureRolesManage" xml:space="preserve">
+    <value>Administrar grupos de usuarios</value>
+  </data>
+  <data name="FeatureRolesManageDescription" xml:space="preserve">
+    <value>Crear, renombrar y eliminar grupos de usuarios, añadir y quitar a sus miembros, y dar características y cuotas a grupos y usuarios.</value>
+  </data>
+  <data name="FeatureUsersManage" xml:space="preserve">
+    <value>Administrar usuarios</value>
+  </data>
+  <data name="FeatureUsersManageDescription" xml:space="preserve">
+    <value>Eliminar usuarios y cerrar su sesión en sus dispositivos. Incluye verlos.</value>
+  </data>
+  <data name="FeatureTenantManage" xml:space="preserve">
+    <value>Administrar el equipo</value>
+  </data>
+  <data name="FeatureTenantManageDescription" xml:space="preserve">
+    <value>Cambiar los datos del equipo actual. Incluye invitar a personas.</value>
+  </data>
+  <data name="FeatureTenantsManageGlobal" xml:space="preserve">
+    <value>Administrar todos los equipos</value>
+  </data>
+  <data name="FeatureTenantsManageGlobalDescription" xml:space="preserve">
+    <value>Ver todos los equipos, activarlos o desactivarlos y actuar en cualquiera de ellos. Para administradores globales.</value>
+  </data>
+  <data name="FeatureNotificationsSend" xml:space="preserve">
+    <value>Notificar a grupos de usuarios</value>
+  </data>
+  <data name="FeatureNotificationsSendDescription" xml:space="preserve">
+    <value>Enviar un mensaje a todos los miembros de un grupo de usuarios, con una página de la app para abrir.</value>
+  </data>
+  <data name="FeatureUsersPersonalDataExport" xml:space="preserve">
+    <value>Exportar los datos personales de los usuarios</value>
+  </data>
+  <data name="FeatureUsersPersonalDataExportDescription" xml:space="preserve">
+    <value>Descargar una copia de los datos personales de un usuario, para una solicitud que no llegó a través de la app.</value>
+  </data>
+  <data name="FeatureUsersView" xml:space="preserve">
+    <value>Ver usuarios</value>
+  </data>
+  <data name="FeatureUsersViewDescription" xml:space="preserve">
+    <value>Ver los usuarios, sus perfiles y los dispositivos en los que han iniciado sesión, sin cambiar nada.</value>
+  </data>
+  <data name="FeatureTenantInvite" xml:space="preserve">
+    <value>Invitar a personas al equipo</value>
+  </data>
+  <data name="FeatureTenantInviteDescription" xml:space="preserve">
+    <value>Invitar a alguien por correo electrónico o número de teléfono a unirse al equipo actual.</value>
+  </data>
+  <data name="FeatureJobsManage" xml:space="preserve">
+    <value>Administrar trabajos en segundo plano</value>
+  </data>
+  <data name="FeatureJobsManageDescription" xml:space="preserve">
+    <value>Abrir el tablero de trabajos en segundo plano para ver, reintentar o eliminar trabajos.</value>
+  </data>
+  <data name="FeatureDevMcp" xml:space="preserve">
+    <value>Inspeccionar la app en ejecución</value>
+  </data>
+  <data name="FeatureDevMcpDescription" xml:space="preserve">
+    <value>Permitir que un agente de IA lea los registros, las trazas, la base de datos y la configuración de la app en ejecución a través de /dev-mcp, sin cambiar nada.</value>
+  </data>
+  <data name="FeatureOAuthClientsManage" xml:space="preserve">
+    <value>Administrar aplicaciones conectadas</value>
+  </data>
+  <data name="FeatureOAuthClientsManageDescription" xml:space="preserve">
+    <value>Ver las aplicaciones externas que los usuarios conectaron a sus cuentas y cortar su acceso.</value>
+  </data>
+  <data name="FeatureOperationsView" xml:space="preserve">
+    <value>Ver el estado de la app</value>
+  </data>
+  <data name="FeatureOperationsViewDescription" xml:space="preserve">
+    <value>Ver el estado y los detalles de fallo de cada comprobación de estado a través de /bitfabric/v1/health, y permitir que bit Fabric los lea junto con la configuración de la app.</value>
+  </data>
+  <data name="FeatureDashboardView" xml:space="preserve">
+    <value>Ver el tablero</value>
+  </data>
+  <data name="FeatureDashboardViewDescription" xml:space="preserve">
+    <value>Ver las cifras y los gráficos del tablero sobre productos y categorías.</value>
+  </data>
+  <data name="FeatureProductCatalogManage" xml:space="preserve">
+    <value>Administrar productos y categorías</value>
+  </data>
+  <data name="FeatureProductCatalogManageDescription" xml:space="preserve">
+    <value>Añadir, editar y eliminar productos y categorías. Incluye verlos.</value>
+  </data>
+  <data name="FeatureTodoManageSelf" xml:space="preserve">
+    <value>Llevar una lista de tareas</value>
+  </data>
+  <data name="FeatureTodoManageSelfDescription" xml:space="preserve">
+    <value>Añadir, editar y eliminar las tareas propias.</value>
+  </data>
+  <data name="MaxPrivilegedSessionsDescription" xml:space="preserve">
+    <value>Cuántos dispositivos de un usuario pueden abrir a la vez las páginas que requieren una sesión privilegiada, como estas páginas de administración.</value>
+  </data>
+  <data name="MaxVoiceCallMinutes" xml:space="preserve">
+    <value>Minutos por llamada de voz</value>
+  </data>
+  <data name="MaxVoiceCallMinutesDescription" xml:space="preserve">
+    <value>Lo máximo que dura una llamada de voz con el chatbot de IA antes de que cuelgue.</value>
+  </data>
+  <data name="MaxTenants" xml:space="preserve">
+    <value>Equipos que un usuario puede crear</value>
+  </data>
+  <data name="MaxTenantsDescription" xml:space="preserve">
+    <value>De cuántos equipos puede ser administrador un usuario. Al llegar a ese número, se rechaza crear otro. Solo los administradores globales lo establecen.</value>
+  </data>
+  <data name="MaxTenantsReached" xml:space="preserve">
+    <value>Ya eres administrador de {0} equipos, que es el máximo que puedes tener.</value>
+  </data>
+  <data name="SearchFeaturesPlaceholder" xml:space="preserve">
+    <value>Buscar características</value>
+  </data>
+  <data name="FeaturesGrantedCount" xml:space="preserve">
+    <value>{0} de {1} concedidas</value>
+  </data>
+  <data name="FeatureGroupCheckboxHint" xml:space="preserve">
+    <value>Concede o revoca todas las características de este grupo que se muestran abajo.</value>
+  </data>
+  <data name="FromUserGroup" xml:space="preserve">
+    <value>De {0}</value>
+  </data>
+  <data name="QuotaDefaultPlaceholder" xml:space="preserve">
+    <value>Predeterminado: {0}</value>
+  </data>
+  <data name="QuotaNoLimit" xml:space="preserve">
+    <value>Sin límite</value>
+  </data>
+  <data name="QuotaFromUserGroups" xml:space="preserve">
+    <value>Sus grupos de usuarios dan {0} ({1}).</value>
+  </data>
+  <data name="UserGroupFeaturesHint" xml:space="preserve">
+    <value>Lo que pueden hacer los miembros de este grupo. Un cambio les llega en 5 minutos, sin cerrar sesión.</value>
+  </data>
+  <data name="AdminUserGroupFeaturesHint" xml:space="preserve">
+    <value>Este grupo de administración tiene todas las características posibles, y no se pueden cambiar.</value>
+  </data>
+  <data name="UserGroupQuotaHint" xml:space="preserve">
+    <value>Cuánto reciben los miembros de este grupo. Deja una cuota en blanco para usar el valor predeterminado de la app. Cada miembro recibe el número más alto entre sus grupos.</value>
+  </data>
+  <data name="UserFeaturesHint" xml:space="preserve">
+    <value>Lo que puede hacer este usuario, además de lo que le dan sus grupos de usuarios. Un cambio le llega en 5 minutos.</value>
+  </data>
+  <data name="UserQuotaHint" xml:space="preserve">
+    <value>Cuánto recibe este usuario. Deja una cuota en blanco para usar lo que den sus grupos de usuarios o el valor predeterminado de la app. Gana el número más alto.</value>
+  </data>
+  <data name="FeatureGrowthView" xml:space="preserve">
+    <value>Ver la página de crecimiento</value>
+  </data>
+  <data name="FeatureGrowthViewDescription" xml:space="preserve">
+    <value>Ver proyectos, pruebas y licencias a lo largo del tiempo, de todos los equipos juntos, solo como totales.</value>
+  </data>
+  <data name="FeatureFreeLicensesManage" xml:space="preserve">
+    <value>Dar licencias gratuitas</value>
+  </data>
+  <data name="FeatureFreeLicensesManageDescription" xml:space="preserve">
+    <value>Dar licencias gratuitas a grupos de usuarios y usuarios para más proyectos de los que recibe cada cuenta, o para cualquier número.</value>
+  </data>
+  <data name="MaxFreeLicensesDescription" xml:space="preserve">
+    <value>Para cuántos proyectos recibe un usuario una licencia gratuita. Cuenta en todos los equipos, sea cual sea el equipo que la da. Solo quienes tienen «Dar licencias gratuitas» lo establecen.</value>
   </data>
 </root>

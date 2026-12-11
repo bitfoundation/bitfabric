@@ -5,7 +5,7 @@
 @*#if (multitenant == true)*@
 @attribute [Authorize(Policy = AuthPolicies.TENANT_SELECTED)]
 @*#endif*@
-@attribute [Authorize(Policy = AppFeatures.AdminPanel.ProductCatalog_Manage)]
+@attribute [Authorize(Policy = AppFeatures.AdminPanel.ProductCatalog_View)]
 @inherits AppPageBase
 
 <AppPageData Title="@Localizer[nameof(AppStrings.Products)]"
@@ -18,13 +18,16 @@
         <BitStack FitHeight
                   Gap="0.5rem"
                   Horizontal="isSmallScreen is false">
-            <BitStack Horizontal FitHeight>
-                <BitButton IconPlacement="BitPlacement.End"
-                           IconName="@BitIconName.Add"
-                           OnClick="WrapHandled(CreateProduct)">
-                    @Localizer[nameof(AppStrings.AddProduct)]
-                </BitButton>
-            </BitStack>
+            @if (canManageCatalog)
+            {
+                <BitStack Horizontal FitHeight>
+                    <BitButton IconPlacement="BitPlacement.End"
+                               IconName="@BitIconName.Add"
+                               OnClick="WrapHandled(CreateProduct)">
+                        @Localizer[nameof(AppStrings.AddProduct)]
+                    </BitButton>
+                </BitStack>
+            }
             <BitSpacer />
             <BitSearchBox Underlined
                           ShowSearchButton
@@ -57,25 +60,28 @@
                                        Filterable="false"
                                        Format="@($"N{CultureInfo.CurrentCulture.NumberFormat.CurrencyDecimalDigits}")" />
 
-                    <BitDataGridColumn Title="@Localizer[(nameof(AppStrings.Action))]"
-                                       Align="BitTextAlign.Center"
-                                       Width="110px"
-                                       Sortable="false"
-                                       Filterable="false">
-                        <Template Context="product">
-                            <BitButton Variant="BitVariant.Text"
-                                       IconName="@BitIconName.Edit"
-                                       Title="@Localizer[(nameof(AppStrings.Edit))]"
-                                       AriaLabel="@Localizer[(nameof(AppStrings.Edit))]"
-                                       Href="@($"{PageUrls.AddOrEditProduct}/{product.Id}")" />
-                            <BitButton Color="BitColor.Error"
-                                       Variant="BitVariant.Text"
-                                       IconName="@BitIconName.Delete"
-                                       Title="@Localizer[(nameof(AppStrings.Delete))]"
-                                       AriaLabel="@Localizer[(nameof(AppStrings.Delete))]"
-                                       OnClick="WrapHandled(() => { isDeleteDialogOpen = true; deletingProduct = product; })" />
-                        </Template>
-                    </BitDataGridColumn>
+                    @if (canManageCatalog)
+                    {
+                        <BitDataGridColumn Title="@Localizer[(nameof(AppStrings.Action))]"
+                                           Align="BitTextAlign.Center"
+                                           Width="110px"
+                                           Sortable="false"
+                                           Filterable="false">
+                            <Template Context="product">
+                                <BitButton Variant="BitVariant.Text"
+                                           IconName="@BitIconName.Edit"
+                                           Title="@Localizer[(nameof(AppStrings.Edit))]"
+                                           AriaLabel="@Localizer[(nameof(AppStrings.Edit))]"
+                                           Href="@($"{PageUrls.AddOrEditProduct}/{product.Id}")" />
+                                <BitButton Color="BitColor.Error"
+                                           Variant="BitVariant.Text"
+                                           IconName="@BitIconName.Delete"
+                                           Title="@Localizer[(nameof(AppStrings.Delete))]"
+                                           AriaLabel="@Localizer[(nameof(AppStrings.Delete))]"
+                                           OnClick="WrapHandled(() => { isDeleteDialogOpen = true; deletingProduct = product; })" />
+                            </Template>
+                        </BitDataGridColumn>
+                    }
                 </BitDataGrid>
             </div>
         </BitStack>

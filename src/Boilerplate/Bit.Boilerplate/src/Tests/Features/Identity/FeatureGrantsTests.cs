@@ -208,14 +208,18 @@ public partial class FeatureGrantsTests : AppPageTest
         await userGroupsCard.GetByText(userGroupName, new() { Exact = true }).ClickAsync();
         await page.GetByText(AppStrings.Features, new() { Exact = true }).ClickAsync();
 
-        // The toggle after the feature's label shows its state by its glyph: AddTo while unassigned, RemoveFrom once assigned.
-        var toggle = page.GetByText(nameof(AppFeatures.Management.Roles_Manage), new() { Exact = true }).Locator("xpath=following::button[1]");
+        // The tab's search narrows the list down to the feature, and leaves its group's other features out.
+        var featureCheckbox = page.GetByRole(AriaRole.Checkbox, new() { Name = AppStrings.FeatureRolesManage });
+        var otherFeature = page.GetByText(AppStrings.FeatureUsersManage, new() { Exact = true });
 
-        // Disabled, with an unassigned glyph, until the group's claims have loaded.
-        await Expect(toggle).ToBeEnabledAsync();
-        await Expect(toggle.Locator(granted ? ".bit-icon--AddTo" : ".bit-icon--RemoveFrom")).ToBeVisibleAsync();
+        await page.GetByPlaceholder(AppStrings.SearchFeaturesPlaceholder).FillAsync(AppStrings.FeatureRolesManage);
+        await Expect(otherFeature).ToBeHiddenAsync();
 
-        await toggle.ClickAsync();
+        // Disabled, and unchecked, until the group's claims have loaded.
+        await Expect(featureCheckbox).ToBeEnabledAsync();
+        await Expect(featureCheckbox).ToBeCheckedAsync(new() { Checked = granted is false });
+
+        await page.GetByText(AppStrings.FeatureRolesManage, new() { Exact = true }).ClickAsync();
 
         var otpPrompt = page.Locator(".bit-otp-inp").First;
         var elevationWasChallenged = true;
@@ -242,8 +246,8 @@ public partial class FeatureGrantsTests : AppPageTest
             await BitOtpInputUtils.FillOtpInputs(page, captured.Token!);
         }
 
-        // The change runs over the circuit, out of Playwright's sight, so its toggle flipping is what says it was saved.
-        await Expect(toggle.Locator(granted ? ".bit-icon--RemoveFrom" : ".bit-icon--AddTo")).ToBeVisibleAsync();
+        // The change runs over the circuit, out of Playwright's sight, so its checkbox flipping is what says it was saved.
+        await Expect(featureCheckbox).ToBeCheckedAsync(new() { Checked = granted });
     }
     //#endif
 }

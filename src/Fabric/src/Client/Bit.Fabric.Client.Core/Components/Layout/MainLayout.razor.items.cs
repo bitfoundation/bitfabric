@@ -15,8 +15,8 @@ public partial class MainLayout
     {
         var tenantIsSelected = await authorizationService.IsAuthorized(authUser!, AuthPolicies.TENANT_SELECTED);
 
-        var (manageRoles, manageUsers) = await (authorizationService.IsAuthorized(authUser!, AppFeatures.Management.Roles_Manage),
-            authorizationService.IsAuthorized(authUser!, AppFeatures.Management.Users_Manage));
+        var (manageRoles, manageUsers) = await (authorizationService.IsAuthorized(authUser!, AppFeatures.UserGroupsPage),
+            authorizationService.IsAuthorized(authUser!, AppFeatures.Management.Users_View));
 
         var manageOAuthClients = await authorizationService.IsAuthorized(authUser!, AppFeatures.System.OAuthClients_Manage);
 

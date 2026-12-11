@@ -1505,9 +1505,6 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
   <data name="Quota" xml:space="preserve">
     <value>Kvote</value>
   </data>
-  <data name="QuotaDescription" xml:space="preserve">
-    <value>For at begrænse brugen af funktioner kan du definere kvoter under denne fane, og de kan variere fra rolle til rolle. For eksempel antallet af enheder, en bruger kan logge ind på, eller antallet af gange, vedkommende kan bruge en bestemt funktion i appen.</value>
-  </data>
   <data name="MaxPrevilegedSessions" xml:space="preserve">
     <value>Maks. privilegerede sessioner</value>
   </data>
@@ -1668,18 +1665,6 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
   </data>
   <data name="RemoveUserFromGroupTitle" xml:space="preserve">
     <value>Fjern {0} fra denne brugergruppe</value>
-  </data>
-  <data name="GrantFeatureTitle" xml:space="preserve">
-    <value>Tildel {0}</value>
-  </data>
-  <data name="RevokeFeatureTitle" xml:space="preserve">
-    <value>Tilbagekald {0}</value>
-  </data>
-  <data name="GrantAllGroupFeaturesTitle" xml:space="preserve">
-    <value>Tildel alle {0}-funktioner</value>
-  </data>
-  <data name="RevokeAllGroupFeaturesTitle" xml:space="preserve">
-    <value>Tilbagekald alle {0}-funktioner</value>
   </data>
   <data name="RefreshSelectedUserGroupTitle" xml:space="preserve">
     <value>Opdater den valgte brugergruppe</value>
@@ -2546,6 +2531,186 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
   </data>
     <data name="HomeNumberYours" xml:space="preserve">
     <value>dit: koden, dataene og serveren</value>
+  </data>
+    <!--#endif -->
+  <data name="FeatureGroupManagement" xml:space="preserve">
+    <value>Administration</value>
+  </data>
+  <data name="FeatureGroupSystem" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="FeatureGroupAdminPanel" xml:space="preserve">
+    <value>Adminpanel</value>
+  </data>
+  <data name="FeatureGroupTodo" xml:space="preserve">
+    <value>Opgaveliste</value>
+  </data>
+  <data name="FeatureSystemPromptsWrite" xml:space="preserve">
+    <value>Rediger AI-chatbottens instruktioner</value>
+  </data>
+  <data name="FeatureSystemPromptsWriteDescription" xml:space="preserve">
+    <value>Ændr den systemprompt, som AI-chatbotten følger i hver samtale.</value>
+  </data>
+  <data name="FeatureRolesManage" xml:space="preserve">
+    <value>Administrer brugergrupper</value>
+  </data>
+  <data name="FeatureRolesManageDescription" xml:space="preserve">
+    <value>Opret, omdøb og slet brugergrupper, tilføj og fjern deres medlemmer, og giv grupper og brugere funktioner og kvoter.</value>
+  </data>
+  <data name="FeatureUsersManage" xml:space="preserve">
+    <value>Administrer brugere</value>
+  </data>
+  <data name="FeatureUsersManageDescription" xml:space="preserve">
+    <value>Slet brugere og log dem ud af deres enheder. Omfatter at se dem.</value>
+  </data>
+  <data name="FeatureUsersPersonalDataExport" xml:space="preserve">
+    <value>Eksportér brugeres personoplysninger</value>
+  </data>
+  <data name="FeatureUsersPersonalDataExportDescription" xml:space="preserve">
+    <value>Download en kopi af en brugers personoplysninger til en anmodning, der ikke kom gennem appen.</value>
+  </data>
+  <data name="FeatureUsersView" xml:space="preserve">
+    <value>Se brugere</value>
+  </data>
+  <data name="FeatureUsersViewDescription" xml:space="preserve">
+    <value>Se brugerne, deres profiler og de enheder, de er logget ind på, uden at ændre noget.</value>
+  </data>
+  <data name="FeatureJobsManage" xml:space="preserve">
+    <value>Administrer baggrundsjob</value>
+  </data>
+  <data name="FeatureJobsManageDescription" xml:space="preserve">
+    <value>Åbn dashboardet for baggrundsjob for at se, genforsøge eller slette job.</value>
+  </data>
+  <data name="FeatureDevMcp" xml:space="preserve">
+    <value>Undersøg den kørende app</value>
+  </data>
+  <data name="FeatureDevMcpDescription" xml:space="preserve">
+    <value>Lad en AI-agent læse den kørende apps logs, traces, database og indstillinger via /dev-mcp, uden at ændre noget.</value>
+  </data>
+  <data name="FeatureOAuthClientsManage" xml:space="preserve">
+    <value>Administrer forbundne applikationer</value>
+  </data>
+  <data name="FeatureOAuthClientsManageDescription" xml:space="preserve">
+    <value>Se de eksterne applikationer, som brugere har forbundet til deres konti, og afbryd deres adgang.</value>
+  </data>
+  <data name="FeatureOperationsView" xml:space="preserve">
+    <value>Se appens helbred</value>
+  </data>
+  <data name="FeatureOperationsViewDescription" xml:space="preserve">
+    <value>Se hvert helbredstjeks status og fejldetaljer via /bitfabric/v1/health, og lad bit Fabric læse dem og appens indstillinger.</value>
+  </data>
+  <data name="FeatureDashboardView" xml:space="preserve">
+    <value>Se dashboardet</value>
+  </data>
+  <data name="FeatureDashboardViewDescription" xml:space="preserve">
+    <value>Se dashboardets tal og diagrammer over produkter og kategorier.</value>
+  </data>
+  <data name="FeatureProductCatalogManage" xml:space="preserve">
+    <value>Administrer produkter og kategorier</value>
+  </data>
+  <data name="FeatureProductCatalogManageDescription" xml:space="preserve">
+    <value>Tilføj, rediger og slet produkter og kategorier. Omfatter at se dem.</value>
+  </data>
+  <data name="FeatureDashboardCustomize" xml:space="preserve">
+    <value>Tilpas dashboardet</value>
+  </data>
+  <data name="FeatureDashboardCustomizeDescription" xml:space="preserve">
+    <value>Flyt, tilpas størrelsen på og skjul dashboardets kort. Et eksempel på tidlig adgang: giv en ny funktion til en gruppe som early-adopters først og derefter til alle.</value>
+  </data>
+  <data name="FeatureProductCatalogView" xml:space="preserve">
+    <value>Se produkter og kategorier</value>
+  </data>
+  <data name="FeatureProductCatalogViewDescription" xml:space="preserve">
+    <value>Se produkterne og kategorierne uden at ændre dem.</value>
+  </data>
+  <data name="FeatureTodoManageSelf" xml:space="preserve">
+    <value>Før en opgaveliste</value>
+  </data>
+  <data name="FeatureTodoManageSelfDescription" xml:space="preserve">
+    <value>Tilføj, rediger og slet egne opgaver.</value>
+  </data>
+  <data name="MaxPrivilegedSessionsDescription" xml:space="preserve">
+    <value>Hvor mange af en brugers enheder der på samme tid kan åbne de sider, der kræver en privilegeret session, som disse adminsider.</value>
+  </data>
+  <data name="SearchFeaturesPlaceholder" xml:space="preserve">
+    <value>Søg i funktioner</value>
+  </data>
+  <data name="FeaturesGrantedCount" xml:space="preserve">
+    <value>{0} af {1} tildelt</value>
+  </data>
+  <data name="FeatureGroupCheckboxHint" xml:space="preserve">
+    <value>Tildeler eller fjerner alle funktioner i denne gruppe, der vises nedenfor.</value>
+  </data>
+  <data name="FromUserGroup" xml:space="preserve">
+    <value>Fra {0}</value>
+  </data>
+  <data name="QuotaDefaultPlaceholder" xml:space="preserve">
+    <value>Standard: {0}</value>
+  </data>
+  <data name="QuotaNoLimit" xml:space="preserve">
+    <value>Ingen grænse</value>
+  </data>
+  <data name="QuotaFromUserGroups" xml:space="preserve">
+    <value>Brugerens brugergrupper giver {0} ({1}).</value>
+  </data>
+  <data name="UserGroupFeaturesHint" xml:space="preserve">
+    <value>Hvad medlemmerne af denne gruppe må gøre. En ændring når frem til dem inden for 5 minutter, uden at de skal logge ud.</value>
+  </data>
+  <data name="AdminUserGroupFeaturesHint" xml:space="preserve">
+    <value>Denne admingruppe har alle de funktioner, den kan have, og de kan ikke ændres.</value>
+  </data>
+  <data name="UserGroupQuotaHint" xml:space="preserve">
+    <value>Hvor meget medlemmerne af denne gruppe får. Lad en kvote stå tom for at bruge appens standard. Et medlem får det højeste tal blandt sine grupper.</value>
+  </data>
+  <data name="UserFeaturesHint" xml:space="preserve">
+    <value>Hvad denne bruger må gøre ud over det, brugerens brugergrupper giver. En ændring når frem inden for 5 minutter.</value>
+  </data>
+  <data name="UserQuotaHint" xml:space="preserve">
+    <value>Hvor meget denne bruger får. Lad en kvote stå tom for at følge brugerens brugergrupper eller appens standard. Det højeste tal gælder.</value>
+  </data>
+    <!--#if (multitenant == true) -->
+  <data name="FeatureTenantManage" xml:space="preserve">
+    <value>Administrer tenanten</value>
+  </data>
+  <data name="FeatureTenantManageDescription" xml:space="preserve">
+    <value>Ændr den aktuelle tenants oplysninger. Omfatter at invitere personer ind i den.</value>
+  </data>
+  <data name="FeatureTenantsManageGlobal" xml:space="preserve">
+    <value>Administrer alle tenants</value>
+  </data>
+  <data name="FeatureTenantsManageGlobalDescription" xml:space="preserve">
+    <value>Se alle appens tenants, slå dem til eller fra, og handl i enhver af dem. Til globale administratorer.</value>
+  </data>
+  <data name="FeatureTenantInvite" xml:space="preserve">
+    <value>Inviter personer ind i tenanten</value>
+  </data>
+  <data name="FeatureTenantInviteDescription" xml:space="preserve">
+    <value>Inviter en person via e-mail eller telefonnummer til at blive en del af den aktuelle tenant.</value>
+  </data>
+  <data name="MaxTenants" xml:space="preserve">
+    <value>Tenants en bruger kan oprette</value>
+  </data>
+  <data name="MaxTenantsDescription" xml:space="preserve">
+    <value>Hvor mange tenants en bruger kan være administrator for. Oprettelse af endnu en afvises, når grænsen er nået. Kun globale administratorer kan angive den.</value>
+  </data>
+  <data name="MaxTenantsReached" xml:space="preserve">
+    <value>Du er allerede administrator for {0} tenants, hvilket er det højeste antal, du kan have.</value>
+  </data>
+    <!--#endif -->
+    <!--#if (notification == true || signalR == true) -->
+  <data name="FeatureNotificationsSend" xml:space="preserve">
+    <value>Send notifikation til brugergrupper</value>
+  </data>
+  <data name="FeatureNotificationsSendDescription" xml:space="preserve">
+    <value>Send en besked til alle medlemmer af en brugergruppe med en side i appen, der skal åbnes.</value>
+  </data>
+    <!--#endif -->
+    <!--#if (signalR == true) -->
+  <data name="MaxVoiceCallMinutes" xml:space="preserve">
+    <value>Minutter pr. taleopkald</value>
+  </data>
+  <data name="MaxVoiceCallMinutesDescription" xml:space="preserve">
+    <value>Hvor længe et taleopkald med AI-chatbotten højst varer, før den lægger på.</value>
   </data>
     <!--#endif -->
 </root>

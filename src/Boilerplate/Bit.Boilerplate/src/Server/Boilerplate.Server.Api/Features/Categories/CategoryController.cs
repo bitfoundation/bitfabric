@@ -9,7 +9,7 @@ namespace Boilerplate.Server.Api.Features.Categories;
     Authorize(Policy = AuthPolicies.TENANT_SELECTED),
     //#endif
     Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS),
-    Authorize(Policy = AppFeatures.AdminPanel.ProductCatalog_Manage)]
+    Authorize(Policy = AppFeatures.AdminPanel.ProductCatalog_View)]
 public partial class CategoryController : AppControllerBase, ICategoryController
 {
     //#if (signalR == true)
@@ -41,6 +41,7 @@ public partial class CategoryController : AppControllerBase, ICategoryController
     }
 
     [HttpPost]
+    [Authorize(Policy = AppFeatures.AdminPanel.ProductCatalog_Manage)]
     public async Task<CategoryDto> Create(CategoryDto dto, CancellationToken cancellationToken)
     {
         var entityToAdd = dto.Map();
@@ -59,6 +60,7 @@ public partial class CategoryController : AppControllerBase, ICategoryController
     }
 
     [HttpPut]
+    [Authorize(Policy = AppFeatures.AdminPanel.ProductCatalog_Manage)]
     public async Task<CategoryDto> Update(CategoryDto dto, CancellationToken cancellationToken)
     {
         var entityToUpdate = await DbContext.Categories.FindAsync([dto.Id], cancellationToken)
@@ -78,6 +80,7 @@ public partial class CategoryController : AppControllerBase, ICategoryController
     }
 
     [HttpDelete("{id}/{version}")]
+    [Authorize(Policy = AppFeatures.AdminPanel.ProductCatalog_Manage)]
     public async Task Delete(Guid id, long version, CancellationToken cancellationToken)
     {
         if (await DbContext.Products.AnyAsync(p => p.CategoryId == id, cancellationToken))

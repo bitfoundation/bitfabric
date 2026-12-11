@@ -38,6 +38,7 @@ namespace Boilerplate.Shared.Features.Identity;
 [JsonSerializable(typeof(List<DeviceUserSessionDto>))]
 [JsonSerializable(typeof(DevicePinLockDto))]
 [JsonSerializable(typeof(List<ClaimDto>))]
+[JsonSerializable(typeof(UserClaimsDto))]
 [JsonSerializable(typeof(UserRoleDto))]
 [JsonSerializable(typeof(UpdateUserSessionRequestDto))]
 //#if (notification == true || signalR == true)

@@ -28,7 +28,21 @@ public class AppClaimTypes
     /// The <see cref="MAX_PRIVILEGED_SESSIONS"/> value meaning "no limit": every session of the user is privileged,
     /// no matter how many devices she signs in from. It is what the built-in admin roles carry.
     /// </summary>
-    public const int UNLIMITED_PRIVILEGED_SESSIONS = -1;
+    public const int UNLIMITED_PRIVILEGED_SESSIONS = AppQuotas.UNLIMITED;
+
+    //#if (signalR == true)
+    /// <summary>
+    /// Number: The longest a voice call with the AI chatbot lasts for the user, in minutes (See <see cref="AppQuotas.MaxVoiceCallMinutes"/>).
+    /// </summary>
+    public const string MAX_VOICE_CALL_MINUTES = "mx-v-c";
+    //#endif
+
+    //#if (multitenant == true)
+    /// <summary>
+    /// Number: How many tenants the user can be the admin of (See <see cref="AppQuotas.MaxTenants"/>).
+    /// </summary>
+    public const string MAX_TENANTS = "mx-t";
+    //#endif
 
     /// <summary>
     /// Unix time seconds: the moment until which the session stays elevated (stored like the JWT's exp claim).

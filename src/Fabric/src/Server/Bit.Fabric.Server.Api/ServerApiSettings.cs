@@ -189,6 +189,11 @@ public partial class AppIdentityOptions : IdentityOptions
     /// <inheritdoc cref="AuthPolicies.PRIVILEGED_ACCESS"/>
     /// </summary>
     public int MaxPrivilegedSessionsCount { get; set; }
+
+    /// <summary>
+    /// <inheritdoc cref="AppQuotas.MaxTenants"/>
+    /// </summary>
+    public int MaxTenantsCount { get; set; }
 }
 
 public partial class AIOptions

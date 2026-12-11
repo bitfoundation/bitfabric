@@ -1,3 +1,5 @@
+using Boilerplate.Server.Api;
+using Boilerplate.Server.Api.Features.Chatbot.VoiceCall;
 using Boilerplate.Shared.Features.Chatbot;
 using static Boilerplate.Tests.Features.Chatbot.TestVoiceCall;
 
@@ -29,7 +31,7 @@ public class VoiceCallTests
         await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => Start(client, cancellationToken));
         Assert.IsEmpty(realtime.Calls, "Nothing may reach the provider for an anonymous caller.");
 
-        await TestAccountUtils.CreateAndSignIn(client, cancellationToken);
+        var (_, userId) = await TestAccountUtils.CreateAndSignIn(client, cancellationToken);
 
         // ---- The call opens with the server's instructions and tools; the user's tab is open as it starts ----
         StartVoiceCallResponseDto answer;
@@ -42,7 +44,8 @@ public class VoiceCallTests
         var call = realtime.Calls.Single();
 
         Assert.AreEqual(TestRealtimeCallClient.AnswerSdp, answer.Sdp);
-        Assert.IsGreaterThan(TimeSpan.Zero, answer.MaxDuration, "The panel counts down from it.");
+        Assert.AreEqual(VoiceCallRunner.GetDefaultMaxCallDuration(server.ApiApp.Services.GetRequiredService<ServerApiSettings>()), answer.MaxDuration,
+            "Without a quota of her own the call lasts the app's default, which the panel counts down from.");
         Assert.AreEqual(OfferSdp, call.OfferSdp);
         Assert.IsFalse(string.IsNullOrWhiteSpace((string?)call.Session["instructions"]), "The call gets the store's system prompt, which never leaves the server.");
 
@@ -95,8 +98,18 @@ public class VoiceCallTests
         call.Sideband.End();
         await call.HungUp.Task.WaitAsync(TimeSpan.FromSeconds(10), cancellationToken);
 
+        // ---- A user given more minutes gets a longer call ----
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            await dbContext.UserClaims.AddAsync(new() { UserId = userId, ClaimType = AppClaimTypes.MAX_VOICE_CALL_MINUTES, ClaimValue = "7" }, cancellationToken);
+            await dbContext.SaveChangesAsync(cancellationToken);
+        }
+
+        await client.AuthManager.RefreshToken(requestedBy: nameof(VoiceCallTests));
+
         // ---- So is one still open when the app stops ----
-        await Start(client, cancellationToken);
+        Assert.AreEqual(TimeSpan.FromMinutes(7), (await Start(client, cancellationToken)).MaxDuration);
         var openCall = realtime.Calls.Last();
 
         await server.ApiApp.StopAsync(cancellationToken);

@@ -2,7 +2,7 @@ namespace Bit.Fabric.Server.Api.Features.Licensing;
 
 /// <summary>
 /// How many projects an account gets a free license for (bitfabric-internal/specs/product.md, Some accounts get more free
-/// licenses): the highest <see cref="AppClaimTypes.MAX_FREE_LICENSES"/> of its User groups, in whichever team, or
+/// licenses): the highest <see cref="AppClaimTypes.MAX_FREE_LICENSES"/> of its own and its User groups', in whichever team, or
 /// <see cref="LicensingOptions.FreeLicenses"/> when none of them sets one. A project counts for the account that got its
 /// first free license, in whichever team; a renewal, or a license for its new repository, counts nothing again, whoever gets it.
 /// </summary>
@@ -18,6 +18,7 @@ public partial class FreeLicenses
         var values = (await dbContext.RoleClaims
             .Where(claim => claim.ClaimType == AppClaimTypes.MAX_FREE_LICENSES && dbContext.UserRoles.Any(member => member.RoleId == claim.RoleId && member.UserId == userId))
             .Select(claim => claim.ClaimValue)
+            .Concat(dbContext.UserClaims.Where(claim => claim.ClaimType == AppClaimTypes.MAX_FREE_LICENSES && claim.UserId == userId).Select(claim => claim.ClaimValue))
             .ToArrayAsync(cancellationToken))
             .Select(value => int.Parse(value!, CultureInfo.InvariantCulture))
             .ToArray();

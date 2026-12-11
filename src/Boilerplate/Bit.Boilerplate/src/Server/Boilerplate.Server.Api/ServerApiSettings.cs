@@ -201,6 +201,13 @@ public partial class AppIdentityOptions : IdentityOptions
     /// <inheritdoc cref="AuthPolicies.PRIVILEGED_ACCESS"/>
     /// </summary>
     public int MaxPrivilegedSessionsCount { get; set; }
+
+    //#if (multitenant == true)
+    /// <summary>
+    /// <inheritdoc cref="AppQuotas.MaxTenants"/>
+    /// </summary>
+    public int MaxTenantsCount { get; set; }
+    //#endif
 }
 
 //#if (signalR == true || database == "PostgreSQL" || database == "SqlServer")

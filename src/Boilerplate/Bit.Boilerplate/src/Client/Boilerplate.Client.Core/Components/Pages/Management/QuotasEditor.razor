@@ -1,0 +1,51 @@
+@inherits AppComponentBase
+
+<div class="quotas-editor">
+    @if (Hint is not null)
+    {
+        <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@Hint</BitText>
+    }
+
+    @foreach (var quota in quotas)
+    {
+        var input = inputs[quota.ClaimType];
+        var defaultValue = Default(quota);
+        var fromGroups = FromGroups(quota);
+        <section class="quota" @key="quota.ClaimType">
+            <BitText Typography="BitTypography.Subtitle2">@Localizer[quota.Name]</BitText>
+            <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@Localizer[quota.Description]</BitText>
+
+            <BitStack Horizontal Wrap AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.5rem 1rem" Class="quota-inputs">
+                <BitNumberField TValue="int?"
+                                @bind-Value="input.Value"
+                                Immediate
+                                ShowClearButton
+                                Min="@quota.Min.ToString(CultureInfo.InvariantCulture)"
+                                Max="@quota.Max?.ToString(CultureInfo.InvariantCulture)"
+                                Disabled="@(Disabled || input.Unlimited)"
+                                Placeholder="@(defaultValue is null || input.Unlimited ? null : Localizer[nameof(AppStrings.QuotaDefaultPlaceholder), defaultValue].Value)"
+                                AriaLabel="@Localizer[quota.Name]"
+                                Styles="@(new() { Root = "width:12rem" })" />
+                @if (quota.AllowsUnlimited)
+                {
+                    <BitCheckbox @bind-Value="input.Unlimited"
+                                 Disabled="Disabled"
+                                 Label="@Localizer[nameof(AppStrings.QuotaNoLimit)]" />
+                }
+                <BitButton AutoLoading
+                           Variant="BitVariant.Outline"
+                           Disabled="@(Disabled || IsChanged(quota) is false)"
+                           OnClick="WrapHandled(() => Save(quota))">
+                    @Localizer[nameof(AppStrings.Save)]
+                </BitButton>
+            </BitStack>
+
+            @if (fromGroups is { } given)
+            {
+                <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground" Class="app-latin-digits">
+                    @Localizer[nameof(AppStrings.QuotaFromUserGroups), ShowValue(quota, given.Value), string.Join(", ", given.RoleNames)]
+                </BitText>
+            }
+        </section>
+    }
+</div>

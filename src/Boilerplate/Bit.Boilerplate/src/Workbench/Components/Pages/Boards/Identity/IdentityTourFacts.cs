@@ -182,7 +182,7 @@ public static class IdentityTourFacts
                 "With multi-tenancy, `t-id` carries the current tenant.",
                 //#endif
                 "The session id, the privileged flag, the elevation deadline and the tenant are per-session state, worked out at each sign-in. Never store them in `UserClaims` or `RoleClaims`, and never accept them from an external provider: a stored copy would be ignored, or worse, believed."),
-            new GuideText("The privileged cap is the exception, on purpose: it's a role's default, so it is stored as a role claim and read back when the token is built, and the roles page can set it. The seeded `g-admin` carries `-1`, unlimited"
+            new GuideText("The privileged cap is the exception, on purpose: it's a quota, which the User groups and Users pages store as a role or user claim, read back when the token is built. The seeded `g-admin` carries `-1`, unlimited"
                 //#if (multitenant == true)
                 + ", and so does the default tenant's `t-admin`; a tenant made later gets a `t-admin` without it, so the default cap applies"
                 //#endif

@@ -1,0 +1,35 @@
+@import '../../../Styles/abstracts/_bit-css-variables.scss';
+
+.features-editor {
+    gap: 1rem;
+    display: flex;
+    max-width: 48rem;
+    padding-top: 1rem;
+    flex-direction: column;
+}
+
+.group {
+    border: 1px solid $bit-color-border-secondary;
+    border-radius: $bit-shape-radius-surface;
+    overflow: hidden;
+}
+
+::deep {
+    .group-header {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 0.75rem 1rem;
+        background-color: $bit-color-background-secondary;
+    }
+
+    .feature {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 0.75rem 1rem;
+        border-top: 1px solid $bit-color-border-secondary;
+    }
+
+    .giving-groups {
+        margin-top: 0.375rem;
+    }
+}

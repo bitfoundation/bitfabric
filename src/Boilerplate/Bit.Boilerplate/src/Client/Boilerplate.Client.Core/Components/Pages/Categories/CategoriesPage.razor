@@ -7,7 +7,7 @@
 @*#if (multitenant == true)*@
 @attribute [Authorize(Policy = AuthPolicies.TENANT_SELECTED)]
 @*#endif*@
-@attribute [Authorize(Policy = AppFeatures.AdminPanel.ProductCatalog_Manage)]
+@attribute [Authorize(Policy = AppFeatures.AdminPanel.ProductCatalog_View)]
 @inherits AppPageBase
 
 <AppPageData Title="@Localizer[nameof(AppStrings.Categories)]"
@@ -15,13 +15,16 @@
 
 <section>
     <BitStack>
-        <BitStack Horizontal FitHeight>
-            <BitButton IconPlacement="BitPlacement.End"
-                       OnClick="CreateCategory"
-                       IconName="@BitIconName.Add">
-                @Localizer[nameof(AppStrings.AddCategory)]
-            </BitButton>
-        </BitStack>
+        @if (canManageCatalog)
+        {
+            <BitStack Horizontal FitHeight>
+                <BitButton IconPlacement="BitPlacement.End"
+                           OnClick="CreateCategory"
+                           IconName="@BitIconName.Add">
+                    @Localizer[nameof(AppStrings.AddCategory)]
+                </BitButton>
+            </BitStack>
+        }
         <BitStack Gap="0" FillContent>
             <div class="grid-container">
                 <BitDataGrid @ref="dataGrid"
@@ -49,25 +52,28 @@
                         </Template>
                     </BitDataGridColumn>
 
-                    <BitDataGridColumn Title="@Localizer[nameof(AppStrings.Action)]"
-                                       Align="BitTextAlign.Center"
-                                       Width="110px"
-                                       Sortable="false"
-                                       Filterable="false">
-                        <Template Context="category">
-                            <BitButton Variant="BitVariant.Text"
-                                       IconName="@BitIconName.Edit"
-                                       Title="@Localizer[(nameof(AppStrings.Edit))]"
-                                       AriaLabel="@Localizer[(nameof(AppStrings.Edit))]"
-                                       OnClick="WrapHandled(() => EditCategory(category))" />
-                            <BitButton Color="BitColor.Error"
-                                       Variant="BitVariant.Text"
-                                       IconName="@BitIconName.Delete"
-                                       Title="@Localizer[(nameof(AppStrings.Delete))]"
-                                       AriaLabel="@Localizer[(nameof(AppStrings.Delete))]"
-                                       OnClick="WrapHandled(() => { isDeleteDialogOpen = true; deletingCategory = category; })" />
-                        </Template>
-                    </BitDataGridColumn>
+                    @if (canManageCatalog)
+                    {
+                        <BitDataGridColumn Title="@Localizer[nameof(AppStrings.Action)]"
+                                           Align="BitTextAlign.Center"
+                                           Width="110px"
+                                           Sortable="false"
+                                           Filterable="false">
+                            <Template Context="category">
+                                <BitButton Variant="BitVariant.Text"
+                                           IconName="@BitIconName.Edit"
+                                           Title="@Localizer[(nameof(AppStrings.Edit))]"
+                                           AriaLabel="@Localizer[(nameof(AppStrings.Edit))]"
+                                           OnClick="WrapHandled(() => EditCategory(category))" />
+                                <BitButton Color="BitColor.Error"
+                                           Variant="BitVariant.Text"
+                                           IconName="@BitIconName.Delete"
+                                           Title="@Localizer[(nameof(AppStrings.Delete))]"
+                                           AriaLabel="@Localizer[(nameof(AppStrings.Delete))]"
+                                           OnClick="WrapHandled(() => { isDeleteDialogOpen = true; deletingCategory = category; })" />
+                            </Template>
+                        </BitDataGridColumn>
+                    }
                 </BitDataGrid>
             </div>
         </BitStack>

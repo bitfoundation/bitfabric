@@ -193,6 +193,10 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
             {{WebAppUrl}}: "{{{SystemPromptProvider.EscapeVariable(webAppUrl.ToString())}}}"
             """;
 
+        var maxDuration = User.GetQuota(AppQuotas.MaxVoiceCallMinutes) is int minutes
+            ? TimeSpan.FromMinutes(minutes)
+            : VoiceCallRunner.GetDefaultMaxCallDuration(AppSettings);
+
         var answerSdp = await voiceCallRunner.Start(new(UserId: User.GetUserId(),
                                                         User: User.Clone(),
                                                         OfferSdp: request.Sdp,
@@ -201,10 +205,11 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
                                                         WebAppUrl: webAppUrl,
                                                         SafetyIdentifier: Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(User.GetUserId().ToByteArray())),
                                                         Language: culture?.TwoLetterISOLanguageName,
-                                                        History: request.ChatMessagesHistory),
+                                                        History: request.ChatMessagesHistory,
+                                                        MaxDuration: maxDuration),
                                                     cancellationToken);
 
-        return new() { Sdp = answerSdp, MaxDuration = voiceCallRunner.MaxCallDuration };
+        return new() { Sdp = answerSdp, MaxDuration = maxDuration };
     }
 
     /// <summary>

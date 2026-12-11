@@ -702,7 +702,12 @@ public partial class _20261116101143_Initial : Migration
         migrationBuilder.InsertData(
             table: "Roles",
             columns: new[] { "Id", "ConcurrencyStamp", "Name", "NormalizedName", "TenantId" },
-            values: new object[] { new Guid("8ff71671-a1d6-5f97-abb9-d87d7b47d6e7"), "8ff71671-a1d6-5f97-abb9-d87d7b47d6e7", "g-admin", "G-ADMIN", null });
+            values: new object[,]
+            {
+                { new Guid("5ff71674-a1d5-4f97-abb7-d87d6b47d5ea"), "5ff71674-a1d5-4f97-abb7-d87d6b47d5ea", "early-adopters", "EARLY-ADOPTERS", null },
+                { new Guid("6ff71673-a1d5-4f97-abb7-d87d6b47d5e9"), "6ff71673-a1d5-4f97-abb7-d87d6b47d5e9", "premium", "PREMIUM", null },
+                { new Guid("8ff71671-a1d6-5f97-abb9-d87d7b47d6e7"), "8ff71671-a1d6-5f97-abb9-d87d7b47d6e7", "g-admin", "G-ADMIN", null }
+            });
 
         migrationBuilder.InsertData(
             table: "Tenants",
@@ -831,7 +836,14 @@ public partial class _20261116101143_Initial : Migration
             columns: new[] { "Id", "ClaimType", "ClaimValue", "RoleId" },
             values: new object[,]
             {
-                { -5, "features", "4.0", new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8") },
+                { -12, "mx-t", "-1", new Guid("8ff71671-a1d6-5f97-abb9-d87d7b47d6e7") },
+                { -11, "features", "3.2", new Guid("5ff71674-a1d5-4f97-abb7-d87d6b47d5ea") },
+                { -10, "mx-t", "-1", new Guid("6ff71673-a1d5-4f97-abb7-d87d6b47d5e9") },
+                { -9, "mx-v-c", "10", new Guid("6ff71673-a1d5-4f97-abb7-d87d6b47d5e9") },
+                { -8, "mx-p-s", "5", new Guid("6ff71673-a1d5-4f97-abb7-d87d6b47d5e9") },
+                { -7, "features", "4.0", new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8") },
+                { -6, "features", "3.3", new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8") },
+                { -5, "features", "3.2", new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8") },
                 { -4, "features", "3.1", new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8") },
                 { -3, "features", "3.0", new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8") },
                 { -2, "mx-p-s", "-1", new Guid("7ff71671-a1d6-5f97-abb9-d87d7b47d6e9") }

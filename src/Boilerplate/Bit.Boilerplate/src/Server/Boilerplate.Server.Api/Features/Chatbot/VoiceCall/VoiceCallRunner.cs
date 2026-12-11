@@ -25,7 +25,11 @@ public class VoiceCallRunner(IServiceScopeFactory scopeFactory,
 
     private OpenAIOptions Options => appSettings.AI?.OpenAI ?? throw new InvalidOperationException("The AI:OpenAI configuration section is required.");
 
-    public TimeSpan MaxCallDuration => Options.RealtimeMaxCallDuration > TimeSpan.Zero ? Options.RealtimeMaxCallDuration : TimeSpan.FromMinutes(2);
+    /// <summary>The longest a call lasts for a user whose groups set no <see cref="AppQuotas.MaxVoiceCallMinutes"/>.</summary>
+    public static TimeSpan GetDefaultMaxCallDuration(ServerApiSettings settings)
+    {
+        return settings.AI?.OpenAI?.RealtimeMaxCallDuration is { } duration && duration > TimeSpan.Zero ? duration : TimeSpan.FromMinutes(2);
+    }
 
     /// <summary>Creates and joins the call; returns the provider's answer to the browser's offer.</summary>
     public async Task<string> Start(VoiceCallStart start, CancellationToken cancellationToken)
@@ -54,7 +58,7 @@ public class VoiceCallRunner(IServiceScopeFactory scopeFactory,
 
             // Ends with the app too, so the call is hung up rather than left without a server.
             var lifetime = CancellationTokenSource.CreateLinkedTokenSource(applicationLifetime.ApplicationStopping);
-            lifetime.CancelAfter(MaxCallDuration);
+            lifetime.CancelAfter(start.MaxDuration);
 
             callsByUser.AddOrUpdate(start.UserId, lifetime, (_, previous) =>
             {
@@ -351,6 +355,7 @@ public class VoiceCallRunner(IServiceScopeFactory scopeFactory,
 /// <param name="SafetyIdentifier">An opaque, stable user id for the provider's abuse checks.</param>
 /// <param name="Language">The ISO-639-1 code of the user's culture, which the transcription expects.</param>
 /// <param name="History">The conversation as the client sent it; filtered before it reaches the call.</param>
+/// <param name="MaxDuration">The user's <see cref="AppQuotas.MaxVoiceCallMinutes"/>, after which the call is hung up.</param>
 public record VoiceCallStart(Guid UserId,
     ClaimsPrincipal User,
     string OfferSdp,
@@ -359,4 +364,5 @@ public record VoiceCallStart(Guid UserId,
     Uri WebAppUrl,
     string SafetyIdentifier,
     string? Language,
-    IReadOnlyList<AiChatMessage> History);
+    IReadOnlyList<AiChatMessage> History,
+    TimeSpan MaxDuration);

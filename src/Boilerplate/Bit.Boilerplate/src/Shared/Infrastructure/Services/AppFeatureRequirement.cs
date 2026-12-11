@@ -14,7 +14,7 @@ public class FeatureRequirementHandler : AuthorizationHandler<AppFeatureRequirem
 {
     protected override async Task HandleRequirementAsync(AuthorizationHandlerContext context, AppFeatureRequirement requirement)
     {
-        if (context.User.HasClaim(AppClaimTypes.FEATURES, requirement.FeatureValue) is false)
+        if (context.User.HasFeature(requirement.FeatureValue) is false)
             return;
 
         context.Succeed(requirement);

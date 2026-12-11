@@ -83,5 +83,23 @@ public partial class RoleConfiguration : IEntityTypeConfiguration<Role>
             TenantId = TenantConfiguration.FallbackTenantId
             //#endif
         });
+
+        // Two example groups that aren't about access: what some users get more of (See RoleClaimConfiguration), and
+        // who tries a feature before everyone. Neither is built in, so they can be renamed or deleted.
+        builder.HasData(new Role
+        {
+            Id = Guid.Parse("6ff71673-a1d5-4f97-abb7-d87d6b47d5e9"),
+            Name = AppRoles.Premium,
+            NormalizedName = AppRoles.Premium.ToUpperInvariant(),
+            ConcurrencyStamp = "6ff71673-a1d5-4f97-abb7-d87d6b47d5e9"
+        });
+
+        builder.HasData(new Role
+        {
+            Id = Guid.Parse("5ff71674-a1d5-4f97-abb7-d87d6b47d5ea"),
+            Name = AppRoles.EarlyAdopters,
+            NormalizedName = AppRoles.EarlyAdopters.ToUpperInvariant(),
+            ConcurrencyStamp = "5ff71674-a1d5-4f97-abb7-d87d6b47d5ea"
+        });
     }
 }

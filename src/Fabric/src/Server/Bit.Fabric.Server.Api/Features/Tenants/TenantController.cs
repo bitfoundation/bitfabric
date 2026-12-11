@@ -39,6 +39,12 @@ public partial class TenantController : AppControllerBase, ITenantController
     {
         var userId = User.GetUserId();
 
+        var maxTenants = User.GetQuota(AppQuotas.MaxTenants) ?? AppSettings.Identity.MaxTenantsCount;
+
+        if (maxTenants is not AppQuotas.UNLIMITED
+            && await DbContext.UserRoles.CountAsync(ur => ur.UserId == userId && ur.Role!.Name == AppRoles.TenantAdmin, cancellationToken) >= maxTenants)
+            throw new BadRequestException(Localizer[nameof(AppStrings.MaxTenantsReached), maxTenants]);
+
         var tenantToAdd = dto.Map();
         tenantToAdd.Id = Guid.CreateSequentialGuid();
         tenantToAdd.IsActive = true;
@@ -129,7 +135,7 @@ public partial class TenantController : AppControllerBase, ITenantController
     }
 
     [HttpPost]
-    [Authorize(Policy = AppFeatures.Management.Tenant_Manage), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    [Authorize(Policy = AppFeatures.Management.Tenant_Invite), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
     public async Task InviteUser(InviteUserToTenantRequestDto request, CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(request.Email) && string.IsNullOrWhiteSpace(request.PhoneNumber))

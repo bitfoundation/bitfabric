@@ -1144,9 +1144,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="Quota" xml:space="preserve">
     <value>Quota</value>
   </data>
-  <data name="QuotaDescription" xml:space="preserve">
-    <value>Om het gebruik van functies te beperken, kun je quota's definiëren op dit tabblad, die per rol kunnen variëren. Bijvoorbeeld, het aantal apparaten waarop een gebruiker kan inloggen of het aantal keren dat ze een specifieke app-functie kunnen gebruiken.</value>
-  </data>
   <data name="MaxPrevilegedSessions" xml:space="preserve">
     <value>Max. privilegiëerde sessies</value>
   </data>
@@ -1305,18 +1302,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
   <data name="RemoveUserFromGroupTitle" xml:space="preserve">
     <value>{0} uit deze gebruikersgroep verwijderen</value>
-  </data>
-  <data name="GrantFeatureTitle" xml:space="preserve">
-    <value>{0} toekennen</value>
-  </data>
-  <data name="RevokeFeatureTitle" xml:space="preserve">
-    <value>{0} intrekken</value>
-  </data>
-  <data name="GrantAllGroupFeaturesTitle" xml:space="preserve">
-    <value>Alle {0}-functies toekennen</value>
-  </data>
-  <data name="RevokeAllGroupFeaturesTitle" xml:space="preserve">
-    <value>Alle {0}-functies intrekken</value>
   </data>
   <data name="RefreshSelectedUserGroupTitle" xml:space="preserve">
     <value>Geselecteerde gebruikersgroep vernieuwen</value>
@@ -13026,5 +13011,182 @@ In minder dan 250 woorden: wat klopt en wat niet voor elk van de drie, en jouw k
   </data>
     <data name="LastSeenAt" xml:space="preserve">
     <value>Laatst gezien op {0}</value>
+  </data>
+  <data name="FeatureGroupManagement" xml:space="preserve">
+    <value>Beheer</value>
+  </data>
+  <data name="FeatureGroupSystem" xml:space="preserve">
+    <value>Systeem</value>
+  </data>
+  <data name="FeatureGroupAdminPanel" xml:space="preserve">
+    <value>Admin-paneel</value>
+  </data>
+  <data name="FeatureGroupTodo" xml:space="preserve">
+    <value>Takenlijst</value>
+  </data>
+  <data name="FeatureSystemPromptsWrite" xml:space="preserve">
+    <value>Instructies van de AI-chatbot bewerken</value>
+  </data>
+  <data name="FeatureSystemPromptsWriteDescription" xml:space="preserve">
+    <value>De systeemprompt wijzigen die de AI-chatbot in elk gesprek volgt.</value>
+  </data>
+  <data name="FeatureRolesManage" xml:space="preserve">
+    <value>Gebruikersgroepen beheren</value>
+  </data>
+  <data name="FeatureRolesManageDescription" xml:space="preserve">
+    <value>Gebruikersgroepen aanmaken, hernoemen en verwijderen, hun leden toevoegen en verwijderen, en groepen en gebruikers functies en quota geven.</value>
+  </data>
+  <data name="FeatureUsersManage" xml:space="preserve">
+    <value>Gebruikers beheren</value>
+  </data>
+  <data name="FeatureUsersManageDescription" xml:space="preserve">
+    <value>Gebruikers verwijderen en afmelden op hun apparaten. Omvat ook het bekijken.</value>
+  </data>
+  <data name="FeatureTenantManage" xml:space="preserve">
+    <value>Het team beheren</value>
+  </data>
+  <data name="FeatureTenantManageDescription" xml:space="preserve">
+    <value>De gegevens van het huidige team wijzigen. Omvat ook mensen uitnodigen.</value>
+  </data>
+  <data name="FeatureTenantsManageGlobal" xml:space="preserve">
+    <value>Alle teams beheren</value>
+  </data>
+  <data name="FeatureTenantsManageGlobalDescription" xml:space="preserve">
+    <value>Alle teams bekijken, ze in- of uitschakelen en in elk ervan handelen. Voor globale beheerders.</value>
+  </data>
+  <data name="FeatureNotificationsSend" xml:space="preserve">
+    <value>Melding sturen naar gebruikersgroepen</value>
+  </data>
+  <data name="FeatureNotificationsSendDescription" xml:space="preserve">
+    <value>Een bericht sturen naar elk lid van een gebruikersgroep, met een pagina van de app om te openen.</value>
+  </data>
+  <data name="FeatureUsersPersonalDataExport" xml:space="preserve">
+    <value>Persoonsgegevens van gebruikers exporteren</value>
+  </data>
+  <data name="FeatureUsersPersonalDataExportDescription" xml:space="preserve">
+    <value>Een kopie van de persoonsgegevens van een gebruiker downloaden, voor een verzoek dat niet via de app binnenkwam.</value>
+  </data>
+  <data name="FeatureUsersView" xml:space="preserve">
+    <value>Gebruikers bekijken</value>
+  </data>
+  <data name="FeatureUsersViewDescription" xml:space="preserve">
+    <value>De gebruikers, hun profielen en de apparaten waarop ze zijn aangemeld bekijken, zonder iets te wijzigen.</value>
+  </data>
+  <data name="FeatureTenantInvite" xml:space="preserve">
+    <value>Mensen uitnodigen voor het team</value>
+  </data>
+  <data name="FeatureTenantInviteDescription" xml:space="preserve">
+    <value>Iemand via e-mail of telefoonnummer uitnodigen om lid te worden van het huidige team.</value>
+  </data>
+  <data name="FeatureJobsManage" xml:space="preserve">
+    <value>Achtergrondtaken beheren</value>
+  </data>
+  <data name="FeatureJobsManageDescription" xml:space="preserve">
+    <value>Het dashboard voor achtergrondtaken openen om taken te bekijken, opnieuw te proberen of te verwijderen.</value>
+  </data>
+  <data name="FeatureDevMcp" xml:space="preserve">
+    <value>De draaiende app inspecteren</value>
+  </data>
+  <data name="FeatureDevMcpDescription" xml:space="preserve">
+    <value>Een AI-agent de logs, traces, database en instellingen van de draaiende app laten lezen via /dev-mcp, zonder iets te wijzigen.</value>
+  </data>
+  <data name="FeatureOAuthClientsManage" xml:space="preserve">
+    <value>Gekoppelde applicaties beheren</value>
+  </data>
+  <data name="FeatureOAuthClientsManageDescription" xml:space="preserve">
+    <value>De externe applicaties bekijken die gebruikers aan hun account hebben gekoppeld, en hun toegang intrekken.</value>
+  </data>
+  <data name="FeatureOperationsView" xml:space="preserve">
+    <value>De status van de app bekijken</value>
+  </data>
+  <data name="FeatureOperationsViewDescription" xml:space="preserve">
+    <value>De status en foutdetails van elke statuscontrole bekijken via /bitfabric/v1/health, en bit Fabric die en de instellingen van de app laten lezen.</value>
+  </data>
+  <data name="FeatureDashboardView" xml:space="preserve">
+    <value>Het dashboard bekijken</value>
+  </data>
+  <data name="FeatureDashboardViewDescription" xml:space="preserve">
+    <value>De cijfers en grafieken van het dashboard over producten en categorieën bekijken.</value>
+  </data>
+  <data name="FeatureProductCatalogManage" xml:space="preserve">
+    <value>Producten en categorieën beheren</value>
+  </data>
+  <data name="FeatureProductCatalogManageDescription" xml:space="preserve">
+    <value>Producten en categorieën toevoegen, bewerken en verwijderen. Omvat ook het bekijken.</value>
+  </data>
+  <data name="FeatureTodoManageSelf" xml:space="preserve">
+    <value>Een takenlijst bijhouden</value>
+  </data>
+  <data name="FeatureTodoManageSelfDescription" xml:space="preserve">
+    <value>Eigen taken toevoegen, bewerken en verwijderen.</value>
+  </data>
+  <data name="MaxPrivilegedSessionsDescription" xml:space="preserve">
+    <value>Hoeveel apparaten van een gebruiker tegelijk de pagina's kunnen openen die een geprivilegieerde sessie vereisen, zoals deze beheerpagina's.</value>
+  </data>
+  <data name="MaxVoiceCallMinutes" xml:space="preserve">
+    <value>Minuten per spraakgesprek</value>
+  </data>
+  <data name="MaxVoiceCallMinutesDescription" xml:space="preserve">
+    <value>Hoe lang een spraakgesprek met de AI-chatbot maximaal duurt voordat die ophangt.</value>
+  </data>
+  <data name="MaxTenants" xml:space="preserve">
+    <value>Teams die een gebruiker kan aanmaken</value>
+  </data>
+  <data name="MaxTenantsDescription" xml:space="preserve">
+    <value>Van hoeveel teams een gebruiker beheerder kan zijn. Zodra dat aantal is bereikt, wordt het aanmaken van nog een geweigerd. Alleen globale beheerders stellen dit in.</value>
+  </data>
+  <data name="MaxTenantsReached" xml:space="preserve">
+    <value>Je bent al beheerder van {0} teams, het maximum dat je kunt hebben.</value>
+  </data>
+  <data name="SearchFeaturesPlaceholder" xml:space="preserve">
+    <value>Functies zoeken</value>
+  </data>
+  <data name="FeaturesGrantedCount" xml:space="preserve">
+    <value>{0} van {1} toegekend</value>
+  </data>
+  <data name="FeatureGroupCheckboxHint" xml:space="preserve">
+    <value>Kent alle hieronder getoonde functies van deze groep toe of trekt ze in.</value>
+  </data>
+  <data name="FromUserGroup" xml:space="preserve">
+    <value>Via {0}</value>
+  </data>
+  <data name="QuotaDefaultPlaceholder" xml:space="preserve">
+    <value>Standaard: {0}</value>
+  </data>
+  <data name="QuotaNoLimit" xml:space="preserve">
+    <value>Geen limiet</value>
+  </data>
+  <data name="QuotaFromUserGroups" xml:space="preserve">
+    <value>Via de gebruikersgroepen: {0} ({1}).</value>
+  </data>
+  <data name="UserGroupFeaturesHint" xml:space="preserve">
+    <value>Wat de leden van deze groep mogen doen. Een wijziging bereikt hen binnen 5 minuten, zonder afmelden.</value>
+  </data>
+  <data name="AdminUserGroupFeaturesHint" xml:space="preserve">
+    <value>Deze beheergroep heeft alle functies die mogelijk zijn, en die kunnen niet worden gewijzigd.</value>
+  </data>
+  <data name="UserGroupQuotaHint" xml:space="preserve">
+    <value>Hoeveel de leden van deze groep krijgen. Laat een quota leeg voor de standaardwaarde van de app. Een lid krijgt het hoogste getal uit zijn groepen.</value>
+  </data>
+  <data name="UserFeaturesHint" xml:space="preserve">
+    <value>Wat deze gebruiker mag doen, bovenop wat de gebruikersgroepen al geven. Een wijziging bereikt de gebruiker binnen 5 minuten.</value>
+  </data>
+  <data name="UserQuotaHint" xml:space="preserve">
+    <value>Hoeveel deze gebruiker krijgt. Laat een quota leeg om de gebruikersgroepen of de standaardwaarde van de app te volgen. Het hoogste getal geldt.</value>
+  </data>
+  <data name="FeatureGrowthView" xml:space="preserve">
+    <value>De groeipagina bekijken</value>
+  </data>
+  <data name="FeatureGrowthViewDescription" xml:space="preserve">
+    <value>Projecten, proefperiodes en licenties in de tijd bekijken, van alle teams samen, alleen als totalen.</value>
+  </data>
+  <data name="FeatureFreeLicensesManage" xml:space="preserve">
+    <value>Gratis licenties geven</value>
+  </data>
+  <data name="FeatureFreeLicensesManageDescription" xml:space="preserve">
+    <value>Gebruikersgroepen en gebruikers gratis licenties geven voor meer projecten dan elk account krijgt, of voor elk aantal.</value>
+  </data>
+  <data name="MaxFreeLicensesDescription" xml:space="preserve">
+    <value>Voor hoeveel projecten een gebruiker een gratis licentie krijgt. Het telt in elk team, welk team die ook geeft. Alleen wie “Gratis licenties geven” heeft, stelt dit in.</value>
   </data>
 </root>

@@ -11,7 +11,8 @@ namespace Boilerplate.Server.Api.Features.Identity;
     //#if (multitenant == true)
     Authorize(Policy = AuthPolicies.TENANT_SELECTED),
     //#endif
-    Authorize(Policy = AppFeatures.Management.Roles_Manage)]
+    // Everything but listing the groups and notifying them needs Roles_Manage too.
+    Authorize(Policy = AppFeatures.UserGroupsPage)]
 public partial class RoleManagementController : AppControllerBase, IRoleManagementController
 {
     //#if (signalR == true)
@@ -24,6 +25,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
 
     [AutoInject] private UserManager<User> userManager = default!;
     [AutoInject] private RoleManager<Role> roleManager = default!;
+    [AutoInject] private ClaimGrantRules claimGrantRules = default!;
 
 
     [HttpGet]
@@ -63,6 +65,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
         //#endif
     }
 
+    [Authorize(Policy = AppFeatures.Management.Roles_Manage)]
     [HttpGet("{roleId}")]
     public async Task<PagedResponse<UserDto>> GetMembers(Guid roleId, ODataQueryOptions<UserDto> odataQuery, CancellationToken cancellationToken)
     {
@@ -85,6 +88,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
     }
 
     /// <summary>The confirmed users who aren't in the group.</summary>
+    [Authorize(Policy = AppFeatures.Management.Roles_Manage)]
     [HttpGet("{roleId}")]
     public async Task<PagedResponse<UserDto>> GetNonMembers(Guid roleId, ODataQueryOptions<UserDto> odataQuery, CancellationToken cancellationToken)
     {
@@ -104,6 +108,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
         return await query.Project().ToPagedResponse(odataQuery, cancellationToken);
     }
 
+    [Authorize(Policy = AppFeatures.Management.Roles_Manage)]
     [HttpGet("{roleId}"), EnableQuery]
     public IQueryable<ClaimDto> GetClaims(Guid roleId)
     {
@@ -121,8 +126,19 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
         return query.Project();
     }
 
+    [HttpGet]
+    [Authorize(Policy = AppFeatures.Management.Roles_Manage)]
+    public List<ClaimDto> GetQuotaDefaults()
+    {
+        return [.. AppQuotas.All.Select(quota => new ClaimDto
+        {
+            ClaimType = quota.ClaimType,
+            ClaimValue = claimGrantRules.GetDefault(quota).ToString(CultureInfo.InvariantCulture)
+        })];
+    }
+
     [HttpPost]
-    [Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    [Authorize(Policy = AppFeatures.Management.Roles_Manage), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
     public async Task<RoleDto> Create(RoleDto roleDto, CancellationToken cancellationToken)
     {
         var role = roleDto.Map();
@@ -143,7 +159,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
     }
 
     [HttpPost]
-    [Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    [Authorize(Policy = AppFeatures.Management.Roles_Manage), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
     public async Task<RoleDto> Update(RoleDto roleDto, CancellationToken cancellationToken)
     {
         var role = await GetRoleById(roleDto.Id, cancellationToken);
@@ -166,7 +182,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
     }
 
     [HttpDelete("{roleId}")]
-    [Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    [Authorize(Policy = AppFeatures.Management.Roles_Manage), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
     public async Task Delete(Guid roleId, CancellationToken cancellationToken)
     {
         var role = await GetRoleById(roleId, cancellationToken);
@@ -178,7 +194,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
     }
 
     [HttpPost("{roleId}")]
-    [Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    [Authorize(Policy = AppFeatures.Management.Roles_Manage), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
     public async Task AddClaims(Guid roleId, List<ClaimDto> claims, CancellationToken cancellationToken)
     {
         List<RoleClaim> entities = [];
@@ -187,15 +203,15 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
 
         EnsureRoleClaimsAreEditable(role);
 
-        EnsureCallerCanGrantClaims(claims);
+        claimGrantRules.EnsureCallerCanGrant(User, claims);
 
         // A role may hold at most one row of a single valued claim type, which is what lets every reader (and the roles
         // page) treat it as a single value. Two rows have to be rejected rather than silently accepted - the unique
         // index on (RoleId, ClaimType, ClaimValue) only stops an identical duplicate, not two different values.
         // Both sources have to be checked: what the role already holds, AND what this one request carries twice.
-        EnsureSingleValuedClaimsAreNotRepeated(claims);
+        ClaimGrantRules.EnsureSingleValuedClaimsAreNotRepeated(claims);
 
-        foreach (var claimType in SingleValuedClaimTypesIn(claims))
+        foreach (var claimType in ClaimGrantRules.SingleValuedClaimTypesIn(claims))
         {
             if (await DbContext.RoleClaims.AnyAsync(rc => rc.RoleId == role.Id && rc.ClaimType == claimType, cancellationToken))
                 throw new BadRequestException().WithData("Reason", $"The role already has a '{claimType}' claim. Use UpdateClaims to change its value.");
@@ -222,16 +238,16 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
     }
 
     [HttpPost("{roleId}")]
-    [Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    [Authorize(Policy = AppFeatures.Management.Roles_Manage), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
     public async Task UpdateClaims(Guid roleId, List<ClaimDto> claims, CancellationToken cancellationToken)
     {
         var role = await GetRoleById(roleId, cancellationToken);
 
         EnsureRoleClaimsAreEditable(role);
 
-        EnsureCallerCanGrantClaims(claims);
+        claimGrantRules.EnsureCallerCanGrant(User, claims);
 
-        EnsureSingleValuedClaimsAreNotRepeated(claims);
+        ClaimGrantRules.EnsureSingleValuedClaimsAreNotRepeated(claims);
 
         foreach (var claim in claims)
         {
@@ -249,7 +265,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
 
             foreach (var claim in claims)
             {
-                if (singleValuedClaimTypes.Contains(claim.ClaimType))
+                if (ClaimGrantRules.IsSingleValued(claim.ClaimType))
                 {
                     await DbContext.RoleClaims
                         .Where(rc => rc.RoleId == role.Id && rc.ClaimType == claim.ClaimType)
@@ -270,18 +286,14 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
     }
 
     [HttpPost("{roleId}")]
-    [Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    [Authorize(Policy = AppFeatures.Management.Roles_Manage), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
     public async Task DeleteClaims(Guid roleId, List<ClaimDto> claims, CancellationToken cancellationToken)
     {
         var role = await GetRoleById(roleId, cancellationToken);
 
         EnsureRoleClaimsAreEditable(role);
 
-        foreach (var claim in claims)
-        {
-            if (grantableClaimTypes.Contains(claim.ClaimType) is false || claim.ClaimValue is null)
-                throw new BadRequestException().WithData("Reason", $"'{claim.ClaimType}' is not a claim type this endpoint manages.");
-        }
+        claimGrantRules.EnsureCallerCanRevoke(User, claims);
 
         foreach (var claim in claims)
         {
@@ -293,7 +305,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
     }
 
     [HttpPost]
-    [Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    [Authorize(Policy = AppFeatures.Management.Roles_Manage), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
     public async Task ToggleUserRole(UserRoleDto dto, CancellationToken cancellationToken)
     {
         var user = await userManager.FindByIdAsync(dto.UserId.ToString())
@@ -374,7 +386,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
     }
 
     [HttpPost("{roleId}")]
-    [Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    [Authorize(Policy = AppFeatures.Management.Roles_Manage), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
     public async Task RemoveAllUsersFromRole(Guid roleId, CancellationToken cancellationToken)
     {
         var role = await GetRoleById(roleId, cancellationToken);
@@ -468,84 +480,14 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
             throw new BadRequestException(Localizer[nameof(AppStrings.UserCantChangeSuperAdminRoleClaimsErrorMessage)]);
     }
 
-    /// <summary>
-    /// The only claim types the role management UI (RolesPage) ever sets: a feature, or the max number of privileged
-    /// sessions. There is no reason to accept anything else, so this is an allow-list rather than a block-list.
-    /// Accepting an arbitrary claim type would be dangerous: role claims are copied verbatim into the access token
-    /// (AppUserClaimsPrincipalFactory.GenerateClaims), so a caller could set ClaimType = ClaimTypes.Role,
-    /// ClaimValue = "g-admin" on a role and be granted every feature at token-read time
-    /// (See AppJwtSecureDataFormat.Unprotect) - a full privilege escalation.
-    /// </summary>
-    private static readonly string[] grantableClaimTypes = [AppClaimTypes.FEATURES, AppClaimTypes.MAX_PRIVILEGED_SESSIONS];
-
-    /// <summary>
-    /// Claim types a role may hold at most one of, so <see cref="UpdateClaims"/> replaces them by type rather than by
-    /// (type, value). <see cref="AppClaimTypes.FEATURES"/> is deliberately absent: a role holds one row per feature.
-    /// </summary>
-    private static readonly string[] singleValuedClaimTypes = [AppClaimTypes.MAX_PRIVILEGED_SESSIONS];
-
-    private static IEnumerable<string?> SingleValuedClaimTypesIn(List<ClaimDto> claims)
-    {
-        return claims.Where(c => singleValuedClaimTypes.Contains(c.ClaimType)).Select(c => c.ClaimType).Distinct();
-    }
-
-    /// <summary>
-    /// A role holds a single value for these claim types, so one request may not carry the same type twice - otherwise
-    /// which of the two values ends up stored is decided by the order they happen to appear in.
-    /// </summary>
-    private static void EnsureSingleValuedClaimsAreNotRepeated(List<ClaimDto> claims)
-    {
-        foreach (var claimType in SingleValuedClaimTypesIn(claims))
-        {
-            if (claims.Count(c => c.ClaimType == claimType) > 1)
-                throw new BadRequestException().WithData("Reason", $"'{claimType}' may only be sent once - a role holds a single value for it.");
-        }
-    }
-
     /// <summary>Joining a role hands over everything it grants, so the caller must be able to grant each of its claims and the features its name implies.</summary>
     private async Task EnsureCallerCanGrantRole(Role role, CancellationToken cancellationToken)
     {
         var roleClaims = await DbContext.RoleClaims
-            .Where(rc => rc.RoleId == role.Id && (rc.ClaimType == AppClaimTypes.FEATURES || rc.ClaimType == AppClaimTypes.MAX_PRIVILEGED_SESSIONS))
+            .Where(rc => rc.RoleId == role.Id)
             .Select(rc => new ClaimDto { ClaimType = rc.ClaimType, ClaimValue = rc.ClaimValue })
             .ToListAsync(cancellationToken);
 
-        var impliedFeatures = AppFeatures.GetRoleImpliedFeatures(roleName => roleName == role.Name)
-            .Select(feature => new ClaimDto { ClaimType = AppClaimTypes.FEATURES, ClaimValue = feature.Value });
-
-        EnsureCallerCanGrantClaims([.. roleClaims, .. impliedFeatures]);
-    }
-
-    /// <summary>
-    /// A role manager may only grant the claim types in <see cref="grantableClaimTypes"/>, and may only grant feature
-    /// claims they themselves possess - so they cannot escalate privileges by assigning a feature they lack, for example
-    /// a <see cref="AppFeatures.System"/> feature or (under multi-tenant) the global-admin-only Tenants_Manage_Global.
-    /// </summary>
-    private void EnsureCallerCanGrantClaims(IEnumerable<ClaimDto> claims)
-    {
-        foreach (var claim in claims)
-        {
-            if (grantableClaimTypes.Contains(claim.ClaimType) is false)
-                throw new UnauthorizedException().WithData("Reason", $"The claim type '{claim.ClaimType}' cannot be granted to a role.");
-
-            if (claim.ClaimType is AppClaimTypes.FEATURES && User.HasFeature(claim.ClaimValue!) is false)
-                throw new UnauthorizedException().WithData("Reason", $"Caller does not have the feature claim '{claim.ClaimValue}' and cannot grant it to a role.");
-
-            if (claim.ClaimType is AppClaimTypes.MAX_PRIVILEGED_SESSIONS)
-            {
-                if (int.TryParse(claim.ClaimValue, CultureInfo.InvariantCulture, out var maxPrivilegedSessions) is false)
-                    throw new BadRequestException().WithData("Reason", $"The claim '{AppClaimTypes.MAX_PRIVILEGED_SESSIONS}' must be a number.");
-
-                var callerMaxPrivilegedSessions = User.GetClaimValue<int?>(AppClaimTypes.MAX_PRIVILEGED_SESSIONS) ?? AppSettings.Identity.MaxPrivilegedSessionsCount;
-
-                if (maxPrivilegedSessions is not AppClaimTypes.UNLIMITED_PRIVILEGED_SESSIONS && maxPrivilegedSessions < 1)
-                    throw new BadRequestException().WithData("Reason", $"The claim '{AppClaimTypes.MAX_PRIVILEGED_SESSIONS}' must be a positive number or {AppClaimTypes.UNLIMITED_PRIVILEGED_SESSIONS} (unlimited).");
-
-                if (callerMaxPrivilegedSessions is not AppClaimTypes.UNLIMITED_PRIVILEGED_SESSIONS &&
-                    (maxPrivilegedSessions is AppClaimTypes.UNLIMITED_PRIVILEGED_SESSIONS || maxPrivilegedSessions > callerMaxPrivilegedSessions))
-                    throw new UnauthorizedException().WithData("Reason", $"Caller cannot grant a '{AppClaimTypes.MAX_PRIVILEGED_SESSIONS}' value higher than their own.");
-            }
-        }
+        claimGrantRules.EnsureCallerCanGrant(User, ClaimGrantRules.ImpliedBy(role.Name, roleClaims));
     }
 }
-

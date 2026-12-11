@@ -193,10 +193,10 @@ public static class IdentityFacts
     public static readonly GuideExcerpt Features = new(AppFeaturesFile, """
         public class Management
         {
-            [Description("Create, rename and delete roles, grant them features and users, and send their users notifications.")]
+            [Display(Name = nameof(AppStrings.FeatureRolesManage), Description = nameof(AppStrings.FeatureRolesManageDescription))]
             public const string Roles_Manage = "1.1";
 
-            [Description("See and delete users, and revoke their sessions.")]
+            [Display(Name = nameof(AppStrings.FeatureUsersManage), Description = nameof(AppStrings.FeatureUsersManageDescription))]
             public const string Users_Manage = "1.2";
         }
         """, [4, 7]);
@@ -209,7 +209,7 @@ public static class IdentityFacts
         @attribute [Route("{culture?}" + PageUrls.Users)]
         @attribute [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS)]
         @attribute [Authorize(Policy = AuthPolicies.TENANT_SELECTED)]
-        @attribute [Authorize(Policy = AppFeatures.Management.Users_Manage)]
+        @attribute [Authorize(Policy = AppFeatures.Management.Users_View)]
         @inherits AppPageBase
         """, [3, 4, 5]);
 
@@ -224,7 +224,7 @@ public static class IdentityFacts
         @attribute [Route(PageUrls.Users)]
         @attribute [Route("{culture?}" + PageUrls.Users)]
         @attribute [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS)]
-        @attribute [Authorize(Policy = AppFeatures.Management.Users_Manage)]
+        @attribute [Authorize(Policy = AppFeatures.Management.Users_View)]
         @inherits AppPageBase
         """, [3, 4]);
 

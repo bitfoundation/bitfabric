@@ -53,5 +53,52 @@ public partial class RoleClaimConfiguration : IEntityTypeConfiguration<RoleClaim
                 RoleId = demoRoleId
             });
         }
+
+        var premiumRoleId = Guid.Parse("6ff71673-a1d5-4f97-abb7-d87d6b47d5e9");
+        builder.HasData(new RoleClaim
+        {
+            Id = id--,
+            ClaimType = AppClaimTypes.MAX_PRIVILEGED_SESSIONS,
+            ClaimValue = "5",
+            RoleId = premiumRoleId
+        });
+        //#if (signalR == true)
+        builder.HasData(new RoleClaim
+        {
+            Id = id--,
+            ClaimType = AppClaimTypes.MAX_VOICE_CALL_MINUTES,
+            ClaimValue = "10",
+            RoleId = premiumRoleId
+        });
+        //#endif
+        //#if (multitenant == true)
+        builder.HasData(new RoleClaim
+        {
+            Id = id--,
+            ClaimType = AppClaimTypes.MAX_TENANTS,
+            ClaimValue = AppQuotas.UNLIMITED.ToString(CultureInfo.InvariantCulture),
+            RoleId = premiumRoleId
+        });
+        //#endif
+
+        var earlyAdoptersRoleId = Guid.Parse("5ff71674-a1d5-4f97-abb7-d87d6b47d5ea");
+        builder.HasData(new RoleClaim
+        {
+            Id = id--,
+            ClaimType = AppClaimTypes.FEATURES,
+            ClaimValue = AppFeatures.AdminPanel.Dashboard_Customize,
+            RoleId = earlyAdoptersRoleId
+        });
+        //#if (multitenant == true)
+
+        // No limit on the tenants Global admins create, from the All tenants page too
+        builder.HasData(new RoleClaim
+        {
+            Id = id--,
+            ClaimType = AppClaimTypes.MAX_TENANTS,
+            ClaimValue = AppQuotas.UNLIMITED.ToString(CultureInfo.InvariantCulture),
+            RoleId = globalAdminRoleId
+        });
+        //#endif
     }
 }

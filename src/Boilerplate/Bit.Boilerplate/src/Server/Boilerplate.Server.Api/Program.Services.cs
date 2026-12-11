@@ -837,6 +837,7 @@ public static partial class Program
             .AddApiEndpoints();
 
         services.AddScoped<UserClaimsService>();
+        services.AddScoped<ClaimGrantRules>();
         //#if (multitenant == true)
         services.AddSingleton<TenantProvider>();
         // Replaces the default RoleValidator to scope the role name uniqueness by the role's TenantId.

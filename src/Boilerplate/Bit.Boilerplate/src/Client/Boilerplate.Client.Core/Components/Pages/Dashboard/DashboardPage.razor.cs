@@ -5,6 +5,7 @@ public partial class DashboardPage
     private const string StorageKey = "dashboard-widgets";
 
     private bool isEditing;
+    private bool canCustomize;
     private IList<DashboardWidget> widgets = [];
 
     protected override async Task OnInitAsync()
@@ -20,7 +21,10 @@ public partial class DashboardPage
             new(nameof(RecentOrdersWidget), 3)
         ];
 
-        var saved = InPrerenderSession ? [] : (await StorageService.GetItem(StorageKey))?.Split(',').Select(DashboardWidget.Parse).ToArray() ?? [];
+        canCustomize = (await AuthenticationStateTask).User.HasFeature(AppFeatures.AdminPanel.Dashboard_Customize);
+
+        // Without the feature the dashboard shows as it ships; the saved layout stays for when it is given back.
+        var saved = InPrerenderSession || canCustomize is false ? [] : (await StorageService.GetItem(StorageKey))?.Split(',').Select(DashboardWidget.Parse).ToArray() ?? [];
 
         widgets = [.. saved.Where(s => defaults.Any(d => d.Id == s.Id)), .. defaults.Where(d => saved.Any(s => s.Id == d.Id) is false)];
     }
