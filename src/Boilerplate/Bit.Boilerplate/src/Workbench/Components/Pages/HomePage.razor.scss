@@ -9,12 +9,6 @@
         $bit-color-background-primary;
 }
 
-// What reveals on scrolling starts hidden and waits for the circuit, so it shows until those in sight have been revealed.
-.home:not(.reveals-live) :is(.big-card, .small-card, .step, .page-card, .cta, .agents-card) {
-    opacity: 1 !important;
-    transform: none !important;
-}
-
 .hero {
     gap: 3rem;
     display: grid;
@@ -684,6 +678,7 @@
 
 .small-card {
     gap: 0.875rem;
+    --wb-reveal-distance: 1rem;
     height: 100%;
     display: flex;
     padding: 1rem 1.125rem;

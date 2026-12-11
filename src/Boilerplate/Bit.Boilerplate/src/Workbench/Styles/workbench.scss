@@ -38,6 +38,26 @@ html:has(> .wb-body),
     overflow: auto;
 }
 
+// Slides content in as it scrolls into view, played by the browser as the page scrolls rather than by the server, so it
+// shows while the Workbench is disconnected and before the page is interactive. Without scroll-driven animations, or
+// with reduced motion, it is simply there.
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .wb-reveal {
+            animation: wb-reveal linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 40%;
+        }
+    }
+}
+
+@keyframes wb-reveal {
+    from {
+        opacity: 0;
+        translate: 0 var(--wb-reveal-distance, 1.5rem);
+    }
+}
+
 // Arabic-script text takes Vazirmatn wherever it is, such as a Persian board in an English Workbench; Latin text keeps the
 // theme's font, and the font's file downloads only once such text shows (its unicode-range, in Client.Core's _rtl-fonts.scss).
 // A Persian Workbench takes it, with Persian digits, from that file's own rule for the whole page.
