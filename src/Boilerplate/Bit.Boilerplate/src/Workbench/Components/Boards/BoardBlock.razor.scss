@@ -28,6 +28,7 @@
     color: $bit-color-foreground-secondary;
 }
 
-::deep .block-body {
+.block-body {
     min-width: 0;
+    --wb-reveal-distance: 1.75rem;
 }
