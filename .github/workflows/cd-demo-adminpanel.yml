@@ -440,7 +440,14 @@ jobs:
 
   
     - name: Publish aab
-      run: dotnet publish AdminPanel/src/Client/AdminPanel.Client.Maui/AdminPanel.Client.Maui.csproj -c Release -p:AndroidPackageFormats=aab%3Bapk -p:AndroidKeyStore=true -p:AndroidSigningKeyStore="AdminPanel.keystore" -p:AndroidSigningKeyAlias=bitplatform -p:AndroidSigningKeyPass="${{ secrets.ANDROID_RELEASE_KEYSTORE_PASSWORD }}" -p:AndroidSigningStorePass="${{ secrets.ANDROID_RELEASE_SIGNING_PASSWORD }}" -p:Version="${{ vars.APP_VERSION }}" -p:ApplicationTitle="AdminPanel" -p:ApplicationId="${{ env.APP_BUNDLE_ID }}" -f net11.0-android
+      run: dotnet publish AdminPanel/src/Client/AdminPanel.Client.Maui/AdminPanel.Client.Maui.csproj -c Release -p:AndroidPackageFormats=aab%3Bapk -p:AndroidKeyStore=true -p:AndroidSigningKeyStore="AdminPanel.keystore" -p:AndroidSigningKeyAlias=bitplatform -p:AndroidSigningKeyPass="${{ secrets.ANDROID_RELEASE_KEYSTORE_PASSWORD }}" -p:AndroidSigningStorePass="${{ secrets.ANDROID_RELEASE_SIGNING_PASSWORD }}" -p:Version="${{ vars.APP_VERSION }}" -p:ApplicationTitle="AdminPanel" -p:ApplicationId="${{ env.APP_BUNDLE_ID }}" -f net11.0-android -p:CustomAfterMicrosoftCommonTargets="$GITHUB_WORKSPACE/.github/scripts/app-links-autoverify.targets" -p:AppLinksHost="${SERVER_WEB_ADDRESS#https://}"
+
+    - name: Check that the app links are verified
+      run: |
+        aapt2=$(find "$ANDROID_HOME/build-tools" -name aapt2 | sort -V | tail -1)
+        "$aapt2" dump xmltree --file AndroidManifest.xml AdminPanel/src/Client/AdminPanel.Client.Maui/bin/Release/net11.0-android/*-Signed.apk \
+          | awk -v host="${SERVER_WEB_ADDRESS#https://}" '/E: intent-filter/ {v=0} /android:autoVerify\(0x010104ee\)=true/ {v=1} index($0, "android:host(0x01010028)=\"" host "\"") {found=1; if (!v) bad=1} END {exit (found && !bad) ? 0 : 1}' \
+          || { echo "::error::The APK's intent filter for ${SERVER_WEB_ADDRESS#https://} has no android:autoVerify=\"true\", so Android opens its links in the browser."; exit 1; }
 
     - name: Upload artifact
       id: artifact
