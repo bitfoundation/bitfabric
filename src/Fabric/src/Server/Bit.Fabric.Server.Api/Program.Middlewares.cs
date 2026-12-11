@@ -8,6 +8,7 @@ using Bit.Fabric.Server.Api.Features.Identity.OAuth.Services;
 using Bit.Fabric.Server.Api.Features.Licensing;
 using Bit.Fabric.Server.Api.Features.Monitoring;
 using Bit.Fabric.Server.Api.Features.PushNotification;
+using Bit.Fabric.Server.Api.Features.Tenants;
 using Hangfire.Storage;
 using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
@@ -57,6 +58,8 @@ public static partial class Program
         app.UseAuthentication();
         app.UseRateLimiter(); // After UseAuthentication, so rate limit partitions can use HttpContext.User.
         app.UseAuthorization();
+
+        app.UseMiddleware<TenantInUrlMiddleware>(); // Before the output cache, so no cached answer skips the check.
 
         app.UseOutputCache();
 

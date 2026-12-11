@@ -1,6 +1,7 @@
 //+:cnd:noEmit
 using System.Text;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.OutputCaching;
 using Microsoft.Extensions.FileProviders;
 using Boilerplate.Server.Shared;
@@ -44,14 +45,26 @@ public partial class ATenantSeesOnlyItsOwnDataTests
 
         // ---- No cache keyed on the url alone keeps an answer filtered by a store or a user ----
         // Run outside Development, where the policy gives no client cache at all and so would show nothing.
-        var anonymous = (await RunPolicy(tenantId: null)).Response.GetTypedHeaders().CacheControl;
-        Assert.IsNotNull(anonymous);
-        Assert.AreEqual(TimeSpan.FromSeconds(MaxAgeSeconds), anonymous.MaxAge, "The control: public answers still cache in the browser.");
+        var memberTenantId = Guid.NewGuid();
+        var urlNamingHerStore = $"?{AppResponseCacheAttribute.TenantQueryParameterName}={memberTenantId}";
 
         foreach (var (what, httpContext) in new[]
         {
-            ("an answer filtered by the caller's store", await RunPolicy(tenantId: Guid.NewGuid())),
-            ("an anonymous answer to a url naming a store, which members of that store ask for", await RunPolicy(tenantId: null, queryString: $"?{AppResponseCacheAttribute.TenantQueryParameterName}={Guid.NewGuid()}")),
+            ("the control: a public answer", await RunPolicy(tenantId: null)),
+            ("a member's answer to a url naming her store, which TenantInUrlMiddleware answers for her store's members alone", await RunPolicy(tenantId: memberTenantId, queryString: urlNamingHerStore)),
+            ("an answer that depends on no store, to a member whose browser named none (an <img> with her cookie)", await RunPolicy(tenantId: memberTenantId, tenantAgnostic: true))
+        })
+        {
+            var cacheControl = httpContext.Response.GetTypedHeaders().CacheControl;
+
+            Assert.IsNotNull(cacheControl, $"No cache keeps {what}.");
+            Assert.AreEqual(TimeSpan.FromSeconds(MaxAgeSeconds), cacheControl.MaxAge, $"The browser no longer keeps {what}.");
+            Assert.AreEqual(TimeSpan.FromSeconds(MaxAgeSeconds), cacheControl.SharedMaxAge, $"The CDN edge no longer keeps {what}.");
+        }
+
+        foreach (var (what, httpContext) in new[]
+        {
+            ("an answer filtered by the caller's store, to the url an anonymous visitor of the host asks for", await RunPolicy(tenantId: Guid.NewGuid())),
             ("an answer that depends on the signed-in user", await RunPolicy(tenantId: null, authenticated: true, userAgnostic: false))
         })
         {
@@ -61,8 +74,10 @@ public partial class ATenantSeesOnlyItsOwnDataTests
             Assert.IsNull(cacheControl?.SharedMaxAge, $"A CDN keeps {what} for whoever asks for the same url.");
         }
 
+        Assert.IsNull((await RunPolicy(tenantId: null, authenticated: true, requiresAuthorization: true)).Response.GetTypedHeaders().CacheControl?.SharedMaxAge,
+            "A CDN keeps the answer of an endpoint that requires authorization for whoever asks for the same url, with no token.");
+
         // A member's request names her store in its url, so it never meets the anonymous answer kept under the bare one.
-        var memberTenantId = Guid.NewGuid();
         Assert.AreEqual($"{ProductViewUrl}&{AppResponseCacheAttribute.TenantQueryParameterName}={memberTenantId}",
             (await SendThroughAuthDelegatingHandler(BuildAccessToken(memberTenantId))).AbsoluteUri);
 
@@ -388,7 +403,8 @@ public partial class ATenantSeesOnlyItsOwnDataTests
     /// The real policy, against a request shaped like ProductViewController.Get - the endpoint this was found on: user
     /// agnostic, with a five minute max-age, outside Development.
     /// </summary>
-    private static async Task<HttpContext> RunPolicy(Guid? tenantId, bool authenticated = false, bool userAgnostic = true, string? queryString = null)
+    private static async Task<HttpContext> RunPolicy(Guid? tenantId, bool authenticated = false, bool userAgnostic = true, string? queryString = null,
+        bool tenantAgnostic = false, bool requiresAuthorization = false)
     {
         var httpContext = new DefaultHttpContext();
         httpContext.Request.Scheme = "https";
@@ -398,7 +414,11 @@ public partial class ATenantSeesOnlyItsOwnDataTests
 
         httpContext.SetEndpoint(new Endpoint(
             requestDelegate: null,
-            new EndpointMetadataCollection(new AppResponseCacheAttribute { MaxAge = MaxAgeSeconds, UserAgnostic = userAgnostic }),
+            // MapControllers().RequireAuthorization() puts an AuthorizeAttribute on every action, [AllowAnonymous] or not.
+            new EndpointMetadataCollection([
+                new AppResponseCacheAttribute { MaxAge = MaxAgeSeconds, UserAgnostic = userAgnostic, TenantAgnostic = tenantAgnostic },
+                new AuthorizeAttribute(),
+                .. requiresAuthorization ? Array.Empty<object>() : [new AllowAnonymousAttribute()]]),
             displayName: nameof(ATenantSeesOnlyItsOwnDataTests)));
 
         if (tenantId is not null || authenticated)

@@ -13,6 +13,9 @@ using Boilerplate.Server.Api.Features.Attachments;
 //#if (notification == true)
 using Boilerplate.Server.Api.Features.PushNotification;
 //#endif
+//#if (multitenant == true)
+using Boilerplate.Server.Api.Features.Tenants;
+//#endif
 
 namespace Boilerplate.Server.Api;
 
@@ -59,6 +62,10 @@ public static partial class Program
         app.UseAuthentication();
         app.UseRateLimiter(); // After UseAuthentication, so rate limit partitions can use HttpContext.User.
         app.UseAuthorization();
+
+        //#if (multitenant == true)
+        app.UseMiddleware<TenantInUrlMiddleware>(); // Before the output cache, so no cached answer skips the check.
+        //#endif
 
         app.UseOutputCache();
 

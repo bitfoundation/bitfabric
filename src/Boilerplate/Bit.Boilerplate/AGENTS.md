@@ -140,6 +140,7 @@ Example 2: `OnClick="WrapHandled(async () => await MyMethod())"` instead of `OnC
 -   **Use OData Query Options**: Leverage `[EnableQuery]` and `ODataQueryOptions` for efficient data filtering and pagination.
 -   **Follow Mapperly Conventions**: Use **partial static classes and extension methods** with Mapperly for high-performance object mapping.
 -   **Handle Concurrency**: Always use `long Version` for optimistic concurrency control in update and delete operations.
+-   **Cache What Is the Same for Everyone**: A GET whose answer is the same for every caller gets `[AppResponseCache]`, never a hand-written `Cache-Control` (the Response caching board, `/boards/response-caching`).
 -   **Give the Landing Page Its Own Conventions**: `src/LandingPage` is a site apart from the app. The rules above that name the app's own types and files (`AppBitParams`, `AppComponentBase` and `AppPageBase` with their lifecycle methods, `WrapHandled`, `_bit-css-variables.scss`, `Localizer["..."]` literals) don't apply there: follow the `landing-page` skill.
 -   **Respect `[mirror]` Comments**: Some files carry (near) identical logic under different extensions or projects. Each of them starts with a `[mirror]` comment listing its counterparts. Whenever you change such a file you **MUST** open every file that comment names and apply the same change there, or state explicitly why it does not apply. Run `Grep` for `[mirror]` to see the full set.
 
