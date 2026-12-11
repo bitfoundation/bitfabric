@@ -115,4 +115,18 @@ public class VoiceCallTests
         await server.ApiApp.StopAsync(cancellationToken);
         await openCall.HungUp.Task.WaitAsync(TimeSpan.FromSeconds(10), cancellationToken);
     }
+
+    /// <summary>
+    /// A call never outlasts the ceiling in the settings: neither a user's number, stored before the ceiling was lowered,
+    /// nor a default set above it.
+    /// </summary>
+    [TestMethod]
+    public void ACallNeverOutlastsTheCeiling()
+    {
+        ServerApiSettings settings = new() { MaxVoiceCallMinutes = 30, AI = new() { OpenAI = new() { RealtimeMaxCallDuration = TimeSpan.FromMinutes(90) } } };
+
+        Assert.AreEqual(TimeSpan.FromMinutes(20), VoiceCallRunner.GetMaxCallDuration(settings, quotaMinutes: 20));
+        Assert.AreEqual(TimeSpan.FromMinutes(30), VoiceCallRunner.GetMaxCallDuration(settings, quotaMinutes: 45), "A number above the ceiling is cut to it.");
+        Assert.AreEqual(TimeSpan.FromMinutes(30), VoiceCallRunner.GetDefaultMaxCallDuration(settings), "A default above the ceiling is cut to it.");
+    }
 }

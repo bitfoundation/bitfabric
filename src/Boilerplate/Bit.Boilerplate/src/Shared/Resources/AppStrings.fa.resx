@@ -2354,7 +2354,7 @@
     <value>یک گروه کاربری انتخاب کنید تا اعضا، امکانات و ظرفیت آن را ببینید.</value>
   </data>
     <data name="PickAUser" xml:space="preserve">
-    <value>یک کاربر انتخاب کنید تا پروفایل و نشست‌هایش را ببینید.</value>
+    <value>یک کاربر انتخاب کنید تا پروفایل، نشست‌ها، امکانات و ظرفیتش را ببینید.</value>
   </data>
     <data name="Rename" xml:space="preserve">
     <value>تغییر نام</value>
@@ -2651,7 +2651,7 @@
     <value>بدون محدودیت</value>
   </data>
   <data name="QuotaFromUserGroups" xml:space="preserve">
-    <value>گروه‌های کاربری این کاربر {0} می‌دهند ({1}).</value>
+    <value>از گروه‌های کاربری این کاربر: {0} ({1}).</value>
   </data>
   <data name="UserGroupFeaturesHint" xml:space="preserve">
     <value>کارهایی که اعضای این گروه مجازند انجام دهند. هر تغییر ظرف 5 دقیقه به آن‌ها می‌رسد، بی‌آنکه لازم باشد از حساب خارج شوند.</value>

@@ -22,7 +22,7 @@ Who may do what in the app, and how much of it they get. Admins find the app's u
 - **A quota is how much a user gets.** Each quota holds one number on a group or on a user. A user gets the highest among their own and their groups', `-1` is no limit where the quota allows it, and a user with none set gets the app-wide default in the server's settings. The quotas:
   - Max privileged sessions (`mx-p-s`, `sessions.md`), default `Identity:MaxPrivilegedSessionsCount`, 3.
 <!--#if (signalR == true)-->
-  - Voice call minutes (`mx-v-c`), the longest voice call with the AI chatbot before it hangs up, default `AI:OpenAI:RealtimeMaxCallDuration`, 2 minutes. No `-1`, and at most 60, where the AI provider's realtime session ends.
+  - Voice call minutes (`mx-v-c`), the longest voice call with the AI chatbot before it hangs up, default `AI:OpenAI:RealtimeMaxCallDuration`, 2 minutes. No `-1`, and at most `MaxVoiceCallMinutes` in the shared `appsettings.json`, 60, where the AI provider's realtime session ends. A call never outlasts that ceiling, even when a number stored before it was lowered, or the default, is higher.
 <!--#endif-->
 <!--#if (multitenant == true)-->
   - Tenants a user can create (`mx-t`, `tenants.md`): creating a tenant is refused once the user is the admin of this many. Default `Identity:MaxTenantsCount`, 5. Only global admins set it, and `g-admin` holds `-1`, since a global admin creates tenants from the All tenants page too.

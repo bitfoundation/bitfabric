@@ -12997,7 +12997,7 @@ In under 250 words, in words a fairly non-technical person can follow: what hold
     <value>Pick a user group to see its members, features and quota.</value>
   </data>
     <data name="PickAUser" xml:space="preserve">
-    <value>Pick a user to see their profile and sessions.</value>
+    <value>Pick a user to see their profile, sessions, features and quota.</value>
   </data>
     <data name="Rename" xml:space="preserve">
     <value>Rename</value>
@@ -13177,7 +13177,7 @@ In under 250 words, in words a fairly non-technical person can follow: what hold
     <value>No limit</value>
   </data>
   <data name="QuotaFromUserGroups" xml:space="preserve">
-    <value>Their user groups give {0} ({1}).</value>
+    <value>From their user groups: {0} ({1}).</value>
   </data>
   <data name="UserGroupFeaturesHint" xml:space="preserve">
     <value>What the members of this group may do. A change reaches them within 5 minutes, without signing out.</value>

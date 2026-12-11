@@ -12977,7 +12977,7 @@ På under 250 ord: vad som håller och vad som inte gör det för vart och ett a
     <value>Välj en användargrupp för att se dess medlemmar, funktioner och kvot.</value>
   </data>
     <data name="PickAUser" xml:space="preserve">
-    <value>Välj en användare för att se profilen och sessionerna.</value>
+    <value>Välj en användare för att se profilen, sessionerna, funktionerna och kvoten.</value>
   </data>
     <data name="Rename" xml:space="preserve">
     <value>Byt namn</value>
@@ -13157,7 +13157,7 @@ På under 250 ord: vad som håller och vad som inte gör det för vart och ett a
     <value>Ingen gräns</value>
   </data>
   <data name="QuotaFromUserGroups" xml:space="preserve">
-    <value>Användargrupperna ger {0} ({1}).</value>
+    <value>Från användarens användargrupper: {0} ({1}).</value>
   </data>
   <data name="UserGroupFeaturesHint" xml:space="preserve">
     <value>Vad medlemmarna i den här gruppen får göra. En ändring når dem inom 5 minuter, utan att de behöver logga ut.</value>

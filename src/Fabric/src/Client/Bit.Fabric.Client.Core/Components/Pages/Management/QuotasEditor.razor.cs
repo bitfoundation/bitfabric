@@ -6,6 +6,8 @@ namespace Bit.Fabric.Client.Core.Components.Pages.Management;
 /// </summary>
 public partial class QuotasEditor
 {
+    [AutoInject] private SharedSettings sharedSettings = default!;
+
     /// <summary>The quotas set here, as claims.</summary>
     [Parameter] public IReadOnlyList<ClaimDto> Claims { get; set; } = [];
 

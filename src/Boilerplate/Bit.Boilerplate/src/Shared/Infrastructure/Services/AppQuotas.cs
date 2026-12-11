@@ -7,8 +7,11 @@ namespace Boilerplate.Shared.Infrastructure.Services;
 /// <param name="Min">The smallest number it takes, besides <see cref="AppQuotas.UNLIMITED"/>.</param>
 /// <param name="AllowsUnlimited">Whether <see cref="AppQuotas.UNLIMITED"/> lifts the limit.</param>
 /// <param name="RequiredFeature">A feature only whose holders may set it, in any amount, when it limits something beyond one tenant.</param>
-/// <param name="Max">The largest number it takes, when what it limits has a ceiling of its own.</param>
-public record AppQuota(string ClaimType, string Name, string Description, int Min, bool AllowsUnlimited, string? RequiredFeature = null, int? Max = null);
+/// <param name="Max">Where the settings keep the largest number it takes, when what it limits has a ceiling of its own.</param>
+public record AppQuota(string ClaimType, string Name, string Description, int Min, bool AllowsUnlimited, string? RequiredFeature = null, Func<SharedSettings, int>? Max = null)
+{
+    public int? MaxIn(SharedSettings settings) => Max?.Invoke(settings);
+}
 
 /// <summary>
 /// How much of something a user gets. A user gets the highest number among their own and their user groups', or the app-wide
@@ -30,8 +33,7 @@ public static class AppQuotas
                                                               nameof(AppStrings.MaxVoiceCallMinutesDescription),
                                                               Min: 1,
                                                               AllowsUnlimited: false,
-                                                              // The AI provider's realtime session ends after an hour.
-                                                              Max: 60);
+                                                              Max: settings => settings.MaxVoiceCallMinutes);
     //#endif
 
     //#if (multitenant == true)

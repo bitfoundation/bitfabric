@@ -21,7 +21,7 @@
                                 Immediate
                                 ShowClearButton
                                 Min="@quota.Min.ToString(CultureInfo.InvariantCulture)"
-                                Max="@quota.Max?.ToString(CultureInfo.InvariantCulture)"
+                                Max="@quota.MaxIn(sharedSettings)?.ToString(CultureInfo.InvariantCulture)"
                                 Disabled="@(Disabled || input.Unlimited)"
                                 Placeholder="@(defaultValue is null || input.Unlimited ? null : Localizer[nameof(AppStrings.QuotaDefaultPlaceholder), defaultValue].Value)"
                                 AriaLabel="@Localizer[quota.Name]"

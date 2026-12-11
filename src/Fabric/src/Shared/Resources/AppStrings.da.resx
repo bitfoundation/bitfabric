@@ -12977,7 +12977,7 @@ På under 250 ord: hvad der holder, og hvad der ikke gør, for hver af de tre, o
     <value>Vælg en brugergruppe for at se dens medlemmer, funktioner og kvote.</value>
   </data>
     <data name="PickAUser" xml:space="preserve">
-    <value>Vælg en bruger for at se profilen og sessionerne.</value>
+    <value>Vælg en bruger for at se profilen, sessionerne, funktionerne og kvoten.</value>
   </data>
     <data name="Rename" xml:space="preserve">
     <value>Omdøb</value>
@@ -13157,7 +13157,7 @@ På under 250 ord: hvad der holder, og hvad der ikke gør, for hver af de tre, o
     <value>Ingen grænse</value>
   </data>
   <data name="QuotaFromUserGroups" xml:space="preserve">
-    <value>Brugerens brugergrupper giver {0} ({1}).</value>
+    <value>Fra brugerens brugergrupper: {0} ({1}).</value>
   </data>
   <data name="UserGroupFeaturesHint" xml:space="preserve">
     <value>Hvad medlemmerne af denne gruppe må gøre. En ændring når frem til dem inden for 5 minutter, uden at de skal logge ud.</value>

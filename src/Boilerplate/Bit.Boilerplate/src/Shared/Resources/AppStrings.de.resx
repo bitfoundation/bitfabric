@@ -2354,7 +2354,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Wählen Sie eine Benutzergruppe, um ihre Mitglieder, Funktionen und Quote zu sehen.</value>
   </data>
     <data name="PickAUser" xml:space="preserve">
-    <value>Wählen Sie einen Benutzer, um sein Profil und seine Sitzungen zu sehen.</value>
+    <value>Wählen Sie einen Benutzer, um Profil, Sitzungen, Funktionen und Quote zu sehen.</value>
   </data>
     <data name="Rename" xml:space="preserve">
     <value>Umbenennen</value>

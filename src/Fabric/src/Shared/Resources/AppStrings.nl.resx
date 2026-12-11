@@ -12977,7 +12977,7 @@ In minder dan 250 woorden: wat klopt en wat niet voor elk van de drie, en jouw k
     <value>Kies een gebruikersgroep om de leden, functies en quota te zien.</value>
   </data>
     <data name="PickAUser" xml:space="preserve">
-    <value>Kies een gebruiker om het profiel en de sessies te zien.</value>
+    <value>Kies een gebruiker om het profiel, de sessies, de functies en de quota te zien.</value>
   </data>
     <data name="Rename" xml:space="preserve">
     <value>Naam wijzigen</value>

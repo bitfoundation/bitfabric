@@ -12977,7 +12977,7 @@
     <value>اختر مجموعة مستخدمين لعرض أعضائها وميزاتها وحصتها.</value>
   </data>
     <data name="PickAUser" xml:space="preserve">
-    <value>اختر مستخدمًا لعرض ملفه الشخصي وجلساته.</value>
+    <value>اختر مستخدمًا لعرض ملفه الشخصي وجلساته وميزاته وحصته.</value>
   </data>
     <data name="Rename" xml:space="preserve">
     <value>إعادة تسمية</value>
@@ -13157,7 +13157,7 @@
     <value>بلا حد</value>
   </data>
   <data name="QuotaFromUserGroups" xml:space="preserve">
-    <value>تمنحه مجموعات المستخدمين التي ينتمي إليها {0} ({1}).</value>
+    <value>من مجموعات المستخدمين التي ينتمي إليها: {0} ({1}).</value>
   </data>
   <data name="UserGroupFeaturesHint" xml:space="preserve">
     <value>ما يمكن لأعضاء هذه المجموعة فعله. يصل إليهم أي تغيير خلال 5 دقائق، دون تسجيل الخروج.</value>

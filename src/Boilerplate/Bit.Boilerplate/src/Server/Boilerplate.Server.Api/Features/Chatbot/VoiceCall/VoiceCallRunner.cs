@@ -26,9 +26,21 @@ public class VoiceCallRunner(IServiceScopeFactory scopeFactory,
     private OpenAIOptions Options => appSettings.AI?.OpenAI ?? throw new InvalidOperationException("The AI:OpenAI configuration section is required.");
 
     /// <summary>The longest a call lasts for a user whose groups set no <see cref="AppQuotas.MaxVoiceCallMinutes"/>.</summary>
-    public static TimeSpan GetDefaultMaxCallDuration(ServerApiSettings settings)
+    public static TimeSpan GetDefaultMaxCallDuration(ServerApiSettings settings) => GetMaxCallDuration(settings, quotaMinutes: null);
+
+    /// <summary>
+    /// The user's <see cref="AppQuotas.MaxVoiceCallMinutes"/>, or else the default, cut to <see cref="SharedSettings.MaxVoiceCallMinutes"/>,
+    /// which may have been lowered since the number was stored.
+    /// </summary>
+    public static TimeSpan GetMaxCallDuration(ServerApiSettings settings, int? quotaMinutes)
     {
-        return settings.AI?.OpenAI?.RealtimeMaxCallDuration is { } duration && duration > TimeSpan.Zero ? duration : TimeSpan.FromMinutes(2);
+        var duration = quotaMinutes is int minutes ? TimeSpan.FromMinutes(minutes)
+                       : settings.AI?.OpenAI?.RealtimeMaxCallDuration is { } configured && configured > TimeSpan.Zero ? configured
+                       : TimeSpan.FromMinutes(2);
+
+        var ceiling = TimeSpan.FromMinutes(settings.MaxVoiceCallMinutes);
+
+        return duration < ceiling ? duration : ceiling;
     }
 
     /// <summary>Creates and joins the call; returns the provider's answer to the browser's offer.</summary>

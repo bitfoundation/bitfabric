@@ -234,9 +234,7 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
             {{WebAppUrl}}: "{{{SystemPromptProvider.EscapeVariable(webAppUrl.ToString())}}}"
             """;
 
-        var maxDuration = User.GetQuota(AppQuotas.MaxVoiceCallMinutes) is int minutes
-            ? TimeSpan.FromMinutes(minutes)
-            : VoiceCallRunner.GetDefaultMaxCallDuration(AppSettings);
+        var maxDuration = VoiceCallRunner.GetMaxCallDuration(AppSettings, User.GetQuota(AppQuotas.MaxVoiceCallMinutes));
 
         var answerSdp = await voiceCallRunner.Start(new(UserId: User.GetUserId(),
                                                         User: User.Clone(),

@@ -2354,7 +2354,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Choisissez un groupe d'utilisateurs pour voir ses membres, ses fonctionnalités et son quota.</value>
   </data>
     <data name="PickAUser" xml:space="preserve">
-    <value>Choisissez un utilisateur pour voir son profil et ses sessions.</value>
+    <value>Choisissez un utilisateur pour voir son profil, ses sessions, ses fonctionnalités et son quota.</value>
   </data>
     <data name="Rename" xml:space="preserve">
     <value>Renommer</value>
@@ -2651,7 +2651,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Aucune limite</value>
   </data>
   <data name="QuotaFromUserGroups" xml:space="preserve">
-    <value>Ses groupes d'utilisateurs donnent {0} ({1}).</value>
+    <value>De ses groupes d'utilisateurs : {0} ({1}).</value>
   </data>
   <data name="UserGroupFeaturesHint" xml:space="preserve">
     <value>Ce que les membres de ce groupe peuvent faire. Une modification leur parvient en moins de 5 minutes, sans déconnexion.</value>

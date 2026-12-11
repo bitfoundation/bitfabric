@@ -2354,7 +2354,7 @@
     <value>选择一个用户组，查看其成员、功能和配额。</value>
   </data>
     <data name="PickAUser" xml:space="preserve">
-    <value>选择一个用户，查看其个人资料和会话。</value>
+    <value>选择一个用户，查看其个人资料、会话、功能和配额。</value>
   </data>
     <data name="Rename" xml:space="preserve">
     <value>重命名</value>
@@ -2651,7 +2651,7 @@
     <value>无限制</value>
   </data>
   <data name="QuotaFromUserGroups" xml:space="preserve">
-    <value>其用户组提供 {0}（{1}）。</value>
+    <value>来自其用户组：{0}（{1}）。</value>
   </data>
   <data name="UserGroupFeaturesHint" xml:space="preserve">
     <value>该组成员可以做什么。更改会在 5 分钟内生效，无需退出登录。</value>

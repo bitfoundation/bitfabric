@@ -56,8 +56,8 @@ public partial class ClaimGrantRules
                 throw new UnauthorizedException().WithData("Reason", $"Only the holders of '{quota.RequiredFeature}' may set '{quota.ClaimType}'.");
 
             if (int.TryParse(claim.ClaimValue, CultureInfo.InvariantCulture, out var value) is false
-                || (value is AppQuotas.UNLIMITED ? quota.AllowsUnlimited is false : value < quota.Min || value > quota.Max))
-                throw new BadRequestException().WithData("Reason", $"The claim '{quota.ClaimType}' must be from {quota.Min} to {quota.Max?.ToString(CultureInfo.InvariantCulture) ?? "any number"}{(quota.AllowsUnlimited ? $", or {AppQuotas.UNLIMITED} (unlimited)" : "")}.");
+                || (value is AppQuotas.UNLIMITED ? quota.AllowsUnlimited is false : value < quota.Min || value > quota.MaxIn(settings)))
+                throw new BadRequestException().WithData("Reason", $"The claim '{quota.ClaimType}' must be from {quota.Min} to {quota.MaxIn(settings)?.ToString(CultureInfo.InvariantCulture) ?? "any number"}{(quota.AllowsUnlimited ? $", or {AppQuotas.UNLIMITED} (unlimited)" : "")}.");
 
             // A global admin holds every feature, and the quotas go with them. A quota only a feature's holders set is
             // theirs to give in any amount.

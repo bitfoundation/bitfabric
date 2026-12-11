@@ -12977,7 +12977,7 @@ bit Fabric की बात पर भरोसा मत करो: इसक�
     <value>सदस्य, विशेषताएं और कोटा देखने के लिए कोई उपयोगकर्ता समूह चुनें।</value>
   </data>
     <data name="PickAUser" xml:space="preserve">
-    <value>प्रोफ़ाइल और सत्र देखने के लिए कोई उपयोगकर्ता चुनें।</value>
+    <value>प्रोफ़ाइल, सत्र, विशेषताएं और कोटा देखने के लिए कोई उपयोगकर्ता चुनें।</value>
   </data>
     <data name="Rename" xml:space="preserve">
     <value>नाम बदलें</value>
@@ -13157,7 +13157,7 @@ bit Fabric की बात पर भरोसा मत करो: इसक�
     <value>कोई सीमा नहीं</value>
   </data>
   <data name="QuotaFromUserGroups" xml:space="preserve">
-    <value>उनके उपयोगकर्ता समूह {0} देते हैं ({1})।</value>
+    <value>उनके उपयोगकर्ता समूहों से: {0} ({1})।</value>
   </data>
   <data name="UserGroupFeaturesHint" xml:space="preserve">
     <value>इस समूह के सदस्य क्या कर सकते हैं। कोई बदलाव 5 मिनट के भीतर उन तक पहुँच जाता है, बिना साइन आउट किए।</value>

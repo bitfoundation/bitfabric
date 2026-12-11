@@ -2354,7 +2354,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Elige un grupo de usuarios para ver sus miembros, características y cuota.</value>
   </data>
     <data name="PickAUser" xml:space="preserve">
-    <value>Elige un usuario para ver su perfil y sus sesiones.</value>
+    <value>Elige un usuario para ver su perfil, sesiones, características y cuota.</value>
   </data>
     <data name="Rename" xml:space="preserve">
     <value>Renombrar</value>
@@ -2651,7 +2651,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Sin límite</value>
   </data>
   <data name="QuotaFromUserGroups" xml:space="preserve">
-    <value>Sus grupos de usuarios dan {0} ({1}).</value>
+    <value>De sus grupos de usuarios: {0} ({1}).</value>
   </data>
   <data name="UserGroupFeaturesHint" xml:space="preserve">
     <value>Lo que pueden hacer los miembros de este grupo. Un cambio les llega en 5 minutos, sin cerrar sesión.</value>
