@@ -82,6 +82,12 @@
         <AndroidEnableAssemblyCompression Condition=" '$(sentry)' == 'true' OR '$(sentry)' == '' ">true</AndroidEnableAssemblyCompression>
         <AndroidEnableAssemblyCompression Condition=" '$(sentry)' == 'false' ">false</AndroidEnableAssemblyCompression>
 <!--/-:msbuild-conditional:noEmit -->
+        <!-- Native AOT shows the app's first screen in about half the time CoreCLR takes. JS interop serializes with reflection,
+             which Native AOT turns off unless asked. Building it needs the Android NDK. Set PublishAot to false to run the app
+             on CoreCLR again, such as when a page fails with "missing native code or metadata" (the troubleshoot skill). -->
+        <PublishAot>true</PublishAot>
+        <TrimMode>partial</TrimMode>
+        <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
         <!--#endif-->
     </PropertyGroup>
 

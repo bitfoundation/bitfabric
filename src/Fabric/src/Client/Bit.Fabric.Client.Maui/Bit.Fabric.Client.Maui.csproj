@@ -64,6 +64,12 @@
         <AndroidUseAapt2>True</AndroidUseAapt2>
         <!-- Google Play compresses downloads itself and builds update patches from each file's uncompressed bytes, so compressed assemblies only make every update bigger. -->
         <AndroidEnableAssemblyCompression>false</AndroidEnableAssemblyCompression>
+        <!-- Native AOT shows the app's first screen in about half the time CoreCLR takes. JS interop serializes with reflection,
+             which Native AOT turns off unless asked. Building it needs the Android NDK. Set PublishAot to false to run the app
+             on CoreCLR again, such as when a page fails with "missing native code or metadata" (the troubleshoot skill). -->
+        <PublishAot>true</PublishAot>
+        <TrimMode>partial</TrimMode>
+        <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
     </PropertyGroup>
 
     <PropertyGroup Condition="$(TargetFramework.Contains('-ios')) and '$(Environment)' == 'Development'">
