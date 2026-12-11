@@ -17,6 +17,7 @@ public partial class ProjectIncidentsController : AppControllerBase, IProjectInc
     [AutoInject] private ProjectAlerter alerter = default!;
     [AutoInject] private Projects.ProjectsService projectsService = default!;
     [AutoInject] private ProjectIncidentsService incidentsService = default!;
+    [AutoInject] private StatusPageService statusPages = default!;
 
     [HttpPost]
     public Task<ProjectHistoryDto> GetHistory(ProjectHistoryRequestDto request, CancellationToken cancellationToken)
@@ -51,6 +52,7 @@ public partial class ProjectIncidentsController : AppControllerBase, IProjectInc
         window.Version = version;
         DbContext.ProjectMaintenanceWindows.Remove(window);
         await DbContext.SaveChangesAsync(cancellationToken);
+        await statusPages.PurgePublicOf(window.MonitoringId, cancellationToken);
     }
 
     [HttpGet("{monitoringId}")]

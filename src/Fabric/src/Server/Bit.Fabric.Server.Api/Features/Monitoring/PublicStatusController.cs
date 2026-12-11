@@ -13,9 +13,11 @@ namespace Bit.Fabric.Server.Api.Features.Monitoring;
 
 /// <summary>
 /// The public side of status pages (bitfabric-internal/specs/monitoring.md, Status page): anonymous, readable from
-/// customers' own host names, and cached for a minute, the time between two rounds anyway. Besides the page's data:
-/// following it by push, RSS and Atom, a <c>summary.json</c> in Statuspage's shape that other tools read, a calendar of
-/// the maintenance, a badge, and an embed that shows in the customer's app only while something is wrong.
+/// customers' own host names, and kept a minute on the CDN's edge, the time between two rounds anyway, under one tag per
+/// page that is purged as soon as an incident, a maintenance window or the page changes (See StatusPageService.PurgePublic).
+/// Besides the page's data: following it by push, RSS and Atom, a <c>summary.json</c> in Statuspage's shape that other
+/// tools read, a calendar of the maintenance, a badge, and an embed that shows in the customer's app only while something
+/// is wrong.
 /// </summary>
 [ApiVersion(1)]
 [ApiController, Route("api/v{v:apiVersion}/[controller]/[action]"), AllowAnonymous, EnableCors(CorsPolicy)]
@@ -28,14 +30,15 @@ public partial class PublicStatusController : AppControllerBase, IPublicStatusCo
     [AutoInject] private ProjectTexts texts = default!;
 
     [HttpGet("{slug}")]
+    [AppResponseCache(SharedMaxAge = 60, UserAgnostic = true, CacheTagTemplate = StatusPageService.PublicCacheTagTemplate)]
     public async Task<PublicStatusDto> Get(string slug, string? language, CancellationToken cancellationToken)
     {
         var (page, project) = await Find(slug, cancellationToken);
-        CacheForAMinute();
 
         return await statusPages.BuildPublic(page, project, language, cancellationToken);
     }
 
+    /// <summary>Not kept on the edge: Server.Web asks past it and keeps the answer a minute itself (See StatusPageHostNamesExtensions).</summary>
     [HttpGet("{hostname}")]
     public async Task<string?> SlugOf(string hostname, CancellationToken cancellationToken)
     {
@@ -114,6 +117,7 @@ public partial class PublicStatusController : AppControllerBase, IPublicStatusCo
 
     /// <summary>RSS 2.0 of the incidents and announcements of the last 90 days.</summary>
     [HttpGet("{slug}")]
+    [AppResponseCache(SharedMaxAge = 60, UserAgnostic = true, CacheTagTemplate = StatusPageService.PublicCacheTagTemplate)]
     public async Task<IActionResult> Rss(string slug, string? language, CancellationToken cancellationToken)
     {
         var (status, url) = await Status(slug, language, cancellationToken);
@@ -135,6 +139,7 @@ public partial class PublicStatusController : AppControllerBase, IPublicStatusCo
 
     /// <summary>Atom of the incidents and announcements of the last 90 days.</summary>
     [HttpGet("{slug}")]
+    [AppResponseCache(SharedMaxAge = 60, UserAgnostic = true, CacheTagTemplate = StatusPageService.PublicCacheTagTemplate)]
     public async Task<IActionResult> Atom(string slug, string? language, CancellationToken cancellationToken)
     {
         var (status, url) = await Status(slug, language, cancellationToken);
@@ -159,6 +164,7 @@ public partial class PublicStatusController : AppControllerBase, IPublicStatusCo
 
     /// <summary>The page in Atlassian Statuspage's <c>summary.json</c> shape, which monitoring tools and widgets read.</summary>
     [HttpGet("{slug}")]
+    [AppResponseCache(SharedMaxAge = 60, UserAgnostic = true, CacheTagTemplate = StatusPageService.PublicCacheTagTemplate)]
     public async Task<IActionResult> Summary(string slug, CancellationToken cancellationToken)
     {
         var (status, url) = await Status(slug, null, cancellationToken);
@@ -212,6 +218,7 @@ public partial class PublicStatusController : AppControllerBase, IPublicStatusCo
 
     /// <summary>The maintenance windows as an iCalendar, so a visitor's calendar shows them; a weekly one repeats there too.</summary>
     [HttpGet("{slug}")]
+    [AppResponseCache(SharedMaxAge = 60, UserAgnostic = true, CacheTagTemplate = StatusPageService.PublicCacheTagTemplate)]
     public async Task<IActionResult> Calendar(string slug, CancellationToken cancellationToken)
     {
         var (status, url) = await Status(slug, null, cancellationToken);
@@ -243,6 +250,7 @@ public partial class PublicStatusController : AppControllerBase, IPublicStatusCo
 
     /// <summary>A badge for a README or a site: the app's state in a word, in its color.</summary>
     [HttpGet("{slug}")]
+    [AppResponseCache(SharedMaxAge = 60, UserAgnostic = true, CacheTagTemplate = StatusPageService.PublicCacheTagTemplate)]
     public async Task<IActionResult> Badge(string slug, CancellationToken cancellationToken)
     {
         var (status, _) = await Status(slug, "en-US", cancellationToken);
@@ -279,6 +287,7 @@ public partial class PublicStatusController : AppControllerBase, IPublicStatusCo
     /// <c>&lt;script src=".../Embed/{slug}" async&gt;&lt;/script&gt;</c>.
     /// </summary>
     [HttpGet("{slug}")]
+    [AppResponseCache(SharedMaxAge = 60, UserAgnostic = true, CacheTagTemplate = StatusPageService.PublicCacheTagTemplate)]
     public async Task<IActionResult> Embed(string slug, CancellationToken cancellationToken)
     {
         var (status, url) = await Status(slug, null, cancellationToken);
@@ -322,7 +331,6 @@ public partial class PublicStatusController : AppControllerBase, IPublicStatusCo
     private async Task<(PublicStatusDto Status, string Url)> Status(string slug, string? language, CancellationToken cancellationToken)
     {
         var (page, project) = await Find(slug, cancellationToken);
-        CacheForAMinute();
 
         return (await statusPages.BuildPublic(page, project, language, cancellationToken), statusPages.PublicUrlOf(page));
     }
@@ -345,6 +353,4 @@ public partial class PublicStatusController : AppControllerBase, IPublicStatusCo
 
     private ContentResult Xml(XDocument document, string contentType)
         => Content(document.Declaration is null ? $"<?xml version=\"1.0\" encoding=\"utf-8\"?>\n{document}" : document.ToString(), contentType, Encoding.UTF8);
-
-    private void CacheForAMinute() => Response.Headers.CacheControl = "public, max-age=60";
 }

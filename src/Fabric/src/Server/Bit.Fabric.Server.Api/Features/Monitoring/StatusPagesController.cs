@@ -45,6 +45,8 @@ public partial class StatusPagesController : AppControllerBase, IStatusPagesCont
         if (request.Components.Any(component => string.IsNullOrWhiteSpace(component.Name.GetValueOrDefault(languages[0]))))
             throw new BadRequestException(Localizer[nameof(AppStrings.MonitoringComponentNeedsAName)]);
 
+        var previousSlug = page.Slug;
+
         page.Version = request.Version;
         page.Slug = slug;
         page.IsPublished = request.IsPublished;
@@ -78,6 +80,9 @@ public partial class StatusPagesController : AppControllerBase, IStatusPagesCont
 
         await DbContext.SaveChangesAsync(cancellationToken);
 
+        // The old slug's answers too, when the page moved.
+        await statusPages.PurgePublic(previousSlug, page.Slug);
+
         return await ToSettings(page, cancellationToken);
     }
 
@@ -103,11 +108,13 @@ public partial class StatusPagesController : AppControllerBase, IStatusPagesCont
         }
 
         var state = await customHostnames.Create(hostname, cancellationToken);
+        var publicUrl = statusPages.PublicUrlOf(page);
 
         page.CustomHostname = hostname;
         page.CustomHostnameId = state.Id;
         page.CustomHostnameState = state.Status;
         await DbContext.SaveChangesAsync(cancellationToken);
+        await PurgeWhenMoved(page, publicUrl);
 
         return await ToSettings(page, cancellationToken);
     }
@@ -120,8 +127,10 @@ public partial class StatusPagesController : AppControllerBase, IStatusPagesCont
 
         if (page.CustomHostnameId is { } id && customHostnames.IsConfigured)
         {
+            var publicUrl = statusPages.PublicUrlOf(page);
             page.CustomHostnameState = (await customHostnames.Get(id, cancellationToken)).Status;
             await DbContext.SaveChangesAsync(cancellationToken);
+            await PurgeWhenMoved(page, publicUrl);
         }
 
         return await ToSettings(page, cancellationToken);
@@ -138,8 +147,10 @@ public partial class StatusPagesController : AppControllerBase, IStatusPagesCont
             await customHostnames.Delete(id, cancellationToken);
         }
 
+        var publicUrl = statusPages.PublicUrlOf(page);
         page.CustomHostname = page.CustomHostnameId = page.CustomHostnameState = null;
         await DbContext.SaveChangesAsync(cancellationToken);
+        await PurgeWhenMoved(page, publicUrl);
 
         return await ToSettings(page, cancellationToken);
     }
@@ -207,6 +218,7 @@ public partial class StatusPagesController : AppControllerBase, IStatusPagesCont
         });
 
         await DbContext.SaveChangesAsync(cancellationToken);
+        await statusPages.PurgePublic(page.Slug);
 
         if (request.NotifiesFollowers)
         {
@@ -240,6 +252,15 @@ public partial class StatusPagesController : AppControllerBase, IStatusPagesCont
         }
 
         return drafts;
+    }
+
+    /// <summary>The feeds, the calendar, the embed and summary.json link to the page by the address it is reached at.</summary>
+    private async Task PurgeWhenMoved(StatusPage page, string publicUrlBefore)
+    {
+        if (statusPages.PublicUrlOf(page) != publicUrlBefore)
+        {
+            await statusPages.PurgePublic(page.Slug);
+        }
     }
 
     private async Task<ProjectMonitoring> FindProject(Guid monitoringId, CancellationToken cancellationToken)

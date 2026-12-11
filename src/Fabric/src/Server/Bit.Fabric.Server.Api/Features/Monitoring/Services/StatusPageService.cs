@@ -18,6 +18,34 @@ public partial class StatusPageService
     [AutoInject] private PushNotificationService pushNotificationService = default!;
     [AutoInject] private ServerApiSettings settings = default!;
     [AutoInject] private TimeProvider timeProvider = default!;
+    [AutoInject] private ResponseCacheService responseCacheService = default!;
+
+    /// <summary>
+    /// The tag every public answer of one page is kept under (See PublicStatusController), in any language and format, so
+    /// one purge clears them all.
+    /// </summary>
+    public const string PublicCacheTagTemplate = "StatusPage-{slug}";
+
+    /// <summary>
+    /// Takes the pages' public answers out of the caches, for a change visitors must see at once rather than within the
+    /// minute they are kept: an incident, a maintenance window or the page itself.
+    /// </summary>
+    public async Task PurgePublic(params string?[] slugs)
+    {
+        string[] tags = [.. slugs.OfType<string>().Select(slug => PublicCacheTagTemplate.Replace("{slug}", slug).ToLowerInvariant())];
+
+        if (tags.Length > 0)
+        {
+            await responseCacheService.PurgeCacheTags(tags);
+        }
+    }
+
+    /// <summary>The same, for the page of a project, when it has one; a round's job has no tenant to filter by.</summary>
+    public async Task PurgePublicOf(Guid monitoringId, CancellationToken cancellationToken)
+        => await PurgePublic(await dbContext.StatusPages.IgnoreQueryFilters()
+                                                        .Where(page => page.MonitoringId == monitoringId)
+                                                        .Select(page => page.Slug)
+                                                        .FirstOrDefaultAsync(cancellationToken));
 
     /// <summary>A part of the app nobody named yet takes its kind's name, as its users would say it.</summary>
     private static readonly (string Category, Func<IStringLocalizer<AppStrings>, string> Name)[] defaultComponents =
