@@ -406,7 +406,7 @@ jobs:
       with:
         project-id: ${{ env.DEMO_PROJECT_ID }}
         license: ${{ secrets.DEMO_ADMINPANEL_LICENSE }}
-        arguments: AdminPanel --framework net11.0 --database PostgreSQL --module Admin --sentry --appInsights --apiServerUrl ${{ env.SERVER_API_ADDRESS }} --webAppUrl ${{ env.SERVER_WEB_ADDRESS }} --filesStorage S3 --notification --captcha reCaptcha --signalR --ads --template-package "$BIT_TEMPLATE_PACKAGE" --yes --platforms android --no-build --no-format --no-migration --no-trust
+        arguments: AdminPanel --framework net11.0 --database PostgreSQL --module Admin --appInsights --apiServerUrl ${{ env.SERVER_API_ADDRESS }} --webAppUrl ${{ env.SERVER_WEB_ADDRESS }} --filesStorage S3 --notification --captcha reCaptcha --signalR --ads --template-package "$BIT_TEMPLATE_PACKAGE" --yes --platforms android --no-build --no-format --no-migration --no-trust
 
     - name: Extract Android signing key from env
       uses: timheuer/base64-to-file@dfa5a5dd38803cb4f5c3a081eeb28e8362d43e9c # v2.0.0
@@ -433,7 +433,6 @@ jobs:
         files: 'AdminPanel/**/appsettings*json'
       env:
         StatusPageSummaryUrl: ${{ env.STATUS_PAGE_SUMMARY_URL }}
-        Sentry.Dsn: ${{ secrets.ADMINPANEL_SENTRY_DSN }}
         ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
         WebAppUrl: ${{ env.SERVER_WEB_ADDRESS }}  
         ServerAddress: ${{ env.SERVER_API_ADDRESS }}

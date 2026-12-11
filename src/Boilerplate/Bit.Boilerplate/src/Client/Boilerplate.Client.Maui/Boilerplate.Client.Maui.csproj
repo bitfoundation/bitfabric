@@ -73,8 +73,15 @@
         <UseMonoRuntime Condition=" '$(framework)' == 'net10.0' ">false</UseMonoRuntime>
 <!--/-:msbuild-conditional:noEmit -->
         <!--#if (framework != 'net10.0')-->
+        <!--#if (sentry == true)-->
+        <!-- Sentry's package stops the build of an Android app whose assemblies are uncompressed, though Google Play's updates would be smaller with them. -->
+        <!--#else-->
         <!-- Google Play compresses downloads itself and builds update patches from each file's uncompressed bytes, so compressed assemblies only make every update bigger. -->
-        <AndroidEnableAssemblyCompression>false</AndroidEnableAssemblyCompression>
+        <!--#endif-->
+<!--/+:msbuild-conditional:noEmit -->
+        <AndroidEnableAssemblyCompression Condition=" '$(sentry)' == 'true' OR '$(sentry)' == '' ">true</AndroidEnableAssemblyCompression>
+        <AndroidEnableAssemblyCompression Condition=" '$(sentry)' == 'false' ">false</AndroidEnableAssemblyCompression>
+<!--/-:msbuild-conditional:noEmit -->
         <!--#endif-->
     </PropertyGroup>
 
