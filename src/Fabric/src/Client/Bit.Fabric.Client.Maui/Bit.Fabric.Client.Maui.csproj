@@ -62,6 +62,8 @@
     <PropertyGroup Condition="$(TargetFramework.Contains('-android')) and '$(Environment)' != 'Development'">
         <AndroidLinkTool>r8</AndroidLinkTool>
         <AndroidUseAapt2>True</AndroidUseAapt2>
+        <!-- Google Play compresses downloads itself and builds update patches from each file's uncompressed bytes, so compressed assemblies only make every update bigger. -->
+        <AndroidEnableAssemblyCompression>false</AndroidEnableAssemblyCompression>
     </PropertyGroup>
 
     <PropertyGroup Condition="$(TargetFramework.Contains('-ios')) and '$(Environment)' == 'Development'">
