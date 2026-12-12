@@ -56,18 +56,18 @@
         "devContainerImage": {
             "type": "generated",
             "generator": "switch",
-            "replaces": "mcr.microsoft.com/dotnet/sdk:11.0.100",
+            "replaces": "mcr.microsoft.com/dotnet/sdk:11.0.101",
             "parameters": {
                 "evaluator": "C++",
                 "datatype": "string",
                 "cases": [
                     {
                         "condition": "(framework == 'net10.0')",
-                        "value": "mcr.microsoft.com/dotnet/sdk:10.0.404"
+                        "value": "mcr.microsoft.com/dotnet/sdk:10.0.405"
                     },
                     {
                         "condition": "",
-                        "value": "mcr.microsoft.com/dotnet/sdk:11.0.100"
+                        "value": "mcr.microsoft.com/dotnet/sdk:11.0.101"
                     }
                 ]
             }
@@ -75,18 +75,18 @@
         "efToolVersion": {
             "type": "generated",
             "generator": "switch",
-            "replaces": "dotnet-ef@11.0.0",
+            "replaces": "dotnet-ef@11.0.1",
             "parameters": {
                 "evaluator": "C++",
                 "datatype": "string",
                 "cases": [
                     {
                         "condition": "(framework == 'net10.0')",
-                        "value": "dotnet-ef@10.0.15"
+                        "value": "dotnet-ef@10.0.16"
                     },
                     {
                         "condition": "",
-                        "value": "dotnet-ef@11.0.0"
+                        "value": "dotnet-ef@11.0.1"
                     }
                 ]
             }
