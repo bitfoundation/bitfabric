@@ -23,7 +23,7 @@ public static class ProjectSettingsJson
         "caching.outputCachingEnabled", "caching.cdnEdgeCachingEnabled", "caching.cloudflareCachePurgeConfigured",
         "security.strictTransportSecurity", "security.contentSecurityPolicy", "security.rateLimitPolicies", "security.twoFactorRequired", "security.passkeysEnabled", "security.signUpOpen",
         "languages.supported", "languages.default",
-        "apps.appStoreId", "apps.googlePlayId", "apps.microsoftStoreId", "apps.minimumAndroidVersion", "apps.minimumIosVersion", "apps.minimumMacOSVersion", "apps.minimumWindowsVersion", "apps.minimumWebVersion",
+        "apps.appStoreId", "apps.googlePlayId", "apps.microsoftStoreId", "apps.minimumAndroidVersion", "apps.minimumIosVersion", "apps.minimumMacOSVersion", "apps.minimumWindowsVersion", "apps.minimumLinuxVersion", "apps.minimumWebVersion",
         "telemetry.samplingRatio", "telemetry.dashboardMaxLogCount", "telemetry.dashboardMaxTraceCount", "telemetry.otlpExporterConfigured", "telemetry.azureMonitorConfigured", "telemetry.sentryConfigured"
     ];
 
