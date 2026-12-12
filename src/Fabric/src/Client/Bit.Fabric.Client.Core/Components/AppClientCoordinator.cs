@@ -29,6 +29,13 @@ public partial class AppClientCoordinator : AppComponentBase
     [AutoInject] private IPushNotificationService pushNotificationService = default!;
     [AutoInject] private NotificationPreferenceService notificationPreferenceService = default!;
     [AutoInject] private IBrouter brouter = default!;
+    [AutoInject] private Performance performance = default!;
+    [AutoInject] private LocalStorage localStorage = default!;
+
+    /// <summary>
+    /// Set on a device too slow to boot Blazor WebAssembly quickly. App.razor reads it before Blazor Auto picks where a visit runs.
+    /// </summary>
+    public const string StayOnBlazorServerKey = "stay-on-blazor-server";
 
     private List<Action> unsubscribes = [];
 
@@ -68,6 +75,7 @@ public partial class AppClientCoordinator : AppComponentBase
                 var userAgentData = await userAgent.Extract();
                 TelemetryContext.Platform = string.Join(' ', [userAgentData.Manufacturer, userAgentData.OsName, userAgentData.Name, "browser"]);
                 await cultureService.PersistCurrentCulture();
+                _ = KeepSlowDevicesOnBlazorServer();
             }
             await TimeZoneService.ApplyPreferredTimeZone();
             TelemetryContext.PageUrl = new Uri(NavigationManager.Uri).GetUrlWithMaskedQueryValues();
@@ -152,6 +160,31 @@ public partial class AppClientCoordinator : AppComponentBase
         catch (Exception exp)
         {
             ExceptionHandler.Handle(exp);
+        }
+    }
+
+    private async Task KeepSlowDevicesOnBlazorServer()
+    {
+        try
+        {
+            await performance.GetLongAnimationFrames(); // starts the buffered observer
+            await Task.Delay(100);
+            var scriptMs = (await performance.GetLongAnimationFrames()).SelectMany(f => f.Scripts).Sum(s => s.Duration);
+
+            // Blazor WebAssembly takes load off the server, but this device lacks the processing power to boot it quickly,
+            // so it is better off staying on Blazor Server. A later visit that measures it fast enough lets it go back.
+            if (scriptMs >= 50)
+            {
+                await localStorage.SetItem(StayOnBlazorServerKey, "true");
+            }
+            else
+            {
+                await localStorage.RemoveItem(StayOnBlazorServerKey);
+            }
+        }
+        catch (Exception exp)
+        {
+            ExceptionHandler.Handle(exp, displayKind: ExceptionDisplayKind.None);
         }
     }
 
