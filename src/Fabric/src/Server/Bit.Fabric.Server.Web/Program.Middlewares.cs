@@ -248,7 +248,11 @@ public static partial class Program
                             new("return-url", returnUrl),
                             new("isForbidden", is403 ? "true" : "false")
                         });
-                        httpContext.Response.Redirect($"{PageUrls.NotAuthorized}{redirectQuery}");
+                        // In the language the refused url names: a bare one lands in the cookie's or the browser's, and the page it returns to with it.
+                        var notAuthorizedUrl = new Uri(httpContext.Request.GetEncodedUrl()).GetCulture() is string culture
+                            ? $"/{culture}{PageUrls.NotAuthorized}"
+                            : PageUrls.NotAuthorized;
+                        httpContext.Response.Redirect($"{notAuthorizedUrl}{redirectQuery}");
                     }
                     else if (httpContext.Response.StatusCode is 404 &&
                         httpContext.GetEndpoint() is null /* Please be aware that certain endpoints, particularly those associated with web API actions, may intentionally return a 404 error. */ &&

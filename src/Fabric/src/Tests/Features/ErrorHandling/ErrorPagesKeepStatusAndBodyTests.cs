@@ -6,7 +6,8 @@ public class ErrorPagesKeepStatusAndBodyTests : AppPageTest
     /// <summary>
     /// A broken link answers 404 with the not-found page in it, so crawlers drop it and a visitor without the app running
     /// still reads it; a missing script or stylesheet answers a plain 404, not a page parsed as a script; a page that needs
-    /// an account answers 401 with the page that signs the visitor in and brings her back to it. In the browser, a first
+    /// an account answers 401 with the page that signs the visitor in and brings her back to it, in the language its url
+    /// names rather than the one of her cookie or browser. In the browser, a first
     /// visit to a broken link of any depth shows the not-found page, and a signed-out visitor is offered to sign in.
     /// Pre-rendered, like the deployments: with it off the server renders no page to take a body from.
     /// </summary>
@@ -34,6 +35,13 @@ public class ErrorPagesKeepStatusAndBodyTests : AppPageTest
             var query = System.Web.HttpUtility.ParseQueryString(landedOn.Query);
             Assert.AreEqual(PageUrls.Settings, PathWithoutCulture(new Uri(server.WebAppAddress, query["return-url"])), "Signing in from there doesn't come back to the page asked for.");
             Assert.AreEqual("false", query["isForbidden"], "A signed-out visitor is told she isn't allowed, rather than asked to sign in.");
+
+            if (CultureInfoManager.InvariantGlobalization is false)
+            {
+                using var refusedInPersian = await httpClient.GetAsync($"/fa-IR{PageUrls.Settings}", TestContext.CancellationToken);
+                Assert.AreEqual($"/fa-IR{PageUrls.NotAuthorized}", refusedInPersian.RequestMessage!.RequestUri!.AbsolutePath,
+                    "A page asked for in Persian sends a signed-out visitor to the not-authorized page in another language, and back to the page in that one.");
+            }
         }
 
         using (var noRedirects = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { BaseAddress = server.WebAppAddress })
